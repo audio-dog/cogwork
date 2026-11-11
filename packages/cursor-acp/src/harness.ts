@@ -33,7 +33,7 @@ export type CursorModelOptions = {
   readonly sessionId?: string;
 };
 
-const cursorProbeDeadline = "5 seconds";
+const cursorProbeDeadline = "30 seconds";
 const missingCursorExecutable = /ENOENT|EACCES|command not found/i;
 const cursorVersionRequirement = ">=2026.08.11";
 const minimumCursorVersion = [2026, 8, 11] as const;
