@@ -36,7 +36,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import { ContextAssembler } from "./context-assembler";
 import { Coordination, maxLineageHops } from "./coordination";
-import { Harness, type HarnessError, type HarnessRunnerEnv } from "./harness";
+import { Harness, HarnessError, type HarnessRunnerEnv } from "./harness";
 import { makeIssueSearchTool } from "./issue-search-tool";
 import { IssueTracker, IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
@@ -67,9 +67,11 @@ const workItemId = Schema.decodeSync(WorkItemId);
 const encodeActionPlan = Schema.encodeSync(Schema.fromJsonString(WorkflowActionPlan));
 const encodeDecision = Schema.encodeSync(Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)));
 const failedTerminal: AgUiEvent = { type: "RUN_FINISHED", finishReason: "failed" };
-const launchDecline = (exit: Exit.Exit<unknown, HarnessError>) => {
+const isHarnessError = Schema.is(HarnessError);
+const retryableLaunchFailure = (exit: Exit.Exit<unknown, unknown>) => {
   const failure = Option.getOrNull(Exit.findErrorOption(exit));
-  return failure?.reason === "launch" && failure.retryable ? failure : null;
+  if (!isHarnessError(failure)) return null;
+  return failure.reason === "launch" && failure.retryable ? failure : null;
 };
 const encodeArtifactContext = Schema.encodeSync(
   Schema.fromJsonString(
@@ -654,20 +656,7 @@ export const make = Effect.gen(function* () {
           ]
         : []),
     ];
-    const launched = yield* Effect.exit(
-      harness.launch({ plan, session, mcpCredentials: new Map(), engineTools }),
-    );
-    const declined = launchDecline(launched);
-    if (declined) {
-      yield* recorder.record(run, failedTerminal);
-      yield* settle(run.id, "declined");
-      yield* Effect.logWarning("Harness launch preflight declined the Run; the next poll checks again", {
-        run: run.id,
-        reason: declined.message,
-      });
-      return "waiting" as const;
-    }
-    const eventsExit = yield* Stream.unwrap(launched).pipe(
+    const eventsExit = yield* harness.run({ plan, session, mcpCredentials: new Map(), engineTools }).pipe(
       Stream.tap((event) => recorder.record(run, event)),
       Stream.filter(agUiIsStructuredOutputComplete),
       Stream.runLast,
@@ -677,6 +666,15 @@ export const make = Effect.gen(function* () {
     if (Exit.isFailure(eventsExit)) {
       const reason = String(eventsExit.cause);
       yield* recorder.record(run, failedTerminal);
+      const precondition = retryableLaunchFailure(eventsExit);
+      if (precondition) {
+        yield* settle(run.id, "declined");
+        yield* Effect.logWarning("Harness launch precondition failed; the next poll checks again", {
+          run: run.id,
+          reason: precondition.message,
+        });
+        return "waiting" as const;
+      }
       const view = yield* coordination.recordAttempt(admission.event.key, {
         operation: key,
         outcome: "failed",

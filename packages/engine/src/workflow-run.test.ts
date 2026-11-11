@@ -660,21 +660,16 @@ const testProgram = (
     return { runner, coordination, notifications, observationStore };
   });
 
-const executeWithLaunchPreflightFailure = Effect.fn("WorkflowRunTest.executeWithLaunchPreflightFailure")(
-  function* (retryable: boolean, executions: number) {
-    const { runner, coordination } = yield* testProgram([], {
-      preflight: (input) =>
-        input._tag === "Static"
-          ? Effect.void
-          : Effect.fail(new HarnessError({ reason: "launch", retryable, message: "probe timed out" })),
-      run: () => Stream.die("unexpected Harness run"),
-    });
-    const outcomes = yield* Effect.forEach(Array.from({ length: executions }), () =>
-      runner.execute(admission),
-    );
-    return { outcomes, attempts: (yield* Ref.get(coordination.attempts)).length };
-  },
-);
+const launchFailure = (retryable: boolean) =>
+  new HarnessError({ reason: "launch", retryable, message: "probe timed out" });
+
+const executeWithLaunchFailure = Effect.fn("WorkflowRunTest.executeWithLaunchFailure")(function* (
+  behavior: HarnessBehavior,
+) {
+  const { runner, coordination } = yield* testProgram([], behavior);
+  const outcome = yield* runner.execute(admission);
+  return { outcome, attempts: (yield* Ref.get(coordination.attempts)).length };
+});
 
 const exerciseFanOut = Effect.fn("WorkflowRunTest.exerciseFanOut")(function* (
   summaries: ReadonlyArray<string>,
@@ -2780,21 +2775,27 @@ describe("WorkflowRun", () => {
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
-  it.effect("declines a retryable launch preflight failure without a failed attempt", () =>
+  it.effect("declines a retryable launch failure without a failed attempt", () =>
     Effect.gen(function* () {
-      const retryable = yield* executeWithLaunchPreflightFailure(true, 4);
-      const permanent = yield* executeWithLaunchPreflightFailure(false, 1);
+      const launchPreflight = (retryable: boolean): HarnessBehavior => ({
+        preflight: (input) => (input._tag === "Static" ? Effect.void : Effect.fail(launchFailure(retryable))),
+        run: () => Stream.die("unexpected Harness run"),
+      });
+      const preflight = yield* executeWithLaunchFailure(launchPreflight(true));
+      const run = yield* executeWithLaunchFailure({ run: () => Stream.fail(launchFailure(true)) });
+      const permanent = yield* executeWithLaunchFailure(launchPreflight(false));
 
       assert.deepStrictEqual(
-        { retryable, permanent },
+        { preflight, run, permanent },
         {
-          retryable: { outcomes: ["waiting", "waiting", "waiting", "waiting"], attempts: 0 },
-          permanent: { outcomes: ["retry"], attempts: 1 },
+          preflight: { outcome: "waiting", attempts: 0 },
+          run: { outcome: "waiting", attempts: 0 },
+          permanent: { outcome: "retry", attempts: 1 },
         },
       );
       assert.deepStrictEqual(
         (yield* (yield* RunLedger).listRuns(10)).map(({ status }) => status).toSorted(),
-        ["declined", "declined", "declined", "declined", "failed"],
+        ["declined", "declined", "failed"],
       );
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
