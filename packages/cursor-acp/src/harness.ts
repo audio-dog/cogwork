@@ -402,15 +402,15 @@ export const cursorRunner = (options: CursorRunnerOptions): Harness.HarnessRunne
     mode: "host",
     reference: "Cursor host login",
   };
-  const lastReady = Ref.makeUnsafe<ObservedCursorReadiness | null>(null);
+  const lastUsable = Ref.makeUnsafe<ObservedCursorReadiness | null>(null);
   const readiness = Effect.fn("CursorRunner.recentReadiness")(function* () {
     const nowMillis = yield* Clock.currentTimeMillis;
-    const last = yield* Ref.get(lastReady);
+    const last = yield* Ref.get(lastUsable);
     const recent = last && nowMillis - last.observedAtMillis < Duration.toMillis(cursorReadinessReuseWindow);
     if (recent) return last.readiness;
     const probed = yield* cursorReadiness(agentBin);
-    const ready = probed.operational.status === "ready";
-    yield* Ref.set(lastReady, ready ? { readiness: probed, observedAtMillis: nowMillis } : null);
+    const usable = probed.operational.status === "ready" && probed.compatibility.status === "compatible";
+    yield* Ref.set(lastUsable, usable ? { readiness: probed, observedAtMillis: nowMillis } : null);
     return probed;
   });
   const makeRunner = (openTransport: CursorOpenTransport, model: CursorModel) => {

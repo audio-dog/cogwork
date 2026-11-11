@@ -257,13 +257,6 @@ export interface HarnessService {
     model: string | null,
     options?: ModelOptionSelections,
   ) => Effect.Effect<void, HarnessError, HarnessRunnerEnv>;
-  readonly launch: (
-    request: HarnessRequest,
-  ) => Effect.Effect<
-    Stream.Stream<AgUiEvent, HarnessError, HarnessRunnerEnv>,
-    HarnessError,
-    HarnessRunnerEnv
-  >;
   readonly run: (request: HarnessRequest) => Stream.Stream<AgUiEvent, HarnessError, HarnessRunnerEnv>;
   readonly sessionKind: (harness: HarnessName) => SessionKind;
   readonly capabilities: (harness: HarnessName) => HarnessCapabilityProfile | null;
@@ -490,16 +483,15 @@ export const make = (runners: ReadonlyArray<HarnessRunner>): HarnessService => {
   const readiness = Effect.fn("Harness.readiness")(function* (harness: HarnessName) {
     return yield* (yield* runnerFor(registry, harness)).readiness();
   });
-  const launch = Effect.fn("Harness.launch")(function* (request: HarnessRequest) {
-    const runner = yield* preflightRunner(registry, HarnessPreflightInput.Launch({ request }));
-    return dispatch(runner, request).pipe(Stream.withSpan("Harness.run"));
-  });
   return {
     signIn: (harness) => registry.get(harness)?.signIn ?? null,
     catalogs,
     preflight,
-    launch,
-    run: (request) => Stream.unwrap(launch(request)),
+    run: (request) =>
+      Stream.fromEffect(preflightRunner(registry, HarnessPreflightInput.Launch({ request }))).pipe(
+        Stream.flatMap((runner) => dispatch(runner, request)),
+        Stream.withSpan("Harness.run"),
+      ),
     sessionKind: (harness) => registry.get(harness)?.sessionKind ?? "opaque-handle",
     capabilities: (harness) => registry.get(harness)?.capabilities ?? null,
     readiness,

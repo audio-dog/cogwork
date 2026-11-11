@@ -211,17 +211,20 @@ const request = (checkoutPath: string, operation = "operate") => {
 
 const fakeCursorAgent = new URL("./fixtures/fake-cursor-agent.mjs", import.meta.url).pathname;
 
-const makeProbeLogs = Effect.fn("CursorTest.makeProbeLogs")(
+const makeProbedRunners = Effect.fn("CursorTest.makeProbedRunners")(
   function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cursor-probes-" });
-    const count = (log: string) =>
-      fs.readFileString(log).pipe(Effect.map((lines) => lines.split("\n").filter(Boolean).length));
-    return {
-      ready: path.join(directory, "ready.log"),
-      unavailable: path.join(directory, "unavailable.log"),
-      count,
+    return (name: string, flags = "") => {
+      const log = path.join(directory, `${name}.log`);
+      return {
+        runner: cursorRunner({
+          name: cursorName,
+          agentBin: `node ${fakeCursorAgent} ${flags} --fake-probe-log=${log}`,
+        }),
+        probes: fs.readFileString(log).pipe(Effect.map((lines) => lines.split("\n").filter(Boolean).length)),
+      };
     };
   },
   Effect.provide([NodeFileSystem.layer, Path.layer]),
@@ -264,33 +267,30 @@ describe("Cursor Harness registry", { timeout: 30_000 }, () => {
     }).pipe(Effect.provide(harnessRunnerLayer)),
   );
 
-  it.effect("reuses a recent ready readiness result and probes again after five minutes or a failure", () =>
+  it.effect("reuses a usable readiness result for five minutes and probes again after an unusable one", () =>
     Effect.gen(function* () {
-      const logs = yield* makeProbeLogs();
-      const ready = cursorRunner({
-        name: cursorName,
-        agentBin: `node ${fakeCursorAgent} --fake-probe-log=${logs.ready}`,
-      });
-      const unavailable = cursorRunner({
-        name: cursorName,
-        agentBin: `node ${fakeCursorAgent} --fake-no-models --fake-probe-log=${logs.unavailable}`,
-      });
+      const probedRunner = yield* makeProbedRunners();
+      const ready = probedRunner("ready");
+      const unavailable = probedRunner("unavailable", "--fake-no-models");
+      const incompatible = probedRunner("incompatible", "--fake-version=2025.01.01-old");
 
-      yield* ready.readiness();
-      yield* ready.readiness();
-      const withinWindow = yield* logs.count(logs.ready);
+      yield* ready.runner.readiness();
+      yield* ready.runner.readiness();
+      const withinWindow = yield* ready.probes;
       yield* TestClock.adjust("5 minutes");
-      yield* ready.readiness();
-      yield* unavailable.readiness();
-      yield* unavailable.readiness();
+      yield* ready.runner.readiness();
+      yield* Effect.forEach([unavailable, incompatible, unavailable, incompatible], ({ runner }) =>
+        runner.readiness(),
+      );
 
       assert.deepStrictEqual(
         {
           withinWindow,
-          afterWindow: yield* logs.count(logs.ready),
-          unavailable: yield* logs.count(logs.unavailable),
+          afterWindow: yield* ready.probes,
+          unavailable: yield* unavailable.probes,
+          incompatible: yield* incompatible.probes,
         },
-        { withinWindow: 2, afterWindow: 4, unavailable: 4 },
+        { withinWindow: 2, afterWindow: 4, unavailable: 4, incompatible: 4 },
       );
     }).pipe(Effect.provide(harnessRunnerLayer), Effect.scoped),
   );
