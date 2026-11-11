@@ -650,7 +650,20 @@ export const make = Effect.gen(function* () {
           ]
         : []),
     ];
-    const eventsExit = yield* harness.run({ plan, session, mcpCredentials: new Map(), engineTools }).pipe(
+    const launched = yield* Effect.exit(
+      harness.launch({ plan, session, mcpCredentials: new Map(), engineTools }),
+    );
+    const preflightFailure = Option.getOrNull(Exit.findErrorOption(launched));
+    if (preflightFailure?.retryable) {
+      yield* recorder.record(run, failedTerminal);
+      yield* settle(run.id, "failed");
+      yield* Effect.logWarning("Harness launch preflight failed; the Run retries without a failed attempt", {
+        run: run.id,
+        reason: preflightFailure.message,
+      });
+      return "waiting" as const;
+    }
+    const eventsExit = yield* Stream.unwrap(launched).pipe(
       Stream.tap((event) => recorder.record(run, event)),
       Stream.filter(agUiIsStructuredOutputComplete),
       Stream.runLast,
