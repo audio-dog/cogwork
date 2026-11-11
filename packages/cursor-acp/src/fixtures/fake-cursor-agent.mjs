@@ -1,5 +1,10 @@
+import { appendFileSync } from "node:fs";
 import { Readable, Writable } from "node:stream";
 import * as acp from "@agentclientprotocol/sdk";
+
+const probeLog = process.argv.find((argument) => argument.startsWith("--fake-probe-log="));
+const probe = process.argv.find((argument) => argument === "--version" || argument === "--list-models");
+if (probeLog && probe) appendFileSync(probeLog.slice("--fake-probe-log=".length), `${probe}\n`);
 
 if (process.argv.includes("--version")) {
   const override = process.argv.find((argument) => argument.startsWith("--fake-version="));
@@ -8,6 +13,7 @@ if (process.argv.includes("--version")) {
 }
 
 if (process.argv.includes("--list-models")) {
+  if (process.argv.includes("--fake-no-models")) process.exit(0);
   process.stdout.write("Available models:\nfake-native - Fake native model\nauto - Auto\n");
   process.exit(0);
 }

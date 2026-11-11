@@ -10,9 +10,12 @@ import {
   spawnHandleToAcpTransport,
 } from "@tanstack/ai-acp";
 import { createSecrets } from "@tanstack/ai-sandbox";
+import * as Clock from "effect/Clock";
 import * as Data from "effect/Data";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FiberSet from "effect/FiberSet";
+import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
@@ -33,7 +36,8 @@ export type CursorModelOptions = {
   readonly sessionId?: string;
 };
 
-const cursorProbeDeadline = "30 seconds";
+const cursorProbeDeadline = "5 seconds";
+const cursorReadinessReuseWindow = Duration.minutes(5);
 const missingCursorExecutable = /ENOENT|EACCES|command not found/i;
 const cursorVersionRequirement = ">=2026.08.11";
 const minimumCursorVersion = [2026, 8, 11] as const;
@@ -182,6 +186,11 @@ const cursorReadiness = Effect.fn("CursorRunner.readiness")((agentBin: string) =
     }),
   ),
 );
+
+interface ObservedCursorReadiness {
+  readonly readiness: Harness.HarnessReadiness;
+  readonly observedAtMillis: number;
+}
 
 // Cursor keeps conversation history server-side; the opaque handle is how you resume it.
 export const cursorModelOptions = (handle: string | null) => ({
@@ -393,7 +402,17 @@ export const cursorRunner = (options: CursorRunnerOptions): Harness.HarnessRunne
     mode: "host",
     reference: "Cursor host login",
   };
-  const readiness = () => cursorReadiness(agentBin);
+  const lastReady = Ref.makeUnsafe<ObservedCursorReadiness | null>(null);
+  const readiness = Effect.fn("CursorRunner.recentReadiness")(function* () {
+    const nowMillis = yield* Clock.currentTimeMillis;
+    const last = yield* Ref.get(lastReady);
+    const recent = last && nowMillis - last.observedAtMillis < Duration.toMillis(cursorReadinessReuseWindow);
+    if (recent) return last.readiness;
+    const probed = yield* cursorReadiness(agentBin);
+    const ready = probed.operational.status === "ready";
+    yield* Ref.set(lastReady, ready ? { readiness: probed, observedAtMillis: nowMillis } : null);
+    return probed;
+  });
   const makeRunner = (openTransport: CursorOpenTransport, model: CursorModel) => {
     const descriptor: ExternalHarnessRuntime.ExternalHarnessDescriptor<CursorAdapter> = {
       name: options.name,

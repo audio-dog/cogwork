@@ -7,6 +7,7 @@ import {
   SessionId,
 } from "@cogwork/contracts";
 import { ContextAssembler, CredentialStore, Harness, SessionStore } from "@cogwork/engine";
+import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import { assert, describe, it, layer } from "@effect/vitest";
 import type { AcpJsonRpcStream } from "@tanstack/ai-acp";
 import { memoryPersistence } from "@tanstack/ai-persistence";
@@ -210,6 +211,22 @@ const request = (checkoutPath: string, operation = "operate") => {
 
 const fakeCursorAgent = new URL("./fixtures/fake-cursor-agent.mjs", import.meta.url).pathname;
 
+const makeProbeLogs = Effect.fn("CursorTest.makeProbeLogs")(
+  function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cursor-probes-" });
+    const count = (log: string) =>
+      fs.readFileString(log).pipe(Effect.map((lines) => lines.split("\n").filter(Boolean).length));
+    return {
+      ready: path.join(directory, "ready.log"),
+      unavailable: path.join(directory, "unavailable.log"),
+      count,
+    };
+  },
+  Effect.provide([NodeFileSystem.layer, Path.layer]),
+);
+
 describe("Cursor Harness registry", { timeout: 30_000 }, () => {
   it("serves generated base models and option descriptors", () => {
     const runner = cursorRunner({ name: cursorName, agentBin: `node ${fakeCursorAgent}` });
@@ -245,6 +262,37 @@ describe("Cursor Harness registry", { timeout: 30_000 }, () => {
       );
       assert.strictEqual(missingReadiness.installation.status, "missing");
     }).pipe(Effect.provide(harnessRunnerLayer)),
+  );
+
+  it.effect("reuses a recent ready readiness result and probes again after five minutes or a failure", () =>
+    Effect.gen(function* () {
+      const logs = yield* makeProbeLogs();
+      const ready = cursorRunner({
+        name: cursorName,
+        agentBin: `node ${fakeCursorAgent} --fake-probe-log=${logs.ready}`,
+      });
+      const unavailable = cursorRunner({
+        name: cursorName,
+        agentBin: `node ${fakeCursorAgent} --fake-no-models --fake-probe-log=${logs.unavailable}`,
+      });
+
+      yield* ready.readiness();
+      yield* ready.readiness();
+      const withinWindow = yield* logs.count(logs.ready);
+      yield* TestClock.adjust("5 minutes");
+      yield* ready.readiness();
+      yield* unavailable.readiness();
+      yield* unavailable.readiness();
+
+      assert.deepStrictEqual(
+        {
+          withinWindow,
+          afterWindow: yield* logs.count(logs.ready),
+          unavailable: yield* logs.count(logs.unavailable),
+        },
+        { withinWindow: 2, afterWindow: 4, unavailable: 4 },
+      );
+    }).pipe(Effect.provide(harnessRunnerLayer), Effect.scoped),
   );
 
   it.effect("rejects stale model and model option selections before launch", () =>
