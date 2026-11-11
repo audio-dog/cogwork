@@ -23,7 +23,7 @@ import {
 } from "./harness";
 import { harnessStateOf } from "./harness-overview";
 
-const probeDeadline = "1 minute";
+const probeDeadline = "10 seconds";
 const notCheckedDiagnostic = "Harness readiness has not been checked yet";
 const readableDiagnostic = (message: string) => message.trim() || "the harness gave no reason";
 const readableDiagnostics = (messages: ReadonlyArray<string>) => [
