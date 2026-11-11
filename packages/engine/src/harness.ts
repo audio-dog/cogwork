@@ -490,10 +490,10 @@ export const make = (runners: ReadonlyArray<HarnessRunner>): HarnessService => {
   const readiness = Effect.fn("Harness.readiness")(function* (harness: HarnessName) {
     return yield* (yield* runnerFor(registry, harness)).readiness();
   });
-  const launch = (request: HarnessRequest) =>
-    preflightRunner(registry, HarnessPreflightInput.Launch({ request })).pipe(
-      Effect.map((runner) => dispatch(runner, request).pipe(Stream.withSpan("Harness.run"))),
-    );
+  const launch = Effect.fn("Harness.launch")(function* (request: HarnessRequest) {
+    const runner = yield* preflightRunner(registry, HarnessPreflightInput.Launch({ request }));
+    return dispatch(runner, request).pipe(Stream.withSpan("Harness.run"));
+  });
   return {
     signIn: (harness) => registry.get(harness)?.signIn ?? null,
     catalogs,

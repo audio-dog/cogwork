@@ -661,22 +661,18 @@ const testProgram = (
   });
 
 const executeWithLaunchPreflightFailure = Effect.fn("WorkflowRunTest.executeWithLaunchPreflightFailure")(
-  function* (retryable: boolean) {
+  function* (retryable: boolean, executions: number) {
     const { runner, coordination } = yield* testProgram([], {
       preflight: (input) =>
         input._tag === "Static"
           ? Effect.void
-          : Effect.fail(
-              new HarnessError({
-                reason: "launch",
-                retryable,
-                message: "Cursor did not answer --list-models within 30 seconds",
-              }),
-            ),
+          : Effect.fail(new HarnessError({ reason: "launch", retryable, message: "probe timed out" })),
       run: () => Stream.die("unexpected Harness run"),
     });
-    const outcome = yield* runner.execute(admission);
-    return { retryable, outcome, attempts: (yield* Ref.get(coordination.attempts)).length };
+    const outcomes = yield* Effect.forEach(Array.from({ length: executions }), () =>
+      runner.execute(admission),
+    );
+    return { outcomes, attempts: (yield* Ref.get(coordination.attempts)).length };
   },
 );
 
@@ -2784,17 +2780,21 @@ describe("WorkflowRun", () => {
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
-  it.effect("counts a launch preflight failure as an attempt only when it cannot be retried", () =>
+  it.effect("defers a retryable launch preflight failure three times before it counts as an attempt", () =>
     Effect.gen(function* () {
-      const launchFailures = yield* Effect.forEach([true, false], executeWithLaunchPreflightFailure);
+      const retryable = yield* executeWithLaunchPreflightFailure(true, 4);
+      const permanent = yield* executeWithLaunchPreflightFailure(false, 1);
 
-      assert.deepStrictEqual(launchFailures, [
-        { retryable: true, outcome: "waiting", attempts: 0 },
-        { retryable: false, outcome: "retry", attempts: 1 },
-      ]);
+      assert.deepStrictEqual(
+        { retryable, permanent },
+        {
+          retryable: { outcomes: ["waiting", "waiting", "waiting", "retry"], attempts: 1 },
+          permanent: { outcomes: ["retry"], attempts: 1 },
+        },
+      );
       assert.deepStrictEqual(
         (yield* (yield* RunLedger).listRuns(10)).map(({ status }) => status),
-        ["failed", "failed"],
+        ["failed", "failed", "failed", "failed", "failed"],
       );
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );

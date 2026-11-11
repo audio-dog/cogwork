@@ -36,7 +36,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import { ContextAssembler } from "./context-assembler";
 import { Coordination, maxLineageHops } from "./coordination";
-import { Harness, type HarnessRunnerEnv } from "./harness";
+import { Harness, type HarnessError, type HarnessRunnerEnv } from "./harness";
 import { makeIssueSearchTool } from "./issue-search-tool";
 import { IssueTracker, IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
@@ -67,6 +67,7 @@ const workItemId = Schema.decodeSync(WorkItemId);
 const encodeActionPlan = Schema.encodeSync(Schema.fromJsonString(WorkflowActionPlan));
 const encodeDecision = Schema.encodeSync(Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)));
 const failedTerminal: AgUiEvent = { type: "RUN_FINISHED", finishReason: "failed" };
+const maxLaunchDeferrals = 3;
 const encodeArtifactContext = Schema.encodeSync(
   Schema.fromJsonString(
     Schema.Array(
@@ -282,6 +283,7 @@ export const make = Effect.gen(function* () {
       ? sourceControlExecutionContext
       : Context.add(sourceControlExecutionContext, WorktreeManager, worktrees);
   const decodeIssues = yield* Ref.make<ReadonlyMap<string, string>>(new Map());
+  const launchDeferrals = yield* Ref.make<ReadonlyMap<string, number>>(new Map());
   const touchpointGate = Semaphore.makeUnsafe(1);
 
   const prepareCheckout = Effect.fn("WorkflowRun.prepareCheckout")(function* (
@@ -391,6 +393,18 @@ export const make = Effect.gen(function* () {
     yield* observationStore.putAll([parkedAdmission(admission, run.id)]);
     return "completed" as const;
   });
+
+  const deferLaunch = (item: string, preflightFailure: HarnessError | null) =>
+    Ref.modify(launchDeferrals, (current) => {
+      const next = new Map(current);
+      if (!preflightFailure?.retryable) {
+        next.delete(item);
+        return [false, next];
+      }
+      const deferrals = (current.get(item) ?? 0) + 1;
+      next.set(item, deferrals);
+      return [deferrals <= maxLaunchDeferrals, next];
+    });
 
   const executeRaw = Effect.fn("WorkflowRun.execute")(function* (admission: TriggerAdmission) {
     const pendingPlan = yield* actionPlans.pending(
@@ -653,16 +667,10 @@ export const make = Effect.gen(function* () {
     const launched = yield* Effect.exit(
       harness.launch({ plan, session, mcpCredentials: new Map(), engineTools }),
     );
-    const preflightFailure = Option.getOrNull(Exit.findErrorOption(launched));
-    if (preflightFailure?.retryable) {
-      yield* recorder.record(run, failedTerminal);
-      yield* settle(run.id, "failed");
-      yield* Effect.logWarning("Harness launch preflight failed; the Run retries without a failed attempt", {
-        run: run.id,
-        reason: preflightFailure.message,
-      });
-      return "waiting" as const;
-    }
+    const deferred = yield* deferLaunch(
+      keyOf(admission.event.key),
+      Option.getOrNull(Exit.findErrorOption(launched)),
+    );
     const eventsExit = yield* Stream.unwrap(launched).pipe(
       Stream.tap((event) => recorder.record(run, event)),
       Stream.filter(agUiIsStructuredOutputComplete),
@@ -673,6 +681,17 @@ export const make = Effect.gen(function* () {
     if (Exit.isFailure(eventsExit)) {
       const reason = String(eventsExit.cause);
       yield* recorder.record(run, failedTerminal);
+      if (deferred) {
+        yield* settle(run.id, "failed");
+        yield* Effect.logWarning(
+          "Harness launch preflight failed; the Run retries without a failed attempt",
+          {
+            run: run.id,
+            reason,
+          },
+        );
+        return "waiting" as const;
+      }
       const view = yield* coordination.recordAttempt(admission.event.key, {
         operation: key,
         outcome: "failed",
