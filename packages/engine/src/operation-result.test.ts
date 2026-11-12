@@ -25,43 +25,28 @@ const repaired = { summary: result.summary, stuck: result.stuck, inputs: result.
 
 const json = JSON.stringify(result);
 const indented = JSON.stringify(result, null, 2);
-const keyAfterObject = `${JSON.stringify(repaired)},"workspace":"${workspace}"}`;
-
-const capabilities = (structuredOutput: HarnessCapabilityProfile["structuredOutput"]) =>
-  ({
-    authenticationModes: ["host"],
-    session: { affinity: "portable", fork: false, humanAttach: false },
-    structuredOutput,
-    policyFidelity: "exact",
-    fileEventFidelity: "absent",
-    usageQuality: "none",
-    readinessDiagnostics: false,
-    journal: false,
-    takeover: false,
-  }) satisfies HarnessCapabilityProfile;
+const fence = "```";
 
 const accept = (
   value: StructuredOutputCompleteValue,
   structuredOutput: HarnessCapabilityProfile["structuredOutput"],
-) => acceptOperationResult({ event: { value }, schema, capabilities: capabilities(structuredOutput) });
+) => acceptOperationResult({ event: { value }, schema, structuredOutput });
 
 const promptAndParse = (raw: string) => accept({ object: repaired, raw }, "prompt-and-parse");
+
+const keyAfterObject = `${JSON.stringify(repaired)},"workspace":"${workspace}"}`;
 
 describe("acceptOperationResult", () => {
   const acceptedTexts = [
     { name: "valid JSON", raw: json },
-    { name: "a fenced block", raw: `\`\`\`json\n${indented}\n\`\`\`` },
+    { name: "a fenced block", raw: `${fence}json\n${indented}\n${fence}` },
     {
-      name: "prose before the object",
-      raw: `The checks, the review round, and the build are all done. The result for the engine:\n\n${json}`,
+      name: "prose with a markdown link before the object",
+      raw: `The checks and the build are done for [#946](https://github.com/taylorfsteele/cogwork/issues/946). The result:\n\n${fence}json\n${indented}\n${fence}`,
     },
     {
-      name: "prose after the object",
-      raw: `${json}That task was a search for the source of a typecheck rule.`,
-    },
-    {
-      name: "prose before a fenced block",
-      raw: `Build is green and the branch is committed. Preparing the result.\n\n\`\`\`json\n${indented}\n\`\`\``,
+      name: "prose with an array index after the object",
+      raw: `${json}That task was a search for the source of \`rules[0]\`.`,
     },
   ];
 
@@ -75,17 +60,17 @@ describe("acceptOperationResult", () => {
     {
       name: "a key after the closed object",
       raw: keyAfterObject,
-      refusal: RefusedResult.NotJson({ end: 151, follows: ',"workspace":"01…' }),
+      refusal: RefusedResult.NotJson({ end: JSON.stringify(repaired).length, follows: ',"workspace":"01…' }),
     },
     {
       name: "a second top-level value",
       raw: `${json}\n\n{"summary":"again"}`,
-      refusal: RefusedResult.NotJson({ end: 202, follows: '{"summary":"agai…' }),
+      refusal: RefusedResult.NotJson({ end: json.length, follows: '{"summary":"agai…' }),
     },
     {
       name: "a stray closing bracket",
-      raw: `\`\`\`json\n${json}\n}\n\`\`\``,
-      refusal: RefusedResult.NotJson({ end: 210, follows: "}\n```" }),
+      raw: `${fence}json\n${json}\n}\n${fence}`,
+      refusal: RefusedResult.NotJson({ end: `${fence}json\n${json}`.length, follows: "} ```" }),
     },
   ];
 
@@ -96,9 +81,11 @@ describe("acceptOperationResult", () => {
   );
 
   it("tells the agent where the object closes and what follows it", () => {
-    assert.strictEqual(
-      refusalForAgent(RefusedResult.NotJson({ end: 8163, follows: ',"workspace":"01…' })),
-      'Your previous result is not valid JSON. The object closes at position 8163, and `,"workspace":"01…` follows it. Put every key inside the one object.',
+    assert.deepStrictEqual(
+      Result.mapError(promptAndParse(keyAfterObject), refusalForAgent),
+      Result.fail(
+        `Your previous result is not valid JSON. The object closes at position ${JSON.stringify(repaired).length}, and \`,"workspace":"01…\` follows it. Put every key inside the one object.`,
+      ),
     );
   });
 
