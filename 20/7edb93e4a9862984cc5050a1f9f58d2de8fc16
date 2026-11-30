@@ -1,0 +1,106 @@
+.pre-commit-config.yaml
+  h_46518a29d4dd91 7,9-10,12-14
+apps/cli/src/git-operation-record.ts
+  h_46518a29d4dd91 1-32
+apps/cli/src/git-output.ts
+  h_46518a29d4dd91 1-47
+apps/cli/src/hand-back-command.test.ts
+  h_46518a29d4dd91 18,22,30,34,42,49,57,64-72
+apps/cli/src/hand-back-command.ts
+  h_46518a29d4dd91 4,7,52-54,56,81-83
+apps/cli/src/platform.ts
+  h_46518a29d4dd91 14-21,247-252
+apps/cli/src/start-over-command.test.ts
+  h_46518a29d4dd91 1-8,22-25,68-87
+apps/cli/src/start-over-command.ts
+  h_46518a29d4dd91 50-55,59
+apps/desktop/src/renderer/src/components/open-item-field.test.tsx
+  h_46518a29d4dd91 1-122
+apps/desktop/src/renderer/src/components/open-item-field.tsx
+  h_46518a29d4dd91 1-85
+apps/desktop/src/renderer/src/routes/_app/index.tsx
+  h_46518a29d4dd91 6,13
+biome.json
+  h_46518a29d4dd91 28
+configs/lint/effect-calls.grit
+  h_46518a29d4dd91 110-111
+configs/lint/oxlint-plugin/ancestors.ts
+  h_46518a29d4dd91 1-4
+configs/lint/oxlint-plugin/effect-method.ts
+  h_46518a29d4dd91 1-10
+configs/lint/oxlint-plugin/index.ts
+  h_46518a29d4dd91 4-6,10,16-18,22
+configs/lint/oxlint-plugin/rules/no-effect-step-const-staging.ts
+  h_46518a29d4dd91 1-56
+configs/lint/oxlint-plugin/rules/no-effect-sync-effect.ts
+  h_46518a29d4dd91 1,3,5-21,24-41
+configs/lint/oxlint-plugin/rules/no-effect-sync-throw.ts
+  h_46518a29d4dd91 1-31
+configs/lint/oxlint-plugin/rules/no-select-without-items.ts
+  h_46518a29d4dd91 3-4
+configs/lint/oxlint-plugin/rules/no-side-effect-in-state-updater.ts
+  h_46518a29d4dd91 1-59
+configs/lint/staging.grit
+  h_46518a29d4dd91 4
+configs/lint/tests/fixtures/no-effect-step-const-staging/valid-example.ts
+  h_46518a29d4dd91 3-8
+configs/lint/tests/rules.test.mjs
+  h_46518a29d4dd91 246-281
+oxlint.config.ts
+  h_46518a29d4dd91 18-20,24
+packages/contracts/src/coordination.test.ts
+  h_46518a29d4dd91 59
+packages/contracts/src/coordination.ts
+  h_46518a29d4dd91 105
+packages/contracts/src/rpc.ts
+  h_46518a29d4dd91 5-12,132,136-140
+packages/engine/operating-instructions/follow-up-agent/INSTRUCTIONS.md
+  h_46518a29d4dd91 69
+packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md
+  h_46518a29d4dd91 49,92-93,97
+packages/engine/src/daemon-composition-fixtures.ts
+  h_46518a29d4dd91 92-93,103-104
+packages/engine/src/git.test.ts
+  h_46518a29d4dd91 13-14,40,52
+packages/engine/src/git.ts
+  h_46518a29d4dd91 65-66,108-111
+packages/engine/src/run-ledger.ts
+  h_46518a29d4dd91 136
+packages/engine/src/start-over.test.ts
+  h_46518a29d4dd91 15,20-21,32-38,63-89,138-140,175-180,191,219,273-286,290,296-313,316-338
+packages/engine/src/start-over.ts
+  h_46518a29d4dd91 2,16-17,19,21,46-58,88-99,110-132,137,139-142,153-155,166-170,186-193
+packages/engine/src/testing/git-invocation-counting.test.ts
+  h_46518a29d4dd91 14-15,45-46,64-65,86-87
+packages/engine/src/testing/git-invocation-counting.ts
+  h_46518a29d4dd91 26-27,75-77
+packages/engine/src/workflow-actions-source-control.ts
+  h_46518a29d4dd91 31-32
+packages/engine/src/workflow-run-checkout.test.ts
+  h_46518a29d4dd91 118-119
+packages/engine/src/workflow-run-retry.test.ts
+  h_46518a29d4dd91 9,25,30,56-82,433-461
+packages/engine/src/workspace-registry-fixtures.ts
+  h_46518a29d4dd91 30-31
+packages/engine/src/worktree-fixtures.ts
+  h_46518a29d4dd91 21,29,51,94,102,134-136,141-144,201,205-206,216-229
+packages/engine/src/worktree-item.ts
+  h_46518a29d4dd91 1-47
+packages/engine/src/worktree-remove.test.ts
+  h_46518a29d4dd91 6-26,55-115
+packages/engine/src/worktree-settings.ts
+  h_46518a29d4dd91 1-14
+packages/engine/src/worktree.ts
+  h_46518a29d4dd91 23-24,146-153,520-523
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "207edb93e4a9862984cc5050a1f9f58d2de8fc16",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
