@@ -14,6 +14,7 @@ import {
   catchUpParameter,
   catchUpSince,
   conditionEntryKeys,
+  filterFailureReasons,
   isolateProviderItemRead,
   issueNotBlockedFilter,
   labelsReadEveryPoll,
@@ -144,6 +145,7 @@ export const makeTrackerTriggerSource = (
       workspace: workspaceId,
       priority: item.priority,
       passes: passedFilters(issueFilters, item),
+      failureReasons: filterFailureReasons(issueFilters, item),
       subject: providerSubject(item.title, item.url),
       workContext: workContextOf(prose),
     } as const;

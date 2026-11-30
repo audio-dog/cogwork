@@ -13,7 +13,7 @@ import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import type { IssueTrackerError } from "./issue-tracker";
+import type { IssueTrackerError, TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "./projector";
 import {
   Recheck,
@@ -67,6 +67,7 @@ export const triggerEntry = (
 export interface ItemFilter<Item> {
   readonly entry: WorkflowCatalogEntry;
   readonly holds: (item: Item) => boolean;
+  readonly failureReason: (item: Item) => string | undefined;
 }
 
 export const issueNotBlockedFilter = (system: "github" | "linear") =>
@@ -88,7 +89,9 @@ export const issueNotBlockedFilter = (system: "github" | "linear") =>
       emits: [],
     },
     holds: ({ openBlockers }) => openBlockers === 0,
-  }) satisfies ItemFilter<{ readonly openBlockers: number }>;
+    failureReason: ({ openBlockerIds }) =>
+      openBlockerIds?.length ? `blocked by ${openBlockerIds.join(", ")}` : undefined,
+  }) satisfies ItemFilter<Pick<TrackerItem, "openBlockers" | "openBlockerIds">>;
 
 export const conditionEntryKeys = (entries: ReadonlyArray<TriggerEntry>) =>
   new Set(entries.flatMap(({ key, triggerKind }) => (triggerKind === "condition" ? [key] : [])));
@@ -110,6 +113,14 @@ export const labelsReadEveryPoll = (
 
 export const passedFilters = <Item>(filters: ReadonlyArray<ItemFilter<Item>>, item: Item) =>
   filters.filter(({ holds }) => holds(item)).map(({ entry }) => entry.key);
+
+export const filterFailureReasons = <Item>(filters: ReadonlyArray<ItemFilter<Item>>, item: Item) =>
+  filters
+    .filter(({ holds }) => !holds(item))
+    .flatMap(({ entry, failureReason }) => {
+      const reason = failureReason(item);
+      return reason === undefined ? [] : [{ filter: entry.key, reason }];
+    });
 
 interface IssueSnapshot<Item> {
   readonly id: string;

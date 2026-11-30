@@ -7,6 +7,18 @@ import type { TriggerEvent, TriggerSource, TriggerSubscription } from "./trigger
 export const failingTriggerFilters = (subscription: TriggerSubscription, event: TriggerEvent) =>
   subscription.filters.filter((filter) => !event.passes?.includes(filter));
 
+export const failingFilterReasons = (
+  subscription: TriggerSubscription,
+  event: TriggerEvent,
+  filterNames: ReadonlyMap<WorkflowCatalogKey, string>,
+) =>
+  failingTriggerFilters(subscription, event).map(
+    (filter) =>
+      event.failureReasons?.find((failure) => failure.filter === filter)?.reason ??
+      filterNames.get(filter) ??
+      filter,
+  );
+
 export const passesTriggerFilters = (subscription: TriggerSubscription, event: TriggerEvent) =>
   failingTriggerFilters(subscription, event).length === 0;
 

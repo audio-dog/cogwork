@@ -5,6 +5,7 @@ import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 import { vi } from "vitest";
 
+import { IssueTrackerError } from "../issue-tracker";
 import { matchTriggerEvent } from "../trigger-observation-subscriptions";
 import { Recheck, type TriggerSubscription } from "../trigger-source";
 import type { WorkflowArtifactStoreService } from "../workflow-artifact-store";
@@ -24,6 +25,7 @@ import {
   reviewTrigger,
   secondIssueId,
   subscription,
+  thirdIssueId,
   workflow,
   workspaceId,
 } from "./trigger-source-fixtures";
@@ -171,6 +173,51 @@ describe("GitHub Trigger sources", () => {
       ),
     ),
   );
+
+  it.effect("reads the open blockers only of a blocked issue, and names them when the read succeeds", () => {
+    const listOpenBlockerNumbers = vi.fn<GitHubClientService["listOpenBlockerNumbers"]>((_target, number) =>
+      number === 2
+        ? Effect.succeed([1050, 1051])
+        : Effect.fail(
+            new IssueTrackerError({ reason: "unavailable", message: "GitHub request failed (500)" }),
+          ),
+    );
+    return Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const source = githubTrackerInstance(client, Effect.succeed(registryState));
+      const labelled = {
+        ...subscription("github.issue-has-label", "labelled", [{ id: "label", value: "needs-triage" }]),
+        catchUp: null,
+      };
+      const events = yield* source.observe([labelled]).pipe(Stream.take(3), Stream.runCollect);
+
+      assert.deepStrictEqual(
+        [...events].map(({ key, failureReasons }) => [key, failureReasons]),
+        [
+          [{ _tag: "Issue", workspace: workspaceId, id: firstIssueId }, []],
+          [
+            { _tag: "Issue", workspace: workspaceId, id: secondIssueId },
+            [{ filter: issueNotBlockedKey, reason: "blocked by #1050, #1051" }],
+          ],
+          [{ _tag: "Issue", workspace: workspaceId, id: thirdIssueId }, []],
+        ],
+      );
+      assert.deepStrictEqual(
+        listOpenBlockerNumbers.mock.calls.map(([, number]) => number),
+        [2, 3],
+      );
+    }).pipe(
+      Effect.provide(
+        Layer.mock(GitHubClient, {
+          ...issueReads,
+          listOpenBlockerNumbers,
+          listIssues: () =>
+            Effect.succeed([issue(1), { ...issue(2), openBlockers: 2 }, { ...issue(3), openBlockers: 1 }]),
+          listIssueEvents: () => Effect.succeed([]),
+        }),
+      ),
+    );
+  });
 
   it.effect("reads every open issue with a filtered Trigger's label, so an unblocked issue is seen", () => {
     const listIssues = vi.fn<GitHubClientService["listIssues"]>((_target, query) =>

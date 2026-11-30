@@ -25,7 +25,7 @@ const continuedRelationPageSize = 100;
 const coordinationPageSize = 5;
 
 const relationFields = `
-        nodes { type issue { state { type } } }
+        nodes { type issue { identifier state { type } } }
         pageInfo { hasNextPage endCursor }`;
 
 const issueFields = `
