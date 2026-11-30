@@ -188,11 +188,6 @@ const cursorReadiness = Effect.fn("CursorRunner.readiness")((agentBin: string) =
   ),
 );
 
-interface ObservedCursorReadiness {
-  readonly readiness: Harness.HarnessReadiness;
-  readonly observedAtMillis: number;
-}
-
 // Cursor keeps conversation history server-side; the opaque handle is how you resume it.
 export const cursorModelOptions = (handle: string | null) => (handle ? { sessionId: handle } : {});
 
@@ -401,7 +396,10 @@ export const cursorRunner = (options: CursorRunnerOptions): Harness.HarnessRunne
     mode: "host",
     reference: "Cursor host login",
   };
-  const lastUsable = Ref.makeUnsafe<ObservedCursorReadiness | null>(null);
+  const lastUsable = Ref.makeUnsafe<{
+    readonly readiness: Harness.HarnessReadiness;
+    readonly observedAtMillis: number;
+  } | null>(null);
   const readiness = Effect.fn("CursorRunner.recentReadiness")(function* () {
     const nowMillis = yield* Clock.currentTimeMillis;
     const last = yield* Ref.get(lastUsable);
@@ -409,7 +407,7 @@ export const cursorRunner = (options: CursorRunnerOptions): Harness.HarnessRunne
     if (recent) return last.readiness;
     const probed = yield* cursorReadiness(agentBin);
     const usable = probed.operational.status === "ready" && probed.compatibility.status === "compatible";
-    yield* Ref.set(lastUsable, usable ? { readiness: probed, observedAtMillis: nowMillis } : null);
+    if (usable) yield* Ref.set(lastUsable, { readiness: probed, observedAtMillis: nowMillis });
     return probed;
   });
   const makeRunner = (openTransport: CursorOpenTransport, model: CursorModel) => {

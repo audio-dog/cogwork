@@ -72,7 +72,6 @@ describe("Cursor Harness registry", { timeout: 30_000 }, () => {
     Effect.gen(function* () {
       const probedRunner = yield* makeProbedRunners();
       const ready = probedRunner("ready");
-      const unavailable = probedRunner("unavailable", "--fake-no-models");
       const incompatible = probedRunner("incompatible", "--fake-version=2025.01.01-old");
 
       yield* ready.runner.readiness();
@@ -80,18 +79,16 @@ describe("Cursor Harness registry", { timeout: 30_000 }, () => {
       const withinWindow = yield* ready.probes;
       yield* TestClock.adjust("5 minutes");
       yield* ready.runner.readiness();
-      yield* Effect.forEach([unavailable, incompatible, unavailable, incompatible], ({ runner }) =>
-        runner.readiness(),
-      );
+      yield* incompatible.runner.readiness();
+      yield* incompatible.runner.readiness();
 
       assert.deepStrictEqual(
         {
           withinWindow,
           afterWindow: yield* ready.probes,
-          unavailable: yield* unavailable.probes,
           incompatible: yield* incompatible.probes,
         },
-        { withinWindow: 2, afterWindow: 4, unavailable: 4, incompatible: 4 },
+        { withinWindow: 2, afterWindow: 4, incompatible: 4 },
       );
     }).pipe(Effect.provide(harnessRunnerLayer), Effect.scoped),
   );

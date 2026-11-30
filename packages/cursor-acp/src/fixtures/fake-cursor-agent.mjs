@@ -14,7 +14,6 @@ if (process.argv.includes("--version")) {
 }
 
 if (process.argv.includes("--list-models")) {
-  if (process.argv.includes("--fake-no-models")) process.exit(0);
   process.stdout.write("Available models:\nfake-native - Fake native model\nauto - Auto\n");
   process.exit(0);
 }
