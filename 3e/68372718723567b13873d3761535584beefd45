@@ -1,0 +1,35 @@
+packages/cursor-acp/src/harness-registry.test.ts
+  s_1f2738061eae71::t_a454acc300acca 3,7,9,15-33,71-98
+packages/engine/src/operation-result.ts
+  s_c10076880aa989::t_1f30a94bed9ed2 4,9,66-73
+packages/engine/src/workflow-run-attempts.ts
+  s_1f2738061eae71::t_d6b40f8d12f586 19,273-283,427
+packages/engine/src/workflow-run-retry.test.ts
+  s_1f2738061eae71::t_33fe6143b1d906 1,46-64,300-342
+packages/engine/src/workflow-run.ts
+  s_c10076880aa989::t_9d1b1d9dd4ea89 29,105,290,294-296,304-305
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3e68372718723567b13873d3761535584beefd45",
+  "prompts": {},
+  "sessions": {
+    "s_1f2738061eae71": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4f72cfc0-0e9a-4c79-9021-585c939d6870",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c10076880aa989": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a3d868b112a2139f3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
