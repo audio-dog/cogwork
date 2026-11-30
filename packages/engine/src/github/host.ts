@@ -147,6 +147,21 @@ const issuePriorities = Effect.fn("github.issuePriorities")(function* (
   );
 });
 
+const openBlockerIdsOf = (client: GitHubClientService, target: GitHubTarget, issue: RawIssue) => {
+  if (issue.openBlockers === 0) return Effect.succeed([]);
+  return client.listOpenBlockerNumbers(target, issue.number).pipe(
+    Effect.map((numbers) => numbers.map((number) => `#${number}`)),
+    Effect.catchTag("IssueTrackerError", (error) =>
+      Effect.logWarning("open blocker read failed; the blockers stay unnamed", {
+        owner: target.owner,
+        name: target.name,
+        issue: issue.number,
+        message: error.message,
+      }).pipe(Effect.map(() => undefined)),
+    ),
+  );
+};
+
 export const makeIssueReads = (client: GitHubClientService) => {
   const issueRef = Effect.fn("github.issueRef")(function* (
     workspace: WorkspaceIssueTrackerBinding,
@@ -162,19 +177,23 @@ export const makeIssueReads = (client: GitHubClientService) => {
   ) {
     const priorities = yield* issuePriorities(client, target, issues);
     return yield* Effect.forEach(issues, (issue) =>
-      Effect.map(itemId(issue.number), (id): ListedTrackerItem => ({
-        id,
-        title: issue.title,
-        url: issue.url,
-        assignees: issue.assignees,
-        openBlockers: issue.openBlockers,
-        priority: priorities.get(issue.number) ?? defaultPriority,
-        states: issue.labels,
-        open: issue.state === "open",
-        labels: issue.labels,
-        createdAtMillis: issue.createdAtMillis,
-        lastTouchedAtMillis: issue.updatedAtMillis ?? issue.createdAtMillis,
-      })),
+      Effect.map(
+        Effect.all([itemId(issue.number), openBlockerIdsOf(client, target, issue)]),
+        ([id, openBlockerIds]): ListedTrackerItem => ({
+          id,
+          title: issue.title,
+          url: issue.url,
+          assignees: issue.assignees,
+          openBlockers: issue.openBlockers,
+          openBlockerIds,
+          priority: priorities.get(issue.number) ?? defaultPriority,
+          states: issue.labels,
+          open: issue.state === "open",
+          labels: issue.labels,
+          createdAtMillis: issue.createdAtMillis,
+          lastTouchedAtMillis: issue.updatedAtMillis ?? issue.createdAtMillis,
+        }),
+      ),
     );
   });
   const listItems = Effect.fn("github.listItems")(function* (

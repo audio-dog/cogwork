@@ -136,6 +136,7 @@ describe("Tracker Trigger source", () => {
           priority: "high",
           parameters: label,
           passes: [issueNotBlockedKey],
+          failureReasons: [],
           subject: { title: "Issue 1", url: "https://github.com/acme/example/issues/1" },
           workContext,
         };
@@ -161,6 +162,39 @@ describe("Tracker Trigger source", () => {
           ],
         );
         assert.deepStrictEqual(read, [workspaceId]);
+      });
+    },
+  );
+
+  it.effect(
+    "gives the open blockers as the not-blocked filter's failure reason only when they are known",
+    () => {
+      const source = makeTrackerTriggerSource(
+        "github",
+        tracker({
+          labelled: [
+            item(1, { openBlockers: 2, openBlockerIds: ["#1050", "#1051"] }),
+            item(3, { openBlockers: 1 }),
+          ],
+        }),
+        Effect.succeed(registryState),
+        null,
+      );
+      return Effect.gen(function* () {
+        const events = yield* source
+          .observe([subscription(issueHasLabelKey, "labelled")])
+          .pipe(Stream.take(2), Stream.runCollect);
+
+        assert.deepStrictEqual(
+          [...events].map(({ key, failureReasons }) => [key, failureReasons]),
+          [
+            [{ _tag: "Issue", workspace: workspaceId, id: unchangedIssueId }, []],
+            [
+              { _tag: "Issue", workspace: workspaceId, id: firstIssueId },
+              [{ filter: issueNotBlockedKey, reason: "blocked by #1050, #1051" }],
+            ],
+          ],
+        );
       });
     },
   );

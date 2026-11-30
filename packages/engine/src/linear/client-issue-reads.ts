@@ -7,9 +7,9 @@ import type { IssueTrackerError } from "../issue-tracker";
 import { toUnavailable, unavailable, withPaginationDeadline } from "./client-errors";
 import {
   continuationCursor,
-  countOpenBlockers,
   isOpenBlocker,
   millisFromIso,
+  openBlockerIdentifiers,
   toObservedIssue,
 } from "./client-issue-mapping";
 import {
@@ -80,7 +80,7 @@ export const makeIssueReads = ({ rawData }: LinearTransport) => {
     issue: typeof IssueNode.Type,
   ) {
     const firstPage = issue.inverseRelations;
-    if (!firstPage) return 0;
+    if (!firstPage) return [];
     const firstCursor = yield* continuationCursor(firstPage.pageInfo, issue.identifier);
     const initialCursor = Option.map(
       firstCursor,
@@ -96,10 +96,11 @@ export const makeIssueReads = ({ rawData }: LinearTransport) => {
           ),
         ),
         Stream.filter(isOpenBlocker),
-        Stream.runCount,
+        Stream.map(({ issue: blocker }) => blocker.identifier),
+        Stream.runCollect,
       ),
     );
-    return countOpenBlockers(firstPage.nodes) + remaining;
+    return [...openBlockerIdentifiers(firstPage.nodes), ...remaining];
   });
 
   const loadTeam = <A>(
@@ -179,7 +180,7 @@ export const makeIssueReads = ({ rawData }: LinearTransport) => {
         }),
     ).pipe(Stream.runCollect);
     return yield* Effect.forEach(issues, (issue) =>
-      Effect.map(openBlockersOf(ref, issue), (openBlockers) => toObservedIssue(issue, openBlockers)),
+      Effect.map(openBlockersOf(ref, issue), (openBlockerIds) => toObservedIssue(issue, openBlockerIds)),
     );
   });
 

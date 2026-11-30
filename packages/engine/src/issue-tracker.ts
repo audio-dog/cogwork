@@ -24,6 +24,7 @@ export interface TrackerItem {
   readonly url: string;
   readonly assignees: ReadonlyArray<string>;
   readonly openBlockers: number;
+  readonly openBlockerIds?: ReadonlyArray<string> | undefined;
   readonly priority: Priority;
   readonly states?: ReadonlyArray<string>;
   readonly lastTouchedAtMillis?: number;

@@ -23,7 +23,7 @@ export interface RawIssue {
   readonly assignees: ReadonlyArray<string>;
   readonly stateName: string;
   readonly stateType: string;
-  readonly openBlockers: number;
+  readonly openBlockerIds: ReadonlyArray<string>;
   readonly priority: Priority;
   readonly createdAtMillis?: number;
   readonly updatedAtMillis: number;
@@ -51,8 +51,8 @@ export const millisFromIso = (value: string) => {
 export const isOpenBlocker = (relation: typeof RelationNode.Type) =>
   relation.type === "blocks" && !isResolvedState(relation.issue.state.type);
 
-export const countOpenBlockers = (relations: ReadonlyArray<typeof RelationNode.Type>) =>
-  relations.filter(isOpenBlocker).length;
+export const openBlockerIdentifiers = (relations: ReadonlyArray<typeof RelationNode.Type>) =>
+  relations.filter(isOpenBlocker).map(({ issue }) => issue.identifier);
 
 export const continuationCursor = Effect.fn("linear.continuationCursor")(function* (
   pageInfo: typeof PageInfoNode.Type,
@@ -72,7 +72,7 @@ const linearPriorityNames: Record<number, string> = { 1: "urgent", 2: "high", 3:
 export const linearPriority = (value: number | undefined): Priority =>
   resolvePriority(value === undefined ? null : linearPriorityNames[value]);
 
-export const toRawIssue = (issue: typeof IssueNode.Type, openBlockers: number) => ({
+export const toRawIssue = (issue: typeof IssueNode.Type, openBlockerIds: ReadonlyArray<string>) => ({
   id: issue.id,
   identifier: issue.identifier,
   title: issue.title,
@@ -82,7 +82,7 @@ export const toRawIssue = (issue: typeof IssueNode.Type, openBlockers: number) =
   assignees: issue.assignee ? [issue.assignee.id] : [],
   stateName: issue.state.name,
   stateType: issue.state.type,
-  openBlockers,
+  openBlockerIds,
   priority: linearPriority(issue.priority),
   createdAtMillis: millisFromIso(issue.createdAt ?? issue.updatedAt ?? ""),
   updatedAtMillis: millisFromIso(issue.updatedAt ?? ""),
@@ -130,8 +130,11 @@ export const toRawProseComment = (comment: typeof ProseCommentNode.Type) => ({
 export const rawCommentBytes = (comment: RawComment) =>
   Buffer.byteLength(comment.body) + Buffer.byteLength(comment.authorId ?? "");
 
-export const toObservedIssue = (issue: typeof IssueNode.Type, openBlockers: number): ObservedRawIssue => ({
-  ...toRawIssue(issue, openBlockers),
+export const toObservedIssue = (
+  issue: typeof IssueNode.Type,
+  openBlockerIds: ReadonlyArray<string>,
+): ObservedRawIssue => ({
+  ...toRawIssue(issue, openBlockerIds),
   coordinationComments: [...(issue.comments?.nodes ?? []), ...(issue.proposalComments?.nodes ?? [])].map(
     toRawComment,
   ),

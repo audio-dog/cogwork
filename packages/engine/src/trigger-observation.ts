@@ -9,6 +9,7 @@ import {
   type TriggerSourceHealth,
   type WaitingItem,
   type WorkflowCatalog,
+  type WorkflowCatalogKey,
 } from "@cogwork/contracts";
 import * as EffectCause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -101,6 +102,9 @@ const isOfferable = (state: AdmissionState) => isOpenAndUnprocessed(state) && pa
 
 const isWaiting = (state: AdmissionState) => isOpenAndUnprocessed(state) && !passesFilters(state);
 
+const failureReasonOf = (event: TriggerEvent, filter: WorkflowCatalogKey) =>
+  event.failureReasons?.find((failure) => failure.filter === filter)?.reason;
+
 const planRejectionOf = (event: TriggerEvent) =>
   event.payload?._tag === "GranolaNoteRejected"
     ? ({ _tag: "PlanRejected", reason: event.payload.reason, entry: event.entry } satisfies ParkReason)
@@ -151,7 +155,7 @@ export const make = Effect.gen(function* () {
     ({
       ...queueEntryOf(admission),
       reason: failingTriggerFilters(admission.subscription, admission.event)
-        .map((filter) => filterNames.get(filter) ?? filter)
+        .map((filter) => failureReasonOf(admission.event, filter) ?? filterNames.get(filter) ?? filter)
         .join(", "),
     }) satisfies WaitingItem;
   const registry = yield* WorkspaceRegistry;

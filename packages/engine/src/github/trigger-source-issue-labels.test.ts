@@ -172,6 +172,42 @@ describe("GitHub Trigger sources", () => {
     ),
   );
 
+  it.effect("reads the open blockers only of a blocked issue, and names them in its failure reason", () => {
+    const listOpenBlockerNumbers = vi.fn<GitHubClientService["listOpenBlockerNumbers"]>(() =>
+      Effect.succeed([1050, 1051]),
+    );
+    return Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const source = githubTrackerInstance(client, Effect.succeed(registryState));
+      const labelled = {
+        ...subscription("github.issue-has-label", "labelled", [{ id: "label", value: "needs-triage" }]),
+        catchUp: null,
+      };
+      const events = yield* source.observe([labelled]).pipe(Stream.take(2), Stream.runCollect);
+
+      assert.deepStrictEqual(
+        [...events].map(({ key, failureReasons }) => [key.id, failureReasons]),
+        [
+          [firstIssueId, []],
+          [secondIssueId, [{ filter: issueNotBlockedKey, reason: "blocked by #1050, #1051" }]],
+        ],
+      );
+      assert.deepStrictEqual(
+        listOpenBlockerNumbers.mock.calls.map(([, number]) => number),
+        [2],
+      );
+    }).pipe(
+      Effect.provide(
+        Layer.mock(GitHubClient, {
+          ...issueReads,
+          listOpenBlockerNumbers,
+          listIssues: () => Effect.succeed([issue(1), { ...issue(2), openBlockers: 2 }]),
+          listIssueEvents: () => Effect.succeed([]),
+        }),
+      ),
+    );
+  });
+
   it.effect("reads every open issue with a filtered Trigger's label, so an unblocked issue is seen", () => {
     const listIssues = vi.fn<GitHubClientService["listIssues"]>((_target, query) =>
       Effect.succeed(query?.label === "needs-triage" ? [issue(1)] : []),
@@ -243,7 +279,14 @@ describe("GitHub Trigger sources", () => {
       const result = yield* source.recheck?.(event, selected) ?? Effect.die("missing recheck");
 
       assert.deepStrictEqual(result, expected);
-    }).pipe(Effect.provide(Layer.mock(GitHubClient, { readIssue: () => Effect.succeed(read) }))),
+    }).pipe(
+      Effect.provide(
+        Layer.mock(GitHubClient, {
+          readIssue: () => Effect.succeed(read),
+          listOpenBlockerNumbers: () => Effect.succeed([]),
+        }),
+      ),
+    ),
   );
 
   it.effect("carries the trimmed issue title and its link on a label event", () =>

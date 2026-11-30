@@ -32,6 +32,11 @@ const IssueSchema = Schema.Struct({
   user: Schema.optional(Schema.NullOr(Schema.Struct({ login: Schema.String }))),
 });
 
+const BlockingIssueSchema = Schema.Struct({
+  number: Schema.Finite,
+  state: Schema.Union([Schema.Literal("open"), Schema.Literal("closed")]),
+});
+
 const GitHubIssueFieldSchema = Schema.Struct({
   id: GitHubIssueFieldId,
   name: TrimmedNonEmptyString,
@@ -177,6 +182,7 @@ export const actionsJobIdOf = (run: typeof CheckRunSchema.Type) =>
 
 const decodeIssues = Schema.decodeUnknownEffect(Schema.Array(IssueSchema));
 export const decodeIssue = Schema.decodeUnknownEffect(IssueSchema);
+export const decodeBlockingIssues = Schema.decodeUnknownEffect(Schema.Array(BlockingIssueSchema));
 export const decodeSearchIssues = Schema.decodeUnknownEffect(SearchIssuesSchema);
 export const decodeIssueFields = Schema.decodeUnknownEffect(Schema.Array(GitHubIssueFieldSchema));
 export const decodeAuthenticatedUser = Schema.decodeUnknownEffect(AuthenticatedUserSchema);
