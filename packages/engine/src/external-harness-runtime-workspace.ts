@@ -53,6 +53,9 @@ const mcpWorkspaceProjection = (request: ExternalHarnessResolvedRequest) => {
   return { secretValues, skills };
 };
 
+const accessSecretValues = (request: ExternalHarnessResolvedRequest) =>
+  Object.fromEntries([...request.access.secrets].map(([name, value]) => [name, Redacted.value(value)]));
+
 const resolvedSecretValues = (secrets: Secrets) =>
   Object.keys(secrets).length === 0 ? {} : resolveAllSecrets(secrets);
 
@@ -64,6 +67,7 @@ export const harnessWorkspace = <Adapter extends AnyTextAdapter>(
   const secretValues = {
     ...resolvedSecretValues(request.authentication.secrets),
     ...mcp.secretValues,
+    ...accessSecretValues(request),
   };
   return {
     ...preparedWorkspace,

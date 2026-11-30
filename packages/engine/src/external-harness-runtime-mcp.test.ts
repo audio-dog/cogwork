@@ -18,6 +18,7 @@ import {
   request,
   runtimeCapabilities,
   terminalEvents,
+  ungrantedAccess,
 } from "./external-harness-runtime-fixtures";
 import { mcpBearerEnvironmentName } from "./external-harness-runtime-workspace";
 import { make } from "./harness";
@@ -104,6 +105,7 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
             .run({
               plan,
               session: freshSession,
+              access: ungrantedAccess,
               mcpCredentials: new Map([
                 ["local:repo/mcp/linear.api", Redacted.make(`${version}-dot-bearer`)],
                 ["local:repo/mcp/linear-api", Redacted.make(`${version}-dash-bearer`)],
@@ -210,6 +212,7 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
           .run({
             plan,
             session: freshSession,
+            access: ungrantedAccess,
             mcpCredentials: new Map([["local:repo/mcp/linear.api", Redacted.make("native-bearer")]]),
           })
           .pipe(Stream.runDrain);
@@ -251,7 +254,7 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
         });
 
         const error = yield* harness
-          .run({ plan, session: freshSession, mcpCredentials: new Map() })
+          .run({ plan, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
           .pipe(Stream.runDrain, Effect.flip);
 
         assert.strictEqual(error.reason, "credential");

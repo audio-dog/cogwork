@@ -53,7 +53,7 @@ export const runner: HarnessRunner = {
     authenticationModes: ["host"],
     session: { affinity: "portable", fork: false, humanAttach: false },
     structuredOutput: "native",
-    policyFidelity: "exact",
+    policyFidelity: { commands: "exact", network: "exact" },
     fileEventFidelity: "absent",
     usageQuality: "none",
     readinessDiagnostics: false,

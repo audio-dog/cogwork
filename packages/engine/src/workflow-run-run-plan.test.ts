@@ -245,6 +245,48 @@ describe("WorkflowRun", () => {
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
+  it.effect("parks a github grant before launch when the Workspace has no GitHub Connection", () =>
+    Effect.gen(function* () {
+      const launches = yield* Ref.make(0);
+      const unconnectedWorkspace: RegisteredWorkspace = {
+        source: "test",
+        repository: "owner/repo",
+        contributions: [],
+        config: yield* Schema.decodeEffect(WorkspaceConfig)({
+          id: "repo",
+          displayName: "repo",
+          checkoutPath: "/repo",
+          issueTracker: { type: "github" },
+        }),
+      };
+      const grantedDocument = WorkflowDocument.make({
+        ...document,
+        operations: document.operations.map((candidate) => ({ ...candidate, connections: ["github"] })),
+      });
+      const { runner, coordination } = yield* testProgram(
+        [],
+        {
+          registry: { ...emptyRegistry, workspaces: [unconnectedWorkspace] },
+          run: () => Stream.fromEffect(Ref.update(launches, (count) => count + 1)).pipe(Stream.drain),
+        },
+        workflowServiceWith(grantedDocument),
+      );
+
+      yield* runner.execute({
+        ...admission,
+        event: { ...admission.event, workspace: decodeWorkspace("repo") },
+      });
+
+      assert.strictEqual(yield* Ref.get(launches), 0);
+      assert.deepStrictEqual(yield* (yield* RunLedger).listRuns(1), []);
+      assert.deepStrictEqual((yield* Ref.get(coordination.parks)).at(-1)?.reason, {
+        _tag: "PlanRejected",
+        reason: "the Operation grants the github Connection, but Workspace repo has no github Connection",
+        entry: admission.event.entry,
+      });
+    }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
   it.effect("adds the pull request tool and rejects a head change after its read", () =>
     Effect.gen(function* () {
       const pullReads = yield* Ref.make(0);

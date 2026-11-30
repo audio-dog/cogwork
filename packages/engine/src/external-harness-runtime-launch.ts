@@ -171,6 +171,7 @@ const resolvedRequest = Effect.fn("ExternalHarnessRuntime.resolveRequest")(funct
     selection: { model: request.plan.harness.model, options: request.plan.harness.options },
     authentication,
     policy: request.plan.harness.profile,
+    access: request.access,
     instructions: request.plan.instructions,
     operatingInstructions: request.plan.operatingInstructions,
     mcp: resolvedMcpSkills(request),
