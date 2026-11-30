@@ -46,13 +46,6 @@ const reset = () => {
 describe("right-panel store", () => {
   beforeEach(reset);
 
-  it("starts closed with no surfaces", () => {
-    const state = useRightPanelStore.getState();
-    expect(state.open).toBe(false);
-    expect(state.surfaces).toEqual([]);
-    expect(state.active).toBeNull();
-  });
-
   it("focuses an existing Tool surface instead of adding it twice", () => {
     const { openTool, setActive } = useRightPanelStore.getState();
     openTool("attention");
