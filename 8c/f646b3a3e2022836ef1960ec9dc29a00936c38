@@ -1,0 +1,33 @@
+apps/desktop/src/renderer/src/components/feed.tsx
+  s_7efbfde54eb962::t_5de15be1518621 8,21,447
+apps/desktop/src/renderer/src/components/harness-alerts.tsx
+  s_7efbfde54eb962::t_13bb1fc29d9c39 12,17,44,58
+apps/desktop/src/renderer/src/components/nav-sidebar.tsx
+  s_7efbfde54eb962::t_5585fe1777e02c 25,27,47,113
+apps/desktop/src/renderer/src/main.tsx
+  s_7efbfde54eb962::t_cbcce0934068e0 2
+apps/desktop/src/renderer/src/routes/settings/appearance.tsx
+  s_7efbfde54eb962::t_f6cd9543d59253 1
+apps/desktop/src/renderer/src/store/chrome.ts
+  s_7efbfde54eb962::t_1f2bf8531d2663 2,9
+apps/desktop/src/renderer/src/store/harness-alerts.ts
+  s_7efbfde54eb962::t_17cf817b75293b 1-3,5,7-13
+packages/ui/src/components/theme-provider.tsx
+  s_7efbfde54eb962::t_52bb152c13045c 136-137,211
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8cf646b3a3e2022836ef1960ec9dc29a00936c38",
+  "prompts": {},
+  "sessions": {
+    "s_7efbfde54eb962": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c2cfb934-edd9-44a7-875a-e5fd326a4771",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
