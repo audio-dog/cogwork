@@ -56,13 +56,13 @@ export const boundPullChunks = <A, E, R>(stream: Stream.Stream<A, E, R>) =>
   );
 
 export const daemonEventAtom = DaemonAtomRpc.runtime.pull(
-  Stream.unwrap(DaemonAtomRpc.use((client) => Effect.succeed(client("WatchEvents", undefined)))),
+  Stream.unwrap(DaemonAtomRpc.pipe(Effect.map((client) => client("WatchEvents", undefined)))),
   { disableAccumulation: true },
 );
 
 export const runActivityAtom = Atom.family((runId: RunId) =>
   DaemonAtomRpc.runtime.pull(
-    Stream.unwrap(DaemonAtomRpc.use((client) => Effect.succeed(client("WatchActivity", { id: runId })))).pipe(
+    Stream.unwrap(DaemonAtomRpc.pipe(Effect.map((client) => client("WatchActivity", { id: runId })))).pipe(
       boundPullChunks,
     ),
     { disableAccumulation: true },
