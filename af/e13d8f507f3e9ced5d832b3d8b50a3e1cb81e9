@@ -1,0 +1,21 @@
+packages/engine/src/operation-result.test.ts
+  s_098e9a24e0d513::t_201e9ec8a19377 51-58,104-110
+packages/engine/src/operation-result.ts
+  s_098e9a24e0d513::t_f5354d6ea4fb0b 39,51,61,76-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "afe13d8f507f3e9ced5d832b3d8b50a3e1cb81e9",
+  "prompts": {},
+  "sessions": {
+    "s_098e9a24e0d513": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e03ff4c8-c427-45de-a644-531d44053e37",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
