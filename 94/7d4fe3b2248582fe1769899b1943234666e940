@@ -1,0 +1,33 @@
+packages/engine/GLOSSARY-adapters.md
+  s_1d05a40ee37f0e::t_a0f0812bc9539e 10
+packages/engine/src/issue-tracker.ts
+  s_1d05a40ee37f0e::t_f5852bc7cd0b20 38-39
+packages/engine/src/tracker-trigger-source-reuse.test.ts
+  s_1d05a40ee37f0e::t_df045fbf3448de 25,27-29,36,49,66-68,108,111,138-142,149
+packages/engine/src/tracker-trigger-source.ts
+  s_b716c5b9ff2d0d::t_9f12f18ae48cef 108-112,114,116,171,212,295-297
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "947d4fe3b2248582fe1769899b1943234666e940",
+  "prompts": {},
+  "sessions": {
+    "s_1d05a40ee37f0e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aa9604c70cad6dd6e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b716c5b9ff2d0d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a1ae034b-4611-40ef-93c5-6b8068cd4ec6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
