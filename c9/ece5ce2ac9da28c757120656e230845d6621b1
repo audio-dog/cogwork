@@ -1,0 +1,19 @@
+packages/engine/src/run-completion.test.ts
+  s_ed7192d4a4d607::t_730660b7f3932c 82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c9ece5ce2ac9da28c757120656e230845d6621b1",
+  "prompts": {},
+  "sessions": {
+    "s_ed7192d4a4d607": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "146fda05-016b-41e1-b165-8c64f4ce3567",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
