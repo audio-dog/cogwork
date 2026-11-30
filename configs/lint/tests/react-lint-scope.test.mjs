@@ -4,16 +4,14 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
+import oxlintConfig from "../../../oxlint.config.ts";
 import { repoRoot } from "./rule-test-harness.mjs";
 
-// `no-use-effect.grit` stays scoped to current React packages to avoid a repository-wide Biome pass.
-// Widen its biome.json override when another package adopts React.
-test("the react plugin's scope covers every file that imports React", () => {
-  const biomeConfig = JSON.parse(readFileSync(path.join(repoRoot, "biome.json"), "utf8"));
-  const reactOverride = biomeConfig.overrides.find((override) =>
-    override.plugins?.some((plugin) => plugin.endsWith("no-use-effect.grit")),
-  );
-  const scopedPrefixes = reactOverride.includes.map((include) => include.replace(/\*+$/, ""));
+// The useEffect restriction is scoped to the current React packages. Widen its oxlint.config.ts
+// override when another package adopts React.
+test("the useEffect restriction's scope covers every file that imports React", () => {
+  const useEffectScope = oxlintConfig.overrides.find((override) => "no-restricted-imports" in override.rules);
+  const scopedPrefixes = useEffectScope.files.map((include) => include.replace(/\*+$/, ""));
 
   const tracked = spawnSync("git", ["ls-files", "*.ts", "*.tsx", "*.js", "*.jsx", "*.mjs", "*.cjs"], {
     cwd: repoRoot,

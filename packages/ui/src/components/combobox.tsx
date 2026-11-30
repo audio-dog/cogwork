@@ -3,7 +3,7 @@
 import { Combobox as ComboboxPrimitive } from "@base-ui/react";
 import { RiArrowDownSLine, RiCheckLine, RiCloseLine } from "@remixicon/react";
 import { cn } from "cn";
-import * as React from "react";
+import React from "react";
 
 import { Button } from "#components/button";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "#components/input-group";

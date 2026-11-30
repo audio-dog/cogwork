@@ -19,8 +19,8 @@ Other documents hold the other rules:
 - If a lint rule gives the wrong result, read the reason first. Then write a new rule that tests the
   correct condition.
 - Do not suppress a lint rule. Do not make its condition more narrow. Do not delete it.
-- `no-use-effect.grit` permits an inline suppression. Do not use that suppression. See
-  [React](#react).
+- The `useEffect` rules in `oxlint.config.ts` permit an inline suppression. Do not use that
+  suppression. See [React](#react).
 
 ## Comments
 
