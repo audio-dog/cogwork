@@ -1,0 +1,19 @@
+apps/cli/src/start-over-command.ts
+  s_e140c37af27787::t_22f4952b89bb2b 50,54,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5f05f6ebed61df36b1449c88407f3d3b4c7b5258",
+  "prompts": {},
+  "sessions": {
+    "s_e140c37af27787": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b079e9e9-45d1-4158-95a9-3ba5c8d4a190",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
