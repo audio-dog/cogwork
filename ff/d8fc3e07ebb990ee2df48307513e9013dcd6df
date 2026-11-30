@@ -1,0 +1,45 @@
+packages/engine/GLOSSARY-adapters.md
+  s_b716c5b9ff2d0d::t_c724cd1405bfcc 10
+packages/engine/src/github/host.ts
+  s_2061e3107929f6::t_9824369f304143 167-180,201,205,222,276-283
+packages/engine/src/issue-tracker-router.test.ts
+  s_b716c5b9ff2d0d::t_5327d75b77c4aa 208
+packages/engine/src/issue-tracker-router.ts
+  s_b716c5b9ff2d0d::t_54dbc04b5ab9a2 23
+packages/engine/src/issue-tracker.ts
+  s_b716c5b9ff2d0d::t_b32d75f60b94b9 37-44,179-180
+packages/engine/src/linear/host.ts
+  s_b716c5b9ff2d0d::t_a56e524fa6c5f9 249-256
+packages/engine/src/tracker-trigger-source-fixtures.ts
+  s_b716c5b9ff2d0d::t_e181018c2e9acd 1-105
+packages/engine/src/tracker-trigger-source-reuse.test.ts
+  s_b716c5b9ff2d0d::t_05c311fc5a37a8 1-168
+packages/engine/src/tracker-trigger-source.test.ts
+  s_b716c5b9ff2d0d::t_94bb9627c3a243 1,8,10-12,14-29
+packages/engine/src/tracker-trigger-source.ts
+  s_2061e3107929f6::t_68b5c09f7b9b57 52,90-118,141,159-196,200,209-212,218-219,221,223-225,232,237,252,256,262,264-267,281,284,287-290,296-300,310,317-322,330
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ffd8fc3e07ebb990ee2df48307513e9013dcd6df",
+  "prompts": {},
+  "sessions": {
+    "s_2061e3107929f6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d1f03d14-6189-4e53-a57d-d5399daaa065",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b716c5b9ff2d0d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a1ae034b-4611-40ef-93c5-6b8068cd4ec6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
