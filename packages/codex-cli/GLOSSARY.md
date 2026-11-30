@@ -62,11 +62,14 @@ the worktree-confinement boundary.
 _Avoid_: Local-process isolation, danger-full-access
 
 **Connection-gated network**:
-Codex network (`sandbox_workspace_write.network_access`) is on only when the Run has a `github`
-grant, and `GH_TOKEN` reaches Codex only through that grant. Codex has no domain list, so network is
-on or off and the descriptor reports `policyFidelity.network: "profile-only"`. Codex reads the
-network switch only under `workspace-write`: Codex `read-only` blocks the network too, so a
-`read-only` Run with a grant gets `GH_TOKEN` but cannot reach GitHub.
+Codex network (`sandbox_workspace_write.network_access`) is on only when a Connection grant gives the
+Run allowed domains; today only the `github` grant does. `GH_TOKEN` reaches Codex only through that
+grant. Codex permission profiles carry a domain list, but the adapter always sends `--sandbox`, and
+Codex then ignores permission profiles. So network is on or off for every host, and the descriptor
+reports `policyFidelity.network: "profile-only"`. Codex reads the network switch only under
+`workspace-write`: Codex `read-only` blocks the network too, so a `read-only` Run with a grant gets
+`GH_TOKEN` but cannot reach GitHub. The gate covers the commands that Codex runs in its Sandbox.
+Codex Hooks run outside that Sandbox (ADR 0023), so a Hook keeps the network.
 _Avoid_: Codex domain allowlist, host `gh` login
 
 **Unenforced command rules**:
