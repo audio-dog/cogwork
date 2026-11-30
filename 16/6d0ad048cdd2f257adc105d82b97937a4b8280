@@ -1,0 +1,19 @@
+packages/contracts/src/workspace.test.ts
+  s_7efbfde54eb962::t_f4d335d35dbe97 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "166d0ad048cdd2f257adc105d82b97937a4b8280",
+  "prompts": {},
+  "sessions": {
+    "s_7efbfde54eb962": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c2cfb934-edd9-44a7-875a-e5fd326a4771",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
