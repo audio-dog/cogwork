@@ -4,6 +4,6 @@ import { runStatusLabel } from "./run-status";
 
 describe("runStatusLabel", () => {
   it("names an engine pull request decline", () => {
-    expect(runStatusLabel.declined).toBe("PR creation declined");
+    expect(runStatusLabel.declined).toBe("Declined");
   });
 });

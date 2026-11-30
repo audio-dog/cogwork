@@ -16,6 +16,7 @@ import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
 import { Coordination } from "./coordination";
+import type { HarnessError } from "./harness";
 import {
   failureDetail,
   RefusedResult,
@@ -269,6 +270,17 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
     return yield* failAttempt(admission, claimed, work, refusalForPerson(refusal), status);
   });
 
+  const declineLaunch = (claimed: Ref.Ref<ClaimState>, run: RunId, failure: HarnessError) =>
+    settleClaimed(claimed, "declined").pipe(
+      Effect.andThen(
+        Effect.logWarning("Harness launch precondition failed; the next poll checks again", {
+          run,
+          reason: failure.message,
+        }),
+      ),
+      Effect.map(() => "waiting" as const),
+    );
+
   const refusePlan = (
     admission: TriggerAdmission,
     claimed: Ref.Ref<ClaimState>,
@@ -412,6 +424,7 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
     skipNoLongerMatching,
     rejectPlan,
     refuseResult,
+    declineLaunch,
     refusePreparation,
     recoverClaimed,
     settleCompletion,
