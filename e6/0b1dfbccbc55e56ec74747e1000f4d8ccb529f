@@ -1,0 +1,26 @@
+apps/desktop/package.json
+  h_46518a29d4dd91 48
+apps/desktop/src/renderer/src/components/open-item-field.test.tsx
+  h_46518a29d4dd91 4,6,14,56-59,62,67,70,83,88,92,100,110,115,119
+apps/desktop/src/renderer/src/components/right-panel.test.tsx
+  h_46518a29d4dd91 1-2,4,6,11-12,16-20
+apps/desktop/src/renderer/src/store/harness-alerts.ts
+  h_46518a29d4dd91 4
+apps/desktop/src/renderer/src/store/local-storage-runtime.ts
+  h_46518a29d4dd91 1-4
+apps/desktop/src/renderer/src/store/right-panel.test.ts
+  h_46518a29d4dd91 3,6,8-12,15-17,30,37-43,50,57,63,69,77,81,89,93,97,103-104,111,116,122,126,130,135-136,140,143,149,153,155,159,163,169,175,179,185,191,196,203,205,207,213,217,223,227,244,246,253-318
+apps/desktop/src/renderer/src/store/right-panel.ts
+  h_46518a29d4dd91 3-7,142-145,148,151-185,189-236
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e60b1dfbccbc55e56ec74747e1000f4d8ccb529f",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
