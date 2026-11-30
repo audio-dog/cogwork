@@ -1,0 +1,19 @@
+packages/codex-cli/GLOSSARY.md
+  s_488f20fd40f0cf::t_ffa57f6118544f 65-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "119eaec796ee778b5f155711b23a2e49fc11cdb2",
+  "prompts": {},
+  "sessions": {
+    "s_488f20fd40f0cf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5bb063b6-c5f1-49e3-9a6f-682523275f10",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
