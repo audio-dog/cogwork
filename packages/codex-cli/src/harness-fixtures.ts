@@ -86,14 +86,26 @@ interface RequestOverrides {
   readonly mcpSkills?: ReadonlyArray<Harness.ResolvedMcpSkill>;
   readonly engineTools?: ReadonlyArray<AnyTool>;
   readonly subagents?: ReadonlyArray<RunPlanSubagent>;
+  readonly profile?: Harness.OperationPolicyProfile;
+  readonly githubToken?: string;
 }
 
 const projectedMcpName = (name: string, index: number) =>
   `test__${name.toLowerCase().replace(/[^a-z0-9_]+/g, "_")}__${index}`;
 
+const githubAccess = (token: string | undefined) =>
+  token === undefined
+    ? { connections: [], secrets: new Map(), allowedDomains: [] }
+    : {
+        connections: ["github" as const],
+        secrets: new Map([["GH_TOKEN", Redacted.make(token)]]),
+        allowedDomains: ["github.com"],
+      };
+
 const makeRequest = (overrides: RequestOverrides): Harness.HarnessRequest => {
   const operation = overrides.operation ?? "operate";
-  const profile = "full" as const;
+  const profile = overrides.profile ?? "full";
+  const github = githubAccess(overrides.githubToken);
   const mcpSkills = overrides.mcpSkills ?? [];
   const structuredOutput = { type: "object" as const };
   const mcp = mcpSkills.map((server, index) => ({
@@ -127,7 +139,7 @@ const makeRequest = (overrides: RequestOverrides): Harness.HarnessRequest => {
       hooks: [],
       middleware: ["sandbox"],
       structuredOutput,
-      connections: [],
+      connections: github.connections,
       messages: [{ role: "user", content: overrides.prompt ?? "implement the issue" }],
       workContext: {
         reference: { workItem: workItemId, url: null },
@@ -144,7 +156,7 @@ const makeRequest = (overrides: RequestOverrides): Harness.HarnessRequest => {
         workspace: overrides.checkoutPath,
         policy: profile,
         commands: { allow: [], deny: [] },
-        connections: [],
+        connections: github.connections,
       },
       persistence: { sessionKind: "opaque-handle" },
       provenance: {
@@ -157,7 +169,11 @@ const makeRequest = (overrides: RequestOverrides): Harness.HarnessRequest => {
     }),
     session: overrides.session === undefined ? freshSession : overrides.session,
     ...(overrides.engineTools ? { engineTools: overrides.engineTools } : {}),
-    access: { policy: Tools.policyForProfile(profile), secrets: new Map(), allowedDomains: [] },
+    access: {
+      policy: Tools.policyForProfile(profile),
+      secrets: github.secrets,
+      allowedDomains: github.allowedDomains,
+    },
     mcpCredentials: new Map(
       mcpSkills.flatMap((server, index) =>
         server.bearer ? ([[`test/mcp/${index}`, server.bearer]] as const) : [],
@@ -309,15 +325,6 @@ const structuredCapture = (events: ReadonlyArray<Harness.AgUiEvent>) => {
   return Schema.decodeUnknownEffect(Capture)(summary);
 };
 
-const operationCapture = (operation: string, events: ReadonlyArray<Harness.AgUiEvent>) => {
-  const object = structuredCompletions(events)[0]?.object;
-  if (typeof object !== "object" || object === null) {
-    return Effect.die(new Error(`fake Codex emitted no ${operation} structured result`));
-  }
-  const value = Reflect.get(object, "summary");
-  return Schema.decodeUnknownEffect(Capture)(value);
-};
-
 const runInRepository = (
   harness: Harness.HarnessService,
   handle: SandboxHandle,
@@ -329,18 +336,6 @@ const runInRepository = (
       harness.run(makeRequest({ checkoutPath, session: freshSession, ...overrides })),
     );
   });
-
-const runOperation = (harness: Harness.HarnessService, operation: string) =>
-  createSandbox().pipe(
-    Effect.flatMap((handle) =>
-      runInRepository(harness, handle, {
-        operation,
-        session: Schema.decodeSync(SessionId)(`session-codex-${operation}`),
-      }),
-    ),
-    Effect.flatMap((events) => operationCapture(operation, events)),
-    Effect.map((capture) => [operation, capture] as const),
-  );
 
 const authenticatedMcp = (secret: string): ReadonlyArray<Harness.ResolvedMcpSkill> => [
   {
@@ -370,13 +365,11 @@ export {
   makeRequest,
   makeTestAdapter,
   name,
-  operationCapture,
   projectedMcpName,
   resumedSession,
   runId,
   runInRepository,
   runner,
-  runOperation,
   sessionHandles,
   sessionStore,
   sourceWrapperPath,

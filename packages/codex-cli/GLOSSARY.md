@@ -48,16 +48,10 @@ available. It is the opt-in compatibility probe for the pinned adapter and the i
 _Avoid_: Daemon startup check, provider fallback
 
 **Unattended runtime policy**:
-Every Run uses Codex `workspace-write`, so native file changes stay in the prepared Worktree.
+A `full` Run uses Codex `workspace-write`, so native file changes stay in the prepared Worktree. A
+`read-only` Run uses Codex `read-only`, so Codex blocks its file writes.
 A registered Workspace's ambient Codex Hooks are trusted for the Run. The grant is invocation-wide,
 so the operator's enabled Codex Hooks run too; see ADR 0023.
-Codex's `read-only` mode denies the network as well as the disk, and the switch that reopens it
-(`sandbox_workspace_write.network_access`) is read only under `workspace-write`; a permission
-profile would separate the two, but `codex exec` refuses one beside the `--sandbox` argument the
-adapter always sends. A read-only Run therefore keeps the Issue tracker its triage Operation reads
-and loses its native write ban, which is why this Harness reports `policyFidelity: "none"`. The
-Operation's own instructions carry the ban instead. Claude Code denies the write tools by name, so
-the inequality is Codex's alone.
 The descriptor also grants linked Worktrees the Git paths their own commits need — their Worktree
 entry plus the common directory's `objects`, `refs`, `logs`, and its packed-ref files — with Codex `--add-dir`. The common
 directory itself stays ungranted, and neither a read-only Run nor a checkout that owns its Git
@@ -66,6 +60,26 @@ Codex CLI owns authentication through its host login; Cogwork's credential store
 The local-process provider only starts Codex on the trusted Runtime Host; Codex's native Sandbox is
 the worktree-confinement boundary.
 _Avoid_: Local-process isolation, danger-full-access
+
+**Connection-gated network**:
+Codex network (`sandbox_workspace_write.network_access`) is on only when a Connection grant gives the
+Run allowed domains; today only the `github` grant does. `GH_TOKEN` reaches Codex only through that
+grant. Codex permission profiles carry a domain list, but the adapter always sends `--sandbox`, and
+Codex then ignores permission profiles. So network is on or off for every host, and the descriptor
+reports `policyFidelity.network: "profile-only"`. Codex reads the network switch only under
+`workspace-write`: Codex `read-only` blocks the network too, so a `read-only` Run with a grant gets
+`GH_TOKEN` but cannot reach GitHub. The gate covers the commands that Codex runs in its Sandbox.
+Codex Hooks run outside that Sandbox (ADR 0023), so a Hook keeps the network.
+_Avoid_: Codex domain allowlist, host `gh` login
+
+**Unenforced command rules**:
+Codex does not enforce the Run's command rules, the hard-deny list included, so the descriptor
+reports `policyFidelity.commands: "none"`. Codex execpolicy rules are the only native command deny,
+and they do not fit: Codex loads them only from `.rules` files in its config folders (the operator's
+`CODEX_HOME`, the repository's `.codex`) or from managed requirements, with no per-launch argument;
+and a rule matches an argv prefix, not the glob patterns of the hard-deny list. Rendering them would
+write into the operator's Codex home or the prepared Worktree.
+_Avoid_: Codex command deny, projected rules file
 
 **Native MCP projection**:
 The descriptor declares native MCP projection and maps each resolved MCP server from the request

@@ -27,7 +27,6 @@ import {
   name,
   runInRepository,
   runner,
-  runOperation,
   sourceWrapperPath,
   structuredCapture,
 } from "./harness-fixtures";
@@ -106,7 +105,7 @@ describe("codexRunner configuration", { timeout: 30_000 }, () => {
         authenticationModes: ["host"],
         session: { affinity: "runtime-host", fork: false, humanAttach: "codex-cli" },
         structuredOutput: "native",
-        policyFidelity: { commands: "none", network: "none" },
+        policyFidelity: { commands: "none", network: "profile-only" },
         fileEventFidelity: "best-effort",
         usageQuality: "metered",
         journal: true,
@@ -308,22 +307,30 @@ describe("codexRunner configuration", { timeout: 30_000 }, () => {
       ),
     );
 
-    it.effect("keeps every Operation on a networked Codex Sandbox", () =>
+    it.effect("opens Codex network and GH_TOKEN only to a GitHub grant, in the profile's Sandbox mode", () =>
       Effect.scoped(
         Effect.gen(function* () {
           const executable = yield* fakeCodexWithRepositoryHooks();
           const harness = Harness.make([runner({ codexExecutable: executable })]);
-          const captures = yield* Effect.forEach(
-            ["operate", "verify"],
-            (operation) => runOperation(harness, operation),
-            { concurrency: "unbounded" },
+          const launches = [
+            { profile: "full", githubToken: undefined, sandbox: "workspace-write" },
+            { profile: "full", githubToken: "granted-gh-token", sandbox: "workspace-write" },
+            { profile: "read-only", githubToken: "granted-gh-token", sandbox: "read-only" },
+          ] as const;
+          const captures = yield* Effect.forEach(launches, (launch) =>
+            createSandbox().pipe(
+              Effect.flatMap((handle) => runInRepository(harness, handle, launch)),
+              Effect.flatMap(structuredCapture),
+              Effect.map((capture) => [launch, capture] as const),
+            ),
           );
 
-          captures.forEach(([, capture]) => {
+          captures.forEach(([launch, capture]) => {
+            const granted = launch.githubToken !== undefined;
+            assert.strictEqual(capture.args[capture.args.indexOf("--sandbox") + 1], launch.sandbox);
+            assert.include(capture.args, `sandbox_workspace_write.network_access=${granted}`);
+            assert.strictEqual(capture.hasGhToken, granted);
             assert.include(capture.args, "--dangerously-bypass-hook-trust");
-            assert.include(capture.args, "workspace-write");
-            assert.notInclude(capture.args.join("\n"), "read-only");
-            assert.include(capture.args, "sandbox_workspace_write.network_access=true");
             assert.include(capture.args, 'approval_policy="never"');
             assert.notInclude(capture.args.join("\n"), "danger-full-access");
           });
