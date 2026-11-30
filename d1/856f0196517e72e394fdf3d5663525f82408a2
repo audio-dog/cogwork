@@ -1,0 +1,25 @@
+apps/desktop/src/renderer/src/components/feed.tsx
+  s_098e9a24e0d513::t_70fc6977598e9c 278,286
+packages/engine/src/trigger-observation-admission.ts
+  s_098e9a24e0d513::t_9d45ea01ad1f15 62,67
+packages/engine/src/trigger-observation-subscriptions.ts
+  s_098e9a24e0d513::t_15d476fd58fae5 7-9,11
+packages/engine/src/trigger-observation.ts
+  s_098e9a24e0d513::t_90d806f3744106 38,44,153,447
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d1856f0196517e72e394fdf3d5663525f82408a2",
+  "prompts": {},
+  "sessions": {
+    "s_098e9a24e0d513": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e03ff4c8-c427-45de-a644-531d44053e37",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
