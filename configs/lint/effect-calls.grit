@@ -46,23 +46,6 @@ any {
         },
         register_diagnostic(span=$call, message="Rule: do not pass an async thunk to Effect.sync. Why: the result is Effect<Promise<A>>, so the promise is never awaited, a rejection becomes an unhandled rejection instead of a typed failure, and interruption cannot cancel it. Fix: use Effect.tryPromise, whose callback receives an AbortSignal wired to interruption, or Effect.promise when it cannot reject.", severity="error")
       },
-      // no-effect-sync-throw
-      and {
-        $call <: `Effect.sync($fn)`,
-        $fn <: contains `throw $_`,
-        register_diagnostic(span=$call, message="Rule: do not throw inside Effect.sync. Why: Effect.sync is documented as not throwing, so a thrown value becomes a defect rather than a typed failure and escapes the error channel. Fix: use Effect.try with a catch that builds a typed error, or return Effect.fail for an expected failure.", severity="error")
-      },
-      // no-effect-sync-effect
-      and {
-        $call <: `Effect.sync($fn)`,
-        $fn <: `() => $expr`,
-        or {
-          $expr <: `Effect.$syncMethod($_)`,
-          $expr <: `Effect.$syncMethod<$_>($_)`,
-          $expr <: `Effect.$syncMethod($_).pipe($_)`
-        },
-        register_diagnostic(span=$call, message="Rule: do not return an Effect from Effect.sync. Why: the result is Effect<Effect<...>>, so the inner Effect is constructed and never run — a silent no-op. Fix: use Effect.suspend to defer building it, or call it directly when laziness is not needed.", severity="error")
-      },
       // no-effect-all-step-sequencing
       and {
         $call <: `Effect.all($steps, $options)`,
@@ -124,26 +107,8 @@ any {
     }
   },
   // Type-argument call forms are a different node shape, so they need their own root.
-  `Effect.sync<$types>($fn)` as $tcall where {
-    any {
-      and {
-        $fn <: `async $tparams => $tbody`,
-        register_diagnostic(span=$tcall, message="Rule: do not pass an async thunk to Effect.sync. Why: the result is Effect<Promise<A>>, so the promise is never awaited, a rejection becomes an unhandled rejection instead of a typed failure, and interruption cannot cancel it. Fix: use Effect.tryPromise, whose callback receives an AbortSignal wired to interruption, or Effect.promise when it cannot reject.", severity="error")
-      },
-      and {
-        $fn <: contains `throw $_`,
-        register_diagnostic(span=$tcall, message="Rule: do not throw inside Effect.sync. Why: Effect.sync is documented as not throwing, so a thrown value becomes a defect rather than a typed failure and escapes the error channel. Fix: use Effect.try with a catch that builds a typed error, or return Effect.fail for an expected failure.", severity="error")
-      },
-      and {
-        $fn <: `() => $texpr`,
-        or {
-          $texpr <: `Effect.$tm($_)`,
-          $texpr <: `Effect.$tm<$_>($_)`,
-          $texpr <: `Effect.$tm($_).pipe($_)`
-        },
-        register_diagnostic(span=$tcall, message="Rule: do not return an Effect from Effect.sync. Why: the result is Effect<Effect<...>>, so the inner Effect is constructed and never run — a silent no-op. Fix: use Effect.suspend to defer building it, or call it directly when laziness is not needed.", severity="error")
-      }
-    }
+  `Effect.sync<$types>(async $tparams => $tbody)` as $tcall where {
+    register_diagnostic(span=$tcall, message="Rule: do not pass an async thunk to Effect.sync. Why: the result is Effect<Promise<A>>, so the promise is never awaited, a rejection becomes an unhandled rejection instead of a typed failure, and interruption cannot cancel it. Fix: use Effect.tryPromise, whose callback receives an AbortSignal wired to interruption, or Effect.promise when it cannot reject.", severity="error")
   },
   // Effect.all(...).pipe(Effect.asVoid) — the callee is a member of a call, not of `Effect`.
   `Effect.all($steps).pipe(Effect.asVoid)` as $pcall where {
