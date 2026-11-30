@@ -1,0 +1,21 @@
+packages/engine/operating-instructions/follow-up-agent/INSTRUCTIONS.md
+  s_b3b5971ea6e327::t_f5e5197b8d6822 69
+packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md
+  s_b3b5971ea6e327::t_8f6855e23430e7 49,92-93,97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1e31f7636bbd98f9476e4c970c0928cac74a2035",
+  "prompts": {},
+  "sessions": {
+    "s_b3b5971ea6e327": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c0b5b541-b032-488c-9741-4417569e2963",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
