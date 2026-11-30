@@ -309,7 +309,7 @@ export const make = Effect.gen(function* () {
     const decoded = acceptOperationResult({
       event: Option.getOrUndefined(eventsExit.value),
       schema: resultSchema,
-      capabilities: harness.capabilities(selectedHarness),
+      structuredOutput: harness.capabilities(selectedHarness)?.structuredOutput,
     });
     if (Result.isFailure(decoded)) return yield* refuseResult(admission, claimed, accepted, decoded.failure);
 
