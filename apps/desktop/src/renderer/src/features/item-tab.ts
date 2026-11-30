@@ -1,16 +1,20 @@
-import type {
-  BoardItem,
-  PrSummary,
-  RunId,
-  RunStatus,
-  RunSubject,
-  RunSummary,
-  WorkItemId,
-  WorkspaceId,
+import {
+  type Board,
+  type BoardItem,
+  keyOf,
+  type PrSummary,
+  type RunId,
+  type RunStatus,
+  type RunSubject,
+  type RunSummary,
+  type WorkflowPark,
+  type WorkItemId,
+  type WorkspaceId,
 } from "@cogwork/contracts";
 
-import { type OperationRun, workItemLabel } from "./feed";
+import { type OperationRun, runsForItem, workItemLabel } from "./feed";
 import { runStatusLabel } from "./run-status";
+import { type ParkTag, parkTagLabel } from "./workflow-parks";
 
 export type StateTone = "live" | "ready" | "muted";
 
@@ -112,3 +116,40 @@ export const selectedRunForItem = (
   workspace: WorkspaceId,
   workItem: WorkItemId,
 ) => (selectedRun?.workspace === workspace && selectedRun.workItem === workItem ? selectedRun : null);
+
+const parkTags = {
+  Stuck: "stuck",
+  Exhausted: "exhausted",
+  HopCap: "hop-cap",
+  MissingOperation: "missing-operation",
+  PlanRejected: "plan-rejected",
+  WriteFailed: "write-failed",
+  DraftOutcomeUnknown: "draft-outcome-unknown",
+  NoWorkspaceRecognized: "no-workspace-recognized",
+  WorktreeBlocked: "worktree-blocked",
+  AwaitingApproval: "awaiting-approval",
+  HandedToYou: "handed-to-you",
+  Cancelled: "cancelled",
+} satisfies Record<WorkflowPark["reason"]["_tag"], ParkTag>;
+
+export const queueStateOf = (
+  board: Board,
+  parks: readonly WorkflowPark[],
+  workspace: WorkspaceId,
+  workItem: WorkItemId,
+) => {
+  const isItem = (entry: { readonly workspace: WorkspaceId; readonly workItem: WorkItemId }) =>
+    entry.workspace === workspace && entry.workItem === workItem;
+  const running = runsForItem(board, workspace, workItem).some((run) => run.status === "running");
+  const queued = board.queue.queued.find(isItem);
+  const waiting = board.queue.waiting.find(isItem);
+  const parkKey: string = workItem;
+  const park = parks.find(({ item }) => keyOf(item) === parkKey);
+  const state = [
+    running ? "Running" : null,
+    queued ? `Queued · place ${queued.place}` : null,
+    waiting ? `Waiting · ${waiting.reason}` : null,
+    park ? `Parked · ${parkTagLabel(parkTags[park.reason._tag])}` : null,
+  ].find((candidate) => candidate !== null);
+  return state ?? "Not admitted";
+};

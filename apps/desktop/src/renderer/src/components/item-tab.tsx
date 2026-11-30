@@ -7,12 +7,12 @@ import { ScrollArea } from "@cogwork/ui/components/scroll-area";
 import { Spinner } from "@cogwork/ui/components/spinner";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
-import { useAtom } from "@effect/atom-react";
+import { useAtom, useAtomValue } from "@effect/atom-react";
 import { RiArrowRightLine, RiFileList2Line, RiPulseLine, RiStopCircleLine } from "@remixicon/react";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import { createContext, type ReactNode, use, useState } from "react";
 
-import { cancelRunAtom } from "../daemon/atoms";
+import { cancelRunAtom, workflowAttentionAtom } from "../daemon/atoms";
 import { BoardResult, useBoard, useOperationName } from "../features/activity-session";
 import { daemonFailureMessage } from "../features/daemon-failure";
 import { boardItem, type OperationRun, runForItem, runsForItem, workItemLabel } from "../features/feed";
@@ -25,6 +25,7 @@ import {
   itemTabSubject,
   latestRunSubject,
   previousAttempts,
+  queueStateOf,
   resolveSubTab,
   type SubTab,
   type SubTabKey,
@@ -47,6 +48,7 @@ interface ItemTabState {
   readonly workspace: WorkspaceId;
   readonly workspaceLabel: string;
   readonly item: ItemTabSubject;
+  readonly queueState: string;
   readonly run: RunSummary | null;
   readonly attempts: readonly RunSummary[];
   readonly descriptor: ItemStateDescriptor;
@@ -93,6 +95,7 @@ function ItemTabProvider({
   workspace,
   workspaceLabel,
   item,
+  queueState,
   run,
   attempts,
   initialSubTab,
@@ -101,6 +104,7 @@ function ItemTabProvider({
   workspace: WorkspaceId;
   workspaceLabel: string;
   item: ItemTabSubject;
+  queueState: string;
   run: RunSummary | null;
   attempts: readonly RunSummary[];
   initialSubTab?: SubTabKey;
@@ -136,6 +140,7 @@ function ItemTabProvider({
           workspace,
           workspaceLabel,
           item,
+          queueState,
           run,
           attempts,
           descriptor,
@@ -299,6 +304,17 @@ function RunningAffordance({ run }: { run: RunSummary }) {
   );
 }
 
+function QueueState() {
+  const {
+    state: { queueState },
+  } = useItemTab();
+  return (
+    <Section title="Queue state">
+      <p className="text-xs">{queueState}</p>
+    </Section>
+  );
+}
+
 function PullRequestSummary({ pr }: { pr: PrSummary }) {
   return (
     <Section title="Pull request">
@@ -426,6 +442,7 @@ function MainBody() {
   return (
     <SubTabBody>
       <Header />
+      <QueueState />
       <ActionBar />
       {run?.status === "running" && <RunningAffordance run={run} />}
       {item.pr && <PullRequestSummary pr={item.pr} />}
@@ -496,9 +513,11 @@ function ItemGone() {
 
 export function ItemTab({ selection }: { selection: ItemSelection & { runId?: RunSummary["id"] } }) {
   const result = useBoard();
+  const attention = useAtomValue(workflowAttentionAtom);
   if (!BoardResult.$is("Success")(result)) return <ItemGone />;
 
   const { board } = result;
+  const parks = attention._tag === "Success" ? attention.value.parks : [];
   const entry = boardItem(board, selection.workspace, selection.workItem);
   const itemRuns = runsForItem(board, selection.workspace, selection.workItem);
   if (!entry && itemRuns.length === 0) return <ItemGone />;
@@ -518,6 +537,7 @@ export function ItemTab({ selection }: { selection: ItemSelection & { runId?: Ru
       workspace={selection.workspace}
       workspaceLabel={workspaceLabelById(board, selection.workspace)}
       item={subject}
+      queueState={queueStateOf(board, parks, selection.workspace, selection.workItem)}
       run={run}
       attempts={attempts}
       initialSubTab={selectedRun ? "run" : undefined}

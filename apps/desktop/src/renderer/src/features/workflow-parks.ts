@@ -195,7 +195,9 @@ const reasonSpecs: { readonly [Tag in ParkTag]: ReasonSpec<Tag> } = {
   },
 };
 
-export const reasonLabel = (item: ParkedItem) => reasonSpecs[item.reason.tag].label;
+export const parkTagLabel = (tag: ParkTag) => reasonSpecs[tag].label;
+
+export const reasonLabel = (item: ParkedItem) => parkTagLabel(item.reason.tag);
 
 export const byUrgency = (items: readonly ParkedItem[]) =>
   items.toSorted(

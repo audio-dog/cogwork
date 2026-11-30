@@ -1,8 +1,18 @@
-import { type BoardItem, RunSummary, WorkItemId, WorkspaceId } from "@cogwork/contracts";
+import {
+  applyDaemonEvent,
+  type Board,
+  type BoardItem,
+  initialBoard,
+  RunSummary,
+  SchedulerQueue,
+  WorkflowPark,
+  WorkItemId,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vitest";
 
-import { describeItemState, itemTabSubject, subTabsFor } from "./item-tab";
+import { describeItemState, itemTabSubject, queueStateOf, subTabsFor } from "./item-tab";
 
 const workItem = Schema.decodeSync(WorkItemId)("issue:acme:%237");
 
@@ -74,5 +84,60 @@ describe("item tab subject", () => {
       tone: "live",
       running: true,
     });
+  });
+});
+
+describe("queue state", () => {
+  const acme = Schema.decodeSync(WorkspaceId)("acme");
+  const entry = { workspace: "acme", workItem, workflow: "triage", operation: "triage" };
+  const otherEntry = { ...entry, workItem: "issue:acme:%238" };
+  const withQueue = (board: Board, picture: Partial<typeof SchedulerQueue.Encoded>) =>
+    applyDaemonEvent(board, {
+      _tag: "QueueChanged",
+      emittedAtMillis: 1,
+      queue: Schema.decodeSync(SchedulerQueue)({ queued: [], waiting: [], ...picture }),
+    });
+  const withRun = (status: RunSummary["status"]) => ({
+    ...initialBoard,
+    runs: new Map([["run-1", run(status)]]),
+  });
+  const stuck = Schema.decodeUnknownSync(WorkflowPark)({
+    item: { _tag: "Issue", workspace: "acme", id: "#7" },
+    workflow: "triage",
+    publishedRevision: 1,
+    operation: "triage",
+    lineage: { root: workItem, parent: null, hop: 0 },
+    parentRun: null,
+    summary: "Tests fail",
+    changedSinceParked: false,
+    commands: ["hand-back"],
+    reason: { _tag: "Stuck", summary: "Tests fail" },
+    attempt: null,
+    parkedAtMillis: 1,
+    plan: null,
+  });
+  const queued = { queued: [{ place: 2, ...entry }] };
+  const waiting = { waiting: [{ ...entry, reason: "blocked by #1050" }] };
+
+  it.each([
+    ["a live Run first", withQueue(withRun("running"), queued), [stuck], "Running"],
+    ["its place in the queue", withQueue(withRun("succeeded"), queued), [stuck], "Queued · place 2"],
+    ["why it waits", withQueue(initialBoard, waiting), [stuck], "Waiting · blocked by #1050"],
+    ["its park reason", initialBoard, [stuck], "Parked · Stuck"],
+    [
+      "not admitted when no Trigger holds it",
+      withQueue(withRun("succeeded"), { queued: [{ place: 1, ...otherEntry }] }),
+      [],
+      "Not admitted",
+    ],
+  ])("shows %s", (_case, board, parks, expected) => {
+    expect(queueStateOf(board, parks, acme, workItem)).toBe(expected);
+  });
+
+  it("follows each new queue picture on the Board", () => {
+    const first = withQueue(initialBoard, queued);
+    const next = withQueue(first, waiting);
+    expect(queueStateOf(first, [], acme, workItem)).toBe("Queued · place 2");
+    expect(queueStateOf(next, [], acme, workItem)).toBe("Waiting · blocked by #1050");
   });
 });
