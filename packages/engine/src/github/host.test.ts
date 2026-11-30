@@ -192,3 +192,52 @@ describe("GitHub issue listing", () => {
     }),
   );
 });
+
+describe("GitHub park notices", () => {
+  it.effect("deletes only Cogwork's comments that carry a park notice marker", () =>
+    Effect.gen(function* () {
+      const deleted: Array<number> = [];
+      const comment = (id: number, body: string, authorLogin = "cogwork-bot"): RawIssueComment => ({
+        id,
+        authorLogin,
+        authorAssociation: "MEMBER",
+        body,
+        createdAtMillis: id,
+      });
+      const client = yield* GitHubClient.pipe(
+        Effect.provide(
+          Layer.mock(GitHubClient, {
+            authenticatedLogin: () => Effect.succeed("cogwork-bot"),
+            listTriggerComments: () =>
+              Effect.succeed([
+                comment(
+                  1,
+                  "Cogwork stopped work.\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A1000 -->",
+                ),
+                comment(
+                  2,
+                  "Plan posted.\n\n<!-- cogwork:write key=issue%3Agh%3A%25237%3Aimplement%3A1%3A0 -->",
+                ),
+                comment(3, "<!-- cogwork:agent-note --> park: noted"),
+                comment(4, "Please park this one."),
+                comment(
+                  5,
+                  "Cogwork stopped work.\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A2000 -->",
+                ),
+                comment(
+                  6,
+                  "Quoting it:\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A1000 -->",
+                  "maintainer",
+                ),
+              ]),
+            deleteComment: (_repo, commentId) => Effect.sync(() => deleted.push(commentId)),
+          }),
+        ),
+      );
+
+      yield* makeIssueActions(client).deleteParkNotices(workspace, issueId);
+
+      assert.deepStrictEqual(deleted, [1, 5]);
+    }),
+  );
+});

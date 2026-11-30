@@ -28,6 +28,7 @@ export const route = (github: IssueTrackerService, linear: IssueTrackerService):
     addLabels: (workspace, id, labels) => forWorkspace(workspace).addLabels(workspace, id, labels),
     removeLabel: (workspace, id, label) => forWorkspace(workspace).removeLabel(workspace, id, label),
     closeIssue: (workspace, id) => forWorkspace(workspace).closeIssue(workspace, id),
+    deleteParkNotices: (workspace, id) => forWorkspace(workspace).deleteParkNotices(workspace, id),
   };
 };
 

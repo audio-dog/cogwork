@@ -9,7 +9,7 @@ _Avoid_: Capability, Run Plan member (the two lists differ — Rules is a kind b
 
 **Connection**:
 The established, authenticated binding to one external system, keyed by **system and account** (`linear/acme`, `github/octocat`, `slack/TKHST7M4Z`) — engine-owned, and not a contribution kind. It is never the credential itself: its record lives in the Control store (id, system, account, status) and its secret or source marker in the Credential store, reaching a Run over a channel that is never persisted to the run ledger or event log. Both a Plugin's contributions and the Engine's own ports — the issue tracker, the source control provider — authenticate through one and reference it **by id**. A Plugin may *require* a Connection; it may never define one.
-Every **output action** acts through the person's Connection for its app, so a Workflow acts as the person.
+Every **output action** acts through the person's Connection for its app, so a Workflow acts as the person. A `full` Run whose Operation grants the Connection in `connections` also acts through it, with `gh` (engine ADR 0019).
 **A Connection has no Scope**, and reference is not scoping: it is machine-level, a workspace references one, and a repository can never connect or override one. One grant serves every port on one account. At connect time, the system itself has to accept the credential before anything is written. GitHub and Slack report the account from the accepted credential; a person never types it. Linear keeps its typed account. At run time, the Credential store acquires the current credential from the selected source. A refused connect or re-connect leaves the credential it would have replaced untouched. Removal cascades to each Plugin that requires it and leaves a bound workspace *dangling*; a grant revoked outside Cogwork is a readiness state, not a removal. See ADR 0017.
 _Avoid_: Plugin (a Plugin requires a Connection, never contains one), credential (that is the secret it holds), MCP server, contribution kind, provider key (that one buys inference, not access to the work), Integration, connector
 
@@ -52,5 +52,5 @@ A named agent definition available for delegation by a parent agent. It remains 
 _Avoid_: Tool, Harness, Operation
 
 **Sandbox policy**:
-The allow, ask, and deny rules governing Tools, file writes, and network access during a Run.
+The allow, ask, and deny rules governing Tools, file writes, commands, and network access during a Run: the permission profile's preset plus the Operation's `commands` rules. The hosts that a `connections` grant allows are a separate part of [Run access](../engine/GLOSSARY-sandbox.md).
 _Avoid_: Middleware, Harness execution boundary

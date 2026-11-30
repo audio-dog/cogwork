@@ -99,7 +99,16 @@ export interface IssueTrackerActionService {
     workspace: WorkspaceIssueTrackerBinding,
     itemId: WorkItemId,
   ) => Effect.Effect<void, IssueTrackerError>;
+  readonly deleteParkNotices: (
+    workspace: WorkspaceIssueTrackerBinding,
+    itemId: WorkItemId,
+  ) => Effect.Effect<void, IssueTrackerError>;
 }
+
+export const parkNoticeKeyPrefix = "park:";
+
+export const isParkNoticeMarker = ({ name, pairs }: { readonly name: string; readonly pairs: string }) =>
+  name === "write" && pairs.startsWith(`key=${encodeURIComponent(parkNoticeKeyPrefix)}`);
 
 /** Label and close writes carry no marker, so a repeated step reads the state instead. */
 export const convergeTrackerState = Effect.fn("IssueTracker.convergeState")(function* (
@@ -130,6 +139,7 @@ export const unsupportedWorkflowActions: IssueTrackerActionService = {
   addLabels: unavailableAction,
   removeLabel: unavailableAction,
   closeIssue: unavailableAction,
+  deleteParkNotices: unavailableAction,
 };
 
 const noAdapter = (workspace: WorkspaceIssueTrackerBinding) =>
