@@ -1,0 +1,19 @@
+packages/engine/src/github/provider.test.ts
+  s_488f20fd40f0cf::t_c5328e8395186a 73,84,125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "086af3e31526e24055bb9e54272c7237daf3574f",
+  "prompts": {},
+  "sessions": {
+    "s_488f20fd40f0cf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5bb063b6-c5f1-49e3-9a6f-682523275f10",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
