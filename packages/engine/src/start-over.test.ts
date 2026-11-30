@@ -1,27 +1,32 @@
 import {
   keyOf,
   LineageId,
+  WorkflowActionArtifact,
   WorkflowActionPlan,
   WorkItemId,
   type WorkItemRef,
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
+import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import { TestClock } from "effect/testing";
 
 import { makeControlStoreCoordination } from "./coordination-control-store";
 import { GitError } from "./git";
+import { IssueTrackerError } from "./issue-tracker";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import * as RunControl from "./run-control";
 import { RunLedger } from "./run-ledger";
 import { layerMemory as runLedgerLayer, record } from "./run-ledger-fixtures";
+import { emptyService, SourceControlProvider } from "./source-control";
 import { previewStartOver, startOver } from "./start-over";
 import { temporaryControlStoreLayer } from "./testing/temporary-control-store";
 import { plan } from "./workflow-action-plan-fixtures";
@@ -29,6 +34,7 @@ import {
   controlStoreLayer as actionPlanStoreLayer,
   WorkflowActionPlanStore,
 } from "./workflow-action-plan-store";
+import { memoryLayer as artifactStoreLayer, WorkflowArtifactStore } from "./workflow-artifact-store";
 import {
   decodeBranchName,
   recordedManagerLayer,
@@ -71,7 +77,58 @@ const itemGit = {
   divergence: { ahead: 2, behind: 1 },
 };
 
-const layerWith = (git: Parameters<typeof recordedManagerLayer>[0]) =>
+const itemPullRequest = {
+  number: 5,
+  url: "https://github.com/colonylabs/cogwork/pull/5",
+  headBranch: itemBranch,
+  baseBranch: "main",
+};
+
+const pullRequestArtifact = (
+  kind: WorkflowActionArtifact["kind"],
+  {
+    number = itemPullRequest.number,
+    item = issue,
+  }: { readonly number?: number; readonly item?: WorkItemRef } = {},
+) =>
+  Schema.decodeSync(WorkflowActionArtifact)({
+    kind,
+    workspace,
+    issue: `#${number}`,
+    url: `https://github.com/colonylabs/cogwork/pull/${number}`,
+    origin: {
+      item: keyOf(item),
+      workflow: "workflow",
+      attempt: "run-1",
+      writeKey: `write-${kind}-${number}-${keyOf(item)}`,
+      lineage: { root: keyOf(item), parent: null, hop: 0 },
+    },
+  });
+
+class SourceControlCalls extends Context.Service<SourceControlCalls, Ref.Ref<ReadonlyArray<string>>>()(
+  "@cogwork/engine/start-over.test/SourceControlCalls",
+) {
+  static readonly layer = Layer.effect(SourceControlCalls, Ref.make<ReadonlyArray<string>>([]));
+}
+
+const sourceControlLayer = (closeFailure: IssueTrackerError | null) =>
+  Layer.effect(
+    SourceControlProvider,
+    Effect.map(SourceControlCalls, (calls) => ({
+      ...emptyService,
+      resolvePullRequest: () => Ref.modify(calls, (all) => [itemPullRequest, [...all, "resolve"]]),
+      closePullRequest: (_workspace, pullRequest, comment) =>
+        closeFailure === null
+          ? Ref.update(calls, (all) => [...all, `close #${pullRequest.number}: ${comment}`])
+          : Effect.fail(closeFailure),
+      deleteRemoteBranch: (_workspace, branch) => Ref.update(calls, (all) => [...all, `delete ${branch}`]),
+    })),
+  ).pipe(Layer.provideMerge(SourceControlCalls.layer));
+
+const layerWith = (
+  git: Parameters<typeof recordedManagerLayer>[0],
+  closeFailure: IssueTrackerError | null = null,
+) =>
   Layer.mergeAll(
     actionPlanStoreLayer.pipe(Layer.provideMerge(temporaryControlStoreLayer)),
     runLedgerLayer,
@@ -84,6 +141,8 @@ const layerWith = (git: Parameters<typeof recordedManagerLayer>[0]) =>
       }),
     ),
     recordedManagerLayer(git),
+    artifactStoreLayer,
+    sourceControlLayer(closeFailure),
   );
 
 const testLayer = layerWith(itemGit);
@@ -287,18 +346,79 @@ describe("startOver", () => {
     }).pipe(Effect.provide(testLayer)),
   );
 
-  it.effect("previews the number of the item's Runs, its branch, and its commits that are not pushed", () =>
+  it.effect.each([
+    { artifacts: [], pullRequest: null },
+    {
+      artifacts: [pullRequestArtifact("PullRequestOpened")],
+      pullRequest: { number: 5, url: "https://github.com/colonylabs/cogwork/pull/5" },
+    },
+  ])(
+    "previews the item's Runs, its branch, its commits that are not pushed, and pull request $pullRequest.number",
+    ({ artifacts, pullRequest }) =>
+      Effect.gen(function* () {
+        yield* seed(issue);
+        yield* seed(otherIssue);
+        yield* (yield* RunLedger).insertRun(runOf(issue, "second-run"));
+        yield* Effect.forEach(artifacts, (yield* WorkflowArtifactStore).record);
+
+        assert.deepStrictEqual(yield* previewStartOver({ item: issue }), {
+          runs: 2,
+          branch: itemBranch,
+          unpushedCommits: 2,
+          pullRequest,
+        });
+      }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.effect.each([
+    {
+      case: "closes the pull request that Cogwork opened for the item, with a comment, and deletes its remote branch",
+      artifacts: [pullRequestArtifact("PullRequestOpened")],
+      calls: [
+        "resolve",
+        "close #5: Cogwork started this work item over, so it closed this pull request.",
+        "delete 1-start-over",
+      ],
+    },
+    {
+      case: "keeps a pull request that Cogwork opened for another item and reads no source control",
+      artifacts: [pullRequestArtifact("PullRequestOpened", { item: otherIssue })],
+      calls: [],
+    },
+    {
+      case: "keeps a pull request that a person opened",
+      artifacts: [
+        pullRequestArtifact("PullRequestUpdated"),
+        pullRequestArtifact("PullRequestOpened", { number: 9 }),
+      ],
+      calls: ["resolve"],
+    },
+  ])("$case", ({ artifacts, calls }) =>
     Effect.gen(function* () {
       yield* seed(issue);
-      yield* seed(otherIssue);
-      yield* (yield* RunLedger).insertRun(runOf(issue, "second-run"));
+      yield* Effect.forEach(artifacts, (yield* WorkflowArtifactStore).record);
 
-      assert.deepStrictEqual(yield* previewStartOver({ item: issue }), {
-        runs: 2,
-        branch: itemBranch,
-        unpushedCommits: 2,
-      });
+      yield* startOver({ item: issue });
+
+      assert.deepStrictEqual(yield* Ref.get(yield* SourceControlCalls), calls);
     }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.effect("deletes no record when source control cannot close the pull request", () =>
+    Effect.gen(function* () {
+      yield* seed(issue);
+      yield* (yield* WorkflowArtifactStore).record(pullRequestArtifact("PullRequestOpened"));
+
+      const error = yield* refusalOf(issue);
+
+      assert.strictEqual(error?._tag === "StartOverRefused" && error.reason, "source-control-failed");
+      assert.deepStrictEqual(yield* rowCounts(issue), seededCounts);
+      assert.deepStrictEqual(yield* Ref.get((yield* WorktreeRecorder).deletedBranches), []);
+    }).pipe(
+      Effect.provide(
+        layerWith(itemGit, new IssueTrackerError({ reason: "unavailable", message: "GitHub is down" })),
+      ),
+    ),
   );
 
   it.effect("refuses and deletes nothing when a Run of another item uses the branch", () =>

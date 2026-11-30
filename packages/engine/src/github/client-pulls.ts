@@ -43,6 +43,7 @@ import {
   toRawReviewComment,
 } from "./client-responses";
 import {
+  acceptResponse,
   type GitHubTransport,
   repoPath,
   toUnavailable,
@@ -56,6 +57,10 @@ const openPullsPath = (repo: GitHubRepoRef, headBranch?: string) => {
   const head = encodeURIComponent(`${repo.owner}:${headBranch}`);
   return `/pulls?state=open&head=${head}&per_page=100`;
 };
+
+const branchRefPath = (branch: string) => `heads/${branch.split("/").map(encodeURIComponent).join("/")}`;
+
+const MatchingRefsSchema = Schema.Array(Schema.Struct({ ref: Schema.String }));
 
 const comparePath = (repo: GitHubRepoRef, baseSha: string, headSha: string) =>
   repoPath(repo, `/compare/${encodeURIComponent(baseSha)}...${encodeURIComponent(headSha)}`);
@@ -298,6 +303,19 @@ export const makePullClient = (transport: GitHubTransport) => {
     });
   });
 
+  const deleteBranch = Effect.fn("github.deleteBranch")(function* (repo: GitHubRepoRef, branch: string) {
+    const json = yield* fetchJson(repo, repoPath(repo, `/git/matching-refs/${branchRefPath(branch)}`));
+    const refs = yield* Effect.mapError(Schema.decodeUnknownEffect(MatchingRefsSchema)(json), toUnavailable);
+    if (!refs.some(({ ref }) => ref === `refs/heads/${branch}`)) return;
+    yield* withTransientRetry(
+      send(
+        repo,
+        HttpClientRequest.delete(repoPath(repo, `/git/refs/${branchRefPath(branch)}`)),
+        acceptResponse,
+      ),
+    );
+  });
+
   const getPull = Effect.fn("github.getPull")(function* (repo: GitHubRepoRef, pullNumber: number) {
     const json = yield* fetchJson(repo, repoPath(repo, `/pulls/${pullNumber}`));
     const pull = yield* Effect.mapError(decodePullDetail(json), toUnavailable);
@@ -412,6 +430,7 @@ export const makePullClient = (transport: GitHubTransport) => {
       return withPaginationDeadline(collect());
     },
     createPull,
+    deleteBranch,
     listRequestedReviewers,
     requestReview,
     createReview,

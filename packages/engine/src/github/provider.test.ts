@@ -56,6 +56,7 @@ class GitHubWriteProbe extends Context.Service<
   {
     readonly comments: Ref.Ref<ReadonlyArray<RawIssueComment>>;
     readonly requested: Ref.Ref<Array<string>>;
+    readonly closed: Ref.Ref<ReadonlyArray<number>>;
   }
 >()("@cogwork/engine/github/provider.test/GitHubWriteProbe") {
   static readonly layer = Layer.effect(
@@ -63,12 +64,13 @@ class GitHubWriteProbe extends Context.Service<
     Effect.all({
       comments: Ref.make<ReadonlyArray<RawIssueComment>>([]),
       requested: Ref.make<Array<string>>([]),
+      closed: Ref.make<ReadonlyArray<number>>([]),
     }),
   );
 }
 
 const clientLayer = Layer.unwrap(
-  Effect.map(GitHubWriteProbe, ({ comments, requested }) =>
+  Effect.map(GitHubWriteProbe, ({ comments, requested, closed }) =>
     Layer.mock(GitHubClient, {
       authenticatedLogin: () => Effect.succeed(actor),
       listAllComments: () => Ref.get(comments),
@@ -79,6 +81,7 @@ const clientLayer = Layer.unwrap(
         ]),
       listRequestedReviewers: () => Ref.get(requested),
       requestReview: (_target, _number, login) => Ref.update(requested, (current) => [...current, login]),
+      closeIssue: (_target, number) => Ref.update(closed, (current) => [...current, number]),
     }),
   ),
 );
@@ -117,4 +120,19 @@ it.effect(
       );
       assert.deepStrictEqual(yield* Ref.get(probe.requested), [reviewer]);
     }).pipe(Effect.provide(providerLayer)),
+);
+
+it.effect("posts a comment on a pull request, then closes it", () =>
+  Effect.gen(function* () {
+    const provider = yield* SourceControlProvider;
+    const probe = yield* GitHubWriteProbe;
+
+    yield* provider.closePullRequest(workspace, pullRequest, summary);
+
+    assert.deepStrictEqual(
+      (yield* Ref.get(probe.comments)).map(({ body }) => body),
+      [summary],
+    );
+    assert.deepStrictEqual(yield* Ref.get(probe.closed), [pullRequest.number]);
+  }).pipe(Effect.provide(providerLayer)),
 );
