@@ -47,11 +47,11 @@ interface StartOverDaemon<E, R> {
   readonly startOver: (item: WorkItemRef) => Effect.Effect<void, E, R>;
 }
 
-const runCountOf = (runs: number) => (runs === 1 ? "1 Run" : `${runs} Runs`);
+const runsPhrase = (runs: number) => (runs === 1 ? "1 Run" : `${runs} Runs`);
 
 const questionOf = (item: WorkItemRef, preview: StartOverPreview) =>
   terminalLine(
-    `Start over ${keyOf(item)}? Cogwork stops an active Run, then deletes the item's coordination records, Workflow action plans, and ${runCountOf(preview.runs)}.`,
+    `Start over ${keyOf(item)}? Cogwork stops an active Run, then deletes the item's coordination records, Workflow action plans, and ${runsPhrase(preview.runs)}.`,
   );
 
 export const startOver = Effect.fn("startOver.confirmAndSend")(function* <EC, RC, ED, RD>(
@@ -60,9 +60,7 @@ export const startOver = Effect.fn("startOver.confirmAndSend")(function* <EC, RC
   daemon: StartOverDaemon<ED, RD>,
 ) {
   const item = yield* readWorkItem(options);
-  const confirmed =
-    options.yes ||
-    (yield* daemon.preview(item).pipe(Effect.flatMap((preview) => confirm(questionOf(item, preview)))));
+  const confirmed = options.yes || (yield* confirm(questionOf(item, yield* daemon.preview(item))));
   if (!confirmed) return yield* Console.log("Start over cancelled.");
   yield* daemon.startOver(item);
   yield* Console.log(
