@@ -343,25 +343,23 @@ function AppCascade() {
           </DropdownMenuSubContent>
         </DropdownMenuSub>
       ) : null}
-      {apps.map((app) => {
-        return (
-          <DropdownMenuSub key={app}>
-            <DropdownMenuSubTrigger label={appName(app)}>
-              <CatalogAppIcon app={app} className="text-muted-foreground" />
-              <span className="flex-1 truncate">{appName(app)}</span>
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent className="min-w-56">
-              <DropdownMenuGroup>
-                {entries
-                  .filter((entry) => appOf(entry) === app)
-                  .map((entry) => (
-                    <CatalogEntry key={entry.key} entry={entry} />
-                  ))}
-              </DropdownMenuGroup>
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-        );
-      })}
+      {apps.map((app) => (
+        <DropdownMenuSub key={app}>
+          <DropdownMenuSubTrigger label={appName(app)}>
+            <CatalogAppIcon app={app} className="text-muted-foreground" />
+            <span className="flex-1 truncate">{appName(app)}</span>
+          </DropdownMenuSubTrigger>
+          <DropdownMenuSubContent className="min-w-56">
+            <DropdownMenuGroup>
+              {entries
+                .filter((entry) => appOf(entry) === app)
+                .map((entry) => (
+                  <CatalogEntry key={entry.key} entry={entry} />
+                ))}
+            </DropdownMenuGroup>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+      ))}
     </DropdownMenuGroup>
   );
 }

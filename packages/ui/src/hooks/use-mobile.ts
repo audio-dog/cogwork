@@ -11,8 +11,6 @@ const subscribe = (onChange: () => void) => {
 
 const isMobileNow = () => window.matchMedia(mobileQuery).matches;
 
-const isMobileOnServer = () => false;
-
 export function useIsMobile() {
-  return useSyncExternalStore(subscribe, isMobileNow, isMobileOnServer);
+  return useSyncExternalStore(subscribe, isMobileNow);
 }
