@@ -22,7 +22,7 @@ const externalProfiles = [
     name: Schema.decodeSync(HarnessName)("codex"),
     session: { affinity: "runtime-host", fork: false, humanAttach: "codex-cli" },
     structuredOutput: "native",
-    policyFidelity: { commands: "none", network: "none" },
+    policyFidelity: { commands: "none", network: "profile-only" },
     fileEventFidelity: "best-effort",
     usageQuality: "metered",
     journal: true,
