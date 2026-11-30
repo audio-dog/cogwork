@@ -1,0 +1,41 @@
+apps/desktop/src/renderer/src/components/item-tab.tsx
+  s_6c08dbcbbdff74::t_5d92a989b3fdb7 10,15,28,51,98,107,143,307-317,445,516,520,540
+apps/desktop/src/renderer/src/features/item-tab.test.ts
+  s_859e525ad3c1ab::t_cc6d6ab3891b89 1-11,15,89-143
+apps/desktop/src/renderer/src/features/item-tab.ts
+  s_c579a0a565082a::t_4a6c3a43af2d2a 1-12,15,17,119-155
+apps/desktop/src/renderer/src/features/workflow-parks.ts
+  s_6c08dbcbbdff74::t_7d03ed0736fa30 198-200
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "afbb6ac085110cc92f587cf8ab2979bc6078824a",
+  "prompts": {},
+  "sessions": {
+    "s_6c08dbcbbdff74": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d212855e-1f6a-498f-bd56-d8707d7520b5",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_859e525ad3c1ab": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e5dc3fdd-e6e8-464a-94f1-5a52096f1c70",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c579a0a565082a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4447b620-f67a-48bb-a949-3e0d960cdaf2",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
