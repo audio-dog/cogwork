@@ -1,0 +1,21 @@
+packages/contracts/src/coordination.test.ts
+  s_873be3080672a0::t_0b467cb8789136 59
+packages/contracts/src/coordination.ts
+  s_873be3080672a0::t_b6bbfe54653e18 105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "98e5f52f356cfa1cac7a6dd3af59244e84525e0f",
+  "prompts": {},
+  "sessions": {
+    "s_873be3080672a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e985e17-9d21-4e23-b346-e69e2e3f6e38",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
