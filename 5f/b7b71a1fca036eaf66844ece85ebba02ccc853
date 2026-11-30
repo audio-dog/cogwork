@@ -1,0 +1,35 @@
+packages/engine/src/control-store-run-pruning.test.ts
+  s_103feb0a9b1760::t_3df98a1dcd94b2 1-245
+packages/engine/src/control-store-fixtures.ts
+  s_103feb0a9b1760::t_db4c720018d018 13-16
+  s_103feb0a9b1760::t_3df98a1dcd94b2 1-12,17-78,80-92
+  s_103feb0a9b1760::t_ec36b27330011e 79
+packages/engine/src/control-store-rename-shaped.test.ts
+  s_103feb0a9b1760::t_3df98a1dcd94b2 1-106
+packages/engine/src/control-store-fail-closed.test.ts
+  s_103feb0a9b1760::t_3df98a1dcd94b2 1-108
+packages/engine/src/control-store-creation.test.ts
+  s_103feb0a9b1760::t_3df98a1dcd94b2 1-123
+packages/engine/src/control-store-records.test.ts
+  s_103feb0a9b1760::t_3df98a1dcd94b2 1-336
+packages/engine/src/control-store-locking.test.ts
+  s_103feb0a9b1760::t_3df98a1dcd94b2 1-181
+packages/engine/src/control-store-convergence.test.ts
+  s_103feb0a9b1760::t_3df98a1dcd94b2 1-324
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5fb7b71a1fca036eaf66844ece85ebba02ccc853",
+  "prompts": {},
+  "sessions": {
+    "s_103feb0a9b1760": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "1e054853-1f9e-4083-95b0-9a56ef39750b",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
