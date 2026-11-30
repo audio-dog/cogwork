@@ -1,4 +1,4 @@
-import { WorkItemId, WorkspaceConfig } from "@cogwork/contracts";
+import { IssueTrackerError, WorkItemId, WorkspaceConfig } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -9,6 +9,7 @@ import { afterEach, vi } from "vitest";
 import { CredentialStore } from "../credential-store";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import { LinearClient, layer } from "./client";
+import type { LinearTeamRef } from "./client-transport";
 import { makeIssueReads } from "./host";
 import { wireCodec } from "./markers";
 
@@ -104,9 +105,9 @@ describe("Linear issue listing", () => {
         assignee: { id: { in: ["owner-id"] } },
       };
 
-      yield* reads.openItemsChangedSince(allowlistedWorkspace, Date.UTC(2026, 10, 17));
+      yield* reads.openItemsChangedSince(allowlistedWorkspace, () => Date.UTC(2026, 10, 17));
       yield* reads.openItemsWithLabel(allowlistedWorkspace, "needs-triage");
-      yield* reads.openItemsChangedSince(workspace, 0);
+      yield* reads.openItemsChangedSince(workspace, () => 0);
       yield* reads.observe(allowlistedWorkspace);
 
       assert.deepStrictEqual(filters, [
@@ -119,5 +120,56 @@ describe("Linear issue listing", () => {
         { state: { type: { nin: ["completed"] } } },
       ]);
     }).pipe(Effect.provide(Layer.provide(layer, envCredentials))),
+  );
+});
+
+const twoTeamWorkspace: WorkspaceIssueTrackerBinding = {
+  config: Schema.decodeSync(WorkspaceConfig)({
+    id: "colony",
+    displayName: "colony",
+    checkoutPath: "/repos/colony",
+    issueTracker: { type: "linear", teams: ["AUD", "PLAT"] },
+  }),
+};
+
+const teamNotFound = (team: string) =>
+  new IssueTrackerError({ reason: "unavailable", message: `Linear team not found: ${team}` });
+
+const failForTeam =
+  <A>(failing: string, value: A) =>
+  (ref: LinearTeamRef) =>
+    ref.team === failing ? Effect.fail(teamNotFound(failing)) : Effect.succeed(value);
+
+describe("Linear reads over several teams", () => {
+  it.effect("lists the labels of the teams that read when another team fails", () =>
+    Effect.gen(function* () {
+      const reads = makeIssueReads(yield* LinearClient);
+
+      assert.deepStrictEqual(yield* reads.listLabels(twoTeamWorkspace), ["needs-triage"]);
+    }).pipe(Effect.provide(Layer.mock(LinearClient, { listLabels: failForTeam("PLAT", ["needs-triage"]) }))),
+  );
+
+  it.effect("fails observe when one team fails, so no team's items look inactive", () =>
+    Effect.gen(function* () {
+      const reads = makeIssueReads(yield* LinearClient);
+
+      const error = yield* Effect.flip(reads.observe(twoTeamWorkspace));
+
+      assert.strictEqual(error.message, "Linear team not found: PLAT");
+    }).pipe(Effect.provide(Layer.mock(LinearClient, { observeIssues: failForTeam("PLAT", []) }))),
+  );
+
+  it.effect("fails a Trigger read when every team fails", () =>
+    Effect.gen(function* () {
+      const reads = makeIssueReads(yield* LinearClient);
+
+      const error = yield* Effect.flip(reads.openItemsWithLabel(twoTeamWorkspace, "needs-triage"));
+
+      assert.strictEqual(error.message, "Linear team not found: AUD");
+    }).pipe(
+      Effect.provide(
+        Layer.mock(LinearClient, { observeLabelledIssues: (ref) => Effect.fail(teamNotFound(ref.team)) }),
+      ),
+    ),
   );
 });

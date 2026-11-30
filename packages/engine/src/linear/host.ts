@@ -14,6 +14,8 @@ import {
   IssueTrackerError,
   type ListedTrackerItem,
   type TrackerComment,
+  type TrackerTargetRead,
+  type TrackerTriggerRead,
 } from "../issue-tracker";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import { credentialAccountFor } from "./account";
@@ -138,24 +140,57 @@ const listedItem = (issue: RawIssue) =>
     lastTouchedAtMillis: issue.updatedAtMillis,
   }));
 
+type ReadTeam<A> = (target: LinearTarget) => Effect.Effect<A, IssueTrackerError>;
+
 const listItems = Effect.fn("linear.listItems")(function* (
   workspace: WorkspaceIssueTrackerBinding,
-  readTeam: (target: LinearTarget) => Effect.Effect<ReadonlyArray<RawIssue>, IssueTrackerError>,
+  readTeam: ReadTeam<ReadonlyArray<RawIssue>>,
 ) {
   const perTeam = yield* Effect.forEach(targetsFor(workspace), readTeam);
   return yield* Effect.forEach(perTeam.flat(), listedItem);
+});
+
+const teamReads = <A>(reads: ReadonlyArray<A>, failures: ReadonlyArray<IssueTrackerError>) => {
+  const [firstFailure] = failures;
+  if (reads.length === 0 && firstFailure) return Effect.fail(firstFailure);
+  return Effect.succeed({ reads, failures });
+};
+
+const readEachTeam = <A>(workspace: WorkspaceIssueTrackerBinding, readTeam: ReadTeam<A>) =>
+  Effect.partition(targetsFor(workspace), (target) => readTeam(target)).pipe(
+    Effect.flatMap(([reads, failures]) => teamReads(reads, failures)),
+  );
+
+const triggerRead = Effect.fn("linear.triggerRead")(function* (
+  workspace: WorkspaceIssueTrackerBinding,
+  readTeam: ReadTeam<ReadonlyArray<RawIssue>>,
+) {
+  const { reads, failures } = yield* readEachTeam(workspace, (target) =>
+    readTeam(target).pipe(
+      Effect.flatMap((issues) => Effect.forEach(issues, listedItem)),
+      Effect.map((items): TrackerTargetRead => ({ target: target.team, items })),
+    ),
+  );
+  return { targets: reads, failures } satisfies TrackerTriggerRead;
 });
 
 export const makeIssueReads = (client: LinearClientService) => {
   return {
     observe: (workspace: WorkspaceIssueTrackerBinding) =>
       listItems(workspace, (target) => client.observeIssues(target, null)),
-    openItemsChangedSince: (workspace: WorkspaceIssueTrackerBinding, sinceMillis: number) =>
-      listItems(workspace, (target) =>
-        client.observeOpenIssuesSince(target, sinceMillis, workspace.config.issueTracker.assigneeAllowlist),
+    openItemsChangedSince: (
+      workspace: WorkspaceIssueTrackerBinding,
+      sinceMillis: (target: string) => number,
+    ) =>
+      triggerRead(workspace, (target) =>
+        client.observeOpenIssuesSince(
+          target,
+          sinceMillis(target.team),
+          workspace.config.issueTracker.assigneeAllowlist,
+        ),
       ),
     openItemsWithLabel: (workspace: WorkspaceIssueTrackerBinding, label: string) =>
-      listItems(workspace, (target) =>
+      triggerRead(workspace, (target) =>
         client.observeLabelledIssues(target, label, workspace.config.issueTracker.assigneeAllowlist),
       ),
     readItem: Effect.fn("linear.readItem")(function* (
@@ -210,8 +245,17 @@ export const makeIssueReads = (client: LinearClientService) => {
       return yield* client.labelAppliedAt(target, id, label);
     }),
     listLabels: Effect.fn("linear.listLabels")(function* (workspace: WorkspaceIssueTrackerBinding) {
-      const perTeam = yield* Effect.forEach(targetsFor(workspace), client.listLabels);
-      return perTeam.flat();
+      const { reads, failures } = yield* readEachTeam(workspace, client.listLabels);
+      yield* Effect.forEach(
+        failures,
+        (error) =>
+          Effect.logWarning("Linear team label read failed; listing the labels of the other teams", {
+            workspace: workspace.config.id,
+            message: error.message,
+          }),
+        { discard: true },
+      );
+      return reads.flat();
     }),
     assignees: Effect.fn("linear.assignees")(function* (
       workspace: WorkspaceIssueTrackerBinding,

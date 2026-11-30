@@ -7,7 +7,7 @@ A concrete implementation of the issue tracker port for GitHub or Linear. It sup
 _Avoid_: Work source adapter, client (the HTTP/GraphQL client is a lower-level detail), plugin, Trigger source (the module that reads through it)
 
 **Tracker Trigger source**:
-The one Trigger source implementation for issue trackers, instantiated once per tracker system over the issue tracker port. It owns polling, per-workspace cursors, catch-up, the label and comment source revisions, the origin-record cause, and the Cogwork-marker filter; it holds no tracker-specific branch. Each instance keeps its own source id so one tracker's cooldown never stops the other's polling.
+The one Trigger source implementation for issue trackers, instantiated once per tracker system over the issue tracker port. It owns polling, a cursor per Workspace and team (a GitHub Workspace has one repository), catch-up, the label and comment source revisions, the origin-record cause, and the Cogwork-marker filter; it holds no tracker-specific branch. Each instance keeps its own source id so one tracker's cooldown never stops the other's polling. A Linear team that fails to read does not stop the other teams: the source emits their events, keeps the failed team's cursor, and names the team in its health message until every team reads again.
 _Avoid_: GitHub Trigger source, Linear Trigger source (instances, not modules), pull request Trigger source (the source control port's own)
 
 **Source control provider adapter**:

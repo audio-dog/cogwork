@@ -35,6 +35,18 @@ export interface ListedTrackerItem extends TrackerItem {
   readonly createdAtMillis: number;
 }
 
+export interface TrackerTargetRead {
+  readonly target: string;
+  readonly items: ReadonlyArray<ListedTrackerItem>;
+}
+
+export interface TrackerTriggerRead {
+  readonly targets: ReadonlyArray<TrackerTargetRead>;
+  readonly failures: ReadonlyArray<IssueTrackerError>;
+}
+
+export const emptyTriggerRead: TrackerTriggerRead = { targets: [], failures: [] };
+
 export interface TrackerComment {
   readonly id: string;
   readonly author: string | null;
@@ -136,10 +148,12 @@ const emptyTriggerProse: TrackerProse = { body: "", comments: [] };
 
 export const makeEmpty = Effect.succeed({
   observe: emptyRead<ReadonlyArray<TrackerItem>>([]),
-  openItemsChangedSince: (workspace: WorkspaceIssueTrackerBinding, _sinceMillis: number) =>
-    emptyRead<ReadonlyArray<ListedTrackerItem>>([])(workspace),
+  openItemsChangedSince: (
+    workspace: WorkspaceIssueTrackerBinding,
+    _sinceMillis: (target: string) => number,
+  ) => emptyRead(emptyTriggerRead)(workspace),
   openItemsWithLabel: (workspace: WorkspaceIssueTrackerBinding, _label: string) =>
-    emptyRead<ReadonlyArray<ListedTrackerItem>>([])(workspace),
+    emptyRead(emptyTriggerRead)(workspace),
   readItem: (workspace: WorkspaceIssueTrackerBinding, _itemId: WorkItemId) =>
     emptyRead<ListedTrackerItem | null>(null)(workspace),
   readProse: (workspace: WorkspaceIssueTrackerBinding, _itemId: WorkItemId) =>
