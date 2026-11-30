@@ -1,0 +1,19 @@
+.pre-commit-config.yaml
+  s_53791ba96c7cb5::t_8f538473eb686b 7,9-10,12-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a431c92ac8ed3c49ca80712026e7e80491548c79",
+  "prompts": {},
+  "sessions": {
+    "s_53791ba96c7cb5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "bb642409-e817-4b4a-b429-a8d4f578aaae",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
