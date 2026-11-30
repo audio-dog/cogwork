@@ -9,7 +9,6 @@ import {
   type TriggerSourceHealth,
   type WaitingItem,
   type WorkflowCatalog,
-  type WorkflowCatalogKey,
 } from "@cogwork/contracts";
 import * as EffectCause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -42,7 +41,7 @@ import { makeAssigneeGate } from "./trigger-observation-assignees";
 import { TriggerObservationStore, type TriggerObservationStoreError } from "./trigger-observation-store";
 import {
   addressedSubscriptions,
-  failingTriggerFilters,
+  failingFilterReasons,
   fingerprintOf,
   matchTriggerEvent,
   passesTriggerFilters,
@@ -102,9 +101,6 @@ const isOfferable = (state: AdmissionState) => isOpenAndUnprocessed(state) && pa
 
 const isWaiting = (state: AdmissionState) => isOpenAndUnprocessed(state) && !passesFilters(state);
 
-const failureReasonOf = (event: TriggerEvent, filter: WorkflowCatalogKey) =>
-  event.failureReasons?.find((failure) => failure.filter === filter)?.reason;
-
 const planRejectionOf = (event: TriggerEvent) =>
   event.payload?._tag === "GranolaNoteRejected"
     ? ({ _tag: "PlanRejected", reason: event.payload.reason, entry: event.entry } satisfies ParkReason)
@@ -154,9 +150,7 @@ export const make = Effect.gen(function* () {
   const waitingItemOf = ({ admission }: AdmissionState) =>
     ({
       ...queueEntryOf(admission),
-      reason: failingTriggerFilters(admission.subscription, admission.event)
-        .map((filter) => failureReasonOf(admission.event, filter) ?? filterNames.get(filter) ?? filter)
-        .join(", "),
+      reason: failingFilterReasons(admission.subscription, admission.event, filterNames).join(", "),
     }) satisfies WaitingItem;
   const registry = yield* WorkspaceRegistry;
   const fibers = yield* FiberMap.make<TriggerSource["id"]>();
@@ -231,12 +225,15 @@ export const make = Effect.gen(function* () {
     });
   });
 
+  const reportHealthOf = (source: TriggerSource) => (message: string | null) =>
+    setHealth(source.id, "observing", message);
+
   const observe = (
     source: TriggerSource,
     subscriptions: ReadonlyArray<TriggerSubscription>,
     fingerprint: string,
   ) =>
-    source.observe(subscriptions, sweepReadPort).pipe(
+    source.observe(subscriptions, sweepReadPort, reportHealthOf(source)).pipe(
       Stream.runForEach((event) =>
         decodeTriggerEvent(event).pipe(
           Effect.matchEffect({

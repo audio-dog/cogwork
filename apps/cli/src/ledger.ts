@@ -5,32 +5,60 @@ import type {
   RunPlan,
   RunRecord,
   Session,
-  TokenUsage,
+  SessionId,
   WorkItemId,
   WorkspaceId,
 } from "@cogwork/contracts";
-import {
-  RunEvent as RunEventSchema,
-  RunId as RunIdSchema,
-  RunPlan as RunPlanSchema,
-  RunRecord as RunRecordSchema,
-  RunSummary as RunSummarySchema,
-  SessionId,
-  Session as SessionSchema,
-  workItemCandidates,
-} from "@cogwork/contracts";
+import { workItemCandidates } from "@cogwork/contracts";
 import { ControlStoreSchema, RunLedger } from "@cogwork/engine";
 import * as SqliteClient from "@effect/sql-sqlite-node/SqliteClient";
-import { and, desc, eq, gt, gte, inArray, isNotNull, lt, notInArray, or, type SQL, sql } from "drizzle-orm";
+import {
+  and,
+  desc,
+  eq,
+  gt,
+  gte,
+  inArray,
+  isNotNull,
+  lt,
+  ne,
+  notInArray,
+  or,
+  type SQL,
+  sql,
+} from "drizzle-orm";
 import * as SQLiteNodeDrizzle from "drizzle-orm/effect-sqlite-node";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
 import * as Option from "effect/Option";
-import * as Schema from "effect/Schema";
 import * as SqlError from "effect/sql/SqlError";
 import * as Stream from "effect/Stream";
+
+import {
+  decodeAll,
+  decodeEvent,
+  decodeOrElse,
+  decodeRun,
+  decodeRunId,
+  decodeRunPlan,
+  decodeSession,
+  decodeSessionId,
+  decodeSummary,
+  encodeRunPlan,
+  type RunEventRow,
+  type RunRow,
+  type RunSummaryRow,
+  runColumns,
+  runRecordFromRow,
+  runRecordSelection,
+  runSummaryFromRow,
+  runSummarySelection,
+  runValues,
+  sessionFromRow,
+  sessionValues,
+} from "./ledger-rows";
 
 const { runEvents, runPlans, runs, sessions } = ControlStoreSchema;
 
@@ -40,201 +68,15 @@ export const runLedgerAppendDuration = Metric.timer("cogwork_run_ledger_append_d
 
 const unresumableStatuses = ["interrupted", "crashed", "exhausted"];
 
+const itemRuns = (workspace: WorkspaceId, workItem: WorkItemId) =>
+  and(eq(runs.workspace, workspace), eq(runs.workItem, workItem));
+
 const newestRunFirst = [desc(runs.startedAt), desc(sql<number>`rowid`)] as const;
 
-const runColumns = (record: {
-  readonly usage: TokenUsage | null;
-  readonly status: string;
-  readonly endedAtMillis: number | null;
-}) => ({
-  inputTokens: record.usage?.inputTokens ?? null,
-  outputTokens: record.usage?.outputTokens ?? null,
-  totalTokens: record.usage?.totalTokens ?? null,
-  estimated: record.usage?.estimated ?? null,
-  status: record.status,
-  endedAt: record.endedAtMillis,
-});
-
-const runValues = (record: RunRecord) => ({
-  id: record.id,
-  workspace: record.workspace,
-  workItem: record.workItem,
-  subjectTitle: record.subject?.title ?? null,
-  subjectUrl: record.subject?.url ?? null,
-  workflow: record.workflow ?? null,
-  operation: record.operation,
-  harness: record.harness,
-  branch: record.branch,
-  session: record.session,
-  startedAt: record.startedAtMillis,
-  ...runColumns(record),
-});
-
-const sessionValues = (session: Session) => ({
-  id: session.id,
-  workspace: session.workspace,
-  harness: session.harness,
-  kind: session.kind,
-  handle: session.kind === "opaque-handle" ? session.handle : null,
-  createdAt: session.createdAtMillis,
-});
-
-const sessionFromRow = (row: {
-  readonly id: string;
-  readonly workspace: string;
-  readonly harness: string;
-  readonly kind: string;
-  readonly handle: string | null;
-  readonly createdAt: number;
-}) => {
-  const base = {
-    kind: row.kind,
-    id: row.id,
-    workspace: row.workspace,
-    harness: row.harness,
-    createdAtMillis: row.createdAt,
-  };
-  return row.kind === "opaque-handle" ? { ...base, handle: row.handle } : base;
-};
-
-const usageOf = (row: {
-  readonly inputTokens: number | null;
-  readonly outputTokens: number | null;
-  readonly totalTokens: number | null;
-  readonly estimated: boolean | null;
-}): TokenUsage | null => {
-  if (row.inputTokens === null && row.outputTokens === null && row.totalTokens === null) return null;
-  return {
-    ...(row.inputTokens === null ? {} : { inputTokens: row.inputTokens }),
-    ...(row.outputTokens === null ? {} : { outputTokens: row.outputTokens }),
-    ...(row.totalTokens === null ? {} : { totalTokens: row.totalTokens }),
-    ...(row.estimated ? { estimated: true } : {}),
-  };
-};
-
-const runRecordSelection = {
-  id: runs.id,
-  workspace: runs.workspace,
-  workItem: runs.workItem,
-  subjectTitle: runs.subjectTitle,
-  subjectUrl: runs.subjectUrl,
-  workflow: runs.workflow,
-  operation: runs.operation,
-  harness: runs.harness,
-  branch: runs.branch,
-  session: runs.session,
-  inputTokens: runs.inputTokens,
-  outputTokens: runs.outputTokens,
-  totalTokens: runs.totalTokens,
-  estimated: runs.estimated,
-  status: runs.status,
-  startedAt: runs.startedAt,
-  endedAt: runs.endedAt,
-};
-
-const runSummarySelection = {
-  ...runRecordSelection,
-  eventCount: runs.eventCount,
-  eventsPrunedAt: runs.eventsPrunedAt,
-};
-
-const runRecordFromRow = (row: {
-  readonly id: string;
-  readonly workspace: string;
-  readonly workItem: string;
-  readonly subjectTitle: string | null;
-  readonly subjectUrl: string | null;
-  readonly workflow: string | null;
-  readonly operation: string;
-  readonly harness: string;
-  readonly branch: string | null;
-  readonly session: string | null;
-  readonly inputTokens: number | null;
-  readonly outputTokens: number | null;
-  readonly totalTokens: number | null;
-  readonly estimated: boolean | null;
-  readonly status: string;
-  readonly startedAt: number;
-  readonly endedAt: number | null;
-}) => ({
-  id: row.id,
-  workspace: row.workspace,
-  workItem: row.workItem,
-  ...(row.subjectTitle === null ? {} : { subject: { title: row.subjectTitle, url: row.subjectUrl } }),
-  ...(row.workflow === null ? {} : { workflow: row.workflow }),
-  operation: row.operation,
-  harness: row.harness,
-  branch: row.branch,
-  session: row.session,
-  usage: usageOf(row),
-  status: row.status,
-  startedAtMillis: row.startedAt,
-  endedAtMillis: row.endedAt,
-});
-
-const runSummaryFromRow = (
-  row: Parameters<typeof runRecordFromRow>[0] & {
-    readonly eventCount: number;
-    readonly eventsPrunedAt: number | null;
-  },
-) => ({
-  ...runRecordFromRow(row),
-  eventCount: row.eventCount,
-  eventsPrunedAtMillis: row.eventsPrunedAt,
-});
-
-type RunRow = Parameters<typeof runRecordFromRow>[0];
-type RunSummaryRow = Parameters<typeof runSummaryFromRow>[0];
-
-interface RunEventRow {
-  readonly seq: number;
-  readonly type: string;
-  readonly name: string | null;
-  readonly data: string;
-  readonly at: number;
-}
-
-const decodeSummary = Schema.decodeUnknownEffect(RunSummarySchema);
-const decodeRunId = Schema.decodeUnknownEffect(RunIdSchema);
-const decodeEvent = Schema.decodeUnknownEffect(RunEventSchema);
-const decodeRun = Schema.decodeUnknownEffect(RunRecordSchema);
-const decodeSession = Schema.decodeUnknownEffect(SessionSchema);
-const decodeSessionId = Schema.decodeUnknownEffect(SessionId);
-const decodeRunPlan = Schema.decodeUnknownEffect(Schema.fromJsonString(RunPlanSchema));
-const encodeRunPlan = Schema.encodeSync(Schema.fromJsonString(RunPlanSchema));
 const runPlanError = (message: string) =>
   Effect.fail(
     RunLedger.RunLedgerError.make({ operation: RunLedger.acceptRunOperation, message, retryable: false }),
   );
-
-const decodeOrElse = <A, E, R, B>(
-  operation: string,
-  rowId: string,
-  decode: Effect.Effect<A, E, R>,
-  fallback: B,
-) =>
-  decode.pipe(
-    Effect.catch((error) =>
-      Effect.logWarning("run ledger stored row decode failed", { cause: String(error) }).pipe(
-        Effect.annotateLogs({ operation, rowId }),
-        Effect.map(() => fallback),
-      ),
-    ),
-  );
-
-const decodeAll = <A, E, R>(
-  operation: string,
-  decode: (u: unknown) => Effect.Effect<A, E, R>,
-  rows: ReadonlyArray<{ readonly rowId: string; readonly value: unknown }>,
-) =>
-  Effect.forEach(rows, (row) =>
-    decodeOrElse(
-      operation,
-      row.rowId,
-      decode(row.value).pipe(Effect.map((value) => [value] as const)),
-      [] as const,
-    ),
-  ).pipe(Effect.map((chunks) => chunks.flat()));
 
 const make = Effect.fn("ledger.make")(function* () {
   const db = yield* SQLiteNodeDrizzle.makeWithDefaults();
@@ -655,7 +497,43 @@ const make = Effect.fn("ledger.make")(function* () {
       ),
 
     latestRunForItem: (workspace: WorkspaceId, workItem: WorkItemId) =>
-      latestRunWhere("latestRunForItem", and(eq(runs.workspace, workspace), eq(runs.workItem, workItem))),
+      latestRunWhere("latestRunForItem", itemRuns(workspace, workItem)),
+
+    runsForItem: (workspace: WorkspaceId, workItem: WorkItemId) =>
+      hardOperation(RunLedger.readItemRunsOperation, () =>
+        db.select(runRecordSelection).from(runs).where(itemRuns(workspace, workItem)).all(),
+      ).pipe(
+        Effect.flatMap((rows) =>
+          decodeAll(
+            "runsForItem",
+            decodeRun,
+            rows.map((row) => ({ rowId: row.id, value: runRecordFromRow(row) })),
+          ),
+        ),
+      ),
+
+    deleteRunsForItem: (workspace: WorkspaceId, workItem: WorkItemId) => {
+      const item = itemRuns(workspace, workItem);
+      const itemRunIds = db.select({ id: runs.id }).from(runs).where(item);
+      const keptSessions = db
+        .select({ session: runs.session })
+        .from(runs)
+        .where(and(isNotNull(runs.session), or(ne(runs.workspace, workspace), ne(runs.workItem, workItem))));
+      const itemSessions = db.select({ session: runs.session }).from(runs).where(item);
+      return hardOperation(RunLedger.deleteItemRunsOperation, () =>
+        sqlClient.withTransaction(
+          Effect.gen(function* () {
+            yield* db.delete(runEvents).where(inArray(runEvents.runId, itemRunIds)).run();
+            yield* db.delete(runPlans).where(inArray(runPlans.runId, itemRunIds)).run();
+            yield* db
+              .delete(sessions)
+              .where(and(inArray(sessions.id, itemSessions), notInArray(sessions.id, keptSessions)))
+              .run();
+            yield* db.delete(runs).where(item).run();
+          }),
+        ),
+      );
+    },
 
     resolveWatchTarget: (workItem: WorkItemId) =>
       readRun("resolveWatchTarget", () =>

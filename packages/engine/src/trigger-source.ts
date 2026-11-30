@@ -99,6 +99,8 @@ export interface TriggerReadPort {
   ) => Effect.Effect<ReadonlyArray<SweepCandidate>, SourceFailure>;
 }
 
+export type TriggerHealthReport = (message: string | null) => Effect.Effect<void>;
+
 export class SourceFailure extends Schema.TaggedError<SourceFailure>()("SourceFailure", {
   source: TriggerSourceId,
   reason: Schema.Literals(["auth", "unavailable", "rate-limited", "decode", "connection-not-ready"]),
@@ -119,6 +121,7 @@ export interface TriggerSource {
   readonly observe: (
     subscriptions: ReadonlyArray<TriggerSubscription>,
     readPort?: TriggerReadPort,
+    reportHealth?: TriggerHealthReport,
   ) => Stream.Stream<TriggerEvent, SourceFailure>;
   readonly acknowledge?: (
     event: TriggerEvent,
@@ -151,14 +154,14 @@ export const combineTriggerSources = (sources: ReadonlyArray<TriggerSource>) =>
           grouped.find((source) => ownsEntry(source, entry))?.availability(entry) ??
           Effect.succeed({ _tag: "Unavailable", reason: `Unknown ${entry} entry` }),
         options: grouped.flatMap(({ options = [] }) => options),
-        observe: (subscriptions, readPort) => {
+        observe: (subscriptions, readPort, reportHealth) => {
           const streams = grouped
             .map((source) => ({
               source,
               subscriptions: subscriptions.filter(({ entry }) => ownsEntry(source, entry)),
             }))
             .filter(({ subscriptions: selected }) => selected.length > 0)
-            .map(({ source, subscriptions: selected }) => source.observe(selected, readPort));
+            .map(({ source, subscriptions: selected }) => source.observe(selected, readPort, reportHealth));
           return streams.length === 0 ? Stream.empty : Stream.mergeAll(streams, { concurrency: "unbounded" });
         },
         acknowledge: (event, subscriptions) =>

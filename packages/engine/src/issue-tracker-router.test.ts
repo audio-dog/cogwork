@@ -183,27 +183,35 @@ describe("routed issue tracker reads", () => {
     Effect.gen(function* () {
       const tracker = yield* IssueTracker;
       const observed = yield* tracker.observe(githubWorkspace);
-      const changed = yield* tracker.openItemsChangedSince(githubWorkspace, 5_000);
+      const changed = yield* tracker.openItemsChangedSince(githubWorkspace, () => 5_000);
       assert.deepStrictEqual(
         observed.map(({ id, lastTouchedAtMillis }) => ({ id, lastTouchedAtMillis })),
         [{ id: id("#1"), lastTouchedAtMillis: 2_000 }],
       );
-      assert.deepStrictEqual(changed, [
-        {
-          id: id("#3"),
-          title: "Login bug 3",
-          url: "https://github.com/acme/example/issues/3",
-          assignees: ["maintainer"],
-          openBlockers: 0,
-          openBlockerIds: [],
-          priority: "medium",
-          states: ["needs-triage"],
-          open: true,
-          labels: ["needs-triage"],
-          createdAtMillis: 1_000,
-          lastTouchedAtMillis: 2_000,
-        },
-      ]);
+      assert.deepStrictEqual(changed, {
+        targets: [
+          {
+            target: "acme/example",
+            items: [
+              {
+                id: id("#3"),
+                title: "Login bug 3",
+                url: "https://github.com/acme/example/issues/3",
+                assignees: ["maintainer"],
+                openBlockers: 0,
+                openBlockerIds: [],
+                priority: "medium",
+                states: ["needs-triage"],
+                open: true,
+                labels: ["needs-triage"],
+                createdAtMillis: 1_000,
+                lastTouchedAtMillis: 2_000,
+              },
+            ],
+          },
+        ],
+        failures: [],
+      });
     }).pipe(Effect.provide(trackerLayer)),
   );
 
@@ -236,26 +244,34 @@ describe("routed issue tracker reads", () => {
   it.effect("lists Linear issues changed since a cursor and reads label history, prose, and labels", () =>
     Effect.gen(function* () {
       const tracker = yield* IssueTracker;
-      const changed = yield* tracker.openItemsChangedSince(linearWorkspace, 3_000);
+      const changed = yield* tracker.openItemsChangedSince(linearWorkspace, () => 3_000);
       const appliedAt = yield* tracker.labelAppliedAt(linearWorkspace, id("AUD-7"), "needs-triage");
       const prose = yield* tracker.readTriggerProse(linearWorkspace, id("AUD-7"));
       const labels = yield* tracker.listLabels(linearWorkspace);
-      assert.deepStrictEqual(changed, [
-        {
-          id: id("AUD-7"),
-          title: "Audit export",
-          url: "https://linear.app/acme/issue/AUD-7",
-          assignees: ["owner"],
-          openBlockers: 1,
-          openBlockerIds: ["AUD-3"],
-          priority: "high",
-          states: ["needs-triage", "Todo"],
-          open: true,
-          labels: ["needs-triage"],
-          createdAtMillis: 3_000,
-          lastTouchedAtMillis: 3_000,
-        },
-      ]);
+      assert.deepStrictEqual(changed, {
+        targets: [
+          {
+            target: "AUD",
+            items: [
+              {
+                id: id("AUD-7"),
+                title: "Audit export",
+                url: "https://linear.app/acme/issue/AUD-7",
+                assignees: ["owner"],
+                openBlockers: 1,
+                openBlockerIds: ["AUD-3"],
+                priority: "high",
+                states: ["needs-triage", "Todo"],
+                open: true,
+                labels: ["needs-triage"],
+                createdAtMillis: 3_000,
+                lastTouchedAtMillis: 3_000,
+              },
+            ],
+          },
+        ],
+        failures: [],
+      });
       assert.strictEqual(appliedAt, 3_500);
       assert.deepStrictEqual(
         prose.comments.map(({ id, authoredByPerson }) => ({ id, authoredByPerson })),

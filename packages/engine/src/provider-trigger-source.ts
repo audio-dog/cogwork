@@ -236,15 +236,15 @@ export const isolateProviderItemRead = <A, R>(
     ),
   );
 
-export interface ProviderPollCheckpoint {
-  readonly cursors: ReadonlyMap<WorkspaceId, number>;
+export interface ProviderPollCheckpoint<Cursor> {
+  readonly cursors: ReadonlyMap<WorkspaceId, Cursor>;
 }
 
-export interface ProviderPollRead extends ProviderPollCheckpoint {
+export interface ProviderPollRead<Cursor> extends ProviderPollCheckpoint<Cursor> {
   readonly events: ReadonlyArray<TriggerEvent>;
 }
 
-interface ProviderPollState extends ProviderPollCheckpoint {
+interface ProviderPollState<Cursor> extends ProviderPollCheckpoint<Cursor> {
   readonly pending: ReadonlyArray<TriggerEvent>;
 }
 
@@ -258,11 +258,13 @@ const uniqueEvents = (events: ReadonlyArray<TriggerEvent>) =>
     (left, right) => left.atMillis - right.atMillis,
   );
 
-const poll = <R>(
+const poll = <Cursor, R>(
   source: TriggerSourceId,
-  state: Ref.Ref<ProviderPollState>,
+  state: Ref.Ref<ProviderPollState<Cursor>>,
   delivered: Ref.Ref<number>,
-  read: (checkpoint: ProviderPollCheckpoint) => Effect.Effect<ProviderPollRead, IssueTrackerError, R>,
+  read: (
+    checkpoint: ProviderPollCheckpoint<Cursor>,
+  ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
 ) =>
   Ref.getAndSet(delivered, 0).pipe(
     Effect.flatMap((consumed) =>
@@ -284,10 +286,12 @@ const poll = <R>(
 
 // A batch leaves `pending` only when the stream pulls again, so a restart that interrupts admission
 // emits the rest of the batch again rather than losing it behind an advanced cursor.
-export const makeProviderPollingStream = (source: TriggerSourceId) => {
-  const state = Ref.makeUnsafe<ProviderPollState>({ cursors: new Map(), pending: [] });
+export const makeProviderPollingStream = <Cursor>(source: TriggerSourceId) => {
+  const state = Ref.makeUnsafe<ProviderPollState<Cursor>>({ cursors: new Map(), pending: [] });
   return <R>(
-    read: (checkpoint: ProviderPollCheckpoint) => Effect.Effect<ProviderPollRead, IssueTrackerError, R>,
+    read: (
+      checkpoint: ProviderPollCheckpoint<Cursor>,
+    ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
   ) =>
     Stream.unwrap(
       Ref.make(0).pipe(

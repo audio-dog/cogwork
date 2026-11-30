@@ -5,6 +5,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@cogwork/ui/co
 import { ScrollArea } from "@cogwork/ui/components/scroll-area";
 import { Skeleton } from "@cogwork/ui/components/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@cogwork/ui/components/table";
+import { useAtomValue } from "@effect/atom-react";
 import { RiArrowRightSLine, RiCheckLine } from "@remixicon/react";
 import { type ComponentType, createContext, type ReactNode, use } from "react";
 
@@ -17,7 +18,7 @@ import { runStatusLabel } from "../features/run-status";
 import { useNow } from "../features/use-now";
 import { workspaceLabelById } from "../features/workspace-record";
 import type { ItemSelection } from "../store/chrome";
-import { useChromeStore } from "../store/chrome";
+import { workspaceFilterAtom } from "../store/chrome";
 import { useRightPanelStore } from "../store/right-panel";
 
 interface FeedState {
@@ -443,7 +444,7 @@ export function FeedSkeleton() {
 
 export function Feed() {
   const result = useBoard();
-  const filter = useChromeStore((state) => state.workspaceFilter);
+  const filter = useAtomValue(workspaceFilterAtom);
 
   if (!BoardResult.$is("Success")(result)) return null;
 

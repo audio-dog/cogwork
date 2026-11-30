@@ -9,18 +9,16 @@ import { useNow } from "../features/use-now";
 import type { CatalogIcon } from "../features/workflow-catalog";
 import type { SourceRef } from "../features/workflow-parks";
 import { useAttention } from "./attention-board-context";
-import { catalogIconFor } from "./workflow-catalog-menu";
+import { CatalogAppIcon } from "./workflow-catalog-menu";
 
 const scrollIntoView = (node: HTMLElement | null) => node?.scrollIntoView({ block: "nearest" });
 
 export function CatalogGlyph({ app }: { app: CatalogIcon }) {
-  const Icon = catalogIconFor(app);
-  return <Icon />;
+  return <CatalogAppIcon app={app} />;
 }
 
 export function AppIcon({ app }: { app: CatalogIcon }) {
-  const Icon = catalogIconFor(app);
-  return <Icon className="size-3.5 shrink-0 text-muted-foreground" />;
+  return <CatalogAppIcon app={app} className="size-3.5 shrink-0 text-muted-foreground" />;
 }
 
 export function RelativeTime({ atMillis }: { atMillis: number }) {

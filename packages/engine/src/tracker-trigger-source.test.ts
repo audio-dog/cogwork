@@ -17,7 +17,12 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { IssueTrackerError, type ListedTrackerItem, type TrackerComment } from "./issue-tracker";
+import {
+  IssueTrackerError,
+  type ListedTrackerItem,
+  type TrackerComment,
+  type TrackerTriggerRead,
+} from "./issue-tracker";
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
 import { makeTrackerTriggerSource } from "./tracker-trigger-source";
 import type { TriggerEvent, TriggerSubscription } from "./trigger-source";
@@ -44,6 +49,7 @@ const registryState = { workspaces: [linearWorkspace, githubWorkspace], failures
 const workflow = Schema.decodeSync(WorkflowId)("coding");
 const issueHasLabelKey = Schema.decodeSync(WorkflowCatalogKey)("github.issue-has-label");
 const newCommentKey = Schema.decodeSync(WorkflowCatalogKey)("github.new-comment-from-person");
+const linearNewCommentKey = Schema.decodeSync(WorkflowCatalogKey)("linear.new-comment-from-person");
 const issueNotBlockedKey = Schema.decodeSync(WorkflowCatalogKey)("github.issue-not-blocked");
 const firstIssueId = Schema.decodeSync(WorkItemId)("#1");
 const unchangedIssueId = Schema.decodeSync(WorkItemId)("#3");
@@ -85,17 +91,26 @@ const comment = (id: string, createdAtMillis: number, authoredByPerson: boolean)
 
 const comments = [comment("1", 900, true), comment("2", 2_000, true), comment("5", 1_600, false)];
 
+const repository = "acme/example";
+const repositoryRead = (items: ReadonlyArray<ListedTrackerItem>): TrackerTriggerRead => ({
+  targets: [{ target: repository, items }],
+  failures: [],
+});
+
 const tracker = (options: {
   readonly changed?: ReadonlyArray<ListedTrackerItem>;
   readonly labelled?: ReadonlyArray<ListedTrackerItem>;
   readonly read?: (workspace: WorkspaceIssueTrackerBinding, sinceMillis: number) => void;
 }) => ({
-  openItemsChangedSince: (workspace: WorkspaceIssueTrackerBinding, sinceMillis: number) => {
-    options.read?.(workspace, sinceMillis);
-    return Effect.succeed(options.changed ?? []);
+  openItemsChangedSince: (
+    workspace: WorkspaceIssueTrackerBinding,
+    sinceMillisFor: (target: string) => number,
+  ) => {
+    options.read?.(workspace, sinceMillisFor(repository));
+    return Effect.succeed(repositoryRead(options.changed ?? []));
   },
   openItemsWithLabel: (_workspace: WorkspaceIssueTrackerBinding, label: string) =>
-    Effect.succeed((options.labelled ?? []).filter(({ labels }) => labels.includes(label))),
+    Effect.succeed(repositoryRead((options.labelled ?? []).filter(({ labels }) => labels.includes(label)))),
   readItem: () => Effect.succeed(null),
   readTriggerProse: () => Effect.succeed({ body: "Body", comments }),
   labelAppliedAt: (_workspace: WorkspaceIssueTrackerBinding, id: WorkItemId) =>
@@ -272,11 +287,11 @@ describe("Tracker Trigger source", () => {
       "github",
       {
         ...tracker({}),
-        openItemsChangedSince: (_workspace, sinceMillis) => {
-          changedReads.push(sinceMillis);
+        openItemsChangedSince: (_workspace, sinceMillisFor) => {
+          changedReads.push(sinceMillisFor(repository));
           return changedReads.length === 2
             ? Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "GitHub returned 502" }))
-            : Effect.succeed([]);
+            : Effect.succeed(repositoryRead([]));
         },
       },
       Effect.succeed(registryState),
@@ -333,9 +348,9 @@ describe("Tracker Trigger source", () => {
       "github",
       {
         ...tracker({}),
-        openItemsChangedSince: (_workspace, sinceMillis) => {
-          changedReads.push(sinceMillis);
-          return Effect.succeed(changedReads.length === 1 ? [item(1)] : []);
+        openItemsChangedSince: (_workspace, sinceMillisFor) => {
+          changedReads.push(sinceMillisFor(repository));
+          return Effect.succeed(repositoryRead(changedReads.length === 1 ? [item(1)] : []));
         },
       },
       Effect.succeed(registryState),
@@ -356,6 +371,47 @@ describe("Tracker Trigger source", () => {
       yield* Fiber.interrupt(restarted);
 
       assert.deepStrictEqual(emitted, ["label:needs-triage:1500", "comment:2:label:needs-triage"]);
+    });
+  });
+
+  it.effect("advances the cursor of each team that reads and keeps the cursor of a team that fails", () => {
+    const changedReads: Array<Record<string, number>> = [];
+    const source = makeTrackerTriggerSource(
+      "linear",
+      {
+        ...tracker({}),
+        openItemsChangedSince: (_workspace, sinceMillisFor) => {
+          changedReads.push({ AUD: sinceMillisFor("AUD"), PLAT: sinceMillisFor("PLAT") });
+          return Effect.succeed({
+            targets: [{ target: "AUD", items: [] }],
+            failures: [
+              {
+                target: "PLAT",
+                error: new IssueTrackerError({
+                  reason: "unavailable",
+                  message: "Linear team not found: PLAT",
+                }),
+              },
+            ],
+          });
+        },
+      },
+      Effect.succeed(registryState),
+      null,
+    );
+    return Effect.gen(function* () {
+      yield* TestClock.setTime(864_000_000);
+      const observing = yield* source
+        .observe([subscription(linearNewCommentKey, "commented")])
+        .pipe(Stream.runDrain, Effect.forkChild({ startImmediately: true }));
+      yield* Effect.yieldNow;
+      yield* TestClock.adjust("60 seconds");
+      yield* Fiber.interrupt(observing);
+
+      assert.deepStrictEqual(changedReads, [
+        { AUD: 259_170_000, PLAT: 259_170_000 },
+        { AUD: 863_970_000, PLAT: 259_230_000 },
+      ]);
     });
   });
 });
