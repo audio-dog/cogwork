@@ -1,0 +1,103 @@
+configs/lint/anti-slop/effect/index.ts
+  s_d759a6f61d445b::t_ddc454e0f22e3c 1-21
+configs/lint/anti-slop/effect/rules/no-manual-effect-error-tag.ts
+  s_d759a6f61d445b::t_418b752757f0e2 1-52
+configs/lint/anti-slop/effect/rules/no-manual-tag-comparison.ts
+  s_d759a6f61d445b::t_45d088866b3720 1-45
+configs/lint/anti-slop/effect/rules/no-manual-tagged-construction.ts
+  s_d759a6f61d445b::t_19068183fbdd92 1-37
+configs/lint/anti-slop/effect/rules/no-service-constructor-imports.ts
+  s_d759a6f61d445b::t_db8c0081a75bef 1-52
+configs/lint/anti-slop/effect/rules/prefer-effect-match.ts
+  s_d759a6f61d445b::t_7e2cefa42c0b24 1-54
+configs/lint/anti-slop/effect/shared/tagged-values.ts
+  s_d759a6f61d445b::t_fa28601167c170 1-97
+configs/lint/anti-slop/index.ts
+  s_d759a6f61d445b::t_a895e3f8efa1b4 1-47
+configs/lint/anti-slop/rules/no-array-filter-map.ts
+  s_d759a6f61d445b::t_1d597362d7edf1 1-28
+configs/lint/anti-slop/rules/no-chained-type-assertions.ts
+  s_d759a6f61d445b::t_26bc83d29be7cc 1-77
+configs/lint/anti-slop/rules/no-conditional-empty-object-spread.ts
+  s_d759a6f61d445b::t_f69310b4ae1a2b 1-49
+configs/lint/anti-slop/rules/no-known-value-widening.ts
+  s_d759a6f61d445b::t_80812aaa5327d6 1-415
+configs/lint/anti-slop/rules/no-module-mocking.ts
+  s_d759a6f61d445b::t_d6b3f9fb59149a 1-80
+configs/lint/anti-slop/rules/no-object-parameters.ts
+  s_d759a6f61d445b::t_d430755d8551fe 1-83
+configs/lint/anti-slop/rules/no-reduce-accumulator-copy.ts
+  s_d759a6f61d445b::t_5dbc9b1c28c2d0 1-109
+configs/lint/anti-slop/rules/no-reflect-apply.ts
+  s_d759a6f61d445b::t_df2f08408ff9e3 1-28
+configs/lint/anti-slop/rules/no-reflect-get.ts
+  s_d759a6f61d445b::t_29303a8c945255 1-28
+configs/lint/anti-slop/rules/no-runtime-typeof.ts
+  s_d759a6f61d445b::t_8a856609483e6f 1-77
+configs/lint/anti-slop/rules/no-shape-in-symbol-names.ts
+  s_d759a6f61d445b::t_307b421352ba46 1-46
+configs/lint/anti-slop/rules/no-unknown-parameters.ts
+  s_d759a6f61d445b::t_b3c41d4313aaa9 1-69
+configs/lint/anti-slop/rules/no-unknown-returns.ts
+  s_d759a6f61d445b::t_1b2adb0e013189 1-82
+configs/lint/anti-slop/rules/no-unknown-type-aliases.ts
+  s_d759a6f61d445b::t_1c7838be453483 1-54
+configs/lint/anti-slop/rules/no-unsafe-dictionary-type.ts
+  s_d759a6f61d445b::t_78050393424392 1-154
+configs/lint/anti-slop/rules/no-widen-then-assert.ts
+  s_d759a6f61d445b::t_423a1127a28c11 1-366
+configs/lint/anti-slop/rules/require-readable-spacing.ts
+  s_d759a6f61d445b::t_eb1cdcfb3fd658 1-80
+configs/lint/anti-slop/rules/require-safety-comment-for-type-assertion.ts
+  s_d759a6f61d445b::t_62445324c1f085 1-131
+configs/lint/anti-slop/shared/array-method.ts
+  s_d759a6f61d445b::t_395aed4fadd893 1-94
+configs/lint/anti-slop/shared/dictionary-types.ts
+  s_d759a6f61d445b::t_ba1e52d7a06d1d 1-515
+configs/lint/anti-slop/shared/function-parameters.ts
+  s_d759a6f61d445b::t_9757ef5beeba41 1-49
+configs/lint/anti-slop/shared/lexical-type-parameters.ts
+  s_d759a6f61d445b::t_02d36b55185ffe 1-61
+configs/lint/anti-slop/shared/reflect-method.ts
+  s_d759a6f61d445b::t_bf70eb947fc980 1-24
+configs/lint/anti-slop/shared/scope.ts
+  s_d759a6f61d445b::t_bc5c9392ceaf19 1-15
+configs/lint/anti-slop/shared/type-alias-resolution.ts
+  s_d759a6f61d445b::t_670fb1bdeced46 1-250
+configs/lint/anti-slop/vendor/eslint-stylistic/LICENSE
+  s_d759a6f61d445b::t_12beb14bdb9331 1-22
+configs/lint/anti-slop/vendor/eslint-stylistic/UPSTREAM.md
+  s_d759a6f61d445b::t_b70fc5178af13f 1-28
+configs/lint/anti-slop/vendor/eslint-stylistic/padding-line-ast.ts
+  s_d759a6f61d445b::t_7dde00535d7cd4 1-51
+configs/lint/anti-slop/vendor/eslint-stylistic/padding-line-between-statements.ts
+  s_d759a6f61d445b::t_bcfb471477d4f7 1-929
+configs/lint/anti-slop/vendor/eslint-stylistic/padding-line-options.d.ts
+  s_d759a6f61d445b::t_ee6669f4a82a8a 1-87
+oxlint.config.ts
+  s_fc6e483b618161::t_fef35966330ea3 3-6,11,20-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0dbdda07e4941b0a0cabe1cada35b503238aeaf2",
+  "prompts": {},
+  "sessions": {
+    "s_d759a6f61d445b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a02d2188-6497-44e8-9f88-112c17e956b7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_fc6e483b618161": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef7a6892-3033-43df-adcc-b56f11aad75a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
