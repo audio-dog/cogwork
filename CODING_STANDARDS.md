@@ -31,8 +31,8 @@ Other documents hold the other rules:
 - Do not write a comment that tells what the code does.
 - Do not write a comment that records a change.
 - Put the reason for a change in the commit message or the pull request body.
-- `configs/lint/jsx.grit` shows the correct form. It gives the reason for its rule, and the command
-  that makes its tables again after an upgrade.
+- `configs/lint/oxlint-plugin/rules/no-native-button-mismatch.ts` shows the correct form. It gives
+  the reason for its rule, and the command that makes its table again after an upgrade.
 
 ## Control flow
 

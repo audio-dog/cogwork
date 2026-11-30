@@ -9,12 +9,12 @@ import { BoardResult, useBoard } from "../features/activity-session";
 import { plural } from "../features/format";
 import { type HarnessAlert, harnessAlerts } from "../features/harness-alerts";
 import { useWorkflowSession } from "../features/workflow-session";
-import { useHarnessAlertStore } from "../store/harness-alerts";
+import { dismissedHarnessAlertsAtom } from "../store/harness-alerts";
 
 function HarnessAlertCard({ alert }: { readonly alert: HarnessAlert }) {
   const check = useAtomSet(checkHarnessesAtom);
   const checking = useAtomValue(checkHarnessesAtom).waiting;
-  const dismiss = useHarnessAlertStore((store) => store.dismiss);
+  const setDismissed = useAtomSet(dismissedHarnessAlertsAtom);
   return (
     <Alert>
       <RiAlertLine />
@@ -41,7 +41,7 @@ function HarnessAlertCard({ alert }: { readonly alert: HarnessAlert }) {
           size="icon-xs"
           variant="ghost"
           aria-label={`Dismiss: ${alert.title}`}
-          onClick={() => dismiss(alert)}
+          onClick={() => setDismissed((dismissed) => ({ ...dismissed, [alert.harness]: alert.key }))}
         >
           <RiCloseLine />
         </Button>
@@ -55,7 +55,7 @@ export function HarnessAlerts() {
   const readinessResult = useAtomValue(harnessReadinessAtom);
   const attentionResult = useAtomValue(workflowAttentionAtom);
   const { state } = useWorkflowSession();
-  const dismissed = useHarnessAlertStore((store) => store.dismissed);
+  const dismissed = useAtomValue(dismissedHarnessAlertsAtom);
   const board = BoardResult.$is("Success")(boardResult) ? boardResult.board : null;
   const queriedReadiness = readinessResult._tag === "Success" ? readinessResult.value : null;
   const alerts = harnessAlerts({

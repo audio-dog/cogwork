@@ -133,16 +133,8 @@ export function ThemeProvider({
   }, [theme, applyTheme]);
 
   const toggleTheme = React.useEffectEvent(() => {
-    const nextTheme =
-      theme === "dark"
-        ? "light"
-        : theme === "light"
-          ? "dark"
-          : getSystemTheme() === "dark"
-            ? "light"
-            : "dark";
-
-    setTheme(nextTheme);
+    const resolvedTheme = theme === "system" ? getSystemTheme() : theme;
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
   });
 
   // oxlint-disable-next-line no-restricted-properties -- registers a global keyboard shortcut listener
@@ -216,7 +208,7 @@ export function ThemeProvider({
 }
 
 export const useTheme = () => {
-  const context = React.useContext(ThemeProviderContext);
+  const context = React.use(ThemeProviderContext);
 
   if (context === undefined) {
     throw new Error("useTheme must be used within a ThemeProvider");

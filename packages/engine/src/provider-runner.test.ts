@@ -1,4 +1,4 @@
-import { agUiTextDelta, RunPlan } from "@cogwork/contracts";
+import { agUiTextDelta, RunPlan, RunPlanSandbox } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import { toolDefinition } from "@tanstack/ai";
 import * as Effect from "effect/Effect";
@@ -35,6 +35,7 @@ import {
   sessionLayer,
   toAsyncIterable,
 } from "./provider-runner-fixtures";
+import { resolveRunAccess } from "./run-access";
 import { isPolicyDenied } from "./tools";
 
 describe("providerRunner", { timeout: 30_000 }, () => {
@@ -200,6 +201,35 @@ describe("providerRunner", { timeout: 30_000 }, () => {
       if (!root) return assert.fail("scratch directory was not opened");
       const fs = yield* FileSystem.FileSystem;
       assert.isFalse(yield* fs.exists(root));
+    }).pipe(Effect.provide(providerRunnerLayer())),
+  );
+
+  it.live("denies a bash Tool call that matches an Operation deny rule", () =>
+    Effect.gen(function* () {
+      const results: Array<unknown> = [];
+      const runChat = scriptedRunChat((options) => {
+        const bash = options.tools.find((tool) => tool.name === "bash")?.execute;
+        if (!bash) return Promise.reject(new Error("bash tool was not provided"));
+        return Promise.resolve(bash({ command: "gh pr merge 12 --squash" })).then((result) => {
+          results.push(result);
+        });
+      });
+      const base = request({ checkoutPath: null });
+      const sandbox = RunPlanSandbox.make({
+        ...base.plan.sandbox,
+        commands: { allow: [], deny: ["gh pr merge*"] },
+      });
+      const access = yield* resolveRunAccess(sandbox, null);
+
+      yield* Stream.runDrain(
+        providerRunner({ name: harnessName, runChat }).run({
+          ...base,
+          plan: RunPlan.make({ ...base.plan, sandbox }),
+          access,
+        }),
+      );
+
+      assert.isTrue(isPolicyDenied(results[0]));
     }).pipe(Effect.provide(providerRunnerLayer())),
   );
 

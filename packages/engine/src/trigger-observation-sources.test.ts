@@ -379,6 +379,7 @@ describe("TriggerObservation", () => {
         stateName: "Todo",
         stateType: "unstarted",
         openBlockers: 0,
+        openBlockerIds: [],
         priority: "medium" as const,
         updatedAtMillis: 3_000,
         coordinationComments: [],

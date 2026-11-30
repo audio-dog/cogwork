@@ -16,6 +16,8 @@ export default defineConfig({
   rules: {
     "cogwork/no-bare-exit-failure": "error",
     "cogwork/no-export-in-test": "error",
+    "cogwork/no-native-button-mismatch": "error",
+    "cogwork/no-select-without-items": "error",
     "no-restricted-properties": [
       "error",
       {
@@ -54,6 +56,29 @@ export default defineConfig({
             ],
           },
         ],
+      },
+    },
+    {
+      files: [
+        "apps/desktop/src/renderer/src/components/attention-board-card.tsx",
+        "apps/desktop/src/renderer/src/components/operation-outcomes.tsx",
+        "apps/desktop/src/renderer/src/components/operation-outcomes-actions.tsx",
+        "apps/desktop/src/renderer/src/components/operation-outcomes-context.tsx",
+        "apps/desktop/src/renderer/src/components/workflow-editor.tsx",
+        "apps/desktop/src/renderer/src/daemon/atoms.ts",
+        "apps/desktop/src/renderer/src/features/activity-session.tsx",
+        "apps/desktop/src/renderer/src/features/use-daemon-limit.ts",
+        "packages/cursor-acp/src/harness.ts",
+        "packages/engine/src/control-store.ts",
+        "packages/engine/src/control-store-boot.ts",
+        "packages/engine/src/control-store-rows.ts",
+        "packages/ui/src/hooks/use-mobile.ts",
+      ],
+      rules: {
+        "react/refs": "error",
+        "react/rules-of-hooks": "error",
+        "react/set-state-in-effect": "error",
+        "react/static-components": "error",
       },
     },
     {

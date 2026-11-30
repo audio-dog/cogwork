@@ -67,6 +67,9 @@ export const TriggerEvent = Schema.Struct({
   ),
   parameters: Schema.optional(Schema.Array(WorkflowParameterValue)),
   passes: Schema.optional(Schema.Array(WorkflowCatalogKey)),
+  failureReasons: Schema.optional(
+    Schema.Array(Schema.Struct({ filter: WorkflowCatalogKey, reason: Schema.String })),
+  ),
   subject: Schema.optional(RunSubject),
   workContext: Schema.optional(RunPlanWorkContextProse),
   payload: Schema.optional(TriggerEventPayload),

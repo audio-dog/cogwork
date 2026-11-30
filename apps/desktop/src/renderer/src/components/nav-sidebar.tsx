@@ -22,7 +22,9 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@cogwork/ui/components/sidebar";
+import { useTheme } from "@cogwork/ui/components/theme-provider";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@cogwork/ui/components/tooltip";
+import { useAtom } from "@effect/atom-react";
 import {
   RiAlertLine,
   RiEqualizerLine,
@@ -42,10 +44,9 @@ import { type FailedWorkspace, failedWorkspaces, registeredWorkspaceOptions } fr
 
 type FailedWorkspaceWithId = FailedWorkspace & { readonly id: WorkspaceId };
 
-import { useChromeStore } from "../store/chrome";
+import { workspaceFilterAtom } from "../store/chrome";
 import { HistoryNav } from "./history-nav";
 import { RegisterWorkspaceDialog } from "./register-workspace-dialog";
-import { useTheme } from "./theme-provider";
 
 interface View {
   readonly label: string;
@@ -109,8 +110,7 @@ function UnregisteredWorkspaceItem({ workspace }: { readonly workspace: FailedWo
 
 function WorkspaceFilter() {
   const board = useBoard();
-  const filter = useChromeStore((state) => state.workspaceFilter);
-  const setFilter = useChromeStore((state) => state.setWorkspaceFilter);
+  const [filter, setFilter] = useAtom(workspaceFilterAtom);
   const picture = BoardResult.$is("Success")(board) ? board.board : null;
   const workspaces = picture ? registeredWorkspaceOptions(picture) : [];
   const failed = picture ? failedWorkspaces(picture) : [];

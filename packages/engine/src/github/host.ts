@@ -149,6 +149,30 @@ const issuePriorities = Effect.fn("github.issuePriorities")(function* (
   );
 });
 
+type BlockerIdsRead = (
+  target: GitHubTarget,
+  issue: RawIssue,
+) => Effect.Effect<ReadonlyArray<string> | undefined>;
+
+const unreadBlockerIds: BlockerIdsRead = () => Effect.succeed(undefined);
+
+const openBlockerIdsOf =
+  (client: GitHubClientService): BlockerIdsRead =>
+  (target, issue) => {
+    if (issue.openBlockers === 0) return Effect.succeed([]);
+    return client.listOpenBlockerNumbers(target, issue.number).pipe(
+      Effect.map((numbers) => numbers.map((number) => `#${number}`)),
+      Effect.catchTag("IssueTrackerError", (error) =>
+        Effect.logWarning("open blocker read failed; the blockers stay unnamed", {
+          owner: target.owner,
+          name: target.name,
+          issue: issue.number,
+          message: error.message,
+        }).pipe(Effect.map(() => undefined)),
+      ),
+    );
+  };
+
 export const makeIssueReads = (client: GitHubClientService) => {
   const issueRef = Effect.fn("github.issueRef")(function* (
     workspace: WorkspaceIssueTrackerBinding,
@@ -161,27 +185,33 @@ export const makeIssueReads = (client: GitHubClientService) => {
   const listedItems = Effect.fn("github.listedItems")(function* (
     target: GitHubTarget,
     issues: ReadonlyArray<RawIssue>,
+    blockerIdsOf: BlockerIdsRead,
   ) {
     const priorities = yield* issuePriorities(client, target, issues);
     return yield* Effect.forEach(issues, (issue) =>
-      Effect.map(itemId(issue.number), (id): ListedTrackerItem => ({
-        id,
-        title: issue.title,
-        url: issue.url,
-        assignees: issue.assignees,
-        openBlockers: issue.openBlockers,
-        priority: priorities.get(issue.number) ?? defaultPriority,
-        states: issue.labels,
-        open: issue.state === "open",
-        labels: issue.labels,
-        createdAtMillis: issue.createdAtMillis,
-        lastTouchedAtMillis: issue.updatedAtMillis ?? issue.createdAtMillis,
-      })),
+      Effect.map(
+        Effect.all([itemId(issue.number), blockerIdsOf(target, issue)]),
+        ([id, openBlockerIds]): ListedTrackerItem => ({
+          id,
+          title: issue.title,
+          url: issue.url,
+          assignees: issue.assignees,
+          openBlockers: issue.openBlockers,
+          openBlockerIds,
+          priority: priorities.get(issue.number) ?? defaultPriority,
+          states: issue.labels,
+          open: issue.state === "open",
+          labels: issue.labels,
+          createdAtMillis: issue.createdAtMillis,
+          lastTouchedAtMillis: issue.updatedAtMillis ?? issue.createdAtMillis,
+        }),
+      ),
     );
   });
   const listItems = Effect.fn("github.listItems")(function* (
     workspace: WorkspaceIssueTrackerBinding,
     query: { readonly since?: number; readonly label?: string },
+    blockerIdsOf: BlockerIdsRead,
   ) {
     const target = targetFor(workspace);
     if (!target) return [];
@@ -189,19 +219,21 @@ export const makeIssueReads = (client: GitHubClientService) => {
     return yield* listedItems(
       target,
       issues.filter((issue) => !issue.isPullRequest),
+      blockerIdsOf,
     );
   });
+  const readOpenBlockerIds = openBlockerIdsOf(client);
   const triggerRead = Effect.fn("github.triggerRead")(function* (
     workspace: WorkspaceIssueTrackerBinding,
     query: (repository: string) => { readonly since?: number; readonly label?: string },
   ) {
     const repository = workspace.repository;
     if (!repository) return emptyTriggerRead;
-    const items = yield* listItems(workspace, query(repository));
+    const items = yield* listItems(workspace, query(repository), readOpenBlockerIds);
     return { targets: [{ target: repository, items }], failures: [] } satisfies TrackerTriggerRead;
   });
   return {
-    observe: (workspace: WorkspaceIssueTrackerBinding) => listItems(workspace, {}),
+    observe: (workspace: WorkspaceIssueTrackerBinding) => listItems(workspace, {}, unreadBlockerIds),
     // GitHub answers `since=1970-01-01T00:00:00.000Z` with an empty issue list.
     openItemsChangedSince: (
       workspace: WorkspaceIssueTrackerBinding,
@@ -218,7 +250,7 @@ export const makeIssueReads = (client: GitHubClientService) => {
       id: WorkItemId,
     ) {
       const { target, number } = yield* issueRef(workspace, id);
-      const [item] = yield* listedItems(target, [yield* client.readIssue(target, number)]);
+      const [item] = yield* listedItems(target, [yield* client.readIssue(target, number)], unreadBlockerIds);
       return item ?? null;
     }),
     readProse: Effect.fn("github.readProse")(function* (
