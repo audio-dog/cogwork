@@ -1,0 +1,19 @@
+apps/cli/src/external-harness.test.ts
+  s_994a2aee3035a0::t_c37512efa07383 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "399ce0ca89fb49fd72cb6526b106b9ed92a948e0",
+  "prompts": {},
+  "sessions": {
+    "s_994a2aee3035a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "77d1f625-12a9-46d6-b5d1-1857022bb8f6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
