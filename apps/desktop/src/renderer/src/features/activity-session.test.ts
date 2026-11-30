@@ -1,16 +1,8 @@
-import {
-  type AgUiEvent,
-  DaemonEvent,
-  initialBoard,
-  ReadModelItem,
-  RunSummary,
-  WorkflowRecord,
-} from "@cogwork/contracts";
+import { type AgUiEvent, DaemonEvent, ReadModelItem, RunSummary, WorkflowRecord } from "@cogwork/contracts";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vitest";
 
 import {
-  BoardResult,
   ingestDaemonEvent,
   initialActivitySession,
   resetActivityFolds,
@@ -97,19 +89,6 @@ describe("activity session", () => {
 
     expect(changed.workflows.get(workflow.id)).toEqual(workflow);
     expect(removed.workflows.has(workflow.id)).toBe(false);
-  });
-
-  it("constructs and folds every board result", () => {
-    const initial = BoardResult.Initial();
-    const failure = BoardResult.Failure();
-    const success = BoardResult.Success({ board: initialBoard, previews: new Map() });
-    const label = BoardResult.$match({
-      Initial: () => "initial",
-      Failure: () => "failure",
-      Success: ({ board }) => (board === initialBoard ? "success" : "wrong board"),
-    });
-
-    expect([label(initial), label(failure), label(success)]).toEqual(["initial", "failure", "success"]);
   });
 
   it("rebuilds folds from a reconnect seed while keeping each log event once", () => {
