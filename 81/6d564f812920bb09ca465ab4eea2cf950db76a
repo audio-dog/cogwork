@@ -1,0 +1,107 @@
+packages/engine/src/github/client-issues.ts
+  s_7e25d63a4fd3f2::t_0c5401172e628e 27,332-342
+packages/engine/src/github/client-responses.ts
+  s_7e25d63a4fd3f2::t_632ac5107a2d55 35-39,185
+packages/engine/src/github/host.ts
+  s_7031cfef610c93::t_b440e062de0372 150-164,180-196
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_7efbfde54eb962::t_0b30f91a6216e6 175-210,282-289
+packages/engine/src/issue-tracker.ts
+  s_7e25d63a4fd3f2::t_f516859731d9a4 27
+packages/engine/src/linear/client-issue-mapping.ts
+  s_7e25d63a4fd3f2::t_a3a385dccba9d8 26,54-55,75,85,133-137
+packages/engine/src/linear/client-issue-reads.ts
+  s_7e25d63a4fd3f2::t_59c64fadb4ee3b 12,83,99-100,103,183
+packages/engine/src/linear/client-queries.ts
+  s_7e25d63a4fd3f2::t_ca6c8ac35f7c35 28
+packages/engine/src/linear/client-schemas.ts
+  s_7e25d63a4fd3f2::t_bf5ff334b70711 29
+packages/engine/src/linear/client.test.ts
+  s_7efbfde54eb962::t_4a7185913b7260 118-165
+packages/engine/src/linear/host.ts
+  s_7e25d63a4fd3f2::t_692475080d8c3e 132-133
+packages/engine/src/linear/trigger-source.test.ts
+  s_c579a0a565082a::t_a138bc79d51e68 68,173,208,257
+packages/engine/src/provider-trigger-source.ts
+  s_dd508bb2a427c3::t_c8445629972d89 70-75,97-99,122-129
+packages/engine/src/tracker-trigger-source.test.ts
+  s_7031cfef610c93::t_d0de92cb30c427 139,169-201
+packages/engine/src/tracker-trigger-source.ts
+  s_dd508bb2a427c3::t_a182f186a6b3ea 12,136
+packages/engine/src/trigger-observation.ts
+  s_dd508bb2a427c3::t_7c23d92bed6011 12,105-107,158
+packages/engine/src/trigger-source.ts
+  s_dd508bb2a427c3::t_1b7718ba741905 70-72
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_bb288892081ed7::t_7ccb76f889d12c 349
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_526e30824089d2::t_418362a7164e0f 104
+packages/engine/src/issue-tracker-router.test.ts
+  s_526e30824089d2::t_de8ee4314d80ff 95,198,250
+packages/engine/src/trigger-observation-waiting.test.ts
+  s_526e30824089d2::t_75a8c8b056ca07 25,30-32,35,89-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "816d564f812920bb09ca465ab4eea2cf950db76a",
+  "prompts": {},
+  "sessions": {
+    "s_526e30824089d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a4b8747a24294b5e1",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7031cfef610c93": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "9f9faeda-36b9-427f-88a9-e505deaf58ee",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7e25d63a4fd3f2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c56468af-3f78-4983-8a9a-adcfebbdae04",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7efbfde54eb962": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c2cfb934-edd9-44a7-875a-e5fd326a4771",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_bb288892081ed7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "06abeee0-1c92-48ae-bcec-c9aa1666b850",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c579a0a565082a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4447b620-f67a-48bb-a949-3e0d960cdaf2",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_dd508bb2a427c3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6d9671ef-fb33-4418-a27c-de9aaa3d9d0a",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
