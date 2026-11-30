@@ -1,0 +1,19 @@
+configs/lint/member-calls.grit
+  s_3604031a9d18b2::t_a8a0746f4ec2c9 3-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a3f715294be3040cb85c10872ca3ff64822379be",
+  "prompts": {},
+  "sessions": {
+    "s_3604031a9d18b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea07295e-23c8-4009-9b2e-97790a6789a6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
