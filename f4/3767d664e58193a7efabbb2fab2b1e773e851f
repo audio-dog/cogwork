@@ -1,0 +1,23 @@
+configs/lint/oxlint-plugin/rules/no-native-button-mismatch.ts
+  s_9219977637b7f9::t_0eacda123e437a 82-84,143-145,148
+configs/lint/oxlint-plugin/rules/no-select-without-items.ts
+  s_9219977637b7f9::t_daab17272ca820 31-34
+configs/lint/tests/rules.test.mjs
+  s_9219977637b7f9::t_2167d15f9defc9 188,233,241
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f43767d664e58193a7efabbb2fab2b1e773e851f",
+  "prompts": {},
+  "sessions": {
+    "s_9219977637b7f9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1327202f-4a50-4c8f-afe7-f7ab1dd57122",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
