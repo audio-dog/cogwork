@@ -1,5 +1,8 @@
 import { defineConfig } from "oxlint";
 
+const useEffectMessage =
+  "Direct useEffect() calls are not allowed. Refactor to derived state, event handlers, the key prop, or a data-fetching library. See .agents/skills/react-no-use-effect. If you must keep it, suppress inline with a reason.";
+
 export default defineConfig({
   plugins: ["eslint", "typescript", "unicorn", "oxc", "react", "jsx-a11y", "vitest"],
   jsPlugins: ["./configs/lint/oxlint-plugin/index.ts"],
@@ -11,7 +14,18 @@ export default defineConfig({
   },
   ignorePatterns: ["**/*.gen.ts", "configs/lint/tests/fixtures/**"],
   rules: {
+    "cogwork/no-bare-exit-failure": "error",
     "cogwork/no-export-in-test": "error",
+    "no-restricted-properties": [
+      "error",
+      {
+        object: "process",
+        property: "loadEnvFile",
+        message:
+          "Rule: do not load an environment file into process.env. Why: cogwork resolves environment references only from the process environment the daemon was started with, so a file read at startup is a configuration source no Connection records. Fix: read the value from the daemon process environment, or record it as a Connection.",
+      },
+      { object: "React", property: "useEffect", message: useEffectMessage },
+    ],
     "unicorn/filename-case": ["error", { case: "kebabCase" }],
     "react/refs": "off",
     "react/set-state-in-effect": "off",
@@ -24,6 +38,24 @@ export default defineConfig({
     "vitest/valid-title": "off",
   },
   overrides: [
+    {
+      files: ["apps/desktop/src/**", "packages/ui/src/**"],
+      rules: {
+        "no-restricted-imports": [
+          "error",
+          {
+            paths: [
+              {
+                name: "react",
+                importNames: ["useEffect"],
+                allowTypeImports: true,
+                message: useEffectMessage,
+              },
+            ],
+          },
+        ],
+      },
+    },
     {
       files: ["**/routes/**"],
       rules: {

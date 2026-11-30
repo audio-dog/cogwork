@@ -52,18 +52,6 @@ const ruleCases = [
   },
   {
     message:
-      "Rule: do not load an environment file into process.env. Why: cogwork resolves environment references only from the process environment the daemon was started with, so a file read at startup is a configuration source no Connection records. Fix: read the value from the daemon process environment, or record it as a Connection.",
-    plugin: "no-env-file-load",
-    name: "no-env-file-load",
-  },
-  {
-    message:
-      "Rule: do not assert only that an Exit failed. Why: a failure from a different guard also passes, so the test does not prove the reason (docs/agent-patterns/test-value.md). Fix: assert the reason with the failure, for example Exit.isFailure(exit) && Cause.hasInterrupts(exit.cause), the failure's _tag, or the expected text in Cause.pretty(exit.cause).",
-    plugin: "no-bare-exit-failure",
-    name: "no-bare-exit-failure",
-  },
-  {
-    message:
       "Rule: avoid Effect.orElse around sequencing chains. Why: it hides error handling and splits the flow. Fix: move error handling to a single terminal decision after the pipeline.",
     plugin: "effect-calls",
     name: "no-effect-orElse-ladder",
@@ -187,12 +175,6 @@ const ruleCases = [
   },
   {
     message:
-      "Direct useEffect() calls are not allowed. Refactor to derived state, event handlers, the key prop, or a data-fetching library. See .agents/skills/react-no-use-effect. If you must keep it, suppress inline with a reason.",
-    plugin: "no-use-effect",
-    name: "no-use-effect",
-  },
-  {
-    message:
       "Rule: avoid Effect.zipRight for side effects. Why: it hides side effects and discards values. Fix: use explicit pipeline steps that return real values with Effect.flatMap, Effect.andThen, or Effect.tap.",
     name: "no-effect-side-effect-wrapper-zip-right",
     plugin: "effect-calls",
@@ -288,9 +270,45 @@ for (const ruleCase of ruleCases) {
 const oxlintRuleCases = [
   {
     extension: "test.ts",
-    message:
-      "Rule: do not export from a test file. Why: a module that imports a test file also registers and runs that file's tests, so shared code in a test file couples two suites. Fix: move the shared value into a non-test module and import it from there, or keep it local to the test file.",
     name: "no-export-in-test",
+    reports: {
+      code: "cogwork(no-export-in-test)",
+      message:
+        "Rule: do not export from a test file. Why: a module that imports a test file also registers and runs that file's tests, so shared code in a test file couples two suites. Fix: move the shared value into a non-test module and import it from there, or keep it local to the test file.",
+    },
+  },
+  {
+    extension: "test.ts",
+    name: "no-bare-exit-failure",
+    reports: {
+      code: "cogwork(no-bare-exit-failure)",
+      message:
+        "Rule: do not assert only that an Exit failed. Why: a failure from a different guard also passes, so the test does not prove the reason (docs/agent-patterns/test-value.md). Fix: assert the reason with the failure, for example Exit.isFailure(exit) && Cause.hasInterrupts(exit.cause), the failure's _tag, or the expected text in Cause.pretty(exit.cause).",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-env-file-load",
+    reports: {
+      code: "eslint(no-restricted-properties)",
+      help: "Rule: do not load an environment file into process.env. Why: cogwork resolves environment references only from the process environment the daemon was started with, so a file read at startup is a configuration source no Connection records. Fix: read the value from the daemon process environment, or record it as a Connection.",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-use-effect",
+    reports: {
+      code: "eslint(no-restricted-imports)",
+      help: "Direct useEffect() calls are not allowed. Refactor to derived state, event handlers, the key prop, or a data-fetching library. See .agents/skills/react-no-use-effect. If you must keep it, suppress inline with a reason.",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-use-effect-member",
+    reports: {
+      code: "eslint(no-restricted-properties)",
+      help: "Direct useEffect() calls are not allowed. Refactor to derived state, event handlers, the key prop, or a data-fetching library. See .agents/skills/react-no-use-effect. If you must keep it, suppress inline with a reason.",
+    },
   },
 ];
 
@@ -298,11 +316,17 @@ const pluginName = cogworkPlugin.meta.name;
 const enabledRules = Object.fromEntries(
   Object.entries(oxlintConfig.rules).filter(([rule]) => rule.startsWith(`${pluginName}/`)),
 );
+const restrictedRules = Object.fromEntries(
+  Object.entries(oxlintConfig.rules).filter(([rule]) => rule.startsWith("no-restricted-")),
+);
+const useEffectScope = oxlintConfig.overrides.find((override) => "no-restricted-imports" in override.rules);
 const oxlintRun = lintFixturesWithOxlint({
   jsPlugins: oxlintConfig.jsPlugins.map((plugin) => path.resolve(repoRoot, plugin)),
-  rules: enabledRules,
+  rules: { ...enabledRules, ...restrictedRules, ...useEffectScope.rules },
 });
-const isPluginDiagnostic = (diagnostic) => diagnostic.code?.startsWith(`${pluginName}(`);
+const testedCodes = new Set(oxlintRuleCases.map((ruleCase) => ruleCase.reports.code));
+const matchesReport = (reports) => (diagnostic) =>
+  Object.entries(reports).every(([key, value]) => diagnostic[key] === value);
 
 test("every Oxlint plugin rule is enabled and has fixtures", () => {
   const unclaimed = Object.keys(cogworkPlugin.rules).filter(
@@ -318,7 +342,7 @@ test("every message an Oxlint plugin rule registers belongs to a tested rule", (
     Object.values(rule.meta?.messages ?? {})
       .filter(
         (message) =>
-          !oxlintRuleCases.some((ruleCase) => ruleCase.name === name && ruleCase.message === message),
+          !oxlintRuleCases.some((ruleCase) => ruleCase.name === name && ruleCase.reports.message === message),
       )
       .map((message) => ({ name, message })),
   );
@@ -331,10 +355,7 @@ for (const ruleCase of oxlintRuleCases) {
   const diagnosticsFor = (example) => oxlintRun.diagnosticsByFile.get(fixturePath(example)) ?? [];
 
   test(`${ruleCase.name} catches its prohibited pattern`, () => {
-    const reported = diagnosticsFor("invalid-example").filter(
-      (diagnostic) =>
-        diagnostic.code === `${pluginName}(${ruleCase.name})` && diagnostic.message === ruleCase.message,
-    );
+    const reported = diagnosticsFor("invalid-example").filter(matchesReport(ruleCase.reports));
 
     assert.equal(reported.length, 1, oxlintRun.output);
     assert.equal(reported[0].severity, "error");
@@ -342,6 +363,10 @@ for (const ruleCase of oxlintRuleCases) {
 
   test(`${ruleCase.name} allows its supported alternative`, () => {
     assert.ok(existsSync(fixturePath("valid-example")));
-    assert.deepEqual(diagnosticsFor("valid-example").filter(isPluginDiagnostic), [], oxlintRun.output);
+    assert.deepEqual(
+      diagnosticsFor("valid-example").filter((diagnostic) => testedCodes.has(diagnostic.code)),
+      [],
+      oxlintRun.output,
+    );
   });
 }
