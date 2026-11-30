@@ -1,0 +1,29 @@
+configs/lint/oxlint-plugin/effect-method.ts
+  s_de4dce4f5d33f7::t_61a2f7bbd2667c 1-10
+configs/lint/oxlint-plugin/rules/no-effect-step-const-staging.ts
+  s_de4dce4f5d33f7::t_ed8b66676ee99d 4,6-7
+configs/lint/oxlint-plugin/rules/no-effect-sync-effect.ts
+  s_de4dce4f5d33f7::t_9c5901d3bc66c2 3
+configs/lint/oxlint-plugin/rules/no-effect-sync-throw.ts
+  s_de4dce4f5d33f7::t_6979caa2a7f8b0 4,7
+configs/lint/oxlint-plugin/rules/no-side-effect-in-state-updater.ts
+  s_de4dce4f5d33f7::t_cb4c9281166327 29
+configs/lint/staging.grit
+  s_de4dce4f5d33f7::t_c43db0fe5f5782 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "78718c87f95918c8c5bf97bc8761fbeec2e3c0f2",
+  "prompts": {},
+  "sessions": {
+    "s_de4dce4f5d33f7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "794c7b1e-4217-4552-b6a6-6e9c3127da99",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
