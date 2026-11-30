@@ -125,19 +125,12 @@ describe("queue state", () => {
     ["why it waits", withQueue(initialBoard, waiting), [stuck], "Waiting · blocked by #1050"],
     ["its park reason", initialBoard, [stuck], "Parked · Stuck"],
     [
-      "not admitted when no Trigger holds it",
+      "not admitted when no Run, queue entry, or park holds it",
       withQueue(withRun("succeeded"), { queued: [{ place: 1, ...otherEntry }] }),
       [],
       "Not admitted",
     ],
   ])("shows %s", (_case, board, parks, expected) => {
     expect(queueStateOf(board, parks, acme, workItem)).toBe(expected);
-  });
-
-  it("follows each new queue picture on the Board", () => {
-    const first = withQueue(initialBoard, queued);
-    const next = withQueue(first, waiting);
-    expect(queueStateOf(first, [], acme, workItem)).toBe("Queued · place 2");
-    expect(queueStateOf(next, [], acme, workItem)).toBe("Waiting · blocked by #1050");
   });
 });

@@ -14,7 +14,7 @@ import {
 
 import { type OperationRun, runsForItem, workItemLabel } from "./feed";
 import { runStatusLabel } from "./run-status";
-import { type ParkTag, parkTagLabel } from "./workflow-parks";
+import { parkReasonLabel } from "./workflow-parks";
 
 export type StateTone = "live" | "ready" | "muted";
 
@@ -117,21 +117,6 @@ export const selectedRunForItem = (
   workItem: WorkItemId,
 ) => (selectedRun?.workspace === workspace && selectedRun.workItem === workItem ? selectedRun : null);
 
-const parkTags = {
-  Stuck: "stuck",
-  Exhausted: "exhausted",
-  HopCap: "hop-cap",
-  MissingOperation: "missing-operation",
-  PlanRejected: "plan-rejected",
-  WriteFailed: "write-failed",
-  DraftOutcomeUnknown: "draft-outcome-unknown",
-  NoWorkspaceRecognized: "no-workspace-recognized",
-  WorktreeBlocked: "worktree-blocked",
-  AwaitingApproval: "awaiting-approval",
-  HandedToYou: "handed-to-you",
-  Cancelled: "cancelled",
-} satisfies Record<WorkflowPark["reason"]["_tag"], ParkTag>;
-
 export const queueStateOf = (
   board: Board,
   parks: readonly WorkflowPark[],
@@ -143,13 +128,13 @@ export const queueStateOf = (
   const running = runsForItem(board, workspace, workItem).some((run) => run.status === "running");
   const queued = board.queue.queued.find(isItem);
   const waiting = board.queue.waiting.find(isItem);
-  const parkKey: string = workItem;
-  const park = parks.find(({ item }) => keyOf(item) === parkKey);
+  const workItemKey: string = workItem;
+  const park = parks.find(({ item }) => keyOf(item) === workItemKey);
   const state = [
     running ? "Running" : null,
     queued ? `Queued · place ${queued.place}` : null,
     waiting ? `Waiting · ${waiting.reason}` : null,
-    park ? `Parked · ${parkTagLabel(parkTags[park.reason._tag])}` : null,
+    park ? `Parked · ${parkReasonLabel(park.reason)}` : null,
   ].find((candidate) => candidate !== null);
   return state ?? "Not admitted";
 };

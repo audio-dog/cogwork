@@ -48,7 +48,7 @@ interface ItemTabState {
   readonly workspace: WorkspaceId;
   readonly workspaceLabel: string;
   readonly item: ItemTabSubject;
-  readonly queueState: string;
+  readonly queueState: string | null;
   readonly run: RunSummary | null;
   readonly attempts: readonly RunSummary[];
   readonly descriptor: ItemStateDescriptor;
@@ -104,7 +104,7 @@ function ItemTabProvider({
   workspace: WorkspaceId;
   workspaceLabel: string;
   item: ItemTabSubject;
-  queueState: string;
+  queueState: string | null;
   run: RunSummary | null;
   attempts: readonly RunSummary[];
   initialSubTab?: SubTabKey;
@@ -308,6 +308,7 @@ function QueueState() {
   const {
     state: { queueState },
   } = useItemTab();
+  if (queueState === null) return null;
   return (
     <Section title="Queue state">
       <p className="text-xs">{queueState}</p>
@@ -517,7 +518,6 @@ export function ItemTab({ selection }: { selection: ItemSelection & { runId?: Ru
   if (!BoardResult.$is("Success")(result)) return <ItemGone />;
 
   const { board } = result;
-  const parks = attention._tag === "Success" ? attention.value.parks : [];
   const entry = boardItem(board, selection.workspace, selection.workItem);
   const itemRuns = runsForItem(board, selection.workspace, selection.workItem);
   if (!entry && itemRuns.length === 0) return <ItemGone />;
@@ -537,7 +537,11 @@ export function ItemTab({ selection }: { selection: ItemSelection & { runId?: Ru
       workspace={selection.workspace}
       workspaceLabel={workspaceLabelById(board, selection.workspace)}
       item={subject}
-      queueState={queueStateOf(board, parks, selection.workspace, selection.workItem)}
+      queueState={
+        attention._tag === "Success"
+          ? queueStateOf(board, attention.value.parks, selection.workspace, selection.workItem)
+          : null
+      }
       run={run}
       attempts={attempts}
       initialSubTab={selectedRun ? "run" : undefined}
