@@ -1,0 +1,19 @@
+packages/engine/src/operation-result.test.ts
+  s_88fbf2272d1d87::t_b7cf25ef29d8fe 5,7-12,123-128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ad58de7c6863f4d391f54f8357843b71151c6d27",
+  "prompts": {},
+  "sessions": {
+    "s_88fbf2272d1d87": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a07d11b7bb5d5c393",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
