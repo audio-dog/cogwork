@@ -1,0 +1,29 @@
+packages/contracts/GLOSSARY-contributions.md
+  s_13995f234bfff6::t_a6c401bc20f1a9 12,55
+packages/contracts/GLOSSARY-operations.md
+  s_13995f234bfff6::t_e89b7624ebdf9b 14-15,44,73
+packages/engine/GLOSSARY-coordination.md
+  s_13995f234bfff6::t_b1436a367afa85 18,30
+packages/engine/docs/adr/0019-full-runs-act-on-github-with-the-connection-token.md
+  s_13995f234bfff6::t_18c917fb23cb97 1-28
+packages/engine/operating-instructions/follow-up-agent/INSTRUCTIONS.md
+  s_13995f234bfff6::t_7d163d8f0598b7 10,12,18-31,49,53,59,61,63,79,82,86,102,117,123,127,129,131,133,135,143,145
+packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md
+  s_13995f234bfff6::t_c29dbd186d6636 8,18,23-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ab345f120f9d9bb8acc84129757a0b0cd43add46",
+  "prompts": {},
+  "sessions": {
+    "s_13995f234bfff6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0fc6c4d8-93c1-45ce-a61e-5ef0c6593864",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
