@@ -380,7 +380,7 @@ export const cursorRunner = (options: CursorRunnerOptions): Harness.HarnessRunne
       authenticationModes: ["host"],
       session: { affinity: "runtime-host", fork: false, humanAttach: false },
       structuredOutput: "prompt-and-parse",
-      policyFidelity: "none",
+      policyFidelity: { commands: "none", network: "none" },
       fileEventFidelity: "absent",
       usageQuality: "estimated",
       readinessDiagnostics: true,

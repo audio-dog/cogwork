@@ -29,6 +29,7 @@ import { Harness } from "./harness";
 import { acceptOperationResult, harnessStreamFailed } from "./operation-result";
 import { defaultRunBudget } from "./provider-runner";
 import { WorkspaceRegistry } from "./registry-service";
+import { resolveRunAccess } from "./run-access";
 import { actionPlanCompletion, RunCompletionRoute, stuckCompletion } from "./run-completion";
 import { type ManualCancellation, RunControl } from "./run-control";
 import { RunLedger } from "./run-ledger";
@@ -286,15 +287,23 @@ export const make = Effect.gen(function* () {
     const runOwnsWorktree = workspace !== null && prepared.checkout.branch !== null;
     const runWorktree = runOwnsWorktree ? { workspace, path: prepared.checkout.path } : null;
     const engineTools = yield* runEngineTools(toolNeeds, toolWorkspaces, runWorktree);
-    const eventsExit = yield* harness
-      .run({ plan, session: prepared.session, mcpCredentials: new Map(), engineTools: engineTools.tools })
-      .pipe(
-        Stream.tap((event) => recorder.record(run, event)),
-        Stream.filter(agUiIsStructuredOutputComplete),
-        Stream.runLast,
-        Effect.timeout(defaultRunBudget(operation.permissionProfile)),
-        Effect.exit,
-      );
+    const eventsExit = yield* Stream.unwrap(
+      Effect.map(resolveRunAccess(plan.sandbox, workspace), (access) =>
+        harness.run({
+          plan,
+          session: prepared.session,
+          mcpCredentials: new Map(),
+          access,
+          engineTools: engineTools.tools,
+        }),
+      ),
+    ).pipe(
+      Stream.tap((event) => recorder.record(run, event)),
+      Stream.filter(agUiIsStructuredOutputComplete),
+      Stream.runLast,
+      Effect.timeout(defaultRunBudget(operation.permissionProfile)),
+      Effect.exit,
+    );
     if (Exit.isFailure(eventsExit)) {
       yield* recorder.record(run, failedTerminal);
       return yield* refuseResult(admission, claimed, accepted, harnessStreamFailed(eventsExit.cause));

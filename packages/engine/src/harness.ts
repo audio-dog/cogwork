@@ -30,6 +30,7 @@ import * as Stream from "effect/Stream";
 import type { ContextAssembler } from "./context-assembler";
 import type { CredentialStore } from "./credential-store";
 import type { ResolvedMcpSkill } from "./mcp-skill";
+import type { RunAccess } from "./run-access";
 import type { SessionStore } from "./session-store";
 
 export type { AgUiEvent } from "@cogwork/contracts";
@@ -40,6 +41,7 @@ export interface HarnessRequest {
   readonly plan: RunPlan;
   readonly session: SessionId | null;
   readonly mcpCredentials: ReadonlyMap<string, Redacted.Redacted<string>>;
+  readonly access: RunAccess;
   readonly engineTools?: ReadonlyArray<AnyTool>;
 }
 
@@ -76,6 +78,8 @@ export interface HarnessAuthenticationBinding {
   readonly reference: string;
 }
 
+export type PolicyFidelity = "exact" | "profile-only" | "none";
+
 export interface HarnessCapabilityProfile {
   readonly authenticationModes: ReadonlyArray<HarnessAuthenticationMode>;
   readonly session: {
@@ -84,7 +88,10 @@ export interface HarnessCapabilityProfile {
     readonly humanAttach: HarnessHumanAttach;
   };
   readonly structuredOutput: "native" | "prompt-and-parse" | "none";
-  readonly policyFidelity: "exact" | "profile-only" | "none";
+  readonly policyFidelity: {
+    readonly commands: PolicyFidelity;
+    readonly network: PolicyFidelity;
+  };
   readonly fileEventFidelity: "terminal-only" | "best-effort" | "absent";
   readonly usageQuality: "metered" | "estimated" | "none";
   readonly readinessDiagnostics: boolean;
