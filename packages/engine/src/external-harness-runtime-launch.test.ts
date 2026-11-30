@@ -18,6 +18,7 @@ import {
   resumedSession,
   runtimeCapabilities,
   terminalEvents,
+  ungrantedAccess,
 } from "./external-harness-runtime-fixtures";
 
 describe("external Harness runtime launch", { timeout: 30_000 }, () => {
@@ -36,7 +37,7 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
         );
 
         yield* harness
-          .run({ plan: request, session: resumedSession, mcpCredentials: new Map() })
+          .run({ plan: request, session: resumedSession, access: ungrantedAccess, mcpCredentials: new Map() })
           .pipe(Stream.take(1), Stream.runDrain);
 
         assert.deepNestedInclude(probe.resolved[0]?.request, {
@@ -58,7 +59,7 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
         const harness = makeHarness(descriptor(terminalEvents, probe));
 
         yield* harness
-          .run({ plan: request, session: resumedSession, mcpCredentials: new Map() })
+          .run({ plan: request, session: resumedSession, access: ungrantedAccess, mcpCredentials: new Map() })
           .pipe(Stream.runDrain);
 
         const options = probe.chatOptions[0];
@@ -72,7 +73,7 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
         const harness = makeHarness(descriptor(terminalEvents, new ControlledProbe()));
 
         const error = yield* harness
-          .run({ plan: request, session: null, mcpCredentials: new Map() })
+          .run({ plan: request, session: null, access: ungrantedAccess, mcpCredentials: new Map() })
           .pipe(Stream.runDrain, Effect.flip);
 
         assert.strictEqual(error.reason, "launch");
@@ -97,7 +98,7 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
         });
 
         yield* harness
-          .run({ plan: request, session: freshSession, mcpCredentials: new Map() })
+          .run({ plan: request, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
           .pipe(Stream.take(1), Stream.runDrain);
 
         assert.deepStrictEqual(probe.cancellations, [true]);
@@ -117,7 +118,7 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
         };
         const harness = makeHarness(controlledDescriptor);
         const error = yield* harness
-          .run({ plan: request, session: freshSession, mcpCredentials: new Map() })
+          .run({ plan: request, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
           .pipe(Stream.runDrain, Effect.flip);
 
         assert.strictEqual(error.reason, "launch");
@@ -133,7 +134,7 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
           authentication: Effect.succeed({ mode: "byok", secrets: {} }),
         });
         const error = yield* harness
-          .run({ plan: request, session: freshSession, mcpCredentials: new Map() })
+          .run({ plan: request, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
           .pipe(Stream.runDrain, Effect.flip);
 
         assert.strictEqual(error.reason, "credential");
@@ -151,7 +152,7 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
           middleware: [],
         });
         const error = yield* harness
-          .run({ plan, session: freshSession, mcpCredentials: new Map() })
+          .run({ plan, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
           .pipe(Stream.runDrain, Effect.flip);
 
         assert.strictEqual(error.reason, "sandbox");
@@ -169,7 +170,7 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
           sandbox: { ...request.sandbox, policy: "read-only" },
         });
         const error = yield* harness
-          .run({ plan, session: freshSession, mcpCredentials: new Map() })
+          .run({ plan, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
           .pipe(Stream.runDrain, Effect.flip);
 
         assert.strictEqual(error.reason, "policy");
@@ -197,7 +198,7 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
           ),
         );
         const error = yield* harness
-          .run({ plan: request, session: freshSession, mcpCredentials: new Map() })
+          .run({ plan: request, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
           .pipe(
             Stream.runForEach((event) => Effect.sync(() => seen.push(event))),
             Effect.flip,

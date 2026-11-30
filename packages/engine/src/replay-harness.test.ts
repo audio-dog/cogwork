@@ -9,6 +9,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { TestClock } from "effect/testing";
 
+import { ungrantedAccess } from "./external-harness-runtime-fixtures";
 import {
   compareReplayReports,
   decodeReplayFixture,
@@ -90,6 +91,7 @@ const replayRequest = (speed: ReplaySpeed) => ({
     },
   }),
   session: null,
+  access: ungrantedAccess,
   mcpCredentials: new Map(),
 });
 

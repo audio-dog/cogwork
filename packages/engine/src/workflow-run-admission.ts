@@ -1,4 +1,10 @@
-import { keyOf, LineageId, type RunId, type WorkflowOperationElement } from "@cogwork/contracts";
+import {
+  keyOf,
+  LineageId,
+  type RunId,
+  type WorkflowOperationElement,
+  type WorkflowRecord,
+} from "@cogwork/contracts";
 
 import type { TriggerAdmission } from "./trigger-observation-admission";
 
@@ -54,4 +60,16 @@ export const fanOutAdmission = (
       hop: admission.lineage.hop + 1,
     },
   } satisfies TriggerAdmission;
+};
+
+export const startableOperation = (
+  record: WorkflowRecord,
+  admission: TriggerAdmission,
+  operationId: TriggerAdmission["subscription"]["operation"],
+) => {
+  const document = record.publishedCopy;
+  const hasTrigger = document?.triggers.some(({ id }) => id === admission.subscription.trigger);
+  const operation = document?.operations.find(({ id }) => id === operationId);
+  if (!record.enabled || document === null || !hasTrigger || operation === undefined) return null;
+  return { document, operation };
 };

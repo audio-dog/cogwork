@@ -266,16 +266,16 @@ export const interceptCursorTelemetry = (
   runPromise: CursorRunPromise,
 ): AcpJsonRpcStream => {
   const outbound = Semaphore.makeUnsafe(1);
-  const withWriter = <A>(use: (writer: WritableStreamDefaultWriter<AcpMessage>) => Promise<A>) =>
+  const withWriter = <A>(run: (writer: WritableStreamDefaultWriter<AcpMessage>) => Promise<A>) =>
     outbound.withPermit(
       Effect.acquireUseRelease(
         Effect.sync(() => base.writable.getWriter()),
-        (writer) => Effect.tryPromise({ try: () => use(writer), catch: transportError }),
+        (writer) => Effect.tryPromise({ try: () => run(writer), catch: transportError }),
         (writer) => Effect.sync(() => writer.releaseLock()),
       ),
     );
-  const runWithWriter = <A>(use: (writer: WritableStreamDefaultWriter<AcpMessage>) => Promise<A>) =>
-    runPromise(withWriter(use));
+  const runWithWriter = <A>(run: (writer: WritableStreamDefaultWriter<AcpMessage>) => Promise<A>) =>
+    runPromise(withWriter(run));
 
   return {
     readable: Stream.fromReadableStream({
@@ -384,7 +384,7 @@ export const cursorRunner = (options: CursorRunnerOptions): Harness.HarnessRunne
       authenticationModes: ["host"],
       session: { affinity: "runtime-host", fork: false, humanAttach: false },
       structuredOutput: "prompt-and-parse",
-      policyFidelity: "none",
+      policyFidelity: { commands: "none", network: "none" },
       fileEventFidelity: "absent",
       usageQuality: "estimated",
       readinessDiagnostics: true,

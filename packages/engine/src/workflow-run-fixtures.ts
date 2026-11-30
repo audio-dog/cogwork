@@ -232,7 +232,7 @@ export const testProgram = (
           authenticationModes: ["host"],
           session: { affinity: "portable", fork: false, humanAttach: false },
           structuredOutput: "native",
-          policyFidelity: "exact",
+          policyFidelity: { commands: "exact", network: "exact" },
           fileEventFidelity: "absent",
           usageQuality: "none",
           readinessDiagnostics: false,

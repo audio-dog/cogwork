@@ -41,7 +41,7 @@ import { makeAssigneeGate } from "./trigger-observation-assignees";
 import { TriggerObservationStore, type TriggerObservationStoreError } from "./trigger-observation-store";
 import {
   addressedSubscriptions,
-  failingTriggerFilters,
+  failingFilterReasons,
   fingerprintOf,
   matchTriggerEvent,
   passesTriggerFilters,
@@ -150,9 +150,7 @@ export const make = Effect.gen(function* () {
   const waitingItemOf = ({ admission }: AdmissionState) =>
     ({
       ...queueEntryOf(admission),
-      reason: failingTriggerFilters(admission.subscription, admission.event)
-        .map((filter) => filterNames.get(filter) ?? filter)
-        .join(", "),
+      reason: failingFilterReasons(admission.subscription, admission.event, filterNames).join(", "),
     }) satisfies WaitingItem;
   const registry = yield* WorkspaceRegistry;
   const fibers = yield* FiberMap.make<TriggerSource["id"]>();

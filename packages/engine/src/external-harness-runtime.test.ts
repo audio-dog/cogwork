@@ -27,6 +27,7 @@ import {
   runtimeCapabilities,
   terminalEvents,
   toAsyncIterable,
+  ungrantedAccess,
 } from "./external-harness-runtime-fixtures";
 import { hasToolResults, subagentCallTurn, textTurn } from "./testing/scripted-adapter";
 
@@ -80,7 +81,7 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
           });
 
           yield* harness
-            .run({ plan, session: freshSession, mcpCredentials: new Map() })
+            .run({ plan, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
             .pipe(Stream.runDrain);
 
           const chatOptions = probe.chatOptions[0];
@@ -123,6 +124,7 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
           .run({
             plan,
             session: freshSession,
+            access: ungrantedAccess,
             mcpCredentials: new Map(),
             engineTools: [pullRequestTool, hiddenTool],
           })
@@ -187,6 +189,7 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
                 sandbox: { ...request.sandbox, workspace: checkout },
               }),
               session: resumedSession,
+              access: ungrantedAccess,
               mcpCredentials: new Map(),
             })
             .pipe(Stream.runCollect);
@@ -252,6 +255,7 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
                 sandbox: { ...request.sandbox, workspace: checkout },
               }),
               session: freshSession,
+              access: ungrantedAccess,
               mcpCredentials: new Map(),
             })
             .pipe(Stream.runCollect);
@@ -321,7 +325,7 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
         };
 
         yield* makeHarness(descriptor(terminalEvents, probe))
-          .run({ plan, session: freshSession, mcpCredentials: new Map() })
+          .run({ plan, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
           .pipe(Stream.runDrain);
 
         const catalog = (probe.chatOptions[0]?.systemPrompts ?? [])

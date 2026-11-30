@@ -1,9 +1,9 @@
 import "@cogwork/ui/globals.css";
+import { ThemeProvider } from "@cogwork/ui/components/theme-provider";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import App from "./app";
-import { ThemeProvider } from "./components/theme-provider";
 import { reportRendererError } from "./features/report-error";
 
 // Anything that escapes React (async callbacks, event handlers, rejected promises) still reaches

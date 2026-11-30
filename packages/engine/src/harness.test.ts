@@ -11,6 +11,7 @@ import * as Stream from "effect/Stream";
 
 import { ContextAssembler } from "./context-assembler";
 import { CredentialStore } from "./credential-store";
+import { ungrantedAccess } from "./external-harness-runtime-fixtures";
 import {
   fullHarnessExecution,
   HarnessError,
@@ -60,7 +61,7 @@ const controlledRunnerDefaults = {
     authenticationModes: ["host"],
     session: { affinity: "runtime-host", fork: false, humanAttach: "codex-cli" },
     structuredOutput: "none",
-    policyFidelity: "exact",
+    policyFidelity: { commands: "exact", network: "exact" },
     fileEventFidelity: "absent",
     usageQuality: "none",
     readinessDiagnostics: true,
@@ -124,6 +125,7 @@ const request = {
     },
   }),
   session: null,
+  access: ungrantedAccess,
   mcpCredentials: new Map(),
 };
 
