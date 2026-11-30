@@ -12,7 +12,7 @@ const externalProfiles = [
     name: Schema.decodeSync(HarnessName)("claude"),
     session: { affinity: "sandbox-lineage", fork: true, humanAttach: false },
     structuredOutput: "native",
-    policyFidelity: { commands: "profile-only", network: "profile-only" },
+    policyFidelity: { commands: "profile-only", network: "exact" },
     fileEventFidelity: "terminal-only",
     usageQuality: "metered",
     journal: true,

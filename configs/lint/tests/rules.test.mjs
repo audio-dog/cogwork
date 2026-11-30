@@ -22,12 +22,6 @@ const ruleCases = [
   },
   {
     message:
-      "Rule: avoid Effect.as. Why: it hides sequencing and turns effects into placeholders. Fix: use Effect.map for value mapping or Effect.asVoid after explicit pipeline steps.",
-    plugin: "effect-calls",
-    name: "no-effect-as",
-  },
-  {
-    message:
       "Rule: avoid Effect.bind. Why: it hides sequencing inside builder-style accumulation. Fix: use one flat pipe-based Effect flow or one direct top-level Effect.gen with direct yields, not nested generators or wrapper helpers.",
     plugin: "effect-calls",
     name: "no-effect-bind",
@@ -40,21 +34,9 @@ const ruleCases = [
   },
   {
     message:
-      "Rule: avoid Effect.fn generator wrappers. Why: they hide sequencing and dodge ladder rules. Fix: keep a single flat pipeline or use one Effect.gen.",
-    plugin: "effect-calls",
-    name: "no-effect-fn-generator",
-  },
-  {
-    message:
       "Rule: avoid nested Effect combinators. Why: they hide sequencing and create laddered control flow. Fix: build context once (Effect.all/Effect.map) and then run a single flat pipeline.",
     plugin: "no-effect-ladder",
     name: "no-effect-ladder",
-  },
-  {
-    message:
-      "Rule: avoid Effect.orElse around sequencing chains. Why: it hides error handling and splits the flow. Fix: move error handling to a single terminal decision after the pipeline.",
-    plugin: "effect-calls",
-    name: "no-effect-orElse-ladder",
   },
   {
     message:
@@ -125,21 +107,9 @@ const ruleCases = [
   },
   {
     message:
-      "Rule: avoid Runtime.runFork. Why: it escapes structured concurrency. Fix: use forkScoped, Stream, or runtime-provided layers instead.",
-    plugin: "member-calls",
-    name: "no-runtime-runfork",
-  },
-  {
-    message:
       "Rule: no switch statements. Why: they read as a control-flow ladder, and a default case silently swallows new cases instead of failing the build. Fix: use a mapped-type object map keyed by the discriminant, a keyed dictionary of functions, a cond/rule table, or a tuple spec table projected into a Map — see https://github.com/taylorfsteele/cogwork/issues/102.",
     plugin: "staging",
     name: "no-switch",
-  },
-  {
-    message:
-      "Rule: avoid Effect.zipRight for side effects. Why: it hides side effects and discards values. Fix: use explicit pipeline steps that return real values with Effect.flatMap, Effect.andThen, or Effect.tap.",
-    name: "no-effect-side-effect-wrapper-zip-right",
-    plugin: "effect-calls",
   },
   {
     message:

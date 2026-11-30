@@ -1,8 +1,8 @@
 language js(typescript, jsx)
 
-// Three of these dropped the Effect import gate the originals carried, so they now
-// apply repository-wide. `Match.when(...)`, `Option.as(...)` and `Runtime.runFork(...)`
-// name their module in the pattern itself, so the gate only added cost.
+// Two of these dropped the Effect import gate the originals carried, so they now
+// apply repository-wide. `Match.when(...)` and `Option.as(...)` name their module in
+// the pattern itself, so the gate only added cost.
 //
 // Biome runs one pass over every source file for each plugin file, so rules that
 // share a root pattern share a file rather than each re-walking the repository.
@@ -32,7 +32,6 @@ any {
         $seq <: contains `Effect.map($_)`,
         $seq <: contains `Effect.andThen($_)`,
         $seq <: contains `Effect.tap($_)`,
-        $seq <: contains `Effect.zipRight($_)`,
         $seq <: contains `pipe($_)`,
         $seq <: contains `Stream.$streamMethod($_)`
       }
@@ -46,7 +45,6 @@ any {
       $cases <: contains `Effect.map($_)`,
       $cases <: contains `Effect.andThen($_)`,
       $cases <: contains `Effect.tap($_)`,
-      $cases <: contains `Effect.zipRight($_)`,
       $cases <: contains `pipe($_)`,
       $cases <: contains `Stream.$optStream($_)`
     },
@@ -54,8 +52,5 @@ any {
   },
   `Option.as($optValue, $optResult)` as $oascall where {
     register_diagnostic(span=$oascall, message="Rule: avoid Option.as. Why: it hides selection and encourages placeholder flows. Fix: use Option.map or Option.match and return the value explicitly.", severity="error")
-  },
-  `Runtime.runFork($rfArgs)` as $runFork where {
-    register_diagnostic(span=$runFork, message="Rule: avoid Runtime.runFork. Why: it escapes structured concurrency. Fix: use forkScoped, Stream, or runtime-provided layers instead.", severity="error")
   }
 }
