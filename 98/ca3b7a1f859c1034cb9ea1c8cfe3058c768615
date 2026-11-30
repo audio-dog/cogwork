@@ -1,0 +1,23 @@
+packages/cursor-acp/src/fixtures/fake-cursor-agent.mjs
+  s_766d2d1bfcda38::t_b9f32ac2d074a8 62
+packages/cursor-acp/src/harness-fixtures.ts
+  s_766d2d1bfcda38::t_6905720e4209e0 50,65
+packages/cursor-acp/src/harness.test.ts
+  s_766d2d1bfcda38::t_e7f2a30d29d3b8 143-180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "98ca3b7a1f859c1034cb9ea1c8cfe3058c768615",
+  "prompts": {},
+  "sessions": {
+    "s_766d2d1bfcda38": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ca15dc21-3f52-4bb7-aa99-e2ac7657a335",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
