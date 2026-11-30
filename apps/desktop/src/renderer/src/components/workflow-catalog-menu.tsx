@@ -49,8 +49,6 @@ const catalogIcons: Record<CatalogIcon, ComponentType<{ className?: string }>> =
   operation: RiRobot2Line,
 };
 
-export const catalogIconFor = (icon: CatalogIcon) => catalogIcons[icon];
-
 const appIcons: Readonly<Record<string, ComponentType<{ className?: string }>>> = catalogIcons;
 
 const appNames: Readonly<Record<string, string>> = {
@@ -67,7 +65,10 @@ export const appOf = (entry: WorkflowCatalogEntry) => entry.system ?? entry.key.
 
 const appName = (app: string) => appNames[app] ?? `${app.slice(0, 1).toUpperCase()}${app.slice(1)}`;
 
-export const appIconOf = (app: string) => appIcons[app] ?? RiNodeTree;
+export function CatalogAppIcon({ app, className }: { readonly app: string; readonly className?: string }) {
+  const Icon = appIcons[app] ?? RiNodeTree;
+  return <Icon className={className} />;
+}
 
 export interface CatalogValue {
   readonly value: string;
@@ -343,11 +344,10 @@ function AppCascade() {
         </DropdownMenuSub>
       ) : null}
       {apps.map((app) => {
-        const Icon = appIconOf(app);
         return (
           <DropdownMenuSub key={app}>
             <DropdownMenuSubTrigger label={appName(app)}>
-              <Icon className="text-muted-foreground" />
+              <CatalogAppIcon app={app} className="text-muted-foreground" />
               <span className="flex-1 truncate">{appName(app)}</span>
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent className="min-w-56">
@@ -371,7 +371,6 @@ function SearchResult({ entry, needle }: { readonly entry: WorkflowCatalogEntry;
     actions: { choose },
   } = useCatalogMenu();
   const { disabled } = useEntryAvailability(entry);
-  const Icon = appIconOf(appOf(entry));
   const parameter = cascadingParameter(entry);
   const values = parameter?.source === "fixed" ? fixedValues(parameter) : [];
   const haystack = `${appName(appOf(entry))} ${entry.name}`.toLowerCase();
@@ -387,7 +386,7 @@ function SearchResult({ entry, needle }: { readonly entry: WorkflowCatalogEntry;
         disabled={disabled}
         onClick={() => choose({ _tag: "Entry", entry, parameters: [{ id: parameter.id, value }] })}
       >
-        <Icon className="text-muted-foreground" />
+        <CatalogAppIcon app={appOf(entry)} className="text-muted-foreground" />
         <span className="truncate">{entry.name}</span>
         <Badge variant="secondary" className="font-normal">
           {label}

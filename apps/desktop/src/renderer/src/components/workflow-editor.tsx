@@ -53,7 +53,7 @@ import {
   ImportReviewProvider,
   useDismissImportReview,
 } from "./import-review";
-import { appIconOf, appOf, CatalogMenu, ParameterMenu } from "./workflow-catalog-menu";
+import { appOf, CatalogAppIcon, CatalogMenu, ParameterMenu } from "./workflow-catalog-menu";
 import { Operations, orderedOperations } from "./workflow-editor-operations";
 import {
   blocksPublish,
@@ -375,14 +375,16 @@ function TriggerRow({ trigger }: { readonly trigger: WorkflowTrigger }) {
   } = useWorkflowSession();
   const dismissImportReview = useDismissImportReview();
   const entry = catalogEntryOf(catalog, trigger.entry);
-  const Icon = appIconOf(entry ? appOf(entry) : (trigger.entry.split(".")[0] ?? "cogwork"));
   const name = entry?.name ?? trigger.entry;
   return (
     <div
       id={problemTargetId({ trigger: trigger.id })}
       className="flex flex-wrap items-center gap-2 rounded-xl bg-muted/50 px-3 py-2.5"
     >
-      <Icon className="size-4 shrink-0 text-muted-foreground" />
+      <CatalogAppIcon
+        app={entry ? appOf(entry) : (trigger.entry.split(".")[0] ?? "cogwork")}
+        className="size-4 shrink-0 text-muted-foreground"
+      />
       <span className="text-sm">{name}</span>
       {entry?.parameters.map((parameter) => (
         <ImportReview key={parameter.id} mark={importReviewMark.triggerParameter(trigger.id, parameter.id)}>
