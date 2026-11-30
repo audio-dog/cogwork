@@ -1,6 +1,9 @@
 import { FILE_DIFF_EVENT } from "@cogwork/contracts";
+import { Tools } from "@cogwork/engine";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
+import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { claudeCodeRunner } from "./harness";
@@ -18,6 +21,7 @@ import {
   hostAuthentication,
   makeLiveHarness,
   makeRequest,
+  NativeSettings,
   name,
   networkEnvironmentProbe,
   sessionHandles,
@@ -145,6 +149,34 @@ describe("Claude Code inherited environment", { timeout: 30_000 }, () => {
         );
         assert.notInclude(committedPaths.stdout, ".cogwork-mcp.json");
         assert.notMatch(committedPaths.stdout, /\.tanstack-projected-/);
+      }),
+    );
+  });
+
+  it.layer(harnessLayer)((it) => {
+    it.effect("renders a github grant's Run access into the Claude process and its native settings", () =>
+      Effect.gen(function* () {
+        const { handle, harness } = yield* makeLiveHarness();
+        const preset = Tools.policyForProfile("full");
+        const access = {
+          policy: { ...preset, commands: { deny: [...(preset.commands?.deny ?? []), "*gh pr merge*"] } },
+          secrets: new Map([["GH_TOKEN", Redacted.make("granted-gh-token")]]),
+          allowedDomains: ["github.com", "api.github.com"],
+        };
+        const events = yield* withInheritedCredentialEnvironment(
+          harness.run(makeRequest(handle.id, { access })).pipe(Stream.runCollect),
+        );
+        const capture = yield* captureFrom(events);
+        const settings = yield* Schema.decodeUnknownEffect(NativeSettings)(capture.settings);
+
+        assert.strictEqual(capture.ghToken, "[redacted]");
+        assert.isNull(capture.githubToken);
+        assert.isFalse(containsString(events, "granted-gh-token"));
+        assert.deepStrictEqual(settings.sandbox.network, {
+          allowedDomains: ["github.com", "api.github.com"],
+          allowMachLookup: ["com.apple.trustd.agent"],
+        });
+        assert.include(settings.permissions.deny, "Bash(*gh pr merge*)");
       }),
     );
   });
