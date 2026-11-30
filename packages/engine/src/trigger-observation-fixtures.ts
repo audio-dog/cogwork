@@ -158,6 +158,7 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
       readonly store?: TriggerObservationStoreService;
       readonly document?: WorkflowDocument;
       readonly source?: { readonly id: TriggerSourceId; readonly entries: TriggerSource["entries"] };
+      readonly sources?: ReadonlyArray<TriggerSource>;
       readonly coordination?: CoordinationService;
     } = {},
   ) {
@@ -186,7 +187,7 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
     const observation = yield* make.pipe(
       Effect.provideService(Workflows, workflowService(current)),
       Effect.provideService(Coordination, coordination),
-      Effect.provideService(TriggerSources, [scripted.source]),
+      Effect.provideService(TriggerSources, options.sources ?? [scripted.source]),
       Effect.provideService(TriggerObservationStore, store),
       Effect.provideService(DaemonEventBus, bus),
       Effect.provideService(IssueTracker, tracker),
