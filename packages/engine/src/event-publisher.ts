@@ -107,7 +107,7 @@ export const make = Effect.gen(function* () {
   const bus = yield* DaemonEventBus;
   const triggerObservation = yield* TriggerObservation;
   const readyToMergeView = yield* Ref.make<ReadyToMergeView>(new Map());
-  const queueView = yield* Ref.make<SchedulerQueue>({ queued: [] });
+  const queueView = yield* Ref.make<SchedulerQueue>({ queued: [], waiting: [] });
 
   const publishWorkspaces = Effect.fn("DaemonEventPublisher.publishWorkspaces")(function* () {
     const state = yield* registry.state;
