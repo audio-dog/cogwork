@@ -1,0 +1,29 @@
+apps/desktop/src/renderer/src/components/item-tab.tsx
+  s_2061e3107929f6::t_d2b5dc7baeabd3 32,34,47,54,147,272,275,280
+apps/desktop/src/renderer/src/daemon/atoms.ts
+  s_2061e3107929f6::t_d2b7114d319271 7,84-91
+apps/desktop/src/renderer/src/features/activity-session.tsx
+  s_2061e3107929f6::t_4c20a9e6b674f4 24,174-184,299
+apps/desktop/src/renderer/src/features/item-tab.test.ts
+  s_2061e3107929f6::t_caefe2e244d7b5 15,137-151
+packages/contracts/src/board.test.ts
+  s_2061e3107929f6::t_9831c98c3feff9 118-148
+packages/contracts/src/daemon-event.ts
+  s_2061e3107929f6::t_5d8fe31c4e8df9 64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "de37a803c49887d227d533a23210ab0df69a6c75",
+  "prompts": {},
+  "sessions": {
+    "s_2061e3107929f6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d1f03d14-6189-4e53-a57d-d5399daaa065",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
