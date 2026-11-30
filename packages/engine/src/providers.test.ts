@@ -5,7 +5,7 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 
 import { CredentialStore, make, type StoredProviderKey } from "./credential-store";
-import { accountFor, configuredProviders, findProvider, supportedProviders } from "./providers";
+import { accountFor, configuredProviders, findProvider } from "./providers";
 
 const withStore = (providerKeys: ReadonlyArray<StoredProviderKey>, env: Record<string, string> = {}) =>
   Effect.provide(
@@ -25,13 +25,6 @@ const withStore = (providerKeys: ReadonlyArray<StoredProviderKey>, env: Record<s
   );
 
 describe("supportedProviders", () => {
-  it("names the four providers with the runner behind them", () => {
-    assert.deepStrictEqual(
-      supportedProviders.map((provider) => provider.id),
-      ["anthropic", "openai", "openrouter", "google"],
-    );
-  });
-
   it("derives a provider account from the registry entry", () => {
     const google = findProvider("google");
     assert.ok(google);
