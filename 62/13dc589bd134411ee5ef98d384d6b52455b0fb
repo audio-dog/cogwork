@@ -1,0 +1,60 @@
+apps/desktop/src/renderer/src/components/attention-board-card.tsx
+  h_46518a29d4dd91 12,17,21
+apps/desktop/src/renderer/src/components/feed.tsx
+  h_46518a29d4dd91 8,21,447
+apps/desktop/src/renderer/src/components/harness-alerts.tsx
+  h_46518a29d4dd91 12,17,44,58
+apps/desktop/src/renderer/src/components/nav-sidebar.tsx
+  h_46518a29d4dd91 25,27,47,113
+apps/desktop/src/renderer/src/components/operation-outcomes-actions.tsx
+  h_46518a29d4dd91 1-264
+apps/desktop/src/renderer/src/components/operation-outcomes-context.tsx
+  h_46518a29d4dd91 1-123
+apps/desktop/src/renderer/src/components/operation-outcomes.tsx
+  h_46518a29d4dd91 24,27,29-30,32-37
+apps/desktop/src/renderer/src/components/workflow-catalog-menu.tsx
+  h_46518a29d4dd91 68-71,346-362,387
+apps/desktop/src/renderer/src/components/workflow-editor-operations.tsx
+  h_46518a29d4dd91 44-45
+apps/desktop/src/renderer/src/components/workflow-editor.tsx
+  h_46518a29d4dd91 56,384-387
+apps/desktop/src/renderer/src/daemon/atoms.ts
+  h_46518a29d4dd91 59,65
+apps/desktop/src/renderer/src/features/activity-session.tsx
+  h_46518a29d4dd91 20,438-443,501,503
+apps/desktop/src/renderer/src/features/use-daemon-limit.ts
+  h_46518a29d4dd91 3,10,12,14
+apps/desktop/src/renderer/src/main.tsx
+  h_46518a29d4dd91 2
+apps/desktop/src/renderer/src/routes/settings/appearance.tsx
+  h_46518a29d4dd91 1
+apps/desktop/src/renderer/src/store/chrome.ts
+  h_46518a29d4dd91 2,9
+apps/desktop/src/renderer/src/store/harness-alerts.ts
+  h_46518a29d4dd91 1-3,5,7-12
+oxlint.config.ts
+  h_46518a29d4dd91 61-83
+packages/cursor-acp/src/harness.ts
+  h_46518a29d4dd91 269,273,277-278
+packages/engine/src/control-store-boot.ts
+  h_46518a29d4dd91 1-294
+packages/engine/src/control-store-rows.ts
+  h_46518a29d4dd91 1-357
+packages/engine/src/control-store.ts
+  h_46518a29d4dd91 26-51
+packages/ui/src/components/theme-provider.tsx
+  h_46518a29d4dd91 136-137,211
+packages/ui/src/hooks/use-mobile.ts
+  h_46518a29d4dd91 1,4,6-10,12,14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6213dc589bd134411ee5ef98d384d6b52455b0fb",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
