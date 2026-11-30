@@ -1,0 +1,19 @@
+packages/contracts/src/daemon-limit.test.ts
+  s_7efbfde54eb962::t_d30ef3e0ada015 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cba63f42fdc138b255faa9c5d116cb91db95f032",
+  "prompts": {},
+  "sessions": {
+    "s_7efbfde54eb962": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c2cfb934-edd9-44a7-875a-e5fd326a4771",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
