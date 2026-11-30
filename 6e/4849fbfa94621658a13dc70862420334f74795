@@ -1,0 +1,63 @@
+biome.json
+  s_53791ba96c7cb5::t_f6801868f21d26 28
+configs/lint/oxlint-plugin/index.ts
+  s_53791ba96c7cb5::t_54713325a4433c 4-6,10,16-18,22
+oxlint.config.ts
+  s_53791ba96c7cb5::t_52ce99b2b89dfc 18-20,24
+configs/lint/effect-calls.grit
+  s_de4dce4f5d33f7::t_7759cad2e5431d 110-111
+configs/lint/oxlint-plugin/ancestors.ts
+  s_cef2761e990efa::t_a7d4482e39f92d 1-4
+configs/lint/oxlint-plugin/rules/no-effect-step-const-staging.ts
+  s_cef2761e990efa::t_ec6632adf2ea52 1-60
+configs/lint/oxlint-plugin/rules/no-effect-sync-effect.ts
+  s_de4dce4f5d33f7::t_1f6afbe7ea8efa 1-48
+configs/lint/oxlint-plugin/rules/no-select-without-items.ts
+  s_cef2761e990efa::t_fa8c3c2d629dd6 3-4
+configs/lint/oxlint-plugin/rules/no-side-effect-in-state-updater.ts
+  s_cef2761e990efa::t_42af4614f00b68 1-58
+configs/lint/tests/fixtures/no-effect-step-const-staging/valid-example.ts
+  s_cef2761e990efa::t_0bbd56cebded7d 3-8
+configs/lint/tests/rules.test.mjs
+  s_873be3080672a0::t_e23e93eb98c960 246-281
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6e4849fbfa94621658a13dc70862420334f74795",
+  "prompts": {},
+  "sessions": {
+    "s_53791ba96c7cb5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "bb642409-e817-4b4a-b429-a8d4f578aaae",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_873be3080672a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e985e17-9d21-4e23-b346-e69e2e3f6e38",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_cef2761e990efa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8295ccaf-84ca-41fa-b984-5bb0743a9821",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_de4dce4f5d33f7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "794c7b1e-4217-4552-b6a6-6e9c3127da99",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
