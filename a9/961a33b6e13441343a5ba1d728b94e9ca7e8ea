@@ -1,0 +1,21 @@
+packages/engine/src/provider-runner.test.ts
+  s_7efbfde54eb962::t_8fdce3cfa2f31c 11
+packages/engine/src/providers.test.ts
+  s_7efbfde54eb962::t_c1cfe9bafe1739 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a9961a33b6e13441343a5ba1d728b94e9ca7e8ea",
+  "prompts": {},
+  "sessions": {
+    "s_7efbfde54eb962": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c2cfb934-edd9-44a7-875a-e5fd326a4771",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
