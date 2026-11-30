@@ -1,0 +1,19 @@
+configs/lint/anti-slop/UPSTREAM.md
+  s_ced325630f2b4d::t_a694f1b7fe611f 12-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2d9a5f2bb481afc65bfb127ed58485d58c064372",
+  "prompts": {},
+  "sessions": {
+    "s_ced325630f2b4d": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "331e04ec-6d77-49a9-bdb1-a56e7fbae350",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
