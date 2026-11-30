@@ -52,5 +52,5 @@ A named agent definition available for delegation by a parent agent. It remains 
 _Avoid_: Tool, Harness, Operation
 
 **Sandbox policy**:
-The allow, ask, and deny rules governing Tools, file writes, commands, and network access during a Run: the permission profile's preset plus the Operation's `commands` rules, with the hosts that its `connections` grants allow. `deny` wins over `allow`. For a Run with a `github` grant, the rules are guardrails, not a boundary: the token acts as the person and cannot be narrowed (engine ADR 0019).
+The allow, ask, and deny rules governing Tools, file writes, commands, and network access during a Run: the permission profile's preset plus the Operation's `commands` rules. The hosts that a `connections` grant allows are a separate part of [Run access](../engine/GLOSSARY-sandbox.md).
 _Avoid_: Middleware, Harness execution boundary
