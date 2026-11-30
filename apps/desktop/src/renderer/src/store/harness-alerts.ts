@@ -4,11 +4,9 @@ import * as Schema from "effect/Schema";
 
 const localStorageRuntime = Atom.runtime(KeyValueStore.layerStorage(() => localStorage));
 
-export const dismissedHarnessAlertsAtom = Atom.keepAlive(
-  Atom.kvs({
-    runtime: localStorageRuntime,
-    key: "harness-alerts",
-    schema: Schema.Record(Schema.String, Schema.String),
-    defaultValue: () => ({}),
-  }),
-);
+export const dismissedHarnessAlertsAtom = Atom.kvs({
+  runtime: localStorageRuntime,
+  key: "harness-alerts",
+  schema: Schema.Record(Schema.String, Schema.String),
+  defaultValue: () => ({}),
+});
