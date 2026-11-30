@@ -1,0 +1,32 @@
+packages/engine/src/github/client-issue-writes.test.ts
+  s_c579a0a565082a::t_f761af7ee794db 1-184
+packages/engine/src/github/client-issues.test.ts
+  s_c579a0a565082a::t_f761af7ee794db 1-353
+packages/engine/src/github/client-transport.test.ts
+  s_c579a0a565082a::t_f761af7ee794db 1-168
+packages/engine/src/github/client-reviews.test.ts
+  s_c579a0a565082a::t_f761af7ee794db 1-129
+packages/engine/src/github/client-pull-requests.test.ts
+  s_c579a0a565082a::t_f761af7ee794db 1-401
+packages/engine/src/github/client.test.ts
+  s_c579a0a565082a::t_f761af7ee794db 5-6
+packages/engine/src/github/client-fixtures.ts
+  s_c579a0a565082a::t_34c923bb143edf 40-42
+  s_c579a0a565082a::t_f761af7ee794db 1-39,43-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9d15d1e1b05b5b5ca62a335b301cfcb382657220",
+  "prompts": {},
+  "sessions": {
+    "s_c579a0a565082a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4447b620-f67a-48bb-a949-3e0d960cdaf2",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
