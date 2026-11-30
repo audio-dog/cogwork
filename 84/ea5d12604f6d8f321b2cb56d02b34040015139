@@ -1,0 +1,69 @@
+apps/desktop/src/renderer/src/components/feed.tsx
+  s_5b308a59fe8a99::t_2793fe19174741 3,8,12-13,26,232-297,389,396,407,414,453,455,478
+apps/desktop/src/renderer/src/features/configuration-picture.test.ts
+  s_5b308a59fe8a99::t_ea8c8e0e1e67ef 64
+apps/desktop/src/renderer/src/features/feed.test.ts
+  s_5b308a59fe8a99::t_db95c392d88646 14,60,78-105
+apps/desktop/src/renderer/src/features/feed.ts
+  s_5b308a59fe8a99::t_ddce9341fa4b89 7,22-23,28-30,121-126,130-135
+apps/desktop/src/renderer/src/features/run-status.test.ts
+  s_5b308a59fe8a99::t_54e0cf492cec0c 7
+apps/desktop/src/renderer/src/features/run-status.ts
+  s_5b308a59fe8a99::t_2078b0728930a2 6
+apps/desktop/src/renderer/src/features/run-transcript.test.ts
+  s_5b308a59fe8a99::t_dd7ee6960cdc28 223
+apps/desktop/src/renderer/src/features/run-transcript.ts
+  s_5b308a59fe8a99::t_d560eafdbfdd05 278
+packages/contracts/GLOSSARY-runs.md
+  s_5b308a59fe8a99::t_ffed1a5454963c 13-15
+packages/contracts/src/board.test.ts
+  s_5b308a59fe8a99::t_ccdb6d02b8daf7 327-328
+packages/contracts/src/board.ts
+  s_5b308a59fe8a99::t_478859bdf23f2c 35
+packages/contracts/src/daemon-event.ts
+  s_5b308a59fe8a99::t_42576a28cf6d29 36,42-46,50-56
+packages/cursor-acp/src/fixtures/fake-cursor-agent.mjs
+  s_5b308a59fe8a99::t_d36b64ddf1b6fb 1,6-9
+packages/cursor-acp/src/harness-registry.test.ts
+  s_5b308a59fe8a99::t_fc57aa04a51683 3,7,9,15-33,71-95
+packages/cursor-acp/src/harness.ts
+  s_5b308a59fe8a99::t_8d06da299db037 13,15,18,41,399-412
+packages/engine/src/daemon-composition-watch-events.test.ts
+  s_5b308a59fe8a99::t_a3ae40dd965a79 83
+packages/engine/src/event-publisher.test.ts
+  s_5b308a59fe8a99::t_0118a92446ec33 58,132
+packages/engine/src/event-publisher.ts
+  s_5b308a59fe8a99::t_291c30aa490637 110
+packages/engine/src/operation-result.ts
+  s_5b308a59fe8a99::t_594f0d7a346e80 5,10,111-118
+packages/engine/src/trigger-observation-admission.ts
+  s_5b308a59fe8a99::t_fb607f2901513e 7,29-39,62,67
+packages/engine/src/trigger-observation-subscriptions.ts
+  s_5b308a59fe8a99::t_c160a0c2311271 7-9,11
+packages/engine/src/trigger-observation-waiting.test.ts
+  s_5b308a59fe8a99::t_a9c4648e569e98 1-87
+packages/engine/src/trigger-observation.ts
+  s_5b308a59fe8a99::t_c6fb4a9ce4720c 10,33-34,38,44,86,94-102,147-156,432,444-449,471-472,476-480,492
+packages/engine/src/workflow-run-attempts.ts
+  s_5b308a59fe8a99::t_adc01c6c8a88b2 19,273-283,427
+packages/engine/src/workflow-run-retry.test.ts
+  s_5b308a59fe8a99::t_afb940c66035b1 1,46-64,300-342
+packages/engine/src/workflow-run.ts
+  s_5b308a59fe8a99::t_12a65672f14c0b 29,105,290,294-296,304-305
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "84ea5d12604f6d8f321b2cb56d02b34040015139",
+  "prompts": {},
+  "sessions": {
+    "s_5b308a59fe8a99": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c32799f2-064c-40a3-9497-e052552ddfad",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
