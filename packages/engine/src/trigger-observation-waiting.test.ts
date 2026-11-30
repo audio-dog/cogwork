@@ -28,7 +28,7 @@ import { Workflows } from "./workflow";
 const notBlocked = Schema.decodeSync(WorkflowCatalogKey)("github.issue-not-blocked");
 
 const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssue")(function* (
-  failureReasons: TriggerEvent["failureReasons"] = undefined,
+  failureReasons?: TriggerEvent["failureReasons"],
 ) {
   const store = yield* makeMemoryTriggerObservationStore;
   const blocked = {

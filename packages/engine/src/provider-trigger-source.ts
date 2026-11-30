@@ -13,7 +13,7 @@ import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import type { IssueTrackerError } from "./issue-tracker";
+import type { IssueTrackerError, TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "./projector";
 import {
   Recheck,
@@ -70,11 +70,6 @@ export interface ItemFilter<Item> {
   readonly failureReason: (item: Item) => string | undefined;
 }
 
-interface BlockableItem {
-  readonly openBlockers: number;
-  readonly openBlockerIds?: ReadonlyArray<string> | undefined;
-}
-
 export const issueNotBlockedFilter = (system: "github" | "linear") =>
   ({
     entry: {
@@ -96,7 +91,7 @@ export const issueNotBlockedFilter = (system: "github" | "linear") =>
     holds: ({ openBlockers }) => openBlockers === 0,
     failureReason: ({ openBlockerIds }) =>
       openBlockerIds?.length ? `blocked by ${openBlockerIds.join(", ")}` : undefined,
-  }) satisfies ItemFilter<BlockableItem>;
+  }) satisfies ItemFilter<Pick<TrackerItem, "openBlockers" | "openBlockerIds">>;
 
 export const conditionEntryKeys = (entries: ReadonlyArray<TriggerEntry>) =>
   new Set(entries.flatMap(({ key, triggerKind }) => (triggerKind === "condition" ? [key] : [])));

@@ -7,7 +7,6 @@ import type { IssueTrackerError } from "../issue-tracker";
 import { toUnavailable, unavailable, withPaginationDeadline } from "./client-errors";
 import {
   continuationCursor,
-  isOpenBlocker,
   millisFromIso,
   openBlockerIdentifiers,
   toObservedIssue,
@@ -95,12 +94,10 @@ export const makeIssueReads = ({ rawData }: LinearTransport) => {
             (current) => continueRelations(ref, issue, current),
           ),
         ),
-        Stream.filter(isOpenBlocker),
-        Stream.map(({ issue: blocker }) => blocker.identifier),
         Stream.runCollect,
       ),
     );
-    return [...openBlockerIdentifiers(firstPage.nodes), ...remaining];
+    return openBlockerIdentifiers([...firstPage.nodes, ...remaining]);
   });
 
   const loadTeam = <A>(

@@ -48,7 +48,7 @@ export const millisFromIso = (value: string) => {
   return Number.isNaN(parsed) ? 0 : parsed;
 };
 
-export const isOpenBlocker = (relation: typeof RelationNode.Type) =>
+const isOpenBlocker = (relation: typeof RelationNode.Type) =>
   relation.type === "blocks" && !isResolvedState(relation.issue.state.type);
 
 export const openBlockerIdentifiers = (relations: ReadonlyArray<typeof RelationNode.Type>) =>
