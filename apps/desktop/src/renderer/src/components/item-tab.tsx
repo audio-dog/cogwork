@@ -29,7 +29,9 @@ import {
   resolveSubTab,
   type SubTab,
   type SubTabKey,
+  type StartOverItem,
   selectedRunForItem,
+  startOverItemOf,
   subTabsFor,
 } from "../features/item-tab";
 import { useRunTranscript } from "../features/run-activity";
@@ -42,12 +44,14 @@ import { useRightPanelStore } from "../store/right-panel";
 import { PrChecksBadge, PrDivergenceBadge, PrReviewBadge } from "./badges";
 import { PullRequest } from "./pull-request";
 import { RunTranscript } from "./run-transcript";
+import { StartOverDialog } from "./start-over-dialog";
 import { SurfaceTab } from "./surface-tab";
 
 interface ItemTabState {
   readonly workspace: WorkspaceId;
   readonly workspaceLabel: string;
   readonly item: ItemTabSubject;
+  readonly startOverItem: StartOverItem | null;
   readonly queueState: string | null;
   readonly run: RunSummary | null;
   readonly attempts: readonly RunSummary[];
@@ -140,6 +144,7 @@ function ItemTabProvider({
           workspace,
           workspaceLabel,
           item,
+          startOverItem: startOverItemOf(item.id),
           queueState,
           run,
           attempts,
@@ -264,14 +269,15 @@ function CancelParkButton() {
 
 function ActionBar() {
   const {
-    state: { descriptor },
+    state: { descriptor, startOverItem },
     meta: { cancel },
   } = useItemTab();
-  if (!descriptor.running) return null;
+  if (!descriptor.running && startOverItem === null) return null;
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex flex-wrap items-center gap-2">
         <CancelParkButton />
+        {startOverItem ? <StartOverDialog item={startOverItem} /> : null}
       </div>
       {cancel.error && <span className="text-xs text-destructive">{cancel.error}</span>}
     </div>

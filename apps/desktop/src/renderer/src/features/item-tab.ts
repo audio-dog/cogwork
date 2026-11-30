@@ -3,12 +3,14 @@ import {
   type BoardItem,
   keyOf,
   type PrSummary,
+  refOfKey,
   type RunId,
   type RunStatus,
   type RunSubject,
   type RunSummary,
   type WorkflowPark,
   type WorkItemId,
+  type WorkItemRef,
   type WorkspaceId,
 } from "@cogwork/contracts";
 
@@ -137,4 +139,14 @@ export const queueStateOf = (
     park ? `Parked · ${parkReasonLabel(park.reason)}` : null,
   ].find((candidate) => candidate !== null);
   return state ?? "Not admitted";
+};
+
+export type StartOverItem = Extract<WorkItemRef, { readonly _tag: "Issue" | "PullRequest" }>;
+
+const isStartOverItem = (ref: WorkItemRef | null): ref is StartOverItem =>
+  ref?._tag === "Issue" || ref?._tag === "PullRequest";
+
+export const startOverItemOf = (workItem: WorkItemId) => {
+  const ref = refOfKey(workItem);
+  return isStartOverItem(ref) ? ref : null;
 };

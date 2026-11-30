@@ -13,6 +13,7 @@ import * as Schedule from "effect/Schedule";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import { ControlStore } from "./control-store";
+import { DaemonEventBus } from "./daemon-event-bus";
 import { IssueTracker } from "./issue-tracker";
 import { findWorkspace } from "./registry-lookup";
 import { WorkspaceRegistry } from "./registry-service";
@@ -229,6 +230,7 @@ export const startOver = Effect.fn("Daemon.StartOver")(
       store.withWrite,
     );
     yield* deleteParkNotices(item);
+    yield* (yield* DaemonEventBus).publish({ _tag: "ItemStartedOver", workspace: item.workspace, workItem });
   },
   Effect.catchTags({
     SqlError: (error) => storeFailure(error.message, true),

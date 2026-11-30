@@ -21,7 +21,7 @@ import { createContext, type ReactNode, use, useCallback, useState } from "react
 
 import { daemonEventAtom } from "../daemon/atoms";
 import { recordDaemonEventsApplied } from "../daemon/process-health";
-import { type OperationRun, operationNameOf, runTitle } from "./feed";
+import { type OperationRun, operationNameOf, runTitle, workItemLabel } from "./feed";
 import {
   applyRunPreview,
   previewMap,
@@ -171,6 +171,17 @@ const decodeEvent = (event: DaemonEvent, arrival: number, ordinal: number): Acti
       raw: pretty({ workspace, id }),
       lowSignal: true,
     }),
+    ItemStartedOver: ({ workspace, workItem }): ActivityRow => ({
+      id: rowId(ordinal),
+      kind: "item",
+      atMillis,
+      label: activityLabels.item,
+      summary: `${workItemLabel(workItem)} started over`,
+      severity: "info",
+      entity: { type: "item", id: workItem, workspace },
+      raw: pretty({ workspace, workItem }),
+      lowSignal: false,
+    }),
     RunChanged: ({ run }): ActivityRow => ({
       id: rowId(ordinal),
       kind: "run",
@@ -285,6 +296,7 @@ export const ingestDaemonEvent = (
     RunActivity: () => session.workflows,
     ItemChanged: () => session.workflows,
     ItemRemoved: () => session.workflows,
+    ItemStartedOver: () => session.workflows,
     RunChanged: () => session.workflows,
     WorkspaceChanged: () => session.workflows,
     WorkspaceRemoved: () => session.workflows,
