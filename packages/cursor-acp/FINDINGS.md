@@ -145,6 +145,36 @@ So programmatic re-attach works (any ACP client can `session/load` the persisted
 but the pasteable `cursor-agent --resume <id>` human handoff that
 `attachCommand` produces does **not** resolve an ACP-origin session id.
 
+## Q5 — Native command deny rules: **YES, but no per-Run channel** (Cursor 2026.11.11)
+
+Read from the installed CLI bundle, not from a live turn.
+
+- **Shape:** `permissions.deny` takes `Shell(<glob>)` entries. The glob is anchored (`^…$`) and
+  `*` matches any text, the same as the Sandbox policy's command rules. An entry can also be
+  `Shell(<command>:<args>)`.
+- **When:** Cursor checks the deny entries before it asks for permission, so an ACP client that
+  allows every request cannot override them. But Cursor matches each command of a pipeline or
+  list separately. 11 of the 13 hard-deny rules can match. The 2 that span a pipe
+  (`*curl*|*sh*`, `*wget*|*sh*`) never match.
+- **Bypass:** when Cursor's parser cannot read a command, Cursor skips the deny check and asks for
+  permission. A headless Run allows every request (`bypassPermissions`), so that command runs.
+- **Where:** Cursor reads the global `cli-config.json` from `CURSOR_CONFIG_DIR`, else
+  `$XDG_CONFIG_HOME/cursor`, else `~/.cursor`. It then merges each `.cursor/cli.json` from the Git
+  root down to the working directory. `agent acp` has no configuration flag, and ACP has no field
+  for permissions.
+
+A Run has three places to write the rules, and each one is wrong:
+
+1. **The global file** is the human's own configuration. Every Cursor session reads it, and
+   parallel Runs would race on it.
+2. **A `.cursor/cli.json` in the checkout** changes the driven repo. The agent can edit it or
+   commit it. #877 fixed the same defect for `AGENTS.md`.
+3. **A Run-private `CURSOR_CONFIG_DIR`** drops the human's configuration directory, which the Run
+   inherits on purpose so that the host login and settings work. Each Run must copy that
+   configuration, and the agent can still write to the copy and use the parser bypass.
+
+So Cursor declares command fidelity `none`.
+
 ## Recommendation
 
 **Confirm the ACP path.** The two ADR 0004 risks are green (Q1 resume works; Q3 blocking

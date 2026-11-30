@@ -47,6 +47,7 @@ export const decodeObservation = Schema.decodeUnknownSync(
         NODE_EXTRA_CA_CERTS: Schema.NullOr(Schema.String),
       }),
       hasCursorApiKey: Schema.Boolean,
+      ghTokenSha256: Schema.NullOr(Schema.String),
     }),
   ),
 );
@@ -61,6 +62,7 @@ const restoreEnvironment = (name: string, value: string | undefined) =>
 export const cursorEnvironmentProbe = {
   CURSOR_CONFIG_DIR: "/tmp/cogwork-cursor-config",
   CURSOR_API_KEY: "inherited-cursor-key",
+  GH_TOKEN: "inherited-gh-token",
   USERPROFILE: "C:\\Users\\cogwork",
   HOMEDRIVE: "C:",
   HOMEPATH: "\\Users\\cogwork",

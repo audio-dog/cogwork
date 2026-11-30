@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { appendFileSync } from "node:fs";
 import { Readable, Writable } from "node:stream";
 
@@ -59,6 +60,10 @@ const responseContent = (sessionParams, prompt) => {
       NODE_EXTRA_CA_CERTS: process.env.NODE_EXTRA_CA_CERTS ?? null,
     },
     hasCursorApiKey: process.env.CURSOR_API_KEY !== undefined,
+    ghTokenSha256:
+      process.env.GH_TOKEN === undefined
+        ? null
+        : createHash("sha256").update(process.env.GH_TOKEN).digest("hex"),
   });
 };
 
