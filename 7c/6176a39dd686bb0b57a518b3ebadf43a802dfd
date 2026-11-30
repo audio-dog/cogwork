@@ -1,0 +1,16 @@
+packages/engine/src/start-over.test.ts
+  h_46518a29d4dd91 196-197,200-201,203-207,209-210,212,231
+packages/engine/src/start-over.ts
+  h_46518a29d4dd91 11,16,30,34-35,38-40,52-55,63-64,69-76,80-136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7c6176a39dd686bb0b57a518b3ebadf43a802dfd",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
