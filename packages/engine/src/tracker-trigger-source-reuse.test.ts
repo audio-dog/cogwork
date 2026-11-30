@@ -1,0 +1,168 @@
+import type { WorkItemId } from "@cogwork/contracts";
+import { assert, describe, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
+import * as Stream from "effect/Stream";
+import * as TestClock from "effect/testing/TestClock";
+
+import { IssueTrackerError, type ListedTrackerItem, type TrackerComment } from "./issue-tracker";
+import type { WorkspaceIssueTrackerBinding } from "./projector";
+import { makeTrackerTriggerSource } from "./tracker-trigger-source";
+import {
+  registryState,
+  issueHasLabelKey,
+  newCommentKey,
+  issueNotBlockedKey,
+  firstIssueId,
+  subscription,
+  item,
+  comment,
+  repositoryRead,
+  tracker,
+} from "./tracker-trigger-source-fixtures";
+import type { TriggerEvent, TriggerSource } from "./trigger-source";
+
+describe("reuses the reads of an issue whose change stamp did not move", () => {
+  const pollStart = 864_000_000;
+  const stamp = 800_000_000;
+  const unblocked = item(1, { changedAtMillis: stamp });
+  const blocked = item(2, { changedAtMillis: stamp, openBlockers: 2 });
+  const personComment = comment("7", 863_000_000, true);
+
+  interface PollState {
+    readonly items: ReadonlyArray<ListedTrackerItem>;
+    readonly comments?: ReadonlyArray<TrackerComment>;
+    readonly failingProse?: WorkItemId;
+  }
+
+  const countingTracker = (
+    states: ReadonlyArray<PollState>,
+    reads: Array<{ poll: number; read: string }>,
+  ) => {
+    const listed: Array<PollState> = [];
+    const current = () => listed.at(-1) ?? { items: [] };
+    const record = (read: string) => reads.push({ poll: listed.length, read });
+    return {
+      ...tracker({}),
+      openItemsWithLabel: () => {
+        const state = states[listed.length] ?? states.at(-1) ?? { items: [] };
+        listed.push(state);
+        return Effect.succeed(repositoryRead(state.items));
+      },
+      readTriggerProse: (_workspace: WorkspaceIssueTrackerBinding, id: WorkItemId) => {
+        record(`prose ${id}`);
+        return current().failingProse === id
+          ? Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "GitHub returned 502" }))
+          : Effect.succeed({ body: "Body", comments: current().comments ?? [] });
+      },
+      labelAppliedAt: (_workspace: WorkspaceIssueTrackerBinding, id: WorkItemId) => {
+        record(`label ${id}`);
+        return Effect.succeed(700_000_000);
+      },
+      openBlockerIds: (_workspace: WorkspaceIssueTrackerBinding, id: WorkItemId) => {
+        record(`blockers ${id}`);
+        const openBlockers = current().items.find((listedItem) => listedItem.id === id)?.openBlockers ?? 0;
+        return Effect.succeed(Array.from({ length: openBlockers }, (_, index) => `#${100 + index}`));
+      },
+    };
+  };
+
+  const subscriptions = [
+    { ...subscription(issueHasLabelKey, "labelled"), filters: [issueNotBlockedKey] },
+    subscription(newCommentKey, "commented"),
+  ];
+
+  const observePolls = Effect.fn("TrackerTriggerSourceTest.observePolls")(function* (
+    source: TriggerSource,
+    polls: number,
+  ) {
+    const emitted: Array<TriggerEvent> = [];
+    const observing = yield* source.observe(subscriptions).pipe(
+      Stream.runForEach((event) => Effect.sync(() => emitted.push(event))),
+      Effect.forkChild({ startImmediately: true }),
+    );
+    const perPoll = yield* Effect.forEach(
+      Array.from({ length: polls }, (_, poll) => poll),
+      (poll) =>
+        (poll === 0 ? Effect.yieldNow : TestClock.adjust("60 seconds")).pipe(
+          Effect.map(() => emitted.splice(0)),
+        ),
+    );
+    yield* Fiber.interrupt(observing);
+    return perPoll.at(-1) ?? [];
+  });
+
+  const sourceOver = (states: ReadonlyArray<PollState>, reads: Array<{ poll: number; read: string }>) =>
+    makeTrackerTriggerSource("github", countingTracker(states, reads), Effect.succeed(registryState), null);
+
+  it.effect.each([
+    {
+      case: "sends no per-issue read when no issue changed",
+      states: [{ items: [unblocked, blocked] }, { items: [unblocked, blocked] }],
+      lastPollReads: [],
+    },
+    {
+      case: "reads again only the issue whose change stamp moved",
+      states: [
+        { items: [unblocked, blocked] },
+        { items: [{ ...unblocked, changedAtMillis: stamp + 1_000 }, blocked] },
+      ],
+      lastPollReads: ["prose #1", "label #1"],
+    },
+    {
+      case: "reads again only the blocker ids when the open blocker count changed",
+      states: [{ items: [unblocked, blocked] }, { items: [unblocked, { ...blocked, openBlockers: 1 }] }],
+      lastPollReads: ["blockers #2"],
+    },
+    {
+      case: "passes the filter at once when an issue's last blocker closed",
+      states: [{ items: [unblocked, blocked] }, { items: [unblocked, { ...blocked, openBlockers: 0 }] }],
+      lastPollReads: [],
+    },
+    {
+      case: "emits a person's comment posted between two polls",
+      states: [
+        { items: [unblocked] },
+        { items: [{ ...unblocked, changedAtMillis: 863_000_000 }], comments: [personComment] },
+      ],
+      lastPollReads: ["prose #1", "label #1"],
+    },
+    {
+      case: "reads again an issue whose read failed on the last poll",
+      states: [{ items: [unblocked, blocked], failingProse: firstIssueId }, { items: [unblocked, blocked] }],
+      lastPollReads: ["prose #1", "label #1"],
+    },
+    {
+      case: "keeps no reads of an issue that left the list",
+      states: [{ items: [unblocked, blocked] }, { items: [blocked] }, { items: [unblocked, blocked] }],
+      lastPollReads: ["prose #1", "label #1"],
+    },
+    {
+      case: "reads every poll an issue whose adapter gives no change stamp",
+      states: [{ items: [item(1)] }, { items: [item(1)] }],
+      lastPollReads: ["prose #1", "label #1"],
+    },
+    {
+      case: "reads again an issue that changed within the grace before the poll",
+      states: [
+        { items: [{ ...unblocked, changedAtMillis: pollStart - 10_000 }] },
+        { items: [{ ...unblocked, changedAtMillis: pollStart - 10_000 }] },
+      ],
+      lastPollReads: ["prose #1", "label #1"],
+    },
+  ])("$case", ({ states, lastPollReads }) =>
+    Effect.gen(function* () {
+      yield* TestClock.setTime(pollStart);
+      const reads: Array<{ poll: number; read: string }> = [];
+      const reused = yield* observePolls(sourceOver(states, reads), states.length);
+      const fresh = yield* observePolls(sourceOver(states.slice(-1), []), 1);
+
+      assert.deepStrictEqual(
+        reads.filter(({ poll }) => poll === states.length).map(({ read }) => read),
+        lastPollReads,
+      );
+      assert.deepStrictEqual(reused, fresh);
+      assert.isNotEmpty(reused);
+    }),
+  );
+});

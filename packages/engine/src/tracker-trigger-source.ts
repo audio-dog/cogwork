@@ -49,6 +49,7 @@ type TrackerReads = Pick<
   | "readItem"
   | "readTriggerProse"
   | "labelAppliedAt"
+  | "openBlockerIds"
   | "listLabels"
 >;
 
@@ -86,6 +87,35 @@ const uniqueItems = (items: ReadonlyArray<ListedTrackerItem>) => [
 
 type TargetCursors = ReadonlyMap<string, number>;
 
+interface ItemReads {
+  readonly changedAtMillis: number | undefined;
+  readonly prose: TrackerProse;
+  readonly labelAppliedAt: ReadonlyMap<string, number>;
+  readonly openBlockers: number;
+  readonly openBlockerIds: ReadonlyArray<string> | undefined;
+}
+
+interface WorkspacePollState {
+  readonly targets: TargetCursors;
+  readonly kept: ReadonlyMap<WorkItemId, ItemReads>;
+}
+
+const emptyPollState: WorkspacePollState = { targets: new Map(), kept: new Map() };
+
+const unchangedReads = (kept: ItemReads | undefined, item: ListedTrackerItem) =>
+  kept?.changedAtMillis === item.changedAtMillis ? kept : undefined;
+
+const keptBlockerIds = (kept: ItemReads | undefined, item: ListedTrackerItem) =>
+  kept?.openBlockers === item.openBlockers ? kept.openBlockerIds : undefined;
+
+const knownBlockerIds = (item: ListedTrackerItem, kept: ItemReads | undefined) =>
+  item.openBlockers === 0 ? [] : (item.openBlockerIds ?? keptBlockerIds(kept, item));
+
+// A provider stamp has coarse precision and its reads can lag, so an edit close to the stamp may not
+// move it or may be missing from the reads; only reads of an item that stood still that long are kept.
+const settledBefore = (now: number) => (reads: ItemReads) =>
+  reads.changedAtMillis !== undefined && reads.changedAtMillis <= now - providerModifiedSinceGraceMillis;
+
 const modifiedSinceLowerBound = (
   cursor: number | undefined,
   occurrences: ReadonlyArray<TriggerSubscription>,
@@ -108,7 +138,7 @@ export const makeTrackerTriggerSource = (
   const issueFilters = [issueNotBlockedFilter(system)];
   const entries = trackerTriggerEntries(system);
   const conditionEntries = conditionEntryKeys(entries);
-  const pollingStream = makeProviderPollingStream<TargetCursors>(system);
+  const pollingStream = makeProviderPollingStream<WorkspacePollState>(system);
 
   const originCause = (workspace: WorkspaceId, id: WorkItemId) =>
     artifacts === null
@@ -126,10 +156,48 @@ export const makeTrackerTriggerSource = (
           ),
         );
 
-  const eventsForItem = Effect.fn("TrackerTriggerSource.eventsForItem")(function* (
+  const readBlockerIds = (workspace: RegisteredWorkspace, id: WorkItemId) =>
+    issueTracker.openBlockerIds(workspace, id).pipe(
+      Effect.catchTag("IssueTrackerError", (error) =>
+        Effect.logWarning("open blocker read failed; the blockers stay unnamed", {
+          source: system,
+          workspace: workspace.config.id,
+          item: id,
+          message: error.message,
+        }).pipe(Effect.map(() => undefined)),
+      ),
+    );
+
+  const readItem = Effect.fn("TrackerTriggerSource.readItem")(function* (
+    workspace: RegisteredWorkspace,
+    item: ListedTrackerItem,
+    conditionLabels: ReadonlySet<string>,
+    kept: ItemReads | undefined,
+  ) {
+    const prose = kept?.prose ?? (yield* issueTracker.readTriggerProse(workspace, item.id));
+    const labelAppliedAt = yield* Effect.forEach(conditionLabels, (label) => {
+      const keptAt = kept?.labelAppliedAt.get(label);
+      if (keptAt !== undefined) return Effect.succeed([label, keptAt] as const);
+      return Effect.map(
+        issueTracker.labelAppliedAt(workspace, item.id, label),
+        (appliedAt) => [label, appliedAt ?? item.createdAtMillis] as const,
+      );
+    });
+    const openBlockerIds = knownBlockerIds(item, kept) ?? (yield* readBlockerIds(workspace, item.id));
+    return {
+      changedAtMillis: item.changedAtMillis,
+      prose,
+      labelAppliedAt: new Map(labelAppliedAt),
+      openBlockers: item.openBlockers,
+      openBlockerIds,
+    } satisfies ItemReads;
+  });
+
+  const observeItem = Effect.fn("TrackerTriggerSource.observeItem")(function* (
     workspace: RegisteredWorkspace,
     selected: ReadonlyArray<TriggerSubscription>,
     item: ListedTrackerItem,
+    kept: ItemReads | undefined,
     now: number,
   ) {
     const matching = selected.flatMap((subscription) => {
@@ -138,37 +206,35 @@ export const makeTrackerTriggerSource = (
     });
     if (!item.open || matching.length === 0) return [];
     const workspaceId = workspace.config.id;
-    const prose = yield* issueTracker.readTriggerProse(workspace, item.id);
+    const conditionLabels = new Set(
+      matching.flatMap(({ subscription, label }) => (subscription.entry === issueHasLabelKey ? [label] : [])),
+    );
+    const reads = yield* readItem(workspace, item, conditionLabels, unchangedReads(kept, item));
     const cause = yield* originCause(workspaceId, item.id);
     const shared = {
       key: { _tag: "Issue", workspace: workspaceId, id: item.id },
       workspace: workspaceId,
       priority: item.priority,
-      passes: passedFilters(issueFilters, item),
-      failureReasons: filterFailureReasons(issueFilters, item),
+      passes: passedFilters(issueFilters, reads),
+      failureReasons: filterFailureReasons(issueFilters, reads),
       subject: providerSubject(item.title, item.url),
-      workContext: workContextOf(prose),
+      workContext: workContextOf(reads.prose),
     } as const;
-    const conditionLabels = new Set(
-      matching.flatMap(({ subscription, label }) => (subscription.entry === issueHasLabelKey ? [label] : [])),
-    );
-    const labelEvents = yield* Effect.forEach(conditionLabels, (label) =>
-      Effect.map(issueTracker.labelAppliedAt(workspace, item.id, label), (appliedAt) => {
-        const atMillis = appliedAt ?? item.createdAtMillis;
-        return {
+    const labelEvents = [...reads.labelAppliedAt].map(
+      ([label, atMillis]) =>
+        ({
           ...shared,
           revision: `label:${label}:${atMillis}`,
           cause,
           atMillis,
           entry: issueHasLabelKey,
           parameters: [{ id: "label", value: label }],
-        } satisfies TriggerEvent;
-      }),
+        }) satisfies TriggerEvent,
     );
     const commentEvents = matching.flatMap(({ subscription, label }) => {
       if (subscription.entry !== newCommentKey) return [];
       const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);
-      return prose.comments
+      return reads.prose.comments
         .filter((comment) => comment.authoredByPerson && comment.createdAtMillis > cutoff)
         .map(
           (comment) =>
@@ -183,18 +249,22 @@ export const makeTrackerTriggerSource = (
             }) satisfies TriggerEvent,
         );
     });
-    return [...labelEvents, ...commentEvents];
+    return [{ id: item.id, reads, events: [...labelEvents, ...commentEvents] }];
   });
 
   const readWorkspace = Effect.fn("TrackerTriggerSource.readWorkspace")(function* (
-    cursors: TargetCursors,
+    state: WorkspacePollState,
     subscriptions: ReadonlyArray<TriggerSubscription>,
     workspace: RegisteredWorkspace,
     now: number,
   ) {
     const workspaceId = workspace.config.id;
+    const cursors = state.targets;
     const selected = workspaceSubscriptions(workspaceId, subscriptions);
-    if (selected.length === 0) return { events: [], cursors, failures: [], workspace: workspaceId };
+    if (selected.length === 0) {
+      const unread: WorkspacePollState = { ...state, kept: new Map() };
+      return { events: [], state: unread, failures: [], workspace: workspaceId };
+    }
     const occurrences = selected.filter(({ entry }) => !conditionEntries.has(entry));
     const [changed, labelled] = yield* Effect.all([
       occurrences.length === 0
@@ -208,20 +278,26 @@ export const makeTrackerTriggerSource = (
     ]);
     const triggerReads = [changed, ...labelled];
     const items = triggerReads.flatMap(({ targets }) => targets.flatMap((target) => target.items));
-    const events = yield* Effect.forEach(uniqueItems(items), (item) =>
+    const observed = yield* Effect.forEach(uniqueItems(items), (item) =>
       isolateProviderItemRead(
         { source: system, workspace: workspaceId, item: item.id },
-        eventsForItem(workspace, selected, item, now),
+        observeItem(workspace, selected, item, state.kept.get(item.id), now),
       ),
     );
-    return {
-      events: events.flat(),
-      cursors: new Map([
+    const observations = observed.flat();
+    const settled = settledBefore(now);
+    const next: WorkspacePollState = {
+      targets: new Map([
         ...cursors,
         ...changed.targets.map(
           ({ target }) => [target, providerCursorAfterRead(cursors.get(target), now)] as const,
         ),
       ]),
+      kept: new Map(observations.flatMap(({ id, reads }) => (settled(reads) ? [[id, reads] as const] : []))),
+    };
+    return {
+      events: observations.flatMap(({ events }) => events),
+      state: next,
       failures: triggerReads.flatMap(({ failures }) =>
         failures.map(({ target, error }) => `${target}: ${error.message} (workspace ${workspaceId})`),
       ),
@@ -231,14 +307,19 @@ export const makeTrackerTriggerSource = (
 
   const read = Effect.fn("TrackerTriggerSource.read")(function* (
     subscriptions: ReadonlyArray<TriggerSubscription>,
-    checkpoint: ProviderPollCheckpoint<TargetCursors>,
+    checkpoint: ProviderPollCheckpoint<WorkspacePollState>,
     reportHealth: TriggerHealthReport | undefined,
   ) {
     const now = yield* Clock.currentTimeMillis;
     const state = yield* registry;
     const workspaces = state.workspaces.filter(({ config }) => config.issueTracker.type === system);
     const reads = yield* Effect.forEach(workspaces, (workspace) =>
-      readWorkspace(checkpoint.cursors.get(workspace.config.id) ?? new Map(), subscriptions, workspace, now),
+      readWorkspace(
+        checkpoint.cursors.get(workspace.config.id) ?? emptyPollState,
+        subscriptions,
+        workspace,
+        now,
+      ),
     );
     const failures = [...new Set(reads.flatMap(({ failures }) => failures))];
     yield* reportHealth?.(failures.length === 0 ? null : failures.join("; ")) ?? Effect.void;
@@ -246,7 +327,7 @@ export const makeTrackerTriggerSource = (
       events: reads.flatMap(({ events }) => events),
       cursors: new Map([
         ...checkpoint.cursors,
-        ...reads.map(({ workspace, cursors }) => [workspace, cursors] as const),
+        ...reads.map(({ workspace, state }) => [workspace, state] as const),
       ]),
     };
   });

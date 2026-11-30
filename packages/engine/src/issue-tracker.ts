@@ -34,6 +34,14 @@ export interface ListedTrackerItem extends TrackerItem {
   readonly open: boolean;
   readonly labels: ReadonlyArray<string>;
   readonly createdAtMillis: number;
+  /**
+   * Moves on every new comment, body edit, and label change of the item, so the Tracker Trigger
+   * source reuses its last reads of the item while this value does not move. An adapter sets it
+   * only when the provider proves that contract; without it, the source reads the item every poll.
+   * GitHub: `updated_at`. Linear: unset, because no source proves that a new comment moves
+   * `updatedAt`.
+   */
+  readonly changedAtMillis?: number;
 }
 
 export interface TrackerTargetRead {
@@ -168,6 +176,8 @@ export const makeEmpty = Effect.succeed({
     emptyRead(emptyTriggerProse)(workspace),
   labelAppliedAt: (workspace: WorkspaceIssueTrackerBinding, _itemId: WorkItemId, _label: string) =>
     emptyRead<number | null>(null)(workspace),
+  openBlockerIds: (workspace: WorkspaceIssueTrackerBinding, _itemId: WorkItemId) =>
+    emptyRead<ReadonlyArray<string>>([])(workspace),
   listLabels: emptyRead<ReadonlyArray<string>>([]),
   assignees: (workspace: WorkspaceIssueTrackerBinding, _itemId: WorkItemId) =>
     emptyRead<ReadonlyArray<string>>([])(workspace),

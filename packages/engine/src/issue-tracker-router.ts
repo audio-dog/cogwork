@@ -20,6 +20,7 @@ export const route = (github: IssueTrackerService, linear: IssueTrackerService):
     readProse: (workspace, id) => forWorkspace(workspace).readProse(workspace, id),
     readTriggerProse: (workspace, id) => forWorkspace(workspace).readTriggerProse(workspace, id),
     labelAppliedAt: (workspace, id, label) => forWorkspace(workspace).labelAppliedAt(workspace, id, label),
+    openBlockerIds: (workspace, id) => forWorkspace(workspace).openBlockerIds(workspace, id),
     listLabels: (workspace) => forWorkspace(workspace).listLabels(workspace),
     assignees: (workspace, id) => forWorkspace(workspace).assignees(workspace, id),
     createIssue: (workspace, input) => forWorkspace(workspace).createIssue(workspace, input),
