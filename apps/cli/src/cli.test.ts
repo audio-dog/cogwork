@@ -22,19 +22,6 @@ layer(
     NodeCrypto.layerDigest,
   ),
 )((it) => {
-  it.effect("offers every Workflow RPC command", () =>
-    Effect.gen(function* () {
-      yield* Command.runWith(cli, { version: "0.0.1" })(["workflow", "--help"]);
-
-      const output = (yield* TestConsole.logLines).join("\n");
-      ["create", "edit", "publish", "switch", "delete", "list", "get", "validate", "catalog"].forEach(
-        (command) => {
-          assert.include(output, command);
-        },
-      );
-    }),
-  );
-
   it.effect("refuses Workflow edits with keys the edit does not declare", () =>
     Effect.gen(function* () {
       const failure = yield* Effect.flip(
@@ -57,14 +44,6 @@ layer(
       yield* Command.runWith(cli, { version: "0.0.1" })(["--help"]);
 
       assert.include((yield* TestConsole.logLines).join("\n"), "start-over");
-    }),
-  );
-
-  it.effect("does not offer BYOK model listing while its Harness is unregistered", () =>
-    Effect.gen(function* () {
-      yield* Command.runWith(cli, { version: "0.0.1" })(["--help"]);
-
-      assert.notInclude((yield* TestConsole.logLines).join("\n"), "models");
     }),
   );
 

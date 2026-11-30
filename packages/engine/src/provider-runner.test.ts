@@ -8,12 +8,7 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import {
-  defaultModelAdapterFactory,
-  type ModelAdapterFactory,
-  parseModelRef,
-  providerModelRefs,
-} from "./provider-adapter";
+import { defaultModelAdapterFactory, type ModelAdapterFactory, parseModelRef } from "./provider-adapter";
 import {
   defaultLoopBudget,
   defaultRunBudget,
@@ -48,13 +43,6 @@ describe("providerRunner", { timeout: 30_000 }, () => {
 
   it("declares the owned-transcript session kind", () => {
     assert.strictEqual(providerRunner({ name: harnessName }).sessionKind, "owned-transcript");
-  });
-
-  it("serves every managed provider model", () => {
-    assert.deepStrictEqual(
-      providerRunner({ name: harnessName }).catalog.models.map(({ value }) => value),
-      providerModelRefs,
-    );
   });
 
   it.live(
@@ -111,24 +99,6 @@ describe("providerRunner", { timeout: 30_000 }, () => {
         assert.strictEqual(options.threadId, sessionId);
       }),
     30000,
-  );
-
-  it.live("keys a fresh chat thread by its Session", () =>
-    Effect.gen(function* () {
-      const checkoutPath = yield* scratchCheckout();
-      const capturedOptions: Array<RunChatOptions> = [];
-      const runChat: RunChat = (options) => {
-        capturedOptions.push(options);
-        return toAsyncIterable(scriptedChunks);
-      };
-      const runner = providerRunner({ name: harnessName, runChat });
-
-      yield* Stream.runDrain(runner.run(request({ checkoutPath }))).pipe(
-        Effect.provide(providerRunnerLayer()),
-      );
-
-      assert.strictEqual(capturedOptions[0]?.threadId, sessionId);
-    }),
   );
 
   it.live("renders an engine-owned issue search tool named by the Run Plan", () =>

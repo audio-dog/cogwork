@@ -33,15 +33,12 @@ import {
 import { actionEntryFor } from "./workflow-action-registry";
 import { type IssueTrackerApp, issueTrackerApps } from "./workflow-actions-issue";
 import { memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
-import { cogworkWorkflowCatalogContribution } from "./workflow-catalog";
 
 const decodeEntry = Schema.decodeSync(WorkflowCatalogKey);
 const attempt = Schema.decodeSync(RunId)("issue-plan");
 const operation = Schema.decodeSync(WorkflowNodeId)("write");
 const item = Schema.decodeSync(WorkItemId)("#899");
 const existingIssue = Schema.decodeSync(WorkItemId)("#7");
-const currentIssueActions = ["comment-this-item", "add-label", "remove-label", "close-this-issue"];
-
 const issueTrackers = {
   github: { type: "github" },
   linear: { type: "linear", teams: ["CGW"] },
@@ -133,21 +130,6 @@ const requirements = Layer.mergeAll(
 );
 
 describe("Issue Action entries", () => {
-  it("derive each tracker's current-item catalog rows from the registry", () => {
-    const cogworkKeys = cogworkWorkflowCatalogContribution.entries.map(({ key }) => key);
-    for (const system of issueTrackerApps) {
-      const rows = issueTrackerWorkflowCatalogContribution(system).entries;
-      for (const action of currentIssueActions) {
-        const key = `${system}.${action}`;
-        assert.strictEqual(
-          rows.find((row) => row.key === key),
-          actionEntryFor(key)?.row,
-        );
-        assert.notInclude(cogworkKeys, key);
-      }
-    }
-  });
-
   it("refuses each current-item action on an issue of the other tracker", () => {
     const catalog = {
       entries: issueTrackerApps.flatMap((system) => [

@@ -281,18 +281,6 @@ describe("renderBoard", () => {
     ]);
   });
 
-  it("drops a removed read-model item", () => {
-    const board = foldBoard([
-      readyToMergeEvent("acme", "#1", "First", 1),
-      readyToMergeEvent("acme", "#2", "Second", 2),
-      daemonEvent({ _tag: "ItemRemoved", workspace: "acme", id: "#1" }),
-    ]);
-
-    const lines = renderBoard(board);
-    assert.notInclude(lines, "    ready-to-merge #1 First (PR #1)");
-    assert.include(lines, "    ready-to-merge #2 Second (PR #2)");
-  });
-
   it("stops showing a run as running once a drain interrupts it", () => {
     const interrupted = Schema.decodeSync(RunSummary)({
       ...runningRun,

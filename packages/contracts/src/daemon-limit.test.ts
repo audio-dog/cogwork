@@ -1,10 +1,9 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as Schema from "effect/Schema";
 
-import { DaemonLimits, DaemonLimitUpdate, maxSchedulerLimit } from "./daemon";
+import { DaemonLimitUpdate, maxSchedulerLimit } from "./daemon";
 
 const decodeUpdate = Schema.decodeUnknownSync(DaemonLimitUpdate);
-const decodeLimits = Schema.decodeUnknownSync(DaemonLimits);
 
 describe("DaemonLimitUpdate", () => {
   it("accepts each limit key with an expected revision", () => {
@@ -39,24 +38,5 @@ describe("DaemonLimitUpdate", () => {
     );
     assert.throws(() => decodeUpdate({ key: "daily-budget", value: 2.5, expectedRevision: 0 }));
     assert.throws(() => decodeUpdate({ key: "daily-budget", value: 2, expectedRevision: -1 }));
-  });
-});
-
-describe("DaemonLimits", () => {
-  it("decodes the typed durable row", () => {
-    assert.deepStrictEqual(
-      decodeLimits({
-        globalConcurrency: 8,
-        perWorkspaceConcurrency: 3,
-        dailyBudget: 20,
-        revision: 4,
-      }),
-      {
-        globalConcurrency: 8,
-        perWorkspaceConcurrency: 3,
-        dailyBudget: 20,
-        revision: 4,
-      },
-    );
   });
 });

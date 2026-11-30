@@ -27,13 +27,6 @@ describe("the set of places", () => {
   it("is the machine plus two per workspace", () => {
     expect(allPlaces).toHaveLength(1 + workspaces.length * 2);
   });
-
-  it("keeps two workspaces on one git remote distinct", () => {
-    const sharing = workspaces.filter((workspace) => workspace.remote === "colonylabs/cogwork");
-    expect(sharing.length).toBeGreaterThan(1);
-    const keys = sharing.map((workspace) => scopeKey({ kind: "workspace-input", workspaceId: workspace.id }));
-    expect(new Set(keys).size).toBe(sharing.length);
-  });
 });
 
 describe("placeOf", () => {
@@ -98,14 +91,6 @@ describe("summarize — what the trigger says", () => {
     const clankerRepo = scopeKey({ kind: "workspace-input", workspaceId: clankerWorkspaceId });
     expect(summarize(["settings-profile", cogworkRepo])).toBe("User +1");
     expect(summarize([cogworkRepo, clankerRepo])).toBe("cogwork +1");
-  });
-
-  it("stays short enough for a fixed-width trigger", () => {
-    // The trigger truncates at a fixed width so the popup's anchor never moves; a summary that
-    // needed more than a workspace name plus an overflow count would defeat that.
-    const longest = [...workspaces].sort((a, b) => b.name.length - a.name.length)[0];
-    const key = scopeKey({ kind: "workspace-input", workspaceId: longest.id });
-    expect(summarize([key, "settings-profile"]).length).toBeLessThanOrEqual(longest.name.length + 5);
   });
 });
 

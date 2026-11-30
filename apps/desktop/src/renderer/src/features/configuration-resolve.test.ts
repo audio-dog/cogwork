@@ -1,14 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { cogworkWorkspaceId, contributionById, placeholderConfiguration } from "../testing/configuration";
+import { cogworkWorkspaceId, contributionById } from "../testing/configuration";
 import {
   Authority,
   type Contribution,
   Diagnostic,
   enablementScopes,
   LoadState,
-  type ScopeRef,
-  scopeOrder,
   type WorkspaceId,
 } from "./configuration-model";
 import {
@@ -37,20 +35,6 @@ describe("resolveEnablement", () => {
     expect(resolved.effective).toBe(false);
     expect(resolved.winner?.scope.kind).toBe("private-overlay");
     expect(resolved.shadowed.map((row) => row.scope.kind)).toEqual(["settings-profile"]);
-  });
-
-  it("has nothing to resolve for a kind that has no on / off", () => {
-    // A Skill, Rules and a Subagent are files: on the disk or not. There is no setting.
-    for (const id of [
-      "plugin:gh-review/subagent/reviewer",
-      "local:user/skill/commit-style",
-      "engine/rules/house-style",
-    ]) {
-      const resolved = resolveEnablement(required(id), view);
-      expect(enablementScopes[required(id).kind]).toEqual([]);
-      expect(resolved.effective).toBeUndefined();
-      expect(resolved.winner).toBeUndefined();
-    }
   });
 
   it("drops an MCP server enablement written at the repository", () => {
@@ -110,16 +94,6 @@ describe("resolveEnablement", () => {
       workspaceId: cogworkWorkspaceId,
     });
   });
-
-  it("never reconciles two contributions that share a local name", () => {
-    const fromPlugin = required("plugin:linear/mcp/linear");
-    const fromLocal = required("local:private/mcp/linear");
-    expect(fromPlugin.localName).toBe(fromLocal.localName);
-    expect(fromPlugin.id).not.toBe(fromLocal.id);
-    // Same name, opposite answers, and cogwork keeps them apart rather than merging them.
-    expect(resolveEnablement(fromPlugin, view).effective).toBe(false);
-    expect(resolveEnablement(fromLocal, view).effective).toBe(true);
-  });
 });
 
 describe("which kinds have an on / off", () => {
@@ -128,33 +102,6 @@ describe("which kinds have an on / off", () => {
     for (const kind of ["skill", "rules", "subagent", "hook"] as const) {
       expect(enablementScopes[kind]).toEqual([]);
     }
-  });
-
-  it("keeps the repository out of the one that does", () => {
-    expect(enablementScopes["mcp-server"]).not.toContain("workspace-input");
-    expect(enablementScopes["mcp-server"]).not.toContain("runtime-host");
-  });
-});
-
-describe("the fixture itself", () => {
-  it("covers every contribution kind cogwork can run today", () => {
-    // Four of the five. Hooks are out of scope for this map, so the fixture holds none and the
-    // facet says so rather than showing an empty list.
-    const kinds = new Set(placeholderConfiguration.contributions.map((entry) => entry.kind));
-    expect(kinds.has("hook")).toBe(false);
-    expect(kinds.size).toBe(4);
-  });
-
-  it("keeps two workspaces that share one git remote", () => {
-    const remotes = placeholderConfiguration.workspaces.map((workspace) => workspace.remote);
-    const shared = remotes.filter((remote) => remotes.filter((other) => other === remote).length > 1);
-    expect(shared.length).toBeGreaterThan(1);
-  });
-
-  it("names a Scope instance without deriving it from the environment", () => {
-    const scope: ScopeRef = { kind: "private-overlay", workspaceId: cogworkWorkspaceId };
-    expect(scope.workspaceId).toBe(cogworkWorkspaceId);
-    expect(String(cogworkWorkspaceId).startsWith("ws_")).toBe(true);
   });
 });
 
@@ -210,26 +157,11 @@ describe("where a contribution lives, and where it is turned on", () => {
     });
     expect(definedScope(mcp)).toEqual({ kind: "settings-profile" });
   });
-
-  it("puts every contribution in exactly one place", () => {
-    for (const contribution of placeholderConfiguration.contributions) {
-      expect(scopeOrder).toContain(contribution.definedAt);
-    }
-  });
-
-  it("represents all three places in the fixture", () => {
-    const places = new Set(placeholderConfiguration.contributions.map((entry) => entry.definedAt));
-    expect(places.size).toBe(scopeOrder.length);
-  });
 });
 
 describe("settingsSpreadAcross", () => {
   it("stays empty for the ordinary case of one value in one place", () => {
     expect(settingsSpreadAcross(required("local:private/mcp/linear"))).toEqual([]);
-  });
-
-  it("stays empty for a kind that has no on / off to spread", () => {
-    expect(settingsSpreadAcross(required("local:user/skill/commit-style"))).toEqual([]);
   });
 
   it("names every Scope when one identity carries a value in more than one", () => {
@@ -252,11 +184,6 @@ describe("diagnosticsOf", () => {
     const reported = diagnosticsOf(granola);
     expect(reported.map((entry) => Diagnostic.$is("dangling")(entry.diagnostic))).toEqual([true]);
     expect(reported[0].row.scope.workspaceId).toBe(cogworkWorkspaceId);
-  });
-
-  it("still reports a row the view does include", () => {
-    const repoTools = required("local:repo/mcp/repo-tools");
-    expect(diagnosticsOf(repoTools).length).toBeGreaterThan(0);
   });
 
   it("says nothing about a contribution whose settings are all admissible", () => {

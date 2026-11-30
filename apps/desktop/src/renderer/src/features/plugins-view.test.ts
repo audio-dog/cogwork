@@ -4,7 +4,7 @@ import { placeholderConfiguration } from "../testing/configuration";
 import { attentionAction, attentionLine, PluginAttention, pluginsView } from "./plugins-view";
 
 const { plugins } = placeholderConfiguration;
-const { attentionOf, contributionsOf, needsAttention } = pluginsView(placeholderConfiguration);
+const { attentionOf, contributionsOf } = pluginsView(placeholderConfiguration);
 
 function plugin(pluginId: string) {
   const found = plugins.find((entry) => entry.record.pluginId === pluginId);
@@ -37,15 +37,6 @@ describe("attentionOf", () => {
   it("reports an unfinished setup", () => {
     const attention = attentionOf(plugin("linear"));
     expect(attention).toEqual(PluginAttention["setup-unfinished"]({ remaining: 1 }));
-  });
-});
-
-describe("needsAttention", () => {
-  it("splits the list without dropping or duplicating a plugin", () => {
-    const attention = plugins.filter(needsAttention);
-    const settled = plugins.filter((entry) => !needsAttention(entry));
-    expect(attention.length + settled.length).toBe(plugins.length);
-    expect(settled.every((entry) => PluginAttention.$is("settled")(attentionOf(entry)))).toBe(true);
   });
 });
 

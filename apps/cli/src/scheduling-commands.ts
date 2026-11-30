@@ -6,7 +6,7 @@ import * as Effect from "effect/Effect";
 import { overSocket, socketFlag } from "./commands";
 import { makeDaemonClient } from "./rpc";
 
-export const schedulingActions = {
+const schedulingActions = {
   pause: "paused",
   resume: "running",
 } as const satisfies Record<"pause" | "resume", SchedulingState>;

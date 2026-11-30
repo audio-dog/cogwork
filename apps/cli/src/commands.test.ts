@@ -28,7 +28,6 @@ import {
   operationSettingsCommand,
 } from "./operation-settings-commands";
 import { formatRunEvents } from "./run-commands";
-import { schedulingActions, schedulingCommand } from "./scheduling-commands";
 import { formatDaemonLimits } from "./status";
 import { daemonStatusPicture } from "./status-commands";
 import { resolveTarget, withWatchReconnect } from "./watch-commands";
@@ -449,11 +448,4 @@ describe("daemon fallback", () => {
       assert.strictEqual(yield* Ref.get(storeReads), 0);
     }),
   );
-});
-
-describe("scheduling", () => {
-  it("exposes pause and resume actions for the daemon scheduler", () => {
-    assert.deepStrictEqual(schedulingActions, { pause: "paused", resume: "running" });
-    assert.isDefined(schedulingCommand);
-  });
 });

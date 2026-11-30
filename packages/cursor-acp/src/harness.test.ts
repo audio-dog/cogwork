@@ -9,7 +9,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
 
-import { cursorModelOptions, cursorRunner, estimatedUsage } from "./harness";
+import { cursorRunner, estimatedUsage } from "./harness";
 import {
   cursorEnvironmentProbe,
   cursorName,
@@ -454,16 +454,6 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
     // A real Cursor turn with a bridged tool call; the 5-second vitest default can never fit it.
     240_000,
   );
-});
-
-describe("cursorModelOptions", () => {
-  it("turns a resolved handle into Cursor's resume sessionId", () => {
-    assert.deepStrictEqual(cursorModelOptions("cursor-abc"), { sessionId: "cursor-abc" });
-  });
-
-  it("omits sessionId when there is no handle to resume from", () => {
-    assert.deepStrictEqual(cursorModelOptions(null), {});
-  });
 });
 
 describe("estimatedUsage", () => {

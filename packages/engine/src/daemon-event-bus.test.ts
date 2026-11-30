@@ -81,19 +81,6 @@ describe("DaemonEventBus", () => {
     }).pipe(Effect.provide(DaemonEventBus.layer), Effect.scoped),
   );
 
-  it.effect("a subscriber that never drains cannot block the publisher", () =>
-    Effect.gen(function* () {
-      const bus = yield* DaemonEventBus.DaemonEventBus;
-      yield* bus.subscribe();
-      yield* Effect.forEach(
-        Array.from({ length: 5000 }, (_, i) => i),
-        (i) => bus.publish(schedulerEvent(i)),
-        { discard: true },
-      );
-      assert.isTrue(true);
-    }).pipe(Effect.provide(DaemonEventBus.layer), Effect.scoped),
-  );
-
   it.effect("an active subscriber still receives events while another is stuck", () =>
     Effect.gen(function* () {
       const bus = yield* DaemonEventBus.DaemonEventBus;

@@ -110,10 +110,6 @@ export function findSection(id: SettingsSectionId) {
   return settingsSections.find((section) => section.id === id);
 }
 
-export function settingsForSection(id: SettingsSectionId) {
-  return settingsIndex.filter((entry) => entry.sectionId === id);
-}
-
 export function searchSettings(query: string) {
   const needle = query.trim().toLowerCase();
   if (needle === "") return [] as SettingEntry[];

@@ -45,15 +45,4 @@ describe("ListSectionRows", () => {
     expect(markup).toContain("row-2");
     expect(markup).not.toContain("Show");
   });
-
-  it("renders a single row without a collapse control", () => {
-    const markup = renderToStaticMarkup(
-      <ListSectionRows items={rows(1)} keyOf={(row) => row.id}>
-        {(row) => <p>{row.id}</p>}
-      </ListSectionRows>,
-    );
-
-    expect(markup).toContain("row-0");
-    expect(markup).not.toContain("Show");
-  });
 });

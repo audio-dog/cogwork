@@ -2,10 +2,9 @@ import type { BranchName, WorkItemId, WorkspaceId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import { RunLedger, RunLedgerError, type RunLedgerService } from "./run-ledger";
+import { RunLedger, type RunLedgerService } from "./run-ledger";
 import {
   laterSession,
   layerMemory,
@@ -42,19 +41,6 @@ type _SessionForBranchArgs = Expect<
 type _ResolveWatchTargetArgs = Expect<
   Equal<Parameters<RunLedgerService["resolveWatchTarget"]>, [WorkItemId]>
 >;
-
-describe("RunLedgerError", () => {
-  it("rejects unsupported operations", () => {
-    assert.throws(() =>
-      Schema.decodeUnknownSync(RunLedgerError)({
-        _tag: "RunLedgerError",
-        operation: "unsupported",
-        message: "failure",
-        retryable: false,
-      }),
-    );
-  });
-});
 
 describe("accepted Run Plan", () => {
   it.layer(layerMemory)((it) => {

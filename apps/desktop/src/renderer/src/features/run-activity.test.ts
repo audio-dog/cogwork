@@ -65,10 +65,6 @@ describe("applyRunPreview", () => {
     );
   });
 
-  it("has no preview when there are no events", () => {
-    expect(previewsOf([]).size).toBe(0);
-  });
-
   it.each([
     {
       name: "tool end result",

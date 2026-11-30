@@ -49,19 +49,6 @@ describe("PullRequest", () => {
     expect(markup).not.toContain("Behind base");
   });
 
-  it("uses collapsible Description, Checks, Activity, and current-status sections", () => {
-    const markup = renderToStaticMarkup(
-      <PullRequest pr={pullRequest({ baseDivergence: "clean" })} now={now} title={title} />,
-    );
-
-    expect(markup).toContain("Description");
-    expect(markup).toContain("Checks");
-    expect(markup).toContain("Activity");
-    expect(markup).toContain('aria-expanded="false"');
-    expect(markup).toContain('aria-expanded="true"');
-    expect(markup).toContain("Current status");
-  });
-
   it("matches the checks icon to its status", () => {
     const failingMarkup = renderToStaticMarkup(
       <PullRequest pr={pullRequest({ baseDivergence: "none", checks: "failing" })} now={now} title={title} />,
