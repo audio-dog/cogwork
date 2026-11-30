@@ -1,5 +1,13 @@
 import type { HarnessName } from "@cogwork/contracts";
-import { CredentialStore, ExternalHarnessRuntime, Harness, HarnessBridge } from "@cogwork/engine";
+import {
+  CredentialStore,
+  ExternalHarnessRuntime,
+  ExternalHarnessSandbox,
+  ExternalHarnessWorkspace,
+  Harness,
+  HarnessBridge,
+  Provider,
+} from "@cogwork/engine";
 import {
   type ClaudeCodeModel,
   type ClaudeCodeTextAdapter,
@@ -9,10 +17,12 @@ import {
 } from "@tanstack/ai-claude-code";
 import { claudeCodeByok } from "@tanstack/ai-claude-code/byok";
 import { createSecrets, type SandboxHandle } from "@tanstack/ai-sandbox";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
-import { ClaudeNativeSelectionResult, claudeNativeSelection } from "./model";
+
+import { ClaudeNativeSelectionResult, claudeModelLevels, claudeNativeSelection } from "./model";
 import { claudeModelCatalog } from "./models.generated";
 
 export interface ClaudeCodeRunnerOptions {
@@ -115,7 +125,7 @@ const commandTimeoutError = (subject: string) =>
 
 const withProbeSandbox = <Value, Requirements>(
   use: (sandbox: SandboxHandle) => Effect.Effect<Value, Harness.HarnessError, Requirements>,
-) => ExternalHarnessRuntime.withLocalProcessSandbox(".", inheritedEnvironment, commandCauseError, use);
+) => ExternalHarnessSandbox.withLocalProcessSandbox(".", inheritedEnvironment, commandCauseError, use);
 
 const claudeCommand = Effect.fn("ClaudeCode.command")(
   (sandbox: SandboxHandle, executable: string, argument: string) =>
@@ -299,7 +309,7 @@ const turnDiagnostics = (mode: ClaudeAuthenticationMode, cause: unknown) => {
 };
 
 const mcpServerEntry = (server: Harness.ResolvedMcpSkill) => {
-  const environmentName = ExternalHarnessRuntime.mcpBearerEnvironmentName(server.name);
+  const environmentName = ExternalHarnessWorkspace.mcpBearerEnvironmentName(server.name);
   return [
     server.name,
     {
@@ -318,8 +328,11 @@ const inlineMcpConfig = (servers: ReadonlyArray<Harness.ResolvedMcpSkill>) => {
   );
 };
 
-const nativeSandboxSettings = (policy: Harness.OperationPolicyProfile) =>
+const nativeSettings = (policy: Harness.OperationPolicyProfile) =>
   JSON.stringify({
+    // `attribution: false` needs Claude Code 2.1.281; an earlier version rejects it and drops every
+    // setting in this argument, the sandbox included.
+    attribution: { commit: "", pr: "", sessionUrl: false },
     sandbox: {
       enabled: true,
       failIfUnavailable: true,
@@ -338,7 +351,7 @@ const claudeExecutableFor = (
     executable,
     ...(effort ? ["--effort", effort] : []),
     "--settings",
-    inlineSettingsArgument(nativeSandboxSettings(request.policy)),
+    inlineSettingsArgument(nativeSettings(request.policy)),
     ...(mcpConfig ? ["--mcp-config", mcpConfig] : []),
   ].join(" ");
 };
@@ -350,6 +363,18 @@ const disallowedToolsFor = (policy: Harness.OperationPolicyProfile) => [
   "MultiEdit",
   "NotebookEdit",
 ];
+
+// Claude Code cuts an HTTP MCP tool call at `MCP_TOOL_TIMEOUT` (60 seconds when unset) and after
+// `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT` without output (5 minutes when unset). An engine tool such as
+// `worktree-setup` can run a cold dependency install, so the bridge gets the Run's own budget.
+const engineToolTimeoutEnvironment = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) => {
+  const milliseconds = String(Duration.toMillis(Provider.defaultRunBudget(request.policy)));
+  const timeouts = ["MCP_TOOL_TIMEOUT", "CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT"].map((name) => [
+    name,
+    milliseconds,
+  ]);
+  return Object.fromEntries(request.tools.length === 0 ? [] : timeouts);
+};
 
 const adapterConfig = (
   executable: string,
@@ -367,6 +392,7 @@ const adapterConfig = (
     cwd: ".",
     claudeExecutable: claudeExecutableFor(executable, request, effort),
     disallowedTools: disallowedToolsFor(request.policy),
+    env: engineToolTimeoutEnvironment(request),
     ...(request.checkout.gitWritablePaths.length > 0
       ? { addDirs: [...request.checkout.gitWritablePaths] }
       : {}),
@@ -414,7 +440,8 @@ const descriptor = (
     catalog: managedCatalogOptions,
     readiness: () => claudeReadiness(executable, options.authentication.mode),
     sharedGit: "required",
-    declaredMembers: ["Tools"],
+    declaredMembers: ["Subagents"],
+    modelLevels: claudeModelLevels,
     inheritedEnvironment,
     makeAdapter: ({ model, request }) =>
       claudeCodeText(model, adapterConfig(executable, request, nativeSelection(request).effort)),

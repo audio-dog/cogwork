@@ -4,6 +4,7 @@ import {
   HarnessName,
   RunId,
   RunPlan,
+  type RunPlanSubagent,
   SessionId,
   WorkItemId,
 } from "@cogwork/contracts";
@@ -18,12 +19,13 @@ import type { SandboxHandle } from "@tanstack/ai-sandbox";
 import { localProcessSandbox } from "@tanstack/ai-sandbox-local-process";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import * as FetchHttpClient from "effect/unstable/http/FetchHttpClient";
+
 import {
   type CodexRunnerOptions,
   codexExecutableWithRepositoryHooks,
@@ -83,6 +85,7 @@ interface RequestOverrides {
   readonly prompt?: string;
   readonly mcpSkills?: ReadonlyArray<Harness.ResolvedMcpSkill>;
   readonly engineTools?: ReadonlyArray<AnyTool>;
+  readonly subagents?: ReadonlyArray<RunPlanSubagent>;
 }
 
 const projectedMcpName = (name: string, index: number) =>
@@ -120,8 +123,7 @@ const makeRequest = (overrides: RequestOverrides): Harness.HarnessRequest => {
       tools: (overrides.engineTools ?? []).map(({ name }) => name),
       skills: [],
       mcp,
-      subagents: [],
-      commands: [],
+      subagents: overrides.subagents ?? [],
       hooks: [],
       middleware: ["sandbox"],
       structuredOutput,
@@ -138,7 +140,12 @@ const makeRequest = (overrides: RequestOverrides): Harness.HarnessRequest => {
         },
         observation: { generation: 1, observedAtMillis: 1 },
       },
-      sandbox: { workspace: overrides.checkoutPath, policy: profile },
+      sandbox: {
+        workspace: overrides.checkoutPath,
+        policy: profile,
+        commands: { allow: [], deny: [] },
+        connections: [],
+      },
       persistence: { sessionKind: "opaque-handle" },
       provenance: {
         resolution: [],

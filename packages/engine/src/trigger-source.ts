@@ -17,6 +17,7 @@ import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+
 import type { SystemOptions } from "./workflow-options";
 
 export const TriggerSourceId = Schema.Literals(["github", "linear", "granola", "slack", "clock"]);
@@ -69,6 +70,13 @@ export const TriggerEvent = Schema.Struct({
   subject: Schema.optional(RunSubject),
   workContext: Schema.optional(RunPlanWorkContextProse),
   payload: Schema.optional(TriggerEventPayload),
+  pullRequest: Schema.optional(
+    Schema.Struct({
+      author: Schema.String,
+      headRef: Schema.String,
+      closingIssueNumbers: Schema.Array(Schema.Int),
+    }),
+  ),
 });
 export type TriggerEvent = typeof TriggerEvent.Type;
 
@@ -78,6 +86,7 @@ export interface SweepCandidate {
   readonly subject?: RunSubject | undefined;
   readonly lastTouchedAtMillis: number;
   readonly loadWorkContext?: Effect.Effect<RunPlanWorkContextProse | undefined, SourceFailure>;
+  readonly pullRequest?: TriggerEvent["pullRequest"];
 }
 
 export interface TriggerReadPort {

@@ -11,6 +11,10 @@ const alertVariants = cva(
         default: "bg-card text-card-foreground",
         destructive:
           "bg-card text-destructive *:data-[slot=alert-description]:text-destructive/90 *:[svg]:text-current",
+        warning:
+          "border-warning/40 bg-warning/10 text-warning *:data-[slot=alert-description]:text-foreground *:[svg]:text-current",
+        error:
+          "border-destructive/40 bg-destructive/10 text-destructive *:data-[slot=alert-description]:text-foreground *:[svg]:text-current",
       },
     },
     defaultVariants: {
@@ -56,7 +60,7 @@ function AlertDescription({ className, ...props }: React.ComponentProps<"div">) 
 }
 
 function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="alert-action" className={cn("absolute top-2 end-2", className)} {...props} />;
+  return <div data-slot="alert-action" className={cn("absolute end-2 top-2", className)} {...props} />;
 }
 
 export { Alert, AlertAction, AlertDescription, AlertTitle };

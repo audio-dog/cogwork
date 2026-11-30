@@ -15,19 +15,25 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import { vi } from "vitest";
-import type { RegisteredWorkspace } from "../projector";
-import { matchTriggerEvent } from "../trigger-observation";
-import { Recheck, type TriggerSubscription } from "../trigger-source";
+
+import type { RegisteredWorkspace, RegistryState } from "../projector";
+import { makeTrackerTriggerSource } from "../tracker-trigger-source";
+import { matchTriggerEvent } from "../trigger-observation-subscriptions";
+import { Recheck, type TriggerEvent, type TriggerSubscription } from "../trigger-source";
 import { makeWorkflowOptions } from "../workflow-options";
 import { LinearClient, type LinearClientService } from "./client";
-import { makeLinearTrackerTriggerSource } from "./tracker-trigger-source";
+import { makeIssueReads } from "./host";
+
+const linearTrackerInstance = (client: LinearClientService, registry: Effect.Effect<RegistryState>) =>
+  makeTrackerTriggerSource("linear", makeIssueReads(client), registry, null);
 
 const workspaceId = Schema.decodeSync(WorkspaceId)("linear-workspace");
 const workspace: RegisteredWorkspace = {
   source: "test",
   contributions: [],
   config: Schema.decodeSync(WorkspaceConfig)({
-    name: workspaceId,
+    id: workspaceId,
+    displayName: "Test workspace",
     checkoutPath: "/repos/example",
     issueTracker: { type: "linear", teams: ["ENG"], assigneeAllowlist: ["owner"] },
   }),
@@ -37,7 +43,6 @@ const issueHasLabelKey = Schema.decodeSync(WorkflowCatalogKey)("linear.issue-has
 const issueNotBlockedKey = Schema.decodeSync(WorkflowCatalogKey)("linear.issue-not-blocked");
 const firstIssueId = Schema.decodeSync(WorkItemId)("ENG-1");
 const secondIssueId = Schema.decodeSync(WorkItemId)("ENG-2");
-const thirdIssueId = Schema.decodeSync(WorkItemId)("ENG-3");
 const subscription = (entry: string, trigger: string, label = "needs-triage"): TriggerSubscription => ({
   workflow: Schema.decodeSync(WorkflowId)("coding"),
   trigger: Schema.decodeSync(WorkflowNodeId)(trigger),
@@ -49,7 +54,7 @@ const subscription = (entry: string, trigger: string, label = "needs-triage"): T
   catchUp: { since: 1_000 },
 });
 
-const observeIssues = vi.fn<LinearClientService["observeIssues"]>(() =>
+const observeOpenIssuesSince = vi.fn<LinearClientService["observeOpenIssuesSince"]>(() =>
   Effect.succeed([
     {
       id: "issue-id",
@@ -68,7 +73,7 @@ const observeIssues = vi.fn<LinearClientService["observeIssues"]>(() =>
   ]),
 );
 
-const readTriggerProse = vi.fn(() =>
+const readTriggerProse = vi.fn<LinearClientService["readTriggerProse"]>(() =>
   Effect.succeed({
     body: "Body",
     comments: [
@@ -96,7 +101,7 @@ const readTriggerProse = vi.fn(() =>
     ],
   }),
 );
-const readProse = vi.fn(() => readTriggerProse());
+const readProse = vi.fn<LinearClientService["readProse"]>((ref, issueId) => readTriggerProse(ref, issueId));
 const targetTriggerOf = (event: object) => {
   if (!("target" in event) || typeof event.target !== "object" || event.target === null) return undefined;
   return "trigger" in event.target ? event.target.trigger : undefined;
@@ -109,7 +114,7 @@ it.effect("lists the team's Linear labels without reading its issues", () => {
 
   return Effect.gen(function* () {
     const client = yield* LinearClient;
-    const source = makeLinearTrackerTriggerSource(client, Effect.succeed(registryState));
+    const source = linearTrackerInstance(client, Effect.succeed(registryState));
     const entry = source.entries.find(({ key }) => key === issueHasLabelKey);
     if (!entry) return assert.fail("missing issue-has-label entry");
     const options = yield* makeWorkflowOptions(source.options ?? []).list(entry, "label", [workspaceId]);
@@ -125,7 +130,7 @@ it.effect("lists the team's Linear labels without reading its issues", () => {
 it.effect("reads Linear updates and keeps comment revisions distinct by label", () =>
   Effect.gen(function* () {
     const client = yield* LinearClient;
-    const events = yield* makeLinearTrackerTriggerSource(client, Effect.succeed(registryState))
+    const events = yield* linearTrackerInstance(client, Effect.succeed(registryState))
       .observe([
         subscription("linear.issue-has-label", "label"),
         subscription("linear.new-comment-from-person", "comment"),
@@ -141,13 +146,13 @@ it.effect("reads Linear updates and keeps comment revisions distinct by label", 
         ["label:needs-triage:3000", "Unknown", undefined],
       ],
     );
-    assert.isTrue(observeIssues.mock.calls[0]?.[4]);
     assert.strictEqual(readTriggerProse.mock.calls.length, 1);
     assert.strictEqual(readProse.mock.calls.length, 0);
   }).pipe(
     Effect.provide(
       Layer.mock(LinearClient, {
-        observeIssues,
+        observeOpenIssuesSince,
+        observeLabelledIssues: () => Effect.succeed([]),
         readProse,
         readTriggerProse,
         labelAppliedAt: () => Effect.succeed(3_000),
@@ -174,7 +179,7 @@ const issue = (number: number) => ({
 it.effect("matches open issues only, and a not-blocked filter only unblocked issues", () =>
   Effect.gen(function* () {
     const client = yield* LinearClient;
-    const source = makeLinearTrackerTriggerSource(client, Effect.succeed(registryState));
+    const source = linearTrackerInstance(client, Effect.succeed(registryState));
     const labelled = { ...subscription("linear.issue-has-label", "labelled"), catchUp: null };
     const unblocked = {
       ...subscription("linear.issue-has-label", "unblocked"),
@@ -195,16 +200,15 @@ it.effect("matches open issues only, and a not-blocked filter only unblocked iss
   }).pipe(
     Effect.provide(
       Layer.mock(LinearClient, {
-        observeIssues: () =>
+        observeLabelledIssues: () =>
           Effect.succeed([
             { ...issue(3), stateType: "canceled" },
             { ...issue(4), stateType: "completed" },
             issue(1),
             { ...issue(2), openBlockers: 1 },
           ]),
-        observeLabelledIssues: () => Effect.succeed([]),
         readTriggerProse: () => Effect.succeed({ body: "Body", comments: [] }),
-        labelAppliedAt: (_target, id) => Effect.succeed(id === "issue-3" || id === "issue-4" ? 1_000 : 3_000),
+        labelAppliedAt: (_target, id) => Effect.succeed(id === "ENG-3" || id === "ENG-4" ? 1_000 : 3_000),
       }),
     ),
   ),
@@ -216,7 +220,7 @@ it.effect("reads every open issue with a filtered Trigger's label, so an unblock
   );
   return Effect.gen(function* () {
     const client = yield* LinearClient;
-    const source = makeLinearTrackerTriggerSource(client, Effect.succeed(registryState));
+    const source = linearTrackerInstance(client, Effect.succeed(registryState));
     const filtered = {
       ...subscription("linear.issue-has-label", "unblocked"),
       catchUp: null,
@@ -232,7 +236,7 @@ it.effect("reads every open issue with a filtered Trigger's label, so an unblock
   }).pipe(
     Effect.provide(
       Layer.mock(LinearClient, {
-        observeIssues: () => Effect.succeed([]),
+        observeOpenIssuesSince: () => Effect.succeed([]),
         observeLabelledIssues,
         readTriggerProse: () => Effect.succeed({ body: "Body", comments: [] }),
         labelAppliedAt: () => Effect.succeed(3_000),
@@ -257,7 +261,7 @@ it.effect.each([
 ])("rechecks a Linear issue that $case", ({ read, expected }) =>
   Effect.gen(function* () {
     const client = yield* LinearClient;
-    const source = makeLinearTrackerTriggerSource(client, Effect.succeed(registryState));
+    const source = linearTrackerInstance(client, Effect.succeed(registryState));
     const selected = {
       ...subscription("linear.issue-has-label", "unblocked"),
       filters: [issueNotBlockedKey],
@@ -282,44 +286,43 @@ it.effect.each([
   ),
 );
 
-it.effect("skips a failed Linear issue read and advances the workspace cursor", () => {
-  const listIssues = vi
-    .fn<LinearClientService["observeIssues"]>()
-    .mockReturnValueOnce(Effect.succeed([issue(1), issue(2)]))
-    .mockReturnValue(Effect.succeed([issue(3)]));
+it.effect("skips a failed Linear issue read and admits the unchanged issue on the next poll", () => {
+  const changedOnce = vi
+    .fn<LinearClientService["observeOpenIssuesSince"]>(() => Effect.succeed([]))
+    .mockReturnValueOnce(Effect.succeed([issue(1), issue(2)]));
+  const readFailsOnce = vi
+    .fn<LinearClientService["readTriggerProse"]>(() => Effect.succeed({ body: "Body", comments: [] }))
+    .mockReturnValueOnce(
+      Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "issue read failed" })),
+    );
 
   return Effect.gen(function* () {
     yield* TestClock.setTime(100_000);
     const client = yield* LinearClient;
-    const observed = yield* makeLinearTrackerTriggerSource(client, Effect.succeed(registryState))
+    const admitted: Array<TriggerEvent["key"]> = [];
+    const observing = yield* linearTrackerInstance(client, Effect.succeed(registryState))
       .observe([subscription("linear.issue-has-label", "label")])
       .pipe(
-        Stream.take(2),
-        Stream.runCollect,
-        Effect.catchTag("SourceFailure", () => Effect.succeed([] as const)),
+        Stream.runForEach(({ key }) => Effect.sync(() => admitted.push(key))),
         Effect.forkChild({ startImmediately: true }),
       );
     yield* Effect.yieldNow;
     yield* TestClock.adjust("60 seconds");
-    const events = yield* Fiber.join(observed);
+    yield* Effect.yieldNow;
+    yield* Fiber.interrupt(observing);
 
-    assert.deepStrictEqual(
-      [...events].map(({ key }) => key),
-      [
-        { _tag: "Issue", workspace: workspaceId, id: secondIssueId },
-        { _tag: "Issue", workspace: workspaceId, id: thirdIssueId },
-      ],
-    );
-    assert.strictEqual(listIssues.mock.calls[1]?.[3], 70_000);
+    assert.deepStrictEqual(admitted, [
+      { _tag: "Issue", workspace: workspaceId, id: secondIssueId },
+      { _tag: "Issue", workspace: workspaceId, id: firstIssueId },
+      { _tag: "Issue", workspace: workspaceId, id: secondIssueId },
+    ]);
   }).pipe(
     Effect.provide(
       Layer.mock(LinearClient, {
-        observeIssues: listIssues,
-        readTriggerProse: (_target, id) =>
-          id === "issue-1"
-            ? Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "issue read failed" }))
-            : Effect.succeed({ body: "Body", comments: [] }),
-        labelAppliedAt: () => Effect.succeed(3_000),
+        observeOpenIssuesSince: changedOnce,
+        observeLabelledIssues: () => Effect.succeed([issue(1), issue(2)]),
+        readTriggerProse: readFailsOnce,
+        labelAppliedAt: (_target, id) => Effect.succeed(id === "ENG-1" ? 1_000 : 2_000),
       }),
     ),
   );

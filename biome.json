@@ -10,31 +10,12 @@
     "includes": ["**", "!**/*.gen.ts", "!**/.tanstack-output-schema-codex-*.json"]
   },
   "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "lineWidth": 110
+    "enabled": false
   },
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended",
-      "suspicious": {
-        "noDuplicateTestHooks": "error",
-        "noExportsInTest": "error",
-        "noFocusedTests": "error",
-        "noSkippedTests": "error"
-      },
-      "style": {
-        "useFilenamingConvention": {
-          "level": "error",
-          "options": {
-            "filenameCases": ["kebab-case"]
-          }
-        }
-      },
-      "nursery": {
-        "useReactCompiler": "error"
-      }
+      "preset": "none"
     }
   },
   "plugins": [
@@ -48,23 +29,13 @@
     "./configs/lint/no-flatmap-ladder.grit",
     "./configs/lint/no-side-effect-in-state-updater.grit"
   ],
-  "javascript": {
-    "formatter": {
-      "quoteStyle": "double"
-    }
-  },
   "css": {
     "parser": {
       "tailwindDirectives": true
     }
   },
   "assist": {
-    "enabled": true,
-    "actions": {
-      "source": {
-        "organizeImports": "on"
-      }
-    }
+    "enabled": false
   },
   "overrides": [
     {
@@ -74,22 +45,16 @@
       }
     },
     {
-      "includes": ["**/routes/**"],
-      "linter": {
-        "rules": {
-          "style": {
-            "useFilenamingConvention": "off"
-          }
-        }
-      }
-    },
-    {
       "includes": ["**/*.jsx", "**/*.tsx"],
       "plugins": ["./configs/lint/jsx.grit"]
     },
     {
       "includes": ["apps/desktop/src/**", "packages/ui/src/**"],
       "plugins": ["./configs/lint/no-use-effect.grit"]
+    },
+    {
+      "includes": ["**/*.test.ts", "**/*.test.tsx"],
+      "plugins": ["./configs/lint/no-bare-exit-failure.grit"]
     }
   ]
 }

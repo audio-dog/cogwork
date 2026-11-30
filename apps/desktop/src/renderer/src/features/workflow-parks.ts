@@ -1,4 +1,5 @@
 import type { RunId, WorkflowNotificationId, WorkflowParkCommand, WorkItemRef } from "@cogwork/contracts";
+
 import { plural } from "./format";
 import type { CatalogIcon } from "./workflow-catalog";
 
@@ -19,7 +20,13 @@ export type ParkReason =
   | { readonly tag: "missing-operation" }
   | { readonly tag: "plan-rejected"; readonly reason: string }
   | { readonly tag: "draft-outcome-unknown"; readonly step: string }
-  | { readonly tag: "no-workspace-recognized" };
+  | { readonly tag: "no-workspace-recognized" }
+  | {
+      readonly tag: "worktree-blocked";
+      readonly path: string | null;
+      readonly unmergedPaths: readonly string[];
+    }
+  | { readonly tag: "cancelled" };
 
 export type ParkTag = ParkReason["tag"];
 
@@ -116,6 +123,13 @@ export type PlanEdits = Readonly<Record<string, string>>;
 
 type ReasonOf<Tag extends ParkTag> = Extract<ParkReason, { readonly tag: Tag }>;
 
+type WorktreeBlocked = ReasonOf<"worktree-blocked">;
+
+export const worktreeBlockedLines = ({ path, unmergedPaths }: WorktreeBlocked) => [
+  ...(path === null ? [] : [path]),
+  ...unmergedPaths.map((file) => `Unmerged: ${file}`),
+];
+
 interface ReasonSpec<Tag extends ParkTag> {
   readonly label: string;
   readonly urgency: number;
@@ -166,6 +180,16 @@ const reasonSpecs: { readonly [Tag in ParkTag]: ReasonSpec<Tag> } = {
   },
   "no-workspace-recognized": {
     label: "No Workspace",
+    urgency: 2,
+    detail: () => null,
+  },
+  "worktree-blocked": {
+    label: "Worktree blocked",
+    urgency: 1,
+    detail: () => null,
+  },
+  cancelled: {
+    label: "Cancelled",
     urgency: 2,
     detail: () => null,
   },

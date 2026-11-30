@@ -19,6 +19,7 @@ import {
   type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Schema from "effect/Schema";
+
 import { providerLabel } from "./provider-presentation";
 
 export type AvailableHarnessCatalog = HarnessOptionCatalog & { readonly harness: HarnessName };
@@ -88,7 +89,7 @@ const pendingProviderAvailability: ProviderAvailability = {
 };
 
 const providerAvailability = (readiness: HarnessReadiness, state: HarnessState) =>
-  HarnessState.match<ProviderAvailability>({
+  HarnessState.match({
     Ready: () => ({ pickable: true, stateLabel: "Ready", reason: null }),
     NotInstalled: ({ diagnostic }) => ({
       pickable: false,

@@ -1,13 +1,14 @@
+// @effect-diagnostics-next-line nodeBuiltinImport:off
 import { createHash } from "node:crypto";
+
 import {
   issueTrackerErrorIsPermanent,
   keyOf,
   matchWorkflowTransitions,
   type RunId,
-  SlackWriteKey,
   WorkflowActionArtifact,
-  WorkflowActionOrigin,
   WorkflowActionPlan,
+  type WorkflowActionPlanArtifact,
   WorkflowActionPlanStep,
   WorkflowActionTarget,
   type WorkflowAgentInputValue,
@@ -17,48 +18,31 @@ import {
   type WorkflowNodeId,
   type WorkflowOperation,
   type WorkflowParameterValue,
-  type WorkflowReviewComment,
-  WorkflowSlackActionArtifact,
-  WorkItemRef,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
+
 import { Coordination } from "./coordination";
 import { IssueTracker } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
-import { WorkspaceRegistry } from "./registry";
+import { WorkspaceRegistry } from "./registry-service";
 import { RunLedger } from "./run-ledger";
-import { type SlackPostReceipt, SlackWrite, SlackWriteError } from "./slack-write";
+import { SlackWrite } from "./slack-write";
+import { SourceControlProvider, type SourceControlProviderService } from "./source-control";
+import type { TriggerAdmission } from "./trigger-observation-admission";
+import { TriggerObservationStore } from "./trigger-observation-store";
 import {
-  type PullRequestContext,
-  type PullRequestReviewEvent,
-  SourceControlProvider,
-  type SourceControlProviderService,
-} from "./source-control";
-import { type TriggerAdmission, TriggerObservationStore } from "./trigger-observation";
-import {
-  type ActionContext,
-  type ActionExecutor,
   decodeFailure,
   invalidTarget,
-  parameterValues,
-  stringInput,
-  type TargetProducer,
+  type PullRequestSnapshot,
   WorkflowActionPlanDecodeError,
 } from "./workflow-action-entry";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { actionEntryFor, compareActionPhase } from "./workflow-action-registry";
-import {
-  actionOrigin,
-  frozenSourceControlTarget,
-  requirePullRequest,
-  requireSourceControl,
-  sourceControlTargetFields,
-} from "./workflow-actions-source-control";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorkflowNotifications } from "./workflow-notification";
-import { WorktreeManager } from "./worktree";
+import { WorktreeManager, type WorktreeManagerService } from "./worktree";
 
 const planPreview = (plan: WorkflowActionPlan) =>
   JSON.stringify({
@@ -84,19 +68,17 @@ interface BuildInput {
   readonly createdAtMillis: number;
   readonly workflowRevision: number;
   readonly sourceControl?: SourceControlProviderService;
-  readonly pullRequestSnapshots?: ReadonlyArray<{
-    readonly workspace: string;
-    readonly pullRequest: PullRequestContext;
-  }>;
+  readonly worktrees?: WorktreeManagerService;
+  readonly runBranch?: string;
+  readonly pullRequestSnapshots?: ReadonlyArray<PullRequestSnapshot>;
 }
 
-const actionName = (entry: string) => entry.slice(entry.indexOf(".") + 1);
 const selectedWorkspaces = (document: WorkflowDocument, workspaces: ReadonlyArray<RegisteredWorkspace>) => {
   const selected =
     document.workspaces._tag === "Every"
-      ? workspaces.map(({ config }) => config.name)
+      ? workspaces.map(({ config }) => config.id)
       : document.workspaces.workspaces;
-  return workspaces.filter(({ config }) => selected.includes(config.name));
+  return workspaces.filter(({ config }) => selected.includes(config.id));
 };
 
 const planJson = Schema.fromJsonString(WorkflowActionPlan);
@@ -105,160 +87,35 @@ const digestWorkflowActionPlan = Effect.fn("WorkflowActionPlan.digest")(function
   const encoded = yield* Schema.encodeEffect(planJson)(
     WorkflowActionPlan.make({ ...plan, digest: "pending" }),
   ).pipe(
-    Effect.mapError(() => WorkflowActionPlanDecodeError.make({ message: "Action plan encoding failed" })),
+    Effect.mapError(() =>
+      WorkflowActionPlanDecodeError.make({ reason: "invalid", message: "Action plan encoding failed" }),
+    ),
   );
   return createHash("sha256").update(encoded).digest("hex");
 });
 
-const namedPullRequestActions = new Set(["comment-on-named-pull-request", "post-review", "draft-review"]);
-
-interface DiffLineState {
-  inHunk: boolean;
-  newLine: number;
-  readonly lines: Set<number>;
-}
-
-const diffNewSideLines = (patch: string) =>
-  patch.split("\n").reduce<DiffLineState>(
-    (state, line) => {
-      const hunk = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(line);
-      if (hunk) {
-        state.inHunk = true;
-        state.newLine = Number(hunk[1]);
-        return state;
-      }
-      if (!state.inHunk || line.startsWith("\\")) return state;
-      if (line.startsWith("-")) return state;
-      state.lines.add(state.newLine);
-      state.newLine += 1;
-      return state;
-    },
-    { inHunk: false, newLine: 0, lines: new Set() },
-  ).lines;
-
-const reviewCommentFailure = (comment: WorkflowReviewComment, pullRequest: PullRequestContext) => {
-  const fileIsChanged = pullRequest.changedFiles.some(({ path }) => path === comment.path);
-  const fileDiff = pullRequest.diff
-    .split(/(?=^diff --git )/m)
-    .find((section) => section.split("\n").includes(`+++ b/${comment.path}`));
-  const lineIsInDiff = fileIsChanged && fileDiff ? diffNewSideLines(fileDiff).has(comment.line) : false;
-  return lineIsInDiff
-    ? null
-    : `Review comment ${comment.path}:${comment.line} is not on the new side of the diff`;
-};
-
-const namedPullRequestTargetFor = Effect.fn("WorkflowActionPlan.namedPullRequestTargetFor")(function* (
-  entry: WorkflowCatalogEntry,
-  selected: ReadonlyArray<RegisteredWorkspace>,
-  inputs: Readonly<Record<string, WorkflowAgentInputValue>>,
-  sourceControl: SourceControlProviderService | undefined,
-  workspaceId: string | undefined,
-  snapshots:
-    | ReadonlyArray<{ readonly workspace: string; readonly pullRequest: PullRequestContext }>
-    | undefined,
-) {
-  const target = yield* frozenSourceControlTarget(entry, selected, workspaceId);
-  if (target === null) return { _tag: "NoWorkspace" } as const;
-  const reference = typeof inputs.pull_request === "string" ? inputs.pull_request : "";
-  const workspace = selected.find(({ config }) => config.name === target.config.name);
-  if (!workspace) return yield* decodeFailure("The named pull request Workspace is unavailable");
-  if (!sourceControl) return yield* decodeFailure("Source control provider is not configured");
-  const currentPullRequest = yield* sourceControl
-    .readPullRequest(workspace, reference)
-    .pipe(Effect.mapError((error) => WorkflowActionPlanDecodeError.make({ message: error.message })));
-  if (currentPullRequest === null) return yield* decodeFailure(`Pull request ${reference} was not found`);
-  const snapshot = snapshots?.findLast(
-    ({ workspace: snapshotWorkspace, pullRequest }) =>
-      snapshotWorkspace === workspace.config.name && pullRequest.number === currentPullRequest.number,
-  );
-  if (snapshots && !snapshot) {
-    return yield* decodeFailure(`Read pull request ${reference} with the pull-request Tool`);
-  }
-  if (snapshot && snapshot.pullRequest.headSha !== currentPullRequest.headSha) {
-    return yield* decodeFailure(`Pull request ${reference} received a new commit after it was read`);
-  }
-  const pullRequest = snapshot?.pullRequest ?? currentPullRequest;
-  const comments = Array.isArray(inputs.review_comments) ? inputs.review_comments : [];
-  const failure = comments.map((comment) => reviewCommentFailure(comment, pullRequest)).find(Boolean);
-  if (failure) return yield* decodeFailure(failure);
-  return {
-    _tag: "NamedPullRequest",
-    ...sourceControlTargetFields(target),
-    number: pullRequest.number,
-    url: pullRequest.url,
-    headBranch: pullRequest.headBranch,
-    baseBranch: pullRequest.baseBranch,
-    headSha: pullRequest.headSha,
-  } as const;
-});
-
 const cogworkTarget = Effect.succeed<WorkflowActionTarget>({ _tag: "Cogwork" });
-
-const decodeSlackTarget = Schema.decodeUnknownEffect(WorkflowActionTarget);
-
-const slackTarget = (target: unknown) =>
-  decodeSlackTarget(target).pipe(
-    Effect.mapError(() => WorkflowActionPlanDecodeError.make({ message: "The Slack target is invalid" })),
-  );
-
-const slackItemTarget: TargetProducer = ({ admission }) =>
-  WorkItemRef.matchOrElse(
-    admission.event.key,
-    {
-      SlackMessage: ({ team, channel, ts, threadTs }) =>
-        slackTarget({
-          _tag: "SlackMessage",
-          team,
-          channel,
-          ts,
-          threadTs: threadTs ?? ts,
-        }),
-      SlackConversation: ({ team, channel, threadTs }) =>
-        slackTarget({
-          _tag: "SlackMessage",
-          team,
-          channel,
-          ts: threadTs,
-          threadTs,
-        }),
-    },
-    () => decodeFailure("The Slack action needs a Slack item"),
-  );
-
-const slackChannelTarget: TargetProducer = ({ parameters }) => {
-  const channel = parameters.find(({ id }) => id === "channel")?.value.trim();
-  return channel
-    ? slackTarget({ _tag: "SlackChannel", channel })
-    : decodeFailure("The Slack message action needs a channel");
-};
-
-const targetProducers = new Map<string, TargetProducer>([
-  ["send-message", slackChannelTarget],
-  ["reply-in-thread", slackItemTarget],
-  ["add-reaction", slackItemTarget],
-  ["draft-reply-in-slack", slackItemTarget],
-]);
 
 const targetFor = (
   entry: WorkflowCatalogEntry,
-  admission: TriggerAdmission,
+  input: BuildInput,
   workspaces: ReadonlyArray<RegisteredWorkspace>,
   inputs: Readonly<Record<string, WorkflowAgentInputValue>>,
   parameters: ReadonlyArray<WorkflowParameterValue>,
-  sourceControl: SourceControlProviderService | undefined,
-  workspace: string | undefined,
-  snapshots:
-    | ReadonlyArray<{ readonly workspace: string; readonly pullRequest: PullRequestContext }>
-    | undefined,
 ) => {
-  const context = { entry, admission, workspaces, inputs, parameters, workspace, sourceControl };
-  const registered = actionEntryFor(entry.key);
-  if (registered) return registered.target(context);
-  const name = actionName(entry.key);
-  if (namedPullRequestActions.has(name)) {
-    return namedPullRequestTargetFor(entry, workspaces, inputs, sourceControl, workspace, snapshots);
-  }
-  return targetProducers.get(name)?.(context) ?? cogworkTarget;
+  const context = {
+    entry,
+    admission: input.admission,
+    workspaces,
+    inputs,
+    parameters,
+    workspace: input.output.workspace,
+    sourceControl: input.sourceControl,
+    worktrees: input.worktrees,
+    runBranch: input.runBranch,
+    pullRequestSnapshots: input.pullRequestSnapshots,
+  };
+  return actionEntryFor(entry.key)?.target(context) ?? cogworkTarget;
 };
 
 const inputsFor = Effect.fn("WorkflowActionPlan.inputsFor")(function* (
@@ -298,16 +155,7 @@ export const buildWorkflowActionPlan = Effect.fn("WorkflowActionPlan.build")(fun
       }
       const inputs = yield* inputsFor(entry, input.output);
       const workspaces = selectedWorkspaces(input.document, input.workspaces);
-      const target = yield* targetFor(
-        entry,
-        input.admission,
-        workspaces,
-        inputs,
-        action.parameters,
-        input.sourceControl,
-        input.output.workspace,
-        input.pullRequestSnapshots,
-      );
+      const target = yield* targetFor(entry, input, workspaces, inputs, action.parameters);
       return WorkflowActionPlanStep.make({
         position,
         entry: entry.key,
@@ -344,25 +192,14 @@ export const buildWorkflowActionPlan = Effect.fn("WorkflowActionPlan.build")(fun
   return WorkflowActionPlan.make({ ...pending, digest });
 });
 
-const reviewCommentsInput = (step: WorkflowActionPlanStep) => {
-  const value = step.inputs.review_comments;
-  return Array.isArray(value) ? value : [];
-};
-
-const reviewEvents: ReadonlyMap<string, PullRequestReviewEvent> = new Map([
-  ["approve", "approve"],
-  ["comment", "comment"],
-  ["request-changes", "request-changes"],
-] as const);
-
 const targetWorkspace = (step: WorkflowActionPlanStep) => {
   const target = step.target;
   if (!WorkflowActionTarget.isAnyOf(["CurrentIssue", "ExistingIssue", "NewIssue"])(target)) return null;
-  const app = actionName(step.entry) === step.entry ? null : step.entry.slice(0, step.entry.indexOf("."));
+  const app = actionEntryFor(step.entry)?.row.system;
   const matchesApp = app === target.app && target.issueTracker.type === target.app;
   if (!matchesApp) return null;
   return {
-    config: { name: target.workspace, issueTracker: target.issueTracker },
+    config: { id: target.workspace, issueTracker: target.issueTracker },
     ...(target.repository === null ? {} : { repository: target.repository }),
   };
 };
@@ -375,121 +212,9 @@ const sourceTargetWorkspace = (
   if (!WorkflowActionTarget.isAnyOf(["NewPullRequest", "CurrentPullRequest", "NamedPullRequest"])(target)) {
     return null;
   }
-  const workspace = workspaces.find(({ config }) => config.name === target.workspace);
+  const workspace = workspaces.find(({ config }) => config.id === target.workspace);
   const app = workspace?.config.sourceControl?.type ?? workspace?.config.issueTracker.type;
   return app === target.app ? (workspace ?? null) : null;
-};
-
-const slackInvalidTarget = (step: WorkflowActionPlanStep) =>
-  new SlackWriteError({
-    reason: "invalid",
-    retryable: false,
-    message: `Action ${step.entry} has an invalid target`,
-  });
-
-const requireSlackMessage = (step: WorkflowActionPlanStep) =>
-  WorkflowActionTarget.guards.SlackMessage(step.target)
-    ? Effect.succeed(step.target)
-    : Effect.fail(slackInvalidTarget(step));
-
-const requireSlackWriteKey = (step: WorkflowActionPlanStep) =>
-  Schema.decodeEffect(SlackWriteKey)(step.writeKey).pipe(Effect.mapError(() => slackInvalidTarget(step)));
-
-const slackArtifact = (context: ActionContext, receipt: SlackPostReceipt) =>
-  WorkflowSlackActionArtifact.make({
-    ...receipt,
-    origin: WorkflowActionOrigin.make({
-      item: context.plan.item,
-      workflow: context.plan.workflow,
-      attempt: context.plan.attempt,
-      writeKey: context.step.writeKey,
-      lineage: context.plan.lineage,
-    }),
-  });
-
-const actionExecutors: Record<string, ActionExecutor> = {
-  "comment-on-named-pull-request": Effect.fn("WorkflowActionPlan.commentNamedPullRequest")(function* (
-    context: ActionContext,
-  ) {
-    const { workspace, pullRequest } = yield* requirePullRequest(context);
-    const sourceControl = yield* requireSourceControl(context);
-    return yield* sourceControl.commentNamedPullRequest(
-      workspace,
-      pullRequest,
-      stringInput(context.step, "comment_body"),
-      actionOrigin(context),
-    );
-  }),
-  "post-review": Effect.fn("WorkflowActionPlan.postReview")(function* (context: ActionContext) {
-    const { workspace, pullRequest } = yield* requirePullRequest(context);
-    const sourceControl = yield* requireSourceControl(context);
-    if (context.step.target._tag !== "NamedPullRequest") return yield* invalidTarget(context.step);
-    const event = reviewEvents.get(parameterValues(context.step.parameters, "event").at(0) ?? "");
-    if (!event) return yield* invalidTarget(context.step);
-    return yield* sourceControl.postReview(
-      workspace,
-      pullRequest,
-      event,
-      {
-        body: stringInput(context.step, "review_body"),
-        comments: reviewCommentsInput(context.step),
-        commitId: context.step.target.headSha,
-      },
-      actionOrigin(context),
-    );
-  }),
-  "draft-review": Effect.fn("WorkflowActionPlan.draftReview")(function* (context: ActionContext) {
-    const { workspace, pullRequest } = yield* requirePullRequest(context);
-    const sourceControl = yield* requireSourceControl(context);
-    if (context.step.target._tag !== "NamedPullRequest") return yield* invalidTarget(context.step);
-    return yield* sourceControl.draftReview(
-      workspace,
-      pullRequest,
-      {
-        body: stringInput(context.step, "review_body"),
-        comments: reviewCommentsInput(context.step),
-        commitId: context.step.target.headSha,
-      },
-      actionOrigin(context),
-    );
-  }),
-  "send-message": Effect.fn("WorkflowActionPlan.sendSlackMessage")(function* (context: ActionContext) {
-    if (!WorkflowActionTarget.guards.SlackChannel(context.step.target)) {
-      return yield* slackInvalidTarget(context.step);
-    }
-    const writeKey = yield* requireSlackWriteKey(context.step);
-    const receipt = yield* context.slack.sendMessage(
-      context.step.target.channel,
-      stringInput(context.step, "message"),
-      writeKey,
-    );
-    return slackArtifact(context, receipt);
-  }),
-  "reply-in-thread": Effect.fn("WorkflowActionPlan.replyInSlackThread")(function* (context: ActionContext) {
-    const target = yield* requireSlackMessage(context.step);
-    const writeKey = yield* requireSlackWriteKey(context.step);
-    const receipt = yield* context.slack.replyInThread(target, stringInput(context.step, "reply"), writeKey);
-    return slackArtifact(context, receipt);
-  }),
-  "add-reaction": Effect.fn("WorkflowActionPlan.addSlackReaction")(function* (context: ActionContext) {
-    const target = yield* requireSlackMessage(context.step);
-    const emoji = parameterValues(context.step.parameters, "emoji").at(0);
-    if (!emoji) return yield* slackInvalidTarget(context.step);
-    yield* context.slack.addReaction(target, emoji);
-    return null;
-  }),
-  "draft-reply-in-slack": Effect.fn("WorkflowActionPlan.draftSlackReply")(function* (context: ActionContext) {
-    const target = yield* requireSlackMessage(context.step);
-    yield* context.slack.draftReply(target, stringInput(context.step, "reply"));
-    return null;
-  }),
-};
-
-const executorFor = (step: WorkflowActionPlanStep) => {
-  const registered = actionEntryFor(step.entry);
-  if (registered) return registered.execute;
-  const name = actionName(step.entry);
-  return Object.entries(actionExecutors).find(([candidate]) => candidate === name)?.[1];
 };
 
 const replaceStep = (
@@ -537,6 +262,8 @@ export const executeWorkflowActionPlan = Effect.fn("WorkflowActionPlan.execute")
   const registeredWorkspaces = registry === null ? [] : (yield* registry.state).workspaces;
   const slack = yield* SlackWrite;
   const observationStore = yield* TriggerObservationStore;
+  const recordArtifact = (artifact: WorkflowActionPlanArtifact | null) =>
+    Schema.is(WorkflowActionArtifact)(artifact) ? artifacts.record(artifact) : Effect.void;
   const coordinationView = yield* coordination.read(admission.event.key);
   const handbackAfterPlan = coordinationView.barrierAtMillis > initial.createdAtMillis;
   const hasFreshHandback =
@@ -610,7 +337,7 @@ export const executeWorkflowActionPlan = Effect.fn("WorkflowActionPlan.execute")
     (state, step) =>
       Effect.gen(function* () {
         if (state.result !== null) return state;
-        const executor = executorFor(step);
+        const executor = actionEntryFor(step.entry)?.execute;
         if (!executor) {
           const error = invalidTarget(step);
           const plan = planForParking(
@@ -648,13 +375,12 @@ export const executeWorkflowActionPlan = Effect.fn("WorkflowActionPlan.execute")
           coordination,
           observationStore,
         };
-        const result = yield* Effect.result(executor(context));
+        const result = yield* Effect.result(executor(context).pipe(Effect.tap(recordArtifact)));
         if (result._tag === "Success") {
           const plan = replaceStep(executingPlan, executingStep, {
             status: "completed",
             artifact: result.success,
           });
-          if (Schema.is(WorkflowActionArtifact)(result.success)) yield* artifacts.record(result.success);
           yield* store.save(plan);
           return initialExecutionState(plan);
         }

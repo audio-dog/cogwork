@@ -11,8 +11,8 @@ import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+
 import type { WorkspaceIssueTrackerBinding } from "./projector";
-import type { TriggerSource } from "./trigger-source";
 
 export { IssueTrackerError };
 
@@ -117,7 +117,7 @@ export const unsupportedWorkflowActions: IssueTrackerActionService = {
 const noAdapter = (workspace: WorkspaceIssueTrackerBinding) =>
   new IssueTrackerError({
     reason: "unavailable",
-    message: `no work source adapter configured for ${workspace.config.name}`,
+    message: `no work source adapter configured for ${workspace.config.id}`,
   });
 
 const hasRemoteSource = (workspace: WorkspaceIssueTrackerBinding) => {
@@ -136,7 +136,7 @@ const emptyTriggerProse: TrackerProse = { body: "", comments: [] };
 
 export const makeEmpty = Effect.succeed({
   observe: emptyRead<ReadonlyArray<TrackerItem>>([]),
-  itemsChangedSince: (workspace: WorkspaceIssueTrackerBinding, _sinceMillis: number) =>
+  openItemsChangedSince: (workspace: WorkspaceIssueTrackerBinding, _sinceMillis: number) =>
     emptyRead<ReadonlyArray<ListedTrackerItem>>([])(workspace),
   openItemsWithLabel: (workspace: WorkspaceIssueTrackerBinding, _label: string) =>
     emptyRead<ReadonlyArray<ListedTrackerItem>>([])(workspace),
@@ -149,16 +149,12 @@ export const makeEmpty = Effect.succeed({
   labelAppliedAt: (workspace: WorkspaceIssueTrackerBinding, _itemId: WorkItemId, _label: string) =>
     emptyRead<number | null>(null)(workspace),
   listLabels: emptyRead<ReadonlyArray<string>>([]),
+  assignees: (workspace: WorkspaceIssueTrackerBinding, _itemId: WorkItemId) =>
+    emptyRead<ReadonlyArray<string>>([])(workspace),
   ...unsupportedWorkflowActions,
 });
 
-export type IssueTrackerService = Effect.Success<typeof makeEmpty> & {
-  readonly assignees?: (
-    workspace: WorkspaceIssueTrackerBinding,
-    itemId: WorkItemId,
-  ) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError>;
-  readonly triggerSources?: ReadonlyArray<TriggerSource>;
-};
+export type IssueTrackerService = Effect.Success<typeof makeEmpty>;
 
 export class IssueTracker extends Context.Service<IssueTracker, IssueTrackerService>()(
   "@cogwork/engine/issue-tracker/IssueTracker",

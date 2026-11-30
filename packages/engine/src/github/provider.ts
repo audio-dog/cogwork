@@ -2,21 +2,18 @@ import {
   type PrReviewStatus,
   WorkflowActionArtifact,
   type WorkflowActionOrigin,
-  type WorkflowCatalogEntry,
-  WorkflowCatalogKey,
-  WorkflowTemplate,
   type WorkItem,
   WorkItemId,
   WorkItemRef,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import * as Schema from "effect/Schema";
+
 import { checkState } from "../ci";
 import { IssueTrackerError } from "../issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "../projector";
 import { workspaceOptionReader } from "../provider-trigger-source";
-import { WorkspaceRegistry } from "../registry";
+import { WorkspaceRegistry } from "../registry-service";
 import {
   type PrSignals,
   type PullRequestContext,
@@ -26,208 +23,27 @@ import {
   SourceControlProvider,
   type SourceControlProviderService,
 } from "../source-control";
+import { sourceControlActionEntries } from "../workflow-actions-source-control";
 import type { WorkflowCatalogContribution } from "../workflow-catalog";
-import { branchBelongsToTicketSlug, branchName, ticketSlug } from "../worktree";
+import { branchName } from "../worktree";
+import { pullClosesWorkItem, pullMatchesLinkKey } from "../worktree-link-key";
 import {
   GitHubClient,
   type GitHubClientService,
   type GitHubRepoRef,
   type RawPull,
   type ReviewDecision,
-  reviewDecisionOf,
+  writeAccess,
+  writeAccessReviewDecision,
 } from "./client";
 import { wireCodec } from "./markers";
+import { slackReviewTemplate } from "./provider-slack-review-template";
 import { makeGitHubPullRequestTriggerSource } from "./pull-request-trigger-source";
 import { baseDivergenceOf, type GitHubTargetConfig, sourceControlTargetFor } from "./source-control-target";
 
 export { baseDivergenceOf } from "./source-control-target";
 
-const catalogKey = Schema.decodeSync(WorkflowCatalogKey);
-const decodeTemplate = Schema.decodeUnknownSync(WorkflowTemplate);
-
-const reviewEventParameter = {
-  id: "event",
-  required: true,
-  source: "fixed",
-  values: ["approve", "comment", "request-changes"],
-} satisfies WorkflowCatalogEntry["parameters"][number];
-
-const sourceControlAction = (
-  id: string,
-  name: string,
-  permissionProfile: WorkflowCatalogEntry["permissionProfile"],
-  agentInputs: ReadonlyArray<string>,
-  parameters: WorkflowCatalogEntry["parameters"],
-  actsOn: ReadonlyArray<string>,
-) =>
-  ({
-    key: catalogKey(`github.${id}`),
-    name,
-    kind: "action",
-    system: "github",
-    connection: "github",
-    requires: [],
-    parameters,
-    itemKind: null,
-    actsOn,
-    requiresWorkspace: true,
-    permissionProfile,
-    agentInputs,
-    emits: [],
-  }) satisfies WorkflowCatalogEntry;
-
-export const githubSourceControlActionEntries = [
-  sourceControlAction(
-    "comment-on-named-pull-request",
-    "Comment on a named pull request",
-    "read-only",
-    ["pull_request", "comment_body"],
-    [],
-    ["*"],
-  ),
-  sourceControlAction(
-    "post-review",
-    "Post a review",
-    "read-only",
-    ["pull_request", "review_body", "review_comments"],
-    [reviewEventParameter],
-    ["*"],
-  ),
-  sourceControlAction(
-    "draft-review",
-    "Draft a review",
-    "read-only",
-    ["pull_request", "review_body", "review_comments"],
-    [],
-    ["*"],
-  ),
-] as const;
-
-export const slackReviewTemplate = decodeTemplate({
-  id: "slack-to-github-review",
-  name: "Slack → Review",
-  description: "Review a GitHub pull request when someone asks in Slack.",
-  document: {
-    name: "Slack → Review",
-    workspaces: { _tag: "Every" },
-    triggers: [
-      {
-        id: "slack-mention",
-        entry: "slack.i-am-mentioned",
-        parameters: [],
-        start: "classify",
-      },
-    ],
-    operations: [
-      {
-        id: "classify",
-        name: "Classify",
-        instructionPackage: null,
-        instruction:
-          "Decide whether the Slack message asks for a pull request review, asks a question, or needs no action.",
-        permissionProfile: "read-only",
-        requires: [],
-        model: { harness: null, model: null, options: [] },
-        forEach: null,
-        questions: [
-          {
-            id: "ask",
-            text: "What does the Slack message ask for?",
-            choices: [
-              { id: "review-request", name: "Review request" },
-              { id: "question", name: "Question" },
-              { id: "not-actionable", name: "Not actionable" },
-            ],
-          },
-        ],
-        transitions: [
-          {
-            when: [{ question: "ask", choice: "review-request" }],
-            actions: [
-              { entry: "slack.add-reaction", parameters: [{ id: "emoji", value: "eyes" }] },
-              { entry: "slack.reply-in-thread", parameters: [] },
-            ],
-            handOff: "review",
-          },
-          {
-            when: [{ question: "ask", choice: "question" }],
-            actions: [{ entry: "slack.draft-reply-in-slack", parameters: [] }],
-            handOff: null,
-          },
-          {
-            when: [{ question: "ask", choice: "not-actionable" }],
-            actions: [{ entry: "cogwork.stop", parameters: [] }],
-            handOff: null,
-          },
-        ],
-        hints: [{ field: "reply", text: "Say that you are reviewing the pull request." }],
-      },
-      {
-        id: "review",
-        name: "Review",
-        instructionPackage: null,
-        instruction:
-          "Read the pull request named in the Slack thread. Review the frozen commit and choose a verdict.",
-        permissionProfile: "read-only",
-        requires: [],
-        model: { harness: null, model: null, options: [] },
-        forEach: null,
-        questions: [
-          {
-            id: "verdict",
-            text: "What is the review verdict?",
-            choices: [
-              { id: "approve", name: "Approve" },
-              { id: "comment", name: "Comment" },
-              { id: "request-changes", name: "Request changes" },
-              { id: "cannot-review", name: "Cannot review" },
-            ],
-          },
-        ],
-        transitions: [
-          {
-            when: [{ question: "verdict", choice: "approve" }],
-            actions: [
-              { entry: "github.post-review", parameters: [{ id: "event", value: "approve" }] },
-              { entry: "cogwork.wait-for-approval", parameters: [] },
-              { entry: "slack.reply-in-thread", parameters: [] },
-            ],
-            handOff: null,
-          },
-          {
-            when: [{ question: "verdict", choice: "comment" }],
-            actions: [
-              { entry: "github.post-review", parameters: [{ id: "event", value: "comment" }] },
-              { entry: "slack.reply-in-thread", parameters: [] },
-            ],
-            handOff: null,
-          },
-          {
-            when: [{ question: "verdict", choice: "request-changes" }],
-            actions: [
-              {
-                entry: "github.post-review",
-                parameters: [{ id: "event", value: "request-changes" }],
-              },
-              { entry: "cogwork.wait-for-approval", parameters: [] },
-              { entry: "slack.reply-in-thread", parameters: [] },
-            ],
-            handOff: null,
-          },
-          {
-            when: [{ question: "verdict", choice: "cannot-review" }],
-            actions: [{ entry: "cogwork.hand-to-me", parameters: [] }],
-            handOff: null,
-          },
-        ],
-        hints: [
-          { field: "pull_request", text: "Name the pull request from the Slack thread." },
-          { field: "reply", text: "Say that you reviewed the pull request." },
-        ],
-      },
-    ],
-  },
-});
+export const githubSourceControlActionEntries = sourceControlActionEntries.map(({ row }) => row);
 
 interface GitHubTarget extends GitHubTargetConfig {
   readonly actorLogin: string;
@@ -244,8 +60,6 @@ const sourceControlTarget = (workspace: RegisteredWorkspace) => {
   const target = sourceControlTargetFor(workspace);
   return target ? Effect.succeed(target) : Effect.fail(missingSourceControlTarget());
 };
-
-export const branchBelongsToSlug = branchBelongsToTicketSlug;
 
 export const prReview = (pull: RawPull, decision: ReviewDecision): PrReviewStatus => {
   if (pull.draft) return "pending";
@@ -270,10 +84,6 @@ export const isReadyToMerge = (signals: PrSignals) =>
   signals.baseDivergence !== "conflict" &&
   signals.review === "ready";
 
-const numericIssue = /^#(\d+)$/;
-
-const writeAccess = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
-
 const make = (
   client: GitHubClientService,
   registry: Effect.Effect<RegistryState>,
@@ -291,11 +101,7 @@ const make = (
       client.listReviews(target, pull.number),
       client.pullMergeableState(target, pull.number),
     ]);
-    const decision = reviewDecisionOf(
-      reviews
-        .filter((review) => writeAccess.has(review.authorAssociation))
-        .map((review) => ({ login: review.authorLogin, state: review.state })),
-    );
+    const decision = writeAccessReviewDecision(reviews);
     return {
       number: pull.number,
       url: pull.url,
@@ -310,21 +116,16 @@ const make = (
   const daemonPull = (target: GitHubTarget, pull: RawPull) =>
     pull.authorLogin === target.actorLogin || writeAccess.has(pull.authorAssociation);
 
-  // The final key is the PR number: the higher number is the newer PR, since GitHub numbers them in
-  // creation order.
-  const closesItem = (item: WorkItem, pull: RawPull) => {
-    const match = numericIssue.exec(item.id);
-    return match ? pull.closingIssueNumbers.includes(Number(match[1])) : false;
-  };
-
   const sameRepositoryHead = (target: GitHubRepoRef, pull: RawPull) =>
     pull.headRepository?.toLowerCase() === `${target.owner}/${target.name}`.toLowerCase();
 
+  // The final key is the PR number: the higher number is the newer PR, since GitHub numbers them in
+  // creation order.
   const rank = (target: GitHubTarget, item: WorkItem, branch: string, pull: RawPull) =>
     [
       sameRepositoryHead(target, pull) ? 1 : 0,
       pull.draft ? 0 : 1,
-      closesItem(item, pull) ? 1 : 0,
+      pullClosesWorkItem(item.id, pull) ? 1 : 0,
       pull.headRef === branch ? 1 : 0,
       pull.authorLogin === target.actorLogin ? 1 : 0,
       pull.number,
@@ -342,10 +143,9 @@ const make = (
   };
 
   const linkedPull = (target: GitHubTarget, item: WorkItem, trusted: ReadonlyArray<RawPull>) => {
-    const slug = ticketSlug(item.id);
     const branch = branchName(item);
     const better = (best: RawPull | null, pull: RawPull) => {
-      if (!closesItem(item, pull) && !branchBelongsToSlug(pull.headRef, slug)) return best;
+      if (!pullMatchesLinkKey(item.id, pull)) return best;
       if (best === null) return pull;
       return outranks(target, item, branch, pull, best) ? pull : best;
     };
@@ -377,7 +177,7 @@ const make = (
   ) =>
     WorkflowActionArtifact.make({
       kind,
-      workspace: workspace.config.name,
+      workspace: workspace.config.id,
       issue: WorkItemId.make(`#${pullRequest.number}`),
       url: pullRequest.url,
       origin,
@@ -395,7 +195,7 @@ const make = (
     target: GitHubRepoRef,
     reference: string,
   ) => {
-    const prefix = `${workspace.config.name}:`;
+    const prefix = `${workspace.config.id}:`;
     const raw = reference.startsWith(prefix) ? reference.slice(prefix.length) : reference;
     const numeric = /^#?(\d+)$/.exec(raw)?.[1];
     if (numeric) return Number(numeric);
@@ -497,15 +297,6 @@ const make = (
         ),
       );
 
-  const markPullRequest = Effect.fn("github.markWorkflowPullRequest")(function* (
-    target: GitHubTarget,
-    pullNumber: number,
-    writeKey: string,
-  ) {
-    if (yield* commentsCarry(target, pullNumber, writeKey)) return;
-    yield* client.createComment(target, pullNumber, writeMarker(writeKey));
-  });
-
   const reviewsCarry = (target: GitHubTarget, pullNumber: number, writeKey: string) =>
     client
       .listReviews(target, pullNumber)
@@ -561,7 +352,7 @@ const make = (
   });
 
   const contribution: WorkflowCatalogContribution = {
-    entries: githubSourceControlActionEntries,
+    entries: [],
     templates: [slackReviewTemplate],
     options: [{ system: "github", readers: { reviewer } }],
   };
@@ -647,11 +438,7 @@ const make = (
         return workflowArtifact("PullRequestOpened", workspace, opened, input.origin);
       }),
     recordPullRequestPush: (workspace, pullRequest, origin) =>
-      Effect.gen(function* () {
-        const target = yield* sourceControlTarget(workspace).pipe(Effect.flatMap(authenticatedTarget));
-        yield* markPullRequest(target, pullRequest.number, origin.writeKey);
-        return workflowArtifact("PullRequestUpdated", workspace, pullRequest, origin);
-      }),
+      Effect.succeed(workflowArtifact("PullRequestUpdated", workspace, pullRequest, origin)),
     commentPullRequest: writePullRequestComment,
     requestReview: (workspace, pullRequest, reviewer, origin) =>
       Effect.gen(function* () {
@@ -660,7 +447,6 @@ const make = (
         if (!requested.includes(reviewer)) {
           yield* client.requestReview(target, pullRequest.number, reviewer);
         }
-        yield* markPullRequest(target, pullRequest.number, origin.writeKey);
         return workflowArtifact("PullRequestUpdated", workspace, pullRequest, origin);
       }),
     commentNamedPullRequest: writePullRequestComment,

@@ -16,13 +16,14 @@ import {
   maxIterations,
   type StreamChunk,
 } from "@tanstack/ai";
-import type { AnyTextAdapter } from "@tanstack/ai/adapters";
 import { withPersistence } from "@tanstack/ai-persistence";
+import type { AnyTextAdapter } from "@tanstack/ai/adapters";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FiberSet from "effect/FiberSet";
+import type * as HttpClient from "effect/http/HttpClient";
 import * as Stream from "effect/Stream";
-import type * as HttpClient from "effect/unstable/http/HttpClient";
+
 import { CredentialStore } from "./credential-store";
 import {
   fullHarnessExecution,
@@ -31,11 +32,25 @@ import {
   type HarnessRunner,
   selectionOfPreflightInput,
 } from "./harness";
-import { defaultModelAdapterFactory, type ModelAdapterFactory, providerModelRefs } from "./provider-adapter";
+import {
+  defaultModelAdapterFactory,
+  type ModelAdapterFactory,
+  modelLevelRefs,
+  providerModelRefs,
+} from "./provider-adapter";
 import { bridgeChat } from "./provider-bridge";
 import { resolveModelAdapter } from "./provider-resolve";
 import { workContextMessage } from "./run-plan";
+import { runPlanSkillsMiddleware } from "./run-plan-skill-source";
 import { SessionStore } from "./session-store";
+import {
+  availableSubagents,
+  levelModel,
+  makeSubagentFeed,
+  mergeSubagentFeed,
+  modelLevelRunner,
+  subagentProjection,
+} from "./subagent-runner";
 import {
   makeOwnedToolSet,
   mergeFileDiffFeed,
@@ -150,10 +165,12 @@ export const providerRunner = (options: ProviderRunnerOptions): HarnessRunner =>
       "Instructions",
       "Messages",
       "Tools",
+      "Skills",
       "Middleware",
       "Sandbox",
       "Structured Output",
       "Persistence",
+      "Subagents",
     ],
     planMiddleware: ["persistence", "instruction-context"],
     execution: fullHarnessExecution,
@@ -232,27 +249,54 @@ export const providerRunner = (options: ProviderRunnerOptions): HarnessRunner =>
           const engineTools = request.engineTools?.filter(({ name }) => plan.tools.includes(name)) ?? [];
           const persistence = withPersistence(store.persistence);
           const instructions = providerInstructionContext(plan);
-          const middleware = plan.middleware.flatMap((name) =>
-            providerMiddleware(name, persistence, instructions),
-          );
+          const skills = yield* runPlanSkillsMiddleware(plan.skills);
+          const middleware = [
+            ...plan.middleware.flatMap((name) => providerMiddleware(name, persistence, instructions)),
+            ...skills,
+          ];
 
           const abortController = yield* Effect.acquireRelease(
             Effect.sync(() => new AbortController()),
             (controller) => Effect.sync(() => controller.abort()),
           );
+          const subagents = availableSubagents(plan.subagents);
+          const levels = modelLevelRefs(reference);
+          const childReferences = new Set(
+            subagents
+              .map(({ modelLevel }) => levelModel(levels, reference, modelLevel))
+              .filter((model) => model !== reference),
+          );
+          const childAdapters = new Map(
+            yield* Effect.forEach(childReferences, (model) =>
+              resolveModelAdapter(credentials, model, makeAdapter).pipe(
+                Effect.map((child) => [model, child] as const),
+                Effect.mapError((error) => launchError(false, error.message)),
+              ),
+            ),
+          );
+          const agentLoopStrategy = maxIterations(defaultLoopBudget(plan.harness.profile));
+          const runner = modelLevelRunner(levels, reference, (model) => childAdapters.get(model) ?? adapter);
+          const feed = yield* makeSubagentFeed;
+          const projection = subagentProjection(
+            subagents,
+            { runId: plan.id, threadId: session, tools: [...tools, ...engineTools] },
+            runner,
+            { tools: [...tools, ...engineTools], middleware: [], agentLoopStrategy },
+            feed,
+          );
           const chatStream = runChat({
             adapter,
             messages,
-            tools: [...tools, ...engineTools],
-            middleware,
-            agentLoopStrategy: maxIterations(defaultLoopBudget(plan.harness.profile)),
+            tools: [...tools, ...engineTools, ...projection.tools],
+            middleware: [...middleware, ...projection.middleware],
+            agentLoopStrategy,
             abortController,
             runId: plan.id,
             threadId: session,
             outputSchema: plan.structuredOutput ?? undefined,
           });
 
-          return yield* mergeProviderFileDiffs(bridgeChat(chatStream), (stop) =>
+          return yield* mergeProviderFileDiffs(mergeSubagentFeed(bridgeChat(chatStream), feed), (stop) =>
             watchWorktreeDiffs(sandbox, baseSha, stop),
           );
         }),

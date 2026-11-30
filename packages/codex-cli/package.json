@@ -2,8 +2,8 @@
   "name": "@cogwork/codex-cli",
   "version": "0.0.0",
   "private": true,
-  "type": "module",
   "description": "Codex CLI harness runner for Cogwork, built on the TanStack AI Codex adapter",
+  "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@cogwork/test-config": "workspace:*",
+    "@cogwork/types-config": "workspace:*",
     "@effect/platform-node": "catalog:effect",
     "@effect/vitest": "catalog:effect",
     "@tanstack/ai-persistence": "catalog:",

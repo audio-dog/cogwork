@@ -1,12 +1,14 @@
 import {
   AgUiEvent,
   agUiIsSessionHandleEvent,
+  agUiIsSubagentEvent,
   type Board,
   type BoardItem,
   type RunActivity,
   type RunSummary,
   type SchedulerStats,
 } from "@cogwork/contracts";
+
 import { formatReadModelItem } from "./read-model-item";
 import { formatScheduler } from "./status";
 import { sanitizeTerminalText, terminalLine } from "./terminal-text";
@@ -158,6 +160,7 @@ export const stepWatch = (
   activity: RunActivity,
 ): readonly [WatchState, ReadonlyArray<string>] => {
   const { runId, event } = activity;
+  if (agUiIsSubagentEvent(event)) return [state, []];
   const label = sanitizeTerminalText(`${activity.operation} ${activity.workItem}`);
   if (AgUiEvent.guards.TEXT_MESSAGE_CONTENT(event)) {
     const text = (state.text.get(runId)?.text ?? "") + (event.delta ?? "");

@@ -2,10 +2,10 @@
   "name": "@cogwork/cli",
   "version": "0.0.1",
   "private": true,
-  "type": "module",
   "bin": {
     "cogwork": "./src/main.ts"
   },
+  "type": "module",
   "scripts": {
     "start": "tsx src/main.ts",
     "typecheck": "tsc --noEmit",
@@ -31,12 +31,12 @@
     "@opentelemetry/sdk-metrics": "^2.10.0",
     "@opentelemetry/sdk-trace-base": "^2.10.0",
     "@opentelemetry/sdk-trace-node": "^2.10.0",
-    "drizzle-kit": "1.0.0-rc.4",
     "drizzle-orm": "catalog:",
     "effect": "catalog:effect"
   },
   "devDependencies": {
     "@cogwork/test-config": "workspace:*",
+    "@cogwork/types-config": "workspace:*",
     "@effect/vitest": "catalog:effect",
     "@types/node": "catalog:",
     "tsx": "catalog:",

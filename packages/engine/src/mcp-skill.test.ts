@@ -4,13 +4,15 @@ import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
+
 import { type Credential, CredentialError, type CredentialStoreService } from "./credential-store";
 import { credentialAccountFor } from "./linear/account";
 import { make } from "./mcp-skill";
 
 const config = (over: Partial<typeof WorkspaceConfig.Encoded>) =>
   Schema.decodeSync(WorkspaceConfig)({
-    name: "lin",
+    id: "lin",
+    displayName: "lin",
     checkoutPath: "/repos/lin",
     issueTracker: {
       type: "linear",

@@ -1,8 +1,9 @@
 import * as Stream from "effect/Stream";
+
 import type { WorkspaceId } from "./base-schemas";
 import type { ConnectionOverview } from "./connection";
 import type { ControlStore, SchedulerStats, WorkspaceFailureInfo, WorkspaceInfo } from "./daemon";
-import { DaemonEvent, type ReadModelItem, WorkspaceState } from "./daemon-event";
+import { DaemonEvent, type ReadModelItem, type SchedulerQueue, WorkspaceState } from "./daemon-event";
 import type { HarnessReadiness } from "./harness";
 import type { PluginOverview } from "./plugin";
 import type { RunSummary } from "./run";
@@ -17,6 +18,7 @@ export interface Board {
   readonly runs: ReadonlyMap<string, RunSummary>;
   readonly workspaces: ReadonlyMap<string, WorkspaceState>;
   readonly scheduler: SchedulerStats | null;
+  readonly queue: SchedulerQueue;
   readonly controlStore: ControlStore | null;
   readonly plugins: PluginOverview | null;
   readonly pluginNotices: readonly string[];
@@ -30,6 +32,7 @@ export const initialBoard: Board = {
   runs: new Map(),
   workspaces: new Map(),
   scheduler: null,
+  queue: { queued: [] },
   controlStore: null,
   plugins: null,
   pluginNotices: [],
@@ -58,14 +61,14 @@ export const itemKey = (workspace: WorkspaceId, id: string) => `${workspace}::${
 
 export const workspaceKey = (state: WorkspaceState) =>
   WorkspaceState.match(state, {
-    Registered: ({ name }) => name,
-    Failed: ({ name, source }) => name ?? source,
+    Registered: ({ id }) => id,
+    Failed: ({ id, source }) => id ?? source,
   });
 
 export const workspaceStateFromInfo = (info: WorkspaceInfo) => ({
   _tag: "Registered" as const,
-  name: info.name,
-  ...(info.displayName ? { displayName: info.displayName } : {}),
+  id: info.id,
+  displayName: info.displayName,
   checkoutPath: info.checkoutPath,
   issueTracker: info.issueTracker,
   record: info.record,
@@ -74,7 +77,7 @@ export const workspaceStateFromInfo = (info: WorkspaceInfo) => ({
 
 export const workspaceFailureState = (failure: WorkspaceFailureInfo) => ({
   _tag: "Failed" as const,
-  ...(failure.name ? { name: failure.name } : {}),
+  ...(failure.id ? { id: failure.id } : {}),
   ...(failure.displayName ? { displayName: failure.displayName } : {}),
   source: failure.source,
   message: failure.message,
@@ -120,6 +123,7 @@ export const applyDaemonEvent = (board: Board, event: DaemonEvent): Board =>
     }),
     HarnessesChanged: ({ readiness }) => ({ ...board, harnesses: readiness }),
     SchedulerChanged: ({ scheduler }) => ({ ...board, scheduler }),
+    QueueChanged: ({ queue }) => ({ ...board, queue }),
     WorkflowChanged: () => board,
     WorkflowDeleted: () => board,
   });

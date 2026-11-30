@@ -12,6 +12,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+
 import {
   SourceFailure,
   type TriggerEntry,
@@ -57,6 +58,7 @@ const scheduleEntry = (
   itemKind,
   actsOn: [],
   requiresWorkspace: false,
+  workspaceSource: null,
   permissionProfile: "read-only",
   agentInputs: [],
   emits: [],
@@ -303,6 +305,7 @@ const sweepEventsAt = Effect.fn("ClockSource.sweepEventsAt")(function* (
         subject: candidate.subject,
         target: { workflow: subscription.workflow, trigger: subscription.trigger },
         ...(workContext === undefined ? {} : { workContext }),
+        ...(candidate.pullRequest === undefined ? {} : { pullRequest: candidate.pullRequest }),
       } satisfies TriggerEvent;
     }),
   );

@@ -1,5 +1,6 @@
 import { appendFileSync } from "node:fs";
 import { Readable, Writable } from "node:stream";
+
 import * as acp from "@agentclientprotocol/sdk";
 
 const probeLog = process.argv.find((argument) => argument.startsWith("--fake-probe-log="));

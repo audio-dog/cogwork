@@ -1,5 +1,6 @@
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+
 import { type GitService, withTransitionLogging } from "./git";
 import { LogProbe } from "./testing/log-probe";
 
@@ -12,6 +13,8 @@ const baseGit = {
   fastForward: () => Effect.void,
   divergence: () => Effect.succeed({ ahead: 0, behind: 0 }),
   operationInProgress: () => Effect.succeed(null),
+  recordedOperation: () => Effect.succeed(null),
+  recordOperation: () => Effect.void,
   rebase: () => Effect.void,
   remoteUrl: () => Effect.succeed("git@example.test:acme/repo.git"),
   blockPush: () => Effect.void,

@@ -7,7 +7,6 @@
     ".": "./base.ts"
   },
   "scripts": {
-    "test": "vitest run --config base.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -15,6 +14,7 @@
     "vitest": "catalog:"
   },
   "devDependencies": {
+    "@cogwork/types-config": "workspace:*",
     "typescript": "catalog:"
   }
 }

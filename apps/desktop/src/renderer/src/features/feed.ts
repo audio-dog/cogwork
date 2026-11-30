@@ -1,6 +1,7 @@
 import {
   type Board,
   itemKey,
+  type QueuedItem,
   type RunSummary,
   refOfKey,
   type WorkflowId,
@@ -13,6 +14,12 @@ import {
 
 export interface FeedRun {
   readonly run: RunSummary;
+  readonly label: string;
+  readonly title: string | null;
+}
+
+export interface FeedQueued {
+  readonly item: QueuedItem;
   readonly label: string;
   readonly title: string | null;
 }
@@ -55,10 +62,15 @@ const terminalStatuses: ReadonlySet<RunSummary["status"]> = new Set([
 const inWorkspace = (filter: WorkspaceId | null, workspace: WorkspaceId) =>
   filter === null || filter === workspace;
 
+type TitledItem = Pick<RunSummary, "workspace" | "workItem" | "subject">;
+
+const titleOf = (board: Board, { workspace, workItem, subject }: TitledItem) =>
+  subject?.title ?? board.items.get(itemKey(workspace, workItem))?.item.title ?? null;
+
 const feedRunOf = (board: Board, run: RunSummary) => ({
   run,
   label: workItemLabel(run.workItem),
-  title: run.subject?.title ?? board.items.get(itemKey(run.workspace, run.workItem))?.item.title ?? null,
+  title: titleOf(board, run),
 });
 
 const runs = (board: Board, filter: WorkspaceId | null) =>
@@ -67,20 +79,15 @@ const runs = (board: Board, filter: WorkspaceId | null) =>
 const registeredStates = (board: Board) =>
   [...board.workspaces.values()].filter(WorkspaceState.guards.Registered);
 
-export const registeredWorkspaces = (board: Board): WorkspaceId[] =>
-  registeredStates(board)
-    .map((state) => state.name)
-    .sort();
-
 export interface WorkspaceOption {
   readonly id: WorkspaceId;
   readonly label: string;
 }
 
-/** Register mints the WorkspaceId as a UUIDv7, so anything a person picks from needs the name. */
+/** Register mints the WorkspaceId as a UUIDv7, so anything a person picks from needs the display name. */
 export const registeredWorkspaceOptions = (board: Board): WorkspaceOption[] =>
   registeredStates(board)
-    .map((state) => ({ id: state.name, label: state.displayName ?? state.name }))
+    .map((state) => ({ id: state.id, label: state.displayName }))
     .sort((left, right) => left.label.localeCompare(right.label));
 
 export interface FailedWorkspace {
@@ -94,9 +101,9 @@ export interface FailedWorkspace {
 export const failedWorkspaces = (board: Board): FailedWorkspace[] =>
   [...board.workspaces.values()]
     .filter(WorkspaceState.guards.Failed)
-    .map(({ name, displayName, source, message }) => ({
-      id: name ?? null,
-      label: displayName ?? name ?? source,
+    .map(({ id, displayName, source, message }) => ({
+      id: id ?? null,
+      label: displayName ?? id ?? source,
       message,
     }))
     .sort((left, right) => left.label.localeCompare(right.label));
@@ -106,6 +113,11 @@ export const runningRuns = (board: Board, filter: WorkspaceId | null): FeedRun[]
     .filter((run) => run.status === "running")
     .sort((a, b) => a.startedAtMillis - b.startedAtMillis)
     .map((run) => feedRunOf(board, run));
+
+export const queuedItems = (board: Board, filter: WorkspaceId | null): FeedQueued[] =>
+  board.queue.queued
+    .filter((item) => inWorkspace(filter, item.workspace))
+    .map((item) => ({ item, label: workItemLabel(item.workItem), title: titleOf(board, item) }));
 
 export const recentlyDone = (board: Board, filter: WorkspaceId | null, limit = 8): FeedRun[] =>
   runs(board, filter)

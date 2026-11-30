@@ -3,15 +3,16 @@ import { assert, describe, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import type * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
-import * as FetchHttpClient from "effect/unstable/http/FetchHttpClient";
-import * as HttpClient from "effect/unstable/http/HttpClient";
-import type * as HttpClientRequest from "effect/unstable/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/unstable/http/HttpClientResponse";
 import { vi } from "vitest";
+
 import type { IssueTrackerError } from "../issue-tracker";
 import { layer as clientLayer, GitHubClient, type GitHubClientService, type GitHubRepoRef } from "./client";
 
@@ -111,9 +112,9 @@ const withHttpClient =
     );
 
 const delayedJsonClient = (bodyOf: (request: HttpClientRequest.HttpClientRequest) => unknown) => {
-  const requests = vi.fn((request: HttpClientRequest.HttpClientRequest) =>
-    HttpClientResponse.fromWeb(request, jsonResponse(bodyOf(request))),
-  );
+  const requests = vi.fn<
+    (request: HttpClientRequest.HttpClientRequest) => HttpClientResponse.HttpClientResponse
+  >((request) => HttpClientResponse.fromWeb(request, jsonResponse(bodyOf(request))));
   const client = HttpClient.make((request) =>
     Effect.sleep("20 seconds").pipe(Effect.map(() => requests(request))),
   );
@@ -141,7 +142,7 @@ const transientWrite = (
   firstStatus: number,
   write: (client: GitHubClientService) => Effect.Effect<void, IssueTrackerError>,
 ) => {
-  const status = vi.fn().mockReturnValueOnce(firstStatus).mockReturnValue(201);
+  const status = vi.fn<() => number>().mockReturnValueOnce(firstStatus).mockReturnValue(201);
   const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse({}, status())));
   return Effect.gen(function* () {
     const client = yield* GitHubClient;
@@ -794,7 +795,7 @@ describe("GitHub client", () => {
   });
 
   it.effect("does not retry a review when the response is lost", () => {
-    const status = vi.fn().mockReturnValueOnce(500).mockReturnValue(201);
+    const status = vi.fn<() => number>().mockReturnValueOnce(500).mockReturnValue(201);
     const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse({}, status())));
 
     return Effect.gen(function* () {
@@ -993,7 +994,7 @@ describe("GitHub client", () => {
   });
 
   it.effect("reports an ambiguous coordination comment without replaying it", () => {
-    const onAbort = vi.fn();
+    const onAbort = vi.fn<() => void>();
     const fetch = vi.fn<typeof globalThis.fetch>((_input, init) => {
       init?.signal?.addEventListener("abort", onAbort);
       return Promise.withResolvers<Response>().promise;
@@ -1127,19 +1128,23 @@ describe("GitHub client", () => {
     }).pipe(withHttpClient(httpClient));
   });
 
-  it.effect("lists collaborators from every page", () => {
-    const firstPage = Array.from({ length: 100 }, (_, index) => ({ login: `reviewer-${index}` }));
+  it.effect.each([
+    ["collaborators", "/collaborators", (client: GitHubClient["Service"]) => client.listCollaborators(repo)],
+    ["assignable users", "/assignees", (client: GitHubClient["Service"]) => client.listAssignees(repo)],
+  ] as const)("lists %s from every page", ([, path, list]) => {
+    const firstPage = Array.from({ length: 100 }, (_, index) => ({ login: `user-${index}` }));
     const fetch = vi.fn<typeof globalThis.fetch>((input) => {
-      const url = typeof input === "string" || input instanceof URL ? String(input) : input.url;
-      const page = new URL(url).searchParams.get("page");
-      return Promise.resolve(jsonResponse(page === "1" ? firstPage : [{ login: "reviewer-100" }]));
+      const url = new URL(typeof input === "string" || input instanceof URL ? String(input) : input.url);
+      if (!url.pathname.endsWith(path)) return Promise.resolve(jsonResponse([], 404));
+      return Promise.resolve(
+        jsonResponse(url.searchParams.get("page") === "1" ? firstPage : [{ login: "user-100" }]),
+      );
     });
 
     return Effect.gen(function* () {
-      const client = yield* GitHubClient;
-      const reviewers = yield* client.listCollaborators(repo);
-      assert.lengthOf(reviewers, 101);
-      assert.strictEqual(reviewers.at(-1), "reviewer-100");
+      const users = yield* list(yield* GitHubClient);
+      assert.lengthOf(users, 101);
+      assert.strictEqual(users.at(-1), "user-100");
       assert.strictEqual(fetch.mock.calls.length, 2);
     }).pipe(withFetchClient(fetch));
   });

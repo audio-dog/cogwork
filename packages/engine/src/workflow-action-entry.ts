@@ -6,28 +6,40 @@ import {
   type WorkflowAgentInputValue,
   type WorkflowCatalogEntry,
   type WorkflowParameterValue,
+  type WorkflowWorkspaceSource,
   WorkItemRef,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
+
 import type { Coordination } from "./coordination";
 import { type IssueTrackerActionService, IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
 import type { RunLedger } from "./run-ledger";
 import type { SlackWrite, SlackWriteError } from "./slack-write";
-import type { SourceControlProvider, SourceControlProviderService } from "./source-control";
-import type { TriggerAdmission, TriggerObservationStore } from "./trigger-observation";
+import type {
+  PullRequestContext,
+  SourceControlProvider,
+  SourceControlProviderService,
+} from "./source-control";
+import type { TriggerAdmission } from "./trigger-observation-admission";
+import type { TriggerObservationStore } from "./trigger-observation-store";
 import type { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import type { WorkflowNotifications } from "./workflow-notification";
-import type { WorktreeManager } from "./worktree";
+import type { WorktreeManager, WorktreeManagerService } from "./worktree";
 
 export class WorkflowActionPlanDecodeError extends Schema.TaggedError<WorkflowActionPlanDecodeError>()(
   "WorkflowActionPlanDecodeError",
-  { message: Schema.String },
+  { reason: Schema.Literals(["invalid", "declined", "unavailable"]), message: Schema.String },
 ) {}
 
 export const decodeFailure = (message: string) =>
-  Effect.fail(WorkflowActionPlanDecodeError.make({ message }));
+  Effect.fail(WorkflowActionPlanDecodeError.make({ reason: "invalid", message }));
+
+export interface PullRequestSnapshot {
+  readonly workspace: string;
+  readonly pullRequest: PullRequestContext;
+}
 
 export interface TargetContext {
   readonly entry: WorkflowCatalogEntry;
@@ -37,6 +49,9 @@ export interface TargetContext {
   readonly parameters: ReadonlyArray<WorkflowParameterValue>;
   readonly workspace: string | undefined;
   readonly sourceControl: SourceControlProviderService | undefined;
+  readonly worktrees?: WorktreeManagerService;
+  readonly runBranch?: string;
+  readonly pullRequestSnapshots?: ReadonlyArray<PullRequestSnapshot>;
 }
 
 export type TargetProducer = (
@@ -67,7 +82,8 @@ export type ActionExecutor = (
 export const actionPhases = ["approval", "write", "notify", "terminal"] as const;
 export type ActionPhase = (typeof actionPhases)[number];
 
-export type EngineToolName = "issue-search" | "pull-request";
+export const engineToolNames = ["issue-search", "pull-request", "worktree-setup"] as const;
+export type EngineToolName = (typeof engineToolNames)[number];
 
 export interface ActionEntry {
   readonly row: WorkflowCatalogEntry;
@@ -101,3 +117,13 @@ export const itemWorkspaceOf = (admission: TriggerAdmission) =>
     },
     () => undefined,
   );
+
+const targetWorkspaceFrom = {
+  "item-else-agent": ({ admission, workspace }) => itemWorkspaceOf(admission) ?? workspace,
+  agent: ({ workspace }) => workspace,
+} satisfies Record<WorkflowWorkspaceSource, (context: TargetContext) => string | undefined>;
+
+export const targetWorkspaceOf = (context: TargetContext) =>
+  context.entry.workspaceSource === null
+    ? context.workspace
+    : targetWorkspaceFrom[context.entry.workspaceSource](context);

@@ -12,6 +12,7 @@ import * as Ref from "effect/Ref";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+
 import type { IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "./projector";
 import {
@@ -57,6 +58,7 @@ export const triggerEntry = (
   itemKind,
   actsOn: [],
   requiresWorkspace: true,
+  workspaceSource: null,
   permissionProfile: "read-only",
   agentInputs: [],
   emits: [],
@@ -80,6 +82,7 @@ export const issueNotBlockedFilter = (system: "github" | "linear") =>
       itemKind: "issue",
       actsOn: [],
       requiresWorkspace: true,
+      workspaceSource: null,
       permissionProfile: "read-only",
       agentInputs: [],
       emits: [],
@@ -87,13 +90,20 @@ export const issueNotBlockedFilter = (system: "github" | "linear") =>
     holds: ({ openBlockers }) => openBlockers === 0,
   }) satisfies ItemFilter<{ readonly openBlockers: number }>;
 
-// A filter can start holding without the item changing (its blocker closes), so a modified-since
-// read never sees it; a source reads every open item with a filtered Trigger's label on each poll.
-export const filteredLabels = (subscriptions: ReadonlyArray<TriggerSubscription>) => [
+export const conditionEntryKeys = (entries: ReadonlyArray<TriggerEntry>) =>
+  new Set(entries.flatMap(({ key, triggerKind }) => (triggerKind === "condition" ? [key] : [])));
+
+// A condition or a filter can hold while the item does not change again (a poll missed it, its
+// blocker closed), so a modified-since read never sees it; these labels are read in full each poll.
+export const labelsReadEveryPoll = (
+  conditionEntries: ReadonlySet<WorkflowCatalogKey>,
+  subscriptions: ReadonlyArray<TriggerSubscription>,
+) => [
   ...new Set(
-    subscriptions.flatMap(({ parameters, filters }) => {
+    subscriptions.flatMap(({ entry, parameters, filters }) => {
       const label = parameterValue(parameters, "label");
-      return filters.length > 0 && label !== undefined ? [label] : [];
+      const readInFull = conditionEntries.has(entry) || filters.length > 0;
+      return readInFull && label !== undefined ? [label] : [];
     }),
   ),
 ];
@@ -162,7 +172,7 @@ export const workspaceOptionReader =
     Effect.gen(function* () {
       if (workspace === undefined) return [];
       const state = yield* registry;
-      const registered = state.workspaces.find(({ config }) => config.name === workspace);
+      const registered = state.workspaces.find(({ config }) => config.id === workspace);
       if (!registered) return [];
       const listed = yield* names(registered);
       return [...new Set(listed)].map(
@@ -180,7 +190,7 @@ export const providerSubject = (title: string | undefined, url: string | null) =
 };
 
 export const providerModifiedSinceGraceMillis = 30_000;
-const providerPollInterval = Duration.seconds(60);
+export const providerPollInterval = Duration.seconds(60);
 const zeroCatchUpGraceMillis = Duration.toMillis(providerPollInterval) + providerModifiedSinceGraceMillis;
 
 export const providerCursorAfterRead = (cursor: number | undefined, startedAtMillis: number) =>
@@ -240,40 +250,42 @@ const uniqueEvents = (events: ReadonlyArray<TriggerEvent>) =>
 const poll = <R>(
   source: TriggerSourceId,
   state: Ref.Ref<ProviderPollState>,
+  delivered: Ref.Ref<number>,
   read: (checkpoint: ProviderPollCheckpoint) => Effect.Effect<ProviderPollRead, IssueTrackerError, R>,
 ) =>
-  Ref.get(state).pipe(
-    Effect.flatMap((current) => {
-      if (current.pending.length > 0) {
-        const emitted = current.pending.slice(0, batchSize);
-        return Ref.set(state, { ...current, pending: current.pending.slice(batchSize) }).pipe(
-          Effect.map(() => emitted),
-        );
-      }
-      return read(current).pipe(
-        Effect.flatMap(({ events, cursors }) => {
-          const unique = uniqueEvents(events);
-          const emitted = unique.slice(0, batchSize);
-          return Ref.set(state, { cursors, pending: unique.slice(batchSize) }).pipe(
-            Effect.map(() => emitted),
-          );
-        }),
-      );
-    }),
+  Ref.getAndSet(delivered, 0).pipe(
+    Effect.flatMap((consumed) =>
+      Ref.updateAndGet(state, (current) => ({ ...current, pending: current.pending.slice(consumed) })),
+    ),
+    Effect.flatMap((current) =>
+      current.pending.length > 0
+        ? Effect.succeed(current.pending)
+        : read(current).pipe(
+            Effect.map(({ events, cursors }) => ({ cursors, pending: uniqueEvents(events) })),
+            Effect.tap((next) => Ref.set(state, next)),
+            Effect.map(({ pending }) => pending),
+          ),
+    ),
+    Effect.map((pending) => pending.slice(0, batchSize)),
+    Effect.tap((emitted) => Ref.set(delivered, emitted.length)),
     Effect.mapError((error) => sourceFailure(source, error)),
   );
 
-export const providerPollingStream = <R>(
-  source: TriggerSourceId,
-  read: (checkpoint: ProviderPollCheckpoint) => Effect.Effect<ProviderPollRead, IssueTrackerError, R>,
-) =>
-  Stream.unwrap(
-    Ref.make<ProviderPollState>({ cursors: new Map(), pending: [] }).pipe(
-      Effect.map((state) =>
-        Stream.fromEffect(poll(source, state, read)).pipe(
-          Stream.repeat(Schedule.spaced(providerPollInterval)),
-          Stream.flattenIterable,
+// A batch leaves `pending` only when the stream pulls again, so a restart that interrupts admission
+// emits the rest of the batch again rather than losing it behind an advanced cursor.
+export const makeProviderPollingStream = (source: TriggerSourceId) => {
+  const state = Ref.makeUnsafe<ProviderPollState>({ cursors: new Map(), pending: [] });
+  return <R>(
+    read: (checkpoint: ProviderPollCheckpoint) => Effect.Effect<ProviderPollRead, IssueTrackerError, R>,
+  ) =>
+    Stream.unwrap(
+      Ref.make(0).pipe(
+        Effect.map((delivered) =>
+          Stream.fromEffect(poll(source, state, delivered, read)).pipe(
+            Stream.repeat(Schedule.spaced(providerPollInterval)),
+            Stream.flattenIterable,
+          ),
         ),
       ),
-    ),
-  );
+    );
+};

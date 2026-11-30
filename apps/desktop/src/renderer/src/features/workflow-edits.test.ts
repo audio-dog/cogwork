@@ -1,6 +1,7 @@
 import { WorkflowCatalogEntry, WorkflowNodeId, WorkflowOperation } from "@cogwork/contracts";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vitest";
+
 import { outcomeEdits } from "./workflow-edits";
 
 const decodeNodeId = Schema.decodeUnknownSync(WorkflowNodeId);
@@ -19,6 +20,7 @@ const entry = (key: string, permissionProfile: "read-only" | "full") =>
     itemKind: null,
     actsOn: ["*"],
     requiresWorkspace: false,
+    workspaceSource: null,
     permissionProfile,
     agentInputs: [],
     emits: [],
@@ -34,6 +36,8 @@ const operation = decodeOperation({
   instructionPackage: null,
   instruction: "Do the work.",
   permissionProfile: "read-only",
+  commands: { allow: [], deny: [] },
+  connections: [],
   requires: [],
   model: { harness: null, model: null, options: [] },
   forEach: null,

@@ -8,9 +8,10 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import * as ChildProcess from "effect/process/ChildProcess";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
-import * as ChildProcess from "effect/unstable/process/ChildProcess";
-import * as ChildProcessSpawner from "effect/unstable/process/ChildProcessSpawner";
+
 import { gitLayer, worktreeFsLayer } from "../../apps/cli/src/platform";
 import type { RegisteredWorkspace } from "../../packages/engine/src/projector";
 import {
@@ -83,7 +84,8 @@ const makeFixture = Effect.fn("GitInvocationMeasurement.makeFixture")(function* 
   yield* executeGit(checkout, ["push", "--quiet", "--set-upstream", "origin", "main"]);
 
   const config = yield* Schema.decodeEffect(WorkspaceConfig)({
-    name: "git-invocation-measurement",
+    id: "git-invocation-measurement",
+    displayName: "git-invocation-measurement",
     checkoutPath: checkout,
     issueTracker: { type: "github" },
     worktrees: {

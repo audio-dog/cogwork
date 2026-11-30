@@ -15,6 +15,7 @@ import * as Effect from "effect/Effect";
 import * as Logger from "effect/Logger";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+
 import * as DaemonEventBus from "./daemon-event-bus";
 import { activityOf } from "./daemon-event-bus";
 import * as RunLedger from "./run-ledger";
@@ -194,6 +195,25 @@ describe("RunRecorder", () => {
       }),
     );
 
+    it.effect("keeps the parent's handle when a Subagent child reports its own session id", () =>
+      Effect.gen(function* () {
+        const session = sessionId("sess-child-handle");
+        const record = run("run-child-handle", { session });
+        const ledger = yield* RunLedger.RunLedger;
+        yield* ledger.insertSession(opaqueSession(session));
+
+        const recorder = yield* RunRecorder;
+        yield* recorder.record(record, sessionEvent("parent-native", "claude-code"));
+        const carried = yield* recorder.record(record, {
+          ...sessionEvent("child-native", "claude-code"),
+          subagentRunId: "child-1",
+        });
+
+        assert.strictEqual(carried, "parent-native");
+        assert.strictEqual(sessionHandle(yield* ledger.getSession(session)), "parent-native");
+      }),
+    );
+
     it.effect("refuses a handle carrying whitespace or a backtick", () =>
       Effect.gen(function* () {
         const session = sessionId("sess-sanitize");
@@ -302,6 +322,39 @@ describe("RunRecorder", () => {
         const decoded = yield* recorder.sessionEvents(session);
 
         assert.deepStrictEqual(decoded, [text("first"), text("second")]);
+      }),
+    );
+    it.effect("withholds from the event bus an event whose stored form does not decode, and logs it", () =>
+      Effect.gen(function* () {
+        const record = run("run-withheld");
+        const recorder = yield* RunRecorder;
+        const subscription = yield* (yield* DaemonEventBus.DaemonEventBus).subscribe();
+        const logged: Array<unknown> = [];
+        const nonFiniteUsage = {
+          type: "RUN_FINISHED",
+          usage: { promptTokens: Number.NaN },
+        } satisfies AgUiEvent;
+
+        yield* Effect.forEach([nonFiniteUsage, finished], (event) => recorder.record(record, event)).pipe(
+          Effect.withLogger(
+            Logger.make(({ message }) => {
+              logged.push(message);
+            }),
+          ),
+        );
+
+        const published = yield* Stream.fromSubscription(subscription).pipe(
+          Stream.take(1),
+          Stream.runCollect,
+        );
+        assert.deepStrictEqual(
+          published.map((event) => ("activity" in event ? event.activity.seq : null)),
+          [1],
+        );
+        const withheld = logged
+          .filter(Array.isArray)
+          .find(([message]) => message === "run event withheld from the event bus");
+        assert.deepInclude(withheld?.[1], { type: "RUN_FINISHED", name: null });
       }),
     );
     it.effect("logs an event encoding failure without persisting a placeholder", () =>

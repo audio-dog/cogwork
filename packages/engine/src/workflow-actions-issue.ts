@@ -4,23 +4,26 @@ import {
   type WorkflowActionTarget,
   type WorkflowCatalogEntry,
   WorkflowCatalogKey,
+  type WorkflowWorkspaceSource,
   WorkItemId,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
+
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
-import type { TriggerAdmission } from "./trigger-observation";
+import type { TriggerAdmission } from "./trigger-observation-admission";
 import {
   type ActionContext,
   type ActionEntry,
   type ActionExecutor,
   decodeFailure,
+  type EngineToolName,
   invalidTarget,
-  itemWorkspaceOf,
   parameterValues,
   stringInput,
   type TargetContext,
   type TargetProducer,
+  targetWorkspaceOf,
   WorkflowActionPlanDecodeError,
 } from "./workflow-action-entry";
 
@@ -40,19 +43,19 @@ const frozenIssueTarget = Effect.fn("WorkflowActionPlan.frozenIssueTarget")(func
   if (workspaceId === "none") return null;
   if (workspaceId === undefined) return yield* decodeFailure(`Action ${entry.key} needs a Workspace`);
   const app = issueTrackerApps.find((candidate) => candidate === entry.system);
-  const workspace = selected.find(({ config }) => config.name === workspaceId);
+  const workspace = selected.find(({ config }) => config.id === workspaceId);
   if (!app || workspace?.config.issueTracker.type !== app) {
     return yield* decodeFailure(`Workspace ${workspaceId} does not bind ${entry.system ?? "the action app"}`);
   }
   return {
     app: workspace.config.issueTracker.type,
-    config: { name: workspace.config.name, issueTracker: workspace.config.issueTracker },
+    config: { id: workspace.config.id, issueTracker: workspace.config.issueTracker },
     repository: workspace.repository,
   } satisfies FrozenIssueTarget;
 });
 
 const targetFields = (target: FrozenIssueTarget) => ({
-  workspace: target.config.name,
+  workspace: target.config.id,
   app: target.app,
   issueTracker: target.config.issueTracker,
   repository: target.repository ?? null,
@@ -61,7 +64,7 @@ const targetFields = (target: FrozenIssueTarget) => ({
 const currentIssueTarget = (admission: TriggerAdmission, target: FrozenIssueTarget | null) => {
   if (target === null) return Effect.succeed<WorkflowActionTarget>({ _tag: "NoWorkspace" });
   const ref = admission.event.key;
-  if (ref._tag !== "Issue" || ref.workspace !== target.config.name) {
+  if (ref._tag !== "Issue" || ref.workspace !== target.config.id) {
     return decodeFailure("The action cannot target this item in the selected Workspaces");
   }
   return Effect.succeed<WorkflowActionTarget>({
@@ -71,21 +74,16 @@ const currentIssueTarget = (admission: TriggerAdmission, target: FrozenIssueTarg
   });
 };
 
-const currentIssueTargetProducer: TargetProducer = (context) =>
-  frozenIssueTarget(
-    context.entry,
-    context.workspaces,
-    itemWorkspaceOf(context.admission) ?? context.workspace,
-  ).pipe(Effect.flatMap((target) => currentIssueTarget(context.admission, target)));
+const issueTarget = (context: TargetContext) =>
+  frozenIssueTarget(context.entry, context.workspaces, targetWorkspaceOf(context));
 
-const selectedIssueTarget = (context: TargetContext) =>
-  frozenIssueTarget(context.entry, context.workspaces, context.workspace);
+const currentIssueTargetProducer: TargetProducer = (context) =>
+  issueTarget(context).pipe(Effect.flatMap((target) => currentIssueTarget(context.admission, target)));
 
 const newIssueTargetProducer: TargetProducer = (context) =>
-  selectedIssueTarget(context).pipe(
-    Effect.map(
-      (target): WorkflowActionTarget =>
-        target === null ? { _tag: "NoWorkspace" } : { _tag: "NewIssue", ...targetFields(target) },
+  issueTarget(context).pipe(
+    Effect.map((target): WorkflowActionTarget =>
+      target === null ? { _tag: "NoWorkspace" } : { _tag: "NewIssue", ...targetFields(target) },
     ),
   );
 
@@ -94,7 +92,7 @@ const existingIssueTarget = Effect.fn("WorkflowActionPlan.existingIssueTarget")(
   target: FrozenIssueTarget | null,
 ) {
   if (target === null) return { _tag: "NoWorkspace" } as const;
-  const prefix = `${target.config.name}:`;
+  const prefix = `${target.config.id}:`;
   const hasWorkspacePrefix = issueInput.includes(":");
   if (hasWorkspacePrefix && !issueInput.startsWith(prefix)) {
     return yield* decodeFailure("The issue input does not identify the selected Workspace");
@@ -102,14 +100,17 @@ const existingIssueTarget = Effect.fn("WorkflowActionPlan.existingIssueTarget")(
   const rawIssue = issueInput.startsWith(prefix) ? issueInput.slice(prefix.length) : issueInput;
   const issue = yield* Schema.decodeEffect(WorkItemId)(rawIssue).pipe(
     Effect.mapError(() =>
-      WorkflowActionPlanDecodeError.make({ message: `The issue input is invalid: ${issueInput}` }),
+      WorkflowActionPlanDecodeError.make({
+        reason: "invalid",
+        message: `The issue input is invalid: ${issueInput}`,
+      }),
     ),
   );
   return { _tag: "ExistingIssue", ...targetFields(target), issue } as const;
 });
 
 const existingIssueTargetProducer: TargetProducer = (context) =>
-  selectedIssueTarget(context).pipe(
+  issueTarget(context).pipe(
     Effect.flatMap((target) =>
       existingIssueTarget(typeof context.inputs.issue === "string" ? context.inputs.issue : "", target),
     ),
@@ -129,7 +130,6 @@ const issueActionRow = (
   name: string,
   agentInputs: ReadonlyArray<string>,
   parameters: WorkflowCatalogEntry["parameters"] = [],
-  actsOn: ReadonlyArray<string> = ["*"],
 ) =>
   ({
     key: Schema.decodeSync(WorkflowCatalogKey)(`${system}.${id}`),
@@ -140,12 +140,12 @@ const issueActionRow = (
     requires: [],
     parameters,
     itemKind: null,
-    actsOn,
+    actsOn: ["*"],
     requiresWorkspace: true,
     permissionProfile: "read-only",
     agentInputs,
     emits: [],
-  }) satisfies WorkflowCatalogEntry;
+  }) satisfies Omit<WorkflowCatalogEntry, "workspaceSource">;
 
 const targetIssue = (step: WorkflowActionPlanStep) => {
   const target = step.target;
@@ -214,20 +214,34 @@ const closeIssue = Effect.fn("WorkflowActionPlan.closeIssue")(function* (context
   return null;
 });
 
+type IssueActionRow = ReturnType<typeof issueActionRow>;
+
 const issueEntry = (
-  row: WorkflowCatalogEntry,
+  row: IssueActionRow,
   target: TargetProducer,
   execute: ActionExecutor,
+  workspaceSource: WorkflowWorkspaceSource,
+  tools: ReadonlyArray<EngineToolName> = [],
 ): ActionEntry => ({
-  row,
+  row: { ...row, workspaceSource },
   target,
   execute,
   phase: "write",
-  tools: [],
+  tools,
 });
 
-const currentIssueEntry = (row: WorkflowCatalogEntry, execute: ActionExecutor) =>
-  issueEntry(row, currentIssueTargetProducer, execute);
+const currentIssueEntry = (
+  row: IssueActionRow,
+  execute: ActionExecutor,
+  tools: ReadonlyArray<EngineToolName> = [],
+) =>
+  issueEntry(
+    { ...row, actsOn: [`${row.system}.issue`] },
+    currentIssueTargetProducer,
+    execute,
+    "item-else-agent",
+    tools,
+  );
 
 const issueEntries = (system: IssueTrackerApp) => [
   issueEntry(
@@ -240,28 +254,30 @@ const issueEntries = (system: IssueTrackerApp) => [
     ),
     newIssueTargetProducer,
     createIssue,
+    "agent",
+    ["issue-search"],
   ),
   issueEntry(
     issueActionRow(system, "comment-issue", "Comment on an existing issue", ["issue", "comment"]),
     existingIssueTargetProducer,
     commentIssue,
+    "agent",
+    ["issue-search"],
   ),
   currentIssueEntry(
-    issueActionRow(system, "comment-this-item", "Comment on this item", ["comment"], [], ["issue"]),
+    issueActionRow(system, "comment-this-item", "Comment on this item", ["comment"]),
     commentIssue,
+    ["issue-search"],
   ),
   currentIssueEntry(
-    issueActionRow(system, "add-label", "Add a label", [], [issueParameter("label", true)], ["issue"]),
+    issueActionRow(system, "add-label", "Add a label", [], [issueParameter("label", true)]),
     addLabel,
   ),
   currentIssueEntry(
-    issueActionRow(system, "remove-label", "Remove a label", [], [issueParameter("label", true)], ["issue"]),
+    issueActionRow(system, "remove-label", "Remove a label", [], [issueParameter("label", true)]),
     removeLabel,
   ),
-  currentIssueEntry(
-    issueActionRow(system, "close-this-issue", "Close this issue", [], [], ["issue"]),
-    closeIssue,
-  ),
+  currentIssueEntry(issueActionRow(system, "close-this-issue", "Close this issue", []), closeIssue),
 ];
 
 export const issueActionEntries = issueTrackerApps.flatMap(issueEntries);

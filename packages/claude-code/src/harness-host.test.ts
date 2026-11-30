@@ -1,9 +1,11 @@
 import { Harness, SessionStore } from "@cogwork/engine";
 import { assert, describe, it } from "@effect/vitest";
+import { toolDefinition } from "@tanstack/ai";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+
 import { claudeCodeRunner, inlineSettingsArgument } from "./harness";
 import {
   adapterHasEffort,
@@ -20,7 +22,7 @@ import {
   hostAuthentication,
   makeLiveHarness,
   makeRequest,
-  NativeSandboxSettings,
+  NativeSettings,
   name,
   resumedSession,
   sessionHandles,
@@ -104,6 +106,35 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
       }),
     );
 
+    it.effect("gives the engine tool bridge the Run budget as Claude's MCP tool timeouts", () =>
+      Effect.gen(function* () {
+        const engineTool = toolDefinition({ name: "worktree-setup", description: "Run setup" }).server(() =>
+          Promise.resolve({}),
+        );
+        const withTools = yield* makeLiveHarness();
+        const toolCapture = yield* captureFrom(
+          yield* withTools.harness
+            .run(makeRequest(withTools.handle.id, { engineTools: [engineTool] }))
+            .pipe(Stream.runCollect),
+        );
+        const withoutTools = yield* makeLiveHarness();
+        const plainCapture = yield* captureFrom(
+          yield* withoutTools.harness.run(makeRequest(withoutTools.handle.id)).pipe(Stream.runCollect),
+        );
+
+        assert.deepStrictEqual(
+          [toolCapture, plainCapture].map(({ mcpToolTimeout, mcpToolIdleTimeout }) => ({
+            mcpToolTimeout,
+            mcpToolIdleTimeout,
+          })),
+          [
+            { mcpToolTimeout: "7200000", mcpToolIdleTimeout: "7200000" },
+            { mcpToolTimeout: null, mcpToolIdleTimeout: null },
+          ],
+        );
+      }),
+    );
+
     it.effect("rejects unsupported model options without retrying", () =>
       Effect.gen(function* () {
         const { handle, harness } = yield* makeLiveHarness();
@@ -168,7 +199,7 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
           yield* Effect.forEach(
             captures,
             ([profile, capture]) =>
-              Schema.decodeUnknownEffect(NativeSandboxSettings)(capture.settings).pipe(
+              Schema.decodeUnknownEffect(NativeSettings)(capture.settings).pipe(
                 Effect.tap((settings) =>
                   Effect.sync(() => {
                     const readOnly = profile === "read-only";
@@ -180,6 +211,7 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
                       allowUnsandboxedCommands: false,
                       autoAllowBashIfSandboxed: !readOnly,
                     });
+                    assert.deepStrictEqual(settings.attribution, { commit: "", pr: "", sessionUrl: false });
                     assert.strictEqual(capture.settingSources, "");
                     assert.strictEqual(
                       capture.permissionMode,
@@ -266,7 +298,7 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
       "probes authenticated Claude launch, Session resume, and native structured output when enabled",
       () =>
         Effect.gen(function* () {
-          const enabled = yield* Config.string("COGWORK_LIVE_CLAUDE_PROBE").pipe(Config.withDefault("0"));
+          const enabled = yield* Config.String("COGWORK_LIVE_CLAUDE_PROBE").pipe(Config.withDefault("0"));
           if (enabled !== "1") return;
           const handle = yield* Effect.acquireRelease(createTestSandbox(), destroyTestSandbox);
           const harness = Harness.make([claudeCodeRunner({ name, authentication: hostAuthentication })]);

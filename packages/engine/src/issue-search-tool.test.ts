@@ -4,6 +4,7 @@ import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
+
 import { IssueSearchInput, makeIssueSearchTool } from "./issue-search-tool";
 import { makeEmpty } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
@@ -12,7 +13,8 @@ const workspace: RegisteredWorkspace = {
   source: "test",
   contributions: [],
   config: Schema.decodeSync(WorkspaceConfig)({
-    name: "cogwork",
+    id: "cogwork",
+    displayName: "cogwork",
     checkoutPath: "/cogwork",
     issueTracker: { type: "github" },
   }),

@@ -1,5 +1,5 @@
 import type { RunActivity, RunEvent, RunId, SessionId } from "@cogwork/contracts";
-import { AgUiEvent, agUiIsSessionHandleEvent, type RunRecord } from "@cogwork/contracts";
+import { AgUiEvent, agUiIsSessionHandleEvent, agUiIsSubagentEvent, type RunRecord } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -7,6 +7,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
+
 import { activityOf, DaemonEventBus } from "./daemon-event-bus";
 import { decodeStoredRunEvent, encodeStoredRunEvent } from "./run-event-codec";
 import { encodeRunEventOperation, RunLedger, RunLedgerError } from "./run-ledger";
@@ -18,7 +19,8 @@ const cleanHandle = (raw: string | null) => (raw && !/[\s`]/.test(raw) ? raw : n
 
 const optionalString = (value: unknown) => (typeof value === "string" ? value : null);
 
-const sessionHandle = (event: AgUiEvent) => (agUiIsSessionHandleEvent(event) ? event.value.sessionId : null);
+const sessionHandle = (event: AgUiEvent) =>
+  agUiIsSessionHandleEvent(event) && !agUiIsSubagentEvent(event) ? event.value.sessionId : null;
 
 const displayName = (event: AgUiEvent) =>
   AgUiEvent.matchOrElse(
@@ -61,6 +63,7 @@ export const make = Effect.gen(function* () {
   });
 
   const record = Effect.fn("RunRecorder.record")(function* (run: RunRecord, event: AgUiEvent) {
+    const name = displayName(event);
     const data = yield* encodeStoredRunEvent(event).pipe(
       Effect.mapError((error) =>
         RunLedgerError.make({
@@ -69,7 +72,9 @@ export const make = Effect.gen(function* () {
           retryable: false,
         }),
       ),
-      Effect.tapError((error) => Effect.logError("run event encoding failed", { type: event.type, error })),
+      Effect.tapError((error) =>
+        Effect.logError("run event encoding failed", { type: event.type, name, error }),
+      ),
     );
     const atMillis = yield* Clock.currentTimeMillis;
     const previous = yield* trackOf(run.id);
@@ -79,11 +84,17 @@ export const make = Effect.gen(function* () {
     yield* ledger.appendEvent(run.id, {
       seq,
       type: event.type,
-      name: displayName(event),
+      name,
       data,
       atMillis,
     });
-    yield* bus.publishActivity(activityOf(run, seq, atMillis, event));
+    yield* decodeStoredRunEvent(data).pipe(
+      Effect.matchEffect({
+        onFailure: (error) =>
+          Effect.logError("run event withheld from the event bus", { type: event.type, name, error }),
+        onSuccess: (stored) => bus.publishActivity(activityOf(run, seq, atMillis, stored)),
+      }),
+    );
     return handle;
   });
 

@@ -1,0 +1,73 @@
+import { defineConfig } from "oxlint";
+
+export default defineConfig({
+  plugins: ["eslint", "typescript", "unicorn", "oxc", "react", "jsx-a11y", "vitest"],
+  jsPlugins: ["./configs/lint/oxlint-plugin/index.ts"],
+  categories: {
+    correctness: "error",
+  },
+  options: {
+    reportUnusedDisableDirectives: "error",
+  },
+  ignorePatterns: ["**/*.gen.ts", "configs/lint/tests/fixtures/**"],
+  rules: {
+    "cogwork/no-export-in-test": "error",
+    "unicorn/filename-case": ["error", { case: "kebabCase" }],
+    "react/refs": "off",
+    "react/set-state-in-effect": "off",
+    "react/static-components": "off",
+    "vitest/expect-expect": "off",
+    "vitest/no-conditional-expect": "off",
+    "vitest/require-mock-type-parameters": "off",
+    "vitest/require-to-throw-message": "off",
+    "vitest/valid-expect": "off",
+    "vitest/valid-title": "off",
+  },
+  overrides: [
+    {
+      files: ["**/routes/**"],
+      rules: {
+        "unicorn/filename-case": "off",
+      },
+    },
+    {
+      files: [
+        "apps/desktop/src/main/desktop-notifications.test.ts",
+        "apps/desktop/src/main/engine-supervisor.test.ts",
+        "apps/desktop/src/main/ipc.test.ts",
+        "apps/desktop/src/main/quit.test.ts",
+        "apps/desktop/src/main/window.test.ts",
+        "apps/desktop/src/renderer/src/components/provider-picker.test.tsx",
+        "apps/desktop/src/renderer/src/components/traits-menu.test.tsx",
+        "apps/desktop/src/renderer/src/components/workspace-setting-rows-render.test.tsx",
+        "apps/desktop/src/renderer/src/features/attention-session.test.tsx",
+        "apps/desktop/src/renderer/src/features/run-activity.test.ts",
+        "apps/desktop/src/renderer/src/features/workflow-daemon-provider.test.tsx",
+        "apps/desktop/src/renderer/src/features/workflow-session.test.tsx",
+        "apps/desktop/src/renderer/src/features/workspace-record.test.ts",
+        "packages/contracts/src/settings.test.ts",
+        "packages/cursor-acp/src/model.test.ts",
+        "packages/engine/src/control-store.test.ts",
+        "packages/engine/src/coordination-fold.test.ts",
+        "packages/engine/src/github/client.test.ts",
+        "packages/engine/src/github/trigger-source-pull-requests.test.ts",
+        "packages/engine/src/linear/client-credentials.test.ts",
+        "packages/engine/src/linear/oauth.test.ts",
+        "packages/engine/src/linear/trigger-source.test.ts",
+        "packages/engine/src/model-catalog.test.ts",
+        "packages/engine/src/session-choice.test.ts",
+      ],
+      rules: {
+        "vitest/expect-expect": "error",
+        "vitest/no-conditional-expect": "error",
+        "vitest/require-mock-type-parameters": "error",
+        "vitest/require-to-throw-message": "error",
+        "vitest/valid-expect": "error",
+        "vitest/valid-title": "error",
+        "vitest/no-duplicate-hooks": "error",
+        "vitest/no-focused-tests": "error",
+        "vitest/no-disabled-tests": "error",
+      },
+    },
+  ],
+});

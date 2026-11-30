@@ -2,11 +2,12 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
 import * as Ref from "effect/Ref";
 import { TestClock } from "effect/testing";
-import * as FetchHttpClient from "effect/unstable/http/FetchHttpClient";
-import * as HttpClient from "effect/unstable/http/HttpClient";
 import { vi } from "vitest";
+
 import { type CatalogApi, CatalogError, type CatalogSource, httpSource, makeService } from "./model-catalog";
 
 const api: CatalogApi = {
@@ -145,7 +146,7 @@ const withFetch =
 
 describe("ModelCatalog httpSource", () => {
   it.effect("serves the stale catalog when a refresh times out", () => {
-    const onAbort = vi.fn();
+    const onAbort = vi.fn<() => void>();
     const fetchStub = vi
       .fn<typeof globalThis.fetch>()
       .mockResolvedValueOnce(jsonResponse(api))

@@ -1,25 +1,38 @@
-import { WorkflowCatalogKey, type WorkItemRef } from "@cogwork/contracts";
+import { keyOf, WorkflowCatalogKey, type WorkItemRef } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
+import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
+
+import { type CheckRun, isFailing, latestFailingCheckAtMillis } from "../ci";
 import type { RegisteredWorkspace, RegistryState } from "../projector";
 import {
   catchUpParameter,
   catchUpSince,
+  conditionEntryKeys,
   isolateProviderItemRead,
   liveParameter,
+  makeProviderPollingStream,
   type ProviderPollCheckpoint,
   parameterValue,
   providerCursorAfterRead,
   providerModifiedSinceGraceMillis,
-  providerPollingStream,
   providerSubject,
   triggerEntry,
   workspaceOptionReader,
   workspaceSubscriptions,
 } from "../provider-trigger-source";
 import type { TriggerEvent, TriggerSource, TriggerSubscription } from "../trigger-source";
-import type { GitHubClientService, RawIssueComment, RawPull, RawReview, RawReviewComment } from "./client";
+import {
+  type GitHubClientService,
+  type RawIssueComment,
+  type RawPull,
+  type RawPullDetail,
+  type RawPullFile,
+  type RawReview,
+  type RawReviewComment,
+  writeAccessReviewDecision,
+} from "./client";
 import { trustedBotFeedback } from "./feedback";
 import { hasCogworkMarker } from "./markers";
 import {
@@ -69,9 +82,8 @@ export const githubPullRequestEntries = [
   ),
 ];
 
-const failingConclusions = new Set(["failure", "timed_out", "cancelled", "startup_failure"]);
 const personAssociations = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
-const conditionEntries = new Set([checksFailedKey, conflictsKey]);
+const conditionEntries = conditionEntryKeys(githubPullRequestEntries);
 
 interface Feedback {
   readonly id: string;
@@ -131,12 +143,86 @@ const feedbackOf = (
 
 const itemRef = (workspace: RegistryState["workspaces"][number], pull: RawPull): WorkItemRef => ({
   _tag: "PullRequest",
-  workspace: workspace.config.name,
+  workspace: workspace.config.id,
   number: pull.number,
 });
 
-const proseOf = (pull: RawPull, feedback: ReadonlyArray<Feedback>) => ({
-  body: `Pull request #${pull.number}`,
+const indented = (text: string) =>
+  text
+    .split("\n")
+    .map((line) => `    ${line}`)
+    .join("\n");
+
+const singleLine = (text: string) => text.replaceAll(/\s*[\r\n]+\s*/g, " ");
+
+type JobLogExcerpts = ReadonlyMap<number, string | null>;
+
+const jobLogLines = (check: CheckRun, logs: JobLogExcerpts) =>
+  check.actionsJobId == null
+    ? []
+    : ["  - Log excerpt:", indented(logs.get(check.actionsJobId) ?? "unavailable")];
+
+const checkLines = (check: CheckRun, logs: JobLogExcerpts) => [
+  `- ${singleLine(check.name)}: ${check.status}, ${check.conclusion ?? "no conclusion"}, ${singleLine(check.detailsUrl ?? "no details URL")}`,
+  ...(isFailing(check)
+    ? [
+        `  - Title: ${singleLine(check.outputTitle ?? "none")}`,
+        "  - Summary:",
+        indented(check.outputSummary ?? "none"),
+        ...jobLogLines(check, logs),
+      ]
+    : []),
+];
+
+const fileLine = (file: RawPullFile) =>
+  `- ${singleLine(file.path)} (${file.status}, +${file.additions} -${file.deletions})`;
+
+const listOrNone = (lines: ReadonlyArray<string>) => (lines.length === 0 ? "none" : lines.join("\n"));
+
+const mergeabilityOf = (mergeableState: string | null) =>
+  baseDivergenceOf(mergeableState) === "conflict"
+    ? `${mergeableState}, conflicts with base`
+    : (mergeableState ?? "unknown");
+
+const changedFilesSection = (files: ReadonlyArray<RawPullFile> | null) =>
+  files === null ? "unavailable" : listOrNone(files.map(fileLine));
+
+interface PullRequestFacts {
+  readonly detail: RawPullDetail;
+  readonly checks: ReadonlyArray<CheckRun>;
+  readonly logs: JobLogExcerpts;
+  readonly reviews: ReadonlyArray<RawReview>;
+  readonly files: ReadonlyArray<RawPullFile> | null;
+}
+
+const pullRequestBody = ({ detail, checks, logs, reviews, files }: PullRequestFacts) =>
+  [
+    `# ${singleLine(detail.title)}`,
+    "",
+    detail.url,
+    "",
+    "## Description",
+    detail.body ? indented(detail.body) : "none",
+    "",
+    "## Head and base",
+    `- Head: ${detail.headRef}@${detail.headSha}`,
+    `- Base: ${detail.baseRef ?? "unknown"}@${detail.baseSha ?? "unknown"}`,
+    "",
+    "## Mergeability",
+    mergeabilityOf(detail.mergeableState),
+    "",
+    "## Review state",
+    writeAccessReviewDecision(reviews),
+    "",
+    "## Checks",
+    listOrNone(checks.flatMap((check) => checkLines(check, logs))),
+    "",
+    "## Changed files",
+    changedFilesSection(files),
+  ].join("\n");
+
+const proseOf = (facts: PullRequestFacts, feedback: ReadonlyArray<Feedback>) => ({
+  body: pullRequestBody(facts),
   comments: feedback.map((comment) => ({
     author: comment.authorLogin,
     authorAssociation: comment.authorAssociation,
@@ -145,6 +231,48 @@ const proseOf = (pull: RawPull, feedback: ReadonlyArray<Feedback>) => ({
   })),
 });
 
+const changedFilesOf = (client: GitHubClientService, target: GitHubTargetConfig, pull: RawPull) =>
+  pull.baseSha === undefined
+    ? Effect.succeed(null)
+    : client.listPullFiles(target, pull.baseSha, pull.headSha).pipe(Effect.orElseSucceed(() => null));
+
+const failedJobLogsOf = (
+  client: GitHubClientService,
+  target: GitHubTargetConfig,
+  checks: ReadonlyArray<CheckRun>,
+) =>
+  Effect.forEach(
+    checks.filter(isFailing).flatMap(({ actionsJobId }) => (actionsJobId == null ? [] : [actionsJobId])),
+    (jobId) =>
+      client.getActionsJobLogExcerpt(target, jobId).pipe(
+        Effect.orElseSucceed(() => null),
+        Effect.map((excerpt) => [jobId, excerpt] as const),
+      ),
+  ).pipe(Effect.map((entries): JobLogExcerpts => new Map(entries)));
+
+type ConflictStarts = ReadonlyMap<string, number | null>;
+
+const conflictStartOf = (seen: ConflictStarts, item: string, firstSeenAtMillis: number, now: number) => {
+  // A daemon restart forgets which conflicts it saw; dating them now would wake every parked pull request.
+  if (!seen.has(item)) return firstSeenAtMillis;
+  return seen.get(item) ?? now;
+};
+
+const observeConflict = (
+  starts: Ref.Ref<ConflictStarts>,
+  item: string,
+  mergeableState: string | null,
+  firstSeenAtMillis: number,
+  now: number,
+) =>
+  Ref.modify(starts, (seen) => {
+    const recomputing = mergeableState === null || mergeableState === "unknown";
+    if (recomputing) return [null, seen] as const;
+    const conflicts = baseDivergenceOf(mergeableState) === "conflict";
+    const startedAtMillis = conflicts ? conflictStartOf(seen, item, firstSeenAtMillis, now) : null;
+    return [startedAtMillis, new Map(seen).set(item, startedAtMillis)] as const;
+  });
+
 const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(function* (
   client: GitHubClientService,
   target: GitHubTargetConfig,
@@ -152,22 +280,25 @@ const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(
   selected: ReadonlyArray<TriggerSubscription>,
   pull: RawPull,
   now: number,
+  conflictStarts: Ref.Ref<ConflictStarts>,
 ) {
-  const [checks, mergeable, issueComments, reviewComments, reviews] = yield* Effect.all([
+  const [checks, detail, issueComments, reviewComments, reviews] = yield* Effect.all([
     client.listCheckRuns(target, pull.headSha),
-    client.pullMergeableState(target, pull.number),
+    client.getPull(target, pull.number),
     client.listTriggerComments(target, pull.number),
     client.listReviewComments(target, pull.number),
     client.listReviews(target, pull.number),
   ]);
   const feedback = feedbackOf(issueComments, reviewComments, reviews);
   const ref = itemRef(workspace, pull);
-  const prose = proseOf(pull, feedback);
   const subject = providerSubject(pull.title, pull.url);
   const failed = checks
-    .filter(({ conclusion }) => conclusion !== null && failingConclusions.has(conclusion))
+    .filter(isFailing)
     .map(({ name, conclusion }) => `${name}:${conclusion}`)
     .toSorted();
+  const conflictStartedAtMillis = selected.some(({ entry }) => entry === conflictsKey)
+    ? yield* observeConflict(conflictStarts, keyOf(ref), detail.mergeableState, pull.updatedAtMillis, now)
+    : null;
   const conditionEvents: ReadonlyArray<TriggerEvent> = [
     ...(selected.some(({ entry }) => entry === checksFailedKey) && failed.length > 0
       ? [
@@ -175,25 +306,23 @@ const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(
             key: ref,
             revision: `checks:${pull.headSha}:${failed.join(",")}`,
             cause: { _tag: "Unknown" } as const,
-            atMillis: pull.updatedAtMillis,
+            atMillis: latestFailingCheckAtMillis(checks) ?? pull.updatedAtMillis,
             entry: checksFailedKey,
-            workspace: workspace.config.name,
+            workspace: workspace.config.id,
             subject,
-            workContext: prose,
           },
         ]
       : []),
-    ...(selected.some(({ entry }) => entry === conflictsKey) && baseDivergenceOf(mergeable) === "conflict"
+    ...(conflictStartedAtMillis !== null
       ? [
           {
             key: ref,
             revision: `conflict:${pull.headSha}:${pull.baseSha ?? "unknown"}`,
             cause: { _tag: "Unknown" } as const,
-            atMillis: pull.updatedAtMillis,
+            atMillis: conflictStartedAtMillis,
             entry: conflictsKey,
-            workspace: workspace.config.name,
+            workspace: workspace.config.id,
             subject,
-            workContext: prose,
           },
         ]
       : []),
@@ -218,10 +347,9 @@ const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(
               cause: { _tag: "Person" },
               atMillis: comment.atMillis,
               entry: reviewCommentKey,
-              workspace: workspace.config.name,
+              workspace: workspace.config.id,
               target: { workflow: subscription.workflow, trigger: subscription.trigger },
               subject,
-              workContext: prose,
             }) satisfies TriggerEvent,
         );
     }
@@ -238,15 +366,26 @@ const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(
             cause: { _tag: "Unknown" },
             atMillis: comment.atMillis,
             entry: botFindingKey,
-            workspace: workspace.config.name,
+            workspace: workspace.config.id,
             target: { workflow: subscription.workflow, trigger: subscription.trigger },
             parameters: [{ id: "bot", value: bot ?? "" }],
             subject,
-            workContext: prose,
           }) satisfies TriggerEvent,
       );
   });
-  return [...conditionEvents, ...occurrenceEvents];
+  const events = [...conditionEvents, ...occurrenceEvents];
+  if (events.length === 0) return events;
+  const [files, logs] = yield* Effect.all([
+    changedFilesOf(client, target, pull),
+    failedJobLogsOf(client, target, checks),
+  ]);
+  const workContext = proseOf({ detail, checks, logs, reviews, files }, feedback);
+  const pullRequest = {
+    author: pull.authorLogin,
+    headRef: pull.headRef,
+    closingIssueNumbers: pull.closingIssueNumbers,
+  };
+  return events.map((event) => ({ ...event, workContext, pullRequest }));
 });
 
 const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(function* (
@@ -255,10 +394,11 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
   subscriptions: ReadonlyArray<TriggerSubscription>,
   workspace: RegistryState["workspaces"][number],
   now: number,
+  conflictStarts: Ref.Ref<ConflictStarts>,
 ) {
-  const selected = workspaceSubscriptions(workspace.config.name, subscriptions);
+  const selected = workspaceSubscriptions(workspace.config.id, subscriptions);
   const target = selected.length > 0 ? sourceControlTargetFor(workspace) : null;
-  if (!target) return { events: [], cursor: cursor ?? 0, workspace: workspace.config.name };
+  if (!target) return { events: [], cursor: cursor ?? 0, workspace: workspace.config.id };
   const actorLogin = yield* client.authenticatedLogin(target);
   const since = cursor === undefined ? 0 : Math.max(0, cursor - providerModifiedSinceGraceMillis);
   const isTrustedPull = ({ authorAssociation, authorLogin }: RawPull) =>
@@ -271,14 +411,14 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
       : trustedPulls.filter(({ updatedAtMillis }) => updatedAtMillis >= since);
   const events = yield* Effect.forEach(pulls, (pull) =>
     isolateProviderItemRead(
-      { source: "github", workspace: workspace.config.name, item: `pull request #${pull.number}` },
-      eventsForPull(client, target, workspace, selected, pull, now),
+      { source: "github", workspace: workspace.config.id, item: `pull request #${pull.number}` },
+      eventsForPull(client, target, workspace, selected, pull, now, conflictStarts),
     ),
   );
   return {
     events: events.flat(),
     cursor: providerCursorAfterRead(cursor, now),
-    workspace: workspace.config.name,
+    workspace: workspace.config.id,
   };
 });
 
@@ -287,11 +427,19 @@ const read = Effect.fn("GitHubPullRequestTriggerSource.read")(function* (
   registry: Effect.Effect<RegistryState>,
   subscriptions: ReadonlyArray<TriggerSubscription>,
   checkpoint: ProviderPollCheckpoint,
+  conflictStarts: Ref.Ref<ConflictStarts>,
 ) {
   const now = yield* Clock.currentTimeMillis;
   const state = yield* registry;
   const reads = yield* Effect.forEach(state.workspaces, (workspace) =>
-    readWorkspace(client, checkpoint.cursors.get(workspace.config.name), subscriptions, workspace, now),
+    readWorkspace(
+      client,
+      checkpoint.cursors.get(workspace.config.id),
+      subscriptions,
+      workspace,
+      now,
+      conflictStarts,
+    ),
   );
   return {
     events: reads.flatMap(({ events }) => events),
@@ -310,20 +458,24 @@ const configuredBots = ({ config }: RegisteredWorkspace) =>
 export const makeGitHubPullRequestTriggerSource = (
   client: GitHubClientService,
   registry: Effect.Effect<RegistryState>,
-): TriggerSource => ({
-  id: "github",
-  entries: githubPullRequestEntries,
-  availability: () => Effect.succeed({ _tag: "Available" }),
-  options: [
-    {
-      system: "github",
-      readers: {
-        bot: workspaceOptionReader("github", registry, (workspace) =>
-          Effect.succeed(configuredBots(workspace)),
-        ),
+): TriggerSource => {
+  const pollingStream = makeProviderPollingStream("github");
+  const conflictStarts = Ref.makeUnsafe<ConflictStarts>(new Map());
+  return {
+    id: "github",
+    entries: githubPullRequestEntries,
+    availability: () => Effect.succeed({ _tag: "Available" }),
+    options: [
+      {
+        system: "github",
+        readers: {
+          bot: workspaceOptionReader("github", registry, (workspace) =>
+            Effect.succeed(configuredBots(workspace)),
+          ),
+        },
       },
-    },
-  ],
-  observe: (subscriptions) =>
-    providerPollingStream("github", (checkpoint) => read(client, registry, subscriptions, checkpoint)),
-});
+    ],
+    observe: (subscriptions) =>
+      pollingStream((checkpoint) => read(client, registry, subscriptions, checkpoint, conflictStarts)),
+  };
+};

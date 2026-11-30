@@ -13,6 +13,7 @@ import * as Schema from "effect/Schema";
 import { act, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
 import { Attention } from "../components/attention-board";
 import { type AttentionClient, AttentionClientProvider, type AttentionSnapshot } from "./attention-session";
 
@@ -31,6 +32,8 @@ const operation = {
   instructionPackage: null,
   instruction: "",
   permissionProfile: "read-only",
+  commands: { allow: [], deny: [] },
+  connections: [],
   requires: [],
   model: { harness: null, model: null, options: [] },
   forEach: null,
@@ -86,6 +89,7 @@ const catalog = decodeCatalog({
       itemKind: "issue",
       actsOn: ["issue"],
       requiresWorkspace: true,
+      workspaceSource: "item-else-agent",
       permissionProfile: "read-only",
       agentInputs: ["comment", "label"],
       emits: [],
@@ -101,6 +105,7 @@ const catalog = decodeCatalog({
       itemKind: null,
       actsOn: [],
       requiresWorkspace: false,
+      workspaceSource: null,
       permissionProfile: "read-only",
       agentInputs: ["approval_request"],
       emits: [],
@@ -163,6 +168,8 @@ const attentionWith = (
   reason: Record<string, unknown>,
   commands: ReadonlyArray<string>,
   activePlan: unknown = plan,
+  summary = "Ready to comment",
+  parked: { readonly lineage: unknown; readonly parentRun: unknown } = { lineage, parentRun: null },
 ) =>
   decodeAttention({
     parks: [
@@ -171,8 +178,8 @@ const attentionWith = (
         workflow: "triage",
         publishedRevision: 4,
         operation: "review",
-        lineage,
-        summary: "Ready to comment",
+        ...parked,
+        summary,
         changedSinceParked: false,
         commands,
         reason,
@@ -406,6 +413,69 @@ describe("AttentionClientProvider", () => {
     await act(async () => root.unmount());
   });
 
+  it("shows what to do, the worktree path, and the unmerged files for a blocked worktree", async () => {
+    const instruction = "Branch 947 has a merge in progress in its worktree. Finish or abort it.";
+    const { container, root } = await renderAttention({
+      snapshot: snapshot(
+        attentionWith(
+          {
+            _tag: "WorktreeBlocked",
+            reason: "operation-in-progress",
+            branch: "947",
+            path: "/worktrees/947",
+            operation: "merge",
+            unmergedPaths: ["src/a.ts", "src/b.ts"],
+          },
+          ["hand-back"],
+          null,
+          instruction,
+        ),
+      ),
+      client: defaultClient(),
+    });
+
+    const text = container.textContent ?? "";
+    expect(text.split(instruction)).toHaveLength(2);
+    expect(text).toContain("/worktrees/947");
+    expect(text).toContain("src/a.ts");
+    expect(text).toContain("src/b.ts");
+    await act(async () => root.unmount());
+  });
+
+  const parentRunId = "8a30130e-a15e-411b-87c3-6b23cc581c24";
+  it.each([
+    {
+      parent: parentRunId,
+      parentRun: { operation: "review", startedAtMillis: 0 },
+      label: /^Review · started /,
+    },
+    { parent: parentRunId, parentRun: null, label: /^Earlier Run$/ },
+    { parent: "issue:acme:%2353", parentRun: null, label: /^#53$/ },
+  ])("labels the lineage parent without its raw id ($label)", async ({ parent, parentRun, label }) => {
+    const { container, root } = await renderAttention({
+      snapshot: snapshot(
+        attentionWith({ _tag: "Stuck", summary: "Need a person" }, ["hand-back"], null, "Need a person", {
+          lineage: { ...lineage, parent, hop: 1 },
+          parentRun,
+        }),
+      ),
+      client: defaultClient(),
+    });
+
+    await act(async () =>
+      [...container.querySelectorAll("button")]
+        .find((candidate) => candidate.textContent?.includes("From #817"))
+        ?.click(),
+    );
+
+    const titles = [...container.querySelectorAll('[data-slot="trace-title"]')].map(
+      (node) => node.textContent,
+    );
+    expect(titles.some((title) => label.test(title ?? ""))).toBe(true);
+    expect(container.textContent).not.toContain(parent);
+    await act(async () => root.unmount());
+  });
+
   it("dismisses a notification through the client", async () => {
     const dismiss = vi.fn<AttentionClient["dismiss"]>();
     const { container, root } = await renderAttention({
@@ -427,7 +497,7 @@ describe("AttentionClientProvider", () => {
   });
 
   it("keeps the Attention list visible and points to System Settings when OS delivery fails", async () => {
-    const openSettings = vi.fn();
+    const openSettings = vi.fn<() => void>();
     const { container, root } = await renderAttention({
       snapshot: snapshot(attentionWith({ _tag: "Stuck", summary: "Need a person" }, ["hand-back"], null)),
       client: defaultClient(),

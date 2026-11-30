@@ -9,6 +9,7 @@ import {
 } from "@cogwork/contracts";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vitest";
+
 import { harnessAlerts } from "./harness-alerts";
 
 const claude = Schema.decodeSync(HarnessName)("claude");
@@ -22,6 +23,8 @@ const operation = (id: string, harness: string | null) => ({
   instructionPackage: null,
   instruction: "",
   permissionProfile: "read-only",
+  commands: { allow: [], deny: [] },
+  connections: [],
   requires: [],
   model: { harness, model: null, options: [] },
   forEach: null,
@@ -67,6 +70,7 @@ const park = (reason: { readonly _tag: string }, operation = "triage") =>
     publishedRevision: 1,
     operation,
     lineage: { root: "issue:acme:%231", parent: null, hop: 0 },
+    parentRun: null,
     summary: "Parked",
     changedSinceParked: false,
     commands: ["hand-back"],
