@@ -12,10 +12,12 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
+import * as Ref from "effect/Ref";
 import * as SqlClient from "effect/sql/SqlClient";
 import { TestClock } from "effect/testing";
 
 import { makeControlStoreCoordination } from "./coordination-control-store";
+import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import * as RunControl from "./run-control";
 import { RunLedger } from "./run-ledger";
 import { layerMemory as runLedgerLayer, record } from "./run-ledger-fixtures";
@@ -26,6 +28,13 @@ import {
   controlStoreLayer as actionPlanStoreLayer,
   WorkflowActionPlanStore,
 } from "./workflow-action-plan-store";
+import {
+  decodeBranchName,
+  recordedManagerLayer,
+  WorktreeRecorder,
+  workspaceWith,
+  worktreePath,
+} from "./worktree-fixtures";
 
 const workspace = WorkspaceId.make("workspace");
 const issue = { _tag: "Issue", workspace, id: WorkItemId.make("#1") } as const satisfies WorkItemRef;
@@ -50,10 +59,26 @@ const coordinationTables = [
 ];
 const itemTables = [...coordinationTables, "workflow_action_plans"];
 
+const itemBranch = decodeBranchName("1-start-over");
+const earlierBranch = decodeBranchName("1-earlier");
+const registeredWorkspace = workspaceWith();
+
 const testLayer = Layer.mergeAll(
   actionPlanStoreLayer.pipe(Layer.provideMerge(temporaryControlStoreLayer)),
   runLedgerLayer,
   RunControl.layer,
+  Layer.succeed(
+    WorkspaceRegistry,
+    readOnlyRegistry({
+      workspaces: [{ ...registeredWorkspace, config: { ...registeredWorkspace.config, id: workspace } }],
+      failures: [],
+    }),
+  ),
+  recordedManagerLayer({
+    worktrees: [itemBranch, earlierBranch].map((branch) => ({ path: worktreePath(branch), branch })),
+    remoteBranches: [itemBranch],
+    divergence: { ahead: 2, behind: 1 },
+  }),
 );
 
 const runOf = (ref: WorkItemRef, id: string, over: Parameters<typeof record>[2] = {}) =>
@@ -103,7 +128,9 @@ const seed = Effect.fn("test.seed")(function* (ref: WorkItemRef) {
     VALUES (${key}, 'revision-1', '{"subscription":{"workflow":"workflow","trigger":"label"}}')
   `;
   yield* plans.create(WorkflowActionPlan.make({ ...plan([]), item: key }));
-  yield* (yield* RunLedger).insertRun(runOf(ref, `${key}-run`, { status: "failed", endedAtMillis: 2000 }));
+  yield* (yield* RunLedger).insertRun(
+    runOf(ref, `${key}-run`, { branch: itemBranch, status: "failed", endedAtMillis: 2000 }),
+  );
 });
 
 const rowCounts = Effect.fn("test.rowCounts")(function* (
@@ -151,6 +178,7 @@ describe("startOver", () => {
         assert.deepStrictEqual(yield* rowCounts(otherIssue), seededCounts);
         assert.strictEqual(yield* runCountOf(item), 0);
         assert.strictEqual(yield* runCountOf(otherIssue), 1);
+        assert.deepStrictEqual(yield* Ref.get((yield* WorktreeRecorder).deletedBranches), [itemBranch]);
         const coordination = yield* makeControlStoreCoordination;
         assert.strictEqual(yield* coordination.observe(item, "revision-1", { _tag: "Unknown" }), "moved");
         assert.strictEqual((yield* coordination.read(item)).gate(operation)._tag, "Open");
@@ -178,6 +206,7 @@ describe("startOver", () => {
 
       assert.strictEqual(error?._tag === "StartOverRefused" && error.reason, "run-active");
       assert.deepStrictEqual(yield* rowCounts(issue), { ...seededCounts, coordination_claim_events: 3 });
+      assert.deepStrictEqual(yield* Ref.get((yield* WorktreeRecorder).deletedBranches), []);
     }).pipe(Effect.provide(testLayer)),
   );
 
@@ -231,16 +260,37 @@ describe("startOver", () => {
       assert.match(error?.message ?? "", /did not stop in 5 seconds/);
       assert.deepStrictEqual(yield* rowCounts(issue), seededCounts);
       assert.strictEqual(yield* runCountOf(issue), 2);
+      assert.deepStrictEqual(yield* Ref.get((yield* WorktreeRecorder).deletedBranches), []);
     }).pipe(Effect.provide(testLayer)),
   );
 
-  it.effect("previews the number of the item's Runs", () =>
+  it.effect("removes the worktree and local branch of the item's latest Run with a branch", () =>
+    Effect.gen(function* () {
+      const ledger = yield* RunLedger;
+      yield* ledger.insertRun(runOf(issue, "earlier-run", { branch: earlierBranch, startedAtMillis: 500 }));
+      yield* ledger.insertRun(runOf(issue, "latest-run", { branch: itemBranch, startedAtMillis: 900 }));
+      yield* ledger.insertRun(runOf(issue, "read-only-run", { startedAtMillis: 1500 }));
+
+      yield* startOver({ item: issue });
+
+      assert.deepStrictEqual(yield* Ref.get((yield* WorktreeRecorder).removed), [
+        { path: worktreePath(itemBranch), force: true },
+      ]);
+      assert.deepStrictEqual(yield* Ref.get((yield* WorktreeRecorder).deletedBranches), [itemBranch]);
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.effect("previews the number of the item's Runs, its branch, and its commits that are not pushed", () =>
     Effect.gen(function* () {
       yield* seed(issue);
       yield* seed(otherIssue);
       yield* (yield* RunLedger).insertRun(runOf(issue, "second-run"));
 
-      assert.deepStrictEqual(yield* previewStartOver({ item: issue }), { runs: 2 });
+      assert.deepStrictEqual(yield* previewStartOver({ item: issue }), {
+        runs: 2,
+        branch: itemBranch,
+        unpushedCommits: 2,
+      });
     }).pipe(Effect.provide(testLayer)),
   );
 });

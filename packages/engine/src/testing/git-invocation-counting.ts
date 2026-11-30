@@ -23,6 +23,7 @@ const makeEmptyCounts = () =>
     addWorktree: 0,
     removeWorktree: 0,
     listWorktrees: 0,
+    deleteBranch: 0,
     fastForward: 0,
     divergence: 0,
     operationInProgress: 0,
@@ -70,6 +71,7 @@ export const countingLayer = Layer.effect(
       removeWorktree: (repoPath, worktreePath, force) =>
         counter.track("removeWorktree", git.removeWorktree(repoPath, worktreePath, force)),
       listWorktrees: (repoPath) => counter.track("listWorktrees", git.listWorktrees(repoPath)),
+      deleteBranch: (repoPath, branch) => counter.track("deleteBranch", git.deleteBranch(repoPath, branch)),
       fastForward: (worktreePath, remote, branch) =>
         counter.track("fastForward", git.fastForward(worktreePath, remote, branch)),
       divergence: (worktreePath, remote, branch) =>

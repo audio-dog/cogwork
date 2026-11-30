@@ -1,4 +1,11 @@
-import { keyOf, WorkItemId, type WorkItemRef, WorkspaceId } from "@cogwork/contracts";
+import {
+  BranchName,
+  keyOf,
+  type StartOverPreview,
+  WorkItemId,
+  type WorkItemRef,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
@@ -12,8 +19,10 @@ const issue: WorkItemRef = {
   id: WorkItemId.make("#1048"),
 };
 
-const daemonOf = (sent: Ref.Ref<ReadonlyArray<WorkItemRef>>) => ({
-  preview: () => Effect.succeed({ runs: 3 }),
+const noWorktree: StartOverPreview = { runs: 3, branch: null, unpushedCommits: 0 };
+
+const daemonOf = (sent: Ref.Ref<ReadonlyArray<WorkItemRef>>, preview = noWorktree) => ({
+  preview: () => Effect.succeed(preview),
   startOver: (item: WorkItemRef) => Ref.update(sent, (items) => [...items, item]),
 });
 
@@ -54,6 +63,26 @@ describe("start-over command", () => {
 
       assert.deepStrictEqual(yield* Ref.get(asked), questions);
       assert.deepStrictEqual(yield* Ref.get(sent), [issue]);
+    }),
+  );
+
+  it.effect.each([
+    { unpushedCommits: 1, phrase: "1 commit not pushed" },
+    { unpushedCommits: 4, phrase: "4 commits not pushed" },
+  ])("names the branch and $phrase in the question", ({ unpushedCommits, phrase }) =>
+    Effect.gen(function* () {
+      const sent = yield* Ref.make<ReadonlyArray<WorkItemRef>>([]);
+      const asked = yield* Ref.make<ReadonlyArray<string>>([]);
+
+      yield* startOver(
+        { workspace: "cogwork", item: "#1048", yes: false },
+        (question) => Ref.modify(asked, (all) => [true, [...all, question]]),
+        daemonOf(sent, { runs: 1, branch: BranchName.make("1048-start-over"), unpushedCommits }),
+      );
+
+      assert.deepStrictEqual(yield* Ref.get(asked), [
+        `Start over ${keyOf(issue)}? Cogwork stops an active Run, then deletes the item's coordination records, Workflow action plans, 1 Run, worktree, and local branch 1048-start-over (${phrase}).`,
+      ]);
     }),
   );
 });

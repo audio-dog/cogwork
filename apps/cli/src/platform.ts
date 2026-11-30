@@ -9,8 +9,15 @@ import * as Path from "effect/Path";
 import type * as PlatformError from "effect/PlatformError";
 import * as ChildProcess from "effect/process/ChildProcess";
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
-import * as Record from "effect/Record";
 import * as Stream from "effect/Stream";
+
+import {
+  decodeOperationRecord,
+  encodeOperationRecord,
+  gitOperationMarkers,
+  operationRecordKey,
+} from "./git-operation-record";
+import { parseDivergence, parseRefObjects, parseWorktrees } from "./git-output";
 
 const describe = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
 const timeoutMessage = (command: string, deadline: string) => `${command} timed out after ${deadline}`;
@@ -35,83 +42,7 @@ const captureWith = (spawner: ChildProcessSpawner["Service"]) => (command: Child
     ),
   );
 
-const parseWorktreeBlock = (block: string) => {
-  const fields = block.split("\0");
-  const field = (prefix: string) =>
-    fields.find((value) => value.startsWith(prefix))?.slice(prefix.length) ?? null;
-  const path = field("worktree ");
-  const branchRef = field("branch ");
-  return {
-    entry: path ? { path, branch: branchRef ? branchRef.replace("refs/heads/", "") : null } : null,
-    prunable: fields.some((value) => value === "prunable" || value.startsWith("prunable ")),
-  };
-};
-
-const parseWorktrees = (stdout: string) => {
-  const parsed = stdout.split("\0\0").filter(Boolean).map(parseWorktreeBlock);
-  return {
-    entries: parsed.flatMap(({ entry, prunable }) => {
-      if (!entry || prunable) return [];
-      return [entry];
-    }),
-    hasPrunable: parsed.some(({ prunable }) => prunable),
-  };
-};
-
-const countAt = (parts: ReadonlyArray<string>, index: number) => {
-  const value = Number(parts[index]);
-  return Number.isSafeInteger(value) && value >= 0 ? value : null;
-};
-
-const parseDivergence = (stdout: string) => {
-  const parts = stdout.trim().split(/\s+/);
-  const behind = countAt(parts, 0);
-  const ahead = countAt(parts, 1);
-  if (behind === null || ahead === null) return null;
-  return { ahead, behind } satisfies Git.BranchDivergence;
-};
-
-const parseRefObjects = (output: string) =>
-  new Map(
-    output.split("\n").flatMap((line) => {
-      const [objectId, ref] = line.split("\t");
-      const missingRefPart = !objectId || !ref;
-      if (missingRefPart) return [];
-      return [[ref, objectId] as const];
-    }),
-  );
-
 const gitCommandDeadline = "5 minutes";
-
-interface GitOperationState {
-  readonly marker: string;
-  readonly identityPaths: readonly [string, ...ReadonlyArray<string>];
-}
-
-const gitOperationStates = {
-  merge: [{ marker: "MERGE_HEAD", identityPaths: ["MERGE_HEAD"] }],
-  rebase: [
-    { marker: "rebase-merge", identityPaths: ["rebase-merge/onto", "rebase-merge/orig-head"] },
-    { marker: "rebase-apply/rebasing", identityPaths: ["rebase-apply/onto", "rebase-apply/orig-head"] },
-  ],
-  "cherry-pick": [{ marker: "CHERRY_PICK_HEAD", identityPaths: ["CHERRY_PICK_HEAD"] }],
-} satisfies { readonly [Operation in Git.GitOperation]: ReadonlyArray<GitOperationState> };
-
-const gitOperationMarkers = Record.toEntries(gitOperationStates).flatMap(([operation, states]) =>
-  states.map((state) => ({ operation, ...state })),
-);
-
-const operationRecordKey = "cogwork.operation";
-
-const encodeOperationRecord = ({ operation, identity, head }: Git.GitOperationRecord) =>
-  `${operation} ${identity} ${head}`;
-
-const decodeOperationRecord = (value: string) => {
-  const [recordedOperation, identity, head, ...rest] = value.trim().split(" ");
-  const operation = Record.keys(gitOperationStates).find((candidate) => candidate === recordedOperation);
-  const complete = operation && identity && head && rest.length === 0;
-  return complete ? ({ operation, identity, head } satisfies Git.GitOperationRecord) : null;
-};
 
 export const gitLayer = Layer.effect(
   Git.Git,
@@ -313,6 +244,7 @@ export const gitLayer = Layer.effect(
           ),
           Effect.map(({ entries }) => entries),
         ),
+      deleteBranch: (repoPath, branch) => runGit(repoPath, ["branch", "-D", branch]).pipe(Effect.asVoid),
       fastForward: (worktreePath, remote, branch) =>
         runGit(worktreePath, ["merge", "--ff-only", `${remote}/${branch}`]).pipe(Effect.asVoid),
       divergence: (worktreePath, remote, baseBranch, head = { branch: baseBranch }) => {

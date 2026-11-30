@@ -18,6 +18,7 @@ import {
 } from "./git";
 import * as Worktree from "./worktree";
 import { type FileStat, WorktreeFs, type WorktreeFsService } from "./worktree-fs";
+import type { WorktreeSettings } from "./worktree-settings";
 
 const decodeConfig = Schema.decodeSync(WorkspaceConfig);
 export const decodeBranchName = Schema.decodeSync(BranchName);
@@ -25,7 +26,7 @@ export const item = { id: "#13", title: "Worktree lifecycle" } satisfies Worktre
 export const worktreePath = (branch = Worktree.branchName(item)) =>
   Worktree.worktreePathFor(Worktree.worktreeRoot("/repo"), branch);
 
-export const workspaceWith = (worktrees?: Worktree.WorktreeSettings) => ({
+export const workspaceWith = (worktrees?: WorktreeSettings) => ({
   source: "test.workspace.ts",
   contributions: [],
   config: decodeConfig({
@@ -47,6 +48,7 @@ export const makeRecorder = Effect.fn("test.makeRecorder")(function* () {
     >([]),
     added: yield* Ref.make<ReadonlyArray<AddWorktreeArgs>>([]),
     removed: yield* Ref.make<ReadonlyArray<{ readonly path: string; readonly force: boolean }>>([]),
+    deletedBranches: yield* Ref.make<ReadonlyArray<string>>([]),
     fastForwarded: yield* Ref.make<ReadonlyArray<string>>([]),
     rebased: yield* Ref.make<ReadonlyArray<string>>([]),
     blockedPushes: yield* Ref.make<ReadonlyArray<{ readonly path: string; readonly remote: string }>>([]),
@@ -132,6 +134,8 @@ export const fakeGit = (
       Ref.get(recorder.registeredWorktrees).pipe(
         Effect.map((registered) => [...(options.worktrees ?? []), ...registered]),
       ),
+    deleteBranch: (_repoPath: string, branch: string) =>
+      Ref.update(recorder.deletedBranches, (log) => [...log, branch]),
     fastForward: (worktreePath: string, _remote: string, _branch: string) =>
       Ref.update(recorder.fastForwarded, (log) => [...log, worktreePath]),
     divergence: (path: string, remote: string, branch: string, head?: DivergenceHead) =>
@@ -188,12 +192,12 @@ export const fakeFs = (
 export const provide = (git: GitService, fs: WorktreeFsService) =>
   Layer.mergeAll(Layer.succeed(Git, git), Layer.succeed(WorktreeFs, fs));
 
-export const worktreeLayer = (
+const recordedDependencies = (
   options: Parameters<typeof fakeGit>[1],
   stats: Readonly<Record<string, FileStat>> = {},
   registerOnRemove?: WorktreeEntry,
-) => {
-  const dependencies = Layer.merge(
+) =>
+  Layer.merge(
     Layer.effect(
       Git,
       Effect.map(WorktreeRecorder, (recorder) => fakeGit(recorder, options)),
@@ -203,8 +207,19 @@ export const worktreeLayer = (
       Effect.map(WorktreeRecorder, (recorder) => fakeFs(recorder, stats, registerOnRemove)),
     ),
   );
-  return Layer.effect(LayeredWorktree, Worktree.make).pipe(
-    Layer.provide(dependencies),
+
+export const worktreeLayer = (
+  options: Parameters<typeof fakeGit>[1],
+  stats: Readonly<Record<string, FileStat>> = {},
+  registerOnRemove?: WorktreeEntry,
+) =>
+  Layer.effect(LayeredWorktree, Worktree.make).pipe(
+    Layer.provide(recordedDependencies(options, stats, registerOnRemove)),
     Layer.provideMerge(WorktreeRecorder.layer),
   );
-};
+
+export const recordedManagerLayer = (options: Parameters<typeof fakeGit>[1]) =>
+  Worktree.managerLayer.pipe(
+    Layer.provide(recordedDependencies(options)),
+    Layer.provideMerge(WorktreeRecorder.layer),
+  );

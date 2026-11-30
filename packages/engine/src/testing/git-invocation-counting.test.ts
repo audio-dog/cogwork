@@ -11,6 +11,7 @@ const baseGitLayer = Layer.succeed(Git, {
   addWorktree: () => Effect.void,
   removeWorktree: () => Effect.void,
   listWorktrees: () => Effect.succeed([]),
+  deleteBranch: () => Effect.void,
   fastForward: () => Effect.void,
   divergence: () => Effect.succeed({ ahead: 0, behind: 0 }),
   operationInProgress: () => Effect.succeed(null),
@@ -40,6 +41,7 @@ layer(countingLayer.pipe(Layer.provide(baseGitLayer)))((it) => {
       });
       yield* git.removeWorktree("/repo", "/worktree", true);
       yield* git.listWorktrees("/repo");
+      yield* git.deleteBranch("/repo", "branch");
       yield* git.fastForward("/worktree", "origin", "branch");
       yield* git.divergence("/worktree", "origin", "branch");
       yield* git.operationInProgress("/worktree");
@@ -57,6 +59,7 @@ layer(countingLayer.pipe(Layer.provide(baseGitLayer)))((it) => {
         addWorktree: 1,
         removeWorktree: 1,
         listWorktrees: 1,
+        deleteBranch: 1,
         fastForward: 1,
         divergence: 1,
         operationInProgress: 1,
@@ -77,6 +80,7 @@ layer(countingLayer.pipe(Layer.provide(baseGitLayer)))((it) => {
         addWorktree: 0,
         removeWorktree: 0,
         listWorktrees: 0,
+        deleteBranch: 0,
         fastForward: 0,
         divergence: 0,
         operationInProgress: 0,

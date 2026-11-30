@@ -20,6 +20,8 @@ import {
   unresolvableMessage,
 } from "./worktree-diagnostics";
 import { WorktreeFs } from "./worktree-fs";
+import { itemWorktree, removeItemWorktree } from "./worktree-item";
+import { baseBranchOf, linkPathsFor, remoteOf, type WorktreeSettings } from "./worktree-settings";
 
 export const worktreeEnsureDuration = Metric.timer("cogwork_worktree_ensure_duration", {
   description: "Time to ensure a worktree is ready for a Run.",
@@ -39,15 +41,6 @@ export class WorktreeError extends Schema.TaggedError<WorktreeError>()("Worktree
 export interface WorkItemRef {
   readonly id: string;
   readonly title: string;
-}
-
-export interface WorktreeSettings {
-  readonly root?: string;
-  readonly remote?: string;
-  readonly baseBranch?: string;
-  readonly linkPaths?: ReadonlyArray<string>;
-  readonly setup?: ReadonlyArray<string>;
-  readonly reapAfterMillis?: number;
 }
 
 const joinPath = (base: string, segment: string) => `${base.replace(/\/+$/, "")}/${segment}`;
@@ -84,11 +77,6 @@ const safeWorktreeBranch = (branch: string) =>
   !branch.startsWith("/") &&
   !branch.includes("\\") &&
   branch.split("/").every((segment) => segment !== "" && segment !== "." && segment !== "..");
-
-const remoteOf = (config?: WorktreeSettings) => config?.remote ?? "origin";
-export const baseBranchOf = (config?: WorktreeSettings) => config?.baseBranch ?? "main";
-
-const linkPathsFor = (config?: WorktreeSettings) => [...new Set(config?.linkPaths ?? [])];
 
 export interface EnsuredWorktree {
   readonly branch: BranchName;
@@ -154,6 +142,14 @@ export const make = Effect.gen(function* () {
 
   const pathFor = (repoPath: string, config: WorktreeSettings | undefined, branch: string) =>
     worktreePathFor(worktreeRoot(repoPath, config), branch);
+
+  const itemLocation = (workspace: RegisteredWorkspace, branch: BranchName) => ({
+    repoPath: workspace.config.checkoutPath,
+    path: pathFor(workspace.config.checkoutPath, workspace.config.worktrees, branch),
+    remote: remoteOf(workspace.config.worktrees),
+    baseBranch: baseBranchOf(workspace.config.worktrees),
+    branch,
+  });
 
   const linkPath = Effect.fn("Worktree.linkPath")(function* (
     repoPath: string,
@@ -521,6 +517,10 @@ export const make = Effect.gen(function* () {
     pushBranchIfAhead,
     list,
     remove,
+    itemWorktree: (workspace: RegisteredWorkspace, branch: BranchName) =>
+      itemWorktree(git, itemLocation(workspace, branch)),
+    removeItemWorktree: (workspace: RegisteredWorkspace, branch: BranchName) =>
+      removeItemWorktree(git, itemLocation(workspace, branch)),
     reconcile,
     withRunOwnershipLock,
     tryWithMaintenanceLock,
