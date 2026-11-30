@@ -1,0 +1,19 @@
+packages/engine/src/workflow-run-retry.test.ts
+  s_46e19783b91608::t_9d0d9f481a6243 9,25,30,406-458
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "519a080489d9c8545934497dfbbfa377df425f06",
+  "prompts": {},
+  "sessions": {
+    "s_46e19783b91608": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "096d03f7-de95-4856-bc5e-2ffd32a94afc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
