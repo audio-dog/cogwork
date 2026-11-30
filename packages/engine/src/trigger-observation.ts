@@ -220,44 +220,45 @@ export const make = Effect.gen(function* () {
     });
   });
 
+  const reportHealthOf = (source: TriggerSource) => (message: string | null) =>
+    setHealth(source.id, "observing", message);
+
   const observe = (
     source: TriggerSource,
     subscriptions: ReadonlyArray<TriggerSubscription>,
     fingerprint: string,
   ) =>
-    source
-      .observe(subscriptions, sweepReadPort, (message) => setHealth(source.id, "observing", message))
-      .pipe(
-        Stream.runForEach((event) =>
-          decodeTriggerEvent(event).pipe(
-            Effect.matchEffect({
-              onFailure: (error) =>
-                Effect.logWarning("Trigger event does not decode; skipping it", {
-                  source: source.id,
-                  item: keyOf(event.key),
-                  message: error.message,
-                }),
-              onSuccess: (decoded) => admit(source, subscriptions, decoded),
-            }),
-          ),
-        ),
-        Effect.catchTag("SourceFailure", (error: SourceFailure) =>
-          setHealth(source.id, "failed", error.message).pipe(Effect.andThen(waitForRetry(error))),
-        ),
-        Effect.catchCause((cause) =>
-          EffectCause.hasInterruptsOnly(cause)
-            ? Effect.void
-            : setHealth(source.id, "failed", EffectCause.pretty(cause)),
-        ),
-        Effect.ensuring(
-          Ref.update(fingerprints, (current) => {
-            if (current.get(source.id) !== fingerprint) return current;
-            const next = new Map(current);
-            next.delete(source.id);
-            return next;
+    source.observe(subscriptions, sweepReadPort, reportHealthOf(source)).pipe(
+      Stream.runForEach((event) =>
+        decodeTriggerEvent(event).pipe(
+          Effect.matchEffect({
+            onFailure: (error) =>
+              Effect.logWarning("Trigger event does not decode; skipping it", {
+                source: source.id,
+                item: keyOf(event.key),
+                message: error.message,
+              }),
+            onSuccess: (decoded) => admit(source, subscriptions, decoded),
           }),
         ),
-      );
+      ),
+      Effect.catchTag("SourceFailure", (error: SourceFailure) =>
+        setHealth(source.id, "failed", error.message).pipe(Effect.andThen(waitForRetry(error))),
+      ),
+      Effect.catchCause((cause) =>
+        EffectCause.hasInterruptsOnly(cause)
+          ? Effect.void
+          : setHealth(source.id, "failed", EffectCause.pretty(cause)),
+      ),
+      Effect.ensuring(
+        Ref.update(fingerprints, (current) => {
+          if (current.get(source.id) !== fingerprint) return current;
+          const next = new Map(current);
+          next.delete(source.id);
+          return next;
+        }),
+      ),
+    );
 
   const syncSource = Effect.fn("TriggerObservation.syncSource")(function* (
     source: TriggerSource,

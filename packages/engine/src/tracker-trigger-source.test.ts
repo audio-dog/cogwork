@@ -104,9 +104,9 @@ const tracker = (options: {
 }) => ({
   openItemsChangedSince: (
     workspace: WorkspaceIssueTrackerBinding,
-    sinceMillis: (target: string) => number,
+    sinceMillisFor: (target: string) => number,
   ) => {
-    options.read?.(workspace, sinceMillis(repository));
+    options.read?.(workspace, sinceMillisFor(repository));
     return Effect.succeed(repositoryRead(options.changed ?? []));
   },
   openItemsWithLabel: (_workspace: WorkspaceIssueTrackerBinding, label: string) =>
@@ -286,8 +286,8 @@ describe("Tracker Trigger source", () => {
       "github",
       {
         ...tracker({}),
-        openItemsChangedSince: (_workspace, sinceMillis) => {
-          changedReads.push(sinceMillis(repository));
+        openItemsChangedSince: (_workspace, sinceMillisFor) => {
+          changedReads.push(sinceMillisFor(repository));
           return changedReads.length === 2
             ? Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "GitHub returned 502" }))
             : Effect.succeed(repositoryRead([]));
@@ -347,8 +347,8 @@ describe("Tracker Trigger source", () => {
       "github",
       {
         ...tracker({}),
-        openItemsChangedSince: (_workspace, sinceMillis) => {
-          changedReads.push(sinceMillis(repository));
+        openItemsChangedSince: (_workspace, sinceMillisFor) => {
+          changedReads.push(sinceMillisFor(repository));
           return Effect.succeed(repositoryRead(changedReads.length === 1 ? [item(1)] : []));
         },
       },
@@ -379,12 +379,18 @@ describe("Tracker Trigger source", () => {
       "linear",
       {
         ...tracker({}),
-        openItemsChangedSince: (_workspace, sinceMillis) => {
-          changedReads.push({ AUD: sinceMillis("AUD"), PLAT: sinceMillis("PLAT") });
+        openItemsChangedSince: (_workspace, sinceMillisFor) => {
+          changedReads.push({ AUD: sinceMillisFor("AUD"), PLAT: sinceMillisFor("PLAT") });
           return Effect.succeed({
             targets: [{ target: "AUD", items: [] }],
             failures: [
-              new IssueTrackerError({ reason: "unavailable", message: "Linear team not found: PLAT" }),
+              {
+                target: "PLAT",
+                error: new IssueTrackerError({
+                  reason: "unavailable",
+                  message: "Linear team not found: PLAT",
+                }),
+              },
             ],
           });
         },

@@ -224,8 +224,8 @@ describe("TriggerObservation", () => {
         "github",
         {
           ...emptyTracker,
-          openItemsChangedSince: (_workspace, sinceMillis) =>
-            Ref.update(changedReads, (reads) => [...reads, sinceMillis("acme/example")]).pipe(
+          openItemsChangedSince: (_workspace, sinceMillisFor) =>
+            Ref.update(changedReads, (reads) => [...reads, sinceMillisFor("acme/example")]).pipe(
               Effect.map(() => ({ targets: [{ target: "acme/example", items: [] }], failures: [] })),
             ),
         },
@@ -401,7 +401,6 @@ describe("TriggerObservation", () => {
           issueTracker: { type: "linear", teams: ["AUD", "PLAT"] },
         }),
       };
-      const registryState = { workspaces: [linearWorkspace], failures: [] };
       const labelDocument = Schema.decodeSync(WorkflowDocument)({
         ...selectedDocument,
         triggers: [
@@ -418,42 +417,28 @@ describe("TriggerObservation", () => {
         const tracker = makeTrackerTriggerSource(
           "linear",
           makeIssueReads(yield* LinearClient),
-          Effect.succeed(registryState),
+          Effect.succeed({ workspaces: [linearWorkspace], failures: [] }),
           null,
         );
-        const current = yield* Ref.make(record(true, labelDocument));
-        const processed = yield* Ref.make<string | null>(null);
-        const observed = yield* Ref.make(0);
-        const sourceRevision = yield* Ref.make<string | null>(null);
-        const observation = yield* make.pipe(
-          Effect.provideService(Workflows, workflowService(current)),
-          Effect.provideService(Coordination, coordinationService(processed, observed, sourceRevision)),
-          Effect.provideService(TriggerSources, [tracker]),
-          Effect.provideService(TriggerObservationStore, yield* makeMemoryTriggerObservationStore),
-          Effect.provideService(DaemonEventBus, yield* makeDaemonEventBus),
-          Effect.provideService(IssueTracker, yield* makeEmptyIssueTracker),
-          Effect.provideService(WorkspaceRegistry, readOnlyRegistry(registryState)),
-        );
-        const changed = yield* observation.changes.pipe(
-          Stream.take(1),
-          Stream.runCollect,
-          Effect.timeoutOption("1 second"),
-          Effect.forkChild({ startImmediately: true }),
-        );
-        yield* TestClock.adjust("1 second");
-        const admitted = yield* Fiber.join(changed);
+        const { observation } = yield* makeWorkspaceObservation({
+          document: labelDocument,
+          workspace: linearWorkspace,
+          sources: [tracker],
+        });
+        yield* Effect.yieldNow;
+        const admitted = yield* observation.eligible;
         const failingHealth = yield* observation.health;
         yield* TestClock.adjust("60 seconds");
 
         assert.deepStrictEqual(
-          Option.map(admitted, (admissions) => admissions.map(({ event }) => event.key)),
-          Option.some([{ _tag: "Issue", workspace: selectedWorkspaceId, id: auditIssueId }]),
+          admitted.map(({ event }) => event.key),
+          [{ _tag: "Issue", workspace: selectedWorkspaceId, id: auditIssueId }],
         );
         assert.deepStrictEqual(failingHealth, [
           {
             source: "linear",
             status: "observing",
-            message: "Linear team not found: PLAT (workspace selected)",
+            message: "PLAT: Linear team not found: PLAT (workspace selected)",
           },
         ]);
         assert.deepStrictEqual(yield* observation.health, [

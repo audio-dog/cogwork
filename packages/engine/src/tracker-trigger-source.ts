@@ -221,7 +221,7 @@ export const makeTrackerTriggerSource = (
         ),
       ]),
       failures: triggerReads.flatMap(({ failures }) =>
-        failures.map(({ message }) => `${message} (workspace ${workspaceId})`),
+        failures.map(({ target, error }) => `${target}: ${error.message} (workspace ${workspaceId})`),
       ),
       workspace: workspaceId,
     };

@@ -205,10 +205,10 @@ export const makeIssueReads = (client: GitHubClientService) => {
     // GitHub answers `since=1970-01-01T00:00:00.000Z` with an empty issue list.
     openItemsChangedSince: (
       workspace: WorkspaceIssueTrackerBinding,
-      sinceMillis: (target: string) => number,
+      sinceMillisFor: (target: string) => number,
     ) =>
       triggerRead(workspace, (repository) => {
-        const since = sinceMillis(repository);
+        const since = sinceMillisFor(repository);
         return since > 0 ? { since } : {};
       }),
     openItemsWithLabel: (workspace: WorkspaceIssueTrackerBinding, label: string) =>

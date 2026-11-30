@@ -14,6 +14,7 @@ import {
   IssueTrackerError,
   type ListedTrackerItem,
   type TrackerComment,
+  type TrackerTargetFailure,
   type TrackerTargetRead,
   type TrackerTriggerRead,
 } from "../issue-tracker";
@@ -150,15 +151,15 @@ const listItems = Effect.fn("linear.listItems")(function* (
   return yield* Effect.forEach(perTeam.flat(), listedItem);
 });
 
-const teamReads = <A>(reads: ReadonlyArray<A>, failures: ReadonlyArray<IssueTrackerError>) => {
-  const [firstFailure] = failures;
-  if (reads.length === 0 && firstFailure) return Effect.fail(firstFailure);
-  return Effect.succeed({ reads, failures });
-};
-
 const readEachTeam = <A>(workspace: WorkspaceIssueTrackerBinding, readTeam: ReadTeam<A>) =>
-  Effect.partition(targetsFor(workspace), (target) => readTeam(target)).pipe(
-    Effect.flatMap(([reads, failures]) => teamReads(reads, failures)),
+  Effect.partition(targetsFor(workspace), (target) =>
+    readTeam(target).pipe(Effect.mapError((error): TrackerTargetFailure => ({ target: target.team, error }))),
+  ).pipe(
+    Effect.flatMap(([reads, failures]) => {
+      const [firstFailure] = failures;
+      if (reads.length === 0 && firstFailure) return Effect.fail(firstFailure.error);
+      return Effect.succeed({ reads, failures });
+    }),
   );
 
 const triggerRead = Effect.fn("linear.triggerRead")(function* (
@@ -180,12 +181,12 @@ export const makeIssueReads = (client: LinearClientService) => {
       listItems(workspace, (target) => client.observeIssues(target, null)),
     openItemsChangedSince: (
       workspace: WorkspaceIssueTrackerBinding,
-      sinceMillis: (target: string) => number,
+      sinceMillisFor: (target: string) => number,
     ) =>
       triggerRead(workspace, (target) =>
         client.observeOpenIssuesSince(
           target,
-          sinceMillis(target.team),
+          sinceMillisFor(target.team),
           workspace.config.issueTracker.assigneeAllowlist,
         ),
       ),
@@ -248,9 +249,10 @@ export const makeIssueReads = (client: LinearClientService) => {
       const { reads, failures } = yield* readEachTeam(workspace, client.listLabels);
       yield* Effect.forEach(
         failures,
-        (error) =>
+        ({ target, error }) =>
           Effect.logWarning("Linear team label read failed; listing the labels of the other teams", {
             workspace: workspace.config.id,
+            team: target,
             message: error.message,
           }),
         { discard: true },

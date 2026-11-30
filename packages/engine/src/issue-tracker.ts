@@ -40,9 +40,14 @@ export interface TrackerTargetRead {
   readonly items: ReadonlyArray<ListedTrackerItem>;
 }
 
+export interface TrackerTargetFailure {
+  readonly target: string;
+  readonly error: IssueTrackerError;
+}
+
 export interface TrackerTriggerRead {
   readonly targets: ReadonlyArray<TrackerTargetRead>;
-  readonly failures: ReadonlyArray<IssueTrackerError>;
+  readonly failures: ReadonlyArray<TrackerTargetFailure>;
 }
 
 export const emptyTriggerRead: TrackerTriggerRead = { targets: [], failures: [] };
@@ -150,7 +155,7 @@ export const makeEmpty = Effect.succeed({
   observe: emptyRead<ReadonlyArray<TrackerItem>>([]),
   openItemsChangedSince: (
     workspace: WorkspaceIssueTrackerBinding,
-    _sinceMillis: (target: string) => number,
+    _sinceMillisFor: (target: string) => number,
   ) => emptyRead(emptyTriggerRead)(workspace),
   openItemsWithLabel: (workspace: WorkspaceIssueTrackerBinding, _label: string) =>
     emptyRead(emptyTriggerRead)(workspace),
