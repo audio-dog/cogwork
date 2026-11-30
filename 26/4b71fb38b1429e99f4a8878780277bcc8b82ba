@@ -1,0 +1,19 @@
+apps/desktop/src/renderer/src/features/settings-catalog.test.ts
+  s_7efbfde54eb962::t_a1a5eea68b4785 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "264b71fb38b1429e99f4a8878780277bcc8b82ba",
+  "prompts": {},
+  "sessions": {
+    "s_7efbfde54eb962": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c2cfb934-edd9-44a7-875a-e5fd326a4771",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
