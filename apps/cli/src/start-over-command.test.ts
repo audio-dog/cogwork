@@ -1,4 +1,4 @@
-import { WorkItemId, type WorkItemRef, WorkspaceId } from "@cogwork/contracts";
+import { keyOf, WorkItemId, type WorkItemRef, WorkspaceId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
@@ -12,6 +12,11 @@ const issue: WorkItemRef = {
   id: WorkItemId.make("#1048"),
 };
 
+const daemonOf = (sent: Ref.Ref<ReadonlyArray<WorkItemRef>>) => ({
+  preview: () => Effect.succeed({ runs: 3 }),
+  startOver: (item: WorkItemRef) => Ref.update(sent, (items) => [...items, item]),
+});
+
 describe("start-over command", () => {
   it.effect("sends nothing when the person declines", () =>
     Effect.gen(function* () {
@@ -20,7 +25,7 @@ describe("start-over command", () => {
       yield* startOver(
         { workspace: "cogwork", item: "#1048", yes: false },
         () => Effect.succeed(false),
-        (item) => Ref.update(sent, (items) => [...items, item]),
+        daemonOf(sent),
       );
 
       assert.deepStrictEqual(yield* Ref.get(sent), []);
@@ -29,20 +34,25 @@ describe("start-over command", () => {
   );
 
   it.effect.each([
-    { yes: false, questions: 1 },
-    { yes: true, questions: 0 },
-  ])("asks $questions times with yes=$yes, then sends the item", ({ yes, questions }) =>
+    {
+      yes: false,
+      questions: [
+        `Start over ${keyOf(issue)}? Cogwork stops an active Run, then deletes the item's coordination records, Workflow action plans, and 3 Runs.`,
+      ],
+    },
+    { yes: true, questions: [] },
+  ])("asks $questions.length times with yes=$yes, then sends the item", ({ yes, questions }) =>
     Effect.gen(function* () {
       const sent = yield* Ref.make<ReadonlyArray<WorkItemRef>>([]);
-      const asked = yield* Ref.make(0);
+      const asked = yield* Ref.make<ReadonlyArray<string>>([]);
 
       yield* startOver(
         { workspace: "cogwork", item: "#1048", yes },
-        () => Ref.update(asked, (count) => count + 1).pipe(Effect.map(() => true)),
-        (item) => Ref.update(sent, (items) => [...items, item]),
+        (question) => Ref.modify(asked, (all) => [true, [...all, question]]),
+        daemonOf(sent),
       );
 
-      assert.strictEqual(yield* Ref.get(asked), questions);
+      assert.deepStrictEqual(yield* Ref.get(asked), questions);
       assert.deepStrictEqual(yield* Ref.get(sent), [issue]);
     }),
   );

@@ -3,6 +3,7 @@ import {
   DaemonRpcs,
   keyOf,
   parseWorkItemReference,
+  type StartOverPreview,
   type StartOverRefused,
   type WorkItemRef,
   WorkspaceId,
@@ -41,20 +42,27 @@ const readWorkItem = Effect.fn("startOver.readWorkItem")(function* (options: Sta
   );
 });
 
-const questionOf = (item: WorkItemRef) =>
+interface StartOverDaemon<E, R> {
+  readonly preview: (item: WorkItemRef) => Effect.Effect<StartOverPreview, E, R>;
+  readonly startOver: (item: WorkItemRef) => Effect.Effect<void, E, R>;
+}
+
+const runsPhrase = (runs: number) => (runs === 1 ? "1 Run" : `${runs} Runs`);
+
+const questionOf = (item: WorkItemRef, preview: StartOverPreview) =>
   terminalLine(
-    `Start over ${keyOf(item)}? Cogwork deletes the item's coordination records and Workflow action plans.`,
+    `Start over ${keyOf(item)}? Cogwork stops an active Run, then deletes the item's coordination records, Workflow action plans, and ${runsPhrase(preview.runs)}.`,
   );
 
-export const startOver = Effect.fn("startOver.confirmAndSend")(function* <EC, RC, ES, RS>(
+export const startOver = Effect.fn("startOver.confirmAndSend")(function* <EC, RC, ED, RD>(
   options: StartOverOptions,
   confirm: (question: string) => Effect.Effect<boolean, EC, RC>,
-  send: (item: WorkItemRef) => Effect.Effect<void, ES, RS>,
+  daemon: StartOverDaemon<ED, RD>,
 ) {
   const item = yield* readWorkItem(options);
-  const confirmed = options.yes || (yield* confirm(questionOf(item)));
+  const confirmed = options.yes || (yield* confirm(questionOf(item, yield* daemon.preview(item))));
   if (!confirmed) return yield* Console.log("Start over cancelled.");
-  yield* send(item);
+  yield* daemon.startOver(item);
   yield* Console.log(
     terminalLine(`Started over ${keyOf(item)}. Its Triggers admit it again on the next poll.`),
   );
@@ -66,11 +74,10 @@ const startOverError = (error: StartOverRefused | ControlStoreFailure | RpcClien
 const runStartOver = Effect.fn("startOver.run")(
   function* (options: StartOverOptions & { readonly socket: string }) {
     const client = yield* RpcClient.make(DaemonRpcs);
-    yield* startOver(
-      options,
-      (message) => Prompt.Confirm({ message }),
-      (item) => client.StartOver({ item }).pipe(Effect.mapError(startOverError)),
-    );
+    yield* startOver(options, (message) => Prompt.Confirm({ message }), {
+      preview: (item) => client.PreviewStartOver({ item }).pipe(Effect.mapError(startOverError)),
+      startOver: (item) => client.StartOver({ item }).pipe(Effect.mapError(startOverError)),
+    });
   },
   (effect, options) => effect.pipe(Effect.scoped, Effect.provide(clientLayer(options.socket))),
 );
