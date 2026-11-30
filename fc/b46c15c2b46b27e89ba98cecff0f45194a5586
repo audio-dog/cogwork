@@ -1,0 +1,25 @@
+packages/contracts/src/rpc.ts
+  s_5b308a59fe8a99::t_cab64458511bfe 124-137,215
+packages/engine/src/daemon-handlers.ts
+  s_5b308a59fe8a99::t_92e98f5b877193 47,144
+packages/engine/src/start-over.test.ts
+  s_5b308a59fe8a99::t_f41d29f627c7bc 10,12-13,16,19-22,53-85,106,142,152-153,196-235
+packages/engine/src/start-over.ts
+  s_5b308a59fe8a99::t_94bc055e746787 1-9,11,15-16,29-32,35-88,91-92,96-102,111,119,122-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fcb46c15c2b46b27e89ba98cecff0f45194a5586",
+  "prompts": {},
+  "sessions": {
+    "s_5b308a59fe8a99": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c32799f2-064c-40a3-9497-e052552ddfad",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
