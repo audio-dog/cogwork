@@ -6,18 +6,6 @@ language js(typescript, jsx)
 // more than the pass it saves. See issue #433.
 
 any {
-  JsVariableStatement() as $statement where {
-    or {
-      $statement <: contains `const $sname = Effect.$smethod($sargs);`,
-      $statement <: contains `const $sname = pipe($sproducer);` where {
-        $statement <: contains `Effect.$smethod2($seffectArgs)`
-      },
-      $statement <: contains `const $sname = $ssource.pipe($ssteps);` where {
-        $statement <: contains `Effect.$smethod3($seffectArgs2)`
-      }
-    },
-    register_diagnostic(span=$statement, message="Rule: avoid Effect-step const staging. Why this is wrong: this const stores an intermediate Effect step, then later code has to chase names to reconstruct validation, decision, control flow, and the final Effect. Safe remediation: do not move the step into another helper or wrapper. Inline the step into one visible Effect pipeline at the operation that performs the work; use pipe/flatMap/andThen/tap to keep sequencing continuous. Bind a local only for a final domain-shaped value with an explicit domain type, not for staged Effect inputs.", severity="error")
-  },
   JsFunctionBody(statements=$statements) as $block where {
     $statements <: contains `const $fragment = pipe($producerArgs)`,
     $statements <: contains `return pipe($fragment, $...)`,
