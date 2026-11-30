@@ -59,12 +59,12 @@ export const oldestRevisionAdmissions = (admissions: ReadonlyArray<TriggerAdmiss
   });
 };
 
-interface WaitingAdmission {
+interface QueuedAdmission {
   readonly admission: TriggerAdmission;
   readonly actedOn: boolean;
 }
 
-export const waitingAdmissionOrder = (left: WaitingAdmission, right: WaitingAdmission) =>
+export const queuedAdmissionOrder = (left: QueuedAdmission, right: QueuedAdmission) =>
   Number(right.actedOn) - Number(left.actedOn) ||
   priorityRank.indexOf(left.admission.event.priority ?? defaultPriority) -
     priorityRank.indexOf(right.admission.event.priority ?? defaultPriority) ||

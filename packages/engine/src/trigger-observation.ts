@@ -35,12 +35,13 @@ import {
   revisionAdvancedParks,
   sameSubscription,
   type TriggerAdmission,
-  waitingAdmissionOrder,
+  queuedAdmissionOrder,
 } from "./trigger-observation-admission";
 import { makeAssigneeGate } from "./trigger-observation-assignees";
 import { TriggerObservationStore, type TriggerObservationStoreError } from "./trigger-observation-store";
 import {
   addressedSubscriptions,
+  failingTriggerFilters,
   fingerprintOf,
   matchTriggerEvent,
   passesTriggerFilters,
@@ -149,8 +150,7 @@ export const make = Effect.gen(function* () {
   const waitingItemOf = ({ admission }: AdmissionState) =>
     ({
       ...queueEntryOf(admission),
-      reason: admission.subscription.filters
-        .filter((filter) => !admission.event.passes?.includes(filter))
+      reason: failingTriggerFilters(admission.subscription, admission.event)
         .map((filter) => filterNames.get(filter) ?? filter)
         .join(", "),
     }) satisfies WaitingItem;
@@ -444,7 +444,7 @@ export const make = Effect.gen(function* () {
   const offerable = (states: ReadonlyArray<AdmissionState>) =>
     states
       .filter(isOfferable)
-      .toSorted(waitingAdmissionOrder)
+      .toSorted(queuedAdmissionOrder)
       .map(({ admission }) => admission);
 
   const settleStale = ({ superseded, inactive }: Effect.Success<ReturnType<typeof candidates>>) =>

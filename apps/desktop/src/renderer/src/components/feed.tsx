@@ -275,7 +275,7 @@ function WaitingSection() {
               <TableRow className="bg-muted/40 hover:bg-muted/40">
                 <TableHead className="w-20 text-[10px] tracking-wider uppercase">Item</TableHead>
                 <TableHead className="text-[10px] tracking-wider uppercase">Title</TableHead>
-                <TableHead className="w-44 text-[10px] tracking-wider uppercase">Reason</TableHead>
+                <TableHead className="w-44 text-[10px] tracking-wider uppercase">Needs</TableHead>
                 <TableHead className="w-32 text-[10px] tracking-wider uppercase">Operation</TableHead>
                 <TableHead className="w-36 text-[10px] tracking-wider uppercase">Workspace</TableHead>
               </TableRow>
@@ -283,7 +283,7 @@ function WaitingSection() {
             <TableBody>
               {waiting.map((entry) => (
                 <WaitingRow
-                  key={`${entry.item.workspace}:${entry.item.workItem}:${entry.item.workflow}:${entry.item.operation}`}
+                  key={`${entry.item.workspace}:${entry.item.workItem}:${entry.item.workflow}:${entry.item.operation}:${entry.item.reason}`}
                   entry={entry}
                 />
               ))}
