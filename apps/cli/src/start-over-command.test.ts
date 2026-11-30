@@ -19,7 +19,7 @@ const issue: WorkItemRef = {
   id: WorkItemId.make("#1048"),
 };
 
-const noWorktree: StartOverPreview = { runs: 3, branch: null, unpushedCommits: 0 };
+const noWorktree: StartOverPreview = { runs: 3, branch: null, unpushedCommits: 0, pullRequest: null };
 
 const daemonOf = (sent: Ref.Ref<ReadonlyArray<WorkItemRef>>, preview = noWorktree) => ({
   preview: () => Effect.succeed(preview),
@@ -67,22 +67,35 @@ describe("start-over command", () => {
   );
 
   it.effect.each([
-    { unpushedCommits: 1, phrase: "1 commit not pushed" },
-    { unpushedCommits: 4, phrase: "4 commits not pushed" },
-  ])("names the branch and $phrase in the question", ({ unpushedCommits, phrase }) =>
-    Effect.gen(function* () {
-      const sent = yield* Ref.make<ReadonlyArray<WorkItemRef>>([]);
-      const asked = yield* Ref.make<ReadonlyArray<string>>([]);
+    { unpushedCommits: 1, phrase: "1 commit not pushed", pullRequest: null, closes: "" },
+    {
+      unpushedCommits: 4,
+      phrase: "4 commits not pushed",
+      pullRequest: { number: 1050, url: "https://github.com/audio-dog/cogwork/pull/1050" },
+      closes:
+        " It also closes pull request #1050 (https://github.com/audio-dog/cogwork/pull/1050) and deletes its remote branch.",
+    },
+  ])(
+    "names the branch, $phrase, and the pull request it closes in the question",
+    ({ unpushedCommits, phrase, pullRequest, closes }) =>
+      Effect.gen(function* () {
+        const sent = yield* Ref.make<ReadonlyArray<WorkItemRef>>([]);
+        const asked = yield* Ref.make<ReadonlyArray<string>>([]);
 
-      yield* startOver(
-        { workspace: "cogwork", item: "#1048", yes: false },
-        (question) => Ref.modify(asked, (all) => [true, [...all, question]]),
-        daemonOf(sent, { runs: 1, branch: BranchName.make("1048-start-over"), unpushedCommits }),
-      );
+        yield* startOver(
+          { workspace: "cogwork", item: "#1048", yes: false },
+          (question) => Ref.modify(asked, (all) => [true, [...all, question]]),
+          daemonOf(sent, {
+            runs: 1,
+            branch: BranchName.make("1048-start-over"),
+            unpushedCommits,
+            pullRequest,
+          }),
+        );
 
-      assert.deepStrictEqual(yield* Ref.get(asked), [
-        `Start over ${keyOf(issue)}? Cogwork stops an active Run, then deletes the item's coordination records, Workflow action plans, 1 Run, worktree, and local branch 1048-start-over (${phrase}).`,
-      ]);
-    }),
+        assert.deepStrictEqual(yield* Ref.get(asked), [
+          `Start over ${keyOf(issue)}? Cogwork stops an active Run, then deletes the item's coordination records, Workflow action plans, 1 Run, worktree, and local branch 1048-start-over (${phrase}).${closes}`,
+        ]);
+      }),
   );
 });

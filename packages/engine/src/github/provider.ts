@@ -454,6 +454,14 @@ const make = (
       writeReview(workspace, pullRequest, event, input, origin),
     draftReview: (workspace, pullRequest, input, origin) =>
       writeReview(workspace, pullRequest, null, input, origin),
+    closePullRequest: Effect.fn("github.closePullRequest")(function* (workspace, pullRequest, comment) {
+      const target = yield* sourceControlTarget(workspace);
+      yield* client.createComment(target, pullRequest.number, comment);
+      yield* client.closePull(target, pullRequest.number);
+    }),
+    deleteRemoteBranch: Effect.fn("github.deleteRemoteBranch")(function* (workspace, branch) {
+      yield* client.deleteBranch(yield* sourceControlTarget(workspace), branch);
+    }),
   };
 };
 

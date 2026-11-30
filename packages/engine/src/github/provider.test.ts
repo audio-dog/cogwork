@@ -56,6 +56,8 @@ class GitHubWriteProbe extends Context.Service<
   {
     readonly comments: Ref.Ref<ReadonlyArray<RawIssueComment>>;
     readonly requested: Ref.Ref<Array<string>>;
+    readonly closed: Ref.Ref<ReadonlyArray<number>>;
+    readonly deletedBranches: Ref.Ref<ReadonlyArray<string>>;
   }
 >()("@cogwork/engine/github/provider.test/GitHubWriteProbe") {
   static readonly layer = Layer.effect(
@@ -63,12 +65,14 @@ class GitHubWriteProbe extends Context.Service<
     Effect.all({
       comments: Ref.make<ReadonlyArray<RawIssueComment>>([]),
       requested: Ref.make<Array<string>>([]),
+      closed: Ref.make<ReadonlyArray<number>>([]),
+      deletedBranches: Ref.make<ReadonlyArray<string>>([]),
     }),
   );
 }
 
 const clientLayer = Layer.unwrap(
-  Effect.map(GitHubWriteProbe, ({ comments, requested }) =>
+  Effect.map(GitHubWriteProbe, ({ comments, requested, closed, deletedBranches }) =>
     Layer.mock(GitHubClient, {
       authenticatedLogin: () => Effect.succeed(actor),
       listAllComments: () => Ref.get(comments),
@@ -79,6 +83,8 @@ const clientLayer = Layer.unwrap(
         ]),
       listRequestedReviewers: () => Ref.get(requested),
       requestReview: (_target, _number, login) => Ref.update(requested, (current) => [...current, login]),
+      closePull: (_target, number) => Ref.update(closed, (current) => [...current, number]),
+      deleteBranch: (_target, branch) => Ref.update(deletedBranches, (current) => [...current, branch]),
     }),
   ),
 );
@@ -117,4 +123,21 @@ it.effect(
       );
       assert.deepStrictEqual(yield* Ref.get(probe.requested), [reviewer]);
     }).pipe(Effect.provide(providerLayer)),
+);
+
+it.effect("closes a pull request with a visible comment and deletes its head branch", () =>
+  Effect.gen(function* () {
+    const provider = yield* SourceControlProvider;
+    const probe = yield* GitHubWriteProbe;
+
+    yield* provider.closePullRequest(workspace, pullRequest, summary);
+    yield* provider.deleteRemoteBranch(workspace, pullRequest.headBranch);
+
+    assert.deepStrictEqual(
+      (yield* Ref.get(probe.comments)).map(({ body }) => body),
+      [summary],
+    );
+    assert.deepStrictEqual(yield* Ref.get(probe.closed), [pullRequest.number]);
+    assert.deepStrictEqual(yield* Ref.get(probe.deletedBranches), [pullRequest.headBranch]);
+  }).pipe(Effect.provide(providerLayer)),
 );

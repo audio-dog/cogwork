@@ -375,6 +375,8 @@ it.effect("retries creation after a transient failure that did not report accept
                       ),
                     ),
                   createPull: unexpectedClientCall,
+                  closePull: unexpectedClientCall,
+                  deleteBranch: unexpectedClientCall,
                   getPull: unexpectedClientCall,
                   getPullDiff: unexpectedClientCall,
                   listPullFiles: unexpectedClientCall,
