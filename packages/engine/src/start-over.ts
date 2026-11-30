@@ -1,9 +1,11 @@
 import {
   type BranchName,
   ControlStoreFailure,
+  isTrackerItem,
   keyOf,
   type RunRecord,
   StartOverRefused,
+  type TrackerItem,
   WorkItemId,
   type WorkItemKey,
   type WorkItemRef,
@@ -36,11 +38,6 @@ const coordinationTables = [
 
 const runEndDeadline = "5 seconds";
 const claimReleaseInterval = "25 millis";
-
-type TrackerItem = Extract<WorkItemRef, { readonly _tag: "Issue" | "PullRequest" }>;
-
-const isTrackerItem = (item: WorkItemRef): item is TrackerItem =>
-  item._tag === "Issue" || item._tag === "PullRequest";
 
 const storeFailure = (message: string, retryable: boolean) =>
   Effect.fail(ControlStoreFailure.make({ operation: "start over a work item", message, retryable }));
@@ -229,8 +226,8 @@ export const startOver = Effect.fn("Daemon.StartOver")(
       sql.withTransaction,
       store.withWrite,
     );
-    yield* deleteParkNotices(item);
     yield* (yield* DaemonEventBus).publish({ _tag: "ItemStartedOver", workspace: item.workspace, workItem });
+    yield* deleteParkNotices(item);
   },
   Effect.catchTags({
     SqlError: (error) => storeFailure(error.message, true),

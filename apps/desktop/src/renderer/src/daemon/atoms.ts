@@ -4,7 +4,6 @@ import {
   type OperationSettingBatch,
   type RunId,
   type WorkItemId,
-  type WorkItemRef,
   type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
@@ -82,12 +81,10 @@ export const handBackTargetAtom = Atom.keepAlive(
 );
 
 export const previewStartOverAtom = Atom.family((_workItem: WorkItemId) =>
-  DaemonAtomRpc.runtime.fn<WorkItemRef>()((item) =>
-    Effect.flatMap(DaemonAtomRpc, (client) => client("PreviewStartOver", { item })),
-  ),
+  DaemonAtomRpc.mutation("PreviewStartOver"),
 );
 
-export const startOverAtom = DaemonAtomRpc.mutation("StartOver");
+export const startOverAtom = Atom.family((_workItem: WorkItemId) => DaemonAtomRpc.mutation("StartOver"));
 
 export const setSchedulingAtom = DaemonAtomRpc.mutation("SetScheduling");
 

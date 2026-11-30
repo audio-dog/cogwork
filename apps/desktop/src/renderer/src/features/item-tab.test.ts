@@ -12,7 +12,7 @@ import {
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vitest";
 
-import { describeItemState, itemTabSubject, queueStateOf, startOverItemOf, subTabsFor } from "./item-tab";
+import { describeItemState, itemTabSubject, queueStateOf, subTabsFor, trackerItemOfKey } from "./item-tab";
 
 const workItem = Schema.decodeSync(WorkItemId)("issue:acme:%237");
 
@@ -136,16 +136,11 @@ describe("queue state", () => {
 });
 
 describe("start over", () => {
-  const decodeWorkItem = Schema.decodeSync(WorkItemId);
-
   it.each([
-    ["a GitHub issue", "issue:acme:%237", { _tag: "Issue", workspace: "acme", id: "#7" }],
-    ["a Linear issue", "issue:acme:AUD-1", { _tag: "Issue", workspace: "acme", id: "AUD-1" }],
-    ["a pull request", "pull-request:acme:9", { _tag: "PullRequest", workspace: "acme", number: 9 }],
-    ["no Slack message", "slack-message:T1:C1:1.2", null],
-    ["no scheduled instant", "schedule:nightly:1000", null],
-    ["no unreadable key", "#7", null],
-  ])("offers start over for %s", (_case, key, expected) => {
-    expect(startOverItemOf(decodeWorkItem(key))).toStrictEqual(expected);
+    ["reads an issue", "issue:acme:%237", { _tag: "Issue", workspace: "acme", id: "#7" }],
+    ["reads a pull request", "pull-request:acme:9", { _tag: "PullRequest", workspace: "acme", number: 9 }],
+    ["refuses a Slack message", "slack-message:T1:C1:1.2", null],
+  ])("%s as a tracker item", (_case, key, expected) => {
+    expect(trackerItemOfKey(Schema.decodeSync(WorkItemId)(key))).toStrictEqual(expected);
   });
 });

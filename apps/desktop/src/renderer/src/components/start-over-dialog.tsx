@@ -1,4 +1,4 @@
-import { keyOf, type StartOverPreview, WorkItemId } from "@cogwork/contracts";
+import { keyOf, type StartOverPreview, type TrackerItem, WorkItemId } from "@cogwork/contracts";
 import { Alert, AlertDescription, AlertTitle } from "@cogwork/ui/components/alert";
 import {
   AlertDialog,
@@ -13,16 +13,15 @@ import {
 } from "@cogwork/ui/components/alert-dialog";
 import { Button } from "@cogwork/ui/components/button";
 import { Spinner } from "@cogwork/ui/components/spinner";
-import { useAtom, useAtomSet } from "@effect/atom-react";
+import { useAtom } from "@effect/atom-react";
 import { RiAlertLine, RiRestartLine } from "@remixicon/react";
-import * as Exit from "effect/Exit";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { useState } from "react";
 
 import { previewStartOverAtom, startOverAtom } from "../daemon/atoms";
 import { daemonFailureMessage } from "../features/daemon-failure";
 import { workItemLabel } from "../features/feed";
-import type { StartOverItem } from "../features/item-tab";
 
 function Refusal({ message }: { readonly message: string }) {
   return (
@@ -75,34 +74,28 @@ function PreviewBody({ result }: { readonly result: AsyncResult.AsyncResult<Star
   });
 }
 
-export function StartOverDialog({ item }: { readonly item: StartOverItem }) {
+const refusalOf = <A, E>(result: AsyncResult.AsyncResult<A, E>) =>
+  result._tag === "Failure" ? daemonFailureMessage(result.cause) : null;
+
+export function StartOverDialog({ item }: { readonly item: TrackerItem }) {
   const workItem = WorkItemId.make(keyOf(item));
   const [preview, readPreview] = useAtom(previewStartOverAtom(workItem));
-  const startOver = useAtomSet(startOverAtom, { mode: "promiseExit" });
-  const [open, setOpen] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [refusal, setRefusal] = useState<string | null>(null);
+  const [result, startOver] = useAtom(startOverAtom(workItem));
+  const [requested, setRequested] = useState(false);
+  const startedOver = AsyncResult.isSuccess(result) && !result.waiting;
   const previewReady = AsyncResult.isSuccess(preview) && !preview.waiting;
+  const refusal = refusalOf(result);
 
   const changeOpen = (next: boolean) => {
-    setOpen(next);
+    if (result.waiting) return;
+    setRequested(next);
     if (!next) return;
-    setRefusal(null);
-    readPreview(item);
-  };
-  const confirm = async () => {
-    setSubmitting(true);
-    const exit = await startOver({ payload: { item } });
-    setSubmitting(false);
-    if (Exit.isFailure(exit)) {
-      setRefusal(daemonFailureMessage(exit.cause));
-      return;
-    }
-    setOpen(false);
+    startOver(Atom.Reset);
+    readPreview({ payload: { item } });
   };
 
   return (
-    <AlertDialog open={open} onOpenChange={changeOpen}>
+    <AlertDialog open={requested && !startedOver} onOpenChange={changeOpen}>
       <AlertDialogTrigger render={<Button size="sm" variant="outline" />}>
         <RiRestartLine data-icon="inline-start" />
         Start over
@@ -119,9 +112,13 @@ export function StartOverDialog({ item }: { readonly item: StartOverItem }) {
         <PreviewBody result={preview} />
         {refusal ? <Refusal message={refusal} /> : null}
         <AlertDialogFooter>
-          <AlertDialogCancel>Keep it</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" disabled={!previewReady || submitting} onClick={confirm}>
-            {submitting ? <Spinner data-icon="inline-start" /> : null}
+          <AlertDialogCancel disabled={result.waiting}>Keep it</AlertDialogCancel>
+          <AlertDialogAction
+            variant="destructive"
+            disabled={!previewReady || result.waiting}
+            onClick={() => startOver({ payload: { item } })}
+          >
+            {result.waiting ? <Spinner data-icon="inline-start" /> : null}
             Start over
           </AlertDialogAction>
         </AlertDialogFooter>

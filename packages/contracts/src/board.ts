@@ -1,6 +1,6 @@
 import * as Stream from "effect/Stream";
 
-import type { WorkspaceId } from "./base-schemas";
+import type { WorkItemId, WorkspaceId } from "./base-schemas";
 import type { ConnectionOverview } from "./connection";
 import type { ControlStore, SchedulerStats, WorkspaceFailureInfo, WorkspaceInfo } from "./daemon";
 import { DaemonEvent, type ReadModelItem, type SchedulerQueue, WorkspaceState } from "./daemon-event";
@@ -86,8 +86,11 @@ export const workspaceFailureState = (failure: WorkspaceFailureInfo) => ({
 const withoutKey = <A>(items: ReadonlyMap<string, A>, key: string) =>
   new Map([...items].filter(([entryKey]) => entryKey !== key));
 
-const withoutItemRuns = (runs: ReadonlyMap<string, RunSummary>, workspace: WorkspaceId, workItem: string) =>
-  new Map([...runs].filter(([, run]) => run.workspace !== workspace || run.workItem !== workItem));
+const withoutItemRuns = (
+  runs: ReadonlyMap<string, RunSummary>,
+  workspace: WorkspaceId,
+  workItem: WorkItemId,
+) => new Map([...runs].filter(([, run]) => run.workspace !== workspace || run.workItem !== workItem));
 
 const withoutWorkspaceItems = (items: ReadonlyMap<string, BoardItem>, workspace: WorkspaceId) =>
   new Map([...items].filter(([, item]) => item.workspace !== workspace));
