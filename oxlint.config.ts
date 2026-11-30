@@ -16,6 +16,8 @@ export default defineConfig({
   rules: {
     "cogwork/no-bare-exit-failure": "error",
     "cogwork/no-export-in-test": "error",
+    "cogwork/no-native-button-mismatch": "error",
+    "cogwork/no-select-without-items": "error",
     "no-restricted-properties": [
       "error",
       {
