@@ -1,5 +1,5 @@
 import { HarnessName, RunPlan, SessionId } from "@cogwork/contracts";
-import { ContextAssembler, CredentialStore, type Harness, SessionStore } from "@cogwork/engine";
+import { ContextAssembler, CredentialStore, type Harness, SessionStore, Tools } from "@cogwork/engine";
 import type { AcpJsonRpcStream } from "@tanstack/ai-acp";
 import { memoryPersistence } from "@tanstack/ai-persistence";
 import * as Effect from "effect/Effect";
@@ -192,6 +192,7 @@ export const request = (checkoutPath: string, operation = "operate") => {
       },
     }),
     session: freshSessionId,
+    access: { policy: Tools.policyForProfile(profile), secrets: new Map(), allowedDomains: [] },
     mcpCredentials: new Map(),
   } satisfies Harness.HarnessRequest;
 };

@@ -34,7 +34,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
     assert.deepStrictEqual(runner.capabilities.authenticationModes, ["host"]);
     assert.isFalse(runner.capabilities.session.humanAttach);
     assert.strictEqual(runner.capabilities.structuredOutput, "prompt-and-parse");
-    assert.strictEqual(runner.capabilities.policyFidelity, "none");
+    assert.deepStrictEqual(runner.capabilities.policyFidelity, { commands: "none", network: "none" });
     assert.strictEqual(runner.capabilities.fileEventFidelity, "absent");
     assert.isFalse(runner.capabilities.journal);
     assert.isFalse(runner.capabilities.takeover);

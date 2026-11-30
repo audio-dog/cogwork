@@ -26,7 +26,7 @@ export const ProseCommentNode = Schema.Struct({
 
 export const RelationNode = Schema.Struct({
   type: Schema.String,
-  issue: Schema.Struct({ state: Schema.Struct({ type: Schema.String }) }),
+  issue: Schema.Struct({ identifier: Schema.String, state: Schema.Struct({ type: Schema.String }) }),
 });
 
 export const PageInfoNode = Schema.Struct({

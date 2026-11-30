@@ -22,15 +22,17 @@ import {
   workflowService,
 } from "./trigger-observation-fixtures";
 import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
-import { type TriggerSource, TriggerSources } from "./trigger-source";
+import { type TriggerEvent, type TriggerSource, TriggerSources } from "./trigger-source";
 import { Workflows } from "./workflow";
 
 const notBlocked = Schema.decodeSync(WorkflowCatalogKey)("github.issue-not-blocked");
 
-const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssue")(function* () {
+const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssue")(function* (
+  failureReasons?: TriggerEvent["failureReasons"],
+) {
   const store = yield* makeMemoryTriggerObservationStore;
   const blocked = {
-    event: { ...selectedEvent, passes: [] },
+    event: { ...selectedEvent, passes: [], failureReasons },
     subscription: { ...subscription, filters: [notBlocked] },
     lineage,
   } satisfies TriggerAdmission;
@@ -82,6 +84,21 @@ describe("TriggerObservation queue", () => {
         [[1, keyOf(selectedEvent.key)]],
       );
       assert.deepStrictEqual(unblockedQueue.waiting, []);
+    }).pipe(Effect.scoped),
+  );
+
+  it.effect("gives the reason of a failing filter as the Waiting reason when the source knows it", () =>
+    Effect.gen(function* () {
+      const { observation } = yield* observeBlockedIssue([
+        { filter: notBlocked, reason: "blocked by #1050, #1051" },
+      ]);
+
+      const { waiting } = yield* observation.queue;
+
+      assert.deepStrictEqual(
+        waiting.map(({ reason }) => reason),
+        ["blocked by #1050, #1051"],
+      );
     }).pipe(Effect.scoped),
   );
 });

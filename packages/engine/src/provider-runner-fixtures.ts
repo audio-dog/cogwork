@@ -20,6 +20,7 @@ import { CredentialError, CredentialStore, type CredentialStoreService } from ".
 import type { HarnessRequest } from "./harness";
 import type { RunChat, RunChatOptions } from "./provider-runner";
 import { SessionStore, type SessionStoreService } from "./session-store";
+import { policyForProfile } from "./tools/policy";
 
 export const SECRET = "sk-super-secret-value";
 export const harnessName = Schema.decodeSync(HarnessName)("provider");
@@ -200,6 +201,7 @@ export const request = (overrides: RequestOverrides): HarnessRequest => {
       },
     }),
     session: "session" in overrides ? (overrides.session ?? null) : sessionId,
+    access: { policy: policyForProfile(profile), secrets: new Map(), allowedDomains: [] },
     mcpCredentials: new Map(),
   };
 };

@@ -343,7 +343,7 @@ const codexDescriptor = (
         authenticationModes: ["host"],
         session: { affinity: "runtime-host", fork: false, humanAttach: "codex-cli" },
         structuredOutput: "native",
-        policyFidelity: "none",
+        policyFidelity: { commands: "none", network: "none" },
         fileEventFidelity: "best-effort",
         usageQuality: "metered",
         readinessDiagnostics: true,
