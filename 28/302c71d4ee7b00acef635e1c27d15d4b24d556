@@ -1,0 +1,49 @@
+CODING_STANDARDS.md
+  s_7efbfde54eb962::t_6753aea2cb7328 34-35
+configs/lint/oxlint-plugin/index.ts
+  s_7efbfde54eb962::t_73834b79723b90 5-6,10-15
+configs/lint/tests/fixtures/no-native-button-mismatch-button/invalid-example.tsx
+  s_7efbfde54eb962::t_a7eddde2937605 1-6
+configs/lint/tests/fixtures/no-native-button-mismatch-button/valid-example.tsx
+  s_7efbfde54eb962::t_4eb03ad58ed4c9 1-9
+oxlint.config.ts
+  s_7efbfde54eb962::t_40bfb5d1add467 19-20
+configs/lint/oxlint-plugin/rules/no-native-button-mismatch.ts
+  s_7efbfde54eb962::t_519f6a8fbd160c 1,9-10,12,22-124,127-154,156
+configs/lint/oxlint-plugin/rules/no-select-without-items.ts
+  s_bb288892081ed7::t_a2a418076580e5 1-58
+configs/lint/tests/rules.test.mjs
+  s_e76acfb6cd226e::t_022c03baaaa905 275-301,344-352,356-357,368-372
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "28302c71d4ee7b00acef635e1c27d15d4b24d556",
+  "prompts": {},
+  "sessions": {
+    "s_7efbfde54eb962": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c2cfb934-edd9-44a7-875a-e5fd326a4771",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_bb288892081ed7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "06abeee0-1c92-48ae-bcec-c9aa1666b850",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e76acfb6cd226e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "589e3ec2-cad8-4934-b5fd-8468e21fe9b9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
