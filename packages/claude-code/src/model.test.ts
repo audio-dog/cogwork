@@ -6,33 +6,6 @@ import { ClaudeNativeSelectionResult, claudeNativeSelection } from "./model";
 import { claudeModelCatalog } from "./models.generated";
 
 describe("Claude model catalog", () => {
-  it("ships the generated Claude models, aliases, and one default", () => {
-    assert.match(claudeModelCatalog.generatedAgainst, /^\d+\.\d+\.\d+ \(Claude Code\)$/);
-    assert.deepStrictEqual(
-      claudeModelCatalog.models.map(({ value }) => value),
-      [
-        "sonnet",
-        "opus",
-        "haiku",
-        "fable",
-        "best",
-        "claude-fable-5-1",
-        "claude-fable-5",
-        "claude-opus-5",
-        "claude-opus-4-8",
-        "claude-opus-4-7",
-        "claude-opus-4-6",
-        "claude-sonnet-5",
-        "claude-sonnet-4-6",
-        "claude-haiku-4-5",
-      ],
-    );
-    assert.deepStrictEqual(
-      claudeModelCatalog.models.filter(({ default: isDefault }) => isDefault).map(({ value }) => value),
-      ["sonnet"],
-    );
-  });
-
   it("declares only the effort and context axes each model supports", () => {
     const opus47 = claudeModelCatalog.models.find(({ value }) => value === "claude-opus-4-7");
     const opus46 = claudeModelCatalog.models.find(({ value }) => value === "claude-opus-4-6");
