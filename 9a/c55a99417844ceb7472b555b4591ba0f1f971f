@@ -1,0 +1,29 @@
+apps/desktop/package.json
+  s_42146de97939fa::t_ebe08a8d550c7d 48
+apps/desktop/src/renderer/src/components/right-panel.test.tsx
+  s_42146de97939fa::t_5b03d04549f589 1-2,4,6,11-12,16-20
+apps/desktop/src/renderer/src/store/harness-alerts.ts
+  s_42146de97939fa::t_914b6045899b73 4
+apps/desktop/src/renderer/src/store/right-panel-restore.test.ts
+  s_42146de97939fa::t_9347e56755c8e9 1,4-10,13,16-18,21-22,38,40,57,63-64,69-70,74-75,80-81
+apps/desktop/src/renderer/src/store/right-panel.test.ts
+  s_42146de97939fa::t_2854ad903cd7d0 3,6,8-12,15-17,30,37,44,51,57,63,71,75,83,87,91,97-98,105,110,116,120,124,129-130,134,137,143,147,149,153,157,163,169,173,179,185,190,197,199,201,207,211,217,221,238,240
+apps/desktop/src/renderer/src/store/right-panel.ts
+  s_42146de97939fa::t_ab09bc9b930704 3-7,142-145,148,151-185,189-236
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9ac55a99417844ceb7472b555b4591ba0f1f971f",
+  "prompts": {},
+  "sessions": {
+    "s_42146de97939fa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1cbbacd9-7e56-4cde-bd4c-9a9130b496ac",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
