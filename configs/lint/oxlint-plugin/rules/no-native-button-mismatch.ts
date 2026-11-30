@@ -79,9 +79,9 @@ const nonNativeButtonByDefault = [
   "ContextMenuPrimitive.SubmenuTrigger",
 ];
 
-const defaultNativeButton = new Map([
-  ...nativeButtonByDefault.map((name) => [name, true] as const),
-  ...nonNativeButtonByDefault.map((name) => [name, false] as const),
+const defaultNativeButton = new Map<string, boolean>([
+  ...nativeButtonByDefault.map((name): [string, boolean] => [name, true]),
+  ...nonNativeButtonByDefault.map((name): [string, boolean] => [name, false]),
 ]);
 
 const jsxFilePattern = /\.tsx$/;
@@ -140,9 +140,12 @@ export default defineRule({
           return;
         }
         const rendered = sourceCode.getText(renderedNode.openingElement.name);
+        if (!certainTagPattern.test(rendered)) {
+          return;
+        }
         const nativeButton = declaredNativeButton(opening, fallback);
         const agrees = nativeButton === undefined || nativeButton === (rendered === "button");
-        if (!certainTagPattern.test(rendered) || agrees) {
+        if (agrees) {
           return;
         }
         context.report({

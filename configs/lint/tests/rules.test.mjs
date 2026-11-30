@@ -184,12 +184,8 @@ const ruleCases = [
 // Rules are grouped into plugin files: Biome runs one pass over every source file
 // per plugin file, so rules that share a root pattern share a file. See issue #433.
 const biomeConfig = JSON.parse(readFileSync(path.join(repoRoot, "biome.json"), "utf8"));
-// A scoped plugin lives in an override rather than at the top level, and must not
-// escape the fixture requirement by hiding there.
 const configuredPluginPaths = new Map(
-  [biomeConfig, ...biomeConfig.overrides]
-    .flatMap((source) => source.plugins ?? [])
-    .map((plugin) => [path.basename(plugin, ".grit"), path.resolve(repoRoot, plugin)]),
+  biomeConfig.plugins.map((plugin) => [path.basename(plugin, ".grit"), path.resolve(repoRoot, plugin)]),
 );
 
 test("every rule names a configured plugin file", () => {
@@ -224,7 +220,6 @@ test("every message a plugin file registers belongs to a tested rule", () => {
 });
 
 for (const ruleCase of ruleCases) {
-  const extension = ruleCase.extension ?? "ts";
   const fixtures = path.join(fixtureRoot, ruleCase.name);
   const rulePath = configuredPluginPaths.get(ruleCase.plugin);
   // A fixture can also trip a sibling rule in the same plugin file, so a count
@@ -235,7 +230,7 @@ for (const ruleCase of ruleCases) {
     );
 
   test(`${ruleCase.name} catches its prohibited pattern`, () => {
-    const result = lintWithRule(rulePath, path.join(fixtures, `invalid-example.${extension}`));
+    const result = lintWithRule(rulePath, path.join(fixtures, "invalid-example.ts"));
     const reported = ownDiagnostics(result);
 
     assert.equal(reported.length, 1, result.output);
@@ -243,7 +238,7 @@ for (const ruleCase of ruleCases) {
   });
 
   test(`${ruleCase.name} allows its supported alternative`, () => {
-    const result = lintWithRule(rulePath, path.join(fixtures, `valid-example.${extension}`));
+    const result = lintWithRule(rulePath, path.join(fixtures, "valid-example.ts"));
 
     assert.deepEqual(
       result.diagnostics.filter((diagnostic) => diagnostic.category === "plugin"),

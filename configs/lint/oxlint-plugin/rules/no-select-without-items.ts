@@ -28,7 +28,10 @@ export default defineRule({
     const elementName = (element: ESTree.JSXElement) => sourceCode.getText(element.openingElement.name);
     const hasItems = (element: ESTree.JSXElement) =>
       element.openingElement.attributes.some(
-        (attribute) => attribute.type === "JSXAttribute" && attribute.name.name === "items",
+        (attribute) =>
+          attribute.type === "JSXAttribute" &&
+          attribute.name.name === "items" &&
+          attribute.value?.type === "JSXExpressionContainer",
       );
     const reported = new Set<ESTree.JSXElement>();
     const needsReport = (node: ESTree.Node): node is ESTree.JSXElement =>
