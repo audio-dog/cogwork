@@ -64,27 +64,9 @@ const ruleCases = [
   },
   {
     message:
-      "Rule: avoid Effect-step const staging. Why this is wrong: this const stores an intermediate Effect step, then later code has to chase names to reconstruct validation, decision, control flow, and the final Effect. Safe remediation: do not move the step into another helper or wrapper. Inline the step into one visible Effect pipeline at the operation that performs the work; use pipe/flatMap/andThen/tap to keep sequencing continuous. Bind a local only for a final domain-shaped value with an explicit domain type, not for staged Effect inputs.",
-    plugin: "staging",
-    name: "no-effect-step-const-staging",
-  },
-  {
-    message:
-      "Rule: do not return an Effect from Effect.sync. Why: the result is Effect<Effect<...>>, so the inner Effect is constructed and never run — a silent no-op. Fix: use Effect.suspend to defer building it, or call it directly when laziness is not needed.",
-    plugin: "effect-calls",
-    name: "no-effect-sync-effect",
-  },
-  {
-    message:
       "Rule: do not pass an async thunk to Effect.sync. Why: the result is Effect<Promise<A>>, so the promise is never awaited, a rejection becomes an unhandled rejection instead of a typed failure, and interruption cannot cancel it. Fix: use Effect.tryPromise, whose callback receives an AbortSignal wired to interruption, or Effect.promise when it cannot reject.",
     plugin: "effect-calls",
     name: "no-effect-sync-promise",
-  },
-  {
-    message:
-      "Rule: do not throw inside Effect.sync. Why: Effect.sync is documented as not throwing, so a thrown value becomes a defect rather than a typed failure and escapes the error channel. Fix: use Effect.try with a catch that builds a typed error, or return Effect.fail for an expected failure.",
-    plugin: "effect-calls",
-    name: "no-effect-sync-throw",
   },
   {
     message:
@@ -146,12 +128,6 @@ const ruleCases = [
       "Rule: avoid Runtime.runFork. Why: it escapes structured concurrency. Fix: use forkScoped, Stream, or runtime-provided layers instead.",
     plugin: "member-calls",
     name: "no-runtime-runfork",
-  },
-  {
-    message:
-      "Rule: no side effect inside a React state updater. Why: React may run the updater more than once (StrictMode double-invoke, concurrent replay), so a browser-storage write here can run twice or observe stale external state. Fix: compute the next state and return it; write to storage in the event handler or effect (reuse the setter that persists + sets state).",
-    plugin: "no-side-effect-in-state-updater",
-    name: "no-side-effect-in-state-updater",
   },
   {
     message:
@@ -265,6 +241,42 @@ const oxlintRuleCases = [
       code: "cogwork(no-bare-exit-failure)",
       message:
         "Rule: do not assert only that an Exit failed. Why: a failure from a different guard also passes, so the test does not prove the reason (docs/agent-patterns/test-value.md). Fix: assert the reason with the failure, for example Exit.isFailure(exit) && Cause.hasInterrupts(exit.cause), the failure's _tag, or the expected text in Cause.pretty(exit.cause).",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-effect-step-const-staging",
+    reports: {
+      code: "cogwork(no-effect-step-const-staging)",
+      message:
+        "Rule: avoid Effect-step const staging. Why this is wrong: this const stores an intermediate Effect step, then later code has to chase names to reconstruct validation, decision, control flow, and the final Effect. Safe remediation: do not move the step into another helper or wrapper. Inline the step into one visible Effect pipeline at the operation that performs the work; use pipe/flatMap/andThen/tap to keep sequencing continuous. Bind a local only for a final domain-shaped value with an explicit domain type, not for staged Effect inputs.",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-effect-sync-effect",
+    reports: {
+      code: "cogwork(no-effect-sync-effect)",
+      message:
+        "Rule: do not return an Effect from Effect.sync. Why: the result is Effect<Effect<...>>, so the inner Effect is constructed and never run — a silent no-op. Fix: use Effect.suspend to defer building it, or call it directly when laziness is not needed.",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-effect-sync-throw",
+    reports: {
+      code: "cogwork(no-effect-sync-throw)",
+      message:
+        "Rule: do not throw inside Effect.sync. Why: Effect.sync is documented as not throwing, so a thrown value becomes a defect rather than a typed failure and escapes the error channel. Fix: use Effect.try with a catch that builds a typed error, or return Effect.fail for an expected failure.",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-side-effect-in-state-updater",
+    reports: {
+      code: "cogwork(no-side-effect-in-state-updater)",
+      message:
+        "Rule: no side effect inside a React state updater. Why: React may run the updater more than once (StrictMode double-invoke, concurrent replay), so a browser-storage write here can run twice or observe stale external state. Fix: compute the next state and return it; write to storage in the event handler or effect (reuse the setter that persists + sets state).",
     },
   },
   {

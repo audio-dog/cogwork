@@ -1,7 +1,10 @@
 import type { RunId, WorkItemId, WorkspaceId } from "@cogwork/contracts";
 import { arrayMove } from "@dnd-kit/sortable";
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { useAtomValue } from "@effect/atom-react";
+import * as Atom from "effect/reactivity/Atom";
+import * as Schema from "effect/Schema";
+
+import { localStorageRuntime } from "./local-storage-runtime";
 
 type ToolKind = "attention" | "activity" | "terminal";
 
@@ -136,55 +139,98 @@ export interface RightPanelState {
   readonly toggleMaximized: () => void;
 }
 
-const open = (surfaces: readonly Surface[], next: Surface) => ({
+type RightPanel = Pick<RightPanelState, "open" | "maximized" | "surfaces" | "active">;
+
+const open = (panel: RightPanel, next: Surface) => ({
+  ...panel,
   open: true,
   active: next.id,
-  surfaces: upsertSurface(surfaces, next),
+  surfaces: upsertSurface(panel.surfaces, next),
 });
 
-export const useRightPanelStore = create<RightPanelState>()(
-  persist(
-    (set) => ({
-      open: false,
-      maximized: false,
-      surfaces: [],
-      active: null,
-      togglePanel: () => set((state) => ({ open: !state.open, maximized: false })),
-      openItem: (workspace, workItem, run) =>
-        set((state) => open(state.surfaces, itemSurface(workspace, workItem, run))),
-      openTool: (kind) => set((state) => open(state.surfaces, { id: kind, kind })),
-      openFile: (path, title) => set((state) => open(state.surfaces, fileSurface(path, title))),
-      closeSurface: (id) =>
-        set((state) => {
-          const surfaces = state.surfaces.filter((surface) => surface.id !== id);
-          if (surfaces.length === state.surfaces.length) return state;
-          return { surfaces, active: fallbackActiveSurfaceId(surfaces, id, state.active) };
-        }),
-      closeOtherSurfaces: (id) =>
-        set((state) => {
-          const surface = state.surfaces.find((entry) => entry.id === id);
-          if (!surface) return state;
-          return { surfaces: [surface], active: id };
-        }),
-      closeAllSurfaces: () => set({ surfaces: [], active: null }),
-      reorderSurface: (activeId, overId) =>
-        set((state) => ({ surfaces: reorderSurfaces(state.surfaces, activeId, overId) })),
-      setActive: (id) =>
-        set((state) => (state.surfaces.some((surface) => surface.id === id) ? { active: id } : state)),
-      toggleMaximized: () => set((state) => ({ maximized: !state.maximized })),
-    }),
-    {
-      name: "right-panel",
-      partialize: (state) => ({
-        surfaces: state.surfaces.map(persistedSurface),
-        active: state.active,
-      }),
-      merge: (persisted, current) => {
-        const stored = isRecord(persisted) ? persisted : {};
-        const surfaces = restoreSurfaces(stored.surfaces);
-        const active = restoredActive(stored.surfaces, stored.active);
-        return { ...current, surfaces, active: restoredActiveSurfaceId(surfaces, active) };
-      },
+const StoredRightPanel = Schema.Struct({
+  state: Schema.Struct({ surfaces: Schema.Unknown, active: Schema.Unknown }),
+});
+
+const storedRightPanelAtom = Atom.kvs({
+  runtime: localStorageRuntime,
+  key: "right-panel",
+  schema: StoredRightPanel,
+  defaultValue: () => ({ state: { surfaces: [], active: null } }),
+});
+
+const restoreRightPanel = ({ state }: typeof StoredRightPanel.Type): RightPanel => {
+  const surfaces = restoreSurfaces(state.surfaces);
+  const active = restoredActive(state.surfaces, state.active);
+  return {
+    open: false,
+    maximized: false,
+    surfaces,
+    active: restoredActiveSurfaceId(surfaces, active),
+  };
+};
+
+const storedRightPanel = (panel: RightPanel) => ({
+  state: { surfaces: panel.surfaces.map(persistedSurface), active: panel.active },
+});
+
+const panelAtom = Atom.keepAlive(
+  Atom.writable(
+    (get) => {
+      get.mount(storedRightPanelAtom);
+      return restoreRightPanel(get.once(storedRightPanelAtom));
+    },
+    (ctx, panel: RightPanel) => {
+      ctx.setSelf(panel);
+      ctx.set(storedRightPanelAtom, storedRightPanel(panel));
     },
   ),
 );
+
+const actionsAtom = Atom.keepAlive(
+  Atom.make((get) => {
+    const update = (change: (panel: RightPanel) => RightPanel) => {
+      const panel = get.once(panelAtom);
+      const next = change(panel);
+      if (next !== panel) get.set(panelAtom, next);
+    };
+    return {
+      togglePanel: () => update((panel) => ({ ...panel, open: !panel.open, maximized: false })),
+      openItem: (workspace: WorkspaceId, workItem: WorkItemId, run?: RunId) =>
+        update((panel) => open(panel, itemSurface(workspace, workItem, run))),
+      openTool: (kind: ToolKind) => update((panel) => open(panel, { id: kind, kind })),
+      openFile: (path: string, title: string) => update((panel) => open(panel, fileSurface(path, title))),
+      closeSurface: (id: SurfaceId) =>
+        update((panel) => {
+          const surfaces = panel.surfaces.filter((surface) => surface.id !== id);
+          if (surfaces.length === panel.surfaces.length) return panel;
+          return { ...panel, surfaces, active: fallbackActiveSurfaceId(surfaces, id, panel.active) };
+        }),
+      closeOtherSurfaces: (id: SurfaceId) =>
+        update((panel) => {
+          const surface = panel.surfaces.find((entry) => entry.id === id);
+          if (!surface) return panel;
+          return { ...panel, surfaces: [surface], active: id };
+        }),
+      closeAllSurfaces: () => update((panel) => ({ ...panel, surfaces: [], active: null })),
+      reorderSurface: (activeId: SurfaceId, overId: SurfaceId) =>
+        update((panel) => ({
+          ...panel,
+          surfaces: reorderSurfaces(panel.surfaces, activeId, overId),
+        })),
+      setActive: (id: SurfaceId) =>
+        update((panel) =>
+          panel.surfaces.some((surface) => surface.id === id) ? { ...panel, active: id } : panel,
+        ),
+      toggleMaximized: () => update((panel) => ({ ...panel, maximized: !panel.maximized })),
+    };
+  }),
+);
+
+export const rightPanelAtom = Atom.make((get): RightPanelState => ({
+  ...get(panelAtom),
+  ...get(actionsAtom),
+}));
+
+export const useRightPanelStore = <A>(selector: (state: RightPanelState) => A) =>
+  useAtomValue(rightPanelAtom, selector);

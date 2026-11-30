@@ -62,6 +62,8 @@ export interface GitService {
     force: boolean,
   ) => Effect.Effect<void, GitError>;
   readonly listWorktrees: (repoPath: string) => Effect.Effect<ReadonlyArray<WorktreeEntry>, GitError>;
+  readonly localBranchExists: (repoPath: string, branch: string) => Effect.Effect<boolean, GitError>;
+  readonly deleteBranch: (repoPath: string, branch: string) => Effect.Effect<void, GitError>;
   readonly fastForward: (
     worktreePath: string,
     remote: string,
@@ -102,6 +104,10 @@ export const withTransitionLogging = (service: GitService) =>
     removeWorktree: Effect.fn("Git.removeWorktree")(function* (repoPath, worktreePath, force) {
       yield* service.removeWorktree(repoPath, worktreePath, force);
       yield* Effect.logInfo("removed Git worktree", { worktreePath, force });
+    }),
+    deleteBranch: Effect.fn("Git.deleteBranch")(function* (repoPath, branch) {
+      yield* service.deleteBranch(repoPath, branch);
+      yield* Effect.logInfo("deleted Git branch", { repoPath, branch });
     }),
     fastForward: Effect.fn("Git.fastForward")(function* (worktreePath, remote, branch) {
       yield* service.fastForward(worktreePath, remote, branch);

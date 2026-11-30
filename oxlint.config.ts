@@ -15,9 +15,13 @@ export default defineConfig({
   ignorePatterns: ["**/*.gen.ts", "configs/lint/tests/fixtures/**"],
   rules: {
     "cogwork/no-bare-exit-failure": "error",
+    "cogwork/no-effect-step-const-staging": "error",
+    "cogwork/no-effect-sync-effect": "error",
+    "cogwork/no-effect-sync-throw": "error",
     "cogwork/no-export-in-test": "error",
     "cogwork/no-native-button-mismatch": "error",
     "cogwork/no-select-without-items": "error",
+    "cogwork/no-side-effect-in-state-updater": "error",
     "no-restricted-properties": [
       "error",
       {

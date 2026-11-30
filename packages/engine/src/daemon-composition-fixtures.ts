@@ -89,6 +89,8 @@ export const worktreeLayer = Layer.succeed(WorktreeManager, {
   pushBranchIfAhead: () => Effect.die("unused"),
   list: () => Effect.succeed([]),
   remove: () => Effect.void,
+  itemBranch: () => Effect.succeed(null),
+  removeItemWorktree: () => Effect.void,
   reconcile: reconcileWorktrees,
 });
 
@@ -98,6 +100,8 @@ export const gitLayer = Layer.succeed(Git, {
   addWorktree: () => Effect.die("unused"),
   removeWorktree: () => Effect.die("unused"),
   listWorktrees: () => Effect.die("unused"),
+  localBranchExists: () => Effect.die("unused"),
+  deleteBranch: () => Effect.die("unused"),
   fastForward: () => Effect.die("unused"),
   divergence: () => Effect.die("unused"),
   operationInProgress: () => Effect.die("unused"),

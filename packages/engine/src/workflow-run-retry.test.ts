@@ -6,6 +6,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
+import { GitError } from "./git";
 import { HarnessError } from "./harness";
 import type { RegisteredWorkspace } from "./projector";
 import { emptyRegistry } from "./projector";
@@ -21,10 +22,12 @@ import {
   document,
   harnessName,
   operation,
+  reviewWorkspace,
   siblingWorkflow,
   workflow,
   workflowRecord,
   workflowService,
+  workflowServiceWith,
 } from "./workflow-run-documents-fixtures";
 import {
   type HarnessBehavior,
@@ -49,6 +52,33 @@ const launchPreflight =
   (retryable: boolean): HarnessBehavior["preflight"] =>
   (input) =>
     input._tag === "Static" ? Effect.void : Effect.fail(launchFailure(retryable));
+
+const secondCheckoutTimesOut = Layer.unwrap(
+  Effect.map(Ref.make(0), (checkouts) =>
+    Layer.mock(WorktreeManager, {
+      ensure: () =>
+        Effect.flatMap(
+          Ref.getAndUpdate(checkouts, (count) => count + 1),
+          (count) =>
+            count === 1
+              ? Effect.fail(
+                  new GitError({
+                    command: "git fetch origin",
+                    message: "git fetch origin timed out",
+                    reason: "timeout",
+                    retryable: true,
+                  }),
+                )
+              : Effect.succeed({
+                  branch: BranchName.make("workflow"),
+                  path: "/worktrees/workflow",
+                  created: false,
+                  operationInProgress: null,
+                }),
+        ),
+    }),
+  ),
+);
 
 const executeRepeatedly = Effect.fn("WorkflowRunTest.executeRepeatedly")(function* (
   behavior: HarnessBehavior,
@@ -398,6 +428,35 @@ describe("WorkflowRun", () => {
         },
       );
     }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
+  it.effect("starts a new Session after the attempt that took a schema refusal fails at checkout", () =>
+    Effect.gen(function* () {
+      const checkoutAdmission = {
+        ...admission,
+        event: { ...admission.event, workspace: reviewWorkspace.config.id },
+      } satisfies TriggerAdmission;
+      const { runner } = yield* testProgram(
+        [mismatchedResult, acceptedResult],
+        { registry: { ...emptyRegistry, workspaces: [reviewWorkspace] } },
+        workflowServiceWith(
+          WorkflowDocument.make({
+            ...document,
+            operations: document.operations.map((candidate) => ({ ...candidate, permissionProfile: "full" })),
+          }),
+        ),
+      );
+
+      const outcomes = yield* Effect.forEach([1, 2, 3], () => runner.execute(checkoutAdmission));
+
+      assert.deepStrictEqual(
+        { outcomes, runs: yield* runSessions() },
+        {
+          outcomes: ["retry", "retry", "completed"],
+          runs: { sessions: 2, requests: [workRequest, workRequest] },
+        },
+      );
+    }).pipe(Effect.provide(Layer.merge(requirements, secondCheckoutTimesOut)), Effect.scoped),
   );
 
   it.effect("parks a stuck result without blocking a sibling Workflow", () =>
