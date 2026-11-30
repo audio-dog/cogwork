@@ -1,0 +1,204 @@
+import type { RunRecord, Session, TokenUsage } from "@cogwork/contracts";
+import {
+  RunEvent as RunEventSchema,
+  RunId as RunIdSchema,
+  RunPlan as RunPlanSchema,
+  RunRecord as RunRecordSchema,
+  RunSummary as RunSummarySchema,
+  SessionId,
+  Session as SessionSchema,
+} from "@cogwork/contracts";
+import { ControlStoreSchema } from "@cogwork/engine";
+import * as Effect from "effect/Effect";
+import * as Schema from "effect/Schema";
+
+const { runs } = ControlStoreSchema;
+
+export const runColumns = (record: {
+  readonly usage: TokenUsage | null;
+  readonly status: string;
+  readonly endedAtMillis: number | null;
+}) => ({
+  inputTokens: record.usage?.inputTokens ?? null,
+  outputTokens: record.usage?.outputTokens ?? null,
+  totalTokens: record.usage?.totalTokens ?? null,
+  estimated: record.usage?.estimated ?? null,
+  status: record.status,
+  endedAt: record.endedAtMillis,
+});
+
+export const runValues = (record: RunRecord) => ({
+  id: record.id,
+  workspace: record.workspace,
+  workItem: record.workItem,
+  subjectTitle: record.subject?.title ?? null,
+  subjectUrl: record.subject?.url ?? null,
+  workflow: record.workflow ?? null,
+  operation: record.operation,
+  harness: record.harness,
+  branch: record.branch,
+  session: record.session,
+  startedAt: record.startedAtMillis,
+  ...runColumns(record),
+});
+
+export const sessionValues = (session: Session) => ({
+  id: session.id,
+  workspace: session.workspace,
+  harness: session.harness,
+  kind: session.kind,
+  handle: session.kind === "opaque-handle" ? session.handle : null,
+  createdAt: session.createdAtMillis,
+});
+
+export const sessionFromRow = (row: {
+  readonly id: string;
+  readonly workspace: string;
+  readonly harness: string;
+  readonly kind: string;
+  readonly handle: string | null;
+  readonly createdAt: number;
+}) => {
+  const base = {
+    kind: row.kind,
+    id: row.id,
+    workspace: row.workspace,
+    harness: row.harness,
+    createdAtMillis: row.createdAt,
+  };
+  return row.kind === "opaque-handle" ? { ...base, handle: row.handle } : base;
+};
+
+const usageOf = (row: {
+  readonly inputTokens: number | null;
+  readonly outputTokens: number | null;
+  readonly totalTokens: number | null;
+  readonly estimated: boolean | null;
+}): TokenUsage | null => {
+  if (row.inputTokens === null && row.outputTokens === null && row.totalTokens === null) return null;
+  return {
+    ...(row.inputTokens === null ? {} : { inputTokens: row.inputTokens }),
+    ...(row.outputTokens === null ? {} : { outputTokens: row.outputTokens }),
+    ...(row.totalTokens === null ? {} : { totalTokens: row.totalTokens }),
+    ...(row.estimated ? { estimated: true } : {}),
+  };
+};
+
+export const runRecordSelection = {
+  id: runs.id,
+  workspace: runs.workspace,
+  workItem: runs.workItem,
+  subjectTitle: runs.subjectTitle,
+  subjectUrl: runs.subjectUrl,
+  workflow: runs.workflow,
+  operation: runs.operation,
+  harness: runs.harness,
+  branch: runs.branch,
+  session: runs.session,
+  inputTokens: runs.inputTokens,
+  outputTokens: runs.outputTokens,
+  totalTokens: runs.totalTokens,
+  estimated: runs.estimated,
+  status: runs.status,
+  startedAt: runs.startedAt,
+  endedAt: runs.endedAt,
+};
+
+export const runSummarySelection = {
+  ...runRecordSelection,
+  eventCount: runs.eventCount,
+  eventsPrunedAt: runs.eventsPrunedAt,
+};
+
+export const runRecordFromRow = (row: {
+  readonly id: string;
+  readonly workspace: string;
+  readonly workItem: string;
+  readonly subjectTitle: string | null;
+  readonly subjectUrl: string | null;
+  readonly workflow: string | null;
+  readonly operation: string;
+  readonly harness: string;
+  readonly branch: string | null;
+  readonly session: string | null;
+  readonly inputTokens: number | null;
+  readonly outputTokens: number | null;
+  readonly totalTokens: number | null;
+  readonly estimated: boolean | null;
+  readonly status: string;
+  readonly startedAt: number;
+  readonly endedAt: number | null;
+}) => ({
+  id: row.id,
+  workspace: row.workspace,
+  workItem: row.workItem,
+  ...(row.subjectTitle === null ? {} : { subject: { title: row.subjectTitle, url: row.subjectUrl } }),
+  ...(row.workflow === null ? {} : { workflow: row.workflow }),
+  operation: row.operation,
+  harness: row.harness,
+  branch: row.branch,
+  session: row.session,
+  usage: usageOf(row),
+  status: row.status,
+  startedAtMillis: row.startedAt,
+  endedAtMillis: row.endedAt,
+});
+
+export const runSummaryFromRow = (
+  row: Parameters<typeof runRecordFromRow>[0] & {
+    readonly eventCount: number;
+    readonly eventsPrunedAt: number | null;
+  },
+) => ({
+  ...runRecordFromRow(row),
+  eventCount: row.eventCount,
+  eventsPrunedAtMillis: row.eventsPrunedAt,
+});
+
+export type RunRow = Parameters<typeof runRecordFromRow>[0];
+export type RunSummaryRow = Parameters<typeof runSummaryFromRow>[0];
+
+export interface RunEventRow {
+  readonly seq: number;
+  readonly type: string;
+  readonly name: string | null;
+  readonly data: string;
+  readonly at: number;
+}
+
+export const decodeSummary = Schema.decodeUnknownEffect(RunSummarySchema);
+export const decodeRunId = Schema.decodeUnknownEffect(RunIdSchema);
+export const decodeEvent = Schema.decodeUnknownEffect(RunEventSchema);
+export const decodeRun = Schema.decodeUnknownEffect(RunRecordSchema);
+export const decodeSession = Schema.decodeUnknownEffect(SessionSchema);
+export const decodeSessionId = Schema.decodeUnknownEffect(SessionId);
+export const decodeRunPlan = Schema.decodeUnknownEffect(Schema.fromJsonString(RunPlanSchema));
+export const encodeRunPlan = Schema.encodeSync(Schema.fromJsonString(RunPlanSchema));
+export const decodeOrElse = <A, E, R, B>(
+  operation: string,
+  rowId: string,
+  decode: Effect.Effect<A, E, R>,
+  fallback: B,
+) =>
+  decode.pipe(
+    Effect.catch((error) =>
+      Effect.logWarning("run ledger stored row decode failed", { cause: String(error) }).pipe(
+        Effect.annotateLogs({ operation, rowId }),
+        Effect.map(() => fallback),
+      ),
+    ),
+  );
+
+export const decodeAll = <A, E, R>(
+  operation: string,
+  decode: (u: unknown) => Effect.Effect<A, E, R>,
+  rows: ReadonlyArray<{ readonly rowId: string; readonly value: unknown }>,
+) =>
+  Effect.forEach(rows, (row) =>
+    decodeOrElse(
+      operation,
+      row.rowId,
+      decode(row.value).pipe(Effect.map((value) => [value] as const)),
+      [] as const,
+    ),
+  ).pipe(Effect.map((chunks) => chunks.flat()));

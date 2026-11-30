@@ -38,12 +38,16 @@ export interface RunUpdate {
 export const acceptRunOperation = "accept Run";
 export const encodeRunEventOperation = "encode run event";
 export const readRunEventsOperation = "read Run events";
+export const readItemRunsOperation = "read item Runs";
+export const deleteItemRunsOperation = "delete item Runs";
 export const runEventPageSize = 256;
 export const runEventPageBudgetBytes = 1024 * 1024;
 const RunLedgerErrorOperation = Schema.Literals([
   acceptRunOperation,
   encodeRunEventOperation,
   readRunEventsOperation,
+  readItemRunsOperation,
+  deleteItemRunsOperation,
 ]);
 
 export class RunLedgerError extends Schema.TaggedError<RunLedgerError>()("RunLedgerError", {
@@ -219,6 +223,12 @@ const eventsForSession = (
     .sort((a, b) => a.startedAtMillis - b.startedAtMillis)
     .flatMap((run) => eventsForRun(events, run.id));
 
+const withoutKeys = <K, V>(map: ReadonlyMap<K, V>, keys: ReadonlySet<K>) =>
+  new Map([...map].filter(([key]) => !keys.has(key)));
+
+const sessionsOf = (runs: ReadonlyArray<RunRecord>) =>
+  new Set(runs.flatMap((run) => (run.session === null ? [] : [run.session])));
+
 const withHandle = (session: Session, handle: string): Session =>
   session.kind === "opaque-handle" ? { ...session, handle } : session;
 
@@ -261,6 +271,22 @@ export const makeMemory = Effect.gen(function* () {
     });
     if (!updated) return yield* logRunUpdateRefused(update.status);
     yield* logRunSettled(update.status);
+  });
+
+  const deleteRunsForItem = Effect.fn("RunLedger.deleteRunsForItem")(function* (
+    workspace: WorkspaceId,
+    workItem: WorkItemId,
+  ): Effect.fn.Return<void, RunLedgerError> {
+    const isItemRun = forItem(workspace, workItem);
+    const isKept = (run: RunRecord) => !isItemRun(run);
+    const runs = yield* Ref.getAndUpdate(runsRef, (current) => current.filter(isKept));
+    const deleted = runs.filter(isItemRun);
+    const runIds = new Set(deleted.map((run) => run.id));
+    const keptSessions = sessionsOf(runs.filter(isKept));
+    const orphanedSessions = new Set([...sessionsOf(deleted)].filter((id) => !keptSessions.has(id)));
+    yield* Ref.update(eventsRef, (events) => withoutKeys(events, runIds));
+    yield* Ref.update(plansRef, (plans) => withoutKeys(plans, runIds));
+    yield* Ref.update(sessionsRef, (sessions) => withoutKeys(sessions, orphanedSessions));
   });
 
   return {
@@ -368,6 +394,12 @@ export const makeMemory = Effect.gen(function* () {
       ),
     latestRunForItem: (workspace: WorkspaceId, workItem: WorkItemId) =>
       Effect.map(Ref.get(runsRef), (runs) => latestRunWhere(runs, forItem(workspace, workItem))),
+    runsForItem: (
+      workspace: WorkspaceId,
+      workItem: WorkItemId,
+    ): Effect.Effect<ReadonlyArray<RunRecord>, RunLedgerError> =>
+      Effect.map(Ref.get(runsRef), (runs) => runs.filter(forItem(workspace, workItem))),
+    deleteRunsForItem,
     resolveWatchTarget: (workItem: WorkItemId) =>
       Effect.map(Ref.get(runsRef), (runs) => resolveWatchTargetFrom(runs, workItem)),
     listRuns: (limit: number) =>
