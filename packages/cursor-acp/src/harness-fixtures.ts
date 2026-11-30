@@ -47,7 +47,7 @@ export const decodeObservation = Schema.decodeUnknownSync(
         NODE_EXTRA_CA_CERTS: Schema.NullOr(Schema.String),
       }),
       hasCursorApiKey: Schema.Boolean,
-      hasGhToken: Schema.Boolean,
+      ghTokenSha256: Schema.NullOr(Schema.String),
     }),
   ),
 );

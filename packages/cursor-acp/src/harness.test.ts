@@ -26,6 +26,8 @@ import {
   withCursorEnvironment,
 } from "./harness-fixtures";
 
+const grantedGhTokenSha256 = "ea77fda7312a3386923dc2fecea0db0469fc6e215d90d714dfa3009b2d090624";
+
 layer(harnessRunnerLayer)("cursorRunner", (it) => {
   it("declares programmatic resume, Tools and Skills, and Cursor's lower runtime fidelity", () => {
     const runner = cursorRunner({ name: cursorName });
@@ -126,6 +128,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
           assert.deepStrictEqual(observation.windowsEnvironment, cursorWindowsEnvironmentProbe);
           assert.deepStrictEqual(observation.networkEnvironment, cursorNetworkEnvironmentProbe);
           assert.isFalse(observation.hasCursorApiKey);
+          assert.isNull(observation.ghTokenSha256);
           assert.notInclude(output, "cursor-mcp-secret");
           assert.strictEqual(
             yield* Effect.promise(() => checkout.fs.read("AGENTS.md")),
@@ -141,7 +144,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
   );
 
   it.effect(
-    "gives the Cursor agent GH_TOKEN only from a github grant, never from the host",
+    "gives the Cursor agent the github grant's GH_TOKEN in place of the host's",
     () =>
       withCursorEnvironment(
         Effect.gen(function* () {
@@ -150,29 +153,22 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
             (sandbox) => Effect.promise(() => sandbox.destroy()),
           );
           const base = request(checkout.id);
-          const ungranted = {
+          const granted = {
             ...base,
             plan: new RunPlan({ ...base.plan, structuredOutput: null }),
-          } satisfies Harness.HarnessRequest;
-          const granted = {
-            ...ungranted,
             access: { ...base.access, secrets: new Map([["GH_TOKEN", Redacted.make("granted-gh-token")]]) },
           } satisfies Harness.HarnessRequest;
           const runner = cursorRunner({ name: cursorName, agentBin: `node ${fakeCursorAgent} --observe` });
-          const observe = (harnessRequest: Harness.HarnessRequest) =>
-            Stream.runCollect(runner.run(harnessRequest)).pipe(
-              Effect.map((events) =>
-                decodeObservation(
-                  Array.from(events)
-                    .filter(AgUiEvent.guards.TEXT_MESSAGE_CONTENT)
-                    .map(({ delta }) => delta ?? "")
-                    .join(""),
-                ),
-              ),
-            );
 
-          assert.isFalse((yield* observe(ungranted)).hasGhToken);
-          assert.isTrue((yield* observe(granted)).hasGhToken);
+          const events = yield* Stream.runCollect(runner.run(granted));
+          const observation = decodeObservation(
+            Array.from(events)
+              .filter(AgUiEvent.guards.TEXT_MESSAGE_CONTENT)
+              .map(({ delta }) => delta ?? "")
+              .join(""),
+          );
+
+          assert.strictEqual(observation.ghTokenSha256, grantedGhTokenSha256);
         }),
       ),
     30_000,

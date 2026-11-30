@@ -42,13 +42,9 @@ The local-process provider sets the checkout working directory and scrubs enviro
 _Avoid_: Container, isolated Sandbox
 
 **Run access projection**:
-How Cursor receives the engine's [Run access](../engine/GLOSSARY-sandbox.md). `GH_TOKEN` reaches the Cursor agent only as a Workspace secret from a `github` grant. Cursor's inherited environment does not include `GH_TOKEN`, so a token in the daemon's environment never reaches the agent. `HOME` is inherited, so a `gh` login that the host stores stays readable to the agent.
+How Cursor receives the engine's [Run access](../engine/GLOSSARY-sandbox.md). `GH_TOKEN` reaches the Cursor agent only as a Workspace secret from a `github` grant. Cursor's inherited environment does not include `GH_TOKEN`, so a token in the daemon's environment never reaches the agent. A grant does not remove the human's own GitHub access. The agent can still use the host's `gh` login, which is in the keyring or under the inherited `HOME` and `XDG_CONFIG_HOME`, and the human's Git credentials. So a Cursor Run without a grant can still push and use `gh` as the human.
 
-Cursor declares `policyFidelity` `none` for network and for commands:
-
-- **Network**: the Runtime Host process is not a network Sandbox. The allowed domains do not limit what the Cursor agent can reach.
-- **Commands**: the Cursor CLI has native deny rules: `Shell(<glob>)` entries in `permissions.deny`. Cursor checks them before it asks for permission, with the same anchored `*` glob as the Sandbox policy. But Cursor reads them only from the global `cli-config.json` or from a `.cursor/cli.json` file in the checkout, and no `agent acp` flag or ACP field carries them. A Run writes neither file. The global file is the human's own Cursor configuration. A file in the checkout changes the driven repo, and the agent can edit or commit it, which is the defect that #877 fixed for `AGENTS.md`. Cursor also matches each command of a pipeline separately, so a hard-deny rule that spans a pipe (`*curl*|*sh*`) can never match. So Cursor does not enforce the Run's command rules, and the hard-deny list is included.
-
+Cursor declares `policyFidelity` `none` for network and for commands. The Runtime Host process is not a network Sandbox, so the allowed domains do not limit what the agent can reach. Cursor has native deny rules (`Shell(<glob>)` entries in `permissions.deny`), but it reads them only from its configuration directory or from a `.cursor/cli.json` file in the checkout. A Run writes neither (see [FINDINGS.md](./FINDINGS.md) Q5). So Cursor does not enforce the Run's command rules. This includes the hard-deny rules and the Full profile's `git push*` rule.
 _Avoid_: Cursor-enforced deny list, network Sandbox
 
 **Token-usage estimate**:
