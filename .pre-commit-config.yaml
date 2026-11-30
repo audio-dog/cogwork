@@ -28,6 +28,7 @@ repos:
             pnpm-lock\.yaml
             | .*\.gen\.ts
             | .*\.generated\.ts
+            | configs/lint/anti-slop/.*
             | packages/engine/drizzle/.*
             | packages/ui/src/components/sidebar\.tsx
             | \.agents/skills/(pnpm-[^/]+|react-composition-patterns|shadcn|tanstack-ai)/.*
