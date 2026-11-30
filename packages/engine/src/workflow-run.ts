@@ -26,7 +26,7 @@ import * as Stream from "effect/Stream";
 
 import { Coordination, maxLineageHops } from "./coordination";
 import { Harness } from "./harness";
-import { acceptOperationResult, harnessStreamFailed } from "./operation-result";
+import { acceptOperationResult, harnessStreamFailed, retryableLaunchFailure } from "./operation-result";
 import { defaultRunBudget } from "./provider-runner";
 import { WorkspaceRegistry } from "./registry-service";
 import { actionPlanCompletion, RunCompletionRoute, stuckCompletion } from "./run-completion";
@@ -102,6 +102,7 @@ export const make = Effect.gen(function* () {
     skipNoLongerMatching,
     rejectPlan,
     refuseResult,
+    declineLaunch,
     refusePreparation,
     recoverClaimed,
     settleCompletion,
@@ -286,10 +287,13 @@ export const make = Effect.gen(function* () {
     const runOwnsWorktree = workspace !== null && prepared.checkout.branch !== null;
     const runWorktree = runOwnsWorktree ? { workspace, path: prepared.checkout.path } : null;
     const engineTools = yield* runEngineTools(toolNeeds, toolWorkspaces, runWorktree);
+    const harnessStarted = yield* Ref.make(false);
     const eventsExit = yield* harness
       .run({ plan, session: prepared.session, mcpCredentials: new Map(), engineTools: engineTools.tools })
       .pipe(
-        Stream.tap((event) => recorder.record(run, event)),
+        Stream.tap((event) =>
+          recorder.record(run, event).pipe(Effect.andThen(Ref.set(harnessStarted, true))),
+        ),
         Stream.filter(agUiIsStructuredOutputComplete),
         Stream.runLast,
         Effect.timeout(defaultRunBudget(operation.permissionProfile)),
@@ -297,6 +301,8 @@ export const make = Effect.gen(function* () {
       );
     if (Exit.isFailure(eventsExit)) {
       yield* recorder.record(run, failedTerminal);
+      const precondition = (yield* Ref.get(harnessStarted)) ? null : retryableLaunchFailure(eventsExit.cause);
+      if (precondition) return yield* declineLaunch(claimed, run.id, precondition);
       return yield* refuseResult(admission, claimed, accepted, harnessStreamFailed(eventsExit.cause));
     }
 
