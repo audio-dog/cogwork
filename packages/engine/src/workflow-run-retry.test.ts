@@ -6,6 +6,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
+import { GitError } from "./git";
 import { HarnessError } from "./harness";
 import type { RegisteredWorkspace } from "./projector";
 import { emptyRegistry } from "./projector";
@@ -21,10 +22,12 @@ import {
   document,
   harnessName,
   operation,
+  reviewWorkspace,
   siblingWorkflow,
   workflow,
   workflowRecord,
   workflowService,
+  workflowServiceWith,
 } from "./workflow-run-documents-fixtures";
 import {
   type HarnessBehavior,
@@ -394,6 +397,59 @@ describe("WorkflowRun", () => {
               "- inputs: Missing key",
             ].join("\n"),
           ],
+          runs: { sessions: 2, requests: [workRequest, workRequest] },
+        },
+      );
+    }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
+  it.effect("starts a new Session after the attempt that took a schema refusal fails at checkout", () =>
+    Effect.gen(function* () {
+      const checkouts = yield* Ref.make(0);
+      const checkoutWorktree = Layer.mock(WorktreeManager, {
+        ensure: () =>
+          Effect.flatMap(
+            Ref.getAndUpdate(checkouts, (count) => count + 1),
+            (count) =>
+              count === 1
+                ? Effect.fail(
+                    new GitError({
+                      command: "git fetch origin",
+                      message: "git fetch origin timed out",
+                      reason: "timeout",
+                      retryable: true,
+                    }),
+                  )
+                : Effect.succeed({
+                    branch: BranchName.make("workflow"),
+                    path: "/worktrees/workflow",
+                    created: false,
+                    operationInProgress: null,
+                  }),
+          ),
+      });
+      const checkoutAdmission = {
+        ...admission,
+        event: { ...admission.event, workspace: reviewWorkspace.config.id },
+      } satisfies TriggerAdmission;
+      const { runner } = yield* testProgram(
+        [mismatchedResult, acceptedResult],
+        { registry: { ...emptyRegistry, workspaces: [reviewWorkspace] } },
+        workflowServiceWith(
+          WorkflowDocument.make({
+            ...document,
+            operations: document.operations.map((candidate) => ({ ...candidate, permissionProfile: "full" })),
+          }),
+        ),
+      ).pipe(Effect.provide(checkoutWorktree));
+
+      const outcomes = yield* Effect.forEach([1, 2, 3], () => runner.execute(checkoutAdmission));
+
+      assert.deepStrictEqual(
+        { outcomes, checkouts: yield* Ref.get(checkouts), runs: yield* runSessions() },
+        {
+          outcomes: ["retry", "retry", "completed"],
+          checkouts: 3,
           runs: { sessions: 2, requests: [workRequest, workRequest] },
         },
       );
