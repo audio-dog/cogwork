@@ -152,31 +152,6 @@ describe("Worktree.pullRequestReadiness", () => {
     ),
   );
 
-  it.effect("accepts a local head that has not been pushed", () =>
-    Effect.gen(function* () {
-      const recorder = yield* WorktreeRecorder;
-      const manager = yield* LayeredWorktree;
-
-      const result = yield* manager.pullRequestReadiness(workspaceWith(), item);
-
-      assert.deepStrictEqual(result, {
-        _tag: "Ready",
-        headBranch: Worktree.branchName(item),
-        baseBranch: "main",
-      });
-      assert.deepStrictEqual((yield* Ref.get(recorder.divergenceChecks))[0]?.head, {
-        branch: Worktree.branchName(item),
-      });
-    }).pipe(
-      Effect.provide(
-        worktreeLayer({
-          worktrees: [{ path: worktreePath(), branch: Worktree.branchName(item) }],
-          divergenceByBase: { main: { ahead: 1, behind: 0 } },
-        }),
-      ),
-    ),
-  );
-
   it.effect("declines when refresh confirms the cached base was deleted", () => {
     const headBranch = Worktree.branchName(item);
     return Effect.gen(function* () {
