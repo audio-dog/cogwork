@@ -10,9 +10,11 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
+import { CredentialStore } from "./credential-store";
 import { githubSourceControlActionEntries } from "./github/provider";
 import { type IssueTrackerService, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
@@ -104,6 +106,15 @@ const codingWorktreeLayer = Layer.unwrap(
   ),
 );
 
+const githubConnectionCredentials = Layer.mock(CredentialStore, {
+  bearerToken: () =>
+    Effect.succeed({
+      source: "stored-oauth",
+      token: Redacted.make("github-connection-token"),
+      identity: null,
+    }),
+});
+
 describe("WorkflowRun", () => {
   it.effect("runs the GitHub coding template through tracker and source-control seams", () => {
     const workspace = {
@@ -114,7 +125,7 @@ describe("WorkflowRun", () => {
         id: "github",
         displayName: "github",
         checkoutPath: "/repos/github",
-        issueTracker: { type: "github" },
+        issueTracker: { type: "github", connectionId: "github/owner" },
       }),
     } satisfies RegisteredWorkspace;
     const contribution = issueTrackerWorkflowCatalogContribution("github");
@@ -173,9 +184,12 @@ describe("WorkflowRun", () => {
         },
       } satisfies TriggerAdmission;
     };
-    const testLayer = Layer.mergeAll(requirements, codingSourceControlLayer, codingWorktreeLayer).pipe(
-      Layer.provideMerge(CodingPipelineProbe.layer),
-    );
+    const testLayer = Layer.mergeAll(
+      requirements,
+      githubConnectionCredentials,
+      codingSourceControlLayer,
+      codingWorktreeLayer,
+    ).pipe(Layer.provideMerge(CodingPipelineProbe.layer));
 
     return Effect.gen(function* () {
       const calls = yield* CodingPipelineProbe;

@@ -101,6 +101,7 @@ export const issue = (number: number, isPullRequest = false) => ({
 export const issueReads = {
   readIssue: (_target: GitHubRepoRef, number: number) => Effect.succeed(issue(number)),
   listTriggerComments: () => Effect.succeed([]),
+  listOpenBlockerNumbers: () => Effect.succeed([]),
 } satisfies Partial<GitHubClientService>;
 
 export const trustedPull: RawPull = {

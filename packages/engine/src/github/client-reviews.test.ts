@@ -104,7 +104,7 @@ describe("GitHub client", () => {
   });
 
   it.effect("does not retry a review when the response is lost", () => {
-    const status = vi.fn().mockReturnValueOnce(500).mockReturnValue(201);
+    const status = vi.fn<() => number>().mockReturnValueOnce(500).mockReturnValue(201);
     const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse({}, status())));
 
     return Effect.gen(function* () {

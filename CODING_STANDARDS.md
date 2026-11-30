@@ -19,8 +19,8 @@ Other documents hold the other rules:
 - If a lint rule gives the wrong result, read the reason first. Then write a new rule that tests the
   correct condition.
 - Do not suppress a lint rule. Do not make its condition more narrow. Do not delete it.
-- `no-use-effect.grit` permits an inline suppression. Do not use that suppression. See
-  [React](#react).
+- The `useEffect` rules in `oxlint.config.ts` permit an inline suppression. Do not use that
+  suppression. See [React](#react).
 
 ## Comments
 
@@ -31,8 +31,8 @@ Other documents hold the other rules:
 - Do not write a comment that tells what the code does.
 - Do not write a comment that records a change.
 - Put the reason for a change in the commit message or the pull request body.
-- `configs/lint/jsx.grit` shows the correct form. It gives the reason for its rule, and the command
-  that makes its tables again after an upgrade.
+- `configs/lint/oxlint-plugin/rules/no-native-button-mismatch.ts` shows the correct form. It gives
+  the reason for its rule, and the command that makes its table again after an upgrade.
 
 ## Control flow
 

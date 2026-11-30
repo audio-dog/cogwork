@@ -15,7 +15,7 @@ The decision, taken from a Run's result and the item's coordination view, of wha
 _Avoid_: Outcome handling, completion closure, failure policy (one input to it), disposition
 
 **Refused result**:
-The typed reason the engine does not accept an **Operation result**. Its kinds are: the result does not match the schema (each issue's path and message), the action plan refuses it (the plan's message), pull request readiness declines it (the readiness reason), and the Harness stream fails before it gives a result. Each kind has two renderings. The agent text tells the next attempt what to change, through the `previous-result-issues` Run Plan resource. The person text is plain language for the attempt record and the `Exhausted` park reason that Attention shows; it never holds an Effect `Cause` dump. A refused result is a failed attempt, so three in a row make the item *exhausted*.
+The typed reason the engine does not accept an **Operation result**. Its kinds are: the agent's text holds no valid JSON value, the text is not valid JSON because JSON content, a stray closing bracket, or a second object follows the one object (the position where the object ends and the text that follows), the result does not match the schema (each issue's path and message), the action plan refuses it (the plan's message), pull request readiness declines it (the readiness reason), and the Harness stream fails before it gives a result. Each kind has two renderings. The agent text tells the next attempt what to change, through the `previous-result-issues` Run Plan resource. The person text is plain language for the attempt record and the `Exhausted` park reason that Attention shows; it never holds an Effect `Cause` dump. A refused result is a failed attempt, so three in a row make the item *exhausted*.
 _Avoid_: Refused claim (a claim coordination will not accept), decode issues (only one kind), error string
 
 **Run recorder**:
@@ -31,7 +31,7 @@ A new Run and new native invocation that continue an existing Session. Cogwork s
 _Avoid_: Retry (why the new Run started), replacement Run (one recovery reason), Run takeover (continuation of the same invocation)
 
 **Retry**:
-The control plane starting another Run after a retryable failure. The new Run can resume the failed Run's Session, but retry describes failure policy, not conversation identity.
+The control plane starting another Run after a retryable failure. The new Run can resume the failed Run's Session, but retry describes failure policy, not conversation identity. A retry waits one minute after the first failed attempt and two minutes after the second.
 _Avoid_: Session resume, replacement Run, Run takeover
 
 **Replacement Run**:

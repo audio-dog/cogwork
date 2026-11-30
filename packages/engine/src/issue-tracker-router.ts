@@ -13,8 +13,8 @@ export const route = (github: IssueTrackerService, linear: IssueTrackerService):
     workspace.config.issueTracker.type === "linear" ? linear : github;
   return {
     observe: (workspace) => forWorkspace(workspace).observe(workspace),
-    openItemsChangedSince: (workspace, sinceMillis) =>
-      forWorkspace(workspace).openItemsChangedSince(workspace, sinceMillis),
+    openItemsChangedSince: (workspace, sinceMillisFor) =>
+      forWorkspace(workspace).openItemsChangedSince(workspace, sinceMillisFor),
     openItemsWithLabel: (workspace, label) => forWorkspace(workspace).openItemsWithLabel(workspace, label),
     readItem: (workspace, id) => forWorkspace(workspace).readItem(workspace, id),
     readProse: (workspace, id) => forWorkspace(workspace).readProse(workspace, id),

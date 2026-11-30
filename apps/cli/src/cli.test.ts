@@ -39,6 +39,14 @@ layer(
     }),
   );
 
+  it.effect("offers start-over in root help", () =>
+    Effect.gen(function* () {
+      yield* Command.runWith(cli, { version: "0.0.1" })(["--help"]);
+
+      assert.include((yield* TestConsole.logLines).join("\n"), "start-over");
+    }),
+  );
+
   it.effect("points the retired effort setting at model-options", () =>
     Effect.gen(function* () {
       const failure = yield* Effect.flip(

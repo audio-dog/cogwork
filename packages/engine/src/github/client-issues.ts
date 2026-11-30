@@ -24,6 +24,7 @@ import {
   issueFieldValuesQuery,
 } from "./client-graphql";
 import {
+  decodeBlockingIssues,
   decodeIssue,
   decodeIssueFields,
   decodeSearchIssues,
@@ -328,6 +329,17 @@ export const makeIssueClient = (transport: GitHubTransport) => {
         Effect.flatMap((json) => Effect.mapError(decodeIssue(json), toUnavailable)),
         Effect.map((issue) => toRawIssue(repo, issue)),
       ),
+    listOpenBlockerNumbers: Effect.fn("github.listOpenBlockerNumbers")(function* (
+      repo: GitHubRepoRef,
+      issueNumber: number,
+    ) {
+      const json = yield* fetchJson(
+        repo,
+        repoPath(repo, `/issues/${issueNumber}/dependencies/blocked_by?per_page=${pageSize}`),
+      );
+      const blockers = yield* Effect.mapError(decodeBlockingIssues(json), toUnavailable);
+      return blockers.filter(({ state }) => state === "open").map(({ number }) => number);
+    }),
     findIssueWithMarker: Effect.fn("github.findIssueWithMarker")(function* (
       repo: GitHubRepoRef,
       marker: string,

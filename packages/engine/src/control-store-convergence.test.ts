@@ -16,7 +16,7 @@ import {
   withStore,
 } from "./control-store-fixtures";
 
-const pushSchemaMock = vi.hoisted(() => vi.fn());
+const pushSchemaMock = vi.hoisted(() => vi.fn<typeof import("drizzle-kit/payload/sqlite").pushSchema>());
 
 vi.mock("drizzle-kit/payload/sqlite", () =>
   vi

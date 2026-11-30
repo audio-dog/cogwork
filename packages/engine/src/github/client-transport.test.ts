@@ -32,7 +32,7 @@ const transientWrite = (
   firstStatus: number,
   write: (client: GitHubClientService) => Effect.Effect<void, IssueTrackerError>,
 ) => {
-  const status = vi.fn().mockReturnValueOnce(firstStatus).mockReturnValue(201);
+  const status = vi.fn<() => number>().mockReturnValueOnce(firstStatus).mockReturnValue(201);
   const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse({}, status())));
   return Effect.gen(function* () {
     const client = yield* GitHubClient;

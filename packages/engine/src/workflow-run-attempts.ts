@@ -16,6 +16,7 @@ import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
 import { Coordination } from "./coordination";
+import type { HarnessError } from "./harness";
 import {
   failureDetail,
   RefusedResult,
@@ -52,7 +53,11 @@ export type ClaimState = Data.TaggedEnum<{
     readonly run: RunId | null;
     readonly lineageParent: RunId | null;
   };
-  Attempted: { readonly run: RunId | null; readonly status: "succeeded" | "failed" };
+  Attempted: {
+    readonly key: ReturnType<typeof operationKeyOf>;
+    readonly run: RunId | null;
+    readonly status: "succeeded" | "failed";
+  };
 }>;
 export const ClaimState = Data.taggedEnum<ClaimState>();
 export type ClaimedWork = Data.TaggedEnum.Value<ClaimState, "Claimed">;
@@ -156,7 +161,7 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
       operation: work.key,
       lineage: admission.lineage,
     });
-    yield* Ref.set(claimed, ClaimState.Attempted({ run: work.run, status: attempt.outcome }));
+    yield* Ref.set(claimed, ClaimState.Attempted({ key: work.key, run: work.run, status: attempt.outcome }));
     return view;
   });
 
@@ -264,6 +269,17 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
     yield* Ref.update(previousRefusals, (current) => new Map(current).set(keyOf(admission.event.key), prior));
     return yield* failAttempt(admission, claimed, work, refusalForPerson(refusal), status);
   });
+
+  const declineLaunch = (claimed: Ref.Ref<ClaimState>, run: RunId, failure: HarnessError) =>
+    settleClaimed(claimed, "declined").pipe(
+      Effect.andThen(
+        Effect.logWarning("Harness launch precondition failed; the next poll checks again", {
+          run,
+          reason: failure.message,
+        }),
+      ),
+      Effect.map(() => "waiting" as const),
+    );
 
   const refusePlan = (
     admission: TriggerAdmission,
@@ -408,6 +424,7 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
     skipNoLongerMatching,
     rejectPlan,
     refuseResult,
+    declineLaunch,
     refusePreparation,
     recoverClaimed,
     settleCompletion,

@@ -47,9 +47,9 @@ const withHttpClient =
     );
 
 const delayedJsonClient = (bodyOf: (request: HttpClientRequest.HttpClientRequest) => unknown) => {
-  const requests = vi.fn((request: HttpClientRequest.HttpClientRequest) =>
-    HttpClientResponse.fromWeb(request, jsonResponse(bodyOf(request))),
-  );
+  const requests = vi.fn<
+    (request: HttpClientRequest.HttpClientRequest) => HttpClientResponse.HttpClientResponse
+  >((request) => HttpClientResponse.fromWeb(request, jsonResponse(bodyOf(request))));
   const client = HttpClient.make((request) =>
     Effect.sleep("20 seconds").pipe(Effect.map(() => requests(request))),
   );

@@ -10,6 +10,7 @@ import {
   currentStatus,
   FakeChild,
   options,
+  type SpawnChild,
   supervisorTestLayer,
   withSupervisor,
   yieldToSupervisor,
@@ -41,7 +42,7 @@ describe("EngineSupervisor", () => {
   });
 
   it("adopts an existing daemon without spawning", async () => {
-    const spawn = vi.fn(() => new FakeChild());
+    const spawn = vi.fn<SpawnChild>(() => new FakeChild());
 
     await withSupervisor(
       options({ probe: () => Effect.succeed(true), spawn }),
@@ -67,7 +68,7 @@ describe("EngineSupervisor", () => {
   it("spawns the resolved command through ChildProcessSpawner", async () => {
     const child = new FakeChild();
     const environment = { PATH: "/home/test/.local/bin:/usr/bin", KEEP: "yes" };
-    const spawn = vi.fn((_spawned: ChildProcess.Command) => child);
+    const spawn = vi.fn<SpawnChild>(() => child);
 
     await withSupervisor(options({ environment, spawn }), async (runtime, supervisor) => {
       await runtime.runPromise(supervisor.start);

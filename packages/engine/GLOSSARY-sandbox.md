@@ -21,10 +21,14 @@ _Avoid_: Event log (that's the durable run record), file watcher (that's the mec
 **Policy profile**:
 The allow/ask/deny rules a Run's owned tools are gated by. A Workflow Operation chooses `read-only` or `full`. The Harness request carries the immutable choice, and a Harness declares which profiles it can enforce.
 
-An external Harness receives the same `SandboxPolicy` as engine-owned tools. Its native built-in tools are not Cogwork's bridged server tools: the native adapter projects the policy into its own permission, tool, command, and Sandbox controls, while MCP projection stays a separate transport. `policyFidelity` reports whether that native projection is exact, profile-only, or absent. Provider selection is a separate input to the shared external Harness runtime, not part of Harness selection.
+An external Harness receives the same `SandboxPolicy` as engine-owned tools. Its native built-in tools are not Cogwork's bridged server tools: the native adapter projects the policy into its own permission, tool, command, and Sandbox controls, while MCP projection stays a separate transport. `policyFidelity` reports, separately for command rules and for network, whether that native projection is exact, profile-only, or absent. Provider selection is a separate input to the shared external Harness runtime, not part of Harness selection.
 
 The local-process Sandbox provider is a trusted Runtime Host process boundary. It sets the checkout working directory and scrubs environment variables; it is not container or filesystem isolation. A runner may claim worktree confinement only when its native controls or a future isolated provider enforce it.
 _Avoid_: Sandbox isolation (that's the process boundary; this is the decision layer above it), per-tool allowlist (bash is command-matched, not all-or-nothing)
+
+**Run access**:
+What a Run may do and reach, resolved from its Run Plan's Sandbox (the policy profile, the Operation's `commands`, and its `connections`) and its Workspace. It has three parts. The Sandbox policy is the profile's preset plus the Operation's `allow` and `deny` rules; `deny` wins over `allow`, so no Operation rule removes a hard-deny rule. The secrets hold `GH_TOKEN` for a `github` grant, read from the Workspace's GitHub Connection at launch and hidden from Run events like every projected secret. The allowed domains are the hosts that `gh` needs for a `github` grant. A `github` grant in a Workspace with no GitHub Connection fails before launch. The provider runner enforces the policy exactly; each external Harness adapter renders the access with its own native controls.
+_Avoid_: Permissions (too broad), grant (that is one `connections` entry)
 
 **Ask-compiles-to-deny**:
 The AFK keystone. The full allow/ask/deny vocabulary is authored in the profiles, but with no human in the session there is nothing to answer an `ask`, so `ask` compiles to `deny` before the tool runs. A denied call is not an error or a park — it returns a `denied` result the model reads and adapts to, adding no approval RPC and never handing the item to a person. The loop budget, not a human, bounds any thrashing.

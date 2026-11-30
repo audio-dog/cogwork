@@ -1,74 +1,46 @@
-import { type RunId, RunPlan } from "@cogwork/contracts";
+import type { BranchName, WorkItemId, WorkspaceId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { RunLedger, type RunLedgerService } from "./run-ledger";
-import { harness, layerMemory, record, runId, session, workItem } from "./run-ledger-fixtures";
+import {
+  laterSession,
+  layerMemory,
+  otherWorkItem,
+  record,
+  recordLoggedTransitions,
+  runId,
+  runPlan,
+  session,
+  sessionRecord,
+  workItem,
+  workspace,
+} from "./run-ledger-fixtures";
 import { LogProbe } from "./testing/log-probe";
 
-const recordLoggedTransitions = Effect.fn("test.recordLoggedTransitions")(function* (
-  ledger: RunLedgerService,
-  id: RunId,
-) {
-  yield* ledger.acceptRun(record(id, 1000), runPlan(id));
-  yield* ledger.appendEvent(id, {
-    seq: 0,
-    type: "RUN_STARTED",
-    name: null,
-    data: "{}",
-    atMillis: 1001,
-  });
-  yield* ledger.updateRun(id, {
-    status: "succeeded",
-    usage: null,
-    endedAtMillis: 2000,
-  });
-});
+type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
+type Expect<T extends true> = T;
 
-const runPlan = (id: string) =>
-  Schema.decodeSync(RunPlan)({
-    id: runId(id),
-    operation: "triage",
-    harness: { name: harness, model: null, options: {}, profile: "read-only" },
-    instructions: [],
-    operatingInstructions: {
-      name: "triage-agent",
-      path: "/operating-instructions/triage-agent",
-      resources: [],
-    },
-    tools: [],
-    skills: [],
-    mcp: [],
-    subagents: [],
-    hooks: [],
-    middleware: [],
-    structuredOutput: null,
-    connections: [],
-    messages: [{ role: "user", content: "Triage #7" }],
-    workContext: {
-      reference: { workItem, url: "https://example.test/issues/7" },
-      prose: { body: "", comments: [] },
-      facts: {
-        assignees: [],
-        openBlockers: 0,
-        claim: null,
-        priority: "medium",
-      },
-      observation: { generation: 3, observedAtMillis: 1000 },
-    },
-    sandbox: { workspace: "/repo", policy: "read-only" },
-    persistence: { sessionKind: "opaque-handle" },
-    provenance: {
-      resolution: [],
-      stamps: [],
-      projectedNames: [],
-      projection: [],
-      observation: { generation: 3, observedAtMillis: 1000 },
-    },
-  });
+type _CrashRunningArgs = Expect<
+  Equal<Parameters<RunLedgerService["crashRunning"]>, [WorkspaceId, WorkItemId, number]>
+>;
+type _CloseRunningArgs = Expect<
+  Equal<Parameters<RunLedgerService["closeRunning"]>, [WorkspaceId, WorkItemId, number]>
+>;
+type _LatestRunForItemArgs = Expect<
+  Equal<Parameters<RunLedgerService["latestRunForItem"]>, [WorkspaceId, WorkItemId]>
+>;
+type _LatestRunByBranchArgs = Expect<
+  Equal<Parameters<RunLedgerService["latestRunByBranch"]>, [WorkspaceId, BranchName]>
+>;
+type _SessionForBranchArgs = Expect<
+  Equal<Parameters<RunLedgerService["sessionForBranch"]>, [WorkspaceId, BranchName]>
+>;
+type _ResolveWatchTargetArgs = Expect<
+  Equal<Parameters<RunLedgerService["resolveWatchTarget"]>, [WorkItemId]>
+>;
 
 describe("accepted Run Plan", () => {
   it.layer(layerMemory)((it) => {
@@ -204,7 +176,6 @@ describe("RunLedger (memory)", () => {
       }),
     );
   });
-
   it.layer(layerMemory)((it) => {
     it.effect("orders runs newest first", () =>
       Effect.gen(function* () {
@@ -217,6 +188,65 @@ describe("RunLedger (memory)", () => {
           ["newer", "older"],
         );
       }),
+    );
+  });
+
+  it.layer(layerMemory)((it) => {
+    it.effect("resolves the latest run for an item by recency, whatever its status", () =>
+      Effect.gen(function* () {
+        const ledger = yield* RunLedger;
+        yield* ledger.insertRun(record("running-older", 1000, { status: "running" }));
+        yield* ledger.insertRun(record("failed-latest", 5000, { status: "failed", endedAtMillis: 5500 }));
+        yield* ledger.insertRun(record("other-newest", 6000, { workItem: otherWorkItem, status: "running" }));
+
+        const latest = yield* ledger.latestRunForItem(workspace, workItem);
+        assert.strictEqual(latest?.id, "failed-latest");
+      }),
+    );
+  });
+
+  it.layer(layerMemory)((it) => {
+    it.effect("returns null when the item has never run", () =>
+      Effect.gen(function* () {
+        const ledger = yield* RunLedger;
+        yield* ledger.insertRun(record("other", 1000, { workItem: otherWorkItem }));
+        assert.isNull(yield* ledger.latestRunForItem(workspace, workItem));
+      }),
+    );
+  });
+  it.layer(layerMemory)((it) => {
+    it.effect(
+      "deletes an item's Runs, Run plans, Run events, and unshared Sessions and keeps other items",
+      () =>
+        Effect.gen(function* () {
+          const ledger = yield* RunLedger;
+          const event = { seq: 0, type: "RUN_STARTED", name: null, data: "{}", atMillis: 1001 };
+          yield* ledger.insertSession(sessionRecord());
+          yield* ledger.insertSession(sessionRecord({ id: laterSession }));
+          yield* ledger.acceptRun(record("item-own", 1000, { session: laterSession }), runPlan("item-own"));
+          yield* ledger.acceptRun(record("item-shared", 1100, { session }), runPlan("item-shared"));
+          yield* ledger.appendEvent(runId("item-own"), event);
+          yield* ledger.acceptRun(
+            record("other", 1200, { workItem: otherWorkItem, session }),
+            runPlan("other"),
+          );
+          yield* ledger.appendEvent(runId("other"), event);
+
+          assert.strictEqual((yield* ledger.runsForItem(workspace, workItem)).length, 2);
+          yield* ledger.deleteRunsForItem(workspace, workItem);
+
+          assert.deepStrictEqual(yield* ledger.runsForItem(workspace, workItem), []);
+          assert.isNull(yield* ledger.getRunPlan(runId("item-own")));
+          assert.deepStrictEqual(yield* ledger.events(runId("item-own")).pipe(Stream.runCollect), []);
+          assert.isNull(yield* ledger.getSession(laterSession));
+          assert.deepStrictEqual(
+            (yield* ledger.runsForItem(workspace, otherWorkItem)).map((run) => run.id),
+            [runId("other")],
+          );
+          assert.isNotNull(yield* ledger.getRunPlan(runId("other")));
+          assert.strictEqual((yield* ledger.events(runId("other")).pipe(Stream.runCollect)).length, 1);
+          assert.isNotNull(yield* ledger.getSession(session));
+        }),
     );
   });
 });

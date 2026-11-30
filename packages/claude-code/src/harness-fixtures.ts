@@ -5,7 +5,7 @@ import {
   RunPlan,
   SessionId,
 } from "@cogwork/contracts";
-import { ContextAssembler, CredentialStore, Harness, SessionStore } from "@cogwork/engine";
+import { ContextAssembler, CredentialStore, Harness, SessionStore, Tools } from "@cogwork/engine";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
 import { assert } from "@effect/vitest";
@@ -45,7 +45,7 @@ const companionRunner = {
     authenticationModes: ["host"],
     session: { affinity: "runtime-host", fork: false, humanAttach: false },
     structuredOutput: "none",
-    policyFidelity: "exact",
+    policyFidelity: { commands: "exact", network: "exact" },
     fileEventFidelity: "absent",
     usageQuality: "none",
     readinessDiagnostics: true,
@@ -281,7 +281,12 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
         },
         observation: { generation: 1, observedAtMillis: 1 },
       },
-      sandbox: { workspace: checkoutPath, policy: profile },
+      sandbox: {
+        workspace: checkoutPath,
+        policy: profile,
+        commands: { allow: [], deny: [] },
+        connections: [],
+      },
       persistence: { sessionKind: "opaque-handle" },
       provenance: {
         resolution: [],
@@ -296,6 +301,7 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
     }),
     session: overrides.session === undefined ? freshSession : overrides.session,
     ...(overrides.engineTools ? { engineTools: overrides.engineTools } : {}),
+    access: { policy: Tools.policyForProfile(profile), secrets: new Map(), allowedDomains: [] },
     mcpCredentials: overrides.mcp
       ? new Map([["local:repo/mcp/linear", Redacted.make("mcp-test-bearer")]])
       : new Map(),

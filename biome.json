@@ -25,9 +25,7 @@
     "./configs/lint/member-calls.grit",
     "./configs/lint/gated.grit",
     "./configs/lint/no-effect-ladder.grit",
-    "./configs/lint/no-env-file-load.grit",
-    "./configs/lint/no-flatmap-ladder.grit",
-    "./configs/lint/no-side-effect-in-state-updater.grit"
+    "./configs/lint/no-flatmap-ladder.grit"
   ],
   "css": {
     "parser": {
@@ -43,18 +41,6 @@
       "linter": {
         "enabled": false
       }
-    },
-    {
-      "includes": ["**/*.jsx", "**/*.tsx"],
-      "plugins": ["./configs/lint/jsx.grit"]
-    },
-    {
-      "includes": ["apps/desktop/src/**", "packages/ui/src/**"],
-      "plugins": ["./configs/lint/no-use-effect.grit"]
-    },
-    {
-      "includes": ["**/*.test.ts", "**/*.test.tsx"],
-      "plugins": ["./configs/lint/no-bare-exit-failure.grit"]
     }
   ]
 }

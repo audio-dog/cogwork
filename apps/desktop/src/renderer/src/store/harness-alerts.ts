@@ -1,19 +1,11 @@
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import * as Atom from "effect/reactivity/Atom";
+import * as Schema from "effect/Schema";
 
-import type { HarnessAlert } from "../features/harness-alerts";
+import { localStorageRuntime } from "./local-storage-runtime";
 
-interface HarnessAlertState {
-  readonly dismissed: Readonly<Record<string, string>>;
-  readonly dismiss: (alert: HarnessAlert) => void;
-}
-
-export const useHarnessAlertStore = create<HarnessAlertState>()(
-  persist(
-    (set) => ({
-      dismissed: {},
-      dismiss: ({ harness, key }) => set((state) => ({ dismissed: { ...state.dismissed, [harness]: key } })),
-    }),
-    { name: "harness-alerts", partialize: ({ dismissed }) => ({ dismissed }) },
-  ),
-);
+export const dismissedHarnessAlertsAtom = Atom.kvs({
+  runtime: localStorageRuntime,
+  key: "harness-alerts",
+  schema: Schema.Record(Schema.String, Schema.String),
+  defaultValue: () => ({}),
+});

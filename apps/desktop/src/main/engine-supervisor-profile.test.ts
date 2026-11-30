@@ -52,16 +52,15 @@ describe("EngineSupervisor", () => {
           directory: "/diagnostics",
         }),
       );
-      const failed = expect(capture).rejects.toMatchObject({
-        operation: "capture daemon profile",
-        cause: "Engine closed during profile capture (code 137)",
-      });
       await yieldUntil(runtime, () => child.messages.length === 1);
       child.stdout.end();
       child.stderr.end();
       child.close(137);
 
-      await failed;
+      await expect(capture).rejects.toMatchObject({
+        operation: "capture daemon profile",
+        cause: "Engine closed during profile capture (code 137)",
+      });
     });
   });
 

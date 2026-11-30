@@ -12,11 +12,12 @@ import {
   type WorkItemId,
   type WorkspaceId,
   WorkspaceState,
+  workspaceLabel,
 } from "@cogwork/contracts";
 import { useAtomRefresh, useAtomSet, useAtomSubscribe } from "@effect/atom-react";
 import * as Data from "effect/Data";
 import type * as Atom from "effect/reactivity/Atom";
-import { createContext, type ReactNode, use, useCallback, useRef, useState } from "react";
+import { createContext, type ReactNode, use, useCallback, useState } from "react";
 
 import { daemonEventAtom } from "../daemon/atoms";
 import { recordDaemonEventsApplied } from "../daemon/process-health";
@@ -143,6 +144,7 @@ const decodeEvent = (event: DaemonEvent, arrival: number, ordinal: number): Acti
     PluginsChanged: () => null,
     ConnectionsChanged: () => null,
     HarnessesChanged: () => null,
+    QueueChanged: () => null,
     WorkflowChanged: () => null,
     WorkflowDeleted: () => null,
     ItemChanged: ({ item, workspace }): ActivityRow => {
@@ -180,15 +182,15 @@ const decodeEvent = (event: DaemonEvent, arrival: number, ordinal: number): Acti
       raw: pretty(run),
       lowSignal: false,
     }),
-    WorkspaceRemoved: ({ workspace }): ActivityRow => ({
+    WorkspaceRemoved: ({ workspace, displayName }): ActivityRow => ({
       id: rowId(ordinal),
       kind: "workspace",
       atMillis,
       label: activityLabels.workspace,
-      summary: `${workspace} deregistered`,
+      summary: `${workspaceLabel({ id: workspace, displayName })} deregistered`,
       severity: "info",
       entity: null,
-      raw: pretty({ workspace }),
+      raw: pretty({ workspace, displayName }),
       lowSignal: false,
     }),
     WorkspaceChanged: ({ workspace }): ActivityRow => {
@@ -197,8 +199,8 @@ const decodeEvent = (event: DaemonEvent, arrival: number, ordinal: number): Acti
           summary: `${source} failed · ${message}`,
           severity: "error",
         }),
-        Registered: ({ id, issueTracker }): Pick<ActivityRow, "summary" | "severity"> => ({
-          summary: `${id} registered · ${issueTracker}`,
+        Registered: ({ displayName, issueTracker }): Pick<ActivityRow, "summary" | "severity"> => ({
+          summary: `${displayName} registered · ${issueTracker}`,
           severity: "info",
         }),
       });
@@ -291,6 +293,7 @@ export const ingestDaemonEvent = (
     ConnectionsChanged: () => session.workflows,
     HarnessesChanged: () => session.workflows,
     SchedulerChanged: () => session.workflows,
+    QueueChanged: () => session.workflows,
     WorkflowChanged: ({ workflow }) => new Map(session.workflows).set(workflow.id, workflow),
     WorkflowDeleted: ({ id }) => {
       const next = new Map(session.workflows);
@@ -432,6 +435,12 @@ const makeSessionCell = (): SessionCell => ({
 
 type Publish = (next: ActivitySession) => void;
 
+const publishSession = (cell: SessionCell, setSession: Publish, next: ActivitySession) => {
+  if (next === cell.session) return;
+  cell.session = next;
+  setSession(next);
+};
+
 const recordDaemonResult = (
   cell: SessionCell,
   publish: Publish,
@@ -489,18 +498,9 @@ export function ActivitySessionProvider({
   readonly children: ReactNode;
   readonly clock?: () => number;
 }) {
-  const cellRef = useRef<SessionCell | null>(null);
-  cellRef.current ??= makeSessionCell();
-  const cell = cellRef.current;
+  const [cell] = useState(makeSessionCell);
   const [session, setSession] = useState(cell.session);
-  const publish = useCallback<Publish>(
-    (next) => {
-      if (next === cell.session) return;
-      cell.session = next;
-      setSession(next);
-    },
-    [cell],
-  );
+  const publish = useCallback<Publish>((next) => publishSession(cell, setSession, next), [cell]);
   const record = useCallback(
     (result: EventResult) => recordDaemonResult(cell, publish, result, clock),
     [cell, publish, clock],

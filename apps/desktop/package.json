@@ -45,12 +45,12 @@
     "@tanstack/react-router": "^1.170.32",
     "effect": "catalog:effect",
     "electron-log": "^5.2.0",
-    "electron-window-state": "^5.0.3",
-    "zustand": "^5.0.15"
+    "electron-window-state": "^5.0.3"
   },
   "devDependencies": {
     "@babel/core": "^8.0.1",
     "@cogwork/test-config": "workspace:*",
+    "@cogwork/types-config": "workspace:*",
     "@effect/vitest": "catalog:effect",
     "@electron/fuses": "^1.8.0",
     "@rolldown/plugin-babel": "^0.2.3",

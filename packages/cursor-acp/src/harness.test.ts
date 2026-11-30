@@ -1,4 +1,4 @@
-import { AgUiEvent, agUiIsStructuredOutputComplete, agUiUsage, RunPlan, SessionId } from "@cogwork/contracts";
+import { AgUiEvent, agUiIsStructuredOutputComplete, agUiUsage, RunPlan } from "@cogwork/contracts";
 import { Harness, SessionStore } from "@cogwork/engine";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import { assert, describe, it, layer } from "@effect/vitest";
@@ -6,26 +6,169 @@ import { localProcessSandbox } from "@tanstack/ai-sandbox-local-process";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
-import * as Schema from "effect/Schema";
+import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
 
 import { cursorRunner, estimatedUsage } from "./harness";
 import {
+  cursorEnvironmentProbe,
   cursorName,
+  cursorNetworkEnvironmentProbe,
+  cursorWindowsEnvironmentProbe,
+  decodeObservation,
+  decodePermissionOutcome,
   fakeCursorAgent,
   freshSessionId,
   harnessRunnerLayer,
   request,
+  resumedSessionId,
   sessionStore,
+  withCursorEnvironment,
 } from "./harness-fixtures";
 
-const resumedSessionId = Schema.decodeSync(SessionId)("sess-cursor-resume");
-
-const decodePermissionOutcome = Schema.decodeUnknownSync(
-  Schema.fromJsonString(Schema.Struct({ outcome: Schema.String, optionId: Schema.String })),
-);
-
 layer(harnessRunnerLayer)("cursorRunner", (it) => {
+  it("declares programmatic resume, Tools and Skills, and Cursor's lower runtime fidelity", () => {
+    const runner = cursorRunner({ name: cursorName });
+    assert.strictEqual(runner.sessionKind, "opaque-handle");
+    assert.includeMembers([...runner.projectedMembers], ["Tools", "Skills"]);
+    assert.deepStrictEqual(runner.capabilities.authenticationModes, ["host"]);
+    assert.isFalse(runner.capabilities.session.humanAttach);
+    assert.strictEqual(runner.capabilities.structuredOutput, "prompt-and-parse");
+    assert.deepStrictEqual(runner.capabilities.policyFidelity, { commands: "none", network: "none" });
+    assert.strictEqual(runner.capabilities.fileEventFidelity, "absent");
+    assert.isFalse(runner.capabilities.journal);
+    assert.isFalse(runner.capabilities.takeover);
+    assert.isTrue(runner.execution.nonInteractive);
+    assert.isFalse(runner.execution.worktreeConfined);
+    assert.deepStrictEqual(runner.execution.profiles, ["full"]);
+  });
+
+  it.effect(
+    "accepts Full and rejects Read only before launching Cursor",
+    () =>
+      Effect.gen(function* () {
+        const harness = Harness.make([
+          cursorRunner({ name: cursorName, agentBin: `node ${fakeCursorAgent}` }),
+        ]);
+        const readOnly = yield* harness.preflight(cursorName, "read-only", "auto").pipe(Effect.flip);
+
+        assert.strictEqual(readOnly.reason, "policy");
+        assert.include(readOnly.message, "read-only operation posture");
+        yield* harness.preflight(cursorName, "full", "auto");
+      }),
+    30_000,
+  );
+
+  it.effect(
+    "uses host login and projects instructions without touching repo instruction files",
+    () =>
+      withCursorEnvironment(
+        Effect.gen(function* () {
+          const checkout = yield* Effect.acquireRelease(
+            Effect.promise(() => localProcessSandbox({}).create({})),
+            (sandbox) => Effect.promise(() => sandbox.destroy()),
+          );
+          yield* Effect.promise(() => checkout.fs.write("AGENTS.md", "existing repo agents\n"));
+          yield* Effect.promise(() => checkout.fs.write("CLAUDE.md", "existing repo claude\n"));
+          const base = request(checkout.id);
+          const projectedRequest = {
+            ...base,
+            plan: new RunPlan({
+              ...base.plan,
+              harness: {
+                ...base.plan.harness,
+                model: "gpt-5.6-sol",
+                options: { effort: "high" },
+              },
+              instructions: [{ kind: "repo", source: "repo", content: "Mandatory repository context." }],
+              operatingInstructions: {
+                name: "triage-agent",
+                path: "/operating-instructions/triage-agent",
+                resources: [],
+              },
+              mcp: [
+                {
+                  identity: "local:user/mcp-server/linear",
+                  name: "linear",
+                  projectedName: "linear",
+                  endpoint: "https://mcp.example.test/readonly",
+                  authenticated: true,
+                  unavailableReason: null,
+                },
+              ],
+              structuredOutput: null,
+            }),
+            mcpCredentials: new Map([["local:user/mcp-server/linear", Redacted.make("cursor-mcp-secret")]]),
+          } satisfies Harness.HarnessRequest;
+          const runner = cursorRunner({
+            name: cursorName,
+            agentBin: `node ${fakeCursorAgent} --observe`,
+          });
+
+          const events = yield* Stream.runCollect(runner.run(projectedRequest));
+          const output = Array.from(events)
+            .filter(AgUiEvent.guards.TEXT_MESSAGE_CONTENT)
+            .map(({ delta }) => delta ?? "")
+            .join("");
+          const observation = decodeObservation(output);
+
+          assert.include(observation.prompt, "Mandatory repository context.");
+          assert.include(observation.prompt, "/operating-instructions/triage-agent");
+          assert.strictEqual(observation.model, "gpt-5.6-sol-high");
+          assert.deepStrictEqual(observation.mcp, [
+            {
+              name: "linear",
+              url: "https://mcp.example.test/readonly",
+              authenticated: true,
+            },
+          ]);
+          assert.strictEqual(observation.cursorConfigDir, cursorEnvironmentProbe.CURSOR_CONFIG_DIR);
+          assert.deepStrictEqual(observation.windowsEnvironment, cursorWindowsEnvironmentProbe);
+          assert.deepStrictEqual(observation.networkEnvironment, cursorNetworkEnvironmentProbe);
+          assert.isFalse(observation.hasCursorApiKey);
+          assert.notInclude(output, "cursor-mcp-secret");
+          assert.strictEqual(
+            yield* Effect.promise(() => checkout.fs.read("AGENTS.md")),
+            "existing repo agents\n",
+          );
+          assert.strictEqual(
+            yield* Effect.promise(() => checkout.fs.read("CLAUDE.md")),
+            "existing repo claude\n",
+          );
+        }),
+      ),
+    30_000,
+  );
+
+  it.effect(
+    "refuses a stale model at dispatch",
+    () =>
+      Effect.gen(function* () {
+        const checkout = yield* Effect.acquireRelease(
+          Effect.promise(() => localProcessSandbox({}).create({})),
+          (sandbox) => Effect.promise(() => sandbox.destroy()),
+        );
+        const base = request(checkout.id);
+        const staleRequest = {
+          ...base,
+          plan: new RunPlan({
+            ...base.plan,
+            harness: {
+              ...base.plan.harness,
+              model: "retired-cursor-model",
+            },
+          }),
+        } satisfies Harness.HarnessRequest;
+        const runner = cursorRunner({ name: cursorName, agentBin: `node ${fakeCursorAgent}` });
+
+        const failure = yield* Stream.runDrain(runner.run(staleRequest)).pipe(Effect.flip);
+
+        assert.strictEqual(failure.reason, "stale-selection");
+        assert.include(failure.message, "retired-cursor-model");
+      }),
+    30_000,
+  );
+
   it.effect(
     "streams a fresh ACP session, parsed structured result, and estimated terminal usage",
     () =>
@@ -245,7 +388,12 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
           plan: new RunPlan({
             ...base.plan,
             harness: { ...base.plan.harness, profile: "full" },
-            sandbox: { workspace: checkout, policy: "full" },
+            sandbox: {
+              workspace: checkout,
+              policy: "full",
+              commands: { allow: [], deny: [] },
+              connections: [],
+            },
             skills: [{ identity: "local:repo/skill/probe-canary", name: "probe-canary", source: skillFile }],
             messages: [
               {

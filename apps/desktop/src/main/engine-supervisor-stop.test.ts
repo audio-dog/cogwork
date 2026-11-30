@@ -5,6 +5,7 @@ import {
   currentStatus,
   FakeChild,
   options,
+  type SpawnChild,
   withSupervisor,
   yieldToSupervisor,
 } from "./engine-supervisor-fixtures";
@@ -33,7 +34,7 @@ describe("EngineSupervisor", () => {
   });
 
   it("leaves an adopted engine running on stop", async () => {
-    const spawn = vi.fn(() => new FakeChild());
+    const spawn = vi.fn<SpawnChild>(() => new FakeChild());
 
     await withSupervisor(
       options({ probe: () => Effect.succeed(true), spawn }),

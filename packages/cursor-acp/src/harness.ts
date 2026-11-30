@@ -10,9 +10,12 @@ import {
   spawnHandleToAcpTransport,
 } from "@tanstack/ai-acp";
 import { createSecrets } from "@tanstack/ai-sandbox";
+import * as Clock from "effect/Clock";
 import * as Data from "effect/Data";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FiberSet from "effect/FiberSet";
+import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
@@ -35,6 +38,7 @@ export type CursorModelOptions = {
 };
 
 const cursorProbeDeadline = "5 seconds";
+const cursorReadinessReuseWindow = Duration.minutes(5);
 const missingCursorExecutable = /ENOENT|EACCES|command not found/i;
 const cursorVersionRequirement = ">=2026.08.11";
 const minimumCursorVersion = [2026, 8, 11] as const;
@@ -262,16 +266,16 @@ export const interceptCursorTelemetry = (
   runPromise: CursorRunPromise,
 ): AcpJsonRpcStream => {
   const outbound = Semaphore.makeUnsafe(1);
-  const withWriter = <A>(use: (writer: WritableStreamDefaultWriter<AcpMessage>) => Promise<A>) =>
+  const withWriter = <A>(run: (writer: WritableStreamDefaultWriter<AcpMessage>) => Promise<A>) =>
     outbound.withPermit(
       Effect.acquireUseRelease(
         Effect.sync(() => base.writable.getWriter()),
-        (writer) => Effect.tryPromise({ try: () => use(writer), catch: transportError }),
+        (writer) => Effect.tryPromise({ try: () => run(writer), catch: transportError }),
         (writer) => Effect.sync(() => writer.releaseLock()),
       ),
     );
-  const runWithWriter = <A>(use: (writer: WritableStreamDefaultWriter<AcpMessage>) => Promise<A>) =>
-    runPromise(withWriter(use));
+  const runWithWriter = <A>(run: (writer: WritableStreamDefaultWriter<AcpMessage>) => Promise<A>) =>
+    runPromise(withWriter(run));
 
   return {
     readable: Stream.fromReadableStream({
@@ -380,7 +384,7 @@ export const cursorRunner = (options: CursorRunnerOptions): Harness.HarnessRunne
       authenticationModes: ["host"],
       session: { affinity: "runtime-host", fork: false, humanAttach: false },
       structuredOutput: "prompt-and-parse",
-      policyFidelity: "none",
+      policyFidelity: { commands: "none", network: "none" },
       fileEventFidelity: "absent",
       usageQuality: "estimated",
       readinessDiagnostics: true,
@@ -392,7 +396,20 @@ export const cursorRunner = (options: CursorRunnerOptions): Harness.HarnessRunne
     mode: "host",
     reference: "Cursor host login",
   };
-  const readiness = () => cursorReadiness(agentBin);
+  const lastUsable = Ref.makeUnsafe<{
+    readonly readiness: Harness.HarnessReadiness;
+    readonly observedAtMillis: number;
+  } | null>(null);
+  const readiness = Effect.fn("CursorRunner.recentReadiness")(function* () {
+    const nowMillis = yield* Clock.currentTimeMillis;
+    const last = yield* Ref.get(lastUsable);
+    const recent = last && nowMillis - last.observedAtMillis < Duration.toMillis(cursorReadinessReuseWindow);
+    if (recent) return last.readiness;
+    const probed = yield* cursorReadiness(agentBin);
+    const usable = probed.operational.status === "ready" && probed.compatibility.status === "compatible";
+    if (usable) yield* Ref.set(lastUsable, { readiness: probed, observedAtMillis: nowMillis });
+    return probed;
+  });
   const makeRunner = (openTransport: CursorOpenTransport, model: CursorModel) => {
     const descriptor: ExternalHarnessRuntime.ExternalHarnessDescriptor<CursorAdapter> = {
       name: options.name,

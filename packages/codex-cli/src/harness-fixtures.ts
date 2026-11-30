@@ -8,7 +8,7 @@ import {
   SessionId,
   WorkItemId,
 } from "@cogwork/contracts";
-import { ContextAssembler, CredentialStore, type Harness, SessionStore } from "@cogwork/engine";
+import { ContextAssembler, CredentialStore, type Harness, SessionStore, Tools } from "@cogwork/engine";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
 import { assert } from "@effect/vitest";
@@ -140,7 +140,12 @@ const makeRequest = (overrides: RequestOverrides): Harness.HarnessRequest => {
         },
         observation: { generation: 1, observedAtMillis: 1 },
       },
-      sandbox: { workspace: overrides.checkoutPath, policy: profile },
+      sandbox: {
+        workspace: overrides.checkoutPath,
+        policy: profile,
+        commands: { allow: [], deny: [] },
+        connections: [],
+      },
       persistence: { sessionKind: "opaque-handle" },
       provenance: {
         resolution: [],
@@ -152,6 +157,7 @@ const makeRequest = (overrides: RequestOverrides): Harness.HarnessRequest => {
     }),
     session: overrides.session === undefined ? freshSession : overrides.session,
     ...(overrides.engineTools ? { engineTools: overrides.engineTools } : {}),
+    access: { policy: Tools.policyForProfile(profile), secrets: new Map(), allowedDomains: [] },
     mcpCredentials: new Map(
       mcpSkills.flatMap((server, index) =>
         server.bearer ? ([[`test/mcp/${index}`, server.bearer]] as const) : [],

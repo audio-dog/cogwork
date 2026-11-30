@@ -9,6 +9,7 @@ import {
   Principal,
 } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
@@ -27,6 +28,7 @@ import {
 import { PluginManager } from "./plugin";
 import { emptyRegistry, type RegistryState } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import { layer as runControlLayer } from "./run-control";
 import { RunLedger } from "./run-ledger";
 import { SlackWrite } from "./slack-write";
 import {
@@ -71,6 +73,7 @@ const makeCoordination = () =>
         Ref.get(handbacks),
         Ref.get(observed),
         Ref.get(activeClaim),
+        Clock.currentTimeMillis,
       ]).pipe(
         Effect.map(
           ([
@@ -80,6 +83,7 @@ const makeCoordination = () =>
             currentHandbacks,
             currentObserved,
             currentClaim,
+            nowMillis,
           ]) =>
             fold(
               {
@@ -90,6 +94,7 @@ const makeCoordination = () =>
                 revision: { observed: currentObserved, processed: currentProcessed },
               },
               "cogwork",
+              nowMillis,
             ),
         ),
       );
@@ -147,6 +152,7 @@ export const requirements = Layer.mergeAll(
   Layer.succeed(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
   workflowActionPlanStoreLayer,
   workflowArtifactStoreLayer,
+  runControlLayer,
   CredentialStore.layerEnv,
   NodeServices.layer,
   FetchHttpClient.layer,
@@ -226,7 +232,7 @@ export const testProgram = (
           authenticationModes: ["host"],
           session: { affinity: "portable", fork: false, humanAttach: false },
           structuredOutput: "native",
-          policyFidelity: "exact",
+          policyFidelity: { commands: "exact", network: "exact" },
           fileEventFidelity: "absent",
           usageQuality: "none",
           readinessDiagnostics: false,

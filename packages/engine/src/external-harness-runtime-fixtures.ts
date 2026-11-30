@@ -24,7 +24,9 @@ import {
 } from "./external-harness-runtime";
 import { fullHarnessExecution, HarnessError, make } from "./harness";
 import { messageFromUnknown } from "./provider-bridge";
+import type { RunAccess } from "./run-access";
 import { SessionStore } from "./session-store";
+import { policyForProfile } from "./tools/policy";
 
 export const name = Schema.decodeSync(HarnessName)("controlled-external");
 export const checkoutPath = process.cwd();
@@ -167,6 +169,12 @@ export const harnessRunnerLayer = Layer.mergeAll(
 export const hostAuthentication = () =>
   Effect.succeed({ mode: "host", secrets: {} } satisfies ExternalHarnessAuthentication);
 
+export const ungrantedAccess = {
+  policy: policyForProfile("full"),
+  secrets: new Map(),
+  allowedDomains: [],
+} satisfies RunAccess;
+
 export const request = Schema.decodeSync(RunPlan)({
   id: "run-external-test",
   operation: "implement",
@@ -211,7 +219,7 @@ export const request = Schema.decodeSync(RunPlan)({
     },
     observation: { generation: 1, observedAtMillis: 1 },
   },
-  sandbox: { workspace: checkoutPath, policy: "full" },
+  sandbox: { workspace: checkoutPath, policy: "full", commands: { allow: [], deny: [] }, connections: [] },
   persistence: { sessionKind: "opaque-handle" },
   provenance: {
     resolution: [],
@@ -233,7 +241,7 @@ export const descriptor = (
       authenticationModes: ["host"],
       session: { affinity: "runtime-host", fork: false, humanAttach: false },
       structuredOutput: "native",
-      policyFidelity: "exact",
+      policyFidelity: { commands: "exact", network: "exact" },
       fileEventFidelity: "terminal-only",
       usageQuality: "estimated",
       readinessDiagnostics: true,

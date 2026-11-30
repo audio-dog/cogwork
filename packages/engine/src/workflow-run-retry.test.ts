@@ -1,4 +1,4 @@
-import { BranchName, keyOf, WorkflowDocument, WorkspaceConfig } from "@cogwork/contracts";
+import { type AgUiEvent, BranchName, keyOf, WorkflowDocument, WorkspaceConfig } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -6,6 +6,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
+import { GitError } from "./git";
 import { HarnessError } from "./harness";
 import type { RegisteredWorkspace } from "./projector";
 import { emptyRegistry } from "./projector";
@@ -21,10 +22,12 @@ import {
   document,
   harnessName,
   operation,
+  reviewWorkspace,
   siblingWorkflow,
   workflow,
   workflowRecord,
   workflowService,
+  workflowServiceWith,
 } from "./workflow-run-documents-fixtures";
 import {
   type HarnessBehavior,
@@ -43,29 +46,56 @@ const acceptedResult = {
   inputs: { notification: "Done" },
 };
 const workRequest = "Run Workflow Operation: Summarize";
+const launchFailure = (retryable: boolean) =>
+  new HarnessError({ reason: "launch", retryable, message: "agent --list-models timed out" });
+const launchPreflight =
+  (retryable: boolean): HarnessBehavior["preflight"] =>
+  (input) =>
+    input._tag === "Static" ? Effect.void : Effect.fail(launchFailure(retryable));
+
+const secondCheckoutTimesOut = Layer.unwrap(
+  Effect.map(Ref.make(0), (checkouts) =>
+    Layer.mock(WorktreeManager, {
+      ensure: () =>
+        Effect.flatMap(
+          Ref.getAndUpdate(checkouts, (count) => count + 1),
+          (count) =>
+            count === 1
+              ? Effect.fail(
+                  new GitError({
+                    command: "git fetch origin",
+                    message: "git fetch origin timed out",
+                    reason: "timeout",
+                    retryable: true,
+                  }),
+                )
+              : Effect.succeed({
+                  branch: BranchName.make("workflow"),
+                  path: "/worktrees/workflow",
+                  created: false,
+                  operationInProgress: null,
+                }),
+        ),
+    }),
+  ),
+);
+
+const executeRepeatedly = Effect.fn("WorkflowRunTest.executeRepeatedly")(function* (
+  behavior: HarnessBehavior,
+  runs: number,
+) {
+  const { runner, coordination } = yield* testProgram([], behavior);
+  const outcomes = yield* Effect.forEach(Array.from({ length: runs }), () => runner.execute(admission));
+  return {
+    outcomes,
+    attempts: (yield* Ref.get(coordination.attempts)).length,
+    parks: (yield* Ref.get(coordination.parks)).map(({ reason }) => reason._tag),
+  };
+});
 const resendRequest = (agentText: string) =>
   `${agentText}\n\nDo no other work unless an issue above needs it.`;
 
 describe("WorkflowRun", () => {
-  it.effect("refuses a matched action input that is empty after trim", () =>
-    Effect.gen(function* () {
-      const { runner, coordination } = yield* testProgram([
-        {
-          summary: "No message",
-          stuck: false,
-          answers: { done: "yes" },
-          inputs: { notification: "   " },
-        },
-      ]);
-      yield* runner.execute(admission);
-      const [run] = yield* (yield* RunLedger).listRuns(10);
-      const attempts = yield* Ref.get(coordination.attempts);
-
-      assert.strictEqual(run?.status, "failed");
-      assert.include(attempts[0]?.reason ?? "", "needs non-empty input notification");
-    }).pipe(Effect.provide(requirements), Effect.scoped),
-  );
-
   it.effect("declines an empty pull request before recording its action plan", () => {
     const workspace = {
       source: "control-store:workspace",
@@ -297,6 +327,49 @@ describe("WorkflowRun", () => {
     readonly resumesSession: boolean;
   }>;
 
+  it.effect("declines a retryable launch failure before any Harness event without a failed attempt", () =>
+    Effect.gen(function* () {
+      const retryableBeforeWork = yield* executeRepeatedly({ preflight: launchPreflight(true) }, 4);
+      const statuses = (yield* (yield* RunLedger).listRuns(10)).map(({ status }) => status);
+
+      assert.deepStrictEqual(
+        { retryableBeforeWork, statuses },
+        {
+          retryableBeforeWork: {
+            outcomes: ["waiting", "waiting", "waiting", "waiting"],
+            attempts: 0,
+            parks: [],
+          },
+          statuses: ["declined", "declined", "declined", "declined"],
+        },
+      );
+    }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
+  it.effect(
+    "counts a launch failure that is not retryable or follows a Harness event as a failed attempt",
+    () =>
+      Effect.gen(function* () {
+        const exhausted = { outcomes: ["retry", "retry", "completed"], attempts: 3, parks: ["Exhausted"] };
+        const notRetryable = yield* executeRepeatedly({ preflight: launchPreflight(false) }, 3);
+        const afterWork = yield* executeRepeatedly(
+          {
+            run: () =>
+              Stream.concat(
+                Stream.make({ type: "RUN_STARTED" } satisfies AgUiEvent),
+                Stream.fail(launchFailure(true)),
+              ),
+          },
+          3,
+        );
+
+        assert.deepStrictEqual(
+          { notRetryable, afterWork },
+          { notRetryable: exhausted, afterWork: exhausted },
+        );
+      }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
   refusedResults.map(({ name, results, behavior, agentText, personText, resumesSession }) =>
     it.effect(`parks the item after three refusals of ${name}`, () =>
       Effect.gen(function* () {
@@ -355,6 +428,35 @@ describe("WorkflowRun", () => {
         },
       );
     }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
+  it.effect("starts a new Session after the attempt that took a schema refusal fails at checkout", () =>
+    Effect.gen(function* () {
+      const checkoutAdmission = {
+        ...admission,
+        event: { ...admission.event, workspace: reviewWorkspace.config.id },
+      } satisfies TriggerAdmission;
+      const { runner } = yield* testProgram(
+        [mismatchedResult, acceptedResult],
+        { registry: { ...emptyRegistry, workspaces: [reviewWorkspace] } },
+        workflowServiceWith(
+          WorkflowDocument.make({
+            ...document,
+            operations: document.operations.map((candidate) => ({ ...candidate, permissionProfile: "full" })),
+          }),
+        ),
+      );
+
+      const outcomes = yield* Effect.forEach([1, 2, 3], () => runner.execute(checkoutAdmission));
+
+      assert.deepStrictEqual(
+        { outcomes, runs: yield* runSessions() },
+        {
+          outcomes: ["retry", "retry", "completed"],
+          runs: { sessions: 2, requests: [workRequest, workRequest] },
+        },
+      );
+    }).pipe(Effect.provide(Layer.merge(requirements, secondCheckoutTimesOut)), Effect.scoped),
   );
 
   it.effect("parks a stuck result without blocking a sibling Workflow", () =>

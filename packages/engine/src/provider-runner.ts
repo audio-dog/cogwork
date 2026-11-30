@@ -55,7 +55,6 @@ import {
   makeOwnedToolSet,
   mergeFileDiffFeed,
   openWorktreeSandbox,
-  policyForProfile,
   resolveBaseSha,
   watchWorktreeDiffs,
 } from "./tools";
@@ -178,7 +177,7 @@ export const providerRunner = (options: ProviderRunnerOptions): HarnessRunner =>
       authenticationModes: ["byok"],
       session: { affinity: "portable", fork: false, humanAttach: false },
       structuredOutput: "native",
-      policyFidelity: "exact",
+      policyFidelity: { commands: "exact", network: "exact" },
       fileEventFidelity: "best-effort",
       usageQuality: "metered",
       readinessDiagnostics: true,
@@ -240,7 +239,7 @@ export const providerRunner = (options: ProviderRunnerOptions): HarnessRunner =>
             Effect.mapError((error) => launchError(true, error.message)),
           );
           const runPromise = yield* FiberSet.makeRuntimePromise<HttpClient.HttpClient>();
-          const toolSet = makeOwnedToolSet(sandbox, runPromise, policyForProfile(plan.harness.profile));
+          const toolSet = makeOwnedToolSet(sandbox, runPromise, request.access.policy);
           const toolsByName: ReadonlyMap<string, AnyTool> = new Map(Object.entries(toolSet));
           const tools = plan.tools.flatMap((name) => {
             const tool = toolsByName.get(name);

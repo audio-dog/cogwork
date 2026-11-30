@@ -28,7 +28,8 @@ import {
   targetWorkspaceOf,
   WorkflowActionPlanDecodeError,
 } from "./workflow-action-entry";
-import { baseBranchOf, PullRequestReadiness } from "./worktree";
+import { PullRequestReadiness } from "./worktree";
+import { baseBranchOf } from "./worktree-settings";
 
 type FrozenSourceControlTarget = Pick<RegisteredWorkspace, "repository"> & {
   readonly app: SourceControlType;

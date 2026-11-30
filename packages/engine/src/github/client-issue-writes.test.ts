@@ -95,7 +95,7 @@ describe("GitHub client", () => {
   });
 
   it.effect("reports an ambiguous coordination comment without replaying it", () => {
-    const onAbort = vi.fn();
+    const onAbort = vi.fn<() => void>();
     const fetch = vi.fn<typeof globalThis.fetch>((_input, init) => {
       init?.signal?.addEventListener("abort", onAbort);
       return Promise.withResolvers<Response>().promise;

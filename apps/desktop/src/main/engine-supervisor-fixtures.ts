@@ -121,9 +121,11 @@ interface TestSupervisorOptions extends EngineSupervisorOptions {
   readonly spawner: ChildProcessSpawner.ChildProcessSpawner["Service"];
 }
 
+export type SpawnChild = (command: ChildProcess.Command) => FakeChild;
+
 export const options = (
   overrides: Partial<EngineSupervisorOptions> & {
-    readonly spawn: (command: ChildProcess.Command) => FakeChild;
+    readonly spawn: SpawnChild;
   },
 ): TestSupervisorOptions => {
   const { spawn, ...supervisor } = overrides;

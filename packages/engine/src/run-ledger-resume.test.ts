@@ -1,40 +1,20 @@
-import { BranchName, type Session, SessionId, sessionHandle, WorkspaceId } from "@cogwork/contracts";
+import { type BranchName, sessionHandle, type WorkspaceId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
 
-import { RunLedger, type RunLedgerService } from "./run-ledger";
+import { RunLedger } from "./run-ledger";
 import {
-  type Equal,
-  type Expect,
+  branchName,
   harness,
+  laterSession,
   layerMemory,
+  otherWorkspace,
   record,
   runId,
   session,
+  sessionRecord,
   workspace,
 } from "./run-ledger-fixtures";
-
-const branchName = Schema.decodeSync(BranchName);
-const otherWorkspace = Schema.decodeSync(WorkspaceId)("other");
-const laterSession = Schema.decodeSync(SessionId)("sess-later");
-
-type _LatestRunByBranchArgs = Expect<
-  Equal<Parameters<RunLedgerService["latestRunByBranch"]>, [WorkspaceId, BranchName]>
->;
-type _SessionForBranchArgs = Expect<
-  Equal<Parameters<RunLedgerService["sessionForBranch"]>, [WorkspaceId, BranchName]>
->;
-
-const sessionRecord = (over: Partial<Session> = {}): Session => ({
-  kind: "opaque-handle",
-  id: session,
-  workspace,
-  harness,
-  createdAtMillis: 0,
-  handle: "cursor-abc",
-  ...over,
-});
 
 describe("RunLedger (memory)", () => {
   it.layer(layerMemory)((it) => {
@@ -139,7 +119,6 @@ describe("RunLedger (memory)", () => {
       }),
     );
   });
-
   it.layer(layerMemory)((it) => {
     it.effect("offers a still-running run for resume once its session has a handle", () =>
       Effect.gen(function* () {

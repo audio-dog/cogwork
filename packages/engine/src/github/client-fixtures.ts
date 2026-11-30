@@ -41,17 +41,15 @@ export const configLayer = ConfigProvider.layer(
   ConfigProvider.fromEnv({ env: { GITHUB_TOKEN: "test-token" } }),
 );
 
+export const fetchLayer = (fetch: typeof globalThis.fetch) =>
+  Layer.merge(
+    clientLayer.pipe(
+      Layer.provide(FetchHttpClient.layer.pipe(Layer.provide(Layer.succeed(FetchHttpClient.Fetch, fetch)))),
+    ),
+    configLayer,
+  );
+
 export const withFetchClient =
   (fetch: typeof globalThis.fetch) =>
   <A, E, R>(effect: Effect.Effect<A, E, R>) =>
-    Effect.provide(
-      effect,
-      Layer.merge(
-        clientLayer.pipe(
-          Layer.provide(
-            FetchHttpClient.layer.pipe(Layer.provide(Layer.succeed(FetchHttpClient.Fetch, fetch))),
-          ),
-        ),
-        configLayer,
-      ),
-    );
+    Effect.provide(effect, fetchLayer(fetch));

@@ -1,7 +1,17 @@
-import { connectionIdOf, WorkflowDocument, type WorkflowRecord } from "@cogwork/contracts";
+import {
+  connectionIdOf,
+  IssueTrackerError,
+  WorkflowCatalogKey,
+  WorkflowDocument,
+  WorkflowNodeId,
+  type WorkflowRecord,
+  WorkItemId,
+  WorkspaceConfig,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
@@ -13,10 +23,13 @@ import { Coordination } from "./coordination";
 import { DaemonEventBus, make as makeDaemonEventBus } from "./daemon-event-bus";
 import { granolaEntries } from "./granola-source";
 import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
+import { LinearClient } from "./linear/client";
+import type { LinearTeamRef } from "./linear/client-transport";
+import { makeIssueReads } from "./linear/host";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { makeScriptedSource } from "./scripted-source";
-import { trackerTriggerEntries } from "./tracker-trigger-source";
+import { makeTrackerTriggerSource, trackerTriggerEntries } from "./tracker-trigger-source";
 import { make } from "./trigger-observation";
 import {
   coordinationService,
@@ -29,9 +42,11 @@ import {
   scheduledInstant,
   selectedDocument,
   selectedEvent,
+  selectedWorkspaceId,
   sourceFailingOnce,
   subscription,
   triggerId,
+  ungatedWorkspace,
   workflowService,
 } from "./trigger-observation-fixtures";
 import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
@@ -150,7 +165,18 @@ describe("TriggerObservation", () => {
     }).pipe(Effect.scoped),
   );
 
-  it.effect("restarts a rate-limited source only after Retry-After", () =>
+  it.effect.each([
+    {
+      name: "restarts a rate-limited source only after Retry-After",
+      failure: { reason: "rate-limited", retryAfterMillis: 12_000 },
+      waitMillis: 12_000,
+    },
+    {
+      name: "waits one poll interval before it restarts a source that failed with no retry delay",
+      failure: { reason: "unavailable", retryAfterMillis: null },
+      waitMillis: 60_000,
+    },
+  ] as const)("$name", ({ failure, waitMillis }) =>
     Effect.gen(function* () {
       yield* TestClock.setTime(1_000_000);
       const current = yield* Ref.make(record(true));
@@ -160,19 +186,14 @@ describe("TriggerObservation", () => {
       const starts = yield* Ref.make(0);
       const store = yield* makeMemoryTriggerObservationStore;
       const bus = yield* makeDaemonEventBus;
-      const rateLimited = sourceFailingOnce(
+      const failing = sourceFailingOnce(
         starts,
-        new SourceFailure({
-          source: "clock",
-          reason: "rate-limited",
-          retryAfterMillis: 12_000,
-          message: "wait",
-        }),
+        new SourceFailure({ source: "clock", message: "wait", ...failure }),
       );
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordinationService(processed, observed, sourceRevision)),
-        Effect.provideService(TriggerSources, [rateLimited]),
+        Effect.provideService(TriggerSources, [failing]),
         Effect.provideService(TriggerObservationStore, store),
         Effect.provideService(DaemonEventBus, bus),
         Effect.provideService(IssueTracker, yield* makeEmptyIssueTracker),
@@ -183,7 +204,7 @@ describe("TriggerObservation", () => {
       yield* Effect.yieldNow;
 
       assert.strictEqual(yield* Ref.get(starts), 1);
-      yield* TestClock.adjust(11_999);
+      yield* TestClock.adjust(waitMillis - 1);
       yield* observation.refresh;
       assert.strictEqual(yield* Ref.get(starts), 1);
       yield* TestClock.adjust(1);
@@ -191,6 +212,63 @@ describe("TriggerObservation", () => {
       yield* observation.refresh;
       yield* Effect.yieldNow;
       assert.strictEqual(yield* Ref.get(starts), 2);
+    }).pipe(Effect.scoped),
+  );
+
+  it.effect("keeps a tracker source's cursors when a Workflow change restarts its stream", () =>
+    Effect.gen(function* () {
+      yield* TestClock.setTime(864_000_000);
+      const changedReads = yield* Ref.make<ReadonlyArray<number>>([]);
+      const emptyTracker = yield* makeEmptyIssueTracker;
+      const tracker = makeTrackerTriggerSource(
+        "github",
+        {
+          ...emptyTracker,
+          openItemsChangedSince: (_workspace, sinceMillisFor) =>
+            Ref.update(changedReads, (reads) => [...reads, sinceMillisFor("acme/example")]).pipe(
+              Effect.map(() => ({ targets: [{ target: "acme/example", items: [] }], failures: [] })),
+            ),
+        },
+        Effect.succeed({ workspaces: [ungatedWorkspace], failures: [] }),
+        null,
+      );
+      const commentTrigger = (id: string) => ({
+        id: Schema.decodeSync(WorkflowNodeId)(id),
+        entry: Schema.decodeSync(WorkflowCatalogKey)("github.new-comment-from-person"),
+        parameters: [{ id: "label", value: id }],
+        start: subscription.operation,
+      });
+      const commentRecord = (triggers: ReadonlyArray<string>) =>
+        record(
+          true,
+          Schema.decodeSync(WorkflowDocument)({
+            ...selectedDocument,
+            triggers: triggers.map(commentTrigger),
+          }),
+        );
+      const current = yield* Ref.make(commentRecord(["first"]));
+      const processed = yield* Ref.make<string | null>(null);
+      const observed = yield* Ref.make(0);
+      const sourceRevision = yield* Ref.make<string | null>(null);
+      const store = yield* makeMemoryTriggerObservationStore;
+      const bus = yield* makeDaemonEventBus;
+      yield* make.pipe(
+        Effect.provideService(Workflows, workflowService(current)),
+        Effect.provideService(Coordination, coordinationService(processed, observed, sourceRevision)),
+        Effect.provideService(TriggerSources, [tracker]),
+        Effect.provideService(TriggerObservationStore, store),
+        Effect.provideService(DaemonEventBus, bus),
+        Effect.provideService(IssueTracker, emptyTracker),
+        Effect.provideService(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
+      );
+      yield* Effect.yieldNow;
+      yield* TestClock.adjust("60 seconds");
+      const changed = commentRecord(["first", "second"]);
+      yield* Ref.set(current, changed);
+      yield* bus.publish({ _tag: "WorkflowChanged", workflow: changed });
+      yield* Effect.yieldNow;
+
+      assert.deepStrictEqual(yield* Ref.get(changedReads), [863_970_000, 863_970_000, 864_030_000]);
     }).pipe(Effect.scoped),
   );
 
@@ -285,5 +363,98 @@ describe("TriggerObservation", () => {
       assert.isTrue(Option.isNone(yield* Fiber.join(changes)));
       assert.deepStrictEqual(yield* observation.eligible, []);
     }).pipe(Effect.scoped),
+  );
+
+  it.effect(
+    "admits the issues of the Linear team that reads and names the failing team in the source's health until every team reads",
+    () => {
+      const platReads = { count: 0 };
+      const auditIssue = {
+        id: "issue-aud-1",
+        identifier: "AUD-1",
+        title: "Audit export",
+        url: "https://linear.app/acme/issue/AUD-1",
+        labels: ["needs-triage"],
+        assignees: [],
+        stateName: "Todo",
+        stateType: "unstarted",
+        openBlockers: 0,
+        openBlockerIds: [],
+        priority: "medium" as const,
+        updatedAtMillis: 3_000,
+        coordinationComments: [],
+      };
+      const observeLabelledIssues = (ref: LinearTeamRef) => {
+        if (ref.team === "AUD") return Effect.succeed([auditIssue]);
+        platReads.count += 1;
+        return platReads.count === 1
+          ? Effect.fail(
+              new IssueTrackerError({ reason: "unavailable", message: "Linear team not found: PLAT" }),
+            )
+          : Effect.succeed([]);
+      };
+      const linearWorkspace = {
+        ...ungatedWorkspace,
+        config: Schema.decodeSync(WorkspaceConfig)({
+          id: selectedWorkspaceId,
+          displayName: "Test workspace",
+          checkoutPath: "/repos/selected",
+          issueTracker: { type: "linear", teams: ["AUD", "PLAT"] },
+        }),
+      };
+      const labelDocument = Schema.decodeSync(WorkflowDocument)({
+        ...selectedDocument,
+        triggers: [
+          {
+            id: triggerId,
+            entry: "linear.issue-has-label",
+            parameters: [{ id: "label", value: "needs-triage" }],
+            start: subscription.operation,
+          },
+        ],
+      });
+      const auditIssueId = Schema.decodeSync(WorkItemId)("AUD-1");
+      return Effect.gen(function* () {
+        const tracker = makeTrackerTriggerSource(
+          "linear",
+          makeIssueReads(yield* LinearClient),
+          Effect.succeed({ workspaces: [linearWorkspace], failures: [] }),
+          null,
+        );
+        const { observation } = yield* makeWorkspaceObservation({
+          document: labelDocument,
+          workspace: linearWorkspace,
+          sources: [tracker],
+        });
+        yield* Effect.yieldNow;
+        const admitted = yield* observation.eligible;
+        const failingHealth = yield* observation.health;
+        yield* TestClock.adjust("60 seconds");
+
+        assert.deepStrictEqual(
+          admitted.map(({ event }) => event.key),
+          [{ _tag: "Issue", workspace: selectedWorkspaceId, id: auditIssueId }],
+        );
+        assert.deepStrictEqual(failingHealth, [
+          {
+            source: "linear",
+            status: "observing",
+            message: "PLAT: Linear team not found: PLAT (workspace selected)",
+          },
+        ]);
+        assert.deepStrictEqual(yield* observation.health, [
+          { source: "linear", status: "observing", message: null },
+        ]);
+      }).pipe(
+        Effect.scoped,
+        Effect.provide(
+          Layer.mock(LinearClient, {
+            observeLabelledIssues,
+            readTriggerProse: () => Effect.succeed({ body: "", comments: [] }),
+            labelAppliedAt: () => Effect.succeed(3_000),
+          }),
+        ),
+      );
+    },
   );
 });

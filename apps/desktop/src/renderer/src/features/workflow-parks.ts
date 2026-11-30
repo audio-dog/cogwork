@@ -1,4 +1,10 @@
-import type { RunId, WorkflowNotificationId, WorkflowParkCommand, WorkItemRef } from "@cogwork/contracts";
+import type {
+  RunId,
+  WorkflowNotificationId,
+  WorkflowPark,
+  WorkflowParkCommand,
+  WorkItemRef,
+} from "@cogwork/contracts";
 
 import { plural } from "./format";
 import type { CatalogIcon } from "./workflow-catalog";
@@ -25,7 +31,8 @@ export type ParkReason =
       readonly tag: "worktree-blocked";
       readonly path: string | null;
       readonly unmergedPaths: readonly string[];
-    };
+    }
+  | { readonly tag: "cancelled" };
 
 export type ParkTag = ParkReason["tag"];
 
@@ -187,7 +194,29 @@ const reasonSpecs: { readonly [Tag in ParkTag]: ReasonSpec<Tag> } = {
     urgency: 1,
     detail: () => null,
   },
+  cancelled: {
+    label: "Cancelled",
+    urgency: 2,
+    detail: () => null,
+  },
 };
+
+const parkTags = {
+  Stuck: "stuck",
+  Exhausted: "exhausted",
+  HopCap: "hop-cap",
+  MissingOperation: "missing-operation",
+  PlanRejected: "plan-rejected",
+  WriteFailed: "write-failed",
+  DraftOutcomeUnknown: "draft-outcome-unknown",
+  NoWorkspaceRecognized: "no-workspace-recognized",
+  WorktreeBlocked: "worktree-blocked",
+  AwaitingApproval: "awaiting-approval",
+  HandedToYou: "handed-to-you",
+  Cancelled: "cancelled",
+} satisfies Record<WorkflowPark["reason"]["_tag"], ParkTag>;
+
+export const parkReasonLabel = (reason: WorkflowPark["reason"]) => reasonSpecs[parkTags[reason._tag]].label;
 
 export const reasonLabel = (item: ParkedItem) => reasonSpecs[item.reason.tag].label;
 

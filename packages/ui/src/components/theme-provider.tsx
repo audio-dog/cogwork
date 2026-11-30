@@ -1,4 +1,4 @@
-import * as React from "react";
+import React from "react";
 
 export type Theme = "dark" | "light" | "system";
 type ResolvedTheme = "dark" | "light";
@@ -112,7 +112,7 @@ export function ThemeProvider({
     [disableTransitionOnChange],
   );
 
-  // biome-ignore lint/plugin/no-use-effect: syncs theme to the DOM and OS color-scheme changes
+  // oxlint-disable-next-line no-restricted-properties -- syncs theme to the DOM and OS color-scheme changes
   React.useEffect(() => {
     applyTheme(theme);
 
@@ -133,19 +133,11 @@ export function ThemeProvider({
   }, [theme, applyTheme]);
 
   const toggleTheme = React.useEffectEvent(() => {
-    const nextTheme =
-      theme === "dark"
-        ? "light"
-        : theme === "light"
-          ? "dark"
-          : getSystemTheme() === "dark"
-            ? "light"
-            : "dark";
-
-    setTheme(nextTheme);
+    const resolvedTheme = theme === "system" ? getSystemTheme() : theme;
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
   });
 
-  // biome-ignore lint/plugin/no-use-effect: registers a global keyboard shortcut listener
+  // oxlint-disable-next-line no-restricted-properties -- registers a global keyboard shortcut listener
   React.useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.repeat) {
@@ -174,7 +166,7 @@ export function ThemeProvider({
     };
   }, []);
 
-  // biome-ignore lint/plugin/no-use-effect: syncs theme across tabs via the storage event
+  // oxlint-disable-next-line no-restricted-properties -- syncs theme across tabs via the storage event
   React.useEffect(() => {
     const handleStorageChange = (event: StorageEvent) => {
       if (event.storageArea !== localStorage) {
@@ -216,7 +208,7 @@ export function ThemeProvider({
 }
 
 export const useTheme = () => {
-  const context = React.useContext(ThemeProviderContext);
+  const context = React.use(ThemeProviderContext);
 
   if (context === undefined) {
     throw new Error("useTheme must be used within a ThemeProvider");

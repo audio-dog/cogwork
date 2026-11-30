@@ -1,53 +1,10 @@
-import { WorkItemId, type WorkspaceId } from "@cogwork/contracts";
+import { WorkItemId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import { RunLedger, type RunLedgerService } from "./run-ledger";
-import {
-  type Equal,
-  type Expect,
-  layerMemory,
-  otherWorkItem,
-  record,
-  workItem,
-  workspace,
-} from "./run-ledger-fixtures";
-
-const bareWorkItem = Schema.decodeSync(WorkItemId)("7");
-
-type _LatestRunForItemArgs = Expect<
-  Equal<Parameters<RunLedgerService["latestRunForItem"]>, [WorkspaceId, WorkItemId]>
->;
-type _ResolveWatchTargetArgs = Expect<
-  Equal<Parameters<RunLedgerService["resolveWatchTarget"]>, [WorkItemId]>
->;
-
-describe("RunLedger (memory)", () => {
-  it.layer(layerMemory)((it) => {
-    it.effect("resolves the latest run for an item by recency, whatever its status", () =>
-      Effect.gen(function* () {
-        const ledger = yield* RunLedger;
-        yield* ledger.insertRun(record("running-older", 1000, { status: "running" }));
-        yield* ledger.insertRun(record("failed-latest", 5000, { status: "failed", endedAtMillis: 5500 }));
-        yield* ledger.insertRun(record("other-newest", 6000, { workItem: otherWorkItem, status: "running" }));
-
-        const latest = yield* ledger.latestRunForItem(workspace, workItem);
-        assert.strictEqual(latest?.id, "failed-latest");
-      }),
-    );
-  });
-
-  it.layer(layerMemory)((it) => {
-    it.effect("returns null when the item has never run", () =>
-      Effect.gen(function* () {
-        const ledger = yield* RunLedger;
-        yield* ledger.insertRun(record("other", 1000, { workItem: otherWorkItem }));
-        assert.isNull(yield* ledger.latestRunForItem(workspace, workItem));
-      }),
-    );
-  });
-});
+import { RunLedger } from "./run-ledger";
+import { bareWorkItem, layerMemory, record, workItem } from "./run-ledger-fixtures";
 
 describe("RunLedger resolveWatchTarget (memory)", () => {
   const otherItem = Schema.decodeSync(WorkItemId)("#999");

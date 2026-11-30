@@ -92,6 +92,8 @@ const writeOperation = (system: IssueTrackerApp) =>
     instructionPackage: null,
     instruction: "Write to the issue.",
     permissionProfile: "read-only",
+    commands: { allow: [], deny: [] },
+    connections: [],
     requires: [],
     model: { harness: null, model: null, options: [] },
     forEach: null,
@@ -120,7 +122,7 @@ const requirements = Layer.mergeAll(
     fold,
     read: () =>
       Effect.succeed({
-        ...fold({ claim: null, attempts: [], handbacks: [], parks: [], revision: null }, "cogwork"),
+        ...fold({ claim: null, attempts: [], handbacks: [], parks: [], revision: null }, "cogwork", 0),
         barrierAtMillis: 0,
       }),
   }),

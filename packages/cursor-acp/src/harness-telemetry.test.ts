@@ -9,8 +9,7 @@ import * as Stream from "effect/Stream";
 import { TestClock } from "effect/testing";
 
 import { interceptCursorTelemetry } from "./harness";
-
-type AcpMessage = AcpJsonRpcStream extends { readable: ReadableStream<infer Message> } ? Message : never;
+import type { AcpMessage } from "./harness-fixtures";
 
 describe("interceptCursorTelemetry", () => {
   it.effect("interrupts pending writes when its runtime scope closes", () =>

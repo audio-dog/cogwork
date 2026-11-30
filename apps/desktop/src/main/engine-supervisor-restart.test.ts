@@ -9,6 +9,7 @@ import {
   currentStatus,
   FakeChild,
   options,
+  type SpawnChild,
   withSupervisor,
   yieldUntil,
 } from "./engine-supervisor-fixtures";
@@ -49,7 +50,7 @@ describe("EngineSupervisor", () => {
 
   it("restarts unexpected exits up to the schedule budget", async () => {
     const children: FakeChild[] = [];
-    const spawn = vi.fn(() => {
+    const spawn = vi.fn<SpawnChild>(() => {
       const child = new FakeChild();
       children.push(child);
       return child;

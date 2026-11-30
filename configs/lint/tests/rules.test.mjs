@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
-import { fixtureRoot, lintWithRule, repoRoot } from "./rule-test-harness.mjs";
+import oxlintConfig from "../../../oxlint.config.ts";
+import cogworkPlugin from "../oxlint-plugin/index.ts";
+import { fixtureRoot, lintFixturesWithOxlint, lintWithRule, repoRoot } from "./rule-test-harness.mjs";
 
 const ruleCases = [
   {
@@ -50,18 +52,6 @@ const ruleCases = [
   },
   {
     message:
-      "Rule: do not load an environment file into process.env. Why: cogwork resolves environment references only from the process environment the daemon was started with, so a file read at startup is a configuration source no Connection records. Fix: read the value from the daemon process environment, or record it as a Connection.",
-    plugin: "no-env-file-load",
-    name: "no-env-file-load",
-  },
-  {
-    message:
-      "Rule: do not assert only that an Exit failed. Why: a failure from a different guard also passes, so the test does not prove the reason (docs/agent-patterns/test-value.md). Fix: assert the reason with the failure, for example Exit.isFailure(exit) && Cause.hasInterrupts(exit.cause), the failure's _tag, or the expected text in Cause.pretty(exit.cause).",
-    plugin: "no-bare-exit-failure",
-    name: "no-bare-exit-failure",
-  },
-  {
-    message:
       "Rule: avoid Effect.orElse around sequencing chains. Why: it hides error handling and splits the flow. Fix: move error handling to a single terminal decision after the pipeline.",
     plugin: "effect-calls",
     name: "no-effect-orElse-ladder",
@@ -74,27 +64,9 @@ const ruleCases = [
   },
   {
     message:
-      "Rule: avoid Effect-step const staging. Why this is wrong: this const stores an intermediate Effect step, then later code has to chase names to reconstruct validation, decision, control flow, and the final Effect. Safe remediation: do not move the step into another helper or wrapper. Inline the step into one visible Effect pipeline at the operation that performs the work; use pipe/flatMap/andThen/tap to keep sequencing continuous. Bind a local only for a final domain-shaped value with an explicit domain type, not for staged Effect inputs.",
-    plugin: "staging",
-    name: "no-effect-step-const-staging",
-  },
-  {
-    message:
-      "Rule: do not return an Effect from Effect.sync. Why: the result is Effect<Effect<...>>, so the inner Effect is constructed and never run — a silent no-op. Fix: use Effect.suspend to defer building it, or call it directly when laziness is not needed.",
-    plugin: "effect-calls",
-    name: "no-effect-sync-effect",
-  },
-  {
-    message:
       "Rule: do not pass an async thunk to Effect.sync. Why: the result is Effect<Promise<A>>, so the promise is never awaited, a rejection becomes an unhandled rejection instead of a typed failure, and interruption cannot cancel it. Fix: use Effect.tryPromise, whose callback receives an AbortSignal wired to interruption, or Effect.promise when it cannot reject.",
     plugin: "effect-calls",
     name: "no-effect-sync-promise",
-  },
-  {
-    message:
-      "Rule: do not throw inside Effect.sync. Why: Effect.sync is documented as not throwing, so a thrown value becomes a defect rather than a typed failure and escapes the error channel. Fix: use Effect.try with a catch that builds a typed error, or return Effect.fail for an expected failure.",
-    plugin: "effect-calls",
-    name: "no-effect-sync-throw",
   },
   {
     message:
@@ -120,20 +92,6 @@ const ruleCases = [
       "Rule: avoid void Match branches. Why: they hide guard-style control flow. Fix: remove the no-op branch or select a value and run one Effect pipeline outside the Match.",
     plugin: "member-calls",
     name: "no-match-void-branch",
-  },
-  {
-    extension: "tsx",
-    message:
-      "Rule: the render prop of a Base UI button must agree with nativeButton. Why: <Button> has nativeButton true, so a <a> removes native button semantics (form submission, Enter and Space activation) and Base UI logs a console error. Fix: render a real <button>, or keep <a> and add nativeButton={false}.",
-    plugin: "jsx",
-    name: "no-native-button-mismatch",
-  },
-  {
-    extension: "tsx",
-    message:
-      "Rule: a Base UI Select needs an items prop for its SelectValue. Why: SelectValue renders the raw value, not the SelectItem label, so the closed trigger shows a different text than the open list. Fix: pass items={[{ value, label }]} to <Select>, or give SelectValue a children function that renders the label.",
-    plugin: "jsx",
-    name: "no-select-without-items",
   },
   {
     message:
@@ -173,21 +131,9 @@ const ruleCases = [
   },
   {
     message:
-      "Rule: no side effect inside a React state updater. Why: React may run the updater more than once (StrictMode double-invoke, concurrent replay), so a browser-storage write here can run twice or observe stale external state. Fix: compute the next state and return it; write to storage in the event handler or effect (reuse the setter that persists + sets state).",
-    plugin: "no-side-effect-in-state-updater",
-    name: "no-side-effect-in-state-updater",
-  },
-  {
-    message:
       "Rule: no switch statements. Why: they read as a control-flow ladder, and a default case silently swallows new cases instead of failing the build. Fix: use a mapped-type object map keyed by the discriminant, a keyed dictionary of functions, a cond/rule table, or a tuple spec table projected into a Map — see https://github.com/taylorfsteele/cogwork/issues/102.",
     plugin: "staging",
     name: "no-switch",
-  },
-  {
-    message:
-      "Direct useEffect() calls are not allowed. Refactor to derived state, event handlers, the key prop, or a data-fetching library. See .agents/skills/react-no-use-effect. If you must keep it, suppress inline with a reason.",
-    plugin: "no-use-effect",
-    name: "no-use-effect",
   },
   {
     message:
@@ -214,12 +160,8 @@ const ruleCases = [
 // Rules are grouped into plugin files: Biome runs one pass over every source file
 // per plugin file, so rules that share a root pattern share a file. See issue #433.
 const biomeConfig = JSON.parse(readFileSync(path.join(repoRoot, "biome.json"), "utf8"));
-// A scoped plugin lives in an override rather than at the top level, and must not
-// escape the fixture requirement by hiding there.
 const configuredPluginPaths = new Map(
-  [biomeConfig, ...biomeConfig.overrides]
-    .flatMap((source) => source.plugins ?? [])
-    .map((plugin) => [path.basename(plugin, ".grit"), path.resolve(repoRoot, plugin)]),
+  biomeConfig.plugins.map((plugin) => [path.basename(plugin, ".grit"), path.resolve(repoRoot, plugin)]),
 );
 
 test("every rule names a configured plugin file", () => {
@@ -254,7 +196,6 @@ test("every message a plugin file registers belongs to a tested rule", () => {
 });
 
 for (const ruleCase of ruleCases) {
-  const extension = ruleCase.extension ?? "ts";
   const fixtures = path.join(fixtureRoot, ruleCase.name);
   const rulePath = configuredPluginPaths.get(ruleCase.plugin);
   // A fixture can also trip a sibling rule in the same plugin file, so a count
@@ -265,7 +206,7 @@ for (const ruleCase of ruleCases) {
     );
 
   test(`${ruleCase.name} catches its prohibited pattern`, () => {
-    const result = lintWithRule(rulePath, path.join(fixtures, `invalid-example.${extension}`));
+    const result = lintWithRule(rulePath, path.join(fixtures, "invalid-example.ts"));
     const reported = ownDiagnostics(result);
 
     assert.equal(reported.length, 1, result.output);
@@ -273,12 +214,193 @@ for (const ruleCase of ruleCases) {
   });
 
   test(`${ruleCase.name} allows its supported alternative`, () => {
-    const result = lintWithRule(rulePath, path.join(fixtures, `valid-example.${extension}`));
+    const result = lintWithRule(rulePath, path.join(fixtures, "valid-example.ts"));
 
     assert.deepEqual(
       result.diagnostics.filter((diagnostic) => diagnostic.category === "plugin"),
       [],
       result.output,
+    );
+  });
+}
+
+const oxlintRuleCases = [
+  {
+    extension: "test.ts",
+    name: "no-export-in-test",
+    reports: {
+      code: "cogwork(no-export-in-test)",
+      message:
+        "Rule: do not export from a test file. Why: a module that imports a test file also registers and runs that file's tests, so shared code in a test file couples two suites. Fix: move the shared value into a non-test module and import it from there, or keep it local to the test file.",
+    },
+  },
+  {
+    extension: "test.ts",
+    name: "no-bare-exit-failure",
+    reports: {
+      code: "cogwork(no-bare-exit-failure)",
+      message:
+        "Rule: do not assert only that an Exit failed. Why: a failure from a different guard also passes, so the test does not prove the reason (docs/agent-patterns/test-value.md). Fix: assert the reason with the failure, for example Exit.isFailure(exit) && Cause.hasInterrupts(exit.cause), the failure's _tag, or the expected text in Cause.pretty(exit.cause).",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-effect-step-const-staging",
+    reports: {
+      code: "cogwork(no-effect-step-const-staging)",
+      message:
+        "Rule: avoid Effect-step const staging. Why this is wrong: this const stores an intermediate Effect step, then later code has to chase names to reconstruct validation, decision, control flow, and the final Effect. Safe remediation: do not move the step into another helper or wrapper. Inline the step into one visible Effect pipeline at the operation that performs the work; use pipe/flatMap/andThen/tap to keep sequencing continuous. Bind a local only for a final domain-shaped value with an explicit domain type, not for staged Effect inputs.",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-effect-sync-effect",
+    reports: {
+      code: "cogwork(no-effect-sync-effect)",
+      message:
+        "Rule: do not return an Effect from Effect.sync. Why: the result is Effect<Effect<...>>, so the inner Effect is constructed and never run — a silent no-op. Fix: use Effect.suspend to defer building it, or call it directly when laziness is not needed.",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-effect-sync-throw",
+    reports: {
+      code: "cogwork(no-effect-sync-throw)",
+      message:
+        "Rule: do not throw inside Effect.sync. Why: Effect.sync is documented as not throwing, so a thrown value becomes a defect rather than a typed failure and escapes the error channel. Fix: use Effect.try with a catch that builds a typed error, or return Effect.fail for an expected failure.",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-side-effect-in-state-updater",
+    reports: {
+      code: "cogwork(no-side-effect-in-state-updater)",
+      message:
+        "Rule: no side effect inside a React state updater. Why: React may run the updater more than once (StrictMode double-invoke, concurrent replay), so a browser-storage write here can run twice or observe stale external state. Fix: compute the next state and return it; write to storage in the event handler or effect (reuse the setter that persists + sets state).",
+    },
+  },
+  {
+    extension: "tsx",
+    name: "no-native-button-mismatch",
+    reports: {
+      code: "cogwork(no-native-button-mismatch)",
+      message:
+        "Rule: the render prop of a Base UI button must agree with nativeButton. Why: <Button> has nativeButton true, so a <a> removes native button semantics (form submission, Enter and Space activation) and Base UI logs a console error. Fix: render a real <button>, or keep <a> and add nativeButton={false}.",
+    },
+  },
+  {
+    extension: "tsx",
+    name: "no-native-button-mismatch-button",
+    reports: {
+      code: "cogwork(no-native-button-mismatch)",
+      message:
+        "Rule: the render prop of a Base UI button must agree with nativeButton. Why: <SelectItem> has nativeButton false, so a <button> keeps native behavior while Base UI also applies its own role and aria-disabled attributes, and Base UI logs a console error. Fix: render a non-button element (div, span, a, label), or add nativeButton if the <button> is deliberate.",
+    },
+  },
+  {
+    extension: "tsx",
+    name: "no-select-without-items",
+    reports: {
+      code: "cogwork(no-select-without-items)",
+      message:
+        "Rule: a Base UI Select needs an items prop for its SelectValue. Why: SelectValue renders the raw value, not the SelectItem label, so the closed trigger shows a different text than the open list. Fix: pass items={[{ value, label }]} to <Select>, or give SelectValue a children function that renders the label.",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-env-file-load",
+    reports: {
+      code: "eslint(no-restricted-properties)",
+      help: "Rule: do not load an environment file into process.env. Why: cogwork resolves environment references only from the process environment the daemon was started with, so a file read at startup is a configuration source no Connection records. Fix: read the value from the daemon process environment, or record it as a Connection.",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-use-effect",
+    reports: {
+      code: "eslint(no-restricted-imports)",
+      help: "Direct useEffect() calls are not allowed. Refactor to derived state, event handlers, the key prop, or a data-fetching library. See .agents/skills/react-no-use-effect. If you must keep it, suppress inline with a reason.",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-use-effect-member",
+    reports: {
+      code: "eslint(no-restricted-properties)",
+      help: "Direct useEffect() calls are not allowed. Refactor to derived state, event handlers, the key prop, or a data-fetching library. See .agents/skills/react-no-use-effect. If you must keep it, suppress inline with a reason.",
+    },
+  },
+];
+
+const pluginName = cogworkPlugin.meta.name;
+const enabledRules = Object.fromEntries(
+  Object.entries(oxlintConfig.rules).filter(([rule]) => rule.startsWith(`${pluginName}/`)),
+);
+const restrictedRules = Object.fromEntries(
+  Object.entries(oxlintConfig.rules).filter(([rule]) => rule.startsWith("no-restricted-")),
+);
+const useEffectScope = oxlintConfig.overrides.find((override) => "no-restricted-imports" in override.rules);
+const oxlintRun = lintFixturesWithOxlint({
+  jsPlugins: oxlintConfig.jsPlugins.map((plugin) => path.resolve(repoRoot, plugin)),
+  rules: { ...enabledRules, ...restrictedRules, ...useEffectScope.rules },
+});
+const testedCodes = new Set(oxlintRuleCases.map((ruleCase) => ruleCase.reports.code));
+const matchesReport = (reports) => (diagnostic) =>
+  Object.entries(reports).every(([key, value]) => diagnostic[key] === value);
+
+const ruleCode = (name) => `${pluginName}(${name})`;
+const messageTemplate = (template) =>
+  new RegExp(
+    `^${template
+      .split(/\{\{\s*\w+\s*\}\}/)
+      .map(RegExp.escape)
+      .join(".+")}$`,
+  );
+
+test("every Oxlint plugin rule is enabled and has fixtures", () => {
+  const unclaimed = Object.keys(cogworkPlugin.rules).filter(
+    (name) =>
+      !(`${pluginName}/${name}` in enabledRules) ||
+      !oxlintRuleCases.some((rule) => rule.reports.code === ruleCode(name)),
+  );
+
+  assert.deepEqual(unclaimed, []);
+});
+
+test("every message an Oxlint plugin rule registers belongs to a tested rule", () => {
+  const untested = Object.entries(cogworkPlugin.rules).flatMap(([name, rule]) =>
+    Object.values(rule.meta?.messages ?? {})
+      .filter(
+        (message) =>
+          !oxlintRuleCases.some(
+            (ruleCase) =>
+              ruleCase.reports.code === ruleCode(name) &&
+              messageTemplate(message).test(ruleCase.reports.message),
+          ),
+      )
+      .map((message) => ({ name, message })),
+  );
+
+  assert.deepEqual(untested, []);
+});
+
+for (const ruleCase of oxlintRuleCases) {
+  const fixturePath = (example) => path.join(fixtureRoot, ruleCase.name, `${example}.${ruleCase.extension}`);
+  const diagnosticsFor = (example) => oxlintRun.diagnosticsByFile.get(fixturePath(example)) ?? [];
+
+  test(`${ruleCase.name} catches its prohibited pattern`, () => {
+    const reported = diagnosticsFor("invalid-example").filter(matchesReport(ruleCase.reports));
+
+    assert.equal(reported.length, 1, oxlintRun.output);
+    assert.equal(reported[0].severity, "error");
+  });
+
+  test(`${ruleCase.name} allows its supported alternative`, () => {
+    assert.ok(existsSync(fixturePath("valid-example")));
+    assert.deepEqual(
+      diagnosticsFor("valid-example").filter((diagnostic) => testedCodes.has(diagnostic.code)),
+      [],
+      oxlintRun.output,
     );
   });
 }

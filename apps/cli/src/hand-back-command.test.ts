@@ -8,11 +8,11 @@ import { formatHandBackResult, handBackError, makeHandBackRequest } from "./hand
 const workspaceId = Schema.decodeSync(WorkspaceId);
 const workItemId = Schema.decodeSync(WorkItemId);
 describe("hand-back command", () => {
-  it.effect("builds the daemon request with the named Workflow item and note", () =>
+  it.effect("builds the daemon request for the item a tracker URL names, with the note", () =>
     Effect.gen(function* () {
       const request = yield* makeHandBackRequest({
         workspace: "cogwork",
-        item: "284",
+        item: "https://github.com/audio-dog/cogwork/issues/284",
         note: "worktree setup repaired",
       });
 
@@ -20,11 +20,11 @@ describe("hand-back command", () => {
         item: {
           _tag: "Issue",
           workspace: workspaceId("cogwork"),
-          id: workItemId("284"),
+          id: workItemId("#284"),
         },
         note: "worktree setup repaired",
       });
-      assert.strictEqual(formatHandBackResult(request), "Handed back issue:cogwork:284");
+      assert.strictEqual(formatHandBackResult(request), "Handed back issue:cogwork:%23284");
     }),
   );
 
@@ -32,14 +32,14 @@ describe("hand-back command", () => {
     Effect.gen(function* () {
       const request = yield* makeHandBackRequest({
         workspace: "cogwork",
-        item: "284",
+        item: "AUD-284",
       });
 
       assert.deepStrictEqual(request, {
         item: {
           _tag: "Issue",
           workspace: workspaceId("cogwork"),
-          id: workItemId("284"),
+          id: workItemId("AUD-284"),
         },
       });
     }),
@@ -47,10 +47,19 @@ describe("hand-back command", () => {
 
   it.effect("rejects an empty workspace as a clear CLI error", () =>
     Effect.gen(function* () {
-      const error = yield* Effect.flip(makeHandBackRequest({ workspace: "", item: "284" }));
+      const error = yield* Effect.flip(makeHandBackRequest({ workspace: "", item: "#284" }));
 
       assert.strictEqual(error._tag, "UserError");
       assert.include(error.message, "Invalid hand-back input");
+    }),
+  );
+
+  it.effect("rejects text that is not a work item reference as a clear CLI error", () =>
+    Effect.gen(function* () {
+      const error = yield* Effect.flip(makeHandBackRequest({ workspace: "cogwork", item: "284" }));
+
+      assert.strictEqual(error._tag, "UserError");
+      assert.include(error.message, '"284" is not a work item reference');
     }),
   );
 

@@ -65,7 +65,7 @@ const observeOpenIssuesSince = vi.fn<LinearClientService["observeOpenIssuesSince
       assignees: ["owner"],
       stateName: "In Progress",
       stateType: "started",
-      openBlockers: 0,
+      openBlockerIds: [],
       priority: "medium" as const,
       updatedAtMillis: 3_000,
       coordinationComments: [],
@@ -73,7 +73,7 @@ const observeOpenIssuesSince = vi.fn<LinearClientService["observeOpenIssuesSince
   ]),
 );
 
-const readTriggerProse = vi.fn(() =>
+const readTriggerProse = vi.fn<LinearClientService["readTriggerProse"]>(() =>
   Effect.succeed({
     body: "Body",
     comments: [
@@ -101,7 +101,7 @@ const readTriggerProse = vi.fn(() =>
     ],
   }),
 );
-const readProse = vi.fn(() => readTriggerProse());
+const readProse = vi.fn<LinearClientService["readProse"]>((ref, issueId) => readTriggerProse(ref, issueId));
 const targetTriggerOf = (event: object) => {
   if (!("target" in event) || typeof event.target !== "object" || event.target === null) return undefined;
   return "trigger" in event.target ? event.target.trigger : undefined;
@@ -170,7 +170,7 @@ const issue = (number: number) => ({
   assignees: ["owner"],
   stateName: "In Progress",
   stateType: "started",
-  openBlockers: 0,
+  openBlockerIds: [],
   priority: "medium" as const,
   updatedAtMillis: number + 3_000,
   coordinationComments: [],
@@ -205,7 +205,7 @@ it.effect("matches open issues only, and a not-blocked filter only unblocked iss
             { ...issue(3), stateType: "canceled" },
             { ...issue(4), stateType: "completed" },
             issue(1),
-            { ...issue(2), openBlockers: 1 },
+            { ...issue(2), openBlockerIds: ["ENG-9"] },
           ]),
         readTriggerProse: () => Effect.succeed({ body: "Body", comments: [] }),
         labelAppliedAt: (_target, id) => Effect.succeed(id === "ENG-3" || id === "ENG-4" ? 1_000 : 3_000),
@@ -254,7 +254,7 @@ it.effect.each([
   },
   {
     case: "is blocked",
-    read: { ...issue(1), openBlockers: 1 },
+    read: { ...issue(1), openBlockerIds: ["ENG-9"] },
     expected: Recheck.Waiting({ reason: "ENG-1 fails Issue is not blocked" }),
   },
   { case: "no longer exists", read: null, expected: Recheck.Ended({ reason: "ENG-1 no longer exists" }) },

@@ -32,6 +32,8 @@ const operation = {
   instructionPackage: null,
   instruction: "",
   permissionProfile: "read-only",
+  commands: { allow: [], deny: [] },
+  connections: [],
   requires: [],
   model: { harness: null, model: null, options: [] },
   forEach: null,
@@ -167,6 +169,7 @@ const attentionWith = (
   commands: ReadonlyArray<string>,
   activePlan: unknown = plan,
   summary = "Ready to comment",
+  parked: { readonly lineage: unknown; readonly parentRun: unknown } = { lineage, parentRun: null },
 ) =>
   decodeAttention({
     parks: [
@@ -175,7 +178,7 @@ const attentionWith = (
         workflow: "triage",
         publishedRevision: 4,
         operation: "review",
-        lineage,
+        ...parked,
         summary,
         changedSinceParked: false,
         commands,
@@ -439,6 +442,40 @@ describe("AttentionClientProvider", () => {
     await act(async () => root.unmount());
   });
 
+  const parentRunId = "8a30130e-a15e-411b-87c3-6b23cc581c24";
+  it.each([
+    {
+      parent: parentRunId,
+      parentRun: { operation: "review", startedAtMillis: 0 },
+      label: /^Review · started /,
+    },
+    { parent: parentRunId, parentRun: null, label: /^Earlier Run$/ },
+    { parent: "issue:acme:%2353", parentRun: null, label: /^#53$/ },
+  ])("labels the lineage parent without its raw id ($label)", async ({ parent, parentRun, label }) => {
+    const { container, root } = await renderAttention({
+      snapshot: snapshot(
+        attentionWith({ _tag: "Stuck", summary: "Need a person" }, ["hand-back"], null, "Need a person", {
+          lineage: { ...lineage, parent, hop: 1 },
+          parentRun,
+        }),
+      ),
+      client: defaultClient(),
+    });
+
+    await act(async () =>
+      [...container.querySelectorAll("button")]
+        .find((candidate) => candidate.textContent?.includes("From #817"))
+        ?.click(),
+    );
+
+    const titles = [...container.querySelectorAll('[data-slot="trace-title"]')].map(
+      (node) => node.textContent,
+    );
+    expect(titles.some((title) => label.test(title ?? ""))).toBe(true);
+    expect(container.textContent).not.toContain(parent);
+    await act(async () => root.unmount());
+  });
+
   it("dismisses a notification through the client", async () => {
     const dismiss = vi.fn<AttentionClient["dismiss"]>();
     const { container, root } = await renderAttention({
@@ -460,7 +497,7 @@ describe("AttentionClientProvider", () => {
   });
 
   it("keeps the Attention list visible and points to System Settings when OS delivery fails", async () => {
-    const openSettings = vi.fn();
+    const openSettings = vi.fn<() => void>();
     const { container, root } = await renderAttention({
       snapshot: snapshot(attentionWith({ _tag: "Stuck", summary: "Need a person" }, ["hand-back"], null)),
       client: defaultClient(),

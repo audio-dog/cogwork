@@ -16,6 +16,7 @@ import {
 } from "./base-schemas";
 import { Lineage, ParkReason, WorkItemKey, WorkItemRef } from "./coordination";
 import { RunId } from "./run";
+import { RunPlanCommandRules, RunPlanConnectionSystem } from "./run-plan";
 import { RunPlanPolicyProfile } from "./settings";
 import { IssueTrackerConfig, SourceControlConfig } from "./workspace";
 
@@ -235,6 +236,9 @@ export const WorkflowPark = Schema.Struct({
   publishedRevision: Schema.Int,
   operation: WorkflowNodeId,
   lineage: Lineage,
+  parentRun: Schema.NullOr(
+    Schema.Struct({ operation: TrimmedNonEmptyString, startedAtMillis: Schema.Natural }),
+  ),
   summary: TrimmedNonEmptyString,
   changedSinceParked: Schema.Boolean,
   commands: Schema.Array(WorkflowParkCommand),
@@ -312,6 +316,8 @@ export const WorkflowOperation = Schema.Struct({
   instructionPackage: Schema.NullOr(TrimmedNonEmptyString),
   instruction: Schema.String,
   permissionProfile: RunPlanPolicyProfile,
+  commands: RunPlanCommandRules,
+  connections: Schema.Array(RunPlanConnectionSystem),
   requires: Schema.Array(NeedIdentity),
   model: WorkflowModelSelection,
   forEach: Schema.NullOr(TrimmedNonEmptyString),

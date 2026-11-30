@@ -1,6 +1,11 @@
+import { appendFileSync } from "node:fs";
 import { Readable, Writable } from "node:stream";
 
 import * as acp from "@agentclientprotocol/sdk";
+
+const probeLog = process.argv.find((argument) => argument.startsWith("--fake-probe-log="));
+const probe = process.argv.find((argument) => argument === "--version" || argument === "--list-models");
+if (probeLog && probe) appendFileSync(probeLog.slice("--fake-probe-log=".length), `${probe}\n`);
 
 if (process.argv.includes("--version")) {
   const override = process.argv.find((argument) => argument.startsWith("--fake-version="));

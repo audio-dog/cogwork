@@ -20,6 +20,7 @@ import {
   runtimeCapabilities,
   secondCheckoutRunId,
   terminalEvents,
+  ungrantedAccess,
 } from "./external-harness-runtime-fixtures";
 import { make } from "./harness";
 
@@ -37,6 +38,7 @@ describe("external Harness runtime checkout", { timeout: 30_000 }, () => {
           .run({
             plan: RunPlan.make({ ...request, sandbox: { ...request.sandbox, workspace: checkout } }),
             session: freshSession,
+            access: ungrantedAccess,
             mcpCredentials: new Map(),
           })
           .pipe(Stream.runForEach((event) => Effect.sync(() => seen.push(event))));
@@ -110,7 +112,9 @@ describe("external Harness runtime checkout", { timeout: 30_000 }, () => {
           ),
         ]);
 
-        yield* harness.run({ plan, session: freshSession, mcpCredentials: new Map() }).pipe(Stream.runDrain);
+        yield* harness
+          .run({ plan, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
+          .pipe(Stream.runDrain);
 
         assert.deepStrictEqual(reads, ["supporting guide"]);
         assert.isFalse(yield* fs.exists(`${checkout}/GUIDE.md`));
@@ -145,6 +149,7 @@ describe("external Harness runtime checkout", { timeout: 30_000 }, () => {
                 sandbox: { ...request.sandbox, workspace },
               }),
               session: resumedSession,
+              access: ungrantedAccess,
               mcpCredentials: new Map(),
             })
             .pipe(Stream.runDrain);

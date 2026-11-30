@@ -1,6 +1,8 @@
 import {
   keyOf,
+  type Lineage,
   ParkReason,
+  RunId,
   WorkflowAttention as WorkflowAttentionSchema,
   type WorkflowParkCommand,
   WorkflowTouchpointFailure,
@@ -10,6 +12,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import { Coordination } from "./coordination";
+import { RunLedger } from "./run-ledger";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import { type TriggerEvent, TriggerEventPayload } from "./trigger-source";
@@ -36,6 +39,7 @@ export const parkCommandsByReason = {
   WorktreeBlocked: ["hand-back"],
   AwaitingApproval: ["approve", "reject", "hand-back"],
   HandedToYou: ["choose-answer", "hand-back"],
+  Cancelled: ["hand-back"],
 } satisfies Record<ParkReason["_tag"], ReadonlyArray<WorkflowParkCommand>>;
 
 type WorktreeBlocked = Extract<ParkReason, { readonly _tag: "WorktreeBlocked" }>;
@@ -63,6 +67,8 @@ const summaryByReason = {
   WorktreeBlocked: (reason: WorktreeBlocked) => worktreeBlockedSummaries[reason.reason](reason),
   AwaitingApproval: () => "The plan is waiting for approval",
   HandedToYou: () => "The Operation handed this item to you",
+  Cancelled: ({ note }: Extract<ParkReason, { readonly _tag: "Cancelled" }>) =>
+    note === undefined ? "A person cancelled the Run" : `A person cancelled the Run: ${note}`,
 } satisfies {
   [Tag in ParkReason["_tag"]]: (reason: Extract<ParkReason, { readonly _tag: Tag }>) => string;
 };
@@ -86,6 +92,18 @@ export const make = Effect.gen(function* () {
   const observationStore = yield* TriggerObservationStore;
   const actionPlans = yield* WorkflowActionPlanStore;
   const workflows = yield* Workflows;
+  const ledger = yield* RunLedger;
+
+  const parentRunOf = ({ parent }: Lineage) => {
+    if (parent === null) return Effect.succeed(null);
+    return ledger
+      .getRun(RunId.make(parent))
+      .pipe(
+        Effect.map((run) =>
+          run === null ? null : { operation: run.operation, startedAtMillis: run.startedAtMillis },
+        ),
+      );
+  };
 
   return {
     list: Effect.all([
@@ -133,9 +151,15 @@ export const make = Effect.gen(function* () {
             }),
           ),
         ).pipe(
+          Effect.flatMap((parks) =>
+            Effect.forEach(
+              parks.filter((park) => park !== null),
+              (park) => Effect.map(parentRunOf(park.lineage), (parentRun) => ({ ...park, parentRun })),
+            ),
+          ),
           Effect.map((parks) =>
             WorkflowAttentionSchema.make({
-              parks: parks.filter((park) => park !== null),
+              parks,
               skipped: listed.workflows.map(({ id }) => ({
                 workflow: id,
                 steps: plans

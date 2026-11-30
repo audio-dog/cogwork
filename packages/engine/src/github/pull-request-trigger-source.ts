@@ -12,11 +12,11 @@ import {
   conditionEntryKeys,
   isolateProviderItemRead,
   liveParameter,
+  makeProviderPollingStream,
   type ProviderPollCheckpoint,
   parameterValue,
   providerCursorAfterRead,
   providerModifiedSinceGraceMillis,
-  providerPollingStream,
   providerSubject,
   triggerEntry,
   workspaceOptionReader,
@@ -426,7 +426,7 @@ const read = Effect.fn("GitHubPullRequestTriggerSource.read")(function* (
   client: GitHubClientService,
   registry: Effect.Effect<RegistryState>,
   subscriptions: ReadonlyArray<TriggerSubscription>,
-  checkpoint: ProviderPollCheckpoint,
+  checkpoint: ProviderPollCheckpoint<number>,
   conflictStarts: Ref.Ref<ConflictStarts>,
 ) {
   const now = yield* Clock.currentTimeMillis;
@@ -459,6 +459,7 @@ export const makeGitHubPullRequestTriggerSource = (
   client: GitHubClientService,
   registry: Effect.Effect<RegistryState>,
 ): TriggerSource => {
+  const pollingStream = makeProviderPollingStream<number>("github");
   const conflictStarts = Ref.makeUnsafe<ConflictStarts>(new Map());
   return {
     id: "github",
@@ -475,8 +476,6 @@ export const makeGitHubPullRequestTriggerSource = (
       },
     ],
     observe: (subscriptions) =>
-      providerPollingStream("github", (checkpoint) =>
-        read(client, registry, subscriptions, checkpoint, conflictStarts),
-      ),
+      pollingStream((checkpoint) => read(client, registry, subscriptions, checkpoint, conflictStarts)),
   };
 };

@@ -41,7 +41,8 @@ import { type NeedChoice, type NeedKind, useWorkflowSession } from "../features/
 import { useWorkingCopy } from "../features/working-copy-provider";
 import { BufferedInput, BufferedTextarea } from "./buffered-field";
 import { ImportReview, useDismissImportReview } from "./import-review";
-import { OperationOutcomes, operationIn } from "./operation-outcomes";
+import { OperationOutcomes } from "./operation-outcomes";
+import { operationIn } from "./operation-outcomes-context";
 import { ProviderPicker } from "./provider-picker";
 import { TraitsMenu } from "./traits-menu";
 import { ProblemMark, problemsAt, problemsOf, problemTargetId } from "./workflow-problems";
