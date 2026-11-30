@@ -1,15 +1,10 @@
 import { defineRule, type ESTree } from "@oxlint/plugins";
 
 import { ancestors } from "../ancestors.ts";
+import { effectMethod } from "../effect-method.ts";
 
 const isEffectSync = (node: ESTree.Node): node is ESTree.CallExpression =>
-  node.type === "CallExpression" &&
-  node.callee.type === "MemberExpression" &&
-  !node.callee.computed &&
-  node.callee.object.type === "Identifier" &&
-  node.callee.object.name === "Effect" &&
-  node.callee.property.type === "Identifier" &&
-  node.callee.property.name === "sync";
+  node.type === "CallExpression" && effectMethod(node.callee) === "sync";
 
 export default defineRule({
   meta: {

@@ -1,7 +1,7 @@
 language js(typescript, jsx)
 
 // These share a file because each keys on a distinct statement node, so grouping
-// them costs one pass instead of three without widening any root. Do not add a rule
+// them costs one pass instead of two without widening any root. Do not add a rule
 // here whose root is broader: a root is tested at every node, and a broad one costs
 // more than the pass it saves. See issue #433.
 

@@ -1,13 +1,6 @@
 import { defineRule, type ESTree } from "@oxlint/plugins";
 
-const effectMethod = (node: ESTree.Node) =>
-  node.type === "MemberExpression" &&
-  !node.computed &&
-  node.object.type === "Identifier" &&
-  node.object.name === "Effect" &&
-  node.property.type === "Identifier"
-    ? node.property.name
-    : undefined;
+import { effectMethod } from "../effect-method.ts";
 
 const isEffectCall = (node: ESTree.Node) =>
   node.type === "CallExpression" && effectMethod(node.callee) !== undefined;

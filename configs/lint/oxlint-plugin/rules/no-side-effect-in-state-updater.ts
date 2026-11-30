@@ -26,6 +26,7 @@ const isStorageWrite = (call: ESTree.CallExpression) =>
 const isStateUpdater = (node: ESTree.Node) =>
   (node.type === "ArrowFunctionExpression" || node.type === "FunctionExpression") &&
   node.parent.type === "CallExpression" &&
+  node.parent.arguments.length === 1 &&
   node.parent.arguments[0] === node &&
   node.parent.callee.type === "Identifier" &&
   setterName.test(node.parent.callee.name);

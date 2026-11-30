@@ -1,14 +1,10 @@
 import { defineRule, type ESTree } from "@oxlint/plugins";
 
 import { ancestors } from "../ancestors.ts";
+import { effectMethod } from "../effect-method.ts";
 
-const isEffectCall = (node: ESTree.Node | null): node is ESTree.CallExpression =>
-  node?.type === "CallExpression" &&
-  node.typeArguments == null &&
-  node.callee.type === "MemberExpression" &&
-  !node.callee.computed &&
-  node.callee.object.type === "Identifier" &&
-  node.callee.object.name === "Effect";
+const isEffectCall = (call: ESTree.CallExpression) =>
+  call.typeArguments == null && effectMethod(call.callee) !== undefined;
 
 const isPipeCall = (node: ESTree.Node | null) =>
   node?.type === "CallExpression" &&
