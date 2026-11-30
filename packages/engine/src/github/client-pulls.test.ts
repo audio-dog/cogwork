@@ -130,21 +130,6 @@ describe("GitHub pull request reads", () => {
     }).pipe(Effect.provide(fetchLayer(fetch)));
   });
 
-  it.effect("closes a pull request", () => {
-    const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse({ state: "closed" })));
-
-    return Effect.gen(function* () {
-      const client = yield* GitHubClient;
-      yield* client.closePull(repo, 480);
-
-      const [request] = fetch.mock.calls.map(([input, init]) => new Request(input, init));
-      assert.deepStrictEqual(
-        [request?.method, request?.url, yield* Effect.promise(() => request?.json())],
-        ["PATCH", "https://api.github.com/repos/colonylabs/cogwork/pulls/480", { state: "closed" }],
-      );
-    }).pipe(Effect.provide(fetchLayer(fetch)));
-  });
-
   const readRefs =
     "GET https://api.github.com/repos/colonylabs/cogwork/git/matching-refs/heads/480-work-item";
   const deleteRef = "DELETE https://api.github.com/repos/colonylabs/cogwork/git/refs/heads/480-work-item";

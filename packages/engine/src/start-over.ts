@@ -4,24 +4,20 @@ import {
   keyOf,
   type RunRecord,
   StartOverRefused,
-  type WorkflowActionArtifact,
   WorkItemId,
   type WorkItemKey,
   type WorkItemRef,
-  type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Schedule from "effect/Schedule";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import { ControlStore } from "./control-store";
-import type { IssueTrackerError } from "./issue-tracker";
-import type { RegisteredWorkspace } from "./projector";
 import { findWorkspace } from "./registry-lookup";
 import { WorkspaceRegistry } from "./registry-service";
 import { RunCancellation, RunControl, type RunControlService } from "./run-control";
 import { latestRunWhere, RunLedger, type RunLedgerError } from "./run-ledger";
-import { type ResolvedPullRequest, SourceControlProvider } from "./source-control";
+import { SourceControlProvider } from "./source-control";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { branchBelongsToTicketSlug, ticketSlug, WorktreeManager } from "./worktree";
@@ -132,27 +128,16 @@ const itemWorktreeTarget = Effect.fn("StartOver.itemWorktreeTarget")(function* (
   return { workspace, branch };
 });
 
-const isPullRequestOpenedIn = (workspace: WorkspaceId) => (artifact: WorkflowActionArtifact) =>
-  artifact.workspace === workspace && artifact.kind === "PullRequestOpened";
-
 const cogworkPullRequest = Effect.fn("StartOver.cogworkPullRequest")(function* (item: TrackerItem) {
   const workspace = findWorkspace(yield* (yield* WorkspaceRegistry).state, item.workspace);
-  const opened = (yield* (yield* WorkflowArtifactStore).all)
-    .filter(isPullRequestOpenedIn(item.workspace))
-    .map(({ issue }) => issue);
-  if (workspace === undefined || opened.length === 0) return null;
+  const openedUrls = (yield* (yield* WorkflowArtifactStore).all)
+    .filter((artifact) => artifact.kind === "PullRequestOpened" && artifact.origin.item === keyOf(item))
+    .map(({ url }) => url);
+  const cogworkOpenedNothing = workspace === undefined || openedUrls.length === 0;
+  if (cogworkOpenedNothing) return null;
   const pullRequest = yield* (yield* SourceControlProvider).resolvePullRequest(workspace, item);
-  if (pullRequest === null || !opened.includes(WorkItemId.make(`#${pullRequest.number}`))) return null;
-  return { workspace, pullRequest };
-});
-
-const closePullRequest = Effect.fn("StartOver.closePullRequest")(function* (target: {
-  readonly workspace: RegisteredWorkspace;
-  readonly pullRequest: ResolvedPullRequest;
-}) {
-  const sourceControl = yield* SourceControlProvider;
-  yield* sourceControl.closePullRequest(target.workspace, target.pullRequest, startOverComment);
-  yield* sourceControl.deleteRemoteBranch(target.workspace, target.pullRequest.headBranch);
+  const openedByCogwork = pullRequest !== null && openedUrls.includes(pullRequest.url);
+  return openedByCogwork ? { workspace, pullRequest } : null;
 });
 
 const previewBranch = Effect.fn("StartOver.previewBranch")(function* (
@@ -178,7 +163,7 @@ export const previewStartOver = Effect.fn("Daemon.PreviewStartOver")(
   Effect.catchTags({
     RunLedgerError: ledgerFailure,
     GitError: (error) => gitRefusal(`Git could not read the item's worktree: ${error.message}`),
-    IssueTrackerError: (error: IssueTrackerError) =>
+    IssueTrackerError: (error) =>
       sourceControlRefusal(`Source control could not read the item's pull request: ${error.message}`),
   }),
 );
@@ -194,7 +179,6 @@ export const startOver = Effect.fn("Daemon.StartOver")(
     const runs = yield* ledger.runsForItem(item.workspace, workItem);
     const activeRuns = runs.filter((run) => run.status === "running");
     const worktreeTarget = yield* itemWorktreeTarget(item, runs);
-    const pullRequestTarget = yield* cogworkPullRequest(item);
     if (activeRuns.length > 0) {
       yield* Effect.forEach(activeRuns, stopRun(yield* RunControl), { discard: true }).pipe(
         Effect.andThen(
@@ -206,7 +190,13 @@ export const startOver = Effect.fn("Daemon.StartOver")(
       );
     }
     yield* refuseWhileClaimed(sql, key);
-    if (pullRequestTarget !== null) yield* closePullRequest(pullRequestTarget);
+    const pullRequestTarget = yield* cogworkPullRequest(item);
+    if (pullRequestTarget !== null) {
+      const sourceControl = yield* SourceControlProvider;
+      const { workspace, pullRequest } = pullRequestTarget;
+      yield* sourceControl.closePullRequest(workspace, pullRequest, startOverComment);
+      yield* sourceControl.deleteRemoteBranch(workspace, pullRequest.headBranch);
+    }
     if (worktreeTarget !== null) {
       yield* (yield* WorktreeManager).removeItemWorktree(worktreeTarget.workspace, worktreeTarget.branch);
     }
@@ -233,9 +223,9 @@ export const startOver = Effect.fn("Daemon.StartOver")(
       gitRefusal(
         `Git could not remove the item's worktree or branch: ${error.message}. Cogwork deleted no records.`,
       ),
-    IssueTrackerError: (error: IssueTrackerError) =>
+    IssueTrackerError: (error) =>
       sourceControlRefusal(
-        `Source control could not close the item's pull request or delete its branch: ${error.message}. Cogwork deleted no records.`,
+        `Source control could not close the item's pull request or delete its branch: ${error.message}. The pull request can be closed already. Cogwork deleted no records.`,
       ),
   }),
 );

@@ -84,18 +84,24 @@ const itemPullRequest = {
   baseBranch: "main",
 };
 
-const pullRequestArtifact = (kind: WorkflowActionArtifact["kind"], number = itemPullRequest.number) =>
+const pullRequestArtifact = (
+  kind: WorkflowActionArtifact["kind"],
+  {
+    number = itemPullRequest.number,
+    item = issue,
+  }: { readonly number?: number; readonly item?: WorkItemRef } = {},
+) =>
   Schema.decodeSync(WorkflowActionArtifact)({
     kind,
     workspace,
     issue: `#${number}`,
     url: `https://github.com/colonylabs/cogwork/pull/${number}`,
     origin: {
-      item: keyOf(issue),
+      item: keyOf(item),
       workflow: "workflow",
       attempt: "run-1",
-      writeKey: `write-${kind}-${number}`,
-      lineage: { root: keyOf(issue), parent: null, hop: 0 },
+      writeKey: `write-${kind}-${number}-${keyOf(item)}`,
+      lineage: { root: keyOf(item), parent: null, hop: 0 },
     },
   });
 
@@ -110,7 +116,7 @@ const sourceControlLayer = (closeFailure: IssueTrackerError | null) =>
     SourceControlProvider,
     Effect.map(SourceControlCalls, (calls) => ({
       ...emptyService,
-      resolvePullRequest: () => Effect.succeed(itemPullRequest),
+      resolvePullRequest: () => Ref.modify(calls, (all) => [itemPullRequest, [...all, "resolve"]]),
       closePullRequest: (_workspace, pullRequest, comment) =>
         closeFailure === null
           ? Ref.update(calls, (all) => [...all, `close #${pullRequest.number}: ${comment}`])
@@ -366,17 +372,26 @@ describe("startOver", () => {
 
   it.effect.each([
     {
-      case: "closes a pull request that Cogwork opened, with a comment, and deletes its remote branch",
+      case: "closes the pull request that Cogwork opened for the item, with a comment, and deletes its remote branch",
       artifacts: [pullRequestArtifact("PullRequestOpened")],
       calls: [
+        "resolve",
         "close #5: Cogwork started this work item over, so it closed this pull request.",
         "delete 1-start-over",
       ],
     },
     {
-      case: "keeps a pull request that a person opened while Cogwork opened another",
-      artifacts: [pullRequestArtifact("PullRequestUpdated"), pullRequestArtifact("PullRequestOpened", 9)],
+      case: "keeps a pull request that Cogwork opened for another item and reads no source control",
+      artifacts: [pullRequestArtifact("PullRequestOpened", { item: otherIssue })],
       calls: [],
+    },
+    {
+      case: "keeps a pull request that a person opened",
+      artifacts: [
+        pullRequestArtifact("PullRequestUpdated"),
+        pullRequestArtifact("PullRequestOpened", { number: 9 }),
+      ],
+      calls: ["resolve"],
     },
   ])("$case", ({ artifacts, calls }) =>
     Effect.gen(function* () {

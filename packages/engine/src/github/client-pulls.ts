@@ -303,12 +303,6 @@ export const makePullClient = (transport: GitHubTransport) => {
     });
   });
 
-  const closePull = Effect.fn("github.closePull")(function* (repo: GitHubRepoRef, pullNumber: number) {
-    yield* sendJson(repo, HttpClientRequest.patch(repoPath(repo, `/pulls/${pullNumber}`)), {
-      state: "closed",
-    });
-  });
-
   const deleteBranch = Effect.fn("github.deleteBranch")(function* (repo: GitHubRepoRef, branch: string) {
     const json = yield* fetchJson(repo, repoPath(repo, `/git/matching-refs/${branchRefPath(branch)}`));
     const refs = yield* Effect.mapError(Schema.decodeUnknownEffect(MatchingRefsSchema)(json), toUnavailable);
@@ -436,7 +430,6 @@ export const makePullClient = (transport: GitHubTransport) => {
       return withPaginationDeadline(collect());
     },
     createPull,
-    closePull,
     deleteBranch,
     listRequestedReviewers,
     requestReview,
