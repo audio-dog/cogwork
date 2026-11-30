@@ -1,20 +1,19 @@
 import { RunId, WorkItemId, WorkspaceId } from "@cogwork/contracts";
 import { Schema } from "effect";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { useRightPanelStore } from "./right-panel";
+import { rightPanelAtom } from "./right-panel";
 
-const { storageEntries } = vi.hoisted(() => {
-  const entries = new Map<string, string>();
-  vi.stubGlobal("window", {
-    localStorage: {
-      getItem: (key: string) => entries.get(key) ?? null,
-      setItem: (key: string, value: string) => entries.set(key, value),
-      removeItem: (key: string) => entries.delete(key),
-    },
-  });
-  return { storageEntries: entries };
+const storageEntries = new Map<string, string>();
+vi.stubGlobal("localStorage", {
+  getItem: (key: string) => storageEntries.get(key) ?? null,
+  setItem: (key: string, value: string) => storageEntries.set(key, value),
+  removeItem: (key: string) => storageEntries.delete(key),
 });
+
+const registry = AtomRegistry.make();
+const panel = () => registry.get(rightPanelAtom);
 
 const workspace = Schema.decodeSync(WorkspaceId);
 const workItem = Schema.decodeSync(WorkItemId);
@@ -28,45 +27,46 @@ const item = (ws: string, id: string, run?: string) =>
   });
 
 const surfaceIdAt = (index: number) => {
-  const surface = useRightPanelStore.getState().surfaces[index];
+  const surface = panel().surfaces[index];
   if (!surface) throw new Error(`Missing surface at index ${index}`);
   return surface.id;
 };
 
 const reset = () => {
   storageEntries.clear();
-  useRightPanelStore.setState({
-    open: false,
-    maximized: false,
-    surfaces: [],
-    active: null,
-  });
+  registry.reset();
+};
+
+const restore = (persisted: unknown) => {
+  reset();
+  storageEntries.set("right-panel", JSON.stringify({ state: persisted, version: 0 }));
+  return panel();
 };
 
 describe("right-panel store", () => {
   beforeEach(reset);
 
   it("starts closed with no surfaces", () => {
-    const state = useRightPanelStore.getState();
+    const state = panel();
     expect(state.open).toBe(false);
     expect(state.surfaces).toEqual([]);
     expect(state.active).toBeNull();
   });
 
   it("focuses an existing Tool surface instead of adding it twice", () => {
-    const { openTool, setActive } = useRightPanelStore.getState();
+    const { openTool, setActive } = panel();
     openTool("attention");
     openTool("activity");
     setActive("activity");
     openTool("attention");
 
-    const state = useRightPanelStore.getState();
+    const state = panel();
     expect(state.surfaces.map((surface) => surface.id)).toEqual(["attention", "activity"]);
     expect(state.active).toBe("attention");
   });
 
   it("reorders Tool and Subject surfaces freely", () => {
-    const { openItem, openTool, reorderSurface } = useRightPanelStore.getState();
+    const { openItem, openTool, reorderSurface } = panel();
     openTool("attention");
     openItem(workspace("acme"), workItem("#50"));
     openTool("activity");
@@ -74,15 +74,11 @@ describe("right-panel store", () => {
     reorderSurface("activity", "attention");
     reorderSurface("item:acme:#50", "attention");
 
-    expect(useRightPanelStore.getState().surfaces.map((surface) => surface.id)).toEqual([
-      "activity",
-      "item:acme:#50",
-      "attention",
-    ]);
+    expect(panel().surfaces.map((surface) => surface.id)).toEqual(["activity", "item:acme:#50", "attention"]);
   });
 
   it("keeps the order when a reordered surface is absent or already in place", () => {
-    const { openTool, reorderSurface } = useRightPanelStore.getState();
+    const { openTool, reorderSurface } = panel();
     openTool("attention");
     openTool("activity");
 
@@ -90,151 +86,145 @@ describe("right-panel store", () => {
     reorderSurface("item:acme:#50", "attention");
     reorderSurface("attention", "item:acme:#50");
 
-    expect(useRightPanelStore.getState().surfaces.map((surface) => surface.id)).toEqual([
-      "attention",
-      "activity",
-    ]);
+    expect(panel().surfaces.map((surface) => surface.id)).toEqual(["attention", "activity"]);
   });
 
   it("closes a Tool surface and clears active when it was the last tab", () => {
-    const { openTool, closeSurface } = useRightPanelStore.getState();
+    const { openTool, closeSurface } = panel();
     openTool("terminal");
     closeSurface("terminal");
 
-    const state = useRightPanelStore.getState();
+    const state = panel();
     expect(state.surfaces).toEqual([]);
     expect(state.active).toBeNull();
   });
 
   it("opens the panel and focuses an item tab when the item opens", () => {
-    useRightPanelStore.getState().openItem(workspace("acme"), workItem("#50"));
-    const state = useRightPanelStore.getState();
+    panel().openItem(workspace("acme"), workItem("#50"));
+    const state = panel();
     expect(state.open).toBe(true);
     expect(state.active).toBe(surfaceIdAt(0));
     expect(state.surfaces).toEqual([item("acme", "#50")]);
   });
 
   it("focuses the existing tab on a second open of the same item", () => {
-    const { openItem, setActive } = useRightPanelStore.getState();
+    const { openItem, setActive } = panel();
     openItem(workspace("acme"), workItem("#50"));
     openItem(workspace("acme"), workItem("#51"));
     setActive(surfaceIdAt(1));
     openItem(workspace("acme"), workItem("#50"));
-    const state = useRightPanelStore.getState();
+    const state = panel();
     expect(state.surfaces).toEqual([item("acme", "#50"), item("acme", "#51")]);
     expect(state.active).toBe(surfaceIdAt(0));
   });
 
   it("open resets a run pin", () => {
-    const { openItem } = useRightPanelStore.getState();
+    const { openItem } = panel();
     openItem(workspace("acme"), workItem("#50"), runId("run-1"));
     openItem(workspace("acme"), workItem("#50"));
 
-    expect(useRightPanelStore.getState().surfaces).toEqual([item("acme", "#50")]);
+    expect(panel().surfaces).toEqual([item("acme", "#50")]);
   });
 
   it("focus preserves a run pin", () => {
-    const { openItem, openTool, setActive } = useRightPanelStore.getState();
+    const { openItem, openTool, setActive } = panel();
     openItem(workspace("acme"), workItem("#50"), runId("run-1"));
     openTool("attention");
     setActive(surfaceIdAt(0));
 
-    expect(useRightPanelStore.getState().surfaces).toContainEqual(item("acme", "#50", "run-1"));
-    expect(useRightPanelStore.getState().surfaces.map((surface) => surface.id)).toEqual([
-      surfaceIdAt(0),
-      "attention",
-    ]);
+    expect(panel().surfaces).toContainEqual(item("acme", "#50", "run-1"));
+    expect(panel().surfaces.map((surface) => surface.id)).toEqual([surfaceIdAt(0), "attention"]);
   });
 
   it("tells apart the same work item id in different workspaces", () => {
-    const { openItem } = useRightPanelStore.getState();
+    const { openItem } = panel();
     openItem(workspace("acme"), workItem("#50"));
     openItem(workspace("beta"), workItem("#50"));
-    const state = useRightPanelStore.getState();
+    const state = panel();
     expect(state.surfaces).toEqual([item("acme", "#50"), item("beta", "#50")]);
     expect(state.active).toBe(surfaceIdAt(1));
   });
 
   it("keeps item tabs open until they are closed", () => {
-    const { openItem, openTool, setActive, closeSurface } = useRightPanelStore.getState();
+    const { openItem, openTool, setActive, closeSurface } = panel();
     openItem(workspace("acme"), workItem("#50"));
     openTool("attention");
     setActive("attention");
-    expect(useRightPanelStore.getState().surfaces).toContainEqual(item("acme", "#50"));
+    expect(panel().surfaces).toContainEqual(item("acme", "#50"));
     closeSurface(surfaceIdAt(0));
-    expect(useRightPanelStore.getState().surfaces.map((surface) => surface.id)).toEqual(["attention"]);
+    expect(panel().surfaces.map((surface) => surface.id)).toEqual(["attention"]);
   });
 
   it("falls back to the last remaining tab when the active item closes", () => {
-    const { openItem, closeSurface } = useRightPanelStore.getState();
+    const { openItem, closeSurface } = panel();
     openItem(workspace("acme"), workItem("#50"));
     openItem(workspace("acme"), workItem("#51"));
     closeSurface(surfaceIdAt(1));
-    const state = useRightPanelStore.getState();
+    const state = panel();
     expect(state.surfaces).toEqual([item("acme", "#50")]);
     expect(state.active).toBe(surfaceIdAt(0));
   });
 
   it("keeps the active tab when a different item closes", () => {
-    const { openItem, setActive, closeSurface } = useRightPanelStore.getState();
+    const { openItem, setActive, closeSurface } = panel();
     openItem(workspace("acme"), workItem("#50"));
     openItem(workspace("acme"), workItem("#51"));
     const firstId = surfaceIdAt(0);
     setActive(firstId);
     closeSurface(surfaceIdAt(1));
-    expect(useRightPanelStore.getState().active).toBe(firstId);
+    expect(panel().active).toBe(firstId);
   });
 
   it("keeps only the selected tab when closing other tabs", () => {
-    const { closeOtherSurfaces, openItem, openTool } = useRightPanelStore.getState();
+    const { closeOtherSurfaces, openItem, openTool } = panel();
     openTool("attention");
     openTool("activity");
     openItem(workspace("acme"), workItem("#50"));
     closeOtherSurfaces("activity");
 
-    const state = useRightPanelStore.getState();
+    const state = panel();
     expect(state.surfaces.map((surface) => surface.id)).toEqual(["activity"]);
     expect(state.active).toBe("activity");
   });
 
   it("empties the panel without closing it when closing all tabs", () => {
-    const { closeAllSurfaces, openItem, openTool } = useRightPanelStore.getState();
+    const { closeAllSurfaces, openItem, openTool } = panel();
     openTool("attention");
     openItem(workspace("acme"), workItem("#50"));
     closeAllSurfaces();
 
-    const state = useRightPanelStore.getState();
+    const state = panel();
     expect(state.open).toBe(true);
     expect(state.surfaces).toEqual([]);
     expect(state.active).toBeNull();
   });
 
   it("toggling the panel clears the maximized state", () => {
-    const { toggleMaximized, togglePanel } = useRightPanelStore.getState();
+    const { toggleMaximized, togglePanel } = panel();
     toggleMaximized();
-    expect(useRightPanelStore.getState().maximized).toBe(true);
+    expect(panel().maximized).toBe(true);
     togglePanel();
-    const state = useRightPanelStore.getState();
+    const state = panel();
     expect(state.open).toBe(true);
     expect(state.maximized).toBe(false);
   });
 
   it("closing the panel resets open and maximized", () => {
-    const { openItem, toggleMaximized, togglePanel } = useRightPanelStore.getState();
+    const { openItem, toggleMaximized, togglePanel } = panel();
     openItem(workspace("acme"), workItem("#50"));
     toggleMaximized();
     togglePanel();
-    const state = useRightPanelStore.getState();
+    const state = panel();
     expect(state.open).toBe(false);
     expect(state.maximized).toBe(false);
   });
 
   it("persists assembled surfaces and active tab without panel state or run pins", () => {
-    const { openItem, openTool } = useRightPanelStore.getState();
+    const { openItem, openTool } = panel();
     openTool("attention");
     openItem(workspace("acme"), workItem("#50"), runId("run-1"));
 
-    const persisted = JSON.parse(window.localStorage.getItem("right-panel") ?? "");
+    const persisted = JSON.parse(storageEntries.get("right-panel") ?? "");
 
     expect(persisted).toEqual({
       state: {
@@ -249,17 +239,80 @@ describe("right-panel store", () => {
         ],
         active: surfaceIdAt(1),
       },
-      version: 0,
     });
 
-    useRightPanelStore.setState({ open: false, maximized: false, surfaces: [], active: null });
-    window.localStorage.setItem("right-panel", JSON.stringify(persisted));
-    useRightPanelStore.persist.rehydrate();
+    registry.reset();
 
-    const state = useRightPanelStore.getState();
+    const state = panel();
     expect(state.open).toBe(false);
     expect(state.maximized).toBe(false);
     expect(state.surfaces).toEqual([{ id: "attention", kind: "attention" }, item("acme", "#50")]);
     expect(state.active).toBe("item:acme:#50");
+  });
+});
+
+describe("restoring persisted surfaces", () => {
+  it("keeps the surfaces it recognises", () => {
+    const state = restore({
+      surfaces: [
+        { id: "terminal", kind: "terminal" },
+        {
+          id: "file:~/a/SKILL.md",
+          kind: "file",
+          path: "~/a/SKILL.md",
+          title: "SKILL.md",
+        },
+      ],
+      active: "terminal",
+    });
+    expect(state.surfaces.map((surface) => surface.kind)).toEqual(["terminal", "file"]);
+    expect(state.active).toBe("terminal");
+  });
+
+  it("canonicalizes a legacy file tab before the same path opens again", () => {
+    const path = "~/a/SKILL.md";
+    const state = restore({
+      surfaces: [
+        {
+          id: "file:plugin:skill-id",
+          kind: "file",
+          path,
+          title: "SKILL.md",
+        },
+        { id: "terminal", kind: "terminal" },
+      ],
+      active: "file:plugin:skill-id",
+    });
+
+    expect(state.surfaces.map((surface) => surface.id)).toEqual([`file:${path}`, "terminal"]);
+    expect(state.active).toBe(`file:${path}`);
+
+    state.openFile(path, "SKILL.md");
+    expect(panel().surfaces.map((surface) => surface.id)).toEqual([`file:${path}`, "terminal"]);
+  });
+
+  it("drops a surface kind it does not know", () => {
+    const state = restore({ surfaces: [{ id: "wat", kind: "wat" }], active: "wat" });
+    expect(state.surfaces).toEqual([]);
+    expect(state.active).toBeNull();
+  });
+
+  it("drops a file surface missing its fields", () => {
+    const state = restore({ surfaces: [{ id: "file:x", kind: "file" }], active: "file:x" });
+    expect(state.surfaces).toEqual([]);
+  });
+
+  it("survives surfaces that are not an array", () => {
+    const state = restore({ surfaces: "nope", active: 7 });
+    expect(state.surfaces).toEqual([]);
+    expect(state.active).toBeNull();
+  });
+
+  it("falls back to the last surface when the active id is stale", () => {
+    const state = restore({
+      surfaces: [{ id: "activity", kind: "activity" }],
+      active: "gone",
+    });
+    expect(state.active).toBe("activity");
   });
 });
