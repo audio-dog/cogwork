@@ -1,0 +1,27 @@
+packages/engine/src/github/client-issues.ts
+  s_d759a6f61d445b::t_35db499c1ba6b5 453-456
+packages/engine/src/github/host.ts
+  s_d759a6f61d445b::t_cbb040a451c035 20,466-478
+packages/engine/src/linear/client.ts
+  s_d759a6f61d445b::t_b00faeafc6e9c2 373-374
+packages/engine/src/linear/host.ts
+  s_d759a6f61d445b::t_7ec18f58b14d8b 15,398-409
+packages/engine/src/park-notice.ts
+  s_d759a6f61d445b::t_baba979f6be368 8,60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "50850a3c631aab6ebd492d592ec436fbff3ee883",
+  "prompts": {},
+  "sessions": {
+    "s_d759a6f61d445b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a02d2188-6497-44e8-9f88-112c17e956b7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
