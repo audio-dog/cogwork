@@ -1,26 +1,23 @@
+import { RegistryContext } from "@effect/atom-react";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { renderToStaticMarkup } from "react-dom/server";
-import { beforeEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
-import { useRightPanelStore } from "../store/right-panel";
+import { rightPanelAtom } from "../store/right-panel";
 import { RightPanel } from "./right-panel";
 
-const reset = () =>
-  useRightPanelStore.setState({
-    open: false,
-    maximized: false,
-    surfaces: [],
-    active: null,
-  });
-
 describe("RightPanel", () => {
-  beforeEach(reset);
-
   it("renders the tab strip in store order", () => {
-    const { openTool } = useRightPanelStore.getState();
+    const registry = AtomRegistry.make();
+    const { openTool } = registry.get(rightPanelAtom);
     openTool("attention");
     openTool("terminal");
 
-    const markup = renderToStaticMarkup(<RightPanel />);
+    const markup = renderToStaticMarkup(
+      <RegistryContext value={registry}>
+        <RightPanel />
+      </RegistryContext>,
+    );
 
     expect(markup.indexOf("Attention")).toBeLessThan(markup.indexOf("Terminal"));
   });
