@@ -1,0 +1,21 @@
+packages/engine/src/workflow-action-entry.test.ts
+  s_7efbfde54eb962::t_700e9388840477 3
+packages/engine/src/workflow-action-registry.ts
+  s_7efbfde54eb962::t_d3fcd57b2d7c1e 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "044b3955adc51b4710921148bd3bd52b27f2fab9",
+  "prompts": {},
+  "sessions": {
+    "s_7efbfde54eb962": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c2cfb934-edd9-44a7-875a-e5fd326a4771",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
