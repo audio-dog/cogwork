@@ -1,0 +1,27 @@
+packages/cursor-acp/FINDINGS.md
+  s_766d2d1bfcda38::t_0b82f6911c2fc0 148-177
+packages/cursor-acp/GLOSSARY.md
+  s_766d2d1bfcda38::t_22b33c31bd49aa 45,47
+packages/cursor-acp/src/fixtures/fake-cursor-agent.mjs
+  s_766d2d1bfcda38::t_9f3b5860197ea6 1,63-66
+packages/cursor-acp/src/harness-fixtures.ts
+  s_766d2d1bfcda38::t_358821695a4498 50
+packages/cursor-acp/src/harness.test.ts
+  s_766d2d1bfcda38::t_bf0893a99511a7 29-30,131,147,156,163-171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1581ae1b0f8d5dc181b4c4402063833c33e99ced",
+  "prompts": {},
+  "sessions": {
+    "s_766d2d1bfcda38": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ca15dc21-3f52-4bb7-aa99-e2ac7657a335",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
