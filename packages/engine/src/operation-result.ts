@@ -1,11 +1,13 @@
 import type { StructuredOutputCompleteValue } from "@cogwork/contracts";
+import * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
 import * as Data from "effect/Data";
+import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as SchemaIssue from "effect/SchemaIssue";
 
-import type { HarnessCapabilityProfile } from "./harness";
+import { type HarnessCapabilityProfile, HarnessError } from "./harness";
 
 const formatIssues = SchemaIssue.makeFormatterStandardSchemaV1();
 
@@ -13,6 +15,8 @@ type ResultIssue = ReturnType<typeof formatIssues>["issues"][number];
 type PathEntry = NonNullable<ResultIssue["path"]>[number];
 
 export type RefusedResult = Data.TaggedEnum<{
+  NoJsonValue: Record<never, never>;
+  NotJson: { readonly end: number; readonly follows: string };
   SchemaMismatch: { readonly issues: ReadonlyArray<ResultIssue> };
   ActionPlanRefused: { readonly message: string };
   PullRequestDeclined: { readonly reason: string };
@@ -34,16 +38,58 @@ const pathText = (path: ResultIssue["path"]) => path?.map(pathSegment).join("") 
 
 const issueText = ({ path, message }: ResultIssue) => `${pathText(path)}: ${message}`;
 
+const jsonToken = /"(?:[^"\\]|\\.)*"?|[{}[\]]/g;
+const depthChange: Record<string, number> = { "{": 1, "[": 1, "}": -1, "]": -1 };
+
+const objectEnd = (text: string, start: number) => {
+  const brackets = Array.from(text.slice(start).matchAll(jsonToken)).filter(
+    ([token]) => !token.startsWith('"'),
+  );
+  const depths = Arr.scan(brackets, 0, (depth, [token]) => depth + (depthChange[token] ?? 0));
+  const closing = brackets.find((_, position) => depths[position + 1] === 0);
+  return closing && start + closing.index + 1;
+};
+
+const jsonAfterObject = /^\s*[,:"\]{}]/;
+const followsLength = 16;
+
+const excerpt = (text: string) => {
+  const characters = Array.from(text.trimStart().replace(/\s+/g, " "));
+  const shown = characters.slice(0, followsLength).join("");
+  return characters.length > followsLength ? `${shown}…` : shown;
+};
+
+const readJsonText = (text: string): Result.Result<unknown, RefusedResult> => {
+  const start = text.indexOf("{", Math.max(text.indexOf("```json"), 0));
+  const end = start < 0 ? undefined : objectEnd(text, start);
+  if (end === undefined) return Result.fail(RefusedResult.NoJsonValue());
+  const after = text.slice(end);
+  if (jsonAfterObject.test(after))
+    return Result.fail(RefusedResult.NotJson({ end, follows: excerpt(after) }));
+  return Result.try({
+    try: (): unknown => JSON.parse(text.slice(start, end)),
+    catch: () => RefusedResult.NoJsonValue(),
+  });
+};
+
+const readResult = (
+  value: StructuredOutputCompleteValue | undefined,
+  structuredOutput: HarnessCapabilityProfile["structuredOutput"] | undefined,
+) => {
+  const readsText = value && structuredOutput === "prompt-and-parse";
+  return readsText ? readJsonText(value.raw) : Result.succeed(value?.object);
+};
+
 export const acceptOperationResult = <S extends Schema.ConstraintDecoder<unknown>>(input: {
   readonly event: { readonly value: StructuredOutputCompleteValue } | undefined;
   readonly schema: S;
-  readonly capabilities: HarnessCapabilityProfile | null;
+  readonly structuredOutput: HarnessCapabilityProfile["structuredOutput"] | undefined;
 }) =>
-  Result.mapError(
-    Schema.decodeUnknownResult(input.schema, { errors: "all", onExcessProperty: "error" })(
-      input.event?.value.object,
+  Result.flatMap(readResult(input.event?.value, input.structuredOutput), (candidate) =>
+    Result.mapError(
+      Schema.decodeUnknownResult(input.schema, { errors: "all", onExcessProperty: "error" })(candidate),
+      (error): RefusedResult => RefusedResult.SchemaMismatch({ issues: formatIssues(error.issue).issues }),
     ),
-    (error): RefusedResult => RefusedResult.SchemaMismatch({ issues: formatIssues(error.issue).issues }),
   );
 
 const plainFailures = [
@@ -62,7 +108,19 @@ export const failureDetail = (cause: Cause.Cause<unknown>) =>
 export const harnessStreamFailed = (cause: Cause.Cause<unknown>) =>
   RefusedResult.HarnessStreamFailed({ detail: failureDetail(cause) });
 
+const isHarnessError = Schema.is(HarnessError);
+
+export const retryableLaunchFailure = (cause: Cause.Cause<unknown>) => {
+  const failure = Option.getOrNull(Cause.findErrorOption(cause));
+  if (!isHarnessError(failure)) return null;
+  return failure.reason === "launch" && failure.retryable ? failure : null;
+};
+
 export const refusalForAgent = RefusedResult.$match({
+  NoJsonValue: () =>
+    "Your previous result held no valid JSON value. Return the complete result as one JSON object.",
+  NotJson: ({ end, follows }) =>
+    `Your previous result is not valid JSON. The object closes at position ${end}, and \`${follows}\` follows it. Put every key inside the one object.`,
   SchemaMismatch: ({ issues }) =>
     [
       "Your previous result did not match the result schema. Correct each issue below, then return the complete result again.",
@@ -77,6 +135,8 @@ export const refusalForAgent = RefusedResult.$match({
 });
 
 export const refusalResumesSession = RefusedResult.$match({
+  NoJsonValue: () => true,
+  NotJson: () => true,
   SchemaMismatch: () => true,
   ActionPlanRefused: () => false,
   PullRequestDeclined: () => false,
@@ -84,6 +144,9 @@ export const refusalResumesSession = RefusedResult.$match({
 });
 
 export const refusalForPerson = RefusedResult.$match({
+  NoJsonValue: () => "The agent's result held no valid JSON value.",
+  NotJson: ({ end, follows }) =>
+    `The agent's result is not valid JSON: the object closes at position ${end}, and \`${follows}\` follows it.`,
   SchemaMismatch: ({ issues }) =>
     `The agent's result did not match the Operation's result schema (${issues.map(issueText).join("; ")}).`,
   ActionPlanRefused: ({ message }) => `The engine could not act on the agent's result: ${message}.`,

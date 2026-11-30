@@ -4,8 +4,11 @@ import { matchesScheduledInstant } from "./clock-source";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import type { TriggerEvent, TriggerSource, TriggerSubscription } from "./trigger-source";
 
+export const failingTriggerFilters = (subscription: TriggerSubscription, event: TriggerEvent) =>
+  subscription.filters.filter((filter) => !event.passes?.includes(filter));
+
 export const passesTriggerFilters = (subscription: TriggerSubscription, event: TriggerEvent) =>
-  subscription.filters.every((filter) => event.passes?.includes(filter));
+  failingTriggerFilters(subscription, event).length === 0;
 
 export const addressedSubscriptions = (
   subscriptions: ReadonlyArray<TriggerSubscription>,

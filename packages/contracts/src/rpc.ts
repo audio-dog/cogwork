@@ -121,6 +121,20 @@ export const ResolveWatchTarget = Rpc.make("ResolveWatchTarget", {
   success: Schema.NullOr(RunId),
 });
 
+export class StartOverRefused extends Schema.TaggedError<StartOverRefused>()("StartOverRefused", {
+  reason: Schema.Literals(["not-a-tracker-item", "run-active"]),
+  message: TrimmedNonEmptyString,
+}) {}
+
+export const StartOverPreview = Schema.Struct({ runs: Schema.Natural });
+export type StartOverPreview = typeof StartOverPreview.Type;
+
+export const PreviewStartOver = Rpc.make("PreviewStartOver", {
+  payload: { item: WorkItemRef },
+  success: StartOverPreview,
+  error: Schema.Union([ControlStoreFailure, StartOverRefused]),
+});
+
 export const WatchActivity = Rpc.make("WatchActivity", {
   payload: { id: Schema.optional(RunId) },
   success: RunWatchItem,
@@ -198,6 +212,7 @@ export const DaemonQueries = RpcGroup.make(
   GetWorkflowCatalog,
   GetWorkflowTemplates,
   ListWorkflowOptions,
+  PreviewStartOver,
 ).middleware(PrincipalMiddleware);
 
 export class CancelRunError extends Schema.TaggedError<CancelRunError>()("CancelRunError", {
@@ -225,11 +240,6 @@ export const HandBack = Rpc.make("HandBack", {
   success: Schema.Void,
   error: WorkflowTouchpointFailure,
 });
-
-export class StartOverRefused extends Schema.TaggedError<StartOverRefused>()("StartOverRefused", {
-  reason: Schema.Literals(["not-a-tracker-item", "run-active"]),
-  message: TrimmedNonEmptyString,
-}) {}
 
 export const StartOver = Rpc.make("StartOver", {
   payload: { item: WorkItemRef },

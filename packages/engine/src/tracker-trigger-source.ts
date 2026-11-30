@@ -3,7 +3,12 @@ import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import type { IssueTrackerService, ListedTrackerItem, TrackerProse } from "./issue-tracker";
+import {
+  emptyTriggerRead,
+  type IssueTrackerService,
+  type ListedTrackerItem,
+  type TrackerProse,
+} from "./issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "./projector";
 import {
   catchUpParameter,
@@ -26,7 +31,13 @@ import {
   workspaceOptionReader,
   workspaceSubscriptions,
 } from "./provider-trigger-source";
-import { Recheck, type TriggerEvent, type TriggerSource, type TriggerSubscription } from "./trigger-source";
+import {
+  Recheck,
+  type TriggerEvent,
+  type TriggerHealthReport,
+  type TriggerSource,
+  type TriggerSubscription,
+} from "./trigger-source";
 import type { WorkflowArtifactStoreService } from "./workflow-artifact-store";
 
 type TrackerSystem = "github" | "linear";
@@ -72,12 +83,13 @@ const uniqueItems = (items: ReadonlyArray<ListedTrackerItem>) => [
   ...new Map(items.map((item) => [item.id, item])).values(),
 ];
 
+type TargetCursors = ReadonlyMap<string, number>;
+
 const modifiedSinceLowerBound = (
   cursor: number | undefined,
   occurrences: ReadonlyArray<TriggerSubscription>,
   now: number,
 ) => {
-  if (occurrences.length === 0) return undefined;
   const earliestCatchUp = Math.min(
     ...occurrences.map(({ parameters, catchUp }) => catchUpSince(parameters, catchUp?.since ?? now, now)),
   );
@@ -95,7 +107,7 @@ export const makeTrackerTriggerSource = (
   const issueFilters = [issueNotBlockedFilter(system)];
   const entries = trackerTriggerEntries(system);
   const conditionEntries = conditionEntryKeys(entries);
-  const pollingStream = makeProviderPollingStream(system);
+  const pollingStream = makeProviderPollingStream<TargetCursors>(system);
 
   const originCause = (workspace: WorkspaceId, id: WorkItemId) =>
     artifacts === null
@@ -173,49 +185,66 @@ export const makeTrackerTriggerSource = (
   });
 
   const readWorkspace = Effect.fn("TrackerTriggerSource.readWorkspace")(function* (
-    cursor: number | undefined,
+    cursors: TargetCursors,
     subscriptions: ReadonlyArray<TriggerSubscription>,
     workspace: RegisteredWorkspace,
     now: number,
   ) {
     const workspaceId = workspace.config.id;
     const selected = workspaceSubscriptions(workspaceId, subscriptions);
-    if (selected.length === 0) return { events: [], cursor: cursor ?? 0, workspace: workspaceId };
-    const since = modifiedSinceLowerBound(
-      cursor,
-      selected.filter(({ entry }) => !conditionEntries.has(entry)),
-      now,
-    );
+    if (selected.length === 0) return { events: [], cursors, failures: [], workspace: workspaceId };
+    const occurrences = selected.filter(({ entry }) => !conditionEntries.has(entry));
     const [changed, labelled] = yield* Effect.all([
-      since === undefined ? Effect.succeed([]) : issueTracker.openItemsChangedSince(workspace, since),
+      occurrences.length === 0
+        ? Effect.succeed(emptyTriggerRead)
+        : issueTracker.openItemsChangedSince(workspace, (target) =>
+            modifiedSinceLowerBound(cursors.get(target), occurrences, now),
+          ),
       Effect.forEach(labelsReadEveryPoll(conditionEntries, selected), (label) =>
         issueTracker.openItemsWithLabel(workspace, label),
       ),
     ]);
-    const events = yield* Effect.forEach(uniqueItems([...changed, ...labelled.flat()]), (item) =>
+    const triggerReads = [changed, ...labelled];
+    const items = triggerReads.flatMap(({ targets }) => targets.flatMap((target) => target.items));
+    const events = yield* Effect.forEach(uniqueItems(items), (item) =>
       isolateProviderItemRead(
         { source: system, workspace: workspaceId, item: item.id },
         eventsForItem(workspace, selected, item, now),
       ),
     );
-    return { events: events.flat(), cursor: providerCursorAfterRead(cursor, now), workspace: workspaceId };
+    return {
+      events: events.flat(),
+      cursors: new Map([
+        ...cursors,
+        ...changed.targets.map(
+          ({ target }) => [target, providerCursorAfterRead(cursors.get(target), now)] as const,
+        ),
+      ]),
+      failures: triggerReads.flatMap(({ failures }) =>
+        failures.map(({ target, error }) => `${target}: ${error.message} (workspace ${workspaceId})`),
+      ),
+      workspace: workspaceId,
+    };
   });
 
   const read = Effect.fn("TrackerTriggerSource.read")(function* (
     subscriptions: ReadonlyArray<TriggerSubscription>,
-    checkpoint: ProviderPollCheckpoint,
+    checkpoint: ProviderPollCheckpoint<TargetCursors>,
+    reportHealth: TriggerHealthReport | undefined,
   ) {
     const now = yield* Clock.currentTimeMillis;
     const state = yield* registry;
     const workspaces = state.workspaces.filter(({ config }) => config.issueTracker.type === system);
     const reads = yield* Effect.forEach(workspaces, (workspace) =>
-      readWorkspace(checkpoint.cursors.get(workspace.config.id), subscriptions, workspace, now),
+      readWorkspace(checkpoint.cursors.get(workspace.config.id) ?? new Map(), subscriptions, workspace, now),
     );
+    const failures = [...new Set(reads.flatMap(({ failures }) => failures))];
+    yield* reportHealth?.(failures.length === 0 ? null : failures.join("; ")) ?? Effect.void;
     return {
       events: reads.flatMap(({ events }) => events),
       cursors: new Map([
         ...checkpoint.cursors,
-        ...reads.map(({ workspace, cursor }) => [workspace, cursor] as const),
+        ...reads.map(({ workspace, cursors }) => [workspace, cursors] as const),
       ]),
     };
   });
@@ -243,7 +272,8 @@ export const makeTrackerTriggerSource = (
     options: [
       { system, readers: { label: workspaceOptionReader(system, registry, issueTracker.listLabels) } },
     ],
-    observe: (subscriptions) => pollingStream((checkpoint) => read(subscriptions, checkpoint)),
+    observe: (subscriptions, _readPort, reportHealth) =>
+      pollingStream((checkpoint) => read(subscriptions, checkpoint, reportHealth)),
     recheck,
   };
 };

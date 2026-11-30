@@ -6,7 +6,6 @@ import {
   RunId,
   type RunRecord,
   type WorkflowActionPlan,
-  type WorkflowRecord,
   WorkflowTouchpointFailure,
   workflowOperationResultSchema,
 } from "@cogwork/contracts";
@@ -25,11 +24,10 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
 import { Coordination, maxLineageHops } from "./coordination";
-import { Harness, HarnessError } from "./harness";
-import { acceptOperationResult, harnessStreamFailed } from "./operation-result";
+import { Harness } from "./harness";
+import { acceptOperationResult, harnessStreamFailed, retryableLaunchFailure } from "./operation-result";
 import { defaultRunBudget } from "./provider-runner";
 import { WorkspaceRegistry } from "./registry-service";
-import { resolveRunAccess } from "./run-access";
 import { actionPlanCompletion, RunCompletionRoute, stuckCompletion } from "./run-completion";
 import { type ManualCancellation, RunControl } from "./run-control";
 import { RunLedger } from "./run-ledger";
@@ -49,7 +47,8 @@ import { Workflows } from "./workflow";
 import { itemWorkspaceOf } from "./workflow-action-entry";
 import { executeWorkflowActionPlan } from "./workflow-action-plan";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
-import { operationKeyOf, parkedAdmission } from "./workflow-run-admission";
+import { admittedRunAccess } from "./workflow-run-access";
+import { operationKeyOf, parkedAdmission, startableOperation } from "./workflow-run-admission";
 import { type ClaimedWork, ClaimState, makeWorkflowRunAttempts, resendOf } from "./workflow-run-attempts";
 import { make as makeRunEngineTools } from "./workflow-run-engine-tools";
 import { makeWorkflowRunExecutionContext } from "./workflow-run-execution-context";
@@ -68,18 +67,6 @@ interface AdmissionExecutionState {
 
 const resumedLineageParentOf = (admission: TriggerAdmission, plan: WorkflowActionPlan) =>
   admission.event.key._tag === "FanOutChild" ? null : plan.attempt;
-
-const startableOperation = (
-  record: WorkflowRecord,
-  admission: TriggerAdmission,
-  operationId: TriggerAdmission["subscription"]["operation"],
-) => {
-  const document = record.publishedCopy;
-  const hasTrigger = document?.triggers.some(({ id }) => id === admission.subscription.trigger);
-  const operation = document?.operations.find(({ id }) => id === operationId);
-  if (!record.enabled || document === null || !hasTrigger || operation === undefined) return null;
-  return { document, operation };
-};
 
 export const make = Effect.gen(function* () {
   const workflows = yield* Workflows;
@@ -103,6 +90,7 @@ export const make = Effect.gen(function* () {
     skipNoLongerMatching,
     rejectPlan,
     refuseResult,
+    declineLaunch,
     refusePreparation,
     recoverClaimed,
     settleCompletion,
@@ -133,9 +121,6 @@ export const make = Effect.gen(function* () {
               Effect.andThen(settleInterrupted(claimed)),
             ),
       ).pipe(Effect.catchCause((cause) => Effect.logError("cancelled Run could not be parked", { cause })));
-
-  const accessPark = (admission: TriggerAdmission, error: HarnessError): ParkReason | null =>
-    error.retryable ? null : { _tag: "PlanRejected", reason: error.message, entry: admission.event.entry };
 
   const declineRun = (reason: RunPlanRejection) =>
     Effect.logDebug("Run Plan rejected", { reason }).pipe(Effect.map(() => "waiting" as const));
@@ -265,17 +250,10 @@ export const make = Effect.gen(function* () {
     });
     if (RunPlanResolution.$is("Rejected")(resolution)) return yield* declineRun(resolution.reason);
     const { plan, toolNeeds } = resolution;
-    const access = yield* resolveRunAccess(plan.sandbox, workspace).pipe(
-      Effect.catchTag("HarnessError", Effect.succeed),
-    );
-    if (Schema.is(HarnessError)(access)) {
-      return yield* refusePreparation(
-        admission,
-        claimed,
-        preparing,
-        access.message,
-        accessPark(admission, access),
-      );
+    const access = yield* admittedRunAccess(admission, plan.sandbox, workspace);
+    if (Result.isFailure(access)) {
+      const { message, park } = access.failure;
+      return yield* refusePreparation(admission, claimed, preparing, message, park);
     }
     const run: RunRecord = {
       id,
@@ -302,16 +280,19 @@ export const make = Effect.gen(function* () {
     const runOwnsWorktree = workspace !== null && prepared.checkout.branch !== null;
     const runWorktree = runOwnsWorktree ? { workspace, path: prepared.checkout.path } : null;
     const engineTools = yield* runEngineTools(toolNeeds, toolWorkspaces, runWorktree);
+    const harnessStarted = yield* Ref.make(false);
     const eventsExit = yield* harness
       .run({
         plan,
         session: prepared.session,
         mcpCredentials: new Map(),
-        access,
+        access: access.success,
         engineTools: engineTools.tools,
       })
       .pipe(
-        Stream.tap((event) => recorder.record(run, event)),
+        Stream.tap((event) =>
+          recorder.record(run, event).pipe(Effect.andThen(Ref.set(harnessStarted, true))),
+        ),
         Stream.filter(agUiIsStructuredOutputComplete),
         Stream.runLast,
         Effect.timeout(defaultRunBudget(operation.permissionProfile)),
@@ -319,13 +300,15 @@ export const make = Effect.gen(function* () {
       );
     if (Exit.isFailure(eventsExit)) {
       yield* recorder.record(run, failedTerminal);
+      const precondition = (yield* Ref.get(harnessStarted)) ? null : retryableLaunchFailure(eventsExit.cause);
+      if (precondition) return yield* declineLaunch(claimed, run.id, precondition);
       return yield* refuseResult(admission, claimed, accepted, harnessStreamFailed(eventsExit.cause));
     }
 
     const decoded = acceptOperationResult({
       event: Option.getOrUndefined(eventsExit.value),
       schema: resultSchema,
-      capabilities: harness.capabilities(selectedHarness),
+      structuredOutput: harness.capabilities(selectedHarness)?.structuredOutput,
     });
     if (Result.isFailure(decoded)) return yield* refuseResult(admission, claimed, accepted, decoded.failure);
 

@@ -7,6 +7,7 @@ import * as Stream from "effect/Stream";
 
 import { RunLedger, RunLedgerError, type RunLedgerService } from "./run-ledger";
 import {
+  laterSession,
   layerMemory,
   otherWorkItem,
   record,
@@ -14,6 +15,7 @@ import {
   runId,
   runPlan,
   session,
+  sessionRecord,
   workItem,
   workspace,
 } from "./run-ledger-fixtures";
@@ -224,6 +226,41 @@ describe("RunLedger (memory)", () => {
         yield* ledger.insertRun(record("other", 1000, { workItem: otherWorkItem }));
         assert.isNull(yield* ledger.latestRunForItem(workspace, workItem));
       }),
+    );
+  });
+  it.layer(layerMemory)((it) => {
+    it.effect(
+      "deletes an item's Runs, Run plans, Run events, and unshared Sessions and keeps other items",
+      () =>
+        Effect.gen(function* () {
+          const ledger = yield* RunLedger;
+          const event = { seq: 0, type: "RUN_STARTED", name: null, data: "{}", atMillis: 1001 };
+          yield* ledger.insertSession(sessionRecord());
+          yield* ledger.insertSession(sessionRecord({ id: laterSession }));
+          yield* ledger.acceptRun(record("item-own", 1000, { session: laterSession }), runPlan("item-own"));
+          yield* ledger.acceptRun(record("item-shared", 1100, { session }), runPlan("item-shared"));
+          yield* ledger.appendEvent(runId("item-own"), event);
+          yield* ledger.acceptRun(
+            record("other", 1200, { workItem: otherWorkItem, session }),
+            runPlan("other"),
+          );
+          yield* ledger.appendEvent(runId("other"), event);
+
+          assert.strictEqual((yield* ledger.runsForItem(workspace, workItem)).length, 2);
+          yield* ledger.deleteRunsForItem(workspace, workItem);
+
+          assert.deepStrictEqual(yield* ledger.runsForItem(workspace, workItem), []);
+          assert.isNull(yield* ledger.getRunPlan(runId("item-own")));
+          assert.deepStrictEqual(yield* ledger.events(runId("item-own")).pipe(Stream.runCollect), []);
+          assert.isNull(yield* ledger.getSession(laterSession));
+          assert.deepStrictEqual(
+            (yield* ledger.runsForItem(workspace, otherWorkItem)).map((run) => run.id),
+            [runId("other")],
+          );
+          assert.isNotNull(yield* ledger.getRunPlan(runId("other")));
+          assert.strictEqual((yield* ledger.events(runId("other")).pipe(Stream.runCollect)).length, 1);
+          assert.isNotNull(yield* ledger.getSession(session));
+        }),
     );
   });
 });

@@ -80,7 +80,7 @@ describe("daemon composition WatchEvents", () => {
 
       assert.deepStrictEqual(
         seed.map(({ queue }) => queue),
-        [{ queued: [] }],
+        [{ queued: [], waiting: [] }],
       );
     }).pipe(Effect.provide(testLayer()), Effect.scoped),
   );

@@ -1,5 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 
+import { SessionId, WorkItemId } from "@cogwork/contracts";
 import { RunLedger } from "@cogwork/engine";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, layer } from "@effect/vitest";
@@ -27,6 +28,7 @@ import {
   runId,
   runPlan,
   session,
+  sessionRecord,
   TestStorePath,
   triageWorkflow,
   workspace,
@@ -379,6 +381,53 @@ describe("sqlite RunLedger", () => {
         const ledger = yield* RunLedger.CoreRunLedger;
         assert.isNull(yield* ledger.resolveWatchTarget(missingResolveItem));
       }),
+    );
+
+    it.effect(
+      "deletes an item's Runs, Run plans, Run events, and unshared Sessions and keeps other items",
+      () =>
+        Effect.gen(function* () {
+          const ledger = yield* RunLedger.CoreRunLedger;
+          const startedOver = WorkItemId.make("#505");
+          const kept = WorkItemId.make("#606");
+          const ownSession = SessionId.make("sess-start-over-own");
+          const sharedSession = SessionId.make("sess-start-over-shared");
+          const event = { seq: 0, type: "RUN_STARTED", name: null, data: "{}", atMillis: 1001 };
+          yield* ledger.insertSession(sessionRecord({ id: ownSession }));
+          yield* ledger.insertSession(sessionRecord({ id: sharedSession }));
+          yield* ledger.acceptRun(
+            record("start-over-own", 1000, { workItem: startedOver, session: ownSession }),
+            runPlan("start-over-own"),
+          );
+          yield* ledger.acceptRun(
+            record("start-over-shared", 1100, { workItem: startedOver, session: sharedSession }),
+            runPlan("start-over-shared"),
+          );
+          yield* ledger.appendEvent(runId("start-over-own"), event);
+          yield* ledger.acceptRun(
+            record("start-over-kept", 1200, { workItem: kept, session: sharedSession }),
+            runPlan("start-over-kept"),
+          );
+          yield* ledger.appendEvent(runId("start-over-kept"), event);
+
+          assert.strictEqual((yield* ledger.runsForItem(workspace, startedOver)).length, 2);
+          yield* ledger.deleteRunsForItem(workspace, startedOver);
+
+          assert.deepStrictEqual(yield* ledger.runsForItem(workspace, startedOver), []);
+          assert.isNull(yield* ledger.getRunPlan(runId("start-over-own")));
+          assert.deepStrictEqual(yield* ledger.events(runId("start-over-own")).pipe(Stream.runCollect), []);
+          assert.isNull(yield* ledger.getSession(ownSession));
+          assert.deepStrictEqual(
+            (yield* ledger.runsForItem(workspace, kept)).map((run) => run.id),
+            [runId("start-over-kept")],
+          );
+          assert.isNotNull(yield* ledger.getRunPlan(runId("start-over-kept")));
+          assert.strictEqual(
+            (yield* ledger.events(runId("start-over-kept")).pipe(Stream.runCollect)).length,
+            1,
+          );
+          assert.isNotNull(yield* ledger.getSession(sharedSession));
+        }),
     );
   });
 });
