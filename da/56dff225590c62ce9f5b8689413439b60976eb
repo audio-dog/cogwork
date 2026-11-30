@@ -1,0 +1,19 @@
+packages/cursor-acp/src/harness-registry.test.ts
+  s_1f2738061eae71::t_a882a10404c439 3,7,9,15-33,71-98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "da56dff225590c62ce9f5b8689413439b60976eb",
+  "prompts": {},
+  "sessions": {
+    "s_1f2738061eae71": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4f72cfc0-0e9a-4c79-9021-585c939d6870",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
