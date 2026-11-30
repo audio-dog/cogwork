@@ -1,0 +1,37 @@
+packages/cursor-acp/src/harness-telemetry.test.ts
+  s_6c08dbcbbdff74::t_17f4d0f467308a 1-154
+packages/cursor-acp/src/harness.test.ts
+  s_6c08dbcbbdff74::t_17f4d0f467308a 1-2,12-20
+packages/cursor-acp/src/harness-registry.test.ts
+  s_6c08dbcbbdff74::t_17f4d0f467308a 1-119
+packages/cursor-acp/src/harness.ts
+  s_7efbfde54eb962::t_6fe7cf85e2ef59 188
+packages/cursor-acp/src/harness-fixtures.ts
+  s_6c08dbcbbdff74::t_17f4d0f467308a 1-100
+packages/cursor-acp/src/harness-projection.test.ts
+  s_6c08dbcbbdff74::t_17f4d0f467308a 1-241
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7f60ec90f9c6d86ed20bbfb3f4e33375eab2b413",
+  "prompts": {},
+  "sessions": {
+    "s_6c08dbcbbdff74": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d212855e-1f6a-498f-bd56-d8707d7520b5",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7efbfde54eb962": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c2cfb934-edd9-44a7-875a-e5fd326a4771",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
