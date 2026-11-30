@@ -59,6 +59,7 @@ const responseContent = (sessionParams, prompt) => {
       NODE_EXTRA_CA_CERTS: process.env.NODE_EXTRA_CA_CERTS ?? null,
     },
     hasCursorApiKey: process.env.CURSOR_API_KEY !== undefined,
+    hasGhToken: process.env.GH_TOKEN !== undefined,
   });
 };
 

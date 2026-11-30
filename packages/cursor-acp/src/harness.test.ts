@@ -141,6 +141,44 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
   );
 
   it.effect(
+    "gives the Cursor agent GH_TOKEN only from a github grant, never from the host",
+    () =>
+      withCursorEnvironment(
+        Effect.gen(function* () {
+          const checkout = yield* Effect.acquireRelease(
+            Effect.promise(() => localProcessSandbox({}).create({})),
+            (sandbox) => Effect.promise(() => sandbox.destroy()),
+          );
+          const base = request(checkout.id);
+          const ungranted = {
+            ...base,
+            plan: new RunPlan({ ...base.plan, structuredOutput: null }),
+          } satisfies Harness.HarnessRequest;
+          const granted = {
+            ...ungranted,
+            access: { ...base.access, secrets: new Map([["GH_TOKEN", Redacted.make("granted-gh-token")]]) },
+          } satisfies Harness.HarnessRequest;
+          const runner = cursorRunner({ name: cursorName, agentBin: `node ${fakeCursorAgent} --observe` });
+          const observe = (harnessRequest: Harness.HarnessRequest) =>
+            Stream.runCollect(runner.run(harnessRequest)).pipe(
+              Effect.map((events) =>
+                decodeObservation(
+                  Array.from(events)
+                    .filter(AgUiEvent.guards.TEXT_MESSAGE_CONTENT)
+                    .map(({ delta }) => delta ?? "")
+                    .join(""),
+                ),
+              ),
+            );
+
+          assert.isFalse((yield* observe(ungranted)).hasGhToken);
+          assert.isTrue((yield* observe(granted)).hasGhToken);
+        }),
+      ),
+    30_000,
+  );
+
+  it.effect(
     "refuses a stale model at dispatch",
     () =>
       Effect.gen(function* () {

@@ -41,6 +41,16 @@ _Avoid_: Permission prompt, silent downgrade, read-only claim, refuse-everything
 The local-process provider sets the checkout working directory and scrubs environment variables. It is a trusted Runtime Host boundary, not a container, Sandbox, or worktree-confinement mechanism.
 _Avoid_: Container, isolated Sandbox
 
+**Run access projection**:
+How Cursor receives the engine's [Run access](../engine/GLOSSARY-sandbox.md). `GH_TOKEN` reaches the Cursor agent only as a Workspace secret from a `github` grant. Cursor's inherited environment does not include `GH_TOKEN`, so a token in the daemon's environment never reaches the agent. `HOME` is inherited, so a `gh` login that the host stores stays readable to the agent.
+
+Cursor declares `policyFidelity` `none` for network and for commands:
+
+- **Network**: the Runtime Host process is not a network Sandbox. The allowed domains do not limit what the Cursor agent can reach.
+- **Commands**: the Cursor CLI has native deny rules: `Shell(<glob>)` entries in `permissions.deny`. Cursor checks them before it asks for permission, with the same anchored `*` glob as the Sandbox policy. But Cursor reads them only from the global `cli-config.json` or from a `.cursor/cli.json` file in the checkout, and no `agent acp` flag or ACP field carries them. A Run writes neither file. The global file is the human's own Cursor configuration. A file in the checkout changes the driven repo, and the agent can edit or commit it, which is the defect that #877 fixed for `AGENTS.md`. Cursor also matches each command of a pipeline separately, so a hard-deny rule that spans a pipe (`*curl*|*sh*`) can never match. So Cursor does not enforce the Run's command rules, and the hard-deny list is included.
+
+_Avoid_: Cursor-enforced deny list, network Sandbox
+
 **Token-usage estimate**:
 The best-guess `usage` this adapter attaches to a run's terminal event because Cursor's ACP mode reports no real token counts (see [FINDINGS.md](./FINDINGS.md) Q2 — the prompt response is `{stopReason}`, no `usage`; the counts exist only in the CLI's non-ACP `--print --output-format json` mode). The descriptor's usage estimator folds the streamed assistant + reasoning text and, when the real `RUN_FINISHED` carries no `usage`, fills one in at `chars/4` over the prompt plus that streamed text, flagged `estimated`. The flag rides the whole ledger and both surfaces (`cogwork runs` prints `tokens=~N`; the desktop drill-in marks it with a tooltip) so a rough number is never mistaken for a metered one. Because it undercounts, the follow-up resume policy ignores it — only metered usage can trip the resume token cap. It undercounts the system prompt, tools, and resumed server-side context the harness can't see; the day Cursor adds `usage` to the ACP response the real counts flow through untouched (`@tanstack/ai-acp` already forwards them) and this estimate steps aside.
 _Avoid_: Metered usage, billing tokens, exact cost
