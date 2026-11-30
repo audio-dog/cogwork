@@ -1,0 +1,89 @@
+CODING_STANDARDS.md
+  s_cef2761e990efa::t_d82c8108251863 34-35
+apps/desktop/src/renderer/src/components/attention-board-card.tsx
+  s_cef2761e990efa::t_8ccbf1c165e5d0 12,17,21
+apps/desktop/src/renderer/src/components/feed.tsx
+  s_cef2761e990efa::t_5d333dfa403545 8,21,447
+apps/desktop/src/renderer/src/components/harness-alerts.tsx
+  s_cef2761e990efa::t_3d6f2047a72fba 12,17,44,58
+apps/desktop/src/renderer/src/components/nav-sidebar.tsx
+  s_cef2761e990efa::t_36c1d42a8be0aa 25,27,47,113
+apps/desktop/src/renderer/src/components/open-item-field.tsx
+  s_42146de97939fa::t_69de0690f230ef 13,19,24
+apps/desktop/src/renderer/src/components/operation-outcomes-actions.tsx
+  s_cef2761e990efa::t_72ef340de5e6bd 1-264
+apps/desktop/src/renderer/src/components/operation-outcomes-context.tsx
+  s_cef2761e990efa::t_9208c886f19759 1-123
+apps/desktop/src/renderer/src/components/operation-outcomes.tsx
+  s_cef2761e990efa::t_8b51204a95cf74 24,27,29-30,32-37
+apps/desktop/src/renderer/src/components/workflow-catalog-menu.tsx
+  s_cef2761e990efa::t_a3e337ee0c9996 68-71,346-362,387
+apps/desktop/src/renderer/src/components/workflow-editor-operations.tsx
+  s_cef2761e990efa::t_7651471023a1af 44-45
+apps/desktop/src/renderer/src/components/workflow-editor.tsx
+  s_cef2761e990efa::t_12650325b015a3 56,384-387
+apps/desktop/src/renderer/src/daemon/atoms.ts
+  s_cef2761e990efa::t_0d53f0d9367865 59,65
+apps/desktop/src/renderer/src/features/activity-session.tsx
+  s_cef2761e990efa::t_14c5cb17fa2531 20,438-443,501,503
+apps/desktop/src/renderer/src/features/use-daemon-limit.ts
+  s_cef2761e990efa::t_b56ab18d206ab1 3,10,12,14
+apps/desktop/src/renderer/src/main.tsx
+  s_cef2761e990efa::t_fe7a79f5b8cae0 2
+apps/desktop/src/renderer/src/routes/settings/appearance.tsx
+  s_cef2761e990efa::t_70a9369752e0e4 1
+apps/desktop/src/renderer/src/store/chrome.ts
+  s_cef2761e990efa::t_103d8e6f7fe3e9 2,9
+apps/desktop/src/renderer/src/store/harness-alerts.ts
+  s_cef2761e990efa::t_d6898408b62d74 1-3,5,7-12
+configs/lint/oxlint-plugin/index.ts
+  s_cef2761e990efa::t_43b13f8ac4bdce 5-6,10-15
+configs/lint/oxlint-plugin/rules/no-native-button-mismatch.ts
+  s_cef2761e990efa::t_942124d5622dc1 1,9-10,12,22-124,127-157,159
+configs/lint/oxlint-plugin/rules/no-select-without-items.ts
+  s_cef2761e990efa::t_7c591d4b7e377c 1-61
+configs/lint/tests/fixtures/no-native-button-mismatch-button/invalid-example.tsx
+  s_cef2761e990efa::t_92ec07aee90a6e 1-6
+configs/lint/tests/fixtures/no-native-button-mismatch-button/valid-example.tsx
+  s_cef2761e990efa::t_a38b51f942c777 1-9
+configs/lint/tests/rules.test.mjs
+  s_cef2761e990efa::t_45c62eb8c684f2 188,233,241,270-296,339-347,351-352,363-367
+oxlint.config.ts
+  s_cef2761e990efa::t_316e57a18b5370 19-20,61-83
+packages/cursor-acp/src/harness.ts
+  s_cef2761e990efa::t_f6f7930c401e1f 269,273,277-278
+packages/engine/src/control-store-boot.ts
+  s_cef2761e990efa::t_bdf01e69b4b694 1-294
+packages/engine/src/control-store-rows.ts
+  s_cef2761e990efa::t_b30a37af9af252 1-357
+packages/engine/src/control-store.ts
+  s_cef2761e990efa::t_39a215b400d0e3 26-51
+packages/ui/src/components/theme-provider.tsx
+  s_cef2761e990efa::t_da490f888f98fc 136-137,211
+packages/ui/src/hooks/use-mobile.ts
+  s_cef2761e990efa::t_0ab7ae8fb62fbe 1,4,6-10,12,14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e201c8b44c744b4ad1d7dc307860f7b7a8398f23",
+  "prompts": {},
+  "sessions": {
+    "s_42146de97939fa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1cbbacd9-7e56-4cde-bd4c-9a9130b496ac",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_cef2761e990efa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8295ccaf-84ca-41fa-b984-5bb0743a9821",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
