@@ -9,5 +9,9 @@ to `src/` without the tests.
 
 ## Local deviations
 
-None in the copied files. Oxfmt and Biome ignore this directory, so the copy stays byte-identical to
-upstream.
+The `require-readable-spacing` rule is removed: `rules/require-readable-spacing.ts`, its
+registration in `index.ts`, and `vendor/eslint-stylistic/`, which only that rule uses. The rule adds
+a blank-line policy, and spacing stays with the Oxfmt defaults.
+
+The other files are byte-identical to upstream. Oxfmt and Biome ignore this directory, so they stay
+that way.
