@@ -227,12 +227,15 @@ export const make = Effect.gen(function* () {
     });
   });
 
+  const reportHealthOf = (source: TriggerSource) => (message: string | null) =>
+    setHealth(source.id, "observing", message);
+
   const observe = (
     source: TriggerSource,
     subscriptions: ReadonlyArray<TriggerSubscription>,
     fingerprint: string,
   ) =>
-    source.observe(subscriptions, sweepReadPort).pipe(
+    source.observe(subscriptions, sweepReadPort, reportHealthOf(source)).pipe(
       Stream.runForEach((event) =>
         decodeTriggerEvent(event).pipe(
           Effect.matchEffect({
