@@ -21,7 +21,7 @@ import { TestClock } from "effect/testing";
 
 import { makeControlStoreCoordination } from "./coordination-control-store";
 import { GitError } from "./git";
-import { IssueTrackerError } from "./issue-tracker";
+import { IssueTracker, IssueTrackerError } from "./issue-tracker";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import * as RunControl from "./run-control";
 import { RunLedger } from "./run-ledger";
@@ -125,9 +125,28 @@ const sourceControlLayer = (closeFailure: IssueTrackerError | null) =>
     })),
   ).pipe(Layer.provideMerge(SourceControlCalls.layer));
 
+class ParkNoticeDeletes extends Context.Service<ParkNoticeDeletes, Ref.Ref<ReadonlyArray<string>>>()(
+  "@cogwork/engine/start-over.test/ParkNoticeDeletes",
+) {
+  static readonly layer = Layer.effect(ParkNoticeDeletes, Ref.make<ReadonlyArray<string>>([]));
+}
+
+const issueTrackerLayer = (deleteFailure: IssueTrackerError | null) =>
+  Layer.unwrap(
+    Effect.map(ParkNoticeDeletes, (deletes) =>
+      Layer.mock(IssueTracker, {
+        deleteParkNotices: (_workspace, itemId) =>
+          deleteFailure === null
+            ? Ref.update(deletes, (all) => [...all, itemId])
+            : Effect.fail(deleteFailure),
+      }),
+    ),
+  ).pipe(Layer.provideMerge(ParkNoticeDeletes.layer));
+
 const layerWith = (
   git: Parameters<typeof recordedManagerLayer>[0],
   closeFailure: IssueTrackerError | null = null,
+  parkNoticeFailure: IssueTrackerError | null = null,
 ) =>
   Layer.mergeAll(
     actionPlanStoreLayer.pipe(Layer.provideMerge(temporaryControlStoreLayer)),
@@ -143,6 +162,7 @@ const layerWith = (
     recordedManagerLayer(git),
     artifactStoreLayer,
     sourceControlLayer(closeFailure),
+    issueTrackerLayer(parkNoticeFailure),
   );
 
 const testLayer = layerWith(itemGit);
@@ -232,11 +252,11 @@ const emptyCounts = Object.fromEntries(itemTables.map((table) => [table, 0]));
 
 describe("startOver", () => {
   it.effect.each([
-    { item: issue, deletedBranches: [itemBranch] },
-    { item: pullRequest, deletedBranches: [] },
+    { item: issue, deletedBranches: [itemBranch], parkNoticeDeletes: [issue.id] },
+    { item: pullRequest, deletedBranches: [], parkNoticeDeletes: [] },
   ])(
-    "deletes the $item._tag's records, Runs, and the local branches it owns, and keeps other items",
-    ({ item, deletedBranches }) =>
+    "deletes the $item._tag's records, Runs, park notices, and the local branches it owns, and keeps other items",
+    ({ item, deletedBranches, parkNoticeDeletes }) =>
       Effect.gen(function* () {
         yield* seed(item);
         yield* seed(otherIssue);
@@ -248,6 +268,7 @@ describe("startOver", () => {
         assert.strictEqual(yield* runCountOf(item), 0);
         assert.strictEqual(yield* runCountOf(otherIssue), 1);
         assert.deepStrictEqual(yield* Ref.get((yield* WorktreeRecorder).deletedBranches), deletedBranches);
+        assert.deepStrictEqual(yield* Ref.get(yield* ParkNoticeDeletes), parkNoticeDeletes);
         const coordination = yield* makeControlStoreCoordination;
         assert.strictEqual(yield* coordination.observe(item, "revision-1", { _tag: "Unknown" }), "moved");
         assert.strictEqual((yield* coordination.read(item)).gate(operation)._tag, "Open");
@@ -417,6 +438,21 @@ describe("startOver", () => {
     }).pipe(
       Effect.provide(
         layerWith(itemGit, new IssueTrackerError({ reason: "unavailable", message: "GitHub is down" })),
+      ),
+    ),
+  );
+
+  it.effect("deletes the item's records when the tracker cannot delete its park notices", () =>
+    Effect.gen(function* () {
+      yield* seed(issue);
+
+      yield* startOver({ item: issue });
+
+      assert.deepStrictEqual(yield* rowCounts(issue), emptyCounts);
+      assert.strictEqual(yield* runCountOf(issue), 0);
+    }).pipe(
+      Effect.provide(
+        layerWith(itemGit, null, new IssueTrackerError({ reason: "unavailable", message: "GitHub is down" })),
       ),
     ),
   );
