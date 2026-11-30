@@ -1,0 +1,19 @@
+packages/engine/operating-instructions/follow-up-agent/INSTRUCTIONS.md
+  s_0f721bbb55d216::t_1f1571bafe2469 39-41,46,50,93,104-105,110-117,122,124,136,138,140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "67553b6936150b7bdc8a208fd3ef46333031ed63",
+  "prompts": {},
+  "sessions": {
+    "s_0f721bbb55d216": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e9e59d30-a186-4910-9347-7117ef54e9b4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
