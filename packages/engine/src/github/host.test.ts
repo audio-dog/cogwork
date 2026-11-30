@@ -194,12 +194,12 @@ describe("GitHub issue listing", () => {
 });
 
 describe("GitHub park notices", () => {
-  it.effect("deletes only the comments that carry a park notice marker", () =>
+  it.effect("deletes only Cogwork's comments that carry a park notice marker", () =>
     Effect.gen(function* () {
       const deleted: Array<number> = [];
-      const comment = (id: number, body: string): RawIssueComment => ({
+      const comment = (id: number, body: string, authorLogin = "cogwork-bot"): RawIssueComment => ({
         id,
-        authorLogin: "cogwork-bot",
+        authorLogin,
         authorAssociation: "MEMBER",
         body,
         createdAtMillis: id,
@@ -207,7 +207,8 @@ describe("GitHub park notices", () => {
       const client = yield* GitHubClient.pipe(
         Effect.provide(
           Layer.mock(GitHubClient, {
-            listAllComments: () =>
+            authenticatedLogin: () => Effect.succeed("cogwork-bot"),
+            listTriggerComments: () =>
               Effect.succeed([
                 comment(
                   1,
@@ -222,6 +223,11 @@ describe("GitHub park notices", () => {
                 comment(
                   5,
                   "Cogwork stopped work.\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A2000 -->",
+                ),
+                comment(
+                  6,
+                  "Quoting it:\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A1000 -->",
+                  "maintainer",
                 ),
               ]),
             deleteComment: (_repo, commentId) => Effect.sync(() => deleted.push(commentId)),

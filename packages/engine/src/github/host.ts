@@ -469,9 +469,14 @@ export const makeIssueActions = (client: GitHubClientService) => {
     ) {
       const repo = yield* target(workspace);
       const number = yield* issueNumberOf(id);
-      const comments = yield* client.listAllComments(repo, number);
+      const { comments, actor } = yield* Effect.all(
+        { comments: client.listTriggerComments(repo, number), actor: client.authenticatedLogin(repo) },
+        { concurrency: "unbounded" },
+      );
       yield* Effect.forEach(
-        comments.filter(({ body }) => wireCodec.scan(body).some(isParkNoticeMarker)),
+        comments.filter(
+          ({ authorLogin, body }) => authorLogin === actor && wireCodec.scan(body).some(isParkNoticeMarker),
+        ),
         (comment) => client.deleteComment(repo, comment.id),
         { discard: true },
       );

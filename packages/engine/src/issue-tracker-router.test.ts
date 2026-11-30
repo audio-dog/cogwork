@@ -295,7 +295,8 @@ describe("routed park notice deletes", () => {
           routedLayer.pipe(
             Layer.provide([
               Layer.mock(GitHubClient, {
-                listAllComments: () =>
+                authenticatedLogin: () => Effect.succeed("cogwork-bot"),
+                listTriggerComments: () =>
                   Effect.succeed([
                     {
                       id: 11,
@@ -308,7 +309,8 @@ describe("routed park notice deletes", () => {
                 deleteComment: (_repo, commentId) => Effect.sync(() => deleted.push(`github ${commentId}`)),
               }),
               Layer.mock(LinearClient, {
-                readProse: () =>
+                authenticatedUserId: () => Effect.succeed("cogwork-app"),
+                readTriggerProse: () =>
                   Effect.succeed({
                     body: "",
                     comments: [

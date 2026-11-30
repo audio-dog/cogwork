@@ -400,9 +400,14 @@ export const makeIssueActions = (client: LinearClientService) => {
       id: WorkItemId,
     ) {
       const target = yield* targetForIssue(workspace, id);
-      const { comments } = yield* client.readProse(target, id);
+      const { prose, actor } = yield* Effect.all(
+        { prose: client.readTriggerProse(target, id), actor: client.authenticatedUserId(target) },
+        { concurrency: "unbounded" },
+      );
       yield* Effect.forEach(
-        comments.filter(({ body }) => wireCodec.scan(body).some(isParkNoticeMarker)),
+        prose.comments.filter(
+          ({ authorId, body }) => authorId === actor && wireCodec.scan(body).some(isParkNoticeMarker),
+        ),
         (comment) => client.deleteComment(target, comment.id),
         { discard: true },
       );

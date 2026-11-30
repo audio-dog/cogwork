@@ -175,12 +175,12 @@ describe("Linear reads over several teams", () => {
 });
 
 describe("Linear park notices", () => {
-  it.effect("deletes only the comments that carry a park notice marker", () =>
+  it.effect("deletes only Cogwork's comments that carry a park notice marker", () =>
     Effect.gen(function* () {
       const deleted: Array<string> = [];
-      const comment = (id: string, body: string) => ({
+      const comment = (id: string, body: string, authorId = "cogwork-app") => ({
         id,
-        authorId: "cogwork-app",
+        authorId,
         authorAssociation: "NONE" as const,
         body,
         createdAtMillis: 1,
@@ -188,7 +188,8 @@ describe("Linear park notices", () => {
       const client = yield* LinearClient.pipe(
         Effect.provide(
           Layer.mock(LinearClient, {
-            readProse: () =>
+            authenticatedUserId: () => Effect.succeed("cogwork-app"),
+            readTriggerProse: () =>
               Effect.succeed({
                 body: "",
                 comments: [
@@ -202,6 +203,11 @@ describe("Linear park notices", () => {
                   comment(
                     "e",
                     "Cogwork stopped work.\n\ncogwork:write key=park%3Aissue%3Alin%3AAUD-7%3A2000",
+                  ),
+                  comment(
+                    "f",
+                    "Quoting it:\n\ncogwork:write key=park%3Aissue%3Alin%3AAUD-7%3A1000",
+                    "maintainer",
                   ),
                 ],
               }),
