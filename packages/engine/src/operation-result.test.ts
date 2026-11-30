@@ -48,6 +48,14 @@ describe("acceptOperationResult", () => {
       name: "prose with an array index after the object",
       raw: `${json}That task was a search for the source of \`rules[0]\`.`,
     },
+    {
+      name: "prose with a brace before a fenced block",
+      raw: `I fixed \`{ end }\` in the parser. The result:\n\n${fence}json\n${indented}\n${fence}`,
+    },
+    {
+      name: "prose with a brace after a fenced block",
+      raw: `${fence}json\n${indented}\n${fence}\n\nI edited \`src/{a,b}.ts\`.`,
+    },
   ];
 
   acceptedTexts.map(({ name, raw }) =>
@@ -91,6 +99,13 @@ describe("acceptOperationResult", () => {
 
   it("refuses a prompt-and-parse result that holds no complete JSON value", () => {
     assert.deepStrictEqual(promptAndParse(json.slice(0, -1)), Result.fail(RefusedResult.NoJsonValue()));
+  });
+
+  it("refuses an unterminated string of escaped quotes in linear time", () => {
+    assert.deepStrictEqual(
+      promptAndParse(`Done. {"${'\\"'.repeat(150_000)} {}`),
+      Result.fail(RefusedResult.NoJsonValue()),
+    );
   });
 
   it("decodes a native result from the object, not from the text", () => {

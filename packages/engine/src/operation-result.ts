@@ -36,7 +36,7 @@ const pathText = (path: ResultIssue["path"]) => path?.map(pathSegment).join("") 
 
 const issueText = ({ path, message }: ResultIssue) => `${pathText(path)}: ${message}`;
 
-const jsonToken = /"(?:[^"\\]|\\.)*"|[{}[\]]/g;
+const jsonToken = /"(?:[^"\\]|\\.)*"?|[{}[\]]/g;
 const depthChange: Record<string, number> = { "{": 1, "[": 1, "}": -1, "]": -1 };
 
 const objectEnd = (text: string, start: number) => {
@@ -48,7 +48,7 @@ const objectEnd = (text: string, start: number) => {
   return closing && start + closing.index + 1;
 };
 
-const jsonAfterObject = /^\s*[,:"\]]|[{}]/;
+const jsonAfterObject = /^\s*[,:"\]{}]/;
 const followsLength = 16;
 
 const excerpt = (text: string) => {
@@ -58,7 +58,7 @@ const excerpt = (text: string) => {
 };
 
 const readJsonText = (text: string): Result.Result<unknown, RefusedResult> => {
-  const start = text.indexOf("{");
+  const start = text.indexOf("{", Math.max(text.indexOf("```json"), 0));
   const end = start < 0 ? undefined : objectEnd(text, start);
   if (end === undefined) return Result.fail(RefusedResult.NoJsonValue());
   const after = text.slice(end);
@@ -73,8 +73,10 @@ const readJsonText = (text: string): Result.Result<unknown, RefusedResult> => {
 const readResult = (
   value: StructuredOutputCompleteValue | undefined,
   structuredOutput: HarnessCapabilityProfile["structuredOutput"] | undefined,
-) =>
-  value && structuredOutput === "prompt-and-parse" ? readJsonText(value.raw) : Result.succeed(value?.object);
+) => {
+  const readsText = value && structuredOutput === "prompt-and-parse";
+  return readsText ? readJsonText(value.raw) : Result.succeed(value?.object);
+};
 
 export const acceptOperationResult = <S extends Schema.ConstraintDecoder<unknown>>(input: {
   readonly event: { readonly value: StructuredOutputCompleteValue } | undefined;
