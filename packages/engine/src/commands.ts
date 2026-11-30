@@ -15,6 +15,7 @@ import {
   HarnessNotRegistered,
   IssueTrackerError,
   IssueTrackerPerson,
+  LinearTeam,
   type OperationSettingBatch,
   type PluginFailure,
   type PluginId,
@@ -43,6 +44,7 @@ import { DaemonEventPublisher } from "./event-publisher";
 import { GitHubClient } from "./github/client";
 import { repoTargetFor as githubRepoTargetFor } from "./github/host";
 import { Harness } from "./harness";
+import { connectionCredentialAccount } from "./linear/account";
 import { LinearClient } from "./linear/client";
 import { accountTargetFor as linearAccountTargetFor } from "./linear/host";
 import { PluginManager } from "./plugin";
@@ -142,6 +144,23 @@ export const getIssueTrackerPeople = Effect.fn("Daemon.GetIssueTrackerPeople")(f
   return listed.flatMap((person) => Option.toArray(decodePerson(person)));
 });
 
+const decodeTeam = Schema.decodeUnknownOption(LinearTeam);
+
+export const getLinearTeams = Effect.fn("Daemon.GetLinearTeams")(function* (
+  payload: IssueTrackerReadRequest,
+) {
+  const workspace = yield* registeredWorkspace(payload.workspace);
+  if (connectionSystemOf(payload.connection) !== "linear") {
+    return yield* new IssueTrackerError({
+      reason: "unavailable",
+      message: `Connection ${payload.connection} is not a linear Connection`,
+    });
+  }
+  const account = connectionCredentialAccount(workspace.config.id, payload.connection);
+  const teams = yield* (yield* LinearClient).listTeams({ account });
+  return teams.flatMap((team) => Option.toArray(decodeTeam(team)));
+});
+
 const pluginMembership = (overview: PluginOverview) =>
   overview.plugins.map((plugin) => `${plugin.pluginId}:${plugin.record?.resolvedIdentity ?? ""}`);
 
@@ -169,7 +188,7 @@ export const cancelRun = Effect.fn("Daemon.CancelRun")(function* (payload: {
   const run = yield* ledger.getRun(payload.runId);
   if (run === null) return yield* runNotFound(payload.runId);
   if (run.status !== "running") return yield* runAlreadyFinished(payload.runId, run.status);
-  const cancellation = yield* (yield* RunControl).cancel(payload.runId);
+  const cancellation = yield* (yield* RunControl).cancel(payload.runId, { note: payload.note });
   const drained =
     cancellation._tag === "NotFound" ||
     Option.isSome(yield* cancellation.awaitTermination.pipe(Effect.timeoutOption(cancelDrainDeadline)));

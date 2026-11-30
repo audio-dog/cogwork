@@ -2,6 +2,7 @@ import {
   type AgUiEvent,
   agUiIsStructuredOutputComplete,
   keyOf,
+  type ParkReason,
   RunId,
   type RunRecord,
   type WorkflowActionPlan,
@@ -28,7 +29,8 @@ import { Harness } from "./harness";
 import { acceptOperationResult, harnessStreamFailed } from "./operation-result";
 import { defaultRunBudget } from "./provider-runner";
 import { WorkspaceRegistry } from "./registry-service";
-import { actionPlanCompletion, RunCompletionRoute } from "./run-completion";
+import { actionPlanCompletion, RunCompletionRoute, stuckCompletion } from "./run-completion";
+import { type ManualCancellation, RunControl } from "./run-control";
 import { RunLedger } from "./run-ledger";
 import {
   type RunPlanRejection,
@@ -47,7 +49,7 @@ import { itemWorkspaceOf } from "./workflow-action-entry";
 import { executeWorkflowActionPlan } from "./workflow-action-plan";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { operationKeyOf, parkedAdmission } from "./workflow-run-admission";
-import { ClaimState, makeWorkflowRunAttempts, resendOf } from "./workflow-run-attempts";
+import { type ClaimedWork, ClaimState, makeWorkflowRunAttempts, resendOf } from "./workflow-run-attempts";
 import { make as makeRunEngineTools } from "./workflow-run-engine-tools";
 import { makeWorkflowRunExecutionContext } from "./workflow-run-execution-context";
 import { touchpointFailure } from "./workflow-run-pending-plan";
@@ -88,12 +90,12 @@ export const make = Effect.gen(function* () {
   const registry = yield* WorkspaceRegistry;
   const observationStore = yield* TriggerObservationStore;
   const triggerObservation = yield* TriggerObservation;
+  const runControl = yield* RunControl;
   const { executionContext, pullRequestBuildInput } = yield* makeWorkflowRunExecutionContext();
   const {
     previousRefusals,
     takePriorRefusal,
     settleClaimed,
-    recordClaimedAttempt,
     claimItem,
     complete,
     parkCappedLineage,
@@ -110,12 +112,35 @@ export const make = Effect.gen(function* () {
   const runEngineTools = yield* makeRunEngineTools;
   const touchpointGate = Semaphore.makeUnsafe(1);
 
+  const settleInterrupted = (claimed: Ref.Ref<ClaimState>) =>
+    Effect.flatMap(Ref.get(claimed), (state) =>
+      settleClaimed(claimed, ClaimState.$is("Attempted")(state) ? state.status : "interrupted"),
+    );
+
+  const parkRun = (admission: TriggerAdmission, reason: ParkReason, key: ClaimedWork["key"], run: RunId) =>
+    coordination
+      .park(admission.event.key, reason, key)
+      .pipe(Effect.andThen(observationStore.putAll([parkedAdmission(admission, run)])));
+
+  const parkCancelled =
+    (admission: TriggerAdmission, claimed: Ref.Ref<ClaimState>, run: RunId) =>
+    ({ note }: ManualCancellation) =>
+      Effect.flatMap(Ref.get(claimed), (state) =>
+        ClaimState.$is("Idle")(state)
+          ? Effect.void
+          : parkRun(admission, { _tag: "Cancelled", note }, state.key, run).pipe(
+              Effect.andThen(settleInterrupted(claimed)),
+            ),
+      ).pipe(Effect.catchCause((cause) => Effect.logError("cancelled Run could not be parked", { cause })));
+
   const declineRun = (reason: RunPlanRejection) =>
     Effect.logDebug("Run Plan rejected", { reason }).pipe(Effect.map(() => "waiting" as const));
 
   const executeRaw = Effect.fn("WorkflowRun.execute")(function* (
     admission: TriggerAdmission,
     claimed: Ref.Ref<ClaimState>,
+    id: RunId,
+    runStarted: Effect.Effect<void>,
   ) {
     const pendingPlan = yield* actionPlans.pending(
       keyOf(admission.event.key),
@@ -146,7 +171,7 @@ export const make = Effect.gen(function* () {
       const completion = actionPlanCompletion(yield* executeWorkflowActionPlan(resumed.plan, admission));
       yield* settleCompletion(admission, claimed, resumed.work, completion);
       if (!RunCompletionRoute.$is("Replan")(completion.route)) {
-        return yield* followCompletion(admission, completion, resumed.plan.attempt);
+        return yield* followCompletion(admission, resumed.work, completion, resumed.plan.attempt);
       }
     }
 
@@ -198,7 +223,6 @@ export const make = Effect.gen(function* () {
     const claim = pendingClaim ?? (yield* claimItem(admission, claimed, preparing));
     if (yield* parkCappedLineage(admission, key)) return "completed" as const;
     const startedAtMillis = yield* Clock.currentTimeMillis;
-    const id = runId(SecureRandom.uuidV4Unsafe());
     const runWorkspace = runWorkspaceOf(admission);
     const priorRefusal = yield* takePriorRefusal(keyOf(admission.event.key));
     const prepared = yield* preparation
@@ -255,6 +279,7 @@ export const make = Effect.gen(function* () {
     const accepted = ClaimState.Claimed({ key, run: id, lineageParent: id });
     yield* Ref.set(claimed, accepted).pipe(
       Effect.andThen(ledger.acceptRun(run, plan)),
+      Effect.andThen(runStarted),
       Effect.uninterruptible,
     );
 
@@ -288,14 +313,9 @@ export const make = Effect.gen(function* () {
       return next;
     });
     if (decoded.success.stuck) {
-      yield* recordClaimedAttempt(admission, claimed, accepted, {
-        outcome: "failed",
-        reason: decoded.success.summary,
-      });
-      yield* coordination.park(admission.event.key, { _tag: "Stuck", summary: decoded.success.summary }, key);
-      yield* observationStore.putAll([parkedAdmission(admission, run.id)]);
-      yield* settleClaimed(claimed, "failed");
-      return "completed" as const;
+      const completion = stuckCompletion(decoded.success.summary);
+      yield* settleCompletion(admission, claimed, accepted, completion);
+      return yield* followCompletion(admission, accepted, completion, run.id);
     }
 
     return yield* actOnResult({
@@ -330,22 +350,27 @@ export const make = Effect.gen(function* () {
     return Recheck.$is("Waiting")(yield* triggerObservation.recheck(admission));
   });
 
-  const executeToOutcome = Effect.fn("WorkflowRun.executeToOutcome")(function* (admission: TriggerAdmission) {
+  const executeToOutcome = Effect.fn("WorkflowRun.executeToOutcome")(function* (
+    admission: TriggerAdmission,
+    runStarted: Effect.Effect<void>,
+  ) {
     const claimed = yield* Ref.make<ClaimState>(ClaimState.Idle());
-    return yield* executeRaw(admission, claimed).pipe(
-      Effect.catchCauseIf(
-        (cause) => !Cause.hasInterruptsOnly(cause),
-        (cause) => recoverClaimed(admission, claimed, cause),
-      ),
-      Effect.onInterrupt(() =>
-        Effect.flatMap(Ref.get(claimed), (state) =>
-          settleClaimed(claimed, ClaimState.$is("Attempted")(state) ? state.status : "interrupted"),
+    const id = runId(SecureRandom.uuidV4Unsafe());
+    return yield* runControl
+      .run(
+        id,
+        executeRaw(admission, claimed, id, runStarted).pipe(
+          Effect.catchCauseIf(
+            (cause) => !Cause.hasInterruptsOnly(cause),
+            (cause) => recoverClaimed(admission, claimed, cause),
+          ),
         ),
-      ),
-    );
+        parkCancelled(admission, claimed, id),
+      )
+      .pipe(Effect.onInterrupt(() => settleInterrupted(claimed)));
   });
 
-  const executeAdmission = (admission: TriggerAdmission) =>
+  const executeAdmission = (admission: TriggerAdmission, runStarted: Effect.Effect<void> = Effect.void) =>
     observationStore.admissions.pipe(
       Effect.map(
         (admissions) =>
@@ -363,7 +388,7 @@ export const make = Effect.gen(function* () {
           (): AdmissionExecutionState => ({ current, outcome: "completed" }),
           (state) => {
             if (state.current === null) return Effect.succeed(state);
-            return executeToOutcome(state.current).pipe(
+            return executeToOutcome(state.current, runStarted).pipe(
               Effect.scoped,
               Effect.flatMap((next) => {
                 if (typeof next === "string") {
