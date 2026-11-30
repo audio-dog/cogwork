@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
 
 import { applyDaemonEvent, DaemonEvent, initialBoard } from "@cogwork/contracts";
-import { RegistryProvider } from "@effect/atom-react";
+import { RegistryContext } from "@effect/atom-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import * as Schema from "effect/Schema";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -10,7 +11,7 @@ import { afterEach, beforeEach, expect, it } from "vitest";
 
 import { workflowAttentionAtom } from "../daemon/atoms";
 import { ActivitySessionContext, initialActivitySession } from "../features/activity-session";
-import { useRightPanelStore } from "../store/right-panel";
+import { rightPanelAtom, useRightPanelStore } from "../store/right-panel";
 import { ItemTab } from "./item-tab";
 import { OpenItemField } from "./open-item-field";
 
@@ -52,20 +53,21 @@ const mount = async () => {
   document.body.append(container);
   const root = createRoot(container);
   // Without an idle TTL the registry drops the unread attention value before the Item tab mounts.
+  const registry = AtomRegistry.make({
+    defaultIdleTTL: 60_000,
+    initialValues: [[workflowAttentionAtom, AsyncResult.success({ parks: [], skipped: [] })]],
+  });
   await act(async () =>
     root.render(
-      <RegistryProvider
-        defaultIdleTTL={60_000}
-        initialValues={[[workflowAttentionAtom, AsyncResult.success({ parks: [], skipped: [] })]]}
-      >
+      <RegistryContext value={registry}>
         <ActivitySessionContext value={{ ...initialActivitySession, connection: "live", board }}>
           <OpenItemField />
           <ActiveItemTab />
         </ActivitySessionContext>
-      </RegistryProvider>,
+      </RegistryContext>,
     ),
   );
-  return { container, root };
+  return { container, root, panel: () => registry.get(rightPanelAtom) };
 };
 
 const submitReference = async (container: HTMLElement, reference: string) => {
@@ -78,16 +80,16 @@ const submitReference = async (container: HTMLElement, reference: string) => {
   await act(async () => input.form?.requestSubmit());
 };
 
-beforeEach(() => useRightPanelStore.setState({ open: false, maximized: false, surfaces: [], active: null }));
+beforeEach(() => localStorage.clear());
 
 afterEach(() => document.body.replaceChildren());
 
 it("opens the Item tab for an item with no record, by its label and as not admitted", async () => {
-  const { container, root } = await mount();
+  const { container, root, panel } = await mount();
 
   await submitReference(container, "https://github.com/acme/cogwork/issues/1048");
 
-  expect(useRightPanelStore.getState().active).toBe(`item:${cogwork}:issue:${cogwork}:%231048`);
+  expect(panel().active).toBe(`item:${cogwork}:issue:${cogwork}:%231048`);
   expect(container.textContent).toContain("#1048");
   expect(container.textContent).toContain("Not admitted");
   expect(container.textContent).not.toContain("Item is gone");
@@ -95,7 +97,7 @@ it("opens the Item tab for an item with no record, by its label and as not admit
 });
 
 it("opens the item in the Workspace the person selects", async () => {
-  const { container, root } = await mount();
+  const { container, root, panel } = await mount();
 
   const trigger = container.querySelector<HTMLElement>('[aria-label="Workspace"]');
   await act(async () => trigger?.click());
@@ -105,16 +107,16 @@ it("opens the item in the Workspace the person selects", async () => {
   await act(async () => option?.click());
   await submitReference(container, "AUD-1");
 
-  expect(useRightPanelStore.getState().active).toBe(`item:${web}:issue:${web}:AUD-1`);
+  expect(panel().active).toBe(`item:${web}:issue:${web}:AUD-1`);
   await act(async () => root.unmount());
 });
 
 it("shows an error and opens no tab for text that is not a work item reference", async () => {
-  const { container, root } = await mount();
+  const { container, root, panel } = await mount();
 
   await submitReference(container, "1048");
 
-  expect(useRightPanelStore.getState().surfaces).toEqual([]);
+  expect(panel().surfaces).toEqual([]);
   expect(container.querySelector('[role="alert"]')?.textContent ?? "").toContain(
     '"1048" is not a work item reference',
   );

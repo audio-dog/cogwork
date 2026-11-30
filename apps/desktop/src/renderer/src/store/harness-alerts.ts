@@ -1,8 +1,7 @@
-import * as KeyValueStore from "effect/persistence/KeyValueStore";
 import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
 
-const localStorageRuntime = Atom.runtime(KeyValueStore.layerStorage(() => localStorage));
+import { localStorageRuntime } from "./local-storage-runtime";
 
 export const dismissedHarnessAlertsAtom = Atom.kvs({
   runtime: localStorageRuntime,

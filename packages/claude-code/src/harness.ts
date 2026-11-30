@@ -103,15 +103,6 @@ const harnessError = (reason: Harness.HarnessError["reason"], retryable: boolean
   new Harness.HarnessError({ reason, retryable, message });
 const isHarnessError = Schema.is(Harness.HarnessError);
 
-export const inlineSettingsArgument = (value: string) => {
-  if (!value.includes(" ")) return value;
-  throw harnessError(
-    "launch",
-    false,
-    `Claude Code inline settings contain a space and cannot be passed safely: ${value}`,
-  );
-};
-
 const missingHarnessError = (message = "Claude Code is not installed or executable") =>
   harnessError("missing-harness", false, message);
 
@@ -320,24 +311,33 @@ const mcpServerEntry = (server: Harness.ResolvedMcpSkill) => {
   ] as const;
 };
 
+// The adapter splits `claudeExecutable` on spaces, so an inline JSON argument must hold none.
+const inlineJson = (value: unknown) => JSON.stringify(value).replaceAll(" ", "\\u0020");
+
 const inlineMcpConfig = (servers: ReadonlyArray<Harness.ResolvedMcpSkill>) => {
   if (servers.length === 0) return "";
-  return JSON.stringify({ mcpServers: Object.fromEntries(servers.map(mcpServerEntry)) }).replaceAll(
-    " ",
-    "\\u0020",
-  );
+  return inlineJson({ mcpServers: Object.fromEntries(servers.map(mcpServerEntry)) });
 };
 
-const nativeSettings = (policy: Harness.OperationPolicyProfile) =>
-  JSON.stringify({
+// Go CLIs such as `gh` verify TLS through macOS trustd. Claude Code's Seatbelt profile blocks that
+// lookup by default, and `gh` then fails with `x509: OSStatus -26276`.
+const goTlsMachServices = ["com.apple.trustd.agent"];
+
+const sandboxNetwork = (allowedDomains: ReadonlyArray<string>) =>
+  allowedDomains.length === 0 ? { allowedDomains } : { allowedDomains, allowMachLookup: goTlsMachServices };
+
+const nativeSettings = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) =>
+  inlineJson({
     // `attribution: false` needs Claude Code 2.1.281; an earlier version rejects it and drops every
     // setting in this argument, the sandbox included.
     attribution: { commit: "", pr: "", sessionUrl: false },
+    permissions: { deny: (request.access.policy.commands?.deny ?? []).map((rule) => `Bash(${rule})`) },
     sandbox: {
       enabled: true,
       failIfUnavailable: true,
       allowUnsandboxedCommands: false,
-      autoAllowBashIfSandboxed: policy === "full",
+      autoAllowBashIfSandboxed: request.policy === "full",
+      network: sandboxNetwork(request.access.allowedDomains),
     },
   });
 
@@ -351,7 +351,7 @@ const claudeExecutableFor = (
     executable,
     ...(effort ? ["--effort", effort] : []),
     "--settings",
-    inlineSettingsArgument(nativeSettings(request.policy)),
+    nativeSettings(request),
     ...(mcpConfig ? ["--mcp-config", mcpConfig] : []),
   ].join(" ");
 };
@@ -427,7 +427,7 @@ const descriptor = (
         authenticationModes: claudeAuthenticationModes,
         session: { affinity: "sandbox-lineage", fork: true, humanAttach: false },
         structuredOutput: "native",
-        policyFidelity: { commands: "profile-only", network: "profile-only" },
+        policyFidelity: { commands: "profile-only", network: "exact" },
         fileEventFidelity: "terminal-only",
         usageQuality: "metered",
         readinessDiagnostics: true,

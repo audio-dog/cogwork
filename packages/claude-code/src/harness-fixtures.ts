@@ -209,6 +209,7 @@ interface RequestOverrides {
   readonly model?: string | null;
   readonly effort?: string | null;
   readonly engineTools?: ReadonlyArray<AnyTool>;
+  readonly access?: Harness.HarnessRequest["access"];
 }
 
 const mcpSelection = (enabled?: boolean) => {
@@ -301,7 +302,11 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
     }),
     session: overrides.session === undefined ? freshSession : overrides.session,
     ...(overrides.engineTools ? { engineTools: overrides.engineTools } : {}),
-    access: { policy: Tools.policyForProfile(profile), secrets: new Map(), allowedDomains: [] },
+    access: overrides.access ?? {
+      policy: Tools.policyForProfile(profile),
+      secrets: new Map(),
+      allowedDomains: [],
+    },
     mcpCredentials: overrides.mcp
       ? new Map([["local:repo/mcp/linear", Redacted.make("mcp-test-bearer")]])
       : new Map(),
@@ -396,11 +401,16 @@ const NativeSettings = Schema.fromJsonString(
       pr: Schema.String,
       sessionUrl: Schema.Boolean,
     }),
+    permissions: Schema.Struct({ deny: Schema.Array(Schema.String) }),
     sandbox: Schema.Struct({
       enabled: Schema.Boolean,
       failIfUnavailable: Schema.Boolean,
       allowUnsandboxedCommands: Schema.Boolean,
       autoAllowBashIfSandboxed: Schema.Boolean,
+      network: Schema.Struct({
+        allowedDomains: Schema.Array(Schema.String),
+        allowMachLookup: Schema.optionalKey(Schema.Array(Schema.String)),
+      }),
     }),
   }),
 );
