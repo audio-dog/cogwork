@@ -1,4 +1,4 @@
-import { BranchName, keyOf, WorkflowDocument, WorkspaceConfig } from "@cogwork/contracts";
+import { type AgUiEvent, BranchName, keyOf, WorkflowDocument, WorkspaceConfig } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -43,6 +43,25 @@ const acceptedResult = {
   inputs: { notification: "Done" },
 };
 const workRequest = "Run Workflow Operation: Summarize";
+const launchFailure = (retryable: boolean) =>
+  new HarnessError({ reason: "launch", retryable, message: "agent --list-models timed out" });
+const launchPreflight =
+  (retryable: boolean): HarnessBehavior["preflight"] =>
+  (input) =>
+    input._tag === "Static" ? Effect.void : Effect.fail(launchFailure(retryable));
+
+const executeRepeatedly = Effect.fn("WorkflowRunTest.executeRepeatedly")(function* (
+  behavior: HarnessBehavior,
+  runs: number,
+) {
+  const { runner, coordination } = yield* testProgram([], behavior);
+  const outcomes = yield* Effect.forEach(Array.from({ length: runs }), () => runner.execute(admission));
+  return {
+    outcomes,
+    attempts: (yield* Ref.get(coordination.attempts)).length,
+    parks: (yield* Ref.get(coordination.parks)).map(({ reason }) => reason._tag),
+  };
+});
 const resendRequest = (agentText: string) =>
   `${agentText}\n\nDo no other work unless an issue above needs it.`;
 
@@ -277,6 +296,49 @@ describe("WorkflowRun", () => {
     readonly personText: string;
     readonly resumesSession: boolean;
   }>;
+
+  it.effect("declines a retryable launch failure before any Harness event without a failed attempt", () =>
+    Effect.gen(function* () {
+      const retryableBeforeWork = yield* executeRepeatedly({ preflight: launchPreflight(true) }, 4);
+      const statuses = (yield* (yield* RunLedger).listRuns(10)).map(({ status }) => status);
+
+      assert.deepStrictEqual(
+        { retryableBeforeWork, statuses },
+        {
+          retryableBeforeWork: {
+            outcomes: ["waiting", "waiting", "waiting", "waiting"],
+            attempts: 0,
+            parks: [],
+          },
+          statuses: ["declined", "declined", "declined", "declined"],
+        },
+      );
+    }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
+  it.effect(
+    "counts a launch failure that is not retryable or follows a Harness event as a failed attempt",
+    () =>
+      Effect.gen(function* () {
+        const exhausted = { outcomes: ["retry", "retry", "completed"], attempts: 3, parks: ["Exhausted"] };
+        const notRetryable = yield* executeRepeatedly({ preflight: launchPreflight(false) }, 3);
+        const afterWork = yield* executeRepeatedly(
+          {
+            run: () =>
+              Stream.concat(
+                Stream.make({ type: "RUN_STARTED" } satisfies AgUiEvent),
+                Stream.fail(launchFailure(true)),
+              ),
+          },
+          3,
+        );
+
+        assert.deepStrictEqual(
+          { notRetryable, afterWork },
+          { notRetryable: exhausted, afterWork: exhausted },
+        );
+      }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
 
   refusedResults.map(({ name, results, behavior, agentText, personText, resumesSession }) =>
     it.effect(`parks the item after three refusals of ${name}`, () =>

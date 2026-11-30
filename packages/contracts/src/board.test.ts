@@ -324,8 +324,8 @@ describe("applyDaemonEvent", () => {
     });
 
     const board = fold([
-      event({ _tag: "QueueChanged", queue: { queued: [queued(1, "#1"), queued(2, "#2")] } }),
-      event({ _tag: "QueueChanged", queue: { queued: [queued(1, "#3")] } }),
+      event({ _tag: "QueueChanged", queue: { queued: [queued(1, "#1"), queued(2, "#2")], waiting: [] } }),
+      event({ _tag: "QueueChanged", queue: { queued: [queued(1, "#3")], waiting: [] } }),
     ]);
 
     assert.deepStrictEqual(

@@ -1,13 +1,35 @@
 import { RunPlan } from "@cogwork/contracts";
 import { Harness } from "@cogwork/engine";
+import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as Path from "effect/Path";
 import * as Stream from "effect/Stream";
+import { TestClock } from "effect/testing";
 
 import { cursorRunner } from "./harness";
 import { cursorName, fakeCursorAgent, harnessRunnerLayer, request } from "./harness-fixtures";
 import { cursorCatalog } from "./models.generated";
+
+const makeProbedRunners = Effect.fn("CursorTest.makeProbedRunners")(
+  function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cursor-probes-" });
+    return (name: string, flags = "") => {
+      const log = path.join(directory, `${name}.log`);
+      return {
+        runner: cursorRunner({
+          name: cursorName,
+          agentBin: `node ${fakeCursorAgent} ${flags} --fake-probe-log=${log}`,
+        }),
+        probes: fs.readFileString(log).pipe(Effect.map((lines) => lines.split("\n").filter(Boolean).length)),
+      };
+    };
+  },
+  Effect.provide([NodeFileSystem.layer, Path.layer]),
+);
 
 describe("Cursor Harness registry", { timeout: 30_000 }, () => {
   it("serves generated base models and option descriptors", () => {
@@ -44,6 +66,31 @@ describe("Cursor Harness registry", { timeout: 30_000 }, () => {
       );
       assert.strictEqual(missingReadiness.installation.status, "missing");
     }).pipe(Effect.provide(harnessRunnerLayer)),
+  );
+
+  it.effect("reuses a usable readiness result for five minutes and probes again after an unusable one", () =>
+    Effect.gen(function* () {
+      const probedRunner = yield* makeProbedRunners();
+      const ready = probedRunner("ready");
+      const incompatible = probedRunner("incompatible", "--fake-version=2025.01.01-old");
+
+      yield* ready.runner.readiness();
+      yield* ready.runner.readiness();
+      const withinWindow = yield* ready.probes;
+      yield* TestClock.adjust("5 minutes");
+      yield* ready.runner.readiness();
+      yield* incompatible.runner.readiness();
+      yield* incompatible.runner.readiness();
+
+      assert.deepStrictEqual(
+        {
+          withinWindow,
+          afterWindow: yield* ready.probes,
+          incompatible: yield* incompatible.probes,
+        },
+        { withinWindow: 2, afterWindow: 4, incompatible: 4 },
+      );
+    }).pipe(Effect.provide(harnessRunnerLayer), Effect.scoped),
   );
 
   it.effect("rejects stale model and model option selections before launch", () =>

@@ -2,11 +2,12 @@ import type { StructuredOutputCompleteValue } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
 import * as Data from "effect/Data";
+import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as SchemaIssue from "effect/SchemaIssue";
 
-import type { HarnessCapabilityProfile } from "./harness";
+import { type HarnessCapabilityProfile, HarnessError } from "./harness";
 
 const formatIssues = SchemaIssue.makeFormatterStandardSchemaV1();
 
@@ -106,6 +107,14 @@ export const failureDetail = (cause: Cause.Cause<unknown>) =>
 
 export const harnessStreamFailed = (cause: Cause.Cause<unknown>) =>
   RefusedResult.HarnessStreamFailed({ detail: failureDetail(cause) });
+
+const isHarnessError = Schema.is(HarnessError);
+
+export const retryableLaunchFailure = (cause: Cause.Cause<unknown>) => {
+  const failure = Option.getOrNull(Cause.findErrorOption(cause));
+  if (!isHarnessError(failure)) return null;
+  return failure.reason === "launch" && failure.retryable ? failure : null;
+};
 
 export const refusalForAgent = RefusedResult.$match({
   NoJsonValue: () =>

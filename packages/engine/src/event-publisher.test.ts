@@ -55,7 +55,7 @@ const readFailure = new IssueTrackerError({ reason: "unavailable", message: "Git
 
 type ReadyToMergeRead = ReadonlyArray<ReadyToMergeItem> | null;
 
-const emptyQueue: SchedulerQueue = { queued: [] };
+const emptyQueue: SchedulerQueue = { queued: [], waiting: [] };
 
 const queueReadFailure = new CoordinationError({
   reason: "unavailable",
@@ -129,6 +129,7 @@ const queueOf = (...workItems: ReadonlyArray<string>): SchedulerQueue => ({
     workflow: Schema.decodeSync(WorkflowId)("coding"),
     operation: "implement",
   })),
+  waiting: [],
 });
 
 const firstQueue = queueOf("#1", "#2");
