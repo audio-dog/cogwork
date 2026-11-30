@@ -1,0 +1,23 @@
+configs/lint/tests/fixtures/no-use-effect-member/invalid-example.ts
+  s_5c84fc950feff5::t_a1bb5281fa00c5 1-5
+configs/lint/tests/fixtures/no-use-effect-member/valid-example.ts
+  s_5c84fc950feff5::t_631a9cf41a1e91 1-3
+configs/lint/tests/rules.test.mjs
+  s_5c84fc950feff5::t_9ed026ab60c0f0 305-312
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d2a5faff5c2e372ef3f8845f800a9afca7be9971",
+  "prompts": {},
+  "sessions": {
+    "s_5c84fc950feff5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "778f382b-1fbb-4207-96b1-9a8fca200abd",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
