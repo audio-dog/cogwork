@@ -1,0 +1,67 @@
+packages/engine/src/github/client-fixtures.ts
+  s_3a58207b6c6575::t_2e85ca94918541 1-18
+packages/engine/src/github/client-issues.test.ts
+  s_3a58207b6c6575::t_a14ff8a68aaef2 5-6
+packages/engine/src/github/client-pulls.test.ts
+  s_3a58207b6c6575::t_b17f64cdf11242 5-6
+packages/engine/src/github/host.ts
+  s_9ad0a66ba46c8f::t_e03adb77975e3b 150-172,186,191,212,220,223,225,228,230,236
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_7bc8f83a1e0edd::t_f9977c71fbd77a 8,28,177-183,192,195,197-202,207,214-215,293
+packages/engine/src/linear/client-issue-mapping.ts
+  s_7bc8f83a1e0edd::t_fecd9764d84ef1 51
+packages/engine/src/linear/client-issue-reads.ts
+  s_bb288892081ed7::t_9df26d6775e8b0 100
+packages/engine/src/provider-trigger-source.ts
+  s_7bc8f83a1e0edd::t_be9728b6ce4b7a 16,94
+packages/engine/src/trigger-observation-waiting.test.ts
+  s_5f5ca206a6ea43::t_bb370eab58d8cd 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0ac7789e99c0b26b85613b8a41756b7ecdf9a3e7",
+  "prompts": {},
+  "sessions": {
+    "s_3a58207b6c6575": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0b01ed94-0ef0-496b-bd48-b57ab96b0c6b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_5f5ca206a6ea43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a18923d0147954490",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7bc8f83a1e0edd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aafcd9580322dec41",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_9ad0a66ba46c8f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aa4cab2479d11ce15",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_bb288892081ed7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "06abeee0-1c92-48ae-bcec-c9aa1666b850",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
