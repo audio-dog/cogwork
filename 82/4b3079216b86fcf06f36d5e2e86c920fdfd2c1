@@ -1,0 +1,19 @@
+apps/desktop/src/renderer/src/components/open-item-field.test.tsx
+  s_994a2aee3035a0::t_6366df05bc6cb0 4,6,14,56-59,62,67,70,83,88,92,100,110,115,119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "824b3079216b86fcf06f36d5e2e86c920fdfd2c1",
+  "prompts": {},
+  "sessions": {
+    "s_994a2aee3035a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "77d1f625-12a9-46d6-b5d1-1857022bb8f6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
