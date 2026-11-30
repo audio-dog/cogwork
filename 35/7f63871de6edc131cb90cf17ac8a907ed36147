@@ -1,0 +1,51 @@
+packages/engine/GLOSSARY-runs.md
+  s_4e88d0aa22887f::t_230357cadc8860 34
+packages/engine/operating-instructions/follow-up-agent/INSTRUCTIONS.md
+  s_4e88d0aa22887f::t_14d21fd2540f80 39-41,46,50,93,104-105,110-117,122,124,136,138,140
+packages/engine/src/coordination-contract.ts
+  s_4e88d0aa22887f::t_bb2b163618330a 14,44-47,49,54,56
+packages/engine/src/coordination-fold.test.ts
+  s_4e88d0aa22887f::t_1973912f09be65 65,80,82,85-93,95,100-152,174,199,266
+packages/engine/src/coordination.ts
+  s_4e88d0aa22887f::t_1bc61dae5ed063 18,26,50-51,69-74,85-86,89-90,138-139,174-180,183,247-248,346-348
+packages/engine/src/granola-source-fixtures.ts
+  s_4e88d0aa22887f::t_b75ac2ca4cd51c 1-185
+packages/engine/src/granola-source.test.ts
+  s_4e88d0aa22887f::t_97ae2c1f7ea61f 1,10,12-23
+packages/engine/src/run-completion.test.ts
+  s_4e88d0aa22887f::t_ce8b6ab2603472 82
+packages/engine/src/run-preparation.test.ts
+  s_4e88d0aa22887f::t_e3a0115800b693 181
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  s_4e88d0aa22887f::t_98a4fb82cc1204 1-66
+packages/engine/src/trigger-observation-eligible.test.ts
+  s_4e88d0aa22887f::t_016149d6c29caf 139,358,442
+packages/engine/src/trigger-observation-fixtures.ts
+  s_4e88d0aa22887f::t_2f6a98e857f9b1 264
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_4e88d0aa22887f::t_9ae99bafeabe51 133
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_4e88d0aa22887f::t_593230a17d7a7d 275
+packages/engine/src/workflow-actions-issue.test.ts
+  s_4e88d0aa22887f::t_7ef933886505bb 126
+packages/engine/src/workflow-attention.test.ts
+  s_4e88d0aa22887f::t_6af7895bd36d24 75
+packages/engine/src/workflow-run-fixtures.ts
+  s_4e88d0aa22887f::t_827f7e81e2d865 12,76,86,97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "357f63871de6edc131cb90cf17ac8a907ed36147",
+  "prompts": {},
+  "sessions": {
+    "s_4e88d0aa22887f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "74199dfc-a767-4094-8f61-e6218ba50d31",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
