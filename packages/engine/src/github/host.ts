@@ -14,9 +14,11 @@ import * as Schema from "effect/Schema";
 import {
   type CreateIssueInput,
   convergeTrackerState,
+  emptyTriggerRead,
   IssueTrackerError,
   type ListedTrackerItem,
   type TrackerComment,
+  type TrackerTriggerRead,
 } from "../issue-tracker";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import {
@@ -189,13 +191,28 @@ export const makeIssueReads = (client: GitHubClientService) => {
       issues.filter((issue) => !issue.isPullRequest),
     );
   });
+  const triggerRead = Effect.fn("github.triggerRead")(function* (
+    workspace: WorkspaceIssueTrackerBinding,
+    query: (repository: string) => { readonly since?: number; readonly label?: string },
+  ) {
+    const repository = workspace.repository;
+    if (!repository) return emptyTriggerRead;
+    const items = yield* listItems(workspace, query(repository));
+    return { targets: [{ target: repository, items }], failures: [] } satisfies TrackerTriggerRead;
+  });
   return {
     observe: (workspace: WorkspaceIssueTrackerBinding) => listItems(workspace, {}),
     // GitHub answers `since=1970-01-01T00:00:00.000Z` with an empty issue list.
-    openItemsChangedSince: (workspace: WorkspaceIssueTrackerBinding, sinceMillis: number) =>
-      listItems(workspace, sinceMillis > 0 ? { since: sinceMillis } : {}),
+    openItemsChangedSince: (
+      workspace: WorkspaceIssueTrackerBinding,
+      sinceMillisFor: (target: string) => number,
+    ) =>
+      triggerRead(workspace, (repository) => {
+        const since = sinceMillisFor(repository);
+        return since > 0 ? { since } : {};
+      }),
     openItemsWithLabel: (workspace: WorkspaceIssueTrackerBinding, label: string) =>
-      listItems(workspace, { label }),
+      triggerRead(workspace, () => ({ label })),
     readItem: Effect.fn("github.readItem")(function* (
       workspace: WorkspaceIssueTrackerBinding,
       id: WorkItemId,

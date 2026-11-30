@@ -161,7 +161,7 @@ describe("GitHub issue listing", () => {
       const reads = makeIssueReads(client);
 
       yield* reads.observe(workspace);
-      yield* reads.openItemsChangedSince(workspace, 1);
+      yield* reads.openItemsChangedSince(workspace, () => 1);
       yield* reads.openItemsWithLabel(workspace, "needs-triage");
 
       assert.deepStrictEqual(queries, [
@@ -186,7 +186,7 @@ describe("GitHub issue listing", () => {
         ),
       );
 
-      yield* makeIssueReads(client).openItemsChangedSince(workspace, 0);
+      yield* makeIssueReads(client).openItemsChangedSince(workspace, () => 0);
 
       assert.deepStrictEqual(sentSince, [undefined]);
     }),

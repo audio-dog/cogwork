@@ -1,13 +1,17 @@
 import {
   connectionIdOf,
+  IssueTrackerError,
   WorkflowCatalogKey,
   WorkflowDocument,
   WorkflowNodeId,
   type WorkflowRecord,
+  WorkItemId,
+  WorkspaceConfig,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
@@ -19,6 +23,9 @@ import { Coordination } from "./coordination";
 import { DaemonEventBus, make as makeDaemonEventBus } from "./daemon-event-bus";
 import { granolaEntries } from "./granola-source";
 import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
+import { LinearClient } from "./linear/client";
+import type { LinearTeamRef } from "./linear/client-transport";
+import { makeIssueReads } from "./linear/host";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { makeScriptedSource } from "./scripted-source";
@@ -35,6 +42,7 @@ import {
   scheduledInstant,
   selectedDocument,
   selectedEvent,
+  selectedWorkspaceId,
   sourceFailingOnce,
   subscription,
   triggerId,
@@ -216,8 +224,10 @@ describe("TriggerObservation", () => {
         "github",
         {
           ...emptyTracker,
-          openItemsChangedSince: (_workspace, sinceMillis) =>
-            Ref.update(changedReads, (reads) => [...reads, sinceMillis]).pipe(Effect.map(() => [])),
+          openItemsChangedSince: (_workspace, sinceMillisFor) =>
+            Ref.update(changedReads, (reads) => [...reads, sinceMillisFor("acme/example")]).pipe(
+              Effect.map(() => ({ targets: [{ target: "acme/example", items: [] }], failures: [] })),
+            ),
         },
         Effect.succeed({ workspaces: [ungatedWorkspace], failures: [] }),
         null,
@@ -353,5 +363,97 @@ describe("TriggerObservation", () => {
       assert.isTrue(Option.isNone(yield* Fiber.join(changes)));
       assert.deepStrictEqual(yield* observation.eligible, []);
     }).pipe(Effect.scoped),
+  );
+
+  it.effect(
+    "admits the issues of the Linear team that reads and names the failing team in the source's health until every team reads",
+    () => {
+      const platReads = { count: 0 };
+      const auditIssue = {
+        id: "issue-aud-1",
+        identifier: "AUD-1",
+        title: "Audit export",
+        url: "https://linear.app/acme/issue/AUD-1",
+        labels: ["needs-triage"],
+        assignees: [],
+        stateName: "Todo",
+        stateType: "unstarted",
+        openBlockers: 0,
+        priority: "medium" as const,
+        updatedAtMillis: 3_000,
+        coordinationComments: [],
+      };
+      const observeLabelledIssues = (ref: LinearTeamRef) => {
+        if (ref.team === "AUD") return Effect.succeed([auditIssue]);
+        platReads.count += 1;
+        return platReads.count === 1
+          ? Effect.fail(
+              new IssueTrackerError({ reason: "unavailable", message: "Linear team not found: PLAT" }),
+            )
+          : Effect.succeed([]);
+      };
+      const linearWorkspace = {
+        ...ungatedWorkspace,
+        config: Schema.decodeSync(WorkspaceConfig)({
+          id: selectedWorkspaceId,
+          displayName: "Test workspace",
+          checkoutPath: "/repos/selected",
+          issueTracker: { type: "linear", teams: ["AUD", "PLAT"] },
+        }),
+      };
+      const labelDocument = Schema.decodeSync(WorkflowDocument)({
+        ...selectedDocument,
+        triggers: [
+          {
+            id: triggerId,
+            entry: "linear.issue-has-label",
+            parameters: [{ id: "label", value: "needs-triage" }],
+            start: subscription.operation,
+          },
+        ],
+      });
+      const auditIssueId = Schema.decodeSync(WorkItemId)("AUD-1");
+      return Effect.gen(function* () {
+        const tracker = makeTrackerTriggerSource(
+          "linear",
+          makeIssueReads(yield* LinearClient),
+          Effect.succeed({ workspaces: [linearWorkspace], failures: [] }),
+          null,
+        );
+        const { observation } = yield* makeWorkspaceObservation({
+          document: labelDocument,
+          workspace: linearWorkspace,
+          sources: [tracker],
+        });
+        yield* Effect.yieldNow;
+        const admitted = yield* observation.eligible;
+        const failingHealth = yield* observation.health;
+        yield* TestClock.adjust("60 seconds");
+
+        assert.deepStrictEqual(
+          admitted.map(({ event }) => event.key),
+          [{ _tag: "Issue", workspace: selectedWorkspaceId, id: auditIssueId }],
+        );
+        assert.deepStrictEqual(failingHealth, [
+          {
+            source: "linear",
+            status: "observing",
+            message: "PLAT: Linear team not found: PLAT (workspace selected)",
+          },
+        ]);
+        assert.deepStrictEqual(yield* observation.health, [
+          { source: "linear", status: "observing", message: null },
+        ]);
+      }).pipe(
+        Effect.scoped,
+        Effect.provide(
+          Layer.mock(LinearClient, {
+            observeLabelledIssues,
+            readTriggerProse: () => Effect.succeed({ body: "", comments: [] }),
+            labelAppliedAt: () => Effect.succeed(3_000),
+          }),
+        ),
+      );
+    },
   );
 });
