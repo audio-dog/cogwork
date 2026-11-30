@@ -1,0 +1,21 @@
+apps/cli/src/ledger.test.ts
+  s_5b308a59fe8a99::t_de404a0389ba37 3,31,385-431
+packages/engine/src/run-ledger.test.ts
+  s_5b308a59fe8a99::t_32e3b39126e549 10,18,231-265
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6e7d56bc36d5b4d536dcac0f2ca903b08b60552c",
+  "prompts": {},
+  "sessions": {
+    "s_5b308a59fe8a99": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c32799f2-064c-40a3-9497-e052552ddfad",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
