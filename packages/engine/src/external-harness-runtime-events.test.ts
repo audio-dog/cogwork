@@ -3,6 +3,7 @@ import { assert, describe, it } from "@effect/vitest";
 import { EventType, type StreamChunk } from "@tanstack/ai";
 import { createSecrets, getSandboxPolicy, getWorkspaceProjection } from "@tanstack/ai-sandbox";
 import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
 import { afterEach, vi } from "vitest";
 
@@ -19,11 +20,11 @@ import {
   runtimeCapabilities,
   secretWorkItem,
   secretWorkspace,
+  ungrantedAccess,
 } from "./external-harness-runtime-fixtures";
 import * as RunLedger from "./run-ledger";
 import { RunRecorder } from "./run-recorder";
 import { engineTestLayer } from "./testing/engine-test-layer";
-import { policyForProfile } from "./tools/policy";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -55,13 +56,14 @@ describe("external Harness runtime events", { timeout: 30_000 }, () => {
           { type: EventType.RUN_FINISHED, threadId: "session-147", runId: "run-external-test" },
         ];
         const harness = makeHarness(descriptor(events, probe));
+        const access = { ...ungrantedAccess, policy: { commands: { deny: ["gh pr merge*"] } } };
         const output = yield* harness
-          .run({ plan: request, session: freshSession, mcpCredentials: new Map() })
+          .run({ plan: request, session: freshSession, access, mcpCredentials: new Map() })
           .pipe(Stream.runCollect);
 
         const chatOptions = probe.chatOptions[0];
         if (!chatOptions) return assert.fail("adapter received no chat options");
-        assert.strictEqual(getSandboxPolicy(runtimeCapabilities(chatOptions)), policyForProfile("full"));
+        assert.strictEqual(getSandboxPolicy(runtimeCapabilities(chatOptions)), access.policy);
         assert.strictEqual(output.filter((event) => event.name === "structured-output.complete").length, 1);
         const diagnostic = output.find((event) => event.name === "controlled.diagnostic");
         assert.deepStrictEqual(diagnostic?.value, { native: true });
@@ -87,6 +89,7 @@ describe("external Harness runtime events", { timeout: 30_000 }, () => {
         assert.strictEqual(launch?.request.identity.run, request.id);
         assert.strictEqual(launch?.request.identity.session, freshSession);
         assert.strictEqual(launch?.request.policy, "full");
+        assert.strictEqual(launch?.request.access, access);
         assert.strictEqual(launch?.request.checkout.path, checkoutPath);
         assert.strictEqual(launch?.request.operatingInstructions.path, "/instructions/implement-agent");
         assert.deepStrictEqual(launch?.request.prompt.slice(1), request.messages);
@@ -180,7 +183,7 @@ describe("external Harness runtime events", { timeout: 30_000 }, () => {
           { type: EventType.RUN_FINISHED, threadId: "session-147", runId: "run-external-test" },
         ];
         const output = yield* makeHarness(descriptor(events, probe))
-          .run({ plan: request, session: freshSession, mcpCredentials: new Map() })
+          .run({ plan: request, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
           .pipe(Stream.runCollect);
         const diffs = output.filter(agUiIsFileDiffEvent);
 
@@ -200,6 +203,7 @@ describe("external Harness runtime events", { timeout: 30_000 }, () => {
     it.effect("scrubs secrets before output, Workspace serialization, and persistence", () =>
       Effect.gen(function* () {
         const secret = "anthropic-test-key-secret";
+        const githubToken = "github-connection-token-153";
         const identifierSecret = "RUN-147";
         const probe = new ControlledProbe();
         const harness = makeHarness(
@@ -209,7 +213,7 @@ describe("external Harness runtime events", { timeout: 30_000 }, () => {
               {
                 type: EventType.CUSTOM,
                 name: identifierSecret,
-                value: { message: `rejected ${identifierSecret} and ${secret}` },
+                value: { message: `rejected ${identifierSecret} and ${secret} as ${githubToken}` },
               },
               {
                 type: EventType.CUSTOM,
@@ -227,8 +231,12 @@ describe("external Harness runtime events", { timeout: 30_000 }, () => {
             }),
           },
         );
+        const access = {
+          ...ungrantedAccess,
+          secrets: new Map([["GH_TOKEN", Redacted.make(githubToken)]]),
+        };
         const output = yield* harness
-          .run({ plan: request, session: freshSession, mcpCredentials: new Map() })
+          .run({ plan: request, session: freshSession, access, mcpCredentials: new Map() })
           .pipe(Stream.runCollect);
         const options = probe.chatOptions[0];
         if (!options) return yield* Effect.die("external Harness opened no chat");
@@ -237,7 +245,7 @@ describe("external Harness runtime events", { timeout: 30_000 }, () => {
         assert.strictEqual(output[0]?.threadId, identifierSecret);
         assert.strictEqual(output[1]?.name, identifierSecret);
         assert.deepStrictEqual(output[1]?.value, {
-          message: "rejected [redacted] and [redacted]",
+          message: "rejected [redacted] and [redacted] as [redacted]",
         });
         // The native adapter's own logger is the one channel cogwork cannot scrub on
         // the way out, so a request carrying secrets has to silence it outright. Drop
@@ -265,6 +273,7 @@ describe("external Harness runtime events", { timeout: 30_000 }, () => {
         yield* Effect.forEach(output, (event) => recorder.record(record, event));
         const persisted = yield* (yield* RunLedger.RunLedger).events(record.id).pipe(Stream.runCollect);
         assert.notInclude(yield* encodeJson(persisted), secret);
+        assert.notInclude(yield* encodeJson(persisted), githubToken);
       }).pipe(Effect.provide(engineTestLayer())),
     );
   });

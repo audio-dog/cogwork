@@ -62,6 +62,7 @@ import {
   validateCheckoutDirectory,
 } from "./harness";
 import { bridgeChat } from "./provider-bridge";
+import type { RunAccess } from "./run-access";
 import { runPlanSkillsMiddleware } from "./run-plan-skill-source";
 import {
   type AvailableSubagent,
@@ -72,7 +73,6 @@ import {
   type SubagentFeed,
   subagentProjection,
 } from "./subagent-runner";
-import { policyForProfile } from "./tools/policy";
 
 type AdapterModel<Adapter extends AnyTextAdapter> = Adapter["model"];
 type AdapterOptions<Adapter extends AnyTextAdapter> = Adapter["~types"]["providerOptions"];
@@ -107,6 +107,7 @@ export interface ExternalHarnessResolvedRequest {
   readonly selection: ExternalHarnessSelection;
   readonly authentication: ExternalHarnessAuthentication;
   readonly policy: OperationPolicyProfile;
+  readonly access: RunAccess;
   readonly instructions: ReadonlyArray<RunPlanInstruction>;
   readonly operatingInstructions: RunPlanOperatingInstructions;
   readonly mcp: ReadonlyArray<ResolvedMcpSkill>;
@@ -287,13 +288,12 @@ const openChat = <Adapter extends AnyTextAdapter>(
 ) => {
   const model = descriptor.projectModel(request);
   const adapter = descriptor.makeAdapter({ model, nativeAuthentication: "host", request });
-  const policy = policyForProfile(request.policy);
   const sandbox = defineSandbox({
     id: `cogwork-${descriptor.name}`,
     provider,
     workspace: defineWorkspace(workspaceDefinition),
     lifecycle: { reuse: "none", snapshot: "none", destroyOnComplete: true },
-    policy,
+    policy: request.access.policy,
     // Kept off: turning it on retains one diff promise per filesystem event for the whole Run.
     fileEvents: false,
   });

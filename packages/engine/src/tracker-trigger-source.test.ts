@@ -151,6 +151,7 @@ describe("Tracker Trigger source", () => {
           priority: "high",
           parameters: label,
           passes: [issueNotBlockedKey],
+          failureReasons: [],
           subject: { title: "Issue 1", url: "https://github.com/acme/example/issues/1" },
           workContext,
         };

@@ -64,7 +64,7 @@ const runner = (probe: ReadinessProbeService): HarnessRunner => ({
     authenticationModes: ["host"],
     session: { affinity: "runtime-host", fork: false, humanAttach: false },
     structuredOutput: "none",
-    policyFidelity: "exact",
+    policyFidelity: { commands: "exact", network: "exact" },
     fileEventFidelity: "absent",
     usageQuality: "none",
     readinessDiagnostics: true,

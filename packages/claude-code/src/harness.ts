@@ -427,7 +427,7 @@ const descriptor = (
         authenticationModes: claudeAuthenticationModes,
         session: { affinity: "sandbox-lineage", fork: true, humanAttach: false },
         structuredOutput: "native",
-        policyFidelity: "profile-only",
+        policyFidelity: { commands: "profile-only", network: "profile-only" },
         fileEventFidelity: "terminal-only",
         usageQuality: "metered",
         readinessDiagnostics: true,

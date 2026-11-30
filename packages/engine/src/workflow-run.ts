@@ -6,7 +6,6 @@ import {
   RunId,
   type RunRecord,
   type WorkflowActionPlan,
-  type WorkflowRecord,
   WorkflowTouchpointFailure,
   workflowOperationResultSchema,
 } from "@cogwork/contracts";
@@ -48,7 +47,8 @@ import { Workflows } from "./workflow";
 import { itemWorkspaceOf } from "./workflow-action-entry";
 import { executeWorkflowActionPlan } from "./workflow-action-plan";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
-import { operationKeyOf, parkedAdmission } from "./workflow-run-admission";
+import { admittedRunAccess } from "./workflow-run-access";
+import { operationKeyOf, parkedAdmission, startableOperation } from "./workflow-run-admission";
 import { type ClaimedWork, ClaimState, makeWorkflowRunAttempts, resendOf } from "./workflow-run-attempts";
 import { make as makeRunEngineTools } from "./workflow-run-engine-tools";
 import { makeWorkflowRunExecutionContext } from "./workflow-run-execution-context";
@@ -67,18 +67,6 @@ interface AdmissionExecutionState {
 
 const resumedLineageParentOf = (admission: TriggerAdmission, plan: WorkflowActionPlan) =>
   admission.event.key._tag === "FanOutChild" ? null : plan.attempt;
-
-const startableOperation = (
-  record: WorkflowRecord,
-  admission: TriggerAdmission,
-  operationId: TriggerAdmission["subscription"]["operation"],
-) => {
-  const document = record.publishedCopy;
-  const hasTrigger = document?.triggers.some(({ id }) => id === admission.subscription.trigger);
-  const operation = document?.operations.find(({ id }) => id === operationId);
-  if (!record.enabled || document === null || !hasTrigger || operation === undefined) return null;
-  return { document, operation };
-};
 
 export const make = Effect.gen(function* () {
   const workflows = yield* Workflows;
@@ -262,6 +250,11 @@ export const make = Effect.gen(function* () {
     });
     if (RunPlanResolution.$is("Rejected")(resolution)) return yield* declineRun(resolution.reason);
     const { plan, toolNeeds } = resolution;
+    const access = yield* admittedRunAccess(admission, plan.sandbox, workspace);
+    if (Result.isFailure(access)) {
+      const { message, park } = access.failure;
+      return yield* refusePreparation(admission, claimed, preparing, message, park);
+    }
     const run: RunRecord = {
       id,
       workspace: runWorkspace,
@@ -289,7 +282,13 @@ export const make = Effect.gen(function* () {
     const engineTools = yield* runEngineTools(toolNeeds, toolWorkspaces, runWorktree);
     const harnessStarted = yield* Ref.make(false);
     const eventsExit = yield* harness
-      .run({ plan, session: prepared.session, mcpCredentials: new Map(), engineTools: engineTools.tools })
+      .run({
+        plan,
+        session: prepared.session,
+        mcpCredentials: new Map(),
+        access: access.success,
+        engineTools: engineTools.tools,
+      })
       .pipe(
         Stream.tap((event) =>
           recorder.record(run, event).pipe(Effect.andThen(Ref.set(harnessStarted, true))),

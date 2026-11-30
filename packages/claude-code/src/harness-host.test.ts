@@ -53,7 +53,7 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
           authenticationModes: ["host", "byok"],
           session: { affinity: "sandbox-lineage", fork: true, humanAttach: false },
           structuredOutput: "native",
-          policyFidelity: "profile-only",
+          policyFidelity: { commands: "profile-only", network: "profile-only" },
           fileEventFidelity: "terminal-only",
           usageQuality: "metered",
           readinessDiagnostics: true,

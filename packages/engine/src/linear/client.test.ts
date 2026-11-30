@@ -115,6 +115,54 @@ describe("LinearClient.listTeams", () => {
   });
 });
 
+describe("LinearClient.readTriggerIssue", () => {
+  it.effect("gives the identifiers of open blocks relations from every relation page", () => {
+    const relation = (type: string, identifier: string, state: string) => ({
+      type,
+      issue: { identifier, state: { type: state } },
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn<typeof globalThis.fetch>((_input, init) => {
+        const { variables } = JSON.parse(String(init?.body));
+        const relations =
+          variables.after === "cursor-1"
+            ? {
+                nodes: [relation("blocks", "ENG-4", "unstarted"), relation("blocks", "ENG-5", "canceled")],
+                pageInfo: { hasNextPage: false, endCursor: null },
+              }
+            : {
+                nodes: [
+                  relation("blocks", "ENG-2", "started"),
+                  relation("blocks", "ENG-3", "completed"),
+                  relation("related", "ENG-6", "started"),
+                ],
+                pageInfo: { hasNextPage: true, endCursor: "cursor-1" },
+              };
+        return Promise.resolve(
+          graphqlResponse({
+            issue: {
+              id: "issue-7",
+              identifier: "ENG-7",
+              title: "Blocked issue",
+              url: "https://linear.app/acme/issue/ENG-7",
+              labels: { nodes: [] },
+              state: { name: "Todo", type: "unstarted" },
+              inverseRelations: relations,
+            },
+          }),
+        );
+      }),
+    );
+
+    return Effect.gen(function* () {
+      const issue = yield* (yield* LinearClient).readTriggerIssue(ref, "ENG-7");
+
+      assert.deepStrictEqual(issue?.openBlockerIds, ["ENG-2", "ENG-4"]);
+    }).pipe(Effect.provide(layer.pipe(Layer.provide(credentials))));
+  });
+});
+
 describe("Linear label history", () => {
   it.effect("finds when a label was applied among history entries that added no labels", () =>
     Effect.gen(function* () {

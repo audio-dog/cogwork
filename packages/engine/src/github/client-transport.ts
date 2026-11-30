@@ -1,4 +1,4 @@
-import { connectionAccountOf } from "@cogwork/contracts";
+import { type ConnectionId, connectionAccountOf } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Data from "effect/Data";
@@ -143,6 +143,19 @@ export const acceptResponse = () => Effect.void;
 export const repoPath = (repo: GitHubRepoRef, suffix: string) =>
   `https://api.github.com/repos/${repo.owner}/${repo.name}${suffix}`;
 
+export const githubConnectionAccount = (connectionId: ConnectionId, tokenEnv: string) => {
+  const account = connectionAccountOf(connectionId);
+  return {
+    connectionId,
+    key: connectionId,
+    issueTracker: "github",
+    organization: account === "default" ? null : account,
+    tokenEnv,
+    clientCredentials: null,
+    oauthClientId: null,
+  };
+};
+
 export const makeTransport = Effect.fn("github.client.makeTransport")(function* (
   client: HttpClient.HttpClient,
 ) {
@@ -216,17 +229,8 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
     consume: ConsumeResponse<A>,
   ) {
     if (repo.connectionId && credentialStore) {
-      const account = connectionAccountOf(repo.connectionId);
       const credential = yield* credentialStore
-        .bearerToken({
-          connectionId: repo.connectionId,
-          key: repo.connectionId,
-          issueTracker: "github",
-          organization: account === "default" ? null : account,
-          tokenEnv: repo.tokenEnv,
-          clientCredentials: null,
-          oauthClientId: null,
-        })
+        .bearerToken(githubConnectionAccount(repo.connectionId, repo.tokenEnv))
         .pipe(
           Effect.mapError((error) =>
             permanentAttemptError(
