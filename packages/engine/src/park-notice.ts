@@ -5,7 +5,7 @@ import * as Effect from "effect/Effect";
 import * as FiberSet from "effect/FiberSet";
 
 import type { CoordinationService } from "./coordination";
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker, parkNoticeKeyPrefix } from "./issue-tracker";
 import { findWorkspace } from "./registry-lookup";
 import { WorkspaceRegistry } from "./registry-service";
 import { parkCommandsByReason, parkSummary } from "./workflow-attention";
@@ -57,7 +57,7 @@ export const withParkNotices = Effect.fn("ParkNotice.withParkNotices")(function*
         workspace,
         ref.id,
         parkNoticeBody(reason),
-        `park:${keyOf(ref)}:${atMillis}`,
+        `${parkNoticeKeyPrefix}${keyOf(ref)}:${atMillis}`,
       );
     },
     (effect) =>

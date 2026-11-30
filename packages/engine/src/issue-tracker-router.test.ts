@@ -284,3 +284,54 @@ describe("routed issue tracker reads", () => {
     }).pipe(Effect.provide(trackerLayer)),
   );
 });
+
+describe("routed park notice deletes", () => {
+  it.effect("deletes the park notices through the tracker of each workspace", () =>
+    Effect.gen(function* () {
+      const deleted: Array<string> = [];
+      const parkNotice = (marker: string) => `Cogwork stopped work.\n\n${marker}`;
+      const tracker = yield* IssueTracker.pipe(
+        Effect.provide(
+          routedLayer.pipe(
+            Layer.provide([
+              Layer.mock(GitHubClient, {
+                listAllComments: () =>
+                  Effect.succeed([
+                    {
+                      id: 11,
+                      authorLogin: "cogwork-bot",
+                      authorAssociation: "MEMBER",
+                      body: parkNotice("<!-- cogwork:write key=park%3Aissue%3Agh%3A%25231%3A1 -->"),
+                      createdAtMillis: 1,
+                    },
+                  ]),
+                deleteComment: (_repo, commentId) => Effect.sync(() => deleted.push(`github ${commentId}`)),
+              }),
+              Layer.mock(LinearClient, {
+                readProse: () =>
+                  Effect.succeed({
+                    body: "",
+                    comments: [
+                      {
+                        id: "lin-12",
+                        authorId: "cogwork-app",
+                        authorAssociation: "NONE" as const,
+                        body: parkNotice("cogwork:write key=park%3Aissue%3Alin%3AAUD-7%3A1"),
+                        createdAtMillis: 1,
+                      },
+                    ],
+                  }),
+                deleteComment: (_ref, commentId) => Effect.sync(() => deleted.push(`linear ${commentId}`)),
+              }),
+            ]),
+          ),
+        ),
+      );
+
+      yield* tracker.deleteParkNotices(githubWorkspace, id("#1"));
+      yield* tracker.deleteParkNotices(linearWorkspace, id("AUD-7"));
+
+      assert.deepStrictEqual(deleted, ["github 11", "linear lin-12"]);
+    }),
+  );
+});

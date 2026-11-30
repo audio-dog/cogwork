@@ -17,6 +17,7 @@ import {
   emptyTriggerRead,
   IssueTrackerError,
   type ListedTrackerItem,
+  isParkNoticeMarker,
   type TrackerComment,
   type TrackerTriggerRead,
 } from "../issue-tracker";
@@ -460,6 +461,19 @@ export const makeIssueActions = (client: GitHubClientService) => {
         `GitHub close #${number}`,
         client.readIssue(repo, number).pipe(Effect.map(({ state }) => state === "closed")),
         client.closeIssue(repo, number),
+      );
+    }),
+    deleteParkNotices: Effect.fn("github.deleteParkNotices")(function* (
+      workspace: WorkspaceIssueTrackerBinding,
+      id: WorkItemId,
+    ) {
+      const repo = yield* target(workspace);
+      const number = yield* issueNumberOf(id);
+      const comments = yield* client.listAllComments(repo, number);
+      yield* Effect.forEach(
+        comments.filter(({ body }) => wireCodec.scan(body).some(isParkNoticeMarker)),
+        (comment) => client.deleteComment(repo, comment.id),
+        { discard: true },
       );
     }),
   };

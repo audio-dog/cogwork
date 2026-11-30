@@ -10,7 +10,7 @@ import { CredentialStore } from "../credential-store";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import { LinearClient, layer } from "./client";
 import type { LinearTeamRef } from "./client-transport";
-import { makeIssueReads } from "./host";
+import { makeIssueActions, makeIssueReads } from "./host";
 import { wireCodec } from "./markers";
 
 const workspace: WorkspaceIssueTrackerBinding = {
@@ -171,5 +171,48 @@ describe("Linear reads over several teams", () => {
         Layer.mock(LinearClient, { observeLabelledIssues: (ref) => Effect.fail(teamNotFound(ref.team)) }),
       ),
     ),
+  );
+});
+
+describe("Linear park notices", () => {
+  it.effect("deletes only the comments that carry a park notice marker", () =>
+    Effect.gen(function* () {
+      const deleted: Array<string> = [];
+      const comment = (id: string, body: string) => ({
+        id,
+        authorId: "cogwork-app",
+        authorAssociation: "NONE" as const,
+        body,
+        createdAtMillis: 1,
+      });
+      const client = yield* LinearClient.pipe(
+        Effect.provide(
+          Layer.mock(LinearClient, {
+            readProse: () =>
+              Effect.succeed({
+                body: "",
+                comments: [
+                  comment(
+                    "a",
+                    "Cogwork stopped work.\n\ncogwork:write key=park%3Aissue%3Alin%3AAUD-7%3A1000",
+                  ),
+                  comment("b", "Plan posted.\n\ncogwork:write key=issue%3Alin%3AAUD-7%3Aimplement%3A1%3A0"),
+                  comment("c", "cogwork:agent-note park: noted"),
+                  comment("d", "Please park this one."),
+                  comment(
+                    "e",
+                    "Cogwork stopped work.\n\ncogwork:write key=park%3Aissue%3Alin%3AAUD-7%3A2000",
+                  ),
+                ],
+              }),
+            deleteComment: (_ref, commentId) => Effect.sync(() => deleted.push(commentId)),
+          }),
+        ),
+      );
+
+      yield* makeIssueActions(client).deleteParkNotices(workspace, issueId);
+
+      assert.deepStrictEqual(deleted, ["a", "e"]);
+    }),
   );
 });

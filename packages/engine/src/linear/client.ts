@@ -370,6 +370,8 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
       mutate(ref, "commentCreate", (sdk) => sdk.createComment({ issueId, body })),
     editComment: (ref: LinearTeamRef, commentId: string, body: string) =>
       mutate(ref, "commentUpdate", (sdk) => sdk.updateComment(commentId, { body })),
+    deleteComment: (ref: LinearTeamRef, commentId: string) =>
+      mutate(ref, "commentDelete", (sdk) => sdk.deleteComment(commentId)),
   };
 });
 

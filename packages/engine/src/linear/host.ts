@@ -12,6 +12,7 @@ import {
   type CreateIssueInput,
   convergeTrackerState,
   IssueTrackerError,
+  isParkNoticeMarker,
   type ListedTrackerItem,
   type TrackerComment,
   type TrackerTargetFailure,
@@ -392,6 +393,18 @@ export const makeIssueActions = (client: LinearClientService) => {
         completedStateId(client, target).pipe(
           Effect.flatMap((stateId) => client.setState(target, id, stateId)),
         ),
+      );
+    }),
+    deleteParkNotices: Effect.fn("linear.deleteParkNotices")(function* (
+      workspace: WorkspaceIssueTrackerBinding,
+      id: WorkItemId,
+    ) {
+      const target = yield* targetForIssue(workspace, id);
+      const { comments } = yield* client.readProse(target, id);
+      yield* Effect.forEach(
+        comments.filter(({ body }) => wireCodec.scan(body).some(isParkNoticeMarker)),
+        (comment) => client.deleteComment(target, comment.id),
+        { discard: true },
       );
     }),
   };

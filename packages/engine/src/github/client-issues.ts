@@ -450,5 +450,9 @@ export const makeIssueClient = (transport: GitHubTransport) => {
     createPerformanceComment,
     editComment: (repo: GitHubRepoRef, commentId: number, body: string) =>
       sendJson(repo, HttpClientRequest.patch(repoPath(repo, `/issues/comments/${commentId}`)), { body }),
+    deleteComment: (repo: GitHubRepoRef, commentId: number) =>
+      withTransientRetry(
+        send(repo, HttpClientRequest.delete(repoPath(repo, `/issues/comments/${commentId}`)), acceptResponse),
+      ),
   };
 };
