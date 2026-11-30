@@ -3,16 +3,13 @@ import * as Effect from "effect/Effect";
 
 import type { GitService } from "./git";
 
-export interface ItemWorktreeLocation {
+interface ItemWorktreeLocation {
   readonly repoPath: string;
   readonly path: string;
   readonly remote: string;
   readonly baseBranch: string;
   readonly branch: BranchName;
 }
-
-const isRegistered = (git: GitService, { repoPath, path }: ItemWorktreeLocation) =>
-  git.listWorktrees(repoPath).pipe(Effect.map((entries) => entries.some((entry) => entry.path === path)));
 
 const unpushedCommits = Effect.fn("Worktree.unpushedCommits")(function* (
   git: GitService,
@@ -32,19 +29,19 @@ const unpushedCommits = Effect.fn("Worktree.unpushedCommits")(function* (
   return divergence.ahead;
 });
 
-export const itemWorktree = Effect.fn("Worktree.itemWorktree")(function* (
+export const itemBranch = Effect.fn("Worktree.itemBranch")(function* (
   git: GitService,
   location: ItemWorktreeLocation,
 ) {
-  if (!(yield* isRegistered(git, location))) return null;
+  if (!(yield* git.localBranchExists(location.repoPath, location.branch))) return null;
   return { branch: location.branch, unpushedCommits: yield* unpushedCommits(git, location) };
 });
 
 export const removeItemWorktree = Effect.fn("Worktree.removeItemWorktree")(function* (
   git: GitService,
-  location: ItemWorktreeLocation,
+  { repoPath, path, branch }: ItemWorktreeLocation,
 ) {
-  if (!(yield* isRegistered(git, location))) return;
-  yield* git.removeWorktree(location.repoPath, location.path, true);
-  yield* git.deleteBranch(location.repoPath, location.branch);
+  const entries = yield* git.listWorktrees(repoPath);
+  if (entries.some((entry) => entry.path === path)) yield* git.removeWorktree(repoPath, path, true);
+  if (yield* git.localBranchExists(repoPath, branch)) yield* git.deleteBranch(repoPath, branch);
 });

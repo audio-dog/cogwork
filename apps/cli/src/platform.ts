@@ -244,7 +244,12 @@ export const gitLayer = Layer.effect(
           ),
           Effect.map(({ entries }) => entries),
         ),
-      deleteBranch: (repoPath, branch) => runGit(repoPath, ["branch", "-D", branch]).pipe(Effect.asVoid),
+      localBranchExists: (repoPath, branch) =>
+        runGit(repoPath, ["rev-parse", "--verify", "--quiet", `refs/heads/${branch}`], [0, 1]).pipe(
+          Effect.map((stdout) => stdout.trim() !== ""),
+        ),
+      deleteBranch: (repoPath, branch) =>
+        runGit(repoPath, ["branch", "-D", "--", branch]).pipe(Effect.asVoid),
       fastForward: (worktreePath, remote, branch) =>
         runGit(worktreePath, ["merge", "--ff-only", `${remote}/${branch}`]).pipe(Effect.asVoid),
       divergence: (worktreePath, remote, baseBranch, head = { branch: baseBranch }) => {

@@ -20,7 +20,7 @@ import {
   unresolvableMessage,
 } from "./worktree-diagnostics";
 import { WorktreeFs } from "./worktree-fs";
-import { itemWorktree, removeItemWorktree } from "./worktree-item";
+import { itemBranch, removeItemWorktree } from "./worktree-item";
 import { baseBranchOf, linkPathsFor, remoteOf, type WorktreeSettings } from "./worktree-settings";
 
 export const worktreeEnsureDuration = Metric.timer("cogwork_worktree_ensure_duration", {
@@ -517,8 +517,8 @@ export const make = Effect.gen(function* () {
     pushBranchIfAhead,
     list,
     remove,
-    itemWorktree: (workspace: RegisteredWorkspace, branch: BranchName) =>
-      itemWorktree(git, itemLocation(workspace, branch)),
+    itemBranch: (workspace: RegisteredWorkspace, branch: BranchName) =>
+      itemBranch(git, itemLocation(workspace, branch)),
     removeItemWorktree: (workspace: RegisteredWorkspace, branch: BranchName) =>
       removeItemWorktree(git, itemLocation(workspace, branch)),
     reconcile,

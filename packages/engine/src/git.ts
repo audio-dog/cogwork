@@ -62,6 +62,7 @@ export interface GitService {
     force: boolean,
   ) => Effect.Effect<void, GitError>;
   readonly listWorktrees: (repoPath: string) => Effect.Effect<ReadonlyArray<WorktreeEntry>, GitError>;
+  readonly localBranchExists: (repoPath: string, branch: string) => Effect.Effect<boolean, GitError>;
   readonly deleteBranch: (repoPath: string, branch: string) => Effect.Effect<void, GitError>;
   readonly fastForward: (
     worktreePath: string,

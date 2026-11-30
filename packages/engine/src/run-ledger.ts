@@ -133,7 +133,7 @@ const consecutiveCrashesOf = (runs: ReadonlyArray<RunRecord>, sinceMillis: numbe
   return ordered.length - (lastNonCrash + 1);
 };
 
-const latestRunWhere = (runs: ReadonlyArray<RunRecord>, match: (run: RunRecord) => boolean) =>
+export const latestRunWhere = (runs: ReadonlyArray<RunRecord>, match: (run: RunRecord) => boolean) =>
   runs.reduce<RunRecord | null>((latest, run) => {
     if (!match(run)) return latest;
     if (latest !== null && latest.startedAtMillis > run.startedAtMillis) return latest;

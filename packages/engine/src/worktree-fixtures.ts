@@ -91,6 +91,7 @@ export const fakeGit = (
   options: {
     readonly worktrees?: ReadonlyArray<WorktreeEntry>;
     readonly remoteBranches?: ReadonlyArray<string>;
+    readonly localBranches?: ReadonlyArray<string>;
     readonly divergence?: BranchDivergence;
     readonly divergenceByBase?: Readonly<Record<string, BranchDivergence>>;
     readonly operation?: GitOperationInProgress;
@@ -98,6 +99,7 @@ export const fakeGit = (
     readonly addAfterRemoval?: string;
     readonly fetchFailure?: GitError;
     readonly rebaseFailure?: GitError;
+    readonly removeFailure?: GitError;
   },
 ) => {
   const remotes = new Set(options.remoteBranches ?? []);
@@ -129,11 +131,15 @@ export const fakeGit = (
       );
     },
     removeWorktree: (_repoPath: string, worktreePath: string, force: boolean) =>
-      Ref.update(recorder.removed, (log) => [...log, { path: worktreePath, force }]),
+      options.removeFailure === undefined
+        ? Ref.update(recorder.removed, (log) => [...log, { path: worktreePath, force }])
+        : Effect.fail(options.removeFailure),
     listWorktrees: (_repoPath: string) =>
       Ref.get(recorder.registeredWorktrees).pipe(
         Effect.map((registered) => [...(options.worktrees ?? []), ...registered]),
       ),
+    localBranchExists: (_repoPath: string, branch: string) =>
+      Effect.succeed(options.localBranches?.includes(branch) ?? false),
     deleteBranch: (_repoPath: string, branch: string) =>
       Ref.update(recorder.deletedBranches, (log) => [...log, branch]),
     fastForward: (worktreePath: string, _remote: string, _branch: string) =>

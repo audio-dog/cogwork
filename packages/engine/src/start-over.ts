@@ -1,4 +1,5 @@
 import {
+  type BranchName,
   ControlStoreFailure,
   keyOf,
   type RunRecord,
@@ -15,9 +16,9 @@ import { ControlStore } from "./control-store";
 import { findWorkspace } from "./registry-lookup";
 import { WorkspaceRegistry } from "./registry-service";
 import { RunCancellation, RunControl, type RunControlService } from "./run-control";
-import { RunLedger, type RunLedgerError } from "./run-ledger";
+import { latestRunWhere, RunLedger, type RunLedgerError } from "./run-ledger";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
-import { WorktreeManager } from "./worktree";
+import { branchBelongsToTicketSlug, ticketSlug, WorktreeManager } from "./worktree";
 
 const coordinationTables = [
   "trigger_admissions",
@@ -44,13 +45,16 @@ const ledgerFailure = (error: RunLedgerError) => storeFailure(error.message, err
 
 const gitRefusal = (message: string) => Effect.fail(new StartOverRefused({ reason: "git-failed", message }));
 
-const noWorktree = { branch: null, unpushedCommits: 0 } as const;
+const noBranch = { branch: null, unpushedCommits: 0 } as const;
 
-const latestBranchOf = (runs: ReadonlyArray<RunRecord>) =>
-  runs
-    .filter((run) => run.branch !== null)
-    .toSorted((left, right) => right.startedAtMillis - left.startedAtMillis)
-    .at(0)?.branch ?? null;
+const ownsBranch = (item: TrackerItem, branch: BranchName) =>
+  item._tag === "Issue" && branchBelongsToTicketSlug(branch, ticketSlug(item.id));
+
+const branchInUse = (item: TrackerItem, branch: BranchName) =>
+  new StartOverRefused({
+    reason: "run-active",
+    message: `A Run of another work item uses branch ${branch}. Wait for it to end, then start over ${keyOf(item)}.`,
+  });
 
 const trackerItemOf = (item: WorkItemRef) =>
   isTrackerItem(item)
@@ -107,26 +111,30 @@ const itemWorktreeTarget = Effect.fn("StartOver.itemWorktreeTarget")(function* (
   item: TrackerItem,
   runs: ReadonlyArray<RunRecord>,
 ) {
-  const branch = latestBranchOf(runs);
+  const branch = latestRunWhere(runs, (run) => run.branch !== null)?.branch ?? null;
+  if (branch === null || !ownsBranch(item, branch)) return null;
   const workspace = findWorkspace(yield* (yield* WorkspaceRegistry).state, item.workspace);
-  if (branch === null || workspace === undefined) return null;
+  if (workspace === undefined) return null;
+  const isOtherItemRun = (run: RunRecord) =>
+    run.workspace === item.workspace && run.branch === branch && !runs.some(({ id }) => id === run.id);
+  if ((yield* (yield* RunLedger).runningRuns).some(isOtherItemRun)) return yield* branchInUse(item, branch);
   return { workspace, branch };
 });
 
-const previewWorktree = Effect.fn("StartOver.previewWorktree")(function* (
+const previewBranch = Effect.fn("StartOver.previewBranch")(function* (
   item: TrackerItem,
   runs: ReadonlyArray<RunRecord>,
 ) {
   const target = yield* itemWorktreeTarget(item, runs);
-  if (target === null) return noWorktree;
-  return (yield* (yield* WorktreeManager).itemWorktree(target.workspace, target.branch)) ?? noWorktree;
+  if (target === null) return noBranch;
+  return (yield* (yield* WorktreeManager).itemBranch(target.workspace, target.branch)) ?? noBranch;
 });
 
 export const previewStartOver = Effect.fn("Daemon.PreviewStartOver")(
   function* (payload: { readonly item: WorkItemRef }) {
     const item = yield* trackerItemOf(payload.item);
     const runs = yield* (yield* RunLedger).runsForItem(item.workspace, runIdentityOf(item).workItem);
-    return { runs: runs.length, ...(yield* previewWorktree(item, runs)) };
+    return { runs: runs.length, ...(yield* previewBranch(item, runs)) };
   },
   Effect.catchTags({
     RunLedgerError: ledgerFailure,
@@ -180,7 +188,7 @@ export const startOver = Effect.fn("Daemon.StartOver")(
     RunLedgerError: ledgerFailure,
     GitError: (error) =>
       gitRefusal(
-        `Git could not remove the item's worktree or branch: ${error.message}. Cogwork deleted no records. Try again.`,
+        `Git could not remove the item's worktree or branch: ${error.message}. Cogwork deleted no records.`,
       ),
   }),
 );

@@ -10,6 +10,7 @@ const baseGit = {
   addWorktree: () => Effect.void,
   removeWorktree: () => Effect.void,
   listWorktrees: () => Effect.succeed([]),
+  localBranchExists: () => Effect.succeed(false),
   deleteBranch: () => Effect.void,
   fastForward: () => Effect.void,
   divergence: () => Effect.succeed({ ahead: 0, behind: 0 }),

@@ -54,18 +54,21 @@ describe("Worktree.remove", () => {
 });
 
 describe("Worktree.removeItemWorktree", () => {
-  it.effect("force-removes the item's worktree, then deletes its local branch", () =>
+  it.effect.each([
+    { worktrees: [itemEntry], removed: [{ path: itemEntry.path, force: true }] },
+    { worktrees: [], removed: [] },
+  ])("deletes the local branch, with $worktrees.length registered worktree", ({ worktrees, removed }) =>
     Effect.gen(function* () {
-      const { recorder, manager } = yield* managerWith({ worktrees: [itemEntry] });
+      const { recorder, manager } = yield* managerWith({ worktrees, localBranches: [itemBranch] });
 
       yield* manager.removeItemWorktree(workspaceWith(), itemBranch);
 
-      assert.deepStrictEqual(yield* Ref.get(recorder.removed), [{ path: itemEntry.path, force: true }]);
+      assert.deepStrictEqual(yield* Ref.get(recorder.removed), removed);
       assert.deepStrictEqual(yield* Ref.get(recorder.deletedBranches), [itemBranch]);
     }),
   );
 
-  it.effect("passes with no Git change when the item has no worktree", () =>
+  it.effect("passes with no Git change when the item has no worktree and no local branch", () =>
     Effect.gen(function* () {
       const { recorder, manager } = yield* managerWith({});
 
@@ -77,7 +80,7 @@ describe("Worktree.removeItemWorktree", () => {
   );
 });
 
-describe("Worktree.itemWorktree", () => {
+describe("Worktree.itemBranch", () => {
   it.effect.each([
     { remoteBranches: [itemBranch], measuredAgainst: itemBranch, unpushedCommits: 2 },
     { remoteBranches: [], measuredAgainst: "main", unpushedCommits: 5 },
@@ -86,12 +89,12 @@ describe("Worktree.itemWorktree", () => {
     ({ remoteBranches, measuredAgainst, unpushedCommits }) =>
       Effect.gen(function* () {
         const { recorder, manager } = yield* managerWith({
-          worktrees: [itemEntry],
+          localBranches: [itemBranch],
           remoteBranches,
           divergenceByBase: { [itemBranch]: { ahead: 2, behind: 1 }, main: { ahead: 5, behind: 3 } },
         });
 
-        assert.deepStrictEqual(yield* manager.itemWorktree(workspaceWith(), itemBranch), {
+        assert.deepStrictEqual(yield* manager.itemBranch(workspaceWith(), itemBranch), {
           branch: itemBranch,
           unpushedCommits,
         });
@@ -102,11 +105,11 @@ describe("Worktree.itemWorktree", () => {
       }),
   );
 
-  it.effect("reads no worktree when the item has none", () =>
+  it.effect("reads no branch when the item has no local branch", () =>
     Effect.gen(function* () {
-      const { manager } = yield* managerWith({});
+      const { manager } = yield* managerWith({ worktrees: [itemEntry] });
 
-      assert.isNull(yield* manager.itemWorktree(workspaceWith(), itemBranch));
+      assert.isNull(yield* manager.itemBranch(workspaceWith(), itemBranch));
     }),
   );
 });
