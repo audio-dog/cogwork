@@ -42,10 +42,6 @@
       "linter": {
         "enabled": false
       }
-    },
-    {
-      "includes": ["**/*.jsx", "**/*.tsx"],
-      "plugins": ["./configs/lint/jsx.grit"]
     }
   ]
 }

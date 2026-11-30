@@ -1,3 +1,4 @@
+import { type Theme, useTheme } from "@cogwork/ui/components/theme-provider";
 import { ToggleGroup, ToggleGroupItem } from "@cogwork/ui/components/toggle-group";
 import { cn } from "@cogwork/ui/lib/utils";
 import { RiComputerLine, RiMoonLine, RiSunLine } from "@remixicon/react";
@@ -5,7 +6,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { ComponentType } from "react";
 
 import { SettingsSection, useFocusFlash } from "../../components/settings-parts";
-import { type Theme, useTheme } from "../../components/theme-provider";
 import { settingEntry } from "../../features/settings-catalog";
 
 const THEME_TILES: readonly { value: Theme; label: string; icon: ComponentType }[] = [

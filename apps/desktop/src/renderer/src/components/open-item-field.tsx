@@ -10,17 +10,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@cogwork/ui/components/select";
+import { useAtomValue } from "@effect/atom-react";
 import * as Result from "effect/Result";
 import { type FormEvent, useState } from "react";
 
 import { BoardResult, useBoard } from "../features/activity-session";
 import { registeredWorkspaceOptions } from "../features/feed";
-import { useChromeStore } from "../store/chrome";
+import { workspaceFilterAtom } from "../store/chrome";
 import { useRightPanelStore } from "../store/right-panel";
 
 export function OpenItemField() {
   const result = useBoard();
-  const filter = useChromeStore((state) => state.workspaceFilter);
+  const filter = useAtomValue(workspaceFilterAtom);
   const openItem = useRightPanelStore((state) => state.openItem);
   const [reference, setReference] = useState("");
   const [chosen, setChosen] = useState<WorkspaceId | null>(null);

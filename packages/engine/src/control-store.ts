@@ -1,52 +1,54 @@
-import { DatabaseSync } from "node:sqlite";
-
 import {
   type Connection,
   type ConnectionId,
-  Connection as ConnectionSchema,
-  type ContributionSettingCell,
-  type ContributionSettingRow,
-  ContributionSettingRow as ContributionSettingRowSchema,
-  ContributionSettingScope,
   ContributionSettingUpdate,
-  type ContributionSettingValue,
   ControlStoreFailure,
   type ControlStore as ControlStorePicture,
-  type DaemonLimits,
-  DaemonLimits as DaemonLimitsSchema,
   type DaemonLimitUpdate,
   defaultDaemonLimits,
-  HarnessEnablement,
   type HarnessName,
-  type OperationSettingCell,
-  OperationSettingName,
-  type OperationSettingRow,
-  OperationSettingRow as OperationSettingRowSchema,
-  OperationSettingScope,
   OperationSettingUpdate,
   type PluginInstall,
-  PluginInstall as PluginInstallSchema,
   StaleControlStoreWrite,
 } from "@cogwork/contracts";
 import * as SqliteClient from "@effect/sql-sqlite-node/SqliteClient";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
-import * as Data from "effect/Data";
-import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
-import * as Path from "effect/Path";
-import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as SqlClient from "effect/sql/SqlClient";
-import lockfile, { type LockOptions } from "proper-lockfile";
 
-import * as controlStoreSchema from "./control-store-schema";
-import * as SqliteSchema from "./sqlite-schema";
+import {
+  backupRenameShapedStoreIfRequired,
+  bootFailureMessage,
+  ControlStoreBootError,
+  controlStoreSchemaStatements,
+  convergeSchema,
+  initializeStoreFile,
+  prepareStoreDirectory,
+  prepareStoreForRenameBackup,
+  recoverSchemaPreflightFailure,
+  runDatabasePragma,
+  withSchemaPreflightLock,
+} from "./control-store-boot";
+import {
+  clearContributionSetting,
+  clearOperationSetting,
+  deleteDroppedContributionSettings,
+  readPicture,
+  readPluginInstalls,
+  setContributionSetting,
+  setDaemonLimitFailure,
+  setOperationSetting,
+  storeFailure,
+  writeHarnessEnabled,
+  writePluginInstall,
+} from "./control-store-rows";
 
 export const controlStoreWriteGateWaitDuration = Metric.timer(
   "cogwork_control_store_write_gate_wait_duration",
@@ -93,33 +95,7 @@ export type ControlStoreService = {
       readonly picture: Effect.Effect<never, ControlStoreFailure>;
     })
 );
-export class ControlStoreBootError extends Data.TaggedError("ControlStoreBootError")<{
-  readonly message: string;
-}> {}
-class RenameShapedControlStoreDiff extends Data.TaggedError("RenameShapedControlStoreDiff")<{
-  readonly message: string;
-}> {}
-
-type ControlStoreSchemaStatements = Effect.Effect<
-  ReadonlyArray<string>,
-  ControlStoreBootError | RenameShapedControlStoreDiff,
-  SqlClient.SqlClient
->;
-type ControlStoreSchemaChange = {
-  readonly classification: "additive" | "destructive";
-  readonly statement: string;
-};
 type ControlStoreClientOptions = Pick<SqliteClient.SqliteClientConfig, "busyTimeout">;
-
-type WalCheckpoint = {
-  readonly busy: number;
-  readonly checkpointed: number;
-  readonly log: number;
-};
-
-type SqliteJournalMode = {
-  readonly journal_mode: string;
-};
 
 type AutoVacuumMode = {
   readonly auto_vacuum: number;
@@ -129,430 +105,9 @@ type FreelistPageCount = {
   readonly freelist_count: number;
 };
 
-const PageCount = Schema.Struct({ page_count: Schema.Finite });
-
-const walBackupFailure = (error: unknown) =>
-  new ControlStoreBootError({
-    message: `Control store WAL preparation failed: ${messageOf(error)}`,
-  });
-
 const maximumRunEventAge = Duration.days(30);
 const maximumRunEventBytes = 256 * 1024 * 1024;
 const maximumIncrementalVacuumPages = 4096;
-const schemaPreflightLockOptions = {
-  realpath: false,
-  retries: {
-    retries: 200,
-    factor: 1,
-    minTimeout: 50,
-    maxTimeout: 50,
-    randomize: true,
-  },
-  stale: 5_000,
-  update: 1_000,
-} satisfies LockOptions;
-const additiveSchemaStatementPatterns = [
-  /^CREATE\s+TABLE\s+/i,
-  /^CREATE\s+(?:UNIQUE\s+)?INDEX\s+/i,
-  /^ALTER\s+TABLE\s+(?:"[^"]+"|`[^`]+`|\[[^\]]+\]|\S+)\s+ADD(?:\s+COLUMN)?\s+/i,
-];
-
-const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
-
-const databaseFileFailure = (operation: string) => (error: unknown) =>
-  new ControlStoreBootError({
-    message: `Control store database ${operation} failed: ${messageOf(error)}`,
-  });
-
-const withDatabaseFile = <A>(storePath: string, operation: string, use: (database: DatabaseSync) => A) =>
-  Effect.acquireUseRelease(
-    Effect.try({
-      try: () => new DatabaseSync(storePath),
-      catch: databaseFileFailure("open"),
-    }),
-    (database) =>
-      Effect.try({
-        try: () => use(database),
-        catch: databaseFileFailure(operation),
-      }),
-    (database) =>
-      Effect.try({
-        try: () => database.close(),
-        catch: databaseFileFailure("close"),
-      }),
-  );
-
-const runDatabasePragma = Effect.fn("ControlStore.runDatabasePragma")(
-  (storePath: string, statement: string) =>
-    withDatabaseFile(storePath, "pragma", (database) => database.exec(statement)),
-);
-
-const initializeStoreFile = Effect.fn("ControlStore.initializeStoreFile")((storePath: string) =>
-  withDatabaseFile(storePath, "initialize", (database) => {
-    const { page_count: pageCount } = Schema.decodeUnknownSync(PageCount)(
-      database.prepare("PRAGMA page_count;").get(),
-    );
-    if (pageCount > 0) return;
-    database.exec("PRAGMA auto_vacuum=INCREMENTAL;");
-  }),
-);
-
-const schemaDiffError = (error: SqliteSchema.SqliteSchemaDiffError) => {
-  if (error.reason === "rename-shaped") return new RenameShapedControlStoreDiff({ message: error.message });
-  return new ControlStoreBootError({ message: `Control store schema diff failed: ${error.message}` });
-};
-
-const classifySchemaStatement = (statement: string) =>
-  ({
-    classification: additiveSchemaStatementPatterns.some((pattern) => pattern.test(statement.trim()))
-      ? "additive"
-      : "destructive",
-    statement,
-  }) satisfies ControlStoreSchemaChange;
-
-// SQLite rejects ADD COLUMN ... NOT NULL without a default even on an empty table, so the table is
-// dropped and recreated from the schema; its rows are discarded, as ADR 0015 permits before release.
-const tableGainingRequiredColumn = (statement: string) => {
-  const table = /^ALTER\s+TABLE\s+`([^`]+)`\s+ADD\s/i.exec(statement.trim())?.[1];
-  if (table === undefined || !/\bNOT\s+NULL\b/i.test(statement) || /\bDEFAULT\b/i.test(statement)) return [];
-  return [table];
-};
-
-const isForeignKeysPragma = (statement: string) => /^PRAGMA\s+foreign_keys\s*=/i.test(statement.trim());
-
-const disablesForeignKeys = (statement: string) =>
-  /^PRAGMA\s+foreign_keys\s*=\s*OFF\s*;?$/i.test(statement.trim());
-
-const storeFailure = (operation: string) => (error: unknown) =>
-  ControlStoreFailure.make({ operation, message: messageOf(error), retryable: true });
-
-const decodeDaemonLimits = Schema.decodeUnknownEffect(DaemonLimitsSchema);
-const decodeConnection = Schema.decodeUnknownEffect(ConnectionSchema);
-const decodeContributionSettingRow = Schema.decodeUnknownEffect(ContributionSettingRowSchema);
-const decodeOperationSettingRow = Schema.decodeUnknownEffect(OperationSettingRowSchema);
-const decodePluginInstall = Schema.decodeUnknownEffect(PluginInstallSchema);
-const JsonValue = Schema.fromJsonString(Schema.Unknown);
-const decodeJson = Schema.decodeUnknownEffect(JsonValue);
-const encodeJson = Schema.encodeUnknownEffect(JsonValue);
-const isStaleControlStoreWrite = Schema.is(StaleControlStoreWrite);
-
-const setDaemonLimitFailure = (error: unknown) =>
-  isStaleControlStoreWrite(error) ? error : storeFailure("set daemon limit")(error);
-
-const StoredOperationSettingRow = Schema.Struct({
-  setting: Schema.String,
-  scope: Schema.Literals(["settings-profile", "runtime-host", "private-workspace-overlay"]),
-  workspace: Schema.String,
-  value: Schema.String,
-});
-type StoredOperationSettingRow = typeof StoredOperationSettingRow.Type;
-
-const StoredContributionSettingRow = Schema.Struct({
-  contribution: Schema.String,
-  scope: Schema.Literals(["settings-profile", "private-workspace-overlay"]),
-  workspace: Schema.String,
-  enabled: Schema.Literals([0, 1]),
-});
-type StoredContributionSettingRow = typeof StoredContributionSettingRow.Type;
-
-const decodeStoredContributionSettingRows = Schema.decodeUnknownEffect(
-  Schema.Array(StoredContributionSettingRow),
-);
-
-const decodeStoredOperationSettingRows = Schema.decodeUnknownEffect(Schema.Array(StoredOperationSettingRow));
-
-const StoredHarnessSetting = Schema.Struct({
-  harness: Schema.String,
-  enabled: Schema.Literals([0, 1]),
-});
-type StoredHarnessSetting = typeof StoredHarnessSetting.Type;
-const decodeStoredHarnessSettings = Schema.decodeUnknownEffect(Schema.Array(StoredHarnessSetting));
-const decodeHarnessSettings = Schema.decodeUnknownEffect(Schema.Array(HarnessEnablement));
-
-const readHarnessSettings = Effect.fn("ControlStore.readHarnessSettings")(function* (
-  sql: SqlClient.SqlClient,
-) {
-  const stored = yield* sql<StoredHarnessSetting>`
-    SELECT harness, enabled
-    FROM harness_settings
-    ORDER BY harness
-  `;
-  const rows = yield* decodeStoredHarnessSettings(stored);
-  return yield* decodeHarnessSettings(
-    rows.map((row) => ({ harness: row.harness, enabled: row.enabled === 1 })),
-  );
-});
-
-const StoredPluginInstall = Schema.Struct({
-  pluginId: Schema.String,
-  resolvedIdentity: Schema.String,
-  principal: Schema.String,
-  installedAtMillis: Schema.Finite,
-});
-type StoredPluginInstall = typeof StoredPluginInstall.Type;
-const decodeStoredPluginInstalls = Schema.decodeUnknownEffect(Schema.Array(StoredPluginInstall));
-
-const contributionScopeOf = (row: StoredContributionSettingRow) =>
-  row.scope === "settings-profile"
-    ? ({ _tag: "SettingsProfile" } satisfies { readonly _tag: "SettingsProfile" })
-    : ({
-        _tag: "PrivateWorkspaceOverlay",
-        workspace: row.workspace,
-      } satisfies {
-        readonly _tag: "PrivateWorkspaceOverlay";
-        readonly workspace: string | null;
-      });
-
-const readContributionSettings = (sql: SqlClient.SqlClient) =>
-  Effect.gen(function* () {
-    const stored = yield* sql<StoredContributionSettingRow>`
-      SELECT contribution, scope, workspace, enabled
-      FROM contribution_settings
-      ORDER BY contribution, scope, workspace
-    `;
-    const rows = yield* decodeStoredContributionSettingRows(stored);
-    return yield* Effect.forEach(rows, (row) =>
-      decodeContributionSettingRow({
-        contribution: { id: row.contribution, kind: "mcp-server" },
-        scope: contributionScopeOf(row),
-        enabled: row.enabled === 1,
-      }),
-    );
-  });
-
-const StoredConnection = Schema.Struct({
-  id: Schema.String,
-  system: Schema.String,
-  account: Schema.String,
-  status: Schema.String,
-});
-type StoredConnection = typeof StoredConnection.Type;
-const decodeStoredConnections = Schema.decodeUnknownEffect(Schema.Array(StoredConnection));
-
-const readConnections = Effect.fn("ControlStore.readConnections")(function* (sql: SqlClient.SqlClient) {
-  const stored = yield* sql<StoredConnection>`
-      SELECT id, system, account, status
-      FROM connections
-      ORDER BY system, account
-    `;
-  const rows = yield* decodeStoredConnections(stored);
-  return yield* Effect.forEach(rows, (row) => decodeConnection(row));
-});
-
-const scopeOf = (row: StoredOperationSettingRow) => {
-  if (row.scope === "settings-profile") return { _tag: "SettingsProfile" };
-  if (row.scope === "runtime-host") return { _tag: "RuntimeHost" };
-  return { _tag: "PrivateWorkspaceOverlay", workspace: row.workspace };
-};
-
-const decodeStoredOperationSettingRow = Effect.fn("ControlStore.decodeStoredOperationSettingRow")(function* (
-  row: StoredOperationSettingRow,
-) {
-  if (!Schema.is(OperationSettingName)(row.setting)) {
-    yield* Effect.logWarning("ignored stored retired or unknown Operation setting", {
-      setting: row.setting,
-    });
-    return null;
-  }
-  const value = yield* decodeJson(row.value);
-  return yield* decodeOperationSettingRow({
-    setting: row.setting,
-    level: { _tag: "Default" },
-    scope: scopeOf(row),
-    value,
-  });
-});
-
-const readOperationSettings = (sql: SqlClient.SqlClient) =>
-  Effect.gen(function* () {
-    const stored = yield* sql<StoredOperationSettingRow>`
-      SELECT setting, scope, workspace, value
-      FROM operation_settings
-      ORDER BY setting, scope, workspace
-    `;
-    const rows = yield* decodeStoredOperationSettingRows(stored);
-    return yield* Effect.forEach(rows, decodeStoredOperationSettingRow).pipe(
-      Effect.map((decoded) => decoded.filter((row) => row !== null)),
-    );
-  });
-
-const readPluginInstalls = (sql: SqlClient.SqlClient) =>
-  Effect.gen(function* () {
-    const stored = yield* sql<StoredPluginInstall>`
-      SELECT
-        plugin_id AS pluginId,
-        resolved_identity AS resolvedIdentity,
-        principal,
-        installed_at_millis AS installedAtMillis
-      FROM plugin_installs
-      ORDER BY plugin_id
-    `;
-    const rows = yield* decodeStoredPluginInstalls(stored);
-    return yield* Effect.forEach(rows, (row) => decodePluginInstall(row));
-  });
-
-const readPicture = (sql: SqlClient.SqlClient) =>
-  Effect.gen(function* () {
-    const [row] = yield* sql<DaemonLimits>`
-      SELECT
-        global_concurrency AS globalConcurrency,
-        per_workspace_concurrency AS perWorkspaceConcurrency,
-        daily_budget AS dailyBudget,
-        revision
-      FROM daemon_limits
-      WHERE id = 1
-    `;
-    const daemonLimits = yield* decodeDaemonLimits(row);
-    const [connections, harnessSettings, operationSettings, pluginInstalls, contributionSettings] =
-      yield* Effect.all([
-        readConnections(sql),
-        readHarnessSettings(sql),
-        readOperationSettings(sql),
-        readPluginInstalls(sql),
-        readContributionSettings(sql),
-      ]);
-    return {
-      daemonLimits,
-      connections,
-      harnessSettings,
-      operationSettings,
-      pluginInstalls,
-      contributionSettings,
-    };
-  });
-
-const writeHarnessEnabled = Effect.fn("ControlStore.writeHarnessEnabled")(function* (
-  sql: SqlClient.SqlClient,
-  harness: HarnessName,
-  enabled: boolean,
-) {
-  if (enabled) {
-    yield* sql`DELETE FROM harness_settings WHERE harness = ${harness}`;
-    return;
-  }
-  yield* sql`
-    INSERT INTO harness_settings (harness, enabled)
-    VALUES (${harness}, 0)
-    ON CONFLICT (harness)
-    DO UPDATE SET enabled = excluded.enabled
-  `;
-});
-
-const storedContributionScope = (scope: ContributionSettingCell["scope"]) =>
-  ContributionSettingScope.match(scope, {
-    SettingsProfile: () => ({ scope: "settings-profile", workspace: "" }),
-    PrivateWorkspaceOverlay: ({ workspace }) => ({
-      scope: "private-workspace-overlay",
-      workspace,
-    }),
-  });
-
-const storedContributionCell = (cell: ContributionSettingCell) => ({
-  contribution: cell.contribution.id,
-  ...storedContributionScope(cell.scope),
-});
-
-const setContributionSetting = Effect.fn("ControlStore.setContributionSetting")(function* (
-  sql: SqlClient.SqlClient,
-  row: ContributionSettingValue,
-) {
-  const cell = storedContributionCell(row);
-  yield* sql`
-    INSERT INTO contribution_settings (contribution, scope, workspace, enabled)
-    VALUES (${cell.contribution}, ${cell.scope}, ${cell.workspace}, ${row.enabled ? 1 : 0})
-    ON CONFLICT (contribution, scope, workspace)
-    DO UPDATE SET enabled = excluded.enabled
-  `;
-});
-
-const clearContributionSetting = Effect.fn("ControlStore.clearContributionSetting")(function* (
-  sql: SqlClient.SqlClient,
-  cell: ContributionSettingCell,
-) {
-  const stored = storedContributionCell(cell);
-  yield* sql`
-    DELETE FROM contribution_settings
-    WHERE contribution = ${stored.contribution}
-      AND scope = ${stored.scope}
-      AND workspace = ${stored.workspace}
-  `;
-});
-
-const storedScope = (scope: OperationSettingCell["scope"]) =>
-  OperationSettingScope.match(scope, {
-    SettingsProfile: () => ({ scope: "settings-profile", workspace: "" }),
-    RuntimeHost: () => ({ scope: "runtime-host", workspace: "" }),
-    PrivateWorkspaceOverlay: ({ workspace }) => ({
-      scope: "private-workspace-overlay",
-      workspace,
-    }),
-  });
-
-const storedCell = (cell: OperationSettingCell) => ({
-  setting: cell.setting,
-  ...storedScope(cell.scope),
-});
-
-const setOperationSetting = Effect.fn("ControlStore.setOperationSetting")(function* (
-  sql: SqlClient.SqlClient,
-  row: OperationSettingRow,
-) {
-  const cell = storedCell(row);
-  const value = yield* encodeJson(row.value);
-  yield* sql`
-    INSERT INTO operation_settings (setting, scope, workspace, value)
-    VALUES (${cell.setting}, ${cell.scope}, ${cell.workspace}, ${value})
-    ON CONFLICT (setting, scope, workspace)
-    DO UPDATE SET value = excluded.value
-  `;
-});
-
-const clearOperationSetting = Effect.fn("ControlStore.clearOperationSetting")(function* (
-  sql: SqlClient.SqlClient,
-  cell: OperationSettingCell,
-) {
-  const stored = storedCell(cell);
-  yield* sql`
-    DELETE FROM operation_settings
-    WHERE setting = ${stored.setting}
-      AND scope = ${stored.scope}
-      AND workspace = ${stored.workspace}
-  `;
-});
-
-const retainedContributionIds = (settings: ReadonlyArray<ContributionSettingRow>, prefix: string) =>
-  settings
-    .filter((setting) => setting.contribution.id.startsWith(prefix))
-    .map((setting) => setting.contribution.id);
-
-const deleteDroppedContributionSettings = Effect.fn("ControlStore.deleteDroppedContributionSettings")(
-  function* (sql: SqlClient.SqlClient, pluginId: string, contributionIds: ReadonlyArray<string>) {
-    const current = yield* readContributionSettings(sql);
-    const retained = new Set(contributionIds);
-    const dropped = retainedContributionIds(current, `plugin:${pluginId}/`).filter((id) => !retained.has(id));
-    yield* Effect.forEach(
-      dropped,
-      (id) => sql`DELETE FROM contribution_settings WHERE contribution = ${id}`,
-      {
-        discard: true,
-      },
-    );
-  },
-);
-
-const writePluginInstall = Effect.fn("ControlStore.writePluginInstall")(function* (
-  sql: SqlClient.SqlClient,
-  record: PluginInstall,
-) {
-  yield* sql`
-    INSERT INTO plugin_installs (plugin_id, resolved_identity, principal, installed_at_millis)
-    VALUES (${record.pluginId}, ${record.resolvedIdentity}, ${record.principal}, ${record.installedAtMillis})
-    ON CONFLICT (plugin_id) DO UPDATE SET
-      resolved_identity = excluded.resolved_identity,
-      principal = excluded.principal,
-      installed_at_millis = excluded.installed_at_millis
-  `;
-});
 
 export const readOnlyControlStoreClientLayer = (storePath: string) =>
   SqliteClient.layer({ filename: storePath, readonly: true, disableWAL: true });
@@ -757,50 +312,6 @@ const makeAvailableControlStore = Effect.fn("ControlStore.makeAvailable")(functi
   };
 });
 
-const controlStoreSchemaStatements = Effect.fn("ControlStore.schemaStatements")(function* () {
-  return yield* SqliteSchema.statements(controlStoreSchema).pipe(Effect.mapError(schemaDiffError));
-});
-
-const convergeSchema = Effect.fn("ControlStore.convergeSchema")(function* (
-  schemaStatements: ControlStoreSchemaStatements,
-) {
-  const sql = yield* SqlClient.SqlClient;
-  const statements = yield* schemaStatements;
-  if (statements.length === 0) return;
-  const changes = statements.map(classifySchemaStatement);
-  const resetTables = [...new Set(statements.flatMap(tableGainingRequiredColumn))];
-  const transaction = sql.withTransaction(
-    Effect.gen(function* () {
-      yield* Effect.forEach(resetTables, (table) => sql.unsafe(`DROP TABLE \`${table}\`;`), {
-        discard: true,
-      });
-      const pending = resetTables.length === 0 ? statements : yield* schemaStatements;
-      yield* Effect.forEach(
-        pending.filter((statement) => !isForeignKeysPragma(statement)),
-        (statement) => sql.unsafe(statement),
-        { discard: true },
-      );
-      const remaining = yield* schemaStatements;
-      if (remaining.length === 0) return;
-      return yield* new ControlStoreBootError({
-        message: `Control store schema did not converge. Remaining statements:\n${remaining.join("\n")}`,
-      });
-    }),
-  );
-  yield* Effect.logInfo("converging Control store schema", { changes });
-  if (resetTables.length > 0) {
-    yield* Effect.logWarning("recreating Control store tables that gained a required column", {
-      tables: resetTables,
-    });
-  }
-  if (!statements.some(disablesForeignKeys)) return yield* transaction;
-  return yield* Effect.acquireUseRelease(
-    sql.unsafe("PRAGMA foreign_keys=OFF;"),
-    () => transaction,
-    () => sql.unsafe("PRAGMA foreign_keys=ON;"),
-  );
-});
-
 export const retainRunEvents = Effect.fn("ControlStore.retainRunEvents")(function* (
   storePath: string,
   byteBudget = maximumRunEventBytes,
@@ -889,15 +400,6 @@ const boot = Effect.fn("ControlStore.boot")(function* (storePath: string) {
   yield* retainRunEvents(storePath);
 });
 
-// The directory has to exist, and be private, before the client opens the file inside it. `mode`
-// applies only to a directory `makeDirectory` creates, so an existing one needs the explicit chmod.
-const prepareStoreDirectory = Effect.fn("ControlStore.prepareStoreDirectory")(function* (storePath: string) {
-  const fs = yield* FileSystem.FileSystem;
-  const path = yield* Path.Path;
-  yield* fs.makeDirectory(path.dirname(storePath), { recursive: true, mode: 0o700 });
-  yield* fs.chmod(path.dirname(storePath), 0o700);
-});
-
 export const controlStoreClientLayer = (storePath: string, options: ControlStoreClientOptions = {}) =>
   Layer.unwrap(
     Effect.map(prepareStoreDirectory(storePath), () =>
@@ -907,111 +409,6 @@ export const controlStoreClientLayer = (storePath: string, options: ControlStore
       }),
     ),
   );
-
-const prepareStoreForRenameBackup = Effect.fn("ControlStore.prepareStoreForRenameBackup")(function* () {
-  const sql = yield* SqlClient.SqlClient;
-  const [checkpoint] = yield* sql
-    .unsafe<WalCheckpoint>("PRAGMA wal_checkpoint(TRUNCATE);")
-    .pipe(Effect.mapError(walBackupFailure));
-  const checkpointComplete = checkpoint?.busy === 0 && checkpoint.log === checkpoint.checkpointed;
-  if (!checkpointComplete) {
-    return yield* new ControlStoreBootError({
-      message: "Control store WAL checkpoint did not complete before backup",
-    });
-  }
-  const [journalMode] = yield* sql
-    .unsafe<SqliteJournalMode>("PRAGMA journal_mode=DELETE;")
-    .pipe(Effect.mapError(walBackupFailure));
-  if (journalMode?.journal_mode === "delete") return;
-  return yield* new ControlStoreBootError({
-    message: "Control store WAL journal mode remained active before backup",
-  });
-});
-
-const ensureWalSidecarsAreAbsent = Effect.fn("ControlStore.ensureWalSidecarsAreAbsent")(function* (
-  storePath: string,
-) {
-  const fs = yield* FileSystem.FileSystem;
-  const sidecars = [`${storePath}-wal`, `${storePath}-shm`];
-  const remaining = yield* Effect.filter(sidecars, (path) => fs.exists(path));
-  if (remaining.length === 0) return;
-  return yield* new ControlStoreBootError({
-    message: `Control store WAL sidecars remain before backup: ${remaining.join(", ")}`,
-  });
-});
-
-const backupRenameShapedStore = Effect.fn("ControlStore.backupRenameShapedStore")(function* (
-  storePath: string,
-) {
-  const fs = yield* FileSystem.FileSystem;
-  const path = yield* Path.Path;
-  yield* ensureWalSidecarsAreAbsent(storePath);
-  const timestamp = yield* Clock.currentTimeMillis;
-  const reservationPath = yield* fs.makeTempDirectory({
-    directory: path.dirname(storePath),
-    prefix: `${path.basename(storePath)}.${timestamp}.`,
-  });
-  const backupPath = `${reservationPath}.backup`;
-  yield* fs.remove(reservationPath, { recursive: true });
-  yield* fs.rename(storePath, backupPath);
-  yield* Effect.logWarning("backed up rename-shaped Control store", { backupPath });
-});
-
-const backupRenameShapedStoreIfRequired = (storePath: string, required: boolean) => {
-  if (!required) return Effect.void;
-  return backupRenameShapedStore(storePath);
-};
-
-const withSchemaPreflightLock = <A, E, R>(storePath: string, effect: Effect.Effect<A, E, R>) =>
-  Effect.acquireUseRelease(
-    Effect.gen(function* () {
-      yield* prepareStoreDirectory(storePath);
-      const compromised = yield* Deferred.make<never, ControlStoreBootError>();
-      const release = yield* Effect.tryPromise({
-        try: () =>
-          lockfile.lock(storePath, {
-            ...schemaPreflightLockOptions,
-            onCompromised: (error) =>
-              Deferred.doneUnsafe(
-                compromised,
-                Effect.fail(
-                  new ControlStoreBootError({
-                    message: `Control store schema lock was compromised: ${messageOf(error)}`,
-                  }),
-                ),
-              ),
-          }),
-        catch: (error) =>
-          new ControlStoreBootError({
-            message: `Control store schema lock failed: ${messageOf(error)}`,
-          }),
-      });
-      return { compromised, release };
-    }),
-    ({ compromised }) => Effect.raceFirst(effect, Deferred.await(compromised)),
-    ({ release }) =>
-      Effect.tryPromise({
-        try: () => release(),
-        catch: (error) =>
-          new ControlStoreBootError({
-            message: `Control store schema lock release failed: ${messageOf(error)}`,
-          }),
-      }),
-  );
-
-const bootFailureMessage = (cause: Cause.Cause<unknown>) => {
-  if (!Cause.hasFails(cause)) return Cause.pretty(cause);
-  return messageOf(Cause.squash(cause));
-};
-
-const recoverSchemaPreflightFailure = (cause: Cause.Cause<unknown>) => {
-  if (Cause.hasInterruptsOnly(cause)) return Effect.interrupt;
-  return Effect.succeed(
-    new ControlStoreBootError({
-      message: `Control store schema preflight failed: ${bootFailureMessage(cause)}`,
-    }),
-  );
-};
 
 const prepareSchemaFallback = Effect.fn("ControlStore.prepareSchemaFallback")(
   (storePath: string, options: ControlStoreClientOptions) =>
