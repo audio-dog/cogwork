@@ -1,0 +1,29 @@
+packages/contracts/GLOSSARY-contributions.md
+  s_13995f234bfff6::t_c724d85cfba767 55
+packages/contracts/GLOSSARY-operations.md
+  s_13995f234bfff6::t_8437264ece6f4d 15,44
+packages/engine/docs/adr/0003-base-divergence-resolved-in-follow-up-by-merging-the-base.md
+  s_13995f234bfff6::t_4ea12fceea96fa 3-4
+packages/engine/docs/adr/0019-full-runs-act-on-github-with-the-connection-token.md
+  s_13995f234bfff6::t_1f6b9389531318 6,13,26-27
+packages/engine/operating-instructions/follow-up-agent/INSTRUCTIONS.md
+  s_13995f234bfff6::t_1ffa199c00d881 22,29,42,63,133,135
+packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md
+  s_13995f234bfff6::t_17eb605c92c33d 8,21,28,41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c12298c5c47c280f1928266c6a05d8d3e7e33c28",
+  "prompts": {},
+  "sessions": {
+    "s_13995f234bfff6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0fc6c4d8-93c1-45ce-a61e-5ef0c6593864",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
