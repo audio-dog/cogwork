@@ -1,4 +1,5 @@
 import {
+  type BranchName,
   ControlStoreFailure,
   keyOf,
   type RunRecord,
@@ -12,9 +13,12 @@ import * as Schedule from "effect/Schedule";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import { ControlStore } from "./control-store";
+import { findWorkspace } from "./registry-lookup";
+import { WorkspaceRegistry } from "./registry-service";
 import { RunCancellation, RunControl, type RunControlService } from "./run-control";
-import { RunLedger, type RunLedgerError } from "./run-ledger";
+import { latestRunWhere, RunLedger, type RunLedgerError } from "./run-ledger";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
+import { branchBelongsToTicketSlug, ticketSlug, WorktreeManager } from "./worktree";
 
 const coordinationTables = [
   "trigger_admissions",
@@ -38,6 +42,19 @@ const storeFailure = (message: string, retryable: boolean) =>
   Effect.fail(ControlStoreFailure.make({ operation: "start over a work item", message, retryable }));
 
 const ledgerFailure = (error: RunLedgerError) => storeFailure(error.message, error.retryable);
+
+const gitRefusal = (message: string) => Effect.fail(new StartOverRefused({ reason: "git-failed", message }));
+
+const noBranch = { branch: null, unpushedCommits: 0 } as const;
+
+const ownsBranch = (item: TrackerItem, branch: BranchName) =>
+  item._tag === "Issue" && branchBelongsToTicketSlug(branch, ticketSlug(item.id));
+
+const branchInUse = (item: TrackerItem, branch: BranchName) =>
+  new StartOverRefused({
+    reason: "run-active",
+    message: `A Run of another work item uses branch ${branch}. Wait for it to end, then start over ${keyOf(item)}.`,
+  });
 
 const trackerItemOf = (item: WorkItemRef) =>
   isTrackerItem(item)
@@ -68,6 +85,18 @@ const claimHeld = (sql: SqlClient.SqlClient, key: WorkItemKey) =>
     LIMIT 1
   `.pipe(Effect.map((latest) => latest[0]?.action === "claim"));
 
+const refuseWhileClaimed = (sql: SqlClient.SqlClient, key: WorkItemKey) =>
+  claimHeld(sql, key).pipe(
+    Effect.filterOrFail(
+      (held) => !held,
+      () =>
+        new StartOverRefused({
+          reason: "run-active",
+          message: `A Run of ${key} is active. Wait for it to end, then start over.`,
+        }),
+    ),
+  );
+
 const stopRun = (control: RunControlService) => (run: RunRecord) =>
   control.cancel(run.id).pipe(
     Effect.flatMap(
@@ -78,13 +107,39 @@ const stopRun = (control: RunControlService) => (run: RunRecord) =>
     ),
   );
 
+const itemWorktreeTarget = Effect.fn("StartOver.itemWorktreeTarget")(function* (
+  item: TrackerItem,
+  runs: ReadonlyArray<RunRecord>,
+) {
+  const branch = latestRunWhere(runs, (run) => run.branch !== null)?.branch ?? null;
+  if (branch === null || !ownsBranch(item, branch)) return null;
+  const workspace = findWorkspace(yield* (yield* WorkspaceRegistry).state, item.workspace);
+  if (workspace === undefined) return null;
+  const isOtherItemRun = (run: RunRecord) =>
+    run.workspace === item.workspace && run.branch === branch && !runs.some(({ id }) => id === run.id);
+  if ((yield* (yield* RunLedger).runningRuns).some(isOtherItemRun)) return yield* branchInUse(item, branch);
+  return { workspace, branch };
+});
+
+const previewBranch = Effect.fn("StartOver.previewBranch")(function* (
+  item: TrackerItem,
+  runs: ReadonlyArray<RunRecord>,
+) {
+  const target = yield* itemWorktreeTarget(item, runs);
+  if (target === null) return noBranch;
+  return (yield* (yield* WorktreeManager).itemBranch(target.workspace, target.branch)) ?? noBranch;
+});
+
 export const previewStartOver = Effect.fn("Daemon.PreviewStartOver")(
   function* (payload: { readonly item: WorkItemRef }) {
     const item = yield* trackerItemOf(payload.item);
     const runs = yield* (yield* RunLedger).runsForItem(item.workspace, runIdentityOf(item).workItem);
-    return { runs: runs.length };
+    return { runs: runs.length, ...(yield* previewBranch(item, runs)) };
   },
-  Effect.catchTag("RunLedgerError", ledgerFailure),
+  Effect.catchTags({
+    RunLedgerError: ledgerFailure,
+    GitError: (error) => gitRefusal(`Git could not read the item's worktree: ${error.message}`),
+  }),
 );
 
 export const startOver = Effect.fn("Daemon.StartOver")(
@@ -95,9 +150,9 @@ export const startOver = Effect.fn("Daemon.StartOver")(
     const store = yield* ControlStore;
     const plans = yield* WorkflowActionPlanStore;
     const ledger = yield* RunLedger;
-    const activeRuns = (yield* ledger.runsForItem(item.workspace, workItem)).filter(
-      (run) => run.status === "running",
-    );
+    const runs = yield* ledger.runsForItem(item.workspace, workItem);
+    const activeRuns = runs.filter((run) => run.status === "running");
+    const worktreeTarget = yield* itemWorktreeTarget(item, runs);
     if (activeRuns.length > 0) {
       yield* Effect.forEach(activeRuns, stopRun(yield* RunControl), { discard: true }).pipe(
         Effect.andThen(
@@ -108,15 +163,11 @@ export const startOver = Effect.fn("Daemon.StartOver")(
         Effect.timeoutOrElse({ duration: runEndDeadline, orElse: () => Effect.fail(runDidNotEnd(key)) }),
       );
     }
-    yield* claimHeld(sql, key).pipe(
-      Effect.filterOrFail(
-        (held) => !held,
-        () =>
-          new StartOverRefused({
-            reason: "run-active",
-            message: `A Run of ${key} is active. Wait for it to end, then start over.`,
-          }),
-      ),
+    yield* refuseWhileClaimed(sql, key);
+    if (worktreeTarget !== null) {
+      yield* (yield* WorktreeManager).removeItemWorktree(worktreeTarget.workspace, worktreeTarget.branch);
+    }
+    yield* refuseWhileClaimed(sql, key).pipe(
       Effect.andThen(
         Effect.forEach(
           coordinationTables,
@@ -132,5 +183,12 @@ export const startOver = Effect.fn("Daemon.StartOver")(
       store.withWrite,
     );
   },
-  Effect.catchTags({ SqlError: (error) => storeFailure(error.message, true), RunLedgerError: ledgerFailure }),
+  Effect.catchTags({
+    SqlError: (error) => storeFailure(error.message, true),
+    RunLedgerError: ledgerFailure,
+    GitError: (error) =>
+      gitRefusal(
+        `Git could not remove the item's worktree or branch: ${error.message}. Cogwork deleted no records.`,
+      ),
+  }),
 );

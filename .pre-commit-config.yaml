@@ -4,11 +4,14 @@
 default_install_hook_types: [pre-commit, commit-msg]
 
 repos:
-  - repo: https://github.com/compilerla/conventional-pre-commit
-    rev: v4.4.0
+  - repo: builtin
     hooks:
-      - id: conventional-pre-commit
+      - id: require-pattern
+        name: "commit subject is `type(scope)!: subject`, a merge, or fixup!/squash!/amend!"
         stages: [commit-msg]
+        args:
+          - --multiline
+          - '\A(?:Merge |(?:amend|fixup|squash)! |(?i:build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(?:\([^)\n]*\))?!?: \S)'
 
   - repo: local
     hooks:
