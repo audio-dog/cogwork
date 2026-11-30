@@ -1,0 +1,167 @@
+CODING_STANDARDS.md
+  s_1510a94a747f76::t_3b5800e40a3e6a 34-35
+apps/cli/src/ledger-rows.ts
+  s_1510a94a747f76::t_07d93bf8c7a97a 1-204
+apps/cli/src/ledger.test.ts
+  s_1510a94a747f76::t_77d53b1e685611 3,31,385-431
+apps/cli/src/ledger.ts
+  s_1510a94a747f76::t_65b5b4228380e3 8,12,15-29,39-62,71-72,74,500-536
+apps/cli/src/start-over-command.test.ts
+  s_1510a94a747f76::t_e3167be23d02e5 1,15-19,28,37-44,47,51-52,55
+apps/cli/src/start-over-command.ts
+  s_1510a94a747f76::t_15a808c71bc73c 6,45-52,54,57,60,63,65,77-80
+apps/desktop/src/renderer/src/components/attention-board-card.tsx
+  s_1510a94a747f76::t_e25fbb23d77dad 12,17,21
+apps/desktop/src/renderer/src/components/feed.tsx
+  s_1510a94a747f76::t_b7d4da453eea2a 8,21,447
+apps/desktop/src/renderer/src/components/harness-alerts.tsx
+  s_1510a94a747f76::t_9e0b419cd4b295 12,17,44,58
+apps/desktop/src/renderer/src/components/item-tab.tsx
+  s_1510a94a747f76::t_6d78fe41461959 10,15,28,51,98,107,143,307-318,446,517,540-544
+apps/desktop/src/renderer/src/components/nav-sidebar.tsx
+  s_1510a94a747f76::t_61f5c272c64117 25,27,47,113
+apps/desktop/src/renderer/src/components/operation-outcomes-actions.tsx
+  s_1510a94a747f76::t_6f968a45154b22 1-264
+apps/desktop/src/renderer/src/components/operation-outcomes-context.tsx
+  s_1510a94a747f76::t_95a02ceee734b1 1-123
+apps/desktop/src/renderer/src/components/operation-outcomes.tsx
+  s_1510a94a747f76::t_f090bf03355d7b 24,27,29-30,32-37
+apps/desktop/src/renderer/src/components/workflow-catalog-menu.tsx
+  s_1510a94a747f76::t_b5aea0b79c6f46 68-71,346-362,387
+apps/desktop/src/renderer/src/components/workflow-editor-operations.tsx
+  s_1510a94a747f76::t_fb4f95a8d53c65 44-45
+apps/desktop/src/renderer/src/components/workflow-editor.tsx
+  s_1510a94a747f76::t_cabff943e6a71e 56,384-387
+apps/desktop/src/renderer/src/daemon/atoms.ts
+  s_1510a94a747f76::t_239d9a09cf73de 59,65
+apps/desktop/src/renderer/src/features/activity-session.tsx
+  s_1510a94a747f76::t_6b6af6d9913cc6 20,438-443,501,503
+apps/desktop/src/renderer/src/features/item-tab.test.ts
+  s_1510a94a747f76::t_dc2d414377ece9 1-11,15,89-136
+apps/desktop/src/renderer/src/features/item-tab.ts
+  s_1510a94a747f76::t_29585c93c7cf6b 1-12,15,17,119-140
+apps/desktop/src/renderer/src/features/use-daemon-limit.ts
+  s_1510a94a747f76::t_7dc1be244d8ec2 3,10,12,14
+apps/desktop/src/renderer/src/features/workflow-parks.ts
+  s_1510a94a747f76::t_ee4f490323fe93 1-7,204-220
+apps/desktop/src/renderer/src/main.tsx
+  s_1510a94a747f76::t_53e424456660a0 2
+apps/desktop/src/renderer/src/routes/settings/appearance.tsx
+  s_1510a94a747f76::t_1e1d678efa09ce 1
+apps/desktop/src/renderer/src/store/chrome.ts
+  s_1510a94a747f76::t_cdb911b5489a3f 2,9
+apps/desktop/src/renderer/src/store/harness-alerts.ts
+  s_1510a94a747f76::t_65c415bdeb89d7 1-3,5,7-12
+configs/lint/oxlint-plugin/index.ts
+  s_1510a94a747f76::t_19271818767463 5-6,10-15
+configs/lint/oxlint-plugin/rules/no-native-button-mismatch.ts
+  s_1510a94a747f76::t_2e3d20097952d7 1,9-10,12,22-124,127-157,159
+configs/lint/oxlint-plugin/rules/no-select-without-items.ts
+  s_1510a94a747f76::t_e96319ee8a7070 1-61
+configs/lint/tests/fixtures/no-native-button-mismatch-button/invalid-example.tsx
+  s_1510a94a747f76::t_1e4aef33514601 1-6
+configs/lint/tests/fixtures/no-native-button-mismatch-button/valid-example.tsx
+  s_1510a94a747f76::t_cb51d77982bc45 1-9
+configs/lint/tests/rules.test.mjs
+  s_1510a94a747f76::t_79f28a76fa624a 188,233,241,270-296,339-347,351-352,363-367
+oxlint.config.ts
+  s_1510a94a747f76::t_b4078c80d32390 19-20,61-83
+packages/contracts/GLOSSARY-harness-contract.md
+  s_1510a94a747f76::t_5e30d828247c95 49
+packages/contracts/GLOSSARY-runs.md
+  s_1510a94a747f76::t_4f61809bf9a13f 35
+packages/contracts/src/rpc.ts
+  s_1510a94a747f76::t_b30d085f7a9193 124-137,215
+packages/cursor-acp/src/harness.ts
+  s_1510a94a747f76::t_614faf564dddfe 269,273,277-278
+packages/engine/GLOSSARY-adapters.md
+  s_1510a94a747f76::t_968dbaf91286ca 10
+packages/engine/GLOSSARY-runs.md
+  s_1510a94a747f76::t_a6365ac90b05fe 18
+packages/engine/src/control-store-boot.ts
+  s_1510a94a747f76::t_c4225d7bd6e5b3 1-294
+packages/engine/src/control-store-rows.ts
+  s_1510a94a747f76::t_c74ca1d359a638 1-357
+packages/engine/src/control-store.ts
+  s_1510a94a747f76::t_176c65ee2acf2c 26-51
+packages/engine/src/daemon-handlers.ts
+  s_1510a94a747f76::t_eaf68de9e716c4 47,144
+packages/engine/src/github/host.test.ts
+  s_1510a94a747f76::t_5d842e5216d847 164,189
+packages/engine/src/github/host.ts
+  s_0d267c4d60257e::t_28030c92140f9c 17,21,226-234,238-245,247
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_1510a94a747f76::t_2c4c7fa263ac6d 429,462
+packages/engine/src/issue-tracker-router.test.ts
+  s_0d267c4d60257e::t_05ebe17426308b 186,191-214,247,251-274
+packages/engine/src/issue-tracker-router.ts
+  s_1510a94a747f76::t_cda4e2d501f6ab 16-17
+packages/engine/src/issue-tracker.ts
+  s_1510a94a747f76::t_a70205e59d296e 39-55,157-160,162
+packages/engine/src/linear/host.test.ts
+  s_1510a94a747f76::t_60755c49aea108 1,12,108,110,125-175
+packages/engine/src/linear/host.ts
+  s_1510a94a747f76::t_415c08208af908 17-19,145-146,149,155-178,183-192,195,250-261
+packages/engine/src/operation-result.test.ts
+  s_1510a94a747f76::t_16c765e4116fa4 1-129
+packages/engine/src/operation-result.ts
+  s_1510a94a747f76::t_a8daf7995c34d1 2,18-19,41-82,86,88-91,120-123,138-139,147-149
+packages/engine/src/provider-trigger-source.ts
+  s_1510a94a747f76::t_15c9fda8e5ce52 239-240,243,247,261,263,265-267,289-290,292-294
+packages/engine/src/run-ledger.test.ts
+  s_1510a94a747f76::t_78532a4c44ea30 10,18,231-265
+packages/engine/src/run-ledger.ts
+  s_1510a94a747f76::t_4ca6ad788284f1 41-42,49-50,226-231,276-291,397-402
+packages/engine/src/start-over.test.ts
+  s_1510a94a747f76::t_d18e6820af45ce 10,12-13,16,19-22,53-85,106,142,152-153,196-245
+packages/engine/src/start-over.ts
+  s_1510a94a747f76::t_03e64faeb335ca 1-9,11,15-16,29-64,69-76,80-136
+packages/engine/src/tracker-trigger-source.test.ts
+  s_1510a94a747f76::t_9d3422e8365a5b 20-25,52,94-99,105-110,113,290-291,294,351-353,376-416
+packages/engine/src/tracker-trigger-source.ts
+  s_1510a94a747f76::t_719970f4bf121b 6-11,35-41,87-88,111,190,197-198,200-204,209-211,217-229,234-235,241,243-244,249,277-278
+packages/engine/src/trigger-observation-fixtures.ts
+  s_1510a94a747f76::t_a0c17681704b55 161,190
+packages/engine/src/trigger-observation-sources.test.ts
+  s_b3b5971ea6e327::t_308108b2143f0c 3,8-9,14,26-28,45,227-230,367-459
+packages/engine/src/trigger-source.ts
+  s_1510a94a747f76::t_0e1178f89bd4d9 102-103,124,157,164
+packages/engine/src/workflow-run.ts
+  s_1510a94a747f76::t_b9a2877c7fccb1 312
+packages/ui/src/components/theme-provider.tsx
+  s_1510a94a747f76::t_a42366fba81a21 136-137,211
+packages/ui/src/hooks/use-mobile.ts
+  s_1510a94a747f76::t_23230ba05471d5 1,4,6-10,12,14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3a456dc48b36bb3c467d4df5b52d29fba42ead84",
+  "prompts": {},
+  "sessions": {
+    "s_0d267c4d60257e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d23ff729-fc2d-4d74-8525-f09e2d796d3e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_1510a94a747f76": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a0a2ff609bc774144",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b3b5971ea6e327": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c0b5b541-b032-488c-9741-4417569e2963",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
