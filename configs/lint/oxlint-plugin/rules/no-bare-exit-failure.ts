@@ -13,21 +13,20 @@ const staticMemberObject = (node: ESTree.Node, property: string) =>
 const isMember = (node: ESTree.Node, object: string, property: string) =>
   isIdentifier(staticMemberObject(node, property), object);
 
-const isSoleExitFailureCheck = ([argument, ...rest]: ESTree.Argument[]) =>
-  rest.length === 0 && argument?.type === "CallExpression" && isMember(argument.callee, "Exit", "isFailure");
+const isExitFailureCheck = (node: ESTree.Argument | undefined) =>
+  node?.type === "CallExpression" && isMember(node.callee, "Exit", "isFailure");
 
 const isAssertOnExitFailure = (call: ESTree.CallExpression) =>
   ["isTrue", "ok"].some((method) => isMember(call.callee, "assert", method)) &&
-  isSoleExitFailureCheck(call.arguments);
+  isExitFailureCheck(call.arguments[0]);
 
 const isExpectExitFailureToBeTrue = (call: ESTree.CallExpression) => {
   const subject = staticMemberObject(call.callee, "toBe");
-  const [expected, ...rest] = call.arguments;
+  const expected = call.arguments[0];
   return (
     subject?.type === "CallExpression" &&
     isIdentifier(subject.callee, "expect") &&
-    isSoleExitFailureCheck(subject.arguments) &&
-    rest.length === 0 &&
+    isExitFailureCheck(subject.arguments[0]) &&
     expected?.type === "Literal" &&
     expected.value === true
   );

@@ -302,6 +302,14 @@ const oxlintRuleCases = [
       help: "Direct useEffect() calls are not allowed. Refactor to derived state, event handlers, the key prop, or a data-fetching library. See .agents/skills/react-no-use-effect. If you must keep it, suppress inline with a reason.",
     },
   },
+  {
+    extension: "ts",
+    name: "no-use-effect-member",
+    reports: {
+      code: "eslint(no-restricted-properties)",
+      help: "Direct useEffect() calls are not allowed. Refactor to derived state, event handlers, the key prop, or a data-fetching library. See .agents/skills/react-no-use-effect. If you must keep it, suppress inline with a reason.",
+    },
+  },
 ];
 
 const pluginName = cogworkPlugin.meta.name;

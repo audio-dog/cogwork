@@ -7,8 +7,6 @@ import test from "node:test";
 import oxlintConfig from "../../../oxlint.config.ts";
 import { repoRoot } from "./rule-test-harness.mjs";
 
-// The useEffect restriction is scoped to the current React packages. Widen its oxlint.config.ts
-// override when another package adopts React.
 test("the useEffect restriction's scope covers every file that imports React", () => {
   const useEffectScope = oxlintConfig.overrides.find((override) => "no-restricted-imports" in override.rules);
   const scopedPrefixes = useEffectScope.files.map((include) => include.replace(/\*+$/, ""));
