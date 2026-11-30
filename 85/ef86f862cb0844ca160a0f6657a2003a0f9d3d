@@ -1,0 +1,121 @@
+apps/cli/src/external-harness.test.ts
+  s_5b308a59fe8a99::t_12bc528cf7f6dc 15,25,35
+packages/claude-code/src/harness-fixtures.ts
+  s_5b308a59fe8a99::t_e5b770fa982c4f 8,48,304
+packages/claude-code/src/harness-host.test.ts
+  s_5b308a59fe8a99::t_1baaa60a327cdb 56
+packages/claude-code/src/harness.ts
+  s_5b308a59fe8a99::t_c7dd47c4ed455b 430
+packages/codex-cli/src/harness-configuration.test.ts
+  s_5b308a59fe8a99::t_3374176016bbf6 109
+packages/codex-cli/src/harness-fixtures.ts
+  s_5b308a59fe8a99::t_b26d54ca763b6a 11,160
+packages/codex-cli/src/harness.ts
+  s_5b308a59fe8a99::t_3198d3ac6666fe 346
+packages/cursor-acp/src/harness-fixtures.ts
+  s_5b308a59fe8a99::t_0163e52b301cd5 2,195
+packages/cursor-acp/src/harness.test.ts
+  s_5b308a59fe8a99::t_929674d0bc55da 37
+packages/cursor-acp/src/harness.ts
+  s_5b308a59fe8a99::t_48a9d48f356a27 383
+packages/engine/GLOSSARY-sandbox.md
+  s_8617ce0654bcfe::t_87660c24e492f8 24,29-32
+packages/engine/GLOSSARY.md
+  s_e140c37af27787::t_efaff65c9493fe 20
+packages/engine/src/daemon-composition-fixtures.ts
+  s_8617ce0654bcfe::t_0c0091c54544d4 56
+packages/engine/src/external-harness-runtime-checkout.test.ts
+  s_77b45ec1ff0551::t_f8efe007466f68 23,41,115-117,152
+packages/engine/src/external-harness-runtime-events.test.ts
+  s_8617ce0654bcfe::t_30d11e46197a6f 6,23,59,61,66,92,186,206,216,234-237,239,248,276
+packages/engine/src/external-harness-runtime-fixtures.ts
+  s_5b308a59fe8a99::t_0bc29c8ac15186 27,29,172-177,244
+packages/engine/src/external-harness-runtime-launch.test.ts
+  s_5b308a59fe8a99::t_54a4d786b20d7f 21,40,62,76,101,121,137,155,173,201
+packages/engine/src/external-harness-runtime-launch.ts
+  s_5b308a59fe8a99::t_59a9d9f37bdc6a 174
+packages/engine/src/external-harness-runtime-mcp.test.ts
+  s_77b45ec1ff0551::t_4321ae355a5569 21,108,215,257
+packages/engine/src/external-harness-runtime-workspace.ts
+  s_8617ce0654bcfe::t_25623a5bc2fea7 56-58,70
+packages/engine/src/external-harness-runtime.test.ts
+  s_77b45ec1ff0551::t_8ca797b3489cfd 30,84,127,192,258,328
+packages/engine/src/external-harness-runtime.ts
+  s_5b308a59fe8a99::t_1f4202e9213f34 65,110,296
+packages/engine/src/github/client-transport.ts
+  s_8617ce0654bcfe::t_2f925a3dae5a25 1,146-158,233
+packages/engine/src/harness-readiness.test.ts
+  s_8617ce0654bcfe::t_d8f23e51770ac6 67
+packages/engine/src/harness.test.ts
+  s_77b45ec1ff0551::t_ae980e267a3c87 14,64,128
+packages/engine/src/harness.ts
+  s_5b308a59fe8a99::t_c52ffee3491ab1 33,44,81-82,91-94
+packages/engine/src/provider-runner-fixtures.ts
+  s_77b45ec1ff0551::t_0fb8c01031bfc2 20,24,205
+packages/engine/src/provider-runner.test.ts
+  s_bd3492da14f35d::t_d1ccd9bce2792e 1,38,207-235
+packages/engine/src/provider-runner.ts
+  s_5b308a59fe8a99::t_eb21d3eab06262 180,242
+packages/engine/src/replay-harness.test.ts
+  s_77b45ec1ff0551::t_b7a181b60313a9 12,94
+packages/engine/src/replay-harness.ts
+  s_5b308a59fe8a99::t_f98886f6a440fb 395
+packages/engine/src/run-access.test.ts
+  s_77b45ec1ff0551::t_4304f23eea7690 1-136
+packages/engine/src/run-access.ts
+  s_77b45ec1ff0551::t_897823344df7ea 1-95
+packages/engine/src/run-preparation.test.ts
+  s_8617ce0654bcfe::t_b39a6a9962340e 109
+packages/engine/src/workflow-run-fixtures.ts
+  s_8617ce0654bcfe::t_e08a55124c293d 235
+packages/engine/src/workflow-run.ts
+  s_77b45ec1ff0551::t_4116381e34abae 32,290-306
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "85ef86f862cb0844ca160a0f6657a2003a0f9d3d",
+  "prompts": {},
+  "sessions": {
+    "s_5b308a59fe8a99": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c32799f2-064c-40a3-9497-e052552ddfad",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_77b45ec1ff0551": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5b47a6efee8b0518",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8617ce0654bcfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "89a90191-9f65-4755-94b2-7cf84f9b6c68",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_bd3492da14f35d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aa250c05ec9f96eaf",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e140c37af27787": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b079e9e9-45d1-4158-95a9-3ba5c8d4a190",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
