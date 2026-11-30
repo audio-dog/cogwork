@@ -44,7 +44,7 @@ import { schedulerStatsOf, workspaceInfoOf } from "./read-model";
 import { WorkspaceRegistry } from "./registry-service";
 import { RunLedger } from "./run-ledger";
 import { Scheduler } from "./scheduler";
-import { startOver } from "./start-over";
+import { previewStartOver, startOver } from "./start-over";
 import { TriggerObservation } from "./trigger-observation";
 import { Workflows } from "./workflow";
 import { WorkflowAttention } from "./workflow-attention";
@@ -141,6 +141,7 @@ export const handlersLayer = DaemonRpcs.toLayer({
   GetWorkflowCatalog: () => Effect.flatMap(Workflows, ({ catalog }) => catalog),
   GetWorkflowTemplates: () => Effect.flatMap(Workflows, ({ templates }) => templates),
   ListWorkflowOptions: (payload) => Effect.flatMap(Workflows, ({ listOptions }) => listOptions(payload)),
+  PreviewStartOver: previewStartOver,
   CancelRun: cancelRun,
   ApproveWorkflowPlan: (payload) => Effect.flatMap(WorkflowRun, ({ approve }) => approve(payload)),
   RejectWorkflowPlan: (payload) => Effect.flatMap(WorkflowRun, ({ reject }) => reject(payload)),

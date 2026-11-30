@@ -7,12 +7,19 @@ import {
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
+import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as SqlClient from "effect/sql/SqlClient";
+import { TestClock } from "effect/testing";
 
 import { makeControlStoreCoordination } from "./coordination-control-store";
-import { startOver } from "./start-over";
+import * as RunControl from "./run-control";
+import { RunLedger } from "./run-ledger";
+import { layerMemory as runLedgerLayer, record } from "./run-ledger-fixtures";
+import { previewStartOver, startOver } from "./start-over";
 import { temporaryControlStoreLayer } from "./testing/temporary-control-store";
 import { plan } from "./workflow-action-plan-fixtures";
 import {
@@ -43,7 +50,39 @@ const coordinationTables = [
 ];
 const itemTables = [...coordinationTables, "workflow_action_plans"];
 
-const testLayer = actionPlanStoreLayer.pipe(Layer.provideMerge(temporaryControlStoreLayer));
+const testLayer = Layer.mergeAll(
+  actionPlanStoreLayer.pipe(Layer.provideMerge(temporaryControlStoreLayer)),
+  runLedgerLayer,
+  RunControl.layer,
+);
+
+const runOf = (ref: WorkItemRef, id: string, over: Parameters<typeof record>[2] = {}) =>
+  record(id, 1000, { workspace, workItem: WorkItemId.make(keyOf(ref)), ...over });
+
+const runCountOf = (ref: WorkItemRef) =>
+  Effect.flatMap(RunLedger, (ledger) => ledger.runsForItem(workspace, WorkItemId.make(keyOf(ref)))).pipe(
+    Effect.map((runs) => runs.length),
+  );
+
+const startActiveRun = Effect.fn("test.startActiveRun")(function* (
+  ref: WorkItemRef,
+  onInterrupt: Effect.Effect<void> = Effect.void,
+) {
+  const run = runOf(ref, `${keyOf(ref)}-active`);
+  const started = yield* Deferred.make<void>();
+  yield* (yield* RunLedger).insertRun(run);
+  const fiber = yield* (yield* RunControl.RunControl)
+    .run(
+      run.id,
+      Deferred.succeed(started, undefined).pipe(
+        Effect.andThen(Effect.never),
+        Effect.onInterrupt(() => onInterrupt),
+      ),
+    )
+    .pipe(Effect.forkChild({ startImmediately: true }));
+  yield* Deferred.await(started);
+  return fiber;
+});
 
 const lineageOf = (ref: WorkItemRef) => ({ root: LineageId.make(keyOf(ref)), parent: null, hop: 0 });
 
@@ -64,6 +103,7 @@ const seed = Effect.fn("test.seed")(function* (ref: WorkItemRef) {
     VALUES (${key}, 'revision-1', '{"subscription":{"workflow":"workflow","trigger":"label"}}')
   `;
   yield* plans.create(WorkflowActionPlan.make({ ...plan([]), item: key }));
+  yield* (yield* RunLedger).insertRun(runOf(ref, `${key}-run`, { status: "failed", endedAtMillis: 2000 }));
 });
 
 const rowCounts = Effect.fn("test.rowCounts")(function* (
@@ -99,7 +139,7 @@ const emptyCounts = Object.fromEntries(itemTables.map((table) => [table, 0]));
 
 describe("startOver", () => {
   it.effect.each([issue, pullRequest])(
-    "deletes the $_tag's coordination records and action plans and keeps other items",
+    "deletes the $_tag's coordination records, action plans, and Runs and keeps other items",
     (item) =>
       Effect.gen(function* () {
         yield* seed(item);
@@ -109,6 +149,8 @@ describe("startOver", () => {
 
         assert.deepStrictEqual(yield* rowCounts(item), emptyCounts);
         assert.deepStrictEqual(yield* rowCounts(otherIssue), seededCounts);
+        assert.strictEqual(yield* runCountOf(item), 0);
+        assert.strictEqual(yield* runCountOf(otherIssue), 1);
         const coordination = yield* makeControlStoreCoordination;
         assert.strictEqual(yield* coordination.observe(item, "revision-1", { _tag: "Unknown" }), "moved");
         assert.strictEqual((yield* coordination.read(item)).gate(operation)._tag, "Open");
@@ -149,6 +191,46 @@ describe("startOver", () => {
 
       assert.strictEqual(error._tag, "ControlStoreFailure");
       assert.deepStrictEqual(yield* rowCounts(issue, coordinationTables), seededCoordinationCounts);
+    }).pipe(Effect.provide(testLayer)),
+  );
+  it.effect("stops the item's active Run before it deletes the item's records", () =>
+    Effect.gen(function* () {
+      yield* seed(issue);
+      const run = yield* startActiveRun(issue);
+
+      yield* startOver({ item: issue });
+
+      const exit = run.pollUnsafe();
+      assert.isTrue(exit !== undefined && Exit.hasInterrupts(exit));
+      assert.deepStrictEqual(yield* rowCounts(issue), emptyCounts);
+      assert.strictEqual(yield* runCountOf(issue), 0);
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.effect("refuses and deletes nothing when the active Run does not stop before the deadline", () =>
+    Effect.gen(function* () {
+      yield* seed(issue);
+      const release = yield* Deferred.make<void>();
+      yield* startActiveRun(issue, Deferred.await(release));
+
+      const refusing = yield* refusalOf(issue).pipe(Effect.forkChild({ startImmediately: true }));
+      yield* TestClock.adjust("5 seconds");
+      const error = yield* Fiber.join(refusing);
+      yield* Deferred.succeed(release, undefined);
+
+      assert.strictEqual(error?._tag === "StartOverRefused" && error.reason, "run-active");
+      assert.deepStrictEqual(yield* rowCounts(issue), seededCounts);
+      assert.strictEqual(yield* runCountOf(issue), 2);
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.effect("previews the number of the item's Runs", () =>
+    Effect.gen(function* () {
+      yield* seed(issue);
+      yield* seed(otherIssue);
+      yield* (yield* RunLedger).insertRun(runOf(issue, "second-run"));
+
+      assert.deepStrictEqual(yield* previewStartOver({ item: issue }), { runs: 2 });
     }).pipe(Effect.provide(testLayer)),
   );
 });
