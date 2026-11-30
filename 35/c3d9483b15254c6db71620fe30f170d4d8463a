@@ -1,0 +1,35 @@
+apps/desktop/src/renderer/src/components/item-tab.tsx
+  s_2061e3107929f6::t_0663adacc96741 34,269,272-274,279
+apps/desktop/src/renderer/src/components/start-over-dialog.tsx
+  s_2061e3107929f6::t_c3a46d901571e2 1,16,19,77-80,83-85,87,90-91,93-94,98,115-121
+apps/desktop/src/renderer/src/daemon/atoms.ts
+  s_2061e3107929f6::t_092d58c8d763c7 84,87
+apps/desktop/src/renderer/src/features/activity-session.tsx
+  s_2061e3107929f6::t_8aa1ccd4aab7cb 24,150
+apps/desktop/src/renderer/src/features/item-tab.test.ts
+  s_2061e3107929f6::t_940439f3d801b1 15,140-144
+packages/contracts/GLOSSARY-client-rpc.md
+  s_2061e3107929f6::t_4ab08c62132d90 14
+packages/contracts/src/board.ts
+  s_2061e3107929f6::t_f9662d072a7cde 3,89-93
+packages/contracts/src/coordination.ts
+  s_2061e3107929f6::t_9823e5941d10ef 35-39
+packages/engine/src/start-over.ts
+  s_2061e3107929f6::t_fb435d213a6f9f 4,8,230
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "35c3d9483b15254c6db71620fe30f170d4d8463a",
+  "prompts": {},
+  "sessions": {
+    "s_2061e3107929f6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d1f03d14-6189-4e53-a57d-d5399daaa065",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
