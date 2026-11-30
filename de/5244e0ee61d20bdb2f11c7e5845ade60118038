@@ -1,0 +1,19 @@
+apps/cli/src/scheduling-commands.ts
+  s_7efbfde54eb962::t_7cb63e05469ed9 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "de5244e0ee61d20bdb2f11c7e5845ade60118038",
+  "prompts": {},
+  "sessions": {
+    "s_7efbfde54eb962": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c2cfb934-edd9-44a7-875a-e5fd326a4771",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
