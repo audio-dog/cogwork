@@ -105,15 +105,15 @@ const emptyPollState: WorkspacePollState = { targets: new Map(), kept: new Map()
 const unchangedReads = (kept: ItemReads | undefined, item: ListedTrackerItem) =>
   kept?.changedAtMillis === item.changedAtMillis ? kept : undefined;
 
-const keptBlockerIds = (kept: ItemReads | undefined, item: ListedTrackerItem) =>
-  kept?.openBlockers === item.openBlockers ? kept.openBlockerIds : undefined;
+const knownBlockerIds = (item: ListedTrackerItem, kept: ItemReads | undefined) => {
+  if (item.openBlockers === 0) return [];
+  const keptIds = kept?.openBlockers === item.openBlockers ? kept.openBlockerIds : undefined;
+  return item.openBlockerIds ?? keptIds;
+};
 
-const knownBlockerIds = (item: ListedTrackerItem, kept: ItemReads | undefined) =>
-  item.openBlockers === 0 ? [] : (item.openBlockerIds ?? keptBlockerIds(kept, item));
-
-// A provider stamp has coarse precision and its reads can lag, so an edit close to the stamp may not
+// A provider change time has coarse precision and its reads can lag, so an edit close to it may not
 // move it or may be missing from the reads; only reads of an item that stood still that long are kept.
-const settledBefore = (now: number) => (reads: ItemReads) =>
+const settled = (reads: ItemReads, now: number) =>
   reads.changedAtMillis !== undefined && reads.changedAtMillis <= now - providerModifiedSinceGraceMillis;
 
 const modifiedSinceLowerBound = (
@@ -168,7 +168,7 @@ export const makeTrackerTriggerSource = (
       ),
     );
 
-  const readItem = Effect.fn("TrackerTriggerSource.readItem")(function* (
+  const itemReads = Effect.fn("TrackerTriggerSource.itemReads")(function* (
     workspace: RegisteredWorkspace,
     item: ListedTrackerItem,
     conditionLabels: ReadonlySet<string>,
@@ -209,7 +209,7 @@ export const makeTrackerTriggerSource = (
     const conditionLabels = new Set(
       matching.flatMap(({ subscription, label }) => (subscription.entry === issueHasLabelKey ? [label] : [])),
     );
-    const reads = yield* readItem(workspace, item, conditionLabels, unchangedReads(kept, item));
+    const reads = yield* itemReads(workspace, item, conditionLabels, unchangedReads(kept, item));
     const cause = yield* originCause(workspaceId, item.id);
     const shared = {
       key: { _tag: "Issue", workspace: workspaceId, id: item.id },
@@ -285,7 +285,6 @@ export const makeTrackerTriggerSource = (
       ),
     );
     const observations = observed.flat();
-    const settled = settledBefore(now);
     const next: WorkspacePollState = {
       targets: new Map([
         ...cursors,
@@ -293,7 +292,9 @@ export const makeTrackerTriggerSource = (
           ({ target }) => [target, providerCursorAfterRead(cursors.get(target), now)] as const,
         ),
       ]),
-      kept: new Map(observations.flatMap(({ id, reads }) => (settled(reads) ? [[id, reads] as const] : []))),
+      kept: new Map(
+        observations.flatMap(({ id, reads }) => (settled(reads, now) ? [[id, reads] as const] : [])),
+      ),
     };
     return {
       events: observations.flatMap(({ events }) => events),

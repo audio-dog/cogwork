@@ -22,17 +22,18 @@ import {
 } from "./tracker-trigger-source-fixtures";
 import type { TriggerEvent, TriggerSource } from "./trigger-source";
 
-describe("reuses the reads of an issue whose change stamp did not move", () => {
+describe("reuses the reads of an issue whose change time did not move", () => {
   const pollStart = 864_000_000;
-  const stamp = 800_000_000;
-  const unblocked = item(1, { changedAtMillis: stamp });
-  const blocked = item(2, { changedAtMillis: stamp, openBlockers: 2 });
+  const changedAt = 800_000_000;
+  const unblocked = item(1, { changedAtMillis: changedAt });
+  const blocked = item(2, { changedAtMillis: changedAt, openBlockers: 2 });
   const personComment = comment("7", 863_000_000, true);
 
   interface PollState {
     readonly items: ReadonlyArray<ListedTrackerItem>;
     readonly comments?: ReadonlyArray<TrackerComment>;
     readonly failingProse?: WorkItemId;
+    readonly failingBlockers?: WorkItemId;
   }
 
   const countingTracker = (
@@ -45,7 +46,7 @@ describe("reuses the reads of an issue whose change stamp did not move", () => {
     return {
       ...tracker({}),
       openItemsWithLabel: () => {
-        const state = states[listed.length] ?? states.at(-1) ?? { items: [] };
+        const state = states[listed.length] ?? { items: [] };
         listed.push(state);
         return Effect.succeed(repositoryRead(state.items));
       },
@@ -62,7 +63,9 @@ describe("reuses the reads of an issue whose change stamp did not move", () => {
       openBlockerIds: (_workspace: WorkspaceIssueTrackerBinding, id: WorkItemId) => {
         record(`blockers ${id}`);
         const openBlockers = current().items.find((listedItem) => listedItem.id === id)?.openBlockers ?? 0;
-        return Effect.succeed(Array.from({ length: openBlockers }, (_, index) => `#${100 + index}`));
+        return current().failingBlockers === id
+          ? Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "GitHub returned 500" }))
+          : Effect.succeed(Array.from({ length: openBlockers }, (_, index) => `#${100 + index}`));
       },
     };
   };
@@ -102,10 +105,10 @@ describe("reuses the reads of an issue whose change stamp did not move", () => {
       lastPollReads: [],
     },
     {
-      case: "reads again only the issue whose change stamp moved",
+      case: "reads again only the issue whose change time moved",
       states: [
         { items: [unblocked, blocked] },
-        { items: [{ ...unblocked, changedAtMillis: stamp + 1_000 }, blocked] },
+        { items: [{ ...unblocked, changedAtMillis: changedAt + 1_000 }, blocked] },
       ],
       lastPollReads: ["prose #1", "label #1"],
     },
@@ -133,12 +136,17 @@ describe("reuses the reads of an issue whose change stamp did not move", () => {
       lastPollReads: ["prose #1", "label #1"],
     },
     {
+      case: "reads again the blocker ids whose read failed on the last poll",
+      states: [{ items: [unblocked, blocked], failingBlockers: blocked.id }, { items: [unblocked, blocked] }],
+      lastPollReads: ["blockers #2"],
+    },
+    {
       case: "keeps no reads of an issue that left the list",
       states: [{ items: [unblocked, blocked] }, { items: [blocked] }, { items: [unblocked, blocked] }],
       lastPollReads: ["prose #1", "label #1"],
     },
     {
-      case: "reads every poll an issue whose adapter gives no change stamp",
+      case: "reads every poll an issue whose adapter gives no change time",
       states: [{ items: [item(1)] }, { items: [item(1)] }],
       lastPollReads: ["prose #1", "label #1"],
     },

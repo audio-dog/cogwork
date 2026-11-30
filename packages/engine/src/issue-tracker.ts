@@ -35,8 +35,8 @@ export interface ListedTrackerItem extends TrackerItem {
   readonly labels: ReadonlyArray<string>;
   readonly createdAtMillis: number;
   /**
-   * Moves on every new comment, body edit, and label change of the item, so the Tracker Trigger
-   * source reuses its last reads of the item while this value does not move. An adapter sets it
+   * The change time: it moves on every new comment, body edit, and label change of the item, so the
+   * Tracker Trigger source reuses its last reads of the item while this value does not move. An adapter sets it
    * only when the provider proves that contract; without it, the source reads the item every poll.
    * GitHub: `updated_at`. Linear: unset, because no source proves that a new comment moves
    * `updatedAt`.
