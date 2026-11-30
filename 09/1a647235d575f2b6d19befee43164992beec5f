@@ -1,0 +1,21 @@
+apps/desktop/src/renderer/src/components/workflow-catalog-menu.tsx
+  s_e76acfb6cd226e::t_1751b102c92c36 346-362
+packages/ui/src/hooks/use-mobile.ts
+  s_e76acfb6cd226e::t_f2b96334325375 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "091a647235d575f2b6d19befee43164992beec5f",
+  "prompts": {},
+  "sessions": {
+    "s_e76acfb6cd226e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "589e3ec2-cad8-4934-b5fd-8468e21fe9b9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
