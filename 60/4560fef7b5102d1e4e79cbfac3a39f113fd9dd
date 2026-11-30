@@ -1,0 +1,35 @@
+packages/engine/src/github/host.test.ts
+  s_27349e425f23a7::t_90ef70de14cb9e 197,200,202,210-211,227-231
+packages/engine/src/github/host.ts
+  s_6b9f658bd8dd6f::t_4bce4a88978ac4 472-475,477-479
+packages/engine/src/issue-tracker-router.test.ts
+  s_27349e425f23a7::t_5e2d73609be114 298-299,312-313
+packages/engine/src/linear/host.test.ts
+  s_27349e425f23a7::t_926d2c8c1f92b8 178,181,183,191-192,207-211
+packages/engine/src/linear/host.ts
+  s_6b9f658bd8dd6f::t_e1dcaf79d7284e 403-406,408-410
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "604560fef7b5102d1e4e79cbfac3a39f113fd9dd",
+  "prompts": {},
+  "sessions": {
+    "s_27349e425f23a7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79136891-4ccb-45be-b6b5-817354925b2d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6b9f658bd8dd6f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d204a58b-00ea-431c-b580-243a4a6ea8a8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
