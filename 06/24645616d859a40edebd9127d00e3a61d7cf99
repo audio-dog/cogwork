@@ -1,0 +1,27 @@
+packages/engine/src/run-ledger-settlement.test.ts
+  s_f1c344e346e961::t_d2cd5172929e46 1-207
+packages/engine/src/run-ledger-sessions.test.ts
+  s_f1c344e346e961::t_d2cd5172929e46 1-198
+packages/engine/src/run-ledger-item-lookup.test.ts
+  s_f1c344e346e961::t_d2cd5172929e46 1-122
+packages/engine/src/run-ledger.test.ts
+  s_f1c344e346e961::t_d2cd5172929e46 1,8-9
+packages/engine/src/run-ledger-fixtures.ts
+  s_f1c344e346e961::t_d2cd5172929e46 1-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0624645616d859a40edebd9127d00e3a61d7cf99",
+  "prompts": {},
+  "sessions": {
+    "s_f1c344e346e961": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "779170c7-13fb-4a78-beb5-1b10702683df",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
