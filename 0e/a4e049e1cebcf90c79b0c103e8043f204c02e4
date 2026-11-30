@@ -1,0 +1,31 @@
+packages/contracts/src/rpc.ts
+  s_3604031a9d18b2::t_0e42f8fc189f6d 132,140-142
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_488f20fd40f0cf::t_bca37264b2d7e6 378-379
+packages/engine/src/source-control.ts
+  s_488f20fd40f0cf::t_15a7cc1835ab00 132-140,170-171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0ea4e049e1cebcf90c79b0c103e8043f204c02e4",
+  "prompts": {},
+  "sessions": {
+    "s_3604031a9d18b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea07295e-23c8-4009-9b2e-97790a6789a6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_488f20fd40f0cf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5bb063b6-c5f1-49e3-9a6f-682523275f10",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
