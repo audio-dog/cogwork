@@ -1,0 +1,106 @@
+// @vitest-environment happy-dom
+
+import { applyDaemonEvent, DaemonEvent, initialBoard } from "@cogwork/contracts";
+import { RegistryProvider } from "@effect/atom-react";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Schema from "effect/Schema";
+import { act } from "react";
+import { createRoot } from "react-dom/client";
+import { afterEach, beforeEach, expect, it } from "vitest";
+
+import { workflowAttentionAtom } from "../daemon/atoms";
+import { ActivitySessionContext, initialActivitySession } from "../features/activity-session";
+import { useRightPanelStore } from "../store/right-panel";
+import { ItemTab } from "./item-tab";
+import { OpenItemField } from "./open-item-field";
+
+Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
+
+const cogwork = "01a1a28e-b763-7ccb-9208-2b284d962dae";
+
+const board = applyDaemonEvent(
+  initialBoard,
+  Schema.decodeUnknownSync(DaemonEvent)({
+    _tag: "WorkspaceChanged",
+    emittedAtMillis: 0,
+    workspace: {
+      _tag: "Registered",
+      id: cogwork,
+      displayName: "cogwork",
+      checkoutPath: "/repos/cogwork",
+      issueTracker: "github",
+      record: {
+        displayName: "cogwork",
+        checkoutPath: "/repos/cogwork",
+        issueTracker: { type: "github" },
+        linearHistory: false,
+      },
+      contributions: [],
+    },
+  }),
+);
+
+function ActiveItemTab() {
+  const surface = useRightPanelStore((state) => state.surfaces.find(({ id }) => id === state.active));
+  if (surface?.kind !== "item") return null;
+  return <ItemTab selection={surface} />;
+}
+
+const mount = async () => {
+  const container = document.createElement("div");
+  document.body.append(container);
+  const root = createRoot(container);
+  // Without an idle TTL the registry drops the unread attention value before the Item tab mounts.
+  await act(async () =>
+    root.render(
+      <RegistryProvider
+        defaultIdleTTL={60_000}
+        initialValues={[[workflowAttentionAtom, AsyncResult.success({ parks: [], skipped: [] })]]}
+      >
+        <ActivitySessionContext value={{ ...initialActivitySession, connection: "live", board }}>
+          <OpenItemField />
+          <ActiveItemTab />
+        </ActivitySessionContext>
+      </RegistryProvider>,
+    ),
+  );
+  return { container, root };
+};
+
+const submitReference = async (container: HTMLElement, reference: string) => {
+  const input = container.querySelector<HTMLInputElement>("#open-item-reference");
+  if (!input) throw new Error("Open item input did not render");
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, reference);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await act(async () => input.form?.requestSubmit());
+};
+
+beforeEach(() => useRightPanelStore.setState({ open: false, maximized: false, surfaces: [], active: null }));
+
+afterEach(() => document.body.replaceChildren());
+
+it("opens the Item tab for an item with no record, by its label and as not admitted", async () => {
+  const { container, root } = await mount();
+
+  await submitReference(container, "https://github.com/acme/cogwork/issues/1048");
+
+  expect(useRightPanelStore.getState().active).toBe(`item:${cogwork}:issue:${cogwork}:%231048`);
+  expect(container.textContent).toContain("#1048");
+  expect(container.textContent).toContain("Not admitted");
+  expect(container.textContent).not.toContain("Item is gone");
+  await act(async () => root.unmount());
+});
+
+it("shows an error and opens no tab for text that is not a work item reference", async () => {
+  const { container, root } = await mount();
+
+  await submitReference(container, "1048");
+
+  expect(useRightPanelStore.getState().surfaces).toEqual([]);
+  expect(container.querySelector('[role="alert"]')?.textContent ?? "").toContain(
+    '"1048" is not a work item reference',
+  );
+  await act(async () => root.unmount());
+});
