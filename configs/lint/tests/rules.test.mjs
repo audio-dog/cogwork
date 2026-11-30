@@ -112,20 +112,6 @@ const ruleCases = [
     name: "no-match-void-branch",
   },
   {
-    extension: "tsx",
-    message:
-      "Rule: the render prop of a Base UI button must agree with nativeButton. Why: <Button> has nativeButton true, so a <a> removes native button semantics (form submission, Enter and Space activation) and Base UI logs a console error. Fix: render a real <button>, or keep <a> and add nativeButton={false}.",
-    plugin: "jsx",
-    name: "no-native-button-mismatch",
-  },
-  {
-    extension: "tsx",
-    message:
-      "Rule: a Base UI Select needs an items prop for its SelectValue. Why: SelectValue renders the raw value, not the SelectItem label, so the closed trigger shows a different text than the open list. Fix: pass items={[{ value, label }]} to <Select>, or give SelectValue a children function that renders the label.",
-    plugin: "jsx",
-    name: "no-select-without-items",
-  },
-  {
     message:
       "Rule: do not compare a wire-crossing union discriminant by hand. Why: the comparison is not exhaustive and does not use the generated type guard. Fix: use the union's generated match for a fold or guards for a single-variant test.",
     plugin: "gated",
@@ -198,12 +184,8 @@ const ruleCases = [
 // Rules are grouped into plugin files: Biome runs one pass over every source file
 // per plugin file, so rules that share a root pattern share a file. See issue #433.
 const biomeConfig = JSON.parse(readFileSync(path.join(repoRoot, "biome.json"), "utf8"));
-// A scoped plugin lives in an override rather than at the top level, and must not
-// escape the fixture requirement by hiding there.
 const configuredPluginPaths = new Map(
-  [biomeConfig, ...biomeConfig.overrides]
-    .flatMap((source) => source.plugins ?? [])
-    .map((plugin) => [path.basename(plugin, ".grit"), path.resolve(repoRoot, plugin)]),
+  biomeConfig.plugins.map((plugin) => [path.basename(plugin, ".grit"), path.resolve(repoRoot, plugin)]),
 );
 
 test("every rule names a configured plugin file", () => {
@@ -238,7 +220,6 @@ test("every message a plugin file registers belongs to a tested rule", () => {
 });
 
 for (const ruleCase of ruleCases) {
-  const extension = ruleCase.extension ?? "ts";
   const fixtures = path.join(fixtureRoot, ruleCase.name);
   const rulePath = configuredPluginPaths.get(ruleCase.plugin);
   // A fixture can also trip a sibling rule in the same plugin file, so a count
@@ -249,7 +230,7 @@ for (const ruleCase of ruleCases) {
     );
 
   test(`${ruleCase.name} catches its prohibited pattern`, () => {
-    const result = lintWithRule(rulePath, path.join(fixtures, `invalid-example.${extension}`));
+    const result = lintWithRule(rulePath, path.join(fixtures, "invalid-example.ts"));
     const reported = ownDiagnostics(result);
 
     assert.equal(reported.length, 1, result.output);
@@ -257,7 +238,7 @@ for (const ruleCase of ruleCases) {
   });
 
   test(`${ruleCase.name} allows its supported alternative`, () => {
-    const result = lintWithRule(rulePath, path.join(fixtures, `valid-example.${extension}`));
+    const result = lintWithRule(rulePath, path.join(fixtures, "valid-example.ts"));
 
     assert.deepEqual(
       result.diagnostics.filter((diagnostic) => diagnostic.category === "plugin"),
@@ -284,6 +265,33 @@ const oxlintRuleCases = [
       code: "cogwork(no-bare-exit-failure)",
       message:
         "Rule: do not assert only that an Exit failed. Why: a failure from a different guard also passes, so the test does not prove the reason (docs/agent-patterns/test-value.md). Fix: assert the reason with the failure, for example Exit.isFailure(exit) && Cause.hasInterrupts(exit.cause), the failure's _tag, or the expected text in Cause.pretty(exit.cause).",
+    },
+  },
+  {
+    extension: "tsx",
+    name: "no-native-button-mismatch",
+    reports: {
+      code: "cogwork(no-native-button-mismatch)",
+      message:
+        "Rule: the render prop of a Base UI button must agree with nativeButton. Why: <Button> has nativeButton true, so a <a> removes native button semantics (form submission, Enter and Space activation) and Base UI logs a console error. Fix: render a real <button>, or keep <a> and add nativeButton={false}.",
+    },
+  },
+  {
+    extension: "tsx",
+    name: "no-native-button-mismatch-button",
+    reports: {
+      code: "cogwork(no-native-button-mismatch)",
+      message:
+        "Rule: the render prop of a Base UI button must agree with nativeButton. Why: <SelectItem> has nativeButton false, so a <button> keeps native behavior while Base UI also applies its own role and aria-disabled attributes, and Base UI logs a console error. Fix: render a non-button element (div, span, a, label), or add nativeButton if the <button> is deliberate.",
+    },
+  },
+  {
+    extension: "tsx",
+    name: "no-select-without-items",
+    reports: {
+      code: "cogwork(no-select-without-items)",
+      message:
+        "Rule: a Base UI Select needs an items prop for its SelectValue. Why: SelectValue renders the raw value, not the SelectItem label, so the closed trigger shows a different text than the open list. Fix: pass items={[{ value, label }]} to <Select>, or give SelectValue a children function that renders the label.",
     },
   },
   {
@@ -328,10 +336,20 @@ const testedCodes = new Set(oxlintRuleCases.map((ruleCase) => ruleCase.reports.c
 const matchesReport = (reports) => (diagnostic) =>
   Object.entries(reports).every(([key, value]) => diagnostic[key] === value);
 
+const ruleCode = (name) => `${pluginName}(${name})`;
+const messageTemplate = (template) =>
+  new RegExp(
+    `^${template
+      .split(/\{\{\s*\w+\s*\}\}/)
+      .map(RegExp.escape)
+      .join(".+")}$`,
+  );
+
 test("every Oxlint plugin rule is enabled and has fixtures", () => {
   const unclaimed = Object.keys(cogworkPlugin.rules).filter(
     (name) =>
-      !(`${pluginName}/${name}` in enabledRules) || !oxlintRuleCases.some((rule) => rule.name === name),
+      !(`${pluginName}/${name}` in enabledRules) ||
+      !oxlintRuleCases.some((rule) => rule.reports.code === ruleCode(name)),
   );
 
   assert.deepEqual(unclaimed, []);
@@ -342,7 +360,11 @@ test("every message an Oxlint plugin rule registers belongs to a tested rule", (
     Object.values(rule.meta?.messages ?? {})
       .filter(
         (message) =>
-          !oxlintRuleCases.some((ruleCase) => ruleCase.name === name && ruleCase.reports.message === message),
+          !oxlintRuleCases.some(
+            (ruleCase) =>
+              ruleCase.reports.code === ruleCode(name) &&
+              messageTemplate(message).test(ruleCase.reports.message),
+          ),
       )
       .map((message) => ({ name, message })),
   );
