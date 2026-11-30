@@ -1,0 +1,21 @@
+apps/desktop/src/renderer/src/features/activity-session.test.ts
+  s_7efbfde54eb962::t_7b199597c09f03 1
+apps/desktop/src/renderer/src/features/plugins-view.test.ts
+  s_7efbfde54eb962::t_5de590ab416d44 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "858e83784ddb3846ec3cc0f7a1d3453137e83b1a",
+  "prompts": {},
+  "sessions": {
+    "s_7efbfde54eb962": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c2cfb934-edd9-44a7-875a-e5fd326a4771",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
