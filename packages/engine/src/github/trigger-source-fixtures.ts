@@ -146,10 +146,10 @@ export const pullDetail = (number: number, mergeableState: string) => ({
   mergeableState,
 });
 
-export const pullClientLayer = (listedPulls = pulls) =>
+export const pullClientLayer = () =>
   Layer.mock(GitHubClient, {
     authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
-    listPulls: () => Effect.succeed(listedPulls),
+    listPulls: () => Effect.succeed(pulls),
     listCheckRuns: () =>
       Effect.succeed([
         {

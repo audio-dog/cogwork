@@ -343,7 +343,7 @@ const codexDescriptor = (
         authenticationModes: ["host"],
         session: { affinity: "runtime-host", fork: false, humanAttach: "codex-cli" },
         structuredOutput: "native",
-        policyFidelity: { commands: "none", network: "none" },
+        policyFidelity: { commands: "none", network: "profile-only" },
         fileEventFidelity: "best-effort",
         usageQuality: "metered",
         readinessDiagnostics: true,
@@ -367,9 +367,7 @@ const codexDescriptor = (
         approvalPolicy: "never",
         modelReasoningEffort: codexSelectionEffort(request),
         codexExecutable: executable,
-        // Codex's `read-only` sandbox mode blocks network too, cutting a read-only
-        // Operation off from the Issue tracker it reads with `gh`.
-        ...(request.policy === "read-only" ? { sandboxMode: "workspace-write" as const } : {}),
+        networkAccessEnabled: request.access.allowedDomains.length > 0,
         ...(request.checkout.gitWritablePaths.length > 0
           ? { additionalDirectories: [...request.checkout.gitWritablePaths] }
           : {}),

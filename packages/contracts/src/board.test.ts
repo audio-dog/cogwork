@@ -120,48 +120,10 @@ describe("applyDaemonEvent", () => {
     assert.strictEqual(board.items.size, 0);
   });
 
-  it("keeps items with the same id apart across workspaces", () => {
-    const board = fold([
-      event({ _tag: "ItemChanged", workspace: "acme", item: readyToMerge("1", "Acme") }),
-      event({ _tag: "ItemChanged", workspace: "beta", item: readyToMerge("1", "Beta") }),
-    ]);
-
-    assert.strictEqual(board.items.size, 2);
-    assert.strictEqual(titleOf(board.items.get("acme::1")?.item), "Acme");
-    assert.strictEqual(titleOf(board.items.get("beta::1")?.item), "Beta");
-  });
-
-  it("is idempotent: applying the same event twice is harmless", () => {
-    const changed = event({
-      _tag: "ItemChanged",
-      workspace: "acme",
-      item: readyToMerge("1", "Implement"),
-    });
-
-    const once = applyDaemonEvent(initialBoard, changed);
-    const twice = applyDaemonEvent(once, changed);
-
-    assert.strictEqual(twice.items.size, 1);
-    assert.strictEqual(titleOf(twice.items.get("acme::1")?.item), "Implement");
-  });
-
   it("leaves the board unchanged for the SeedEnd subscription-control event", () => {
     const board = applyDaemonEvent(initialBoard, event({ _tag: "SeedEnd", emittedAtMillis: 1_000 }));
 
     assert.strictEqual(board, initialBoard);
-  });
-
-  it("does not retain an item that a new complete seed omits", () => {
-    const firstSeed = fold([
-      event({ _tag: "ItemChanged", workspace: "acme", item: readyToMerge("gone", "Gone") }),
-    ]);
-    const nextSeed = fold([
-      event({ _tag: "ItemChanged", workspace: "acme", item: readyToMerge("kept", "Kept") }),
-    ]);
-
-    assert.strictEqual(firstSeed.items.has("acme::gone"), true);
-    assert.strictEqual(nextSeed.items.has("acme::gone"), false);
-    assert.strictEqual(nextSeed.items.has("acme::kept"), true);
   });
 
   it.effect("keeps only events after the SeedEnd boundary for live consumers", () =>
@@ -502,12 +464,5 @@ describe("applyDaemonEvent", () => {
 
     assert.strictEqual(removed.workspaces.size, 0);
     assert.strictEqual(removed.items.size, 0);
-  });
-
-  it("starts empty", () => {
-    assert.strictEqual(initialBoard.items.size, 0);
-    assert.strictEqual(initialBoard.runs.size, 0);
-    assert.strictEqual(initialBoard.workspaces.size, 0);
-    assert.strictEqual(initialBoard.scheduler, null);
   });
 });

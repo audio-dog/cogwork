@@ -129,6 +129,15 @@ export interface SourceControlProviderService {
     input: PullRequestReviewInput,
     origin: WorkflowActionOrigin,
   ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError>;
+  readonly closePullRequest: (
+    workspace: RegisteredWorkspace,
+    pullRequest: ResolvedPullRequest,
+    comment: string,
+  ) => Effect.Effect<void, IssueTrackerError>;
+  readonly deleteRemoteBranch: (
+    workspace: RegisteredWorkspace,
+    branch: string,
+  ) => Effect.Effect<void, IssueTrackerError>;
 }
 
 export class SourceControlProvider extends Context.Service<
@@ -158,6 +167,8 @@ export const emptyService: SourceControlProviderService = {
   commentNamedPullRequest: unavailable,
   postReview: unavailable,
   draftReview: unavailable,
+  closePullRequest: unavailable,
+  deleteRemoteBranch: unavailable,
 };
 
 export const emptyLayer = Layer.succeed(SourceControlProvider, emptyService);

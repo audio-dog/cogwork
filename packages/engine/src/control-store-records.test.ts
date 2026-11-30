@@ -1,0 +1,336 @@
+import {
+  ConnectionId,
+  type ContributionSettingCell,
+  HarnessEnablement,
+  HarnessName,
+  resolveOperationSetting,
+  WorkspaceId,
+} from "@cogwork/contracts";
+import * as NodeServices from "@effect/platform-node/NodeServices";
+import { assert, layer } from "@effect/vitest";
+import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
+import * as Schema from "effect/Schema";
+
+import { readControlStore } from "./control-store";
+import {
+  ControlStoreLogProbe,
+  poke,
+  query,
+  storeAt,
+  temporaryStore,
+  withStore,
+} from "./control-store-fixtures";
+
+const connectionId = Schema.decodeSync(ConnectionId);
+const harnessName = Schema.decodeSync(HarnessName);
+
+const persistConnectionState = Effect.fn("test.persistConnectionState")((storePath: string) =>
+  withStore(storePath, (store) =>
+    Effect.gen(function* () {
+      yield* store.establishConnection({
+        id: connectionId("linear/acme"),
+        system: "linear",
+        account: "acme",
+        status: "established",
+      });
+      yield* store.revokeConnection(connectionId("linear/acme"));
+      yield* store.establishConnection({
+        id: connectionId("granola/person@example.com"),
+        system: "granola",
+        account: "person@example.com",
+        status: "established",
+      });
+      yield* store.establishConnection({
+        id: connectionId("slack/T-STUB"),
+        system: "slack",
+        account: "T-STUB",
+        status: "established",
+      });
+    }),
+  ),
+);
+
+const establishSecondAccount = Effect.fn("test.establishSecondAccount")((storePath: string) =>
+  withStore(storePath, (store) =>
+    Effect.gen(function* () {
+      yield* store.establishConnection({
+        id: connectionId("linear/acme"),
+        system: "linear",
+        account: "acme",
+        status: "established",
+      });
+      yield* store.establishConnection({
+        id: connectionId("linear/other"),
+        system: "linear",
+        account: "other",
+        status: "established",
+      });
+    }),
+  ),
+);
+
+const workspace = Schema.decodeSync(WorkspaceId)("example");
+
+layer(NodeServices.layer)((it) => {
+  it.effect("persists Connection lifecycle state", () =>
+    Effect.gen(function* () {
+      const { storePath } = yield* temporaryStore();
+      yield* persistConnectionState(storePath);
+
+      const reloaded = yield* readControlStore(storePath);
+      assert.strictEqual(reloaded.connections.length, 3);
+      assert.deepStrictEqual(
+        reloaded.connections
+          .map(({ id, status }) => ({ id, status }))
+          .sort((left, right) => left.id.localeCompare(right.id)),
+        [
+          { id: "granola/person@example.com", status: "established" },
+          { id: "linear/acme", status: "revoked" },
+          { id: "slack/T-STUB", status: "established" },
+        ],
+      );
+    }),
+  );
+
+  it.effect("stores Connections by system and account", () =>
+    Effect.gen(function* () {
+      const { storePath } = yield* temporaryStore();
+      yield* establishSecondAccount(storePath);
+
+      const reloaded = yield* readControlStore(storePath);
+      assert.deepStrictEqual(reloaded.connections.map((connection) => connection.id).sort(), [
+        "linear/acme",
+        "linear/other",
+      ]);
+    }),
+  );
+
+  it.effect("persists every limit column and reads them after restart", () =>
+    Effect.gen(function* () {
+      const { storePath } = yield* temporaryStore();
+      yield* withStore(storePath, (store) =>
+        Effect.all(
+          [
+            store.setDaemonLimit({ key: "global-concurrency", value: 8, expectedRevision: 0 }),
+            store.setDaemonLimit({ key: "per-workspace-concurrency", value: 3, expectedRevision: 1 }),
+            store.setDaemonLimit({ key: "daily-budget", value: 20, expectedRevision: 2 }),
+          ],
+          { discard: true },
+        ),
+      );
+      const seed = yield* withStore(storePath, (store) => Effect.succeed(store.seed));
+
+      assert.deepStrictEqual(seed.daemonLimits, {
+        globalConcurrency: 8,
+        perWorkspaceConcurrency: 3,
+        dailyBudget: 20,
+        revision: 3,
+      });
+    }),
+  );
+
+  it.effect("sets, clears, and reloads raw Operation setting rows", () =>
+    Effect.gen(function* () {
+      const { storePath } = yield* temporaryStore();
+      yield* withStore(storePath, (store) =>
+        store.updateOperationSettings([
+          {
+            _tag: "Set",
+            row: {
+              setting: "model",
+              level: { _tag: "Default" },
+              scope: { _tag: "PrivateWorkspaceOverlay", workspace },
+              value: "overlay-default",
+            },
+          },
+          {
+            _tag: "Set",
+            row: {
+              setting: "model",
+              level: { _tag: "Default" },
+              scope: { _tag: "SettingsProfile" },
+              value: "profile-operation",
+            },
+          },
+          {
+            _tag: "Set",
+            row: {
+              setting: "model-options",
+              level: { _tag: "Default" },
+              scope: { _tag: "SettingsProfile" },
+              value: { effort: "high", speed: true },
+            },
+          },
+        ]),
+      );
+
+      const reloaded = yield* withStore(storePath, (store) => Effect.succeed(store.seed));
+
+      assert.strictEqual(
+        resolveOperationSetting(reloaded.operationSettings, "model", { workspace }),
+        "overlay-default",
+      );
+      assert.deepStrictEqual(
+        resolveOperationSetting(reloaded.operationSettings, "model-options", { workspace }),
+        { effort: "high", speed: true },
+      );
+
+      const cleared = yield* withStore(storePath, (store) =>
+        store.updateOperationSettings([
+          {
+            _tag: "Clear",
+            cell: {
+              setting: "model",
+              level: { _tag: "Default" },
+              scope: { _tag: "SettingsProfile" },
+            },
+          },
+        ]),
+      );
+
+      assert.strictEqual(
+        resolveOperationSetting(cleared.operationSettings, "model", { workspace }),
+        "overlay-default",
+      );
+    }),
+  );
+
+  it.layer(ControlStoreLogProbe.layer)((it) => {
+    it.effect("ignores a stored retired effort setting without dropping valid settings", () =>
+      Effect.gen(function* () {
+        const { storePath } = yield* temporaryStore();
+        const logProbe = yield* ControlStoreLogProbe;
+        assert.deepStrictEqual(yield* storeAt(storePath), { health: "available" });
+        yield* poke(
+          storePath,
+          `INSERT INTO operation_settings (setting, scope, workspace, value)
+           VALUES
+             ('model', 'settings-profile', '', '"openai/gpt-5"'),
+             ('effort', 'settings-profile', '', '"high"');`,
+        );
+
+        const reloaded = yield* readControlStore(storePath).pipe(Effect.withLogger(logProbe.logger));
+
+        assert.strictEqual(reloaded.operationSettings.length, 1);
+        assert.strictEqual(reloaded.operationSettings[0]?.setting, "model");
+        const entries = yield* logProbe.entries;
+        const isRetiredSettingWarning = (entry: (typeof entries)[number]) => {
+          const matches =
+            entry.level === "WARN" &&
+            Array.isArray(entry.message) &&
+            entry.message.includes("ignored stored retired or unknown Operation setting");
+          return matches;
+        };
+        const warnings = entries.filter(isRetiredSettingWarning);
+        assert.strictEqual(warnings.length, 1);
+      }),
+    );
+  });
+
+  it.effect("sets, clears, and reloads raw contribution setting rows", () =>
+    Effect.gen(function* () {
+      const { storePath } = yield* temporaryStore();
+      const contribution = {
+        id: "local:repo/mcp/tools",
+        kind: "mcp-server",
+      } satisfies ContributionSettingCell["contribution"];
+      const scope = {
+        _tag: "PrivateWorkspaceOverlay",
+        workspace,
+      } satisfies ContributionSettingCell["scope"];
+
+      yield* withStore(storePath, (store) =>
+        store.updateContributionSetting({
+          _tag: "Set",
+          row: { contribution, scope, enabled: true },
+        }),
+      );
+
+      const reloaded = yield* withStore(storePath, (store) => Effect.succeed(store.seed));
+
+      assert.deepStrictEqual(reloaded.contributionSettings, [{ contribution, scope, enabled: true }]);
+
+      const cleared = yield* withStore(storePath, (store) =>
+        store.updateContributionSetting({
+          _tag: "Clear",
+          cell: { contribution, scope },
+        }),
+      );
+
+      assert.deepStrictEqual(cleared.contributionSettings, []);
+    }),
+  );
+
+  it.effect("sets and reloads Harness enablement", () =>
+    Effect.gen(function* () {
+      const { storePath } = yield* temporaryStore();
+      const codex = harnessName("codex");
+
+      yield* withStore(storePath, (store) => store.setHarnessEnabled(codex, false));
+
+      const reloaded = yield* withStore(storePath, (store) => Effect.succeed(store.seed));
+      assert.deepStrictEqual(reloaded.harnessSettings, [
+        HarnessEnablement.make({ harness: codex, enabled: false }),
+      ]);
+
+      const enabled = yield* withStore(storePath, (store) => store.setHarnessEnabled(codex, true));
+      assert.deepStrictEqual(enabled.harnessSettings, []);
+    }),
+  );
+
+  it.effect("reads the whole picture without booting or writing the store", () =>
+    Effect.gen(function* () {
+      const { storePath } = yield* temporaryStore();
+      yield* withStore(storePath, (store) =>
+        store.setDaemonLimit({ key: "global-concurrency", value: 8, expectedRevision: 0 }),
+      );
+
+      assert.deepStrictEqual((yield* readControlStore(storePath)).daemonLimits, {
+        globalConcurrency: 8,
+        perWorkspaceConcurrency: 4,
+        dailyBudget: 50,
+        revision: 1,
+      });
+    }),
+  );
+
+  it.effect("does not create a missing store during a read", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const { storePath } = yield* temporaryStore();
+
+      const failure = yield* Effect.flip(readControlStore(storePath));
+
+      assert.strictEqual(failure._tag, "ControlStoreFailure");
+      assert.isFalse(yield* fs.exists(storePath));
+    }),
+  );
+
+  it.effect("rejects a stale revision without changing the durable row", () =>
+    Effect.gen(function* () {
+      const { storePath } = yield* temporaryStore();
+      const stale = yield* withStore(storePath, (store) =>
+        store
+          .setDaemonLimit({ key: "global-concurrency", value: 8, expectedRevision: 0 })
+          .pipe(
+            Effect.andThen(
+              Effect.flip(store.setDaemonLimit({ key: "daily-budget", value: 20, expectedRevision: 0 })),
+            ),
+          ),
+      );
+
+      assert.strictEqual(stale._tag, "StaleControlStoreWrite");
+      if (stale._tag !== "StaleControlStoreWrite") return assert.fail("expected stale write");
+      assert.strictEqual(stale.expectedRevision, 0);
+      assert.strictEqual(stale.actualRevision, 1);
+      assert.deepStrictEqual(
+        yield* query(
+          storePath,
+          "SELECT global_concurrency, per_workspace_concurrency, daily_budget, revision FROM daemon_limits",
+        ),
+        [{ global_concurrency: 8, per_workspace_concurrency: 4, daily_budget: 50, revision: 1 }],
+      );
+    }),
+  );
+});

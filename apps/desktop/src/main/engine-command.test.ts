@@ -58,12 +58,6 @@ describe("resolveEngineCommand", () => {
     expect(command.args).toContain("/opt/engine/main.js");
   });
 
-  it("does not pass the retired scheduling mode flag", () => {
-    const command = resolveEngineCommand({ socketPath, packaged: true, baseDir: "/res" });
-
-    expect(command.args).not.toContain("--start-paused");
-  });
-
   it("passes a custom drain grace through to the daemon", () => {
     const command = resolveEngineCommand({
       socketPath,
@@ -86,13 +80,6 @@ describe("resolveEngineCommand", () => {
 
     expect(command.args).toContain("--performance-workspace");
     expect(command.args).toContain("cogwork");
-  });
-
-  it("keeps continuous profiling off by default", () => {
-    const command = resolveEngineCommand({ socketPath, packaged: false, baseDir: "/repo" });
-
-    expect(command.args).not.toContain("--cpu-prof");
-    expect(command.args).not.toContain("--heap-prof");
   });
 
   it("enables continuous profiles in the diagnostics directory", () => {

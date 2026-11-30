@@ -129,4 +129,43 @@ describe("GitHub pull request reads", () => {
       );
     }).pipe(Effect.provide(fetchLayer(fetch)));
   });
+
+  const readRefs =
+    "GET https://api.github.com/repos/colonylabs/cogwork/git/matching-refs/heads/480-work-item";
+  const deleteRef = "DELETE https://api.github.com/repos/colonylabs/cogwork/git/refs/heads/480-work-item";
+
+  it.effect.each([
+    {
+      case: "deletes a branch that exists",
+      refs: ["refs/heads/480-work-item"],
+      requests: [readRefs, deleteRef],
+    },
+    { case: "accepts a branch that is already gone", refs: [], requests: [readRefs] },
+    {
+      case: "keeps a branch that only shares the prefix",
+      refs: ["refs/heads/480-work-item-2"],
+      requests: [readRefs],
+    },
+  ])("$case", ({ refs, requests }) => {
+    const fetch = vi.fn<typeof globalThis.fetch>((input, init) =>
+      Promise.resolve(
+        new Request(input, init).method === "DELETE"
+          ? new Response(null, { status: 204 })
+          : jsonResponse(refs.map((ref) => ({ ref }))),
+      ),
+    );
+
+    return Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      yield* client.deleteBranch(repo, "480-work-item");
+
+      assert.deepStrictEqual(
+        fetch.mock.calls.map(([input, init]) => {
+          const request = new Request(input, init);
+          return `${request.method} ${request.url}`;
+        }),
+        requests,
+      );
+    }).pipe(Effect.provide(fetchLayer(fetch)));
+  });
 });

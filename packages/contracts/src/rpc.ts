@@ -129,7 +129,7 @@ export const ResolveWatchTarget = Rpc.make("ResolveWatchTarget", {
 });
 
 export class StartOverRefused extends Schema.TaggedError<StartOverRefused>()("StartOverRefused", {
-  reason: Schema.Literals(["not-a-tracker-item", "run-active", "git-failed"]),
+  reason: Schema.Literals(["not-a-tracker-item", "run-active", "git-failed", "source-control-failed"]),
   message: TrimmedNonEmptyString,
 }) {}
 
@@ -137,6 +137,9 @@ export const StartOverPreview = Schema.Struct({
   runs: Schema.Natural,
   branch: Schema.NullOr(BranchName),
   unpushedCommits: Schema.Natural,
+  pullRequest: Schema.NullOr(
+    Schema.Struct({ number: Schema.Int.check(Schema.isGreaterThan(0)), url: TrimmedNonEmptyString }),
+  ),
 });
 export type StartOverPreview = typeof StartOverPreview.Type;
 

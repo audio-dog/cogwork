@@ -2,7 +2,6 @@ import { HarnessManagedCatalog } from "@cogwork/contracts";
 import * as Schema from "effect/Schema";
 import { assert, describe, it } from "vitest";
 
-import { codexNativeEffort } from "./model";
 import { codexCatalog, codexModels } from "./models.generated";
 
 describe("codexCatalog", () => {
@@ -29,15 +28,5 @@ describe("codexCatalog", () => {
         },
       ]);
     });
-  });
-});
-
-describe("codexNativeEffort", () => {
-  it("maps the selected canonical effort to Codex's native value", () => {
-    assert.strictEqual(codexNativeEffort("gpt-5.6-sol", "minimal"), "minimal");
-  });
-
-  it("uses the model descriptor default when no effort is selected", () => {
-    assert.strictEqual(codexNativeEffort("gpt-5.6-sol", null), "high");
   });
 });

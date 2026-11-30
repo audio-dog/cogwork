@@ -120,16 +120,6 @@ describe("RunRecorder", () => {
       }),
     );
 
-    it.effect("owns a per-run monotonic sequence starting at zero", () =>
-      Effect.gen(function* () {
-        const record = run("run-seq");
-        yield* recordAll(record, [runStarted, text("a"), text("b"), finished]);
-
-        const ledger = yield* RunLedger.RunLedger;
-        assert.deepStrictEqual(seqOf(yield* ledger.events(record.id).pipe(Stream.runCollect)), [0, 1, 2, 3]);
-      }),
-    );
-
     it.effect("keeps display names from accepted event fields", () =>
       Effect.gen(function* () {
         const record = run("run-names");

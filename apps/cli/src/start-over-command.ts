@@ -54,9 +54,14 @@ const deletedRunsAndBranch = ({ runs, branch, unpushedCommits }: StartOverPrevie
     ? `and ${countPhrase(runs, "Run")}`
     : `${countPhrase(runs, "Run")}, worktree, and local branch ${branch} (${countPhrase(unpushedCommits, "commit")} not pushed)`;
 
+const closedPullRequest = ({ pullRequest }: StartOverPreview) =>
+  pullRequest === null
+    ? ""
+    : ` It also closes pull request #${pullRequest.number} (${pullRequest.url}) and deletes its remote branch.`;
+
 const questionOf = (item: WorkItemRef, preview: StartOverPreview) =>
   terminalLine(
-    `Start over ${keyOf(item)}? Cogwork stops an active Run, then deletes the item's coordination records, Workflow action plans, ${deletedRunsAndBranch(preview)}.`,
+    `Start over ${keyOf(item)}? Cogwork stops an active Run, then deletes the item's coordination records, Workflow action plans, ${deletedRunsAndBranch(preview)}.${closedPullRequest(preview)}`,
   );
 
 export const startOver = Effect.fn("startOver.confirmAndSend")(function* <EC, RC, ED, RD>(

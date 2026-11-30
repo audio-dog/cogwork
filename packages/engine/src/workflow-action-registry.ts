@@ -13,7 +13,7 @@ const actionEntries: ReadonlyMap<string, ActionEntry> = new Map([
 
 export const actionEntryFor = (key: string) => actionEntries.get(key);
 
-export const registeredActionRows = [...actionEntries.values()].map(({ row }) => row);
+const registeredActionRows = [...actionEntries.values()].map(({ row }) => row);
 
 export const registeredActionRowsFor = (system: string | null) =>
   registeredActionRows.filter((row) => row.system === system);
