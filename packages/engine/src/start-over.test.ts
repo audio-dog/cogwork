@@ -193,13 +193,23 @@ describe("startOver", () => {
       assert.deepStrictEqual(yield* rowCounts(issue, coordinationTables), seededCoordinationCounts);
     }).pipe(Effect.provide(testLayer)),
   );
-  it.effect("stops the item's active Run before it deletes the item's records", () =>
+
+  it.effect("stops the item's active Run, waits for its claim release, and deletes the item's records", () =>
     Effect.gen(function* () {
       yield* seed(issue);
+      const coordination = yield* makeControlStoreCoordination;
+      const claim = yield* coordination.claim(issue, { operation, lineage: lineageOf(issue) });
       const run = yield* startActiveRun(issue);
+      yield* Fiber.await(run).pipe(
+        Effect.andThen(Effect.sleep("100 millis")),
+        Effect.andThen(coordination.release(issue, claim)),
+        Effect.forkChild({ startImmediately: true }),
+      );
 
-      yield* startOver({ item: issue });
+      const startingOver = yield* refusalOf(issue).pipe(Effect.forkChild({ startImmediately: true }));
+      yield* TestClock.adjust("1 second");
 
+      assert.isNull(yield* Fiber.join(startingOver));
       const exit = run.pollUnsafe();
       assert.isTrue(exit !== undefined && Exit.hasInterrupts(exit));
       assert.deepStrictEqual(yield* rowCounts(issue), emptyCounts);
@@ -218,7 +228,7 @@ describe("startOver", () => {
       const error = yield* Fiber.join(refusing);
       yield* Deferred.succeed(release, undefined);
 
-      assert.strictEqual(error?._tag === "StartOverRefused" && error.reason, "run-active");
+      assert.match(error?.message ?? "", /did not stop in 5 seconds/);
       assert.deepStrictEqual(yield* rowCounts(issue), seededCounts);
       assert.strictEqual(yield* runCountOf(issue), 2);
     }).pipe(Effect.provide(testLayer)),
