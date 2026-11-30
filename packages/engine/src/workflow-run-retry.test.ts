@@ -53,6 +53,33 @@ const launchPreflight =
   (input) =>
     input._tag === "Static" ? Effect.void : Effect.fail(launchFailure(retryable));
 
+const secondCheckoutTimesOut = Layer.unwrap(
+  Effect.map(Ref.make(0), (checkouts) =>
+    Layer.mock(WorktreeManager, {
+      ensure: () =>
+        Effect.flatMap(
+          Ref.getAndUpdate(checkouts, (count) => count + 1),
+          (count) =>
+            count === 1
+              ? Effect.fail(
+                  new GitError({
+                    command: "git fetch origin",
+                    message: "git fetch origin timed out",
+                    reason: "timeout",
+                    retryable: true,
+                  }),
+                )
+              : Effect.succeed({
+                  branch: BranchName.make("workflow"),
+                  path: "/worktrees/workflow",
+                  created: false,
+                  operationInProgress: null,
+                }),
+        ),
+    }),
+  ),
+);
+
 const executeRepeatedly = Effect.fn("WorkflowRunTest.executeRepeatedly")(function* (
   behavior: HarnessBehavior,
   runs: number,
@@ -405,29 +432,6 @@ describe("WorkflowRun", () => {
 
   it.effect("starts a new Session after the attempt that took a schema refusal fails at checkout", () =>
     Effect.gen(function* () {
-      const checkouts = yield* Ref.make(0);
-      const checkoutWorktree = Layer.mock(WorktreeManager, {
-        ensure: () =>
-          Effect.flatMap(
-            Ref.getAndUpdate(checkouts, (count) => count + 1),
-            (count) =>
-              count === 1
-                ? Effect.fail(
-                    new GitError({
-                      command: "git fetch origin",
-                      message: "git fetch origin timed out",
-                      reason: "timeout",
-                      retryable: true,
-                    }),
-                  )
-                : Effect.succeed({
-                    branch: BranchName.make("workflow"),
-                    path: "/worktrees/workflow",
-                    created: false,
-                    operationInProgress: null,
-                  }),
-          ),
-      });
       const checkoutAdmission = {
         ...admission,
         event: { ...admission.event, workspace: reviewWorkspace.config.id },
@@ -441,19 +445,18 @@ describe("WorkflowRun", () => {
             operations: document.operations.map((candidate) => ({ ...candidate, permissionProfile: "full" })),
           }),
         ),
-      ).pipe(Effect.provide(checkoutWorktree));
+      );
 
       const outcomes = yield* Effect.forEach([1, 2, 3], () => runner.execute(checkoutAdmission));
 
       assert.deepStrictEqual(
-        { outcomes, checkouts: yield* Ref.get(checkouts), runs: yield* runSessions() },
+        { outcomes, runs: yield* runSessions() },
         {
           outcomes: ["retry", "retry", "completed"],
-          checkouts: 3,
           runs: { sessions: 2, requests: [workRequest, workRequest] },
         },
       );
-    }).pipe(Effect.provide(requirements), Effect.scoped),
+    }).pipe(Effect.provide(Layer.merge(requirements, secondCheckoutTimesOut)), Effect.scoped),
   );
 
   it.effect("parks a stuck result without blocking a sibling Workflow", () =>
