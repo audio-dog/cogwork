@@ -1,0 +1,33 @@
+packages/engine/src/credential-store-fixtures.ts
+  s_7e25d63a4fd3f2::t_2d9c386f2aad75 1-30,32-88
+  s_7e25d63a4fd3f2::t_d7bdcc77112aca 31
+packages/engine/src/credential-store-env.test.ts
+  s_7e25d63a4fd3f2::t_2d9c386f2aad75 1-60
+packages/engine/src/credential-store-provider-keys.test.ts
+  s_7e25d63a4fd3f2::t_2d9c386f2aad75 1-119
+packages/engine/src/credential-store-connections.test.ts
+  s_7e25d63a4fd3f2::t_2d9c386f2aad75 1-318
+packages/engine/src/credential-store-refresh.test.ts
+  s_7e25d63a4fd3f2::t_2d9c386f2aad75 1-252
+packages/engine/src/credential-store-client-credentials.test.ts
+  s_7e25d63a4fd3f2::t_54b9416083bc64 29
+  s_7e25d63a4fd3f2::t_2d9c386f2aad75 1-28,30-124
+packages/engine/src/credential-store-stored.test.ts
+  s_7e25d63a4fd3f2::t_2d9c386f2aad75 1-243
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bf764ead961781bf8ca861efb38db307c213672b",
+  "prompts": {},
+  "sessions": {
+    "s_7e25d63a4fd3f2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c56468af-3f78-4983-8a9a-adcfebbdae04",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
