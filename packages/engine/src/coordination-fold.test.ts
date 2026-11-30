@@ -60,10 +60,8 @@ describe("coordination fold", () => {
     },
   ] as const;
 
-  counterCases.forEach(({ name, attempts, handbacks, expected }) => {
-    it(name, () => {
-      assert.deepStrictEqual(fold(ledger(attempts, handbacks), "cogwork", 0).counters(operation), expected);
-    });
+  it.each(counterCases)("$name", ({ attempts, handbacks, expected }) => {
+    assert.deepStrictEqual(fold(ledger(attempts, handbacks), "cogwork", 0).counters(operation), expected);
   });
 
   it("prioritizes claimed, quiet, parked, then open gates", () => {
@@ -134,11 +132,9 @@ describe("coordination fold", () => {
     },
   ] as const;
 
-  retryDelayCases.forEach(({ name, attempts, handbacks, cases }) => {
-    it(name, () => {
-      cases.forEach(({ nowMillis, gate }) => {
-        assert.deepStrictEqual(fold(ledger(attempts, handbacks), "cogwork", nowMillis).gate(operation), gate);
-      });
+  it.each(retryDelayCases)("$name", ({ attempts, handbacks, cases }) => {
+    cases.forEach(({ nowMillis, gate }) => {
+      assert.deepStrictEqual(fold(ledger(attempts, handbacks), "cogwork", nowMillis).gate(operation), gate);
     });
   });
 
