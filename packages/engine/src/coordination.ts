@@ -15,6 +15,7 @@ import {
 } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
@@ -22,6 +23,7 @@ import * as Schema from "effect/Schema";
 export const defaultClaimant = "cogwork";
 export const maxLineageHops = 25;
 const maxConsecutiveFailures = 3;
+const retryDelays = [Duration.minutes(1), Duration.minutes(2)];
 
 export interface CoordinationLedger {
   readonly claim: ClaimType | null;
@@ -45,7 +47,8 @@ export type CoordinationGate =
   | { readonly _tag: "Open" }
   | { readonly _tag: "Claimed"; readonly claim: ClaimType }
   | { readonly _tag: "Quiet" }
-  | { readonly _tag: "Parked"; readonly reason: ParkReason };
+  | { readonly _tag: "Parked"; readonly reason: ParkReason }
+  | { readonly _tag: "AwaitingRetry"; readonly retryAtMillis: number };
 
 export interface CoordinationView {
   readonly claim: ClaimType | null;
@@ -57,10 +60,17 @@ export interface CoordinationView {
   readonly actedOn: (workflow: WorkflowId) => boolean;
   readonly counters: (key: OperationKey) => CoordinationCounters;
   readonly gate: (key: OperationKey, sourceRevision?: string) => CoordinationGate;
+  readonly failedAttemptAtMillis: (key: OperationKey) => number | null;
 }
 
 const sameOperation = (left: OperationKey, right: OperationKey) =>
   left.workflow === right.workflow && left.operation === right.operation;
+
+const retryAtFor = (failures: ReadonlyArray<AttemptRecord>) => {
+  const delay = retryDelays[Math.min(failures.length, retryDelays.length) - 1];
+  const lastFailure = failures.at(-1);
+  return delay && lastFailure ? lastFailure.atMillis + Duration.toMillis(delay) : null;
+};
 
 const failureStateFor = (
   attempts: ReadonlyArray<AttemptRecord>,
@@ -72,10 +82,12 @@ const failureStateFor = (
   );
   const lastNonFailure = relevant.findLastIndex((attempt) => attempt.outcome !== "failed");
   const failures = relevant.slice(lastNonFailure + 1);
+  const terminal =
+    failures.length >= maxConsecutiveFailures || failures.some((attempt) => attempt.terminal === true);
   return {
     consecutiveFailures: failures.length,
-    terminal:
-      failures.length >= maxConsecutiveFailures || failures.some((attempt) => attempt.terminal === true),
+    terminal,
+    retryAtMillis: terminal ? null : retryAtFor(failures),
   };
 };
 
@@ -123,6 +135,8 @@ interface GateInput {
   readonly ledger: CoordinationLedger;
   readonly park: ParkRecord | null;
   readonly counters: CoordinationCounters;
+  readonly retryAtMillis: number | null;
+  readonly nowMillis: number;
 }
 
 const revisionClearedParks = new Set<ParkReason["_tag"]>([
@@ -130,6 +144,8 @@ const revisionClearedParks = new Set<ParkReason["_tag"]>([
   "PlanRejected",
   "AwaitingApproval",
 ]);
+
+const failureParks = new Set<ParkReason["_tag"]>(["Stuck", "Exhausted"]);
 
 const gateRules = [
   {
@@ -155,9 +171,16 @@ const gateRules = [
     when: ({ counters }: GateInput) => counters.hopCapped,
     resolve: (): CoordinationGate => ({ _tag: "Parked", reason: { _tag: "HopCap" } }),
   },
+  {
+    when: ({ retryAtMillis, nowMillis }: GateInput) => retryAtMillis !== null && nowMillis < retryAtMillis,
+    resolve: ({ retryAtMillis }: GateInput): CoordinationGate => ({
+      _tag: "AwaitingRetry",
+      retryAtMillis: retryAtMillis as number,
+    }),
+  },
 ] as const;
 
-export const fold = (ledger: CoordinationLedger, claimant: string): CoordinationView => {
+export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: number): CoordinationView => {
   const handback = newestByTime(ledger.handbacks);
   const barrierAtMillis = handback?.atMillis ?? 0;
   const activeParks = ledger.parks.filter((park) => park.atMillis > barrierAtMillis);
@@ -178,6 +201,32 @@ export const fold = (ledger: CoordinationLedger, claimant: string): Coordination
     };
   };
   const counters = (key: OperationKey) => countersAfter(key, barrierAtMillis);
+  const holdingPark = (key: OperationKey, revisionMovedPast: (candidate: ParkRecord) => boolean) => {
+    const matchingPark = newestByTime(
+      activeParks.filter((candidate) => {
+        const matchesOperation = candidate.operation === undefined || sameOperation(candidate.operation, key);
+        const clearedByRevision =
+          revisionMovedPast(candidate) && revisionClearedParks.has(candidate.reason._tag);
+        return matchesOperation && !clearedByRevision;
+      }),
+    );
+    return claimClearsPark(matchingPark, claims) ? null : matchingPark;
+  };
+  const failedAttemptAtMillis = (key: OperationKey) => {
+    const held = holdingPark(key, () => false);
+    const releasesOnlyThisFailure = activeParks.every(
+      (candidate) =>
+        claimClearsPark(candidate, claims) ||
+        (candidate.operation !== undefined &&
+          sameOperation(candidate.operation, key) &&
+          failureParks.has(candidate.reason._tag)),
+    );
+    if (held === null || !releasesOnlyThisFailure) return null;
+    const failures = ledger.attempts.filter(
+      (attempt) => attempt.outcome === "failed" && sameOperation(attempt.operation, key),
+    );
+    return newestByTime(failures)?.atMillis ?? held.atMillis;
+  };
   const gate = (key: OperationKey, sourceRevision?: string): CoordinationGate => {
     const processedRevision = ledger.revision?.processed;
     const hasProcessedRevision = processedRevision !== null && processedRevision !== undefined;
@@ -189,20 +238,14 @@ export const fold = (ledger: CoordinationLedger, claimant: string): Coordination
     const isNewSourceRevision =
       sourceRevision !== undefined &&
       (hasProcessedRevision ? sourceRevision !== processedRevision : activeParks.some(revisionMovedPast));
-    const matchingPark = newestByTime(
-      activeParks.filter((candidate) => {
-        const matchesOperation = candidate.operation === undefined || sameOperation(candidate.operation, key);
-        const clearedByRevision =
-          revisionMovedPast(candidate) && revisionClearedParks.has(candidate.reason._tag);
-        return matchesOperation && !clearedByRevision;
-      }),
-    );
     const input = {
       ledger,
-      park: claimClearsPark(matchingPark, claims) ? null : matchingPark,
+      park: holdingPark(key, revisionMovedPast),
       counters: isNewSourceRevision
         ? { consecutiveFailures: 0, exhausted: false, hop: 0, hopCapped: false }
         : countersAfter(key, barrierAtMillis),
+      retryAtMillis: failureStateFor(ledger.attempts, barrierAtMillis, key).retryAtMillis,
+      nowMillis,
     };
     return gateRules.find(({ when }) => when(input))?.resolve(input) ?? { _tag: "Open" };
   };
@@ -219,6 +262,7 @@ export const fold = (ledger: CoordinationLedger, claimant: string): Coordination
       ),
     counters,
     gate,
+    failedAttemptAtMillis,
   };
 };
 
@@ -299,9 +343,9 @@ export const makeCoordination = (
   } satisfies AuthorityByTag;
   const authority = (ref: WorkItemRef) => authorities[ref._tag];
   const read = (ref: WorkItemRef) =>
-    authority(ref)
-      .read(ref)
-      .pipe(Effect.map((ledger) => fold(ledger, claimant)));
+    Effect.all([authority(ref).read(ref), Clock.currentTimeMillis]).pipe(
+      Effect.map(([ledger, nowMillis]) => fold(ledger, claimant, nowMillis)),
+    );
   const claim = Effect.fn("Coordination.claim")(function* (
     ref: WorkItemRef,
     input: { readonly operation: OperationKey; readonly lineage: Lineage },

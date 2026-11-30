@@ -1,5 +1,6 @@
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
+
 import { AgUiCorrelation, AgUiEvent } from "./ag-ui";
 import {
   BranchName,
@@ -127,3 +128,9 @@ export const RunActivity = Schema.Struct({
   event: AgUiEvent,
 });
 export type RunActivity = typeof RunActivity.Type;
+
+export const RunWatchItem = Schema.TaggedUnion({
+  RunActivity: { activity: RunActivity },
+  HistoryEnd: {},
+});
+export type RunWatchItem = typeof RunWatchItem.Type;

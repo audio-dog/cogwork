@@ -3,6 +3,7 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import type * as Redacted from "effect/Redacted";
+
 import {
   type CredentialAccount,
   CredentialError,
@@ -45,8 +46,8 @@ export const make = (
     const account = accountFor(config);
     if (!account) {
       return yield* new CredentialError({
-        account: config.name,
-        message: `MCP skill "${skill.name}" needs a credential-store bearer, but workspace ${config.name} has no credential account to source it from`,
+        account: config.id,
+        message: `MCP skill "${skill.name}" needs a credential-store bearer, but workspace ${config.id} has no credential account to source it from`,
         retryable: false,
       });
     }

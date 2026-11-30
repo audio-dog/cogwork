@@ -11,13 +11,16 @@ import {
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
+
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import type { RegisteredWorkspace } from "./projector";
 import { emptyService as emptySourceControl, type PullRequestContext } from "./source-control";
-import type { TriggerAdmission } from "./trigger-observation";
+import type { TriggerAdmission } from "./trigger-observation-admission";
 import type { TargetContext } from "./workflow-action-entry";
 import { actionEntryFor } from "./workflow-action-registry";
+import { PullRequestReadiness, WorktreeManager } from "./worktree";
 
 const decodeEntry = Schema.decodeSync(WorkflowCatalogKey);
 const item = Schema.decodeSync(WorkItemId)("#901");
@@ -34,15 +37,16 @@ const workspace: RegisteredWorkspace = {
   contributions: [],
   repository: "owner/repo",
   config: Schema.decodeSync(WorkspaceConfig)({
-    name: "repo",
+    id: "repo",
+    displayName: "repo",
     checkoutPath: "/repo",
     issueTracker: { type: "github" },
   }),
 };
 const otherWorkspace = Schema.decodeSync(WorkspaceId)("other");
 
-const issueRef = { _tag: "Issue", workspace: workspace.config.name, id: item } as const;
-const pullRequestRef = { _tag: "PullRequest", workspace: workspace.config.name, number: 42 } as const;
+const issueRef = { _tag: "Issue", workspace: workspace.config.id, id: item } as const;
+const pullRequestRef = { _tag: "PullRequest", workspace: workspace.config.id, number: 42 } as const;
 const slackRef = { _tag: "SlackMessage", team: "T1", channel: "C1", ts: "1700.01" } as const;
 
 const admissionFor = (ref: WorkItemRef): TriggerAdmission => {
@@ -54,7 +58,7 @@ const admissionFor = (ref: WorkItemRef): TriggerAdmission => {
       cause: { _tag: "Unknown" },
       atMillis: 1,
       entry,
-      workspace: workspace.config.name,
+      workspace: workspace.config.id,
     },
     subscription: {
       workflow: Schema.decodeSync(WorkflowId)("source-control-writes"),
@@ -63,7 +67,7 @@ const admissionFor = (ref: WorkItemRef): TriggerAdmission => {
       entry,
       parameters: [],
       filters: [],
-      workspaces: [workspace.config.name],
+      workspaces: [workspace.config.id],
       catchUp: { since: 0 },
     },
     lineage: {
@@ -83,7 +87,7 @@ const targetOf = (action: string, ref: WorkItemRef, overrides: Partial<TargetCon
     workspaces: [workspace],
     inputs: {},
     parameters: [],
-    workspace: workspace.config.name,
+    workspace: workspace.config.id,
     sourceControl: undefined,
     ...overrides,
   });
@@ -109,11 +113,11 @@ const namedTargetOf = (action: string, snapshots: ReadonlyArray<PullRequestConte
       ...emptySourceControl,
       readPullRequest: () => Effect.succeed({ ...namedPullRequest, headSha: "current-sha" }),
     },
-    pullRequestSnapshots: snapshots.map((pullRequest) => ({ workspace: workspace.config.name, pullRequest })),
+    pullRequestSnapshots: snapshots.map((pullRequest) => ({ workspace: workspace.config.id, pullRequest })),
   });
 
 const frozen = {
-  workspace: workspace.config.name,
+  workspace: workspace.config.id,
   app: Schema.decodeSync(SourceControlType)("github"),
   issueTracker: workspace.config.issueTracker,
   repository: "owner/repo",
@@ -128,11 +132,15 @@ describe("Source control Action entries", () => {
 
   it.effect("freezes a new pull request for the current Issue only", () =>
     Effect.gen(function* () {
-      assert.deepStrictEqual(yield* targetOf("open-pull-request", issueRef), {
-        _tag: "NewPullRequest",
-        ...frozen,
-        issue: item,
-      });
+      const worktrees = yield* WorktreeManager;
+      assert.deepStrictEqual(
+        yield* targetOf("open-pull-request", issueRef, { worktrees, runBranch: "901-run" }),
+        {
+          _tag: "NewPullRequest",
+          ...frozen,
+          issue: item,
+        },
+      );
       const fromPullRequest = yield* Effect.flip(targetOf("open-pull-request", pullRequestRef));
       assert.strictEqual(
         fromPullRequest.message,
@@ -142,7 +150,14 @@ describe("Source control Action entries", () => {
         targetOf("open-pull-request", { ...issueRef, workspace: otherWorkspace }),
       );
       assert.strictEqual(elsewhere.message, "Workspace other does not bind github");
-    }),
+    }).pipe(
+      Effect.provide(
+        Layer.mock(WorktreeManager, {
+          pullRequestReadiness: (_workspace, _item, headBranch = "") =>
+            Effect.succeed(PullRequestReadiness.Ready({ headBranch, baseBranch: "main" })),
+        }),
+      ),
+    ),
   );
 
   it.effect("freezes the current pull request for an Issue and a PullRequest item", () =>

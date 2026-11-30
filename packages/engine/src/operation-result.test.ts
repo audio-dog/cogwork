@@ -3,7 +3,7 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import type { HarnessCapabilityProfile } from "./harness";
-import { acceptOperationResult, RefusedResult, refusalForAgent } from "./operation-result";
+import { acceptOperationResult, RefusedResult, refusalForAgent, refusalResumesSession } from "./operation-result";
 
 const workspace = "01a1a28e-b763-7ccb-9208-2b284d962dae";
 
@@ -110,5 +110,14 @@ describe("acceptOperationResult", () => {
 
   it("decodes a native result from the object, not from the text", () => {
     assert.deepStrictEqual(accept({ object: result, raw: keyAfterObject }, "native"), Result.succeed(result));
+  });
+});
+
+describe("refusalResumesSession", () => {
+  it.each([
+    RefusedResult.NoJsonValue(),
+    RefusedResult.NotJson({ end: 1, follows: "," }),
+  ])("resumes the Session after a $_tag refusal, as after a schema mismatch", (refusal) => {
+    assert.isTrue(refusalResumesSession(refusal));
   });
 });

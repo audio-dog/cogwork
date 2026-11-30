@@ -12,11 +12,13 @@ import {
   type WorkItemId,
   type WorkspaceId,
   WorkspaceState,
+  workspaceLabel,
 } from "@cogwork/contracts";
 import { useAtomRefresh, useAtomSet, useAtomSubscribe } from "@effect/atom-react";
 import * as Data from "effect/Data";
-import type * as Atom from "effect/unstable/reactivity/Atom";
+import type * as Atom from "effect/reactivity/Atom";
 import { createContext, type ReactNode, use, useCallback, useRef, useState } from "react";
+
 import { daemonEventAtom } from "../daemon/atoms";
 import { recordDaemonEventsApplied } from "../daemon/process-health";
 import { type OperationRun, operationNameOf, runTitle } from "./feed";
@@ -135,16 +137,17 @@ export const runStatusSeverity: Record<RunStatus, ActivitySeverity> = {
 
 const decodeEvent = (event: DaemonEvent, arrival: number, ordinal: number): ActivityRow | null => {
   const atMillis = stamp(event, arrival);
-  return DaemonEvent.match<ActivityRow | null>(event, {
+  return DaemonEvent.match(event, {
     SeedEnd: () => null,
     RunActivity: () => null,
     ControlStoreChanged: () => null,
     PluginsChanged: () => null,
     ConnectionsChanged: () => null,
     HarnessesChanged: () => null,
+    QueueChanged: () => null,
     WorkflowChanged: () => null,
     WorkflowDeleted: () => null,
-    ItemChanged: ({ item, workspace }) => {
+    ItemChanged: ({ item, workspace }): ActivityRow => {
       return {
         id: rowId(ordinal),
         kind: "item",
@@ -157,7 +160,7 @@ const decodeEvent = (event: DaemonEvent, arrival: number, ordinal: number): Acti
         lowSignal: false,
       };
     },
-    ItemRemoved: ({ workspace, id }) => ({
+    ItemRemoved: ({ workspace, id }): ActivityRow => ({
       id: rowId(ordinal),
       kind: "item-removed",
       atMillis,
@@ -168,7 +171,7 @@ const decodeEvent = (event: DaemonEvent, arrival: number, ordinal: number): Acti
       raw: pretty({ workspace, id }),
       lowSignal: true,
     }),
-    RunChanged: ({ run }) => ({
+    RunChanged: ({ run }): ActivityRow => ({
       id: rowId(ordinal),
       kind: "run",
       atMillis,
@@ -179,25 +182,25 @@ const decodeEvent = (event: DaemonEvent, arrival: number, ordinal: number): Acti
       raw: pretty(run),
       lowSignal: false,
     }),
-    WorkspaceRemoved: ({ workspace }) => ({
+    WorkspaceRemoved: ({ workspace, displayName }): ActivityRow => ({
       id: rowId(ordinal),
       kind: "workspace",
       atMillis,
       label: activityLabels.workspace,
-      summary: `${workspace} deregistered`,
+      summary: `${workspaceLabel({ id: workspace, displayName })} deregistered`,
       severity: "info",
       entity: null,
-      raw: pretty({ workspace }),
+      raw: pretty({ workspace, displayName }),
       lowSignal: false,
     }),
-    WorkspaceChanged: ({ workspace }) => {
-      const change = WorkspaceState.match<Pick<ActivityRow, "summary" | "severity">>(workspace, {
-        Failed: ({ source, message }) => ({
+    WorkspaceChanged: ({ workspace }): ActivityRow => {
+      const change = WorkspaceState.match(workspace, {
+        Failed: ({ source, message }): Pick<ActivityRow, "summary" | "severity"> => ({
           summary: `${source} failed · ${message}`,
           severity: "error",
         }),
-        Registered: ({ name, issueTracker }) => ({
-          summary: `${name} registered · ${issueTracker}`,
+        Registered: ({ displayName, issueTracker }): Pick<ActivityRow, "summary" | "severity"> => ({
+          summary: `${displayName} registered · ${issueTracker}`,
           severity: "info",
         }),
       });
@@ -212,7 +215,7 @@ const decodeEvent = (event: DaemonEvent, arrival: number, ordinal: number): Acti
         lowSignal: false,
       };
     },
-    SchedulerChanged: ({ scheduler }) => {
+    SchedulerChanged: ({ scheduler }): ActivityRow => {
       const paused = scheduler.scheduling === "paused";
       return {
         id: rowId(ordinal),
@@ -290,6 +293,7 @@ export const ingestDaemonEvent = (
     ConnectionsChanged: () => session.workflows,
     HarnessesChanged: () => session.workflows,
     SchedulerChanged: () => session.workflows,
+    QueueChanged: () => session.workflows,
     WorkflowChanged: ({ workflow }) => new Map(session.workflows).set(workflow.id, workflow),
     WorkflowDeleted: ({ id }) => {
       const next = new Map(session.workflows);

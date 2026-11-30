@@ -9,18 +9,20 @@ import { ContextAssembler, CredentialStore, Harness, SessionStore } from "@cogwo
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
 import { assert } from "@effect/vitest";
+import type { AnyTool } from "@tanstack/ai";
 import type { ClaudeCodeTextProviderOptions } from "@tanstack/ai-claude-code";
 import { memoryPersistence } from "@tanstack/ai-persistence";
 import type { SandboxHandle } from "@tanstack/ai-sandbox";
 import { localProcessSandbox } from "@tanstack/ai-sandbox-local-process";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import * as FetchHttpClient from "effect/unstable/http/FetchHttpClient";
+
 import { type ClaudeCodeRunnerOptions, claudeCodeRunner } from "./harness";
 
 const name = Schema.decodeSync(HarnessName)("claude");
@@ -206,6 +208,7 @@ interface RequestOverrides {
   readonly mcp?: boolean;
   readonly model?: string | null;
   readonly effort?: string | null;
+  readonly engineTools?: ReadonlyArray<AnyTool>;
 }
 
 const mcpSelection = (enabled?: boolean) => {
@@ -258,7 +261,7 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
         path: "/home/operating-instructions/implement-agent",
         resources: [],
       },
-      tools: [],
+      tools: (overrides.engineTools ?? []).map(({ name }) => name),
       skills: [],
       mcp,
       subagents: [],
@@ -278,7 +281,12 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
         },
         observation: { generation: 1, observedAtMillis: 1 },
       },
-      sandbox: { workspace: checkoutPath, policy: profile },
+      sandbox: {
+        workspace: checkoutPath,
+        policy: profile,
+        commands: { allow: [], deny: [] },
+        connections: [],
+      },
       persistence: { sessionKind: "opaque-handle" },
       provenance: {
         resolution: [],
@@ -292,6 +300,7 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
       },
     }),
     session: overrides.session === undefined ? freshSession : overrides.session,
+    ...(overrides.engineTools ? { engineTools: overrides.engineTools } : {}),
     mcpCredentials: overrides.mcp
       ? new Map([["local:repo/mcp/linear", Redacted.make("mcp-test-bearer")]])
       : new Map(),
@@ -358,6 +367,8 @@ const Capture = Schema.Struct({
   githubToken: Schema.NullOr(Schema.String),
   ghToken: Schema.NullOr(Schema.String),
   claudeConfigDir: Schema.NullOr(Schema.String),
+  mcpToolTimeout: Schema.NullOr(Schema.String),
+  mcpToolIdleTimeout: Schema.NullOr(Schema.String),
   windowsEnvironment: Schema.Struct({
     USERPROFILE: Schema.NullOr(Schema.String),
     HOMEDRIVE: Schema.NullOr(Schema.String),
@@ -377,8 +388,13 @@ const Capture = Schema.Struct({
   }),
 });
 
-const NativeSandboxSettings = Schema.fromJsonString(
+const NativeSettings = Schema.fromJsonString(
   Schema.Struct({
+    attribution: Schema.Struct({
+      commit: Schema.String,
+      pr: Schema.String,
+      sessionUrl: Schema.Boolean,
+    }),
     sandbox: Schema.Struct({
       enabled: Schema.Boolean,
       failIfUnavailable: Schema.Boolean,
@@ -490,7 +506,7 @@ export {
   makeRequest,
   mcpSelection,
   missingByokHarnessLayer,
-  NativeSandboxSettings,
+  NativeSettings,
   name,
   networkEnvironmentProbe,
   occurrences,

@@ -6,6 +6,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Result from "effect/Result";
 import * as TestClock from "effect/testing/TestClock";
+
 import { bootControlStoreLayer, controlStoreClientLayer } from "./control-store";
 import { verifyCoordinationContract } from "./coordination-contract";
 import { makeControlStoreCoordination } from "./coordination-control-store";
@@ -100,6 +101,34 @@ layer(NodeServices.layer)((it) => {
           ),
         ),
       );
+    }),
+  );
+
+  it.effect("decodes a stored WorktreeBlocked park after a Control store restart", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-coordination-" });
+      const storePath = path.join(directory, "control.db");
+      const reason = {
+        _tag: "WorktreeBlocked",
+        reason: "operation-in-progress",
+        branch: "947",
+        path: "/worktrees/947",
+        operation: "merge",
+        unmergedPaths: ["src/a.ts", "src/b.ts"],
+      } as const;
+
+      yield* withCoordination(storePath, (coordination) =>
+        coordination
+          .observe(item, "message:1", { _tag: "Unknown" })
+          .pipe(Effect.andThen(coordination.park(item, reason, operation))),
+      );
+
+      const gate = yield* withCoordination(storePath, (coordination) =>
+        coordination.read(item).pipe(Effect.map((view) => view.gate(operation))),
+      );
+      assert.deepStrictEqual(gate, { _tag: "Parked", reason });
     }),
   );
 

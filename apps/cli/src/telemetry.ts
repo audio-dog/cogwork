@@ -10,6 +10,7 @@ import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+
 import { defaultTelemetryStorePath } from "./paths";
 import { localTelemetryLayer } from "./telemetry-store";
 
@@ -38,12 +39,12 @@ const signalEndpoint = (
 
 function otlpTelemetryLayer() {
   return Effect.gen(function* () {
-    const endpoint = yield* Config.option(Config.string("OTEL_EXPORTER_OTLP_ENDPOINT"));
+    const endpoint = yield* Config.option(Config.String("OTEL_EXPORTER_OTLP_ENDPOINT"));
     if (Option.isNone(endpoint)) return NodeSdk.layerEmpty;
     const configuredEndpoints = yield* Config.all({
-      traces: Config.option(Config.string("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT")),
-      metrics: Config.option(Config.string("OTEL_EXPORTER_OTLP_METRICS_ENDPOINT")),
-      logs: Config.option(Config.string("OTEL_EXPORTER_OTLP_LOGS_ENDPOINT")),
+      traces: Config.option(Config.String("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT")),
+      metrics: Config.option(Config.String("OTEL_EXPORTER_OTLP_METRICS_ENDPOINT")),
+      logs: Config.option(Config.String("OTEL_EXPORTER_OTLP_LOGS_ENDPOINT")),
     });
     return NodeSdk.layer(() => ({
       resource: { serviceName: "cogwork-daemon" },

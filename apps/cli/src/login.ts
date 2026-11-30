@@ -1,5 +1,6 @@
 // @effect-diagnostics-next-line nodeBuiltinImport:off
 import * as Http from "node:http";
+
 import { CredentialStore, Linear, Providers } from "@cogwork/engine";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as Clock from "effect/Clock";
@@ -7,13 +8,13 @@ import * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as HttpServer from "effect/http/HttpServer";
+import * as HttpServerRequest from "effect/http/HttpServerRequest";
+import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import * as Layer from "effect/Layer";
+import * as ChildProcess from "effect/process/ChildProcess";
+import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
 import * as Redacted from "effect/Redacted";
-import * as HttpServer from "effect/unstable/http/HttpServer";
-import * as HttpServerRequest from "effect/unstable/http/HttpServerRequest";
-import * as HttpServerResponse from "effect/unstable/http/HttpServerResponse";
-import * as ChildProcess from "effect/unstable/process/ChildProcess";
-import { ChildProcessSpawner } from "effect/unstable/process/ChildProcessSpawner";
 
 const { LinearOAuthError } = Linear.OAuth;
 
@@ -59,28 +60,25 @@ const authorizationUrl = (value: string) =>
 
 export const browserOpenerLayer = Layer.effect(
   BrowserOpener,
-  Effect.map(
-    ChildProcessSpawner,
-    (spawner): BrowserOpenerService => ({
-      open: (url) =>
-        authorizationUrl(url).pipe(
-          Effect.flatMap((safeUrl) => spawner.exitCode(openCommand(safeUrl.href))),
-          Effect.asVoid,
-          Effect.mapError(
-            (cause) =>
-              new LinearOAuthError({ message: `could not open a browser for ${url}: ${cause.message}` }),
-          ),
-          Effect.timeout(browserOpenDeadline),
-          Effect.catchTag(
-            "TimeoutError",
-            () =>
-              new LinearOAuthError({
-                message: `Opening the browser timed out after ${browserOpenDeadline}; retry the login.`,
-              }),
-          ),
+  Effect.map(ChildProcessSpawner, (spawner): BrowserOpenerService => ({
+    open: (url) =>
+      authorizationUrl(url).pipe(
+        Effect.flatMap((safeUrl) => spawner.exitCode(openCommand(safeUrl.href))),
+        Effect.asVoid,
+        Effect.mapError(
+          (cause) =>
+            new LinearOAuthError({ message: `could not open a browser for ${url}: ${cause.message}` }),
         ),
-    }),
-  ),
+        Effect.timeout(browserOpenDeadline),
+        Effect.catchTag(
+          "TimeoutError",
+          () =>
+            new LinearOAuthError({
+              message: `Opening the browser timed out after ${browserOpenDeadline}; retry the login.`,
+            }),
+        ),
+      ),
+  })),
 );
 
 interface CallbackParams {

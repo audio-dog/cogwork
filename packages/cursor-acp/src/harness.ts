@@ -1,6 +1,6 @@
 import { ndJsonStream, RequestError } from "@agentclientprotocol/sdk";
 import { AgUiEvent, type HarnessName, type ModelOptionSelections } from "@cogwork/contracts";
-import { ExternalHarnessRuntime, Harness, HarnessBridge } from "@cogwork/engine";
+import { ExternalHarnessRuntime, ExternalHarnessSandbox, Harness, HarnessBridge } from "@cogwork/engine";
 import {
   type AcpCompatibleTextAdapter,
   type AcpHarnessContext,
@@ -16,6 +16,7 @@ import * as FiberSet from "effect/FiberSet";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
+
 import {
   CursorNativeModelIdResult,
   cursorModelFlag,
@@ -75,7 +76,7 @@ const cursorProbeError = (cause: unknown) => {
 };
 
 const cursorCommand = Effect.fn("CursorRunner.command")((agentBin: string, argument: string) =>
-  ExternalHarnessRuntime.withLocalProcessSandbox(
+  ExternalHarnessSandbox.withLocalProcessSandbox(
     process.cwd(),
     inheritedEnvironment,
     cursorProbeError,
@@ -184,9 +185,7 @@ const cursorReadiness = Effect.fn("CursorRunner.readiness")((agentBin: string) =
 );
 
 // Cursor keeps conversation history server-side; the opaque handle is how you resume it.
-export const cursorModelOptions = (handle: string | null) => ({
-  ...(handle ? { sessionId: handle } : {}),
-});
+export const cursorModelOptions = (handle: string | null) => (handle ? { sessionId: handle } : {});
 
 const launchCodes = new Set(["ENOENT", "EACCES"]);
 

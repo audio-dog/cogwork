@@ -1,6 +1,7 @@
+import * as Rpc from "effect/rpc/Rpc";
+import * as RpcGroup from "effect/rpc/RpcGroup";
 import * as Schema from "effect/Schema";
-import * as Rpc from "effect/unstable/rpc/Rpc";
-import * as RpcGroup from "effect/unstable/rpc/RpcGroup";
+
 import { HarnessName, TrimmedNonEmptyString, WorkflowId, WorkItemId, WorkspaceId } from "./base-schemas";
 import {
   ConnectionBindingId,
@@ -26,7 +27,7 @@ import { HarnessCatalog, HarnessNotRegistered, HarnessReadiness } from "./harnes
 import { IssueTrackerError } from "./issue-tracker";
 import { PluginFailure, PluginId, PluginMutationResult, PluginOverview } from "./plugin";
 import { PrincipalMiddleware } from "./principal";
-import { RunActivity, RunHistory, RunId, RunStatus, RunSummary } from "./run";
+import { RunHistory, RunId, RunStatus, RunSummary, RunWatchItem } from "./run";
 import {
   ContributionSettingRefused,
   ContributionSettingUpdate,
@@ -36,22 +37,26 @@ import {
 import {
   WorkflowAttention,
   WorkflowCatalogKey,
-  WorkflowCatalogResult,
-  WorkflowDiagnostic,
   WorkflowDocument,
-  WorkflowEditBatch,
-  WorkflowFailure,
-  WorkflowList,
   WorkflowNotification,
   WorkflowNotificationId,
+  WorkflowTouchpointFailure,
+} from "./workflow";
+import {
+  WorkflowCatalogResult,
+  WorkflowFailure,
+  WorkflowList,
   WorkflowOptionList,
   WorkflowRecord,
   WorkflowSwitchResult,
   WorkflowTemplate,
-  WorkflowTouchpointFailure,
-} from "./workflow";
+} from "./workflow-catalog";
+import { WorkflowDiagnostic } from "./workflow-diagnostic";
+import { WorkflowEditBatch } from "./workflow-edit";
 import {
   GitHubPriorityField,
+  IssueTrackerPerson,
+  LinearTeam,
   WorkspaceRegistration,
   WorkspaceRegistrationError,
   WorkspaceRegistryError,
@@ -92,6 +97,18 @@ export const GetGitHubPriorityFields = Rpc.make("GetGitHubPriorityFields", {
   error: Schema.Union([WorkspaceRegistryError, IssueTrackerError]),
 });
 
+export const GetIssueTrackerPeople = Rpc.make("GetIssueTrackerPeople", {
+  payload: { workspace: WorkspaceId, connection: ConnectionBindingId },
+  success: Schema.Array(IssueTrackerPerson),
+  error: Schema.Union([WorkspaceRegistryError, IssueTrackerError]),
+});
+
+export const GetLinearTeams = Rpc.make("GetLinearTeams", {
+  payload: { workspace: WorkspaceId, connection: ConnectionBindingId },
+  success: Schema.Array(LinearTeam),
+  error: Schema.Union([WorkspaceRegistryError, IssueTrackerError]),
+});
+
 export const ListRuns = Rpc.make("ListRuns", { success: Schema.Array(RunSummary) });
 
 export const GetRunEvents = Rpc.make("GetRunEvents", {
@@ -106,7 +123,7 @@ export const ResolveWatchTarget = Rpc.make("ResolveWatchTarget", {
 
 export const WatchActivity = Rpc.make("WatchActivity", {
   payload: { id: Schema.optional(RunId) },
-  success: RunActivity,
+  success: RunWatchItem,
   stream: true,
 });
 
@@ -166,6 +183,8 @@ export const DaemonQueries = RpcGroup.make(
   GetHarnessCatalogs,
   GetHarnessReadiness,
   GetGitHubPriorityFields,
+  GetIssueTrackerPeople,
+  GetLinearTeams,
   ListRuns,
   GetRunEvents,
   ResolveWatchTarget,
@@ -205,6 +224,17 @@ export const HandBack = Rpc.make("HandBack", {
   },
   success: Schema.Void,
   error: WorkflowTouchpointFailure,
+});
+
+export class StartOverRefused extends Schema.TaggedError<StartOverRefused>()("StartOverRefused", {
+  reason: Schema.Literals(["not-a-tracker-item", "run-active"]),
+  message: TrimmedNonEmptyString,
+}) {}
+
+export const StartOver = Rpc.make("StartOver", {
+  payload: { item: WorkItemRef },
+  success: Schema.Void,
+  error: Schema.Union([ControlStoreFailure, StartOverRefused]),
 });
 
 export const ApproveWorkflowPlan = Rpc.make("ApproveWorkflowPlan", {
@@ -349,13 +379,13 @@ export const CreateWorkflow = Rpc.make("CreateWorkflow", {
   payload: { document: WorkflowDocument },
   success: WorkflowRecord,
   error: Schema.Union([ControlStoreFailure, WorkflowFailure]),
-});
+}).annotate(Rpc.ParseOptions, { onExcessProperty: "error" });
 
 export const EditWorkflow = Rpc.make("EditWorkflow", {
   payload: { id: WorkflowId, edits: WorkflowEditBatch },
   success: WorkflowRecord,
   error: Schema.Union([ControlStoreFailure, WorkflowFailure]),
-});
+}).annotate(Rpc.ParseOptions, { onExcessProperty: "error" });
 
 export const PublishWorkflow = Rpc.make("PublishWorkflow", {
   payload: { id: WorkflowId, revision: Schema.Int },
@@ -382,6 +412,7 @@ export const DaemonCommands = RpcGroup.make(
   ChooseWorkflowAnswer,
   DismissWorkflowNotification,
   HandBack,
+  StartOver,
   SetScheduling,
   ReportProcessHealth,
   CheckHarnesses,

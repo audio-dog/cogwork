@@ -4,6 +4,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/
 import { cn } from "@cogwork/ui/lib/utils";
 import { RiCollapseDiagonalLine, RiExpandDiagonalLine, RiLayoutRightLine } from "@remixicon/react";
 import { createFileRoute, Outlet } from "@tanstack/react-router";
+
 import { ActivityViewProvider } from "../../components/activity-view";
 import { DaemonConfigurationProvider } from "../../components/configuration-provider";
 import { AppSidebar } from "../../components/nav-sidebar";
@@ -12,6 +13,7 @@ import { RightPanelResizeHandle, useRightPanelWidthActions } from "../../compone
 import { PausedBanner, SchedulerControls } from "../../components/scheduler-gauges";
 import { SidebarResizeHandle, useSidebarWidth } from "../../components/sidebar-resize";
 import { DaemonWorkflowProvider } from "../../features/workflow-session";
+import { DaemonWorkingCopiesProvider } from "../../features/working-copy-provider";
 import { useRightPanelStore } from "../../store/right-panel";
 
 function SidebarControl() {
@@ -141,14 +143,16 @@ function AppShell() {
   return (
     <DaemonConfigurationProvider>
       <DaemonWorkflowProvider>
-        <AppSidebar />
-        <SidebarInset className="h-svh overflow-hidden">
-          <ActivityViewProvider>
-            <ContentArea onRightPanelCommit={rightPanel.setWidth} onRightPanelReset={rightPanel.reset} />
-          </ActivityViewProvider>
-        </SidebarInset>
-        <SidebarControl />
-        <SidebarResizeHandle onCommit={setWidth} onReset={reset} />
+        <DaemonWorkingCopiesProvider>
+          <AppSidebar />
+          <SidebarInset className="h-svh overflow-hidden">
+            <ActivityViewProvider>
+              <ContentArea onRightPanelCommit={rightPanel.setWidth} onRightPanelReset={rightPanel.reset} />
+            </ActivityViewProvider>
+          </SidebarInset>
+          <SidebarControl />
+          <SidebarResizeHandle onCommit={setWidth} onReset={reset} />
+        </DaemonWorkingCopiesProvider>
       </DaemonWorkflowProvider>
     </DaemonConfigurationProvider>
   );

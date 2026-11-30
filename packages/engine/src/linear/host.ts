@@ -1,7 +1,13 @@
-import { linearTeams, WorkflowActionArtifact, WorkItemId } from "@cogwork/contracts";
+import {
+  type ConnectionBindingId,
+  linearTeams,
+  WorkflowActionArtifact,
+  WorkItemId,
+} from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
+
 import {
   type CreateIssueInput,
   convergeTrackerState,
@@ -11,7 +17,10 @@ import {
 } from "../issue-tracker";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import { credentialAccountFor } from "./account";
-import { isResolvedState, type LinearClientService, type LinearTeamRef, type RawIssue } from "./client";
+import type { LinearClientService } from "./client";
+import type { RawIssue } from "./client-issue-mapping";
+import { isResolvedState } from "./client-queries";
+import type { LinearTeamRef } from "./client-transport";
 import { hasCogworkMarker, wireCodec } from "./markers";
 
 interface LinearTarget extends LinearTeamRef {
@@ -26,6 +35,14 @@ const targetsFor = (workspace: WorkspaceIssueTrackerBinding): ReadonlyArray<Line
   if (account === null) return [];
   const base = { account };
   return linearTeams(source).map((team) => ({ team, ...base }) satisfies LinearTarget);
+};
+
+export const accountTargetFor = (
+  workspace: WorkspaceIssueTrackerBinding,
+  connectionId: ConnectionBindingId,
+) => {
+  const issueTracker = { ...workspace.config.issueTracker, connectionId };
+  return targetsFor({ config: { ...workspace.config, issueTracker } }).at(0) ?? null;
 };
 
 // A Linear identifier is `<TEAM-KEY>-<number>` (e.g. `BIL-42`), and team keys never contain a dash,
@@ -53,7 +70,7 @@ const itemId = (identifier: string) => decodeItemId(identifier).pipe(Effect.orDi
 const notLinear = (workspace: WorkspaceIssueTrackerBinding) =>
   new IssueTrackerError({
     reason: "unavailable",
-    message: `workspace ${workspace.config.name} is not a linear work source`,
+    message: `workspace ${workspace.config.id} is not a linear work source`,
   });
 
 const completedStateId = Effect.fn("linear.completedStateId")(function* (
@@ -107,22 +124,19 @@ const targetForIssue = Effect.fn("linear.issueTarget")(function* (
 });
 
 const listedItem = (issue: RawIssue) =>
-  Effect.map(
-    itemId(issue.identifier),
-    (id): ListedTrackerItem => ({
-      id,
-      title: issue.title,
-      url: issue.url,
-      assignees: issue.assignees,
-      openBlockers: issue.openBlockers,
-      priority: issue.priority,
-      states: [...issue.labels, issue.stateName],
-      open: !isResolvedState(issue.stateType),
-      labels: issue.labels,
-      createdAtMillis: issue.createdAtMillis ?? issue.updatedAtMillis,
-      lastTouchedAtMillis: issue.updatedAtMillis,
-    }),
-  );
+  Effect.map(itemId(issue.identifier), (id): ListedTrackerItem => ({
+    id,
+    title: issue.title,
+    url: issue.url,
+    assignees: issue.assignees,
+    openBlockers: issue.openBlockers,
+    priority: issue.priority,
+    states: [...issue.labels, issue.stateName],
+    open: !isResolvedState(issue.stateType),
+    labels: issue.labels,
+    createdAtMillis: issue.createdAtMillis ?? issue.updatedAtMillis,
+    lastTouchedAtMillis: issue.updatedAtMillis,
+  }));
 
 const listItems = Effect.fn("linear.listItems")(function* (
   workspace: WorkspaceIssueTrackerBinding,
@@ -136,10 +150,14 @@ export const makeIssueReads = (client: LinearClientService) => {
   return {
     observe: (workspace: WorkspaceIssueTrackerBinding) =>
       listItems(workspace, (target) => client.observeIssues(target, null)),
-    itemsChangedSince: (workspace: WorkspaceIssueTrackerBinding, sinceMillis: number) =>
-      listItems(workspace, (target) => client.observeIssues(target, null, null, sinceMillis, true)),
+    openItemsChangedSince: (workspace: WorkspaceIssueTrackerBinding, sinceMillis: number) =>
+      listItems(workspace, (target) =>
+        client.observeOpenIssuesSince(target, sinceMillis, workspace.config.issueTracker.assigneeAllowlist),
+      ),
     openItemsWithLabel: (workspace: WorkspaceIssueTrackerBinding, label: string) =>
-      listItems(workspace, (target) => client.observeLabelledIssues(target, label)),
+      listItems(workspace, (target) =>
+        client.observeLabelledIssues(target, label, workspace.config.issueTracker.assigneeAllowlist),
+      ),
     readItem: Effect.fn("linear.readItem")(function* (
       workspace: WorkspaceIssueTrackerBinding,
       id: WorkItemId,
@@ -173,16 +191,14 @@ export const makeIssueReads = (client: LinearClientService) => {
       const { body, comments } = yield* client.readTriggerProse(target, id);
       return {
         body,
-        comments: comments.map(
-          (comment): TrackerComment => ({
-            id: comment.id,
-            author: comment.authorId,
-            authorAssociation: comment.authorAssociation,
-            authoredByPerson: comment.authorAssociation !== "NONE" && !hasCogworkMarker(comment.body),
-            body: comment.body,
-            createdAtMillis: comment.createdAtMillis,
-          }),
-        ),
+        comments: comments.map((comment): TrackerComment => ({
+          id: comment.id,
+          author: comment.authorId,
+          authorAssociation: comment.authorAssociation,
+          authoredByPerson: comment.authorAssociation !== "NONE" && !hasCogworkMarker(comment.body),
+          body: comment.body,
+          createdAtMillis: comment.createdAtMillis,
+        })),
       };
     }),
     labelAppliedAt: Effect.fn("linear.labelAppliedAt")(function* (
@@ -214,7 +230,7 @@ export const makeIssueActions = (client: LinearClientService) => {
   ) {
     const targets = targetsFor(workspace);
     const origin = issueOriginOf(input.origin.item);
-    const originMatchesWorkspace = origin?.workspace === workspace.config.name;
+    const originMatchesWorkspace = origin?.workspace === workspace.config.id;
     const originTeam = originMatchesWorkspace ? teamKeyOf(origin.id) : null;
     const target = targets.find(({ team }) => team === originTeam) ?? targets.at(0);
     if (!target) return yield* notLinear(workspace);
@@ -259,7 +275,7 @@ export const makeIssueActions = (client: LinearClientService) => {
       if (existing) {
         return WorkflowActionArtifact.make({
           kind: "IssueCreated",
-          workspace: workspace.config.name,
+          workspace: workspace.config.id,
           issue: yield* itemId(existing.identifier),
           url: existing.url,
           origin: input.origin,
@@ -275,7 +291,7 @@ export const makeIssueActions = (client: LinearClientService) => {
       yield* confirmCreatedIssue(target, created, input.origin.writeKey);
       return WorkflowActionArtifact.make({
         kind: "IssueCreated",
-        workspace: workspace.config.name,
+        workspace: workspace.config.id,
         issue: yield* itemId(created.identifier),
         url: created.url,
         origin: input.origin,

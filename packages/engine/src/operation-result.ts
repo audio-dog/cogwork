@@ -5,6 +5,7 @@ import * as Data from "effect/Data";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as SchemaIssue from "effect/SchemaIssue";
+
 import type { HarnessCapabilityProfile } from "./harness";
 
 const formatIssues = SchemaIssue.makeFormatterStandardSchemaV1();
@@ -85,7 +86,7 @@ export const acceptOperationResult = <S extends Schema.ConstraintDecoder<unknown
 }) =>
   Result.flatMap(readResult(input.event?.value, input.structuredOutput), (candidate) =>
     Result.mapError(
-      Schema.decodeUnknownResult(input.schema, { errors: "all" })(candidate),
+      Schema.decodeUnknownResult(input.schema, { errors: "all", onExcessProperty: "error" })(candidate),
       (error): RefusedResult => RefusedResult.SchemaMismatch({ issues: formatIssues(error.issue).issues }),
     ),
   );
@@ -100,7 +101,7 @@ const plainFailures = [
 
 const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
-const failureDetail = (cause: Cause.Cause<unknown>) =>
+export const failureDetail = (cause: Cause.Cause<unknown>) =>
   plainFailures.find(({ matches }) => matches(cause))?.detail ?? errorMessage(Cause.squash(cause));
 
 export const harnessStreamFailed = (cause: Cause.Cause<unknown>) =>
@@ -122,6 +123,15 @@ export const refusalForAgent = RefusedResult.$match({
     `The engine did not open a pull request from your previous result: ${reason}. Correct the branch before you return the result.`,
   HarnessStreamFailed: () =>
     "Your previous Run stopped before it returned a result. Return the result before the Run ends.",
+});
+
+export const refusalResumesSession = RefusedResult.$match({
+  NoJsonValue: () => true,
+  NotJson: () => true,
+  SchemaMismatch: () => true,
+  ActionPlanRefused: () => false,
+  PullRequestDeclined: () => false,
+  HarnessStreamFailed: () => false,
 });
 
 export const refusalForPerson = RefusedResult.$match({

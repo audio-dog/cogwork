@@ -1,9 +1,22 @@
-import { agUiFileDiffUnavailableEvent, RunActivity } from "@cogwork/contracts";
+import {
+  agUiFileDiffUnavailableEvent,
+  RunActivity,
+  type RunStatus,
+  type RunWatchItem,
+} from "@cogwork/contracts";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vitest";
-import { foldTranscript, type TranscriptEntry } from "./run-activity";
+
+import {
+  foldTranscript,
+  makeTranscriptSource,
+  type TranscriptEntry,
+  transcriptReplaying,
+} from "./run-activity";
 import {
   commandOf,
+  headingLine,
   repoRelative,
   runLine,
   stageNote,
@@ -22,6 +35,15 @@ const tool = (overrides: Partial<Extract<TranscriptEntry, { kind: "tool" }>> = {
     complete: true,
     ...overrides,
   }) satisfies TranscriptEntry;
+
+const reviewerCard = {
+  kind: "subagent",
+  key: "subagent:a",
+  name: "reviewer",
+  status: "running",
+  text: "Reading the diff.",
+  message: null,
+} satisfies TranscriptEntry;
 
 const shell = (command: string, args = JSON.stringify({ command })) => tool({ args });
 
@@ -156,6 +178,26 @@ describe("transcriptRows", () => {
     expect(rows[1].steps).toHaveLength(2);
   });
 
+  it("keeps a Subagent card in place between work rows", () => {
+    const rows = transcriptRows(
+      [shell("gh issue view 1"), reviewerCard, { ...shell("git status"), key: "tool:2" }],
+      false,
+    );
+
+    expect(rows.map((row) => row.kind)).toEqual(["work", "subagent", "work"]);
+    expect(rows[1]).toEqual(reviewerCard);
+  });
+
+  it.each([
+    { runComplete: false, status: "running", message: null },
+    { runComplete: true, status: "error", message: "The Run ended before this Subagent finished." },
+  ])(
+    "shows a running card as $status when the run is complete: $runComplete",
+    ({ runComplete, status, message }) => {
+      expect(transcriptRows([reviewerCard], runComplete)).toEqual([{ ...reviewerCard, status, message }]);
+    },
+  );
+
   it("clips an output too large to draw and says so", () => {
     const [row] = transcriptRows([{ ...shell("cat big"), result: shellOutput("x".repeat(9000)) }], true);
 
@@ -286,6 +328,10 @@ describe("runLine over notes and errors", () => {
     expect(runLine(rows, "running")).toBe("Merged main.");
   });
 
+  it("reports the newest Subagent card by name and status", () => {
+    expect(runLine(transcriptRows([reviewerCard], false), "running")).toBe("reviewer running");
+  });
+
   it("reports a run error", () => {
     const rows = transcriptRows([{ kind: "error", key: "error:1", message: "harness exited" }], false);
 
@@ -315,5 +361,78 @@ describe("statusLine", () => {
         message: "The live file-change feed stopped. File changes may be incomplete.",
       },
     ]);
+  });
+});
+
+describe("headingLine while history replays", () => {
+  type ActivityResult = Parameters<ReturnType<typeof makeTranscriptSource>>[0];
+
+  const watched = (value: RunActivity) => ({ _tag: "RunActivity", activity: value }) satisfies RunWatchItem;
+  const historyEnd = { _tag: "HistoryEnd" } satisfies RunWatchItem;
+
+  const pulled = ([first, ...rest]: ReadonlyArray<RunWatchItem>) => {
+    if (!first) throw new Error("expected a non-empty chunk");
+    return AsyncResult.success({
+      done: false,
+      items: [first, ...rest] satisfies [RunWatchItem, ...RunWatchItem[]],
+    });
+  };
+
+  const command = (call: string, seq: number, line: string) => [
+    activity({ type: "TOOL_CALL_START", toolCallId: call, toolCallName: "command_execution" }, seq),
+    activity({ type: "TOOL_CALL_ARGS", toolCallId: call, delta: JSON.stringify({ command: line }) }, seq + 1),
+  ];
+
+  const history = [
+    command("t1", 0, "git status"),
+    command("t2", 2, "pnpm test"),
+    command("t3", 4, "gh pr checks"),
+  ];
+
+  const replay = history.map((chunk, index) =>
+    pulled([...chunk.map(watched), ...(index === history.length - 1 ? [historyEnd] : [])]),
+  );
+
+  const headings = (status: RunStatus, results: ReadonlyArray<ActivityResult>) => {
+    const source = makeTranscriptSource();
+    return results.map((result) => {
+      const snapshot = source(result);
+      const entries = AsyncResult.isSuccess(snapshot) ? snapshot.value.entries : [];
+      return headingLine(
+        transcriptRows(entries, status !== "running"),
+        status,
+        transcriptReplaying(snapshot),
+      );
+    });
+  };
+
+  const distinctInOrder = (values: ReadonlyArray<string>) =>
+    values.filter((value, index) => value !== values[index - 1]);
+
+  it("shows the placeholder until history ends, then the current line", () => {
+    const seen = headings("running", [AsyncResult.initial(true), ...replay]);
+
+    expect(distinctInOrder(seen)).toEqual(["Starting…", "Running gh pr checks…"]);
+  });
+
+  it("follows a live event after history ends", () => {
+    const live = pulled(command("t4", 6, "pnpm build").map(watched));
+    const seen = headings("running", [...replay, live]);
+
+    expect(seen.slice(-2)).toEqual(["Running gh pr checks…", "Running pnpm build…"]);
+  });
+
+  it("shows the placeholder again when a reconnect replays history", () => {
+    const [firstChunk] = replay;
+    if (!firstChunk) throw new Error("expected a history chunk");
+    const seen = headings("running", [...replay, AsyncResult.initial(true), firstChunk]);
+
+    expect(seen.slice(-3)).toEqual(["Running gh pr checks…", "Starting…", "Starting…"]);
+  });
+
+  it("shows a settled run's fixed line from the first render", () => {
+    const seen = headings("succeeded", [AsyncResult.initial(true), ...replay]);
+
+    expect(new Set(seen)).toEqual(new Set(["Run finished."]));
   });
 });

@@ -1,6 +1,8 @@
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
+
 import { HarnessName, TrimmedNonEmptyString, WorkItemId } from "./base-schemas";
+import { ConnectionSystem } from "./connection";
 import { Claim } from "./coordination";
 import { ProvenanceStamp } from "./provenance";
 import { RunId, SessionKind } from "./run";
@@ -100,12 +102,20 @@ export const RunPlanFollowUpTrigger = Schema.Struct({
 });
 export type RunPlanFollowUpTrigger = typeof RunPlanFollowUpTrigger.Type;
 
+export const RunPlanGitOperationInProgress = Schema.Struct({
+  operation: Schema.Literals(["merge", "rebase", "cherry-pick"]),
+  unmergedPaths: Schema.Array(Schema.String),
+  instruction: TrimmedNonEmptyString,
+});
+export type RunPlanGitOperationInProgress = typeof RunPlanGitOperationInProgress.Type;
+
 export class RunPlanWorkContextFacts extends Schema.Class<RunPlanWorkContextFacts>("RunPlanWorkContextFacts")(
   {
     assignees: Schema.Array(TrimmedNonEmptyString),
     openBlockers: Schema.Natural,
     claim: Schema.NullOr(Claim),
     priority: Priority,
+    gitOperationInProgress: Schema.optionalKey(RunPlanGitOperationInProgress),
   },
 ) {}
 
@@ -200,9 +210,20 @@ export class RunPlanProvenance extends Schema.Class<RunPlanProvenance>("RunPlanP
   observation: RunPlanObservation,
 }) {}
 
+export const RunPlanCommandRules = Schema.Struct({
+  allow: Schema.Array(TrimmedNonEmptyString),
+  deny: Schema.Array(TrimmedNonEmptyString),
+});
+export type RunPlanCommandRules = typeof RunPlanCommandRules.Type;
+
+export const RunPlanConnectionSystem = ConnectionSystem.pick(["github"]);
+export type RunPlanConnectionSystem = typeof RunPlanConnectionSystem.Type;
+
 export class RunPlanSandbox extends Schema.Class<RunPlanSandbox>("RunPlanSandbox")({
   workspace: Schema.NullOr(TrimmedNonEmptyString),
   policy: RunPlanPolicyProfile,
+  commands: RunPlanCommandRules,
+  connections: Schema.Array(RunPlanConnectionSystem),
 }) {}
 
 export class RunPlanPersistence extends Schema.Class<RunPlanPersistence>("RunPlanPersistence")({

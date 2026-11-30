@@ -26,6 +26,7 @@ import { cn } from "@cogwork/ui/lib/utils";
 import { useAtom, useAtomValue } from "@effect/atom-react";
 import { RiAlertLine, RiDeleteBinLine, RiGitRepositoryLine } from "@remixicon/react";
 import { useState } from "react";
+
 import { harnessCatalogsAtom, harnessReadinessAtom, setOperationSettingAtom } from "../daemon/atoms";
 import { BoardResult, useBoard } from "../features/activity-session";
 import { workspaceConnectionChoices } from "../features/connections-view";
@@ -45,15 +46,16 @@ import {
   workspaceHealth,
   workspaceIdentity,
   workspaceKey,
-  workspaceLabel,
   workspaceRecordDraftError,
   workspaceRecordWritable,
+  workspaceStateLabel,
   workspaceUpdateFromDraft,
 } from "../features/workspace-record";
 import { absoluteCheckoutPathFrom } from "../features/workspace-registration";
 import { OperationSettings } from "./operation-settings";
 import { SettingsSection, SubSectionCard } from "./settings-parts";
-import { type PatchDraft, WorkspaceRecord } from "./workspace-setting-rows";
+import type { PatchDraft } from "./workspace-record-context";
+import { WorkspaceRecord } from "./workspace-setting-rows";
 import { useWorkspaces } from "./workspaces-provider";
 
 interface WorkspaceSettings {
@@ -111,7 +113,7 @@ function useWorkspaceSettings(workspaceId: string): WorkspaceSettings {
 
   const workspace = workspaces.find((candidate) => workspaceKey(candidate) === workspaceId) ?? null;
   const baseline = workspace ? seededDraft(workspace) : null;
-  const load = scheduler?.perWorkspace.find((entry) => entry.name === workspaceId) ?? null;
+  const load = scheduler?.perWorkspace.find((entry) => entry.id === workspaceId) ?? null;
   // A Failed workspace input may hold no minted id, and then no act can target it.
   const identity = workspace ? workspaceIdentity(workspace) : null;
   const recordWritable = workspace ? workspaceRecordWritable(workspace) : false;
@@ -136,7 +138,7 @@ function useWorkspaceSettings(workspaceId: string): WorkspaceSettings {
   return {
     status: status === "ready" && !workspace ? "unknown" : status,
     workspace,
-    label: workspace ? workspaceLabel(workspace) : workspaceId,
+    label: workspace ? workspaceStateLabel(workspace) : workspaceId,
     draft: draft ?? emptyDraft,
     changes: draft && baseline ? changedFieldCount(draft, baseline) : 0,
     controlStore,
@@ -314,7 +316,7 @@ function PageHeader({ settings }: { readonly settings: WorkspaceSettings }) {
         ) : null}
         {settings.workspace && WorkspaceState.guards.Registered(settings.workspace) ? (
           <Badge variant="outline" className="font-mono">
-            {settings.workspace.name}
+            {settings.workspace.id}
           </Badge>
         ) : null}
       </div>

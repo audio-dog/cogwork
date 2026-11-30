@@ -1,5 +1,4 @@
-import type { Connection, ConnectionBindingId, GitHubPriorityField, WorkspaceId } from "@cogwork/contracts";
-import { Alert, AlertDescription, AlertTitle } from "@cogwork/ui/components/alert";
+import type { Connection } from "@cogwork/contracts";
 import { Button } from "@cogwork/ui/components/button";
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldTitle } from "@cogwork/ui/components/field";
 import { Input } from "@cogwork/ui/components/input";
@@ -11,41 +10,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@cogwork/ui/components/select";
-import { Skeleton } from "@cogwork/ui/components/skeleton";
 import { Switch } from "@cogwork/ui/components/switch";
 import { Textarea } from "@cogwork/ui/components/textarea";
-import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { Link } from "@tanstack/react-router";
-import { createContext, type ReactNode, use } from "react";
-import { githubPriorityFieldsAtom } from "../daemon/atoms";
-import { daemonFailureMessage } from "../features/daemon-failure";
+
 import type { WorkspaceRecordDraft } from "../features/workspace-record";
-
-export type PatchDraft = (next: Partial<WorkspaceRecordDraft>) => void;
-
-export interface WorkspaceRecordValue {
-  readonly state: { readonly draft: WorkspaceRecordDraft; readonly connections: readonly Connection[] };
-  readonly actions: { readonly patch: PatchDraft };
-  readonly meta: { readonly disabled: boolean; readonly workspace: WorkspaceId | null };
-}
-
-const WorkspaceRecordContext = createContext<WorkspaceRecordValue | null>(null);
-
-function useWorkspaceRecord() {
-  const value = use(WorkspaceRecordContext);
-  if (!value) throw new Error("Workspace record rows must render inside a WorkspaceRecord.Provider");
-  return value;
-}
-
-function WorkspaceRecordProvider({
-  value,
-  children,
-}: {
-  readonly value: WorkspaceRecordValue;
-  readonly children: ReactNode;
-}) {
-  return <WorkspaceRecordContext value={value}>{children}</WorkspaceRecordContext>;
-}
+import { useWorkspaceRecord, WorkspaceRecordProvider } from "./workspace-record-context";
+import { AssigneeAllowlistRow, LinearTeamsRow, PriorityFieldRow } from "./workspace-setting-tracker-choices";
 
 function DraftInput({
   field,
@@ -124,6 +95,7 @@ export const trackerSelectionPatch = (
 ) => ({
   issueTrackerType,
   issueTrackerConnectionId: establishedConnectionId(connections, issueTrackerType),
+  assigneeAllowlist: [],
 });
 
 export const sourceControlSelectionPatch = (
@@ -214,102 +186,6 @@ function IdentityRows() {
   );
 }
 
-export const priorityFieldItems = (fields: readonly GitHubPriorityField[], selected: string) => {
-  const selectedIsAvailable = fields.some((field) => field.id.toString() === selected);
-  const unavailable =
-    selected === "" || selectedIsAvailable
-      ? []
-      : [{ value: selected, label: `Unavailable field #${selected}` }];
-  return [
-    { value: "none", label: "Do not order by priority" },
-    ...unavailable,
-    ...fields.map((field) => ({ value: field.id.toString(), label: field.name })),
-  ];
-};
-
-function PriorityFieldSelect({ fields }: { readonly fields: readonly GitHubPriorityField[] }) {
-  const {
-    state: { draft },
-    actions: { patch },
-    meta: { disabled },
-  } = useWorkspaceRecord();
-  const items = priorityFieldItems(fields, draft.priorityFieldId);
-  return (
-    <Select
-      items={items}
-      value={draft.priorityFieldId || "none"}
-      disabled={disabled}
-      onValueChange={(value) => patch({ priorityFieldId: !value || value === "none" ? "" : value })}
-    >
-      <SelectTrigger aria-label="Priority issue field" className="w-80">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          {items.map((item) => (
-            <SelectItem key={item.value} value={item.value}>
-              {item.label}
-            </SelectItem>
-          ))}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
-  );
-}
-
-function LivePriorityFieldSelect({
-  workspace,
-  connection,
-}: {
-  readonly workspace: WorkspaceId;
-  readonly connection: ConnectionBindingId;
-}) {
-  const atom = githubPriorityFieldsAtom(workspace, connection);
-  const result = useAtomValue(atom);
-  const refresh = useAtomRefresh(atom);
-  if (result._tag === "Success") return <PriorityFieldSelect fields={result.value} />;
-  if (result._tag !== "Failure") return <Skeleton className="h-9 w-80" />;
-  return (
-    <FieldGroup className="w-auto gap-2">
-      <PriorityFieldSelect fields={[]} />
-      <Alert variant="destructive" className="max-w-80">
-        <AlertTitle>Could not load priority fields</AlertTitle>
-        <AlertDescription>{daemonFailureMessage(result.cause)}</AlertDescription>
-        <Button type="button" variant="outline" size="sm" onClick={refresh}>
-          Try again
-        </Button>
-      </Alert>
-    </FieldGroup>
-  );
-}
-
-function PriorityFieldRow() {
-  const {
-    state: { draft, connections },
-    meta: { disabled, workspace },
-  } = useWorkspaceRecord();
-  if (draft.issueTrackerType !== "github") return null;
-  const connection = connections.find(({ id }) => id === draft.issueTrackerConnectionId)?.id ?? "unbound";
-  return (
-    <Field orientation="responsive" data-disabled={disabled}>
-      <FieldContent>
-        <FieldTitle>Priority</FieldTitle>
-        <FieldDescription>
-          Optional organization issue field used to order work within a Workflow.
-        </FieldDescription>
-      </FieldContent>
-      {workspace ? (
-        <LivePriorityFieldSelect workspace={workspace} connection={connection} />
-      ) : (
-        <FieldGroup className="w-auto gap-2">
-          <PriorityFieldSelect fields={[]} />
-          <FieldDescription>Register this workspace to load fields.</FieldDescription>
-        </FieldGroup>
-      )}
-    </Field>
-  );
-}
-
 export const trackerItems = [
   { value: "github", label: "GitHub Issues" },
   { value: "linear", label: "Linear" },
@@ -365,13 +241,7 @@ function IssueTrackerRows() {
       </Field>
       {draft.issueTrackerType === "linear" ? (
         <FieldGroup>
-          <Field orientation="responsive">
-            <FieldContent>
-              <FieldTitle>Teams</FieldTitle>
-              <FieldDescription>Comma-separated Linear team keys.</FieldDescription>
-            </FieldContent>
-            <DraftInput field="teams" label="Linear teams" placeholder="ENG, APP" />
-          </Field>
+          <LinearTeamsRow />
           <Field orientation="responsive">
             <FieldContent>
               <FieldTitle>Organization</FieldTitle>
@@ -389,13 +259,7 @@ function IssueTrackerRows() {
 function TriageRows() {
   return (
     <FieldGroup>
-      <Field orientation="responsive">
-        <FieldContent>
-          <FieldTitle>Assignee allowlist</FieldTitle>
-          <FieldDescription>Comma-separated identities whose work Cogwork may take.</FieldDescription>
-        </FieldContent>
-        <DraftInput field="assigneeAllowlist" label="Assignee allowlist" />
-      </Field>
+      <AssigneeAllowlistRow />
       <Field orientation="responsive">
         <FieldContent>
           <FieldTitle>Bot allowlist</FieldTitle>

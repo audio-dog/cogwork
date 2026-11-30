@@ -1,4 +1,6 @@
+// @effect-diagnostics-next-line nodeBuiltinImport:off
 import { setImmediate as yieldImmediate } from "node:timers/promises";
+
 import { assert } from "@effect/vitest";
 import { localProcessSandbox } from "@tanstack/ai-sandbox-local-process";
 import * as Context from "effect/Context";
@@ -12,6 +14,7 @@ import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { TestClock } from "effect/testing";
+
 import { watchWorktreeDiffs } from "./file-diff-feed";
 import { writeFile } from "./owned-tools";
 import { resolveBaseSha, type WorktreeSandbox } from "./sandbox";
@@ -70,6 +73,12 @@ class ExecCalls extends Context.Service<ExecCalls, Queue.Queue<string>>()(
   static readonly layer = Layer.effect(ExecCalls, Queue.unbounded<string>());
 }
 
+class HeldListCalls extends Context.Service<HeldListCalls, Queue.Queue<() => void>>()(
+  "@cogwork/engine/tools/file-diff-fixtures/HeldListCalls",
+) {
+  static readonly layer = Layer.effect(HeldListCalls, Queue.unbounded<() => void>());
+}
+
 const openSandbox = Effect.fn("file-diff-feed.test.openSandbox")(function* () {
   const handle = yield* Effect.acquireRelease(
     Effect.promise(() => localProcessSandbox({}).create({})),
@@ -114,6 +123,18 @@ const withExecProbe = Effect.fn("file-diff-feed.test.withExecProbe")(function* (
       },
     },
   };
+});
+
+const withHeldListCalls = Effect.fn("file-diff-feed.test.withHeldListCalls")(function* (
+  sandbox: WorktreeSandbox,
+) {
+  const held = yield* HeldListCalls;
+  const list: WorktreeSandbox["handle"]["fs"]["list"] = (path, options) => {
+    const release = Promise.withResolvers<void>();
+    Queue.offerUnsafe(held, release.resolve);
+    return release.promise.then(() => sandbox.handle.fs.list(path, options));
+  };
+  return { ...sandbox, handle: { ...sandbox.handle, fs: { ...sandbox.handle.fs, list } } };
 });
 
 const settleDiff = Effect.fn("file-diff-feed.test.settleDiff")(function* (calls: Queue.Queue<string>) {
@@ -209,6 +230,7 @@ export {
   gitCommand,
   gitDiffCommand,
   gitFixtureEnvironment,
+  HeldListCalls,
   isBatchDiffCommand,
   isExternalDiffProbe,
   isGitDiffCommand,
@@ -221,5 +243,6 @@ export {
   takeAllCalls,
   testProcessSignal,
   withExecProbe,
+  withHeldListCalls,
   yieldToHost,
 };

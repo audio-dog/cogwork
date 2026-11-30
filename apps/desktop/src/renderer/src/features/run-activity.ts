@@ -3,19 +3,22 @@ import {
   agUiIsFileDiffEvent,
   agUiIsFileDiffUnavailableEvent,
   agUiIsSessionHandleEvent,
+  agUiIsSubagentEvent,
   agUiTextDelta,
   type RunActivity,
   type RunId,
+  RunWatchItem,
 } from "@cogwork/contracts";
 import { useAtomRefresh, useAtomSet, useAtomSubscribe, useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
 import * as Chunk from "effect/Chunk";
 import * as HashMap from "effect/HashMap";
 import * as Option from "effect/Option";
-import * as AsyncResult from "effect/unstable/reactivity/AsyncResult";
-import * as Atom from "effect/unstable/reactivity/Atom";
-import { RpcClientError } from "effect/unstable/rpc/RpcClientError";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import { RpcClientError } from "effect/rpc/RpcClientError";
 import { useCallback } from "react";
+
 import { runActivityAtom } from "../daemon/atoms";
 
 export interface RunActivityPreview {
@@ -122,8 +125,9 @@ const onRunFinished = (state: RunPreviewState, runId: string, event: NamedEvent<
 const onRunError = (state: RunPreviewState, runId: string, event: NamedEvent<"RUN_ERROR">) =>
   setEntry(state, runId, (entry) => withPreview(entry, "error", event.message ?? "run error"));
 
-export const applyRunPreview = (state: RunPreviewState, activity: RunActivity) =>
-  AgUiEvent.matchOrElse(
+export const applyRunPreview = (state: RunPreviewState, activity: RunActivity) => {
+  if (agUiIsSubagentEvent(activity.event)) return state;
+  return AgUiEvent.matchOrElse(
     activity.event,
     {
       RUN_STARTED: () => onRunStarted(state, activity),
@@ -140,6 +144,7 @@ export const applyRunPreview = (state: RunPreviewState, activity: RunActivity) =
     },
     () => state,
   );
+};
 
 export const previewMap = (state: RunPreviewState): ReadonlyMap<string, RunActivityPreview> =>
   new Map([...state].map(([runId, entry]) => [runId, entry.preview]));
@@ -164,7 +169,19 @@ export type TranscriptEntry =
     }
   | { readonly kind: "diff"; readonly key: string; readonly path: string; readonly diff: string }
   | { readonly kind: "warning"; readonly key: string; readonly message: string }
-  | { readonly kind: "error"; readonly key: string; readonly message: string };
+  | { readonly kind: "error"; readonly key: string; readonly message: string }
+  | SubagentCard;
+
+export type SubagentStatus = "running" | "finished" | "error";
+
+export interface SubagentCard {
+  readonly kind: "subagent";
+  readonly key: string;
+  readonly name: string;
+  readonly status: SubagentStatus;
+  readonly text: string;
+  readonly message: string | null;
+}
 
 interface TranscriptFold {
   readonly entries: Iterable<TranscriptEntry>;
@@ -229,8 +246,70 @@ const setDiffEntry = (state: TranscriptFold, path: string, diff: string) => {
   return setTranscriptEntry(state, key, entry);
 };
 
-const foldTranscriptActivity = (state: TranscriptFold, activity: RunActivity) =>
+const subagentKey = (subagentRunId: string | undefined) => `subagent:${subagentRunId ?? ""}`;
+
+const placeSubagent = (state: TranscriptFold, card: SubagentCard, parentToolCallId: string | undefined) => {
+  const toolKey = transcriptToolKey(parentToolCallId);
+  if (parentToolCallId === undefined || !HashMap.has(state.byKey, toolKey)) {
+    return setTranscriptEntry(state, card.key, card);
+  }
+  return transcriptFold(
+    Chunk.map(state.order, (key) => (key === toolKey ? card.key : key)),
+    HashMap.set(HashMap.remove(state.byKey, toolKey), card.key, card),
+    state.lastSeq,
+  );
+};
+
+const startSubagent = (state: TranscriptFold, event: NamedEvent<"SUBAGENT_STARTED">) => {
+  const key = subagentKey(event.subagentRunId);
+  if (HashMap.has(state.byKey, key)) return state;
+  const card: SubagentCard = {
+    kind: "subagent",
+    key,
+    name: event.name ?? "Subagent",
+    status: "running",
+    text: "",
+    message: null,
+  };
+  return placeSubagent(state, card, event.parentToolCallId);
+};
+
+const updateSubagent = (
+  state: TranscriptFold,
+  subagentRunId: string | undefined,
+  update: (card: SubagentCard) => SubagentCard,
+) => {
+  const entry = Option.getOrUndefined(HashMap.get(state.byKey, subagentKey(subagentRunId)));
+  if (entry?.kind !== "subagent") return state;
+  return setTranscriptEntry(state, entry.key, update(entry));
+};
+
+const foldSubagentActivity = (state: TranscriptFold, event: AgUiEvent) =>
   AgUiEvent.matchOrElse(
+    event,
+    {
+      SUBAGENT_STARTED: (started) => startSubagent(state, started),
+      TEXT_MESSAGE_START: ({ subagentRunId }) =>
+        updateSubagent(state, subagentRunId, (card) =>
+          card.text === "" ? card : { ...card, text: `${card.text}\n\n` },
+        ),
+      TEXT_MESSAGE_CONTENT: ({ subagentRunId, delta }) =>
+        updateSubagent(state, subagentRunId, (card) => ({ ...card, text: card.text + (delta ?? "") })),
+      SUBAGENT_FINISHED: ({ subagentRunId }) =>
+        updateSubagent(state, subagentRunId, (card) => ({ ...card, status: "finished" })),
+      SUBAGENT_ERROR: ({ subagentRunId, message }) =>
+        updateSubagent(state, subagentRunId, (card) => ({
+          ...card,
+          status: "error",
+          message: message ?? "Subagent error",
+        })),
+    },
+    () => state,
+  );
+
+const foldTranscriptActivity = (state: TranscriptFold, activity: RunActivity) => {
+  if (agUiIsSubagentEvent(activity.event)) return foldSubagentActivity(state, activity.event);
+  return AgUiEvent.matchOrElse(
     activity.event,
     {
       TEXT_MESSAGE_CONTENT: ({ messageId, delta }) =>
@@ -294,6 +373,7 @@ const foldTranscriptActivity = (state: TranscriptFold, activity: RunActivity) =>
     },
     () => state,
   );
+};
 
 export const applyTranscriptActivities = (state: TranscriptFold, activities: ReadonlyArray<RunActivity>) =>
   activities.reduce((current, activity) => {
@@ -312,10 +392,14 @@ type ActivityError = ActivityResult extends AsyncResult.AsyncResult<unknown, inf
 
 interface TranscriptSnapshot {
   readonly done: boolean;
+  readonly replaying: boolean;
   readonly entries: Iterable<TranscriptEntry>;
 }
 
 type TranscriptResult = AsyncResult.AsyncResult<TranscriptSnapshot, ActivityError>;
+
+export const transcriptReplaying = (result: TranscriptResult) =>
+  !AsyncResult.isSuccess(result) || result.value.replaying;
 
 export const makeTranscriptPump = () => {
   const cell: { source: TranscriptResult | null } = { source: null };
@@ -329,12 +413,14 @@ export const makeTranscriptPump = () => {
 
 interface TranscriptCell {
   fold: TranscriptFold;
+  replaying: boolean;
   source: ActivityResult | null;
   result: TranscriptResult;
 }
 
 const resetTranscriptCell = (cell: TranscriptCell, result: TranscriptResult) => {
   cell.fold = makeTranscriptFold();
+  cell.replaying = true;
   cell.result = result;
   return result;
 };
@@ -349,9 +435,13 @@ const streamReconnectable = (cause: Cause.Cause<ActivityError>) =>
   });
 
 const completeTranscriptCell = (cell: TranscriptCell) => {
-  cell.result = AsyncResult.success({ done: true, entries: cell.fold.entries });
+  cell.replaying = false;
+  cell.result = AsyncResult.success({ done: true, replaying: false, entries: cell.fold.entries });
   return cell.result;
 };
+
+const watchedActivities = (items: ReadonlyArray<RunWatchItem>) =>
+  items.filter(RunWatchItem.guards.RunActivity).map((item) => item.activity);
 
 const applyActivityResult = (cell: TranscriptCell, current: ActivityResult) => {
   if (current === cell.source) return cell.result;
@@ -368,28 +458,28 @@ const applyActivityResult = (cell: TranscriptCell, current: ActivityResult) => {
       }),
     );
   }
-  cell.fold = applyTranscriptActivities(cell.fold, current.value.items);
-  cell.result = AsyncResult.success(
-    {
-      done: current.value.done,
-      entries: cell.fold.entries,
-    },
-    current,
-  );
+  const { done, items } = current.value;
+  const historyEnded = done || items.some(RunWatchItem.guards.HistoryEnd);
+  cell.fold = applyTranscriptActivities(cell.fold, watchedActivities(items));
+  cell.replaying = cell.replaying && !historyEnded;
+  cell.result = AsyncResult.success({ done, replaying: cell.replaying, entries: cell.fold.entries }, current);
   return cell.result;
 };
 
-const runTranscript = Atom.family((runId: RunId) => {
+export const makeTranscriptSource = () => {
   const cell: TranscriptCell = {
     fold: makeTranscriptFold(),
+    replaying: true,
     source: null,
     result: AsyncResult.initial(),
   };
-  return {
-    atom: Atom.map(runActivityAtom(runId), (result) => applyActivityResult(cell, result)),
-    pump: makeTranscriptPump(),
-  };
-});
+  return (current: ActivityResult) => applyActivityResult(cell, current);
+};
+
+const runTranscript = Atom.family((runId: RunId) => ({
+  atom: Atom.map(runActivityAtom(runId), makeTranscriptSource()),
+  pump: makeTranscriptPump(),
+}));
 
 export function useRunTranscript(runId: RunId) {
   const transcript = runTranscript(runId);

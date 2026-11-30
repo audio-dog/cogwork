@@ -2,11 +2,12 @@ import { assert, describe, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import { TestClock } from "effect/testing";
-import * as FetchHttpClient from "effect/unstable/http/FetchHttpClient";
 import { vi } from "vitest";
+
 import type { CredentialAccount } from "../credential-store";
 import { make } from "./client-credentials";
 
@@ -190,7 +191,7 @@ describe("linear client credentials", () => {
   });
 
   it.effect("fails a hanging mint at the token endpoint deadline", () => {
-    const onAbort = vi.fn();
+    const onAbort = vi.fn<() => void>();
     const run = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
       effect.pipe(
         Effect.provideService(FetchHttpClient.Fetch, ((_input, init) => {

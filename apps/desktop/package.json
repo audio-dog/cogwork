@@ -2,8 +2,8 @@
   "name": "@cogwork/desktop",
   "version": "0.0.0",
   "description": "An Electron application with React and TypeScript",
-  "main": "./out/main/index.js",
   "author": "Taylor Steele",
+  "main": "./out/main/index.js",
   "imports": {
     "#components/*": "./src/components/*.tsx",
     "#hooks/*": "./src/hooks/*.ts",
@@ -51,6 +51,7 @@
   "devDependencies": {
     "@babel/core": "^8.0.1",
     "@cogwork/test-config": "workspace:*",
+    "@cogwork/types-config": "workspace:*",
     "@effect/vitest": "catalog:effect",
     "@electron/fuses": "^1.8.0",
     "@rolldown/plugin-babel": "^0.2.3",

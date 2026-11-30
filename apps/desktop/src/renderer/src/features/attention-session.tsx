@@ -3,6 +3,7 @@ import {
   matchWorkflowTransitions,
   ParkReason as ParkReasonSchema,
   type RunId,
+  refOfKey,
   WorkflowActionArtifact,
   WorkflowActionTarget,
   type WorkflowAgentInputValue,
@@ -17,7 +18,10 @@ import {
 } from "@cogwork/contracts";
 import * as Schema from "effect/Schema";
 import { type ReactNode, useState } from "react";
-import { Attention, type AttentionLayout } from "../components/attention-board";
+
+import { Attention } from "../components/attention-board";
+import type { AttentionLayout } from "../components/attention-board-context";
+import { relativeTime } from "./format";
 import type { CatalogIcon } from "./workflow-catalog";
 import type {
   Artifact,
@@ -100,10 +104,25 @@ const workflowRef = (
   };
 };
 
-const operationOf = (park: WorkflowPark, workflows: ReadonlyArray<WorkflowRecord>) =>
-  workflows
-    .find(({ id }) => id === park.workflow)
-    ?.publishedCopy?.operations.find(({ id }) => id === park.operation);
+const operationOf = (
+  { workflow, operation }: { readonly workflow: WorkflowPark["workflow"]; readonly operation: string },
+  workflows: ReadonlyArray<WorkflowRecord>,
+) =>
+  workflows.find(({ id }) => id === workflow)?.publishedCopy?.operations.find(({ id }) => id === operation);
+
+const parentRunLabel = (park: WorkflowPark, workflows: ReadonlyArray<WorkflowRecord>) => {
+  if (park.parentRun === null) return "Earlier Run";
+  const { operation, startedAtMillis } = park.parentRun;
+  const name = operationOf({ workflow: park.workflow, operation }, workflows)?.name ?? operation;
+  return `${name} · started ${relativeTime(startedAtMillis)}`;
+};
+
+const parentHop = (park: WorkflowPark, workflows: ReadonlyArray<WorkflowRecord>, workflowName: string) => {
+  if (park.lineage.parent === null) return [];
+  const parentItem = refOfKey(park.lineage.parent);
+  const hop = parentItem ? sourceOf(parentItem) : source("operation", parentRunLabel(park, workflows));
+  return [{ ...hop, workflow: workflowName }];
+};
 
 const titleCase = (value: string) =>
   value
@@ -126,11 +145,11 @@ const targetLabel = (target: WorkflowActionTarget) =>
   });
 
 const targetApp = (target: WorkflowActionTarget) =>
-  WorkflowActionTarget.match<CatalogIcon | null>(target, {
-    Cogwork: () => "cogwork",
+  WorkflowActionTarget.match(target, {
+    Cogwork: (): CatalogIcon => "cogwork",
     NoWorkspace: () => null,
-    SlackChannel: () => "slack",
-    SlackMessage: () => "slack",
+    SlackChannel: (): CatalogIcon => "slack",
+    SlackMessage: (): CatalogIcon => "slack",
     CurrentIssue: ({ app }) => catalogIcon(app),
     ExistingIssue: ({ app }) => catalogIcon(app),
     NewIssue: ({ app }) => catalogIcon(app),
@@ -224,8 +243,12 @@ const choicesFor = (
   });
 };
 
-const reasonOf = (park: WorkflowPark, workflows: ReadonlyArray<WorkflowRecord>, catalog: WorkflowCatalog) =>
-  ParkReasonSchema.match<ParkReason>(park.reason, {
+const reasonOf = (
+  park: WorkflowPark,
+  workflows: ReadonlyArray<WorkflowRecord>,
+  catalog: WorkflowCatalog,
+): ParkReason =>
+  ParkReasonSchema.match(park.reason, {
     Stuck: ({ summary }) => ({ tag: "stuck", summary }) as const,
     Exhausted: ({ reason }) => ({ tag: "exhausted", failure: reason }) as const,
     HopCap: () => ({ tag: "hop-cap" }) as const,
@@ -234,8 +257,15 @@ const reasonOf = (park: WorkflowPark, workflows: ReadonlyArray<WorkflowRecord>, 
     WriteFailed: ({ step, error }) => ({ tag: "write-failed", step, error }) as const,
     DraftOutcomeUnknown: ({ step }) => ({ tag: "draft-outcome-unknown", step }) as const,
     NoWorkspaceRecognized: () => ({ tag: "no-workspace-recognized" }) as const,
+    WorktreeBlocked: ({ path, unmergedPaths }) =>
+      ({
+        tag: "worktree-blocked",
+        path: path ?? null,
+        unmergedPaths: unmergedPaths ?? [],
+      }) as const,
     AwaitingApproval: ({ digest, revision }) =>
       ({ tag: "awaiting-approval", digest, builtOn: revision }) as const,
+    Cancelled: () => ({ tag: "cancelled" }) as const,
     HandedToYou: () =>
       ({
         tag: "handed-to-you",
@@ -255,9 +285,6 @@ const parkedItem = (
   const issueApp = park.plan?.steps.map(({ target }) => targetApp(target)).find((app) => app !== null);
   const source = sourceOf(park.item, issueApp ?? "cogwork");
   const workflow = workflowRef(park.workflow, park.publishedRevision, workflows);
-  const parent = park.lineage.parent
-    ? [{ app: "operation" as const, label: park.lineage.parent, workflow: workflow.name }]
-    : [];
   return {
     id: keyOf(park.item),
     ref: park.item,
@@ -266,7 +293,7 @@ const parkedItem = (
     source,
     workflow,
     operation: operationOf(park, workflows)?.name ?? park.operation,
-    lineage: [{ ...source, workflow: null }, ...parent],
+    lineage: [{ ...source, workflow: null }, ...parentHop(park, workflows, workflow.name)],
     summary: park.summary,
     changedSinceParked: park.changedSinceParked,
     parkedAtMillis: park.parkedAtMillis,

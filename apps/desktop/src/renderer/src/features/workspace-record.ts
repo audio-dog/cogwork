@@ -7,9 +7,9 @@ export interface WorkspaceRecordDraft {
   readonly checkoutPath: string;
   readonly issueTrackerType: "github" | "linear";
   readonly issueTrackerConnectionId: string;
-  readonly teams: string;
+  readonly teams: readonly string[];
   readonly organization: string;
-  readonly assigneeAllowlist: string;
+  readonly assigneeAllowlist: readonly string[];
   readonly trackerBotAllowlist: string;
   readonly priorityFieldId: string;
   readonly linearHistory: boolean;
@@ -31,9 +31,9 @@ export const emptyDraft: WorkspaceRecordDraft = {
   checkoutPath: "",
   issueTrackerType: "github",
   issueTrackerConnectionId: "unbound",
-  teams: "",
+  teams: [],
   organization: "",
-  assigneeAllowlist: "",
+  assigneeAllowlist: [],
   trackerBotAllowlist: "",
   priorityFieldId: "",
   linearHistory: false,
@@ -65,13 +65,13 @@ const draftFromRecord = (record: WorkspaceUpdate & { readonly checkoutPath: stri
   const sourceControl = record.sourceControl;
   const worktrees = record.worktrees;
   return {
-    displayName: record.name,
+    displayName: record.displayName,
     checkoutPath: record.checkoutPath,
     issueTrackerType: tracker.type === "linear" ? "linear" : "github",
     issueTrackerConnectionId: tracker.connectionId,
-    teams: joined(tracker.teams),
+    teams: tracker.teams ?? [],
     organization: tracker.organization ?? "",
-    assigneeAllowlist: joined(tracker.assigneeAllowlist),
+    assigneeAllowlist: tracker.assigneeAllowlist ?? [],
     trackerBotAllowlist: joined(tracker.botAllowlist),
     priorityFieldId: tracker.priority?.field.toString() ?? "",
     linearHistory: record.linearHistory,
@@ -151,13 +151,13 @@ export const workspaceUpdateFromDraft = (draft: WorkspaceRecordDraft) => {
   const hasWorktrees = Object.values(worktrees).some((value) => value !== undefined);
   return Option.getOrNull(
     decodeWorkspaceUpdate({
-      name: draft.displayName,
+      displayName: draft.displayName,
       issueTracker: {
         type: draft.issueTrackerType,
         connectionId: draft.issueTrackerConnectionId,
-        teams: list(draft.teams),
+        teams: draft.teams.length > 0 ? draft.teams : undefined,
         organization: optional(draft.organization),
-        assigneeAllowlist: list(draft.assigneeAllowlist),
+        assigneeAllowlist: draft.assigneeAllowlist.length > 0 ? draft.assigneeAllowlist : undefined,
         botAllowlist: list(draft.trackerBotAllowlist),
         priority: priorityFrom(draft),
       },
@@ -190,26 +190,26 @@ export const workspaceRecordWritable = (workspace: WorkspaceState) =>
   WorkspaceState.guards.Registered(workspace);
 
 export const workspaceIdentity = (workspace: WorkspaceState) =>
-  WorkspaceState.match<WorkspaceId | null>(workspace, {
-    Registered: ({ name }) => name,
-    Failed: ({ name }) => name ?? null,
+  WorkspaceState.match(workspace, {
+    Registered: ({ id }) => id,
+    Failed: ({ id }) => id ?? null,
   });
 
 export const workspaceKey = (workspace: WorkspaceState) =>
   WorkspaceState.match(workspace, {
-    Registered: ({ name }) => name,
-    Failed: ({ name, source }) => name ?? source,
+    Registered: ({ id }) => id,
+    Failed: ({ id, source }) => id ?? source,
   });
 
-export const workspaceLabel = (workspace: WorkspaceState) =>
+export const workspaceStateLabel = (workspace: WorkspaceState) =>
   WorkspaceState.match(workspace, {
-    Registered: ({ displayName, name }) => displayName ?? name,
-    Failed: ({ displayName, name, source }) => displayName ?? name ?? source,
+    Registered: ({ displayName }) => displayName,
+    Failed: ({ displayName, id, source }) => displayName ?? id ?? source,
   });
 
 export const workspaceLabelById = (board: Board, workspace: WorkspaceId) => {
   const state = board.workspaces.get(workspace);
-  return state ? workspaceLabel(state) : workspace;
+  return state ? workspaceStateLabel(state) : workspace;
 };
 
 export interface WorkspaceHealth {

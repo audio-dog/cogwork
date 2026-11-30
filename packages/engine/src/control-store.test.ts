@@ -1,4 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
+
 import {
   ConnectionId,
   type ContributionSettingCell,
@@ -21,12 +22,13 @@ import * as Metric from "effect/Metric";
 import * as MutableRef from "effect/MutableRef";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
+import * as ChildProcess from "effect/process/ChildProcess";
 import * as Schema from "effect/Schema";
+import * as SqlClient from "effect/sql/SqlClient";
 import * as Stream from "effect/Stream";
 import { TestClock } from "effect/testing";
-import * as ChildProcess from "effect/unstable/process/ChildProcess";
-import * as SqlClient from "effect/unstable/sql/SqlClient";
 import { afterEach, vi } from "vitest";
+
 import {
   bootControlStoreLayer,
   ControlStore,
@@ -37,7 +39,7 @@ import {
   retainRunEvents,
 } from "./control-store";
 
-const pushSchemaMock = vi.hoisted(() => vi.fn());
+const pushSchemaMock = vi.hoisted(() => vi.fn<typeof import("drizzle-kit/payload/sqlite").pushSchema>());
 
 vi.mock("drizzle-kit/payload/sqlite", () =>
   vi
@@ -549,7 +551,7 @@ layer(NodeServices.layer)((it) => {
          INSERT INTO extra_data VALUES ('kept');`,
       );
       pushSchemaMock.mockResolvedValueOnce({
-        get sqlStatements() {
+        get sqlStatements(): string[] {
           throw new Error("unexpected preflight defect");
         },
         hints: [],
@@ -1083,6 +1085,26 @@ layer(NodeServices.layer)((it) => {
       }),
     );
   });
+
+  it.effect("recreates a non-empty table that gains a required column", () =>
+    Effect.gen(function* () {
+      const { storePath } = yield* temporaryStore();
+      yield* pokeConvergedStore(
+        storePath,
+        `ALTER TABLE plugin_installs DROP COLUMN principal;
+         INSERT INTO plugin_installs (plugin_id, resolved_identity, installed_at_millis)
+         VALUES ('plugin-1', 'identity', 1);`,
+      );
+
+      assert.deepStrictEqual(yield* storeAt(storePath), { health: "available" });
+      assert.isTrue(
+        (yield* query(storePath, "PRAGMA table_info(plugin_installs)")).some(
+          (column) => column.name === "principal",
+        ),
+      );
+      assert.deepStrictEqual(yield* query(storePath, "SELECT plugin_id FROM plugin_installs"), []);
+    }),
+  );
 
   it.effect("drops the one-artifact-per-item index in place and keeps the stored artifacts", () =>
     Effect.gen(function* () {
