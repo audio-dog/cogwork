@@ -4,6 +4,7 @@ import {
   Lineage,
   type ParkReason,
   priorityRank,
+  type QueuedItem,
   WorkItemId,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -24,6 +25,17 @@ const decodeWorkItemId = Schema.decodeSync(WorkItemId);
 export const runWorkspaceOf = (admission: TriggerAdmission) =>
   admission.event.workspace ?? decodeWorkspaceId(admission.subscription.workflow);
 export const runWorkItemOf = (admission: TriggerAdmission) => decodeWorkItemId(keyOf(admission.event.key));
+
+export const queueEntryOf = (admission: TriggerAdmission) => ({
+  workspace: runWorkspaceOf(admission),
+  workItem: runWorkItemOf(admission),
+  ...(admission.event.subject ? { subject: admission.event.subject } : {}),
+  workflow: admission.subscription.workflow,
+  operation: admission.subscription.operation,
+});
+
+export const queuedItemOf = (admission: TriggerAdmission, index: number) =>
+  ({ place: index + 1, ...queueEntryOf(admission) }) satisfies QueuedItem;
 
 export const subscriptionKey = ({ workflow, trigger }: TriggerSubscription) => `${workflow}:${trigger}`;
 export const admissionKey = (admission: TriggerAdmission) =>

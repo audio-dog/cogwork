@@ -1,15 +1,16 @@
 import type { WorkspaceId } from "@cogwork/contracts";
 import { Badge } from "@cogwork/ui/components/badge";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@cogwork/ui/components/collapsible";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@cogwork/ui/components/empty";
 import { ScrollArea } from "@cogwork/ui/components/scroll-area";
 import { Skeleton } from "@cogwork/ui/components/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@cogwork/ui/components/table";
-import { RiCheckLine } from "@remixicon/react";
+import { RiArrowRightSLine, RiCheckLine } from "@remixicon/react";
 import { type ComponentType, createContext, type ReactNode, use } from "react";
 
 import { BoardResult, useBoard, useOperationName } from "../features/activity-session";
-import type { FeedQueued, FeedRun, OperationRun } from "../features/feed";
-import { queuedItems, recentlyDone, runningRuns } from "../features/feed";
+import type { FeedQueued, FeedRun, FeedWaiting, OperationRun } from "../features/feed";
+import { queuedItems, recentlyDone, runningRuns, waitingItems } from "../features/feed";
 import { elapsed, relativeTime } from "../features/format";
 import type { RunActivityPreview } from "../features/run-activity";
 import { runStatusLabel } from "../features/run-status";
@@ -22,6 +23,7 @@ import { useRightPanelStore } from "../store/right-panel";
 interface FeedState {
   running: ReadonlyArray<FeedRun>;
   queued: ReadonlyArray<FeedQueued>;
+  waiting: ReadonlyArray<FeedWaiting>;
   done: ReadonlyArray<FeedRun>;
   previews: ReadonlyMap<string, RunActivityPreview>;
 }
@@ -227,6 +229,72 @@ function QueuedSection() {
   );
 }
 
+function WaitingRow({ entry }: { entry: FeedWaiting }) {
+  const {
+    actions: { select },
+    meta: { workspaceName, operationName },
+  } = useFeed();
+  const { item, label, title } = entry;
+  return (
+    <TableRow
+      className="cursor-pointer"
+      onClick={() => select({ workspace: item.workspace, workItem: item.workItem })}
+    >
+      <TableCell className="truncate font-mono text-xs text-muted-foreground">{label}</TableCell>
+      <TableCell className="truncate text-foreground">{title ?? label}</TableCell>
+      <TableCell className="truncate text-xs text-muted-foreground">{item.reason}</TableCell>
+      <TableCell>
+        <Badge variant="secondary">{operationName(item)}</Badge>
+      </TableCell>
+      <TableCell>
+        <Badge variant="outline">{workspaceName(item.workspace)}</Badge>
+      </TableCell>
+    </TableRow>
+  );
+}
+
+function WaitingSection() {
+  const {
+    state: { waiting },
+  } = useFeed();
+  if (waiting.length === 0) return null;
+  return (
+    <Collapsible className="flex flex-col gap-2">
+      <CollapsibleTrigger className="group/trigger flex w-fit cursor-pointer items-center gap-2">
+        <RiArrowRightSLine
+          aria-hidden
+          className="size-4 text-muted-foreground transition-transform group-data-[panel-open]/trigger:rotate-90"
+        />
+        <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">Waiting</span>
+        <Badge variant="secondary">{waiting.length}</Badge>
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <div className="overflow-hidden rounded-xl border">
+          <Table className="table-fixed">
+            <TableHeader>
+              <TableRow className="bg-muted/40 hover:bg-muted/40">
+                <TableHead className="w-20 text-[10px] tracking-wider uppercase">Item</TableHead>
+                <TableHead className="text-[10px] tracking-wider uppercase">Title</TableHead>
+                <TableHead className="w-44 text-[10px] tracking-wider uppercase">Reason</TableHead>
+                <TableHead className="w-32 text-[10px] tracking-wider uppercase">Operation</TableHead>
+                <TableHead className="w-36 text-[10px] tracking-wider uppercase">Workspace</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {waiting.map((entry) => (
+                <WaitingRow
+                  key={`${entry.item.workspace}:${entry.item.workItem}:${entry.item.workflow}:${entry.item.operation}`}
+                  entry={entry}
+                />
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+}
+
 const runStateBadge: Record<
   FeedRun["run"]["status"],
   { variant: "secondary" | "destructive" | "outline"; icon?: ComponentType<{ className?: string }> }
@@ -318,12 +386,14 @@ const FeedCompound = {
   Frame: FeedFrame,
   LiveNow: LiveNowSection,
   Queued: QueuedSection,
+  Waiting: WaitingSection,
   Ledger: LedgerSection,
 };
 
 function FeedContent({
   running,
   queued,
+  waiting,
   done,
   previews,
   workspaceName,
@@ -334,13 +404,14 @@ function FeedContent({
   const operationName = useOperationName();
   return (
     <FeedCompound.Provider
-      state={{ running, queued, done, previews }}
+      state={{ running, queued, waiting, done, previews }}
       actions={{ select }}
       meta={{ now, workspaceName, operationName }}
     >
       <FeedCompound.Frame>
         <FeedCompound.LiveNow />
         <FeedCompound.Queued />
+        <FeedCompound.Waiting />
         <FeedCompound.Ledger />
       </FeedCompound.Frame>
     </FeedCompound.Provider>
@@ -379,8 +450,9 @@ export function Feed() {
   const { board, previews } = result;
   const running = runningRuns(board, filter);
   const queued = queuedItems(board, filter);
+  const waiting = waitingItems(board, filter);
   const done = recentlyDone(board, filter);
-  const nothingInFlight = [running, queued, done].every((rows) => rows.length === 0);
+  const nothingInFlight = [running, queued, waiting, done].every((rows) => rows.length === 0);
 
   if (nothingInFlight) {
     return (
@@ -403,6 +475,7 @@ export function Feed() {
     <FeedContent
       running={running}
       queued={queued}
+      waiting={waiting}
       done={done}
       previews={previews}
       workspaceName={(workspace) => workspaceLabelById(board, workspace)}

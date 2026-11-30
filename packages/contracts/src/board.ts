@@ -32,7 +32,7 @@ export const initialBoard: Board = {
   runs: new Map(),
   workspaces: new Map(),
   scheduler: null,
-  queue: { queued: [] },
+  queue: { queued: [], waiting: [] },
   controlStore: null,
   plugins: null,
   pluginNotices: [],

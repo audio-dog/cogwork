@@ -4,6 +4,7 @@ import {
   type QueuedItem,
   type RunSummary,
   refOfKey,
+  type WaitingItem,
   type WorkflowId,
   type WorkflowRecord,
   type WorkItemId,
@@ -18,11 +19,14 @@ export interface FeedRun {
   readonly title: string | null;
 }
 
-export interface FeedQueued {
-  readonly item: QueuedItem;
+interface FeedQueueEntry<Item> {
+  readonly item: Item;
   readonly label: string;
   readonly title: string | null;
 }
+
+export type FeedQueued = FeedQueueEntry<QueuedItem>;
+export type FeedWaiting = FeedQueueEntry<WaitingItem>;
 
 const refLabel = WorkItemRef.match({
   Issue: ({ id }) => id,
@@ -114,10 +118,20 @@ export const runningRuns = (board: Board, filter: WorkspaceId | null): FeedRun[]
     .sort((a, b) => a.startedAtMillis - b.startedAtMillis)
     .map((run) => feedRunOf(board, run));
 
-export const queuedItems = (board: Board, filter: WorkspaceId | null): FeedQueued[] =>
-  board.queue.queued
+const feedQueueEntries = <Item extends TitledItem>(
+  board: Board,
+  filter: WorkspaceId | null,
+  items: ReadonlyArray<Item>,
+) =>
+  items
     .filter((item) => inWorkspace(filter, item.workspace))
     .map((item) => ({ item, label: workItemLabel(item.workItem), title: titleOf(board, item) }));
+
+export const queuedItems = (board: Board, filter: WorkspaceId | null): FeedQueued[] =>
+  feedQueueEntries(board, filter, board.queue.queued);
+
+export const waitingItems = (board: Board, filter: WorkspaceId | null): FeedWaiting[] =>
+  feedQueueEntries(board, filter, board.queue.waiting);
 
 export const recentlyDone = (board: Board, filter: WorkspaceId | null, limit = 8): FeedRun[] =>
   runs(board, filter)

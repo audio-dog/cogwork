@@ -11,7 +11,7 @@ import {
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vitest";
 
-import { operationNameOf, queuedItems, recentlyDone } from "./feed";
+import { operationNameOf, queuedItems, recentlyDone, waitingItems } from "./feed";
 
 const decodeDaemonEvent = Schema.decodeUnknownSync(DaemonEvent);
 const decodeWorkflowId = Schema.decodeUnknownSync(WorkflowId);
@@ -57,6 +57,7 @@ describe("queuedItems", () => {
       emittedAtMillis: 0,
       queue: {
         queued: [queued(1, "acme", "3"), queued(2, "beta", "1"), queued(3, "acme", "2")],
+        waiting: [],
       },
     });
     const board = applyDaemonEvent(initialBoard, event);
@@ -71,6 +72,34 @@ describe("queuedItems", () => {
       [1, "3"],
       [3, "2"],
     ]);
+  });
+});
+
+describe("waitingItems", () => {
+  it("keeps each Waiting item's reason inside the Workspace filter", () => {
+    const waiting = (workspace: string, workItem: string, reason: string) => ({
+      workspace,
+      workItem,
+      workflow: "coding",
+      operation: "implement",
+      reason,
+    });
+    const event = decodeDaemonEvent({
+      _tag: "QueueChanged",
+      emittedAtMillis: 0,
+      queue: {
+        queued: [],
+        waiting: [waiting("acme", "3", "Issue is not blocked"), waiting("beta", "1", "Issue is not blocked")],
+      },
+    });
+    const board = applyDaemonEvent(initialBoard, event);
+
+    expect(
+      waitingItems(board, Schema.decodeUnknownSync(WorkspaceId)("acme")).map(({ item }) => [
+        item.workItem,
+        item.reason,
+      ]),
+    ).toEqual([["3", "Issue is not blocked"]]);
   });
 });
 
