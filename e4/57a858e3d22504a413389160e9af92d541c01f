@@ -1,0 +1,21 @@
+apps/cli/src/hand-back-command.test.ts
+  s_5c733e46abbcc3::t_8a306ea94fad8f 18,22,30,34,42,49,57,64-72
+apps/cli/src/hand-back-command.ts
+  s_5c733e46abbcc3::t_d3d4ef3215578e 4,7,52-54,56,81-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e457a858e3d22504a413389160e9af92d541c01f",
+  "prompts": {},
+  "sessions": {
+    "s_5c733e46abbcc3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a3104efd107b4d2fb",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
