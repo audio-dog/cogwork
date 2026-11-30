@@ -17,7 +17,6 @@ import * as Schema from "effect/Schema";
 
 import { ContextAssembler, type ContextAssemblerService, type InstructionLayer } from "./context-assembler";
 import { CredentialError, CredentialStore, type CredentialStoreService } from "./credential-store";
-import { ungrantedAccess } from "./external-harness-runtime-fixtures";
 import type { HarnessRequest } from "./harness";
 import type { RunChat, RunChatOptions } from "./provider-runner";
 import { SessionStore, type SessionStoreService } from "./session-store";
@@ -202,7 +201,7 @@ export const request = (overrides: RequestOverrides): HarnessRequest => {
       },
     }),
     session: "session" in overrides ? (overrides.session ?? null) : sessionId,
-    access: { ...ungrantedAccess, policy: policyForProfile(profile) },
+    access: { policy: policyForProfile(profile), secrets: new Map(), allowedDomains: [] },
     mcpCredentials: new Map(),
   };
 };

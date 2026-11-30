@@ -21,8 +21,8 @@ interface ConnectionGrant {
   readonly allowedDomains: ReadonlyArray<string>;
 }
 
-// GitHub's published runner allowlist names the last two as the hosts that serve job and run
-// logs, so `gh run view --log` follows its redirect to them.
+// GitHub's published Actions host list names the last two for downloading job logs, the target of
+// the redirect that `gh run view --log` follows.
 const githubDomains = [
   "github.com",
   "api.github.com",

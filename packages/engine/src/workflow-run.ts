@@ -25,7 +25,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
 import { Coordination, maxLineageHops } from "./coordination";
-import { Harness } from "./harness";
+import { Harness, HarnessError } from "./harness";
 import { acceptOperationResult, harnessStreamFailed } from "./operation-result";
 import { defaultRunBudget } from "./provider-runner";
 import { WorkspaceRegistry } from "./registry-service";
@@ -133,6 +133,9 @@ export const make = Effect.gen(function* () {
               Effect.andThen(settleInterrupted(claimed)),
             ),
       ).pipe(Effect.catchCause((cause) => Effect.logError("cancelled Run could not be parked", { cause })));
+
+  const accessPark = (admission: TriggerAdmission, error: HarnessError): ParkReason | null =>
+    error.retryable ? null : { _tag: "PlanRejected", reason: error.message, entry: admission.event.entry };
 
   const declineRun = (reason: RunPlanRejection) =>
     Effect.logDebug("Run Plan rejected", { reason }).pipe(Effect.map(() => "waiting" as const));
@@ -262,6 +265,18 @@ export const make = Effect.gen(function* () {
     });
     if (RunPlanResolution.$is("Rejected")(resolution)) return yield* declineRun(resolution.reason);
     const { plan, toolNeeds } = resolution;
+    const access = yield* resolveRunAccess(plan.sandbox, workspace).pipe(
+      Effect.catchTag("HarnessError", Effect.succeed),
+    );
+    if (Schema.is(HarnessError)(access)) {
+      return yield* refusePreparation(
+        admission,
+        claimed,
+        preparing,
+        access.message,
+        accessPark(admission, access),
+      );
+    }
     const run: RunRecord = {
       id,
       workspace: runWorkspace,
@@ -287,23 +302,21 @@ export const make = Effect.gen(function* () {
     const runOwnsWorktree = workspace !== null && prepared.checkout.branch !== null;
     const runWorktree = runOwnsWorktree ? { workspace, path: prepared.checkout.path } : null;
     const engineTools = yield* runEngineTools(toolNeeds, toolWorkspaces, runWorktree);
-    const eventsExit = yield* Stream.unwrap(
-      Effect.map(resolveRunAccess(plan.sandbox, workspace), (access) =>
-        harness.run({
-          plan,
-          session: prepared.session,
-          mcpCredentials: new Map(),
-          access,
-          engineTools: engineTools.tools,
-        }),
-      ),
-    ).pipe(
-      Stream.tap((event) => recorder.record(run, event)),
-      Stream.filter(agUiIsStructuredOutputComplete),
-      Stream.runLast,
-      Effect.timeout(defaultRunBudget(operation.permissionProfile)),
-      Effect.exit,
-    );
+    const eventsExit = yield* harness
+      .run({
+        plan,
+        session: prepared.session,
+        mcpCredentials: new Map(),
+        access,
+        engineTools: engineTools.tools,
+      })
+      .pipe(
+        Stream.tap((event) => recorder.record(run, event)),
+        Stream.filter(agUiIsStructuredOutputComplete),
+        Stream.runLast,
+        Effect.timeout(defaultRunBudget(operation.permissionProfile)),
+        Effect.exit,
+      );
     if (Exit.isFailure(eventsExit)) {
       yield* recorder.record(run, failedTerminal);
       return yield* refuseResult(admission, claimed, accepted, harnessStreamFailed(eventsExit.cause));

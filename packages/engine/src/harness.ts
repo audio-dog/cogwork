@@ -78,7 +78,7 @@ export interface HarnessAuthenticationBinding {
   readonly reference: string;
 }
 
-export type PolicyFidelity = "exact" | "profile-only" | "none";
+type PolicyFidelity = "exact" | "profile-only" | "none";
 
 export interface HarnessCapabilityProfile {
   readonly authenticationModes: ReadonlyArray<HarnessAuthenticationMode>;
