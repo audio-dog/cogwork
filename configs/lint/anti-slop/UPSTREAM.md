@@ -7,13 +7,6 @@ Copied with the upstream install script, `skills/install-anti-slop/scripts/insta
 configs/lint/anti-slop`. It copies `skills/install-anti-slop/assets/anti-slop/`, which is identical
 to `src/` without the tests.
 
-Installed plugin paths:
-
-- `configs/lint/anti-slop/index.ts` — the generic rules, registered as `anti-slop`.
-- `configs/lint/anti-slop/effect/index.ts` — the Effect rules, registered as `anti-slop-effect`.
-
-`configs/lint/oxlint/anti-slop.ts` registers both and sets the rules.
-
 ## Local deviations
 
 None in the copied files. Oxfmt and Biome ignore this directory, so the copy stays byte-identical to

@@ -75,7 +75,6 @@ const notYetPassing = {
   "effecttsgo/instance-of-schema": "off",
   "effecttsgo/manual-metric-tap-to-track": "off",
   "effecttsgo/map-const-to-as": "off",
-
   "effecttsgo/match-boolean-to-is-success": "off",
   "effecttsgo/multiple-effect-provide": "off",
   "effecttsgo/new-promise": "off",

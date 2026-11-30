@@ -21,6 +21,10 @@ const repeatsOfficialRule = {
   "effect/prefer-effect-logging": "off",
   "effect/prefer-effect-scheduling": "off",
   "effect/require-return-yield-effect-terminal": "off",
+  "effect/prefer-effect-random": "off",
+  "effect/no-effect-sync-console": "off",
+  "effect/no-schema-sync-in-effect-generator": "off",
+  "effect/no-native-current-time": "off",
 } as const;
 
 const notYetPassing = {
@@ -35,7 +39,6 @@ const notYetPassing = {
   "effect/no-effect-succeed-variable": "off",
   "effect/no-fragmented-const-assembly": "off",
   "effect/no-inline-runtime-provide": "off",
-  "effect/no-native-current-time": "off",
   "effect/no-option-effect-branch": "off",
   "effect/no-pipe-ladder": "off",
   "effect/no-pipeline-fragment-staging": "off",
