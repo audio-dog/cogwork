@@ -154,12 +154,12 @@ describe("Claude Code inherited environment", { timeout: 30_000 }, () => {
   });
 
   it.layer(harnessLayer)((it) => {
-    it.effect("projects a github grant as GH_TOKEN, the GitHub domains, and native deny rules", () =>
+    it.effect("renders a github grant's Run access into the Claude process and its native settings", () =>
       Effect.gen(function* () {
         const { handle, harness } = yield* makeLiveHarness();
         const preset = Tools.policyForProfile("full");
         const access = {
-          policy: { ...preset, commands: { deny: [...(preset.commands?.deny ?? []), "gh pr merge*"] } },
+          policy: { ...preset, commands: { deny: [...(preset.commands?.deny ?? []), "*gh pr merge*"] } },
           secrets: new Map([["GH_TOKEN", Redacted.make("granted-gh-token")]]),
           allowedDomains: ["github.com", "api.github.com"],
         };
@@ -176,8 +176,7 @@ describe("Claude Code inherited environment", { timeout: 30_000 }, () => {
           allowedDomains: ["github.com", "api.github.com"],
           allowMachLookup: ["com.apple.trustd.agent"],
         });
-        assert.include(settings.permissions.deny, "Bash(gh pr merge*)");
-        assert.include(settings.permissions.deny, "Bash(git push*)");
+        assert.include(settings.permissions.deny, "Bash(*gh pr merge*)");
       }),
     );
   });

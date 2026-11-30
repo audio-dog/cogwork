@@ -323,9 +323,7 @@ const inlineMcpConfig = (servers: ReadonlyArray<Harness.ResolvedMcpSkill>) => {
 // lookup by default, and `gh` then fails with `x509: OSStatus -26276`.
 const goTlsMachServices = ["com.apple.trustd.agent"];
 
-const sandboxNetwork = ({
-  allowedDomains,
-}: ExternalHarnessRuntime.ExternalHarnessResolvedRequest["access"]) =>
+const sandboxNetwork = (allowedDomains: ReadonlyArray<string>) =>
   allowedDomains.length === 0 ? { allowedDomains } : { allowedDomains, allowMachLookup: goTlsMachServices };
 
 const nativeSettings = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) =>
@@ -339,7 +337,7 @@ const nativeSettings = (request: ExternalHarnessRuntime.ExternalHarnessResolvedR
       failIfUnavailable: true,
       allowUnsandboxedCommands: false,
       autoAllowBashIfSandboxed: request.policy === "full",
-      network: sandboxNetwork(request.access),
+      network: sandboxNetwork(request.access.allowedDomains),
     },
   });
 
@@ -429,7 +427,7 @@ const descriptor = (
         authenticationModes: claudeAuthenticationModes,
         session: { affinity: "sandbox-lineage", fork: true, humanAttach: false },
         structuredOutput: "native",
-        policyFidelity: { commands: "exact", network: "exact" },
+        policyFidelity: { commands: "profile-only", network: "exact" },
         fileEventFidelity: "terminal-only",
         usageQuality: "metered",
         readinessDiagnostics: true,

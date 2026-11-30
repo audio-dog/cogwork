@@ -209,7 +209,7 @@ interface RequestOverrides {
   readonly model?: string | null;
   readonly effort?: string | null;
   readonly engineTools?: ReadonlyArray<AnyTool>;
-  readonly access?: Partial<Harness.HarnessRequest["access"]>;
+  readonly access?: Harness.HarnessRequest["access"];
 }
 
 const mcpSelection = (enabled?: boolean) => {
@@ -302,11 +302,10 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
     }),
     session: overrides.session === undefined ? freshSession : overrides.session,
     ...(overrides.engineTools ? { engineTools: overrides.engineTools } : {}),
-    access: {
+    access: overrides.access ?? {
       policy: Tools.policyForProfile(profile),
       secrets: new Map(),
       allowedDomains: [],
-      ...overrides.access,
     },
     mcpCredentials: overrides.mcp
       ? new Map([["local:repo/mcp/linear", Redacted.make("mcp-test-bearer")]])

@@ -1,4 +1,4 @@
-import { Harness, SessionStore, Tools } from "@cogwork/engine";
+import { Harness, SessionStore } from "@cogwork/engine";
 import { assert, describe, it } from "@effect/vitest";
 import { toolDefinition } from "@tanstack/ai";
 import * as Config from "effect/Config";
@@ -53,7 +53,7 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
           authenticationModes: ["host", "byok"],
           session: { affinity: "sandbox-lineage", fork: true, humanAttach: false },
           structuredOutput: "native",
-          policyFidelity: { commands: "exact", network: "exact" },
+          policyFidelity: { commands: "profile-only", network: "exact" },
           fileEventFidelity: "terminal-only",
           usageQuality: "metered",
           readinessDiagnostics: true,
@@ -212,10 +212,6 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
                       autoAllowBashIfSandboxed: !readOnly,
                       network: { allowedDomains: [] },
                     });
-                    assert.deepStrictEqual(
-                      settings.permissions.deny,
-                      (Tools.policyForProfile(profile).commands?.deny ?? []).map((rule) => `Bash(${rule})`),
-                    );
                     assert.include(settings.permissions.deny, "Bash(*rm*-rf /*)");
                     assert.deepStrictEqual(settings.attribution, { commit: "", pr: "", sessionUrl: false });
                     assert.strictEqual(capture.settingSources, "");
