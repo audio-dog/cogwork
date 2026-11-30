@@ -56,6 +56,7 @@ describe("parseWorkItemReference", () => {
     "#0",
     "aud-1",
     "https://github.com/audio-dog/cogwork",
+    "https://github.com/audio-dog/cogwork/pull/9007199254740993",
     "https://gitlab.com/audio-dog/cogwork/issues/1",
     "https://linear.app/audio-dog/project/AUD-1",
   ])("refuses %j with a message", (reference) => {
