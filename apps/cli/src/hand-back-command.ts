@@ -1,10 +1,10 @@
 import {
   DaemonRpcs,
   keyOf,
+  parseWorkItemReference,
   TrimmedNonEmptyString,
   type WorkflowTouchpointFailure,
-  WorkItemId,
-  WorkItemRef,
+  type WorkItemRef,
   WorkspaceId,
 } from "@cogwork/contracts";
 import * as Argument from "effect/cli/Argument";
@@ -45,17 +45,15 @@ const decodeInput =
     );
 
 const decodeWorkspace = decodeInput(WorkspaceId);
-const decodeWorkItem = decodeInput(WorkItemId);
 const decodeNote = decodeInput(TrimmedNonEmptyString);
 
 export const makeHandBackRequest = Effect.fn("handBack.makeRequest")(function* (options: HandBackOptions) {
   const workspace = yield* decodeWorkspace(options.workspace);
-  const workItem = yield* decodeWorkItem(options.item);
+  const item = yield* Effect.fromResult(parseWorkItemReference(workspace, options.item)).pipe(
+    Effect.mapError((message) => inputError(terminalLine(message), message)),
+  );
   const note = options.note === undefined ? undefined : yield* decodeNote(options.note);
-  return {
-    item: WorkItemRef.cases.Issue.make({ workspace, id: workItem }),
-    ...(note ? { note } : {}),
-  };
+  return { item, ...(note ? { note } : {}) };
 });
 
 export const handBackError = (error: WorkflowTouchpointFailure | RpcClientError) => {
@@ -80,7 +78,9 @@ const socketFlag = Flag.String("socket").pipe(
   Flag.withDefault(defaultSocketPath),
 );
 
-const itemArgument = Argument.String("item").pipe(Argument.withDescription("Parked work item to hand back"));
+const itemArgument = Argument.String("item").pipe(
+  Argument.withDescription("Parked work item to hand back: #N, ABC-N, or a GitHub or Linear URL"),
+);
 
 const noteFlag = Flag.String("note").pipe(
   Flag.withDescription("Optional note to add to the work item"),

@@ -520,7 +520,6 @@ export function ItemTab({ selection }: { selection: ItemSelection & { runId?: Ru
   const { board } = result;
   const entry = boardItem(board, selection.workspace, selection.workItem);
   const itemRuns = runsForItem(board, selection.workspace, selection.workItem);
-  if (!entry && itemRuns.length === 0) return <ItemGone />;
 
   const subject = itemTabSubject(entry, selection.workItem, latestRunSubject(itemRuns));
   const selectedRun = selectedRunForItem(
