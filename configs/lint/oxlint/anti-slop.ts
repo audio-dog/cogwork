@@ -20,7 +20,6 @@ const genericRules = {
   "anti-slop/no-unknown-type-aliases": "error",
   "anti-slop/no-unsafe-dictionary-type": "error",
   "anti-slop/no-widen-then-assert": "error",
-  "anti-slop/require-readable-spacing": "error",
   "anti-slop/require-safety-comment-for-type-assertion": "error",
 } as const;
 
@@ -33,7 +32,6 @@ const effectRules = {
 } as const;
 
 const notYetPassing = {
-  "anti-slop/require-readable-spacing": "off",
   "anti-slop/no-array-filter-map": "off",
   "anti-slop/no-reduce-accumulator-copy": "off",
   "anti-slop/no-conditional-empty-object-spread": "off",
