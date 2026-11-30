@@ -79,6 +79,7 @@ describe("failedAttemptCompletion", () => {
         revision: null,
       },
       "cogwork",
+      0,
     );
   const retry = (settle: "failed" | "declined"): RunCompletion => ({
     settle,
