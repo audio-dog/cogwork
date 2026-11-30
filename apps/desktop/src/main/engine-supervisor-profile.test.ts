@@ -1,22 +1,14 @@
-import { ProcessProfileRequest } from "@cogwork/process-diagnostics";
-import { describe, expect, it } from "@effect/vitest";
-import { Cause, Effect, Exit, Option, PlatformError } from "effect";
-import * as Schema from "effect/Schema";
+import { assert, describe, it } from "@effect/vitest";
+import { Effect, Fiber, PlatformError } from "effect";
 
-import {
-  FakeChild,
-  options,
-  withSupervisor,
-  yieldToSupervisor,
-  yieldUntil,
-} from "./engine-supervisor-fixtures";
+import { EngineSupervisor } from "./engine-supervisor";
+import { FakeChild, options, supervisorTestLayer, yieldUntil } from "./engine-supervisor-fixtures";
 
 describe("EngineSupervisor", () => {
-  it("captures a live daemon profile through file descriptors", async () => {
+  it.live("captures a live daemon profile through file descriptors", () => {
     const child = new FakeChild();
-    child.onSend = (message) =>
+    child.onSend = (request) =>
       Effect.sync(() => {
-        const request = Schema.decodeUnknownSync(ProcessProfileRequest)(message);
         queueMicrotask(() =>
           child.respond({
             _tag: "ProcessProfileCompleted",
@@ -26,71 +18,68 @@ describe("EngineSupervisor", () => {
         );
       });
 
-    await withSupervisor(options({ spawn: () => child }), async (runtime, supervisor) => {
-      await runtime.runPromise(supervisor.start);
-      const path = await runtime.runPromise(
-        supervisor.captureProfile({
-          _tag: "CpuProfile",
-          directory: "/diagnostics",
-          durationMillis: 0,
-        }),
-      );
+    return Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      yield* supervisor.start;
+      const path = yield* supervisor.captureProfile({
+        _tag: "CpuProfile",
+        directory: "/diagnostics",
+        durationMillis: 0,
+      });
 
-      expect(path).toBe("/diagnostics/CPU.1234.cpuprofile");
-      expect(child.messages).toHaveLength(1);
-    });
+      assert.strictEqual(path, "/diagnostics/CPU.1234.cpuprofile");
+      assert.lengthOf(child.messages, 1);
+    }).pipe(Effect.provide(supervisorTestLayer(options({ spawn: () => child }))));
   });
 
-  it("reports close details when the daemon exits during profile capture", async () => {
+  it.live("reports close details when the daemon exits during profile capture", () => {
     const child = new FakeChild();
 
-    await withSupervisor(options({ maxRestarts: 0, spawn: () => child }), async (runtime, supervisor) => {
-      await runtime.runPromise(supervisor.start);
-      const capture = runtime.runPromise(
-        supervisor.captureProfile({
+    return Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      yield* supervisor.start;
+      const capture = yield* supervisor
+        .captureProfile({
           _tag: "HeapSnapshot",
           directory: "/diagnostics",
-        }),
-      );
-      await yieldUntil(runtime, () => child.messages.length === 1);
+        })
+        .pipe(Effect.flip, Effect.forkChild({ startImmediately: true }));
+      yield* yieldUntil(() => child.messages.length === 1);
       child.stdout.end();
       child.stderr.end();
       child.close(137);
 
-      await expect(capture).rejects.toMatchObject({
-        operation: "capture daemon profile",
-        cause: "Engine closed during profile capture (code 137)",
-      });
-    });
+      const error = yield* Fiber.join(capture);
+      assert.strictEqual(error.operation, "capture daemon profile");
+      assert.strictEqual(error.cause, "Engine closed during profile capture (code 137)");
+    }).pipe(Effect.provide(supervisorTestLayer(options({ maxRestarts: 0, spawn: () => child }))));
   });
 
-  it("fails profile capture when the response descriptor closes", async () => {
+  it.live("fails profile capture when the response descriptor closes", () => {
     const child = new FakeChild();
 
-    await withSupervisor(options({ spawn: () => child }), async (runtime, supervisor) => {
-      await runtime.runPromise(supervisor.start);
+    return Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      yield* supervisor.start;
       child.closeProfileResponses();
-      await yieldToSupervisor(runtime);
+      yield* Effect.yieldNow;
 
-      await expect(
-        runtime.runPromise(
-          supervisor.captureProfile({
-            _tag: "HeapSnapshot",
-            directory: "/diagnostics",
-          }),
-        ),
-      ).rejects.toMatchObject({
-        operation: "capture daemon profile",
-        cause: "Profile response stream closed",
-      });
-    });
+      const error = yield* supervisor
+        .captureProfile({
+          _tag: "HeapSnapshot",
+          directory: "/diagnostics",
+        })
+        .pipe(Effect.flip);
+
+      assert.strictEqual(error.operation, "capture daemon profile");
+      assert.strictEqual(error.cause, "Profile response stream closed");
+    }).pipe(Effect.provide(supervisorTestLayer(options({ spawn: () => child }))));
   });
 
-  it("rejects oversized profile responses", async () => {
+  it.live("rejects oversized profile responses", () => {
     const child = new FakeChild();
-    child.onSend = (message) =>
+    child.onSend = (request) =>
       Effect.sync(() => {
-        const request = Schema.decodeUnknownSync(ProcessProfileRequest)(message);
         queueMicrotask(() =>
           child.respond({
             _tag: "ProcessProfileFailed",
@@ -100,60 +89,57 @@ describe("EngineSupervisor", () => {
         );
       });
 
-    await withSupervisor(options({ spawn: () => child }), async (runtime, supervisor) => {
-      await runtime.runPromise(supervisor.start);
+    return Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      yield* supervisor.start;
 
-      await expect(
-        runtime.runPromise(
-          supervisor.captureProfile({
-            _tag: "HeapSnapshot",
-            directory: "/diagnostics",
-          }),
-        ),
-      ).rejects.toMatchObject({
-        operation: "capture daemon profile",
-        cause: "Profile response stream closed",
-      });
-    });
+      const error = yield* supervisor
+        .captureProfile({
+          _tag: "HeapSnapshot",
+          directory: "/diagnostics",
+        })
+        .pipe(Effect.flip);
+
+      assert.strictEqual(error.operation, "capture daemon profile");
+      assert.strictEqual(error.cause, "Profile response stream closed");
+    }).pipe(Effect.provide(supervisorTestLayer(options({ spawn: () => child }))));
   });
 
-  it("gives each serialized profile capture its full timeout", async () => {
+  it.live("gives each serialized profile capture its full timeout", () => {
     const child = new FakeChild();
-    child.onSend = (message) =>
+    child.onSend = (request) =>
       Effect.sleep("600 millis").pipe(
         Effect.andThen(
-          Effect.sync(() => {
-            const request = Schema.decodeUnknownSync(ProcessProfileRequest)(message);
+          Effect.sync(() =>
             child.respond({
               _tag: "ProcessProfileCompleted",
               requestId: request.requestId,
               path: `/diagnostics/${request.requestId}.cpuprofile`,
-            });
-          }),
+            }),
+          ),
         ),
       );
+    const input = {
+      _tag: "CpuProfile" as const,
+      directory: "/diagnostics",
+      durationMillis: 0,
+    };
 
-    await withSupervisor(
-      options({ profileCaptureTimeout: "1 second", spawn: () => child }),
-      async (runtime, supervisor) => {
-        await runtime.runPromise(supervisor.start);
-        const input = {
-          _tag: "CpuProfile" as const,
-          directory: "/diagnostics",
-          durationMillis: 0,
-        };
+    return Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      yield* supervisor.start;
 
-        const paths = await Promise.all([
-          runtime.runPromise(supervisor.captureProfile(input)),
-          runtime.runPromise(supervisor.captureProfile(input)),
-        ]);
+      const paths = yield* Effect.all([supervisor.captureProfile(input), supervisor.captureProfile(input)], {
+        concurrency: "unbounded",
+      });
 
-        expect(paths).toEqual(["/diagnostics/1234:0.cpuprofile", "/diagnostics/1234:1.cpuprofile"]);
-      },
+      assert.deepStrictEqual(paths, ["/diagnostics/1234:0.cpuprofile", "/diagnostics/1234:1.cpuprofile"]);
+    }).pipe(
+      Effect.provide(supervisorTestLayer(options({ profileCaptureTimeout: "1 second", spawn: () => child }))),
     );
   });
 
-  it("fails profile capture when the request write fails", async () => {
+  it.live("fails profile capture when the request write fails", () => {
     const child = new FakeChild();
     child.onSend = () =>
       Effect.fail(
@@ -165,19 +151,17 @@ describe("EngineSupervisor", () => {
         }),
       );
 
-    await withSupervisor(options({ spawn: () => child }), async (runtime, supervisor) => {
-      await runtime.runPromise(supervisor.start);
-      const exit = await runtime.runPromiseExit(
-        supervisor.captureProfile({
+    return Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      yield* supervisor.start;
+      const error = yield* supervisor
+        .captureProfile({
           _tag: "HeapSnapshot",
           directory: "/diagnostics",
-        }),
-      );
+        })
+        .pipe(Effect.flip);
 
-      const failure = Exit.isFailure(exit)
-        ? Option.getOrUndefined(Cause.findErrorOption(exit.cause))
-        : undefined;
-      expect(failure?.cause).toBe("Profile request stream closed");
-    });
+      assert.strictEqual(error.cause, "Profile request stream closed");
+    }).pipe(Effect.provide(supervisorTestLayer(options({ spawn: () => child }))));
   });
 });

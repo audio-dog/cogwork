@@ -1,14 +1,8 @@
-import { describe, expect, it, vi } from "@effect/vitest";
-import { Effect, Logger, PlatformError } from "effect";
+import { assert, describe, it, vi } from "@effect/vitest";
+import { Effect, Logger, PlatformError, SubscriptionRef } from "effect";
 
-import {
-  currentStatus,
-  FakeChild,
-  options,
-  type SpawnChild,
-  withSupervisor,
-  yieldToSupervisor,
-} from "./engine-supervisor-fixtures";
+import { EngineSupervisor } from "./engine-supervisor";
+import { FakeChild, options, type SpawnChild, supervisorTestLayer } from "./engine-supervisor-fixtures";
 
 class ShutdownOutputChild extends FakeChild {
   protected override beforeKill() {
@@ -18,54 +12,57 @@ class ShutdownOutputChild extends FakeChild {
 }
 
 describe("EngineSupervisor", () => {
-  it("escalates to SIGKILL and finishes when the child never exits", async () => {
+  it.live("escalates to SIGKILL and finishes when the child never exits", () => {
     const child = new FakeChild(null);
 
-    await withSupervisor(options({ spawn: () => child }), async (runtime, supervisor) => {
-      await runtime.runPromise(supervisor.start);
-      await yieldToSupervisor(runtime);
-      await runtime.runPromise(supervisor.stop);
+    return Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      yield* supervisor.start;
+      yield* Effect.yieldNow;
+      yield* supervisor.stop;
 
-      expect(child.signals).toEqual(["SIGTERM", "SIGKILL"]);
-      expect(child.killOptions).toEqual([{ killSignal: "SIGTERM", forceKillAfter: 0 }]);
-      expect(child.unrefCount).toBe(1);
-      expect(await currentStatus(runtime, supervisor)).toBe("stopped");
-    });
+      assert.deepStrictEqual(child.signals, ["SIGTERM", "SIGKILL"]);
+      assert.deepStrictEqual(child.killOptions, [{ killSignal: "SIGTERM", forceKillAfter: 0 }]);
+      assert.strictEqual(child.unrefCount, 1);
+      assert.strictEqual(yield* SubscriptionRef.get(supervisor.status), "stopped");
+    }).pipe(Effect.provide(supervisorTestLayer(options({ spawn: () => child }))));
   });
 
-  it("leaves an adopted engine running on stop", async () => {
+  it.live("leaves an adopted engine running on stop", () => {
     const spawn = vi.fn<SpawnChild>(() => new FakeChild());
 
-    await withSupervisor(
-      options({ probe: () => Effect.succeed(true), spawn }),
-      async (runtime, supervisor) => {
-        await runtime.runPromise(supervisor.start);
-        await runtime.runPromise(supervisor.stop);
+    return Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      yield* supervisor.start;
+      yield* supervisor.stop;
 
-        expect(spawn).not.toHaveBeenCalled();
-        expect(await currentStatus(runtime, supervisor)).toBe("stopped");
-      },
-    );
+      assert.lengthOf(spawn.mock.calls, 0);
+      assert.strictEqual(yield* SubscriptionRef.get(supervisor.status), "stopped");
+    }).pipe(Effect.provide(supervisorTestLayer(options({ probe: () => Effect.succeed(true), spawn }))));
   });
 
-  it("logs output flushed while stopping the child", async () => {
+  it.live("logs output flushed while stopping the child", () => {
     const child = new ShutdownOutputChild();
     const entries: unknown[] = [];
     const capture = Logger.make(({ message }) => entries.push(message));
 
-    await withSupervisor(
-      options({ spawn: () => child }),
-      async (runtime, supervisor) => {
-        await runtime.runPromise(supervisor.start);
-        await runtime.runPromise(supervisor.stop);
+    return Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      yield* supervisor.start;
+      yield* supervisor.stop;
 
-        expect(entries).toContainEqual(["Engine output", { line: "shutdown diagnostic", stream: "stderr" }]);
-      },
-      Logger.layer([capture], { mergeWithExisting: false }),
+      assert.deepInclude(entries, ["Engine output", { line: "shutdown diagnostic", stream: "stderr" }]);
+    }).pipe(
+      Effect.provide(
+        supervisorTestLayer(
+          options({ spawn: () => child }),
+          Logger.layer([capture], { mergeWithExisting: false }),
+        ),
+      ),
     );
   });
 
-  it("finishes cleanup when stopping the child fails", async () => {
+  it.live("finishes cleanup when stopping the child fails", () => {
     const failure = PlatformError.systemError({
       module: "ChildProcess",
       method: "kill",
@@ -75,17 +72,21 @@ describe("EngineSupervisor", () => {
     const entries: unknown[] = [];
     const capture = Logger.make(({ message }) => entries.push(message));
 
-    await withSupervisor(
-      options({ spawn: () => child }),
-      async (runtime, supervisor) => {
-        await runtime.runPromise(supervisor.start);
-        await runtime.runPromise(supervisor.stop.pipe(Effect.timeout("1 second")));
+    return Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      yield* supervisor.start;
+      yield* supervisor.stop.pipe(Effect.timeout("1 second"));
 
-        expect(child.unrefCount).toBe(1);
-        expect(entries).toContainEqual(["Engine output", { line: "shutdown diagnostic", stream: "stderr" }]);
-        expect(await currentStatus(runtime, supervisor)).toBe("stopped");
-      },
-      Logger.layer([capture], { mergeWithExisting: false }),
+      assert.strictEqual(child.unrefCount, 1);
+      assert.deepInclude(entries, ["Engine output", { line: "shutdown diagnostic", stream: "stderr" }]);
+      assert.strictEqual(yield* SubscriptionRef.get(supervisor.status), "stopped");
+    }).pipe(
+      Effect.provide(
+        supervisorTestLayer(
+          options({ spawn: () => child }),
+          Logger.layer([capture], { mergeWithExisting: false }),
+        ),
+      ),
     );
   });
 });

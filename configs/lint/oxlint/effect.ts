@@ -99,7 +99,13 @@ const notYetPassing = {
   "typescript/unbound-method": "off",
 } as const;
 
-const effectRules = [...Object.keys(strict.rules ?? {}), ...Object.keys(severityFromTsconfig)];
+const effectSeverity = { ...strict.rules, ...severityFromTsconfig };
+
+const effectRules = Object.keys(effectSeverity);
+
+export const effectStrictRules = Object.fromEntries(
+  Object.entries(effectSeverity).filter(([rule]) => rule in notYetPassing),
+);
 
 export default defineConfig({
   extends: [strict],

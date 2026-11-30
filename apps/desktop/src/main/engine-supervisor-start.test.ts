@@ -1,5 +1,5 @@
-import { assert, describe, expect, it, vi } from "@effect/vitest";
-import { Cause, Deferred, Effect, Exit, SubscriptionRef } from "effect";
+import { assert, describe, it, vi } from "@effect/vitest";
+import { Cause, Context, Deferred, Effect, Exit, Fiber, Layer, Scope, SubscriptionRef } from "effect";
 import * as ChildProcess from "effect/process/ChildProcess";
 
 import { EngineSupervisor } from "./engine-supervisor";
@@ -7,106 +7,98 @@ import {
   collectStatuses,
   command,
   crashChild,
-  currentStatus,
   FakeChild,
   options,
   type SpawnChild,
   supervisorTestLayer,
-  withSupervisor,
-  yieldToSupervisor,
 } from "./engine-supervisor-fixtures";
 import { DaemonReachabilityError } from "./wait-for-socket";
 
 describe("EngineSupervisor", () => {
-  it("settles startup interruption when the runtime drains", async () => {
-    const probing = Promise.withResolvers<void>();
+  it.live("settles startup interruption when the runtime drains", () => {
+    const probing = Deferred.makeUnsafe<void>();
+    const supervisorOptions = options({
+      spawn: () => new FakeChild(),
+      probe: () => Deferred.succeed(probing, undefined).pipe(Effect.andThen(Effect.never)),
+    });
 
-    await withSupervisor(
-      options({
-        spawn: () => new FakeChild(),
-        probe: () =>
-          Effect.promise(() => {
-            probing.resolve();
-            return Promise.withResolvers<boolean>().promise;
-          }),
-      }),
-      async (runtime, supervisor) => {
-        const starting = runtime.runPromiseExit(supervisor.start);
-        await probing.promise;
-        await runtime.dispose();
-        const exit = await starting;
+    return Effect.gen(function* () {
+      const scope = yield* Scope.make();
+      const context = yield* Layer.buildWithScope(supervisorTestLayer(supervisorOptions), scope);
+      const supervisor = Context.get(context, EngineSupervisor);
+      const starting = yield* supervisor.start.pipe(Effect.forkIn(scope, { startImmediately: true }));
+      yield* Deferred.await(probing);
+      yield* Scope.close(scope, Exit.void);
+      const exit = yield* Fiber.await(starting);
 
-        expect(Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause)).toBe(true);
-      },
-    );
-  });
-
-  it("adopts an existing daemon without spawning", async () => {
-    const spawn = vi.fn<SpawnChild>(() => new FakeChild());
-
-    await withSupervisor(
-      options({ probe: () => Effect.succeed(true), spawn }),
-      async (runtime, supervisor) => {
-        await runtime.runPromise(supervisor.start);
-
-        expect(spawn).not.toHaveBeenCalled();
-        expect(await currentStatus(runtime, supervisor)).toBe("adopted");
-      },
-    );
-  });
-
-  it("publishes starting and running status changes", async () => {
-    await withSupervisor(options({ spawn: () => new FakeChild() }), async (runtime, supervisor) => {
-      const statuses = collectStatuses(runtime, supervisor, 3);
-
-      await runtime.runPromise(supervisor.start);
-
-      expect(await statuses).toEqual(["stopped", "starting", "running"]);
+      assert.isTrue(Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause));
     });
   });
 
-  it("spawns the resolved command through ChildProcessSpawner", async () => {
+  it.live("adopts an existing daemon without spawning", () => {
+    const spawn = vi.fn<SpawnChild>(() => new FakeChild());
+
+    return Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      yield* supervisor.start;
+
+      assert.lengthOf(spawn.mock.calls, 0);
+      assert.strictEqual(yield* SubscriptionRef.get(supervisor.status), "adopted");
+    }).pipe(Effect.provide(supervisorTestLayer(options({ probe: () => Effect.succeed(true), spawn }))));
+  });
+
+  it.live("publishes starting and running status changes", () =>
+    Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      const statuses = yield* collectStatuses(supervisor, 3);
+
+      yield* supervisor.start;
+
+      assert.deepStrictEqual(yield* Fiber.join(statuses), ["stopped", "starting", "running"]);
+    }).pipe(Effect.provide(supervisorTestLayer(options({ spawn: () => new FakeChild() })))),
+  );
+
+  it.live("spawns the resolved command through ChildProcessSpawner", () => {
     const child = new FakeChild();
     const environment = { PATH: "/home/test/.local/bin:/usr/bin", KEEP: "yes" };
     const spawn = vi.fn<SpawnChild>(() => child);
 
-    await withSupervisor(options({ environment, spawn }), async (runtime, supervisor) => {
-      await runtime.runPromise(supervisor.start);
+    return Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      yield* supervisor.start;
 
-      expect(spawn).toHaveBeenCalledOnce();
+      assert.lengthOf(spawn.mock.calls, 1);
       const spawned = spawn.mock.calls[0]?.[0];
-      expect(spawned && ChildProcess.isStandardCommand(spawned)).toBe(true);
-      if (!spawned || !ChildProcess.isStandardCommand(spawned)) return;
-      expect(spawned.command).toBe(command.command);
-      expect(spawned.args).toEqual(command.args);
-      expect(spawned.options).toMatchObject({
+      assert(spawned && ChildProcess.isStandardCommand(spawned));
+      assert.strictEqual(spawned.command, command.command);
+      assert.deepStrictEqual(spawned.args, command.args);
+      assert.deepInclude(spawned.options, {
         cwd: command.cwd,
         env: { ...environment, COGWORK_PROFILE_FD_TRANSPORT: "1" },
         extendEnv: false,
         forceKillAfter: 0,
         stdin: "ignore",
       });
-    });
+    }).pipe(Effect.provide(supervisorTestLayer(options({ environment, spawn }))));
   });
 
-  it("stays starting until the socket is reachable", async () => {
-    const reachable = Promise.withResolvers<void>();
+  it.live("stays starting until the socket is reachable", () => {
+    const reachable = Deferred.makeUnsafe<void>();
+    const supervisorOptions = options({
+      spawn: () => new FakeChild(),
+      awaitReachable: () => Deferred.await(reachable),
+    });
 
-    await withSupervisor(
-      options({
-        spawn: () => new FakeChild(),
-        awaitReachable: () => Effect.promise(() => reachable.promise),
-      }),
-      async (runtime, supervisor) => {
-        await runtime.runPromise(supervisor.start);
-        expect(await currentStatus(runtime, supervisor)).toBe("starting");
+    return Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      yield* supervisor.start;
+      assert.strictEqual(yield* SubscriptionRef.get(supervisor.status), "starting");
 
-        reachable.resolve();
-        await yieldToSupervisor(runtime);
+      yield* Deferred.succeed(reachable, undefined);
+      yield* Effect.yieldNow;
 
-        expect(await currentStatus(runtime, supervisor)).toBe("running");
-      },
-    );
+      assert.strictEqual(yield* SubscriptionRef.get(supervisor.status), "running");
+    }).pipe(Effect.provide(supervisorTestLayer(supervisorOptions)));
   });
 
   it.live("reports failed when the daemon does not become reachable", () => {

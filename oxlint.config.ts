@@ -1,7 +1,7 @@
 import { defineConfig } from "oxlint";
 
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
-import effect from "./configs/lint/oxlint/effect.ts";
+import effect, { effectStrictRules } from "./configs/lint/oxlint/effect.ts";
 import shekohex from "./configs/lint/oxlint/shekohex.ts";
 
 const useEffectMessage =
@@ -167,6 +167,17 @@ export default defineConfig({
         "vitest/no-focused-tests": "error",
         "vitest/no-disabled-tests": "error",
       },
+    },
+    {
+      files: [
+        "apps/desktop/src/main/engine-supervisor-fixtures.ts",
+        "apps/desktop/src/main/engine-supervisor-output.test.ts",
+        "apps/desktop/src/main/engine-supervisor-profile.test.ts",
+        "apps/desktop/src/main/engine-supervisor-restart.test.ts",
+        "apps/desktop/src/main/engine-supervisor-start.test.ts",
+        "apps/desktop/src/main/engine-supervisor-stop.test.ts",
+      ],
+      rules: effectStrictRules,
     },
   ],
 });
