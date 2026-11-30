@@ -1,0 +1,94 @@
+apps/desktop/src/renderer/src/components/attention-board-parked.tsx
+  h_46518a29d4dd91 36,87
+apps/desktop/src/renderer/src/features/attention-session.tsx
+  h_46518a29d4dd91 251
+apps/desktop/src/renderer/src/features/workflow-parks.ts
+  h_46518a29d4dd91 28-29,191-195
+packages/contracts/GLOSSARY-human-touchpoints.md
+  h_46518a29d4dd91 14
+packages/contracts/src/coordination.ts
+  h_46518a29d4dd91 163
+packages/engine/GLOSSARY-runs.md
+  h_46518a29d4dd91 34
+packages/engine/operating-instructions/follow-up-agent/INSTRUCTIONS.md
+  h_46518a29d4dd91 39-41,46,50,93,104-105,110-117,122,124,136,138,140
+packages/engine/src/commands.ts
+  h_46518a29d4dd91 191
+packages/engine/src/coordination-contract.ts
+  h_46518a29d4dd91 14,44-47,49,54,56
+packages/engine/src/coordination-fold.test.ts
+  h_46518a29d4dd91 64,78,80,83-91,93,98-148,170,195,262
+packages/engine/src/coordination.ts
+  h_46518a29d4dd91 18,26,50-51,69-74,85-86,89-90,138-139,174-180,183,247-248,346-348
+packages/engine/src/daemon-engine.ts
+  h_46518a29d4dd91 261
+packages/engine/src/granola-source-fixtures.ts
+  h_46518a29d4dd91 1-185
+packages/engine/src/granola-source.test.ts
+  h_46518a29d4dd91 1,10,12-23
+packages/engine/src/park-notice.test.ts
+  h_46518a29d4dd91 108
+packages/engine/src/park-notice.ts
+  h_46518a29d4dd91 23,28
+packages/engine/src/run-completion.test.ts
+  h_46518a29d4dd91 1-7,11-19,21,29,34-38,64-143
+packages/engine/src/run-completion.ts
+  h_46518a29d4dd91 1-8,11-12,14,22-29,33-36,38-42,56-57,63,65-100
+packages/engine/src/run-control.test.ts
+  h_46518a29d4dd91 1,24,44,61,66,71,76,93,108,130,142
+packages/engine/src/run-control.ts
+  h_46518a29d4dd91 12-14,18,23,43,46-49,56-60,68,81,90
+packages/engine/src/run-preparation.test.ts
+  h_46518a29d4dd91 181
+packages/engine/src/tools/file-diff-feed-lifecycle.test.ts
+  h_46518a29d4dd91 7,22,26,34,167-206
+packages/engine/src/tools/file-diff-feed.ts
+  h_46518a29d4dd91 16,50,398-411,459,465
+packages/engine/src/tools/file-diff-fixtures.ts
+  h_46518a29d4dd91 76-81,128-139,233,246
+packages/engine/src/tools/owned-tools-fixtures.ts
+  h_46518a29d4dd91 1-29
+packages/engine/src/tools/owned-tools-search.test.ts
+  h_46518a29d4dd91 1-448
+packages/engine/src/tools/owned-tools.test.ts
+  h_46518a29d4dd91 18-19
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  h_46518a29d4dd91 1-66
+packages/engine/src/trigger-observation-eligible.test.ts
+  h_46518a29d4dd91 141,316,413
+packages/engine/src/trigger-observation-fixtures.ts
+  h_46518a29d4dd91 264
+packages/engine/src/trigger-observation-sweep.test.ts
+  h_46518a29d4dd91 133
+packages/engine/src/workflow-action-plan-fixtures.ts
+  h_46518a29d4dd91 275
+packages/engine/src/workflow-actions-issue.test.ts
+  h_46518a29d4dd91 126
+packages/engine/src/workflow-attention.test.ts
+  h_46518a29d4dd91 75
+packages/engine/src/workflow-attention.ts
+  h_46518a29d4dd91 39,67-68
+packages/engine/src/workflow-run-attempts.ts
+  h_46518a29d4dd91 26-33,41,55-59,156,163,223-226,237-240,253,307,312-317,324-333,346-347,349-358,360-362,402
+packages/engine/src/workflow-run-cancel.test.ts
+  h_46518a29d4dd91 1-130
+packages/engine/src/workflow-run-fixtures.ts
+  h_46518a29d4dd91 12,31,76,86,97,155
+packages/engine/src/workflow-run-pending-plan.ts
+  h_46518a29d4dd91 174,183-185
+packages/engine/src/workflow-run-settlement.test.ts
+  h_46518a29d4dd91 191,205-210
+packages/engine/src/workflow-run.ts
+  h_46518a29d4dd91 5,34-35,54,97,119-139,146,178,320-322,362-370,372-374
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "297c575785c224b7ab4595360a731b1ad2a6f262",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
