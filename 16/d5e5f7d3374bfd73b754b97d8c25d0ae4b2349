@@ -1,0 +1,25 @@
+packages/codex-cli/GLOSSARY.md
+  s_488f20fd40f0cf::t_f5c2a2ceae649b 51-52,64-80
+packages/codex-cli/src/harness-configuration.test.ts
+  s_488f20fd40f0cf::t_e7817cd5c6eb5d 108,310,315-325,328-332
+packages/codex-cli/src/harness-fixtures.ts
+  s_488f20fd40f0cf::t_0ca4bb5c4cd335 89-90,96-104,107-108,142,159,172-176
+packages/codex-cli/src/harness.ts
+  s_488f20fd40f0cf::t_df65896c5327f0 346,370
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "16d5e5f7d3374bfd73b754b97d8c25d0ae4b2349",
+  "prompts": {},
+  "sessions": {
+    "s_488f20fd40f0cf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5bb063b6-c5f1-49e3-9a6f-682523275f10",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
