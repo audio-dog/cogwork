@@ -1,0 +1,193 @@
+CODING_STANDARDS.md
+  s_b87b1df168a3cc::t_720a60c6bdd996 22-23,34-35
+apps/cli/src/ledger-rows.ts
+  s_b87b1df168a3cc::t_73ec671f13e606 1-204
+apps/cli/src/ledger.test.ts
+  s_b87b1df168a3cc::t_45eb48e1e54a70 3,31,385-431
+apps/cli/src/ledger.ts
+  s_b87b1df168a3cc::t_e84298b0013a08 8,12,15-29,39-62,71-72,74,500-536
+apps/cli/src/start-over-command.test.ts
+  s_b87b1df168a3cc::t_4ec273b0477e35 1,15-19,28,37-44,47,51-52,55
+apps/cli/src/start-over-command.ts
+  s_b87b1df168a3cc::t_664984b1de1af1 6,45-52,54,57,60,63,65,77-80
+apps/desktop/src/renderer/src/components/feed.tsx
+  s_b87b1df168a3cc::t_4f50b2b5387b66 3,8,12-13,26,232-297,389,396,407,414,453,455,478
+apps/desktop/src/renderer/src/components/item-tab.tsx
+  s_b87b1df168a3cc::t_b88d285aaef108 10,15,28,51,98,107,143,307-318,446,517,540-544
+apps/desktop/src/renderer/src/components/theme-provider.tsx
+  s_b87b1df168a3cc::t_81e1bbbb19502b 1,115,148,177
+apps/desktop/src/renderer/src/features/configuration-picture.test.ts
+  s_b87b1df168a3cc::t_24fe984d7aa69e 64
+apps/desktop/src/renderer/src/features/feed.test.ts
+  s_b87b1df168a3cc::t_8229978f6d1ee2 14,60,78-105
+apps/desktop/src/renderer/src/features/feed.ts
+  s_b87b1df168a3cc::t_bd6c17aed5d663 7,22-23,28-30,121-126,130-135
+apps/desktop/src/renderer/src/features/item-tab.test.ts
+  s_b87b1df168a3cc::t_9c805ffe3c50b6 1-11,15,89-136
+apps/desktop/src/renderer/src/features/item-tab.ts
+  s_b87b1df168a3cc::t_2f594634089bb7 1-12,15,17,119-140
+apps/desktop/src/renderer/src/features/run-status.test.ts
+  s_b87b1df168a3cc::t_f620fa447d769e 7
+apps/desktop/src/renderer/src/features/run-status.ts
+  s_b87b1df168a3cc::t_12d230a34ae666 6
+apps/desktop/src/renderer/src/features/run-transcript.test.ts
+  s_b87b1df168a3cc::t_6c33c289b2185a 223
+apps/desktop/src/renderer/src/features/run-transcript.ts
+  s_b87b1df168a3cc::t_7ea63cfd1735ad 278
+apps/desktop/src/renderer/src/features/workflow-parks.ts
+  s_b87b1df168a3cc::t_d99d222b70e7fd 1-7,204-220
+configs/lint/oxlint-plugin/index.ts
+  s_b87b1df168a3cc::t_63b11d45bdb7f8 3,5-6,10-15
+configs/lint/oxlint-plugin/rules/no-bare-exit-failure.ts
+  s_b87b1df168a3cc::t_4d5af5e59cce32 1-55
+configs/lint/oxlint-plugin/rules/no-native-button-mismatch.ts
+  s_b87b1df168a3cc::t_ca57fb9b516f36 1,9-10,12,22-124,127-157,159
+configs/lint/oxlint-plugin/rules/no-select-without-items.ts
+  s_b87b1df168a3cc::t_1b3734006b58ac 1-61
+configs/lint/tests/fixtures/no-native-button-mismatch-button/invalid-example.tsx
+  s_b87b1df168a3cc::t_dbac97f5cda80b 1-6
+configs/lint/tests/fixtures/no-native-button-mismatch-button/valid-example.tsx
+  s_b87b1df168a3cc::t_9a7db4d4e3fd3c 1-9
+configs/lint/tests/fixtures/no-use-effect-member/invalid-example.ts
+  s_b87b1df168a3cc::t_bff15745b68d9f 1-5
+configs/lint/tests/fixtures/no-use-effect-member/valid-example.ts
+  s_b87b1df168a3cc::t_4eb6822abfbcaf 1-3
+configs/lint/tests/fixtures/no-use-effect/invalid-example.ts
+  s_b87b1df168a3cc::t_51e526f8b97505 1-2
+configs/lint/tests/react-lint-scope.test.mjs
+  s_b87b1df168a3cc::t_b1958f950f2e9b 7,10-12
+configs/lint/tests/rules.test.mjs
+  s_b87b1df168a3cc::t_c3f0f1aadaf1f3 188,233,241,255-319,327-330,333,335-346,351-352,363-367,380,388-392
+oxlint.config.ts
+  s_b87b1df168a3cc::t_b2c5ab28e584d8 3-5,17,19-30,43-60
+packages/contracts/GLOSSARY-harness-contract.md
+  s_b87b1df168a3cc::t_69430df80941f6 49
+packages/contracts/GLOSSARY-runs.md
+  s_b87b1df168a3cc::t_d974ddc5625e1e 13-15,35
+packages/contracts/src/board.test.ts
+  s_b87b1df168a3cc::t_bb8f2e4b1a185b 327-328
+packages/contracts/src/board.ts
+  s_b87b1df168a3cc::t_f1b03481c16a1d 35
+packages/contracts/src/daemon-event.ts
+  s_b87b1df168a3cc::t_e062382add3f8a 36,42-46,50-56
+packages/contracts/src/rpc.ts
+  s_b87b1df168a3cc::t_32267544b90ea4 124-137,215
+packages/cursor-acp/src/fixtures/fake-cursor-agent.mjs
+  s_b87b1df168a3cc::t_fab805865d147d 1,6-9
+packages/cursor-acp/src/harness-registry.test.ts
+  s_b87b1df168a3cc::t_e97d08fa0c8be6 3,7,9,15-33,71-95
+packages/cursor-acp/src/harness.ts
+  s_b87b1df168a3cc::t_bb2d8615a098b6 13,15,18,41,399-412
+packages/engine/GLOSSARY-adapters.md
+  s_b87b1df168a3cc::t_122f57662acc10 10
+packages/engine/GLOSSARY-runs.md
+  s_b87b1df168a3cc::t_279dbae080c196 18
+packages/engine/src/daemon-composition-watch-events.test.ts
+  s_b87b1df168a3cc::t_dee492d0a24610 83
+packages/engine/src/daemon-handlers.ts
+  s_b87b1df168a3cc::t_56010b4fdcd162 47,144
+packages/engine/src/event-publisher.test.ts
+  s_b87b1df168a3cc::t_fbba3b645fa7e3 58,132
+packages/engine/src/event-publisher.ts
+  s_b87b1df168a3cc::t_b53e11607f4cf3 110
+packages/engine/src/github/host.test.ts
+  s_b87b1df168a3cc::t_6430839d13b677 164,189
+packages/engine/src/github/host.ts
+  s_b87b1df168a3cc::t_f12eecab14cd96 17,21,194-202,206-213,215
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_b87b1df168a3cc::t_364a86de954783 429,462
+packages/engine/src/issue-tracker-router.test.ts
+  s_b87b1df168a3cc::t_d6c86dadb83330 186,191-213,246,250-272
+packages/engine/src/issue-tracker-router.ts
+  s_b87b1df168a3cc::t_d7d174efa6371a 16-17
+packages/engine/src/issue-tracker.ts
+  s_b87b1df168a3cc::t_505b7f24eba052 38-54,156-159,161
+packages/engine/src/linear/host.test.ts
+  s_b87b1df168a3cc::t_72559737f34a13 1,12,108,110,125-175
+packages/engine/src/linear/host.ts
+  s_b87b1df168a3cc::t_c4920af7c72ce5 17-19,144-145,148,154-177,182-191,194,249-260
+packages/engine/src/operation-result.test.ts
+  s_b87b1df168a3cc::t_b22b5c7f34f110 1-129
+packages/engine/src/operation-result.ts
+  s_b87b1df168a3cc::t_7d8702fa417927 2,5,10,18-19,41-82,86,88-91,111-118,120-123,138-139,147-149
+packages/engine/src/provider-trigger-source.ts
+  s_b87b1df168a3cc::t_afebc03af7181e 228-229,232,236,250,252,254-256,278-279,281-283
+packages/engine/src/run-ledger.test.ts
+  s_b87b1df168a3cc::t_dd61052a9d839a 10,18,231-265
+packages/engine/src/run-ledger.ts
+  s_b87b1df168a3cc::t_b6dd5ae1bdc42a 41-42,49-50,226-231,276-291,397-402
+packages/engine/src/start-over.test.ts
+  s_b87b1df168a3cc::t_17e3bbafc2c7ad 10,12-13,16,19-22,53-85,106,142,152-153,196-245
+packages/engine/src/start-over.ts
+  s_b87b1df168a3cc::t_b53bef52d2f5ec 1-9,11,15-16,29-64,69-76,80-136
+packages/engine/src/tracker-trigger-source.test.ts
+  s_b87b1df168a3cc::t_67da33aae44f50 20-25,52,94-99,105-110,113,289-290,293,350-352,375-415
+packages/engine/src/tracker-trigger-source.ts
+  s_b87b1df168a3cc::t_fe4dea495045da 6-11,34-40,86-87,110,188,195-196,198-202,207-209,215-227,232-233,239,241-242,247,275-276
+packages/engine/src/trigger-observation-admission.ts
+  s_b87b1df168a3cc::t_07acf4bafe26b9 7,29-39,62,67
+packages/engine/src/trigger-observation-fixtures.ts
+  s_b87b1df168a3cc::t_9ce76e160b77ab 161,190
+packages/engine/src/trigger-observation-sources.test.ts
+  s_b87b1df168a3cc::t_755f73717e8154 3,8-9,14,26-28,45,227-230,367-458
+packages/engine/src/trigger-observation-subscriptions.ts
+  s_b87b1df168a3cc::t_e1f7ecb796bb3e 7-9,11
+packages/engine/src/trigger-observation-waiting.test.ts
+  s_b87b1df168a3cc::t_9a2ac05dd5fc38 1-87
+packages/engine/src/trigger-observation.ts
+  s_b87b1df168a3cc::t_ccf447fcb7057a 10,33-34,38,44,86,94-102,147-156,230-232,238,435,447-452,474-475,479-483,495
+packages/engine/src/trigger-source.ts
+  s_b87b1df168a3cc::t_739465a5b89f71 99-100,121,154,161
+packages/engine/src/workflow-run-access.ts
+  s_b3b5971ea6e327::t_346d3be98a4822 1-25
+packages/engine/src/workflow-run-admission.ts
+  s_873be3080672a0::t_f1886960fd9e38 1-7,64-75
+packages/engine/src/workflow-run-attempts.ts
+  s_b87b1df168a3cc::t_67abe18ff69264 19,273-283,427
+packages/engine/src/workflow-run-retry.test.ts
+  s_b87b1df168a3cc::t_e2d8df865eab6c 1,46-64,300-342
+packages/engine/src/workflow-run.ts
+  s_873be3080672a0::t_3b5723d39c9fff 27-28,50-51,93,253-256,283,289,293-295,303-304,311
+packages/ui/src/components/code-block.tsx
+  s_b87b1df168a3cc::t_66b69b452cb1c1 4
+packages/ui/src/components/combobox.tsx
+  s_b87b1df168a3cc::t_096044d7dc1237 6
+packages/ui/src/components/sidebar.tsx
+  s_b87b1df168a3cc::t_f2893e3ab16217 7,86
+packages/ui/src/components/toggle-group.tsx
+  s_b87b1df168a3cc::t_f303888f9ed9b1 6
+packages/ui/src/hooks/use-mobile.ts
+  s_b87b1df168a3cc::t_c4a0479d1953a3 1,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "86e92fec0f09586f273256becab17d20f7c0a3b4",
+  "prompts": {},
+  "sessions": {
+    "s_873be3080672a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e985e17-9d21-4e23-b346-e69e2e3f6e38",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b3b5971ea6e327": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c0b5b541-b032-488c-9741-4417569e2963",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b87b1df168a3cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3ad06d00-0a1f-4fef-9a8c-6b7b63a6f916",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
