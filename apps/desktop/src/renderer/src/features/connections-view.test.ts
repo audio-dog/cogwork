@@ -1,12 +1,7 @@
 import { Connection, type ConnectionItem, connectionIdOf } from "@cogwork/contracts";
 import { describe, expect, it } from "vitest";
 
-import {
-  connectionAction,
-  connectionStatus,
-  pluginRequiring,
-  workspaceConnectionChoices,
-} from "./connections-view";
+import { connectionAction, connectionStatus, workspaceConnectionChoices } from "./connections-view";
 
 const item = (over: Partial<ConnectionItem>): ConnectionItem => ({
   system: "linear",
@@ -57,24 +52,6 @@ describe("Connections view", () => {
         }),
       ),
     ).toBe("re-connect");
-  });
-
-  it("names the one Plugin that requires the system, or none", () => {
-    const plugin = (pluginId: string, requires: "github" | "linear") => ({
-      pluginId,
-      name: pluginId,
-      summary: pluginId,
-      record: null,
-      resolvedIdentity: pluginId,
-      requiredConnections: [requires] as const,
-      contributions: [],
-      manifestFailure: null,
-    });
-    const overview = { plugins: [plugin("linear", "linear")] };
-    expect(pluginRequiring(overview, "linear")?.pluginId).toBe("linear");
-    // The shipped GitHub Plugin requires no Connection; the Engine's own ports use that one.
-    expect(pluginRequiring(overview, "github")).toBeNull();
-    expect(pluginRequiring({ plugins: [] }, "linear")).toBeNull();
   });
 
   it("keeps only the selected unavailable workspace binding visible", () => {

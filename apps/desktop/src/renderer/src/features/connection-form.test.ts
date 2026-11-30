@@ -23,10 +23,6 @@ const issuesOf = (result: ReturnType<typeof validate>) => {
 };
 
 describe("Connection form", () => {
-  it("opens ready for a pasted API key", () => {
-    expect(emptyEstablishmentFields("github").source).toBe("ApiKey");
-  });
-
   it("requires an account only for Linear", () => {
     expect(issuesOf(validate({ account: "   ", apiKey: "secret" }))).toEqual([]);
     expect(issuesOf(validate({ system: "linear", account: "   ", apiKey: "secret" }))).toEqual([

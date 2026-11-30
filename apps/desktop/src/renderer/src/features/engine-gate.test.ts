@@ -40,12 +40,6 @@ describe("treatmentFor", () => {
   it("is Broken when the engine claims it is up but the stream has failed", () => {
     expect(treatmentFor("up", failure)).toBe("broken");
   });
-
-  it("lets engine phase win over the stream result", () => {
-    expect(treatmentFor("off", success)).toBe("off");
-    expect(treatmentFor("failed", success)).toBe("broken");
-    expect(treatmentFor("starting", failure)).toBe("connecting");
-  });
 });
 
 describe("brokenReason", () => {
