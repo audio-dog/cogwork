@@ -10,6 +10,8 @@ const baseGit = {
   addWorktree: () => Effect.void,
   removeWorktree: () => Effect.void,
   listWorktrees: () => Effect.succeed([]),
+  localBranchExists: () => Effect.succeed(false),
+  deleteBranch: () => Effect.void,
   fastForward: () => Effect.void,
   divergence: () => Effect.succeed({ ahead: 0, behind: 0 }),
   operationInProgress: () => Effect.succeed(null),
@@ -35,6 +37,7 @@ it.layer(LogProbe.captureLayer)((it) => {
         startPoint: "origin/main",
       });
       yield* git.removeWorktree("/repo", "/worktrees/feature", true);
+      yield* git.deleteBranch("/repo", "feature");
       yield* git.fastForward("/worktrees/feature", "origin", "feature");
       yield* git.rebase("/worktrees/feature", "origin", "feature");
 
@@ -46,6 +49,7 @@ it.layer(LogProbe.captureLayer)((it) => {
             { worktreePath: "/worktrees/feature", branch: "feature", startPoint: "origin/main" },
           ],
           ["removed Git worktree", { worktreePath: "/worktrees/feature", force: true }],
+          ["deleted Git branch", { repoPath: "/repo", branch: "feature" }],
           [
             "fast-forwarded Git branch",
             { worktreePath: "/worktrees/feature", remote: "origin", branch: "feature" },

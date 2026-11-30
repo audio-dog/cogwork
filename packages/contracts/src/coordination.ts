@@ -102,7 +102,7 @@ const workItemReferences: ReadonlyArray<{
     ref: (workspace, number) => issueRef(workspace, `#${number}`),
   },
   {
-    pattern: new RegExp(String.raw`^https://github\.com/[^/]+/[^/]+/pull/([1-9]\d*)${urlTail}`),
+    pattern: new RegExp(String.raw`^https://github\.com/[^/]+/[^/]+/pull/([1-9]\d{0,14})${urlTail}`),
     ref: (workspace, number) => WorkItemRef.cases.PullRequest.make({ workspace, number: Number(number) }),
   },
   {

@@ -27,6 +27,8 @@ const gitService = (remoteUrl: GitService["remoteUrl"]) =>
     addWorktree: () => Effect.die("unused"),
     removeWorktree: () => Effect.die("unused"),
     listWorktrees: () => Effect.die("unused"),
+    localBranchExists: () => Effect.die("unused"),
+    deleteBranch: () => Effect.die("unused"),
     fastForward: () => Effect.die("unused"),
     divergence: () => Effect.die("unused"),
     operationInProgress: () => Effect.die("unused"),

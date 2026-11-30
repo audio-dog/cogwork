@@ -2,7 +2,14 @@ import * as Rpc from "effect/rpc/Rpc";
 import * as RpcGroup from "effect/rpc/RpcGroup";
 import * as Schema from "effect/Schema";
 
-import { HarnessName, TrimmedNonEmptyString, WorkflowId, WorkItemId, WorkspaceId } from "./base-schemas";
+import {
+  BranchName,
+  HarnessName,
+  TrimmedNonEmptyString,
+  WorkflowId,
+  WorkItemId,
+  WorkspaceId,
+} from "./base-schemas";
 import {
   ConnectionBindingId,
   ConnectionEstablishment,
@@ -122,11 +129,15 @@ export const ResolveWatchTarget = Rpc.make("ResolveWatchTarget", {
 });
 
 export class StartOverRefused extends Schema.TaggedError<StartOverRefused>()("StartOverRefused", {
-  reason: Schema.Literals(["not-a-tracker-item", "run-active"]),
+  reason: Schema.Literals(["not-a-tracker-item", "run-active", "git-failed"]),
   message: TrimmedNonEmptyString,
 }) {}
 
-export const StartOverPreview = Schema.Struct({ runs: Schema.Natural });
+export const StartOverPreview = Schema.Struct({
+  runs: Schema.Natural,
+  branch: Schema.NullOr(BranchName),
+  unpushedCommits: Schema.Natural,
+});
 export type StartOverPreview = typeof StartOverPreview.Type;
 
 export const PreviewStartOver = Rpc.make("PreviewStartOver", {

@@ -1,5 +1,7 @@
 import { defineRule, type ESTree } from "@oxlint/plugins";
 
+import { ancestors } from "../ancestors.ts";
+
 // A Base UI `Select.Value` renders the raw `value`, not the `SelectItem`
 // children, unless the root has `items` to look the label up in. The closed
 // trigger then disagrees with the open list ("github" against "GitHub Issues").
@@ -8,9 +10,6 @@ import { defineRule, type ESTree } from "@oxlint/plugins";
 
 const jsxFilePattern = /\.tsx$/;
 const selectRootNames = new Set(["Select", "SelectPrimitive.Root"]);
-
-const ancestors = (node: ESTree.Node): ESTree.Node[] =>
-  node.parent === null ? [] : [node.parent, ...ancestors(node.parent)];
 
 export default defineRule({
   meta: {
