@@ -50,6 +50,7 @@ export function OpenItemField() {
           placeholder="#1048, AUD-1, or a GitHub or Linear URL"
           value={reference}
           aria-invalid={error !== null}
+          aria-describedby="open-item-error"
           onChange={(event) => {
             setReference(event.target.value);
             setError(null);
@@ -77,7 +78,7 @@ export function OpenItemField() {
           Open item
         </Button>
       </Field>
-      <FieldError>{error}</FieldError>
+      <FieldError id="open-item-error">{error}</FieldError>
     </form>
   );
 }

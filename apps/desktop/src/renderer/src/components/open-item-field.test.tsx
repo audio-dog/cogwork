@@ -17,28 +17,29 @@ import { OpenItemField } from "./open-item-field";
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 const cogwork = "01a1a28e-b763-7ccb-9208-2b284d962dae";
+const web = "01a1ebe3-5c4d-7a8b-9c0d-1e2f3a4b5c6d";
 
-const board = applyDaemonEvent(
-  initialBoard,
+const registered = (id: string, displayName: string) =>
   Schema.decodeUnknownSync(DaemonEvent)({
     _tag: "WorkspaceChanged",
     emittedAtMillis: 0,
     workspace: {
       _tag: "Registered",
-      id: cogwork,
-      displayName: "cogwork",
-      checkoutPath: "/repos/cogwork",
+      id,
+      displayName,
+      checkoutPath: `/repos/${displayName}`,
       issueTracker: "github",
       record: {
-        displayName: "cogwork",
-        checkoutPath: "/repos/cogwork",
+        displayName,
+        checkoutPath: `/repos/${displayName}`,
         issueTracker: { type: "github" },
         linearHistory: false,
       },
       contributions: [],
     },
-  }),
-);
+  });
+
+const board = [registered(cogwork, "cogwork"), registered(web, "web")].reduce(applyDaemonEvent, initialBoard);
 
 function ActiveItemTab() {
   const surface = useRightPanelStore((state) => state.surfaces.find(({ id }) => id === state.active));
@@ -90,6 +91,21 @@ it("opens the Item tab for an item with no record, by its label and as not admit
   expect(container.textContent).toContain("#1048");
   expect(container.textContent).toContain("Not admitted");
   expect(container.textContent).not.toContain("Item is gone");
+  await act(async () => root.unmount());
+});
+
+it("opens the item in the Workspace the person selects", async () => {
+  const { container, root } = await mount();
+
+  const trigger = container.querySelector<HTMLElement>('[aria-label="Workspace"]');
+  await act(async () => trigger?.click());
+  const option = [...document.body.querySelectorAll<HTMLElement>('[role="option"]')].find(
+    ({ textContent }) => textContent === "web",
+  );
+  await act(async () => option?.click());
+  await submitReference(container, "AUD-1");
+
+  expect(useRightPanelStore.getState().active).toBe(`item:${web}:issue:${web}:AUD-1`);
   await act(async () => root.unmount());
 });
 
