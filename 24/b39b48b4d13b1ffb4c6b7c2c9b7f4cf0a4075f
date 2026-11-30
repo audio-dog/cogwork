@@ -1,0 +1,19 @@
+apps/desktop/src/renderer/src/store/right-panel.test.ts
+  s_8bc2ff4c9bc12e::t_ec9cb10e60aa0a 40-45,253-318
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "24b39b48b4d13b1ffb4c6b7c2c9b7f4cf0a4075f",
+  "prompts": {},
+  "sessions": {
+    "s_8bc2ff4c9bc12e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4f22605a-2142-4299-945b-e793a1e9dd53",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
