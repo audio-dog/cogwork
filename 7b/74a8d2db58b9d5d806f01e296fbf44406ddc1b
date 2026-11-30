@@ -1,0 +1,33 @@
+packages/engine/src/harness.ts
+  s_103feb0a9b1760::t_0d3704a220ed4e 81
+packages/engine/src/provider-runner-fixtures.ts
+  s_103feb0a9b1760::t_a62554a629533a 204
+packages/engine/src/run-access.ts
+  s_103feb0a9b1760::t_0f673c57bfba72 24-25
+packages/engine/src/workflow-run-run-plan.test.ts
+  s_dd508bb2a427c3::t_61fed67d6fe99e 248-289
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7b74a8d2db58b9d5d806f01e296fbf44406ddc1b",
+  "prompts": {},
+  "sessions": {
+    "s_103feb0a9b1760": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "1e054853-1f9e-4083-95b0-9a56ef39750b",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_dd508bb2a427c3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6d9671ef-fb33-4418-a27c-de9aaa3d9d0a",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
