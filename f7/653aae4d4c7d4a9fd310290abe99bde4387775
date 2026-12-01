@@ -1,0 +1,57 @@
+configs/lint/areas/c-11.ts
+  s_5e9fdb0655ac07::t_68d9508821f78e 1-13
+docs/adr/0042-an-mcp-server-reaches-a-run-only-through-its-read-tools.md
+  s_5e9fdb0655ac07::t_26043107ea45f4 1-63
+oxlint.config.ts
+  s_87581479e85101::t_48f4477ba1ce1f 5,144
+packages/claude-code/src/harness-fixtures.ts
+  s_5e9fdb0655ac07::t_8ad3dc7e36fe8f 426
+packages/claude-code/src/harness-host.test.ts
+  s_5e9fdb0655ac07::t_66011dc77db1d5 218-226
+packages/claude-code/src/harness-native-arguments.ts
+  s_5e9fdb0655ac07::t_67b1215a9ab3fe 35-47,53-56
+packages/contracts/GLOSSARY-contributions.md
+  s_5e9fdb0655ac07::t_3e3f9c2471ee90 13,30,34,37-40
+packages/contracts/GLOSSARY.md
+  s_5e9fdb0655ac07::t_d5f29c1e58fc1c 17
+packages/engine/src/clock-source.test.ts
+  s_5e9fdb0655ac07::t_b4d153e4241a9e 20,136,178
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_5e9fdb0655ac07::t_fbf23b96fc8059 12,44
+packages/engine/src/linear/trigger-source.test.ts
+  s_5e9fdb0655ac07::t_2e7b2317a3473b 23,126
+packages/engine/src/workflow-options.ts
+  s_5e9fdb0655ac07::t_168a25a67bb266 35
+packages/engine/src/workflow.ts
+  s_5e9fdb0655ac07::t_e1036a23a251f7 5,40,43,50,54-56,192,254,256,312
+packages/engine/src/worktree-ensure-reuse.test.ts
+  s_5e9fdb0655ac07::t_93066ca0cbae12 7,54,114,145
+packages/engine/src/worktree-ensure.test.ts
+  s_5e9fdb0655ac07::t_126db51bb37695 11,113,163
+packages/engine/src/worktree-pull-request.test.ts
+  s_5e9fdb0655ac07::t_bfc0b4586436bb 18-22,37,75,101,183
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f7653aae4d4c7d4a9fd310290abe99bde4387775",
+  "prompts": {},
+  "sessions": {
+    "s_5e9fdb0655ac07": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b74380f4-35f1-4fe0-b940-48c2675ec0ea",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_87581479e85101": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7218cad5-0342-4fc8-8423-bc6e107898e8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
