@@ -172,6 +172,7 @@ describe("file diff content", { timeout: 30_000 }, () => {
               return [path, boundedDiff(result.stdout)] satisfies [string, string];
             }),
           ),
+        { concurrency: 1 },
       );
 
       const calls = yield* ExecCalls;
@@ -194,10 +195,13 @@ describe("file diff content", { timeout: 30_000 }, () => {
       const after = yield* Metric.value(fileDiffExecDuration);
       const afterChildren = yield* Metric.value(fileDiffGitChildren);
 
-      const actual = yield* Effect.forEach(shipped, (event) =>
-        decodeDiffValue(event.value).pipe(
-          Effect.map((value) => [value.path, value.diff] satisfies [string, string]),
-        ),
+      const actual = yield* Effect.forEach(
+        shipped,
+        (event) =>
+          decodeDiffValue(event.value).pipe(
+            Effect.map((value) => [value.path, value.diff] satisfies [string, string]),
+          ),
+        { concurrency: 1 },
       );
       assert.lengthOf(actual, expected.length);
       assert.deepEqual(Object.fromEntries(actual), Object.fromEntries(expected));
@@ -243,7 +247,9 @@ describe("file diff content", { timeout: 30_000 }, () => {
         Stream.runCollect,
         Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromIterable(events) })),
       );
-      const actual = yield* Effect.forEach(shipped, (event) => decodeDiffValue(event.value));
+      const actual = yield* Effect.forEach(shipped, (event) => decodeDiffValue(event.value), {
+        concurrency: 1,
+      });
       const seed = actual.find(({ path }) => path === "seed.txt");
       assert.strictEqual(seed?.diff, boundedDiff(expected.stdout));
       const diffCommands = (yield* takeAllCalls(calls)).filter(isGitDiffCommand);
@@ -291,7 +297,9 @@ describe("file diff content", { timeout: 30_000 }, () => {
       yield* TestClock.adjust("1 second");
       yield* Deferred.succeed(stop, undefined);
       const shipped = yield* Fiber.join(fiber);
-      const actual = yield* Effect.forEach(shipped, (event) => decodeDiffValue(event.value));
+      const actual = yield* Effect.forEach(shipped, (event) => decodeDiffValue(event.value), {
+        concurrency: 1,
+      });
       assert.deepEqual(
         actual.map(({ path, diff }) => [path, diff]),
         [
@@ -345,7 +353,9 @@ describe("file diff content", { timeout: 30_000 }, () => {
       yield* TestClock.adjust("1 second");
       yield* Deferred.succeed(stop, undefined);
       const shipped = yield* Fiber.join(fiber);
-      const actual = yield* Effect.forEach(shipped, (event) => decodeDiffValue(event.value));
+      const actual = yield* Effect.forEach(shipped, (event) => decodeDiffValue(event.value), {
+        concurrency: 1,
+      });
       assert.strictEqual(actual.find(({ path }) => path === "tracked")?.diff, boundedDiff(expected.stdout));
       assert.isTrue(actual.some(({ path }) => path === "seed.txt"));
     }),
