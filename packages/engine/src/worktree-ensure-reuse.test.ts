@@ -4,6 +4,7 @@ import * as Ref from "effect/Ref";
 
 import { GitError } from "./git";
 import * as Worktree from "./worktree";
+import { WorktreeError } from "./worktree-error";
 import {
   fakeFs,
   fakeGit,
@@ -50,8 +51,7 @@ describe("Worktree.ensure", () => {
 
       const failure = yield* Effect.flip(manager.ensure(workspaceWith({ setup: ["pnpm install"] }), item));
 
-      if (failure._tag !== "WorktreeError")
-        return yield* Effect.die(`expected WorktreeError, got ${failure._tag}`);
+      assert.instanceOf(failure, WorktreeError);
       assert.strictEqual(failure.reason, "operation-in-progress");
       assert.strictEqual(failure.path, worktreePath());
       assert.isFalse(failure.retryable);
@@ -111,8 +111,7 @@ describe("Worktree.ensure", () => {
       });
       const manager = yield* Effect.provide(Worktree.make, provide(git, fakeFs(recorder, {})));
       const failure = yield* Effect.flip(manager.ensure(workspaceWith({ setup: ["pnpm install"] }), item));
-      if (failure._tag !== "WorktreeError")
-        return yield* Effect.die(`expected WorktreeError, got ${failure._tag}`);
+      assert.instanceOf(failure, WorktreeError);
       assert.strictEqual(failure.reason, "diverged");
       assert.strictEqual(failure.path, worktreePath());
       assert.isFalse(failure.retryable);
@@ -143,8 +142,7 @@ describe("Worktree.ensure", () => {
 
       const failure = yield* Effect.flip(manager.ensure(workspaceWith(), item));
 
-      if (failure._tag !== "GitError")
-        return yield* Effect.die(new Error(`expected GitError, got ${failure._tag}`));
+      assert.instanceOf(failure, GitError);
       assert.strictEqual(failure.reason, "timeout");
     }),
   );

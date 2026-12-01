@@ -2,6 +2,7 @@ import {
   adviseReadiness,
   applyWorkflowEdits,
   ControlStoreFailure,
+  DaemonEvent,
   HarnessModelOptionDescriptor,
   type MachineReadiness,
   Principal,
@@ -36,17 +37,22 @@ import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
+import * as Struct from "effect/Struct";
 
 import { ControlStore } from "./control-store";
 import { DaemonEventBus } from "./daemon-event-bus";
 import { Harness } from "./harness";
 import { firstPartyInstructionPackages, WorkflowCatalogContributions } from "./workflow-catalog";
 import { MachineReadinessSource } from "./workflow-machine-readiness";
-import { makeWorkflowOptions } from "./workflow-options";
+import { workflowOptionsOf } from "./workflow-options";
 
 type WorkflowsError = ControlStoreFailure | WorkflowFailure;
+
+const WorkflowChangedInput = DaemonEvent.cases.WorkflowChanged.mapFields(Struct.omit(["emittedAtMillis"]));
+const WorkflowDeletedInput = DaemonEvent.cases.WorkflowDeleted.mapFields(Struct.omit(["emittedAtMillis"]));
 
 export interface WorkflowsService {
   readonly create: (payload: {
@@ -183,7 +189,7 @@ export const make = Effect.gen(function* () {
   const harness = yield* Harness;
   const catalog = catalogOf(contributions, harness);
   const templates = contributions.flatMap((contribution) => contribution.templates);
-  const options = makeWorkflowOptions(contributions.flatMap((contribution) => contribution.options ?? []));
+  const options = workflowOptionsOf(contributions.flatMap((contribution) => contribution.options ?? []));
   const unavailable = ControlStoreFailure.make({
     operation: "read Workflows",
     message: store.health === "unavailable" ? store.message : "Control store unavailable",
@@ -245,9 +251,9 @@ export const make = Effect.gen(function* () {
     return yield* decodeRecordFor(id, machine)(row);
   });
 
-  const publishChanged = (workflow: WorkflowRecord) => bus.publish({ _tag: "WorkflowChanged", workflow });
+  const publishChanged = (workflow: WorkflowRecord) => bus.publish(WorkflowChangedInput.make({ workflow }));
 
-  const publishDeleted = (id: WorkflowId) => bus.publish({ _tag: "WorkflowDeleted", id });
+  const publishDeleted = (id: WorkflowId) => bus.publish(WorkflowDeletedInput.make({ id }));
 
   const writeAndPublish = <A, E>(write: Effect.Effect<A, E>, publish: (value: A) => Effect.Effect<unknown>) =>
     store.withWrite(Effect.uninterruptibleMask((restore) => restore(write).pipe(Effect.tap(publish))));
@@ -303,7 +309,7 @@ export const make = Effect.gen(function* () {
   ) {
     const current = yield* getRecord(payload.id, machine);
     const applied = applyWorkflowEdits(current.workingCopy, payload.edits);
-    if (applied._tag === "Refused") {
+    if (Predicate.isTagged(applied, "Refused")) {
       return yield* new WorkflowEditRefused({ diagnostics: applied.diagnostics });
     }
     const diagnostics = validateWorkflow(applied.value, catalog);
