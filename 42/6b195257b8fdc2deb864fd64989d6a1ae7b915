@@ -1,0 +1,37 @@
+apps/desktop/src/renderer/src/features/workflow-edits.ts
+  s_1125c12819a8a2::t_bb960c8fe6070d 10,24
+apps/desktop/src/renderer/src/features/workflow-defaults.ts
+  s_1a7d51b9fc12f4::t_6b09f0ac721e00 10,20-21
+apps/desktop/src/renderer/src/features/workflow-import-review.test.ts
+  s_1a7d51b9fc12f4::t_b5b664bf5885aa 2-3,6,9,11,49,52-64,66-71
+configs/lint/areas/f-11.ts
+  s_1a7d51b9fc12f4::t_b1bd42ef7b14a6 1-14
+configs/lint/oxlint/effect.ts
+  s_1a7d51b9fc12f4::t_c035e1b6a8fc52 102-111
+oxlint.config.ts
+  s_1a7d51b9fc12f4::t_2dcb21ed5670d3 3,172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "426b195257b8fdc2deb864fd64989d6a1ae7b915",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_1a7d51b9fc12f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90f560f3-7a4e-4243-a63e-5c6f756a441d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
