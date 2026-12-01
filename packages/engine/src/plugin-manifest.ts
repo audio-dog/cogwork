@@ -12,7 +12,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SchemaGetter from "effect/SchemaGetter";
 
-export const CatalogEntry = Schema.Struct({
+const CatalogEntry = Schema.Struct({
   pluginId: TrimmedNonEmptyString,
   name: TrimmedNonEmptyString,
   summary: TrimmedNonEmptyString,
@@ -22,13 +22,13 @@ export type CatalogEntry = typeof CatalogEntry.Type;
 
 const CatalogDocument = Schema.Struct({ plugins: Schema.Array(CatalogEntry) });
 
-export const ManifestContribution = Schema.Struct({
+const ManifestContribution = Schema.Struct({
   kind: FileContributionKind,
   localName: TrimmedNonEmptyString,
   summary: TrimmedNonEmptyString,
   file: TrimmedNonEmptyString,
 });
-export type ManifestContribution = typeof ManifestContribution.Type;
+type ManifestContribution = typeof ManifestContribution.Type;
 
 const OptionalTrimmedNonEmptyString = Schema.optionalKey(Schema.String).pipe(
   Schema.decodeTo(Schema.optionalKey(TrimmedNonEmptyString), {
@@ -37,7 +37,7 @@ const OptionalTrimmedNonEmptyString = Schema.optionalKey(Schema.String).pipe(
   }),
 );
 
-export const PluginManifest = Schema.Struct({
+const PluginManifest = Schema.Struct({
   pluginId: TrimmedNonEmptyString,
   version: OptionalTrimmedNonEmptyString,
   provenance: TrimmedNonEmptyString,

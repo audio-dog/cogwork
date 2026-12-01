@@ -14,6 +14,7 @@ import {
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
@@ -401,12 +402,11 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
         );
         yield* store.uninstallPlugin(pluginId).pipe(
           Effect.mapError((error) => failure("uninstall Plugin", pluginId, null, error)),
-          Effect.onError(() =>
+          Effect.onExitIf(Exit.isFailure, () =>
             restore(reclaimed).pipe(
               Effect.mapError((restoreError) =>
                 failure("restore Plugin", pluginId, reclaimed?.installedPath ?? null, restoreError),
               ),
-              Effect.ignore({ log: true }),
             ),
           ),
         );

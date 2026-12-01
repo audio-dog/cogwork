@@ -136,8 +136,7 @@ describe("ModelCatalog", () => {
   );
 });
 
-const jsonResponse = (body: unknown, status = 200) =>
-  Response.json(body, { status, headers: { "content-type": "application/json" } });
+const jsonResponse = (body: unknown, status = 200) => Response.json(body, { status });
 
 const withFetch =
   (fetch: typeof globalThis.fetch) =>
