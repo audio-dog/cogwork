@@ -11,7 +11,10 @@ import { readJsonEventStream } from "./json-event-stream";
 const responseByteLimit = 16 * 1024 * 1024;
 const requestDeadline = "10 seconds";
 
-export class GranolaHttpFailure extends Schema.TaggedError<GranolaHttpFailure>()("GranolaHttpFailure", {
+export class GranolaHttpFailure extends Schema.TaggedError<
+  GranolaHttpFailure,
+  { readonly brand: unique symbol }
+>()("GranolaHttpFailure", {
   reason: Schema.Literals(["auth", "unavailable", "rate-limited", "decode"]),
   retryAfterMillis: Schema.NullOr(Schema.Natural),
   message: Schema.String,
@@ -73,9 +76,9 @@ export const makeGranolaHttp = (client: HttpClient.HttpClient) => ({
       .pipe(
         Effect.mapError(() => failure("unavailable", "Granola could not be reached")),
         Effect.flatMap(readResponse),
-        Effect.timeout(requestDeadline),
-        Effect.catchTag("TimeoutError", () =>
-          failure("unavailable", `Granola did not respond within ${requestDeadline}`),
-        ),
+        Effect.timeoutOrElse({
+          duration: requestDeadline,
+          orElse: () => failure("unavailable", `Granola did not respond within ${requestDeadline}`),
+        }),
       ),
 });

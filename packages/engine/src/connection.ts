@@ -372,7 +372,9 @@ export const layer = Layer.effect(
 
     const overview = Effect.fn("ConnectionStore.overview")(function* () {
       const connections = (yield* picture()).connections;
-      const states = yield* Effect.forEach(connections, (connection) => readiness(connection.id));
+      const states = yield* Effect.forEach(connections, (connection) => readiness(connection.id), {
+        concurrency: 1,
+      });
       return connectionOverview(
         connections,
         new Map(

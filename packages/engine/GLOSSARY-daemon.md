@@ -24,7 +24,7 @@ _Avoid_: Classification, merge stage, role
 
 **Assignee ownership gate**:
 A per-workspace Trigger-observation precondition: when `issueTracker.assigneeAllowlist` is set, an observed tracker item is admitted only when an assignee is on the list. A pull request is admitted only when a work item that its link key names has an assignee on the list. When no work item is linked, the pull request author must be on the list. A pull request event without its author and link key is not admitted. Absent means no gate. The bound Connection's account is distinct from whose work the daemon may take.
-Only a successful read decides "not on the list". A failed lookup is not an answer: the event waits, and the Trigger source reports the failure.
+An issue event carries the assignees from the read that made it, and the gate decides from them. An issue event without assignees is not admitted. Only a successful read decides "not on the list". A failed lookup is not an answer: the event waits, and the Trigger source reports the failure.
 _Avoid_: Assignee filter (it gates every Workflow, not just a view), permission check
 
 **Scheduler**:

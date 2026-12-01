@@ -30,3 +30,12 @@ issues. This narrowing only saves Linear complexity points. The gate in Trigger 
 the one authority for whose issues the daemon may take. GitHub reads are not narrowed, because its
 REST issue list takes one assignee only. The Option above stays rejected: no adapter query decides
 eligibility.
+
+## Amendment ([#988](https://github.com/audio-dog/cogwork/issues/988)): An issue event carries its assignees
+
+The gate does not read the assignees of an issue. Each source that makes an issue event puts the
+assignees from its own read on the event. The Tracker Trigger source uses its list read, and the
+Sweep uses the tracker read that found the item. The gate decides from these assignees. When the
+allowlist is set, the gate does not admit an issue event without assignees. A new source that makes
+issue events must set `assignees` from its own provider read. A pull request event still reads the
+assignees of its linked issues.

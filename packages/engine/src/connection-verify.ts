@@ -74,7 +74,7 @@ export const layer = Layer.effect(
     const http = yield* HttpClient.HttpClient;
     const verifiers = {
       github: (credential: Credential) => github.verifyCredential(credential.token),
-      linear: (credential: Credential) => verifyLinear(credential).pipe(Effect.map(() => null)),
+      linear: (credential: Credential) => verifyLinear(credential).pipe(Effect.as(null)),
       granola: (credential) => verifyGranola(http, credential),
       slack: (_credential) => Effect.succeed(null),
     } satisfies Record<

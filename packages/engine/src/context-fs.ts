@@ -2,11 +2,14 @@ import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-export class ContextFsError extends Schema.TaggedError<ContextFsError>()("ContextFsError", {
-  operation: Schema.String,
-  message: Schema.String,
-  retryable: Schema.Boolean,
-}) {}
+export class ContextFsError extends Schema.TaggedError<ContextFsError, { readonly brand: unique symbol }>()(
+  "ContextFsError",
+  {
+    operation: Schema.String,
+    message: Schema.String,
+    retryable: Schema.Boolean,
+  },
+) {}
 
 export interface ContextFsService {
   readonly directoryExists: (target: string) => Effect.Effect<boolean, ContextFsError>;
