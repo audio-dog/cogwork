@@ -72,7 +72,7 @@ describe("ModelCatalog", () => {
       const source: CatalogSource = {
         fetch: Ref.getAndUpdate(fetches, (count) => count + 1).pipe(
           Effect.flatMap((attempt) =>
-            attempt === 0 ? Effect.sleep("2 seconds").pipe(Effect.map(() => api)) : Effect.succeed(api),
+            attempt === 0 ? Effect.sleep("2 seconds").pipe(Effect.as(api)) : Effect.succeed(api),
           ),
         ),
       };
@@ -94,7 +94,7 @@ describe("ModelCatalog", () => {
         fetch: Ref.update(fetches, (count) => count + 1).pipe(
           Effect.andThen(Deferred.succeed(started, undefined)),
           Effect.andThen(Deferred.await(release)),
-          Effect.map(() => api),
+          Effect.as(api),
         ),
       };
       const catalog = yield* makeService(source);
@@ -137,7 +137,7 @@ describe("ModelCatalog", () => {
 });
 
 const jsonResponse = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+  Response.json(body, { status, headers: { "content-type": "application/json" } });
 
 const withFetch =
   (fetch: typeof globalThis.fetch) =>

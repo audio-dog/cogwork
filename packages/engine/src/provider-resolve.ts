@@ -5,14 +5,14 @@ import type { CredentialStoreService } from "./credential-store";
 import { defaultModelAdapterFactory, type ModelAdapterFactory, parseModelRef } from "./provider-adapter";
 import { accountFor, findProvider } from "./providers";
 
-export class ProviderResolutionError extends Schema.TaggedError<ProviderResolutionError>()(
-  "ProviderResolutionError",
-  {
-    reason: Schema.Literals(["unknown-model", "no-key"]),
-    model: Schema.String,
-    message: Schema.String,
-  },
-) {}
+export class ProviderResolutionError extends Schema.TaggedError<
+  ProviderResolutionError,
+  { readonly brand: unique symbol }
+>()("ProviderResolutionError", {
+  reason: Schema.Literals(["unknown-model", "no-key"]),
+  model: Schema.String,
+  message: Schema.String,
+}) {}
 
 const unknownModelMessage = (model: string) =>
   `no provider adapter for model "${model}"; use provider/model with a wired provider (openai, anthropic, google)`;

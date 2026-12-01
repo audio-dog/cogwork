@@ -29,13 +29,16 @@ export interface ConfiguredProvider {
 
 export const configuredProviders = Effect.fn("providers.configured")(function* () {
   const store = yield* CredentialStore;
-  const resolved = yield* Effect.forEach(supportedProviders, (provider) =>
-    store.providerKey(accountFor(provider)).pipe(
-      Effect.map((credential): ReadonlyArray<ConfiguredProvider> => [
-        { provider, source: credential.source },
-      ]),
-      Effect.orElseSucceed((): ReadonlyArray<ConfiguredProvider> => []),
-    ),
+  const resolved = yield* Effect.forEach(
+    supportedProviders,
+    (provider) =>
+      store.providerKey(accountFor(provider)).pipe(
+        Effect.map((credential): ReadonlyArray<ConfiguredProvider> => [
+          { provider, source: credential.source },
+        ]),
+        Effect.orElseSucceed((): ReadonlyArray<ConfiguredProvider> => []),
+      ),
+    { concurrency: 1 },
   );
   return resolved.flat();
 });

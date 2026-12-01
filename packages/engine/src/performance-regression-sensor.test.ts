@@ -77,12 +77,15 @@ class SensorProbe extends Context.Service<SensorProbe, SensorProbeService>()(
 ) {
   static readonly layer = Layer.effect(
     SensorProbe,
-    Effect.all({
-      submissions: Ref.make<ReadonlyArray<PerformanceVerdict>>([]),
-      evidence: Ref.make<ReadonlyArray<string>>([]),
-      attempts: Ref.make(0),
-      evidenceWrites: Ref.make(0),
-    }),
+    Effect.all(
+      {
+        submissions: Ref.make<ReadonlyArray<PerformanceVerdict>>([]),
+        evidence: Ref.make<ReadonlyArray<string>>([]),
+        attempts: Ref.make(0),
+        evidenceWrites: Ref.make(0),
+      },
+      { concurrency: 1 },
+    ),
   );
 }
 
@@ -101,7 +104,7 @@ const standardSensorLayer = () =>
       return yield* make({
         appVersion: "0.0.1-test",
         submit: (verdict, _now) =>
-          Ref.update(probe.submissions, (current) => [...current, verdict]).pipe(Effect.map(() => "filed")),
+          Ref.update(probe.submissions, (current) => [...current, verdict]).pipe(Effect.as("filed")),
         writeEvidence: (snapshot) => {
           const fingerprint = performanceVerdictFingerprint(snapshot.healthSignal);
           return Ref.update(probe.evidence, (current) => [...current, fingerprint]).pipe(

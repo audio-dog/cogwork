@@ -1,81 +1,39 @@
 import {
   type ConnectionReadiness,
-  ConnectionSystem,
   type ConnectionSystem as ConnectionSystemType,
-  ContentRevision,
-  DeclaredVersion,
-  FileContributionKind,
   type PluginContribution,
   PluginFailure,
   type PluginInstall,
   type PluginItem,
-  type PluginMcpServer,
   type PluginMutationResult,
   type PluginOverview,
   type PrincipalId,
   pluginContributionId,
-  TrimmedNonEmptyString,
   type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
-import * as Option from "effect/Option";
 import * as Path from "effect/Path";
-import * as Schema from "effect/Schema";
-import * as SchemaGetter from "effect/SchemaGetter";
 
 import { ConnectionStore } from "./connection";
 import { ControlStore } from "./control-store";
-
-const CatalogEntry = Schema.Struct({
-  pluginId: TrimmedNonEmptyString,
-  name: TrimmedNonEmptyString,
-  summary: TrimmedNonEmptyString,
-  bundle: TrimmedNonEmptyString,
-});
-type CatalogEntry = typeof CatalogEntry.Type;
-
-const CatalogDocument = Schema.Struct({ plugins: Schema.Array(CatalogEntry) });
-
-const ManifestContribution = Schema.Struct({
-  kind: FileContributionKind,
-  localName: TrimmedNonEmptyString,
-  summary: TrimmedNonEmptyString,
-  file: TrimmedNonEmptyString,
-});
-type ManifestContribution = typeof ManifestContribution.Type;
-
-const OptionalTrimmedNonEmptyString = Schema.optionalKey(Schema.String).pipe(
-  Schema.decodeTo(Schema.optionalKey(TrimmedNonEmptyString), {
-    decode: SchemaGetter.transformOptional(Option.filter((value) => value.trim() !== "")),
-    encode: SchemaGetter.passthrough(),
-  }),
-);
-
-const PluginManifest = Schema.Struct({
-  pluginId: TrimmedNonEmptyString,
-  version: OptionalTrimmedNonEmptyString,
-  provenance: TrimmedNonEmptyString,
-  authRecipe: Schema.Unknown,
-  requiredConnections: Schema.Array(ConnectionSystem),
-  contributions: Schema.Array(ManifestContribution),
-});
-type PluginManifest = typeof PluginManifest.Type;
-
-const McpServerFile = Schema.Struct({
-  endpoint: TrimmedNonEmptyString,
-  secret: Schema.optionalKey(Schema.Struct({ env: TrimmedNonEmptyString })),
-});
-
-const decodeCatalog = Schema.decodeUnknownEffect(Schema.fromJsonString(CatalogDocument));
-const decodeManifest = Schema.decodeUnknownEffect(Schema.fromJsonString(PluginManifest));
-const decodeJson = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
-const decodeMcpServer = Schema.decodeUnknownEffect(McpServerFile);
-const bareEnvironmentInterpolation = /\$\{[A-Za-z_][A-Za-z0-9_]*\}/;
+import {
+  type CatalogEntry,
+  decodeCatalog,
+  decodeJson,
+  decodeManifest,
+  decodeMcpServer,
+  failedContribution,
+  hasBareEnvironmentInterpolation,
+  loadedContribution,
+  type PluginManifest,
+  provenanceStamp,
+  resolvedIdentity,
+  uniqueContributionIds,
+} from "./plugin-manifest";
 
 export interface PluginManagerConfig {
   readonly catalogPath: string;
@@ -108,28 +66,6 @@ const isWithin = (path: Path.Path, boundary: string, target: string) => {
   return relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
 };
 
-const hasBareEnvironmentInterpolation = (value: unknown): boolean => {
-  if (typeof value === "string") return bareEnvironmentInterpolation.test(value);
-  if (Array.isArray(value)) return value.some(hasBareEnvironmentInterpolation);
-  if (value === null || typeof value !== "object") return false;
-  return Object.values(value).some(hasBareEnvironmentInterpolation);
-};
-
-const resolvedIdentity = (manifest: PluginManifest) =>
-  `${manifest.pluginId}@${manifest.version ?? manifest.provenance}`;
-
-const provenanceStamp = (manifest: PluginManifest) =>
-  manifest.version
-    ? DeclaredVersion.make({ source: `plugin:${manifest.pluginId}`, version: manifest.version })
-    : ContentRevision.make({ source: `plugin:${manifest.pluginId}`, revision: manifest.provenance });
-
-const uniqueContributionIds = (manifest: PluginManifest) => {
-  const ids = manifest.contributions.map((entry) =>
-    pluginContributionId(manifest.pluginId, entry.kind, entry.localName),
-  );
-  return new Set(ids).size === ids.length ? ids : null;
-};
-
 const missingReadiness = (system: string) =>
   ({
     _tag: "NotReady",
@@ -138,36 +74,6 @@ const missingReadiness = (system: string) =>
 
 const installedContributionsOf = (plugins: readonly PluginItem[]) =>
   plugins.flatMap((plugin) => (plugin.record ? plugin.contributions : []));
-
-const loadedContribution = (
-  pluginId: string,
-  pointer: ManifestContribution,
-  file: string,
-  mcpServer?: PluginMcpServer,
-): PluginContribution => ({
-  id: pluginContributionId(pluginId, pointer.kind, pointer.localName),
-  authority: `plugin:${pluginId}`,
-  kind: pointer.kind,
-  localName: pointer.localName,
-  summary: pointer.summary,
-  file,
-  load: { _tag: "Loaded", ...(mcpServer ? { mcpServer } : {}) },
-});
-
-const failedContribution = (
-  pluginId: string,
-  pointer: ManifestContribution,
-  file: string,
-  reason: string,
-): PluginContribution => ({
-  id: pluginContributionId(pluginId, pointer.kind, pointer.localName),
-  authority: `plugin:${pluginId}`,
-  kind: pointer.kind,
-  localName: pointer.localName,
-  summary: pointer.summary,
-  file,
-  load: { _tag: "Failed", reason },
-});
 
 export const make = Effect.fn("PluginManager.make")(function* (config: PluginManagerConfig) {
   const fs = yield* FileSystem.FileSystem;
@@ -273,40 +179,46 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
     manifest: PluginManifest,
     bundlePath: string,
   ) {
-    const requirements = yield* Effect.forEach(manifest.requiredConnections, (requirement) =>
-      loadRequirement(manifest.pluginId, bundlePath, requirement),
+    const requirements = yield* Effect.forEach(
+      manifest.requiredConnections,
+      (requirement) => loadRequirement(manifest.pluginId, bundlePath, requirement),
+      { concurrency: 1 },
     );
     const credentialAvailable = requirements.every((requirement) => requirement.readiness._tag === "Ready");
     const connectionId = requirements[0]?.connection?.id;
-    return yield* Effect.forEach(manifest.contributions, (pointer) => {
-      const file = path.resolve(bundlePath, pointer.file);
-      return Effect.gen(function* () {
-        if (!isWithin(path, bundlePath, file)) {
-          return yield* failure("load Plugin contribution", manifest.pluginId, file, "file escapes bundle");
-        }
-        const canonicalBundle = yield* fs.realPath(bundlePath);
-        const canonicalFile = yield* fs.realPath(file);
-        if (!isWithin(path, canonicalBundle, canonicalFile)) {
-          return yield* failure("load Plugin contribution", manifest.pluginId, file, "file escapes bundle");
-        }
-        if (pointer.kind !== "mcp-server") {
-          yield* loadMarkdown(manifest.pluginId, canonicalFile);
-          return loadedContribution(manifest.pluginId, pointer, canonicalFile);
-        }
-        const loaded = yield* loadMcpServer(manifest.pluginId, canonicalFile);
-        const mcpServer = {
-          ...loaded,
-          credentialAvailable,
-          ...(connectionId ? { connectionId } : {}),
-        };
-        return loadedContribution(manifest.pluginId, pointer, canonicalFile, mcpServer);
-      }).pipe(
-        Effect.match({
-          onFailure: (error) => failedContribution(manifest.pluginId, pointer, file, error.message),
-          onSuccess: (contribution) => contribution,
-        }),
-      );
-    });
+    return yield* Effect.forEach(
+      manifest.contributions,
+      (pointer) => {
+        const file = path.resolve(bundlePath, pointer.file);
+        return Effect.gen(function* () {
+          if (!isWithin(path, bundlePath, file)) {
+            return yield* failure("load Plugin contribution", manifest.pluginId, file, "file escapes bundle");
+          }
+          const canonicalBundle = yield* fs.realPath(bundlePath);
+          const canonicalFile = yield* fs.realPath(file);
+          if (!isWithin(path, canonicalBundle, canonicalFile)) {
+            return yield* failure("load Plugin contribution", manifest.pluginId, file, "file escapes bundle");
+          }
+          if (pointer.kind !== "mcp-server") {
+            yield* loadMarkdown(manifest.pluginId, canonicalFile);
+            return loadedContribution(manifest.pluginId, pointer, canonicalFile);
+          }
+          const loaded = yield* loadMcpServer(manifest.pluginId, canonicalFile);
+          const mcpServer = {
+            ...loaded,
+            credentialAvailable,
+            ...(connectionId ? { connectionId } : {}),
+          };
+          return loadedContribution(manifest.pluginId, pointer, canonicalFile, mcpServer);
+        }).pipe(
+          Effect.match({
+            onFailure: (error) => failedContribution(manifest.pluginId, pointer, file, error.message),
+            onSuccess: (contribution) => contribution,
+          }),
+        );
+      },
+      { concurrency: 1 },
+    );
   });
 
   const itemFrom = Effect.fn("PluginManager.itemFrom")(function* (
@@ -355,8 +267,11 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
     const picture = yield* store.picture.pipe(
       Effect.mapError((error) => failure("read Plugin installs", null, null, error)),
     );
-    const plugins = yield* Effect.forEach(entries, (entry) =>
-      itemFrom(entry, picture.pluginInstalls.find((record) => record.pluginId === entry.pluginId) ?? null),
+    const plugins = yield* Effect.forEach(
+      entries,
+      (entry) =>
+        itemFrom(entry, picture.pluginInstalls.find((record) => record.pluginId === entry.pluginId) ?? null),
+      { concurrency: 1 },
     );
     const requirements = plugins.flatMap((plugin) =>
       plugin.requiredConnections.map((connection) => ({ connection, pluginId: plugin.pluginId })),
@@ -379,13 +294,16 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
   const retainedConnectionNotices = Effect.fn("PluginManager.retainedConnectionNotices")(function* (
     item: PluginItem,
   ) {
-    const retained = yield* Effect.forEach(item.requiredConnections, (requirement) =>
-      Effect.gen(function* () {
-        const connection = yield* connections
-          .findSystem(requirement)
-          .pipe(Effect.mapError((error) => failure("uninstall Plugin", item.pluginId, null, error)));
-        return connection?.status === "established" ? requirement : null;
-      }),
+    const retained = yield* Effect.forEach(
+      item.requiredConnections,
+      (requirement) =>
+        Effect.gen(function* () {
+          const connection = yield* connections
+            .findSystem(requirement)
+            .pipe(Effect.mapError((error) => failure("uninstall Plugin", item.pluginId, null, error)));
+          return connection?.status === "established" ? requirement : null;
+        }),
+      { concurrency: 1 },
     );
     return retained.flatMap((connection) =>
       connection ? [`The ${connection} Connection remains established.`] : [],
@@ -483,14 +401,14 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
         );
         yield* store.uninstallPlugin(pluginId).pipe(
           Effect.mapError((error) => failure("uninstall Plugin", pluginId, null, error)),
-          Effect.onExit((exit) => {
-            if (Exit.isSuccess(exit)) return Effect.void;
-            return restore(reclaimed).pipe(
+          Effect.onError(() =>
+            restore(reclaimed).pipe(
               Effect.mapError((restoreError) =>
                 failure("restore Plugin", pluginId, reclaimed?.installedPath ?? null, restoreError),
               ),
-            );
-          }),
+              Effect.ignore({ log: true }),
+            ),
+          ),
         );
         return {
           overview: yield* overview(),
@@ -540,7 +458,7 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
                 }),
               ),
             ),
-          { discard: true },
+          { discard: true, concurrency: 1 },
         ),
       ),
       Effect.mapError((error) => failure("load Plugin installs", null, null, error)),
