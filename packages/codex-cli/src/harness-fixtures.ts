@@ -305,6 +305,7 @@ const Capture = Schema.fromJsonString(
     hasGhToken: Schema.Boolean,
     hasLinearApiKey: Schema.Boolean,
     codexHome: Schema.NullOr(Schema.String),
+    cacheHome: Schema.NullOr(Schema.String),
   }),
 );
 

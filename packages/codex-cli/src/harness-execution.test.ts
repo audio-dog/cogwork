@@ -133,10 +133,13 @@ describe("codexRunner execution", { timeout: 30_000 }, () => {
               },
             }),
           ]);
-          yield* harness.run(makeRequest({ checkoutPath, session: freshSession })).pipe(Stream.runDrain);
+          const capture = yield* collectEvents(
+            harness.run(makeRequest({ checkoutPath, session: freshSession })),
+          ).pipe(Effect.flatMap(structuredCapture));
 
           const granted = calls[0]?.additionalDirectories ?? [];
           assert.sameMembers(granted, [
+            capture.cacheHome,
             gitDirectory,
             `${commonDirectory}/objects`,
             `${commonDirectory}/refs`,
@@ -164,7 +167,9 @@ describe("codexRunner execution", { timeout: 30_000 }, () => {
             }),
           ]);
           yield* harness
-            .run(makeRequest({ checkoutPath, session: freshSession, operation: "triage" }))
+            .run(
+              makeRequest({ checkoutPath, session: freshSession, operation: "triage", profile: "read-only" }),
+            )
             .pipe(Stream.runDrain);
 
           const call = calls[0];

@@ -8,6 +8,7 @@ interface EnvironmentRule {
   readonly inherited: ReadonlyArray<string>;
   readonly allowed?: ReadonlyArray<string>;
   readonly denied?: ReadonlyArray<string>;
+  readonly assigned?: Readonly<Record<string, string>>;
 }
 
 const inheritedEnvironmentNames = ({ inherited, allowed = [], denied = [] }: EnvironmentRule) => {
@@ -58,12 +59,14 @@ const sandboxWithCurrentEnvironment = (
 });
 
 export const localProcessSandboxProvider = (directory: string, rule: EnvironmentRule) => {
+  const assigned = rule.assigned ?? {};
+  const keptNames = [...(rule.allowed ?? []), ...Object.keys(assigned)];
   const scrubEnv: Array<string> = [];
   const refreshEnvironment = () => {
     scrubEnv.splice(
       0,
       scrubEnv.length,
-      ...environmentVariablesToRemove(Object.keys(process.env), rule.inherited, rule.allowed, rule.denied),
+      ...environmentVariablesToRemove(Object.keys(process.env), rule.inherited, keptNames, rule.denied),
     );
   };
   refreshEnvironment();
@@ -75,11 +78,12 @@ export const localProcessSandboxProvider = (directory: string, rule: Environment
     passEnv: [...inheritedEnvironmentNames(rule)],
     scrubEnv,
   });
-  const register = (sandbox: SandboxHandle) => {
-    const current = sandboxWithCurrentEnvironment(sandbox, refreshEnvironment);
-    handles.set(current.id, current);
-    return current;
-  };
+  const register = (sandbox: SandboxHandle) =>
+    sandbox.env.set(assigned).then(() => {
+      const current = sandboxWithCurrentEnvironment(sandbox, refreshEnvironment);
+      handles.set(current.id, current);
+      return current;
+    });
   return {
     name: provider.name,
     capabilities: () => provider.capabilities(),
