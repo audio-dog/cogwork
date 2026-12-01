@@ -1,0 +1,393 @@
+apps/cli/src/cancel-command.ts
+  s_a56ecac341fad3::t_6c6c1f7e0f8085 13,64,68
+apps/cli/src/cli.test.ts
+  s_a56ecac341fad3::t_4ce397754ad6a2 9,38,68
+apps/cli/src/commands.test.ts
+  s_a56ecac341fad3::t_2a5ab1ce2cd34d 2,4,6-8,11,221-222,227-228,257-258,284-294,309-319,334-343,360-369,385-393
+apps/cli/src/commands.ts
+  s_a56ecac341fad3::t_428a78ff9428ec 10,55,57
+apps/cli/src/connection-commands.test.ts
+  s_a56ecac341fad3::t_f44baea0b315b9 1,24,39,56-59,102,123,139,156-160
+apps/cli/src/connection-commands.ts
+  s_a56ecac341fad3::t_a28c75d794af13 6,21,92,100,109,128,154-158,185,199,206,234
+apps/cli/src/contribution-settings-commands.ts
+  s_a56ecac341fad3::t_550495a6d65e0c 18,97
+apps/cli/src/credentials-connection.test.ts
+  s_a56ecac341fad3::t_6b3b98df122345 1-164
+apps/cli/src/credentials-fixtures.ts
+  s_a56ecac341fad3::t_75634d5812dc96 1-35
+apps/cli/src/credentials.test.ts
+  s_a56ecac341fad3::t_9872158d3fc926 12
+apps/cli/src/credentials.ts
+  s_a56ecac341fad3::t_b25ab452627645 12-13,133-134,138,206-207
+apps/cli/src/granola-login.ts
+  s_a56ecac341fad3::t_b2cb94e9fd95d9 6,43-44
+apps/cli/src/hand-back-command.test.ts
+  s_a56ecac341fad3::t_0cbbf3cdf0d6d3 1,17,20,35,38
+apps/cli/src/harness-commands.ts
+  s_a56ecac341fad3::t_5a0a57f7f88714 12,45,47,58,69
+apps/cli/src/limits-commands.ts
+  s_a56ecac341fad3::t_acdc5871fd5956 13,34
+apps/cli/src/login-commands.ts
+  s_a56ecac341fad3::t_09f9a8514874f5 1,13,40,51,83
+apps/cli/src/login.test.ts
+  s_a56ecac341fad3::t_c95c06588d98af 15,31
+apps/cli/src/operation-settings-commands.ts
+  s_a56ecac341fad3::t_4c2dd469e88953 22,163
+apps/cli/src/platform.ts
+  s_a56ecac341fad3::t_5e5ea54074428b 9,29
+apps/cli/src/plugin-commands.ts
+  s_a56ecac341fad3::t_93c4868ad72797 9,27,36
+apps/cli/src/replay-commands.ts
+  s_a56ecac341fad3::t_35642ba18c0b20 14,89,121
+apps/cli/src/rpc.test.ts
+  s_a56ecac341fad3::t_a9a3bca08894c8 4,16,34-36,93-95,121,124-130,222,253
+apps/cli/src/rpc.ts
+  s_a56ecac341fad3::t_56815f323a6bd6 12-13,23-24,140-152,204-207,217,228-233,337,342,400-401
+apps/cli/src/run-commands.ts
+  s_a56ecac341fad3::t_edde765dc99853 9,40,49,58
+apps/cli/src/scheduling-commands.ts
+  s_a56ecac341fad3::t_ad2f597d7b5208 7,16
+apps/cli/src/slack-login.test.ts
+  s_a56ecac341fad3::t_3f963994837537 15,64
+apps/cli/src/slack-login.ts
+  s_a56ecac341fad3::t_1b55a5af0a83de 249,300-301
+apps/cli/src/status-commands.ts
+  s_a56ecac341fad3::t_1a54a59c4668a1 8,25,28
+apps/cli/src/telemetry-store.ts
+  s_a56ecac341fad3::t_6640306c67ca48 12,19,210-212,217,225
+apps/cli/src/telemetry.test.ts
+  s_a56ecac341fad3::t_c500e866fcde8c 19,33
+apps/cli/src/watch-commands.ts
+  s_a56ecac341fad3::t_10bb9b08366a60 26,111
+apps/cli/src/watch.test.ts
+  s_a56ecac341fad3::t_5e48a970c722f0 7,13,212-214,222,224,235,267,271,296-297
+apps/cli/src/workflow-commands.ts
+  s_a56ecac341fad3::t_086ab11a2249ab 11,52,59,68,86,96,110,120,129,139,149,158,167
+apps/cli/src/workspace-commands.test.ts
+  s_a56ecac341fad3::t_b73a60845ed82a 3,15,22-29,42-44,47-56,82-84,87-96
+apps/cli/src/workspace-commands.ts
+  s_a56ecac341fad3::t_68f1266b721cd0 10,48,59,82,93,107,118,126,134
+apps/desktop/src/main/daemon-bridge.ts
+  s_a56ecac341fad3::t_0837d12c4a7a52 2,23
+apps/desktop/src/main/desktop-environment.test.ts
+  s_a56ecac341fad3::t_cb083dba03e954 4,86-90,98-104
+apps/desktop/src/main/desktop-notifications.ts
+  s_a56ecac341fad3::t_27cdbeb7bc399f 1,34,85,101,131,175
+apps/desktop/src/main/engine-supervisor-fixtures.ts
+  s_a56ecac341fad3::t_9f813016d71cb2 3-14,31-35
+apps/desktop/src/main/engine-supervisor-profile.test.ts
+  s_a56ecac341fad3::t_6916beb79ba572 1,6-12,18-23,28-33,47-51,74-78,89-94,101-105,118-123,126,146-152,159-163
+apps/desktop/src/main/engine-supervisor-profile.ts
+  s_a56ecac341fad3::t_15ee0f34f06034 7,11,27,32,75
+apps/desktop/src/main/engine-supervisor-stop.test.ts
+  s_a56ecac341fad3::t_c401a78790045c 5-11,72-77
+apps/desktop/src/main/ipc-fixtures.ts
+  s_a56ecac341fad3::t_05859e29a6b8e9 8,50-52
+apps/desktop/src/main/ipc-profiling.test.ts
+  s_a56ecac341fad3::t_696058ff0394fc 1,182,193,214,216,239,243,266
+apps/desktop/src/main/ipc.ts
+  s_a56ecac341fad3::t_bf248de0ffa324 32,199
+apps/desktop/src/main/process-health.ts
+  s_a56ecac341fad3::t_bd27c08258350f 84
+apps/desktop/src/renderer/src/features/attention.test.ts
+  s_a56ecac341fad3::t_0656702566e4d0 1,3,10-13,24-25,34-35,52
+apps/desktop/src/renderer/src/features/configuration-picture.test.ts
+  s_a56ecac341fad3::t_8d34d941c91eef 3-4,59,158,225,279,281,284
+apps/desktop/src/renderer/src/features/connection-form.test.ts
+  s_a56ecac341fad3::t_ee5e03b5843f74 1,57-58,70-73,83-86
+apps/desktop/src/renderer/src/features/connections-view.test.ts
+  s_a56ecac341fad3::t_1748534acba2f5 1,9,26,39,84
+apps/desktop/src/renderer/src/features/connections-view.ts
+  s_a56ecac341fad3::t_11b3fa6ff38321 1-6,10,33-34,40
+apps/desktop/src/renderer/src/features/desktop-notifications.tsx
+  s_a56ecac341fad3::t_f11be113955f77 5-6,42-43,55,120
+apps/desktop/src/renderer/src/features/feed.test.ts
+  s_a56ecac341fad3::t_6a93a6260af1e4 4,14,28-46,48,63-70,72,93-103,105,117
+apps/desktop/src/renderer/src/features/harness-alerts.test.ts
+  s_a56ecac341fad3::t_5bac3065d86085 7,10-11,14,44,71-73,75,189-191
+apps/desktop/src/renderer/src/features/item-tab.test.ts
+  s_a56ecac341fad3::t_c85f73d85515ca 5,9-10,18,46,58,103-109,115,124,150-159
+apps/desktop/src/renderer/src/features/operation-settings.ts
+  s_a56ecac341fad3::t_87a2c0475e0374 16,227
+apps/desktop/src/renderer/src/features/plugin-configuration.test.ts
+  s_a56ecac341fad3::t_4b25db7a34e292 2-3,7,49,56,81,101,106-108,138,140,143
+apps/desktop/src/renderer/src/features/plugin-configuration.ts
+  s_a56ecac341fad3::t_57644ddde2fe23 6,13,34,40,51-52,122-125,144,156-158
+apps/desktop/src/renderer/src/features/run-activity.ts
+  s_a56ecac341fad3::t_5091e7a05d7f2e 17,413-414,438-441,456,459
+apps/desktop/src/renderer/src/features/run-transcript.test.ts
+  s_a56ecac341fad3::t_44a75bbb218891 6,372-373
+apps/desktop/src/renderer/src/features/use-daemon-limit.ts
+  s_a56ecac341fad3::t_07a45ba95f66aa 3,12
+apps/desktop/src/renderer/src/features/workflow-daemon-provider.test.tsx
+  s_a56ecac341fad3::t_0b48e904d0dcd1 3-9,11,13,18,34-37,56,128-131
+apps/desktop/src/renderer/src/features/workflow-edits.test.ts
+  s_a56ecac341fad3::t_257b1c858ab87d 4,56-57,61-62,94-95
+apps/desktop/src/renderer/src/features/workflow-edits.ts
+  s_a56ecac341fad3::t_341b203d05b456 1-3,5-8,37-39,56,59,119
+apps/desktop/src/renderer/src/features/workflow-import-review.test.ts
+  s_a56ecac341fad3::t_139553259a7684 1,13
+apps/desktop/src/renderer/src/features/workflow-import-review.ts
+  s_a56ecac341fad3::t_e3843f45c80721 1-6,38-40
+apps/desktop/src/renderer/src/features/workflow-session.test.tsx
+  s_a56ecac341fad3::t_6f4401d65b42a4 3,5,7,11,26-28,121,124,127,129,160,162-163,175,226
+apps/desktop/src/renderer/src/features/workflow-session.tsx
+  s_a56ecac341fad3::t_2ae4d3d84b56c9 16,133-134,205
+apps/desktop/src/renderer/src/features/workflow-transfer.test.ts
+  s_a56ecac341fad3::t_01a3efa8a044bb 1,15,85-89
+apps/desktop/src/renderer/src/features/workflow-transfer.ts
+  s_a56ecac341fad3::t_73164c1d87901d 4,41-47,51-53
+apps/desktop/src/renderer/src/features/working-copy-provider.tsx
+  s_a56ecac341fad3::t_64c40147577758 1-8,138
+apps/desktop/src/renderer/src/features/working-copy.test.ts
+  s_a56ecac341fad3::t_4fdb4bc7da033b 1-8,15,21-26,35,60-63,66-67,72,82-87,111,114,118-119,126-131,138-140,176,183-184,194-196,204,218,233,246,256,266-268,290
+apps/desktop/src/renderer/src/features/working-copy.ts
+  s_a56ecac341fad3::t_55122cfd8c688a 20,336
+apps/desktop/src/renderer/src/features/workspace-record.test.ts
+  s_a56ecac341fad3::t_823bbe9d7f1018 9,26-27,30-34,37-47,70-72,75-97,99-101,128-135
+apps/desktop/src/renderer/src/routes/_app/attention.tsx
+  s_a56ecac341fad3::t_5b9fc1451c318c 4-5,51-52,83-85
+apps/desktop/src/renderer/src/routes/settings/general.tsx
+  s_a56ecac341fad3::t_bed87c48395e93 4,12-13,38,42-47,50-55,58-63
+apps/desktop/src/renderer/src/store/right-panel.ts
+  s_a56ecac341fad3::t_e568f1a745667a 1,4,10-11,72-91,137,148-151
+apps/desktop/src/renderer/src/testing/configuration.tsx
+  s_a56ecac341fad3::t_6a55bc95bedab7 1,16-18
+configs/lint/areas/c-01.ts
+  s_a56ecac341fad3::t_01d733bc1397f0 1-35
+configs/lint/areas/c-03.ts
+  s_a56ecac341fad3::t_863af31d93d0ed 1-40
+configs/lint/areas/c-08.ts
+  s_a56ecac341fad3::t_815d25d2e6ae0b 1-35
+configs/lint/areas/c-10.ts
+  s_a56ecac341fad3::t_8975a804f3508f 1-38
+configs/lint/areas/c-13.ts
+  s_a56ecac341fad3::t_83c2394aaad1ab 1-41
+configs/lint/areas/d-04.ts
+  s_a56ecac341fad3::t_7988196087bb34 1-11
+configs/lint/areas/e-20.ts
+  s_a56ecac341fad3::t_c05327a177d4bd 1-8
+configs/lint/areas/e-40.ts
+  s_a56ecac341fad3::t_d2a0a6b515e364 1-13
+configs/lint/oxlint/anti-slop.ts
+  s_a56ecac341fad3::t_2a4ee79e44735c 5,61
+oxlint.config.ts
+  s_a56ecac341fad3::t_54b1500b7c0199 3,5,10,12,15-17,19,155,157,162-163,170-171,173-174
+packages/cursor-acp/src/harness.test.ts
+  s_a56ecac341fad3::t_63b0137a26047f 18,42-44,250-256
+packages/cursor-acp/src/model.test.ts
+  s_a56ecac341fad3::t_03108fe73b12b7 70-81,89-94,101-112,132,147,149,156-161,172-180,183,185,192-203
+packages/engine/src/connection.test.ts
+  s_a56ecac341fad3::t_6bc200cfcc260e 26-53,66
+packages/engine/src/daemon-engine.ts
+  s_a56ecac341fad3::t_b8a7a6272e6d2a 61,114-115
+packages/engine/src/daemon-event-bus.ts
+  s_a56ecac341fad3::t_57ee1b436cdc72 73,78
+packages/engine/src/event-publisher.ts
+  s_a56ecac341fad3::t_efb023d1d57eaa 3,8,19,74,77,90-94,103,125-132,141,147,156,168,173,176
+packages/engine/src/external-harness-runtime.ts
+  s_a56ecac341fad3::t_e7b47c5d31b9b6 70,365
+packages/engine/src/github/adapter.ts
+  s_a56ecac341fad3::t_98f8728798e433 6,9
+packages/engine/src/github/cli-credential.test.ts
+  s_a56ecac341fad3::t_1ec40b7d05bdb8 3,17-21,209-215
+packages/engine/src/github/cli-credential.ts
+  s_a56ecac341fad3::t_d0578d28577c32 6,34,37
+packages/engine/src/github/host.test.ts
+  s_a56ecac341fad3::t_dfcba2d213a477 15,78,142,172,200,249
+packages/engine/src/github/host.ts
+  s_a56ecac341fad3::t_9b4578fed5d1d5 155,301
+packages/engine/src/github/index.ts
+  s_a56ecac341fad3::t_1db3b00a1988c3 1
+packages/engine/src/github/provider.ts
+  s_a56ecac341fad3::t_c8610a87e15930 41,413
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_a56ecac341fad3::t_69a41bc24646f6 1,151-155,319,332,358,377,481,490
+packages/engine/src/github/trigger-source-comments.test.ts
+  s_a56ecac341fad3::t_cc3394242685bd 11,135
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_a56ecac341fad3::t_f21bcd957618b1 16,20,28
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_a56ecac341fad3::t_fcf1c23436bedd 1,155-156,159,197,199,202,238,323,340-346,373-374
+packages/engine/src/github/trigger-source-polling.test.ts
+  s_a56ecac341fad3::t_0af76dc1825252 1,144-146,216-227,262-263
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_a56ecac341fad3::t_5262f049b14821 10,28,83
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  s_a56ecac341fad3::t_a70fbe91c7db7a 1,13,32,47-53,62,91,131,181,248,310,354,379
+packages/engine/src/granola-source.test.ts
+  s_a56ecac341fad3::t_3731aa48bf97b9 1,24,55,57,62,68,76-79,153,165-168
+packages/engine/src/granola-source.ts
+  s_a56ecac341fad3::t_c87dc0fa1ba3d0 2,4,7,11,26,85-86,92,99-102,118,142,163,165-167,170-172
+packages/engine/src/harness-readiness.ts
+  s_a56ecac341fad3::t_33e93b393165e3 19,167
+packages/engine/src/issue-search-tool.test.ts
+  s_a56ecac341fad3::t_94a84b9b9ee9d3 8,24,35,102
+packages/engine/src/issue-search-tool.ts
+  s_a56ecac341fad3::t_48d2e980fdf285 22
+packages/engine/src/issue-tracker-router.ts
+  s_a56ecac341fad3::t_fe81713f04e6fa 4,6,37-39
+packages/engine/src/issue-workflow-catalog.ts
+  s_a56ecac341fad3::t_204d6e6dd6ddf7 1-6,52,136,230
+packages/engine/src/json-event-stream.ts
+  s_a56ecac341fad3::t_42af404ee1e436 5,43,72
+packages/engine/src/linear/adapter.ts
+  s_a56ecac341fad3::t_101f2f82a41b95 6,9
+packages/engine/src/linear/host.test.ts
+  s_a56ecac341fad3::t_642a39bcd99b26 20,61,120,165,173,183,238
+packages/engine/src/linear/host.ts
+  s_a56ecac341fad3::t_b9318bf34af9fe 181,278
+packages/engine/src/linear/index.ts
+  s_a56ecac341fad3::t_097fb89f2e2bb8 2
+packages/engine/src/linear/trigger-source.test.ts
+  s_a56ecac341fad3::t_15c4239579e4bc 8,21,26,29,201-202,205,240,322-324
+packages/engine/src/park-notice.test.ts
+  s_a56ecac341fad3::t_74a4488a4d5f7d 1,28,71,78-80,91,100-102,120-128
+packages/engine/src/park-notice.ts
+  s_a56ecac341fad3::t_82865f72fb0a83 6,53
+packages/engine/src/plugin.test.ts
+  s_a56ecac341fad3::t_8175eea47d9ed3 1-8,16,68,125-132,258-260,313-318,320-321,358-366
+packages/engine/src/plugin.ts
+  s_a56ecac341fad3::t_4fff0dca170e9c 2,21,72,190-192,360,450
+packages/engine/src/provider-runner.ts
+  s_a56ecac341fad3::t_543762dcd9812a 50,56,243,279
+packages/engine/src/pull-request-tool.test.ts
+  s_a56ecac341fad3::t_98ff96499d18fd 8,43
+packages/engine/src/pull-request-tool.ts
+  s_a56ecac341fad3::t_a68257af9496bf 19
+packages/engine/src/registry.ts
+  s_a56ecac341fad3::t_26d9f0ad6ba06d 8,63
+packages/engine/src/run-control.test.ts
+  s_a56ecac341fad3::t_114df2b9bf559c 72,134,139
+packages/engine/src/run-plan-resolution.test.ts
+  s_a56ecac341fad3::t_26f5943e601e0d 2-3,10,15,30,120,122,190,195,251,256,318-321,323,327,333,339,341
+packages/engine/src/run-plan.test.ts
+  s_a56ecac341fad3::t_46d4ec00dcc75a 63,66,74
+packages/engine/src/run-preparation.test.ts
+  s_a56ecac341fad3::t_199577b835ff6f 3,11,71,73
+packages/engine/src/run-preparation.ts
+  s_a56ecac341fad3::t_a230b6eeca737b 6,22,63-67,70-72,84-86
+packages/engine/src/scripted-source.ts
+  s_a56ecac341fad3::t_2a599fb8cf0f68 1,31
+packages/engine/src/session-store.test.ts
+  s_a56ecac341fad3::t_903e9961583877 107,114,129
+packages/engine/src/slack-source.test.ts
+  s_a56ecac341fad3::t_40feb53d943dbe 1-7,36-39,45-46,63-71,181-189
+packages/engine/src/slack-source.ts
+  s_a56ecac341fad3::t_2f0aa325803dfe 2-3,7,12,138-141,143,236-239,241,372,374-382,385-387,445-446,466-467
+packages/engine/src/slack-write.test.ts
+  s_a56ecac341fad3::t_427a1e13d1f3a1 3,17,56,96
+packages/engine/src/sqlite-schema.ts
+  s_a56ecac341fad3::t_930830b8ca674e 7,57
+packages/engine/src/subagent-runner.test.ts
+  s_a56ecac341fad3::t_9d5eff4fdbcc1a 9,38,189,206
+packages/engine/src/subagent-runner.ts
+  s_a56ecac341fad3::t_16088195be51fe 63
+packages/engine/src/tools/file-diff-feed-content.test.ts
+  s_a56ecac341fad3::t_97b921d86e1961 5,20,25,40-60,192,200,223,248,257,281,311,336,358
+packages/engine/src/tools/file-diff-feed-delivery.test.ts
+  s_a56ecac341fad3::t_60fbcabca53df8 4,18,32,58,67,97,106,129,145,160,168,180,195,207
+packages/engine/src/tools/file-diff-feed-fallback.test.ts
+  s_a56ecac341fad3::t_f8c00c852725f7 33-34,42-43,91,98,105,114,117-120,122-128,142,145,152,265,272,275,291,300,303-309,311-317,332,336,354-355
+packages/engine/src/tools/file-diff-feed-lifecycle.test.ts
+  s_a56ecac341fad3::t_a0ecc519a19842 26,34,43-52,120,125,143,171,183,210,226,246,257,274,284,292,300,324,335,344,362,368,381,384-385,394,409
+packages/engine/src/tools/file-diff-fixtures.ts
+  s_a56ecac341fad3::t_c2f06494801a25 76-92,283,292
+packages/engine/src/tools/index.ts
+  s_a56ecac341fad3::t_6e4863e2620707 16
+packages/engine/src/tools/owned-tools.test.ts
+  s_a56ecac341fad3::t_0d4ff604a8e7dc 17,32
+packages/engine/src/tools/owned-tools.ts
+  s_a56ecac341fad3::t_65d1bd56c332ec 186,229
+packages/engine/src/tracker-trigger-source-reuse.test.ts
+  s_a56ecac341fad3::t_b1bb33ead76fcf 10,99
+packages/engine/src/tracker-trigger-source.test.ts
+  s_a56ecac341fad3::t_34f975d8bdb529 19,71,136,155,177,202,226,250,285,311,343
+packages/engine/src/tracker-trigger-source.ts
+  s_a56ecac341fad3::t_aadd5dedce93aa 136
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_a56ecac341fad3::t_69504aba7cbcb2 14-15,19,81,231,301
+packages/engine/src/trigger-observation-sources.test.ts
+  s_a56ecac341fad3::t_48c853c6f5f403 28,32,224,419,421
+packages/engine/src/trigger-observation-store.ts
+  s_a56ecac341fad3::t_42cf3407d4cf8d 296-300
+packages/engine/src/workflow-actions-issue.ts
+  s_a56ecac341fad3::t_0eb44c6a03ce60 4,11,66-67,69,72-74,86-88,96,111,154,167
+packages/engine/src/workflow-actions-slack.test.ts
+  s_a56ecac341fad3::t_8091822bcf80f1 2,5-7,13,25-32,65,70-76,79-86,91-92
+packages/engine/src/workflow-actions-slack.ts
+  s_a56ecac341fad3::t_0a7d247d2ec4c1 2-4,27-34,42,44,52
+packages/engine/src/workflow-actions-source-control.test.ts
+  s_a56ecac341fad3::t_6e4940ca174b4f 2,7,12,51-53,61,141,166-169
+packages/engine/src/workflow-actions-source-control.ts
+  s_a56ecac341fad3::t_8c93ea3018f584 5,10,13,80,82,102,105,112,114,117,160,187,194,224,235-236,249,327,342
+packages/engine/src/workflow-artifact-store.test.ts
+  s_a56ecac341fad3::t_7866f5d861d440 9,23
+packages/engine/src/workflow-attention.test.ts
+  s_a56ecac341fad3::t_ad3894aafd3a81 2,7,14,16,27-28,43,61,74,101,156,169,190-192,232
+packages/engine/src/workflow-attention.ts
+  s_a56ecac341fad3::t_8eac6efc251304 13,126,172
+packages/engine/src/workflow-machine-readiness.test.ts
+  s_a56ecac341fad3::t_18931600f0c0e3 3,10-11,43,48-56,111-122,126-131,138
+packages/engine/src/workflow-machine-readiness.ts
+  s_a56ecac341fad3::t_ed6ee63e2c3a34 21,44-46
+packages/engine/src/workflow-run-admission.test.ts
+  s_a56ecac341fad3::t_b5a49207ef1332 1,10,55-57,65-71,82-84,106
+packages/engine/src/workflow-run-admission.ts
+  s_a56ecac341fad3::t_6cdbafde70c8e5 2,6,13,43,64,66
+packages/engine/src/workflow-run-admissions-fixtures.ts
+  s_a56ecac341fad3::t_98781e5791432e 2,7,11,22,24,61,64,68,74
+packages/engine/src/workflow-run-approval.test.ts
+  s_a56ecac341fad3::t_8c7b091996c6b6 6,271,286,296
+packages/engine/src/workflow-run-attempts.ts
+  s_a56ecac341fad3::t_41575d9234889d 4,39,111,190,201,210,439
+packages/engine/src/workflow-run-checkout.test.ts
+  s_a56ecac341fad3::t_e7f1557f1de4dd 1-6,379,385,461,484
+packages/engine/src/workflow-run-coding-template.test.ts
+  s_a56ecac341fad3::t_7ced4896fad08b 3,9,17,53-60,171-172,222,225,245-251
+packages/engine/src/workflow-run-documents-fixtures.ts
+  s_a56ecac341fad3::t_a42d5beef40bcc 14,52,193
+packages/engine/src/workflow-run-engine-tools.ts
+  s_a56ecac341fad3::t_930bf61b6233e3 7,10,14,34,46,49
+packages/engine/src/workflow-run-execution-context.ts
+  s_a56ecac341fad3::t_04928901e56e12 18
+packages/engine/src/workflow-run-fan-out.test.ts
+  s_a56ecac341fad3::t_2d6eadf2130726 6,12,62-63,65-74,193
+packages/engine/src/workflow-run-fixtures.ts
+  s_a56ecac341fad3::t_1bcbddaf112182 47,227-230
+packages/engine/src/workflow-run-hand-back.test.ts
+  s_a56ecac341fad3::t_bcbc0cd181d3a0 6,87,164
+packages/engine/src/workflow-run-pending-plan.ts
+  s_a56ecac341fad3::t_a0793313cc1456 49
+packages/engine/src/workflow-run-retry.test.ts
+  s_a56ecac341fad3::t_59ad6c0487159c 6,8-9,20,64,132,144,275,409
+packages/engine/src/workflow-run-run-plan.test.ts
+  s_a56ecac341fad3::t_4222a2104d695f 4,6,160,167,340,394-400,438-444
+packages/engine/src/workflow-run-settled-run.test.ts
+  s_a56ecac341fad3::t_1fd8d09871a7d3 6,9,121,127,226
+packages/engine/src/workflow-run-touchpoints.ts
+  s_a56ecac341fad3::t_58a39069926fa6 13,22,35,38-39,49,98,101,107-110,133-136,155,159-162,188,199-202,229,241,243-244
+packages/engine/src/workflow-run.ts
+  s_a56ecac341fad3::t_9ff09e0ba25497 5,58,60,62,85,102,107,109,112-117,123,126,128,138,155,217,231,280,374,428
+packages/engine/src/worktree-setup-tool.ts
+  s_a56ecac341fad3::t_804b5a1adddefd 19
+packages/process-diagnostics/src/process-profiler.test.ts
+  s_a56ecac341fad3::t_0563313043b15c 10,58-62,73-78,93-98,123-127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8a550722fcf79dd64851499977030986272cbf22",
+  "prompts": {},
+  "sessions": {
+    "s_a56ecac341fad3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "110b65cc-a062-4d60-b57a-4dd91b620994",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
