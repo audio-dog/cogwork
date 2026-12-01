@@ -1,0 +1,27 @@
+packages/engine/src/connection-account.test.ts
+  s_1ba607d6203f02::t_e2fbd26c53d0ed 22-23
+packages/engine/src/connection-fixtures.ts
+  s_1ba607d6203f02::t_125a2764d0bed4 63
+packages/engine/src/connection-readiness.test.ts
+  s_1ba607d6203f02::t_e1e1412881803d 1,18,22-25
+packages/engine/src/connection-recovery.test.ts
+  s_1ba607d6203f02::t_518b8c06e0dcfd 3,23-53
+packages/engine/src/credential-store-resolution.ts
+  s_1ba607d6203f02::t_d3c58af603dc46 81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "de67f787a5f9f22b01630aeaacd01d288ca08adf",
+  "prompts": {},
+  "sessions": {
+    "s_1ba607d6203f02": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "68c85694-e67f-4542-8a10-6545c2edec16",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
