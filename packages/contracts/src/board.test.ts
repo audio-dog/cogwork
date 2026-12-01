@@ -115,6 +115,37 @@ describe("applyDaemonEvent", () => {
     assert.strictEqual(titleOf(board.items.get("beta::1")?.item), "Beta");
   });
 
+  it("removes the Runs of a started-over item and keeps other items' Runs", () => {
+    const runOf = (id: string, runWorkspace: string, workItem: string) =>
+      event({
+        _tag: "RunChanged",
+        run: runSummary({
+          id,
+          workspace: runWorkspace,
+          workItem,
+          operation: "implement",
+          harness: "cursor",
+          branch: null,
+          session: null,
+          usage: null,
+          status: "failed",
+          startedAtMillis: 0,
+          endedAtMillis: 1,
+          eventCount: 0,
+        }),
+      });
+
+    const board = fold([
+      runOf("first", "acme", "issue:acme:%231"),
+      runOf("second", "acme", "issue:acme:%231"),
+      runOf("other-item", "acme", "issue:acme:%232"),
+      runOf("other-workspace", "beta", "issue:acme:%231"),
+      event({ _tag: "ItemStartedOver", workspace: "acme", workItem: "issue:acme:%231" }),
+    ]);
+
+    assert.deepStrictEqual([...board.runs.keys()].toSorted(), ["other-item", "other-workspace"]);
+  });
+
   it("tolerates removing an item the board never had", () => {
     const board = fold([event({ _tag: "ItemRemoved", workspace: "acme", id: "1" })]);
     assert.strictEqual(board.items.size, 0);
