@@ -17,12 +17,12 @@ describe("Connections view", () => {
     expect(
       connectionAction(
         item({
-          connection: {
+          connection: Connection.make({
             id: connectionIdOf("linear", "acme"),
             system: "linear",
             account: "acme",
             status: "established",
-          },
+          }),
           readiness: { _tag: "Ready" },
         }),
       ),
@@ -30,12 +30,12 @@ describe("Connections view", () => {
     expect(
       connectionStatus(
         item({
-          connection: {
+          connection: Connection.make({
             id: connectionIdOf("linear", "acme"),
             system: "linear",
             account: "acme",
             status: "established",
-          },
+          }),
           readiness: { _tag: "Ready" },
         }),
       ),
@@ -43,12 +43,12 @@ describe("Connections view", () => {
     expect(
       connectionAction(
         item({
-          connection: {
+          connection: Connection.make({
             id: connectionIdOf("linear", "acme"),
             system: "linear",
             account: "acme",
             status: "revoked",
-          },
+          }),
         }),
       ),
     ).toBe("re-connect");

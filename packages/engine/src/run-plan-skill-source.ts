@@ -1,6 +1,7 @@
 import type { RunPlanContributionMember } from "@cogwork/contracts";
 import { parseSkill, renderCatalog, type SkillMetadata, withSkills } from "@tanstack/ai-skills";
 import * as Arr from "effect/Array";
+import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as FiberSet from "effect/FiberSet";
 import * as FileSystem from "effect/FileSystem";
@@ -24,7 +25,12 @@ export const runPlanSkillsMiddleware = Effect.fn("RunPlanSkillSource.middleware"
   const admitted = new Map(skills.map((skill) => [skill.name, skill]));
   const describe = (skill: RunPlanContributionMember) =>
     fs.readFileString(skill.source).pipe(
-      Effect.flatMap((raw) => Effect.try(() => ({ ...parseSkill(raw).metadata, name: skill.name }))),
+      Effect.flatMap((raw) =>
+        Effect.try({
+          try: () => ({ ...parseSkill(raw).metadata, name: skill.name }),
+          catch: (cause) => new Cause.UnknownError(cause, "the Skill file does not parse"),
+        }),
+      ),
       Effect.tapError((error) =>
         Effect.logWarning("Skill is not supplied", { skill: skill.identity, message: error.message }),
       ),
@@ -34,7 +40,7 @@ export const runPlanSkillsMiddleware = Effect.fn("RunPlanSkillSource.middleware"
     withSkills({
       list: () =>
         runPromise(
-          Effect.forEach(skills, describe).pipe(
+          Effect.forEach(skills, describe, { concurrency: 1 }).pipe(
             Effect.map((described) => fitCatalog(Arr.getSomes(described))),
             Effect.tap(({ dropped }) =>
               dropped.length === 0

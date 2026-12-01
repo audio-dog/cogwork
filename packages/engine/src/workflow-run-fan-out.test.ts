@@ -78,7 +78,7 @@ const exerciseFanOut = Effect.fn("WorkflowRunTest.exerciseFanOut")(function* (
       },
     })),
   );
-  yield* Effect.forEach(children, (child) => runner.execute(child), { discard: true });
+  yield* Effect.forEach(children, (child) => runner.execute(child), { discard: true, concurrency: 1 });
   assert.deepStrictEqual(
     (yield* notifications.list).map(({ summary }) => summary),
     [...summaries],
@@ -89,6 +89,7 @@ describe("WorkflowRun", () => {
   it.effect("fans each result element into one child item with inherited lineage", () =>
     Effect.forEach([[], ["First", "Second", "Third"]] as const, exerciseFanOut, {
       discard: true,
+      concurrency: 1,
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
@@ -286,6 +287,7 @@ describe("WorkflowRun", () => {
       yield* runner.execute(granolaAdmission);
       yield* Effect.forEach(yield* observationStore.admissions, (child) => runner.execute(child), {
         discard: true,
+        concurrency: 1,
       });
 
       assert.deepStrictEqual(yield* Ref.get(writes), [

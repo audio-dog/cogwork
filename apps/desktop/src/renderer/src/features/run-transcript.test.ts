@@ -1,9 +1,13 @@
 import {
   agUiFileDiffUnavailableEvent,
   RunActivity,
+  RunId,
   type RunStatus,
   type RunWatchItem,
+  WorkItemId,
+  WorkspaceId,
 } from "@cogwork/contracts";
+import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vitest";
@@ -45,21 +49,22 @@ const reviewerCard = {
   message: null,
 } satisfies TranscriptEntry;
 
-const shell = (command: string, args = JSON.stringify({ command })) => tool({ args });
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+const json = (value: unknown) => Option.getOrElse(encodeJson(value), () => "");
+
+const shell = (command: string, args = json({ command })) => tool({ args });
 
 const shellOutput = (output: string, exitCode = 0) =>
-  JSON.stringify({ aggregated_output: output, exit_code: exitCode, status: "completed" });
+  json({ aggregated_output: output, exit_code: exitCode, status: "completed" });
 
 const text = (value: string, key = "text:1") =>
   ({ kind: "text", key, text: value }) satisfies TranscriptEntry;
 
-const decodeActivity = Schema.decodeSync(RunActivity);
-
 const activity = (event: RunActivity["event"], seq: number) =>
-  decodeActivity({
-    runId: "r",
-    workspace: "w",
-    workItem: "i",
+  RunActivity.make({
+    runId: RunId.make("r"),
+    workspace: WorkspaceId.make("w"),
+    workItem: WorkItemId.make("i"),
     operation: "implement",
     seq,
     atMillis: 0,
@@ -88,17 +93,17 @@ describe("stageNote", () => {
 
 describe("commandOf", () => {
   it("unwraps the shell that the harness wraps every command in", () => {
-    expect(commandOf(JSON.stringify({ command: "/bin/zsh -lc 'gh pr checks'" }))).toBe("gh pr checks");
+    expect(commandOf(json({ command: "/bin/zsh -lc 'gh pr checks'" }))).toBe("gh pr checks");
   });
 
   it("keeps the command when the closing quote is lost to nested quoting", () => {
-    expect(commandOf(JSON.stringify({ command: `/bin/zsh -lc "git log $(git merge-base HEAD main)'` }))).toBe(
+    expect(commandOf(json({ command: `/bin/zsh -lc "git log $(git merge-base HEAD main)'` }))).toBe(
       "git log $(git merge-base HEAD main)'",
     );
   });
 
   it("returns nothing for a call that is not a shell command", () => {
-    expect(commandOf(JSON.stringify({ changes: [{ path: "a.ts", kind: "update" }] }))).toBe("");
+    expect(commandOf(json({ changes: [{ path: "a.ts", kind: "update" }] }))).toBe("");
   });
 });
 
@@ -134,7 +139,7 @@ describe("transcriptRows", () => {
   });
 
   it("reads a file edit as its paths, not as a command", () => {
-    const changes = JSON.stringify({
+    const changes = json({
       changes: [
         { path: "/w/cogwork.worktrees/b/apps/cli/src/a.ts", kind: "update" },
         { path: "/w/cogwork.worktrees/b/apps/cli/src/b.ts", kind: "update" },
@@ -147,7 +152,7 @@ describe("transcriptRows", () => {
   });
 
   it("labels an all-delete change set as deleted", () => {
-    const changes = JSON.stringify({ changes: [{ path: "/w/tmp.json", kind: "delete" }] });
+    const changes = json({ changes: [{ path: "/w/tmp.json", kind: "delete" }] });
     const [row] = transcriptRows([tool({ args: changes })], true);
 
     if (row?.kind !== "work") throw new Error("expected a work row");
@@ -272,7 +277,7 @@ describe("non-shell tool results", () => {
   });
 
   it("reads failure from status when there is no exit code", () => {
-    const changes = JSON.stringify({ changes: [{ path: "/w/a.ts", kind: "update" }] });
+    const changes = json({ changes: [{ path: "/w/a.ts", kind: "update" }] });
     const [row] = transcriptRows([tool({ args: changes, result: '{"changes":[],"status":"failed"}' })], true);
 
     if (row?.kind !== "work") throw new Error("expected a work row");
@@ -343,10 +348,7 @@ describe("statusLine", () => {
   it("folds raw activities straight to the line", () => {
     const activities = [
       activity({ type: "TOOL_CALL_START", toolCallId: "t1", toolCallName: "command_execution" }, 0),
-      activity(
-        { type: "TOOL_CALL_ARGS", toolCallId: "t1", delta: JSON.stringify({ command: "gh pr checks" }) },
-        1,
-      ),
+      activity({ type: "TOOL_CALL_ARGS", toolCallId: "t1", delta: json({ command: "gh pr checks" }) }, 1),
     ];
 
     expect(statusLine(foldTranscript(activities), "running")).toBe("Running gh pr checks…");
@@ -380,7 +382,7 @@ describe("headingLine while history replays", () => {
 
   const command = (call: string, seq: number, line: string) => [
     activity({ type: "TOOL_CALL_START", toolCallId: call, toolCallName: "command_execution" }, seq),
-    activity({ type: "TOOL_CALL_ARGS", toolCallId: call, delta: JSON.stringify({ command: line }) }, seq + 1),
+    activity({ type: "TOOL_CALL_ARGS", toolCallId: call, delta: json({ command: line }) }, seq + 1),
   ];
 
   const history = [

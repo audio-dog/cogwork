@@ -8,6 +8,7 @@ import {
 } from "@cogwork/contracts";
 import type * as Cause from "effect/Cause";
 import * as Data from "effect/Data";
+import * as DateTime from "effect/DateTime";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import {
@@ -158,7 +159,7 @@ const installedPluginOf = (plugin: PluginItem): InstalledPlugin | null => {
       pluginId: plugin.pluginId,
       resolvedIdentity: plugin.record.resolvedIdentity,
       principal: plugin.record.principal,
-      installedAt: new Date(plugin.record.installedAtMillis).toISOString(),
+      installedAt: DateTime.formatIso(DateTime.makeUnsafe(plugin.record.installedAtMillis)),
     },
     name: plugin.name,
     summary: plugin.summary,

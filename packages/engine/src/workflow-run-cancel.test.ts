@@ -27,7 +27,7 @@ const startGatedRun = Effect.fn("startGatedRun")(function* () {
     Stream.fromEffect(
       Deferred.succeed(started, undefined).pipe(
         Effect.andThen(Deferred.await(release)),
-        Effect.map(() => resultEvent(allClear)),
+        Effect.andThen(resultEvent(allClear)),
         Effect.onInterrupt(() => Deferred.succeed(aborted, undefined)),
       ),
     );

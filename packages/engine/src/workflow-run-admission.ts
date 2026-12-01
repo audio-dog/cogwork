@@ -1,10 +1,13 @@
 import {
   keyOf,
   LineageId,
+  RunPlanWorkContextProse,
   type RunId,
   type WorkflowOperationElement,
   type WorkflowRecord,
 } from "@cogwork/contracts";
+import * as Effect from "effect/Effect";
+import * as Schema from "effect/Schema";
 
 import type { TriggerAdmission } from "./trigger-observation-admission";
 
@@ -32,35 +35,38 @@ export const parkedAdmission = (admission: TriggerAdmission, attempt: RunId): Tr
   lineage: { ...admission.lineage, parent: LineageId.make(attempt) },
 });
 
+const encodeElement = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown, { space: 2 }));
+
 export const fanOutAdmission = (
   admission: TriggerAdmission,
   attempt: RunId,
   position: number,
   element: WorkflowOperationElement,
-) => {
-  const parent = keyOf(admission.event.key);
-  return {
-    event: {
-      key: { _tag: "FanOutChild", parent, run: attempt, position },
-      revision: `${admission.event.revision}:${attempt}:${position}`,
-      cause: { _tag: "Cogwork", origin: parent, lineage: admission.lineage },
-      atMillis: admission.event.atMillis,
-      entry: admission.event.entry,
-      workspace: admission.event.workspace,
-      subject: admission.event.subject,
-      workContext: {
-        body: JSON.stringify(element, null, 2),
-        comments: [],
-      },
-    },
-    subscription: admission.subscription,
-    lineage: {
-      root: admission.lineage.root,
-      parent: LineageId.make(attempt),
-      hop: admission.lineage.hop + 1,
-    },
-  } satisfies TriggerAdmission;
-};
+) =>
+  encodeElement(element).pipe(
+    Effect.orDie,
+    Effect.map((body) => {
+      const parent = keyOf(admission.event.key);
+      return {
+        event: {
+          key: { _tag: "FanOutChild", parent, run: attempt, position },
+          revision: `${admission.event.revision}:${attempt}:${position}`,
+          cause: { _tag: "Cogwork", origin: parent, lineage: admission.lineage },
+          atMillis: admission.event.atMillis,
+          entry: admission.event.entry,
+          workspace: admission.event.workspace,
+          subject: admission.event.subject,
+          workContext: RunPlanWorkContextProse.make({ body, comments: [] }),
+        },
+        subscription: admission.subscription,
+        lineage: {
+          root: admission.lineage.root,
+          parent: LineageId.make(attempt),
+          hop: admission.lineage.hop + 1,
+        },
+      } satisfies TriggerAdmission;
+    }),
+  );
 
 export const startableOperation = (
   record: WorkflowRecord,
