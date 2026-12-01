@@ -10,7 +10,7 @@ import type { RpcClientError } from "effect/rpc/RpcClientError";
 import * as Schema from "effect/Schema";
 
 import { socketFlag } from "./commands";
-import { clientLayer, type DaemonRpcTimeout, makeDaemonClient } from "./rpc";
+import { clientLayer, type DaemonRpcTimeout, DaemonClient } from "./rpc";
 import { terminalLine } from "./terminal-text";
 
 interface CancelOptions {
@@ -61,11 +61,11 @@ export const formatCancelResult = (request: CancelRequest) => terminalLine(`Canc
 const runCancel = Effect.fn("cancel.run")(
   function* (options: CancelOptions & { readonly socket: string }) {
     const request = yield* makeCancelRequest(options);
-    const client = yield* makeDaemonClient();
+    const client = yield* DaemonClient;
     yield* client.CancelRun(request).pipe(Effect.mapError(cancelError));
     yield* Console.log(formatCancelResult(request));
   },
-  (effect, options) => effect.pipe(Effect.scoped, Effect.provide(clientLayer(options.socket))),
+  (effect, options) => effect.pipe(Effect.provide(clientLayer(options.socket))),
 );
 
 const runArgument = Argument.String("run-id").pipe(

@@ -6,7 +6,7 @@ import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 
 import { defaultSocketPath } from "./paths";
-import { clientLayer, makeDaemonClient } from "./rpc";
+import { clientLayer, DaemonClient } from "./rpc";
 
 const socketFlag = Flag.String("socket").pipe(
   Flag.withDescription("Path to the daemon control socket"),
@@ -24,7 +24,7 @@ const mutatePlugin = Effect.fn("plugin.mutate")(
     readonly pluginId: string;
     readonly operation: "install" | "uninstall";
   }) {
-    const client = yield* makeDaemonClient();
+    const client = yield* DaemonClient;
     const result =
       options.operation === "install"
         ? yield* client.InstallPlugin({ pluginId: options.pluginId })
@@ -33,7 +33,7 @@ const mutatePlugin = Effect.fn("plugin.mutate")(
       formatPluginMutation(options.operation === "install" ? "Installed" : "Uninstalled", result),
     );
   },
-  (effect, options) => effect.pipe(Effect.scoped, Effect.provide(clientLayer(options.socket))),
+  (effect, options) => effect.pipe(Effect.provide(clientLayer(options.socket))),
 );
 
 const installCommand = Command.make("install", {

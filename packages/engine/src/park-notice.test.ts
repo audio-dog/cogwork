@@ -1,10 +1,4 @@
-import {
-  type ParkReason,
-  WorkItemId,
-  type WorkItemRef,
-  WorkspaceConfig,
-  WorkspaceId,
-} from "@cogwork/contracts";
+import { Cause, ParkReason, WorkItemId, WorkItemRef, WorkspaceConfig, WorkspaceId } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
 import * as Context from "effect/Context";
@@ -31,7 +25,7 @@ class TrackerWrite extends Context.Service<TrackerWrite, Deferred.Deferred<Poste
 ) {}
 
 const workspace = WorkspaceId.make("cogwork");
-const issue = { _tag: "Issue", workspace, id: WorkItemId.make("#901") } as const satisfies WorkItemRef;
+const issue = WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make("#901") });
 const operation = { workflow: "implement", operation: "operation" };
 
 const registry = Layer.effect(
@@ -74,14 +68,16 @@ const park = (reason: ParkReason) =>
   Effect.gen(function* () {
     yield* TestClock.setTime(1);
     const coordination = yield* withParkNotices(makeControlStoreCoordination);
-    yield* coordination.observe(issue, "issue:901", { _tag: "Unknown" });
+    yield* coordination.observe(issue, "issue:901", Cause.cases.Unknown.make({}));
     const view = yield* coordination.park(issue, reason, operation);
     return { gate: view.gate(operation)._tag, posted: yield* Deferred.await(yield* TrackerWrite) };
   });
 
 it.effect("posts the park reason and the way to continue on the parked issue", () =>
   Effect.gen(function* () {
-    const { gate, posted } = yield* park({ _tag: "Stuck", summary: "The gate commands were refused." });
+    const { gate, posted } = yield* park(
+      ParkReason.cases.Stuck.make({ summary: "The gate commands were refused." }),
+    );
 
     assert.strictEqual(gate, "Parked");
     assert.deepStrictEqual({ workspace: posted.workspace, item: posted.item }, { workspace, item: "#901" });
@@ -92,7 +88,7 @@ it.effect("posts the park reason and the way to continue on the parked issue", (
 
 it.effect("returns the park while the issue tracker write is still open", () =>
   Effect.gen(function* () {
-    const { gate } = yield* park({ _tag: "Stuck", summary: "The gate commands were refused." });
+    const { gate } = yield* park(ParkReason.cases.Stuck.make({ summary: "The gate commands were refused." }));
 
     assert.strictEqual(gate, "Parked");
   }).pipe(Effect.provide(environment(Effect.never))),
@@ -101,9 +97,9 @@ it.effect("returns the park while the issue tracker write is still open", () =>
 const rawFailure = "fatal: unable to access /Users/someone/.local/bin/agent";
 
 const parksWithRawFailure: ReadonlyArray<ParkReason> = [
-  { _tag: "Exhausted", reason: `Cause(HarnessError: ${rawFailure})` },
-  { _tag: "WriteFailed", step: "github.open-pull-request", error: rawFailure },
-  { _tag: "Cancelled", note: rawFailure },
+  ParkReason.cases.Exhausted.make({ reason: `Cause(HarnessError: ${rawFailure})` }),
+  ParkReason.cases.WriteFailed.make({ step: "github.open-pull-request", error: rawFailure }),
+  ParkReason.cases.Cancelled.make({ note: rawFailure }),
 ];
 
 parksWithRawFailure.map((reason) =>
@@ -121,14 +117,15 @@ it.effect(
   "names the branch and the operation but keeps the worktree path off the issue for a WorktreeBlocked park",
   () =>
     Effect.gen(function* () {
-      const { posted } = yield* park({
-        _tag: "WorktreeBlocked",
-        reason: "operation-in-progress",
-        branch: "947",
-        path: "/Users/someone/worktrees/947",
-        operation: "merge",
-        unmergedPaths: ["src/a.ts"],
-      });
+      const { posted } = yield* park(
+        ParkReason.cases.WorktreeBlocked.make({
+          reason: "operation-in-progress",
+          branch: "947",
+          path: "/Users/someone/worktrees/947",
+          operation: "merge",
+          unmergedPaths: ["src/a.ts"],
+        }),
+      );
 
       assert.include(posted.body, "Branch 947 has a merge in progress in its worktree. Finish or abort it.");
       assert.notInclude(posted.body, "/Users/someone");

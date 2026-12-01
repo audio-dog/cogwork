@@ -1,9 +1,11 @@
 import {
   type ConnectionOverview,
+  ContributionSettingDiagnostic,
   ContributionSettingScope,
   type ControlStore as ControlStorePicture,
   contributionSettingApplies,
   type PluginOverview,
+  ReadModelItem,
   type ReadyToMergeItem,
   SchedulerQueue,
   type WorkspaceId,
@@ -14,7 +16,7 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
-import { DaemonEventBus } from "./daemon-event-bus";
+import { DaemonEventBus, DaemonEventInput } from "./daemon-event-bus";
 import type { RegistryState } from "./projector";
 import { readyToMergeByWorkspace, schedulerStatsOf, workspaceStatesOf } from "./read-model";
 import { WorkspaceRegistry } from "./registry-service";
@@ -69,11 +71,10 @@ export const controlStoreWithDiagnostics = (controlStore: ControlStorePicture, r
       if (contributionSettingExists(controlStore, registry, row)) return row;
       return {
         ...row,
-        diagnostic: {
-          _tag: "Dangling",
+        diagnostic: ContributionSettingDiagnostic.make({
           source: "Control store",
           detail: `No loaded MCP server has identity ${row.contribution.id}. The setting remains stored and will apply if the contribution returns.`,
-        },
+        }),
       };
     });
   return {
@@ -86,8 +87,11 @@ type ReadyToMergeView = ReadonlyMap<WorkspaceId, ReadonlyArray<ReadyToMergeItem>
 
 export const readyToMergeEvents = (view: ReadyToMergeView) =>
   [...view].flatMap(([workspace, items]) =>
-    items.map(
-      (item) => ({ _tag: "ItemChanged", workspace, item: { _tag: "ReadyToMerge", ...item } }) as const,
+    items.map((item) =>
+      DaemonEventInput.ItemChanged({
+        workspace,
+        item: ReadModelItem.cases.ReadyToMerge.make(item, { disableChecks: true }),
+      }),
     ),
   );
 
@@ -96,7 +100,7 @@ const removedItems = (previous: ReadyToMergeView, current: ReadyToMergeView) =>
     const kept = new Set(current.get(workspace)?.map(({ id }) => id));
     return items
       .filter(({ id }) => !kept.has(id))
-      .map(({ id }) => ({ _tag: "ItemRemoved", workspace, id }) as const);
+      .map(({ id }) => DaemonEventInput.ItemRemoved({ workspace, id }));
   });
 
 const sameQueue = Schema.toEquivalence(SchedulerQueue);
@@ -118,10 +122,14 @@ export const make = Effect.gen(function* () {
     );
     yield* Ref.set(readyToMergeView, current);
     const workspaces = workspaceStatesOf(state, current);
-    yield* Effect.forEach(workspaces, (workspace) => bus.publish({ _tag: "WorkspaceChanged", workspace }), {
-      concurrency: 1,
-      discard: true,
-    });
+    yield* Effect.forEach(
+      workspaces,
+      (workspace) => bus.publish(DaemonEventInput.WorkspaceChanged({ workspace })),
+      {
+        concurrency: 1,
+        discard: true,
+      },
+    );
     yield* Effect.forEach([...removedItems(previous, current), ...readyToMergeEvents(current)], bus.publish, {
       concurrency: 1,
       discard: true,
@@ -130,13 +138,13 @@ export const make = Effect.gen(function* () {
   });
 
   const publishWorkspaceRemoved = (workspace: WorkspaceId, displayName: string | undefined) =>
-    bus.publish({ _tag: "WorkspaceRemoved", workspace, displayName });
+    bus.publish(DaemonEventInput.WorkspaceRemoved({ workspace, displayName }));
 
   const publishScheduler = Effect.fn("DaemonEventPublisher.publishScheduler")(function* () {
     const state = yield* registry.state;
     const config = yield* scheduler.config;
     const stats = schedulerStatsOf(state, config, yield* scheduler.stats);
-    yield* bus.publish({ _tag: "SchedulerChanged", scheduler: stats });
+    yield* bus.publish(DaemonEventInput.SchedulerChanged({ scheduler: stats }));
     return stats;
   });
 
@@ -145,7 +153,7 @@ export const make = Effect.gen(function* () {
       const queue = yield* triggerObservation.queue;
       const previous = yield* Ref.getAndSet(queueView, queue);
       if (sameQueue(previous, queue)) return;
-      yield* bus.publish({ _tag: "QueueChanged", queue });
+      yield* bus.publish(DaemonEventInput.QueueChanged({ queue }));
     },
     Effect.catch((error) =>
       Effect.logWarning("queue picture read failed; keeping the last picture", { error }),
@@ -157,15 +165,15 @@ export const make = Effect.gen(function* () {
   ) {
     const state = yield* registry.state;
     const diagnosed = controlStoreWithDiagnostics(controlStore, state);
-    yield* bus.publish({ _tag: "ControlStoreChanged", controlStore: diagnosed });
+    yield* bus.publish(DaemonEventInput.ControlStoreChanged({ controlStore: diagnosed }));
     return diagnosed;
   });
 
   const publishPlugins = (plugins: PluginOverview, notices: ReadonlyArray<string> = []) =>
-    bus.publish({ _tag: "PluginsChanged", plugins, notices });
+    bus.publish(DaemonEventInput.PluginsChanged({ plugins, notices }));
 
   const publishConnections = (connections: ConnectionOverview, danglingWorkspaces: readonly WorkspaceId[]) =>
-    bus.publish({ _tag: "ConnectionsChanged", connections, danglingWorkspaces });
+    bus.publish(DaemonEventInput.ConnectionsChanged({ connections, danglingWorkspaces }));
 
   return {
     readyToMerge: Ref.get(readyToMergeView),

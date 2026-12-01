@@ -246,7 +246,7 @@ const refreshFailure = (account: string, detail: string) =>
     retryable: false,
   });
 
-export const makeTokenRefresh = (client: HttpClient.HttpClient): CredentialStore.TokenRefresh =>
+const makeTokenRefresh = (client: HttpClient.HttpClient): CredentialStore.TokenRefresh =>
   Effect.fn("slack.oauth.tokenRefresh")(function* (request) {
     if (!request.tokenEndpoint) {
       return yield* refreshFailure(request.account, "the stored grant has no token endpoint");
@@ -296,6 +296,8 @@ export const makeTokenRefresh = (client: HttpClient.HttpClient): CredentialStore
       scopes: scopesOf(tokens.scope ?? ""),
     };
   });
+
+export const tokenRefresh = Effect.map(HttpClient.HttpClient, makeTokenRefresh);
 
 export const slackLoginLayer = (
   config: SlackLoginConfig = defaultConfig,

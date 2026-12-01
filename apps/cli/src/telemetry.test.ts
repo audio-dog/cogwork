@@ -16,6 +16,7 @@ import * as Metric from "effect/Metric";
 import type * as NetAddress from "effect/net/NetAddress";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Tracer from "effect/Tracer";
 
@@ -29,7 +30,7 @@ const configLayer = (env: Readonly<Record<string, string>> = {}) =>
   ConfigProvider.layer(ConfigProvider.fromEnv({ env }));
 
 const collectorEndpoint = (address: NetAddress.SocketAddress) =>
-  address._tag === "UnixPathAddress"
+  Predicate.isTagged(address, "UnixPathAddress")
     ? Effect.die("collector address unavailable")
     : Effect.succeed(`http://127.0.0.1:${address.port}`);
 

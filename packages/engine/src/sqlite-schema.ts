@@ -4,6 +4,7 @@ import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as FiberSet from "effect/FiberSet";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
@@ -53,7 +54,7 @@ const diffFailure = (error: unknown) => {
 };
 
 const confirmedDiffFailure = (error: UnconfirmedDataLoss | SqliteSchemaDiffError) => {
-  if (error._tag === "SqliteSchemaDiffError") return error;
+  if (Predicate.isTagged(error, "SqliteSchemaDiffError")) return error;
   return new SqliteSchemaDiffError({ reason: "diff", message: error.message });
 };
 

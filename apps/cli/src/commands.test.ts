@@ -1,8 +1,14 @@
 import {
+  ContributionSettingUpdate,
   type DaemonStatus,
+  DefaultSettingLevel,
   OperationSettingRefused,
+  OperationSettingUpdate,
+  PrivateWorkspaceOverlayScope,
+  RuntimeHostScope,
   type RunId,
   RunId as RunIdSchema,
+  SettingsProfileScope,
   type WorkItemId,
   WorkItemId as WorkItemIdSchema,
   WorkspaceId,
@@ -212,14 +218,14 @@ describe("operation settings", () => {
           operationSettings: [
             {
               setting: "model",
-              level: { _tag: "Default" },
-              scope: { _tag: "SettingsProfile" },
+              level: DefaultSettingLevel.make({}),
+              scope: SettingsProfileScope.make({}),
               value: "profile-default",
             },
             {
               setting: "model",
-              level: { _tag: "Default" },
-              scope: { _tag: "SettingsProfile" },
+              level: DefaultSettingLevel.make({}),
+              scope: SettingsProfileScope.make({}),
               value: "operation-model",
             },
           ],
@@ -248,8 +254,8 @@ describe("operation settings", () => {
           operationSettings: [
             {
               setting: "model-options",
-              level: { _tag: "Default" },
-              scope: { _tag: "SettingsProfile" },
+              level: DefaultSettingLevel.make({}),
+              scope: SettingsProfileScope.make({}),
               value: {},
             },
           ],
@@ -275,15 +281,17 @@ describe("operation settings", () => {
         Option.some("cursor"),
       );
 
-      assert.deepStrictEqual(update, {
-        _tag: "Set",
-        row: {
-          setting: "harness",
-          scope: { _tag: "PrivateWorkspaceOverlay", workspace: WorkspaceId.make("example") },
-          level: { _tag: "Default" },
-          value: "cursor",
-        },
-      });
+      assert.deepStrictEqual(
+        update,
+        OperationSettingUpdate.cases.Set.make({
+          row: {
+            setting: "harness",
+            scope: PrivateWorkspaceOverlayScope.make({ workspace: WorkspaceId.make("example") }),
+            level: DefaultSettingLevel.make({}),
+            value: "cursor",
+          },
+        }),
+      );
     }),
   );
 
@@ -298,15 +306,17 @@ describe("operation settings", () => {
         Option.some('{"effort":"high","speed":true}'),
       );
 
-      assert.deepStrictEqual(update, {
-        _tag: "Set",
-        row: {
-          setting: "model-options",
-          scope: { _tag: "SettingsProfile" },
-          level: { _tag: "Default" },
-          value: { effort: "high", speed: true },
-        },
-      });
+      assert.deepStrictEqual(
+        update,
+        OperationSettingUpdate.cases.Set.make({
+          row: {
+            setting: "model-options",
+            scope: SettingsProfileScope.make({}),
+            level: DefaultSettingLevel.make({}),
+            value: { effort: "high", speed: true },
+          },
+        }),
+      );
     }),
   );
 
@@ -321,14 +331,16 @@ describe("operation settings", () => {
         Option.none(),
       );
 
-      assert.deepStrictEqual(update, {
-        _tag: "Clear",
-        cell: {
-          setting: "harness",
-          scope: { _tag: "RuntimeHost" },
-          level: { _tag: "Default" },
-        },
-      });
+      assert.deepStrictEqual(
+        update,
+        OperationSettingUpdate.cases.Clear.make({
+          cell: {
+            setting: "harness",
+            scope: RuntimeHostScope.make({}),
+            level: DefaultSettingLevel.make({}),
+          },
+        }),
+      );
     }),
   );
 });
@@ -345,14 +357,16 @@ describe("contribution settings", () => {
         Option.some("on"),
       );
 
-      assert.deepStrictEqual(update, {
-        _tag: "Set",
-        row: {
-          contribution: { id: "local:repo/mcp/tools", kind: "mcp-server" },
-          scope: { _tag: "PrivateWorkspaceOverlay", workspace: WorkspaceId.make("example") },
-          enabled: true,
-        },
-      });
+      assert.deepStrictEqual(
+        update,
+        ContributionSettingUpdate.cases.Set.make({
+          row: {
+            contribution: { id: "local:repo/mcp/tools", kind: "mcp-server" },
+            scope: PrivateWorkspaceOverlayScope.make({ workspace: WorkspaceId.make("example") }),
+            enabled: true,
+          },
+        }),
+      );
       assert.isDefined(contributionSettingsCommand);
     }),
   );
@@ -368,13 +382,15 @@ describe("contribution settings", () => {
         Option.none(),
       );
 
-      assert.deepStrictEqual(update, {
-        _tag: "Clear",
-        cell: {
-          contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
-          scope: { _tag: "SettingsProfile" },
-        },
-      });
+      assert.deepStrictEqual(
+        update,
+        ContributionSettingUpdate.cases.Clear.make({
+          cell: {
+            contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
+            scope: SettingsProfileScope.make({}),
+          },
+        }),
+      );
     }),
   );
 });

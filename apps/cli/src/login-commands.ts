@@ -1,4 +1,4 @@
-import { type ConnectionEstablishment, ConnectionFailure } from "@cogwork/contracts";
+import { type ConnectionEstablishment, ConnectionFailure, ConnectionSource } from "@cogwork/contracts";
 import { Linear } from "@cogwork/engine";
 import * as Command from "effect/cli/Command";
 import * as Flag from "effect/cli/Flag";
@@ -10,7 +10,7 @@ import * as Layer from "effect/Layer";
 import { layer as credentialsLayer } from "./credentials";
 import { browserOpenerLayer, loginKey, loginLinear, ProviderKeyError } from "./login";
 import { defaultCredentialsPath, defaultSocketPath } from "./paths";
-import { clientLayer, makeDaemonClient } from "./rpc";
+import { clientLayer, DaemonClient } from "./rpc";
 
 const clientIdFlag = Flag.String("client-id").pipe(Flag.withDescription("Linear OAuth client id"));
 
@@ -37,7 +37,7 @@ const runLogin = Effect.fn("login.linear")(
     readonly credentials: string;
   }) =>
     Effect.gen(function* () {
-      const client = yield* makeDaemonClient();
+      const client = yield* DaemonClient;
       const connections = yield* client.GetConnections();
       const existing = connections.connections.find((item) => item.system === "linear")?.connection;
       const result = yield* loginLinear({
@@ -48,7 +48,7 @@ const runLogin = Effect.fn("login.linear")(
       const establishment = {
         system: "linear",
         account: result.organization,
-        source: { _tag: "Stored" },
+        source: ConnectionSource.cases.Stored.make({}),
       } satisfies ConnectionEstablishment;
       const mutation = existing
         ? client.ReconnectConnection({ establishment })
@@ -58,7 +58,6 @@ const runLogin = Effect.fn("login.linear")(
         `Logged in to Linear org "${result.organization}" as ${result.actorUserId}; Connection established.`,
       );
     }).pipe(
-      Effect.scoped,
       Effect.provide(
         Layer.mergeAll(
           clientLayer(options.socket),
@@ -81,7 +80,7 @@ const linearCommand = Command.make("linear", {
 
 const runSlackLogin = Effect.fn("login.slack")((options: { readonly socket: string }) =>
   Effect.gen(function* () {
-    const client = yield* makeDaemonClient();
+    const client = yield* DaemonClient;
     const result = yield* client.LoginSlack();
     const connection = result.overview.connections.find((item) => item.system === "slack")?.connection;
     if (!connection) {
@@ -93,7 +92,6 @@ const runSlackLogin = Effect.fn("login.slack")((options: { readonly socket: stri
     }
     yield* Console.log(`Logged in to Slack team "${connection.account}"; Connection established.`);
   }).pipe(
-    Effect.scoped,
     Effect.provide(clientLayer(options.socket)),
     Effect.tapError((error) => Console.error(error instanceof Error ? error.message : String(error))),
   ),

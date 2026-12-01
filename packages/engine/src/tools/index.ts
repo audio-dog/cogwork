@@ -13,7 +13,7 @@ export {
   BashArgs,
   EditArgs,
   editFile,
-  makeOwnedToolSet,
+  ownedToolSetOf,
   type OwnedToolSet,
   ownedToolNames,
   ReadArgs,

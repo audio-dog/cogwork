@@ -70,12 +70,12 @@ export const activityOf = (
   event,
 });
 
-type DaemonEventInput = DaemonEvent extends infer Event
+export type DaemonEventInput = DaemonEvent extends infer Event
   ? Event extends { readonly emittedAtMillis: number }
     ? Omit<Event, "emittedAtMillis">
     : never
   : never;
-const DaemonEventInput = Data.taggedEnum<DaemonEventInput>();
+export const DaemonEventInput = Data.taggedEnum<DaemonEventInput>();
 
 export const isRunActivity = DaemonEvent.guards.RunActivity;
 

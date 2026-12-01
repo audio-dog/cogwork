@@ -5,7 +5,7 @@ import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 
 import { controlStoreFlag, daemonOrStore, socketFlag } from "./commands";
-import { clientLayer, makeDaemonClient } from "./rpc";
+import { clientLayer, DaemonClient } from "./rpc";
 import { formatOfflineStatus, formatStatus, formatStatusWithStore } from "./status";
 
 export const daemonStatusPicture = Effect.fn("commands.daemonStatusPicture")(function* <E, R>(
@@ -22,10 +22,10 @@ const runStatus = Effect.fn("commands.runStatus")(function* (options: {
 }) {
   yield* daemonOrStore(
     Effect.gen(function* () {
-      const client = yield* makeDaemonClient();
+      const client = yield* DaemonClient;
       const status = yield* client.GetStatus();
       return yield* daemonStatusPicture(status, client.GetControlStore());
-    }).pipe(Effect.scoped, Effect.provide(clientLayer(options.socketPath))),
+    }).pipe(Effect.provide(clientLayer(options.socketPath))),
     readControlStore(options.controlStorePath).pipe(Effect.map(formatOfflineStatus)),
   ).pipe(Effect.flatMap(Console.log));
 });
