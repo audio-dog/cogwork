@@ -47,6 +47,16 @@ layer(
     }),
   );
 
+  it.effect("describes the cancel argument as a Run id and names hand-back to resume", () =>
+    Effect.gen(function* () {
+      yield* Command.runWith(cli, { version: "0.0.1" })(["cancel", "--help"]);
+
+      const help = (yield* TestConsole.logLines).join("\n");
+      assert.include(help, "as `cogwork runs` prints it");
+      assert.include(help, "`cogwork hand-back` lets it run again");
+    }),
+  );
+
   it.effect("points the retired effort setting at model-options", () =>
     Effect.gen(function* () {
       const failure = yield* Effect.flip(
