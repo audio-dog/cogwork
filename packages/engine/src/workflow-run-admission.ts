@@ -45,7 +45,7 @@ export const fanOutAdmission = (
 ) =>
   encodeElement(element).pipe(
     Effect.orDie,
-    Effect.map((body): TriggerAdmission => {
+    Effect.map((body) => {
       const parent = keyOf(admission.event.key);
       return {
         event: {
@@ -64,7 +64,7 @@ export const fanOutAdmission = (
           parent: LineageId.make(attempt),
           hop: admission.lineage.hop + 1,
         },
-      };
+      } satisfies TriggerAdmission;
     }),
   );
 

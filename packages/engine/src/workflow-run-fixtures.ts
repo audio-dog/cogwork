@@ -143,11 +143,10 @@ const makeCoordination = () =>
     };
   });
 
-const encodeJson = (value: unknown) =>
-  Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown))(value).pipe(Effect.orDie);
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 export const resultEvent = (object: unknown) =>
-  Effect.map(encodeJson(object), (raw) => ({
+  Effect.map(encodeJson(object).pipe(Effect.orDie), (raw) => ({
     type: "CUSTOM" as const,
     name: "structured-output.complete" as const,
     value: { object, raw },
@@ -212,7 +211,7 @@ export const probedRequirements = Layer.merge(requirements, LogProbe.captureLaye
 export const refusedRunUpdates = Effect.fn("WorkflowRunTest.refusedRunUpdates")(function* () {
   const entries = yield* (yield* LogProbe).entries;
   return yield* Effect.filter(entries, ({ message }) =>
-    Effect.map(encodeJson(message), (text) => text.includes("refused a status change")),
+    Effect.map(encodeJson(message).pipe(Effect.orDie), (text) => text.includes("refused a status change")),
   );
 });
 
