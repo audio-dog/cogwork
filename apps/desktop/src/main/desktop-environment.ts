@@ -1,6 +1,7 @@
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import type * as PlatformError from "effect/PlatformError";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Result from "effect/Result";
@@ -27,7 +28,7 @@ const executableName = (command: ChildProcess.StandardCommand) => command.comman
 
 const warnProbe = (message: string, fields = {}) => Effect.logWarning(message, fields);
 
-const collectOutput = (stream: Stream.Stream<Uint8Array, unknown>) =>
+const collectOutput = (stream: Stream.Stream<Uint8Array, PlatformError.PlatformError>) =>
   Stream.runFoldEffect(
     stream,
     () => Buffer.alloc(0),
