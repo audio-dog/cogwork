@@ -4,8 +4,6 @@ import * as Effect from "effect/Effect";
 
 import { formatHandBackResult, handBackError, makeHandBackRequest } from "./hand-back-command";
 
-const workspaceId = (id: string) => WorkspaceId.make(id);
-const workItemId = (id: string) => WorkItemId.make(id);
 describe("hand-back command", () => {
   it.effect("builds the daemon request for the item a tracker URL names, with the note", () =>
     Effect.gen(function* () {
@@ -18,8 +16,8 @@ describe("hand-back command", () => {
       assert.deepStrictEqual(request, {
         item: {
           _tag: "Issue",
-          workspace: workspaceId("cogwork"),
-          id: workItemId("#284"),
+          workspace: WorkspaceId.make("cogwork"),
+          id: WorkItemId.make("#284"),
         },
         note: "worktree setup repaired",
       });
@@ -37,8 +35,8 @@ describe("hand-back command", () => {
       assert.deepStrictEqual(request, {
         item: {
           _tag: "Issue",
-          workspace: workspaceId("cogwork"),
-          id: workItemId("AUD-284"),
+          workspace: WorkspaceId.make("cogwork"),
+          id: WorkItemId.make("AUD-284"),
         },
       });
     }),

@@ -110,26 +110,16 @@ const notYetPassing = {
   "typescript/unbound-method": "off",
 } as const;
 
-const effectSeverity: Record<string, unknown> = {
-  ...strict.rules,
-  ...severityFromTsconfig,
-  ...extraEffectRules,
-};
+export const effectStrictRules = { ...strict.rules, ...severityFromTsconfig, ...extraEffectRules };
 
-const effectRules = Object.keys(effectSeverity);
-
-export const effectStrictRules = Object.fromEntries(
-  Object.keys(notYetPassing)
-    .filter((rule) => rule.startsWith("effecttsgo/") && effectSeverity[rule] !== "off")
-    .map((rule) => [rule, "error"]),
-);
+const effectRules = Object.keys(effectStrictRules);
 
 export default defineConfig({
   extends: [strict],
   options: {
     typeAware: true,
   },
-  rules: { ...severityFromTsconfig, ...extraEffectRules, ...notYetPassing },
+  rules: { ...severityFromTsconfig, ...notYetPassing },
   overrides: [
     {
       files: ["**/*.mjs"],

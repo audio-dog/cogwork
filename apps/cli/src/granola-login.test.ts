@@ -102,11 +102,15 @@ describe("Granola browser login", () => {
           [
             "POST /register",
             () =>
-              readBody((body) => {
-                const registration = Option.getOrElse(decodeRegistration(body), () => ({}));
-                registrations.push(registration);
-                send(201, { ...registration, client_id: "granola-client" });
-              }),
+              readBody((body) =>
+                Option.match(decodeRegistration(body), {
+                  onNone: () => send(400, { error: "invalid_client_metadata" }),
+                  onSome: (registration) => {
+                    registrations.push(registration);
+                    send(201, { ...registration, client_id: "granola-client" });
+                  },
+                }),
+              ),
           ],
           [
             "POST /token",

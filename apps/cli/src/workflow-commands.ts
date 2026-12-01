@@ -46,8 +46,7 @@ const decodeId = (input: string) =>
 
 const encodePrettyJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown, { space: 2 }));
 
-const printJson = (value: unknown) =>
-  encodePrettyJson(value).pipe(Effect.flatMap((json) => Console.log(json)));
+const printJson = (value: unknown) => encodePrettyJson(value).pipe(Effect.flatMap(Console.log));
 
 const withClient = <A, E, R>(socket: string, effect: Effect.Effect<A, E, R>) =>
   effect.pipe(Effect.scoped, Effect.provide(clientLayer(socket)));

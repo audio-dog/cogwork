@@ -31,10 +31,6 @@ import { formatDaemonLimits } from "./status";
 import { daemonStatusPicture } from "./status-commands";
 import { resolveTarget, withWatchReconnect } from "./watch-commands";
 
-const runId = (id: string) => RunIdSchema.make(id);
-const workItemId = (id: string) => WorkItemIdSchema.make(id);
-const workspaceId = (id: string) => WorkspaceId.make(id);
-
 const constResolver = (result: RunId | null) => () => Effect.succeed(result);
 const unavailableSocket = new SocketOpenError({
   kind: "Unknown",
@@ -119,7 +115,7 @@ describe("resolveTarget", () => {
       const calls = yield* Ref.make(0);
       const resolve = () => Ref.update(calls, (n) => n + 1).pipe(Effect.as<RunId | null>(null));
       const target = yield* resolveTarget(resolve, Option.some("run-42"), Option.some("#7"));
-      assert.deepStrictEqual(Option.getOrNull(target), { id: runId("run-42") });
+      assert.deepStrictEqual(Option.getOrNull(target), { id: RunIdSchema.make("run-42") });
       assert.strictEqual(yield* Ref.get(calls), 0);
     }),
   );
@@ -135,10 +131,12 @@ describe("resolveTarget", () => {
     Effect.gen(function* () {
       const seen = yield* Ref.make<ReadonlyArray<WorkItemId>>([]);
       const resolve = (workItem: WorkItemId) =>
-        Ref.update(seen, (items) => [...items, workItem]).pipe(Effect.as<RunId | null>(runId("run-9")));
+        Ref.update(seen, (items) => [...items, workItem]).pipe(
+          Effect.as<RunId | null>(RunIdSchema.make("run-9")),
+        );
       const target = yield* resolveTarget(resolve, Option.none(), Option.some("7"));
-      assert.deepStrictEqual(Option.getOrNull(target), { id: runId("run-9") });
-      assert.deepStrictEqual(yield* Ref.get(seen), [workItemId("7")]);
+      assert.deepStrictEqual(Option.getOrNull(target), { id: RunIdSchema.make("run-9") });
+      assert.deepStrictEqual(yield* Ref.get(seen), [WorkItemIdSchema.make("7")]);
     }),
   );
 
@@ -281,7 +279,7 @@ describe("operation settings", () => {
         _tag: "Set",
         row: {
           setting: "harness",
-          scope: { _tag: "PrivateWorkspaceOverlay", workspace: workspaceId("example") },
+          scope: { _tag: "PrivateWorkspaceOverlay", workspace: WorkspaceId.make("example") },
           level: { _tag: "Default" },
           value: "cursor",
         },
@@ -351,7 +349,7 @@ describe("contribution settings", () => {
         _tag: "Set",
         row: {
           contribution: { id: "local:repo/mcp/tools", kind: "mcp-server" },
-          scope: { _tag: "PrivateWorkspaceOverlay", workspace: workspaceId("example") },
+          scope: { _tag: "PrivateWorkspaceOverlay", workspace: WorkspaceId.make("example") },
           enabled: true,
         },
       });

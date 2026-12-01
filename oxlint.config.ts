@@ -1,8 +1,16 @@
-import { defineConfig } from "oxlint";
+import { readdirSync } from "node:fs";
+
+import { defineConfig, type OxlintOverride } from "oxlint";
 
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
-import effect, { effectStrictRules } from "./configs/lint/oxlint/effect.ts";
+import effect from "./configs/lint/oxlint/effect.ts";
 import shekohex from "./configs/lint/oxlint/shekohex.ts";
+
+const areasDirectory = new URL("./configs/lint/areas/", import.meta.url);
+
+const areas: readonly OxlintOverride[] = await Promise.all(
+  readdirSync(areasDirectory).map(async (file) => (await import(new URL(file, areasDirectory).href)).default),
+);
 
 const useEffectMessage =
   "Direct useEffect() calls are not allowed. Refactor to derived state, event handlers, the key prop, or a data-fetching library. See .agents/skills/react-no-use-effect. If you must keep it, suppress inline with a reason.";
@@ -64,10 +72,6 @@ export default defineConfig({
     "vitest/valid-title": "off",
   },
   overrides: [
-    {
-      files: ["apps/cli/**"],
-      rules: effectStrictRules,
-    },
     {
       files: ["apps/desktop/src/**", "packages/ui/src/**"],
       rules: {
@@ -172,5 +176,6 @@ export default defineConfig({
         "vitest/no-disabled-tests": "error",
       },
     },
+    ...areas,
   ],
 });

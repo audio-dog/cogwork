@@ -10,12 +10,11 @@ import {
   formatUpdateResult,
 } from "./workspace-commands";
 
-const workspaceId = (id: string) => WorkspaceId.make(id);
 const decodeWorkspaceState = Schema.decodeEffect(WorkspaceState);
 
 describe("formatRegistrationResult", () => {
   it("reports the minted identity when repository input fails", () => {
-    const id = workspaceId("0198f16a-21d7-7000-8000-000000000001");
+    const id = WorkspaceId.make("0198f16a-21d7-7000-8000-000000000001");
 
     assert.strictEqual(
       formatRegistrationResult("missing input", {
@@ -32,7 +31,7 @@ describe("formatRegistrationResult", () => {
 describe("formatRebindResult", () => {
   it.effect("reports the stable identity and new path", () =>
     Effect.gen(function* () {
-      const id = workspaceId("0198f16a-21d7-7000-8000-000000000001");
+      const id = WorkspaceId.make("0198f16a-21d7-7000-8000-000000000001");
 
       assert.strictEqual(
         formatRebindResult(
@@ -71,7 +70,7 @@ describe("formatUpdateResult", () => {
 
   it.effect("reports the edited workspace name", () =>
     Effect.gen(function* () {
-      const id = workspaceId("0198f16a-21d7-7000-8000-000000000001");
+      const id = WorkspaceId.make("0198f16a-21d7-7000-8000-000000000001");
 
       assert.strictEqual(
         formatUpdateResult(
