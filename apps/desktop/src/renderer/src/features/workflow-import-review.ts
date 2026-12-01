@@ -1,4 +1,9 @@
-import type { WorkflowDocument, WorkflowNodeId, WorkflowOperation } from "@cogwork/contracts";
+import {
+  type WorkflowDocument,
+  type WorkflowNodeId,
+  type WorkflowOperation,
+  WorkflowWorkspaceSelection,
+} from "@cogwork/contracts";
 import { Array as Arr, Option, pipe, String as Str } from "effect";
 
 // These ids name a person or a machine. Labels and authors are shared conventions, so they travel quietly.
@@ -30,7 +35,9 @@ const listedWorkspaceMark = (document: WorkflowDocument) =>
   pipe(
     Option.liftPredicate(
       document.workspaces,
-      (workspaces) => workspaces._tag === "Listed" && Arr.isReadonlyArrayNonEmpty(workspaces.workspaces),
+      (workspaces) =>
+        WorkflowWorkspaceSelection.guards.Listed(workspaces) &&
+        Arr.isReadonlyArrayNonEmpty(workspaces.workspaces),
     ),
     Option.map(() => importReviewMark.workspaces),
   );

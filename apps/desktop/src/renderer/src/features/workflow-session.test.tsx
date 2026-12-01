@@ -1,11 +1,14 @@
 // @vitest-environment happy-dom
 
-import { WorkflowCatalogKey, WorkflowNodeId, type WorkflowRecord } from "@cogwork/contracts";
+import { WorkflowCatalogKey, WorkflowEdit, WorkflowNodeId, type WorkflowRecord } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import { act } from "react";
 import { afterEach, vi } from "vitest";
 
+import type { DesktopNotificationStatus } from "../../../shared/ipc";
 import type { MemoryDaemonProbe } from "../testing/working-copy-daemon";
 import {
   buttonNamed,
@@ -19,6 +22,9 @@ import {
   unmountEditors,
 } from "./workflow-session-fixtures";
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
+
+const DaemonCall = Data.taggedEnum<Effect.Success<MemoryDaemonProbe["calls"]>[number]>();
+const NotificationStatus = Data.taggedEnum<DesktopNotificationStatus>();
 
 vi.mock("@tanstack/react-router", (importOriginal) =>
   Promise.all([
@@ -112,17 +118,15 @@ describe("WorkflowEditor", () => {
 
       yield* until(() => assert.isNull(container.querySelector('input[aria-label="Question 1"]')));
       assert.deepStrictEqual(yield* probe((current) => current.calls), [
-        {
-          _tag: "edit",
+        DaemonCall.edit({
           id: everyRecord.id,
           edits: [
-            {
-              _tag: "RemoveQuestion",
+            WorkflowEdit.cases.RemoveQuestion.make({
               operation: WorkflowNodeId.make("work"),
               question: WorkflowNodeId.make("outcome"),
-            },
+            }),
           ],
-        },
+        }),
       ]);
       yield* settle(() => root.unmount());
     }),
@@ -153,10 +157,10 @@ describe("WorkflowEditor", () => {
       yield* until(() =>
         daemon((current) => current.calls).then((calls) =>
           assert.deepStrictEqual(
-            calls.flatMap((call) => (call._tag === "edit" ? [call.edits] : [])),
+            calls.flatMap((call) => (Predicate.isTagged(call, "edit") ? [call.edits] : [])),
             [
-              [{ _tag: "AddTriggerFilter", trigger: started, filter: { entry: unblocked } }],
-              [{ _tag: "RemoveTriggerFilter", trigger: started, entry: unblocked }],
+              [WorkflowEdit.cases.AddTriggerFilter.make({ trigger: started, filter: { entry: unblocked } })],
+              [WorkflowEdit.cases.RemoveTriggerFilter.make({ trigger: started, entry: unblocked })],
             ],
           ),
         ),
@@ -168,7 +172,7 @@ describe("WorkflowEditor", () => {
   it.effect("saves a draft before the switch turns it on", () =>
     Effect.gen(function* () {
       Reflect.set(window, "cogwork", {
-        notifications: { enable: () => Promise.resolve({ _tag: "ready" }) },
+        notifications: { enable: () => Promise.resolve(NotificationStatus.ready()) },
       });
       const { container, root } = yield* mount(record, { session: {} });
       const enable = container.querySelector<HTMLElement>('[aria-label="Turn this Workflow on"]');
@@ -219,7 +223,7 @@ describe("WorkflowEditor", () => {
 
       yield* settle(() => buttonNamed(container, "Save")?.click());
       yield* probe((current) =>
-        current.editAsAnotherAuthor(record.id, [{ _tag: "Rename", name: "Agent name" }]),
+        current.editAsAnotherAuthor(record.id, [WorkflowEdit.cases.Rename.make({ name: "Agent name" })]),
       );
       yield* probe((current) => current.releaseReplies);
 

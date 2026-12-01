@@ -3,13 +3,14 @@ import {
   ContributionSettingScope,
   type ControlStore,
   contributionSettingApplies,
+  PluginContributionLoad,
   type PluginItem,
   type PluginOverview,
 } from "@cogwork/contracts";
 import type * as Cause from "effect/Cause";
 import * as Data from "effect/Data";
 import * as DateTime from "effect/DateTime";
-import type * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import {
   Authority,
@@ -30,13 +31,13 @@ export const pluginOverviewOf = <E>(
   queried: AsyncResult.AsyncResult<PluginOverview, E>,
 ) => {
   if (board) return board;
-  if (queried._tag === "Success") return queried.value;
+  if (AsyncResult.isSuccess(queried)) return queried.value;
   return { plugins: [] };
 };
 
 export const pluginQueryFailure = <E>(
   queried: AsyncResult.AsyncResult<PluginOverview, E>,
-): Cause.Cause<E> | null => (queried._tag === "Failure" ? queried.cause : null);
+): Cause.Cause<E> | null => (AsyncResult.isFailure(queried) ? queried.cause : null);
 
 export type PluginLoadState = "loading" | "ready" | "failed";
 
@@ -47,8 +48,8 @@ const pluginLoadStateOf = <E>(
   board: Pick<Board, "plugins"> | null,
   queried: AsyncResult.AsyncResult<PluginOverview, E>,
 ): PluginLoadState => {
-  if (board?.plugins || queried._tag === "Success") return "ready";
-  if (queried._tag === "Failure") return "failed";
+  if (board?.plugins || AsyncResult.isSuccess(queried)) return "ready";
+  if (AsyncResult.isFailure(queried)) return "failed";
   return "loading";
 };
 
@@ -118,10 +119,10 @@ const contributionOf = (
   file: contribution.file,
   definedAt: "settings-profile",
   ...(workspace === undefined ? {} : { definedIn: workspace }),
-  load:
-    contribution.load._tag === "Loaded"
-      ? LoadState.loaded({})
-      : LoadState.failed({ reason: contribution.load.reason }),
+  load: PluginContributionLoad.match(contribution.load, {
+    Loaded: () => LoadState.loaded({}),
+    Failed: ({ reason }) => LoadState.failed({ reason }),
+  }),
   rows: (controlStore?.contributionSettings ?? [])
     .filter((setting) => settingApplies(setting, contribution.id, workspace))
     .map((setting) => ({
@@ -140,7 +141,7 @@ const contributionOf = (
           }
         : {}),
     })),
-  ...(contribution.kind === "mcp-server" && contribution.load._tag === "Loaded"
+  ...(contribution.kind === "mcp-server" && PluginContributionLoad.guards.Loaded(contribution.load)
     ? {
         readiness: contribution.load.mcpServer?.credentialAvailable
           ? McpReadiness.ready({})
@@ -152,7 +153,9 @@ const contributionOf = (
 const installedPluginOf = (plugin: PluginItem): InstalledPlugin | null => {
   if (!plugin.record) return null;
   const connectionReady = plugin.contributions.some(
-    (contribution) => contribution.load._tag === "Loaded" && contribution.load.mcpServer?.credentialAvailable,
+    (contribution) =>
+      PluginContributionLoad.guards.Loaded(contribution.load) &&
+      contribution.load.mcpServer?.credentialAvailable,
   );
   return {
     record: {
