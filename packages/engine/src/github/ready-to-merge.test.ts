@@ -1,6 +1,14 @@
-import { LineageId, WorkflowActionArtifact } from "@cogwork/contracts";
+import {
+  LineageId,
+  RunId,
+  WorkflowActionArtifact,
+  WorkflowActionOrigin,
+  WorkflowId,
+  WorkItemId,
+  WorkItemKey,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
-import * as Schema from "effect/Schema";
 
 import type { PrSignals } from "../source-control";
 import type { RawPull } from "./client";
@@ -31,18 +39,18 @@ const signals = (over: Partial<PrSignals> = {}): PrSignals => ({
   ...over,
 });
 
-const artifact = Schema.decodeSync(WorkflowActionArtifact)({
+const artifact = WorkflowActionArtifact.make({
   kind: "PullRequestOpened",
-  workspace: "workspace",
-  issue: "#1",
+  workspace: WorkspaceId.make("workspace"),
+  issue: WorkItemId.make("#1"),
   url: "https://github.com/owner/repo/pull/1",
-  origin: {
-    item: "issue:workspace:%231",
-    workflow: "workflow",
-    attempt: "run-1",
+  origin: WorkflowActionOrigin.make({
+    item: WorkItemKey.make("issue:workspace:%231"),
+    workflow: WorkflowId.make("workflow"),
+    attempt: RunId.make("run-1"),
     writeKey: "write-1",
     lineage: { root: LineageId.make("issue:workspace:%231"), parent: null, hop: 0 },
-  },
+  }),
 });
 
 describe("ready to merge", () => {

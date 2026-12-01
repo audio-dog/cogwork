@@ -146,7 +146,7 @@ const issuePriorities = Effect.fn("github.issuePriorities")(function* (
         name: target.name,
         field: source.field,
         message: error.message,
-      }).pipe(Effect.map(() => fallback)),
+      }).pipe(Effect.as(fallback)),
     ),
   );
 });
@@ -165,21 +165,24 @@ export const makeIssueReads = (client: GitHubClientService) => {
     issues: ReadonlyArray<RawIssue>,
   ) {
     const priorities = yield* issuePriorities(client, target, issues);
-    return yield* Effect.forEach(issues, (issue) =>
-      Effect.map(itemId(issue.number), (id): ListedTrackerItem => ({
-        id,
-        title: issue.title,
-        url: issue.url,
-        assignees: issue.assignees,
-        openBlockers: issue.openBlockers,
-        priority: priorities.get(issue.number) ?? defaultPriority,
-        states: issue.labels,
-        open: issue.state === "open",
-        labels: issue.labels,
-        createdAtMillis: issue.createdAtMillis,
-        lastTouchedAtMillis: issue.updatedAtMillis ?? issue.createdAtMillis,
-        changedAtMillis: issue.updatedAtMillis,
-      })),
+    return yield* Effect.forEach(
+      issues,
+      (issue) =>
+        Effect.map(itemId(issue.number), (id): ListedTrackerItem => ({
+          id,
+          title: issue.title,
+          url: issue.url,
+          assignees: issue.assignees,
+          openBlockers: issue.openBlockers,
+          priority: priorities.get(issue.number) ?? defaultPriority,
+          states: issue.labels,
+          open: issue.state === "open",
+          labels: issue.labels,
+          createdAtMillis: issue.createdAtMillis,
+          lastTouchedAtMillis: issue.updatedAtMillis ?? issue.createdAtMillis,
+          changedAtMillis: issue.updatedAtMillis,
+        })),
+      { concurrency: 1 },
     );
   });
   const listItems = Effect.fn("github.listItems")(function* (
@@ -229,10 +232,10 @@ export const makeIssueReads = (client: GitHubClientService) => {
       id: WorkItemId,
     ) {
       const { target, number } = yield* issueRef(workspace, id);
-      const [issue, comments] = yield* Effect.all([
-        client.readIssue(target, number),
-        client.listAllComments(target, number),
-      ]);
+      const [issue, comments] = yield* Effect.all(
+        [client.readIssue(target, number), client.listAllComments(target, number)],
+        { concurrency: 1 },
+      );
       return {
         body: issue.body,
         comments: comments.map((comment) => ({
@@ -248,10 +251,10 @@ export const makeIssueReads = (client: GitHubClientService) => {
       id: WorkItemId,
     ) {
       const { target, number } = yield* issueRef(workspace, id);
-      const [issue, comments] = yield* Effect.all([
-        client.readIssue(target, number),
-        client.listTriggerComments(target, number),
-      ]);
+      const [issue, comments] = yield* Effect.all(
+        [client.readIssue(target, number), client.listTriggerComments(target, number)],
+        { concurrency: 1 },
+      );
       const botAllowlist = sourceControlTargetFor(workspace)?.botAllowlist ?? new Map();
       return {
         body: issue.body,
@@ -341,7 +344,7 @@ export const makeIssueActions = (client: GitHubClientService) => {
     yield* Effect.forEach(
       labels.filter((label) => !applied.has(label)),
       (label) => client.addLabel(repo, issue.number, label),
-      { discard: true },
+      { concurrency: 1, discard: true },
     );
     return issue;
   });
@@ -413,7 +416,10 @@ export const makeIssueActions = (client: GitHubClientService) => {
         client
           .readIssue(repo, number)
           .pipe(Effect.map((issue) => labels.every((label) => issue.labels.includes(label)))),
-        Effect.forEach(labels, (label) => client.addLabel(repo, number, label), { discard: true }),
+        Effect.forEach(labels, (label) => client.addLabel(repo, number, label), {
+          concurrency: 1,
+          discard: true,
+        }),
       );
     }),
     removeLabel: Effect.fn("github.workflowRemoveLabel")(function* (
@@ -456,7 +462,7 @@ export const makeIssueActions = (client: GitHubClientService) => {
           ({ authorLogin, body }) => authorLogin === actor && wireCodec.scan(body).some(isParkNoticeMarker),
         ),
         (comment) => client.deleteComment(repo, comment.id),
-        { discard: true },
+        { concurrency: 1, discard: true },
       );
     }),
   };

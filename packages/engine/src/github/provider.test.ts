@@ -1,10 +1,18 @@
-import { WorkflowActionOrigin, WorkspaceConfig } from "@cogwork/contracts";
+import {
+  IssueTrackerType,
+  LineageId,
+  RunId,
+  WorkflowActionOrigin,
+  WorkflowId,
+  WorkItemKey,
+  WorkspaceConfig,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import { assert, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 
 import type { RegisteredWorkspace } from "../projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "../registry-service";
@@ -21,11 +29,12 @@ const workspace: RegisteredWorkspace = {
   source: "control-store:cogwork",
   repository: "colonylabs/cogwork",
   contributions: [],
-  config: Schema.decodeSync(WorkspaceConfig)({
-    id: "cogwork",
+  config: WorkspaceConfig.make({
+    id: WorkspaceId.make("cogwork"),
     displayName: "cogwork",
     checkoutPath: "/repos/cogwork",
-    issueTracker: { type: "github" },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+    linearHistory: false,
   }),
 };
 
@@ -37,12 +46,12 @@ const pullRequest = {
 };
 
 const origin = (writeKey: string) =>
-  Schema.decodeSync(WorkflowActionOrigin)({
-    item: "pull-request:cogwork:943",
-    workflow: "follow-up",
-    attempt: "run-1",
+  WorkflowActionOrigin.make({
+    item: WorkItemKey.make("pull-request:cogwork:943"),
+    workflow: WorkflowId.make("follow-up"),
+    attempt: RunId.make("run-1"),
     writeKey,
-    lineage: { root: "pull-request:cogwork:943", parent: null, hop: 0 },
+    lineage: { root: LineageId.make("pull-request:cogwork:943"), parent: null, hop: 0 },
   });
 
 const visibleText = (body: string) =>
@@ -61,11 +70,14 @@ class GitHubWriteProbe extends Context.Service<
 >()("@cogwork/engine/github/provider.test/GitHubWriteProbe") {
   static readonly layer = Layer.effect(
     GitHubWriteProbe,
-    Effect.all({
-      comments: Ref.make<ReadonlyArray<RawIssueComment>>([]),
-      requested: Ref.make<Array<string>>([]),
-      closed: Ref.make<ReadonlyArray<number>>([]),
-    }),
+    Effect.all(
+      {
+        comments: Ref.make<ReadonlyArray<RawIssueComment>>([]),
+        requested: Ref.make<Array<string>>([]),
+        closed: Ref.make<ReadonlyArray<number>>([]),
+      },
+      { concurrency: 1 },
+    ),
   );
 }
 
@@ -103,15 +115,18 @@ it.effect(
       const provider = yield* SourceControlProvider;
       const probe = yield* GitHubWriteProbe;
 
-      yield* Effect.forEach(["first", "repeat"], () =>
-        Effect.all(
-          [
-            provider.recordPullRequestPush(workspace, pullRequest, origin("write-0")),
-            provider.requestReview(workspace, pullRequest, reviewer, origin("write-1")),
-            provider.commentPullRequest(workspace, pullRequest, summary, origin("write-2")),
-          ],
-          { discard: true },
-        ),
+      yield* Effect.forEach(
+        ["first", "repeat"],
+        () =>
+          Effect.all(
+            [
+              provider.recordPullRequestPush(workspace, pullRequest, origin("write-0")),
+              provider.requestReview(workspace, pullRequest, reviewer, origin("write-1")),
+              provider.commentPullRequest(workspace, pullRequest, summary, origin("write-2")),
+            ],
+            { concurrency: 1, discard: true },
+          ),
+        { concurrency: 1 },
       );
 
       assert.deepStrictEqual(
