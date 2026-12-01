@@ -7,6 +7,7 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+import * as Struct from "effect/Struct";
 
 import { defaultModelAdapterFactory, type ModelAdapterFactory, parseModelRef } from "./provider-adapter";
 import {
@@ -90,8 +91,8 @@ describe("providerRunner", { timeout: 30_000 }, () => {
         assert.deepStrictEqual(options.messages[0], { role: "assistant", content: "earlier turn" });
         assert.strictEqual(options.messages[1]?.role, "user");
         assert.deepStrictEqual(options.messages[2], { role: "user", content: "do the thing" });
-        assert.include(String(options.messages[1]?.content), "Ship the requested provider change.");
-        assert.include(String(options.messages[1]?.content), "Keep the adapter contract stable.");
+        assert.include(options.messages[1]?.content ?? "", "Ship the requested provider change.");
+        assert.include(options.messages[1]?.content ?? "", "Keep the adapter contract stable.");
         assert.lengthOf([...options.tools], 7);
         assert.isTrue(options.middleware.some((middleware) => middleware.name === "cogwork-context"));
         assert.isTrue(options.middleware.some((middleware) => middleware.name === "chat-persistence"));
@@ -114,7 +115,7 @@ describe("providerRunner", { timeout: 30_000 }, () => {
         name: "issue-search",
         description: "Search issues",
       }).server(() => Promise.resolve({ matches: [] }));
-      const plan = RunPlan.make({ ...base.plan, tools: [...base.plan.tools, "issue-search"] });
+      const plan = RunPlan.make(Struct.assign(base.plan, { tools: [...base.plan.tools, "issue-search"] }));
 
       yield* Stream.runDrain(runner.run({ ...base, plan, engineTools: [issueSearch] })).pipe(
         Effect.provide(providerRunnerLayer()),
@@ -135,9 +136,9 @@ describe("providerRunner", { timeout: 30_000 }, () => {
       const base = request({ checkoutPath: null });
       const skills = [{ identity: "local:repo/skill/release", name: "release", source: "/skills/SKILL.md" }];
 
-      yield* Stream.runDrain(runner.run({ ...base, plan: RunPlan.make({ ...base.plan, skills }) })).pipe(
-        Effect.provide(providerRunnerLayer()),
-      );
+      yield* Stream.runDrain(
+        runner.run({ ...base, plan: RunPlan.make(Struct.assign(base.plan, { skills })) }),
+      ).pipe(Effect.provide(providerRunnerLayer()));
       yield* Stream.runDrain(runner.run(base)).pipe(Effect.provide(providerRunnerLayer()));
 
       assert.deepStrictEqual(
@@ -185,16 +186,15 @@ describe("providerRunner", { timeout: 30_000 }, () => {
         });
       });
       const base = request({ checkoutPath: null });
-      const sandbox = RunPlanSandbox.make({
-        ...base.plan.sandbox,
-        commands: { allow: [], deny: ["gh pr merge*"] },
-      });
+      const sandbox = RunPlanSandbox.make(
+        Struct.assign(base.plan.sandbox, { commands: { allow: [], deny: ["gh pr merge*"] } }),
+      );
       const access = yield* resolveRunAccess(sandbox, null);
 
       yield* Stream.runDrain(
         providerRunner({ name: harnessName, runChat }).run({
           ...base,
-          plan: RunPlan.make({ ...base.plan, sandbox }),
+          plan: RunPlan.make(Struct.assign(base.plan, { sandbox })),
           access,
         }),
       );

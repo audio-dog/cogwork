@@ -10,6 +10,7 @@ import {
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Struct from "effect/Struct";
 
 import { Coordination } from "./coordination";
 import { WorkspaceRegistry } from "./registry-service";
@@ -118,14 +119,15 @@ export const makeWorkflowRunTouchpoints = Effect.fn("WorkflowRun.makeTouchpoints
             { ...plan.inputs, ...edits },
             plan.createdAtMillis,
           );
-    const approved = WorkflowActionPlan.make({
-      ...rebuilt,
-      steps: rebuilt.steps.map((step) =>
-        step.entry === "cogwork.wait-for-approval"
-          ? WorkflowActionPlanStep.make({ ...step, status: "completed" })
-          : step,
-      ),
-    });
+    const approved = WorkflowActionPlan.make(
+      Struct.assign(rebuilt, {
+        steps: rebuilt.steps.map((step) =>
+          step.entry === "cogwork.wait-for-approval"
+            ? WorkflowActionPlanStep.make(Struct.assign(step, { status: "completed" as const }))
+            : step,
+        ),
+      }),
+    );
     const latest = yield* coordination.read(admission.event.key);
     if (latest.revision?.observed !== undefined && latest.revision.observed !== approved.revision) {
       return yield* failTouchpoint("stale-attempt", `Attempt ${approved.attempt} is no longer current`);

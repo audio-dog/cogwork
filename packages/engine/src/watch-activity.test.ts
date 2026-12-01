@@ -1,5 +1,13 @@
 import type { AgUiEvent, RunRecord } from "@cogwork/contracts";
-import { BranchName, HarnessName, RunId, RunWatchItem, WorkItemId, WorkspaceId } from "@cogwork/contracts";
+import {
+  agUiTextDelta,
+  BranchName,
+  HarnessName,
+  RunId,
+  RunWatchItem,
+  WorkItemId,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -43,10 +51,7 @@ const activity = (id: string, seq: number, agUi: AgUiEvent, atMillis = 1000 + se
   activityOf(record(id), seq, atMillis, agUi);
 
 const reconstructText = (activities: ReadonlyArray<{ readonly event: AgUiEvent }>) =>
-  activities
-    .filter((item) => item.event.type === "TEXT_MESSAGE_CONTENT")
-    .map((item) => item.event.delta ?? "")
-    .join("");
+  activities.map(({ event }) => agUiTextDelta(event)).join("");
 
 // Records events through the recorder — the one seam that encodes and publishes —
 // and returns the live activities a subscriber saw, so tests never hand-build the

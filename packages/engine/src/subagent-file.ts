@@ -2,6 +2,7 @@ import { ModelLevel, TrimmedNonEmptyString } from "@cogwork/contracts";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as SchemaIssue from "effect/SchemaIssue";
 import { parse, YAMLParseError } from "yaml";
@@ -64,8 +65,13 @@ const yamlProblem = (error: unknown) =>
 
 const issuePaths = SchemaIssue.makeFormatterStandardSchemaV1({ leafHook: () => "", checkHook: () => "" });
 
+const pathKey = (segment: PropertyKey | { readonly key: PropertyKey }) =>
+  Predicate.isObject(segment) ? segment.key : segment;
+
 const failedFields = (issue: SchemaIssue.Issue) => {
-  const fields = issuePaths(issue).issues.map(({ path }) => (path?.length ? path.join(".") : "(root)"));
+  const fields = issuePaths(issue).issues.map(({ path }) =>
+    path?.length ? path.map(pathKey).join(".") : "(root)",
+  );
   return [...new Set(fields)].join(", ");
 };
 
