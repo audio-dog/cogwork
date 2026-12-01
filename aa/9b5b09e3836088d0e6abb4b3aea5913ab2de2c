@@ -1,0 +1,21 @@
+packages/engine/package.json
+  s_bbf9c415378c37::t_c3b3f75e367968 16
+pnpm-lock.yaml
+  s_bbf9c415378c37::t_3d75f203cb9d03 781-782,1935-1936,7158,8450
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "aa9b5b09e3836088d0e6abb4b3aea5913ab2de2c",
+  "prompts": {},
+  "sessions": {
+    "s_bbf9c415378c37": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "fffc60ef-4701-4962-bb9c-5a2d8f8ce1ac",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
