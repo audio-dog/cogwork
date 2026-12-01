@@ -170,7 +170,8 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
       options.source?.id ?? "clock",
       options.source?.entries ?? clockEntries,
     );
-    const store = options.store ?? (yield* makeMemoryTriggerObservationStore);
+    const coordination = options.coordination ?? coordinationService(processed, observed, sourceRevision);
+    const store = options.store ?? (yield* memoryStoreWith(coordination));
     const bus = yield* makeDaemonEventBus;
     const readAssignees = options.assignees ?? (() => Effect.succeed(["owner"]));
     const tracker = {
@@ -182,7 +183,6 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
       assignees: (_workspace: WorkspaceIssueTrackerBinding, itemId: WorkItemId) =>
         Ref.update(assigneeReads, (reads) => [...reads, itemId]).pipe(Effect.andThen(readAssignees(itemId))),
     };
-    const coordination = options.coordination ?? coordinationService(processed, observed, sourceRevision);
     const observation = yield* make.pipe(
       Effect.provideService(Workflows, workflowService(current)),
       Effect.provideService(Coordination, coordination),
@@ -197,7 +197,7 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
     );
     yield* Effect.yieldNow;
     yield* observation.refresh;
-    return { observation, scripted, assigneeReads, observed, coordination, store };
+    return { observation, scripted, assigneeReads, observed, coordination, store, current };
   },
 );
 
@@ -243,6 +243,9 @@ export const workflowService = (current: Ref.Ref<WorkflowRecord>): WorkflowsServ
   templates: Effect.succeed([]),
   listOptions: () => Effect.succeed([]),
 });
+
+export const memoryStoreWith = (coordination: CoordinationService) =>
+  makeMemoryTriggerObservationStore.pipe(Effect.provideService(Coordination, coordination));
 
 export const coordinationService = (
   processed: Ref.Ref<string | null>,

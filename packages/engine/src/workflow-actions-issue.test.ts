@@ -126,15 +126,18 @@ const requirements = Layer.mergeAll(
   engineTestLayer(),
   workflowActionPlanStoreLayer,
   workflowArtifactStoreLayer,
-  Layer.effect(TriggerObservationStore, makeMemoryTriggerObservationStore),
-  Layer.mock(Coordination, {
-    fold,
-    read: () =>
-      Effect.succeed({
-        ...fold({ claim: null, attempts: [], handbacks: [], parks: [], revision: null }, "cogwork", 0),
-        barrierAtMillis: 0,
+  Layer.effect(TriggerObservationStore, makeMemoryTriggerObservationStore).pipe(
+    Layer.provideMerge(
+      Layer.mock(Coordination, {
+        fold,
+        read: () =>
+          Effect.succeed({
+            ...fold({ claim: null, attempts: [], handbacks: [], parks: [], revision: null }, "cogwork", 0),
+            barrierAtMillis: 0,
+          }),
       }),
-  }),
+    ),
+  ),
   Layer.mock(SlackWrite, {}),
 );
 

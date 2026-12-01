@@ -15,6 +15,7 @@ import { make } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import {
   coordinationService,
+  memoryStoreWith,
   document,
   event,
   lineage,
@@ -22,7 +23,7 @@ import {
   subscription,
   workflowService,
 } from "./trigger-observation-fixtures";
-import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
+import { TriggerObservationStore } from "./trigger-observation-store";
 import { Recheck, SourceFailure, type TriggerSource, TriggerSources } from "./trigger-source";
 import { Workflows } from "./workflow";
 
@@ -57,18 +58,16 @@ describe("TriggerObservation recheck", () => {
       observe: () => Stream.empty,
       recheck: sourceRecheck,
     };
+    const coordination = coordinationService(
+      yield* Ref.make<string | null>(null),
+      yield* Ref.make(0),
+      yield* Ref.make<string | null>(null),
+    );
     const observation = yield* make.pipe(
       Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, published)))),
-      Effect.provideService(
-        Coordination,
-        coordinationService(
-          yield* Ref.make<string | null>(null),
-          yield* Ref.make(0),
-          yield* Ref.make<string | null>(null),
-        ),
-      ),
+      Effect.provideService(Coordination, coordination),
       Effect.provideService(TriggerSources, [source]),
-      Effect.provideService(TriggerObservationStore, yield* makeMemoryTriggerObservationStore),
+      Effect.provideService(TriggerObservationStore, yield* memoryStoreWith(coordination)),
       Effect.provideService(DaemonEventBus, yield* makeDaemonEventBus),
       Effect.provideService(IssueTracker, yield* makeEmptyIssueTracker),
       Effect.provideService(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),

@@ -401,19 +401,14 @@ const slackLayer = Layer.effect(
   }),
 );
 
-const adapterLayers = Layer.mergeAll(coordinationLayer, trackerLayer, slackLayer).pipe(
+const triggerObservationStoreLayer = Layer.effect(TriggerObservationStore, makeMemoryTriggerObservationStore);
+const adapterLayers = Layer.mergeAll(triggerObservationStoreLayer, trackerLayer, slackLayer).pipe(
+  Layer.provideMerge(coordinationLayer),
   Layer.provideMerge(ActionPlanProbe.layer),
 );
 
-const triggerObservationStoreLayer = Layer.effect(TriggerObservationStore, makeMemoryTriggerObservationStore);
 const requirementsWith = <E>(artifactStore: Layer.Layer<WorkflowArtifactStore, E>) =>
-  Layer.mergeAll(
-    engineTestLayer(),
-    workflowActionPlanStoreLayer,
-    triggerObservationStoreLayer,
-    artifactStore,
-    adapterLayers,
-  );
+  Layer.mergeAll(engineTestLayer(), workflowActionPlanStoreLayer, artifactStore, adapterLayers);
 export const requirements = requirementsWith(workflowArtifactStoreLayer);
 
 export const pullRequestUpdate = (

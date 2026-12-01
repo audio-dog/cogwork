@@ -365,7 +365,7 @@ export const make = Effect.gen(function* () {
       .map(({ admission }) => admission)
       .toSorted(olderFirst)
       .slice(0, -1);
-    yield* Effect.forEach(superseded, (admission) => store.complete(admission, Effect.void), {
+    yield* Effect.forEach(superseded, (admission) => store.complete(admission, "dropped"), {
       concurrency: 1,
       discard: true,
     });
@@ -454,22 +454,10 @@ export const make = Effect.gen(function* () {
       .map(({ admission }) => admission);
 
   const settleStale = ({ superseded, inactive }: Effect.Success<ReturnType<typeof candidates>>) =>
-    Effect.forEach(superseded, (admission) => store.complete(admission, Effect.void), {
+    Effect.forEach([...superseded, ...inactive], (admission) => store.complete(admission, "dropped"), {
       concurrency: 1,
       discard: true,
-    }).pipe(
-      Effect.andThen(
-        Effect.forEach(
-          inactive,
-          (admission) =>
-            store.complete(
-              admission,
-              coordination.markProcessed(admission.event.key, admission.event.revision),
-            ),
-          { concurrency: 1, discard: true },
-        ),
-      ),
-    );
+    });
 
   return {
     eligible: Effect.flatMap(store.admissions, wakeFollowUps).pipe(

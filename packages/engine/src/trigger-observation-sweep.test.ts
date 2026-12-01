@@ -32,6 +32,7 @@ import { make } from "./trigger-observation";
 import {
   coordinationService,
   lineage,
+  memoryStoreWith,
   record,
   selectedDocument,
   selectedEvent,
@@ -41,7 +42,7 @@ import {
   subscription,
   workflowService,
 } from "./trigger-observation-fixtures";
-import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
+import { TriggerObservationStore } from "./trigger-observation-store";
 import { type SourceFailure, type TriggerEvent, type TriggerSource, TriggerSources } from "./trigger-source";
 import { Workflows } from "./workflow";
 
@@ -194,7 +195,7 @@ describe("TriggerObservation", () => {
           }),
         markProcessed: () => Effect.void,
       };
-      const store = yield* makeMemoryTriggerObservationStore;
+      const store = yield* memoryStoreWith(coordination);
       const emptyTracker = yield* makeEmptyIssueTracker;
       const startSweep = yield* Deferred.make<void>();
       const sweepSource = {
@@ -293,7 +294,8 @@ describe("TriggerObservation", () => {
       const sweepDocument = yield* gatedSweepDocument("workflow");
       const pullRequestKey = { _tag: "PullRequest", workspace: selectedWorkspaceId, number: 7 } as const;
       const pullRequest = { author: "owner", headRef: "feature", closingIssueNumbers: [] };
-      const store = yield* makeMemoryTriggerObservationStore;
+      const parked = yield* parkedCoordination(start - 60 * 86_400_000);
+      const store = yield* memoryStoreWith(parked);
       yield* store.putAll([
         {
           event: {
@@ -308,7 +310,6 @@ describe("TriggerObservation", () => {
           lineage: { ...lineage, root: yield* Schema.decodeEffect(LineageId)(keyOf(pullRequestKey)) },
         },
       ]);
-      const parked = yield* parkedCoordination(start - 60 * 86_400_000);
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, sweepDocument)))),
         Effect.provideService(Coordination, parked),
@@ -363,7 +364,7 @@ describe("TriggerObservation", () => {
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, sweepDocument)))),
         Effect.provideService(Coordination, parked),
         Effect.provideService(TriggerSources, [clockSource]),
-        Effect.provideService(TriggerObservationStore, yield* makeMemoryTriggerObservationStore),
+        Effect.provideService(TriggerObservationStore, yield* memoryStoreWith(parked)),
         Effect.provideService(DaemonEventBus, yield* makeDaemonEventBus),
         Effect.provideService(IssueTracker, {
           ...(yield* makeEmptyIssueTracker),

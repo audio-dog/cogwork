@@ -108,7 +108,7 @@ const coordinationLayer = Layer.succeed(Coordination, {
   park: () => Effect.die("unused"),
   handBack: () => Effect.die("unused"),
   observe: () => Effect.die("unused"),
-  markProcessed: () => Effect.die("unused"),
+  markProcessed: () => Effect.void,
 } satisfies CoordinationService);
 const workflowService = {
   create: () => Effect.die("unused"),
@@ -147,9 +147,10 @@ const workflowService = {
   templates: Effect.succeed([]),
   listOptions: () => Effect.succeed([]),
 } satisfies WorkflowsService;
-const observationLayer = Layer.effect(TriggerObservationStore, makeMemoryTriggerObservationStore);
+const observationLayer = Layer.effect(TriggerObservationStore, makeMemoryTriggerObservationStore).pipe(
+  Layer.provideMerge(coordinationLayer),
+);
 const requirements = Layer.mergeAll(
-  coordinationLayer,
   observationLayer,
   workflowActionPlanStoreLayer,
   Layer.succeed(Workflows, workflowService),
@@ -167,7 +168,7 @@ it.effect("lists an item that no longer matched its Trigger as a skipped event",
       },
     };
     yield* observationStore.putAll([skipped]);
-    yield* observationStore.complete(skipped, Effect.void);
+    yield* observationStore.complete(skipped, "dropped");
 
     const result = yield* (yield* make).list;
 
@@ -188,7 +189,7 @@ it.effect("lists one parked item and marks a later source revision", () =>
       },
     };
     yield* observationStore.putAll([rejected]);
-    yield* observationStore.complete(rejected, Effect.void);
+    yield* observationStore.complete(rejected, "acted");
     yield* observationStore.putAll([admission("1", 1), admission("2", 3)]);
     const frozenPlan = WorkflowActionPlan.make({
       item: keyOf(ref),

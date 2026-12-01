@@ -176,11 +176,12 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
           .pipe(Effect.catch((error) => Effect.logError("Workflow Claim release failed", { error }))),
     );
 
-  const closeRevision = (admission: TriggerAdmission) =>
-    coordination.markProcessed(admission.event.key, admission.event.revision);
-
   const complete = Effect.fn("WorkflowRun.complete")(function* (admission: TriggerAdmission) {
-    yield* observationStore.complete(admission, closeRevision(admission));
+    yield* observationStore.complete(admission, "acted");
+  });
+
+  const drop = Effect.fn("WorkflowRun.drop")(function* (admission: TriggerAdmission) {
+    yield* observationStore.complete(admission, "dropped");
   });
 
   const parkCappedLineage = Effect.fn("WorkflowRun.parkCappedLineage")(function* (
@@ -203,7 +204,7 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
       event: { ...admission.event, payload: { _tag: "NoLongerMatches", reason } },
     };
     yield* observationStore.putAll([skipped]);
-    yield* complete(skipped);
+    yield* drop(skipped);
     return "skipped" as const;
   });
 
@@ -340,7 +341,6 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
           .fanOut(
             admission,
             children.map((child) => child.admission),
-            closeRevision(admission),
           )
           .pipe(Effect.map(() => "completed" as const)),
     });
@@ -423,6 +423,7 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
     settleClaimed,
     claimItem,
     complete,
+    drop,
     parkCappedLineage,
     skipNoLongerMatching,
     rejectPlan,

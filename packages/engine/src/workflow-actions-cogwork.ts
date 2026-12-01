@@ -107,11 +107,7 @@ const withdrawPendingApprovalRaw = Effect.fn("WorkflowActionPlan.withdrawPending
         );
         yield* Effect.forEach(
           matchingAdmissions,
-          (admission) =>
-            context.observationStore.complete(
-              admission,
-              context.coordination.markProcessed(admission.event.key, admission.event.revision),
-            ),
+          (admission) => context.observationStore.complete(admission, "acted"),
           { concurrency: 1, discard: true },
         );
         yield* context.actionPlans.remove(plan.item, plan.workflow, plan.attempt);

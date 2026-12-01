@@ -127,6 +127,7 @@ export const triggerAdmissions = sqliteTable(
     revision: text("revision").notNull(),
     payload: text("payload").notNull(),
     processed: integer("processed", { mode: "boolean" }).notNull().default(false),
+    dropped: integer("dropped", { mode: "boolean" }).notNull().default(false),
     workflow: text("workflow").generatedAlwaysAs(sql`json_extract("payload", '$.subscription.workflow')`, {
       mode: "stored",
     }),

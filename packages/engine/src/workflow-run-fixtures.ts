@@ -223,7 +223,10 @@ export const testProgram = (
   Effect.gen(function* () {
     const output = yield* Ref.make(objects);
     const coordination = yield* makeCoordination();
-    const baseObservationStore = yield* makeMemoryTriggerObservationStore;
+    const coordinationService = behavior.coordination?.(coordination.service) ?? coordination.service;
+    const baseObservationStore = yield* makeMemoryTriggerObservationStore.pipe(
+      Effect.provideService(Coordination, coordinationService),
+    );
     const observationStore = behavior.observationStore?.(baseObservationStore) ?? baseObservationStore;
     const baseActionPlans = yield* WorkflowActionPlanStore;
     const notifications = yield* makeNotifications;
@@ -269,10 +272,7 @@ export const testProgram = (
     ]);
     const runner = yield* makeWorkflowRun.pipe(
       Effect.provideService(Workflows, service),
-      Effect.provideService(
-        Coordination,
-        behavior.coordination?.(coordination.service) ?? coordination.service,
-      ),
+      Effect.provideService(Coordination, coordinationService),
       Effect.provideService(TriggerObservationStore, observationStore),
       Effect.provideService(
         WorkflowActionPlanStore,

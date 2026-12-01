@@ -1,4 +1,4 @@
-import { keyOf, WorkflowActionPlan } from "@cogwork/contracts";
+import { keyOf, WorkflowActionPlan, WorkflowDocument } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -11,12 +11,27 @@ import { HarnessError } from "./harness";
 import { RunLedger } from "./run-ledger";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { Recheck } from "./trigger-source";
+import type { WorkflowsService } from "./workflow";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { admission, granolaAdmission, siblingGranolaAdmission } from "./workflow-run-admissions-fixtures";
-import { decodeRun, operation, siblingWorkflow, workflow } from "./workflow-run-documents-fixtures";
+import {
+  decodeRun,
+  document,
+  operation,
+  siblingWorkflow,
+  workflow,
+  workflowRecord,
+  workflowService,
+} from "./workflow-run-documents-fixtures";
 import { requirements, testProgram } from "./workflow-run-fixtures";
 
 const waitingRecheck = Recheck.Waiting({ reason: "#1 fails Issue is not blocked" });
+const completed = {
+  summary: "Complete",
+  stuck: false,
+  answers: { done: "yes" },
+  inputs: { notification: "Complete" },
+};
 const pendingPlan = WorkflowActionPlan.make({
   item: keyOf(admission.event.key),
   workflow,
@@ -78,20 +93,64 @@ describe("WorkflowRun", () => {
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
-  it.effect("skips an admission whose item no longer matches its Trigger, with no attempt", () =>
+  it.effect(
+    "skips an item that no longer matches its Trigger, and admits it again at the same revision",
+    () =>
+      Effect.gen(function* () {
+        const { runner, coordination, observationStore } = yield* testProgram([{}], {
+          recheck: Recheck.Ended({ reason: "Issue #1 is closed" }),
+        });
+        yield* observationStore.putAll([admission]);
+
+        assert.strictEqual(yield* runner.execute(admission), "skipped");
+        assert.deepStrictEqual(yield* (yield* RunLedger).listRuns(10), []);
+        assert.isNull(yield* Ref.get(coordination.processed));
+        assert.deepStrictEqual(
+          (yield* observationStore.processed).map(({ event }) => event.payload),
+          [{ _tag: "NoLongerMatches", reason: "Issue #1 is closed" }],
+        );
+
+        yield* observationStore.putAll([admission]);
+        assert.deepStrictEqual(yield* observationStore.admissions, [admission]);
+      }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
+  it.effect("runs a dropped revision after the Workflow publishes its Trigger again", () =>
     Effect.gen(function* () {
-      const { runner, coordination, observationStore } = yield* testProgram([{}], {
-        recheck: Recheck.Ended({ reason: "Issue #1 is closed" }),
-      });
+      const published = yield* Ref.make(WorkflowDocument.make({ ...document, triggers: [] }));
+      const workflows = {
+        ...workflowService,
+        get: () =>
+          Effect.map(Ref.get(published), (copy) => ({
+            ...workflowRecord,
+            workingCopy: copy,
+            publishedCopy: copy,
+          })),
+      } satisfies WorkflowsService;
+      const { runner, coordination, observationStore } = yield* testProgram([completed], {}, workflows);
       yield* observationStore.putAll([admission]);
 
       assert.strictEqual(yield* runner.execute(admission), "skipped");
-      assert.deepStrictEqual(yield* (yield* RunLedger).listRuns(10), []);
+      assert.isNull(yield* Ref.get(coordination.processed));
+
+      yield* Ref.set(published, document);
+      yield* observationStore.putAll([admission]);
+      assert.deepStrictEqual(yield* observationStore.admissions, [admission]);
+      assert.strictEqual(yield* runner.execute(admission), "completed");
+      assert.lengthOf(yield* (yield* RunLedger).listRuns(10), 1);
+    }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
+  it.effect("admits nothing when the source redelivers a revision a Run settled", () =>
+    Effect.gen(function* () {
+      const { runner, coordination, observationStore } = yield* testProgram([completed]);
+      yield* observationStore.putAll([admission]);
+
+      assert.strictEqual(yield* runner.execute(admission), "completed");
       assert.strictEqual(yield* Ref.get(coordination.processed), admission.event.revision);
-      assert.deepStrictEqual(
-        (yield* observationStore.processed).map(({ event }) => event.payload),
-        [{ _tag: "NoLongerMatches", reason: "Issue #1 is closed" }],
-      );
+
+      yield* observationStore.putAll([admission]);
+      assert.deepStrictEqual(yield* observationStore.admissions, []);
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 

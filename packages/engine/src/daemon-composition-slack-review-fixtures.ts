@@ -29,7 +29,6 @@ import {
 import type { HarnessRunner } from "./harness";
 import { PerformanceHealthSource } from "./performance-health-source";
 import * as RunLedger from "./run-ledger";
-import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
 
 interface PullRequestToolCall {
   readonly workspace: WorkspaceId;
@@ -158,7 +157,6 @@ function makeSlackReviewServerFixture() {
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-slack-review-" });
     const probe = yield* SlackReviewProbe;
-    const observationStore = yield* makeMemoryTriggerObservationStore;
     const baseSeconds = 1_000;
     const timestamps = {
       approve: `${baseSeconds}.100001`,
@@ -272,7 +270,6 @@ function makeSlackReviewServerFixture() {
         performanceHealth: Layer.succeed(PerformanceHealthSource, {
           snapshot: Effect.succeed({ sampledAtMillis: 0 }),
         }),
-        triggerObservationStore: Layer.succeed(TriggerObservationStore, observationStore),
       }).pipe(Layer.provide(gitLayer)),
     };
   });

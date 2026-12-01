@@ -38,6 +38,7 @@ import {
   granolaEntry,
   issueHasLabelKey,
   makeWorkspaceObservation,
+  memoryStoreWith,
   record,
   scheduledInstant,
   selectedDocument,
@@ -49,7 +50,7 @@ import {
   ungatedWorkspace,
   workflowService,
 } from "./trigger-observation-fixtures";
-import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
+import { TriggerObservationStore } from "./trigger-observation-store";
 import { SourceFailure, TriggerSources } from "./trigger-source";
 import { Workflows } from "./workflow";
 
@@ -61,7 +62,7 @@ describe("TriggerObservation", () => {
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const scripted = yield* makeScriptedSource("clock", clockEntries);
-      const store = yield* makeMemoryTriggerObservationStore;
+      const store = yield* memoryStoreWith(coordinationService(processed, observed, sourceRevision));
       const bus = yield* makeDaemonEventBus;
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflowService(current)),
@@ -184,7 +185,7 @@ describe("TriggerObservation", () => {
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const starts = yield* Ref.make(0);
-      const store = yield* makeMemoryTriggerObservationStore;
+      const store = yield* memoryStoreWith(coordinationService(processed, observed, sourceRevision));
       const bus = yield* makeDaemonEventBus;
       const failing = sourceFailingOnce(
         starts,
@@ -250,7 +251,7 @@ describe("TriggerObservation", () => {
       const processed = yield* Ref.make<string | null>(null);
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
-      const store = yield* makeMemoryTriggerObservationStore;
+      const store = yield* memoryStoreWith(coordinationService(processed, observed, sourceRevision));
       const bus = yield* makeDaemonEventBus;
       yield* make.pipe(
         Effect.provideService(Workflows, workflowService(current)),
@@ -279,7 +280,7 @@ describe("TriggerObservation", () => {
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const starts = yield* Ref.make(0);
-      const store = yield* makeMemoryTriggerObservationStore;
+      const store = yield* memoryStoreWith(coordinationService(processed, observed, sourceRevision));
       const bus = yield* makeDaemonEventBus;
       const blocked = sourceFailingOnce(
         starts,
@@ -326,7 +327,7 @@ describe("TriggerObservation", () => {
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const scripted = yield* makeScriptedSource("granola", granolaEntries);
-      const store = yield* makeMemoryTriggerObservationStore;
+      const store = yield* memoryStoreWith(coordinationService(processed, observed, sourceRevision));
       const bus = yield* makeDaemonEventBus;
       const tracker = yield* makeEmptyIssueTracker;
       const observation = yield* make.pipe(

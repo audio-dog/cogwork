@@ -24,6 +24,7 @@ import {
   granolaDocument,
   granolaEditedEntry,
   granolaEntry,
+  memoryStoreWith,
   observeLineage,
   otherWorkflowId,
   record,
@@ -33,7 +34,6 @@ import {
   workItem,
 } from "./trigger-observation-fixtures";
 import {
-  makeMemoryTriggerObservationStore,
   TriggerObservationStore,
   TriggerObservationStoreError,
   type TriggerObservationStoreService,
@@ -49,7 +49,7 @@ describe("TriggerObservation", () => {
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const scripted = yield* makeScriptedSource("clock", clockEntries);
-      const store = yield* makeMemoryTriggerObservationStore;
+      const store = yield* memoryStoreWith(coordinationService(processed, observed, sourceRevision));
       const bus = yield* makeDaemonEventBus;
       const workflows = {
         ...workflowService(current),
@@ -150,7 +150,7 @@ describe("TriggerObservation", () => {
       const secondWrite = yield* Deferred.make<void>();
       const releaseWrite = yield* Deferred.make<void>();
       const scripted = yield* makeScriptedSource("clock", clockEntries);
-      const store = yield* makeMemoryTriggerObservationStore;
+      const store = yield* memoryStoreWith(coordinationService(processed, observed, sourceRevision));
       const blockedStore: TriggerObservationStoreService = {
         ...store,
         putAll: (admissions) =>
@@ -203,7 +203,7 @@ describe("TriggerObservation", () => {
       const failedPut = yield* Deferred.make<void>();
       const repairedPut = yield* Deferred.make<void>();
       const scripted = yield* makeScriptedSource("clock", clockEntries);
-      const store = yield* makeMemoryTriggerObservationStore;
+      const store = yield* memoryStoreWith(coordinationService(processed, observed, sourceRevision));
       const flakyStore: TriggerObservationStoreService = {
         ...store,
         putAll: (admissions) =>
@@ -283,7 +283,7 @@ describe("TriggerObservation", () => {
           ),
       };
       const scripted = yield* makeScriptedSource("granola", granolaEntries);
-      const store = yield* makeMemoryTriggerObservationStore;
+      const store = yield* memoryStoreWith(coordination);
       const bus = yield* makeDaemonEventBus;
       const tracker = yield* makeEmptyIssueTracker;
       const observation = yield* make.pipe(
@@ -354,7 +354,7 @@ describe("TriggerObservation", () => {
             ),
       };
       const scripted = yield* makeScriptedSource("granola", granolaEntries);
-      const store = yield* makeMemoryTriggerObservationStore;
+      const store = yield* memoryStoreWith(coordination);
       const bus = yield* makeDaemonEventBus;
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflowService(current)),
