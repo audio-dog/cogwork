@@ -1,4 +1,5 @@
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import { HarnessName, TrimmedNonEmptyString } from "./base-schemas";
@@ -134,6 +135,8 @@ interface ManagedCatalogShape {
   >;
 }
 
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+
 const validManagedCatalog = Schema.makeFilter((catalog: ManagedCatalogShape) => {
   const modelIds = catalog.models.map(({ value }) => value);
   const modelsById = new Map(catalog.models.map((model) => [model.value, model]));
@@ -165,7 +168,7 @@ const validManagedCatalog = Schema.makeFilter((catalog: ManagedCatalogShape) => 
   const selectionFingerprints = Object.values(catalog.rawModelSelections).map((selection) => {
     const descriptors = modelsById.get(selection.model)?.options ?? [];
     const values = descriptors.map(({ id }) => selection.options[id]);
-    return JSON.stringify([selection.model, values]);
+    return Option.getOrElse(encodeJson([selection.model, values]), () => "");
   });
   const hasUniqueSelections = new Set(selectionFingerprints).size === selectionFingerprints.length;
   const isValid =

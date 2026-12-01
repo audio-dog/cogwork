@@ -86,10 +86,8 @@ export class ConnectionNotReady extends Schema.TaggedError<ConnectionNotReady>()
   message: TrimmedNonEmptyString,
 }) {}
 
-const decodeConnectionId = Schema.decodeSync(ConnectionId);
-
 export const connectionIdOf = (system: ConnectionSystem, account: string) =>
-  decodeConnectionId(`${system}/${account}`);
+  ConnectionId.make(`${system}/${account}`.trim());
 
 export const connectionSystemOf = (connectionId: string) => {
   const system = connectionId.split("/", 1)[0];

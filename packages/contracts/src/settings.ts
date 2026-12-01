@@ -97,7 +97,7 @@ export type OperationSettingBatch = typeof OperationSettingBatch.Type;
 const operationSettingScopeKey = OperationSettingScope.match({
   SettingsProfile: () => "SettingsProfile",
   RuntimeHost: () => "RuntimeHost",
-  PrivateWorkspaceOverlay: ({ workspace }) => JSON.stringify(["PrivateWorkspaceOverlay", workspace]),
+  PrivateWorkspaceOverlay: ({ workspace }) => `PrivateWorkspaceOverlay/${workspace}`,
 });
 
 const sameOperationSettingCell = (left: OperationSettingCell, right: OperationSettingCell) =>
@@ -311,7 +311,7 @@ export type SettingResolutionCase =
 
 const profile: SettingsProfileScope = { _tag: "SettingsProfile" };
 const host: RuntimeHostScope = { _tag: "RuntimeHost" };
-const workspace = Schema.decodeSync(WorkspaceId)("workspace");
+const workspace = WorkspaceId.make("workspace");
 const workspaceInput: WorkspaceInputScope = { _tag: "WorkspaceInput", workspace };
 const overlay: PrivateWorkspaceOverlayScope = {
   _tag: "PrivateWorkspaceOverlay",
