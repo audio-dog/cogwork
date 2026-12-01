@@ -18,6 +18,7 @@ import {
 import { TooltipProvider } from "@cogwork/ui/components/tooltip";
 import { RiArrowLeftLine, RiCloseLine, RiSearchLine } from "@remixicon/react";
 import { Link, useNavigate } from "@tanstack/react-router";
+import * as DateTime from "effect/DateTime";
 import { useState } from "react";
 
 import {
@@ -100,7 +101,10 @@ export function SettingsSidebar() {
     const section = findSection(entry.sectionId);
     if (!section) return;
     setQuery("");
-    navigate({ ...section.link, search: { focus: entry.id, jump: Date.now() } });
+    navigate({
+      ...section.link,
+      search: { focus: entry.id, jump: DateTime.nowUnsafe().epochMilliseconds },
+    });
   };
 
   return (

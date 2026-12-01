@@ -1,33 +1,34 @@
 import {
-  type HarnessCatalogChoice,
+  HarnessCatalogChoice,
+  type HarnessModelOptionDescriptor,
   HarnessName,
   HarnessOptionCatalog,
   type ModelOptionSelections,
 } from "@cogwork/contracts";
-import * as Schema from "effect/Schema";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 import type { AvailableHarnessCatalog, ModelOptionState } from "../features/operation-settings";
 import { TraitsMenu } from "./traits-menu";
 
-const model = {
-  value: "model-a",
-  label: "Model A",
-  options: [
-    {
-      type: "select",
-      id: "effort",
-      label: "Effort",
-      values: [
-        { value: "low", label: "Low" },
-        { value: "high", label: "High" },
-      ],
-      defaultValue: "high",
-    },
-    { type: "boolean", id: "speed", label: "Speed", defaultValue: false },
+const effort = {
+  type: "select",
+  id: "effort",
+  label: "Effort",
+  values: [
+    { value: "low", label: "Low" },
+    { value: "high", label: "High" },
   ],
-} satisfies HarnessCatalogChoice;
+  defaultValue: "high",
+} satisfies HarnessModelOptionDescriptor;
+const speed = {
+  type: "boolean",
+  id: "speed",
+  label: "Speed",
+  defaultValue: false,
+} satisfies HarnessModelOptionDescriptor;
+
+const model = HarnessCatalogChoice.make({ value: "model-a", label: "Model A", options: [effort, speed] });
 
 const catalog = {
   ...HarnessOptionCatalog.make({
@@ -35,12 +36,12 @@ const catalog = {
     policyProfiles: ["full"],
     provenance: { source: "managed" },
   }),
-  harness: Schema.decodeSync(HarnessName)("cursor"),
+  harness: HarnessName.make("cursor"),
 } satisfies AvailableHarnessCatalog;
 
 const options = [
-  { descriptor: model.options[0], value: "high", source: "inherited" },
-  { descriptor: model.options[1], value: false, source: "default" },
+  { descriptor: effort, value: "high", source: "inherited" },
+  { descriptor: speed, value: false, source: "default" },
 ] satisfies ReadonlyArray<ModelOptionState>;
 
 describe("TraitsMenu", () => {
@@ -62,7 +63,7 @@ describe("TraitsMenu", () => {
   it("surfaces a stale selection instead of presenting its fallback as selected", () => {
     const staleOptions = [
       {
-        descriptor: model.options[0],
+        descriptor: effort,
         value: "high",
         source: "stale",
         staleValue: "retired",
@@ -84,7 +85,7 @@ describe("TraitsMenu", () => {
   it("renders nothing for a model without descriptors", () => {
     const markup = renderToStaticMarkup(
       <TraitsMenu
-        state={{ catalog, model: { value: "plain", label: "Plain" }, options: [] }}
+        state={{ catalog, model: HarnessCatalogChoice.make({ value: "plain", label: "Plain" }), options: [] }}
         actions={{ select: vi.fn<(options: ModelOptionSelections) => void>() }}
         meta={{ disabled: false }}
       />,

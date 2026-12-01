@@ -25,6 +25,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/
 import { useAtomSet } from "@effect/atom-react";
 import { RiAddLine, RiFolderOpenLine } from "@remixicon/react";
 import { Link, useNavigate } from "@tanstack/react-router";
+import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import { type FormEvent, useRef, useState } from "react";
 
@@ -97,11 +98,14 @@ export function RegisterWorkspaceDialog() {
     setCheckoutPath(null);
     setRefusal(null);
   };
-  const chooseFolder = async () => {
-    const folder = await window.cogwork.chooseFolder();
-    if (folder) setCheckoutPath(folder);
-  };
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
+  const chooseFolder = () =>
+    Effect.runPromise(
+      Effect.gen(function* () {
+        const folder = yield* Effect.promise(() => window.cogwork.chooseFolder());
+        if (folder) setCheckoutPath(folder);
+      }),
+    );
+  const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting || !checkoutPath || !connection) return;
     const registration = workspaceRegistrationFrom(
@@ -113,20 +117,24 @@ export function RegisterWorkspaceDialog() {
     }
     setSubmitting(true);
     const opening = openings.current;
-    const exit = await register({ payload: { registration } });
-    setSubmitting(false);
-    if (opening !== openings.current) return;
-    if (Exit.isFailure(exit)) {
-      setRefusal(daemonFailureMessage(exit.cause));
-      return;
-    }
-    const workspace = workspaceIdentity(exit.value);
-    if (!workspace) {
-      setRefusal(WorkspaceState.guards.Failed(exit.value) ? exit.value.message : null);
-      return;
-    }
-    setOpen(false);
-    navigate({ to: "/workspaces/$workspaceId", params: { workspaceId: workspace } });
+    return Effect.runPromise(
+      Effect.gen(function* () {
+        const exit = yield* Effect.promise(() => register({ payload: { registration } }));
+        setSubmitting(false);
+        if (opening !== openings.current) return;
+        if (Exit.isFailure(exit)) {
+          setRefusal(daemonFailureMessage(exit.cause));
+          return;
+        }
+        const workspace = workspaceIdentity(exit.value);
+        if (!workspace) {
+          setRefusal(WorkspaceState.guards.Failed(exit.value) ? exit.value.message : null);
+          return;
+        }
+        setOpen(false);
+        navigate({ to: "/workspaces/$workspaceId", params: { workspaceId: workspace } });
+      }),
+    );
   };
 
   return (

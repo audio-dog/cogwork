@@ -106,9 +106,9 @@ function WorkflowRow({ id }: { readonly id: string }) {
                   workflow.enabled &&
                     "border-success/40 bg-success/10 text-success hover:bg-success/15 hover:text-success dark:border-success/40 dark:bg-success/15 dark:hover:bg-success/20",
                 )}
-                onClick={async (event) => {
+                onClick={(event) => {
                   stopCardActivation(event);
-                  await actions.switchEnabled(workflow.id, !workflow.enabled);
+                  return actions.switchEnabled(workflow.id, !workflow.enabled);
                 }}
               >
                 {enabledLabel}
@@ -148,9 +148,23 @@ function WorkflowRow({ id }: { readonly id: string }) {
   );
 }
 
-function TemplateCards() {
-  const { state, actions } = useWorkflowSession();
+const useCreateAndOpen = () => {
+  const { actions } = useWorkflowSession();
   const navigate = useNavigate();
+  return (document: WorkflowDocument) =>
+    Effect.runPromise(
+      Effect.gen(function* () {
+        const workflow = yield* Effect.promise(() => actions.create(document));
+        yield* Effect.promise(() =>
+          navigate({ to: "/workflows/$workflowId", params: { workflowId: workflow.id } }),
+        );
+      }),
+    );
+};
+
+function TemplateCards() {
+  const { state } = useWorkflowSession();
+  const createAndOpen = useCreateAndOpen();
   return (
     <div className="grid gap-3 md:grid-cols-2">
       {state.templates.map((template) => (
@@ -160,13 +174,7 @@ function TemplateCards() {
             <CardDescription>{template.description}</CardDescription>
           </CardHeader>
           <CardContent>
-            <Button
-              size="sm"
-              onClick={async () => {
-                const workflow = await actions.create(template.document);
-                await navigate({ to: "/workflows/$workflowId", params: { workflowId: workflow.id } });
-              }}
-            >
+            <Button size="sm" onClick={() => createAndOpen(template.document)}>
               Use template
             </Button>
           </CardContent>
@@ -177,21 +185,15 @@ function TemplateCards() {
 }
 
 export function WorkflowCreation() {
-  const { state, actions } = useWorkflowSession();
-  const navigate = useNavigate();
+  const { state } = useWorkflowSession();
+  const createAndOpen = useCreateAndOpen();
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-8 py-8">
       <div>
         <h1 className="font-heading text-2xl font-semibold tracking-tight">New Workflow</h1>
         <p className="text-sm text-muted-foreground">Start empty or use a template.</p>
       </div>
-      <Button
-        className="self-start"
-        onClick={async () => {
-          const workflow = await actions.create(blankWorkflowDocument());
-          await navigate({ to: "/workflows/$workflowId", params: { workflowId: workflow.id } });
-        }}
-      >
+      <Button className="self-start" onClick={() => createAndOpen(blankWorkflowDocument())}>
         <RiAddLine data-icon="inline-start" /> Start empty
       </Button>
       {state.templates.length > 0 ? <TemplateCards /> : null}
@@ -205,21 +207,27 @@ export function WorkflowsList() {
   const importInput = useRef<HTMLInputElement>(null);
   const [importFailure, setImportFailure] = useState<string | null>(null);
   const [fileOver, setFileOver] = useState(false);
-  const importFile = async (file: File) => {
-    const imported = await Effect.runPromise(importWorkflow(await file.text()).pipe(Effect.result));
-    if (Result.isFailure(imported)) {
-      setImportFailure(imported.failure.message);
-      return;
-    }
-    setImportFailure(null);
-    const workflow = await actions.create(imported.success);
-    await navigate({ to: "/workflows/$workflowId/review", params: { workflowId: workflow.id } });
-  };
-  const onImportFile = async (event: ChangeEvent<HTMLInputElement>) => {
+  const importFile = (file: File) =>
+    Effect.runPromise(
+      Effect.gen(function* () {
+        const text = yield* Effect.promise(() => file.text());
+        const imported = yield* importWorkflow(text).pipe(Effect.result);
+        if (Result.isFailure(imported)) {
+          setImportFailure(imported.failure.message);
+          return;
+        }
+        setImportFailure(null);
+        const workflow = yield* Effect.promise(() => actions.create(imported.success));
+        yield* Effect.promise(() =>
+          navigate({ to: "/workflows/$workflowId/review", params: { workflowId: workflow.id } }),
+        );
+      }),
+    );
+  const onImportFile = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.currentTarget.files?.[0];
     event.currentTarget.value = "";
     if (!file) return;
-    await importFile(file);
+    return importFile(file);
   };
   // Listeners stay off the JSX. A drop target role would announce the whole list as a control.
   const watchImportDrop = (node: HTMLDivElement | null) => {
@@ -241,14 +249,14 @@ export function WorkflowsList() {
       if (next instanceof Node && node.contains(next)) return;
       setFileOver(false);
     };
-    const onDrop = async (event: DragEvent) => {
+    const onDrop = (event: DragEvent) => {
       const transfer = fileDrag(event);
       if (!transfer) return;
       event.preventDefault();
       setFileOver(false);
       const file = transfer.files[0];
       if (!file) return;
-      await importFile(file);
+      return importFile(file);
     };
     node.addEventListener("dragenter", onDragEnter);
     node.addEventListener("dragover", onDragOver);
