@@ -1,0 +1,49 @@
+configs/lint/areas/d-07.ts
+  s_900fdc9658a86b::t_5f7abb8287795f 1-16
+configs/lint/oxlint/anti-slop.ts
+  s_900fdc9658a86b::t_f7e06b3add3994 5,61
+oxlint.config.ts
+  s_900fdc9658a86b::t_783e1ea791ff30 15,172
+packages/engine/src/github/client.ts
+  s_3c3e7f71810635::t_9532582b714386 157-159,175
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_3c3e7f71810635::t_406fc88cd3ebec 16,133,232,253,275
+packages/engine/src/github/performance-issue-filer.ts
+  s_3c3e7f71810635::t_20d2c031174d6d 198,281-282
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_3c3e7f71810635::t_4d66d3ff8d4d43 119,129,143
+packages/engine/src/github/source-control-target.ts
+  s_bfbeee77de7834::t_2daefb4edab3c2 1,33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "567e917972cadcc4b3f31b7ca3fe163e594b6cd6",
+  "prompts": {},
+  "sessions": {
+    "s_3c3e7f71810635": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "da82afc3-170c-4e89-8a01-568d714655d9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_900fdc9658a86b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3bdfe246-d299-433b-bffb-1c6cbcf6b0d8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_bfbeee77de7834": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "000d3113-ee7e-4187-b23a-49321f98401e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
