@@ -9,6 +9,7 @@ import {
   HarnessModelOptionDescriptor,
   HarnessOptionCatalog,
   HarnessReadinessItem,
+  HarnessState,
   harnessEnabled,
 } from "./harness";
 import { assertRejected } from "./schema-rejection-fixtures";
@@ -30,7 +31,7 @@ describe("Harness enablement", () => {
       const item = yield* Schema.decodeEffect(HarnessReadinessItem)({
         harness: "codex",
         version: null,
-        state: { _tag: "Ready" },
+        state: HarnessState.cases.Ready.make({}),
       });
 
       assert.isTrue(item.enabled);
