@@ -19,7 +19,6 @@ import {
 import { app, BrowserWindow, crashReporter, dialog, Notification, powerMonitor, shell } from "electron";
 
 import appIdentity from "../../app-identity.json";
-import type { EngineStatus } from "../shared/ipc";
 import { defaultSocketPath } from "./daemon-paths";
 import { resolveDesktopEnvironment } from "./desktop-environment";
 import {
@@ -222,19 +221,6 @@ const mainLayer = Layer.unwrap(
   ),
 );
 
-const chooseFolder = (sender: Electron.WebContents) => {
-  const options = { properties: ["openDirectory" as const] };
-  const window = BrowserWindow.fromWebContents(sender);
-  const opened = window ? dialog.showOpenDialog(window, options) : dialog.showOpenDialog(options);
-  return opened.then((result) => (result.canceled ? null : (result.filePaths[0] ?? null)));
-};
-
-const disableProfilingForAdoptedEngine = (status: EngineStatus) => {
-  if (status === "adopted" && windowPreferences.get().profiling) {
-    windowPreferences.set({ profiling: false });
-  }
-};
-
 const openShell = (notifications: DesktopNotifications) => {
   showWindow();
   [...shellState.pendingUrls, ...cogworkUrls(process.argv)].forEach((url) => {
@@ -275,7 +261,12 @@ const startEngine = Effect.fn("DesktopMain.startEngine")(function* (
         BrowserWindow.getAllWindows().some((window) => window.webContents === sender),
       runtime,
       notifications,
-      chooseFolder,
+      chooseFolder: (sender) => {
+        const options = { properties: ["openDirectory" as const] };
+        const window = BrowserWindow.fromWebContents(sender);
+        const opened = window ? dialog.showOpenDialog(window, options) : dialog.showOpenDialog(options);
+        return opened.then((result) => (result.canceled ? null : (result.filePaths[0] ?? null)));
+      },
     }),
   );
 
@@ -284,7 +275,9 @@ const startEngine = Effect.fn("DesktopMain.startEngine")(function* (
   const status = yield* SubscriptionRef.get(supervisor.status);
   yield* Effect.sync(() => {
     if (Exit.isFailure(startExit)) mainLogger.error("Engine startup failed", startExit.cause);
-    disableProfilingForAdoptedEngine(status);
+    if (status === "adopted" && windowPreferences.get().profiling) {
+      windowPreferences.set({ profiling: false });
+    }
     openShell(notifications);
   });
 });

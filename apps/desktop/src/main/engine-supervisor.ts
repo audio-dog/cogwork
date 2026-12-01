@@ -234,11 +234,7 @@ function captureChildProfile(
       requestId: ProcessProfileRequestId.make(`${owned.child.pid}:${sequence}`),
       input,
     });
-    const line = yield* encodeProfileRequestLine(request).pipe(
-      Effect.mapError((cause) =>
-        ProcessProfileError.make({ operation: "encode daemon profile request", cause }),
-      ),
-    );
+    const line = yield* encodeProfileRequestLine(request).pipe(Effect.orDie);
     return yield* Effect.raceFirst(
       Queue.offer(owned.profileRequests, new TextEncoder().encode(`${line}\n`)).pipe(
         Effect.andThen(
