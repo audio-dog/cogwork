@@ -1,0 +1,23 @@
+packages/contracts/src/base-schemas.ts
+  s_447f6b8ed055c7::t_a3c9449c4b85fd 16-18
+packages/contracts/src/rpc.ts
+  s_447f6b8ed055c7::t_d825cbb6f2163e 10
+packages/contracts/src/workflow.ts
+  s_447f6b8ed055c7::t_71072987b0a28b 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a9ea0618f09c9ca6e4f007878e7eb744e06389d0",
+  "prompts": {},
+  "sessions": {
+    "s_447f6b8ed055c7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3a3d2bdb-a6ab-4a20-bc5a-23e0d315e1f0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
