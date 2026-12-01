@@ -1,0 +1,125 @@
+oxlint.config.ts
+  s_1125c12819a8a2::t_4f5f758ac7aa08 4,174
+packages/codex-cli/src/harness-configuration.test.ts
+  s_0413957ccdcb58::t_cf4808d8e6727a 1,95-98
+packages/cursor-acp/src/harness-registry.test.ts
+  s_0413957ccdcb58::t_877f829a97c967 1,41-44
+packages/engine/src/harness.test.ts
+  s_1125c12819a8a2::t_0a939532fa0212 1,25,73,86-87,126-142,163,176,178,202,210-212,227,235,237,239-240,292,368,389,411-413,459,509-512
+packages/engine/src/harness.ts
+  s_1125c12819a8a2::t_d328f08349899f 4,25,184-202,292-297,328-329,359-360
+packages/engine/src/issue-search-tool.test.ts
+  s_1125c12819a8a2::t_018363f467c353 12-13,18,21-28,59,108
+packages/engine/src/issue-search-tool.ts
+  s_1125c12819a8a2::t_4cec7fd514f73a 28-50,54
+packages/engine/src/issue-tracker-router.test.ts
+  s_1125c12819a8a2::t_10ff3520f4e97a 13,19-20,25-32,34-36,85,133,159,174,190,227,254,300-301
+packages/engine/src/issue-tracker.ts
+  s_1125c12819a8a2::t_c2e91fea18e7ad 5,170
+packages/engine/src/issue-workflow-catalog.ts
+  s_1125c12819a8a2::t_ad8a3a5bf0b3ef 1,7-8,41-42,50-51,60,65,78,81-83,89-90,94,96-98,103,106,125-126,134-135,137,142,155,158-160,166,169,176-177,181-182,197,209-212,214,218-220,228-229,231,234-235,237-238,241-242,244,247-248,250,253-254,256,259-260,262,265-266,268,273,285,288-291,304,318,325,337,340-341,348,352-353
+packages/engine/src/json-event-stream.ts
+  s_1125c12819a8a2::t_25ad3557403d51 8-11
+packages/engine/src/mcp-skill.test.ts
+  s_1125c12819a8a2::t_cfb270ad3733af 13,38,54-63,65-72,74-79,88,109,120
+packages/engine/src/mcp-skill.ts
+  s_1125c12819a8a2::t_ef105dd9a1ad59 61-82
+packages/engine/src/model-catalog.test.ts
+  s_1125c12819a8a2::t_4723e0ccf8c1cf 75,97,140
+packages/engine/src/model-catalog.ts
+  s_acd7956e21325e::t_3bfaa9e81a2ae5 38-41,120-126
+packages/engine/src/operation-result.ts
+  s_1125c12819a8a2::t_d8e2d5bd7a03ce 29-32,37,73
+packages/engine/src/park-notice.test.ts
+  s_1125c12819a8a2::t_3c7a6a5d745341 37,39-51
+packages/engine/src/performance-issue-filer.test.ts
+  s_acd7956e21325e::t_4cadb1311fb2bf 19-21,23-24,98,107,119,125-126,134,149-150,166
+packages/engine/src/performance-metrics.ts
+  s_1125c12819a8a2::t_eafa5f86d37601 126
+packages/engine/src/performance-regression-sensor.test.ts
+  s_1125c12819a8a2::t_b84a37870b6d00 80-88,107
+packages/engine/src/performance-regression-sensor.ts
+  s_1125c12819a8a2::t_7f6b74ab19acbc 285-288
+packages/engine/src/provider-resolve.ts
+  s_1125c12819a8a2::t_6979af19be71ce 8-15
+packages/engine/src/provider-trigger-source.ts
+  s_1125c12819a8a2::t_c12d43899cbb9b 11,51,77,254-256,258
+packages/engine/src/providers.ts
+  s_1125c12819a8a2::t_b34312fa83fda9 32-41
+packages/engine/src/pull-request-tool.test.ts
+  s_1125c12819a8a2::t_b2f65e1cded8c2 11-12,17-24,28,48
+packages/engine/src/read-model.ts
+  s_1125c12819a8a2::t_f0598bd96fbf3a 18,23-38,40
+packages/engine/src/replay-harness.test.ts
+  s_1125c12819a8a2::t_61eb581c116edb 21,27-28,30,53-54,93-100,118,171
+packages/engine/src/replay-harness.ts
+  s_1125c12819a8a2::t_c99abb5a411037 1-6,36-38,44-46,54-56,64-66,76-79,87-90,328-334,341-347,427,440
+packages/engine/src/run-control.test.ts
+  s_1125c12819a8a2::t_6b506ae1c8d99f 15
+packages/engine/src/run-control.ts
+  s_1125c12819a8a2::t_08083eaca1eae6 46-52
+packages/engine/src/run-ledger-memory-events.ts
+  s_0413957ccdcb58::t_79ab8f155c1bff 1-41
+packages/engine/src/run-ledger.test.ts
+  s_1125c12819a8a2::t_0f9b252edfd2b7 53-55
+packages/engine/src/run-ledger.ts
+  s_0413957ccdcb58::t_0f3c570f6dd885 30-37,61-68,171,267,336,353,377,380,386,429,441-442
+configs/lint/areas/f-18.ts
+  s_029628360d3a1a::t_f032e7d5a24f6a 1-45
+packages/engine/src/plugin-fixtures.ts
+  s_029628360d3a1a::t_a437ad81cfdfe4 1-189
+packages/engine/src/plugin-manifest.ts
+  s_7f5333f89f40e4::t_9965fcb03161fd 1-111
+packages/engine/src/plugin.test.ts
+  s_029628360d3a1a::t_d5228c77d9c70c 1,10-24,70-73,75-78,82,136,151,208,212
+packages/engine/src/plugin.ts
+  s_029628360d3a1a::t_40a5f945d56a45 23-36,182-185,189-221,270-274,297-306,404-405,409-411,461
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "07fc3ed9966749561bde5b080190e3b87badba79",
+  "prompts": {},
+  "sessions": {
+    "s_029628360d3a1a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6bac7b8f-d799-4e90-927a-7146d0a2367f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_0413957ccdcb58": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2b6b4263-c8b3-4322-b9df-5629382f8267",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7f5333f89f40e4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b4e75475-dfef-4d7c-988a-0217aa7d5bf5",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_acd7956e21325e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b291a210-b7bc-4f7a-b657-f0f92e62ec45",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
