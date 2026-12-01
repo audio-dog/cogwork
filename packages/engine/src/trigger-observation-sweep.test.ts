@@ -76,14 +76,12 @@ const parkedCoordination = Effect.fn("TriggerObservationTest.parkedCoordination"
   return {
     ...unparked,
     read: (ref) =>
-      unparked
-        .read(ref)
-        .pipe(
-          Effect.map((view) => ({
-            ...view,
-            park: { reason: { _tag: "Stuck", summary: "parked" }, atMillis },
-          })),
-        ),
+      unparked.read(ref).pipe(
+        Effect.map((view) => ({
+          ...view,
+          park: { reason: { _tag: "Stuck", summary: "parked" }, atMillis },
+        })),
+      ),
   } satisfies CoordinationService;
 });
 
