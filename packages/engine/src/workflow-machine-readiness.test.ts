@@ -2,6 +2,7 @@ import {
   ConnectionOverview,
   type ContributionSettingRow,
   defaultControlStore,
+  IssueTrackerType,
   NeedIdentity,
   PluginContribution,
   WorkspaceConfig,
@@ -21,10 +22,8 @@ import type { RegisteredWorkspace } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { MachineReadinessSource, layer as machineReadinessLayer } from "./workflow-machine-readiness";
 
-const need = Schema.decodeSync(NeedIdentity);
-const workspaceId = Schema.decodeSync(WorkspaceId);
-const decodeOverview = Schema.decodeSync(ConnectionOverview);
-const decodePluginContribution = Schema.decodeSync(PluginContribution);
+const decodeOverview = Schema.decodeEffect(ConnectionOverview);
+const decodePluginContribution = Schema.decodeEffect(PluginContribution);
 
 const connectionsWith = (linear: "Ready" | "NotReady") =>
   decodeOverview({
@@ -73,11 +72,12 @@ const workspace: RegisteredWorkspace = {
       file: "/repos/web/.agents/mcp/browser.json",
     },
   ],
-  config: Schema.decodeSync(WorkspaceConfig)({
-    id: workspaceId("web"),
+  config: WorkspaceConfig.make({
+    id: WorkspaceId.make("web"),
     displayName: "Test workspace",
     checkoutPath: "/repos/web",
-    issueTracker: { type: "github" },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+    linearHistory: false,
   }),
 };
 
@@ -102,15 +102,17 @@ const linearServer = (credentialAvailable: boolean) =>
     mcpServer: { endpoint: "https://mcp.linear.app", secretEnv: null, credentialAvailable },
   });
 
-const pluginContributions: ReadonlyArray<PluginContribution> = [
-  pluginContribution("triage", "skill", { _tag: "Loaded" }),
-  pluginContribution("broken", "skill", { _tag: "Failed", reason: "file is empty" }),
-  linearServer(false),
-];
+const pluginContributions = Effect.fn("MachineReadinessTest.pluginContributions")(function* () {
+  return [
+    yield* pluginContribution("triage", "skill", { _tag: "Loaded" }),
+    yield* pluginContribution("broken", "skill", { _tag: "Failed", reason: "file is empty" }),
+    yield* linearServer(false),
+  ];
+});
 
 const browserOverlay = (workspace: string): ContributionSettingRow => ({
   contribution: { id: "local:repo/mcp/browser", kind: "mcp-server" },
-  scope: { _tag: "PrivateWorkspaceOverlay", workspace: workspaceId(workspace) },
+  scope: { _tag: "PrivateWorkspaceOverlay", workspace: WorkspaceId.make(workspace) },
   enabled: true,
 });
 
@@ -138,8 +140,8 @@ const readinessLayer = (input: {
 const readyNeedsWith = Effect.fn("MachineReadinessTest.readyNeedsWith")(function* (
   settings: ReadonlyArray<ContributionSettingRow>,
 ) {
-  const connections = yield* Ref.make(connectionsWith("NotReady"));
-  const plugins = yield* Ref.make(pluginContributions);
+  const connections = yield* Ref.make(yield* connectionsWith("NotReady"));
+  const plugins = yield* Ref.make<ReadonlyArray<PluginContribution>>(yield* pluginContributions());
   const source = yield* MachineReadinessSource.pipe(
     Effect.provide(readinessLayer({ settings, connections, plugins })),
   );
@@ -150,9 +152,9 @@ describe("MachineReadinessSource", () => {
   it.effect("reports ready Connections and contributions that satisfy a need", () =>
     Effect.gen(function* () {
       assert.deepStrictEqual(yield* readyNeedsWith([]), [
-        need("github/taylorfsteele"),
-        need("local:repo/skill/effect-ts"),
-        need("plugin:linear/skill/triage"),
+        NeedIdentity.make("github/taylorfsteele"),
+        NeedIdentity.make("local:repo/skill/effect-ts"),
+        NeedIdentity.make("plugin:linear/skill/triage"),
       ]);
     }),
   );
@@ -164,24 +166,24 @@ describe("MachineReadinessSource", () => {
     Effect.gen(function* () {
       const readyNeeds = yield* readyNeedsWith([browserOverlay(overlay)]);
 
-      assert.strictEqual(readyNeeds.includes(need("local:repo/mcp/browser")), ready);
+      assert.strictEqual(readyNeeds.includes(NeedIdentity.make("local:repo/mcp/browser")), ready);
     }),
   );
 
   it.effect("reads Plugin contributions again when a Connection's readiness changes", () =>
     Effect.gen(function* () {
-      const connections = yield* Ref.make(connectionsWith("NotReady"));
-      const plugins = yield* Ref.make(pluginContributions);
+      const connections = yield* Ref.make(yield* connectionsWith("NotReady"));
+      const plugins = yield* Ref.make<ReadonlyArray<PluginContribution>>(yield* pluginContributions());
       const source = yield* MachineReadinessSource.pipe(
         Effect.provide(readinessLayer({ settings: [], connections, plugins })),
       );
       const before = (yield* source.current).readyNeeds;
-      yield* Ref.set(plugins, [linearServer(true)]);
-      yield* Ref.set(connections, connectionsWith("Ready"));
+      yield* Ref.set(plugins, [yield* linearServer(true)]);
+      yield* Ref.set(connections, yield* connectionsWith("Ready"));
       const after = (yield* source.current).readyNeeds;
 
-      assert.isFalse(before.includes(need("plugin:linear/mcp/linear")));
-      assert.isTrue(after.includes(need("plugin:linear/mcp/linear")));
+      assert.isFalse(before.includes(NeedIdentity.make("plugin:linear/mcp/linear")));
+      assert.isTrue(after.includes(NeedIdentity.make("plugin:linear/mcp/linear")));
     }),
   );
 });

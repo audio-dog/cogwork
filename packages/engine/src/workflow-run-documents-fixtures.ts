@@ -1,5 +1,6 @@
 import {
   HarnessName,
+  IssueTrackerType,
   localOwnerId,
   RunId,
   SessionId,
@@ -21,32 +22,31 @@ import { clockEntries } from "./clock-source";
 import type { RegisteredWorkspace } from "./projector";
 import type { WorkflowsService } from "./workflow";
 
-const decodeWorkflow = Schema.decodeSync(WorkflowId);
-export const decodeNode = Schema.decodeSync(WorkflowNodeId);
-export const decodeEntry = Schema.decodeSync(WorkflowCatalogKey);
-export const decodeRun = Schema.decodeSync(RunId);
-export const decodeSession = Schema.decodeSync(SessionId);
-export const decodeWorkItem = Schema.decodeSync(WorkItemId);
-export const decodeWorkspace = Schema.decodeSync(WorkspaceId);
-export const githubSourceControlType = Schema.decodeSync(SourceControlType)("github");
-export const workflow = decodeWorkflow("daily-summary");
-export const siblingWorkflow = decodeWorkflow("sibling-summary");
+export const decodeNode = (id: string) => WorkflowNodeId.make(id);
+export const decodeEntry = (key: string) => WorkflowCatalogKey.make(key);
+export const decodeRun = (id: string) => RunId.make(id);
+export const decodeSession = (id: string) => SessionId.make(id);
+export const decodeWorkItem = (id: string) => WorkItemId.make(id);
+export const decodeWorkspace = (id: string) => WorkspaceId.make(id);
+export const githubSourceControlType = SourceControlType.make("github");
+export const workflow = WorkflowId.make("daily-summary");
+export const siblingWorkflow = WorkflowId.make("sibling-summary");
 export const trigger = decodeNode("schedule");
 export const siblingTrigger = decodeNode("schedule-sibling");
 export const operation = decodeNode("summarize");
-export const harnessName = Schema.decodeSync(HarnessName)("scripted");
+export const harnessName = HarnessName.make("scripted");
 export const notifyEntry = decodeEntry("cogwork.notify");
 export const waitForApprovalEntry = decodeEntry("cogwork.wait-for-approval");
 export const handToMeEntry = decodeEntry("cogwork.hand-to-me");
 export const scheduleEntry = decodeEntry("schedule.daily");
-export const decodeDecisionValue = Schema.decodeUnknownSync(
+export const decodeDecisionValue = Schema.decodeUnknownEffect(
   Schema.Struct({
     object: Schema.Record(Schema.String, Schema.Unknown),
     raw: Schema.String,
   }),
 );
 
-export const document = Schema.decodeSync(WorkflowDocument)({
+export const document = WorkflowDocument.make({
   name: "Daily summary",
   workspaces: { _tag: "Listed", workspaces: [] },
   triggers: [trigger, siblingTrigger].map((id) => ({
@@ -176,11 +176,12 @@ export const reviewWorkspace: RegisteredWorkspace = {
   source: "test",
   repository: "owner/repo",
   contributions: [],
-  config: Schema.decodeSync(WorkspaceConfig)({
-    id: "repo",
+  config: WorkspaceConfig.make({
+    id: WorkspaceId.make("repo"),
     displayName: "repo",
     checkoutPath: "/repo",
-    issueTracker: { type: "github" },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+    linearHistory: false,
   }),
 };
 

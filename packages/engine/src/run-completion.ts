@@ -7,6 +7,7 @@ import type {
   WorkflowOperationElement,
 } from "@cogwork/contracts";
 import * as Data from "effect/Data";
+import * as Effect from "effect/Effect";
 
 import type { CoordinationView } from "./coordination";
 import type { TriggerAdmission } from "./trigger-observation-admission";
@@ -88,13 +89,21 @@ export const fanOutCompletion = (
   run: RunId,
   elements: ReadonlyArray<WorkflowOperationElement>,
 ) =>
-  ({
-    settle: "succeeded",
-    attempt: succeeded,
-    route: RunCompletionRoute.FanOut({
-      children: elements.map((element, position) => ({
-        admission: fanOutAdmission(admission, run, position, element),
+  Effect.forEach(
+    elements,
+    (element, position) =>
+      Effect.map(fanOutAdmission(admission, run, position, element), (child) => ({
+        admission: child,
         element,
       })),
-    }),
-  }) satisfies RunCompletion;
+    { concurrency: 1 },
+  ).pipe(
+    Effect.map(
+      (children) =>
+        ({
+          settle: "succeeded",
+          attempt: succeeded,
+          route: RunCompletionRoute.FanOut({ children }),
+        }) satisfies RunCompletion,
+    ),
+  );

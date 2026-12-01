@@ -1,4 +1,9 @@
-import * as Schema from "effect/Schema";
+import {
+  ConnectionId,
+  LineageId,
+  RunPlanWorkContextComment,
+  RunPlanWorkContextProse,
+} from "@cogwork/contracts";
 
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import {
@@ -17,17 +22,17 @@ export const admission: TriggerAdmission = {
     atMillis: 1_000,
     entry: scheduleEntry,
     workspace: null,
-    workContext: {
+    workContext: RunPlanWorkContextProse.make({
       body: "Slack conversation in #reviews\nPermalink: https://example.slack.com/message",
       comments: [
-        {
+        RunPlanWorkContextComment.make({
           author: "Taylor",
           authorAssociation: null,
           body: "Please review this.",
           createdAtMillis: 900,
-        },
+        }),
       ],
-    },
+    }),
   },
   subscription: {
     workflow,
@@ -40,7 +45,7 @@ export const admission: TriggerAdmission = {
     catchUp: { since: 0 },
   },
   lineage: {
-    root: Schema.decodeSync(Schema.String.pipe(Schema.brand("LineageId")))("schedule:1000"),
+    root: LineageId.make("schedule:1000"),
     parent: null,
     hop: 0,
   },
@@ -52,9 +57,7 @@ export const granolaAdmission: TriggerAdmission = {
     ...admission.event,
     key: {
       _tag: "GranolaNote",
-      connection: Schema.decodeSync(Schema.String.pipe(Schema.brand("ConnectionId")))(
-        "granola/person@example.com",
-      ),
+      connection: ConnectionId.make("granola/person@example.com"),
       noteId: "note-1",
     },
     revision: "2026-10-29T15:00:00.000Z",

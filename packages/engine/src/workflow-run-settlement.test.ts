@@ -85,15 +85,16 @@ describe("WorkflowRun", () => {
         );
         const ledger = yield* RunLedger;
 
-        const results = yield* Effect.forEach([1, 2, 3], () =>
-          runner.execute(admission).pipe(
-            Effect.flatMap((outcome) =>
-              Effect.map(ledger.listRuns(10), (runs) => ({
+        const results = yield* Effect.forEach(
+          [1, 2, 3],
+          () =>
+            runner.execute(admission).pipe(
+              Effect.zipWith(ledger.listRuns(10), (outcome, runs) => ({
                 outcome,
                 statuses: runs.map(({ status }) => status),
               })),
             ),
-          ),
+          { concurrency: 1 },
         );
 
         assert.deepStrictEqual(results, [
