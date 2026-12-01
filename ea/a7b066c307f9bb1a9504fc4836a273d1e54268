@@ -1,0 +1,35 @@
+apps/cli/src/cancel-command.ts
+  s_8f22561e810f43::t_4136e180e169eb 68
+apps/cli/src/commands.ts
+  s_8f22561e810f43::t_f50a12acedc8e0 57
+apps/cli/src/connection-commands.ts
+  s_8f22561e810f43::t_24a7204eb8ab2d 199,234
+apps/cli/src/harness-commands.ts
+  s_8f22561e810f43::t_509db183e90ebe 47,69
+apps/cli/src/plugin-commands.ts
+  s_8f22561e810f43::t_77574e252ffc0f 36
+apps/cli/src/replay-commands.ts
+  s_8f22561e810f43::t_cc34e805cbee99 121
+apps/cli/src/status-commands.ts
+  s_8f22561e810f43::t_b5fb1794b1352f 28
+apps/cli/src/workflow-commands.ts
+  s_8f22561e810f43::t_7a50efe0a09299 52
+apps/cli/src/workspace-commands.ts
+  s_8f22561e810f43::t_612c022088319d 59,118,126,134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "eaa7b066c307f9bb1a9504fc4836a273d1e54268",
+  "prompts": {},
+  "sessions": {
+    "s_8f22561e810f43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a005f29c951f1ce9f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
