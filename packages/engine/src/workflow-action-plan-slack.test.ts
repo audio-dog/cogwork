@@ -24,7 +24,7 @@ import {
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 
 describe("Workflow action plan", () => {
-  it.effect("freezes Slack channel and item targets before writing", () =>
+  it.effect("freezes Slack channel and item targets and the plan digest before writing", () =>
     Effect.gen(function* () {
       const slackOperation = {
         id: operation,

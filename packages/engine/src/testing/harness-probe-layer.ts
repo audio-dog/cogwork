@@ -1,4 +1,3 @@
-import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -34,6 +33,5 @@ export const harnessProbeTestLayer = (
     credentials,
     FileSystem.layerNoop({}),
     FetchHttpClient.layer,
-    NodeCrypto.layerDigest,
     refusingContextAssembler,
   );
