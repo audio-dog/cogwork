@@ -1,0 +1,21 @@
+AGENTS.md
+  s_3c890124326c6e::t_0c64cd3d139bcf 120-124
+docs/agents/dependency-updates.md
+  s_3c890124326c6e::t_4f113d4d249270 1-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8ff8edabd3997a08c0639f615f6658245373a736",
+  "prompts": {},
+  "sessions": {
+    "s_3c890124326c6e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "fbc20204-ca81-4cf2-8b07-2d2e512aa06d",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
