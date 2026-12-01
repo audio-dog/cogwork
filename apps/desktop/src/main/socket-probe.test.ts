@@ -1,38 +1,25 @@
-import { mkdtempSync, rmSync } from "node:fs";
-import * as net from "node:net";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-
+import * as NodeServices from "@effect/platform-node/NodeServices";
+import { assert, describe, it } from "@effect/vitest";
 import { Effect } from "effect";
-import { describe, expect, it } from "vitest";
 
+import { listen, socketInTempDir } from "./socket-fixtures";
 import { isDaemonListening } from "./socket-probe";
 
-const withTempDir = async (run: (dir: string) => Promise<void>): Promise<void> => {
-  const dir = mkdtempSync(join(tmpdir(), "cf-probe-"));
-  try {
-    await run(dir);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-};
-
 describe("isDaemonListening", () => {
-  it("returns true when a server is bound to the socket", () =>
-    withTempDir(async (dir) => {
-      const socketPath = join(dir, "live.sock");
-      const server = net.createServer();
-      await new Promise<void>((resolve) => server.listen(socketPath, resolve));
+  it.live("returns true when a server is bound to the socket", () =>
+    Effect.gen(function* () {
+      const socketPath = yield* socketInTempDir("live.sock");
+      yield* listen(socketPath);
 
-      try {
-        expect(await Effect.runPromise(isDaemonListening(socketPath))).toBe(true);
-      } finally {
-        await new Promise<void>((resolve) => server.close(() => resolve()));
-      }
-    }));
+      assert.isTrue(yield* isDaemonListening(socketPath));
+    }).pipe(Effect.provide(NodeServices.layer)),
+  );
 
-  it("returns false when nothing is listening", () =>
-    withTempDir(async (dir) => {
-      expect(await Effect.runPromise(isDaemonListening(join(dir, "missing.sock")))).toBe(false);
-    }));
+  it.live("returns false when nothing is listening", () =>
+    Effect.gen(function* () {
+      const socketPath = yield* socketInTempDir("missing.sock");
+
+      assert.isFalse(yield* isDaemonListening(socketPath));
+    }).pipe(Effect.provide(NodeServices.layer)),
+  );
 });
