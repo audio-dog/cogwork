@@ -1,16 +1,12 @@
-import { readdirSync } from "node:fs";
+import { defineConfig } from "oxlint";
 
-import { defineConfig, type OxlintOverride } from "oxlint";
-
+import f01 from "./configs/lint/areas/f-01.ts";
+import f02 from "./configs/lint/areas/f-02.ts";
+import f07 from "./configs/lint/areas/f-07.ts";
+import f09 from "./configs/lint/areas/f-09.ts";
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
 import effect from "./configs/lint/oxlint/effect.ts";
 import shekohex from "./configs/lint/oxlint/shekohex.ts";
-
-const areasDirectory = new URL("./configs/lint/areas/", import.meta.url);
-
-const areas: readonly OxlintOverride[] = await Promise.all(
-  readdirSync(areasDirectory).map(async (file) => (await import(new URL(file, areasDirectory).href)).default),
-);
 
 const useEffectMessage =
   "Direct useEffect() calls are not allowed. Refactor to derived state, event handlers, the key prop, or a data-fetching library. See .agents/skills/react-no-use-effect. If you must keep it, suppress inline with a reason.";
@@ -176,6 +172,9 @@ export default defineConfig({
         "vitest/no-disabled-tests": "error",
       },
     },
-    ...areas,
+    f01,
+    f02,
+    f07,
+    f09,
   ],
 });
