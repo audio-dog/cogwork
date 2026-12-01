@@ -72,7 +72,7 @@ const capture = (
     Effect.mapError((error) => processFailure(account, error)),
     Effect.timeoutOrElse({
       duration: commandDeadline,
-      orElse: () => Effect.fail(failure(account, `GitHub CLI (\`gh\`) timed out after ${commandDeadline}`)),
+      orElse: () => failure(account, `GitHub CLI (\`gh\`) timed out after ${commandDeadline}`),
     }),
   );
 
