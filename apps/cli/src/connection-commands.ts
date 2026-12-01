@@ -3,6 +3,7 @@ import {
   ConnectionFailure,
   ConnectionId,
   type ConnectionMutationResult,
+  ConnectionSource,
   ConnectionSystem,
   type ConnectionSystem as ConnectionSystemType,
 } from "@cogwork/contracts";
@@ -17,7 +18,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { defaultSocketPath } from "./paths";
-import { clientLayer, makeDaemonClient } from "./rpc";
+import { clientLayer, DaemonClient } from "./rpc";
 
 const socketFlag = Flag.String("socket").pipe(
   Flag.withDescription("Path to the daemon control socket"),
@@ -88,7 +89,7 @@ export const resolveConnectionSource = Effect.fn("connection.source")(function* 
     });
   }
   if (Option.isSome(options.env))
-    return { _tag: "Env", name: options.env.value } satisfies ConnectionEstablishment["source"];
+    return ConnectionSource.cases.Env.make({ name: options.env.value }, { disableChecks: true });
   if (options.githubCli && system !== "github") {
     return yield* new ConnectionFailure({
       operation: "parse Connection source",
@@ -96,7 +97,7 @@ export const resolveConnectionSource = Effect.fn("connection.source")(function* 
       message: "--github-cli is available only for GitHub Connections",
     });
   }
-  if (options.githubCli) return { _tag: "GitHubCli" } satisfies ConnectionEstablishment["source"];
+  if (options.githubCli) return ConnectionSource.cases.GitHubCli.make({});
   if (!options.stored) return yield* readApiKey;
   if (!storedLoginSystems.has(system)) {
     return yield* new ConnectionFailure({
@@ -105,7 +106,7 @@ export const resolveConnectionSource = Effect.fn("connection.source")(function* 
       message: "--stored is available only for browser-login Connections",
     });
   }
-  return { _tag: "Stored" } satisfies ConnectionEstablishment["source"];
+  return ConnectionSource.cases.Stored.make({});
 });
 
 export const readApiKeyFrom = Effect.fn("connection.readApiKeyFrom")(function* (
@@ -124,7 +125,7 @@ export const readApiKeyFrom = Effect.fn("connection.readApiKeyFrom")(function* (
     ),
   );
   const key = bytes.toString("utf8").trim();
-  if (key) return { _tag: "ApiKey", key: Redacted.make(key) } satisfies ConnectionEstablishment["source"];
+  if (key) return ConnectionSource.cases.ApiKey.make({ key: Redacted.make(key) });
   return yield* apiKeyInputFailure("API key is empty");
 });
 
@@ -150,7 +151,11 @@ export const establishmentOf = Effect.fn("connection.establishment")(function* (
     });
   }
   if (system === "github") return { system, source } satisfies ConnectionEstablishment;
-  if (system === "granola" && source._tag === "ApiKey" && !Redacted.value(source.key).startsWith("grn_")) {
+  if (
+    system === "granola" &&
+    ConnectionSource.guards.ApiKey(source) &&
+    !Redacted.value(source.key).startsWith("grn_")
+  ) {
     return yield* new ConnectionFailure({
       operation: "parse Connection API key",
       connectionId: null,
@@ -177,7 +182,7 @@ const mutate = Effect.fn("connection.mutate")(function* (options: {
 }) {
   const system = yield* decodeSystem(options.system);
   const source = yield* sourceOf(options, system);
-  const client = yield* makeDaemonClient();
+  const client = yield* DaemonClient;
   const establishment = yield* establishmentOf(system, options.account, source);
   const result =
     options.operation === "establish"
@@ -198,7 +203,7 @@ const remove = Effect.fn("connection.remove")(function* (options: {
   readonly socket: string;
   readonly connectionId: string;
 }) {
-  const client = yield* makeDaemonClient();
+  const client = yield* DaemonClient;
   const connectionId = yield* decodeConnectionId(options.connectionId);
   const result = yield* client.RemoveConnection({ connectionId });
   yield* Console.log(formatConnectionMutation("Removed", result));

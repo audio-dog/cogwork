@@ -10,7 +10,7 @@ import {
   overSocket,
   socketFlag,
 } from "./commands";
-import { makeDaemonClient } from "./rpc";
+import { DaemonClient } from "./rpc";
 import { formatDaemonLimits } from "./status";
 
 const daemonLimitKeyArgument = Argument.Literals("limit", [
@@ -31,7 +31,7 @@ const setLimit = Effect.fn("commands.setLimit")(
     readonly limit: "global-concurrency" | "per-workspace-concurrency" | "daily-budget";
     readonly value: number;
   }) {
-    const client = yield* makeDaemonClient();
+    const client = yield* DaemonClient;
     const current = yield* client.GetControlStore();
     const controlStore = yield* client.SetDaemonLimit({
       update: {

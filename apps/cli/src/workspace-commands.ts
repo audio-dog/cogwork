@@ -7,7 +7,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
 import { defaultSocketPath } from "./paths";
-import { clientLayer, makeDaemonClient } from "./rpc";
+import { clientLayer, DaemonClient } from "./rpc";
 
 const socketFlag = Flag.String("socket").pipe(
   Flag.withDescription("Path to the daemon control socket"),
@@ -45,7 +45,7 @@ const runRegister = Effect.fn("workspace.register")(function* (options: {
   readonly input: string;
 }) {
   const registration = yield* readRegistration(options.input);
-  const client = yield* makeDaemonClient();
+  const client = yield* DaemonClient;
   const workspace = yield* client.RegisterWorkspace({ registration });
   const message = formatRegistrationResult(registration.displayName, workspace);
   if (WorkspaceState.guards.Failed(workspace)) return yield* Console.error(message);
@@ -79,7 +79,7 @@ const runDeregister = Effect.fn("workspace.deregister")(function* (options: {
   readonly workspace: string;
 }) {
   const workspace = yield* decodeWorkspaceId(options.workspace);
-  const client = yield* makeDaemonClient();
+  const client = yield* DaemonClient;
   const deregistered = yield* client.DeregisterWorkspace({ workspace });
   yield* Console.log(`Deregistered ${deregistered}.`);
 });
@@ -90,7 +90,7 @@ const runRebind = Effect.fn("workspace.rebind")(function* (options: {
   readonly checkout: string;
 }) {
   const workspace = yield* decodeWorkspaceId(options.workspace);
-  const client = yield* makeDaemonClient();
+  const client = yield* DaemonClient;
   const rebound = yield* client.RebindWorkspace({ workspace, checkoutPath: options.checkout });
   const message = formatRebindResult(rebound);
   if (WorkspaceState.guards.Failed(rebound)) return yield* Console.error(message);
@@ -104,7 +104,7 @@ const runUpdate = Effect.fn("workspace.update")(function* (options: {
 }) {
   const workspace = yield* decodeWorkspaceId(options.workspace);
   const update = yield* readUpdate(options.input);
-  const client = yield* makeDaemonClient();
+  const client = yield* DaemonClient;
   const updated = yield* client.UpdateWorkspace({ workspace, update });
   const message = formatUpdateResult(updated);
   if (WorkspaceState.guards.Failed(updated)) return yield* Console.error(message);

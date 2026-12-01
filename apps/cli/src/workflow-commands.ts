@@ -8,7 +8,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
 import { defaultSocketPath } from "./paths";
-import { clientLayer, makeDaemonClient } from "./rpc";
+import { clientLayer, DaemonClient } from "./rpc";
 import { terminalLine } from "./terminal-text";
 
 const socketFlag = Flag.String("socket").pipe(
@@ -56,7 +56,7 @@ const create = ({ socket, documentJson }: { readonly socket: string; readonly do
     socket,
     Effect.gen(function* () {
       const document = yield* decodeDocument(documentJson);
-      const client = yield* makeDaemonClient();
+      const client = yield* DaemonClient;
       yield* printJson(yield* client.CreateWorkflow({ document }));
     }),
   );
@@ -65,7 +65,7 @@ const createTemplate = ({ socket, templateId }: { readonly socket: string; reado
   withClient(
     socket,
     Effect.gen(function* () {
-      const client = yield* makeDaemonClient();
+      const client = yield* DaemonClient;
       const template = (yield* client.GetWorkflowTemplates()).find(({ id }) => id === templateId);
       if (!template) {
         return yield* new CliError.UserError({
@@ -83,7 +83,7 @@ const edit = (options: { readonly socket: string; readonly id: string; readonly 
     Effect.gen(function* () {
       const id = yield* decodeId(options.id);
       const edits = yield* decodeEdits(options.editsJson);
-      const client = yield* makeDaemonClient();
+      const client = yield* DaemonClient;
       yield* printJson(yield* client.EditWorkflow({ id, edits }));
     }),
   );
@@ -93,7 +93,7 @@ const publish = (options: { readonly socket: string; readonly id: string; readon
     options.socket,
     Effect.gen(function* () {
       const id = yield* decodeId(options.id);
-      const client = yield* makeDaemonClient();
+      const client = yield* DaemonClient;
       yield* printJson(yield* client.PublishWorkflow({ id, revision: options.revision }));
     }),
   );
@@ -107,7 +107,7 @@ const switchWorkflow = (options: {
     options.socket,
     Effect.gen(function* () {
       const id = yield* decodeId(options.id);
-      const client = yield* makeDaemonClient();
+      const client = yield* DaemonClient;
       yield* printJson(yield* client.SwitchWorkflow({ id, enabled: options.state === "on" }));
     }),
   );
@@ -117,7 +117,7 @@ const deleteWorkflow = (options: { readonly socket: string; readonly id: string 
     options.socket,
     Effect.gen(function* () {
       const id = yield* decodeId(options.id);
-      const client = yield* makeDaemonClient();
+      const client = yield* DaemonClient;
       yield* printJson(yield* client.DeleteWorkflow({ id }));
     }),
   );
@@ -126,7 +126,7 @@ const list = ({ socket }: { readonly socket: string }) =>
   withClient(
     socket,
     Effect.gen(function* () {
-      const client = yield* makeDaemonClient();
+      const client = yield* DaemonClient;
       yield* printJson(yield* client.ListWorkflows());
     }),
   );
@@ -136,7 +136,7 @@ const get = (options: { readonly socket: string; readonly id: string }) =>
     options.socket,
     Effect.gen(function* () {
       const id = yield* decodeId(options.id);
-      const client = yield* makeDaemonClient();
+      const client = yield* DaemonClient;
       yield* printJson(yield* client.GetWorkflow({ id }));
     }),
   );
@@ -146,7 +146,7 @@ const validate = ({ socket, documentJson }: { readonly socket: string; readonly 
     socket,
     Effect.gen(function* () {
       const document = yield* decodeUnknown(documentJson);
-      const client = yield* makeDaemonClient();
+      const client = yield* DaemonClient;
       yield* printJson(yield* client.ValidateWorkflow({ document }));
     }),
   );
@@ -155,7 +155,7 @@ const catalog = ({ socket }: { readonly socket: string }) =>
   withClient(
     socket,
     Effect.gen(function* () {
-      const client = yield* makeDaemonClient();
+      const client = yield* DaemonClient;
       yield* printJson(yield* client.GetWorkflowCatalog());
     }),
   );
@@ -164,7 +164,7 @@ const templates = ({ socket }: { readonly socket: string }) =>
   withClient(
     socket,
     Effect.gen(function* () {
-      const client = yield* makeDaemonClient();
+      const client = yield* DaemonClient;
       yield* printJson(yield* client.GetWorkflowTemplates());
     }),
   );

@@ -3,7 +3,7 @@ import { type CredentialStore, Granola } from "@cogwork/engine";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
-import type * as HttpClient from "effect/http/HttpClient";
+import * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
 import type { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
 
@@ -39,6 +39,8 @@ export const makeTokenRefresh = (client: HttpClient.HttpClient): CredentialStore
   const refresh = McpOAuth.makeTokenRefresh(client, loginName);
   return (request) => refresh(request).pipe(Effect.withSpan("granola.oauth.tokenRefresh"));
 };
+
+export const tokenRefresh = Effect.map(HttpClient.HttpClient, makeTokenRefresh);
 
 export const granolaLoginLayer = (
   config: GranolaLoginConfig = { endpoint: "https://mcp.granola.ai/mcp", redirectPort: 63_339 },

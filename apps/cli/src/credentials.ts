@@ -9,8 +9,8 @@ import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
-import { makeTokenRefresh as makeGranolaTokenRefresh } from "./granola-login";
-import { makeTokenRefresh as makeSlackTokenRefresh } from "./slack-login";
+import { tokenRefresh as granolaTokenRefresh } from "./granola-login";
+import { tokenRefresh as slackTokenRefresh } from "./slack-login";
 
 const fileMode = 0o600;
 const directoryMode = 0o700;
@@ -130,11 +130,12 @@ export const makeFileStore = Effect.fn("credentials.file")(function* (filePath: 
   ) {
     yield* update(credential.connectionId, (contents) => {
       const preservesGranolaLogin =
-        credential._tag === "ApiKey" && connectionSystemOf(credential.connectionId) === "granola";
+        CredentialStore.StoredConnectionCredential.guards.ApiKey(credential) &&
+        connectionSystemOf(credential.connectionId) === "granola";
       const others = contents.connectionCredentials.filter(
         (entry) =>
           entry.connectionId !== credential.connectionId ||
-          (preservesGranolaLogin && entry._tag === "Stored"),
+          (preservesGranolaLogin && CredentialStore.StoredConnectionCredential.guards.Stored(entry)),
       );
       return { ...contents, connectionCredentials: [...others, credential] };
     });
@@ -202,8 +203,8 @@ export const layer = (filePath: string) =>
       const githubCli = yield* GitHub.makeCliCredentialSource(spawner);
       const refreshers: Record<string, CredentialStore.TokenRefresh> = {
         linear: Linear.OAuth.makeTokenRefresh(client),
-        granola: makeGranolaTokenRefresh(client),
-        slack: makeSlackTokenRefresh(client),
+        granola: yield* granolaTokenRefresh,
+        slack: yield* slackTokenRefresh,
       };
       return CredentialStore.make({
         stored,
