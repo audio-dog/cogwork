@@ -23,7 +23,7 @@ import {
   isExternalDiffProbe,
   isGitDiffCommand,
   isGitIgnoreCommand,
-  listedWatcherLayer,
+  finiteWatcherLayer,
   openSandbox,
   settleDiff,
   settleWhileAdvancingClock,
@@ -122,7 +122,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const gitCommands = (yield* takeAllCalls(calls)).filter((command) => command.startsWith("git "));
       assert.isFalse(gitCommands.some(isBatchDiffCommand));
       assert.isFalse(gitCommands.some(isExternalDiffProbe));
-    }).pipe(Effect.provide(Layer.mergeAll(listedWatcherLayer(settledSeedEvents), ExecCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(finiteWatcherLayer(settledSeedEvents), ExecCalls.layer))),
   );
 
   it.effect("probes for an external diff helper once across batches", () =>
@@ -168,7 +168,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const commands = yield* takeAllCalls(calls);
       assert.lengthOf(commands.filter(isExternalDiffProbe), 1);
       assert.isAtLeast(commands.filter(isBatchDiffCommand).length, 2);
-    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer))),
   );
 
   it.effect("batches a burst whose classification outlasts the batch window", () =>
@@ -207,7 +207,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       paths.forEach((path) => {
         assert.include(batchCommands[0], `'${path}'`);
       });
-    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer, HeldListCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer, HeldListCalls.layer))),
   );
 
   it.effect("collapses a per-file event burst into one diff subprocess", () =>
@@ -243,7 +243,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
         Buffer.byteLength(value.diff),
         (Buffer.byteLength(uncappedDiff) * fileEvents.length) / 10,
       );
-    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer))),
   );
 
   it.effect("honors nested gitignore rules before starting diff subprocesses", () =>
@@ -271,7 +271,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const diffCommands = commands.filter(isGitDiffCommand);
       assert.lengthOf(diffCommands, 1);
       assert.notInclude(diffCommands[0], "packages/dist/bundle.js");
-    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer))),
   );
 
   it.effect("starts no diff work for a burst of ignored-segment churn", () =>
@@ -289,7 +289,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       assert.strictEqual(value.path, "seed.txt");
       assert.isFalse(commands.some((command) => command.includes(".pnpm-store")));
       assert.lengthOf(commands.filter(isGitDiffCommand), 1);
-    }).pipe(Effect.provide(Layer.mergeAll(listedWatcherLayer(ignoredChurnEvents), ExecCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(finiteWatcherLayer(ignoredChurnEvents), ExecCalls.layer))),
   );
 
   it.effect("flushes a debounced diff when the caller stops the feed", () =>
@@ -321,7 +321,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const value = yield* decodeDiffValue(head.value.value);
       assert.strictEqual(value.path, "seed.txt");
       assert.include(value.diff, "+written just before the stop");
-    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer))),
   );
 
   it.effect("skips directory events before starting diff subprocesses", () =>
@@ -341,7 +341,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       assert.lengthOf(diffCommands, 1);
       assert.include(diffCommands[0], "seed.txt");
       assert.notInclude(diffCommands[0], "build");
-    }).pipe(Effect.provide(Layer.mergeAll(listedWatcherLayer(directoryEvents), ExecCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(finiteWatcherLayer(directoryEvents), ExecCalls.layer))),
   );
 
   it.effect("skips removed directory events before starting diff subprocesses", () =>
@@ -365,7 +365,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       if (!directoryCommand) return assert.fail("directory classification did not complete");
       assert.isFalse(isGitDiffCommand(directoryCommand));
       assert.lengthOf(shipped, 0);
-    }).pipe(Effect.provide(Layer.mergeAll(listedWatcherLayer(removedDirectoryEvents), ExecCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(finiteWatcherLayer(removedDirectoryEvents), ExecCalls.layer))),
   );
 
   it.live("keeps streaming when an untracked file vanishes before its add patch", () =>
@@ -406,6 +406,6 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const value = yield* decodeDiffValue(head.value.value);
       assert.strictEqual(value.path, "seed.txt");
       assert.include(value.diff, "+still streaming");
-    }).pipe(Effect.provide(WatchEvents.watcherLayer)),
+    }).pipe(Effect.provide(WatchEvents.layer)),
   );
 });

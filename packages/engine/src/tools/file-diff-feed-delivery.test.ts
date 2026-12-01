@@ -55,7 +55,7 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       });
       assert.include(values[0].diff, "+first");
       assert.include(values[1].diff, "+second");
-    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer))),
   );
 
   it.effect("does not ship empty diffs when a file returns to baseline", () =>
@@ -94,7 +94,7 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       });
       assert.isTrue(values.every((value) => value.diff !== ""));
       assert.include(values[1].diff, "+first");
-    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer))),
   );
 
   it.effect("ships a second large diff when the raw diff changes past the cap", () =>
@@ -126,7 +126,7 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
         concurrency: 1,
       });
       assert.isTrue(values.every((value) => value.diff.endsWith(diffTruncationMarker)));
-    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer))),
   );
 
   it.effect("caps diff payload bytes and appends a truncation marker", () =>
@@ -157,7 +157,7 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       const value = yield* decodeDiffValue(head.value.value);
       assert.strictEqual(value.path, "watched.txt");
       assert.include(value.diff, "+hello from a tool");
-    }).pipe(Effect.provide(WatchEvents.watcherLayer)),
+    }).pipe(Effect.provide(WatchEvents.layer)),
   );
 
   it.live("diffs a tracked file the watcher reports after it was removed", () =>
@@ -177,7 +177,7 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       const value = yield* decodeDiffValue(head.value.value);
       assert.strictEqual(value.path, "seed.txt");
       assert.include(value.diff, "-seed");
-    }).pipe(Effect.provide(WatchEvents.watcherLayer)),
+    }).pipe(Effect.provide(WatchEvents.layer)),
   );
 
   it.live("keeps streaming when the existence check rejects", () =>
@@ -204,6 +204,6 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       const value = yield* decodeDiffValue(head.value.value);
       assert.strictEqual(value.path, "seed.txt");
       assert.include(value.diff, "+seed changed");
-    }).pipe(Effect.provide(WatchEvents.watcherLayer)),
+    }).pipe(Effect.provide(WatchEvents.layer)),
   );
 });

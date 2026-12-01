@@ -17,7 +17,7 @@ import {
   gitDiffCommand,
   gitFixtureEnvironment,
   isGitDiffCommand,
-  listedWatcherLayer,
+  finiteWatcherLayer,
   openSandbox,
   takeAllCalls,
   testProcessSignal,
@@ -47,6 +47,12 @@ const batchEvents = [
   WatchEvent.Update({ path: "seed.txt" }),
   WatchEvent.Create({ path: "node_modules/ignored.txt" }),
 ];
+const expectBaselineDiff =
+  (path: string, exitCodes: Array<number>) =>
+  (result: { readonly exitCode: number; readonly stdout: string; readonly stderr: string }) => {
+    assert.include(exitCodes, result.exitCode, result.stderr);
+    return [path, boundedDiff(result.stdout)] satisfies [string, string];
+  };
 const dotSegmentEvents = [
   WatchEvent.Update({ path: "./seed.txt" }),
   WatchEvent.Update({ path: "other.txt" }),
@@ -165,7 +171,7 @@ describe("file diff content", { timeout: 30_000 }, () => {
       yield* writeFile(original, { path: "capped.txt", content: `${"a".repeat(fileDiffMaxBytes * 2)}\n` });
       yield* Effect.promise(() => original.handle.fs.remove("removed.txt"));
 
-      const baselines = yield* Effect.forEach(
+      const expected = yield* Effect.forEach(
         [
           { path: "seed.txt", command: `${gitDiffCommand} '${baseSha}' -- 'seed.txt'`, exitCodes: [0] },
           {
@@ -183,12 +189,8 @@ describe("file diff content", { timeout: 30_000 }, () => {
         ({ path, command, exitCodes }) =>
           Effect.promise((signal) =>
             original.handle.process.exec(command, { signal: testProcessSignal(signal) }),
-          ).pipe(Effect.map((result) => ({ path, exitCodes, result }))),
+          ).pipe(Effect.map(expectBaselineDiff(path, exitCodes))),
         { concurrency: 1 },
-      );
-      baselines.forEach(({ exitCodes, result }) => assert.include(exitCodes, result.exitCode, result.stderr));
-      const expected = baselines.map(
-        ({ path, result }) => [path, boundedDiff(result.stdout)] satisfies [string, string],
       );
 
       const calls = yield* ExecCalls;
@@ -218,7 +220,7 @@ describe("file diff content", { timeout: 30_000 }, () => {
       assert.lengthOf(diffCommands, 2);
       assert.isTrue(diffCommands.some((command) => command.includes("--raw -z --patch")));
       assert.strictEqual(after.count - before.count, 2);
-    }).pipe(Effect.provide(Layer.mergeAll(listedWatcherLayer(batchEvents), ExecCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(finiteWatcherLayer(batchEvents), ExecCalls.layer))),
   );
 
   it.effect("matches Git output to watcher paths with dot segments", () =>
@@ -252,7 +254,7 @@ describe("file diff content", { timeout: 30_000 }, () => {
       const diffCommands = (yield* takeAllCalls(calls)).filter(isGitDiffCommand);
       assert.lengthOf(diffCommands, 1);
       assert.include(diffCommands[0], "--raw -z --patch");
-    }).pipe(Effect.provide(Layer.mergeAll(listedWatcherLayer(dotSegmentEvents), ExecCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(finiteWatcherLayer(dotSegmentEvents), ExecCalls.layer))),
   );
 
   it.effect("preserves external diff output by falling back to per-path commands", () =>
@@ -306,7 +308,7 @@ describe("file diff content", { timeout: 30_000 }, () => {
       const diffCommands = (yield* takeAllCalls(calls)).filter(isGitDiffCommand);
       assert.lengthOf(diffCommands, 2);
       assert.isFalse(diffCommands.some((command) => command.includes("--raw -z --patch")));
-    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer))),
   );
 
   it.effect("preserves a directory-to-file diff when it shares a batch", () =>
@@ -353,7 +355,7 @@ describe("file diff content", { timeout: 30_000 }, () => {
       });
       assert.strictEqual(actual.find(({ path }) => path === "tracked")?.diff, boundedDiff(expected.stdout));
       assert.isTrue(actual.some(({ path }) => path === "seed.txt"));
-    }).pipe(Effect.provide(WatchEvents.watcherLayer)),
+    }).pipe(Effect.provide(WatchEvents.layer)),
   );
 
   it.effect("fingerprints an empty batch diff the same as an empty streamed diff", () =>

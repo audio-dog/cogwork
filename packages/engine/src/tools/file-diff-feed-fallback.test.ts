@@ -102,7 +102,7 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
       const value = yield* decodeDiffValue(head.value.value);
       assert.strictEqual(value.path, "seed.txt");
       assert.include(value.diff, "+changed before watcher failure");
-    }).pipe(Effect.provide(WatchEvents.watcherLayer)),
+    }).pipe(Effect.provide(WatchEvents.layer)),
   );
 
   it.effect(
@@ -149,7 +149,7 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
         const value = yield* decodeDiffValue(head.value.value);
         assert.strictEqual(value.path, "seed.txt");
         assert.include(value.diff, "+changed before concurrent failure");
-      }).pipe(Effect.provide(WatchEvents.watcherLayer)),
+      }).pipe(Effect.provide(WatchEvents.layer)),
     10_000,
   );
 
@@ -288,7 +288,7 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
         const value = yield* decodeDiffValue(repeated.value);
         assert.strictEqual(value.path, "seed.txt");
         assert.include(value.diff, "+first change");
-      }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer))),
+      }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer))),
   );
 
   const verifyLateNativeDiffDoesNotWin = (settle: (exitCode: number) => Promise<number>) => {
@@ -352,7 +352,7 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
       assert.include(value.diff, "+first change");
     }).pipe(
       Effect.onExit(() => Effect.sync(releaseDiff.resolve)),
-      Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer)),
+      Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer)),
     );
   };
 
