@@ -1,6 +1,3 @@
-// @effect-diagnostics-next-line nodeBuiltinImport:off
-import { createHash } from "node:crypto";
-
 import { AgUiEvent } from "@cogwork/contracts";
 import type { AnyTextAdapter, ChatMiddleware } from "@tanstack/ai";
 import {
@@ -15,19 +12,30 @@ import {
   type WorkspaceDefinition,
 } from "@tanstack/ai-sandbox";
 import { scrubSecrets } from "@tanstack/ai/byok";
+import * as Digest from "effect/crypto/Digest";
+import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
-import type { ExternalHarnessDescriptor, ExternalHarnessResolvedRequest } from "./external-harness-runtime";
-import { HarnessError, type ResolvedMcpSkill } from "./harness";
+import type {
+  ExternalHarnessDescriptor,
+  ExternalHarnessMcpServer,
+  ExternalHarnessResolvedRequest,
+} from "./external-harness-runtime";
+import { HarnessError } from "./harness";
 
 const preparedWorkspace = { source: { type: "none" } } satisfies WorkspaceDefinition;
 
 // Hex-hashed so the name is a valid environment identifier for any projected server name,
 // and so a rotated credential never changes the name the harness is configured with. Shared
 // with native MCP projection (the Codex descriptor), whose config references this name.
-export const mcpBearerEnvironmentName = (server: string) =>
-  `COGWORK_MCP_${createHash("sha256").update(server).digest("hex").toUpperCase()}_BEARER`;
+export const mcpBearerEnvironmentName = Effect.fn("ExternalHarnessWorkspace.mcpBearerEnvironmentName")(
+  function* (server: string) {
+    const digest = yield* Digest.Digest;
+    const hex = yield* digest.digestHex(Digest.sha256, new TextEncoder().encode(server));
+    return `COGWORK_MCP_${hex.toUpperCase()}_BEARER`;
+  },
+);
 
 export const workspaceInstructions = (request: ExternalHarnessResolvedRequest) =>
   [
@@ -35,15 +43,15 @@ export const workspaceInstructions = (request: ExternalHarnessResolvedRequest) =
     `Mandatory Operating Instructions: ${request.operatingInstructions.path}`,
   ].join("\n\n");
 
-const mcpSkillConfig = (secrets: Secrets, server: ResolvedMcpSkill) => {
-  const secret = server.bearer === null ? undefined : secrets[mcpBearerEnvironmentName(server.name)];
+const mcpSkillConfig = (secrets: Secrets, server: ExternalHarnessMcpServer) => {
+  const secret = server.bearer === null ? undefined : secrets[server.bearerEnvironmentName];
   if (!secret) return { url: server.endpoint };
   return { url: server.endpoint, headers: { Authorization: bearer(secret) } };
 };
 
-const mcpSecretEntry = ({ name, bearer: secret }: ResolvedMcpSkill) => {
+const mcpSecretEntry = ({ bearerEnvironmentName, bearer: secret }: ExternalHarnessMcpServer) => {
   if (secret === null) return [];
-  return [[mcpBearerEnvironmentName(name), Redacted.value(secret)] satisfies readonly [string, string]];
+  return [[bearerEnvironmentName, Redacted.value(secret)] satisfies readonly [string, string]];
 };
 
 const mcpWorkspaceProjection = (request: ExternalHarnessResolvedRequest) => {

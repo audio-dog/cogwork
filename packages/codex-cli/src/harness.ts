@@ -2,7 +2,6 @@ import type { HarnessName } from "@cogwork/contracts";
 import {
   ExternalHarnessRuntime,
   ExternalHarnessSandbox,
-  ExternalHarnessWorkspace,
   Harness,
   HarnessBridge,
   Provider,
@@ -283,20 +282,29 @@ interface CodexMcpProjection {
 // variable NAME; the resolved bearer value travels in the child environment alone —
 // never in argv and never in a file under the prepared Worktree. Codex prepends
 // "Bearer " itself, so the variable holds the raw token.
-const codexMcpProjection = (servers: ReadonlyArray<Harness.ResolvedMcpSkill>): CodexMcpProjection => {
+const codexMcpProjection = (
+  servers: ReadonlyArray<ExternalHarnessRuntime.ExternalHarnessMcpServer>,
+): CodexMcpProjection => {
   const projected = servers.map((server) => {
     if (!codexConfigKeySafe.test(server.name)) {
       throw new Error(`MCP server name is not a safe Codex config key: ${server.name}`);
     }
-    const environmentName = ExternalHarnessWorkspace.mcpBearerEnvironmentName(server.name);
     return {
       config: [
         [`mcp_servers.${server.name}.url`, tomlString(server.endpoint)] as const,
         ...(server.bearer === null
           ? []
-          : [[`mcp_servers.${server.name}.bearer_token_env_var`, tomlString(environmentName)] as const]),
+          : [
+              [
+                `mcp_servers.${server.name}.bearer_token_env_var`,
+                tomlString(server.bearerEnvironmentName),
+              ] as const,
+            ]),
       ],
-      env: server.bearer === null ? [] : [[environmentName, Redacted.value(server.bearer)] as const],
+      env:
+        server.bearer === null
+          ? []
+          : [[server.bearerEnvironmentName, Redacted.value(server.bearer)] as const],
     };
   });
   return {

@@ -1,4 +1,5 @@
 import { keyOf, WorkflowActionPlan, WorkflowDocument } from "@cogwork/contracts";
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
@@ -102,7 +103,8 @@ describe("Workflow action plan", () => {
           }),
         ],
       );
-    }),
+      assert.strictEqual(built.digest, "5308735eeb2aeabf3ea96173c62301c615dc1ac064448605395016ab91a79cfe");
+    }).pipe(Effect.provide(NodeCrypto.layerDigest)),
   );
 
   it.effect("executes Slack writes in plan order", () =>

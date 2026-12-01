@@ -113,7 +113,7 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
             })
             .pipe(Stream.runCollect);
 
-        const bearerNames = ["linear.api", "linear-api"].map(mcpBearerEnvironmentName);
+        const bearerNames = yield* Effect.forEach(["linear.api", "linear-api"], mcpBearerEnvironmentName);
         yield* Effect.acquireUseRelease(
           Effect.sync(() => {
             const original = Object.fromEntries(
@@ -150,6 +150,18 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
             liveBearers: ["rotated-dot-bearer", "rotated-dash-bearer"],
           },
         ]);
+      }),
+    );
+
+    it.effect("names each MCP bearer variable from the uppercase SHA-256 hex of the server name", () =>
+      Effect.gen(function* () {
+        assert.deepStrictEqual(
+          yield* Effect.forEach(["linear.api", "linear-api"], mcpBearerEnvironmentName),
+          [
+            "COGWORK_MCP_A0E06EC1BD1BD2BDA36B54A0E3B3FEEEE2885AC61591E35AB9F5871EE0604B35_BEARER",
+            "COGWORK_MCP_3A1658F1A783579AB4AD073E5F6937D46C86497080BB0F4AD92E81D339CD25EA_BEARER",
+          ],
+        );
       }),
     );
 

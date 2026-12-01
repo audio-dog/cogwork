@@ -1,4 +1,5 @@
 import { HarnessName, RunId, RunPlan, SessionId, WorkItemId, WorkspaceId } from "@cogwork/contracts";
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
 import {
@@ -163,6 +164,7 @@ export const harnessRunnerLayer = Layer.mergeAll(
   Layer.succeed(CredentialStore, harnessServices.credentialStore),
   NodeFileSystem.layer,
   NodePath.layer,
+  NodeCrypto.layerDigest,
   FetchHttpClient.layer,
 );
 
