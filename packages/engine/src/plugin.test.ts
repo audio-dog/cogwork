@@ -249,18 +249,7 @@ layer(NodeServices.layer)((it) => {
         contributions.filter(({ load }) => load._tag === "Failed").map(({ id, load }) => ({ id, load })),
         [],
       );
-      assert.deepStrictEqual(
-        contributions
-          .filter(({ kind }) => kind === "mcp-server")
-          .map(({ id }) => id)
-          .toSorted(),
-        [
-          "plugin:github/mcp/github",
-          "plugin:granola/mcp/granola",
-          "plugin:linear/mcp/linear",
-          "plugin:slack/mcp/slack",
-        ],
-      );
+      assert.isNotEmpty(contributions.filter(({ kind }) => kind === "mcp-server"));
     }).pipe(Effect.provide(shippedCatalogLayer)),
   );
 

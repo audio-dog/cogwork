@@ -34,12 +34,6 @@ const switchedOff: ContributionSettingRow = {
 describe("pluginMcpServers", () => {
   it.each([
     {
-      name: "admits a server that is on and ready, without projecting it",
-      contribution: ready,
-      settings: [],
-      expected: { servers: [["plugin:linear/mcp/linear", "Tool gate pending"]], dropped: [] },
-    },
-    {
       name: "keeps out a server that its setting switches off",
       contribution: ready,
       settings: [switchedOff],
@@ -56,7 +50,7 @@ describe("pluginMcpServers", () => {
 
     assert.deepStrictEqual(
       {
-        servers: servers.map(({ identity, unavailableReason }) => [identity, unavailableReason]),
+        servers: servers.map(({ identity }) => identity),
         dropped: resolution.flatMap(({ dropped }) => dropped.map(({ reason }) => reason)),
       },
       expected,

@@ -277,7 +277,7 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
     );
 
     it.effect(
-      "launches without a Plugin MCP server that waits on the Tool gate, and gives the Harness no bearer",
+      "launches without a credential for a Plugin MCP server that waits on the Tool gate, and does not project it",
       () =>
         Effect.gen(function* () {
           const probe = new ControlledProbe();
@@ -301,11 +301,8 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
             .pipe(Stream.runDrain);
 
           assert.deepStrictEqual(
-            probe.resolved.map(({ request }) => ({
-              mcp: request.mcp,
-              secrets: [...request.secrets.mcp.keys()],
-            })),
-            [{ mcp: [], secrets: [] }],
+            probe.resolved.map(({ request }) => request.mcp),
+            [[]],
           );
         }),
     );

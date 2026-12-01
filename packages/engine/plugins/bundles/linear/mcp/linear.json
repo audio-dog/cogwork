@@ -5,7 +5,6 @@
   },
   "tools": {
     "read": [
-      "extract_images",
       "get_attachment",
       "get_diff",
       "get_diff_threads",
