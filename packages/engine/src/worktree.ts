@@ -116,12 +116,14 @@ export const make = Effect.gen(function* () {
   const withRunOwnershipLock = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
     TxReentrantLock.withReadLock(retentionLock, effect);
 
-  const acquireWriteUnlessLocked = (locked: boolean) =>
-    locked ? Effect.succeed(false) : Effect.as(TxReentrantLock.acquireWrite(retentionLock), true);
-
   const tryWithMaintenanceLock = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
     Effect.acquireUseRelease(
-      TxReentrantLock.locked(retentionLock).pipe(Effect.flatMap(acquireWriteUnlessLocked), Effect.tx),
+      TxReentrantLock.locked(retentionLock).pipe(
+        Effect.flatMap((locked) =>
+          locked ? Effect.succeed(false) : Effect.as(TxReentrantLock.acquireWrite(retentionLock), true),
+        ),
+        Effect.tx,
+      ),
       (acquired) => (acquired ? Effect.asSome(effect) : Effect.succeed(Option.none<A>())),
       (acquired) => (acquired ? TxReentrantLock.releaseWrite(retentionLock) : Effect.void),
     );
