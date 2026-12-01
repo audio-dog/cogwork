@@ -1,0 +1,93 @@
+packages/engine/src/harness-readiness.ts
+  s_287408123df056::t_4f1906200bc3c7 32-37
+packages/engine/src/harness.ts
+  s_287408123df056::t_c898439626fa0b 143-147,416-420
+configs/lint/areas/d-05.ts
+  s_3a5e765e1667e0::t_35cce146c65ef5 1-36
+configs/lint/oxlint/anti-slop.ts
+  s_3a5e765e1667e0::t_e78e5c596587aa 5,61
+oxlint.config.ts
+  s_3a5e765e1667e0::t_8afce849f192f4 13,166
+packages/engine/src/clock-source.ts
+  s_3a5e765e1667e0::t_7cab8d4e37e3f4 114,140-165,168,306,317-319
+packages/engine/src/context-assembler.ts
+  s_378e466794c6c5::t_36aa025a92d9d2 5,87-90,127-131,135,138,302,352
+packages/engine/src/control-store-boot.ts
+  s_3a5e765e1667e0::t_652504bcd6dd7f 240
+packages/engine/src/control-store.ts
+  s_3a5e765e1667e0::t_502ee58dbbf631 27,408,428
+packages/engine/src/coordination-control-store.ts
+  s_555817fe661631::t_05da48f1e9ab4f 17,126,128,136,162,192,213,246,262
+packages/engine/src/coordination.ts
+  s_378e466794c6c5::t_2498c70de0a601 155-168,239-244,379
+packages/engine/src/event-publisher.test.ts
+  s_07f6d9474e5bb2::t_54c61629f89083 108
+packages/engine/src/external-harness-runtime.test.ts
+  s_3a5e765e1667e0::t_d47f2bcb266ef1 12,15,291-293,335-338,407
+packages/engine/src/external-harness-runtime.ts
+  s_555817fe661631::t_9d779ca2bcfbf1 256,264,266,351
+packages/engine/src/interrupt-store.ts
+  s_3a5e765e1667e0::t_ccf3660310d995 11,26,36,50
+packages/engine/src/issue-tracker-router.test.ts
+  s_07f6d9474e5bb2::t_3ae4d319641e34 29
+packages/engine/src/model-catalog.test.ts
+  s_378e466794c6c5::t_106e7ce2ab1744 8,140
+packages/engine/src/operation-result.ts
+  s_3a5e765e1667e0::t_23b8a322853a07 6,36-38,47-52,58,110-113,116
+packages/engine/src/plugin.ts
+  s_3a5e765e1667e0::t_07696709a42577 61,63,215
+packages/engine/src/provider-bridge.ts
+  s_07f6d9474e5bb2::t_45efbaa56f4ed6 10,15-20,26-27,36
+packages/engine/src/provider-trigger-source.ts
+  s_07f6d9474e5bb2::t_32443e4dbc9bca 116,162-164,260-261
+packages/engine/src/read-model.ts
+  s_07f6d9474e5bb2::t_aa4fa773a69f05 51-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "55ace66c92761bd2cff20dd015e7f4990cadeb49",
+  "prompts": {},
+  "sessions": {
+    "s_07f6d9474e5bb2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ae7bf9d24a4b8a331",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_287408123df056": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "0f62d829-6f7b-4736-af38-77319dfa7e2a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_378e466794c6c5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ada8c93808abc6131",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3a5e765e1667e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "52ec0ae3-d133-4af2-a3b6-a170a22120f6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_555817fe661631": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1fcb45f-04a3-4fda-8023-87b058c80f8d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
