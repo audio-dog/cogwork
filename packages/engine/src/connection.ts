@@ -6,7 +6,6 @@ import {
   ConnectionNotReady,
   type ConnectionOverview,
   ConnectionReadiness,
-  ConnectionSource,
   ConnectionSystem,
   connectionIdOf,
   type IssueTrackerError,
@@ -14,6 +13,7 @@ import {
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 
 import { ConnectionVerifier } from "./connection-verify";
@@ -267,6 +267,7 @@ export const layer = Layer.effect(
             : Effect.fail(new ConnectionNotReady({ connectionId, message: "Connection does not exist" })),
         ),
         Effect.match({
+          // error.message can be external text; a failed TrimmedNonEmptyString check would turn NotReady into a defect.
           onFailure: (error) =>
             ConnectionReadiness.cases.NotReady.make({ reason: error.message }, { disableChecks: true }),
           onSuccess: () => ConnectionReadiness.cases.Ready.make({}),
@@ -299,7 +300,7 @@ export const layer = Layer.effect(
       const previous = expectedConnectionId ? yield* find(expectedConnectionId) : null;
       const invalidGranolaKey =
         input.system === "granola" &&
-        ConnectionSource.guards.ApiKey(input.source) &&
+        Predicate.isTagged(input.source, "ApiKey") &&
         !Redacted.value(input.source.key).startsWith("grn_");
       if (invalidGranolaKey) {
         return yield* new ConnectionNotReady({

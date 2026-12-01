@@ -7,12 +7,7 @@ import * as Schema from "effect/Schema";
 
 import type { Credential } from "./credential-store";
 import { GitHubClient } from "./github/client";
-import {
-  GranolaHttp,
-  type GranolaHttpFailure,
-  type GranolaHttpService,
-  layer as granolaHttpLayer,
-} from "./granola-http";
+import { GranolaHttp, type GranolaHttpFailure, layer as granolaHttpLayer } from "./granola-http";
 import { verifyCredential as verifyLinear } from "./linear/client-transport";
 
 // Connection readiness is "established, unrevoked, and usable" (contracts GLOSSARY.md). Resolving a
@@ -49,7 +44,7 @@ const sourceFailure = (error: GranolaHttpFailure) =>
   granolaFailure(error.reason === "auth" ? "auth" : "unavailable", error.message);
 
 const verifyGranola = Effect.fn("granola.verifyCredential")(function* (
-  granola: GranolaHttpService,
+  granola: typeof GranolaHttp.Service,
   credential: Credential,
 ) {
   const request = yield* HttpClientRequest.bodyJson(HttpClientRequest.post(granolaEndpoint), {

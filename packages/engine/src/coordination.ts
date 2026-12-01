@@ -19,6 +19,7 @@ import * as Data from "effect/Data";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 export const defaultClaimant = "cogwork";
@@ -229,7 +230,7 @@ export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: nu
       sourceRevision !== undefined &&
       (hasProcessedRevision
         ? sourceRevision !== processedRevision
-        : ParkReason.guards.AwaitingApproval(candidate.reason) &&
+        : Predicate.isTagged(candidate.reason, "AwaitingApproval") &&
           sourceRevision !== candidate.reason.revision);
     const isNewSourceRevision =
       sourceRevision !== undefined &&

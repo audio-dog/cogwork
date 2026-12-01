@@ -8,6 +8,7 @@ import {
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
@@ -375,7 +376,7 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
   const loadProviderKeys = sources.stored.loadProviderKeys ?? Effect.succeed([]);
 
   const forgetGitHubCliToken = (connectionId: ConnectionId, source: ConnectionSource) => {
-    if (!ConnectionSource.guards.GitHubCli(source)) return Effect.void;
+    if (!Predicate.isTagged(source, "GitHubCli")) return Effect.void;
     return sources.githubCli?.forget(connectionAccountOf(connectionId)) ?? Effect.void;
   };
 
@@ -383,7 +384,7 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
     connectionId: ConnectionId,
     source: ConnectionSource,
   ) {
-    if (ConnectionSource.guards.Env(source)) {
+    if (Predicate.isTagged(source, "Env")) {
       const configured = yield* redactedEnv(source.name);
       if (Redacted.value(configured).trim() === "") {
         return yield* new CredentialError({
@@ -393,7 +394,7 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
         });
       }
     }
-    if (ConnectionSource.guards.Stored(source)) yield* validateStoredConnection(connectionId);
+    if (Predicate.isTagged(source, "Stored")) yield* validateStoredConnection(connectionId);
     const save = sources.stored.saveConnectionCredential;
     if (!save) {
       return yield* new CredentialError({

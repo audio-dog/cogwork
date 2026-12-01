@@ -85,9 +85,7 @@ export const makeGranolaHttp = (client: HttpClient.HttpClient) => ({
       ),
 });
 
-export type GranolaHttpService = ReturnType<typeof makeGranolaHttp>;
-
-export class GranolaHttp extends Context.Service<GranolaHttp, GranolaHttpService>()(
+export class GranolaHttp extends Context.Service<GranolaHttp, ReturnType<typeof makeGranolaHttp>>()(
   "@cogwork/engine/granola-http/GranolaHttp",
 ) {}
 
