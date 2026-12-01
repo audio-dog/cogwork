@@ -38,7 +38,7 @@ import {
 } from "./client";
 import { wireCodec } from "./markers";
 import { slackReviewTemplate } from "./provider-slack-review-template";
-import { makeGitHubPullRequestTriggerSource } from "./pull-request-trigger-source";
+import { gitHubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import { baseDivergenceOf, type GitHubTargetConfig, sourceControlTargetFor } from "./source-control-target";
 
 export { baseDivergenceOf } from "./source-control-target";
@@ -410,7 +410,7 @@ const make = (
   });
 
   return {
-    triggerSources: [makeGitHubPullRequestTriggerSource(client, registry)],
+    triggerSources: [gitHubPullRequestTriggerSourceOf(client, registry)],
     workflowCatalogContribution: contribution,
     readyToMerge,
     openPullRequestBranches,

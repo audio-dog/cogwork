@@ -12,7 +12,7 @@ import * as Ref from "effect/Ref";
 
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import { GitHubClient, type RawIssue, type RawIssueComment } from "./client";
-import { makeIssueActions, makeIssueReads } from "./host";
+import { issueActionsOf, issueReadsOf } from "./host";
 import { wireCodec } from "./markers";
 
 const workspace: WorkspaceIssueTrackerBinding = {
@@ -75,7 +75,7 @@ const trackerWith = Effect.fn("GitHubHostTest.trackerWith")(function* (
       }),
     ),
   );
-  return { actions: makeIssueActions(client), labels, comments };
+  return { actions: issueActionsOf(client), labels, comments };
 });
 
 describe("GitHub Workflow label writes", () => {
@@ -139,7 +139,7 @@ describe("GitHub trigger prose", () => {
         ),
       );
 
-      const prose = yield* makeIssueReads(client).readTriggerProse(allowlistedWorkspace, issueId);
+      const prose = yield* issueReadsOf(client).readTriggerProse(allowlistedWorkspace, issueId);
 
       assert.deepStrictEqual(
         prose.comments.map(({ author, authoredByPerson }) => ({ author, authoredByPerson })),
@@ -169,7 +169,7 @@ describe("GitHub issue listing", () => {
           }),
         ),
       );
-      const reads = makeIssueReads(client);
+      const reads = issueReadsOf(client);
 
       yield* reads.observe(workspace);
       yield* reads.openItemsChangedSince(workspace, () => 1);
@@ -197,7 +197,7 @@ describe("GitHub issue listing", () => {
         ),
       );
 
-      yield* makeIssueReads(client).openItemsChangedSince(workspace, () => 0);
+      yield* issueReadsOf(client).openItemsChangedSince(workspace, () => 0);
 
       assert.deepStrictEqual(sentSince, [undefined]);
     }),
@@ -246,7 +246,7 @@ describe("GitHub park notices", () => {
         ),
       );
 
-      yield* makeIssueActions(client).deleteParkNotices(workspace, issueId);
+      yield* issueActionsOf(client).deleteParkNotices(workspace, issueId);
 
       assert.deepStrictEqual(deleted, [1, 5]);
     }),

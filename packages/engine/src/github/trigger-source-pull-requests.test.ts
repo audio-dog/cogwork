@@ -1,4 +1,4 @@
-import { IssueTrackerError } from "@cogwork/contracts";
+import { IssueTrackerError, WorkItemRef } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -10,7 +10,7 @@ import { type Mock, vi } from "vitest";
 
 import type { TriggerEvent } from "../trigger-source";
 import { GitHubClient, type GitHubClientService } from "./client";
-import { makeGitHubPullRequestTriggerSource } from "./pull-request-trigger-source";
+import { gitHubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {
   pullClientLayer,
   pullDetail,
@@ -29,7 +29,7 @@ describe("GitHub Trigger sources", () => {
   it.effect("keys pull conditions by head and base revisions", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const source = makeGitHubPullRequestTriggerSource(client, Effect.succeed(registryState));
+      const source = gitHubPullRequestTriggerSourceOf(client, Effect.succeed(registryState));
       const events = yield* source
         .observe([
           subscription("github.pull-request-checks-failed", "checks"),
@@ -44,11 +44,13 @@ describe("GitHub Trigger sources", () => {
           ["conflict:head-sha:base-sha", 3_000],
         ],
       );
-      assert.deepStrictEqual(events[0]?.key, {
-        _tag: "PullRequest",
-        workspace: workspaceId,
-        number: 10,
-      });
+      assert.deepStrictEqual(
+        events[0]?.key,
+        WorkItemRef.cases.PullRequest.make({
+          workspace: workspaceId,
+          number: 10,
+        }),
+      );
     }).pipe(Effect.provide(pullClientLayer())),
   );
 
@@ -57,7 +59,7 @@ describe("GitHub Trigger sources", () => {
     () =>
       Effect.gen(function* () {
         const client = yield* GitHubClient;
-        const source = makeGitHubPullRequestTriggerSource(client, Effect.succeed(registryState));
+        const source = gitHubPullRequestTriggerSourceOf(client, Effect.succeed(registryState));
         const events = yield* source
           .observe([subscription("github.pull-request-checks-failed", "checks")])
           .pipe(Stream.take(1), Stream.runCollect);
@@ -86,7 +88,7 @@ describe("GitHub Trigger sources", () => {
 
       return Effect.gen(function* () {
         const client = yield* GitHubClient;
-        yield* makeGitHubPullRequestTriggerSource(client, Effect.succeed(registryState))
+        yield* gitHubPullRequestTriggerSourceOf(client, Effect.succeed(registryState))
           .observe([
             subscription("github.pull-request-checks-failed", "checks"),
             subscription("github.pull-request-conflicts-with-base", "conflicts"),
@@ -126,7 +128,7 @@ describe("GitHub Trigger sources", () => {
   it.effect("keeps a checks-failed event when the changed files read fails", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const observed = yield* makeGitHubPullRequestTriggerSource(client, Effect.succeed(registryState))
+      const observed = yield* gitHubPullRequestTriggerSourceOf(client, Effect.succeed(registryState))
         .observe([subscription("github.pull-request-checks-failed", "checks")])
         .pipe(
           Stream.take(1),
@@ -176,7 +178,7 @@ describe("GitHub Trigger sources", () => {
 
     return Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const events = yield* makeGitHubPullRequestTriggerSource(client, Effect.succeed(registryState))
+      const events = yield* gitHubPullRequestTriggerSourceOf(client, Effect.succeed(registryState))
         .observe([subscription("github.pull-request-checks-failed", "checks")])
         .pipe(Stream.take(1), Stream.runCollect);
       const body = events[0]?.workContext?.body ?? "";
@@ -243,7 +245,7 @@ describe("GitHub Trigger sources", () => {
         const client = yield* GitHubClient;
         const emitted: Array<[TriggerEvent["key"], string]> = [];
         const health: Array<string | null> = [];
-        const observing = yield* makeGitHubPullRequestTriggerSource(client, Effect.succeed(registryState))
+        const observing = yield* gitHubPullRequestTriggerSourceOf(client, Effect.succeed(registryState))
           .observe([subscription("github.new-review-comment-from-person", "review")], undefined, (message) =>
             Effect.sync(() => health.push(message)),
           )
@@ -305,7 +307,7 @@ describe("GitHub Trigger sources", () => {
 
     return Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const source = makeGitHubPullRequestTriggerSource(client, Effect.succeed(registryState));
+      const source = gitHubPullRequestTriggerSourceOf(client, Effect.succeed(registryState));
       const observed = yield* source
         .observe([subscription("github.pull-request-checks-failed", "checks")])
         .pipe(
@@ -349,7 +351,7 @@ describe("GitHub Trigger sources", () => {
   it.effect("carries the pull request's ownership on condition and occurrence events", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const source = makeGitHubPullRequestTriggerSource(client, Effect.succeed(registryState));
+      const source = gitHubPullRequestTriggerSourceOf(client, Effect.succeed(registryState));
       const events = yield* source
         .observe([
           subscription("github.pull-request-checks-failed", "checks"),
@@ -374,7 +376,7 @@ describe("GitHub Trigger sources", () => {
   it.effect("carries review bodies in occurrence prose", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const source = makeGitHubPullRequestTriggerSource(client, Effect.succeed(registryState));
+      const source = gitHubPullRequestTriggerSourceOf(client, Effect.succeed(registryState));
       const events = yield* source
         .observe([subscription("github.new-review-comment-from-person", "review")])
         .pipe(Stream.take(1), Stream.runCollect);

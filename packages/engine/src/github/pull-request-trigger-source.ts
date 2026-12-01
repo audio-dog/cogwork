@@ -1,4 +1,4 @@
-import { keyOf, WorkflowCatalogKey, type WorkItemRef } from "@cogwork/contracts";
+import { Cause, keyOf, WorkflowAvailability, WorkflowCatalogKey, WorkItemRef } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -13,7 +13,7 @@ import {
   conditionEntryKeys,
   isolateProviderItemRead,
   liveParameter,
-  makeProviderPollingStream,
+  providerPollingStreamOf,
   type ProviderPollCheckpoint,
   parameterValue,
   providerCursorAfterRead,
@@ -148,11 +148,8 @@ const feedbackOf = (
   ),
 ];
 
-const itemRef = (workspace: RegistryState["workspaces"][number], pull: RawPull): WorkItemRef => ({
-  _tag: "PullRequest",
-  workspace: workspace.config.id,
-  number: pull.number,
-});
+const itemRef = (workspace: RegistryState["workspaces"][number], pull: RawPull): WorkItemRef =>
+  WorkItemRef.cases.PullRequest.make({ workspace: workspace.config.id, number: pull.number });
 
 const indented = (text: string) =>
   text
@@ -316,7 +313,7 @@ const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(
           {
             key: ref,
             revision: `checks:${pull.headSha}:${failed.join(",")}`,
-            cause: { _tag: "Unknown" } as const,
+            cause: Cause.cases.Unknown.make({}),
             atMillis: latestFailingCheckAtMillis(checks) ?? pull.updatedAtMillis,
             entry: checksFailedKey,
             workspace: workspace.config.id,
@@ -329,7 +326,7 @@ const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(
           {
             key: ref,
             revision: `conflict:${pull.headSha}:${pull.baseSha ?? "unknown"}`,
-            cause: { _tag: "Unknown" } as const,
+            cause: Cause.cases.Unknown.make({}),
             atMillis: conflictStartedAtMillis,
             entry: conflictsKey,
             workspace: workspace.config.id,
@@ -355,7 +352,7 @@ const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(
             ({
               key: ref,
               revision: comment.id,
-              cause: { _tag: "Person" },
+              cause: Cause.cases.Person.make({}),
               atMillis: comment.atMillis,
               entry: reviewCommentKey,
               workspace: workspace.config.id,
@@ -374,7 +371,7 @@ const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(
           ({
             key: ref,
             revision: comment.id,
-            cause: { _tag: "Unknown" },
+            cause: Cause.cases.Unknown.make({}),
             atMillis: comment.atMillis,
             entry: botFindingKey,
             workspace: workspace.config.id,
@@ -478,16 +475,16 @@ const configuredBots = ({ config }: RegisteredWorkspace) =>
   (config.issueTracker.type === "github" ? config.issueTracker.botAllowlist : undefined) ??
   [];
 
-export const makeGitHubPullRequestTriggerSource = (
+export const gitHubPullRequestTriggerSourceOf = (
   client: GitHubClientService,
   registry: Effect.Effect<RegistryState>,
 ): TriggerSource => {
-  const pollingStream = makeProviderPollingStream<number>("github");
+  const pollingStream = providerPollingStreamOf<number>("github");
   const conflictStarts = Ref.makeUnsafe<ConflictStarts>(new Map());
   return {
     id: "github",
     entries: githubPullRequestEntries,
-    availability: () => Effect.succeed({ _tag: "Available" }),
+    availability: () => Effect.succeed(WorkflowAvailability.cases.Available.make({})),
     options: [
       {
         system: "github",

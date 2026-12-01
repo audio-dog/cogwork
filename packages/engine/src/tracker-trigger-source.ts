@@ -27,7 +27,7 @@ import {
   issueNotBlockedFilter,
   labelsReadEveryPoll,
   liveParameter,
-  makeProviderPollingStream,
+  providerPollingStreamOf,
   type ProviderPollCheckpoint,
   parameterValue,
   passedFilters,
@@ -131,7 +131,7 @@ const modifiedSinceLowerBound = (
   return Math.max(cursor ?? 0, earliestCatchUp) - providerModifiedSinceGraceMillis;
 };
 
-export const makeTrackerTriggerSource = (
+export const trackerTriggerSourceOf = (
   system: TrackerSystem,
   issueTracker: TrackerReads,
   registry: Effect.Effect<RegistryState>,
@@ -142,7 +142,7 @@ export const makeTrackerTriggerSource = (
   const issueFilters = [issueNotBlockedFilter(system)];
   const entries = trackerTriggerEntries(system);
   const conditionEntries = conditionEntryKeys(entries);
-  const pollingStream = makeProviderPollingStream<WorkspacePollState>(system);
+  const pollingStream = providerPollingStreamOf<WorkspacePollState>(system);
 
   const originCause = (workspace: WorkspaceId, id: WorkItemId) =>
     artifacts === null

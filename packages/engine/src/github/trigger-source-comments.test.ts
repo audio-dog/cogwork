@@ -8,7 +8,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { matchTriggerEvent } from "../trigger-observation-subscriptions";
 import { GitHubClient } from "./client";
-import { makeGitHubPullRequestTriggerSource } from "./pull-request-trigger-source";
+import { gitHubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {
   botRegistryState,
   githubTrackerInstance,
@@ -132,7 +132,7 @@ describe("GitHub Trigger sources", () => {
         githubTrackerInstance(client, Effect.succeed(botRegistryState)).observe([
           subscription("github.new-comment-from-person", "comment", [{ id: "label", value: "needs-triage" }]),
         ]),
-        makeGitHubPullRequestTriggerSource(client, Effect.succeed(botRegistryState)).observe([
+        gitHubPullRequestTriggerSourceOf(client, Effect.succeed(botRegistryState)).observe([
           subscription("github.new-review-comment-from-person", "review"),
         ]),
       ];

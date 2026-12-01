@@ -295,7 +295,7 @@ const poll = <Cursor, R>(
 
 // A batch leaves `pending` only when the stream pulls again, so a restart that interrupts admission
 // emits the rest of the batch again rather than losing it behind an advanced cursor.
-export const makeProviderPollingStream = <Cursor>(source: TriggerSourceId) => {
+export const providerPollingStreamOf = <Cursor>(source: TriggerSourceId) => {
   const state = Ref.makeUnsafe<ProviderPollState<Cursor>>({ cursors: new Map(), pending: [] });
   return <R>(
     read: (

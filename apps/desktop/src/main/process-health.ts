@@ -81,6 +81,6 @@ const mainProcessHealthSince = (startedAtMillis: number) => {
 
 export type MainProcessHealth = ReturnType<typeof mainProcessHealthSince>;
 
-export const makeMainProcessHealth = Effect.flatMap(Clock.currentTimeMillis, (startedAtMillis) =>
+export const mainProcessHealth = Effect.flatMap(Clock.currentTimeMillis, (startedAtMillis) =>
   Effect.sync(() => mainProcessHealthSince(startedAtMillis)),
 );

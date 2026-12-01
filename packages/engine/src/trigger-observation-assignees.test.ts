@@ -11,12 +11,12 @@ import { vi } from "vitest";
 
 import { GitHubClient } from "./github/client";
 import { jsonResponse, withFetchClient } from "./github/client-fixtures";
-import { makeIssueReads } from "./github/host";
-import { makeGitHubPullRequestTriggerSource } from "./github/pull-request-trigger-source";
+import { issueReadsOf } from "./github/host";
+import { gitHubPullRequestTriggerSourceOf } from "./github/pull-request-trigger-source";
 import { pullClientLayer } from "./github/trigger-source-fixtures";
 import { IssueTrackerError, type TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
-import { makeTrackerTriggerSource } from "./tracker-trigger-source";
+import { trackerTriggerSourceOf } from "./tracker-trigger-source";
 import { item, label, newCommentKey, tracker } from "./tracker-trigger-source-fixtures";
 import {
   issueHasLabelKey,
@@ -78,7 +78,7 @@ const observeReviewComments = Effect.fn("TriggerObservationTest.observeReviewCom
   assignees: (itemId: WorkItemId) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError>,
 ) {
   const client = yield* GitHubClient.pipe(Effect.provide(pullClientLayer()));
-  const source = makeGitHubPullRequestTriggerSource(
+  const source = gitHubPullRequestTriggerSourceOf(
     client,
     Effect.succeed({ workspaces: [repositoryWorkspace], failures: [] }),
   );
@@ -228,7 +228,7 @@ describe("TriggerObservation", () => {
       );
 
       return Effect.gen(function* () {
-        const tracker = makeIssueReads(yield* GitHubClient);
+        const tracker = issueReadsOf(yield* GitHubClient);
         const { observation, assigneeReads, observed } = yield* observeReviewComments((itemId) =>
           tracker.assignees(repositoryWorkspace, itemId),
         );
@@ -298,7 +298,7 @@ describe("TriggerObservation", () => {
     ({ entry, revision }) =>
       Effect.gen(function* () {
         yield* TestClock.setTime(1_000);
-        const trackerSource = makeTrackerTriggerSource(
+        const trackerSource = trackerTriggerSourceOf(
           "github",
           tracker({ changed: [ownedItem], labelled: [ownedItem] }),
           Effect.succeed({ workspaces: [selectedWorkspace], failures: [] }),
