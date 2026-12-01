@@ -64,6 +64,7 @@ describe("Tracker Trigger source", () => {
           failureReasons: [],
           subject: { title: "Issue 1", url: "https://github.com/acme/example/issues/1" },
           workContext,
+          assignees: [],
         };
 
         assert.deepStrictEqual(

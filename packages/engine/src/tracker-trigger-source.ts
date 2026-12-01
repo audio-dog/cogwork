@@ -227,6 +227,7 @@ export const makeTrackerTriggerSource = (
       failureReasons: filterFailureReasons(issueFilters, reads),
       subject: providerSubject(item.title, item.url),
       workContext: workContextOf(reads.prose),
+      assignees: item.assignees,
     } as const;
     const labelEvents = [...reads.labelAppliedAt].map(
       ([label, atMillis]) =>
