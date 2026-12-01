@@ -1,7 +1,6 @@
 import { type Cause, WorkflowCatalogKey, type WorkItemId, type WorkspaceId } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
 
 import {
   emptyTriggerRead,
@@ -53,7 +52,7 @@ type TrackerReads = Pick<
   | "listLabels"
 >;
 
-const catalogKey = Schema.decodeSync(WorkflowCatalogKey);
+const catalogKey = (key: string) => WorkflowCatalogKey.make(key);
 const issueHasLabelKeyOf = (system: TrackerSystem) => catalogKey(`${system}.issue-has-label`);
 const newCommentKeyOf = (system: TrackerSystem) => catalogKey(`${system}.new-comment-from-person`);
 
@@ -151,7 +150,7 @@ export const makeTrackerTriggerSource = (
           ),
           Effect.catch((error) =>
             Effect.logWarning("Workflow artifact origin read failed", { error }).pipe(
-              Effect.map(() => unknownCause),
+              Effect.as(unknownCause),
             ),
           ),
         );
@@ -164,7 +163,7 @@ export const makeTrackerTriggerSource = (
           workspace: workspace.config.id,
           item: id,
           message: error.message,
-        }).pipe(Effect.map(() => undefined)),
+        }).pipe(Effect.as(undefined)),
       ),
     );
 
@@ -175,14 +174,18 @@ export const makeTrackerTriggerSource = (
     kept: ItemReads | undefined,
   ) {
     const prose = kept?.prose ?? (yield* issueTracker.readTriggerProse(workspace, item.id));
-    const labelAppliedAt = yield* Effect.forEach(conditionLabels, (label) => {
-      const keptAt = kept?.labelAppliedAt.get(label);
-      if (keptAt !== undefined) return Effect.succeed([label, keptAt] as const);
-      return Effect.map(
-        issueTracker.labelAppliedAt(workspace, item.id, label),
-        (appliedAt) => [label, appliedAt ?? item.createdAtMillis] as const,
-      );
-    });
+    const labelAppliedAt = yield* Effect.forEach(
+      conditionLabels,
+      (label) => {
+        const keptAt = kept?.labelAppliedAt.get(label);
+        if (keptAt !== undefined) return Effect.succeed([label, keptAt] as const);
+        return Effect.map(
+          issueTracker.labelAppliedAt(workspace, item.id, label),
+          (appliedAt) => [label, appliedAt ?? item.createdAtMillis] as const,
+        );
+      },
+      { concurrency: 1 },
+    );
     const openBlockerIds = knownBlockerIds(item, kept) ?? (yield* readBlockerIds(workspace, item.id));
     return {
       changedAtMillis: item.changedAtMillis,
@@ -266,23 +269,31 @@ export const makeTrackerTriggerSource = (
       return { events: [], state: unread, failures: [], workspace: workspaceId };
     }
     const occurrences = selected.filter(({ entry }) => !conditionEntries.has(entry));
-    const [changed, labelled] = yield* Effect.all([
-      occurrences.length === 0
-        ? Effect.succeed(emptyTriggerRead)
-        : issueTracker.openItemsChangedSince(workspace, (target) =>
-            modifiedSinceLowerBound(cursors.get(target), occurrences, now),
-          ),
-      Effect.forEach(labelsReadEveryPoll(conditionEntries, selected), (label) =>
-        issueTracker.openItemsWithLabel(workspace, label),
-      ),
-    ]);
+    const [changed, labelled] = yield* Effect.all(
+      [
+        occurrences.length === 0
+          ? Effect.succeed(emptyTriggerRead)
+          : issueTracker.openItemsChangedSince(workspace, (target) =>
+              modifiedSinceLowerBound(cursors.get(target), occurrences, now),
+            ),
+        Effect.forEach(
+          labelsReadEveryPoll(conditionEntries, selected),
+          (label) => issueTracker.openItemsWithLabel(workspace, label),
+          { concurrency: 1 },
+        ),
+      ],
+      { concurrency: 1 },
+    );
     const triggerReads = [changed, ...labelled];
     const items = triggerReads.flatMap(({ targets }) => targets.flatMap((target) => target.items));
-    const observed = yield* Effect.forEach(uniqueItems(items), (item) =>
-      isolateProviderItemRead(
-        { source: system, workspace: workspaceId, item: item.id },
-        observeItem(workspace, selected, item, state.kept.get(item.id), now),
-      ),
+    const observed = yield* Effect.forEach(
+      uniqueItems(items),
+      (item) =>
+        isolateProviderItemRead(
+          { source: system, workspace: workspaceId, item: item.id },
+          observeItem(workspace, selected, item, state.kept.get(item.id), now),
+        ),
+      { concurrency: 1 },
     );
     const observations = observed.flat();
     const next: WorkspacePollState = {
@@ -314,13 +325,16 @@ export const makeTrackerTriggerSource = (
     const now = yield* Clock.currentTimeMillis;
     const state = yield* registry;
     const workspaces = state.workspaces.filter(({ config }) => config.issueTracker.type === system);
-    const reads = yield* Effect.forEach(workspaces, (workspace) =>
-      readWorkspace(
-        checkpoint.cursors.get(workspace.config.id) ?? emptyPollState,
-        subscriptions,
-        workspace,
-        now,
-      ),
+    const reads = yield* Effect.forEach(
+      workspaces,
+      (workspace) =>
+        readWorkspace(
+          checkpoint.cursors.get(workspace.config.id) ?? emptyPollState,
+          subscriptions,
+          workspace,
+          now,
+        ),
+      { concurrency: 1 },
     );
     const failures = [...new Set(reads.flatMap(({ failures }) => failures))];
     yield* reportHealth?.(failures.length === 0 ? null : failures.join("; ")) ?? Effect.void;

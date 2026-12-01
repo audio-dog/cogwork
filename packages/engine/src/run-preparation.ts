@@ -18,7 +18,6 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Match from "effect/Match";
 import * as Option from "effect/Option";
-import * as Schema from "effect/Schema";
 
 import { ContextAssembler } from "./context-assembler";
 import { Coordination } from "./coordination";
@@ -35,8 +34,6 @@ import type { TriggerAdmission } from "./trigger-observation-admission";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { ticketSlug, type WorktreeError, WorktreeManager } from "./worktree";
 
-const workItemId = Schema.decodeSync(WorkItemId);
-
 const fallbackBranch = WorkItemRef.match({
   Issue: ({ id }) => ticketSlug(id),
   PullRequest: () => "pull-request",
@@ -49,12 +46,12 @@ const fallbackBranch = WorkItemRef.match({
 
 const runItemId = WorkItemRef.match({
   Issue: ({ id }) => id,
-  PullRequest: ({ number }) => workItemId(`#${number}`),
-  GranolaNote: () => workItemId("#workflow"),
-  SlackMessage: () => workItemId("#workflow"),
-  SlackConversation: () => workItemId("#workflow"),
-  ScheduleInstant: () => workItemId("#workflow"),
-  FanOutChild: () => workItemId("#workflow"),
+  PullRequest: ({ number }) => WorkItemId.make(`#${number}`),
+  GranolaNote: () => WorkItemId.make("#workflow"),
+  SlackMessage: () => WorkItemId.make("#workflow"),
+  SlackConversation: () => WorkItemId.make("#workflow"),
+  ScheduleInstant: () => WorkItemId.make("#workflow"),
+  FanOutChild: () => WorkItemId.make("#workflow"),
 });
 
 const worktreeBlocked = ({ reason, branch, path, operation, unmergedPaths }: WorktreeError): ParkReason => ({

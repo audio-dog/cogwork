@@ -6,15 +6,14 @@ import {
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
-import * as Schema from "effect/Schema";
 
 import { decideSessionChoice, SessionChoice, type SessionChoiceInputs } from "./session-choice";
 
-const selectedHarness = Schema.decodeSync(HarnessName)("codex");
-const otherHarness = Schema.decodeSync(HarnessName)("claude-code");
-const workspace = Schema.decodeSync(WorkspaceId)("workspace");
-const sessionId = Schema.decodeSync(SessionId)("session-1");
-const latestBranchSessionId = Schema.decodeSync(SessionId)("session-2");
+const selectedHarness = HarnessName.make("codex");
+const otherHarness = HarnessName.make("claude-code");
+const workspace = WorkspaceId.make("workspace");
+const sessionId = SessionId.make("session-1");
+const latestBranchSessionId = SessionId.make("session-2");
 
 const opaqueSession = (over: Partial<OpaqueHandleSession> = {}) =>
   ({

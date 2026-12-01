@@ -40,7 +40,7 @@ const rejections: ReadonlyArray<{
   {
     rejects: ({ frontmatter }) => !inheritsModel(frontmatter.model),
     reason: ({ frontmatter }) =>
-      `model ${JSON.stringify(frontmatter.model)} is a vendor model, not a Model level; write metadata.model-level (light, standard, or deep)`,
+      `model "${frontmatter.model}" is a vendor model, not a Model level; write metadata.model-level (light, standard, or deep)`,
   },
   {
     rejects: ({ prompt }) => prompt.length === 0,
