@@ -69,14 +69,13 @@ export const browserOpenerLayer = Layer.effect(
           (cause) =>
             new LinearOAuthError({ message: `could not open a browser for ${url}: ${cause.message}` }),
         ),
-        Effect.timeout(browserOpenDeadline),
-        Effect.catchTag(
-          "TimeoutError",
-          () =>
+        Effect.timeoutOrElse({
+          duration: browserOpenDeadline,
+          orElse: () =>
             new LinearOAuthError({
               message: `Opening the browser timed out after ${browserOpenDeadline}; retry the login.`,
             }),
-        ),
+        }),
       ),
   })),
 );
