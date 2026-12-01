@@ -1,5 +1,6 @@
 import {
   keyOf,
+  LineageId,
   RunId,
   validateWorkflow,
   WorkflowCatalogKey,
@@ -34,30 +35,32 @@ import { actionEntryFor } from "./workflow-action-registry";
 import { type IssueTrackerApp, issueTrackerApps } from "./workflow-actions-issue";
 import { memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
 
-const decodeEntry = Schema.decodeSync(WorkflowCatalogKey);
-const attempt = Schema.decodeSync(RunId)("issue-plan");
-const operation = Schema.decodeSync(WorkflowNodeId)("write");
-const item = Schema.decodeSync(WorkItemId)("#899");
-const existingIssue = Schema.decodeSync(WorkItemId)("#7");
+const attempt = RunId.make("issue-plan");
+const operation = WorkflowNodeId.make("write");
+const item = WorkItemId.make("#899");
+const existingIssue = WorkItemId.make("#7");
 const issueTrackers = {
   github: { type: "github" },
   linear: { type: "linear", teams: ["CGW"] },
 } as const;
 
-const workspaceFor = (system: IssueTrackerApp): RegisteredWorkspace => ({
-  source: "control-store:workspace",
-  contributions: [],
-  config: Schema.decodeSync(WorkspaceConfig)({
+const workspaceFor = (system: IssueTrackerApp) =>
+  Schema.decodeEffect(WorkspaceConfig)({
     id: `${system}-repo`,
     displayName: `${system}-repo`,
     checkoutPath: `/${system}`,
     issueTracker: issueTrackers[system],
-  }),
-});
+  }).pipe(
+    Effect.map((config): RegisteredWorkspace => ({
+      source: "control-store:workspace",
+      contributions: [],
+      config,
+    })),
+  );
 
 const admissionFor = (workspace: RegisteredWorkspace): TriggerAdmission => {
   const ref = { _tag: "Issue", workspace: workspace.config.id, id: item } as const;
-  const entry = decodeEntry(`${workspace.config.issueTracker.type}.issue-changed`);
+  const entry = WorkflowCatalogKey.make(`${workspace.config.issueTracker.type}.issue-changed`);
   return {
     event: {
       key: ref,
@@ -68,8 +71,8 @@ const admissionFor = (workspace: RegisteredWorkspace): TriggerAdmission => {
       workspace: workspace.config.id,
     },
     subscription: {
-      workflow: Schema.decodeSync(WorkflowId)("issue-writes"),
-      trigger: Schema.decodeSync(WorkflowNodeId)("issue-changed"),
+      workflow: WorkflowId.make("issue-writes"),
+      trigger: WorkflowNodeId.make("issue-changed"),
       operation,
       entry,
       parameters: [],
@@ -78,7 +81,7 @@ const admissionFor = (workspace: RegisteredWorkspace): TriggerAdmission => {
       catchUp: { since: 0 },
     },
     lineage: {
-      root: Schema.decodeSync(Schema.String.pipe(Schema.brand("LineageId")))(keyOf(ref)),
+      root: LineageId.make(keyOf(ref)),
       parent: null,
       hop: 0,
     },
@@ -102,10 +105,16 @@ const writeOperation = (system: IssueTrackerApp) =>
       {
         when: [],
         actions: [
-          { entry: decodeEntry(`${system}.comment-this-item`), parameters: [] },
-          { entry: decodeEntry(`${system}.add-label`), parameters: [{ id: "label", value: "ready" }] },
-          { entry: decodeEntry(`${system}.remove-label`), parameters: [{ id: "label", value: "triage" }] },
-          { entry: decodeEntry(`${system}.close-this-issue`), parameters: [] },
+          { entry: WorkflowCatalogKey.make(`${system}.comment-this-item`), parameters: [] },
+          {
+            entry: WorkflowCatalogKey.make(`${system}.add-label`),
+            parameters: [{ id: "label", value: "ready" }],
+          },
+          {
+            entry: WorkflowCatalogKey.make(`${system}.remove-label`),
+            parameters: [{ id: "label", value: "triage" }],
+          },
+          { entry: WorkflowCatalogKey.make(`${system}.close-this-issue`), parameters: [] },
         ],
         handOff: null,
       },
@@ -144,7 +153,7 @@ describe("Issue Action entries", () => {
       transitions: [
         {
           when: [],
-          actions: [{ entry: decodeEntry("github.open-pull-request"), parameters: [] }],
+          actions: [{ entry: WorkflowCatalogKey.make("github.open-pull-request"), parameters: [] }],
           handOff: null,
         },
       ],
@@ -156,8 +165,8 @@ describe("Issue Action entries", () => {
           workspaces: { _tag: "Every" },
           triggers: [
             {
-              id: Schema.decodeSync(WorkflowNodeId)("labelled"),
-              entry: decodeEntry(`${triggerApp}.issue-has-label`),
+              id: WorkflowNodeId.make("labelled"),
+              entry: WorkflowCatalogKey.make(`${triggerApp}.issue-has-label`),
               parameters: [{ id: "label", value: "ready" }],
               filters: [],
               start: operation,
@@ -190,7 +199,7 @@ describe("Issue Action entries", () => {
   for (const system of issueTrackerApps) {
     it.effect(`freezes ${system} new and existing issue targets from the selected Workspace`, () =>
       Effect.gen(function* () {
-        const workspace = workspaceFor(system);
+        const workspace = yield* workspaceFor(system);
         const workspaceId = workspace.config.id;
         const targetOf = (action: string, selected: string, inputs: Record<string, string>) => {
           const entry = actionEntryFor(`${system}.${action}`);
@@ -230,7 +239,7 @@ describe("Issue Action entries", () => {
 
     it.effect(`freezes the current ${system} issue and writes through the issue tracker port`, () =>
       Effect.gen(function* () {
-        const workspace = workspaceFor(system);
+        const workspace = yield* workspaceFor(system);
         const admission = admissionFor(workspace);
         const document = WorkflowDocument.make({
           name: "Issue writes",

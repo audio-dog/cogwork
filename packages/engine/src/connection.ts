@@ -258,10 +258,8 @@ export const layer = Layer.effect(
           connection
             ? bearer(connectionId).pipe(
                 Effect.flatMap((credential) => verifyReadiness(connection, credential)),
-                Effect.mapError((error) =>
-                  error._tag === "IssueTrackerError"
-                    ? refused(connectionId, connection.system, error)
-                    : error,
+                Effect.catchTag("IssueTrackerError", (error) =>
+                  Effect.fail(refused(connectionId, connection.system, error)),
                 ),
               )
             : Effect.fail(new ConnectionNotReady({ connectionId, message: "Connection does not exist" })),

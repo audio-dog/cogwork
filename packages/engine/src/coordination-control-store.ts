@@ -70,6 +70,11 @@ const StoredSourceRevision = Schema.Struct({
 });
 const ParkReasonJson = Schema.fromJsonString(ParkReason);
 
+const storedParkOperation = (row: typeof StoredPark.Type) =>
+  row.workflow === null && row.operation === null
+    ? {}
+    : { operation: { workflow: row.workflow, operation: row.operation } };
+
 const coordinationError = (
   reason: CoordinationError["reason"],
   message: string,
@@ -225,15 +230,11 @@ const makeControlStoreAuthority = () =>
                 : decoded("Park reason", Schema.decodeResult(ParkReasonJson)(row.reason)).pipe(
                     Effect.flatMap((reason) => {
                       if (reason === null) return Effect.succeed(null);
-                      const hasNoOperation = row.workflow === null && row.operation === null;
-                      const operation = hasNoOperation
-                        ? {}
-                        : { operation: { workflow: row.workflow, operation: row.operation } };
                       return decoded(
                         "Park record",
                         Schema.decodeUnknownResult(ParkRecord)({
                           reason,
-                          ...operation,
+                          ...storedParkOperation(row),
                           atMillis: row.atMillis,
                         }),
                       );

@@ -82,7 +82,7 @@ export const makeMemory = Effect.gen(function* () {
         Effect.tap((stored) => Ref.update(plans, (current) => new Map(current).set(planKey(stored), stored))),
       ),
     createAll: (batch) =>
-      Effect.forEach(batch, snapshotPlan).pipe(
+      Effect.forEach(batch, snapshotPlan, { concurrency: 1 }).pipe(
         Effect.tap((stored) =>
           Ref.update(plans, (current) =>
             stored.reduce((next, plan) => new Map(next).set(planKey(plan), plan), current),
@@ -133,7 +133,7 @@ export const makeControlStore = Effect.gen(function* () {
   return {
     list: sql<StoredPlan>`SELECT plan FROM workflow_action_plans`.pipe(
       Effect.flatMap(decodeStoredPlans),
-      Effect.flatMap((rows) => Effect.forEach(rows, ({ plan }) => decodePlan(plan))),
+      Effect.flatMap((rows) => Effect.forEach(rows, ({ plan }) => decodePlan(plan), { concurrency: 1 })),
       Effect.mapError(failure("list Workflow action plans")),
     ),
     find: (item, attempt) =>
@@ -167,7 +167,7 @@ export const makeControlStore = Effect.gen(function* () {
       ),
     create: (plan) =>
       snapshotPlan(plan).pipe(
-        Effect.flatMap((stored) =>
+        Effect.tap((stored) =>
           encodeStoredPlan("encode Workflow action plan", stored).pipe(
             Effect.flatMap((encoded) =>
               write(
@@ -182,19 +182,21 @@ export const makeControlStore = Effect.gen(function* () {
                 `,
               ),
             ),
-            Effect.map(() => stored),
           ),
         ),
       ),
     createAll: (plans) =>
-      Effect.forEach(plans, (plan) =>
-        snapshotPlan(plan).pipe(
-          Effect.flatMap((stored) =>
-            encodeStoredPlan("encode Workflow action plan", stored).pipe(
-              Effect.map((encoded) => ({ stored, encoded })),
+      Effect.forEach(
+        plans,
+        (plan) =>
+          snapshotPlan(plan).pipe(
+            Effect.flatMap((stored) =>
+              encodeStoredPlan("encode Workflow action plan", stored).pipe(
+                Effect.map((encoded) => ({ stored, encoded })),
+              ),
             ),
           ),
-        ),
+        { concurrency: 1 },
       ).pipe(
         Effect.flatMap((storedPlans) =>
           write(
@@ -212,7 +214,7 @@ export const makeControlStore = Effect.gen(function* () {
                   ON CONFLICT (work_item, workflow, attempt)
                   DO UPDATE SET plan = excluded.plan
                 `,
-                { discard: true },
+                { concurrency: 1, discard: true },
               ),
             ),
           ).pipe(Effect.map(() => storedPlans.map(({ stored }) => stored))),

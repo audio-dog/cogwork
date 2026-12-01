@@ -38,7 +38,9 @@ Other documents hold the other rules:
 
 - Return early from a function. Use a guard clause at the start, not an `else` block at the end.
 - Do not put a ternary operator in another ternary operator. Move the condition into a function with
-  a name.
+  a name. A ternary in a function that is in a branch of a ternary is also nested, for example
+  `a ? items.map((n) => (b ? n : -n)) : []`. Move that function out of the branch to a const with a
+  name.
 - Use optional chaining or an optional call in place of two checks. `getter?.()` tests an absent
   getter and an empty result together.
 - If the same branch occurs twice, move it into one function. Call that function from both places.

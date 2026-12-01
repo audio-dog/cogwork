@@ -143,8 +143,7 @@ export const adapter = (
   read: () => Ref.update(calls, (count) => count + 1).pipe(Effect.map(() => result)),
 });
 
-const urlOf = (input: RequestInfo | URL) =>
-  typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+const urlOf = (input: RequestInfo | URL) => (input instanceof Request ? input.url : String(input));
 
 export const httpAdapters = (
   responses: ReadonlyArray<unknown>,

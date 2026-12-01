@@ -22,7 +22,7 @@ import {
 
 const cogworkRow = (key: string, name: string, agentInputs: ReadonlyArray<string>) =>
   ({
-    key: Schema.decodeSync(WorkflowCatalogKey)(key),
+    key: WorkflowCatalogKey.make(key),
     name,
     kind: "action",
     system: null,
@@ -112,11 +112,11 @@ const withdrawPendingApprovalRaw = Effect.fn("WorkflowActionPlan.withdrawPending
               admission,
               context.coordination.markProcessed(admission.event.key, admission.event.revision),
             ),
-          { discard: true },
+          { concurrency: 1, discard: true },
         );
         yield* context.actionPlans.remove(plan.item, plan.workflow, plan.attempt);
       }),
-    { discard: true },
+    { concurrency: 1, discard: true },
   );
   if (waiting.length > 0) {
     yield* context.coordination.handBack(context.item, { by: defaultClaimant });
