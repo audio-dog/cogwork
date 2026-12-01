@@ -1,0 +1,108 @@
+CODING_STANDARDS.md
+  h_46518a29d4dd91 41-43
+apps/desktop/src/main/ipc-fixtures.ts
+  h_46518a29d4dd91 1-83
+apps/desktop/src/main/ipc-profiling.test.ts
+  h_46518a29d4dd91 1-264
+apps/desktop/src/main/ipc.test.ts
+  h_46518a29d4dd91 4-7,9-19,39,46-51,54-61,63-66,68-93,95-114,116-153,155-177,179-183,185-187,189-192,194-196,198-224,226-230,232-234,236-238,240-242,244-248,250-252,254-257,259-283
+apps/desktop/src/main/ipc.ts
+  h_46518a29d4dd91 32,199
+apps/desktop/src/main/process-health.ts
+  h_46518a29d4dd91 4-5,20-23,29,34,44,51-54,81-86
+apps/desktop/src/main/quit.test.ts
+  h_46518a29d4dd91 1-2,4,40-45,47-48,50-53,55-57,59,61-66,68-72,74,76-77,79,81-83
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  h_46518a29d4dd91 30,146-188,249-259
+apps/desktop/src/renderer/src/components/customize-place-menu.tsx
+  h_46518a29d4dd91 36-38,167
+apps/desktop/src/renderer/src/components/provider-picker.tsx
+  h_46518a29d4dd91 251-281,285,310-312
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  h_46518a29d4dd91 187-217,351
+apps/desktop/src/renderer/src/features/workflow-daemon-provider.test.tsx
+  h_46518a29d4dd91 4-5,8,22,27,35-36,41-42,44,52-53,67,70,78-109,114-115,128-130,132,134-136,138-146
+apps/desktop/src/renderer/src/features/workflow-defaults.ts
+  h_46518a29d4dd91 10,20-21
+apps/desktop/src/renderer/src/features/workflow-edits.test.ts
+  h_46518a29d4dd91 1-6,12-13,33-34,51,66-86,88
+apps/desktop/src/renderer/src/features/workflow-edits.ts
+  h_46518a29d4dd91 10,24
+apps/desktop/src/renderer/src/features/workflow-import-review.test.ts
+  h_46518a29d4dd91 2-3,6,9,11,49,52-64,66-71
+configs/lint/areas/f-05.ts
+  h_46518a29d4dd91 1-14
+configs/lint/areas/f-11.ts
+  h_46518a29d4dd91 1-14
+configs/lint/areas/f-20.ts
+  h_46518a29d4dd91 1-20
+configs/lint/oxlint-plugin/index.ts
+  h_46518a29d4dd91 11,24
+configs/lint/oxlint-plugin/rules/no-ternary-in-ternary-branch-function.ts
+  h_46518a29d4dd91 1-38
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function-arrow-branch/invalid-example.ts
+  h_46518a29d4dd91 1-4
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function-arrow-branch/valid-example.ts
+  h_46518a29d4dd91 1-6
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function/invalid-example.ts
+  h_46518a29d4dd91 1-4
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function/valid-example.ts
+  h_46518a29d4dd91 1-8
+configs/lint/tests/rules.test.mjs
+  h_46518a29d4dd91 252-269
+oxlint.config.ts
+  h_46518a29d4dd91 7,11,13,56-57,121-126,142-143,196,200,202
+packages/contracts/src/workflow-edit.ts
+  h_46518a29d4dd91 108-112,120
+packages/engine/src/connection-verify.test.ts
+  h_46518a29d4dd91 26
+packages/engine/src/connection.ts
+  h_46518a29d4dd91 261-262
+packages/engine/src/coordination-control-store.ts
+  h_46518a29d4dd91 73-77,229
+packages/engine/src/granola-source-fixtures.ts
+  h_46518a29d4dd91 146
+packages/engine/src/linear/oauth.test.ts
+  h_46518a29d4dd91 280-281,283
+packages/engine/src/tracker-trigger-source.ts
+  h_46518a29d4dd91 1-7,80-82,156
+packages/engine/src/trigger-observation-fixtures.ts
+  h_46518a29d4dd91 285-287,296
+packages/engine/src/trigger-observation.test.ts
+  h_46518a29d4dd91 139
+packages/engine/src/trigger-observation.ts
+  h_46518a29d4dd91 70,74,94-96,177,199,227,294,309,328,372,375,388,417,426,428-431,442-453,464,475
+packages/engine/src/trigger-source.ts
+  h_46518a29d4dd91 104-112
+packages/engine/src/watch-activity.test.ts
+  h_46518a29d4dd91 17-19,24,29,59,68-70,89,125,164,167,186,213,234,284,293,320,372
+packages/engine/src/workflow-action-entry.ts
+  h_46518a29d4dd91 31-37
+packages/engine/src/workflow-action-plan-store.ts
+  h_46518a29d4dd91 85,136,170,189-196,199,217
+packages/engine/src/workflow-action-plan.ts
+  h_46518a29d4dd91 47-48,50,53-60,144,159-182,314
+packages/engine/src/workflow-actions-cogwork.ts
+  h_46518a29d4dd91 25,115,119
+packages/engine/src/workflow-actions-issue.test.ts
+  h_46518a29d4dd91 3,38-41,47-48,53-59,63,74-75,84,108-117,156,168-169,202,242
+packages/engine/src/workflow-actions-issue.ts
+  h_46518a29d4dd91 135
+packages/engine/src/workflow-actions-slack.test.ts
+  h_46518a29d4dd91 3,20,24-26,34,65-66,68,76,80
+packages/engine/src/workflow-fixtures.ts
+  h_46518a29d4dd91 89,111
+packages/engine/src/workflow-run-cancel.test.ts
+  h_46518a29d4dd91 67-70,75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9a9ea021a6ab6b0f7cf3bce7f860e1c46de293c7",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
