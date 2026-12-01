@@ -1,0 +1,25 @@
+packages/engine/src/clock-source.test.ts
+  s_0695541d6f18db::t_e8255d7af6a51f 13,120,123
+packages/engine/src/coordination.ts
+  s_0695541d6f18db::t_a6d50f95e3c98d 22,233
+packages/engine/src/credential-store.ts
+  s_0695541d6f18db::t_e89277aa9a69c3 11,379,387,397
+packages/engine/src/granola-http.ts
+  s_0695541d6f18db::t_53db65ef1377a0 88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7536ca7f6a663b72f7de9bba7de049f2b134a282",
+  "prompts": {},
+  "sessions": {
+    "s_0695541d6f18db": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a09ec1f9d8593d673",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
