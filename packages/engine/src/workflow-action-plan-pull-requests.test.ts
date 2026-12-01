@@ -12,6 +12,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
+import * as Struct from "effect/Struct";
 
 import { GitError } from "./git";
 import { githubSourceControlActionEntries } from "./github/provider";
@@ -234,12 +235,13 @@ describe("Workflow action plan", () => {
         lineage: { root: LineageId.make(keyOf(earlierIssue)), parent: null, hop: 0 },
       }),
     });
-    const commentStep = WorkflowActionPlanStep.make({
-      ...sourceStep("github.comment-on-this-pull-request"),
-      position: 1,
-      inputs: { comment: "Pushed the review fixes." },
-      writeKey: "write-1",
-    });
+    const commentStep = WorkflowActionPlanStep.make(
+      Struct.assign(sourceStep("github.comment-on-this-pull-request"), {
+        position: 1,
+        inputs: { comment: "Pushed the review fixes." },
+        writeKey: "write-1",
+      }),
+    );
     const initial = plan([sourceStep("github.push-to-this-pull-request"), commentStep]);
     const controlStoreArtifacts = workflowArtifactControlStoreLayer.pipe(
       Layer.provide(temporaryControlStoreLayer),

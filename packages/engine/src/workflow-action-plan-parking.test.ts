@@ -1,8 +1,14 @@
-import { WorkflowActionPlan, WorkflowActionPlanStep, WorkflowCatalogKey } from "@cogwork/contracts";
+import {
+  WorkflowActionPlan,
+  WorkflowActionPlanStep,
+  WorkflowActionTarget,
+  WorkflowCatalogKey,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
+import * as Struct from "effect/Struct";
 
 import { Coordination } from "./coordination";
 import { TriggerObservationStore } from "./trigger-observation-store";
@@ -29,10 +35,11 @@ describe("Workflow action plan", () => {
       const probe = yield* ActionPlanProbe;
       const store = yield* WorkflowActionPlanStore;
       const observationStore = yield* TriggerObservationStore;
-      const waiting = WorkflowActionPlan.make({
-        ...plan([step(0, "cogwork.wait-for-approval")]),
-        attempt: decodeRun("waiting-attempt"),
-      });
+      const waiting = WorkflowActionPlan.make(
+        Struct.assign(plan([step(0, "cogwork.wait-for-approval")]), {
+          attempt: decodeRun("waiting-attempt"),
+        }),
+      );
       const withdrawing = plan([step(0, "cogwork.withdraw-pending-approval")]);
       yield* store.create(waiting);
       yield* store.create(withdrawing);
@@ -51,10 +58,9 @@ describe("Workflow action plan", () => {
   it.effect("a completed stop clears the hand-off", () =>
     Effect.gen(function* () {
       const store = yield* WorkflowActionPlanStore;
-      const initial = WorkflowActionPlan.make({
-        ...plan([step(0, "cogwork.stop")]),
-        handOff: decodeNode("next"),
-      });
+      const initial = WorkflowActionPlan.make(
+        Struct.assign(plan([step(0, "cogwork.stop")]), { handOff: decodeNode("next") }),
+      );
       yield* store.create(initial);
 
       const result = yield* executeWorkflowActionPlan(initial, admission);
@@ -191,10 +197,11 @@ describe("Workflow action plan", () => {
   it.effect("parks before every write when the plan has no recognized Workspace", () =>
     Effect.gen(function* () {
       const probe = yield* ActionPlanProbe;
-      const missingWorkspace = WorkflowActionPlanStep.make({
-        ...step(1, "github.close-this-issue"),
-        target: { _tag: "NoWorkspace" },
-      });
+      const missingWorkspace = WorkflowActionPlanStep.make(
+        Struct.assign(step(1, "github.close-this-issue"), {
+          target: WorkflowActionTarget.cases.NoWorkspace.make({}),
+        }),
+      );
       const initial = plan([step(0, "github.comment-this-item", "first"), missingWorkspace]);
       yield* (yield* WorkflowActionPlanStore).create(initial);
 
@@ -224,17 +231,17 @@ describe("Workflow action plan", () => {
   it.effect("refuses an action whose frozen app does not match its entry", () =>
     Effect.gen(function* () {
       const probe = yield* ActionPlanProbe;
-      const mismatched = WorkflowActionPlanStep.make({
-        ...step(0, "github.close-this-issue"),
-        target: {
-          _tag: "CurrentIssue",
-          workspace: linearConfig.id,
-          app: linearConfig.issueTracker.type,
-          issueTracker: linearConfig.issueTracker,
-          repository: null,
-          issue: item,
-        },
-      });
+      const mismatched = WorkflowActionPlanStep.make(
+        Struct.assign(step(0, "github.close-this-issue"), {
+          target: WorkflowActionTarget.cases.CurrentIssue.make({
+            workspace: linearConfig.id,
+            app: linearConfig.issueTracker.type,
+            issueTracker: linearConfig.issueTracker,
+            repository: null,
+            issue: item,
+          }),
+        }),
+      );
       const initial = plan([mismatched]);
       yield* (yield* WorkflowActionPlanStore).create(initial);
 
