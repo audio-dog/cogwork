@@ -1,23 +1,13 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const reposDir = join(repoRoot, ".repos");
-const require = createRequire(join(repoRoot, "packages/engine/package.json"));
-
-const pinnedEffectTag = () => `effect@${require("effect/package.json").version}`;
 
 const REPOS = [
-  {
-    name: "effect",
-    remote: "https://github.com/Effect-TS/effect.git",
-    ref: pinnedEffectTag,
-    refIsBranch: true,
-  },
   { name: "opencode", remote: "https://github.com/anomalyco/opencode.git" },
   { name: "codex", remote: "https://github.com/openai/codex.git" },
   { name: "t3code", remote: "https://github.com/pingdotgg/t3code.git" },
@@ -35,20 +25,7 @@ const readMarker = (marker) => (existsSync(marker) ? readFileSync(marker, "utf8"
 
 // Reference repos stay on the commit they were vendored at, so cited file:line stays valid.
 // `--update` is the only way to move one forward.
-const resolveRef = ({ remote, ref }, current, update) => {
-  if (ref) return ref();
-  if (current && !update) return current;
-  return headSha(remote);
-};
-
-const cloneArgs = ({ remote, refIsBranch }, target, ref) => [
-  "clone",
-  "--depth",
-  "1",
-  ...(refIsBranch ? ["--branch", ref] : []),
-  remote,
-  target,
-];
+const resolveRef = ({ remote }, current, update) => (current && !update ? current : headSha(remote));
 
 const vendor = (update) => (repo) => {
   const target = join(reposDir, repo.name);
@@ -64,7 +41,7 @@ const vendor = (update) => (repo) => {
   console.log(`Vendoring ${repo.name} at ${ref} into .repos/${repo.name} …`);
   rmSync(target, { recursive: true, force: true });
   mkdirSync(reposDir, { recursive: true });
-  git(cloneArgs(repo, target, ref), { stdio: "inherit" });
+  git(["clone", "--depth", "1", repo.remote, target], { stdio: "inherit" });
   writeFileSync(marker, `${ref}\n`);
 };
 

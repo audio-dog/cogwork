@@ -179,14 +179,13 @@ then `yield*` the service directly.
 
 ## Sources
 
-- `.repos/effect/packages/effect/src/Context.ts`: the `Context.Service` overloads (explicit shape,
+- `node_modules/effect/src/Context.ts`: the `Context.Service` overloads (explicit shape,
   inferred from `make`) and `Context.Reference` for keys with defaults. `Context.Tag` and
   `Context.GenericTag` are absent on the pinned 4.1 release.
-- `.repos/effect/packages/effect/src/Layer.ts`: `effect`, `succeed`, `mergeAll`, `provide`,
+- `node_modules/effect/src/Layer.ts`: `effect`, `succeed`, `mergeAll`, `provide`,
   `provideMerge`, `unwrap`. `Layer.scoped` is absent; `Layer.effect` discharges `Scope`.
-- `.agents/skills/effect-ts/references/guide-layers.md`: definition styles and the composition cheat
-  sheet; notes that `Layer.effect` replaces the old `Layer.scoped`.
-- `.repos/effect/ai-docs/src/01_effect/03_services/20_layer-unwrap.ts` and
+- `node_modules/effect/ai-docs/src/01_effect/03_services/01_service.ts`: service definition styles.
+- `node_modules/effect/ai-docs/src/01_effect/03_services/20_layer-unwrap.ts` and
   `20_layer-composition.ts`: `Layer.unwrap` selection and narrow-vs-wide layer exposure. Version
   drift: ai-docs examples use `static readonly layer` on the class; this repo does not.
 - `.repos/biome-effect-linting-rules/rules/no-inline-runtime-provide.grit`: the provide-at-edges

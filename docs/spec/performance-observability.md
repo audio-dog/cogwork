@@ -73,7 +73,8 @@ The measurement instrument for both tracks (benchmarking research §recommendati
 3. **Scoring.** Counts first (events processed, SQLite inserts, IPC frames, bytes, drops) —
    machine-independent, CI-gateable. Timings second, compared locally only, with the hygiene
    rules: warm-up, ≥10 runs per side, compare distributions, no significance → no conclusion.
-   Effect's `runtimeperf` harness (`.repos/effect`) is the design to copy for base-vs-head runs.
+   Effect's `runtimeperf` harness
+   (https://github.com/Effect-TS/effect/tree/effect@4.1.4/packages/effect/runtimeperf) is the design to copy for base-vs-head runs.
 4. **Limits.** Replay does not exercise agent subprocesses or worktree IO; the in-situ gauges
    cover those. Renderer numbers during replay come from the Phase 1 gauges plus a DevTools
    Performance recording when needed.

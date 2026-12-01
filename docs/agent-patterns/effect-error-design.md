@@ -153,16 +153,15 @@ no `reason` enum with one value that nothing branches on, no `retryable` nobody 
 
 ## Sources
 
-- `.repos/effect/packages/effect/src/Schema.ts`: `TaggedError`, `Literals`, `optional`.
-  `Schema.TaggedErrorClass` is absent on the pinned 4.1 release — the older-beta name appears in opencode,
-  t3code, and `.agents/skills/effect-ts/references/guide-error-handling.md`; see the same warning in
-  `effect-schema-unions.md`.
-- `.repos/effect/packages/effect/src/Data.ts`: `TaggedError` (constructor excludes `_tag` from
+- `node_modules/effect/src/Schema.ts`: `TaggedError`, `Literals`, `optional`.
+  `Schema.TaggedErrorClass` is absent on the pinned 4.1 release — the older-beta name appears in opencode
+  and t3code; see the same warning in `effect-schema-unions.md`.
+- `node_modules/effect/src/Data.ts`: `TaggedError` (constructor excludes `_tag` from
   args), `Error` (no `_tag`, no `catchTag` support).
-- `.repos/effect/packages/effect/src/Effect.ts`: `catchTag`, `catchTags`.
-- `.repos/effect/packages/effect/src/sql/SqlError.ts`: Effect's own namespaced-identifier
-  convention. `.repos/effect/packages/platform/browser/src/Clipboard.ts`: a `Data.TaggedError`
-  exemplar in Effect's own platform code.
+- `node_modules/effect/src/Effect.ts`: `catchTag`, `catchTags`.
+- `node_modules/effect/src/sql/SqlError.ts`: Effect's own namespaced-identifier convention.
+- `https://github.com/Effect-TS/effect/blob/effect@4.1.4/packages/platform/browser/src/Clipboard.ts`:
+  a `Data.TaggedError` exemplar in Effect's own platform code.
 - `packages/contracts/src/issue-tracker.ts`: `IssueTrackerError` and
   `issueTrackerErrorIsPermanent`. `packages/contracts/GLOSSARY.md`: the binding `retryable`
   vocabulary.
