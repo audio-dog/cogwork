@@ -3,7 +3,6 @@ import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 
 import { type CheckRun, isFailing, latestFailingCheckAtMillis } from "../ci";
 import { providerWorkContext } from "../issue-tracker";
@@ -50,10 +49,10 @@ import {
   sourceControlTargetFor,
 } from "./source-control-target";
 
-const checksFailedKey = Schema.decodeSync(WorkflowCatalogKey)("github.pull-request-checks-failed");
-const conflictsKey = Schema.decodeSync(WorkflowCatalogKey)("github.pull-request-conflicts-with-base");
-const reviewCommentKey = Schema.decodeSync(WorkflowCatalogKey)("github.new-review-comment-from-person");
-const botFindingKey = Schema.decodeSync(WorkflowCatalogKey)("github.new-finding-from-bot");
+const checksFailedKey = WorkflowCatalogKey.make("github.pull-request-checks-failed");
+const conflictsKey = WorkflowCatalogKey.make("github.pull-request-conflicts-with-base");
+const reviewCommentKey = WorkflowCatalogKey.make("github.new-review-comment-from-person");
+const botFindingKey = WorkflowCatalogKey.make("github.new-finding-from-bot");
 
 export const githubPullRequestEntries = [
   triggerEntry(
@@ -256,6 +255,7 @@ const failedJobLogsOf = (
         Effect.orElseSucceed(() => null),
         Effect.map((excerpt) => [jobId, excerpt] as const),
       ),
+    { concurrency: 1 },
   ).pipe(Effect.map((entries): JobLogExcerpts => new Map(entries)));
 
 type ConflictStarts = ReadonlyMap<string, number | null>;
@@ -290,13 +290,16 @@ const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(
   now: number,
   conflictStarts: Ref.Ref<ConflictStarts>,
 ) {
-  const [checks, detail, issueComments, reviewComments, reviews] = yield* Effect.all([
-    client.listCheckRuns(target, pull.headSha),
-    client.getPull(target, pull.number),
-    client.listTriggerComments(target, pull.number),
-    client.listReviewComments(target, pull.number),
-    client.listReviews(target, pull.number),
-  ]);
+  const [checks, detail, issueComments, reviewComments, reviews] = yield* Effect.all(
+    [
+      client.listCheckRuns(target, pull.headSha),
+      client.getPull(target, pull.number),
+      client.listTriggerComments(target, pull.number),
+      client.listReviewComments(target, pull.number),
+      client.listReviews(target, pull.number),
+    ],
+    { concurrency: 1 },
+  );
   const feedback = feedbackOf(issueComments, reviewComments, reviews);
   const ref = itemRef(workspace, pull);
   const subject = providerSubject(pull.title, pull.url);
@@ -383,10 +386,10 @@ const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(
   });
   const events = [...conditionEvents, ...occurrenceEvents];
   if (events.length === 0) return events;
-  const [files, logs] = yield* Effect.all([
-    changedFilesOf(client, target, pull),
-    failedJobLogsOf(client, target, checks),
-  ]);
+  const [files, logs] = yield* Effect.all(
+    [changedFilesOf(client, target, pull), failedJobLogsOf(client, target, checks)],
+    { concurrency: 1 },
+  );
   const workContext = proseOf({ detail, checks, logs, reviews, files }, feedback);
   const pullRequest = {
     author: pull.authorLogin,
@@ -418,11 +421,14 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
       ? trustedPulls
       : trustedPulls.filter(({ updatedAtMillis }) => updatedAtMillis >= since);
   const [events, failures] = Arr.separate(
-    yield* Effect.forEach(pulls, (pull) =>
-      isolateProviderItemRead(
-        { source: "github", workspace: workspace.config.id, item: `pull request #${pull.number}` },
-        eventsForPull(client, target, workspace, selected, pull, now, conflictStarts),
-      ),
+    yield* Effect.forEach(
+      pulls,
+      (pull) =>
+        isolateProviderItemRead(
+          { source: "github", workspace: workspace.config.id, item: `pull request #${pull.number}` },
+          eventsForPull(client, target, workspace, selected, pull, now, conflictStarts),
+        ),
+      { concurrency: 1 },
     ),
   );
   return {
@@ -443,15 +449,18 @@ const read = Effect.fn("GitHubPullRequestTriggerSource.read")(function* (
 ) {
   const now = yield* Clock.currentTimeMillis;
   const state = yield* registry;
-  const reads = yield* Effect.forEach(state.workspaces, (workspace) =>
-    readWorkspace(
-      client,
-      checkpoint.cursors.get(workspace.config.id),
-      subscriptions,
-      workspace,
-      now,
-      conflictStarts,
-    ),
+  const reads = yield* Effect.forEach(
+    state.workspaces,
+    (workspace) =>
+      readWorkspace(
+        client,
+        checkpoint.cursors.get(workspace.config.id),
+        subscriptions,
+        workspace,
+        now,
+        conflictStarts,
+      ),
+    { concurrency: 1 },
   );
   const failures = reads.flatMap(({ failures }) => failures);
   yield* reportHealth?.(healthMessageOf(failures)) ?? Effect.void;

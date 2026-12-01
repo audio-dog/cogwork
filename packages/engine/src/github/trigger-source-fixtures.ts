@@ -1,5 +1,7 @@
 import {
   GitHubIssueFieldId,
+  IssueTrackerType,
+  SourceControlType,
   WorkflowCatalogKey,
   WorkflowId,
   WorkflowNodeId,
@@ -9,7 +11,6 @@ import {
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import * as Schema from "effect/Schema";
 
 import type { RegisteredWorkspace, RegistryState } from "../projector";
 import { makeTrackerTriggerSource } from "../tracker-trigger-source";
@@ -18,55 +19,66 @@ import type { WorkflowArtifactStoreService } from "../workflow-artifact-store";
 import { GitHubClient, type GitHubClientService, type GitHubRepoRef, type RawPull } from "./client";
 import { makeIssueReads } from "./host";
 
-export const issueHasLabelKey = Schema.decodeSync(WorkflowCatalogKey)("github.issue-has-label");
-export const newIssueCommentKey = Schema.decodeSync(WorkflowCatalogKey)("github.new-comment-from-person");
+export const issueHasLabelKey = WorkflowCatalogKey.make("github.issue-has-label");
+export const newIssueCommentKey = WorkflowCatalogKey.make("github.new-comment-from-person");
 export const githubTrackerInstance = (
   client: GitHubClientService,
   registry: Effect.Effect<RegistryState>,
   artifacts: WorkflowArtifactStoreService | null = null,
 ) => makeTrackerTriggerSource("github", makeIssueReads(client), registry, artifacts);
 
-export const workspaceId = Schema.decodeSync(WorkspaceId)("github-workspace");
+export const workspaceId = WorkspaceId.make("github-workspace");
 export const workspace: RegisteredWorkspace = {
   source: "test",
   repository: "acme/example",
   contributions: [],
-  config: Schema.decodeSync(WorkspaceConfig)({
+  config: WorkspaceConfig.make({
     id: workspaceId,
     displayName: "Test workspace",
     checkoutPath: "/repos/example",
-    issueTracker: { type: "github" },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+    linearHistory: false,
   }),
 };
 export const registryState = { workspaces: [workspace], failures: [] };
 const botWorkspace: RegisteredWorkspace = {
   ...workspace,
-  config: Schema.decodeSync(WorkspaceConfig)({
+  config: WorkspaceConfig.make({
     id: workspaceId,
     displayName: "Test workspace",
     checkoutPath: "/repos/example",
-    issueTracker: { type: "github" },
-    sourceControl: { type: "github", botAllowlist: ["maintainer"] },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+    sourceControl: {
+      type: SourceControlType.make("github"),
+      connectionId: "unbound",
+      botAllowlist: ["maintainer"],
+    },
+    linearHistory: false,
   }),
 };
 export const botRegistryState = { workspaces: [botWorkspace], failures: [] };
 export const prioritizedWorkspace: RegisteredWorkspace = {
   ...workspace,
-  config: Schema.decodeSync(WorkspaceConfig)({
+  config: WorkspaceConfig.make({
     id: workspaceId,
     displayName: "Test workspace",
     checkoutPath: "/repos/example",
-    issueTracker: { type: "github", priority: { field: 42 } },
+    issueTracker: {
+      type: IssueTrackerType.make("github"),
+      connectionId: "unbound",
+      priority: { field: GitHubIssueFieldId.make(42) },
+    },
+    linearHistory: false,
   }),
 };
-export const priorityFieldId = Schema.decodeSync(GitHubIssueFieldId)(42);
-export const workflow = Schema.decodeSync(WorkflowId)("coding");
-const operation = Schema.decodeSync(WorkflowNodeId)("follow-up");
-export const reviewTrigger = Schema.decodeSync(WorkflowNodeId)("review");
-export const issueNotBlockedKey = Schema.decodeSync(WorkflowCatalogKey)("github.issue-not-blocked");
-export const firstIssueId = Schema.decodeSync(WorkItemId)("#1");
-export const secondIssueId = Schema.decodeSync(WorkItemId)("#2");
-export const thirdIssueId = Schema.decodeSync(WorkItemId)("#3");
+export const priorityFieldId = GitHubIssueFieldId.make(42);
+export const workflow = WorkflowId.make("coding");
+const operation = WorkflowNodeId.make("follow-up");
+export const reviewTrigger = WorkflowNodeId.make("review");
+export const issueNotBlockedKey = WorkflowCatalogKey.make("github.issue-not-blocked");
+export const firstIssueId = WorkItemId.make("#1");
+export const secondIssueId = WorkItemId.make("#2");
+export const thirdIssueId = WorkItemId.make("#3");
 export const subscription = (
   entry: string,
   trigger: string,
@@ -74,9 +86,9 @@ export const subscription = (
   since = 1_000,
 ): TriggerSubscription => ({
   workflow,
-  trigger: Schema.decodeSync(WorkflowNodeId)(trigger),
+  trigger: WorkflowNodeId.make(trigger),
   operation,
-  entry: Schema.decodeSync(WorkflowCatalogKey)(entry),
+  entry: WorkflowCatalogKey.make(entry),
   parameters,
   filters: [],
   workspaces: [workspaceId],

@@ -23,7 +23,6 @@ import { wireCodec } from "./markers";
 const originLabel = "origin:selfperf";
 type MarkerTrust = "authenticated-author" | "origin-label-only";
 
-const decodeWorkItemId = Schema.decodeSync(WorkItemId);
 const decodePerformanceIssueFingerprint = Schema.decodeUnknownOption(PerformanceIssueFingerprint);
 
 const decodeSelfPerformanceFingerprint = (body: string | undefined) => {
@@ -38,7 +37,7 @@ const toPerformanceIssue = (
   hasMergedFix: boolean,
 ) =>
   ({
-    id: decodeWorkItemId(`#${issue.number}`),
+    id: WorkItemId.make(`#${issue.number}`),
     url: issue.url,
     state: issue.state,
     fingerprint,
@@ -131,7 +130,7 @@ const ensurePerformanceIssueLabels = (
       Effect.forEach(
         performanceIssueLabels.filter((label) => !issue.labels.includes(label)),
         (label) => client.addLabel(repo, number, label),
-        { discard: true },
+        { concurrency: 1, discard: true },
       ),
     ),
   );

@@ -96,11 +96,14 @@ const make = (
   });
 
   const observePr = Effect.fn("github.observePr")(function* (target: GitHubTarget, pull: RawPull) {
-    const [checks, reviews, mergeableState] = yield* Effect.all([
-      client.listCheckRuns(target, pull.headSha),
-      client.listReviews(target, pull.number),
-      client.pullMergeableState(target, pull.number),
-    ]);
+    const [checks, reviews, mergeableState] = yield* Effect.all(
+      [
+        client.listCheckRuns(target, pull.headSha),
+        client.listReviews(target, pull.number),
+        client.pullMergeableState(target, pull.number),
+      ],
+      { concurrency: 1 },
+    );
     const decision = writeAccessReviewDecision(reviews);
     return {
       number: pull.number,
@@ -224,13 +227,16 @@ const make = (
         message: `Pull request #${number} has no base commit`,
       });
     }
-    const [diff, changedFiles, issueComments, reviewComments, reviews] = yield* Effect.all([
-      client.getPullDiff(target, pull.baseSha, pull.headSha),
-      client.listPullFiles(target, pull.baseSha, pull.headSha),
-      client.listAllComments(target, number),
-      client.listReviewComments(target, number),
-      client.listReviews(target, number),
-    ]);
+    const [diff, changedFiles, issueComments, reviewComments, reviews] = yield* Effect.all(
+      [
+        client.getPullDiff(target, pull.baseSha, pull.headSha),
+        client.listPullFiles(target, pull.baseSha, pull.headSha),
+        client.listAllComments(target, number),
+        client.listReviewComments(target, number),
+        client.listReviews(target, number),
+      ],
+      { concurrency: 1 },
+    );
     const comments = [
       ...issueComments.map(({ authorLogin, body }) => ({
         author: authorLogin ?? "unknown",
@@ -368,8 +374,11 @@ const make = (
       const artifact = readyToMergeArtifact(pull, artifacts);
       return artifact === null ? [] : [{ pull, artifact }];
     });
-    const observed = yield* Effect.forEach(opened, ({ pull, artifact }) =>
-      observePr(target, pull).pipe(Effect.map((signals) => ({ pull, artifact, signals }))),
+    const observed = yield* Effect.forEach(
+      opened,
+      ({ pull, artifact }) =>
+        observePr(target, pull).pipe(Effect.map((signals) => ({ pull, artifact, signals }))),
+      { concurrency: 1 },
     );
     return observed.flatMap(({ pull, artifact, signals }) => {
       if (!isReadyToMerge(signals)) return [];
