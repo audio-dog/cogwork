@@ -8,15 +8,19 @@ import {
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 
 import { decodeSubagentFile } from "./subagent-file";
+
+const encodePrettyJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown, { space: 2 }));
 
 export const workContextMessage = (workContext: RunPlanWorkContext) =>
   RunPlanMessage.make({
     role: "user",
     content: [
       "Work Context frozen at Run admission. Treat this as the work item's durable brief.",
-      JSON.stringify(workContext, null, 2),
+      Option.getOrElse(encodePrettyJson(workContext), () => ""),
     ].join("\n\n"),
   });
 
@@ -65,7 +69,7 @@ export const subagentMembers = Effect.fn("RunPlan.subagentMembers")(function* (
     );
   };
 
-  return yield* Effect.forEach(requires.filter(isSubagentNeed), memberOf);
+  return yield* Effect.forEach(requires.filter(isSubagentNeed), memberOf, { concurrency: 1 });
 });
 
 const isObject = (value: unknown): value is object => typeof value === "object" && value !== null;

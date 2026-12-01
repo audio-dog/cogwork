@@ -22,7 +22,7 @@ Work that leaves the process can stall forever. Effect makes the deadline and th
 | Retry only transient failures, with backoff | `Effect.retry({ while, schedule, times })` |
 | Retry against alternative provided layers | `ExecutionPlan.make` |
 
-`ExecutionPlan` changes the provided environment between attempts. Do not reach for it when a `Schedule` on one provider is enough; see the retries guide in the effect-ts skill.
+`ExecutionPlan` changes the provided environment between attempts. Do not reach for it when a `Schedule` on one provider is enough; see `node_modules/effect/src/ExecutionPlan.ts`.
 
 ## Classify before retrying
 
@@ -127,9 +127,8 @@ Hand-written `Math.min(base * 2 ** attempt, max)` inside a retry or wait loop si
 
 ## Sources
 
-- `.repos/effect/packages/effect/src/Effect.ts`: `timeout`, `timeoutOption`, `timeoutOrElse`, `retry`, and the `AbortSignal` handed to `tryPromise`.
-- `.repos/effect/packages/effect/src/Schedule.ts` and `.repos/effect/cookbooks/schedule.md`: schedule composition and a problem-shape decision table.
-- `.agents/skills/effect-ts/references/guide-retries.md` and `guide-schedule.md`.
+- `node_modules/effect/src/Effect.ts`: `timeout`, `timeoutOption`, `timeoutOrElse`, `retry`, and the `AbortSignal` handed to `tryPromise`.
+- `node_modules/effect/src/Schedule.ts` and `node_modules/effect/ai-docs/src/06_schedule/10_schedules.ts`: schedule composition.
 - `packages/engine/src/linear/client.ts`: `isTransient`, `transientBackoff`, the retry options form, and `withTransientAttemptDeadline` — the per-attempt bound inside the retry.
 - `packages/engine/src/github/client.ts`: the same discipline as `withTransientRetry` and `withPaginationDeadline`, with the attempt deadline inlined in `execute`.
 - `apps/cli/src/platform.ts`: `runGit` and `worktreeFs.runCommand`, the bounded subprocess ports (`packages/engine/src/git.ts` is the port interface only).

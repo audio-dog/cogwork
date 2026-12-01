@@ -43,10 +43,13 @@ export const make = Effect.gen(function* () {
       onCancel: (cancellation: ManualCancellation) => Effect.Effect<void, never, R2> = () => Effect.void,
     ) =>
       Effect.uninterruptibleMask((restore) =>
-        Effect.all({
-          ready: Deferred.make<void>(),
-          manualCancellation: Deferred.make<ManualCancellation>(),
-        }).pipe(
+        Effect.all(
+          {
+            ready: Deferred.make<void>(),
+            manualCancellation: Deferred.make<ManualCancellation>(),
+          },
+          { concurrency: 1 },
+        ).pipe(
           Effect.flatMap(({ ready, manualCancellation }) =>
             FiberMap.run(
               fibers,

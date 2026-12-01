@@ -1,6 +1,7 @@
 import { ModelLevel, TrimmedNonEmptyString } from "@cogwork/contracts";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SchemaIssue from "effect/SchemaIssue";
 import { parse, YAMLParseError } from "yaml";
@@ -19,6 +20,7 @@ const SubagentFrontmatter = Schema.Struct({
 type SubagentFrontmatter = typeof SubagentFrontmatter.Type;
 
 const decodeFrontmatter = Schema.decodeUnknownEffect(SubagentFrontmatter);
+const encodeJsonString = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
 const frontmatterPattern = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)([\s\S]*)$/;
 
@@ -40,7 +42,7 @@ const rejections: ReadonlyArray<{
   {
     rejects: ({ frontmatter }) => !inheritsModel(frontmatter.model),
     reason: ({ frontmatter }) =>
-      `model ${JSON.stringify(frontmatter.model)} is a vendor model, not a Model level; write metadata.model-level (light, standard, or deep)`,
+      `model ${Option.getOrElse(encodeJsonString(frontmatter.model), () => "")} is a vendor model, not a Model level; write metadata.model-level (light, standard, or deep)`,
   },
   {
     rejects: ({ prompt }) => prompt.length === 0,

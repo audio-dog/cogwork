@@ -8,7 +8,7 @@ import * as Schema from "effect/Schema";
 
 import { subagentMembers } from "./run-plan";
 
-const need = Schema.decodeSync(NeedIdentity);
+const need = (identity: string) => NeedIdentity.make(identity);
 const RunPlanSubagents = Schema.Array(RunPlanSubagent);
 
 const subagent = (localName: string, file: string) =>

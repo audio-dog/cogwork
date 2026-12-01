@@ -123,11 +123,11 @@ The one smell: a bare `Effect.never` outside any scope, used as a lazy "keep the
 
 ## Sources
 
-- `.repos/effect/packages/effect/src/FiberMap.ts`: `make` is scoped, `run` replaces by key, `remove` interrupts, completed fibers self-remove.
-- `.repos/effect/packages/effect/src/FiberSet.ts`: `makeRuntimePromise` returns a context-preserving `(effect) => Promise`.
-- `.repos/effect/packages/effect/src/Effect.ts`: `forkChild`, `forkScoped`, `forkIn`, `forkDetach`; plain `fork` no longer exists in v4.
-- `.repos/effect/packages/effect/src/internal/effect.ts:1172`: `Effect.never` is `callback<never>(constVoid)` — suspended, interruptible, resource-free.
-- `.repos/effect/packages/effect/src/Layer.ts:2207`: `Layer.launch` is `scoped(andThen(build(self), never))`.
+- `node_modules/effect/src/FiberMap.ts`: `make` is scoped, `run` replaces by key, `remove` interrupts, completed fibers self-remove.
+- `node_modules/effect/src/FiberSet.ts`: `makeRuntimePromise` returns a context-preserving `(effect) => Promise`.
+- `node_modules/effect/src/Effect.ts`: `forkChild`, `forkScoped`, `forkIn`, `forkDetach`; plain `fork` no longer exists in v4.
+- `node_modules/effect/src/internal/effect.ts`: `Effect.never` is `callback<never>(constVoid)` — suspended, interruptible, resource-free.
+- `node_modules/effect/src/Layer.ts`: `Layer.launch` is `scoped(andThen(build(self), never))`.
 - `packages/engine/src/scheduler.ts`: `FiberSet` with `awaitEmpty`, `clear`, and interrupt-aware crash reporting — the in-repo exemplar.
 - `packages/engine/src/trigger-observation.ts`: one supervised `FiberMap` fiber per Trigger source, keyed by source id, restarted after a `SourceFailure` — the in-repo exemplar of this pattern's supervision section.
 - `packages/engine/src/run-control.ts`: the in-repo `FiberMap` registry keyed by run id (`cancel` must still read-and-interrupt in one atomic step, not `has` then `remove`).

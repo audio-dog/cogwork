@@ -22,11 +22,15 @@ add, change, review, or delete a test.
 
 ## Effect TS
 
-The Effect v4 repository is cloned to `.repos/effect` for reference.
-Use this to explore APIs, find usage examples, and understand implementations for Effect.
-When Effect v4 behavior or types are unclear, don't guess from Effect v3 memory —
-grep the real source in `.repos/effect` (e.g. `packages/effect/src`).
-The repo also contains agent-specific rules and guidance to follow in various markdown files.
+This repository uses the Effect Typescript library.
+
+Before writing any Effect code, first read `node_modules/effect/AGENTS.md`
+**completely**, and follow the links in the file when required.
+
+If you need to learn more about particular Effect apis and concepts that the
+guide doesn't cover, search through the source code in `node_modules/effect/src`.
+Do not guess Effect v4 behavior or types from Effect v3 memory.
+
 Before changing Effect code, read the applicable patterns in `docs/agent-patterns/`; the triggers:
 
 - `effect-control-flow.md` — branching on a success value or an expected typed failure; decode-error boundaries.
@@ -38,8 +42,6 @@ Before changing Effect code, read the applicable patterns in `docs/agent-pattern
 - `effect-error-design.md` — defining a new error type or adding a failure kind: `Schema.TaggedError` vs `Data.TaggedError`, `reason` and `retryable` fields.
 - `effect-observability.md` — logs, span attributes, metrics, telemetry wiring.
 - `effect-process-edges.md` — a process starts, a non-Effect host calls in, or a socket, subprocess, or emitter enters Effect.
-
-You must always invoke the /effect-ts skill when writing Effect code.
 
 ## Drizzle
 

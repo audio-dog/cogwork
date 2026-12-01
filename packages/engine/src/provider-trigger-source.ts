@@ -8,6 +8,7 @@ import {
 } from "@cogwork/contracts";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
@@ -47,7 +48,7 @@ export const triggerEntry = (
   triggerKind: TriggerEntry["triggerKind"],
   parameters: WorkflowCatalogEntry["parameters"],
 ): TriggerEntry => ({
-  key: Schema.decodeSync(WorkflowCatalogKey)(key),
+  key: WorkflowCatalogKey.make(key),
   name,
   kind: "trigger",
   triggerKind,
@@ -73,7 +74,7 @@ export interface ItemFilter<Item> {
 export const issueNotBlockedFilter = (system: "github" | "linear") =>
   ({
     entry: {
-      key: Schema.decodeSync(WorkflowCatalogKey)(`${system}.issue-not-blocked`),
+      key: WorkflowCatalogKey.make(`${system}.issue-not-blocked`),
       name: "Issue is not blocked",
       kind: "filter",
       system,
@@ -250,8 +251,11 @@ interface ProviderPollState<Cursor> extends ProviderPollCheckpoint<Cursor> {
 
 const batchSize = 50;
 
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+const jsonText = (value: unknown) => Option.getOrElse(encodeJson(value), () => String(value));
+
 const eventIdentity = (event: TriggerEvent) =>
-  `${keyOf(event.key)}:${event.entry}:${event.workspace}:${event.revision}:${JSON.stringify(event.target ?? null)}:${JSON.stringify(event.parameters ?? [])}`;
+  `${keyOf(event.key)}:${event.entry}:${event.workspace}:${event.revision}:${jsonText(event.target ?? null)}:${jsonText(event.parameters ?? [])}`;
 
 const uniqueEvents = (events: ReadonlyArray<TriggerEvent>) =>
   [...new Map(events.map((event) => [eventIdentity(event), event])).values()].sort(

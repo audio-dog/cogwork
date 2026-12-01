@@ -35,9 +35,10 @@ export interface CatalogModel {
   readonly name: string;
 }
 
-export class CatalogError extends Schema.TaggedError<CatalogError>()("CatalogError", {
-  message: Schema.String,
-}) {}
+export class CatalogError extends Schema.TaggedError<CatalogError, { readonly brand: unique symbol }>()(
+  "CatalogError",
+  { message: Schema.String },
+) {}
 
 export interface CatalogSource {
   readonly fetch: Effect.Effect<CatalogApi, CatalogError>;
@@ -116,11 +117,13 @@ export const httpSource = (
       Effect.mapError(() => new CatalogError({ message: "the model catalog returned an unexpected shape" })),
     );
   }).pipe(
-    Effect.timeout(catalogFetchDeadline),
-    Effect.catchTag(
-      "TimeoutError",
-      () => new CatalogError({ message: `the model catalog fetch timed out after ${catalogFetchDeadline}` }),
-    ),
+    Effect.timeoutOrElse({
+      duration: catalogFetchDeadline,
+      orElse: () =>
+        Effect.fail(
+          new CatalogError({ message: `the model catalog fetch timed out after ${catalogFetchDeadline}` }),
+        ),
+    }),
     Effect.withSpan("ModelCatalog.httpFetch"),
   ),
 });

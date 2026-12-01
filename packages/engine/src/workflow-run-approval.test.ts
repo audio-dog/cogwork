@@ -218,7 +218,7 @@ describe("WorkflowRun", () => {
         ({ event }) => event.type === "CUSTOM" && event.name === "workflow.plan-approved",
       );
       const approvalValue = approval?.event.type === "CUSTOM" ? approval.event.value : undefined;
-      assert.strictEqual(decodeDecisionValue(approvalValue).object.digest, approvedDigest);
+      assert.strictEqual((yield* decodeDecisionValue(approvalValue)).object.digest, approvedDigest);
       assert.isDefined(notification);
       if (!notification) return;
       yield* notifications.dismiss(notification.id);
@@ -433,7 +433,7 @@ describe("WorkflowRun", () => {
         ({ event }) => event.type === "CUSTOM" && event.name === "workflow.plan-rejected",
       );
       const rejectionValue = rejection?.event.type === "CUSTOM" ? rejection.event.value : undefined;
-      assert.deepInclude(decodeDecisionValue(rejectionValue).object, {
+      assert.deepInclude((yield* decodeDecisionValue(rejectionValue)).object, {
         note: "The source is no longer relevant",
       });
     }).pipe(Effect.provide(requirements), Effect.scoped),

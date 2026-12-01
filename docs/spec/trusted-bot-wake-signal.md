@@ -8,7 +8,7 @@ This plan is the *how*. The **Bot allowlist** entry in
 [`packages/contracts/GLOSSARY.md`](../../packages/contracts/GLOSSARY.md) is the *what*, and where the
 two disagree the glossary wins.
 
-Before writing code: invoke `/effect-ts`, and read `docs/agent-patterns/effect-schema-unions.md`
+Before writing code: read `node_modules/effect/AGENTS.md`, `docs/agent-patterns/effect-schema-unions.md`
 (the decode boundary in Step 1) and `docs/agent-patterns/effect-test-layers.md` (Step 4). Read
 `packages/engine/AGENTS.md` and `CODING_STANDARDS.md`.
 

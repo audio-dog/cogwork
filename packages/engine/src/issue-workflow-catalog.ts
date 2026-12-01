@@ -1,11 +1,11 @@
-import { WorkflowTemplate } from "@cogwork/contracts";
-import * as Schema from "effect/Schema";
+import { WorkflowCatalogKey, WorkflowNodeId, WorkflowTemplate } from "@cogwork/contracts";
 
 import { registeredActionRowsFor } from "./workflow-action-registry";
 import type { IssueTrackerApp } from "./workflow-actions-issue";
 import type { WorkflowCatalogContribution } from "./workflow-catalog";
 
-const decodeTemplate = Schema.decodeUnknownSync(WorkflowTemplate);
+const nodeId = (id: string) => WorkflowNodeId.make(id);
+const catalogKey = (key: string) => WorkflowCatalogKey.make(key);
 
 const trackerNames = {
   github: "GitHub",
@@ -38,8 +38,8 @@ const roleLabel = (system: "github" | "linear", role: string) =>
 
 const stalenessSweepTemplate = (system: "github" | "linear") => {
   const tracker = trackerNames[system];
-  return decodeTemplate({
-    id: `${system}-staleness-sweep`,
+  return WorkflowTemplate.make({
+    id: nodeId(`${system}-staleness-sweep`),
     name: `${tracker} staleness sweep`,
     description: "Review parked issues and keep, retire, or refresh each one.",
     document: {
@@ -47,8 +47,8 @@ const stalenessSweepTemplate = (system: "github" | "linear") => {
       workspaces: { _tag: "Every" },
       triggers: [
         {
-          id: "sweep",
-          entry: "schedule.sweep",
+          id: nodeId("sweep"),
+          entry: catalogKey("schedule.sweep"),
           parameters: [
             { id: "hour", value: "9" },
             { id: "minute", value: "0" },
@@ -57,12 +57,12 @@ const stalenessSweepTemplate = (system: "github" | "linear") => {
             { id: "state", value: "parked" },
             { id: "idle-days", value: "30" },
           ],
-          start: "judge",
+          start: nodeId("judge"),
         },
       ],
       operations: [
         {
-          id: "judge",
+          id: nodeId("judge"),
           name: "Judge",
           instructionPackage: null,
           instruction:
@@ -75,35 +75,35 @@ const stalenessSweepTemplate = (system: "github" | "linear") => {
           forEach: null,
           questions: [
             {
-              id: "verdict",
+              id: nodeId("verdict"),
               text: "What should happen to this issue?",
               choices: [
-                { id: "keep", name: "Keep" },
-                { id: "retire", name: "Retire" },
-                { id: "refresh", name: "Refresh" },
+                { id: nodeId("keep"), name: "Keep" },
+                { id: nodeId("retire"), name: "Retire" },
+                { id: nodeId("refresh"), name: "Refresh" },
               ],
             },
           ],
           transitions: [
             {
-              when: [{ question: "verdict", choice: "keep" }],
-              actions: [{ entry: "cogwork.stop", parameters: [] }],
+              when: [{ question: nodeId("verdict"), choice: nodeId("keep") }],
+              actions: [{ entry: catalogKey("cogwork.stop"), parameters: [] }],
               handOff: null,
             },
             {
-              when: [{ question: "verdict", choice: "retire" }],
+              when: [{ question: nodeId("verdict"), choice: nodeId("retire") }],
               actions: [
-                { entry: "cogwork.wait-for-approval", parameters: [] },
-                { entry: `${system}.comment-this-item`, parameters: [] },
-                { entry: `${system}.close-this-issue`, parameters: [] },
+                { entry: catalogKey("cogwork.wait-for-approval"), parameters: [] },
+                { entry: catalogKey(`${system}.comment-this-item`), parameters: [] },
+                { entry: catalogKey(`${system}.close-this-issue`), parameters: [] },
               ],
               handOff: null,
             },
             {
-              when: [{ question: "verdict", choice: "refresh" }],
+              when: [{ question: nodeId("verdict"), choice: nodeId("refresh") }],
               actions: [
                 {
-                  entry: `${system}.add-label`,
+                  entry: catalogKey(`${system}.add-label`),
                   parameters: [{ id: "label", value: triageLabels[system] }],
                 },
               ],
@@ -122,8 +122,8 @@ const stalenessSweepTemplate = (system: "github" | "linear") => {
 
 const granolaIssueTemplate = (system: "github" | "linear") => {
   const tracker = trackerNames[system];
-  return decodeTemplate({
-    id: `granola-to-${system}-issue`,
+  return WorkflowTemplate.make({
+    id: nodeId(`granola-to-${system}-issue`),
     name: `Granola → ${tracker} Issue`,
     description: `Turn commitments from a completed Granola note into ${tracker} issues or comments.`,
     document: {
@@ -131,15 +131,15 @@ const granolaIssueTemplate = (system: "github" | "linear") => {
       workspaces: { _tag: "Every" },
       triggers: [
         {
-          id: "note-generated",
-          entry: "granola.note-generated",
+          id: nodeId("note-generated"),
+          entry: catalogKey("granola.note-generated"),
           parameters: [],
-          start: "extract",
+          start: nodeId("extract"),
         },
       ],
       operations: [
         {
-          id: "extract",
+          id: nodeId("extract"),
           name: "Extract",
           instructionPackage: null,
           instruction:
@@ -152,34 +152,34 @@ const granolaIssueTemplate = (system: "github" | "linear") => {
           forEach: "commitment",
           questions: [
             {
-              id: "match",
+              id: nodeId("match"),
               text: "How does this commitment relate to an existing issue?",
               choices: [
-                { id: "new", name: "New" },
-                { id: "duplicate", name: "Duplicate" },
-                { id: "related", name: "Related" },
+                { id: nodeId("new"), name: "New" },
+                { id: nodeId("duplicate"), name: "Duplicate" },
+                { id: nodeId("related"), name: "Related" },
               ],
             },
           ],
           transitions: [
             {
-              when: [{ question: "match", choice: "new" }],
+              when: [{ question: nodeId("match"), choice: nodeId("new") }],
               actions: [
                 {
-                  entry: `${system}.create-issue`,
+                  entry: catalogKey(`${system}.create-issue`),
                   parameters: [{ id: "label", value: triageLabels[system] }],
                 },
               ],
               handOff: null,
             },
             {
-              when: [{ question: "match", choice: "duplicate" }],
-              actions: [{ entry: `${system}.comment-issue`, parameters: [] }],
+              when: [{ question: nodeId("match"), choice: nodeId("duplicate") }],
+              actions: [{ entry: catalogKey(`${system}.comment-issue`), parameters: [] }],
               handOff: null,
             },
             {
-              when: [{ question: "match", choice: "related" }],
-              actions: [{ entry: `${system}.comment-issue`, parameters: [] }],
+              when: [{ question: nodeId("match"), choice: nodeId("related") }],
+              actions: [{ entry: catalogKey(`${system}.comment-issue`), parameters: [] }],
               handOff: null,
             },
           ],
@@ -194,7 +194,7 @@ const codingPipelineTemplate = (system: "github" | "linear") => {
   const tracker = trackerNames[system];
   const issueTrigger = `${system}.issue-has-label`;
   const issueCommentTrigger = `${system}.new-comment-from-person`;
-  const trackerAction = (id: string) => `${system}.${id}`;
+  const trackerAction = (id: string) => catalogKey(`${system}.${id}`);
   const labelAction = (role: string) => ({
     entry: trackerAction("add-label"),
     parameters: [{ id: "label", value: roleLabel(system, role) }],
@@ -206,15 +206,18 @@ const codingPipelineTemplate = (system: "github" | "linear") => {
   };
   const triageTransition = (
     role: string,
-    trailingActions: ReadonlyArray<{ readonly entry: string; readonly parameters: ReadonlyArray<never> }>,
+    trailingActions: ReadonlyArray<{
+      readonly entry: WorkflowCatalogKey;
+      readonly parameters: ReadonlyArray<never>;
+    }>,
   ) => ({
-    when: [{ question: "role", choice: role }],
+    when: [{ question: nodeId("role"), choice: nodeId(role) }],
     actions: [commentAction, labelAction(role), removeTriageLabel, ...trailingActions],
     handOff: null,
   });
-  const handToMe = { entry: "cogwork.hand-to-me", parameters: [] };
-  return decodeTemplate({
-    id: `${system}-coding-pipeline`,
+  const handToMe = { entry: catalogKey("cogwork.hand-to-me"), parameters: [] };
+  return WorkflowTemplate.make({
+    id: nodeId(`${system}-coding-pipeline`),
     name: `${tracker} coding pipeline`,
     description: `Triage ${tracker} issues, implement ready work, and follow up on pull requests.`,
     document: {
@@ -222,52 +225,52 @@ const codingPipelineTemplate = (system: "github" | "linear") => {
       workspaces: { _tag: "Every" },
       triggers: [
         {
-          id: "needs-triage",
-          entry: issueTrigger,
+          id: nodeId("needs-triage"),
+          entry: catalogKey(issueTrigger),
           parameters: [{ id: "label", value: roleLabel(system, "needs-triage") }],
-          start: "triage",
+          start: nodeId("triage"),
         },
         {
-          id: "ready-for-agent",
-          entry: issueTrigger,
+          id: nodeId("ready-for-agent"),
+          entry: catalogKey(issueTrigger),
           parameters: [{ id: "label", value: roleLabel(system, "ready-for-agent") }],
-          filters: [{ entry: `${system}.issue-not-blocked` }],
-          start: "implement",
+          filters: [{ entry: catalogKey(`${system}.issue-not-blocked`) }],
+          start: nodeId("implement"),
         },
         {
-          id: "needs-info-comment",
-          entry: issueCommentTrigger,
+          id: nodeId("needs-info-comment"),
+          entry: catalogKey(issueCommentTrigger),
           parameters: [{ id: "label", value: roleLabel(system, "needs-info") }],
-          start: "triage",
+          start: nodeId("triage"),
         },
         {
-          id: "checks-failed",
-          entry: "github.pull-request-checks-failed",
+          id: nodeId("checks-failed"),
+          entry: catalogKey("github.pull-request-checks-failed"),
           parameters: [],
-          start: "follow-up",
+          start: nodeId("follow-up"),
         },
         {
-          id: "base-conflict",
-          entry: "github.pull-request-conflicts-with-base",
+          id: nodeId("base-conflict"),
+          entry: catalogKey("github.pull-request-conflicts-with-base"),
           parameters: [],
-          start: "follow-up",
+          start: nodeId("follow-up"),
         },
         {
-          id: "review-comment",
-          entry: "github.new-review-comment-from-person",
+          id: nodeId("review-comment"),
+          entry: catalogKey("github.new-review-comment-from-person"),
           parameters: [],
-          start: "follow-up",
+          start: nodeId("follow-up"),
         },
         {
-          id: "bot-finding",
-          entry: "github.new-finding-from-bot",
+          id: nodeId("bot-finding"),
+          entry: catalogKey("github.new-finding-from-bot"),
           parameters: [{ id: "bot", value: "cursor[bot]" }],
-          start: "follow-up",
+          start: nodeId("follow-up"),
         },
       ],
       operations: [
         {
-          id: "triage",
+          id: nodeId("triage"),
           name: "Triage",
           instructionPackage: "triage-agent",
           instruction: "",
@@ -279,13 +282,13 @@ const codingPipelineTemplate = (system: "github" | "linear") => {
           forEach: null,
           questions: [
             {
-              id: "role",
+              id: nodeId("role"),
               text: "What should happen next?",
               choices: [
-                { id: "ready-for-agent", name: "Ready for agent" },
-                { id: "needs-info", name: "Needs info" },
-                { id: "ready-for-human", name: "Ready for human" },
-                { id: "wontfix", name: "Won't fix" },
+                { id: nodeId("ready-for-agent"), name: "Ready for agent" },
+                { id: nodeId("needs-info"), name: "Needs info" },
+                { id: nodeId("ready-for-human"), name: "Ready for human" },
+                { id: nodeId("wontfix"), name: "Won't fix" },
               ],
             },
           ],
@@ -298,7 +301,7 @@ const codingPipelineTemplate = (system: "github" | "linear") => {
           hints: [],
         },
         {
-          id: "implement",
+          id: nodeId("implement"),
           name: "Implement",
           instructionPackage: "implement-agent",
           instruction: "",
@@ -312,14 +315,14 @@ const codingPipelineTemplate = (system: "github" | "linear") => {
           transitions: [
             {
               when: [],
-              actions: [{ entry: "github.open-pull-request", parameters: [] }],
+              actions: [{ entry: catalogKey("github.open-pull-request"), parameters: [] }],
               handOff: null,
             },
           ],
           hints: [],
         },
         {
-          id: "follow-up",
+          id: nodeId("follow-up"),
           name: "Follow-up",
           instructionPackage: "follow-up-agent",
           instruction: "",
@@ -331,23 +334,23 @@ const codingPipelineTemplate = (system: "github" | "linear") => {
           forEach: null,
           questions: [
             {
-              id: "reply",
+              id: nodeId("reply"),
               text: "Should this follow-up add a comment?",
               choices: [
-                { id: "yes", name: "Yes" },
-                { id: "no", name: "No" },
+                { id: nodeId("yes"), name: "Yes" },
+                { id: nodeId("no"), name: "No" },
               ],
             },
           ],
           transitions: [
             {
               when: [],
-              actions: [{ entry: "github.push-to-this-pull-request", parameters: [] }],
+              actions: [{ entry: catalogKey("github.push-to-this-pull-request"), parameters: [] }],
               handOff: null,
             },
             {
-              when: [{ question: "reply", choice: "yes" }],
-              actions: [{ entry: "github.comment-on-this-pull-request", parameters: [] }],
+              when: [{ question: nodeId("reply"), choice: nodeId("yes") }],
+              actions: [{ entry: catalogKey("github.comment-on-this-pull-request"), parameters: [] }],
               handOff: null,
             },
           ],

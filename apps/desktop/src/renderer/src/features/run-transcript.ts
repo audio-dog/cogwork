@@ -10,6 +10,8 @@ import {
   RiTerminalBoxLine,
   RiTestTubeLine,
 } from "@remixicon/react";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 import type { ComponentType } from "react";
 
 import type { SubagentCard, TranscriptEntry } from "./run-activity";
@@ -23,13 +25,10 @@ import type { SubagentCard, TranscriptEntry } from "./run-activity";
  * `{changes:[{path, kind}]}` instead of a command.
  */
 
-const parseJson = (value: string): unknown => {
-  try {
-    return JSON.parse(value);
-  } catch {
-    return null;
-  }
-};
+const decodeJson = Schema.decodeOption(Schema.fromJsonString(Schema.Unknown));
+const encodePrettyJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown, { space: 2 }));
+
+const parseJson = (value: string) => Option.getOrNull(decodeJson(value));
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
@@ -96,7 +95,9 @@ const shellResult = (content: string | null) => {
   const exitCode = typeof value.exit_code === "number" ? value.exit_code : 0;
   const failed = exitCode !== 0 || asString(value.status) === "failed";
   const output =
-    "aggregated_output" in value ? asString(value.aggregated_output) : JSON.stringify(value, null, 2);
+    "aggregated_output" in value
+      ? asString(value.aggregated_output)
+      : Option.getOrElse(encodePrettyJson(value), () => content);
   return { ...clip(output), failed };
 };
 

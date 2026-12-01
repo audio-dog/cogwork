@@ -282,8 +282,10 @@ export const make = Effect.fn("PerformanceRegressionSensor.make")(function* (
   const observeSignals = Effect.fn("PerformanceRegressionSensor.observeSignals")(function* (
     snapshot: PerformanceHealthSnapshot,
   ) {
-    const results = yield* Effect.forEach(healthSignalReadings(snapshot), (healthSignal) =>
-      Effect.result(observeHealthSignal(healthSignal, snapshot.sampledAtMillis)),
+    const results = yield* Effect.forEach(
+      healthSignalReadings(snapshot),
+      (healthSignal) => Effect.result(observeHealthSignal(healthSignal, snapshot.sampledAtMillis)),
+      { concurrency: 1 },
     );
     const failure = results.find(Result.isFailure);
     if (failure) return yield* failure.failure;

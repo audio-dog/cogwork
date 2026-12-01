@@ -1,4 +1,5 @@
 import { useIntervalEffect } from "@react-hookz/web";
+import * as DateTime from "effect/DateTime";
 import { useState } from "react";
 
 /**
@@ -6,7 +7,7 @@ import { useState } from "react";
  * time on a running run) keep ticking without a per-component `setInterval`.
  */
 export function useNow(intervalMs = 1000): number {
-  const [now, setNow] = useState(() => Date.now());
-  useIntervalEffect(() => setNow(Date.now()), intervalMs);
+  const [now, setNow] = useState(() => DateTime.nowUnsafe().epochMilliseconds);
+  useIntervalEffect(() => setNow(DateTime.nowUnsafe().epochMilliseconds), intervalMs);
   return now;
 }

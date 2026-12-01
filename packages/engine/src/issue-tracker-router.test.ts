@@ -10,26 +10,30 @@ import { routedLayer } from "./issue-tracker-router";
 import { LinearClient } from "./linear/client";
 import type { RegisteredWorkspace } from "./projector";
 
-const id = Schema.decodeSync(WorkItemId);
+const id = (value: string) => WorkItemId.make(value);
 
 const workspaceOf = (
   workspaceId: string,
   issueTracker: (typeof WorkspaceConfig.Encoded)["issueTracker"],
   repository?: string,
-): RegisteredWorkspace => ({
-  source: `${workspaceId}.workspace.ts`,
-  contributions: [],
-  ...(repository ? { repository } : {}),
-  config: Schema.decodeSync(WorkspaceConfig)({
+) =>
+  Schema.decodeEffect(WorkspaceConfig)({
     id: workspaceId,
     displayName: workspaceId,
     checkoutPath: `/repos/${workspaceId}`,
     issueTracker,
-  }),
-});
+  }).pipe(
+    Effect.map((config): RegisteredWorkspace => ({
+      source: `${workspaceId}.workspace.ts`,
+      contributions: [],
+      ...(repository ? { repository } : {}),
+      config,
+    })),
+  );
 
-const githubWorkspace = workspaceOf("gh", { type: "github", priority: { field: 42 } }, "acme/example");
-const linearWorkspace = workspaceOf("lin", { type: "linear", teams: ["AUD"] });
+const githubWorkspaceOf = () =>
+  workspaceOf("gh", { type: "github", priority: { field: 42 } }, "acme/example");
+const linearWorkspaceOf = () => workspaceOf("lin", { type: "linear", teams: ["AUD"] });
 
 const githubIssue = (number: number, isPullRequest = false): RawIssue => ({
   nodeId: `node-${number}`,
@@ -78,8 +82,7 @@ const githubClient = Layer.mock(GitHubClient, {
         createdAtMillis: 1_500,
       },
     ]),
-  listPriorityFields: () =>
-    Effect.succeed([{ id: Schema.decodeSync(GitHubIssueFieldId)(42), name: "Priority" }]),
+  listPriorityFields: () => Effect.succeed([{ id: GitHubIssueFieldId.make(42), name: "Priority" }]),
   listIssueFieldValues: () => Effect.succeed(new Map([[1, new Map([[42, "Urgent"]])]])),
 });
 
@@ -127,6 +130,7 @@ const trackerLayer = routedLayer.pipe(Layer.provide([githubClient, linearClient]
 describe("routed issue tracker reads", () => {
   it.effect("observes open GitHub issues with the configured priority field", () =>
     Effect.gen(function* () {
+      const githubWorkspace = yield* githubWorkspaceOf();
       const tracker = yield* IssueTracker;
       const items = yield* tracker.observe(githubWorkspace);
       assert.deepStrictEqual(
@@ -152,6 +156,7 @@ describe("routed issue tracker reads", () => {
 
   it.effect("reads GitHub prose and assignees for one issue", () =>
     Effect.gen(function* () {
+      const githubWorkspace = yield* githubWorkspaceOf();
       const tracker = yield* IssueTracker;
       const prose = yield* tracker.readProse(githubWorkspace, id("#1"));
       const assignees = yield* tracker.assignees(githubWorkspace, id("#1"));
@@ -166,6 +171,7 @@ describe("routed issue tracker reads", () => {
 
   it.effect("observes Linear issues and reads their prose and assignees", () =>
     Effect.gen(function* () {
+      const linearWorkspace = yield* linearWorkspaceOf();
       const tracker = yield* IssueTracker;
       const items = yield* tracker.observe(linearWorkspace);
       const prose = yield* tracker.readProse(linearWorkspace, id("AUD-7"));
@@ -181,6 +187,7 @@ describe("routed issue tracker reads", () => {
 
   it.effect("lists GitHub issues changed since a cursor through the observe listing", () =>
     Effect.gen(function* () {
+      const githubWorkspace = yield* githubWorkspaceOf();
       const tracker = yield* IssueTracker;
       const observed = yield* tracker.observe(githubWorkspace);
       const changed = yield* tracker.openItemsChangedSince(githubWorkspace, () => 5_000);
@@ -217,6 +224,7 @@ describe("routed issue tracker reads", () => {
 
   it.effect("reads GitHub label history, trigger prose, and labels", () =>
     Effect.gen(function* () {
+      const githubWorkspace = yield* githubWorkspaceOf();
       const tracker = yield* IssueTracker;
       const appliedAt = yield* tracker.labelAppliedAt(githubWorkspace, id("#1"), "needs-triage");
       const neverApplied = yield* tracker.labelAppliedAt(githubWorkspace, id("#1"), "wontfix");
@@ -243,6 +251,7 @@ describe("routed issue tracker reads", () => {
 
   it.effect("lists Linear issues changed since a cursor and reads label history, prose, and labels", () =>
     Effect.gen(function* () {
+      const linearWorkspace = yield* linearWorkspaceOf();
       const tracker = yield* IssueTracker;
       const changed = yield* tracker.openItemsChangedSince(linearWorkspace, () => 3_000);
       const appliedAt = yield* tracker.labelAppliedAt(linearWorkspace, id("AUD-7"), "needs-triage");
@@ -288,6 +297,8 @@ describe("routed issue tracker reads", () => {
 describe("routed park notice deletes", () => {
   it.effect("deletes the park notices through the tracker of each workspace", () =>
     Effect.gen(function* () {
+      const githubWorkspace = yield* githubWorkspaceOf();
+      const linearWorkspace = yield* linearWorkspaceOf();
       const deleted: Array<string> = [];
       const parkNotice = (marker: string) => `Cogwork stopped work.\n\n${marker}`;
       const tracker = yield* IssueTracker.pipe(

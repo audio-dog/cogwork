@@ -1,6 +1,5 @@
-import { type AgUiEvent, DaemonEvent, type RunActivity } from "@cogwork/contracts";
+import { type AgUiEvent, RunActivity, RunId, WorkItemId, WorkspaceId } from "@cogwork/contracts";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import * as Schema from "effect/Schema";
 import { describe, expect, it, vi } from "vitest";
 
 import {
@@ -13,31 +12,26 @@ import {
   type RunPreviewState,
 } from "./run-activity";
 
-const decodeEvent = Schema.decodeUnknownSync(DaemonEvent);
-const event = (value: Record<string, unknown>) => decodeEvent({ ...value, emittedAtMillis: 0 });
-
 const activity = (
   runId: string,
   seq: number,
   agui: AgUiEvent & { type: string },
   messageId: string | null = null,
-) => {
-  const decoded = event({
-    _tag: "RunActivity",
-    activity: {
-      runId,
-      workspace: "acme",
-      workItem: "1",
-      operation: "implement",
-      seq,
-      atMillis: seq,
-      correlation: { threadId: null, messageId, toolCallId: agui.toolCallId ?? null },
-      event: agui,
+) =>
+  RunActivity.make({
+    runId: RunId.make(runId),
+    workspace: WorkspaceId.make("acme"),
+    workItem: WorkItemId.make("1"),
+    operation: "implement",
+    seq,
+    atMillis: seq,
+    correlation: {
+      threadId: null,
+      messageId,
+      toolCallId: typeof agui.toolCallId === "string" ? agui.toolCallId : null,
     },
+    event: agui,
   });
-  if (!DaemonEvent.guards.RunActivity(decoded)) throw new Error("Expected run activity");
-  return decoded.activity;
-};
 
 const runActivity = (seq: number, agui: AgUiEvent & { type: string }) => activity("run-1", seq, agui);
 

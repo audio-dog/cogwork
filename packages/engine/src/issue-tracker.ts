@@ -2,7 +2,7 @@ import {
   IssueTrackerError,
   linearTeams,
   type Priority,
-  type RunPlanWorkContextProse,
+  RunPlanWorkContextProse,
   type WorkflowActionArtifact,
   type WorkflowActionOrigin,
   type WorkItemId,
@@ -167,7 +167,7 @@ const emptyRead = <A>(value: A) =>
     return value;
   });
 
-const emptyProse: RunPlanWorkContextProse = { body: "", comments: [] };
+const emptyProse = RunPlanWorkContextProse.make({ body: "", comments: [] });
 const emptyTriggerProse: TrackerProse = { body: "", comments: [] };
 
 export const makeEmpty = Effect.succeed({

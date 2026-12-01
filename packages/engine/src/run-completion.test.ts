@@ -6,6 +6,7 @@ import {
   WorkItemKey,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
 import { fold } from "./coordination";
@@ -122,22 +123,24 @@ describe("stuckCompletion", () => {
 });
 
 describe("fanOutCompletion", () => {
-  it("admits one child per element in order and records a succeeded attempt", () => {
-    const element = (summary: string): WorkflowOperationElement => ({ summary, answers: {}, inputs: {} });
-    const run = Schema.decodeSync(RunId)("run-1");
-    const parent = WorkItemKey.make("schedule:daily-summary:1000");
-    const { settle, attempt, route } = fanOutCompletion(admission, run, [
-      element("first"),
-      element("second"),
-    ]);
+  it.effect("admits one child per element in order and records a succeeded attempt", () =>
+    Effect.gen(function* () {
+      const element = (summary: string): WorkflowOperationElement => ({ summary, answers: {}, inputs: {} });
+      const run = RunId.make("run-1");
+      const parent = WorkItemKey.make("schedule:daily-summary:1000");
+      const { settle, attempt, route } = yield* fanOutCompletion(admission, run, [
+        element("first"),
+        element("second"),
+      ]);
 
-    assert.deepStrictEqual({ settle, attempt }, { settle: "succeeded", attempt: { outcome: "succeeded" } });
-    assert.deepStrictEqual(
-      route.children.map((child) => [child.admission.event.key, child.element.summary]),
-      [
-        [{ _tag: "FanOutChild", parent, run, position: 0 }, "first"],
-        [{ _tag: "FanOutChild", parent, run, position: 1 }, "second"],
-      ],
-    );
-  });
+      assert.deepStrictEqual({ settle, attempt }, { settle: "succeeded", attempt: { outcome: "succeeded" } });
+      assert.deepStrictEqual(
+        route.children.map((child) => [child.admission.event.key, child.element.summary]),
+        [
+          [{ _tag: "FanOutChild", parent, run, position: 0 }, "first"],
+          [{ _tag: "FanOutChild", parent, run, position: 1 }, "second"],
+        ],
+      );
+    }),
+  );
 });

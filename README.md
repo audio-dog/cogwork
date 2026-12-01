@@ -39,14 +39,14 @@ From the repository root:
 
 ```bash
 pnpm install
-pnpm vendor effect
+pnpm vendor
 pnpm typecheck
 pnpm build
 pnpm test
 pnpm format-and-lint
 ```
 
-`pnpm vendor effect` hydrates `.repos/effect` with the Effect source version installed by this
-workspace. The ignored reference checkout lets agents and people inspect the exact API locally.
-Re-running the command is safe: it does nothing when the checkout already matches and refreshes it
-when the dependency changes.
+`pnpm vendor` clones the reference repositories into the ignored `.repos/` directory, so agents and
+people can compare patterns locally. Each checkout stays on the commit it was cloned at, and
+`pnpm vendor --update` moves it forward. Effect guidance and source come from the installed `effect`
+package: start at `node_modules/effect/AGENTS.md`.

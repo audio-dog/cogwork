@@ -123,7 +123,7 @@ const processHealthUpdates = (sample: ProcessHealthSample) =>
 export const recordProcessHealth = Effect.fn("PerformanceMetrics.recordProcessHealth")(function* (
   sample: ProcessHealthSample,
 ) {
-  yield* Effect.all(processHealthUpdates(sample), { discard: true });
+  yield* Effect.all(processHealthUpdates(sample), { discard: true, concurrency: 1 });
 });
 
 const nanosecondsToMillis = (nanoseconds: number) =>
