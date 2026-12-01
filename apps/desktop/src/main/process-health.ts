@@ -1,6 +1,7 @@
 import { monitorEventLoopDelay, performance } from "node:perf_hooks";
 
 import type { MainProcessHealthSample } from "@cogwork/contracts";
+import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as MutableRef from "effect/MutableRef";
 
@@ -20,12 +21,12 @@ const increment = (counts: MutableRef.MutableRef<FrameCounts>, key: keyof FrameC
 
 const finite = (value: number) => (Number.isFinite(value) ? value : 0);
 
-export const makeMainProcessHealth = () => {
+const mainProcessHealthSince = (startedAtMillis: number) => {
   const delay = monitorEventLoopDelay({ resolution: 20 });
   const counts = MutableRef.make<FrameCounts>({ toRenderer: 0, toDaemon: 0 });
   const previousElu = MutableRef.make(performance.eventLoopUtilization());
   const baseline = MutableRef.make<FrameBaseline>({
-    sampledAtMillis: Date.now(),
+    sampledAtMillis: startedAtMillis,
     toRenderer: 0,
     toDaemon: 0,
   });
@@ -35,7 +36,7 @@ export const makeMainProcessHealth = () => {
     recordToRenderer: () => increment(counts, "toRenderer"),
     recordToDaemon: () => increment(counts, "toDaemon"),
     sample: Effect.gen(function* () {
-      const sampledAtMillis = Date.now();
+      const sampledAtMillis = yield* Clock.currentTimeMillis;
       const currentCounts = MutableRef.get(counts);
       const previousCounts = MutableRef.getAndSet(baseline, { sampledAtMillis, ...currentCounts });
       const elapsedMillis = sampledAtMillis - previousCounts.sampledAtMillis;
@@ -69,3 +70,7 @@ export const makeMainProcessHealth = () => {
     close: Effect.sync(() => delay.disable()),
   } as const;
 };
+
+export type MainProcessHealth = ReturnType<typeof mainProcessHealthSince>;
+
+export const makeMainProcessHealth = Effect.map(Clock.currentTimeMillis, mainProcessHealthSince);
