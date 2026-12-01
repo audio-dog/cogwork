@@ -11,7 +11,14 @@ import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { make } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
-import { event, lineage, record, subscription, workflowService } from "./trigger-observation-fixtures";
+import {
+  event,
+  lineage,
+  observationServicesLayer,
+  record,
+  subscription,
+  workflowService,
+} from "./trigger-observation-fixtures";
 import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
 import { TriggerSources } from "./trigger-source";
 import { Workflows } from "./workflow";
@@ -48,6 +55,7 @@ describe("TriggerObservation", () => {
         observe: unused,
       };
       const observation = yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true)))),
         Effect.provideService(Coordination, makeCoordination(authority, authority)),
         Effect.provideService(TriggerSources, []),

@@ -8,6 +8,7 @@ import {
 } from "@cogwork/ui/components/input-group";
 import { RiAddLine, RiSubtractLine } from "@remixicon/react";
 import { createFileRoute } from "@tanstack/react-router";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useState } from "react";
 
 import { SettingRow, SettingsSection, SubSectionCard } from "../../components/settings-parts";
@@ -83,7 +84,7 @@ function SchedulingSettings() {
   const limits = controlStore?.daemonLimits ?? null;
   // A second click would interrupt the first write and resubmit its pre-write revision.
   const disabled = limits === null || result.waiting;
-  const failure = result._tag === "Failure" && result.cause ? daemonFailureMessage(result.cause) : null;
+  const failure = AsyncResult.isFailure(result) && result.cause ? daemonFailureMessage(result.cause) : null;
   const expectedRevision = limits?.revision ?? 0;
 
   const limitRows: ReadonlyArray<{
