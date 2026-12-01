@@ -1,0 +1,81 @@
+apps/cli/src/granola-login.test.ts
+  s_1fe2c97d3a88b9::t_d6afcb0113c0f4 13,18,23
+apps/cli/src/granola-login.ts
+  s_1fe2c97d3a88b9::t_edf3bf72268679 2,10-11,18-33,35,38-41
+apps/cli/src/mcp-oauth-fixtures.ts
+  s_1fe2c97d3a88b9::t_d1d1581f2b68b6 1-123
+apps/cli/src/mcp-oauth-login.test.ts
+  s_1fe2c97d3a88b9::t_5fe06db56e761a 1-33
+apps/cli/src/mcp-oauth-login.ts
+  s_1fe2c97d3a88b9::t_04d9f06654ce24 1-211
+configs/lint/areas/c-05.ts
+  s_1fe2c97d3a88b9::t_628c3e005fcff8 1-19
+configs/lint/areas/c-12.ts
+  s_1fe2c97d3a88b9::t_c6597875984468 1-16
+oxlint.config.ts
+  s_f2436859744660::t_c66fca9d2ea2ec 4,7,143,148
+packages/contracts/src/base-schemas.ts
+  s_1fe2c97d3a88b9::t_5bf56cc446719a 16-18
+packages/contracts/src/board.test.ts
+  s_1fe2c97d3a88b9::t_1f8a6c24679cad 2,6,10,14,18,21-24,27,39,42,54,80-83,89-91,105-107,119-121,133,155,164,171,181-183,223-224,256-257,267-268,278,289,298,320,324,343-344,363,369,378,397,424-426,438,459,477-479,492,494-495,499,512-513,521
+packages/contracts/src/connection.test.ts
+  s_1fe2c97d3a88b9::t_7f5c77bc8d7d4d 2,12,17-18,39,43,52,57,64,74,88,94,97
+packages/contracts/src/coordination.test.ts
+  s_1fe2c97d3a88b9::t_061c6c48e11d01 6,12-18,22,30-40,44,51-54
+packages/contracts/src/coordination.ts
+  s_1fe2c97d3a88b9::t_b39606f3539086 1,38,62-70,73,77,79,90
+packages/contracts/src/daemon.test.ts
+  s_1fe2c97d3a88b9::t_815f1e912804c2 2,8-9,13-15
+packages/contracts/src/harness.test.ts
+  s_1fe2c97d3a88b9::t_e3d076419422f8 12,34
+packages/contracts/src/plugin.test.ts
+  s_1fe2c97d3a88b9::t_c49052a41e17d3 5-10,59
+packages/contracts/src/plugin.ts
+  s_1fe2c97d3a88b9::t_a606be96b0beda 3
+packages/contracts/src/principal.ts
+  s_1fe2c97d3a88b9::t_412503319f5c0f 4
+packages/contracts/src/rpc.test.ts
+  s_1fe2c97d3a88b9::t_03f93eb198c84d 9-10,20-26
+packages/contracts/src/settings.test.ts
+  s_1fe2c97d3a88b9::t_c771be45f10a97 2-3,6,11,13,18,20,23,27-41,44-53,55-61,64,70,72-73,81-87,89,92-93,101,104-105,114-115,122-123,125-126
+packages/contracts/src/workflow-catalog.ts
+  s_1fe2c97d3a88b9::t_399e14ab490306 3
+packages/engine/src/tools/file-diff-feed-content.test.ts
+  s_1fe2c97d3a88b9::t_6735808647fcaf 23,182-189,243,289-290,345-346
+packages/engine/src/tools/file-diff-feed-delivery.test.ts
+  s_1fe2c97d3a88b9::t_425d47b13c0d06 17,41,44,48,77,82,88,118,122,155-156,178,206
+packages/engine/src/tools/file-diff-feed-fallback.test.ts
+  s_1fe2c97d3a88b9::t_bc5854d577f14b 4,47-48,64,121,165,168,295,298,351,355
+packages/engine/src/tools/file-diff-feed-lifecycle.test.ts
+  s_1fe2c97d3a88b9::t_5366539ff56921 33,109,150-152,187,212,261-262,282-285,316,343,379,420,423
+packages/engine/src/tools/file-diff-feed.ts
+  s_1fe2c97d3a88b9::t_92e8847842e8c0 10,182,228
+packages/engine/src/tools/file-diff-fixtures.ts
+  s_1fe2c97d3a88b9::t_b1902ff315e1d0 4,21,207,218-222,224-230,273
+packages/engine/src/tools/owned-tools.test.ts
+  s_1fe2c97d3a88b9::t_dc7ad44012d440 264-266
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3f0c68703138f43f9ec1b37cef31d7ee20db3af1",
+  "prompts": {},
+  "sessions": {
+    "s_1fe2c97d3a88b9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c0b9aa3e-49af-4a1f-a118-588dba96e479",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f2436859744660": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eabcee14-0c1b-4471-b102-e2c4869c4789",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
