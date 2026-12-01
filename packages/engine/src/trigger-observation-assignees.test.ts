@@ -12,7 +12,7 @@ import { vi } from "vitest";
 import { GitHubClient } from "./github/client";
 import { jsonResponse, withFetchClient } from "./github/client-fixtures";
 import { issueReadsOf } from "./github/host";
-import { gitHubPullRequestTriggerSourceOf } from "./github/pull-request-trigger-source";
+import { githubPullRequestTriggerSourceOf } from "./github/pull-request-trigger-source";
 import { pullClientLayer } from "./github/trigger-source-fixtures";
 import { IssueTrackerError, type TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
@@ -78,7 +78,7 @@ const observeReviewComments = Effect.fn("TriggerObservationTest.observeReviewCom
   assignees: (itemId: WorkItemId) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError>,
 ) {
   const client = yield* GitHubClient.pipe(Effect.provide(pullClientLayer()));
-  const source = gitHubPullRequestTriggerSourceOf(
+  const source = githubPullRequestTriggerSourceOf(
     client,
     Effect.succeed({ workspaces: [repositoryWorkspace], failures: [] }),
   );

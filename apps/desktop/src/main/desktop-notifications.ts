@@ -1,4 +1,4 @@
-import { Data, Effect } from "effect";
+import { Data, Effect, Predicate } from "effect";
 
 import {
   type DesktopNotificationRequest,
@@ -31,7 +31,7 @@ interface DesktopNotificationDeps {
   readonly launchIdentifier: string | null;
 }
 
-const NotificationStatus = Data.taggedEnum<DesktopNotificationStatus>();
+export const NotificationStatus = Data.taggedEnum<DesktopNotificationStatus>();
 const validId = (id: string) => id.length > 0 && id.length <= desktopNotificationLimits.id;
 
 const validRequest = ({ id, focus, title, body }: DesktopNotificationRequest) =>
@@ -172,7 +172,7 @@ export const createDesktopNotifications = Effect.fn("DesktopNotifications.make")
       });
     validRequests
       .filter(({ id }) => !state.live.has(id))
-      .filter(() => !NotificationStatus.$is("failed")(state.status))
+      .filter(() => !Predicate.isTagged(state.status, "failed"))
       .forEach((request) => {
         const notification = deps.create(request);
         attach(notification);

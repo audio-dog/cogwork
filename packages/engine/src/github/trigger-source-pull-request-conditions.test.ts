@@ -7,7 +7,7 @@ import * as TestClock from "effect/testing/TestClock";
 import { type Mock, vi } from "vitest";
 
 import { GitHubClient, type GitHubClientService } from "./client";
-import { gitHubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
+import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import { pullDetail, registryState, subscription, trustedPull } from "./trigger-source-fixtures";
 
 type ListPulls = GitHubClientService["listPulls"];
@@ -25,7 +25,7 @@ describe("GitHub pull request condition dates", () => {
 
     return Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const observed = yield* gitHubPullRequestTriggerSourceOf(client, Effect.succeed(registryState))
+      const observed = yield* githubPullRequestTriggerSourceOf(client, Effect.succeed(registryState))
         .observe([
           subscription("github.pull-request-checks-failed", "checks"),
           subscription("github.pull-request-conflicts-with-base", "conflicts"),
@@ -80,7 +80,7 @@ describe("GitHub pull request condition dates", () => {
 
     return Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const source = gitHubPullRequestTriggerSourceOf(client, Effect.succeed(registryState));
+      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed(registryState));
       const observe = source
         .observe([
           subscription("github.pull-request-checks-failed", "checks"),

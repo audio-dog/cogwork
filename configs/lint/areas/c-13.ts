@@ -16,6 +16,8 @@ export default {
     "apps/desktop/src/main/engine-supervisor-start.test.ts",
     "apps/desktop/src/main/engine-supervisor-stop.test.ts",
     "apps/desktop/src/main/engine-supervisor.ts",
+    "apps/desktop/src/main/ipc-fixtures.ts",
+    "apps/desktop/src/main/ipc-profiling.test.ts",
     "apps/desktop/src/main/ipc.test.ts",
     "apps/desktop/src/main/ipc.ts",
     "packages/cursor-acp/src/harness.test.ts",

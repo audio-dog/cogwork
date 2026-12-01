@@ -149,7 +149,10 @@ const feedbackOf = (
 ];
 
 const itemRef = (workspace: RegistryState["workspaces"][number], pull: RawPull): WorkItemRef =>
-  WorkItemRef.cases.PullRequest.make({ workspace: workspace.config.id, number: pull.number });
+  WorkItemRef.cases.PullRequest.make(
+    { workspace: workspace.config.id, number: pull.number },
+    { disableChecks: true },
+  );
 
 const indented = (text: string) =>
   text
@@ -475,7 +478,7 @@ const configuredBots = ({ config }: RegisteredWorkspace) =>
   (config.issueTracker.type === "github" ? config.issueTracker.botAllowlist : undefined) ??
   [];
 
-export const gitHubPullRequestTriggerSourceOf = (
+export const githubPullRequestTriggerSourceOf = (
   client: GitHubClientService,
   registry: Effect.Effect<RegistryState>,
 ): TriggerSource => {
