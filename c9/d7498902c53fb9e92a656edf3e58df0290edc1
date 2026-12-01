@@ -1,0 +1,39 @@
+configs/lint/areas/f-22.ts
+  s_26caabd857b33b::t_8df7cd91e6a3fb 1-25
+oxlint.config.ts
+  s_26caabd857b33b::t_a7c727143c081c 21,219
+packages/engine/src/github/cli-credential.ts
+  s_26caabd857b33b::t_c898266d1f2804 9,19,21-27,73-76,115
+packages/engine/src/github/host.test.ts
+  s_26caabd857b33b::t_99923bb1a8b643 1-7,20-21,24-25,30-31,34-40,43
+packages/engine/src/github/host.ts
+  s_26caabd857b33b::t_ab77e1890af9eb 149,168-185,235-238,254-257,347,419-422,465
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_26caabd857b33b::t_9ec295220229b6 1,25,77,82,86-87,90,94,98-99,286
+packages/engine/src/github/performance-issue-filer.ts
+  s_26caabd857b33b::t_8c6e5192b8f05f 40,133
+packages/engine/src/github/provider.test.ts
+  s_26caabd857b33b::t_67cc997fb8bbeb 1-10,32-33,36-37,49-52,54,73-80,118-129
+packages/engine/src/github/provider.ts
+  s_26caabd857b33b::t_296d4be303b116 99-106,230-239,377-381
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_26caabd857b33b::t_96defc659190e2 51-54,257,292-301,388-391,423-430,451-462
+packages/engine/src/github/ready-to-merge.test.ts
+  s_26caabd857b33b::t_336cba97b7a123 1-10,42,44-45,47-50,53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c9d7498902c53fb9e92a656edf3e58df0290edc1",
+  "prompts": {},
+  "sessions": {
+    "s_26caabd857b33b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "a2981c68-fb39-4f0d-987b-e6b61c29c73b",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
