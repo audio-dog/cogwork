@@ -1,0 +1,43 @@
+configs/lint/areas/c-11.ts
+  s_55bd33b51fd9ca::t_83f5f143285a69 1-13
+docs/adr/0042-an-mcp-server-reaches-a-run-only-through-its-read-tools.md
+  s_55bd33b51fd9ca::t_3745fd70d3dc34 1-63
+oxlint.config.ts
+  s_55bd33b51fd9ca::t_57e40a9efbc51c 4,143
+packages/contracts/GLOSSARY-contributions.md
+  s_55bd33b51fd9ca::t_7fe923193b4fca 13,30,34,37-40
+packages/contracts/GLOSSARY.md
+  s_55bd33b51fd9ca::t_e122f95d8ed57c 17
+packages/engine/src/clock-source.test.ts
+  s_55bd33b51fd9ca::t_c4c3609ce3f94e 12,128,170
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_55bd33b51fd9ca::t_d298feaa04244c 12,44
+packages/engine/src/linear/trigger-source.test.ts
+  s_55bd33b51fd9ca::t_e958c23b806507 23,126
+packages/engine/src/workflow-options.ts
+  s_55bd33b51fd9ca::t_145bdd9b487611 35
+packages/engine/src/workflow.ts
+  s_55bd33b51fd9ca::t_4a31cc12ff3207 5,40,43,50,54-56,192,254,256,312
+packages/engine/src/worktree-ensure-reuse.test.ts
+  s_55bd33b51fd9ca::t_983ef045bad46e 7,54,114,145
+packages/engine/src/worktree-ensure.test.ts
+  s_55bd33b51fd9ca::t_824dcddb7dbc13 11,113,163
+packages/engine/src/worktree-pull-request.test.ts
+  s_55bd33b51fd9ca::t_fff981ef9ebeba 18-22,37,75,101,183
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cc46da31fbc06d51dafe82f47b7c2839c5b8a1d1",
+  "prompts": {},
+  "sessions": {
+    "s_55bd33b51fd9ca": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aecae06381b610360",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
