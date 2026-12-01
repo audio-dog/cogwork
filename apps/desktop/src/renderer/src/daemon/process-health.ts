@@ -4,6 +4,8 @@ import {
   type RendererProcessHealthSample,
 } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
+import * as Clock from "effect/Clock";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as MutableRef from "effect/MutableRef";
 import * as Ref from "effect/Ref";
@@ -21,6 +23,10 @@ interface RendererBaseline {
   readonly sampledAtMillis: number;
   readonly eventsApplied: number;
 }
+
+class ProcessHealthReadError extends Data.TaggedError("ProcessHealthReadError")<{
+  readonly cause: unknown;
+}> {}
 
 const counters = MutableRef.make<RendererCounters>({ protocolInboxDepth: 0, eventsApplied: 0 });
 
@@ -66,13 +72,19 @@ export const reportDesktopProcessHealth = <E, R>(
   report: (samples: ReadonlyArray<DesktopProcessHealthSample>) => Effect.Effect<void, E, R>,
 ) =>
   Effect.gen(function* () {
+    const startedAtMillis = yield* Clock.currentTimeMillis;
     const previous = yield* Ref.make<RendererBaseline>({
-      sampledAtMillis: Date.now(),
+      sampledAtMillis: startedAtMillis,
       eventsApplied: MutableRef.get(counters).eventsApplied,
     });
-    yield* Effect.tryPromise(read).pipe(
+    yield* Effect.tryPromise({ try: read, catch: (cause) => new ProcessHealthReadError({ cause }) }).pipe(
       Effect.flatMap((samples) =>
-        Effect.all([Effect.succeed(samples), Effect.sync(() => MutableRef.get(counters)), Ref.get(previous)]),
+        Effect.all(
+          [Effect.succeed(samples), Effect.sync(() => MutableRef.get(counters)), Ref.get(previous)],
+          {
+            concurrency: 1,
+          },
+        ),
       ),
       Effect.flatMap(([samples, current, baseline]) => {
         const measured = samples.map((sample) =>

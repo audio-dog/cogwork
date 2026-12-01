@@ -1,6 +1,8 @@
 import { Input } from "@cogwork/ui/components/input";
 import { Textarea } from "@cogwork/ui/components/textarea";
 import { useDebouncedCallback } from "@react-hookz/web";
+import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import { type Ref, useRef, useState } from "react";
 
 interface BufferedTextState {
@@ -17,28 +19,31 @@ const useBufferedText = (value: string, save: (text: string) => Promise<string>)
   const draft = state.server === value || state.dirty ? state : { server: value, text: value, dirty: false };
   // A save during a pause must not rewrite what the person is still typing: the daemon trims, and
   // an empty name keeps the saved one, so its answer replaces the text only once the field loses focus.
-  const submit = async (text: string) => {
-    if (text === submitted.current) return;
-    submitted.current = text;
-    const atGeneration = generation.current;
-    try {
-      const daemonValue = await save(text);
-      if (atGeneration !== generation.current) return;
-      submitted.current = daemonValue;
-      setState(
-        editing.current
-          ? { server: daemonValue, text, dirty: text !== daemonValue }
-          : { server: daemonValue, text: daemonValue, dirty: false },
-      );
-    } catch {
-      if (atGeneration !== generation.current) return;
-      submitted.current = value;
-      if (!editing.current) setState({ server: value, text: value, dirty: false });
-    }
-  };
-  const submitWhileEditing = async (text: string) => {
+  const submit = (text: string) =>
+    Effect.runPromise(
+      Effect.gen(function* () {
+        if (text === submitted.current) return;
+        submitted.current = text;
+        const atGeneration = generation.current;
+        const saved = yield* Effect.exit(Effect.promise(() => save(text)));
+        if (atGeneration !== generation.current) return;
+        if (Exit.isFailure(saved)) {
+          submitted.current = value;
+          if (!editing.current) setState({ server: value, text: value, dirty: false });
+          return;
+        }
+        const daemonValue = saved.value;
+        submitted.current = daemonValue;
+        setState(
+          editing.current
+            ? { server: daemonValue, text, dirty: text !== daemonValue }
+            : { server: daemonValue, text: daemonValue, dirty: false },
+        );
+      }),
+    );
+  const submitWhileEditing = (text: string) => {
     if (!editing.current) return;
-    await submit(text);
+    return submit(text);
   };
   const submitAfterPause = useDebouncedCallback(submitWhileEditing, [save], 500);
   return {
