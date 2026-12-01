@@ -21,7 +21,7 @@ type Incoming = Data.TaggedEnum<{
   closed: { readonly reason: string | null };
 }>;
 const Incoming = Data.taggedEnum<Incoming>();
-const ServerMessage = Data.taggedEnum<FromServerEncoded>();
+const FromServerEncoded = Data.taggedEnum<FromServerEncoded>();
 
 const defectError = (message: string, cause: unknown): RpcClientError =>
   new RpcClientError({ reason: new RpcClientDefect({ message, cause }) });
@@ -114,7 +114,7 @@ export const makeProtocolIpc = (bridge: DaemonRpcBridge) =>
             Effect.forEach(responses, routeResponse, { concurrency: 1, discard: true }),
           ),
           Effect.catchTag("RpcClientError", (error) =>
-            broadcast(ServerMessage.ClientProtocolError({ error })),
+            broadcast(FromServerEncoded.ClientProtocolError({ error })),
           ),
         );
 
@@ -157,7 +157,7 @@ export const makeProtocolIpc = (bridge: DaemonRpcBridge) =>
           ),
         ),
         Effect.tapError((error) =>
-          broadcast(ServerMessage.ClientProtocolError({ error })).pipe(
+          broadcast(FromServerEncoded.ClientProtocolError({ error })).pipe(
             Effect.andThen(Deferred.make<void, RpcClientError>()),
             Effect.tap((gate) =>
               Effect.sync(() => {

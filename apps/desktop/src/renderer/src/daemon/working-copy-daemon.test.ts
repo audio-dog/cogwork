@@ -27,7 +27,7 @@ import { layer as productionLayer, WorkingCopyDaemon } from "./working-copy-daem
 
 const workflowId = WorkflowId.make("workflow-1");
 const rename = WorkflowEdit.cases.Rename.make({ name: "Triage" });
-const ServerMessage = Data.taggedEnum<FromServerEncoded>();
+const FromServerEncoded = Data.taggedEnum<FromServerEncoded>();
 
 const reply: WorkflowRecord = {
   id: workflowId,
@@ -75,7 +75,7 @@ const memoryProtocol = Layer.effect(RpcClient.Protocol)(
                 Effect.andThen(
                   write(
                     clientId,
-                    ServerMessage.Exit({
+                    FromServerEncoded.Exit({
                       requestId: request.id,
                       exit: request.tag === "PublishWorkflow" ? failure : success,
                     }),

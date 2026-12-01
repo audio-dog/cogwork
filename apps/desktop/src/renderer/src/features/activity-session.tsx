@@ -447,6 +447,30 @@ const publishSession = (cell: SessionCell, setSession: Publish, next: ActivitySe
   setSession(next);
 };
 
+const resetDaemonFolds = (
+  cell: SessionCell,
+  publish: Publish,
+  connection: ConnectionState,
+  clock: () => number,
+) => {
+  cell.processedDaemonEvents = null;
+  publish(updateLifecycle(resetActivityFolds(cell.session), cell.session.engine, connection, clock()));
+};
+
+const applyDaemonEvents = (
+  cell: SessionCell,
+  publish: Publish,
+  items: readonly DaemonEvent[],
+  clock: () => number,
+) => {
+  const events = unprocessedDaemonEvents(cell.processedDaemonEvents, items);
+  if (!events) return;
+  cell.processedDaemonEvents = events;
+  const next = events.reduce((current, event) => ingestDaemonEvent(current, event, clock()), cell.session);
+  recordDaemonEventsApplied(events.length);
+  publish(updateLifecycle(next, next.engine, "live", clock()));
+};
+
 const recordDaemonResult = (
   cell: SessionCell,
   publish: Publish,
@@ -455,22 +479,11 @@ const recordDaemonResult = (
 ) => {
   if (result === cell.lastResult) return;
   cell.lastResult = result;
-  if (AsyncResult.isInitial(result)) {
-    cell.processedDaemonEvents = null;
-    return publish(
-      updateLifecycle(resetActivityFolds(cell.session), cell.session.engine, "connecting", clock()),
-    );
-  }
-  if (AsyncResult.isFailure(result)) {
-    cell.processedDaemonEvents = null;
-    return publish(updateLifecycle(resetActivityFolds(cell.session), cell.session.engine, "lost", clock()));
-  }
-  const events = unprocessedDaemonEvents(cell.processedDaemonEvents, result.value.items);
-  if (!events) return;
-  cell.processedDaemonEvents = events;
-  const next = events.reduce((current, event) => ingestDaemonEvent(current, event, clock()), cell.session);
-  recordDaemonEventsApplied(events.length);
-  publish(updateLifecycle(next, next.engine, "live", clock()));
+  AsyncResult.match(result, {
+    onInitial: () => resetDaemonFolds(cell, publish, "connecting", clock),
+    onFailure: () => resetDaemonFolds(cell, publish, "lost", clock),
+    onSuccess: ({ value }) => applyDaemonEvents(cell, publish, value.items, clock),
+  });
 };
 
 const recordEngineStatus = (
