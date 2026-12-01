@@ -250,6 +250,7 @@ export const make = Effect.gen(function* () {
       handback: prepared.handback,
       gitOperationInProgress: prepared.checkout.operationInProgress,
       skills,
+      mcp: prepared.mcp,
       subagents: prepared.subagents,
     });
     if (RunPlanResolution.$is("Rejected")(resolution)) return yield* declineRun(resolution.reason);

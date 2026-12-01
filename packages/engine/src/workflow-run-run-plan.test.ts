@@ -2,6 +2,7 @@ import {
   keyOf,
   NeedIdentity,
   ParkReason,
+  type PluginContribution,
   PluginContributionLoad,
   WorkflowActionArtifact,
   WorkflowActionOrigin,
@@ -130,6 +131,54 @@ describe("WorkflowRun", () => {
         [{ summary: "Deploy ready", answers: { done: "yes" } }],
       );
     }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
+  const pluginServer = (pluginId: string, credentialAvailable: boolean): PluginContribution => ({
+    id: `plugin:${pluginId}/mcp/${pluginId}`,
+    authority: `plugin:${pluginId}`,
+    kind: "mcp-server",
+    localName: pluginId,
+    summary: `${pluginId} MCP server`,
+    file: `/plugins/${pluginId}/mcp/${pluginId}.json`,
+    load: PluginContributionLoad.cases.Loaded.make({
+      mcpServer: {
+        endpoint: `https://mcp.${pluginId}.example.test/mcp`,
+        secretEnv: null,
+        tools: { read: ["list_items"], write: [] },
+        credentialAvailable,
+      },
+    }),
+  });
+
+  it.effect(
+    "lists a ready Plugin MCP server and records why one whose Connection is not ready stays out",
+    () =>
+      Effect.gen(function* () {
+        const { runner } = yield* testProgram(
+          [{ summary: "Done", stuck: false, answers: { done: "yes" }, inputs: { notification: "Done" } }],
+          { pluginContributions: [pluginServer("linear", true), pluginServer("slack", false)] },
+        );
+
+        yield* runner.execute(admission);
+        const [run] = yield* (yield* RunLedger).listRuns(1);
+        const plan = run ? yield* (yield* RunLedger).getRunPlan(run.id) : null;
+
+        assert.deepStrictEqual(
+          {
+            mcp: plan?.mcp.map((server) => [
+              server.identity,
+              "unavailableReason" in server ? server.unavailableReason : null,
+            ]),
+            dropped: plan?.provenance.resolution.flatMap(({ dropped }) =>
+              dropped.map(({ candidate, reason }) => [candidate.value, reason]),
+            ),
+          },
+          {
+            mcp: [["plugin:linear/mcp/linear", "Tool gate pending"]],
+            dropped: [["plugin:slack/mcp/slack", "its required Connection is not ready"]],
+          },
+        );
+      }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
   const releaseNeed = NeedIdentity.make("local:user/skill/release");

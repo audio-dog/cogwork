@@ -16,6 +16,9 @@ export type WorkflowId = typeof WorkflowId.Type;
 export const PrincipalId = makeBrand("PrincipalId");
 export type PrincipalId = typeof PrincipalId.Type;
 
+export const WorkflowNotificationId = makeBrand("WorkflowNotificationId");
+export type WorkflowNotificationId = typeof WorkflowNotificationId.Type;
+
 export const WorkItemId = makeBrand("WorkItemId");
 export type WorkItemId = typeof WorkItemId.Type;
 

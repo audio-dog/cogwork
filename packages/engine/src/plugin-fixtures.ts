@@ -120,7 +120,7 @@ export class PluginFixture extends Context.Service<PluginFixture, PluginFixtureS
       yield* write(path.join(bundlePath, "plugin.json"), yield* manifestDocument("1.0.0"));
       yield* write(
         path.join(bundlePath, "mcp", "linear.json"),
-        '{"endpoint":"https://mcp.linear.app/mcp","secret":{"env":"LINEAR_API_KEY"}}',
+        '{"endpoint":"https://mcp.linear.app/mcp","secret":{"env":"LINEAR_API_KEY"},"tools":{"read":["list_issues"]}}',
       );
       yield* write(path.join(bundlePath, "rules", "linear-style.md"), "Prefer short issue titles.");
       return { root, catalogPath, bundlePath, storePath, provisionRoot };
@@ -153,6 +153,23 @@ export const fixtureLayer = (connections: typeof connectionStoreLayer = connecti
       managerLayerFor(fixture, connections, storeLayerAt(fixture.storePath)),
     ),
   ).pipe(Layer.provideMerge(PluginFixture.layer));
+
+export const shippedCatalogLayer = Layer.unwrap(
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-shipped-plugins-" });
+    const storePath = path.join(root, "control.db");
+    const fixture = {
+      root,
+      catalogPath: yield* path.fromFileUrl(new URL("../plugins/catalog.json", import.meta.url)),
+      bundlePath: root,
+      storePath,
+      provisionRoot: path.join(root, "provisioned"),
+    };
+    return managerLayerFor(fixture, connectionStoreLayer, storeLayerAt(storePath));
+  }),
+);
 
 export const overviewFromNewManager = (fixture: PluginFixtureState) =>
   Effect.flatMap(PluginManager, (plugins) => plugins.overview).pipe(

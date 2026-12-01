@@ -112,7 +112,12 @@ const linearServer = (credentialAvailable: boolean) =>
     "linear",
     "mcp-server",
     PluginContributionLoad.cases.Loaded.make({
-      mcpServer: { endpoint: "https://mcp.linear.app", secretEnv: null, credentialAvailable },
+      mcpServer: {
+        endpoint: "https://mcp.linear.app",
+        secretEnv: null,
+        tools: { read: [], write: [] },
+        credentialAvailable,
+      },
     }),
   );
 

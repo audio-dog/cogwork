@@ -43,7 +43,10 @@ const validateMcpCredentials = Effect.fn("ExternalHarnessRuntime.validateMcpCred
   request: HarnessRequest,
 ) {
   const missingCredentials = request.plan.mcp.flatMap((server) =>
-    "endpoint" in server && server.authenticated && !request.mcpCredentials.has(server.identity)
+    "endpoint" in server &&
+    server.unavailableReason === null &&
+    server.authenticated &&
+    !request.mcpCredentials.has(server.identity)
       ? [server.projectedName]
       : [],
   );

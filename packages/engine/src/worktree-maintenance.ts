@@ -36,19 +36,17 @@ const ownedWorktreePaths = Effect.fn("WorktreeMaintenance.ownedWorktreePaths")(f
   const workspaceById = new Map(workspaces.map((candidate) => [candidate.config.id, candidate]));
   const ownershipRoot = yield* canonicalWorktreeRoot(workspace);
   const ownershipPaths = [ownershipRoot.configuredPath, ownershipRoot.canonicalPath];
+  const sharesOwnershipRoot = (ownerRoot: typeof ownershipRoot) =>
+    !ownerRoot.resolved || !ownershipRoot.resolved || ownerRoot.canonicalPath === ownershipRoot.canonicalPath;
+  const retainedRunPaths = (owner: RegisteredWorkspace | undefined, branch: string | null) => {
+    if (owner === undefined || branch === null) return Effect.succeed([]);
+    return Effect.map(canonicalWorktreeRoot(owner), (ownerRoot) =>
+      sharesOwnershipRoot(ownerRoot) ? ownershipPaths.map((root) => worktreePathFor(root, branch)) : [],
+    );
+  };
   const retained = yield* Effect.forEach(
     running,
-    ({ branch, workspace: runWorkspace }) => {
-      const owner = workspaceById.get(runWorkspace);
-      if (owner === undefined || branch === null) return Effect.succeed([]);
-      return Effect.map(canonicalWorktreeRoot(owner), (ownerRoot) => {
-        const sharesOwnershipRoot =
-          !ownerRoot.resolved ||
-          !ownershipRoot.resolved ||
-          ownerRoot.canonicalPath === ownershipRoot.canonicalPath;
-        return sharesOwnershipRoot ? ownershipPaths.map((root) => worktreePathFor(root, branch)) : [];
-      });
-    },
+    ({ branch, workspace: runWorkspace }) => retainedRunPaths(workspaceById.get(runWorkspace), branch),
     { concurrency: 1 },
   );
   return retained.flat();
@@ -83,9 +81,8 @@ export const maintainWorktrees = Effect.fn("WorktreeMaintenance.maintainWorktree
   const managed = registry.workspaces.filter(({ config }) => config.worktrees !== undefined);
   yield* Effect.forEach(
     managed,
-    (workspace) => {
-      const correlation = { workspace: workspace.config.id };
-      return manager.tryWithMaintenanceLock(maintainWorkspace(workspace, registry.workspaces)).pipe(
+    (workspace) =>
+      manager.tryWithMaintenanceLock(maintainWorkspace(workspace, registry.workspaces)).pipe(
         Effect.flatMap(
           Option.match({
             onNone: () => Effect.logInfo("worktree maintenance skipped; Run owns a worktree"),
@@ -99,10 +96,9 @@ export const maintainWorktrees = Effect.fn("WorktreeMaintenance.maintainWorktree
               message: error.message,
             }),
         }),
-        Effect.annotateLogs(correlation),
-        Effect.annotateSpans(correlation),
-      );
-    },
+        Effect.annotateLogs("workspace", workspace.config.id),
+        Effect.annotateSpans("workspace", workspace.config.id),
+      ),
     { discard: true, concurrency: 1 },
   );
 });
