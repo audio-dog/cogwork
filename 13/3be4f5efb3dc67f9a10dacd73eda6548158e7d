@@ -1,0 +1,137 @@
+apps/cli/src/commands.test.ts
+  s_0413957ccdcb58::t_c3c71768211795 118,134-136,138-139,282,352,403,440
+apps/cli/src/connection-commands.test.ts
+  s_0413957ccdcb58::t_1563340b12f014 45-53,185
+apps/cli/src/credentials.test.ts
+  s_0413957ccdcb58::t_de30c2074dba33 52-58,254-260,477-482
+apps/cli/src/daemon-commands.ts
+  s_0413957ccdcb58::t_6b777ae55b40a6 62
+apps/cli/src/external-harness.test.ts
+  s_0413957ccdcb58::t_ee88c28d80a464 11,21,31
+apps/cli/src/granola-login.test.ts
+  s_0413957ccdcb58::t_9e6bf3901f0df0 13,15,20-24,67,105-113
+apps/cli/src/hand-back-command.test.ts
+  s_0413957ccdcb58::t_b08fdbef4824a4 19-20,38-39
+apps/cli/src/harness-commands.test.ts
+  s_0413957ccdcb58::t_0959dd4e04088a 14,33
+apps/cli/src/ledger-broken-store.test.ts
+  s_0413957ccdcb58::t_f54fca4be9aa33 10,24-25,84,117-124
+apps/cli/src/ledger-fixtures.ts
+  s_0413957ccdcb58::t_4a2ef874dfc334 91-107,110
+apps/cli/src/ledger-interruption.test.ts
+  s_0413957ccdcb58::t_2285a3f336141c 50,74-77
+apps/cli/src/ledger-published-mutations.test.ts
+  s_0413957ccdcb58::t_401eae87c4607c 88
+apps/cli/src/ledger-rows.ts
+  s_0413957ccdcb58::t_f3fd1cc0349f65 176,197-206
+apps/cli/src/ledger.test.ts
+  s_0413957ccdcb58::t_ec7038c97a692a 54,59,73,105,184-194,214,233-240,406,410,415
+apps/cli/src/ledger.ts
+  s_0413957ccdcb58::t_08227647af59a8 227
+apps/cli/src/login.test.ts
+  s_0413957ccdcb58::t_8d93fbac40aad4 47,59-60,63
+apps/cli/src/login.ts
+  s_0413957ccdcb58::t_57b3b2cc3112db 72-74,78
+apps/cli/src/operation-settings-commands.ts
+  s_0413957ccdcb58::t_17508ce009f041 37-38,47
+apps/cli/src/performance-health.test.ts
+  s_0413957ccdcb58::t_87aa2d24b96cd8 27,39
+apps/cli/src/performance-health.ts
+  s_0413957ccdcb58::t_42d359eaa7e994 4,30-33,35-39,46-50
+apps/cli/src/platform-context-fs.test.ts
+  s_0413957ccdcb58::t_69f1fbb009bb99 1-157
+apps/cli/src/platform-fixtures.ts
+  s_0413957ccdcb58::t_3ff1946095d3d7 1-412
+apps/cli/src/platform-git-repository.test.ts
+  s_0413957ccdcb58::t_030f147374bd24 1,11-20
+apps/cli/src/platform-git.test.ts
+  s_0413957ccdcb58::t_a7a12a24d31a9a 1-257
+apps/cli/src/platform-worktree-fs.test.ts
+  s_0413957ccdcb58::t_544f0406f291b9 1-364
+apps/cli/src/platform.ts
+  s_0413957ccdcb58::t_6fc9220f1ebacb 62-64,71,111-113,190,223,275,336,356-361,369-370,387-389,395
+apps/cli/src/process-profile-ipc.ts
+  s_0413957ccdcb58::t_9e047257d0c077 22-23,51,141-145
+apps/cli/src/replay-commands.ts
+  s_0413957ccdcb58::t_7ca5bf468a4e20 62-65,136-138
+apps/cli/src/rpc.ts
+  s_0413957ccdcb58::t_e9571494aefcb1 92-96,107-110,125-128,293-296
+apps/cli/src/slack-login.ts
+  s_0413957ccdcb58::t_60f7fc7e7c5177 159-162,286-292
+apps/cli/src/telemetry-store.ts
+  s_0413957ccdcb58::t_86c372262881fb 129-132,340,354
+apps/cli/src/telemetry.test.ts
+  s_0413957ccdcb58::t_d2d9beca8f251f 101-102,144
+apps/cli/src/watch.test.ts
+  s_0413957ccdcb58::t_8f7eaa5dad2359 12,17,27,29,209,212-215,236,249,251,259,262-314
+apps/cli/src/watch.ts
+  s_0413957ccdcb58::t_8eeeeec95180a1 11-12,34-35,38
+apps/cli/src/workflow-commands.ts
+  s_0413957ccdcb58::t_9470459302bd15 47-49
+apps/cli/src/workspace-commands.test.ts
+  s_0413957ccdcb58::t_22c5ff82c03043 13,17,32-34,36-40,43-56,71-73,75-79,82-95
+apps/desktop/src/main/engine-supervisor-fixtures.ts
+  s_0413957ccdcb58::t_e4e8529bba6c39 1,3,15-33,36-37,40,42-43,45,50-51,70-71,76,101,104-108,122-126,166,170-171,174-179,182-183
+apps/desktop/src/main/engine-supervisor-output.test.ts
+  s_0413957ccdcb58::t_dab2c63d536e53 1-2,4-5,8,13-20,22-30,34,40-45,47-63,67,72-81,83-91
+apps/desktop/src/main/engine-supervisor-profile.test.ts
+  s_0413957ccdcb58::t_fed6e1c1fdc8f0 1-5,8,10-14,17-24,26-28,31,34-38,41-43,48-51,54,57-59,61,63-72,75,77-81,84-86,88-97,100,102,105-108,112-124,126-128,132,144-148,151-152,154-155
+apps/desktop/src/main/engine-supervisor-restart.test.ts
+  s_0413957ccdcb58::t_29cfef51ef8176 1-2,5,12,16-21,25,27-32,34-38,40-41,44,52-55,57,59,61,63-65
+apps/desktop/src/main/engine-supervisor-start.test.ts
+  s_0413957ccdcb58::t_64755085a0e731 1-2,18-33,36,39-41,43-45,48-51,53,55-57,59,64-66,68,70-73,80,83-88,90-93,95-96,98-99
+apps/desktop/src/main/engine-supervisor-stop.test.ts
+  s_0413957ccdcb58::t_957a1e7a9e8c7c 1-2,4-5,15,18-22,24-28,31,34-37,39-41,44,49-52,54-61,65,75-78,80-89
+apps/desktop/src/renderer/src/daemon/protocol.test.ts
+  s_0413957ccdcb58::t_3f9b5cf2942f19 1,3,10-11,15,59-60,71-73,101-114,162,166,179,199,262-263,265,267-268,288-304,306-323,325,327-334,337,339-347,350,353-364,366-368,371,373-390,393,404-407,409-412,415-429,432-455
+apps/desktop/src/renderer/src/daemon/protocol.ts
+  s_0413957ccdcb58::t_59bf5ea9126349 92-95,111-113
+apps/desktop/src/renderer/src/daemon/working-copy-daemon.test.ts
+  s_0413957ccdcb58::t_b94a0125be788f 24,28-29,44,51-63,73
+apps/desktop/src/renderer/src/daemon/working-copy-daemon.ts
+  s_0413957ccdcb58::t_8ab728a647c476 18-24,43,48-49,52
+apps/desktop/src/renderer/src/features/activity-session.test.ts
+  s_0413957ccdcb58::t_fd411d5a26a6b0 2-3,14-17,67-143,146-153,155-242
+apps/desktop/src/renderer/src/features/activity-session.tsx
+  s_0413957ccdcb58::t_28dfba9f703512 19,21,119-120
+apps/desktop/src/renderer/src/features/workflow-session.test.tsx
+  s_0413957ccdcb58::t_aebac0859682af 3-5,7,9,23-27,32-47,49-65,67-253
+configs/lint/areas/f-01.ts
+  s_0413957ccdcb58::t_111d44f6a03219 1-45
+configs/lint/areas/f-03.ts
+  s_0413957ccdcb58::t_04dadace4cbd4a 1-15
+configs/lint/areas/f-08.ts
+  s_0413957ccdcb58::t_e17f071a958d57 1-15
+configs/lint/areas/f-12.ts
+  s_0413957ccdcb58::t_b4e9230374bf11 1-8
+docs/agent-patterns/effect-fiber-lifecycle.md
+  s_0413957ccdcb58::t_ad87c3a98a711e 73,77,135
+docs/agent-patterns/effect-time-bounds.md
+  s_0413957ccdcb58::t_688bfc89608e47 48,57-65
+oxlint.config.ts
+  s_ce2b716e34491e::t_5805d2dbbcb5bd 3,5,7,10,179,181,183,186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "133be4f5efb3dc67f9a10dacd73eda6548158e7d",
+  "prompts": {},
+  "sessions": {
+    "s_0413957ccdcb58": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2b6b4263-c8b3-4322-b9df-5629382f8267",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ce2b716e34491e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4dbcee97-ff1b-4da2-b2d0-cadc25398338",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
