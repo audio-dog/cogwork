@@ -1,0 +1,71 @@
+configs/lint/areas/f-22.ts
+  s_48c827c54267f4::t_e7f44c8384d931 1-26
+oxlint.config.ts
+  s_3e831274d9ea1e::t_3a58efd4d14384 23,136
+packages/claude-code/src/harness.ts
+  s_48c827c54267f4::t_8ebd19f06ccd52 341
+packages/codex-cli/src/fixtures/fake-codex.mjs
+  s_48c827c54267f4::t_7d330c869e992b 78
+packages/codex-cli/src/harness-configuration.test.ts
+  s_48c827c54267f4::t_680165beb924bc 120,141
+packages/codex-cli/src/harness-execution.test.ts
+  s_48c827c54267f4::t_b470c12ea54a90 136-138,142,170-172
+packages/codex-cli/src/harness-fixtures.ts
+  s_48c827c54267f4::t_0ee9c29705e5ce 330
+packages/codex-cli/src/harness.ts
+  s_48c827c54267f4::t_9a8ba45f7d0cd4 381
+packages/cursor-acp/src/harness-fixtures.ts
+  s_48c827c54267f4::t_458d2c1f1ac9c8 137-139
+packages/engine/src/external-harness-runtime-launch.ts
+  s_48c827c54267f4::t_38f2fffdecf3d3 148-152,156-187,196,201-206,223-224,244-252,258
+packages/engine/src/external-harness-runtime-local-process.ts
+  s_48c827c54267f4::t_7b7793d6fd5997 11,62-63,69,81-86
+packages/engine/src/external-harness-runtime.test.ts
+  s_48c827c54267f4::t_040c98d9d00bd1 11,285-341
+packages/engine/src/external-harness-runtime.ts
+  s_48c827c54267f4::t_f895ec1c32e5a4 119,345
+packages/engine/src/github/cli-credential.ts
+  s_48c827c54267f4::t_7aac5d22fe38cc 9,19,21-27,73-76,115
+packages/engine/src/github/host.test.ts
+  s_48c827c54267f4::t_60950fe029f28a 1-7,20-21,24-25,30-31,34-40,43
+packages/engine/src/github/host.ts
+  s_48c827c54267f4::t_11be0450e17e78 150,169-186,236-239,250-253,343,415-418,461
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_48c827c54267f4::t_188856bf269d2e 1,25,77,82,86-87,90,94,98-99,286
+packages/engine/src/github/performance-issue-filer.ts
+  s_48c827c54267f4::t_ef703b9614a090 40,133
+packages/engine/src/github/provider.test.ts
+  s_48c827c54267f4::t_53f56315f67e73 1-10,32-33,36-37,49-52,54,73-80,118-129
+packages/engine/src/github/provider.ts
+  s_48c827c54267f4::t_52f40d7d505dac 99-106,230-239,377-381
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_48c827c54267f4::t_d142a37a91b373 52-55,258,293-302,389-392,424-431,452-463
+packages/engine/src/github/ready-to-merge.test.ts
+  s_48c827c54267f4::t_1245cf2966c477 1-10,42,44-45,47-50,53
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_48c827c54267f4::t_e0e9fb36b23949 3-4,22-23,30,35,39-40,46,50-56,62,66-71,74-81,89,91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "77d9b644db9ce835cd472461d7e5714ad2bbd39e",
+  "prompts": {},
+  "sessions": {
+    "s_3e831274d9ea1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "45586116-fe25-4338-8ede-9f34f0e5655e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_48c827c54267f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7b891e4c-d822-43a3-965b-a87371af7af1",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
