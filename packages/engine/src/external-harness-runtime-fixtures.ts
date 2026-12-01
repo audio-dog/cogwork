@@ -1,4 +1,12 @@
-import { HarnessName, RunId, RunPlan, SessionId, WorkItemId, WorkspaceId } from "@cogwork/contracts";
+import {
+  HarnessCatalogChoice,
+  HarnessName,
+  RunId,
+  RunPlan,
+  SessionId,
+  WorkItemId,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
@@ -253,7 +261,7 @@ export const descriptor = (
   },
   authentication: { mode: "host", reference: "controlled host login" },
   catalog: {
-    models: [{ value: "controlled", label: "Controlled" }],
+    models: [HarnessCatalogChoice.make({ value: "controlled", label: "Controlled" })],
   },
   readiness: () =>
     Effect.succeed({

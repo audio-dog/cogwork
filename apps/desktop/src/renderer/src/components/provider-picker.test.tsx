@@ -1,4 +1,5 @@
 import {
+  HarnessCatalogChoice,
   HarnessName,
   HarnessOptionCatalog,
   HarnessReadiness,
@@ -35,7 +36,7 @@ const model = {
 };
 const catalog = {
   ...HarnessOptionCatalog.make({
-    models: [model],
+    models: [HarnessCatalogChoice.make(model)],
     policyProfiles: ["full"],
     provenance: { source: "managed" },
   }),

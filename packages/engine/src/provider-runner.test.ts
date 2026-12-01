@@ -1,4 +1,4 @@
-import { agUiTextDelta, RunPlan, RunPlanSandbox } from "@cogwork/contracts";
+import { agUiTextDelta, RunPlan, RunPlanContributionMember, RunPlanSandbox } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import { toolDefinition } from "@tanstack/ai";
 import * as Effect from "effect/Effect";
@@ -133,7 +133,13 @@ describe("providerRunner", { timeout: 30_000 }, () => {
       };
       const runner = providerRunner({ name: harnessName, runChat });
       const base = request({ checkoutPath: null });
-      const skills = [{ identity: "local:repo/skill/release", name: "release", source: "/skills/SKILL.md" }];
+      const skills = [
+        RunPlanContributionMember.make({
+          identity: "local:repo/skill/release",
+          name: "release",
+          source: "/skills/SKILL.md",
+        }),
+      ];
 
       yield* Stream.runDrain(runner.run({ ...base, plan: RunPlan.make({ ...base.plan, skills }) })).pipe(
         Effect.provide(providerRunnerLayer()),

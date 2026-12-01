@@ -1,6 +1,7 @@
 import {
   agUiIsSessionHandleEvent,
   agUiIsStructuredOutputComplete,
+  HarnessCatalogChoice,
   HarnessName,
   RunPlan,
   SessionId,
@@ -55,7 +56,7 @@ const companionRunner = {
   },
   authentication: { mode: "host", reference: "companion login" },
   catalog: {
-    models: [{ value: "companion", label: "Companion" }],
+    models: [HarnessCatalogChoice.make({ value: "companion", label: "Companion" })],
   },
   projectedMembers: [],
   planMiddleware: [],

@@ -6,6 +6,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
 import { type CheckRun, isFailing, latestFailingCheckAtMillis } from "../ci";
+import { providerWorkContext } from "../issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "../projector";
 import {
   catchUpParameter,
@@ -228,15 +229,15 @@ const pullRequestBody = ({ detail, checks, logs, reviews, files }: PullRequestFa
     changedFilesSection(files),
   ].join("\n");
 
-const proseOf = (facts: PullRequestFacts, feedback: ReadonlyArray<Feedback>) => ({
-  body: pullRequestBody(facts),
-  comments: feedback.map((comment) => ({
-    author: comment.authorLogin,
-    authorAssociation: comment.authorAssociation,
-    body: comment.body,
-    createdAtMillis: comment.atMillis,
-  })),
-});
+const proseOf = (facts: PullRequestFacts, feedback: ReadonlyArray<Feedback>) =>
+  providerWorkContext(
+    pullRequestBody(facts),
+    feedback.map((comment) => ({
+      ...comment,
+      author: comment.authorLogin,
+      createdAtMillis: comment.atMillis,
+    })),
+  );
 
 const changedFilesOf = (client: GitHubClientService, target: GitHubTargetConfig, pull: RawPull) =>
   pull.baseSha === undefined

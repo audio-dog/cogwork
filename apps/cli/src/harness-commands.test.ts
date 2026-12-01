@@ -1,5 +1,6 @@
 import {
   defaultControlStore,
+  HarnessEnablement,
   HarnessName,
   HarnessReadiness,
   HarnessReadinessItem,
@@ -30,7 +31,7 @@ describe("Harness commands", () => {
   it("labels daemon-only readiness when the daemon is offline", () => {
     const controlStore = {
       ...defaultControlStore,
-      harnessSettings: [{ harness: HarnessName.make("cursor"), enabled: false }],
+      harnessSettings: [HarnessEnablement.make({ harness: HarnessName.make("cursor"), enabled: false })],
     };
 
     assert.strictEqual(

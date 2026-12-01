@@ -14,6 +14,7 @@ import {
   IssueTrackerError,
   isParkNoticeMarker,
   type ListedTrackerItem,
+  providerWorkContext,
   type TrackerComment,
   type TrackerTargetFailure,
   type TrackerTargetRead,
@@ -211,15 +212,10 @@ export const makeIssueReads = (client: LinearClientService) => {
     ) {
       const target = yield* targetForIssue(workspace, id);
       const { body, comments } = yield* client.readProse(target, id);
-      return {
+      return providerWorkContext(
         body,
-        comments: comments.map((comment) => ({
-          author: comment.authorId,
-          authorAssociation: comment.authorAssociation,
-          body: comment.body,
-          createdAtMillis: comment.createdAtMillis,
-        })),
-      };
+        comments.map((comment) => ({ ...comment, author: comment.authorId })),
+      );
     }),
     readTriggerProse: Effect.fn("linear.readTriggerProse")(function* (
       workspace: WorkspaceIssueTrackerBinding,
