@@ -1,0 +1,21 @@
+apps/desktop/src/renderer/src/features/working-copy-provider.tsx
+  s_d2718ecf01ef4f::t_2ecbf08d457dc9 45,61,68
+apps/desktop/src/renderer/src/testing/working-copies.ts
+  s_d2718ecf01ef4f::t_41baff4af826d0 8,23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "87a402ad76affeebf073eb0ed2b8a3d329fe92bb",
+  "prompts": {},
+  "sessions": {
+    "s_d2718ecf01ef4f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a083c53d063d3efc3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
