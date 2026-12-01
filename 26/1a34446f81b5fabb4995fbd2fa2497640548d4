@@ -1,0 +1,37 @@
+apps/desktop/src/main/daemon-bridge.test.ts
+  s_e242953b8d585a::t_ce01070f900ef8 3-5,9-13,16-66
+apps/desktop/src/main/daemon-paths.ts
+  s_e242953b8d585a::t_55d7af8589ba23 3-7
+apps/desktop/src/main/desktop-environment.ts
+  s_e242953b8d585a::t_f4ebd3379373a6 4,31
+apps/desktop/src/main/desktop-notifications.test.ts
+  s_e242953b8d585a::t_9e292e95726081 3-4,44,52,55-56,61,67-69,71,73-77,80-81,84-139,145-208
+apps/desktop/src/main/desktop-notifications.ts
+  s_e242953b8d585a::t_d5b91d77f8ddf3 1-2,68-73,130-134,137-157,164,183,209-210,217,219
+apps/desktop/src/main/engine-command.test.ts
+  s_e242953b8d585a::t_30eef936ea0053 1-3,11,17,19-120
+apps/desktop/src/main/engine-command.ts
+  s_e242953b8d585a::t_395c1343719d4c 1,47,50,53,61-63
+apps/desktop/src/main/index.ts
+  s_e242953b8d585a::t_954d9686fd85bf 10,46-47,109-126,128-133,178-180,228,232
+configs/lint/oxlint/effect.ts
+  s_e242953b8d585a::t_85f90bcc71acf2 102-111
+oxlint.config.ts
+  s_e242953b8d585a::t_8df64dd26e7de9 3,172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "261a34446f81b5fabb4995fbd2fa2497640548d4",
+  "prompts": {},
+  "sessions": {
+    "s_e242953b8d585a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4523955a-a4a9-4328-bb13-503bbdc5c330",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
