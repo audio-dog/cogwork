@@ -9,7 +9,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { clockSource, latestScheduledInstant, makeClockSource, nextScheduledInstant } from "./clock-source";
 import type { TriggerReadPort, TriggerSource, TriggerSubscription } from "./trigger-source";
-import { makeWorkflowOptions } from "./workflow-options";
+import { workflowOptionsOf } from "./workflow-options";
 
 const subscription = (
   entry: string,
@@ -125,7 +125,7 @@ describe("ClockSource", () => {
     Effect.gen(function* () {
       const entry = clockSource.entries.find(({ key }) => key === WorkflowCatalogKey.make("schedule.daily"));
       if (entry === undefined) return assert.fail("missing daily entry");
-      const options = yield* makeWorkflowOptions(clockSource.options ?? []).list(entry, "zone", []);
+      const options = yield* workflowOptionsOf(clockSource.options ?? []).list(entry, "zone", []);
 
       assert.include(
         options.map(({ value }) => value),
@@ -167,7 +167,7 @@ describe("ClockSource", () => {
       const sweep = clock.entries.find(({ key }) => key === WorkflowCatalogKey.make("schedule.sweep"));
       if (sweep === undefined) return assert.fail("missing sweep entry");
 
-      const options = yield* makeWorkflowOptions(clock.options ?? []).list(sweep, "state", [workspace]);
+      const options = yield* workflowOptionsOf(clock.options ?? []).list(sweep, "state", [workspace]);
 
       assert.deepStrictEqual(
         options.map(({ value }) => value),

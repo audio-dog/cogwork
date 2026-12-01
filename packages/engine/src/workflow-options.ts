@@ -32,7 +32,7 @@ export const mergeOptions = (listed: ReadonlyArray<ReadonlyArray<WorkflowOption>
     .values(),
 ];
 
-export const makeWorkflowOptions = (systems: ReadonlyArray<SystemOptions>) => {
+export const workflowOptionsOf = (systems: ReadonlyArray<SystemOptions>) => {
   const readers = new Map(
     systems.flatMap(({ system, readers: byParameter }) =>
       Object.entries(byParameter).map(([parameter, reader]) => [`${system}/${parameter}`, reader] as const),
