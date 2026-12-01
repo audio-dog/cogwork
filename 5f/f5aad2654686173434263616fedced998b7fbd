@@ -1,0 +1,27 @@
+packages/engine/docs/adr/0020-full-runs-open-local-sockets-in-a-private-folder.md
+  s_acd7956e21325e::t_27887b9f3a5289 20-23,27-28,34-35
+  s_acd7956e21325e::t_fc9cf2a2e6f47d 72-74
+  s_acd7956e21325e::t_95ebe3517e9beb 42-45
+  s_acd7956e21325e::t_f45b9e5fe11c47 1-4,7-19,29-33,36-41,46-50,52-71,75-78
+  s_acd7956e21325e::t_273115c7193c30 5-6
+  s_acd7956e21325e::t_2aa15686f39cbc 51
+  s_acd7956e21325e::t_d5f34f68bc0ac4 24-26
+packages/engine/GLOSSARY-sandbox.md
+  s_acd7956e21325e::t_d6605aa0811d33 33-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5ff5aad2654686173434263616fedced998b7fbd",
+  "prompts": {},
+  "sessions": {
+    "s_acd7956e21325e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b291a210-b7bc-4f7a-b657-f0f92e62ec45",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
