@@ -5,7 +5,7 @@ Executes [ADR 0019](../adr/0019-per-workspace-operating-instructions-overrides.m
 The ADR's amendments to [ADR 0018](../adr/0018-contribution-files-live-in-three-authoring-trees.md)
 and engine ADR 0007 carry the same authority.
 
-Before writing code: invoke `/effect-ts` and read `docs/agent-patterns/effect-control-flow.md` and
+Before writing code: read `node_modules/effect/AGENTS.md` and `docs/agent-patterns/effect-control-flow.md` and
 `docs/agent-patterns/effect-test-layers.md`.
 
 ## Problem statement
