@@ -1,0 +1,133 @@
+apps/cli/src/platform-fixtures.ts
+  s_159eaeb5deca41::t_3ab5b3b5eac4e1 18,89-92
+apps/cli/src/rpc.ts
+  s_159eaeb5deca41::t_212e7a02b6df1d 226,238,261
+apps/cli/src/terminal-text.ts
+  s_159eaeb5deca41::t_6d9d9b796c3492 7-9
+apps/cli/src/watch.test.ts
+  s_159eaeb5deca41::t_ee4ace2fd59d06 48
+apps/desktop/src/main/index.ts
+  s_159eaeb5deca41::t_69d699a5e1c9eb 102,324
+apps/desktop/src/main/quit.test.ts
+  s_159eaeb5deca41::t_74cc115346e584 25,28-29,50-51,53,59,62,64,76,81
+apps/desktop/src/main/window.ts
+  s_159eaeb5deca41::t_49897e8970d368 25,27,97
+apps/desktop/src/renderer/src/components/buffered-field.tsx
+  s_159eaeb5deca41::t_1835a1b99f5d86 67
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  s_159eaeb5deca41::t_aaf7606201c1d5 240
+apps/desktop/src/renderer/src/components/provider-picker.test.tsx
+  s_159eaeb5deca41::t_ebd5781770bce8 9,38-39,44-45
+apps/desktop/src/renderer/src/components/providers-settings-provider.test.ts
+  s_159eaeb5deca41::t_fc182a190ecf54 5
+apps/desktop/src/renderer/src/components/providers-settings-provider.tsx
+  s_159eaeb5deca41::t_b07aff2f988014 1-155
+apps/desktop/src/renderer/src/components/register-workspace-dialog.tsx
+  s_159eaeb5deca41::t_3ae9d20e7b5c73 135
+apps/desktop/src/renderer/src/components/route-error.tsx
+  s_159eaeb5deca41::t_ab6dd19cfb5742 21
+apps/desktop/src/renderer/src/components/settings-sidebar.tsx
+  s_159eaeb5deca41::t_64ee67b8f13f7c 104
+apps/desktop/src/renderer/src/components/traits-menu.test.tsx
+  s_159eaeb5deca41::t_d4636def9e29bb 8,34-35,40-41
+apps/desktop/src/renderer/src/features/connection-form.test.ts
+  s_159eaeb5deca41::t_d83c73008ad546 58
+apps/desktop/src/renderer/src/features/desktop-notifications.tsx
+  s_159eaeb5deca41::t_23117b1526a27a 83
+apps/desktop/src/renderer/src/features/harnesses-view.test.ts
+  s_159eaeb5deca41::t_21360641c433c1 12,35,117-119
+apps/desktop/src/renderer/src/features/harnesses-view.ts
+  s_159eaeb5deca41::t_f5ecd4302e4227 10,25-32,39-41
+apps/desktop/src/renderer/src/features/operation-settings.ts
+  s_159eaeb5deca41::t_d00555cce9b07f 22,52,135
+apps/desktop/src/renderer/src/features/use-engine-status.ts
+  s_159eaeb5deca41::t_8e6182860b6e5e 44
+apps/desktop/src/renderer/src/features/use-window-preferences.ts
+  s_159eaeb5deca41::t_f0ea6bca54513b 18
+apps/desktop/src/renderer/src/features/workflow-transfer.ts
+  s_159eaeb5deca41::t_25127a67e65f34 113-115
+apps/desktop/src/renderer/src/routes/_app/attention.tsx
+  s_159eaeb5deca41::t_227b13cd522ebe 72,75,83
+apps/desktop/src/renderer/src/routes/settings/providers.tsx
+  s_159eaeb5deca41::t_16d71208521cf0 20,23,37
+apps/desktop/src/renderer/src/store/right-panel.test.ts
+  s_159eaeb5deca41::t_c7937a80fe3839 19-21
+apps/desktop/src/renderer/src/store/right-panel.ts
+  s_159eaeb5deca41::t_9e243148920a10 75,80,82-83,97,99,104
+configs/lint/areas/c-07.ts
+  s_159eaeb5deca41::t_65d80fa33d9486 1-30
+configs/lint/areas/t-02.ts
+  s_159eaeb5deca41::t_bcb87f5d1dacbd 1-48
+oxlint.config.ts
+  s_a729ea197404be::t_9597c13030ac1f 5,32,146,150
+packages/cursor-acp/src/harness.test.ts
+  s_159eaeb5deca41::t_d64e47aaa2c16c 22,90-94,96-106,108-120,176,206-212,347-352,441-448,450-466
+packages/engine/src/authoring-tree.ts
+  s_159eaeb5deca41::t_956dea9f1375c2 12,44
+packages/engine/src/clock-source.test.ts
+  s_159eaeb5deca41::t_e7ee968f1f9902 1-8,13,120,123,163
+packages/engine/src/clock-source.ts
+  s_159eaeb5deca41::t_12544bf2627b03 2,4,9,259,261,305,403
+packages/engine/src/commands.ts
+  s_159eaeb5deca41::t_c1a63cf25fa019 39,56,198,277
+packages/engine/src/connection-verify.ts
+  s_159eaeb5deca41::t_eef78fe5800b1e 10,47,60,71,75,85
+packages/engine/src/connection.test.ts
+  s_159eaeb5deca41::t_e89fd84564a585 1,17,33
+packages/engine/src/connection.ts
+  s_159eaeb5deca41::t_c5aff7b98bc7ab 8,16,52-53,169-170,270-273,280,303,387
+packages/engine/src/coordination-contract.ts
+  s_159eaeb5deca41::t_046813af9cab91 1,7,32-36,48-51,59
+packages/engine/src/coordination-control-store.test.ts
+  s_159eaeb5deca41::t_e1730f35e44ded 1-10,20,26-27,30,51,70,84,130,136,140,147,158
+packages/engine/src/coordination-control-store.ts
+  s_159eaeb5deca41::t_7dc7d85107892c 19,416
+packages/engine/src/coordination-fold.test.ts
+  s_159eaeb5deca41::t_7687e94f6434a1 1,4,69,97,114-116,124-125,132,138,158-161,167,169,200,219,227,235,243,251,259,261-263
+packages/engine/src/coordination.ts
+  s_159eaeb5deca41::t_11892c5153a10d 10,18,22,48-55,158,162,166,170,174-175,233-234,248,411-431
+packages/engine/src/crash-recovery.ts
+  s_159eaeb5deca41::t_121dc150b89f9c 1,28
+packages/engine/src/credential-store.ts
+  s_159eaeb5deca41::t_fa11528974de90 11,379,387,397
+packages/engine/src/daemon-event-bus.test.ts
+  s_159eaeb5deca41::t_cc5e1ea1a17e9d 19,30,115
+packages/engine/src/daemon-event-bus.ts
+  s_a729ea197404be::t_7789191c2c8421 100-101
+packages/engine/src/github/cli-credential.test.ts
+  s_159eaeb5deca41::t_c4ab225cceb4d6 35-38
+packages/engine/src/github/ready-to-merge.test.ts
+  s_159eaeb5deca41::t_488709dff6847a 12,59-61
+packages/engine/src/granola-http.ts
+  s_159eaeb5deca41::t_12e8e22d644dae 1,3,6,87-92
+packages/engine/src/linear/client-credentials.test.ts
+  s_159eaeb5deca41::t_d3cc62a5ad1789 57-60
+packages/engine/src/linear/oauth.test.ts
+  s_159eaeb5deca41::t_48ffc370e08345 296-299
+packages/process-diagnostics/src/process-profiler.ts
+  s_159eaeb5deca41::t_944dde938d648d 195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "894c04f9d0f5aca44df9c6ff319a5733bd21cbd6",
+  "prompts": {},
+  "sessions": {
+    "s_159eaeb5deca41": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a74f3e72-22ff-42fb-91fd-900aec648910",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_a729ea197404be": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f6a2f89c-51be-47e5-9905-ff0025286e8c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
