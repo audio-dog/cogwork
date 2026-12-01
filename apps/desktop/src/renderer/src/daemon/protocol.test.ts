@@ -7,6 +7,7 @@ import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
+import * as FiberSet from "effect/FiberSet";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Logger from "effect/Logger";
@@ -97,11 +98,20 @@ const makeBridge = (socketPath: string): DaemonRpcBridge & { readonly dispose: (
   };
 };
 
-const scopedBridge = (socketPath: string) =>
-  Effect.acquireRelease(
-    Effect.sync(() => makeBridge(socketPath)),
-    (bridge) => Effect.promise(() => bridge.dispose()),
-  );
+const scopedSocketBridge = () =>
+  Effect.gen(function* () {
+    const fileSystem = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const socketPath = path.join(
+      yield* fileSystem.makeTempDirectoryScoped({ prefix: "cf-ipc-rpc-" }),
+      "daemon.sock",
+    );
+    const bridge = yield* Effect.acquireRelease(
+      Effect.sync(() => makeBridge(socketPath)),
+      (bridge) => Effect.promise(() => bridge.dispose()),
+    );
+    return { socketPath, bridge };
+  });
 
 const makeStalledBridge = () => {
   const connection = Promise.withResolvers<void>();
@@ -153,7 +163,7 @@ class FloodBridgeProbe extends Context.Service<
   static readonly layer = Layer.effect(
     FloodBridgeProbe,
     Effect.gen(function* () {
-      const context = yield* Effect.context<never>();
+      const runPromise = yield* FiberSet.makeRuntimePromise();
       const connections = yield* Ref.make(0);
       const connectedSession = yield* Ref.make<RpcSessionId | null>(null);
       const initialConnectionReady = yield* Deferred.make<void>();
@@ -166,7 +176,7 @@ class FloodBridgeProbe extends Context.Service<
       return {
         bridge: {
           connect: (sessionId) =>
-            Effect.runPromiseWith(context)(
+            runPromise(
               Ref.updateAndGet(connections, (count) => count + 1).pipe(
                 Effect.flatMap((count) => {
                   const waitForReconnect =
@@ -186,7 +196,7 @@ class FloodBridgeProbe extends Context.Service<
                 Effect.tap(() => Deferred.succeed(initialConnectionReady, undefined)),
               ),
             ),
-          disconnect: () => Effect.runPromiseWith(context)(Ref.set(connectedSession, null)),
+          disconnect: () => runPromise(Ref.set(connectedSession, null)),
           send: () => undefined,
           onData: (listener) => {
             dataListeners.add(listener);
@@ -404,16 +414,8 @@ describe("IPC RPC protocol", () => {
 
   it.live("carries a query and a stream over the relay to a real RPC server", () =>
     Effect.gen(function* () {
-      const fileSystem = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      const socketPath = path.join(
-        yield* fileSystem.makeTempDirectoryScoped({ prefix: "cf-ipc-rpc-" }),
-        "daemon.sock",
-      );
-      const bridge = yield* scopedBridge(socketPath);
-      const relay = yield* Layer.build(
-        layerProtocolIpc(bridge).pipe(Layer.provideMerge(serverLayer(socketPath))),
-      );
+      const { socketPath, bridge } = yield* scopedSocketBridge();
+      const relay = yield* Layer.build(layerProtocolIpc(bridge).pipe(Layer.provide(serverLayer(socketPath))));
       const client = yield* RpcClient.make(TestRpcs).pipe(Effect.provideContext(relay));
 
       const pong = yield* client.Ping();
@@ -429,12 +431,7 @@ describe("IPC RPC protocol", () => {
     () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
-        const path = yield* Path.Path;
-        const socketPath = path.join(
-          yield* fileSystem.makeTempDirectoryScoped({ prefix: "cf-ipc-rpc-" }),
-          "daemon.sock",
-        );
-        const bridge = yield* scopedBridge(socketPath);
+        const { socketPath, bridge } = yield* scopedSocketBridge();
         const relay = yield* Layer.build(layerProtocolIpc(bridge));
         const client = yield* RpcClient.make(TestRpcs).pipe(Effect.provideContext(relay));
 
