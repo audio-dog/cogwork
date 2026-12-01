@@ -16,6 +16,7 @@ import {
 import type { AnyTool } from "@tanstack/ai";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
+import type * as Digest from "effect/crypto/Digest";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -174,6 +175,7 @@ export const fullHarnessExecution: HarnessExecution = {
 };
 
 export type HarnessRunnerEnv =
+  | Digest.Digest
   | SessionStore
   | ContextAssembler
   | CredentialStore
@@ -279,7 +281,7 @@ export interface HarnessService {
   readonly planMiddleware: (harness: HarnessName) => ReadonlyArray<RunPlanMiddlewareName>;
 }
 
-/** @effect-expect-leaking ContextAssembler | CredentialStore | FileSystem | HttpClient | Path | SessionStore */
+/** @effect-expect-leaking ContextAssembler | CredentialStore | Digest | FileSystem | HttpClient | Path | SessionStore */
 export class Harness extends Context.Service<Harness, HarnessService>()("@cogwork/engine/harness") {}
 
 const unknownHarness = (harness: HarnessName) =>

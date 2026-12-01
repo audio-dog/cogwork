@@ -1,6 +1,3 @@
-// @effect-diagnostics-next-line nodeBuiltinImport:off
-import { createHash } from "node:crypto";
-
 import {
   issueTrackerErrorIsPermanent,
   keyOf,
@@ -19,6 +16,7 @@ import {
   type WorkflowOperation,
   type WorkflowParameterValue,
 } from "@cogwork/contracts";
+import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -100,7 +98,8 @@ const digestWorkflowActionPlan = Effect.fn("WorkflowActionPlan.digest")(function
       WorkflowActionPlanDecodeError.make({ reason: "invalid", message: "Action plan encoding failed" }),
     ),
   );
-  return createHash("sha256").update(encoded).digest("hex");
+  const digest = yield* Digest.Digest;
+  return yield* digest.digestHex(Digest.sha256, new TextEncoder().encode(encoded));
 });
 
 const cogworkTarget = Effect.succeed<WorkflowActionTarget>({ _tag: "Cogwork" });

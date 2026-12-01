@@ -1,5 +1,6 @@
 import { HarnessName, RunPlan, SessionId } from "@cogwork/contracts";
 import { ContextAssembler, CredentialStore, type Harness, SessionStore, Tools } from "@cogwork/engine";
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import type { AcpJsonRpcStream } from "@tanstack/ai-acp";
 import { memoryPersistence } from "@tanstack/ai-persistence";
 import * as Effect from "effect/Effect";
@@ -142,6 +143,7 @@ export const harnessRunnerLayer = Layer.mergeAll(
   Layer.succeed(CredentialStore.CredentialStore, harnessServices.credentialStore),
   Layer.succeed(FileSystem.FileSystem, harnessServices.fileSystem),
   Path.layer,
+  NodeCrypto.layerDigest,
   FetchHttpClient.layer,
 );
 

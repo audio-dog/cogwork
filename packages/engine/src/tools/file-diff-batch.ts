@@ -1,6 +1,3 @@
-// @effect-diagnostics-next-line nodeBuiltinImport:off
-import { createHash } from "node:crypto";
-
 import type { SandboxFileEvent } from "@tanstack/ai-sandbox";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
@@ -287,10 +284,9 @@ const baseEntries = Effect.fn("Tools.baseEntries")(function* (
   );
 });
 
-const emptyDiff = () => ({
-  diff: "",
-  fingerprint: createHash("sha256").digest("base64"),
-});
+const emptyDiffFingerprint = "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=";
+
+const emptyDiff = () => ({ diff: "", fingerprint: emptyDiffFingerprint });
 
 const streamAddPatch = (sandbox: WorktreeSandbox, rel: string) =>
   streamDiff(sandbox, `${gitDiffCommand} --no-index -- /dev/null ${quote(rel)}`, rel, new Set([0, 1]));

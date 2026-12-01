@@ -1,4 +1,5 @@
 import { HarnessName, RunPlan, type RunPlanSubagent, SessionId } from "@cogwork/contracts";
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
 import { EventType, InMemoryRunStore, type ModelMessage, type StreamChunk } from "@tanstack/ai";
@@ -224,5 +225,6 @@ export const providerRunnerLayer = (
     sessionLayer([]),
     NodeFileSystem.layer,
     NodePath.layer,
+    NodeCrypto.layerDigest,
     httpClient,
   );

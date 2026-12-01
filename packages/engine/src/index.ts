@@ -12,7 +12,6 @@ export * as DaemonEventBus from "./daemon-event-bus";
 export * as EventPublisher from "./event-publisher";
 export * as ExternalHarnessRuntime from "./external-harness-runtime";
 export * as ExternalHarnessSandbox from "./external-harness-runtime-local-process";
-export * as ExternalHarnessWorkspace from "./external-harness-runtime-workspace";
 export * as Git from "./git";
 export * as GitHub from "./github";
 export * as Granola from "./granola-login";

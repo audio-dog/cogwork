@@ -11,7 +11,11 @@ import type {
   ExternalHarnessRuntimeInputs,
 } from "./external-harness-runtime";
 import { localProcessSandboxProvider } from "./external-harness-runtime-local-process";
-import { harnessWorkspace, workspaceSecretValues } from "./external-harness-runtime-workspace";
+import {
+  harnessWorkspace,
+  mcpBearerEnvironmentName,
+  workspaceSecretValues,
+} from "./external-harness-runtime-workspace";
 import {
   type HarnessAuthenticationMode,
   HarnessError,
@@ -166,6 +170,12 @@ const resolvedRequest = Effect.fn("ExternalHarnessRuntime.resolveRequest")(funct
 ) {
   const resumeHandle = yield* resolveResumeHandle(session);
   const writablePaths = yield* gitWritablePaths(descriptor, request.plan.harness.profile, checkoutPath);
+  const mcp = yield* Effect.forEach(resolvedMcpSkills(request), (server) =>
+    Effect.map(mcpBearerEnvironmentName(server.name), (bearerEnvironmentName) => ({
+      ...server,
+      bearerEnvironmentName,
+    })),
+  );
   return {
     identity: { run: request.plan.id, session, resumeHandle },
     selection: { model: request.plan.harness.model, options: request.plan.harness.options },
@@ -174,7 +184,7 @@ const resolvedRequest = Effect.fn("ExternalHarnessRuntime.resolveRequest")(funct
     access: request.access,
     instructions: request.plan.instructions,
     operatingInstructions: request.plan.operatingInstructions,
-    mcp: resolvedMcpSkills(request),
+    mcp,
     secrets: { mcp: request.mcpCredentials },
     checkout: { path: checkoutPath, gitWritablePaths: writablePaths },
     prompt: [workContextMessage(request.plan.workContext), ...request.plan.messages],

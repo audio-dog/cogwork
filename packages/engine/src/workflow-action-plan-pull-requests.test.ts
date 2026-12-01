@@ -6,6 +6,7 @@ import {
   WorkflowActionPlanStep,
   WorkflowDocument,
 } from "@cogwork/contracts";
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -141,7 +142,7 @@ describe("Workflow action plan", () => {
       }
       assert.isTrue(Result.isFailure(rejected));
       if (Result.isFailure(rejected)) assert.include(rejected.failure.message, "src/review.ts:99");
-    }),
+    }).pipe(Effect.provide(NodeCrypto.layerDigest)),
   );
 
   it.effect("posts each review event once and creates one pending review", () => {
@@ -337,7 +338,7 @@ describe("Workflow action plan", () => {
       assert.deepStrictEqual(ready.steps[0]?.target, openPullRequestStep.target);
       assert.deepInclude(declined, { reason: "declined", message: reason });
       assert.deepInclude(unavailable, { reason: "unavailable", message: offline });
-    }).pipe(Effect.provide(worktreeLayer));
+    }).pipe(Effect.provide(Layer.merge(worktreeLayer, NodeCrypto.layerDigest)));
   });
 
   it.effect("opens the pull request from the Run branch without a second readiness check", () => {

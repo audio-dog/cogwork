@@ -1,3 +1,4 @@
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
@@ -48,5 +49,6 @@ export const engineTestLayer = ({
       ),
     ),
     Path.layer,
+    NodeCrypto.layerDigest,
   );
 };

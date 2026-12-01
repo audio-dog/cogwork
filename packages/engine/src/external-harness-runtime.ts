@@ -102,6 +102,10 @@ export interface ExternalHarnessSecrets {
   readonly mcp: ReadonlyMap<string, Redacted.Redacted<string>>;
 }
 
+export interface ExternalHarnessMcpServer extends ResolvedMcpSkill {
+  readonly bearerEnvironmentName: string;
+}
+
 export interface ExternalHarnessResolvedRequest {
   readonly identity: ExternalHarnessIdentity;
   readonly selection: ExternalHarnessSelection;
@@ -110,7 +114,7 @@ export interface ExternalHarnessResolvedRequest {
   readonly access: RunAccess;
   readonly instructions: ReadonlyArray<RunPlanInstruction>;
   readonly operatingInstructions: RunPlanOperatingInstructions;
-  readonly mcp: ReadonlyArray<ResolvedMcpSkill>;
+  readonly mcp: ReadonlyArray<ExternalHarnessMcpServer>;
   readonly secrets: ExternalHarnessSecrets;
   readonly checkout: ExternalHarnessCheckout;
   readonly prompt: ReadonlyArray<RunPlanMessage>;

@@ -8,6 +8,7 @@ import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 import { TestClock } from "effect/testing";
 
+import { computeFileDiffBatch } from "./file-diff-batch";
 import { FILE_DIFF_EVENT, toFileDiffEvent, watchWorktreeDiffs } from "./file-diff-feed";
 import {
   decodeDiffValue,
@@ -22,7 +23,14 @@ import {
   withExecProbe,
   yieldToHost,
 } from "./file-diff-fixtures";
-import { boundedDiff, computeDiff, fileDiffExecDuration, fileDiffGitChildren } from "./file-diff-git";
+import {
+  boundedDiff,
+  completeDiffOutput,
+  computeDiff,
+  fileDiffExecDuration,
+  fileDiffGitChildren,
+  pendingDiffOutput,
+} from "./file-diff-git";
 import { writeFile } from "./owned-tools";
 import { resolveBaseSha, type WorktreeSandbox } from "./sandbox";
 
@@ -340,6 +348,18 @@ describe("file diff content", { timeout: 30_000 }, () => {
       const actual = yield* Effect.forEach(shipped, (event) => decodeDiffValue(event.value));
       assert.strictEqual(actual.find(({ path }) => path === "tracked")?.diff, boundedDiff(expected.stdout));
       assert.isTrue(actual.some(({ path }) => path === "seed.txt"));
+    }),
+  );
+
+  it.effect("fingerprints an empty batch diff the same as an empty streamed diff", () =>
+    Effect.gen(function* () {
+      const sandbox = yield* openSandbox();
+      const [deleted] = yield* computeFileDiffBatch(sandbox, "", Effect.succeed(new Set<string>()), [
+        { type: "delete", path: "/workspace/seed.txt", timestamp: 0 },
+      ]);
+      const streamed = completeDiffOutput(pendingDiffOutput());
+      assert.strictEqual(deleted?.fingerprint, "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=");
+      assert.strictEqual(deleted?.fingerprint, streamed.fingerprint);
     }),
   );
 });

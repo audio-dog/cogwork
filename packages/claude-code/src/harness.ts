@@ -3,7 +3,6 @@ import {
   CredentialStore,
   ExternalHarnessRuntime,
   ExternalHarnessSandbox,
-  ExternalHarnessWorkspace,
   Harness,
   HarnessBridge,
   Provider,
@@ -299,14 +298,15 @@ const turnDiagnostics = (mode: ClaudeAuthenticationMode, cause: unknown) => {
   return harnessError("turn", true, message);
 };
 
-const mcpServerEntry = (server: Harness.ResolvedMcpSkill) => {
-  const environmentName = ExternalHarnessWorkspace.mcpBearerEnvironmentName(server.name);
+const mcpServerEntry = (server: ExternalHarnessRuntime.ExternalHarnessMcpServer) => {
   return [
     server.name,
     {
       type: "http",
       url: server.endpoint,
-      ...(server.bearer === null ? {} : { headers: { Authorization: `Bearer \${${environmentName}}` } }),
+      ...(server.bearer === null
+        ? {}
+        : { headers: { Authorization: `Bearer \${${server.bearerEnvironmentName}}` } }),
     },
   ] as const;
 };
@@ -314,7 +314,7 @@ const mcpServerEntry = (server: Harness.ResolvedMcpSkill) => {
 // The adapter splits `claudeExecutable` on spaces, so an inline JSON argument must hold none.
 const inlineJson = (value: unknown) => JSON.stringify(value).replaceAll(" ", "\\u0020");
 
-const inlineMcpConfig = (servers: ReadonlyArray<Harness.ResolvedMcpSkill>) => {
+const inlineMcpConfig = (servers: ReadonlyArray<ExternalHarnessRuntime.ExternalHarnessMcpServer>) => {
   if (servers.length === 0) return "";
   return inlineJson({ mcpServers: Object.fromEntries(servers.map(mcpServerEntry)) });
 };

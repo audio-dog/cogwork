@@ -1,4 +1,5 @@
 import { HarnessCatalogChoice, HarnessName, RunPlan } from "@cogwork/contracts";
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, describe, it } from "@effect/vitest";
 import { memoryPersistence } from "@tanstack/ai-persistence";
 import * as Effect from "effect/Effect";
@@ -53,6 +54,7 @@ const harnessRunnerLayer = Layer.mergeAll(
   Layer.succeed(CredentialStore, harnessServices.credentialStore),
   Layer.succeed(FileSystem.FileSystem, harnessServices.fileSystem),
   Path.layer,
+  NodeCrypto.layerDigest,
   FetchHttpClient.layer,
 );
 

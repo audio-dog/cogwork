@@ -9,6 +9,7 @@ import {
   WorkItemId,
 } from "@cogwork/contracts";
 import { ContextAssembler, CredentialStore, type Harness, SessionStore, Tools } from "@cogwork/engine";
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
 import { assert } from "@effect/vitest";
@@ -74,6 +75,7 @@ const harnessLayer = Layer.mergeAll(
   }),
   NodeFileSystem.layer,
   NodePath.layer,
+  NodeCrypto.layerDigest,
   FetchHttpClient.layer,
 );
 
