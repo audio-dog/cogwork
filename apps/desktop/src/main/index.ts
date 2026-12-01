@@ -7,7 +7,7 @@ import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { electronApp, optimizer } from "@electron-toolkit/utils";
-import { Cause, Effect, Exit, Layer, ManagedRuntime, Stream, SubscriptionRef } from "effect";
+import { Cause, Effect, Exit, Layer, ManagedRuntime, Path, Stream, SubscriptionRef } from "effect";
 import { app, BrowserWindow, crashReporter, dialog, Notification, powerMonitor, shell } from "electron";
 
 import appIdentity from "../../app-identity.json";
@@ -43,7 +43,9 @@ const requestQuit = () => {
 };
 
 const windowPreferences = createWindowPreferencesStore();
-const diagnosticsDirectory = dirname(defaultSocketPath);
+const path: Path.Path = Effect.runSync(Effect.provide(Path.Path, NodePath.layer));
+const socketPath = defaultSocketPath(path);
+const diagnosticsDirectory = dirname(socketPath);
 
 const windowDeps: MainWindowDeps = {
   shouldQuit: () => control.quitting,
@@ -106,12 +108,11 @@ const makeDesktopNotifications = () =>
   });
 
 const makeSupervisorLayer = (environment: NodeJS.ProcessEnv) => {
-  const socketPath = defaultSocketPath;
   const baseDir = app.isPackaged ? process.resourcesPath : join(app.getAppPath(), "..", "..");
   const shutdown = resolveEngineShutdownBudgets();
   return engineSupervisorLayer({
     command: () =>
-      resolveEngineCommand({
+      resolveEngineCommand(path, {
         socketPath,
         packaged: app.isPackaged,
         baseDir,
@@ -220,11 +221,11 @@ const bootstrap = () => {
       mainLogger.error(`Render process gone: ${details.reason} (exitCode ${details.exitCode})`);
     });
 
-    const notifications = makeDesktopNotifications();
+    const notifications: DesktopNotifications = Effect.runSync(makeDesktopNotifications());
     shellState.notifications = notifications;
     const supervisor = await runtime.runPromise(EngineSupervisor);
     registerIpc({
-      socketPath: defaultSocketPath,
+      socketPath,
       supervisor,
       windowPreferences,
       diagnosticsDirectory,

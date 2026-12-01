@@ -150,6 +150,7 @@ const decodeEvent = (event: DaemonEvent, arrival: number, ordinal: number): Acti
     QueueChanged: () => null,
     WorkflowChanged: () => null,
     WorkflowDeleted: () => null,
+    ItemStartedOver: () => null,
     ItemChanged: ({ item, workspace }): ActivityRow => {
       return {
         id: rowId(ordinal),
@@ -288,6 +289,7 @@ export const ingestDaemonEvent = (
     RunActivity: () => session.workflows,
     ItemChanged: () => session.workflows,
     ItemRemoved: () => session.workflows,
+    ItemStartedOver: () => session.workflows,
     RunChanged: () => session.workflows,
     WorkspaceChanged: () => session.workflows,
     WorkspaceRemoved: () => session.workflows,

@@ -80,6 +80,12 @@ export const handBackTargetAtom = Atom.keepAlive(
   } | null>(null),
 );
 
+export const previewStartOverAtom = Atom.family((_workItem: WorkItemId) =>
+  DaemonAtomRpc.mutation("PreviewStartOver"),
+);
+
+export const startOverAtom = Atom.family((_workItem: WorkItemId) => DaemonAtomRpc.mutation("StartOver"));
+
 export const setSchedulingAtom = DaemonAtomRpc.mutation("SetScheduling");
 
 export const setDaemonLimitAtom = DaemonAtomRpc.mutation("SetDaemonLimit");

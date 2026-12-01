@@ -61,6 +61,7 @@ export const DaemonEvent = Schema.TaggedUnion({
   RunActivity: { emittedAtMillis: Schema.Finite, activity: RunActivity },
   ItemChanged: { emittedAtMillis: Schema.Finite, workspace: WorkspaceId, item: ReadModelItem },
   ItemRemoved: { emittedAtMillis: Schema.Finite, workspace: WorkspaceId, id: WorkItemId },
+  ItemStartedOver: { emittedAtMillis: Schema.Finite, workspace: WorkspaceId, workItem: WorkItemId },
   RunChanged: { emittedAtMillis: Schema.Finite, run: RunSummary },
   WorkspaceChanged: { emittedAtMillis: Schema.Finite, workspace: WorkspaceState },
   WorkspaceRemoved: {

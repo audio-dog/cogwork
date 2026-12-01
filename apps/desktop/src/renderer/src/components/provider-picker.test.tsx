@@ -5,7 +5,6 @@ import {
   HarnessReadinessItem,
   HarnessState,
 } from "@cogwork/contracts";
-import * as Schema from "effect/Schema";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
@@ -16,7 +15,7 @@ import {
 } from "../features/operation-settings";
 import { ProviderPicker, type ProviderPickerValue } from "./provider-picker";
 
-const harness = Schema.decodeSync(HarnessName)("codex");
+const harness = HarnessName.make("codex");
 const model = {
   value: "model-a",
   label: "Model A",
