@@ -1,0 +1,20 @@
+apps/desktop/src/preload/index.ts
+  h_46518a29d4dd91 4,26-35,76
+packages/claude-code/src/model.ts
+  h_46518a29d4dd91 62-64
+packages/codex-cli/src/model.ts
+  h_46518a29d4dd91 14
+packages/cursor-acp/src/model.ts
+  h_46518a29d4dd91 278-280
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ab592129045d5a0c78164ef179d817e2e44e8041",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
