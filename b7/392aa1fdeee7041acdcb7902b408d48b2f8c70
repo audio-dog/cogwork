@@ -1,0 +1,25 @@
+apps/desktop/src/renderer/src/features/attention-session.tsx
+  s_c35a99b7f62918::t_d9a62f6cb516be 394-402,408
+apps/desktop/src/renderer/src/features/format.ts
+  s_c35a99b7f62918::t_8d61b36e14df44 5,14
+apps/desktop/src/renderer/src/features/report-error.ts
+  s_c35a99b7f62918::t_e18f774e834506 1,14
+apps/desktop/src/renderer/src/features/use-now.ts
+  s_c35a99b7f62918::t_c1515130cd07cc 10-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b7392aa1fdeee7041acdcb7902b408d48b2f8c70",
+  "prompts": {},
+  "sessions": {
+    "s_c35a99b7f62918": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "969d088b-a819-4651-852f-b07a08e73b7f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
