@@ -49,7 +49,7 @@ const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssu
     Effect.provideService(
       Coordination,
       coordinationService(
-        yield* Ref.make<string | null>(null),
+        Effect.succeed([]),
         yield* Ref.make(0),
         yield* Ref.make<string | null>(selectedEvent.revision),
       ),

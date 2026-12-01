@@ -30,6 +30,7 @@ import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projec
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { makeScriptedSource } from "./scripted-source";
 import { make } from "./trigger-observation";
+import type { TriggerAdmission } from "./trigger-observation-admission";
 import {
   makeMemoryTriggerObservationStore,
   TriggerObservationStore,
@@ -162,7 +163,6 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
     } = {},
   ) {
     const current = yield* Ref.make(record(true, options.document ?? selectedDocument));
-    const processed = yield* Ref.make<string | null>(null);
     const observed = yield* Ref.make(0);
     const sourceRevision = yield* Ref.make<string | null>(null);
     const assigneeReads = yield* Ref.make<ReadonlyArray<WorkItemId>>([]);
@@ -170,7 +170,8 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
       options.source?.id ?? "clock",
       options.source?.entries ?? clockEntries,
     );
-    const store = options.store ?? (yield* makeMemoryTriggerObservationStore);
+    const memoryStore = yield* makeMemoryTriggerObservationStore;
+    const store = options.store ?? memoryStore;
     const bus = yield* makeDaemonEventBus;
     const readAssignees = options.assignees ?? (() => Effect.succeed(["owner"]));
     const tracker = {
@@ -182,7 +183,8 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
       assignees: (_workspace: WorkspaceIssueTrackerBinding, itemId: WorkItemId) =>
         Ref.update(assigneeReads, (reads) => [...reads, itemId]).pipe(Effect.andThen(readAssignees(itemId))),
     };
-    const coordination = options.coordination ?? coordinationService(processed, observed, sourceRevision);
+    const coordination =
+      options.coordination ?? coordinationService(memoryStore.processed, observed, sourceRevision);
     const observation = yield* make.pipe(
       Effect.provideService(Workflows, workflowService(current)),
       Effect.provideService(Coordination, coordination),
@@ -197,7 +199,7 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
     );
     yield* Effect.yieldNow;
     yield* observation.refresh;
-    return { observation, scripted, assigneeReads, observed, coordination, store };
+    return { observation, scripted, assigneeReads, observed, coordination, store, current };
   },
 );
 
@@ -244,21 +246,27 @@ export const workflowService = (current: Ref.Ref<WorkflowRecord>): WorkflowsServ
   listOptions: () => Effect.succeed([]),
 });
 
+export const processedRevisions = (processed: ReadonlyArray<TriggerAdmission>) =>
+  Object.fromEntries(processed.map(({ subscription, event }) => [subscription.workflow, event.revision]));
+
 export const coordinationService = (
-  processed: Ref.Ref<string | null>,
+  processed: Effect.Effect<ReadonlyArray<TriggerAdmission>>,
   observed: Ref.Ref<number>,
   sourceRevision: Ref.Ref<string | null>,
 ): CoordinationService => ({
   fold,
   read: () =>
-    Effect.map(Effect.all([Ref.get(processed), Ref.get(sourceRevision)]), ([revision, observedRevision]) =>
+    Effect.map(Effect.all([processed, Ref.get(sourceRevision)]), ([admissions, observedRevision]) =>
       fold(
         {
           claim: null,
           attempts: [],
           handbacks: [],
           parks: [],
-          revision: { observed: observedRevision ?? event.revision, processed: revision },
+          revision: {
+            observed: observedRevision ?? event.revision,
+            processed: processedRevisions(admissions),
+          },
         },
         "cogwork",
         0,
@@ -278,7 +286,6 @@ export const coordinationService = (
         ),
       ),
     ),
-  markProcessed: (_ref, revision) => Ref.set(processed, revision),
 });
 
 const failOnFirstStart = (failure: SourceFailure) => (count: number) =>

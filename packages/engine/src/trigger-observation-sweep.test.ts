@@ -69,7 +69,7 @@ const parkedCoordination = Effect.fn("TriggerObservationTest.parkedCoordination"
   atMillis: number,
 ) {
   const unparked = coordinationService(
-    yield* Ref.make<string | null>(null),
+    Effect.succeed([]),
     yield* Ref.make(0),
     yield* Ref.make<string | null>(null),
   );
@@ -173,7 +173,7 @@ describe("TriggerObservation", () => {
                       : [],
                   revision: {
                     observed: revisions.get(keyOf(ref)) ?? "unobserved",
-                    processed: null,
+                    processed: {},
                   },
                 },
                 "cogwork",
@@ -192,7 +192,6 @@ describe("TriggerObservation", () => {
             const outcome = revisions.get(item) === revision ? "redelivered" : "moved";
             return [outcome, new Map(revisions).set(item, revision)] as const;
           }),
-        markProcessed: () => Effect.void,
       };
       const store = yield* makeMemoryTriggerObservationStore;
       const emptyTracker = yield* makeEmptyIssueTracker;

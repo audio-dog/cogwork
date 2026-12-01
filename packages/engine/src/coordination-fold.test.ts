@@ -77,8 +77,18 @@ describe("coordination fold", () => {
 
     assert.strictEqual(fold({ ...parked, claim }, "cogwork", 0).gate(operation)._tag, "Claimed");
     assert.strictEqual(
-      fold({ ...parked, revision: { observed: "2", processed: "2" } }, "cogwork", 0).gate(operation)._tag,
+      fold(
+        { ...parked, revision: { observed: "2", processed: { [operation.workflow]: "2" } } },
+        "cogwork",
+        0,
+      ).gate(operation)._tag,
       "Quiet",
+    );
+    assert.strictEqual(
+      fold({ ...parked, revision: { observed: "2", processed: { other: "2" } } }, "cogwork", 0).gate(
+        operation,
+      )._tag,
+      "Parked",
     );
     assert.strictEqual(fold(parked, "cogwork", 0).gate(operation)._tag, "Parked");
     assert.strictEqual(fold(parked, "cogwork", 0).gate(operation, "2")._tag, "Parked");
@@ -140,7 +150,10 @@ describe("coordination fold", () => {
 
   it("delays the failed revision after an earlier revision was processed", () => {
     const view = fold(
-      { ...ledger([attempt("failed", 1)]), revision: { observed: "2", processed: "1" } },
+      {
+        ...ledger([attempt("failed", 1)]),
+        revision: { observed: "2", processed: { [operation.workflow]: "1" } },
+      },
       "cogwork",
       1,
     );
@@ -164,7 +177,7 @@ describe("coordination fold", () => {
           attempts: [],
           handbacks: [],
           parks: [{ reason, atMillis: 1 }],
-          revision: { observed: "2", processed: "1" },
+          revision: { observed: "2", processed: { [operation.workflow]: "1" } },
         },
         "cogwork",
         0,

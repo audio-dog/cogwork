@@ -114,12 +114,12 @@ describe("WorkflowRun", () => {
         {
           observationStore: (base) => ({
             ...base,
-            fanOut: (parent, children, closeRevision) =>
+            fanOut: (parent, children) =>
               Ref.getAndSet(failFanOut, false).pipe(
                 Effect.flatMap((fail) =>
                   fail
                     ? Effect.fail(new TriggerObservationStoreError({ message: "fan-out write failed" }))
-                    : base.fanOut(parent, children, closeRevision),
+                    : base.fanOut(parent, children),
                 ),
               ),
           }),

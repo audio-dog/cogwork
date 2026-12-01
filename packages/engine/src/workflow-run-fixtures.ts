@@ -40,6 +40,8 @@ import {
 import { engineTestLayer } from "./testing/engine-test-layer";
 import { LogProbe } from "./testing/log-probe";
 import { TriggerObservation } from "./trigger-observation";
+import type { TriggerAdmission } from "./trigger-observation-admission";
+import { processedRevisions } from "./trigger-observation-fixtures";
 import {
   makeMemoryTriggerObservationStore,
   TriggerObservationStore,
@@ -57,12 +59,11 @@ import { make as makeNotifications, WorkflowNotifications } from "./workflow-not
 import { make as makeWorkflowRun } from "./workflow-run";
 import { harnessName, workflowService } from "./workflow-run-documents-fixtures";
 
-const makeCoordination = () =>
+const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<TriggerAdmission>>) =>
   Effect.gen(function* () {
     const attempts = yield* Ref.make<ReadonlyArray<AttemptRecord>>([]);
     const parks = yield* Ref.make<ReadonlyArray<ParkRecord>>([]);
     const handbacks = yield* Ref.make<ReadonlyArray<HandbackRecord>>([]);
-    const processed = yield* Ref.make<string | null>(null);
     const observed = yield* Ref.make("1000");
     const claims = yield* Ref.make(0);
     const activeClaim = yield* Ref.make<Claim | null>(null);
@@ -71,7 +72,7 @@ const makeCoordination = () =>
         [
           Ref.get(attempts),
           Ref.get(parks),
-          Ref.get(processed),
+          processedAdmissions,
           Ref.get(handbacks),
           Ref.get(observed),
           Ref.get(activeClaim),
@@ -95,7 +96,7 @@ const makeCoordination = () =>
                 attempts: currentAttempts,
                 handbacks: currentHandbacks,
                 parks: currentParks,
-                revision: { observed: currentObserved, processed: currentProcessed },
+                revision: { observed: currentObserved, processed: processedRevisions(currentProcessed) },
               },
               "cogwork",
               nowMillis,
@@ -132,11 +133,10 @@ const makeCoordination = () =>
             HandbackRecord.make({ by: input.by, atMillis: 2_000, note: input.note ?? null }),
           ]).pipe(Effect.andThen(read())),
         observe: () => Effect.succeed("moved"),
-        markProcessed: (_ref, revision) => Ref.set(processed, revision),
       } satisfies CoordinationService,
       attempts,
       parks,
-      processed,
+      processed: Effect.map(processedAdmissions, (admissions) => admissions.at(-1)?.event.revision ?? null),
       observed,
       claims,
       handbacks,
@@ -222,8 +222,8 @@ export const testProgram = (
 ) =>
   Effect.gen(function* () {
     const output = yield* Ref.make(objects);
-    const coordination = yield* makeCoordination();
     const baseObservationStore = yield* makeMemoryTriggerObservationStore;
+    const coordination = yield* makeCoordination(baseObservationStore.processed);
     const observationStore = behavior.observationStore?.(baseObservationStore) ?? baseObservationStore;
     const baseActionPlans = yield* WorkflowActionPlanStore;
     const notifications = yield* makeNotifications;

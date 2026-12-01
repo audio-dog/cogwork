@@ -57,15 +57,14 @@ describe("TriggerObservation", () => {
   it.effect("admits once and stops the source after switch-off", () =>
     Effect.gen(function* () {
       const current = yield* Ref.make(record(true));
-      const processed = yield* Ref.make<string | null>(null);
+      const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const scripted = yield* makeScriptedSource("clock", clockEntries);
-      const store = yield* makeMemoryTriggerObservationStore;
       const bus = yield* makeDaemonEventBus;
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflowService(current)),
-        Effect.provideService(Coordination, coordinationService(processed, observed, sourceRevision)),
+        Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [scripted.source]),
         Effect.provideService(TriggerObservationStore, store),
         Effect.provideService(DaemonEventBus, bus),
@@ -180,11 +179,10 @@ describe("TriggerObservation", () => {
     Effect.gen(function* () {
       yield* TestClock.setTime(1_000_000);
       const current = yield* Ref.make(record(true));
-      const processed = yield* Ref.make<string | null>(null);
+      const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const starts = yield* Ref.make(0);
-      const store = yield* makeMemoryTriggerObservationStore;
       const bus = yield* makeDaemonEventBus;
       const failing = sourceFailingOnce(
         starts,
@@ -192,7 +190,7 @@ describe("TriggerObservation", () => {
       );
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflowService(current)),
-        Effect.provideService(Coordination, coordinationService(processed, observed, sourceRevision)),
+        Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [failing]),
         Effect.provideService(TriggerObservationStore, store),
         Effect.provideService(DaemonEventBus, bus),
@@ -247,14 +245,13 @@ describe("TriggerObservation", () => {
           }),
         );
       const current = yield* Ref.make(commentRecord(["first"]));
-      const processed = yield* Ref.make<string | null>(null);
+      const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
-      const store = yield* makeMemoryTriggerObservationStore;
       const bus = yield* makeDaemonEventBus;
       yield* make.pipe(
         Effect.provideService(Workflows, workflowService(current)),
-        Effect.provideService(Coordination, coordinationService(processed, observed, sourceRevision)),
+        Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [tracker]),
         Effect.provideService(TriggerObservationStore, store),
         Effect.provideService(DaemonEventBus, bus),
@@ -275,11 +272,10 @@ describe("TriggerObservation", () => {
   it.effect("restarts a connection-blocked source when Connections change", () =>
     Effect.gen(function* () {
       const current = yield* Ref.make(record(true));
-      const processed = yield* Ref.make<string | null>(null);
+      const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const starts = yield* Ref.make(0);
-      const store = yield* makeMemoryTriggerObservationStore;
       const bus = yield* makeDaemonEventBus;
       const blocked = sourceFailingOnce(
         starts,
@@ -292,7 +288,7 @@ describe("TriggerObservation", () => {
       );
       yield* make.pipe(
         Effect.provideService(Workflows, workflowService(current)),
-        Effect.provideService(Coordination, coordinationService(processed, observed, sourceRevision)),
+        Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [blocked]),
         Effect.provideService(TriggerObservationStore, store),
         Effect.provideService(DaemonEventBus, bus),
@@ -322,16 +318,15 @@ describe("TriggerObservation", () => {
         workingCopy: granolaDocument,
         publishedCopy: granolaDocument,
       });
-      const processed = yield* Ref.make<string | null>(null);
+      const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const scripted = yield* makeScriptedSource("granola", granolaEntries);
-      const store = yield* makeMemoryTriggerObservationStore;
       const bus = yield* makeDaemonEventBus;
       const tracker = yield* makeEmptyIssueTracker;
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflowService(current)),
-        Effect.provideService(Coordination, coordinationService(processed, observed, sourceRevision)),
+        Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [scripted.source]),
         Effect.provideService(TriggerObservationStore, store),
         Effect.provideService(DaemonEventBus, bus),

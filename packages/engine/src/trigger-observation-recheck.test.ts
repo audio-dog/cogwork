@@ -61,11 +61,7 @@ describe("TriggerObservation recheck", () => {
       Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, published)))),
       Effect.provideService(
         Coordination,
-        coordinationService(
-          yield* Ref.make<string | null>(null),
-          yield* Ref.make(0),
-          yield* Ref.make<string | null>(null),
-        ),
+        coordinationService(Effect.succeed([]), yield* Ref.make(0), yield* Ref.make<string | null>(null)),
       ),
       Effect.provideService(TriggerSources, [source]),
       Effect.provideService(TriggerObservationStore, yield* makeMemoryTriggerObservationStore),

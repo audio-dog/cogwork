@@ -5,7 +5,6 @@ import {
   type ParkReason,
   RunId,
   type RunRecord,
-  type WorkflowActionPlan,
   WorkflowTouchpointFailure,
   workflowOperationResultSchema,
 } from "@cogwork/contracts";
@@ -48,7 +47,13 @@ import { itemWorkspaceOf } from "./workflow-action-entry";
 import { executeWorkflowActionPlan } from "./workflow-action-plan";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { admittedRunAccess } from "./workflow-run-access";
-import { operationKeyOf, parkedAdmission, startableOperation } from "./workflow-run-admission";
+import {
+  actedAdmission,
+  operationKeyOf,
+  replannedAdmission,
+  resumedLineageParentOf,
+  startableOperation,
+} from "./workflow-run-admission";
 import { type ClaimedWork, ClaimState, makeWorkflowRunAttempts, resendOf } from "./workflow-run-attempts";
 import { make as makeRunEngineTools } from "./workflow-run-engine-tools";
 import { makeWorkflowRunExecutionContext } from "./workflow-run-execution-context";
@@ -63,9 +68,6 @@ interface AdmissionExecutionState {
   readonly current: TriggerAdmission | null;
   readonly outcome: WorkflowRunOutcome;
 }
-
-const resumedLineageParentOf = (admission: TriggerAdmission, plan: WorkflowActionPlan) =>
-  admission.event.key._tag === "FanOutChild" ? null : plan.attempt;
 
 export const make = Effect.gen(function* () {
   const workflows = yield* Workflows;
@@ -108,7 +110,7 @@ export const make = Effect.gen(function* () {
   const parkRun = (admission: TriggerAdmission, reason: ParkReason, key: ClaimedWork["key"], run: RunId) =>
     coordination
       .park(admission.event.key, reason, key)
-      .pipe(Effect.andThen(observationStore.putAll([parkedAdmission(admission, run)])));
+      .pipe(Effect.andThen(observationStore.putAll([actedAdmission(admission, run)])));
 
   const parkCancelled =
     (admission: TriggerAdmission, claimed: Ref.Ref<ClaimState>, run: RunId) =>
@@ -125,20 +127,17 @@ export const make = Effect.gen(function* () {
     Effect.logDebug("Run Plan rejected", { reason }).pipe(Effect.map(() => "waiting" as const));
 
   const executeRaw = Effect.fn("WorkflowRun.execute")(function* (
-    admission: TriggerAdmission,
+    admitted: TriggerAdmission,
     claimed: Ref.Ref<ClaimState>,
     id: RunId,
     runStarted: Effect.Effect<void>,
   ) {
-    const pendingPlan = yield* actionPlans.pending(
-      keyOf(admission.event.key),
-      admission.subscription.workflow,
-    );
-    const stalePlan = pendingPlan !== null && pendingPlan.revision !== admission.event.revision;
+    const pendingPlan = yield* actionPlans.pending(keyOf(admitted.event.key), admitted.subscription.workflow);
+    const stalePlan = pendingPlan !== null && pendingPlan.revision !== admitted.event.revision;
     const operationId =
-      pendingPlan?.revision === admission.event.revision
+      pendingPlan?.revision === admitted.event.revision
         ? pendingPlan.operation
-        : admission.subscription.operation;
+        : admitted.subscription.operation;
     if (stalePlan) {
       yield* actionPlans.remove(pendingPlan.item, pendingPlan.workflow, pendingPlan.attempt);
     }
@@ -147,26 +146,27 @@ export const make = Effect.gen(function* () {
       ? {
           plan: pendingPlan,
           work: ClaimState.Claimed({
-            key: operationKeyOf(admission, pendingPlan.operation),
+            key: operationKeyOf(admitted, pendingPlan.operation),
             run: null,
-            lineageParent: resumedLineageParentOf(admission, pendingPlan),
+            lineageParent: resumedLineageParentOf(admitted, pendingPlan),
           }),
         }
       : null;
-    const pendingClaim = resumed === null ? null : yield* claimItem(admission, claimed, resumed.work);
+    const pendingClaim = resumed === null ? null : yield* claimItem(admitted, claimed, resumed.work);
     if (resumed !== null) {
-      if (yield* parkCappedLineage(admission, resumed.work.key)) return "completed" as const;
-      const completion = actionPlanCompletion(yield* executeWorkflowActionPlan(resumed.plan, admission));
-      yield* settleCompletion(admission, claimed, resumed.work, completion);
+      if (yield* parkCappedLineage(admitted, resumed.work.key)) return "completed" as const;
+      const completion = actionPlanCompletion(yield* executeWorkflowActionPlan(resumed.plan, admitted));
+      yield* settleCompletion(admitted, claimed, resumed.work, completion);
       if (!RunCompletionRoute.$is("Replan")(completion.route)) {
-        return yield* followCompletion(admission, resumed.work, completion, resumed.plan.attempt);
+        return yield* followCompletion(admitted, resumed.work, completion, resumed.plan.attempt);
       }
     }
+    const admission = resumed === null ? admitted : replannedAdmission(admitted, resumed.plan);
 
     const record = yield* workflows.get({ id: admission.subscription.workflow });
     const startable = startableOperation(record, admission, operationId);
     if (startable === null) {
-      yield* complete(admission);
+      yield* observationStore.complete(admission, "withdrawn");
       return "skipped" as const;
     }
     const { document, operation } = startable;
