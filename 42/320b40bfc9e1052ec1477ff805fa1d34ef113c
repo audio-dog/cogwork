@@ -1,0 +1,19 @@
+apps/desktop/src/renderer/src/features/workflow-session.test.tsx
+  s_1125c12819a8a2::t_e571be55a6102e 34-35,37,44,56,88,91,94,193,238
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "42320b40bfc9e1052ec1477ff805fa1d34ef113c",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
