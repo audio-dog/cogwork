@@ -8,6 +8,7 @@ import * as Ref from "effect/Ref";
 type NewInterrupt = Omit<InterruptRecord, "status" | "resolvedAt">;
 type InterruptStatus = Extract<InterruptRecord["status"], "resolved" | "cancelled">;
 type InterruptRecords = ReadonlyMap<string, InterruptRecord>;
+type InterruptResponse = InterruptRecord["response"];
 
 const sortedWhere = (records: InterruptRecords, predicate: (record: InterruptRecord) => boolean) =>
   [...records.values()].filter(predicate).sort((a, b) => a.requestedAt - b.requestedAt);
@@ -22,7 +23,7 @@ const terminate = (
   interruptId: string,
   status: InterruptStatus,
   resolvedAt: number,
-  response?: unknown,
+  response?: InterruptResponse,
 ) => {
   const existing = records.get(interruptId);
   if (existing === undefined) return records;
@@ -32,7 +33,7 @@ const terminate = (
 export const make = Effect.gen(function* () {
   const records = yield* Ref.make<InterruptRecords>(new Map());
 
-  const finish = (interruptId: string, status: InterruptStatus, response?: unknown) =>
+  const finish = (interruptId: string, status: InterruptStatus, response?: InterruptResponse) =>
     Clock.currentTimeMillis.pipe(
       Effect.flatMap((resolvedAt) =>
         Ref.update(records, (current) => terminate(current, interruptId, status, resolvedAt, response)),
@@ -46,7 +47,7 @@ export const make = Effect.gen(function* () {
     create: Effect.fn("InterruptStore.create")((record: NewInterrupt) =>
       Ref.update(records, (current) => insert(current, record)),
     ),
-    resolve: Effect.fn("InterruptStore.resolve")((interruptId: string, response?: unknown) =>
+    resolve: Effect.fn("InterruptStore.resolve")((interruptId: string, response?: InterruptResponse) =>
       finish(interruptId, "resolved", response),
     ),
     cancel: Effect.fn("InterruptStore.cancel")((interruptId: string) => finish(interruptId, "cancelled")),

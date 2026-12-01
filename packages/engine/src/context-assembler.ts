@@ -2,6 +2,7 @@ import type { FileContribution, RunId, WorkflowOperation, WorkspaceId } from "@c
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { ContextFs, type ContextFsError, type ContextFsService } from "./context-fs";
@@ -83,10 +84,10 @@ const safePathSegment = /^[A-Za-z0-9._-]+$/;
 const isSafePathSegment = (segment: string) =>
   segment !== "." && segment !== ".." && safePathSegment.test(segment);
 
-const sharedResourceBundles: Readonly<Record<string, ReadonlyArray<string>>> = {
-  "follow-up-agent": ["test-value"],
-  "implement-agent": ["test-value"],
-};
+const sharedResourceBundles = new Map<string, ReadonlyArray<string>>([
+  ["follow-up-agent", ["test-value"]],
+  ["implement-agent", ["test-value"]],
+]);
 
 const workflowInstructionFraming = [
   "Use the Work Context as the brief.",
@@ -123,19 +124,18 @@ const workflowInstructionLayers = (instructions: WorkflowOperatingInstructions) 
       content: instructions.hints.length > 0 ? workflowHintContent(instructions.hints) : "",
     },
   ];
-  return layers
-    .filter(({ content }) => content.length > 0)
-    .map(
-      ({ source, content }) =>
-        ({ kind: "operating-instructions", source, content }) satisfies InstructionLayer,
-    );
+  return layers.flatMap(({ source, content }) =>
+    content.length > 0
+      ? [{ kind: "operating-instructions", source, content } satisfies InstructionLayer]
+      : [],
+  );
 };
 
 const instructionPackageOf = (instructions: AssembleRequest["operatingInstructions"]) =>
-  typeof instructions === "string" ? instructions : instructions.instructionPackage;
+  Predicate.isString(instructions) ? instructions : instructions.instructionPackage;
 
 const generatedInstructionLayers = (instructions: AssembleRequest["operatingInstructions"]) =>
-  typeof instructions === "string" ? [] : workflowInstructionLayers(instructions);
+  Predicate.isString(instructions) ? [] : workflowInstructionLayers(instructions);
 
 const runPathSegment = (runId: RunId) =>
   `run-${Array.from(runId, (character) => character.codePointAt(0)?.toString(16) ?? "").join("-")}`;
@@ -299,7 +299,7 @@ export const make = (config: ContextAssemblerConfig, fs: ContextFsService): Cont
         instructionPackage,
       );
       const sharedBundles =
-        source.provenanceDir === null ? (sharedResourceBundles[instructionPackage] ?? []) : [];
+        source.provenanceDir === null ? (sharedResourceBundles.get(instructionPackage) ?? []) : [];
       yield* Effect.forEach(
         sharedBundles,
         (bundle) =>
@@ -349,7 +349,7 @@ export const make = (config: ContextAssemblerConfig, fs: ContextFsService): Cont
         : { layer: null, resources: [] };
       const workflowLayers = generatedInstructionLayers(request.operatingInstructions);
       const operatingLayers = presentLayers([provisioned.layer, ...workflowLayers]);
-      if (typeof request.operatingInstructions !== "string") {
+      if (!Predicate.isString(request.operatingInstructions)) {
         yield* fs.writeFile(
           joinPath(operatingInstructionsPath, "INSTRUCTIONS.md"),
           operatingLayers.map(({ content }) => content).join("\n\n"),
