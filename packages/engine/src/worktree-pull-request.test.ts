@@ -15,6 +15,11 @@ import {
   worktreePath,
 } from "./worktree-fixtures";
 
+const ready = Worktree.PullRequestReadiness.Ready({
+  headBranch: Worktree.branchName(item),
+  baseBranch: "main",
+});
+
 describe("Worktree.pullRequestReadiness", () => {
   it.effect("uses cached refs when the refresh fails", () => {
     const failure = new GitError({
@@ -29,13 +34,7 @@ describe("Worktree.pullRequestReadiness", () => {
 
       const result = yield* manager.pullRequestReadiness(workspaceWith(), item);
 
-      assert.deepStrictEqual(
-        result,
-        Worktree.PullRequestReadiness.Ready({
-          headBranch: Worktree.branchName(item),
-          baseBranch: "main",
-        }),
-      );
+      assert.deepStrictEqual(result, ready);
       assert.deepStrictEqual(yield* Ref.get(recorder.fetched), [
         {
           remote: "origin",
@@ -73,13 +72,7 @@ describe("Worktree.pullRequestReadiness", () => {
 
       const result = yield* manager.pullRequestReadiness(workspaceWith(), item);
 
-      assert.deepStrictEqual(
-        result,
-        Worktree.PullRequestReadiness.Ready({
-          headBranch: Worktree.branchName(item),
-          baseBranch: "main",
-        }),
-      );
+      assert.deepStrictEqual(result, ready);
       assert.deepStrictEqual(yield* Ref.get(recorder.divergenceChecks), [
         {
           path: "/repo",
@@ -105,13 +98,7 @@ describe("Worktree.pullRequestReadiness", () => {
 
       const result = yield* manager.pullRequestReadiness(workspaceWith(), item);
 
-      assert.deepStrictEqual(
-        result,
-        Worktree.PullRequestReadiness.Ready({
-          headBranch: Worktree.branchName(item),
-          baseBranch: "main",
-        }),
-      );
+      assert.deepStrictEqual(result, ready);
     }).pipe(
       Effect.provide(
         worktreeLayer({
@@ -193,13 +180,7 @@ describe("Worktree.pullRequestReadiness", () => {
 
       const result = yield* manager.pullRequestReadiness(workspaceWith(), item);
 
-      assert.deepStrictEqual(
-        result,
-        Worktree.PullRequestReadiness.Ready({
-          headBranch: Worktree.branchName(item),
-          baseBranch: "main",
-        }),
-      );
+      assert.deepStrictEqual(result, ready);
       assert.deepStrictEqual(yield* Ref.get(recorder.fetched), [
         {
           remote: "origin",
