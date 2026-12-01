@@ -16,7 +16,9 @@ import {
 } from "@cogwork/contracts";
 import { useAtomRefresh, useAtomSet, useAtomSubscribe } from "@effect/atom-react";
 import * as Data from "effect/Data";
+import * as Option from "effect/Option";
 import type * as Atom from "effect/reactivity/Atom";
+import * as Schema from "effect/Schema";
 import { createContext, type ReactNode, use, useCallback, useState } from "react";
 
 import { daemonEventAtom } from "../daemon/atoms";
@@ -114,7 +116,8 @@ export const activityCategory = (kind: ActivityKind): ActivityCategory => {
   return kind;
 };
 
-const pretty = (value: unknown) => JSON.stringify(value, null, 2);
+const encodePrettyJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown, { space: 2 }));
+const pretty = (value: unknown) => Option.getOrElse(encodePrettyJson(value), () => "");
 const rowId = (ordinal: number) => `activity:${ordinal}`;
 const bound = <Value,>(values: readonly Value[]) =>
   values.length <= defaultActivityLimit ? values : values.slice(-defaultActivityLimit);

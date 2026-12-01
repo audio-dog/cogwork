@@ -15,10 +15,13 @@ import * as Stream from "effect/Stream";
 
 import { DaemonAtomRpc, daemonEventAtom, workflowsAtom } from "./atoms";
 
-export class WorkingCopyDaemonError extends Schema.TaggedError<WorkingCopyDaemonError>()(
-  "WorkingCopyDaemonError",
-  { message: Schema.String, reason: Schema.optional(Schema.Literal("stale-revision")) },
-) {}
+export class WorkingCopyDaemonError extends Schema.TaggedError<
+  WorkingCopyDaemonError,
+  { readonly brand: unique symbol }
+>()("WorkingCopyDaemonError", {
+  message: Schema.String,
+  reason: Schema.optional(Schema.Literal("stale-revision")),
+}) {}
 
 export interface WorkingCopyDaemonService {
   readonly edit: (
@@ -37,14 +40,16 @@ export interface WorkingCopyDaemonService {
 }
 
 export class WorkingCopyDaemon extends Context.Service<WorkingCopyDaemon, WorkingCopyDaemonService>()(
-  "@cogwork/desktop/daemon/working-copy-daemon/WorkingCopyDaemon",
+  "@cogwork/desktop/renderer/src/daemon/working-copy-daemon/WorkingCopyDaemon",
 ) {}
 
 const daemonCallDeadline = "30 seconds";
 
+const isPublishRefused = Schema.is(WorkflowPublishRefused);
+
 const daemonErrorOf = (error: { readonly _tag: string; readonly message: string }) => {
   const message = error.message || error._tag;
-  if (error instanceof WorkflowPublishRefused && error.reason === "stale-revision") {
+  if (isPublishRefused(error) && error.reason === "stale-revision") {
     return new WorkingCopyDaemonError({ message, reason: "stale-revision" });
   }
   return new WorkingCopyDaemonError({ message });
