@@ -224,7 +224,7 @@ const make = Effect.fn("ledger.make")(function* () {
             yield* db.insert(runs).values(runValues(record)).run();
             yield* db
               .insert(runPlans)
-              .values({ runId: record.id, plan: encodeRunPlan(plan) })
+              .values({ runId: record.id, plan: yield* encodeRunPlan(plan) })
               .run();
           }),
         ),

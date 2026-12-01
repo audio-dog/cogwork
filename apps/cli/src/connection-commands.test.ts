@@ -4,7 +4,6 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Result from "effect/Result";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import {
@@ -43,12 +42,15 @@ describe("Connection commands", () => {
 
   it.effect("keeps browser logins as explicit alternate sources", () =>
     Effect.gen(function* () {
-      const sources = yield* Effect.forEach(browserLoginSystems, (system) =>
-        resolveConnectionSource(
-          { env: Option.none(), githubCli: false, stored: true },
-          system,
-          Effect.die(new Error("API key input must not be read")),
-        ),
+      const sources = yield* Effect.forEach(
+        browserLoginSystems,
+        (system) =>
+          resolveConnectionSource(
+            { env: Option.none(), githubCli: false, stored: true },
+            system,
+            Effect.die(new Error("API key input must not be read")),
+          ),
+        { concurrency: 1 },
       );
 
       assert.deepStrictEqual(sources, [{ _tag: "Stored" }, { _tag: "Stored" }]);
@@ -177,11 +179,10 @@ describe("Connection commands", () => {
   );
 
   it("names dangling workspaces after removal", () => {
-    const workspaceId = Schema.decodeSync(WorkspaceId);
     assert.strictEqual(
       formatConnectionMutation("Removed", {
         overview: { connections: [] },
-        danglingWorkspaces: [workspaceId("alpha"), workspaceId("beta")],
+        danglingWorkspaces: [WorkspaceId.make("alpha"), WorkspaceId.make("beta")],
       }),
       "Removed Connection.\nWarning: Workspaces left dangling: alpha, beta.",
     );
