@@ -30,9 +30,10 @@ coordination store becomes ours when a work item has no tracker". Settled on
   [0011](../../packages/engine/docs/adr/0011-coordination-records-are-append-only.md).
 - **One coordination interface, two adapters.** Classification, the exhaustion rule, and the handback
   barrier read coordination through one interface and never branch on where an item came from.
-- **An Engine-minted item is level-triggered.** It carries the newest revision observed and the newest
-  revision processed, and is eligible when the first is ahead and no claim is held. A redelivered
-  event moves nothing; edits during a Run coalesce into one next Run.
+- **An Engine-minted item is level-triggered.** It carries the newest revision observed. Each
+  Workflow's processed revision is held by its Trigger admission rows (ADR [0034](0034-trigger-observation-is-level-triggered.md)). The item is
+  eligible for a Workflow when the observed revision is not that Workflow's processed revision and no
+  claim is held. A redelivered event moves nothing; edits during a Run coalesce into one next Run.
 - **Lineage is coordination.** Every Claim and Attempt record carries a lineage root and parent, in the
   item's own authority. The Engine writes an origin record on every artifact it creates; an event the
   daemon's actor caused on that artifact inherits its lineage, and an event a person caused starts a

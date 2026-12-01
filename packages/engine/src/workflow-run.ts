@@ -48,7 +48,7 @@ import { itemWorkspaceOf } from "./workflow-action-entry";
 import { executeWorkflowActionPlan } from "./workflow-action-plan";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { admittedRunAccess } from "./workflow-run-access";
-import { operationKeyOf, parkedAdmission, startableOperation } from "./workflow-run-admission";
+import { actedAdmission, operationKeyOf, startableOperation } from "./workflow-run-admission";
 import { type ClaimedWork, ClaimState, makeWorkflowRunAttempts, resendOf } from "./workflow-run-attempts";
 import { make as makeRunEngineTools } from "./workflow-run-engine-tools";
 import { makeWorkflowRunExecutionContext } from "./workflow-run-execution-context";
@@ -85,7 +85,7 @@ export const make = Effect.gen(function* () {
     settleClaimed,
     claimItem,
     complete,
-    drop,
+    withdraw,
     parkCappedLineage,
     skipNoLongerMatching,
     rejectPlan,
@@ -109,7 +109,7 @@ export const make = Effect.gen(function* () {
   const parkRun = (admission: TriggerAdmission, reason: ParkReason, key: ClaimedWork["key"], run: RunId) =>
     coordination
       .park(admission.event.key, reason, key)
-      .pipe(Effect.andThen(observationStore.putAll([parkedAdmission(admission, run)])));
+      .pipe(Effect.andThen(observationStore.putAll([actedAdmission(admission, run)])));
 
   const parkCancelled =
     (admission: TriggerAdmission, claimed: Ref.Ref<ClaimState>, run: RunId) =>
@@ -167,7 +167,7 @@ export const make = Effect.gen(function* () {
     const record = yield* workflows.get({ id: admission.subscription.workflow });
     const startable = startableOperation(record, admission, operationId);
     if (startable === null) {
-      yield* drop(admission);
+      yield* withdraw(admission);
       return "skipped" as const;
     }
     const { document, operation } = startable;

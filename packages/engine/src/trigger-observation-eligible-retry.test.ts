@@ -11,15 +11,8 @@ import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { make } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
-import {
-  event,
-  lineage,
-  memoryStoreWith,
-  record,
-  subscription,
-  workflowService,
-} from "./trigger-observation-fixtures";
-import { TriggerObservationStore } from "./trigger-observation-store";
+import { event, lineage, record, subscription, workflowService } from "./trigger-observation-fixtures";
+import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
 import { TriggerSources } from "./trigger-source";
 import { Workflows } from "./workflow";
 
@@ -40,7 +33,10 @@ describe("TriggerObservation", () => {
             attempts: [failedAttempt],
             handbacks: [],
             parks: [],
-            revision: { observed: event.revision, processed: "earlier-revision" },
+            revision: {
+              observed: event.revision,
+              processed: { [subscription.workflow]: "earlier-revision" },
+            },
           }),
         claim: unused,
         release: unused,
@@ -48,10 +44,9 @@ describe("TriggerObservation", () => {
         park: unused,
         handBack: unused,
         observe: unused,
-        markProcessed: unused,
       };
       const coordination = makeCoordination(authority, authority);
-      const store = yield* memoryStoreWith(coordination);
+      const store = yield* makeMemoryTriggerObservationStore;
       yield* store.putAll([{ event, subscription, lineage }]);
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true)))),

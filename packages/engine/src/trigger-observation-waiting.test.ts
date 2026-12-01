@@ -16,13 +16,12 @@ import type { TriggerAdmission } from "./trigger-observation-admission";
 import {
   coordinationService,
   lineage,
-  memoryStoreWith,
   record,
   selectedEvent,
   subscription,
   workflowService,
 } from "./trigger-observation-fixtures";
-import { TriggerObservationStore } from "./trigger-observation-store";
+import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
 import { type TriggerEvent, type TriggerSource, TriggerSources } from "./trigger-source";
 import { Workflows } from "./workflow";
 
@@ -31,12 +30,7 @@ const notBlocked = Schema.decodeSync(WorkflowCatalogKey)("github.issue-not-block
 const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssue")(function* (
   failureReasons?: TriggerEvent["failureReasons"],
 ) {
-  const coordination = coordinationService(
-    yield* Ref.make<string | null>(null),
-    yield* Ref.make(0),
-    yield* Ref.make<string | null>(selectedEvent.revision),
-  );
-  const store = yield* memoryStoreWith(coordination);
+  const store = yield* makeMemoryTriggerObservationStore;
   const blocked = {
     event: { ...selectedEvent, passes: [], failureReasons },
     subscription: { ...subscription, filters: [notBlocked] },
@@ -52,7 +46,14 @@ const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssu
   } satisfies TriggerSource;
   const observation = yield* make.pipe(
     Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true)))),
-    Effect.provideService(Coordination, coordination),
+    Effect.provideService(
+      Coordination,
+      coordinationService(
+        Effect.succeed([]),
+        yield* Ref.make(0),
+        yield* Ref.make<string | null>(selectedEvent.revision),
+      ),
+    ),
     Effect.provideService(TriggerSources, [github]),
     Effect.provideService(TriggerObservationStore, store),
     Effect.provideService(DaemonEventBus, yield* makeDaemonEventBus),

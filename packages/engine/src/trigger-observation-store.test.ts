@@ -1,14 +1,12 @@
-import { keyOf, LineageId } from "@cogwork/contracts";
+import { RunId, WorkflowNodeId } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
-import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import { bootControlStoreLayer } from "./control-store";
-import { Coordination } from "./coordination";
 import { makeControlStoreCoordination } from "./coordination-control-store";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import {
@@ -19,20 +17,78 @@ import {
   subscription,
   workflowId,
 } from "./trigger-observation-fixtures";
-import { makeControlStoreTriggerObservationStore } from "./trigger-observation-store";
+import {
+  makeControlStoreTriggerObservationStore,
+  makeMemoryTriggerObservationStore,
+  type TriggerObservationStoreService,
+} from "./trigger-observation-store";
+import { handOffAdmission } from "./workflow-run-admission";
 
-const makeStore = Effect.fn("TriggerObservationStoreTest.makeStore")(function* () {
-  const coordination = yield* makeControlStoreCoordination;
-  const store = yield* makeControlStoreTriggerObservationStore.pipe(
-    Effect.provideService(Coordination, coordination),
-  );
-  return { store, coordination };
+const startAdmission = { event, subscription, lineage } satisfies TriggerAdmission;
+const otherWorkflowAdmission = {
+  ...startAdmission,
+  subscription: { ...subscription, workflow: otherWorkflowId },
+};
+const otherTriggerAdmission = {
+  ...startAdmission,
+  subscription: { ...subscription, trigger: WorkflowNodeId.make("other-trigger") },
+};
+const handedOff = handOffAdmission(startAdmission, WorkflowNodeId.make("review"), RunId.make("run-1"));
+
+const temporaryStorePath = Effect.fn("TriggerObservationStoreTest.temporaryStorePath")(function* () {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-trigger-admissions-" });
+  return path.join(directory, "control.db");
 });
+
+const settleTwoWorkflows = Effect.fn("TriggerObservationStoreTest.settleTwoWorkflows")(function* (
+  actingFirst: boolean,
+) {
+  const store = yield* makeControlStoreTriggerObservationStore;
+  const coordination = yield* makeControlStoreCoordination;
+  const settles = [
+    store.complete(startAdmission, "acted"),
+    store.complete(otherWorkflowAdmission, "withdrawn"),
+  ];
+  yield* coordination.observe(event.key, event.revision, event.cause);
+  yield* store.putAll([startAdmission, otherWorkflowAdmission]);
+  yield* Effect.all(actingFirst ? settles : settles.toReversed(), { discard: true });
+  yield* store.putAll([startAdmission, otherWorkflowAdmission]);
+  return {
+    processed: (yield* coordination.read(event.key)).revision?.processed,
+    pending: yield* store.admissions,
+  };
+});
+
+const processedCases = [
+  {
+    name: "a withdrawal after the admission is processed",
+    settle: (store: TriggerObservationStoreService) =>
+      store
+        .complete(startAdmission, "acted")
+        .pipe(Effect.andThen(store.complete(startAdmission, "withdrawn"))),
+  },
+  {
+    name: "a withdrawal of a step that a Run handed off",
+    settle: (store: TriggerObservationStoreService) =>
+      store.putAll([handedOff]).pipe(Effect.andThen(store.complete(handedOff, "withdrawn"))),
+  },
+] as const;
+
+const storeCases: ReadonlyArray<{
+  readonly name: string;
+  readonly make: Effect.Effect<TriggerObservationStoreService, never, SqlClient.SqlClient>;
+}> = [
+  { name: "memory store", make: makeMemoryTriggerObservationStore },
+  { name: "Control store", make: makeControlStoreTriggerObservationStore },
+];
 
 const exerciseFailedLastAdmissionFinish = (storePath: string, admission: TriggerAdmission) =>
   Effect.gen(function* () {
     const sql = yield* SqlClient.SqlClient;
-    const { store, coordination } = yield* makeStore();
+    const store = yield* makeControlStoreTriggerObservationStore;
+    const coordination = yield* makeControlStoreCoordination;
     yield* coordination.observe(event.key, event.revision, event.cause);
     yield* store.putAll([admission]);
     yield* sql`
@@ -58,8 +114,7 @@ const exerciseFailedFanOutFinish = Effect.fn("TriggerObservationTest.exerciseFai
   child: TriggerAdmission,
 ) {
   const sql = yield* SqlClient.SqlClient;
-  const { store, coordination } = yield* makeStore();
-  yield* coordination.observe(parent.event.key, parent.event.revision, parent.event.cause);
+  const store = yield* makeControlStoreTriggerObservationStore;
   yield* store.putAll([parent]);
   yield* sql`
       CREATE TRIGGER fail_fan_out_parent_finish
@@ -70,76 +125,66 @@ const exerciseFailedFanOutFinish = Effect.fn("TriggerObservationTest.exerciseFai
       END
     `;
   const failure = yield* Effect.flip(store.fanOut(parent, [child]));
-  return {
-    failure,
-    pending: yield* store.admissions,
-    revision: (yield* coordination.read(parent.event.key)).revision,
-  };
+  return { failure, pending: yield* store.admissions };
 });
 
 layer(NodeServices.layer)((it) => {
-  it.effect("persists and completes every matching Workflow admission for one revision", () =>
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-trigger-admissions-" });
-      const storePath = path.join(directory, "control.db");
-      const sourceEvent = {
-        ...event,
-        key: { _tag: "SlackMessage", team: "T123", channel: "C123", ts: "900.000" },
-        revision: "900.000",
-        atMillis: 900_000,
-      } as const;
-      const sourceLineageRoot = yield* Schema.decodeEffect(LineageId)(keyOf(sourceEvent.key));
-      const sourceLineage = {
-        root: sourceLineageRoot,
-        parent: null,
-        hop: 0,
-      } as const;
-      const first = { event: sourceEvent, subscription, lineage: sourceLineage };
-      const second = {
-        event: sourceEvent,
-        subscription: { ...subscription, workflow: otherWorkflowId },
-        lineage: sourceLineage,
-      };
-      const result = yield* makeStore().pipe(
-        Effect.flatMap(({ store, coordination }) =>
-          Effect.all([
-            coordination.observe(sourceEvent.key, sourceEvent.revision, sourceEvent.cause),
-            store.putAll([first, second]),
-            store.admissions,
-            store.complete(first, "acted"),
-            Effect.map(coordination.read(sourceEvent.key), ({ revision }) => revision?.processed),
-            store.admissions,
-            store.complete(second, "acted"),
-            Effect.map(coordination.read(sourceEvent.key), ({ revision }) => revision?.processed),
-            store.admissions,
-          ]).pipe(
-            Effect.map(([, , stored, , closedAfterFirst, afterFirst, , closedAfterSecond, remaining]) => ({
-              stored,
-              closedAfterFirst,
-              afterFirst,
-              closedAfterSecond,
-              remaining,
-            })),
-          ),
-        ),
-        Effect.provide(bootControlStoreLayer(storePath)),
-      );
+  const settleOrders = [
+    { name: "the acting Workflow settles first", actingFirst: true },
+    { name: "the withdrawn Workflow settles first", actingFirst: false },
+  ] as const;
 
-      assert.deepStrictEqual(
-        result.stored.map(({ subscription }) => subscription.workflow).toSorted(),
-        [workflowId, otherWorkflowId].toSorted(),
-      );
-      assert.deepStrictEqual(
-        result.afterFirst.map(({ subscription }) => subscription.workflow),
-        [otherWorkflowId],
-      );
-      assert.isNull(result.closedAfterFirst);
-      assert.strictEqual(result.closedAfterSecond, sourceEvent.revision);
-      assert.deepStrictEqual(result.remaining, []);
-    }),
-  );
+  settleOrders.forEach(({ name, actingFirst }) => {
+    it.effect(`processes a revision only for the Workflow that acted when ${name}`, () =>
+      Effect.gen(function* () {
+        const storePath = yield* temporaryStorePath();
+        const result = yield* settleTwoWorkflows(actingFirst).pipe(
+          Effect.provide(bootControlStoreLayer(storePath)),
+        );
+
+        assert.deepStrictEqual(result.processed, { [workflowId]: event.revision });
+        assert.deepStrictEqual(result.pending, [otherWorkflowAdmission]);
+      }),
+    );
+  });
+
+  storeCases.forEach((storeCase) => {
+    processedCases.forEach((processedCase) =>
+      it.effect(`keeps the row processed after ${processedCase.name} in the ${storeCase.name}`, () =>
+        Effect.gen(function* () {
+          const storePath = yield* temporaryStorePath();
+          const result = yield* storeCase.make.pipe(
+            Effect.tap((store) => store.putAll([startAdmission])),
+            Effect.tap(processedCase.settle),
+            Effect.tap((store) => store.putAll([startAdmission])),
+            Effect.flatMap((store) => Effect.all({ pending: store.admissions, processed: store.processed })),
+            Effect.provide(bootControlStoreLayer(storePath)),
+          );
+
+          assert.deepStrictEqual(result.pending, []);
+          assert.lengthOf(result.processed, 1);
+        }),
+      ),
+    );
+
+    it.effect(
+      `withdraws the Workflow's other Trigger admissions when one is processed in the ${storeCase.name}`,
+      () =>
+        Effect.gen(function* () {
+          const storePath = yield* temporaryStorePath();
+          const pending = yield* storeCase.make.pipe(
+            Effect.tap((store) =>
+              store.putAll([startAdmission, otherTriggerAdmission, otherWorkflowAdmission]),
+            ),
+            Effect.tap((store) => store.complete(startAdmission, "acted")),
+            Effect.flatMap((store) => store.admissions),
+            Effect.provide(bootControlStoreLayer(storePath)),
+          );
+
+          assert.deepStrictEqual(pending, [otherWorkflowAdmission]);
+        }),
+    );
+  });
 
   it.effect("refreshes a pending admission, and never reopens a processed one or inserts a new one", () =>
     Effect.gen(function* () {
@@ -158,11 +203,11 @@ layer(NodeServices.layer)((it) => {
       const pending = admissionAt("pending");
       const processed = admissionAt("processed");
       const neverStored = admissionAt("never-stored");
-      const result = yield* makeStore().pipe(
-        Effect.tap(({ store }) => store.putAll([pending, processed])),
-        Effect.tap(({ store }) => store.complete(processed, "dropped")),
-        Effect.tap(({ store }) => store.refreshPending([pending, processed, neverStored].map(refreshed))),
-        Effect.flatMap(({ store }) => Effect.all({ admissions: store.admissions, done: store.processed })),
+      const result = yield* makeControlStoreTriggerObservationStore.pipe(
+        Effect.tap((store) => store.putAll([pending, processed])),
+        Effect.tap((store) => store.complete(processed, "acted")),
+        Effect.tap((store) => store.refreshPending([pending, processed, neverStored].map(refreshed))),
+        Effect.flatMap((store) => Effect.all({ admissions: store.admissions, done: store.processed })),
         Effect.provide(bootControlStoreLayer(path.join(directory, "control.db"))),
       );
 
@@ -171,30 +216,7 @@ layer(NodeServices.layer)((it) => {
     }),
   );
 
-  it.effect("admits a dropped admission again on redelivery, and never an acted one", () =>
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-trigger-redelivery-" });
-      const admissionAt = (revision: string) => ({ event: { ...event, revision }, subscription, lineage });
-      const dropped = admissionAt("dropped");
-      const acted = admissionAt("acted");
-      const result = yield* makeStore().pipe(
-        Effect.tap(({ coordination }) => coordination.observe(event.key, acted.event.revision, event.cause)),
-        Effect.tap(({ store }) => store.putAll([dropped, acted])),
-        Effect.tap(({ store }) => store.complete(dropped, "dropped")),
-        Effect.tap(({ store }) => store.complete(acted, "acted")),
-        Effect.tap(({ store }) => store.putAll([dropped, acted])),
-        Effect.flatMap(({ store }) => Effect.all({ admissions: store.admissions, done: store.processed })),
-        Effect.provide(bootControlStoreLayer(path.join(directory, "control.db"))),
-      );
-
-      assert.deepStrictEqual(result.admissions, [dropped]);
-      assert.deepStrictEqual(result.done, [acted]);
-    }),
-  );
-
-  it.effect("rolls back revision close when finishing the last admission fails", () =>
+  it.effect("keeps an admission pending when its settle write fails", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
@@ -204,11 +226,11 @@ layer(NodeServices.layer)((it) => {
       const result = yield* exerciseFailedLastAdmissionFinish(storePath, admission);
 
       assert.strictEqual(result.failure._tag, "TriggerObservationStoreError");
-      assert.deepStrictEqual(result.failedView.revision, { observed: event.revision, processed: null });
+      assert.deepStrictEqual(result.failedView.revision, { observed: event.revision, processed: {} });
       assert.deepStrictEqual(result.pending, [admission]);
       assert.deepStrictEqual(result.completedView.revision, {
         observed: event.revision,
-        processed: event.revision,
+        processed: { [workflowId]: event.revision },
       });
       assert.deepStrictEqual(result.remaining, []);
     }),
@@ -235,7 +257,6 @@ layer(NodeServices.layer)((it) => {
 
       assert.strictEqual(result.failure._tag, "TriggerObservationStoreError");
       assert.deepStrictEqual(result.pending, [parent]);
-      assert.deepStrictEqual(result.revision, { observed: event.revision, processed: null });
     }),
   );
 
@@ -251,9 +272,11 @@ layer(NodeServices.layer)((it) => {
         lineage,
       } as const;
       const useStore = <A, E, R>(
-        use: (store: Effect.Success<ReturnType<typeof makeStore>>["store"]) => Effect.Effect<A, E, R>,
+        use: (
+          store: Effect.Success<typeof makeControlStoreTriggerObservationStore>,
+        ) => Effect.Effect<A, E, R>,
       ) =>
-        Effect.flatMap(makeStore(), ({ store }) => use(store)).pipe(
+        Effect.flatMap(makeControlStoreTriggerObservationStore, use).pipe(
           Effect.provide(bootControlStoreLayer(storePath)),
         );
 

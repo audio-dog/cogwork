@@ -39,7 +39,7 @@ import { TriggerObservationStore } from "./trigger-observation-store";
 import type { WorkflowActionPlanDecodeError } from "./workflow-action-entry";
 import { buildWorkflowActionPlan, executeWorkflowActionPlan } from "./workflow-action-plan";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
-import { handOffAdmission, type operationKeyOf, parkedAdmission } from "./workflow-run-admission";
+import { actedAdmission, handOffAdmission, type operationKeyOf } from "./workflow-run-admission";
 
 const encodeActionPlan = Schema.encodeEffect(Schema.fromJsonString(WorkflowActionPlan));
 
@@ -180,8 +180,8 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
     yield* observationStore.complete(admission, "acted");
   });
 
-  const drop = Effect.fn("WorkflowRun.drop")(function* (admission: TriggerAdmission) {
-    yield* observationStore.complete(admission, "dropped");
+  const withdraw = Effect.fn("WorkflowRun.withdraw")(function* (admission: TriggerAdmission) {
+    yield* observationStore.complete(admission, "withdrawn");
   });
 
   const parkCappedLineage = Effect.fn("WorkflowRun.parkCappedLineage")(function* (
@@ -204,7 +204,7 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
       event: { ...admission.event, payload: { _tag: "NoLongerMatches", reason } },
     };
     yield* observationStore.putAll([skipped]);
-    yield* drop(skipped);
+    yield* complete(skipped);
     return "skipped" as const;
   });
 
@@ -223,7 +223,7 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
   ) {
     yield* coordination.park(admission.event.key, reason, work.key);
     if (work.lineageParent !== null) {
-      yield* observationStore.putAll([parkedAdmission(admission, work.lineageParent)]);
+      yield* observationStore.putAll([actedAdmission(admission, work.lineageParent)]);
     }
     return "completed" as const;
   });
@@ -332,7 +332,7 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
       Complete: () => complete(admission).pipe(Effect.map(() => "completed" as const)),
       HandOff: ({ node }) => Effect.succeed(handOffAdmission(admission, node, lineageParent)),
       Retry: () => Effect.succeed("retry" as const),
-      Replan: () => Effect.succeed(admission),
+      Replan: () => Effect.succeed(actedAdmission(admission, lineageParent)),
       Park: () => Effect.succeed("completed" as const),
       Exhaust: ({ park }) => parkClaimed(admission, work, park),
       ParkStuck: ({ park }) => parkClaimed(admission, work, park),
@@ -423,7 +423,7 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
     settleClaimed,
     claimItem,
     complete,
-    drop,
+    withdraw,
     parkCappedLineage,
     skipNoLongerMatching,
     rejectPlan,

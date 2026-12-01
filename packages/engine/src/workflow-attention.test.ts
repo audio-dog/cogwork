@@ -94,7 +94,7 @@ const coordinationView = fold(
     attempts: [],
     handbacks: [],
     parks: [{ reason: { _tag: "Stuck", summary: "Needs a decision" }, atMillis: 2 }],
-    revision: { observed: "2", processed: null },
+    revision: { observed: "2", processed: {} },
   },
   "cogwork",
   0,
@@ -108,7 +108,6 @@ const coordinationLayer = Layer.succeed(Coordination, {
   park: () => Effect.die("unused"),
   handBack: () => Effect.die("unused"),
   observe: () => Effect.die("unused"),
-  markProcessed: () => Effect.void,
 } satisfies CoordinationService);
 const workflowService = {
   create: () => Effect.die("unused"),
@@ -147,10 +146,9 @@ const workflowService = {
   templates: Effect.succeed([]),
   listOptions: () => Effect.succeed([]),
 } satisfies WorkflowsService;
-const observationLayer = Layer.effect(TriggerObservationStore, makeMemoryTriggerObservationStore).pipe(
-  Layer.provideMerge(coordinationLayer),
-);
+const observationLayer = Layer.effect(TriggerObservationStore, makeMemoryTriggerObservationStore);
 const requirements = Layer.mergeAll(
+  coordinationLayer,
   observationLayer,
   workflowActionPlanStoreLayer,
   Layer.succeed(Workflows, workflowService),
@@ -168,7 +166,7 @@ it.effect("lists an item that no longer matched its Trigger as a skipped event",
       },
     };
     yield* observationStore.putAll([skipped]);
-    yield* observationStore.complete(skipped, "dropped");
+    yield* observationStore.complete(skipped, "acted");
 
     const result = yield* (yield* make).list;
 

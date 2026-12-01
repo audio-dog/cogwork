@@ -172,7 +172,7 @@ const testLayer = (handbacks: ReadonlyArray<HandbackRecord>) =>
               attempts: [],
               handbacks,
               parks: [],
-              revision: { observed: "r1", processed: null },
+              revision: { observed: "r1", processed: {} },
             },
             "cogwork",
             0,

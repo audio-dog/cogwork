@@ -62,7 +62,7 @@ const coordinationView = (revision: string | null, parks: ReadonlyArray<ParkReco
       attempts: [],
       handbacks: [],
       parks,
-      revision: revision === null ? null : { observed: revision, processed: null },
+      revision: revision === null ? null : { observed: revision, processed: {} },
     },
     "cogwork",
     0,
@@ -111,7 +111,6 @@ export const coordinationService = (
   },
   handBack: () => Effect.die("unused"),
   observe: () => Effect.die("unused"),
-  markProcessed: () => Effect.die("unused"),
 });
 
 export const credential = (source: Credential["source"]): Credential => ({

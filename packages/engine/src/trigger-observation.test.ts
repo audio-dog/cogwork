@@ -24,7 +24,6 @@ import {
   granolaDocument,
   granolaEditedEntry,
   granolaEntry,
-  memoryStoreWith,
   observeLineage,
   otherWorkflowId,
   record,
@@ -34,6 +33,7 @@ import {
   workItem,
 } from "./trigger-observation-fixtures";
 import {
+  makeMemoryTriggerObservationStore,
   TriggerObservationStore,
   TriggerObservationStoreError,
   type TriggerObservationStoreService,
@@ -45,11 +45,10 @@ describe("TriggerObservation", () => {
   it.effect("admits every matching Workflow for one source revision", () =>
     Effect.gen(function* () {
       const current = yield* Ref.make(record(true));
-      const processed = yield* Ref.make<string | null>(null);
+      const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const scripted = yield* makeScriptedSource("clock", clockEntries);
-      const store = yield* memoryStoreWith(coordinationService(processed, observed, sourceRevision));
       const bus = yield* makeDaemonEventBus;
       const workflows = {
         ...workflowService(current),
@@ -60,7 +59,7 @@ describe("TriggerObservation", () => {
       } satisfies WorkflowsService;
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflows),
-        Effect.provideService(Coordination, coordinationService(processed, observed, sourceRevision)),
+        Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [scripted.source]),
         Effect.provideService(TriggerObservationStore, store),
         Effect.provideService(DaemonEventBus, bus),
@@ -144,13 +143,12 @@ describe("TriggerObservation", () => {
   it.effect("keeps matching Workflow admissions invisible until the batch is durable", () =>
     Effect.gen(function* () {
       const current = yield* Ref.make(record(true));
-      const processed = yield* Ref.make<string | null>(null);
+      const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const secondWrite = yield* Deferred.make<void>();
       const releaseWrite = yield* Deferred.make<void>();
       const scripted = yield* makeScriptedSource("clock", clockEntries);
-      const store = yield* memoryStoreWith(coordinationService(processed, observed, sourceRevision));
       const blockedStore: TriggerObservationStoreService = {
         ...store,
         putAll: (admissions) =>
@@ -168,7 +166,7 @@ describe("TriggerObservation", () => {
       } satisfies WorkflowsService;
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflows),
-        Effect.provideService(Coordination, coordinationService(processed, observed, sourceRevision)),
+        Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [scripted.source]),
         Effect.provideService(TriggerObservationStore, blockedStore),
         Effect.provideService(DaemonEventBus, yield* makeDaemonEventBus),
@@ -196,14 +194,13 @@ describe("TriggerObservation", () => {
   it.effect("retries an atomic Workflow admission batch on source redelivery", () =>
     Effect.gen(function* () {
       const current = yield* Ref.make(record(true));
-      const processed = yield* Ref.make<string | null>(null);
+      const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const putCount = yield* Ref.make(0);
       const failedPut = yield* Deferred.make<void>();
       const repairedPut = yield* Deferred.make<void>();
       const scripted = yield* makeScriptedSource("clock", clockEntries);
-      const store = yield* memoryStoreWith(coordinationService(processed, observed, sourceRevision));
       const flakyStore: TriggerObservationStoreService = {
         ...store,
         putAll: (admissions) =>
@@ -228,7 +225,7 @@ describe("TriggerObservation", () => {
       } satisfies WorkflowsService;
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflows),
-        Effect.provideService(Coordination, coordinationService(processed, observed, sourceRevision)),
+        Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [scripted.source]),
         Effect.provideService(TriggerObservationStore, flakyStore),
         Effect.provideService(DaemonEventBus, yield* makeDaemonEventBus),
@@ -268,11 +265,11 @@ describe("TriggerObservation", () => {
         workingCopy: granolaDocument,
         publishedCopy: granolaDocument,
       });
-      const processed = yield* Ref.make<string | null>(null);
+      const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const parks = yield* Ref.make<ReadonlyArray<unknown>>([]);
-      const baseCoordination = coordinationService(processed, observed, sourceRevision);
+      const baseCoordination = coordinationService(store.processed, observed, sourceRevision);
       const coordination: CoordinationService = {
         ...baseCoordination,
         park: (ref, reason) =>
@@ -283,7 +280,6 @@ describe("TriggerObservation", () => {
           ),
       };
       const scripted = yield* makeScriptedSource("granola", granolaEntries);
-      const store = yield* memoryStoreWith(coordination);
       const bus = yield* makeDaemonEventBus;
       const tracker = yield* makeEmptyIssueTracker;
       const observation = yield* make.pipe(
@@ -336,12 +332,12 @@ describe("TriggerObservation", () => {
         workingCopy: granolaDocument,
         publishedCopy: granolaDocument,
       });
-      const processed = yield* Ref.make<string | null>(null);
+      const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const unmatchedRevision = "2026-10-29T16:00:00.000Z";
       const unmatchedObserved = yield* Deferred.make<void>();
-      const baseCoordination = coordinationService(processed, observed, sourceRevision);
+      const baseCoordination = coordinationService(store.processed, observed, sourceRevision);
       const coordination: CoordinationService = {
         ...baseCoordination,
         observe: (ref, revision, cause) =>
@@ -354,7 +350,6 @@ describe("TriggerObservation", () => {
             ),
       };
       const scripted = yield* makeScriptedSource("granola", granolaEntries);
-      const store = yield* memoryStoreWith(coordination);
       const bus = yield* makeDaemonEventBus;
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflowService(current)),
@@ -387,7 +382,10 @@ describe("TriggerObservation", () => {
         workspace: null,
       });
       yield* Fiber.join(firstChanges);
-      yield* coordination.markProcessed(key, firstRevision);
+      yield* Effect.forEach(yield* store.admissions, (admission) => store.complete(admission, "acted"), {
+        concurrency: 1,
+        discard: true,
+      });
 
       const changed = yield* observation.changes.pipe(
         Stream.take(1),

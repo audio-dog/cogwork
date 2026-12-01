@@ -2,8 +2,6 @@ import {
   type ControlStoreFailure,
   DaemonEvent,
   keyOf,
-  type Lineage,
-  LineageId,
   type ParkReason,
   type SchedulerQueue,
   type TriggerSourceHealth,
@@ -29,6 +27,7 @@ import { providerPollInterval, sourceFailure } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";
 import {
   admissionIsOlder,
+  admittedLineage,
   oldestRevisionAdmissions,
   queuedItemOf,
   queueEntryOf,
@@ -65,20 +64,9 @@ import { operationKeyOf } from "./workflow-run-admission";
 
 const decodeTriggerEvent = Schema.decodeUnknownEffect(TriggerEvent);
 
-const lineageOf = (event: TriggerEvent): Lineage => {
-  const root = event.cause._tag === "Clock" ? `${keyOf(event.key)}:${event.revision}` : keyOf(event.key);
-  const current = LineageId.make(root);
-  if (event.cause._tag !== "Cogwork") return { root: current, parent: null, hop: 0 };
-  return {
-    root: event.cause.lineage.root,
-    parent: LineageId.make(event.cause.origin),
-    hop: event.cause.lineage.hop + 1,
-  };
-};
-
 const admissionsOf = (subscriptions: ReadonlyArray<TriggerSubscription>, event: TriggerEvent) =>
   subscriptions.map(
-    (subscription) => ({ event, subscription, lineage: lineageOf(event) }) satisfies TriggerAdmission,
+    (subscription) => ({ event, subscription, lineage: admittedLineage(event) }) satisfies TriggerAdmission,
   );
 
 interface AdmissionState {
@@ -202,14 +190,14 @@ export const make = Effect.gen(function* () {
     const outcome = yield* coordination.observe(event.key, event.revision, event.cause);
     const redelivered = outcome === "redelivered";
     if (redelivered) yield* store.refreshPending(admissionsOf(conditionsAddressedBy(active, event), event));
-    const matched = matchTriggerEvent(active, event);
-    if (matched.length === 0) return;
+    const matching = matchTriggerEvent(active, event);
+    if (matching.length === 0) return;
     const redeliveryView = redelivered ? yield* coordination.read(event.key) : null;
-    const redeliveryIsClosed =
-      redeliveryView !== null &&
-      (redeliveryView.revision?.observed !== event.revision ||
-        redeliveryView.revision.processed === event.revision);
-    if (redeliveryIsClosed) return;
+    const isStaleRedelivery = redeliveryView !== null && redeliveryView.revision?.observed !== event.revision;
+    if (isStaleRedelivery) return;
+    const processed = redeliveryView?.revision?.processed ?? {};
+    const matched = matching.filter(({ workflow }) => processed[workflow] !== event.revision);
+    if (matched.length === 0) return;
     const admissions = admissionsOf(matched, event);
     const rejection = planRejectionOf(event);
     const isAlreadyParked = samePlanRejection(redeliveryView?.park?.reason, rejection);
@@ -365,7 +353,7 @@ export const make = Effect.gen(function* () {
       .map(({ admission }) => admission)
       .toSorted(olderFirst)
       .slice(0, -1);
-    yield* Effect.forEach(superseded, (admission) => store.complete(admission, "dropped"), {
+    yield* Effect.forEach(superseded, (admission) => store.complete(admission, "withdrawn"), {
       concurrency: 1,
       discard: true,
     });
@@ -440,7 +428,8 @@ export const make = Effect.gen(function* () {
           Effect.map((view) => ({
             admission,
             actedOn: view.actedOn(admission.subscription.workflow),
-            isUnprocessedRevision: view.revision?.processed !== admission.event.revision,
+            isUnprocessedRevision:
+              view.revision?.processed[admission.subscription.workflow] !== admission.event.revision,
             gate: view.gate(heldOperationOf(admission), admission.event.revision),
           })),
         ),
@@ -454,7 +443,7 @@ export const make = Effect.gen(function* () {
       .map(({ admission }) => admission);
 
   const settleStale = ({ superseded, inactive }: Effect.Success<ReturnType<typeof candidates>>) =>
-    Effect.forEach([...superseded, ...inactive], (admission) => store.complete(admission, "dropped"), {
+    Effect.forEach([...superseded, ...inactive], (admission) => store.complete(admission, "withdrawn"), {
       concurrency: 1,
       discard: true,
     });

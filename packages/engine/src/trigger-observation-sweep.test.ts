@@ -32,7 +32,6 @@ import { make } from "./trigger-observation";
 import {
   coordinationService,
   lineage,
-  memoryStoreWith,
   record,
   selectedDocument,
   selectedEvent,
@@ -42,7 +41,7 @@ import {
   subscription,
   workflowService,
 } from "./trigger-observation-fixtures";
-import { TriggerObservationStore } from "./trigger-observation-store";
+import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
 import { type SourceFailure, type TriggerEvent, type TriggerSource, TriggerSources } from "./trigger-source";
 import { Workflows } from "./workflow";
 
@@ -70,7 +69,7 @@ const parkedCoordination = Effect.fn("TriggerObservationTest.parkedCoordination"
   atMillis: number,
 ) {
   const unparked = coordinationService(
-    yield* Ref.make<string | null>(null),
+    Effect.succeed([]),
     yield* Ref.make(0),
     yield* Ref.make<string | null>(null),
   );
@@ -174,7 +173,7 @@ describe("TriggerObservation", () => {
                       : [],
                   revision: {
                     observed: revisions.get(keyOf(ref)) ?? "unobserved",
-                    processed: null,
+                    processed: {},
                   },
                 },
                 "cogwork",
@@ -193,9 +192,8 @@ describe("TriggerObservation", () => {
             const outcome = revisions.get(item) === revision ? "redelivered" : "moved";
             return [outcome, new Map(revisions).set(item, revision)] as const;
           }),
-        markProcessed: () => Effect.void,
       };
-      const store = yield* memoryStoreWith(coordination);
+      const store = yield* makeMemoryTriggerObservationStore;
       const emptyTracker = yield* makeEmptyIssueTracker;
       const startSweep = yield* Deferred.make<void>();
       const sweepSource = {
@@ -294,8 +292,7 @@ describe("TriggerObservation", () => {
       const sweepDocument = yield* gatedSweepDocument("workflow");
       const pullRequestKey = { _tag: "PullRequest", workspace: selectedWorkspaceId, number: 7 } as const;
       const pullRequest = { author: "owner", headRef: "feature", closingIssueNumbers: [] };
-      const parked = yield* parkedCoordination(start - 60 * 86_400_000);
-      const store = yield* memoryStoreWith(parked);
+      const store = yield* makeMemoryTriggerObservationStore;
       yield* store.putAll([
         {
           event: {
@@ -310,6 +307,7 @@ describe("TriggerObservation", () => {
           lineage: { ...lineage, root: yield* Schema.decodeEffect(LineageId)(keyOf(pullRequestKey)) },
         },
       ]);
+      const parked = yield* parkedCoordination(start - 60 * 86_400_000);
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, sweepDocument)))),
         Effect.provideService(Coordination, parked),
@@ -364,7 +362,7 @@ describe("TriggerObservation", () => {
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, sweepDocument)))),
         Effect.provideService(Coordination, parked),
         Effect.provideService(TriggerSources, [clockSource]),
-        Effect.provideService(TriggerObservationStore, yield* memoryStoreWith(parked)),
+        Effect.provideService(TriggerObservationStore, yield* makeMemoryTriggerObservationStore),
         Effect.provideService(DaemonEventBus, yield* makeDaemonEventBus),
         Effect.provideService(IssueTracker, {
           ...(yield* makeEmptyIssueTracker),

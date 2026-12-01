@@ -111,7 +111,7 @@ describe("TriggerObservation filters", () => {
       const latest = yield* Ref.make<string | null>(null);
       const seen = yield* Ref.make<ReadonlySet<string>>(new Set());
       const coordination = {
-        ...coordinationService(yield* Ref.make<string | null>(null), yield* Ref.make(0), latest),
+        ...coordinationService(Effect.succeed([]), yield* Ref.make(0), latest),
         observe: (_ref: WorkItemRef, revision: string) =>
           Ref.modify(
             seen,
@@ -133,6 +133,46 @@ describe("TriggerObservation filters", () => {
         (yield* observation.eligible).map(({ event: candidate }) => candidate.revision),
         [first.revision],
       );
+    }).pipe(Effect.scoped),
+  );
+
+  it.effect("admits nothing on a redelivery of a revision its Workflow processed", () =>
+    Effect.gen(function* () {
+      yield* TestClock.setTime(1_000);
+      const trigger = {
+        id: triggerId,
+        entry: issueHasLabelKey,
+        parameters: labelParameters,
+        start: subscription.operation,
+      };
+      const document = yield* Schema.decodeEffect(WorkflowDocument)({
+        ...selectedDocument,
+        triggers: [trigger, { ...trigger, id: "second-trigger" }],
+      });
+      const { observation, scripted, store } = yield* makeWorkspaceObservation({
+        document,
+        source: { id: "github", entries: trackerTriggerEntries("github") },
+      });
+      const admitted = yield* observation.changes.pipe(
+        Stream.take(2),
+        Stream.runCollect,
+        Effect.forkChild({ startImmediately: true }),
+      );
+      const issue = {
+        ...selectedEvent,
+        entry: issueHasLabelKey,
+        revision: `${issueHasLabelKey}:1500`,
+        atMillis: 1_500,
+        parameters: labelParameters,
+      };
+      yield* scripted.emit(issue);
+      const [processed] = yield* Fiber.join(admitted);
+      if (processed === undefined) return assert.fail("expected an admission");
+      yield* store.complete(processed, "acted");
+
+      yield* scripted.emit(issue).pipe(Effect.andThen(TestClock.adjust("1 second")));
+
+      assert.deepStrictEqual(yield* store.admissions, []);
     }).pipe(Effect.scoped),
   );
 

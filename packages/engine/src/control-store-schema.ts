@@ -111,7 +111,6 @@ export const coordinationSourceRevisions = sqliteTable(
       .notNull()
       .references(() => coordinationItems.workItem),
     revision: text("revision").notNull(),
-    processed: integer("processed", { mode: "boolean" }).notNull().default(false),
   },
   (table) => [
     uniqueIndex("coordination_source_revisions_item_revision").on(table.workItem, table.revision),
@@ -127,7 +126,6 @@ export const triggerAdmissions = sqliteTable(
     revision: text("revision").notNull(),
     payload: text("payload").notNull(),
     processed: integer("processed", { mode: "boolean" }).notNull().default(false),
-    dropped: integer("dropped", { mode: "boolean" }).notNull().default(false),
     workflow: text("workflow").generatedAlwaysAs(sql`json_extract("payload", '$.subscription.workflow')`, {
       mode: "stored",
     }),

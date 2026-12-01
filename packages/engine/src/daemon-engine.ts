@@ -218,9 +218,7 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
     Layer.provide(machineReadiness),
     Layer.provide(Layer.mergeAll(controlStore, daemonEventBusLayer, harness)),
   );
-  const triggerObservationStore = controlStoreTriggerObservationStoreLayer.pipe(
-    Layer.provide(Layer.merge(controlStore, coordination)),
-  );
+  const triggerObservationStore = controlStoreTriggerObservationStoreLayer.pipe(Layer.provide(controlStore));
   const workflowNotifications = workflowNotificationsLayer.pipe(
     Layer.provide(Layer.merge(runLedger, runRecorder)),
   );

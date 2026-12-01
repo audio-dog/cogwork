@@ -30,7 +30,7 @@ export const handOffAdmission = (
   },
 });
 
-export const parkedAdmission = (admission: TriggerAdmission, attempt: RunId): TriggerAdmission => ({
+export const actedAdmission = (admission: TriggerAdmission, attempt: RunId): TriggerAdmission => ({
   ...admission,
   lineage: { ...admission.lineage, parent: LineageId.make(attempt) },
 });

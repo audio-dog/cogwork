@@ -305,7 +305,6 @@ const coordinationLayer = Layer.effect(
             Effect.map(viewAt),
           ),
         observe: () => Effect.die("unused"),
-        markProcessed: () => Effect.void,
       }) satisfies CoordinationService,
   ),
 );
@@ -401,14 +400,19 @@ const slackLayer = Layer.effect(
   }),
 );
 
-const triggerObservationStoreLayer = Layer.effect(TriggerObservationStore, makeMemoryTriggerObservationStore);
-const adapterLayers = Layer.mergeAll(triggerObservationStoreLayer, trackerLayer, slackLayer).pipe(
-  Layer.provideMerge(coordinationLayer),
+const adapterLayers = Layer.mergeAll(coordinationLayer, trackerLayer, slackLayer).pipe(
   Layer.provideMerge(ActionPlanProbe.layer),
 );
 
+const triggerObservationStoreLayer = Layer.effect(TriggerObservationStore, makeMemoryTriggerObservationStore);
 const requirementsWith = <E>(artifactStore: Layer.Layer<WorkflowArtifactStore, E>) =>
-  Layer.mergeAll(engineTestLayer(), workflowActionPlanStoreLayer, artifactStore, adapterLayers);
+  Layer.mergeAll(
+    engineTestLayer(),
+    workflowActionPlanStoreLayer,
+    triggerObservationStoreLayer,
+    artifactStore,
+    adapterLayers,
+  );
 export const requirements = requirementsWith(workflowArtifactStoreLayer);
 
 export const pullRequestUpdate = (

@@ -6,13 +6,12 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as SqlClient from "effect/sql/SqlClient";
-import * as SqlError from "effect/sql/SqlError";
 
 import { ControlStore } from "./control-store";
-import { Coordination, type CoordinationError } from "./coordination";
 import {
   admissionKey,
   checkpointOf,
+  lineageActed,
   sameRevision,
   subscriptionKey,
   TriggerAdmission,
@@ -35,11 +34,7 @@ interface StoredAdmission {
   readonly payload: string;
 }
 
-interface StoredAdmissionCount {
-  readonly remaining: number;
-}
-
-export type AdmissionOutcome = "acted" | "dropped";
+export type AdmissionOutcome = "acted" | "withdrawn";
 
 export interface TriggerObservationStoreService {
   readonly admissions: Effect.Effect<ReadonlyArray<TriggerAdmission>, TriggerObservationStoreError>;
@@ -53,11 +48,11 @@ export interface TriggerObservationStoreService {
   readonly complete: (
     admission: TriggerAdmission,
     outcome: AdmissionOutcome,
-  ) => Effect.Effect<void, TriggerObservationStoreError | CoordinationError>;
+  ) => Effect.Effect<void, TriggerObservationStoreError>;
   readonly fanOut: (
     admission: TriggerAdmission,
     children: ReadonlyArray<TriggerAdmission>,
-  ) => Effect.Effect<void, TriggerObservationStoreError | CoordinationError>;
+  ) => Effect.Effect<void, TriggerObservationStoreError>;
   readonly activate: (
     subscriptions: ReadonlyArray<TriggerSubscription>,
     atMillis: number,
@@ -73,9 +68,10 @@ const admissionJson = Schema.fromJsonString(TriggerAdmission);
 const encodeAdmission = Schema.encodeSync(admissionJson);
 const decodeAdmission = Schema.decodeUnknownEffect(admissionJson);
 const storeError = (error: unknown) => new TriggerObservationStoreError({ message: String(error) });
-const closesRevision = (outcome: AdmissionOutcome, hasPendingSibling: boolean) =>
-  outcome === "acted" && !hasPendingSibling;
-const droppedFlag = { acted: 0, dropped: 1 } as const satisfies Record<AdmissionOutcome, number>;
+const processes = (admission: TriggerAdmission, outcome: AdmissionOutcome) =>
+  outcome === "acted" || lineageActed(admission);
+const sameWorkflowRevision = (left: TriggerAdmission, right: TriggerAdmission) =>
+  sameRevision(left, right) && left.subscription.workflow === right.subscription.workflow;
 
 const activateSubscriptions = (
   subscriptions: ReadonlyArray<TriggerSubscription>,
@@ -90,29 +86,22 @@ const activateSubscriptions = (
   });
 
 export const makeMemoryTriggerObservationStore = Effect.gen(function* () {
-  const coordination = yield* Coordination;
   const admissions = yield* Ref.make<{
     readonly pending: ReadonlyMap<string, TriggerAdmission>;
-    readonly processed: ReadonlyMap<
-      string,
-      { readonly admission: TriggerAdmission; readonly outcome: AdmissionOutcome }
-    >;
+    readonly processed: ReadonlyMap<string, TriggerAdmission>;
   }>({ pending: new Map(), processed: new Map() });
   const checkpoints = yield* Ref.make<
     ReadonlyMap<string, { readonly active: boolean; readonly checkpointMillis: number }>
   >(new Map());
   const completionGate = Semaphore.makeUnsafe(1);
   const putAll = (batch: ReadonlyArray<TriggerAdmission>) =>
-    Ref.update(admissions, (current) =>
-      batch
-        .filter((admission) => current.processed.get(admissionKey(admission))?.outcome !== "acted")
-        .reduce((next, admission) => {
-          const key = admissionKey(admission);
-          const processed = new Map(next.processed);
-          processed.delete(key);
-          return { pending: new Map(next.pending).set(key, admission), processed };
-        }, current),
-    ).pipe(
+    Ref.update(admissions, (current) => {
+      const pending = batch.reduce((next, admission) => {
+        const key = admissionKey(admission);
+        return current.processed.has(key) ? next : new Map(next).set(key, admission);
+      }, current.pending);
+      return { ...current, pending };
+    }).pipe(
       Effect.andThen(
         Ref.update(checkpoints, (current) => {
           return batch.reduce((next, admission) => {
@@ -127,26 +116,17 @@ export const makeMemoryTriggerObservationStore = Effect.gen(function* () {
         }),
       ),
     );
-  const finish = (admission: TriggerAdmission, outcome: AdmissionOutcome) =>
+  const settle = (admission: TriggerAdmission, outcome: AdmissionOutcome) =>
     Ref.update(admissions, (current) => {
       const key = admissionKey(admission);
-      const pending = new Map(current.pending);
-      pending.delete(key);
-      return { pending, processed: new Map(current.processed).set(key, { admission, outcome }) };
+      const withdrawn = new Map(current.pending);
+      withdrawn.delete(key);
+      if (!processes(admission, outcome)) return { ...current, pending: withdrawn };
+      const pending = new Map(
+        [...withdrawn].filter(([, candidate]) => !sameWorkflowRevision(candidate, admission)),
+      );
+      return { pending, processed: new Map(current.processed).set(key, admission) };
     });
-  const settle = (admission: TriggerAdmission, outcome: AdmissionOutcome) =>
-    Ref.get(admissions).pipe(
-      Effect.flatMap((current) => {
-        const hasPendingSibling = [...current.pending.values()].some(
-          (candidate) =>
-            admissionKey(candidate) !== admissionKey(admission) && sameRevision(candidate, admission),
-        );
-        const closeRevision = closesRevision(outcome, hasPendingSibling)
-          ? coordination.markProcessed(admission.event.key, admission.event.revision)
-          : Effect.void;
-        return closeRevision.pipe(Effect.andThen(finish(admission, outcome)));
-      }),
-    );
   const refreshPending = (batch: ReadonlyArray<TriggerAdmission>) =>
     Ref.update(admissions, (current) => {
       const pending = batch.reduce((next, admission) => {
@@ -157,9 +137,7 @@ export const makeMemoryTriggerObservationStore = Effect.gen(function* () {
     });
   return {
     admissions: Effect.map(Ref.get(admissions), (current) => [...current.pending.values()]),
-    processed: Effect.map(Ref.get(admissions), (current) =>
-      [...current.processed.values()].map(({ admission }) => admission),
-    ),
+    processed: Effect.map(Ref.get(admissions), (current) => [...current.processed.values()]),
     putAll: (batch) => completionGate.withPermit(putAll(batch)),
     refreshPending: (batch) => completionGate.withPermit(refreshPending(batch)),
     complete: (admission, outcome) => completionGate.withPermit(settle(admission, outcome)),
@@ -188,15 +166,9 @@ export const makeMemoryTriggerObservationStore = Effect.gen(function* () {
   } satisfies TriggerObservationStoreService;
 });
 
-export const memoryTriggerObservationStoreLayer = Layer.effect(
-  TriggerObservationStore,
-  makeMemoryTriggerObservationStore,
-);
-
 export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;
   const controlStore = yield* ControlStore;
-  const coordination = yield* Coordination;
   const completionGate = Semaphore.makeUnsafe(1);
   const putStatements = (admissions: ReadonlyArray<TriggerAdmission>) =>
     Effect.forEach(
@@ -210,10 +182,8 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
                   ${encodeAdmission(admission)}
                 )
                 ON CONFLICT (work_item, revision, workflow, trigger)
-                DO UPDATE SET
-                  payload = excluded.payload,
-                  processed = processed AND NOT dropped,
-                  dropped = 0
+                DO UPDATE SET payload = excluded.payload
+                WHERE trigger_admissions.processed = 0
               `.pipe(
           Effect.andThen(sql`
                   UPDATE trigger_subscription_checkpoints
@@ -224,10 +194,8 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
         ),
       { discard: true },
     );
-  const putAll = (admissions: ReadonlyArray<TriggerAdmission>) =>
-    controlStore
-      .withWrite(sql.withTransaction(putStatements(admissions)))
-      .pipe(Effect.asVoid, Effect.mapError(storeError));
+  const write = <A, E, R>(statements: Effect.Effect<A, E, R>) =>
+    controlStore.withWrite(sql.withTransaction(statements)).pipe(Effect.asVoid, Effect.mapError(storeError));
   const admissionRow = (admission: TriggerAdmission) =>
     sql.and([
       sql`work_item = ${keyOf(admission.event.key)}`,
@@ -235,15 +203,34 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
       sql`workflow = ${admission.subscription.workflow}`,
       sql`trigger = ${admission.subscription.trigger}`,
     ]);
-  const finishStatement = (admission: TriggerAdmission, outcome: AdmissionOutcome) =>
-    sql`
-      UPDATE trigger_admissions SET processed = 1, dropped = ${droppedFlag[outcome]}
-      WHERE ${admissionRow(admission)}
-    `.pipe(Effect.asVoid);
-  const refreshPending = (admissions: ReadonlyArray<TriggerAdmission>) =>
-    controlStore
-      .withWrite(
-        sql.withTransaction(
+  const processStatements = (admission: TriggerAdmission) =>
+    sql`UPDATE trigger_admissions SET processed = 1 WHERE ${admissionRow(admission)}`.pipe(
+      Effect.andThen(sql`
+        DELETE FROM trigger_admissions
+        WHERE work_item = ${keyOf(admission.event.key)}
+          AND revision = ${admission.event.revision}
+          AND workflow = ${admission.subscription.workflow}
+          AND processed = 0
+      `),
+    );
+  const settleStatements = (admission: TriggerAdmission, outcome: AdmissionOutcome) =>
+    processes(admission, outcome)
+      ? processStatements(admission)
+      : sql`DELETE FROM trigger_admissions WHERE ${admissionRow(admission)} AND processed = 0`;
+  const readAdmissions = (processed: 0 | 1) =>
+    sql<StoredAdmission>`SELECT payload FROM trigger_admissions WHERE processed = ${processed}`.pipe(
+      Effect.mapError(storeError),
+      Effect.flatMap((rows) =>
+        Effect.forEach(rows, ({ payload }) => decodeAdmission(payload).pipe(Effect.mapError(storeError))),
+      ),
+    );
+  return {
+    admissions: readAdmissions(0),
+    processed: readAdmissions(1),
+    putAll: (admissions) => completionGate.withPermit(write(putStatements(admissions))),
+    refreshPending: (admissions) =>
+      completionGate.withPermit(
+        write(
           Effect.forEach(
             admissions,
             (admission) => sql`
@@ -253,67 +240,11 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
             { discard: true },
           ),
         ),
-      )
-      .pipe(Effect.mapError(storeError));
-  const finish = (admission: TriggerAdmission, outcome: AdmissionOutcome) =>
-    controlStore.withWrite(finishStatement(admission, outcome)).pipe(Effect.mapError(storeError));
-  const closeRevision = (admission: TriggerAdmission) =>
-    coordination.markProcessed(admission.event.key, admission.event.revision);
-  const sqlStoreError = (error: SqlError.SqlError | CoordinationError) =>
-    SqlError.isSqlError(error) ? storeError(error) : error;
-  const closeAndFinish = (admission: TriggerAdmission) =>
-    sql
-      .withTransaction(closeRevision(admission).pipe(Effect.andThen(finishStatement(admission, "acted"))))
-      .pipe(Effect.mapError(sqlStoreError));
-  const hasPendingSibling = (admission: TriggerAdmission) =>
-    sql<StoredAdmissionCount>`
-      SELECT COUNT(*) AS remaining
-      FROM trigger_admissions
-      WHERE work_item = ${keyOf(admission.event.key)}
-        AND revision = ${admission.event.revision}
-        AND processed = 0
-        AND NOT (
-          workflow = ${admission.subscription.workflow}
-          AND trigger = ${admission.subscription.trigger}
-        )
-    `.pipe(Effect.map((rows) => (rows[0]?.remaining ?? 0) > 0));
-  return {
-    admissions: sql<StoredAdmission>`SELECT payload FROM trigger_admissions WHERE processed = 0`.pipe(
-      Effect.mapError(storeError),
-      Effect.flatMap((rows) =>
-        Effect.forEach(rows, ({ payload }) => decodeAdmission(payload).pipe(Effect.mapError(storeError))),
       ),
-    ),
-    processed: sql<StoredAdmission>`SELECT payload FROM trigger_admissions WHERE processed = 1`.pipe(
-      Effect.mapError(storeError),
-      Effect.flatMap((rows) =>
-        Effect.forEach(rows, ({ payload }) => decodeAdmission(payload).pipe(Effect.mapError(storeError))),
-      ),
-    ),
-    putAll: (admissions) => completionGate.withPermit(putAll(admissions)),
-    refreshPending: (admissions) => completionGate.withPermit(refreshPending(admissions)),
-    complete: (admission, outcome) =>
-      completionGate.withPermit(
-        hasPendingSibling(admission).pipe(
-          Effect.mapError(storeError),
-          Effect.flatMap((hasSibling) =>
-            closesRevision(outcome, hasSibling) ? closeAndFinish(admission) : finish(admission, outcome),
-          ),
-        ),
-      ),
+    complete: (admission, outcome) => completionGate.withPermit(write(settleStatements(admission, outcome))),
     fanOut: (admission, children) =>
       completionGate.withPermit(
-        hasPendingSibling(admission).pipe(
-          Effect.flatMap((hasSibling) =>
-            sql.withTransaction(
-              putStatements(children).pipe(
-                Effect.andThen(closesRevision("acted", hasSibling) ? closeRevision(admission) : Effect.void),
-                Effect.andThen(finishStatement(admission, "acted")),
-              ),
-            ),
-          ),
-          Effect.mapError(sqlStoreError),
-        ),
+        write(putStatements(children).pipe(Effect.andThen(processStatements(admission)))),
       ),
     activate: (subscriptions, atMillis) =>
       controlStore

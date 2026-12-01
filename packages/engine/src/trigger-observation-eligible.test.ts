@@ -22,7 +22,6 @@ import {
   coordinationService,
   event,
   lineage,
-  memoryStoreWith,
   otherWorkflowId,
   record,
   selectedWorkspaceId,
@@ -30,7 +29,7 @@ import {
   workflowId,
   workflowService,
 } from "./trigger-observation-fixtures";
-import { TriggerObservationStore } from "./trigger-observation-store";
+import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
 import { type TriggerEvent, TriggerSources } from "./trigger-source";
 import { Workflows, type WorkflowsService } from "./workflow";
 
@@ -54,11 +53,7 @@ const observeWaitingOrder = Effect.fn("TriggerObservationTest.observeWaitingOrde
     admissions.map(({ event: candidate }) => [keyOf(candidate.key), candidate.revision]),
   );
   const coordination = {
-    ...coordinationService(
-      yield* Ref.make<string | null>(null),
-      yield* Ref.make(0),
-      yield* Ref.make<string | null>(null),
-    ),
+    ...coordinationService(Effect.succeed([]), yield* Ref.make(0), yield* Ref.make<string | null>(null)),
     read: (ref: WorkItemRef) => {
       const actedOn = keyOf(ref) === keyOf(actedAdmission.event.key);
       const attempts = actedOn
@@ -78,7 +73,7 @@ const observeWaitingOrder = Effect.fn("TriggerObservationTest.observeWaitingOrde
             attempts,
             handbacks: [],
             parks: [],
-            revision: { observed: revisions.get(keyOf(ref)) ?? event.revision, processed: null },
+            revision: { observed: revisions.get(keyOf(ref)) ?? event.revision, processed: {} },
           },
           "cogwork",
           0,
@@ -86,7 +81,7 @@ const observeWaitingOrder = Effect.fn("TriggerObservationTest.observeWaitingOrde
       );
     },
   } satisfies CoordinationService;
-  const store = yield* memoryStoreWith(coordination);
+  const store = yield* makeMemoryTriggerObservationStore;
   yield* store.putAll(admissions);
   const observation = yield* make.pipe(
     Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true)))),
@@ -102,10 +97,9 @@ const observeWaitingOrder = Effect.fn("TriggerObservationTest.observeWaitingOrde
 
 const observeDisabledSibling = Effect.fn("TriggerObservationTest.observeDisabledSibling")(function* () {
   const current = yield* Ref.make(record(true));
-  const processed = yield* Ref.make<string | null>(null);
+  const store = yield* makeMemoryTriggerObservationStore;
   const observed = yield* Ref.make(0);
   const sourceRevision = yield* Ref.make<string | null>(event.revision);
-  const store = yield* memoryStoreWith(coordinationService(processed, observed, sourceRevision));
   const enabledAdmission = { event, subscription, lineage };
   const disabledAdmission = {
     ...enabledAdmission,
@@ -121,14 +115,14 @@ const observeDisabledSibling = Effect.fn("TriggerObservationTest.observeDisabled
   } satisfies WorkflowsService;
   const observation = yield* make.pipe(
     Effect.provideService(Workflows, workflows),
-    Effect.provideService(Coordination, coordinationService(processed, observed, sourceRevision)),
+    Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
     Effect.provideService(TriggerSources, []),
     Effect.provideService(TriggerObservationStore, store),
     Effect.provideService(DaemonEventBus, yield* makeDaemonEventBus),
     Effect.provideService(IssueTracker, yield* makeEmptyIssueTracker),
     Effect.provideService(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
   );
-  return { observation, store, processed, enabledAdmission };
+  return { observation, store, enabledAdmission };
 });
 
 describe("TriggerObservation", () => {
@@ -152,10 +146,9 @@ describe("TriggerObservation", () => {
   it.effect("offers one conversation revision at a time", () =>
     Effect.gen(function* () {
       const current = yield* Ref.make(record(true));
-      const processed = yield* Ref.make<string | null>(null);
+      const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>("200.000");
-      const store = yield* memoryStoreWith(coordinationService(processed, observed, sourceRevision));
       const conversation = {
         _tag: "SlackConversation",
         team: "T123",
@@ -170,7 +163,7 @@ describe("TriggerObservation", () => {
       yield* store.putAll([admission("200.000", 200_000), admission("100.000", 100_000)]);
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflowService(current)),
-        Effect.provideService(Coordination, coordinationService(processed, observed, sourceRevision)),
+        Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, []),
         Effect.provideService(TriggerObservationStore, store),
         Effect.provideService(DaemonEventBus, yield* makeDaemonEventBus),
@@ -188,10 +181,9 @@ describe("TriggerObservation", () => {
   it.effect("keeps a later conversation revision behind an exhausted operation park", () =>
     Effect.gen(function* () {
       const current = yield* Ref.make(record(true));
-      const processed = yield* Ref.make<string | null>("100.000");
+      const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>("200.000");
-      const store = yield* memoryStoreWith(coordinationService(processed, observed, sourceRevision));
       const conversation = {
         _tag: "SlackConversation",
         team: "T123",
@@ -210,7 +202,7 @@ describe("TriggerObservation", () => {
       };
       yield* store.putAll([laterAdmission]);
       const parkedCoordination = {
-        ...coordinationService(processed, observed, sourceRevision),
+        ...coordinationService(store.processed, observed, sourceRevision),
         read: () =>
           Effect.succeed(
             fold(
@@ -232,7 +224,7 @@ describe("TriggerObservation", () => {
                     atMillis: 300_000,
                   }),
                 ],
-                revision: { observed: "200.000", processed: "100.000" },
+                revision: { observed: "200.000", processed: { [subscription.workflow]: "100.000" } },
               },
               "cogwork",
               0,
@@ -258,7 +250,7 @@ describe("TriggerObservation", () => {
 
   it.effect("removes disabled siblings before offering an admission", () =>
     Effect.gen(function* () {
-      const { observation, store, processed, enabledAdmission } = yield* observeDisabledSibling();
+      const { observation, store, enabledAdmission } = yield* observeDisabledSibling();
 
       assert.deepStrictEqual(
         (yield* observation.eligible).map(({ subscription: candidate }) => candidate.workflow),
@@ -266,20 +258,22 @@ describe("TriggerObservation", () => {
       );
       yield* store.complete(enabledAdmission, "acted");
       assert.deepStrictEqual(yield* store.admissions, []);
-      assert.strictEqual(yield* Ref.get(processed), event.revision);
+      assert.deepStrictEqual(
+        (yield* store.processed).map(({ subscription: settled }) => settled.workflow),
+        [workflowId],
+      );
     }).pipe(Effect.scoped),
   );
 
   it.effect("reads the queue without completing a disabled sibling", () =>
     Effect.gen(function* () {
-      const { observation, store, processed } = yield* observeDisabledSibling();
+      const { observation, store } = yield* observeDisabledSibling();
 
       assert.deepStrictEqual(
         (yield* observation.queue).queued.map(({ workflow }) => workflow),
         [workflowId],
       );
       assert.strictEqual((yield* store.admissions).length, 2);
-      assert.strictEqual(yield* Ref.get(processed), null);
     }).pipe(Effect.scoped),
   );
 
@@ -316,7 +310,7 @@ describe("TriggerObservation", () => {
                     atMillis: 5_001,
                   }),
                 ],
-                revision: { observed: "checks:head:test", processed: null },
+                revision: { observed: "checks:head:test", processed: {} },
               },
               "cogwork",
               0,
@@ -324,11 +318,7 @@ describe("TriggerObservation", () => {
           ),
         );
       const coordination = {
-        ...coordinationService(
-          yield* Ref.make<string | null>(null),
-          yield* Ref.make(0),
-          yield* Ref.make<string | null>(null),
-        ),
+        ...coordinationService(Effect.succeed([]), yield* Ref.make(0), yield* Ref.make<string | null>(null)),
         read,
         handBack: (_ref: WorkItemRef, input: { readonly by: string }) =>
           Ref.update(handbacks, (current) => [
@@ -336,7 +326,7 @@ describe("TriggerObservation", () => {
             { by: input.by, note: null, atMillis: 9_000 },
           ]).pipe(Effect.andThen(read())),
       } satisfies CoordinationService;
-      const store = yield* memoryStoreWith(coordination);
+      const store = yield* makeMemoryTriggerObservationStore;
       yield* store.putAll([
         admission("review-comment-1", 1_000),
         admission("conflict:head:base-1", 4_000),

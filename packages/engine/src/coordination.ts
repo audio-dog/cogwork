@@ -133,6 +133,7 @@ const claimStampsOf = (ledger: CoordinationLedger) => {
 
 interface GateInput {
   readonly ledger: CoordinationLedger;
+  readonly processedRevision: string | null;
   readonly park: ParkRecord | null;
   readonly counters: CoordinationCounters;
   readonly retryAtMillis: number | null;
@@ -156,8 +157,7 @@ const gateRules = [
     }),
   },
   {
-    when: ({ ledger }: GateInput) =>
-      ledger.revision !== null && ledger.revision.observed === ledger.revision.processed,
+    when: ({ ledger, processedRevision }: GateInput) => ledger.revision?.observed === processedRevision,
     resolve: (): CoordinationGate => ({ _tag: "Quiet" }),
   },
   {
@@ -228,8 +228,8 @@ export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: nu
     return newestByTime(failures)?.atMillis ?? held.atMillis;
   };
   const gate = (key: OperationKey, sourceRevision?: string): CoordinationGate => {
-    const processedRevision = ledger.revision?.processed;
-    const hasProcessedRevision = processedRevision !== null && processedRevision !== undefined;
+    const processedRevision = ledger.revision?.processed[key.workflow] ?? null;
+    const hasProcessedRevision = processedRevision !== null;
     const revisionMovedPast = (candidate: ParkRecord) =>
       sourceRevision !== undefined &&
       (hasProcessedRevision
@@ -240,6 +240,7 @@ export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: nu
       (hasProcessedRevision ? sourceRevision !== processedRevision : activeParks.some(revisionMovedPast));
     const input = {
       ledger,
+      processedRevision,
       park: holdingPark(key, revisionMovedPast),
       counters: isNewSourceRevision
         ? { consecutiveFailures: 0, exhausted: false, hop: 0, hopCapped: false }
@@ -291,7 +292,6 @@ interface CoordinationAuthority {
     revision: string,
     cause: Cause,
   ) => Effect.Effect<"moved" | "redelivered", CoordinationError>;
-  readonly markProcessed: (ref: WorkItemRef, revision: string) => Effect.Effect<void, CoordinationError>;
 }
 
 export interface CoordinationService {
@@ -325,7 +325,6 @@ export interface CoordinationService {
     revision: string,
     cause: Cause,
   ) => Effect.Effect<"moved" | "redelivered", CoordinationError>;
-  readonly markProcessed: (ref: WorkItemRef, revision: string) => Effect.Effect<void, CoordinationError>;
 }
 
 type AuthorityByTag = { [Tag in WorkItemRef["_tag"]]: CoordinationAuthority };
@@ -409,7 +408,6 @@ export const makeCoordination = (
     park,
     handBack,
     observe: (ref, revision, cause) => authority(ref).observe(ref, revision, cause),
-    markProcessed: (ref, revision) => authority(ref).markProcessed(ref, revision),
   };
 };
 
