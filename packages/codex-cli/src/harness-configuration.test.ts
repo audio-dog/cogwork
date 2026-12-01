@@ -1,4 +1,4 @@
-import { RunPlanSubagent } from "@cogwork/contracts";
+import { HarnessCatalogChoice, RunPlanSubagent } from "@cogwork/contracts";
 import { Harness } from "@cogwork/engine";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
@@ -92,7 +92,10 @@ describe("codexRunner configuration", { timeout: 30_000 }, () => {
 
       assert.isNotNull(catalog);
       if (!catalog) return;
-      assert.deepStrictEqual(catalog.models, codexCatalog.models);
+      assert.deepStrictEqual(
+        catalog.models,
+        codexCatalog.models.map((model) => HarnessCatalogChoice.make(model)),
+      );
       assert.strictEqual(catalog.generatedAgainst, codexCatalog.generatedAgainst);
       assert.deepStrictEqual(catalog.rawModelIds, codexCatalog.rawModelIds);
       assert.deepStrictEqual(catalog.provenance, { source: "managed" });

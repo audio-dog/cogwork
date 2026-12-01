@@ -152,9 +152,9 @@ Do not flatten a cause into an ordinary error merely to make control flow conven
 
 ## Sources
 
-- `.repos/effect/packages/effect/src/Effect.ts`: `flatMap`, `result`, `catchTag`, `matchEffect`, and `matchCauseEffect`.
-- `.repos/effect/packages/effect/src/internal/effect.ts`: `flatMap` installs an `OnSuccess` continuation.
-- `.agents/skills/effect-ts/references/guide-effect.md`.
-- `.agents/skills/effect-ts/references/guide-error-handling.md`.
+- `node_modules/effect/src/Effect.ts`: `flatMap`, `result`, `catchTag`, `matchEffect`, and `matchCauseEffect`.
+- `node_modules/effect/src/internal/effect.ts`: `flatMap` installs an `OnSuccess` continuation.
+- `node_modules/effect/ai-docs/src/01_effect/01_basics/`: `Effect.gen` and `Effect.fn`.
+- `node_modules/effect/ai-docs/src/01_effect/04_errors/`: error handling and `catchTags`.
 - `packages/engine/src/workflow-run.ts`: run settlement and structured-result handling.
 - `packages/engine/src/github/client.ts`: typed `HttpClientError` recovery.

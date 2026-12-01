@@ -117,10 +117,10 @@ Use `it.live` only when the test genuinely needs the real clock or console.
 
 ## Sources
 
-- `.repos/effect/packages/vitest/src/index.ts`: `it.effect` supplies scope and test services; `layer` and `it.layer` semantics.
-- `.repos/effect/packages/vitest/src/internal/internal.ts`: group layers are memoized and closed in `afterAll`.
-- `.repos/effect/ai-docs/src/09_testing/20_layer-tests.ts`: the probe-as-service pattern (`TodoRepoTestRef`) and layer-group lifetime notes.
-- `.agents/skills/effect-ts/references/guide-testing.md`.
+- `packages/engine/node_modules/@effect/vitest/src/index.ts`: `it.effect` supplies scope and test services; `layer` and `it.layer` semantics.
+- `packages/engine/node_modules/@effect/vitest/src/internal/internal.ts`: group layers are memoized and closed in `afterAll`.
+- `node_modules/effect/ai-docs/src/09_testing/20_layer-tests.ts`: the probe-as-service pattern (`TodoRepoTestRef`) and layer-group lifetime notes.
+- `node_modules/effect/ai-docs/src/09_testing/10_effect-tests.ts`: `it.effect` tests.
 - `packages/engine/src/run-ledger.test.ts` and `packages/engine/src/run-recorder.test.ts`: existing `it.layer` usage in the repo.
 - `packages/engine/src/daemon-composition-fixtures.ts` and its `daemon-composition-*.test.ts` files: a fixture service composed with `Layer.provideMerge`, flat per-test provides, `TestClock` for heartbeats, and `awaitIdle`.
 - `packages/engine/src/event-publisher.test.ts`: a flat test body over stub services merged into the test context with `Layer.provideMerge`.

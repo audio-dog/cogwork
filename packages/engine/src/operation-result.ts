@@ -26,11 +26,15 @@ export type RefusedResult = Data.TaggedEnum<{
 export const RefusedResult = Data.taggedEnum<RefusedResult>();
 
 const identifier = /^[A-Za-z_$][\w$]*$/;
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+const decodeJson = Schema.decodeUnknownResult(Schema.fromJsonString(Schema.Unknown));
+
+const quotedKey = (key: string | number) => Option.getOrElse(encodeJson(key), () => String(key));
 
 const pathSegment = (entry: PathEntry, position: number) => {
   const key = typeof entry === "object" ? entry.key : entry;
   const named = typeof key === "string" && identifier.test(key);
-  if (!named) return `[${JSON.stringify(typeof key === "symbol" ? String(key) : key)}]`;
+  if (!named) return `[${quotedKey(typeof key === "symbol" ? String(key) : key)}]`;
   return position === 0 ? key : `.${key}`;
 };
 
@@ -66,10 +70,7 @@ const readJsonText = (text: string): Result.Result<unknown, RefusedResult> => {
   const after = text.slice(end);
   if (jsonAfterObject.test(after))
     return Result.fail(RefusedResult.NotJson({ end, follows: excerpt(after) }));
-  return Result.try({
-    try: (): unknown => JSON.parse(text.slice(start, end)),
-    catch: () => RefusedResult.NoJsonValue(),
-  });
+  return Result.mapError(decodeJson(text.slice(start, end)), () => RefusedResult.NoJsonValue());
 };
 
 const readResult = (

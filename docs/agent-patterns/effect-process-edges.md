@@ -152,13 +152,13 @@ The same edge discipline applies inside harness adapters: cursor-acp reads its `
 
 ## Sources
 
-- `.repos/effect/packages/effect/src/ManagedRuntime.ts`: `make` (optional shared `memoMap`), `dispose` closes the root scope and poisons further use.
-- `.repos/effect/packages/effect/src/Effect.ts`: `callback` — `resume` takes an Effect, and the register may return a cleanup effect that runs on interruption.
-- `.repos/effect/packages/effect/src/Stream.ts`: `callback` hands the adapter a `Queue` and scopes its registration effect; `fromReadableStream`, `fromAsyncIterable`.
-- `.repos/effect/packages/platform/node-shared/src/NodeStream.ts` and `NodeSocket.ts` (import from `@effect/platform-node`): `fromReadable`; `makeNet` with `openTimeout` and a scope-finalized teardown.
-- `.repos/effect/packages/effect/src/process/ChildProcess.ts` and `ChildProcessSpawner.ts`: the v4 subprocess API.
-- `.repos/effect/ai-docs/src/01_effect/06_running/10_run-main.ts` and `20_layer-launch.ts`: the two entrypoint shapes.
-- `.repos/effect/ai-docs/src/04_integration/10_managed-runtime.ts`: shared `MemoMap`, one runtime for a non-Effect host, dispose on shutdown signal.
+- `node_modules/effect/src/ManagedRuntime.ts`: `make` (optional shared `memoMap`), `dispose` closes the root scope and poisons further use.
+- `node_modules/effect/src/Effect.ts`: `callback` — `resume` takes an Effect, and the register may return a cleanup effect that runs on interruption.
+- `node_modules/effect/src/Stream.ts`: `callback` hands the adapter a `Queue` and scopes its registration effect; `fromReadableStream`, `fromAsyncIterable`.
+- `https://github.com/Effect-TS/effect/blob/effect@4.1.4/packages/platform/node-shared/src/NodeStream.ts` and `NodeSocket.ts` (import from `@effect/platform-node`): `fromReadable`; `makeNet` with `openTimeout` and a scope-finalized teardown.
+- `node_modules/effect/src/process/ChildProcess.ts` and `ChildProcessSpawner.ts`: the v4 subprocess API.
+- `node_modules/effect/ai-docs/src/01_effect/06_running/10_run-main.ts` and `20_layer-launch.ts`: the two entrypoint shapes.
+- `node_modules/effect/ai-docs/src/04_integration/10_managed-runtime.ts`: shared `MemoMap`, one runtime for a non-Effect host, dispose on shutdown signal.
 - `apps/cli/src/main.ts`: the in-repo `runMain` entrypoint.
 - `apps/desktop/src/renderer/src/daemon/protocol.ts`: the renderer exemplar — scope-owned subscriptions, `Deferred` connection gate, exponential jittered reconnect.
 - `apps/desktop/src/main/engine-supervisor.ts`, `daemon-bridge.ts`, `socket-probe.ts`, `wait-for-socket.ts`, `ipc.ts`, `quit.ts`: the main-process exemplars — kill ladder, scope-owned sockets, per-renderer scopes, `SubscriptionRef` status, idempotent shutdown.

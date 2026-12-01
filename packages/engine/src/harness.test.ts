@@ -1,4 +1,4 @@
-import { HarnessName, RunPlan } from "@cogwork/contracts";
+import { HarnessCatalogChoice, HarnessName, RunPlan } from "@cogwork/contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, describe, it } from "@effect/vitest";
 import { memoryPersistence } from "@tanstack/ai-persistence";
@@ -23,7 +23,7 @@ import {
 import { SessionStore } from "./session-store";
 import { LogProbe } from "./testing/log-probe";
 
-const name = Schema.decodeSync(HarnessName)("unsupported");
+const name = HarnessName.make("unsupported");
 
 const harnessServices = {
   sessionStore: {
@@ -72,7 +72,7 @@ const controlledRunnerDefaults = {
   },
   authentication: { mode: "host", reference: "controlled login" },
   catalog: {
-    models: [{ value: "controlled", label: "Controlled" }],
+    models: [HarnessCatalogChoice.make({ value: "controlled", label: "Controlled" })],
   },
   readiness: () =>
     Effect.succeed({
@@ -85,8 +85,8 @@ const controlledRunnerDefaults = {
   preflight: () => Effect.void,
 } satisfies Pick<HarnessRunner, "authentication" | "capabilities" | "catalog" | "preflight" | "readiness">;
 
-const request = {
-  plan: Schema.decodeSync(RunPlan)({
+const request = () =>
+  Schema.decodeEffect(RunPlan)({
     id: "run-harness-test",
     operation: "triage",
     harness: { name, model: null, options: {}, profile: "read-only" },
@@ -125,19 +125,23 @@ const request = {
       projection: [],
       observation: { generation: 1, observedAtMillis: 1 },
     },
-  }),
-  session: null,
-  access: ungrantedAccess,
-  mcpCredentials: new Map(),
-};
+  }).pipe(
+    Effect.map((plan) => ({
+      plan,
+      session: null,
+      access: ungrantedAccess,
+      mcpCredentials: new Map(),
+    })),
+  );
 
-const requestFor = (harness: typeof name, model: string | null = null) => ({
-  ...request,
-  plan: new RunPlan({
-    ...request.plan,
-    harness: { ...request.plan.harness, name: harness, model },
-  }),
-});
+const requestFor = (harness: typeof name, model: string | null = null) =>
+  Effect.map(request(), (base) => ({
+    ...base,
+    plan: new RunPlan({
+      ...base.plan,
+      harness: { ...base.plan.harness, name: harness, model },
+    }),
+  }));
 
 describe("Harness", () => {
   it.layer(Layer.merge(harnessRunnerLayer, LogProbe.captureLayer))((it) => {
@@ -158,6 +162,7 @@ describe("Harness", () => {
 
       return Effect.gen(function* () {
         const logs = yield* LogProbe;
+        const runRequest = yield* request();
         yield* Effect.forEach(
           runs,
           (run) => {
@@ -170,9 +175,9 @@ describe("Harness", () => {
               execution: fullHarnessExecution,
               run: () => run.stream,
             } satisfies HarnessRunner;
-            return make([runner]).run(request).pipe(Stream.runDrain, Effect.exit);
+            return make([runner]).run(runRequest).pipe(Stream.runDrain, Effect.exit);
           },
-          { discard: true },
+          { discard: true, concurrency: 1 },
         );
 
         assert.deepStrictEqual(
@@ -196,7 +201,7 @@ describe("Harness", () => {
         planMiddleware: [],
         execution: fullHarnessExecution,
         catalog: {
-          models: [{ value: "managed-model", label: "Managed model" }],
+          models: [HarnessCatalogChoice.make({ value: "managed-model", label: "Managed model" })],
         },
         run: () => Stream.empty,
       } satisfies HarnessRunner;
@@ -204,7 +209,9 @@ describe("Harness", () => {
 
       assert.isNotNull(catalog);
       if (!catalog) return;
-      assert.deepStrictEqual(catalog.models, [{ value: "managed-model", label: "Managed model" }]);
+      assert.deepStrictEqual(catalog.models, [
+        HarnessCatalogChoice.make({ value: "managed-model", label: "Managed model" }),
+      ]);
       assert.deepStrictEqual(catalog.provenance, { source: "managed" });
     });
 
@@ -219,7 +226,7 @@ describe("Harness", () => {
           planMiddleware: [],
           execution: fullHarnessExecution,
           catalog: {
-            models: [{ value: "managed-model", label: "Managed model" }],
+            models: [HarnessCatalogChoice.make({ value: "managed-model", label: "Managed model" })],
           },
           run: () => {
             launches.push(true);
@@ -227,11 +234,12 @@ describe("Harness", () => {
           },
         } satisfies HarnessRunner;
         const harness = make([runner]);
+        const base = yield* request();
         const configured = {
-          ...request,
+          ...base,
           plan: new RunPlan({
-            ...request.plan,
-            harness: { ...request.plan.harness, model: "managed-model", options: { effort: "high" } },
+            ...base.plan,
+            harness: { ...base.plan.harness, model: "managed-model", options: { effort: "high" } },
           }),
         };
         const error = yield* harness.run(configured).pipe(Stream.runDrain, Effect.flip);
@@ -283,7 +291,7 @@ describe("Harness", () => {
         } satisfies HarnessRunner;
         const harness = make([runner]);
         const readiness = yield* harness.readiness(name);
-        const error = yield* harness.run(request).pipe(Stream.runDrain, Effect.flip);
+        const error = yield* harness.run(yield* request()).pipe(Stream.runDrain, Effect.flip);
 
         assert.strictEqual(harness.capabilities(name)?.session.affinity, "runtime-host");
         assert.isTrue(harness.capabilities(name)?.authenticationModes.includes("byok"));
@@ -359,7 +367,7 @@ describe("Harness", () => {
       const harness = make([runner]);
 
       return Effect.gen(function* () {
-        const error = yield* harness.run(request).pipe(Stream.runDrain, Effect.flip);
+        const error = yield* harness.run(yield* request()).pipe(Stream.runDrain, Effect.flip);
         assert.strictEqual(error, failure);
       });
     });
@@ -380,7 +388,7 @@ describe("Harness", () => {
         const harness = make([runner]);
 
         yield* harness.preflight(name, "read-only", null);
-        yield* harness.run(requestFor(name)).pipe(Stream.runDrain);
+        yield* harness.run(yield* requestFor(name)).pipe(Stream.runDrain);
 
         assert.deepStrictEqual(phases, ["Static", "Launch"]);
       }),
@@ -402,7 +410,9 @@ describe("Harness", () => {
             return Stream.empty;
           },
         } satisfies HarnessRunner;
-        const error = yield* make([runner]).run(requestFor(unknown)).pipe(Stream.runDrain, Effect.flip);
+        const error = yield* make([runner])
+          .run(yield* requestFor(unknown))
+          .pipe(Stream.runDrain, Effect.flip);
 
         assert.strictEqual(error.reason, "unknown-harness");
         assert.deepStrictEqual(launches, []);
@@ -448,7 +458,7 @@ describe("Harness", () => {
               run: () => Stream.die("alternative Harness launched"),
             },
           ]);
-          const error = yield* harness.run(request).pipe(Stream.runDrain, Effect.flip);
+          const error = yield* harness.run(yield* request()).pipe(Stream.runDrain, Effect.flip);
 
           assert.match(error.message, new RegExp(`unsupported.*${posture.expected}`));
           assert.strictEqual(error.reason, "policy");
@@ -498,9 +508,10 @@ describe("Harness", () => {
         },
       ]);
 
-      return harness
-        .run(request)
-        .pipe(Stream.runDrain, Effect.provideService(CredentialStore, providedCredentialStore));
+      return request().pipe(
+        Effect.flatMap((runRequest) => harness.run(runRequest).pipe(Stream.runDrain)),
+        Effect.provideService(CredentialStore, providedCredentialStore),
+      );
     });
   });
 });

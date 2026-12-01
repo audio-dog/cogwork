@@ -5,7 +5,10 @@ import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-export class JsonEventStreamError extends Schema.TaggedError<JsonEventStreamError>()("JsonEventStreamError", {
+export class JsonEventStreamError extends Schema.TaggedError<
+  JsonEventStreamError,
+  { readonly brand: unique symbol }
+>()("JsonEventStreamError", {
   message: Schema.String,
 }) {}
 
