@@ -33,7 +33,11 @@ import { isDaemonListening } from "./socket-probe";
 import { createTray } from "./tray";
 import { waitForDaemonListening } from "./wait-for-socket";
 import { type MainWindowDeps, showMainWindow } from "./window";
-import { createWindowPreferencesStore } from "./window-preferences";
+import {
+  layer as windowPreferencesLayer,
+  WindowPreferencesStore,
+  type WindowPreferencesStoreService,
+} from "./window-preferences";
 
 const control = { quitting: false };
 
@@ -42,18 +46,22 @@ const requestQuit = () => {
   app.quit();
 };
 
-const windowPreferences = createWindowPreferencesStore();
 const path: Path.Path = Effect.runSync(Effect.provide(Path.Path, NodePath.layer));
 const socketPath = defaultSocketPath(path);
 const diagnosticsDirectory = dirname(socketPath);
 
 const windowDeps: MainWindowDeps = {
   shouldQuit: () => control.quitting,
-  closeToHide: () => windowPreferences.get().closeToHide,
   requestQuit,
 };
 
-const showWindow = () => showMainWindow(windowDeps);
+const showWindow = () => {
+  runtime.runFork(
+    showMainWindow(windowDeps).pipe(
+      Effect.tapCause((cause) => Effect.logError("Main window failed to open", { cause })),
+    ),
+  );
+};
 
 const notificationSettingsUrls: Partial<Record<NodeJS.Platform, string>> = {
   darwin: "x-apple.systempreferences:com.apple.Notifications-Settings.extension",
@@ -107,7 +115,10 @@ const makeDesktopNotifications = () =>
     launchIdentifier: shellState.launchIdentifier,
   });
 
-const makeSupervisorLayer = (environment: NodeJS.ProcessEnv) => {
+const makeSupervisorLayer = (
+  environment: NodeJS.ProcessEnv,
+  windowPreferences: WindowPreferencesStoreService,
+) => {
   const baseDir = app.isPackaged ? process.resourcesPath : join(app.getAppPath(), "..", "..");
   const shutdown = resolveEngineShutdownBudgets();
   return engineSupervisorLayer({
@@ -168,12 +179,19 @@ const systemResumePublisherLayer = Layer.effectDiscard(
   ),
 );
 
-const childProcessSpawnerLayer = NodeChildProcessSpawner.layer.pipe(
-  Layer.provide(Layer.merge(NodeFileSystem.layer, NodePath.layer)),
-);
+const nodePlatformLayer = Layer.merge(NodeFileSystem.layer, NodePath.layer);
 
-const makeRuntimeLayer = (environment: NodeJS.ProcessEnv) => {
-  const supervisor = makeSupervisorLayer(environment).pipe(Layer.provide(childProcessSpawnerLayer));
+const childProcessSpawnerLayer = NodeChildProcessSpawner.layer.pipe(Layer.provide(nodePlatformLayer));
+
+const windowLayer = windowPreferencesLayer.pipe(Layer.provideMerge(nodePlatformLayer));
+
+const makeRuntimeLayer = (
+  environment: NodeJS.ProcessEnv,
+  windowPreferences: WindowPreferencesStoreService,
+) => {
+  const supervisor = makeSupervisorLayer(environment, windowPreferences).pipe(
+    Layer.provide(childProcessSpawnerLayer),
+  );
   const publisher = engineStatusPublisherLayer.pipe(
     Layer.provide(supervisor),
     Layer.provide(engineLoggerLayer),
@@ -181,13 +199,21 @@ const makeRuntimeLayer = (environment: NodeJS.ProcessEnv) => {
   return Layer.mergeAll(supervisor, publisher, systemResumePublisherLayer, engineLoggerLayer);
 };
 
-const mainLayer = Layer.unwrap(
-  resolveDesktopEnvironment({ inherited: process.env, platform: process.platform }).pipe(
-    Effect.provide(childProcessSpawnerLayer),
-    Effect.provide(engineLoggerLayer),
-    Effect.map(makeRuntimeLayer),
+const mainLayer = Layer.provideMerge(
+  Layer.unwrap(
+    Effect.gen(function* () {
+      const environment = yield* resolveDesktopEnvironment({
+        inherited: process.env,
+        platform: process.platform,
+      }).pipe(Effect.provide(childProcessSpawnerLayer), Effect.provide(engineLoggerLayer));
+      const windowPreferences = yield* WindowPreferencesStore;
+      return makeRuntimeLayer(environment, windowPreferences);
+    }),
   ),
+  windowLayer,
 );
+
+const runtime = ManagedRuntime.make(mainLayer);
 
 const bootstrap = () => {
   mkdirSync(diagnosticsDirectory, { recursive: true, mode: 0o700 });
@@ -202,7 +228,6 @@ const bootstrap = () => {
     acceptCogworkUrl(url);
   });
   app.whenReady().then(async () => {
-    const runtime = ManagedRuntime.make(mainLayer);
     app.on("before-quit", () => {
       control.quitting = true;
       shellState.notifications?.closeAll();
@@ -224,6 +249,7 @@ const bootstrap = () => {
     const notifications: DesktopNotifications = Effect.runSync(makeDesktopNotifications());
     shellState.notifications = notifications;
     const supervisor = await runtime.runPromise(EngineSupervisor);
+    const windowPreferences = await runtime.runPromise(WindowPreferencesStore);
     registerIpc({
       socketPath,
       supervisor,
@@ -249,7 +275,7 @@ const bootstrap = () => {
     if (Exit.isFailure(startExit)) mainLogger.error("Engine startup failed", startExit.cause);
     const status = runtime.runSync(SubscriptionRef.get(supervisor.status));
     if (status === "adopted" && windowPreferences.get().profiling) {
-      windowPreferences.set({ profiling: false });
+      await runtime.runPromise(windowPreferences.set({ profiling: false }));
     }
 
     showWindow();

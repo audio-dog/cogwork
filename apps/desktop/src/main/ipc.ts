@@ -30,12 +30,12 @@ import type { DesktopNotifications } from "./desktop-notifications";
 import type { EngineSupervisor, EngineSupervisorService } from "./engine-supervisor";
 import { mainLogger, rendererLogger } from "./logger";
 import { type MainProcessHealth, makeMainProcessHealth } from "./process-health";
-import type { WindowPreferencesStore } from "./window-preferences";
+import type { WindowPreferencesStoreService } from "./window-preferences";
 
 export interface IpcDeps {
   readonly socketPath: string;
   readonly supervisor: EngineSupervisorService;
-  readonly windowPreferences: WindowPreferencesStore;
+  readonly windowPreferences: WindowPreferencesStoreService;
   readonly diagnosticsDirectory: string;
   readonly captureMainProfile: (input: ProcessProfileInput) => Effect.Effect<string, ProcessProfileError>;
   readonly isTrustedSender: (sender: WebContents) => boolean;
@@ -164,10 +164,10 @@ const setWindowPreferences = Effect.fn("DesktopIpc.setWindowPreferences")(functi
       return yield* preferencesFailure("Stop the standalone daemon before enabling profiling");
     }
   }
-  const saved = deps.windowPreferences.set(preferences);
+  const saved = yield* deps.windowPreferences.set(preferences);
   if (previous.profiling === saved.profiling) return saved;
   return yield* restartSupervisorIfOwned(deps.supervisor, saved).pipe(
-    Effect.onError(() => Effect.sync(() => deps.windowPreferences.set(previous))),
+    Effect.onError(() => deps.windowPreferences.set(previous)),
   );
 });
 
