@@ -1,0 +1,27 @@
+configs/lint/areas/t-01.ts
+  s_115ffc6f21d41b::t_579e9e95c34eae 17-19,24-27
+packages/engine/src/subagent-file.ts
+  s_115ffc6f21d41b::t_1247841fbd2bfd 68
+packages/engine/src/workflow-action-plan-parking.test.ts
+  s_115ffc6f21d41b::t_22ab8bcceeae4e 1-6,11,38-42,61-63,200-204,234-244
+packages/engine/src/workflow-action-plan-pull-requests.test.ts
+  s_115ffc6f21d41b::t_34f87c0d599e3e 15,238-244
+packages/engine/src/workflow-action-plan-slack.test.ts
+  s_115ffc6f21d41b::t_a26c38c7d3d7b6 6,114-124,144-148,167-175,197-201,222-226,246-250
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5c9c39a324ba240254742056acc25556e1a1badc",
+  "prompts": {},
+  "sessions": {
+    "s_115ffc6f21d41b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9afdadb4-62c0-4661-a305-5aa3da66fdae",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
