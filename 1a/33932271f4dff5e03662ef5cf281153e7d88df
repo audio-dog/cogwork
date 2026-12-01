@@ -1,0 +1,41 @@
+packages/engine/package.json
+  s_f14cd3d612f500::t_0ea2a6b445cea8 16
+packages/engine/src/tools/file-diff-git.test.ts
+  s_7766ee6b4fabd5::t_c50df156360425 1-19
+packages/engine/src/tools/file-diff-git.ts
+  s_2501f65e81317a::t_0eaba099bfb56c 1,153,159,175
+pnpm-lock.yaml
+  s_7766ee6b4fabd5::t_4e20fb402c0bbe 780-782
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1a33932271f4dff5e03662ef5cf281153e7d88df",
+  "prompts": {},
+  "sessions": {
+    "s_2501f65e81317a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a86d4fb4d57df7cc0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7766ee6b4fabd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a024630e-aa7e-4223-b0b0-04a653d03b18",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f14cd3d612f500": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1452525f-5220-4614-8d9e-3aad6816363b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
