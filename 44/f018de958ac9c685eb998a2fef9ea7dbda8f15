@@ -1,0 +1,37 @@
+CODING_STANDARDS.md
+  s_97554ec75ba111::t_1abb15b270733e 42-43
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  s_97554ec75ba111::t_75536a6d21f2f4 187-200,351
+configs/lint/oxlint-plugin/rules/no-ternary-in-ternary-branch-function.ts
+  s_0e6222732e3175::t_6873d2ed958197 13-14,17,26
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function-arrow-branch/invalid-example.ts
+  s_97554ec75ba111::t_e2520e8092e216 1-4
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function-arrow-branch/valid-example.ts
+  s_97554ec75ba111::t_0a6f376b161a59 1-6
+configs/lint/tests/rules.test.mjs
+  s_97554ec75ba111::t_f42122996beca7 258-267
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "44f018de958ac9c685eb998a2fef9ea7dbda8f15",
+  "prompts": {},
+  "sessions": {
+    "s_0e6222732e3175": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60fd311b-62ac-4db9-95ba-70ad116a9274",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_97554ec75ba111": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a96be047a95a13789",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
