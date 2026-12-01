@@ -8,14 +8,10 @@ describe("EngineSupervisor", () => {
   it.live("captures a live daemon profile through file descriptors", () => {
     const child = new FakeChild();
     child.onSend = (request) =>
-      Effect.sync(() => {
-        queueMicrotask(() =>
-          child.respond({
-            _tag: "ProcessProfileCompleted",
-            requestId: request.requestId,
-            path: "/diagnostics/CPU.1234.cpuprofile",
-          }),
-        );
+      child.respond({
+        _tag: "ProcessProfileCompleted",
+        requestId: request.requestId,
+        path: "/diagnostics/CPU.1234.cpuprofile",
       });
 
     return Effect.gen(function* () {
@@ -79,14 +75,10 @@ describe("EngineSupervisor", () => {
   it.live("rejects oversized profile responses", () => {
     const child = new FakeChild();
     child.onSend = (request) =>
-      Effect.sync(() => {
-        queueMicrotask(() =>
-          child.respond({
-            _tag: "ProcessProfileFailed",
-            requestId: request.requestId,
-            message: "x".repeat(16_385),
-          }),
-        );
+      child.respond({
+        _tag: "ProcessProfileFailed",
+        requestId: request.requestId,
+        message: "x".repeat(16_385),
       });
 
     return Effect.gen(function* () {
@@ -110,13 +102,11 @@ describe("EngineSupervisor", () => {
     child.onSend = (request) =>
       Effect.sleep("600 millis").pipe(
         Effect.andThen(
-          Effect.sync(() =>
-            child.respond({
-              _tag: "ProcessProfileCompleted",
-              requestId: request.requestId,
-              path: `/diagnostics/${request.requestId}.cpuprofile`,
-            }),
-          ),
+          child.respond({
+            _tag: "ProcessProfileCompleted",
+            requestId: request.requestId,
+            path: `/diagnostics/${request.requestId}.cpuprofile`,
+          }),
         ),
       );
     const input = {

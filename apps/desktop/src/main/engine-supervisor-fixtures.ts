@@ -1,4 +1,4 @@
-import { ProcessProfileRequest } from "@cogwork/process-diagnostics";
+import { ProcessProfileRequest, ProcessProfileResponse } from "@cogwork/process-diagnostics";
 import { expect } from "@effect/vitest";
 import { Cause, Deferred, Effect, Layer, PlatformError, Queue, Sink, Stream, SubscriptionRef } from "effect";
 import * as ChildProcess from "effect/process/ChildProcess";
@@ -13,6 +13,9 @@ import {
 } from "./engine-supervisor";
 
 const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const decodeProfileRequest = Schema.decodeUnknownEffect(Schema.fromJsonString(ProcessProfileRequest));
+const encodeProfileResponse = Schema.encodeEffect(Schema.fromJsonString(ProcessProfileResponse));
 
 class FakeOutput {
   private readonly queue = Effect.runSync(Queue.make<Uint8Array, Cause.Done>());
@@ -64,7 +67,8 @@ export class FakeChild {
     getInputFd: (fd) =>
       fd === 3
         ? Sink.forEachArray((chunks: ReadonlyArray<Uint8Array>) =>
-            Effect.forEach(chunks, (bytes) => this.send(new TextDecoder().decode(bytes)), {
+            Effect.forEach(chunks, (bytes) => this.send(decoder.decode(bytes)), {
+              concurrency: 1,
               discard: true,
             }),
           )
@@ -97,8 +101,11 @@ export class FakeChild {
     this.profileResponses.end();
   }
 
-  respond(message: unknown) {
-    this.profileResponses.write(`${JSON.stringify(message)}\n`);
+  respond(response: ProcessProfileResponse) {
+    return encodeProfileResponse(response).pipe(
+      Effect.orDie,
+      Effect.flatMap((text) => Effect.sync(() => this.profileResponses.write(`${text}\n`))),
+    );
   }
 
   closeProfileResponses() {
@@ -112,9 +119,11 @@ export class FakeChild {
   }
 
   private send(text: string) {
-    const message = Schema.decodeUnknownSync(ProcessProfileRequest)(JSON.parse(text));
-    this.messages.push(message);
-    return this.onSend(message);
+    return decodeProfileRequest(text).pipe(
+      Effect.orDie,
+      Effect.tap((message) => Effect.sync(() => this.messages.push(message))),
+      Effect.flatMap((message) => this.onSend(message)),
+    );
   }
 }
 
