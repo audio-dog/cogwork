@@ -1,0 +1,29 @@
+configs/lint/areas/c-04.ts
+  s_5ecf019b0d0821::t_af74228de4cb05 1-13
+oxlint.config.ts
+  s_32ec3ae86a422c::t_bc59e4ff4cdade 4,147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1a66f99d3cfdc31822552d132124b07a2698d02b",
+  "prompts": {},
+  "sessions": {
+    "s_32ec3ae86a422c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "572045e9-8d84-4efc-bb26-7159931d1f49",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_5ecf019b0d0821": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4013d940-db52-4612-a7b2-2faebecbc0c7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
