@@ -1,12 +1,14 @@
-import type { RunId, WorkItemId, WorkspaceId } from "@cogwork/contracts";
+import { type RunId, WorkItemId, WorkspaceId } from "@cogwork/contracts";
 import { arrayMove } from "@dnd-kit/sortable";
 import { useAtomValue } from "@effect/atom-react";
+import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
 
 import { localStorageRuntime } from "./local-storage-runtime";
 
-type ToolKind = "attention" | "activity" | "terminal";
+const ToolKind = Schema.Literals(["attention", "activity", "terminal"]);
+type ToolKind = typeof ToolKind.Type;
 
 type ToolSurface = { readonly id: ToolKind; readonly kind: ToolKind };
 
@@ -67,43 +69,26 @@ const fallbackActiveSurfaceId = (
   return surfaces.at(-1)?.id ?? null;
 };
 
-const toolKinds: readonly ToolKind[] = ["attention", "activity", "terminal"];
+const StoredSurface = Schema.Union([
+  ...ToolKind.literals.map((kind) => Schema.Struct({ id: Schema.Literal(kind), kind: Schema.Literal(kind) })),
+  Schema.Struct({
+    id: Schema.TemplateLiteral(["item:", Schema.String, ":", Schema.String]),
+    kind: Schema.Literal("item"),
+    workspace: WorkspaceId,
+    workItem: WorkItemId,
+  }),
+  Schema.Struct({
+    id: Schema.NonEmptyString,
+    kind: Schema.Literal("file"),
+    path: Schema.NonEmptyString,
+    title: Schema.NonEmptyString,
+  }),
+]);
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null;
+const decodeStoredSurface = Schema.decodeUnknownOption(StoredSurface);
 
-const isNonEmptyString = (value: unknown): value is string => typeof value === "string" && value.length > 0;
-
-const isToolKind = (value: unknown): value is ToolKind => toolKinds.some((kind) => kind === value);
-
-const isRestorableSurface = (value: unknown): value is Surface => {
-  if (!isRecord(value) || !isNonEmptyString(value.id)) return false;
-  if (isToolKind(value.kind)) return value.kind === value.id;
-  if (value.kind === "item") return isNonEmptyString(value.workspace) && isNonEmptyString(value.workItem);
-  if (value.kind === "file") return isNonEmptyString(value.path) && isNonEmptyString(value.title);
-  return false;
-};
-
-const restoreSurface = (value: unknown) => {
-  if (!isRestorableSurface(value)) return null;
-  if (value.kind !== "file") return value;
-  return fileSurface(value.path, value.title);
-};
-
-const restoreSurfaces = (value: unknown) =>
-  Array.isArray(value) ? value.flatMap((surface) => restoreSurface(surface) ?? []) : [];
-
-const restoredActive = (surfaces: unknown, active: unknown) => {
-  if (!Array.isArray(surfaces) || !isNonEmptyString(active)) return active;
-  const surface = surfaces.find((candidate) => isRecord(candidate) && candidate.id === active);
-  if (!isRecord(surface) || surface.kind !== "file" || !isNonEmptyString(surface.path)) return active;
-  return `file:${surface.path}`;
-};
-
-const restoredActiveSurfaceId = (surfaces: readonly Surface[], active: unknown) =>
-  (isNonEmptyString(active) ? surfaces.find((surface) => surface.id === active)?.id : undefined) ??
-  surfaces.at(-1)?.id ??
-  null;
+const restoreSurface = (stored: typeof StoredSurface.Type): Surface =>
+  stored.kind === "file" ? fileSurface(stored.path, stored.title) : stored;
 
 const persistedSurface = (surface: Surface) => {
   if (surface.kind !== "item") return surface;
@@ -149,7 +134,7 @@ const open = (panel: RightPanel, next: Surface) => ({
 });
 
 const StoredRightPanel = Schema.Struct({
-  state: Schema.Struct({ surfaces: Schema.Unknown, active: Schema.Unknown }),
+  state: Schema.Struct({ surfaces: Schema.Array(Schema.Unknown), active: Schema.Unknown }),
 });
 
 const storedRightPanelAtom = Atom.kvs({
@@ -160,14 +145,10 @@ const storedRightPanelAtom = Atom.kvs({
 });
 
 const restoreRightPanel = ({ state }: typeof StoredRightPanel.Type): RightPanel => {
-  const surfaces = restoreSurfaces(state.surfaces);
-  const active = restoredActive(state.surfaces, state.active);
-  return {
-    open: false,
-    maximized: false,
-    surfaces,
-    active: restoredActiveSurfaceId(surfaces, active),
-  };
+  const stored = state.surfaces.flatMap((surface) => Option.toArray(decodeStoredSurface(surface)));
+  const surfaces = stored.map(restoreSurface);
+  const active = surfaces[stored.findIndex((surface) => surface.id === state.active)] ?? surfaces.at(-1);
+  return { open: false, maximized: false, surfaces, active: active?.id ?? null };
 };
 
 const storedRightPanel = (panel: RightPanel) => ({
