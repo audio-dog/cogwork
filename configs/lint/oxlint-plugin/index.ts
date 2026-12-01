@@ -9,6 +9,7 @@ import noNativeButtonMismatch from "./rules/no-native-button-mismatch.ts";
 import noSchemaParseOptionsAnnotation from "./rules/no-schema-parse-options-annotation.ts";
 import noSelectWithoutItems from "./rules/no-select-without-items.ts";
 import noSideEffectInStateUpdater from "./rules/no-side-effect-in-state-updater.ts";
+import noTernaryInTernaryBranchFunction from "./rules/no-ternary-in-ternary-branch-function.ts";
 
 export default definePlugin({
   meta: { name: "cogwork" },
@@ -22,5 +23,6 @@ export default definePlugin({
     "no-schema-parse-options-annotation": noSchemaParseOptionsAnnotation,
     "no-select-without-items": noSelectWithoutItems,
     "no-side-effect-in-state-updater": noSideEffectInStateUpdater,
+    "no-ternary-in-ternary-branch-function": noTernaryInTernaryBranchFunction,
   },
 });

@@ -105,6 +105,11 @@ export type WorkflowEdit = typeof WorkflowEdit.Type;
 export const WorkflowEditBatch = Schema.NonEmptyArray(WorkflowEdit);
 export type WorkflowEditBatch = typeof WorkflowEditBatch.Type;
 
+const updateMatching =
+  <A extends { readonly id: string }>(id: string, update: (value: A) => A) =>
+  (value: A) =>
+    value.id === id ? update(value) : value;
+
 const updateById = <A extends { readonly id: string }>(
   values: ReadonlyArray<A>,
   id: string,
@@ -112,7 +117,7 @@ const updateById = <A extends { readonly id: string }>(
   update: (value: A) => A,
 ): Decoded<ReadonlyArray<A>> =>
   values.some((value) => value.id === id)
-    ? ok(values.map((value) => (value.id === id ? update(value) : value)))
+    ? ok(values.map(updateMatching(id, update)))
     : refused([unknownTarget(id, field)]);
 
 const updateOperation = (

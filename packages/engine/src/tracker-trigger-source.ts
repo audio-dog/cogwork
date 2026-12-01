@@ -1,4 +1,10 @@
-import { type Cause, WorkflowCatalogKey, type WorkItemId, type WorkspaceId } from "@cogwork/contracts";
+import {
+  type Cause,
+  type WorkflowActionOrigin,
+  WorkflowCatalogKey,
+  type WorkItemId,
+  type WorkspaceId,
+} from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
@@ -70,6 +76,9 @@ export const trackerTriggerEntries = (system: TrackerSystem) => [
 export const trackerTriggerFilters = (system: TrackerSystem) => [issueNotBlockedFilter(system).entry];
 
 const unknownCause: Cause = { _tag: "Unknown" };
+
+const causeOf = (origin: WorkflowActionOrigin | null): Cause =>
+  origin === null ? unknownCause : { _tag: "Cogwork", origin: origin.item, lineage: origin.lineage };
 
 const workContextOf = (prose: TrackerProse) => ({
   body: prose.body,
@@ -144,11 +153,7 @@ export const makeTrackerTriggerSource = (
     artifacts === null
       ? Effect.succeed(unknownCause)
       : artifacts.origin(workspace, id).pipe(
-          Effect.map((origin): Cause =>
-            origin === null
-              ? unknownCause
-              : { _tag: "Cogwork", origin: origin.item, lineage: origin.lineage },
-          ),
+          Effect.map(causeOf),
           Effect.catch((error) =>
             Effect.logWarning("Workflow artifact origin read failed", { error }).pipe(
               Effect.map(() => unknownCause),
