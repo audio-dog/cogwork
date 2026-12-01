@@ -1,0 +1,19 @@
+docs/agents/dependency-updates.md
+  s_87b84d86519403::t_2a97606b08f7be 3,10,19-27,34,44,52-55,62-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "586d3810a7a7fcf4bb3b1ec458d0e15891874dfa",
+  "prompts": {},
+  "sessions": {
+    "s_87b84d86519403": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ebe70769-0737-4b4f-89e9-195a66da86c5",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
