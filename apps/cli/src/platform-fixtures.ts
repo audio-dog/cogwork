@@ -195,8 +195,7 @@ export const worktreeFsTestLayer = worktreeFsLayer.pipe(Layer.provideMerge(NodeS
 export const setupEnvironmentLayer = worktreeFsLayerWithSpawner(
   ChildProcessSpawner.make((command) => {
     if (!ChildProcess.isStandardCommand(command)) return Effect.die("unsupported command");
-    assert.deepStrictEqual(command.options.env, { CI: "true" });
-    assert.isTrue(command.options.extendEnv);
+    assert.isUndefined(command.options.env);
     return Effect.succeed(exitedProcess(0));
   }),
 );

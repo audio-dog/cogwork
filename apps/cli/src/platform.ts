@@ -378,8 +378,6 @@ export const worktreeFsLayer = Layer.effect(
         capture(
           ChildProcess.make(command, {
             cwd,
-            env: { CI: "true" },
-            extendEnv: true,
             shell: true,
           }),
         ).pipe(
