@@ -1,10 +1,10 @@
-import { keyOf, LineageId, type WorkItemRef } from "@cogwork/contracts";
+import { keyOf, LineageId, ParkReason, type WorkItemRef } from "@cogwork/contracts";
 import { assert } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Result from "effect/Result";
 import * as TestClock from "effect/testing/TestClock";
 
-import type { CoordinationService } from "./coordination";
+import { CoordinationGate, type CoordinationService } from "./coordination";
 
 export const verifyCoordinationContract = (coordination: CoordinationService, ref: WorkItemRef) =>
   Effect.gen(function* () {
@@ -29,7 +29,11 @@ export const verifyCoordinationContract = (coordination: CoordinationService, re
 
     yield* coordination.release(ref, claim);
     yield* TestClock.setTime(2);
-    const parked = yield* coordination.park(ref, { _tag: "Stuck", summary: "needs a person" }, operation);
+    const parked = yield* coordination.park(
+      ref,
+      ParkReason.cases.Stuck.make({ summary: "needs a person" }),
+      operation,
+    );
     assert.strictEqual(parked.gate(operation)._tag, "Parked");
     assert.strictEqual(parked.gate(siblingOperation)._tag, "Open");
 
@@ -41,10 +45,10 @@ export const verifyCoordinationContract = (coordination: CoordinationService, re
     yield* TestClock.setTime(4);
     const clearingClaim = yield* coordination.claim(ref, { operation, lineage });
     yield* coordination.release(ref, clearingClaim);
-    assert.deepStrictEqual((yield* coordination.read(ref)).gate(operation), {
-      _tag: "AwaitingRetry",
-      retryAtMillis: 1 + retryDelayMillis,
-    });
+    assert.deepStrictEqual(
+      (yield* coordination.read(ref)).gate(operation),
+      CoordinationGate.AwaitingRetry({ retryAtMillis: 1 + retryDelayMillis }),
+    );
 
     yield* TestClock.setTime(retryDelayMillis + 5);
     const laterSiblingClaim = yield* coordination.claim(ref, { operation: siblingOperation, lineage });
@@ -52,7 +56,7 @@ export const verifyCoordinationContract = (coordination: CoordinationService, re
     assert.strictEqual((yield* coordination.read(ref)).gate(operation)._tag, "Open");
 
     yield* TestClock.setTime(retryDelayMillis + 6);
-    yield* coordination.park(ref, { _tag: "Stuck", summary: "still needs a person" });
+    yield* coordination.park(ref, ParkReason.cases.Stuck.make({ summary: "still needs a person" }));
     yield* TestClock.setTime(retryDelayMillis + 7);
     const handedBack = yield* coordination.handBack(ref, { by: "person", note: "try again" });
     assert.strictEqual(handedBack.gate(operation)._tag, "Open");

@@ -1,7 +1,9 @@
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import type * as HttpClient from "effect/http/HttpClient";
+import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
@@ -82,3 +84,11 @@ export const makeGranolaHttp = (client: HttpClient.HttpClient) => ({
         }),
       ),
 });
+
+export type GranolaHttpService = ReturnType<typeof makeGranolaHttp>;
+
+export class GranolaHttp extends Context.Service<GranolaHttp, GranolaHttpService>()(
+  "@cogwork/engine/granola-http/GranolaHttp",
+) {}
+
+export const layer = Layer.effect(GranolaHttp, Effect.map(HttpClient.HttpClient, makeGranolaHttp));

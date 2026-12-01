@@ -1,14 +1,18 @@
 import { type ConnectionSystem, IssueTrackerError } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
 import type { Credential } from "./credential-store";
 import { GitHubClient } from "./github/client";
-import { type GranolaHttpFailure, makeGranolaHttp } from "./granola-http";
+import {
+  GranolaHttp,
+  type GranolaHttpFailure,
+  type GranolaHttpService,
+  layer as granolaHttpLayer,
+} from "./granola-http";
 import { verifyCredential as verifyLinear } from "./linear/client-transport";
 
 // Connection readiness is "established, unrevoked, and usable" (contracts GLOSSARY.md). Resolving a
@@ -45,7 +49,7 @@ const sourceFailure = (error: GranolaHttpFailure) =>
   granolaFailure(error.reason === "auth" ? "auth" : "unavailable", error.message);
 
 const verifyGranola = Effect.fn("granola.verifyCredential")(function* (
-  client: HttpClient.HttpClient,
+  granola: GranolaHttpService,
   credential: Credential,
 ) {
   const request = yield* HttpClientRequest.bodyJson(HttpClientRequest.post(granolaEndpoint), {
@@ -58,9 +62,7 @@ const verifyGranola = Effect.fn("granola.verifyCredential")(function* (
       clientInfo: { name: "cogwork", version: "0.0.1" },
     },
   }).pipe(Effect.mapError(() => granolaFailure("unavailable", "could not build the Granola probe")));
-  const body = yield* makeGranolaHttp(client)
-    .execute(credential, request)
-    .pipe(Effect.mapError(sourceFailure));
+  const body = yield* granola.execute(credential, request).pipe(Effect.mapError(sourceFailure));
   yield* Schema.decodeUnknownEffect(GranolaInitializeResponse)(body).pipe(
     Effect.mapError(() => granolaFailure("unavailable", "Granola returned an invalid initialize response")),
   );
@@ -71,11 +73,11 @@ export const layer = Layer.effect(
   ConnectionVerifier,
   Effect.gen(function* () {
     const github = yield* GitHubClient;
-    const http = yield* HttpClient.HttpClient;
+    const granolaHttp = yield* GranolaHttp;
     const verifiers = {
       github: (credential: Credential) => github.verifyCredential(credential.token),
       linear: (credential: Credential) => verifyLinear(credential).pipe(Effect.as(null)),
-      granola: (credential) => verifyGranola(http, credential),
+      granola: (credential) => verifyGranola(granolaHttp, credential),
       slack: (_credential) => Effect.succeed(null),
     } satisfies Record<
       ConnectionSystem,
@@ -85,7 +87,7 @@ export const layer = Layer.effect(
       verify: (system, credential) => verifiers[system](credential),
     } satisfies ConnectionVerifierService;
   }),
-);
+).pipe(Layer.provide(granolaHttpLayer));
 
 // A verifier that accepts every credential. For tests and for hosts with no network egress; wiring
 // it into the daemon would silently restore the hole this service exists to close.

@@ -16,12 +16,7 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import { ControlStore } from "./control-store";
-import {
-  CoordinationError,
-  type CoordinationLedger,
-  defaultClaimant,
-  makeCoordination,
-} from "./coordination";
+import { CoordinationError, type CoordinationLedger, coordinationFromAuthority } from "./coordination";
 
 const StoredClaimEvent = Schema.Struct({
   sequence: Schema.Finite,
@@ -418,20 +413,4 @@ const makeControlStoreAuthority = () =>
     };
   });
 
-const unavailableAuthority = (error: CoordinationError) => ({
-  read: (_ref: WorkItemRef) => Effect.fail(error),
-  claim: (_ref: WorkItemRef, _claim: Claim) => Effect.fail(error),
-  release: (_ref: WorkItemRef, _claim: Claim) => Effect.fail(error),
-  recordAttempt: (_ref: WorkItemRef, _attempt: AttemptRecord, _reason?: string) => Effect.fail(error),
-  park: (_ref: WorkItemRef, _park: ParkRecord) => Effect.fail(error),
-  handBack: (_ref: WorkItemRef, _record: HandbackRecord) => Effect.fail(error),
-  observe: (_ref: WorkItemRef, _revision: string, _cause: Cause) => Effect.fail(error),
-});
-
-export const makeControlStoreCoordination = Effect.match(makeControlStoreAuthority(), {
-  onFailure: (error) => {
-    const unavailable = unavailableAuthority(error);
-    return makeCoordination(unavailable, unavailable, defaultClaimant);
-  },
-  onSuccess: (control) => makeCoordination(control, control, defaultClaimant),
-});
+export const makeControlStoreCoordination = coordinationFromAuthority(makeControlStoreAuthority());

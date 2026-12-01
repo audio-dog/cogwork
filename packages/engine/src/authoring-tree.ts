@@ -9,6 +9,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import type { PlatformError } from "effect/PlatformError";
+import * as Predicate from "effect/Predicate";
 
 export interface ScanAuthoringTreesRequest {
   readonly workspace: WorkspaceId;
@@ -40,7 +41,7 @@ const localNameFrom = (file: string, extension: string) => file.slice(0, -extens
 const isCanonicalLocalName = (localName: string) => localName.length > 0 && localName === localName.trim();
 
 const isAbsentPath = (error: PlatformError) =>
-  error.reason._tag === "NotFound" || error.reason._tag === "BadResource";
+  Predicate.isTagged(error.reason, "NotFound") || Predicate.isTagged(error.reason, "BadResource");
 
 const contribution = (
   authority: LocalContributionAuthority,

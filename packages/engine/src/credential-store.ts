@@ -375,7 +375,7 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
   const loadProviderKeys = sources.stored.loadProviderKeys ?? Effect.succeed([]);
 
   const forgetGitHubCliToken = (connectionId: ConnectionId, source: ConnectionSource) => {
-    if (source._tag !== "GitHubCli") return Effect.void;
+    if (!ConnectionSource.guards.GitHubCli(source)) return Effect.void;
     return sources.githubCli?.forget(connectionAccountOf(connectionId)) ?? Effect.void;
   };
 
@@ -383,7 +383,7 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
     connectionId: ConnectionId,
     source: ConnectionSource,
   ) {
-    if (source._tag === "Env") {
+    if (ConnectionSource.guards.Env(source)) {
       const configured = yield* redactedEnv(source.name);
       if (Redacted.value(configured).trim() === "") {
         return yield* new CredentialError({
@@ -393,7 +393,7 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
         });
       }
     }
-    if (source._tag === "Stored") yield* validateStoredConnection(connectionId);
+    if (ConnectionSource.guards.Stored(source)) yield* validateStoredConnection(connectionId);
     const save = sources.stored.saveConnectionCredential;
     if (!save) {
       return yield* new CredentialError({

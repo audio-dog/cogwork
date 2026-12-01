@@ -5,7 +5,8 @@ import {
   type ConnectionId,
   ConnectionNotReady,
   type ConnectionOverview,
-  type ConnectionReadiness,
+  ConnectionReadiness,
+  ConnectionSource,
   ConnectionSystem,
   connectionIdOf,
   type IssueTrackerError,
@@ -48,8 +49,8 @@ export const connectionOverview = (
     const connection = connections.find((candidate) => candidate.system === system) ?? null;
     const readiness = connection
       ? (readinessById.get(connection.id) ??
-        ({ _tag: "NotReady", reason: "Connection unavailable" } satisfies ConnectionReadiness))
-      : ({ _tag: "NotReady", reason: "Not connected" } satisfies ConnectionReadiness);
+        ConnectionReadiness.cases.NotReady.make({ reason: "Connection unavailable" }))
+      : ConnectionReadiness.cases.NotReady.make({ reason: "Not connected" });
     return { system, connection, readiness };
   }),
 });
@@ -165,7 +166,8 @@ const missingStore: ConnectionStoreService = {
   findSystem: () => Effect.succeed(null),
   bearer: (connectionId) =>
     Effect.fail(unavailable("read Connection credential", connectionId, "Connection store unavailable")),
-  readiness: () => Effect.succeed({ _tag: "NotReady", reason: "Connection store unavailable" }),
+  readiness: () =>
+    Effect.succeed(ConnectionReadiness.cases.NotReady.make({ reason: "Connection store unavailable" })),
   requireReady: (connectionId) =>
     Effect.fail(new ConnectionNotReady({ connectionId, message: "Connection store unavailable" })),
   requireSystemReady: (_system) =>
@@ -265,15 +267,16 @@ export const layer = Layer.effect(
             : Effect.fail(new ConnectionNotReady({ connectionId, message: "Connection does not exist" })),
         ),
         Effect.match({
-          onFailure: (error) => ({ _tag: "NotReady", reason: error.message }) satisfies ConnectionReadiness,
-          onSuccess: () => ({ _tag: "Ready" }) satisfies ConnectionReadiness,
+          onFailure: (error) =>
+            ConnectionReadiness.cases.NotReady.make({ reason: error.message }, { disableChecks: true }),
+          onSuccess: () => ConnectionReadiness.cases.Ready.make({}),
         }),
       );
     });
 
     const requireReady = Effect.fn("ConnectionStore.requireReady")(function* (connectionId: ConnectionId) {
       const state = yield* readiness(connectionId);
-      if (state._tag === "Ready") return;
+      if (ConnectionReadiness.guards.Ready(state)) return;
       return yield* new ConnectionNotReady({ connectionId, message: state.reason });
     });
 
@@ -296,7 +299,7 @@ export const layer = Layer.effect(
       const previous = expectedConnectionId ? yield* find(expectedConnectionId) : null;
       const invalidGranolaKey =
         input.system === "granola" &&
-        input.source._tag === "ApiKey" &&
+        ConnectionSource.guards.ApiKey(input.source) &&
         !Redacted.value(input.source.key).startsWith("grn_");
       if (invalidGranolaKey) {
         return yield* new ConnectionNotReady({
@@ -380,7 +383,7 @@ export const layer = Layer.effect(
         new Map(
           connections.map((connection, index) => [
             connection.id,
-            states[index] ?? { _tag: "NotReady", reason: "Connection unavailable" },
+            states[index] ?? ConnectionReadiness.cases.NotReady.make({ reason: "Connection unavailable" }),
           ]),
         ),
       );
