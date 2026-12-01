@@ -282,6 +282,9 @@ export const coordinationService = (
   markProcessed: (_ref, revision) => Ref.set(processed, revision),
 });
 
+const failOnFirstStart = (failure: SourceFailure) => (count: number) =>
+  count === 1 ? Stream.fail(failure) : Stream.never;
+
 export const sourceFailingOnce = (starts: Ref.Ref<number>, failure: SourceFailure): TriggerSource => ({
   id: "clock",
   entries: clockEntries,
@@ -290,8 +293,6 @@ export const sourceFailingOnce = (starts: Ref.Ref<number>, failure: SourceFailur
     subscriptions.length === 0
       ? Stream.empty
       : Stream.unwrap(
-          Ref.updateAndGet(starts, (count) => count + 1).pipe(
-            Effect.map((count) => (count === 1 ? Stream.fail(failure) : Stream.never)),
-          ),
+          Ref.updateAndGet(starts, (count) => count + 1).pipe(Effect.map(failOnFirstStart(failure))),
         ),
 });

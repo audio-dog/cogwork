@@ -67,11 +67,11 @@ const decodeTriggerEvent = Schema.decodeUnknownEffect(TriggerEvent);
 
 const lineageOf = (event: TriggerEvent): Lineage => {
   const root = event.cause._tag === "Clock" ? `${keyOf(event.key)}:${event.revision}` : keyOf(event.key);
-  const current = Schema.decodeSync(LineageId)(root);
+  const current = LineageId.make(root);
   if (event.cause._tag !== "Cogwork") return { root: current, parent: null, hop: 0 };
   return {
     root: event.cause.lineage.root,
-    parent: Schema.decodeSync(LineageId)(event.cause.origin),
+    parent: LineageId.make(event.cause.origin),
     hop: event.cause.lineage.hop + 1,
   };
 };
@@ -90,6 +90,9 @@ interface AdmissionState {
 
 const heldOperationOf = (admission: TriggerAdmission) =>
   operationKeyOf(admission, admission.subscription.operation);
+
+const olderFirst = (left: TriggerAdmission, right: TriggerAdmission) =>
+  admissionIsOlder(left, right) ? -1 : 1;
 
 const isOpenAndUnprocessed = ({ gate, isUnprocessedRevision }: AdmissionState) =>
   isUnprocessedRevision && gate._tag === "Open";
@@ -171,7 +174,7 @@ export const make = Effect.gen(function* () {
   ) => Ref.update(health, (current) => new Map(current).set(source, { source, status, message }));
 
   const publishedSubscriptions = Effect.fn("TriggerObservation.publishedSubscriptions")(function* () {
-    const [listed, registryState] = yield* Effect.all([workflows.list, registry.state]);
+    const [listed, registryState] = yield* Effect.all([workflows.list, registry.state], { concurrency: 1 });
     return subscriptionsOf(
       listed.workflows,
       registryState.workspaces.map(({ config }) => config.id),
@@ -193,7 +196,7 @@ export const make = Effect.gen(function* () {
           workspace: event.workspace,
           item: keyOf(event.key),
           message: error.message,
-        }).pipe(Effect.map(() => false)),
+        }).pipe(Effect.as(false)),
       ),
     );
     if (!passesGate) return;
@@ -221,6 +224,7 @@ export const make = Effect.gen(function* () {
     yield* source.acknowledge?.(event, matched) ?? Effect.void;
     if (redelivered) return;
     yield* Effect.forEach(admissions, (admission) => PubSub.publish(changes, admission), {
+      concurrency: 1,
       discard: true,
     });
   });
@@ -287,7 +291,7 @@ export const make = Effect.gen(function* () {
     refreshGate.withPermit(
       workflows.list.pipe(
         Effect.flatMap((listed) =>
-          Effect.all([Clock.currentTimeMillis, registry.state]).pipe(
+          Effect.all([Clock.currentTimeMillis, registry.state], { concurrency: 1 }).pipe(
             Effect.flatMap(([atMillis, registryState]) =>
               store.activate(
                 subscriptionsOf(
@@ -302,7 +306,7 @@ export const make = Effect.gen(function* () {
               Effect.forEach(
                 sources,
                 (source) => syncSource(source, sourceSubscriptions(source, subscriptions)),
-                { discard: true },
+                { concurrency: 1, discard: true },
               ),
             ),
           ),
@@ -321,6 +325,7 @@ export const make = Effect.gen(function* () {
       Effect.flatMap((failed) => {
         const failedIds = new Set(failed.map(({ source }) => source));
         return Effect.forEach(failed, ({ source }) => FiberMap.remove(fibers, source), {
+          concurrency: 1,
           discard: true,
         }).pipe(
           Effect.andThen(
@@ -364,9 +369,10 @@ export const make = Effect.gen(function* () {
     if (!woken) return;
     const superseded = held
       .map(({ admission }) => admission)
-      .toSorted((left, right) => (admissionIsOlder(left, right) ? -1 : 1))
+      .toSorted(olderFirst)
       .slice(0, -1);
     yield* Effect.forEach(superseded, (admission) => store.complete(admission, Effect.void), {
+      concurrency: 1,
       discard: true,
     });
     yield* coordination.handBack(first.event.key, { by: defaultClaimant });
@@ -379,7 +385,7 @@ export const make = Effect.gen(function* () {
         ({ event }) => keyOf(event.key),
       ).values(),
       wakeFollowUp,
-      { discard: true },
+      { concurrency: 1, discard: true },
     );
 
   const recheck = Effect.fn("TriggerObservation.recheck")(function* (admission: TriggerAdmission) {
@@ -408,7 +414,7 @@ export const make = Effect.gen(function* () {
           ? current
               .filter((candidate) => sameSubscription(candidate, admission))
               .filter((candidate) => admissionIsOlder(admission, candidate))
-              .toSorted((left, right) => (admissionIsOlder(left, right) ? -1 : 1))
+              .toSorted(olderFirst)
               .at(0)
           : undefined;
         if (next === undefined) return { admission, superseded: [] };
@@ -417,10 +423,12 @@ export const make = Effect.gen(function* () {
     );
 
   const candidates = Effect.fn("TriggerObservation.candidates")(function* () {
-    const [listed, current] = yield* Effect.all([workflows.list, store.admissions]);
+    const [listed, current] = yield* Effect.all([workflows.list, store.admissions], { concurrency: 1 });
     const enabled = new Set(listed.workflows.filter(({ enabled }) => enabled).map(({ id }) => id));
-    const advanced = yield* Effect.forEach(oldestRevisionAdmissions(current), (admission) =>
-      advancedPast(current, admission),
+    const advanced = yield* Effect.forEach(
+      oldestRevisionAdmissions(current),
+      (admission) => advancedPast(current, admission),
+      { concurrency: 1 },
     );
     const oldest = advanced.map(({ admission }) => admission);
     return {
@@ -431,15 +439,18 @@ export const make = Effect.gen(function* () {
   });
 
   const admissionStates = (active: ReadonlyArray<TriggerAdmission>) =>
-    Effect.forEach(active, (admission) =>
-      coordination.read(admission.event.key).pipe(
-        Effect.map((view) => ({
-          admission,
-          actedOn: view.actedOn(admission.subscription.workflow),
-          isUnprocessedRevision: view.revision?.processed !== admission.event.revision,
-          gate: view.gate(heldOperationOf(admission), admission.event.revision),
-        })),
-      ),
+    Effect.forEach(
+      active,
+      (admission) =>
+        coordination.read(admission.event.key).pipe(
+          Effect.map((view) => ({
+            admission,
+            actedOn: view.actedOn(admission.subscription.workflow),
+            isUnprocessedRevision: view.revision?.processed !== admission.event.revision,
+            gate: view.gate(heldOperationOf(admission), admission.event.revision),
+          })),
+        ),
+      { concurrency: 1 },
     );
 
   const offerable = (states: ReadonlyArray<AdmissionState>) =>
@@ -450,6 +461,7 @@ export const make = Effect.gen(function* () {
 
   const settleStale = ({ superseded, inactive }: Effect.Success<ReturnType<typeof candidates>>) =>
     Effect.forEach(superseded, (admission) => store.complete(admission, Effect.void), {
+      concurrency: 1,
       discard: true,
     }).pipe(
       Effect.andThen(
@@ -460,7 +472,7 @@ export const make = Effect.gen(function* () {
               admission,
               coordination.markProcessed(admission.event.key, admission.event.revision),
             ),
-          { discard: true },
+          { concurrency: 1, discard: true },
         ),
       ),
     );

@@ -1,23 +1,14 @@
-import { readFileSync } from "node:fs";
-
 import { WorkflowDocument } from "@cogwork/contracts";
+import { assert, describe, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { describe, expect, it } from "vitest";
 
+import importedWorkflow from "../../../../fixtures/imported-workflow-causing-highlights.json";
 import { importReviewMarks } from "./workflow-import-review";
 
-const decodeDocument = Schema.decodeUnknownSync(WorkflowDocument);
+const decodeDocument = Schema.decodeUnknownEffect(WorkflowDocument);
 
-const fixture = decodeDocument(
-  JSON.parse(
-    readFileSync(
-      new URL("../../../../fixtures/imported-workflow-causing-highlights.json", import.meta.url),
-      "utf8",
-    ),
-  ),
-);
-
-const quiet = decodeDocument({
+const quiet = {
   name: "Shared conventions",
   workspaces: { _tag: "Every" },
   triggers: [
@@ -55,21 +46,27 @@ const quiet = decodeDocument({
       hints: [],
     },
   ],
-});
+};
 
 describe("importReviewMarks", () => {
-  it("marks workspaces, harnesses, tools, and personal parameters that arrived with a file", () => {
-    expect(importReviewMarks(fixture)).toEqual([
-      "workspaces",
-      "trigger:bot-finding:bot",
-      "trigger:mentioned:channel",
-      "model:follow-up",
-      "requires:follow-up",
-      "action:follow-up:0:0:reviewer",
-    ]);
-  });
+  it.effect("marks workspaces, harnesses, tools, and personal parameters that arrived with a file", () =>
+    Effect.gen(function* () {
+      const document = yield* decodeDocument(importedWorkflow);
+      assert.deepStrictEqual(importReviewMarks(document), [
+        "workspaces",
+        "trigger:bot-finding:bot",
+        "trigger:mentioned:channel",
+        "model:follow-up",
+        "requires:follow-up",
+        "action:follow-up:0:0:reviewer",
+      ]);
+    }),
+  );
 
-  it("leaves every workspace, blank models, and shared fields unmarked", () => {
-    expect(importReviewMarks(quiet)).toEqual([]);
-  });
+  it.effect("leaves every workspace, blank models, and shared fields unmarked", () =>
+    Effect.gen(function* () {
+      const document = yield* decodeDocument(quiet);
+      assert.deepStrictEqual(importReviewMarks(document), []);
+    }),
+  );
 });

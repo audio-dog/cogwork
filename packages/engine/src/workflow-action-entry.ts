@@ -28,10 +28,13 @@ import type { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import type { WorkflowNotifications } from "./workflow-notification";
 import type { WorktreeManager, WorktreeManagerService } from "./worktree";
 
-export class WorkflowActionPlanDecodeError extends Schema.TaggedError<WorkflowActionPlanDecodeError>()(
-  "WorkflowActionPlanDecodeError",
-  { reason: Schema.Literals(["invalid", "declined", "unavailable"]), message: Schema.String },
-) {}
+export class WorkflowActionPlanDecodeError extends Schema.TaggedError<
+  WorkflowActionPlanDecodeError,
+  { readonly brand: unique symbol }
+>()("WorkflowActionPlanDecodeError", {
+  reason: Schema.Literals(["invalid", "declined", "unavailable"]),
+  message: Schema.String,
+}) {}
 
 export const decodeFailure = (message: string) =>
   Effect.fail(WorkflowActionPlanDecodeError.make({ reason: "invalid", message }));
