@@ -8,6 +8,7 @@ import * as Ref from "effect/Ref";
 
 import { type AddWorktreeArgs, GitError, type GitService } from "./git";
 import * as Worktree from "./worktree";
+import { WorktreeError } from "./worktree-error";
 import {
   decodeBranchName,
   fakeFs,
@@ -109,8 +110,7 @@ describe("Worktree.ensure", () => {
 
       const failure = yield* Effect.flip(manager.ensure(workspaceWith(), item));
 
-      if (failure._tag !== "WorktreeError")
-        return yield* Effect.die(`expected WorktreeError, got ${failure._tag}`);
+      assert.instanceOf(failure, WorktreeError);
       assert.strictEqual(failure.reason, "detached");
       assert.strictEqual(failure.path, target);
       assert.isFalse(failure.retryable);
@@ -160,8 +160,7 @@ describe("Worktree.ensure", () => {
         manager.ensure(workspaceWith(), item, { branch: decodeBranchName("../../victim") }),
       );
 
-      if (failure._tag !== "WorktreeError")
-        return yield* Effect.die(`expected WorktreeError, got ${failure._tag}`);
+      assert.instanceOf(failure, WorktreeError);
       assert.strictEqual(failure.reason, "unsafe-branch");
       assert.isFalse(failure.retryable);
       assert.deepStrictEqual(yield* Ref.get(recorder.fetched), []);
