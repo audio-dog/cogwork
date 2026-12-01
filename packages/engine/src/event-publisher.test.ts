@@ -1,5 +1,6 @@
 import {
   DaemonEvent,
+  IssueTrackerType,
   type ReadyToMergeItem,
   type SchedulerQueue,
   WorkflowId,
@@ -10,9 +11,9 @@ import {
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 
 import { CoordinationError } from "./coordination";
 import * as DaemonEventBus from "./daemon-event-bus";
@@ -25,20 +26,21 @@ import { emptyService, SourceControlProvider } from "./source-control";
 import { TriggerObservation } from "./trigger-observation";
 import { memoryLayer as workflowArtifactsLayer } from "./workflow-artifact-store";
 
-const workspaceId = Schema.decodeSync(WorkspaceId)("web");
+const workspaceId = WorkspaceId.make("web");
 const workspace: RegisteredWorkspace = {
   source: "test",
   contributions: [],
-  config: Schema.decodeSync(WorkspaceConfig)({
+  config: WorkspaceConfig.make({
     id: workspaceId,
     displayName: "Test workspace",
     checkoutPath: "/repos/web",
-    issueTracker: { type: "github" },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+    linearHistory: false,
   }),
 };
 
 const ready: ReadyToMergeItem = {
-  id: Schema.decodeSync(WorkItemId)("#4"),
+  id: WorkItemId.make("#4"),
   title: "Fix login",
   url: "https://github.com/acme/web/pull/9",
   pr: {
@@ -77,7 +79,7 @@ const publisherWithReads = (
       Layer.mock(TriggerObservation, {
         catalog: [],
         queue: Ref.modify(queues, ([next = emptyQueue, ...rest]) => [next, rest]).pipe(
-          Effect.flatMap((next) => (next === null ? Effect.fail(queueReadFailure) : Effect.succeed(next))),
+          Effect.filterOrFail(Predicate.isNotNull, () => queueReadFailure),
         ),
       }),
     ]),
@@ -87,7 +89,7 @@ const publisherWithReads = (
         ...emptyService,
         readyToMerge: () =>
           Ref.modify(reads, ([next = [], ...rest]) => [next, rest]).pipe(
-            Effect.flatMap((next) => (next === null ? Effect.fail(readFailure) : Effect.succeed(next))),
+            Effect.filterOrFail(Predicate.isNotNull, () => readFailure),
           ),
       }),
     ]),
@@ -125,8 +127,8 @@ const queueOf = (...workItems: ReadonlyArray<string>): SchedulerQueue => ({
   queued: workItems.map((workItem, index) => ({
     place: index + 1,
     workspace: workspaceId,
-    workItem: Schema.decodeSync(WorkItemId)(workItem),
-    workflow: Schema.decodeSync(WorkflowId)("coding"),
+    workItem: WorkItemId.make(workItem),
+    workflow: WorkflowId.make("coding"),
     operation: "implement",
   })),
   waiting: [],

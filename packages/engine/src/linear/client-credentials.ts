@@ -13,8 +13,8 @@ import {
   type ClientCredentialsRef,
   type CredentialAccount,
   CredentialError,
-  expiryMargin,
 } from "../credential-store";
+import { expiryMargin } from "../credential-store-resolution";
 import {
   clientCredentialsRequest,
   decodeTokenResponse,

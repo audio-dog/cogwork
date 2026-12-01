@@ -11,18 +11,14 @@ import { clockSource, latestScheduledInstant, makeClockSource, nextScheduledInst
 import type { TriggerReadPort, TriggerSource, TriggerSubscription } from "./trigger-source";
 import { makeWorkflowOptions } from "./workflow-options";
 
-const decodeWorkflow = Schema.decodeSync(WorkflowId);
-const decodeNode = Schema.decodeSync(WorkflowNodeId);
-const decodeEntry = Schema.decodeSync(WorkflowCatalogKey);
-
 const subscription = (
   entry: string,
   parameters: ReadonlyArray<{ readonly id: string; readonly value: string }>,
 ): TriggerSubscription => ({
-  workflow: decodeWorkflow("daily-summary"),
-  trigger: decodeNode("schedule"),
-  operation: decodeNode("summarize"),
-  entry: decodeEntry(entry),
+  workflow: WorkflowId.make("daily-summary"),
+  trigger: WorkflowNodeId.make("schedule"),
+  operation: WorkflowNodeId.make("summarize"),
+  entry: WorkflowCatalogKey.make(entry),
   parameters,
   filters: [],
   workspaces: [],
@@ -95,10 +91,10 @@ describe("ClockSource", () => {
       const candidates = Array.from({ length: 60 }, (_, index) => ({
         key: {
           _tag: "Issue" as const,
-          workspace: Schema.decodeSync(WorkspaceId)("cogwork"),
-          id: Schema.decodeSync(WorkItemId)(`#${index + 1}`),
+          workspace: WorkspaceId.make("cogwork"),
+          id: WorkItemId.make(`#${index + 1}`),
         },
-        workspace: Schema.decodeSync(WorkspaceId)("cogwork"),
+        workspace: WorkspaceId.make("cogwork"),
         lastTouchedAtMillis: start - (120 - index) * day,
       }));
       const readPort: TriggerReadPort = {
@@ -127,7 +123,7 @@ describe("ClockSource", () => {
 
   it.effect("lists IANA zones for schedule zone parameters", () =>
     Effect.gen(function* () {
-      const entry = clockSource.entries.find(({ key }) => key === decodeEntry("schedule.daily"));
+      const entry = clockSource.entries.find(({ key }) => key === WorkflowCatalogKey.make("schedule.daily"));
       if (entry === undefined) return assert.fail("missing daily entry");
       const options = yield* makeWorkflowOptions(clockSource.options ?? []).list(entry, "zone", []);
 
@@ -152,7 +148,7 @@ describe("ClockSource", () => {
         entries: [
           {
             ...baseEntry,
-            key: decodeEntry("github.issue-has-label"),
+            key: WorkflowCatalogKey.make("github.issue-has-label"),
             parameters: [{ id: "label", required: true, source: "live", values: [] }],
           },
         ],
@@ -168,7 +164,7 @@ describe("ClockSource", () => {
         observe: () => Stream.empty,
       };
       const clock = makeClockSource([labels]);
-      const sweep = clock.entries.find(({ key }) => key === decodeEntry("schedule.sweep"));
+      const sweep = clock.entries.find(({ key }) => key === WorkflowCatalogKey.make("schedule.sweep"));
       if (sweep === undefined) return assert.fail("missing sweep entry");
 
       const options = yield* makeWorkflowOptions(clock.options ?? []).list(sweep, "state", [workspace]);

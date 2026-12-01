@@ -266,7 +266,10 @@ export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: nu
   };
 };
 
-export class CoordinationError extends Schema.TaggedError<CoordinationError>()("CoordinationError", {
+export class CoordinationError extends Schema.TaggedError<
+  CoordinationError,
+  { readonly brand: unique symbol }
+>()("CoordinationError", {
   reason: Schema.Literals(["unavailable", "refused", "claim-held", "stale-claim", "not-this-authority"]),
   retryable: Schema.Boolean,
   message: Schema.String,
@@ -343,7 +346,7 @@ export const makeCoordination = (
   } satisfies AuthorityByTag;
   const authority = (ref: WorkItemRef) => authorities[ref._tag];
   const read = (ref: WorkItemRef) =>
-    Effect.all([authority(ref).read(ref), Clock.currentTimeMillis]).pipe(
+    Effect.all([authority(ref).read(ref), Clock.currentTimeMillis], { concurrency: 1 }).pipe(
       Effect.map(([ledger, nowMillis]) => fold(ledger, claimant, nowMillis)),
     );
   const claim = Effect.fn("Coordination.claim")(function* (

@@ -10,7 +10,6 @@ import * as Data from "effect/Data";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import {
@@ -23,10 +22,10 @@ import {
 } from "./trigger-source";
 import { mergeOptions, type OptionReader } from "./workflow-options";
 
-const hourlyKey = Schema.decodeSync(WorkflowCatalogKey)("schedule.hourly");
-const dailyKey = Schema.decodeSync(WorkflowCatalogKey)("schedule.daily");
-const weeklyKey = Schema.decodeSync(WorkflowCatalogKey)("schedule.weekly");
-export const sweepKey = Schema.decodeSync(WorkflowCatalogKey)("schedule.sweep");
+const hourlyKey = WorkflowCatalogKey.make("schedule.hourly");
+const dailyKey = WorkflowCatalogKey.make("schedule.daily");
+const weeklyKey = WorkflowCatalogKey.make("schedule.weekly");
+export const sweepKey = WorkflowCatalogKey.make("schedule.sweep");
 
 const numberValues = (end: number) => Array.from({ length: end }, (_, value) => String(value));
 const minutes = numberValues(60);
@@ -291,24 +290,27 @@ const sweepEventsAt = Effect.fn("ClockSource.sweepEventsAt")(function* (
         keyOf(left.key).localeCompare(keyOf(right.key)),
     )
     .slice(0, 50);
-  return yield* Effect.forEach(selected, (candidate) =>
-    Effect.gen(function* () {
-      const loadWorkContext = candidate.loadWorkContext ?? Effect.void;
-      const workContext = yield* loadWorkContext;
-      return {
-        key: candidate.key,
-        revision: `${subscription.workflow}:${instant}`,
-        cause: { _tag: "Clock" },
-        atMillis: instant,
-        entry: subscription.entry,
-        workspace: candidate.workspace,
-        subject: candidate.subject,
-        target: { workflow: subscription.workflow, trigger: subscription.trigger },
-        ...(workContext === undefined ? {} : { workContext }),
-        ...(candidate.pullRequest === undefined ? {} : { pullRequest: candidate.pullRequest }),
-        ...(candidate.assignees === undefined ? {} : { assignees: candidate.assignees }),
-      } satisfies TriggerEvent;
-    }),
+  return yield* Effect.forEach(
+    selected,
+    (candidate) =>
+      Effect.gen(function* () {
+        const loadWorkContext = candidate.loadWorkContext ?? Effect.void;
+        const workContext = yield* loadWorkContext;
+        return {
+          key: candidate.key,
+          revision: `${subscription.workflow}:${instant}`,
+          cause: { _tag: "Clock" },
+          atMillis: instant,
+          entry: subscription.entry,
+          workspace: candidate.workspace,
+          subject: candidate.subject,
+          target: { workflow: subscription.workflow, trigger: subscription.trigger },
+          ...(workContext === undefined ? {} : { workContext }),
+          ...(candidate.pullRequest === undefined ? {} : { pullRequest: candidate.pullRequest }),
+          ...(candidate.assignees === undefined ? {} : { assignees: candidate.assignees }),
+        } satisfies TriggerEvent;
+      }),
+    { concurrency: 1 },
   );
 });
 
@@ -368,8 +370,10 @@ const valueOptions = (values: ReadonlyArray<string>) =>
 const sweepStateReader =
   (labelReaders: ReadonlyArray<OptionReader>): OptionReader =>
   (workspace) =>
-    Effect.forEach(labelReaders, (reader) =>
-      reader(workspace).pipe(Effect.catchTag("SourceFailure", () => Effect.succeed([]))),
+    Effect.forEach(
+      labelReaders,
+      (reader) => reader(workspace).pipe(Effect.catchTag("SourceFailure", () => Effect.succeed([]))),
+      { concurrency: 1 },
     ).pipe(
       Effect.map((listed) =>
         mergeOptions([

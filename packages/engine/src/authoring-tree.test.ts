@@ -4,11 +4,10 @@ import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
-import * as Schema from "effect/Schema";
 
 import { scanAuthoringTrees } from "./authoring-tree";
 
-const workspace = Schema.decodeSync(WorkspaceId)("workspace-1");
+const workspace = WorkspaceId.make("workspace-1");
 
 const writeFile = Effect.fn("test.writeAuthoringFile")(function* (file: string, content = "content") {
   const fs = yield* FileSystem.FileSystem;
