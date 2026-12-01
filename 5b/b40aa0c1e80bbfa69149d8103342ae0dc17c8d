@@ -1,0 +1,23 @@
+apps/desktop/src/main/engine-supervisor-start.test.ts
+  s_c537b7988453f5::t_1c642758ccf502 2,18,26-27,29,33
+configs/lint/oxlint/effect.ts
+  s_c537b7988453f5::t_24a9f539cd0908 106
+oxlint.config.ts
+  s_c537b7988453f5::t_1fba918423dd60 4,180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5bb40aa0c1e80bbfa69149d8103342ae0dc17c8d",
+  "prompts": {},
+  "sessions": {
+    "s_c537b7988453f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6943ee49-2216-4ea5-b5c8-be50963509ef",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
