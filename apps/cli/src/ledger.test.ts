@@ -51,12 +51,12 @@ describe("sqlite RunLedger", () => {
     it.effect("persists one immutable Plan when accepting a Run", () =>
       Effect.gen(function* () {
         const ledger = yield* RunLedger.CoreRunLedger;
-        const accepted = runPlan("accepted");
+        const accepted = yield* runPlan("accepted");
         yield* ledger.acceptRun(record("accepted", 1000), accepted);
 
         assert.deepStrictEqual(yield* ledger.getRunPlan(accepted.id), accepted);
         const error = yield* Effect.flip(
-          ledger.acceptRun(record("accepted", 2000), runPlan("accepted", "Changed")),
+          ledger.acceptRun(record("accepted", 2000), yield* runPlan("accepted", "Changed")),
         );
         assert.strictEqual(error._tag, "RunLedgerError");
         assert.isFalse(error.retryable);
@@ -70,7 +70,7 @@ describe("sqlite RunLedger", () => {
         const logs = yield* LedgerLogProbe;
         const before = (yield* logs.entries).length;
         const id = runId("logged-sqlite-transitions");
-        yield* ledger.acceptRun(record(id, 1000), runPlan(id));
+        yield* ledger.acceptRun(record(id, 1000), yield* runPlan(id));
         yield* ledger.appendEvent(id, {
           seq: 0,
           type: "RUN_STARTED",
@@ -102,7 +102,7 @@ describe("sqlite RunLedger", () => {
         );
         yield* Effect.sync(() => sqlite.exec("BEGIN EXCLUSIVE"));
 
-        const error = yield* Effect.flip(ledger.acceptRun(record("locked", 1000), runPlan("locked")));
+        const error = yield* Effect.flip(ledger.acceptRun(record("locked", 1000), yield* runPlan("locked")));
 
         assert.strictEqual(error._tag, "RunLedgerError");
         assert.isTrue(error.retryable);
@@ -181,14 +181,17 @@ describe("sqlite RunLedger", () => {
         const id = runId("byte-pages");
         const data = "é".repeat(300_000);
         yield* ledger.insertRun(record(id, 1000));
-        yield* Effect.forEach([0, 1], (seq) =>
-          ledger.appendEvent(id, {
-            seq,
-            type: "CUSTOM",
-            name: null,
-            data,
-            atMillis: 1001 + seq,
-          }),
+        yield* Effect.forEach(
+          [0, 1],
+          (seq) =>
+            ledger.appendEvent(id, {
+              seq,
+              type: "CUSTOM",
+              name: null,
+              data,
+              atMillis: 1001 + seq,
+            }),
+          { concurrency: 1 },
         );
 
         const chunks = yield* ledger.events(id).pipe(Stream.chunks, Stream.runCollect);
@@ -208,7 +211,7 @@ describe("sqlite RunLedger", () => {
         const plan = runId("corrupt-plan");
         const sessionReference = runId("corrupt-session-reference");
         yield* ledger.insertRun(record(run, 1000));
-        yield* ledger.acceptRun(record(plan, 2000), runPlan(plan));
+        yield* ledger.acceptRun(record(plan, 2000), yield* runPlan(plan));
         yield* ledger.insertRun(
           record(sessionReference, 3000, { branch: branchName("corrupt-session-branch"), session }),
         );
@@ -227,11 +230,14 @@ describe("sqlite RunLedger", () => {
           logs.push({ message, annotations: { ...fiber.getRef(References.CurrentLogAnnotations) } });
         });
 
-        const [storedRun, storedPlan, storedSession] = yield* Effect.all([
-          ledger.getRun(run),
-          ledger.getRunPlan(plan),
-          ledger.sessionForBranch(workspace, branchName("corrupt-session-branch")),
-        ]).pipe(Effect.withLogger(logger));
+        const [storedRun, storedPlan, storedSession] = yield* Effect.all(
+          [
+            ledger.getRun(run),
+            ledger.getRunPlan(plan),
+            ledger.sessionForBranch(workspace, branchName("corrupt-session-branch")),
+          ],
+          { concurrency: 1 },
+        ).pipe(Effect.withLogger(logger));
         assert.isNull(storedRun);
         assert.isNull(storedPlan);
         assert.isNull(storedSession);
@@ -397,16 +403,16 @@ describe("sqlite RunLedger", () => {
           yield* ledger.insertSession(sessionRecord({ id: sharedSession }));
           yield* ledger.acceptRun(
             record("start-over-own", 1000, { workItem: startedOver, session: ownSession }),
-            runPlan("start-over-own"),
+            yield* runPlan("start-over-own"),
           );
           yield* ledger.acceptRun(
             record("start-over-shared", 1100, { workItem: startedOver, session: sharedSession }),
-            runPlan("start-over-shared"),
+            yield* runPlan("start-over-shared"),
           );
           yield* ledger.appendEvent(runId("start-over-own"), event);
           yield* ledger.acceptRun(
             record("start-over-kept", 1200, { workItem: kept, session: sharedSession }),
-            runPlan("start-over-kept"),
+            yield* runPlan("start-over-kept"),
           );
           yield* ledger.appendEvent(runId("start-over-kept"), event);
 

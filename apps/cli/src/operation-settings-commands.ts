@@ -34,6 +34,8 @@ type ResolvedOperationSettingValue = ReturnType<typeof resolveOperationSetting>;
 const isEmptyArray = (value: ResolvedOperationSettingValue) =>
   Array.isArray(value) ? value.length === 0 : false;
 
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+
 const operationSettingFormatRules: ReadonlyArray<{
   readonly when: (value: ResolvedOperationSettingValue) => boolean;
   readonly format: (value: ResolvedOperationSettingValue) => string;
@@ -42,7 +44,7 @@ const operationSettingFormatRules: ReadonlyArray<{
   { when: isEmptyArray, format: () => "unset" },
   {
     when: (value) => typeof value === "object",
-    format: (value) => JSON.stringify(value),
+    format: (value) => Option.getOrElse(encodeJson(value), () => String(value)),
   },
   { when: () => true, format: String },
 ];

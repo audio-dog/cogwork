@@ -8,6 +8,8 @@ import {
   type RunSummary,
   type SchedulerStats,
 } from "@cogwork/contracts";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 
 import { formatReadModelItem } from "./read-model-item";
 import { formatScheduler } from "./status";
@@ -29,9 +31,11 @@ const maxValueLength = 2000;
 const clip = (text: string) =>
   text.length > maxValueLength ? `${text.slice(0, maxValueLength - 1)}…` : text;
 
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+
 const compact = (value: unknown) => {
   if (typeof value === "string") return sanitizeTerminalText(value);
-  return value === undefined ? "" : sanitizeTerminalText(JSON.stringify(value) ?? "");
+  return sanitizeTerminalText(Option.getOrElse(encodeJson(value), () => ""));
 };
 
 const withEntry = <V>(map: ReadonlyMap<string, V>, key: string, value: V) =>

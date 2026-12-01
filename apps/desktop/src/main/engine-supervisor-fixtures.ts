@@ -1,47 +1,54 @@
-import { PassThrough } from "node:stream";
-
-import { ProcessProfileRequest } from "@cogwork/process-diagnostics";
-import { NodeStream } from "@effect/platform-node";
+import { ProcessProfileRequest, ProcessProfileResponse } from "@cogwork/process-diagnostics";
 import { expect } from "@effect/vitest";
-import {
-  Deferred,
-  Effect,
-  Layer,
-  ManagedRuntime,
-  PlatformError,
-  Sink,
-  Stream,
-  SubscriptionRef,
-} from "effect";
+import { Cause, Deferred, Effect, Layer, PlatformError, Queue, Sink, Stream, SubscriptionRef } from "effect";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
 
 import type { EngineCommand } from "./engine-command";
 import {
-  EngineSupervisor,
   type EngineSupervisorOptions,
   type EngineSupervisorService,
   layer as engineSupervisorLayer,
 } from "./engine-supervisor";
 
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const decodeProfileRequest = Schema.decodeUnknownEffect(Schema.fromJsonString(ProcessProfileRequest));
+const encodeProfileResponse = Schema.encodeEffect(Schema.fromJsonString(ProcessProfileResponse));
+
+class FakeOutput {
+  private readonly queue = Effect.runSync(Queue.make<Uint8Array, Cause.Done>());
+  readonly stream = Stream.fromQueue(this.queue);
+
+  write(text: string) {
+    Queue.offerUnsafe(this.queue, encoder.encode(text));
+  }
+
+  end(text = "") {
+    if (text) this.write(text);
+    Queue.endUnsafe(this.queue);
+  }
+}
+
 export class FakeChild {
   readonly pid = 1234;
-  readonly stdout = new PassThrough();
-  readonly stderr = new PassThrough();
+  readonly stdout = new FakeOutput();
+  readonly stderr = new FakeOutput();
   readonly signals: NodeJS.Signals[] = [];
   readonly killOptions: ChildProcess.KillOptions[] = [];
-  readonly messages: unknown[] = [];
+  readonly messages: ProcessProfileRequest[] = [];
   unrefCount = 0;
-  onSend: (message: unknown) => Effect.Effect<void, PlatformError.PlatformError> = () => Effect.void;
+  onSend: (message: ProcessProfileRequest) => Effect.Effect<void, PlatformError.PlatformError> = () =>
+    Effect.void;
   private readonly exited = Deferred.makeUnsafe<ChildProcessSpawner.ExitCode>();
-  private readonly profileResponses = new PassThrough();
+  private readonly profileResponses = new FakeOutput();
   private referenced = true;
   readonly handle = ChildProcessSpawner.makeHandle({
     pid: ChildProcessSpawner.ProcessId(this.pid),
     stdin: Sink.drain,
-    stdout: NodeStream.fromReadable({ evaluate: () => this.stdout }),
-    stderr: NodeStream.fromReadable({ evaluate: () => this.stderr }),
+    stdout: this.stdout.stream,
+    stderr: this.stderr.stream,
     all: Stream.empty,
     exitCode: Deferred.await(this.exited),
     isRunning: Deferred.isDone(this.exited).pipe(Effect.map((done) => !done)),
@@ -60,13 +67,13 @@ export class FakeChild {
     getInputFd: (fd) =>
       fd === 3
         ? Sink.forEachArray((chunks: ReadonlyArray<Uint8Array>) =>
-            Effect.forEach(chunks, (bytes) => this.send(new TextDecoder().decode(bytes)), {
+            Effect.forEach(chunks, (bytes) => this.send(decoder.decode(bytes)), {
+              concurrency: 1,
               discard: true,
             }),
           )
         : Sink.drain,
-    getOutputFd: (fd) =>
-      fd === 4 ? NodeStream.fromReadable({ evaluate: () => this.profileResponses }) : Stream.empty,
+    getOutputFd: (fd) => (fd === 4 ? this.profileResponses.stream : Stream.empty),
     unref: Effect.sync(() => {
       this.unrefCount += 1;
       this.referenced = false;
@@ -90,12 +97,15 @@ export class FakeChild {
   }
 
   close(code: number) {
-    this.profileResponses.end();
     Deferred.doneUnsafe(this.exited, Effect.succeed(ChildProcessSpawner.ExitCode(code)));
+    this.profileResponses.end();
   }
 
-  respond(message: unknown) {
-    this.profileResponses.write(`${JSON.stringify(message)}\n`);
+  respond(response: ProcessProfileResponse) {
+    return encodeProfileResponse(response).pipe(
+      Effect.orDie,
+      Effect.flatMap((text) => Effect.sync(() => this.profileResponses.write(`${text}\n`))),
+    );
   }
 
   closeProfileResponses() {
@@ -109,9 +119,11 @@ export class FakeChild {
   }
 
   private send(text: string) {
-    const message = Schema.decodeUnknownSync(ProcessProfileRequest)(JSON.parse(text));
-    this.messages.push(message);
-    return this.onSend(message);
+    return decodeProfileRequest(text).pipe(
+      Effect.orDie,
+      Effect.tap((message) => Effect.sync(() => this.messages.push(message))),
+      Effect.flatMap((message) => this.onSend(message)),
+    );
   }
 }
 
@@ -151,53 +163,24 @@ export const options = (
   };
 };
 
-export const supervisorTestLayer = (supervisorOptions: TestSupervisorOptions) => {
-  const spawnerLayer = Layer.succeed(ChildProcessSpawner.ChildProcessSpawner, supervisorOptions.spawner);
-  return engineSupervisorLayer(supervisorOptions).pipe(Layer.provide(spawnerLayer));
-};
-
-export const withSupervisor = async (
+export const supervisorTestLayer = (
   supervisorOptions: TestSupervisorOptions,
-  run: (
-    runtime: ManagedRuntime.ManagedRuntime<EngineSupervisor, never>,
-    supervisor: EngineSupervisorService,
-  ) => Promise<void>,
   loggerLayer: Layer.Layer<never> = Layer.empty,
 ) => {
-  const runtime = ManagedRuntime.make(Layer.merge(supervisorTestLayer(supervisorOptions), loggerLayer));
-  const supervisor = runtime.runSync(EngineSupervisor);
-  try {
-    await run(runtime, supervisor);
-  } finally {
-    await runtime.dispose();
-  }
+  const spawnerLayer = Layer.succeed(ChildProcessSpawner.ChildProcessSpawner, supervisorOptions.spawner);
+  return engineSupervisorLayer(supervisorOptions).pipe(Layer.provide(spawnerLayer), Layer.merge(loggerLayer));
 };
 
-export const currentStatus = (
-  runtime: ManagedRuntime.ManagedRuntime<EngineSupervisor, never>,
-  supervisor: EngineSupervisorService,
-) => runtime.runPromise(SubscriptionRef.get(supervisor.status));
-
-export const collectStatuses = (
-  runtime: ManagedRuntime.ManagedRuntime<EngineSupervisor, never>,
-  supervisor: EngineSupervisorService,
-  count: number,
-) =>
-  runtime.runPromise(
-    SubscriptionRef.changes(supervisor.status).pipe(
-      Stream.take(count),
-      Stream.runCollect,
-      Effect.map(Array.from),
-    ),
+export const collectStatuses = (supervisor: EngineSupervisorService, count: number) =>
+  SubscriptionRef.changes(supervisor.status).pipe(
+    Stream.take(count),
+    Stream.runCollect,
+    Effect.map(Array.from),
+    Effect.forkChild({ startImmediately: true }),
   );
 
-export const yieldToSupervisor = (runtime: ManagedRuntime.ManagedRuntime<EngineSupervisor, never>) =>
-  runtime.runPromise(Effect.yieldNow);
-
-export const yieldUntil = (
-  runtime: ManagedRuntime.ManagedRuntime<EngineSupervisor, never>,
-  predicate: () => boolean,
-) => runtime.runPromise(Effect.yieldNow.pipe(Effect.repeat({ until: predicate })));
+export const yieldUntil = (predicate: () => boolean) =>
+  Effect.yieldNow.pipe(Effect.repeat({ until: predicate }));
 
 export const crashChild = (child: FakeChild) => {
   child.stdout.end();
