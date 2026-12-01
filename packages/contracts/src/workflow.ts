@@ -10,6 +10,7 @@ import {
   SourceControlType,
   TrimmedNonEmptyString,
   WorkflowId,
+  WorkflowNotificationId,
   WorkItemId,
   WorkspaceId,
 } from "./base-schemas";
@@ -337,9 +338,6 @@ export const WorkflowOperation = Schema.Struct({
   hints: Schema.Array(WorkflowHint),
 });
 export type WorkflowOperation = typeof WorkflowOperation.Type;
-
-export const WorkflowNotificationId = TrimmedNonEmptyString.pipe(Schema.brand("WorkflowNotificationId"));
-export type WorkflowNotificationId = typeof WorkflowNotificationId.Type;
 
 export const WorkflowNotification = Schema.Struct({
   id: WorkflowNotificationId,
