@@ -5,6 +5,7 @@ import {
   type WorkItemId,
   type WorkspaceId,
 } from "@cogwork/contracts";
+import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 
@@ -13,6 +14,7 @@ import {
   type IssueTrackerService,
   type ListedTrackerItem,
   type TrackerProse,
+  type TrackerTargetRead,
 } from "./issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "./projector";
 import {
@@ -291,22 +293,27 @@ export const makeTrackerTriggerSource = (
     );
     const triggerReads = [changed, ...labelled];
     const items = triggerReads.flatMap(({ targets }) => targets.flatMap((target) => target.items));
-    const observed = yield* Effect.forEach(
-      uniqueItems(items),
-      (item) =>
-        isolateProviderItemRead(
-          { source: system, workspace: workspaceId, item: item.id },
-          observeItem(workspace, selected, item, state.kept.get(item.id), now),
-        ),
-      { concurrency: 1 },
+    const [observed, itemFailures] = Arr.separate(
+      yield* Effect.forEach(
+        uniqueItems(items),
+        (item) =>
+          isolateProviderItemRead(
+            { source: system, workspace: workspaceId, item: item.id },
+            observeItem(workspace, selected, item, state.kept.get(item.id), now),
+          ),
+        { concurrency: 1 },
+      ),
     );
     const observations = observed.flat();
+    const failedItems = new Set(itemFailures.map(({ item }) => item));
+    const readEveryItem = ({ items: listed }: TrackerTargetRead) =>
+      !listed.some(({ id }) => failedItems.has(id));
     const next: WorkspacePollState = {
       targets: new Map([
         ...cursors,
-        ...changed.targets.map(
-          ({ target }) => [target, providerCursorAfterRead(cursors.get(target), now)] as const,
-        ),
+        ...changed.targets
+          .filter(readEveryItem)
+          .map(({ target }) => [target, providerCursorAfterRead(cursors.get(target), now)] as const),
       ]),
       kept: new Map(
         observations.flatMap(({ id, reads }) => (settled(reads, now) ? [[id, reads] as const] : [])),
@@ -315,9 +322,12 @@ export const makeTrackerTriggerSource = (
     return {
       events: observations.flatMap(({ events }) => events),
       state: next,
-      failures: triggerReads.flatMap(({ failures }) =>
-        failures.map(({ target, error }) => `${target}: ${error.message} (workspace ${workspaceId})`),
-      ),
+      failures: [
+        ...triggerReads.flatMap(({ failures }) =>
+          failures.map(({ target, error }) => `${target}: ${error.message} (workspace ${workspaceId})`),
+        ),
+        ...itemFailures.map(({ message }) => message),
+      ],
       workspace: workspaceId,
     };
   });

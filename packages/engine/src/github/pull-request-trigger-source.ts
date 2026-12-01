@@ -1,4 +1,5 @@
 import { keyOf, WorkflowCatalogKey, type WorkItemRef } from "@cogwork/contracts";
+import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
@@ -22,7 +23,12 @@ import {
   workspaceOptionReader,
   workspaceSubscriptions,
 } from "../provider-trigger-source";
-import type { TriggerEvent, TriggerSource, TriggerSubscription } from "../trigger-source";
+import type {
+  TriggerEvent,
+  TriggerHealthReport,
+  TriggerSource,
+  TriggerSubscription,
+} from "../trigger-source";
 import {
   type GitHubClientService,
   type RawIssueComment,
@@ -398,7 +404,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
 ) {
   const selected = workspaceSubscriptions(workspace.config.id, subscriptions);
   const target = selected.length > 0 ? sourceControlTargetFor(workspace) : null;
-  if (!target) return { events: [], cursor: cursor ?? 0, workspace: workspace.config.id };
+  if (!target) return { events: [], cursor: cursor ?? 0, failures: [], workspace: workspace.config.id };
   const actorLogin = yield* client.authenticatedLogin(target);
   const since = cursor === undefined ? 0 : Math.max(0, cursor - providerModifiedSinceGraceMillis);
   const isTrustedPull = ({ authorAssociation, authorLogin }: RawPull) =>
@@ -409,15 +415,18 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
     cursor === undefined || observesCondition
       ? trustedPulls
       : trustedPulls.filter(({ updatedAtMillis }) => updatedAtMillis >= since);
-  const events = yield* Effect.forEach(pulls, (pull) =>
-    isolateProviderItemRead(
-      { source: "github", workspace: workspace.config.id, item: `pull request #${pull.number}` },
-      eventsForPull(client, target, workspace, selected, pull, now, conflictStarts),
+  const [events, failures] = Arr.separate(
+    yield* Effect.forEach(pulls, (pull) =>
+      isolateProviderItemRead(
+        { source: "github", workspace: workspace.config.id, item: `pull request #${pull.number}` },
+        eventsForPull(client, target, workspace, selected, pull, now, conflictStarts),
+      ),
     ),
   );
   return {
     events: events.flat(),
-    cursor: providerCursorAfterRead(cursor, now),
+    cursor: failures.length === 0 ? providerCursorAfterRead(cursor, now) : (cursor ?? 0),
+    failures: failures.map(({ message }) => message),
     workspace: workspace.config.id,
   };
 });
@@ -428,6 +437,7 @@ const read = Effect.fn("GitHubPullRequestTriggerSource.read")(function* (
   subscriptions: ReadonlyArray<TriggerSubscription>,
   checkpoint: ProviderPollCheckpoint<number>,
   conflictStarts: Ref.Ref<ConflictStarts>,
+  reportHealth: TriggerHealthReport | undefined,
 ) {
   const now = yield* Clock.currentTimeMillis;
   const state = yield* registry;
@@ -441,6 +451,8 @@ const read = Effect.fn("GitHubPullRequestTriggerSource.read")(function* (
       conflictStarts,
     ),
   );
+  const failures = reads.flatMap(({ failures }) => failures);
+  yield* reportHealth?.(failures.length === 0 ? null : failures.join("; ")) ?? Effect.void;
   return {
     events: reads.flatMap(({ events }) => events),
     cursors: new Map([
@@ -475,7 +487,9 @@ export const makeGitHubPullRequestTriggerSource = (
         },
       },
     ],
-    observe: (subscriptions) =>
-      pollingStream((checkpoint) => read(client, registry, subscriptions, checkpoint, conflictStarts)),
+    observe: (subscriptions, _readPort, reportHealth) =>
+      pollingStream((checkpoint) =>
+        read(client, registry, subscriptions, checkpoint, conflictStarts, reportHealth),
+      ),
   };
 };

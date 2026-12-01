@@ -228,12 +228,17 @@ export const isolateProviderItemRead = <A, R>(
   read: Effect.Effect<ReadonlyArray<A>, IssueTrackerError, R>,
 ) =>
   read.pipe(
-    Effect.catchTag("IssueTrackerError", (error) =>
-      Effect.logWarning("provider item read failed; skipping item", {
+    Effect.tapError((error) =>
+      Effect.logWarning("provider item read failed; reading it again next poll", {
         ...details,
         message: error.message,
-      }).pipe(Effect.map(() => [] as ReadonlyArray<A>)),
+      }),
     ),
+    Effect.mapError((error) => ({
+      item: details.item,
+      message: `${details.item}: ${error.message} (workspace ${details.workspace})`,
+    })),
+    Effect.result,
   );
 
 export interface ProviderPollCheckpoint<Cursor> {

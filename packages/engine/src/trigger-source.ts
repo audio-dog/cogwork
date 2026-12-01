@@ -15,6 +15,7 @@ import {
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
+import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
@@ -146,6 +147,19 @@ export const Recheck = Data.taggedEnum<Recheck>();
 export const ownsEntry = (source: TriggerSource, entry: WorkflowCatalogKey) =>
   source.entries.some(({ key }) => key === entry);
 
+const memberHealthReports = (report: TriggerHealthReport | undefined, members: number) => {
+  if (report === undefined) return (_member: number) => undefined;
+  const messages = Ref.makeUnsafe<ReadonlyArray<string | null>>(Array.from({ length: members }, () => null));
+  return (member: number): TriggerHealthReport =>
+    (message) =>
+      Ref.updateAndGet(messages, (current) => current.with(member, message)).pipe(
+        Effect.flatMap((current) => {
+          const failing = current.filter((entry) => entry !== null);
+          return report(failing.length === 0 ? null : failing.join("; "));
+        }),
+      );
+};
+
 export const combineTriggerSources = (sources: ReadonlyArray<TriggerSource>) =>
   [...Map.groupBy(sources, ({ id }) => id)].map(
     ([id, grouped]) =>
@@ -158,13 +172,16 @@ export const combineTriggerSources = (sources: ReadonlyArray<TriggerSource>) =>
           Effect.succeed({ _tag: "Unavailable", reason: `Unknown ${entry} entry` }),
         options: grouped.flatMap(({ options = [] }) => options),
         observe: (subscriptions, readPort, reportHealth) => {
-          const streams = grouped
+          const members = grouped
             .map((source) => ({
               source,
               subscriptions: subscriptions.filter(({ entry }) => ownsEntry(source, entry)),
             }))
-            .filter(({ subscriptions: selected }) => selected.length > 0)
-            .map(({ source, subscriptions: selected }) => source.observe(selected, readPort, reportHealth));
+            .filter(({ subscriptions: selected }) => selected.length > 0);
+          const reportFor = memberHealthReports(reportHealth, members.length);
+          const streams = members.map(({ source, subscriptions: selected }, member) =>
+            source.observe(selected, readPort, reportFor(member)),
+          );
           return streams.length === 0 ? Stream.empty : Stream.mergeAll(streams, { concurrency: "unbounded" });
         },
         acknowledge: (event, subscriptions) =>

@@ -8,6 +8,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import { type Mock, vi } from "vitest";
 
+import type { TriggerEvent } from "../trigger-source";
 import { GitHubClient, type GitHubClientService } from "./client";
 import { makeGitHubPullRequestTriggerSource } from "./pull-request-trigger-source";
 import {
@@ -214,46 +215,77 @@ describe("GitHub Trigger sources", () => {
     );
   });
 
-  it.effect("skips a failed GitHub pull request read", () => {
-    const failedPull = { ...trustedPull, number: 12, headSha: "failed-sha", closingIssueNumbers: [12] };
-    const healthyPull = { ...trustedPull, number: 13, headSha: "healthy-sha", closingIssueNumbers: [13] };
+  it.effect(
+    "reports a failed pull request read in health and emits its review comment on the next poll though the pull did not change",
+    () => {
+      const failedPull = { ...trustedPull, number: 12, headSha: "failed-sha", updatedAtMillis: 50_000 };
+      const healthyPull = { ...trustedPull, number: 13, headSha: "healthy-sha", updatedAtMillis: 50_000 };
+      const failedPullReads = { count: 0 };
+      const listTriggerComments: GitHubClientService["listTriggerComments"] = (_target, number) => {
+        if (number === 12) failedPullReads.count += 1;
+        const fails = number === 12 && failedPullReads.count === 1;
+        if (fails) {
+          return Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "pull read failed" }));
+        }
+        return Effect.succeed([
+          {
+            id: number,
+            authorLogin: "maintainer",
+            authorAssociation: "MEMBER",
+            body: "please fix",
+            createdAtMillis: 40_000 + number,
+          },
+        ]);
+      };
 
-    return Effect.gen(function* () {
-      const client = yield* GitHubClient;
-      const events = yield* makeGitHubPullRequestTriggerSource(client, Effect.succeed(registryState))
-        .observe([subscription("github.pull-request-checks-failed", "checks")])
-        .pipe(
-          Stream.take(1),
-          Stream.runCollect,
-          Effect.catchTag("SourceFailure", () => Effect.succeed([] as const)),
-        );
+      return Effect.gen(function* () {
+        yield* TestClock.setTime(100_000);
+        const client = yield* GitHubClient;
+        const emitted: Array<[TriggerEvent["key"], string]> = [];
+        const health: Array<string | null> = [];
+        const observing = yield* makeGitHubPullRequestTriggerSource(client, Effect.succeed(registryState))
+          .observe([subscription("github.new-review-comment-from-person", "review")], undefined, (message) =>
+            Effect.sync(() => health.push(message)),
+          )
+          .pipe(
+            Stream.runForEach(({ key, revision }) => Effect.sync(() => emitted.push([key, revision]))),
+            Effect.forkChild({ startImmediately: true }),
+          );
+        yield* Effect.yieldNow;
+        yield* TestClock.adjust("60 seconds");
+        yield* Effect.yieldNow;
+        yield* Fiber.interrupt(observing);
 
-      assert.strictEqual(events[0]?.revision, "checks:healthy-sha:test:failure");
-    }).pipe(
-      Effect.provide(
-        Layer.mock(GitHubClient, {
-          authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
-          listPulls: () => Effect.succeed([failedPull, healthyPull]),
-          listCheckRuns: (_target, sha) =>
-            sha === "failed-sha"
-              ? Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "pull read failed" }))
-              : Effect.succeed([
-                  {
-                    name: "test",
-                    status: "completed",
-                    conclusion: "failure",
-                    startedAtMillis: 2_500,
-                  },
-                ]),
-          getPull: (_target, number) => Effect.succeed(pullDetail(number, "clean")),
-          listPullFiles: () => Effect.succeed([]),
-          listTriggerComments: () => Effect.succeed([]),
-          listReviewComments: () => Effect.succeed([]),
-          listReviews: () => Effect.succeed([]),
-        }),
-      ),
-    );
-  });
+        const pullRequest = (number: number) => ({
+          _tag: "PullRequest" as const,
+          workspace: workspaceId,
+          number,
+        });
+        assert.deepStrictEqual(emitted, [
+          [pullRequest(13), "issue-13"],
+          [pullRequest(12), "issue-12"],
+          [pullRequest(13), "issue-13"],
+        ]);
+        assert.deepStrictEqual(health, [
+          "pull request #12: pull read failed (workspace github-workspace)",
+          null,
+        ]);
+      }).pipe(
+        Effect.provide(
+          Layer.mock(GitHubClient, {
+            authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
+            listPulls: () => Effect.succeed([failedPull, healthyPull]),
+            listCheckRuns: () => Effect.succeed([]),
+            getPull: (_target, number) => Effect.succeed(pullDetail(number, "clean")),
+            listPullFiles: () => Effect.succeed([]),
+            listTriggerComments,
+            listReviewComments: () => Effect.succeed([]),
+            listReviews: () => Effect.succeed([]),
+          }),
+        ),
+      );
+    },
+  );
 
   it.effect("polls pull conditions when the pull watermark does not move", () => {
     const listCheckRuns: Mock<ListCheckRuns> = vi.fn<ListCheckRuns>((_target, sha) =>
