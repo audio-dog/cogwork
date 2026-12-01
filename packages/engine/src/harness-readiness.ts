@@ -9,6 +9,7 @@ import {
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";
@@ -16,7 +17,7 @@ import * as Ref from "effect/Ref";
 import * as Struct from "effect/Struct";
 
 import { ControlStore } from "./control-store";
-import { DaemonEventBus } from "./daemon-event-bus";
+import { DaemonEventBus, type DaemonEventBusService } from "./daemon-event-bus";
 import {
   Harness,
   type HarnessError,
@@ -24,6 +25,9 @@ import {
   type HarnessService,
 } from "./harness";
 import { harnessStateOf } from "./harness-overview";
+
+type DaemonEventInput = Parameters<DaemonEventBusService["publish"]>[0];
+const DaemonEventInput = Data.taggedEnum<DaemonEventInput>();
 
 const probeDeadline = "10 seconds";
 const notCheckedDiagnostic = "Harness readiness has not been checked yet";
@@ -164,7 +168,7 @@ export const make = Effect.gen(function* () {
           ),
         )
       : Effect.succeed<ReadonlyArray<HarnessEnablement>>([]);
-    yield* bus.publish({ _tag: "HarnessesChanged", readiness: yield* readiness(settings) });
+    yield* bus.publish(DaemonEventInput.HarnessesChanged({ readiness: yield* readiness(settings) }));
   });
 
   yield* Queue.take(signals).pipe(

@@ -1,11 +1,9 @@
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import { makeAdapter as makeGitHub } from "./github/adapter";
-import { GitHubClient } from "./github/client";
+import { layer as githubAdapterLayer } from "./github/adapter";
 import { IssueTracker, type IssueTrackerService } from "./issue-tracker";
-import { makeAdapter as makeLinear } from "./linear/adapter";
-import { LinearClient } from "./linear/client";
+import { layer as linearAdapterLayer } from "./linear/adapter";
 import type { WorkspaceIssueTrackerBinding } from "./projector";
 
 export const route = (github: IssueTrackerService, linear: IssueTrackerService): IssueTrackerService => {
@@ -36,8 +34,8 @@ export const route = (github: IssueTrackerService, linear: IssueTrackerService):
 export const routedLayer = Layer.effect(
   IssueTracker,
   Effect.gen(function* () {
-    const githubClient = yield* GitHubClient;
-    const linearClient = yield* LinearClient;
-    return route(makeGitHub(githubClient), makeLinear(linearClient));
+    const github = yield* IssueTracker.pipe(Effect.provide(githubAdapterLayer));
+    const linear = yield* IssueTracker.pipe(Effect.provide(linearAdapterLayer));
+    return route(github, linear);
   }),
 );

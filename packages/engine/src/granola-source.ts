@@ -1,8 +1,11 @@
 import {
+  Cause,
+  ConnectionReadiness,
   ParkReason,
-  type WorkflowAvailability,
+  WorkflowAvailability,
   WorkflowCatalogKey,
   type WorkflowTemplate,
+  WorkItemRef,
 } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -20,6 +23,7 @@ import {
   SourceFailure,
   type TriggerEntry,
   type TriggerEvent,
+  TriggerEventPayload,
   type TriggerSource,
   type TriggerSubscription,
 } from "./trigger-source";
@@ -78,22 +82,24 @@ const rejectedReason = (note: GranolaNoteSnapshot) =>
 
 const payloadOf = (note: GranolaNoteSnapshot) => {
   const reason = rejectedReason(note);
-  if (reason !== null) return { _tag: "GranolaNoteRejected", reason } satisfies TriggerEvent["payload"];
-  return {
-    _tag: "GranolaNote",
+  if (reason !== null) return TriggerEventPayload.cases.GranolaNoteRejected.make({ reason });
+  return TriggerEventPayload.cases.GranolaNote.make({
     title: note.title,
     attendees: note.attendees,
     calendarEvent: note.calendarEvent,
     summary: note.summary ?? "",
     transcript: note.transcript ?? "",
-  } satisfies TriggerEvent["payload"];
+  });
 };
 
 const eventOf = Effect.fn("GranolaSource.eventOf")(function* (
   coordination: CoordinationService,
   note: GranolaNoteSnapshot,
 ) {
-  const key = { _tag: "GranolaNote", connection: note.connection, noteId: note.noteId } as const;
+  const key = WorkItemRef.cases.GranolaNote.make(
+    { connection: note.connection, noteId: note.noteId },
+    { disableChecks: true },
+  );
   const prior = yield* coordination
     .read(key)
     .pipe(
@@ -109,7 +115,7 @@ const eventOf = Effect.fn("GranolaSource.eventOf")(function* (
   return {
     key,
     revision: note.updatedAt,
-    cause: { _tag: "Unknown" },
+    cause: Cause.cases.Unknown.make({}),
     atMillis: note.updatedAtMillis,
     entry: isGeneratedRevision ? generatedKey : editedKey,
     workspace: null,
@@ -133,7 +139,7 @@ function pollGranola(
       .pipe(Effect.mapError((error) => connectionFailure(error.message)));
     if (connection === null) return yield* connectionFailure("Granola Connection is not established");
     const readiness = yield* connections.readiness(connection.id);
-    if (readiness._tag === "NotReady") return yield* connectionFailure(readiness.reason);
+    if (ConnectionReadiness.guards.NotReady(readiness)) return yield* connectionFailure(readiness.reason);
     const credential = yield* connections
       .bearer(connection.id)
       .pipe(Effect.mapError((error) => connectionFailure(error.message)));
@@ -154,14 +160,19 @@ export const makeGranolaSource = (
     availability: (_entry) =>
       Effect.gen(function* () {
         const connection = yield* connections.findSystem("granola");
-        if (connection === null) return { _tag: "ConnectionNeeded" } satisfies WorkflowAvailability;
+        if (connection === null) return WorkflowAvailability.cases.ConnectionNeeded.make({});
         const readiness = yield* connections.readiness(connection.id);
-        return readiness._tag === "Ready"
-          ? ({ _tag: "Available" } satisfies WorkflowAvailability)
-          : ({ _tag: "Unavailable", reason: readiness.reason } satisfies WorkflowAvailability);
+        return ConnectionReadiness.guards.Ready(readiness)
+          ? WorkflowAvailability.cases.Available.make({})
+          : WorkflowAvailability.cases.Unavailable.make(
+              { reason: readiness.reason },
+              { disableChecks: true },
+            );
       }).pipe(
         Effect.catch((error) =>
-          Effect.succeed({ _tag: "Unavailable", reason: error.message } satisfies WorkflowAvailability),
+          Effect.succeed(
+            WorkflowAvailability.cases.Unavailable.make({ reason: error.message }, { disableChecks: true }),
+          ),
         ),
       ),
     observe: (subscriptions) => {

@@ -2,6 +2,7 @@ import { Buffer } from "node:buffer";
 
 import * as Effect from "effect/Effect";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
@@ -39,7 +40,7 @@ const readLimitedText = (
     ),
     Effect.map(({ chunks }) => Buffer.concat(chunks.map((chunk) => Buffer.from(chunk))).toString("utf8")),
     Effect.mapError((error) =>
-      error._tag === "JsonEventStreamError" ? error : failure(`${label} was unreadable`),
+      Predicate.isTagged(error, "JsonEventStreamError") ? error : failure(`${label} was unreadable`),
     ),
   );
 };
@@ -68,7 +69,7 @@ const readEventText = (response: HttpClientResponse.HttpClientResponse, label: s
       (text, line) => (text === "" ? line : `${text}\n${line}`),
     ),
     Effect.mapError((error) =>
-      error._tag === "JsonEventStreamError" ? error : failure(`${label} was unreadable`),
+      Predicate.isTagged(error, "JsonEventStreamError") ? error : failure(`${label} was unreadable`),
     ),
   );
 

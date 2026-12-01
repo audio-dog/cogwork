@@ -1,4 +1,11 @@
-import { ContentRevision, DeclaredVersion, localOwnerId } from "@cogwork/contracts";
+import {
+  ContentRevision,
+  ContributionSettingUpdate,
+  DeclaredVersion,
+  localOwnerId,
+  PrivateWorkspaceOverlayScope,
+  SettingsProfileScope,
+} from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
@@ -53,7 +60,7 @@ layer(NodeServices.layer)((it) => {
       assert.deepStrictEqual(picture.contributionSettings, [
         {
           contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
-          scope: { _tag: "SettingsProfile" },
+          scope: SettingsProfileScope.make({}),
           enabled: true,
         },
       ]);
@@ -110,13 +117,14 @@ layer(NodeServices.layer)((it) => {
       yield* plugins.install("linear", localOwnerId);
       const store = yield* ControlStore;
       if (store.health === "unavailable") return assert.fail(store.message);
-      yield* store.updateContributionSetting({
-        _tag: "Clear",
-        cell: {
-          contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
-          scope: { _tag: "SettingsProfile" },
-        },
-      });
+      yield* store.updateContributionSetting(
+        ContributionSettingUpdate.cases.Clear.make({
+          cell: {
+            contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
+            scope: SettingsProfileScope.make({}),
+          },
+        }),
+      );
 
       const contributions = yield* plugins.contributions(workspaceId);
 
@@ -226,17 +234,15 @@ layer(NodeServices.layer)((it) => {
       yield* plugins.install("linear", localOwnerId);
       const store = yield* ControlStore;
       if (store.health === "unavailable") return assert.fail(store.message);
-      yield* store.updateContributionSetting({
-        _tag: "Set",
-        row: {
-          contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
-          scope: {
-            _tag: "PrivateWorkspaceOverlay",
-            workspace: workspaceId,
+      yield* store.updateContributionSetting(
+        ContributionSettingUpdate.cases.Set.make({
+          row: {
+            contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
+            scope: PrivateWorkspaceOverlayScope.make({ workspace: workspaceId }),
+            enabled: false,
           },
-          enabled: false,
-        },
-      });
+        }),
+      );
       const contributions = yield* plugins.contributions(workspaceId);
 
       const result = yield* plugins.uninstall("linear");
@@ -273,14 +279,15 @@ layer(NodeServices.layer)((it) => {
       yield* plugins.install("linear", localOwnerId);
       const store = yield* ControlStore;
       if (store.health === "unavailable") return yield* Effect.die(new Error(store.message));
-      yield* store.updateContributionSetting({
-        _tag: "Set",
-        row: {
-          contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
-          scope: { _tag: "SettingsProfile" },
-          enabled: false,
-        },
-      });
+      yield* store.updateContributionSetting(
+        ContributionSettingUpdate.cases.Set.make({
+          row: {
+            contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
+            scope: SettingsProfileScope.make({}),
+            enabled: false,
+          },
+        }),
+      );
       const contributions = yield* plugins.contributions(workspaceId);
 
       assert.deepStrictEqual(

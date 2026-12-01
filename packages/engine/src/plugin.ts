@@ -1,7 +1,8 @@
 import {
-  type ConnectionReadiness,
+  ConnectionReadiness,
   type ConnectionSystem as ConnectionSystemType,
   type PluginContribution,
+  PluginContributionLoad,
   PluginFailure,
   type PluginInstall,
   type PluginItem,
@@ -68,10 +69,7 @@ const isWithin = (path: Path.Path, boundary: string, target: string) => {
 };
 
 const missingReadiness = (system: string) =>
-  ({
-    _tag: "NotReady",
-    reason: `${system} Connection is not established`,
-  }) satisfies ConnectionReadiness;
+  ConnectionReadiness.cases.NotReady.make({ reason: `${system} Connection is not established` });
 
 const installedContributionsOf = (plugins: readonly PluginItem[]) =>
   plugins.flatMap((plugin) => (plugin.record ? plugin.contributions : []));
@@ -185,7 +183,9 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
       (requirement) => loadRequirement(manifest.pluginId, bundlePath, requirement),
       { concurrency: 1 },
     );
-    const credentialAvailable = requirements.every((requirement) => requirement.readiness._tag === "Ready");
+    const credentialAvailable = requirements.every((requirement) =>
+      ConnectionReadiness.guards.Ready(requirement.readiness),
+    );
     const connectionId = requirements[0]?.connection?.id;
     return yield* Effect.forEach(
       manifest.contributions,
@@ -353,7 +353,7 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
               pluginContributionId(pluginId, pointer.kind, pointer.localName),
             ),
             contributions.flatMap((contribution) =>
-              contribution.kind === "mcp-server" && contribution.load._tag === "Loaded"
+              contribution.kind === "mcp-server" && PluginContributionLoad.guards.Loaded(contribution.load)
                 ? [contribution.id]
                 : [],
             ),
@@ -443,7 +443,8 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
                     pluginContributionId(record.pluginId, pointer.kind, pointer.localName),
                   ),
                   contributions.flatMap((contribution) =>
-                    contribution.kind === "mcp-server" && contribution.load._tag === "Loaded"
+                    contribution.kind === "mcp-server" &&
+                    PluginContributionLoad.guards.Loaded(contribution.load)
                       ? [contribution.id]
                       : [],
                   ),

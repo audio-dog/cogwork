@@ -9,5 +9,3 @@ const make = (client: GitHubClientService) =>
   ({ ...makeIssueReads(client), ...makeIssueActions(client) }) satisfies IssueTrackerService;
 
 export const layer = Layer.effect(IssueTracker, Effect.map(GitHubClient, make));
-
-export { make as makeAdapter };
