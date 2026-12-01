@@ -1,0 +1,35 @@
+apps/desktop/src/main/index.ts
+  s_38a0a2e58be91f::t_b8b6400db08f43 57-61,185
+apps/desktop/src/main/ipc.test.ts
+  s_38a0a2e58be91f::t_6cf0d7e441074b 32
+apps/desktop/src/main/socket-probe.test.ts
+  s_38a0a2e58be91f::t_6144e0bd46342c 3,5
+apps/desktop/src/main/wait-for-socket.test.ts
+  s_38a0a2e58be91f::t_ef1fb99560944e 3,6
+apps/desktop/src/main/window-preferences.test.ts
+  s_38a0a2e58be91f::t_6b8067a350c506 5,14,21
+apps/desktop/src/main/window-preferences.ts
+  s_38a0a2e58be91f::t_44655d6d46267b 1,34,44,46,48,50-52,60,64
+apps/desktop/src/main/window.ts
+  s_38a0a2e58be91f::t_fd30d95b2622ab 15-17,23-25,27,37,41,54,65,83,89,104,114,130,134-135
+configs/lint/oxlint/effect.ts
+  s_38a0a2e58be91f::t_d3043985626e1a 102-107,109,111
+oxlint.config.ts
+  s_38a0a2e58be91f::t_bd84aae6f0f585 3,124-125,174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0c5e84098611e1386e8f020d8a05c0353cdcbfd7",
+  "prompts": {},
+  "sessions": {
+    "s_38a0a2e58be91f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ee08f473-1442-4c4d-81dc-f7a430e7b9af",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
