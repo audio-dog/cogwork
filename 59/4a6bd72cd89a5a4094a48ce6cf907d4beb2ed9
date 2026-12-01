@@ -1,0 +1,25 @@
+apps/desktop/src/renderer/src/testing/router-links.tsx
+  s_26caabd857b33b::t_fecb17db1a4c15 4
+oxlint.config.ts
+  s_26caabd857b33b::t_e2d4943f63c1a4 77-78
+packages/engine/src/daemon-composition-slack-review-fixtures.ts
+  s_26caabd857b33b::t_9ada72e892ab1a 193
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_26caabd857b33b::t_961c76acc3fa00 7,9,13-15,19,22,77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "594a6bd72cd89a5a4094a48ce6cf907d4beb2ed9",
+  "prompts": {},
+  "sessions": {
+    "s_26caabd857b33b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "a2981c68-fb39-4f0d-987b-e6b61c29c73b",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
