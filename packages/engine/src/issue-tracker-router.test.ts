@@ -72,6 +72,7 @@ const githubClient = Layer.mock(GitHubClient, {
     ]),
   listLabels: () => Effect.succeed(["needs-triage", "ready-for-agent"]),
   readIssue: (_repo, number) => Effect.succeed(githubIssue(number)),
+  readIssueIfPresent: (_repo, number) => Effect.succeedSome(githubIssue(number)),
   listAllComments: () =>
     Effect.succeed([
       {

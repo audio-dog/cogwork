@@ -81,6 +81,7 @@ const orgPath = (repo: GitHubRepoRef, suffix: string) => `https://api.github.com
 export const makeIssueClient = (transport: GitHubTransport) => {
   const {
     fetchJson,
+    fetchJsonIfPresent,
     fetchUncachedJsonResponse,
     graphql,
     linkedPageNumber,
@@ -329,6 +330,15 @@ export const makeIssueClient = (transport: GitHubTransport) => {
         Effect.flatMap((json) => Effect.mapError(decodeIssue(json), toUnavailable)),
         Effect.map((issue) => toRawIssue(repo, issue)),
       ),
+    readIssueIfPresent: Effect.fn("github.readIssueIfPresent")(function* (
+      repo: GitHubRepoRef,
+      issueNumber: number,
+    ) {
+      const json = yield* fetchJsonIfPresent(repo, repoPath(repo, `/issues/${issueNumber}`));
+      if (Option.isNone(json)) return Option.none<RawIssue>();
+      const issue = yield* Effect.mapError(decodeIssue(json.value), toUnavailable);
+      return Option.some(toRawIssue(repo, issue));
+    }),
     listOpenBlockerNumbers: Effect.fn("github.listOpenBlockerNumbers")(function* (
       repo: GitHubRepoRef,
       issueNumber: number,

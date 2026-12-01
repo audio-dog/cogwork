@@ -72,6 +72,7 @@ const classifyGitHubError = (body: unknown) => {
 };
 
 const transientAttemptDeadline = "30 seconds";
+const missingResourceStatuses = [404, 410];
 
 const classifyForbiddenResponse = Effect.fn("github.classifyForbiddenResponse")(function* (
   response: HttpClientResponse.HttpClientResponse,
@@ -167,6 +168,7 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
     request: HttpClientRequest.HttpClientRequest,
     token: Redacted.Redacted<string>,
     consume: ConsumeResponse<A>,
+    missingStatuses: ReadonlyArray<number> = [],
   ) {
     const now = yield* Clock.currentTimeMillis;
     const cooldownUntil = yield* Ref.get(resumeAtRef);
@@ -217,7 +219,8 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
       );
     }
     const idempotentDelete = request.method === "DELETE" && response.status === 404;
-    if (response.status >= 400 && !idempotentDelete) {
+    const missing = missingStatuses.includes(response.status);
+    if (response.status >= 400 && !idempotentDelete && !missing) {
       return yield* permanentAttemptError(unavailable(`GitHub request failed (${response.status})`, false));
     }
     return yield* withTransientAttemptDeadline(consume(response));
@@ -227,6 +230,7 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
     repo: GitHubRepoRef,
     request: HttpClientRequest.HttpClientRequest,
     consume: ConsumeResponse<A>,
+    missingStatuses: ReadonlyArray<number> = [],
   ) {
     if (repo.connectionId && credentialStore) {
       const credential = yield* credentialStore
@@ -242,7 +246,7 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
             ),
           ),
         );
-      return yield* execute(request, credential.token, consume);
+      return yield* execute(request, credential.token, consume, missingStatuses);
     }
     const token = yield* Effect.mapError(Config.Redacted(repo.tokenEnv), () =>
       permanentAttemptError(
@@ -253,7 +257,7 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
         }),
       ),
     );
-    return yield* execute(request, token, consume);
+    return yield* execute(request, token, consume, missingStatuses);
   });
 
   const fetchJsonResponse = Effect.fn("github.fetchJsonResponse")(function* (
@@ -293,6 +297,23 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
     return yield* withTransientRetry(
       send(repo, HttpClientRequest.get(path), (response) =>
         Effect.map(response.json, (body) => ({ body, nextLink: response.headers.link ?? null })),
+      ),
+    );
+  });
+
+  const fetchJsonIfPresent = Effect.fn("github.fetchJsonIfPresent")(function* (
+    repo: GitHubRepoRef,
+    path: string,
+  ) {
+    return yield* withTransientRetry(
+      send(
+        repo,
+        HttpClientRequest.get(path),
+        (response) =>
+          missingResourceStatuses.includes(response.status)
+            ? Effect.succeedNone
+            : Effect.asSome(response.json),
+        missingResourceStatuses,
       ),
     );
   });
@@ -378,6 +399,7 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
     fetchJsonResponse,
     fetchJson,
     fetchUncachedJsonResponse,
+    fetchJsonIfPresent,
     linkedPageNumber,
     sendJson,
     sendAcceptedJsonOnce,

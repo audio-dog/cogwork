@@ -25,7 +25,7 @@ import * as Stream from "effect/Stream";
 
 import { Coordination, type CoordinationError, type CoordinationGate, defaultClaimant } from "./coordination";
 import { DaemonEventBus } from "./daemon-event-bus";
-import { providerPollInterval } from "./provider-trigger-source";
+import { providerPollInterval, sourceFailure } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";
 import {
   admissionIsOlder,
@@ -191,13 +191,7 @@ export const make = Effect.gen(function* () {
     event: TriggerEvent,
   ) {
     const passesGate = yield* passesAssigneeGate(event).pipe(
-      Effect.catchTag("IssueTrackerError", (error) =>
-        Effect.logWarning("trigger assignee lookup failed", {
-          workspace: event.workspace,
-          item: keyOf(event.key),
-          message: error.message,
-        }).pipe(Effect.as(false)),
-      ),
+      Effect.mapError((error) => sourceFailure(source.id, error)),
     );
     if (!passesGate) return;
     const current = new Set(
