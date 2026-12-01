@@ -24,7 +24,7 @@ import { Coordination, type CoordinationService, fold } from "./coordination";
 import { layer as daemonEventBusLayer } from "./daemon-event-bus";
 import { RunLedger, layerMemory as runLedgerLayer } from "./run-ledger";
 import type { TriggerAdmission } from "./trigger-observation-admission";
-import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
+import { memoryTriggerObservationStoreLayer, TriggerObservationStore } from "./trigger-observation-store";
 import { TriggerEventPayload } from "./trigger-source";
 import { Workflows, type WorkflowsService } from "./workflow";
 import {
@@ -151,10 +151,9 @@ const workflowService = {
   templates: Effect.succeed([]),
   listOptions: () => Effect.succeed([]),
 } satisfies WorkflowsService;
-const observationLayer = Layer.effect(TriggerObservationStore, makeMemoryTriggerObservationStore);
 const requirements = Layer.mergeAll(
   coordinationLayer,
-  observationLayer,
+  memoryTriggerObservationStoreLayer,
   workflowActionPlanStoreLayer,
   Layer.succeed(Workflows, workflowService),
   runLedgerLayer.pipe(Layer.provide(daemonEventBusLayer)),

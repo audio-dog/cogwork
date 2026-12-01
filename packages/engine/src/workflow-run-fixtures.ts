@@ -159,7 +159,6 @@ export const requirements = Layer.mergeAll(
   Layer.succeed(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
   workflowActionPlanStoreLayer,
   workflowArtifactStoreLayer,
-  memoryTriggerObservationStoreLayer,
   runControlLayer,
   CredentialStore.layerEnv,
   NodeServices.layer,
@@ -223,7 +222,9 @@ export const testProgram = (
 ) =>
   Effect.gen(function* () {
     const output = yield* Ref.make(objects);
-    const baseObservationStore = yield* TriggerObservationStore;
+    const baseObservationStore = yield* TriggerObservationStore.pipe(
+      Effect.provide(memoryTriggerObservationStoreLayer),
+    );
     const coordination = yield* makeCoordination(Effect.orDie(baseObservationStore.processed));
     const observationStore = behavior.observationStore?.(baseObservationStore) ?? baseObservationStore;
     const baseActionPlans = yield* WorkflowActionPlanStore;
