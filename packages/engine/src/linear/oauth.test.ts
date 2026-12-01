@@ -277,8 +277,10 @@ describe("linear oauth helpers", () => {
     verifier: "verifier-1",
   };
 
+  const decodedBytes = (body: BodyInit | null | undefined) =>
+    body instanceof Uint8Array ? new TextDecoder().decode(body) : "";
   const bodyText = (body: BodyInit | null | undefined) =>
-    typeof body === "string" ? body : body instanceof Uint8Array ? new TextDecoder().decode(body) : "";
+    typeof body === "string" ? body : decodedBytes(body);
 
   const withFetch =
     (impl: typeof globalThis.fetch) =>

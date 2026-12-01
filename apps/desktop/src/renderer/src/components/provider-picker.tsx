@@ -248,10 +248,41 @@ function ProviderSearchEmpty() {
   );
 }
 
+function ProviderModelChoice({
+  provider,
+  model,
+}: {
+  readonly provider: ProviderPickerCatalog;
+  readonly model: ProviderPickerCatalog["models"][number];
+}) {
+  const {
+    state,
+    actions: { pick },
+  } = useProviderPicker();
+  const chosen = model.value === state.model && provider.harness === state.selectedHarness;
+  return (
+    <Button
+      variant="ghost"
+      className="h-auto justify-start px-2 py-1.5 text-start"
+      aria-pressed={chosen}
+      onClick={() => pick(provider.harness, model.value)}
+    >
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="truncate text-sm font-medium">{model.label}</span>
+        <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <ProviderGlyphIcon glyph={providerGlyph(provider.harness)} data-icon="inline-start" />
+          {providerLabel(provider.harness)}
+        </span>
+      </span>
+      {chosen ? <RiCheckLine data-icon="inline-end" /> : null}
+    </Button>
+  );
+}
+
 function ProviderModels() {
   const {
     state,
-    actions: { pick, setQuery },
+    actions: { setQuery },
   } = useProviderPicker();
   const provider = activeRailProviderFrom(state);
   if (!provider) return null;
@@ -276,27 +307,9 @@ function ProviderModels() {
           <ProviderSearchEmpty />
         ) : (
           <div className="flex flex-col">
-            {shown.map((model) => {
-              const chosen = model.value === state.model && provider.harness === state.selectedHarness;
-              return (
-                <Button
-                  key={model.value}
-                  variant="ghost"
-                  className="h-auto justify-start px-2 py-1.5 text-start"
-                  aria-pressed={chosen}
-                  onClick={() => pick(provider.harness, model.value)}
-                >
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate text-sm font-medium">{model.label}</span>
-                    <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <ProviderGlyphIcon glyph={providerGlyph(provider.harness)} data-icon="inline-start" />
-                      {providerLabel(provider.harness)}
-                    </span>
-                  </span>
-                  {chosen ? <RiCheckLine data-icon="inline-end" /> : null}
-                </Button>
-              );
-            })}
+            {shown.map((model) => (
+              <ProviderModelChoice key={model.value} provider={provider} model={model} />
+            ))}
           </div>
         )}
       </ScrollArea>

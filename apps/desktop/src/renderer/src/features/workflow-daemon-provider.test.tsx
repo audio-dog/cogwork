@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
 
 import { PrincipalId, WorkflowDocument, WorkflowId, type WorkflowRecord } from "@cogwork/contracts";
-import * as Schema from "effect/Schema";
+import { assert, beforeEach, describe, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { vi } from "vitest";
 
 import type { CogworkBridge } from "../../../shared/ipc";
 import { Configuration } from "../components/configuration-provider";
@@ -18,11 +19,12 @@ import {
 } from "../daemon/atoms";
 import { ActivitySessionContext, initialActivitySession } from "./activity-session";
 import { DaemonWorkflowProvider, useWorkflowSession } from "./workflow-session";
+import { buttonNamed } from "./workflow-session-fixtures";
 
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 const enableNotifications = vi.hoisted(() =>
-  vi.fn<CogworkBridge["notifications"]["enable"]>(async () => ({ _tag: "ready" })),
+  vi.fn<CogworkBridge["notifications"]["enable"]>(() => Promise.resolve({ _tag: "ready" })),
 );
 
 vi.mock("./desktop-notifications", () => ({ DesktopNotificationCoordinator: () => null }));
@@ -30,21 +32,16 @@ vi.mock("./desktop-notifications", () => ({ DesktopNotificationCoordinator: () =
 const atomActions: Map<unknown, (value: unknown) => Promise<unknown>> = vi.hoisted(() => new Map());
 const atomValues: Map<unknown, unknown> = vi.hoisted(() => new Map());
 
-vi.mock("@effect/atom-react", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@effect/atom-react")>();
-  return {
+vi.mock("@effect/atom-react", (importOriginal) =>
+  importOriginal<typeof import("@effect/atom-react")>().then((actual) => ({
     ...actual,
     useAtomRefresh: () => () => undefined,
     useAtomSet: (atom: unknown) => atomActions.get(atom),
     useAtomValue: (atom: unknown) => atomValues.get(atom),
-  };
-});
+  })),
+);
 
-const decodeWorkflowId = Schema.decodeUnknownSync(WorkflowId);
-const decodePrincipalId = Schema.decodeUnknownSync(PrincipalId);
-const decodeDocument = Schema.decodeUnknownSync(WorkflowDocument);
-
-const workflowDocument = decodeDocument({
+const workflowDocument = WorkflowDocument.make({
   name: "Created Workflow",
   workspaces: { _tag: "Every" },
   triggers: [],
@@ -52,8 +49,8 @@ const workflowDocument = decodeDocument({
 });
 
 const record: WorkflowRecord = {
-  id: decodeWorkflowId("created-workflow"),
-  principal: decodePrincipalId("person"),
+  id: WorkflowId.make("created-workflow"),
+  principal: PrincipalId.make("person"),
   workingCopy: workflowDocument,
   workingRevision: 1,
   publishedCopy: null,
@@ -67,10 +64,10 @@ function SessionProbe() {
   const { state, actions } = useWorkflowSession();
   return (
     <>
-      <button type="button" onClick={async () => actions.create(workflowDocument)}>
+      <button type="button" onClick={() => actions.create(workflowDocument)}>
         Create
       </button>
-      <button type="button" onClick={async () => actions.switchEnabled(record.id, true)}>
+      <button type="button" onClick={() => actions.switchEnabled(record.id, true)}>
         Turn on
       </button>
       <output>{state.workflows.map(({ workingCopy }) => workingCopy.name).join(",")}</output>
@@ -78,12 +75,44 @@ function SessionProbe() {
   );
 }
 
+const actThenSettle = (work: () => void) =>
+  Effect.promise(() =>
+    act(() => {
+      work();
+      return Promise.resolve();
+    }),
+  );
+
+const renderSession = () =>
+  Effect.acquireRelease(
+    Effect.gen(function* () {
+      const container = document.createElement("div");
+      document.body.append(container);
+      const root = createRoot(container);
+      yield* actThenSettle(() =>
+        root.render(
+          <ActivitySessionContext value={{ ...initialActivitySession, seed: false }}>
+            <Configuration.Provider
+              picture={{ workspaces: [], plugins: [], catalogPlugins: [], contributions: [] }}
+            >
+              <DaemonWorkflowProvider>
+                <SessionProbe />
+              </DaemonWorkflowProvider>
+            </Configuration.Provider>
+          </ActivitySessionContext>,
+        ),
+      );
+      return { container, root };
+    }),
+    ({ root }) => actThenSettle(() => root.unmount()),
+  );
+
 describe("DaemonWorkflowProvider", () => {
   beforeEach(() => {
     atomActions.clear();
     atomValues.clear();
-    atomActions.set(createWorkflowAtom, async () => record);
-    atomActions.set(switchWorkflowAtom, async () => ({ workflow: { ...record, enabled: true } }));
+    atomActions.set(createWorkflowAtom, () => Promise.resolve(record));
+    atomActions.set(switchWorkflowAtom, () => Promise.resolve({ workflow: { ...record, enabled: true } }));
     Reflect.set(window, "cogwork", { notifications: { enable: enableNotifications } });
     enableNotifications.mockClear();
     atomValues.set(workflowsAtom, {
@@ -96,65 +125,23 @@ describe("DaemonWorkflowProvider", () => {
     atomValues.set(workflowTemplatesAtom, { _tag: "Initial", waiting: false });
   });
 
-  it("shows a created Workflow before its change event arrives", async () => {
-    const container = document.createElement("div");
-    document.body.append(container);
-    const root = createRoot(container);
-    await act(async () => {
-      root.render(
-        <ActivitySessionContext value={{ ...initialActivitySession, seed: false }}>
-          <Configuration.Provider
-            picture={{ workspaces: [], plugins: [], catalogPlugins: [], contributions: [] }}
-          >
-            <DaemonWorkflowProvider>
-              <SessionProbe />
-            </DaemonWorkflowProvider>
-          </Configuration.Provider>
-        </ActivitySessionContext>,
-      );
-    });
-    const create = [...container.querySelectorAll<HTMLButtonElement>("button")].find(
-      ({ textContent }) => textContent === "Create",
-    );
-    if (!create) throw new Error("Create button did not render");
+  it.effect("shows a created Workflow before its change event arrives", () =>
+    Effect.gen(function* () {
+      const { container } = yield* renderSession();
 
-    await act(async () => {
-      create.click();
-      await Promise.resolve();
-    });
+      yield* actThenSettle(() => buttonNamed(container, "Create")?.click());
 
-    expect(container.querySelector("output")?.textContent).toBe("Created Workflow");
-    await act(async () => root.unmount());
-  });
+      assert.strictEqual(container.querySelector("output")?.textContent, "Created Workflow");
+    }),
+  );
 
-  it("enables OS notifications when a Workflow is switched on", async () => {
-    const container = document.createElement("div");
-    document.body.append(container);
-    const root = createRoot(container);
-    await act(async () => {
-      root.render(
-        <ActivitySessionContext value={{ ...initialActivitySession, seed: false }}>
-          <Configuration.Provider
-            picture={{ workspaces: [], plugins: [], catalogPlugins: [], contributions: [] }}
-          >
-            <DaemonWorkflowProvider>
-              <SessionProbe />
-            </DaemonWorkflowProvider>
-          </Configuration.Provider>
-        </ActivitySessionContext>,
-      );
-    });
-    const turnOn = [...container.querySelectorAll<HTMLButtonElement>("button")].find(
-      ({ textContent }) => textContent === "Turn on",
-    );
-    if (!turnOn) throw new Error("Turn on button did not render");
+  it.effect("enables OS notifications when a Workflow is switched on", () =>
+    Effect.gen(function* () {
+      const { container } = yield* renderSession();
 
-    await act(async () => {
-      turnOn.click();
-      await Promise.resolve();
-    });
+      yield* actThenSettle(() => buttonNamed(container, "Turn on")?.click());
 
-    expect(enableNotifications).toHaveBeenCalledOnce();
-    await act(async () => root.unmount());
-  });
+      assert.strictEqual(enableNotifications.mock.calls.length, 1);
+    }),
+  );
 });
