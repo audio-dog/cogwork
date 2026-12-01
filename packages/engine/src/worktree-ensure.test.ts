@@ -6,7 +6,7 @@ import * as Latch from "effect/Latch";
 import * as Metric from "effect/Metric";
 import * as Ref from "effect/Ref";
 
-import { type AddWorktreeArgs, GitError, type GitService } from "./git";
+import { GitError } from "./git";
 import * as Worktree from "./worktree";
 import { WorktreeError } from "./worktree-error";
 import {
@@ -22,7 +22,6 @@ import {
   worktreeLayer,
   worktreePath,
 } from "./worktree-fixtures";
-import type { WorktreeFsService } from "./worktree-fs";
 
 const interruptionGate = Latch.makeUnsafe();
 
@@ -173,11 +172,15 @@ describe("Worktree.ensure", () => {
     Effect.gen(function* () {
       const recorder = yield* makeRecorder();
       const setupStarted = yield* Deferred.make<void>();
-      const fs = {
-        ...fakeFs(recorder, {}),
-        runCommand: () =>
-          Deferred.succeed(setupStarted, undefined).pipe(Effect.andThen(interruptionGate.await)),
-      } satisfies WorktreeFsService;
+      const fs = fakeFs(
+        recorder,
+        {},
+        {
+          beforeCommand: Deferred.succeed(setupStarted, undefined).pipe(
+            Effect.andThen(interruptionGate.await),
+          ),
+        },
+      );
       const manager = yield* Effect.provide(Worktree.make, provide(fakeGit(recorder, {}), fs));
       const ensuring = yield* manager
         .ensure(workspaceWith({ setup: ["pnpm install"] }), item)
@@ -197,14 +200,9 @@ describe("Worktree.ensure", () => {
       const recorder = yield* makeRecorder();
       const addStarted = yield* Deferred.make<void>();
       const finishAdd = yield* Deferred.make<void>();
-      const git = {
-        ...fakeGit(recorder, {}),
-        addWorktree: (args: AddWorktreeArgs) =>
-          Deferred.succeed(addStarted, undefined).pipe(
-            Effect.andThen(Deferred.await(finishAdd)),
-            Effect.andThen(Ref.update(recorder.added, (log) => [...log, args])),
-          ),
-      } satisfies GitService;
+      const git = fakeGit(recorder, {
+        beforeAdd: Deferred.succeed(addStarted, undefined).pipe(Effect.andThen(Deferred.await(finishAdd))),
+      });
       const manager = yield* Effect.provide(Worktree.make, provide(git, fakeFs(recorder, {})));
       const ensuring = yield* manager
         .ensure(workspaceWith(), item)

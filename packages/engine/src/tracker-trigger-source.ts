@@ -1,8 +1,10 @@
 import {
-  type Cause,
+  Cause,
   type WorkflowActionOrigin,
+  WorkflowAvailability,
   WorkflowCatalogKey,
   type WorkItemId,
+  WorkItemRef,
   type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
@@ -27,12 +29,12 @@ import {
   issueNotBlockedFilter,
   labelsReadEveryPoll,
   liveParameter,
-  makeProviderPollingStream,
   type ProviderPollCheckpoint,
   parameterValue,
   passedFilters,
   providerCursorAfterRead,
   providerModifiedSinceGraceMillis,
+  providerPollingStream,
   providerSubject,
   recheckIssue,
   sourceFailure,
@@ -78,10 +80,10 @@ export const trackerTriggerEntries = (system: TrackerSystem) => [
 
 export const trackerTriggerFilters = (system: TrackerSystem) => [issueNotBlockedFilter(system).entry];
 
-const unknownCause: Cause = { _tag: "Unknown" };
+const unknownCause = Cause.cases.Unknown.make({});
 
 const causeOf = (origin: WorkflowActionOrigin | null): Cause =>
-  origin === null ? unknownCause : { _tag: "Cogwork", origin: origin.item, lineage: origin.lineage };
+  origin === null ? unknownCause : Cause.cases.Cogwork.make({ origin: origin.item, lineage: origin.lineage });
 
 const workContextOf = (prose: TrackerProse) => providerWorkContext(prose.body, prose.comments);
 
@@ -142,7 +144,7 @@ export const makeTrackerTriggerSource = (
   const issueFilters = [issueNotBlockedFilter(system)];
   const entries = trackerTriggerEntries(system);
   const conditionEntries = conditionEntryKeys(entries);
-  const pollingStream = makeProviderPollingStream<WorkspacePollState>(system);
+  const pollingStream = providerPollingStream<WorkspacePollState>(system);
 
   const originCause = (workspace: WorkspaceId, id: WorkItemId) =>
     artifacts === null
@@ -216,7 +218,7 @@ export const makeTrackerTriggerSource = (
     const reads = yield* itemReads(workspace, item, conditionLabels, unchangedReads(kept, item));
     const cause = yield* originCause(workspaceId, item.id);
     const shared = {
-      key: { _tag: "Issue", workspace: workspaceId, id: item.id },
+      key: WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: item.id }),
       workspace: workspaceId,
       priority: item.priority,
       passes: passedFilters(issueFilters, reads),
@@ -246,7 +248,7 @@ export const makeTrackerTriggerSource = (
             ({
               ...shared,
               revision: `comment:${comment.id}:label:${label}`,
-              cause: { _tag: "Person" },
+              cause: Cause.cases.Person.make({}),
               atMillis: comment.createdAtMillis,
               entry: newCommentKey,
               target: { workflow: subscription.workflow, trigger: subscription.trigger },
@@ -361,7 +363,7 @@ export const makeTrackerTriggerSource = (
     event: TriggerEvent,
     subscription: TriggerSubscription,
   ) {
-    if (event.key._tag !== "Issue") return Recheck.Matches();
+    if (!WorkItemRef.isAnyOf(["Issue"])(event.key)) return Recheck.Matches();
     const { id, workspace } = event.key;
     const registered = (yield* registry).workspaces.find(({ config }) => config.id === workspace);
     if (!registered) return Recheck.Matches();
@@ -376,7 +378,7 @@ export const makeTrackerTriggerSource = (
     id: system,
     entries,
     filters: trackerTriggerFilters(system),
-    availability: () => Effect.succeed({ _tag: "Available" }),
+    availability: () => Effect.succeed(WorkflowAvailability.cases.Available.make({})),
     options: [
       { system, readers: { label: workspaceOptionReader(system, registry, issueTracker.listLabels) } },
     ],

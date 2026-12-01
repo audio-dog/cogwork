@@ -21,6 +21,7 @@ import {
   record,
   subscription,
   workflowService,
+  observationServicesLayer,
 } from "./trigger-observation-fixtures";
 import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
 import { Recheck, SourceFailure, type TriggerSource, TriggerSources } from "./trigger-source";
@@ -58,6 +59,7 @@ describe("TriggerObservation recheck", () => {
       recheck: sourceRecheck,
     };
     const observation = yield* make.pipe(
+      Effect.provide(observationServicesLayer),
       Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, published)))),
       Effect.provideService(
         Coordination,

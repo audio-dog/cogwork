@@ -4,13 +4,13 @@ import * as Schema from "effect/Schema";
 import {
   HarnessName,
   IssueTrackerType,
-  makeBrand,
   SlackChannelId,
   SlackMessageTs,
   SlackTeamId,
   SourceControlType,
   TrimmedNonEmptyString,
   WorkflowId,
+  WorkflowNotificationId,
   WorkItemId,
   WorkspaceId,
 } from "./base-schemas";
@@ -338,9 +338,6 @@ export const WorkflowOperation = Schema.Struct({
   hints: Schema.Array(WorkflowHint),
 });
 export type WorkflowOperation = typeof WorkflowOperation.Type;
-
-export const WorkflowNotificationId = makeBrand("WorkflowNotificationId");
-export type WorkflowNotificationId = typeof WorkflowNotificationId.Type;
 
 export const WorkflowNotification = Schema.Struct({
   id: WorkflowNotificationId,

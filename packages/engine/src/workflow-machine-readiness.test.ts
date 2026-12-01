@@ -100,7 +100,12 @@ const pluginContribution = (
 const linearServer = (credentialAvailable: boolean) =>
   pluginContribution("linear", "mcp-server", {
     _tag: "Loaded",
-    mcpServer: { endpoint: "https://mcp.linear.app", secretEnv: null, credentialAvailable },
+    mcpServer: {
+      endpoint: "https://mcp.linear.app",
+      secretEnv: null,
+      tools: { read: [], write: [] },
+      credentialAvailable,
+    },
   });
 
 const pluginContributions = Effect.fn("MachineReadinessTest.pluginContributions")(function* () {
