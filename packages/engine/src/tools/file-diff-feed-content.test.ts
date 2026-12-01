@@ -2,7 +2,7 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import * as FileSystem from "effect/FileSystem";
+import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
 import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
@@ -17,10 +17,12 @@ import {
   gitDiffCommand,
   gitFixtureEnvironment,
   isGitDiffCommand,
+  finiteWatcherLayer,
   openSandbox,
   takeAllCalls,
   testProcessSignal,
   WatchEvent,
+  WatchEvents,
   withExecProbe,
   yieldToHost,
 } from "./file-diff-fixtures";
@@ -34,6 +36,27 @@ import {
 } from "./file-diff-git";
 import { writeFile } from "./owned-tools";
 import { resolveBaseSha, type WorktreeSandbox } from "./sandbox";
+
+const addedPath = ":(exclude)added file*";
+const batchEvents = [
+  WatchEvent.Update({ path: "seed.txt" }),
+  WatchEvent.Create({ path: addedPath }),
+  WatchEvent.Remove({ path: "removed.txt" }),
+  WatchEvent.Update({ path: "unchanged.txt" }),
+  WatchEvent.Update({ path: "capped.txt" }),
+  WatchEvent.Update({ path: "seed.txt" }),
+  WatchEvent.Create({ path: "node_modules/ignored.txt" }),
+];
+const expectBaselineDiff =
+  (path: string, exitCodes: Array<number>) =>
+  (result: { readonly exitCode: number; readonly stdout: string; readonly stderr: string }) => {
+    assert.include(exitCodes, result.exitCode, result.stderr);
+    return [path, boundedDiff(result.stdout)] satisfies [string, string];
+  };
+const dotSegmentEvents = [
+  WatchEvent.Update({ path: "./seed.txt" }),
+  WatchEvent.Update({ path: "other.txt" }),
+];
 
 describe("file diff content", { timeout: 30_000 }, () => {
   it.effect("renders a new file as an add-patch diff event", () =>
@@ -127,7 +150,6 @@ describe("file diff content", { timeout: 30_000 }, () => {
   it.effect("batches distinct paths across empty and coalesced output chunks", () =>
     Effect.gen(function* () {
       const original = yield* openSandbox();
-      const addedPath = ":(exclude)added file*";
       const config = yield* Effect.promise((signal) =>
         original.handle.process.exec("git config color.ui always", { signal: testProcessSignal(signal) }),
       );
@@ -167,32 +189,15 @@ describe("file diff content", { timeout: 30_000 }, () => {
         ({ path, command, exitCodes }) =>
           Effect.promise((signal) =>
             original.handle.process.exec(command, { signal: testProcessSignal(signal) }),
-          ).pipe(
-            Effect.map((result) => {
-              assert.include(exitCodes, result.exitCode, result.stderr);
-              return [path, boundedDiff(result.stdout)] satisfies [string, string];
-            }),
-          ),
+          ).pipe(Effect.map(expectBaselineDiff(path, exitCodes))),
         { concurrency: 1 },
       );
 
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const events = [
-        WatchEvent.Update({ path: "seed.txt" }),
-        WatchEvent.Create({ path: addedPath }),
-        WatchEvent.Remove({ path: "removed.txt" }),
-        WatchEvent.Update({ path: "unchanged.txt" }),
-        WatchEvent.Update({ path: "capped.txt" }),
-        WatchEvent.Update({ path: "seed.txt" }),
-        WatchEvent.Create({ path: "node_modules/ignored.txt" }),
-      ];
       const before = yield* Metric.value(fileDiffExecDuration);
       const beforeChildren = yield* Metric.value(fileDiffGitChildren);
-      const shipped = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
-        Stream.runCollect,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromIterable(events) })),
-      );
+      const shipped = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(Stream.runCollect);
       const after = yield* Metric.value(fileDiffExecDuration);
       const afterChildren = yield* Metric.value(fileDiffGitChildren);
 
@@ -215,7 +220,7 @@ describe("file diff content", { timeout: 30_000 }, () => {
       assert.lengthOf(diffCommands, 2);
       assert.isTrue(diffCommands.some((command) => command.includes("--raw -z --patch")));
       assert.strictEqual(after.count - before.count, 2);
-    }).pipe(Effect.provide(ExecCalls.layer)),
+    }).pipe(Effect.provide(Layer.mergeAll(finiteWatcherLayer(batchEvents), ExecCalls.layer))),
   );
 
   it.effect("matches Git output to watcher paths with dot segments", () =>
@@ -240,11 +245,7 @@ describe("file diff content", { timeout: 30_000 }, () => {
       assert.strictEqual(expected.exitCode, 0, expected.stderr);
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const events = [WatchEvent.Update({ path: "./seed.txt" }), WatchEvent.Update({ path: "other.txt" })];
-      const shipped = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
-        Stream.runCollect,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromIterable(events) })),
-      );
+      const shipped = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(Stream.runCollect);
       const actual = yield* Effect.forEach(shipped, (event) => decodeDiffValue(event.value), {
         concurrency: 1,
       });
@@ -253,7 +254,7 @@ describe("file diff content", { timeout: 30_000 }, () => {
       const diffCommands = (yield* takeAllCalls(calls)).filter(isGitDiffCommand);
       assert.lengthOf(diffCommands, 1);
       assert.include(diffCommands[0], "--raw -z --patch");
-    }).pipe(Effect.provide(ExecCalls.layer)),
+    }).pipe(Effect.provide(Layer.mergeAll(finiteWatcherLayer(dotSegmentEvents), ExecCalls.layer))),
   );
 
   it.effect("preserves external diff output by falling back to per-path commands", () =>
@@ -277,11 +278,10 @@ describe("file diff content", { timeout: 30_000 }, () => {
       yield* writeFile(original, { path: "other.txt", content: "other changed\n" });
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const events = yield* Queue.make<FileSystem.WatchEvent>();
+      const events = yield* WatchEvents;
       const stop = yield* Deferred.make<void>();
       const fiber = yield* watchWorktreeDiffs(sandbox, baseSha, Deferred.await(stop)).pipe(
         Stream.runCollect,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
       yield* yieldToHost();
@@ -308,7 +308,7 @@ describe("file diff content", { timeout: 30_000 }, () => {
       const diffCommands = (yield* takeAllCalls(calls)).filter(isGitDiffCommand);
       assert.lengthOf(diffCommands, 2);
       assert.isFalse(diffCommands.some((command) => command.includes("--raw -z --patch")));
-    }).pipe(Effect.provide(ExecCalls.layer)),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer))),
   );
 
   it.effect("preserves a directory-to-file diff when it shares a batch", () =>
@@ -333,11 +333,10 @@ describe("file diff content", { timeout: 30_000 }, () => {
         }),
       );
       assert.strictEqual(expected.exitCode, 0, expected.stderr);
-      const events = yield* Queue.make<FileSystem.WatchEvent>();
+      const events = yield* WatchEvents;
       const stop = yield* Deferred.make<void>();
       const fiber = yield* watchWorktreeDiffs(original, baseSha, Deferred.await(stop)).pipe(
         Stream.runCollect,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
       yield* yieldToHost();
@@ -356,7 +355,7 @@ describe("file diff content", { timeout: 30_000 }, () => {
       });
       assert.strictEqual(actual.find(({ path }) => path === "tracked")?.diff, boundedDiff(expected.stdout));
       assert.isTrue(actual.some(({ path }) => path === "seed.txt"));
-    }),
+    }).pipe(Effect.provide(WatchEvents.layer)),
   );
 
   it.effect("fingerprints an empty batch diff the same as an empty streamed diff", () =>
