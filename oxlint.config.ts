@@ -3,9 +3,11 @@ import { defineConfig } from "oxlint";
 import f01 from "./configs/lint/areas/f-01.ts";
 import f02 from "./configs/lint/areas/f-02.ts";
 import f03 from "./configs/lint/areas/f-03.ts";
+import f05 from "./configs/lint/areas/f-05.ts";
 import f07 from "./configs/lint/areas/f-07.ts";
 import f08 from "./configs/lint/areas/f-08.ts";
 import f09 from "./configs/lint/areas/f-09.ts";
+import f11 from "./configs/lint/areas/f-11.ts";
 import f12 from "./configs/lint/areas/f-12.ts";
 import f19 from "./configs/lint/areas/f-19.ts";
 import f20 from "./configs/lint/areas/f-20.ts";
@@ -129,6 +131,8 @@ export default defineConfig({
         "apps/desktop/src/main/engine-supervisor-restart.test.ts",
         "apps/desktop/src/main/engine-supervisor-start.test.ts",
         "apps/desktop/src/main/engine-supervisor-stop.test.ts",
+        "apps/desktop/src/main/ipc-fixtures.ts",
+        "apps/desktop/src/main/ipc-profiling.test.ts",
         "apps/desktop/src/main/ipc.test.ts",
         "apps/desktop/src/main/quit.test.ts",
         "apps/desktop/src/main/window.test.ts",
@@ -180,9 +184,11 @@ export default defineConfig({
     f01,
     f02,
     f03,
+    f05,
     f07,
     f08,
     f09,
+    f11,
     f12,
     f19,
     f20,
