@@ -48,6 +48,7 @@ import {
   triggerId,
   ungatedWorkspace,
   workflowService,
+  observationServicesLayer,
 } from "./trigger-observation-fixtures";
 import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
 import { SourceFailure, TriggerSources } from "./trigger-source";
@@ -63,6 +64,7 @@ describe("TriggerObservation", () => {
       const scripted = yield* makeScriptedSource("clock", clockEntries);
       const bus = yield* makeDaemonEventBus;
       const observation = yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [scripted.source]),
@@ -189,6 +191,7 @@ describe("TriggerObservation", () => {
         new SourceFailure({ source: "clock", message: "wait", ...failure }),
       );
       const observation = yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [failing]),
@@ -250,6 +253,7 @@ describe("TriggerObservation", () => {
       const sourceRevision = yield* Ref.make<string | null>(null);
       const bus = yield* makeDaemonEventBus;
       yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [tracker]),
@@ -287,6 +291,7 @@ describe("TriggerObservation", () => {
         }),
       );
       yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [blocked]),
@@ -325,6 +330,7 @@ describe("TriggerObservation", () => {
       const bus = yield* makeDaemonEventBus;
       const tracker = yield* makeEmptyIssueTracker;
       const observation = yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [scripted.source]),

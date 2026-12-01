@@ -5,6 +5,7 @@ import {
   WorkflowActionOrigin,
   WorkflowActionPlanStep,
   WorkflowDocument,
+  WorkflowWorkspaceSelection,
 } from "@cogwork/contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, describe, it } from "@effect/vitest";
@@ -21,7 +22,11 @@ import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { RunLedger } from "./run-ledger";
 import { emptyService as emptySourceControl, SourceControlProvider } from "./source-control";
 import { temporaryControlStoreLayer } from "./testing/temporary-control-store";
-import { buildWorkflowActionPlan, executeWorkflowActionPlan } from "./workflow-action-plan";
+import {
+  buildWorkflowActionPlan,
+  executeWorkflowActionPlan,
+  WorkflowActionPlanExecution,
+} from "./workflow-action-plan";
 import {
   ActionPlanProbe,
   admission,
@@ -82,7 +87,7 @@ describe("Workflow action plan", () => {
       } as const;
       const document = WorkflowDocument.make({
         name: "Review",
-        workspaces: { _tag: "Every" },
+        workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
         triggers: [],
         operations: [reviewOperation],
       });
@@ -136,10 +141,9 @@ describe("Workflow action plan", () => {
 
       assert.isTrue(Result.isSuccess(built));
       if (Result.isSuccess(built)) {
-        assert.deepInclude(built.success.steps[0]?.target, {
-          _tag: "NamedPullRequest",
-          headSha: "abc123",
-        });
+        const target = built.success.steps[0]?.target;
+        assert.strictEqual(target?._tag, "NamedPullRequest");
+        assert.deepInclude(target, { headSha: "abc123" });
       }
       assert.isTrue(Result.isFailure(rejected));
       if (Result.isFailure(rejected)) assert.include(rejected.failure.message, "src/review.ts:99");
@@ -201,7 +205,7 @@ describe("Workflow action plan", () => {
       yield* (yield* WorkflowActionPlanStore).create(initial);
       const result = yield* executeWorkflowActionPlan(initial, admission);
 
-      assert.deepStrictEqual(result, { _tag: "Complete", handOff: null });
+      assert.deepStrictEqual(result, WorkflowActionPlanExecution.Complete({ handOff: null }));
       assert.isEmpty(yield* Ref.get(probe.pushOrigins));
     }).pipe(Effect.provide(pullRequestWrites({ branchAhead: false })), Effect.scoped);
   });
@@ -254,7 +258,7 @@ describe("Workflow action plan", () => {
 
       const result = yield* executeWorkflowActionPlan(initial, admission);
 
-      assert.deepStrictEqual(result, { _tag: "Complete", handOff: null });
+      assert.deepStrictEqual(result, WorkflowActionPlanExecution.Complete({ handOff: null }));
       assert.deepStrictEqual(
         (yield* artifacts.byLineage(admission.lineage.root)).map(({ kind, origin }) => ({
           kind,
@@ -292,7 +296,7 @@ describe("Workflow action plan", () => {
     } as const;
     const document = WorkflowDocument.make({
       name: "Implement",
-      workspaces: { _tag: "Every" },
+      workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
       triggers: [],
       operations: [openOperation],
     });
@@ -400,7 +404,7 @@ describe("Workflow action plan", () => {
       });
       yield* (yield* WorkflowActionPlanStore).create(initial);
       const result = yield* executeWorkflowActionPlan(initial, admission);
-      assert.deepStrictEqual(result, { _tag: "Complete", handOff: null });
+      assert.deepStrictEqual(result, WorkflowActionPlanExecution.Complete({ handOff: null }));
       assert.deepStrictEqual(yield* Ref.get((yield* ActionPlanProbe).calls), [
         "push:811-open-the-pull-request",
         "open:811-open-the-pull-request->main",

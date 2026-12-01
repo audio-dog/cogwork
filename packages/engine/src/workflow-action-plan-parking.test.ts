@@ -1,4 +1,5 @@
 import {
+  ParkReason,
   WorkflowActionPlan,
   WorkflowActionPlanStep,
   WorkflowActionTarget,
@@ -12,7 +13,7 @@ import * as Struct from "effect/Struct";
 
 import { Coordination } from "./coordination";
 import { TriggerObservationStore } from "./trigger-observation-store";
-import { executeWorkflowActionPlan } from "./workflow-action-plan";
+import { executeWorkflowActionPlan, WorkflowActionPlanExecution } from "./workflow-action-plan";
 import {
   ActionPlanProbe,
   admission,
@@ -48,7 +49,7 @@ describe("Workflow action plan", () => {
 
       const result = yield* executeWorkflowActionPlan(withdrawing, admission);
 
-      assert.deepStrictEqual(result, { _tag: "Complete", handOff: null });
+      assert.deepStrictEqual(result, WorkflowActionPlanExecution.Complete({ handOff: null }));
       assert.isEmpty(yield* store.list);
       assert.isEmpty(yield* observationStore.admissions);
       assert.strictEqual(yield* Ref.get(probe.barrier), 100);
@@ -65,7 +66,7 @@ describe("Workflow action plan", () => {
 
       const result = yield* executeWorkflowActionPlan(initial, admission);
 
-      assert.deepStrictEqual(result, { _tag: "Complete", handOff: null });
+      assert.deepStrictEqual(result, WorkflowActionPlanExecution.Complete({ handOff: null }));
     }).pipe(Effect.provide(requirements)),
   );
 
@@ -123,11 +124,9 @@ describe("Workflow action plan", () => {
         assert.deepStrictEqual(yield* writes, expectedWrites);
         assert.deepInclude(afterFirst?.steps[0], { status: "pending", failures: 1 });
         assert.deepInclude(saved?.steps[0], { status: "failed", failures: 3 });
-        assert.deepInclude((yield* Ref.get(probe.parks))[0]?.reason, {
-          _tag: "WriteFailed",
-          step: initial.steps[0]?.entry,
-          error,
-        });
+        const reason = (yield* Ref.get(probe.parks))[0]?.reason;
+        assert.strictEqual(reason?._tag, "WriteFailed");
+        assert.deepInclude(reason, { step: initial.steps[0]?.entry, error });
       }).pipe(Effect.provide(environment), Effect.scoped),
   );
 
@@ -263,11 +262,13 @@ describe("Workflow action plan", () => {
 
       assert.strictEqual(result._tag, "Parked");
       assert.isEmpty(yield* Ref.get(probe.calls));
-      assert.deepInclude((yield* Ref.get(probe.parks))[0]?.reason, {
-        _tag: "WriteFailed",
-        step: "github.add-label",
-        error: "Action github.add-label has an invalid target",
-      });
+      assert.deepStrictEqual(
+        (yield* Ref.get(probe.parks))[0]?.reason,
+        ParkReason.cases.WriteFailed.make({
+          step: "github.add-label",
+          error: "Action github.add-label has an invalid target",
+        }),
+      );
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 });

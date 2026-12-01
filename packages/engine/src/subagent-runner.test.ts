@@ -6,7 +6,7 @@ import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 
 import {
-  makeSubagentFeed,
+  openSubagentFeed,
   mergeSubagentFeed,
   type SubagentRunner,
   type SubagentTask,
@@ -35,7 +35,7 @@ const parentRun = (calls: ReadonlyArray<SubagentCall>, runner: SubagentRunner) =
     const parent = scriptedAdapter("parent", (options) =>
       hasToolResults(options) ? textTurn('{"outcome":"done"}', 1) : subagentCallTurn(calls, 1),
     );
-    const feed = yield* makeSubagentFeed;
+    const feed = yield* openSubagentFeed;
     const projection = subagentProjection(
       [reviewer],
       { runId: "run-884", threadId: "thread-884", tools: [] },
@@ -186,7 +186,7 @@ describe("subagent runner", () => {
         { runId: "run-884", threadId: "thread-884", tools: [reviewTool] },
         () => ({ adapter: child, model: "child" }),
         { tools: [], middleware: [] },
-        yield* makeSubagentFeed,
+        yield* openSubagentFeed,
       );
 
       assert.deepStrictEqual(projection.tools, []);
@@ -203,7 +203,7 @@ describe("mergeSubagentFeed", () => {
 
   it.effect("holds RUN_FINISHED until every child event in the feed has gone out", () =>
     Effect.gen(function* () {
-      const feed = yield* makeSubagentFeed;
+      const feed = yield* openSubagentFeed;
       const childEvents: ReadonlyArray<AgUiEvent> = [
         { type: "SUBAGENT_STARTED", subagentRunId: "child-1" },
         { type: "TEXT_MESSAGE_CONTENT", messageId: "m2", delta: "child text", subagentRunId: "child-1" },

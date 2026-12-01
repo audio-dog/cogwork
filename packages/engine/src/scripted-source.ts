@@ -1,3 +1,4 @@
+import { WorkflowAvailability } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as PubSub from "effect/PubSub";
@@ -27,7 +28,7 @@ export const makeScriptedSource = (id: TriggerSourceId, entries: TriggerSource["
     const source: TriggerSource = {
       id,
       entries,
-      availability: () => Effect.succeed({ _tag: "Available" }),
+      availability: () => Effect.succeed(WorkflowAvailability.cases.Available.make({})),
       observe: (next) =>
         (next.length === 0 ? Stream.empty : Stream.fromPubSubTake(signals)).pipe(
           Stream.onStart(Ref.set(subscriptions, next)),
