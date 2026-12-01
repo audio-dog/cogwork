@@ -1,0 +1,81 @@
+apps/cli/src/commands.ts
+  s_287408123df056::t_f07ed55bcb3f7b 22,26,36
+apps/cli/src/credentials.ts
+  s_287408123df056::t_edefa2b1512d16 204-208,214
+apps/cli/src/hand-back-command.ts
+  s_287408123df056::t_b5ab6d53645688 42,55-56
+apps/cli/src/ledger.test.ts
+  s_287408123df056::t_68d7183948ea4f 228-231,248-250
+apps/cli/src/ledger.ts
+  s_287408123df056::t_c8389f605a165c 102
+apps/cli/src/performance-health.ts
+  s_287408123df056::t_108aa70a99cc8e 73-74,80-81
+apps/cli/src/platform.ts
+  s_287408123df056::t_66a3e3bd7713ad 213-214
+apps/cli/src/login.test.ts
+  s_3c3e7f71810635::t_7f292092446490 45-47,50-51
+apps/cli/src/process-profile-ipc.ts
+  s_378e466794c6c5::t_4b48237fbdcec0 46-48,55,95,177-179,181,185
+apps/cli/src/rpc.test.ts
+  s_3c3e7f71810635::t_ce221521d588ea 38
+apps/cli/src/rpc.ts
+  s_3c3e7f71810635::t_8a79ab9284de71 221-222,244-251
+apps/cli/src/slack-login.test.ts
+  s_378e466794c6c5::t_c6edd0e69bf03e 59
+apps/cli/src/slack-login.ts
+  s_3c3e7f71810635::t_1acad390d21cc2 13,136,138-145,148
+apps/cli/src/telemetry-store.ts
+  s_3c3e7f71810635::t_62d82c7dc0c7e4 169,182-184,223-224,280,284
+apps/cli/src/watch.test.ts
+  s_378e466794c6c5::t_9723040880a2e2 9-10,214-217,255,265,298
+apps/cli/src/watch.ts
+  s_3c3e7f71810635::t_4a46629d3cdfb8 34-35,37-38,206-208
+apps/cli/src/workflow-commands.ts
+  s_3c3e7f71810635::t_9272677e07ec18 49-50
+configs/lint/areas/d-01.ts
+  s_555817fe661631::t_fe26b65a3d2183 1-29
+configs/lint/oxlint/anti-slop.ts
+  s_555817fe661631::t_3bc7c1dc18c35d 5,61
+oxlint.config.ts
+  s_555817fe661631::t_03c924d147af88 13,166
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b06158b2e3aa00745ee11ed97f2c3eb0e98fe884",
+  "prompts": {},
+  "sessions": {
+    "s_287408123df056": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "0f62d829-6f7b-4736-af38-77319dfa7e2a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_378e466794c6c5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ada8c93808abc6131",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3c3e7f71810635": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "da82afc3-170c-4e89-8a01-568d714655d9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_555817fe661631": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1fcb45f-04a3-4fda-8023-87b058c80f8d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
