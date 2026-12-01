@@ -49,16 +49,13 @@ const providerKey = (provider: string, key: string): CredentialStore.StoredProvi
 
 const tokenEndpoint: typeof globalThis.fetch = () =>
   Promise.resolve(
-    new Response(
-      JSON.stringify({
-        access_token: "rotated-token",
-        token_type: "Bearer",
-        expires_in: 86_400,
-        scope: "read write",
-        refresh_token: "rotated-refresh",
-      }),
-      { status: 200, headers: { "content-type": "application/json" } },
-    ),
+    Response.json({
+      access_token: "rotated-token",
+      token_type: "Bearer",
+      expires_in: 86_400,
+      scope: "read write",
+      refresh_token: "rotated-refresh",
+    }),
   );
 
 const onDisk = <A, E>(
@@ -254,10 +251,13 @@ describe("file-backed credential store", () => {
         const linearId = connectionIdOf("linear", "acme");
         const granolaId = connectionIdOf("granola", "person@example.com");
 
-        yield* Effect.forEach([linearId, granolaId], (connectionId) =>
-          save({ _tag: "ApiKey", connectionId, key: Redacted.make("old-key") }).pipe(
-            Effect.andThen(save({ _tag: "Stored", connectionId })),
-          ),
+        yield* Effect.forEach(
+          [linearId, granolaId],
+          (connectionId) =>
+            save({ _tag: "ApiKey", connectionId, key: Redacted.make("old-key") }).pipe(
+              Effect.andThen(save({ _tag: "Stored", connectionId })),
+            ),
+          { concurrency: 1 },
         );
 
         assert.deepStrictEqual(yield* file.loadConnectionCredentials, [
@@ -474,15 +474,12 @@ describe("file-backed credential store", () => {
         const request = new Request(input, init);
         return request.text().then((body) => {
           requests.push(new URLSearchParams(body));
-          return new Response(
-            JSON.stringify({
-              ok: true,
-              access_token: "slack-rotated",
-              refresh_token: "slack-refresh-2",
-              expires_in: 43_200,
-            }),
-            { status: 200, headers: { "content-type": "application/json" } },
-          );
+          return Response.json({
+            ok: true,
+            access_token: "slack-rotated",
+            refresh_token: "slack-refresh-2",
+            expires_in: 43_200,
+          });
         });
       };
       return Effect.gen(function* () {

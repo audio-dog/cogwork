@@ -19,17 +19,11 @@ import * as Stream from "effect/Stream";
 import { profileFdStreams } from "./profile-fd-streams";
 
 const decodeRequest = Schema.decodeUnknownOption(ProcessProfileRequest);
+const decodeRequestLine = Schema.decodeOption(Schema.fromJsonString(ProcessProfileRequest));
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 const daemonProfileTimeout = "110 seconds";
 const maxProfileRequestLineLength = 16_384;
 const processSendTimeout = "5 seconds";
-
-const parseJson = (text: string): unknown => {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return undefined;
-  }
-};
 
 interface ProfileRequestLineState {
   readonly buffer: string;
@@ -54,7 +48,7 @@ const decodeProfileRequestChunk = (state: ProfileRequestLineState, text: string)
     ([current, output], segment) => {
       const line = appendProfileRequestSegment(current, segment);
       if (line.dropping) return [emptyProfileRequestLine, output] as const;
-      const request = decodeRequest(parseJson(line.buffer.replace(/\r$/, "")));
+      const request = decodeRequestLine(line.buffer.replace(/\r$/, ""));
       return [emptyProfileRequestLine, Option.isSome(request) ? [...output, request.value] : output] as const;
     },
     [state, []] as readonly [ProfileRequestLineState, ReadonlyArray<ProcessProfileRequest>],
@@ -144,7 +138,11 @@ const installFdProfileTransport = Effect.fn("ProcessProfileIpc.installFdTranspor
   const responseTransportClosed = yield* Deferred.make<void>();
   const sendResponse = (response: ProcessProfileResponseValue) =>
     Effect.raceFirst(
-      Queue.offer(responseQueue, new TextEncoder().encode(`${JSON.stringify(response)}\n`)).pipe(
+      encodeJson(response).pipe(
+        Effect.mapError((cause) =>
+          ProcessProfileError.make({ operation: "send process profile response", cause }),
+        ),
+        Effect.flatMap((json) => Queue.offer(responseQueue, new TextEncoder().encode(`${json}\n`))),
         Effect.asVoid,
       ),
       Deferred.await(responseTransportClosed).pipe(

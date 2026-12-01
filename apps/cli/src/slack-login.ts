@@ -156,10 +156,10 @@ const decodeGrant = Effect.fn("slack.oauth.decodeGrant")(function* (body: unknow
 
 const execute = <A, R>(effect: Effect.Effect<A, ConnectionFailure, R>, timedOut: string) =>
   effect.pipe(
-    Effect.timeout(requestDeadline),
-    Effect.catchTag("TimeoutError", () =>
-      Effect.fail(failure(`${timedOut} timed out after ${requestDeadline}`)),
-    ),
+    Effect.timeoutOrElse({
+      duration: requestDeadline,
+      orElse: () => Effect.fail(failure(`${timedOut} timed out after ${requestDeadline}`)),
+    }),
   );
 
 const exchange = Effect.fn("slack.oauth.exchange")(function* (
@@ -283,12 +283,13 @@ export const makeTokenRefresh = (client: HttpClient.HttpClient): CredentialStore
             ),
           ),
         ),
-        Effect.timeout(requestDeadline),
-        Effect.catchTag("TimeoutError", () =>
-          Effect.fail(
-            refreshFailure(request.account, `the token endpoint timed out after ${requestDeadline}`),
-          ),
-        ),
+        Effect.timeoutOrElse({
+          duration: requestDeadline,
+          orElse: () =>
+            Effect.fail(
+              refreshFailure(request.account, `the token endpoint timed out after ${requestDeadline}`),
+            ),
+        }),
       );
     const now = yield* Clock.currentTimeMillis;
     return {

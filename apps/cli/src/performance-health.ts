@@ -1,6 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 
 import { type PerformanceHealth, PerformanceMetrics } from "@cogwork/engine";
+import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -26,22 +27,27 @@ const decodePersistedHealthMetric = Schema.decodeUnknownOption(PersistedHealthMe
 
 const readLatestRows = (storePath: string) =>
   Effect.acquireUseRelease(
-    Effect.try(() => new DatabaseSync(storePath, { readOnly: true })),
+    Effect.try({
+      try: () => new DatabaseSync(storePath, { readOnly: true }),
+      catch: (cause) => new Cause.UnknownError(cause, "could not open the telemetry store"),
+    }),
     (database) =>
-      Effect.try(() =>
-        database
-          .prepare(
-            `SELECT timestamp,
+      Effect.try({
+        try: () =>
+          database
+            .prepare(
+              `SELECT timestamp,
                     name,
                     json_extract(attributes, '$.process') AS process,
                     json_extract(state, '$.value') AS value
              FROM metrics
              WHERE timestamp = (SELECT MAX(timestamp) FROM metrics)
                AND name IN (${healthMetricNameList.map(() => "?").join(", ")})`,
-          )
-          .all(...healthMetricNameList)
-          .flatMap((row) => Option.toArray(decodePersistedHealthMetric(row))),
-      ),
+            )
+            .all(...healthMetricNameList)
+            .flatMap((row) => Option.toArray(decodePersistedHealthMetric(row))),
+        catch: (cause) => new Cause.UnknownError(cause, "could not read the telemetry store"),
+      }),
     (database) => Effect.sync(() => database.close()),
   );
 
