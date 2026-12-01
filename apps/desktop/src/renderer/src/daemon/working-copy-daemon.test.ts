@@ -21,12 +21,12 @@ import * as Schema from "effect/Schema";
 import { DaemonAtomRpc } from "./atoms";
 import { layer as productionLayer, WorkingCopyDaemon } from "./working-copy-daemon";
 
-const workflowId = Schema.decodeUnknownSync(WorkflowId)("workflow-1");
+const workflowId = WorkflowId.make("workflow-1");
 
 const reply: WorkflowRecord = {
   id: workflowId,
-  principal: Schema.decodeUnknownSync(PrincipalId)("person"),
-  workingCopy: Schema.decodeUnknownSync(WorkflowDocument)({
+  principal: PrincipalId.make("person"),
+  workingCopy: WorkflowDocument.make({
     name: "Triage",
     workspaces: { _tag: "Every" },
     triggers: [],
@@ -41,29 +41,26 @@ const reply: WorkflowRecord = {
 };
 
 class SentRequests extends Context.Service<SentRequests, Ref.Ref<ReadonlyArray<RequestEncoded>>>()(
-  "@cogwork/desktop/daemon/working-copy-daemon.test/SentRequests",
+  "@cogwork/desktop/renderer/src/daemon/working-copy-daemon.test/SentRequests",
 ) {}
-
-const encodeReply = Schema.encodeSync(Schema.toCodecJson(WorkflowRecord));
-
-const staleRefusal = Schema.encodeSync(Schema.toCodecJson(WorkflowPublishRefused))(
-  new WorkflowPublishRefused({
-    reason: "stale-revision",
-    expectedRevision: 2,
-    actualRevision: 3,
-    diagnostics: [],
-  }),
-);
-
-const exitFor = (tag: string) =>
-  tag === "PublishWorkflow"
-    ? { _tag: "Failure" as const, cause: [{ _tag: "Fail" as const, error: staleRefusal }] }
-    : { _tag: "Success" as const, value: encodeReply(reply) };
 
 const memoryProtocol = Layer.effect(RpcClient.Protocol)(
   Effect.gen(function* () {
     const sent = yield* SentRequests;
     const { codecFor } = yield* RpcSerialization.RpcSerialization;
+    const success = {
+      _tag: "Success" as const,
+      value: yield* Schema.encodeEffect(Schema.toCodecJson(WorkflowRecord))(reply),
+    };
+    const staleRefusal = yield* Schema.encodeEffect(Schema.toCodecJson(WorkflowPublishRefused))(
+      new WorkflowPublishRefused({
+        reason: "stale-revision",
+        expectedRevision: 2,
+        actualRevision: 3,
+        diagnostics: [],
+      }),
+    );
+    const failure = { _tag: "Failure" as const, cause: [{ _tag: "Fail" as const, error: staleRefusal }] };
     return yield* RpcClient.Protocol.make((write) =>
       Effect.succeed({
         send: (clientId, request) =>
@@ -73,7 +70,7 @@ const memoryProtocol = Layer.effect(RpcClient.Protocol)(
                   write(clientId, {
                     _tag: "Exit",
                     requestId: request.id,
-                    exit: exitFor(request.tag),
+                    exit: request.tag === "PublishWorkflow" ? failure : success,
                   }),
                 ),
               )
