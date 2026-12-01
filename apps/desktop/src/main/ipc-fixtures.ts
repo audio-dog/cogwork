@@ -29,10 +29,11 @@ export const supervisor: EngineSupervisorService = {
 
 export const windowPreferences = {
   get: () => ({ closeToHide: true, profiling: false }),
-  set: (preferences: { readonly closeToHide?: boolean; readonly profiling?: boolean }) => ({
-    closeToHide: preferences.closeToHide ?? true,
-    profiling: preferences.profiling ?? false,
-  }),
+  set: (preferences: { readonly closeToHide?: boolean; readonly profiling?: boolean }) =>
+    Effect.succeed({
+      closeToHide: preferences.closeToHide ?? true,
+      profiling: preferences.profiling ?? false,
+    }),
 };
 
 const captureMainProfile = () => Effect.succeed("/diagnostics/main.heapsnapshot");

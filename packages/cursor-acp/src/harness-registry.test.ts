@@ -1,4 +1,4 @@
-import { RunPlan } from "@cogwork/contracts";
+import { HarnessCatalogChoice, RunPlan } from "@cogwork/contracts";
 import { Harness } from "@cogwork/engine";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import { assert, describe, it } from "@effect/vitest";
@@ -38,7 +38,10 @@ describe("Cursor Harness registry", { timeout: 30_000 }, () => {
 
     assert.isNotNull(catalog);
     if (!catalog) return;
-    assert.deepStrictEqual(catalog.models, cursorCatalog.models);
+    assert.deepStrictEqual(
+      catalog.models,
+      cursorCatalog.models.map((model) => HarnessCatalogChoice.make(model)),
+    );
     assert.isTrue(catalog.models.some(({ options }) => options?.some(({ id }) => id === "effort")));
     assert.strictEqual(catalog.generatedAgainst, cursorCatalog.generatedAgainst);
     assert.deepStrictEqual(catalog.rawModelIds, cursorCatalog.rawModelIds);

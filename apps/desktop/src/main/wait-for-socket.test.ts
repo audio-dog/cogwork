@@ -1,63 +1,36 @@
-import { mkdtempSync, rmSync } from "node:fs";
-import * as net from "node:net";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-
-import { assert, describe, expect, it } from "@effect/vitest";
+import * as NodeServices from "@effect/platform-node/NodeServices";
+import { assert, describe, it } from "@effect/vitest";
 import { Effect, Fiber } from "effect";
 import { TestClock } from "effect/testing";
 
+import { listen, socketInTempDir } from "./socket-fixtures";
 import { waitForDaemonListening } from "./wait-for-socket";
 
-const withTempDir = async (run: (dir: string) => Promise<void>) => {
-  const dir = mkdtempSync(join(tmpdir(), "cf-ready-"));
-  try {
-    await run(dir);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-};
-
-const listen = async (socketPath: string) => {
-  const server = net.createServer();
-  await new Promise<void>((resolve) => server.listen(socketPath, resolve));
-  return server;
-};
-
-const close = (server: net.Server) => new Promise<void>((resolve) => server.close(() => resolve()));
-
 describe("waitForDaemonListening", () => {
-  it("resolves true when the socket is already listening", () =>
-    withTempDir(async (dir) => {
-      const server = await listen(join(dir, "live.sock"));
-      try {
-        expect(await Effect.runPromise(waitForDaemonListening(join(dir, "live.sock")))).toBe(true);
-      } finally {
-        await close(server);
-      }
-    }));
+  it.live("resolves true when the socket is already listening", () =>
+    Effect.gen(function* () {
+      const socketPath = yield* socketInTempDir("live.sock");
+      yield* listen(socketPath);
 
-  it("resolves once a server binds the socket after the wait begins", () =>
-    withTempDir(async (dir) => {
-      const socketPath = join(dir, "late.sock");
-      const [listening, server] = await Promise.all([
-        Effect.runPromise(waitForDaemonListening(socketPath)),
-        listen(socketPath),
-      ]);
-      try {
-        expect(listening).toBe(true);
-      } finally {
-        await close(server);
-      }
-    }));
+      assert.isTrue(yield* waitForDaemonListening(socketPath));
+    }).pipe(Effect.provide(NodeServices.layer)),
+  );
+
+  it.live("resolves once a server binds the socket after the wait begins", () =>
+    Effect.gen(function* () {
+      const socketPath = yield* socketInTempDir("late.sock");
+      const [listening] = yield* Effect.all([waitForDaemonListening(socketPath), listen(socketPath)], {
+        concurrency: "unbounded",
+      });
+
+      assert.isTrue(listening);
+    }).pipe(Effect.provide(NodeServices.layer)),
+  );
 
   it.effect("fails with a typed timeout when the socket never listens", () =>
     Effect.gen(function* () {
-      const dir = yield* Effect.acquireRelease(
-        Effect.sync(() => mkdtempSync(join(tmpdir(), "cf-ready-"))),
-        (path) => Effect.sync(() => rmSync(path, { recursive: true, force: true })),
-      );
-      const waiting = yield* Effect.forkChild(waitForDaemonListening(join(dir, "never.sock")));
+      const socketPath = yield* socketInTempDir("never.sock");
+      const waiting = yield* Effect.forkChild(waitForDaemonListening(socketPath));
       yield* Effect.yieldNow;
       yield* TestClock.adjust("10 seconds");
 
@@ -65,6 +38,6 @@ describe("waitForDaemonListening", () => {
 
       assert.strictEqual(error._tag, "DaemonReachabilityError");
       assert.strictEqual(error.deadline, "10 seconds");
-    }),
+    }).pipe(Effect.provide(NodeServices.layer)),
   );
 });

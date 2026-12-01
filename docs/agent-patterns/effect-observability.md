@@ -126,12 +126,11 @@ Either way the rule from the ai-docs holds: provide the observability layer at t
 
 ## Sources
 
-- `.repos/effect/packages/effect/src/Effect.ts`: `annotateLogs`, `annotateSpans`, `annotateCurrentSpan`, `linkSpans`, `withSpan` (`root` option), and `Effect.fn`'s span-options argument.
-- `.repos/effect/packages/effect/src/Metric.ts`: `counter`, `gauge`, `timer`, `update`, `withAttributes`.
-- `.repos/effect/packages/effect/src/References.ts`: `MinimumLogLevel`, `TracerEnabled`, `TracerTimingEnabled`.
-- `.repos/effect/packages/effect/src/Logger.ts`: `formatStructured` carries `annotations` and `spans` as first-class fields.
-- `.repos/effect/ai-docs/src/08_observability/10_logging.ts` and `20_otlp-tracing.ts`: annotate-at-the-pipe-tail, `References.MinimumLogLevel`, and the provide-observability-last rule.
-- `.agents/skills/effect-ts/references/guide-observability.md`.
+- `node_modules/effect/src/Effect.ts`: `annotateLogs`, `annotateSpans`, `annotateCurrentSpan`, `linkSpans`, `withSpan` (`root` option), and `Effect.fn`'s span-options argument.
+- `node_modules/effect/src/Metric.ts`: `counter`, `gauge`, `timer`, `update`, `withAttributes`.
+- `node_modules/effect/src/References.ts`: `MinimumLogLevel`, `TracerEnabled`, `TracerTimingEnabled`.
+- `node_modules/effect/src/Logger.ts`: `formatStructured` carries `annotations` and `spans` as first-class fields.
+- `node_modules/effect/ai-docs/src/08_observability/10_logging.ts` and `20_otlp-tracing.ts`: annotate-at-the-pipe-tail, `References.MinimumLogLevel`, and the provide-observability-last rule.
 - `packages/engine/src/scheduler.ts`: the forked job's correlation annotation — the in-repo
   exemplar, with `worktree-maintenance.ts` annotating each Workspace the same way.
 - `packages/engine/src/scheduler.ts`: metrics defined next to the suppressed logs

@@ -27,6 +27,14 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { DaemonEventBus, type DaemonEventBusService } from "./daemon-event-bus";
+import {
+  eventsForRun,
+  eventsForSession,
+  type MemoryEvents,
+  summarize,
+  summarizeRunning,
+  summaryOf,
+} from "./run-ledger-memory-events";
 import { freezeRunPlan } from "./run-plan";
 
 export interface RunUpdate {
@@ -50,11 +58,14 @@ const RunLedgerErrorOperation = Schema.Literals([
   deleteItemRunsOperation,
 ]);
 
-export class RunLedgerError extends Schema.TaggedError<RunLedgerError>()("RunLedgerError", {
-  operation: RunLedgerErrorOperation,
-  message: Schema.String,
-  retryable: Schema.Boolean,
-}) {}
+export class RunLedgerError extends Schema.TaggedError<RunLedgerError, { readonly brand: unique symbol }>()(
+  "RunLedgerError",
+  {
+    operation: RunLedgerErrorOperation,
+    message: Schema.String,
+    retryable: Schema.Boolean,
+  },
+) {}
 
 const acceptRunError = (message: string) =>
   Effect.fail(RunLedgerError.make({ operation: acceptRunOperation, message, retryable: false }));
@@ -157,40 +168,10 @@ export const logRunEventAppended = (event: RunEvent) =>
 export const logRunSettled = (status: RunRecord["status"]) => Effect.logInfo("settled Run", { status });
 
 export const logRunsSettled = (runIds: ReadonlyArray<RunId>, status: RunRecord["status"]) =>
-  Effect.forEach(runIds, () => logRunSettled(status), { discard: true });
+  Effect.forEach(runIds, () => logRunSettled(status), { discard: true, concurrency: 1 });
 
 export const logRunUpdateRefused = (requested: RunRecord["status"]) =>
   Effect.logWarning("refused a status change to a Run that is not running", { requested });
-
-type MemoryEvents = ReadonlyMap<RunId, ReadonlyArray<RunEvent>>;
-
-const eventCountOf = (events: MemoryEvents, runId: RunId) => events.get(runId)?.length ?? 0;
-
-const summaryOf =
-  (events: MemoryEvents) =>
-  (run: RunRecord): RunSummary => ({
-    ...run,
-    eventCount: eventCountOf(events, run.id),
-    eventsPrunedAtMillis: null,
-  });
-
-const summarize = (
-  runs: ReadonlyArray<RunRecord>,
-  events: MemoryEvents,
-  limit: number,
-): ReadonlyArray<RunSummary> =>
-  [...runs]
-    .sort((a, b) => b.startedAtMillis - a.startedAtMillis)
-    .slice(0, limit)
-    .map(summaryOf(events));
-
-const summarizeRunning = (runs: ReadonlyArray<RunRecord>, events: MemoryEvents) =>
-  [...runs]
-    .filter((run) => run.status === "running")
-    .sort((a, b) => b.startedAtMillis - a.startedAtMillis)
-    .map(summaryOf(events));
-
-const eventsForRun = (events: MemoryEvents, runId: RunId) => events.get(runId) ?? [];
 
 interface EventPageState {
   readonly events: ReadonlyArray<RunEvent>;
@@ -212,16 +193,6 @@ const eventPageAt = (events: ReadonlyArray<RunEvent>, index: number) =>
 
 const nextPageIndex = (index: number, page: ReadonlyArray<RunEvent>) =>
   page.length === 0 ? Option.none<number>() : Option.some(index + page.length);
-
-const eventsForSession = (
-  runs: ReadonlyArray<RunRecord>,
-  events: MemoryEvents,
-  session: SessionId,
-): ReadonlyArray<RunEvent> =>
-  [...runs]
-    .filter((run) => run.session === session)
-    .sort((a, b) => a.startedAtMillis - b.startedAtMillis)
-    .flatMap((run) => eventsForRun(events, run.id));
 
 const withoutKeys = <K, V>(map: ReadonlyMap<K, V>, keys: ReadonlySet<K>) =>
   new Map([...map].filter(([key]) => !keys.has(key)));
@@ -293,7 +264,7 @@ export const makeMemory = Effect.gen(function* () {
     acceptRun: (record: RunRecord, plan: RunPlan) =>
       Effect.uninterruptible(acceptRun(record, plan)).pipe(Effect.asVoid),
     getRunPlan: (runId: RunId) =>
-      Effect.all([Ref.get(runsRef), Ref.get(plansRef)]).pipe(
+      Effect.all([Ref.get(runsRef), Ref.get(plansRef)], { concurrency: 1 }).pipe(
         Effect.map(([runs, plans]) =>
           runs.some((run) => run.id === runId) ? (plans.get(runId) ?? null) : null,
         ),
@@ -362,7 +333,7 @@ export const makeMemory = Effect.gen(function* () {
           null,
       ),
     sessionEvents: (session: SessionId) =>
-      Effect.all([Ref.get(runsRef), Ref.get(eventsRef)]).pipe(
+      Effect.all([Ref.get(runsRef), Ref.get(eventsRef)], { concurrency: 1 }).pipe(
         Effect.map(([runs, events]) => eventsForSession(runs, events, session)),
       ),
     closeRunning: Effect.fn("RunLedger.closeRunning")(function* (
@@ -379,7 +350,7 @@ export const makeMemory = Effect.gen(function* () {
       return runIds;
     }),
     latestRunByBranch: (workspace: WorkspaceId, branch: BranchName) =>
-      Effect.all([Ref.get(runsRef), Ref.get(sessionsRef)]).pipe(
+      Effect.all([Ref.get(runsRef), Ref.get(sessionsRef)], { concurrency: 1 }).pipe(
         Effect.map(([runs, sessions]) =>
           latestRunWhere(
             runs,
@@ -403,16 +374,16 @@ export const makeMemory = Effect.gen(function* () {
     resolveWatchTarget: (workItem: WorkItemId) =>
       Effect.map(Ref.get(runsRef), (runs) => resolveWatchTargetFrom(runs, workItem)),
     listRuns: (limit: number) =>
-      Effect.all([Ref.get(runsRef), Ref.get(eventsRef)]).pipe(
+      Effect.all([Ref.get(runsRef), Ref.get(eventsRef)], { concurrency: 1 }).pipe(
         Effect.map(([runs, events]) => summarize(runs, events, limit)),
       ),
-    runningRuns: Effect.all([Ref.get(runsRef), Ref.get(eventsRef)]).pipe(
+    runningRuns: Effect.all([Ref.get(runsRef), Ref.get(eventsRef)], { concurrency: 1 }).pipe(
       Effect.map(([runs, events]) => summarizeRunning(runs, events)),
     ),
     getRun: (runId: RunId) =>
       Effect.map(Ref.get(runsRef), (runs) => runs.find((run) => run.id === runId) ?? null),
     getRunSummary: (runId: RunId) =>
-      Effect.all([Ref.get(runsRef), Ref.get(eventsRef)]).pipe(
+      Effect.all([Ref.get(runsRef), Ref.get(eventsRef)], { concurrency: 1 }).pipe(
         Effect.map(([runs, events]) => {
           const run = runs.find((candidate) => candidate.id === runId);
           return run ? summaryOf(events)(run) : null;
@@ -455,7 +426,7 @@ export class CoreRunLedger extends Context.Service<CoreRunLedger, CoreRunLedgerS
 const makeRunLedgerService = (core: CoreRunLedgerService, bus: DaemonEventBusService) => {
   const { getRunSummary, ...ledger } = core;
   const history = Effect.fn("RunLedger.history")((runId: RunId) =>
-    Effect.all([ledger.events(runId).pipe(Stream.runCollect), getRunSummary(runId)]).pipe(
+    Effect.all([ledger.events(runId).pipe(Stream.runCollect), getRunSummary(runId)], { concurrency: 1 }).pipe(
       Effect.map(([events, run]) => ({
         events,
         eventsPrunedAtMillis: run?.eventsPrunedAtMillis ?? null,
@@ -467,7 +438,8 @@ const makeRunLedgerService = (core: CoreRunLedgerService, bus: DaemonEventBusSer
     if (run === null) return;
     yield* bus.publishRun(run);
   });
-  const publishAll = (runIds: ReadonlyArray<RunId>) => Effect.forEach(runIds, publish, { discard: true });
+  const publishAll = (runIds: ReadonlyArray<RunId>) =>
+    Effect.forEach(runIds, publish, { discard: true, concurrency: 1 });
   return {
     ...ledger,
     history,

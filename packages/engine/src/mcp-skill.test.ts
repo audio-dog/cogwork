@@ -10,7 +10,7 @@ import { credentialAccountFor } from "./linear/account";
 import { make } from "./mcp-skill";
 
 const config = (over: Partial<typeof WorkspaceConfig.Encoded>) =>
-  Schema.decodeSync(WorkspaceConfig)({
+  Schema.decodeEffect(WorkspaceConfig)({
     id: "lin",
     displayName: "lin",
     checkoutPath: "/repos/lin",
@@ -35,7 +35,7 @@ const minted: Credential = {
 
 const storeStub = (calls: Ref.Ref<ReadonlyArray<string>>): CredentialStoreService => ({
   resolveSource: () => Effect.die("unexpected credential source resolution"),
-  bearerToken: (account) => Ref.update(calls, (xs) => [...xs, account.key]).pipe(Effect.map(() => minted)),
+  bearerToken: (account) => Ref.update(calls, (xs) => [...xs, account.key]).pipe(Effect.as(minted)),
   persist: () => Effect.void,
   invalidate: () => Effect.void,
   providerKey: (account) =>
@@ -51,22 +51,32 @@ const storeStub = (calls: Ref.Ref<ReadonlyArray<string>>): CredentialStoreServic
 });
 
 describe("credentialAccountFor", () => {
-  it("derives the Linear account from a Linear workspace, borrowing its client credentials", () => {
-    const account = credentialAccountFor(config({ issueTracker: { type: "linear", teams: ["ENG"] } }));
-    assert.strictEqual(account?.issueTracker, "linear");
-    assert.strictEqual(account?.key, "ENG");
-    assert.strictEqual(account?.tokenEnv, "LINEAR_API_KEY");
-  });
+  it.effect("derives the Linear account from a Linear workspace, borrowing its client credentials", () =>
+    Effect.gen(function* () {
+      const account = credentialAccountFor(
+        yield* config({ issueTracker: { type: "linear", teams: ["ENG"] } }),
+      );
+      assert.strictEqual(account?.issueTracker, "linear");
+      assert.strictEqual(account?.key, "ENG");
+      assert.strictEqual(account?.tokenEnv, "LINEAR_API_KEY");
+    }),
+  );
 
-  it("keys a multi-team workspace by its name so one token covers every team", () => {
-    const account = credentialAccountFor(config({ issueTracker: { type: "linear", teams: ["GRO", "BIL"] } }));
-    assert.strictEqual(account?.key, "lin");
-  });
+  it.effect("keys a multi-team workspace by its name so one token covers every team", () =>
+    Effect.gen(function* () {
+      const account = credentialAccountFor(
+        yield* config({ issueTracker: { type: "linear", teams: ["GRO", "BIL"] } }),
+      );
+      assert.strictEqual(account?.key, "lin");
+    }),
+  );
 
-  it("returns null for a non-Linear workspace", () => {
-    const account = credentialAccountFor(config({ issueTracker: { type: "github" } }));
-    assert.isNull(account);
-  });
+  it.effect("returns null for a non-Linear workspace", () =>
+    Effect.gen(function* () {
+      const account = credentialAccountFor(yield* config({ issueTracker: { type: "github" } }));
+      assert.isNull(account);
+    }),
+  );
 });
 
 describe("McpSkillAssembler.assemble", () => {
@@ -75,7 +85,7 @@ describe("McpSkillAssembler.assemble", () => {
       const calls = yield* Ref.make<ReadonlyArray<string>>([]);
       const assembler = make(storeStub(calls), credentialAccountFor);
       const resolved = yield* assembler.assemble(
-        config({ mcpSkills: [{ name: "linear", endpoint: "https://mcp.linear.app/mcp" }] }),
+        yield* config({ mcpSkills: [{ name: "linear", endpoint: "https://mcp.linear.app/mcp" }] }),
       );
       assert.deepStrictEqual(
         [...resolved],
@@ -96,7 +106,7 @@ describe("McpSkillAssembler.assemble", () => {
     Effect.gen(function* () {
       const calls = yield* Ref.make<ReadonlyArray<string>>([]);
       const assembler = make(storeStub(calls), credentialAccountFor);
-      const [resolved] = yield* assembler.assemble(config({ mcpSkills: [readonlySkill] }));
+      const [resolved] = yield* assembler.assemble(yield* config({ mcpSkills: [readonlySkill] }));
       assert.strictEqual(resolved?.endpoint, "https://mcp.linear.app/mcp/readonly");
       assert.strictEqual(resolved?.bearer ? Redacted.value(resolved.bearer) : null, "minted-token");
       assert.deepStrictEqual(yield* Ref.get(calls), ["ENG"]);
@@ -107,7 +117,7 @@ describe("McpSkillAssembler.assemble", () => {
     Effect.gen(function* () {
       const calls = yield* Ref.make<ReadonlyArray<string>>([]);
       const assembler = make(storeStub(calls), () => null);
-      const [resolved] = yield* assembler.assemble(config({ mcpSkills: [readonlySkill] }));
+      const [resolved] = yield* assembler.assemble(yield* config({ mcpSkills: [readonlySkill] }));
       assert.include(resolved?.unavailableReason ?? "", "no credential account");
       assert.isNull(resolved?.bearer ?? null);
     }),
