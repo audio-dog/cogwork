@@ -16,6 +16,7 @@ import {
   settleDiff,
   withExecProbe,
   yieldToHost,
+  WatchEvent,
 } from "./file-diff-fixtures";
 import { writeFile } from "./owned-tools";
 import { resolveBaseSha, type WorktreeSandbox } from "./sandbox";
@@ -37,14 +38,14 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       yield* yieldToHost();
 
       yield* writeFile(sandbox, { path: "seed.txt", content: "first\n" });
-      yield* Queue.offer(events, { _tag: "Update", path: "seed.txt" });
+      yield* Queue.offer(events, WatchEvent.Update({ path: "seed.txt" }));
       yield* settleDiff(calls);
 
-      yield* Queue.offer(events, { _tag: "Update", path: "seed.txt" });
+      yield* Queue.offer(events, WatchEvent.Update({ path: "seed.txt" }));
       yield* settleDiff(calls);
 
       yield* writeFile(sandbox, { path: "seed.txt", content: "second\n" });
-      yield* Queue.offer(events, { _tag: "Update", path: "seed.txt" });
+      yield* Queue.offer(events, WatchEvent.Update({ path: "seed.txt" }));
       yield* settleDiff(calls);
 
       const shipped = yield* Fiber.join(fiber);
@@ -73,18 +74,18 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       yield* yieldToHost();
 
       yield* writeFile(sandbox, { path: "seed.txt", content: "first\n" });
-      yield* Queue.offer(events, { _tag: "Update", path: "seed.txt" });
+      yield* Queue.offer(events, WatchEvent.Update({ path: "seed.txt" }));
       yield* settleDiff(calls);
       const first = yield* Queue.take(shipped);
 
       yield* writeFile(sandbox, { path: "seed.txt", content: "seed\n" });
-      yield* Queue.offer(events, { _tag: "Update", path: "seed.txt" });
+      yield* Queue.offer(events, WatchEvent.Update({ path: "seed.txt" }));
       yield* settleDiff(calls);
       yield* yieldToHost();
       assert.isTrue(Option.isNone(yield* Queue.poll(shipped)));
 
       yield* writeFile(sandbox, { path: "seed.txt", content: "first\n" });
-      yield* Queue.offer(events, { _tag: "Update", path: "seed.txt" });
+      yield* Queue.offer(events, WatchEvent.Update({ path: "seed.txt" }));
       yield* settleDiff(calls);
       const repeated = yield* Queue.take(shipped);
       yield* Fiber.interrupt(fiber);
@@ -114,11 +115,11 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       yield* yieldToHost();
 
       yield* writeFile(sandbox, { path: "seed.txt", content: `${sharedPrefix}first\n` });
-      yield* Queue.offer(events, { _tag: "Update", path: "seed.txt" });
+      yield* Queue.offer(events, WatchEvent.Update({ path: "seed.txt" }));
       yield* settleDiff(calls);
 
       yield* writeFile(sandbox, { path: "seed.txt", content: `${sharedPrefix}second\n` });
-      yield* Queue.offer(events, { _tag: "Update", path: "seed.txt" });
+      yield* Queue.offer(events, WatchEvent.Update({ path: "seed.txt" }));
       yield* settleDiff(calls);
 
       const shipped = yield* Fiber.join(fiber);
@@ -151,8 +152,8 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
         Effect.forkChild,
       );
       yield* writeFile(sandbox, { path: "watched.txt", content: "hello from a tool\n" });
-      yield* Queue.offer(events, { _tag: "Update", path: "node_modules/dep/index.js" });
-      yield* Queue.offer(events, { _tag: "Update", path: "watched.txt" });
+      yield* Queue.offer(events, WatchEvent.Update({ path: "node_modules/dep/index.js" }));
+      yield* Queue.offer(events, WatchEvent.Update({ path: "watched.txt" }));
       const head = yield* Fiber.join(fiber).pipe(Effect.timeout("15 seconds"));
       if (Option.isNone(head)) return assert.fail("watcher produced no diff event");
       assert.strictEqual(head.value.name, FILE_DIFF_EVENT);
@@ -174,7 +175,7 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
         Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
-      yield* Queue.offer(events, { _tag: "Create", path: "seed.txt" });
+      yield* Queue.offer(events, WatchEvent.Create({ path: "seed.txt" }));
       const head = yield* Fiber.join(fiber).pipe(Effect.timeout("15 seconds"));
       if (Option.isNone(head)) return assert.fail("watcher produced no diff event");
       const value = yield* decodeDiffValue(head.value.value);
@@ -202,7 +203,7 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
         Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
-      yield* Queue.offer(events, { _tag: "Update", path: "seed.txt" });
+      yield* Queue.offer(events, WatchEvent.Update({ path: "seed.txt" }));
       const head = yield* Fiber.join(fiber).pipe(Effect.timeout("15 seconds"));
       if (Option.isNone(head)) return assert.fail("watcher produced no diff event");
       const value = yield* decodeDiffValue(head.value.value);

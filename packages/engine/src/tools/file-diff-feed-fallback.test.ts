@@ -1,6 +1,7 @@
 import { agUiIsFileDiffUnavailableEvent } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -44,6 +45,7 @@ const WatcherFallbackLog = Schema.Struct({
 });
 
 type WatcherSignal = FileSystem.WatchEvent | { readonly _tag: "Fail" };
+const WatcherSignal = Data.taggedEnum<WatcherSignal>();
 
 class WatcherSignals extends Context.Service<WatcherSignals, Queue.Queue<WatcherSignal>>()(
   "@cogwork/engine/tools/file-diff-feed-fallback.test/WatcherSignals",
@@ -59,7 +61,7 @@ function queuedWatcherLayer() {
         watch: () =>
           Stream.fromQueue(signals).pipe(
             Stream.mapEffect((event) =>
-              event._tag === "Fail" ? Effect.fail(watcherFailure()) : Effect.succeed(event),
+              WatcherSignal.$is("Fail")(event) ? Effect.fail(watcherFailure()) : Effect.succeed(event),
             ),
           ),
       }),
@@ -116,7 +118,7 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
         Effect.forkChild,
       );
       yield* writeFile(sandbox, { path: "seed.txt", content: "changed before watcher failure\n" });
-      yield* Queue.offer(watcher, { _tag: "Fail" });
+      yield* Queue.offer(watcher, WatcherSignal.Fail());
 
       const head = yield* awaitTestEffect(Fiber.join(fiber));
       if (Option.isNone(head)) return assert.fail("fallback produced no diff event");
@@ -160,10 +162,10 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
           Stream.runHead,
           Effect.forkChild,
         );
-        yield* Queue.offer(watcher, { _tag: "Update", path: "seed.txt" });
+        yield* Queue.offer(watcher, WatcherSignal.Update({ path: "seed.txt" }));
         yield* settleWhileAdvancingClock(Deferred.await(diffFailed));
         yield* yieldToHost();
-        yield* Queue.offer(watcher, { _tag: "Fail" });
+        yield* Queue.offer(watcher, WatcherSignal.Fail());
 
         const head = yield* settleWhileAdvancingClock(Fiber.join(fiber));
         if (Option.isNone(head)) return assert.fail("fallback produced no diff event");
@@ -290,10 +292,10 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
           Effect.forkChild,
         );
         yield* writeFile(sandbox, { path: "seed.txt", content: "first change\n" });
-        yield* Queue.offer(watcher, { _tag: "Update", path: "seed.txt" });
+        yield* Queue.offer(watcher, WatcherSignal.Update({ path: "seed.txt" }));
         yield* awaitTestEffect(Queue.take(shipped));
         yield* writeFile(sandbox, { path: "seed.txt", content: "seed\n" });
-        yield* Queue.offer(watcher, { _tag: "Fail" });
+        yield* Queue.offer(watcher, WatcherSignal.Fail());
         yield* awaitTestEffect(
           Stream.fromQueue(calls).pipe(
             Stream.filter((command) => command.startsWith("git diff --name-only")),
@@ -346,11 +348,11 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
         Effect.forkChild,
       );
       yield* writeFile(sandbox, { path: "seed.txt", content: "first change\n" });
-      yield* Queue.offer(watcher, { _tag: "Update", path: "seed.txt" });
+      yield* Queue.offer(watcher, WatcherSignal.Update({ path: "seed.txt" }));
       yield* awaitTestEffect(Deferred.await(diffStarted));
       yield* Queue.takeAll(calls);
       yield* writeFile(sandbox, { path: "seed.txt", content: "seed\n" });
-      yield* Queue.offer(watcher, { _tag: "Fail" });
+      yield* Queue.offer(watcher, WatcherSignal.Fail());
       yield* awaitTestEffect(
         Stream.fromQueue(calls).pipe(
           Stream.filter((command) => command.startsWith("git diff --name-only")),

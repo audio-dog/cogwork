@@ -22,6 +22,7 @@ import {
   testProcessSignal,
   withExecProbe,
   yieldToHost,
+  WatchEvent,
 } from "./file-diff-fixtures";
 import {
   boundedDiff,
@@ -178,14 +179,14 @@ describe("file diff content", { timeout: 30_000 }, () => {
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
       const events = [
-        { _tag: "Update", path: "seed.txt" },
-        { _tag: "Create", path: addedPath },
-        { _tag: "Remove", path: "removed.txt" },
-        { _tag: "Update", path: "unchanged.txt" },
-        { _tag: "Update", path: "capped.txt" },
-        { _tag: "Update", path: "seed.txt" },
-        { _tag: "Create", path: "node_modules/ignored.txt" },
-      ] satisfies ReadonlyArray<FileSystem.WatchEvent>;
+        WatchEvent.Update({ path: "seed.txt" }),
+        WatchEvent.Create({ path: addedPath }),
+        WatchEvent.Remove({ path: "removed.txt" }),
+        WatchEvent.Update({ path: "unchanged.txt" }),
+        WatchEvent.Update({ path: "capped.txt" }),
+        WatchEvent.Update({ path: "seed.txt" }),
+        WatchEvent.Create({ path: "node_modules/ignored.txt" }),
+      ];
       const before = yield* Metric.value(fileDiffExecDuration);
       const beforeChildren = yield* Metric.value(fileDiffGitChildren);
       const shipped = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
@@ -239,10 +240,7 @@ describe("file diff content", { timeout: 30_000 }, () => {
       assert.strictEqual(expected.exitCode, 0, expected.stderr);
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const events = [
-        { _tag: "Update", path: "./seed.txt" },
-        { _tag: "Update", path: "other.txt" },
-      ] satisfies ReadonlyArray<FileSystem.WatchEvent>;
+      const events = [WatchEvent.Update({ path: "./seed.txt" }), WatchEvent.Update({ path: "other.txt" })];
       const shipped = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
         Stream.runCollect,
         Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromIterable(events) })),
@@ -288,8 +286,8 @@ describe("file diff content", { timeout: 30_000 }, () => {
       );
       yield* yieldToHost();
       yield* Queue.offerAll(events, [
-        { _tag: "Update", path: "seed.txt" },
-        { _tag: "Update", path: "other.txt" },
+        WatchEvent.Update({ path: "seed.txt" }),
+        WatchEvent.Update({ path: "other.txt" }),
       ]);
       yield* yieldToHost();
       yield* TestClock.adjust("100 millis");
@@ -344,8 +342,8 @@ describe("file diff content", { timeout: 30_000 }, () => {
       );
       yield* yieldToHost();
       yield* Queue.offerAll(events, [
-        { _tag: "Update", path: "tracked" },
-        { _tag: "Update", path: "seed.txt" },
+        WatchEvent.Update({ path: "tracked" }),
+        WatchEvent.Update({ path: "seed.txt" }),
       ]);
       yield* yieldToHost();
       yield* TestClock.adjust("100 millis");
