@@ -1,0 +1,167 @@
+apps/cli/src/harness-commands.test.ts
+  s_1125c12819a8a2::t_96ea68d0c4ba72 3,36
+apps/desktop/src/renderer/src/components/provider-picker.test.tsx
+  s_1125c12819a8a2::t_5c42efbe07c61d 2,39
+apps/desktop/src/renderer/src/features/connections-view.test.ts
+  s_1125c12819a8a2::t_fffce4581ac23e 20,25,33,38,46,51
+apps/desktop/src/renderer/src/features/harnesses-view.test.ts
+  s_1125c12819a8a2::t_901eace05f77ca 4,6,37,98,111-115,124-128,150,164,179,191
+configs/lint/areas/f-16.ts
+  s_1125c12819a8a2::t_a754a1608dd585 1-32
+oxlint.config.ts
+  s_1125c12819a8a2::t_a6c6d610136995 4,174
+packages/claude-code/scripts/sync-models.ts
+  s_1125c12819a8a2::t_938d1308060c8b 51,54,90-97,101,108,110
+packages/claude-code/src/harness-fixtures.ts
+  s_1125c12819a8a2::t_24b58d307d8e1b 4,58
+packages/claude-code/src/harness.ts
+  s_1125c12819a8a2::t_c97a5d105f52c3 1,287
+packages/claude-code/src/models.generated.ts
+  s_1125c12819a8a2::t_a6d83eda4c5001 1,4,53-60,64,71,73
+packages/codex-cli/src/harness-configuration.test.ts
+  s_acd7956e21325e::t_7e1f32ba245778 1,95-98
+packages/codex-cli/src/harness-fixtures.ts
+  s_1125c12819a8a2::t_6fad6c0af5b1e6 7-16,18-21,61-66,129-138,143,148,150,154,163-167,172-175,180-182,185-187,189-190
+packages/codex-cli/src/harness.ts
+  s_1125c12819a8a2::t_91e610932596bc 1,244
+packages/codex-cli/src/model.ts
+  s_1125c12819a8a2::t_b4f56597ab8e22 3,12,14-16
+packages/codex-cli/src/models.generated.ts
+  s_1125c12819a8a2::t_e70b8069eb5bb5 1-5,39,41-48,53
+packages/contracts/src/ag-ui.test.ts
+  s_1125c12819a8a2::t_53dbc29d9baf5a 2,19,22-30,32-57,59-62,64-67,69-99,101-132,134-140,142-153,155-171,173-191,193-203,205-211
+packages/contracts/src/board.test.ts
+  s_acd7956e21325e::t_a62c8919f904da 15,18-24,27-46,50-53,56-63,65-101,103-115,117-148,150-155,157-159,161-163,166-217,220-227,229-292,296,298-299,301-305,307-316,318-321,323-384,386-404,406-422,425-458,461-468,470-513,515-534
+packages/contracts/src/connection.test.ts
+  s_1125c12819a8a2::t_ec4ae73d3c9d7e 2,15-23,25-28,30-35,37-41,43-48,50-55,57-61,63-69,71-74,76-83,85-94,96-103
+packages/contracts/src/connection.ts
+  s_1125c12819a8a2::t_e8d07ed542fbb5 19,78-81,87-90,96
+packages/contracts/src/daemon-limit.test.ts
+  s_acd7956e21325e::t_4554984847a22e 2,7,10-37,39-49
+packages/contracts/src/daemon.test.ts
+  s_1125c12819a8a2::t_491b359d5122ce 2,8-14,16-18
+packages/contracts/src/daemon.ts
+  s_1125c12819a8a2::t_a373399438eaa7 179-182,188-194
+packages/contracts/src/harness.test.ts
+  s_1125c12819a8a2::t_4d7ac84461d209 2,17,21,23-24,27-33,35-37,41-44,46-51,53,56-59,61,63-83,85-87,89-124,126-127,129-179
+packages/contracts/src/harness.ts
+  s_1125c12819a8a2::t_07aa9136698a6d 2,8-10,18-21,26-28,103-106,129-132,149-150,182,198-201,210-213,222-224,229-232,247-249
+packages/contracts/src/issue-tracker.ts
+  s_1125c12819a8a2::t_3c6125deff72aa 6-9
+packages/contracts/src/plugin.test.ts
+  s_1125c12819a8a2::t_9f04ad458205ef 2,8-23,25-28,34-59,61-63
+packages/contracts/src/plugin.ts
+  s_1125c12819a8a2::t_c4925b7478ea67 79-87
+packages/contracts/src/principal.ts
+  s_1125c12819a8a2::t_a58ade8d84ac41 9
+packages/contracts/src/process-health.test.ts
+  s_1125c12819a8a2::t_096f04ebc731f1 2,7,10-33,35-40,42-46
+packages/contracts/src/provenance.ts
+  s_1125c12819a8a2::t_a538062fffb54f 5-11,13-19
+packages/contracts/src/rpc.ts
+  s_1125c12819a8a2::t_faa5f10a0838ca 131-134,235-242,244-247
+packages/contracts/src/run-plan.ts
+  s_1125c12819a8a2::t_d8d09bb59b3f7c 12-14,24-26,32-34,39-42,48-50,61-64,92-94,99-101,106-109,127-136,138-141,148-154,159-161,168-171,178-184,186-189,198-201,225-228,234-236,253-255,262-264,273
+packages/contracts/src/run.test.ts
+  s_1125c12819a8a2::t_2661c76c0979e6 2,23-25,27-30
+packages/contracts/src/settings.ts
+  s_1125c12819a8a2::t_5f0a7a54b951ca 100,165-181,314
+packages/contracts/src/workflow.ts
+  s_1125c12819a8a2::t_97530d2bb48ae4 137-140,148-151,159-162,191-194,206-208,283-298
+packages/contracts/src/workspace.test.ts
+  s_1125c12819a8a2::t_688a91aa32c2b1 2,10,13-44,48-68,70-72,76-81,83-85,87-89,93-94,119-124,126-140
+packages/contracts/src/workspace.ts
+  s_1125c12819a8a2::t_f55a0429c4f659 139-152
+packages/cursor-acp/scripts/sync-models.ts
+  s_acd7956e21325e::t_c69a58d74ed70c 78,82,96,101
+packages/cursor-acp/src/harness-registry.test.ts
+  s_acd7956e21325e::t_f23974312a20bd 1,41-44
+packages/cursor-acp/src/harness.test.ts
+  s_1125c12819a8a2::t_b43125f3d0ad2f 1-12,96-103,107,109,116,442,447-454,456,460
+packages/cursor-acp/src/harness.ts
+  s_1125c12819a8a2::t_3eaee27a2c98b8 2-7,338
+packages/cursor-acp/src/model.ts
+  s_1125c12819a8a2::t_8e7ea3d00d395a 3,210,215,252,257
+packages/cursor-acp/src/models.generated.ts
+  s_acd7956e21325e::t_e0b589281d27a4 3,6,29,531,1360
+packages/engine/src/control-store-records.test.ts
+  s_1125c12819a8a2::t_29354c9ea32656 2,32-39,41-56,64-79
+packages/engine/src/external-harness-runtime-checkout.test.ts
+  s_1125c12819a8a2::t_bf6ee1ab3c0537 1-8,106,109-110
+packages/engine/src/external-harness-runtime-fixtures.ts
+  s_1125c12819a8a2::t_44b496a5cbdae2 1-9,262
+packages/engine/src/external-harness-runtime.test.ts
+  s_1125c12819a8a2::t_005944f5a6fb9f 6,300-315,319
+packages/engine/src/github/host.ts
+  s_1125c12819a8a2::t_f329ffbcaa6e0e 7-8,237,239-247
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_1125c12819a8a2::t_d3c41a8447c272 1-7,230-241
+packages/engine/src/harness-readiness.test.ts
+  s_1125c12819a8a2::t_c2e74f43d222e9 1-7,82
+packages/engine/src/harness.test.ts
+  s_1125c12819a8a2::t_4f41d74ba0758d 1,73,197,205-207,222
+packages/engine/src/harness.ts
+  s_1125c12819a8a2::t_25599d7248c503 4,69-72,291-296
+packages/engine/src/issue-search-tool.test.ts
+  s_1125c12819a8a2::t_9c54d8440f714c 1,57-60,108
+packages/engine/src/issue-tracker.ts
+  s_1125c12819a8a2::t_3cbc0233744497 5,170
+packages/engine/src/linear/host.ts
+  s_1125c12819a8a2::t_9b833adaf9fa15 4-5,216,218-226
+packages/engine/src/provider-runner.test.ts
+  s_acd7956e21325e::t_b65f557e0deef3 1,136-142
+packages/engine/src/provider-runner.ts
+  s_1125c12819a8a2::t_15c839730d2bdd 1-8,191
+packages/engine/src/replay-harness.ts
+  s_1125c12819a8a2::t_db368c52daf94d 1-6,410,423
+packages/engine/src/run-plan-resolution.test.ts
+  s_1125c12819a8a2::t_33febac3ec4b8e 7,177-179
+packages/engine/src/run-plan-resolution.ts
+  s_1125c12819a8a2::t_41acea5368daef 10-11,13,15-25,133,140-141,143,145,173-178,181-184,214,217,221,226-228,232,235-237,239-245,261-262,265-266,272,275-276,281-283,294
+packages/engine/src/run-preparation.ts
+  s_1125c12819a8a2::t_d97210610657a6 9,130-132
+packages/engine/src/slack-source.test.ts
+  s_acd7956e21325e::t_cc2d3a3542dee3 4,211,216
+packages/engine/src/slack-source.ts
+  s_1125c12819a8a2::t_f4d8c01e8a534a 2-3,683,692-700
+packages/engine/src/testing/engine-test-layer.ts
+  s_acd7956e21325e::t_a39b6deb51ed1c 1,35
+packages/engine/src/tracker-trigger-source.test.ts
+  s_acd7956e21325e::t_87259c8df622c8 1-9,39,42-59,61
+packages/engine/src/tracker-trigger-source.ts
+  s_1125c12819a8a2::t_3e7560cfaaabb1 1-8,81-92
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_acd7956e21325e::t_ae1428761113cb 4,214-215
+packages/engine/src/workflow-machine-readiness.test.ts
+  s_acd7956e21325e::t_6d437aaa9b5b90 5,131
+packages/engine/src/workflow-run-admission.ts
+  s_1125c12819a8a2::t_64a4d285f266b1 5,52,55
+packages/engine/src/workflow-run-admissions-fixtures.ts
+  s_acd7956e21325e::t_09c609f9159b1b 1,21,24,29,31
+packages/engine/src/workflow-run-run-plan.test.ts
+  s_acd7956e21325e::t_cbe5b43ade0fcc 5,53,59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "61b1de3c6fb753ffac8f8cf5bbf9b9ad1cee40e0",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_acd7956e21325e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b291a210-b7bc-4f7a-b657-f0f92e62ec45",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
