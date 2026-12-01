@@ -6,6 +6,7 @@ import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
+import * as Schema from "effect/Schema";
 
 import { ControlStore } from "./control-store";
 import { PluginManager } from "./plugin";
@@ -18,10 +19,13 @@ import {
   overviewFromNewManager,
   PluginFixture,
   RemovalStarted,
+  shippedCatalogLayer,
   unavailableConnectionStoreLayer,
   workspaceId,
   write,
 } from "./plugin-fixtures";
+
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 layer(NodeServices.layer)((it) => {
   it.effect("installs atomically, enables its MCP server, and retries idempotently", () =>
@@ -178,6 +182,86 @@ layer(NodeServices.layer)((it) => {
       assert.include(failed?.file ?? "", "linear.json");
       assert.include(failed?.load._tag === "Failed" ? failed.load.reason : "", "bare environment");
     }).pipe(Effect.provide(fixtureLayer())),
+  );
+
+  it.effect.each([
+    {
+      name: "read tools only",
+      tools: { read: ["list_issues"] },
+      expected: { read: ["list_issues"], write: [] },
+    },
+    {
+      name: "read and write tools",
+      tools: { read: ["list_issues"], write: ["save_issue"] },
+      expected: { read: ["list_issues"], write: ["save_issue"] },
+    },
+  ])("carries a server file's $name", ({ tools, expected }) =>
+    Effect.gen(function* () {
+      const path = yield* Path.Path;
+      const fixture = yield* PluginFixture;
+      yield* write(
+        path.join(fixture.bundlePath, "mcp", "linear.json"),
+        yield* encodeJson({ endpoint: "https://mcp.linear.app/mcp", tools }),
+      );
+      const overview = (yield* (yield* PluginManager).install("linear", localOwnerId)).overview;
+      const load = overview.plugins[0]?.contributions[0]?.load;
+
+      assert.deepStrictEqual(load?._tag === "Loaded" ? load.mcpServer?.tools : load, expected);
+    }).pipe(Effect.provide(fixtureLayer())),
+  );
+
+  it.effect.each([
+    { name: "no tool list", file: { endpoint: "https://mcp.linear.app/mcp" }, reason: "tools" },
+    {
+      name: "a bare list of tools",
+      file: { endpoint: "https://mcp.linear.app/mcp", tools: ["list_issues"] },
+      reason: "tools",
+    },
+    {
+      name: "an unknown tool list key",
+      file: { endpoint: "https://mcp.linear.app/mcp", tools: { read: [], admin: ["delete_issue"] } },
+      reason: "admin",
+    },
+  ])("rejects a server file with $name at Plugin load", ({ file, reason }) =>
+    Effect.gen(function* () {
+      const path = yield* Path.Path;
+      const fixture = yield* PluginFixture;
+      yield* write(path.join(fixture.bundlePath, "mcp", "linear.json"), yield* encodeJson(file));
+      const overview = (yield* (yield* PluginManager).install("linear", localOwnerId)).overview;
+      const load = overview.plugins[0]?.contributions[0]?.load;
+
+      assert.strictEqual(load?._tag, "Failed");
+      assert.include(load?._tag === "Failed" ? load.reason : "", reason);
+    }).pipe(Effect.provide(fixtureLayer())),
+  );
+
+  it.effect("loads every MCP server file the shipped Plugins contain", () =>
+    Effect.gen(function* () {
+      const plugins = yield* PluginManager;
+      const catalog = yield* plugins.overview;
+      yield* Effect.forEach(catalog.plugins, ({ pluginId }) => plugins.install(pluginId, localOwnerId), {
+        discard: true,
+        concurrency: 1,
+      });
+      const contributions = (yield* plugins.overview).plugins.flatMap((plugin) => plugin.contributions);
+
+      assert.deepStrictEqual(
+        contributions.filter(({ load }) => load._tag === "Failed").map(({ id, load }) => ({ id, load })),
+        [],
+      );
+      assert.deepStrictEqual(
+        contributions
+          .filter(({ kind }) => kind === "mcp-server")
+          .map(({ id }) => id)
+          .toSorted(),
+        [
+          "plugin:github/mcp/github",
+          "plugin:granola/mcp/granola",
+          "plugin:linear/mcp/linear",
+          "plugin:slack/mcp/slack",
+        ],
+      );
+    }).pipe(Effect.provide(shippedCatalogLayer)),
   );
 
   it.effect("installs nothing when the manifest is unreadable", () =>

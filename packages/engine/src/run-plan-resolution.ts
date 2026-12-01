@@ -40,6 +40,7 @@ import * as Struct from "effect/Struct";
 
 import type { AssembledContext } from "./context-assembler";
 import type { GitOperationInProgress } from "./git";
+import type { PluginMcpServers } from "./run-plan-mcp";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { type EngineToolName, engineToolNames, itemWorkspaceOf } from "./workflow-action-entry";
 import { actionEntryFor } from "./workflow-action-registry";
@@ -90,6 +91,7 @@ export interface RunPlanFacts {
   readonly handback: HandbackRecord | null;
   readonly gitOperationInProgress: GitOperationInProgress | null;
   readonly skills: RunPlan["skills"];
+  readonly mcp: PluginMcpServers;
   readonly subagents: RunPlan["subagents"];
 }
 
@@ -246,7 +248,7 @@ const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: Readon
       ? engineToolNames.filter((tool) => toolNeeds.has(tool))
       : [],
     skills: facts.skills,
-    mcp: [],
+    mcp: facts.mcp.servers,
     subagents: facts.subagents,
     hooks: [],
     middleware: [...harness.middleware],
@@ -280,7 +282,7 @@ const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: Readon
     }),
     persistence: RunPlanPersistence.make({ sessionKind: harness.sessionKind }),
     provenance: RunPlanProvenance.make({
-      resolution: [],
+      resolution: facts.mcp.resolution,
       stamps: [],
       projectedNames: [],
       projection: [

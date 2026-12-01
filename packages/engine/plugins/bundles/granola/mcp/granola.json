@@ -1,3 +1,6 @@
 {
-  "endpoint": "https://mcp.granola.ai/mcp"
+  "endpoint": "https://mcp.granola.ai/mcp",
+  "tools": {
+    "read": []
+  }
 }

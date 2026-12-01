@@ -21,6 +21,7 @@ import * as Match from "effect/Match";
 import * as Option from "effect/Option";
 
 import { ContextAssembler } from "./context-assembler";
+import { ControlStore } from "./control-store";
 import { Coordination } from "./coordination";
 import { Harness } from "./harness";
 import { IssueTrackerError } from "./issue-tracker";
@@ -28,6 +29,7 @@ import { PluginManager } from "./plugin";
 import type { RegisteredWorkspace } from "./projector";
 import { RunLedger } from "./run-ledger";
 import { subagentMembers } from "./run-plan";
+import { pluginMcpServers } from "./run-plan-mcp";
 import { HarnessPreflight, harnessOptions } from "./run-plan-resolution";
 import { SessionStore } from "./session-store";
 import { SourceControlProvider } from "./source-control";
@@ -104,6 +106,7 @@ export const make = Effect.gen(function* () {
   const sourceControl = Option.getOrNull(yield* Effect.serviceOption(SourceControlProvider));
   const worktrees = Option.getOrNull(yield* Effect.serviceOption(WorktreeManager));
   const plugins = yield* PluginManager;
+  const store = yield* ControlStore;
 
   const admittedSkills = Effect.fn("RunPreparation.admittedSkills")(function* (
     workspace: RegisteredWorkspace | null,
@@ -128,6 +131,20 @@ export const make = Effect.gen(function* () {
       .map(({ id, localName, file }) =>
         RunPlanContributionMember.make({ identity: id, name: localName, source: file }),
       );
+  });
+
+  const admittedMcpServers = Effect.fn("RunPreparation.admittedMcpServers")(function* (
+    workspace: WorkspaceId,
+  ) {
+    const contributions = yield* plugins.contributions(workspace).pipe(Effect.orElseSucceed(() => []));
+    const settings =
+      store.health === "available"
+        ? yield* store.picture.pipe(
+            Effect.map(({ contributionSettings }) => contributionSettings),
+            Effect.orElseSucceed(() => []),
+          )
+        : [];
+    return pluginMcpServers({ contributions, settings, workspace });
   });
 
   const preflight = Effect.fn("RunPreparation.preflight")(function* (
@@ -251,6 +268,7 @@ export const make = Effect.gen(function* () {
       resendRequest: resent?.request ?? null,
       instructions,
       lineageArtifacts: yield* artifacts.byLineage(admission.lineage.root),
+      mcp: yield* admittedMcpServers(run.workspace),
       subagents: yield* subagentMembers(workspace?.contributions ?? [], operation.requires),
     };
   });

@@ -17,9 +17,16 @@ export const PluginInstall = Schema.Struct({
 });
 export type PluginInstall = typeof PluginInstall.Type;
 
+export const PluginMcpServerTools = Schema.Struct({
+  read: Schema.Array(TrimmedNonEmptyString),
+  write: Schema.Array(TrimmedNonEmptyString),
+});
+export type PluginMcpServerTools = typeof PluginMcpServerTools.Type;
+
 export const PluginMcpServer = Schema.Struct({
   endpoint: TrimmedNonEmptyString,
   secretEnv: Schema.NullOr(TrimmedNonEmptyString),
+  tools: PluginMcpServerTools,
   credentialAvailable: Schema.Boolean,
   connectionId: Schema.optionalKey(ConnectionId),
 });

@@ -48,6 +48,7 @@ const overview: PluginOverview = {
             mcpServer: {
               endpoint: "https://mcp.linear.app/mcp",
               secretEnv: "LINEAR_API_KEY",
+              tools: { read: [], write: [] },
               credentialAvailable: false,
             },
           },
