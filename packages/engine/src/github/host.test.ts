@@ -1,9 +1,14 @@
-import { WorkItemId, WorkspaceConfig, WorkspaceId } from "@cogwork/contracts";
+import {
+  IssueTrackerType,
+  SourceControlType,
+  WorkItemId,
+  WorkspaceConfig,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import { GitHubClient, type RawIssue, type RawIssueComment } from "./client";
@@ -12,24 +17,30 @@ import { wireCodec } from "./markers";
 
 const workspace: WorkspaceIssueTrackerBinding = {
   repository: "acme/example",
-  config: Schema.decodeSync(WorkspaceConfig)({
-    id: Schema.decodeSync(WorkspaceId)("github-workspace"),
+  config: WorkspaceConfig.make({
+    id: WorkspaceId.make("github-workspace"),
     displayName: "Test workspace",
     checkoutPath: "/repos/example",
-    issueTracker: { type: "github" },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+    linearHistory: false,
   }),
 };
 const allowlistedWorkspace: WorkspaceIssueTrackerBinding = {
   repository: "acme/example",
-  config: Schema.decodeSync(WorkspaceConfig)({
-    id: Schema.decodeSync(WorkspaceId)("github-workspace"),
+  config: WorkspaceConfig.make({
+    id: WorkspaceId.make("github-workspace"),
     displayName: "Test workspace",
     checkoutPath: "/repos/example",
-    issueTracker: { type: "github" },
-    sourceControl: { type: "github", botAllowlist: ["release-bot"] },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+    sourceControl: {
+      type: SourceControlType.make("github"),
+      connectionId: "unbound",
+      botAllowlist: ["release-bot"],
+    },
+    linearHistory: false,
   }),
 };
-const issueId = Schema.decodeSync(WorkItemId)("#7");
+const issueId = WorkItemId.make("#7");
 
 const issue = (labels: ReadonlyArray<string>): RawIssue => ({
   nodeId: "issue-7",

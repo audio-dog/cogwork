@@ -6,6 +6,7 @@ import type * as PlatformError from "effect/PlatformError";
 import * as ChildProcess from "effect/process/ChildProcess";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Redacted from "effect/Redacted";
+import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { CredentialError } from "../credential-store";
@@ -15,8 +16,15 @@ const successLifetime = Duration.minutes(10);
 const capacity = 1;
 const outputLimit = 65_536;
 const statusQuery = '.hosts["github.com"][] | select(.active == true and .state == "success") | .login';
+const encodeJqString = Schema.encodeEffect(Schema.fromJsonString(Schema.String));
 const accountStatusQuery = (account: string) =>
-  `.hosts["github.com"][] | select((.login | ascii_downcase) == ${JSON.stringify(account.toLowerCase())} and .state == "success") | .login`;
+  encodeJqString(account.toLowerCase()).pipe(
+    Effect.orDie,
+    Effect.map(
+      (login) =>
+        `.hosts["github.com"][] | select((.login | ascii_downcase) == ${login} and .state == "success") | .login`,
+    ),
+  );
 
 const failure = (account: string, message: string) =>
   new CredentialError({ account, message, retryable: false });
@@ -62,10 +70,10 @@ const capture = (
     ),
   ).pipe(
     Effect.mapError((error) => processFailure(account, error)),
-    Effect.timeout(commandDeadline),
-    Effect.catchTag("TimeoutError", () =>
-      failure(account, `GitHub CLI (\`gh\`) timed out after ${commandDeadline}`),
-    ),
+    Effect.timeoutOrElse({
+      duration: commandDeadline,
+      orElse: () => failure(account, `GitHub CLI (\`gh\`) timed out after ${commandDeadline}`),
+    }),
   );
 
 const requireOutput = (
@@ -104,7 +112,7 @@ export const makeCliCredentialSource = Effect.fn("github.cliCredential.make")(fu
       "--json",
       "hosts",
       "--jq",
-      accountStatusQuery(account),
+      yield* accountStatusQuery(account),
     ]);
     const authenticatedAccount = yield* requireOutput(account, result);
     return yield* loadToken(authenticatedAccount);

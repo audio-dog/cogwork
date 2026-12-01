@@ -134,6 +134,9 @@ const harnessServices = {
   fileSystem: FileSystem.makeNoop({
     access: () => Effect.void,
     stat: () => Effect.succeed({ type: "Directory" } as FileSystem.File.Info),
+    makeTempDirectory: () => Effect.succeed("/cursor-run-cache"),
+    realPath: Effect.succeed,
+    remove: () => Effect.void,
   }),
 };
 
