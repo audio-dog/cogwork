@@ -1,0 +1,22 @@
+packages/engine/src/tools/file-diff-feed-content.test.ts
+  h_46518a29d4dd91 20,50-55,174,192,223,257,311,358
+packages/engine/src/tools/file-diff-feed-delivery.test.ts
+  h_46518a29d4dd91 58,97,129,160,180,207
+packages/engine/src/tools/file-diff-feed-fallback.test.ts
+  h_46518a29d4dd91 105,152,291,355
+packages/engine/src/tools/file-diff-feed-lifecycle.test.ts
+  h_46518a29d4dd91 26,125,171,210,246,274,292,324,344,368,409
+packages/engine/src/tools/file-diff-fixtures.ts
+  h_46518a29d4dd91 83-87,90,283
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f83de14b048cc9bd302af41dc085c95ba704c3fc",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
