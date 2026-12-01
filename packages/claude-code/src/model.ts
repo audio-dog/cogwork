@@ -5,6 +5,8 @@ import {
 } from "@cogwork/contracts";
 import type { SubagentRunner } from "@cogwork/engine";
 import * as Data from "effect/Data";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 
 import type { ClaudeCatalogModel } from "./models.generated";
 
@@ -42,6 +44,8 @@ const resolvedOptions = (model: HarnessManagedCatalogModel, selections: ClaudeMo
     ]),
   );
 
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+
 const selectionError = (model: HarnessManagedCatalogModel, selections: ClaudeModelOptions) =>
   Object.entries(selections)
     .flatMap(([id, value]) => {
@@ -57,7 +61,7 @@ const selectionError = (model: HarnessManagedCatalogModel, selections: ClaudeMod
       });
       return valid
         ? []
-        : [`Claude model ${model.value} option ${id} does not allow ${JSON.stringify(value)}`];
+        : [`Claude model ${model.value} option ${id} does not allow ${Option.getOrThrow(encodeJson(value))}`];
     })
     .at(0);
 

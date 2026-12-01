@@ -184,12 +184,15 @@ describe("Claude Code inherited environment", { timeout: 30_000 }, () => {
   it.layer(byokHarnessLayer)((it) => {
     it.effect("scrubs source-control credentials in every authentication mode", () =>
       withInheritedCredentialEnvironment(
-        Effect.forEach(Object.values(authenticationByMode), (authentication) =>
-          Effect.gen(function* () {
-            const { handle, harness } = yield* makeLiveHarness("", authentication);
-            const events = yield* harness.run(makeRequest(handle.id)).pipe(Stream.runCollect);
-            return yield* captureFrom(events);
-          }),
+        Effect.forEach(
+          Object.values(authenticationByMode),
+          (authentication) =>
+            Effect.gen(function* () {
+              const { handle, harness } = yield* makeLiveHarness("", authentication);
+              const events = yield* harness.run(makeRequest(handle.id)).pipe(Stream.runCollect);
+              return yield* captureFrom(events);
+            }),
+          { concurrency: 1 },
         ).pipe(
           Effect.tap((captures) =>
             Effect.sync(() => {

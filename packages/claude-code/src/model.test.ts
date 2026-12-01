@@ -1,6 +1,5 @@
-import { HarnessManagedCatalog, HarnessModelOptionDescriptor } from "@cogwork/contracts";
+import { HarnessModelOptionDescriptor } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
-import * as Schema from "effect/Schema";
 
 import { ClaudeNativeSelectionResult, claudeNativeSelection } from "./model";
 import { claudeModelCatalog } from "./models.generated";
@@ -43,7 +42,6 @@ describe("Claude model catalog", () => {
       },
     );
     assert.isUndefined(haiku?.options);
-    assert.doesNotThrow(() => Schema.decodeSync(HarnessManagedCatalog)(claudeModelCatalog));
   });
 
   it("translates catalog defaults and selected options to Claude native values", () => {

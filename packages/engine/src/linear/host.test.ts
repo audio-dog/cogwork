@@ -1,7 +1,14 @@
-import { IssueTrackerError, WorkItemId, WorkspaceConfig } from "@cogwork/contracts";
+import {
+  IssueTrackerError,
+  IssueTrackerType,
+  WorkItemId,
+  WorkspaceConfig,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import { afterEach, vi } from "vitest";
@@ -14,15 +21,16 @@ import { makeIssueActions, makeIssueReads } from "./host";
 import { wireCodec } from "./markers";
 
 const workspace: WorkspaceIssueTrackerBinding = {
-  config: Schema.decodeSync(WorkspaceConfig)({
-    id: "linear-workspace",
+  config: WorkspaceConfig.make({
+    id: WorkspaceId.make("linear-workspace"),
     displayName: "linear-workspace",
     checkoutPath: "/repos/linear",
-    issueTracker: { type: "linear", teams: ["AUD"] },
+    issueTracker: { type: IssueTrackerType.make("linear"), connectionId: "unbound", teams: ["AUD"] },
+    linearHistory: false,
   }),
 };
 
-const issueId = Schema.decodeSync(WorkItemId)("AUD-7");
+const issueId = WorkItemId.make("AUD-7");
 
 describe("Linear trigger prose", () => {
   it.effect("marks a comment with no steering association as not a person's", () =>
@@ -66,11 +74,17 @@ describe("Linear trigger prose", () => {
 });
 
 const allowlistedWorkspace: WorkspaceIssueTrackerBinding = {
-  config: Schema.decodeSync(WorkspaceConfig)({
-    id: "linear-workspace",
+  config: WorkspaceConfig.make({
+    id: WorkspaceId.make("linear-workspace"),
     displayName: "linear-workspace",
     checkoutPath: "/repos/linear",
-    issueTracker: { type: "linear", teams: ["AUD"], assigneeAllowlist: ["owner-id"] },
+    issueTracker: {
+      type: IssueTrackerType.make("linear"),
+      connectionId: "unbound",
+      teams: ["AUD"],
+      assigneeAllowlist: ["owner-id"],
+    },
+    linearHistory: false,
   }),
 };
 
@@ -78,10 +92,14 @@ const emptyIssuePage = {
   data: { teams: { nodes: [{ issues: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } } }] } },
 };
 
+const decodeFilterRequest = Schema.decodeUnknownOption(
+  Schema.fromJsonString(Schema.Struct({ variables: Schema.Struct({ filter: Schema.Unknown }) })),
+);
+
 const recordSentFilters = () => {
   const filters: Array<unknown> = [];
   vi.stubGlobal("fetch", (_input: unknown, init?: RequestInit) => {
-    filters.push(JSON.parse(String(init?.body)).variables.filter);
+    filters.push(Option.getOrThrow(decodeFilterRequest(String(init?.body))).variables.filter);
     return Promise.resolve(Response.json(emptyIssuePage));
   });
   return filters;
@@ -124,11 +142,12 @@ describe("Linear issue listing", () => {
 });
 
 const twoTeamWorkspace: WorkspaceIssueTrackerBinding = {
-  config: Schema.decodeSync(WorkspaceConfig)({
-    id: "colony",
+  config: WorkspaceConfig.make({
+    id: WorkspaceId.make("colony"),
     displayName: "colony",
     checkoutPath: "/repos/colony",
-    issueTracker: { type: "linear", teams: ["AUD", "PLAT"] },
+    issueTracker: { type: IssueTrackerType.make("linear"), connectionId: "unbound", teams: ["AUD", "PLAT"] },
+    linearHistory: false,
   }),
 };
 

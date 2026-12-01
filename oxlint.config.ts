@@ -21,6 +21,7 @@ import f19 from "./configs/lint/areas/f-19.ts";
 import f20 from "./configs/lint/areas/f-20.ts";
 import f21 from "./configs/lint/areas/f-21.ts";
 import f22 from "./configs/lint/areas/f-22.ts";
+import f23 from "./configs/lint/areas/f-23.ts";
 import f24 from "./configs/lint/areas/f-24.ts";
 import t01 from "./configs/lint/areas/t-01.ts";
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
@@ -133,6 +134,7 @@ export default defineConfig({
     f20,
     f21,
     f22,
+    f23,
     c02,
     f24,
     t01,

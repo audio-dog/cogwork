@@ -1,4 +1,8 @@
+import type { RendererProcessHealthSample } from "@cogwork/contracts";
 import { electronAPI } from "@electron-toolkit/preload";
+import * as Clock from "effect/Clock";
+import * as Console from "effect/Console";
+import * as Effect from "effect/Effect";
 import { contextBridge, ipcRenderer } from "electron";
 
 import { type CogworkBridge, IpcChannel } from "../shared/ipc";
@@ -18,23 +22,30 @@ const bridge: CogworkBridge = {
   onEngineStatus: (listener) => subscribe(IpcChannel.engineStatusChanged, listener),
   onSystemResume: (listener) => subscribe(IpcChannel.systemResumed, listener),
   getWindowPreferences: () => ipcRenderer.invoke(IpcChannel.getWindowPreferences),
-  getProcessHealth: async () => {
-    const [main, memory] = await Promise.all([
-      ipcRenderer.invoke(IpcChannel.getMainProcessHealth),
-      process.getProcessMemoryInfo(),
-    ]);
-    const heap = process.getHeapStatistics();
-    return [
-      main,
-      {
-        process: "renderer",
-        sampledAtMillis: Date.now(),
-        heapUsedBytes: kibibytesToBytes(heap.usedHeapSize),
-        heapLimitBytes: kibibytesToBytes(heap.heapSizeLimit),
-        privateBytes: kibibytesToBytes(memory.private),
-      },
-    ];
-  },
+  getProcessHealth: () =>
+    Effect.runPromise(
+      Effect.gen(function* () {
+        const [main, memory] = yield* Effect.all(
+          [
+            Effect.promise(() => ipcRenderer.invoke(IpcChannel.getMainProcessHealth)),
+            Effect.promise(() => process.getProcessMemoryInfo()),
+          ],
+          { concurrency: "unbounded" },
+        );
+        const sampledAtMillis = yield* Clock.currentTimeMillis;
+        const heap = process.getHeapStatistics();
+        return [
+          main,
+          {
+            process: "renderer",
+            sampledAtMillis,
+            heapUsedBytes: kibibytesToBytes(heap.usedHeapSize),
+            heapLimitBytes: kibibytesToBytes(heap.heapSizeLimit),
+            privateBytes: kibibytesToBytes(memory.private),
+          } satisfies RendererProcessHealthSample,
+        ];
+      }),
+    ),
   setWindowPreferences: (preferences) => ipcRenderer.invoke(IpcChannel.setWindowPreferences, preferences),
   captureProcessProfile: (capture) => ipcRenderer.invoke(IpcChannel.captureProcessProfile, capture),
   chooseFolder: () => ipcRenderer.invoke(IpcChannel.chooseFolder),
@@ -62,7 +73,7 @@ if (process.contextIsolated) {
     contextBridge.exposeInMainWorld("electron", electronAPI);
     contextBridge.exposeInMainWorld("cogwork", bridge);
   } catch (error) {
-    console.error(error);
+    Effect.runSync(Console.error(error));
   }
 } else {
   // @ts-expect-error (define in dts)

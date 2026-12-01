@@ -132,8 +132,10 @@ const codexCommand = Effect.fn("CodexRunner.command")(
       try: (signal) => sandbox.process.exec(`${executable} ${argument}`, { signal }),
       catch: codexLaunchDiagnostics,
     }).pipe(
-      Effect.timeout(codexReadinessDeadline),
-      Effect.catchTag("TimeoutError", () => readinessTimeout(argument)),
+      Effect.timeoutOrElse({
+        duration: codexReadinessDeadline,
+        orElse: () => Effect.fail(readinessTimeout(argument)),
+      }),
     ),
 );
 

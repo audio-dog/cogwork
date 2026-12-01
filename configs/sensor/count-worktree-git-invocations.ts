@@ -60,8 +60,10 @@ const executeGit = Effect.fn("GitInvocationMeasurement.executeGit")(function* (
 ) {
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const exitCode = yield* spawner.exitCode(ChildProcess.make("git", [...args], { cwd })).pipe(
-    Effect.timeout("1 minute"),
-    Effect.catchTag("TimeoutError", () => Effect.die(`git ${args.join(" ")} timed out`)),
+    Effect.timeoutOrElse({
+      duration: "1 minute",
+      orElse: () => Effect.die(`git ${args.join(" ")} timed out`),
+    }),
   );
   if (exitCode === 0) return;
   return yield* Effect.die(`git ${args.join(" ")} exited with ${exitCode}`);

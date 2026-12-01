@@ -4,6 +4,8 @@ import {
   harnessModelOptionAccepts,
 } from "@cogwork/contracts";
 import * as Data from "effect/Data";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 
 export const cursorEfforts = ["none", "low", "medium", "high", "xhigh", "max"] as const;
 export type CursorEffort = (typeof cursorEfforts)[number];
@@ -29,6 +31,7 @@ const effortSpecs = [
 
 const effortOrder = effortSpecs.map(({ value }) => value);
 const effortSuffixSpecs = effortSpecs.toSorted((left, right) => right.value.length - left.value.length);
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
 export type CursorNativeModelIdResult = Data.TaggedEnum<{
   Success: { readonly value: string };
@@ -274,7 +277,7 @@ const selectionError = (model: HarnessManagedCatalogModel, selections: CursorMod
       const isValid = harnessModelOptionAccepts(descriptor, value);
       return isValid
         ? []
-        : [`Cursor model ${model.value} option ${id} does not allow ${JSON.stringify(value)}`];
+        : [`Cursor model ${model.value} option ${id} does not allow ${Option.getOrThrow(encodeJson(value))}`];
     })
     .at(0);
 
