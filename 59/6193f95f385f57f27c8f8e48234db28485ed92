@@ -1,0 +1,31 @@
+configs/lint/areas/d-07.ts
+  s_23e21c828357e0::t_cc4aa1a83a114d 13-18
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_9f0b3fa360ea18::t_c34ddb80c74edd 152
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  s_9f0b3fa360ea18::t_d0cfc88adf9d76 385
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "596193f95f385f57f27c8f8e48234db28485ed92",
+  "prompts": {},
+  "sessions": {
+    "s_23e21c828357e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3e22cbb2-45ca-49f3-82c7-caa4345a00aa",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_9f0b3fa360ea18": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ab7b8ec733badfa88",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
