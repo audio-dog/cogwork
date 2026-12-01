@@ -7,6 +7,7 @@ import {
 import { DEFAULT_WORKSPACE_ROOT, type SandboxFileEvent } from "@tanstack/ai-sandbox";
 import * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
+import * as Data from "effect/Data";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -178,6 +179,7 @@ const pollWorktreePaths = Effect.fn("Tools.pollWorktreePaths")(function* (
 type FeedSource = "native" | "polling";
 type SourceIdentity = { readonly source: FeedSource; readonly generation: number };
 type SourcedWatchEvent = FileSystem.WatchEvent & SourceIdentity;
+const SourcedWatchEvent = Data.taggedEnum<SourcedWatchEvent>();
 type SourcedSandboxEvent = SandboxFileEvent & SourceIdentity;
 type SourcedFileDiff = FileDiff & SourceIdentity;
 type FingerprintState = {
@@ -223,7 +225,7 @@ const watchEvents = ({ paths, pathGenerations }: PollSnapshot) =>
     const generation = pathGenerations.get(path);
     return generation === undefined
       ? []
-      : [{ _tag: "Update", path, source: "polling", generation } satisfies SourcedWatchEvent];
+      : [SourcedWatchEvent.Update({ path, source: "polling", generation })];
   });
 
 const pollEvents = (snapshot: Option.Option<PollSnapshot>) =>

@@ -1,24 +1,30 @@
 import { assert, describe, it } from "@effect/vitest";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+import * as Struct from "effect/Struct";
 
 import { WorkspaceId } from "./base-schemas";
 import { applyDaemonEvent, initialBoard, liveOnly, workspaceFailureState } from "./board";
+import { ConnectionReadiness } from "./connection";
 import { LocalContribution } from "./contribution";
 import { ControlStore, SchedulerStats } from "./daemon";
 import { DaemonEvent, ReadModelItem, WorkspaceState } from "./daemon-event";
-import { HarnessReadiness } from "./harness";
+import { HarnessReadiness, HarnessState } from "./harness";
 import { RunSummary } from "./run";
 import { defaultControlStore } from "./scheduler-defaults";
 import { assertRejected } from "./schema-rejection-fixtures";
+import { DefaultSettingLevel, SettingsProfileScope } from "./settings";
 
 const decodeEvent = Schema.decodeUnknownEffect(DaemonEvent);
-const event = (value: Record<string, unknown>) => decodeEvent({ ...value, emittedAtMillis: 0 });
+const event = (tag: DaemonEvent["_tag"], fields: Record<string, unknown> = {}) =>
+  decodeEvent({ ...fields, _tag: tag, emittedAtMillis: 0 });
+const ItemInput = Data.taggedEnum<typeof ReadModelItem.Encoded>();
+const WorkspaceStateInput = Data.taggedEnum<typeof WorkspaceState.Encoded>();
 
 const registered = (id: string) =>
-  ({
-    _tag: "Registered",
+  WorkspaceStateInput.Registered({
     id,
     displayName: id,
     checkoutPath: `/repos/${id}`,
@@ -30,11 +36,10 @@ const registered = (id: string) =>
       linearHistory: false,
     },
     contributions: [],
-  }) satisfies typeof WorkspaceState.Encoded;
+  });
 
 const readyToMerge = (id: string, title: string) =>
-  ({
-    _tag: "ReadyToMerge",
+  ItemInput.ReadyToMerge({
     id,
     title,
     url: null,
@@ -46,7 +51,7 @@ const readyToMerge = (id: string, title: string) =>
       baseDivergence: "clean",
       waitingSinceMillis: 0,
     },
-  }) satisfies typeof ReadModelItem.Encoded;
+  });
 
 const titleOf = (item: ReadModelItem | undefined) => item?.title ?? null;
 
@@ -72,15 +77,18 @@ describe("applyDaemonEvent", () => {
   );
 
   it.effect("requires emittedAtMillis on daemon events", () =>
-    assertRejected(decodeEvent({ _tag: "SeedEnd" }), '["emittedAtMillis"]'),
+    assertRejected(
+      decodeEvent(Struct.omit(DaemonEvent.cases.SeedEnd.make({ emittedAtMillis: 0 }), ["emittedAtMillis"])),
+      '["emittedAtMillis"]',
+    ),
   );
 
   it.effect("records the latest read-model item per workspace and id", () =>
     Effect.gen(function* () {
       const board = yield* fold([
-        event({ _tag: "ItemChanged", workspace: "acme", item: readyToMerge("1", "First") }),
-        event({ _tag: "ItemChanged", workspace: "acme", item: readyToMerge("1", "Updated") }),
-        event({ _tag: "ItemChanged", workspace: "acme", item: readyToMerge("2", "Second") }),
+        event("ItemChanged", { workspace: "acme", item: readyToMerge("1", "First") }),
+        event("ItemChanged", { workspace: "acme", item: readyToMerge("1", "Updated") }),
+        event("ItemChanged", { workspace: "acme", item: readyToMerge("2", "Second") }),
       ]);
 
       assert.strictEqual(board.items.size, 2);
@@ -94,9 +102,9 @@ describe("applyDaemonEvent", () => {
   it.effect("removes an item and leaves the rest of the board alone", () =>
     Effect.gen(function* () {
       const board = yield* fold([
-        event({ _tag: "ItemChanged", workspace: "acme", item: readyToMerge("1", "First") }),
-        event({ _tag: "ItemChanged", workspace: "acme", item: readyToMerge("2", "Second") }),
-        event({ _tag: "ItemRemoved", workspace: "acme", id: "1" }),
+        event("ItemChanged", { workspace: "acme", item: readyToMerge("1", "First") }),
+        event("ItemChanged", { workspace: "acme", item: readyToMerge("2", "Second") }),
+        event("ItemRemoved", { workspace: "acme", id: "1" }),
       ]);
 
       assert.strictEqual(board.items.size, 1);
@@ -108,9 +116,9 @@ describe("applyDaemonEvent", () => {
   it.effect("removes an item only in its own workspace", () =>
     Effect.gen(function* () {
       const board = yield* fold([
-        event({ _tag: "ItemChanged", workspace: "acme", item: readyToMerge("1", "Acme") }),
-        event({ _tag: "ItemChanged", workspace: "beta", item: readyToMerge("1", "Beta") }),
-        event({ _tag: "ItemRemoved", workspace: "acme", id: "1" }),
+        event("ItemChanged", { workspace: "acme", item: readyToMerge("1", "Acme") }),
+        event("ItemChanged", { workspace: "beta", item: readyToMerge("1", "Beta") }),
+        event("ItemRemoved", { workspace: "acme", id: "1" }),
       ]);
 
       assert.strictEqual(board.items.size, 1);
@@ -122,8 +130,7 @@ describe("applyDaemonEvent", () => {
   it.effect("removes the Runs of a started-over item and keeps other items' Runs", () =>
     Effect.gen(function* () {
       const runOf = (id: string, runWorkspace: string, workItem: string) =>
-        event({
-          _tag: "RunChanged",
+        event("RunChanged", {
           run: {
             id,
             workspace: runWorkspace,
@@ -145,7 +152,7 @@ describe("applyDaemonEvent", () => {
         runOf("second", "acme", "issue:acme:%231"),
         runOf("other-item", "acme", "issue:acme:%232"),
         runOf("other-workspace", "beta", "issue:acme:%231"),
-        event({ _tag: "ItemStartedOver", workspace: "acme", workItem: "issue:acme:%231" }),
+        event("ItemStartedOver", { workspace: "acme", workItem: "issue:acme:%231" }),
       ]);
 
       assert.deepStrictEqual([...board.runs.keys()].toSorted(), ["other-item", "other-workspace"]);
@@ -154,14 +161,14 @@ describe("applyDaemonEvent", () => {
 
   it.effect("tolerates removing an item the board never had", () =>
     Effect.gen(function* () {
-      const board = yield* fold([event({ _tag: "ItemRemoved", workspace: "acme", id: "1" })]);
+      const board = yield* fold([event("ItemRemoved", { workspace: "acme", id: "1" })]);
       assert.strictEqual(board.items.size, 0);
     }),
   );
 
   it.effect("leaves the board unchanged for the SeedEnd subscription-control event", () =>
     Effect.gen(function* () {
-      const board = applyDaemonEvent(initialBoard, yield* event({ _tag: "SeedEnd", emittedAtMillis: 1_000 }));
+      const board = applyDaemonEvent(initialBoard, yield* event("SeedEnd"));
 
       assert.strictEqual(board, initialBoard);
     }),
@@ -171,9 +178,9 @@ describe("applyDaemonEvent", () => {
     Effect.gen(function* () {
       const events = yield* Effect.all(
         [
-          event({ _tag: "ItemChanged", workspace: "acme", item: readyToMerge("seed", "Seed") }),
-          event({ _tag: "SeedEnd", emittedAtMillis: 1_000 }),
-          event({ _tag: "ItemChanged", workspace: "acme", item: readyToMerge("live", "Live") }),
+          event("ItemChanged", { workspace: "acme", item: readyToMerge("seed", "Seed") }),
+          event("SeedEnd"),
+          event("ItemChanged", { workspace: "acme", item: readyToMerge("live", "Live") }),
         ],
         { concurrency: 1 },
       );
@@ -213,8 +220,8 @@ describe("applyDaemonEvent", () => {
       });
 
       const board = yield* fold([
-        event({ _tag: "RunChanged", run }),
-        event({ _tag: "SchedulerChanged", scheduler: stats }),
+        event("RunChanged", { run }),
+        event("SchedulerChanged", { scheduler: stats }),
       ]);
 
       assert.strictEqual(board.runs.get("run-1")?.status, "running");
@@ -246,8 +253,8 @@ describe("applyDaemonEvent", () => {
         operationSettings: [
           {
             setting: "model",
-            level: { _tag: "Default" },
-            scope: { _tag: "SettingsProfile" },
+            level: DefaultSettingLevel.make({}),
+            scope: SettingsProfileScope.make({}),
             value: "anthropic/claude-sonnet-4-5",
           },
         ],
@@ -257,8 +264,8 @@ describe("applyDaemonEvent", () => {
       });
 
       const board = yield* fold([
-        event({ _tag: "ControlStoreChanged", controlStore: first }),
-        event({ _tag: "ControlStoreChanged", controlStore: next }),
+        event("ControlStoreChanged", { controlStore: first }),
+        event("ControlStoreChanged", { controlStore: next }),
       ]);
 
       assert.deepStrictEqual(board.controlStore, next);
@@ -268,8 +275,7 @@ describe("applyDaemonEvent", () => {
   it.effect("leaves Connection state to Connection events when the Control store changes", () =>
     Effect.gen(function* () {
       const connected = yield* fold([
-        event({
-          _tag: "ConnectionsChanged",
+        event("ConnectionsChanged", {
           connections: {
             connections: [
               {
@@ -280,7 +286,7 @@ describe("applyDaemonEvent", () => {
                   account: "acme",
                   status: "established",
                 },
-                readiness: { _tag: "Ready" },
+                readiness: ConnectionReadiness.cases.Ready.make({}),
               },
             ],
           },
@@ -289,8 +295,7 @@ describe("applyDaemonEvent", () => {
       ]);
       const revoked = applyDaemonEvent(
         connected,
-        yield* event({
-          _tag: "ControlStoreChanged",
+        yield* event("ControlStoreChanged", {
           controlStore: {
             ...defaultControlStore,
             connections: [
@@ -312,12 +317,11 @@ describe("applyDaemonEvent", () => {
   it.effect("replaces Plugin notices with the latest Plugin event", () =>
     Effect.gen(function* () {
       const board = yield* fold([
-        event({
-          _tag: "PluginsChanged",
+        event("PluginsChanged", {
           plugins: { plugins: [] },
           notices: ["GitHub remains connected."],
         }),
-        event({ _tag: "PluginsChanged", plugins: { plugins: [] }, notices: [] }),
+        event("PluginsChanged", { plugins: { plugins: [] }, notices: [] }),
       ]);
 
       assert.deepStrictEqual(board.plugins, { plugins: [] });
@@ -336,8 +340,8 @@ describe("applyDaemonEvent", () => {
       });
 
       const board = yield* fold([
-        event({ _tag: "QueueChanged", queue: { queued: [queued(1, "#1"), queued(2, "#2")], waiting: [] } }),
-        event({ _tag: "QueueChanged", queue: { queued: [queued(1, "#3")], waiting: [] } }),
+        event("QueueChanged", { queue: { queued: [queued(1, "#1"), queued(2, "#2")], waiting: [] } }),
+        event("QueueChanged", { queue: { queued: [queued(1, "#3")], waiting: [] } }),
       ]);
 
       assert.deepStrictEqual(
@@ -356,13 +360,13 @@ describe("applyDaemonEvent", () => {
             harness: "codex",
             enabled: true,
             version: "0.154.0",
-            state: { _tag: "Ready" },
+            state: HarnessState.cases.Ready.make({}),
             diagnostics: ["Codex 0.155.0 is available."],
           },
         ],
       });
 
-      const board = yield* fold([event({ _tag: "HarnessesChanged", readiness })]);
+      const board = yield* fold([event("HarnessesChanged", { readiness })]);
 
       assert.deepStrictEqual(board.harnesses, readiness);
     }),
@@ -371,8 +375,7 @@ describe("applyDaemonEvent", () => {
   it.effect("keeps running runs and only the recent settled run window", () =>
     Effect.gen(function* () {
       const runs = Array.from({ length: 25 }, (_, index) =>
-        event({
-          _tag: "RunChanged",
+        event("RunChanged", {
           run: {
             id: `run-${index}`,
             workspace: "acme",
@@ -391,8 +394,7 @@ describe("applyDaemonEvent", () => {
       );
       const board = yield* fold([
         ...runs,
-        event({
-          _tag: "RunChanged",
+        event("RunChanged", {
           run: {
             id: "running",
             workspace: "acme",
@@ -419,11 +421,9 @@ describe("applyDaemonEvent", () => {
   it.effect("records the latest workspace state per key, registered by id", () =>
     Effect.gen(function* () {
       const board = yield* fold([
-        event({ _tag: "WorkspaceChanged", workspace: registered("acme") }),
-        event({
-          _tag: "WorkspaceChanged",
-          workspace: {
-            _tag: "Registered",
+        event("WorkspaceChanged", { workspace: registered("acme") }),
+        event("WorkspaceChanged", {
+          workspace: WorkspaceStateInput.Registered({
             id: "acme",
             displayName: "acme",
             checkoutPath: "/repos/acme",
@@ -435,7 +435,7 @@ describe("applyDaemonEvent", () => {
               linearHistory: false,
             },
             contributions: [],
-          } satisfies typeof WorkspaceState.Encoded,
+          }),
         }),
       ]);
 
@@ -456,8 +456,7 @@ describe("applyDaemonEvent", () => {
         file: "/repos/acme/.agents/mcp/tools.json",
       });
       const board = yield* fold([
-        event({
-          _tag: "WorkspaceChanged",
+        event("WorkspaceChanged", {
           workspace: {
             ...registered("acme"),
             contributions: [contribution],
@@ -475,14 +474,9 @@ describe("applyDaemonEvent", () => {
   it.effect("folds a failed workspace onto the board keyed by its source", () =>
     Effect.gen(function* () {
       const board = yield* fold([
-        event({ _tag: "WorkspaceChanged", workspace: registered("acme") }),
-        event({
-          _tag: "WorkspaceChanged",
-          workspace: {
-            _tag: "Failed",
-            source: "broken.workspace.ts",
-            message: "boom",
-          } satisfies typeof WorkspaceState.Encoded,
+        event("WorkspaceChanged", { workspace: registered("acme") }),
+        event("WorkspaceChanged", {
+          workspace: WorkspaceStateInput.Failed({ source: "broken.workspace.ts", message: "boom" }),
         }),
       ]);
 
@@ -495,19 +489,14 @@ describe("applyDaemonEvent", () => {
 
   it.effect("replaces workspace states under their minted identity", () =>
     Effect.gen(function* () {
-      const failure: typeof WorkspaceState.Encoded = {
-        _tag: "Failed",
-        id: "acme",
-        source: "/repos/acme",
-        message: "boom",
-      };
+      const failure = WorkspaceStateInput.Failed({ id: "acme", source: "/repos/acme", message: "boom" });
       const failed = yield* fold([
-        event({ _tag: "WorkspaceChanged", workspace: registered("acme") }),
-        event({ _tag: "WorkspaceChanged", workspace: failure }),
+        event("WorkspaceChanged", { workspace: registered("acme") }),
+        event("WorkspaceChanged", { workspace: failure }),
       ]);
       const recovered = applyDaemonEvent(
         failed,
-        yield* event({ _tag: "WorkspaceChanged", workspace: registered("acme") }),
+        yield* event("WorkspaceChanged", { workspace: registered("acme") }),
       );
 
       assert.strictEqual(failed.workspaces.size, 1);
@@ -520,9 +509,8 @@ describe("applyDaemonEvent", () => {
   it.effect("removes a deregistered workspace and its items", () =>
     Effect.gen(function* () {
       const registeredBoard = yield* fold([
-        event({ _tag: "WorkspaceChanged", workspace: registered("acme") }),
-        event({
-          _tag: "ItemChanged",
+        event("WorkspaceChanged", { workspace: registered("acme") }),
+        event("ItemChanged", {
           workspace: "acme",
           item: readyToMerge("#1", "Implement"),
         }),
@@ -530,7 +518,7 @@ describe("applyDaemonEvent", () => {
 
       const removed = applyDaemonEvent(
         registeredBoard,
-        yield* event({ _tag: "WorkspaceRemoved", workspace: "acme" }),
+        yield* event("WorkspaceRemoved", { workspace: "acme" }),
       );
 
       assert.strictEqual(removed.workspaces.size, 0);

@@ -1,3 +1,4 @@
+import * as Data from "effect/Data";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
@@ -34,8 +35,7 @@ export type WorkItemRef = typeof WorkItemRef.Type;
 
 export type TrackerItem = Extract<WorkItemRef, { readonly _tag: "Issue" | "PullRequest" }>;
 
-export const isTrackerItem = (item: WorkItemRef): item is TrackerItem =>
-  item._tag === "Issue" || item._tag === "PullRequest";
+export const isTrackerItem = WorkItemRef.isAnyOf(["Issue", "PullRequest"]);
 
 const segment = (value: string | number) => encodeURIComponent(String(value));
 const keyProducers = {
@@ -59,23 +59,24 @@ const keyProducers = {
 
 export const keyOf = (ref: WorkItemRef) => WorkItemKey.make(keyProducers[ref._tag](ref as never));
 
-const keyParsers = new Map<string, (segments: ReadonlyArray<string>) => unknown>([
-  ["issue", ([workspace, id]) => ({ _tag: "Issue", workspace, id })],
-  ["pull-request", ([workspace, number]) => ({ _tag: "PullRequest", workspace, number: Number(number) })],
-  ["granola-note", ([connection, noteId]) => ({ _tag: "GranolaNote", connection, noteId })],
-  ["slack-message", ([team, channel, ts]) => ({ _tag: "SlackMessage", team, channel, ts })],
+const RefInput = Data.taggedEnum<typeof WorkItemRef.Encoded>();
+const keyParsers = new Map<
+  string,
+  (segments: readonly [string, string, string]) => typeof WorkItemRef.Encoded
+>([
+  ["issue", ([workspace, id]) => RefInput.Issue({ workspace, id })],
+  ["pull-request", ([workspace, number]) => RefInput.PullRequest({ workspace, number: Number(number) })],
+  ["granola-note", ([connection, noteId]) => RefInput.GranolaNote({ connection, noteId })],
+  ["slack-message", ([team, channel, ts]) => RefInput.SlackMessage({ team, channel, ts })],
   [
     "slack-conversation",
-    ([team, channel, threadTs]) => ({ _tag: "SlackConversation", team, channel, threadTs }),
+    ([team, channel, threadTs]) => RefInput.SlackConversation({ team, channel, threadTs }),
   ],
   [
     "schedule",
-    ([workflow, instant]) => ({ _tag: "ScheduleInstant", workflow, instantMillis: Number(instant) }),
+    ([workflow, instant]) => RefInput.ScheduleInstant({ workflow, instantMillis: Number(instant) }),
   ],
-  [
-    "fan-out",
-    ([parent, run, position]) => ({ _tag: "FanOutChild", parent, run, position: Number(position) }),
-  ],
+  ["fan-out", ([parent, run, position]) => RefInput.FanOutChild({ parent, run, position: Number(position) })],
 ]);
 
 const decodeKeySegment = Option.liftThrowable(decodeURIComponent);
@@ -86,7 +87,7 @@ export const refOfKey = (key: string) => {
   const parse = keyParsers.get(kind);
   if (parse === undefined) return null;
   return Option.all(encoded.map(decodeKeySegment)).pipe(
-    Option.flatMap((segments) => decodeRef(parse(segments))),
+    Option.flatMap(([first = "", second = "", third = ""]) => decodeRef(parse([first, second, third]))),
     Option.filter((ref) => keyOf(ref) === key),
     Option.getOrNull,
   );

@@ -1,6 +1,7 @@
 import { assert } from "@effect/vitest";
 import { localProcessSandbox } from "@tanstack/ai-sandbox-local-process";
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import * as Deferred from "effect/Deferred";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -17,6 +18,7 @@ import { watchWorktreeDiffs } from "./file-diff-feed";
 import { writeFile } from "./owned-tools";
 import { resolveBaseSha, type WorktreeSandbox } from "./sandbox";
 
+const WatchEvent = Data.taggedEnum<FileSystem.WatchEvent>();
 const DiffValue = Schema.Struct({ path: Schema.String, diff: Schema.String });
 const decodeDiffValue = Schema.decodeUnknownEffect(DiffValue);
 const fileDiffMaxBytes = 64 * 1024;
@@ -202,10 +204,7 @@ const startBlockedBatch = Effect.fn("file-diff-feed.test.startBlockedBatch")(fun
       process: { ...original.handle.process, spawn },
     },
   };
-  const events = [
-    { _tag: "Update", path: "seed.txt" },
-    { _tag: "Update", path: "other.txt" },
-  ] satisfies ReadonlyArray<FileSystem.WatchEvent>;
+  const events = [WatchEvent.Update({ path: "seed.txt" }), WatchEvent.Update({ path: "other.txt" })];
   const fiber = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
     Stream.runDrain,
     Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromIterable(events) })),
@@ -216,13 +215,19 @@ const startBlockedBatch = Effect.fn("file-diff-feed.test.startBlockedBatch")(fun
   return { fiber, terminated, killed };
 });
 
+type SystemErrorReason = Data.TaggedEnum<{
+  Unknown: Omit<ConstructorParameters<typeof PlatformError.SystemError>[0], "_tag">;
+}>;
+const SystemErrorReason = Data.taggedEnum<SystemErrorReason>();
+
 const watcherFailure = () =>
-  PlatformError.systemError({
-    _tag: "Unknown",
-    module: "FileSystem",
-    method: "watch",
-    cause: new Error("EMFILE: too many open files, watch"),
-  });
+  PlatformError.systemError(
+    SystemErrorReason.Unknown({
+      module: "FileSystem",
+      method: "watch",
+      cause: new Error("EMFILE: too many open files, watch"),
+    }),
+  );
 
 const deniedWatcherLayer = FileSystem.layerNoop({ watch: () => Stream.fail(watcherFailure()) });
 
@@ -265,6 +270,7 @@ export {
   startBlockedBatch,
   takeAllCalls,
   testProcessSignal,
+  WatchEvent,
   watcherFailure,
   withExecProbe,
   withHeldListCalls,

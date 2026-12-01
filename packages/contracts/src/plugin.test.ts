@@ -2,7 +2,12 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import { PluginOverview, pluginContributionId, pluginRequiringConnection } from "./plugin";
+import {
+  PluginContributionLoad,
+  PluginOverview,
+  pluginContributionId,
+  pluginRequiringConnection,
+} from "./plugin";
 
 describe("Plugin contract", () => {
   it.effect("answers the one Plugin requiring a Connection system, or none", () =>
@@ -51,7 +56,7 @@ describe("Plugin contract", () => {
                 localName: "linear",
                 summary: "Linear MCP server",
                 file: "/plugins/linear/mcp/linear.json",
-                load: { _tag: "Failed", reason: "invalid JSON" },
+                load: PluginContributionLoad.cases.Failed.make({ reason: "invalid JSON" }),
               },
             ],
           },
