@@ -1,0 +1,23 @@
+apps/cli/src/platform-fixtures.ts
+  s_4e05825d03d943::t_c1fde2682eda5f 198
+apps/cli/src/platform-worktree-fs.test.ts
+  s_4e05825d03d943::t_573189c59ca01e 30
+packages/engine/operating-instructions/follow-up-agent/INSTRUCTIONS.md
+  s_4e05825d03d943::t_3d55b797de21cc 67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0919eedce50fbfab3a710f0c2ee531152bbb6e45",
+  "prompts": {},
+  "sessions": {
+    "s_4e05825d03d943": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6c575e5f-ce1d-4560-8054-722bab894f6f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
