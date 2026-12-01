@@ -1,0 +1,65 @@
+CODING_STANDARDS.md
+  s_57828a538f6a4f::t_e39f97fdebf1e8 41-43
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  s_57828a538f6a4f::t_a56a756c9276ce 30,146-188,249-259
+apps/desktop/src/renderer/src/components/customize-place-menu.tsx
+  s_57828a538f6a4f::t_ef13f99a2f1447 36-38,167
+apps/desktop/src/renderer/src/components/provider-picker.tsx
+  s_57828a538f6a4f::t_f3708810f4029f 251-281,285,310-312
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  s_57828a538f6a4f::t_90ba502d15349a 187-217,351
+configs/lint/oxlint-plugin/index.ts
+  s_57828a538f6a4f::t_460a26947c8003 11,24
+configs/lint/oxlint-plugin/rules/no-ternary-in-ternary-branch-function.ts
+  s_57828a538f6a4f::t_3801986c666a00 1-38
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function-arrow-branch/invalid-example.ts
+  s_57828a538f6a4f::t_e117cdf5a1b6c1 1-4
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function-arrow-branch/valid-example.ts
+  s_57828a538f6a4f::t_5e56b866803436 1-6
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function/invalid-example.ts
+  s_57828a538f6a4f::t_808c63e4d8b9fd 1-4
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function/valid-example.ts
+  s_57828a538f6a4f::t_9845b62a72188a 1-8
+configs/lint/tests/rules.test.mjs
+  s_57828a538f6a4f::t_d4bf1ccbb6246f 252-269
+oxlint.config.ts
+  s_57828a538f6a4f::t_ba40d2c62df92a 56-57,121-126
+packages/contracts/src/workflow-edit.ts
+  s_57828a538f6a4f::t_060aee6399cd72 108-112,120
+packages/engine/src/connection-verify.test.ts
+  s_57828a538f6a4f::t_8dea681b1535e2 26
+packages/engine/src/connection.ts
+  s_57828a538f6a4f::t_deeb9e8e854a92 261-262
+packages/engine/src/coordination-control-store.ts
+  s_57828a538f6a4f::t_e0befb5909729d 73-77,229
+packages/engine/src/granola-source-fixtures.ts
+  s_57828a538f6a4f::t_8e4e3a4127bb93 146
+packages/engine/src/linear/oauth.test.ts
+  s_57828a538f6a4f::t_6a24e08c3a41b0 280-281,283
+packages/engine/src/tracker-trigger-source.ts
+  s_57828a538f6a4f::t_e5bf5401c7c92a 1-7,79-81,155
+packages/engine/src/trigger-observation-fixtures.ts
+  s_57828a538f6a4f::t_1af12e3e37be9e 285-287,296
+packages/engine/src/trigger-observation.ts
+  s_57828a538f6a4f::t_a9e79acf3b5854 94-96,372,417
+packages/engine/src/workflow-fixtures.ts
+  s_57828a538f6a4f::t_017d88c7b61f23 89,111
+packages/engine/src/workflow-run-cancel.test.ts
+  s_57828a538f6a4f::t_81b0757ab494bf 67-70,75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f6d8decdd04324f993a03213c0b0576461a162b0",
+  "prompts": {},
+  "sessions": {
+    "s_57828a538f6a4f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "27c4080e-bc08-467b-9516-dca608e20cb0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
