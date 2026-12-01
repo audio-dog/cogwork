@@ -1,36 +1,34 @@
-import { join } from "node:path";
-
 import { is } from "@electron-toolkit/utils";
+import { Clock, Config, Effect, Option, Path } from "effect";
 import { BrowserWindow, shell } from "electron";
 import windowStateKeeper from "electron-window-state";
 
 import icon from "../../resources/icon.png?asset";
 import { mainLogger } from "./logger";
+import { type WindowPreferencesStoreService, WindowPreferencesStore } from "./window-preferences";
 
 export interface MainWindowDeps {
   readonly shouldQuit: () => boolean;
-  // Read live on each close so a Settings toggle takes effect without recreating the window.
-  readonly closeToHide: () => boolean;
   readonly requestQuit: () => void;
 }
 
-export const showMainWindow = (deps: MainWindowDeps) => {
-  if (deps.shouldQuit()) return;
-  const window = BrowserWindow.getAllWindows()[0];
-  if (!window) {
-    createMainWindow(deps);
-    return;
-  }
-  if (window.isMinimized()) window.restore();
-  window.show();
-  window.focus();
-};
+interface RendererSource {
+  readonly devUrl: string | undefined;
+  readonly file: string;
+}
 
-const loadRenderer = (window: BrowserWindow): void => {
-  if (is.dev && process.env.ELECTRON_RENDERER_URL) {
-    window.loadURL(process.env.ELECTRON_RENDERER_URL);
+interface MainWindowEnvironment {
+  readonly renderer: RendererSource;
+  readonly preload: string;
+  readonly clock: Clock.Clock;
+  readonly preferences: WindowPreferencesStoreService;
+}
+
+const loadRenderer = (window: BrowserWindow, renderer: RendererSource): void => {
+  if (is.dev && renderer.devUrl) {
+    window.loadURL(renderer.devUrl);
   } else {
-    window.loadFile(join(__dirname, "../renderer/index.html"));
+    window.loadFile(renderer.file);
   }
 };
 
@@ -40,11 +38,11 @@ const loadRenderer = (window: BrowserWindow): void => {
 const maxReloadsPerWindow = 3;
 const reloadCooldownMs = 30_000;
 
-const installCrashRecovery = (window: BrowserWindow): void => {
+const installCrashRecovery = (window: BrowserWindow, environment: MainWindowEnvironment): void => {
   const reloads = { count: 0, firstAt: 0 };
 
   const reload = (why: string): void => {
-    const now = Date.now();
+    const now = environment.clock.currentTimeMillisUnsafe();
     if (now - reloads.firstAt > reloadCooldownMs) {
       reloads.count = 0;
       reloads.firstAt = now;
@@ -57,7 +55,7 @@ const installCrashRecovery = (window: BrowserWindow): void => {
     }
     reloads.count += 1;
     mainLogger.warn(`Recovering renderer (${why}); reload ${reloads.count}/${maxReloadsPerWindow}`);
-    loadRenderer(window);
+    loadRenderer(window, environment.renderer);
   };
 
   window.webContents.on("render-process-gone", (_event, details) => {
@@ -68,7 +66,7 @@ const installCrashRecovery = (window: BrowserWindow): void => {
   window.webContents.on("unresponsive", () => reload("unresponsive"));
 };
 
-export const createMainWindow = (deps: MainWindowDeps): BrowserWindow => {
+const createMainWindow = (deps: MainWindowDeps, environment: MainWindowEnvironment): BrowserWindow => {
   const windowState = windowStateKeeper({ defaultWidth: 1100, defaultHeight: 760 });
 
   const window = new BrowserWindow({
@@ -86,13 +84,13 @@ export const createMainWindow = (deps: MainWindowDeps): BrowserWindow => {
           titleBarOverlay: { color: "#00000000", symbolColor: "#9ca3af", height: 44 },
         }),
     webPreferences: {
-      preload: join(__dirname, "../preload/index.js"),
+      preload: environment.preload,
       sandbox: false,
     },
   });
 
   windowState.manage(window);
-  installCrashRecovery(window);
+  installCrashRecovery(window, environment);
 
   window.on("ready-to-show", () => window.show());
 
@@ -106,7 +104,8 @@ export const createMainWindow = (deps: MainWindowDeps): BrowserWindow => {
 
   window.on("close", (event) => {
     if (deps.shouldQuit()) return;
-    if (deps.closeToHide()) {
+    // Read live on each close so a Settings toggle takes effect without recreating the window.
+    if (environment.preferences.get().closeToHide) {
       event.preventDefault();
       window.hide();
       return;
@@ -116,7 +115,29 @@ export const createMainWindow = (deps: MainWindowDeps): BrowserWindow => {
     deps.requestQuit();
   });
 
-  loadRenderer(window);
+  loadRenderer(window, environment.renderer);
 
   return window;
 };
+
+const focusMainWindow = (window: BrowserWindow) => {
+  if (window.isMinimized()) window.restore();
+  window.show();
+  window.focus();
+};
+
+export const showMainWindow = Effect.fn("MainWindow.show")(function* (deps: MainWindowDeps) {
+  if (deps.shouldQuit()) return;
+  const window = BrowserWindow.getAllWindows()[0];
+  if (window) return focusMainWindow(window);
+  const path = yield* Path.Path;
+  const devUrl = yield* Config.option(Config.String("ELECTRON_RENDERER_URL")).pipe(Effect.orDie);
+  const clock = yield* Clock.Clock;
+  const preferences = yield* WindowPreferencesStore;
+  createMainWindow(deps, {
+    renderer: { devUrl: Option.getOrUndefined(devUrl), file: path.join(__dirname, "../renderer/index.html") },
+    preload: path.join(__dirname, "../preload/index.js"),
+    clock,
+    preferences,
+  });
+});

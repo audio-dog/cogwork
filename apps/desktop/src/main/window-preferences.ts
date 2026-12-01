@@ -1,19 +1,19 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-
+import { Context, Effect, FileSystem, Layer, Path, Schema } from "effect";
 import { app } from "electron";
 
 import type { WindowPreferences } from "../shared/ipc";
-import { mainLogger } from "./logger";
 
 const defaults: WindowPreferences = { closeToHide: true, profiling: false };
 
-export interface WindowPreferencesStore {
+export interface WindowPreferencesStoreService {
   readonly get: () => WindowPreferences;
-  readonly set: (preferences: Partial<WindowPreferences>) => WindowPreferences;
+  readonly set: (preferences: Partial<WindowPreferences>) => Effect.Effect<WindowPreferences>;
 }
 
-const defaultPath = () => join(app.getPath("userData"), "window-preferences.json");
+export class WindowPreferencesStore extends Context.Service<
+  WindowPreferencesStore,
+  WindowPreferencesStoreService
+>()("@cogwork/desktop/main/window-preferences/WindowPreferencesStore") {}
 
 const booleanProperty = (value: unknown, key: keyof WindowPreferences, fallback: boolean) => {
   if (typeof value !== "object" || value === null) return fallback;
@@ -27,28 +27,36 @@ const normalizePreferences = (value: unknown, fallback = defaults): WindowPrefer
   profiling: booleanProperty(value, "profiling", fallback.profiling),
 });
 
-const readFromDisk = (path: string): WindowPreferences => {
-  try {
-    return normalizePreferences(JSON.parse(readFileSync(path, "utf8")));
-  } catch {
-    return defaults;
-  }
-};
+const StoredPreferences = Schema.fromJsonString(Schema.Unknown);
+const decodeStored = Schema.decodeEffect(StoredPreferences);
+const encodeStored = Schema.encodeEffect(StoredPreferences);
 
-export const createWindowPreferencesStore = (path = defaultPath()): WindowPreferencesStore => {
-  const cache = { current: readFromDisk(path) };
-  return {
+const make = Effect.fn("WindowPreferencesStore.make")(function* (file?: string) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const storeFile = file ?? path.join(app.getPath("userData"), "window-preferences.json");
+  const stored = yield* fs.readFileString(storeFile).pipe(
+    Effect.flatMap(decodeStored),
+    Effect.map((value) => normalizePreferences(value)),
+    Effect.orElseSucceed(() => defaults),
+  );
+  const cache = { current: stored };
+
+  const persist = (preferences: WindowPreferences) =>
+    fs.makeDirectory(path.dirname(storeFile), { recursive: true }).pipe(
+      Effect.andThen(encodeStored(preferences)),
+      Effect.flatMap((json) => fs.writeFileString(storeFile, json)),
+      Effect.catch((error) => Effect.logWarning(`Failed to persist window preferences: ${error.message}`)),
+    );
+
+  return WindowPreferencesStore.of({
     get: () => cache.current,
-    set: (preferences) => {
-      cache.current = normalizePreferences(preferences, cache.current);
-      try {
-        mkdirSync(dirname(path), { recursive: true });
-        writeFileSync(path, JSON.stringify(cache.current), "utf8");
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        mainLogger.warn(`Failed to persist window preferences: ${message}`);
-      }
-      return cache.current;
-    },
-  };
-};
+    set: (preferences) =>
+      Effect.sync(() => {
+        cache.current = normalizePreferences(preferences, cache.current);
+        return cache.current;
+      }).pipe(Effect.tap(persist)),
+  });
+});
+
+export const layer = (file?: string) => Layer.effect(WindowPreferencesStore, make(file));
