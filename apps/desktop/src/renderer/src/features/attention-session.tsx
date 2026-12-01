@@ -391,16 +391,21 @@ export function AttentionClientProvider({
   const execute = (request: () => Promise<unknown>) =>
     Effect.runPromise(
       Effect.tryPromise({ try: request, catch: failureMessage }).pipe(
+        Effect.andThen(
+          Effect.try({
+            try: () => {
+              setFailure(null);
+              onRefresh();
+            },
+            catch: failureMessage,
+          }),
+        ),
         Effect.match({
           onFailure: (message) => {
             setFailure(message);
             return false;
           },
-          onSuccess: () => {
-            setFailure(null);
-            onRefresh();
-            return true;
-          },
+          onSuccess: () => true,
         }),
       ),
     );

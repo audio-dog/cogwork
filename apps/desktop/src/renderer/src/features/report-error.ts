@@ -1,3 +1,4 @@
+import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 
 import type { RendererErrorReport } from "../../../shared/ipc";
@@ -10,6 +11,6 @@ export const reportRendererError = (error: unknown, origin: string): void => {
     message: error instanceof Error ? error.message : String(error),
     stack: error instanceof Error ? error.stack : undefined,
   };
-  Effect.runSync(Effect.logError(`[${origin}]`, error));
+  Effect.runSync(Console.error(`[${origin}]`, error));
   window.cogwork?.reportError(report);
 };
