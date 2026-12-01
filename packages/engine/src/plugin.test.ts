@@ -13,6 +13,7 @@ import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { ControlStore } from "./control-store";
@@ -254,7 +255,7 @@ layer(NodeServices.layer)((it) => {
       const contributions = (yield* plugins.overview).plugins.flatMap((plugin) => plugin.contributions);
 
       assert.deepStrictEqual(
-        contributions.filter(({ load }) => load._tag === "Failed").map(({ id, load }) => ({ id, load })),
+        contributions.filter(({ load }) => Predicate.isTagged(load, "Failed")).map(({ id, load }) => ({ id, load })),
         [],
       );
       assert.isNotEmpty(contributions.filter(({ kind }) => kind === "mcp-server"));
