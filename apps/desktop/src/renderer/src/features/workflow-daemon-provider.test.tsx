@@ -1,13 +1,21 @@
 // @vitest-environment happy-dom
 
-import { PrincipalId, WorkflowDocument, WorkflowId, type WorkflowRecord } from "@cogwork/contracts";
+import {
+  PrincipalId,
+  WorkflowDocument,
+  WorkflowId,
+  type WorkflowRecord,
+  WorkflowWorkspaceSelection,
+} from "@cogwork/contracts";
 import { assert, beforeEach, describe, it } from "@effect/vitest";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { vi } from "vitest";
 
-import type { CogworkBridge } from "../../../shared/ipc";
+import type { CogworkBridge, DesktopNotificationStatus } from "../../../shared/ipc";
 import { Configuration } from "../components/configuration-provider";
 import {
   createWorkflowAtom,
@@ -23,8 +31,10 @@ import { buttonNamed } from "./workflow-session-fixtures";
 
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
-const enableNotifications = vi.hoisted(() =>
-  vi.fn<CogworkBridge["notifications"]["enable"]>(() => Promise.resolve({ _tag: "ready" })),
+const NotificationStatus = Data.taggedEnum<DesktopNotificationStatus>();
+
+const enableNotifications = vi.fn<CogworkBridge["notifications"]["enable"]>(() =>
+  Promise.resolve(NotificationStatus.ready()),
 );
 
 vi.mock("./desktop-notifications", () => ({ DesktopNotificationCoordinator: () => null }));
@@ -43,7 +53,7 @@ vi.mock("@effect/atom-react", (importOriginal) =>
 
 const workflowDocument = WorkflowDocument.make({
   name: "Created Workflow",
-  workspaces: { _tag: "Every" },
+  workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
   triggers: [],
   operations: [],
 });
@@ -115,14 +125,10 @@ describe("DaemonWorkflowProvider", () => {
     atomActions.set(switchWorkflowAtom, () => Promise.resolve({ workflow: { ...record, enabled: true } }));
     Reflect.set(window, "cogwork", { notifications: { enable: enableNotifications } });
     enableNotifications.mockClear();
-    atomValues.set(workflowsAtom, {
-      _tag: "Success",
-      waiting: false,
-      value: { workflows: [], unreadable: [] },
-    });
-    atomValues.set(workflowCatalogAtom, { _tag: "Initial", waiting: false });
-    atomValues.set(harnessCatalogsAtom, { _tag: "Initial", waiting: false });
-    atomValues.set(workflowTemplatesAtom, { _tag: "Initial", waiting: false });
+    atomValues.set(workflowsAtom, AsyncResult.success({ workflows: [], unreadable: [] }));
+    atomValues.set(workflowCatalogAtom, AsyncResult.initial());
+    atomValues.set(harnessCatalogsAtom, AsyncResult.initial());
+    atomValues.set(workflowTemplatesAtom, AsyncResult.initial());
   });
 
   it.effect("shows a created Workflow before its change event arrives", () =>

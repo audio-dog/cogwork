@@ -1,17 +1,20 @@
 import {
+  Cause,
   keyOf,
   LineageId,
+  SlackChannelId,
+  SlackMessageTs,
+  SlackTeamId,
   WorkflowActionTarget,
   WorkflowCatalogKey,
   WorkflowId,
   WorkflowNodeId,
   WorkItemId,
-  type WorkItemRef,
+  WorkItemRef,
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
 
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { actionEntryFor } from "./workflow-action-registry";
@@ -19,7 +22,14 @@ import { actionEntryFor } from "./workflow-action-registry";
 const admissionFor = (ref: WorkItemRef): TriggerAdmission => {
   const entry = WorkflowCatalogKey.make("slack.i-am-mentioned");
   return {
-    event: { key: ref, revision: "1", cause: { _tag: "Unknown" }, atMillis: 1, entry, workspace: null },
+    event: {
+      key: ref,
+      revision: "1",
+      cause: Cause.cases.Unknown.make({}),
+      atMillis: 1,
+      entry,
+      workspace: null,
+    },
     subscription: {
       workflow: WorkflowId.make("slack-writes"),
       trigger: WorkflowNodeId.make("mentioned"),
@@ -52,33 +62,34 @@ const targetOf = (action: string, ref: WorkItemRef) => {
   });
 };
 
-const threadReply = {
-  _tag: "SlackMessage",
+const threadReply = WorkItemRef.cases.SlackMessage.make({
   team: "T1",
   channel: "C1",
   ts: "901.000",
   threadTs: "900.000",
-} as const;
-const conversation = { _tag: "SlackConversation", team: "T1", channel: "C1", threadTs: "900.000" } as const;
-const issue = {
-  _tag: "Issue",
+});
+const conversation = WorkItemRef.cases.SlackConversation.make({
+  team: "T1",
+  channel: "C1",
+  threadTs: "900.000",
+});
+const issue = WorkItemRef.cases.Issue.make({
   workspace: WorkspaceId.make("repo"),
   id: WorkItemId.make("#904"),
-} as const;
-const decodeTarget = Schema.decodeUnknownEffect(WorkflowActionTarget);
+});
+const threadTarget = (ts: string) =>
+  WorkflowActionTarget.cases.SlackMessage.make({
+    team: SlackTeamId.make("T1"),
+    channel: SlackChannelId.make("C1"),
+    ts: SlackMessageTs.make(ts),
+    threadTs: SlackMessageTs.make("900.000"),
+  });
 
 describe("Slack Action entries", () => {
   it.effect("freezes the thread root of a threaded Slack item", () =>
     Effect.gen(function* () {
-      const threaded = { _tag: "SlackMessage", team: "T1", channel: "C1", threadTs: "900.000" };
-      assert.deepStrictEqual(
-        yield* targetOf("reply-in-thread", threadReply),
-        yield* decodeTarget({ ...threaded, ts: "901.000" }),
-      );
-      assert.deepStrictEqual(
-        yield* targetOf("draft-reply-in-slack", conversation),
-        yield* decodeTarget({ ...threaded, ts: "900.000" }),
-      );
+      assert.deepStrictEqual(yield* targetOf("reply-in-thread", threadReply), threadTarget("901.000"));
+      assert.deepStrictEqual(yield* targetOf("draft-reply-in-slack", conversation), threadTarget("900.000"));
     }),
   );
 

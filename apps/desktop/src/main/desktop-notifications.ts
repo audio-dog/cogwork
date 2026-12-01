@@ -1,4 +1,4 @@
-import { Effect } from "effect";
+import { Data, Effect, Predicate } from "effect";
 
 import {
   type DesktopNotificationRequest,
@@ -31,8 +31,7 @@ interface DesktopNotificationDeps {
   readonly launchIdentifier: string | null;
 }
 
-const inactiveStatus = { _tag: "inactive" } as const satisfies DesktopNotificationStatus;
-const readyStatus = { _tag: "ready" } as const satisfies DesktopNotificationStatus;
+export const NotificationStatus = Data.taggedEnum<DesktopNotificationStatus>();
 const validId = (id: string) => id.length > 0 && id.length <= desktopNotificationLimits.id;
 
 const validRequest = ({ id, focus, title, body }: DesktopNotificationRequest) =>
@@ -83,7 +82,7 @@ export const createDesktopNotifications = Effect.fn("DesktopNotifications.make")
   } = {
     enabled: false,
     supported: false,
-    status: inactiveStatus,
+    status: NotificationStatus.inactive(),
     live: new Map(),
     knownItems: new Map(),
     hasReadModel: false,
@@ -99,7 +98,7 @@ export const createDesktopNotifications = Effect.fn("DesktopNotifications.make")
 
   const fail = (message: string) => {
     deps.logFailure(message);
-    return publishStatus({ _tag: "failed", message });
+    return publishStatus(NotificationStatus.failed({ message }));
   };
 
   const flushNavigation = () => {
@@ -129,7 +128,7 @@ export const createDesktopNotifications = Effect.fn("DesktopNotifications.make")
 
   const restoreHistory = (history: readonly DesktopNotificationHandle[]) => {
     history.filter(({ id }) => validId(id)).forEach(attach);
-    const status = publishStatus(readyStatus);
+    const status = publishStatus(NotificationStatus.ready());
     flushNavigation();
     return status;
   };
@@ -173,7 +172,7 @@ export const createDesktopNotifications = Effect.fn("DesktopNotifications.make")
       });
     validRequests
       .filter(({ id }) => !state.live.has(id))
-      .filter(() => state.status._tag !== "failed")
+      .filter(() => !Predicate.isTagged(state.status, "failed"))
       .forEach((request) => {
         const notification = deps.create(request);
         attach(notification);

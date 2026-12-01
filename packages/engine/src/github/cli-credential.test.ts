@@ -1,5 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as PlatformError from "effect/PlatformError";
@@ -12,6 +13,11 @@ import * as Stream from "effect/Stream";
 import { TestClock } from "effect/testing";
 
 import { makeCliCredentialSource } from "./cli-credential";
+
+type SystemErrorReason = Data.TaggedEnum<{
+  NotFound: Omit<ConstructorParameters<typeof PlatformError.SystemError>[0], "_tag">;
+}>;
+const SystemErrorReason = Data.taggedEnum<SystemErrorReason>();
 
 const output = (value: string) => Stream.make(new TextEncoder().encode(value));
 
@@ -200,12 +206,13 @@ describe("GitHub CLI credential source", () => {
           ChildProcessSpawner.ChildProcessSpawner,
           ChildProcessSpawner.make(() =>
             Effect.fail(
-              PlatformError.systemError({
-                _tag: "NotFound",
-                module: "ChildProcess",
-                method: "spawn",
-                description: "sensitive host detail",
-              }),
+              PlatformError.systemError(
+                SystemErrorReason.NotFound({
+                  module: "ChildProcess",
+                  method: "spawn",
+                  description: "sensitive host detail",
+                }),
+              ),
             ),
           ),
         ),

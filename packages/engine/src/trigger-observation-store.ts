@@ -293,6 +293,11 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
   } satisfies TriggerObservationStoreService;
 });
 
+export const memoryTriggerObservationStoreLayer = Layer.effect(
+  TriggerObservationStore,
+  makeMemoryTriggerObservationStore,
+);
+
 export const controlStoreTriggerObservationStoreLayer = Layer.effect(
   TriggerObservationStore,
   makeControlStoreTriggerObservationStore,

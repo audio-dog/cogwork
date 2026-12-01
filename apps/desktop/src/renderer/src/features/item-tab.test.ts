@@ -2,9 +2,12 @@ import {
   applyDaemonEvent,
   type Board,
   type BoardItem,
+  DaemonEvent,
   HarnessName,
   initialBoard,
   LineageId,
+  ParkReason,
+  ReadModelItem,
   RunId,
   RunSummary,
   SchedulerQueue,
@@ -12,6 +15,7 @@ import {
   WorkflowNodeId,
   WorkflowPark,
   WorkItemId,
+  WorkItemRef,
   WorkspaceId,
 } from "@cogwork/contracts";
 import { describe, expect, it } from "vitest";
@@ -39,8 +43,7 @@ const run = (status: RunSummary["status"]) =>
 
 const readyEntry: BoardItem = {
   workspace: WorkspaceId.make("acme"),
-  item: {
-    _tag: "ReadyToMerge",
+  item: ReadModelItem.cases.ReadyToMerge.make({
     id: WorkItemId.make("#7"),
     title: "Fix login",
     url: "https://github.com/acme/web/pull/9",
@@ -52,7 +55,7 @@ const readyEntry: BoardItem = {
       baseDivergence: "clean",
       waitingSinceMillis: 1,
     },
-  },
+  }),
 };
 
 const operationNames = ({ operation }: { readonly operation: string }) =>
@@ -97,17 +100,19 @@ describe("queue state", () => {
   const entry = { workspace: acme, workItem, workflow: triage, operation: "triage" };
   const otherEntry = { ...entry, workItem: WorkItemId.make("issue:acme:%238") };
   const withQueue = (board: Board, picture: Partial<SchedulerQueue>) =>
-    applyDaemonEvent(board, {
-      _tag: "QueueChanged",
-      emittedAtMillis: 1,
-      queue: SchedulerQueue.make({ queued: [], waiting: [], ...picture }),
-    });
+    applyDaemonEvent(
+      board,
+      DaemonEvent.cases.QueueChanged.make({
+        emittedAtMillis: 1,
+        queue: SchedulerQueue.make({ queued: [], waiting: [], ...picture }),
+      }),
+    );
   const withRun = (status: RunSummary["status"]) => ({
     ...initialBoard,
     runs: new Map([["run-1", run(status)]]),
   });
   const stuck = WorkflowPark.make({
-    item: { _tag: "Issue", workspace: acme, id: WorkItemId.make("#7") },
+    item: WorkItemRef.cases.Issue.make({ workspace: acme, id: WorkItemId.make("#7") }),
     workflow: triage,
     publishedRevision: 1,
     operation: WorkflowNodeId.make("triage"),
@@ -116,7 +121,7 @@ describe("queue state", () => {
     summary: "Tests fail",
     changedSinceParked: false,
     commands: ["hand-back"],
-    reason: { _tag: "Stuck", summary: "Tests fail" },
+    reason: ParkReason.cases.Stuck.make({ summary: "Tests fail" }),
     attempt: null,
     parkedAtMillis: 1,
     plan: null,
@@ -142,8 +147,16 @@ describe("queue state", () => {
 
 describe("start over", () => {
   it.each([
-    ["reads an issue", "issue:acme:%237", { _tag: "Issue", workspace: "acme", id: "#7" }],
-    ["reads a pull request", "pull-request:acme:9", { _tag: "PullRequest", workspace: "acme", number: 9 }],
+    [
+      "reads an issue",
+      "issue:acme:%237",
+      WorkItemRef.cases.Issue.make({ workspace: WorkspaceId.make("acme"), id: WorkItemId.make("#7") }),
+    ],
+    [
+      "reads a pull request",
+      "pull-request:acme:9",
+      WorkItemRef.cases.PullRequest.make({ workspace: WorkspaceId.make("acme"), number: 9 }),
+    ],
     ["refuses a Slack message", "slack-message:T1:C1:1.2", null],
   ])("%s as a tracker item", (_case, key, expected) => {
     expect(trackerItemOfKey(WorkItemId.make(key))).toStrictEqual(expected);

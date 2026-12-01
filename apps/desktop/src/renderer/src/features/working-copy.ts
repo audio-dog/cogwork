@@ -17,6 +17,7 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Queue from "effect/Queue";
 import * as RcMap from "effect/RcMap";
 import * as Schema from "effect/Schema";
@@ -332,7 +333,7 @@ export const viewOf = (
   const [first, ...rest] = pending.flat();
   if (!first) return accepted;
   const applied = applyWorkflowEdits(accepted.workingCopy, [first, ...rest]);
-  if (applied._tag !== "Ok") return accepted;
+  if (!Predicate.isTagged(applied, "Ok")) return accepted;
   return {
     ...accepted,
     workingCopy: applied.value,

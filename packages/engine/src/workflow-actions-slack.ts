@@ -1,4 +1,7 @@
 import {
+  SlackChannelId,
+  SlackMessageTs,
+  SlackTeamId,
   SlackWriteKey,
   WorkflowActionOrigin,
   type WorkflowActionPlanStep,
@@ -19,16 +22,16 @@ import {
   parameterValues,
   stringInput,
   type TargetProducer,
-  WorkflowActionPlanDecodeError,
 } from "./workflow-action-entry";
 
-const decodeSlackTarget = Schema.decodeUnknownEffect(WorkflowActionTarget);
-
-const slackTarget = (target: unknown) =>
-  decodeSlackTarget(target).pipe(
-    Effect.mapError(() =>
-      WorkflowActionPlanDecodeError.make({ reason: "invalid", message: "The Slack target is invalid" }),
-    ),
+const slackMessageTarget = (team: string, channel: string, ts: string, threadTs: string) =>
+  Effect.succeed<WorkflowActionTarget>(
+    WorkflowActionTarget.cases.SlackMessage.make({
+      team: SlackTeamId.make(team),
+      channel: SlackChannelId.make(channel),
+      ts: SlackMessageTs.make(ts),
+      threadTs: SlackMessageTs.make(threadTs),
+    }),
   );
 
 const slackItemTarget: TargetProducer = ({ admission }) =>
@@ -36,21 +39,9 @@ const slackItemTarget: TargetProducer = ({ admission }) =>
     admission.event.key,
     {
       SlackMessage: ({ team, channel, ts, threadTs }) =>
-        slackTarget({
-          _tag: "SlackMessage",
-          team,
-          channel,
-          ts,
-          threadTs: threadTs ?? ts,
-        }),
+        slackMessageTarget(team, channel, ts, threadTs ?? ts),
       SlackConversation: ({ team, channel, threadTs }) =>
-        slackTarget({
-          _tag: "SlackMessage",
-          team,
-          channel,
-          ts: threadTs,
-          threadTs,
-        }),
+        slackMessageTarget(team, channel, threadTs, threadTs),
     },
     () => decodeFailure("The Slack action needs a Slack item"),
   );
@@ -58,7 +49,7 @@ const slackItemTarget: TargetProducer = ({ admission }) =>
 const slackChannelTarget: TargetProducer = ({ parameters }) => {
   const channel = parameters.find(({ id }) => id === "channel")?.value.trim();
   return channel
-    ? slackTarget({ _tag: "SlackChannel", channel })
+    ? Effect.succeed(WorkflowActionTarget.cases.SlackChannel.make({ channel: SlackChannelId.make(channel) }))
     : decodeFailure("The Slack message action needs a channel");
 };
 
