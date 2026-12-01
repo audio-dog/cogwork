@@ -7,6 +7,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import * as PlatformError from "effect/PlatformError";
 import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
@@ -215,11 +216,36 @@ const startBlockedBatch = Effect.fn("file-diff-feed.test.startBlockedBatch")(fun
   return { fiber, terminated, killed };
 });
 
+const watcherFailure = () =>
+  PlatformError.systemError({
+    _tag: "Unknown",
+    module: "FileSystem",
+    method: "watch",
+    cause: new Error("EMFILE: too many open files, watch"),
+  });
+
+const deniedWatcherLayer = FileSystem.layerNoop({ watch: () => Stream.fail(watcherFailure()) });
+
+const awaitTestEffect = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+  effect.pipe(
+    Effect.raceFirst(
+      TestClock.adjust("50 millis").pipe(
+        Effect.andThen(TestClock.withLive(Effect.sleep("1 millis"))),
+        Effect.forever,
+      ),
+    ),
+  );
+
+const deniedWatcherWithExecCalls = Layer.mergeAll(deniedWatcherLayer, ExecCalls.layer);
+
 export {
   advanceUntil,
+  awaitTestEffect,
   coalesceOutput,
   DiffValue,
   decodeDiffValue,
+  deniedWatcherLayer,
+  deniedWatcherWithExecCalls,
   diffTruncationMarker,
   ExecCalls,
   emptyOutput,
@@ -239,6 +265,7 @@ export {
   startBlockedBatch,
   takeAllCalls,
   testProcessSignal,
+  watcherFailure,
   withExecProbe,
   withHeldListCalls,
   yieldToHost,

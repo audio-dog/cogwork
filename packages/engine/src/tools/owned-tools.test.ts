@@ -10,7 +10,6 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as Latch from "effect/Latch";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
 import * as Tracer from "effect/Tracer";
 
@@ -20,7 +19,7 @@ import { openSandbox } from "./owned-tools-fixtures";
 import { fullProfile } from "./policy";
 import type { WorktreeSandbox } from "./sandbox";
 
-const runId = Schema.decodeSync(RunId)("run-tool-cancel");
+const runId = RunId.make("run-tool-cancel");
 const interruptionGate = Latch.makeUnsafe();
 
 const makeTools = Effect.fn("owned-tools.test.makeTools")(function* (

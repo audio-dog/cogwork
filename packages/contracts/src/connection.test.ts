@@ -1,4 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
@@ -9,83 +10,99 @@ import {
   connectionIdOf,
   connectionSystemOf,
 } from "./connection";
+import { assertRejected } from "./schema-rejection-fixtures";
 
 describe("Connection", () => {
-  it("identifies one system account binding", () => {
-    const id = connectionIdOf("linear", "acme");
-    const connection = Schema.decodeSync(Connection)({
-      id,
-      system: "linear",
-      account: "acme",
-      status: "established",
-    });
+  it.effect("identifies one system account binding", () =>
+    Effect.gen(function* () {
+      const id = connectionIdOf("linear", "acme");
+      const connection = yield* Schema.decodeEffect(Connection)({
+        id,
+        system: "linear",
+        account: "acme",
+        status: "established",
+      });
 
-    assert.strictEqual(connection.id, "linear/acme");
-    assert.strictEqual(connectionSystemOf(connection.id), "linear");
-  });
+      assert.strictEqual(connection.id, "linear/acme");
+      assert.strictEqual(connectionSystemOf(connection.id), "linear");
+    }),
+  );
 
-  it("decodes API keys as redacted establishment input", () => {
-    const establishment = Schema.decodeSync(ConnectionEstablishment)({
-      system: "github",
-      source: { _tag: "ApiKey", key: "secret" },
-    });
+  it.effect("decodes API keys as redacted establishment input", () =>
+    Effect.gen(function* () {
+      const establishment = yield* Schema.decodeEffect(ConnectionEstablishment)({
+        system: "github",
+        source: { _tag: "ApiKey", key: "secret" },
+      });
 
-    assert.strictEqual(establishment.source._tag, "ApiKey");
-    if (establishment.source._tag !== "ApiKey") return;
-    assert.strictEqual(Redacted.value(establishment.source.key), "secret");
-  });
+      assert.strictEqual(establishment.source._tag, "ApiKey");
+      if (establishment.source._tag !== "ApiKey") return;
+      assert.strictEqual(Redacted.value(establishment.source.key), "secret");
+    }),
+  );
 
-  it("decodes the GitHub CLI marker without a typed account", () => {
-    const establishment = Schema.decodeSync(ConnectionEstablishment)({
-      system: "github",
-      source: { _tag: "GitHubCli" },
-    });
+  it.effect("decodes the GitHub CLI marker without a typed account", () =>
+    Effect.gen(function* () {
+      const establishment = yield* Schema.decodeEffect(ConnectionEstablishment)({
+        system: "github",
+        source: { _tag: "GitHubCli" },
+      });
 
-    assert.deepStrictEqual(establishment, {
-      system: "github",
-      source: { _tag: "GitHubCli" },
-    });
-  });
+      assert.deepStrictEqual(establishment, {
+        system: "github",
+        source: { _tag: "GitHubCli" },
+      });
+    }),
+  );
 
-  it("requires Linear establishments to name an account", () => {
-    const decode = Schema.decodeUnknownSync(ConnectionEstablishment);
+  it.effect("requires Linear establishments to name an account", () =>
+    assertRejected(
+      Schema.decodeUnknownEffect(ConnectionEstablishment)({ system: "linear", source: { _tag: "Stored" } }),
+      '["account"]',
+    ),
+  );
 
-    assert.throws(() => decode({ system: "linear", source: { _tag: "Stored" } }));
-  });
+  it.effect("accepts Granola establishments with a typed account", () =>
+    Effect.gen(function* () {
+      const establishment = yield* Schema.decodeEffect(ConnectionEstablishment)({
+        system: "granola",
+        account: "person@example.com",
+        source: { _tag: "ApiKey", key: "grn_secret" },
+      });
 
-  it("accepts Granola establishments with a typed account", () => {
-    const establishment = Schema.decodeSync(ConnectionEstablishment)({
-      system: "granola",
-      account: "person@example.com",
-      source: { _tag: "ApiKey", key: "grn_secret" },
-    });
+      if (establishment.system !== "granola") assert.fail("Expected Granola establishment");
+      assert.strictEqual(connectionIdOf("granola", establishment.account), "granola/person@example.com");
+    }),
+  );
 
-    if (establishment.system !== "granola") assert.fail("Expected Granola establishment");
-    assert.strictEqual(connectionIdOf("granola", establishment.account), "granola/person@example.com");
-  });
+  it.effect("accepts Slack only through a saved browser grant", () =>
+    Effect.gen(function* () {
+      const decode = Schema.decodeUnknownEffect(ConnectionEstablishment);
+      const establishment = yield* decode({
+        system: "slack",
+        account: "T-STUB",
+        source: { _tag: "Stored" },
+      });
 
-  it("accepts Slack only through a saved browser grant", () => {
-    const decode = Schema.decodeUnknownSync(ConnectionEstablishment);
-    const establishment = decode({
-      system: "slack",
-      account: "T-STUB",
-      source: { _tag: "Stored" },
-    });
+      assert.deepStrictEqual(establishment, {
+        system: "slack",
+        account: "T-STUB",
+        source: { _tag: "Stored" },
+      });
+      yield* assertRejected(
+        decode({ system: "slack", account: "T-STUB", source: { _tag: "ApiKey", key: "secret" } }),
+        'Expected "Stored"',
+      );
+    }),
+  );
 
-    assert.deepStrictEqual(establishment, {
-      system: "slack",
-      account: "T-STUB",
-      source: { _tag: "Stored" },
-    });
-    assert.throws(() =>
-      decode({ system: "slack", account: "T-STUB", source: { _tag: "ApiKey", key: "secret" } }),
-    );
-  });
-
-  it("rejects ids without a known system and account", () => {
-    const decode = Schema.decodeSync(ConnectionId);
-    assert.throws(() => decode("unbound"));
-    assert.throws(() => decode("linear/"));
-    assert.throws(() => decode("unknown/acme"));
-  });
+  it.effect("rejects ids without a known system and account", () =>
+    Effect.gen(function* () {
+      const decode = Schema.decodeEffect(ConnectionId);
+      const knownSystemAndAccount = String.raw`^(github|linear|granola|slack)\/.+$`;
+      yield* assertRejected(decode("unbound"), knownSystemAndAccount);
+      yield* assertRejected(decode("linear/"), knownSystemAndAccount);
+      yield* assertRejected(decode("unknown/acme"), knownSystemAndAccount);
+    }),
+  );
 });
