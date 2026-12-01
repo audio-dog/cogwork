@@ -20,14 +20,15 @@ const ready = Worktree.PullRequestReadiness.Ready({
   baseBranch: "main",
 });
 
+const lockedRefFailure = new GitError({
+  command: "fetch origin",
+  message: "cannot lock ref refs/remotes/origin/main",
+  retryable: true,
+});
+
 describe("Worktree.pullRequestReadiness", () => {
-  it.effect("uses cached refs when the refresh fails", () => {
-    const failure = new GitError({
-      command: "fetch origin",
-      message: "cannot lock ref refs/remotes/origin/main",
-      retryable: true,
-    });
-    return Effect.gen(function* () {
+  it.effect("uses cached refs when the refresh fails", () =>
+    Effect.gen(function* () {
       const recorder = yield* WorktreeRecorder;
       const manager = yield* LayeredWorktree;
       const logs = yield* LogProbe;
@@ -46,7 +47,7 @@ describe("Worktree.pullRequestReadiness", () => {
         [
           [
             "failed to refresh pull request refs; continuing with cached refs",
-            { command: failure.command, message: failure.message },
+            { command: lockedRefFailure.command, message: lockedRefFailure.message },
           ],
         ],
       );
@@ -55,15 +56,15 @@ describe("Worktree.pullRequestReadiness", () => {
         Layer.merge(
           worktreeLayer({
             worktrees: [{ path: worktreePath(), branch: Worktree.branchName(item) }],
-            fetchFailure: failure,
+            fetchFailure: lockedRefFailure,
             remoteBranches: [Worktree.branchName(item)],
             divergenceByBase: { main: { ahead: 1, behind: 0 } },
           }),
           LogProbe.captureLayer,
         ),
       ),
-    );
-  });
+    ),
+  );
 
   it.effect("uses the engine-owned local head when the expected worktree is on another branch", () =>
     Effect.gen(function* () {
@@ -145,9 +146,8 @@ describe("Worktree.pullRequestReadiness", () => {
     ),
   );
 
-  it.effect("declines when refresh confirms the cached base was deleted", () => {
-    const headBranch = Worktree.branchName(item);
-    return Effect.gen(function* () {
+  it.effect("declines when refresh confirms the cached base was deleted", () =>
+    Effect.gen(function* () {
       const recorder = yield* WorktreeRecorder;
       const manager = yield* LayeredWorktree;
 
@@ -167,11 +167,11 @@ describe("Worktree.pullRequestReadiness", () => {
             missingBranches: ["main"],
             retryable: true,
           }),
-          remoteBranches: [headBranch],
+          remoteBranches: [Worktree.branchName(item)],
         }),
       ),
-    );
-  });
+    ),
+  );
 
   it.effect("returns the engine-owned head and base when the gate passes", () =>
     Effect.gen(function* () {

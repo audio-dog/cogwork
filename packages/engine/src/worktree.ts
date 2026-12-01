@@ -116,17 +116,12 @@ export const make = Effect.gen(function* () {
   const withRunOwnershipLock = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
     TxReentrantLock.withReadLock(retentionLock, effect);
 
+  const acquireWriteUnlessLocked = (locked: boolean) =>
+    locked ? Effect.succeed(false) : Effect.as(TxReentrantLock.acquireWrite(retentionLock), true);
+
   const tryWithMaintenanceLock = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
     Effect.acquireUseRelease(
-      Effect.tx(
-        TxReentrantLock.locked(retentionLock).pipe(
-          Effect.flatMap((locked) =>
-            locked
-              ? Effect.succeed(false)
-              : TxReentrantLock.acquireWrite(retentionLock).pipe(Effect.as(true)),
-          ),
-        ),
-      ),
+      TxReentrantLock.locked(retentionLock).pipe(Effect.flatMap(acquireWriteUnlessLocked), Effect.tx),
       (acquired) => (acquired ? Effect.asSome(effect) : Effect.succeed(Option.none<A>())),
       (acquired) => (acquired ? TxReentrantLock.releaseWrite(retentionLock) : Effect.void),
     );
@@ -266,10 +261,10 @@ export const make = Effect.gen(function* () {
     const operation = yield* git.operationInProgress(worktreePath);
     if (!operation) {
       yield* git.recordOperation(worktreePath, null);
-      return null;
+      return Option.none<GitOperationInProgress>();
     }
     const recorded = yield* git.recordedOperation(worktreePath);
-    if (isSameOperation(recorded, operation)) return operation;
+    if (isSameOperation(recorded, operation)) return Option.some(operation);
     return yield* new WorktreeError({
       reason: "operation-in-progress",
       branch,
@@ -314,12 +309,19 @@ export const make = Effect.gen(function* () {
       ? "registered"
       : yield* recoverUnregisteredPath(repoPath, root, branch, worktreePath);
     const registered = targetState === "registered";
-    const operationInProgress = registered ? yield* acceptRecordedOperation(worktreePath, branch) : null;
-    const keepsWorktreeAsItIs = registered && (operationInProgress !== null || options?.resume);
+    const operationInProgress = registered
+      ? yield* acceptRecordedOperation(worktreePath, branch)
+      : Option.none<GitOperationInProgress>();
+    const keepsWorktreeAsItIs = registered && (Option.isSome(operationInProgress) || options?.resume);
 
     if (keepsWorktreeAsItIs) {
       yield* configurePush(worktreePath, remote, options?.pushOwner);
-      return { branch, path: worktreePath, created: false, operationInProgress } satisfies EnsuredWorktree;
+      return {
+        branch,
+        path: worktreePath,
+        created: false,
+        operationInProgress: Option.getOrNull(operationInProgress),
+      } satisfies EnsuredWorktree;
     }
 
     const hasRemoteBranch = yield* git.remoteBranchExists(repoPath, remote, branch);
