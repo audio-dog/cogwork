@@ -1,0 +1,43 @@
+packages/engine/src/run-plan-mcp.test.ts
+  s_3c3e7f71810635::t_c1b0fd6b41743c 18,38,42-50
+packages/engine/src/run-plan-mcp.ts
+  s_900fdc9658a86b::t_8115deb231658f 35-49
+packages/engine/src/tool-gate-fixtures.ts
+  s_ca0ba06fa10941::t_5b405c35a32d11 16,51,163,176
+packages/engine/src/tool-gate.ts
+  s_900fdc9658a86b::t_2ab28e1afa636d 90-92
+packages/engine/src/workflow-run.ts
+  s_900fdc9658a86b::t_33af60576ca44d 286-307
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1dae10116216b542b71c91d36b66f02ca4c07e4e",
+  "prompts": {},
+  "sessions": {
+    "s_3c3e7f71810635": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "da82afc3-170c-4e89-8a01-568d714655d9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_900fdc9658a86b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3bdfe246-d299-433b-bffb-1c6cbcf6b0d8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ca0ba06fa10941": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1f2caf1a-7cfd-4a9d-adf4-73a1be8d73b4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
