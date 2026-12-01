@@ -1,0 +1,87 @@
+oxlint.config.ts
+  s_1125c12819a8a2::t_3c525c8ceb8174 4,174
+packages/engine/src/daemon-engine.ts
+  s_1125c12819a8a2::t_4e099dd23d0cc6 53-54
+packages/engine/src/run-plan-resolution.test.ts
+  s_1125c12819a8a2::t_8b2324012e17b5 7,15,27-28,30,56,113,140,142,150-167,169-193,226-239,241-245,247-251,254-308,311-312,330-331,350,353,377,387,393,396-397,401,416-427,429-438,441-443,445-482,484,503-513,515,517,520,525,530,533-540
+packages/engine/src/run-plan-resolution.ts
+  s_1125c12819a8a2::t_6a4f06171fc0a6 12,23,98,160-162,164,237
+packages/engine/src/run-plan-skill-source.ts
+  s_1125c12819a8a2::t_646fa7f8a49c3c 4,28-33,43
+packages/engine/src/run-plan.test.ts
+  s_1125c12819a8a2::t_c203e111773ac4 11
+packages/engine/src/run-plan.ts
+  s_1125c12819a8a2::t_b6fb08993ba1f1 11-12,16-17,23,72
+packages/engine/src/run-preparation.test.ts
+  s_1125c12819a8a2::t_4bae60d69caaf2 43-48,50,66,87-92,220-234,254,271-277,314-317
+packages/engine/src/run-preparation.ts
+  s_1125c12819a8a2::t_91e688bfc206bb 49-54
+packages/engine/src/run-recorder.test.ts
+  s_1125c12819a8a2::t_96f37b58cb7a11 16,26-31,65,88-90,275,332-334
+packages/engine/src/run-recorder.ts
+  s_1125c12819a8a2::t_141ce5512b9e4a 102-109,129-131
+packages/engine/src/scheduler.ts
+  s_1125c12819a8a2::t_11a767959b70d5 11,13,129-130,132-140,253,297,314,380-383
+packages/engine/src/session-choice.test.ts
+  s_1125c12819a8a2::t_d4769f0e46980d 12-16
+packages/engine/src/session-store.test.ts
+  s_1125c12819a8a2::t_e3b800a7275c92 15,23-29,35,155-157
+packages/engine/src/slack-client-fixtures.ts
+  s_1125c12819a8a2::t_6aae60ba0a20d2 1-9
+packages/engine/src/slack-client.test.ts
+  s_1125c12819a8a2::t_0c5aa6a3fb4a75 1-295
+packages/engine/src/slack-client.ts
+  s_1125c12819a8a2::t_dda957f12a27ed 1-527
+packages/engine/src/slack-source.ts
+  s_1125c12819a8a2::t_b14913ab647496 14-23,33-35,160-180,262-265,268-309,323-345,399-408
+packages/engine/src/slack-write.test.ts
+  s_1125c12819a8a2::t_0f9ab5776a2fb9 5-6,23,37-42,92,95,97-100,105,141-168,174-185,201-203,229,255,272-275,279-283,285,288-289
+packages/engine/src/slack-write.ts
+  s_1125c12819a8a2::t_9dced7b0b229e6 28,39-52,224-227,271-275,340-346,408,422
+packages/engine/src/sqlite-schema.ts
+  s_1125c12819a8a2::t_3472f7c09c612c 73
+packages/engine/src/subagent-file.ts
+  s_1125c12819a8a2::t_55d8d00d7fc0d3 43
+packages/engine/src/tracker-trigger-source.ts
+  s_1125c12819a8a2::t_e4bc7803799b63 55,153,166,177-188,272-286,289-296,328-337
+packages/engine/src/slack-source-ambient.test.ts
+  s_72c242bca0a186::t_2891322903cda2 1-332
+packages/engine/src/slack-source-fixtures.ts
+  s_af2044174c0d42::t_e71bf5ec91b4f5 1-140
+packages/engine/src/slack-source.test.ts
+  s_af2044174c0d42::t_67df9c65d22ec2 1,11-13,15-22,28,64-74
+packages/engine/src/slack-work-context.ts
+  s_72c242bca0a186::t_0e854f0d4fdfa3 1-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e33622d65de89619a759904c2a00619fd981fe19",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_72c242bca0a186": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-afce248a0e8b56d6f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_af2044174c0d42": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ac578baf326668981",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
