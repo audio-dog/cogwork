@@ -1,0 +1,99 @@
+apps/desktop/src/renderer/src/components/nav-sidebar.tsx
+  s_df5badacd4c3cc::t_29e164c4171a12 25,171-172,191-197
+apps/desktop/src/renderer/src/components/register-workspace-dialog.tsx
+  s_df5badacd4c3cc::t_70cec9e83c8638 30-31,42-44
+apps/desktop/src/renderer/src/components/right-panel-resize.tsx
+  s_df5badacd4c3cc::t_569d5922b94ad0 111
+apps/desktop/src/renderer/src/components/right-panel.tsx
+  s_df5badacd4c3cc::t_96e7ace64ea5ff 88-89,91,123-130,132,136
+apps/desktop/src/renderer/src/components/workflow-catalog-menu.tsx
+  s_df5badacd4c3cc::t_f4855070d861d1 54-64,68,71,485-486
+apps/desktop/src/renderer/src/components/workspace-setting-rows.tsx
+  s_df5badacd4c3cc::t_63c53f381ee0de 21-24,31,60,83-87,138
+apps/desktop/src/renderer/src/daemon/protocol.ts
+  s_df5badacd4c3cc::t_f46357e5cd7128 33,108,186
+apps/desktop/src/renderer/src/features/activity-session.tsx
+  s_df5badacd4c3cc::t_6853aca505f8e6 121-122
+apps/desktop/src/renderer/src/features/attention-session.test.tsx
+  s_df5badacd4c3cc::t_cae8a441884e62 185,188,222,240,366
+apps/desktop/src/renderer/src/features/attention-session.tsx
+  s_df5badacd4c3cc::t_af89a367dc09d6 20,164,169,233-237,361,391
+apps/desktop/src/renderer/src/features/configuration-picture.ts
+  s_df5badacd4c3cc::t_dc64f632e9c5cf 50-51,55-57,79,87,98,111-115,140-147,149-151
+apps/desktop/src/renderer/src/features/configuration-resolve.test.ts
+  s_df5badacd4c3cc::t_ba183220f87963 1,5,50
+apps/desktop/src/renderer/src/features/customize-places.ts
+  s_df5badacd4c3cc::t_a9cfcb0af5d571 117-122,129-131
+apps/desktop/src/renderer/src/features/daemon-failure.ts
+  s_df5badacd4c3cc::t_57fc7aeb7e52e2 2-3,7-13
+apps/desktop/src/renderer/src/features/desktop-notifications.tsx
+  s_df5badacd4c3cc::t_f2e1bae5555741 49,54-56
+apps/desktop/src/renderer/src/features/feed.ts
+  s_df5badacd4c3cc::t_eec10518e428ad 107-117,131-135
+apps/desktop/src/renderer/src/features/operation-settings.ts
+  s_df5badacd4c3cc::t_779e95312d2b04 201-202,297,302,384,389,392-400,405-406
+apps/desktop/src/renderer/src/features/plugin-configuration.ts
+  s_df5badacd4c3cc::t_45fe58667dac2b 108-131,137-157
+apps/desktop/src/renderer/src/features/provider-presentation.ts
+  s_df5badacd4c3cc::t_4495a78dbfb0c1 3-8,10,12-13
+apps/desktop/src/renderer/src/features/report-error.ts
+  s_df5badacd4c3cc::t_de276761b3f00a 8
+apps/desktop/src/renderer/src/features/run-activity.test.ts
+  s_df5badacd4c3cc::t_b1478e3a3151ce 1-8,38
+apps/desktop/src/renderer/src/features/run-activity.ts
+  s_df5badacd4c3cc::t_48dec6cc7360d1 38,42-43,407-410,412,454
+apps/desktop/src/renderer/src/features/run-transcript.test.ts
+  s_df5badacd4c3cc::t_02185e49b2aa77 3,54,75
+apps/desktop/src/renderer/src/features/run-transcript.ts
+  s_df5badacd4c3cc::t_b637c596d94d82 13,32-33,35-40,42-58,62-66,82,84-88,112-117,120-126,129-133,225,227,321-323
+apps/desktop/src/renderer/src/features/settings-catalog.ts
+  s_df5badacd4c3cc::t_91126e4866788b 115-116
+apps/desktop/src/renderer/src/features/use-window-preferences.ts
+  s_df5badacd4c3cc::t_2e58cba3eb8606 5-10,35-38
+apps/desktop/src/renderer/src/features/workflow-daemon-provider.test.tsx
+  s_df5badacd4c3cc::t_ace03eafcf2eb0 4,8-10,13,15-20,23-29,36,44-45,70-121,153-160,162-172,182
+apps/desktop/src/renderer/src/features/workflow-parks.ts
+  s_df5badacd4c3cc::t_fa27e4ca541cad 145-147,238-249,255
+apps/desktop/src/renderer/src/features/workflow-session-fixtures.tsx
+  s_df5badacd4c3cc::t_2a3082900c145c 11-16,264-275
+apps/desktop/src/renderer/src/features/workflow-session.test.tsx
+  s_df5badacd4c3cc::t_5fad1d30c3715b 40
+apps/desktop/src/renderer/src/features/workflow-transfer.ts
+  s_df5badacd4c3cc::t_baeba7647e9480 29,71
+apps/desktop/src/renderer/src/features/working-copy-provider.tsx
+  s_df5badacd4c3cc::t_2c754938f69343 130,132,159-164
+apps/desktop/src/renderer/src/features/workspace-record.test.ts
+  s_df5badacd4c3cc::t_e1d69827bdb32a 1,48-51,56
+apps/desktop/src/renderer/src/features/workspace-record.ts
+  s_df5badacd4c3cc::t_41f4a74308fa47 5,61
+apps/desktop/src/renderer/src/features/workspace-registration.ts
+  s_df5badacd4c3cc::t_bdc43e2cf861eb 52-55
+apps/desktop/src/renderer/src/routes/__root.tsx
+  s_df5badacd4c3cc::t_0be10065b89fde 26
+apps/desktop/src/renderer/src/routes/_app/attention.tsx
+  s_df5badacd4c3cc::t_6ea418c4934fe0 4,7,24-31,34
+apps/desktop/src/renderer/src/routes/settings/route.tsx
+  s_df5badacd4c3cc::t_27d3565c675a58 4-5,10-13,18
+apps/desktop/src/renderer/src/store/right-panel.test.ts
+  s_df5badacd4c3cc::t_4be3f8b11b6f56 24-29,42,140-142
+configs/lint/oxlint/anti-slop.ts
+  s_df5badacd4c3cc::t_110fd3439fff01 5,61
+oxlint.config.ts
+  s_df5badacd4c3cc::t_2769b8cfdf1b50 16,174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c660465cfbc9c6f9908c5f0a051a145b58b71059",
+  "prompts": {},
+  "sessions": {
+    "s_df5badacd4c3cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a07d7f89af227e408",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
