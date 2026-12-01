@@ -99,7 +99,7 @@ const make = Effect.fn("ledger.make")(function* () {
     Effect.asVoid(swallow(operation, query, () => undefined));
 
   const readRows = <A, E>(operation: string, query: () => Effect.Effect<ReadonlyArray<A>, E>) =>
-    swallow(operation, query, () => [] as ReadonlyArray<A>);
+    swallow(operation, query, (): ReadonlyArray<A> => []);
 
   const hardOperation = <A, E>(
     operation: RunLedger.RunLedgerError["operation"],

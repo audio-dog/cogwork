@@ -31,12 +31,11 @@ const maxValueLength = 2000;
 const clip = (text: string) =>
   text.length > maxValueLength ? `${text.slice(0, maxValueLength - 1)}…` : text;
 
-const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+const TerminalValue = Schema.Union([Schema.String, Schema.fromJsonString(Schema.Unknown)]);
+const encodeTerminalValue = Schema.encodeOption(TerminalValue);
 
-const compact = (value: unknown) => {
-  if (typeof value === "string") return sanitizeTerminalText(value);
-  return sanitizeTerminalText(Option.getOrElse(encodeJson(value), () => ""));
-};
+const compact = (value: typeof TerminalValue.Type) =>
+  sanitizeTerminalText(Option.getOrElse(encodeTerminalValue(value), () => ""));
 
 const withEntry = <V>(map: ReadonlyMap<string, V>, key: string, value: V) =>
   new Map([...map, [key, value] as const]);
@@ -204,9 +203,9 @@ const workspaceNames = (items: ReadonlyArray<BoardItem>) =>
 const workspaceLines = (items: ReadonlyArray<BoardItem>) =>
   workspaceNames(items).flatMap((name) => [
     `  ${terminalLine(name)}`,
-    ...items
-      .filter((entry) => entry.workspace === name)
-      .map((entry) => `    ${terminalLine(formatReadModelItem(entry.item))}`),
+    ...items.flatMap((entry) =>
+      entry.workspace === name ? [`    ${terminalLine(formatReadModelItem(entry.item))}`] : [],
+    ),
   ]);
 
 const runningLine = (run: RunSummary) =>

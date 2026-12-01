@@ -40,17 +40,6 @@ const spansDropped = Metric.counter("cogwork_telemetry_spans_dropped_total", {
   description: "Spans dropped when the local telemetry buffer is full.",
 });
 
-interface SpanRow {
-  readonly name: string;
-  readonly traceId: string;
-  readonly spanId: string;
-  readonly parent: string | null;
-  readonly start: number;
-  readonly duration: number;
-  readonly exit: "success" | "interrupt" | "failure";
-  readonly attributes: Readonly<Record<string, unknown>>;
-}
-
 interface MetricRow {
   readonly timestamp: number;
   readonly name: string;
@@ -177,7 +166,7 @@ const metricState = (snapshot: Metric.Metric.Snapshot) => {
   return snapshot.state;
 };
 
-const formatJson = (value: unknown, fallback: string) => {
+const formatJson = (value: Parameters<typeof Formatter.formatJson>[0], fallback: string) => {
   try {
     return Formatter.formatJson(value);
   } catch {
@@ -190,7 +179,9 @@ const chunksOf = <A>(values: ReadonlyArray<A>, size: number) =>
     values.slice(index * size, (index + 1) * size),
   );
 
-const snapshotAttribute = (value: unknown) => {
+type SpanAttributeValue = Parameters<Tracer.Span["attribute"]>[1];
+
+const snapshotAttribute = (value: SpanAttributeValue) => {
   try {
     return structuredClone(value);
   } catch {
@@ -228,6 +219,8 @@ const spanRow = (span: Tracer.Span) => {
     ),
   };
 };
+
+type SpanRow = NonNullable<ReturnType<typeof spanRow>>;
 
 class PersistedSpan implements Tracer.Span {
   readonly _tag = "Span" as const;
@@ -284,11 +277,11 @@ class PersistedSpan implements Tracer.Span {
     if (row && !Queue.offerUnsafe(this.queue, row)) spansDropped.updateUnsafe(1, this.metricContext);
   }
 
-  attribute(key: string, value: unknown) {
+  attribute(key: string, value: SpanAttributeValue) {
     this.span.attribute(key, value);
   }
 
-  event(name: string, startTime: bigint, attributes?: Record<string, unknown>) {
+  event(name: string, startTime: bigint, attributes?: Parameters<Tracer.Span["event"]>[2]) {
     this.span.event(name, startTime, attributes);
   }
 

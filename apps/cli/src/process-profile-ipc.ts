@@ -43,14 +43,16 @@ const decodeProfileRequestChunk = (state: ProfileRequestLineState, text: string)
   const segments = text.split("\n");
   const pending = segments.at(-1) ?? "";
   const complete = segments.slice(0, -1);
-  const [next, requests] = complete.reduce(
+  const [next, requests] = complete.reduce<
+    readonly [ProfileRequestLineState, ReadonlyArray<ProcessProfileRequest>]
+  >(
     ([current, output], segment) => {
       const line = appendProfileRequestSegment(current, segment);
       if (line.dropping) return [emptyProfileRequestLine, output] as const;
       const request = decodeRequestLine(line.buffer.replace(/\r$/, ""));
       return [emptyProfileRequestLine, Option.isSome(request) ? [...output, request.value] : output] as const;
     },
-    [state, []] as readonly [ProfileRequestLineState, ReadonlyArray<ProcessProfileRequest>],
+    [state, []],
   );
   return [appendProfileRequestSegment(next, pending), requests] as const;
 };
@@ -90,11 +92,9 @@ const sendProcessResponse = (response: ProcessProfileResponseValue) =>
 
 const respondToProfileRequest = Effect.fn("ProcessProfileIpc.respond")(function* (
   profiler: Effect.Success<ReturnType<typeof makeLiveProcessProfiler>>,
-  message: unknown,
+  request: ProcessProfileRequest,
   sendResponse: (response: ProcessProfileResponseValue) => Effect.Effect<void, ProcessProfileError>,
 ) {
-  const request = Option.getOrNull(decodeRequest(message));
-  if (!request) return;
   const response = yield* profiler.capture(request.input).pipe(
     Effect.timeout(daemonProfileTimeout),
     Effect.catchTag("TimeoutError", (cause) =>
@@ -174,12 +174,15 @@ const installFdProfileTransport = Effect.fn("ProcessProfileIpc.installFdTranspor
 const installProcessProfileTransport = Effect.fn("ProcessProfileIpc.installProcessTransport")(function* () {
   const profiler = yield* makeLiveProcessProfiler();
   const runPromise = yield* FiberSet.makeRuntimePromise();
-  const onMessage = (message: unknown) =>
+  const onMessage = (message: Parameters<typeof decodeRequest>[0]) => {
+    const request = decodeRequest(message);
+    if (Option.isNone(request)) return;
     runPromise(
-      respondToProfileRequest(profiler, message, sendProcessResponse).pipe(
+      respondToProfileRequest(profiler, request.value, sendProcessResponse).pipe(
         Effect.catch((error) => Effect.logError("Process profile request failed", { error })),
       ),
     );
+  };
   yield* Effect.acquireRelease(
     Effect.sync(() => process.on("message", onMessage)),
     () => Effect.sync(() => process.off("message", onMessage)),
