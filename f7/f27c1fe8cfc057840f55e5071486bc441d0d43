@@ -1,0 +1,39 @@
+configs/lint/areas/e-40.ts
+  s_02bdbdcec36cf8::t_565459bf9f8636 1-13
+configs/lint/oxlint/shekohex.ts
+  s_02bdbdcec36cf8::t_dc100982f2495c 54-59,62
+oxlint.config.ts
+  s_02bdbdcec36cf8::t_da5b8001c99ed7 7,148
+packages/engine/src/tools/file-diff-feed-delivery.test.ts
+  s_f2436859744660::t_b1c9aa9a4180fa 4,18,32,58,67,97,106,129,145,160,168,180,195,207
+packages/engine/src/tools/file-diff-feed-fallback.test.ts
+  s_f2436859744660::t_b940a6e0e1d6f0 33-34,42-43,91,98,105,114,117-120,122-128,142,145,152,265,272,275,291,300,303-309,311-317,332,336,354-355
+packages/engine/src/tools/file-diff-feed-lifecycle.test.ts
+  s_f2436859744660::t_da1fc0e0ef9d20 26,34,43-52,120,125,143,171,183,210,226,246,257,274,284,292,300,324,335,344,362,368,381,384-385,394,409
+packages/engine/src/tools/file-diff-fixtures.ts
+  s_02bdbdcec36cf8::t_532fb1d627d787 76-92,283,292
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f7f27c1fe8cfc057840f55e5071486bc441d0d43",
+  "prompts": {},
+  "sessions": {
+    "s_02bdbdcec36cf8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9cef7cb6-3d88-4587-8b08-5556b517c516",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f2436859744660": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eabcee14-0c1b-4471-b102-e2c4869c4789",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
