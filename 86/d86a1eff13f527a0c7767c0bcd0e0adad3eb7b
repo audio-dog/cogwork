@@ -1,0 +1,77 @@
+docs/agent-patterns/effect-error-design.md
+  s_3c890124326c6e::t_3afe3ca17b65c4 156-159,161-164
+.agents/skills/effect-ts/SKILL.md
+  s_4cab85dc3a9fc9::t_a96d08f79b9514 3,6,8,10-12,14-15,17-19,21,23,25-26,28,30-31,33-35
+AGENTS.md
+  s_60eef81b857ed6::t_fbc2a47eaa2d53 25-33
+README.md
+  s_3db3ea8b6868fc::t_198b454ed6da1c 42,49-52
+docs/agent-patterns/effect-control-flow.md
+  s_60eef81b857ed6::t_241af4cc554032 155-158
+docs/agent-patterns/effect-fiber-lifecycle.md
+  s_60eef81b857ed6::t_be66df783a1880 126-130
+docs/agent-patterns/effect-observability.md
+  s_60eef81b857ed6::t_7d2c29deca0dc9 129-133
+docs/agent-patterns/effect-process-edges.md
+  s_60eef81b857ed6::t_09e9aef59b080d 155-161
+docs/agent-patterns/effect-schema-unions.md
+  s_60eef81b857ed6::t_c349b6079f0a27 150-152,159
+docs/agent-patterns/effect-service-layers.md
+  s_60eef81b857ed6::t_bd6c8ee0a492e1 182,185,187-188
+docs/agent-patterns/effect-test-layers.md
+  s_60eef81b857ed6::t_91ca70ba055c10 120-123
+docs/agent-patterns/effect-time-bounds.md
+  s_60eef81b857ed6::t_c177a3e82b6655 25,130-131
+docs/spec/performance-observability.md
+  s_60eef81b857ed6::t_f6721e424003a6 76-77
+scripts/vendor.mjs
+  s_3fd7e642287e20::t_c64292221f455e 28,44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "86d86a1eff13f527a0c7767c0bcd0e0adad3eb7b",
+  "prompts": {},
+  "sessions": {
+    "s_3c890124326c6e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "fbc20204-ca81-4cf2-8b07-2d2e512aa06d",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3db3ea8b6868fc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a51234482b35462ee",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3fd7e642287e20": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a75773618154492c7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4cab85dc3a9fc9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5403fb4a-2504-40b5-bc4c-5b87e3221121",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_60eef81b857ed6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eaa1b054-0ed9-406a-bb48-17dd48ae0dd0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
