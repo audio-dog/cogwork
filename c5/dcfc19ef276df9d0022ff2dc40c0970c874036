@@ -1,0 +1,31 @@
+configs/lint/oxlint-plugin/rules/no-schema-parse-options-annotation.ts
+  s_ba318f017d427d::t_bd66e275980fbc 11-16,19
+configs/lint/tests/fixtures/no-schema-parse-options-annotation/invalid-example.ts
+  s_e33446964b4e16::t_33fc013bee5b54 10-11
+configs/lint/tests/rules.test.mjs
+  s_e33446964b4e16::t_066c9c2e81ee50 244,374-376
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c5dcfc19ef276df9d0022ff2dc40c0970c874036",
+  "prompts": {},
+  "sessions": {
+    "s_ba318f017d427d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2539fab5-5037-46eb-8096-4929fbaad615",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e33446964b4e16": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0fc4ee3d-bee3-48d4-b70e-c4f62d462e0f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
