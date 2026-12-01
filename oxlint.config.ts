@@ -50,6 +50,7 @@ export default defineConfig({
     "cogwork/no-effect-sync-throw": "error",
     "cogwork/no-export-in-test": "error",
     "cogwork/no-native-button-mismatch": "error",
+    "cogwork/no-schema-parse-options-annotation": "error",
     "cogwork/no-select-without-items": "error",
     "cogwork/no-side-effect-in-state-updater": "error",
     "no-restricted-properties": [
