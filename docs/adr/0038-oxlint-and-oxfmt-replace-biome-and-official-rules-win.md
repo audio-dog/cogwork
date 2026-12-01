@@ -2,6 +2,8 @@
 
 - **Status:** accepted
 - **Date:** 2026-11-19
+- **Amended by:** [0041](./0041-node-built-ins-that-effect-requires-live-in-one-edge-module.md). A Node
+  built-in that an Effect API requires is imported in one edge module, which keeps the suppression.
 
 ## Context
 
