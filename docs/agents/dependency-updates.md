@@ -1,69 +1,66 @@
 # Dependency updates
 
-Read this before you update a dependency in this repo.
+Three steps for every dependency update. Each ends on its completion criterion.
 
-## 1. Get the release notes
+## 1. Read the release notes
 
-Get the `@effect/tsgo` release notes from the GitHub releases API:
+Read the notes for every version between the installed one and the target.
 
-```sh
-gh api 'repos/Effect-TS/tsgo/releases?per_page=100' --paginate --jq '.[] | select(.tag_name | startswith("@effect/tsgo@")) | {tag_name, body}'
-```
+- **One known version** — ask the releases API for its tag:
 
-Do not use the raw `CHANGELOG.md` URL on `raw.githubusercontent.com`. It returns 404.
+  ```sh
+  gh api repos/Effect-TS/effect/releases/tags/effect@4.1.7 --jq .body
+  ```
 
-Get the `effect` release notes from the same API. Page through all releases and filter by tag, for
-example `effect@4.1.`:
+- **A range of versions** — page through the releases and filter by tag prefix. Change the prefix
+  to the package you update:
 
-```sh
-gh api 'repos/Effect-TS/effect/releases?per_page=100' --paginate --jq '.[] | select(.tag_name | startswith("effect@4.1.")) | {tag_name, body}'
-```
+  ```sh
+  gh api 'repos/Effect-TS/tsgo/releases?per_page=100' --paginate --jq '.[] | select(.tag_name | startswith("@effect/tsgo@")) | {tag_name, body}'
+  gh api 'repos/Effect-TS/effect/releases?per_page=100' --paginate --jq '.[] | select(.tag_name | startswith("effect@4.1.")) | {tag_name, body}'
+  ```
 
-The list API serves only the first 10,000 releases. The command prints every match, then exits 1
-with `HTTP 422`, and the full scan takes about a minute. Releases come newest first, so the matches
-before the error are complete. To get the notes of one known version, ask for its tag:
+  The `Effect-TS/effect` scan ends with `HTTP 422` and exit 1 after about a minute: the list API
+  stops at 10,000 releases. Releases come newest first, so every match printed before the error is
+  complete.
 
-```sh
-gh api repos/Effect-TS/effect/releases/tags/effect@4.1.7 --jq .body
-```
+- **Published versions and dates** — `pnpm view`:
 
-`npm view <pkg> ...` can fail inside the repo with `EBADDEVENGINES` when the Node version of the
-shell does not match `devEngines` in the root `package.json`. Run it from outside the repo:
+  ```sh
+  pnpm view effect version
+  pnpm view oxlint time --json
+  ```
 
-```sh
-(cd / && npm view effect version)
-```
+Done when you have read the notes of each version in the range.
 
-## 2. Obey the pnpm release-age gate
+## 2. Pass the pnpm release-age gate
 
-pnpm refuses a version that is newer than its minimum release age, and fails with
-`ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`. When this occurs, choose the newest version that passes
-the gate. To see when each version was published, run this from outside the repo:
+pnpm installs only versions older than its minimum release age. A newer version fails the install
+with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`. Pick the newest version that passes the gate; the
+`time` list from step 1 shows each publish date.
 
-```sh
-(cd / && npm view oxlint time --json)
-```
+A failed install can write a `minimumReleaseAgeExclude` block into `pnpm-workspace.yaml`. Revert it.
 
-Do not add an exclusion. A failed install can write a `minimumReleaseAgeExclude` block into
-`pnpm-workspace.yaml`. Revert that block before you commit.
+Done when the install passes and `pnpm-workspace.yaml` has no `minimumReleaseAgeExclude` block.
 
-## 3. Move the lint packages together
+## 3. Move the lint packages in lockstep
 
-[ADR 0038, Oxlint and Oxfmt replace Biome](../adr/0038-oxlint-and-oxfmt-replace-biome-and-official-rules-win.md),
-decision 6: `oxlint`, `oxlint-tsgolint` and `@effect/tsgo` move together. `oxlint` and `oxlint-tsgolint` move
-only to versions that the installed `@effect/tsgo` lists. Update and install `@effect/tsgo` first,
-then see that list:
+`oxlint`, `oxlint-tsgolint` and `@effect/tsgo` move in lockstep
+([ADR 0038](../adr/0038-oxlint-and-oxfmt-replace-biome-and-official-rules-win.md), decision 6):
 
-```sh
-sed -n '/supported-components:start/,/supported-components:end/p' node_modules/@effect/tsgo/README.md
-```
+1. Update `@effect/tsgo` (the `catalog` in `pnpm-workspace.yaml`) and install it.
+2. Read the versions it supports:
 
-`@effect/tsgo` is pinned in the `catalog` of `pnpm-workspace.yaml`. `oxlint` and `oxlint-tsgolint`
-are pinned in the root `package.json`. `@oxlint/plugins` in `configs/lint/package.json` is pinned to
-the same version as `oxlint`.
+   ```sh
+   sed -n '/supported-components:start/,/supported-components:end/p' node_modules/@effect/tsgo/README.md
+   ```
 
-After the update, run the rule fixtures:
+3. Move `oxlint` and `oxlint-tsgolint` (root `package.json`) to versions in that table. Move
+   `@oxlint/plugins` (`configs/lint/package.json`) to the same version as `oxlint`.
+4. Run the rule fixtures:
 
-```sh
-pnpm --filter @cogwork/lint-config test:rules
-```
+   ```sh
+   pnpm --filter @cogwork/lint-config test:rules
+   ```
+
+Done when all four pins match the table and `test:rules` passes.

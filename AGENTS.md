@@ -122,5 +122,5 @@ Decision shapes — a limit, a failure, a trust boundary, a name, how far to res
 
 ### Dependency updates
 
-How to get release notes, obey the pnpm release-age gate, and move the lint packages together. Read it
-before you update a dependency. See `docs/agents/dependency-updates.md`.
+Read it before you update a dependency: release notes, the pnpm release-age gate, and the lint
+lockstep. See `docs/agents/dependency-updates.md`.
