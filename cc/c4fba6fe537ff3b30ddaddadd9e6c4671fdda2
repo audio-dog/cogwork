@@ -1,0 +1,115 @@
+oxlint.config.ts
+  s_1125c12819a8a2::t_9a44396e72b2d2 3,145
+apps/cli/src/cancel-command.ts
+  s_32ec3ae86a422c::t_a058052a0f408d 13,64
+apps/cli/src/cli.test.ts
+  s_5d0997aa26454e::t_3b303a7a259eaf 9,38,68
+apps/cli/src/commands.test.ts
+  s_5d0997aa26454e::t_24bedbef70953e 2,4,6-8,11,221-222,227-228,257-258,284-294,309-319,334-343,360-369,385-393
+apps/cli/src/commands.ts
+  s_32ec3ae86a422c::t_fd9905418c8a26 10,56
+apps/cli/src/connection-commands.test.ts
+  s_5d0997aa26454e::t_14b8cac5eb50a1 1,24,39,56-59,102,123,139,156-160
+apps/cli/src/connection-commands.ts
+  s_5d0997aa26454e::t_1e5307a47bc29a 6,21,92,100,109,128,154-158,185,206
+apps/cli/src/contribution-settings-commands.ts
+  s_32ec3ae86a422c::t_bc183aefef5cc4 18,97
+apps/cli/src/credentials-connection.test.ts
+  s_163f6cf080f29f::t_4e461cb4bb3163 1-164
+apps/cli/src/credentials-fixtures.ts
+  s_163f6cf080f29f::t_ff82654f78c92f 1-35
+apps/cli/src/credentials.test.ts
+  s_163f6cf080f29f::t_14fa5d5dfb1a0a 12
+apps/cli/src/credentials.ts
+  s_5d0997aa26454e::t_d9855ec9bb7689 12-13,133-134,138,206-207
+apps/cli/src/granola-login.ts
+  s_5d0997aa26454e::t_8687f851c8c8d9 6,43-44
+apps/cli/src/hand-back-command.test.ts
+  s_5d0997aa26454e::t_39f6efc4874a6d 1,17,20,35,38
+apps/cli/src/harness-commands.ts
+  s_32ec3ae86a422c::t_a6455cca7575b4 12,45,58
+apps/cli/src/limits-commands.ts
+  s_5d0997aa26454e::t_0619ccf27d3a48 13,34
+apps/cli/src/login-commands.ts
+  s_5d0997aa26454e::t_771b6131302fba 1,13,40,51,84
+apps/cli/src/login.test.ts
+  s_5d0997aa26454e::t_05a0410d806557 15,31
+apps/cli/src/operation-settings-commands.ts
+  s_5d0997aa26454e::t_b317c358ceb58b 22,163
+apps/cli/src/platform.ts
+  s_5d0997aa26454e::t_2e382eff2a2da8 9,29
+apps/cli/src/plugin-commands.ts
+  s_5d0997aa26454e::t_d2ada042fff1ec 9,27
+apps/cli/src/replay-commands.ts
+  s_5d0997aa26454e::t_f8cd91ee324831 14,89
+apps/cli/src/rpc.test.ts
+  s_5d0997aa26454e::t_30182304551f60 4,16,34-36,93-95,121,124-130,222,253
+apps/cli/src/rpc.ts
+  s_5d0997aa26454e::t_0ad29c6053b482 12-13,23-24,139-151,203-206,216,227-232,336,341,398-399
+apps/cli/src/run-commands.ts
+  s_5d0997aa26454e::t_e8f7f3ed3b6214 9,40,49,58
+apps/cli/src/scheduling-commands.ts
+  s_5d0997aa26454e::t_a8988a311fb06c 7,16
+apps/cli/src/slack-login.test.ts
+  s_5d0997aa26454e::t_9e419435509048 15,64
+apps/cli/src/slack-login.ts
+  s_5d0997aa26454e::t_d54ac5dbb91f19 249,300-301
+apps/cli/src/status-commands.ts
+  s_5d0997aa26454e::t_f97b6656b97b44 8,25
+apps/cli/src/telemetry-store.ts
+  s_5d0997aa26454e::t_8501281f6f0e4d 12,19,210-212,217,225
+apps/cli/src/telemetry.test.ts
+  s_5d0997aa26454e::t_09740d58c3b931 19,33
+apps/cli/src/watch-commands.ts
+  s_5d0997aa26454e::t_a0d2fa5f32e343 26,111
+apps/cli/src/watch.test.ts
+  s_5d0997aa26454e::t_e54085561c5f00 7,13,212-214,222,224,235,267,271,296-297
+apps/cli/src/workflow-commands.ts
+  s_5d0997aa26454e::t_3d417d2252fe89 11,59,68,86,96,110,120,129,139,149,158,167
+apps/cli/src/workspace-commands.test.ts
+  s_5d0997aa26454e::t_ac442b0c5c824c 3,15,22-29,42-44,47-56,82-84,87-96
+apps/cli/src/workspace-commands.ts
+  s_5d0997aa26454e::t_b86717bab50c46 10,48,82,93,107
+configs/lint/areas/c-01.ts
+  s_163f6cf080f29f::t_89a8e3f7550f58 1-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ccc4fba6fe537ff3b30ddaddadd9e6c4671fdda2",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_163f6cf080f29f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "91fb0b87-5f2d-4a34-808c-6362810b0675",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_32ec3ae86a422c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "572045e9-8d84-4efc-bb26-7159931d1f49",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_5d0997aa26454e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4525c82e-84fa-44d0-a000-127c97152292",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
