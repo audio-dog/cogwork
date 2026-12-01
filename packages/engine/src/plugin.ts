@@ -151,7 +151,11 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
     const decoded = yield* decodeMcpServer(json).pipe(
       Effect.mapError((error) => failure("load Plugin contribution", pluginId, file, error)),
     );
-    return { endpoint: decoded.endpoint, secretEnv: decoded.secret?.env ?? null };
+    return {
+      endpoint: decoded.endpoint,
+      secretEnv: decoded.secret?.env ?? null,
+      tools: { read: decoded.tools.read, write: decoded.tools.write ?? [] },
+    };
   });
 
   const loadMarkdown = Effect.fn("PluginManager.loadMarkdown")(function* (pluginId: string, file: string) {

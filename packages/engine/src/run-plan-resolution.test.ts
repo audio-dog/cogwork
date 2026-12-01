@@ -185,6 +185,7 @@ const issueFacts = Effect.fn("RunPlanResolutionTest.issueFacts")(function* () {
     skills: [
       RunPlanContributionMember.make({ identity: "skill:tdd", name: "tdd", source: "/skills/tdd/SKILL.md" }),
     ],
+    mcp: { servers: [], resolution: [] },
     subagents: [
       RunPlanSubagent.cases.Unavailable.make({
         identity: "agent:reviewer",
