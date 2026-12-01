@@ -35,7 +35,10 @@ describe("TriggerObservation", () => {
             attempts: [failedAttempt],
             handbacks: [],
             parks: [],
-            revision: { observed: event.revision, processed: "earlier-revision" },
+            revision: {
+              observed: event.revision,
+              processed: { [subscription.workflow]: "earlier-revision" },
+            },
           }),
         claim: unused,
         release: unused,
@@ -43,7 +46,6 @@ describe("TriggerObservation", () => {
         park: unused,
         handBack: unused,
         observe: unused,
-        markProcessed: unused,
       };
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true)))),

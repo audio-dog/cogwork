@@ -1,4 +1,4 @@
-import { keyOf, LineageId, WorkItemId, type WorkItemRef, WorkspaceId } from "@cogwork/contracts";
+import { keyOf, LineageId, WorkflowId, WorkItemId, type WorkItemRef, WorkspaceId } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -10,6 +10,8 @@ import * as TestClock from "effect/testing/TestClock";
 import { bootControlStoreLayer, controlStoreClientLayer } from "./control-store";
 import { verifyCoordinationContract } from "./coordination-contract";
 import { makeControlStoreCoordination } from "./coordination-control-store";
+import { event, subscription } from "./trigger-observation-fixtures";
+import { makeControlStoreTriggerObservationStore } from "./trigger-observation-store";
 
 const item = {
   _tag: "SlackMessage",
@@ -24,6 +26,11 @@ const issue = {
 } as const satisfies WorkItemRef;
 const operation = { workflow: "workflow", operation: "operate" };
 const lineage = { root: LineageId.make(keyOf(item)), parent: null, hop: 0 };
+const actedAdmission = {
+  event: { ...event, key: item, revision: "message:1" },
+  subscription: { ...subscription, workflow: WorkflowId.make(operation.workflow) },
+  lineage,
+};
 
 const withCoordination = <A, E, R>(
   storePath: string,
@@ -41,7 +48,7 @@ layer(NodeServices.layer)((it) => {
           Effect.andThen(coordination.read(issue)),
           Effect.tap((view) =>
             Effect.sync(() => {
-              assert.deepStrictEqual(view.revision, { observed: "issue:1", processed: null });
+              assert.deepStrictEqual(view.revision, { observed: "issue:1", processed: {} });
             }),
           ),
         ),
@@ -90,12 +97,18 @@ layer(NodeServices.layer)((it) => {
             }),
           ),
           Effect.andThen(coordination.release(item, claim)),
-          Effect.andThen(coordination.markProcessed(item, "message:1")),
+          Effect.andThen(makeControlStoreTriggerObservationStore),
+          Effect.flatMap((store) =>
+            store.putAll([actedAdmission]).pipe(Effect.andThen(store.complete(actedAdmission, "acted"))),
+          ),
           Effect.andThen(coordination.read(item)),
           Effect.tap((view) =>
             Effect.sync(() => {
               assert.isNull(view.claim);
-              assert.deepStrictEqual(view.revision, { observed: "message:1", processed: "message:1" });
+              assert.deepStrictEqual(view.revision, {
+                observed: "message:1",
+                processed: { [operation.workflow]: "message:1" },
+              });
               assert.strictEqual(view.gate(operation)._tag, "Quiet");
             }),
           ),

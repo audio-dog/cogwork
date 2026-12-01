@@ -1,4 +1,6 @@
 import type { ExternalHarnessRuntime } from "@cogwork/engine";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 
 const mcpServerEntry = (server: ExternalHarnessRuntime.ExternalHarnessMcpServer) => {
   return [
@@ -13,8 +15,10 @@ const mcpServerEntry = (server: ExternalHarnessRuntime.ExternalHarnessMcpServer)
   ] as const;
 };
 
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+
 // The adapter splits `claudeExecutable` on spaces, so an inline JSON argument must hold none.
-const inlineJson = (value: unknown) => JSON.stringify(value).replaceAll(" ", "\\u0020");
+const inlineJson = (value: unknown) => Option.getOrThrow(encodeJson(value)).replaceAll(" ", "\\u0020");
 
 const inlineMcpConfig = (servers: ReadonlyArray<ExternalHarnessRuntime.ExternalHarnessMcpServer>) => {
   if (servers.length === 0) return "";

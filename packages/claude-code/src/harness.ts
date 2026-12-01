@@ -124,8 +124,10 @@ const claudeCommand = Effect.fn("ClaudeCode.command")(
       try: (signal) => sandbox.process.exec(`${executable} ${argument}`, { signal }),
       catch: commandCauseError,
     }).pipe(
-      Effect.timeout(commandDeadline),
-      Effect.catchTag("TimeoutError", () => commandTimeoutError(argument)),
+      Effect.timeoutOrElse({
+        duration: commandDeadline,
+        orElse: () => Effect.fail(commandTimeoutError(argument)),
+      }),
     ),
 );
 
@@ -243,7 +245,7 @@ const readVersion = (sandbox: SandboxHandle, executable: string) =>
 
 const probeHostAuthentication = (sandbox: SandboxHandle, executable: string) =>
   successfulCommand(sandbox, executable, "auth status --json", authenticationExitError).pipe(
-    Effect.map(() => null),
+    Effect.as(null),
     Effect.catch((error) => Effect.succeed(setupGuidance("host", error))),
   );
 
@@ -253,7 +255,7 @@ const byokCredentialError = (error: CredentialStore.CredentialError) =>
 const probeByokAuthentication = Effect.fn("ClaudeCode.probeByokAuthentication")(function* () {
   const credentials = yield* CredentialStore.CredentialStore;
   return yield* credentials.providerKey(anthropicProviderAccount).pipe(
-    Effect.map(() => null),
+    Effect.as(null),
     Effect.catch((error) => Effect.succeed(byokCredentialError(error))),
   );
 });

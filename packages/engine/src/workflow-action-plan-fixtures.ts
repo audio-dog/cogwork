@@ -305,7 +305,6 @@ const coordinationLayer = Layer.effect(
             Effect.map(viewAt),
           ),
         observe: () => Effect.die("unused"),
-        markProcessed: () => Effect.void,
       }) satisfies CoordinationService,
   ),
 );

@@ -97,7 +97,7 @@ Claim          = { by; claimedAtMillis; operation: OperationKey; lineage: Lineag
 AttemptRecord  = { operation: OperationKey; outcome: "succeeded" | "failed" | "abandoned"; atMillis; lineage: Lineage }
 HandbackRecord = { by; atMillis; note: string | null }
 ParkRecord     = { reason: ParkReason; atMillis }               // §11's tagged set, with its payload
-SourceRevision = { observed: string; processed: string | null } // engine-minted items only; null on a tracker ref
+SourceRevision = { observed: string; processed: Record<WorkflowId, string> } // observed per item; processed per Workflow, read from processed admission rows
 
 // engine
 interface CoordinationView {                                     // folded; the handback barrier already applied
@@ -106,7 +106,7 @@ interface CoordinationView {                                     // folded; the 
   park: ParkRecord | null                                        // newest park after the barrier; a Claim clears it
   revision: SourceRevision | null
   counters(key: OperationKey): { consecutiveFailures: number; exhausted: boolean; hop: number; hopCapped: boolean }
-  gate(key: OperationKey): Open | Claimed { claim } | Quiet | Parked { reason }   // Claimed → Quiet → Parked → Open
+  gate(key: OperationKey): Open | Claimed { claim } | Quiet | Parked { reason }   // Claimed → Quiet → Parked → Open; Quiet reads key.workflow's processed revision
 }
 interface Coordination {
   fold(ledger: Ledger, claimant: string): CoordinationView       // pure; the one composition point (engine ADR 0011)
@@ -117,7 +117,6 @@ interface Coordination {
   park(ref, reason: ParkReason): Effect<CoordinationView, CoordinationError>
   handBack(ref, { by; note? }): Effect<CoordinationView, CoordinationError>
   observe(ref, revision: string, cause: Cause): Effect<"moved" | "redelivered", CoordinationError>   // minted items; not-this-authority on a tracker ref
-  markProcessed(ref, revision: string): Effect<void, CoordinationError>
 }
 CoordinationError = { reason: "unavailable" | "refused" | "claim-held" | "stale-claim" | "not-this-authority"; retryable: boolean; message }
 ```
@@ -145,7 +144,7 @@ type TriggerEvent = { key: WorkItemRef; revision: string /* opaque; equality */;
 SourceFailure = { reason: "auth" | "unavailable" | "rate-limited" | "decode" | "connection-not-ready"; retryAfterMillis: number | null; message }
 
 interface TriggerObservation {
-  eligible: Effect<ReadonlyArray<Admission>>                     // level read: observed ≠ processed, no claim; §6 order
+  eligible: Effect<ReadonlyArray<Admission>>                     // level read: observed ≠ the Workflow's processed, no claim; §6 order
   changes:  Stream<void>                                         // a tick after each admission; the scheduler may wake on it
   health:   Effect<ReadonlyArray<SourceHealth>>                  // one row per source → DaemonStatus
   catalog:  Effect<ReadonlyArray<CatalogEntry & { availability }>>

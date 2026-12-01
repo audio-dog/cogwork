@@ -216,6 +216,6 @@ export type ParkRecord = typeof ParkRecord.Type;
 
 export const SourceRevision = Schema.Struct({
   observed: TrimmedNonEmptyString,
-  processed: Schema.NullOr(TrimmedNonEmptyString),
+  processed: Schema.Record(Schema.String, TrimmedNonEmptyString),
 });
 export type SourceRevision = typeof SourceRevision.Type;

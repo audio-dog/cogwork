@@ -1,7 +1,9 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
+import * as Schema from "effect/Schema";
 import { afterEach, vi } from "vitest";
 
 import { type CredentialAccount, CredentialStore } from "../credential-store";
@@ -22,8 +24,15 @@ const credentials = Layer.mock(CredentialStore, {
   bearerToken: () => Effect.succeed({ source: "env", token: Redacted.make("lin_api_key"), identity: null }),
 });
 
-const graphqlResponse = (data: unknown) =>
-  new Response(JSON.stringify({ data }), { status: 200, headers: { "content-type": "application/json" } });
+const graphqlResponse = (data: unknown) => Response.json({ data });
+
+const decodeGraphqlRequest = Schema.decodeUnknownOption(
+  Schema.fromJsonString(
+    Schema.Struct({ query: Schema.String, variables: Schema.Record(Schema.String, Schema.Unknown) }),
+  ),
+);
+const graphqlRequestOf = (init: RequestInit | undefined) =>
+  Option.getOrThrow(decodeGraphqlRequest(String(init?.body)));
 
 const usersPage = (nodes: ReadonlyArray<unknown>, endCursor: string | null) =>
   graphqlResponse({ users: { nodes, pageInfo: { hasNextPage: endCursor !== null, endCursor } } });
@@ -53,7 +62,7 @@ describe("LinearClient.listActiveUsers", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn<typeof globalThis.fetch>((_input, init) => {
-        const request = JSON.parse(String(init?.body));
+        const request = graphqlRequestOf(init);
         requests.push(request);
         return Promise.resolve(
           request.variables.after === "cursor-1"
@@ -95,7 +104,7 @@ describe("LinearClient.listTeams", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn<typeof globalThis.fetch>((_input, init) => {
-        const { variables } = JSON.parse(String(init?.body));
+        const { variables } = graphqlRequestOf(init);
         const page =
           variables.after === "cursor-1"
             ? {
@@ -139,7 +148,7 @@ describe("LinearClient.readTriggerIssue", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn<typeof globalThis.fetch>((_input, init) => {
-        const { variables } = JSON.parse(String(init?.body));
+        const { variables } = graphqlRequestOf(init);
         const relations =
           variables.after === "cursor-1"
             ? {

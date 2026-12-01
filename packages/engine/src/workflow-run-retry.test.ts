@@ -396,7 +396,7 @@ describe("WorkflowRun", () => {
             outcomes,
             attempts: (yield* Ref.get(coordination.attempts)).map(({ reason }) => reason),
             park: (yield* Ref.get(coordination.parks)).at(-1)?.reason,
-            processed: yield* Ref.get(coordination.processed),
+            processed: yield* coordination.processed,
             nextRunIssues: yield* previousResultIssues(),
             runs: yield* runSessions(),
           },
@@ -490,7 +490,7 @@ describe("WorkflowRun", () => {
 
       assert.lengthOf(yield* Ref.get(coordination.attempts), 1);
       assert.strictEqual((yield* Ref.get(coordination.parks)).at(-1)?.reason._tag, "Stuck");
-      assert.isNull(yield* Ref.get(coordination.processed));
+      assert.isNull(yield* coordination.processed);
       assert.strictEqual(
         (yield* coordination.service.read(admission.event.key)).gate({ workflow: siblingWorkflow, operation })
           ._tag,

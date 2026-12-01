@@ -3,8 +3,24 @@ import {
   agUiIsStructuredOutputComplete,
   HarnessCatalogChoice,
   HarnessName,
+  RunId,
   RunPlan,
+  RunPlanHarness,
+  RunPlanInstruction,
+  RunPlanMcpServer,
+  RunPlanMessage,
+  RunPlanObservation,
+  RunPlanOperatingInstructions,
+  RunPlanPersistence,
+  RunPlanProjectedName,
+  RunPlanProvenance,
+  RunPlanSandbox,
+  RunPlanWorkContext,
+  RunPlanWorkContextFacts,
+  RunPlanWorkContextProse,
+  RunPlanWorkContextReference,
   SessionId,
+  WorkItemId,
 } from "@cogwork/contracts";
 import { ContextAssembler, CredentialStore, Harness, SessionStore, Tools } from "@cogwork/engine";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
@@ -27,8 +43,8 @@ import * as Stream from "effect/Stream";
 
 import { type ClaudeCodeRunnerOptions, claudeCodeRunner } from "./harness";
 
-const name = Schema.decodeSync(HarnessName)("claude");
-const companionName = Schema.decodeSync(HarnessName)("companion");
+const name = HarnessName.make("claude");
+const companionName = HarnessName.make("companion");
 const hostAuthentication = { mode: "host" } as const;
 const byokAuthentication = { mode: "byok" } as const;
 const authenticationByMode = {
@@ -74,8 +90,8 @@ const companionRunner = {
 
 type AdapterHasEffort = "effort" extends keyof ClaudeCodeTextProviderOptions ? true : false;
 const adapterHasEffort: AdapterHasEffort = false;
-const freshSession = Schema.decodeSync(SessionId)("session-claude-fresh");
-const resumedSession = Schema.decodeSync(SessionId)("session-claude-test");
+const freshSession = SessionId.make("session-claude-fresh");
+const resumedSession = SessionId.make("session-claude-test");
 const environmentValue = (name: string) => {
   const value = Reflect.get(process.env, name);
   return typeof value === "string" ? value : undefined;
@@ -218,14 +234,14 @@ interface RequestOverrides {
 const mcpSelection = (enabled?: boolean) => {
   if (!enabled) return [];
   return [
-    {
+    RunPlanMcpServer.make({
       identity: "local:repo/mcp/linear",
       name: "linear",
       projectedName: "linear",
       endpoint: "https://mcp.example.test/readonly",
       authenticated: true,
       unavailableReason: null,
-    },
+    }),
   ];
 };
 
@@ -242,29 +258,33 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
   const profile = overrides.profile ?? "full";
   const mcp = mcpSelection(overrides.mcp);
   return {
-    plan: Schema.decodeSync(RunPlan)({
-      id: "run-claude-test",
+    plan: RunPlan.make({
+      id: RunId.make("run-claude-test"),
       operation,
-      harness: {
+      harness: RunPlanHarness.make({
         name,
         model: overrides.model ?? "sonnet",
         options: typeof overrides.effort === "string" ? { effort: overrides.effort } : {},
         profile,
-      },
+      }),
       instructions: [
-        { kind: "rules", source: "/home/.agents/rules/global.md", content: "global rules" },
-        { kind: "repo", source: "/repo/AGENTS.md", content: "repo rules" },
-        {
+        RunPlanInstruction.make({
+          kind: "rules",
+          source: "/home/.agents/rules/global.md",
+          content: "global rules",
+        }),
+        RunPlanInstruction.make({ kind: "repo", source: "/repo/AGENTS.md", content: "repo rules" }),
+        RunPlanInstruction.make({
           kind: "operating-instructions",
           source: "/operating-instructions/implement-agent/INSTRUCTIONS.md",
           content: "Operating Instructions rules",
-        },
+        }),
       ],
-      operatingInstructions: {
+      operatingInstructions: RunPlanOperatingInstructions.make({
         name: "implement-agent",
         path: "/home/operating-instructions/implement-agent",
         resources: [],
-      },
+      }),
       tools: (overrides.engineTools ?? []).map(({ name }) => name),
       skills: [],
       mcp,
@@ -273,35 +293,34 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
       middleware: ["sandbox"],
       structuredOutput: outputSchema,
       connections: [],
-      messages: [{ role: "user", content: "implement the issue" }],
-      workContext: {
-        reference: { workItem: "#153", url: null },
-        prose: { body: "", comments: [] },
-        facts: {
+      messages: [RunPlanMessage.make({ role: "user", content: "implement the issue" })],
+      workContext: RunPlanWorkContext.make({
+        reference: RunPlanWorkContextReference.make({ workItem: WorkItemId.make("#153"), url: null }),
+        prose: RunPlanWorkContextProse.make({ body: "", comments: [] }),
+        facts: RunPlanWorkContextFacts.make({
           assignees: [],
           openBlockers: 0,
           claim: null,
           priority: "medium",
-        },
-        observation: { generation: 1, observedAtMillis: 1 },
-      },
-      sandbox: {
+        }),
+        observation: RunPlanObservation.make({ generation: 1, observedAtMillis: 1 }),
+      }),
+      sandbox: RunPlanSandbox.make({
         workspace: checkoutPath,
         policy: profile,
         commands: { allow: [], deny: [] },
         connections: [],
-      },
-      persistence: { sessionKind: "opaque-handle" },
-      provenance: {
+      }),
+      persistence: RunPlanPersistence.make({ sessionKind: "opaque-handle" }),
+      provenance: RunPlanProvenance.make({
         resolution: [],
         stamps: [],
-        projectedNames: mcp.map(({ identity, projectedName }) => ({
-          identity,
-          name: projectedName,
-        })),
+        projectedNames: mcp.map(({ identity, projectedName }) =>
+          RunPlanProjectedName.make({ identity, name: projectedName }),
+        ),
         projection: [],
-        observation: { generation: 1, observedAtMillis: 1 },
-      },
+        observation: RunPlanObservation.make({ generation: 1, observedAtMillis: 1 }),
+      }),
     }),
     session: overrides.session === undefined ? freshSession : overrides.session,
     ...(overrides.engineTools ? { engineTools: overrides.engineTools } : {}),

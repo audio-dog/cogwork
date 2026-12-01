@@ -138,6 +138,48 @@ describe("WorkflowRun", () => {
     }).pipe(Effect.provide(probedRequirements), Effect.scoped),
   );
 
+  it.effect("keeps the revision acted when a resumed re-plan's Operation is withdrawn", () =>
+    Effect.gen(function* () {
+      const { runner, coordination, observationStore } = yield* testProgram([]);
+      const pending = WorkflowActionPlan.make({
+        item: keyOf(admission.event.key),
+        workflow,
+        attempt: decodeRun("removed-operation-plan"),
+        operation: decodeNode("removed-operation"),
+        revision: admission.event.revision,
+        createdAtMillis: 1,
+        consumedHandbackAtMillis: 0,
+        digest: "removed-operation-plan",
+        summary: "Waiting for a Workspace",
+        answers: {},
+        lineage: admission.lineage,
+        handOff: null,
+        steps: [
+          WorkflowActionPlanStep.make({
+            position: 0,
+            entry: notifyEntry,
+            parameters: [],
+            inputs: { notification: "stale" },
+            target: { _tag: "NoWorkspace" },
+            writeKey: "removed-operation-plan:0",
+            status: "pending",
+            failures: 0,
+            artifact: null,
+          }),
+        ],
+      });
+      yield* observationStore.putAll([admission]);
+      yield* (yield* WorkflowActionPlanStore).create(pending);
+      yield* coordination.service.handBack(admission.event.key, { by: "Taylor" });
+
+      yield* runner.execute(admission);
+
+      assert.strictEqual(yield* coordination.processed, admission.event.revision);
+      assert.isEmpty(yield* observationStore.admissions);
+      assert.isEmpty(yield* (yield* RunLedger).listRuns(10));
+    }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
   it.effect("resumes a stuck Operation session with the person's note", () =>
     Effect.gen(function* () {
       const { runner, coordination } = yield* testProgram([

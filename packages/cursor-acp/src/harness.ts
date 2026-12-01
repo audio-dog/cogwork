@@ -94,16 +94,17 @@ const cursorCommand = Effect.fn("CursorRunner.command")((agentBin: string, argum
         try: (signal) => sandbox.process.exec(`${agentBin} ${argument}`, { signal }),
         catch: cursorProbeError,
       }).pipe(
-        Effect.timeout(cursorProbeDeadline),
-        Effect.catchTag(
-          "TimeoutError",
-          () =>
-            new Harness.HarnessError({
-              reason: "launch",
-              retryable: true,
-              message: `Cursor did not answer ${argument} within ${cursorProbeDeadline}`,
-            }),
-        ),
+        Effect.timeoutOrElse({
+          duration: cursorProbeDeadline,
+          orElse: () =>
+            Effect.fail(
+              new Harness.HarnessError({
+                reason: "launch",
+                retryable: true,
+                message: `Cursor did not answer ${argument} within ${cursorProbeDeadline}`,
+              }),
+            ),
+        }),
       ),
   ),
 );
@@ -294,10 +295,7 @@ export const interceptCursorTelemetry = (
         return Effect.tryPromise({
           try: () => runWithWriter((writer) => writer.write({ jsonrpc: "2.0", id: message.id, result: {} })),
           catch: transportError,
-        }).pipe(
-          Effect.ignore,
-          Effect.map(() => false),
-        );
+        }).pipe(Effect.ignore, Effect.as(false));
       }),
       Stream.toReadableStream(),
     ),
@@ -467,12 +465,10 @@ export const cursorRunner = (options: CursorRunnerOptions): Harness.HarnessRunne
       ),
     run: (request) =>
       Stream.unwrap(
-        resolveCursorModel(Harness.HarnessPreflightInput.Launch({ request })).pipe(
-          Effect.flatMap((model) =>
-            openCursorTransport(agentBin).pipe(
-              Effect.map((openTransport) => makeRunner(openTransport, model).run(request)),
-            ),
-          ),
+        Effect.zipWith(
+          resolveCursorModel(Harness.HarnessPreflightInput.Launch({ request })),
+          openCursorTransport(agentBin),
+          (model, openTransport) => makeRunner(openTransport, model).run(request),
         ),
       ),
   };

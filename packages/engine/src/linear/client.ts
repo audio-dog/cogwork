@@ -178,7 +178,9 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
       readonly issue: { readonly id: string; readonly identifier: string; readonly url: string } | null;
     }
     const team = yield* loadTeam(ref, metaShape);
-    const labelIds = yield* Effect.forEach(input.labels, (label) => ensureLabel(ref, label));
+    const labelIds = yield* Effect.forEach(input.labels, (label) => ensureLabel(ref, label), {
+      concurrency: 1,
+    });
     const payload = yield* callOnce(ref, (sdk) =>
       sdk
         .createIssue({

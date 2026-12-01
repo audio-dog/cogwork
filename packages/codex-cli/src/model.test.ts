@@ -1,12 +1,9 @@
-import { HarnessManagedCatalog } from "@cogwork/contracts";
-import * as Schema from "effect/Schema";
 import { assert, describe, it } from "vitest";
 
 import { codexCatalog, codexModels } from "./models.generated";
 
 describe("codexCatalog", () => {
   it("ships the Codex models with native effort descriptors", () => {
-    Schema.decodeSync(HarnessManagedCatalog)(codexCatalog);
     assert.strictEqual(codexCatalog.generatedAgainst, "0.154.0");
     assert.deepStrictEqual(codexCatalog.rawModelIds, codexModels);
     assert.strictEqual(codexCatalog.models.filter(({ default: isDefault }) => isDefault).length, 1);

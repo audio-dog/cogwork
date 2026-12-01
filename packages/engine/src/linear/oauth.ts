@@ -240,7 +240,10 @@ export const makeTokenRefresh = (client: HttpClient.HttpClient): TokenRefresh =>
     );
   });
 
-export class LinearOAuthError extends Schema.TaggedError<LinearOAuthError>()("LinearOAuthError", {
+export class LinearOAuthError extends Schema.TaggedError<
+  LinearOAuthError,
+  { readonly brand: unique symbol }
+>()("LinearOAuthError", {
   message: Schema.String,
 }) {}
 
@@ -262,14 +265,15 @@ export const discoverIdentity = Effect.fn("linear.oauth.discoverIdentity")(funct
         message: `Linear identity discovery failed: ${cause instanceof Error ? cause.message : String(cause)}`,
       }),
   }).pipe(
-    Effect.timeout(identityRequestDeadline),
-    Effect.catchTag("TimeoutError", () =>
-      Effect.fail(
-        new LinearOAuthError({
-          message: `Linear identity discovery timed out after ${identityRequestDeadline}`,
-        }),
-      ),
-    ),
+    Effect.timeoutOrElse({
+      duration: identityRequestDeadline,
+      orElse: () =>
+        Effect.fail(
+          new LinearOAuthError({
+            message: `Linear identity discovery timed out after ${identityRequestDeadline}`,
+          }),
+        ),
+    }),
   );
   return { organization: organization.urlKey, actorUserId: viewer.id } satisfies DiscoveredIdentity;
 });

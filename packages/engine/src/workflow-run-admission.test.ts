@@ -1,22 +1,34 @@
-import { keyOf, WorkflowActionPlan } from "@cogwork/contracts";
+import { keyOf, WorkflowActionPlan, WorkflowDocument } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
-import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
-import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 
-import { CoordinationError } from "./coordination";
 import { HarnessError } from "./harness";
 import { RunLedger } from "./run-ledger";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { Recheck } from "./trigger-source";
+import type { WorkflowsService } from "./workflow";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
-import { admission, granolaAdmission, siblingGranolaAdmission } from "./workflow-run-admissions-fixtures";
-import { decodeRun, operation, siblingWorkflow, workflow } from "./workflow-run-documents-fixtures";
+import { admission, granolaAdmission } from "./workflow-run-admissions-fixtures";
+import {
+  decodeRun,
+  document,
+  operation,
+  siblingWorkflow,
+  workflow,
+  workflowRecord,
+  workflowService,
+} from "./workflow-run-documents-fixtures";
 import { requirements, testProgram } from "./workflow-run-fixtures";
 
 const waitingRecheck = Recheck.Waiting({ reason: "#1 fails Issue is not blocked" });
+const completed = {
+  summary: "Complete",
+  stuck: false,
+  answers: { done: "yes" },
+  inputs: { notification: "Complete" },
+};
 const pendingPlan = WorkflowActionPlan.make({
   item: keyOf(admission.event.key),
   workflow,
@@ -34,7 +46,7 @@ const pendingPlan = WorkflowActionPlan.make({
 });
 
 describe("WorkflowRun", () => {
-  it.effect("waits for every sibling rejection before processing the source revision", () =>
+  it.effect("processes a rejected revision for its Workflow without a Run", () =>
     Effect.gen(function* () {
       const rejected: TriggerAdmission = {
         ...granolaAdmission,
@@ -43,9 +55,8 @@ describe("WorkflowRun", () => {
           payload: { _tag: "GranolaNoteRejected", reason: "Granola note has no transcript" },
         },
       };
-      const sibling = { ...rejected, subscription: siblingGranolaAdmission.subscription };
       const { runner, coordination, observationStore } = yield* testProgram([]);
-      yield* observationStore.putAll([rejected, sibling]);
+      yield* observationStore.putAll([rejected]);
       yield* runner.execute(rejected);
 
       assert.deepStrictEqual(yield* (yield* RunLedger).listRuns(10), []);
@@ -54,11 +65,7 @@ describe("WorkflowRun", () => {
         reason: "Granola note has no transcript",
         entry: granolaAdmission.event.entry,
       });
-      assert.isNull(yield* Ref.get(coordination.processed));
-
-      yield* runner.execute(sibling);
-
-      assert.strictEqual(yield* Ref.get(coordination.processed), rejected.event.revision);
+      assert.strictEqual(yield* coordination.processed, rejected.event.revision);
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
@@ -87,11 +94,37 @@ describe("WorkflowRun", () => {
 
       assert.strictEqual(yield* runner.execute(admission), "skipped");
       assert.deepStrictEqual(yield* (yield* RunLedger).listRuns(10), []);
-      assert.strictEqual(yield* Ref.get(coordination.processed), admission.event.revision);
+      assert.strictEqual(yield* coordination.processed, admission.event.revision);
       assert.deepStrictEqual(
         (yield* observationStore.processed).map(({ event }) => event.payload),
         [{ _tag: "NoLongerMatches", reason: "Issue #1 is closed" }],
       );
+    }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
+  it.effect("runs a withdrawn revision after the Workflow publishes its Trigger again", () =>
+    Effect.gen(function* () {
+      const published = yield* Ref.make(WorkflowDocument.make({ ...document, triggers: [] }));
+      const workflows = {
+        ...workflowService,
+        get: () =>
+          Effect.map(Ref.get(published), (copy) => ({
+            ...workflowRecord,
+            workingCopy: copy,
+            publishedCopy: copy,
+          })),
+      } satisfies WorkflowsService;
+      const { runner, coordination, observationStore } = yield* testProgram([completed], {}, workflows);
+      yield* observationStore.putAll([admission]);
+
+      assert.strictEqual(yield* runner.execute(admission), "skipped");
+      assert.isNull(yield* coordination.processed);
+
+      yield* Ref.set(published, document);
+      yield* observationStore.putAll([admission]);
+      assert.deepStrictEqual(yield* observationStore.admissions, [admission]);
+      assert.strictEqual(yield* runner.execute(admission), "completed");
+      assert.lengthOf(yield* (yield* RunLedger).listRuns(10), 1);
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
@@ -112,7 +145,7 @@ describe("WorkflowRun", () => {
       );
       assert.strictEqual(yield* Ref.get(starts), 0);
       assert.deepStrictEqual(yield* (yield* RunLedger).listRuns(10), []);
-      assert.isNull(yield* Ref.get(coordination.processed));
+      assert.isNull(yield* coordination.processed);
       assert.lengthOf(yield* observationStore.admissions, 1);
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
@@ -168,115 +201,25 @@ describe("WorkflowRun", () => {
     );
   });
 
-  it.effect("marks a source revision processed after its last sibling Workflow admission", () =>
+  it.effect("records a revision processed for each Workflow when its own Run settles", () =>
     Effect.gen(function* () {
       const siblingAdmission = {
         ...admission,
         subscription: { ...admission.subscription, workflow: siblingWorkflow },
       } satisfies TriggerAdmission;
-      const { runner, coordination, observationStore } = yield* testProgram([
-        {
-          summary: "First complete",
-          stuck: false,
-          answers: { done: "yes" },
-          inputs: { notification: "First complete" },
-        },
-        {
-          summary: "Second complete",
-          stuck: false,
-          answers: { done: "yes" },
-          inputs: { notification: "Second complete" },
-        },
-      ]);
+      const { runner, coordination, observationStore } = yield* testProgram([completed, completed]);
       yield* observationStore.putAll([admission, siblingAdmission]);
 
       yield* runner.execute(admission);
-      assert.isNull(yield* Ref.get(coordination.processed));
-
-      yield* runner.execute(siblingAdmission);
-      assert.strictEqual(yield* Ref.get(coordination.processed), "1000");
-    }).pipe(Effect.provide(requirements), Effect.scoped),
-  );
-
-  it.effect("marks a source revision processed when sibling completions overlap", () =>
-    Effect.gen(function* () {
-      const siblingAdmission = {
-        ...admission,
-        subscription: { ...admission.subscription, workflow: siblingWorkflow },
-      } satisfies TriggerAdmission;
-      const readers = yield* Ref.make(0);
-      const bothReading = yield* Deferred.make<void>();
-      const { runner, coordination, observationStore } = yield* testProgram(
-        [
-          {
-            summary: "First complete",
-            stuck: false,
-            answers: { done: "yes" },
-            inputs: { notification: "First complete" },
-          },
-          {
-            summary: "Second complete",
-            stuck: false,
-            answers: { done: "yes" },
-            inputs: { notification: "Second complete" },
-          },
-        ],
-        {
-          observationStore: (service) => ({
-            ...service,
-            complete: (...args) =>
-              Ref.updateAndGet(readers, (count) => count + 1).pipe(
-                Effect.flatMap((count) =>
-                  count === 2 ? Deferred.succeed(bothReading, undefined) : Deferred.await(bothReading),
-                ),
-                Effect.andThen(service.complete(...args)),
-              ),
-          }),
-        },
-      );
-      yield* observationStore.putAll([admission, siblingAdmission]);
-
-      yield* Effect.all([runner.execute(admission), runner.execute(siblingAdmission)], {
-        concurrency: "unbounded",
-        discard: true,
+      assert.deepStrictEqual((yield* coordination.service.read(admission.event.key)).revision?.processed, {
+        [workflow]: admission.event.revision,
       });
 
-      assert.strictEqual(yield* Ref.get(coordination.processed), "1000");
-      assert.deepStrictEqual(yield* observationStore.admissions, []);
-    }).pipe(Effect.provide(requirements), Effect.scoped),
-  );
-
-  it.effect("keeps the last admission pending when source completion fails", () =>
-    Effect.gen(function* () {
-      const { runner, observationStore } = yield* testProgram(
-        [
-          {
-            summary: "Complete",
-            stuck: false,
-            answers: { done: "yes" },
-            inputs: { notification: "Complete" },
-          },
-        ],
-        {
-          coordination: (service) => ({
-            ...service,
-            markProcessed: () =>
-              Effect.fail(
-                new CoordinationError({
-                  reason: "unavailable",
-                  retryable: true,
-                  message: "Control store unavailable",
-                }),
-              ),
-          }),
-        },
-      );
-      yield* observationStore.putAll([admission]);
-
-      const result = yield* Effect.result(runner.execute(admission));
-
-      assert.isTrue(Result.isFailure(result));
-      assert.deepStrictEqual(yield* observationStore.admissions, [admission]);
+      yield* runner.execute(siblingAdmission);
+      assert.deepStrictEqual((yield* coordination.service.read(admission.event.key)).revision?.processed, {
+        [workflow]: admission.event.revision,
+        [siblingWorkflow]: admission.event.revision,
+      });
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
@@ -297,7 +240,7 @@ describe("WorkflowRun", () => {
       const outcome = yield* runner.execute(admission);
 
       assert.strictEqual(outcome, "retry");
-      assert.isNull(yield* Ref.get(coordination.processed));
+      assert.isNull(yield* coordination.processed);
       assert.deepStrictEqual(yield* observationStore.admissions, [admission]);
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
@@ -318,7 +261,7 @@ describe("WorkflowRun", () => {
 
       assert.strictEqual(yield* runner.execute(admission), "waiting");
       assert.deepStrictEqual(yield* Ref.get(coordination.parks), []);
-      assert.isNull(yield* Ref.get(coordination.processed));
+      assert.isNull(yield* coordination.processed);
       assert.strictEqual(
         (yield* coordination.service.read(admission.event.key)).gate({ workflow, operation })._tag,
         "Open",

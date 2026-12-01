@@ -111,7 +111,6 @@ export const coordinationSourceRevisions = sqliteTable(
       .notNull()
       .references(() => coordinationItems.workItem),
     revision: text("revision").notNull(),
-    processed: integer("processed", { mode: "boolean" }).notNull().default(false),
   },
   (table) => [
     uniqueIndex("coordination_source_revisions_item_revision").on(table.workItem, table.revision),

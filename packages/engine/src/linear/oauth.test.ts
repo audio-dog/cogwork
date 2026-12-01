@@ -6,7 +6,9 @@ import * as Fiber from "effect/Fiber";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
+import * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
 import { afterEach, vi } from "vitest";
 
@@ -48,11 +50,14 @@ interface StubResponse {
   readonly body: unknown;
 }
 
+const decodeGraphqlDocument = Schema.decodeUnknownOption(
+  Schema.fromJsonString(Schema.Struct({ query: Schema.optionalKey(Schema.String) })),
+);
+
 const documentOf = (init: RequestInit | undefined) => {
   const body = init?.body;
   if (typeof body !== "string") return "";
-  const parsed: { readonly query?: string } = JSON.parse(body);
-  return parsed.query ?? "";
+  return Option.getOrThrow(decodeGraphqlDocument(body)).query ?? "";
 };
 
 const formBodyOf = (init: RequestInit | undefined) => {
@@ -61,8 +66,7 @@ const formBodyOf = (init: RequestInit | undefined) => {
   return body instanceof Uint8Array ? new TextDecoder().decode(body) : "";
 };
 
-const jsonResponse = ({ status = 200, body }: StubResponse) =>
-  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+const jsonResponse = ({ status = 200, body }: StubResponse) => Response.json(body, { status });
 
 // The Fetch reference resolves `globalThis.fetch` once and keeps it, so a stubbed global would leak
 // the first test's routing into every later one; the reference has to carry the stub instead.
@@ -87,10 +91,7 @@ const stubLinear = (route: (document: string) => StubResponse) => {
   vi.stubGlobal(
     "fetch",
     vi.fn((_input: unknown, init?: RequestInit) => {
-      const { status = 200, body } = route(documentOf(init));
-      return Promise.resolve(
-        new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } }),
-      );
+      return Promise.resolve(jsonResponse(route(documentOf(init))));
     }),
   );
 };
@@ -293,12 +294,7 @@ describe("linear oauth helpers", () => {
       const response = yield* exchangeToken(exchangeParams).pipe(
         withFetch((input, init) => {
           calls.push({ url: String(input), body: bodyText(init?.body) });
-          return Promise.resolve(
-            new Response(JSON.stringify(tokenBody), {
-              status: 200,
-              headers: { "content-type": "application/json" },
-            }),
-          );
+          return Promise.resolve(Response.json(tokenBody));
         }),
       );
       assert.strictEqual(response.access_token, "linear-access-token");

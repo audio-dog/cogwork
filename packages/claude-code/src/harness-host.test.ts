@@ -193,8 +193,10 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
       "projects every Operation into a non-interactive native Sandbox posture",
       () =>
         Effect.gen(function* () {
-          const captures = yield* Effect.forEach(["read-only", "full"] as const, (profile) =>
-            captureOperation("operate", profile),
+          const captures = yield* Effect.forEach(
+            ["read-only", "full"] as const,
+            (profile) => captureOperation("operate", profile),
+            { concurrency: 1 },
           );
           yield* Effect.forEach(
             captures,
@@ -237,7 +239,7 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
                   }),
                 ),
               ),
-            { discard: true },
+            { concurrency: 1, discard: true },
           );
         }),
       10_000,

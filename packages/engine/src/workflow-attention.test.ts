@@ -94,7 +94,7 @@ const coordinationView = fold(
     attempts: [],
     handbacks: [],
     parks: [{ reason: { _tag: "Stuck", summary: "Needs a decision" }, atMillis: 2 }],
-    revision: { observed: "2", processed: null },
+    revision: { observed: "2", processed: {} },
   },
   "cogwork",
   0,
@@ -108,7 +108,6 @@ const coordinationLayer = Layer.succeed(Coordination, {
   park: () => Effect.die("unused"),
   handBack: () => Effect.die("unused"),
   observe: () => Effect.die("unused"),
-  markProcessed: () => Effect.die("unused"),
 } satisfies CoordinationService);
 const workflowService = {
   create: () => Effect.die("unused"),
@@ -167,7 +166,7 @@ it.effect("lists an item that no longer matched its Trigger as a skipped event",
       },
     };
     yield* observationStore.putAll([skipped]);
-    yield* observationStore.complete(skipped, Effect.void);
+    yield* observationStore.complete(skipped, "acted");
 
     const result = yield* (yield* make).list;
 
@@ -188,7 +187,7 @@ it.effect("lists one parked item and marks a later source revision", () =>
       },
     };
     yield* observationStore.putAll([rejected]);
-    yield* observationStore.complete(rejected, Effect.void);
+    yield* observationStore.complete(rejected, "acted");
     yield* observationStore.putAll([admission("1", 1), admission("2", 3)]);
     const frozenPlan = WorkflowActionPlan.make({
       item: keyOf(ref),

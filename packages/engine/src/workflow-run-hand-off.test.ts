@@ -82,7 +82,7 @@ describe("WorkflowRun", () => {
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
-  it.effect("settles a hand-to-me Run and retains its plan for Choose an answer", () =>
+  it.effect("settles a hand-to-me Run, retains its plan, and keeps its revision acted on withdrawal", () =>
     Effect.gen(function* () {
       const [summarize] = document.operations;
       assert.isDefined(summarize);
@@ -111,7 +111,7 @@ describe("WorkflowRun", () => {
             publishedCopy: handedDocument,
           }),
       };
-      const { runner, coordination } = yield* testProgram(
+      const { runner, coordination, observationStore } = yield* testProgram(
         [
           {
             summary: "Needs your review",
@@ -131,6 +131,11 @@ describe("WorkflowRun", () => {
       assert.strictEqual(run?.status, "succeeded");
       assert.strictEqual(pending?.attempt, run?.id);
       assert.strictEqual((yield* Ref.get(coordination.parks)).at(-1)?.reason._tag, "HandedToYou");
+
+      const [parked] = yield* observationStore.admissions;
+      if (parked === undefined) return assert.fail("expected the parked admission");
+      yield* observationStore.complete(parked, "withdrawn");
+      assert.strictEqual(yield* coordination.processed, admission.event.revision);
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 

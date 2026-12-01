@@ -64,10 +64,10 @@ const StoredPark = Schema.Struct({
   atMillis: Schema.Finite,
 });
 
-const StoredSourceRevision = Schema.Struct({
-  observed: Schema.String,
-  processed: Schema.NullOr(Schema.String),
-});
+const StoredObservedRevision = Schema.Struct({ observed: TrimmedNonEmptyString });
+const StoredProcessedRevisions = Schema.Array(
+  Schema.Struct({ workflow: Schema.String, revision: TrimmedNonEmptyString }),
+);
 const ParkReasonJson = Schema.fromJsonString(ParkReason);
 
 const storedParkOperation = (row: typeof StoredPark.Type) =>
@@ -246,19 +246,37 @@ const makeControlStoreAuthority = () =>
       ).pipe(Effect.map((records) => records.filter((record): record is ParkRecord => record !== null)));
     });
 
+    const readProcessed = Effect.fn("ControlStoreCoordination.readProcessed")(function* (workItem: string) {
+      const rows = yield* sql<Record<string, unknown>>`
+      SELECT admission.workflow AS workflow, revision.revision AS revision
+      FROM trigger_admissions AS admission
+      JOIN coordination_source_revisions AS revision
+        ON revision.work_item = admission.work_item AND revision.revision = admission.revision
+      WHERE admission.work_item = ${workItem} AND admission.processed = 1
+      ORDER BY revision.sequence
+    `;
+      const processed = yield* decoded(
+        "Processed source revisions",
+        Schema.decodeUnknownResult(StoredProcessedRevisions)(rows),
+      );
+      return Object.fromEntries((processed ?? []).map(({ workflow, revision }) => [workflow, revision]));
+    });
+
     const readRevision = Effect.fn("ControlStoreCoordination.readRevision")(function* (workItem: string) {
       const [unknown] = yield* sql<Record<string, unknown>>`
-      SELECT current.revision AS observed,
-        (SELECT processed.revision FROM coordination_source_revisions AS processed
-          WHERE processed.work_item = ${workItem} AND processed.processed = 1
-          ORDER BY processed.sequence DESC LIMIT 1) AS processed
-      FROM coordination_source_revisions AS current
-      WHERE current.work_item = ${workItem}
-      ORDER BY current.sequence DESC
+      SELECT revision AS observed
+      FROM coordination_source_revisions
+      WHERE work_item = ${workItem}
+      ORDER BY sequence DESC
       LIMIT 1
     `;
       if (unknown === undefined) return null;
-      return yield* decoded("Source revision", Schema.decodeUnknownResult(StoredSourceRevision)(unknown));
+      const stored = yield* decoded(
+        "Source revision",
+        Schema.decodeUnknownResult(StoredObservedRevision)(unknown),
+      );
+      if (stored === null) return null;
+      return { observed: stored.observed, processed: yield* readProcessed(workItem) };
     });
 
     const read = Effect.fn("ControlStoreCoordination.read")(function* (ref: WorkItemRef) {
@@ -381,21 +399,6 @@ const makeControlStoreAuthority = () =>
       return inserted.length === 0 ? "redelivered" : "moved";
     });
 
-    const markProcessed = Effect.fn("ControlStoreCoordination.markProcessed")(function* (
-      ref: WorkItemRef,
-      revision: string,
-    ) {
-      const workItem = keyOf(ref);
-      const updated = yield* sql`
-      UPDATE coordination_source_revisions SET processed = 1
-      WHERE work_item = ${workItem} AND revision = ${revision}
-      RETURNING revision
-    `;
-      if (updated.length === 0) {
-        return yield* coordinationError("refused", "source revision was not observed", false);
-      }
-    });
-
     const mapFailure = (cause: unknown) =>
       Schema.is(CoordinationError)(cause)
         ? cause
@@ -412,7 +415,6 @@ const makeControlStoreAuthority = () =>
       park: (ref: WorkItemRef, record: ParkRecord) => write(park(ref, record)),
       handBack: (ref: WorkItemRef, record: HandbackRecord) => write(handBack(ref, record)),
       observe: (ref: WorkItemRef, revision: string, _cause: Cause) => write(observe(ref, revision)),
-      markProcessed: (ref: WorkItemRef, revision: string) => write(markProcessed(ref, revision)),
     };
   });
 
@@ -424,7 +426,6 @@ const unavailableAuthority = (error: CoordinationError) => ({
   park: (_ref: WorkItemRef, _park: ParkRecord) => Effect.fail(error),
   handBack: (_ref: WorkItemRef, _record: HandbackRecord) => Effect.fail(error),
   observe: (_ref: WorkItemRef, _revision: string, _cause: Cause) => Effect.fail(error),
-  markProcessed: (_ref: WorkItemRef, _revision: string) => Effect.fail(error),
 });
 
 export const makeControlStoreCoordination = Effect.match(makeControlStoreAuthority(), {

@@ -2,6 +2,7 @@ import {
   defaultPriority,
   keyOf,
   Lineage,
+  LineageId,
   type ParkReason,
   priorityRank,
   type QueuedItem,
@@ -18,6 +19,19 @@ export const TriggerAdmission = Schema.Struct({
   lineage: Lineage,
 });
 export type TriggerAdmission = typeof TriggerAdmission.Type;
+
+export const admittedLineage = (event: TriggerEvent): Lineage => {
+  const root = event.cause._tag === "Clock" ? `${keyOf(event.key)}:${event.revision}` : keyOf(event.key);
+  if (event.cause._tag !== "Cogwork") return { root: LineageId.make(root), parent: null, hop: 0 };
+  return {
+    root: event.cause.lineage.root,
+    parent: LineageId.make(event.cause.origin),
+    hop: event.cause.lineage.hop + 1,
+  };
+};
+
+export const lineageActed = (admission: TriggerAdmission) =>
+  admission.lineage.parent !== admittedLineage(admission.event).parent;
 
 const decodeWorkspaceId = Schema.decodeSync(WorkspaceId);
 const decodeWorkItemId = Schema.decodeSync(WorkItemId);
