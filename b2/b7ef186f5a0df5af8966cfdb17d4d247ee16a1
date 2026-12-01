@@ -1,0 +1,27 @@
+packages/engine/GLOSSARY-adapters.md
+  s_7766ee6b4fabd5::t_9b055554cf5d74 10
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_7766ee6b4fabd5::t_86f757adff715b 26-31,456
+packages/engine/src/github/trigger-source-polling.test.ts
+  s_7766ee6b4fabd5::t_7a94869a328c5b 111
+packages/engine/src/linear/trigger-source.test.ts
+  s_7766ee6b4fabd5::t_89a24af477b102 289
+packages/engine/src/tracker-trigger-source.ts
+  s_7766ee6b4fabd5::t_9be7f358b5ef62 43,356
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b2b7ef186f5a0df5af8966cfdb17d4d247ee16a1",
+  "prompts": {},
+  "sessions": {
+    "s_7766ee6b4fabd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a024630e-aa7e-4223-b0b0-04a653d03b18",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
