@@ -172,7 +172,8 @@ export function ConnectionEstablishmentDialog({
       Effect.runPromise(
         Effect.gen(function* () {
           setRefusal(null);
-          const refused = yield* Effect.promise(() => onEstablish(establishmentFrom(value)));
+          const establishment = yield* establishmentFrom(value);
+          const refused = yield* Effect.promise(() => onEstablish(establishment));
           if (refused !== null) return setRefusal(refused);
           setOpen(false);
           form.reset();

@@ -16,6 +16,7 @@ import {
   type WorkItemRef,
   WorkItemRef as WorkItemRefSchema,
 } from "@cogwork/contracts";
+import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { type ReactNode, useState } from "react";
 
@@ -387,17 +388,22 @@ export function AttentionClientProvider({
   readonly children: ReactNode;
 }) {
   const [failure, setFailure] = useState<string | null>(null);
-  const execute = async (request: () => Promise<unknown>) => {
-    try {
-      await request();
-      setFailure(null);
-      onRefresh();
-      return true;
-    } catch (error) {
-      setFailure(failureMessage(error));
-      return false;
-    }
-  };
+  const execute = (request: () => Promise<unknown>) =>
+    Effect.runPromise(
+      Effect.tryPromise({ try: request, catch: failureMessage }).pipe(
+        Effect.match({
+          onFailure: (message) => {
+            setFailure(message);
+            return false;
+          },
+          onSuccess: () => {
+            setFailure(null);
+            onRefresh();
+            return true;
+          },
+        }),
+      ),
+    );
   const currentAttempt = (item: ParkedItem) => {
     if (item.attempt) return item.attempt;
     setFailure("This parked item has no current attempt");

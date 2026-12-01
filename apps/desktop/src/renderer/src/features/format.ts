@@ -1,6 +1,10 @@
+import * as DateTime from "effect/DateTime";
+
+const nowMillis = () => DateTime.toEpochMillis(DateTime.nowUnsafe());
+
 export const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? "" : "s"}`;
 
-export const relativeTime = (atMillis: number, now = Date.now()): string => {
+export const relativeTime = (atMillis: number, now = nowMillis()): string => {
   const mins = Math.floor(Math.max(0, now - atMillis) / 60_000);
   if (mins < 1) return "just now";
   if (mins < 60) return `${mins}m ago`;
@@ -9,7 +13,7 @@ export const relativeTime = (atMillis: number, now = Date.now()): string => {
   return `${Math.floor(hours / 24)}d ago`;
 };
 
-export const elapsed = (fromMillis: number, now = Date.now()): string => {
+export const elapsed = (fromMillis: number, now = nowMillis()): string => {
   const mins = Math.floor(Math.max(0, now - fromMillis) / 60_000);
   if (mins < 1) return "<1m";
   if (mins < 60) return `${mins}m`;

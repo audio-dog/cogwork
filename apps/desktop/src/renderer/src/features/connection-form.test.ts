@@ -1,5 +1,6 @@
+import { assert, describe, expect, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
-import { describe, expect, it } from "vitest";
 
 import {
   type EstablishmentFields,
@@ -45,32 +46,37 @@ describe("Connection form", () => {
     ).toEqual([]);
   });
 
-  it("builds an Establishment whose key is redacted", () => {
-    const establishment = establishmentFrom({
-      ...emptyEstablishmentFields("github", "  acme  "),
-      apiKey: "ghp_secret",
-    });
-    expect(establishment).not.toHaveProperty("account");
-    expect(establishment.source._tag).toBe("ApiKey");
-    if (establishment.source._tag !== "ApiKey") throw new Error("expected an API key source");
-    expect(String(establishment.source.key)).not.toContain("ghp_secret");
-    expect(Redacted.value(establishment.source.key)).toBe("ghp_secret");
-  });
+  it.effect("builds an Establishment whose key is redacted", () =>
+    Effect.gen(function* () {
+      const establishment = yield* establishmentFrom({
+        ...emptyEstablishmentFields("github", "  acme  "),
+        apiKey: "ghp_secret",
+      });
+      assert.notProperty(establishment, "account");
+      assert.strictEqual(establishment.source._tag, "ApiKey");
+      if (establishment.source._tag !== "ApiKey") throw new Error("expected an API key source");
+      assert.notInclude(String(establishment.source.key), "ghp_secret");
+      assert.strictEqual(Redacted.value(establishment.source.key), "ghp_secret");
+    }),
+  );
 
-  it("builds the GitHub CLI marker without an account or token", () => {
-    expect(
-      establishmentFrom({
+  it.effect("builds the GitHub CLI marker without an account or token", () =>
+    Effect.gen(function* () {
+      const establishment = yield* establishmentFrom({
         ...emptyEstablishmentFields("github"),
         source: "GitHubCli",
-      }),
-    ).toEqual({ system: "github", source: { _tag: "GitHubCli" } });
-  });
+      });
+      assert.deepStrictEqual(establishment, { system: "github", source: { _tag: "GitHubCli" } });
+    }),
+  );
 
-  it("carries the environment reference through without copying a value", () => {
-    const establishment = establishmentFrom({
-      ...emptyEstablishmentFields("linear", "acme"),
-      source: "Env",
-    });
-    expect(establishment.source).toEqual({ _tag: "Env", name: "LINEAR_API_KEY" });
-  });
+  it.effect("carries the environment reference through without copying a value", () =>
+    Effect.gen(function* () {
+      const establishment = yield* establishmentFrom({
+        ...emptyEstablishmentFields("linear", "acme"),
+        source: "Env",
+      });
+      assert.deepStrictEqual(establishment.source, { _tag: "Env", name: "LINEAR_API_KEY" });
+    }),
+  );
 });

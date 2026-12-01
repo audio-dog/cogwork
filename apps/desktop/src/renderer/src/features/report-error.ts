@@ -1,3 +1,5 @@
+import * as Effect from "effect/Effect";
+
 import type { RendererErrorReport } from "../../../shared/ipc";
 
 // Forward a renderer-side failure to `main` so it lands in the node logs alongside engine and IPC
@@ -8,6 +10,6 @@ export const reportRendererError = (error: unknown, origin: string): void => {
     message: error instanceof Error ? error.message : String(error),
     stack: error instanceof Error ? error.stack : undefined,
   };
-  console.error(`[${origin}]`, error);
+  Effect.runSync(Effect.logError(`[${origin}]`, error));
   window.cogwork?.reportError(report);
 };
