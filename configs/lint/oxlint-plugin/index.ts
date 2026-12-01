@@ -6,6 +6,7 @@ import noEffectSyncEffect from "./rules/no-effect-sync-effect.ts";
 import noEffectSyncThrow from "./rules/no-effect-sync-throw.ts";
 import noExportInTest from "./rules/no-export-in-test.ts";
 import noNativeButtonMismatch from "./rules/no-native-button-mismatch.ts";
+import noSchemaParseOptionsAnnotation from "./rules/no-schema-parse-options-annotation.ts";
 import noSelectWithoutItems from "./rules/no-select-without-items.ts";
 import noSideEffectInStateUpdater from "./rules/no-side-effect-in-state-updater.ts";
 import noTernaryInTernaryBranchFunction from "./rules/no-ternary-in-ternary-branch-function.ts";
@@ -19,6 +20,7 @@ export default definePlugin({
     "no-effect-sync-throw": noEffectSyncThrow,
     "no-export-in-test": noExportInTest,
     "no-native-button-mismatch": noNativeButtonMismatch,
+    "no-schema-parse-options-annotation": noSchemaParseOptionsAnnotation,
     "no-select-without-items": noSelectWithoutItems,
     "no-side-effect-in-state-updater": noSideEffectInStateUpdater,
     "no-ternary-in-ternary-branch-function": noTernaryInTernaryBranchFunction,
