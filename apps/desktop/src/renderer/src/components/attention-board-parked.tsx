@@ -37,6 +37,7 @@ import {
   RiUserLine,
 } from "@remixicon/react";
 import { Link } from "@tanstack/react-router";
+import * as Effect from "effect/Effect";
 import { type ComponentType, createContext, type ReactNode, use } from "react";
 
 import { plural } from "../features/format";
@@ -142,9 +143,12 @@ function ParkedProvider({ item, children }: { item: ParkedItem; children: ReactN
   } = useDrafts();
   const draft = drafts[item.id] ?? emptyDraft;
   const digest = item.reason.tag === "awaiting-approval" ? item.reason.digest : "";
-  const send = async (command: () => Promise<boolean>) => {
-    if (await command()) discard(item.id);
-  };
+  const send = (command: () => Promise<boolean>) =>
+    Effect.runPromise(
+      Effect.gen(function* () {
+        if (yield* Effect.promise(command)) discard(item.id);
+      }),
+    );
   return (
     <ParkedContext
       value={{

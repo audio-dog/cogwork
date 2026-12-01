@@ -14,12 +14,14 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
+import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import { TestClock } from "effect/testing";
 
 import { makeControlStoreCoordination } from "./coordination-control-store";
+import * as DaemonEventBus from "./daemon-event-bus";
 import { GitError } from "./git";
 import { IssueTracker, IssueTrackerError } from "./issue-tracker";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
@@ -163,6 +165,7 @@ const layerWith = (
     artifactStoreLayer,
     sourceControlLayer(closeFailure),
     issueTrackerLayer(parkNoticeFailure),
+    DaemonEventBus.layer,
   );
 
 const testLayer = layerWith(itemGit);
@@ -255,11 +258,12 @@ describe("startOver", () => {
     { item: issue, deletedBranches: [itemBranch], parkNoticeDeletes: [issue.id] },
     { item: pullRequest, deletedBranches: [], parkNoticeDeletes: [] },
   ])(
-    "deletes the $item._tag's records, Runs, park notices, and the local branches it owns, and keeps other items",
+    "deletes the $item._tag's records, Runs, park notices, and the local branches it owns, keeps other items, and announces the start over",
     ({ item, deletedBranches, parkNoticeDeletes }) =>
       Effect.gen(function* () {
         yield* seed(item);
         yield* seed(otherIssue);
+        const events = yield* (yield* DaemonEventBus.DaemonEventBus).subscribe();
 
         yield* startOver({ item });
 
@@ -267,6 +271,9 @@ describe("startOver", () => {
         assert.deepStrictEqual(yield* rowCounts(otherIssue), seededCounts);
         assert.strictEqual(yield* runCountOf(item), 0);
         assert.strictEqual(yield* runCountOf(otherIssue), 1);
+        assert.deepStrictEqual(yield* PubSub.takeUpTo(events, 10), [
+          { _tag: "ItemStartedOver", workspace, workItem: WorkItemId.make(keyOf(item)), emittedAtMillis: 0 },
+        ]);
         assert.deepStrictEqual(yield* Ref.get((yield* WorktreeRecorder).deletedBranches), deletedBranches);
         assert.deepStrictEqual(yield* Ref.get(yield* ParkNoticeDeletes), parkNoticeDeletes);
         const coordination = yield* makeControlStoreCoordination;
@@ -286,15 +293,17 @@ describe("startOver", () => {
     }).pipe(Effect.provide(testLayer)),
   );
 
-  it.effect("refuses while a Run holds the item's claim and deletes nothing", () =>
+  it.effect("refuses while a Run holds the item's claim, deletes nothing, and announces nothing", () =>
     Effect.gen(function* () {
       yield* seed(issue);
       const coordination = yield* makeControlStoreCoordination;
       yield* coordination.claim(issue, { operation, lineage: lineageOf(issue) });
+      const events = yield* (yield* DaemonEventBus.DaemonEventBus).subscribe();
 
       const error = yield* refusalOf(issue);
 
       assert.strictEqual(error?._tag === "StartOverRefused" && error.reason, "run-active");
+      assert.deepStrictEqual(yield* PubSub.takeUpTo(events, 10), []);
       assert.deepStrictEqual(yield* rowCounts(issue), { ...seededCounts, coordination_claim_events: 3 });
       assert.deepStrictEqual(yield* Ref.get((yield* WorktreeRecorder).deletedBranches), []);
     }).pipe(Effect.provide(testLayer)),

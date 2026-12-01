@@ -1,7 +1,11 @@
 import { defineConfig } from "oxlint";
 
+import f02 from "./configs/lint/areas/f-02.ts";
+import f03 from "./configs/lint/areas/f-03.ts";
+import f07 from "./configs/lint/areas/f-07.ts";
+import f09 from "./configs/lint/areas/f-09.ts";
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
-import effect, { notYetPassingEffectRules } from "./configs/lint/oxlint/effect.ts";
+import effect from "./configs/lint/oxlint/effect.ts";
 import shekohex from "./configs/lint/oxlint/shekohex.ts";
 
 const useEffectMessage =
@@ -168,16 +172,9 @@ export default defineConfig({
         "vitest/no-disabled-tests": "error",
       },
     },
-    {
-      files: [
-        "apps/desktop/src/main/engine-supervisor-fixtures.ts",
-        "apps/desktop/src/main/engine-supervisor-output.test.ts",
-        "apps/desktop/src/main/engine-supervisor-profile.test.ts",
-        "apps/desktop/src/main/engine-supervisor-restart.test.ts",
-        "apps/desktop/src/main/engine-supervisor-start.test.ts",
-        "apps/desktop/src/main/engine-supervisor-stop.test.ts",
-      ],
-      rules: notYetPassingEffectRules,
-    },
+    f02,
+    f03,
+    f07,
+    f09,
   ],
 });

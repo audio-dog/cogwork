@@ -1,8 +1,10 @@
 import {
   type Board,
   type BoardItem,
+  isTrackerItem,
   keyOf,
   type PrSummary,
+  refOfKey,
   type RunId,
   type RunStatus,
   type RunSubject,
@@ -137,4 +139,9 @@ export const queueStateOf = (
     park ? `Parked · ${parkReasonLabel(park.reason)}` : null,
   ].find((candidate) => candidate !== null);
   return state ?? "Not admitted";
+};
+
+export const trackerItemOfKey = (workItem: WorkItemId) => {
+  const ref = refOfKey(workItem);
+  return ref !== null && isTrackerItem(ref) ? ref : null;
 };

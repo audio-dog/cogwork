@@ -99,13 +99,16 @@ const notYetPassing = {
   "typescript/unbound-method": "off",
 } as const;
 
-const effectSeverity = { ...strict.rules, ...severityFromTsconfig };
+const beyondStrict = {
+  "effecttsgo/effect-try-without-catch": "error",
+  "effecttsgo/global-json": "error",
+  "effecttsgo/missing-concurrency-option": "error",
+  "effecttsgo/schema-sync": "error",
+} as const;
 
-const effectRules = Object.keys(effectSeverity);
+export const effectStrictRules = { ...strict.rules, ...severityFromTsconfig, ...beyondStrict };
 
-export const notYetPassingEffectRules = Object.fromEntries(
-  Object.entries(effectSeverity).filter(([rule]) => rule in notYetPassing),
-);
+const effectRules = Object.keys(effectStrictRules);
 
 export default defineConfig({
   extends: [strict],

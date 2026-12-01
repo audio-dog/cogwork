@@ -1,7 +1,7 @@
 import type { DesktopProcessHealthSample } from "@cogwork/contracts";
+import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
-import { describe, expect, it } from "vitest";
 
 import {
   recordDaemonEventsApplied,
@@ -24,23 +24,21 @@ const samples = [
 ] satisfies ReadonlyArray<DesktopProcessHealthSample>;
 
 describe("desktop process health reporter", () => {
-  it("enriches renderer samples with protocol activity", async () => {
-    recordProtocolInboxChange(2);
-    recordDaemonEventsApplied(5);
+  it.effect("enriches renderer samples with protocol activity", () =>
+    Effect.gen(function* () {
+      recordProtocolInboxChange(2);
+      recordDaemonEventsApplied(5);
 
-    const current = await Effect.runPromise(
-      Effect.gen(function* () {
-        const reported = yield* Deferred.make<ReadonlyArray<DesktopProcessHealthSample>>();
-        yield* reportDesktopProcessHealth(
-          () => Promise.resolve(samples),
-          (next) => Deferred.succeed(reported, next).pipe(Effect.asVoid),
-        ).pipe(Effect.forkScoped);
-        return yield* Deferred.await(reported);
-      }).pipe(Effect.scoped),
-    );
+      const reported = yield* Deferred.make<ReadonlyArray<DesktopProcessHealthSample>>();
+      yield* reportDesktopProcessHealth(
+        () => Promise.resolve(samples),
+        (next) => Deferred.succeed(reported, next).pipe(Effect.asVoid),
+      ).pipe(Effect.forkScoped);
+      const current = yield* Deferred.await(reported);
 
-    const renderer = current.find((sample) => sample.process === "renderer");
-    expect(renderer?.protocolInboxDepth).toBe(2);
-    resetProtocolInboxDepth();
-  });
+      const renderer = current.find((sample) => sample.process === "renderer");
+      assert.strictEqual(renderer?.protocolInboxDepth, 2);
+      resetProtocolInboxDepth();
+    }),
+  );
 });

@@ -1,122 +1,32 @@
-import {
-  keyOf,
-  LineageId,
-  RunId,
-  WorkflowActionOrigin,
-  WorkflowCatalogKey,
-  WorkflowId,
-  WorkflowNodeId,
-  WorkItemId,
-  WorkspaceConfig,
-  WorkspaceId,
-} from "@cogwork/contracts";
+import { keyOf, LineageId, RunId, WorkflowActionOrigin, type WorkspaceId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import {
-  IssueTrackerError,
-  type ListedTrackerItem,
-  type TrackerComment,
-  type TrackerTriggerRead,
-} from "./issue-tracker";
-import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
+import { IssueTrackerError } from "./issue-tracker";
 import { makeTrackerTriggerSource } from "./tracker-trigger-source";
-import type { TriggerEvent, TriggerSubscription } from "./trigger-source";
-import type { WorkflowArtifactStoreService } from "./workflow-artifact-store";
-
-const workspaceId = Schema.decodeSync(WorkspaceId)("github-workspace");
-const linearWorkspaceId = Schema.decodeSync(WorkspaceId)("linear-workspace");
-const registered = (
-  id: WorkspaceId,
-  issueTracker: (typeof WorkspaceConfig.Encoded)["issueTracker"],
-): RegisteredWorkspace => ({
-  source: "test",
-  contributions: [],
-  config: Schema.decodeSync(WorkspaceConfig)({
-    id,
-    displayName: id,
-    checkoutPath: `/repos/${id}`,
-    issueTracker,
-  }),
-});
-const githubWorkspace = registered(workspaceId, { type: "github" });
-const linearWorkspace = registered(linearWorkspaceId, { type: "linear", teams: ["AUD"] });
-const registryState = { workspaces: [linearWorkspace, githubWorkspace], failures: [] };
-const workflow = Schema.decodeSync(WorkflowId)("coding");
-const issueHasLabelKey = Schema.decodeSync(WorkflowCatalogKey)("github.issue-has-label");
-const newCommentKey = Schema.decodeSync(WorkflowCatalogKey)("github.new-comment-from-person");
-const linearNewCommentKey = Schema.decodeSync(WorkflowCatalogKey)("linear.new-comment-from-person");
-const issueNotBlockedKey = Schema.decodeSync(WorkflowCatalogKey)("github.issue-not-blocked");
-const firstIssueId = Schema.decodeSync(WorkItemId)("#1");
-const unchangedIssueId = Schema.decodeSync(WorkItemId)("#3");
-const commentedTrigger = Schema.decodeSync(WorkflowNodeId)("commented");
-const label = [{ id: "label", value: "needs-triage" }];
-
-const subscription = (entry: WorkflowCatalogKey, trigger: string): TriggerSubscription => ({
+import {
+  workspaceId,
+  registryState,
   workflow,
-  trigger: Schema.decodeSync(WorkflowNodeId)(trigger),
-  operation: Schema.decodeSync(WorkflowNodeId)("follow-up"),
-  entry,
-  parameters: label,
-  filters: [],
-  workspaces: [workspaceId, linearWorkspaceId],
-  catchUp: { since: 1_000 },
-});
-
-const item = (number: number, overrides: Partial<ListedTrackerItem> = {}): ListedTrackerItem => ({
-  id: Schema.decodeSync(WorkItemId)(`#${number}`),
-  title: `Issue ${number}`,
-  url: `https://github.com/acme/example/issues/${number}`,
-  assignees: [],
-  openBlockers: 0,
-  priority: "high",
-  open: true,
-  labels: ["needs-triage"],
-  createdAtMillis: number,
-  ...overrides,
-});
-
-const comment = (id: string, createdAtMillis: number, authoredByPerson: boolean): TrackerComment => ({
-  id,
-  author: authoredByPerson ? "maintainer" : "outside-user",
-  authorAssociation: authoredByPerson ? "MEMBER" : "NONE",
-  authoredByPerson,
-  body: id,
-  createdAtMillis,
-});
-
-const comments = [comment("1", 900, true), comment("2", 2_000, true), comment("5", 1_600, false)];
-
-const repository = "acme/example";
-const repositoryRead = (items: ReadonlyArray<ListedTrackerItem>): TrackerTriggerRead => ({
-  targets: [{ target: repository, items }],
-  failures: [],
-});
-
-const tracker = (options: {
-  readonly changed?: ReadonlyArray<ListedTrackerItem>;
-  readonly labelled?: ReadonlyArray<ListedTrackerItem>;
-  readonly read?: (workspace: WorkspaceIssueTrackerBinding, sinceMillis: number) => void;
-}) => ({
-  openItemsChangedSince: (
-    workspace: WorkspaceIssueTrackerBinding,
-    sinceMillisFor: (target: string) => number,
-  ) => {
-    options.read?.(workspace, sinceMillisFor(repository));
-    return Effect.succeed(repositoryRead(options.changed ?? []));
-  },
-  openItemsWithLabel: (_workspace: WorkspaceIssueTrackerBinding, label: string) =>
-    Effect.succeed(repositoryRead((options.labelled ?? []).filter(({ labels }) => labels.includes(label)))),
-  readItem: () => Effect.succeed(null),
-  readTriggerProse: () => Effect.succeed({ body: "Body", comments }),
-  labelAppliedAt: (_workspace: WorkspaceIssueTrackerBinding, id: WorkItemId) =>
-    Effect.succeed(id === firstIssueId ? 1_500 : null),
-  listLabels: () => Effect.succeed([]),
-});
+  issueHasLabelKey,
+  newCommentKey,
+  linearNewCommentKey,
+  issueNotBlockedKey,
+  firstIssueId,
+  unchangedIssueId,
+  commentedTrigger,
+  label,
+  subscription,
+  item,
+  repository,
+  repositoryRead,
+  tracker,
+} from "./tracker-trigger-source-fixtures";
+import type { TriggerEvent } from "./trigger-source";
+import type { WorkflowArtifactStoreService } from "./workflow-artifact-store";
 
 const workContext = {
   body: "Body",

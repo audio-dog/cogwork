@@ -25,6 +25,7 @@ import { Input } from "@cogwork/ui/components/input";
 import { RadioGroup, RadioGroupItem } from "@cogwork/ui/components/radio-group";
 import { Spinner } from "@cogwork/ui/components/spinner";
 import { revalidateLogic, useForm } from "@tanstack/react-form";
+import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { type ReactNode, useId, useState } from "react";
 
@@ -167,13 +168,16 @@ export function ConnectionEstablishmentDialog({
     defaultValues: emptyEstablishmentFields(system, account),
     validationLogic: revalidateLogic(),
     validators: { onDynamic: EstablishmentFieldsValidator },
-    onSubmit: async ({ value }) => {
-      setRefusal(null);
-      const refused = await onEstablish(establishmentFrom(value));
-      if (refused !== null) return setRefusal(refused);
-      setOpen(false);
-      form.reset();
-    },
+    onSubmit: ({ value }) =>
+      Effect.runPromise(
+        Effect.gen(function* () {
+          setRefusal(null);
+          const refused = yield* Effect.promise(() => onEstablish(establishmentFrom(value)));
+          if (refused !== null) return setRefusal(refused);
+          setOpen(false);
+          form.reset();
+        }),
+      ),
   });
 
   const openChange = (next: boolean) => {
