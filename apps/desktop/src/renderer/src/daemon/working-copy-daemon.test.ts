@@ -2,19 +2,23 @@ import {
   DaemonRpcs,
   PrincipalId,
   WorkflowDocument,
+  WorkflowEdit,
   WorkflowId,
   WorkflowPublishRefused,
   WorkflowRecord,
+  WorkflowWorkspaceSelection,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import * as Ref from "effect/Ref";
 import * as RpcClient from "effect/rpc/RpcClient";
-import type { RequestEncoded } from "effect/rpc/RpcMessage";
+import type { FromServerEncoded, RequestEncoded } from "effect/rpc/RpcMessage";
 import * as RpcSerialization from "effect/rpc/RpcSerialization";
 import * as Schema from "effect/Schema";
 
@@ -22,13 +26,15 @@ import { DaemonAtomRpc } from "./atoms";
 import { layer as productionLayer, WorkingCopyDaemon } from "./working-copy-daemon";
 
 const workflowId = WorkflowId.make("workflow-1");
+const rename = WorkflowEdit.cases.Rename.make({ name: "Triage" });
+const ServerMessage = Data.taggedEnum<FromServerEncoded>();
 
 const reply: WorkflowRecord = {
   id: workflowId,
   principal: PrincipalId.make("person"),
   workingCopy: WorkflowDocument.make({
     name: "Triage",
-    workspaces: { _tag: "Every" },
+    workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
     triggers: [],
     operations: [],
   }),
@@ -64,14 +70,16 @@ const memoryProtocol = Layer.effect(RpcClient.Protocol)(
     return yield* RpcClient.Protocol.make((write) =>
       Effect.succeed({
         send: (clientId, request) =>
-          request._tag === "Request"
+          Predicate.isTagged(request, "Request")
             ? Ref.update(sent, (requests) => [...requests, request]).pipe(
                 Effect.andThen(
-                  write(clientId, {
-                    _tag: "Exit",
-                    requestId: request.id,
-                    exit: request.tag === "PublishWorkflow" ? failure : success,
-                  }),
+                  write(
+                    clientId,
+                    ServerMessage.Exit({
+                      requestId: request.id,
+                      exit: request.tag === "PublishWorkflow" ? failure : success,
+                    }),
+                  ),
                 ),
               )
             : Effect.void,
@@ -96,12 +104,12 @@ describe("WorkingCopyDaemon over the daemon RPC contract", () => {
     Effect.gen(function* () {
       const daemon = yield* WorkingCopyDaemon;
 
-      const record = yield* daemon.edit(workflowId, [{ _tag: "Rename", name: "Triage" }]);
+      const record = yield* daemon.edit(workflowId, [rename]);
 
       assert.deepStrictEqual(record, reply);
       assert.deepStrictEqual(
         (yield* Ref.get(yield* SentRequests)).map(({ tag, payload }) => ({ tag, payload })),
-        [{ tag: "EditWorkflow", payload: { id: workflowId, edits: [{ _tag: "Rename", name: "Triage" }] } }],
+        [{ tag: "EditWorkflow", payload: { id: workflowId, edits: [rename] } }],
       );
     }).pipe(Effect.provide(contractLayer)),
   );
@@ -110,7 +118,11 @@ describe("WorkingCopyDaemon over the daemon RPC contract", () => {
     Effect.gen(function* () {
       const daemon = yield* WorkingCopyDaemon;
 
-      const exit = yield* Effect.exit(daemon.edit(workflowId, [{ _tag: "Rename", name: "Triage " }]));
+      const exit = yield* Effect.exit(
+        daemon.edit(workflowId, [
+          WorkflowEdit.cases.Rename.make({ name: "Triage " }, { disableChecks: true }),
+        ]),
+      );
 
       assert.isTrue(Exit.hasDies(exit));
       assert.deepStrictEqual(yield* Ref.get(yield* SentRequests), []);

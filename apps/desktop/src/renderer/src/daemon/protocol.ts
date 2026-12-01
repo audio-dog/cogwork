@@ -4,6 +4,7 @@ import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Queue from "effect/Queue";
 import * as RpcClient from "effect/rpc/RpcClient";
 import { RpcClientDefect, RpcClientError } from "effect/rpc/RpcClientError";
@@ -20,6 +21,7 @@ type Incoming = Data.TaggedEnum<{
   closed: { readonly reason: string | null };
 }>;
 const Incoming = Data.taggedEnum<Incoming>();
+const ServerMessage = Data.taggedEnum<FromServerEncoded>();
 
 const defectError = (message: string, cause: unknown): RpcClientError =>
   new RpcClientError({ reason: new RpcClientDefect({ message, cause }) });
@@ -36,7 +38,7 @@ const timeoutError = (cause: unknown) =>
   new RpcClientError({ reason: new SocketOpenError({ kind: "Timeout", cause }) });
 
 const isReconnectable = (error: RpcClientError) =>
-  error.reason._tag === "SocketOpenError" || error.reason._tag === "SocketCloseError";
+  Predicate.isTagged(error.reason, "SocketOpenError") || Predicate.isTagged(error.reason, "SocketCloseError");
 
 const connectionGateTimeout = "30 seconds";
 export const protocolInboxCapacity = 1_024;
@@ -95,11 +97,11 @@ export const makeProtocolIpc = (bridge: DaemonRpcBridge) =>
         });
 
       const routeResponse = (response: FromServerEncoded) => {
-        if (response._tag === "Pong") return Effect.void;
+        if (Predicate.isTagged(response, "Pong")) return Effect.void;
         if (!("requestId" in response)) return broadcast(response);
         const clientId = requestClientMap.get(response.requestId);
         if (clientId === undefined) return broadcast(response);
-        if (response._tag === "Exit") requestClientMap.delete(response.requestId);
+        if (Predicate.isTagged(response, "Exit")) requestClientMap.delete(response.requestId);
         return writeResponse(clientId, response);
       };
 
@@ -111,7 +113,9 @@ export const makeProtocolIpc = (bridge: DaemonRpcBridge) =>
           Effect.flatMap((responses) =>
             Effect.forEach(responses, routeResponse, { concurrency: 1, discard: true }),
           ),
-          Effect.catchTag("RpcClientError", (error) => broadcast({ _tag: "ClientProtocolError", error })),
+          Effect.catchTag("RpcClientError", (error) =>
+            broadcast(ServerMessage.ClientProtocolError({ error })),
+          ),
         );
 
       const processIncoming = Incoming.$match({
@@ -153,7 +157,7 @@ export const makeProtocolIpc = (bridge: DaemonRpcBridge) =>
           ),
         ),
         Effect.tapError((error) =>
-          broadcast({ _tag: "ClientProtocolError", error }).pipe(
+          broadcast(ServerMessage.ClientProtocolError({ error })).pipe(
             Effect.andThen(Deferred.make<void, RpcClientError>()),
             Effect.tap((gate) =>
               Effect.sync(() => {
@@ -177,7 +181,7 @@ export const makeProtocolIpc = (bridge: DaemonRpcBridge) =>
 
       return {
         send: (clientId, request) => {
-          if (request._tag === "Request") requestClientMap.set(request.id, clientId);
+          if (Predicate.isTagged(request, "Request")) requestClientMap.set(request.id, clientId);
           const encoded = conn.parser.encode(request);
           if (encoded === undefined) return Effect.void;
           const frame = typeof encoded === "string" ? encoded : new TextDecoder().decode(encoded);

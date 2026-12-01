@@ -1,5 +1,14 @@
-import { type AgUiEvent, DaemonEvent, ReadModelItem, RunSummary, WorkflowRecord } from "@cogwork/contracts";
+import {
+  type AgUiEvent,
+  DaemonEvent,
+  ReadModelItem,
+  RunSummary,
+  WorkflowRecord,
+  WorkflowWorkspaceSelection,
+  WorkspaceState,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
@@ -15,21 +24,25 @@ const decodeEvent = Schema.decodeUnknownEffect(DaemonEvent);
 const decodeRun = Schema.decodeEffect(RunSummary);
 const decodeItem = Schema.decodeEffect(ReadModelItem);
 const decodeWorkflow = Schema.decodeUnknownEffect(WorkflowRecord);
-const event = (value: Record<string, unknown>) => decodeEvent({ emittedAtMillis: 0, ...value });
+const ItemInput = Data.taggedEnum<typeof ReadModelItem.Encoded>();
+const WorkspaceStateInput = Data.taggedEnum<typeof WorkspaceState.Encoded>();
+const event = (tag: DaemonEvent["_tag"], fields: Record<string, unknown> = {}) =>
+  decodeEvent({ emittedAtMillis: 0, ...fields, _tag: tag });
 const readyToMerge = (id: string, title: string) =>
-  decodeItem({
-    _tag: "ReadyToMerge",
-    id,
-    title,
-    pr: {
-      number: 1,
-      url: "https://example.test/pull/1",
-      checks: "passing",
-      review: "ready",
-      baseDivergence: "clean",
-      waitingSinceMillis: 0,
-    },
-  });
+  decodeItem(
+    ItemInput.ReadyToMerge({
+      id,
+      title,
+      pr: {
+        number: 1,
+        url: "https://example.test/pull/1",
+        checks: "passing",
+        review: "ready",
+        baseDivergence: "clean",
+        waitingSinceMillis: 0,
+      },
+    }),
+  );
 
 const run = (over: Partial<Parameters<typeof decodeRun>[0]> = {}) =>
   decodeRun({
@@ -49,8 +62,7 @@ const run = (over: Partial<Parameters<typeof decodeRun>[0]> = {}) =>
   });
 
 const activity = (runId: string, agui: AgUiEvent & { type: string }) =>
-  event({
-    _tag: "RunActivity",
+  event("RunActivity", {
     activity: {
       runId,
       workspace: "acme",
@@ -71,7 +83,7 @@ describe("activity session", () => {
         principal: "person",
         workingCopy: {
           name: "Shared Workflow",
-          workspaces: { _tag: "Every" },
+          workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
           triggers: [],
           operations: [],
         },
@@ -84,14 +96,10 @@ describe("activity session", () => {
       });
       const changed = ingestDaemonEvent(
         initialActivitySession,
-        yield* event({ _tag: "WorkflowChanged", workflow }),
+        yield* event("WorkflowChanged", { workflow }),
         1,
       );
-      const removed = ingestDaemonEvent(
-        changed,
-        yield* event({ _tag: "WorkflowDeleted", id: workflow.id }),
-        2,
-      );
+      const removed = ingestDaemonEvent(changed, yield* event("WorkflowDeleted", { id: workflow.id }), 2);
 
       assert.deepStrictEqual(changed.workflows.get(workflow.id), workflow);
       assert.isFalse(removed.workflows.has(workflow.id));
@@ -100,15 +108,13 @@ describe("activity session", () => {
 
   it.effect("rebuilds folds from a reconnect seed while keeping each log event once", () =>
     Effect.gen(function* () {
-      const seed = yield* event({
-        _tag: "ItemChanged",
+      const seed = yield* event("ItemChanged", {
         workspace: "acme",
         item: yield* readyToMerge("old", "Old"),
       });
-      const seedEnd = yield* event({ _tag: "SeedEnd" });
-      const live = yield* event({ _tag: "RunChanged", run: yield* run() });
-      const replacement = yield* event({
-        _tag: "ItemChanged",
+      const seedEnd = yield* event("SeedEnd");
+      const live = yield* event("RunChanged", { run: yield* run() });
+      const replacement = yield* event("ItemChanged", {
         workspace: "acme",
         item: yield* readyToMerge("new", "New"),
       });
@@ -135,11 +141,9 @@ describe("activity session", () => {
     Effect.gen(function* () {
       const id = "01a1a28e-b763-7ccb-9208-2b284d962dae";
       const events = [
-        yield* event({ _tag: "SeedEnd" }),
-        yield* event({
-          _tag: "WorkspaceChanged",
-          workspace: {
-            _tag: "Registered",
+        yield* event("SeedEnd"),
+        yield* event("WorkspaceChanged", {
+          workspace: WorkspaceStateInput.Registered({
             id,
             displayName: "cogwork",
             checkoutPath: "/repos/cogwork",
@@ -151,9 +155,9 @@ describe("activity session", () => {
               linearHistory: false,
             },
             contributions: [],
-          },
+          }),
         }),
-        yield* event({ _tag: "WorkspaceRemoved", workspace: id, displayName: "cogwork" }),
+        yield* event("WorkspaceRemoved", { workspace: id, displayName: "cogwork" }),
       ];
       const session = events.reduce(
         (current, next, arrival) => ingestDaemonEvent(current, next, arrival),
@@ -169,13 +173,9 @@ describe("activity session", () => {
 
   it.effect("refreshes Workflow inputs for live changes, not seed events", () =>
     Effect.gen(function* () {
-      const changed = yield* event({ _tag: "WorkspaceRemoved", workspace: "acme" });
+      const changed = yield* event("WorkspaceRemoved", { workspace: "acme" });
       const seeded = ingestDaemonEvent(initialActivitySession, changed, 1);
-      const live = ingestDaemonEvent(
-        ingestDaemonEvent(seeded, yield* event({ _tag: "SeedEnd" }), 2),
-        changed,
-        3,
-      );
+      const live = ingestDaemonEvent(ingestDaemonEvent(seeded, yield* event("SeedEnd"), 2), changed, 3);
 
       assert.strictEqual(seeded.workflowInputsRevision, 0);
       assert.strictEqual(live.workflowInputsRevision, 1);
@@ -191,7 +191,7 @@ describe("activity session", () => {
       );
       const settled = ingestDaemonEvent(
         withPreview,
-        yield* event({ _tag: "RunChanged", run: yield* run({ status: "succeeded" }) }),
+        yield* event("RunChanged", { run: yield* run({ status: "succeeded" }) }),
         2,
       );
 
@@ -207,7 +207,7 @@ describe("activity session", () => {
     Effect.gen(function* () {
       const settled = ingestDaemonEvent(
         initialActivitySession,
-        yield* event({ _tag: "RunChanged", run: yield* run({ status: "succeeded" }) }),
+        yield* event("RunChanged", { run: yield* run({ status: "succeeded" }) }),
         1,
       );
       const withLateActivity = ingestDaemonEvent(
@@ -222,7 +222,7 @@ describe("activity session", () => {
 
   it.effect("does not re-fold an already processed daemon-event batch", () =>
     Effect.gen(function* () {
-      const items = [yield* event({ _tag: "RunChanged", run: yield* run() })];
+      const items = [yield* event("RunChanged", { run: yield* run() })];
 
       assert.strictEqual(unprocessedDaemonEvents(null, items), items);
       assert.isNull(unprocessedDaemonEvents(items, items));
@@ -231,8 +231,8 @@ describe("activity session", () => {
 
   it.effect("mints a distinct row identity for identical arrivals", () =>
     Effect.gen(function* () {
-      const duplicate = yield* event({ _tag: "ItemRemoved", workspace: "acme", id: "42" });
-      const session = [yield* event({ _tag: "SeedEnd" }), duplicate, duplicate].reduce(
+      const duplicate = yield* event("ItemRemoved", { workspace: "acme", id: "42" });
+      const session = [yield* event("SeedEnd"), duplicate, duplicate].reduce(
         (current, next) => ingestDaemonEvent(current, next, 1),
         initialActivitySession,
       );

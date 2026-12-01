@@ -17,6 +17,7 @@ import {
 import { useAtomRefresh, useAtomSet, useAtomSubscribe } from "@effect/atom-react";
 import * as Data from "effect/Data";
 import * as Option from "effect/Option";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
 import { createContext, type ReactNode, use, useCallback, useState } from "react";
@@ -454,13 +455,13 @@ const recordDaemonResult = (
 ) => {
   if (result === cell.lastResult) return;
   cell.lastResult = result;
-  if (result._tag === "Initial") {
+  if (AsyncResult.isInitial(result)) {
     cell.processedDaemonEvents = null;
     return publish(
       updateLifecycle(resetActivityFolds(cell.session), cell.session.engine, "connecting", clock()),
     );
   }
-  if (result._tag === "Failure") {
+  if (AsyncResult.isFailure(result)) {
     cell.processedDaemonEvents = null;
     return publish(updateLifecycle(resetActivityFolds(cell.session), cell.session.engine, "lost", clock()));
   }
@@ -488,8 +489,8 @@ const pumpDaemonResult = (
   if (current.waiting) return;
   if (current === cell.lastPumpedResult) return;
   cell.lastPumpedResult = current;
-  if (current._tag === "Failure") return resubscribe();
-  if (current._tag === "Success" && !current.value.done) pull();
+  if (AsyncResult.isFailure(current)) return resubscribe();
+  if (AsyncResult.isSuccess(current) && !current.value.done) pull();
 };
 
 // The seam: consumers read the session value, and only the live provider knows it comes from the
