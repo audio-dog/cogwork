@@ -1,9 +1,5 @@
-// @effect-diagnostics-next-line nodeBuiltinImport:off
-import * as Http from "node:http";
-
 import { ConnectionFailure } from "@cogwork/contracts";
 import { CredentialStore, Granola } from "@cogwork/engine";
-import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import {
   auth,
   type OAuthClientProvider,
@@ -23,6 +19,7 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
 import { awaitLoopbackAuthorization, BrowserOpener, browserOpenerLayer } from "./login";
+import { loopbackServerLayer } from "./node-http";
 
 const oauthRequestDeadline = "30 seconds";
 
@@ -113,7 +110,7 @@ const makeLogin = Effect.fn("granola.login")(function* (config: GranolaLoginConf
   }).pipe(
     Effect.mapError((error) => failure(error.message)),
     Effect.provideService(BrowserOpener, opener),
-    Effect.provide(NodeHttpServer.layer(Http.createServer, { host: "127.0.0.1", port: config.redirectPort })),
+    Effect.provide(loopbackServerLayer({ host: "127.0.0.1", port: config.redirectPort })),
     Effect.scoped,
     Effect.mapError((error) =>
       error._tag === "ConnectionFailure"

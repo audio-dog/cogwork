@@ -1,6 +1,3 @@
-// @effect-diagnostics-next-line nodeBuiltinImport:off
-import { setImmediate as yieldImmediate } from "node:timers/promises";
-
 import { assert } from "@effect/vitest";
 import { localProcessSandbox } from "@tanstack/ai-sandbox-local-process";
 import * as Context from "effect/Context";
@@ -47,7 +44,7 @@ const emptyOutput: AsyncIterable<string> = {
 const advanceUntil = (deferred: Deferred.Deferred<void>, duration: Duration.Input) =>
   Deferred.await(deferred).pipe(Effect.raceFirst(TestClock.adjust(duration).pipe(Effect.forever)));
 
-const yieldToHost = () => Effect.promise(() => yieldImmediate()).pipe(Effect.repeat({ times: 9 }));
+const yieldToHost = () => Effect.yieldNow.pipe(Effect.repeat({ times: 9 }));
 
 const settleWhileAdvancingClock = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
   effect.pipe(

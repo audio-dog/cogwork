@@ -1,7 +1,4 @@
 import * as os from "node:os";
-// @effect-diagnostics-next-line nodeBuiltinImport:off
-import * as nodePath from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { claudeCodeRunner } from "@cogwork/claude-code";
 import { codexRunner } from "@cogwork/codex-cli";
@@ -112,13 +109,6 @@ export const harnessRunners = Config.option(Config.String("COGWORK_REPLAY_FIXTUR
   ),
   Effect.map((replayRunners) => [...standardHarnessRunners, ...replayRunners]),
 );
-
-const engineOperatingInstructionsDir = nodePath.resolve(
-  nodePath.dirname(fileURLToPath(import.meta.resolve("@cogwork/engine"))),
-  "../operating-instructions",
-);
-
-const userAgentsDir = nodePath.join(os.homedir(), ".agents");
 
 export const daemonRpcDeadline = "5 minutes";
 
@@ -348,43 +338,45 @@ export const daemonRpcDeadlineLayer = (
     }),
   );
 
-const contextAssemblerLayer = (homeDir: string) =>
-  ContextAssembler.layer({
-    homeDir,
-    userAgentsDir,
-    operatingInstructionsDir: engineOperatingInstructionsDir,
-  }).pipe(Layer.provide(contextFsLayer));
-
 const performanceHealthLayer = (options: DaemonOptions) =>
-  Layer.succeed(PerformanceHealth.PerformanceHealthSource, {
-    snapshot: readPerformanceHealthSnapshot({
-      enabled: options.telemetryEnabled,
-      storePath: defaultTelemetryStorePath,
-    }),
-  });
+  Layer.effect(
+    PerformanceHealth.PerformanceHealthSource,
+    defaultTelemetryStorePath.pipe(
+      Effect.map((storePath) => ({
+        snapshot: readPerformanceHealthSnapshot({ enabled: options.telemetryEnabled, storePath }),
+      })),
+    ),
+  );
 
 export const serverLayer = (options: DaemonOptions) =>
   Layer.unwrap(
-    harnessRunners.pipe(
-      Effect.map((runners) =>
-        Daemon.serverLayer({
-          transport: transportLayer(options.socketPath),
-          credentials: credentialsLayer(options.credentialsPath),
-          granolaLogin: granolaLoginLayer(),
-          slackLogin: slackLoginLayer(),
-          contextAssembler: contextAssemblerLayer(nodePath.dirname(options.controlStorePath)),
-          runLedger: ledgerLayer,
-          controlStorePath: options.controlStorePath,
+    Effect.gen(function* () {
+      const path = yield* Path.Path;
+      const runners = yield* harnessRunners;
+      const engineEntry = yield* path.fromFileUrl(new URL(import.meta.resolve("@cogwork/engine")));
+      const userAgentsDir = path.join(os.homedir(), ".agents");
+      const homeDir = path.dirname(options.controlStorePath);
+      return Daemon.serverLayer({
+        transport: transportLayer(options.socketPath),
+        credentials: credentialsLayer(options.credentialsPath),
+        granolaLogin: granolaLoginLayer(),
+        slackLogin: slackLoginLayer(),
+        contextAssembler: ContextAssembler.layer({
+          homeDir,
           userAgentsDir,
-          worktrees: worktreeManagerLayer,
-          harnessRunners: runners,
-          appVersion: "0.0.1",
-          performanceEvidenceRoot: nodePath.join(nodePath.dirname(options.controlStorePath), "perf"),
-          performanceHealth: performanceHealthLayer(options),
-          performanceIssueWorkspace: options.performanceWorkspace,
-        }),
-      ),
-    ),
+          operatingInstructionsDir: path.resolve(path.dirname(engineEntry), "../operating-instructions"),
+        }).pipe(Layer.provide(contextFsLayer)),
+        runLedger: ledgerLayer,
+        controlStorePath: options.controlStorePath,
+        userAgentsDir,
+        worktrees: worktreeManagerLayer,
+        harnessRunners: runners,
+        appVersion: "0.0.1",
+        performanceEvidenceRoot: path.join(homeDir, "perf"),
+        performanceHealth: performanceHealthLayer(options),
+        performanceIssueWorkspace: options.performanceWorkspace,
+      });
+    }),
   ).pipe(Layer.provide(gitLayer));
 
 export const clientLayer = (socketPath: string) =>
