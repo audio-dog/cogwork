@@ -1,0 +1,30 @@
+apps/desktop/src/renderer/src/daemon/protocol.test.ts
+  h_46518a29d4dd91 1,3,10,14,58-59,70-72,100-104,152,156,169,189,252-253,255,257-258,278-294,296-313,315,317-324,327,329-337,340,343-354,356-358,361,363-380,383,394-397,399-402,405-427,430-458
+apps/desktop/src/renderer/src/daemon/protocol.ts
+  h_46518a29d4dd91 92-95,111-113
+apps/desktop/src/renderer/src/daemon/working-copy-daemon.test.ts
+  h_46518a29d4dd91 24,28-29,44,51-63,73
+apps/desktop/src/renderer/src/daemon/working-copy-daemon.ts
+  h_46518a29d4dd91 18-24,43,48-49,52
+apps/desktop/src/renderer/src/features/activity-session.test.ts
+  h_46518a29d4dd91 2-3,14-17,67-143,146-153,155-242
+apps/desktop/src/renderer/src/features/activity-session.tsx
+  h_46518a29d4dd91 19,21,119-120
+configs/lint/areas/f-08.ts
+  h_46518a29d4dd91 1-15
+configs/lint/oxlint/effect.ts
+  h_46518a29d4dd91 102-111
+oxlint.config.ts
+  h_46518a29d4dd91 3,172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "37f370744a1fde6937a34364f95cd19599956f67",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
