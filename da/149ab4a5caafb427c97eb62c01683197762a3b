@@ -1,0 +1,19 @@
+apps/desktop/src/renderer/src/daemon/protocol.test.ts
+  s_1125c12819a8a2::t_265e7f61a4fa39 10,101-114,166,179,199,417-418,434
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "da149ab4a5caafb427c97eb62c01683197762a3b",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
