@@ -3,24 +3,23 @@ import * as Result from "effect/Result";
 
 import { WorkItemId, WorkspaceId } from "./base-schemas";
 import { ConnectionId } from "./connection";
-import { keyOf, parseWorkItemReference, refOfKey, WorkItemKey, type WorkItemRef } from "./coordination";
+import { keyOf, parseWorkItemReference, refOfKey, WorkItemKey, WorkItemRef } from "./coordination";
 import { RunId } from "./run";
 
 const workspace = WorkspaceId.make("acme:web");
 
 const refs: ReadonlyArray<WorkItemRef> = [
-  { _tag: "Issue", workspace, id: WorkItemId.make("#12") },
-  { _tag: "PullRequest", workspace, number: 7 },
-  { _tag: "GranolaNote", connection: ConnectionId.make("granola/me"), noteId: "note:1" },
-  { _tag: "SlackMessage", team: "T1", channel: "C1", ts: "1700.01" },
-  { _tag: "SlackConversation", team: "T1", channel: "C1", threadTs: "1700.01" },
-  { _tag: "ScheduleInstant", workflow: "nightly", instantMillis: 1_700_000_000_000 },
-  {
-    _tag: "FanOutChild",
+  WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make("#12") }),
+  WorkItemRef.cases.PullRequest.make({ workspace, number: 7 }),
+  WorkItemRef.cases.GranolaNote.make({ connection: ConnectionId.make("granola/me"), noteId: "note:1" }),
+  WorkItemRef.cases.SlackMessage.make({ team: "T1", channel: "C1", ts: "1700.01" }),
+  WorkItemRef.cases.SlackConversation.make({ team: "T1", channel: "C1", threadTs: "1700.01" }),
+  WorkItemRef.cases.ScheduleInstant.make({ workflow: "nightly", instantMillis: 1_700_000_000_000 }),
+  WorkItemRef.cases.FanOutChild.make({
     parent: WorkItemKey.make("issue:acme%3Aweb:%2312"),
     run: RunId.make("run-1"),
     position: 2,
-  },
+  }),
 ];
 
 describe("refOfKey", () => {
@@ -37,14 +36,17 @@ describe("refOfKey", () => {
 });
 
 describe("parseWorkItemReference", () => {
-  const issue = (id: string): WorkItemRef => ({ _tag: "Issue", workspace, id: WorkItemId.make(id) });
+  const issue = (id: string) => WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make(id) });
 
   it.each([
     ["#1048", issue("#1048")],
     [" AUD-1 ", issue("AUD-1")],
     ["https://github.com/audio-dog/cogwork/issues/1187", issue("#1187")],
     ["https://github.com/audio-dog/cogwork/issues/1187#issuecomment-1", issue("#1187")],
-    ["https://github.com/audio-dog/cogwork/pull/12/files", { _tag: "PullRequest", workspace, number: 12 }],
+    [
+      "https://github.com/audio-dog/cogwork/pull/12/files",
+      WorkItemRef.cases.PullRequest.make({ workspace, number: 12 }),
+    ],
     ["https://linear.app/audio-dog/issue/AUD-1/start-over", issue("AUD-1")],
   ] as const)("reads %j", (reference, expected) => {
     assert.deepStrictEqual(Result.getOrThrow(parseWorkItemReference(workspace, reference)), expected);

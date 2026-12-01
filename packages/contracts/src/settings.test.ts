@@ -1,82 +1,74 @@
 import { assert, describe, it } from "@effect/vitest";
+import * as Data from "effect/Data";
+import * as Match from "effect/Match";
 import * as Schema from "effect/Schema";
 
+import { WorkspaceId } from "./base-schemas";
 import {
   admissibleSettingScope,
   applyOperationSettingBatch,
   ContributionSettingUpdate,
-  type DefaultSettingLevel,
+  DefaultSettingLevel,
   defaultContributionEnabled,
+  McpContributionRef,
   OperationSettingBatch,
   OperationSettingUpdate,
   resolveContributionEnabled,
   resolveContributionUnion,
+  PrivateWorkspaceOverlayScope,
   resolveOperationSetting,
-  type SettingsProfileScope,
+  SettingsProfileScope,
   settingResolutionCases,
   settingScopeDirection,
+  WorkspaceInputScope,
 } from "./settings";
 
 describe("shared setting resolution cases", () => {
-  it.each(settingResolutionCases)("$name", (testCase) => {
-    if (testCase._tag === "Direction") {
-      assert.deepStrictEqual(settingScopeDirection, testCase.expected);
-      return;
-    }
-    if (testCase._tag === "Admissible") {
-      assert.strictEqual(
-        admissibleSettingScope(testCase.family, testCase.setting, testCase.scope),
-        testCase.expected,
-      );
-      return;
-    }
-
-    if (testCase._tag === "ContributionDefault") {
-      assert.strictEqual(defaultContributionEnabled(testCase.authority), testCase.expected);
-      return;
-    }
-
-    if (testCase._tag === "ContributionEnabled") {
-      assert.deepStrictEqual(resolveContributionEnabled(testCase.rows), testCase.expected);
-      return;
-    }
-
-    if (testCase._tag === "ContributionUnion") {
-      assert.deepStrictEqual(resolveContributionUnion(testCase.rows), testCase.expected);
-      return;
-    }
-
-    assert.deepStrictEqual(
-      resolveOperationSetting(testCase.rows, testCase.setting, testCase.context),
-      testCase.expected,
-    );
-  });
+  it.each(settingResolutionCases)("$name", (testCase) =>
+    Match.valueTags(testCase, {
+      Direction: ({ expected }) => assert.deepStrictEqual(settingScopeDirection, expected),
+      Admissible: ({ family, setting, scope, expected }) =>
+        assert.strictEqual(admissibleSettingScope(family, setting, scope), expected),
+      ContributionDefault: ({ authority, expected }) =>
+        assert.strictEqual(defaultContributionEnabled(authority), expected),
+      ContributionEnabled: ({ rows, expected }) =>
+        assert.deepStrictEqual(resolveContributionEnabled(rows), expected),
+      ContributionUnion: ({ rows, expected }) =>
+        assert.deepStrictEqual(resolveContributionUnion(rows), expected),
+      Operation: ({ rows, setting, context, expected }) =>
+        assert.deepStrictEqual(resolveOperationSetting(rows, setting, context), expected),
+    }),
+  );
 });
 
+const RetiredLevel = Data.taggedEnum<{
+  readonly _tag: "Operation";
+  readonly workflow: string;
+  readonly operation: string;
+}>();
+const level = DefaultSettingLevel.make({});
+const scope = SettingsProfileScope.make({});
+
 describe("ContributionSettingUpdate", () => {
-  const contribution = { id: "local:repo/mcp/tools", kind: "mcp-server" };
+  const overlayRow = ContributionSettingUpdate.cases.Set.make({
+    row: {
+      contribution: McpContributionRef.make({ id: "local:repo/mcp/tools", kind: "mcp-server" }),
+      scope: PrivateWorkspaceOverlayScope.make({ workspace: WorkspaceId.make("workspace") }),
+      enabled: true,
+    },
+  });
 
   it("accepts an MCP server row at a Private workspace overlay", () => {
-    assert.isTrue(
-      Schema.is(ContributionSettingUpdate)({
-        _tag: "Set",
-        row: {
-          contribution,
-          scope: { _tag: "PrivateWorkspaceOverlay", workspace: "workspace" },
-          enabled: true,
-        },
-      }),
-    );
+    assert.isTrue(Schema.is(ContributionSettingUpdate)(overlayRow));
   });
 
   it("makes a Workspace input row unrepresentable", () => {
     assert.isFalse(
       Schema.is(ContributionSettingUpdate)({
-        _tag: "Set",
+        ...overlayRow,
         row: {
-          contribution,
-          scope: { _tag: "WorkspaceInput", workspace: "workspace" },
-          enabled: true,
+          ...overlayRow.row,
+          scope: WorkspaceInputScope.make({ workspace: WorkspaceId.make("workspace") }),
         },
       }),
     );
@@ -84,27 +76,19 @@ describe("ContributionSettingUpdate", () => {
 });
 
 describe("OperationSettingUpdate", () => {
+  const modelOptions = OperationSettingUpdate.cases.Set.make({
+    row: { level, scope, setting: "model-options", value: { effort: "high", speed: true } },
+  });
+  const clearModelOptions = OperationSettingUpdate.cases.Clear.make({
+    cell: { setting: "model-options", level, scope },
+  });
+
   it("accepts model option selections and rejects the retired effort setting", () => {
-    assert.isTrue(
-      Schema.is(OperationSettingUpdate)({
-        _tag: "Set",
-        row: {
-          level: { _tag: "Default" },
-          scope: { _tag: "SettingsProfile" },
-          setting: "model-options",
-          value: { effort: "high", speed: true },
-        },
-      }),
-    );
+    assert.isTrue(Schema.is(OperationSettingUpdate)(modelOptions));
     assert.isFalse(
       Schema.is(OperationSettingUpdate)({
-        _tag: "Set",
-        row: {
-          level: { _tag: "Default" },
-          scope: { _tag: "SettingsProfile" },
-          setting: "effort",
-          value: "high",
-        },
+        ...modelOptions,
+        row: { level, scope, setting: "effort", value: "high" },
       }),
     );
   });
@@ -112,11 +96,11 @@ describe("OperationSettingUpdate", () => {
   it("rejects every non-Default level", () => {
     assert.isFalse(
       Schema.is(OperationSettingUpdate)({
-        _tag: "Set",
+        ...modelOptions,
         row: {
           setting: "model",
-          level: { _tag: "Operation", workflow: "coding", operation: "verify" },
-          scope: { _tag: "SettingsProfile" },
+          level: RetiredLevel.Operation({ workflow: "coding", operation: "verify" }),
+          scope,
           value: "openai/gpt-5",
         },
       }),
@@ -125,44 +109,19 @@ describe("OperationSettingUpdate", () => {
 
   it("requires a non-empty batch", () => {
     assert.isFalse(Schema.is(OperationSettingBatch)([]));
-    assert.isTrue(
-      Schema.is(OperationSettingBatch)([
-        {
-          _tag: "Clear",
-          cell: {
-            setting: "model-options",
-            level: { _tag: "Default" },
-            scope: { _tag: "SettingsProfile" },
-          },
-        },
-      ]),
-    );
-    assert.isFalse(
-      Schema.is(OperationSettingBatch)(
-        Array.from({ length: 5 }, () => ({
-          _tag: "Clear",
-          cell: {
-            setting: "model-options",
-            level: { _tag: "Default" },
-            scope: { _tag: "SettingsProfile" },
-          },
-        })),
-      ),
-    );
+    assert.isTrue(Schema.is(OperationSettingBatch)([clearModelOptions]));
+    assert.isFalse(Schema.is(OperationSettingBatch)(Array.from({ length: 5 }, () => clearModelOptions)));
   });
 
   it("applies every update in order", () => {
-    const level = { _tag: "Default" } satisfies DefaultSettingLevel;
-    const scope = { _tag: "SettingsProfile" } satisfies SettingsProfileScope;
     const rows = applyOperationSettingBatch(
       [{ setting: "model", level, scope, value: "old" }],
       [
-        { _tag: "Set", row: { setting: "model", level, scope, value: "new" } },
-        {
-          _tag: "Set",
+        OperationSettingUpdate.cases.Set.make({ row: { setting: "model", level, scope, value: "new" } }),
+        OperationSettingUpdate.cases.Set.make({
           row: { setting: "model-options", level, scope, value: { effort: "high" } },
-        },
-        { _tag: "Clear", cell: { setting: "model-options", level, scope } },
+        }),
+        clearModelOptions,
       ],
     );
 
