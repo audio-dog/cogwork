@@ -1,0 +1,47 @@
+packages/engine/src/external-harness-runtime-launch.ts
+  s_acd7956e21325e::t_d7bf4d027aa81a 160-163,165-167,169-170,182-187,191-193,196,198-205
+  s_acd7956e21325e::t_24f114913a7b22 164,168
+  s_acd7956e21325e::t_b2c437d54231fb 194-195,197
+  s_acd7956e21325e::t_cae00c8c5b2652 246-250
+  s_acd7956e21325e::t_bcf04be8399b7b 171-181,188-190
+  s_acd7956e21325e::t_57b2f0f7779954 206-207,211,221,251-252,258
+packages/engine/src/external-harness-runtime-launch.test.ts
+  s_acd7956e21325e::t_30c31faa9c73a3 72-110,113
+  s_acd7956e21325e::t_68d9b4e4103571 24-38
+  s_acd7956e21325e::t_6e77204e459a6e 4,6
+  s_acd7956e21325e::t_6c4e3a2913eadd 111-112
+packages/engine/src/external-harness-runtime-local-process.ts
+  s_acd7956e21325e::t_48ca59a7bf5c6d 11
+  s_acd7956e21325e::t_a65f8425f5ad78 75
+  s_acd7956e21325e::t_ea0bcfba58db35 62,81-86
+  s_65a72a017b163f::t_8a75c2ba630b76 63,69
+  s_65a72a017b163f::t_d4427fb71dd245 78
+packages/engine/src/external-harness-runtime.ts
+  s_acd7956e21325e::t_cd2da30c422f35 112
+  s_acd7956e21325e::t_2c0197e678bbd4 111
+  s_acd7956e21325e::t_713072e83c3414 340-341
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6b8b935e90b068dddebe29db6b946537337c6a6f",
+  "prompts": {},
+  "sessions": {
+    "s_65a72a017b163f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "947c1e11-0076-4125-a895-63542d25c62d",
+        "model": "claude-opus-5-5-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_acd7956e21325e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b291a210-b7bc-4f7a-b657-f0f92e62ec45",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
