@@ -1,4 +1,12 @@
-import { connectionIdOf, keyOf, LineageId, type WorkflowRecord, type WorkItemRef } from "@cogwork/contracts";
+import {
+  Cause,
+  connectionIdOf,
+  keyOf,
+  LineageId,
+  ParkReason,
+  type WorkflowRecord,
+  WorkItemRef,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -31,6 +39,7 @@ import {
   workflowId,
   workflowService,
   workItem,
+  observationServicesLayer,
 } from "./trigger-observation-fixtures";
 import {
   makeMemoryTriggerObservationStore,
@@ -38,7 +47,7 @@ import {
   TriggerObservationStoreError,
   type TriggerObservationStoreService,
 } from "./trigger-observation-store";
-import { TriggerSources } from "./trigger-source";
+import { TriggerEventPayload, TriggerSources } from "./trigger-source";
 import { Workflows, type WorkflowsService } from "./workflow";
 
 describe("TriggerObservation", () => {
@@ -58,6 +67,7 @@ describe("TriggerObservation", () => {
         }),
       } satisfies WorkflowsService;
       const observation = yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflows),
         Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [scripted.source]),
@@ -76,7 +86,7 @@ describe("TriggerObservation", () => {
       );
       yield* scripted.emit({
         ...event,
-        key: { _tag: "SlackMessage", team: "T123", channel: "C123", ts: "900.000" },
+        key: WorkItemRef.cases.SlackMessage.make({ team: "T123", channel: "C123", ts: "900.000" }),
         revision: "900.000",
         atMillis: 900_000,
       });
@@ -100,7 +110,7 @@ describe("TriggerObservation", () => {
       const parent = keyOf(workItem);
       const cases = [
         {
-          cause: { _tag: "Person" } as const,
+          cause: Cause.cases.Person.make({}),
           expected: {
             root: yield* Schema.decodeEffect(LineageId)(keyOf(selectedEvent.key)),
             parent: null,
@@ -108,7 +118,7 @@ describe("TriggerObservation", () => {
           },
         },
         {
-          cause: { _tag: "Clock" } as const,
+          cause: Cause.cases.Clock.make({}),
           expected: {
             root: yield* Schema.decodeEffect(LineageId)(
               `${keyOf(selectedEvent.key)}:${selectedEvent.revision}`,
@@ -118,11 +128,10 @@ describe("TriggerObservation", () => {
           },
         },
         {
-          cause: {
-            _tag: "Cogwork",
+          cause: Cause.cases.Cogwork.make({
             origin: parent,
             lineage: { root: inheritedRoot, parent: null, hop: 7 },
-          } as const,
+          }),
           expected: {
             root: inheritedRoot,
             parent: yield* Schema.decodeEffect(LineageId)(parent),
@@ -165,6 +174,7 @@ describe("TriggerObservation", () => {
         }),
       } satisfies WorkflowsService;
       const observation = yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflows),
         Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [scripted.source]),
@@ -177,7 +187,7 @@ describe("TriggerObservation", () => {
       yield* Effect.yieldNow;
       yield* scripted.emit({
         ...event,
-        key: { _tag: "SlackMessage", team: "T123", channel: "C123", ts: "900.000" },
+        key: WorkItemRef.cases.SlackMessage.make({ team: "T123", channel: "C123", ts: "900.000" }),
         revision: "900.000",
         atMillis: 900_000,
       });
@@ -224,6 +234,7 @@ describe("TriggerObservation", () => {
         }),
       } satisfies WorkflowsService;
       const observation = yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflows),
         Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [scripted.source]),
@@ -234,7 +245,7 @@ describe("TriggerObservation", () => {
       );
       const sourceEvent = {
         ...event,
-        key: { _tag: "SlackMessage", team: "T123", channel: "C123", ts: "900.000" },
+        key: WorkItemRef.cases.SlackMessage.make({ team: "T123", channel: "C123", ts: "900.000" }),
         revision: "900.000",
         atMillis: 900_000,
       } as const;
@@ -283,6 +294,7 @@ describe("TriggerObservation", () => {
       const bus = yield* makeDaemonEventBus;
       const tracker = yield* makeEmptyIssueTracker;
       const observation = yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordination),
         Effect.provideService(TriggerSources, [scripted.source]),
@@ -299,28 +311,25 @@ describe("TriggerObservation", () => {
         Effect.forkChild({ startImmediately: true }),
       );
       yield* scripted.emit({
-        key: {
-          _tag: "GranolaNote",
+        key: WorkItemRef.cases.GranolaNote.make({
           connection: connectionIdOf("granola", "person@example.com"),
           noteId: "note-1",
-        },
+        }),
         revision: "2026-10-29T15:00:00.000Z",
-        cause: { _tag: "Unknown" },
+        cause: Cause.cases.Unknown.make({}),
         atMillis: 1,
         entry: granolaEntry,
         workspace: null,
-        payload: { _tag: "GranolaNoteRejected", reason: "Granola note has no transcript" },
+        payload: TriggerEventPayload.cases.GranolaNoteRejected.make({
+          reason: "Granola note has no transcript",
+        }),
       });
 
       assert.lengthOf(yield* Fiber.join(changes), 2);
       assert.lengthOf(yield* observation.eligible, 2);
       assert.strictEqual(yield* Ref.get(observed), 1);
       assert.deepStrictEqual(yield* Ref.get(parks), [
-        {
-          _tag: "PlanRejected",
-          reason: "Granola note has no transcript",
-          entry: granolaEntry,
-        },
+        ParkReason.cases.PlanRejected.make({ reason: "Granola note has no transcript", entry: granolaEntry }),
       ]);
     }).pipe(Effect.scoped),
   );
@@ -352,6 +361,7 @@ describe("TriggerObservation", () => {
       const scripted = yield* makeScriptedSource("granola", granolaEntries);
       const bus = yield* makeDaemonEventBus;
       const observation = yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordination),
         Effect.provideService(TriggerSources, [scripted.source]),
@@ -363,11 +373,10 @@ describe("TriggerObservation", () => {
       yield* Effect.yieldNow;
       yield* observation.refresh;
       const firstRevision = "2026-10-29T15:00:00.000Z";
-      const key = {
-        _tag: "GranolaNote",
+      const key = WorkItemRef.cases.GranolaNote.make({
         connection: connectionIdOf("granola", "person@example.com"),
         noteId: "note-1",
-      } satisfies WorkItemRef;
+      });
       const firstChanges = yield* observation.changes.pipe(
         Stream.take(2),
         Stream.runCollect,
@@ -376,7 +385,7 @@ describe("TriggerObservation", () => {
       yield* scripted.emit({
         key,
         revision: firstRevision,
-        cause: { _tag: "Unknown" },
+        cause: Cause.cases.Unknown.make({}),
         atMillis: 1,
         entry: granolaEntry,
         workspace: null,
@@ -396,7 +405,7 @@ describe("TriggerObservation", () => {
       yield* scripted.emit({
         key,
         revision: unmatchedRevision,
-        cause: { _tag: "Unknown" },
+        cause: Cause.cases.Unknown.make({}),
         atMillis: 2,
         entry: granolaEditedEntry,
         workspace: null,
