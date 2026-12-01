@@ -2,6 +2,7 @@ import { monitorEventLoopDelay, performance } from "node:perf_hooks";
 
 import type { MainProcessHealthSample } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as MutableRef from "effect/MutableRef";
 
@@ -15,6 +16,10 @@ interface FrameCounts {
 interface FrameBaseline extends FrameCounts {
   readonly sampledAtMillis: number;
 }
+
+class ProcessHealthReadError extends Data.TaggedError("ProcessHealthReadError")<{
+  readonly cause: unknown;
+}> {}
 
 const increment = (counts: MutableRef.MutableRef<FrameCounts>, key: keyof FrameCounts) =>
   MutableRef.update(counts, (current) => ({ ...current, [key]: current[key] + 1 }));
@@ -43,7 +48,10 @@ const mainProcessHealthSince = (startedAtMillis: number) => {
       const currentElu = performance.eventLoopUtilization();
       const utilization = performance.eventLoopUtilization(currentElu, MutableRef.get(previousElu));
       const heap = process.getHeapStatistics();
-      const memory = yield* Effect.tryPromise(() => process.getProcessMemoryInfo());
+      const memory = yield* Effect.tryPromise({
+        try: () => process.getProcessMemoryInfo(),
+        catch: (cause) => new ProcessHealthReadError({ cause }),
+      });
       MutableRef.set(previousElu, currentElu);
       const health = {
         process: "main",
@@ -73,4 +81,6 @@ const mainProcessHealthSince = (startedAtMillis: number) => {
 
 export type MainProcessHealth = ReturnType<typeof mainProcessHealthSince>;
 
-export const makeMainProcessHealth = Effect.map(Clock.currentTimeMillis, mainProcessHealthSince);
+export const makeMainProcessHealth = Effect.flatMap(Clock.currentTimeMillis, (startedAtMillis) =>
+  Effect.sync(() => mainProcessHealthSince(startedAtMillis)),
+);

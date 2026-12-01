@@ -1,7 +1,6 @@
 import { EventEmitter } from "node:events";
-import * as net from "node:net";
 
-import { Cause, Effect, FileSystem, Layer, ManagedRuntime, Path, SubscriptionRef } from "effect";
+import { Cause, Effect, Layer, ManagedRuntime, SubscriptionRef } from "effect";
 import type { WebContents } from "electron";
 import { vi } from "vitest";
 
@@ -36,12 +35,12 @@ export const windowPreferences = {
   }),
 };
 
-export const captureMainProfile = () => Effect.succeed("/diagnostics/main.heapsnapshot");
+const captureMainProfile = () => Effect.succeed("/diagnostics/main.heapsnapshot");
 
 export const runtimeFor = (service: EngineSupervisorService) =>
   Effect.acquireRelease(
     Effect.sync(() => ManagedRuntime.make(Layer.succeed(EngineSupervisor, service))),
-    (runtime) => Effect.promise(() => runtime.dispose()),
+    (runtime) => runtime.disposeEffect,
   );
 
 export const makeRuntime = () => runtimeFor(supervisor);
@@ -71,28 +70,6 @@ export const deps = (socketPath: string, runtime: IpcDeps["runtime"]) => ({
   notifications,
   chooseFolder,
 });
-
-export const temporarySocketPath = (name: string) =>
-  Effect.gen(function* () {
-    const fileSystem = yield* FileSystem.FileSystem;
-    const path = yield* Path.Path;
-    const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cf-ipc-" });
-    return path.join(directory, name);
-  });
-
-export const scopedServer = (onConnection?: (socket: net.Socket) => void) =>
-  Effect.acquireRelease(
-    Effect.sync(() => net.createServer(onConnection)),
-    (server) =>
-      Effect.callback<void>((resume) => {
-        server.close(() => resume(Effect.void));
-      }),
-  );
-
-export const listen = (server: net.Server, socketPath: string) =>
-  Effect.callback<void>((resume) => {
-    server.listen(socketPath, () => resume(Effect.void));
-  });
 
 export const invoke = (handler: IpcHandler, ...args: readonly unknown[]) =>
   Effect.promise(() => Promise.resolve(handler(...args)));

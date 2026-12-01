@@ -3,20 +3,19 @@ import * as net from "node:net";
 
 import { NodeServices } from "@effect/platform-node";
 import { assert, layer } from "@effect/vitest";
-import { Effect } from "effect";
+import { Effect, FileSystem, Path } from "effect";
 import { afterEach, vi } from "vitest";
 
 import { IpcChannel } from "../shared/ipc";
 import {
+  chooseFolder,
   deps,
   FakeSender,
   type IpcHandler,
   invoke,
-  listen,
   makeRuntime,
+  notifications,
   rejectionMessage,
-  scopedServer,
-  temporarySocketPath,
 } from "./ipc-fixtures";
 import type { mainLogger, rendererLogger } from "./logger";
 
@@ -44,6 +43,28 @@ afterEach(() => {
   ipc.listeners.clear();
 });
 
+const temporarySocketPath = (name: string) =>
+  Effect.gen(function* () {
+    const fileSystem = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cf-ipc-" });
+    return path.join(directory, name);
+  });
+
+const scopedServer = (onConnection?: (socket: net.Socket) => void) =>
+  Effect.acquireRelease(
+    Effect.sync(() => net.createServer(onConnection)),
+    (server) =>
+      Effect.callback<void>((resume) => {
+        server.close(() => resume(Effect.void));
+      }),
+  );
+
+const listen = (server: net.Server, socketPath: string) =>
+  Effect.callback<void>((resume) => {
+    server.listen(socketPath, () => resume(Effect.void));
+  });
+
 layer(NodeServices.layer)((it) => {
   it.effect("closes a renderer's socket when the renderer is destroyed", () =>
     Effect.gen(function* () {
@@ -63,11 +84,11 @@ layer(NodeServices.layer)((it) => {
       if (!connect) throw new Error("RPC connect handler was not registered");
 
       yield* invoke(connect, { sender }, 1);
-      yield* Effect.promise(() => accepted.promise);
+      const socket = yield* Effect.promise(() => accepted.promise);
       sender.emit("destroyed");
       yield* Effect.promise(() => closed.promise);
 
-      assert.isTrue((yield* Effect.promise(() => accepted.promise)).destroyed);
+      assert.isTrue(socket.destroyed);
     }),
   );
 
@@ -199,6 +220,65 @@ layer(NodeServices.layer)((it) => {
       send({ sender }, "ready");
 
       assert.strictEqual(yield* Effect.promise(() => received.promise), "ready");
+    }),
+  );
+
+  it.effect("rejects notification writes from an untrusted renderer", () =>
+    Effect.gen(function* () {
+      const runtime = yield* makeRuntime();
+      const sender = new FakeSender();
+      notifications.sync.mockClear();
+
+      registerIpc({ ...deps("/tmp/test.sock", runtime), isTrustedSender: () => false });
+      const sync = ipc.handlers.get(IpcChannel.syncDesktopNotifications);
+      if (!sync) throw new Error("Notification sync handler was not registered");
+
+      yield* invoke(sync, { sender }, [
+        { id: "issue:acme:818", focus: "issue:acme:818", title: "Needs you", body: "Review" },
+      ]);
+
+      assert.isEmpty(notifications.sync.mock.calls);
+    }),
+  );
+
+  it.effect("opens no folder dialog for an untrusted renderer", () =>
+    Effect.gen(function* () {
+      const runtime = yield* makeRuntime();
+      const sender = new FakeSender();
+      chooseFolder.mockClear();
+
+      registerIpc({ ...deps("/tmp/test.sock", runtime), isTrustedSender: () => false });
+      const choose = ipc.handlers.get(IpcChannel.chooseFolder);
+      if (!choose) throw new Error("Folder handler was not registered");
+
+      assert.isNull(yield* invoke(choose, { sender }));
+      assert.isEmpty(chooseFolder.mock.calls);
+    }),
+  );
+
+  it.effect("forwards bounded notification requests from the trusted renderer", () =>
+    Effect.gen(function* () {
+      const runtime = yield* makeRuntime();
+      const sender = new FakeSender();
+      notifications.enable.mockClear();
+      notifications.sync.mockClear();
+
+      registerIpc(deps("/tmp/test.sock", runtime));
+      const enable = ipc.handlers.get(IpcChannel.enableDesktopNotifications);
+      const sync = ipc.handlers.get(IpcChannel.syncDesktopNotifications);
+      if (!enable || !sync) throw new Error("Notification handlers were not registered");
+      const request = {
+        id: "issue:acme:818",
+        focus: "issue:acme:818",
+        title: "Needs you",
+        body: "Review",
+      };
+
+      yield* invoke(enable, { sender });
+      yield* invoke(sync, { sender }, [request, { ...request, id: "x".repeat(65) }]);
+
+      assert.lengthOf(notifications.enable.mock.calls, 1);
+      assert.deepInclude(notifications.sync.mock.calls, [[request]]);
     }),
   );
 });
