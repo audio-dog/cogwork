@@ -97,7 +97,7 @@ export type OperationSettingBatch = typeof OperationSettingBatch.Type;
 const operationSettingScopeKey = OperationSettingScope.match({
   SettingsProfile: () => "SettingsProfile",
   RuntimeHost: () => "RuntimeHost",
-  PrivateWorkspaceOverlay: ({ workspace }) => JSON.stringify(["PrivateWorkspaceOverlay", workspace]),
+  PrivateWorkspaceOverlay: ({ workspace }) => `PrivateWorkspaceOverlay/${workspace}`,
 });
 
 const sameOperationSettingCell = (left: OperationSettingCell, right: OperationSettingCell) =>
@@ -162,23 +162,23 @@ export const ContributionSettingRow = Schema.Struct({
 });
 export type ContributionSettingRow = typeof ContributionSettingRow.Type;
 
-export class ContributionSettingRefused extends Schema.TaggedError<ContributionSettingRefused>()(
-  "ContributionSettingRefused",
-  {
-    contribution: TrimmedNonEmptyString,
-    source: TrimmedNonEmptyString,
-    reason: TrimmedNonEmptyString,
-  },
-) {}
+export class ContributionSettingRefused extends Schema.TaggedError<
+  ContributionSettingRefused,
+  { readonly brand: unique symbol }
+>()("ContributionSettingRefused", {
+  contribution: TrimmedNonEmptyString,
+  source: TrimmedNonEmptyString,
+  reason: TrimmedNonEmptyString,
+}) {}
 
-export class OperationSettingRefused extends Schema.TaggedError<OperationSettingRefused>()(
-  "OperationSettingRefused",
-  {
-    setting: OperationSettingName,
-    source: TrimmedNonEmptyString,
-    reason: TrimmedNonEmptyString,
-  },
-) {}
+export class OperationSettingRefused extends Schema.TaggedError<
+  OperationSettingRefused,
+  { readonly brand: unique symbol }
+>()("OperationSettingRefused", {
+  setting: OperationSettingName,
+  source: TrimmedNonEmptyString,
+  reason: TrimmedNonEmptyString,
+}) {}
 
 export const ResolutionOperator = Schema.Literals(["override-scalar", "union-values"]);
 export type ResolutionOperator = typeof ResolutionOperator.Type;
@@ -311,7 +311,7 @@ export type SettingResolutionCase =
 
 const profile: SettingsProfileScope = { _tag: "SettingsProfile" };
 const host: RuntimeHostScope = { _tag: "RuntimeHost" };
-const workspace = Schema.decodeSync(WorkspaceId)("workspace");
+const workspace = WorkspaceId.make("workspace");
 const workspaceInput: WorkspaceInputScope = { _tag: "WorkspaceInput", workspace };
 const overlay: PrivateWorkspaceOverlayScope = {
   _tag: "PrivateWorkspaceOverlay",

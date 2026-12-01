@@ -1,4 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
 import { RunSummary } from "./run";
@@ -19,10 +20,12 @@ const summary = {
 };
 
 describe("RunSummary", () => {
-  it("defaults unpruned history and preserves a prune timestamp", () => {
-    const decode = Schema.decodeUnknownSync(RunSummary);
+  it.effect("defaults unpruned history and preserves a prune timestamp", () =>
+    Effect.gen(function* () {
+      const decode = Schema.decodeUnknownEffect(RunSummary);
 
-    assert.isNull(decode(summary).eventsPrunedAtMillis);
-    assert.strictEqual(decode({ ...summary, eventsPrunedAtMillis: 3 }).eventsPrunedAtMillis, 3);
-  });
+      assert.isNull((yield* decode(summary)).eventsPrunedAtMillis);
+      assert.strictEqual((yield* decode({ ...summary, eventsPrunedAtMillis: 3 })).eventsPrunedAtMillis, 3);
+    }),
+  );
 });
