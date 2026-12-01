@@ -1,0 +1,39 @@
+configs/lint/areas/c-06.ts
+  s_3c1c89c030f123::t_7f9f7b75220a05 1-12
+oxlint.config.ts
+  s_ae40a6e21e5738::t_b063d9f278ba2c 4,140
+packages/contracts/src/workflow.ts
+  s_8e38a192179156::t_af4d8cf4f5f11a 341
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5083c1a65224ecc2244bd50cd3395838a9c2ca67",
+  "prompts": {},
+  "sessions": {
+    "s_3c1c89c030f123": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5804f03dcc32f543",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8e38a192179156": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2f9f3aec-072a-4337-a522-da1c21b1fa1c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ae40a6e21e5738": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-adc087e3c6e3b54b9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
