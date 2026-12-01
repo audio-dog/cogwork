@@ -7,6 +7,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+import * as Struct from "effect/Struct";
 import { TestClock } from "effect/testing";
 
 import { ungrantedAccess } from "./external-harness-runtime-fixtures";
@@ -273,7 +274,7 @@ describe("replay scoring", () => {
   it.effect("rejects reports from different replay conditions", () =>
     Effect.gen(function* () {
       const base = report(Array.from({ length: 10 }, () => 100));
-      const head = ReplayReport.make({ ...base, concurrency: 6 });
+      const head = ReplayReport.make(Struct.assign(base, { concurrency: 6 }));
       const error = yield* Effect.flip(compareReplayReports(base, head));
 
       assert.match(error.message, /same concurrency/);
