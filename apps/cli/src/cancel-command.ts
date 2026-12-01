@@ -1,4 +1,4 @@
-import { CancelRunError, DaemonRpcs, RunId, TrimmedNonEmptyString } from "@cogwork/contracts";
+import { CancelRunError, RunId, TrimmedNonEmptyString } from "@cogwork/contracts";
 import * as Argument from "effect/cli/Argument";
 import * as CliError from "effect/cli/CliError";
 import * as Command from "effect/cli/Command";
@@ -6,12 +6,11 @@ import * as Flag from "effect/cli/Flag";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import * as RpcClient from "effect/rpc/RpcClient";
 import type { RpcClientError } from "effect/rpc/RpcClientError";
 import * as Schema from "effect/Schema";
 
 import { socketFlag } from "./commands";
-import { clientLayer } from "./rpc";
+import { clientLayer, type DaemonRpcTimeout, makeDaemonClient } from "./rpc";
 import { terminalLine } from "./terminal-text";
 
 interface CancelOptions {
@@ -24,18 +23,18 @@ interface CancelRequest {
   readonly note?: string;
 }
 
-const inputError = (message: string, cause: unknown) =>
+const userError = (message: string, cause: unknown) =>
   new CliError.UserError({ cause, userMessage: terminalLine(message) });
 
 const decodeInput =
-  <A, I>(schema: Schema.Codec<A, I>) =>
+  <A, I>(label: string, schema: Schema.Codec<A, I>) =>
   (input: unknown) =>
     Schema.decodeUnknownEffect(schema)(input).pipe(
-      Effect.mapError((error) => inputError(`Invalid cancel input: ${error.message}`, error)),
+      Effect.mapError((error) => userError(`Invalid ${label}: ${error.message}`, error)),
     );
 
-const decodeRunId = decodeInput(RunId);
-const decodeNote = decodeInput(TrimmedNonEmptyString);
+const decodeRunId = decodeInput("Run id", RunId);
+const decodeNote = decodeInput("note", TrimmedNonEmptyString);
 
 export const makeCancelRequest = Effect.fn("cancel.makeRequest")(function* (options: CancelOptions) {
   const runId = yield* decodeRunId(options.run);
@@ -43,26 +42,26 @@ export const makeCancelRequest = Effect.fn("cancel.makeRequest")(function* (opti
   return { runId, ...(note ? { note } : {}) };
 });
 
-const finishedStatus = (status: CancelRunError["status"]) => (status === undefined ? "" : ` as ${status}`);
-
 const cancelRunRefusals = {
   "not-found": (error: CancelRunError) => `no Run has the id ${error.runId}`,
   "already-finished": (error: CancelRunError) =>
-    `Run ${error.runId} already finished${finishedStatus(error.status)}`,
+    `Run ${error.runId} already finished${error.status === undefined ? "" : ` as ${error.status}`}`,
 } satisfies Record<CancelRunError["reason"], (error: CancelRunError) => string>;
 
-const failureDetail = (error: CancelRunError | RpcClientError) =>
+type CancelFailure = CancelRunError | DaemonRpcTimeout | RpcClientError;
+
+const failureDetail = (error: CancelFailure) =>
   Schema.is(CancelRunError)(error) ? cancelRunRefusals[error.reason](error) : error.message;
 
-export const cancelError = (error: CancelRunError | RpcClientError) =>
-  inputError(`Could not cancel the run: ${failureDetail(error)}`, error);
+export const cancelError = (error: CancelFailure) =>
+  userError(`Could not cancel the run: ${failureDetail(error)}`, error);
 
 export const formatCancelResult = (request: CancelRequest) => terminalLine(`Cancelled run ${request.runId}`);
 
 const runCancel = Effect.fn("cancel.run")(
   function* (options: CancelOptions & { readonly socket: string }) {
     const request = yield* makeCancelRequest(options);
-    const client = yield* RpcClient.make(DaemonRpcs);
+    const client = yield* makeDaemonClient();
     yield* client.CancelRun(request).pipe(Effect.mapError(cancelError));
     yield* Console.log(formatCancelResult(request));
   },
