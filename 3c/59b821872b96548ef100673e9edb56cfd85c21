@@ -1,0 +1,23 @@
+packages/engine/src/model-catalog.test.ts
+  s_12ddcd89dbfde4::t_4857ed98adebdd 139
+packages/engine/src/plugin-manifest.ts
+  s_12ddcd89dbfde4::t_be310c7d63d370 15,25,31,40
+packages/engine/src/plugin.ts
+  s_12ddcd89dbfde4::t_a5570fe1438e25 17,405
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3c59b821872b96548ef100673e9edb56cfd85c21",
+  "prompts": {},
+  "sessions": {
+    "s_12ddcd89dbfde4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "53ffe911-8379-4636-af05-5d67e4d6d79d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
