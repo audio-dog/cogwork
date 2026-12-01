@@ -1,0 +1,29 @@
+packages/engine/src/github/client-transport.ts
+  s_3c890124326c6e::t_524e97d6781cfb 171,222-223,233,249,260
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_549cee36ab639b::t_947c990d24749c 10,13,64,208,223-227,230-245
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "27b8ff1745ae3f4051fad31c5773940ce107927a",
+  "prompts": {},
+  "sessions": {
+    "s_3c890124326c6e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "fbc20204-ca81-4cf2-8b07-2d2e512aa06d",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_549cee36ab639b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "873af705-d53d-42f5-afcf-c16400dcfb2a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
