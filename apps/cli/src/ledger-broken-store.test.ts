@@ -7,6 +7,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import {
@@ -19,6 +20,8 @@ import {
   workItem,
   workspace,
 } from "./ledger-fixtures";
+
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 describe("sqlite RunLedger against a broken store", () => {
   const dropTables = (storePath: string) =>
@@ -78,7 +81,7 @@ describe("sqlite RunLedger against a broken store", () => {
               data: "{}",
               atMillis: 1001 + seq,
             }),
-          { discard: true },
+          { discard: true, concurrency: 1 },
         );
 
         const error = yield* ledger.events(id).pipe(
@@ -111,13 +114,14 @@ describe("sqlite RunLedger against a broken store", () => {
           endedAtMillis: 1001,
         });
 
-        const transitionLogs = (yield* logs.entries)
-          .slice(before)
-          .filter((message) =>
-            ["appended Run event", "settled Run"].some((transition) =>
-              JSON.stringify(message).includes(transition),
-            ),
-          );
+        const loggedJson = yield* Effect.forEach(
+          (yield* logs.entries).slice(before),
+          (entry) => encodeJson(entry),
+          { concurrency: 1 },
+        );
+        const transitionLogs = loggedJson.filter((json) =>
+          ["appended Run event", "settled Run"].some((transition) => json.includes(transition)),
+        );
         assert.deepStrictEqual(transitionLogs, []);
       }),
     );

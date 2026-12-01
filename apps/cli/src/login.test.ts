@@ -44,15 +44,7 @@ const tokenBody = {
 
 const realFetch = globalThis.fetch.bind(globalThis);
 
-const jsonResponse = (body: unknown) =>
-  new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
-
-const graphqlBody = (init: RequestInit | undefined) => {
-  const body = init?.body;
-  if (typeof body !== "string") return "";
-  const parsed: { readonly query?: string } = JSON.parse(body);
-  return parsed.query ?? "";
-};
+const requestBody = (init: RequestInit | undefined) => (typeof init?.body === "string" ? init.body : "");
 
 const requestUrl = (input: string | URL | Request) => {
   if (typeof input === "string") return input;
@@ -64,12 +56,11 @@ const requestUrl = (input: string | URL | Request) => {
 // driven separately by the fake browser opener, which hits the real server directly.
 const routedFetch: typeof globalThis.fetch = (input, init) => {
   const url = requestUrl(input);
-  if (url.includes("/oauth/token")) return Promise.resolve(jsonResponse(tokenBody));
-  const document = graphqlBody(init);
-  const data = document.includes("query viewer")
+  if (url.includes("/oauth/token")) return Promise.resolve(Response.json(tokenBody));
+  const data = requestBody(init).includes("query viewer")
     ? { data: { viewer: { id: "bot-user" } } }
     : { data: { organization: { id: "org-uuid", name: "Acme", urlKey: "acme", projectStatuses: [] } } };
-  return Promise.resolve(jsonResponse(data));
+  return Promise.resolve(Response.json(data));
 };
 
 const completeCallback = (url: string) =>

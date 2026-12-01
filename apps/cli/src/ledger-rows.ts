@@ -173,7 +173,7 @@ export const decodeRun = Schema.decodeUnknownEffect(RunRecordSchema);
 export const decodeSession = Schema.decodeUnknownEffect(SessionSchema);
 export const decodeSessionId = Schema.decodeUnknownEffect(SessionId);
 export const decodeRunPlan = Schema.decodeUnknownEffect(Schema.fromJsonString(RunPlanSchema));
-export const encodeRunPlan = Schema.encodeSync(Schema.fromJsonString(RunPlanSchema));
+export const encodeRunPlan = Schema.encodeEffect(Schema.fromJsonString(RunPlanSchema));
 export const decodeOrElse = <A, E, R, B>(
   operation: string,
   rowId: string,
@@ -194,11 +194,14 @@ export const decodeAll = <A, E, R>(
   decode: (u: unknown) => Effect.Effect<A, E, R>,
   rows: ReadonlyArray<{ readonly rowId: string; readonly value: unknown }>,
 ) =>
-  Effect.forEach(rows, (row) =>
-    decodeOrElse(
-      operation,
-      row.rowId,
-      decode(row.value).pipe(Effect.map((value) => [value] as const)),
-      [] as const,
-    ),
+  Effect.forEach(
+    rows,
+    (row) =>
+      decodeOrElse(
+        operation,
+        row.rowId,
+        decode(row.value).pipe(Effect.map((value) => [value] as const)),
+        [] as const,
+      ),
+    { concurrency: 1 },
   ).pipe(Effect.map((chunks) => chunks.flat()));
