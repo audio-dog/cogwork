@@ -6,7 +6,7 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Ref from "effect/Ref";
 
 import { makeHttpClient } from "./slack-client";
-import { session } from "./slack-client-fixtures";
+import { session } from "./slack-source-fixtures";
 
 describe("Slack HTTP client", () => {
   it.effect("reports Slack HTTP 429 Retry-After as milliseconds", () =>

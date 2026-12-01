@@ -8,12 +8,12 @@ import {
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 
 import { ConnectionStore, type ConnectionStoreService } from "./connection";
 import type { Credential } from "./credential-store";
-import { SlackClient, type SlackClientService, type SlackMessage } from "./slack-client";
-import { session } from "./slack-client-fixtures";
+import { SlackClient, type SlackClientService, type SlackMessage, type SlackSession } from "./slack-client";
 import { SourceFailure, type TriggerSubscription } from "./trigger-source";
 
 const slackConnection = Connection.make({
@@ -22,6 +22,12 @@ const slackConnection = Connection.make({
   account: "T123",
   status: "established",
 });
+
+export const session: SlackSession = {
+  team: "T123",
+  user: "U123",
+  token: Redacted.make("xoxp-test"),
+};
 
 export const connectionStore: ConnectionStoreService = {
   overview: Effect.succeed({

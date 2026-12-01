@@ -1,4 +1,4 @@
-import { WorkflowCatalogKey } from "@cogwork/contracts";
+import { RunPlanWorkContextComment, WorkflowCatalogKey } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -9,7 +9,6 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import { ConnectionStore } from "./connection";
-import { session } from "./slack-client-fixtures";
 import { make } from "./slack-source";
 import {
   clientLayer,
@@ -18,6 +17,7 @@ import {
   SlackClientStateRef,
   subscription,
   testLayer,
+  session,
 } from "./slack-source-fixtures";
 import { SourceFailure } from "./trigger-source";
 
@@ -61,17 +61,14 @@ describe("Slack Trigger source", () => {
       assert.include(event?.workContext?.body ?? "", "Taylor: Could @Morgan review this?");
       assert.include(event?.workContext?.body ?? "", "#reviews");
       assert.include(event?.workContext?.body ?? "", "https://example.slack.com/archives/C123/p90000");
-      assert.deepStrictEqual(
-        event?.workContext?.comments.map((comment) => ({ ...comment })),
-        [
-          {
-            author: "Morgan",
-            authorAssociation: null,
-            body: "@Morgan added the reproduction steps.",
-            createdAtMillis: 91_000,
-          },
-        ],
-      );
+      assert.deepStrictEqual(event?.workContext?.comments, [
+        RunPlanWorkContextComment.make({
+          author: "Morgan",
+          authorAssociation: null,
+          body: "@Morgan added the reproduction steps.",
+          createdAtMillis: 91_000,
+        }),
+      ]);
     }).pipe(Effect.provide(testLayer)),
   );
 

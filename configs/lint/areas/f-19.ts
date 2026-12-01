@@ -16,7 +16,6 @@ export default {
     "packages/engine/src/scheduler.ts",
     "packages/engine/src/session-choice.test.ts",
     "packages/engine/src/session-store.test.ts",
-    "packages/engine/src/slack-client-fixtures.ts",
     "packages/engine/src/slack-client.test.ts",
     "packages/engine/src/slack-client.ts",
     "packages/engine/src/slack-source-ambient.test.ts",

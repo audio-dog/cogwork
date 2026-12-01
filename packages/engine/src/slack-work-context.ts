@@ -1,3 +1,4 @@
+import { RunPlanWorkContextComment } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 
 import {
@@ -63,12 +64,14 @@ export const resolvedWorkContext = Effect.fn("SlackSource.workContext")(function
     ].join("\n"),
     comments: thread
       .filter((message) => message.ts !== selected.ts)
-      .map((message) => ({
-        author: authorOf(message),
-        authorAssociation: null,
-        body: resolvedText(message),
-        createdAtMillis: timestampMillis(message.ts),
-      })),
+      .map((message) =>
+        RunPlanWorkContextComment.make({
+          author: authorOf(message),
+          authorAssociation: null,
+          body: resolvedText(message),
+          createdAtMillis: timestampMillis(message.ts),
+        }),
+      ),
   };
 });
 

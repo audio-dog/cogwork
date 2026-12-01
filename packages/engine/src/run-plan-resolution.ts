@@ -162,7 +162,10 @@ const workContextProse = ({ admission, workflow, lineageArtifacts }: RunPlanFact
     RunPlanWorkContextProse.make({ body: workContextBody(admission, workflow.id), comments: [] });
   if (lineageArtifacts.length === 0) return prose;
   const artifacts = Option.getOrElse(encodeArtifactContext(lineageArtifacts), () => "");
-  return { ...prose, body: [prose.body, "", "## Artifacts this lineage created", artifacts].join("\n") };
+  return RunPlanWorkContextProse.make({
+    ...prose,
+    body: [prose.body, "", "## Artifacts this lineage created", artifacts].join("\n"),
+  });
 };
 
 const gitOperationFact = (inProgress: GitOperationInProgress | null) => {
