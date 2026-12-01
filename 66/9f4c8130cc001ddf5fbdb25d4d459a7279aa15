@@ -1,0 +1,139 @@
+packages/engine/src/external-harness-runtime.ts
+  s_1125c12819a8a2::t_fe33717df61cad 70,365
+packages/engine/src/harness-readiness.ts
+  s_d205bc54de07c5::t_bd011eda15e349 12,20,29-31,171
+packages/engine/src/issue-workflow-catalog.ts
+  s_d205bc54de07c5::t_1f75311e049f97 1-6,52,136,230
+packages/engine/src/json-event-stream.ts
+  s_d205bc54de07c5::t_4c001c117b1c9d 5,43,72
+packages/engine/src/park-notice.ts
+  s_d205bc54de07c5::t_02b100f06d447f 1,52
+packages/engine/src/plugin.test.ts
+  s_1125c12819a8a2::t_58aa2ecd57ee7c 1-8,63,120-127,237-242,244-245,282-290
+packages/engine/src/provider-runner.ts
+  s_1125c12819a8a2::t_5577d005e4f7c6 50,56,243,279
+packages/engine/src/run-control.test.ts
+  s_1125c12819a8a2::t_e7dab1ca87f0ba 72,134,139
+packages/engine/src/run-plan.test.ts
+  s_1125c12819a8a2::t_9b9a3e841852ec 63,66,74
+packages/engine/src/run-preparation.test.ts
+  s_1125c12819a8a2::t_2ce5c6d6f09e41 3,11,70,72
+packages/engine/src/scripted-source.ts
+  s_1125c12819a8a2::t_877ca39bd968d3 1,31
+packages/engine/src/slack-write.test.ts
+  s_1125c12819a8a2::t_b5dda4f0d7dfed 3,17,56,96
+packages/engine/src/sqlite-schema.ts
+  s_1125c12819a8a2::t_19785db89b7d41 7,57
+packages/engine/src/subagent-runner.test.ts
+  s_1125c12819a8a2::t_9349f5905ac812 9,38,189,206
+packages/engine/src/subagent-runner.ts
+  s_1125c12819a8a2::t_fa55616e3525f5 63
+packages/engine/src/tools/index.ts
+  s_1125c12819a8a2::t_7a6296ad865703 16
+packages/engine/src/tools/owned-tools.test.ts
+  s_1125c12819a8a2::t_8919562917d3cb 17,32
+packages/engine/src/tools/owned-tools.ts
+  s_1125c12819a8a2::t_3e5e4f3d9fc62b 186,229
+configs/lint/areas/c-08.ts
+  s_447f6b8ed055c7::t_638bc99f66b469 1-35
+oxlint.config.ts
+  s_447f6b8ed055c7::t_487c4488b78eb5 4,140
+packages/engine/src/event-publisher.ts
+  s_f917c6b82c19ec::t_b47d3996f03f00 3,8,14,20,27-29,78,81,94-95,104,126-133,142,148,157,169,174,177
+packages/engine/src/github/index.ts
+  s_f917c6b82c19ec::t_b3b411e328f5e1 1
+packages/engine/src/granola-source.test.ts
+  s_8e38a192179156::t_07480510d6271d 1,24,55,57,62,68,76-79,153,165-168
+packages/engine/src/granola-source.ts
+  s_f917c6b82c19ec::t_89936eee1f26f5 2-3,5,8,26,85-86,92,99-102,118,142,163,165-170,173-175
+packages/engine/src/issue-tracker-router.ts
+  s_d484f7865504a8::t_160b401717e844 4,6,37-39
+packages/engine/src/linear/index.ts
+  s_f917c6b82c19ec::t_5d5d96e9d3e213 2
+packages/engine/src/park-notice.test.ts
+  s_f917c6b82c19ec::t_38eaef8b8c2a9b 1,28,71,78-80,91,100-102,120-128
+packages/engine/src/plugin.ts
+  s_f917c6b82c19ec::t_fb280afb345586 2,5,72,186-188,356,446-447
+packages/engine/src/run-plan-resolution.test.ts
+  s_587bff9f7ce962::t_14e085673f5841 2-3,10,15,30,120,122,189,194,250,255,317-320,322,326,332,338,340
+packages/engine/src/run-preparation.ts
+  s_f917c6b82c19ec::t_33c387a01a8a25 6,12,60-64,67-69,81
+packages/engine/src/session-store.test.ts
+  s_0443ba1fcc703b::t_5fb6ae9d08c829 107,114,129
+packages/engine/src/slack-source.test.ts
+  s_587bff9f7ce962::t_df73cf5301c479 1-7,36-39,45-46,63-71,181-189
+packages/engine/src/slack-source.ts
+  s_f917c6b82c19ec::t_ccec48af3a1f84 2-3,7,137-140,142,235-238,240,371,374-377,380-382,440-441,461
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "669f4c8130cc001ddf5fbdb25d4d459a7279aa15",
+  "prompts": {},
+  "sessions": {
+    "s_0443ba1fcc703b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f09a99e9-2865-471a-a15d-5b0e2e10670a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_447f6b8ed055c7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3a3d2bdb-a6ab-4a20-bc5a-23e0d315e1f0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_587bff9f7ce962": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a738972294cedbf67",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8e38a192179156": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2f9f3aec-072a-4337-a522-da1c21b1fa1c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d205bc54de07c5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "48af8fdb-ce63-41f8-9add-9033364bb576",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d484f7865504a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ed0e2af2-9dc2-4a6d-bfd1-47cc8428e6a5",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f917c6b82c19ec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fbc074f5-8fa6-4cc4-8166-582c26a9cc7c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
