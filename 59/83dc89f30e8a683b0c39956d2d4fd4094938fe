@@ -1,0 +1,95 @@
+packages/engine/src/connection.ts
+  s_ff4c633df692ef::t_c3bdc17388c19b 8-9,52-53,169-170,270-272,279,302,386
+packages/engine/src/coordination.ts
+  s_ff4c633df692ef::t_416b6045baa037 10,18,47-54,157,161,165,169,173-174,232-233,247,410-430
+configs/lint/areas/c-07.ts
+  s_b79d3b74b388d4::t_776761a3ea32b9 1-30
+oxlint.config.ts
+  s_18ac05e6df050a::t_4029451ee48611 4,140
+packages/engine/src/authoring-tree.ts
+  s_24f4182871ffcb::t_944ec5c41470fc 12,44
+packages/engine/src/clock-source.test.ts
+  s_18ac05e6df050a::t_8f5aedd9de92d0 1-10,121,124,164
+packages/engine/src/clock-source.ts
+  s_b79d3b74b388d4::t_c69bdbc15be5c6 2,4,9,259,261,305,403
+packages/engine/src/commands.ts
+  s_14c58050ae365e::t_e1d1805d0e2070 39,56,198,277
+packages/engine/src/connection-verify.ts
+  s_24f4182871ffcb::t_be022ddd20a8ec 10-15,52,65,76,80,90
+packages/engine/src/connection.test.ts
+  s_14c58050ae365e::t_fc2f033363a941 1,17,33
+packages/engine/src/coordination-contract.ts
+  s_b79d3b74b388d4::t_0139e907ead7a1 1,7,32-36,48-51,59
+packages/engine/src/coordination-control-store.test.ts
+  s_b79d3b74b388d4::t_baafedabb7bd1c 1-10,20,26-27,30,51,70,84,130,136,140,147,158
+packages/engine/src/coordination-control-store.ts
+  s_18ac05e6df050a::t_ed923396ea64de 19,416
+packages/engine/src/coordination-fold.test.ts
+  s_24f4182871ffcb::t_1c3a31a130102e 1,4,69,97,114-116,124-125,132,138,158-161,167,169,200,219,227,235,243,251,259,261-263
+packages/engine/src/crash-recovery.ts
+  s_ea1cfe650c3836::t_97005cecbe00a9 1,28
+packages/engine/src/credential-store.ts
+  s_ea1cfe650c3836::t_91742cc3602dae 378,386,396
+packages/engine/src/daemon-event-bus.test.ts
+  s_18ac05e6df050a::t_ca40891aabc55f 19,30,115
+packages/engine/src/daemon-event-bus.ts
+  s_18ac05e6df050a::t_01fc24a570df96 11,78,100-101
+packages/engine/src/granola-http.ts
+  s_24f4182871ffcb::t_b194abea57bd6d 1,3,6,87-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5983dc89f30e8a683b0c39956d2d4fd4094938fe",
+  "prompts": {},
+  "sessions": {
+    "s_14c58050ae365e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "22e04ce7-273a-452e-8d81-ccd7603d5af3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_18ac05e6df050a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5bd8342a-3a2f-4d1f-bec6-133b430b05fe",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_24f4182871ffcb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5dbf79835000f1b7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b79d3b74b388d4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3a1d7cde-e6ca-4cb5-bd80-378625384bb8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ea1cfe650c3836": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b5ada69a-11f1-4629-88a1-566cc05bbf35",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ff4c633df692ef": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "bec970b7-f8f0-4e82-9190-e3594aa4e9ed",
+        "model": "composer-2.5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
