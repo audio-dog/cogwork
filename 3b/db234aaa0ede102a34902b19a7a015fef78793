@@ -1,0 +1,25 @@
+packages/contracts/GLOSSARY-contributions.md
+  s_d205bc54de07c5::t_c075fa50cea3d5 13
+  s_d205bc54de07c5::t_99f88d013d9609 38
+  s_d205bc54de07c5::t_d7b491d90d6e76 30
+  s_d205bc54de07c5::t_18bdd79b549e59 34,37,39
+  s_d205bc54de07c5::t_cb9dbe163b4a40 40
+packages/contracts/GLOSSARY.md
+  s_d205bc54de07c5::t_dcd98b50caf263 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3bdb234aaa0ede102a34902b19a7a015fef78793",
+  "prompts": {},
+  "sessions": {
+    "s_d205bc54de07c5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "48af8fdb-ce63-41f8-9add-9033364bb576",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
