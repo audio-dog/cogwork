@@ -1,0 +1,129 @@
+oxlint.config.ts
+  s_3c890124326c6e::t_821d2d0ee17737 6,10,13,56-57,121-126,142-143,195,199,202
+CODING_STANDARDS.md
+  s_28f1fd03b628cc::t_08d32d95a1ac3e 41-43
+apps/desktop/src/main/ipc-fixtures.ts
+  s_28f1fd03b628cc::t_fb37b78253e218 1-83
+apps/desktop/src/main/ipc-profiling.test.ts
+  s_28f1fd03b628cc::t_d627628698accb 1-264
+apps/desktop/src/main/ipc.test.ts
+  s_28f1fd03b628cc::t_5202bb6154dab8 4-7,9-19,39,46-51,54-61,63-66,68-93,95-114,116-153,155-177,179-183,185-187,189-192,194-196,198-224,226-230,232-234,236-238,240-242,244-248,250-252,254-257,259-283
+apps/desktop/src/main/ipc.ts
+  s_28f1fd03b628cc::t_eba3ec15d0ea1b 32,199
+apps/desktop/src/main/process-health.ts
+  s_28f1fd03b628cc::t_256239170ec083 4-5,20-23,29,34,44,51-54,81-86
+apps/desktop/src/main/quit.test.ts
+  s_28f1fd03b628cc::t_cdff643af99e0c 1-2,4,40-45,47-48,50-53,55-57,59,61-66,68-72,74,76-77,79,81-83
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  s_28f1fd03b628cc::t_72111d47c2be9f 30,146-188,249-259
+apps/desktop/src/renderer/src/components/customize-place-menu.tsx
+  s_28f1fd03b628cc::t_09fa51a7011b82 36-38,167
+apps/desktop/src/renderer/src/components/provider-picker.tsx
+  s_28f1fd03b628cc::t_4e69d006f8e630 251-281,285,310-312
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  s_28f1fd03b628cc::t_31fbe8760cbe58 187-217,351
+apps/desktop/src/renderer/src/features/workflow-daemon-provider.test.tsx
+  s_28f1fd03b628cc::t_3a59959c3c5574 4-5,8,22,27,35-36,41-42,44,52-53,67,70,78-109,114-115,128-130,132,134-136,138-146
+apps/desktop/src/renderer/src/features/workflow-defaults.ts
+  s_28f1fd03b628cc::t_47619f96b1b986 10,20-21
+apps/desktop/src/renderer/src/features/workflow-edits.test.ts
+  s_28f1fd03b628cc::t_44b95e80be2280 1-6,12-13,33-34,51,66-86,88
+apps/desktop/src/renderer/src/features/workflow-edits.ts
+  s_28f1fd03b628cc::t_a3736840d495b8 10,24
+apps/desktop/src/renderer/src/features/workflow-import-review.test.ts
+  s_28f1fd03b628cc::t_f72e2e0b9bc92a 2-3,6,9,11,49,52-64,66-71
+configs/lint/areas/f-05.ts
+  s_28f1fd03b628cc::t_e8be617ca3f6d7 1-14
+configs/lint/areas/f-11.ts
+  s_28f1fd03b628cc::t_9a579e3779033b 1-14
+configs/lint/areas/f-20.ts
+  s_28f1fd03b628cc::t_c4536218e28473 1-20
+configs/lint/oxlint-plugin/index.ts
+  s_28f1fd03b628cc::t_8e3ea4fc8fba8f 11,24
+configs/lint/oxlint-plugin/rules/no-ternary-in-ternary-branch-function.ts
+  s_28f1fd03b628cc::t_241d8f584e45e1 1-38
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function-arrow-branch/invalid-example.ts
+  s_28f1fd03b628cc::t_1ef4b5853c249e 1-4
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function-arrow-branch/valid-example.ts
+  s_28f1fd03b628cc::t_777fb2806fbee5 1-6
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function/invalid-example.ts
+  s_28f1fd03b628cc::t_6307dd7de2c3f0 1-4
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function/valid-example.ts
+  s_28f1fd03b628cc::t_63d94a3a9bfb45 1-8
+configs/lint/tests/rules.test.mjs
+  s_28f1fd03b628cc::t_da38ea6ac71708 252-269
+packages/contracts/src/workflow-edit.ts
+  s_28f1fd03b628cc::t_01e20c0c968416 108-112,120
+packages/engine/src/connection-verify.test.ts
+  s_28f1fd03b628cc::t_95175b1b82a07e 26
+packages/engine/src/connection.ts
+  s_28f1fd03b628cc::t_0583953f96e5f4 261-262
+packages/engine/src/coordination-control-store.ts
+  s_7fc3acc59af064::t_f58b6e7a99d451 73-77,237
+packages/engine/src/granola-source-fixtures.ts
+  s_28f1fd03b628cc::t_2b9efd44b75774 146
+packages/engine/src/linear/oauth.test.ts
+  s_28f1fd03b628cc::t_46dbd2fe868a0c 280-281,283
+packages/engine/src/tracker-trigger-source.ts
+  s_28f1fd03b628cc::t_a09073847da64f 1-7,80-82,156
+packages/engine/src/trigger-observation-fixtures.ts
+  s_28f1fd03b628cc::t_83e03399d883a3 285-287,296
+packages/engine/src/trigger-observation.test.ts
+  s_28f1fd03b628cc::t_0f453e7d8790a3 139
+packages/engine/src/trigger-observation.ts
+  s_28f1fd03b628cc::t_f613a237b5c43e 70,74,94-96,177,199,227,294,309,328,372,375,388,417,426,428-431,442-453,464,475
+packages/engine/src/trigger-source.ts
+  s_28f1fd03b628cc::t_e2d6fa031ced78 104-112
+packages/engine/src/watch-activity.test.ts
+  s_28f1fd03b628cc::t_b7b04a447e907a 17-19,24,29,59,68-70,89,125,164,167,186,213,234,284,293,320,372
+packages/engine/src/workflow-action-entry.ts
+  s_28f1fd03b628cc::t_4bfc2ba79a1d18 31-37
+packages/engine/src/workflow-action-plan-store.ts
+  s_28f1fd03b628cc::t_80181813706af5 85,136,170,189-196,199,217
+packages/engine/src/workflow-action-plan.ts
+  s_28f1fd03b628cc::t_54cc0a11249ae2 47-48,50,53-60,144,159-182,314
+packages/engine/src/workflow-actions-cogwork.ts
+  s_28f1fd03b628cc::t_97ef72ed003a96 25,115,119
+packages/engine/src/workflow-actions-issue.test.ts
+  s_28f1fd03b628cc::t_cf3603eb1ebeab 3,38-41,47-48,53-59,63,74-75,84,108-117,156,168-169,202,242
+packages/engine/src/workflow-actions-issue.ts
+  s_28f1fd03b628cc::t_e8dc0e1371cb05 135
+packages/engine/src/workflow-actions-slack.test.ts
+  s_28f1fd03b628cc::t_1ca09077c07c1f 3,20,24-26,34,65-66,68,76,80
+packages/engine/src/workflow-fixtures.ts
+  s_28f1fd03b628cc::t_7f8f0904de8545 89,111
+packages/engine/src/workflow-run-cancel.test.ts
+  s_28f1fd03b628cc::t_dd706ec0a9e8f3 67-70,75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3b5376bda36425ba2f038d10d4485c3ae0567205",
+  "prompts": {},
+  "sessions": {
+    "s_28f1fd03b628cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a80f59e7b47d645c9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3c890124326c6e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "fbc20204-ca81-4cf2-8b07-2d2e512aa06d",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7fc3acc59af064": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00d03191-adbf-4d30-b674-37f4c62b0928",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
