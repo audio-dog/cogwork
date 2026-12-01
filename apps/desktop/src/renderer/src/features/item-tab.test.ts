@@ -2,27 +2,31 @@ import {
   applyDaemonEvent,
   type Board,
   type BoardItem,
+  HarnessName,
   initialBoard,
+  LineageId,
+  RunId,
   RunSummary,
   SchedulerQueue,
+  WorkflowId,
+  WorkflowNodeId,
   WorkflowPark,
   WorkItemId,
   WorkspaceId,
 } from "@cogwork/contracts";
-import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vitest";
 
 import { describeItemState, itemTabSubject, queueStateOf, subTabsFor, trackerItemOfKey } from "./item-tab";
 
-const workItem = Schema.decodeSync(WorkItemId)("issue:acme:%237");
+const workItem = WorkItemId.make("issue:acme:%237");
 
 const run = (status: RunSummary["status"]) =>
-  Schema.decodeSync(RunSummary)({
-    id: "run-1",
-    workspace: "acme",
+  RunSummary.make({
+    id: RunId.make("run-1"),
+    workspace: WorkspaceId.make("acme"),
     workItem,
     operation: "triage",
-    harness: "codex",
+    harness: HarnessName.make("codex"),
     branch: null,
     session: null,
     usage: null,
@@ -34,10 +38,10 @@ const run = (status: RunSummary["status"]) =>
   });
 
 const readyEntry: BoardItem = {
-  workspace: Schema.decodeSync(WorkspaceId)("acme"),
+  workspace: WorkspaceId.make("acme"),
   item: {
     _tag: "ReadyToMerge",
-    id: Schema.decodeSync(WorkItemId)("#7"),
+    id: WorkItemId.make("#7"),
     title: "Fix login",
     url: "https://github.com/acme/web/pull/9",
     pr: {
@@ -88,25 +92,26 @@ describe("item tab subject", () => {
 });
 
 describe("queue state", () => {
-  const acme = Schema.decodeSync(WorkspaceId)("acme");
-  const entry = { workspace: "acme", workItem, workflow: "triage", operation: "triage" };
-  const otherEntry = { ...entry, workItem: "issue:acme:%238" };
-  const withQueue = (board: Board, picture: Partial<typeof SchedulerQueue.Encoded>) =>
+  const acme = WorkspaceId.make("acme");
+  const triage = WorkflowId.make("triage");
+  const entry = { workspace: acme, workItem, workflow: triage, operation: "triage" };
+  const otherEntry = { ...entry, workItem: WorkItemId.make("issue:acme:%238") };
+  const withQueue = (board: Board, picture: Partial<SchedulerQueue>) =>
     applyDaemonEvent(board, {
       _tag: "QueueChanged",
       emittedAtMillis: 1,
-      queue: Schema.decodeSync(SchedulerQueue)({ queued: [], waiting: [], ...picture }),
+      queue: SchedulerQueue.make({ queued: [], waiting: [], ...picture }),
     });
   const withRun = (status: RunSummary["status"]) => ({
     ...initialBoard,
     runs: new Map([["run-1", run(status)]]),
   });
-  const stuck = Schema.decodeUnknownSync(WorkflowPark)({
-    item: { _tag: "Issue", workspace: "acme", id: "#7" },
-    workflow: "triage",
+  const stuck = WorkflowPark.make({
+    item: { _tag: "Issue", workspace: acme, id: WorkItemId.make("#7") },
+    workflow: triage,
     publishedRevision: 1,
-    operation: "triage",
-    lineage: { root: workItem, parent: null, hop: 0 },
+    operation: WorkflowNodeId.make("triage"),
+    lineage: { root: LineageId.make(workItem), parent: null, hop: 0 },
     parentRun: null,
     summary: "Tests fail",
     changedSinceParked: false,
@@ -141,6 +146,6 @@ describe("start over", () => {
     ["reads a pull request", "pull-request:acme:9", { _tag: "PullRequest", workspace: "acme", number: 9 }],
     ["refuses a Slack message", "slack-message:T1:C1:1.2", null],
   ])("%s as a tracker item", (_case, key, expected) => {
-    expect(trackerItemOfKey(Schema.decodeSync(WorkItemId)(key))).toStrictEqual(expected);
+    expect(trackerItemOfKey(WorkItemId.make(key))).toStrictEqual(expected);
   });
 });

@@ -2,12 +2,12 @@ import {
   defaultControlStore,
   HarnessCatalog,
   HarnessName,
+  HarnessOptionCatalog,
   HarnessReadiness,
   HarnessReadinessItem,
   HarnessSignIn,
   HarnessState,
 } from "@cogwork/contracts";
-import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -22,7 +22,7 @@ import {
 
 const readinessItem = (state: HarnessState, version: string | null, enabled = true) =>
   HarnessReadinessItem.make({
-    harness: Schema.decodeSync(HarnessName)("codex"),
+    harness: HarnessName.make("codex"),
     enabled,
     version,
     state,
@@ -32,7 +32,7 @@ const readinessItem = (state: HarnessState, version: string | null, enabled = tr
 const item = (state: HarnessState, version: string | null, enabled = true) =>
   ({
     ...readinessItem(state, version, enabled),
-    catalog: { models: [], policyProfiles: [], provenance: { source: "managed" } },
+    catalog: HarnessOptionCatalog.make({ models: [], policyProfiles: [], provenance: { source: "managed" } }),
   }) satisfies HarnessItem;
 
 describe("versionLabel", () => {
@@ -114,7 +114,7 @@ describe("harnessItems", () => {
 
   it("shows catalog entries while readiness is still loading", () => {
     const catalog = HarnessCatalog.make({
-      harness: Schema.decodeSync(HarnessName)("codex"),
+      harness: HarnessName.make("codex"),
       catalog: { models: [], policyProfiles: [], provenance: { source: "managed" } },
     });
 
@@ -134,7 +134,7 @@ describe("harnessItems", () => {
 describe("harnessEnablementView", () => {
   it("uses the mutation result until the Board publishes a new Control store", () => {
     const board = defaultControlStore;
-    const harness = Schema.decodeSync(HarnessName)("codex");
+    const harness = HarnessName.make("codex");
     const updated = {
       ...board,
       harnessSettings: [{ harness, enabled: false }],
@@ -148,7 +148,7 @@ describe("harnessEnablementView", () => {
 
   it("keeps the mutation result while the Board is unavailable", () => {
     const base = defaultControlStore;
-    const harness = Schema.decodeSync(HarnessName)("codex");
+    const harness = HarnessName.make("codex");
     const updated = {
       ...base,
       harnessSettings: [{ harness, enabled: false }],
@@ -163,7 +163,7 @@ describe("harnessEnablementView", () => {
   it("accepts the next Control store when another client overwrote the setting", () => {
     const base = defaultControlStore;
     const board = { ...base };
-    const harness = Schema.decodeSync(HarnessName)("codex");
+    const harness = HarnessName.make("codex");
     const updated = {
       ...base,
       harnessSettings: [{ harness, enabled: false }],
@@ -177,7 +177,7 @@ describe("harnessEnablementView", () => {
 
   it("uses the Board after it publishes the submitted enablement", () => {
     const base = defaultControlStore;
-    const harness = Schema.decodeSync(HarnessName)("codex");
+    const harness = HarnessName.make("codex");
     const updated = { ...base, harnessSettings: [{ harness, enabled: false }] };
     const board = { ...updated };
 

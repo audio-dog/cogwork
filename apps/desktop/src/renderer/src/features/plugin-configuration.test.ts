@@ -7,7 +7,6 @@ import {
 } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vitest";
 
 import { placeholderConfiguration } from "../testing/configuration";
@@ -125,7 +124,7 @@ describe("configurationWithPlugins", () => {
   });
 
   it("projects a dangling Plugin overlay for a removed workspace", () => {
-    const removed = Schema.decodeSync(WorkspaceId)("removed");
+    const removed = WorkspaceId.make("removed");
     const picture = configurationWithPlugins(placeholderConfiguration, overview, {
       ...defaultControlStore,
       contributionSettings: [

@@ -61,7 +61,7 @@ const sourceOf = (fields: EstablishmentFields) => {
 
 // Decoding the *encoded* Establishment is what redacts the key — building the value by hand would
 // mean calling `Redacted.make` here and trusting every future caller to remember.
-const decodeEstablishment = Schema.decodeUnknownSync(ConnectionEstablishment);
+const decodeEstablishment = Schema.decodeUnknownEffect(ConnectionEstablishment);
 
 export const establishmentFrom = (fields: EstablishmentFields) =>
   decodeEstablishment(
