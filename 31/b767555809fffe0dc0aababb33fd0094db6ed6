@@ -1,0 +1,65 @@
+apps/desktop/src/renderer/src/components/configuration-provider.test.ts
+  s_54c6ae1529845b::t_1c014bb9b1051d 1-6,14,17,20,34
+apps/desktop/src/renderer/src/components/configuration-provider.tsx
+  s_54c6ae1529845b::t_e2f5c99ab7909e 11,162-163,234
+apps/desktop/src/renderer/src/components/connections-surface.test.tsx
+  s_54c6ae1529845b::t_f6ca3e32bd8dc3 1,14,19
+apps/desktop/src/renderer/src/components/connections-surface.tsx
+  s_54c6ae1529845b::t_5ad6b9900087d4 1-9,68,117-119,151,380
+apps/desktop/src/renderer/src/components/contribution.tsx
+  s_54c6ae1529845b::t_4fa21a9f60554a 2,4-5,70,72,83,89
+apps/desktop/src/renderer/src/components/customize-place-menu.tsx
+  s_54c6ae1529845b::t_145f62a4566a8d 18,35-42,167,172-175,204,221-222
+apps/desktop/src/renderer/src/components/harness-alerts.tsx
+  s_54c6ae1529845b::t_b4b30aa68688dc 6,61,66
+apps/desktop/src/renderer/src/components/item-tab.tsx
+  s_54c6ae1529845b::t_a588046ec6a9df 12,93,291,545
+apps/desktop/src/renderer/src/components/operation-outcomes.tsx
+  s_54c6ae1529845b::t_3322253a490e6b 28,90-95,116-120,138-140,159,197-201,225-227,255-257,278,375-377,389,392,419,436,439-441
+apps/desktop/src/renderer/src/components/run-transcript.tsx
+  s_54c6ae1529845b::t_6bd729d9e7f5da 32,88,99,104
+apps/desktop/src/renderer/src/components/workflow-catalog-menu.tsx
+  s_54c6ae1529845b::t_f5135b557d61e9 4,38,85-92,234-239,246-249,261,298-300,326,394
+apps/desktop/src/renderer/src/components/workflow-editor.tsx
+  s_54c6ae1529845b::t_f54f7a0fd96333 47,56,78-81,102-106,222,288-290,336-338,361-364,411,415,432,463,465,473
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  s_54c6ae1529845b::t_90388c2546e735 1,34
+apps/desktop/src/renderer/src/components/workspace-settings.tsx
+  s_54c6ae1529845b::t_4cb38346fe87d3 1,42
+apps/desktop/src/renderer/src/components/workspaces-provider.tsx
+  s_54c6ae1529845b::t_29bb0a9ba6bf1e 10,57-58,60-61
+apps/desktop/src/renderer/src/daemon/protocol.test.ts
+  s_54c6ae1529845b::t_ee41fbd8da2caf 16,269
+apps/desktop/src/renderer/src/daemon/protocol.ts
+  s_54c6ae1529845b::t_4364b06419ada0 7,24,41,100,104,116-118,160,184
+apps/desktop/src/renderer/src/daemon/working-copy-daemon.test.ts
+  s_54c6ae1529845b::t_12ec1375aa3250 5,9,13,17,21,29-30,37,73,76-82,107,112,121-125
+apps/desktop/src/renderer/src/features/activity-session.test.ts
+  s_54c6ae1529845b::t_8fd91ae33b5ed4 1-9,11,27-30,32-45,65,86,99,102,111,115-117,144-146,158,160,176,178,194,210,225,234-235
+apps/desktop/src/renderer/src/features/activity-session.tsx
+  s_54c6ae1529845b::t_e3e95fc64ed53a 20,458,464,492-493
+apps/desktop/src/renderer/src/features/attention-session.test.tsx
+  s_54c6ae1529845b::t_fedf50b5526fb7 4,6,13-14,18,34-40,80-85,89,159,170,173,176,186,313,316,323,334,364,397,433,459,465,496-505,530,553
+apps/desktop/src/renderer/src/features/working-copy.ts
+  s_54c6ae1529845b::t_67e6dc581f04fd 14,40
+configs/lint/oxlint/anti-slop.ts
+  s_54c6ae1529845b::t_a8c4d7ef767e0a 26,61,65
+oxlint.config.ts
+  s_54c6ae1529845b::t_ca3012631c0dbe 3,219
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "31b767555809fffe0dc0aababb33fd0094db6ed6",
+  "prompts": {},
+  "sessions": {
+    "s_54c6ae1529845b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a00d3b9a699c4c291",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
