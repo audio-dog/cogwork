@@ -19,6 +19,7 @@ import {
 } from "../daemon/atoms";
 import { ActivitySessionContext, initialActivitySession } from "./activity-session";
 import { DaemonWorkflowProvider, useWorkflowSession } from "./workflow-session";
+import { buttonNamed } from "./workflow-session-fixtures";
 
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
@@ -82,34 +83,29 @@ const actThenSettle = (work: () => void) =>
     }),
   );
 
-const buttonNamed = (container: HTMLElement, name: string) => {
-  const button = [...container.querySelectorAll<HTMLButtonElement>("button")].find(
-    ({ textContent }) => textContent === name,
-  );
-  if (!button) throw new Error(`${name} button did not render`);
-  return button;
-};
-
 const renderSession = () =>
-  Effect.gen(function* () {
-    const container = document.createElement("div");
-    document.body.append(container);
-    const root = createRoot(container);
-    yield* actThenSettle(() =>
-      root.render(
-        <ActivitySessionContext value={{ ...initialActivitySession, seed: false }}>
-          <Configuration.Provider
-            picture={{ workspaces: [], plugins: [], catalogPlugins: [], contributions: [] }}
-          >
-            <DaemonWorkflowProvider>
-              <SessionProbe />
-            </DaemonWorkflowProvider>
-          </Configuration.Provider>
-        </ActivitySessionContext>,
-      ),
-    );
-    return { container, root };
-  });
+  Effect.acquireRelease(
+    Effect.gen(function* () {
+      const container = document.createElement("div");
+      document.body.append(container);
+      const root = createRoot(container);
+      yield* actThenSettle(() =>
+        root.render(
+          <ActivitySessionContext value={{ ...initialActivitySession, seed: false }}>
+            <Configuration.Provider
+              picture={{ workspaces: [], plugins: [], catalogPlugins: [], contributions: [] }}
+            >
+              <DaemonWorkflowProvider>
+                <SessionProbe />
+              </DaemonWorkflowProvider>
+            </Configuration.Provider>
+          </ActivitySessionContext>,
+        ),
+      );
+      return { container, root };
+    }),
+    ({ root }) => actThenSettle(() => root.unmount()),
+  );
 
 describe("DaemonWorkflowProvider", () => {
   beforeEach(() => {
@@ -131,23 +127,21 @@ describe("DaemonWorkflowProvider", () => {
 
   it.effect("shows a created Workflow before its change event arrives", () =>
     Effect.gen(function* () {
-      const { container, root } = yield* renderSession();
+      const { container } = yield* renderSession();
 
-      yield* actThenSettle(() => buttonNamed(container, "Create").click());
+      yield* actThenSettle(() => buttonNamed(container, "Create")?.click());
 
       assert.strictEqual(container.querySelector("output")?.textContent, "Created Workflow");
-      yield* actThenSettle(() => root.unmount());
     }),
   );
 
   it.effect("enables OS notifications when a Workflow is switched on", () =>
     Effect.gen(function* () {
-      const { container, root } = yield* renderSession();
+      const { container } = yield* renderSession();
 
-      yield* actThenSettle(() => buttonNamed(container, "Turn on").click());
+      yield* actThenSettle(() => buttonNamed(container, "Turn on")?.click());
 
       assert.strictEqual(enableNotifications.mock.calls.length, 1);
-      yield* actThenSettle(() => root.unmount());
     }),
   );
 });
