@@ -1,0 +1,119 @@
+apps/desktop/src/renderer/src/components/configuration-provider.test.ts
+  s_caa16fffe04e47::t_2561046c97043a 1-6,14,17,20,34
+apps/desktop/src/renderer/src/components/configuration-provider.tsx
+  s_caa16fffe04e47::t_e5673c43932fb5 11,162-163,234
+apps/desktop/src/renderer/src/components/connections-surface.test.tsx
+  s_caa16fffe04e47::t_ba7c1fc603d603 1,14,19
+apps/desktop/src/renderer/src/components/connections-surface.tsx
+  s_caa16fffe04e47::t_efea8e9b4bbab3 1-9,68,117-119,151,380
+apps/desktop/src/renderer/src/components/contribution.tsx
+  s_caa16fffe04e47::t_1181a562891b16 2,4-5,70,72,83,89
+apps/desktop/src/renderer/src/components/customize-place-menu.tsx
+  s_caa16fffe04e47::t_141e4851f22bb8 18,35-42,167,172-175,204,221-222
+apps/desktop/src/renderer/src/components/harness-alerts.tsx
+  s_caa16fffe04e47::t_c0b8decdbebb0b 6,61,66
+apps/desktop/src/renderer/src/components/item-tab.tsx
+  s_caa16fffe04e47::t_4857be7d228ac9 12,93,291,545
+apps/desktop/src/renderer/src/components/operation-outcomes.tsx
+  s_caa16fffe04e47::t_56e999e9003730 28,90-95,116-120,138-140,159,197-201,225-227,255-257,278,375-377,389,392,419,436,439-441
+apps/desktop/src/renderer/src/components/run-transcript.tsx
+  s_caa16fffe04e47::t_da8c908764c639 32,88,99,104
+apps/desktop/src/renderer/src/components/workflow-catalog-menu.tsx
+  s_caa16fffe04e47::t_bba00f72368923 4,38,85-92,234-239,246-249,261,298-300,326,394
+apps/desktop/src/renderer/src/components/workflow-editor.tsx
+  s_caa16fffe04e47::t_d415275c52a9c3 47,56,78-81,102-106,222,288-290,336-338,361-364,411,415,432,463,465,473
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  s_caa16fffe04e47::t_3777fc8ec6081c 1,34
+apps/desktop/src/renderer/src/components/workspace-operation-settings.tsx
+  s_caa16fffe04e47::t_503efc0136f033 1-101
+apps/desktop/src/renderer/src/components/workspace-settings.tsx
+  s_caa16fffe04e47::t_33637576307fa8 1,42
+apps/desktop/src/renderer/src/components/workspaces-provider.tsx
+  s_caa16fffe04e47::t_2d37405d01a3d2 10,57-58,60-61
+apps/desktop/src/renderer/src/daemon/protocol.test.ts
+  s_caa16fffe04e47::t_083658497c3459 16,269
+apps/desktop/src/renderer/src/daemon/protocol.ts
+  s_caa16fffe04e47::t_1ad76757fa1052 7,24,41,100,104,116-118,160,184
+apps/desktop/src/renderer/src/daemon/working-copy-daemon.test.ts
+  s_caa16fffe04e47::t_48c2fc5578c947 5,9,13,17,21,29-30,37,73,76-82,107,112,121-125
+apps/desktop/src/renderer/src/features/activity-session.test.ts
+  s_caa16fffe04e47::t_ff8fd1899cc45b 1-9,11,23,27-29,31-44,64-78,88,101,106,117-132,156-161,164-177,193-195,198,217-219,235-237,252,261-262,264-268
+apps/desktop/src/renderer/src/features/activity-session.tsx
+  s_caa16fffe04e47::t_4c554c26fc08c8 20,450,453,456-466,474-488,505-506
+apps/desktop/src/renderer/src/features/attention-session.test.tsx
+  s_caa16fffe04e47::t_d829a85dd42878 4,6,13-14,18,34-40,80-85,89,159,170,173,176,186,313,316,323,334,364,397,433,459,465,496-505,530,553
+apps/desktop/src/renderer/src/features/working-copy.ts
+  s_caa16fffe04e47::t_2a62e60d723734 14,40
+configs/lint/areas/c-02.ts
+  s_caa16fffe04e47::t_a44173285a5967 1-32
+configs/lint/areas/f-16.ts
+  s_caa16fffe04e47::t_10d3931ccd5604 1-31
+configs/lint/oxlint/anti-slop.ts
+  s_caa16fffe04e47::t_232d7f3f0afdc4 26,61,65
+oxlint.config.ts
+  s_caa16fffe04e47::t_a3f05ffb721d5d 3,17,128,135
+packages/contracts/src/ag-ui.test.ts
+  s_caa16fffe04e47::t_16e34bce57d09b 2,19,22-30,32-57,59-62,64-67,69-99,101-132,134-140,142-153,155-171,173-191,193-203,205-211
+packages/contracts/src/board.test.ts
+  s_caa16fffe04e47::t_1fa1d362567ed9 14,16,20,33,36,49,53-56,59-66,68-106,108-120,122-153,155-160,162-164,166-168,171-222,225-244,246-297,301,303-304,306,308-310,312-321,323-389,391-409,411-427,430-463,466,468-487,489-539
+packages/contracts/src/connection.test.ts
+  s_caa16fffe04e47::t_757b811af85e54 2,13,16-24,26-29,31-36,38-42,44-49,51-56,58-63,65-71,73-76,78-85,87-97,99-107
+packages/contracts/src/connection.ts
+  s_caa16fffe04e47::t_ad9676816829b0 19,78-81,87-90,96
+packages/contracts/src/daemon-limit.test.ts
+  s_caa16fffe04e47::t_0e6ab7390eb3ad 2,6,8,11-38,40-63
+packages/contracts/src/daemon.test.ts
+  s_caa16fffe04e47::t_1802c64557ecf3 2,8-14,16-18
+packages/contracts/src/daemon.ts
+  s_caa16fffe04e47::t_9e52465beb3590 179-182,188-194
+packages/contracts/src/harness.test.ts
+  s_caa16fffe04e47::t_de01235dd95490 2,14,18,22,24-25,28-34,36-38,42-45,47-52,54,57-60,62,64-85,87-89,91-126,128-129,131-189
+packages/contracts/src/harness.ts
+  s_caa16fffe04e47::t_3add781abc0cd0 2,8-10,18-21,26-28,103-106,129-132,149-150,182,198-201,210-213,222-224,229-232,247-249
+packages/contracts/src/issue-tracker.ts
+  s_caa16fffe04e47::t_e9d302bb0c3218 6-9
+packages/contracts/src/plugin.test.ts
+  s_caa16fffe04e47::t_39c5bcecdb12a5 2,8-23,25-28,34-59,61-63
+packages/contracts/src/plugin.ts
+  s_caa16fffe04e47::t_067d897d4be86b 79-87
+packages/contracts/src/principal.ts
+  s_caa16fffe04e47::t_9a38cc79af683b 9
+packages/contracts/src/process-health.test.ts
+  s_caa16fffe04e47::t_ec8b4ff924be61 2,6,8,11-34,36-47,49-54
+packages/contracts/src/provenance.ts
+  s_caa16fffe04e47::t_ca515eacb87987 5-11,13-19
+packages/contracts/src/rpc.ts
+  s_caa16fffe04e47::t_d6c19aae097987 131-134,235-242,244-247
+packages/contracts/src/run-plan.ts
+  s_caa16fffe04e47::t_74bc11dcb43d0a 12-14,24-26,32-34,39-42,48-50,61-64,92-94,99-101,106-109,127-136,138-141,148-154,159-161,168-171,178-184,186-189,198-201,225-228,234-236,253-255,262-264,273
+packages/contracts/src/run.test.ts
+  s_caa16fffe04e47::t_d2751b355c406e 2,23-25,27-30
+packages/contracts/src/schema-rejection-fixtures.ts
+  s_caa16fffe04e47::t_126edff2e39997 1-12
+packages/contracts/src/settings.ts
+  s_caa16fffe04e47::t_b6a02cc2b08674 100,165-181,314
+packages/contracts/src/workflow.ts
+  s_caa16fffe04e47::t_509705df3317d4 137-140,148-151,159-162,191-194,206-208,283-298
+packages/contracts/src/workspace.test.ts
+  s_caa16fffe04e47::t_b07208b48965c5 2,7,11,14-45,49-69,71-73,77-82,84-86,88-90,94-96,121-126,128-142
+packages/contracts/src/workspace.ts
+  s_caa16fffe04e47::t_92ec0c1551e63f 139-152
+packages/engine/src/harness.ts
+  s_caa16fffe04e47::t_f09bded8a149f3 71-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fe76a38c95d66e456431646c751f2aa056ba3107",
+  "prompts": {},
+  "sessions": {
+    "s_caa16fffe04e47": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0bec99c4-1322-4284-b0f8-763ededb73a1",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
