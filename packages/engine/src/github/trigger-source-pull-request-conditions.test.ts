@@ -4,19 +4,22 @@ import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
-import { vi } from "vitest";
+import { type Mock, vi } from "vitest";
 
-import { GitHubClient } from "./client";
+import { GitHubClient, type GitHubClientService } from "./client";
 import { makeGitHubPullRequestTriggerSource } from "./pull-request-trigger-source";
 import { pullDetail, registryState, subscription, trustedPull } from "./trigger-source-fixtures";
+
+type ListPulls = GitHubClientService["listPulls"];
+type GetPull = GitHubClientService["getPull"];
 
 describe("GitHub pull request condition dates", () => {
   it.effect("dates a failing check by its completion and a conflict by the poll that first saw it", () => {
     const mergeability = ["clean", "dirty", "unknown"];
-    const listPulls = vi.fn(() =>
+    const listPulls: Mock<ListPulls> = vi.fn<ListPulls>(() =>
       Effect.succeed([{ ...trustedPull, baseSha: listPulls.mock.calls.length > 3 ? "base-2" : "base-sha" }]),
     );
-    const getPull = vi.fn((_target: unknown, number: number) =>
+    const getPull: Mock<GetPull> = vi.fn<GetPull>((_target, number) =>
       Effect.succeed(pullDetail(number, mergeability[getPull.mock.calls.length - 1] ?? "dirty")),
     );
 
@@ -71,7 +74,7 @@ describe("GitHub pull request condition dates", () => {
   });
 
   it.effect("remembers a clean pull across a restarted observation", () => {
-    const getPull = vi.fn((_target: unknown, number: number) =>
+    const getPull: Mock<GetPull> = vi.fn<GetPull>((_target, number) =>
       Effect.succeed(pullDetail(number, getPull.mock.calls.length > 1 ? "dirty" : "clean")),
     );
 
