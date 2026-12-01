@@ -1,11 +1,12 @@
-import type {
-  ConnectionEstablishment,
-  ConnectionId,
-  ConnectionItem,
-  ConnectionOverview,
-  ConnectionSystem,
-  PluginItem,
-  PluginOverview,
+import {
+  type ConnectionEstablishment,
+  type ConnectionId,
+  type ConnectionItem,
+  type ConnectionOverview,
+  ConnectionReadiness,
+  type ConnectionSystem,
+  type PluginItem,
+  type PluginOverview,
 } from "@cogwork/contracts";
 import { Alert, AlertDescription, AlertTitle } from "@cogwork/ui/components/alert";
 import {
@@ -62,9 +63,9 @@ import {
   RiSlackLine,
 } from "@remixicon/react";
 import { Link, linkOptions } from "@tanstack/react-router";
-import type * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { createContext, type FormEvent, type ReactNode, use, useId, useState } from "react";
 
 import {
@@ -113,11 +114,9 @@ const useConnections = () => {
   return value;
 };
 
-const failureOf = (
-  ...results: ReadonlyArray<{ readonly _tag: string; readonly cause?: Cause.Cause<unknown> }>
-) => {
-  const failure = results.find((result) => result._tag === "Failure");
-  return failure?.cause ? daemonFailureMessage(failure.cause) : null;
+const failureOf = (...results: ReadonlyArray<AsyncResult.AsyncResult<unknown, unknown>>) => {
+  const failure = results.find(AsyncResult.isFailure);
+  return failure ? daemonFailureMessage(failure.cause) : null;
 };
 
 // Establishment is the one mutation whose failure belongs to a form rather than to the page: the
@@ -149,7 +148,7 @@ function ConnectionsLiveProvider({ children }: { readonly children: ReactNode })
   const loginSlack = useAtomSet(loginSlackAtom, { mode: "promiseExit" });
   const [removeResult, remove] = useAtom(removeConnectionAtom);
   const board = BoardResult.$is("Success")(boardResult) ? boardResult.board : null;
-  const overview = board?.connections ?? (queried._tag === "Success" ? queried.value : null);
+  const overview = board?.connections ?? (AsyncResult.isSuccess(queried) ? queried.value : null);
   // The Board carries Connections and Plugins on separate events, and the Connection overview has a
   // query fallback the Plugin overview did not. Without the same fallback a card reached that way
   // shows live Connection state under a Plugin line that never resolves.
@@ -378,7 +377,7 @@ function ConnectionCard({ item }: { readonly item: ConnectionItem }) {
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        {item.readiness._tag === "NotReady" && item.connection ? (
+        {ConnectionReadiness.guards.NotReady(item.readiness) && item.connection ? (
           <p className="text-sm text-destructive">{item.readiness.reason}</p>
         ) : null}
         <ConnectionPlugin item={item} />

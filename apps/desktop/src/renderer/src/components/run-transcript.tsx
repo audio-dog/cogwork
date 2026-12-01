@@ -29,6 +29,7 @@ import {
   RiRobot2Line,
   RiStopCircleLine,
 } from "@remixicon/react";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { type ComponentProps, type ComponentType, createContext, type ReactNode, use } from "react";
 
 import { cancelRunAtom } from "../daemon/atoms";
@@ -84,7 +85,7 @@ function RunTranscriptProvider({ run, children }: { run: RunSummary; children: R
   const [cancelResult, cancelRun] = useAtom(cancelRunAtom);
 
   const running = run.status === "running";
-  const entries = result._tag === "Success" ? result.value.entries : [];
+  const entries = AsyncResult.isSuccess(result) ? result.value.entries : [];
   const rows = transcriptRows(entries, !running);
 
   return (
@@ -95,12 +96,12 @@ function RunTranscriptProvider({ run, children }: { run: RunSummary; children: R
           rows,
           line: headingLine(rows, run.status, transcriptReplaying(result)),
           running,
-          streamError: result._tag === "Failure" ? daemonFailureMessage(result.cause) : null,
+          streamError: AsyncResult.isFailure(result) ? daemonFailureMessage(result.cause) : null,
         },
         actions: { cancel: () => cancelRun({ payload: { runId: run.id } }) },
         meta: {
           cancelPending: cancelResult.waiting,
-          cancelError: cancelResult._tag === "Failure" ? daemonFailureMessage(cancelResult.cause) : null,
+          cancelError: AsyncResult.isFailure(cancelResult) ? daemonFailureMessage(cancelResult.cause) : null,
         },
       }}
     >

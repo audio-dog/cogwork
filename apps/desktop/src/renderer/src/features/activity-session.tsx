@@ -17,6 +17,7 @@ import {
 import { useAtomRefresh, useAtomSet, useAtomSubscribe } from "@effect/atom-react";
 import * as Data from "effect/Data";
 import * as Option from "effect/Option";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
 import { createContext, type ReactNode, use, useCallback, useState } from "react";
@@ -446,6 +447,30 @@ const publishSession = (cell: SessionCell, setSession: Publish, next: ActivitySe
   setSession(next);
 };
 
+const resetDaemonFolds = (
+  cell: SessionCell,
+  publish: Publish,
+  connection: ConnectionState,
+  clock: () => number,
+) => {
+  cell.processedDaemonEvents = null;
+  publish(updateLifecycle(resetActivityFolds(cell.session), cell.session.engine, connection, clock()));
+};
+
+const applyDaemonEvents = (
+  cell: SessionCell,
+  publish: Publish,
+  items: readonly DaemonEvent[],
+  clock: () => number,
+) => {
+  const events = unprocessedDaemonEvents(cell.processedDaemonEvents, items);
+  if (!events) return;
+  cell.processedDaemonEvents = events;
+  const next = events.reduce((current, event) => ingestDaemonEvent(current, event, clock()), cell.session);
+  recordDaemonEventsApplied(events.length);
+  publish(updateLifecycle(next, next.engine, "live", clock()));
+};
+
 const recordDaemonResult = (
   cell: SessionCell,
   publish: Publish,
@@ -454,22 +479,11 @@ const recordDaemonResult = (
 ) => {
   if (result === cell.lastResult) return;
   cell.lastResult = result;
-  if (result._tag === "Initial") {
-    cell.processedDaemonEvents = null;
-    return publish(
-      updateLifecycle(resetActivityFolds(cell.session), cell.session.engine, "connecting", clock()),
-    );
-  }
-  if (result._tag === "Failure") {
-    cell.processedDaemonEvents = null;
-    return publish(updateLifecycle(resetActivityFolds(cell.session), cell.session.engine, "lost", clock()));
-  }
-  const events = unprocessedDaemonEvents(cell.processedDaemonEvents, result.value.items);
-  if (!events) return;
-  cell.processedDaemonEvents = events;
-  const next = events.reduce((current, event) => ingestDaemonEvent(current, event, clock()), cell.session);
-  recordDaemonEventsApplied(events.length);
-  publish(updateLifecycle(next, next.engine, "live", clock()));
+  AsyncResult.match(result, {
+    onInitial: () => resetDaemonFolds(cell, publish, "connecting", clock),
+    onFailure: () => resetDaemonFolds(cell, publish, "lost", clock),
+    onSuccess: ({ value }) => applyDaemonEvents(cell, publish, value.items, clock),
+  });
 };
 
 const recordEngineStatus = (
@@ -488,8 +502,8 @@ const pumpDaemonResult = (
   if (current.waiting) return;
   if (current === cell.lastPumpedResult) return;
   cell.lastPumpedResult = current;
-  if (current._tag === "Failure") return resubscribe();
-  if (current._tag === "Success" && !current.value.done) pull();
+  if (AsyncResult.isFailure(current)) return resubscribe();
+  if (AsyncResult.isSuccess(current) && !current.value.done) pull();
 };
 
 // The seam: consumers read the session value, and only the live provider knows it comes from the

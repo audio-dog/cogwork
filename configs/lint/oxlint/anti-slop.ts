@@ -23,7 +23,7 @@ const genericRules = {
   "anti-slop/require-safety-comment-for-type-assertion": "error",
 } as const;
 
-const effectRules = {
+export const antiSlopEffectRules = {
   "anti-slop-effect/no-manual-effect-error-tag": "error",
   "anti-slop-effect/no-manual-tag-comparison": "error",
   "anti-slop-effect/no-manual-tagged-construction": "error",
@@ -58,11 +58,11 @@ export default defineConfig({
       specifier: fileURLToPath(import.meta.resolve("../anti-slop/effect/index.ts")),
     },
   ],
-  rules: { ...genericRules, ...effectRules, ...notYetPassing },
+  rules: { ...genericRules, ...antiSlopEffectRules, ...notYetPassing },
   overrides: [
     {
       files: ["**/*.mjs"],
-      rules: Object.fromEntries(Object.keys(effectRules).map((rule) => [rule, "off"])),
+      rules: Object.fromEntries(Object.keys(antiSlopEffectRules).map((rule) => [rule, "off"])),
     },
   ],
 });
