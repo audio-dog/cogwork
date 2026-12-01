@@ -35,7 +35,7 @@ const ClientMessage = Data.taggedEnum<FromClientEncoded>();
 const ServerMessage = Data.taggedEnum<FromServerEncoded>();
 const EncodedExit = Data.taggedEnum<ExitEncoded<unknown, unknown>>();
 
-const assertDeadlineError = (error: unknown, tag: string) => {
+const assertDeadlineError = <E>(error: E, tag: string) => {
   assert.isTrue(Schema.is(DaemonRpcTimeout)(error));
   if (!Schema.is(DaemonRpcTimeout)(error)) return;
   assert.strictEqual(error.rpc, tag);
