@@ -1,0 +1,53 @@
+configs/lint/areas/c-11.ts
+  s_b79d3b74b388d4::t_a3f14aaeff5ef9 1-14
+oxlint.config.ts
+  s_b79d3b74b388d4::t_65f266dc00b2d3 4,142
+packages/engine/src/clock-source.test.ts
+  s_ea1cfe650c3836::t_7e77e856db9cc3 12,128,170
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_ea1cfe650c3836::t_1facca29c9c0e6 12,44
+packages/engine/src/linear/trigger-source.test.ts
+  s_ea1cfe650c3836::t_db171e9646b81c 23,126
+packages/engine/src/workflow-options.ts
+  s_ea1cfe650c3836::t_a2ca62ff0ce803 35
+packages/engine/src/workflow.ts
+  s_d484f7865504a8::t_8bf2faa7ec6a03 5,40,43,50,54-56,192,254,256,312
+packages/engine/src/worktree-ensure-reuse.test.ts
+  s_d484f7865504a8::t_834f86cee97ed9 7,54,114,145
+packages/engine/src/worktree-ensure.test.ts
+  s_d484f7865504a8::t_ef30154a20aabd 11,113,163
+packages/engine/src/worktree-pull-request.test.ts
+  s_d484f7865504a8::t_0a0569258e2827 32-38,76-82,108-114,196-202
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "aa9f6568516b334ab5e9fd9ba9202c7144313620",
+  "prompts": {},
+  "sessions": {
+    "s_b79d3b74b388d4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3a1d7cde-e6ca-4cb5-bd80-378625384bb8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d484f7865504a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ed0e2af2-9dc2-4a6d-bfd1-47cc8428e6a5",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ea1cfe650c3836": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b5ada69a-11f1-4629-88a1-566cc05bbf35",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
