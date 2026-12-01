@@ -255,7 +255,9 @@ layer(NodeServices.layer)((it) => {
       const contributions = (yield* plugins.overview).plugins.flatMap((plugin) => plugin.contributions);
 
       assert.deepStrictEqual(
-        contributions.filter(({ load }) => Predicate.isTagged(load, "Failed")).map(({ id, load }) => ({ id, load })),
+        contributions
+          .filter(({ load }) => Predicate.isTagged(load, "Failed"))
+          .map(({ id, load }) => ({ id, load })),
         [],
       );
       assert.isNotEmpty(contributions.filter(({ kind }) => kind === "mcp-server"));
