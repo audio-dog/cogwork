@@ -1,0 +1,25 @@
+packages/engine/GLOSSARY-daemon.md
+  s_2328cda492daa2::t_af39a427c002c8 27
+packages/engine/docs/adr/0008-assignee-ownership-gate.md
+  s_2328cda492daa2::t_6c8c7a46b3530d 33-41
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_2328cda492daa2::t_40fd545f7114ea 145,152,155
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_2328cda492daa2::t_9cbf54c0e9cf72 48-89,295,313,355,363
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7e6fe9d74d48e43057104f66a954a6ddaa31ad2e",
+  "prompts": {},
+  "sessions": {
+    "s_2328cda492daa2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff42dd57-dbe7-44f3-9d03-bb8db427000b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
