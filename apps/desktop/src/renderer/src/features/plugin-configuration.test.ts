@@ -1,7 +1,10 @@
 import {
+  ContributionSettingDiagnostic,
+  ContributionSettingScope,
   defaultControlStore,
   initialBoard,
   localOwnerId,
+  PluginContributionLoad,
   type PluginOverview,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -43,15 +46,14 @@ const overview: PluginOverview = {
           localName: "linear",
           summary: "Linear MCP",
           file: "/plugins/linear/mcp/linear.json",
-          load: {
-            _tag: "Loaded",
+          load: PluginContributionLoad.cases.Loaded.make({
             mcpServer: {
               endpoint: "https://mcp.linear.app/mcp",
               secretEnv: "LINEAR_API_KEY",
               tools: { read: [], write: [] },
               credentialAvailable: false,
             },
-          },
+          }),
         },
       ],
       manifestFailure: null,
@@ -76,7 +78,7 @@ describe("configurationWithPlugins", () => {
       contributionSettings: [
         {
           contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
-          scope: { _tag: "SettingsProfile" },
+          scope: ContributionSettingScope.cases.SettingsProfile.make({}),
           enabled: true,
         },
       ],
@@ -96,12 +98,14 @@ describe("configurationWithPlugins", () => {
       contributionSettings: [
         {
           contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
-          scope: { _tag: "SettingsProfile" },
+          scope: ContributionSettingScope.cases.SettingsProfile.make({}),
           enabled: true,
         },
         {
           contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
-          scope: { _tag: "PrivateWorkspaceOverlay", workspace: firstWorkspace.id },
+          scope: ContributionSettingScope.cases.PrivateWorkspaceOverlay.make({
+            workspace: firstWorkspace.id,
+          }),
           enabled: false,
         },
       ],
@@ -131,13 +135,12 @@ describe("configurationWithPlugins", () => {
       contributionSettings: [
         {
           contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
-          scope: { _tag: "PrivateWorkspaceOverlay", workspace: removed },
+          scope: ContributionSettingScope.cases.PrivateWorkspaceOverlay.make({ workspace: removed }),
           enabled: false,
-          diagnostic: {
-            _tag: "Dangling",
+          diagnostic: ContributionSettingDiagnostic.make({
             source: "Control store",
             detail: "No loaded MCP server has this identity.",
-          },
+          }),
         },
       ],
     });

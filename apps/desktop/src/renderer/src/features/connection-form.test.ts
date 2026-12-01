@@ -1,3 +1,4 @@
+import { ConnectionSource } from "@cogwork/contracts";
 import { assert, describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
@@ -56,8 +57,8 @@ describe("Connection form", () => {
         apiKey: "ghp_secret",
       });
       assert.notProperty(establishment, "account");
-      assert.strictEqual(establishment.source._tag, "ApiKey");
-      if (establishment.source._tag !== "ApiKey") throw new Error("expected an API key source");
+      if (!ConnectionSource.guards.ApiKey(establishment.source))
+        throw new Error("expected an API key source");
       assert.notInclude(yield* encodeJson(establishment), "ghp_secret");
       assert.strictEqual(Redacted.value(establishment.source.key), "ghp_secret");
     }),
@@ -69,7 +70,10 @@ describe("Connection form", () => {
         ...emptyEstablishmentFields("github"),
         source: "GitHubCli",
       });
-      assert.deepStrictEqual(establishment, { system: "github", source: { _tag: "GitHubCli" } });
+      assert.deepStrictEqual(establishment, {
+        system: "github",
+        source: ConnectionSource.cases.GitHubCli.make({}),
+      });
     }),
   );
 
@@ -79,7 +83,10 @@ describe("Connection form", () => {
         ...emptyEstablishmentFields("linear", "acme"),
         source: "Env",
       });
-      assert.deepStrictEqual(establishment.source, { _tag: "Env", name: "LINEAR_API_KEY" });
+      assert.deepStrictEqual(
+        establishment.source,
+        ConnectionSource.cases.Env.make({ name: "LINEAR_API_KEY" }),
+      );
     }),
   );
 });

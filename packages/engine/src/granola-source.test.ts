@@ -1,4 +1,4 @@
-import type { ConnectionReadiness } from "@cogwork/contracts";
+import { Cause, ConnectionReadiness, WorkflowAvailability, WorkItemRef } from "@cogwork/contracts";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -21,7 +21,7 @@ import {
   note,
   subscription,
 } from "./granola-source-fixtures";
-import { SourceFailure } from "./trigger-source";
+import { SourceFailure, TriggerEventPayload } from "./trigger-source";
 
 it.effect("uses the API-key adapter and freezes a complete Granola note", () =>
   Effect.gen(function* () {
@@ -52,21 +52,20 @@ it.effect("uses the API-key adapter and freezes a complete Granola note", () =>
     assert.strictEqual(yield* Ref.get(restCalls), 1);
     assert.strictEqual(yield* Ref.get(mcpCalls), 0);
     assert.deepStrictEqual(events[0], {
-      key: { _tag: "GranolaNote", connection: connectionId, noteId: "note-1" },
+      key: WorkItemRef.cases.GranolaNote.make({ connection: connectionId, noteId: "note-1" }),
       revision: "2026-10-29T15:00:00.000Z",
-      cause: { _tag: "Unknown" },
+      cause: Cause.cases.Unknown.make({}),
       atMillis: Date.parse("2026-10-29T15:00:00.000Z"),
       entry: generated,
       workspace: null,
       subject: { title: "Weekly product sync", url: null },
-      payload: {
-        _tag: "GranolaNote",
+      payload: TriggerEventPayload.cases.GranolaNote.make({
         title: "Weekly product sync",
         attendees: ["Taylor <taylor@example.com>", "Ari <ari@example.com>"],
         calendarEvent: "Weekly product sync · 2026-10-29 09:00 MDT",
         summary: "Decided to ship the smaller change.",
         transcript: "Taylor: Ship the smaller change.\nAri: Agreed.",
-      },
+      }),
     });
     assert.strictEqual(events[1]?.entry, edited);
     assert.strictEqual(events[1]?.revision, "2026-10-29T16:00:00.000Z");
@@ -74,10 +73,10 @@ it.effect("uses the API-key adapter and freezes a complete Granola note", () =>
       events[1]?.payload?._tag === "GranolaNote" ? events[1].payload.summary : null,
       "Regenerated summary.",
     );
-    assert.deepStrictEqual(events[2]?.payload, {
-      _tag: "GranolaNoteRejected",
-      reason: "Granola note has no transcript",
-    });
+    assert.deepStrictEqual(
+      events[2]?.payload,
+      TriggerEventPayload.cases.GranolaNoteRejected.make({ reason: "Granola note has no transcript" }),
+    );
   }),
 );
 
@@ -151,7 +150,7 @@ it.effect("reports an unready Connection without reading either adapter", () =>
   Effect.gen(function* () {
     const restCalls = yield* Ref.make(0);
     const mcpCalls = yield* Ref.make(0);
-    const readiness: ConnectionReadiness = { _tag: "NotReady", reason: "Granola login expired" };
+    const readiness = ConnectionReadiness.cases.NotReady.make({ reason: "Granola login expired" });
     const source = makeGranolaSource(
       connectionStore(credential("stored-oauth"), readiness),
       {
@@ -163,7 +162,10 @@ it.effect("reports an unready Connection without reading either adapter", () =>
     const availability = yield* source.availability(generated);
     const failure = yield* Effect.flip(source.observe([subscription]).pipe(Stream.runDrain));
 
-    assert.deepStrictEqual(availability, { _tag: "Unavailable", reason: "Granola login expired" });
+    assert.deepStrictEqual(
+      availability,
+      WorkflowAvailability.cases.Unavailable.make({ reason: "Granola login expired" }),
+    );
     assert.strictEqual(failure.reason, "connection-not-ready");
     assert.strictEqual(yield* Ref.get(restCalls), 0);
     assert.strictEqual(yield* Ref.get(mcpCalls), 0);

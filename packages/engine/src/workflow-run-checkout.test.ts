@@ -1,4 +1,9 @@
-import { BranchName, type RunPlanGitOperationInProgress, WorkflowDocument } from "@cogwork/contracts";
+import {
+  BranchName,
+  ParkReason,
+  type RunPlanGitOperationInProgress,
+  WorkflowDocument,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -371,14 +376,13 @@ describe("WorkflowRun", () => {
             runs: [],
             attempts: [{ outcome: "failed", reason: "branch workflow has a merge in progress" }],
             parks: [
-              {
-                _tag: "WorktreeBlocked",
+              ParkReason.cases.WorktreeBlocked.make({
                 reason: "operation-in-progress",
                 branch: "workflow",
                 path: "/worktrees/workflow",
                 operation: "merge",
                 unmergedPaths: ["packages/engine/src/workflow-run.ts"],
-              },
+              }),
             ],
           },
         );
@@ -454,7 +458,7 @@ describe("WorkflowRun", () => {
         {
           outcomes: ["retry", "retry", "completed"],
           attempts: ["failed", "failed", "failed"],
-          parks: [{ _tag: "Exhausted", reason: "git fetch origin timed out" }],
+          parks: [ParkReason.cases.Exhausted.make({ reason: "git fetch origin timed out" })],
         },
       );
     }).pipe(Effect.provide(unreachableRemoteLayer), Effect.scoped),
@@ -477,7 +481,7 @@ describe("WorkflowRun", () => {
           outcome: "completed",
           runs: [],
           attempts: ["failed"],
-          parks: [{ _tag: "Exhausted", reason: "Worktree manager is not configured" }],
+          parks: [ParkReason.cases.Exhausted.make({ reason: "Worktree manager is not configured" })],
         },
       );
     }).pipe(Effect.provide(requirements), Effect.scoped),

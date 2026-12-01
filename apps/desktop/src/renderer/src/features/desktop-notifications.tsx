@@ -2,6 +2,8 @@ import { keyOf, type WorkflowPark, type WorkflowRecord } from "@cogwork/contract
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { useUpdateEffect } from "@react-hookz/web";
 import { useRouter } from "@tanstack/react-router";
+import * as Data from "effect/Data";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useRef, useSyncExternalStore } from "react";
 
 import {
@@ -37,6 +39,8 @@ export const notificationChanges = (previous: ReadonlySet<string>, parks: readon
   };
 };
 
+const NotificationStatus = Data.taggedEnum<DesktopNotificationStatus>();
+
 interface NotificationSnapshot {
   readonly status: DesktopNotificationStatus;
   readonly navigation: string | null;
@@ -48,7 +52,7 @@ const notificationStore: {
   unsubscribeStatus: (() => void) | null;
   unsubscribeNavigation: (() => void) | null;
 } = {
-  snapshot: { status: { _tag: "inactive" }, navigation: null },
+  snapshot: { status: NotificationStatus.inactive(), navigation: null },
   listeners: new Set(),
   unsubscribeStatus: null,
   unsubscribeNavigation: null,
@@ -113,7 +117,7 @@ export function DesktopNotificationCoordinator({
   const hasSynced = useRef(false);
   const notificationSync = useRef(Promise.resolve());
   const hasEnabledWorkflow = workflows.some(({ enabled }) => enabled);
-  const parks = attention._tag === "Success" ? attention.value.parks : null;
+  const parks = AsyncResult.isSuccess(attention) ? attention.value.parks : null;
 
   useUpdateEffect(refreshAttention, [refreshAttention, activityOrdinal]);
   useUpdateEffect(() => {

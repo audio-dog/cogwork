@@ -1,6 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
@@ -82,6 +83,11 @@ const loggerLayer = Layer.unwrap(
 const testLayer = (spawn: Spawn) =>
   Layer.merge(spawnerLayer(spawn), loggerLayer).pipe(Layer.provideMerge(ResolverProbe.layer));
 
+type SystemErrorReason = Data.TaggedEnum<{
+  PermissionDenied: Omit<ConstructorParameters<typeof PlatformError.SystemError>[0], "_tag">;
+}>;
+const SystemErrorReason = Data.taggedEnum<SystemErrorReason>();
+
 const inheritedLinuxEnvironment = { PATH: "/usr/bin:/bin", SHELL: "/bin/bash" };
 
 const fallbackCases: ReadonlyArray<{ readonly name: string; readonly spawn: Spawn }> = [
@@ -89,12 +95,13 @@ const fallbackCases: ReadonlyArray<{ readonly name: string; readonly spawn: Spaw
     name: "fails to spawn",
     spawn: () =>
       Effect.fail(
-        PlatformError.systemError({
-          _tag: "PermissionDenied",
-          module: "ChildProcess",
-          method: "spawn",
-          pathOrDescriptor: "/bin/bash",
-        }),
+        PlatformError.systemError(
+          SystemErrorReason.PermissionDenied({
+            module: "ChildProcess",
+            method: "spawn",
+            pathOrDescriptor: "/bin/bash",
+          }),
+        ),
       ),
   },
   { name: "exits unsuccessfully", spawn: () => Effect.succeed(processHandle("", 1)) },

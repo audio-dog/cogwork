@@ -1,4 +1,4 @@
-import { Connection, type ConnectionItem, connectionIdOf } from "@cogwork/contracts";
+import { Connection, type ConnectionItem, ConnectionReadiness, connectionIdOf } from "@cogwork/contracts";
 import { describe, expect, it } from "vitest";
 
 import { connectionAction, connectionStatus, workspaceConnectionChoices } from "./connections-view";
@@ -6,7 +6,7 @@ import { connectionAction, connectionStatus, workspaceConnectionChoices } from "
 const item = (over: Partial<ConnectionItem>): ConnectionItem => ({
   system: "linear",
   connection: null,
-  readiness: { _tag: "NotReady", reason: "Not connected" },
+  readiness: ConnectionReadiness.cases.NotReady.make({ reason: "Not connected" }),
   ...over,
 });
 
@@ -23,7 +23,7 @@ describe("Connections view", () => {
             account: "acme",
             status: "established",
           }),
-          readiness: { _tag: "Ready" },
+          readiness: ConnectionReadiness.cases.Ready.make({}),
         }),
       ),
     ).toBe("none");
@@ -36,7 +36,7 @@ describe("Connections view", () => {
             account: "acme",
             status: "established",
           }),
-          readiness: { _tag: "Ready" },
+          readiness: ConnectionReadiness.cases.Ready.make({}),
         }),
       ),
     ).toEqual({ label: "Connected", tone: "positive" });
@@ -81,7 +81,7 @@ describe("Connections view", () => {
     });
     const ready = item({
       connection: readyConnection,
-      readiness: { _tag: "Ready" },
+      readiness: ConnectionReadiness.cases.Ready.make({}),
     });
 
     expect(

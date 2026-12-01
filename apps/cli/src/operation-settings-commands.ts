@@ -19,7 +19,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import { controlStoreFlag, currentControlStore, overSocket, socketFlag } from "./commands";
-import { makeDaemonClient } from "./rpc";
+import { DaemonClient } from "./rpc";
 import { terminalLine } from "./terminal-text";
 
 const operationSettingArgument = Argument.Literals("setting", OperationSettingName.literals);
@@ -160,7 +160,7 @@ const changeOperationSetting = Effect.fn("commands.changeOperationSetting")(
       readonly value: Option.Option<string>;
     },
   ) {
-    const client = yield* makeDaemonClient();
+    const client = yield* DaemonClient;
     const update = yield* makeOperationSettingUpdate(options, options.value);
     const context = yield* operationSettingContext(options);
     yield* client.SetOperationSetting({ updates: [update] }).pipe(

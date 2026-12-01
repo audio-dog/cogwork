@@ -1,4 +1,4 @@
-export { layer as adapterLayer, makeAdapter } from "./adapter";
+export { layer as adapterLayer } from "./adapter";
 export { makeCliCredentialSource } from "./cli-credential";
 export {
   GitHubClient,

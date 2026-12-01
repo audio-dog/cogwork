@@ -2,6 +2,7 @@ import {
   issueTrackerErrorIsPermanent,
   keyOf,
   matchWorkflowTransitions,
+  ParkReason,
   type RunId,
   WorkflowActionArtifact,
   WorkflowActionPlan,
@@ -15,10 +16,14 @@ import {
   type WorkflowNodeId,
   type WorkflowOperation,
   type WorkflowParameterValue,
+  WorkflowWorkspaceSelection,
 } from "@cogwork/contracts";
 import * as Digest from "effect/crypto/Digest";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
+import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
@@ -82,10 +87,9 @@ interface BuildInput {
 }
 
 const selectedWorkspaces = (document: WorkflowDocument, workspaces: ReadonlyArray<RegisteredWorkspace>) => {
-  const selected =
-    document.workspaces._tag === "Every"
-      ? workspaces.map(({ config }) => config.id)
-      : document.workspaces.workspaces;
+  const selected = WorkflowWorkspaceSelection.isAnyOf(["Every"])(document.workspaces)
+    ? workspaces.map(({ config }) => config.id)
+    : document.workspaces.workspaces;
   return workspaces.filter(({ config }) => selected.includes(config.id));
 };
 
@@ -103,7 +107,7 @@ const digestWorkflowActionPlan = Effect.fn("WorkflowActionPlan.digest")(function
   return yield* digest.digestHex(Digest.sha256, new TextEncoder().encode(encoded));
 });
 
-const cogworkTarget = Effect.succeed<WorkflowActionTarget>({ _tag: "Cogwork" });
+const cogworkTarget = Effect.succeed<WorkflowActionTarget>(WorkflowActionTarget.cases.Cogwork.make({}));
 
 const targetFor = (
   entry: WorkflowCatalogEntry,
@@ -244,13 +248,18 @@ const replaceStep = (
     }),
   );
 
-export type WorkflowActionPlanExecution =
-  | { readonly _tag: "Complete"; readonly handOff: WorkflowNodeId | null }
-  | { readonly _tag: "Retry" }
-  | { readonly _tag: "Replan" }
-  | { readonly _tag: "AwaitingApproval" }
-  | { readonly _tag: "HandedToYou" }
-  | { readonly _tag: "Parked" };
+export type WorkflowActionPlanExecution = Data.TaggedEnum<{
+  Complete: { readonly handOff: WorkflowNodeId | null };
+  Retry: Record<never, never>;
+  Replan: Record<never, never>;
+  AwaitingApproval: Record<never, never>;
+  HandedToYou: Record<never, never>;
+  Parked: Record<never, never>;
+}>;
+export const WorkflowActionPlanExecution = Data.taggedEnum<WorkflowActionPlanExecution>();
+
+const writeFailed = (step: string, error: string) =>
+  ParkReason.cases.WriteFailed.make({ step, error }, { disableChecks: true });
 
 interface ExecutionState {
   readonly plan: WorkflowActionPlan;
@@ -282,59 +291,58 @@ export const executeWorkflowActionPlan = Effect.fn("WorkflowActionPlan.execute")
   const hasFreshHandback =
     coordinationView.barrierAtMillis > Math.max(initial.createdAtMillis, initial.consumedHandbackAtMillis);
   const hasFailedWrite = initial.steps.some(({ status }) => status === "failed");
-  if (hasFailedWrite && !hasFreshHandback) return { _tag: "Parked" } as const;
+  if (hasFailedWrite && !hasFreshHandback) return WorkflowActionPlanExecution.Parked();
   const executingDraft = initial.steps.find(
     ({ entry, status }) => entry === "slack.draft-reply-in-slack" && status === "executing",
   );
   if (executingDraft) {
-    yield* coordination.park(admission.event.key, {
-      _tag: "DraftOutcomeUnknown",
-      step: executingDraft.entry,
-    });
+    yield* coordination.park(
+      admission.event.key,
+      ParkReason.cases.DraftOutcomeUnknown.make({ step: executingDraft.entry }),
+    );
     const plan = replaceStep(initial, executingDraft, { status: "failed" });
     yield* store.save(plan);
-    return { _tag: "Parked" } as const;
+    return WorkflowActionPlanExecution.Parked();
   }
   const handedToPerson = initial.steps.some(
     ({ entry, status }) => entry === "cogwork.hand-to-me" && status === "completed",
   );
   if (handedToPerson && hasFreshHandback) {
     yield* store.remove(initial.item, initial.workflow, initial.attempt);
-    return { _tag: "Replan" } as const;
+    return WorkflowActionPlanExecution.Replan();
   }
   const lacksWorkspace = initial.steps.some(
-    ({ target, status }) => target._tag === "NoWorkspace" && status === "pending",
+    ({ target, status }) => WorkflowActionTarget.isAnyOf(["NoWorkspace"])(target) && status === "pending",
   );
   if (lacksWorkspace) {
     if (handbackAfterPlan) {
       yield* store.remove(initial.item, initial.workflow, initial.attempt);
-      return { _tag: "Replan" } as const;
+      return WorkflowActionPlanExecution.Replan();
     }
-    yield* coordination.park(admission.event.key, {
-      _tag: "NoWorkspaceRecognized",
-      plan: yield* planPreview(initial),
-    });
-    return { _tag: "Parked" } as const;
+    yield* coordination.park(
+      admission.event.key,
+      ParkReason.cases.NoWorkspaceRecognized.make({ plan: yield* planPreview(initial) }),
+    );
+    return WorkflowActionPlanExecution.Parked();
   }
   const waiting = initial.steps.find(
     ({ entry, status }) => entry === "cogwork.wait-for-approval" && status === "pending",
   );
   if (waiting && handbackAfterPlan) {
     yield* store.remove(initial.item, initial.workflow, initial.attempt);
-    return { _tag: "Replan" } as const;
+    return WorkflowActionPlanExecution.Replan();
   }
   if (waiting) {
     yield* coordination.park(
       admission.event.key,
-      {
-        _tag: "AwaitingApproval",
+      ParkReason.cases.AwaitingApproval.make({
         plan: initial.attempt,
         digest: initial.digest,
         revision: initial.revision,
-      },
+      }),
       { workflow: initial.workflow, operation: initial.operation },
     );
-    return { _tag: "AwaitingApproval" } as const;
+    return WorkflowActionPlanExecution.AwaitingApproval();
   }
   const planForParking = (plan: WorkflowActionPlan) =>
     hasFailedWrite
@@ -356,12 +364,8 @@ export const executeWorkflowActionPlan = Effect.fn("WorkflowActionPlan.execute")
             replaceStep(state.plan, step, { failures: step.failures + 1, status: "failed" }),
           );
           yield* store.save(plan);
-          yield* coordination.park(admission.event.key, {
-            _tag: "WriteFailed",
-            step: step.entry,
-            error: error.message,
-          });
-          return { plan, result: { _tag: "Parked" } } satisfies ExecutionState;
+          yield* coordination.park(admission.event.key, writeFailed(step.entry, error.message));
+          return { plan, result: WorkflowActionPlanExecution.Parked() } satisfies ExecutionState;
         }
         const executingPlan =
           step.entry === "slack.draft-reply-in-slack"
@@ -388,7 +392,7 @@ export const executeWorkflowActionPlan = Effect.fn("WorkflowActionPlan.execute")
           observationStore,
         };
         const result = yield* Effect.result(executor(context).pipe(Effect.tap(recordArtifact)));
-        if (result._tag === "Success") {
+        if (Result.isSuccess(result)) {
           const plan = replaceStep(executingPlan, executingStep, {
             status: "completed",
             artifact: result.success,
@@ -397,18 +401,19 @@ export const executeWorkflowActionPlan = Effect.fn("WorkflowActionPlan.execute")
           return initialExecutionState(plan);
         }
         const error = result.failure;
-        if (error._tag === "SlackWriteError" && error.reason === "draft-outcome-unknown") {
-          yield* coordination.park(admission.event.key, {
-            _tag: "DraftOutcomeUnknown",
-            step: executingStep.entry,
-          });
+        if (Predicate.isTagged(error, "SlackWriteError") && error.reason === "draft-outcome-unknown") {
+          yield* coordination.park(
+            admission.event.key,
+            ParkReason.cases.DraftOutcomeUnknown.make({ step: executingStep.entry }),
+          );
           const plan = replaceStep(executingPlan, executingStep, { status: "failed" });
           yield* store.save(plan);
-          return { plan, result: { _tag: "Parked" } } satisfies ExecutionState;
+          return { plan, result: WorkflowActionPlanExecution.Parked() } satisfies ExecutionState;
         }
         const failures = executingStep.failures + 1;
-        const permanent =
-          error._tag === "IssueTrackerError" ? issueTrackerErrorIsPermanent(error) : !error.retryable;
+        const permanent = Predicate.isTagged(error, "IssueTrackerError")
+          ? issueTrackerErrorIsPermanent(error)
+          : !error.retryable;
         const parked = permanent || failures >= 3;
         const updated = replaceStep(executingPlan, executingStep, {
           failures,
@@ -417,14 +422,10 @@ export const executeWorkflowActionPlan = Effect.fn("WorkflowActionPlan.execute")
         const plan = parked ? planForParking(updated) : updated;
         yield* store.save(plan);
         if (!parked) {
-          return { plan, result: { _tag: "Retry" } } satisfies ExecutionState;
+          return { plan, result: WorkflowActionPlanExecution.Retry() } satisfies ExecutionState;
         }
-        yield* coordination.park(admission.event.key, {
-          _tag: "WriteFailed",
-          step: step.entry,
-          error: error.message,
-        });
-        return { plan, result: { _tag: "Parked" } } satisfies ExecutionState;
+        yield* coordination.park(admission.event.key, writeFailed(step.entry, error.message));
+        return { plan, result: WorkflowActionPlanExecution.Parked() } satisfies ExecutionState;
       }),
   );
   if (state.result !== null) return state.result;
@@ -435,10 +436,10 @@ export const executeWorkflowActionPlan = Effect.fn("WorkflowActionPlan.execute")
     ({ entry, status }) => entry === "cogwork.stop" && status === "completed",
   );
   if (hasHandToMe) {
-    yield* coordination.park(admission.event.key, { _tag: "HandedToYou" });
-    return { _tag: "HandedToYou" } as const;
+    yield* coordination.park(admission.event.key, ParkReason.cases.HandedToYou.make({}));
+    return WorkflowActionPlanExecution.HandedToYou();
   }
   yield* store.remove(state.plan.item, state.plan.workflow, state.plan.attempt);
   const clearsHandOff = stopped;
-  return { _tag: "Complete", handOff: clearsHandOff ? null : state.plan.handOff } as const;
+  return WorkflowActionPlanExecution.Complete({ handOff: clearsHandOff ? null : state.plan.handOff });
 });

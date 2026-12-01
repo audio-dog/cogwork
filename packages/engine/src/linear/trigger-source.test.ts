@@ -5,6 +5,7 @@ import {
   WorkflowId,
   WorkflowNodeId,
   WorkItemId,
+  WorkItemRef,
   WorkspaceConfig,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -17,15 +18,15 @@ import * as TestClock from "effect/testing/TestClock";
 import { vi } from "vitest";
 
 import type { RegisteredWorkspace, RegistryState } from "../projector";
-import { makeTrackerTriggerSource } from "../tracker-trigger-source";
+import { trackerTriggerSourceOf } from "../tracker-trigger-source";
 import { matchTriggerEvent } from "../trigger-observation-subscriptions";
 import { Recheck, type TriggerEvent, type TriggerSubscription } from "../trigger-source";
 import { workflowOptionsOf } from "../workflow-options";
 import { LinearClient, type LinearClientService } from "./client";
-import { makeIssueReads } from "./host";
+import { issueReadsOf } from "./host";
 
 const linearTrackerInstance = (client: LinearClientService, registry: Effect.Effect<RegistryState>) =>
-  makeTrackerTriggerSource("linear", makeIssueReads(client), registry, null);
+  trackerTriggerSourceOf("linear", issueReadsOf(client), registry, null);
 
 const workspaceId = WorkspaceId.make("linear-workspace");
 const workspace: RegisteredWorkspace = {
@@ -197,11 +198,11 @@ it.effect("matches open issues only, and a not-blocked filter only unblocked iss
       [...events].filter((event) => matchTriggerEvent([selected], event).length > 0).map(({ key }) => key);
 
     assert.deepStrictEqual(admitted(labelled), [
-      { _tag: "Issue", workspace: workspaceId, id: firstIssueId },
-      { _tag: "Issue", workspace: workspaceId, id: secondIssueId },
+      WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
+      WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }),
     ]);
     assert.deepStrictEqual(admitted(unblocked), [
-      { _tag: "Issue", workspace: workspaceId, id: firstIssueId },
+      WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
     ]);
   }).pipe(
     Effect.provide(
@@ -236,7 +237,7 @@ it.effect("reads every open issue with a filtered Trigger's label, so an unblock
 
     assert.deepStrictEqual(
       [...events].map(({ key }) => key),
-      [{ _tag: "Issue", workspace: workspaceId, id: firstIssueId }],
+      [WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId })],
     );
     assert.strictEqual(observeLabelledIssues.mock.calls[0]?.[1], "needs-triage");
   }).pipe(
@@ -318,9 +319,9 @@ it.effect("reads a failed Linear issue again and admits the unchanged issue on t
     yield* Fiber.interrupt(observing);
 
     assert.deepStrictEqual(admitted, [
-      { _tag: "Issue", workspace: workspaceId, id: secondIssueId },
-      { _tag: "Issue", workspace: workspaceId, id: firstIssueId },
-      { _tag: "Issue", workspace: workspaceId, id: secondIssueId },
+      WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }),
+      WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
+      WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }),
     ]);
   }).pipe(
     Effect.provide(

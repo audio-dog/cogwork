@@ -1,10 +1,11 @@
-import type {
-  MachineReadiness,
-  WorkflowCatalogKey,
-  WorkflowId,
-  WorkflowOption,
-  WorkflowRecord,
-  WorkspaceId,
+import {
+  type MachineReadiness,
+  type WorkflowCatalogKey,
+  type WorkflowId,
+  type WorkflowOption,
+  type WorkflowRecord,
+  WorkflowWorkspaceSelection,
+  type WorkspaceId,
 } from "@cogwork/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import * as Effect from "effect/Effect";
@@ -42,7 +43,7 @@ export type ListWorkflowOptions = (
   workspaces: ReadonlyArray<WorkspaceId>,
 ) => Effect.Effect<ReadonlyArray<WorkflowOption>, WorkingCopyDaemonError>;
 
-export const makeWorkingCopiesClient = Effect.fn("WorkingCopies.client")(function* (
+export const openWorkingCopiesClient = Effect.fn("WorkingCopies.client")(function* (
   listOptions: ListWorkflowOptions,
 ) {
   const copies = yield* WorkingCopies;
@@ -58,14 +59,14 @@ export const makeWorkingCopiesClient = Effect.fn("WorkingCopies.client")(functio
   };
 });
 
-export type WorkingCopiesClient = Effect.Success<ReturnType<typeof makeWorkingCopiesClient>>;
+export type WorkingCopiesClient = Effect.Success<ReturnType<typeof openWorkingCopiesClient>>;
 
 export const workingCopiesAtom = Atom.keepAlive(
   DaemonAtomRpc.runtime.atom(
     Effect.gen(function* () {
       const rpc = yield* DaemonAtomRpc;
       const services = yield* Layer.build(workingCopiesLayer.pipe(Layer.provide(workingCopyDaemonLayer)));
-      return yield* makeWorkingCopiesClient((entry, parameter, workspaces) =>
+      return yield* openWorkingCopiesClient((entry, parameter, workspaces) =>
         boundDaemonCall(rpc("ListWorkflowOptions", { entry, parameter, workspaces })),
       ).pipe(Effect.provideContext(services));
     }),
@@ -134,7 +135,7 @@ const reportUnlessRefused = (error: unknown) => {
 };
 
 const workspaceIds = (workflow: WorkflowRecord, machine: MachineReadiness | null) =>
-  workflow.workingCopy.workspaces._tag === "Listed"
+  WorkflowWorkspaceSelection.guards.Listed(workflow.workingCopy.workspaces)
     ? workflow.workingCopy.workspaces.workspaces
     : (machine?.workspaces.map(({ id }) => id) ?? []);
 

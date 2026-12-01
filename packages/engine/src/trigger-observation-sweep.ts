@@ -1,5 +1,7 @@
 import { keyOf, type WorkflowDocument } from "@cogwork/contracts";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
 
 import { sweepKey } from "./clock-source";
 import { Coordination } from "./coordination";
@@ -38,7 +40,11 @@ const sweepFailure = (error: unknown) =>
     message: error instanceof Error ? error.message : String(error),
   });
 
-export const makeSweepReadPort = Effect.gen(function* () {
+export class SweepReadPort extends Context.Service<SweepReadPort, TriggerReadPort>()(
+  "@cogwork/engine/trigger-observation-sweep/SweepReadPort",
+) {}
+
+export const make = Effect.gen(function* () {
   const workflows = yield* Workflows;
   const coordination = yield* Coordination;
   const store = yield* TriggerObservationStore;
@@ -194,3 +200,5 @@ export const makeSweepReadPort = Effect.gen(function* () {
   };
   return sweepReadPort;
 });
+
+export const layer = Layer.effect(SweepReadPort, make);

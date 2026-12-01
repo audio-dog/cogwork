@@ -15,7 +15,7 @@ import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorkflowNotifications } from "./workflow-notification";
 import { WorktreeManager } from "./worktree";
 
-export const makeWorkflowRunExecutionContext = Effect.fn("WorkflowRun.makeExecutionContext")(function* () {
+export const make = Effect.fn("WorkflowRun.makeExecutionContext")(function* () {
   const coordination = yield* Coordination;
   const ledger = yield* RunLedger;
   const notifications = yield* WorkflowNotifications;

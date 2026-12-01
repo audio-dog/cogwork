@@ -1,6 +1,7 @@
 import {
   WorkflowCatalogEntry,
   WorkflowCatalogKey,
+  WorkflowEdit,
   WorkflowNodeId,
   WorkflowOperation,
 } from "@cogwork/contracts";
@@ -52,14 +53,13 @@ describe("outcomeEdits", () => {
     expect(
       outcomeEdits.addAction(operation, answer, { entry: openPullRequest.key, parameters: [] }, entries),
     ).toEqual([
-      { _tag: "AddTransition", operation: operation.id, when: answer },
-      {
-        _tag: "SetTransitionActions",
+      WorkflowEdit.cases.AddTransition.make({ operation: operation.id, when: answer }),
+      WorkflowEdit.cases.SetTransitionActions.make({
         operation: operation.id,
         when: answer,
         actions: [{ entry: openPullRequest.key, parameters: [] }],
-      },
-      { _tag: "SetPermissionProfile", operation: operation.id, profile: "full" },
+      }),
+      WorkflowEdit.cases.SetPermissionProfile.make({ operation: operation.id, profile: "full" }),
     ]);
   });
 
@@ -91,8 +91,8 @@ describe("outcomeEdits", () => {
       transitions: [{ when: [], actions: [{ entry: openPullRequest.key, parameters: [] }], handOff: null }],
     });
     expect(outcomeEdits.removeAction(full, [], 0, entries)).toEqual([
-      { _tag: "SetTransitionActions", operation: full.id, when: [], actions: [] },
-      { _tag: "SetPermissionProfile", operation: full.id, profile: "read-only" },
+      WorkflowEdit.cases.SetTransitionActions.make({ operation: full.id, when: [], actions: [] }),
+      WorkflowEdit.cases.SetPermissionProfile.make({ operation: full.id, profile: "read-only" }),
     ]);
   });
 });

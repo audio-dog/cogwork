@@ -1,7 +1,7 @@
 import {
   keyOf,
   WorkflowActionArtifact,
-  type WorkflowActionTarget,
+  WorkflowActionTarget,
   type WorkflowCatalogEntry,
   WorkflowCatalogKey,
   WorkflowNotificationId,
@@ -38,7 +38,7 @@ const cogworkRow = (key: string, name: string, agentInputs: ReadonlyArray<string
     emits: [],
   }) satisfies WorkflowCatalogEntry;
 
-const cogworkTarget = () => Effect.succeed<WorkflowActionTarget>({ _tag: "Cogwork" });
+const cogworkTarget = () => Effect.succeed<WorkflowActionTarget>(WorkflowActionTarget.cases.Cogwork.make({}));
 
 const cogworkEntry = (
   row: WorkflowCatalogEntry,

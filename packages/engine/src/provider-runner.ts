@@ -47,13 +47,13 @@ import { SessionStore } from "./session-store";
 import {
   availableSubagents,
   levelModel,
-  makeSubagentFeed,
+  openSubagentFeed,
   mergeSubagentFeed,
   modelLevelRunner,
   subagentProjection,
 } from "./subagent-runner";
 import {
-  makeOwnedToolSet,
+  ownedToolSetOf,
   mergeFileDiffFeed,
   openWorktreeSandbox,
   resolveBaseSha,
@@ -240,7 +240,7 @@ export const providerRunner = (options: ProviderRunnerOptions): HarnessRunner =>
             Effect.mapError((error) => launchError(true, error.message)),
           );
           const runPromise = yield* FiberSet.makeRuntimePromise<HttpClient.HttpClient>();
-          const toolSet = makeOwnedToolSet(sandbox, runPromise, request.access.policy);
+          const toolSet = ownedToolSetOf(sandbox, runPromise, request.access.policy);
           const toolsByName: ReadonlyMap<string, AnyTool> = new Map(Object.entries(toolSet));
           const tools = plan.tools.flatMap((name) => {
             const tool = toolsByName.get(name);
@@ -279,7 +279,7 @@ export const providerRunner = (options: ProviderRunnerOptions): HarnessRunner =>
           );
           const agentLoopStrategy = maxIterations(defaultLoopBudget(plan.harness.profile));
           const runner = modelLevelRunner(levels, reference, (model) => childAdapters.get(model) ?? adapter);
-          const feed = yield* makeSubagentFeed;
+          const feed = yield* openSubagentFeed;
           const projection = subagentProjection(
             subagents,
             { runId: plan.id, threadId: session, tools: [...tools, ...engineTools] },

@@ -13,11 +13,11 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import type { RegisteredWorkspace, RegistryState } from "../projector";
-import { makeTrackerTriggerSource } from "../tracker-trigger-source";
+import { trackerTriggerSourceOf } from "../tracker-trigger-source";
 import type { TriggerSubscription } from "../trigger-source";
 import type { WorkflowArtifactStoreService } from "../workflow-artifact-store";
 import { GitHubClient, type GitHubClientService, type GitHubRepoRef, type RawPull } from "./client";
-import { makeIssueReads } from "./host";
+import { issueReadsOf } from "./host";
 
 export const issueHasLabelKey = WorkflowCatalogKey.make("github.issue-has-label");
 export const newIssueCommentKey = WorkflowCatalogKey.make("github.new-comment-from-person");
@@ -25,7 +25,7 @@ export const githubTrackerInstance = (
   client: GitHubClientService,
   registry: Effect.Effect<RegistryState>,
   artifacts: WorkflowArtifactStoreService | null = null,
-) => makeTrackerTriggerSource("github", makeIssueReads(client), registry, artifacts);
+) => trackerTriggerSourceOf("github", issueReadsOf(client), registry, artifacts);
 
 export const workspaceId = WorkspaceId.make("github-workspace");
 export const workspace: RegisteredWorkspace = {

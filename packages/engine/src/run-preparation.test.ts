@@ -1,5 +1,6 @@
 import {
   BranchName,
+  Cause,
   type HandbackRecord,
   HarnessName,
   NeedIdentity,
@@ -7,6 +8,7 @@ import {
   SessionId,
   WorkflowOperation,
   WorkItemId,
+  WorkItemRef,
   WorkspaceConfig,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -65,9 +67,9 @@ const operation = Schema.decodeEffect(WorkflowOperation)({
 
 const admission = Schema.decodeEffect(TriggerAdmission)({
   event: {
-    key: { _tag: "Issue", workspace: "cogwork", id: "#42" },
+    key: WorkItemRef.cases.Issue.make({ workspace: WorkspaceId.make("cogwork"), id: WorkItemId.make("#42") }),
     revision: "r1",
-    cause: { _tag: "Unknown" },
+    cause: Cause.cases.Unknown.make({}),
     atMillis: 5_000,
     entry: "github.issue-labeled",
     workspace: "cogwork",

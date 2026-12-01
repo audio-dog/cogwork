@@ -15,6 +15,7 @@ import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import { assert, describe, it, layer } from "@effect/vitest";
 import { localProcessSandbox } from "@tanstack/ai-sandbox-local-process";
 import * as Config from "effect/Config";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Redacted from "effect/Redacted";
@@ -37,6 +38,9 @@ import {
   sessionStore,
   withCursorEnvironment,
 } from "./harness-fixtures";
+
+type TriageResult = Data.TaggedEnum<{ triage: { readonly role: string; readonly proposal: string } }>;
+const TriageResult = Data.taggedEnum<TriageResult>();
 
 const grantedGhTokenSha256 = "ea77fda7312a3386923dc2fecea0db0469fc6e215d90d714dfa3009b2d090624";
 
@@ -243,11 +247,13 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
           Array.from(events).find((event) => event.type === "RUN_STARTED"),
           { runId: "run-cursor-test", threadId: freshSessionId },
         );
-        assert.deepStrictEqual(structured?.value.object, {
-          _tag: "triage",
-          role: "ready-for-agent",
-          proposal: "Verified and ready.",
-        });
+        assert.deepStrictEqual(
+          structured?.value.object,
+          TriageResult.triage({
+            role: "ready-for-agent",
+            proposal: "Verified and ready.",
+          }),
+        );
         assert.strictEqual(finished?.type, "RUN_FINISHED");
         assert.isDefined(finished);
         assert.isTrue(agUiUsage(finished)?.estimated);

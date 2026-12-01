@@ -1,3 +1,4 @@
+import { ProcessProfileCapture } from "@cogwork/process-diagnostics";
 import { assert, it } from "@effect/vitest";
 import { Effect, SubscriptionRef } from "effect";
 import { afterEach, vi } from "vitest";
@@ -178,7 +179,7 @@ it.effect("captures profiles from the main process and owned daemon", () =>
     if (!captureMain) throw new Error("Process profile handler was not registered");
 
     assert.strictEqual(
-      yield* invoke(captureMain, { sender }, { _tag: "MainHeapSnapshot" }),
+      yield* invoke(captureMain, { sender }, ProcessProfileCapture.cases.MainHeapSnapshot.make({})),
       "/diagnostics/main.heapsnapshot",
     );
 
@@ -189,7 +190,7 @@ it.effect("captures profiles from the main process and owned daemon", () =>
     const captureEngine = ipc.handlers.get(IpcChannel.captureProcessProfile);
     if (!captureEngine) throw new Error("Process profile handler was not registered");
     assert.strictEqual(
-      yield* invoke(captureEngine, { sender }, { _tag: "DaemonHeapSnapshot" }),
+      yield* invoke(captureEngine, { sender }, ProcessProfileCapture.cases.DaemonHeapSnapshot.make({})),
       "/diagnostics/engine.heapsnapshot",
     );
   }),
@@ -210,9 +211,9 @@ it.effect("rejects rapid repeated profile captures", () =>
     const capture = ipc.handlers.get(IpcChannel.captureProcessProfile);
     if (!capture) throw new Error("Process profile handler was not registered");
 
-    yield* invoke(capture, { sender }, { _tag: "MainHeapSnapshot" });
+    yield* invoke(capture, { sender }, ProcessProfileCapture.cases.MainHeapSnapshot.make({}));
     assert.include(
-      yield* rejectionMessage(capture({ sender }, { _tag: "MainHeapSnapshot" })),
+      yield* rejectionMessage(capture({ sender }, ProcessProfileCapture.cases.MainHeapSnapshot.make({}))),
       "Wait before starting another process profile",
     );
   }),
@@ -235,11 +236,11 @@ it.effect("allows an immediate retry after a rejected profile capture", () =>
     if (!capture) throw new Error("Process profile handler was not registered");
 
     assert.include(
-      yield* rejectionMessage(capture({ sender }, { _tag: "MainHeapSnapshot" })),
+      yield* rejectionMessage(capture({ sender }, ProcessProfileCapture.cases.MainHeapSnapshot.make({}))),
       "Profiling is disabled",
     );
     assert.strictEqual(
-      yield* invoke(capture, { sender }, { _tag: "MainHeapSnapshot" }),
+      yield* invoke(capture, { sender }, ProcessProfileCapture.cases.MainHeapSnapshot.make({})),
       "/diagnostics/main.heapsnapshot",
     );
   }),
@@ -262,7 +263,7 @@ it.effect("rejects diagnostics from an untrusted renderer", () =>
     if (!capture) throw new Error("Process profile handler was not registered");
 
     assert.include(
-      yield* rejectionMessage(capture({ sender }, { _tag: "MainHeapSnapshot" })),
+      yield* rejectionMessage(capture({ sender }, ProcessProfileCapture.cases.MainHeapSnapshot.make({}))),
       "Diagnostics are unavailable from this renderer",
     );
   }),

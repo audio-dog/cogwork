@@ -1,4 +1,9 @@
-import { WorkflowCatalogKey, WorkflowNodeId, WorkflowTemplate } from "@cogwork/contracts";
+import {
+  WorkflowCatalogKey,
+  WorkflowNodeId,
+  WorkflowTemplate,
+  WorkflowWorkspaceSelection,
+} from "@cogwork/contracts";
 
 import { registeredActionRowsFor } from "./workflow-action-registry";
 import type { IssueTrackerApp } from "./workflow-actions-issue";
@@ -44,7 +49,7 @@ const stalenessSweepTemplate = (system: "github" | "linear") => {
     description: "Review parked issues and keep, retire, or refresh each one.",
     document: {
       name: `${tracker} staleness sweep`,
-      workspaces: { _tag: "Every" },
+      workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
       triggers: [
         {
           id: nodeId("sweep"),
@@ -128,7 +133,7 @@ const granolaIssueTemplate = (system: "github" | "linear") => {
     description: `Turn commitments from a completed Granola note into ${tracker} issues or comments.`,
     document: {
       name: `Granola → ${tracker} Issue`,
-      workspaces: { _tag: "Every" },
+      workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
       triggers: [
         {
           id: nodeId("note-generated"),
@@ -222,7 +227,7 @@ const codingPipelineTemplate = (system: "github" | "linear") => {
     description: `Triage ${tracker} issues, implement ready work, and follow up on pull requests.`,
     document: {
       name: `${tracker} coding pipeline`,
-      workspaces: { _tag: "Every" },
+      workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
       triggers: [
         {
           id: nodeId("needs-triage"),

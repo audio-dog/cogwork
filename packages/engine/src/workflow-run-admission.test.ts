@@ -1,4 +1,4 @@
-import { keyOf, WorkflowActionPlan, WorkflowDocument } from "@cogwork/contracts";
+import { keyOf, ParkReason, WorkflowActionPlan, WorkflowDocument } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
@@ -7,7 +7,7 @@ import * as Stream from "effect/Stream";
 import { HarnessError } from "./harness";
 import { RunLedger } from "./run-ledger";
 import type { TriggerAdmission } from "./trigger-observation-admission";
-import { Recheck } from "./trigger-source";
+import { Recheck, TriggerEventPayload } from "./trigger-source";
 import type { WorkflowsService } from "./workflow";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { admission, granolaAdmission } from "./workflow-run-admissions-fixtures";
@@ -52,7 +52,9 @@ describe("WorkflowRun", () => {
         ...granolaAdmission,
         event: {
           ...granolaAdmission.event,
-          payload: { _tag: "GranolaNoteRejected", reason: "Granola note has no transcript" },
+          payload: TriggerEventPayload.cases.GranolaNoteRejected.make({
+            reason: "Granola note has no transcript",
+          }),
         },
       };
       const { runner, coordination, observationStore } = yield* testProgram([]);
@@ -60,11 +62,13 @@ describe("WorkflowRun", () => {
       yield* runner.execute(rejected);
 
       assert.deepStrictEqual(yield* (yield* RunLedger).listRuns(10), []);
-      assert.deepStrictEqual((yield* Ref.get(coordination.parks)).at(-1)?.reason, {
-        _tag: "PlanRejected",
-        reason: "Granola note has no transcript",
-        entry: granolaAdmission.event.entry,
-      });
+      assert.deepStrictEqual(
+        (yield* Ref.get(coordination.parks)).at(-1)?.reason,
+        ParkReason.cases.PlanRejected.make({
+          reason: "Granola note has no transcript",
+          entry: granolaAdmission.event.entry,
+        }),
+      );
       assert.strictEqual(yield* coordination.processed, rejected.event.revision);
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
@@ -75,7 +79,9 @@ describe("WorkflowRun", () => {
         ...granolaAdmission,
         event: {
           ...granolaAdmission.event,
-          payload: { _tag: "GranolaNoteRejected", reason: "Granola note has no transcript" },
+          payload: TriggerEventPayload.cases.GranolaNoteRejected.make({
+            reason: "Granola note has no transcript",
+          }),
         },
       };
       const { runner } = yield* testProgram([]);
@@ -97,7 +103,7 @@ describe("WorkflowRun", () => {
       assert.strictEqual(yield* coordination.processed, admission.event.revision);
       assert.deepStrictEqual(
         (yield* observationStore.processed).map(({ event }) => event.payload),
-        [{ _tag: "NoLongerMatches", reason: "Issue #1 is closed" }],
+        [TriggerEventPayload.cases.NoLongerMatches.make({ reason: "Issue #1 is closed" })],
       );
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );

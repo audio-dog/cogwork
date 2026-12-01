@@ -1,12 +1,21 @@
 import { defineConfig } from "oxlint";
 
+import c01 from "./configs/lint/areas/c-01.ts";
 import c02 from "./configs/lint/areas/c-02.ts";
+import c03 from "./configs/lint/areas/c-03.ts";
+import c04 from "./configs/lint/areas/c-04.ts";
 import c05 from "./configs/lint/areas/c-05.ts";
 import c06 from "./configs/lint/areas/c-06.ts";
 import c07 from "./configs/lint/areas/c-07.ts";
+import c08 from "./configs/lint/areas/c-08.ts";
+import c09 from "./configs/lint/areas/c-09.ts";
+import c10 from "./configs/lint/areas/c-10.ts";
 import c11 from "./configs/lint/areas/c-11.ts";
 import c12 from "./configs/lint/areas/c-12.ts";
+import c13 from "./configs/lint/areas/c-13.ts";
+import e20 from "./configs/lint/areas/e-20.ts";
 import e34 from "./configs/lint/areas/e-34.ts";
+import e40 from "./configs/lint/areas/e-40.ts";
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
 import effect from "./configs/lint/oxlint/effect.ts";
 import shekohex from "./configs/lint/oxlint/shekohex.ts";
@@ -97,12 +106,21 @@ export default defineConfig({
         "unicorn/filename-case": "off",
       },
     },
+    c01,
     c02,
+    c03,
+    c04,
     c05,
     c06,
     c07,
+    c08,
+    c10,
+    c09,
     c11,
     c12,
+    c13,
+    e20,
     e34,
+    e40,
   ],
 });

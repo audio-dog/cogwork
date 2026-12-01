@@ -10,6 +10,7 @@ import {
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 
 import { Coordination } from "./coordination";
 import { RunLedger } from "./run-ledger";
@@ -122,7 +123,7 @@ export const make = Effect.gen(function* () {
                   operation: admission.subscription.operation,
                 };
                 const gate = view.gate(operation, admission.event.revision);
-                if (gate._tag !== "Parked") return null;
+                if (!Predicate.isTagged(gate, "Parked")) return null;
                 const item = keyOf(admission.event.key);
                 const plan = plans
                   .filter((candidate) => candidate.item === item && candidate.workflow === operation.workflow)
@@ -168,7 +169,7 @@ export const make = Effect.gen(function* () {
                   .filter(({ workflow }) => workflow === id)
                   .flatMap(({ steps, createdAtMillis }) =>
                     steps
-                      .filter(({ target }) => target._tag === "NoWorkspace")
+                      .filter(({ target }) => Predicate.isTagged(target, "NoWorkspace"))
                       .map(({ entry }) => ({
                         summary: entry,
                         reason: "No Workspace was recognized",

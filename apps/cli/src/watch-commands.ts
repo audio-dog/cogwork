@@ -23,7 +23,7 @@ import { SocketErrorReason } from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 
 import { overSocket, socketFlag } from "./commands";
-import { type DaemonRpcTimeout, makeDaemonClient } from "./rpc";
+import { type DaemonRpcTimeout, DaemonClient } from "./rpc";
 import { flushWatch, initialWatchState, renderBoard, stepWatch } from "./watch";
 
 const watchIdFlag = Flag.String("id").pipe(
@@ -108,7 +108,7 @@ const runWatch = Effect.fn("commands.runWatch")(
     readonly id: Option.Option<string>;
     readonly workItem: Option.Option<string>;
   }) {
-    const client = yield* makeDaemonClient();
+    const client = yield* DaemonClient;
     if (Option.isNone(options.id) && Option.isNone(options.workItem)) {
       return yield* watchOverview(client.WatchEvents());
     }

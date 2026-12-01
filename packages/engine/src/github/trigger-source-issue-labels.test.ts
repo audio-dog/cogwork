@@ -1,4 +1,4 @@
-import { keyOf, LineageId, RunId, WorkflowActionOrigin } from "@cogwork/contracts";
+import { Cause, keyOf, LineageId, RunId, WorkflowActionOrigin, WorkItemRef } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -152,11 +152,11 @@ describe("GitHub Trigger sources", () => {
         [...events].filter((event) => matchTriggerEvent([selected], event).length > 0).map(({ key }) => key);
 
       assert.deepStrictEqual(admitted(labelled), [
-        { _tag: "Issue", workspace: workspaceId, id: firstIssueId },
-        { _tag: "Issue", workspace: workspaceId, id: secondIssueId },
+        WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
+        WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }),
       ]);
       assert.deepStrictEqual(admitted(unblocked), [
-        { _tag: "Issue", workspace: workspaceId, id: firstIssueId },
+        WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
       ]);
     }).pipe(
       Effect.provide(
@@ -194,12 +194,12 @@ describe("GitHub Trigger sources", () => {
       assert.deepStrictEqual(
         [...events].map(({ key, failureReasons }) => [key, failureReasons]),
         [
-          [{ _tag: "Issue", workspace: workspaceId, id: firstIssueId }, []],
+          [WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }), []],
           [
-            { _tag: "Issue", workspace: workspaceId, id: secondIssueId },
+            WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }),
             [{ filter: issueNotBlockedKey, reason: "blocked by #1050, #1051" }],
           ],
-          [{ _tag: "Issue", workspace: workspaceId, id: thirdIssueId }, []],
+          [WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: thirdIssueId }), []],
         ],
       );
       assert.deepStrictEqual(
@@ -235,7 +235,7 @@ describe("GitHub Trigger sources", () => {
 
       assert.deepStrictEqual(
         [...events].map(({ key }) => key),
-        [{ _tag: "Issue", workspace: workspaceId, id: firstIssueId }],
+        [WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId })],
       );
       assert.deepStrictEqual(listIssues.mock.calls.at(-1)?.[1], { state: "open", label: "needs-triage" });
     }).pipe(
@@ -320,7 +320,7 @@ describe("GitHub Trigger sources", () => {
     Effect.gen(function* () {
       const inherited = { root: LineageId.make("issue:root"), parent: null, hop: 4 } as const;
       const origin = WorkflowActionOrigin.make({
-        item: keyOf({ _tag: "Issue", workspace: workspaceId, id: firstIssueId }),
+        item: keyOf(WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId })),
         workflow,
         attempt: RunId.make("creating-run"),
         writeKey: "create-issue",
@@ -337,11 +337,13 @@ describe("GitHub Trigger sources", () => {
         .observe([subscription("github.issue-has-label", "label", [{ id: "label", value: "needs-triage" }])])
         .pipe(Stream.take(1), Stream.runCollect);
 
-      assert.deepStrictEqual(event?.cause, {
-        _tag: "Cogwork",
-        origin: origin.item,
-        lineage: inherited,
-      });
+      assert.deepStrictEqual(
+        event?.cause,
+        Cause.cases.Cogwork.make({
+          origin: origin.item,
+          lineage: inherited,
+        }),
+      );
     }).pipe(
       Effect.provide(
         Layer.mock(GitHubClient, {
@@ -368,8 +370,8 @@ describe("GitHub Trigger sources", () => {
       assert.deepStrictEqual(
         Array.from(events, (event) => [event.key, event.priority]),
         [
-          [{ _tag: "Issue", workspace: workspaceId, id: firstIssueId }, "urgent"],
-          [{ _tag: "Issue", workspace: workspaceId, id: secondIssueId }, "medium"],
+          [WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }), "urgent"],
+          [WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }), "medium"],
         ],
       );
     }).pipe(

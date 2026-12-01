@@ -67,14 +67,18 @@ describe("createCursorModelCatalog", () => {
     const { catalog, opaqueModelIds } = createCursorModelCatalog(output, "test");
 
     assert.deepStrictEqual(opaqueModelIds, ["auto", "future-high"]);
-    assert.deepStrictEqual(cursorNativeModelId(catalog, "future-high", {}), {
-      _tag: "Success",
-      value: "future-high",
-    });
-    assert.deepStrictEqual(cursorModelSelectionFromNativeId(catalog, "future-high"), {
-      _tag: "Success",
-      value: { model: "future-high", options: {} },
-    });
+    assert.deepStrictEqual(
+      cursorNativeModelId(catalog, "future-high", {}),
+      CursorNativeModelIdResult.Success({
+        value: "future-high",
+      }),
+    );
+    assert.deepStrictEqual(
+      cursorModelSelectionFromNativeId(catalog, "future-high"),
+      CursorModelSelectionResult.Success({
+        value: { model: "future-high", options: {} },
+      }),
+    );
   });
 
   it("uses the CLI default entry for descriptor defaults", () => {
@@ -82,24 +86,30 @@ describe("createCursorModelCatalog", () => {
     const { catalog } = createCursorModelCatalog(output, "test");
 
     assert.strictEqual(catalog.models[0]?.options?.[0]?.defaultValue, "high");
-    assert.deepStrictEqual(cursorNativeModelId(catalog, "model", {}), {
-      _tag: "Success",
-      value: "model-high",
-    });
+    assert.deepStrictEqual(
+      cursorNativeModelId(catalog, "model", {}),
+      CursorNativeModelIdResult.Success({
+        value: "model-high",
+      }),
+    );
   });
 
   it("keeps a bare variant distinct from a marked effort default", () => {
     const output = ["model - Model", "model-high - Model High (default)"].join("\n");
     const { catalog } = createCursorModelCatalog(output, "test");
 
-    assert.deepStrictEqual(cursorModelSelectionFromNativeId(catalog, "model"), {
-      _tag: "Success",
-      value: { model: "model", options: { effort: "medium" } },
-    });
-    assert.deepStrictEqual(cursorModelSelectionFromNativeId(catalog, "model-high"), {
-      _tag: "Success",
-      value: { model: "model", options: { effort: "high" } },
-    });
+    assert.deepStrictEqual(
+      cursorModelSelectionFromNativeId(catalog, "model"),
+      CursorModelSelectionResult.Success({
+        value: { model: "model", options: { effort: "medium" } },
+      }),
+    );
+    assert.deepStrictEqual(
+      cursorModelSelectionFromNativeId(catalog, "model-high"),
+      CursorModelSelectionResult.Success({
+        value: { model: "model", options: { effort: "high" } },
+      }),
+    );
   });
 });
 
@@ -119,7 +129,7 @@ describe("cursorNativeModelId", () => {
 
       assert.deepStrictEqual(
         cursorNativeModelId(cursorCatalog, selection.value.model, selection.value.options),
-        { _tag: "Success", value: nativeId },
+        CursorNativeModelIdResult.Success({ value: nativeId }),
       );
     });
   });
@@ -134,20 +144,21 @@ describe("cursorNativeModelId", () => {
         context: true,
         thinking: true,
       }),
-      {
-        _tag: "Failure",
+      CursorNativeModelIdResult.Failure({
         error: "Cursor has no native model id for claude-opus-5 with the selected options",
-      },
+      }),
     );
   });
 
   it("reports an invalid value for a declared option", () => {
     const { catalog } = createCursorModelCatalog(sampleModelList, "2026.08.11-e8db854");
 
-    assert.deepStrictEqual(cursorNativeModelId(catalog, "claude-opus-5", { effort: "turbo" }), {
-      _tag: "Failure",
-      error: 'Cursor model claude-opus-5 option effort does not allow "turbo"',
-    });
+    assert.deepStrictEqual(
+      cursorNativeModelId(catalog, "claude-opus-5", { effort: "turbo" }),
+      CursorNativeModelIdResult.Failure({
+        error: 'Cursor model claude-opus-5 option effort does not allow "turbo"',
+      }),
+    );
   });
 
   it("keeps label-derived context in the native option oracle", () => {
@@ -158,33 +169,38 @@ describe("cursorNativeModelId", () => {
     ].join("\n");
     const { catalog } = createCursorModelCatalog(output, "test");
 
-    assert.deepStrictEqual(cursorModelSelectionFromNativeId(catalog, "gpt-5.5-none"), {
-      _tag: "Success",
-      value: {
-        model: "gpt-5.5",
-        options: { effort: "none", speed: false, context: true },
-      },
-    });
+    assert.deepStrictEqual(
+      cursorModelSelectionFromNativeId(catalog, "gpt-5.5-none"),
+      CursorModelSelectionResult.Success({
+        value: {
+          model: "gpt-5.5",
+          options: { effort: "none", speed: false, context: true },
+        },
+      }),
+    );
     assert.deepStrictEqual(
       cursorNativeModelId(catalog, "gpt-5.5", { effort: "none", speed: true, context: true }),
-      {
-        _tag: "Failure",
+      CursorNativeModelIdResult.Failure({
         error: "Cursor has no native model id for gpt-5.5 with the selected options",
-      },
+      }),
     );
   });
 
   it("passes an opaque model through only when no options are selected", () => {
     const { catalog } = createCursorModelCatalog(sampleModelList, "2026.08.11-e8db854");
 
-    assert.deepStrictEqual(cursorNativeModelId(catalog, "future-model-preview", {}), {
-      _tag: "Success",
-      value: "future-model-preview",
-    });
-    assert.deepStrictEqual(cursorNativeModelId(catalog, "future-model-preview", { speed: true }), {
-      _tag: "Failure",
-      error: "Cursor model future-model-preview does not declare option speed",
-    });
+    assert.deepStrictEqual(
+      cursorNativeModelId(catalog, "future-model-preview", {}),
+      CursorNativeModelIdResult.Success({
+        value: "future-model-preview",
+      }),
+    );
+    assert.deepStrictEqual(
+      cursorNativeModelId(catalog, "future-model-preview", { speed: true }),
+      CursorNativeModelIdResult.Failure({
+        error: "Cursor model future-model-preview does not declare option speed",
+      }),
+    );
   });
 });
 

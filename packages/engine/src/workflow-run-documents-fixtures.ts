@@ -11,6 +11,7 @@ import {
   WorkflowId,
   WorkflowNodeId,
   type WorkflowRecord,
+  WorkflowWorkspaceSelection,
   WorkItemId,
   WorkspaceConfig,
   WorkspaceId,
@@ -48,7 +49,7 @@ export const decodeDecisionValue = Schema.decodeUnknownEffect(
 
 export const document = WorkflowDocument.make({
   name: "Daily summary",
-  workspaces: { _tag: "Listed", workspaces: [] },
+  workspaces: WorkflowWorkspaceSelection.cases.Listed.make({ workspaces: [] }),
   triggers: [trigger, siblingTrigger].map((id) => ({
     id,
     entry: scheduleEntry,
@@ -189,7 +190,7 @@ const postReviewEntry = decodeEntry("github.post-review");
 
 export const reviewDocument = WorkflowDocument.make({
   ...document,
-  workspaces: { _tag: "Every" },
+  workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
   operations: document.operations.map((candidate) => ({
     ...candidate,
     transitions: candidate.transitions.map((transition) => ({

@@ -3,7 +3,6 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
 import * as Option from "effect/Option";
@@ -24,6 +23,7 @@ import {
   isExternalDiffProbe,
   isGitDiffCommand,
   isGitIgnoreCommand,
+  finiteWatcherLayer,
   openSandbox,
   settleDiff,
   settleWhileAdvancingClock,
@@ -31,6 +31,7 @@ import {
   takeAllCalls,
   testProcessSignal,
   WatchEvent,
+  WatchEvents,
   withExecProbe,
   withHeldListCalls,
   yieldToHost,
@@ -38,6 +39,16 @@ import {
 import { computeDiff, fileDiffExecDuration } from "./file-diff-git";
 import { writeFile } from "./owned-tools";
 import { resolveBaseSha, type WorktreeSandbox } from "./sandbox";
+
+const settledSeedEvents = [WatchEvent.Update({ path: "seed.txt" })];
+const ignoredChurnEvents = [
+  ...Array.from({ length: 1_000 }, (_, index) =>
+    WatchEvent.Create({ path: `.pnpm-store/v11/files/${index}` }),
+  ),
+  WatchEvent.Update({ path: "seed.txt" }),
+];
+const directoryEvents = [WatchEvent.Create({ path: "build" }), WatchEvent.Update({ path: "seed.txt" })];
+const removedDirectoryEvents = [WatchEvent.Remove({ path: "tracked" })];
 
 describe("file diff lifecycle", { timeout: 30_000 }, () => {
   it.effect("aborts a diff subprocess when its deadline expires", () =>
@@ -106,16 +117,12 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       yield* writeFile(original, { path: "seed.txt", content: "seed changed\n" });
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const events = [WatchEvent.Update({ path: "seed.txt" })];
-      const shipped = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
-        Stream.runCollect,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromIterable(events) })),
-      );
+      const shipped = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(Stream.runCollect);
       assert.lengthOf(shipped, 1);
       const gitCommands = (yield* takeAllCalls(calls)).filter((command) => command.startsWith("git "));
       assert.isFalse(gitCommands.some(isBatchDiffCommand));
       assert.isFalse(gitCommands.some(isExternalDiffProbe));
-    }).pipe(Effect.provide(ExecCalls.layer)),
+    }).pipe(Effect.provide(Layer.mergeAll(finiteWatcherLayer(settledSeedEvents), ExecCalls.layer))),
   );
 
   it.effect("probes for an external diff helper once across batches", () =>
@@ -133,12 +140,11 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const baseSha = yield* resolveBaseSha(original);
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const events = yield* Queue.make<FileSystem.WatchEvent>();
+      const events = yield* WatchEvents;
       const shipped = yield* Queue.make<AgUiEvent>();
       const stop = yield* Deferred.make<void>();
       const fiber = yield* watchWorktreeDiffs(sandbox, baseSha, Deferred.await(stop)).pipe(
         Stream.runForEach((event) => Queue.offer(shipped, event)),
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
       yield* yieldToHost();
@@ -162,7 +168,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const commands = yield* takeAllCalls(calls);
       assert.lengthOf(commands.filter(isExternalDiffProbe), 1);
       assert.isAtLeast(commands.filter(isBatchDiffCommand).length, 2);
-    }).pipe(Effect.provide(ExecCalls.layer)),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer))),
   );
 
   it.effect("batches a burst whose classification outlasts the batch window", () =>
@@ -176,11 +182,10 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const calls = yield* ExecCalls;
       const held = yield* HeldListCalls;
       const sandbox = yield* withHeldListCalls(yield* withExecProbe(original));
-      const events = yield* Queue.make<FileSystem.WatchEvent>();
+      const events = yield* WatchEvents;
       const fiber = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
         Stream.take(paths.length),
         Stream.runCollect,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
       yield* yieldToHost();
@@ -204,7 +209,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       paths.forEach((path) => {
         assert.include(batchCommands[0], `'${path}'`);
       });
-    }).pipe(Effect.provide(Layer.merge(ExecCalls.layer, HeldListCalls.layer))),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer, HeldListCalls.layer))),
   );
 
   it.effect("collapses a per-file event burst into one diff subprocess", () =>
@@ -220,12 +225,11 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       });
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const events = yield* Queue.make<FileSystem.WatchEvent>();
+      const events = yield* WatchEvents;
       const before = (yield* Metric.value(fileDiffExecDuration)).count;
       const fiber = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
         Stream.take(1),
         Stream.runHead,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
       yield* yieldToHost();
@@ -241,7 +245,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
         Buffer.byteLength(value.diff),
         (Buffer.byteLength(uncappedDiff) * fileEvents.length) / 10,
       );
-    }).pipe(Effect.provide(ExecCalls.layer)),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer))),
   );
 
   it.effect("honors nested gitignore rules before starting diff subprocesses", () =>
@@ -252,11 +256,10 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const baseSha = yield* resolveBaseSha(original);
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const events = yield* Queue.make<FileSystem.WatchEvent>();
+      const events = yield* WatchEvents;
       const fiber = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
         Stream.take(1),
         Stream.runHead,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
       yield* yieldToHost();
@@ -270,7 +273,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const diffCommands = commands.filter(isGitDiffCommand);
       assert.lengthOf(diffCommands, 1);
       assert.notInclude(diffCommands[0], "packages/dist/bundle.js");
-    }).pipe(Effect.provide(ExecCalls.layer)),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer))),
   );
 
   it.effect("starts no diff work for a burst of ignored-segment churn", () =>
@@ -280,17 +283,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       yield* writeFile(original, { path: "seed.txt", content: "seed changed\n" });
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const events = [
-        ...Array.from({ length: 1_000 }, (_, index) =>
-          WatchEvent.Create({ path: `.pnpm-store/v11/files/${index}` }),
-        ),
-        WatchEvent.Update({ path: "seed.txt" }),
-      ];
-      const head = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
-        Stream.take(1),
-        Stream.runHead,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromIterable(events) })),
-      );
+      const head = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(Stream.take(1), Stream.runHead);
       const commands = yield* takeAllCalls(calls);
 
       if (Option.isNone(head)) return assert.fail("watcher produced no diff event");
@@ -298,7 +291,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       assert.strictEqual(value.path, "seed.txt");
       assert.isFalse(commands.some((command) => command.includes(".pnpm-store")));
       assert.lengthOf(commands.filter(isGitDiffCommand), 1);
-    }).pipe(Effect.provide(ExecCalls.layer)),
+    }).pipe(Effect.provide(Layer.mergeAll(finiteWatcherLayer(ignoredChurnEvents), ExecCalls.layer))),
   );
 
   it.effect("flushes a debounced diff when the caller stops the feed", () =>
@@ -306,11 +299,10 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const original = yield* openSandbox();
       const baseSha = yield* resolveBaseSha(original);
       const sandbox = yield* withExecProbe(original);
-      const events = yield* Queue.make<FileSystem.WatchEvent>();
+      const events = yield* WatchEvents;
       const stop = yield* Deferred.make<void>();
       const fiber = yield* watchWorktreeDiffs(sandbox, baseSha, Deferred.await(stop)).pipe(
         Stream.runHead,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
       yield* yieldToHost();
@@ -331,7 +323,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const value = yield* decodeDiffValue(head.value.value);
       assert.strictEqual(value.path, "seed.txt");
       assert.include(value.diff, "+written just before the stop");
-    }).pipe(Effect.provide(ExecCalls.layer)),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.layer, ExecCalls.layer))),
   );
 
   it.effect("skips directory events before starting diff subprocesses", () =>
@@ -342,12 +334,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const baseSha = yield* resolveBaseSha(original);
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const events = [WatchEvent.Create({ path: "build" }), WatchEvent.Update({ path: "seed.txt" })];
-      const head = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
-        Stream.take(1),
-        Stream.runHead,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromIterable(events) })),
-      );
+      const head = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(Stream.take(1), Stream.runHead);
       if (Option.isNone(head)) return assert.fail("watcher produced no diff event");
       const value = yield* decodeDiffValue(head.value.value);
       assert.strictEqual(value.path, "seed.txt");
@@ -356,7 +343,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       assert.lengthOf(diffCommands, 1);
       assert.include(diffCommands[0], "seed.txt");
       assert.notInclude(diffCommands[0], "build");
-    }).pipe(Effect.provide(ExecCalls.layer)),
+    }).pipe(Effect.provide(Layer.mergeAll(finiteWatcherLayer(directoryEvents), ExecCalls.layer))),
   );
 
   it.effect("skips removed directory events before starting diff subprocesses", () =>
@@ -374,20 +361,13 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       yield* Effect.promise(() => original.handle.fs.remove("tracked"));
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const shipped = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
-        Stream.runCollect,
-        Effect.provide(
-          FileSystem.layerNoop({
-            watch: () => Stream.make(WatchEvent.Remove({ path: "tracked" })),
-          }),
-        ),
-      );
+      const shipped = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(Stream.runCollect);
       const commands = yield* takeAllCalls(calls);
       const directoryCommand = commands.find((command) => command.includes("'tracked'"));
       if (!directoryCommand) return assert.fail("directory classification did not complete");
       assert.isFalse(isGitDiffCommand(directoryCommand));
       assert.lengthOf(shipped, 0);
-    }).pipe(Effect.provide(ExecCalls.layer)),
+    }).pipe(Effect.provide(Layer.mergeAll(finiteWatcherLayer(removedDirectoryEvents), ExecCalls.layer))),
   );
 
   it.live("keeps streaming when an untracked file vanishes before its add patch", () =>
@@ -400,10 +380,11 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
         if (!command.startsWith(`${gitDiffCommand} --no-index`)) {
           return original.handle.process.spawn(command, options);
         }
-        return original.handle.fs.remove("vanished.txt").then(() => {
+        const spawnAddPatch = () => {
           Deferred.doneUnsafe(addPatchStarted, Effect.void);
           return original.handle.process.spawn(command, options);
-        });
+        };
+        return original.handle.fs.remove("vanished.txt").then(spawnAddPatch);
       };
       const sandbox: WorktreeSandbox = {
         ...original,
@@ -412,11 +393,10 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
           process: { ...original.handle.process, spawn },
         },
       };
-      const events = yield* Queue.make<FileSystem.WatchEvent>();
+      const events = yield* WatchEvents;
       const fiber = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
         Stream.take(1),
         Stream.runHead,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
       yield* Queue.offer(events, WatchEvent.Create({ path: "vanished.txt" }));
@@ -428,6 +408,6 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const value = yield* decodeDiffValue(head.value.value);
       assert.strictEqual(value.path, "seed.txt");
       assert.include(value.diff, "+still streaming");
-    }),
+    }).pipe(Effect.provide(WatchEvents.layer)),
   );
 });

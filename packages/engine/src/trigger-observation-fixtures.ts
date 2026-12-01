@@ -14,6 +14,7 @@ import {
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
@@ -31,11 +32,13 @@ import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { makeScriptedSource } from "./scripted-source";
 import { make } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
+import { layer as assigneeGateLayer } from "./trigger-observation-assignees";
 import {
   makeMemoryTriggerObservationStore,
   TriggerObservationStore,
   type TriggerObservationStoreService,
 } from "./trigger-observation-store";
+import { layer as sweepReadPortLayer } from "./trigger-observation-sweep";
 import {
   type SourceFailure,
   type TriggerEvent,
@@ -45,6 +48,8 @@ import {
   type TriggerSubscription,
 } from "./trigger-source";
 import { Workflows, type WorkflowsService } from "./workflow";
+
+export const observationServicesLayer = Layer.mergeAll(assigneeGateLayer, sweepReadPortLayer);
 
 export const workflowId = WorkflowId.make("daily-summary");
 export const otherWorkflowId = WorkflowId.make("other-workflow");
@@ -193,6 +198,7 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
     const coordination =
       options.coordination ?? coordinationService(memoryStore.processed, observed, sourceRevision);
     const observation = yield* make.pipe(
+      Effect.provide(observationServicesLayer),
       Effect.provideService(Workflows, workflowService(current)),
       Effect.provideService(Coordination, coordination),
       Effect.provideService(TriggerSources, options.sources ?? [scripted.source]),
