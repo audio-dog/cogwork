@@ -1,0 +1,50 @@
+configs/lint/areas/t-01.ts
+  h_46518a29d4dd91 1-31
+configs/lint/oxlint/effect.ts
+  h_46518a29d4dd91 113-114
+oxlint.config.ts
+  h_46518a29d4dd91 25,138
+packages/engine/src/external-harness-runtime.test.ts
+  h_46518a29d4dd91 16,80-82,117-122,188-193,255-260,300-326
+packages/engine/src/harness-readiness.ts
+  h_46518a29d4dd91 16,103
+packages/engine/src/harness.test.ts
+  h_46518a29d4dd91 12,141-143,240-247
+packages/engine/src/provider-runner.test.ts
+  h_46518a29d4dd91 10,94-95,118,145-147,195-197,203
+packages/engine/src/replay-harness.test.ts
+  h_46518a29d4dd91 10,277
+packages/engine/src/run-ledger.ts
+  h_46518a29d4dd91 83
+packages/engine/src/run-plan-resolution.ts
+  h_46518a29d4dd91 39,179-183
+packages/engine/src/subagent-file.ts
+  h_46518a29d4dd91 67-69,71-73
+packages/engine/src/watch-activity.test.ts
+  h_46518a29d4dd91 2-10,54
+packages/engine/src/workflow-action-plan-parking.test.ts
+  h_46518a29d4dd91 1-6,11,38-42,61-63,200-204,234-244
+packages/engine/src/workflow-action-plan-pull-requests.test.ts
+  h_46518a29d4dd91 15,238-244
+packages/engine/src/workflow-action-plan-slack.test.ts
+  h_46518a29d4dd91 6,114-124,144-148,167-175,197-201,222-226,246-250
+packages/engine/src/workflow-action-plan.ts
+  h_46518a29d4dd91 23,96,204,237-245,341-343
+packages/engine/src/workflow-run-fixtures.ts
+  h_46518a29d4dd91 129
+packages/engine/src/workflow-run-touchpoints.ts
+  h_46518a29d4dd91 13,122-130
+packages/engine/src/worktree.ts
+  h_46518a29d4dd91 44-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0de53dbaf54143ffa8b96c6c3b618da9e50ee3b2",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
