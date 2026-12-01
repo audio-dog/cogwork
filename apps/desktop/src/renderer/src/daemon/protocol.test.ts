@@ -1,17 +1,18 @@
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-
+import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeSocketServer from "@effect/platform-node/NodeSocketServer";
+import { assert, describe, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
+import * as FiberSet from "effect/FiberSet";
+import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Logger from "effect/Logger";
 import * as ManagedRuntime from "effect/ManagedRuntime";
+import * as Path from "effect/Path";
 import * as Ref from "effect/Ref";
 import * as Rpc from "effect/rpc/Rpc";
 import * as RpcClient from "effect/rpc/RpcClient";
@@ -25,7 +26,6 @@ import * as Scope from "effect/Scope";
 import * as ScopedRef from "effect/ScopedRef";
 import * as Stream from "effect/Stream";
 import { TestClock } from "effect/testing";
-import { describe, expect, it } from "vitest";
 
 import { createDaemonBridgePort, type DaemonBridgePort } from "../../../main/daemon-bridge";
 import type { DaemonRpcBridge, RpcSessionId } from "../../../shared/ipc";
@@ -56,8 +56,8 @@ const makeBridge = (socketPath: string): DaemonRpcBridge & { readonly dispose: (
     ScopedRef.make<DaemonBridgePort | null>(() => null).pipe(Scope.provide(runtime.scope)),
   );
 
-  const connect = async (sessionId: RpcSessionId) => {
-    await runtime.runPromise(
+  const connect = (sessionId: RpcSessionId) =>
+    runtime.runPromise(
       ScopedRef.set(
         current,
         createDaemonBridgePort(socketPath, {
@@ -68,12 +68,11 @@ const makeBridge = (socketPath: string): DaemonRpcBridge & { readonly dispose: (
             for (const listener of closedListeners) listener({ sessionId, reason });
           },
         }),
+      ).pipe(
+        Effect.andThen(ScopedRef.get(current)),
+        Effect.flatMap((port) => port?.connect ?? Effect.die(new Error("Bridge port was not created"))),
       ),
     );
-    const port = await runtime.runPromise(ScopedRef.get(current));
-    if (!port) throw new Error("Bridge port was not created");
-    await runtime.runPromise(port.connect);
-  };
 
   const send = (frame: string) =>
     runtime.runFork(
@@ -99,14 +98,20 @@ const makeBridge = (socketPath: string): DaemonRpcBridge & { readonly dispose: (
   };
 };
 
-const withTempSocket = async (run: (socketPath: string) => Promise<void>): Promise<void> => {
-  const dir = mkdtempSync(join(tmpdir(), "cf-ipc-rpc-"));
-  try {
-    await run(join(dir, "daemon.sock"));
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-};
+const scopedSocketBridge = () =>
+  Effect.gen(function* () {
+    const fileSystem = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const socketPath = path.join(
+      yield* fileSystem.makeTempDirectoryScoped({ prefix: "cf-ipc-rpc-" }),
+      "daemon.sock",
+    );
+    const bridge = yield* Effect.acquireRelease(
+      Effect.sync(() => makeBridge(socketPath)),
+      (bridge) => Effect.promise(() => bridge.dispose()),
+    );
+    return { socketPath, bridge };
+  });
 
 const makeStalledBridge = () => {
   const connection = Promise.withResolvers<void>();
@@ -154,10 +159,11 @@ class FloodBridgeProbe extends Context.Service<
     readonly resumeReconnect: Effect.Effect<void>;
     readonly closeReplacedSession: Effect.Effect<void>;
   }
->()("@cogwork/desktop/test/FloodBridgeProbe") {
+>()("@cogwork/desktop/renderer/src/daemon/protocol.test/FloodBridgeProbe") {
   static readonly layer = Layer.effect(
     FloodBridgeProbe,
     Effect.gen(function* () {
+      const runPromise = yield* FiberSet.makeRuntimePromise();
       const connections = yield* Ref.make(0);
       const connectedSession = yield* Ref.make<RpcSessionId | null>(null);
       const initialConnectionReady = yield* Deferred.make<void>();
@@ -170,7 +176,7 @@ class FloodBridgeProbe extends Context.Service<
       return {
         bridge: {
           connect: (sessionId) =>
-            Effect.runPromise(
+            runPromise(
               Ref.updateAndGet(connections, (count) => count + 1).pipe(
                 Effect.flatMap((count) => {
                   const waitForReconnect =
@@ -190,7 +196,7 @@ class FloodBridgeProbe extends Context.Service<
                 Effect.tap(() => Deferred.succeed(initialConnectionReady, undefined)),
               ),
             ),
-          disconnect: () => Effect.runPromise(Ref.set(connectedSession, null)),
+          disconnect: () => runPromise(Ref.set(connectedSession, null)),
           send: () => undefined,
           onData: (listener) => {
             dataListeners.add(listener);
@@ -253,14 +259,13 @@ const pollAfterOneMinute = <A, E>(request: Fiber.Fiber<Exit.Exit<A, E>>) =>
     return completed !== undefined && Exit.isSuccess(completed) ? completed.value : undefined;
   });
 
+const isRpcClientError = Schema.is(RpcClientError);
+
 const socketOpenErrorFrom = (exit: Exit.Exit<unknown, unknown> | undefined) => {
-  expect(exit).toBeDefined();
-  if (exit === undefined || Exit.isSuccess(exit)) throw new Error("expected the send to fail");
+  assert(exit !== undefined && Exit.isFailure(exit), "expected the send to fail");
   const error = Cause.squash(exit.cause);
-  expect(error).toBeInstanceOf(RpcClientError);
-  if (!(error instanceof RpcClientError)) throw new Error("expected an RPC client error");
-  expect(error.reason._tag).toBe("SocketOpenError");
-  if (error.reason._tag !== "SocketOpenError") throw new Error("expected a socket open error");
+  assert(isRpcClientError(error), "expected an RPC client error");
+  assert(error.reason._tag === "SocketOpenError", "expected a socket open error");
   return error.reason;
 };
 
@@ -280,131 +285,112 @@ const makeLogCapture = () => {
 };
 
 describe("IPC RPC protocol", () => {
-  it("keeps replaced-session frames out of the replacement inbox", async () => {
-    await Effect.runPromise(
-      Effect.gen(function* () {
-        const flood = yield* FloodBridgeProbe;
-        yield* Layer.build(layerProtocolIpc(flood.bridge));
-        yield* flood.initialConnectionReady;
-        yield* flood.flood(protocolInboxCapacity + 1);
-        yield* Effect.yieldNow;
-        yield* TestClock.adjust("1 minute");
-        yield* flood.reconnectStarted;
-        yield* flood.flood(protocolInboxCapacity + 1);
-        yield* flood.resumeReconnect;
-        yield* Effect.yieldNow;
-        yield* TestClock.adjust("1 minute");
-        yield* Effect.yieldNow;
-        expect(yield* flood.connectionCount).toBe(2);
-      }).pipe(Effect.provide(FloodBridgeProbe.layer), Effect.provide(TestClock.layer()), Effect.scoped),
-    );
-  });
+  it.effect("keeps replaced-session frames out of the replacement inbox", () =>
+    Effect.gen(function* () {
+      const flood = yield* FloodBridgeProbe;
+      yield* Layer.build(layerProtocolIpc(flood.bridge));
+      yield* flood.initialConnectionReady;
+      yield* flood.flood(protocolInboxCapacity + 1);
+      yield* Effect.yieldNow;
+      yield* TestClock.adjust("1 minute");
+      yield* flood.reconnectStarted;
+      yield* flood.flood(protocolInboxCapacity + 1);
+      yield* flood.resumeReconnect;
+      yield* Effect.yieldNow;
+      yield* TestClock.adjust("1 minute");
+      yield* Effect.yieldNow;
+      assert.strictEqual(yield* flood.connectionCount, 2);
+    }).pipe(Effect.provide(FloodBridgeProbe.layer)),
+  );
 
-  it("keeps a replaced session close out of the replacement inbox", async () => {
-    await Effect.runPromise(
-      Effect.gen(function* () {
-        const flood = yield* FloodBridgeProbe;
-        yield* Layer.build(layerProtocolIpc(flood.bridge));
-        yield* flood.initialConnectionReady;
-        yield* flood.flood(protocolInboxCapacity + 1);
-        yield* Effect.yieldNow;
-        yield* TestClock.adjust("1 minute");
-        yield* flood.reconnectStarted;
-        yield* flood.resumeReconnect;
-        yield* flood.reconnectReady;
-        yield* flood.closeReplacedSession;
-        yield* Effect.yieldNow;
-        yield* TestClock.adjust("1 minute");
-        yield* Effect.yieldNow;
-        expect(yield* flood.connectionCount).toBe(2);
-      }).pipe(Effect.provide(FloodBridgeProbe.layer), Effect.provide(TestClock.layer()), Effect.scoped),
-    );
-  });
+  it.effect("keeps a replaced session close out of the replacement inbox", () =>
+    Effect.gen(function* () {
+      const flood = yield* FloodBridgeProbe;
+      yield* Layer.build(layerProtocolIpc(flood.bridge));
+      yield* flood.initialConnectionReady;
+      yield* flood.flood(protocolInboxCapacity + 1);
+      yield* Effect.yieldNow;
+      yield* TestClock.adjust("1 minute");
+      yield* flood.reconnectStarted;
+      yield* flood.resumeReconnect;
+      yield* flood.reconnectReady;
+      yield* flood.closeReplacedSession;
+      yield* Effect.yieldNow;
+      yield* TestClock.adjust("1 minute");
+      yield* Effect.yieldNow;
+      assert.strictEqual(yield* flood.connectionCount, 2);
+    }).pipe(Effect.provide(FloodBridgeProbe.layer)),
+  );
 
-  it("settles the connection gate when connecting fails", async () => {
+  it.live("settles the connection gate when connecting fails", () => {
     const cause = new Error("connection refused");
-    const exit = await Effect.runPromise(
-      Effect.gen(function* () {
-        const client = yield* RpcClient.make(TestRpcs);
-        return yield* Effect.exit(client.Ping());
-      }).pipe(Effect.provide(layerProtocolIpc(failingBridge(cause))), Effect.scoped),
-    );
+    return Effect.gen(function* () {
+      const client = yield* RpcClient.make(TestRpcs);
+      const exit = yield* Effect.exit(client.Ping());
 
-    const error = socketOpenErrorFrom(exit);
-    expect(error.kind).toBe("Unknown");
-    expect(error.cause).toBe(cause);
+      const error = socketOpenErrorFrom(exit);
+      assert.strictEqual(error.kind, "Unknown");
+      assert.strictEqual(error.cause, cause);
+    }).pipe(Effect.provide(layerProtocolIpc(failingBridge(cause))));
   });
 
-  it("fails a send when the daemon connection never returns", async () => {
+  it.effect("fails a send when the daemon connection never returns", () => {
     const connection = makeStalledBridge();
-    const exit = await Effect.runPromise(
-      Effect.gen(function* () {
-        const client = yield* RpcClient.make(TestRpcs);
-        const request = yield* Effect.forkChild(Effect.exit(client.Ping()));
-        const result = yield* pollAfterOneMinute(request);
-        connection.resolve();
-        return result;
-      }).pipe(
-        Effect.provide(layerProtocolIpc(connection.bridge)),
-        Effect.provide(TestClock.layer()),
-        Effect.scoped,
-      ),
-    );
+    return Effect.gen(function* () {
+      const client = yield* RpcClient.make(TestRpcs);
+      const request = yield* Effect.forkChild(Effect.exit(client.Ping()));
+      const exit = yield* pollAfterOneMinute(request);
+      connection.resolve();
 
-    const error = socketOpenErrorFrom(exit);
-    expect(error.kind).toBe("Timeout");
+      const error = socketOpenErrorFrom(exit);
+      assert.strictEqual(error.kind, "Timeout");
+    }).pipe(Effect.provide(layerProtocolIpc(connection.bridge)));
   });
 
-  it("settles the connection gate when the connection fiber is interrupted", async () => {
+  it.live("settles the connection gate when the connection fiber is interrupted", () => {
     const connection = makeStalledBridge();
     const capture = makeLogCapture();
-    const exit = await Effect.runPromise(
-      Effect.gen(function* () {
-        const { protocol, scope } = yield* buildProtocol(connection.bridge);
-        const closing = yield* Effect.forkChild(Scope.close(scope, Exit.void));
-        yield* Effect.yieldNow;
-        connection.resolve();
-        yield* Fiber.join(closing);
-        return yield* RpcClient.make(TestRpcs).pipe(
+    return Effect.gen(function* () {
+      const { protocol, scope } = yield* buildProtocol(connection.bridge);
+      const closing = yield* Effect.forkChild(Scope.close(scope, Exit.void));
+      yield* Effect.yieldNow;
+      connection.resolve();
+      yield* Fiber.join(closing);
+      const exit = yield* RpcClient.make(TestRpcs).pipe(
+        Effect.flatMap((client) => client.Ping()),
+        Effect.provideService(RpcClient.Protocol, protocol),
+        Effect.scoped,
+        Effect.exit,
+      );
+
+      assert.isTrue(Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause));
+      assert.isFalse(capture.messages.some((message) => message.includes("daemon connection fiber crashed")));
+    }).pipe(Effect.withLogger(capture.logger));
+  });
+
+  it.live("settles the connection gate when interrupted during reconnect backoff", () => {
+    const connection = makeObservedFailingBridge(new Error("connection refused"));
+    return Effect.gen(function* () {
+      const { protocol, scope } = yield* buildProtocol(connection.bridge);
+      yield* Effect.promise(() => connection.attempted);
+      yield* Effect.yieldNow;
+      const request = yield* Effect.forkChild(
+        RpcClient.make(TestRpcs).pipe(
           Effect.flatMap((client) => client.Ping()),
           Effect.provideService(RpcClient.Protocol, protocol),
           Effect.scoped,
-          Effect.exit,
-        );
-      }).pipe(Effect.withLogger(capture.logger)),
-    );
+        ),
+      );
+      yield* Effect.yieldNow;
+      yield* Scope.close(scope, Exit.void);
+      yield* Effect.yieldNow;
+      const exit = request.pollUnsafe();
 
-    expect(Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause)).toBe(true);
-    expect(capture.messages.some((message) => message.includes("daemon connection fiber crashed"))).toBe(
-      false,
-    );
+      assert.isTrue(exit !== undefined && Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause));
+    });
   });
 
-  it("settles the connection gate when interrupted during reconnect backoff", async () => {
-    const connection = makeObservedFailingBridge(new Error("connection refused"));
-    const exit = await Effect.runPromise(
-      Effect.gen(function* () {
-        const { protocol, scope } = yield* buildProtocol(connection.bridge);
-        yield* Effect.promise(() => connection.attempted);
-        yield* Effect.yieldNow;
-        const request = yield* Effect.forkChild(
-          RpcClient.make(TestRpcs).pipe(
-            Effect.flatMap((client) => client.Ping()),
-            Effect.provideService(RpcClient.Protocol, protocol),
-            Effect.scoped,
-          ),
-        );
-        yield* Effect.yieldNow;
-        yield* Scope.close(scope, Exit.void);
-        yield* Effect.yieldNow;
-        return request.pollUnsafe();
-      }),
-    );
-
-    expect(exit !== undefined && Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause)).toBe(true);
-  });
-
-  it("settles the connection gate and logs when the connection fiber defects", async () => {
+  it.effect("settles the connection gate and logs when the connection fiber defects", () => {
     const connection = makeStalledBridge();
     connection.resolve();
     const defect = new Error("parser reset failed");
@@ -415,85 +401,58 @@ describe("IPC RPC protocol", () => {
       ),
     );
 
-    const exit = await Effect.runPromise(
-      Effect.gen(function* () {
-        const client = yield* RpcClient.make(TestRpcs);
-        const request = yield* Effect.forkChild(Effect.exit(client.Ping()));
-        return yield* pollAfterOneMinute(request);
-      }).pipe(
-        Effect.provide(protocolLayer),
-        Effect.provide(TestClock.layer()),
-        Effect.withLogger(capture.logger),
-        Effect.scoped,
-      ),
-    );
+    return Effect.gen(function* () {
+      const client = yield* RpcClient.make(TestRpcs);
+      const request = yield* Effect.forkChild(Effect.exit(client.Ping()));
+      const exit = yield* pollAfterOneMinute(request);
 
-    expect(exit).toBeDefined();
-    if (exit === undefined || Exit.isSuccess(exit)) throw new Error("expected the send to fail");
-    expect(Cause.squash(exit.cause)).toBe(defect);
-    expect(capture.messages.some((message) => message.includes("daemon connection fiber crashed"))).toBe(
-      true,
-    );
+      assert(exit !== undefined && Exit.isFailure(exit), "expected the send to fail");
+      assert.strictEqual(Cause.squash(exit.cause), defect);
+      assert.isTrue(capture.messages.some((message) => message.includes("daemon connection fiber crashed")));
+    }).pipe(Effect.provide(protocolLayer), Effect.withLogger(capture.logger));
   });
 
-  it("carries a query and a stream over the relay to a real RPC server", () =>
-    withTempSocket(async (socketPath) => {
-      const bridge = makeBridge(socketPath);
+  it.live("carries a query and a stream over the relay to a real RPC server", () =>
+    Effect.gen(function* () {
+      const { socketPath, bridge } = yield* scopedSocketBridge();
+      const relay = yield* Layer.build(layerProtocolIpc(bridge).pipe(Layer.provide(serverLayer(socketPath))));
+      const client = yield* RpcClient.make(TestRpcs).pipe(Effect.provideContext(relay));
 
-      try {
-        const result = await Effect.runPromise(
-          Effect.gen(function* () {
-            const client = yield* RpcClient.make(TestRpcs);
-            const pong = yield* client.Ping();
-            const counts = yield* client.Counter().pipe(Stream.take(3), Stream.runCollect);
-            return { pong, counts: Array.from(counts) };
-          }).pipe(
-            Effect.provide(layerProtocolIpc(bridge)),
-            Effect.provide(serverLayer(socketPath)),
-            Effect.scoped,
-          ),
-        );
-        expect(result.pong).toBe("pong");
-        expect(result.counts).toEqual([1, 2, 3]);
-      } finally {
-        await bridge.dispose();
-      }
-    }));
+      const pong = yield* client.Ping();
+      const counts = yield* client.Counter().pipe(Stream.take(3), Stream.runCollect);
 
-  it(
+      assert.strictEqual(pong, "pong");
+      assert.deepStrictEqual(Array.from(counts), [1, 2, 3]);
+    }).pipe(Effect.provide(NodeServices.layer)),
+  );
+
+  it.live(
     "recovers after the daemon socket drops and the daemon restarts",
     () =>
-      withTempSocket(async (socketPath) => {
-        const bridge = makeBridge(socketPath);
+      Effect.gen(function* () {
+        const fileSystem = yield* FileSystem.FileSystem;
+        const { socketPath, bridge } = yield* scopedSocketBridge();
+        const relay = yield* Layer.build(layerProtocolIpc(bridge));
+        const client = yield* RpcClient.make(TestRpcs).pipe(Effect.provideContext(relay));
 
-        try {
-          await Effect.runPromise(
-            Effect.gen(function* () {
-              const client = yield* RpcClient.make(TestRpcs);
+        const first = yield* Scope.make();
+        yield* Layer.buildWithScope(serverLayer(socketPath), first);
+        assert.strictEqual(yield* client.Ping(), "pong");
 
-              const first = yield* Scope.make();
-              yield* Layer.buildWithScope(serverLayer(socketPath), first);
-              expect(yield* client.Ping()).toBe("pong");
+        // Close before unlinking so the next server can bind the same socket path.
+        yield* Scope.close(first, Exit.succeed(undefined));
+        yield* fileSystem.remove(socketPath, { force: true });
 
-              // Close before unlinking so the next server can bind the same socket path.
-              yield* Scope.close(first, Exit.succeed(undefined));
-              yield* Effect.sync(() => rmSync(socketPath, { force: true }));
+        const second = yield* Scope.make();
+        yield* Layer.buildWithScope(serverLayer(socketPath), second);
 
-              const second = yield* Scope.make();
-              yield* Layer.buildWithScope(serverLayer(socketPath), second);
-
-              // Retry across teardown because one call can still target the closing socket.
-              const pong = yield* client
-                .Ping()
-                .pipe(Effect.retry(Schedule.spaced("100 millis")), Effect.timeout("10 seconds"));
-              expect(pong).toBe("pong");
-              yield* Scope.close(second, Exit.succeed(undefined));
-            }).pipe(Effect.provide(layerProtocolIpc(bridge)), Effect.scoped),
-          );
-        } finally {
-          await bridge.dispose();
-        }
-      }),
+        // Retry across teardown because one call can still target the closing socket.
+        const pong = yield* client
+          .Ping()
+          .pipe(Effect.retry(Schedule.spaced("100 millis")), Effect.timeout("10 seconds"));
+        assert.strictEqual(pong, "pong");
+        yield* Scope.close(second, Exit.succeed(undefined));
+      }).pipe(Effect.provide(NodeServices.layer)),
     20_000,
   );
 });
