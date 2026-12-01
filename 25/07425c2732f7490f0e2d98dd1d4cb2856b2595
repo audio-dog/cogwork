@@ -1,0 +1,99 @@
+apps/desktop/src/renderer/src/features/plugin-configuration.test.ts
+  s_16624379228547::t_d6b3aee65a3d5c 51
+packages/contracts/GLOSSARY-contributions.md
+  s_409d033571137d::t_1ca520fb78f21f 30
+packages/contracts/src/plugin.ts
+  s_0443ba1fcc703b::t_dc7fa5dcdeacea 20-25,29
+packages/engine/plugins/bundles/github/mcp/github.json
+  s_0443ba1fcc703b::t_afc8e11a127146 5-7
+packages/engine/plugins/bundles/granola/mcp/granola.json
+  s_0443ba1fcc703b::t_851fbf77c11f1a 2-5
+packages/engine/plugins/bundles/linear/mcp/linear.json
+  s_0443ba1fcc703b::t_e8d5c5a3b9f4d4 5-44
+packages/engine/plugins/bundles/slack/mcp/slack.json
+  s_0443ba1fcc703b::t_e44a17a61a5499 2-5
+packages/engine/src/external-harness-runtime-launch.ts
+  s_219242797aaec0::t_0b23d73a8214a5 46-49
+packages/engine/src/external-harness-runtime-mcp.test.ts
+  s_3413493e14b360::t_8835ea578fb396 278-311
+packages/engine/src/plugin-fixtures.ts
+  s_219242797aaec0::t_720b2570c84ccd 123,157-173
+packages/engine/src/plugin-manifest.ts
+  s_0443ba1fcc703b::t_161c3fc11d4dc2 53-56,62
+packages/engine/src/plugin.test.ts
+  s_3413493e14b360::t_55d54013cf1382 9,22,28-29,187-266
+packages/engine/src/plugin.ts
+  s_0443ba1fcc703b::t_66d1cb0aec6962 156-160
+packages/engine/src/run-plan-mcp.test.ts
+  s_219242797aaec0::t_fcff244ca30b02 1-65
+packages/engine/src/run-plan-resolution.test.ts
+  s_16624379228547::t_ab3ed4f6aff967 183
+packages/engine/src/run-plan-resolution.ts
+  s_16624379228547::t_8fe565a8cf5b32 43,94,251,285
+packages/engine/src/run-preparation.ts
+  s_3413493e14b360::t_694afd70ffdf56 24,32,109,136-149,271
+packages/engine/src/workflow-machine-readiness.test.ts
+  s_16624379228547::t_abf0c9c9060fbb 103-108
+packages/engine/src/workflow-machine-readiness.ts
+  s_b6983a1e46d660::t_ba07ca1b5e84f6 29
+packages/engine/src/workflow-run-run-plan.test.ts
+  s_3413493e14b360::t_0f832880994c50 4,134-182
+packages/engine/src/workflow-run.ts
+  s_16624379228547::t_fd246f3feaa053 248
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2507425c2732f7490f0e2d98dd1d4cb2856b2595",
+  "prompts": {},
+  "sessions": {
+    "s_0443ba1fcc703b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f09a99e9-2865-471a-a15d-5b0e2e10670a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_16624379228547": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a058bab337ed6413d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_219242797aaec0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "634acf55-d82f-4fe7-9dd4-6ac38723434e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3413493e14b360": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a32a38235249f131c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_409d033571137d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a8c006a9d0ad64257",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b6983a1e46d660": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a0b70ee7852021487",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
