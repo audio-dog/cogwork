@@ -4,10 +4,13 @@ import f01 from "./configs/lint/areas/f-01.ts";
 import f02 from "./configs/lint/areas/f-02.ts";
 import f03 from "./configs/lint/areas/f-03.ts";
 import f04 from "./configs/lint/areas/f-04.ts";
+import f05 from "./configs/lint/areas/f-05.ts";
 import f07 from "./configs/lint/areas/f-07.ts";
 import f08 from "./configs/lint/areas/f-08.ts";
 import f09 from "./configs/lint/areas/f-09.ts";
+import f11 from "./configs/lint/areas/f-11.ts";
 import f12 from "./configs/lint/areas/f-12.ts";
+import f20 from "./configs/lint/areas/f-20.ts";
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
 import effect from "./configs/lint/oxlint/effect.ts";
 import shekohex from "./configs/lint/oxlint/shekohex.ts";
@@ -50,6 +53,8 @@ export default defineConfig({
     "cogwork/no-native-button-mismatch": "error",
     "cogwork/no-select-without-items": "error",
     "cogwork/no-side-effect-in-state-updater": "error",
+    "cogwork/no-ternary-in-ternary-branch-function": "error",
+    "eslint/no-nested-ternary": "error",
     "no-restricted-properties": [
       "error",
       {
@@ -114,6 +119,12 @@ export default defineConfig({
       },
     },
     {
+      files: ["packages/ui/src/components/**"],
+      rules: {
+        "eslint/no-nested-ternary": "off",
+      },
+    },
+    {
       files: ["**/routes/**"],
       rules: {
         "unicorn/filename-case": "off",
@@ -128,6 +139,8 @@ export default defineConfig({
         "apps/desktop/src/main/engine-supervisor-restart.test.ts",
         "apps/desktop/src/main/engine-supervisor-start.test.ts",
         "apps/desktop/src/main/engine-supervisor-stop.test.ts",
+        "apps/desktop/src/main/ipc-fixtures.ts",
+        "apps/desktop/src/main/ipc-profiling.test.ts",
         "apps/desktop/src/main/ipc.test.ts",
         "apps/desktop/src/main/quit.test.ts",
         "apps/desktop/src/main/window.test.ts",
@@ -180,9 +193,12 @@ export default defineConfig({
     f02,
     f03,
     f04,
+    f05,
     f07,
     f08,
     f09,
+    f11,
     f12,
+    f20,
   ],
 });

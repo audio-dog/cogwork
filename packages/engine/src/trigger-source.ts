@@ -101,12 +101,15 @@ export interface TriggerReadPort {
 
 export type TriggerHealthReport = (message: string | null) => Effect.Effect<void>;
 
-export class SourceFailure extends Schema.TaggedError<SourceFailure>()("SourceFailure", {
-  source: TriggerSourceId,
-  reason: Schema.Literals(["auth", "unavailable", "rate-limited", "decode", "connection-not-ready"]),
-  retryAfterMillis: Schema.NullOr(Schema.Natural),
-  message: Schema.String,
-}) {}
+export class SourceFailure extends Schema.TaggedError<SourceFailure, { readonly brand: unique symbol }>()(
+  "SourceFailure",
+  {
+    source: TriggerSourceId,
+    reason: Schema.Literals(["auth", "unavailable", "rate-limited", "decode", "connection-not-ready"]),
+    retryAfterMillis: Schema.NullOr(Schema.Natural),
+    message: Schema.String,
+  },
+) {}
 
 export interface TriggerEntry extends WorkflowCatalogEntry {
   readonly triggerKind: "condition" | "occurrence";

@@ -33,6 +33,9 @@ const ProfileIcon = scopeIcons["settings-profile"];
 
 type Highlight = { readonly _tag: "user" } | { readonly _tag: "workspace"; readonly id: Workspace["id"] };
 
+const workspaceScopes = (workspace: Workspace | undefined): readonly ScopeRef[] =>
+  workspace ? workspaceScopeKinds.map((scopeKind) => ({ kind: scopeKind, workspaceId: workspace.id })) : [];
+
 /** How much of a place is picked. Distinct from `count`, which is how much lives there. */
 type Selection = "none" | "some" | "all";
 
@@ -161,11 +164,7 @@ export function CustomizePlaceMenu({ kind }: { kind: ContributionKind }) {
   const workspace =
     highlight._tag === "workspace" ? workspaces.find((entry) => entry.id === highlight.id) : undefined;
   const user = highlight._tag === "user";
-  const shown: readonly ScopeRef[] = user
-    ? [profilePlace]
-    : workspace
-      ? workspaceScopeKinds.map((scopeKind) => ({ kind: scopeKind, workspaceId: workspace.id }))
-      : [];
+  const shown: readonly ScopeRef[] = user ? [profilePlace] : workspaceScopes(workspace);
 
   return (
     <Popover>

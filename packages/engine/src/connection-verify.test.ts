@@ -23,8 +23,7 @@ class FetchedUrls extends Context.Service<FetchedUrls, Ref.Ref<ReadonlyArray<str
   static readonly layer = Layer.effect(FetchedUrls, Ref.make<ReadonlyArray<string>>([]));
 }
 
-const urlOf = (input: RequestInfo | URL) =>
-  typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+const urlOf = (input: RequestInfo | URL) => (input instanceof Request ? input.url : String(input));
 
 const granolaInitializeResult = JSON.stringify({
   jsonrpc: "2.0",
