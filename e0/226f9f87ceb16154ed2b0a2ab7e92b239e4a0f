@@ -1,0 +1,53 @@
+apps/desktop/src/main/ipc-fixtures.ts
+  s_063820578f41c7::t_d332c450a18d7e 1-106
+apps/desktop/src/main/ipc-profiling.test.ts
+  s_063820578f41c7::t_62dbbbca8c641c 1-264
+apps/desktop/src/main/ipc-renderer-trust.test.ts
+  s_063820578f41c7::t_8384f0f749bdf8 1-98
+apps/desktop/src/main/ipc.test.ts
+  s_063820578f41c7::t_1880a6a5623899 4-20,40,47-71,74-93,95-132,134-156,158-162,164-166,168-171,173-175,177-203
+apps/desktop/src/main/ipc.ts
+  s_6ff93a0c6c7b43::t_ba717f0776fea6 32,199
+apps/desktop/src/main/process-health.ts
+  s_6ff93a0c6c7b43::t_89af50106ca704 4,24,29,39,73-76
+apps/desktop/src/main/quit.test.ts
+  s_07657a098d19ae::t_3986fefb61f85e 1-2,4,40-45,47-48,50-53,55-57,59,61-66,68-72,74,76-77,79,81-83
+configs/lint/areas/f-05.ts
+  s_063820578f41c7::t_ac080b7bb40010 1-15
+configs/lint/oxlint/effect.ts
+  s_6ff93a0c6c7b43::t_cf71526e202a55 102-104
+oxlint.config.ts
+  s_063820578f41c7::t_844626c40dc159 1-3,9-14,131-133,182
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e0226f9f87ceb16154ed2b0a2ab7e92b239e4a0f",
+  "prompts": {},
+  "sessions": {
+    "s_063820578f41c7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5fcca1e65c85c3a5",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_07657a098d19ae": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f5ca3627-1a97-4208-a4fa-13165d0794c0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6ff93a0c6c7b43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fb26a8c2-3ce1-465b-8638-a16ef9cf059e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
