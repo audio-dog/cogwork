@@ -1,77 +1,99 @@
 import { assert, describe, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 
 import { WorkspaceState } from "./daemon-event";
+import { assertRejected } from "./schema-rejection-fixtures";
 import { IssueTrackerConfig, linearTeams, SourceControlConfig, WorkspaceUpdate } from "./workspace";
 
 const tracker = (over: Partial<typeof IssueTrackerConfig.Encoded>) =>
-  Schema.decodeSync(IssueTrackerConfig)({ type: "linear", ...over });
+  Schema.decodeEffect(IssueTrackerConfig)({ type: "linear", ...over });
 
 describe("linearTeams", () => {
-  it("reads a single configured team", () => {
-    assert.deepStrictEqual([...linearTeams(tracker({ teams: ["GRO"] }))], ["GRO"]);
-  });
+  it.effect("reads a single configured team", () =>
+    Effect.gen(function* () {
+      assert.deepStrictEqual([...linearTeams(yield* tracker({ teams: ["GRO"] }))], ["GRO"]);
+    }),
+  );
 
-  it("reads the multi-team list in order", () => {
-    assert.deepStrictEqual([...linearTeams(tracker({ teams: ["GRO", "BIL"] }))], ["GRO", "BIL"]);
-  });
+  it.effect("reads the multi-team list in order", () =>
+    Effect.gen(function* () {
+      assert.deepStrictEqual([...linearTeams(yield* tracker({ teams: ["GRO", "BIL"] }))], ["GRO", "BIL"]);
+    }),
+  );
 
-  it("drops duplicate teams, keeping first-seen order", () => {
-    assert.deepStrictEqual([...linearTeams(tracker({ teams: ["GRO", "BIL", "GRO"] }))], ["GRO", "BIL"]);
-  });
+  it.effect("drops duplicate teams, keeping first-seen order", () =>
+    Effect.gen(function* () {
+      assert.deepStrictEqual(
+        [...linearTeams(yield* tracker({ teams: ["GRO", "BIL", "GRO"] }))],
+        ["GRO", "BIL"],
+      );
+    }),
+  );
 
-  it("is empty when a Linear tracker names no team", () => {
-    assert.deepStrictEqual([...linearTeams(tracker({}))], []);
-  });
+  it.effect("is empty when a Linear tracker names no team", () =>
+    Effect.gen(function* () {
+      assert.deepStrictEqual([...linearTeams(yield* tracker({}))], []);
+    }),
+  );
 
-  it("is empty for a non-Linear tracker", () => {
-    assert.deepStrictEqual([...linearTeams(tracker({ type: "github", teams: ["GRO"] }))], []);
-  });
+  it.effect("is empty for a non-Linear tracker", () =>
+    Effect.gen(function* () {
+      assert.deepStrictEqual([...linearTeams(yield* tracker({ type: "github", teams: ["GRO"] }))], []);
+    }),
+  );
 });
 
 describe("workspace account bindings", () => {
-  it("drops legacy tracker actor selectors", () => {
-    const decoded = Schema.decodeUnknownSync(IssueTrackerConfig)({
-      type: "github",
-      actorLogin: "legacy-login",
-      actorUserId: "legacy-user-id",
-    });
-    const encoded = Schema.encodeSync(IssueTrackerConfig)(decoded);
+  it.effect("drops legacy tracker actor selectors", () =>
+    Effect.gen(function* () {
+      const decoded = yield* Schema.decodeUnknownEffect(IssueTrackerConfig)({
+        type: "github",
+        actorLogin: "legacy-login",
+        actorUserId: "legacy-user-id",
+      });
+      const encoded = yield* Schema.encodeEffect(IssueTrackerConfig)(decoded);
 
-    assert.isFalse("actorLogin" in encoded);
-    assert.isFalse("actorUserId" in encoded);
-  });
+      assert.isFalse("actorLogin" in encoded);
+      assert.isFalse("actorUserId" in encoded);
+    }),
+  );
 
-  it("drops the legacy source-control actor selector", () => {
-    const decoded = Schema.decodeUnknownSync(SourceControlConfig)({
-      type: "github",
-      actorLogin: "legacy-login",
-    });
-    const encoded = Schema.encodeSync(SourceControlConfig)(decoded);
+  it.effect("drops the legacy source-control actor selector", () =>
+    Effect.gen(function* () {
+      const decoded = yield* Schema.decodeUnknownEffect(SourceControlConfig)({
+        type: "github",
+        actorLogin: "legacy-login",
+      });
+      const encoded = yield* Schema.encodeEffect(SourceControlConfig)(decoded);
 
-    assert.isFalse("actorLogin" in encoded);
-  });
+      assert.isFalse("actorLogin" in encoded);
+    }),
+  );
 });
 
 describe("GitHub priority source", () => {
-  it("stores the stable organization issue field ID", () => {
-    const configured = Schema.decodeSync(IssueTrackerConfig)({
-      type: "github",
-      priority: { field: 42 },
-    });
+  it.effect("stores the stable organization issue field ID", () =>
+    Effect.gen(function* () {
+      const configured = yield* Schema.decodeEffect(IssueTrackerConfig)({
+        type: "github",
+        priority: { field: 42 },
+      });
 
-    assert.deepStrictEqual(configured.priority, { field: 42 });
-  });
+      assert.deepStrictEqual(configured.priority, { field: 42 });
+    }),
+  );
 
-  it("rejects typed project coordinates", () => {
-    assert.throws(() =>
-      Schema.decodeUnknownSync(IssueTrackerConfig)({
+  it.effect("rejects typed project coordinates", () =>
+    assertRejected(
+      Schema.decodeUnknownEffect(IssueTrackerConfig)({
         type: "github",
         priority: { project: 1, field: "Priority" },
       }),
-    );
-  });
+      '["priority"]["field"]',
+    ),
+  );
 });
 
 describe("assignee allowlist identities", () => {
@@ -96,24 +118,26 @@ describe("assignee allowlist identities", () => {
     assert.include(outcome ?? "accepted", expected);
   });
 
-  it("still publishes a stored workspace whose allowlist holds a username", () => {
-    const state = Schema.decodeUnknownSync(WorkspaceState)({
-      _tag: "Registered",
-      id: "cogwork",
-      displayName: "cogwork",
-      checkoutPath: "/repos/cogwork",
-      issueTracker: "linear",
-      record: {
-        ...update("linear", ["taylor.steele"]),
+  it.effect("still publishes a stored workspace whose allowlist holds a username", () =>
+    Effect.gen(function* () {
+      const state = yield* Schema.decodeEffect(WorkspaceState)({
+        _tag: "Registered",
+        id: "cogwork",
+        displayName: "cogwork",
         checkoutPath: "/repos/cogwork",
-        linearHistory: false,
-      },
-      contributions: [],
-    });
+        issueTracker: "linear",
+        record: {
+          ...update("linear", ["taylor.steele"]),
+          checkoutPath: "/repos/cogwork",
+          linearHistory: false,
+        },
+        contributions: [],
+      });
 
-    assert.deepStrictEqual(
-      WorkspaceState.guards.Registered(state) ? state.record.issueTracker.assigneeAllowlist : null,
-      ["taylor.steele"],
-    );
-  });
+      assert.deepStrictEqual(
+        WorkspaceState.guards.Registered(state) ? state.record.issueTracker.assigneeAllowlist : null,
+        ["taylor.steele"],
+      );
+    }),
+  );
 });
