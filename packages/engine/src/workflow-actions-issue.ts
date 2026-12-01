@@ -1,13 +1,14 @@
 import {
   WorkflowActionOrigin,
   type WorkflowActionPlanStep,
-  type WorkflowActionTarget,
+  WorkflowActionTarget,
   type WorkflowCatalogEntry,
   WorkflowCatalogKey,
   type WorkflowWorkspaceSource,
   WorkItemId,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
@@ -62,16 +63,15 @@ const targetFields = (target: FrozenIssueTarget) => ({
 });
 
 const currentIssueTarget = (admission: TriggerAdmission, target: FrozenIssueTarget | null) => {
-  if (target === null) return Effect.succeed<WorkflowActionTarget>({ _tag: "NoWorkspace" });
+  if (target === null)
+    return Effect.succeed<WorkflowActionTarget>(WorkflowActionTarget.cases.NoWorkspace.make({}));
   const ref = admission.event.key;
-  if (ref._tag !== "Issue" || ref.workspace !== target.config.id) {
+  if (!Predicate.isTagged(ref, "Issue") || ref.workspace !== target.config.id) {
     return decodeFailure("The action cannot target this item in the selected Workspaces");
   }
-  return Effect.succeed<WorkflowActionTarget>({
-    _tag: "CurrentIssue",
-    ...targetFields(target),
-    issue: ref.id,
-  });
+  return Effect.succeed<WorkflowActionTarget>(
+    WorkflowActionTarget.cases.CurrentIssue.make({ ...targetFields(target), issue: ref.id }),
+  );
 };
 
 const issueTarget = (context: TargetContext) =>
@@ -83,7 +83,9 @@ const currentIssueTargetProducer: TargetProducer = (context) =>
 const newIssueTargetProducer: TargetProducer = (context) =>
   issueTarget(context).pipe(
     Effect.map((target): WorkflowActionTarget =>
-      target === null ? { _tag: "NoWorkspace" } : { _tag: "NewIssue", ...targetFields(target) },
+      target === null
+        ? WorkflowActionTarget.cases.NoWorkspace.make({})
+        : WorkflowActionTarget.cases.NewIssue.make(targetFields(target)),
     ),
   );
 
@@ -91,7 +93,7 @@ const existingIssueTarget = Effect.fn("WorkflowActionPlan.existingIssueTarget")(
   issueInput: string,
   target: FrozenIssueTarget | null,
 ) {
-  if (target === null) return { _tag: "NoWorkspace" } as const;
+  if (target === null) return WorkflowActionTarget.cases.NoWorkspace.make({});
   const prefix = `${target.config.id}:`;
   const hasWorkspacePrefix = issueInput.includes(":");
   if (hasWorkspacePrefix && !issueInput.startsWith(prefix)) {
@@ -106,7 +108,7 @@ const existingIssueTarget = Effect.fn("WorkflowActionPlan.existingIssueTarget")(
       }),
     ),
   );
-  return { _tag: "ExistingIssue", ...targetFields(target), issue } as const;
+  return WorkflowActionTarget.cases.ExistingIssue.make({ ...targetFields(target), issue });
 });
 
 const existingIssueTargetProducer: TargetProducer = (context) =>
@@ -149,7 +151,7 @@ const issueActionRow = (
 
 const targetIssue = (step: WorkflowActionPlanStep) => {
   const target = step.target;
-  return target._tag === "CurrentIssue" || target._tag === "ExistingIssue" ? target.issue : null;
+  return WorkflowActionTarget.isAnyOf(["CurrentIssue", "ExistingIssue"])(target) ? target.issue : null;
 };
 
 const requireIssueTarget = (step: WorkflowActionPlanStep) => {
@@ -162,7 +164,7 @@ const requireWorkspace = (context: ActionContext) =>
 
 const createIssue = Effect.fn("WorkflowActionPlan.createIssue")(function* (context: ActionContext) {
   const workspace = yield* requireWorkspace(context);
-  if (context.step.target._tag !== "NewIssue") return yield* invalidTarget(context.step);
+  if (!Predicate.isTagged(context.step.target, "NewIssue")) return yield* invalidTarget(context.step);
   return yield* context.tracker.createIssue(workspace, {
     title: stringInput(context.step, "issue_title"),
     body: stringInput(context.step, "issue_body"),

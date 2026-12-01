@@ -1,4 +1,4 @@
-import { IssueTrackerError } from "@cogwork/contracts";
+import { IssueTrackerError, WorkItemRef } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -141,9 +141,9 @@ describe("GitHub Trigger sources", () => {
       yield* Fiber.interrupt(observing);
 
       assert.deepStrictEqual(admitted, [
-        { _tag: "Issue", workspace: workspaceId, id: secondIssueId },
-        { _tag: "Issue", workspace: workspaceId, id: firstIssueId },
-        { _tag: "Issue", workspace: workspaceId, id: secondIssueId },
+        WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }),
+        WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
+        WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }),
       ]);
     }).pipe(
       Effect.provide(
@@ -213,9 +213,18 @@ describe("GitHub Trigger sources", () => {
         yield* Fiber.interrupt(observing);
 
         assert.deepStrictEqual(emitted, [
-          [{ _tag: "Issue", workspace: workspaceId, id: secondIssueId }, "comment:200:label:needs-triage"],
-          [{ _tag: "Issue", workspace: workspaceId, id: firstIssueId }, "comment:100:label:needs-triage"],
-          [{ _tag: "Issue", workspace: workspaceId, id: secondIssueId }, "comment:200:label:needs-triage"],
+          [
+            WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }),
+            "comment:200:label:needs-triage",
+          ],
+          [
+            WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
+            "comment:100:label:needs-triage",
+          ],
+          [
+            WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }),
+            "comment:200:label:needs-triage",
+          ],
         ]);
         assert.deepStrictEqual(health, ["#1: comment read failed (workspace github-workspace)", null]);
       }).pipe(
@@ -250,8 +259,8 @@ describe("GitHub Trigger sources", () => {
       assert.deepStrictEqual(
         Option.getOrThrow(result).map(({ key }) => key),
         [
-          { _tag: "Issue", workspace: workspaceId, id: firstIssueId },
-          { _tag: "Issue", workspace: workspaceId, id: secondIssueId },
+          WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
+          WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }),
         ],
       );
     }).pipe(

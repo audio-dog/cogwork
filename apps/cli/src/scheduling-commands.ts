@@ -4,7 +4,7 @@ import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 
 import { overSocket, socketFlag } from "./commands";
-import { makeDaemonClient } from "./rpc";
+import { DaemonClient } from "./rpc";
 
 const schedulingActions = {
   pause: "paused",
@@ -13,7 +13,7 @@ const schedulingActions = {
 
 const setScheduling = Effect.fn("commands.setScheduling")(
   function* (options: { readonly socketPath: string; readonly desired: SchedulingState }) {
-    const client = yield* makeDaemonClient();
+    const client = yield* DaemonClient;
     const scheduler = yield* client.SetScheduling({ desired: options.desired });
     yield* Console.log(`scheduling: ${scheduler.scheduling}`);
   },

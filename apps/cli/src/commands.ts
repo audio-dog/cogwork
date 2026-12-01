@@ -7,7 +7,7 @@ import * as Schema from "effect/Schema";
 import { SocketErrorReason, SocketOpenError } from "effect/socket/Socket";
 
 import { defaultControlStorePath, defaultSocketPath } from "./paths";
-import { clientLayer, makeDaemonClient } from "./rpc";
+import { clientLayer, DaemonClient } from "./rpc";
 
 export const socketFlag = Flag.String("socket").pipe(
   Flag.withDescription("Path to the daemon control socket"),
@@ -40,7 +40,6 @@ export const reportDaemonTransportError = (socketPath: string, error: unknown) =
 
 export const overSocket = <E, R>(effect: Effect.Effect<void, E, R>, socketPath: string) =>
   effect.pipe(
-    Effect.scoped,
     Effect.provide(clientLayer(socketPath)),
     Effect.tapError((error) => reportDaemonTransportError(socketPath, error)),
   );
@@ -53,8 +52,8 @@ export interface ControlStoreReadOptions {
 export const currentControlStore = (options: ControlStoreReadOptions) =>
   daemonOrStore(
     Effect.gen(function* () {
-      const client = yield* makeDaemonClient();
+      const client = yield* DaemonClient;
       return yield* client.GetControlStore();
-    }).pipe(Effect.scoped, Effect.provide(clientLayer(options.socketPath))),
+    }).pipe(Effect.provide(clientLayer(options.socketPath))),
     readControlStore(options.controlStorePath),
   );

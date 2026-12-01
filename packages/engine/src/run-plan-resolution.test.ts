@@ -1,14 +1,18 @@
 import {
+  Cause,
+  ConnectionId,
   type HandbackRecord,
   HarnessName,
   NeedIdentity,
   RunId,
   RunPlan,
   RunPlanContributionMember,
+  RunPlanSubagent,
   WorkflowCatalog,
   WorkflowId,
   WorkflowOperation,
   WorkItemId,
+  WorkItemRef,
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
@@ -23,6 +27,7 @@ import {
   resolveRunPlan,
 } from "./run-plan-resolution";
 import { TriggerAdmission } from "./trigger-observation-admission";
+import { TriggerEventPayload } from "./trigger-source";
 
 const encodePlan = Schema.encodeEffect(RunPlan);
 const decodeAdmission = Schema.decodeEffect(TriggerAdmission);
@@ -112,9 +117,9 @@ const lineage = { root: "issue:cogwork:%2342", parent: null, hop: 0 };
 
 const issueAdmissionInput: typeof TriggerAdmission.Encoded = {
   event: {
-    key: { _tag: "Issue", workspace: "cogwork", id: "#42" },
+    key: WorkItemRef.cases.Issue.make({ workspace: WorkspaceId.make("cogwork"), id: WorkItemId.make("#42") }),
     revision: "r1",
-    cause: { _tag: "Unknown" },
+    cause: Cause.cases.Unknown.make({}),
     atMillis: 5_000,
     entry: "github.issue-labeled",
     workspace: "cogwork",
@@ -182,13 +187,12 @@ const issueFacts = Effect.fn("RunPlanResolutionTest.issueFacts")(function* () {
     ],
     mcp: { servers: [], resolution: [] },
     subagents: [
-      {
-        _tag: "Unavailable",
+      RunPlanSubagent.cases.Unavailable.make({
         identity: "agent:reviewer",
         name: "reviewer",
         source: "/agents/reviewer.md",
         reason: "the file could not be read",
-      },
+      }),
     ],
   } satisfies RunPlanFacts;
 });
@@ -244,13 +248,12 @@ describe("resolveRunPlan", () => {
         skills: [{ identity: "skill:tdd", name: "tdd", source: "/skills/tdd/SKILL.md" }],
         mcp: [],
         subagents: [
-          {
-            _tag: "Unavailable",
+          RunPlanSubagent.cases.Unavailable.make({
             identity: "agent:reviewer",
             name: "reviewer",
             source: "/agents/reviewer.md",
             reason: "the file could not be read",
-          },
+          }),
         ],
         hooks: [],
         middleware: ["sandbox", "persistence"],
@@ -312,28 +315,30 @@ describe("resolveRunPlan", () => {
   const granolaAdmission = decodeAdmission({
     ...issueAdmissionInput,
     event: {
-      key: { _tag: "GranolaNote", connection: "granola/person@example.com", noteId: "note-1" },
+      key: WorkItemRef.cases.GranolaNote.make({
+        connection: ConnectionId.make("granola/person@example.com"),
+        noteId: "note-1",
+      }),
       revision: "r2",
-      cause: { _tag: "Unknown" },
+      cause: Cause.cases.Unknown.make({}),
       atMillis: 5_000,
       entry: "granola.note-shared",
       workspace: null,
-      payload: {
-        _tag: "GranolaNote",
+      payload: TriggerEventPayload.cases.GranolaNote.make({
         title: "Weekly sync",
         attendees: ["Taylor", "Ari"],
         calendarEvent: "Weekly sync · 09:00",
         summary: "Ship the smaller change.",
         transcript: "Taylor: Ship it.\nAri: Agreed.",
-      },
+      }),
     },
   });
   const scheduleAdmission = decodeAdmission({
     ...issueAdmissionInput,
     event: {
-      key: { _tag: "ScheduleInstant", workflow: "coding", instantMillis: 1_000 },
+      key: WorkItemRef.cases.ScheduleInstant.make({ workflow: "coding", instantMillis: 1_000 }),
       revision: "1000",
-      cause: { _tag: "Clock" },
+      cause: Cause.cases.Clock.make({}),
       atMillis: 1_000,
       entry: "schedule.daily",
       workspace: null,

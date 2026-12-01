@@ -1,7 +1,7 @@
 import {
   type AgUiEvent,
   keyOf,
-  type ParkReason,
+  ParkReason,
   type RunId,
   type RunRecord,
   WorkflowActionPlan,
@@ -36,6 +36,7 @@ import { RunLedger } from "./run-ledger";
 import { RunRecorder } from "./run-recorder";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
+import { TriggerEventPayload } from "./trigger-source";
 import type { WorkflowActionPlanDecodeError } from "./workflow-action-entry";
 import { buildWorkflowActionPlan, executeWorkflowActionPlan } from "./workflow-action-plan";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
@@ -107,7 +108,7 @@ const planRefusal = {
   declined: { status: "declined", result: (reason: string) => RefusedResult.PullRequestDeclined({ reason }) },
 } as const;
 
-export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(function* (
+export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
   pullRequestBuildInput: PullRequestBuildInput,
 ) {
   const coordination = yield* Coordination;
@@ -186,7 +187,7 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
   ) {
     const view = yield* coordination.read(admission.event.key);
     if (!view.counters(key).hopCapped) return false;
-    yield* coordination.park(admission.event.key, { _tag: "HopCap" }, key);
+    yield* coordination.park(admission.event.key, ParkReason.cases.HopCap.make({}), key);
     yield* complete(admission);
     return true;
   });
@@ -197,7 +198,7 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
   ) {
     const skipped: TriggerAdmission = {
       ...admission,
-      event: { ...admission.event, payload: { _tag: "NoLongerMatches", reason } },
+      event: { ...admission.event, payload: TriggerEventPayload.cases.NoLongerMatches.make({ reason }) },
     };
     yield* observationStore.putAll([skipped]);
     yield* complete(skipped);
@@ -206,7 +207,7 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
 
   const rejectPlan = (admission: TriggerAdmission, reason: string) =>
     coordination
-      .park(admission.event.key, { _tag: "PlanRejected", reason, entry: admission.event.entry })
+      .park(admission.event.key, ParkReason.cases.PlanRejected.make({ reason, entry: admission.event.entry }))
       .pipe(
         Effect.andThen(complete(admission)),
         Effect.map(() => "skipped" as const),
@@ -435,4 +436,4 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
   };
 });
 
-export type WorkflowRunAttempts = Effect.Success<ReturnType<typeof makeWorkflowRunAttempts>>;
+export type WorkflowRunAttempts = Effect.Success<ReturnType<typeof make>>;

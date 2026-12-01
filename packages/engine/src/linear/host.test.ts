@@ -17,7 +17,7 @@ import { CredentialStore } from "../credential-store";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import { LinearClient, layer } from "./client";
 import type { LinearTeamRef } from "./client-transport";
-import { makeIssueActions, makeIssueReads } from "./host";
+import { issueActionsOf, issueReadsOf } from "./host";
 import { wireCodec } from "./markers";
 
 const workspace: WorkspaceIssueTrackerBinding = {
@@ -58,7 +58,7 @@ describe("Linear trigger prose", () => {
         ),
       );
 
-      const prose = yield* makeIssueReads(client).readTriggerProse(workspace, issueId);
+      const prose = yield* issueReadsOf(client).readTriggerProse(workspace, issueId);
 
       assert.deepStrictEqual(
         prose.comments.map(({ author, authoredByPerson }) => ({ author, authoredByPerson })),
@@ -117,7 +117,7 @@ describe("Linear issue listing", () => {
   it.effect("asks Linear for open issues the allowlist owns on Trigger reads, and leaves observe wide", () =>
     Effect.gen(function* () {
       const filters = recordSentFilters();
-      const reads = makeIssueReads(yield* LinearClient);
+      const reads = issueReadsOf(yield* LinearClient);
       const openOwned = {
         state: { type: { nin: ["completed", "canceled"] } },
         assignee: { id: { in: ["owner-id"] } },
@@ -162,7 +162,7 @@ const failForTeam =
 describe("Linear reads over several teams", () => {
   it.effect("lists the labels of the teams that read when another team fails", () =>
     Effect.gen(function* () {
-      const reads = makeIssueReads(yield* LinearClient);
+      const reads = issueReadsOf(yield* LinearClient);
 
       assert.deepStrictEqual(yield* reads.listLabels(twoTeamWorkspace), ["needs-triage"]);
     }).pipe(Effect.provide(Layer.mock(LinearClient, { listLabels: failForTeam("PLAT", ["needs-triage"]) }))),
@@ -170,7 +170,7 @@ describe("Linear reads over several teams", () => {
 
   it.effect("fails observe when one team fails, so no team's items look inactive", () =>
     Effect.gen(function* () {
-      const reads = makeIssueReads(yield* LinearClient);
+      const reads = issueReadsOf(yield* LinearClient);
 
       const error = yield* Effect.flip(reads.observe(twoTeamWorkspace));
 
@@ -180,7 +180,7 @@ describe("Linear reads over several teams", () => {
 
   it.effect("fails a Trigger read when every team fails", () =>
     Effect.gen(function* () {
-      const reads = makeIssueReads(yield* LinearClient);
+      const reads = issueReadsOf(yield* LinearClient);
 
       const error = yield* Effect.flip(reads.openItemsWithLabel(twoTeamWorkspace, "needs-triage"));
 
@@ -235,7 +235,7 @@ describe("Linear park notices", () => {
         ),
       );
 
-      yield* makeIssueActions(client).deleteParkNotices(workspace, issueId);
+      yield* issueActionsOf(client).deleteParkNotices(workspace, issueId);
 
       assert.deepStrictEqual(deleted, ["a", "e"]);
     }),

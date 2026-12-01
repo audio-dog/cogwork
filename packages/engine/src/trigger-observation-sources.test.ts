@@ -25,11 +25,11 @@ import { granolaEntries } from "./granola-source";
 import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
 import { LinearClient } from "./linear/client";
 import type { LinearTeamRef } from "./linear/client-transport";
-import { makeIssueReads } from "./linear/host";
+import { issueReadsOf } from "./linear/host";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { makeScriptedSource } from "./scripted-source";
-import { makeTrackerTriggerSource, trackerTriggerEntries } from "./tracker-trigger-source";
+import { trackerTriggerSourceOf, trackerTriggerEntries } from "./tracker-trigger-source";
 import { make } from "./trigger-observation";
 import {
   coordinationService,
@@ -48,6 +48,7 @@ import {
   triggerId,
   ungatedWorkspace,
   workflowService,
+  observationServicesLayer,
 } from "./trigger-observation-fixtures";
 import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
 import { SourceFailure, TriggerSources } from "./trigger-source";
@@ -63,6 +64,7 @@ describe("TriggerObservation", () => {
       const scripted = yield* makeScriptedSource("clock", clockEntries);
       const bus = yield* makeDaemonEventBus;
       const observation = yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [scripted.source]),
@@ -189,6 +191,7 @@ describe("TriggerObservation", () => {
         new SourceFailure({ source: "clock", message: "wait", ...failure }),
       );
       const observation = yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [failing]),
@@ -218,7 +221,7 @@ describe("TriggerObservation", () => {
       yield* TestClock.setTime(864_000_000);
       const changedReads = yield* Ref.make<ReadonlyArray<number>>([]);
       const emptyTracker = yield* makeEmptyIssueTracker;
-      const tracker = makeTrackerTriggerSource(
+      const tracker = trackerTriggerSourceOf(
         "github",
         {
           ...emptyTracker,
@@ -250,6 +253,7 @@ describe("TriggerObservation", () => {
       const sourceRevision = yield* Ref.make<string | null>(null);
       const bus = yield* makeDaemonEventBus;
       yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [tracker]),
@@ -287,6 +291,7 @@ describe("TriggerObservation", () => {
         }),
       );
       yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [blocked]),
@@ -325,6 +330,7 @@ describe("TriggerObservation", () => {
       const bus = yield* makeDaemonEventBus;
       const tracker = yield* makeEmptyIssueTracker;
       const observation = yield* make.pipe(
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, [scripted.source]),
@@ -410,9 +416,9 @@ describe("TriggerObservation", () => {
       });
       const auditIssueId = Schema.decodeSync(WorkItemId)("AUD-1");
       return Effect.gen(function* () {
-        const tracker = makeTrackerTriggerSource(
+        const tracker = trackerTriggerSourceOf(
           "linear",
-          makeIssueReads(yield* LinearClient),
+          issueReadsOf(yield* LinearClient),
           Effect.succeed({ workspaces: [linearWorkspace], failures: [] }),
           null,
         );

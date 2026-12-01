@@ -12,6 +12,7 @@ import type * as HttpServer from "effect/http/HttpServer";
 import * as Latch from "effect/Latch";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import * as Predicate from "effect/Predicate";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Redacted from "effect/Redacted";
 import * as Sink from "effect/Sink";
@@ -27,7 +28,7 @@ const interruptionGate = Latch.makeUnsafe();
 
 const loginConfigFromServer = (server: HttpServer.HttpServer["Service"]): LinearLoginConfig => {
   const { address } = server;
-  if (address._tag === "UnixPathAddress") assert.fail("Expected an ephemeral TCP address");
+  if (Predicate.isTagged(address, "UnixPathAddress")) assert.fail("Expected an ephemeral TCP address");
   return { clientId: "client-1", redirectPort: address.port };
 };
 

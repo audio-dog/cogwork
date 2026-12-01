@@ -1,11 +1,12 @@
 import {
   BranchName,
+  Cause,
   ConnectionId,
   IssueTrackerType,
   keyOf,
   LineageId,
   WorkflowActionArtifact,
-  type WorkItemRef,
+  WorkItemRef,
   WorkspaceConfig,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -13,6 +14,7 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 
@@ -48,15 +50,14 @@ const codingSourceControlLayer = Layer.effect(
     ...emptySourceControl,
     workflowCatalogContribution: { entries: githubSourceControlActionEntries, templates: [] },
     resolvePullRequest: (_workspace, item) => {
-      const pullRequest =
-        item._tag === "PullRequest"
-          ? {
-              number: item.number,
-              url: `https://example.test/pull/${item.number}`,
-              headBranch: `${item.number}-follow-up`,
-              baseBranch: "main",
-            }
-          : null;
+      const pullRequest = Predicate.isTagged(item, "PullRequest")
+        ? {
+            number: item.number,
+            url: `https://example.test/pull/${item.number}`,
+            headBranch: `${item.number}-follow-up`,
+            baseBranch: "main",
+          }
+        : null;
       return Effect.succeed(pullRequest);
     },
     openWorkflowPullRequest: (_workspace, input) =>
@@ -167,7 +168,8 @@ describe("WorkflowRun", () => {
         event: {
           key: item,
           revision: `${triggerId}:${keyOf(item)}`,
-          cause: triggerId === "needs-info-comment" ? { _tag: "Person" } : { _tag: "Unknown" },
+          cause:
+            triggerId === "needs-info-comment" ? Cause.cases.Person.make({}) : Cause.cases.Unknown.make({}),
           atMillis: 1_000,
           entry: selected.entry,
           workspace: workspace.config.id,
@@ -217,11 +219,10 @@ describe("WorkflowRun", () => {
           Effect.tap(({ runner }) => runner.execute(admission)),
         );
       const issue = (id: string) =>
-        ({
-          _tag: "Issue",
+        WorkItemRef.cases.Issue.make({
           workspace: workspace.config.id,
           id: decodeWorkItem(id),
-        }) satisfies WorkItemRef;
+        });
       const needsInfoProgram = yield* runCodingAdmission(admissionFor("needs-triage", issue("#800")), {
         summary: "More information needed",
         stuck: false,
@@ -241,11 +242,13 @@ describe("WorkflowRun", () => {
         inputs: { pr_title: "Implement retries", pr_body: "Closes #802" },
       });
       yield* runCodingAdmission(
-        admissionFor("checks-failed", {
-          _tag: "PullRequest",
-          workspace: workspace.config.id,
-          number: 803,
-        }),
+        admissionFor(
+          "checks-failed",
+          WorkItemRef.cases.PullRequest.make({
+            workspace: workspace.config.id,
+            number: 803,
+          }),
+        ),
         {
           summary: "Fixed failing check",
           stuck: false,

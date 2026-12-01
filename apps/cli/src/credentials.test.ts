@@ -1,19 +1,15 @@
-import { connectionIdOf } from "@cogwork/contracts";
 import { CredentialStore } from "@cogwork/engine";
-import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
-import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Redacted from "effect/Redacted";
 import * as Result from "effect/Result";
-import * as Schema from "effect/Schema";
 
 import { layer, makeFileStore } from "./credentials";
+import { onDisk, providerKey } from "./credentials-fixtures";
 
 const stored = (accessToken: string, expiresAtMillis = Number.MAX_SAFE_INTEGER) =>
   ({
@@ -42,11 +38,6 @@ const providerAccount: CredentialStore.ProviderAccount = {
   envVars: ["ANTHROPIC_API_KEY"],
 };
 
-const providerKey = (provider: string, key: string): CredentialStore.StoredProviderKey => ({
-  provider,
-  key: Redacted.make(key),
-});
-
 const tokenEndpoint: typeof globalThis.fetch = () =>
   Promise.resolve(
     Response.json({
@@ -56,27 +47,6 @@ const tokenEndpoint: typeof globalThis.fetch = () =>
       scope: "read write",
       refresh_token: "rotated-refresh",
     }),
-  );
-
-const onDisk = <A, E>(
-  use: (paths: {
-    readonly filePath: string;
-    readonly fs: FileSystem.FileSystem;
-  }) => Effect.Effect<A, E, FileSystem.FileSystem | Path.Path | ChildProcessSpawner.ChildProcessSpawner>,
-) =>
-  Effect.gen(function* () {
-    const fs = yield* FileSystem.FileSystem;
-    const path = yield* Path.Path;
-    const dir = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-credentials-" });
-    return yield* use({ filePath: path.join(dir, "nested", "credentials.json"), fs });
-  }).pipe(
-    Effect.scoped,
-    Effect.provide(
-      Layer.mergeAll(
-        NodeServices.layer,
-        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { LINEAR_API_KEY: "env-key" } })),
-      ),
-    ),
   );
 
 const seed = Effect.fn("seed")(function* (
@@ -114,156 +84,6 @@ describe("file-backed credential store", () => {
         yield* file.save(stored("oauth-token"));
         const info = yield* fs.stat(filePath);
         assert.strictEqual(info.mode & 0o777, 0o600);
-      }),
-    ),
-  );
-
-  it.effect("persists a GitHub CLI source marker without a token", () =>
-    onDisk(({ filePath, fs }) =>
-      Effect.gen(function* () {
-        const file = yield* makeFileStore(filePath);
-        const connectionId = connectionIdOf("github", "octocat");
-        yield* file.saveConnectionCredential?.({ _tag: "GitHubCli", connectionId });
-
-        assert.deepStrictEqual(yield* file.loadConnectionCredentials, [{ _tag: "GitHubCli", connectionId }]);
-        const decoded = yield* Schema.decodeEffect(Schema.fromJsonString(CredentialStore.CredentialFile))(
-          yield* fs.readFileString(filePath),
-        );
-        assert.deepStrictEqual(decoded, {
-          version: 3,
-          credentials: [],
-          providerKeys: [],
-          connectionCredentials: [{ _tag: "GitHubCli", connectionId }],
-        });
-      }),
-    ),
-  );
-
-  it.effect("keeps OAuth and API key secrets for one Connection", () =>
-    onDisk(({ filePath }) =>
-      Effect.gen(function* () {
-        const file = yield* makeFileStore(filePath);
-        const connectionId = connectionIdOf("granola", "person@example.com");
-
-        yield* file.saveConnectionCredential?.({ _tag: "Stored", connectionId });
-        yield* file.saveConnectionCredential?.({
-          _tag: "ApiKey",
-          connectionId,
-          key: Redacted.make("grn_secret"),
-        });
-        yield* file.save({
-          issueTracker: "granola",
-          organization: "person@example.com",
-          actorUserId: "person@example.com",
-          oauthClientId: "granola-client",
-          token: {
-            accessToken: Redacted.make("revoked-token"),
-            refreshToken: Redacted.make("revoked-refresh"),
-            expiresAtMillis: 0,
-            scopes: ["mcp"],
-          },
-        });
-
-        const credentials = yield* file.loadConnectionCredentials ?? Effect.succeed([]);
-        assert.deepStrictEqual(
-          credentials.map((credential) => credential._tag),
-          ["Stored", "ApiKey"],
-        );
-        const store = CredentialStore.make({ stored: file });
-        const credential = yield* store.bearerToken({
-          connectionId,
-          key: connectionId,
-          issueTracker: "granola",
-          organization: "person@example.com",
-          tokenEnv: "GRANOLA_API_KEY",
-          clientCredentials: null,
-          oauthClientId: null,
-        });
-        assert.strictEqual(credential.source, "stored-key");
-        assert.strictEqual(Redacted.value(credential.token), "grn_secret");
-      }),
-    ),
-  );
-
-  it.effect("serializes writes across credential kinds", () =>
-    onDisk(({ filePath }) =>
-      Effect.gen(function* () {
-        const file = yield* makeFileStore(filePath);
-        const connectionId = connectionIdOf("slack", "T-STUB");
-        yield* Effect.all(
-          [
-            file.save({
-              issueTracker: "slack",
-              organization: "T-STUB",
-              actorUserId: "U-STUB",
-              token: {
-                accessToken: Redacted.make("slack-access"),
-                refreshToken: Redacted.make("slack-refresh"),
-                expiresAtMillis: Number.MAX_SAFE_INTEGER,
-                scopes: ["channels:history"],
-              },
-            }),
-            file.saveProviderKey?.(providerKey("anthropic", "provider-key")) ?? Effect.void,
-            file.saveConnectionCredential?.({ _tag: "Stored", connectionId }) ?? Effect.void,
-          ],
-          { concurrency: "unbounded" },
-        );
-
-        assert.strictEqual((yield* file.load).length, 1);
-        assert.strictEqual((yield* file.loadProviderKeys ?? Effect.succeed([])).length, 1);
-        assert.strictEqual((yield* file.loadConnectionCredentials ?? Effect.succeed([])).length, 1);
-      }),
-    ),
-  );
-
-  it.effect("removes a Connection source and browser grant in one write", () =>
-    onDisk(({ filePath }) =>
-      Effect.gen(function* () {
-        const file = yield* makeFileStore(filePath);
-        const connectionId = connectionIdOf("slack", "T-STUB");
-        yield* file.save({
-          issueTracker: "slack",
-          organization: "T-STUB",
-          actorUserId: "U-STUB",
-          token: {
-            accessToken: Redacted.make("slack-access"),
-            refreshToken: Redacted.make("slack-refresh"),
-            expiresAtMillis: Number.MAX_SAFE_INTEGER,
-            scopes: ["channels:history"],
-          },
-        });
-        yield* file.saveConnectionCredential?.({ _tag: "Stored", connectionId });
-
-        yield* CredentialStore.make({ stored: file }).removeConnection(connectionId);
-
-        assert.deepStrictEqual(yield* file.load, []);
-        assert.deepStrictEqual(yield* file.loadConnectionCredentials, []);
-      }),
-    ),
-  );
-
-  it.effect("browser login replaces a Connection's previous source", () =>
-    onDisk(({ filePath }) =>
-      Effect.gen(function* () {
-        const file = yield* makeFileStore(filePath);
-        const save = file.saveConnectionCredential;
-        if (!save) return assert.fail("Expected Connection credential persistence");
-        const linearId = connectionIdOf("linear", "acme");
-        const granolaId = connectionIdOf("granola", "person@example.com");
-
-        yield* Effect.forEach(
-          [linearId, granolaId],
-          (connectionId) =>
-            save({ _tag: "ApiKey", connectionId, key: Redacted.make("old-key") }).pipe(
-              Effect.andThen(save({ _tag: "Stored", connectionId })),
-            ),
-          { concurrency: 1 },
-        );
-
-        assert.deepStrictEqual(yield* file.loadConnectionCredentials, [
-          { _tag: "Stored", connectionId: linearId },
-          { _tag: "Stored", connectionId: granolaId },
-        ]);
       }),
     ),
   );

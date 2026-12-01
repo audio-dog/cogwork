@@ -6,6 +6,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import type * as PlatformError from "effect/PlatformError";
+import * as Predicate from "effect/Predicate";
 import * as ChildProcess from "effect/process/ChildProcess";
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
 import * as Stream from "effect/Stream";
@@ -25,7 +26,7 @@ const noFiles: ReadonlyArray<string> = [];
 const recoverNotFound =
   <A, E>(fallback: A, fail: (error: PlatformError.PlatformError) => E) =>
   (error: PlatformError.PlatformError) =>
-    error.reason._tag === "NotFound" ? Effect.succeed(fallback) : Effect.fail(fail(error));
+    Predicate.isTagged(error.reason, "NotFound") ? Effect.succeed(fallback) : Effect.fail(fail(error));
 
 const captureWith = (spawner: ChildProcessSpawner["Service"]) => (command: ChildProcess.Command) =>
   Effect.scoped(

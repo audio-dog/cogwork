@@ -12,6 +12,7 @@ import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import type * as HttpServerResponse from "effect/http/HttpServerResponse";
 import * as Layer from "effect/Layer";
 import * as NetAddress from "effect/net/NetAddress";
+import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Result from "effect/Result";
 import type * as Scope from "effect/Scope";
@@ -60,7 +61,7 @@ const signIn = (tokenBody: unknown) =>
     const tokenRequests: Array<URLSearchParams> = [];
     const tokenEndpoint = HttpClient.make((request) =>
       Effect.sync(() => {
-        if (request.body._tag === "Uint8Array") {
+        if (Predicate.isTagged(request.body, "Uint8Array")) {
           tokenRequests.push(new URLSearchParams(new TextDecoder().decode(request.body.body)));
         }
         return HttpClientResponse.fromWeb(request, Response.json(tokenBody));

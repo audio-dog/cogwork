@@ -183,7 +183,7 @@ const bindServer =
 
 export const ownedToolNames = ["read", "write", "edit", "bash", "glob", "grep", "webfetch"] as const;
 
-export const makeOwnedToolSet = (
+export const ownedToolSetOf = (
   sandbox: WorktreeSandbox,
   runPromise: ToolRunPromise,
   profile: SandboxPolicy = readOnlyProfile,
@@ -226,4 +226,4 @@ export const makeOwnedToolSet = (
   }).server(bindServer(sandbox, runPromise, profile, "webfetch", WebFetchArgs)(webFetch)),
 });
 
-export type OwnedToolSet = ReturnType<typeof makeOwnedToolSet>;
+export type OwnedToolSet = ReturnType<typeof ownedToolSetOf>;

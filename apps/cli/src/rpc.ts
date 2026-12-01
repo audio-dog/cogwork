@@ -9,6 +9,8 @@ import * as NodeSocket from "@effect/platform-node/NodeSocket";
 import * as NodeSocketServer from "@effect/platform-node/NodeSocketServer";
 import * as Cause from "effect/Cause";
 import * as Config from "effect/Config";
+import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FiberMap from "effect/FiberMap";
@@ -18,7 +20,8 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Ref from "effect/Ref";
 import * as RpcClient from "effect/rpc/RpcClient";
-import { type FromClientEncoded, type FromServerEncoded, RequestId } from "effect/rpc/RpcMessage";
+import type { RpcClientError } from "effect/rpc/RpcClientError";
+import type { ExitEncoded, FromClientEncoded, FromServerEncoded } from "effect/rpc/RpcMessage";
 import * as RpcMiddleware from "effect/rpc/RpcMiddleware";
 import * as RpcServer from "effect/rpc/RpcServer";
 import * as Schema from "effect/Schema";
@@ -133,6 +136,19 @@ const daemonClientRpcs = DaemonRpcs.middleware(DaemonDeadlineMiddleware);
 
 export const makeDaemonClient = () => RpcClient.make(daemonClientRpcs);
 
+export class DaemonClient extends Context.Service<
+  DaemonClient,
+  RpcClient.FromGroup<typeof daemonClientRpcs, RpcClientError>
+>()("@cogwork/cli/rpc/DaemonClient") {}
+
+type EncodedExit = ExitEncoded<unknown, unknown>;
+type EncodedCause = Extract<EncodedExit, { readonly _tag: "Failure" }>["cause"][number];
+
+const ClientMessage = Data.taggedEnum<FromClientEncoded>();
+const ServerMessage = Data.taggedEnum<FromServerEncoded>();
+const EncodedExit = Data.taggedEnum<EncodedExit>();
+const EncodedCause = Data.taggedEnum<EncodedCause>();
+
 type ClientDeadlineKeys = ReadonlyMap<number, ReadonlySet<string>>;
 
 interface DeadlineRegistry {
@@ -184,9 +200,10 @@ const cancelResponseDeadline = (
   clientId: number,
   response: FromServerEncoded,
 ) => {
-  if (response._tag === "Chunk") return deadlines.remove(clientId, deadlineKey(clientId, response.requestId));
-  if (response._tag === "Exit") return deadlines.remove(clientId, deadlineKey(clientId, response.requestId));
-  if (response._tag === "ClientProtocolError" || response._tag === "Defect") {
+  if (ServerMessage.$is("Chunk")(response) || ServerMessage.$is("Exit")(response)) {
+    return deadlines.remove(clientId, deadlineKey(clientId, response.requestId));
+  }
+  if (ServerMessage.$is("ClientProtocolError")(response) || ServerMessage.$is("Defect")(response)) {
     return deadlines.removeClient(clientId);
   }
   return Effect.void;
@@ -196,7 +213,7 @@ const sendInterrupt = (
   upstream: RpcClient.Protocol["Service"],
   clientId: number,
   requestId: string | number,
-) => upstream.send(clientId, { _tag: "Interrupt", requestId } satisfies FromClientEncoded);
+) => upstream.send(clientId, ClientMessage.Interrupt({ requestId }));
 
 const notifyDeadline = (
   handlers: Ref.Ref<ReadonlyMap<number, (response: FromServerEncoded) => Effect.Effect<void>>>,
@@ -207,14 +224,12 @@ const notifyDeadline = (
   Ref.get(handlers).pipe(
     Effect.flatMap(
       (current) =>
-        current.get(clientId)?.({
-          _tag: "Exit",
-          requestId: RequestId(requestId),
-          exit: {
-            _tag: "Failure",
-            cause: [{ _tag: "Fail", error: encodedError }],
-          },
-        }) ?? Effect.void,
+        current.get(clientId)?.(
+          ServerMessage.Exit({
+            requestId,
+            exit: EncodedExit.Failure({ cause: [EncodedCause.Fail({ error: encodedError })] }),
+          }),
+        ) ?? Effect.void,
     ),
   );
 
@@ -318,12 +333,12 @@ export const daemonRpcDeadlineLayer = (
             ),
           ),
         send: (clientId, request, transferables) => {
-          if (request._tag === "Interrupt") {
+          if (ClientMessage.$is("Interrupt")(request)) {
             return deadlines
               .remove(clientId, deadlineKey(clientId, request.requestId))
               .pipe(Effect.andThen(upstream.send(clientId, request, transferables)));
           }
-          if (request._tag !== "Request") {
+          if (!ClientMessage.$is("Request")(request)) {
             return upstream.send(clientId, request, transferables);
           }
           return startDeadline(deadlines, handlers, upstream, encodeError, deadline, clientId, request).pipe(
@@ -380,7 +395,8 @@ export const serverLayer = (options: DaemonOptions) =>
   ).pipe(Layer.provide(gitLayer));
 
 export const clientLayer = (socketPath: string) =>
-  daemonRpcDeadlineLayer(daemonRpcDeadline).pipe(
+  Layer.effect(DaemonClient, makeDaemonClient()).pipe(
+    Layer.provideMerge(daemonRpcDeadlineLayer(daemonRpcDeadline)),
     Layer.provide(RpcClient.layerProtocolSocket()),
     Layer.provide(NodeSocket.layerNet({ path: socketPath })),
     Layer.provide(Daemon.serializationLayer),

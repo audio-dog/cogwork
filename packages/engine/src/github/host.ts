@@ -152,7 +152,7 @@ const issuePriorities = Effect.fn("github.issuePriorities")(function* (
   );
 });
 
-export const makeIssueReads = (client: GitHubClientService) => {
+export const issueReadsOf = (client: GitHubClientService) => {
   const issueRef = Effect.fn("github.issueRef")(function* (
     workspace: WorkspaceIssueTrackerBinding,
     id: WorkItemId,
@@ -298,7 +298,7 @@ export const makeIssueReads = (client: GitHubClientService) => {
   };
 };
 
-export const makeIssueActions = (client: GitHubClientService) => {
+export const issueActionsOf = (client: GitHubClientService) => {
   const target = Effect.fn("github.workflowActionTarget")(function* (
     workspace: WorkspaceIssueTrackerBinding,
   ) {

@@ -11,7 +11,7 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
 import { defaultSocketPath } from "./paths";
-import { clientLayer, makeDaemonClient } from "./rpc";
+import { clientLayer, DaemonClient } from "./rpc";
 
 const socketFlag = Flag.String("socket").pipe(
   Flag.withDescription("Path to the daemon control socket"),
@@ -86,7 +86,7 @@ const writeFixture = Effect.fn("replay.writeFixture")(function* (options: {
 }) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const client = yield* makeDaemonClient();
+  const client = yield* DaemonClient;
   const id = yield* decodeRunId(options.id);
   const { events, eventsPrunedAtMillis } = yield* client.GetRunEvents({ id });
   if (events.length === 0) return yield* new EmptyReplayFixture({ runId: id, eventsPrunedAtMillis });
@@ -118,7 +118,7 @@ export const exportReplayFixture = Effect.fn("replay.exportFixture")(function* (
   readonly id: string;
   readonly output: string;
 }) {
-  return yield* writeFixture(options).pipe(Effect.scoped, Effect.provide(clientLayer(options.socket)));
+  return yield* writeFixture(options).pipe(Effect.provide(clientLayer(options.socket)));
 });
 
 const readReport = Effect.fn("replay.readReport")(function* (file: string) {

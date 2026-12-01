@@ -1,12 +1,15 @@
 import {
-  type WorkflowAvailability,
+  Cause,
+  WorkflowAvailability,
   type WorkflowCatalogEntry,
   WorkflowCatalogKey,
   type WorkflowOption,
+  WorkItemRef,
 } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schedule from "effect/Schedule";
 import * as Stream from "effect/Stream";
@@ -132,15 +135,12 @@ const messageEvent = (
   message: SlackMessage,
   workContext: NonNullable<TriggerEvent["workContext"]>,
 ): TriggerEvent => ({
-  key: {
-    _tag: "SlackMessage",
-    team: session.team,
-    channel: message.channel,
-    ts: message.ts,
-    threadTs: rootTimestampOf(message),
-  },
+  key: WorkItemRef.cases.SlackMessage.make(
+    { team: session.team, channel: message.channel, ts: message.ts, threadTs: rootTimestampOf(message) },
+    { disableChecks: true },
+  ),
   revision: message.ts,
-  cause: { _tag: "Person" },
+  cause: Cause.cases.Person.make({}),
   atMillis: timestampMillis(message.ts),
   entry: subscription.entry,
   workspace: null,
@@ -233,14 +233,12 @@ const ambientEvent = (
   revision: string,
   workContext: NonNullable<TriggerEvent["workContext"]>,
 ): TriggerEvent => ({
-  key: {
-    _tag: "SlackConversation",
-    team: session.team,
-    channel: root.channel,
-    threadTs: rootTimestampOf(root),
-  },
+  key: WorkItemRef.cases.SlackConversation.make(
+    { team: session.team, channel: root.channel, threadTs: rootTimestampOf(root) },
+    { disableChecks: true },
+  ),
   revision,
-  cause: { _tag: "Person" },
+  cause: Cause.cases.Person.make({}),
   atMillis: timestampMillis(revision),
   entry: subscription.entry,
   workspace: null,
@@ -371,16 +369,22 @@ const availabilityFrom = (
     readonly matches: boolean;
     readonly value: WorkflowAvailability;
   }> = [
-    { matches: !connectionExists, value: { _tag: "ConnectionNeeded" } },
+    { matches: !connectionExists, value: WorkflowAvailability.cases.ConnectionNeeded.make({}) },
     {
-      matches: readiness?._tag === "NotReady",
-      value: {
-        _tag: "Unavailable",
-        reason: readiness?._tag === "NotReady" ? readiness.reason : "Slack Connection unavailable",
-      },
+      matches: Predicate.isTagged(readiness, "NotReady"),
+      value: WorkflowAvailability.cases.Unavailable.make(
+        {
+          reason: Predicate.isTagged(readiness, "NotReady")
+            ? readiness.reason
+            : "Slack Connection unavailable",
+        },
+        { disableChecks: true },
+      ),
     },
   ];
-  return availabilityRules.find(({ matches }) => matches)?.value ?? { _tag: "Available" };
+  return (
+    availabilityRules.find(({ matches }) => matches)?.value ?? WorkflowAvailability.cases.Available.make({})
+  );
 };
 
 export const make = Effect.gen(function* () {
@@ -438,8 +442,8 @@ export const make = Effect.gen(function* () {
                 .pipe(Effect.map((readiness) => availabilityFrom(true, readiness)))
             : Effect.succeed(availabilityFrom(false, null)),
         ),
-        Effect.orElseSucceed(
-          () => ({ _tag: "Unavailable", reason: "Slack Connection unavailable" }) as const,
+        Effect.orElseSucceed(() =>
+          WorkflowAvailability.cases.Unavailable.make({ reason: "Slack Connection unavailable" }),
         ),
       ),
     options: [{ system: "slack", readers }],
@@ -459,7 +463,8 @@ export const make = Effect.gen(function* () {
             ),
           ),
     acknowledge: (event, subscriptions) => {
-      if (event.entry !== ambientKey || event.key._tag !== "SlackConversation") return Effect.void;
+      if (event.entry !== ambientKey || !Predicate.isTagged(event.key, "SlackConversation"))
+        return Effect.void;
       const { channel, threadTs } = event.key;
       return Clock.currentTimeMillis.pipe(
         Effect.flatMap((atMillis) =>

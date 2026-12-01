@@ -5,7 +5,7 @@ import * as ManagedRuntime from "effect/ManagedRuntime";
 import * as Scope from "effect/Scope";
 
 import { layer as workingCopiesLayer } from "../features/working-copy";
-import { type ListWorkflowOptions, makeWorkingCopiesClient } from "../features/working-copy-provider";
+import { type ListWorkflowOptions, openWorkingCopiesClient } from "../features/working-copy-provider";
 import { MemoryDaemon, type MemoryDaemonProbe, memoryDaemonLayer } from "./working-copy-daemon";
 
 const listNothing: ListWorkflowOptions = () => Effect.succeed([]);
@@ -20,6 +20,6 @@ export const openTestWorkingCopies = (
   const daemon = <A, E>(use: (probe: MemoryDaemonProbe) => Effect.Effect<A, E>) =>
     runtime.runPromise(Effect.flatMap(MemoryDaemon, use));
   return runtime
-    .runPromise(makeWorkingCopiesClient(listOptions).pipe(Scope.provide(runtime.scope)))
+    .runPromise(openWorkingCopiesClient(listOptions).pipe(Scope.provide(runtime.scope)))
     .then((client) => ({ client, daemon, dispose: () => runtime.dispose() }));
 };

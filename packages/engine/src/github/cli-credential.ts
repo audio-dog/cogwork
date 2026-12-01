@@ -3,6 +3,7 @@ import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import type * as PlatformError from "effect/PlatformError";
+import * as Predicate from "effect/Predicate";
 import * as ChildProcess from "effect/process/ChildProcess";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Redacted from "effect/Redacted";
@@ -30,10 +31,10 @@ const failure = (account: string, message: string) =>
   new CredentialError({ account, message, retryable: false });
 
 const processFailure = (account: string, error: PlatformError.PlatformError | CredentialError) => {
-  if (error._tag === "CredentialError") return error;
+  if (Predicate.isTagged(error, "CredentialError")) return error;
   return failure(
     account,
-    error.reason._tag === "NotFound"
+    Predicate.isTagged(error.reason, "NotFound")
       ? "GitHub CLI (`gh`) not found"
       : "GitHub CLI (`gh`) could not run. Run `gh auth login` and retry",
   );
