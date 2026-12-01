@@ -69,18 +69,16 @@ const processReading = (rows: ReadonlyArray<PersistedHealthMetric>, process: "da
     sampledAtMillis,
     heapUsedBytes,
     heapLimitBytes,
-    ...(process === "daemon" && eventLoopDelayP99Millis !== undefined ? { eventLoopDelayP99Millis } : {}),
   };
-  return reading;
+  if (process === "renderer" || eventLoopDelayP99Millis === undefined) return reading;
+  return { ...reading, eventLoopDelayP99Millis };
 };
 
 const snapshotFromRows = (rows: ReadonlyArray<PersistedHealthMetric>, fallbackTimestamp: number) => {
-  const daemon = processReading(rows, "daemon");
-  const renderer = processReading(rows, "renderer");
   return {
     sampledAtMillis: rows.at(0)?.timestamp ?? fallbackTimestamp,
-    ...(daemon ? { daemon } : {}),
-    ...(renderer ? { renderer } : {}),
+    daemon: processReading(rows, "daemon"),
+    renderer: processReading(rows, "renderer"),
   } satisfies PerformanceHealth.PerformanceHealthSnapshot;
 };
 

@@ -42,13 +42,12 @@ const tokenBody = {
 
 const realFetch = globalThis.fetch.bind(globalThis);
 
-const requestBody = (init: RequestInit | undefined) => (typeof init?.body === "string" ? init.body : "");
-
-const requestUrl = (input: string | URL | Request) => {
-  if (typeof input === "string") return input;
-  if (input instanceof URL) return input.href;
-  return input.url;
+const requestBody = (init: RequestInit | undefined) => {
+  const body = init?.body;
+  return Predicate.isString(body) ? body : "";
 };
+
+const requestUrl = (input: string | URL | Request) => (input instanceof Request ? input.url : String(input));
 
 // Routes the two Linear endpoints the flow touches to canned responses. The loopback callback is
 // driven separately by the fake browser opener, which hits the real server directly.

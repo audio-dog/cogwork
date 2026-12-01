@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 
 import { defineConfig } from "oxlint";
 
-const genericRules = {
+export const antiSlopGeneralRules = {
   "oxc/no-accumulating-spread": "error",
   "anti-slop/no-array-filter-map": "error",
   "anti-slop/no-reduce-accumulator-copy": "error",
@@ -58,7 +58,7 @@ export default defineConfig({
       specifier: fileURLToPath(import.meta.resolve("../anti-slop/effect/index.ts")),
     },
   ],
-  rules: { ...genericRules, ...antiSlopEffectRules, ...notYetPassing },
+  rules: { ...antiSlopGeneralRules, ...antiSlopEffectRules, ...notYetPassing },
   overrides: [
     {
       files: ["**/*.mjs"],

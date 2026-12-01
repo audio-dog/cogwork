@@ -56,7 +56,7 @@ type CallbackApp<E> = Effect.Effect<
   HttpServerRequest.HttpServerRequest | Scope.Scope
 >;
 
-const signIn = (tokenBody: unknown) =>
+const signIn = <TokenBody>(tokenBody: TokenBody) =>
   Effect.gen(function* () {
     const tokenRequests: Array<URLSearchParams> = [];
     const tokenEndpoint = HttpClient.make((request) =>
