@@ -5,7 +5,12 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import * as Schema from "effect/Schema";
+
 const require = createRequire(import.meta.url);
+const decodeBiomePackage = Schema.decodeUnknownSync(
+  Schema.Struct({ bin: Schema.Struct({ biome: Schema.String }) }),
+);
 
 const lintRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const fixtureRoot = path.join(lintRoot, "tests", "fixtures");
@@ -13,9 +18,8 @@ export const repoRoot = path.resolve(lintRoot, "../..");
 
 const resolveBiomeBin = () => {
   const packagePath = require.resolve("@biomejs/biome/package.json");
-  const biomePackage = require(packagePath);
-  const bin = typeof biomePackage.bin === "string" ? biomePackage.bin : biomePackage.bin.biome;
-  return path.resolve(path.dirname(packagePath), bin);
+  const { bin } = decodeBiomePackage(require(packagePath));
+  return path.resolve(path.dirname(packagePath), bin.biome);
 };
 
 const resolveOxlintBin = () =>

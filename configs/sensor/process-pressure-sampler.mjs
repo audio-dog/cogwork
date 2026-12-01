@@ -4,6 +4,8 @@ import { appendFileSync, existsSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { scheduler } from "node:timers/promises";
 
+import * as Predicate from "effect/Predicate";
+
 const describe = (error) => (error instanceof Error ? error.message : String(error));
 const warn = (message) => console.warn(`process-pressure-sampler: ${message}`);
 
@@ -26,7 +28,7 @@ const capture = (file, args) => {
   try {
     return execFileSync(file, args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   } catch (error) {
-    return typeof error?.stdout === "string" ? error.stdout : "";
+    return Predicate.isString(error?.stdout) ? error.stdout : "";
   }
 };
 

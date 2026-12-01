@@ -50,14 +50,14 @@ const modelSpecs = [
   ["claude-sonnet-4-6", "Claude Sonnet 4.6", false, "limited"],
   ["claude-haiku-4-5", "Claude Haiku 4.5", false, "none"],
 ] as const;
-const models = modelSpecs.map(([value, label, defaultModel, options]) =>
-  HarnessManagedCatalogModel.make({
-    value,
-    label,
-    default: defaultModel,
-    ...(optionsByKind[options] ? { options: optionsByKind[options] } : {}),
-  }),
-);
+const catalogModel = ([value, label, defaultModel, kind]: (typeof modelSpecs)[number]) => {
+  const fields = { value, label, default: defaultModel };
+  const options = optionsByKind[kind];
+  return options === undefined
+    ? HarnessManagedCatalogModel.make(fields)
+    : HarnessManagedCatalogModel.make({ ...fields, options });
+};
+const models = modelSpecs.map(catalogModel);
 const defaultOptions = (entry: HarnessManagedCatalogModel) =>
   Object.fromEntries((entry.options ?? []).map(({ id, defaultValue }) => [id, defaultValue]));
 

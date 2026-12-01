@@ -24,6 +24,29 @@ export const messageFromUnknown = (error: unknown) => {
   return String(error);
 };
 
+const ErrorCauseLinks = Schema.Struct({
+  code: Schema.optional(Schema.Unknown),
+  error: Schema.optional(Schema.Unknown),
+  rawEvent: Schema.optional(Schema.Unknown),
+  cause: Schema.optional(Schema.Unknown),
+});
+const decodeErrorCauseLinks = Schema.decodeUnknownOption(ErrorCauseLinks);
+const isMissingExecutableCode = Schema.is(Schema.Literals(["ENOENT", "EACCES"]));
+
+export const hasMissingExecutableCause = (cause: unknown) => {
+  const visited = new Set<unknown>();
+  const visit = (cause: unknown): boolean => {
+    if (visited.has(cause)) return false;
+    visited.add(cause);
+    return Option.match(decodeErrorCauseLinks(cause), {
+      onNone: () => false,
+      onSome: (links) =>
+        isMissingExecutableCode(links.code) || [links.error, links.rawEvent, links.cause].some(visit),
+    });
+  };
+  return visit(cause);
+};
+
 export const versionAtLeast = (actual: ReadonlyArray<number>, minimum: ReadonlyArray<number>) =>
   (actual.map((part, index) => Math.sign(part - (minimum[index] ?? 0))).find((part) => part !== 0) ?? 0) >= 0;
 

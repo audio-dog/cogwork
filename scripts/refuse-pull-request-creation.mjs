@@ -1,4 +1,9 @@
-const isRecord = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
+
+const decodeBashPayload = Schema.decodeUnknownOption(
+  Schema.fromJsonString(Schema.Struct({ tool_input: Schema.Struct({ command: Schema.String }) })),
+);
 
 const pullsCollection = /(?:^|[\s'"/])repos\/[^/\s'"?]+\/[^/\s'"?]+\/pulls(?:[?\s'";]|$)/i;
 const explicitVerb = /(?:^|\s)(?:-X|--request|--method)(?:=|\s*)([A-Za-z]+)/;
@@ -47,13 +52,12 @@ const createsPullRequestInSegment = (command) => {
 };
 
 export const createsPullRequest = (command) => {
-  if (typeof command !== "string") return false;
   const joined = command.replaceAll(/\\\r?\n/g, " ");
   return (joined.match(commandSegment) ?? []).some((segment) => createsPullRequestInSegment(segment.trim()));
 };
 
 export const shouldRefuse = (payload) =>
-  isRecord(payload) && isRecord(payload.tool_input) && createsPullRequest(payload.tool_input.command);
+  Option.exists(decodeBashPayload(payload), ({ tool_input }) => createsPullRequest(tool_input.command));
 
 // Codex reads the whole reason back to the agent. A refused agent searches the repository for that
 // wording. An empty reason makes Codex ignore the refusal and run the command.
@@ -66,13 +70,12 @@ export const refusal = {
 };
 
 const readPayload = async () => {
-  if (process.stdin.isTTY) return null;
+  if (process.stdin.isTTY) return "";
   try {
     process.stdin.setEncoding("utf8");
-    const raw = (await Array.fromAsync(process.stdin)).join("");
-    return raw.trim() === "" ? null : JSON.parse(raw);
+    return (await Array.fromAsync(process.stdin)).join("");
   } catch {
-    return null;
+    return "";
   }
 };
 

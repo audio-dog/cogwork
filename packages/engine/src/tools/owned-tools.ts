@@ -109,7 +109,7 @@ export const runBash = Effect.fn("Tools.bash")(function* (sandbox: WorktreeSandb
   return yield* Effect.tryPromise({
     try: (signal) =>
       sandbox.handle.process.exec(args.command, {
-        ...(cwd ? { cwd } : {}),
+        cwd,
         signal,
       }),
     catch: (cause) => toolError("exec-failed", String(cause), cwd ?? null),
@@ -167,8 +167,8 @@ const bindServer =
       args: S["Type"],
     ) => Effect.Effect<A, ToolError, HttpClient.HttpClient>,
   ) => {
-    const decode = Schema.decodeUnknownEffect(schema);
-    return (args: unknown): Promise<A | PolicyDenied> =>
+    const decode = Schema.decodeEffect(schema);
+    return (args: S["Encoded"]): Promise<A | PolicyDenied> =>
       runPromise(
         decode(args).pipe(
           Effect.mapError((issue) => toolError("invalid-args", String(issue))),

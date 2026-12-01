@@ -32,10 +32,12 @@ import type { ClaudeCodeTextProviderOptions } from "@tanstack/ai-claude-code";
 import { memoryPersistence } from "@tanstack/ai-persistence";
 import type { SandboxHandle } from "@tanstack/ai-sandbox";
 import { localProcessSandbox } from "@tanstack/ai-sandbox-local-process";
+import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
@@ -92,30 +94,26 @@ type AdapterHasEffort = "effort" extends keyof ClaudeCodeTextProviderOptions ? t
 const adapterHasEffort: AdapterHasEffort = false;
 const freshSession = SessionId.make("session-claude-fresh");
 const resumedSession = SessionId.make("session-claude-test");
-const environmentValue = (name: string) => {
-  const value = Reflect.get(process.env, name);
-  return typeof value === "string" ? value : undefined;
-};
-const inheritedEnvironment = {
-  ANTHROPIC_API_KEY: environmentValue("ANTHROPIC_API_KEY"),
-  ANTHROPIC_AUTH_TOKEN: environmentValue("ANTHROPIC_AUTH_TOKEN"),
-  GITHUB_TOKEN: environmentValue("GITHUB_TOKEN"),
-  GH_TOKEN: environmentValue("GH_TOKEN"),
-  CLAUDE_CONFIG_DIR: environmentValue("CLAUDE_CONFIG_DIR"),
-  USERPROFILE: environmentValue("USERPROFILE"),
-  HOMEDRIVE: environmentValue("HOMEDRIVE"),
-  HOMEPATH: environmentValue("HOMEPATH"),
-  APPDATA: environmentValue("APPDATA"),
-  SYSTEMROOT: environmentValue("SYSTEMROOT"),
-  PATHEXT: environmentValue("PATHEXT"),
-  COMSPEC: environmentValue("COMSPEC"),
-  HTTP_PROXY: environmentValue("HTTP_PROXY"),
-  HTTPS_PROXY: environmentValue("HTTPS_PROXY"),
-  NO_PROXY: environmentValue("NO_PROXY"),
-  http_proxy: environmentValue("http_proxy"),
-  https_proxy: environmentValue("https_proxy"),
-  NODE_EXTRA_CA_CERTS: environmentValue("NODE_EXTRA_CA_CERTS"),
-};
+const inheritedEnvironmentNames = [
+  "ANTHROPIC_API_KEY",
+  "ANTHROPIC_AUTH_TOKEN",
+  "GITHUB_TOKEN",
+  "GH_TOKEN",
+  "CLAUDE_CONFIG_DIR",
+  "USERPROFILE",
+  "HOMEDRIVE",
+  "HOMEPATH",
+  "APPDATA",
+  "SYSTEMROOT",
+  "PATHEXT",
+  "COMSPEC",
+  "HTTP_PROXY",
+  "HTTPS_PROXY",
+  "NO_PROXY",
+  "http_proxy",
+  "https_proxy",
+  "NODE_EXTRA_CA_CERTS",
+] as const;
 
 const windowsEnvironmentProbe = {
   USERPROFILE: "C:\\Users\\cogwork",
@@ -264,7 +262,7 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
       harness: RunPlanHarness.make({
         name,
         model: overrides.model ?? "sonnet",
-        options: typeof overrides.effort === "string" ? { effort: overrides.effort } : {},
+        options: overrides.effort ? { effort: overrides.effort } : {},
         profile,
       }),
       instructions: [
@@ -323,7 +321,7 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
       }),
     }),
     session: overrides.session === undefined ? freshSession : overrides.session,
-    ...(overrides.engineTools ? { engineTools: overrides.engineTools } : {}),
+    engineTools: overrides.engineTools,
     access: overrides.access ?? {
       policy: Tools.policyForProfile(profile),
       secrets: new Map(),
@@ -443,12 +441,10 @@ const captureFrom = (events: ReadonlyArray<Harness.AgUiEvent>) => {
   return Schema.decodeUnknownEffect(Capture)(object);
 };
 
-const containsString = (value: unknown, expected: string): boolean => {
-  if (typeof value === "string") return value.includes(expected);
-  if (Array.isArray(value)) return value.some((entry) => containsString(entry, expected));
-  if (typeof value !== "object" || value === null) return false;
-  return Object.values(value).some((entry) => containsString(entry, expected));
-};
+const encodeEventsJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+
+const containsString = (events: ReadonlyArray<Harness.AgUiEvent>, expected: string) =>
+  Option.getOrThrow(encodeEventsJson(events)).includes(expected);
 
 const captureRunFailure = (args: string) =>
   Effect.gen(function* () {
@@ -491,19 +487,31 @@ const withInheritedCredentialEnvironment = <Value, Error, Requirements>(
   effect: Effect.Effect<Value, Error, Requirements>,
 ) =>
   Effect.acquireUseRelease(
-    Effect.sync(() => {
-      Reflect.set(process.env, "ANTHROPIC_API_KEY", "inherited-api-key");
-      Reflect.set(process.env, "ANTHROPIC_AUTH_TOKEN", "inherited-auth-token");
-      Reflect.set(process.env, "GITHUB_TOKEN", "inherited-github-token");
-      Reflect.set(process.env, "GH_TOKEN", "inherited-gh-token");
-      Reflect.set(process.env, "CLAUDE_CONFIG_DIR", "/tmp/cogwork-claude-config");
-      Object.assign(process.env, windowsEnvironmentProbe);
-      Object.assign(process.env, networkEnvironmentProbe);
-    }),
+    Effect.forEach(
+      inheritedEnvironmentNames,
+      (name) =>
+        Config.option(Config.String(name)).pipe(
+          Effect.map((value) => [name, Option.getOrUndefined(value)] as const),
+        ),
+      { concurrency: 1 },
+    ).pipe(
+      Effect.orDie,
+      Effect.tap(() =>
+        Effect.sync(() => {
+          Reflect.set(process.env, "ANTHROPIC_API_KEY", "inherited-api-key");
+          Reflect.set(process.env, "ANTHROPIC_AUTH_TOKEN", "inherited-auth-token");
+          Reflect.set(process.env, "GITHUB_TOKEN", "inherited-github-token");
+          Reflect.set(process.env, "GH_TOKEN", "inherited-gh-token");
+          Reflect.set(process.env, "CLAUDE_CONFIG_DIR", "/tmp/cogwork-claude-config");
+          Object.assign(process.env, windowsEnvironmentProbe);
+          Object.assign(process.env, networkEnvironmentProbe);
+        }),
+      ),
+    ),
     () => effect,
-    () =>
+    (snapshot) =>
       Effect.sync(() => {
-        for (const [name, value] of Object.entries(inheritedEnvironment)) {
+        for (const [name, value] of snapshot) {
           restoreEnvironment(name, value);
         }
       }),
@@ -528,13 +536,11 @@ export {
   createTestSandbox,
   credentialStore,
   destroyTestSandbox,
-  environmentValue,
   fakeClaudeExecutable,
   freshSession,
   harnessLayer,
   harnessLayerWith,
   hostAuthentication,
-  inheritedEnvironment,
   makeLiveHarness,
   makeRequest,
   mcpSelection,
