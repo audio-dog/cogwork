@@ -49,7 +49,9 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
 
       const shipped = yield* Fiber.join(fiber);
       assert.lengthOf(shipped, 2);
-      const values = yield* Effect.forEach(shipped, (event) => decodeDiffValue(event.value));
+      const values = yield* Effect.forEach(shipped, (event) => decodeDiffValue(event.value), {
+        concurrency: 1,
+      });
       assert.include(values[0].diff, "+first");
       assert.include(values[1].diff, "+second");
     }).pipe(Effect.provide(ExecCalls.layer)),
@@ -87,7 +89,9 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       const repeated = yield* Queue.take(shipped);
       yield* Fiber.interrupt(fiber);
 
-      const values = yield* Effect.forEach([first, repeated], (event) => decodeDiffValue(event.value));
+      const values = yield* Effect.forEach([first, repeated], (event) => decodeDiffValue(event.value), {
+        concurrency: 1,
+      });
       assert.isTrue(values.every((value) => value.diff !== ""));
       assert.include(values[1].diff, "+first");
     }).pipe(Effect.provide(ExecCalls.layer)),
@@ -119,7 +123,9 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
 
       const shipped = yield* Fiber.join(fiber);
       assert.lengthOf(shipped, 2);
-      const values = yield* Effect.forEach(shipped, (event) => decodeDiffValue(event.value));
+      const values = yield* Effect.forEach(shipped, (event) => decodeDiffValue(event.value), {
+        concurrency: 1,
+      });
       assert.isTrue(values.every((value) => value.diff.endsWith(diffTruncationMarker)));
     }).pipe(Effect.provide(ExecCalls.layer)),
   );

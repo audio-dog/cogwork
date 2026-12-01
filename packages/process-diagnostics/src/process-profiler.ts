@@ -21,7 +21,10 @@ export const ProcessProfileInput = Schema.TaggedUnion({
 });
 export type ProcessProfileInput = typeof ProcessProfileInput.Type;
 
-export class ProcessProfileError extends Schema.TaggedError<ProcessProfileError>()("ProcessProfileError", {
+export class ProcessProfileError extends Schema.TaggedError<
+  ProcessProfileError,
+  { readonly brand: unique symbol }
+>()("ProcessProfileError", {
   operation: Schema.String,
   cause: Schema.Defect(),
 }) {}

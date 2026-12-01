@@ -2,6 +2,7 @@ import {
   keyOf,
   NeedIdentity,
   WorkflowActionArtifact,
+  WorkflowActionOrigin,
   WorkflowActionPlan,
   WorkflowDocument,
   WorkspaceConfig,
@@ -49,13 +50,13 @@ describe("WorkflowRun", () => {
         workspace: decodeWorkspace("cogwork"),
         issue: decodeWorkItem("#99"),
         url: "https://example.test/issues/99",
-        origin: {
+        origin: WorkflowActionOrigin.make({
           item: keyOf(granolaAdmission.event.key),
           workflow,
           attempt: decodeRun("prior-run"),
           writeKey: "prior-write",
           lineage: granolaAdmission.lineage,
-        },
+        }),
       });
       yield* (yield* WorkflowArtifactStore).record(artifact);
       const { runner } = yield* testProgram([

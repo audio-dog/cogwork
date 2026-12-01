@@ -1,10 +1,11 @@
-import type {
-  AgUiEvent,
-  HarnessName,
-  RunId,
-  RunPlan,
-  RunPlanPolicyProfile,
-  SessionId,
+import {
+  type AgUiEvent,
+  HarnessCatalogChoice,
+  type HarnessName,
+  type RunId,
+  type RunPlan,
+  type RunPlanPolicyProfile,
+  type SessionId,
 } from "@cogwork/contracts";
 import {
   type AgentLoopStrategy,
@@ -187,7 +188,7 @@ export const providerRunner = (options: ProviderRunnerOptions): HarnessRunner =>
     authentication: { mode: "byok", reference: "Cogwork provider key" },
     signIn: "cogwork login key --provider anthropic",
     catalog: {
-      models: providerModelRefs.map((model) => ({ value: model, label: model })),
+      models: providerModelRefs.map((model) => HarnessCatalogChoice.make({ value: model, label: model })),
     },
     readiness: Effect.fn("ProviderRunner.readiness")(() =>
       Effect.succeed({

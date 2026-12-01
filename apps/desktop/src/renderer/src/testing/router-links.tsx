@@ -1,7 +1,7 @@
 import type { KeyboardEvent, ReactNode } from "react";
 import { vi } from "vitest";
 
-export const navigate = vi.fn(async (_destination: unknown) => undefined);
+export const navigate = vi.fn<(destination: unknown) => Promise<undefined>>(async () => undefined);
 
 export const withRouterLinks = <Router extends object>(router: Router) => ({
   ...router,

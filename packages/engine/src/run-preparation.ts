@@ -6,6 +6,7 @@ import {
   type ParkReason,
   PluginContributionLoad,
   RunId,
+  RunPlanContributionMember,
   sessionResumable,
   type WorkflowDocument,
   type WorkflowOperation,
@@ -124,7 +125,9 @@ export const make = Effect.gen(function* () {
       .filter(
         (skill, index) => contributions.findIndex(({ localName }) => localName === skill.localName) === index,
       )
-      .map(({ id, localName, file }) => ({ identity: id, name: localName, source: file }));
+      .map(({ id, localName, file }) =>
+        RunPlanContributionMember.make({ identity: id, name: localName, source: file }),
+      );
   });
 
   const preflight = Effect.fn("RunPreparation.preflight")(function* (

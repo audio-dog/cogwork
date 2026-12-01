@@ -19,7 +19,7 @@ import * as References from "effect/References";
 import * as Schedule from "effect/Schedule";
 import * as Stream from "effect/Stream";
 
-import type { ToolError } from "./errors";
+import { readFailure, type ToolError } from "./errors";
 import {
   computeFileDiffBatch,
   type ExternalDiffScope,
@@ -119,8 +119,11 @@ const dedupeFileDiff = (previous: ReadonlyMap<string, string>, current: FileDiff
 };
 
 const isDirectory = (sandbox: WorktreeSandbox, path: string) =>
-  Effect.tryPromise(() => sandbox.handle.fs.list(path)).pipe(
-    Effect.match({ onFailure: () => false, onSuccess: () => true }),
+  Effect.isSuccess(
+    Effect.tryPromise({
+      try: () => sandbox.handle.fs.list(path),
+      catch: (cause) => readFailure(path, cause),
+    }),
   );
 
 // FileSystem.watch reports paths relative to the watched root, and its
@@ -134,9 +137,10 @@ const classifyWorktreeEvent = Effect.fn("Tools.classifyWorktreeEvent")(function*
 ) {
   const path = `${DEFAULT_WORKSPACE_ROOT}/${rel}`;
   if (yield* isDirectory(sandbox, path)) return null;
-  const exists = yield* Effect.tryPromise(() => sandbox.handle.fs.exists(path)).pipe(
-    Effect.orElseSucceed(() => false),
-  );
+  const exists = yield* Effect.tryPromise({
+    try: () => sandbox.handle.fs.exists(path),
+    catch: (cause) => readFailure(path, cause),
+  }).pipe(Effect.orElseSucceed(() => false));
   return { type: exists ? "change" : "delete", path, timestamp: 0 } satisfies SandboxFileEvent;
 });
 
