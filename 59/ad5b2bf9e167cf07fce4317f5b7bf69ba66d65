@@ -1,0 +1,41 @@
+packages/engine/src/daemon-event-bus.ts
+  s_219242797aaec0::t_d52dc58cadcf12 11,73,78
+packages/engine/src/event-publisher.ts
+  s_219242797aaec0::t_918021330a2e40 19,91-94
+packages/engine/src/granola-source.ts
+  s_447f6b8ed055c7::t_3418908ddb6fa3 11,142,165-167
+packages/engine/src/harness-readiness.ts
+  s_219242797aaec0::t_c28a6fe9464fb9 19
+packages/engine/src/park-notice.ts
+  s_447f6b8ed055c7::t_d89768d199d136 1,6,53
+packages/engine/src/plugin.ts
+  s_219242797aaec0::t_e92c81631d4645 21,187,356,446
+packages/engine/src/run-preparation.ts
+  s_447f6b8ed055c7::t_8cde0a5873543b 22,81-83
+packages/engine/src/slack-source.ts
+  s_219242797aaec0::t_5b331b99339935 12,374,376-380,466-467
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "59ad5b2bf9e167cf07fce4317f5b7bf69ba66d65",
+  "prompts": {},
+  "sessions": {
+    "s_219242797aaec0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "634acf55-d82f-4fe7-9dd4-6ac38723434e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_447f6b8ed055c7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3a3d2bdb-a6ab-4a20-bc5a-23e0d315e1f0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
