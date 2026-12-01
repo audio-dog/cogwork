@@ -9,6 +9,7 @@ import {
   WorkItemId,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import {
@@ -292,8 +293,8 @@ export const makeIssueReads = (client: GitHubClientService) => {
       id: WorkItemId,
     ) {
       const { target, number } = yield* issueRef(workspace, id);
-      const issue = yield* client.readIssue(target, number);
-      return issue.assignees;
+      const issue = yield* client.readIssueIfPresent(target, number);
+      return Option.match(issue, { onNone: () => [], onSome: ({ assignees }) => assignees });
     }),
   };
 };

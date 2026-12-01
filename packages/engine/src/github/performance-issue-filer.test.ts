@@ -346,6 +346,7 @@ it.effect("retries creation after a transient failure that did not report accept
                     Ref.get(calls).pipe(Effect.map((count) => (count >= 2 ? [issue(2, marker)] : []))),
                   findIssueWithMarker: unexpectedClientCall,
                   readIssue: unexpectedClientCall,
+                  readIssueIfPresent: unexpectedClientCall,
                   listOpenBlockerNumbers: unexpectedClientCall,
                   listIssueFieldValues: unexpectedClientCall,
                   listPriorityFields: unexpectedClientCall,

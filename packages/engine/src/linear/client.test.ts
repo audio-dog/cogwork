@@ -75,6 +75,21 @@ describe("LinearClient.listActiveUsers", () => {
   });
 });
 
+describe("LinearClient.issueAssignees", () => {
+  it.effect("reads an issue that does not exist as having no assignees", () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => Promise.resolve(graphqlResponse({ issue: null }))),
+    );
+
+    return Effect.gen(function* () {
+      const assignees = yield* (yield* LinearClient).issueAssignees(ref, "ENG-404");
+
+      assert.deepStrictEqual(assignees, []);
+    }).pipe(Effect.provide(layer.pipe(Layer.provide(credentials))));
+  });
+});
+
 describe("LinearClient.listTeams", () => {
   it.effect("collects every team page by key and name without a configured team", () => {
     vi.stubGlobal(

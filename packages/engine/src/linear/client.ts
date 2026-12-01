@@ -218,8 +218,7 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
   const issueAssignees = Effect.fn("linear.issueAssignees")(function* (ref: LinearTeamRef, issueId: string) {
     const data = yield* rawData(ref, issueAssigneesQuery, { id: issueId });
     const payload = yield* Effect.mapError(decodeIssueAssignees(data), toUnavailable);
-    if (payload.issue === null) return yield* unavailable(`Linear issue not found: ${issueId}`);
-    return payload.issue.assignee ? [payload.issue.assignee.id] : [];
+    return payload.issue?.assignee ? [payload.issue.assignee.id] : [];
   });
 
   const readIssueProse = (ref: LinearTeamRef, issueId: string, enforceAdmissionLimit: boolean) => {
