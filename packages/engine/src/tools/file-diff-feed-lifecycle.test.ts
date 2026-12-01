@@ -30,6 +30,7 @@ import {
   startBlockedBatch,
   takeAllCalls,
   testProcessSignal,
+  WatchEvent,
   withExecProbe,
   withHeldListCalls,
   yieldToHost,
@@ -105,7 +106,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       yield* writeFile(original, { path: "seed.txt", content: "seed changed\n" });
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const events = [{ _tag: "Update", path: "seed.txt" }] satisfies ReadonlyArray<FileSystem.WatchEvent>;
+      const events = [WatchEvent.Update({ path: "seed.txt" })];
       const shipped = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
         Stream.runCollect,
         Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromIterable(events) })),
@@ -146,9 +147,9 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
         yield* writeFile(original, { path: "other.txt", content: `other ${label}\n` });
         yield* writeFile(original, { path: "third.txt", content: `third ${label}\n` });
         yield* Queue.offerAll(events, [
-          { _tag: "Update", path: "seed.txt" },
-          { _tag: "Update", path: "other.txt" },
-          { _tag: "Update", path: "third.txt" },
+          WatchEvent.Update({ path: "seed.txt" }),
+          WatchEvent.Update({ path: "other.txt" }),
+          WatchEvent.Update({ path: "third.txt" }),
         ]);
         return yield* settleWhileAdvancingClock(
           Stream.fromQueue(shipped).pipe(Stream.take(3), Stream.runCollect),
@@ -183,7 +184,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       yield* yieldToHost();
       yield* Queue.offerAll(
         events,
-        paths.map((path) => ({ _tag: "Update", path }) as const),
+        paths.map((path) => WatchEvent.Update({ path })),
       );
       yield* yieldToHost();
       // Holding the clock at 50ms while `check-ignore` runs keeps the debounce off a batch-window tick.
@@ -208,7 +209,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
     Effect.gen(function* () {
       const original = yield* openSandbox();
       const baseSha = yield* resolveBaseSha(original);
-      const fileEvents = Array.from({ length: 25 }, () => ({ _tag: "Update", path: "seed.txt" }) as const);
+      const fileEvents = Array.from({ length: 25 }, () => WatchEvent.Update({ path: "seed.txt" }));
       yield* writeFile(original, { path: "seed.txt", content: "a".repeat(fileDiffMaxBytes * 2) });
       const uncappedDiff = yield* computeDiff(original, baseSha, {
         type: "change",
@@ -257,8 +258,8 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
         Effect.forkChild,
       );
       yield* yieldToHost();
-      yield* Queue.offer(events, { _tag: "Create", path: "packages/dist/bundle.js" });
-      yield* Queue.offer(events, { _tag: "Update", path: "seed.txt" });
+      yield* Queue.offer(events, WatchEvent.Create({ path: "packages/dist/bundle.js" }));
+      yield* Queue.offer(events, WatchEvent.Update({ path: "seed.txt" }));
       const commands = yield* settleDiff(calls);
       const head = yield* Fiber.join(fiber);
       if (Option.isNone(head)) return assert.fail("watcher produced no diff event");
@@ -278,11 +279,10 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
       const events = [
-        ...Array.from({ length: 1_000 }, (_, index) => ({
-          _tag: "Create" as const,
-          path: `.pnpm-store/v11/files/${index}`,
-        })),
-        { _tag: "Update" as const, path: "seed.txt" },
+        ...Array.from({ length: 1_000 }, (_, index) =>
+          WatchEvent.Create({ path: `.pnpm-store/v11/files/${index}` }),
+        ),
+        WatchEvent.Update({ path: "seed.txt" }),
       ];
       const head = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
         Stream.take(1),
@@ -313,7 +313,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       );
       yield* yieldToHost();
       yield* writeFile(original, { path: "seed.txt", content: "written just before the stop\n" });
-      yield* Queue.offer(events, { _tag: "Update", path: "seed.txt" });
+      yield* Queue.offer(events, WatchEvent.Update({ path: "seed.txt" }));
       yield* yieldToHost();
 
       // Clock never reaches the 250ms debounce, so only the flush can produce it.
@@ -340,10 +340,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const baseSha = yield* resolveBaseSha(original);
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const events = [
-        { _tag: "Create", path: "build" },
-        { _tag: "Update", path: "seed.txt" },
-      ] satisfies ReadonlyArray<FileSystem.WatchEvent>;
+      const events = [WatchEvent.Create({ path: "build" }), WatchEvent.Update({ path: "seed.txt" })];
       const head = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
         Stream.take(1),
         Stream.runHead,
@@ -379,7 +376,7 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
         Stream.runCollect,
         Effect.provide(
           FileSystem.layerNoop({
-            watch: () => Stream.make({ _tag: "Remove", path: "tracked" }),
+            watch: () => Stream.make(WatchEvent.Remove({ path: "tracked" })),
           }),
         ),
       );
@@ -420,10 +417,10 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
         Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
-      yield* Queue.offer(events, { _tag: "Create", path: "vanished.txt" });
+      yield* Queue.offer(events, WatchEvent.Create({ path: "vanished.txt" }));
       yield* Deferred.await(addPatchStarted).pipe(Effect.timeout("15 seconds"));
       yield* writeFile(sandbox, { path: "seed.txt", content: "still streaming\n" });
-      yield* Queue.offer(events, { _tag: "Update", path: "seed.txt" });
+      yield* Queue.offer(events, WatchEvent.Update({ path: "seed.txt" }));
       const head = yield* Fiber.join(fiber).pipe(Effect.timeout("15 seconds"));
       if (Option.isNone(head)) return assert.fail("watcher produced no diff event");
       const value = yield* decodeDiffValue(head.value.value);

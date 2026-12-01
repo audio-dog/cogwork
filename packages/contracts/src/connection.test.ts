@@ -1,4 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
@@ -8,9 +9,12 @@ import {
   ConnectionEstablishment,
   ConnectionId,
   connectionIdOf,
+  ConnectionSource,
   connectionSystemOf,
 } from "./connection";
 import { assertRejected } from "./schema-rejection-fixtures";
+
+const SourceInput = Data.taggedEnum<typeof ConnectionSource.Encoded>();
 
 describe("Connection", () => {
   it.effect("identifies one system account binding", () =>
@@ -32,11 +36,11 @@ describe("Connection", () => {
     Effect.gen(function* () {
       const establishment = yield* Schema.decodeEffect(ConnectionEstablishment)({
         system: "github",
-        source: { _tag: "ApiKey", key: "secret" },
+        source: SourceInput.ApiKey({ key: "secret" }),
       });
 
       assert.strictEqual(establishment.source._tag, "ApiKey");
-      if (establishment.source._tag !== "ApiKey") return;
+      if (!ConnectionSource.guards.ApiKey(establishment.source)) return;
       assert.strictEqual(Redacted.value(establishment.source.key), "secret");
     }),
   );
@@ -45,19 +49,19 @@ describe("Connection", () => {
     Effect.gen(function* () {
       const establishment = yield* Schema.decodeEffect(ConnectionEstablishment)({
         system: "github",
-        source: { _tag: "GitHubCli" },
+        source: SourceInput.GitHubCli(),
       });
 
       assert.deepStrictEqual(establishment, {
         system: "github",
-        source: { _tag: "GitHubCli" },
+        source: ConnectionSource.cases.GitHubCli.make({}),
       });
     }),
   );
 
   it.effect("requires Linear establishments to name an account", () =>
     assertRejected(
-      Schema.decodeUnknownEffect(ConnectionEstablishment)({ system: "linear", source: { _tag: "Stored" } }),
+      Schema.decodeUnknownEffect(ConnectionEstablishment)({ system: "linear", source: SourceInput.Stored() }),
       '["account"]',
     ),
   );
@@ -67,7 +71,7 @@ describe("Connection", () => {
       const establishment = yield* Schema.decodeEffect(ConnectionEstablishment)({
         system: "granola",
         account: "person@example.com",
-        source: { _tag: "ApiKey", key: "grn_secret" },
+        source: SourceInput.ApiKey({ key: "grn_secret" }),
       });
 
       if (establishment.system !== "granola") assert.fail("Expected Granola establishment");
@@ -81,16 +85,16 @@ describe("Connection", () => {
       const establishment = yield* decode({
         system: "slack",
         account: "T-STUB",
-        source: { _tag: "Stored" },
+        source: SourceInput.Stored(),
       });
 
       assert.deepStrictEqual(establishment, {
         system: "slack",
         account: "T-STUB",
-        source: { _tag: "Stored" },
+        source: ConnectionSource.cases.Stored.make({}),
       });
       yield* assertRejected(
-        decode({ system: "slack", account: "T-STUB", source: { _tag: "ApiKey", key: "secret" } }),
+        decode({ system: "slack", account: "T-STUB", source: SourceInput.ApiKey({ key: "secret" }) }),
         'Expected "Stored"',
       );
     }),
