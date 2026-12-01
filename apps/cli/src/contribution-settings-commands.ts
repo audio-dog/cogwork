@@ -15,7 +15,7 @@ import {
   overSocket,
   socketFlag,
 } from "./commands";
-import { makeDaemonClient } from "./rpc";
+import { DaemonClient } from "./rpc";
 
 const contributionSettingArgument = Argument.String("contribution");
 const contributionSettingValueArgument = Argument.Literals("value", ["on", "off"]);
@@ -94,7 +94,7 @@ const changeContributionSetting = Effect.fn("commands.changeContributionSetting"
       readonly value: Option.Option<"on" | "off">;
     },
   ) {
-    const client = yield* makeDaemonClient();
+    const client = yield* DaemonClient;
     const update = yield* makeContributionSettingUpdate(options, options.value);
     const controlStore = yield* client.SetContributionSetting({ update });
     yield* Console.log(formatContributionSettings(controlStore));
