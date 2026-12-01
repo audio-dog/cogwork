@@ -1,0 +1,19 @@
+packages/engine/src/connection-fixtures.ts
+  s_a729ea197404be::t_a651e54ef98917 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3434a40f4b04f7764b8daf80b5952cc41e173572",
+  "prompts": {},
+  "sessions": {
+    "s_a729ea197404be": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f6a2f89c-51be-47e5-9905-ff0025286e8c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
