@@ -1,0 +1,79 @@
+configs/lint/areas/f-24.ts
+  s_26caabd857b33b::t_da49f9d8320aad 1-21
+oxlint.config.ts
+  s_26caabd857b33b::t_68b467c544ea9e 21,219
+packages/engine/src/tools/file-diff-feed-content.test.ts
+  s_1125c12819a8a2::t_5e9cdceed1c6cc 175,198-204,250-252,300-302,356-358
+packages/engine/src/tools/file-diff-feed-delivery.test.ts
+  s_1125c12819a8a2::t_26be4ad52bc9f2 52-54,92-94,126-128
+packages/engine/src/tools/file-diff-feed-fallback.test.ts
+  s_26caabd857b33b::t_433d77ff0bdc8d 24,26-27,34,201-203
+packages/engine/src/tools/file-diff-feed-polling.test.ts
+  s_26caabd857b33b::t_aa4d51a32ca3e5 1-226
+packages/engine/src/tools/file-diff-fixtures.ts
+  s_26caabd857b33b::t_91f032bdebaab1 13,222-243,246,250-251,271
+packages/engine/src/tools/owned-tools-search.ts
+  s_26caabd857b33b::t_33b74e1e499e85 1-496
+packages/engine/src/tools/owned-tools.ts
+  s_26caabd857b33b::t_6eaa6bc8f71fb1 2,9-10
+packages/process-diagnostics/src/process-profiler.ts
+  s_26caabd857b33b::t_3572c58b68cd3b 24-27
+packages/engine/src/tools/errors.ts
+  s_0175bd83d48181::t_f8bd5ac9ccdea1 3-21,25-33
+packages/engine/src/tools/file-diff-feed.ts
+  s_6d5f6d8a87948f::t_97ed8719dcc26a 22,122-126,140-143
+packages/engine/src/tools/index.ts
+  s_0175bd83d48181::t_8609aecef3f377 27
+packages/engine/src/tools/owned-tools-search.test.ts
+  s_6b243277255039::t_37129c4d24922c 8,10
+packages/engine/src/tools/owned-tools.test.ts
+  s_6d5f6d8a87948f::t_ce9c6787b30fbf 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b6888ba21e8de8cad3756a39a9cd7141cb26a28c",
+  "prompts": {},
+  "sessions": {
+    "s_0175bd83d48181": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b75f5b0-ac88-4ef6-847f-f7b481e69c63",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_26caabd857b33b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "a2981c68-fb39-4f0d-987b-e6b61c29c73b",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6b243277255039": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "09465640-0b11-4dfb-87e5-0ce58eb807c2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6d5f6d8a87948f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3b7fba47-7858-4252-ab23-44b101087bb8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
