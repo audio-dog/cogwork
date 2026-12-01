@@ -1,0 +1,117 @@
+oxlint.config.ts
+  s_0413957ccdcb58::t_90691c96da7cf5 4,174
+packages/engine/src/workflow-artifact-store.ts
+  s_0413957ccdcb58::t_a7399926c3447c 102-104
+packages/engine/src/workflow-attention.ts
+  s_0413957ccdcb58::t_e45d0bdee9607a 109-112,115-153,159
+packages/engine/src/workflow-notification.ts
+  s_0413957ccdcb58::t_9c040618622993 74-76,82-86
+packages/engine/src/workflow-options.ts
+  s_0413957ccdcb58::t_bb92e75d2c827c 51-54
+packages/engine/src/workflow-run-fan-out.test.ts
+  s_0413957ccdcb58::t_31c65bb76d4497 81,92,290
+packages/engine/src/workflow-run-settlement.test.ts
+  s_0413957ccdcb58::t_10787d29b050e4 88-92,97
+packages/engine/src/workflow-run-touchpoints.ts
+  s_0413957ccdcb58::t_a73cc14f5bd4fb 84,214
+packages/engine/src/workflow-run.ts
+  s_0413957ccdcb58::t_a4fd927516dd42 362
+packages/engine/src/worktree-maintenance.ts
+  s_0413957ccdcb58::t_2024f676fb006d 39-53,62-65,106
+packages/engine/src/run-completion.test.ts
+  s_029628360d3a1a::t_8344dd04e85384 9,126-134,136-145
+packages/engine/src/run-completion.ts
+  s_0b3b8fcd163c89::t_64fd2edeec56ad 10,92-96,99-109
+packages/engine/src/workflow-actions-source-control.test.ts
+  s_029628360d3a1a::t_7abed2ec80a55b 2,4,26,39-40,43-44,47,54,65-67,75,122
+packages/engine/src/workflow-actions-source-control.ts
+  s_ca8a207bfae2c0::t_eb432ed4f2489e 38,377
+packages/engine/src/workflow-attention.test.ts
+  s_029628360d3a1a::t_d9a716e8b3b1b6 31-37,39,41,46,54,143
+packages/engine/src/workflow-machine-readiness.test.ts
+  s_029628360d3a1a::t_49a60fb3f92ced 5,25-26,75-76,79-80,105-111,115,143-144,155-157,169,175-176,181-182,185-186
+packages/engine/src/workflow-machine-readiness.ts
+  s_029628360d3a1a::t_d9cbc986e10c40 91-92,94,97,136-145,164
+packages/engine/src/workflow-run-admission.ts
+  s_029628360d3a1a::t_9388169dcbc141 4,9-10,38-39,45-69
+packages/engine/src/workflow-run-admissions-fixtures.ts
+  s_ee2eb82024e844::t_c44339f67fbe7a 1-6,25,28,33,35,48,60
+packages/engine/src/workflow-run-approval.test.ts
+  s_917c894045801c::t_29f72a384a9630 221,436
+packages/engine/src/workflow-run-attempts.ts
+  s_0b3b8fcd163c89::t_11a84d68e15249 44,358,369,375-386,412
+packages/engine/src/workflow-run-cancel.test.ts
+  s_029628360d3a1a::t_47756069dc26be 30
+packages/engine/src/workflow-run-coding-template.test.ts
+  s_029628360d3a1a::t_f6bc48f3d98e50 3-4,10,106,126-127,130-134
+packages/engine/src/workflow-run-documents-fixtures.ts
+  s_917c894045801c::t_0e01bc8b48f0d3 3,25-33,37,42,49,179-180,183-184
+packages/engine/src/workflow-run-fixtures.ts
+  s_029628360d3a1a::t_afd6eb1e47f174 17,70-81,146-154,214-216,265-268,303-305,315
+packages/engine/src/workflow-run-pending-plan.ts
+  s_0b3b8fcd163c89::t_c190e40e975499 30-32,163
+packages/engine/src/workflow-run-retry.test.ts
+  s_029628360d3a1a::t_04aa8ae0836934 1-9,95-97,113-114,117-118,139,460-462
+packages/engine/src/workflow-run-run-plan.test.ts
+  s_029628360d3a1a::t_e52697c5d6d8de 111,132,322
+packages/engine/src/worktree-fixtures.ts
+  s_029628360d3a1a::t_8d03f8b63383fb 1,22,30-31,34,36,188
+packages/engine/src/worktree-fs.ts
+  s_ee2eb82024e844::t_b717aa30e4bec7 5-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "531b9063c86cd566085078adf59a5a7ca5fe313c",
+  "prompts": {},
+  "sessions": {
+    "s_029628360d3a1a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6bac7b8f-d799-4e90-927a-7146d0a2367f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_0413957ccdcb58": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2b6b4263-c8b3-4322-b9df-5629382f8267",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_0b3b8fcd163c89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ab8582f92d42d6cae",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_917c894045801c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a04043880b3671b3e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ca8a207bfae2c0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "54740488-fdc0-46a6-b8a2-4300dfc08bd3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ee2eb82024e844": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7406e963-4cb1-4965-9509-67d6a28d59fe",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
