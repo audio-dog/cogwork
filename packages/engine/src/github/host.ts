@@ -19,6 +19,7 @@ import {
   IssueTrackerError,
   type ListedTrackerItem,
   isParkNoticeMarker,
+  providerWorkContext,
   type TrackerComment,
   type TrackerTriggerRead,
 } from "../issue-tracker";
@@ -236,15 +237,10 @@ export const makeIssueReads = (client: GitHubClientService) => {
         [client.readIssue(target, number), client.listAllComments(target, number)],
         { concurrency: 1 },
       );
-      return {
-        body: issue.body,
-        comments: comments.map((comment) => ({
-          author: comment.authorLogin,
-          authorAssociation: comment.authorAssociation,
-          body: comment.body,
-          createdAtMillis: comment.createdAtMillis,
-        })),
-      };
+      return providerWorkContext(
+        issue.body,
+        comments.map((comment) => ({ ...comment, author: comment.authorLogin })),
+      );
     }),
     readTriggerProse: Effect.fn("github.readTriggerProse")(function* (
       workspace: WorkspaceIssueTrackerBinding,

@@ -1,4 +1,4 @@
-import { RunPlan } from "@cogwork/contracts";
+import { RunPlan, RunPlanMcpServer } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import { getSandbox, getWorkspaceProjection } from "@tanstack/ai-sandbox";
 import * as Effect from "effect/Effect";
@@ -69,30 +69,30 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
           ...request,
           sandbox: { ...request.sandbox, workspace: checkout },
           mcp: [
-            {
+            RunPlanMcpServer.make({
               identity: "local:repo/mcp/public.mcp",
               name: "public.mcp",
               projectedName: "public.mcp",
               endpoint: "https://public.example.test/mcp",
               authenticated: false,
               unavailableReason: null,
-            },
-            {
+            }),
+            RunPlanMcpServer.make({
               identity: "local:repo/mcp/linear.api",
               name: "linear.api",
               projectedName: "linear.api",
               endpoint: "https://dot.example.test/mcp",
               authenticated: true,
               unavailableReason: null,
-            },
-            {
+            }),
+            RunPlanMcpServer.make({
               identity: "local:repo/mcp/linear-api",
               name: "linear-api",
               projectedName: "linear-api",
               endpoint: "https://dash.example.test/mcp",
               authenticated: true,
               unavailableReason: null,
-            },
+            }),
           ],
         });
         const controlledDescriptor = descriptor(terminalEvents, probe);
@@ -204,14 +204,14 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
           ...request,
           sandbox: { ...request.sandbox, workspace: checkout },
           mcp: [
-            {
+            RunPlanMcpServer.make({
               identity: "local:repo/mcp/linear.api",
               name: "linear.api",
               projectedName: "linear__api__native",
               endpoint: "https://dot.example.test/mcp",
               authenticated: true,
               unavailableReason: null,
-            },
+            }),
           ],
         });
 
@@ -254,14 +254,14 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
         const plan = RunPlan.make({
           ...request,
           mcp: [
-            {
+            RunPlanMcpServer.make({
               identity: "local:repo/mcp/required-auth",
               name: "required-auth",
               projectedName: "required-auth",
               endpoint: "https://required.example.test/mcp",
               authenticated: true,
               unavailableReason: null,
-            },
+            }),
           ],
         });
 

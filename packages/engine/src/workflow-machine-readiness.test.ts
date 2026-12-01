@@ -2,6 +2,7 @@ import {
   ConnectionOverview,
   type ContributionSettingRow,
   defaultControlStore,
+  HarnessReadiness,
   IssueTrackerType,
   NeedIdentity,
   PluginContribution,
@@ -129,7 +130,7 @@ const readinessLayer = (input: {
         Layer.mock(ConnectionStore, { overview: Ref.get(input.connections) }),
         Layer.succeed(WorkspaceRegistry, readOnlyRegistry({ workspaces: [workspace], failures: [] })),
         Layer.mock(HarnessReadinessCache, {
-          readiness: () => Effect.succeed({ harnesses: [], checkedAtMillis: 0 }),
+          readiness: () => Effect.succeed(HarnessReadiness.make({ harnesses: [], checkedAtMillis: 0 })),
         }),
         Layer.mock(PluginManager, { contributions: () => Ref.get(input.plugins) }),
       ),

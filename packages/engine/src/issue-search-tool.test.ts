@@ -1,4 +1,4 @@
-import { WorkItemId, WorkspaceConfig } from "@cogwork/contracts";
+import { RunPlanWorkContextProse, WorkItemId, WorkspaceConfig } from "@cogwork/contracts";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
@@ -54,7 +54,10 @@ it.effect("searches supplied Workspace issue titles", () =>
               followUp: null,
             },
           ]),
-        readProse: () => Effect.succeed({ body: "Create one child per commitment.", comments: [] }),
+        readProse: () =>
+          Effect.succeed(
+            RunPlanWorkContextProse.make({ body: "Create one child per commitment.", comments: [] }),
+          ),
       },
       [yield* workspace()],
     );
@@ -102,7 +105,7 @@ it.effect("bounds issue reads and returned prose", () =>
         observe: () => Effect.succeed(items),
         readProse: () =>
           Ref.update(proseReads, (count) => count + 1).pipe(
-            Effect.map(() => ({ body: "x".repeat(5_000), comments: [] })),
+            Effect.map(() => RunPlanWorkContextProse.make({ body: "x".repeat(5_000), comments: [] })),
           ),
       },
       [yield* workspace()],
