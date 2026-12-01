@@ -1,0 +1,41 @@
+apps/desktop/src/renderer/src/daemon/protocol.ts
+  s_d6dda0d6ff78a0::t_862863bd51211b 24,117,160
+apps/desktop/src/renderer/src/daemon/working-copy-daemon.test.ts
+  s_d6dda0d6ff78a0::t_8ca1983c61664f 30,78
+apps/desktop/src/renderer/src/features/activity-session.test.ts
+  s_6d5f6d8a87948f::t_3b1c43ffbe85c8 23,29,64-78,101,104-108,117-132,156-161,164-172,174-177,193-195,197-201,217-219,235-237,252,261-262,264-268
+apps/desktop/src/renderer/src/features/activity-session.tsx
+  s_115ffc6f21d41b::t_b734d661156090 450,453,456-466,474-488
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "74b78054c5d8d684757f7f1f6e2df4861fc4958e",
+  "prompts": {},
+  "sessions": {
+    "s_115ffc6f21d41b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9afdadb4-62c0-4661-a305-5aa3da66fdae",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6d5f6d8a87948f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3b7fba47-7858-4252-ab23-44b101087bb8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d6dda0d6ff78a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5eb5f2cfc94ad341",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
