@@ -1,0 +1,33 @@
+packages/claude-code/src/harness-fixtures.ts
+  s_1125c12819a8a2::t_5ff104d2bc3cc0 407
+packages/claude-code/src/harness-host.test.ts
+  s_1125c12819a8a2::t_23fffd016ed818 216-224
+packages/claude-code/src/harness-native-arguments.ts
+  s_1125c12819a8a2::t_2eabc9793d7df0 1-75
+packages/claude-code/src/harness.ts
+  s_2e7ec1197bb339::t_3e0f3312af0c50 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bc20077e3b82de970624ca1f6875b6bd6cf9882d",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_2e7ec1197bb339": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f3ac8a28-3096-4f5c-8638-c79caf7223b3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
