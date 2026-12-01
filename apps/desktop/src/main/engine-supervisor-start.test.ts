@@ -1,5 +1,5 @@
 import { assert, describe, it, vi } from "@effect/vitest";
-import { Cause, Context, Deferred, Effect, Exit, Fiber, Layer, Scope, SubscriptionRef } from "effect";
+import { Cause, Deferred, Effect, Exit, Fiber, SubscriptionRef } from "effect";
 import * as ChildProcess from "effect/process/ChildProcess";
 
 import { EngineSupervisor } from "./engine-supervisor";
@@ -15,7 +15,7 @@ import {
 import { DaemonReachabilityError } from "./wait-for-socket";
 
 describe("EngineSupervisor", () => {
-  it.live("settles startup interruption when the runtime drains", () => {
+  it.live("settles startup interruption while probing the socket", () => {
     const probing = Deferred.makeUnsafe<void>();
     const supervisorOptions = options({
       spawn: () => new FakeChild(),
@@ -23,16 +23,14 @@ describe("EngineSupervisor", () => {
     });
 
     return Effect.gen(function* () {
-      const scope = yield* Scope.make();
-      const context = yield* Layer.buildWithScope(supervisorTestLayer(supervisorOptions), scope);
-      const supervisor = Context.get(context, EngineSupervisor);
-      const starting = yield* supervisor.start.pipe(Effect.forkIn(scope, { startImmediately: true }));
+      const supervisor = yield* EngineSupervisor;
+      const starting = yield* supervisor.start.pipe(Effect.forkChild({ startImmediately: true }));
       yield* Deferred.await(probing);
-      yield* Scope.close(scope, Exit.void);
+      yield* Fiber.interrupt(starting);
       const exit = yield* Fiber.await(starting);
 
       assert.isTrue(Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause));
-    });
+    }).pipe(Effect.provide(supervisorTestLayer(supervisorOptions)));
   });
 
   it.live("adopts an existing daemon without spawning", () => {

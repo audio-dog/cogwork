@@ -1,7 +1,7 @@
 import { defineConfig } from "oxlint";
 
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
-import effect, { effectStrictRules } from "./configs/lint/oxlint/effect.ts";
+import effect, { notYetPassingEffectRules } from "./configs/lint/oxlint/effect.ts";
 import shekohex from "./configs/lint/oxlint/shekohex.ts";
 
 const useEffectMessage =
@@ -177,7 +177,7 @@ export default defineConfig({
         "apps/desktop/src/main/engine-supervisor-start.test.ts",
         "apps/desktop/src/main/engine-supervisor-stop.test.ts",
       ],
-      rules: effectStrictRules,
+      rules: notYetPassingEffectRules,
     },
   ],
 });

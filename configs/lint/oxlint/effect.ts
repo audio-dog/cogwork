@@ -103,7 +103,7 @@ const effectSeverity = { ...strict.rules, ...severityFromTsconfig };
 
 const effectRules = Object.keys(effectSeverity);
 
-export const effectStrictRules = Object.fromEntries(
+export const notYetPassingEffectRules = Object.fromEntries(
   Object.entries(effectSeverity).filter(([rule]) => rule in notYetPassing),
 );
 
