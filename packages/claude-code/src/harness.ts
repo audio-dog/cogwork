@@ -393,9 +393,7 @@ const adapterConfig = (
     claudeExecutable: claudeExecutableFor(executable, request, effort),
     disallowedTools: disallowedToolsFor(request.policy),
     env: engineToolTimeoutEnvironment(request),
-    ...(request.checkout.gitWritablePaths.length > 0
-      ? { addDirs: [...request.checkout.gitWritablePaths] }
-      : {}),
+    ...(request.writablePaths.length > 0 ? { addDirs: [...request.writablePaths] } : {}),
   } satisfies ClaudeCodeTextConfig;
 };
 

@@ -8,7 +8,7 @@ import {
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import { EventType, type StreamChunk, type TextOptions, toolDefinition } from "@tanstack/ai";
-import { createSecrets, getWorkspaceProjection } from "@tanstack/ai-sandbox";
+import { createSecrets, getSandbox, getWorkspaceProjection } from "@tanstack/ai-sandbox";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Predicate from "effect/Predicate";
@@ -280,6 +280,63 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
           assert.strictEqual(finished?.type, EventType.RUN_FINISHED);
           assert.strictEqual(finished ? agUiUsage(finished)?.outputTokens : null, 0);
         }),
+    );
+
+    it.effect(
+      "gives each Run its own writable cache directory, ignores the host's, and removes it when the Run ends or fails",
+      () =>
+        Effect.acquireUseRelease(
+          Effect.sync(() => {
+            const host = Reflect.get(process.env, "XDG_CACHE_HOME");
+            Reflect.set(process.env, "XDG_CACHE_HOME", "/host/cache");
+            return host;
+          }),
+          () =>
+            Effect.gen(function* () {
+              const fs = yield* FileSystem.FileSystem;
+              const checkout = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-run-cache-checkout-" });
+              const plan = RunPlan.make(
+                Struct.assign(request, { sandbox: Struct.assign(request.sandbox, { workspace: checkout }) }),
+              );
+              const probe = new ControlledProbe();
+              const existingCaches: Array<string> = [];
+              probe.inspect = (options) =>
+                getSandbox(runtimeCapabilities(options))
+                  .process.exec('test -d "$XDG_CACHE_HOME" && printf %s "$XDG_CACHE_HOME"')
+                  .then(({ stdout }) => {
+                    existingCaches.push(stdout);
+                  });
+              const failedTurn: ReadonlyArray<StreamChunk> = [
+                { type: EventType.RUN_STARTED, threadId: "session-148", runId: request.id },
+                { type: EventType.RUN_ERROR, message: "controlled turn failed" },
+              ];
+              const runWith = (chunks: ReadonlyArray<StreamChunk>) =>
+                makeHarness(descriptor(chunks, probe))
+                  .run({ plan, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
+                  .pipe(Stream.runDrain);
+
+              yield* runWith(terminalEvents);
+              const failure = yield* Effect.flip(runWith(failedTurn));
+              assert.strictEqual(failure.message, "controlled turn failed");
+
+              const [first, second] = existingCaches;
+              if (!first || !second)
+                return assert.fail(`cache directories were not seen: ${existingCaches.join(",")}`);
+              assert.notStrictEqual(first, second);
+              assert.deepStrictEqual(
+                probe.resolved.map(({ request: resolved }) => resolved.writablePaths),
+                [[first], [second]],
+              );
+              assert.isFalse(yield* fs.exists(first));
+              assert.isFalse(yield* fs.exists(second));
+            }),
+          (host) =>
+            Effect.sync(() =>
+              host === undefined
+                ? Reflect.deleteProperty(process.env, "XDG_CACHE_HOME")
+                : Reflect.set(process.env, "XDG_CACHE_HOME", host),
+            ),
+        ),
     );
 
     it.effect("supplies Run Plan Skills through chat()", () =>

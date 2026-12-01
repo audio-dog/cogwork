@@ -95,7 +95,6 @@ export interface ExternalHarnessSelection {
 
 export interface ExternalHarnessCheckout {
   readonly path: string;
-  readonly gitWritablePaths: ReadonlyArray<string>;
 }
 
 export interface ExternalHarnessSecrets {
@@ -117,6 +116,7 @@ export interface ExternalHarnessResolvedRequest {
   readonly mcp: ReadonlyArray<ExternalHarnessMcpServer>;
   readonly secrets: ExternalHarnessSecrets;
   readonly checkout: ExternalHarnessCheckout;
+  readonly writablePaths: ReadonlyArray<string>;
   readonly prompt: ReadonlyArray<RunPlanMessage>;
   readonly outputSchema: JSONSchema | null;
   readonly tools: ReadonlyArray<AnyTool>;
@@ -342,7 +342,7 @@ export const externalHarnessRunner = <Adapter extends AnyTextAdapter>(
     Launch: ({ request }) => resolveExternalLaunch(descriptor, inputs, request).pipe(Effect.asVoid),
   });
   const preflight = Effect.fn("ExternalHarnessRuntime.preflight")((input: HarnessPreflightInput) =>
-    preflightPhase(input),
+    Effect.scoped(preflightPhase(input)),
   );
   return {
     name: descriptor.name,
