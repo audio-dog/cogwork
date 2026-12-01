@@ -19,6 +19,8 @@ import { ControlStore, type ControlStoreService } from "./control-store";
 import { CredentialStore, type CredentialStoreService } from "./credential-store";
 
 describe("Connection verification", () => {
+  // The bug this covers: `GITHUB_TOKEN=Hello` resolves to a non-empty string, so the old establish
+  // path stamped the Connection "established" and the card went green. Nothing asked GitHub.
   it.effect("refuses a credential the system rejects, and writes nothing", () =>
     Effect.gen(function* () {
       const connections = yield* ConnectionStore;

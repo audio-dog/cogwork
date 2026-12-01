@@ -78,6 +78,7 @@ export const missingProviderKeyMessage = (account: ProviderAccount) =>
     ? `no api key for ${account.provider}: log in or set ${account.envVars.join(" or ")}`
     : `no api key for ${account.provider}: log in to store one`;
 
+// Run only under the account's gate in `make`: two unguarded rotations spend one refresh token twice.
 export const rotate = Effect.fn("CredentialStore.rotate")(function* (
   stored: StoredCredentials,
   refresh: TokenRefresh,

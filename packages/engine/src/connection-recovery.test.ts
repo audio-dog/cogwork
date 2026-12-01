@@ -1,5 +1,6 @@
 import { Connection, ControlStoreFailure, connectionIdOf, defaultControlStore } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -12,14 +13,43 @@ import {
   RemovedConnections,
   ConfiguredCredentials,
   EstablishedConnections,
-  CredentialConfigurationGate,
-  FailingConnectionWrite,
   controlStoreService,
   unusedCredentialStore,
 } from "./connection-fixtures";
 import { ConnectionVerifier } from "./connection-verify";
 import { ControlStore, type ControlStoreService } from "./control-store";
 import { CredentialStore, type CredentialStoreService } from "./credential-store";
+
+class CredentialConfigurationGate extends Context.Service<
+  CredentialConfigurationGate,
+  {
+    readonly started: Deferred.Deferred<void>;
+    readonly release: Deferred.Deferred<void>;
+  }
+>()("@cogwork/engine/connection-recovery.test/CredentialConfigurationGate") {
+  static readonly layer = Layer.effect(
+    CredentialConfigurationGate,
+    Effect.all({ started: Deferred.make<void>(), release: Deferred.make<void>() }, { concurrency: 1 }),
+  );
+}
+
+class FailingConnectionWrite extends Context.Service<
+  FailingConnectionWrite,
+  Ref.Ref<{ readonly attempts: number; readonly connection: Connection }>
+>()("@cogwork/engine/connection-recovery.test/FailingConnectionWrite") {
+  static readonly layer = Layer.effect(
+    FailingConnectionWrite,
+    Ref.make({
+      attempts: 0,
+      connection: Connection.make({
+        id: connectionIdOf("github", "octocat"),
+        system: "github",
+        account: "octocat",
+        status: "revoked",
+      }),
+    }),
+  );
+}
 
 describe("Connection verification", () => {
   it.effect("keeps a revoked Connection revoked when the Control store write fails", () =>

@@ -1,4 +1,4 @@
-import { Connection, connectionIdOf, defaultControlStore } from "@cogwork/contracts";
+import { Connection, connectionIdOf, defaultControlStore, IssueTrackerError } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -14,11 +14,14 @@ import {
   controlStoreService,
   unusedCredentialStore,
   rejectingVerifier,
-  unavailableVerifier,
 } from "./connection-fixtures";
-import { acceptingLayer as acceptingVerifierLayer } from "./connection-verify";
+import { acceptingLayer as acceptingVerifierLayer, ConnectionVerifier } from "./connection-verify";
 import { ControlStore } from "./control-store";
 import { CredentialError, CredentialStore } from "./credential-store";
+
+const unavailableVerifier = Layer.succeed(ConnectionVerifier, {
+  verify: () => Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "Granola unavailable" })),
+});
 
 describe("Connection verification", () => {
   it.effect("reports a failed Slack refresh as not ready", () => {
