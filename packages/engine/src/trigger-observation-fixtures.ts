@@ -13,6 +13,7 @@ import {
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
@@ -29,13 +30,15 @@ import {
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { makeScriptedSource } from "./scripted-source";
-import { internalLayer, make } from "./trigger-observation";
+import { make } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
+import { layer as assigneeGateLayer } from "./trigger-observation-assignees";
 import {
   makeMemoryTriggerObservationStore,
   TriggerObservationStore,
   type TriggerObservationStoreService,
 } from "./trigger-observation-store";
+import { layer as sweepReadPortLayer } from "./trigger-observation-sweep";
 import {
   type SourceFailure,
   type TriggerEvent,
@@ -45,6 +48,8 @@ import {
   type TriggerSubscription,
 } from "./trigger-source";
 import { Workflows, type WorkflowsService } from "./workflow";
+
+export const observationServicesLayer = Layer.mergeAll(assigneeGateLayer, sweepReadPortLayer);
 
 export const workflowId = Schema.decodeSync(WorkflowId)("daily-summary");
 export const otherWorkflowId = Schema.decodeSync(WorkflowId)("other-workflow");
@@ -186,7 +191,7 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
     const coordination =
       options.coordination ?? coordinationService(memoryStore.processed, observed, sourceRevision);
     const observation = yield* make.pipe(
-      Effect.provide(internalLayer),
+      Effect.provide(observationServicesLayer),
       Effect.provideService(Workflows, workflowService(current)),
       Effect.provideService(Coordination, coordination),
       Effect.provideService(TriggerSources, options.sources ?? [scripted.source]),

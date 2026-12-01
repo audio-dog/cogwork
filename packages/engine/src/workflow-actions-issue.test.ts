@@ -288,14 +288,15 @@ describe("Issue Action entries", () => {
 
         assert.deepStrictEqual(
           plan.steps.map(({ target }) => target),
-          plan.steps.map(() => ({
-            _tag: "CurrentIssue" as const,
-            workspace: workspace.config.id,
-            app: workspace.config.issueTracker.type,
-            issueTracker: workspace.config.issueTracker,
-            repository: null,
-            issue: item,
-          })),
+          plan.steps.map(() =>
+            WorkflowActionTarget.cases.CurrentIssue.make({
+              workspace: workspace.config.id,
+              app: workspace.config.issueTracker.type,
+              issueTracker: workspace.config.issueTracker,
+              repository: null,
+              issue: item,
+            }),
+          ),
         );
         assert.strictEqual(result._tag, "Complete");
         const workspaceId = workspace.config.id;

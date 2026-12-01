@@ -87,7 +87,7 @@ interface BuildInput {
 }
 
 const selectedWorkspaces = (document: WorkflowDocument, workspaces: ReadonlyArray<RegisteredWorkspace>) => {
-  const selected = WorkflowWorkspaceSelection.guards.Every(document.workspaces)
+  const selected = WorkflowWorkspaceSelection.isAnyOf(["Every"])(document.workspaces)
     ? workspaces.map(({ config }) => config.id)
     : document.workspaces.workspaces;
   return workspaces.filter(({ config }) => selected.includes(config.id));
@@ -312,7 +312,7 @@ export const executeWorkflowActionPlan = Effect.fn("WorkflowActionPlan.execute")
     return WorkflowActionPlanExecution.Replan();
   }
   const lacksWorkspace = initial.steps.some(
-    ({ target, status }) => WorkflowActionTarget.guards.NoWorkspace(target) && status === "pending",
+    ({ target, status }) => WorkflowActionTarget.isAnyOf(["NoWorkspace"])(target) && status === "pending",
   );
   if (lacksWorkspace) {
     if (handbackAfterPlan) {

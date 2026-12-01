@@ -95,7 +95,7 @@ const isOfferable = (state: AdmissionState) => isOpenAndUnprocessed(state) && pa
 const isWaiting = (state: AdmissionState) => isOpenAndUnprocessed(state) && !passesFilters(state);
 
 const planRejectionOf = (event: TriggerEvent) =>
-  event.payload?._tag === "GranolaNoteRejected"
+  Predicate.isTagged(event.payload, "GranolaNoteRejected")
     ? ParkReason.cases.PlanRejected.make(
         { reason: event.payload.reason, entry: event.entry },
         { disableChecks: true },
@@ -103,8 +103,8 @@ const planRejectionOf = (event: TriggerEvent) =>
     : null;
 
 const samePlanRejection = (left: ParkReason | undefined, right: ParkReason | null) =>
-  left?._tag === "PlanRejected" &&
-  right?._tag === "PlanRejected" &&
+  Predicate.isTagged(left, "PlanRejected") &&
+  Predicate.isTagged(right, "PlanRejected") &&
   left.reason === right.reason &&
   left.entry === right.entry;
 
@@ -368,7 +368,7 @@ export const make = Effect.gen(function* () {
   const wakeFollowUps = (pending: ReadonlyArray<TriggerAdmission>) =>
     Effect.forEach(
       Map.groupBy(
-        pending.filter(({ event }) => WorkItemRef.guards.PullRequest(event.key)),
+        pending.filter(({ event }) => WorkItemRef.isAnyOf(["PullRequest"])(event.key)),
         ({ event }) => keyOf(event.key),
       ).values(),
       wakeFollowUp,
@@ -491,6 +491,6 @@ export const TriggerObservation = Context.Reference<TriggerObservationService>(
   { defaultValue: () => unavailableObservation },
 );
 
-export const internalLayer = Layer.mergeAll(assigneeGateLayer, sweepReadPortLayer);
-
-export const layer = Layer.effect(TriggerObservation, make).pipe(Layer.provide(internalLayer));
+export const layer = Layer.effect(TriggerObservation, make).pipe(
+  Layer.provide(Layer.mergeAll(assigneeGateLayer, sweepReadPortLayer)),
+);

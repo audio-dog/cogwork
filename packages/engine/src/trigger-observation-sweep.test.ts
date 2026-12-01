@@ -28,7 +28,7 @@ import {
 } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
-import { internalLayer, make } from "./trigger-observation";
+import { make } from "./trigger-observation";
 import {
   coordinationService,
   lineage,
@@ -40,6 +40,7 @@ import {
   selectedWorkspaceId,
   subscription,
   workflowService,
+  observationServicesLayer,
 } from "./trigger-observation-fixtures";
 import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
 import { type SourceFailure, type TriggerEvent, type TriggerSource, TriggerSources } from "./trigger-source";
@@ -245,7 +246,7 @@ describe("TriggerObservation", () => {
         },
       } satisfies TriggerSource;
       const observation = yield* make.pipe(
-        Effect.provide(internalLayer),
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordination),
         Effect.provideService(TriggerSources, [sweepSource]),
@@ -311,7 +312,7 @@ describe("TriggerObservation", () => {
       ]);
       const parked = yield* parkedCoordination(start - 60 * 86_400_000);
       const observation = yield* make.pipe(
-        Effect.provide(internalLayer),
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, sweepDocument)))),
         Effect.provideService(Coordination, parked),
         Effect.provideService(TriggerSources, [clockSource]),
@@ -362,7 +363,7 @@ describe("TriggerObservation", () => {
       const ownedItem = { ...selectedTrackerItem, lastTouchedAtMillis: idleSince } satisfies TrackerItem;
       const parked = yield* parkedCoordination(idleSince);
       const observation = yield* make.pipe(
-        Effect.provide(internalLayer),
+        Effect.provide(observationServicesLayer),
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, sweepDocument)))),
         Effect.provideService(Coordination, parked),
         Effect.provideService(TriggerSources, [clockSource]),

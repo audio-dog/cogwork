@@ -40,6 +40,10 @@ const sweepFailure = (error: unknown) =>
     message: error instanceof Error ? error.message : String(error),
   });
 
+export class SweepReadPort extends Context.Service<SweepReadPort, TriggerReadPort>()(
+  "@cogwork/engine/trigger-observation-sweep/SweepReadPort",
+) {}
+
 export const make = Effect.gen(function* () {
   const workflows = yield* Workflows;
   const coordination = yield* Coordination;
@@ -186,9 +190,5 @@ export const make = Effect.gen(function* () {
   };
   return sweepReadPort;
 });
-
-export class SweepReadPort extends Context.Service<SweepReadPort, TriggerReadPort>()(
-  "@cogwork/engine/trigger-observation-sweep/SweepReadPort",
-) {}
 
 export const layer = Layer.effect(SweepReadPort, make);

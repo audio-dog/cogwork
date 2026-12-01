@@ -28,7 +28,7 @@ const freshAssignees = (snapshot: AssigneeSnapshot | undefined, now: number) =>
 export const make = Effect.gen(function* () {
   const tracker = yield* IssueTracker;
   const registry = yield* WorkspaceRegistry;
-  const assigneeGate = Semaphore.makeUnsafe(1);
+  const refreshPermit = Semaphore.makeUnsafe(1);
   const assigneeSnapshots = yield* Ref.make<ReadonlyMap<WorkspaceId, AssigneeSnapshot>>(new Map());
 
   const refreshWorkspaceAssignees = Effect.fn("TriggerObservation.refreshWorkspaceAssignees")(function* (
@@ -69,7 +69,7 @@ export const make = Effect.gen(function* () {
     const now = yield* Clock.currentTimeMillis;
     const cached = freshAssignees((yield* Ref.get(assigneeSnapshots)).get(workspace.config.id), now);
     if (cached?.has(itemId)) return cached.get(itemId) ?? [];
-    return yield* assigneeGate.withPermit(refreshItemAssignees(workspace, itemId, now));
+    return yield* refreshPermit.withPermit(refreshItemAssignees(workspace, itemId, now));
   });
 
   const linkedItemHasAllowlistedAssignee = Effect.fn("TriggerObservation.linkedItemHasAllowlistedAssignee")(
@@ -83,7 +83,7 @@ export const make = Effect.gen(function* () {
     pullRequest: NonNullable<TriggerEvent["pullRequest"]>,
   ) {
     const now = yield* Clock.currentTimeMillis;
-    const observed = yield* assigneeGate.withPermit(refreshWorkspaceAssignees(workspace, now));
+    const observed = yield* refreshPermit.withPermit(refreshWorkspaceAssignees(workspace, now));
     const numbered =
       workspace.config.issueTracker.type === "github"
         ? [...pullRequest.closingIssueNumbers, ...(/^\d+/.exec(pullRequest.headRef) ?? [])].map((number) =>

@@ -363,7 +363,7 @@ export const makeTrackerTriggerSource = (
     event: TriggerEvent,
     subscription: TriggerSubscription,
   ) {
-    if (!WorkItemRef.guards.Issue(event.key)) return Recheck.Matches();
+    if (!WorkItemRef.isAnyOf(["Issue"])(event.key)) return Recheck.Matches();
     const { id, workspace } = event.key;
     const registered = (yield* registry).workspaces.find(({ config }) => config.id === workspace);
     if (!registered) return Recheck.Matches();
