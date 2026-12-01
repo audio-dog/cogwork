@@ -1,0 +1,127 @@
+apps/desktop/src/main/daemon-bridge.test.ts
+  s_97554ec75ba111::t_7159a8ccc55b7b 3-5,9-13,16-36,38,40-42,44-63
+apps/desktop/src/main/daemon-paths.ts
+  s_97554ec75ba111::t_b15cfc9886ef21 3-5
+apps/desktop/src/main/desktop-environment.ts
+  s_97554ec75ba111::t_6704fb94ef2e32 4,31
+apps/desktop/src/main/desktop-notifications.test.ts
+  s_97554ec75ba111::t_032f9e69cbaaaf 3-4,44,52,55-56,61,67-69,71,73-77,80-81,84-139,145-208
+apps/desktop/src/main/desktop-notifications.ts
+  s_97554ec75ba111::t_f3903e8ff50069 1-2,68-73,130-134,137-157,164,183,209-210,217,219
+apps/desktop/src/main/engine-command.test.ts
+  s_97554ec75ba111::t_c6bb8ee4045275 1-3,11,15,17,19-121
+apps/desktop/src/main/engine-command.ts
+  s_97554ec75ba111::t_7618a1c3167239 1,47,50,53,61-63
+apps/desktop/src/main/index.ts
+  s_97554ec75ba111::t_cbf357e970b9d7 10,46-48,115,224,228
+apps/desktop/src/renderer/src/components/activity-transcript.tsx
+  s_97554ec75ba111::t_2690f1ea116acd 26,331-339,346
+apps/desktop/src/renderer/src/components/attention-board-parked.tsx
+  s_97554ec75ba111::t_c080e113ba0ca5 40,146-151
+apps/desktop/src/renderer/src/components/buffered-field.tsx
+  s_97554ec75ba111::t_402702ff7196ba 4-5,14-15,24,28-48,50,52
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  s_97554ec75ba111::t_9c7bfc02ce90f7 28,171-180
+apps/desktop/src/renderer/src/components/connections-surface.tsx
+  s_97554ec75ba111::t_feef14497d9cbd 66,125-130,221,225-233,429,432-438
+apps/desktop/src/renderer/src/components/item-tab.tsx
+  s_97554ec75ba111::t_efad7a3b54040c 34,46,269,272-274,279
+apps/desktop/src/renderer/src/components/provider-picker.test.tsx
+  s_97554ec75ba111::t_02eeab9e9bb72d 18
+apps/desktop/src/renderer/src/components/register-workspace-dialog.tsx
+  s_97554ec75ba111::t_51ed810f471662 28,101-108,120-137
+apps/desktop/src/renderer/src/components/settings-sidebar.tsx
+  s_97554ec75ba111::t_fd7e7e911c8118 21,104-107
+apps/desktop/src/renderer/src/components/start-over-dialog.tsx
+  s_97554ec75ba111::t_87d9004f757745 1-128
+apps/desktop/src/renderer/src/components/traits-menu.test.tsx
+  s_97554ec75ba111::t_f130b89ab5c218 2-3,14-20,22-31,39,43-44,66,88
+apps/desktop/src/renderer/src/components/workflow-editor.tsx
+  s_97554ec75ba111::t_58471d8cac767f 41,100,194-201
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  s_97554ec75ba111::t_8c778d23d60d62 109,111,151-152,154-167,177,188-189,196,210-226,230,252,259
+apps/desktop/src/renderer/src/components/workspace-setting-rows-render.test.tsx
+  s_97554ec75ba111::t_6a72556c3f75c6 95
+apps/desktop/src/renderer/src/daemon/atoms.test.ts
+  s_97554ec75ba111::t_1ffd3df3538e2c 1,8,11-13,15,17-23,25-27,29-31
+apps/desktop/src/renderer/src/daemon/atoms.ts
+  s_97554ec75ba111::t_8e2087116c3609 83-88
+apps/desktop/src/renderer/src/daemon/process-health.test.ts
+  s_97554ec75ba111::t_cbfb5785508612 2,27-30,32-37,39-43
+apps/desktop/src/renderer/src/daemon/process-health.ts
+  s_97554ec75ba111::t_d8cfd9c50a03e8 7-8,27-30,76,79,81-86
+apps/desktop/src/renderer/src/features/activity-session.tsx
+  s_97554ec75ba111::t_eb481eb8fedf55 150,289
+apps/desktop/src/renderer/src/features/attention-session.test.tsx
+  s_97554ec75ba111::t_9e671a2a0eda0a 4-8,10-11,13-14,24-27,29-30,66,81-82,119,124,176-194,196,205,207-215,218-222,225-227,232-259,270-271,279-286,288-323,325-337,339-352,354-355,357-362,364-375,377-383,385-468,471,479-504,506-527,529-547
+apps/desktop/src/renderer/src/features/item-tab.test.ts
+  s_97554ec75ba111::t_859540994095a2 15,137-146
+apps/desktop/src/renderer/src/features/item-tab.ts
+  s_97554ec75ba111::t_c0a39d8c27b3cf 4,7,143-147
+configs/lint/areas/f-02.ts
+  s_97554ec75ba111::t_45b064e5849250 1-16
+configs/lint/areas/f-07.ts
+  s_97554ec75ba111::t_125e2328e4047f 1-25
+configs/lint/areas/f-09.ts
+  s_97554ec75ba111::t_07983bb944ef09 1-8
+oxlint.config.ts
+  s_4e1e873b32cd3f::t_09f6b787115498 3,5-6,177,179-180
+packages/contracts/GLOSSARY-client-rpc.md
+  s_97554ec75ba111::t_1c0bc6416c2d91 14
+packages/contracts/src/board.test.ts
+  s_97554ec75ba111::t_42bd6ac494c12a 118-148
+packages/contracts/src/board.ts
+  s_97554ec75ba111::t_342afec8089633 3,89-94,110-113
+packages/contracts/src/coordination.ts
+  s_97554ec75ba111::t_aec153362834cf 35-39
+packages/contracts/src/daemon-event.ts
+  s_97554ec75ba111::t_c1d8390c1c5383 64
+packages/engine/GLOSSARY-adapters.md
+  s_97554ec75ba111::t_30a30f7d36df4b 10
+packages/engine/src/github/host.ts
+  s_97554ec75ba111::t_5539abbfb6c848 168-181,202,206,223,277-284
+packages/engine/src/issue-tracker-router.test.ts
+  s_97554ec75ba111::t_0aedca2056ba3e 208
+packages/engine/src/issue-tracker-router.ts
+  s_97554ec75ba111::t_31ab3e09e814bb 23
+packages/engine/src/issue-tracker.ts
+  s_97554ec75ba111::t_dc386246b35620 37-44,189-190
+packages/engine/src/linear/host.ts
+  s_97554ec75ba111::t_ec90b55cb67a91 250-257
+packages/engine/src/start-over.test.ts
+  s_97554ec75ba111::t_594a36fd3026a8 17,24,168,261,266,274-276,296,301,306
+packages/engine/src/start-over.ts
+  s_97554ec75ba111::t_eae47123fe5197 4,8,18,229
+packages/engine/src/tracker-trigger-source-fixtures.ts
+  s_97554ec75ba111::t_fa1062b296f37b 1-105
+packages/engine/src/tracker-trigger-source-reuse.test.ts
+  s_97554ec75ba111::t_1c397f8f20f4dd 1-176
+packages/engine/src/tracker-trigger-source.test.ts
+  s_97554ec75ba111::t_190f04e41799f7 1,8,10-12,14-29
+packages/engine/src/tracker-trigger-source.ts
+  s_97554ec75ba111::t_d4ca8ead2c3b06 52,90-118,141,159-196,200,209-212,218-219,221,223-225,232,237,252,256,262,264-267,281,284,287-289,295-301,311,318-323,331
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "09eeb3fb8d9bebc1c1f69365bd83cae54b357719",
+  "prompts": {},
+  "sessions": {
+    "s_4e1e873b32cd3f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ae24048b5c9a3b8c7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_97554ec75ba111": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a96be047a95a13789",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
