@@ -91,6 +91,9 @@ interface AdmissionState {
 const heldOperationOf = (admission: TriggerAdmission) =>
   operationKeyOf(admission, admission.subscription.operation);
 
+const olderFirst = (left: TriggerAdmission, right: TriggerAdmission) =>
+  admissionIsOlder(left, right) ? -1 : 1;
+
 const isOpenAndUnprocessed = ({ gate, isUnprocessedRevision }: AdmissionState) =>
   isUnprocessedRevision && gate._tag === "Open";
 
@@ -366,7 +369,7 @@ export const make = Effect.gen(function* () {
     if (!woken) return;
     const superseded = held
       .map(({ admission }) => admission)
-      .toSorted((left, right) => (admissionIsOlder(left, right) ? -1 : 1))
+      .toSorted(olderFirst)
       .slice(0, -1);
     yield* Effect.forEach(superseded, (admission) => store.complete(admission, Effect.void), {
       concurrency: 1,
@@ -411,7 +414,7 @@ export const make = Effect.gen(function* () {
           ? current
               .filter((candidate) => sameSubscription(candidate, admission))
               .filter((candidate) => admissionIsOlder(admission, candidate))
-              .toSorted((left, right) => (admissionIsOlder(left, right) ? -1 : 1))
+              .toSorted(olderFirst)
               .at(0)
           : undefined;
         if (next === undefined) return { admission, superseded: [] };
