@@ -1,4 +1,7 @@
 import { homedir } from "node:os";
-import { join } from "node:path";
 
-export const defaultSocketPath = join(homedir(), ".cogwork", "cogwork.sock");
+import { Effect, Path } from "effect";
+
+export const defaultSocketPath = Effect.map(Path.Path, (path) =>
+  path.join(homedir(), ".cogwork", "cogwork.sock"),
+);

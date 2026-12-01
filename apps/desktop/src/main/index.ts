@@ -7,7 +7,7 @@ import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { electronApp, optimizer } from "@electron-toolkit/utils";
-import { Cause, Effect, Exit, Layer, ManagedRuntime, Stream, SubscriptionRef } from "effect";
+import { Cause, Effect, Exit, Layer, ManagedRuntime, Path, Stream, SubscriptionRef } from "effect";
 import { app, BrowserWindow, crashReporter, dialog, Notification, powerMonitor, shell } from "electron";
 
 import appIdentity from "../../app-identity.json";
@@ -43,7 +43,8 @@ const requestQuit = () => {
 };
 
 const windowPreferences = createWindowPreferencesStore();
-const diagnosticsDirectory = dirname(defaultSocketPath);
+const socketPath: string = Effect.runSync(defaultSocketPath.pipe(Effect.provide(NodePath.layer)));
+const diagnosticsDirectory = dirname(socketPath);
 
 const windowDeps: MainWindowDeps = {
   shouldQuit: () => control.quitting,
@@ -105,29 +106,31 @@ const makeDesktopNotifications = () =>
     launchIdentifier: shellState.launchIdentifier,
   });
 
-const makeSupervisorLayer = (environment: NodeJS.ProcessEnv) => {
-  const socketPath = defaultSocketPath;
-  const baseDir = app.isPackaged ? process.resourcesPath : join(app.getAppPath(), "..", "..");
-  const shutdown = resolveEngineShutdownBudgets();
-  return engineSupervisorLayer({
-    command: () =>
-      resolveEngineCommand({
+const makeSupervisorLayer = (environment: NodeJS.ProcessEnv) =>
+  Layer.unwrap(
+    Effect.map(Path.Path, (path) => {
+      const baseDir = app.isPackaged ? process.resourcesPath : join(app.getAppPath(), "..", "..");
+      const shutdown = resolveEngineShutdownBudgets();
+      return engineSupervisorLayer({
+        command: () =>
+          resolveEngineCommand(path, {
+            socketPath,
+            packaged: app.isPackaged,
+            baseDir,
+            nodeBinary: process.env.COGWORK_NODE,
+            engineEntry: process.env.COGWORK_ENGINE_ENTRY,
+            drainGraceSeconds: shutdown.drainGraceSeconds,
+            profiling: windowPreferences.get().profiling,
+            performanceWorkspace: process.env.COGWORK_PERFORMANCE_WORKSPACE,
+          }),
+        environment,
         socketPath,
-        packaged: app.isPackaged,
-        baseDir,
-        nodeBinary: process.env.COGWORK_NODE,
-        engineEntry: process.env.COGWORK_ENGINE_ENTRY,
-        drainGraceSeconds: shutdown.drainGraceSeconds,
-        profiling: windowPreferences.get().profiling,
-        performanceWorkspace: process.env.COGWORK_PERFORMANCE_WORKSPACE,
-      }),
-    environment,
-    socketPath,
-    probe: isDaemonListening,
-    awaitReachable: waitForDaemonListening,
-    terminateTimeout: shutdown.terminateTimeoutMillis,
-  });
-};
+        probe: isDaemonListening,
+        awaitReachable: waitForDaemonListening,
+        terminateTimeout: shutdown.terminateTimeoutMillis,
+      });
+    }),
+  );
 
 const captureMainProfile = (input: ProcessProfileInput) =>
   makeLiveProcessProfiler().pipe(
@@ -172,7 +175,9 @@ const childProcessSpawnerLayer = NodeChildProcessSpawner.layer.pipe(
 );
 
 const makeRuntimeLayer = (environment: NodeJS.ProcessEnv) => {
-  const supervisor = makeSupervisorLayer(environment).pipe(Layer.provide(childProcessSpawnerLayer));
+  const supervisor = makeSupervisorLayer(environment).pipe(
+    Layer.provide(Layer.merge(childProcessSpawnerLayer, NodePath.layer)),
+  );
   const publisher = engineStatusPublisherLayer.pipe(
     Layer.provide(supervisor),
     Layer.provide(engineLoggerLayer),
@@ -220,11 +225,11 @@ const bootstrap = () => {
       mainLogger.error(`Render process gone: ${details.reason} (exitCode ${details.exitCode})`);
     });
 
-    const notifications = makeDesktopNotifications();
+    const notifications: DesktopNotifications = Effect.runSync(makeDesktopNotifications());
     shellState.notifications = notifications;
     const supervisor = await runtime.runPromise(EngineSupervisor);
     registerIpc({
-      socketPath: defaultSocketPath,
+      socketPath,
       supervisor,
       windowPreferences,
       diagnosticsDirectory,
