@@ -1,33 +1,38 @@
 import {
   applyDaemonEvent,
-  DaemonEvent,
+  BranchName,
+  HarnessName,
   initialBoard,
   PrincipalId,
+  RunId,
+  RunSummary,
+  SchedulerQueue,
   WorkflowDocument,
   WorkflowId,
   type WorkflowRecord,
+  WorkItemId,
   WorkspaceId,
 } from "@cogwork/contracts";
+import { assert, describe, expect, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { describe, expect, it } from "vitest";
 
 import { operationNameOf, queuedItems, recentlyDone, waitingItems } from "./feed";
 
-const decodeDaemonEvent = Schema.decodeUnknownSync(DaemonEvent);
-const decodeWorkflowId = Schema.decodeUnknownSync(WorkflowId);
+const decodeWorkflowDocument = Schema.decodeEffect(WorkflowDocument);
 
 describe("recentlyDone", () => {
   it("includes a pull request creation decline", () => {
-    const event = decodeDaemonEvent({
+    const board = applyDaemonEvent(initialBoard, {
       _tag: "RunChanged",
       emittedAtMillis: 0,
-      run: {
-        id: "run-1",
-        workspace: "acme",
-        workItem: "1",
+      run: RunSummary.make({
+        id: RunId.make("run-1"),
+        workspace: WorkspaceId.make("acme"),
+        workItem: WorkItemId.make("1"),
         operation: "implement",
-        harness: "codex",
-        branch: "1-fix",
+        harness: HarnessName.make("codex"),
+        branch: BranchName.make("1-fix"),
         session: null,
         usage: null,
         status: "declined",
@@ -35,9 +40,8 @@ describe("recentlyDone", () => {
         endedAtMillis: 2,
         eventCount: 0,
         eventsPrunedAtMillis: null,
-      },
+      }),
     });
-    const board = applyDaemonEvent(initialBoard, event);
 
     expect(recentlyDone(board, null).map(({ run }) => run.status)).toEqual(["declined"]);
   });
@@ -47,27 +51,23 @@ describe("queuedItems", () => {
   it("keeps the scheduler's order and place inside the Workspace filter", () => {
     const queued = (place: number, workspace: string, workItem: string) => ({
       place,
-      workspace,
-      workItem,
-      workflow: "coding",
+      workspace: WorkspaceId.make(workspace),
+      workItem: WorkItemId.make(workItem),
+      workflow: WorkflowId.make("coding"),
       operation: "implement",
     });
-    const event = decodeDaemonEvent({
+    const board = applyDaemonEvent(initialBoard, {
       _tag: "QueueChanged",
       emittedAtMillis: 0,
-      queue: {
+      queue: SchedulerQueue.make({
         queued: [queued(1, "acme", "3"), queued(2, "beta", "1"), queued(3, "acme", "2")],
         waiting: [],
-      },
+      }),
     });
-    const board = applyDaemonEvent(initialBoard, event);
 
     expect(queuedItems(board, null).map(({ item }) => item.workItem)).toEqual(["3", "1", "2"]);
     expect(
-      queuedItems(board, Schema.decodeUnknownSync(WorkspaceId)("acme")).map(({ item }) => [
-        item.place,
-        item.workItem,
-      ]),
+      queuedItems(board, WorkspaceId.make("acme")).map(({ item }) => [item.place, item.workItem]),
     ).toEqual([
       [1, "3"],
       [3, "2"],
@@ -78,79 +78,79 @@ describe("queuedItems", () => {
 describe("waitingItems", () => {
   it("keeps each Waiting item's reason inside the Workspace filter", () => {
     const waiting = (workspace: string, workItem: string, reason: string) => ({
-      workspace,
-      workItem,
-      workflow: "coding",
+      workspace: WorkspaceId.make(workspace),
+      workItem: WorkItemId.make(workItem),
+      workflow: WorkflowId.make("coding"),
       operation: "implement",
       reason,
     });
-    const event = decodeDaemonEvent({
+    const board = applyDaemonEvent(initialBoard, {
       _tag: "QueueChanged",
       emittedAtMillis: 0,
-      queue: {
+      queue: SchedulerQueue.make({
         queued: [],
         waiting: [waiting("acme", "3", "Issue is not blocked"), waiting("beta", "1", "Issue is not blocked")],
-      },
+      }),
     });
-    const board = applyDaemonEvent(initialBoard, event);
 
     expect(
-      waitingItems(board, Schema.decodeUnknownSync(WorkspaceId)("acme")).map(({ item }) => [
-        item.workItem,
-        item.reason,
-      ]),
+      waitingItems(board, WorkspaceId.make("acme")).map(({ item }) => [item.workItem, item.reason]),
     ).toEqual([["3", "Issue is not blocked"]]);
   });
 });
 
-const workflowWithOperation = (id: string, name: string): WorkflowRecord => {
-  const document = Schema.decodeUnknownSync(WorkflowDocument)({
-    name: id,
-    workspaces: { _tag: "Every" },
-    triggers: [],
-    operations: [
-      {
-        id: "operation",
-        name,
-        instructionPackage: null,
-        instruction: "",
-        permissionProfile: "read-only",
-        commands: { allow: [], deny: [] },
-        connections: [],
-        requires: [],
-        model: { harness: null, model: null, options: [] },
-        forEach: null,
-        questions: [],
-        transitions: [],
-        hints: [],
-      },
-    ],
+const workflowWithOperation = (id: string, name: string) =>
+  Effect.gen(function* () {
+    const document = yield* decodeWorkflowDocument({
+      name: id,
+      workspaces: { _tag: "Every" },
+      triggers: [],
+      operations: [
+        {
+          id: "operation",
+          name,
+          instructionPackage: null,
+          instruction: "",
+          permissionProfile: "read-only",
+          commands: { allow: [], deny: [] },
+          connections: [],
+          requires: [],
+          model: { harness: null, model: null, options: [] },
+          forEach: null,
+          questions: [],
+          transitions: [],
+          hints: [],
+        },
+      ],
+    });
+    return {
+      id: WorkflowId.make(id),
+      principal: PrincipalId.make("person"),
+      workingCopy: document,
+      workingRevision: 1,
+      publishedCopy: document,
+      publishedRevision: 1,
+      enabled: true,
+      diagnostics: [],
+      readiness: [],
+    } satisfies WorkflowRecord;
   });
-  return {
-    id: decodeWorkflowId(id),
-    principal: Schema.decodeUnknownSync(PrincipalId)("person"),
-    workingCopy: document,
-    workingRevision: 1,
-    publishedCopy: document,
-    publishedRevision: 1,
-    enabled: true,
-    diagnostics: [],
-    readiness: [],
-  };
-};
 
 describe("operationNameOf", () => {
-  it("names an Operation from the Run's own Workflow when two Workflows reuse its id", () => {
-    const triage = workflowWithOperation("triage", "Triage Issue");
-    const implement = workflowWithOperation("implement", "Implement Issue");
-    const workflows = new Map([
-      [triage.id, triage],
-      [implement.id, implement],
-    ]);
+  it.effect("names an Operation from the Run's own Workflow when two Workflows reuse its id", () =>
+    Effect.gen(function* () {
+      const triage = yield* workflowWithOperation("triage", "Triage Issue");
+      const implement = yield* workflowWithOperation("implement", "Implement Issue");
+      const workflows = new Map([
+        [triage.id, triage],
+        [implement.id, implement],
+      ]);
 
-    expect(operationNameOf(workflows, { workflow: implement.id, operation: "operation" })).toBe(
-      "Implement Issue",
-    );
-    expect(operationNameOf(workflows, { operation: "operation" })).toBe("operation");
-  });
+      assert.strictEqual(
+        operationNameOf(workflows, { workflow: implement.id, operation: "operation" }),
+        "Implement Issue",
+      );
+      assert.strictEqual(operationNameOf(workflows, { operation: "operation" }), "operation");
+    }),
+  );
 });

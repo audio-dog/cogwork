@@ -41,7 +41,11 @@ import { isDaemonListening } from "./socket-probe";
 import { createTray } from "./tray";
 import { waitForDaemonListening } from "./wait-for-socket";
 import { type MainWindowDeps, showMainWindow } from "./window";
-import { createWindowPreferencesStore } from "./window-preferences";
+import {
+  layer as windowPreferencesLayer,
+  WindowPreferencesStore,
+  type WindowPreferencesStoreService,
+} from "./window-preferences";
 
 const control = { quitting: false };
 
@@ -50,18 +54,22 @@ const requestQuit = () => {
   app.quit();
 };
 
-const windowPreferences = createWindowPreferencesStore();
 const path: Path.Path = Effect.runSync(Effect.provide(Path.Path, NodePath.layer));
 const socketPath = defaultSocketPath(path);
 const diagnosticsDirectory = path.dirname(socketPath);
 
 const windowDeps: MainWindowDeps = {
   shouldQuit: () => control.quitting,
-  closeToHide: () => windowPreferences.get().closeToHide,
   requestQuit,
 };
 
-const showWindow = () => showMainWindow(windowDeps);
+const showWindow = () => {
+  runtime.runFork(
+    showMainWindow(windowDeps).pipe(
+      Effect.tapCause((cause) => Effect.logError("Main window failed to open", { cause })),
+    ),
+  );
+};
 
 const notificationSettingsUrls: Partial<Record<NodeJS.Platform, string>> = {
   darwin: "x-apple.systempreferences:com.apple.Notifications-Settings.extension",
@@ -122,7 +130,10 @@ const engineOverrides = Config.all({
   performanceWorkspace: optionalEnvironmentString("COGWORK_PERFORMANCE_WORKSPACE"),
 });
 
-const makeSupervisorLayer = (environment: NodeJS.ProcessEnv) =>
+const makeSupervisorLayer = (
+  environment: NodeJS.ProcessEnv,
+  windowPreferences: WindowPreferencesStoreService,
+) =>
   Layer.unwrap(
     Effect.gen(function* () {
       const overrides = yield* engineOverrides;
@@ -185,6 +196,8 @@ const systemResumePublisherLayer = Layer.effectDiscard(
   ),
 );
 
+const nodePlatformLayer = Layer.merge(NodeFileSystem.layer, NodePath.layer);
+
 const prepareDiagnosticsDirectory = Effect.fn("DesktopMain.prepareDiagnosticsDirectory")(function* () {
   const fs = yield* FileSystem.FileSystem;
   yield* fs.makeDirectory(diagnosticsDirectory, { recursive: true, mode: 0o700 });
@@ -195,12 +208,17 @@ const diagnosticsDirectoryLayer = Layer.effectDiscard(prepareDiagnosticsDirector
   Layer.provide(NodeFileSystem.layer),
 );
 
-const childProcessSpawnerLayer = NodeChildProcessSpawner.layer.pipe(
-  Layer.provide(Layer.merge(NodeFileSystem.layer, NodePath.layer)),
-);
+const childProcessSpawnerLayer = NodeChildProcessSpawner.layer.pipe(Layer.provide(nodePlatformLayer));
 
-const makeRuntimeLayer = (environment: NodeJS.ProcessEnv) => {
-  const supervisor = makeSupervisorLayer(environment).pipe(Layer.provide(childProcessSpawnerLayer));
+const windowLayer = windowPreferencesLayer.pipe(Layer.provideMerge(nodePlatformLayer));
+
+const makeRuntimeLayer = (
+  environment: NodeJS.ProcessEnv,
+  windowPreferences: WindowPreferencesStoreService,
+) => {
+  const supervisor = makeSupervisorLayer(environment, windowPreferences).pipe(
+    Layer.provide(childProcessSpawnerLayer),
+  );
   const publisher = engineStatusPublisherLayer.pipe(
     Layer.provide(supervisor),
     Layer.provide(engineLoggerLayer),
@@ -214,12 +232,21 @@ const makeRuntimeLayer = (environment: NodeJS.ProcessEnv) => {
   );
 };
 
-const mainLayer = Layer.unwrap(
-  resolveDesktopEnvironment({ inherited: process.env, platform: process.platform }).pipe(
-    Effect.provide(Layer.merge(childProcessSpawnerLayer, engineLoggerLayer)),
-    Effect.map(makeRuntimeLayer),
+const mainLayer = Layer.provideMerge(
+  Layer.unwrap(
+    Effect.gen(function* () {
+      const environment = yield* resolveDesktopEnvironment({
+        inherited: process.env,
+        platform: process.platform,
+      }).pipe(Effect.provide(Layer.merge(childProcessSpawnerLayer, engineLoggerLayer)));
+      const windowPreferences = yield* WindowPreferencesStore;
+      return makeRuntimeLayer(environment, windowPreferences);
+    }),
   ),
+  windowLayer,
 );
+
+const runtime = ManagedRuntime.make(mainLayer);
 
 const openShell = (notifications: DesktopNotifications) => {
   showWindow();
@@ -245,11 +272,9 @@ const openShell = (notifications: DesktopNotifications) => {
   });
 };
 
-const startEngine = Effect.fn("DesktopMain.startEngine")(function* (
-  runtime: ManagedRuntime.ManagedRuntime<EngineSupervisor, never>,
-  notifications: DesktopNotifications,
-) {
+const startEngine = Effect.fn("DesktopMain.startEngine")(function* (notifications: DesktopNotifications) {
   const supervisor = yield* EngineSupervisor;
+  const windowPreferences = yield* WindowPreferencesStore;
   yield* Effect.sync(() =>
     registerIpc({
       socketPath,
@@ -272,14 +297,12 @@ const startEngine = Effect.fn("DesktopMain.startEngine")(function* (
 
   const startExit = yield* Effect.exit(supervisor.start);
   if (Exit.isFailure(startExit) && Cause.hasInterruptsOnly(startExit.cause)) return;
+  if (Exit.isFailure(startExit)) mainLogger.error("Engine startup failed", startExit.cause);
   const status = yield* SubscriptionRef.get(supervisor.status);
-  yield* Effect.sync(() => {
-    if (Exit.isFailure(startExit)) mainLogger.error("Engine startup failed", startExit.cause);
-    if (status === "adopted" && windowPreferences.get().profiling) {
-      windowPreferences.set({ profiling: false });
-    }
-    openShell(notifications);
-  });
+  if (status === "adopted" && windowPreferences.get().profiling) {
+    yield* windowPreferences.set({ profiling: false });
+  }
+  yield* Effect.sync(() => openShell(notifications));
 });
 
 const logStartupFailure = (exit: Exit.Exit<void>) => {
@@ -299,7 +322,6 @@ const bootstrap = () => {
     acceptCogworkUrl(url);
   });
   app.whenReady().then(() => {
-    const runtime = ManagedRuntime.make(mainLayer);
     app.on("before-quit", () => {
       control.quitting = true;
       shellState.notifications?.closeAll();
@@ -320,7 +342,7 @@ const bootstrap = () => {
 
     const notifications: DesktopNotifications = Effect.runSync(makeDesktopNotifications());
     shellState.notifications = notifications;
-    return runtime.runPromiseExit(startEngine(runtime, notifications)).then(logStartupFailure);
+    return runtime.runPromiseExit(startEngine(notifications)).then(logStartupFailure);
   });
 };
 

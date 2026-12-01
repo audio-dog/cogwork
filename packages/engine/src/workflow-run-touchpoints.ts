@@ -81,7 +81,7 @@ export const makeWorkflowRunTouchpoints = Effect.fn("WorkflowRun.makeTouchpoints
           }),
         );
       },
-      { discard: true },
+      { discard: true, concurrency: 1 },
     );
   });
 
@@ -211,7 +211,7 @@ export const makeWorkflowRunTouchpoints = Effect.fn("WorkflowRun.makeTouchpoints
         Effect.logWarning("worktree probe failed; handing back without it", {
           path,
           message: error.message,
-        }).pipe(Effect.map(() => null)),
+        }).pipe(Effect.as(null)),
       ),
     );
     if (operation === null) return;

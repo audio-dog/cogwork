@@ -108,7 +108,7 @@ describe("WorkflowRun", () => {
             id: decodeRun(`noise-${index}`),
             startedAtMillis: run.startedAtMillis + index + 1,
           }),
-        { discard: true },
+        { discard: true, concurrency: 1 },
       );
       const restartedNotifications = yield* makeNotifications;
 
@@ -129,7 +129,7 @@ describe("WorkflowRun", () => {
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
-  const releaseNeed = Schema.decodeSync(NeedIdentity)("local:user/skill/release");
+  const releaseNeed = NeedIdentity.make("local:user/skill/release");
   const skillProgram = Effect.fn("WorkflowRunTest.skillProgram")(function* (
     projectedMembers: HarnessRunner["projectedMembers"],
   ) {
@@ -319,7 +319,7 @@ describe("WorkflowRun", () => {
             return Stream.fromEffect(
               Effect.promise(() =>
                 Promise.resolve(execute({ workspace: "repo", pull_request: "#826" })),
-              ).pipe(Effect.map(() => resultEvent(reviewOutput))),
+              ).pipe(Effect.andThen(resultEvent(reviewOutput))),
             );
           },
         },

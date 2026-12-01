@@ -1,9 +1,8 @@
-import { BranchName, WorkspaceConfig } from "@cogwork/contracts";
+import { BranchName, IssueTrackerType, WorkspaceConfig, WorkspaceId } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 
 import {
   type AddWorktreeArgs,
@@ -20,8 +19,7 @@ import * as Worktree from "./worktree";
 import { type FileStat, WorktreeFs, type WorktreeFsService } from "./worktree-fs";
 import type { WorktreeSettings } from "./worktree-settings";
 
-const decodeConfig = Schema.decodeSync(WorkspaceConfig);
-export const decodeBranchName = Schema.decodeSync(BranchName);
+export const decodeBranchName = (value: string) => BranchName.make(value);
 export const item = { id: "#13", title: "Worktree lifecycle" } satisfies Worktree.WorkItemRef;
 export const worktreePath = (branch = Worktree.branchName(item)) =>
   Worktree.worktreePathFor(Worktree.worktreeRoot("/repo"), branch);
@@ -29,12 +27,13 @@ export const worktreePath = (branch = Worktree.branchName(item)) =>
 export const workspaceWith = (worktrees?: WorktreeSettings) => ({
   source: "test.workspace.ts",
   contributions: [],
-  config: decodeConfig({
-    id: "demo",
+  config: WorkspaceConfig.make({
+    id: WorkspaceId.make("demo"),
     displayName: "demo",
     checkoutPath: "/repo",
-    issueTracker: { type: "github" },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
     worktrees,
+    linearHistory: false,
   }),
 });
 
@@ -186,7 +185,7 @@ export const fakeFs = (
         Effect.andThen(
           preservesTarget
             ? Effect.succeed(false)
-            : Ref.update(recorder.removedPaths, (paths) => [...paths, target]).pipe(Effect.map(() => true)),
+            : Ref.update(recorder.removedPaths, (paths) => [...paths, target]).pipe(Effect.as(true)),
         ),
       );
     },

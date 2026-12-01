@@ -99,11 +99,14 @@ export const make = Effect.gen(function* () {
   });
 
   const decodeReplayPage = (run: RunRecord, events: ReadonlyArray<RunEvent>) =>
-    Effect.forEach(events, (event) =>
-      decodeStoredRunEvent(event.data).pipe(
-        Effect.map((decoded) => activityOf(run, event.seq, event.atMillis, decoded)),
-        Effect.option,
-      ),
+    Effect.forEach(
+      events,
+      (event) =>
+        decodeStoredRunEvent(event.data).pipe(
+          Effect.map((decoded) => activityOf(run, event.seq, event.atMillis, decoded)),
+          Effect.option,
+        ),
+      { concurrency: 1 },
     ).pipe(
       Effect.map(
         (decoded) =>
@@ -123,9 +126,9 @@ export const make = Effect.gen(function* () {
   // session, oldest first — so the session store never decodes a run event itself.
   const sessionEvents = Effect.fn("RunRecorder.sessionEvents")(function* (session: SessionId) {
     const events = yield* ledger.sessionEvents(session);
-    return yield* Effect.forEach(events, (event) =>
-      decodeStoredRunEvent(event.data).pipe(Effect.option),
-    ).pipe(Effect.map(Arr.getSomes));
+    return yield* Effect.forEach(events, (event) => decodeStoredRunEvent(event.data).pipe(Effect.option), {
+      concurrency: 1,
+    }).pipe(Effect.map(Arr.getSomes));
   });
 
   return { record, replay, sessionEvents } as const;

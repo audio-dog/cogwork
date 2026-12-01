@@ -5,10 +5,10 @@ import { isDaemonListening } from "./socket-probe";
 const probeSchedule = Schedule.spaced("50 millis");
 const daemonReachabilityDeadline = "10 seconds";
 
-export class DaemonReachabilityError extends Schema.TaggedError<DaemonReachabilityError>()(
-  "DaemonReachabilityError",
-  { deadline: Schema.String },
-) {
+export class DaemonReachabilityError extends Schema.TaggedError<
+  DaemonReachabilityError,
+  { readonly brand: unique symbol }
+>()("DaemonReachabilityError", { deadline: Schema.String }) {
   override get message() {
     return `Daemon did not become reachable within ${this.deadline}`;
   }
@@ -20,9 +20,8 @@ export const waitForDaemonListening = (socketPath: string) =>
       schedule: probeSchedule,
       until: (listening) => listening,
     }),
-    Effect.timeout(daemonReachabilityDeadline),
-    Effect.catchTag(
-      "TimeoutError",
-      () => new DaemonReachabilityError({ deadline: daemonReachabilityDeadline }),
-    ),
+    Effect.timeoutOrElse({
+      duration: daemonReachabilityDeadline,
+      orElse: () => new DaemonReachabilityError({ deadline: daemonReachabilityDeadline }),
+    }),
   );

@@ -241,6 +241,16 @@ const oxlintRuleCases = [
     },
   },
   {
+    count: 3,
+    extension: "ts",
+    name: "no-schema-parse-options-annotation",
+    reports: {
+      code: "cogwork(no-schema-parse-options-annotation)",
+      message:
+        'Rule: do not put parseOptions in a schema annotation. Why: Effect 4.x ignores the parseOptions annotation (Effect-TS/effect#8131), so excess keys pass silently and typecheck does not see it. Fix: pass the options to the decode or encode call, for example `Schema.decodeUnknownEffect(schema, { onExcessProperty: "error" })`, or use `.annotate(Rpc.ParseOptions, { ... })` for an RPC.',
+    },
+  },
+  {
     extension: "ts",
     name: "no-side-effect-in-state-updater",
     reports: {
@@ -379,8 +389,11 @@ for (const ruleCase of oxlintRuleCases) {
   test(`${ruleCase.name} catches its prohibited pattern`, () => {
     const reported = diagnosticsFor("invalid-example").filter(matchesReport(ruleCase.reports));
 
-    assert.equal(reported.length, 1, oxlintRun.output);
-    assert.equal(reported[0].severity, "error");
+    assert.deepEqual(
+      reported.map((diagnostic) => diagnostic.severity),
+      Array(ruleCase.count ?? 1).fill("error"),
+      oxlintRun.output,
+    );
   });
 
   test(`${ruleCase.name} allows its supported alternative`, () => {
