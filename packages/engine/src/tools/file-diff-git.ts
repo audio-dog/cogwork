@@ -1,6 +1,4 @@
-// @effect-diagnostics-next-line nodeBuiltinImport:off
-import { createHash, type Hash } from "node:crypto";
-
+import { sha256 } from "@noble/hashes/sha2.js";
 import { DEFAULT_WORKSPACE_ROOT, type ExecResult, type SandboxFileEvent } from "@tanstack/ai-sandbox";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -152,13 +150,13 @@ export interface DiffOutput {
 export interface PendingDiffOutput {
   readonly prefix: Uint8Array;
   readonly byteLength: number;
-  readonly hash: Hash;
+  readonly hash: ReturnType<typeof sha256.create>;
 }
 
 export const pendingDiffOutput = () => ({
   prefix: new Uint8Array(),
   byteLength: 0,
-  hash: createHash("sha256"),
+  hash: sha256.create(),
 });
 
 export const appendDiffOutput = (output: PendingDiffOutput, value: string) => {
@@ -174,7 +172,7 @@ export const appendDiffOutput = (output: PendingDiffOutput, value: string) => {
 export const completeDiffOutput = (output: PendingDiffOutput) => ({
   prefix: output.prefix,
   byteLength: output.byteLength,
-  fingerprint: output.hash.digest("base64"),
+  fingerprint: Buffer.from(output.hash.digest()).toString("base64"),
 });
 
 export const nextChunk = <A>(chunks: AsyncIterator<A>) =>
