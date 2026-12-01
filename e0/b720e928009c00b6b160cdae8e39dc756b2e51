@@ -1,0 +1,19 @@
+apps/desktop/src/renderer/src/features/workflow-daemon-provider.test.tsx
+  s_1125c12819a8a2::t_14d8aad19c3291 22,87-108,130,132,140,142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e0b720e928009c00b6b160cdae8e39dc756b2e51",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
