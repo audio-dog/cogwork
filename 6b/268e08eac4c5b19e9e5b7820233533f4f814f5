@@ -1,0 +1,123 @@
+apps/cli/src/commands.ts
+  s_1412edb0b283a3::t_397781b8e9845a 22,26,36
+apps/cli/src/credentials.ts
+  s_1412edb0b283a3::t_cbb9d72bab5425 204-208,214
+apps/cli/src/hand-back-command.ts
+  s_1412edb0b283a3::t_996bbdb87457f0 42-43,55-56
+apps/cli/src/ledger.test.ts
+  s_1412edb0b283a3::t_971614210eb8ab 228-231,248-250
+apps/cli/src/ledger.ts
+  s_1412edb0b283a3::t_5cc65eb4b1d8b4 102
+apps/cli/src/login.test.ts
+  s_1412edb0b283a3::t_38f815022018cf 45,52
+apps/cli/src/performance-health.ts
+  s_1412edb0b283a3::t_febfca89893530 73-74,80-81
+apps/cli/src/platform.ts
+  s_1412edb0b283a3::t_a8eab795f96ee7 213-214
+apps/cli/src/process-profile-ipc.ts
+  s_1412edb0b283a3::t_5dbf582dcd4879 46-48,55,95,177-179,181,185
+apps/cli/src/rpc.test.ts
+  s_1412edb0b283a3::t_e41b5562ca1259 38
+apps/cli/src/rpc.ts
+  s_1412edb0b283a3::t_e9e3e7e848fec0 221-222,244-251
+apps/cli/src/slack-login.test.ts
+  s_1412edb0b283a3::t_4427cc490321a1 59
+apps/cli/src/slack-login.ts
+  s_1412edb0b283a3::t_77f8c700b88b70 13,136,138-145,148
+apps/cli/src/telemetry-store.ts
+  s_1412edb0b283a3::t_3b5c346d9ebb32 169,182-184,223-224,280,284
+apps/cli/src/watch.test.ts
+  s_1412edb0b283a3::t_d81b6974309685 9-10,214-217,255,265,298
+apps/cli/src/watch.ts
+  s_1412edb0b283a3::t_244dbd3ba16eb0 34-35,37-38,206-208
+apps/cli/src/workflow-commands.ts
+  s_1412edb0b283a3::t_0c1ae616c34b9a 49-50
+apps/desktop/src/renderer/src/features/attention.test.ts
+  s_1412edb0b283a3::t_392b99cb218267 1,3,10-13,24-25,34-35,52
+apps/desktop/src/renderer/src/features/configuration-picture.test.ts
+  s_1412edb0b283a3::t_11e38937660e38 3-4,59,158,225,279,281,284
+apps/desktop/src/renderer/src/features/connection-form.test.ts
+  s_1412edb0b283a3::t_1afe17823f19ef 1,57-58,70-73,83-86
+apps/desktop/src/renderer/src/features/connections-view.test.ts
+  s_1412edb0b283a3::t_1ce1a0d448944f 1,9,26,39,84
+apps/desktop/src/renderer/src/features/connections-view.ts
+  s_1412edb0b283a3::t_0604f596528e2a 1-6,10,33-34,40
+apps/desktop/src/renderer/src/features/desktop-notifications.tsx
+  s_1412edb0b283a3::t_7bf545fa8e4580 5-6,42-43,55,120
+apps/desktop/src/renderer/src/features/feed.test.ts
+  s_1412edb0b283a3::t_54cd38b6fb666b 4,14,28-46,48,63-70,72,93-103,105,117
+apps/desktop/src/renderer/src/features/harness-alerts.test.ts
+  s_1412edb0b283a3::t_34460b37a1b7a1 7,10-11,14,44,71-73,75,189-191
+apps/desktop/src/renderer/src/features/item-tab.test.ts
+  s_1412edb0b283a3::t_9cacb01e857572 5,9-10,18,46,58,103-109,115,124,150-159
+apps/desktop/src/renderer/src/features/operation-settings.ts
+  s_1412edb0b283a3::t_56e3cb9e81ecfd 16,227
+apps/desktop/src/renderer/src/features/plugin-configuration.test.ts
+  s_1412edb0b283a3::t_292f409dfdc954 2-3,7,49,56,81,101,106-108,138,140,143
+apps/desktop/src/renderer/src/features/plugin-configuration.ts
+  s_1412edb0b283a3::t_a1ba9fae666bfb 6,13,34,40,51-52,122-125,144,156-158
+apps/desktop/src/renderer/src/features/run-activity.ts
+  s_1412edb0b283a3::t_354c02bdc9f743 17,413-414,438-441,456,459
+apps/desktop/src/renderer/src/features/run-transcript.test.ts
+  s_1412edb0b283a3::t_c7a1cea23a30f4 6,372-373
+apps/desktop/src/renderer/src/features/use-daemon-limit.ts
+  s_1412edb0b283a3::t_2a462eccc1870e 3,12
+apps/desktop/src/renderer/src/features/workflow-daemon-provider.test.tsx
+  s_1412edb0b283a3::t_ddc4ad62f1eedd 3-9,11,13,18,34-37,56,128-131
+apps/desktop/src/renderer/src/features/workflow-edits.test.ts
+  s_1412edb0b283a3::t_193d5559dda668 4,56-57,61-62,94-95
+apps/desktop/src/renderer/src/features/workflow-edits.ts
+  s_1412edb0b283a3::t_8bf63059bcbbe2 1-3,5-8,37-39,56,59,119
+apps/desktop/src/renderer/src/features/workflow-import-review.test.ts
+  s_1412edb0b283a3::t_58f7d9469c400f 1,13
+apps/desktop/src/renderer/src/features/workflow-import-review.ts
+  s_1412edb0b283a3::t_32b88adf43d2b4 1-6,38-40
+apps/desktop/src/renderer/src/features/workflow-session.test.tsx
+  s_1412edb0b283a3::t_74dd1842df39dd 3,5,7,11,26-28,121,124,127,129,160,162-163,175,226
+apps/desktop/src/renderer/src/features/workflow-session.tsx
+  s_1412edb0b283a3::t_e269597943dbb9 16,133-134,205
+apps/desktop/src/renderer/src/features/workflow-transfer.test.ts
+  s_1412edb0b283a3::t_488e9b29836649 1,15,85-89
+apps/desktop/src/renderer/src/features/workflow-transfer.ts
+  s_1412edb0b283a3::t_c2ab8ebf390a61 4,41-47,51-53
+apps/desktop/src/renderer/src/features/working-copy-provider.tsx
+  s_1412edb0b283a3::t_b306f71587e435 1-8,138
+apps/desktop/src/renderer/src/features/working-copy.test.ts
+  s_1412edb0b283a3::t_1c583d462ef834 1-8,15,21-26,35,60-63,66-67,72,82-87,111,114,118-119,126-131,138-140,176,183-184,194-196,204,218,233,246,256,266-268,290
+apps/desktop/src/renderer/src/features/working-copy.ts
+  s_1412edb0b283a3::t_b71ed6dfc4e36d 20,336
+apps/desktop/src/renderer/src/features/workspace-record.test.ts
+  s_1412edb0b283a3::t_d9612a12110736 9,26-27,30-34,37-47,70-72,75-97,99-101,128-135
+apps/desktop/src/renderer/src/routes/_app/attention.tsx
+  s_1412edb0b283a3::t_6f4c232019ee90 4-5,51-52,83-85
+apps/desktop/src/renderer/src/routes/settings/general.tsx
+  s_1412edb0b283a3::t_f4e2ac91dacf3a 4,12-13,38,42-47,50-55,58-63
+apps/desktop/src/renderer/src/store/right-panel.ts
+  s_1412edb0b283a3::t_caf15d0417c01a 1,4,10-11,72-91,137,148-151
+apps/desktop/src/renderer/src/testing/configuration.tsx
+  s_1412edb0b283a3::t_d853206454ea82 1,16-18
+configs/lint/areas/c-03.ts
+  s_1412edb0b283a3::t_2b1b24b3a14362 1-40
+configs/lint/areas/d-01.ts
+  s_1412edb0b283a3::t_d80fa042fc32a3 1-28
+configs/lint/areas/d-04.ts
+  s_1412edb0b283a3::t_5e31fe884576b1 1-11
+oxlint.config.ts
+  s_1412edb0b283a3::t_c54007dc3ba3bf 5,16-17,159,175,177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6b268e08eac4c5b19e9e5b7820233533f4f814f5",
+  "prompts": {},
+  "sessions": {
+    "s_1412edb0b283a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "27fde33d-357c-479b-ba27-e70fed7e6d8f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
