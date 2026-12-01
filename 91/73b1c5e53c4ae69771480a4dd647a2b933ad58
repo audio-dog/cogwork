@@ -1,0 +1,23 @@
+apps/desktop/src/renderer/src/features/run-activity.ts
+  s_3c3e7f71810635::t_eea093b6fd74c9 438-441
+apps/desktop/src/renderer/src/features/workflow-transfer.ts
+  s_3c3e7f71810635::t_ba745c2aabd2a8 47
+apps/desktop/src/renderer/src/features/working-copy.ts
+  s_3c3e7f71810635::t_bad0091ba1456d 336
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9173b1c5e53c4ae69771480a4dd647a2b933ad58",
+  "prompts": {},
+  "sessions": {
+    "s_3c3e7f71810635": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "da82afc3-170c-4e89-8a01-568d714655d9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
