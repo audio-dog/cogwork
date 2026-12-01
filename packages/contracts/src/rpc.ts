@@ -7,6 +7,7 @@ import {
   HarnessName,
   TrimmedNonEmptyString,
   WorkflowId,
+  WorkflowNotificationId,
   WorkItemId,
   WorkspaceId,
 } from "./base-schemas";
@@ -46,7 +47,6 @@ import {
   WorkflowCatalogKey,
   WorkflowDocument,
   WorkflowNotification,
-  WorkflowNotificationId,
   WorkflowTouchpointFailure,
 } from "./workflow";
 import {
