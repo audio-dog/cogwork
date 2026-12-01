@@ -1,4 +1,5 @@
 import {
+  Connection,
   ConnectionId,
   type ContributionSettingCell,
   HarnessEnablement,
@@ -28,25 +29,31 @@ const harnessName = Schema.decodeSync(HarnessName);
 const persistConnectionState = Effect.fn("test.persistConnectionState")((storePath: string) =>
   withStore(storePath, (store) =>
     Effect.gen(function* () {
-      yield* store.establishConnection({
-        id: connectionId("linear/acme"),
-        system: "linear",
-        account: "acme",
-        status: "established",
-      });
+      yield* store.establishConnection(
+        Connection.make({
+          id: connectionId("linear/acme"),
+          system: "linear",
+          account: "acme",
+          status: "established",
+        }),
+      );
       yield* store.revokeConnection(connectionId("linear/acme"));
-      yield* store.establishConnection({
-        id: connectionId("granola/person@example.com"),
-        system: "granola",
-        account: "person@example.com",
-        status: "established",
-      });
-      yield* store.establishConnection({
-        id: connectionId("slack/T-STUB"),
-        system: "slack",
-        account: "T-STUB",
-        status: "established",
-      });
+      yield* store.establishConnection(
+        Connection.make({
+          id: connectionId("granola/person@example.com"),
+          system: "granola",
+          account: "person@example.com",
+          status: "established",
+        }),
+      );
+      yield* store.establishConnection(
+        Connection.make({
+          id: connectionId("slack/T-STUB"),
+          system: "slack",
+          account: "T-STUB",
+          status: "established",
+        }),
+      );
     }),
   ),
 );
@@ -54,18 +61,22 @@ const persistConnectionState = Effect.fn("test.persistConnectionState")((storePa
 const establishSecondAccount = Effect.fn("test.establishSecondAccount")((storePath: string) =>
   withStore(storePath, (store) =>
     Effect.gen(function* () {
-      yield* store.establishConnection({
-        id: connectionId("linear/acme"),
-        system: "linear",
-        account: "acme",
-        status: "established",
-      });
-      yield* store.establishConnection({
-        id: connectionId("linear/other"),
-        system: "linear",
-        account: "other",
-        status: "established",
-      });
+      yield* store.establishConnection(
+        Connection.make({
+          id: connectionId("linear/acme"),
+          system: "linear",
+          account: "acme",
+          status: "established",
+        }),
+      );
+      yield* store.establishConnection(
+        Connection.make({
+          id: connectionId("linear/other"),
+          system: "linear",
+          account: "other",
+          status: "established",
+        }),
+      );
     }),
   ),
 );

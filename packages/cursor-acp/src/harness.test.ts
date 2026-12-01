@@ -1,4 +1,15 @@
-import { AgUiEvent, agUiIsStructuredOutputComplete, agUiUsage, RunPlan } from "@cogwork/contracts";
+import {
+  AgUiEvent,
+  agUiIsStructuredOutputComplete,
+  agUiUsage,
+  RunPlan,
+  RunPlanContributionMember,
+  RunPlanInstruction,
+  RunPlanMcpServer,
+  RunPlanMessage,
+  RunPlanOperatingInstructions,
+  RunPlanSandbox,
+} from "@cogwork/contracts";
 import { Harness, SessionStore } from "@cogwork/engine";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import { assert, describe, it, layer } from "@effect/vitest";
@@ -82,21 +93,27 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
                 model: "gpt-5.6-sol",
                 options: { effort: "high" },
               },
-              instructions: [{ kind: "repo", source: "repo", content: "Mandatory repository context." }],
-              operatingInstructions: {
+              instructions: [
+                RunPlanInstruction.make({
+                  kind: "repo",
+                  source: "repo",
+                  content: "Mandatory repository context.",
+                }),
+              ],
+              operatingInstructions: RunPlanOperatingInstructions.make({
                 name: "triage-agent",
                 path: "/operating-instructions/triage-agent",
                 resources: [],
-              },
+              }),
               mcp: [
-                {
+                RunPlanMcpServer.make({
                   identity: "local:user/mcp-server/linear",
                   name: "linear",
                   projectedName: "linear",
                   endpoint: "https://mcp.example.test/readonly",
                   authenticated: true,
                   unavailableReason: null,
-                },
+                }),
               ],
               structuredOutput: null,
             }),
@@ -422,19 +439,25 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
           plan: new RunPlan({
             ...base.plan,
             harness: { ...base.plan.harness, profile: "full" },
-            sandbox: {
+            sandbox: RunPlanSandbox.make({
               workspace: checkout,
               policy: "full",
               commands: { allow: [], deny: [] },
               connections: [],
-            },
-            skills: [{ identity: "local:repo/skill/probe-canary", name: "probe-canary", source: skillFile }],
+            }),
+            skills: [
+              RunPlanContributionMember.make({
+                identity: "local:repo/skill/probe-canary",
+                name: "probe-canary",
+                source: skillFile,
+              }),
+            ],
             messages: [
-              {
+              RunPlanMessage.make({
                 role: "user",
                 content:
                   "Load the Skill named probe-canary with the load_skill tool. Reply with only the secret word that Skill holds.",
-              },
+              }),
             ],
             structuredOutput: null,
           }),

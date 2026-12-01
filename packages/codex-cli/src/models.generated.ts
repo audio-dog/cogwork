@@ -1,4 +1,8 @@
-import type { HarnessManagedCatalog, HarnessModelOptionDescriptor } from "@cogwork/contracts";
+import {
+  HarnessManagedCatalog,
+  HarnessManagedCatalogModel,
+  type HarnessModelOptionDescriptor,
+} from "@cogwork/contracts";
 
 type SelectOption = Extract<HarnessModelOptionDescriptor, { type: "select" }>;
 
@@ -32,19 +36,21 @@ export const codexModels = [
 
 export const defaultCodexModel = codexModels[0];
 
-export const codexCatalog = {
+export const codexCatalog = HarnessManagedCatalog.make({
   generatedAgainst: "0.154.0",
-  models: codexModels.map((value) => ({
-    value,
-    label: value,
-    default: value === defaultCodexModel,
-    options: [effortOption],
-  })),
+  models: codexModels.map((value) =>
+    HarnessManagedCatalogModel.make({
+      value,
+      label: value,
+      default: value === defaultCodexModel,
+      options: [effortOption],
+    }),
+  ),
   rawModelIds: codexModels,
   rawModelSelections: Object.fromEntries(
     codexModels.map((model) => [model, { model, options: { effort: effortOption.defaultValue } }]),
   ),
-} satisfies HarnessManagedCatalog;
+});
 
 export type CodexEffort = (typeof codexEffortChoices)[number]["value"];
 export type CodexModel = (typeof codexModels)[number];
