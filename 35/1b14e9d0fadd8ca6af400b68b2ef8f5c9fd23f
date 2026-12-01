@@ -1,0 +1,21 @@
+packages/engine/src/worktree-fixtures.ts
+  s_87581479e85101::t_069cc0a5131f2c 107,134,176-179,205
+packages/engine/src/worktree.ts
+  s_87581479e85101::t_4d89f94a85f98f 121-126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "351b14e9d0fadd8ca6af400b68b2ef8f5c9fd23f",
+  "prompts": {},
+  "sessions": {
+    "s_87581479e85101": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7218cad5-0342-4fc8-8423-bc6e107898e8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
