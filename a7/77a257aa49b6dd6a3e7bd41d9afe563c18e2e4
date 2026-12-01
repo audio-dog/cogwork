@@ -1,0 +1,99 @@
+packages/engine/src/tracker-trigger-source.test.ts
+  s_ff4c633df692ef::t_7233ea167a574b 2,9,85,102,109,124,147,193-195,217-219
+packages/engine/src/tracker-trigger-source.ts
+  s_ff4c633df692ef::t_fc9ad813f49404 2,4,7,37,83,86,147,221,251,366,381
+packages/engine/src/trigger-observation.test.ts
+  s_ff4c633df692ef::t_5f30adba32155e 1-9,28,49,69,88,112,120,130,133,176,189,236,247,296,313,316,318,322-324,331,363,375,378,387,407
+packages/engine/src/workflow-action-plan.ts
+  s_ff4c633df692ef::t_12fef1e5c8c725 5,19,22,25-26,90-92,110,251-262,294,299-302,305,312,315,320,322-326,333,338,342,345,367-368,395,404-408,411,414-416,425,427-428,439-440,444
+packages/engine/src/workflow-actions-issue.test.ts
+  s_d205bc54de07c5::t_6667b2c2bb41d3 2,7,12,14,66,72,169,228-235,238,253
+configs/lint/areas/c-09.ts
+  s_18ac05e6df050a::t_33854ea47bbfdd 1-18
+oxlint.config.ts
+  s_18ac05e6df050a::t_9cb9150d70fd81 4,142
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_18ac05e6df050a::t_b03b9b91787048 20,485
+packages/engine/src/provider-trigger-source.ts
+  s_14c58050ae365e::t_7137b5a8e8542f 298
+packages/engine/src/trigger-observation-assignees.ts
+  s_d484f7865504a8::t_fa64791b9afc1b 3,5,28,134-139
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  s_b79d3b74b388d4::t_5f92ac3501e551 12,51
+packages/engine/src/trigger-observation-eligible.test.ts
+  s_14c58050ae365e::t_f114a078a27fe0 19,87,118,167,238,340
+packages/engine/src/trigger-observation-fixtures.ts
+  s_14c58050ae365e::t_c3c611181682ae 32,189
+packages/engine/src/trigger-observation-recheck.test.ts
+  s_b79d3b74b388d4::t_87848b3cfa34cf 14,61
+packages/engine/src/trigger-observation-sources.test.ts
+  s_18ac05e6df050a::t_c80c69939dcaf5 33,66,193,255,293,332
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_18ac05e6df050a::t_f1507c8bb2cc0a 31,248,314,365
+packages/engine/src/trigger-observation-sweep.ts
+  s_d484f7865504a8::t_a623367920efc2 2,4,43,189-194
+packages/engine/src/trigger-observation-waiting.test.ts
+  s_18ac05e6df050a::t_a65a3e8f7357ca 14,48
+packages/engine/src/trigger-observation.ts
+  s_d484f7865504a8::t_15fd22c105cb74 5,10,18,41,54,88,99-102,160-161,371,494-496
+packages/engine/src/trigger-source.ts
+  s_18ac05e6df050a::t_1b0c4afe9ae4b9 6,164
+packages/engine/src/workflow-actions-cogwork.ts
+  s_18ac05e6df050a::t_3b1e73410beb30 4,41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a777a257aa49b6dd6a3e7bd41d9afe563c18e2e4",
+  "prompts": {},
+  "sessions": {
+    "s_14c58050ae365e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "22e04ce7-273a-452e-8d81-ccd7603d5af3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_18ac05e6df050a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5bd8342a-3a2f-4d1f-bec6-133b430b05fe",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b79d3b74b388d4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3a1d7cde-e6ca-4cb5-bd80-378625384bb8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d205bc54de07c5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "48af8fdb-ce63-41f8-9add-9033364bb576",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d484f7865504a8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ed0e2af2-9dc2-4a6d-bfd1-47cc8428e6a5",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ff4c633df692ef": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "bec970b7-f8f0-4e82-9190-e3594aa4e9ed",
+        "model": "composer-2.5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
