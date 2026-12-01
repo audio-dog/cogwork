@@ -1,6 +1,7 @@
 import type { RendererProcessHealthSample } from "@cogwork/contracts";
 import { electronAPI } from "@electron-toolkit/preload";
 import * as Clock from "effect/Clock";
+import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import { contextBridge, ipcRenderer } from "electron";
 
@@ -22,15 +23,16 @@ const bridge: CogworkBridge = {
   onSystemResume: (listener) => subscribe(IpcChannel.systemResumed, listener),
   getWindowPreferences: () => ipcRenderer.invoke(IpcChannel.getWindowPreferences),
   getProcessHealth: () =>
-    Effect.all(
-      [
-        Effect.promise(() => ipcRenderer.invoke(IpcChannel.getMainProcessHealth)),
-        Effect.promise(() => process.getProcessMemoryInfo()),
-      ],
-      { concurrency: "unbounded" },
-    ).pipe(
-      Effect.zip(Clock.currentTimeMillis),
-      Effect.map(([[main, memory], sampledAtMillis]) => {
+    Effect.runPromise(
+      Effect.gen(function* () {
+        const [main, memory] = yield* Effect.all(
+          [
+            Effect.promise(() => ipcRenderer.invoke(IpcChannel.getMainProcessHealth)),
+            Effect.promise(() => process.getProcessMemoryInfo()),
+          ],
+          { concurrency: "unbounded" },
+        );
+        const sampledAtMillis = yield* Clock.currentTimeMillis;
         const heap = process.getHeapStatistics();
         return [
           main,
@@ -43,7 +45,6 @@ const bridge: CogworkBridge = {
           } satisfies RendererProcessHealthSample,
         ];
       }),
-      Effect.runPromise,
     ),
   setWindowPreferences: (preferences) => ipcRenderer.invoke(IpcChannel.setWindowPreferences, preferences),
   captureProcessProfile: (capture) => ipcRenderer.invoke(IpcChannel.captureProcessProfile, capture),
@@ -72,7 +73,7 @@ if (process.contextIsolated) {
     contextBridge.exposeInMainWorld("electron", electronAPI);
     contextBridge.exposeInMainWorld("cogwork", bridge);
   } catch (error) {
-    Effect.runSync(Effect.logError(error));
+    Effect.runSync(Console.error(error));
   }
 } else {
   // @ts-expect-error (define in dts)

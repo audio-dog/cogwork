@@ -32,7 +32,6 @@ const effortSpecs = [
 const effortOrder = effortSpecs.map(({ value }) => value);
 const effortSuffixSpecs = effortSpecs.toSorted((left, right) => right.value.length - left.value.length);
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
-const json = (value: unknown) => Option.getOrThrow(encodeJson(value));
 
 export type CursorNativeModelIdResult = Data.TaggedEnum<{
   Success: { readonly value: string };
@@ -276,7 +275,9 @@ const selectionError = (model: HarnessManagedCatalogModel, selections: CursorMod
       const descriptor = model.options?.find((option) => option.id === id);
       if (!descriptor) return [`Cursor model ${model.value} does not declare option ${id}`];
       const isValid = harnessModelOptionAccepts(descriptor, value);
-      return isValid ? [] : [`Cursor model ${model.value} option ${id} does not allow ${json(value)}`];
+      return isValid
+        ? []
+        : [`Cursor model ${model.value} option ${id} does not allow ${Option.getOrThrow(encodeJson(value))}`];
     })
     .at(0);
 

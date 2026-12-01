@@ -45,7 +45,6 @@ const resolvedOptions = (model: HarnessManagedCatalogModel, selections: ClaudeMo
   );
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
-const json = (value: unknown) => Option.getOrThrow(encodeJson(value));
 
 const selectionError = (model: HarnessManagedCatalogModel, selections: ClaudeModelOptions) =>
   Object.entries(selections)
@@ -60,7 +59,9 @@ const selectionError = (model: HarnessManagedCatalogModel, selections: ClaudeMod
           return isDeclaredValue;
         },
       });
-      return valid ? [] : [`Claude model ${model.value} option ${id} does not allow ${json(value)}`];
+      return valid
+        ? []
+        : [`Claude model ${model.value} option ${id} does not allow ${Option.getOrThrow(encodeJson(value))}`];
     })
     .at(0);
 
