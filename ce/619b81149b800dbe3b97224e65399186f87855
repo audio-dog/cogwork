@@ -1,0 +1,23 @@
+apps/desktop/src/renderer/src/features/attention-session.test.tsx
+  s_1a7d51b9fc12f4::t_142e07191979de 4-8,10-11,13-14,24-27,29-30,66,81-82,119,176-194,196,205,207-215,218-222,225-227,232-259,270-271,279-286,288-323,325-337,339-352,354-355,357-362,364-375,377-383,385-468,471,479-504,506-527,529-547
+configs/lint/oxlint/effect.ts
+  s_1a7d51b9fc12f4::t_bad80bda530276 102-111
+oxlint.config.ts
+  s_1a7d51b9fc12f4::t_5a1fc58eb61d32 3,172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ce619b81149b800dbe3b97224e65399186f87855",
+  "prompts": {},
+  "sessions": {
+    "s_1a7d51b9fc12f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90f560f3-7a4e-4243-a63e-5c6f756a441d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
