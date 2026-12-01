@@ -241,7 +241,7 @@ const oxlintRuleCases = [
     },
   },
   {
-    count: 2,
+    count: 3,
     extension: "ts",
     name: "no-schema-parse-options-annotation",
     reports: {
@@ -371,9 +371,9 @@ for (const ruleCase of oxlintRuleCases) {
   test(`${ruleCase.name} catches its prohibited pattern`, () => {
     const reported = diagnosticsFor("invalid-example").filter(matchesReport(ruleCase.reports));
 
-    assert.equal(reported.length, ruleCase.count ?? 1, oxlintRun.output);
-    assert.ok(
-      reported.every((diagnostic) => diagnostic.severity === "error"),
+    assert.deepEqual(
+      reported.map((diagnostic) => diagnostic.severity),
+      Array(ruleCase.count ?? 1).fill("error"),
       oxlintRun.output,
     );
   });

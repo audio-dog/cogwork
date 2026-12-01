@@ -8,10 +8,15 @@ const isAnnotateCall = (call: ESTree.CallExpression) =>
   call.callee.property.type === "Identifier" &&
   annotateMethods.has(call.callee.property.name);
 
-const isParseOptionsProperty = (property: ESTree.Node) =>
+const isParseOptionsIdentifierKey = (property: ESTree.ObjectProperty) =>
+  !property.computed && property.key.type === "Identifier" && property.key.name === "parseOptions";
+
+const isParseOptionsStringKey = (property: ESTree.ObjectProperty) =>
+  property.key.type === "Literal" && property.key.value === "parseOptions";
+
+const isParseOptionsProperty = (property: ESTree.ObjectPropertyKind) =>
   property.type === "Property" &&
-  ((property.key.type === "Identifier" && !property.computed && property.key.name === "parseOptions") ||
-    (property.key.type === "Literal" && property.key.value === "parseOptions"));
+  (isParseOptionsIdentifierKey(property) || isParseOptionsStringKey(property));
 
 const hasParseOptionsAnnotation = (call: ESTree.CallExpression) => {
   const [annotations] = call.arguments;
