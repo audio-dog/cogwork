@@ -1,0 +1,49 @@
+apps/desktop/src/main/daemon-bridge.test.ts
+  s_0e6222732e3175::t_d311dc3fb08f76 3-5,9-13,16-36,38,40-42,44-63
+apps/desktop/src/main/daemon-paths.ts
+  s_0e6222732e3175::t_11ee5b6b897772 3-5
+apps/desktop/src/main/desktop-environment.ts
+  s_0e6222732e3175::t_a380b845769155 4,31
+apps/desktop/src/main/desktop-notifications.test.ts
+  s_0e6222732e3175::t_e4ea54fbe3d5e9 3-4,44,52,55-56,61,67-69,71,73-77,80-81,84-139,145-208
+apps/desktop/src/main/desktop-notifications.ts
+  s_0e6222732e3175::t_a16d5eb8717279 1-2,68-73,130-134,137-157,164,183,209-210,217,219
+apps/desktop/src/main/engine-command.test.ts
+  s_0e6222732e3175::t_52ee093e3a823c 1-3,11,15,17,19-121
+apps/desktop/src/main/engine-command.ts
+  s_0e6222732e3175::t_82f5d0f80e0818 1,47,50,53,61-63
+apps/desktop/src/main/index.ts
+  s_0e6222732e3175::t_26b8cb5d8607b9 10,46-48,115,224,228
+apps/desktop/src/renderer/src/features/attention-session.test.tsx
+  s_0e6222732e3175::t_b6ee781c5a8e0e 4-8,10-11,13-14,24-27,29-30,66,81-82,119,124,176-194,196,205,207-215,218-222,225-227,232-259,270-271,279-286,288-323,325-337,339-352,354-355,357-362,364-375,377-383,385-468,471,479-504,506-527,529-547
+configs/lint/areas/f-02.ts
+  s_0e6222732e3175::t_37551833e4be54 1-16
+configs/lint/areas/f-09.ts
+  s_0e6222732e3175::t_f864b9872e5310 1-8
+oxlint.config.ts
+  s_97554ec75ba111::t_abd315f30bd50e 3,5,175,177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3c85f654ace5d0697eef2341b30b434c649ad427",
+  "prompts": {},
+  "sessions": {
+    "s_0e6222732e3175": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60fd311b-62ac-4db9-95ba-70ad116a9274",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_97554ec75ba111": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a96be047a95a13789",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
