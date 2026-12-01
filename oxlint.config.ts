@@ -3,6 +3,7 @@ import { defineConfig } from "oxlint";
 import c02 from "./configs/lint/areas/c-02.ts";
 import c05 from "./configs/lint/areas/c-05.ts";
 import c06 from "./configs/lint/areas/c-06.ts";
+import c07 from "./configs/lint/areas/c-07.ts";
 import c11 from "./configs/lint/areas/c-11.ts";
 import c12 from "./configs/lint/areas/c-12.ts";
 import f01 from "./configs/lint/areas/f-01.ts";
@@ -28,6 +29,7 @@ import f22 from "./configs/lint/areas/f-22.ts";
 import f23 from "./configs/lint/areas/f-23.ts";
 import f24 from "./configs/lint/areas/f-24.ts";
 import t01 from "./configs/lint/areas/t-01.ts";
+import t02 from "./configs/lint/areas/t-02.ts";
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
 import effect from "./configs/lint/oxlint/effect.ts";
 import shekohex from "./configs/lint/oxlint/shekohex.ts";
@@ -142,8 +144,10 @@ export default defineConfig({
     c02,
     c05,
     c06,
+    c07,
     f24,
     t01,
+    t02,
     c11,
     c12,
   ],

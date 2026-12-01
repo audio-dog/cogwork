@@ -293,7 +293,10 @@ describe("linear oauth helpers", () => {
       const calls: Array<{ readonly url: string; readonly body: string }> = [];
       const response = yield* exchangeToken(exchangeParams).pipe(
         withFetch((input, init) => {
-          calls.push({ url: String(input), body: bodyText(init?.body) });
+          calls.push({
+            url: input instanceof Request ? input.url : String(input),
+            body: bodyText(init?.body),
+          });
           return Promise.resolve(Response.json(tokenBody));
         }),
       );

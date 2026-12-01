@@ -16,8 +16,7 @@ const droppedEvents = Metric.counter("cogwork_daemon_event_bus_dropped_events_to
 });
 
 const schedulerEvent = (globalInFlight: number) =>
-  ({
-    _tag: "SchedulerChanged",
+  DaemonEvent.cases.SchedulerChanged.make({
     emittedAtMillis: 0,
     scheduler: SchedulerStats.make({
       scheduling: "running",
@@ -28,7 +27,7 @@ const schedulerEvent = (globalInFlight: number) =>
       dailyBudgetLimit: 10,
       perWorkspace: [],
     }),
-  }) as const;
+  });
 
 describe("DaemonEventBus", () => {
   it.effect("counts every evicted event and logs only when loss starts", () =>
@@ -113,7 +112,7 @@ describe("DaemonEventBus", () => {
       );
       const projected = yield* DaemonEventBus.runActivityStream(
         Stream.fromIterable([
-          { _tag: "RunActivity", emittedAtMillis: 0, activity } as const,
+          DaemonEvent.cases.RunActivity.make({ emittedAtMillis: 0, activity }),
           schedulerEvent(1),
         ]),
       ).pipe(Stream.runCollect);

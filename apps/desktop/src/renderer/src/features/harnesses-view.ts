@@ -7,6 +7,7 @@ import {
   HarnessState,
   harnessEnabled,
 } from "@cogwork/contracts";
+import * as Struct from "effect/Struct";
 
 export type HarnessItem = HarnessReadinessItem & { readonly catalog: HarnessOptionCatalog };
 
@@ -21,20 +22,23 @@ export const harnessItems = (
   readiness: HarnessReadiness | null,
   catalogs: ReadonlyArray<HarnessCatalog> | null,
 ) =>
-  catalogs?.map(({ harness, catalog }) => ({
-    ...(readiness?.harnesses.find((item) => item.harness === harness) ?? pendingReadiness(harness)),
-    catalog,
-  })) ?? [];
+  catalogs?.map(({ harness, catalog }) =>
+    Struct.assign(
+      readiness?.harnesses.find((item) => item.harness === harness) ?? pendingReadiness(harness),
+      {
+        catalog,
+      },
+    ),
+  ) ?? [];
 
 export const applyHarnessEnablement = (
   items: ReadonlyArray<HarnessItem>,
   controlStore: ControlStore | null,
 ) => {
   if (!controlStore) return items;
-  return items.map((item) => ({
-    ...item,
-    enabled: harnessEnabled(controlStore.harnessSettings, item.harness),
-  }));
+  return items.map((item) =>
+    Struct.assign(item, { enabled: harnessEnabled(controlStore.harnessSettings, item.harness) }),
+  );
 };
 
 export interface HarnessEnablementOverlay {

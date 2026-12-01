@@ -69,10 +69,10 @@ function AttentionRoute() {
       layout={layout}
       focus={focus ?? null}
       onFocusChange={(id) => {
-        updateSearch({ focus: id ?? undefined });
+        void updateSearch({ focus: id ?? undefined });
       }}
       onLayoutChange={(next) => {
-        updateSearch({ layout: next });
+        void updateSearch({ layout: next });
       }}
       onOpenItem={(item) => {
         if (WorkItemRef.guards.Issue(item)) openItem(item.workspace, item.id);
@@ -80,7 +80,7 @@ function AttentionRoute() {
       onRefresh={refresh}
       notificationFailure={notificationStatus._tag === "failed" ? notificationStatus.message : null}
       onOpenNotificationSettings={() => {
-        window.cogwork.notifications.openSettings();
+        void window.cogwork.notifications.openSettings();
       }}
     >
       <Attention.Frame>

@@ -32,7 +32,10 @@ const handle = (exitCode: number, stdout = "", stderr = "") =>
 
 const commandText = (command: ChildProcess.Command) => {
   if (!ChildProcess.isStandardCommand(command)) throw new Error("expected a standard command");
-  return [command.command, ...command.args].join(" ");
+  return [
+    command.command,
+    ...command.args.map((word) => (Redacted.isRedacted(word) ? "<redacted>" : word)),
+  ].join(" ");
 };
 
 class SpawnedCommands extends Context.Service<SpawnedCommands, Ref.Ref<ReadonlyArray<string>>>()(
