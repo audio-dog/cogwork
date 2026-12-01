@@ -1,0 +1,31 @@
+packages/engine/src/workflow-run-admission.ts
+  s_7fac240f24c80a::t_1ff468cc32f494 6,39-46
+packages/engine/src/workflow-run-hand-back.test.ts
+  s_7fac240f24c80a::t_301fe1a3ff79f0 141-182
+packages/engine/src/workflow-run.ts
+  s_48c827c54267f4::t_50b69bfc484970 50-56,130,135-136,138,140,149,151,155,157-159,161,164
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9ed930e0cd6056fa9eccbaa9ebb3ae220a209c62",
+  "prompts": {},
+  "sessions": {
+    "s_48c827c54267f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7b891e4c-d822-43a3-965b-a87371af7af1",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7fac240f24c80a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "1967bfc9-ecf7-409f-ad48-8abe8cf46dee",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
