@@ -1,0 +1,19 @@
+packages/engine/src/plugin.test.ts
+  s_159eaeb5deca41::t_5f1a33127271a9 16,258
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4147e5de129975f5d4bbf29810666b9de0089580",
+  "prompts": {},
+  "sessions": {
+    "s_159eaeb5deca41": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a74f3e72-22ff-42fb-91fd-900aec648910",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
