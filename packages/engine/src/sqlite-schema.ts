@@ -70,6 +70,7 @@ export const statements = Effect.fn("SqliteSchema.statements")(function* (schema
           runPromise(
             Effect.forEach(statements, (statement) => sql.unsafe(statement), {
               discard: true,
+              concurrency: 1,
             }),
           ).then(() => undefined),
       };

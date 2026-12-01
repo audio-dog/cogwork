@@ -4,6 +4,7 @@ import {
   NeedIdentity,
   RunId,
   RunPlan,
+  RunPlanContributionMember,
   WorkflowCatalog,
   WorkflowId,
   WorkflowOperation,
@@ -11,6 +12,7 @@ import {
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
 import {
@@ -22,10 +24,10 @@ import {
 } from "./run-plan-resolution";
 import { TriggerAdmission } from "./trigger-observation-admission";
 
-const encodePlan = Schema.encodeSync(RunPlan);
-const workspace = Schema.decodeSync(WorkspaceId);
+const encodePlan = Schema.encodeEffect(RunPlan);
+const decodeAdmission = Schema.decodeEffect(TriggerAdmission);
 
-const operation = Schema.decodeSync(WorkflowOperation)({
+const operation = Schema.decodeEffect(WorkflowOperation)({
   id: "implement",
   name: "Implement",
   instructionPackage: "implement-agent",
@@ -51,7 +53,7 @@ const operation = Schema.decodeSync(WorkflowOperation)({
   hints: [],
 });
 
-const catalog = Schema.decodeSync(WorkflowCatalog)({
+const catalog = Schema.decodeEffect(WorkflowCatalog)({
   entries: [
     {
       key: "github.open-pull-request",
@@ -108,7 +110,7 @@ const catalog = Schema.decodeSync(WorkflowCatalog)({
 
 const lineage = { root: "issue:cogwork:%2342", parent: null, hop: 0 };
 
-const issueAdmission = Schema.decodeSync(TriggerAdmission)({
+const issueAdmissionInput: typeof TriggerAdmission.Encoded = {
   event: {
     key: { _tag: "Issue", workspace: "cogwork", id: "#42" },
     revision: "r1",
@@ -135,9 +137,9 @@ const issueAdmission = Schema.decodeSync(TriggerAdmission)({
     catchUp: null,
   },
   lineage,
-});
+};
 
-const harnessName = Schema.decodeSync(HarnessName)("claude-code");
+const harnessName = HarnessName.make("claude-code");
 const passedHarness = {
   name: harnessName,
   projectedMembers: ["Tools", "Skills"],
@@ -145,45 +147,50 @@ const passedHarness = {
   sessionKind: "opaque-handle",
 } as const;
 
-const issueFacts: RunPlanFacts = {
-  id: Schema.decodeSync(RunId)("run-1"),
-  admission: issueAdmission,
-  workflow: { id: Schema.decodeSync(WorkflowId)("coding"), publishedRevision: 7 },
-  operation,
-  catalog,
-  outputWorkspaces: [workspace("cogwork"), workspace("other")],
-  harness: HarnessPreflight.Passed(passedHarness),
-  workspaceCheckout: "/worktrees/42",
-  worktreeSetup: [],
-  instructions: {
-    layers: [{ kind: "rules", source: "rules/house.md", content: "House rules." }],
-    operatingInstructionsName: "implement-agent",
-    operatingInstructionsPath: "/instructions/implement-agent",
-    operatingInstructionResources: [{ source: "TEST-VALUE.md", content: "The bar." }],
-    sources: [],
-  },
-  previousResultIssues: "The summary was empty.",
-  resendRequest: null,
-  lineageArtifacts: [],
-  claim: {
-    by: "cogwork",
-    claimedAtMillis: 6_000,
-    operation: { workflow: "coding", operation: "implement" },
-    lineage: issueAdmission.lineage,
-  },
-  handback: null,
-  gitOperationInProgress: null,
-  skills: [{ identity: "skill:tdd", name: "tdd", source: "/skills/tdd/SKILL.md" }],
-  subagents: [
-    {
-      _tag: "Unavailable",
-      identity: "agent:reviewer",
-      name: "reviewer",
-      source: "/agents/reviewer.md",
-      reason: "the file could not be read",
+const issueFacts = Effect.fn("RunPlanResolutionTest.issueFacts")(function* () {
+  const admission = yield* decodeAdmission(issueAdmissionInput);
+  return {
+    id: RunId.make("run-1"),
+    admission,
+    workflow: { id: WorkflowId.make("coding"), publishedRevision: 7 },
+    operation: yield* operation,
+    catalog: yield* catalog,
+    outputWorkspaces: [WorkspaceId.make("cogwork"), WorkspaceId.make("other")],
+    harness: HarnessPreflight.Passed(passedHarness),
+    workspaceCheckout: "/worktrees/42",
+    worktreeSetup: [],
+    instructions: {
+      layers: [{ kind: "rules", source: "rules/house.md", content: "House rules." }],
+      operatingInstructionsName: "implement-agent",
+      operatingInstructionsPath: "/instructions/implement-agent",
+      operatingInstructionResources: [{ source: "TEST-VALUE.md", content: "The bar." }],
+      sources: [],
     },
-  ],
-};
+    previousResultIssues: "The summary was empty.",
+    resendRequest: null,
+    lineageArtifacts: [],
+    claim: {
+      by: "cogwork",
+      claimedAtMillis: 6_000,
+      operation: { workflow: "coding", operation: "implement" },
+      lineage: admission.lineage,
+    },
+    handback: null,
+    gitOperationInProgress: null,
+    skills: [
+      RunPlanContributionMember.make({ identity: "skill:tdd", name: "tdd", source: "/skills/tdd/SKILL.md" }),
+    ],
+    subagents: [
+      {
+        _tag: "Unavailable",
+        identity: "agent:reviewer",
+        name: "reviewer",
+        source: "/agents/reviewer.md",
+        reason: "the file could not be read",
+      },
+    ],
+  } satisfies RunPlanFacts;
+});
 
 const resolvedPlan = (facts: RunPlanFacts) =>
   RunPlanResolution.$match(resolveRunPlan(facts), {
@@ -216,91 +223,93 @@ const issueWorkContext: (typeof RunPlan.Encoded)["workContext"] = {
 };
 
 describe("resolveRunPlan", () => {
-  it("resolves an Issue item's Run Plan from its facts", () => {
-    assert.deepStrictEqual(encodePlan(resolvedPlan(issueFacts)), {
-      id: "run-1",
-      operation: "implement",
-      harness: { name: "claude-code", model: "opus", options: { effort: "high" }, profile: "full" },
-      instructions: [{ kind: "rules", source: "rules/house.md", content: "House rules." }],
-      operatingInstructions: {
-        name: "implement-agent",
-        path: "/instructions/implement-agent",
-        resources: [
-          { source: "TEST-VALUE.md", content: "The bar." },
-          { source: "previous-result-issues", content: "The summary was empty." },
-        ],
-      },
-      messages: [{ role: "user", content: requestOnly }],
-      tools: ["issue-search", "pull-request"],
-      skills: [{ identity: "skill:tdd", name: "tdd", source: "/skills/tdd/SKILL.md" }],
-      mcp: [],
-      subagents: [
-        {
-          _tag: "Unavailable",
-          identity: "agent:reviewer",
-          name: "reviewer",
-          source: "/agents/reviewer.md",
-          reason: "the file could not be read",
+  it.effect("resolves an Issue item's Run Plan from its facts", () =>
+    Effect.gen(function* () {
+      assert.deepStrictEqual(yield* encodePlan(resolvedPlan(yield* issueFacts())), {
+        id: "run-1",
+        operation: "implement",
+        harness: { name: "claude-code", model: "opus", options: { effort: "high" }, profile: "full" },
+        instructions: [{ kind: "rules", source: "rules/house.md", content: "House rules." }],
+        operatingInstructions: {
+          name: "implement-agent",
+          path: "/instructions/implement-agent",
+          resources: [
+            { source: "TEST-VALUE.md", content: "The bar." },
+            { source: "previous-result-issues", content: "The summary was empty." },
+          ],
         },
-      ],
-      hooks: [],
-      middleware: ["sandbox", "persistence"],
-      structuredOutput: {
-        $schema: "https://json-schema.org/draft/2020-12/schema",
-        type: "object",
-        properties: {
-          summary: { type: "string" },
-          stuck: { type: "boolean" },
-          answers: { type: "object", additionalProperties: false },
-          inputs: {
-            type: "object",
-            properties: { pr_title: { type: "string" } },
-            required: ["pr_title"],
-            additionalProperties: false,
-          },
-        },
-        required: ["summary", "stuck", "answers", "inputs"],
-        additionalProperties: false,
-      },
-      connections: [],
-      workContext: issueWorkContext,
-      sandbox: {
-        workspace: "/worktrees/42",
-        policy: "full",
-        commands: { allow: ["pnpm test*"], deny: ["gh pr merge*"] },
-        connections: ["github"],
-      },
-      persistence: { sessionKind: "opaque-handle" },
-      provenance: {
-        resolution: [],
-        stamps: [],
-        projectedNames: [],
-        projection: [
-          { member: "Harness Adapter", disposition: "projected" },
-          { member: "Instructions", disposition: "projected" },
-          { member: "Messages", disposition: "projected" },
-          { member: "Work Context", disposition: "projected" },
-          { member: "Middleware", disposition: "projected" },
-          { member: "Sandbox", disposition: "projected" },
-          { member: "Structured Output", disposition: "projected" },
-          { member: "Persistence", disposition: "projected" },
-          { member: "Provenance", disposition: "projected" },
-          { member: "Tools", disposition: "projected" },
-          { member: "Skills", disposition: "projected" },
+        messages: [{ role: "user", content: requestOnly }],
+        tools: ["issue-search", "pull-request"],
+        skills: [{ identity: "skill:tdd", name: "tdd", source: "/skills/tdd/SKILL.md" }],
+        mcp: [],
+        subagents: [
           {
-            member: "Subagents",
-            disposition: "not-projected",
-            reason: "selected harness does not project Subagents",
+            _tag: "Unavailable",
+            identity: "agent:reviewer",
+            name: "reviewer",
+            source: "/agents/reviewer.md",
+            reason: "the file could not be read",
           },
         ],
-        observation: { generation: 7, observedAtMillis: 5_000 },
-      },
-    });
-  });
+        hooks: [],
+        middleware: ["sandbox", "persistence"],
+        structuredOutput: {
+          $schema: "https://json-schema.org/draft/2020-12/schema",
+          type: "object",
+          properties: {
+            summary: { type: "string" },
+            stuck: { type: "boolean" },
+            answers: { type: "object", additionalProperties: false },
+            inputs: {
+              type: "object",
+              properties: { pr_title: { type: "string" } },
+              required: ["pr_title"],
+              additionalProperties: false,
+            },
+          },
+          required: ["summary", "stuck", "answers", "inputs"],
+          additionalProperties: false,
+        },
+        connections: [],
+        workContext: issueWorkContext,
+        sandbox: {
+          workspace: "/worktrees/42",
+          policy: "full",
+          commands: { allow: ["pnpm test*"], deny: ["gh pr merge*"] },
+          connections: ["github"],
+        },
+        persistence: { sessionKind: "opaque-handle" },
+        provenance: {
+          resolution: [],
+          stamps: [],
+          projectedNames: [],
+          projection: [
+            { member: "Harness Adapter", disposition: "projected" },
+            { member: "Instructions", disposition: "projected" },
+            { member: "Messages", disposition: "projected" },
+            { member: "Work Context", disposition: "projected" },
+            { member: "Middleware", disposition: "projected" },
+            { member: "Sandbox", disposition: "projected" },
+            { member: "Structured Output", disposition: "projected" },
+            { member: "Persistence", disposition: "projected" },
+            { member: "Provenance", disposition: "projected" },
+            { member: "Tools", disposition: "projected" },
+            { member: "Skills", disposition: "projected" },
+            {
+              member: "Subagents",
+              disposition: "not-projected",
+              reason: "selected harness does not project Subagents",
+            },
+          ],
+          observation: { generation: 7, observedAtMillis: 5_000 },
+        },
+      });
+    }),
+  );
 
   const handback: HandbackRecord = { by: "taylor", atMillis: 7_000, note: "  Use the smaller fix.  " };
-  const granolaAdmission = Schema.decodeSync(TriggerAdmission)({
-    ...Schema.encodeSync(TriggerAdmission)(issueAdmission),
+  const granolaAdmission = decodeAdmission({
+    ...issueAdmissionInput,
     event: {
       key: { _tag: "GranolaNote", connection: "granola/person@example.com", noteId: "note-1" },
       revision: "r2",
@@ -318,8 +327,8 @@ describe("resolveRunPlan", () => {
       },
     },
   });
-  const scheduleAdmission = Schema.decodeSync(TriggerAdmission)({
-    ...Schema.encodeSync(TriggerAdmission)(issueAdmission),
+  const scheduleAdmission = decodeAdmission({
+    ...issueAdmissionInput,
     event: {
       key: { _tag: "ScheduleInstant", workflow: "coding", instantMillis: 1_000 },
       revision: "1000",
@@ -338,10 +347,10 @@ describe("resolveRunPlan", () => {
     observation: { generation: 7, observedAtMillis },
   });
 
-  it.each([
+  it.effect.each([
     {
       name: "a Granola note",
-      facts: { ...issueFacts, admission: granolaAdmission },
+      overrides: Effect.map(granolaAdmission, (admission) => ({ admission })),
       workContext: engineFramedWorkContext(
         "granola-note:granola%2Fperson%40example.com:note-1",
         [
@@ -365,7 +374,7 @@ describe("resolveRunPlan", () => {
     },
     {
       name: "a schedule instant",
-      facts: { ...issueFacts, admission: scheduleAdmission },
+      overrides: Effect.map(scheduleAdmission, (admission) => ({ admission })),
       workContext: engineFramedWorkContext(
         "schedule:coding:1000",
         "Scheduled instant 1000 for Workflow coding.",
@@ -375,22 +384,21 @@ describe("resolveRunPlan", () => {
     },
     {
       name: "a handback with a note",
-      facts: { ...issueFacts, handback },
+      overrides: Effect.succeed({ handback }),
       workContext: issueWorkContext,
       message: "Run Workflow Operation: Implement\n\nPerson's note: Use the smaller fix.",
     },
     {
       name: "a lineage with artifacts",
-      facts: {
-        ...issueFacts,
+      overrides: Effect.succeed({
         lineageArtifacts: [
           {
-            workspace: workspace("cogwork"),
-            issue: Schema.decodeSync(WorkItemId)("#99"),
+            workspace: WorkspaceId.make("cogwork"),
+            issue: WorkItemId.make("#99"),
             url: "https://example.test/issues/99",
           },
         ],
-      },
+      }),
       workContext: {
         ...issueWorkContext,
         prose: {
@@ -405,69 +413,75 @@ describe("resolveRunPlan", () => {
       },
       message: requestOnly,
     },
-  ])("frames the Work Context and message for $name", ({ facts, workContext, message }) => {
-    const plan = encodePlan(resolvedPlan(facts));
-    assert.deepStrictEqual(
-      { workContext: plan.workContext, messages: plan.messages },
-      {
-        workContext,
-        messages: [{ role: "user", content: message }],
-      },
-    );
-  });
+  ])("frames the Work Context and message for $name", ({ overrides, workContext, message }) =>
+    Effect.gen(function* () {
+      const plan = yield* encodePlan(resolvedPlan({ ...(yield* issueFacts()), ...(yield* overrides) }));
+      assert.deepStrictEqual(
+        { workContext: plan.workContext, messages: plan.messages },
+        {
+          workContext,
+          messages: [{ role: "user", content: message }],
+        },
+      );
+    }),
+  );
 
-  it("asks the agent to choose a Workspace when the item names none", () => {
-    const workspaceQuestion = Schema.decodeUnknownSync(
-      Schema.Struct({
-        required: Schema.Array(Schema.String),
-        properties: Schema.Struct({ workspace: Schema.Unknown }),
-      }),
-    );
-    assert.deepStrictEqual(
-      workspaceQuestion(resolvedPlan({ ...issueFacts, admission: scheduleAdmission }).structuredOutput),
-      {
+  it.effect("asks the agent to choose a Workspace when the item names none", () =>
+    Effect.gen(function* () {
+      const workspaceQuestion = Schema.decodeUnknownEffect(
+        Schema.Struct({
+          required: Schema.Array(Schema.String),
+          properties: Schema.Struct({ workspace: Schema.Unknown }),
+        }),
+      );
+      const facts = { ...(yield* issueFacts()), admission: yield* scheduleAdmission };
+      assert.deepStrictEqual(yield* workspaceQuestion(resolvedPlan(facts).structuredOutput), {
         required: ["summary", "stuck", "answers", "inputs", "workspace"],
         properties: { workspace: { type: "string", enum: ["none", "cogwork", "other"] } },
-      },
-    );
-  });
+      });
+    }),
+  );
 
-  it("lists no Tools and records every member unprojected when the Harness projects none", () => {
-    const plan = encodePlan(
-      resolvedPlan({
-        ...issueFacts,
-        harness: HarnessPreflight.Passed({ ...passedHarness, projectedMembers: [] }),
-      }),
-    );
-    assert.deepStrictEqual(
-      {
-        tools: plan.tools,
-        unprojected: plan.provenance.projection.filter(({ disposition }) => disposition === "not-projected"),
-      },
-      {
-        tools: [],
-        unprojected: [
-          {
-            member: "Tools",
-            disposition: "not-projected" as const,
-            reason: "selected harness does not project Tools",
-          },
-          {
-            member: "Skills",
-            disposition: "not-projected" as const,
-            reason: "selected harness does not project Skills",
-          },
-          {
-            member: "Subagents",
-            disposition: "not-projected" as const,
-            reason: "selected harness does not project Subagents",
-          },
-        ],
-      },
-    );
-  });
+  it.effect("lists no Tools and records every member unprojected when the Harness projects none", () =>
+    Effect.gen(function* () {
+      const plan = yield* encodePlan(
+        resolvedPlan({
+          ...(yield* issueFacts()),
+          harness: HarnessPreflight.Passed({ ...passedHarness, projectedMembers: [] }),
+        }),
+      );
+      assert.deepStrictEqual(
+        {
+          tools: plan.tools,
+          unprojected: plan.provenance.projection.filter(
+            ({ disposition }) => disposition === "not-projected",
+          ),
+        },
+        {
+          tools: [],
+          unprojected: [
+            {
+              member: "Tools",
+              disposition: "not-projected" as const,
+              reason: "selected harness does not project Tools",
+            },
+            {
+              member: "Skills",
+              disposition: "not-projected" as const,
+              reason: "selected harness does not project Skills",
+            },
+            {
+              member: "Subagents",
+              disposition: "not-projected" as const,
+              reason: "selected harness does not project Subagents",
+            },
+          ],
+        },
+      );
+    }),
+  );
 
-  it.each([
+  it.effect.each([
     {
       name: "a writable Run in a Workspace with worktree setup",
       profile: "full" as const,
@@ -486,37 +500,42 @@ describe("resolveRunPlan", () => {
       worktreeSetup: [],
       tools: ["issue-search", "pull-request"],
     },
-  ])("lists $tools for $name", ({ profile, worktreeSetup, tools }) => {
-    const plan = resolvedPlan({
-      ...issueFacts,
-      operation: { ...operation, permissionProfile: profile },
-      worktreeSetup,
-    });
-    assert.deepStrictEqual(plan.tools, tools);
-  });
+  ])("lists $tools for $name", ({ profile, worktreeSetup, tools }) =>
+    Effect.gen(function* () {
+      const facts = yield* issueFacts();
+      const plan = resolvedPlan({
+        ...facts,
+        operation: { ...facts.operation, permissionProfile: profile },
+        worktreeSetup,
+      });
+      assert.deepStrictEqual(plan.tools, tools);
+    }),
+  );
 
-  const githubNeed = Schema.decodeSync(NeedIdentity)("connection:github");
+  const githubNeed = NeedIdentity.make("connection:github");
 
-  it.each([
+  it.effect.each([
     {
       name: "no Harness is selected",
-      facts: { ...issueFacts, harness: HarnessPreflight.Unselected() },
+      harness: HarnessPreflight.Unselected(),
       reason: RunPlanRejection.NoHarness(),
     },
     {
       name: "a required need is not ready",
-      facts: { ...issueFacts, harness: HarnessPreflight.NeedMissing({ need: githubNeed }) },
+      harness: HarnessPreflight.NeedMissing({ need: githubNeed }),
       reason: RunPlanRejection.MissingNeed({ need: githubNeed }),
     },
     {
       name: "Harness preflight fails",
-      facts: {
-        ...issueFacts,
-        harness: HarnessPreflight.Failed({ name: harnessName, message: "Harness signed out" }),
-      },
+      harness: HarnessPreflight.Failed({ name: harnessName, message: "Harness signed out" }),
       reason: RunPlanRejection.PreflightFailed({ harness: harnessName, message: "Harness signed out" }),
     },
-  ])("rejects the Run Plan when $name", ({ facts, reason }) => {
-    assert.deepStrictEqual(resolveRunPlan(facts), RunPlanResolution.Rejected({ reason }));
-  });
+  ])("rejects the Run Plan when $name", ({ harness, reason }) =>
+    Effect.gen(function* () {
+      assert.deepStrictEqual(
+        resolveRunPlan({ ...(yield* issueFacts()), harness }),
+        RunPlanResolution.Rejected({ reason }),
+      );
+    }),
+  );
 });
