@@ -29,7 +29,7 @@ import { createDaemonBridgePort, type DaemonBridgePort } from "./daemon-bridge";
 import type { DesktopNotifications } from "./desktop-notifications";
 import type { EngineSupervisor, EngineSupervisorService } from "./engine-supervisor";
 import { mainLogger, rendererLogger } from "./logger";
-import { makeMainProcessHealth } from "./process-health";
+import { type MainProcessHealth, makeMainProcessHealth } from "./process-health";
 import type { WindowPreferencesStore } from "./window-preferences";
 
 export interface IpcDeps {
@@ -196,7 +196,7 @@ const closeSessionScope = (scope: Scope.Closeable) => Scope.close(scope, Exit.vo
 
 export const registerIpc = (deps: IpcDeps) => {
   const captureProfileHandler = makeCaptureProfileHandler(deps);
-  const processHealth = makeMainProcessHealth();
+  const processHealth: MainProcessHealth = Effect.runSync(makeMainProcessHealth);
   deps.runtime.runFork(Scope.addFinalizer(deps.runtime.scope, processHealth.close));
   ipcMain.handle(IpcChannel.getEngineStatus, () =>
     deps.runtime.runPromise(SubscriptionRef.get(deps.supervisor.status)),

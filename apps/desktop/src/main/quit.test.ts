@@ -1,5 +1,7 @@
+import { assert, it } from "@effect/vitest";
+import { Effect } from "effect";
 import type { App, Event } from "electron";
-import { beforeEach, expect, it, vi } from "vitest";
+import { beforeEach, vi } from "vitest";
 
 const electron = vi.hoisted(() => {
   const callbacks: { willQuit?: (event: Event) => void } = {};
@@ -35,44 +37,47 @@ beforeEach(() => {
   electron.app.quit.mockClear();
 });
 
-it("waits for one shutdown before permitting quit", async () => {
-  const shutdown = Promise.withResolvers<void>();
-  const dispose = vi.fn<() => Promise<void>>(() => shutdown.promise);
-  const { app, requestQuit } = makeApp();
-  installShutdownBeforeQuit(app, dispose);
+it.effect("waits for one shutdown before permitting quit", () =>
+  Effect.gen(function* () {
+    const shutdown = Promise.withResolvers<void>();
+    const dispose = vi.fn<() => Promise<void>>(() => shutdown.promise);
+    const { app, requestQuit } = makeApp();
+    installShutdownBeforeQuit(app, dispose);
 
-  const first = requestQuit();
-  const repeated = requestQuit();
+    const first = requestQuit();
+    const repeated = requestQuit();
 
-  expect(first.preventDefault).toHaveBeenCalledOnce();
-  expect(repeated.preventDefault).toHaveBeenCalledOnce();
-  expect(dispose).toHaveBeenCalledOnce();
-  expect(app.quit).not.toHaveBeenCalled();
+    assert.lengthOf(vi.mocked(first.preventDefault).mock.calls, 1);
+    assert.lengthOf(vi.mocked(repeated.preventDefault).mock.calls, 1);
+    assert.lengthOf(dispose.mock.calls, 1);
+    assert.isEmpty(vi.mocked(app.quit).mock.calls);
 
-  shutdown.resolve();
-  await shutdown.promise;
-  await Promise.resolve();
+    shutdown.resolve();
+    yield* Effect.promise(() => shutdown.promise);
+    yield* Effect.yieldNow;
 
-  expect(app.quit).toHaveBeenCalledOnce();
+    assert.lengthOf(vi.mocked(app.quit).mock.calls, 1);
 
-  const resumed = requestQuit();
-  expect(resumed.preventDefault).not.toHaveBeenCalled();
-  expect(dispose).toHaveBeenCalledOnce();
-  expect(app.quit).toHaveBeenCalledOnce();
-});
+    const resumed = requestQuit();
+    assert.isEmpty(vi.mocked(resumed.preventDefault).mock.calls);
+    assert.lengthOf(dispose.mock.calls, 1);
+    assert.lengthOf(vi.mocked(app.quit).mock.calls, 1);
+  }),
+);
 
-it("resumes quit when shutdown fails", async () => {
-  const dispose = vi.fn<() => Promise<void>>(() => Promise.reject(new Error("shutdown failed")));
-  const { app, requestQuit } = makeApp();
-  installShutdownBeforeQuit(app, dispose);
+it.effect("resumes quit when shutdown fails", () =>
+  Effect.gen(function* () {
+    const dispose = vi.fn<() => Promise<void>>(() => Promise.reject(new Error("shutdown failed")));
+    const { app, requestQuit } = makeApp();
+    installShutdownBeforeQuit(app, dispose);
 
-  const event = requestQuit();
+    const event = requestQuit();
 
-  expect(event.preventDefault).toHaveBeenCalledOnce();
-  expect(dispose).toHaveBeenCalledOnce();
+    assert.lengthOf(vi.mocked(event.preventDefault).mock.calls, 1);
+    assert.lengthOf(dispose.mock.calls, 1);
 
-  await Promise.resolve();
-  await Promise.resolve();
+    yield* Effect.yieldNow;
 
-  expect(app.quit).toHaveBeenCalledOnce();
-});
+    assert.lengthOf(vi.mocked(app.quit).mock.calls, 1);
+  }),
+);
