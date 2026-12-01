@@ -23,6 +23,7 @@ import {
   RiSearchLine,
   RiWifiLine,
 } from "@remixicon/react";
+import * as DateTime from "effect/DateTime";
 import type { ComponentType, ReactNode } from "react";
 import { createContext, use, useState } from "react";
 
@@ -327,13 +328,22 @@ function EmptyEvents() {
   );
 }
 
+const fullTimestampFormat = {
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+  hour: "numeric",
+  minute: "numeric",
+  second: "numeric",
+} satisfies Intl.DateTimeFormatOptions;
+
 function RelativeTimestamp({ atMillis }: { atMillis: number }) {
   const now = use(TimestampClockContext);
   if (now === null) throw new Error("RelativeTimestamp must render inside TimestampClockProvider.");
   return (
     <time
       className="shrink-0 text-[11px] text-muted-foreground tabular-nums"
-      title={new Date(atMillis).toLocaleString()}
+      title={DateTime.formatLocal(DateTime.makeUnsafe(atMillis), fullTimestampFormat)}
     >
       {relativeTime(atMillis, now)}
     </time>
