@@ -1,7 +1,7 @@
 import { defineConfig } from "oxlint";
 
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
-import effect from "./configs/lint/oxlint/effect.ts";
+import effect, { effectStrictRules } from "./configs/lint/oxlint/effect.ts";
 import shekohex from "./configs/lint/oxlint/shekohex.ts";
 
 const useEffectMessage =
@@ -64,6 +64,10 @@ export default defineConfig({
     "vitest/valid-title": "off",
   },
   overrides: [
+    {
+      files: ["apps/cli/**"],
+      rules: effectStrictRules,
+    },
     {
       files: ["apps/desktop/src/**", "packages/ui/src/**"],
       rules: {

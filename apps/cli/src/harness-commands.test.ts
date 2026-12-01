@@ -6,11 +6,10 @@ import {
   HarnessState,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
-import * as Schema from "effect/Schema";
 
 import { formatHarnesses, formatOfflineHarnesses } from "./harness-commands";
 
-const harness = Schema.decodeSync(HarnessName);
+const harness = (name: string) => HarnessName.make(name);
 const item = (name: string, enabled: boolean) =>
   HarnessReadinessItem.make({
     harness: harness(name),

@@ -13,7 +13,6 @@ import * as Fiber from "effect/Fiber";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import { RpcClientDefect, RpcClientError } from "effect/rpc/RpcClientError";
-import * as Schema from "effect/Schema";
 import { SocketOpenError } from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import { TestClock } from "effect/testing";
@@ -32,9 +31,9 @@ import { formatDaemonLimits } from "./status";
 import { daemonStatusPicture } from "./status-commands";
 import { resolveTarget, withWatchReconnect } from "./watch-commands";
 
-const runId = Schema.decodeSync(RunIdSchema);
-const workItemId = Schema.decodeSync(WorkItemIdSchema);
-const workspaceId = Schema.decodeSync(WorkspaceId);
+const runId = (id: string) => RunIdSchema.make(id);
+const workItemId = (id: string) => WorkItemIdSchema.make(id);
+const workspaceId = (id: string) => WorkspaceId.make(id);
 
 const constResolver = (result: RunId | null) => () => Effect.succeed(result);
 const unavailableSocket = new SocketOpenError({
@@ -403,7 +402,7 @@ describe("daemon fallback", () => {
       assert.strictEqual(
         yield* daemonOrStore(
           Effect.succeed("daemon"),
-          Ref.update(storeReads, (count) => count + 1).pipe(Effect.map(() => "stored")),
+          Ref.update(storeReads, (count) => count + 1).pipe(Effect.as("stored")),
         ),
         "daemon",
       );
@@ -440,7 +439,7 @@ describe("daemon fallback", () => {
         yield* Effect.flip(
           daemonOrStore(
             Effect.fail(failure),
-            Ref.update(storeReads, (count) => count + 1).pipe(Effect.map(() => "stored")),
+            Ref.update(storeReads, (count) => count + 1).pipe(Effect.as("stored")),
           ),
         ),
         failure,

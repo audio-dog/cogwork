@@ -44,15 +44,9 @@ const tokenBody = {
 
 const realFetch = globalThis.fetch.bind(globalThis);
 
-const jsonResponse = (body: unknown) =>
-  new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
+const jsonResponse = (body: unknown) => Response.json(body);
 
-const graphqlBody = (init: RequestInit | undefined) => {
-  const body = init?.body;
-  if (typeof body !== "string") return "";
-  const parsed: { readonly query?: string } = JSON.parse(body);
-  return parsed.query ?? "";
-};
+const graphqlBody = (init: RequestInit | undefined) => (typeof init?.body === "string" ? init.body : "");
 
 const requestUrl = (input: string | URL | Request) => {
   if (typeof input === "string") return input;

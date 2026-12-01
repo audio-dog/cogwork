@@ -44,7 +44,10 @@ const decodeEdits = (input: string) =>
 const decodeId = (input: string) =>
   Schema.decodeEffect(WorkflowId)(input).pipe(Effect.mapError((error) => inputError("Workflow id", error)));
 
-const printJson = (value: unknown) => Console.log(JSON.stringify(value, null, 2));
+const encodePrettyJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown, { space: 2 }));
+
+const printJson = (value: unknown) =>
+  encodePrettyJson(value).pipe(Effect.flatMap((json) => Console.log(json)));
 
 const withClient = <A, E, R>(socket: string, effect: Effect.Effect<A, E, R>) =>
   effect.pipe(Effect.scoped, Effect.provide(clientLayer(socket)));

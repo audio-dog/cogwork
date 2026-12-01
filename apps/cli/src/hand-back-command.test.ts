@@ -1,12 +1,11 @@
 import { WorkflowTouchpointFailure, WorkItemId, WorkspaceId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
 
 import { formatHandBackResult, handBackError, makeHandBackRequest } from "./hand-back-command";
 
-const workspaceId = Schema.decodeSync(WorkspaceId);
-const workItemId = Schema.decodeSync(WorkItemId);
+const workspaceId = (id: string) => WorkspaceId.make(id);
+const workItemId = (id: string) => WorkItemId.make(id);
 describe("hand-back command", () => {
   it.effect("builds the daemon request for the item a tracker URL names, with the note", () =>
     Effect.gen(function* () {

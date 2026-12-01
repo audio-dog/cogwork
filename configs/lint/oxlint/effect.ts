@@ -38,6 +38,13 @@ const severityFromTsconfig = {
   "effecttsgo/unsafe-effect-type-assertion": "error",
 } as const;
 
+const extraEffectRules = {
+  "effecttsgo/effect-try-without-catch": "error",
+  "effecttsgo/global-json": "error",
+  "effecttsgo/missing-concurrency-option": "error",
+  "effecttsgo/schema-sync": "error",
+} as const;
+
 const typeAwareRules = [
   "typescript/await-thenable",
   "typescript/no-array-delete",
@@ -62,6 +69,7 @@ const notYetPassing = {
   "effecttsgo/async-function": "off",
   "effecttsgo/deterministic-keys": "off",
   "effecttsgo/effect-map-void": "off",
+  "effecttsgo/effect-try-without-catch": "off",
   "effecttsgo/effect-succeed-with-undefined": "off",
   "effecttsgo/flat-map-conditional-to-filter-or-fail": "off",
   "effecttsgo/flat-map-map-to-zip-with": "off",
@@ -70,12 +78,14 @@ const notYetPassing = {
   "effecttsgo/global-console": "off",
   "effecttsgo/global-date": "off",
   "effecttsgo/global-date-in-effect": "off",
+  "effecttsgo/global-json": "off",
   "effecttsgo/global-json-in-effect": "off",
   "effecttsgo/global-random": "off",
   "effecttsgo/instance-of-schema": "off",
   "effecttsgo/manual-metric-tap-to-track": "off",
   "effecttsgo/map-const-to-as": "off",
   "effecttsgo/match-boolean-to-is-success": "off",
+  "effecttsgo/missing-concurrency-option": "off",
   "effecttsgo/multiple-effect-provide": "off",
   "effecttsgo/new-promise": "off",
   "effecttsgo/node-builtin-import": "off",
@@ -87,6 +97,7 @@ const notYetPassing = {
   "effecttsgo/schema-class-missing-brand": "off",
   "effecttsgo/schema-class-object-literal": "off",
   "effecttsgo/schema-number": "off",
+  "effecttsgo/schema-sync": "off",
   "effecttsgo/schema-sync-in-effect": "off",
   "effecttsgo/timeout-catch-tag-to-timeout-or-else": "off",
   "typescript/no-base-to-string": "off",
@@ -99,14 +110,26 @@ const notYetPassing = {
   "typescript/unbound-method": "off",
 } as const;
 
-const effectRules = [...Object.keys(strict.rules ?? {}), ...Object.keys(severityFromTsconfig)];
+const effectSeverity: Record<string, unknown> = {
+  ...strict.rules,
+  ...severityFromTsconfig,
+  ...extraEffectRules,
+};
+
+const effectRules = Object.keys(effectSeverity);
+
+export const effectStrictRules = Object.fromEntries(
+  Object.keys(notYetPassing)
+    .filter((rule) => rule.startsWith("effecttsgo/") && effectSeverity[rule] !== "off")
+    .map((rule) => [rule, "error"]),
+);
 
 export default defineConfig({
   extends: [strict],
   options: {
     typeAware: true,
   },
-  rules: { ...severityFromTsconfig, ...notYetPassing },
+  rules: { ...severityFromTsconfig, ...extraEffectRules, ...notYetPassing },
   overrides: [
     {
       files: ["**/*.mjs"],

@@ -10,8 +10,8 @@ import {
   formatUpdateResult,
 } from "./workspace-commands";
 
-const workspaceId = Schema.decodeSync(WorkspaceId);
-const workspaceState = Schema.decodeSync(WorkspaceState);
+const workspaceId = (id: string) => WorkspaceId.make(id);
+const decodeWorkspaceState = Schema.decodeEffect(WorkspaceState);
 
 describe("formatRegistrationResult", () => {
   it("reports the minted identity when repository input fails", () => {
@@ -30,29 +30,31 @@ describe("formatRegistrationResult", () => {
 });
 
 describe("formatRebindResult", () => {
-  it("reports the stable identity and new path", () => {
-    const id = workspaceId("0198f16a-21d7-7000-8000-000000000001");
+  it.effect("reports the stable identity and new path", () =>
+    Effect.gen(function* () {
+      const id = workspaceId("0198f16a-21d7-7000-8000-000000000001");
 
-    assert.strictEqual(
-      formatRebindResult(
-        workspaceState({
-          _tag: "Registered",
-          id,
-          displayName: "Cogwork",
-          checkoutPath: "/repos/moved",
-          issueTracker: "github",
-          record: {
+      assert.strictEqual(
+        formatRebindResult(
+          yield* decodeWorkspaceState({
+            _tag: "Registered",
+            id,
             displayName: "Cogwork",
             checkoutPath: "/repos/moved",
-            issueTracker: { type: "github" },
-            linearHistory: false,
-          },
-          contributions: [],
-        }),
-      ),
-      `Re-bound Cogwork (${id}) to /repos/moved.`,
-    );
-  });
+            issueTracker: "github",
+            record: {
+              displayName: "Cogwork",
+              checkoutPath: "/repos/moved",
+              issueTracker: { type: "github" },
+              linearHistory: false,
+            },
+            contributions: [],
+          }),
+        ),
+        `Re-bound Cogwork (${id}) to /repos/moved.`,
+      );
+    }),
+  );
 });
 
 describe("formatUpdateResult", () => {
@@ -67,27 +69,29 @@ describe("formatUpdateResult", () => {
     }),
   );
 
-  it("reports the edited workspace name", () => {
-    const id = workspaceId("0198f16a-21d7-7000-8000-000000000001");
+  it.effect("reports the edited workspace name", () =>
+    Effect.gen(function* () {
+      const id = workspaceId("0198f16a-21d7-7000-8000-000000000001");
 
-    assert.strictEqual(
-      formatUpdateResult(
-        workspaceState({
-          _tag: "Registered",
-          id,
-          displayName: "Cogwork",
-          checkoutPath: "/repos/cogwork",
-          issueTracker: "github",
-          record: {
+      assert.strictEqual(
+        formatUpdateResult(
+          yield* decodeWorkspaceState({
+            _tag: "Registered",
+            id,
             displayName: "Cogwork",
             checkoutPath: "/repos/cogwork",
-            issueTracker: { type: "github" },
-            linearHistory: false,
-          },
-          contributions: [],
-        }),
-      ),
-      "Updated Cogwork.",
-    );
-  });
+            issueTracker: "github",
+            record: {
+              displayName: "Cogwork",
+              checkoutPath: "/repos/cogwork",
+              issueTracker: { type: "github" },
+              linearHistory: false,
+            },
+            contributions: [],
+          }),
+        ),
+        "Updated Cogwork.",
+      );
+    }),
+  );
 });

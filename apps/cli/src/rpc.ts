@@ -89,11 +89,11 @@ export const transportLayer = (socketPath: string) =>
     Layer.provide(restrictSocket(socketPath).pipe(Layer.provideMerge(boundSocketServer(socketPath)))),
   );
 
-const providerName = Schema.decodeSync(HarnessName)("provider");
-const cursorName = Schema.decodeSync(HarnessName)("cursor");
-const claudeName = Schema.decodeSync(HarnessName)("claude");
-const codexName = Schema.decodeSync(HarnessName)("codex");
-const replayName = Schema.decodeSync(HarnessName)("replay");
+const providerName = HarnessName.make("provider");
+const cursorName = HarnessName.make("cursor");
+const claudeName = HarnessName.make("claude");
+const codexName = HarnessName.make("codex");
+const replayName = HarnessName.make("replay");
 
 const standardHarnessRunners = [
   Provider.providerRunner({ name: providerName }),
@@ -104,8 +104,10 @@ const standardHarnessRunners = [
 
 export const harnessRunners = Config.option(Config.String("COGWORK_REPLAY_FIXTURE")).pipe(
   Effect.flatMap((fixturePath) =>
-    Effect.forEach(Option.toArray(fixturePath), (path) =>
-      Replay.replayRunner({ name: replayName, fixturePath: Effect.succeed(path) }),
+    Effect.forEach(
+      Option.toArray(fixturePath),
+      (path) => Replay.replayRunner({ name: replayName, fixturePath: Effect.succeed(path) }),
+      { concurrency: 1 },
     ),
   ),
   Effect.map((replayRunners) => [...standardHarnessRunners, ...replayRunners]),
@@ -120,7 +122,10 @@ const userAgentsDir = nodePath.join(os.homedir(), ".agents");
 
 export const daemonRpcDeadline = "5 minutes";
 
-export class DaemonRpcTimeout extends Schema.TaggedError<DaemonRpcTimeout>()("DaemonRpcTimeout", {
+export class DaemonRpcTimeout extends Schema.TaggedError<
+  DaemonRpcTimeout,
+  { readonly brand: unique symbol }
+>()("DaemonRpcTimeout", {
   rpc: Schema.String,
   deadline: Schema.String,
 }) {
@@ -285,7 +290,10 @@ export const daemonRpcDeadlineLayer = (
           deadlineGate.withPermits(1)(
             takeClientDeadlineKeys(deadlineKeys, clientId).pipe(
               Effect.flatMap((keys) =>
-                Effect.forEach(keys, (key) => FiberMap.remove(deadlineFibers, key), { discard: true }),
+                Effect.forEach(keys, (key) => FiberMap.remove(deadlineFibers, key), {
+                  discard: true,
+                  concurrency: 1,
+                }),
               ),
             ),
           ),
