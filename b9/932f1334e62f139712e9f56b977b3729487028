@@ -1,0 +1,63 @@
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  s_c35a99b7f62918::t_164c9e8e00a8f4 175-176
+apps/desktop/src/renderer/src/features/attention-session.tsx
+  s_c35a99b7f62918::t_8945aeba86dab4 19,391-406
+apps/desktop/src/renderer/src/features/attention.test.ts
+  s_c35a99b7f62918::t_455da06efc19f1 2-3,8,21-23,26-48,52-62,64-74
+apps/desktop/src/renderer/src/features/configuration-picture.test.ts
+  s_c35a99b7f62918::t_566407ffb9c59c 1-7,13-14,18,21,25,120-121,128,142,146,199-200,208,212,254-255,262,266
+apps/desktop/src/renderer/src/features/connection-form.test.ts
+  s_c35a99b7f62918::t_4a71e21896bee6 1-2,49-61,63-65,68-71,73-81
+apps/desktop/src/renderer/src/features/connection-form.ts
+  s_c35a99b7f62918::t_b2529c09320c46 64
+apps/desktop/src/renderer/src/features/connections-view.test.ts
+  s_c35a99b7f62918::t_9d28bc84449b0e 20,25,33,38,46,51
+apps/desktop/src/renderer/src/features/desktop-notifications.test.ts
+  s_c35a99b7f62918::t_e5d2272900d64a 7
+apps/desktop/src/renderer/src/features/feed.test.ts
+  s_c35a99b7f62918::t_2ae8699720d765 3-4,7-9,13,16-17,22,26,29-32,34-35,43,54-56,59,62,65,70,81-83,87,90,93,97,102-136,140-147,149-155
+apps/desktop/src/renderer/src/features/format.ts
+  s_c35a99b7f62918::t_6c38456b0f3fbf 1-4,7,16
+apps/desktop/src/renderer/src/features/harness-alerts.test.ts
+  s_c35a99b7f62918::t_4cc15d48b135ee 10-11,16-19,85-100,102-116,118-151,153-167,169-174,176-191
+apps/desktop/src/renderer/src/features/harness-alerts.ts
+  s_c35a99b7f62918::t_adeec81ce9c611 9-10,52-53,73
+apps/desktop/src/renderer/src/features/harnesses-view.test.ts
+  s_c35a99b7f62918::t_d5edce2b364dbc 5,25,35,117,137,151,166,180
+apps/desktop/src/renderer/src/features/item-tab.test.ts
+  s_c35a99b7f62918::t_af9c6f0a284f6f 5,7-8,11-12,21,24-26,29,41,44,95-99,103,109-111,113-114,149
+apps/desktop/src/renderer/src/features/plugin-configuration.test.ts
+  s_c35a99b7f62918::t_0f4595c25cec4d 127
+apps/desktop/src/renderer/src/features/plugin-configuration.ts
+  s_c35a99b7f62918::t_d7a3323162d17b 11,162
+apps/desktop/src/renderer/src/features/report-error.ts
+  s_c35a99b7f62918::t_a84a9a7d2e9fda 1-2,13
+apps/desktop/src/renderer/src/features/run-activity.test.ts
+  s_c35a99b7f62918::t_55e8ada4bed392 1,20-31,33
+apps/desktop/src/renderer/src/features/run-activity.ts
+  s_c35a99b7f62918::t_d56838a7c17c38 20,40-41,45,436
+apps/desktop/src/renderer/src/features/run-transcript.test.ts
+  s_c35a99b7f62918::t_09bc2800c86999 4,7-8,10,52-55,58,64-67,96,100,106,142,155,280,351,385
+apps/desktop/src/renderer/src/features/run-transcript.ts
+  s_c35a99b7f62918::t_3b106476a5d7b9 13-14,28-31,98-100
+apps/desktop/src/renderer/src/features/use-now.ts
+  s_c35a99b7f62918::t_b7cc1873a90972 2,5-6,12-13
+oxlint.config.ts
+  s_c35a99b7f62918::t_d34d4931e5d9bb 6,178
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b9932f1334e62f139712e9f56b977b3729487028",
+  "prompts": {},
+  "sessions": {
+    "s_c35a99b7f62918": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "969d088b-a819-4651-852f-b07a08e73b7f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
