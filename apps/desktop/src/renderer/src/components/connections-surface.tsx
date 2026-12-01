@@ -63,6 +63,7 @@ import {
 } from "@remixicon/react";
 import { Link, linkOptions } from "@tanstack/react-router";
 import type * as Cause from "effect/Cause";
+import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import { createContext, type FormEvent, type ReactNode, use, useId, useState } from "react";
 
@@ -121,10 +122,12 @@ const failureOf = (
 
 // Establishment is the one mutation whose failure belongs to a form rather than to the page: the
 // person is looking at the field that caused it, so it never reaches the surface-level Alert.
-const rejectionOf = async (pending: Promise<Exit.Exit<unknown, unknown>>) => {
-  const exit = await pending;
-  return Exit.isSuccess(exit) ? null : daemonFailureMessage(exit.cause);
-};
+const rejectionOf = (pending: Promise<Exit.Exit<unknown, unknown>>) =>
+  Effect.runPromise(
+    Effect.promise(() => pending).pipe(
+      Effect.map((exit) => (Exit.isSuccess(exit) ? null : daemonFailureMessage(exit.cause))),
+    ),
+  );
 
 function ConnectionsProvider({
   value,
@@ -215,15 +218,19 @@ function GranolaLoginDialog({ item }: { readonly item: ConnectionItem }) {
     setOpen(next);
     setRefusal(null);
   };
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting) return;
     setSubmitting(true);
-    const result = await loginGranola(account.trim());
-    setSubmitting(false);
-    setRefusal(result);
-    if (result !== null) return;
-    setOpen(false);
+    return Effect.runPromise(
+      Effect.gen(function* () {
+        const result = yield* Effect.promise(() => loginGranola(account.trim()));
+        setSubmitting(false);
+        setRefusal(result);
+        if (result !== null) return;
+        setOpen(false);
+      }),
+    );
   };
   return (
     <Dialog open={open} onOpenChange={openChange}>
@@ -419,12 +426,16 @@ function SlackConnectionAction({ item }: { readonly item: ConnectionItem }) {
   } = useConnections();
   const [submitting, setSubmitting] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
-  const submit = async () => {
+  const submit = () => {
     if (submitting) return;
     setSubmitting(true);
-    const result = await loginSlack();
-    setSubmitting(false);
-    setRefusal(result);
+    return Effect.runPromise(
+      Effect.gen(function* () {
+        const result = yield* Effect.promise(() => loginSlack());
+        setSubmitting(false);
+        setRefusal(result);
+      }),
+    );
   };
   return (
     <div className="flex flex-col items-end gap-1">

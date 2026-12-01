@@ -1,5 +1,6 @@
 import { defineConfig } from "oxlint";
 
+import f07 from "./configs/lint/areas/f-07.ts";
 import f11 from "./configs/lint/areas/f-11.ts";
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
 import effect from "./configs/lint/oxlint/effect.ts";
@@ -169,6 +170,7 @@ export default defineConfig({
         "vitest/no-disabled-tests": "error",
       },
     },
+    f07,
     f11,
   ],
 });
