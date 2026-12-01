@@ -1,0 +1,16 @@
+apps/cli/src/cancel-command.test.ts
+  h_46518a29d4dd91 10-20,24-26,31,51-55
+apps/cli/src/cancel-command.ts
+  h_46518a29d4dd91 1,13,26,30,33,36-37,48,51-53,56-57,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "688a8280a130d145b9fd6e073023515c666066ca",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
