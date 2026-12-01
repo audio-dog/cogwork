@@ -1,0 +1,55 @@
+CODING_STANDARDS.md
+  s_bf289214c9eaff::t_06e4103526840b 41-42
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  s_bf289214c9eaff::t_918334d641b38d 30,146-188,249-259
+apps/desktop/src/renderer/src/components/customize-place-menu.tsx
+  s_bf289214c9eaff::t_fd2c5ab5539833 36-38,167
+apps/desktop/src/renderer/src/components/provider-picker.tsx
+  s_bf289214c9eaff::t_7e0286dc6b97d0 251-281,285,310-312
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  s_bf289214c9eaff::t_13a827d4434d7a 187-222,356
+configs/lint/oxlint-plugin/index.ts
+  s_bf289214c9eaff::t_f966535235fc3a 11,24
+configs/lint/tests/rules.test.mjs
+  s_bf289214c9eaff::t_a13f8cdcb16bf7 252-260
+oxlint.config.ts
+  s_bf289214c9eaff::t_20b2c742d00acf 46-47,111-116
+packages/contracts/src/workflow-edit.ts
+  s_bf289214c9eaff::t_4fc103a827c198 108-112,120
+packages/engine/src/connection-verify.test.ts
+  s_bf289214c9eaff::t_bd7c92c2430735 26
+packages/engine/src/connection.ts
+  s_bf289214c9eaff::t_00e49eea2b1cf3 261-262
+packages/engine/src/coordination-control-store.ts
+  s_bf289214c9eaff::t_acd84fea0260be 73-77,229
+packages/engine/src/granola-source-fixtures.ts
+  s_bf289214c9eaff::t_b35341292f017a 146
+packages/engine/src/linear/oauth.test.ts
+  s_bf289214c9eaff::t_d330935a559018 280-281,283
+packages/engine/src/tracker-trigger-source.ts
+  s_bf289214c9eaff::t_f9c47f1f964c6d 1-7,80-82,156
+packages/engine/src/trigger-observation-fixtures.ts
+  s_bf289214c9eaff::t_35bad295ff0f9d 285-287,296
+packages/engine/src/trigger-observation.ts
+  s_bf289214c9eaff::t_eb06e323dd58bc 94-96,370,414
+packages/engine/src/workflow-fixtures.ts
+  s_bf289214c9eaff::t_f11262a281a96e 89,111
+packages/engine/src/workflow-run-cancel.test.ts
+  s_bf289214c9eaff::t_59a0498e2856f4 67-70,75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "58f007a6066e44ea072055e66b863c37b68d9562",
+  "prompts": {},
+  "sessions": {
+    "s_bf289214c9eaff": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0a60f444-33f8-4d4c-8d6e-803259810c9f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
