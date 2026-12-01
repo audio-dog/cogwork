@@ -1,60 +1,22 @@
-import {
-  ConnectionId,
-  IssueTrackerType,
-  SourceControlType,
-  WorkspaceRegistration,
-  type WorkspaceRegistrationInput,
-} from "@cogwork/contracts";
+import { IssueTrackerType, WorkspaceRegistration } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Ref from "effect/Ref";
+import * as Schema from "effect/Schema";
 
 import { Git, type GitService } from "./git";
 import { layerAt, readOnlyLayerAt } from "./registry";
 
-type RegistrationInput = Omit<WorkspaceRegistrationInput, "issueTracker"> & {
-  readonly issueTracker: Omit<WorkspaceRegistrationInput["issueTracker"], "priority">;
-};
-
-const bindingOf = (id: string | undefined) =>
-  id === undefined || id === "unbound" ? ("unbound" as const) : ConnectionId.make(id);
-
-const sourceControlOf = (sourceControl: WorkspaceRegistrationInput["sourceControl"]) =>
-  sourceControl === undefined
-    ? {}
-    : {
-        sourceControl: {
-          ...sourceControl,
-          type: SourceControlType.make(sourceControl.type),
-          connectionId: bindingOf(sourceControl.connectionId),
-        },
-      };
-
-export const registration = ({
-  issueTracker,
-  sourceControl,
-  linearHistory = false,
-  ...fields
-}: RegistrationInput) =>
-  WorkspaceRegistration.make({
-    ...fields,
-    ...sourceControlOf(sourceControl),
-    issueTracker: {
-      ...issueTracker,
-      type: IssueTrackerType.make(issueTracker.type),
-      connectionId: bindingOf(issueTracker.connectionId),
-    },
-    linearHistory,
-  });
+export const registration = Schema.decodeEffect(WorkspaceRegistration);
 
 export const githubRegistration = (name: string, checkoutPath: string) =>
-  registration({
+  WorkspaceRegistration.make({
     displayName: name,
     checkoutPath,
-    issueTracker: { type: "github" },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
     linearHistory: false,
   });
 

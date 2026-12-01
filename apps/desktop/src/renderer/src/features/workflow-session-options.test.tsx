@@ -6,18 +6,18 @@ import * as Effect from "effect/Effect";
 import { act } from "react";
 import { afterEach, vi } from "vitest";
 
-import type { MemoryDaemonProbe } from "../testing/working-copy-daemon";
+import { settle } from "../testing/settle";
 import {
   buttonNamed,
   catalog,
-  eventually,
   everyRecord,
   listFrom,
   machine,
-  mountEditor,
+  mount,
   record,
   transitionRecord,
   unmountEditors,
+  until,
 } from "./workflow-session-fixtures";
 import type { ListWorkflowOptions } from "./working-copy-provider";
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
@@ -30,20 +30,6 @@ vi.mock("@tanstack/react-router", (importOriginal) =>
 );
 
 afterEach(unmountEditors);
-
-const mount = (workflow: WorkflowRecord, options?: Parameters<typeof mountEditor>[1]) =>
-  Effect.promise(() => mountEditor(workflow, options)).pipe(
-    Effect.map((mounted) => ({
-      ...mounted,
-      probe: <A, E>(use: (probe: MemoryDaemonProbe) => Effect.Effect<A, E>) =>
-        Effect.promise(() => mounted.daemon(use)),
-    })),
-  );
-
-const settle = (interaction: () => unknown) =>
-  Effect.promise(() => act(() => Promise.resolve(interaction())));
-
-const until = (assertion: () => void | Promise<void>) => Effect.promise(() => eventually(assertion));
 
 describe("WorkflowEditor", () => {
   it.effect("lists same-code problems with distinct identities", () =>

@@ -6,6 +6,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, vi } from "vitest";
 
+import { settle } from "../testing/settle";
 import { BufferedInput } from "./buffered-field";
 
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
@@ -14,14 +15,6 @@ afterEach(() => {
   vi.useRealTimers();
   document.body.replaceChildren();
 });
-
-const settle = (work: () => void) =>
-  Effect.promise(() =>
-    act(() => {
-      work();
-      return Promise.resolve();
-    }),
-  );
 
 describe("BufferedInput", () => {
   it.effect("saves once on blur, even after the typing pause ends", () =>

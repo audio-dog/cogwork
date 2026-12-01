@@ -4,10 +4,10 @@ import { applyDaemonEvent, DaemonEvent, initialBoard } from "@cogwork/contracts"
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { act } from "react";
 import { createRoot } from "react-dom/client";
 
 import { ActivitySessionContext, initialActivitySession } from "../features/activity-session";
+import { settle } from "../testing/settle";
 import { AttentionList } from "./attention-rail";
 
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
@@ -52,14 +52,6 @@ const readyToMerge = (workspace: string, id: string, title: string) => ({
     },
   },
 });
-
-const settle = (work: () => void) =>
-  Effect.promise(() =>
-    act(() => {
-      work();
-      return Promise.resolve();
-    }),
-  );
 
 const leafTexts = (root: ParentNode) =>
   [...root.querySelectorAll<HTMLElement>("*")]

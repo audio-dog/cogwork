@@ -18,6 +18,7 @@ import { vi } from "vitest";
 
 import { WorkflowEditor } from "../components/workflow-editor";
 import { openTestWorkingCopies } from "../testing/working-copies";
+import type { MemoryDaemonProbe } from "../testing/working-copy-daemon";
 import {
   type WorkflowClient,
   WorkflowProvider,
@@ -287,3 +288,14 @@ export const unmountEditors = () => {
   document.body.replaceChildren();
   return Promise.all(disposers.splice(0).map((dispose) => dispose())).then(() => undefined);
 };
+
+export const mount = (workflow: WorkflowRecord, options?: Parameters<typeof mountEditor>[1]) =>
+  Effect.promise(() => mountEditor(workflow, options)).pipe(
+    Effect.map((mounted) => ({
+      ...mounted,
+      probe: <A, E>(use: (probe: MemoryDaemonProbe) => Effect.Effect<A, E>) =>
+        Effect.promise(() => mounted.daemon(use)),
+    })),
+  );
+
+export const until = (assertion: () => void | Promise<void>) => Effect.promise(() => eventually(assertion));

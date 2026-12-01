@@ -41,7 +41,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const management = Context.get(registryContext, WorkspaceManagement);
       const liveRegistry = Context.get(registryContext, WorkspaceRegistry);
       const firstChange = yield* management.register(
-        registration({
+        yield* registration({
           displayName: "first clone",
           checkoutPath: firstCheckout,
           issueTracker: { type: "github" },
@@ -58,7 +58,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
         }),
       );
       const secondChange = yield* management.register(
-        registration({
+        yield* registration({
           displayName: "first clone",
           checkoutPath: secondCheckout,
           issueTracker: { type: "github" },
@@ -66,7 +66,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
         }),
       );
       const invalidChange = yield* management.register(
-        registration({
+        yield* registration({
           displayName: "invalid stored settings",
           checkoutPath: invalidCheckout,
           issueTracker: { type: "github" },
@@ -139,7 +139,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
 
       const relativeError = yield* management
         .register(
-          registration({
+          yield* registration({
             displayName: "relative",
             checkoutPath: ".",
             issueTracker: { type: "github" },
@@ -163,7 +163,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const management = Context.get(registryContext, WorkspaceManagement);
       const liveRegistry = Context.get(registryContext, WorkspaceRegistry);
       const registered = yield* management.register(
-        registration({
+        yield* registration({
           displayName: "moving workspace",
           checkoutPath: firstCheckout,
           issueTracker: { type: "github" },
@@ -218,7 +218,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       assert.strictEqual(updated.workspace.workspaceLimit, 4);
       assert.deepStrictEqual(
         updated.workspace.record,
-        registration({
+        yield* registration({
           displayName: "renamed workspace",
           checkoutPath: firstCheckout,
           issueTracker: { type: "linear", connectionId: "unbound", teams: ["ENG"] },

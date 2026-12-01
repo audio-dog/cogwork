@@ -63,9 +63,7 @@ const beyondStrict = {
   "effecttsgo/schema-sync": "error",
 } as const;
 
-const effectStrictRules = { ...strict.rules, ...severityFromTsconfig, ...beyondStrict };
-
-const effectRules = Object.keys(effectStrictRules);
+const effectRules = Object.keys({ ...strict.rules, ...severityFromTsconfig, ...beyondStrict });
 
 const typeAwareCorrectnessRules = Object.fromEntries(typeAwareRules.map((rule) => [rule, "error"]));
 

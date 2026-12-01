@@ -7,12 +7,12 @@ import * as Effect from "effect/Effect";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import * as Schema from "effect/Schema";
-import { act } from "react";
 import { createRoot } from "react-dom/client";
 
 import { workflowAttentionAtom } from "../daemon/atoms";
 import { ActivitySessionContext, initialActivitySession } from "../features/activity-session";
 import { rightPanelAtom, useRightPanelStore } from "../store/right-panel";
+import { settle } from "../testing/settle";
 import { ItemTab } from "./item-tab";
 import { OpenItemField } from "./open-item-field";
 
@@ -42,14 +42,6 @@ const registered = (id: string, displayName: string) =>
       contributions: [],
     },
   });
-
-const settle = (work: () => void) =>
-  Effect.promise(() =>
-    act(() => {
-      work();
-      return Promise.resolve();
-    }),
-  );
 
 function ActiveItemTab() {
   const surface = useRightPanelStore((state) => state.surfaces.find(({ id }) => id === state.active));

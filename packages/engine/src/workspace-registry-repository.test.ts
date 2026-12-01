@@ -51,7 +51,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const registry = Context.get(context, WorkspaceRegistry);
 
       const github = yield* management.register(
-        registration({
+        yield* registration({
           displayName: "github",
           checkoutPath: githubCheckout,
           issueTracker: { type: "github" },
@@ -59,7 +59,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
         }),
       );
       const linear = yield* management.register(
-        registration({
+        yield* registration({
           displayName: "linear",
           checkoutPath: linearCheckout,
           issueTracker: { type: "linear", teams: ["ENG"] },

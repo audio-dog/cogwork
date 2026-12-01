@@ -10,6 +10,7 @@ import { afterEach, vi } from "vitest";
 import { WorkflowEditor } from "../components/workflow-editor";
 import { WorkflowsList } from "../components/workflows-list";
 import { navigate } from "../testing/router-links";
+import { settle } from "../testing/settle";
 import { openTestWorkingCopies } from "../testing/working-copies";
 import { importReviewMark } from "./workflow-import-review";
 import { type WorkflowClient, WorkflowProvider, workflowProviderValue } from "./workflow-session";
@@ -17,7 +18,6 @@ import {
   buttonNamed,
   catalog,
   disposers,
-  eventually,
   everyRecord,
   everyDocument,
   mountEditor,
@@ -25,6 +25,7 @@ import {
   sessionClient,
   sessionState,
   unmountEditors,
+  until,
   unused,
   workflowDocument,
 } from "./workflow-session-fixtures";
@@ -40,11 +41,6 @@ vi.mock("@tanstack/react-router", (importOriginal) =>
 );
 
 afterEach(unmountEditors);
-
-const settle = (interaction: () => unknown) =>
-  Effect.promise(() => act(() => Promise.resolve(interaction())));
-
-const until = (assertion: () => void | Promise<void>) => Effect.promise(() => eventually(assertion));
 
 const render = (tree: ReactNode) =>
   Effect.sync(() => {

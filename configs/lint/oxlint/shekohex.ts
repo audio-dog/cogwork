@@ -9,7 +9,7 @@ import { defineConfig } from "oxlint";
 const CoreConfig = Schema.fromJsonString(
   Schema.Struct({
     jsPlugins: Schema.Array(Schema.Struct({ name: Schema.String, specifier: Schema.String })),
-    rules: Schema.Record(Schema.String, Schema.String),
+    rules: Schema.Record(Schema.String, Schema.Unknown),
   }),
 );
 
