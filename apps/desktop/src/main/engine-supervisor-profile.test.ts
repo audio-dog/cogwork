@@ -1,27 +1,36 @@
+import { ProcessProfileInput, ProcessProfileResponse } from "@cogwork/process-diagnostics";
 import { assert, describe, it } from "@effect/vitest";
 import { Effect, Fiber, PlatformError } from "effect";
 
 import { EngineSupervisor } from "./engine-supervisor";
-import { FakeChild, options, supervisorTestLayer, yieldUntil } from "./engine-supervisor-fixtures";
+import {
+  FakeChild,
+  options,
+  supervisorTestLayer,
+  SystemErrorReason,
+  yieldUntil,
+} from "./engine-supervisor-fixtures";
 
 describe("EngineSupervisor", () => {
   it.live("captures a live daemon profile through file descriptors", () => {
     const child = new FakeChild();
     child.onSend = (request) =>
-      child.respond({
-        _tag: "ProcessProfileCompleted",
-        requestId: request.requestId,
-        path: "/diagnostics/CPU.1234.cpuprofile",
-      });
+      child.respond(
+        ProcessProfileResponse.cases.ProcessProfileCompleted.make({
+          requestId: request.requestId,
+          path: "/diagnostics/CPU.1234.cpuprofile",
+        }),
+      );
 
     return Effect.gen(function* () {
       const supervisor = yield* EngineSupervisor;
       yield* supervisor.start;
-      const path = yield* supervisor.captureProfile({
-        _tag: "CpuProfile",
-        directory: "/diagnostics",
-        durationMillis: 0,
-      });
+      const path = yield* supervisor.captureProfile(
+        ProcessProfileInput.cases.CpuProfile.make({
+          directory: "/diagnostics",
+          durationMillis: 0,
+        }),
+      );
 
       assert.strictEqual(path, "/diagnostics/CPU.1234.cpuprofile");
       assert.lengthOf(child.messages, 1);
@@ -35,10 +44,11 @@ describe("EngineSupervisor", () => {
       const supervisor = yield* EngineSupervisor;
       yield* supervisor.start;
       const capture = yield* supervisor
-        .captureProfile({
-          _tag: "HeapSnapshot",
-          directory: "/diagnostics",
-        })
+        .captureProfile(
+          ProcessProfileInput.cases.HeapSnapshot.make({
+            directory: "/diagnostics",
+          }),
+        )
         .pipe(Effect.flip, Effect.forkChild({ startImmediately: true }));
       yield* yieldUntil(() => child.messages.length === 1);
       child.stdout.end();
@@ -61,10 +71,11 @@ describe("EngineSupervisor", () => {
       yield* Effect.yieldNow;
 
       const error = yield* supervisor
-        .captureProfile({
-          _tag: "HeapSnapshot",
-          directory: "/diagnostics",
-        })
+        .captureProfile(
+          ProcessProfileInput.cases.HeapSnapshot.make({
+            directory: "/diagnostics",
+          }),
+        )
         .pipe(Effect.flip);
 
       assert.strictEqual(error.operation, "capture daemon profile");
@@ -75,21 +86,23 @@ describe("EngineSupervisor", () => {
   it.live("rejects oversized profile responses", () => {
     const child = new FakeChild();
     child.onSend = (request) =>
-      child.respond({
-        _tag: "ProcessProfileFailed",
-        requestId: request.requestId,
-        message: "x".repeat(16_385),
-      });
+      child.respond(
+        ProcessProfileResponse.cases.ProcessProfileFailed.make({
+          requestId: request.requestId,
+          message: "x".repeat(16_385),
+        }),
+      );
 
     return Effect.gen(function* () {
       const supervisor = yield* EngineSupervisor;
       yield* supervisor.start;
 
       const error = yield* supervisor
-        .captureProfile({
-          _tag: "HeapSnapshot",
-          directory: "/diagnostics",
-        })
+        .captureProfile(
+          ProcessProfileInput.cases.HeapSnapshot.make({
+            directory: "/diagnostics",
+          }),
+        )
         .pipe(Effect.flip);
 
       assert.strictEqual(error.operation, "capture daemon profile");
@@ -102,18 +115,15 @@ describe("EngineSupervisor", () => {
     child.onSend = (request) =>
       Effect.sleep("600 millis").pipe(
         Effect.andThen(
-          child.respond({
-            _tag: "ProcessProfileCompleted",
-            requestId: request.requestId,
-            path: `/diagnostics/${request.requestId}.cpuprofile`,
-          }),
+          child.respond(
+            ProcessProfileResponse.cases.ProcessProfileCompleted.make({
+              requestId: request.requestId,
+              path: `/diagnostics/${request.requestId}.cpuprofile`,
+            }),
+          ),
         ),
       );
-    const input = {
-      _tag: "CpuProfile" as const,
-      directory: "/diagnostics",
-      durationMillis: 0,
-    };
+    const input = ProcessProfileInput.cases.CpuProfile.make({ directory: "/diagnostics", durationMillis: 0 });
 
     return Effect.gen(function* () {
       const supervisor = yield* EngineSupervisor;
@@ -133,22 +143,24 @@ describe("EngineSupervisor", () => {
     const child = new FakeChild();
     child.onSend = () =>
       Effect.fail(
-        PlatformError.systemError({
-          _tag: "Unknown",
-          module: "ChildProcess",
-          method: "send",
-          description: "send failed",
-        }),
+        PlatformError.systemError(
+          SystemErrorReason.Unknown({
+            module: "ChildProcess",
+            method: "send",
+            description: "send failed",
+          }),
+        ),
       );
 
     return Effect.gen(function* () {
       const supervisor = yield* EngineSupervisor;
       yield* supervisor.start;
       const error = yield* supervisor
-        .captureProfile({
-          _tag: "HeapSnapshot",
-          directory: "/diagnostics",
-        })
+        .captureProfile(
+          ProcessProfileInput.cases.HeapSnapshot.make({
+            directory: "/diagnostics",
+          }),
+        )
         .pipe(Effect.flip);
 
       assert.strictEqual(error.cause, "Profile request stream closed");

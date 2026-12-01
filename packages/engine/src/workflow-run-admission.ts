@@ -1,13 +1,16 @@
 import {
+  Cause,
   keyOf,
   LineageId,
   RunPlanWorkContextProse,
+  WorkItemRef,
   type RunId,
   type WorkflowActionPlan,
   type WorkflowOperationElement,
   type WorkflowRecord,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import type { TriggerAdmission } from "./trigger-observation-admission";
@@ -37,7 +40,7 @@ export const actedAdmission = (admission: TriggerAdmission, attempt: RunId): Tri
 });
 
 export const resumedLineageParentOf = (admission: TriggerAdmission, plan: WorkflowActionPlan) =>
-  admission.event.key._tag === "FanOutChild" ? null : plan.attempt;
+  Predicate.isTagged(admission.event.key, "FanOutChild") ? null : plan.attempt;
 
 export const replannedAdmission = (admission: TriggerAdmission, plan: WorkflowActionPlan) => {
   const parent = resumedLineageParentOf(admission, plan);
@@ -58,9 +61,9 @@ export const fanOutAdmission = (
       const parent = keyOf(admission.event.key);
       return {
         event: {
-          key: { _tag: "FanOutChild", parent, run: attempt, position },
+          key: WorkItemRef.cases.FanOutChild.make({ parent, run: attempt, position }),
           revision: `${admission.event.revision}:${attempt}:${position}`,
-          cause: { _tag: "Cogwork", origin: parent, lineage: admission.lineage },
+          cause: Cause.cases.Cogwork.make({ origin: parent, lineage: admission.lineage }),
           atMillis: admission.event.atMillis,
           entry: admission.event.entry,
           workspace: admission.event.workspace,

@@ -16,7 +16,7 @@ const inputSchema = Schema.toStandardJSONSchemaV1(Schema.toStandardSchemaV1(Pull
 const unavailable = (message: string) =>
   new IssueTrackerError({ reason: "unavailable", retryable: false, message });
 
-export const makePullRequestTool = (
+export const make = (
   sourceControl: SourceControlProviderService,
   workspaces: ReadonlyArray<RegisteredWorkspace>,
   recordRead: (workspace: RegisteredWorkspace, pullRequest: PullRequestContext) => Effect.Effect<void> = () =>

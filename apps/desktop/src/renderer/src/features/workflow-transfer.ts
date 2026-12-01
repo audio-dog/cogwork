@@ -1,6 +1,7 @@
 import { WorkflowDocument } from "@cogwork/contracts";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 interface SchemaIssueNode {
@@ -37,21 +38,19 @@ const combineIssues = (left: ImportIssues, right: ImportIssues): ImportIssues =>
   invalid: [...left.invalid, ...right.invalid],
 });
 
-const walkIssue = (issue: SchemaIssueNode, path: ReadonlyArray<PropertyKey>): ImportIssues => {
-  if (issue._tag === "Pointer" && issue.path && issue.issue)
-    return walkIssue(issue.issue, [...path, ...issue.path]);
-  if (issue._tag === "UnexpectedKey") return { ...noImportIssues, unexpected: [fieldName(path)] };
-  if (issue._tag === "MissingKey") return { ...noImportIssues, missing: [fieldName(path)] };
-  if (issue._tag === "InvalidValue" || issue._tag === "InvalidType") {
+const walkIssue = (node: SchemaIssueNode, path: ReadonlyArray<PropertyKey>): ImportIssues => {
+  const { path: pointerPath, issue, issues } = node;
+  if (Predicate.isTagged(node, "Pointer") && pointerPath && issue)
+    return walkIssue(issue, [...path, ...pointerPath]);
+  if (Predicate.isTagged(node, "UnexpectedKey")) return { ...noImportIssues, unexpected: [fieldName(path)] };
+  if (Predicate.isTagged(node, "MissingKey")) return { ...noImportIssues, missing: [fieldName(path)] };
+  if (Predicate.isTagged(node, "InvalidValue") || Predicate.isTagged(node, "InvalidType")) {
     if (path.length === 0) return { ...noImportIssues, invalidJson: true };
     return { ...noImportIssues, invalid: [fieldName(path)] };
   }
-  if (issue.issues)
-    return issue.issues.reduce(
-      (found, child) => combineIssues(found, walkIssue(child, path)),
-      noImportIssues,
-    );
-  if (issue.issue) return walkIssue(issue.issue, path);
+  if (issues)
+    return issues.reduce((found, child) => combineIssues(found, walkIssue(child, path)), noImportIssues);
+  if (issue) return walkIssue(issue, path);
   return noImportIssues;
 };
 

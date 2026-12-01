@@ -133,7 +133,7 @@ const modifiedSinceLowerBound = (
   return Math.max(cursor ?? 0, earliestCatchUp) - providerModifiedSinceGraceMillis;
 };
 
-export const makeTrackerTriggerSource = (
+export const trackerTriggerSourceOf = (
   system: TrackerSystem,
   issueTracker: TrackerReads,
   registry: Effect.Effect<RegistryState>,

@@ -2,7 +2,13 @@ import { assert, describe, it, vi } from "@effect/vitest";
 import { Effect, Logger, PlatformError, SubscriptionRef } from "effect";
 
 import { EngineSupervisor } from "./engine-supervisor";
-import { FakeChild, options, type SpawnChild, supervisorTestLayer } from "./engine-supervisor-fixtures";
+import {
+  FakeChild,
+  options,
+  type SpawnChild,
+  supervisorTestLayer,
+  SystemErrorReason,
+} from "./engine-supervisor-fixtures";
 
 class ShutdownOutputChild extends FakeChild {
   protected override beforeKill() {
@@ -63,11 +69,12 @@ describe("EngineSupervisor", () => {
   });
 
   it.live("finishes cleanup when stopping the child fails", () => {
-    const failure = PlatformError.systemError({
-      module: "ChildProcess",
-      method: "kill",
-      _tag: "Unknown",
-    });
+    const failure = PlatformError.systemError(
+      SystemErrorReason.Unknown({
+        module: "ChildProcess",
+        method: "kill",
+      }),
+    );
     const child = new ShutdownOutputChild(null, failure);
     const entries: unknown[] = [];
     const capture = Logger.make(({ message }) => entries.push(message));

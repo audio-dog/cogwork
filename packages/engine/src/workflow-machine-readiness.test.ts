@@ -1,11 +1,14 @@
 import {
   ConnectionOverview,
+  ConnectionReadiness,
   type ContributionSettingRow,
   defaultControlStore,
   HarnessReadiness,
   IssueTrackerType,
   NeedIdentity,
   PluginContribution,
+  PluginContributionLoad,
+  PrivateWorkspaceOverlayScope,
   WorkspaceConfig,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -37,14 +40,21 @@ const connectionsWith = (linear: "Ready" | "NotReady") =>
           account: "taylorfsteele",
           status: "established",
         },
-        readiness: { _tag: "Ready" },
+        readiness: ConnectionReadiness.cases.Ready.make({}),
       },
       {
         system: "linear",
         connection: { id: "linear/acme", system: "linear", account: "acme", status: "established" },
-        readiness: linear === "Ready" ? { _tag: "Ready" } : { _tag: "NotReady", reason: "Re-connect" },
+        readiness:
+          linear === "Ready"
+            ? ConnectionReadiness.cases.Ready.make({})
+            : ConnectionReadiness.cases.NotReady.make({ reason: "Re-connect" }),
       },
-      { system: "slack", connection: null, readiness: { _tag: "NotReady", reason: "Not connected" } },
+      {
+        system: "slack",
+        connection: null,
+        readiness: ConnectionReadiness.cases.NotReady.make({ reason: "Not connected" }),
+      },
     ],
   });
 
@@ -98,27 +108,34 @@ const pluginContribution = (
   });
 
 const linearServer = (credentialAvailable: boolean) =>
-  pluginContribution("linear", "mcp-server", {
-    _tag: "Loaded",
-    mcpServer: {
-      endpoint: "https://mcp.linear.app",
-      secretEnv: null,
-      tools: { read: [], write: [] },
-      credentialAvailable,
-    },
-  });
+  pluginContribution(
+    "linear",
+    "mcp-server",
+    PluginContributionLoad.cases.Loaded.make({
+      mcpServer: {
+        endpoint: "https://mcp.linear.app",
+        secretEnv: null,
+        tools: { read: [], write: [] },
+        credentialAvailable,
+      },
+    }),
+  );
 
 const pluginContributions = Effect.fn("MachineReadinessTest.pluginContributions")(function* () {
   return [
-    yield* pluginContribution("triage", "skill", { _tag: "Loaded" }),
-    yield* pluginContribution("broken", "skill", { _tag: "Failed", reason: "file is empty" }),
+    yield* pluginContribution("triage", "skill", PluginContributionLoad.cases.Loaded.make({})),
+    yield* pluginContribution(
+      "broken",
+      "skill",
+      PluginContributionLoad.cases.Failed.make({ reason: "file is empty" }),
+    ),
     yield* linearServer(false),
   ];
 });
 
 const browserOverlay = (workspace: string): ContributionSettingRow => ({
   contribution: { id: "local:repo/mcp/browser", kind: "mcp-server" },
-  scope: { _tag: "PrivateWorkspaceOverlay", workspace: WorkspaceId.make(workspace) },
+  scope: PrivateWorkspaceOverlayScope.make({ workspace: WorkspaceId.make(workspace) }),
   enabled: true,
 });
 

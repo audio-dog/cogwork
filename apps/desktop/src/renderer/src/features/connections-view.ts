@@ -1,8 +1,13 @@
-import type { ConnectionItem, ConnectionOverview, ConnectionSystem } from "@cogwork/contracts";
+import {
+  type ConnectionItem,
+  type ConnectionOverview,
+  ConnectionReadiness,
+  type ConnectionSystem,
+} from "@cogwork/contracts";
 
 const workspaceConnectionChoice = (item: ConnectionItem, bindings: readonly string[]) => {
   if (!item.connection) return [];
-  if (item.readiness._tag === "Ready") return [item.connection];
+  if (ConnectionReadiness.guards.Ready(item.readiness)) return [item.connection];
   if (bindings.includes(item.connection.id)) return [item.connection];
   return [];
 };
@@ -25,13 +30,14 @@ export const connectionSystemLabel = (system: ConnectionSystem) => connectionSys
 // caller that shows one shows the other.
 export const connectionStatus = (item: ConnectionItem) => {
   if (!item.connection) return { label: "Not connected", tone: "neutral" } as const;
-  if (item.readiness._tag === "Ready") return { label: "Connected", tone: "positive" } as const;
+  if (ConnectionReadiness.guards.Ready(item.readiness))
+    return { label: "Connected", tone: "positive" } as const;
   return { label: "Needs re-connect", tone: "warning" } as const;
 };
 
 export const connectionAction = (item: ConnectionItem) => {
   if (!item.connection) return "establish";
-  if (item.readiness._tag === "Ready") return "none";
+  if (ConnectionReadiness.guards.Ready(item.readiness)) return "none";
   return "re-connect";
 };
 

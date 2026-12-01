@@ -16,7 +16,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import { IssueTrackerError } from "./issue-tracker";
-import { makeTrackerTriggerSource } from "./tracker-trigger-source";
+import { trackerTriggerSourceOf } from "./tracker-trigger-source";
 import {
   workspaceId,
   registryState,
@@ -68,7 +68,7 @@ describe("Tracker Trigger source", () => {
     "emits a label condition and person comments after the cutoff, reading only its system's workspaces",
     () => {
       const read: Array<WorkspaceId> = [];
-      const source = makeTrackerTriggerSource(
+      const source = trackerTriggerSourceOf(
         "github",
         tracker({
           changed: [item(2, { open: false }), item(1)],
@@ -133,7 +133,7 @@ describe("Tracker Trigger source", () => {
       byLineage: () => Effect.die("unused"),
       origin: () => Effect.succeed(origin),
     } satisfies WorkflowArtifactStoreService;
-    const source = makeTrackerTriggerSource(
+    const source = trackerTriggerSourceOf(
       "github",
       tracker({ labelled: [item(1)] }),
       Effect.succeed(registryState),
@@ -152,7 +152,7 @@ describe("Tracker Trigger source", () => {
     "leaves a provider comment that fails the Work Context checks to the Trigger event decode",
     () => {
       const untrimmed = { ...comment("1", 900, true), author: " maintainer " };
-      const source = makeTrackerTriggerSource(
+      const source = trackerTriggerSourceOf(
         "github",
         {
           ...tracker({ labelled: [item(1)] }),
@@ -174,7 +174,7 @@ describe("Tracker Trigger source", () => {
   it.effect(
     "reads open items with a filtered Trigger's label, so an unblocked item that did not change is seen",
     () => {
-      const source = makeTrackerTriggerSource(
+      const source = trackerTriggerSourceOf(
         "github",
         tracker({ labelled: [item(3), item(4, { labels: ["other"] })] }),
         Effect.succeed(registryState),
@@ -199,7 +199,7 @@ describe("Tracker Trigger source", () => {
 
   it.effect("emits an open item that has a condition label at start, with no modified-since read", () => {
     const changedReads: Array<number> = [];
-    const source = makeTrackerTriggerSource(
+    const source = trackerTriggerSourceOf(
       "github",
       tracker({ labelled: [item(3)], read: (_workspace, since) => changedReads.push(since) }),
       Effect.succeed(registryState),
@@ -223,7 +223,7 @@ describe("Tracker Trigger source", () => {
 
   it.effect("starts the first modified-since read at the earliest catch-up cutoff, less the grace", () => {
     const changedReads: Array<number> = [];
-    const source = makeTrackerTriggerSource(
+    const source = trackerTriggerSourceOf(
       "github",
       tracker({ read: (_workspace, since) => changedReads.push(since) }),
       Effect.succeed(registryState),
@@ -247,7 +247,7 @@ describe("Tracker Trigger source", () => {
 
   it.effect("restarts after a failed read from the cursor of the last successful read", () => {
     const changedReads: Array<number> = [];
-    const source = makeTrackerTriggerSource(
+    const source = trackerTriggerSourceOf(
       "github",
       {
         ...tracker({}),
@@ -282,7 +282,7 @@ describe("Tracker Trigger source", () => {
 
   it.effect("bounds the first read of a Workspace that a restart gives its first subscription", () => {
     const changedReads: Array<number> = [];
-    const source = makeTrackerTriggerSource(
+    const source = trackerTriggerSourceOf(
       "github",
       tracker({ read: (_workspace, since) => changedReads.push(since) }),
       Effect.succeed(registryState),
@@ -308,7 +308,7 @@ describe("Tracker Trigger source", () => {
 
   it.effect("emits again the events of a batch that a restart interrupted", () => {
     const changedReads: Array<number> = [];
-    const source = makeTrackerTriggerSource(
+    const source = trackerTriggerSourceOf(
       "github",
       {
         ...tracker({}),
@@ -340,7 +340,7 @@ describe("Tracker Trigger source", () => {
 
   it.effect("advances the cursor of each team that reads and keeps the cursor of a team that fails", () => {
     const changedReads: Array<Record<string, number>> = [];
-    const source = makeTrackerTriggerSource(
+    const source = trackerTriggerSourceOf(
       "linear",
       {
         ...tracker({}),

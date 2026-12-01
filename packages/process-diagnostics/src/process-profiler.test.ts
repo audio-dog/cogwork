@@ -7,6 +7,7 @@ import {
   makeProcessProfiler,
   type ProcessInspector,
   ProcessProfileError,
+  ProcessProfileInput,
   type ProcessProfilerPlatform,
 } from "./process-profiler";
 
@@ -54,10 +55,11 @@ describe("ProcessProfiler", () => {
   it.effect("streams a heap snapshot to a loadable artifact", () =>
     Effect.gen(function* () {
       const probe = makeProbe();
-      const path = yield* probe.profiler.capture({
-        _tag: "HeapSnapshot",
-        directory: "/diagnostics",
-      });
+      const path = yield* probe.profiler.capture(
+        ProcessProfileInput.cases.HeapSnapshot.make({
+          directory: "/diagnostics",
+        }),
+      );
 
       assert.strictEqual(path, "/diagnostics/Heap.42.1234.heapsnapshot");
       assert.strictEqual(probe.files.get(path), "firstsecond");
@@ -68,11 +70,12 @@ describe("ProcessProfiler", () => {
   it.effect("writes a CPU profile after the requested sample window", () =>
     Effect.gen(function* () {
       const probe = makeProbe();
-      const path = yield* probe.profiler.capture({
-        _tag: "CpuProfile",
-        directory: "/diagnostics",
-        durationMillis: 0,
-      });
+      const path = yield* probe.profiler.capture(
+        ProcessProfileInput.cases.CpuProfile.make({
+          directory: "/diagnostics",
+          durationMillis: 0,
+        }),
+      );
 
       assert.strictEqual(path, "/diagnostics/CPU.42.1234.cpuprofile");
       const profile = yield* Schema.decodeEffect(Schema.fromJsonString(Schema.Unknown))(
@@ -87,11 +90,12 @@ describe("ProcessProfiler", () => {
     Effect.gen(function* () {
       const probe = makeProbe();
       const fiber = yield* probe.profiler
-        .capture({
-          _tag: "CpuProfile",
-          directory: "/diagnostics",
-          durationMillis: 30_000,
-        })
+        .capture(
+          ProcessProfileInput.cases.CpuProfile.make({
+            directory: "/diagnostics",
+            durationMillis: 30_000,
+          }),
+        )
         .pipe(Effect.forkChild);
       yield* Effect.yieldNow;
       yield* Fiber.interrupt(fiber);
@@ -116,10 +120,11 @@ describe("ProcessProfiler", () => {
         ),
       );
       yield* Effect.flip(
-        probe.profiler.capture({
-          _tag: "HeapSnapshot",
-          directory: "/diagnostics",
-        }),
+        probe.profiler.capture(
+          ProcessProfileInput.cases.HeapSnapshot.make({
+            directory: "/diagnostics",
+          }),
+        ),
       );
 
       assert.deepStrictEqual(probe.calls, [

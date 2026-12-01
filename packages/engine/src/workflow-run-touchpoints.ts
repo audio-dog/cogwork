@@ -10,6 +10,7 @@ import {
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Struct from "effect/Struct";
 
 import { Coordination } from "./coordination";
@@ -18,11 +19,7 @@ import { SourceControlProvider } from "./source-control";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { operationKeyOf } from "./workflow-run-admission";
-import {
-  failTouchpoint,
-  makeWorkflowRunPendingPlans,
-  type PendingPlanDependencies,
-} from "./workflow-run-pending-plan";
+import * as PendingPlan from "./workflow-run-pending-plan";
 import { WorktreeManager } from "./worktree";
 import { operationInProgressSummary } from "./worktree-diagnostics";
 
@@ -35,11 +32,11 @@ const waitingReviewTarget = (plan: WorkflowActionPlan) => {
     ({ entry, status }) => entry === "cogwork.wait-for-approval" && status === "pending",
   );
   if (!waiting) return null;
-  return plan.steps.find(({ target }) => target._tag === "NamedPullRequest")?.target ?? null;
+  return plan.steps.find(({ target }) => Predicate.isTagged(target, "NamedPullRequest"))?.target ?? null;
 };
 
-export const makeWorkflowRunTouchpoints = Effect.fn("WorkflowRun.makeTouchpoints")(function* <E, R>(
-  dependencies: PendingPlanDependencies<E, R>,
+export const make = Effect.fn("WorkflowRun.makeTouchpoints")(function* <E, R>(
+  dependencies: PendingPlan.PendingPlanDependencies<E, R>,
 ) {
   const { complete } = dependencies;
   const coordination = yield* Coordination;
@@ -49,7 +46,7 @@ export const makeWorkflowRunTouchpoints = Effect.fn("WorkflowRun.makeTouchpoints
   const sourceControl = Option.getOrNull(yield* Effect.serviceOption(SourceControlProvider));
   const worktrees = Option.getOrNull(yield* Effect.serviceOption(WorktreeManager));
   const { currentPlan, rebuildPlan, recordDecision, finishTouchpointPlan, executeClaimedPlan } =
-    yield* makeWorkflowRunPendingPlans(dependencies);
+    yield* PendingPlan.make(dependencies);
 
   const refreshReviewPlans = Effect.fn("WorkflowRun.refreshReviewPlans")(function* () {
     if (sourceControl === null) return;
@@ -98,16 +95,19 @@ export const makeWorkflowRunTouchpoints = Effect.fn("WorkflowRun.makeTouchpoints
       ({ entry, status }) => entry === "cogwork.wait-for-approval" && status === "pending",
     );
     if (!waiting) {
-      return yield* failTouchpoint("not-awaiting-approval", "The item is not awaiting approval");
+      return yield* PendingPlan.failTouchpoint("not-awaiting-approval", "The item is not awaiting approval");
     }
     if (plan.digest !== payload.digest) {
-      return yield* failTouchpoint("stale-digest", "The plan changed after it was displayed");
+      return yield* PendingPlan.failTouchpoint("stale-digest", "The plan changed after it was displayed");
     }
     const edits = payload.edits ?? {};
     const knownInputs = new Set(Object.keys(plan.inputs));
     const unknownEdit = Object.keys(edits).find((field) => !knownInputs.has(field));
     if (unknownEdit !== undefined) {
-      return yield* failTouchpoint("invalid-edits", `The plan has no editable input ${unknownEdit}`);
+      return yield* PendingPlan.failTouchpoint(
+        "invalid-edits",
+        `The plan has no editable input ${unknownEdit}`,
+      );
     }
     const rebuilt =
       Object.keys(edits).length === 0
@@ -130,7 +130,10 @@ export const makeWorkflowRunTouchpoints = Effect.fn("WorkflowRun.makeTouchpoints
     );
     const latest = yield* coordination.read(admission.event.key);
     if (latest.revision?.observed !== undefined && latest.revision.observed !== approved.revision) {
-      return yield* failTouchpoint("stale-attempt", `Attempt ${approved.attempt} is no longer current`);
+      return yield* PendingPlan.failTouchpoint(
+        "stale-attempt",
+        `Attempt ${approved.attempt} is no longer current`,
+      );
     }
     yield* actionPlans.save(approved);
     yield* recordDecision(approved, "workflow.plan-approved", { digest: approved.digest });
@@ -149,11 +152,14 @@ export const makeWorkflowRunTouchpoints = Effect.fn("WorkflowRun.makeTouchpoints
       ({ entry, status }) => entry === "cogwork.wait-for-approval" && status === "pending",
     );
     if (!waiting) {
-      return yield* failTouchpoint("not-awaiting-approval", "The item is not awaiting approval");
+      return yield* PendingPlan.failTouchpoint("not-awaiting-approval", "The item is not awaiting approval");
     }
     const latest = yield* coordination.read(admission.event.key);
     if (latest.revision?.observed !== undefined && latest.revision.observed !== plan.revision) {
-      return yield* failTouchpoint("stale-attempt", `Attempt ${plan.attempt} is no longer current`);
+      return yield* PendingPlan.failTouchpoint(
+        "stale-attempt",
+        `Attempt ${plan.attempt} is no longer current`,
+      );
     }
     yield* recordDecision(plan, "workflow.plan-rejected", {
       digest: plan.digest,
@@ -179,7 +185,7 @@ export const makeWorkflowRunTouchpoints = Effect.fn("WorkflowRun.makeTouchpoints
       ({ entry, status }) => entry === "cogwork.hand-to-me" && status === "completed",
     );
     if (!handedToPerson) {
-      return yield* failTouchpoint("not-handed-to-you", "The item is not handed to you");
+      return yield* PendingPlan.failTouchpoint("not-handed-to-you", "The item is not handed to you");
     }
     const rebuilt = yield* rebuildPlan(
       plan,
@@ -190,7 +196,10 @@ export const makeWorkflowRunTouchpoints = Effect.fn("WorkflowRun.makeTouchpoints
     );
     const latest = yield* coordination.read(admission.event.key);
     if (latest.revision?.observed !== undefined && latest.revision.observed !== rebuilt.revision) {
-      return yield* failTouchpoint("stale-attempt", `Attempt ${rebuilt.attempt} is no longer current`);
+      return yield* PendingPlan.failTouchpoint(
+        "stale-attempt",
+        `Attempt ${rebuilt.attempt} is no longer current`,
+      );
     }
     const principal = yield* Principal;
     yield* coordination.handBack(payload.item, { by: principal.id });
@@ -217,7 +226,7 @@ export const makeWorkflowRunTouchpoints = Effect.fn("WorkflowRun.makeTouchpoints
       ),
     );
     if (operation === null) return;
-    return yield* failTouchpoint(
+    return yield* PendingPlan.failTouchpoint(
       "worktree-blocked",
       `Hand Back needs the worktree at ${path}: ${operationInProgressSummary(blocked.branch, operation)} Finish or abort it first.`,
     );
@@ -229,9 +238,10 @@ export const makeWorkflowRunTouchpoints = Effect.fn("WorkflowRun.makeTouchpoints
   }) {
     const view = yield* coordination.read(payload.item);
     if (view.park === null) {
-      return yield* failTouchpoint("not-found", "This item is not parked");
+      return yield* PendingPlan.failTouchpoint("not-found", "This item is not parked");
     }
-    if (view.park.reason._tag === "WorktreeBlocked") yield* refuseBlockedWorktree(view.park.reason);
+    if (Predicate.isTagged(view.park.reason, "WorktreeBlocked"))
+      yield* refuseBlockedWorktree(view.park.reason);
     const principal = yield* Principal;
     yield* coordination.handBack(payload.item, { by: principal.id, note: payload.note });
   });

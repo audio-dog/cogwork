@@ -4,9 +4,11 @@ import {
   ProcessProfileResponse,
 } from "@cogwork/process-diagnostics";
 import * as Cause from "effect/Cause";
+import * as Data from "effect/Data";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import type * as Sink from "effect/Sink";
@@ -22,14 +24,12 @@ interface ProfileLineState {
   readonly dropping: boolean;
 }
 
-interface OversizedProfileFrame {
-  readonly _tag: "OversizedProfileFrame";
-}
+class OversizedProfileFrame extends Data.TaggedClass("OversizedProfileFrame") {}
 
 type ProfileFrame = ProcessProfileResponse | OversizedProfileFrame;
 
 const emptyProfileLine: ProfileLineState = { buffer: "", dropping: false };
-const oversizedProfileFrame: OversizedProfileFrame = { _tag: "OversizedProfileFrame" };
+const oversizedProfileFrame = new OversizedProfileFrame();
 
 const appendProfileSegment = (state: ProfileLineState, segment: string): ProfileLineState => {
   if (state.dropping) return state;
@@ -72,7 +72,7 @@ export const collectProfileResponses = (
     Stream.decodeText(),
     Stream.mapAccum(() => emptyProfileLine, decodeProfileChunk),
     Stream.runForEach((frame) => {
-      if (frame._tag === "OversizedProfileFrame") return Deferred.succeed(closed, undefined);
+      if (Predicate.isTagged(frame, "OversizedProfileFrame")) return Deferred.succeed(closed, undefined);
       return Queue.offer(responses, frame);
     }),
     Effect.catch((error) => Effect.logWarning("Engine profile response stream failed", { error })),

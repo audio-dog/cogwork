@@ -25,11 +25,11 @@ import { granolaEntries } from "./granola-source";
 import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
 import { LinearClient } from "./linear/client";
 import type { LinearTeamRef } from "./linear/client-transport";
-import { makeIssueReads } from "./linear/host";
+import { issueReadsOf } from "./linear/host";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { makeScriptedSource } from "./scripted-source";
-import { makeTrackerTriggerSource, trackerTriggerEntries } from "./tracker-trigger-source";
+import { trackerTriggerSourceOf, trackerTriggerEntries } from "./tracker-trigger-source";
 import { make } from "./trigger-observation";
 import {
   coordinationService,
@@ -221,7 +221,7 @@ describe("TriggerObservation", () => {
       yield* TestClock.setTime(864_000_000);
       const changedReads = yield* Ref.make<ReadonlyArray<number>>([]);
       const emptyTracker = yield* makeEmptyIssueTracker;
-      const tracker = makeTrackerTriggerSource(
+      const tracker = trackerTriggerSourceOf(
         "github",
         {
           ...emptyTracker,
@@ -416,9 +416,9 @@ describe("TriggerObservation", () => {
       });
       const auditIssueId = Schema.decodeSync(WorkItemId)("AUD-1");
       return Effect.gen(function* () {
-        const tracker = makeTrackerTriggerSource(
+        const tracker = trackerTriggerSourceOf(
           "linear",
-          makeIssueReads(yield* LinearClient),
+          issueReadsOf(yield* LinearClient),
           Effect.succeed({ workspaces: [linearWorkspace], failures: [] }),
           null,
         );
