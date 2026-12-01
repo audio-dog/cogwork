@@ -10,5 +10,5 @@ export default defineConfig({
     functions: ["cn"],
   },
   sortPackageJson: true,
-  ignorePatterns: ["**/*.gen.ts", "**/*.md", "**/*.yaml", "**/*.yml"],
+  ignorePatterns: ["**/*.gen.ts", "**/*.md", "**/*.yaml", "**/*.yml", "configs/lint/anti-slop/**"],
 });

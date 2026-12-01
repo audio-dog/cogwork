@@ -1,9 +1,14 @@
 import { defineConfig } from "oxlint";
 
+import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
+import effect from "./configs/lint/oxlint/effect.ts";
+import shekohex from "./configs/lint/oxlint/shekohex.ts";
+
 const useEffectMessage =
   "Direct useEffect() calls are not allowed. Refactor to derived state, event handlers, the key prop, or a data-fetching library. See .agents/skills/react-no-use-effect. If you must keep it, suppress inline with a reason.";
 
 export default defineConfig({
+  extends: [effect, antiSlop, shekohex],
   plugins: ["eslint", "typescript", "unicorn", "oxc", "react", "jsx-a11y", "vitest"],
   jsPlugins: ["./configs/lint/oxlint-plugin/index.ts"],
   categories: {
@@ -12,7 +17,22 @@ export default defineConfig({
   options: {
     reportUnusedDisableDirectives: "error",
   },
-  ignorePatterns: ["**/*.gen.ts", "configs/lint/tests/fixtures/**"],
+  ignorePatterns: [
+    "**/*.gen.ts",
+    "configs/lint/tests/fixtures/**",
+    ".agent/**",
+    ".agents/**",
+    ".claude/**",
+    ".codex/**",
+    ".continue/**",
+    ".cursor/**",
+    ".gemini/**",
+    ".opencode/**",
+    ".pi/**",
+    ".roo/**",
+    ".windsurf/**",
+    "configs/lint/anti-slop/**",
+  ],
   rules: {
     "cogwork/no-bare-exit-failure": "error",
     "cogwork/no-effect-step-const-staging": "error",

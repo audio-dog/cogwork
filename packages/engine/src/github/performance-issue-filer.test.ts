@@ -389,6 +389,7 @@ it.effect("retries creation after a transient failure that did not report accept
                   listRequestedReviewers: unexpectedClientCall,
                   requestReview: unexpectedClientCall,
                   editComment: unexpectedClientCall,
+                  deleteComment: unexpectedClientCall,
                   verifyCredential: unexpectedClientCall,
                   getActionsJobLogExcerpt: unexpectedClientCall,
                 } satisfies GitHubClientService;

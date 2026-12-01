@@ -13,6 +13,7 @@ import * as Schedule from "effect/Schedule";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import { ControlStore } from "./control-store";
+import { IssueTracker } from "./issue-tracker";
 import { findWorkspace } from "./registry-lookup";
 import { WorkspaceRegistry } from "./registry-service";
 import { RunCancellation, RunControl, type RunControlService } from "./run-control";
@@ -140,6 +141,18 @@ const cogworkPullRequest = Effect.fn("StartOver.cogworkPullRequest")(function* (
   return openedByCogwork ? { workspace, pullRequest } : null;
 });
 
+const deleteParkNotices = Effect.fn("StartOver.deleteParkNotices")(
+  function* (item: TrackerItem) {
+    if (item._tag !== "Issue") return;
+    const workspace = findWorkspace(yield* (yield* WorkspaceRegistry).state, item.workspace);
+    if (workspace === undefined) return;
+    yield* (yield* IssueTracker).deleteParkNotices(workspace, item.id);
+  },
+  Effect.catchTag("IssueTrackerError", (error) =>
+    Effect.logWarning("Start over did not delete the park notices", { message: error.message }),
+  ),
+);
+
 const previewBranch = Effect.fn("StartOver.previewBranch")(function* (
   item: TrackerItem,
   runs: ReadonlyArray<RunRecord>,
@@ -215,6 +228,7 @@ export const startOver = Effect.fn("Daemon.StartOver")(
       sql.withTransaction,
       store.withWrite,
     );
+    yield* deleteParkNotices(item);
   },
   Effect.catchTags({
     SqlError: (error) => storeFailure(error.message, true),
