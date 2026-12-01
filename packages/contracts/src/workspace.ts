@@ -136,20 +136,20 @@ export const WorkspaceRegistration = WorkspaceRecord.check(assigneeAllowlistFits
 export type WorkspaceRegistration = typeof WorkspaceRegistration.Type;
 export type WorkspaceRegistrationInput = Schema.Codec.Encoded<typeof WorkspaceRegistration>;
 
-export class WorkspaceRegistrationError extends Schema.TaggedError<WorkspaceRegistrationError>()(
-  "WorkspaceRegistrationError",
-  { message: Schema.String },
-) {}
+export class WorkspaceRegistrationError extends Schema.TaggedError<
+  WorkspaceRegistrationError,
+  { readonly brand: unique symbol }
+>()("WorkspaceRegistrationError", { message: Schema.String }) {}
 
-export class WorkspaceRegistryError extends Schema.TaggedError<WorkspaceRegistryError>()(
-  "WorkspaceRegistryError",
-  {
-    reason: Schema.Literals(["not-found", "management-failed"]),
-    workspace: WorkspaceId,
-    operation: Schema.optional(Schema.String),
-    message: Schema.String,
-  },
-) {}
+export class WorkspaceRegistryError extends Schema.TaggedError<
+  WorkspaceRegistryError,
+  { readonly brand: unique symbol }
+>()("WorkspaceRegistryError", {
+  reason: Schema.Literals(["not-found", "management-failed"]),
+  workspace: WorkspaceId,
+  operation: Schema.optional(Schema.String),
+  message: Schema.String,
+}) {}
 
 export const WorkspaceConfig = Schema.Struct({
   id: WorkspaceId,

@@ -16,7 +16,7 @@ export type ConnectionBindingId = typeof ConnectionBindingId.Type;
 export const ConnectionStatus = Schema.Literals(["established", "revoked"]);
 export type ConnectionStatus = typeof ConnectionStatus.Type;
 
-export class Connection extends Schema.Class<Connection>("Connection")({
+export class Connection extends Schema.Class<Connection, { readonly brand: unique symbol }>("Connection")({
   id: ConnectionId,
   system: ConnectionSystem,
   account: TrimmedNonEmptyString,
@@ -75,21 +75,25 @@ export const ConnectionMutationResult = Schema.Struct({
 });
 export type ConnectionMutationResult = typeof ConnectionMutationResult.Type;
 
-export class ConnectionFailure extends Schema.TaggedError<ConnectionFailure>()("ConnectionFailure", {
+export class ConnectionFailure extends Schema.TaggedError<
+  ConnectionFailure,
+  { readonly brand: unique symbol }
+>()("ConnectionFailure", {
   operation: TrimmedNonEmptyString,
   connectionId: Schema.NullOr(ConnectionId),
   message: TrimmedNonEmptyString,
 }) {}
 
-export class ConnectionNotReady extends Schema.TaggedError<ConnectionNotReady>()("ConnectionNotReady", {
+export class ConnectionNotReady extends Schema.TaggedError<
+  ConnectionNotReady,
+  { readonly brand: unique symbol }
+>()("ConnectionNotReady", {
   connectionId: Schema.NullOr(ConnectionId),
   message: TrimmedNonEmptyString,
 }) {}
 
-const decodeConnectionId = Schema.decodeSync(ConnectionId);
-
 export const connectionIdOf = (system: ConnectionSystem, account: string) =>
-  decodeConnectionId(`${system}/${account}`);
+  ConnectionId.make(`${system}/${account}`.trim());
 
 export const connectionSystemOf = (connectionId: string) => {
   const system = connectionId.split("/", 1)[0];

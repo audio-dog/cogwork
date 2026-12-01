@@ -3,6 +3,7 @@ import { Button } from "@cogwork/ui/components/button";
 import { useAtomSet, useAtomValue } from "@effect/atom-react";
 import { RiAlertLine, RiCloseLine, RiRefreshLine } from "@remixicon/react";
 import { Link } from "@tanstack/react-router";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { checkHarnessesAtom, harnessReadinessAtom, workflowAttentionAtom } from "../daemon/atoms";
 import { BoardResult, useBoard } from "../features/activity-session";
@@ -57,12 +58,12 @@ export function HarnessAlerts() {
   const { state } = useWorkflowSession();
   const dismissed = useAtomValue(dismissedHarnessAlertsAtom);
   const board = BoardResult.$is("Success")(boardResult) ? boardResult.board : null;
-  const queriedReadiness = readinessResult._tag === "Success" ? readinessResult.value : null;
+  const queriedReadiness = AsyncResult.isSuccess(readinessResult) ? readinessResult.value : null;
   const alerts = harnessAlerts({
     workflows: state.workflows,
     defaultHarness: state.machine?.defaultHarness ?? null,
     readiness: board?.harnesses ?? queriedReadiness,
-    parks: attentionResult._tag === "Success" ? attentionResult.value.parks : [],
+    parks: AsyncResult.isSuccess(attentionResult) ? attentionResult.value.parks : [],
     dismissed,
   });
   if (alerts.length === 0) return null;

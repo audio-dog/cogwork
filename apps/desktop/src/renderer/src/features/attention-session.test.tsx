@@ -1,16 +1,21 @@
 // @vitest-environment happy-dom
 
 import {
+  ParkReason,
   RunId,
+  WorkflowActionTarget,
   WorkflowAttention,
   WorkflowCatalog,
   WorkflowNotification,
   WorkflowRecord,
   WorkflowTouchpointFailure,
   WorkItemId,
+  WorkItemRef,
+  WorkflowWorkspaceSelection,
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, beforeEach, describe, it, vi } from "@effect/vitest";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { act, useState } from "react";
@@ -26,7 +31,13 @@ const decodeCatalog = Schema.decodeUnknownEffect(WorkflowCatalog);
 const decodeNotifications = Schema.decodeUnknownEffect(Schema.Array(WorkflowNotification));
 const decodeWorkflow = Schema.decodeUnknownEffect(WorkflowRecord);
 
-const item = { _tag: "Issue", workspace: WorkspaceId.make("acme"), id: WorkItemId.make("#817") } as const;
+const ReasonInput = Data.taggedEnum<typeof ParkReason.Encoded>();
+const TargetInput = Data.taggedEnum<typeof WorkflowActionTarget.Encoded>();
+
+const item = WorkItemRef.cases.Issue.make({
+  workspace: WorkspaceId.make("acme"),
+  id: WorkItemId.make("#817"),
+});
 const attempt = RunId.make("run-817");
 const lineage = { root: "issue:acme:%23817", parent: null, hop: 0 };
 const operation = {
@@ -66,11 +77,16 @@ const operation = {
 const workflow = {
   id: "triage",
   principal: "person",
-  workingCopy: { name: "Triage", workspaces: { _tag: "Every" }, triggers: [], operations: [operation] },
+  workingCopy: {
+    name: "Triage",
+    workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
+    triggers: [],
+    operations: [operation],
+  },
   workingRevision: 4,
   publishedCopy: {
     name: "Triage",
-    workspaces: { _tag: "Every" },
+    workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
     triggers: [],
     operations: [operation],
   },
@@ -140,7 +156,7 @@ const plan = {
       entry: "cogwork.wait-for-approval",
       parameters: [],
       inputs: { approval_request: "Run this plan" },
-      target: { _tag: "Cogwork" },
+      target: TargetInput.Cogwork(),
       writeKey: "approval",
       status: "pending",
       failures: 0,
@@ -151,14 +167,13 @@ const plan = {
       entry: "github.comment-this-item",
       parameters: [],
       inputs: { comment: "Original question" },
-      target: {
-        _tag: "CurrentIssue",
+      target: TargetInput.CurrentIssue({
         workspace: "acme",
         app: "github",
-        issueTracker: { type: "github", repo: "taylor/cogwork" },
+        issueTracker: { type: "github" },
         repository: "taylor/cogwork",
         issue: "#817",
-      },
+      }),
       writeKey: "comment",
       status: "pending",
       failures: 0,
@@ -168,7 +183,7 @@ const plan = {
 };
 
 const attentionWith = (
-  reason: Record<string, unknown>,
+  reason: typeof ParkReason.Encoded,
   commands: ReadonlyArray<string>,
   activePlan: unknown = plan,
   summary = "Ready to comment",
@@ -295,18 +310,17 @@ describe("AttentionClientProvider", () => {
               review_body: "Review body",
               review_comments: [{ path: "src/review.ts", line: 12, body: "Check this." }],
             },
-            target: {
-              _tag: "NamedPullRequest",
+            target: TargetInput.NamedPullRequest({
               workspace: "acme",
               app: "github",
-              issueTracker: { type: "github", repo: "taylor/cogwork" },
+              issueTracker: { type: "github" },
               repository: "taylor/cogwork",
               number: 826,
               url: "https://github.com/taylor/cogwork/pull/826",
               headBranch: "review-actions",
               baseBranch: "main",
               headSha: "abc123",
-            },
+            }),
             writeKey: "review",
             status: "pending",
             failures: 0,
@@ -317,7 +331,7 @@ describe("AttentionClientProvider", () => {
       const { container, root } = yield* renderAttention({
         snapshot: yield* snapshot(
           attentionWith(
-            { _tag: "AwaitingApproval", plan: "run-817", digest: "shown-digest", revision: "revision-2" },
+            ReasonInput.AwaitingApproval({ plan: "run-817", digest: "shown-digest", revision: "revision-2" }),
             ["approve", "reject"],
             reviewPlan,
           ),
@@ -347,7 +361,7 @@ describe("AttentionClientProvider", () => {
       const { container, root } = yield* renderAttention({
         snapshot: yield* snapshot(
           attentionWith(
-            { _tag: "AwaitingApproval", plan: "run-817", digest: "shown-digest", revision: "revision-2" },
+            ReasonInput.AwaitingApproval({ plan: "run-817", digest: "shown-digest", revision: "revision-2" }),
             ["approve", "reject", "hand-back"],
           ),
         ),
@@ -380,7 +394,7 @@ describe("AttentionClientProvider", () => {
       const handedPlan = { ...plan, answers: {}, inputs: { comment: "", label: "" }, steps: [] };
       const { container, root } = yield* renderAttention({
         snapshot: yield* snapshot(
-          attentionWith({ _tag: "HandedToYou" }, ["choose-answer", "hand-back"], handedPlan),
+          attentionWith(ReasonInput.HandedToYou(), ["choose-answer", "hand-back"], handedPlan),
         ),
         client: { ...defaultClient(), chooseAnswer },
       });
@@ -416,7 +430,7 @@ describe("AttentionClientProvider", () => {
       const handBack = vi.fn<AttentionClient["handBack"]>();
       const { container, root } = yield* renderAttention({
         snapshot: yield* snapshot(
-          attentionWith({ _tag: "Stuck", summary: "Need a person" }, ["hand-back"], null),
+          attentionWith(ReasonInput.Stuck({ summary: "Need a person" }), ["hand-back"], null),
         ),
         client: { ...defaultClient(), handBack },
       });
@@ -442,14 +456,13 @@ describe("AttentionClientProvider", () => {
       const { container, root } = yield* renderAttention({
         snapshot: yield* snapshot(
           attentionWith(
-            {
-              _tag: "WorktreeBlocked",
+            ReasonInput.WorktreeBlocked({
               reason: "operation-in-progress",
               branch: "947",
               path: "/worktrees/947",
               operation: "merge",
               unmergedPaths: ["src/a.ts", "src/b.ts"],
-            },
+            }),
             ["hand-back"],
             null,
             instruction,
@@ -480,10 +493,16 @@ describe("AttentionClientProvider", () => {
     Effect.gen(function* () {
       const { container, root } = yield* renderAttention({
         snapshot: yield* snapshot(
-          attentionWith({ _tag: "Stuck", summary: "Need a person" }, ["hand-back"], null, "Need a person", {
-            lineage: { ...lineage, parent, hop: 1 },
-            parentRun,
-          }),
+          attentionWith(
+            ReasonInput.Stuck({ summary: "Need a person" }),
+            ["hand-back"],
+            null,
+            "Need a person",
+            {
+              lineage: { ...lineage, parent, hop: 1 },
+              parentRun,
+            },
+          ),
         ),
         client: defaultClient(),
       });
@@ -508,7 +527,7 @@ describe("AttentionClientProvider", () => {
       const dismiss = vi.fn<AttentionClient["dismiss"]>();
       const { container, root } = yield* renderAttention({
         snapshot: yield* snapshot(
-          attentionWith({ _tag: "Stuck", summary: "Need a person" }, ["hand-back"], null),
+          attentionWith(ReasonInput.Stuck({ summary: "Need a person" }), ["hand-back"], null),
           [notification],
         ),
         client: { ...defaultClient(), dismiss },
@@ -531,7 +550,7 @@ describe("AttentionClientProvider", () => {
       const openSettings = vi.fn<() => void>();
       const { container, root } = yield* renderAttention({
         snapshot: yield* snapshot(
-          attentionWith({ _tag: "Stuck", summary: "Need a person" }, ["hand-back"], null),
+          attentionWith(ReasonInput.Stuck({ summary: "Need a person" }), ["hand-back"], null),
         ),
         client: defaultClient(),
         notificationFailure: "Notifications are not allowed",
