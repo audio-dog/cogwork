@@ -1,0 +1,79 @@
+apps/desktop/src/renderer/src/components/attention-rail.test.tsx
+  s_bfbeee77de7834::t_e1188d3f25832b 10
+apps/desktop/src/renderer/src/components/buffered-field.test.tsx
+  s_bfbeee77de7834::t_8e636b5dfd021a 9
+apps/desktop/src/renderer/src/components/open-item-field.test.tsx
+  s_bfbeee77de7834::t_6751e80e7457f4 15
+apps/desktop/src/renderer/src/features/workflow-session-fixtures.tsx
+  s_7d1cde5ea24394::t_38a52c6a9414ea 21,291-301
+apps/desktop/src/renderer/src/features/workflow-session-list.test.tsx
+  s_2bc39f3177e2a7::t_857cb9d1eedbd3 13,28
+apps/desktop/src/renderer/src/features/workflow-session-options.test.tsx
+  s_7d1cde5ea24394::t_dcb17458a3ca7a 9,16,20
+apps/desktop/src/renderer/src/features/workflow-session.test.tsx
+  s_3a5e765e1667e0::t_9fa22f22a28326 3,9,15,19
+apps/desktop/src/renderer/src/testing/settle.ts
+  s_14fce48e482c07::t_3505d24154a5f0 1-5
+configs/lint/oxlint/effect.ts
+  s_bfbeee77de7834::t_81e4006692816b 66
+configs/lint/oxlint/shekohex.ts
+  s_bfbeee77de7834::t_56cb4d508f485d 12
+packages/contracts/src/workflow-operation-result.ts
+  s_3a5e765e1667e0::t_9621ae5491e791 2,115-116,119-120,122-128
+packages/engine/src/workspace-registry-fixtures.ts
+  s_7d1cde5ea24394::t_220b3344a48f0b 1,8,13,16,19
+packages/engine/src/workspace-registry-identity.test.ts
+  s_7d1cde5ea24394::t_8b2fc940284df3 44,61,69,142,166,221
+packages/engine/src/workspace-registry-registration.test.ts
+  s_7d1cde5ea24394::t_3d77f3797d583f 101,161
+packages/engine/src/workspace-registry-repository.test.ts
+  s_7d1cde5ea24394::t_f277f62d72d967 54,62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "14cee1122ebd9d2f8eb9f46c0fd7cdeb9d49fe4d",
+  "prompts": {},
+  "sessions": {
+    "s_14fce48e482c07": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a9e990e3832f1f105",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_2bc39f3177e2a7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a65259c6941914144",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3a5e765e1667e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "52ec0ae3-d133-4af2-a3b6-a170a22120f6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7d1cde5ea24394": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a4fcbace42e14a4a1",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_bfbeee77de7834": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "000d3113-ee7e-4187-b23a-49321f98401e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
