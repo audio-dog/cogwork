@@ -1,0 +1,31 @@
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  s_e4add593c11848::t_e526c5f3308b66 22-23,52
+packages/engine/src/trigger-observation-store.test.ts
+  s_e4add593c11848::t_ba961666c62c41 66,73,77-83,135
+packages/engine/src/trigger-observation-store.ts
+  s_e4add593c11848::t_d7376c4c93985e 37,206-210
+packages/engine/src/workflow-run-admission.test.ts
+  s_e4add593c11848::t_3bf450532297d6 13,49,59
+packages/engine/src/workflow-run-attempts.ts
+  s_e4add593c11848::t_d2b5721e8749b9 332-335
+packages/engine/src/workflow-run-hand-off.test.ts
+  s_e4add593c11848::t_8276c8aafbfbeb 85,114,134-138
+packages/engine/src/workflow-run.ts
+  s_e4add593c11848::t_d8c3f0ac678eb2 169
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bcf12118fc36e9bcaf4fda89dcb9f7a6d2d18c3f",
+  "prompts": {},
+  "sessions": {
+    "s_e4add593c11848": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3d8c30e-e492-4078-9008-31b53088d3ad",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
