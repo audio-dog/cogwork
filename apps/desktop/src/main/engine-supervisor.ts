@@ -19,15 +19,20 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
 import * as Schedule from "effect/Schedule";
-import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
-import type * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 
 import type { EngineStatus } from "../shared/ipc";
 import type { EngineCommand } from "./engine-command";
+import { pipeOutput } from "./engine-supervisor-output";
+import {
+  collectProfileResponses,
+  encodeProfileRequestLine,
+  profileResponseEffect,
+  sendProfileRequests,
+} from "./engine-supervisor-profile";
 import type { DaemonReachabilityError } from "./wait-for-socket";
 
 export interface EngineSupervisorOptions {
@@ -68,71 +73,15 @@ export interface EngineSupervisorService {
 }
 
 export class EngineSupervisor extends Context.Service<EngineSupervisor, EngineSupervisorService>()(
-  "@cogwork/desktop/main/engine-supervisor",
+  "@cogwork/desktop/main/engine-supervisor/EngineSupervisor",
 ) {}
 
 const defaultTerminateTimeout = "5 seconds";
 const defaultForceKillTimeout = "5 seconds";
-const maxOutputLineLength = 16_384;
 const outputDrainTimeout = "250 millis";
 const profileCaptureTimeout = "2 minutes";
 const profileRequestFd = 3;
 const profileResponseFd = 4;
-const decodeProfileResponse = Schema.decodeUnknownOption(ProcessProfileResponse);
-
-const parseJson = (text: string): unknown => {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return undefined;
-  }
-};
-
-interface ProfileLineState {
-  readonly buffer: string;
-  readonly dropping: boolean;
-}
-
-interface OversizedProfileFrame {
-  readonly _tag: "OversizedProfileFrame";
-}
-
-type ProfileFrame = ProcessProfileResponse | OversizedProfileFrame;
-
-const emptyProfileLine: ProfileLineState = { buffer: "", dropping: false };
-const oversizedProfileFrame: OversizedProfileFrame = { _tag: "OversizedProfileFrame" };
-
-const appendProfileSegment = (state: ProfileLineState, segment: string): ProfileLineState => {
-  if (state.dropping) return state;
-  if (state.buffer.length + segment.length > maxOutputLineLength) return { buffer: "", dropping: true };
-  return { buffer: `${state.buffer}${segment}`, dropping: false };
-};
-
-const decodeProfileChunk = (state: ProfileLineState, text: string) => {
-  const segments = text.split("\n");
-  const pending = segments.at(-1) ?? "";
-  const complete = segments.slice(0, -1);
-  const [next, responses] = complete.reduce(
-    ([current, output], segment) => {
-      const line = appendProfileSegment(current, segment);
-      const response = line.dropping
-        ? Option.some<ProfileFrame>(oversizedProfileFrame)
-        : decodeProfileResponse(parseJson(line.buffer.replace(/\r$/, "")));
-      return [emptyProfileLine, Option.isSome(response) ? [...output, response.value] : output] as const;
-    },
-    [state, []] as readonly [ProfileLineState, ReadonlyArray<ProfileFrame>],
-  );
-  return [appendProfileSegment(next, pending), responses] as const;
-};
-
-const profileResponseEffect = (
-  response: ProcessProfileResponse,
-): Effect.Effect<string, ProcessProfileError> =>
-  ProcessProfileResponse.match(response, {
-    ProcessProfileCompleted: ({ path }): Effect.Effect<string, ProcessProfileError> => Effect.succeed(path),
-    ProcessProfileFailed: ({ message }): Effect.Effect<string, ProcessProfileError> =>
-      Effect.fail(ProcessProfileError.make({ operation: "capture daemon profile", cause: message })),
-  });
 
 const isActiveStatus = (status: EngineStatus) =>
   status === "starting" || status === "running" || status === "adopted";
@@ -175,7 +124,7 @@ const releaseChild = (
     yield* Effect.logInfo("Stopping the supervised engine");
     const killed = yield* attemptChildClose(owned, terminateTimeout, forceKillTimeout);
     if (Option.isSome(killed)) return yield* logExpectedClose(killed.value);
-    yield* owned.child.unref;
+    yield* Effect.asVoid(owned.child.unref);
     yield* Effect.logWarning("Engine did not close during shutdown", { code: null });
   }).pipe(
     Effect.annotateLogs({ pid: owned.child.pid }),
@@ -183,86 +132,8 @@ const releaseChild = (
     Effect.ignore,
   );
 
-const logOutputLine = (stream: "stdout" | "stderr", line: string) => {
-  const fields = { line, stream };
-  if (stream === "stdout") return Effect.logInfo("Engine output", fields);
-  return Effect.logWarning("Engine output", fields);
-};
-
-const boundOutputSegment = (lineLength: number, segment: string) => {
-  if (!segment) return [lineLength, []] as const;
-  const available = maxOutputLineLength - lineLength;
-  if (segment.length <= available) return [lineLength + segment.length, [segment]] as const;
-  const remainder = segment.slice(available);
-  const remainderCount = Math.ceil(remainder.length / maxOutputLineLength);
-  const chunks = Array.from({ length: remainderCount }, (_, index) => {
-    const chunk = remainder.slice(index * maxOutputLineLength, (index + 1) * maxOutputLineLength);
-    return index < remainderCount - 1 ? `${chunk}\n` : chunk;
-  });
-  const finalLength = remainder.length % maxOutputLineLength || maxOutputLineLength;
-  return [finalLength, [`${segment.slice(0, available)}\n`, ...chunks]] as const;
-};
-
-const boundOutputChunk = (lineLength: number, text: string) =>
-  text.split(/(\r\n|\r|\n)/).reduce(
-    ([currentLength, output], token) => {
-      if (/^(\r\n|\r|\n)$/.test(token)) return [0, [...output, token]] as const;
-      const [nextLength, chunks] = boundOutputSegment(currentLength, token);
-      return [nextLength, [...output, ...chunks]] as const;
-    },
-    [lineLength, []] as readonly [number, ReadonlyArray<string>],
-  );
-
 const setRunning = (status: SubscriptionRef.SubscriptionRef<EngineStatus>) =>
   Effect.logInfo("Engine is listening on the socket").pipe(Effect.andThen(setStatus(status, "running")));
-
-const pipeOutput = (output: Stream.Stream<Uint8Array, unknown>, stream: "stdout" | "stderr") =>
-  output.pipe(
-    Stream.decodeText(),
-    Stream.mapAccum(() => 0, boundOutputChunk),
-    Stream.splitLines,
-    Stream.runForEach((line) => logOutputLine(stream, line)),
-    Effect.catch((error) => Effect.logWarning("Engine output stream failed", { error, stream })),
-    Effect.catchCauseIf(
-      (cause) => !Cause.hasInterruptsOnly(cause),
-      (cause) => Effect.logError("Engine output stream crashed", { cause, stream }),
-    ),
-  );
-
-const collectProfileResponses = (
-  output: Stream.Stream<Uint8Array, unknown>,
-  responses: Queue.Queue<ProcessProfileResponse>,
-  closed: Deferred.Deferred<void>,
-) =>
-  output.pipe(
-    Stream.decodeText(),
-    Stream.mapAccum(() => emptyProfileLine, decodeProfileChunk),
-    Stream.runForEach((frame) => {
-      if (frame._tag === "OversizedProfileFrame") return Deferred.succeed(closed, undefined);
-      return Queue.offer(responses, frame);
-    }),
-    Effect.catch((error) => Effect.logWarning("Engine profile response stream failed", { error })),
-    Effect.catchCauseIf(
-      (cause) => !Cause.hasInterruptsOnly(cause),
-      (cause) => Effect.logError("Engine profile response stream crashed", { cause }),
-    ),
-    Effect.ensuring(Deferred.succeed(closed, undefined)),
-  );
-
-const sendProfileRequests = (
-  requests: Queue.Queue<Uint8Array>,
-  input: Sink.Sink<void, Uint8Array, never, unknown>,
-  closed: Deferred.Deferred<void>,
-) =>
-  Stream.fromQueue(requests).pipe(
-    Stream.run(input),
-    Effect.catch((error) => Effect.logWarning("Engine profile request stream failed", { error })),
-    Effect.catchCauseIf(
-      (cause) => !Cause.hasInterruptsOnly(cause),
-      (cause) => Effect.logError("Engine profile request stream crashed", { cause }),
-    ),
-    Effect.ensuring(Deferred.succeed(closed, undefined)),
-  );
 
 const spawnEngine = (
   spawner: ChildProcessSpawner.ChildProcessSpawner["Service"],
@@ -341,7 +212,7 @@ const acquireChild = (
   });
 
 const drainOutput = (fibers: ReadonlyArray<Fiber.Fiber<void>>) =>
-  Effect.all(fibers.map(Fiber.join), { concurrency: "unbounded", discard: true }).pipe(
+  Effect.forEach(fibers, (fiber) => Fiber.join(fiber), { concurrency: "unbounded", discard: true }).pipe(
     Effect.timeoutOption(outputDrainTimeout),
     Effect.asVoid,
   );
@@ -363,8 +234,13 @@ function captureChildProfile(
       requestId: ProcessProfileRequestId.make(`${owned.child.pid}:${sequence}`),
       input,
     });
+    const line = yield* encodeProfileRequestLine(request).pipe(
+      Effect.mapError((cause) =>
+        ProcessProfileError.make({ operation: "encode daemon profile request", cause }),
+      ),
+    );
     return yield* Effect.raceFirst(
-      Queue.offer(owned.profileRequests, new TextEncoder().encode(`${JSON.stringify(request)}\n`)).pipe(
+      Queue.offer(owned.profileRequests, new TextEncoder().encode(`${line}\n`)).pipe(
         Effect.andThen(
           Effect.raceFirst(
             Stream.fromQueue(owned.profileResponses).pipe(
