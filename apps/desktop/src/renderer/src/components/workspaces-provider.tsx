@@ -7,7 +7,7 @@ import type {
   WorkspaceUpdate,
 } from "@cogwork/contracts";
 import { useAtom } from "@effect/atom-react";
-import type * as Cause from "effect/Cause";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { createContext, type ReactNode, use, useState } from "react";
 
 import { deregisterWorkspaceAtom, rebindWorkspaceAtom, updateWorkspaceAtom } from "../daemon/atoms";
@@ -54,11 +54,11 @@ export interface WorkspacesValue {
 
 const WorkspacesContext = createContext<WorkspacesValue | null>(null);
 
-const resultError = (result: { readonly _tag: string; readonly cause?: Cause.Cause<unknown> }) =>
-  result._tag === "Failure" && result.cause ? daemonFailureMessage(result.cause) : null;
+const resultError = <A, E>(result: AsyncResult.AsyncResult<A, E>) =>
+  AsyncResult.isFailure(result) ? daemonFailureMessage(result.cause) : null;
 
-const resultValue = <T,>(result: { readonly _tag: string; readonly value?: T }) =>
-  result._tag === "Success" ? (result.value ?? null) : null;
+const resultValue = <A, E>(result: AsyncResult.AsyncResult<A, E>) =>
+  AsyncResult.isSuccess(result) ? (result.value ?? null) : null;
 
 export function useWorkspaces() {
   const value = use(WorkspacesContext);

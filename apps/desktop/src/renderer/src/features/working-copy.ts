@@ -11,6 +11,7 @@ import {
 } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -36,6 +37,7 @@ export class WorkingCopyNotSaved extends Schema.TaggedError<
 >()("WorkingCopyNotSaved", { message: Schema.String }) {}
 
 export type WorkingCopyInput = ReadonlyArray<typeof WorkflowEdit.Encoded>;
+export const WorkflowEditInput = Data.taggedEnum<typeof WorkflowEdit.Encoded>();
 
 export type SaveStatus = "saved" | "not-saved";
 

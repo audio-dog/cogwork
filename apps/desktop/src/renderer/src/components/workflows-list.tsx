@@ -1,4 +1,4 @@
-import type { WorkflowDocument } from "@cogwork/contracts";
+import { type WorkflowDocument, WorkflowWorkspaceSelection } from "@cogwork/contracts";
 import { Alert, AlertDescription, AlertTitle } from "@cogwork/ui/components/alert";
 import { Badge } from "@cogwork/ui/components/badge";
 import { Button } from "@cogwork/ui/components/button";
@@ -31,7 +31,7 @@ import { exportWorkflow, importWorkflow, workflowExportFileName } from "../featu
 
 const blankWorkflowDocument = (): WorkflowDocument => ({
   name: "Untitled Workflow",
-  workspaces: { _tag: "Every" },
+  workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
   triggers: [],
   operations: [newWorkflowOperation([])],
 });

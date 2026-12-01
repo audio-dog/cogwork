@@ -9,7 +9,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/
 import { cn } from "@cogwork/ui/lib/utils";
 import { useAtom, useAtomValue } from "@effect/atom-react";
 import { RiArrowRightLine, RiFileList2Line, RiPulseLine, RiStopCircleLine } from "@remixicon/react";
-import type * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { createContext, type ReactNode, use, useState } from "react";
 
 import { cancelRunAtom, workflowAttentionAtom } from "../daemon/atoms";
@@ -90,7 +90,7 @@ function useItemTab(): ItemTabContextValue {
 
 const mutationStatus = <A, E>(result: AsyncResult.AsyncResult<A, E>, active = true) => ({
   pending: active && result.waiting,
-  error: active && result._tag === "Failure" ? daemonFailureMessage(result.cause) : null,
+  error: active && AsyncResult.isFailure(result) ? daemonFailureMessage(result.cause) : null,
 });
 
 function ItemTabProvider({
@@ -288,7 +288,7 @@ function RunningAffordance({ run }: { run: RunSummary }) {
     actions: { setSubTab },
   } = useItemTab();
   const result = useRunTranscript(run.id);
-  const entries = result._tag === "Success" ? result.value.entries : [];
+  const entries = AsyncResult.isSuccess(result) ? result.value.entries : [];
   const line = statusLine(entries, run.status);
   return (
     <button
@@ -542,7 +542,7 @@ export function ItemTab({ selection }: { selection: ItemSelection & { runId?: Ru
       workspaceLabel={workspaceLabelById(board, selection.workspace)}
       item={subject}
       queueState={
-        attention._tag === "Success"
+        AsyncResult.isSuccess(attention)
           ? queueStateOf(board, attention.value.parks, selection.workspace, selection.workItem)
           : null
       }

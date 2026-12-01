@@ -1,7 +1,8 @@
 import {
-  type ContributionSettingScope,
-  type ContributionSettingUpdate,
+  ContributionSettingUpdate,
   defaultContributionEnabled,
+  PrivateWorkspaceOverlayScope,
+  SettingsProfileScope,
 } from "@cogwork/contracts";
 import { Badge } from "@cogwork/ui/components/badge";
 import { Switch } from "@cogwork/ui/components/switch";
@@ -66,13 +67,9 @@ export function useContribution() {
 }
 
 const contributionSettingScope = (target: ScopeRef | undefined) => {
-  if (target?.kind === "settings-profile")
-    return { _tag: "SettingsProfile" } satisfies ContributionSettingScope;
+  if (target?.kind === "settings-profile") return SettingsProfileScope.make({});
   if (target?.kind !== "private-overlay" || target.workspaceId === undefined) return null;
-  return {
-    _tag: "PrivateWorkspaceOverlay",
-    workspace: target.workspaceId,
-  } satisfies ContributionSettingScope;
+  return PrivateWorkspaceOverlayScope.make({ workspace: target.workspaceId });
 };
 
 const contributionSettingUpdate = (
@@ -83,14 +80,13 @@ const contributionSettingUpdate = (
   if (contribution.kind !== "mcp-server") return null;
   const scope = contributionSettingScope(target);
   if (scope === null) return null;
-  return {
-    _tag: "Set",
+  return ContributionSettingUpdate.cases.Set.make({
     row: {
       contribution: { id: contribution.id, kind: "mcp-server" },
       scope,
       enabled,
     },
-  };
+  });
 };
 
 function ContributionProvider({
