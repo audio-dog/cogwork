@@ -1,11 +1,9 @@
 import { agUiIsFileDiffUnavailableEvent } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
-import * as Data from "effect/Data";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Logger from "effect/Logger";
 import * as Metric from "effect/Metric";
@@ -32,6 +30,8 @@ import {
   openSandbox,
   settleWhileAdvancingClock,
   testProcessSignal,
+  WatchEvent,
+  WatchEvents,
   watcherFailure,
   withExecProbe,
   yieldToHost,
@@ -39,35 +39,12 @@ import {
 import { writeFile } from "./owned-tools";
 import { resolveBaseSha, type WorktreeSandbox } from "./sandbox";
 
+type SpawnedProcess = Awaited<ReturnType<WorktreeSandbox["handle"]["process"]["spawn"]>>;
+
 const WatcherFallbackLog = Schema.Struct({
   message: Schema.Tuple([Schema.String, Schema.Struct({ cause: Schema.String })]),
   annotations: Schema.Struct({ checkout: Schema.String, source: Schema.String }),
 });
-
-type WatcherSignal = FileSystem.WatchEvent | Data.TaggedEnum<{ Fail: {} }>;
-const WatcherSignal = Data.taggedEnum<WatcherSignal>();
-
-class WatcherSignals extends Context.Service<WatcherSignals, Queue.Queue<WatcherSignal>>()(
-  "@cogwork/engine/tools/file-diff-feed-fallback.test/WatcherSignals",
-) {
-  static readonly layer = Layer.effect(WatcherSignals, Queue.unbounded<WatcherSignal>());
-}
-
-function queuedWatcherLayer() {
-  return Layer.effect(
-    FileSystem.FileSystem,
-    Effect.map(WatcherSignals, (signals) =>
-      FileSystem.makeNoop({
-        watch: () =>
-          Stream.fromQueue(signals).pipe(
-            Stream.mapEffect((event) =>
-              WatcherSignal.$is("Fail")(event) ? Effect.fail(watcherFailure()) : Effect.succeed(event),
-            ),
-          ),
-      }),
-    ),
-  ).pipe(Layer.provideMerge(WatcherSignals.layer));
-}
 
 class FeedLogs extends Context.Service<FeedLogs, MutableRef.MutableRef<ReadonlyArray<unknown>>>()(
   "@cogwork/engine/tools/file-diff-feed-fallback.test/FeedLogs",
@@ -111,21 +88,21 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
     Effect.gen(function* () {
       const sandbox = yield* openSandbox();
       const baseSha = yield* resolveBaseSha(sandbox);
-      const watcher = yield* WatcherSignals;
+      const watcher = yield* WatchEvents;
       const fiber = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
         Stream.take(1),
         Stream.runHead,
         Effect.forkChild,
       );
       yield* writeFile(sandbox, { path: "seed.txt", content: "changed before watcher failure\n" });
-      yield* Queue.offer(watcher, WatcherSignal.Fail());
+      yield* Queue.fail(watcher, watcherFailure());
 
       const head = yield* awaitTestEffect(Fiber.join(fiber));
       if (Option.isNone(head)) return assert.fail("fallback produced no diff event");
       const value = yield* decodeDiffValue(head.value.value);
       assert.strictEqual(value.path, "seed.txt");
       assert.include(value.diff, "+changed before watcher failure");
-    }).pipe(Effect.provide(queuedWatcherLayer())),
+    }).pipe(Effect.provide(WatchEvents.watcherLayer)),
   );
 
   it.effect(
@@ -134,21 +111,21 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
       Effect.gen(function* () {
         const original = yield* openSandbox();
         const baseSha = yield* resolveBaseSha(original);
-        const watcher = yield* WatcherSignals;
+        const watcher = yield* WatchEvents;
         const diffFailed = yield* Deferred.make<void>();
         const failNextDiff = MutableRef.make(true);
+        const failDiff = () => {
+          Deferred.doneUnsafe(diffFailed, Effect.void);
+          return Promise.reject(new Error("concurrent native diff failure"));
+        };
         const spawn: WorktreeSandbox["handle"]["process"]["spawn"] = (command, options) =>
-          original.handle.process.spawn(command, options).then((process) => {
-            if (!isGitDiffCommand(command) || !MutableRef.getAndSet(failNextDiff, false)) return process;
-            return {
-              ...process,
-              wait: () =>
-                process.wait().then(() => {
-                  Deferred.doneUnsafe(diffFailed, Effect.void);
-                  return Promise.reject(new Error("concurrent native diff failure"));
-                }),
-            };
-          });
+          original.handle.process
+            .spawn(command, options)
+            .then((process) =>
+              isGitDiffCommand(command) && MutableRef.getAndSet(failNextDiff, false)
+                ? { ...process, wait: () => process.wait().then(failDiff) }
+                : process,
+            );
         const sandbox: WorktreeSandbox = {
           ...original,
           handle: {
@@ -162,17 +139,17 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
           Stream.runHead,
           Effect.forkChild,
         );
-        yield* Queue.offer(watcher, WatcherSignal.Update({ path: "seed.txt" }));
+        yield* Queue.offer(watcher, WatchEvent.Update({ path: "seed.txt" }));
         yield* settleWhileAdvancingClock(Deferred.await(diffFailed));
         yield* yieldToHost();
-        yield* Queue.offer(watcher, WatcherSignal.Fail());
+        yield* Queue.fail(watcher, watcherFailure());
 
         const head = yield* settleWhileAdvancingClock(Fiber.join(fiber));
         if (Option.isNone(head)) return assert.fail("fallback produced no diff event");
         const value = yield* decodeDiffValue(head.value.value);
         assert.strictEqual(value.path, "seed.txt");
         assert.include(value.diff, "+changed before concurrent failure");
-      }).pipe(Effect.provide(queuedWatcherLayer())),
+      }).pipe(Effect.provide(WatchEvents.watcherLayer)),
     10_000,
   );
 
@@ -285,17 +262,17 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
         const calls = yield* ExecCalls;
         const sandbox = yield* withExecProbe(original);
         const stop = yield* Deferred.make<void>();
-        const watcher = yield* WatcherSignals;
+        const watcher = yield* WatchEvents;
         const shipped = yield* Queue.unbounded<ReturnType<typeof fileDiffEvent>>();
         const fiber = yield* watchWorktreeDiffs(sandbox, baseSha, Deferred.await(stop)).pipe(
           Stream.runForEach((event) => Queue.offer(shipped, event)),
           Effect.forkChild,
         );
         yield* writeFile(sandbox, { path: "seed.txt", content: "first change\n" });
-        yield* Queue.offer(watcher, WatcherSignal.Update({ path: "seed.txt" }));
+        yield* Queue.offer(watcher, WatchEvent.Update({ path: "seed.txt" }));
         yield* awaitTestEffect(Queue.take(shipped));
         yield* writeFile(sandbox, { path: "seed.txt", content: "seed\n" });
-        yield* Queue.offer(watcher, WatcherSignal.Fail());
+        yield* Queue.fail(watcher, watcherFailure());
         yield* awaitTestEffect(
           Stream.fromQueue(calls).pipe(
             Stream.filter((command) => command.startsWith("git diff --name-only")),
@@ -311,7 +288,7 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
         const value = yield* decodeDiffValue(repeated.value);
         assert.strictEqual(value.path, "seed.txt");
         assert.include(value.diff, "+first change");
-      }).pipe(Effect.provide(Layer.mergeAll(queuedWatcherLayer(), ExecCalls.layer))),
+      }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer))),
   );
 
   const verifyLateNativeDiffDoesNotWin = (settle: (exitCode: number) => Promise<number>) => {
@@ -320,20 +297,24 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
       const original = yield* openSandbox();
       const baseSha = yield* resolveBaseSha(original);
       const calls = yield* ExecCalls;
-      const watcher = yield* WatcherSignals;
+      const watcher = yield* WatchEvents;
       const diffStarted = yield* Deferred.make<void>();
       const delayNextDiff = MutableRef.make(true);
+      const holdDiff = (process: SpawnedProcess) => {
+        Deferred.doneUnsafe(diffStarted, Effect.void);
+        return {
+          ...process,
+          wait: () => process.wait().then((exitCode) => releaseDiff.promise.then(() => settle(exitCode))),
+        };
+      };
       const spawn: WorktreeSandbox["handle"]["process"]["spawn"] = (command, options) =>
-        original.handle.process.spawn(command, options).then((process) => {
-          if (!isGitDiffCommand(command) || !MutableRef.getAndSet(delayNextDiff, false)) {
-            return process;
-          }
-          Deferred.doneUnsafe(diffStarted, Effect.void);
-          return {
-            ...process,
-            wait: () => process.wait().then((exitCode) => releaseDiff.promise.then(() => settle(exitCode))),
-          };
-        });
+        original.handle.process
+          .spawn(command, options)
+          .then((process) =>
+            isGitDiffCommand(command) && MutableRef.getAndSet(delayNextDiff, false)
+              ? holdDiff(process)
+              : process,
+          );
       const sandbox = yield* withExecProbe({
         ...original,
         handle: {
@@ -348,11 +329,11 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
         Effect.forkChild,
       );
       yield* writeFile(sandbox, { path: "seed.txt", content: "first change\n" });
-      yield* Queue.offer(watcher, WatcherSignal.Update({ path: "seed.txt" }));
+      yield* Queue.offer(watcher, WatchEvent.Update({ path: "seed.txt" }));
       yield* awaitTestEffect(Deferred.await(diffStarted));
       yield* Queue.takeAll(calls);
       yield* writeFile(sandbox, { path: "seed.txt", content: "seed\n" });
-      yield* Queue.offer(watcher, WatcherSignal.Fail());
+      yield* Queue.fail(watcher, watcherFailure());
       yield* awaitTestEffect(
         Stream.fromQueue(calls).pipe(
           Stream.filter((command) => command.startsWith("git diff --name-only")),
@@ -370,8 +351,8 @@ describe("file diff fallback", { timeout: 30_000 }, () => {
       assert.strictEqual(value.path, "seed.txt");
       assert.include(value.diff, "+first change");
     }).pipe(
-      Effect.ensuring(Effect.sync(() => releaseDiff.resolve())),
-      Effect.provide(Layer.mergeAll(queuedWatcherLayer(), ExecCalls.layer)),
+      Effect.onExit(() => Effect.sync(releaseDiff.resolve)),
+      Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer)),
     );
   };
 

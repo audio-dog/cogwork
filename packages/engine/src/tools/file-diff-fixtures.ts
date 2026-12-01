@@ -73,6 +73,23 @@ class ExecCalls extends Context.Service<ExecCalls, Queue.Queue<string>>()(
   static readonly layer = Layer.effect(ExecCalls, Queue.unbounded<string>());
 }
 
+class WatchEvents extends Context.Service<
+  WatchEvents,
+  Queue.Queue<FileSystem.WatchEvent, PlatformError.PlatformError>
+>()("@cogwork/engine/tools/file-diff-fixtures/WatchEvents") {
+  static readonly layer = Layer.effect(
+    WatchEvents,
+    Queue.unbounded<FileSystem.WatchEvent, PlatformError.PlatformError>(),
+  );
+  static readonly watcherLayer = Layer.effect(
+    FileSystem.FileSystem,
+    Effect.map(WatchEvents, (events) => FileSystem.makeNoop({ watch: () => Stream.fromQueue(events) })),
+  ).pipe(Layer.provideMerge(WatchEvents.layer));
+}
+
+const listedWatcherLayer = (events: ReadonlyArray<FileSystem.WatchEvent>) =>
+  FileSystem.layerNoop({ watch: () => Stream.fromIterable(events) });
+
 class HeldListCalls extends Context.Service<HeldListCalls, Queue.Queue<() => void>>()(
   "@cogwork/engine/tools/file-diff-fixtures/HeldListCalls",
 ) {
@@ -263,6 +280,7 @@ export {
   isExternalDiffProbe,
   isGitDiffCommand,
   isGitIgnoreCommand,
+  listedWatcherLayer,
   openSandbox,
   recordAfterProcessConsumerResumes,
   settleDiff,
@@ -271,6 +289,7 @@ export {
   takeAllCalls,
   testProcessSignal,
   WatchEvent,
+  WatchEvents,
   watcherFailure,
   withExecProbe,
   withHeldListCalls,

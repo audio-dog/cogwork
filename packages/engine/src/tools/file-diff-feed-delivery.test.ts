@@ -1,7 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import * as FileSystem from "effect/FileSystem";
+import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
@@ -15,6 +15,7 @@ import {
   openSandbox,
   settleDiff,
   WatchEvent,
+  WatchEvents,
   withExecProbe,
   yieldToHost,
 } from "./file-diff-fixtures";
@@ -28,11 +29,10 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       const baseSha = yield* resolveBaseSha(original);
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const events = yield* Queue.make<FileSystem.WatchEvent>();
+      const events = yield* WatchEvents;
       const fiber = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
         Stream.take(2),
         Stream.runCollect,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
       yield* yieldToHost();
@@ -55,7 +55,7 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       });
       assert.include(values[0].diff, "+first");
       assert.include(values[1].diff, "+second");
-    }).pipe(Effect.provide(ExecCalls.layer)),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer))),
   );
 
   it.effect("does not ship empty diffs when a file returns to baseline", () =>
@@ -64,11 +64,10 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       const baseSha = yield* resolveBaseSha(original);
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const events = yield* Queue.make<FileSystem.WatchEvent>();
+      const events = yield* WatchEvents;
       const shipped = yield* Queue.unbounded<ReturnType<typeof fileDiffEvent>>();
       const fiber = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
         Stream.runForEach((event) => Queue.offer(shipped, event)),
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
       yield* yieldToHost();
@@ -95,7 +94,7 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       });
       assert.isTrue(values.every((value) => value.diff !== ""));
       assert.include(values[1].diff, "+first");
-    }).pipe(Effect.provide(ExecCalls.layer)),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer))),
   );
 
   it.effect("ships a second large diff when the raw diff changes past the cap", () =>
@@ -104,11 +103,10 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       const baseSha = yield* resolveBaseSha(original);
       const calls = yield* ExecCalls;
       const sandbox = yield* withExecProbe(original);
-      const events = yield* Queue.make<FileSystem.WatchEvent>();
+      const events = yield* WatchEvents;
       const fiber = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
         Stream.take(2),
         Stream.runCollect,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
       const sharedPrefix = "a".repeat(fileDiffMaxBytes);
@@ -128,7 +126,7 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
         concurrency: 1,
       });
       assert.isTrue(values.every((value) => value.diff.endsWith(diffTruncationMarker)));
-    }).pipe(Effect.provide(ExecCalls.layer)),
+    }).pipe(Effect.provide(Layer.mergeAll(WatchEvents.watcherLayer, ExecCalls.layer))),
   );
 
   it.effect("caps diff payload bytes and appends a truncation marker", () =>
@@ -144,11 +142,10 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
     Effect.gen(function* () {
       const sandbox = yield* openSandbox();
       const baseSha = yield* resolveBaseSha(sandbox);
-      const events = yield* Queue.make<FileSystem.WatchEvent>();
+      const events = yield* WatchEvents;
       const fiber = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
         Stream.take(1),
         Stream.runHead,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
       yield* writeFile(sandbox, { path: "watched.txt", content: "hello from a tool\n" });
@@ -160,7 +157,7 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       const value = yield* decodeDiffValue(head.value.value);
       assert.strictEqual(value.path, "watched.txt");
       assert.include(value.diff, "+hello from a tool");
-    }),
+    }).pipe(Effect.provide(WatchEvents.watcherLayer)),
   );
 
   it.live("diffs a tracked file the watcher reports after it was removed", () =>
@@ -168,11 +165,10 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       const sandbox = yield* openSandbox();
       const baseSha = yield* resolveBaseSha(sandbox);
       yield* Effect.promise(() => sandbox.handle.fs.remove("seed.txt"));
-      const events = yield* Queue.make<FileSystem.WatchEvent>();
+      const events = yield* WatchEvents;
       const fiber = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
         Stream.take(1),
         Stream.runHead,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
       yield* Queue.offer(events, WatchEvent.Create({ path: "seed.txt" }));
@@ -181,7 +177,7 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       const value = yield* decodeDiffValue(head.value.value);
       assert.strictEqual(value.path, "seed.txt");
       assert.include(value.diff, "-seed");
-    }),
+    }).pipe(Effect.provide(WatchEvents.watcherLayer)),
   );
 
   it.live("keeps streaming when the existence check rejects", () =>
@@ -196,11 +192,10 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       };
       const baseSha = yield* resolveBaseSha(sandbox);
       yield* writeFile(sandbox, { path: "seed.txt", content: "seed changed\n" });
-      const events = yield* Queue.make<FileSystem.WatchEvent>();
+      const events = yield* WatchEvents;
       const fiber = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
         Stream.take(1),
         Stream.runHead,
-        Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromQueue(events) })),
         Effect.forkChild,
       );
       yield* Queue.offer(events, WatchEvent.Update({ path: "seed.txt" }));
@@ -209,6 +204,6 @@ describe("file diff delivery", { timeout: 30_000 }, () => {
       const value = yield* decodeDiffValue(head.value.value);
       assert.strictEqual(value.path, "seed.txt");
       assert.include(value.diff, "+seed changed");
-    }),
+    }).pipe(Effect.provide(WatchEvents.watcherLayer)),
   );
 });
