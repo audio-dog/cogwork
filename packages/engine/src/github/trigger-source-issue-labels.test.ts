@@ -9,7 +9,7 @@ import { IssueTrackerError } from "../issue-tracker";
 import { matchTriggerEvent } from "../trigger-observation-subscriptions";
 import { Recheck, type TriggerSubscription } from "../trigger-source";
 import type { WorkflowArtifactStoreService } from "../workflow-artifact-store";
-import { makeWorkflowOptions } from "../workflow-options";
+import { workflowOptionsOf } from "../workflow-options";
 import { GitHubClient, type GitHubClientService } from "./client";
 import {
   firstIssueId,
@@ -41,7 +41,7 @@ describe("GitHub Trigger sources", () => {
       const source = githubTrackerInstance(client, Effect.succeed(registryState));
       const entry = source.entries.find(({ key }) => key === issueHasLabelKey);
       if (!entry) return assert.fail("missing issue-has-label entry");
-      const options = yield* makeWorkflowOptions(source.options ?? []).list(entry, "label", [workspaceId]);
+      const options = yield* workflowOptionsOf(source.options ?? []).list(entry, "label", [workspaceId]);
 
       assert.deepStrictEqual(options, [
         { value: "needs-triage", name: "needs-triage", listedIn: [workspaceId] },

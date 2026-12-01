@@ -20,7 +20,7 @@ import type { RegisteredWorkspace, RegistryState } from "../projector";
 import { makeTrackerTriggerSource } from "../tracker-trigger-source";
 import { matchTriggerEvent } from "../trigger-observation-subscriptions";
 import { Recheck, type TriggerEvent, type TriggerSubscription } from "../trigger-source";
-import { makeWorkflowOptions } from "../workflow-options";
+import { workflowOptionsOf } from "../workflow-options";
 import { LinearClient, type LinearClientService } from "./client";
 import { makeIssueReads } from "./host";
 
@@ -123,7 +123,7 @@ it.effect("lists the team's Linear labels without reading its issues", () => {
     const source = linearTrackerInstance(client, Effect.succeed(registryState));
     const entry = source.entries.find(({ key }) => key === issueHasLabelKey);
     if (!entry) return assert.fail("missing issue-has-label entry");
-    const options = yield* makeWorkflowOptions(source.options ?? []).list(entry, "label", [workspaceId]);
+    const options = yield* workflowOptionsOf(source.options ?? []).list(entry, "label", [workspaceId]);
 
     assert.deepStrictEqual(options, [
       { value: "state:needs-triage", name: "state:needs-triage", listedIn: [workspaceId] },
