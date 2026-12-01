@@ -1,0 +1,25 @@
+apps/desktop/src/renderer/src/store/right-panel.ts
+  s_13046aed1d2490::t_502060a2cfaaf1 1,4,10-11,72-91,137,148-151
+apps/desktop/src/renderer/src/testing/configuration.tsx
+  s_13046aed1d2490::t_2908a231332373 1,16-18
+configs/lint/areas/d-04.ts
+  s_13046aed1d2490::t_006a5b7b3607df 1-11
+configs/lint/oxlint/anti-slop.ts
+  s_13046aed1d2490::t_8e96114ca5daed 5,61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4f996f73f5b866dae6531fbfe3c2c3fc1d0c49f9",
+  "prompts": {},
+  "sessions": {
+    "s_13046aed1d2490": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e8ecdd73-d983-4a68-80a2-1734ef27b7ce",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
