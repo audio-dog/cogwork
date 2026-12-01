@@ -5,9 +5,11 @@ import {
   type WorkflowRecord,
 } from "@cogwork/contracts";
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Latch from "effect/Latch";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
@@ -15,10 +17,12 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 
 import { WorkingCopyDaemon, WorkingCopyDaemonError } from "../daemon/working-copy-daemon";
 
-type DaemonCall =
-  | { readonly _tag: "edit"; readonly id: WorkflowId; readonly edits: WorkflowEditBatch }
-  | { readonly _tag: "publish"; readonly id: WorkflowId; readonly revision: number }
-  | { readonly _tag: "switchEnabled"; readonly id: WorkflowId; readonly enabled: boolean };
+type DaemonCall = Data.TaggedEnum<{
+  edit: { readonly id: WorkflowId; readonly edits: WorkflowEditBatch };
+  publish: { readonly id: WorkflowId; readonly revision: number };
+  switchEnabled: { readonly id: WorkflowId; readonly enabled: boolean };
+}>;
+const DaemonCall = Data.taggedEnum<DaemonCall>();
 
 export interface MemoryDaemonProbe {
   readonly seed: (record: WorkflowRecord) => Effect.Effect<void>;
@@ -49,7 +53,7 @@ const storedIn = (records: ReadonlyMap<WorkflowId, WorkflowRecord>, id: Workflow
 
 const editedRecord = (record: WorkflowRecord, edits: WorkflowEditBatch) => {
   const applied = applyWorkflowEdits(record.workingCopy, edits);
-  return applied._tag === "Refused"
+  return Predicate.isTagged(applied, "Refused")
     ? Effect.fail(refused("WorkflowEditRefused"))
     : Effect.succeed({ ...record, workingCopy: applied.value, workingRevision: record.workingRevision + 1 });
 };
@@ -99,7 +103,7 @@ export const memoryDaemonLayer = (records: ReadonlyArray<WorkflowRecord>) =>
       const daemon = WorkingCopyDaemon.of({
         edit: (id, edits) =>
           answer(
-            { _tag: "edit", id, edits },
+            DaemonCall.edit({ id, edits }),
             encodeEdits(edits, { onExcessProperty: "error" }).pipe(
               Effect.orDie,
               Effect.andThen(change(id, (record) => editedRecord(record, edits))),
@@ -107,12 +111,12 @@ export const memoryDaemonLayer = (records: ReadonlyArray<WorkflowRecord>) =>
           ),
         publish: (id, revision) =>
           answer(
-            { _tag: "publish", id, revision },
+            DaemonCall.publish({ id, revision }),
             change(id, (record) => publishedRecord(record, revision)),
           ),
         switchEnabled: (id, enabled) =>
           answer(
-            { _tag: "switchEnabled", id, enabled },
+            DaemonCall.switchEnabled({ id, enabled }),
             change(id, (record) => switchedRecord(record, enabled)),
           ),
         changes: SubscriptionRef.changes(store).pipe(
