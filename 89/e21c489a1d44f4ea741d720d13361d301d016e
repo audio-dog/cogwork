@@ -1,0 +1,70 @@
+apps/desktop/src/renderer/src/features/working-copy-provider.tsx
+  h_46518a29d4dd91 45,61,68
+apps/desktop/src/renderer/src/routes/settings/scheduling.tsx
+  h_46518a29d4dd91 11,87
+apps/desktop/src/renderer/src/testing/working-copies.ts
+  h_46518a29d4dd91 8,23
+apps/desktop/src/renderer/src/testing/working-copy-daemon.ts
+  h_46518a29d4dd91 8,12,20-25,56,106,114,119
+configs/lint/areas/c-04.ts
+  h_46518a29d4dd91 1-13
+configs/lint/areas/c-09.ts
+  h_46518a29d4dd91 1-20
+oxlint.config.ts
+  h_46518a29d4dd91 4,9,149,156
+packages/engine/src/github/pull-request-trigger-source.ts
+  h_46518a29d4dd91 20,485
+packages/engine/src/provider-trigger-source.ts
+  h_46518a29d4dd91 298
+packages/engine/src/tracker-trigger-source.test.ts
+  h_46518a29d4dd91 2,9,85,102,109,124,147,193-195,217-219
+packages/engine/src/tracker-trigger-source.ts
+  h_46518a29d4dd91 2,4,7,37,83,86,147,221,251,366,381
+packages/engine/src/trigger-observation-assignees.ts
+  h_46518a29d4dd91 3,5,28,31,72,86,134-139
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  h_46518a29d4dd91 14-21,58
+packages/engine/src/trigger-observation-eligible.test.ts
+  h_46518a29d4dd91 31,88,119,168,239,341
+packages/engine/src/trigger-observation-fixtures.ts
+  h_46518a29d4dd91 16,35,41,52-53,194
+packages/engine/src/trigger-observation-recheck.test.ts
+  h_46518a29d4dd91 24,62
+packages/engine/src/trigger-observation-sources.test.ts
+  h_46518a29d4dd91 51,67,194,256,294,333
+packages/engine/src/trigger-observation-sweep.test.ts
+  h_46518a29d4dd91 43,249,315,366
+packages/engine/src/trigger-observation-sweep.ts
+  h_46518a29d4dd91 2,4,43-47,193-194
+packages/engine/src/trigger-observation-waiting.test.ts
+  h_46518a29d4dd91 23,49
+packages/engine/src/trigger-observation.test.ts
+  h_46518a29d4dd91 1-9,42,50,70,89,113,121,131,134,177,190,237,248,297,314,317,319,323-325,332,364,376,379,388,408
+packages/engine/src/trigger-observation.ts
+  h_46518a29d4dd91 5,10,18,41,54,88,98-102,106-107,160-161,371,494-496
+packages/engine/src/trigger-source.ts
+  h_46518a29d4dd91 6,164
+packages/engine/src/workflow-action-plan-parking.test.ts
+  h_46518a29d4dd91 2,16,52,69,127-129,265-271
+packages/engine/src/workflow-action-plan-pull-requests.test.ts
+  h_46518a29d4dd91 8,25-29,90,144-146,208,261,299,407
+packages/engine/src/workflow-action-plan-slack.test.ts
+  h_46518a29d4dd91 1-8,12,65,87-92,96-99,207-210,232
+packages/engine/src/workflow-action-plan.ts
+  h_46518a29d4dd91 5,19,22,25-26,90-92,110,251-262,294,299-302,305,312,315,320,322-326,333,338,342,345,367-368,395,404-408,411,414-416,425,427-428,439-440,444
+packages/engine/src/workflow-actions-cogwork.ts
+  h_46518a29d4dd91 4,41
+packages/engine/src/workflow-actions-issue.test.ts
+  h_46518a29d4dd91 2,7,12,14,66,72,169,228-235,238,253,291-299
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "89e21c489a1d44f4ea741d720d13361d301d016e",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
