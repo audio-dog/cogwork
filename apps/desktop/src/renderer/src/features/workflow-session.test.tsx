@@ -31,19 +31,17 @@ afterEach(unmountEditors);
 
 const mount = (workflow: WorkflowRecord, options?: Parameters<typeof mountEditor>[1]) =>
   Effect.promise(() => mountEditor(workflow, options)).pipe(
-    Effect.map(({ container, root, daemon }) => ({
-      container,
-      root,
-      daemon,
+    Effect.map((mounted) => ({
+      ...mounted,
       probe: <A, E>(use: (probe: MemoryDaemonProbe) => Effect.Effect<A, E>) =>
-        Effect.promise(() => daemon(use)),
+        Effect.promise(() => mounted.daemon(use)),
     })),
   );
 
 const settle = (interaction: () => unknown) =>
   Effect.promise(() => act(() => Promise.resolve(interaction())));
 
-const typed = (input: HTMLInputElement, text: string) => Effect.promise(() => typeInto(input, text));
+const typeText = (input: HTMLInputElement, text: string) => Effect.promise(() => typeInto(input, text));
 
 const until = (assertion: () => void | Promise<void>) => Effect.promise(() => eventually(assertion));
 
@@ -55,7 +53,7 @@ describe("WorkflowEditor", () => {
       if (!input) throw new Error("Workflow name input did not render");
 
       input.focus();
-      yield* typed(input, "Triage ");
+      yield* typeText(input, "Triage ");
       yield* settle(() => input.blur());
       yield* until(() => assert.strictEqual(input.value, "Triage"));
       const save = buttonNamed(container, "Save");
@@ -87,13 +85,13 @@ describe("WorkflowEditor", () => {
       if (!input) throw new Error("Outcome name input did not render");
 
       input.focus();
-      yield* typed(input, "");
+      yield* typeText(input, "");
       yield* pause();
       assert.strictEqual(input.value, "");
-      yield* typed(input, "ready ");
+      yield* typeText(input, "ready ");
       yield* pause();
       assert.strictEqual(input.value, "ready ");
-      yield* typed(input, "ready for agent ");
+      yield* typeText(input, "ready for agent ");
       yield* settle(() => input.blur());
       yield* pause();
 
@@ -192,7 +190,7 @@ describe("WorkflowEditor", () => {
       if (!input) throw new Error("Workflow name input did not render");
 
       input.focus();
-      yield* typed(input, "Changed");
+      yield* typeText(input, "Changed");
       yield* settle(() => input.blur());
 
       yield* until(() => assert.strictEqual(buttonNamed(container, "Save")?.disabled, false));
@@ -237,7 +235,7 @@ describe("WorkflowEditor", () => {
       const input = container.querySelector<HTMLInputElement>('input[aria-label="Workflow name"]');
       if (!input) throw new Error("Workflow name input did not render");
       input.focus();
-      yield* typed(input, "Changed");
+      yield* typeText(input, "Changed");
       yield* settle(() => input.blur());
 
       yield* probe((current) => current.seed({ ...everyRecord, enabled: true }));
