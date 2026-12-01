@@ -1,0 +1,19 @@
+packages/engine/src/plugin.test.ts
+  s_cca9be7b8bcbf8::t_bf47f4027c5319 258-260
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fce2afe998542a669f12e157f437d5192e2442a8",
+  "prompts": {},
+  "sessions": {
+    "s_cca9be7b8bcbf8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a7b878f8f7966fe31",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
