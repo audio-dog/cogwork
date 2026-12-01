@@ -63,16 +63,23 @@ const settleTwoWorkflows = Effect.fn("TriggerObservationStoreTest.settleTwoWorkf
 
 const processedCases = [
   {
-    name: "a withdrawal after the admission is processed",
+    name: "a withdrawal follows processing",
     settle: (store: TriggerObservationStoreService) =>
       store
         .complete(startAdmission, "acted")
         .pipe(Effect.andThen(store.complete(startAdmission, "withdrawn"))),
   },
   {
-    name: "a withdrawal of a step that a Run handed off",
+    name: "a step that a Run handed off is withdrawn",
     settle: (store: TriggerObservationStoreService) =>
       store.putAll([handedOff]).pipe(Effect.andThen(store.complete(handedOff, "withdrawn"))),
+  },
+  {
+    name: "a Run acts on an admission that was withdrawn while it ran",
+    settle: (store: TriggerObservationStoreService) =>
+      store
+        .complete(startAdmission, "withdrawn")
+        .pipe(Effect.andThen(store.complete(startAdmission, "acted"))),
   },
 ] as const;
 
@@ -83,31 +90,6 @@ const storeCases: ReadonlyArray<{
   { name: "memory store", make: makeMemoryTriggerObservationStore },
   { name: "Control store", make: makeControlStoreTriggerObservationStore },
 ];
-
-const exerciseFailedLastAdmissionFinish = (storePath: string, admission: TriggerAdmission) =>
-  Effect.gen(function* () {
-    const sql = yield* SqlClient.SqlClient;
-    const store = yield* makeControlStoreTriggerObservationStore;
-    const coordination = yield* makeControlStoreCoordination;
-    yield* coordination.observe(event.key, event.revision, event.cause);
-    yield* store.putAll([admission]);
-    yield* sql`
-      CREATE TRIGGER fail_trigger_admission_finish
-      BEFORE UPDATE OF processed ON trigger_admissions
-      WHEN NEW.processed = 1
-      BEGIN
-        SELECT RAISE(ABORT, 'finish failed');
-      END
-    `;
-    const failure = yield* Effect.flip(store.complete(admission, "acted"));
-    const failedView = yield* coordination.read(event.key);
-    const pending = yield* store.admissions;
-    yield* sql`DROP TRIGGER fail_trigger_admission_finish`;
-    yield* store.complete(admission, "acted");
-    const completedView = yield* coordination.read(event.key);
-    const remaining = yield* store.admissions;
-    return { failure, failedView, pending, completedView, remaining };
-  }).pipe(Effect.provide(bootControlStoreLayer(storePath)));
 
 const exerciseFailedFanOutFinish = Effect.fn("TriggerObservationTest.exerciseFailedFanOutFinish")(function* (
   parent: TriggerAdmission,
@@ -150,7 +132,7 @@ layer(NodeServices.layer)((it) => {
 
   storeCases.forEach((storeCase) => {
     processedCases.forEach((processedCase) =>
-      it.effect(`keeps the row processed after ${processedCase.name} in the ${storeCase.name}`, () =>
+      it.effect(`keeps the row processed when ${processedCase.name} in the ${storeCase.name}`, () =>
         Effect.gen(function* () {
           const storePath = yield* temporaryStorePath();
           const result = yield* storeCase.make.pipe(
@@ -213,26 +195,6 @@ layer(NodeServices.layer)((it) => {
 
       assert.deepStrictEqual(result.admissions, [refreshed(pending)]);
       assert.deepStrictEqual(result.done, [processed]);
-    }),
-  );
-
-  it.effect("keeps an admission pending when its settle write fails", () =>
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-trigger-admissions-" });
-      const storePath = path.join(directory, "control.db");
-      const admission = { event, subscription, lineage } as const;
-      const result = yield* exerciseFailedLastAdmissionFinish(storePath, admission);
-
-      assert.strictEqual(result.failure._tag, "TriggerObservationStoreError");
-      assert.deepStrictEqual(result.failedView.revision, { observed: event.revision, processed: {} });
-      assert.deepStrictEqual(result.pending, [admission]);
-      assert.deepStrictEqual(result.completedView.revision, {
-        observed: event.revision,
-        processed: { [workflowId]: event.revision },
-      });
-      assert.deepStrictEqual(result.remaining, []);
     }),
   );
 

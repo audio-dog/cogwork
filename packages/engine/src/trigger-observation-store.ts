@@ -34,7 +34,7 @@ interface StoredAdmission {
   readonly payload: string;
 }
 
-export type AdmissionOutcome = "acted" | "withdrawn";
+type AdmissionOutcome = "acted" | "withdrawn";
 
 export interface TriggerObservationStoreService {
   readonly admissions: Effect.Effect<ReadonlyArray<TriggerAdmission>, TriggerObservationStoreError>;
@@ -183,7 +183,6 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
                 )
                 ON CONFLICT (work_item, revision, workflow, trigger)
                 DO UPDATE SET payload = excluded.payload
-                WHERE trigger_admissions.processed = 0
               `.pipe(
           Effect.andThen(sql`
                   UPDATE trigger_subscription_checkpoints
@@ -204,7 +203,11 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
       sql`trigger = ${admission.subscription.trigger}`,
     ]);
   const processStatements = (admission: TriggerAdmission) =>
-    sql`UPDATE trigger_admissions SET processed = 1 WHERE ${admissionRow(admission)}`.pipe(
+    sql`
+      INSERT INTO trigger_admissions (work_item, revision, payload, processed)
+      VALUES (${keyOf(admission.event.key)}, ${admission.event.revision}, ${encodeAdmission(admission)}, 1)
+      ON CONFLICT (work_item, revision, workflow, trigger) DO UPDATE SET processed = 1
+    `.pipe(
       Effect.andThen(sql`
         DELETE FROM trigger_admissions
         WHERE work_item = ${keyOf(admission.event.key)}

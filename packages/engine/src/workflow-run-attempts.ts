@@ -180,10 +180,6 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
     yield* observationStore.complete(admission, "acted");
   });
 
-  const withdraw = Effect.fn("WorkflowRun.withdraw")(function* (admission: TriggerAdmission) {
-    yield* observationStore.complete(admission, "withdrawn");
-  });
-
   const parkCappedLineage = Effect.fn("WorkflowRun.parkCappedLineage")(function* (
     admission: TriggerAdmission,
     key: ReturnType<typeof operationKeyOf>,
@@ -333,7 +329,10 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
       HandOff: ({ node }) => Effect.succeed(handOffAdmission(admission, node, lineageParent)),
       Retry: () => Effect.succeed("retry" as const),
       Replan: () => Effect.succeed(actedAdmission(admission, lineageParent)),
-      Park: () => Effect.succeed("completed" as const),
+      Park: () =>
+        observationStore
+          .putAll([actedAdmission(admission, lineageParent)])
+          .pipe(Effect.map(() => "completed" as const)),
       Exhaust: ({ park }) => parkClaimed(admission, work, park),
       ParkStuck: ({ park }) => parkClaimed(admission, work, park),
       FanOut: ({ children }) =>
@@ -423,7 +422,6 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
     settleClaimed,
     claimItem,
     complete,
-    withdraw,
     parkCappedLineage,
     skipNoLongerMatching,
     rejectPlan,

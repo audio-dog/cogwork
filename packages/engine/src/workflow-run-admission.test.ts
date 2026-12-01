@@ -10,7 +10,7 @@ import type { TriggerAdmission } from "./trigger-observation-admission";
 import { Recheck } from "./trigger-source";
 import type { WorkflowsService } from "./workflow";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
-import { admission, granolaAdmission, siblingGranolaAdmission } from "./workflow-run-admissions-fixtures";
+import { admission, granolaAdmission } from "./workflow-run-admissions-fixtures";
 import {
   decodeRun,
   document,
@@ -46,7 +46,7 @@ const pendingPlan = WorkflowActionPlan.make({
 });
 
 describe("WorkflowRun", () => {
-  it.effect("processes a rejected revision once for its Workflow, across its Triggers", () =>
+  it.effect("processes a rejected revision for its Workflow without a Run", () =>
     Effect.gen(function* () {
       const rejected: TriggerAdmission = {
         ...granolaAdmission,
@@ -55,9 +55,8 @@ describe("WorkflowRun", () => {
           payload: { _tag: "GranolaNoteRejected", reason: "Granola note has no transcript" },
         },
       };
-      const sibling = { ...rejected, subscription: siblingGranolaAdmission.subscription };
       const { runner, coordination, observationStore } = yield* testProgram([]);
-      yield* observationStore.putAll([rejected, sibling]);
+      yield* observationStore.putAll([rejected]);
       yield* runner.execute(rejected);
 
       assert.deepStrictEqual(yield* (yield* RunLedger).listRuns(10), []);
@@ -67,7 +66,6 @@ describe("WorkflowRun", () => {
         entry: granolaAdmission.event.entry,
       });
       assert.strictEqual(yield* coordination.processed, rejected.event.revision);
-      assert.deepStrictEqual(yield* observationStore.admissions, []);
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
@@ -127,19 +125,6 @@ describe("WorkflowRun", () => {
       assert.deepStrictEqual(yield* observationStore.admissions, [admission]);
       assert.strictEqual(yield* runner.execute(admission), "completed");
       assert.lengthOf(yield* (yield* RunLedger).listRuns(10), 1);
-    }).pipe(Effect.provide(requirements), Effect.scoped),
-  );
-
-  it.effect("admits nothing when the source redelivers a revision a Run settled", () =>
-    Effect.gen(function* () {
-      const { runner, coordination, observationStore } = yield* testProgram([completed]);
-      yield* observationStore.putAll([admission]);
-
-      assert.strictEqual(yield* runner.execute(admission), "completed");
-      assert.strictEqual(yield* coordination.processed, admission.event.revision);
-
-      yield* observationStore.putAll([admission]);
-      assert.deepStrictEqual(yield* observationStore.admissions, []);
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 

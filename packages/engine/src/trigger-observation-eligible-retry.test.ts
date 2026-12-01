@@ -19,6 +19,8 @@ import { Workflows } from "./workflow";
 describe("TriggerObservation", () => {
   it.effect("offers a failed admission again only after the retry delay", () =>
     Effect.gen(function* () {
+      const store = yield* makeMemoryTriggerObservationStore;
+      yield* store.putAll([{ event, subscription, lineage }]);
       const failedAttempt = AttemptRecord.make({
         operation: { workflow: subscription.workflow, operation: subscription.operation },
         outcome: "failed",
@@ -45,12 +47,9 @@ describe("TriggerObservation", () => {
         handBack: unused,
         observe: unused,
       };
-      const coordination = makeCoordination(authority, authority);
-      const store = yield* makeMemoryTriggerObservationStore;
-      yield* store.putAll([{ event, subscription, lineage }]);
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true)))),
-        Effect.provideService(Coordination, coordination),
+        Effect.provideService(Coordination, makeCoordination(authority, authority)),
         Effect.provideService(TriggerSources, []),
         Effect.provideService(TriggerObservationStore, store),
         Effect.provideService(DaemonEventBus, yield* makeDaemonEventBus),

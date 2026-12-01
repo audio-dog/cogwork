@@ -85,7 +85,6 @@ export const make = Effect.gen(function* () {
     settleClaimed,
     claimItem,
     complete,
-    withdraw,
     parkCappedLineage,
     skipNoLongerMatching,
     rejectPlan,
@@ -167,7 +166,7 @@ export const make = Effect.gen(function* () {
     const record = yield* workflows.get({ id: admission.subscription.workflow });
     const startable = startableOperation(record, admission, operationId);
     if (startable === null) {
-      yield* withdraw(admission);
+      yield* observationStore.complete(admission, "withdrawn");
       return "skipped" as const;
     }
     const { document, operation } = startable;
