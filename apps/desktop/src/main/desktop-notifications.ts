@@ -1,3 +1,5 @@
+import { Effect } from "effect";
+
 import {
   type DesktopNotificationRequest,
   type DesktopNotificationStatus,
@@ -63,11 +65,15 @@ export const attentionFocusFromUrl = (value: string) => {
 
 export const notificationIdFromActivation = (value: string) => new URLSearchParams(value).get("tag") ?? value;
 
-export const createDesktopNotifications = (deps: DesktopNotificationDeps) => {
+const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
+
+export const createDesktopNotifications = Effect.fn("DesktopNotifications.make")(function* (
+  deps: DesktopNotificationDeps,
+) {
+  const context = yield* Effect.context();
   const state: {
     enabled: boolean;
     supported: boolean;
-    enablePromise: Promise<DesktopNotificationStatus> | null;
     status: DesktopNotificationStatus;
     live: Map<string, DesktopNotificationHandle>;
     knownItems: ReadonlyMap<string, string>;
@@ -77,7 +83,6 @@ export const createDesktopNotifications = (deps: DesktopNotificationDeps) => {
   } = {
     enabled: false,
     supported: false,
-    enablePromise: null,
     status: inactiveStatus,
     live: new Map(),
     knownItems: new Map(),
@@ -122,35 +127,41 @@ export const createDesktopNotifications = (deps: DesktopNotificationDeps) => {
     state.live.set(notification.id, notification);
   };
 
-  const enableOnce = async () => {
-    state.enabled = true;
-    if (!deps.isSupported()) return fail("OS notifications are not supported on this system");
-    state.supported = true;
-    try {
-      deps.registerActivation(requestNavigation);
-      const history = await deps.getHistory();
-      history.filter(({ id }) => validId(id)).forEach(attach);
-      const status = publishStatus(readyStatus);
-      flushNavigation();
-      return status;
-    } catch (error) {
-      return fail(error instanceof Error ? error.message : String(error));
-    }
+  const restoreHistory = (history: readonly DesktopNotificationHandle[]) => {
+    history.filter(({ id }) => validId(id)).forEach(attach);
+    const status = publishStatus(readyStatus);
+    flushNavigation();
+    return status;
   };
 
-  const enable = () => {
-    state.enablePromise ??= enableOnce();
-    return state.enablePromise;
-  };
+  const enable = yield* Effect.cached(
+    Effect.gen(function* () {
+      state.enabled = true;
+      if (!deps.isSupported()) return fail("OS notifications are not supported on this system");
+      state.supported = true;
+      return yield* Effect.tryPromise({
+        try: () => {
+          deps.registerActivation(requestNavigation);
+          return deps.getHistory();
+        },
+        catch: errorMessage,
+      }).pipe(
+        Effect.flatMap((history) => Effect.try({ try: () => restoreHistory(history), catch: errorMessage })),
+        Effect.catch((message) => Effect.sync(() => fail(message))),
+      );
+    }),
+  );
 
-  const sync = async (requests: readonly DesktopNotificationRequest[]) => {
+  const sync = Effect.fn("DesktopNotifications.sync")(function* (
+    requests: readonly DesktopNotificationRequest[],
+  ) {
     const validRequests = normalizedRequests(requests);
     const knownItems = new Map(validRequests.map(({ id, focus }) => [id, focus]));
     state.knownItems = knownItems;
     state.hasReadModel = true;
     flushNavigation();
     if (!state.enabled) return state.status;
-    await state.enablePromise;
+    yield* enable;
     if (!state.supported) return state.status;
     [...state.live.entries()]
       .filter(([id]) => !knownItems.has(id))
@@ -169,7 +180,7 @@ export const createDesktopNotifications = (deps: DesktopNotificationDeps) => {
         notification.show();
       });
     return state.status;
-  };
+  });
 
   const openUrl = (url: string) => {
     deps.showWindow();
@@ -195,14 +206,14 @@ export const createDesktopNotifications = (deps: DesktopNotificationDeps) => {
   };
 
   return {
-    enable,
-    sync,
+    enable: () => Effect.runPromiseWith(context)(enable),
+    sync: (requests: readonly DesktopNotificationRequest[]) => Effect.runPromiseWith(context)(sync(requests)),
     openUrl,
     takeNavigation,
     getStatus: () => state.status,
     openSettings: deps.openSettings,
     closeAll,
   } as const;
-};
+});
 
-export type DesktopNotifications = ReturnType<typeof createDesktopNotifications>;
+export type DesktopNotifications = Effect.Success<ReturnType<typeof createDesktopNotifications>>;
