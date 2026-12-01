@@ -6,6 +6,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Stream from "effect/Stream";
+import * as Struct from "effect/Struct";
 import { TestClock } from "effect/testing";
 
 import { cursorRunner } from "./harness";
@@ -120,7 +121,7 @@ describe("Cursor Harness registry", { timeout: 30_000 }, () => {
       const base = request("/tmp");
       const invalid = {
         ...base,
-        plan: new RunPlan({ ...base.plan, middleware: [] }),
+        plan: new RunPlan(Struct.assign(base.plan, { middleware: [] })),
       } satisfies Harness.HarnessRequest;
       const runner = cursorRunner({ name: cursorName });
 

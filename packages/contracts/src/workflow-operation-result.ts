@@ -116,18 +116,17 @@ export const matchWorkflowTransitions = (
     transitionMatches(
       transition,
       Object.entries(answers).map(([question, choice]) => ({
-        question: Schema.decodeSync(WorkflowNodeId)(question),
-        choice: Schema.decodeSync(WorkflowNodeId)(choice),
+        question: WorkflowNodeId.make(question),
+        choice: WorkflowNodeId.make(choice),
       })),
     ),
   );
 
 export const transitionKey = (transition: Pick<WorkflowTransition, "when">) =>
-  JSON.stringify(
-    [...transition.when]
-      .sort((left, right) => left.question.localeCompare(right.question))
-      .map(({ question, choice }) => [question, choice]),
-  );
+  `[${[...transition.when]
+    .sort((left, right) => left.question.localeCompare(right.question))
+    .map(({ question, choice }) => `["${question}","${choice}"]`)
+    .join(",")}]`;
 
 export const answerCombinations = (operation: WorkflowOperation) =>
   operation.questions.reduce<ReadonlyArray<ReadonlyArray<WorkflowTransitionAnswer>>>(

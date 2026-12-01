@@ -7,6 +7,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Ref from "effect/Ref";
+import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import { controlStoreClientLayer } from "./control-store";
@@ -23,6 +24,8 @@ import {
   registration,
   remoteUrlsGitLayer,
 } from "./workspace-registry-fixtures";
+
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
   it.effect("derives GitHub repositories from the selected checkout remote", () =>
@@ -243,11 +246,16 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const change = yield* management.register(githubRegistration("upgrade", checkoutPath));
       if (change._tag === "Failed") return assert.fail("expected registration to succeed");
 
+      const legacyIssueTracker = yield* encodeJson({
+        type: "github",
+        connectionId: "unbound",
+        repo: "acme/legacy",
+      });
       yield* Effect.flatMap(
         SqlClient.SqlClient,
         (sql) => sql`UPDATE workspaces
           SET last_repository = NULL,
-              issue_tracker = ${JSON.stringify({ type: "github", connectionId: "unbound", repo: "acme/legacy" })}
+              issue_tracker = ${legacyIssueTracker}
           WHERE id = ${change.workspace.config.id}`,
       ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
       yield* Ref.set(remotes, new Map([[`${checkoutPath}:origin`, "git@gitlab.com:acme/current.git"]]));
@@ -259,10 +267,11 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
         "acme/legacy",
       );
 
+      const unboundIssueTracker = yield* encodeJson({ type: "github", connectionId: "unbound" });
       yield* Effect.flatMap(
         SqlClient.SqlClient,
         (sql) => sql`UPDATE workspaces
-          SET issue_tracker = ${JSON.stringify({ type: "github", connectionId: "unbound" })}
+          SET issue_tracker = ${unboundIssueTracker}
           WHERE id = ${change.workspace.config.id}`,
       ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
       const reloadedContext = yield* Layer.build(layerAt(storePath).pipe(Layer.provide(remoteUrlsGitLayer)));
@@ -308,15 +317,19 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
         { name: "fragment", remoteUrl: "https://github.com/colonylabs/cogwork.git#readme" },
       ] as const;
       const remotes = yield* RemoteUrls;
-      const checkouts = yield* Effect.forEach(cases, ({ name }) => makeCheckout(root, name));
+      const checkouts = yield* Effect.forEach(cases, ({ name }) => makeCheckout(root, name), {
+        concurrency: 1,
+      });
       yield* Ref.set(
         remotes,
         new Map(cases.map(({ remoteUrl }, index) => [`${checkouts[index]}:origin`, remoteUrl])),
       );
       const context = yield* Layer.build(layerAt(storePath).pipe(Layer.provide(remoteUrlsGitLayer)));
       const management = Context.get(context, WorkspaceManagement);
-      const changes = yield* Effect.forEach(cases, ({ name }, index) =>
-        management.register(githubRegistration(name, checkouts[index] ?? "")),
+      const changes = yield* Effect.forEach(
+        cases,
+        ({ name }, index) => management.register(githubRegistration(name, checkouts[index] ?? "")),
+        { concurrency: 1 },
       );
 
       assert.deepStrictEqual(

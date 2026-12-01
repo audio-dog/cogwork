@@ -134,33 +134,42 @@ export const WorkflowSwitchResult = Schema.Struct({
 });
 export type WorkflowSwitchResult = typeof WorkflowSwitchResult.Type;
 
-export class WorkflowNotFound extends Schema.TaggedError<WorkflowNotFound>()("WorkflowNotFound", {
+export class WorkflowNotFound extends Schema.TaggedError<
+  WorkflowNotFound,
+  { readonly brand: unique symbol }
+>()("WorkflowNotFound", {
   id: WorkflowId,
 }) {}
 
-export class WorkflowUnreadable extends Schema.TaggedError<WorkflowUnreadable>()("WorkflowUnreadable", {
+export class WorkflowUnreadable extends Schema.TaggedError<
+  WorkflowUnreadable,
+  { readonly brand: unique symbol }
+>()("WorkflowUnreadable", {
   id: WorkflowId,
   message: TrimmedNonEmptyString,
 }) {}
 
-export class WorkflowEditRefused extends Schema.TaggedError<WorkflowEditRefused>()("WorkflowEditRefused", {
+export class WorkflowEditRefused extends Schema.TaggedError<
+  WorkflowEditRefused,
+  { readonly brand: unique symbol }
+>()("WorkflowEditRefused", {
   diagnostics: Schema.Array(WorkflowDiagnostic),
 }) {}
 
-export class WorkflowPublishRefused extends Schema.TaggedError<WorkflowPublishRefused>()(
-  "WorkflowPublishRefused",
-  {
-    reason: Schema.Literals(["stale-revision", "incomplete"]),
-    expectedRevision: Schema.Int,
-    actualRevision: Schema.Int,
-    diagnostics: Schema.Array(WorkflowDiagnostic),
-  },
-) {}
+export class WorkflowPublishRefused extends Schema.TaggedError<
+  WorkflowPublishRefused,
+  { readonly brand: unique symbol }
+>()("WorkflowPublishRefused", {
+  reason: Schema.Literals(["stale-revision", "incomplete"]),
+  expectedRevision: Schema.Int,
+  actualRevision: Schema.Int,
+  diagnostics: Schema.Array(WorkflowDiagnostic),
+}) {}
 
-export class WorkflowSwitchRefused extends Schema.TaggedError<WorkflowSwitchRefused>()(
-  "WorkflowSwitchRefused",
-  { id: WorkflowId, reason: Schema.Literal("no-published-revision") },
-) {}
+export class WorkflowSwitchRefused extends Schema.TaggedError<
+  WorkflowSwitchRefused,
+  { readonly brand: unique symbol }
+>()("WorkflowSwitchRefused", { id: WorkflowId, reason: Schema.Literal("no-published-revision") }) {}
 
 export const WorkflowFailure = Schema.Union([
   WorkflowNotFound,

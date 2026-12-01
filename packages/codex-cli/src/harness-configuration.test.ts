@@ -320,12 +320,15 @@ describe("codexRunner configuration", { timeout: 30_000 }, () => {
             { profile: "full", githubToken: "granted-gh-token", sandbox: "workspace-write" },
             { profile: "read-only", githubToken: "granted-gh-token", sandbox: "read-only" },
           ] as const;
-          const captures = yield* Effect.forEach(launches, (launch) =>
-            createSandbox().pipe(
-              Effect.flatMap((handle) => runInRepository(harness, handle, launch)),
-              Effect.flatMap(structuredCapture),
-              Effect.map((capture) => [launch, capture] as const),
-            ),
+          const captures = yield* Effect.forEach(
+            launches,
+            (launch) =>
+              createSandbox().pipe(
+                Effect.flatMap((handle) => runInRepository(harness, handle, launch)),
+                Effect.flatMap(structuredCapture),
+                Effect.map((capture) => [launch, capture] as const),
+              ),
+            { concurrency: 1 },
           );
 
           captures.forEach(([launch, capture]) => {

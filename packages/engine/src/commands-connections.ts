@@ -9,7 +9,6 @@ import {
   type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
-import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
@@ -97,12 +96,10 @@ export const establishConnection = Effect.fn("Daemon.EstablishConnection")(funct
     ).pipe(
       Effect.flatMap((connection) =>
         restore(ensureRequiredPlugin(establishment.system, principal.id)).pipe(
-          Effect.onExit((exit) =>
-            Exit.isSuccess(exit)
-              ? Effect.void
-              : connections
-                  .remove(connection.id)
-                  .pipe(Effect.ignore, Effect.andThen(publishConnectionMutation([]).pipe(Effect.ignore))),
+          Effect.onError(() =>
+            connections
+              .remove(connection.id)
+              .pipe(Effect.ignore, Effect.andThen(publishConnectionMutation([]).pipe(Effect.ignore))),
           ),
           Effect.andThen(
             Effect.logInfo("Connection established", {
@@ -296,6 +293,7 @@ export const removeConnection = Effect.fn("Daemon.RemoveConnection")(function* (
     (plugin) => plugin.record && plugin.requiredConnections.includes(connection.system),
   );
   yield* Effect.forEach(requiring, (plugin) => publishPluginMutation(plugins.uninstall(plugin.pluginId)), {
+    concurrency: 1,
     discard: true,
   });
   const registry = yield* (yield* WorkspaceRegistry).state;

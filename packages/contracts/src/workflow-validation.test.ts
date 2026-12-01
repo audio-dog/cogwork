@@ -1,9 +1,17 @@
 import { assert, describe, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
-import { HarnessName } from "./base-schemas";
-import { NeedIdentity, type WorkflowDocument, WorkflowDocument as WorkflowDocumentSchema } from "./workflow";
+import { HarnessName, WorkspaceId } from "./base-schemas";
+import {
+  NeedIdentity,
+  WorkflowCatalogKey,
+  type WorkflowDocument,
+  WorkflowDocument as WorkflowDocumentSchema,
+  WorkflowNodeId,
+} from "./workflow";
+import { MachineReadiness, WorkflowCatalog } from "./workflow-catalog";
 import type { WorkflowDiagnosticCode } from "./workflow-diagnostic";
 import { applyWorkflowEdits } from "./workflow-edit";
 import {
@@ -12,12 +20,6 @@ import {
   baseMachine,
   catalogWith,
   codesOf,
-  decodeCatalog,
-  decodeCatalogKey,
-  decodeDocument,
-  decodeMachine,
-  decodeNodeId,
-  decodeWorkspaceId,
   documentWith,
   operation,
   replaceOperation,
@@ -26,14 +28,13 @@ import {
 import { adviseReadiness, availabilityOf } from "./workflow-readiness";
 import { validateWorkflow, validateWorkflowInput } from "./workflow-validation";
 
-const decodeHarness = Schema.decodeUnknownSync(HarnessName);
-
-const decodeNeed = Schema.decodeUnknownSync(NeedIdentity);
+const nextId = WorkflowNodeId.make("next");
+const otherId = WorkflowNodeId.make("other");
 
 const filterEntry = (system: string, itemKind: string) => ({
-  key: `${system}.${itemKind}-not-blocked`,
+  key: WorkflowCatalogKey.make(`${system}.${itemKind}-not-blocked`),
   name: "Not blocked",
-  kind: "filter",
+  kind: "filter" as const,
   system,
   connection: system,
   requires: [],
@@ -42,12 +43,12 @@ const filterEntry = (system: string, itemKind: string) => ({
   actsOn: [],
   requiresWorkspace: true,
   workspaceSource: null,
-  permissionProfile: "read-only",
+  permissionProfile: "read-only" as const,
   agentInputs: [],
   emits: [],
 });
 
-const filterCatalog = decodeCatalog({
+const filterCatalog = WorkflowCatalog.make({
   ...baseCatalog,
   entries: [
     ...baseCatalog.entries,
@@ -59,10 +60,11 @@ const filterCatalog = decodeCatalog({
 
 const filteredDocument = (entry: string) =>
   documentWith({
-    triggers: [{ ...baseDocument.triggers[0], filters: [{ entry: decodeCatalogKey(entry) }] }],
+    triggers: [{ ...baseDocument.triggers[0], filters: [{ entry: WorkflowCatalogKey.make(entry) }] }],
   });
 
-const machineWith = (change: Partial<typeof baseMachine>) => decodeMachine({ ...baseMachine, ...change });
+const machineWith = (change: Partial<typeof baseMachine>) =>
+  MachineReadiness.make({ ...baseMachine, ...change });
 
 const readinessCodesOf = (document = baseDocument, catalog = baseCatalog, machine = baseMachine) =>
   adviseReadiness(document, catalog, machine).map(({ code }) => code);
@@ -82,7 +84,7 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
     code: "unknown-target",
     produce: () => {
       const result = applyWorkflowEdits(baseDocument, [
-        { _tag: "RemoveOperation", operation: decodeNodeId("missing") },
+        { _tag: "RemoveOperation", operation: WorkflowNodeId.make("missing") },
       ]);
       return result._tag === "Refused" ? result.diagnostics.map(({ code }) => code) : [];
     },
@@ -137,7 +139,9 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
   {
     code: "unknown-model",
     produce: () =>
-      codesOf(replaceOperation({ model: { harness: decodeHarness("missing"), model: null, options: [] } })),
+      codesOf(
+        replaceOperation({ model: { harness: HarnessName.make("missing"), model: null, options: [] } }),
+      ),
   },
   { code: "no-trigger", produce: () => codesOf(documentWith({ triggers: [] })) },
   {
@@ -152,21 +156,25 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
   {
     code: "conflicting-hand-offs",
     produce: () => {
-      const next = decodeDocument({
+      const next = WorkflowDocumentSchema.make({
         ...baseDocument,
-        operations: [operation, { ...operation, id: "next" }, { ...operation, id: "other" }],
+        operations: [operation, { ...operation, id: nextId }, { ...operation, id: otherId }],
       });
       const first = next.operations[0];
       if (!first) return [];
       return codesOf(
-        decodeDocument({
+        WorkflowDocumentSchema.make({
           ...next,
           operations: [
             {
               ...first,
               transitions: [
-                { ...transition, handOff: "next" },
-                { ...transition, when: [{ question: "decision", choice: "yes" }], handOff: "other" },
+                { ...transition, handOff: nextId },
+                {
+                  ...transition,
+                  when: [{ question: WorkflowNodeId.make("decision"), choice: WorkflowNodeId.make("yes") }],
+                  handOff: otherId,
+                },
               ],
             },
             ...next.operations.slice(1),
@@ -209,7 +217,7 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
   },
   {
     code: "need-not-ready",
-    produce: () => readinessCodesOf(replaceOperation({ requires: [decodeNeed("missing")] })),
+    produce: () => readinessCodesOf(replaceOperation({ requires: [NeedIdentity.make("missing")] })),
   },
   {
     code: "harness-unavailable",
@@ -217,7 +225,7 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
       readinessCodesOf(
         baseDocument,
         baseCatalog,
-        machineWith({ harnesses: [{ name: decodeHarness("codex"), available: false }] }),
+        machineWith({ harnesses: [{ name: HarnessName.make("codex"), available: false }] }),
       ),
   },
   {
@@ -233,7 +241,7 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
     code: "workspace-not-registered",
     produce: () =>
       readinessCodesOf(
-        documentWith({ workspaces: { _tag: "Listed", workspaces: [decodeWorkspaceId("missing")] } }),
+        documentWith({ workspaces: { _tag: "Listed", workspaces: [WorkspaceId.make("missing")] } }),
       ),
   },
   {
@@ -245,17 +253,14 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
     produce: () =>
       codesOf(
         documentWith({
-          operations: [
-            operation,
-            decodeDocument({ ...baseDocument, operations: [{ ...operation, id: "other" }] }).operations[0],
-          ],
+          operations: [operation, { ...operation, id: otherId }],
         }),
       ),
   },
   {
     code: "option-not-listed",
     produce: () => {
-      const entries = decodeCatalog({
+      const entries = WorkflowCatalog.make({
         ...baseCatalog,
         entries: baseCatalog.entries.map((entry) =>
           entry.kind === "trigger"
@@ -289,19 +294,22 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
   {
     code: "hand-off-and-trigger",
     produce: () => {
-      const next = decodeDocument({ ...baseDocument, operations: [operation, { ...operation, id: "next" }] });
+      const next = WorkflowDocumentSchema.make({
+        ...baseDocument,
+        operations: [operation, { ...operation, id: nextId }],
+      });
       const entries = baseCatalog.entries.map((entry) =>
         entry.kind === "action" ? { ...entry, emits: [baseDocument.triggers[0]?.entry] } : entry,
       );
       return codesOf(
-        decodeDocument({
+        WorkflowDocumentSchema.make({
           ...next,
           triggers: [
-            { ...baseDocument.triggers[0], start: "next" },
-            { ...baseDocument.triggers[0], id: "same-entry", start: "triage" },
+            { ...baseDocument.triggers[0], start: nextId },
+            { ...baseDocument.triggers[0], id: WorkflowNodeId.make("same-entry"), start: operation.id },
           ],
           operations: [
-            { ...operation, transitions: [{ ...transition, handOff: "next" }] },
+            { ...operation, transitions: [{ ...transition, handOff: nextId }] },
             ...next.operations.slice(1),
           ],
         }),
@@ -312,13 +320,19 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
 ];
 
 describe("Workflow Operation decoding", () => {
-  it.each([
+  it.effect.each([
     ["no commands", Struct.omit(operation, ["commands"]), /\["commands"\]/],
     ["no connections", Struct.omit(operation, ["connections"]), /\["connections"\]/],
     ["an unknown connection system", { ...operation, connections: ["linear"] }, /\["connections"\]\[0\]/],
-  ])("rejects an Operation with %s", (_, candidate, failurePath) => {
-    assert.throws(() => decodeDocument({ ...baseDocument, operations: [candidate] }), failurePath);
-  });
+  ] as const)("rejects an Operation with %s", ([, candidate, failurePath]) =>
+    Effect.gen(function* () {
+      const error = yield* Schema.decodeUnknownEffect(WorkflowDocumentSchema)({
+        ...baseDocument,
+        operations: [candidate],
+      }).pipe(Effect.flip);
+      assert.match(error.message, failurePath);
+    }),
+  );
 });
 
 describe("Workflow validator", () => {
@@ -376,7 +390,7 @@ describe("Workflow validator", () => {
   });
 
   it("does not advise on a live value when the catalog lists no values for its parameter", () => {
-    const entries = decodeCatalog({
+    const entries = WorkflowCatalog.make({
       ...baseCatalog,
       entries: baseCatalog.entries.map((entry) =>
         entry.kind === "trigger"
@@ -392,9 +406,9 @@ describe("Workflow validator", () => {
   });
 
   it("reports how many selected Workspaces bind a Trigger app", () => {
-    const second = decodeWorkspaceId("second");
+    const second = WorkspaceId.make("second");
     const document = documentWith({
-      workspaces: { _tag: "Listed", workspaces: [decodeWorkspaceId("cogwork"), second] },
+      workspaces: { _tag: "Listed", workspaces: [WorkspaceId.make("cogwork"), second] },
     });
     const readiness = adviseReadiness(
       document,
@@ -426,7 +440,7 @@ describe("Workflow validator", () => {
   it("requires node ids to be unique across the document", () => {
     const documents = [
       documentWith({ triggers: [{ ...baseDocument.triggers[0], id: operation.id }] }),
-      documentWith({ operations: [operation, { ...operation, id: decodeNodeId("next") }] }),
+      documentWith({ operations: [operation, { ...operation, id: WorkflowNodeId.make("next") }] }),
     ];
 
     documents.forEach((document) => {
@@ -450,16 +464,21 @@ describe("Workflow validator", () => {
   const [issueTrigger, issueAction] = baseCatalog.entries;
   const appAction = (key: string, actsOn: ReadonlyArray<string>) => ({
     ...issueAction,
-    key,
+    key: WorkflowCatalogKey.make(key),
     system: key.split(".", 1)[0],
     actsOn,
   });
-  const appCatalog = decodeCatalog({
+  const appCatalog = WorkflowCatalog.make({
     ...baseCatalog,
     entries: [
       ...baseCatalog.entries,
-      { ...issueTrigger, key: "linear.issue-opened", system: "linear", connection: "linear/main" },
-      { ...issueTrigger, key: "schedule.sweep", system: null, connection: null },
+      {
+        ...issueTrigger,
+        key: WorkflowCatalogKey.make("linear.issue-opened"),
+        system: "linear",
+        connection: "linear/main",
+      },
+      { ...issueTrigger, key: WorkflowCatalogKey.make("schedule.sweep"), system: null, connection: null },
       appAction("github.add-label", ["github.issue"]),
       appAction("github.open-pull-request", ["issue"]),
     ],
@@ -470,11 +489,13 @@ describe("Workflow validator", () => {
       .map(({ message }) => message);
   const startedBy = (trigger: string, action: string) =>
     documentWith({
-      triggers: [{ ...baseDocument.triggers[0], entry: decodeCatalogKey(trigger) }],
+      triggers: [{ ...baseDocument.triggers[0], entry: WorkflowCatalogKey.make(trigger) }],
       operations: [
         {
           ...operation,
-          transitions: [{ ...transition, actions: [{ entry: decodeCatalogKey(action), parameters: [] }] }],
+          transitions: [
+            { ...transition, actions: [{ entry: WorkflowCatalogKey.make(action), parameters: [] }] },
+          ],
         },
       ],
     });
@@ -511,9 +532,9 @@ describe("Workflow validator", () => {
   });
 
   it("carries the item app through a hand-off", () => {
-    const review = decodeNodeId("review");
+    const review = WorkflowNodeId.make("review");
     const document = documentWith({
-      triggers: [{ ...baseDocument.triggers[0], entry: decodeCatalogKey("linear.issue-opened") }],
+      triggers: [{ ...baseDocument.triggers[0], entry: WorkflowCatalogKey.make("linear.issue-opened") }],
       operations: [
         { ...operation, transitions: [{ ...transition, handOff: review }] },
         {
@@ -522,7 +543,7 @@ describe("Workflow validator", () => {
           transitions: [
             {
               ...transition,
-              actions: [{ entry: decodeCatalogKey("github.add-label"), parameters: [] }],
+              actions: [{ entry: WorkflowCatalogKey.make("github.add-label"), parameters: [] }],
             },
           ],
         },

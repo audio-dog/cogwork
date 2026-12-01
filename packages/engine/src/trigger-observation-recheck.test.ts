@@ -2,7 +2,6 @@ import { WorkflowCatalogKey, WorkflowDocument, WorkflowNodeId } from "@cogwork/c
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { clockEntries } from "./clock-source";
@@ -27,14 +26,14 @@ import { Recheck, SourceFailure, type TriggerSource, TriggerSources } from "./tr
 import { Workflows } from "./workflow";
 
 describe("TriggerObservation recheck", () => {
-  const notBlocked = Schema.decodeSync(WorkflowCatalogKey)("schedule.not-blocked");
-  const nextOperation = Schema.decodeSync(WorkflowNodeId)("next");
-  const hourlyEntry = Schema.decodeSync(WorkflowCatalogKey)("schedule.hourly");
-  const filtered = Schema.decodeSync(WorkflowDocument)({
+  const notBlocked = WorkflowCatalogKey.make("schedule.not-blocked");
+  const nextOperation = WorkflowNodeId.make("next");
+  const hourlyEntry = WorkflowCatalogKey.make("schedule.hourly");
+  const filtered = WorkflowDocument.make({
     ...document,
     triggers: document.triggers.map((trigger) => ({ ...trigger, filters: [{ entry: notBlocked }] })),
   });
-  const changedEntry = Schema.decodeSync(WorkflowDocument)({
+  const changedEntry = WorkflowDocument.make({
     ...filtered,
     triggers: filtered.triggers.map((trigger) => ({ ...trigger, entry: hourlyEntry })),
   });

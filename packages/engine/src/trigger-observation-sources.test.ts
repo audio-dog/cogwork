@@ -1,6 +1,7 @@
 import {
   connectionIdOf,
   IssueTrackerError,
+  IssueTrackerType,
   WorkflowCatalogKey,
   WorkflowDocument,
   WorkflowNodeId,
@@ -231,15 +232,16 @@ describe("TriggerObservation", () => {
         null,
       );
       const commentTrigger = (id: string) => ({
-        id: Schema.decodeSync(WorkflowNodeId)(id),
-        entry: Schema.decodeSync(WorkflowCatalogKey)("github.new-comment-from-person"),
+        id: WorkflowNodeId.make(id),
+        entry: WorkflowCatalogKey.make("github.new-comment-from-person"),
         parameters: [{ id: "label", value: id }],
+        filters: [],
         start: subscription.operation,
       });
       const commentRecord = (triggers: ReadonlyArray<string>) =>
         record(
           true,
-          Schema.decodeSync(WorkflowDocument)({
+          WorkflowDocument.make({
             ...selectedDocument,
             triggers: triggers.map(commentTrigger),
           }),
@@ -390,25 +392,31 @@ describe("TriggerObservation", () => {
       };
       const linearWorkspace = {
         ...ungatedWorkspace,
-        config: Schema.decodeSync(WorkspaceConfig)({
+        config: WorkspaceConfig.make({
           id: selectedWorkspaceId,
           displayName: "Test workspace",
           checkoutPath: "/repos/selected",
-          issueTracker: { type: "linear", teams: ["AUD", "PLAT"] },
+          issueTracker: {
+            type: IssueTrackerType.make("linear"),
+            connectionId: "unbound",
+            teams: ["AUD", "PLAT"],
+          },
+          linearHistory: false,
         }),
       };
-      const labelDocument = Schema.decodeSync(WorkflowDocument)({
+      const labelDocument = WorkflowDocument.make({
         ...selectedDocument,
         triggers: [
           {
             id: triggerId,
-            entry: "linear.issue-has-label",
+            entry: WorkflowCatalogKey.make("linear.issue-has-label"),
             parameters: [{ id: "label", value: "needs-triage" }],
+            filters: [],
             start: subscription.operation,
           },
         ],
       });
-      const auditIssueId = Schema.decodeSync(WorkItemId)("AUD-1");
+      const auditIssueId = WorkItemId.make("AUD-1");
       return Effect.gen(function* () {
         const tracker = makeTrackerTriggerSource(
           "linear",

@@ -5,6 +5,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
+import * as Struct from "effect/Struct";
 
 import { type ExternalHarnessDescriptor, externalHarnessRunner } from "./external-harness-runtime";
 import {
@@ -65,36 +66,37 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
             });
           });
         };
-        const plan = RunPlan.make({
-          ...request,
-          sandbox: { ...request.sandbox, workspace: checkout },
-          mcp: [
-            RunPlanMcpServer.make({
-              identity: "local:repo/mcp/public.mcp",
-              name: "public.mcp",
-              projectedName: "public.mcp",
-              endpoint: "https://public.example.test/mcp",
-              authenticated: false,
-              unavailableReason: null,
-            }),
-            RunPlanMcpServer.make({
-              identity: "local:repo/mcp/linear.api",
-              name: "linear.api",
-              projectedName: "linear.api",
-              endpoint: "https://dot.example.test/mcp",
-              authenticated: true,
-              unavailableReason: null,
-            }),
-            RunPlanMcpServer.make({
-              identity: "local:repo/mcp/linear-api",
-              name: "linear-api",
-              projectedName: "linear-api",
-              endpoint: "https://dash.example.test/mcp",
-              authenticated: true,
-              unavailableReason: null,
-            }),
-          ],
-        });
+        const plan = RunPlan.make(
+          Struct.assign(request, {
+            sandbox: Struct.assign(request.sandbox, { workspace: checkout }),
+            mcp: [
+              RunPlanMcpServer.make({
+                identity: "local:repo/mcp/public.mcp",
+                name: "public.mcp",
+                projectedName: "public.mcp",
+                endpoint: "https://public.example.test/mcp",
+                authenticated: false,
+                unavailableReason: null,
+              }),
+              RunPlanMcpServer.make({
+                identity: "local:repo/mcp/linear.api",
+                name: "linear.api",
+                projectedName: "linear.api",
+                endpoint: "https://dot.example.test/mcp",
+                authenticated: true,
+                unavailableReason: null,
+              }),
+              RunPlanMcpServer.make({
+                identity: "local:repo/mcp/linear-api",
+                name: "linear-api",
+                projectedName: "linear-api",
+                endpoint: "https://dash.example.test/mcp",
+                authenticated: true,
+                unavailableReason: null,
+              }),
+            ],
+          }),
+        );
         const controlledDescriptor = descriptor(terminalEvents, probe);
         const runWith = (version: string) =>
           make([
@@ -113,7 +115,9 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
             })
             .pipe(Stream.runCollect);
 
-        const bearerNames = yield* Effect.forEach(["linear.api", "linear-api"], mcpBearerEnvironmentName);
+        const bearerNames = yield* Effect.forEach(["linear.api", "linear-api"], mcpBearerEnvironmentName, {
+          concurrency: 1,
+        });
         yield* Effect.acquireUseRelease(
           Effect.sync(() => {
             const original = Object.fromEntries(
@@ -128,7 +132,7 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
             );
             return original;
           }),
-          () => Effect.forEach(["first", "rotated"], runWith, { discard: true }),
+          () => Effect.forEach(["first", "rotated"], runWith, { concurrency: 1, discard: true }),
           (original) =>
             Effect.sync(() =>
               Object.entries(original).map(([environmentName, value]) =>
@@ -156,7 +160,7 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
     it.effect("names each MCP bearer variable from the uppercase SHA-256 hex of the server name", () =>
       Effect.gen(function* () {
         assert.deepStrictEqual(
-          yield* Effect.forEach(["linear.api", "linear-api"], mcpBearerEnvironmentName),
+          yield* Effect.forEach(["linear.api", "linear-api"], mcpBearerEnvironmentName, { concurrency: 1 }),
           [
             "COGWORK_MCP_A0E06EC1BD1BD2BDA36B54A0E3B3FEEEE2885AC61591E35AB9F5871EE0604B35_BEARER",
             "COGWORK_MCP_3A1658F1A783579AB4AD073E5F6937D46C86497080BB0F4AD92E81D339CD25EA_BEARER",
@@ -200,20 +204,21 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
           ...base,
           transport: { instructionProjection: "system-prompt", mcpProjection: "native" },
         };
-        const plan = RunPlan.make({
-          ...request,
-          sandbox: { ...request.sandbox, workspace: checkout },
-          mcp: [
-            RunPlanMcpServer.make({
-              identity: "local:repo/mcp/linear.api",
-              name: "linear.api",
-              projectedName: "linear__api__native",
-              endpoint: "https://dot.example.test/mcp",
-              authenticated: true,
-              unavailableReason: null,
-            }),
-          ],
-        });
+        const plan = RunPlan.make(
+          Struct.assign(request, {
+            sandbox: Struct.assign(request.sandbox, { workspace: checkout }),
+            mcp: [
+              RunPlanMcpServer.make({
+                identity: "local:repo/mcp/linear.api",
+                name: "linear.api",
+                projectedName: "linear__api__native",
+                endpoint: "https://dot.example.test/mcp",
+                authenticated: true,
+                unavailableReason: null,
+              }),
+            ],
+          }),
+        );
 
         const harness = make([
           externalHarnessRunner(nativeDescriptor, {
@@ -251,19 +256,20 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
       Effect.gen(function* () {
         const probe = new ControlledProbe();
         const harness = makeHarness(descriptor(terminalEvents, probe));
-        const plan = RunPlan.make({
-          ...request,
-          mcp: [
-            RunPlanMcpServer.make({
-              identity: "local:repo/mcp/required-auth",
-              name: "required-auth",
-              projectedName: "required-auth",
-              endpoint: "https://required.example.test/mcp",
-              authenticated: true,
-              unavailableReason: null,
-            }),
-          ],
-        });
+        const plan = RunPlan.make(
+          Struct.assign(request, {
+            mcp: [
+              RunPlanMcpServer.make({
+                identity: "local:repo/mcp/required-auth",
+                name: "required-auth",
+                projectedName: "required-auth",
+                endpoint: "https://required.example.test/mcp",
+                authenticated: true,
+                unavailableReason: null,
+              }),
+            ],
+          }),
+        );
 
         const error = yield* harness
           .run({ plan, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
@@ -282,19 +288,20 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
         Effect.gen(function* () {
           const probe = new ControlledProbe();
           const harness = makeHarness(descriptor(terminalEvents, probe));
-          const plan = RunPlan.make({
-            ...request,
-            mcp: [
-              RunPlanMcpServer.make({
-                identity: "plugin:linear/mcp/linear",
-                name: "linear",
-                projectedName: "linear",
-                endpoint: "https://mcp.linear.app/mcp",
-                authenticated: true,
-                unavailableReason: "Tool gate pending",
-              }),
-            ],
-          });
+          const plan = RunPlan.make(
+            Struct.assign(request, {
+              mcp: [
+                RunPlanMcpServer.make({
+                  identity: "plugin:linear/mcp/linear",
+                  name: "linear",
+                  projectedName: "linear",
+                  endpoint: "https://mcp.linear.app/mcp",
+                  authenticated: true,
+                  unavailableReason: "Tool gate pending",
+                }),
+              ],
+            }),
+          );
 
           yield* harness
             .run({ plan, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })

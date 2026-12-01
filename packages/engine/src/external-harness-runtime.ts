@@ -388,7 +388,7 @@ export const externalHarnessRunner = <Adapter extends AnyTextAdapter>(
                   ).pipe(
                     Stream.map((event) => normalizeFileEvent(event, resolved.checkout.path)),
                     Stream.filter(publicFileEvent),
-                    Stream.map((event) => scrubEvent(event, secretValues)),
+                    Stream.mapEffect((event) => scrubEvent(event, secretValues)),
                     Stream.mapError((error) => scrubHarnessError(error, secretValues)),
                     Stream.ensuring(Effect.sync(() => opened.abortController.abort())),
                   ),

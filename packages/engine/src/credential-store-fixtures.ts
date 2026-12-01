@@ -4,6 +4,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Logger from "effect/Logger";
 import * as MutableRef from "effect/MutableRef";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as References from "effect/References";
 import * as Schema from "effect/Schema";
@@ -18,7 +19,8 @@ export const account = {
   clientCredentials: null,
   oauthClientId: null,
 } as const;
-export const connectionId = Schema.decodeSync(ConnectionId);
+export const connectionId = (id: string) => ConnectionId.make(id);
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
 interface CapturedLog {
   readonly annotations: Record<string, unknown>;
@@ -48,7 +50,7 @@ export class CredentialLogProbe extends Context.Service<
 }
 
 export const logMessageIncludes = ({ message }: CapturedLog, text: string) =>
-  JSON.stringify(message).includes(text);
+  Option.exists(encodeJson(message), (json) => json.includes(text));
 
 export const capturingLogs = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
   Effect.gen(function* () {

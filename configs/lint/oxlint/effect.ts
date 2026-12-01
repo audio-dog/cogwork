@@ -56,49 +56,6 @@ const typeAwareRules = [
   "typescript/unbound-method",
 ];
 
-const notYetPassing = {
-  "effecttsgo/all-of-map-to-for-each": "off",
-  "effecttsgo/any-unknown-in-error-context": "off",
-  "effecttsgo/async-function": "off",
-  "effecttsgo/deterministic-keys": "off",
-  "effecttsgo/effect-map-void": "off",
-  "effecttsgo/effect-succeed-with-undefined": "off",
-  "effecttsgo/flat-map-conditional-to-filter-or-fail": "off",
-  "effecttsgo/flat-map-map-to-zip-with": "off",
-  "effecttsgo/flat-map-to-tap": "off",
-  "effecttsgo/floating-effect": "off",
-  "effecttsgo/global-console": "off",
-  "effecttsgo/global-date": "off",
-  "effecttsgo/global-date-in-effect": "off",
-  "effecttsgo/global-json-in-effect": "off",
-  "effecttsgo/global-random": "off",
-  "effecttsgo/instance-of-schema": "off",
-  "effecttsgo/manual-metric-tap-to-track": "off",
-  "effecttsgo/map-const-to-as": "off",
-  "effecttsgo/match-boolean-to-is-success": "off",
-  "effecttsgo/multiple-effect-provide": "off",
-  "effecttsgo/new-promise": "off",
-  "effecttsgo/node-builtin-import": "off",
-  "effecttsgo/on-exit-failure-to-on-error": "off",
-  "effecttsgo/prefer-succeed-some-or-none": "off",
-  "effecttsgo/prefer-typed-schema-decoder": "off",
-  "effecttsgo/process-env": "off",
-  "effecttsgo/run-effect-inside-effect": "off",
-  "effecttsgo/schema-class-missing-brand": "off",
-  "effecttsgo/schema-class-object-literal": "off",
-  "effecttsgo/schema-number": "off",
-  "effecttsgo/schema-sync-in-effect": "off",
-  "effecttsgo/timeout-catch-tag-to-timeout-or-else": "off",
-  "typescript/no-base-to-string": "off",
-  "typescript/no-floating-promises": "off",
-  "typescript/no-misused-spread": "off",
-  "typescript/no-redundant-type-constituents": "off",
-  "typescript/no-useless-default-assignment": "off",
-  "typescript/require-array-sort-compare": "off",
-  "typescript/restrict-template-expressions": "off",
-  "typescript/unbound-method": "off",
-} as const;
-
 const beyondStrict = {
   "effecttsgo/effect-try-without-catch": "error",
   "effecttsgo/global-json": "error",
@@ -106,18 +63,18 @@ const beyondStrict = {
   "effecttsgo/schema-sync": "error",
 } as const;
 
-export const effectStrictRules = { ...strict.rules, ...severityFromTsconfig, ...beyondStrict };
+const effectStrictRules = { ...strict.rules, ...severityFromTsconfig, ...beyondStrict };
 
 const effectRules = Object.keys(effectStrictRules);
 
-export const typeAwareCorrectnessRules = Object.fromEntries(typeAwareRules.map((rule) => [rule, "error"]));
+const typeAwareCorrectnessRules = Object.fromEntries(typeAwareRules.map((rule) => [rule, "error"]));
 
 export default defineConfig({
   extends: [strict],
   options: {
     typeAware: true,
   },
-  rules: { ...severityFromTsconfig, ...notYetPassing },
+  rules: { ...severityFromTsconfig, ...beyondStrict, ...typeAwareCorrectnessRules },
   overrides: [
     {
       files: ["**/*.mjs"],

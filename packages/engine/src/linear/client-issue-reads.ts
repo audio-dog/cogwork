@@ -176,8 +176,11 @@ export const makeIssueReads = ({ rawData }: LinearTransport) => {
           ];
         }),
     ).pipe(Stream.runCollect);
-    return yield* Effect.forEach(issues, (issue) =>
-      Effect.map(openBlockersOf(ref, issue), (openBlockerIds) => toObservedIssue(issue, openBlockerIds)),
+    return yield* Effect.forEach(
+      issues,
+      (issue) =>
+        Effect.map(openBlockersOf(ref, issue), (openBlockerIds) => toObservedIssue(issue, openBlockerIds)),
+      { concurrency: 1 },
     );
   });
 

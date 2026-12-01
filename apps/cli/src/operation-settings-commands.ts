@@ -44,7 +44,7 @@ const operationSettingFormatRules: ReadonlyArray<{
   { when: isEmptyArray, format: () => "unset" },
   {
     when: (value) => typeof value === "object",
-    format: (value) => Option.getOrElse(encodeJson(value), () => String(value)),
+    format: (value) => Option.getOrElse(encodeJson(value), () => "unreadable"),
   },
   { when: () => true, format: String },
 ];

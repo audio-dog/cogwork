@@ -1,4 +1,5 @@
 import {
+  IssueTrackerType,
   keyOf,
   LineageId,
   localOwnerId,
@@ -14,7 +15,6 @@ import {
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { clockEntries } from "./clock-source";
@@ -46,18 +46,18 @@ import {
 } from "./trigger-source";
 import { Workflows, type WorkflowsService } from "./workflow";
 
-export const workflowId = Schema.decodeSync(WorkflowId)("daily-summary");
-export const otherWorkflowId = Schema.decodeSync(WorkflowId)("other-workflow");
-export const triggerId = Schema.decodeSync(WorkflowNodeId)("schedule");
-export const entry = Schema.decodeSync(WorkflowCatalogKey)("schedule.daily");
-export const issueHasLabelKey = Schema.decodeSync(WorkflowCatalogKey)("github.issue-has-label");
+export const workflowId = WorkflowId.make("daily-summary");
+export const otherWorkflowId = WorkflowId.make("other-workflow");
+export const triggerId = WorkflowNodeId.make("schedule");
+export const entry = WorkflowCatalogKey.make("schedule.daily");
+export const issueHasLabelKey = WorkflowCatalogKey.make("github.issue-has-label");
 export const scheduleParameters = [
   { id: "hour", value: "0" },
   { id: "minute", value: "0" },
   { id: "zone", value: "UTC" },
 ];
 export const scheduledInstant = Date.UTC(2025, 0, 1);
-export const document = Schema.decodeSync(WorkflowDocument)({
+export const document = WorkflowDocument.make({
   name: "Daily summary",
   workspaces: { _tag: "Listed", workspaces: [] },
   triggers: [
@@ -65,7 +65,8 @@ export const document = Schema.decodeSync(WorkflowDocument)({
       id: triggerId,
       entry,
       parameters: scheduleParameters,
-      start: Schema.decodeSync(WorkflowNodeId)("summarize"),
+      filters: [],
+      start: WorkflowNodeId.make("summarize"),
     },
   ],
   operations: [],
@@ -96,43 +97,49 @@ export const event = {
   entry,
   workspace: null,
 } as const;
-export const lineage = { root: Schema.decodeSync(LineageId)(keyOf(workItem)), parent: null, hop: 0 } as const;
+export const lineage = { root: LineageId.make(keyOf(workItem)), parent: null, hop: 0 } as const;
 
 export const subscription: TriggerSubscription = {
   workflow: workflowId,
   trigger: triggerId,
-  operation: Schema.decodeSync(WorkflowNodeId)("summarize"),
+  operation: WorkflowNodeId.make("summarize"),
   entry,
   parameters: scheduleParameters,
   filters: [],
   workspaces: [],
   catchUp: { since: 0 },
 };
-export const selectedWorkspaceId = Schema.decodeSync(WorkspaceId)("selected");
+export const selectedWorkspaceId = WorkspaceId.make("selected");
 export const selectedWorkspace: RegisteredWorkspace = {
   source: "test",
   contributions: [],
-  config: Schema.decodeSync(WorkspaceConfig)({
+  config: WorkspaceConfig.make({
     id: selectedWorkspaceId,
     displayName: "Test workspace",
     checkoutPath: "/repos/selected",
-    issueTracker: { type: "github", assigneeAllowlist: ["owner"] },
+    issueTracker: {
+      type: IssueTrackerType.make("github"),
+      connectionId: "unbound",
+      assigneeAllowlist: ["owner"],
+    },
+    linearHistory: false,
   }),
 };
 export const ungatedWorkspace: RegisteredWorkspace = {
   ...selectedWorkspace,
-  config: Schema.decodeSync(WorkspaceConfig)({
+  config: WorkspaceConfig.make({
     id: selectedWorkspaceId,
     displayName: "Test workspace",
     checkoutPath: "/repos/selected",
-    issueTracker: { type: "github" },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+    linearHistory: false,
   }),
 };
-export const selectedDocument = Schema.decodeSync(WorkflowDocument)({
+export const selectedDocument = WorkflowDocument.make({
   ...document,
   workspaces: { _tag: "Listed", workspaces: [selectedWorkspaceId] },
 });
-export const selectedIssueId = Schema.decodeSync(WorkItemId)("#1");
+export const selectedIssueId = WorkItemId.make("#1");
 export const selectedEvent = {
   ...event,
   key: { _tag: "Issue", workspace: selectedWorkspaceId, id: selectedIssueId },
@@ -217,15 +224,16 @@ export const observeLineage = Effect.fn("TriggerObservationTest.observeLineage")
   return admitted[0]?.lineage;
 });
 
-export const granolaEntry = Schema.decodeSync(WorkflowCatalogKey)("granola.note-generated");
-export const granolaEditedEntry = Schema.decodeSync(WorkflowCatalogKey)("granola.note-edited");
+export const granolaEntry = WorkflowCatalogKey.make("granola.note-generated");
+export const granolaEditedEntry = WorkflowCatalogKey.make("granola.note-edited");
 export const granolaTriggers = ["first", "second"].map((id) => ({
-  id: Schema.decodeSync(WorkflowNodeId)(id),
+  id: WorkflowNodeId.make(id),
   entry: granolaEntry,
   parameters: [],
-  start: Schema.decodeSync(WorkflowNodeId)(`${id}-operation`),
+  filters: [],
+  start: WorkflowNodeId.make(`${id}-operation`),
 }));
-export const granolaDocument = Schema.decodeSync(WorkflowDocument)({
+export const granolaDocument = WorkflowDocument.make({
   name: "Granola",
   workspaces: { _tag: "Listed", workspaces: [] },
   triggers: granolaTriggers,
@@ -256,21 +264,23 @@ export const coordinationService = (
 ): CoordinationService => ({
   fold,
   read: () =>
-    Effect.map(Effect.all([processed, Ref.get(sourceRevision)]), ([admissions, observedRevision]) =>
-      fold(
-        {
-          claim: null,
-          attempts: [],
-          handbacks: [],
-          parks: [],
-          revision: {
-            observed: observedRevision ?? event.revision,
-            processed: processedRevisions(admissions),
+    Effect.map(
+      Effect.all([processed, Ref.get(sourceRevision)], { concurrency: 1 }),
+      ([admissions, observedRevision]) =>
+        fold(
+          {
+            claim: null,
+            attempts: [],
+            handbacks: [],
+            parks: [],
+            revision: {
+              observed: observedRevision ?? event.revision,
+              processed: processedRevisions(admissions),
+            },
           },
-        },
-        "cogwork",
-        0,
-      ),
+          "cogwork",
+          0,
+        ),
     ),
   claim: () => Effect.die("unused"),
   release: () => Effect.die("unused"),

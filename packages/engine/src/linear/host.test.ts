@@ -99,7 +99,7 @@ const decodeFilterRequest = Schema.decodeUnknownOption(
 const recordSentFilters = () => {
   const filters: Array<unknown> = [];
   vi.stubGlobal("fetch", (_input: unknown, init?: RequestInit) => {
-    filters.push(Option.getOrThrow(decodeFilterRequest(String(init?.body))).variables.filter);
+    filters.push(Option.getOrThrow(decodeFilterRequest(init?.body)).variables.filter);
     return Promise.resolve(Response.json(emptyIssuePage));
   });
   return filters;

@@ -267,11 +267,14 @@ export const providerRunner = (options: ProviderRunnerOptions): HarnessRunner =>
               .filter((model) => model !== reference),
           );
           const childAdapters = new Map(
-            yield* Effect.forEach(childReferences, (model) =>
-              resolveModelAdapter(credentials, model, makeAdapter).pipe(
-                Effect.map((child) => [model, child] as const),
-                Effect.mapError((error) => launchError(false, error.message)),
-              ),
+            yield* Effect.forEach(
+              childReferences,
+              (model) =>
+                resolveModelAdapter(credentials, model, makeAdapter).pipe(
+                  Effect.map((child) => [model, child] as const),
+                  Effect.mapError((error) => launchError(false, error.message)),
+                ),
+              { concurrency: 1 },
             ),
           );
           const agentLoopStrategy = maxIterations(defaultLoopBudget(plan.harness.profile));

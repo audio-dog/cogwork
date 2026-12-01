@@ -7,11 +7,13 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as RpcClient from "effect/rpc/RpcClient";
 import * as RpcServer from "effect/rpc/RpcServer";
+import * as Schema from "effect/Schema";
 import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import { vi } from "vitest";
@@ -30,6 +32,8 @@ import type { HarnessRunner } from "./harness";
 import { PerformanceHealthSource } from "./performance-health-source";
 import * as RunLedger from "./run-ledger";
 
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+
 interface PullRequestToolCall {
   readonly workspace: WorkspaceId;
   readonly pull_request: string;
@@ -45,10 +49,13 @@ export class SlackReviewProbe extends Context.Service<SlackReviewProbe, SlackRev
 ) {
   static readonly layer = Layer.effect(
     SlackReviewProbe,
-    Effect.all({
-      workspace: Ref.make(WorkspaceId.make("none")),
-      pullRequestToolCalls: Ref.make<ReadonlyArray<PullRequestToolCall>>([]),
-    }),
+    Effect.all(
+      {
+        workspace: Ref.make(WorkspaceId.make("none")),
+        pullRequestToolCalls: Ref.make<ReadonlyArray<PullRequestToolCall>>([]),
+      },
+      { concurrency: 1 },
+    ),
   );
 }
 
@@ -57,7 +64,9 @@ const slackReviewRunner = (probe: SlackReviewProbeService): HarnessRunner => ({
   run: (request) => {
     const body = request.plan.workContext.prose.body;
     const executePullRequest = request.engineTools?.find(({ name }) => name === "pull-request")?.execute;
-    const isReview = JSON.stringify(request.plan.structuredOutput).includes('"verdict"');
+    const isReview = Option.exists(encodeJson(request.plan.structuredOutput), (json) =>
+      json.includes('"verdict"'),
+    );
     if (!executePullRequest && isReview) return Stream.die("pull request tool is unavailable");
     if (!executePullRequest) {
       const output = [
@@ -80,7 +89,7 @@ const slackReviewRunner = (probe: SlackReviewProbeService): HarnessRunner => ({
           },
         },
       ].find(({ matches }) => matches)?.value;
-      return Stream.succeed(resultEvent(output));
+      return Stream.fromEffect(resultEvent(output));
     }
     return Stream.fromEffect(
       Effect.gen(function* () {
@@ -124,7 +133,7 @@ const slackReviewRunner = (probe: SlackReviewProbeService): HarnessRunner => ({
             },
           },
         ].find(({ matches }) => matches)?.value;
-        return resultEvent(output);
+        return yield* resultEvent(output);
       }),
     );
   },
@@ -183,11 +192,7 @@ function makeSlackReviewServerFixture() {
         channel_id: "C-review",
       },
     ];
-    const jsonResponse = (body: unknown, status = 200) =>
-      new Response(JSON.stringify(body), {
-        status,
-        headers: { "content-type": "application/json" },
-      });
+    const jsonResponse = (body: unknown, status = 200) => Response.json(body, { status });
     const fetchStub = vi.fn<typeof globalThis.fetch>((input, init) => {
       const request = new Request(input, init);
       const url = new URL(request.url);

@@ -7,30 +7,6 @@ import c07 from "./configs/lint/areas/c-07.ts";
 import c11 from "./configs/lint/areas/c-11.ts";
 import c12 from "./configs/lint/areas/c-12.ts";
 import e34 from "./configs/lint/areas/e-34.ts";
-import f01 from "./configs/lint/areas/f-01.ts";
-import f02 from "./configs/lint/areas/f-02.ts";
-import f03 from "./configs/lint/areas/f-03.ts";
-import f04 from "./configs/lint/areas/f-04.ts";
-import f05 from "./configs/lint/areas/f-05.ts";
-import f06 from "./configs/lint/areas/f-06.ts";
-import f07 from "./configs/lint/areas/f-07.ts";
-import f08 from "./configs/lint/areas/f-08.ts";
-import f09 from "./configs/lint/areas/f-09.ts";
-import f10 from "./configs/lint/areas/f-10.ts";
-import f11 from "./configs/lint/areas/f-11.ts";
-import f12 from "./configs/lint/areas/f-12.ts";
-import f15 from "./configs/lint/areas/f-15.ts";
-import f16 from "./configs/lint/areas/f-16.ts";
-import f17 from "./configs/lint/areas/f-17.ts";
-import f18 from "./configs/lint/areas/f-18.ts";
-import f19 from "./configs/lint/areas/f-19.ts";
-import f20 from "./configs/lint/areas/f-20.ts";
-import f21 from "./configs/lint/areas/f-21.ts";
-import f22 from "./configs/lint/areas/f-22.ts";
-import f23 from "./configs/lint/areas/f-23.ts";
-import f24 from "./configs/lint/areas/f-24.ts";
-import t01 from "./configs/lint/areas/t-01.ts";
-import t02 from "./configs/lint/areas/t-02.ts";
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
 import effect from "./configs/lint/oxlint/effect.ts";
 import shekohex from "./configs/lint/oxlint/shekohex.ts";
@@ -121,34 +97,10 @@ export default defineConfig({
         "unicorn/filename-case": "off",
       },
     },
-    f01,
-    f02,
-    f03,
-    f04,
-    f05,
-    f06,
-    f07,
-    f08,
-    f09,
-    f10,
-    f11,
-    f12,
-    f15,
-    f16,
-    f17,
-    f18,
-    f19,
-    f20,
-    f21,
-    f22,
-    f23,
     c02,
     c05,
     c06,
     c07,
-    f24,
-    t01,
-    t02,
     c11,
     c12,
     e34,

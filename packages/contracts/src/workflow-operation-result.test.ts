@@ -1,18 +1,12 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
+import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 
-import {
-  baseCatalog,
-  catalogWith,
-  decodeCatalogKey,
-  decodeNodeId,
-  decodeWorkspaceId,
-  operation,
-  replaceOperation,
-  transition,
-} from "./workflow-fixtures";
+import { WorkspaceId } from "./base-schemas";
+import { WorkflowCatalogKey, WorkflowNodeId } from "./workflow";
+import { baseCatalog, catalogWith, operation, replaceOperation, transition } from "./workflow-fixtures";
 import {
   matchWorkflowTransitions,
   workflowOperationResultJsonSchema,
@@ -22,43 +16,44 @@ import {
 const jsonMember = (value: unknown, key: string) =>
   typeof value === "object" && value !== null ? Reflect.get(value, key) : undefined;
 
-const cogworkWorkspace = decodeWorkspaceId("cogwork");
+const cogworkWorkspace = WorkspaceId.make("cogwork");
 
 describe("Workflow Operation result", () => {
   const schema = workflowOperationResultSchema(operation, baseCatalog, [cogworkWorkspace]);
   const element = {
     summary: "Ready to continue",
-    answers: { decision: decodeNodeId("yes") },
+    answers: { decision: WorkflowNodeId.make("yes") },
     inputs: { comment: "Proceed." },
     workspace: cogworkWorkspace,
   };
 
-  it("decodes the flat result and refuses missing answers", () => {
-    const decoded = Schema.decodeUnknownSync(schema)({
-      summary: "Ready to continue",
-      stuck: false,
-      answers: { decision: decodeNodeId("yes") },
-      inputs: { comment: "Proceed." },
-      workspace: cogworkWorkspace,
-    });
+  it.effect("decodes the flat result and refuses missing answers", () =>
+    Effect.gen(function* () {
+      const decode = Schema.decodeUnknownEffect(schema);
+      const decoded = yield* decode({
+        summary: "Ready to continue",
+        stuck: false,
+        answers: { decision: WorkflowNodeId.make("yes") },
+        inputs: { comment: "Proceed." },
+        workspace: cogworkWorkspace,
+      });
 
-    if (!("answers" in decoded)) return assert.fail("expected a once result");
-    assert.strictEqual(decoded.answers.decision, "yes");
-    assert.throws(() =>
-      Schema.decodeUnknownSync(schema)({
+      if (!("answers" in decoded)) return assert.fail("expected a once result");
+      assert.strictEqual(decoded.answers.decision, "yes");
+      yield* decode({
         summary: "Ready to continue",
         stuck: false,
         answers: {},
         inputs: { comment: "Proceed." },
         workspace: cogworkWorkspace,
-      }),
-    );
-  });
+      }).pipe(Effect.flip);
+    }),
+  );
 
   it("builds one strict object that requires a Workspace only when the agent chooses it", () => {
     const agentWorkspaceEntry = {
       ...baseCatalog.entries[1],
-      key: decodeCatalogKey("github.create-issue"),
+      key: WorkflowCatalogKey.make("github.create-issue"),
       workspaceSource: "agent" as const,
       agentInputs: [],
     };
@@ -144,7 +139,7 @@ describe("Workflow Operation result", () => {
   it("builds review comments as one required list shape", () => {
     const reviewEntry = {
       ...baseCatalog.entries[1],
-      key: decodeCatalogKey("github.post-review"),
+      key: WorkflowCatalogKey.make("github.post-review"),
       agentInputs: ["pull_request", "review_body", "review_comments"],
     };
     const reviewCatalog = { ...baseCatalog, entries: [reviewEntry] };
@@ -184,28 +179,28 @@ describe("Workflow Operation result", () => {
     });
   });
 
-  it("decodes at most 50 for-each elements", () => {
-    const forEachSchema = workflowOperationResultSchema(
-      { ...operation, forEach: "commitment" },
-      baseCatalog,
-      [cogworkWorkspace],
-    );
-    const decoded = Schema.decodeSync(forEachSchema)({
-      summary: "Found commitments",
-      stuck: false,
-      elements: Array.from({ length: 50 }, () => element),
-    });
+  it.effect("decodes at most 50 for-each elements", () =>
+    Effect.gen(function* () {
+      const decode = Schema.decodeEffect(
+        workflowOperationResultSchema({ ...operation, forEach: "commitment" }, baseCatalog, [
+          cogworkWorkspace,
+        ]),
+      );
+      const decoded = yield* decode({
+        summary: "Found commitments",
+        stuck: false,
+        elements: Array.from({ length: 50 }, () => element),
+      });
 
-    if (!("elements" in decoded)) return assert.fail("expected a for-each result");
-    assert.lengthOf(decoded.elements, 50);
-    assert.throws(() =>
-      Schema.decodeSync(forEachSchema)({
+      if (!("elements" in decoded)) return assert.fail("expected a for-each result");
+      assert.lengthOf(decoded.elements, 50);
+      yield* decode({
         summary: "Found too many commitments",
         stuck: false,
         elements: Array.from({ length: 51 }, () => element),
-      }),
-    );
-  });
+      }).pipe(Effect.flip);
+    }),
+  );
 
   it("builds a strict for-each envelope", () => {
     const json = workflowOperationResultJsonSchema({ ...operation, forEach: "commitment" }, baseCatalog, [
@@ -221,7 +216,7 @@ describe("Workflow Operation result", () => {
       transitions: [
         { when: [], actions: [], handOff: null },
         {
-          when: [{ question: decodeNodeId("decision"), choice: decodeNodeId("yes") }],
+          when: [{ question: WorkflowNodeId.make("decision"), choice: WorkflowNodeId.make("yes") }],
           actions: [{ entry: baseCatalog.entries[1]?.key ?? baseCatalog.entries[0]?.key, parameters: [] }],
           handOff: null,
         },

@@ -193,7 +193,10 @@ describe("WorkflowRun", () => {
     it.effect(`reports an admission as ${name}`, () =>
       Effect.gen(function* () {
         const actionPlans = yield* WorkflowActionPlanStore;
-        yield* Effect.forEach(pendingPlans, (plan) => actionPlans.create(plan), { discard: true });
+        yield* Effect.forEach(pendingPlans, (plan) => actionPlans.create(plan), {
+          concurrency: 1,
+          discard: true,
+        });
         const { runner } = yield* testProgram([], { recheck });
 
         assert.strictEqual(yield* runner.isWaiting(admission), waiting);

@@ -32,7 +32,7 @@ const decodeGraphqlRequest = Schema.decodeUnknownOption(
   ),
 );
 const graphqlRequestOf = (init: RequestInit | undefined) =>
-  Option.getOrThrow(decodeGraphqlRequest(String(init?.body)));
+  Option.getOrThrow(decodeGraphqlRequest(init?.body));
 
 const usersPage = (nodes: ReadonlyArray<unknown>, endCursor: string | null) =>
   graphqlResponse({ users: { nodes, pageInfo: { hasNextPage: endCursor !== null, endCursor } } });

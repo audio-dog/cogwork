@@ -136,7 +136,7 @@ describe("TriggerObservation", () => {
       const parked = (index: number, lastTouchedAtMillis: number) =>
         ({
           ...selectedTrackerItem,
-          id: Schema.decodeSync(WorkItemId)(`#${index}`),
+          id: WorkItemId.make(`#${index}`),
           title: `Parked issue ${index}`,
           url: `https://github.com/acme/example/issues/${index}`,
           lastTouchedAtMillis,

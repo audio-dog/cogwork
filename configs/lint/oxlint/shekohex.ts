@@ -1,13 +1,26 @@
-import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-import { defineConfig, type OxlintConfig } from "oxlint";
+import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
+import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
+import * as Schema from "effect/Schema";
+import { defineConfig } from "oxlint";
 
-const core: OxlintConfig = JSON.parse(
-  readFileSync(fileURLToPath(import.meta.resolve("@shekohex/oxc-effect/core")), "utf8"),
+const CoreConfig = Schema.fromJsonString(
+  Schema.Struct({
+    jsPlugins: Schema.Array(Schema.Struct({ name: Schema.String, specifier: Schema.String })),
+    rules: Schema.Record(Schema.String, Schema.String),
+  }),
 );
 
-const coreRules = Object.keys(core.rules ?? {});
+const core = await FileSystem.FileSystem.pipe(
+  Effect.flatMap((fs) => fs.readFileString(fileURLToPath(import.meta.resolve("@shekohex/oxc-effect/core")))),
+  Effect.flatMap(Schema.decodeUnknownEffect(CoreConfig)),
+  Effect.provide(NodeFileSystem.layer),
+  Effect.runPromise,
+);
+
+const coreRules = Object.keys(core.rules);
 
 const repeatsOfficialRule = {
   "effect/prefer-effect-config": "off",
@@ -58,7 +71,7 @@ export const shekohexCoreRules = {
 };
 
 export default defineConfig({
-  jsPlugins: core.jsPlugins,
+  jsPlugins: [...core.jsPlugins],
   rules: { ...shekohexCoreRules, ...notYetPassing },
   overrides: [
     {

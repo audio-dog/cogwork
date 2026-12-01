@@ -28,8 +28,8 @@ import * as RunLedger from "./run-ledger";
 import { WorktreeManager, type WorktreeManagerService } from "./worktree";
 
 export const harnessName = HarnessName.make("scripted");
-export const githubType = Schema.decodeSync(IssueTrackerType)("github");
-export const githubSourceControl = Schema.decodeSync(SourceControlType)("github");
+export const githubType = IssueTrackerType.make("github");
+export const githubSourceControl = SourceControlType.make("github");
 const structuredOutput = {
   summary: "Ready for implementation",
   stuck: false,
@@ -37,11 +37,14 @@ const structuredOutput = {
   inputs: { comment: "Ready for implementation.", hand_off: "" },
 };
 
-export const resultEvent = (object: unknown) => ({
-  type: "CUSTOM" as const,
-  name: "structured-output.complete" as const,
-  value: { object, raw: JSON.stringify(object) },
-});
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
+
+export const resultEvent = (object: unknown) =>
+  Effect.map(encodeJson(object).pipe(Effect.orDie), (raw) => ({
+    type: "CUSTOM" as const,
+    name: "structured-output.complete" as const,
+    value: { object, raw },
+  }));
 
 export const runner: HarnessRunner = {
   name: harnessName,
@@ -71,7 +74,7 @@ export const runner: HarnessRunner = {
       diagnostics: [],
     }),
   preflight: () => Effect.void,
-  run: () => Stream.succeed(resultEvent(structuredOutput)),
+  run: () => Stream.fromEffect(resultEvent(structuredOutput)),
 };
 
 export const reconcileWorktrees = vi.fn<WorktreeManagerService["reconcile"]>(() =>
@@ -161,11 +164,7 @@ const issueResponse = (labels: ReadonlyArray<string>) => ({
   created_at: "2026-11-01T12:00:00Z",
 });
 
-const jsonResponse = (body: unknown = {}, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { "content-type": "application/json" },
-  });
+const jsonResponse = (body: unknown = {}, status = 200) => Response.json(body, { status });
 
 function makeFixture() {
   return Effect.gen(function* () {

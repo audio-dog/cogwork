@@ -1,4 +1,21 @@
-import { HarnessName, RunPlan, SessionId } from "@cogwork/contracts";
+import {
+  HarnessName,
+  RunId,
+  RunPlan,
+  RunPlanHarness,
+  RunPlanMessage,
+  RunPlanObservation,
+  RunPlanOperatingInstructions,
+  RunPlanPersistence,
+  RunPlanProvenance,
+  RunPlanSandbox,
+  RunPlanWorkContext,
+  RunPlanWorkContextFacts,
+  RunPlanWorkContextProse,
+  RunPlanWorkContextReference,
+  SessionId,
+  WorkItemId,
+} from "@cogwork/contracts";
 import { ContextAssembler, CredentialStore, type Harness, SessionStore, Tools } from "@cogwork/engine";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import type { AcpJsonRpcStream } from "@tanstack/ai-acp";
@@ -14,11 +31,11 @@ export type AcpMessage = AcpJsonRpcStream extends { readable: ReadableStream<inf
   ? Message
   : never;
 
-export const cursorName = Schema.decodeSync(HarnessName)("cursor");
-export const freshSessionId = Schema.decodeSync(SessionId)("sess-cursor-fresh");
-export const resumedSessionId = Schema.decodeSync(SessionId)("sess-cursor-resume");
+export const cursorName = HarnessName.make("cursor");
+export const freshSessionId = SessionId.make("sess-cursor-fresh");
+export const resumedSessionId = SessionId.make("sess-cursor-resume");
 
-export const decodeObservation = Schema.decodeUnknownSync(
+export const decodeObservation = Schema.decodeUnknownEffect(
   Schema.fromJsonString(
     Schema.Struct({
       prompt: Schema.String,
@@ -53,7 +70,7 @@ export const decodeObservation = Schema.decodeUnknownSync(
   ),
 );
 
-export const decodePermissionOutcome = Schema.decodeUnknownSync(
+export const decodePermissionOutcome = Schema.decodeUnknownEffect(
   Schema.fromJsonString(Schema.Struct({ outcome: Schema.String, optionId: Schema.String })),
 );
 
@@ -153,21 +170,21 @@ export const harnessRunnerLayer = Layer.mergeAll(
 export const request = (checkoutPath: string, operation = "operate") => {
   const profile = "read-only" as const;
   return {
-    plan: Schema.decodeSync(RunPlan)({
-      id: "run-cursor-test",
+    plan: RunPlan.make({
+      id: RunId.make("run-cursor-test"),
       operation,
-      harness: {
+      harness: RunPlanHarness.make({
         name: cursorName,
         model: "auto",
         options: {},
         profile,
-      },
+      }),
       instructions: [],
-      operatingInstructions: {
+      operatingInstructions: RunPlanOperatingInstructions.make({
         name: `${operation}-agent`,
         path: `/operating-instructions/${operation}-agent`,
         resources: [],
-      },
+      }),
       tools: [],
       skills: [],
       mcp: [],
@@ -176,27 +193,32 @@ export const request = (checkoutPath: string, operation = "operate") => {
       middleware: ["sandbox"],
       structuredOutput: { type: "object" },
       connections: [],
-      messages: [{ role: "user", content: "triage the issue" }],
-      workContext: {
-        reference: { workItem: "#1", url: null },
-        prose: { body: "", comments: [] },
-        facts: { assignees: [], openBlockers: 0, claim: null, priority: "medium" },
-        observation: { generation: 1, observedAtMillis: 1 },
-      },
-      sandbox: {
+      messages: [RunPlanMessage.make({ role: "user", content: "triage the issue" })],
+      workContext: RunPlanWorkContext.make({
+        reference: RunPlanWorkContextReference.make({ workItem: WorkItemId.make("#1"), url: null }),
+        prose: RunPlanWorkContextProse.make({ body: "", comments: [] }),
+        facts: RunPlanWorkContextFacts.make({
+          assignees: [],
+          openBlockers: 0,
+          claim: null,
+          priority: "medium",
+        }),
+        observation: RunPlanObservation.make({ generation: 1, observedAtMillis: 1 }),
+      }),
+      sandbox: RunPlanSandbox.make({
         workspace: checkoutPath,
         policy: profile,
         commands: { allow: [], deny: [] },
         connections: [],
-      },
-      persistence: { sessionKind: "opaque-handle" },
-      provenance: {
+      }),
+      persistence: RunPlanPersistence.make({ sessionKind: "opaque-handle" }),
+      provenance: RunPlanProvenance.make({
         resolution: [],
         stamps: [],
         projectedNames: [],
         projection: [],
-        observation: { generation: 1, observedAtMillis: 1 },
-      },
+        observation: RunPlanObservation.make({ generation: 1, observedAtMillis: 1 }),
+      }),
     }),
     session: freshSessionId,
     access: { policy: Tools.policyForProfile(profile), secrets: new Map(), allowedDomains: [] },
