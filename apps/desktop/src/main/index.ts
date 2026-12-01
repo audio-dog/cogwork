@@ -1,13 +1,21 @@
-import { chmodSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
-
 import { makeLiveProcessProfiler, type ProcessProfileInput } from "@cogwork/process-diagnostics";
 import * as NodeChildProcessSpawner from "@effect/platform-node/NodeChildProcessSpawner";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { electronApp, optimizer } from "@electron-toolkit/utils";
-import { Cause, Effect, Exit, Layer, ManagedRuntime, Path, Stream, SubscriptionRef } from "effect";
+import {
+  Cause,
+  Config,
+  Effect,
+  Exit,
+  FileSystem,
+  Layer,
+  ManagedRuntime,
+  Path,
+  Stream,
+  SubscriptionRef,
+} from "effect";
 import { app, BrowserWindow, crashReporter, dialog, Notification, powerMonitor, shell } from "electron";
 
 import appIdentity from "../../app-identity.json";
@@ -48,7 +56,7 @@ const requestQuit = () => {
 
 const path: Path.Path = Effect.runSync(Effect.provide(Path.Path, NodePath.layer));
 const socketPath = defaultSocketPath(path);
-const diagnosticsDirectory = dirname(socketPath);
+const diagnosticsDirectory = path.dirname(socketPath);
 
 const windowDeps: MainWindowDeps = {
   shouldQuit: () => control.quitting,
@@ -106,40 +114,49 @@ const makeDesktopNotifications = () =>
     navigate: () => broadcastDesktopNotificationNavigation(BrowserWindow.getAllWindows()),
     publishStatus: (status) => broadcastDesktopNotificationStatus(BrowserWindow.getAllWindows(), status),
     logFailure: (message) => mainLogger.error(`OS notification failed: ${message}`),
-    openSettings: async () => {
+    openSettings: () => {
       const url = notificationSettingsUrls[process.platform];
-      if (!url) return false;
-      await shell.openExternal(url);
-      return true;
+      if (!url) return Promise.resolve(false);
+      return shell.openExternal(url).then(() => true);
     },
     launchIdentifier: shellState.launchIdentifier,
   });
 
+const optionalEnvironmentString = (name: string) => Config.String(name).pipe(Config.withDefault(undefined));
+
+const engineOverrides = Config.all({
+  nodeBinary: optionalEnvironmentString("COGWORK_NODE"),
+  engineEntry: optionalEnvironmentString("COGWORK_ENGINE_ENTRY"),
+  performanceWorkspace: optionalEnvironmentString("COGWORK_PERFORMANCE_WORKSPACE"),
+});
+
 const makeSupervisorLayer = (
   environment: NodeJS.ProcessEnv,
   windowPreferences: WindowPreferencesStoreService,
-) => {
-  const baseDir = app.isPackaged ? process.resourcesPath : join(app.getAppPath(), "..", "..");
-  const shutdown = resolveEngineShutdownBudgets();
-  return engineSupervisorLayer({
-    command: () =>
-      resolveEngineCommand(path, {
+) =>
+  Layer.unwrap(
+    Effect.gen(function* () {
+      const overrides = yield* engineOverrides;
+      const baseDir = app.isPackaged ? process.resourcesPath : path.join(app.getAppPath(), "..", "..");
+      const shutdown = resolveEngineShutdownBudgets();
+      return engineSupervisorLayer({
+        command: () =>
+          resolveEngineCommand(path, {
+            ...overrides,
+            socketPath,
+            packaged: app.isPackaged,
+            baseDir,
+            drainGraceSeconds: shutdown.drainGraceSeconds,
+            profiling: windowPreferences.get().profiling,
+          }),
+        environment,
         socketPath,
-        packaged: app.isPackaged,
-        baseDir,
-        nodeBinary: process.env.COGWORK_NODE,
-        engineEntry: process.env.COGWORK_ENGINE_ENTRY,
-        drainGraceSeconds: shutdown.drainGraceSeconds,
-        profiling: windowPreferences.get().profiling,
-        performanceWorkspace: process.env.COGWORK_PERFORMANCE_WORKSPACE,
-      }),
-    environment,
-    socketPath,
-    probe: isDaemonListening,
-    awaitReachable: waitForDaemonListening,
-    terminateTimeout: shutdown.terminateTimeoutMillis,
-  });
-};
+        probe: isDaemonListening,
+        awaitReachable: waitForDaemonListening,
+        terminateTimeout: shutdown.terminateTimeoutMillis,
+      });
+    }).pipe(Effect.orDie),
+  );
 
 const captureMainProfile = (input: ProcessProfileInput) =>
   makeLiveProcessProfiler().pipe(
@@ -181,6 +198,16 @@ const systemResumePublisherLayer = Layer.effectDiscard(
 
 const nodePlatformLayer = Layer.merge(NodeFileSystem.layer, NodePath.layer);
 
+const prepareDiagnosticsDirectory = Effect.fn("DesktopMain.prepareDiagnosticsDirectory")(function* () {
+  const fs = yield* FileSystem.FileSystem;
+  yield* fs.makeDirectory(diagnosticsDirectory, { recursive: true, mode: 0o700 });
+  yield* fs.chmod(diagnosticsDirectory, 0o700);
+}, Effect.orDie);
+
+const diagnosticsDirectoryLayer = Layer.effectDiscard(prepareDiagnosticsDirectory()).pipe(
+  Layer.provide(NodeFileSystem.layer),
+);
+
 const childProcessSpawnerLayer = NodeChildProcessSpawner.layer.pipe(Layer.provide(nodePlatformLayer));
 
 const windowLayer = windowPreferencesLayer.pipe(Layer.provideMerge(nodePlatformLayer));
@@ -196,7 +223,13 @@ const makeRuntimeLayer = (
     Layer.provide(supervisor),
     Layer.provide(engineLoggerLayer),
   );
-  return Layer.mergeAll(supervisor, publisher, systemResumePublisherLayer, engineLoggerLayer);
+  return Layer.mergeAll(
+    diagnosticsDirectoryLayer,
+    supervisor,
+    publisher,
+    systemResumePublisherLayer,
+    engineLoggerLayer,
+  );
 };
 
 const mainLayer = Layer.provideMerge(
@@ -205,7 +238,7 @@ const mainLayer = Layer.provideMerge(
       const environment = yield* resolveDesktopEnvironment({
         inherited: process.env,
         platform: process.platform,
-      }).pipe(Effect.provide(childProcessSpawnerLayer), Effect.provide(engineLoggerLayer));
+      }).pipe(Effect.provide(Layer.merge(childProcessSpawnerLayer, engineLoggerLayer)));
       const windowPreferences = yield* WindowPreferencesStore;
       return makeRuntimeLayer(environment, windowPreferences);
     }),
@@ -215,9 +248,70 @@ const mainLayer = Layer.provideMerge(
 
 const runtime = ManagedRuntime.make(mainLayer);
 
+const openShell = (notifications: DesktopNotifications) => {
+  showWindow();
+  [...shellState.pendingUrls, ...cogworkUrls(process.argv)].forEach((url) => {
+    notifications.openUrl(url);
+  });
+  shellState.pendingUrls.length = 0;
+  createTray({
+    onShow: showWindow,
+    onQuit: requestQuit,
+  });
+
+  app.on("activate", showWindow);
+  app.on("second-instance", (_event, commandLine) => {
+    const urls = cogworkUrls(commandLine);
+    if (urls.length === 0) {
+      showWindow();
+      return;
+    }
+    urls.forEach((url) => {
+      notifications.openUrl(url);
+    });
+  });
+};
+
+const startEngine = Effect.fn("DesktopMain.startEngine")(function* (notifications: DesktopNotifications) {
+  const supervisor = yield* EngineSupervisor;
+  const windowPreferences = yield* WindowPreferencesStore;
+  yield* Effect.sync(() =>
+    registerIpc({
+      socketPath,
+      supervisor,
+      windowPreferences,
+      diagnosticsDirectory,
+      captureMainProfile,
+      isTrustedSender: (sender) =>
+        BrowserWindow.getAllWindows().some((window) => window.webContents === sender),
+      runtime,
+      notifications,
+      chooseFolder: (sender) => {
+        const options = { properties: ["openDirectory" as const] };
+        const window = BrowserWindow.fromWebContents(sender);
+        const opened = window ? dialog.showOpenDialog(window, options) : dialog.showOpenDialog(options);
+        return opened.then((result) => (result.canceled ? null : (result.filePaths[0] ?? null)));
+      },
+    }),
+  );
+
+  const startExit = yield* Effect.exit(supervisor.start);
+  if (Exit.isFailure(startExit) && Cause.hasInterruptsOnly(startExit.cause)) return;
+  if (Exit.isFailure(startExit)) mainLogger.error("Engine startup failed", startExit.cause);
+  const status = yield* SubscriptionRef.get(supervisor.status);
+  if (status === "adopted" && windowPreferences.get().profiling) {
+    yield* windowPreferences.set({ profiling: false });
+  }
+  yield* Effect.sync(() => openShell(notifications));
+});
+
+const logStartupFailure = (exit: Exit.Exit<void>) => {
+  if (Exit.isFailure(exit) && !Cause.hasInterruptsOnly(exit.cause)) {
+    mainLogger.error("Desktop startup failed", exit.cause);
+  }
+};
+
 const bootstrap = () => {
-  mkdirSync(diagnosticsDirectory, { recursive: true, mode: 0o700 });
-  chmodSync(diagnosticsDirectory, 0o700);
   crashReporter.start({ uploadToServer: false });
   app.setAsDefaultProtocolClient("cogwork");
   app.once("ready", (_event, launchInfo: unknown) => {
@@ -227,7 +321,7 @@ const bootstrap = () => {
     event.preventDefault();
     acceptCogworkUrl(url);
   });
-  app.whenReady().then(async () => {
+  app.whenReady().then(() => {
     app.on("before-quit", () => {
       control.quitting = true;
       shellState.notifications?.closeAll();
@@ -248,57 +342,7 @@ const bootstrap = () => {
 
     const notifications: DesktopNotifications = Effect.runSync(makeDesktopNotifications());
     shellState.notifications = notifications;
-    const supervisor = await runtime.runPromise(EngineSupervisor);
-    const windowPreferences = await runtime.runPromise(WindowPreferencesStore);
-    registerIpc({
-      socketPath,
-      supervisor,
-      windowPreferences,
-      diagnosticsDirectory,
-      captureMainProfile,
-      isTrustedSender: (sender) =>
-        BrowserWindow.getAllWindows().some((window) => window.webContents === sender),
-      runtime,
-      notifications,
-      chooseFolder: async (sender) => {
-        const options = { properties: ["openDirectory" as const] };
-        const window = BrowserWindow.fromWebContents(sender);
-        const result = window
-          ? await dialog.showOpenDialog(window, options)
-          : await dialog.showOpenDialog(options);
-        return result.canceled ? null : (result.filePaths[0] ?? null);
-      },
-    });
-
-    const startExit = await runtime.runPromiseExit(supervisor.start);
-    if (Exit.isFailure(startExit) && Cause.hasInterruptsOnly(startExit.cause)) return;
-    if (Exit.isFailure(startExit)) mainLogger.error("Engine startup failed", startExit.cause);
-    const status = runtime.runSync(SubscriptionRef.get(supervisor.status));
-    if (status === "adopted" && windowPreferences.get().profiling) {
-      await runtime.runPromise(windowPreferences.set({ profiling: false }));
-    }
-
-    showWindow();
-    [...shellState.pendingUrls, ...cogworkUrls(process.argv)].forEach((url) => {
-      notifications.openUrl(url);
-    });
-    shellState.pendingUrls.length = 0;
-    createTray({
-      onShow: showWindow,
-      onQuit: requestQuit,
-    });
-
-    app.on("activate", showWindow);
-    app.on("second-instance", (_event, commandLine) => {
-      const urls = cogworkUrls(commandLine);
-      if (urls.length === 0) {
-        showWindow();
-        return;
-      }
-      urls.forEach((url) => {
-        notifications.openUrl(url);
-      });
-    });
+    return runtime.runPromiseExit(startEngine(notifications)).then(logStartupFailure);
   });
 };
 

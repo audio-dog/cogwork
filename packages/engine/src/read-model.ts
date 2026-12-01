@@ -15,26 +15,29 @@ export const readyToMergeByWorkspace = Effect.fn("ReadModel.readyToMergeByWorksp
   const artifacts = yield* artifactStore.all.pipe(
     Effect.catchTag("ControlStoreFailure", (error) =>
       Effect.logWarning("Ready to merge artifacts unavailable", { message: error.message }).pipe(
-        Effect.map(() => null),
+        Effect.as(null),
       ),
     ),
   );
   if (artifacts === null) return new Map<WorkspaceId, ReadonlyArray<ReadyToMergeItem>>();
-  const entries = yield* Effect.forEach(registry.workspaces, (workspace) =>
-    sourceControl
-      .readyToMerge(
-        workspace,
-        artifacts.filter((artifact) => artifact.workspace === workspace.config.id),
-      )
-      .pipe(
-        Effect.map((items) => [[workspace.config.id, items] as const]),
-        Effect.catchTag("IssueTrackerError", (error) =>
-          Effect.logWarning("Ready to merge read failed", {
-            workspace: workspace.config.id,
-            message: error.message,
-          }).pipe(Effect.map(() => [])),
+  const entries = yield* Effect.forEach(
+    registry.workspaces,
+    (workspace) =>
+      sourceControl
+        .readyToMerge(
+          workspace,
+          artifacts.filter((artifact) => artifact.workspace === workspace.config.id),
+        )
+        .pipe(
+          Effect.map((items) => [[workspace.config.id, items] as const]),
+          Effect.catchTag("IssueTrackerError", (error) =>
+            Effect.logWarning("Ready to merge read failed", {
+              workspace: workspace.config.id,
+              message: error.message,
+            }).pipe(Effect.map(() => [])),
+          ),
         ),
-      ),
+    { concurrency: 1 },
   );
   return new Map(entries.flat());
 });
