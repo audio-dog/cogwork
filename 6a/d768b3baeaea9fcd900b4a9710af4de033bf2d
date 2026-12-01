@@ -1,0 +1,21 @@
+apps/desktop/src/main/engine-supervisor-fixtures.ts
+  s_7f5333f89f40e4::t_9f663861ac4bd5 1,16-18,70-71,104-108,122-126
+apps/desktop/src/main/engine-supervisor-profile.test.ts
+  s_7f5333f89f40e4::t_b6add75cfc2fe9 11-14,78-81,105-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6ad768b3baeaea9fcd900b4a9710af4de033bf2d",
+  "prompts": {},
+  "sessions": {
+    "s_7f5333f89f40e4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b4e75475-dfef-4d7c-988a-0217aa7d5bf5",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
