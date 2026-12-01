@@ -14,7 +14,8 @@ import type { TriggerAdmission } from "./trigger-observation-admission";
 import { admission } from "./workflow-run-admissions-fixtures";
 import { document, reviewWorkspace, workflowServiceWith } from "./workflow-run-documents-fixtures";
 import { type HarnessBehavior, requirements, resultEvent, testProgram } from "./workflow-run-fixtures";
-import { managerLayer, WorktreeError, WorktreeManager } from "./worktree";
+import { managerLayer, WorktreeManager } from "./worktree";
+import { WorktreeError } from "./worktree-error";
 import { WorktreeFs, type WorktreeFsService } from "./worktree-fs";
 
 const checkoutAdmission: TriggerAdmission = {
@@ -182,7 +183,7 @@ const scriptedHarness = Effect.fn("WorkflowRunTest.scriptedHarness")(function* (
   return { run, visits };
 });
 
-const resultTurn = (object: unknown): HarnessTurn => Stream.make(resultEvent(object));
+const resultTurn = (object: unknown): HarnessTurn => Stream.fromEffect(resultEvent(object));
 
 const failedTurn: HarnessTurn = Stream.fail(
   new HarnessError({ reason: "turn", retryable: true, message: "The model connection closed" }),
@@ -440,7 +441,9 @@ describe("WorkflowRun", () => {
     Effect.gen(function* () {
       const { runner, coordination } = yield* checkoutProgram([]);
 
-      const outcomes = yield* Effect.forEach([1, 2, 3], () => runner.execute(checkoutAdmission));
+      const outcomes = yield* Effect.forEach([1, 2, 3], () => runner.execute(checkoutAdmission), {
+        concurrency: 1,
+      });
 
       assert.deepStrictEqual(
         {

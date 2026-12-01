@@ -6,7 +6,6 @@ import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
 import * as Option from "effect/Option";
-import * as Schema from "effect/Schema";
 import * as TxReentrantLock from "effect/TxReentrantLock";
 
 import { type BranchDivergence, Git, GitError, type GitOperationInProgress, type WorktreeEntry } from "./git";
@@ -19,6 +18,7 @@ import {
   operationMessage,
   unresolvableMessage,
 } from "./worktree-diagnostics";
+import { WorktreeError } from "./worktree-error";
 import { WorktreeFs } from "./worktree-fs";
 import { itemBranch, removeItemWorktree } from "./worktree-item";
 import { baseBranchOf, linkPathsFor, remoteOf, type WorktreeSettings } from "./worktree-settings";
@@ -26,17 +26,6 @@ import { baseBranchOf, linkPathsFor, remoteOf, type WorktreeSettings } from "./w
 export const worktreeEnsureDuration = Metric.timer("cogwork_worktree_ensure_duration", {
   description: "Time to ensure a worktree is ready for a Run.",
 });
-
-export class WorktreeError extends Schema.TaggedError<WorktreeError>()("WorktreeError", {
-  reason: Schema.Literals(["detached", "diverged", "operation-in-progress", "unsafe-branch"]),
-  branch: Schema.String,
-  path: Schema.optional(Schema.String),
-  remote: Schema.optional(Schema.String),
-  operation: Schema.optional(Schema.Literals(["merge", "rebase", "cherry-pick"])),
-  unmergedPaths: Schema.optional(Schema.Array(Schema.String)),
-  message: Schema.String,
-  retryable: Schema.Boolean,
-}) {}
 
 export interface WorkItemRef {
   readonly id: string;
@@ -132,7 +121,7 @@ export const make = Effect.gen(function* () {
           Effect.flatMap((locked) =>
             locked
               ? Effect.succeed(false)
-              : TxReentrantLock.acquireWrite(retentionLock).pipe(Effect.map(() => true)),
+              : TxReentrantLock.acquireWrite(retentionLock).pipe(Effect.as(true)),
           ),
         ),
       ),
@@ -169,9 +158,11 @@ export const make = Effect.gen(function* () {
   ) {
     yield* Effect.forEach(linkPathsFor(config), (relative) => linkPath(repoPath, worktreePath, relative), {
       discard: true,
+      concurrency: 1,
     });
     yield* Effect.forEach(config?.setup ?? [], (command) => fs.runCommand(worktreePath, command), {
       discard: true,
+      concurrency: 1,
     });
   });
 
@@ -499,8 +490,12 @@ export const make = Effect.gen(function* () {
         ? []
         : yield* Effect.filter(reapCandidates, (entry) => isIdle(entry, reapAfterMillis, now));
 
-    const tornDown = yield* Effect.forEach(orphaned, (entry) => attemptRemoval(repoPath, entry, true));
-    const reaped = yield* Effect.forEach(idle, (entry) => attemptRemoval(repoPath, entry, false));
+    const tornDown = yield* Effect.forEach(orphaned, (entry) => attemptRemoval(repoPath, entry, true), {
+      concurrency: 1,
+    });
+    const reaped = yield* Effect.forEach(idle, (entry) => attemptRemoval(repoPath, entry, false), {
+      concurrency: 1,
+    });
 
     return {
       tornDown: tornDown.filter((label): label is string => label !== null),

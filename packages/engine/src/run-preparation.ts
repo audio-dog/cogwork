@@ -32,7 +32,8 @@ import { SessionStore } from "./session-store";
 import { SourceControlProvider } from "./source-control";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
-import { ticketSlug, type WorktreeError, WorktreeManager } from "./worktree";
+import { ticketSlug, WorktreeManager } from "./worktree";
+import type { WorktreeError } from "./worktree-error";
 
 const fallbackBranch = WorkItemRef.match({
   Issue: ({ id }) => ticketSlug(id),

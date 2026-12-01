@@ -1,10 +1,13 @@
 import {
   BranchName,
+  ConnectionId,
+  IssueTrackerType,
   keyOf,
   LineageId,
   WorkflowActionArtifact,
   type WorkItemRef,
   WorkspaceConfig,
+  WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
@@ -12,7 +15,6 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 
 import { CredentialStore } from "./credential-store";
 import { githubSourceControlActionEntries } from "./github/provider";
@@ -101,7 +103,7 @@ const codingWorktreeLayer = Layer.unwrap(
       pushBranch: (_workspace, branch) =>
         Ref.update(calls, (current) => [...current, `push-branch:${branch}`]),
       pushBranchIfAhead: (_workspace, branch) =>
-        Ref.update(calls, (current) => [...current, `push-if-ahead:${branch}`]).pipe(Effect.map(() => true)),
+        Ref.update(calls, (current) => [...current, `push-if-ahead:${branch}`]).pipe(Effect.as(true)),
     }),
   ),
 );
@@ -121,11 +123,15 @@ describe("WorkflowRun", () => {
       source: "control-store:workspace",
       repository: "owner/repo",
       contributions: [],
-      config: Schema.decodeSync(WorkspaceConfig)({
-        id: "github",
+      config: WorkspaceConfig.make({
+        id: WorkspaceId.make("github"),
         displayName: "github",
         checkoutPath: "/repos/github",
-        issueTracker: { type: "github", connectionId: "github/owner" },
+        issueTracker: {
+          type: IssueTrackerType.make("github"),
+          connectionId: ConnectionId.make("github/owner"),
+        },
+        linearHistory: false,
       }),
     } satisfies RegisteredWorkspace;
     const contribution = issueTrackerWorkflowCatalogContribution("github");
