@@ -1,6 +1,17 @@
 import { ProcessProfileRequest, ProcessProfileResponse } from "@cogwork/process-diagnostics";
 import { expect } from "@effect/vitest";
-import { Cause, Deferred, Effect, Layer, PlatformError, Queue, Sink, Stream, SubscriptionRef } from "effect";
+import {
+  Cause,
+  Data,
+  Deferred,
+  Effect,
+  Layer,
+  PlatformError,
+  Queue,
+  Sink,
+  Stream,
+  SubscriptionRef,
+} from "effect";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
@@ -16,6 +27,11 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const decodeProfileRequest = Schema.decodeUnknownEffect(Schema.fromJsonString(ProcessProfileRequest));
 const encodeProfileResponse = Schema.encodeEffect(Schema.fromJsonString(ProcessProfileResponse));
+
+type SystemErrorReason = Data.TaggedEnum<{
+  Unknown: Omit<ConstructorParameters<typeof PlatformError.SystemError>[0], "_tag">;
+}>;
+export const SystemErrorReason = Data.taggedEnum<SystemErrorReason>();
 
 class FakeOutput {
   private readonly queue = Effect.runSync(Queue.make<Uint8Array, Cause.Done>());

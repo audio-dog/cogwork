@@ -178,7 +178,7 @@ const triggerRead = Effect.fn("linear.triggerRead")(function* (
   return { targets: reads, failures } satisfies TrackerTriggerRead;
 });
 
-export const makeIssueReads = (client: LinearClientService) => {
+export const issueReadsOf = (client: LinearClientService) => {
   return {
     observe: (workspace: WorkspaceIssueTrackerBinding) =>
       listItems(workspace, (target) => client.observeIssues(target, null)),
@@ -275,7 +275,7 @@ export const makeIssueReads = (client: LinearClientService) => {
   };
 };
 
-export const makeIssueActions = (client: LinearClientService) => {
+export const issueActionsOf = (client: LinearClientService) => {
   const targetForCreate = Effect.fn("linear.workflowCreateTarget")(function* (
     workspace: WorkspaceIssueTrackerBinding,
     input: CreateIssueInput,
