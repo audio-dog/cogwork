@@ -1,5 +1,7 @@
 import {
+  IssueTrackerType,
   keyOf,
+  LineageId,
   SourceControlType,
   WorkflowCatalogKey,
   WorkflowId,
@@ -12,7 +14,6 @@ import {
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import * as Schema from "effect/Schema";
 
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import type { RegisteredWorkspace } from "./projector";
@@ -22,8 +23,7 @@ import type { TargetContext } from "./workflow-action-entry";
 import { actionEntryFor } from "./workflow-action-registry";
 import { PullRequestReadiness, WorktreeManager } from "./worktree";
 
-const decodeEntry = Schema.decodeSync(WorkflowCatalogKey);
-const item = Schema.decodeSync(WorkItemId)("#901");
+const item = WorkItemId.make("#901");
 const currentPullRequestActions = [
   "push-to-this-pull-request",
   "comment-on-this-pull-request",
@@ -36,21 +36,22 @@ const workspace: RegisteredWorkspace = {
   source: "control-store:workspace",
   contributions: [],
   repository: "owner/repo",
-  config: Schema.decodeSync(WorkspaceConfig)({
-    id: "repo",
+  config: WorkspaceConfig.make({
+    id: WorkspaceId.make("repo"),
     displayName: "repo",
     checkoutPath: "/repo",
-    issueTracker: { type: "github" },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+    linearHistory: false,
   }),
 };
-const otherWorkspace = Schema.decodeSync(WorkspaceId)("other");
+const otherWorkspace = WorkspaceId.make("other");
 
 const issueRef = { _tag: "Issue", workspace: workspace.config.id, id: item } as const;
 const pullRequestRef = { _tag: "PullRequest", workspace: workspace.config.id, number: 42 } as const;
 const slackRef = { _tag: "SlackMessage", team: "T1", channel: "C1", ts: "1700.01" } as const;
 
 const admissionFor = (ref: WorkItemRef): TriggerAdmission => {
-  const entry = decodeEntry("github.issue-changed");
+  const entry = WorkflowCatalogKey.make("github.issue-changed");
   return {
     event: {
       key: ref,
@@ -61,9 +62,9 @@ const admissionFor = (ref: WorkItemRef): TriggerAdmission => {
       workspace: workspace.config.id,
     },
     subscription: {
-      workflow: Schema.decodeSync(WorkflowId)("source-control-writes"),
-      trigger: Schema.decodeSync(WorkflowNodeId)("issue-changed"),
-      operation: Schema.decodeSync(WorkflowNodeId)("write"),
+      workflow: WorkflowId.make("source-control-writes"),
+      trigger: WorkflowNodeId.make("issue-changed"),
+      operation: WorkflowNodeId.make("write"),
       entry,
       parameters: [],
       filters: [],
@@ -71,7 +72,7 @@ const admissionFor = (ref: WorkItemRef): TriggerAdmission => {
       catchUp: { since: 0 },
     },
     lineage: {
-      root: Schema.decodeSync(Schema.String.pipe(Schema.brand("LineageId")))(keyOf(ref)),
+      root: LineageId.make(keyOf(ref)),
       parent: null,
       hop: 0,
     },
@@ -118,7 +119,7 @@ const namedTargetOf = (action: string, snapshots: ReadonlyArray<PullRequestConte
 
 const frozen = {
   workspace: workspace.config.id,
-  app: Schema.decodeSync(SourceControlType)("github"),
+  app: SourceControlType.make("github"),
   issueTracker: workspace.config.issueTracker,
   repository: "owner/repo",
 };

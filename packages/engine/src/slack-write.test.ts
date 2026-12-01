@@ -2,6 +2,8 @@ import {
   Connection,
   connectionIdOf,
   SlackChannelId,
+  SlackMessageTs,
+  SlackTeamId,
   SlackWriteKey,
   WorkflowActionTarget,
 } from "@cogwork/contracts";
@@ -18,7 +20,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import type { ConnectionStoreService } from "./connection";
 import type { Credential } from "./credential-store";
-import type { SlackMessage, SlackSession } from "./slack-source";
+import type { SlackMessage, SlackSession } from "./slack-client";
 import { make } from "./slack-write";
 
 const slackConnection = Connection.make({
@@ -32,19 +34,13 @@ const session: SlackSession = {
   user: "U123",
   token: Redacted.make("xoxp-test"),
 };
-const channelId = Schema.decodeSync(SlackChannelId);
-const writeKey = Schema.decodeSync(SlackWriteKey);
-const messageTarget = (channel: string, ts: string, threadTs: string) => {
-  const target = Schema.decodeSync(WorkflowActionTarget)({
-    _tag: "SlackMessage",
-    team: session.team,
-    channel,
-    ts,
-    threadTs,
+const messageTarget = (channel: string, ts: string, threadTs: string) =>
+  WorkflowActionTarget.cases.SlackMessage.make({
+    team: SlackTeamId.make(session.team),
+    channel: SlackChannelId.make(channel),
+    ts: SlackMessageTs.make(ts),
+    threadTs: SlackMessageTs.make(threadTs),
   });
-  if (!WorkflowActionTarget.guards.SlackMessage(target)) throw new Error("expected Slack message target");
-  return target;
-};
 const connections: ConnectionStoreService = {
   overview: Effect.die("unused"),
   find: () => Effect.succeed(slackConnection),
@@ -93,17 +89,20 @@ const DraftBody = Schema.Struct({
   }),
 });
 
-const requestJson = (request: HttpClientRequest.HttpClientRequest) => {
+const requestText = (request: HttpClientRequest.HttpClientRequest) => {
   assert.strictEqual(request.body._tag, "Uint8Array");
   if (request.body._tag !== "Uint8Array") throw new Error("expected JSON request body");
-  const value: unknown = JSON.parse(new TextDecoder().decode(request.body.body));
-  return value;
+  return new TextDecoder().decode(request.body.body);
 };
+const decodePostBody = Schema.decodeEffect(Schema.fromJsonString(PostBody));
+const decodeReactionBody = Schema.decodeEffect(Schema.fromJsonString(ReactionBody));
+const decodeDraftBody = Schema.decodeEffect(Schema.fromJsonString(DraftBody));
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 const response = (request: HttpClientRequest.HttpClientRequest, body: unknown, status = 200) =>
   HttpClientResponse.fromWeb(
     request,
-    new Response(JSON.stringify(body), {
+    Response.json(body, {
       status,
       headers: { "content-type": "application/json", ...(status === 429 ? { "retry-after": "12" } : {}) },
     }),
@@ -139,36 +138,51 @@ describe("Slack write port", () => {
       const posts = yield* Ref.make<ReadonlyArray<typeof PostBody.Type>>([]);
       const http = HttpClient.make((request, url) => {
         assert.strictEqual(url.pathname, "/api/chat.postMessage");
-        const body = Schema.decodeUnknownSync(PostBody)(requestJson(request));
-        const ts = body.thread_ts ? "902.000" : "901.000";
-        const posted: SlackMessage = {
-          channel: body.channel,
-          ts,
-          threadTs: body.thread_ts ?? null,
-          text: body.text,
-          user: session.user,
-          appId: "A0CD4UYHKPX",
-          metadata: { eventType: body.metadata.event_type, writeKey: body.metadata.event_payload.write_key },
-          reactions: [],
-        };
-        return Ref.update(posts, (current) => [...current, body]).pipe(
-          Effect.andThen(
-            Ref.update(state, (current) =>
-              body.thread_ts
-                ? { ...current, replies: [...current.replies, posted] }
-                : { ...current, history: [...current.history, posted] },
-            ),
-          ),
-          Effect.map(() => response(request, { ok: true, channel: body.channel, ts })),
+        return decodePostBody(requestText(request)).pipe(
+          Effect.orDie,
+          Effect.flatMap((body) => {
+            const ts = body.thread_ts ? "902.000" : "901.000";
+            const posted: SlackMessage = {
+              channel: body.channel,
+              ts,
+              threadTs: body.thread_ts ?? null,
+              text: body.text,
+              user: session.user,
+              appId: "A0CD4UYHKPX",
+              metadata: {
+                eventType: body.metadata.event_type,
+                writeKey: body.metadata.event_payload.write_key,
+              },
+              reactions: [],
+            };
+            return Ref.update(posts, (current) => [...current, body]).pipe(
+              Effect.andThen(
+                Ref.update(state, (current) =>
+                  body.thread_ts
+                    ? { ...current, replies: [...current.replies, posted] }
+                    : { ...current, history: [...current.history, posted] },
+                ),
+              ),
+              Effect.map(() => response(request, { ok: true, channel: body.channel, ts })),
+            );
+          }),
         );
       });
       const slack = make(slackClient(state), http, connections);
       const item = messageTarget("C123", "900.000", "900.000");
 
-      const sent = yield* slack.sendMessage(channelId("C456"), "Hello", writeKey("send-key"));
-      const retriedSend = yield* slack.sendMessage(channelId("C456"), "Hello", writeKey("send-key"));
-      const replied = yield* slack.replyInThread(item, "On it", writeKey("reply-key"));
-      const retriedReply = yield* slack.replyInThread(item, "On it", writeKey("reply-key"));
+      const sent = yield* slack.sendMessage(
+        SlackChannelId.make("C456"),
+        "Hello",
+        SlackWriteKey.make("send-key"),
+      );
+      const retriedSend = yield* slack.sendMessage(
+        SlackChannelId.make("C456"),
+        "Hello",
+        SlackWriteKey.make("send-key"),
+      );
+      const replied = yield* slack.replyInThread(item, "On it", SlackWriteKey.make("reply-key"));
+      const retriedReply = yield* slack.replyInThread(item, "On it", SlackWriteKey.make("reply-key"));
 
       assert.strictEqual((yield* Ref.get(posts)).length, 2);
       assert.strictEqual(sent.ts, "901.000");
@@ -184,8 +198,9 @@ describe("Slack write port", () => {
       const reactions = yield* Ref.make<ReadonlyArray<typeof ReactionBody.Type>>([]);
       const http = HttpClient.make((request, url) => {
         assert.strictEqual(url.pathname, "/api/reactions.add");
-        const body = Schema.decodeUnknownSync(ReactionBody)(requestJson(request));
-        return Ref.update(reactions, (current) => [...current, body]).pipe(
+        return decodeReactionBody(requestText(request)).pipe(
+          Effect.orDie,
+          Effect.flatMap((body) => Ref.update(reactions, (current) => [...current, body])),
           Effect.map(() => response(request, { ok: false, error: "already_reacted" })),
         );
       });
@@ -211,7 +226,7 @@ describe("Slack write port", () => {
       const slack = make(slackClient(state), http, connections);
 
       const failure = yield* Effect.flip(
-        slack.sendMessage(channelId("C123"), "Hello", writeKey("write-key")),
+        slack.sendMessage(SlackChannelId.make("C123"), "Hello", SlackWriteKey.make("write-key")),
       );
 
       assert.strictEqual(failure.reason, "rate-limited");
@@ -237,7 +252,7 @@ describe("Slack write port", () => {
         connections,
       );
       const pending = yield* Effect.flip(
-        slack.sendMessage(channelId("C123"), "Hello", writeKey("write-key")),
+        slack.sendMessage(SlackChannelId.make("C123"), "Hello", SlackWriteKey.make("write-key")),
       ).pipe(Effect.forkChild({ startImmediately: true }));
 
       yield* TestClock.adjust("30 seconds");
@@ -254,21 +269,24 @@ describe("Slack write port", () => {
       const drafts = yield* Ref.make<ReadonlyArray<typeof DraftBody.Type>>([]);
       const http = HttpClient.make((request, url) => {
         assert.strictEqual(url.toString(), "https://mcp.slack.com/mcp");
-        const body = Schema.decodeUnknownSync(DraftBody)(requestJson(request));
-        return Ref.update(drafts, (current) => [...current, body]).pipe(
-          Effect.map(() => {
-            const result = {
+        return decodeDraftBody(requestText(request)).pipe(
+          Effect.tap((body) => Ref.update(drafts, (current) => [...current, body])),
+          Effect.flatMap((body) =>
+            encodeJson({
               jsonrpc: "2.0",
               id: body.id,
               result: { content: [{ type: "text", text: "Draft created" }] },
-            };
-            return HttpClientResponse.fromWeb(
+            }),
+          ),
+          Effect.orDie,
+          Effect.map((result) =>
+            HttpClientResponse.fromWeb(
               request,
-              new Response(`data: ${JSON.stringify(result)}\n\n`, {
+              new Response(`data: ${result}\n\n`, {
                 headers: { "content-type": "text/event-stream" },
               }),
-            );
-          }),
+            ),
+          ),
         );
       });
       const slack = make(slackClient(state), http, connections);

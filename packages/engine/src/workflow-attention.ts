@@ -106,55 +106,57 @@ export const make = Effect.gen(function* () {
   };
 
   return {
-    list: Effect.all([
-      observationStore.admissions,
-      observationStore.processed,
-      actionPlans.list,
-      workflows.list,
-    ]).pipe(
+    list: Effect.all(
+      [observationStore.admissions, observationStore.processed, actionPlans.list, workflows.list],
+      { concurrency: 1 },
+    ).pipe(
       Effect.flatMap(([admissions, processed, plans, listed]) => {
         const records = new Map(listed.workflows.map((record) => [record.id, record]));
-        return Effect.forEach(parkedAdmissions(admissions), (admission) =>
-          coordination.read(admission.event.key).pipe(
-            Effect.map((view) => {
-              const operation = {
-                workflow: admission.subscription.workflow,
-                operation: admission.subscription.operation,
-              };
-              const gate = view.gate(operation, admission.event.revision);
-              if (gate._tag !== "Parked") return null;
-              const item = keyOf(admission.event.key);
-              const plan = plans
-                .filter((candidate) => candidate.item === item && candidate.workflow === operation.workflow)
-                .toSorted((left, right) => right.createdAtMillis - left.createdAtMillis)
-                .at(0);
-              const changedSinceParked = admissions.some(
-                (candidate) =>
-                  keyOf(candidate.event.key) === item &&
-                  candidate.event.revision !== admission.event.revision,
-              );
-              const record = records.get(operation.workflow);
-              return {
-                item: admission.event.key,
-                workflow: admission.subscription.workflow,
-                publishedRevision: record?.publishedRevision ?? 0,
-                operation: admission.subscription.operation,
-                lineage: admission.lineage,
-                summary: plan?.summary ?? parkSummary(gate.reason),
-                changedSinceParked,
-                commands: parkCommandsByReason[gate.reason._tag],
-                reason: gate.reason,
-                attempt: plan?.attempt ?? null,
-                parkedAtMillis: view.park?.atMillis ?? plan?.createdAtMillis ?? admission.event.atMillis,
-                plan: plan ?? null,
-              };
-            }),
-          ),
+        return Effect.forEach(
+          parkedAdmissions(admissions),
+          (admission) =>
+            coordination.read(admission.event.key).pipe(
+              Effect.map((view) => {
+                const operation = {
+                  workflow: admission.subscription.workflow,
+                  operation: admission.subscription.operation,
+                };
+                const gate = view.gate(operation, admission.event.revision);
+                if (gate._tag !== "Parked") return null;
+                const item = keyOf(admission.event.key);
+                const plan = plans
+                  .filter((candidate) => candidate.item === item && candidate.workflow === operation.workflow)
+                  .toSorted((left, right) => right.createdAtMillis - left.createdAtMillis)
+                  .at(0);
+                const changedSinceParked = admissions.some(
+                  (candidate) =>
+                    keyOf(candidate.event.key) === item &&
+                    candidate.event.revision !== admission.event.revision,
+                );
+                const record = records.get(operation.workflow);
+                return {
+                  item: admission.event.key,
+                  workflow: admission.subscription.workflow,
+                  publishedRevision: record?.publishedRevision ?? 0,
+                  operation: admission.subscription.operation,
+                  lineage: admission.lineage,
+                  summary: plan?.summary ?? parkSummary(gate.reason),
+                  changedSinceParked,
+                  commands: parkCommandsByReason[gate.reason._tag],
+                  reason: gate.reason,
+                  attempt: plan?.attempt ?? null,
+                  parkedAtMillis: view.park?.atMillis ?? plan?.createdAtMillis ?? admission.event.atMillis,
+                  plan: plan ?? null,
+                };
+              }),
+            ),
+          { concurrency: 1 },
         ).pipe(
           Effect.flatMap((parks) =>
             Effect.forEach(
               parks.filter((park) => park !== null),
               (park) => Effect.map(parentRunOf(park.lineage), (parentRun) => ({ ...park, parentRun })),
+              { concurrency: 1 },
             ),
           ),
           Effect.map((parks) =>

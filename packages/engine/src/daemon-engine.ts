@@ -50,7 +50,8 @@ import {
 import { layer as runRecorderLayer } from "./run-recorder";
 import { configFromControlStore, layer as schedulerLayer } from "./scheduler";
 import * as SessionStore from "./session-store";
-import { make as makeSlackSource, httpClientLayer as slackClientLayer } from "./slack-source";
+import { httpClientLayer as slackClientLayer } from "./slack-client";
+import { make as makeSlackSource } from "./slack-source";
 import { layer as slackWriteLayer } from "./slack-write";
 import { SourceControlProvider } from "./source-control";
 import { makeTrackerTriggerSource } from "./tracker-trigger-source";

@@ -14,6 +14,7 @@ import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
+import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { ContextAssembler } from "./context-assembler";
@@ -66,15 +67,18 @@ const makeCoordination = () =>
     const claims = yield* Ref.make(0);
     const activeClaim = yield* Ref.make<Claim | null>(null);
     const read = (_ref?: unknown) =>
-      Effect.all([
-        Ref.get(attempts),
-        Ref.get(parks),
-        Ref.get(processed),
-        Ref.get(handbacks),
-        Ref.get(observed),
-        Ref.get(activeClaim),
-        Clock.currentTimeMillis,
-      ]).pipe(
+      Effect.all(
+        [
+          Ref.get(attempts),
+          Ref.get(parks),
+          Ref.get(processed),
+          Ref.get(handbacks),
+          Ref.get(observed),
+          Ref.get(activeClaim),
+          Clock.currentTimeMillis,
+        ],
+        { concurrency: 1 },
+      ).pipe(
         Effect.map(
           ([
             currentAttempts,
@@ -139,11 +143,14 @@ const makeCoordination = () =>
     };
   });
 
-export const resultEvent = (object: unknown) => ({
-  type: "CUSTOM" as const,
-  name: "structured-output.complete" as const,
-  value: { object, raw: JSON.stringify(object) },
-});
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
+
+export const resultEvent = (object: unknown) =>
+  Effect.map(encodeJson(object).pipe(Effect.orDie), (raw) => ({
+    type: "CUSTOM" as const,
+    name: "structured-output.complete" as const,
+    value: { object, raw },
+  }));
 
 export const requirements = Layer.mergeAll(
   engineTestLayer(),
@@ -203,7 +210,9 @@ export const probedRequirements = Layer.merge(requirements, LogProbe.captureLaye
 
 export const refusedRunUpdates = Effect.fn("WorkflowRunTest.refusedRunUpdates")(function* () {
   const entries = yield* (yield* LogProbe).entries;
-  return entries.filter(({ message }) => JSON.stringify(message).includes("refused a status change"));
+  return yield* Effect.filter(entries, ({ message }) =>
+    Effect.map(encodeJson(message).pipe(Effect.orDie), (text) => text.includes("refused a status change")),
+  );
 });
 
 export const testProgram = (
@@ -252,7 +261,10 @@ export const testProgram = (
         preflight: behavior.preflight ?? (() => Effect.void),
         run:
           behavior.run ??
-          (() => Stream.fromEffect(Ref.modify(output, ([next, ...rest]) => [resultEvent(next), rest]))),
+          (() =>
+            Stream.fromEffect(
+              Ref.modify(output, ([next, ...rest]) => [next, rest]).pipe(Effect.flatMap(resultEvent)),
+            )),
       },
     ]);
     const runner = yield* makeWorkflowRun.pipe(
@@ -287,7 +299,9 @@ export const testProgram = (
 
 export const previousResultIssues = Effect.fn("WorkflowRunTest.previousResultIssues")(function* () {
   const ledger = yield* RunLedger;
-  const plans = yield* Effect.forEach(yield* ledger.listRuns(10), ({ id }) => ledger.getRunPlan(id));
+  const plans = yield* Effect.forEach(yield* ledger.listRuns(10), ({ id }) => ledger.getRunPlan(id), {
+    concurrency: 1,
+  });
   return plans
     .flatMap((plan) => plan?.operatingInstructions.resources ?? [])
     .filter(({ source }) => source === "previous-result-issues")
@@ -297,7 +311,7 @@ export const previousResultIssues = Effect.fn("WorkflowRunTest.previousResultIss
 export const runSessions = Effect.fn("WorkflowRunTest.runSessions")(function* () {
   const ledger = yield* RunLedger;
   const runs = yield* ledger.listRuns(10);
-  const plans = yield* Effect.forEach(runs, ({ id }) => ledger.getRunPlan(id));
+  const plans = yield* Effect.forEach(runs, ({ id }) => ledger.getRunPlan(id), { concurrency: 1 });
   return {
     sessions: new Set(runs.map(({ session }) => session)).size,
     requests: plans.map((plan) => plan?.messages[0]?.content ?? "").sort(),

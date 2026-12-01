@@ -7,15 +7,16 @@ import {
   WorkflowPark,
   WorkflowRecord,
 } from "@cogwork/contracts";
+import { assert, describe, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { describe, expect, it } from "vitest";
 
 import { harnessAlerts } from "./harness-alerts";
 
-const claude = Schema.decodeSync(HarnessName)("claude");
-const codex = Schema.decodeSync(HarnessName)("codex");
-const decodeWorkflow = Schema.decodeUnknownSync(WorkflowRecord);
-const decodePark = Schema.decodeUnknownSync(WorkflowPark);
+const claude = HarnessName.make("claude");
+const codex = HarnessName.make("codex");
+const decodeWorkflow = Schema.decodeUnknownEffect(WorkflowRecord);
+const decodePark = Schema.decodeUnknownEffect(WorkflowPark);
 
 const operation = (id: string, harness: string | null) => ({
   id,
@@ -81,75 +82,111 @@ const park = (reason: { readonly _tag: string }, operation = "triage") =>
   });
 
 describe("harnessAlerts", () => {
-  it("names the Harness and its sign-in command when an enabled Workflow uses it", () => {
-    const [alert] = harnessAlerts({
-      workflows: [workflow(true, "claude")],
-      defaultHarness: null,
-      readiness: readiness(notSignedIn),
-      parks: [],
-      dismissed: {},
-    });
-    expect(alert).toMatchObject({
-      harness: claude,
-      title: "Claude Code is not signed in",
-      signIn: "claude auth login",
-    });
-  });
-
-  it("resolves an Operation without a Harness to the default Harness", () => {
-    const alerts = harnessAlerts({
-      workflows: [workflow(true, null)],
-      defaultHarness: claude,
-      readiness: readiness(notSignedIn),
-      parks: [],
-      dismissed: {},
-    });
-    expect(alerts.map(({ harness }) => harness)).toEqual([claude]);
-  });
-
-  it.each([
-    ["the Harness is Ready", [workflow(true, "claude")], readiness(HarnessState.cases.Ready.make({}))],
-    ["no enabled Workflow uses the Harness", [workflow(false, "claude")], readiness(notSignedIn)],
-    ["enabled Workflows use another Harness", [workflow(true, "codex")], readiness(notSignedIn)],
-    ["the Harness is disabled", [workflow(true, "claude")], readiness(notSignedIn, false)],
-  ])("shows nothing when %s", (_case, workflows, current) => {
-    expect(
-      harnessAlerts({ workflows, defaultHarness: codex, readiness: current, parks: [], dismissed: {} }),
-    ).toEqual([]);
-  });
-
-  it("hides a dismissed alert until the Harness state or its message changes", () => {
-    const alertsFor = (state: HarnessState, dismissed: Readonly<Record<string, string>>) =>
-      harnessAlerts({
-        workflows: [workflow(true, "claude")],
+  it.effect("names the Harness and its sign-in command when an enabled Workflow uses it", () =>
+    Effect.gen(function* () {
+      const [alert] = harnessAlerts({
+        workflows: [yield* workflow(true, "claude")],
         defaultHarness: null,
-        readiness: readiness(state),
+        readiness: readiness(notSignedIn),
         parks: [],
-        dismissed,
+        dismissed: {},
       });
-    const [shown] = alertsFor(notSignedIn, {});
-    const dismissed = shown ? { [shown.harness]: shown.key } : {};
-    const otherCommand = HarnessState.cases.NotSignedIn.make({
-      signIn: HarnessSignIn.make({ command: "claude login" }),
-    });
-    const notInstalled = HarnessState.cases.NotInstalled.make({ diagnostic: "claude not on PATH" });
-    expect(alertsFor(notSignedIn, dismissed)).toEqual([]);
-    expect(alertsFor(otherCommand, dismissed)).toHaveLength(1);
-    expect(alertsFor(notInstalled, dismissed)).toHaveLength(1);
-  });
+      assert.deepInclude(alert, {
+        harness: claude,
+        title: "Claude Code is not signed in",
+        signIn: "claude auth login",
+      });
+    }),
+  );
 
-  it("counts the items its Operations parked as MissingOperation", () => {
-    const [alert] = harnessAlerts({
-      workflows: [workflow(true, "claude")],
-      defaultHarness: null,
-      readiness: readiness(notSignedIn),
-      parks: [
-        park({ _tag: "MissingOperation" }),
-        park({ _tag: "HopCap" }),
-        park({ _tag: "MissingOperation" }, "review"),
-      ],
-      dismissed: {},
-    });
-    expect(alert?.parked).toBe(1);
-  });
+  it.effect("resolves an Operation without a Harness to the default Harness", () =>
+    Effect.gen(function* () {
+      const alerts = harnessAlerts({
+        workflows: [yield* workflow(true, null)],
+        defaultHarness: claude,
+        readiness: readiness(notSignedIn),
+        parks: [],
+        dismissed: {},
+      });
+      assert.deepStrictEqual(
+        alerts.map(({ harness }) => harness),
+        [claude],
+      );
+    }),
+  );
+
+  it.effect.each([
+    {
+      case: "the Harness is Ready",
+      enabled: true,
+      harness: "claude",
+      current: readiness(HarnessState.cases.Ready.make({})),
+    },
+    {
+      case: "no enabled Workflow uses the Harness",
+      enabled: false,
+      harness: "claude",
+      current: readiness(notSignedIn),
+    },
+    {
+      case: "enabled Workflows use another Harness",
+      enabled: true,
+      harness: "codex",
+      current: readiness(notSignedIn),
+    },
+    {
+      case: "the Harness is disabled",
+      enabled: true,
+      harness: "claude",
+      current: readiness(notSignedIn, false),
+    },
+  ])("shows nothing when $case", ({ enabled, harness, current }) =>
+    Effect.gen(function* () {
+      const workflows = [yield* workflow(enabled, harness)];
+      assert.deepStrictEqual(
+        harnessAlerts({ workflows, defaultHarness: codex, readiness: current, parks: [], dismissed: {} }),
+        [],
+      );
+    }),
+  );
+
+  it.effect("hides a dismissed alert until the Harness state or its message changes", () =>
+    Effect.gen(function* () {
+      const workflows = [yield* workflow(true, "claude")];
+      const alertsFor = (state: HarnessState, dismissed: Readonly<Record<string, string>>) =>
+        harnessAlerts({
+          workflows,
+          defaultHarness: null,
+          readiness: readiness(state),
+          parks: [],
+          dismissed,
+        });
+      const [shown] = alertsFor(notSignedIn, {});
+      const dismissed = shown ? { [shown.harness]: shown.key } : {};
+      const otherCommand = HarnessState.cases.NotSignedIn.make({
+        signIn: HarnessSignIn.make({ command: "claude login" }),
+      });
+      const notInstalled = HarnessState.cases.NotInstalled.make({ diagnostic: "claude not on PATH" });
+      assert.deepStrictEqual(alertsFor(notSignedIn, dismissed), []);
+      assert.lengthOf(alertsFor(otherCommand, dismissed), 1);
+      assert.lengthOf(alertsFor(notInstalled, dismissed), 1);
+    }),
+  );
+
+  it.effect("counts the items its Operations parked as MissingOperation", () =>
+    Effect.gen(function* () {
+      const [alert] = harnessAlerts({
+        workflows: [yield* workflow(true, "claude")],
+        defaultHarness: null,
+        readiness: readiness(notSignedIn),
+        parks: [
+          yield* park({ _tag: "MissingOperation" }),
+          yield* park({ _tag: "HopCap" }),
+          yield* park({ _tag: "MissingOperation" }, "review"),
+        ],
+        dismissed: {},
+      });
+      assert.strictEqual(alert?.parked, 1);
+    }),
+  );
 });

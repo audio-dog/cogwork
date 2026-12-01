@@ -55,7 +55,6 @@ import { makeWorkflowRunExecutionContext } from "./workflow-run-execution-contex
 import { touchpointFailure } from "./workflow-run-pending-plan";
 import { makeWorkflowRunTouchpoints } from "./workflow-run-touchpoints";
 
-const runId = Schema.decodeSync(RunId);
 const failedTerminal: AgUiEvent = { type: "RUN_FINISHED", finishReason: "failed" };
 
 export type WorkflowRunOutcome = "completed" | "retry" | "skipped" | "waiting";
@@ -360,7 +359,7 @@ export const make = Effect.gen(function* () {
     runStarted: Effect.Effect<void>,
   ) {
     const claimed = yield* Ref.make<ClaimState>(ClaimState.Idle());
-    const id = runId(SecureRandom.uuidV4Unsafe());
+    const id = RunId.make(SecureRandom.uuidV4Unsafe());
     return yield* runControl
       .run(
         id,

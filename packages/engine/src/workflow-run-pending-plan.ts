@@ -27,7 +27,9 @@ import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { handOffAdmission, operationKeyOf } from "./workflow-run-admission";
 import type { PullRequestBuildInput, WorkflowRunAttempts } from "./workflow-run-attempts";
 
-const encodeDecision = Schema.encodeSync(Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)));
+const encodeDecision = Schema.encodeEffect(
+  Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)),
+);
 
 const agentInputIsMissing = (value: WorkflowAgentInputValue | undefined) =>
   value === undefined || (typeof value === "string" && value.trim().length === 0);
@@ -158,7 +160,7 @@ export const makeWorkflowRunPendingPlans = Effect.fn("WorkflowRun.makePendingPla
     yield* recorder.record(run, {
       type: "CUSTOM",
       name,
-      value: { object: value, raw: encodeDecision(value) },
+      value: { object: value, raw: yield* encodeDecision(value).pipe(Effect.orDie) },
     });
   });
 
