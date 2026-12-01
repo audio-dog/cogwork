@@ -1,3 +1,4 @@
+import * as Data from "effect/Data";
 import * as Schema from "effect/Schema";
 
 import { TrimmedNonEmptyString, WorkspaceId } from "./base-schemas";
@@ -265,164 +266,143 @@ export const admissibleSettingScope = (
     PrivateWorkspaceOverlay: () => true,
   });
 
-export type SettingResolutionCase =
-  | {
-      readonly _tag: "Admissible";
-      readonly name: string;
-      readonly family: "contribution" | "operation";
-      readonly setting: OperationSettingName | "enabled";
-      readonly scope: SettingScope;
-      readonly expected: boolean;
-    }
-  | {
-      readonly _tag: "Direction";
-      readonly name: string;
-      readonly expected: readonly SettingScope["_tag"][];
-    }
-  | {
-      readonly _tag: "ContributionDefault";
-      readonly name: string;
-      readonly authority: string;
-      readonly expected: boolean;
-    }
-  | {
-      readonly _tag: "ContributionEnabled";
-      readonly name: string;
-      readonly rows: readonly ContributionEnabledRow[];
-      readonly operator: "override-scalar";
-      readonly expected: boolean | null;
-    }
-  | {
-      readonly _tag: "ContributionUnion";
-      readonly name: string;
-      readonly rows: readonly ContributionUnionRow[];
-      readonly operator: "union-values";
-      readonly expected: readonly string[];
-    }
-  | {
-      readonly _tag: "Operation";
-      readonly name: string;
-      readonly rows: readonly OperationSettingRow[];
-      readonly setting: OperationSettingName;
-      readonly operator: ResolutionOperator;
-      readonly context: OperationSettingContext;
-      readonly expected: string | ModelOptionSelections | null;
-    };
+export type SettingResolutionCase = Data.TaggedEnum<{
+  Admissible: {
+    readonly name: string;
+    readonly family: "contribution" | "operation";
+    readonly setting: OperationSettingName | "enabled";
+    readonly scope: SettingScope;
+    readonly expected: boolean;
+  };
+  Direction: {
+    readonly name: string;
+    readonly expected: readonly SettingScope["_tag"][];
+  };
+  ContributionDefault: {
+    readonly name: string;
+    readonly authority: string;
+    readonly expected: boolean;
+  };
+  ContributionEnabled: {
+    readonly name: string;
+    readonly rows: readonly ContributionEnabledRow[];
+    readonly operator: "override-scalar";
+    readonly expected: boolean | null;
+  };
+  ContributionUnion: {
+    readonly name: string;
+    readonly rows: readonly ContributionUnionRow[];
+    readonly operator: "union-values";
+    readonly expected: readonly string[];
+  };
+  Operation: {
+    readonly name: string;
+    readonly rows: readonly OperationSettingRow[];
+    readonly setting: OperationSettingName;
+    readonly operator: ResolutionOperator;
+    readonly context: OperationSettingContext;
+    readonly expected: string | ModelOptionSelections | null;
+  };
+}>;
+const SettingResolutionCase = Data.taggedEnum<SettingResolutionCase>();
 
-const profile: SettingsProfileScope = { _tag: "SettingsProfile" };
-const host: RuntimeHostScope = { _tag: "RuntimeHost" };
+const profile = SettingsProfileScope.make({});
+const host = RuntimeHostScope.make({});
 const workspace = WorkspaceId.make("workspace");
-const workspaceInput: WorkspaceInputScope = { _tag: "WorkspaceInput", workspace };
-const overlay: PrivateWorkspaceOverlayScope = {
-  _tag: "PrivateWorkspaceOverlay",
-  workspace,
-};
+const workspaceInput = WorkspaceInputScope.make({ workspace });
+const overlay = PrivateWorkspaceOverlayScope.make({ workspace });
+const defaultLevel = DefaultSettingLevel.make({});
 const operationContext = { workflow: "workflow", operation: "operation", workspace };
 
 export const settingResolutionCases: readonly SettingResolutionCase[] = [
-  {
-    _tag: "Direction",
+  SettingResolutionCase.Direction({
     name: "orders every Scope from low to high",
     expected: ["SettingsProfile", "RuntimeHost", "WorkspaceInput", "PrivateWorkspaceOverlay"],
-  },
-  {
-    _tag: "Admissible",
+  }),
+  SettingResolutionCase.Admissible({
     name: "admits a contribution setting at Settings profile",
     family: "contribution",
     setting: "enabled",
     scope: profile,
     expected: true,
-  },
-  {
-    _tag: "Admissible",
+  }),
+  SettingResolutionCase.Admissible({
     name: "leaves the contribution Workspace input cell empty",
     family: "contribution",
     setting: "enabled",
     scope: workspaceInput,
     expected: false,
-  },
-  {
-    _tag: "Admissible",
+  }),
+  SettingResolutionCase.Admissible({
     name: "admits a contribution setting at Private workspace overlay",
     family: "contribution",
     setting: "enabled",
     scope: overlay,
     expected: true,
-  },
-  {
-    _tag: "Admissible",
+  }),
+  SettingResolutionCase.Admissible({
     name: "admits an Operation setting at Settings profile",
     family: "operation",
     setting: "model",
     scope: profile,
     expected: true,
-  },
-  {
-    _tag: "Admissible",
+  }),
+  SettingResolutionCase.Admissible({
     name: "leaves the contribution Runtime host cell empty",
     family: "contribution",
     setting: "enabled",
     scope: host,
     expected: false,
-  },
-  {
-    _tag: "Admissible",
+  }),
+  SettingResolutionCase.Admissible({
     name: "leaves non-Harness Operation setting Runtime host cells empty",
     family: "operation",
     setting: "model",
     scope: host,
     expected: false,
-  },
-  {
-    _tag: "Admissible",
+  }),
+  SettingResolutionCase.Admissible({
     name: "leaves every Operation setting Workspace input cell empty",
     family: "operation",
     setting: "model",
     scope: workspaceInput,
     expected: false,
-  },
-  {
-    _tag: "Admissible",
+  }),
+  SettingResolutionCase.Admissible({
     name: "admits only the Harness Operation setting at Runtime host",
     family: "operation",
     setting: "harness",
     scope: host,
     expected: true,
-  },
-  {
-    _tag: "Admissible",
+  }),
+  SettingResolutionCase.Admissible({
     name: "admits an Operation setting at Private workspace overlay",
     family: "operation",
     setting: "model",
     scope: overlay,
     expected: true,
-  },
-  {
-    _tag: "ContributionDefault",
+  }),
+  SettingResolutionCase.ContributionDefault({
     name: "enables a Settings profile contribution by default",
     authority: "local:user",
     expected: true,
-  },
-  {
-    _tag: "ContributionDefault",
+  }),
+  SettingResolutionCase.ContributionDefault({
     name: "enables a Private workspace contribution by default",
     authority: "local:private",
     expected: true,
-  },
-  {
-    _tag: "ContributionDefault",
+  }),
+  SettingResolutionCase.ContributionDefault({
     name: "enables a Plugin contribution by default",
     authority: "plugin:linear",
     expected: true,
-  },
-  {
-    _tag: "ContributionDefault",
+  }),
+  SettingResolutionCase.ContributionDefault({
     name: "keeps a repository offer off by default",
     authority: "local:repo",
     expected: false,
-  },
-  {
-    _tag: "ContributionEnabled",
+  }),
+  SettingResolutionCase.ContributionEnabled({
     name: "resolves contribution on or off in Scope direction",
     operator: "override-scalar",
     rows: [
@@ -430,9 +410,8 @@ export const settingResolutionCases: readonly SettingResolutionCase[] = [
       { scope: overlay, enabled: true },
     ],
     expected: true,
-  },
-  {
-    _tag: "ContributionUnion",
+  }),
+  SettingResolutionCase.ContributionUnion({
     name: "unions contribution identities without reconciling matching local names",
     operator: "union-values",
     rows: [
@@ -441,21 +420,19 @@ export const settingResolutionCases: readonly SettingResolutionCase[] = [
       { scope: overlay, contributions: ["local:private/skill/review"] },
     ],
     expected: ["plugin:linear/mcp/linear", "local:repo/mcp/linear", "local:private/skill/review"],
-  },
-  {
-    _tag: "Operation",
+  }),
+  SettingResolutionCase.Operation({
     name: "resolves a default in Scope direction",
     setting: "model",
     operator: "override-scalar",
     context: operationContext,
     rows: [
-      { setting: "model", level: { _tag: "Default" }, scope: profile, value: "profile-default" },
-      { setting: "model", level: { _tag: "Default" }, scope: overlay, value: "overlay-default" },
+      { setting: "model", level: defaultLevel, scope: profile, value: "profile-default" },
+      { setting: "model", level: defaultLevel, scope: overlay, value: "overlay-default" },
     ],
     expected: "overlay-default",
-  },
-  {
-    _tag: "Operation",
+  }),
+  SettingResolutionCase.Operation({
     name: "uses Runtime host for the default Harness",
     setting: "harness",
     operator: "override-scalar",
@@ -463,17 +440,17 @@ export const settingResolutionCases: readonly SettingResolutionCase[] = [
     rows: [
       {
         setting: "harness",
-        level: { _tag: "Default" },
+        level: defaultLevel,
         scope: profile,
         value: "cursor",
       },
       {
         setting: "harness",
-        level: { _tag: "Default" },
+        level: defaultLevel,
         scope: host,
         value: "codex",
       },
     ],
     expected: "codex",
-  },
+  }),
 ];
