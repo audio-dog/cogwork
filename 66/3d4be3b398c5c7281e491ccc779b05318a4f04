@@ -1,0 +1,31 @@
+docs/agent-patterns/effect-error-design.md
+  s_7fc3acc59af064::t_9bcd404123b238 16
+docs/agent-patterns/effect-service-layers.md
+  s_7fc3acc59af064::t_0585be88dbd19f 54
+docs/spec/control-store-convergence.md
+  s_7fc3acc59af064::t_604bceda55c2f7 9
+docs/spec/per-workspace-operating-instructions.md
+  s_7fc3acc59af064::t_a60fe23dbda17d 8
+docs/spec/performance-observability.md
+  s_7fc3acc59af064::t_d060886a683965 19
+docs/spec/trusted-bot-wake-signal.md
+  s_7fc3acc59af064::t_4f24ff9de9c551 11
+scripts/vendor.mjs
+  s_7fc3acc59af064::t_ec3e15c2e823fe 30-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "663d4be3b398c5c7281e491ccc779b05318a4f04",
+  "prompts": {},
+  "sessions": {
+    "s_7fc3acc59af064": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00d03191-adbf-4d30-b674-37f4c62b0928",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
