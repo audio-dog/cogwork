@@ -12,11 +12,23 @@ import {
   FileSystem,
   Layer,
   ManagedRuntime,
+  Option,
   Path,
+  Schema,
   Stream,
   SubscriptionRef,
 } from "effect";
-import { app, BrowserWindow, crashReporter, dialog, Notification, powerMonitor, shell } from "electron";
+import { flow } from "effect/Function";
+import {
+  app,
+  BrowserWindow,
+  crashReporter,
+  dialog,
+  ipcMain,
+  Notification,
+  powerMonitor,
+  shell,
+} from "electron";
 
 import appIdentity from "../../app-identity.json";
 import { defaultSocketPath } from "./daemon-paths";
@@ -35,7 +47,7 @@ import {
   broadcastSystemResume,
   registerIpc,
 } from "./ipc";
-import { engineLoggerLayer, mainLogger } from "./logger";
+import { engineLoggerLayer, mainLogger, startMainLogging } from "./logger";
 import { installShutdownBeforeQuit } from "./quit";
 import { isDaemonListening } from "./socket-probe";
 import { createTray } from "./tray";
@@ -46,6 +58,8 @@ import {
   WindowPreferencesStore,
   type WindowPreferencesStoreService,
 } from "./window-preferences";
+
+startMainLogging();
 
 const control = { quitting: false };
 
@@ -61,6 +75,7 @@ const diagnosticsDirectory = path.dirname(socketPath);
 const windowDeps: MainWindowDeps = {
   shouldQuit: () => control.quitting,
   requestQuit,
+  openWindows: () => BrowserWindow.getAllWindows(),
 };
 
 const showWindow = () => {
@@ -76,18 +91,21 @@ const notificationSettingsUrls: Partial<Record<NodeJS.Platform, string>> = {
   win32: "ms-settings:notifications",
 };
 
-const launchIdentifier = (launchInfo: unknown) => {
-  if (typeof launchInfo !== "object" || launchInfo === null || !("identifier" in launchInfo)) return null;
-  return typeof launchInfo.identifier === "string" ? launchInfo.identifier : null;
-};
+const launchIdentifier = flow(
+  Schema.decodeUnknownOption(Schema.Struct({ identifier: Schema.String })),
+  Option.map(({ identifier }) => identifier),
+  Option.getOrNull,
+);
 
 const cogworkUrls = (values: readonly string[]) => values.filter((value) => value.startsWith("cogwork://"));
 
-const shellState: {
+interface ShellState {
   notifications: DesktopNotifications | null;
   launchIdentifier: string | null;
   pendingUrls: string[];
-} = { notifications: null, launchIdentifier: null, pendingUrls: [] };
+}
+
+const shellState: ShellState = { notifications: null, launchIdentifier: null, pendingUrls: [] };
 
 const acceptCogworkUrl = (url: string) => {
   const notifications = shellState.notifications;
@@ -277,6 +295,7 @@ const startEngine = Effect.fn("DesktopMain.startEngine")(function* (notification
   const windowPreferences = yield* WindowPreferencesStore;
   yield* Effect.sync(() =>
     registerIpc({
+      ipcMain,
       socketPath,
       supervisor,
       windowPreferences,
@@ -288,7 +307,7 @@ const startEngine = Effect.fn("DesktopMain.startEngine")(function* (notification
       notifications,
       chooseFolder: (sender) => {
         const options = { properties: ["openDirectory" as const] };
-        const window = BrowserWindow.fromWebContents(sender);
+        const window = BrowserWindow.getAllWindows().find((candidate) => candidate.webContents === sender);
         const opened = window ? dialog.showOpenDialog(window, options) : dialog.showOpenDialog(options);
         return opened.then((result) => (result.canceled ? null : (result.filePaths[0] ?? null)));
       },
@@ -314,7 +333,7 @@ const logStartupFailure = (exit: Exit.Exit<void>) => {
 const bootstrap = () => {
   crashReporter.start({ uploadToServer: false });
   app.setAsDefaultProtocolClient("cogwork");
-  app.once("ready", (_event, launchInfo: unknown) => {
+  app.once("ready", (_event, launchInfo) => {
     shellState.launchIdentifier = launchIdentifier(launchInfo);
   });
   app.on("open-url", (event, url) => {

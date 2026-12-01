@@ -6,6 +6,7 @@ import {
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
+import { flow } from "effect/Function";
 import type * as ManagedRuntime from "effect/ManagedRuntime";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
@@ -13,10 +14,9 @@ import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-import { type BrowserWindow, ipcMain, type WebContents } from "electron";
+import type { BrowserWindow, IpcMain, IpcMainInvokeEvent, WebContents } from "electron";
 
 import {
-  type DesktopNotificationRequest,
   type DesktopNotificationStatus,
   desktopNotificationLimits,
   type EngineStatus,
@@ -32,37 +32,65 @@ import { mainLogger, rendererLogger } from "./logger";
 import { type MainProcessHealth, mainProcessHealth } from "./process-health";
 import type { WindowPreferencesStoreService } from "./window-preferences";
 
+export interface IpcSender {
+  isDestroyed(): boolean;
+  send(...args: Parameters<WebContents["send"]>): void;
+  once(event: "destroyed", listener: () => void): void;
+  off(event: "destroyed", listener: () => void): void;
+}
+
+interface IpcSenderEvent {
+  readonly sender: IpcSender;
+}
+
+type IpcInvokeListener = Parameters<IpcMain["handle"]>[1];
+
+type IpcListenerArguments = IpcInvokeListener extends (event: IpcMainInvokeEvent, ...args: infer Rest) => void
+  ? Rest
+  : never;
+
+export type IpcListener = (
+  event: IpcSenderEvent,
+  ...args: IpcListenerArguments
+) => ReturnType<IpcInvokeListener>;
+
+export interface IpcRegistrar {
+  handle(channel: string, listener: IpcListener): void;
+  on(channel: string, listener: IpcListener): void;
+}
+
 export interface IpcDeps {
+  readonly ipcMain: IpcRegistrar;
   readonly socketPath: string;
   readonly supervisor: EngineSupervisorService;
   readonly windowPreferences: WindowPreferencesStoreService;
   readonly diagnosticsDirectory: string;
   readonly captureMainProfile: (input: ProcessProfileInput) => Effect.Effect<string, ProcessProfileError>;
-  readonly isTrustedSender: (sender: WebContents) => boolean;
+  readonly isTrustedSender: (sender: IpcSender) => boolean;
   readonly runtime: ManagedRuntime.ManagedRuntime<EngineSupervisor, never>;
   readonly notifications: DesktopNotifications;
-  readonly chooseFolder: (sender: WebContents) => Promise<string | null>;
+  readonly chooseFolder: (sender: IpcSender) => Promise<string | null>;
 }
 
-const boundedText = (value: unknown, maximum: number) =>
-  typeof value === "string" && value.length > 0 && value.length <= maximum;
+const boundedText = (maximum: number) => Schema.NonEmptyString.check(Schema.isMaxLength(maximum));
 
-const isDesktopNotificationRequest = (value: unknown): value is DesktopNotificationRequest =>
-  typeof value === "object" &&
-  value !== null &&
-  "id" in value &&
-  boundedText(value.id, desktopNotificationLimits.id) &&
-  "focus" in value &&
-  boundedText(value.focus, desktopNotificationLimits.focus) &&
-  "title" in value &&
-  boundedText(value.title, desktopNotificationLimits.title) &&
-  "body" in value &&
-  boundedText(value.body, desktopNotificationLimits.body);
+const DesktopNotificationRequestSchema = Schema.Struct({
+  id: boundedText(desktopNotificationLimits.id),
+  focus: boundedText(desktopNotificationLimits.focus),
+  title: boundedText(desktopNotificationLimits.title),
+  body: boundedText(desktopNotificationLimits.body),
+});
+const decodeRequestList = Schema.decodeUnknownOption(Schema.Array(Schema.Unknown));
+const decodeNotificationRequest = Schema.decodeUnknownOption(DesktopNotificationRequestSchema);
 
-const notificationRequests = (input: unknown) =>
-  Array.isArray(input)
-    ? input.slice(0, desktopNotificationLimits.requests).filter(isDesktopNotificationRequest)
-    : [];
+const notificationRequests = flow(
+  decodeRequestList,
+  Option.getOrElse(() => []),
+  (requests) =>
+    requests
+      .slice(0, desktopNotificationLimits.requests)
+      .flatMap((request) => Option.toArray(decodeNotificationRequest(request))),
+);
 
 const WindowPreferencesSchema = Schema.Struct({
   closeToHide: Schema.optionalKey(Schema.Boolean),
@@ -84,7 +112,7 @@ const rendererProfileError = (error: ProcessProfileError) =>
 
 const authorizeDiagnostics = (
   deps: IpcDeps,
-  sender: WebContents,
+  sender: IpcSender,
   fail: (cause: unknown) => ProcessProfileError,
 ) => {
   if (deps.isTrustedSender(sender)) return Effect.void;
@@ -129,8 +157,10 @@ const captureProfile = Effect.fn("DesktopIpc.captureProfile")(function* (
 const makeCaptureProfileHandler = (deps: IpcDeps) => {
   const gate = Semaphore.makeUnsafe(1);
   const lastStartedAt = Ref.makeUnsafe(0);
-  const runCapture = Effect.fn("DesktopIpc.runLimitedCapture")(function* (input: unknown) {
-    const capture = Option.getOrNull(decodeProfileCapture(input));
+  const runCapture = Effect.fn("DesktopIpc.runLimitedCapture")(function* (
+    input: Option.Option<ProcessProfileCapture>,
+  ) {
+    const capture = Option.getOrNull(input);
     if (!capture) return yield* captureFailure("Invalid process profile request");
     const now = yield* Clock.currentTimeMillis;
     const previous = yield* Ref.get(lastStartedAt);
@@ -139,7 +169,10 @@ const makeCaptureProfileHandler = (deps: IpcDeps) => {
     }
     return yield* captureProfile(deps, capture).pipe(Effect.tap(() => Ref.set(lastStartedAt, now)));
   });
-  return Effect.fn("DesktopIpc.captureProfileHandler")(function* (sender: WebContents, input: unknown) {
+  return Effect.fn("DesktopIpc.captureProfileHandler")(function* (
+    sender: IpcSender,
+    input: Option.Option<ProcessProfileCapture>,
+  ) {
     yield* authorizeDiagnostics(deps, sender, captureFailure);
     const result = yield* gate.withPermitsIfAvailable(1)(runCapture(input));
     if (Option.isNone(result)) return yield* captureFailure("A process profile is already running");
@@ -149,11 +182,11 @@ const makeCaptureProfileHandler = (deps: IpcDeps) => {
 
 const setWindowPreferences = Effect.fn("DesktopIpc.setWindowPreferences")(function* (
   deps: IpcDeps,
-  sender: WebContents,
-  input: unknown,
+  sender: IpcSender,
+  input: Option.Option<typeof WindowPreferencesSchema.Type>,
 ) {
   yield* authorizeDiagnostics(deps, sender, preferencesFailure);
-  const preferences = Option.getOrNull(decodePreferences(input));
+  const preferences = Option.getOrNull(input);
   if (!preferences || (preferences.closeToHide === undefined && preferences.profiling === undefined)) {
     return yield* preferencesFailure("Invalid desktop preferences");
   }
@@ -175,7 +208,7 @@ const setWindowPreferences = Effect.fn("DesktopIpc.setWindowPreferences")(functi
 // underlying render frame can already be disposed — so `send` throws "Render frame was disposed".
 // That throw would otherwise escape the daemon socket's data pump as an uncaught exception. The
 // renderer re-subscribes once its frame is back, so dropping the frame here is the correct recovery.
-const safeSend = (contents: WebContents, channel: string, payload: unknown) => {
+const safeSend = (contents: IpcSender, channel: string, payload: Parameters<WebContents["send"]>[1]) => {
   if (contents.isDestroyed()) return false;
   try {
     contents.send(channel, payload);
@@ -195,6 +228,7 @@ interface RendererSession {
 const closeSessionScope = (scope: Scope.Closeable) => Scope.close(scope, Exit.void);
 
 export const registerIpc = (deps: IpcDeps) => {
+  const { ipcMain } = deps;
   const captureProfileHandler = makeCaptureProfileHandler(deps);
   const processHealth: MainProcessHealth = Effect.runSync(mainProcessHealth);
   deps.runtime.runFork(Scope.addFinalizer(deps.runtime.scope, processHealth.close));
@@ -211,22 +245,26 @@ export const registerIpc = (deps: IpcDeps) => {
 
   ipcMain.handle(IpcChannel.getWindowPreferences, () => deps.windowPreferences.get());
   ipcMain.handle(IpcChannel.getMainProcessHealth, () => deps.runtime.runPromise(processHealth.sample));
-  ipcMain.handle(IpcChannel.setWindowPreferences, (event, preferences: unknown) =>
+  ipcMain.handle(IpcChannel.setWindowPreferences, (event, preferences) =>
     deps.runtime.runPromise(
-      setWindowPreferences(deps, event.sender, preferences).pipe(Effect.mapError(rendererProfileError)),
+      setWindowPreferences(deps, event.sender, decodePreferences(preferences)).pipe(
+        Effect.mapError(rendererProfileError),
+      ),
     ),
   );
 
-  ipcMain.handle(IpcChannel.captureProcessProfile, (event, capture: unknown) =>
+  ipcMain.handle(IpcChannel.captureProcessProfile, (event, capture) =>
     deps.runtime.runPromise(
-      captureProfileHandler(event.sender, capture).pipe(Effect.mapError(rendererProfileError)),
+      captureProfileHandler(event.sender, decodeProfileCapture(capture)).pipe(
+        Effect.mapError(rendererProfileError),
+      ),
     ),
   );
 
   ipcMain.handle(IpcChannel.enableDesktopNotifications, (event) =>
     deps.isTrustedSender(event.sender) ? deps.notifications.enable() : deps.notifications.getStatus(),
   );
-  ipcMain.handle(IpcChannel.syncDesktopNotifications, (event, input: unknown) =>
+  ipcMain.handle(IpcChannel.syncDesktopNotifications, (event, input) =>
     deps.isTrustedSender(event.sender)
       ? deps.notifications.sync(notificationRequests(input))
       : deps.notifications.getStatus(),
@@ -242,16 +280,16 @@ export const registerIpc = (deps: IpcDeps) => {
     deps.isTrustedSender(event.sender) ? deps.chooseFolder(event.sender) : null,
   );
 
-  const sessions = new WeakMap<WebContents, RendererSession>();
+  const sessions = new WeakMap<IpcSender, RendererSession>();
 
-  const closeSession = (sender: WebContents) => {
+  const closeSession = (sender: IpcSender) => {
     const session = sessions.get(sender);
     if (!session) return Effect.void;
     return closeSessionScope(session.scope);
   };
 
   const openSession = Effect.fn("DesktopIpc.openSession")(function* (
-    sender: WebContents,
+    sender: IpcSender,
     sessionId: RpcSessionId,
   ) {
     yield* closeSession(sender);
