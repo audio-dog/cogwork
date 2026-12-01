@@ -110,6 +110,8 @@ export const effectStrictRules = { ...strict.rules, ...severityFromTsconfig, ...
 
 const effectRules = Object.keys(effectStrictRules);
 
+export const typeAwareCorrectnessRules = Object.fromEntries(typeAwareRules.map((rule) => [rule, "error"]));
+
 export default defineConfig({
   extends: [strict],
   options: {

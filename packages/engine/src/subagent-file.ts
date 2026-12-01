@@ -64,8 +64,13 @@ const yamlProblem = (error: unknown) =>
 
 const issuePaths = SchemaIssue.makeFormatterStandardSchemaV1({ leafHook: () => "", checkHook: () => "" });
 
+const pathKey = (segment: PropertyKey | { readonly key: PropertyKey }) =>
+  typeof segment === "object" ? segment.key : segment;
+
 const failedFields = (issue: SchemaIssue.Issue) => {
-  const fields = issuePaths(issue).issues.map(({ path }) => (path?.length ? path.join(".") : "(root)"));
+  const fields = issuePaths(issue).issues.map(({ path }) =>
+    path?.length ? path.map(pathKey).join(".") : "(root)",
+  );
   return [...new Set(fields)].join(", ");
 };
 

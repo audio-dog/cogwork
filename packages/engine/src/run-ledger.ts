@@ -80,7 +80,7 @@ const snapshotRunPlan = (plan: RunPlan) =>
     Effect.mapError((error) =>
       RunLedgerError.make({
         operation: acceptRunOperation,
-        message: `Run Plan snapshot failed: ${error}`,
+        message: `Run Plan snapshot failed: ${String(error)}`,
         retryable: false,
       }),
     ),

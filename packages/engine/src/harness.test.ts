@@ -9,6 +9,7 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+import * as Struct from "effect/Struct";
 
 import { ContextAssembler } from "./context-assembler";
 import { CredentialStore } from "./credential-store";
@@ -137,10 +138,9 @@ const request = () =>
 const requestFor = (harness: typeof name, model: string | null = null) =>
   Effect.map(request(), (base) => ({
     ...base,
-    plan: new RunPlan({
-      ...base.plan,
-      harness: { ...base.plan.harness, name: harness, model },
-    }),
+    plan: new RunPlan(
+      Struct.assign(base.plan, { harness: Struct.assign(base.plan.harness, { name: harness, model }) }),
+    ),
   }));
 
 describe("Harness", () => {
@@ -237,10 +237,14 @@ describe("Harness", () => {
         const base = yield* request();
         const configured = {
           ...base,
-          plan: new RunPlan({
-            ...base.plan,
-            harness: { ...base.plan.harness, model: "managed-model", options: { effort: "high" } },
-          }),
+          plan: new RunPlan(
+            Struct.assign(base.plan, {
+              harness: Struct.assign(base.plan.harness, {
+                model: "managed-model",
+                options: { effort: "high" },
+              }),
+            }),
+          ),
         };
         const error = yield* harness.run(configured).pipe(Stream.runDrain, Effect.flip);
 

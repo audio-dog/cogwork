@@ -13,6 +13,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
+import * as Struct from "effect/Struct";
 
 import { ControlStore } from "./control-store";
 import { DaemonEventBus } from "./daemon-event-bus";
@@ -99,7 +100,7 @@ const itemFromReadiness = (harness: HarnessService, name: HarnessName, readiness
   });
 
 const enabledItem = (settings: ReadonlyArray<HarnessEnablement>, item: HarnessReadinessItem) =>
-  HarnessReadinessItem.make({ ...item, enabled: harnessEnabled(settings, item.harness) });
+  HarnessReadinessItem.make(Struct.assign(item, { enabled: harnessEnabled(settings, item.harness) }));
 
 export const make = Effect.gen(function* () {
   const harness = yield* Harness;
