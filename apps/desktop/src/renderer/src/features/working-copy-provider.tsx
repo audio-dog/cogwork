@@ -42,7 +42,7 @@ export type ListWorkflowOptions = (
   workspaces: ReadonlyArray<WorkspaceId>,
 ) => Effect.Effect<ReadonlyArray<WorkflowOption>, WorkingCopyDaemonError>;
 
-export const makeWorkingCopiesClient = Effect.fn("WorkingCopies.client")(function* (
+export const workingCopiesClient = Effect.fn("WorkingCopies.client")(function* (
   listOptions: ListWorkflowOptions,
 ) {
   const copies = yield* WorkingCopies;
@@ -58,14 +58,14 @@ export const makeWorkingCopiesClient = Effect.fn("WorkingCopies.client")(functio
   };
 });
 
-export type WorkingCopiesClient = Effect.Success<ReturnType<typeof makeWorkingCopiesClient>>;
+export type WorkingCopiesClient = Effect.Success<ReturnType<typeof workingCopiesClient>>;
 
 export const workingCopiesAtom = Atom.keepAlive(
   DaemonAtomRpc.runtime.atom(
     Effect.gen(function* () {
       const rpc = yield* DaemonAtomRpc;
       const services = yield* Layer.build(workingCopiesLayer.pipe(Layer.provide(workingCopyDaemonLayer)));
-      return yield* makeWorkingCopiesClient((entry, parameter, workspaces) =>
+      return yield* workingCopiesClient((entry, parameter, workspaces) =>
         boundDaemonCall(rpc("ListWorkflowOptions", { entry, parameter, workspaces })),
       ).pipe(Effect.provideContext(services));
     }),

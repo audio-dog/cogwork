@@ -1,6 +1,7 @@
 import { defineConfig } from "oxlint";
 
 import c02 from "./configs/lint/areas/c-02.ts";
+import c04 from "./configs/lint/areas/c-04.ts";
 import c05 from "./configs/lint/areas/c-05.ts";
 import c06 from "./configs/lint/areas/c-06.ts";
 import c07 from "./configs/lint/areas/c-07.ts";
@@ -143,6 +144,7 @@ export default defineConfig({
     f22,
     f23,
     c02,
+    c04,
     c05,
     c06,
     c07,
