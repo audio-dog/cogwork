@@ -14,21 +14,19 @@ import * as RunLedger from "./run-ledger";
 import { RunRecorder, type RunRecorderService } from "./run-recorder";
 import { engineTestLayer } from "./testing/engine-test-layer";
 
-const runId = Schema.decodeSync(RunId);
-const branchName = Schema.decodeSync(BranchName);
-const workspace = Schema.decodeSync(WorkspaceId)("example");
-const workItem = Schema.decodeSync(WorkItemId)("#49");
-const harness = Schema.decodeSync(HarnessName)("cursor");
+const workspace = WorkspaceId.make("example");
+const workItem = WorkItemId.make("#49");
+const harness = HarnessName.make("cursor");
 
 const layer = engineTestLayer();
 
 const record = (id: string, status: "running" | "succeeded" = "running"): RunRecord => ({
-  id: runId(id),
+  id: RunId.make(id),
   workspace,
   workItem,
   operation: "implement" as const,
   harness,
-  branch: branchName("49-backfill"),
+  branch: BranchName.make("49-backfill"),
   session: null,
   usage: null,
   status,
@@ -58,7 +56,7 @@ const recordWatching = (rec: RunRecord, events: ReadonlyArray<AgUiEvent>) =>
     const recorder = yield* RunRecorder;
     const eventBus = yield* DaemonEventBus.DaemonEventBus;
     const subscription = yield* eventBus.subscribe();
-    yield* Effect.forEach(events, (item) => recorder.record(rec, item));
+    yield* Effect.forEach(events, (item) => recorder.record(rec, item), { concurrency: 1 });
     const live = yield* DaemonEventBus.runActivityStream(Stream.fromSubscription(subscription)).pipe(
       Stream.take(events.length),
       Stream.runCollect,
@@ -67,7 +65,9 @@ const recordWatching = (rec: RunRecord, events: ReadonlyArray<AgUiEvent>) =>
   });
 
 const seed = (rec: RunRecord, events: ReadonlyArray<AgUiEvent>) =>
-  Effect.flatMap(RunRecorder, (recorder) => Effect.forEach(events, (item) => recorder.record(rec, item)));
+  Effect.flatMap(RunRecorder, (recorder) =>
+    Effect.forEach(events, (item) => recorder.record(rec, item), { concurrency: 1 }),
+  );
 
 const watchActivities = (id: RunId | undefined) =>
   Stream.unwrap(watchActivity(id)).pipe(
@@ -86,7 +86,7 @@ describe("watchActivity", () => {
     Effect.gen(function* () {
       const ledger = yield* RunLedger.RunLedger;
       const recorder = yield* RunRecorder;
-      const id = runId("run-1");
+      const id = RunId.make("run-1");
       const rec = record("run-1");
 
       yield* ledger.insertRun(rec);
@@ -122,7 +122,7 @@ describe("watchActivity", () => {
     Effect.gen(function* () {
       const ledger = yield* RunLedger.RunLedger;
       const eventBus = yield* DaemonEventBus.DaemonEventBus;
-      const id = runId("run-1");
+      const id = RunId.make("run-1");
       const rec = record("run-1");
 
       yield* ledger.insertRun(rec);
@@ -161,9 +161,10 @@ describe("watchActivity", () => {
       const ledger = yield* RunLedger.RunLedger;
       const recorder = yield* RunRecorder;
       const eventBus = yield* DaemonEventBus.DaemonEventBus;
-      const id = runId("run-1");
+      const id = RunId.make("run-1");
       const rec = record("run-1");
       const late = event({ type: "TEXT_MESSAGE_CONTENT", delta: "late" });
+      const lateData = yield* Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown))(late);
 
       yield* ledger.insertRun(rec);
       yield* seed(rec, [
@@ -182,7 +183,7 @@ describe("watchActivity", () => {
                       seq: 2,
                       type: late.type,
                       name: null,
-                      data: JSON.stringify(late),
+                      data: lateData,
                       atMillis: 1002,
                     }),
                     eventBus.publishActivity(activity("run-1", 2, late, 1002)),
@@ -209,7 +210,7 @@ describe("watchActivity", () => {
   it.effect("replays a settled run as the very activities its live watchers saw", () =>
     Effect.gen(function* () {
       const ledger = yield* RunLedger.RunLedger;
-      const id = runId("run-1");
+      const id = RunId.make("run-1");
       const rec = record("run-1");
 
       yield* ledger.insertRun(rec);
@@ -230,7 +231,7 @@ describe("watchActivity", () => {
   it.effect("replays the whole harness event and lifts its correlation ids onto the envelope", () =>
     Effect.gen(function* () {
       const ledger = yield* RunLedger.RunLedger;
-      const id = runId("run-1");
+      const id = RunId.make("run-1");
       const rec = record("run-1");
       const reasoning = event({
         type: "REASONING_MESSAGE_CONTENT",
@@ -280,7 +281,7 @@ describe("watchActivity", () => {
 
   it.effect("completes immediately for an unknown run id", () =>
     Effect.gen(function* () {
-      const seen = yield* Stream.unwrap(watchActivity(runId("missing"))).pipe(Stream.runCollect);
+      const seen = yield* Stream.unwrap(watchActivity(RunId.make("missing"))).pipe(Stream.runCollect);
       assert.deepStrictEqual([...seen], []);
     }).pipe(Effect.provide(layer), Effect.scoped),
   );
@@ -289,7 +290,7 @@ describe("watchActivity", () => {
     Effect.gen(function* () {
       const ledger = yield* RunLedger.RunLedger;
       const eventBus = yield* DaemonEventBus.DaemonEventBus;
-      const id = runId("run-1");
+      const id = RunId.make("run-1");
       const rec = record("run-1");
       yield* ledger.insertRun(rec);
       yield* seed(rec, [event({ type: "RUN_STARTED" })]);
@@ -316,7 +317,7 @@ describe("watchActivity", () => {
     Effect.gen(function* () {
       const ledger = yield* RunLedger.RunLedger;
       const eventBus = yield* DaemonEventBus.DaemonEventBus;
-      const id = runId("run-1");
+      const id = RunId.make("run-1");
       const rec = record("run-1");
       yield* ledger.insertRun(rec);
       yield* seed(rec, [event({ type: "RUN_STARTED" })]);
@@ -368,7 +369,7 @@ describe("watchActivity", () => {
       const seen = yield* Fiber.join(fiber);
       assert.deepStrictEqual(
         seen.map((item) => item.runId),
-        [runId("run-2")],
+        [RunId.make("run-2")],
       );
     }).pipe(Effect.provide(layer), Effect.scoped),
   );

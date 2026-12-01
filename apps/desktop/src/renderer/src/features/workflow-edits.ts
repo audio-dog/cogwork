@@ -7,6 +7,7 @@ import type {
   WorkflowTransition,
   WorkflowTransitionAnswer,
 } from "@cogwork/contracts";
+import * as Equal from "effect/Equal";
 
 export type Answers = ReadonlyArray<WorkflowTransitionAnswer>;
 
@@ -20,7 +21,7 @@ export const transitionAt = (operation: WorkflowOperation, when: Answers) =>
   operation.transitions.find((transition) => answersKey(transition.when) === answersKey(when));
 
 const sameAction = (a: WorkflowAction, b: WorkflowAction) =>
-  a.entry === b.entry && JSON.stringify(a.parameters) === JSON.stringify(b.parameters);
+  a.entry === b.entry && Equal.equals(a.parameters, b.parameters);
 
 const requiredProfile = (
   transitions: ReadonlyArray<WorkflowTransition>,

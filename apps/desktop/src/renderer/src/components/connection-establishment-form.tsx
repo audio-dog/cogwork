@@ -27,7 +27,7 @@ import { Spinner } from "@cogwork/ui/components/spinner";
 import { revalidateLogic, useForm } from "@tanstack/react-form";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { type ReactNode, useId, useState } from "react";
+import { type ComponentProps, type ReactNode, useId, useState } from "react";
 
 import {
   CredentialSourceTag,
@@ -143,6 +143,49 @@ function CredentialSourceField({
   );
 }
 
+function AccountField({
+  id,
+  system,
+  name,
+  value,
+  meta,
+  onBlur,
+  onChange,
+}: {
+  readonly id: string;
+  readonly system: ConnectionSystem;
+  readonly name: string;
+  readonly value: string;
+  readonly meta: {
+    readonly isTouched: boolean;
+    readonly isValid: boolean;
+    readonly errors: ComponentProps<typeof FieldError>["errors"];
+  };
+  readonly onBlur: () => void;
+  readonly onChange: (next: string) => void;
+}) {
+  const invalid = meta.isTouched && !meta.isValid;
+  return (
+    <Field data-invalid={invalid}>
+      <FieldLabel htmlFor={id}>Account</FieldLabel>
+      <Input
+        id={id}
+        name={name}
+        value={value}
+        onBlur={onBlur}
+        onChange={(event) => onChange(event.target.value)}
+        aria-invalid={invalid}
+        placeholder="acme"
+        autoComplete="off"
+      />
+      <FieldDescription>
+        The {connectionSystemLabel(system)} account this Connection signs in as.
+      </FieldDescription>
+      {invalid ? <FieldError errors={meta.errors} /> : null}
+    </Field>
+  );
+}
+
 export function ConnectionEstablishmentDialog({
   system,
   account,
@@ -204,28 +247,17 @@ export function ConnectionEstablishmentDialog({
           <FieldGroup>
             {system !== "github" && account === undefined ? (
               <form.Field name="account">
-                {(field) => {
-                  const invalid = field.state.meta.isTouched && !field.state.meta.isValid;
-                  return (
-                    <Field data-invalid={invalid}>
-                      <FieldLabel htmlFor={`${fieldId}-account`}>Account</FieldLabel>
-                      <Input
-                        id={`${fieldId}-account`}
-                        name={field.name}
-                        value={field.state.value}
-                        onBlur={field.handleBlur}
-                        onChange={(event) => field.handleChange(event.target.value)}
-                        aria-invalid={invalid}
-                        placeholder="acme"
-                        autoComplete="off"
-                      />
-                      <FieldDescription>
-                        The {connectionSystemLabel(system)} account this Connection signs in as.
-                      </FieldDescription>
-                      {invalid ? <FieldError errors={field.state.meta.errors} /> : null}
-                    </Field>
-                  );
-                }}
+                {(field) => (
+                  <AccountField
+                    id={`${fieldId}-account`}
+                    system={system}
+                    name={field.name}
+                    value={field.state.value}
+                    meta={field.state.meta}
+                    onBlur={field.handleBlur}
+                    onChange={field.handleChange}
+                  />
+                )}
               </form.Field>
             ) : null}
 
