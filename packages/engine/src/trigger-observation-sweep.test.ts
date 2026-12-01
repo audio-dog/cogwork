@@ -45,6 +45,48 @@ import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./tr
 import { type SourceFailure, type TriggerEvent, type TriggerSource, TriggerSources } from "./trigger-source";
 import { Workflows } from "./workflow";
 
+const gatedSweepDocument = (source: string) =>
+  Schema.decodeEffect(WorkflowDocument)({
+    ...selectedDocument,
+    triggers: [
+      {
+        id: "sweep",
+        entry: "schedule.sweep",
+        parameters: [
+          { id: "hour", value: "0" },
+          { id: "minute", value: "1" },
+          { id: "zone", value: "UTC" },
+          { id: "source", value: source },
+          { id: "state", value: "parked" },
+          { id: "idle-days", value: "30" },
+        ],
+        start: "summarize",
+      },
+    ],
+  });
+
+const parkedCoordination = Effect.fn("TriggerObservationTest.parkedCoordination")(function* (
+  atMillis: number,
+) {
+  const unparked = coordinationService(
+    yield* Ref.make<string | null>(null),
+    yield* Ref.make(0),
+    yield* Ref.make<string | null>(null),
+  );
+  return {
+    ...unparked,
+    read: (ref) =>
+      unparked
+        .read(ref)
+        .pipe(
+          Effect.map((view) => ({
+            ...view,
+            park: { reason: { _tag: "Stuck", summary: "parked" }, atMillis },
+          })),
+        ),
+  } satisfies CoordinationService;
+});
+
 describe("TriggerObservation", () => {
   it.effect("sweeps 60 parked idle issues across two ticks without repeating the first 50", () =>
     Effect.gen(function* () {
@@ -218,7 +260,6 @@ describe("TriggerObservation", () => {
               workspace.config.issueTracker.type === "linear" ? [parked(99, start - 200 * day)] : candidates,
             ),
           readProse: (_workspace, id) => Effect.succeed({ body: `Parked body ${id}`, comments: [] }),
-          assignees: () => Effect.succeed(["owner"]),
         }),
         Effect.provideService(
           WorkspaceRegistry,
@@ -251,24 +292,7 @@ describe("TriggerObservation", () => {
     Effect.gen(function* () {
       const start = Date.UTC(2026, 0, 1);
       yield* TestClock.setTime(start);
-      const sweepDocument = yield* Schema.decodeEffect(WorkflowDocument)({
-        ...selectedDocument,
-        triggers: [
-          {
-            id: "sweep",
-            entry: "schedule.sweep",
-            parameters: [
-              { id: "hour", value: "0" },
-              { id: "minute", value: "1" },
-              { id: "zone", value: "UTC" },
-              { id: "source", value: "workflow" },
-              { id: "state", value: "parked" },
-              { id: "idle-days", value: "30" },
-            ],
-            start: "summarize",
-          },
-        ],
-      });
+      const sweepDocument = yield* gatedSweepDocument("workflow");
       const pullRequestKey = { _tag: "PullRequest", workspace: selectedWorkspaceId, number: 7 } as const;
       const pullRequest = { author: "owner", headRef: "feature", closingIssueNumbers: [] };
       const store = yield* makeMemoryTriggerObservationStore;
@@ -286,19 +310,7 @@ describe("TriggerObservation", () => {
           lineage: { ...lineage, root: yield* Schema.decodeEffect(LineageId)(keyOf(pullRequestKey)) },
         },
       ]);
-      const processed = yield* Ref.make<string | null>(null);
-      const sourceRevision = yield* Ref.make<string | null>(null);
-      const unparked = coordinationService(processed, yield* Ref.make(0), sourceRevision);
-      const parked = {
-        ...unparked,
-        read: (ref) =>
-          unparked.read(ref).pipe(
-            Effect.map((view) => ({
-              ...view,
-              park: { reason: { _tag: "Stuck", summary: "parked" }, atMillis: start - 60 * 86_400_000 },
-            })),
-          ),
-      } satisfies CoordinationService;
+      const parked = yield* parkedCoordination(start - 60 * 86_400_000);
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, sweepDocument)))),
         Effect.provideService(Coordination, parked),
@@ -340,24 +352,7 @@ describe("TriggerObservation", () => {
       const start = Date.UTC(2026, 0, 1);
       const idleSince = start - 60 * 86_400_000;
       yield* TestClock.setTime(start);
-      const sweepDocument = yield* Schema.decodeEffect(WorkflowDocument)({
-        ...selectedDocument,
-        triggers: [
-          {
-            id: "sweep",
-            entry: "schedule.sweep",
-            parameters: [
-              { id: "hour", value: "0" },
-              { id: "minute", value: "1" },
-              { id: "zone", value: "UTC" },
-              { id: "source", value: "trackers" },
-              { id: "state", value: "parked" },
-              { id: "idle-days", value: "30" },
-            ],
-            start: "summarize",
-          },
-        ],
-      });
+      const sweepDocument = yield* gatedSweepDocument("trackers");
       const teammateItem = {
         ...selectedTrackerItem,
         id: yield* Schema.decodeEffect(WorkItemId)("#2"),
@@ -365,21 +360,7 @@ describe("TriggerObservation", () => {
         lastTouchedAtMillis: idleSince,
       } satisfies TrackerItem;
       const ownedItem = { ...selectedTrackerItem, lastTouchedAtMillis: idleSince } satisfies TrackerItem;
-      const unparked = coordinationService(
-        yield* Ref.make<string | null>(null),
-        yield* Ref.make(0),
-        yield* Ref.make<string | null>(null),
-      );
-      const parked = {
-        ...unparked,
-        read: (ref) =>
-          unparked.read(ref).pipe(
-            Effect.map((view) => ({
-              ...view,
-              park: { reason: { _tag: "Stuck", summary: "parked" }, atMillis: idleSince },
-            })),
-          ),
-      } satisfies CoordinationService;
+      const parked = yield* parkedCoordination(idleSince);
       const observation = yield* make.pipe(
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, sweepDocument)))),
         Effect.provideService(Coordination, parked),

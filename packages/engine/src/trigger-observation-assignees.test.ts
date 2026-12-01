@@ -142,19 +142,17 @@ describe("TriggerObservation", () => {
 
   it.effect("admits an Issue only when the assignees on its event name an allowlisted identity", () =>
     Effect.gen(function* () {
-      const { observation, scripted, assigneeReads, observed } = yield* makeWorkspaceObservation({
-        assignees: () => Effect.die("the assignee gate read an Issue's assignees again"),
-      });
+      const { observation, scripted, assigneeReads, observed } = yield* makeWorkspaceObservation();
       const changed = yield* observation.changes.pipe(
         Stream.take(1),
         Stream.runCollect,
         Effect.timeoutOption("1 second"),
         Effect.forkChild({ startImmediately: true }),
       );
-      const { assignees: _owner, ...unread } = selectedEvent;
+      const { assignees: _owner, ...withoutAssignees } = selectedEvent;
       yield* scripted.emit({ ...selectedEvent, revision: "someone-else", assignees: ["someone-else"] });
       yield* scripted.emit({ ...selectedEvent, revision: "unassigned", assignees: [] });
-      yield* scripted.emit({ ...unread, revision: "unread" });
+      yield* scripted.emit({ ...withoutAssignees, revision: "without-assignees" });
       yield* scripted.emit({ ...selectedEvent, revision: "owner" });
       yield* TestClock.adjust("1 second");
       const result = yield* Fiber.join(changed);
