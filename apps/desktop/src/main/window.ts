@@ -22,9 +22,9 @@ interface MainWindowResources {
 
 const loadRenderer = (window: BrowserWindow, resources: MainWindowResources): void => {
   if (is.dev && resources.rendererUrl) {
-    window.loadURL(resources.rendererUrl);
+    void window.loadURL(resources.rendererUrl);
   } else {
-    window.loadFile(resources.rendererFile);
+    void window.loadFile(resources.rendererFile);
   }
 };
 
@@ -94,7 +94,7 @@ const createMainWindow = (deps: MainWindowDeps, resources: MainWindowResources):
     // Only hand real web links to the OS — never a file:// or custom-scheme url that shell.openExternal
     // would launch as a local handler.
     const protocol = URL.parse(details.url)?.protocol;
-    if (protocol === "https:" || protocol === "http:") shell.openExternal(details.url);
+    if (protocol === "https:" || protocol === "http:") void shell.openExternal(details.url);
     return { action: "deny" };
   });
 

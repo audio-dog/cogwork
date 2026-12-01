@@ -18,7 +18,7 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
 
   const retry = () => {
     reset();
-    router.invalidate();
+    void router.invalidate();
   };
 
   return (

@@ -9,6 +9,7 @@ import {
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Struct from "effect/Struct";
 
 import type { PrSignals } from "../source-control";
 import type { RawPull } from "./client";
@@ -55,7 +56,9 @@ const artifact = WorkflowActionArtifact.make({
 
 describe("ready to merge", () => {
   it("requires Cogwork origin", () => {
-    const updated = WorkflowActionArtifact.make({ ...artifact, kind: "PullRequestUpdated" });
+    const updated = WorkflowActionArtifact.make(
+      Struct.assign(artifact, { kind: "PullRequestUpdated" as const }),
+    );
     assert.deepStrictEqual(readyToMergeArtifact(pull(), [artifact]), artifact);
     assert.deepStrictEqual(readyToMergeArtifact(pull({ authorLogin: "person" }), [artifact]), artifact);
     assert.isNull(readyToMergeArtifact(pull(), [updated]));

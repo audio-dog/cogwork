@@ -223,7 +223,7 @@ function startDeadline(
   handlers: Ref.Ref<ReadonlyMap<number, (response: FromServerEncoded) => Effect.Effect<void>>>,
   upstream: RpcClient.Protocol["Service"],
   encodeError: (error: DaemonRpcTimeout) => Effect.Effect<unknown, Schema.SchemaError>,
-  deadline: Duration.Input,
+  deadline: `${number} ${Duration.Unit}`,
   clientId: number,
   request: Extract<FromClientEncoded, { readonly _tag: "Request" }>,
 ) {
@@ -235,7 +235,7 @@ function startDeadline(
       Effect.andThen(deadlines.claim(clientId, key)),
       Effect.flatMap((claimed) => {
         if (!claimed) return Effect.void;
-        return encodeError(deadlineFailure(request.tag, String(deadline))).pipe(
+        return encodeError(deadlineFailure(request.tag, deadline)).pipe(
           Effect.orDie,
           Effect.flatMap((encodedError) =>
             notifyDeadline(handlers, clientId, request.id, encodedError).pipe(
@@ -258,7 +258,7 @@ function startDeadline(
 }
 
 export const daemonRpcDeadlineLayer = (
-  deadline: Duration.Input,
+  deadline: `${number} ${Duration.Unit}`,
 ): Layer.Layer<RpcClient.Protocol, never, RpcClient.Protocol> =>
   Layer.effect(
     RpcClient.Protocol,

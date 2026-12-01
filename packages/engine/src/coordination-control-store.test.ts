@@ -1,4 +1,13 @@
-import { keyOf, LineageId, WorkflowId, WorkItemId, type WorkItemRef, WorkspaceId } from "@cogwork/contracts";
+import {
+  Cause,
+  keyOf,
+  LineageId,
+  ParkReason,
+  WorkflowId,
+  WorkItemId,
+  WorkItemRef,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -8,22 +17,17 @@ import * as Result from "effect/Result";
 import * as TestClock from "effect/testing/TestClock";
 
 import { bootControlStoreLayer, controlStoreClientLayer } from "./control-store";
+import { CoordinationGate } from "./coordination";
 import { verifyCoordinationContract } from "./coordination-contract";
 import { makeControlStoreCoordination } from "./coordination-control-store";
 import { event, subscription } from "./trigger-observation-fixtures";
 import { makeControlStoreTriggerObservationStore } from "./trigger-observation-store";
 
-const item = {
-  _tag: "SlackMessage",
-  team: "T1",
-  channel: "C1",
-  ts: "1234.5",
-} as const satisfies WorkItemRef;
-const issue = {
-  _tag: "Issue",
+const item = WorkItemRef.cases.SlackMessage.make({ team: "T1", channel: "C1", ts: "1234.5" });
+const issue = WorkItemRef.cases.Issue.make({
   workspace: WorkspaceId.make("workspace"),
   id: WorkItemId.make("#1"),
-} as const satisfies WorkItemRef;
+});
 const operation = { workflow: "workflow", operation: "operate" };
 const lineage = { root: LineageId.make(keyOf(item)), parent: null, hop: 0 };
 const actedAdmission = {
@@ -44,7 +48,7 @@ layer(NodeServices.layer)((it) => {
       const path = yield* Path.Path;
       const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-issue-coordination-" });
       yield* withCoordination(path.join(directory, "control.db"), (coordination) =>
-        coordination.observe(issue, "issue:1", { _tag: "Unknown" }).pipe(
+        coordination.observe(issue, "issue:1", Cause.cases.Unknown.make({})).pipe(
           Effect.andThen(coordination.read(issue)),
           Effect.tap((view) =>
             Effect.sync(() => {
@@ -63,7 +67,7 @@ layer(NodeServices.layer)((it) => {
       const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-coordination-" });
       yield* withCoordination(path.join(directory, "control.db"), (coordination) =>
         coordination
-          .observe(item, "message:1", { _tag: "Unknown" })
+          .observe(item, "message:1", Cause.cases.Unknown.make({}))
           .pipe(Effect.andThen(verifyCoordinationContract(coordination, item))),
       );
     }),
@@ -77,7 +81,7 @@ layer(NodeServices.layer)((it) => {
       const storePath = path.join(directory, "control.db");
 
       const claim = yield* withCoordination(storePath, (coordination) =>
-        coordination.observe(item, "message:1", { _tag: "Unknown" }).pipe(
+        coordination.observe(item, "message:1", Cause.cases.Unknown.make({})).pipe(
           Effect.andThen(TestClock.setTime(10)),
           Effect.andThen(coordination.claim(item, { operation, lineage })),
           Effect.tap(() => TestClock.setTime(20)),
@@ -123,25 +127,24 @@ layer(NodeServices.layer)((it) => {
       const path = yield* Path.Path;
       const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-coordination-" });
       const storePath = path.join(directory, "control.db");
-      const reason = {
-        _tag: "WorktreeBlocked",
+      const reason = ParkReason.cases.WorktreeBlocked.make({
         reason: "operation-in-progress",
         branch: "947",
         path: "/worktrees/947",
         operation: "merge",
         unmergedPaths: ["src/a.ts", "src/b.ts"],
-      } as const;
+      });
 
       yield* withCoordination(storePath, (coordination) =>
         coordination
-          .observe(item, "message:1", { _tag: "Unknown" })
+          .observe(item, "message:1", Cause.cases.Unknown.make({}))
           .pipe(Effect.andThen(coordination.park(item, reason, operation))),
       );
 
       const gate = yield* withCoordination(storePath, (coordination) =>
         coordination.read(item).pipe(Effect.map((view) => view.gate(operation))),
       );
-      assert.deepStrictEqual(gate, { _tag: "Parked", reason });
+      assert.deepStrictEqual(gate, CoordinationGate.Parked({ reason }));
     }),
   );
 
@@ -152,7 +155,7 @@ layer(NodeServices.layer)((it) => {
       const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-coordination-" });
 
       yield* withCoordination(path.join(directory, "control.db"), (coordination) =>
-        coordination.observe(item, "message:1", { _tag: "Unknown" }).pipe(
+        coordination.observe(item, "message:1", Cause.cases.Unknown.make({})).pipe(
           Effect.andThen(coordination.claim(item, { operation, lineage })),
           Effect.flatMap((claim) =>
             Effect.result(coordination.claim(item, { operation, lineage })).pipe(

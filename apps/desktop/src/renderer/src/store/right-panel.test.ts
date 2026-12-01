@@ -16,9 +16,9 @@ vi.stubGlobal("localStorage", {
 const registry = AtomRegistry.make();
 const panel = () => registry.get(rightPanelAtom);
 
-const workspace = WorkspaceId.make;
-const workItem = WorkItemId.make;
-const runId = RunId.make;
+const workspace = (id: string) => WorkspaceId.make(id);
+const workItem = (id: string) => WorkItemId.make(id);
+const runId = (id: string) => RunId.make(id);
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 const decodeJson = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
 const item = (ws: string, id: string, run?: string) =>

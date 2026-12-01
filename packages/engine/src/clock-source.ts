@@ -1,9 +1,12 @@
 import {
+  Cause,
   keyOf,
+  WorkflowAvailability,
   type WorkflowCatalogEntry,
   WorkflowCatalogKey,
   type WorkflowOption,
   type WorkflowParameterValue,
+  WorkItemRef,
 } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Data from "effect/Data";
@@ -253,9 +256,9 @@ const eventOf = (
   instant: number,
   firedAtMillis: number,
 ): TriggerEvent => ({
-  key: { _tag: "ScheduleInstant", workflow: subscription.workflow, instantMillis: instant },
+  key: WorkItemRef.cases.ScheduleInstant.make({ workflow: subscription.workflow, instantMillis: instant }),
   revision: String(instant),
-  cause: { _tag: "Unknown" },
+  cause: Cause.cases.Unknown.make({}),
   atMillis: firedAtMillis,
   entry: subscription.entry,
   workspace: null,
@@ -299,7 +302,7 @@ const sweepEventsAt = Effect.fn("ClockSource.sweepEventsAt")(function* (
         return {
           key: candidate.key,
           revision: `${subscription.workflow}:${instant}`,
-          cause: { _tag: "Clock" },
+          cause: Cause.cases.Clock.make({}),
           atMillis: instant,
           entry: subscription.entry,
           workspace: candidate.workspace,
@@ -397,7 +400,7 @@ const clockReaders = (sources: ReadonlyArray<TriggerSource>) => {
 export const makeClockSource = (sweepStateSources: ReadonlyArray<TriggerSource> = []): TriggerSource => ({
   id: "clock",
   entries: clockEntries,
-  availability: () => Effect.succeed({ _tag: "Available" }),
+  availability: () => Effect.succeed(WorkflowAvailability.cases.Available.make({})),
   options: [{ system: "schedule", readers: clockReaders(sweepStateSources) }],
   observe: (subscriptions, readPort) =>
     subscriptions.length === 0

@@ -15,7 +15,7 @@ function emit(next: WindowPreferences) {
 function subscribe(onStoreChange: () => void): () => void {
   listeners.add(onStoreChange);
   if (cache.current === null) {
-    window.cogwork.getWindowPreferences().then(emit);
+    void window.cogwork.getWindowPreferences().then(emit);
   }
   return () => {
     listeners.delete(onStoreChange);
