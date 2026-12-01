@@ -2,8 +2,6 @@ import {
   type ConnectionOverview,
   ConnectionReadiness,
   type ContributionSettingRow,
-  contributionSettingApplies,
-  defaultContributionEnabled,
   type FileContribution,
   type FileContributionKind,
   HarnessName,
@@ -14,7 +12,6 @@ import {
   type PluginContribution,
   PluginContributionLoad,
   type PluginInstall,
-  resolveContributionEnabled,
   type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Context from "effect/Context";
@@ -29,6 +26,7 @@ import { ControlStore } from "./control-store";
 import { HarnessReadinessCache } from "./harness-readiness";
 import { PluginManager } from "./plugin";
 import { WorkspaceRegistry } from "./registry-service";
+import { mcpServerSwitchedOn } from "./run-plan-mcp";
 
 export interface MachineReadinessSourceService {
   readonly current: Effect.Effect<MachineReadiness>;
@@ -70,14 +68,6 @@ interface NeedInput {
   readonly settings: ReadonlyArray<ContributionSettingRow>;
   readonly workspace: WorkspaceId;
 }
-
-const mcpServerSwitchedOn = ({ contribution, settings, workspace }: NeedInput) =>
-  resolveContributionEnabled(
-    settings.filter(
-      ({ contribution: { id }, scope }) =>
-        id === contribution.id && contributionSettingApplies(scope, workspace),
-    ),
-  ) ?? defaultContributionEnabled(contribution.authority);
 
 const satisfiesNeedByKind = {
   "mcp-server": mcpServerSwitchedOn,

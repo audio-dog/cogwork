@@ -50,12 +50,16 @@ export type PluginManifest = typeof PluginManifest.Type;
 const McpServerFile = Schema.Struct({
   endpoint: TrimmedNonEmptyString,
   secret: Schema.optionalKey(Schema.Struct({ env: TrimmedNonEmptyString })),
+  tools: Schema.Struct({
+    read: Schema.Array(TrimmedNonEmptyString),
+    write: Schema.optionalKey(Schema.Array(TrimmedNonEmptyString)),
+  }),
 });
 
 export const decodeCatalog = Schema.decodeUnknownEffect(Schema.fromJsonString(CatalogDocument));
 export const decodeManifest = Schema.decodeUnknownEffect(Schema.fromJsonString(PluginManifest));
 export const decodeJson = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
-export const decodeMcpServer = Schema.decodeUnknownEffect(McpServerFile);
+export const decodeMcpServer = Schema.decodeUnknownEffect(McpServerFile, { onExcessProperty: "error" });
 const bareEnvironmentInterpolation = /\$\{[A-Za-z_][A-Za-z0-9_]*\}/;
 
 export const hasBareEnvironmentInterpolation = (value: unknown): boolean => {

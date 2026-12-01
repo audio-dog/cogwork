@@ -27,7 +27,7 @@ _Avoid_: Operating-instructions package, MCP server, Plugin, Command (retired �
 
 **MCP server**:
 One configured Model Context Protocol server instance made available to a Run so its Tools, resources, and prompts can be used, identified by a Cogwork-owned `McpServerId`. It retains the verified MCP Registry name/version as provenance when available; runtime `serverInfo` is observed metadata, never the configured identity.
-Every MCP server that is on reaches every Run; requiring one only adds a readiness gate. Its file lists the Tools a Run may call — its **read tools**, and for a `full` Run any write Tools the file allows. A Tool the file does not list is closed, including one the vendor adds later (ADR 0042).
+Every MCP server that is on reaches every Run; requiring one only adds a readiness gate. Its file lists the Tools a Run may call — its **read tools**, and for a `full` Run any write Tools the file allows. A Tool the file does not list is closed, including one the vendor adds later (ADR 0042). The file holds the lists as `tools.read` and an optional `tools.write`; a file with no tool list, or with another shape, fails at Plugin load.
 _Avoid_: MCP skill, Tool, Connection, Plugin
 
 **MCP server readiness**:

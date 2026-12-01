@@ -1,3 +1,6 @@
 {
-  "endpoint": "https://mcp.slack.com/mcp"
+  "endpoint": "https://mcp.slack.com/mcp",
+  "tools": {
+    "read": []
+  }
 }
