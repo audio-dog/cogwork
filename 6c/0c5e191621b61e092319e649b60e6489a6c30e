@@ -1,0 +1,75 @@
+oxlint.config.ts
+  s_89dffe3d00a348::t_f6e7ee4cd069b8 4,174
+packages/engine/src/authoring-tree.test.ts
+  s_89dffe3d00a348::t_d5bac1ba0ca469 10
+packages/engine/src/authoring-tree.ts
+  s_89dffe3d00a348::t_cc5ec03f3b9917 103,115-121,127-129,132-135,155
+packages/engine/src/clock-source.test.ts
+  s_89dffe3d00a348::t_a86bc04b1ef076 18-21,94-95,97,126,151,167
+packages/engine/src/clock-source.ts
+  s_89dffe3d00a348::t_17df3c4c785d75 25-28,293-312,372-375
+packages/engine/src/connection-verify.test.ts
+  s_89dffe3d00a348::t_b6e14239037ba2 29-30,45,49,123
+packages/engine/src/connection-verify.ts
+  s_89dffe3d00a348::t_b7cccf81a5a6c9 77
+packages/engine/src/connection.test.ts
+  s_89dffe3d00a348::t_aa08729b88632e 1,9-11
+packages/engine/src/connection.ts
+  s_89dffe3d00a348::t_a7e5d3fffa0ebd 377-379
+packages/engine/src/context-assembler.ts
+  s_89dffe3d00a348::t_db4dbb89756f78 48-55,175-177,184-187,198-210,229,273-280,303-310,370-373
+packages/engine/src/context-fs.ts
+  s_89dffe3d00a348::t_1cda4587858433 5-12
+packages/engine/src/control-store.ts
+  s_89dffe3d00a348::t_b6638ca536d038 225,250,421,423
+packages/engine/src/coordination-control-store.ts
+  s_89dffe3d00a348::t_bdb9e0ed49ed04 143,168-184,186,197-205,207,218-242,244,265-274
+packages/engine/src/coordination.ts
+  s_89dffe3d00a348::t_f9ce9678abafd3 269-272,349
+packages/engine/src/crash-recovery.ts
+  s_89dffe3d00a348::t_623aa896b79d14 45
+packages/engine/src/credential-store.ts
+  s_89dffe3d00a348::t_15cd330b9c23aa 15-27,45-52,279,496
+packages/engine/src/daemon-engine.ts
+  s_89dffe3d00a348::t_518f3bd5d6ea33 30-31
+packages/engine/src/daemon-event-bus.test.ts
+  s_89dffe3d00a348::t_663b552190df2f 12-13,22,43,67,87-90,109
+packages/engine/src/daemon-event-bus.ts
+  s_89dffe3d00a348::t_5177948a42a35b 33
+packages/engine/src/event-publisher.test.ts
+  s_89dffe3d00a348::t_17c0fefe213811 3,14,29,33,37-38,43,82,92,130-131
+packages/engine/src/event-publisher.ts
+  s_89dffe3d00a348::t_6c14255120d0af 122,126
+packages/engine/src/external-harness-runtime.ts
+  s_89dffe3d00a348::t_c1970ffebdd596 359-362,364
+packages/engine/src/git.ts
+  s_89dffe3d00a348::t_43e6ce4f5d76ef 5
+packages/engine/src/granola-http.ts
+  s_89dffe3d00a348::t_6ed1f4e57641ed 14-17,79-82
+packages/engine/src/granola-source-fixtures.ts
+  s_89dffe3d00a348::t_b50c69038dae05 24
+packages/engine/src/granola-source.test.ts
+  s_89dffe3d00a348::t_fd76e770470fa8 10-11
+packages/engine/src/granola-source.ts
+  s_89dffe3d00a348::t_aac7f1d28e37ed 13-17,28-29,142
+packages/engine/src/harness-readiness.test.ts
+  s_89dffe3d00a348::t_b8d6289259873f 1-7,31,81,88
+packages/engine/src/linear/client-credentials.ts
+  s_89dffe3d00a348::t_90cebe8dc8cef3 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6c0c5e191621b61e092319e649b60e6489a6c30e",
+  "prompts": {},
+  "sessions": {
+    "s_89dffe3d00a348": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aab6c9cf-9624-4348-8c7e-3ed6401f5640",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
