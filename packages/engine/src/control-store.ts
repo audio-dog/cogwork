@@ -222,7 +222,7 @@ const makeAvailableControlStore = Effect.fn("ControlStore.makeAvailable")(functi
               Set: ({ row }) => setOperationSetting(sql, row),
               Clear: ({ cell }) => clearOperationSetting(sql, cell),
             }),
-          { discard: true },
+          { concurrency: 1, discard: true },
         );
         return yield* readPicture(sql);
       }),
@@ -247,7 +247,7 @@ const makeAvailableControlStore = Effect.fn("ControlStore.makeAvailable")(functi
               INSERT OR IGNORE INTO contribution_settings (contribution, scope, workspace, enabled)
               VALUES (${contribution}, 'settings-profile', '', 1)
             `,
-          { discard: true },
+          { concurrency: 1, discard: true },
         );
         return yield* readPicture(sql);
       }),
@@ -418,9 +418,9 @@ const prepareSchemaFallback = Effect.fn("ControlStore.prepareSchemaFallback")(
         initializeStoreFile(storePath),
         Effect.scoped(
           controlStoreSchemaStatements().pipe(
-            Effect.map(() => false),
+            Effect.as(false),
             Effect.catchTag("RenameShapedControlStoreDiff", () =>
-              prepareStoreForRenameBackup().pipe(Effect.map(() => true)),
+              prepareStoreForRenameBackup().pipe(Effect.as(true)),
             ),
             Effect.provide(controlStoreClientLayer(storePath, options)),
           ),

@@ -356,11 +356,12 @@ export const externalHarnessRunner = <Adapter extends AnyTextAdapter>(
     run: (request) =>
       Stream.unwrap(
         resolveExternalLaunch(descriptor, inputs, request).pipe(
-          Effect.flatMap((launch) =>
-            Effect.map(
-              Effect.all({ skills: runPlanSkillsMiddleware(request.plan.skills), feed: makeSubagentFeed }),
-              (projected) => ({ ...launch, ...projected }),
+          Effect.zipWith(
+            Effect.all(
+              { skills: runPlanSkillsMiddleware(request.plan.skills), feed: makeSubagentFeed },
+              { concurrency: 1 },
             ),
+            (launch, projected) => ({ ...launch, ...projected }),
           ),
           Effect.flatMap(({ resolved, provider, workspaceDefinition, secretValues, skills, feed }) =>
             Effect.try({

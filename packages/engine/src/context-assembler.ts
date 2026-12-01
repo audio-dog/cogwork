@@ -45,14 +45,14 @@ export interface ContextAssemblerConfig {
   readonly operatingInstructionsDir: string;
 }
 
-export class ContextAssemblerError extends Schema.TaggedError<ContextAssemblerError>()(
-  "ContextAssemblerError",
-  {
-    source: Schema.String,
-    message: Schema.String,
-    retryable: Schema.Boolean,
-  },
-) {}
+export class ContextAssemblerError extends Schema.TaggedError<
+  ContextAssemblerError,
+  { readonly brand: unique symbol }
+>()("ContextAssemblerError", {
+  source: Schema.String,
+  message: Schema.String,
+  retryable: Schema.Boolean,
+}) {}
 
 const trimTrailing = (path: string) => path.replace(/\/+$/, "");
 
@@ -172,15 +172,19 @@ export const make = (config: ContextAssemblerConfig, fs: ContextFsService): Cont
 
   const repoLayers = Effect.fn("ContextAssembler.repoLayers")(function* (request: AssembleRequest) {
     const dirs = repoDirsFrom(request.cwd, request.projectRoot);
-    const layers = yield* Effect.forEach(dirs, (dir) => readLayer("repo", joinPath(dir, "AGENTS.md")));
+    const layers = yield* Effect.forEach(dirs, (dir) => readLayer("repo", joinPath(dir, "AGENTS.md")), {
+      concurrency: 1,
+    });
     return presentLayers(layers);
   });
 
   const userRules = Effect.fn("ContextAssembler.userRules")(function* () {
     const rulesDir = joinPath(config.userAgentsDir, "rules");
     const files = yield* fs.readDirectory(rulesDir);
-    return yield* Effect.forEach(files.filter((file) => file.endsWith(".md")).sort(), (file) =>
-      readLayer("rules", joinPath(rulesDir, file)),
+    return yield* Effect.forEach(
+      files.filter((file) => file.endsWith(".md")).sort(),
+      (file) => readLayer("rules", joinPath(rulesDir, file)),
+      { concurrency: 1 },
     ).pipe(Effect.map(presentLayers));
   });
 
@@ -191,16 +195,19 @@ export const make = (config: ContextAssemblerConfig, fs: ContextFsService): Cont
     const rules = contributions
       .filter((contribution) => contribution.authority === authority && contribution.kind === "rules")
       .sort((left, right) => left.id.localeCompare(right.id));
-    return yield* Effect.forEach(rules, (rule) =>
-      Effect.gen(function* () {
-        const layer = yield* readLayer("rules", rule.file);
-        if (layer !== null) return layer;
-        return yield* new ContextAssemblerError({
-          source: rule.file,
-          message: `Contribution ${rule.id} has no readable source at ${rule.file}`,
-          retryable: false,
-        });
-      }),
+    return yield* Effect.forEach(
+      rules,
+      (rule) =>
+        Effect.gen(function* () {
+          const layer = yield* readLayer("rules", rule.file);
+          if (layer !== null) return layer;
+          return yield* new ContextAssemblerError({
+            source: rule.file,
+            message: `Contribution ${rule.id} has no readable source at ${rule.file}`,
+            retryable: false,
+          });
+        }),
+      { concurrency: 1 },
     );
   });
 
@@ -219,6 +226,7 @@ export const make = (config: ContextAssemblerConfig, fs: ContextFsService): Cont
             retryable: false,
           });
         }),
+      { concurrency: 1 },
     );
   });
 
@@ -262,11 +270,14 @@ export const make = (config: ContextAssemblerConfig, fs: ContextFsService): Cont
       const names = (yield* fs.readDirectory(packageDir, { recursive: true }))
         .filter((name) => name !== "INSTRUCTIONS.md")
         .sort();
-      const resources = yield* Effect.forEach(names, (name) =>
-        Effect.map(fs.readFile(joinPath(packageDir, name)), (content) => {
-          const trimmed = trimmedContent(content);
-          return trimmed === null ? [] : [{ source: joinPath(packageDir, name), content: trimmed }];
-        }),
+      const resources = yield* Effect.forEach(
+        names,
+        (name) =>
+          Effect.map(fs.readFile(joinPath(packageDir, name)), (content) => {
+            const trimmed = trimmedContent(content);
+            return trimmed === null ? [] : [{ source: joinPath(packageDir, name), content: trimmed }];
+          }),
+        { concurrency: 1 },
       );
       return resources.flat();
     },
@@ -289,11 +300,14 @@ export const make = (config: ContextAssemblerConfig, fs: ContextFsService): Cont
       );
       const sharedBundles =
         source.provenanceDir === null ? (sharedResourceBundles[instructionPackage] ?? []) : [];
-      yield* Effect.forEach(sharedBundles, (bundle) =>
-        fs.copyDirectory(
-          joinPath(joinPath(config.operatingInstructionsDir, "shared"), bundle),
-          joinPath(operatingInstructionsPath, bundle),
-        ),
+      yield* Effect.forEach(
+        sharedBundles,
+        (bundle) =>
+          fs.copyDirectory(
+            joinPath(joinPath(config.operatingInstructionsDir, "shared"), bundle),
+            joinPath(operatingInstructionsPath, bundle),
+          ),
+        { concurrency: 1 },
       );
       const provisionedResources = yield* operatingInstructionResources(operatingInstructionsPath);
       const sourcePath = (provisionedPath: string) =>
@@ -353,8 +367,10 @@ export const make = (config: ContextAssemblerConfig, fs: ContextFsService): Cont
           ),
         ),
       ].sort();
-      const pluginRules = yield* Effect.forEach(pluginAuthorities, (authority) =>
-        contributionRules(request.contributions, authority),
+      const pluginRules = yield* Effect.forEach(
+        pluginAuthorities,
+        (authority) => contributionRules(request.contributions, authority),
+        { concurrency: 1 },
       ).pipe(Effect.map((groups) => groups.flat()));
       const layers = [...rules, ...repo, ...repoRules, ...privateRules, ...pluginRules, ...operatingLayers];
       return {

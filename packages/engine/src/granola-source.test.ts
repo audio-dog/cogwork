@@ -7,7 +7,8 @@ import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { type GranolaSourceAdapter, makeGranolaSource } from "./granola-source";
+import { makeGranolaSource } from "./granola-source";
+import type { GranolaSourceAdapter } from "./granola-source-adapters";
 import {
   adapter,
   connectionId,

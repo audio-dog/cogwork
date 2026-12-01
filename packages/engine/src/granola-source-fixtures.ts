@@ -21,7 +21,7 @@ import {
   type GranolaNoteSnapshot,
   type GranolaSourceAdapter,
   makeGranolaSourceAdapters,
-} from "./granola-source";
+} from "./granola-source-adapters";
 import type { TriggerSubscription } from "./trigger-source";
 
 export const connectionId = connectionIdOf("granola", "person@example.com");

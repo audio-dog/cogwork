@@ -42,6 +42,6 @@ export const recoverCrashedRuns = Effect.fn("CrashRecovery.recoverCrashedRuns")(
           Effect.logWarning("crashed Run recovery failed", { run: run.id, message: error.message }),
         ),
       ),
-    { discard: true },
+    { concurrency: 1, discard: true },
   );
 });

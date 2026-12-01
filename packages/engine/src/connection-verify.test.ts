@@ -26,15 +26,8 @@ class FetchedUrls extends Context.Service<FetchedUrls, Ref.Ref<ReadonlyArray<str
 const urlOf = (input: RequestInfo | URL) =>
   typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
 
-const granolaInitializeResult = JSON.stringify({
-  jsonrpc: "2.0",
-  id: 1,
-  result: {
-    protocolVersion: "2025-06-18",
-    capabilities: {},
-    serverInfo: { name: "Granola", version: "1.0.0" },
-  },
-});
+const granolaInitializeResult =
+  '{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{},"serverInfo":{"name":"Granola","version":"1.0.0"}}}';
 
 const respondingWith = (
   status: number,
@@ -49,10 +42,11 @@ const respondingWith = (
         FetchHttpClient.Fetch,
         Effect.gen(function* () {
           const seen = yield* FetchedUrls;
+          const context = yield* Effect.context();
           return (input: RequestInfo | URL) =>
             Ref.update(seen, (current) => [...current, urlOf(input)]).pipe(
               Effect.map(() => new Response(body, { status, headers: { "content-type": contentType } })),
-              Effect.runPromise,
+              Effect.runPromiseWith(context),
             );
         }),
       ),
@@ -126,12 +120,7 @@ describe("ConnectionVerifier", () => {
       assert.isTrue(Result.isFailure(result));
       if (Result.isFailure(result)) assert.strictEqual(result.failure.reason, "unavailable");
     }).pipe(
-      Effect.provide(
-        respondingWith(
-          200,
-          JSON.stringify({ jsonrpc: "2.0", id: 1, error: { code: -32_000, message: "bad" } }),
-        ),
-      ),
+      Effect.provide(respondingWith(200, '{"jsonrpc":"2.0","id":1,"error":{"code":-32000,"message":"bad"}}')),
     ),
   );
 

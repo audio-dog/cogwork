@@ -1,4 +1,10 @@
-import { DaemonEvent, defaultControlStore, HarnessName, HarnessState } from "@cogwork/contracts";
+import {
+  DaemonEvent,
+  defaultControlStore,
+  HarnessCatalogChoice,
+  HarnessName,
+  HarnessState,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -6,7 +12,6 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { ControlStore } from "./control-store";
@@ -23,7 +28,7 @@ import { HarnessReadinessCache, layer as harnessReadinessLayer } from "./harness
 import { engineTestLayer } from "./testing/engine-test-layer";
 import { harnessProbeTestLayer } from "./testing/harness-probe-layer";
 
-const harness = Schema.decodeSync(HarnessName)("codex");
+const harness = HarnessName.make("codex");
 
 const readyReadiness: HarnessReadiness = {
   operational: { status: "ready", retryable: false, diagnostic: "ready" },
@@ -73,14 +78,14 @@ const runner = (probe: ReadinessProbeService): HarnessRunner => ({
   },
   authentication: { mode: "host", reference: "test login" },
   catalog: {
-    models: [{ value: "model-a", label: "Model A" }],
+    models: [new HarnessCatalogChoice({ value: "model-a", label: "Model A" })],
     generatedAgainst: "1.2.3",
   },
   readiness: () =>
     Deferred.succeed(probe.started, undefined).pipe(
       Effect.andThen(Ref.update(probe.calls, (count) => count + 1)),
       Effect.andThen(Deferred.await(probe.release)),
-      Effect.map(() => readyReadiness),
+      Effect.as(readyReadiness),
     ),
   preflight: () => Effect.void,
   run: () => Stream.empty,
