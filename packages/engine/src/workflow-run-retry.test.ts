@@ -1,9 +1,16 @@
-import { type AgUiEvent, BranchName, keyOf, WorkflowDocument, WorkspaceConfig } from "@cogwork/contracts";
+import {
+  type AgUiEvent,
+  BranchName,
+  IssueTrackerType,
+  keyOf,
+  WorkflowDocument,
+  WorkspaceConfig,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { GitError } from "./git";
@@ -85,7 +92,9 @@ const executeRepeatedly = Effect.fn("WorkflowRunTest.executeRepeatedly")(functio
   runs: number,
 ) {
   const { runner, coordination } = yield* testProgram([], behavior);
-  const outcomes = yield* Effect.forEach(Array.from({ length: runs }), () => runner.execute(admission));
+  const outcomes = yield* Effect.forEach(Array.from({ length: runs }), () => runner.execute(admission), {
+    concurrency: 1,
+  });
   return {
     outcomes,
     attempts: (yield* Ref.get(coordination.attempts)).length,
@@ -101,11 +110,12 @@ describe("WorkflowRun", () => {
       source: "control-store:workspace",
       repository: "owner/repo",
       contributions: [],
-      config: Schema.decodeSync(WorkspaceConfig)({
-        id: "github",
+      config: WorkspaceConfig.make({
+        id: WorkspaceId.make("github"),
         displayName: "github",
         checkoutPath: "/repos/github",
-        issueTracker: { type: "github" },
+        issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+        linearHistory: false,
       }),
     } satisfies RegisteredWorkspace;
     const issue = decodeWorkItem("#820");
@@ -126,7 +136,7 @@ describe("WorkflowRun", () => {
         workspaces: [workspace.config.id],
       },
     } satisfies TriggerAdmission;
-    const pullRequestDocument = Schema.decodeSync(WorkflowDocument)({
+    const pullRequestDocument = WorkflowDocument.make({
       ...document,
       workspaces: { _tag: "Listed", workspaces: [workspace.config.id] },
       triggers: [{ ...document.triggers[0], entry: issueEntry, parameters: [] }],
@@ -447,7 +457,9 @@ describe("WorkflowRun", () => {
         ),
       );
 
-      const outcomes = yield* Effect.forEach([1, 2, 3], () => runner.execute(checkoutAdmission));
+      const outcomes = yield* Effect.forEach([1, 2, 3], () => runner.execute(checkoutAdmission), {
+        concurrency: 1,
+      });
 
       assert.deepStrictEqual(
         { outcomes, runs: yield* runSessions() },

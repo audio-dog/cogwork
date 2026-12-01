@@ -99,7 +99,9 @@ export const makeControlStore = Effect.gen(function* () {
   const read = <E, R>(query: Effect.Effect<ReadonlyArray<StoredArtifact>, E, R>) =>
     query.pipe(
       Effect.flatMap(decodeRows),
-      Effect.flatMap((rows) => Effect.forEach(rows, ({ artifact }) => decodeArtifact(artifact))),
+      Effect.flatMap((rows) =>
+        Effect.forEach(rows, ({ artifact }) => decodeArtifact(artifact), { concurrency: 1 }),
+      ),
     );
   return {
     record: (artifact) =>

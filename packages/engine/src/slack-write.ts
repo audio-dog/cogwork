@@ -25,7 +25,7 @@ import {
   type SlackMessage,
   type SlackSession,
   slackSession,
-} from "./slack-source";
+} from "./slack-client";
 
 type SlackMessageTarget = Omit<Extract<WorkflowActionTarget, { readonly _tag: "SlackMessage" }>, "_tag">;
 
@@ -36,17 +36,20 @@ export interface SlackPostReceipt {
   readonly threadTs: SlackMessageTs | null;
 }
 
-export class SlackWriteError extends Schema.TaggedError<SlackWriteError>()("SlackWriteError", {
-  reason: Schema.Literals([
-    "connection-not-ready",
-    "invalid",
-    "unavailable",
-    "rate-limited",
-    "draft-outcome-unknown",
-  ]),
-  retryable: Schema.Boolean,
-  message: Schema.String,
-}) {}
+export class SlackWriteError extends Schema.TaggedError<SlackWriteError, { readonly brand: unique symbol }>()(
+  "SlackWriteError",
+  {
+    reason: Schema.Literals([
+      "connection-not-ready",
+      "invalid",
+      "unavailable",
+      "rate-limited",
+      "draft-outcome-unknown",
+    ]),
+    retryable: Schema.Boolean,
+    message: Schema.String,
+  },
+) {}
 
 export interface SlackWriteService {
   readonly sendMessage: (
@@ -218,10 +221,10 @@ const apiResponse = Effect.fn("SlackWrite.apiResponse")(function* (
       body: bodyValue,
     };
   }).pipe(
-    Effect.timeout(requestDeadline),
-    Effect.catchTag("TimeoutError", () =>
-      fail("unavailable", true, `Slack did not respond within ${requestDeadline}`),
-    ),
+    Effect.timeoutOrElse({
+      duration: requestDeadline,
+      orElse: () => Effect.fail(fail("unavailable", true, `Slack did not respond within ${requestDeadline}`)),
+    }),
   );
 });
 
@@ -265,10 +268,11 @@ const findWrite = (
 ) =>
   client.findWrite(session, { channel, threadTs, writeKey }).pipe(
     Effect.mapError(sourceFailure),
-    Effect.timeout(requestDeadline),
-    Effect.catchTag("TimeoutError", () =>
-      fail("unavailable", true, `Slack write lookup did not finish within ${requestDeadline}`),
-    ),
+    Effect.timeoutOrElse({
+      duration: requestDeadline,
+      orElse: () =>
+        Effect.fail(fail("unavailable", true, `Slack write lookup did not finish within ${requestDeadline}`)),
+    }),
   );
 
 const requireTeam = (session: SlackSession, target: SlackMessageTarget) =>
@@ -333,10 +337,13 @@ const draftResponse = Effect.fn("SlackWrite.draftResponse")(function* (
     const body = yield* readSlackBody(response, "draft-outcome-unknown");
     return yield* decodeDraftResponse(body);
   }).pipe(
-    Effect.timeout(requestDeadline),
-    Effect.catchTag("TimeoutError", () =>
-      fail("draft-outcome-unknown", false, `Slack draft outcome is unknown after ${requestDeadline}`),
-    ),
+    Effect.timeoutOrElse({
+      duration: requestDeadline,
+      orElse: () =>
+        Effect.fail(
+          fail("draft-outcome-unknown", false, `Slack draft outcome is unknown after ${requestDeadline}`),
+        ),
+    }),
   );
 });
 
@@ -398,12 +405,11 @@ export const make = (
 
 export const layer = Layer.effect(
   SlackWrite,
-  Effect.all([SlackClient, HttpClient.HttpClient, ConnectionStore]).pipe(
+  Effect.all([SlackClient, HttpClient.HttpClient, ConnectionStore], { concurrency: 1 }).pipe(
     Effect.map(([client, http, connections]) => make(client, http, connections)),
   ),
 );
 
-const key = Schema.decodeSync(WorkflowCatalogKey);
 const liveParameter = (id: string) => ({ id, required: true, source: "live" as const, values: [] });
 const action = (
   id: string,
@@ -413,7 +419,7 @@ const action = (
   actsOn: ReadonlyArray<string>,
 ) =>
   ({
-    key: key(`slack.${id}`),
+    key: WorkflowCatalogKey.make(`slack.${id}`),
     name,
     kind: "action",
     system: "slack",

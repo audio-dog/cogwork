@@ -7,9 +7,12 @@ import f05 from "./configs/lint/areas/f-05.ts";
 import f07 from "./configs/lint/areas/f-07.ts";
 import f08 from "./configs/lint/areas/f-08.ts";
 import f09 from "./configs/lint/areas/f-09.ts";
+import f10 from "./configs/lint/areas/f-10.ts";
 import f11 from "./configs/lint/areas/f-11.ts";
 import f12 from "./configs/lint/areas/f-12.ts";
+import f19 from "./configs/lint/areas/f-19.ts";
 import f20 from "./configs/lint/areas/f-20.ts";
+import f21 from "./configs/lint/areas/f-21.ts";
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
 import effect from "./configs/lint/oxlint/effect.ts";
 import shekohex from "./configs/lint/oxlint/shekohex.ts";
@@ -50,6 +53,7 @@ export default defineConfig({
     "cogwork/no-effect-sync-throw": "error",
     "cogwork/no-export-in-test": "error",
     "cogwork/no-native-button-mismatch": "error",
+    "cogwork/no-schema-parse-options-annotation": "error",
     "cogwork/no-select-without-items": "error",
     "cogwork/no-side-effect-in-state-updater": "error",
     "cogwork/no-ternary-in-ternary-branch-function": "error",
@@ -195,8 +199,11 @@ export default defineConfig({
     f07,
     f08,
     f09,
+    f10,
     f11,
     f12,
+    f19,
     f20,
+    f21,
   ],
 });

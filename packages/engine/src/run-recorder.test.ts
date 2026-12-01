@@ -13,6 +13,7 @@ import {
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Logger from "effect/Logger";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
@@ -22,11 +23,12 @@ import * as RunLedger from "./run-ledger";
 import { RunRecorder } from "./run-recorder";
 import { engineTestLayer } from "./testing/engine-test-layer";
 
-const runId = Schema.decodeSync(RunId);
-const sessionId = Schema.decodeSync(SessionId);
-const workspace = Schema.decodeSync(WorkspaceId)("gh");
-const workItem = Schema.decodeSync(WorkItemId)("#7");
-const cursor = Schema.decodeSync(HarnessName)("cursor");
+const runId = (id: string) => RunId.make(id);
+const sessionId = (id: string) => SessionId.make(id);
+const workspace = WorkspaceId.make("gh");
+const workItem = WorkItemId.make("#7");
+const cursor = HarnessName.make("cursor");
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
 const testLayer = engineTestLayer();
 
@@ -60,7 +62,7 @@ const ledgerEvent = (seq: number, agUi: AgUiEvent, atMillis = 1000 + seq): RunEv
   seq,
   type: agUi.type,
   name: typeof agUi.name === "string" ? agUi.name : null,
-  data: JSON.stringify(agUi),
+  data: Option.getOrElse(encodeJson(agUi), () => ""),
   atMillis,
 });
 
@@ -83,7 +85,9 @@ const recordAll = (record: RunRecord, events: ReadonlyArray<AgUiEvent>) =>
     const recorder = yield* RunRecorder;
     const eventBus = yield* DaemonEventBus.DaemonEventBus;
     const subscription = yield* eventBus.subscribe();
-    const handles = yield* Effect.forEach(events, (event) => recorder.record(record, event));
+    const handles = yield* Effect.forEach(events, (event) => recorder.record(record, event), {
+      concurrency: 1,
+    });
     const activities = yield* DaemonEventBus.runActivityStream(Stream.fromSubscription(subscription)).pipe(
       Stream.take(events.length),
       Stream.runCollect,
@@ -268,7 +272,7 @@ describe("RunRecorder", () => {
         yield* Effect.forEach(
           Array.from({ length: 257 }, (_, seq) => seq),
           (seq) => ledger.appendEvent(record.id, ledgerEvent(seq, text(String(seq)))),
-          { discard: true },
+          { discard: true, concurrency: 1 },
         );
 
         const recorder = yield* RunRecorder;
@@ -325,7 +329,9 @@ describe("RunRecorder", () => {
           usage: { promptTokens: Number.NaN },
         } satisfies AgUiEvent;
 
-        yield* Effect.forEach([nonFiniteUsage, finished], (event) => recorder.record(record, event)).pipe(
+        yield* Effect.forEach([nonFiniteUsage, finished], (event) => recorder.record(record, event), {
+          concurrency: 1,
+        }).pipe(
           Effect.withLogger(
             Logger.make(({ message }) => {
               logged.push(message);

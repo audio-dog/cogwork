@@ -9,7 +9,6 @@ import {
   type WorkflowWorkspaceSource,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
 
 import { IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
@@ -36,7 +35,7 @@ type FrozenSourceControlTarget = Pick<RegisteredWorkspace, "repository"> & {
   readonly config: Pick<RegisteredWorkspace["config"], "id" | "issueTracker" | "sourceControl">;
 };
 
-const githubSourceControlType = Schema.decodeSync(SourceControlType)("github");
+const githubSourceControlType = SourceControlType.make("github");
 
 const sourceControlTargetFields = (target: FrozenSourceControlTarget) => ({
   workspace: target.config.id,
@@ -375,7 +374,7 @@ const sourceControlActionRow = (
   actsOn: ReadonlyArray<string> = ["issue", "pull-request"],
 ) =>
   ({
-    key: Schema.decodeSync(WorkflowCatalogKey)(`github.${id}`),
+    key: WorkflowCatalogKey.make(`github.${id}`),
     name,
     kind: "action",
     system: "github",

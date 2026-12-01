@@ -6,6 +6,8 @@ import {
   type WorkflowPark,
   type WorkflowRecord,
 } from "@cogwork/contracts";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 
 import { providerLabel } from "./provider-presentation";
 
@@ -47,6 +49,8 @@ const enabledOperations = (workflows: ReadonlyArray<WorkflowRecord>, defaultHarn
       : [],
   );
 
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+
 export const harnessAlerts = ({
   workflows,
   defaultHarness,
@@ -66,7 +70,7 @@ export const harnessAlerts = ({
     const problem = harnessProblem(label)(state);
     if (!problem) return [];
     const used = operations.filter((operation) => operation.harness === harness);
-    const key = JSON.stringify([state._tag, problem.signIn, problem.detail]);
+    const key = Option.getOrElse(encodeJson([state._tag, problem.signIn, problem.detail]), () => state._tag);
     const isSilent = !enabled || used.length === 0 || dismissed[harness] === key;
     if (isSilent) return [];
     const parked = parks.filter(

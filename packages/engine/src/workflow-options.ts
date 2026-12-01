@@ -48,8 +48,10 @@ export const makeWorkflowOptions = (systems: ReadonlyArray<SystemOptions>) => {
     const reader = readers.get(`${namespaceOf(entry)}/${parameterId}`);
     if (reader === undefined) return Effect.succeed([]);
     const reads = workspaces.length === 0 ? [undefined] : workspaces;
-    return Effect.forEach(reads, (workspace) =>
-      reader(workspace).pipe(Effect.catchTag("SourceFailure", () => Effect.succeed([]))),
+    return Effect.forEach(
+      reads,
+      (workspace) => reader(workspace).pipe(Effect.catchTag("SourceFailure", () => Effect.succeed([]))),
+      { concurrency: 1 },
     ).pipe(Effect.map(mergeOptions));
   };
 

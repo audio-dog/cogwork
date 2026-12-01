@@ -8,7 +8,9 @@ import * as Exit from "effect/Exit";
 import * as FiberSet from "effect/FiberSet";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
+import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
+import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
 import { WorkspaceRegistry } from "./registry-service";
@@ -124,13 +126,18 @@ const waitingRecheckInterval = Duration.minutes(1);
 
 const workflowItemKeyFor = (admission: TriggerAdmission) => `workflow:${keyOf(admission.event.key)}`;
 
+const encodeWorkflowKey = Schema.encodeOption(Schema.fromJsonString(Schema.Array(Schema.String)));
+
 const workflowKeyFor = (admission: TriggerAdmission) =>
-  JSON.stringify([
-    workflowItemKeyFor(admission),
-    admission.event.revision,
-    admission.subscription.workflow,
-    admission.subscription.trigger,
-  ]);
+  Option.getOrElse(
+    encodeWorkflowKey([
+      workflowItemKeyFor(admission),
+      admission.event.revision,
+      admission.subscription.workflow,
+      admission.subscription.trigger,
+    ]),
+    () => "",
+  );
 
 const workflowCandidateOf = (admission: TriggerAdmission, workspaceLimit: number): WorkflowCandidate => ({
   admission,
@@ -243,9 +250,7 @@ const refreshed = (
 const updateStateMetrics = (state: SchedulerState) =>
   Effect.all(
     [Metric.update(runsInFlight, state.startedRuns.size), Metric.update(budgetUsed, state.budgetUsed)],
-    {
-      discard: true,
-    },
+    { discard: true, concurrency: 1 },
   );
 
 const jobOutcome = <A, E>(exit: Exit.Exit<A, E>) => {
@@ -289,7 +294,7 @@ export const make = (config: SchedulerConfig) =>
                 (cause) => Effect.logWarning("scheduled job crashed", cause),
               ),
               Effect.ensuring(
-                Effect.all([Ref.get(dispositionRef), Clock.currentTimeMillis]).pipe(
+                Effect.all([Ref.get(dispositionRef), Clock.currentTimeMillis], { concurrency: 1 }).pipe(
                   Effect.flatMap(([disposition, nowMillis]) =>
                     updateState((state) => finishReservation(state, candidate, disposition, nowMillis)),
                   ),
@@ -306,7 +311,7 @@ export const make = (config: SchedulerConfig) =>
           (cause) => !Cause.hasInterruptsOnly(cause),
           (cause) =>
             Effect.logWarning("readiness check failed; the candidate counts as ready", cause).pipe(
-              Effect.map(() => false),
+              Effect.as(false),
             ),
         ),
       ),
@@ -372,8 +377,10 @@ export const make = (config: SchedulerConfig) =>
           Effect.flatMap(updateStateMetrics),
         ),
       );
-      const started = yield* Effect.forEach(candidates, (candidate) =>
-        offer(candidate, config).pipe(Effect.annotateLogs(correlationOf(candidate))),
+      const started = yield* Effect.forEach(
+        candidates,
+        (candidate) => offer(candidate, config).pipe(Effect.annotateLogs(correlationOf(candidate))),
+        { concurrency: 1 },
       );
       const picks = started.filter(Boolean).length;
       const state = yield* Ref.get(stateRef);

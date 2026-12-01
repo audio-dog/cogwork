@@ -15,7 +15,6 @@ import {
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import * as Schema from "effect/Schema";
 
 import { Coordination, type CoordinationService, fold } from "./coordination";
 import { layer as daemonEventBusLayer } from "./daemon-event-bus";
@@ -29,22 +28,22 @@ import {
 } from "./workflow-action-plan-store";
 import { make } from "./workflow-attention";
 
-const workflow = Schema.decodeSync(WorkflowId)("touchpoints");
-const trigger = Schema.decodeSync(WorkflowNodeId)("issue-changed");
-const operation = Schema.decodeSync(WorkflowNodeId)("review");
-const entry = Schema.decodeSync(WorkflowCatalogKey)("github.issue-changed");
-const workspace = Schema.decodeSync(WorkspaceId)("cogwork");
-const item = Schema.decodeSync(WorkItemId)("#814");
-const attempt = Schema.decodeSync(RunId)("run-814");
+const workflow = WorkflowId.make("touchpoints");
+const trigger = WorkflowNodeId.make("issue-changed");
+const operation = WorkflowNodeId.make("review");
+const entry = WorkflowCatalogKey.make("github.issue-changed");
+const workspace = WorkspaceId.make("cogwork");
+const item = WorkItemId.make("#814");
+const attempt = RunId.make("run-814");
 const ref = { _tag: "Issue", workspace, id: item } as const;
-const forgottenRef = { ...ref, id: Schema.decodeSync(WorkItemId)("#815") };
+const forgottenRef = { ...ref, id: WorkItemId.make("#815") };
 const parentRun = {
-  id: Schema.decodeSync(RunId)("run-parent"),
+  id: RunId.make("run-parent"),
   workspace,
   workItem: item,
   workflow,
   operation: "implement",
-  harness: Schema.decodeSync(HarnessName)("codex"),
+  harness: HarnessName.make("codex"),
   branch: null,
   session: null,
   usage: null,
@@ -52,7 +51,7 @@ const parentRun = {
   startedAtMillis: 1_700_000_000_000,
   endedAtMillis: 1_700_000_060_000,
 } as const;
-const document = Schema.decodeSync(WorkflowDocument)({
+const document = WorkflowDocument.make({
   name: "Touchpoints",
   workspaces: { _tag: "Every" },
   triggers: [],
@@ -141,7 +140,7 @@ const workflowService = {
       workspaces: [],
       connections: [],
       harnesses: [],
-      defaultHarness: Schema.decodeSync(HarnessName)("codex"),
+      defaultHarness: HarnessName.make("codex"),
       readyNeeds: [],
     },
   }),

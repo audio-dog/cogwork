@@ -9,6 +9,7 @@ import {
   RunPlan,
   type RunPlanMember,
   type RunPlanMiddlewareName,
+  RunPlanWorkContextProse,
   type SessionKind,
   type WorkflowActionArtifact,
   type WorkflowCatalog,
@@ -19,6 +20,7 @@ import {
   workflowOperationResultJsonSchema,
 } from "@cogwork/contracts";
 import * as Data from "effect/Data";
+import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
@@ -93,8 +95,7 @@ const worktreeToolsFor = ({ operation, worktreeSetup }: RunPlanFacts): ReadonlyA
 const engineToolsFor = (facts: RunPlanFacts) =>
   new Set([...actionToolsFor(facts.operation, facts.catalog), ...worktreeToolsFor(facts)]);
 
-const workItemId = Schema.decodeSync(WorkItemId);
-const encodeArtifactContext = Schema.encodeSync(
+const encodeArtifactContext = Schema.encodeOption(
   Schema.fromJsonString(
     Schema.Array(
       Schema.Struct({
@@ -156,13 +157,15 @@ const workContextBody = (admission: TriggerAdmission, workflow: string) => {
 };
 
 const workContextProse = ({ admission, workflow, lineageArtifacts }: RunPlanFacts) => {
-  const prose = admission.event.workContext ?? {
-    body: workContextBody(admission, workflow.id),
-    comments: [],
-  };
+  const prose =
+    admission.event.workContext ??
+    RunPlanWorkContextProse.make({ body: workContextBody(admission, workflow.id), comments: [] });
   if (lineageArtifacts.length === 0) return prose;
-  const artifacts = encodeArtifactContext(lineageArtifacts);
-  return { ...prose, body: [prose.body, "", "## Artifacts this lineage created", artifacts].join("\n") };
+  const artifacts = Option.getOrElse(encodeArtifactContext(lineageArtifacts), () => "");
+  return RunPlanWorkContextProse.make({
+    ...prose,
+    body: [prose.body, "", "## Artifacts this lineage created", artifacts].join("\n"),
+  });
 };
 
 const gitOperationFact = (inProgress: GitOperationInProgress | null) => {
@@ -234,7 +237,7 @@ const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: Readon
     connections: [],
     workContext: {
       reference: {
-        workItem: workItemId(keyOf(admission.event.key)),
+        workItem: WorkItemId.make(keyOf(admission.event.key)),
         url: admission.event.subject?.url ?? null,
       },
       facts: {
