@@ -27,12 +27,17 @@ describe("refOfKey", () => {
     assert.deepStrictEqual(refOfKey(keyOf(ref)), ref);
   });
 
-  it.each(["", "unknown:a", "issue:only-workspace", "pull-request:web:not-a-number", "issue:%E0:x"])(
-    "returns null for %j",
-    (key) => {
-      assert.isNull(refOfKey(key));
-    },
-  );
+  it.each([
+    "",
+    "unknown:a",
+    "issue:only-workspace",
+    "pull-request:web:not-a-number",
+    "issue:%E0:x",
+    "schedule:nightly",
+    "fan-out:parent:run",
+  ])("returns null for %j", (key) => {
+    assert.isNull(refOfKey(key));
+  });
 });
 
 describe("parseWorkItemReference", () => {

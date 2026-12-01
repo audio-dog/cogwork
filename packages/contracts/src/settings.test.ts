@@ -46,11 +46,13 @@ const RetiredLevel = Data.taggedEnum<{
   readonly workflow: string;
   readonly operation: string;
 }>();
+const ContributionUpdateInput = Data.taggedEnum<ContributionSettingUpdate>();
+const OperationUpdateInput = Data.taggedEnum<OperationSettingUpdate>();
 const level = DefaultSettingLevel.make({});
 const scope = SettingsProfileScope.make({});
 
 describe("ContributionSettingUpdate", () => {
-  const overlayRow = ContributionSettingUpdate.cases.Set.make({
+  const overlayRow = ContributionUpdateInput.Set({
     row: {
       contribution: McpContributionRef.make({ id: "local:repo/mcp/tools", kind: "mcp-server" }),
       scope: PrivateWorkspaceOverlayScope.make({ workspace: WorkspaceId.make("workspace") }),
@@ -76,10 +78,10 @@ describe("ContributionSettingUpdate", () => {
 });
 
 describe("OperationSettingUpdate", () => {
-  const modelOptions = OperationSettingUpdate.cases.Set.make({
+  const modelOptions = OperationUpdateInput.Set({
     row: { level, scope, setting: "model-options", value: { effort: "high", speed: true } },
   });
-  const clearModelOptions = OperationSettingUpdate.cases.Clear.make({
+  const clearModelOptions = OperationUpdateInput.Clear({
     cell: { setting: "model-options", level, scope },
   });
 
@@ -117,8 +119,8 @@ describe("OperationSettingUpdate", () => {
     const rows = applyOperationSettingBatch(
       [{ setting: "model", level, scope, value: "old" }],
       [
-        OperationSettingUpdate.cases.Set.make({ row: { setting: "model", level, scope, value: "new" } }),
-        OperationSettingUpdate.cases.Set.make({
+        OperationUpdateInput.Set({ row: { setting: "model", level, scope, value: "new" } }),
+        OperationUpdateInput.Set({
           row: { setting: "model-options", level, scope, value: { effort: "high" } },
         }),
         clearModelOptions,
