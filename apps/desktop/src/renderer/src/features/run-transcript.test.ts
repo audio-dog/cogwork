@@ -1,5 +1,6 @@
 import {
   agUiFileDiffUnavailableEvent,
+  agUiCorrelation,
   RunActivity,
   RunId,
   type RunStatus,
@@ -50,7 +51,7 @@ const reviewerCard = {
 } satisfies TranscriptEntry;
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
-const json = (value: unknown) => Option.getOrElse(encodeJson(value), () => "");
+const json = <Value>(value: Value) => Option.getOrElse(encodeJson(value), () => "");
 
 const shell = (command: string, args = json({ command })) => tool({ args });
 
@@ -71,7 +72,7 @@ const activity = (event: RunActivity["event"], seq: number) =>
     correlation: {
       threadId: null,
       messageId: null,
-      toolCallId: typeof event.toolCallId === "string" ? event.toolCallId : null,
+      toolCallId: agUiCorrelation(event).toolCallId,
     },
     event,
   });

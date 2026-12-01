@@ -51,24 +51,24 @@ const catalogIcons: Record<CatalogIcon, ComponentType<{ className?: string }>> =
   operation: RiRobot2Line,
 };
 
-const appIcons: Readonly<Record<string, ComponentType<{ className?: string }>>> = catalogIcons;
+const isCatalogIcon = (app: string): app is CatalogIcon => Object.hasOwn(catalogIcons, app);
 
-const appNames: Readonly<Record<string, string>> = {
-  schedule: "Schedule",
-  github: "GitHub",
-  linear: "Linear",
-  slack: "Slack",
-  granola: "Granola",
-  webhook: "Webhook",
-  cogwork: "Cogwork",
-};
+const appNames = new Map([
+  ["schedule", "Schedule"],
+  ["github", "GitHub"],
+  ["linear", "Linear"],
+  ["slack", "Slack"],
+  ["granola", "Granola"],
+  ["webhook", "Webhook"],
+  ["cogwork", "Cogwork"],
+]);
 
 export const appOf = (entry: WorkflowCatalogEntry) => entry.system ?? entry.key.split(".")[0] ?? "cogwork";
 
-const appName = (app: string) => appNames[app] ?? `${app.slice(0, 1).toUpperCase()}${app.slice(1)}`;
+const appName = (app: string) => appNames.get(app) ?? `${app.slice(0, 1).toUpperCase()}${app.slice(1)}`;
 
 export function CatalogAppIcon({ app, className }: { readonly app: string; readonly className?: string }) {
-  const Icon = appIcons[app] ?? RiNodeTree;
+  const Icon = isCatalogIcon(app) ? catalogIcons[app] : RiNodeTree;
   return <Icon className={className} />;
 }
 
@@ -482,7 +482,8 @@ export function ParameterMenu({
               <DropdownMenuRadioGroup
                 value={value}
                 onValueChange={(next) => {
-                  if (typeof next === "string") onChange(next);
+                  const chosen = values.values.find((option) => option.value === next);
+                  if (chosen) onChange(chosen.value);
                 }}
               >
                 {shown.map((option) => (

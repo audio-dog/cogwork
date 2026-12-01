@@ -1,22 +1,21 @@
 import { ScrollArea } from "@cogwork/ui/components/scroll-area";
 import { SidebarInset } from "@cogwork/ui/components/sidebar";
 import { createFileRoute, Outlet } from "@tanstack/react-router";
+import * as Effect from "effect/Effect";
+import * as Schema from "effect/Schema";
 
 import { SettingsFocusProvider } from "../../components/settings-parts";
 import { SettingsSidebar } from "../../components/settings-sidebar";
 
-export interface SettingsSearch {
-  readonly focus?: string;
-  readonly jump?: number;
-}
+const SettingsSearch = Schema.Struct({
+  focus: Schema.optionalKey(Schema.String.pipe(Schema.catchDecoding(() => Effect.succeedNone))),
+  jump: Schema.optionalKey(Schema.Number.pipe(Schema.catchDecoding(() => Effect.succeedNone))),
+});
 
 export const Route = createFileRoute("/settings")({
   // `focus` and `jump` mean the same thing in every section, so they are validated once here and
   // inherited rather than repeated on each one.
-  validateSearch: (search: Record<string, unknown>): SettingsSearch => ({
-    focus: typeof search.focus === "string" ? search.focus : undefined,
-    jump: typeof search.jump === "number" ? search.jump : undefined,
-  }),
+  validateSearch: Schema.toStandardSchemaV1(SettingsSearch),
   component: SettingsShell,
 });
 

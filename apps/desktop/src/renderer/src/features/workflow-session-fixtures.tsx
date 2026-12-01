@@ -8,6 +8,12 @@ import {
   type WorkflowRecord,
   WorkspaceId,
 } from "@cogwork/contracts";
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRouter,
+  RouterContextProvider,
+} from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { act } from "react";
@@ -255,11 +261,18 @@ export const mountEditor = async (
   const root = createRoot(container);
   await act(async () => {
     root.render(
-      <WorkflowProvider value={workflowProviderValue(sessionState([workflow], session), sessionClient)}>
-        <WorkingCopiesProvider client={copies.client}>
-          <WorkflowEditor workflow={workflow} importReview={importReview} onPublished={onPublished} />
-        </WorkingCopiesProvider>
-      </WorkflowProvider>,
+      <RouterContextProvider
+        router={createRouter({
+          routeTree: createRootRoute(),
+          history: createMemoryHistory({ initialEntries: ["/"] }),
+        })}
+      >
+        <WorkflowProvider value={workflowProviderValue(sessionState([workflow], session), sessionClient)}>
+          <WorkingCopiesProvider client={copies.client}>
+            <WorkflowEditor workflow={workflow} importReview={importReview} onPublished={onPublished} />
+          </WorkingCopiesProvider>
+        </WorkflowProvider>
+      </RouterContextProvider>,
     );
   });
   return { container, root, daemon: copies.daemon };

@@ -1,4 +1,11 @@
-import { type AgUiEvent, RunActivity, RunId, WorkItemId, WorkspaceId } from "@cogwork/contracts";
+import {
+  type AgUiEvent,
+  agUiCorrelation,
+  RunActivity,
+  RunId,
+  WorkItemId,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it, vi } from "vitest";
 
@@ -28,7 +35,7 @@ const activity = (
     correlation: {
       threadId: null,
       messageId,
-      toolCallId: typeof agui.toolCallId === "string" ? agui.toolCallId : null,
+      toolCallId: agUiCorrelation(agui).toolCallId,
     },
     event: agui,
   });

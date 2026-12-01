@@ -30,9 +30,7 @@ const openError = (cause: unknown) =>
   new RpcClientError({ reason: new SocketOpenError({ kind: "Unknown", cause }) });
 
 const closeError = (reason: string | null) =>
-  new RpcClientError({
-    reason: new SocketCloseError({ code: 1006, ...(reason === null ? {} : { closeReason: reason }) }),
-  });
+  new RpcClientError({ reason: new SocketCloseError({ code: 1006, closeReason: reason ?? undefined }) });
 
 const timeoutError = (cause: unknown) =>
   new RpcClientError({ reason: new SocketOpenError({ kind: "Timeout", cause }) });
@@ -107,6 +105,7 @@ export const makeProtocolIpc = (bridge: DaemonRpcBridge) =>
 
       const processFrame = (frame: Uint8Array) =>
         Effect.try({
+          // SAFETY: the frame comes from the daemon's RpcServer, which only writes FromServerEncoded messages.
           try: () => conn.parser.decode(frame) as ReadonlyArray<FromServerEncoded>,
           catch: (defect) => defectError("Error decoding daemon message", defect),
         }).pipe(
@@ -184,7 +183,7 @@ export const makeProtocolIpc = (bridge: DaemonRpcBridge) =>
           if (Predicate.isTagged(request, "Request")) requestClientMap.set(request.id, clientId);
           const encoded = conn.parser.encode(request);
           if (encoded === undefined) return Effect.void;
-          const frame = typeof encoded === "string" ? encoded : new TextDecoder().decode(encoded);
+          const frame = encoded instanceof Uint8Array ? new TextDecoder().decode(encoded) : encoded;
           return Deferred.await(conn.gate).pipe(
             Effect.timeout(connectionGateTimeout),
             Effect.catchTag("TimeoutError", (cause) => Effect.fail(timeoutError(cause))),

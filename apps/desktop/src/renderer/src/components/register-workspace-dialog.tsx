@@ -27,6 +27,8 @@ import { RiAddLine, RiFolderOpenLine } from "@remixicon/react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 import { type FormEvent, useRef, useState } from "react";
 
 import { registerWorkspaceAtom } from "../daemon/atoms";
@@ -37,10 +39,9 @@ import { workspaceIdentity } from "../features/workspace-record";
 import { type WorkspaceTracker, workspaceRegistrationFrom } from "../features/workspace-registration";
 import { trackerItems } from "./workspace-setting-rows";
 
-const textFrom = (data: FormData, name: string) => {
-  const value = data.get(name);
-  return typeof value === "string" ? value : "";
-};
+const decodeText = Schema.decodeUnknownOption(Schema.String);
+
+const textFrom = (data: FormData, name: string) => Option.getOrElse(decodeText(data.get(name)), () => "");
 
 const registrationDraftFrom = (
   form: HTMLFormElement,

@@ -2,6 +2,7 @@ import { type Board, McpSkill, type WorkspaceId, WorkspaceState, WorkspaceUpdate
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
+import * as Struct from "effect/Struct";
 
 export interface WorkspaceRecordDraft {
   readonly displayName: string;
@@ -57,9 +58,7 @@ const decodeMcpSkills = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.
 const decodeWorkspaceUpdate = Schema.decodeUnknownOption(WorkspaceUpdate);
 
 export const changedFieldCount = (draft: WorkspaceRecordDraft, against: WorkspaceRecordDraft) =>
-  (Object.keys(draft) as ReadonlyArray<keyof WorkspaceRecordDraft>).filter(
-    (key) => !Equal.equals(draft[key], against[key]),
-  ).length;
+  Struct.keys(draft).filter((key) => !Equal.equals(draft[key], against[key])).length;
 
 const draftFromRecord = (record: WorkspaceUpdate & { readonly checkoutPath: string }) => {
   const tracker = record.issueTracker;

@@ -26,13 +26,6 @@ Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 const DaemonCall = Data.taggedEnum<Effect.Success<MemoryDaemonProbe["calls"]>[number]>();
 const NotificationStatus = Data.taggedEnum<DesktopNotificationStatus>();
 
-vi.mock("@tanstack/react-router", (importOriginal) =>
-  Promise.all([
-    import("../testing/router-links"),
-    importOriginal<typeof import("@tanstack/react-router")>(),
-  ]).then(([{ withRouterLinks }, original]) => withRouterLinks(original)),
-);
-
 afterEach(unmountEditors);
 
 const mount = (workflow: WorkflowRecord, options?: Parameters<typeof mountEditor>[1]) =>
@@ -44,8 +37,7 @@ const mount = (workflow: WorkflowRecord, options?: Parameters<typeof mountEditor
     })),
   );
 
-const settle = (interaction: () => unknown) =>
-  Effect.promise(() => act(() => Promise.resolve(interaction())));
+const settle = <A,>(interaction: () => A) => Effect.promise(() => act(() => Promise.resolve(interaction())));
 
 const typeText = (input: HTMLInputElement, text: string) => Effect.promise(() => typeInto(input, text));
 
