@@ -14,7 +14,6 @@ import * as RunLedger from "./run-ledger";
 import { RunRecorder, type RunRecorderService } from "./run-recorder";
 import { engineTestLayer } from "./testing/engine-test-layer";
 
-const runId = (id: string) => RunId.make(id);
 const workspace = WorkspaceId.make("example");
 const workItem = WorkItemId.make("#49");
 const harness = HarnessName.make("cursor");
@@ -22,7 +21,7 @@ const harness = HarnessName.make("cursor");
 const layer = engineTestLayer();
 
 const record = (id: string, status: "running" | "succeeded" = "running"): RunRecord => ({
-  id: runId(id),
+  id: RunId.make(id),
   workspace,
   workItem,
   operation: "implement" as const,
@@ -87,7 +86,7 @@ describe("watchActivity", () => {
     Effect.gen(function* () {
       const ledger = yield* RunLedger.RunLedger;
       const recorder = yield* RunRecorder;
-      const id = runId("run-1");
+      const id = RunId.make("run-1");
       const rec = record("run-1");
 
       yield* ledger.insertRun(rec);
@@ -123,7 +122,7 @@ describe("watchActivity", () => {
     Effect.gen(function* () {
       const ledger = yield* RunLedger.RunLedger;
       const eventBus = yield* DaemonEventBus.DaemonEventBus;
-      const id = runId("run-1");
+      const id = RunId.make("run-1");
       const rec = record("run-1");
 
       yield* ledger.insertRun(rec);
@@ -162,7 +161,7 @@ describe("watchActivity", () => {
       const ledger = yield* RunLedger.RunLedger;
       const recorder = yield* RunRecorder;
       const eventBus = yield* DaemonEventBus.DaemonEventBus;
-      const id = runId("run-1");
+      const id = RunId.make("run-1");
       const rec = record("run-1");
       const late = event({ type: "TEXT_MESSAGE_CONTENT", delta: "late" });
       const lateData = yield* Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown))(late);
@@ -211,7 +210,7 @@ describe("watchActivity", () => {
   it.effect("replays a settled run as the very activities its live watchers saw", () =>
     Effect.gen(function* () {
       const ledger = yield* RunLedger.RunLedger;
-      const id = runId("run-1");
+      const id = RunId.make("run-1");
       const rec = record("run-1");
 
       yield* ledger.insertRun(rec);
@@ -232,7 +231,7 @@ describe("watchActivity", () => {
   it.effect("replays the whole harness event and lifts its correlation ids onto the envelope", () =>
     Effect.gen(function* () {
       const ledger = yield* RunLedger.RunLedger;
-      const id = runId("run-1");
+      const id = RunId.make("run-1");
       const rec = record("run-1");
       const reasoning = event({
         type: "REASONING_MESSAGE_CONTENT",
@@ -282,7 +281,7 @@ describe("watchActivity", () => {
 
   it.effect("completes immediately for an unknown run id", () =>
     Effect.gen(function* () {
-      const seen = yield* Stream.unwrap(watchActivity(runId("missing"))).pipe(Stream.runCollect);
+      const seen = yield* Stream.unwrap(watchActivity(RunId.make("missing"))).pipe(Stream.runCollect);
       assert.deepStrictEqual([...seen], []);
     }).pipe(Effect.provide(layer), Effect.scoped),
   );
@@ -291,7 +290,7 @@ describe("watchActivity", () => {
     Effect.gen(function* () {
       const ledger = yield* RunLedger.RunLedger;
       const eventBus = yield* DaemonEventBus.DaemonEventBus;
-      const id = runId("run-1");
+      const id = RunId.make("run-1");
       const rec = record("run-1");
       yield* ledger.insertRun(rec);
       yield* seed(rec, [event({ type: "RUN_STARTED" })]);
@@ -318,7 +317,7 @@ describe("watchActivity", () => {
     Effect.gen(function* () {
       const ledger = yield* RunLedger.RunLedger;
       const eventBus = yield* DaemonEventBus.DaemonEventBus;
-      const id = runId("run-1");
+      const id = RunId.make("run-1");
       const rec = record("run-1");
       yield* ledger.insertRun(rec);
       yield* seed(rec, [event({ type: "RUN_STARTED" })]);
@@ -370,7 +369,7 @@ describe("watchActivity", () => {
       const seen = yield* Fiber.join(fiber);
       assert.deepStrictEqual(
         seen.map((item) => item.runId),
-        [runId("run-2")],
+        [RunId.make("run-2")],
       );
     }).pipe(Effect.provide(layer), Effect.scoped),
   );
