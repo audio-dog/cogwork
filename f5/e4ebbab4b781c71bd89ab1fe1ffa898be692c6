@@ -1,0 +1,31 @@
+configs/lint/areas/f-22.ts
+  s_1125c12819a8a2::t_c191fa54d28f6a 19
+packages/engine/src/github/cli-credential.ts
+  s_1125c12819a8a2::t_60cb17faaeba93 75
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_6b243277255039::t_389cfcefc124f8 3-4,22-23,30,35,39-40,46,50-56,62,66-71,74-81,89,91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f5e4ebbab4b781c71bd89ab1fe1ffa898be692c6",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6b243277255039": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "09465640-0b11-4dfb-87e5-0ce58eb807c2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
