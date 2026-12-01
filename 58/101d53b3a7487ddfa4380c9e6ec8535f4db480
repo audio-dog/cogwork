@@ -1,0 +1,49 @@
+configs/lint/areas/d-08.ts
+  s_3c3e7f71810635::t_15f32fdf27a3ad 1-16
+configs/lint/oxlint/anti-slop.ts
+  s_3c3e7f71810635::t_9b2e025d97f2f6 5,61
+oxlint.config.ts
+  s_3c3e7f71810635::t_b09cbea223056f 16,174
+packages/engine/src/linear/account.ts
+  s_5b69b96b7969b3::t_6e699f6fac9f80 24
+packages/engine/src/linear/client-issue-reads.ts
+  s_5b69b96b7969b3::t_e70f3008d5447d 15,19,21,105,109,155,163
+packages/engine/src/linear/client-queries.ts
+  s_23e21c828357e0::t_d708b0598da21a 229,234,238,262-265,270
+packages/engine/src/linear/client.ts
+  s_23e21c828357e0::t_8023dcb3f782b5 28,39-40,107,147,180,303,347
+packages/engine/src/linear/host.ts
+  s_5b69b96b7969b3::t_fee39364322b06 64-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "58101d53b3a7487ddfa4380c9e6ec8535f4db480",
+  "prompts": {},
+  "sessions": {
+    "s_23e21c828357e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3e22cbb2-45ca-49f3-82c7-caa4345a00aa",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3c3e7f71810635": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "da82afc3-170c-4e89-8a01-568d714655d9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_5b69b96b7969b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e6a2611f-4af1-46e7-9de7-a32817cf6e12",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
