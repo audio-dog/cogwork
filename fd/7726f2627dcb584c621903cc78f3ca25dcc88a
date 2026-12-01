@@ -1,0 +1,21 @@
+apps/desktop/src/renderer/src/features/workflow-transfer.test.ts
+  s_ba318f017d427d::t_0699f529ca7860 13,48,50,71,88
+apps/desktop/src/renderer/src/features/workspace-record.ts
+  s_ba318f017d427d::t_281806a364b104 89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fd7726f2627dcb584c621903cc78f3ca25dcc88a",
+  "prompts": {},
+  "sessions": {
+    "s_ba318f017d427d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2539fab5-5037-46eb-8096-4929fbaad615",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
