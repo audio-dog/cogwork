@@ -225,7 +225,10 @@ describe("sqlite RunLedger", () => {
             }),
           (sqlite) => Effect.sync(() => sqlite.close()),
         );
-        const logs: Array<{ readonly message: unknown; readonly annotations: Record<string, unknown> }> = [];
+        const logs: Array<{
+          readonly message: unknown;
+          readonly annotations: (typeof References.CurrentLogAnnotations)["Service"];
+        }> = [];
         const logger = Logger.make<unknown, void>(({ fiber, message }) => {
           logs.push({ message, annotations: { ...fiber.getRef(References.CurrentLogAnnotations) } });
         });
@@ -242,9 +245,9 @@ describe("sqlite RunLedger", () => {
         assert.isNull(storedPlan);
         assert.isNull(storedSession);
 
-        const warnings = logs
-          .filter(({ message }) => String(message).includes("stored row decode failed"))
-          .map(({ annotations }) => annotations);
+        const warnings = logs.flatMap(({ message, annotations }) =>
+          String(message).includes("stored row decode failed") ? [annotations] : [],
+        );
         assert.deepStrictEqual(warnings, [
           { operation: "getRun", rowId: run },
           { operation: "getRunPlan", rowId: plan },

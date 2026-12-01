@@ -10,6 +10,7 @@ import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import type * as HttpServer from "effect/http/HttpServer";
 import type * as HttpServerError from "effect/http/HttpServerError";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import type { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
@@ -132,13 +133,19 @@ const readBody = Effect.fn("slack.oauth.readBody")(function* (
   );
 });
 
-const fieldsOf = (body: unknown) =>
-  typeof body === "object" && body !== null ? Object.keys(body).join(", ") : typeof body;
+const decodePayloadObject = Schema.decodeUnknownOption(Schema.Record(Schema.String, Schema.Unknown));
 
-const decodeGrant = Effect.fn("slack.oauth.decodeGrant")(function* (body: unknown) {
+const decodeGrant = Effect.fn("slack.oauth.decodeGrant")(function* (
+  response: HttpClientResponse.HttpClientResponse,
+) {
+  const body = yield* readBody(response, "Slack token exchange");
+  const fields = Option.match(decodePayloadObject(body), {
+    onNone: () => "none",
+    onSome: (payload) => Object.keys(payload).join(", "),
+  });
   const identity = yield* decodeExchangeResponse(body).pipe(
     Effect.mapError(() =>
-      failure(`Slack token exchange returned an unexpected payload with fields: ${fieldsOf(body)}`),
+      failure(`Slack token exchange returned an unexpected payload with fields: ${fields}`),
     ),
   );
   if (!identity.ok) return yield* failure(`Slack token exchange failed: ${identity.error}`);
@@ -181,7 +188,6 @@ const exchange = Effect.fn("slack.oauth.exchange")(function* (
       )
       .pipe(
         Effect.mapError(() => failure("Slack token exchange could not be reached")),
-        Effect.flatMap((response) => readBody(response, "Slack token exchange")),
         Effect.flatMap(decodeGrant),
       ),
     "Slack token exchange",
