@@ -1,0 +1,49 @@
+configs/lint/areas/c-11.ts
+  s_219242797aaec0::t_9e2be7e76cd740 1-13
+docs/adr/0042-an-mcp-server-reaches-a-run-only-through-its-read-tools.md
+  s_219242797aaec0::t_2f2e4e8d8d8484 1-63
+oxlint.config.ts
+  s_219242797aaec0::t_2c76228807dd36 5,144
+packages/claude-code/src/harness-fixtures.ts
+  s_219242797aaec0::t_8eeaf7c08f0da0 426
+packages/claude-code/src/harness-host.test.ts
+  s_219242797aaec0::t_da8bdf23bbc79e 218-226
+packages/claude-code/src/harness-native-arguments.ts
+  s_219242797aaec0::t_ef5dd84a97b1b5 35-47,53-56
+packages/contracts/GLOSSARY-contributions.md
+  s_219242797aaec0::t_3b1dc1ecd2fb60 13,30,34,37-40
+packages/contracts/GLOSSARY.md
+  s_219242797aaec0::t_027e90b7418cee 17
+packages/engine/src/clock-source.test.ts
+  s_219242797aaec0::t_2076e035d03112 12,128,170
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_219242797aaec0::t_16d5bc8fef3240 12,44
+packages/engine/src/linear/trigger-source.test.ts
+  s_219242797aaec0::t_e3fd94ff4d2603 23,126
+packages/engine/src/workflow-options.ts
+  s_219242797aaec0::t_2e7c111fdc1a08 35
+packages/engine/src/workflow.ts
+  s_219242797aaec0::t_60522fa46b261d 5,40,43,50,54-56,192,254,256,312
+packages/engine/src/worktree-ensure-reuse.test.ts
+  s_219242797aaec0::t_456ebe4df22cd8 7,54,114,145
+packages/engine/src/worktree-ensure.test.ts
+  s_219242797aaec0::t_3bb5212168cbf6 11,113,163
+packages/engine/src/worktree-pull-request.test.ts
+  s_219242797aaec0::t_5839e3cc35a4ce 18-22,37,75,101,183
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "30afab6bb96834da2f68a574fecc284d7caf4b7a",
+  "prompts": {},
+  "sessions": {
+    "s_219242797aaec0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "634acf55-d82f-4fe7-9dd4-6ac38723434e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
