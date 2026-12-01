@@ -5,6 +5,7 @@ import f02 from "./configs/lint/areas/f-02.ts";
 import f03 from "./configs/lint/areas/f-03.ts";
 import f07 from "./configs/lint/areas/f-07.ts";
 import f09 from "./configs/lint/areas/f-09.ts";
+import f12 from "./configs/lint/areas/f-12.ts";
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
 import effect from "./configs/lint/oxlint/effect.ts";
 import shekohex from "./configs/lint/oxlint/shekohex.ts";
@@ -178,5 +179,6 @@ export default defineConfig({
     f03,
     f07,
     f09,
+    f12,
   ],
 });
