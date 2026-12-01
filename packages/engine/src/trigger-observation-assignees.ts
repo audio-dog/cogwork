@@ -18,6 +18,8 @@ interface AssigneeSnapshot {
 
 const assigneeSnapshotTtl = 60_000;
 const ungated = () => Effect.succeed(true);
+const namesAllowlisted = (allowlist: ReadonlyArray<string>, assignees: ReadonlyArray<string>) =>
+  assignees.some((assignee) => allowlist.includes(assignee));
 const freshAssignees = (snapshot: AssigneeSnapshot | undefined, now: number) =>
   snapshot && now - snapshot.atMillis < assigneeSnapshotTtl ? snapshot.assignees : null;
 
@@ -68,19 +70,9 @@ export const makeAssigneeGate = Effect.gen(function* () {
     return yield* assigneeGate.withPermit(refreshItemAssignees(workspace, itemId, now));
   });
 
-  const issueHasAllowlistedAssignee = Effect.fn("TriggerObservation.issueHasAllowlistedAssignee")(function* (
-    workspace: RegisteredWorkspace,
-    allowlist: ReadonlyArray<string>,
-    itemId: WorkItemId,
-  ) {
-    const assignees = yield* tracker.assignees(workspace, itemId);
-    return assignees.some((assignee) => allowlist.includes(assignee));
-  });
-
   const linkedItemHasAllowlistedAssignee = Effect.fn("TriggerObservation.linkedItemHasAllowlistedAssignee")(
     function* (workspace: RegisteredWorkspace, allowlist: ReadonlyArray<string>, itemId: WorkItemId) {
-      const assignees = yield* itemAssignees(workspace, itemId);
-      return assignees.some((assignee) => allowlist.includes(assignee));
+      return namesAllowlisted(allowlist, yield* itemAssignees(workspace, itemId));
     },
   );
 
@@ -125,7 +117,7 @@ export const makeAssigneeGate = Effect.gen(function* () {
     const allowlist = workspace.config.issueTracker.assigneeAllowlist;
     if (allowlist === undefined) return true;
     return yield* WorkItemRef.match(event.key, {
-      Issue: ({ id }) => issueHasAllowlistedAssignee(workspace, allowlist, id),
+      Issue: () => Effect.succeed(namesAllowlisted(allowlist, event.assignees ?? [])),
       PullRequest: () => ownsPullRequest(workspace, allowlist, event.pullRequest),
       GranolaNote: ungated,
       SlackMessage: ungated,

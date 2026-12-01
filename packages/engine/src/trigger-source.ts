@@ -80,6 +80,7 @@ export const TriggerEvent = Schema.Struct({
       closingIssueNumbers: Schema.Array(Schema.Int),
     }),
   ),
+  assignees: Schema.optional(Schema.Array(Schema.String)),
 });
 export type TriggerEvent = typeof TriggerEvent.Type;
 
@@ -90,6 +91,7 @@ export interface SweepCandidate {
   readonly lastTouchedAtMillis: number;
   readonly loadWorkContext?: Effect.Effect<RunPlanWorkContextProse | undefined, SourceFailure>;
   readonly pullRequest?: TriggerEvent["pullRequest"];
+  readonly assignees?: TriggerEvent["assignees"];
 }
 
 export interface TriggerReadPort {

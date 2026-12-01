@@ -132,13 +132,12 @@ export const selectedDocument = Schema.decodeSync(WorkflowDocument)({
   workspaces: { _tag: "Listed", workspaces: [selectedWorkspaceId] },
 });
 export const selectedIssueId = Schema.decodeSync(WorkItemId)("#1");
-export const nextSelectedIssueId = Schema.decodeSync(WorkItemId)("#2");
-export const unassignedIssueId = Schema.decodeSync(WorkItemId)("#3");
 export const selectedEvent = {
   ...event,
   key: { _tag: "Issue", workspace: selectedWorkspaceId, id: selectedIssueId },
   workspace: selectedWorkspaceId,
   revision: "issue-1",
+  assignees: ["owner"],
 } as const;
 export const selectedTrackerItem: TrackerItem = {
   id: selectedIssueId,
