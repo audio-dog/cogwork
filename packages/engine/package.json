@@ -13,7 +13,7 @@
     "@cogwork/contracts": "workspace:*",
     "@effect/sql-sqlite-node": "catalog:effect",
     "@linear/sdk": "^89.0.0",
-    "@noble/hashes": "2.3.0",
+    "@noble/hashes": "2.4.0",
     "@tanstack/ai": "catalog:",
     "@tanstack/ai-anthropic": "catalog:",
     "@tanstack/ai-gemini": "catalog:",
