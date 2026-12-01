@@ -6,7 +6,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
 import { overSocket, socketFlag } from "./commands";
-import { makeDaemonClient } from "./rpc";
+import { DaemonClient } from "./rpc";
 
 const runIdFlag = Flag.String("id").pipe(Flag.withDescription("Run id to inspect"));
 
@@ -37,7 +37,7 @@ export const formatRunEvents = (history: RunHistory) => {
 
 const runRuns = Effect.fn("commands.runRuns")(
   function* (_options: { readonly socketPath: string }) {
-    const client = yield* makeDaemonClient();
+    const client = yield* DaemonClient;
     const runs = yield* client.ListRuns();
     yield* Console.log(formatRuns(runs));
   },
@@ -46,7 +46,7 @@ const runRuns = Effect.fn("commands.runRuns")(
 
 const runMetrics = Effect.fn("commands.runMetrics")(
   function* (_options: { readonly socketPath: string }) {
-    const client = yield* makeDaemonClient();
+    const client = yield* DaemonClient;
     const metrics = yield* client.GetMetrics();
     yield* Console.log(metrics === "" ? "(no metrics recorded)" : metrics);
   },
@@ -55,7 +55,7 @@ const runMetrics = Effect.fn("commands.runMetrics")(
 
 const runEvents = Effect.fn("commands.runEvents")(
   function* (options: { readonly socketPath: string; readonly id: string }) {
-    const client = yield* makeDaemonClient();
+    const client = yield* DaemonClient;
     const id = yield* Schema.decodeEffect(RunId)(options.id);
     const history = yield* client.GetRunEvents({ id });
     yield* Console.log(formatRunEvents(history));

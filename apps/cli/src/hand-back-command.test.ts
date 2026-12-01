@@ -1,4 +1,4 @@
-import { WorkflowTouchpointFailure, WorkItemId, WorkspaceId } from "@cogwork/contracts";
+import { WorkflowTouchpointFailure, WorkItemId, WorkItemRef, WorkspaceId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 
@@ -14,11 +14,10 @@ describe("hand-back command", () => {
       });
 
       assert.deepStrictEqual(request, {
-        item: {
-          _tag: "Issue",
+        item: WorkItemRef.cases.Issue.make({
           workspace: WorkspaceId.make("cogwork"),
           id: WorkItemId.make("#284"),
-        },
+        }),
         note: "worktree setup repaired",
       });
       assert.strictEqual(formatHandBackResult(request), "Handed back issue:cogwork:%23284");
@@ -33,11 +32,10 @@ describe("hand-back command", () => {
       });
 
       assert.deepStrictEqual(request, {
-        item: {
-          _tag: "Issue",
+        item: WorkItemRef.cases.Issue.make({
           workspace: WorkspaceId.make("cogwork"),
           id: WorkItemId.make("AUD-284"),
-        },
+        }),
       });
     }),
   );

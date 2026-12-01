@@ -1,4 +1,10 @@
-import { RunPlanWorkContextComment, WorkflowCatalogKey } from "@cogwork/contracts";
+import {
+  ConnectionReadiness,
+  RunPlanWorkContextComment,
+  WorkflowAvailability,
+  WorkflowCatalogKey,
+  WorkItemRef,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -27,13 +33,17 @@ describe("Slack Trigger source", () => {
       const source = yield* make;
       const availability = yield* source.availability(WorkflowCatalogKey.make("slack.i-am-mentioned"));
 
-      assert.deepStrictEqual(availability, { _tag: "Unavailable", reason: "refresh failed" });
+      assert.deepStrictEqual(
+        availability,
+        WorkflowAvailability.cases.Unavailable.make({ reason: "refresh failed" }),
+      );
     }).pipe(
       Effect.provide(
         Layer.mergeAll(
           Layer.succeed(ConnectionStore, {
             ...connectionStore,
-            readiness: () => Effect.succeed({ _tag: "NotReady", reason: "refresh failed" }),
+            readiness: () =>
+              Effect.succeed(ConnectionReadiness.cases.NotReady.make({ reason: "refresh failed" })),
           }),
           clientLayer,
         ),
@@ -50,13 +60,15 @@ describe("Slack Trigger source", () => {
         .pipe(Stream.take(1), Stream.runCollect);
       const event = events[0];
 
-      assert.deepStrictEqual(event?.key, {
-        _tag: "SlackMessage",
-        team: "T123",
-        channel: "C123",
-        ts: "90.000",
-        threadTs: "90.000",
-      });
+      assert.deepStrictEqual(
+        event?.key,
+        WorkItemRef.cases.SlackMessage.make({
+          team: "T123",
+          channel: "C123",
+          ts: "90.000",
+          threadTs: "90.000",
+        }),
+      );
       assert.strictEqual(event?.revision, "90.000");
       assert.include(event?.workContext?.body ?? "", "Taylor: Could @Morgan review this?");
       assert.include(event?.workContext?.body ?? "", "#reviews");
@@ -166,13 +178,15 @@ describe("Slack Trigger source", () => {
 
       assert.strictEqual(events.length, 1);
       assert.strictEqual(events[0]?.revision, "900.000");
-      assert.deepStrictEqual(events[0]?.key, {
-        _tag: "SlackMessage",
-        team: "T123",
-        channel: "C123",
-        ts: "900.000",
-        threadTs: "900.000",
-      });
+      assert.deepStrictEqual(
+        events[0]?.key,
+        WorkItemRef.cases.SlackMessage.make({
+          team: "T123",
+          channel: "C123",
+          ts: "900.000",
+          threadTs: "900.000",
+        }),
+      );
     }).pipe(Effect.provide(testLayer)),
   );
 

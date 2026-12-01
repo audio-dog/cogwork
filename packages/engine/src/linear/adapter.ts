@@ -9,5 +9,3 @@ const make = (client: LinearClientService) =>
   ({ ...makeIssueReads(client), ...makeIssueActions(client) }) satisfies IssueTrackerService;
 
 export const layer = Layer.effect(IssueTracker, Effect.map(LinearClient, make));
-
-export { make as makeAdapter };

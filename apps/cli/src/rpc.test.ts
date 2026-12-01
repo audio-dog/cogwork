@@ -1,6 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it, layer } from "@effect/vitest";
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -12,7 +13,7 @@ import * as Logger from "effect/Logger";
 import * as Path from "effect/Path";
 import * as Ref from "effect/Ref";
 import * as RpcClient from "effect/rpc/RpcClient";
-import type { FromClientEncoded } from "effect/rpc/RpcMessage";
+import type { ExitEncoded, FromClientEncoded, FromServerEncoded } from "effect/rpc/RpcMessage";
 import * as RpcSerialization from "effect/rpc/RpcSerialization";
 import * as Scheduler from "effect/Scheduler";
 import * as Schema from "effect/Schema";
@@ -30,6 +31,9 @@ import {
 } from "./rpc";
 
 const interruptionGate = Latch.makeUnsafe();
+const ClientMessage = Data.taggedEnum<FromClientEncoded>();
+const ServerMessage = Data.taggedEnum<FromServerEncoded>();
+const EncodedExit = Data.taggedEnum<ExitEncoded<unknown, unknown>>();
 
 const assertDeadlineError = (error: unknown, tag: string) => {
   assert.isTrue(Schema.is(DaemonRpcTimeout)(error));
@@ -86,7 +90,9 @@ class SentMessages extends Context.Service<SentMessages, Ref.Ref<ReadonlyArray<F
             return {
               send: (_clientId, message) =>
                 Ref.update(messages, (current) => [...current, message]).pipe(
-                  Effect.andThen(message._tag === "Request" ? interruptionGate.await : Effect.void),
+                  Effect.andThen(
+                    ClientMessage.$is("Request")(message) ? interruptionGate.await : Effect.void,
+                  ),
                 ),
               supportsAck: true,
               supportsTransferables: false,
@@ -112,14 +118,16 @@ class SentMessages extends Context.Service<SentMessages, Ref.Ref<ReadonlyArray<F
               send: (clientId, message) =>
                 Ref.update(messages, (current) => [...current, message]).pipe(
                   Effect.andThen(
-                    message._tag === "Request"
+                    ClientMessage.$is("Request")(message)
                       ? responseGate.await.pipe(
                           Effect.andThen(
-                            writeResponse(clientId, {
-                              _tag: "Exit",
-                              requestId: message.id,
-                              exit: { _tag: "Success", value: [] },
-                            }),
+                            writeResponse(
+                              clientId,
+                              ServerMessage.Exit({
+                                requestId: message.id,
+                                exit: EncodedExit.Success({ value: [] }),
+                              }),
+                            ),
                           ),
                         )
                       : Effect.void,
@@ -211,7 +219,7 @@ describe("daemon socket", () => {
 
       yield* Effect.yieldNow;
       const requestIds = (yield* Ref.get(messages)).flatMap((message) =>
-        message._tag === "Request" ? [message.id] : [],
+        ClientMessage.$is("Request")(message) ? [message.id] : [],
       );
       assert.lengthOf(requestIds, 2);
 
@@ -242,13 +250,7 @@ describe("daemon socket", () => {
         .run(100, () => Effect.die("deadline handler defect"))
         .pipe(Effect.forkChild({ startImmediately: true }));
       const sendFiber = yield* protocol
-        .send(100, {
-          _tag: "Request",
-          id: "defect-request",
-          tag: "ListRuns",
-          payload: {},
-          headers: [],
-        })
+        .send(100, ClientMessage.Request({ id: "defect-request", tag: "ListRuns", payload: {}, headers: [] }))
         .pipe(Effect.forkChild({ startImmediately: true }));
 
       yield* Effect.yieldNow;

@@ -4,11 +4,13 @@ import {
   applyDaemonEvent,
   DaemonEvent,
   initialBoard,
+  ReadModelItem,
   RunId,
   WorkItemId,
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
@@ -207,7 +209,9 @@ describe("stepWatch", () => {
 });
 
 const decodeDaemonEvent = Schema.decodeUnknownEffect(DaemonEvent);
-const daemonEvent = (value: Record<string, unknown>) => decodeDaemonEvent({ ...value, emittedAtMillis: 0 });
+const daemonEvent = (tag: DaemonEvent["_tag"], fields: Record<string, unknown>) =>
+  decodeDaemonEvent({ ...fields, _tag: tag, emittedAtMillis: 0 });
+const ItemInput = Data.taggedEnum<typeof ReadModelItem.Encoded>();
 
 const foldBoard = (events: ReadonlyArray<ReturnType<typeof daemonEvent>>) =>
   Effect.all(events, { concurrency: 1 }).pipe(
@@ -215,11 +219,9 @@ const foldBoard = (events: ReadonlyArray<ReturnType<typeof daemonEvent>>) =>
   );
 
 const readyToMergeEvent = (workspace: string, id: string, title: string, number: number) =>
-  daemonEvent({
-    _tag: "ItemChanged",
+  daemonEvent("ItemChanged", {
     workspace,
-    item: {
-      _tag: "ReadyToMerge",
+    item: ItemInput.ReadyToMerge({
       id,
       title,
       pr: {
@@ -230,7 +232,7 @@ const readyToMergeEvent = (workspace: string, id: string, title: string, number:
         baseDivergence: "clean",
         waitingSinceMillis: 0,
       },
-    },
+    }),
   });
 
 const runningRun = {
@@ -262,11 +264,11 @@ describe("renderBoard", () => {
   it.effect("renders scheduler, items grouped by workspace, and running runs", () =>
     Effect.gen(function* () {
       const board = yield* foldBoard([
-        daemonEvent({ _tag: "SchedulerChanged", scheduler: schedulerStats }),
+        daemonEvent("SchedulerChanged", { scheduler: schedulerStats }),
         readyToMergeEvent("acme", "#1", "First", 1),
         readyToMergeEvent("acme", "#2", "Second", 2),
         readyToMergeEvent("beta", "#3", "Third", 3),
-        daemonEvent({ _tag: "RunChanged", run: runningRun }),
+        daemonEvent("RunChanged", { run: runningRun }),
       ]);
 
       assert.deepStrictEqual(renderBoard(board), [
@@ -291,8 +293,8 @@ describe("renderBoard", () => {
         endedAtMillis: 1,
       };
       const board = yield* foldBoard([
-        daemonEvent({ _tag: "RunChanged", run: runningRun }),
-        daemonEvent({ _tag: "RunChanged", run: interrupted }),
+        daemonEvent("RunChanged", { run: runningRun }),
+        daemonEvent("RunChanged", { run: interrupted }),
       ]);
 
       const lines = renderBoard(board);

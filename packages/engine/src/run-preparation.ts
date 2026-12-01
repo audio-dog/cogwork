@@ -3,7 +3,7 @@ import {
   type HarnessName,
   issueTrackerErrorIsPermanent,
   type MachineReadiness,
-  type ParkReason,
+  ParkReason,
   PluginContributionLoad,
   RunId,
   RunPlanContributionMember,
@@ -19,6 +19,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Match from "effect/Match";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 
 import { ContextAssembler } from "./context-assembler";
 import { ControlStore } from "./control-store";
@@ -58,17 +59,16 @@ const runItemId = WorkItemRef.match({
   FanOutChild: () => WorkItemId.make("#workflow"),
 });
 
-const worktreeBlocked = ({ reason, branch, path, operation, unmergedPaths }: WorktreeError): ParkReason => ({
-  _tag: "WorktreeBlocked",
-  reason,
-  branch,
-  path,
-  operation,
-  unmergedPaths,
-});
+const worktreeBlocked = ({ reason, branch, path, operation, unmergedPaths }: WorktreeError): ParkReason =>
+  ParkReason.cases.WorktreeBlocked.make(
+    { reason, branch, path, operation, unmergedPaths },
+    { disableChecks: true },
+  );
 
 const exhaustedUnlessRetryable = (error: { readonly retryable: boolean; readonly message: string }) =>
-  error.retryable ? null : ({ _tag: "Exhausted", reason: error.message } satisfies ParkReason);
+  error.retryable
+    ? null
+    : ParkReason.cases.Exhausted.make({ reason: error.message }, { disableChecks: true });
 
 export class CheckoutRefused extends Data.TaggedError("CheckoutRefused")<{
   readonly message: string;
@@ -80,9 +80,9 @@ export const selectedWorkspaceIds = (
   workspaces: ReadonlyArray<RegisteredWorkspace>,
 ) => {
   const registered = workspaces.map(({ config }) => config.id);
-  return document.workspaces._tag === "Every"
-    ? registered
-    : document.workspaces.workspaces.filter((workspace) => registered.includes(workspace));
+  return Predicate.isTagged(document.workspaces, "Listed")
+    ? document.workspaces.workspaces.filter((workspace) => registered.includes(workspace))
+    : registered;
 };
 
 export interface RunPreparationInput {

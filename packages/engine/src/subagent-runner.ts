@@ -60,7 +60,7 @@ export interface SubagentChild {
 
 export type SubagentFeed = Queue.Queue<AgUiEvent, Cause.Done>;
 
-export const makeSubagentFeed = Queue.unbounded<AgUiEvent, Cause.Done>();
+export const openSubagentFeed = Queue.unbounded<AgUiEvent, Cause.Done>();
 
 export const mergeSubagentFeed = <E>(harnessEvents: Stream.Stream<AgUiEvent, E>, feed: SubagentFeed) =>
   Stream.unwrap(

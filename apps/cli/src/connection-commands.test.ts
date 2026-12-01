@@ -1,4 +1,4 @@
-import { WorkspaceId } from "@cogwork/contracts";
+import { ConnectionSource, WorkspaceId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -21,7 +21,7 @@ describe("Connection commands", () => {
       const source = yield* resolveConnectionSource(
         { env: Option.none(), githubCli: false, stored: false },
         "github",
-        Effect.succeed({ _tag: "ApiKey", key: Redacted.make("secret") }),
+        Effect.succeed(ConnectionSource.cases.ApiKey.make({ key: Redacted.make("secret") })),
       );
 
       assert.strictEqual(source._tag, "ApiKey");
@@ -36,7 +36,7 @@ describe("Connection commands", () => {
         Effect.die(new Error("API key input must not be read")),
       );
 
-      assert.deepStrictEqual(source, { _tag: "Env", name: "GITHUB_TOKEN" });
+      assert.deepStrictEqual(source, ConnectionSource.cases.Env.make({ name: "GITHUB_TOKEN" }));
     }),
   );
 
@@ -53,7 +53,10 @@ describe("Connection commands", () => {
         { concurrency: 1 },
       );
 
-      assert.deepStrictEqual(sources, [{ _tag: "Stored" }, { _tag: "Stored" }]);
+      assert.deepStrictEqual(sources, [
+        ConnectionSource.cases.Stored.make({}),
+        ConnectionSource.cases.Stored.make({}),
+      ]);
     }),
   );
 
@@ -96,7 +99,7 @@ describe("Connection commands", () => {
         Effect.die(new Error("API key input must not be read")),
       );
 
-      assert.deepStrictEqual(source, { _tag: "GitHubCli" });
+      assert.deepStrictEqual(source, ConnectionSource.cases.GitHubCli.make({}));
     }),
   );
 
@@ -117,7 +120,7 @@ describe("Connection commands", () => {
   it.effect("rejects a typed GitHub account", () =>
     Effect.gen(function* () {
       const failure = yield* Effect.flip(
-        establishmentOf("github", Option.some("octocat"), { _tag: "GitHubCli" }),
+        establishmentOf("github", Option.some("octocat"), ConnectionSource.cases.GitHubCli.make({})),
       );
 
       assert.strictEqual(
@@ -133,7 +136,7 @@ describe("Connection commands", () => {
         resolveConnectionSource(
           { env: Option.none(), githubCli: false, stored: false },
           "slack",
-          Effect.succeed({ _tag: "ApiKey", key: Redacted.make("must-not-be-read") }),
+          Effect.succeed(ConnectionSource.cases.ApiKey.make({ key: Redacted.make("must-not-be-read") })),
         ),
       );
 
@@ -150,10 +153,11 @@ describe("Connection commands", () => {
   it.effect("builds a Granola establishment from a pasted key", () =>
     Effect.gen(function* () {
       const invalid = yield* Effect.flip(
-        establishmentOf("granola", Option.some("person@example.com"), {
-          _tag: "ApiKey",
-          key: Redacted.make("wrong-prefix"),
-        }),
+        establishmentOf(
+          "granola",
+          Option.some("person@example.com"),
+          ConnectionSource.cases.ApiKey.make({ key: Redacted.make("wrong-prefix") }),
+        ),
       );
       const source = yield* readApiKeyFrom(
         Stream.toAsyncIterable(Stream.make(new TextEncoder().encode("grn_secret\n"))),
