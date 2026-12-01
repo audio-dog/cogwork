@@ -14,6 +14,7 @@ import * as Cause from "effect/Cause";
 import * as Chunk from "effect/Chunk";
 import * as HashMap from "effect/HashMap";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { RpcClientError } from "effect/rpc/RpcClientError";
@@ -409,8 +410,8 @@ export const makeTranscriptPump = () => {
   return (current: TranscriptResult, pull: () => void, refresh: () => void) => {
     if (current.waiting || current === cell.source) return;
     cell.source = current;
-    if (current._tag === "Failure" && streamReconnectable(current.cause)) return refresh();
-    if (current._tag === "Success" && !current.value.done) pull();
+    if (AsyncResult.isFailure(current) && streamReconnectable(current.cause)) return refresh();
+    if (AsyncResult.isSuccess(current) && !current.value.done) pull();
   };
 };
 
@@ -434,7 +435,10 @@ const streamCompleted = (cause: Cause.Cause<ActivityError>) =>
 const streamReconnectable = (cause: Cause.Cause<ActivityError>) =>
   Option.exists(Cause.findErrorOption(cause), (error) => {
     if (!Schema.is(RpcClientError)(error)) return false;
-    return error.reason._tag === "SocketOpenError" || error.reason._tag === "SocketCloseError";
+    return (
+      Predicate.isTagged(error.reason, "SocketOpenError") ||
+      Predicate.isTagged(error.reason, "SocketCloseError")
+    );
   });
 
 const completeTranscriptCell = (cell: TranscriptCell) => {
@@ -449,10 +453,10 @@ const watchedActivities = (items: ReadonlyArray<RunWatchItem>) =>
 const applyActivityResult = (cell: TranscriptCell, current: ActivityResult) => {
   if (current === cell.source) return cell.result;
   cell.source = current;
-  if (current._tag === "Initial") {
+  if (AsyncResult.isInitial(current)) {
     return resetTranscriptCell(cell, AsyncResult.initial<TranscriptSnapshot, ActivityError>(current.waiting));
   }
-  if (current._tag === "Failure") {
+  if (AsyncResult.isFailure(current)) {
     if (streamCompleted(current.cause)) return completeTranscriptCell(cell);
     return resetTranscriptCell(
       cell,

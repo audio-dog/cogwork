@@ -7,7 +7,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
 import { defaultSocketPath } from "./paths";
-import { clientLayer, makeDaemonClient } from "./rpc";
+import { clientLayer, DaemonClient } from "./rpc";
 
 const socketFlag = Flag.String("socket").pipe(
   Flag.withDescription("Path to the daemon control socket"),
@@ -45,7 +45,7 @@ const runRegister = Effect.fn("workspace.register")(function* (options: {
   readonly input: string;
 }) {
   const registration = yield* readRegistration(options.input);
-  const client = yield* makeDaemonClient();
+  const client = yield* DaemonClient;
   const workspace = yield* client.RegisterWorkspace({ registration });
   const message = formatRegistrationResult(registration.displayName, workspace);
   if (WorkspaceState.guards.Failed(workspace)) return yield* Console.error(message);
@@ -56,7 +56,7 @@ export const registerWorkspace = Effect.fn("workspace.registerWithLayers")(funct
   readonly socket: string;
   readonly input: string;
 }) {
-  return yield* runRegister(options).pipe(Effect.scoped, Effect.provide(clientLayer(options.socket)));
+  return yield* runRegister(options).pipe(Effect.provide(clientLayer(options.socket)));
 });
 
 export const formatRebindResult = (workspace: WorkspaceState) =>
@@ -79,7 +79,7 @@ const runDeregister = Effect.fn("workspace.deregister")(function* (options: {
   readonly workspace: string;
 }) {
   const workspace = yield* decodeWorkspaceId(options.workspace);
-  const client = yield* makeDaemonClient();
+  const client = yield* DaemonClient;
   const deregistered = yield* client.DeregisterWorkspace({ workspace });
   yield* Console.log(`Deregistered ${deregistered}.`);
 });
@@ -90,7 +90,7 @@ const runRebind = Effect.fn("workspace.rebind")(function* (options: {
   readonly checkout: string;
 }) {
   const workspace = yield* decodeWorkspaceId(options.workspace);
-  const client = yield* makeDaemonClient();
+  const client = yield* DaemonClient;
   const rebound = yield* client.RebindWorkspace({ workspace, checkoutPath: options.checkout });
   const message = formatRebindResult(rebound);
   if (WorkspaceState.guards.Failed(rebound)) return yield* Console.error(message);
@@ -104,7 +104,7 @@ const runUpdate = Effect.fn("workspace.update")(function* (options: {
 }) {
   const workspace = yield* decodeWorkspaceId(options.workspace);
   const update = yield* readUpdate(options.input);
-  const client = yield* makeDaemonClient();
+  const client = yield* DaemonClient;
   const updated = yield* client.UpdateWorkspace({ workspace, update });
   const message = formatUpdateResult(updated);
   if (WorkspaceState.guards.Failed(updated)) return yield* Console.error(message);
@@ -115,7 +115,7 @@ export const deregisterWorkspace = Effect.fn("workspace.deregisterWithLayers")(f
   readonly socket: string;
   readonly workspace: string;
 }) {
-  return yield* runDeregister(options).pipe(Effect.scoped, Effect.provide(clientLayer(options.socket)));
+  return yield* runDeregister(options).pipe(Effect.provide(clientLayer(options.socket)));
 });
 
 export const rebindWorkspace = Effect.fn("workspace.rebindWithLayers")(function* (options: {
@@ -123,7 +123,7 @@ export const rebindWorkspace = Effect.fn("workspace.rebindWithLayers")(function*
   readonly workspace: string;
   readonly checkout: string;
 }) {
-  return yield* runRebind(options).pipe(Effect.scoped, Effect.provide(clientLayer(options.socket)));
+  return yield* runRebind(options).pipe(Effect.provide(clientLayer(options.socket)));
 });
 
 export const updateWorkspace = Effect.fn("workspace.updateWithLayers")(function* (options: {
@@ -131,7 +131,7 @@ export const updateWorkspace = Effect.fn("workspace.updateWithLayers")(function*
   readonly workspace: string;
   readonly input: string;
 }) {
-  return yield* runUpdate(options).pipe(Effect.scoped, Effect.provide(clientLayer(options.socket)));
+  return yield* runUpdate(options).pipe(Effect.provide(clientLayer(options.socket)));
 });
 
 const registerCommand = Command.make("register", { socket: socketFlag, input: inputFlag }).pipe(

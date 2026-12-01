@@ -9,12 +9,14 @@ import type * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Formatter from "effect/Formatter";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
+import * as Predicate from "effect/Predicate";
 import * as Queue from "effect/Queue";
 import * as Schedule from "effect/Schedule";
 import * as Semaphore from "effect/Semaphore";
@@ -205,14 +207,14 @@ const metricRows = (timestamp: number, snapshots: ReadonlyArray<Metric.Metric.Sn
     state: formatJson(metricState(snapshot), "null"),
   }));
 
-const exitOf = (span: Tracer.Span) => {
-  if (span.status._tag !== "Ended" || span.status.exit._tag === "Success") return "success" as const;
-  if (Cause.hasInterruptsOnly(span.status.exit.cause)) return "interrupt" as const;
+const exitOf = (exit: Exit.Exit<unknown, unknown>) => {
+  if (Exit.isSuccess(exit)) return "success" as const;
+  if (Cause.hasInterruptsOnly(exit.cause)) return "interrupt" as const;
   return "failure" as const;
 };
 
 const spanRow = (span: Tracer.Span) => {
-  if (span.status._tag !== "Ended") return null;
+  if (!Predicate.isTagged(span.status, "Ended")) return null;
   return {
     name: span.name,
     traceId: span.traceId,
@@ -220,7 +222,7 @@ const spanRow = (span: Tracer.Span) => {
     parent: Option.getOrUndefined(span.parent)?.spanId ?? null,
     start: Number(span.status.startTime / 1_000_000n),
     duration: Number(span.status.endTime - span.status.startTime) / 1_000_000,
-    exit: exitOf(span),
+    exit: exitOf(span.status.exit),
     attributes: Object.fromEntries(
       Array.from(span.attributes, ([key, value]) => [key, snapshotAttribute(value)]),
     ),

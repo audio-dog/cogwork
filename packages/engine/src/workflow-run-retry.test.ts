@@ -3,7 +3,10 @@ import {
   BranchName,
   IssueTrackerType,
   keyOf,
+  ParkReason,
   WorkflowDocument,
+  WorkflowWorkspaceSelection,
+  WorkItemRef,
   WorkspaceConfig,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -14,7 +17,7 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
 import { GitError } from "./git";
-import { HarnessError } from "./harness";
+import { HarnessError, HarnessPreflightInput } from "./harness";
 import type { RegisteredWorkspace } from "./projector";
 import { emptyRegistry } from "./projector";
 import { RunLedger } from "./run-ledger";
@@ -58,7 +61,7 @@ const launchFailure = (retryable: boolean) =>
 const launchPreflight =
   (retryable: boolean): HarnessBehavior["preflight"] =>
   (input) =>
-    input._tag === "Static" ? Effect.void : Effect.fail(launchFailure(retryable));
+    HarnessPreflightInput.$is("Static")(input) ? Effect.void : Effect.fail(launchFailure(retryable));
 
 const secondCheckoutTimesOut = Layer.unwrap(
   Effect.map(Ref.make(0), (checkouts) =>
@@ -126,7 +129,7 @@ describe("WorkflowRun", () => {
       ...admission,
       event: {
         ...admission.event,
-        key: { _tag: "Issue", workspace: workspace.config.id, id: issue },
+        key: WorkItemRef.cases.Issue.make({ workspace: workspace.config.id, id: issue }),
         entry: issueEntry,
         workspace: workspace.config.id,
       },
@@ -138,7 +141,7 @@ describe("WorkflowRun", () => {
     } satisfies TriggerAdmission;
     const pullRequestDocument = WorkflowDocument.make({
       ...document,
-      workspaces: { _tag: "Listed", workspaces: [workspace.config.id] },
+      workspaces: WorkflowWorkspaceSelection.cases.Listed.make({ workspaces: [workspace.config.id] }),
       triggers: [{ ...document.triggers[0], entry: issueEntry, parameters: [] }],
       operations: [
         {
@@ -269,7 +272,7 @@ describe("WorkflowRun", () => {
         {
           statuses: ["declined", "declined", "exhausted"],
           reasons: [personText, personText, personText],
-          park: { _tag: "Exhausted", reason: personText },
+          park: ParkReason.cases.Exhausted.make({ reason: personText }),
           nextRunIssues: [agentText, agentText],
         },
       );
@@ -403,7 +406,7 @@ describe("WorkflowRun", () => {
           {
             outcomes: ["retry", "retry", "completed"],
             attempts: [personText, personText, personText],
-            park: { _tag: "Exhausted", reason: personText },
+            park: ParkReason.cases.Exhausted.make({ reason: personText }),
             processed: null,
             nextRunIssues: [agentText, agentText],
             runs: {

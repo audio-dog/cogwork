@@ -1,5 +1,5 @@
 import { NodeSocket } from "@effect/platform-node";
-import { Deferred, Effect, Scope } from "effect";
+import { Deferred, Effect, Predicate, Scope } from "effect";
 import * as Socket from "effect/socket/Socket";
 
 import { type DaemonReachabilityError, waitForDaemonListening } from "./wait-for-socket";
@@ -20,7 +20,7 @@ const connectTimeout = "10 seconds";
 
 const closedReason = (error: BridgeFailure) => {
   if (!Socket.SocketError.is(error)) return error.message;
-  if (error.reason._tag !== "SocketCloseError") return error.message;
+  if (!Predicate.isTagged(error.reason, "SocketCloseError")) return error.message;
   if (error.reason.code === 1000) return null;
   return error.reason.closeReason ?? error.message;
 };

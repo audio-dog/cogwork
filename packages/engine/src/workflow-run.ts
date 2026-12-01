@@ -2,7 +2,7 @@ import {
   type AgUiEvent,
   agUiIsStructuredOutputComplete,
   keyOf,
-  type ParkReason,
+  ParkReason,
   RunId,
   type RunRecord,
   WorkflowTouchpointFailure,
@@ -55,11 +55,11 @@ import {
   resumedLineageParentOf,
   startableOperation,
 } from "./workflow-run-admission";
-import { type ClaimedWork, ClaimState, makeWorkflowRunAttempts, resendOf } from "./workflow-run-attempts";
+import * as RunAttempts from "./workflow-run-attempts";
 import { make as makeRunEngineTools } from "./workflow-run-engine-tools";
-import { makeWorkflowRunExecutionContext } from "./workflow-run-execution-context";
+import * as RunExecutionContext from "./workflow-run-execution-context";
 import { touchpointFailure } from "./workflow-run-pending-plan";
-import { makeWorkflowRunTouchpoints } from "./workflow-run-touchpoints";
+import * as RunTouchpoints from "./workflow-run-touchpoints";
 
 const failedTerminal: AgUiEvent = { type: "RUN_FINISHED", finishReason: "failed" };
 
@@ -82,7 +82,7 @@ export const make = Effect.gen(function* () {
   const triggerObservation = yield* TriggerObservation;
   const runControl = yield* RunControl;
   const toolGate = yield* ToolGate;
-  const { executionContext, pullRequestBuildInput } = yield* makeWorkflowRunExecutionContext();
+  const { executionContext, pullRequestBuildInput } = yield* RunExecutionContext.make();
   const {
     previousRefusals,
     takePriorRefusal,
@@ -99,28 +99,33 @@ export const make = Effect.gen(function* () {
     settleCompletion,
     followCompletion,
     actOnResult,
-  } = yield* makeWorkflowRunAttempts(pullRequestBuildInput);
+  } = yield* RunAttempts.make(pullRequestBuildInput);
   const preparation = yield* makeRunPreparation;
   const runEngineTools = yield* makeRunEngineTools;
   const touchpointGate = Semaphore.makeUnsafe(1);
 
-  const settleInterrupted = (claimed: Ref.Ref<ClaimState>) =>
+  const settleInterrupted = (claimed: Ref.Ref<RunAttempts.ClaimState>) =>
     Effect.flatMap(Ref.get(claimed), (state) =>
-      settleClaimed(claimed, ClaimState.$is("Attempted")(state) ? state.status : "interrupted"),
+      settleClaimed(claimed, RunAttempts.ClaimState.$is("Attempted")(state) ? state.status : "interrupted"),
     );
 
-  const parkRun = (admission: TriggerAdmission, reason: ParkReason, key: ClaimedWork["key"], run: RunId) =>
+  const parkRun = (
+    admission: TriggerAdmission,
+    reason: ParkReason,
+    key: RunAttempts.ClaimedWork["key"],
+    run: RunId,
+  ) =>
     coordination
       .park(admission.event.key, reason, key)
       .pipe(Effect.andThen(observationStore.putAll([actedAdmission(admission, run)])));
 
   const parkCancelled =
-    (admission: TriggerAdmission, claimed: Ref.Ref<ClaimState>, run: RunId) =>
+    (admission: TriggerAdmission, claimed: Ref.Ref<RunAttempts.ClaimState>, run: RunId) =>
     ({ note }: ManualCancellation) =>
       Effect.flatMap(Ref.get(claimed), (state) =>
-        ClaimState.$is("Idle")(state)
+        RunAttempts.ClaimState.$is("Idle")(state)
           ? Effect.void
-          : parkRun(admission, { _tag: "Cancelled", note }, state.key, run).pipe(
+          : parkRun(admission, ParkReason.cases.Cancelled.make({ note }), state.key, run).pipe(
               Effect.andThen(settleInterrupted(claimed)),
             ),
       ).pipe(Effect.catchCause((cause) => Effect.logError("cancelled Run could not be parked", { cause })));
@@ -130,7 +135,7 @@ export const make = Effect.gen(function* () {
 
   const executeRaw = Effect.fn("WorkflowRun.execute")(function* (
     admitted: TriggerAdmission,
-    claimed: Ref.Ref<ClaimState>,
+    claimed: Ref.Ref<RunAttempts.ClaimState>,
     id: RunId,
     runStarted: Effect.Effect<void>,
   ) {
@@ -147,7 +152,7 @@ export const make = Effect.gen(function* () {
     const resumed = resumesPendingPlan
       ? {
           plan: pendingPlan,
-          work: ClaimState.Claimed({
+          work: RunAttempts.ClaimState.Claimed({
             key: operationKeyOf(admitted, pendingPlan.operation),
             run: null,
             lineageParent: resumedLineageParentOf(admitted, pendingPlan),
@@ -209,7 +214,7 @@ export const make = Effect.gen(function* () {
       );
     }
 
-    const preparing = ClaimState.Claimed({ key, run: null, lineageParent: null });
+    const preparing = RunAttempts.ClaimState.Claimed({ key, run: null, lineageParent: null });
     const claim = pendingClaim ?? (yield* claimItem(admission, claimed, preparing));
     if (yield* parkCappedLineage(admission, key)) return "completed" as const;
     const startedAtMillis = yield* Clock.currentTimeMillis;
@@ -223,7 +228,7 @@ export const make = Effect.gen(function* () {
         harness: selectedHarness,
         run: { id, workspace: runWorkspace, startedAtMillis },
         pendingPlanAttempt: resumed?.plan.attempt ?? null,
-        resend: resendOf(priorRefusal, key),
+        resend: RunAttempts.resendOf(priorRefusal, key),
       })
       .pipe(Effect.catchTag("CheckoutRefused", Effect.succeed));
     if (prepared instanceof CheckoutRefused) {
@@ -272,7 +277,7 @@ export const make = Effect.gen(function* () {
       startedAtMillis,
       endedAtMillis: null,
     };
-    const accepted = ClaimState.Claimed({ key, run: id, lineageParent: id });
+    const accepted = RunAttempts.ClaimState.Claimed({ key, run: id, lineageParent: id });
     yield* Ref.set(claimed, accepted).pipe(
       Effect.andThen(ledger.acceptRun(run, plan)),
       Effect.andThen(runStarted),
@@ -366,7 +371,7 @@ export const make = Effect.gen(function* () {
     admission: TriggerAdmission,
     runStarted: Effect.Effect<void>,
   ) {
-    const claimed = yield* Ref.make<ClaimState>(ClaimState.Idle());
+    const claimed = yield* Ref.make<RunAttempts.ClaimState>(RunAttempts.ClaimState.Idle());
     const id = RunId.make(SecureRandom.uuidV4Unsafe());
     return yield* runControl
       .run(
@@ -420,7 +425,7 @@ export const make = Effect.gen(function* () {
       Effect.map(({ outcome }) => outcome),
     );
 
-  const touchpoints = yield* makeWorkflowRunTouchpoints({
+  const touchpoints = yield* RunTouchpoints.make({
     complete,
     executeAdmission,
     pullRequestBuildInput,

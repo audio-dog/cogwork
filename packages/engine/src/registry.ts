@@ -5,6 +5,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Semaphore from "effect/Semaphore";
 import * as SqlClient from "effect/sql/SqlClient";
@@ -59,7 +60,7 @@ const withPreviousRepositories = (previous: RegistryState, next: RegistryState) 
 });
 
 const foldRegistration = (state: RegistryState, change: WorkspaceRegistrationChange) => {
-  if (change._tag === "Registered") {
+  if (Predicate.isTagged(change, "Registered")) {
     const current = withoutWorkspace(state, change.workspace.config.id);
     return { ...current, workspaces: [...current.workspaces, change.workspace] };
   }

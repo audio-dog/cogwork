@@ -9,7 +9,7 @@ import * as Schema from "effect/Schema";
 
 import { daemonOrStore } from "./commands";
 import { defaultControlStorePath, defaultSocketPath } from "./paths";
-import { clientLayer, makeDaemonClient } from "./rpc";
+import { clientLayer, DaemonClient } from "./rpc";
 
 const socketFlag = Flag.String("socket").pipe(
   Flag.withDescription("Path to the daemon control socket"),
@@ -42,9 +42,9 @@ const listHarnesses = Effect.fn("harness.list")(function* (options: {
 }) {
   const output = yield* daemonOrStore(
     Effect.gen(function* () {
-      const client = yield* makeDaemonClient();
+      const client = yield* DaemonClient;
       return formatHarnesses(yield* client.GetHarnessReadiness());
-    }).pipe(Effect.scoped, provideClient(options.socket)),
+    }).pipe(provideClient(options.socket)),
     readControlStore(options.controlStore).pipe(Effect.map(formatOfflineHarnesses)),
   );
   yield* Console.log(output);
@@ -55,7 +55,7 @@ const setHarnessEnabled = Effect.fn("harness.setEnabled")(function* (options: {
   readonly enabled: boolean;
 }) {
   const harness = yield* decodeHarness(options.harness);
-  const client = yield* makeDaemonClient();
+  const client = yield* DaemonClient;
   yield* client.SetHarnessEnabled({ harness, enabled: options.enabled });
   yield* Console.log(`${harness} Harness ${enablementLabel(options.enabled)}.`);
 });
@@ -66,10 +66,7 @@ const enableCommand = (enabled: boolean) =>
     harness: harnessArgument,
   }).pipe(
     Command.withHandler((options) =>
-      setHarnessEnabled({ harness: options.harness, enabled }).pipe(
-        Effect.scoped,
-        provideClient(options.socket),
-      ),
+      setHarnessEnabled({ harness: options.harness, enabled }).pipe(provideClient(options.socket)),
     ),
   );
 

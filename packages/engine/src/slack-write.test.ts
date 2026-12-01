@@ -1,5 +1,6 @@
 import {
   Connection,
+  ConnectionReadiness,
   connectionIdOf,
   SlackChannelId,
   SlackMessageTs,
@@ -13,6 +14,7 @@ import * as Fiber from "effect/Fiber";
 import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
@@ -51,7 +53,7 @@ const connections: ConnectionStoreService = {
       token: session.token,
       identity: { organization: session.team, actorUserId: session.user },
     } satisfies Credential),
-  readiness: () => Effect.succeed({ _tag: "Ready" }),
+  readiness: () => Effect.succeed(ConnectionReadiness.cases.Ready.make({})),
   requireReady: () => Effect.void,
   requireSystemReady: () => Effect.void,
   establish: () => Effect.die("unused"),
@@ -91,7 +93,7 @@ const DraftBody = Schema.Struct({
 
 const requestText = (request: HttpClientRequest.HttpClientRequest) => {
   assert.strictEqual(request.body._tag, "Uint8Array");
-  if (request.body._tag !== "Uint8Array") throw new Error("expected JSON request body");
+  if (!Predicate.isTagged(request.body, "Uint8Array")) throw new Error("expected JSON request body");
   return new TextDecoder().decode(request.body.body);
 };
 const decodePostBody = Schema.decodeEffect(Schema.fromJsonString(PostBody));

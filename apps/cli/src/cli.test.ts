@@ -6,6 +6,7 @@ import * as Command from "effect/cli/Command";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import { RpcClientError } from "effect/rpc/RpcClientError";
 import { SocketCloseError } from "effect/socket/Socket";
 import { TestConsole } from "effect/testing";
@@ -34,7 +35,7 @@ layer(
       );
 
       assert.strictEqual(failure._tag, "UserError");
-      if (failure._tag !== "UserError") return assert.fail("expected a user error");
+      if (!Predicate.isTagged(failure, "UserError")) return assert.fail("expected a user error");
       assert.include(failure.userMessage, "Invalid Workflow edits JSON");
     }),
   );
@@ -64,7 +65,7 @@ layer(
       );
 
       assert.strictEqual(failure._tag, "ShowHelp");
-      if (failure._tag !== "ShowHelp") return assert.fail("expected command help");
+      if (!Predicate.isTagged(failure, "ShowHelp")) return assert.fail("expected command help");
       const error = failure.errors[0];
       assert.strictEqual(error?._tag, "InvalidValue");
       if (error?._tag !== "InvalidValue") return assert.fail("expected invalid setting value");

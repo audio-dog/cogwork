@@ -2,13 +2,15 @@ import {
   SourceControlType,
   WorkflowActionOrigin,
   type WorkflowActionPlanStep,
-  type WorkflowActionTarget,
+  WorkflowActionTarget,
   type WorkflowCatalogEntry,
   WorkflowCatalogKey,
   type WorkflowReviewComment,
   type WorkflowWorkspaceSource,
+  WorkItemRef,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 
 import { IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
@@ -75,9 +77,9 @@ const newPullRequestTarget = Effect.fn("WorkflowActionPlan.newPullRequestTarget"
   context: TargetContext,
 ) {
   const target = yield* sourceControlTarget(context);
-  if (target === null) return { _tag: "NoWorkspace" } satisfies WorkflowActionTarget;
+  if (target === null) return WorkflowActionTarget.cases.NoWorkspace.make({});
   const item = context.admission.event.key;
-  if (item._tag !== "Issue" || item.workspace !== target.config.id) {
+  if (!Predicate.isTagged(item, "Issue") || item.workspace !== target.config.id) {
     return yield* decodeFailure("Open a pull request needs an Issue in the selected Workspace");
   }
   const workspace = context.workspaces.find(({ config }) => config.id === target.config.id);
@@ -97,27 +99,22 @@ const newPullRequestTarget = Effect.fn("WorkflowActionPlan.newPullRequestTarget"
   if (PullRequestReadiness.$is("Declined")(readiness)) {
     return yield* WorkflowActionPlanDecodeError.make({ reason: "declined", message: readiness.reason });
   }
-  return {
-    _tag: "NewPullRequest",
+  return WorkflowActionTarget.cases.NewPullRequest.make({
     ...sourceControlTargetFields(target),
     issue: item.id,
-  } satisfies WorkflowActionTarget;
+  });
 });
 
 const currentPullRequestTarget = Effect.fn("WorkflowActionPlan.currentPullRequestTarget")(function* (
   context: TargetContext,
 ) {
   const target = yield* sourceControlTarget(context);
-  if (target === null) return { _tag: "NoWorkspace" } satisfies WorkflowActionTarget;
+  if (target === null) return WorkflowActionTarget.cases.NoWorkspace.make({});
   const item = context.admission.event.key;
-  if ((item._tag !== "Issue" && item._tag !== "PullRequest") || item.workspace !== target.config.id) {
+  if (!WorkItemRef.isAnyOf(["Issue", "PullRequest"])(item) || item.workspace !== target.config.id) {
     return yield* decodeFailure("The action cannot target this pull request in the selected Workspace");
   }
-  return {
-    _tag: "CurrentPullRequest",
-    ...sourceControlTargetFields(target),
-    item,
-  } satisfies WorkflowActionTarget;
+  return WorkflowActionTarget.cases.CurrentPullRequest.make({ ...sourceControlTargetFields(target), item });
 });
 
 interface DiffLineState {
@@ -160,7 +157,7 @@ const namedPullRequestTarget = Effect.fn("WorkflowActionPlan.namedPullRequestTar
 ) {
   const { inputs, sourceControl, pullRequestSnapshots: snapshots } = context;
   const target = yield* sourceControlTarget(context);
-  if (target === null) return { _tag: "NoWorkspace" } satisfies WorkflowActionTarget;
+  if (target === null) return WorkflowActionTarget.cases.NoWorkspace.make({});
   const reference = typeof inputs.pull_request === "string" ? inputs.pull_request : "";
   const workspace = context.workspaces.find(({ config }) => config.id === target.config.id);
   if (!workspace) return yield* decodeFailure("The named pull request Workspace is unavailable");
@@ -187,15 +184,14 @@ const namedPullRequestTarget = Effect.fn("WorkflowActionPlan.namedPullRequestTar
   const comments = Array.isArray(inputs.review_comments) ? inputs.review_comments : [];
   const failure = comments.map((comment) => reviewCommentFailure(comment, pullRequest)).find(Boolean);
   if (failure) return yield* decodeFailure(failure);
-  return {
-    _tag: "NamedPullRequest",
+  return WorkflowActionTarget.cases.NamedPullRequest.make({
     ...sourceControlTargetFields(target),
     number: pullRequest.number,
     url: pullRequest.url,
     headBranch: pullRequest.headBranch,
     baseBranch: pullRequest.baseBranch,
     headSha: pullRequest.headSha,
-  } satisfies WorkflowActionTarget;
+  });
 });
 
 const requireSourceWorkspace = (context: ActionContext) =>
@@ -225,7 +221,7 @@ const requirePullRequest = Effect.fn("WorkflowActionPlan.requirePullRequest")(fu
 ) {
   const workspace = yield* requireSourceWorkspace(context);
   const sourceControl = yield* requireSourceControl(context);
-  if (context.step.target._tag === "NamedPullRequest") {
+  if (Predicate.isTagged(context.step.target, "NamedPullRequest")) {
     return {
       workspace,
       pullRequest: {
@@ -236,7 +232,8 @@ const requirePullRequest = Effect.fn("WorkflowActionPlan.requirePullRequest")(fu
       },
     };
   }
-  if (context.step.target._tag !== "CurrentPullRequest") return yield* invalidTarget(context.step);
+  if (!Predicate.isTagged(context.step.target, "CurrentPullRequest"))
+    return yield* invalidTarget(context.step);
   const pullRequest = yield* sourceControl.resolvePullRequest(workspace, context.step.target.item);
   if (pullRequest === null) return yield* invalidTarget(context.step);
   return { workspace, pullRequest };
@@ -249,7 +246,7 @@ const openPullRequest = Effect.fn("WorkflowActionPlan.openPullRequest")(function
   const workspace = yield* requireSourceWorkspace(context);
   const sourceControl = yield* requireSourceControl(context);
   const worktrees = yield* requireWorktrees(context);
-  if (context.step.target._tag !== "NewPullRequest") return yield* invalidTarget(context.step);
+  if (!Predicate.isTagged(context.step.target, "NewPullRequest")) return yield* invalidTarget(context.step);
   const run = yield* context.ledger.getRun(context.plan.attempt);
   if (run?.branch === null || run?.branch === undefined) return yield* invalidTarget(context.step);
   yield* worktrees
@@ -327,7 +324,7 @@ const reviewInput = (step: WorkflowActionPlanStep, commitId: string) => {
 const postReview = Effect.fn("WorkflowActionPlan.postReview")(function* (context: ActionContext) {
   const { workspace, pullRequest } = yield* requirePullRequest(context);
   const sourceControl = yield* requireSourceControl(context);
-  if (context.step.target._tag !== "NamedPullRequest") return yield* invalidTarget(context.step);
+  if (!Predicate.isTagged(context.step.target, "NamedPullRequest")) return yield* invalidTarget(context.step);
   const event = reviewEvents.get(parameterValues(context.step.parameters, "event").at(0) ?? "");
   if (!event) return yield* invalidTarget(context.step);
   return yield* sourceControl.postReview(
@@ -342,7 +339,7 @@ const postReview = Effect.fn("WorkflowActionPlan.postReview")(function* (context
 const draftReview = Effect.fn("WorkflowActionPlan.draftReview")(function* (context: ActionContext) {
   const { workspace, pullRequest } = yield* requirePullRequest(context);
   const sourceControl = yield* requireSourceControl(context);
-  if (context.step.target._tag !== "NamedPullRequest") return yield* invalidTarget(context.step);
+  if (!Predicate.isTagged(context.step.target, "NamedPullRequest")) return yield* invalidTarget(context.step);
   return yield* sourceControl.draftReview(
     workspace,
     pullRequest,

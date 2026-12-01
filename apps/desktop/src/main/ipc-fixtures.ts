@@ -5,7 +5,7 @@ import type { WebContents } from "electron";
 import { vi } from "vitest";
 
 import type { EngineStatus } from "../shared/ipc";
-import type { DesktopNotifications } from "./desktop-notifications";
+import { type DesktopNotifications, NotificationStatus } from "./desktop-notifications";
 import { EngineSupervisor, type EngineSupervisorService } from "./engine-supervisor";
 import type { IpcDeps } from "./ipc";
 
@@ -47,9 +47,9 @@ export const runtimeFor = (service: EngineSupervisorService) =>
 export const makeRuntime = () => runtimeFor(supervisor);
 
 export const notifications = {
-  enable: vi.fn<DesktopNotifications["enable"]>(() => Promise.resolve({ _tag: "ready" })),
-  sync: vi.fn<DesktopNotifications["sync"]>(() => Promise.resolve({ _tag: "ready" })),
-  getStatus: vi.fn<DesktopNotifications["getStatus"]>(() => ({ _tag: "inactive" })),
+  enable: vi.fn<DesktopNotifications["enable"]>(() => Promise.resolve(NotificationStatus.ready())),
+  sync: vi.fn<DesktopNotifications["sync"]>(() => Promise.resolve(NotificationStatus.ready())),
+  getStatus: vi.fn<DesktopNotifications["getStatus"]>(() => NotificationStatus.inactive()),
   takeNavigation: vi.fn<DesktopNotifications["takeNavigation"]>(() => null),
   openSettings: vi.fn<DesktopNotifications["openSettings"]>(() => Promise.resolve(true)),
   openUrl: vi.fn<DesktopNotifications["openUrl"]>(),

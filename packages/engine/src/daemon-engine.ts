@@ -58,7 +58,7 @@ import { make as makeSlackSource } from "./slack-source";
 import { layer as slackWriteLayer } from "./slack-write";
 import { SourceControlProvider } from "./source-control";
 import { layer as toolGateLayer } from "./tool-gate";
-import { makeTrackerTriggerSource } from "./tracker-trigger-source";
+import { trackerTriggerSourceOf } from "./tracker-trigger-source";
 import { layer as triggerObservationLayer } from "./trigger-observation";
 import { controlStoreTriggerObservationStoreLayer } from "./trigger-observation-store";
 import { combineTriggerSources, TriggerSources } from "./trigger-source";
@@ -111,8 +111,8 @@ const providerTriggerSourcesLayer = <E, R>(
     Effect.all([IssueTracker, SourceControlProvider, WorkspaceRegistry, WorkflowArtifactStore]).pipe(
       Effect.map(([tracker, provider, registry, artifacts]) => {
         const sources = [
-          makeTrackerTriggerSource("github", tracker, registry.state, artifacts),
-          makeTrackerTriggerSource("linear", tracker, registry.state, artifacts),
+          trackerTriggerSourceOf("github", tracker, registry.state, artifacts),
+          trackerTriggerSourceOf("linear", tracker, registry.state, artifacts),
           ...(provider.triggerSources ?? []),
         ];
         return combineTriggerSources([...sources, makeClockSource(sources)]);

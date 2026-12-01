@@ -1,15 +1,19 @@
 import {
+  Cause,
   HarnessName,
   keyOf,
   LineageId,
   localOwnerId,
+  ParkReason,
   RunId,
   WorkflowActionPlan,
   WorkflowCatalogKey,
   WorkflowDocument,
   WorkflowId,
   WorkflowNodeId,
+  WorkflowWorkspaceSelection,
   WorkItemId,
+  WorkItemRef,
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, it } from "@effect/vitest";
@@ -20,7 +24,8 @@ import { Coordination, type CoordinationService, fold } from "./coordination";
 import { layer as daemonEventBusLayer } from "./daemon-event-bus";
 import { RunLedger, layerMemory as runLedgerLayer } from "./run-ledger";
 import type { TriggerAdmission } from "./trigger-observation-admission";
-import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
+import { memoryTriggerObservationStoreLayer, TriggerObservationStore } from "./trigger-observation-store";
+import { TriggerEventPayload } from "./trigger-source";
 import { Workflows, type WorkflowsService } from "./workflow";
 import {
   WorkflowActionPlanStore,
@@ -35,7 +40,7 @@ const entry = WorkflowCatalogKey.make("github.issue-changed");
 const workspace = WorkspaceId.make("cogwork");
 const item = WorkItemId.make("#814");
 const attempt = RunId.make("run-814");
-const ref = { _tag: "Issue", workspace, id: item } as const;
+const ref = WorkItemRef.cases.Issue.make({ workspace, id: item });
 const forgottenRef = { ...ref, id: WorkItemId.make("#815") };
 const parentRun = {
   id: RunId.make("run-parent"),
@@ -53,7 +58,7 @@ const parentRun = {
 } as const;
 const document = WorkflowDocument.make({
   name: "Touchpoints",
-  workspaces: { _tag: "Every" },
+  workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
   triggers: [],
   operations: [],
 });
@@ -66,7 +71,7 @@ const admission = (
   event: {
     key,
     revision,
-    cause: { _tag: "Unknown" },
+    cause: Cause.cases.Unknown.make({}),
     atMillis,
     entry,
     workspace,
@@ -93,7 +98,7 @@ const coordinationView = fold(
     claim: null,
     attempts: [],
     handbacks: [],
-    parks: [{ reason: { _tag: "Stuck", summary: "Needs a decision" }, atMillis: 2 }],
+    parks: [{ reason: ParkReason.cases.Stuck.make({ summary: "Needs a decision" }), atMillis: 2 }],
     revision: { observed: "2", processed: {} },
   },
   "cogwork",
@@ -146,10 +151,9 @@ const workflowService = {
   templates: Effect.succeed([]),
   listOptions: () => Effect.succeed([]),
 } satisfies WorkflowsService;
-const observationLayer = Layer.effect(TriggerObservationStore, makeMemoryTriggerObservationStore);
 const requirements = Layer.mergeAll(
   coordinationLayer,
-  observationLayer,
+  memoryTriggerObservationStoreLayer,
   workflowActionPlanStoreLayer,
   Layer.succeed(Workflows, workflowService),
   runLedgerLayer.pipe(Layer.provide(daemonEventBusLayer)),
@@ -162,7 +166,7 @@ it.effect("lists an item that no longer matched its Trigger as a skipped event",
       ...admission("0", 0),
       event: {
         ...admission("0", 0).event,
-        payload: { _tag: "NoLongerMatches", reason: "#7 is closed" } as const,
+        payload: TriggerEventPayload.cases.NoLongerMatches.make({ reason: "#7 is closed" }),
       },
     };
     yield* observationStore.putAll([skipped]);
@@ -183,7 +187,9 @@ it.effect("lists one parked item and marks a later source revision", () =>
       ...admission("0", 0),
       event: {
         ...admission("0", 0).event,
-        payload: { _tag: "GranolaNoteRejected", reason: "Granola note has no transcript" } as const,
+        payload: TriggerEventPayload.cases.GranolaNoteRejected.make({
+          reason: "Granola note has no transcript",
+        }),
       },
     };
     yield* observationStore.putAll([rejected]);
@@ -223,7 +229,7 @@ it.effect("lists one parked item and marks a later source revision", () =>
       summary: "Needs a decision",
       changedSinceParked: true,
       commands: ["hand-back"],
-      reason: { _tag: "Stuck", summary: "Needs a decision" },
+      reason: ParkReason.cases.Stuck.make({ summary: "Needs a decision" }),
       attempt: frozenPlan.attempt,
       parkedAtMillis: 2,
       plan: frozenPlan,

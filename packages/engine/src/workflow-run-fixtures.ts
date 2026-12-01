@@ -44,7 +44,7 @@ import { TriggerObservation } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { processedRevisions } from "./trigger-observation-fixtures";
 import {
-  makeMemoryTriggerObservationStore,
+  memoryTriggerObservationStoreLayer,
   TriggerObservationStore,
   type TriggerObservationStoreService,
 } from "./trigger-observation-store";
@@ -224,8 +224,10 @@ export const testProgram = (
 ) =>
   Effect.gen(function* () {
     const output = yield* Ref.make(objects);
-    const baseObservationStore = yield* makeMemoryTriggerObservationStore;
-    const coordination = yield* makeCoordination(baseObservationStore.processed);
+    const baseObservationStore = yield* TriggerObservationStore.pipe(
+      Effect.provide(memoryTriggerObservationStoreLayer),
+    );
+    const coordination = yield* makeCoordination(Effect.orDie(baseObservationStore.processed));
     const observationStore = behavior.observationStore?.(baseObservationStore) ?? baseObservationStore;
     const baseActionPlans = yield* WorkflowActionPlanStore;
     const notifications = yield* makeNotifications;

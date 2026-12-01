@@ -46,7 +46,7 @@ export interface PendingPlanDependencies<E, R> {
   readonly pullRequestBuildInput: PullRequestBuildInput;
 }
 
-export const makeWorkflowRunPendingPlans = Effect.fn("WorkflowRun.makePendingPlans")(function* <E, R>({
+export const make = Effect.fn("WorkflowRun.makePendingPlans")(function* <E, R>({
   complete,
   executeAdmission,
   pullRequestBuildInput,

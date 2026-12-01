@@ -3,8 +3,10 @@ import {
   keyOf,
   WorkflowActionPlan,
   WorkflowActionPlanStep,
+  WorkflowActionTarget,
   type WorkflowCatalogEntry,
   WorkflowDocument,
+  WorkflowWorkspaceSelection,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -116,14 +118,13 @@ describe("WorkflowRun", () => {
       entry: commentIssueEntry,
       parameters: [],
       inputs: { issue: "#12", comment: `Step ${position}` },
-      target: {
-        _tag: "ExistingIssue",
+      target: WorkflowActionTarget.cases.ExistingIssue.make({
         workspace: reviewWorkspace.config.id,
         app: IssueTrackerType.make("github"),
         issueTracker: reviewWorkspace.config.issueTracker,
         repository: null,
         issue: decodeWorkItem("#12"),
-      },
+      }),
       writeKey: `settled-run:${position}`,
       status,
       failures: 0,
@@ -222,7 +223,7 @@ describe("WorkflowRun", () => {
     Effect.gen(function* () {
       const commentDocument = WorkflowDocument.make({
         ...document,
-        workspaces: { _tag: "Every" },
+        workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
         operations: document.operations.map((candidate) => ({
           ...candidate,
           transitions: candidate.transitions.map((transition) => ({
