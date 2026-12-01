@@ -168,7 +168,7 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
     request: HttpClientRequest.HttpClientRequest,
     token: Redacted.Redacted<string>,
     consume: ConsumeResponse<A>,
-    absentStatuses: ReadonlyArray<number> = [],
+    missingStatuses: ReadonlyArray<number> = [],
   ) {
     const now = yield* Clock.currentTimeMillis;
     const cooldownUntil = yield* Ref.get(resumeAtRef);
@@ -219,8 +219,8 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
       );
     }
     const idempotentDelete = request.method === "DELETE" && response.status === 404;
-    const absent = absentStatuses.includes(response.status);
-    if (response.status >= 400 && !idempotentDelete && !absent) {
+    const missing = missingStatuses.includes(response.status);
+    if (response.status >= 400 && !idempotentDelete && !missing) {
       return yield* permanentAttemptError(unavailable(`GitHub request failed (${response.status})`, false));
     }
     return yield* withTransientAttemptDeadline(consume(response));
@@ -230,7 +230,7 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
     repo: GitHubRepoRef,
     request: HttpClientRequest.HttpClientRequest,
     consume: ConsumeResponse<A>,
-    absentStatuses: ReadonlyArray<number> = [],
+    missingStatuses: ReadonlyArray<number> = [],
   ) {
     if (repo.connectionId && credentialStore) {
       const credential = yield* credentialStore
@@ -246,7 +246,7 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
             ),
           ),
         );
-      return yield* execute(request, credential.token, consume, absentStatuses);
+      return yield* execute(request, credential.token, consume, missingStatuses);
     }
     const token = yield* Effect.mapError(Config.Redacted(repo.tokenEnv), () =>
       permanentAttemptError(
@@ -257,7 +257,7 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
         }),
       ),
     );
-    return yield* execute(request, token, consume, absentStatuses);
+    return yield* execute(request, token, consume, missingStatuses);
   });
 
   const fetchJsonResponse = Effect.fn("github.fetchJsonResponse")(function* (

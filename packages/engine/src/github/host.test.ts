@@ -4,11 +4,9 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
-import { vi } from "vitest";
 
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import { GitHubClient, type RawIssue, type RawIssueComment } from "./client";
-import { jsonResponse, withFetchClient } from "./client-fixtures";
 import { makeIssueActions, makeIssueReads } from "./host";
 import { wireCodec } from "./markers";
 
@@ -144,23 +142,6 @@ describe("GitHub trigger prose", () => {
       );
     }),
   );
-});
-
-describe("GitHub assignee reads", () => {
-  it.effect.each([404, 410])("reads an issue that answers %d as having no assignees", (status) => {
-    const fetch = vi.fn<typeof globalThis.fetch>(() =>
-      Promise.resolve(jsonResponse({ message: "Not Found" }, status)),
-    );
-
-    return Effect.gen(function* () {
-      const client = yield* GitHubClient;
-
-      const assignees = yield* makeIssueReads(client).assignees(workspace, issueId);
-
-      assert.deepStrictEqual(assignees, []);
-      assert.strictEqual(fetch.mock.calls.length, 1);
-    }).pipe(withFetchClient(fetch));
-  });
 });
 
 describe("GitHub issue listing", () => {

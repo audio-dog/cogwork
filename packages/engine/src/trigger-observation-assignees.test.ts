@@ -2,14 +2,15 @@ import { WorkflowDocument, WorkItemId, WorkspaceConfig } from "@cogwork/contract
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
+import { vi } from "vitest";
 
 import { GitHubClient } from "./github/client";
+import { jsonResponse, withFetchClient } from "./github/client-fixtures";
 import { makeIssueReads } from "./github/host";
 import { makeGitHubPullRequestTriggerSource } from "./github/pull-request-trigger-source";
 import { pullClientLayer } from "./github/trigger-source-fixtures";
@@ -60,6 +61,7 @@ const trackerUnavailable = () =>
       message: "closing numbers are not Linear items",
     }),
   );
+const linkedIssueId = WorkItemId.make("#7");
 const repositoryWorkspace: RegisteredWorkspace = { ...selectedWorkspace, repository: "acme/example" };
 const reviewCommentDocument = Schema.decodeSync(WorkflowDocument)({
   ...selectedDocument,
@@ -203,7 +205,7 @@ describe("TriggerObservation", () => {
         yield* Ref.set(rateLimited, false);
         yield* TestClock.adjust(11_999);
         yield* observation.refresh;
-        assert.deepStrictEqual(yield* Ref.get(assigneeReads), ["#7"]);
+        assert.deepStrictEqual(yield* Ref.get(assigneeReads), [linkedIssueId]);
         yield* TestClock.adjust(1);
         yield* observation.refresh;
         yield* Effect.yieldNow;
@@ -218,24 +220,29 @@ describe("TriggerObservation", () => {
       }).pipe(Effect.scoped),
   );
 
-  it.effect("declines a pull request whose linked issue does not exist and keeps observing", () =>
-    Effect.gen(function* () {
-      const tracker = makeIssueReads(
-        yield* GitHubClient.pipe(
-          Effect.provide(Layer.mock(GitHubClient, { readIssueIfPresent: () => Effect.succeedNone })),
-        ),
-      );
-      const { observation, assigneeReads, observed } = yield* observeReviewComments((itemId) =>
-        tracker.assignees(repositoryWorkspace, itemId),
+  it.effect.each([404, 410])(
+    "declines a pull request whose linked issue answers %d and keeps observing",
+    (status) => {
+      const fetch = vi.fn<typeof globalThis.fetch>(() =>
+        Promise.resolve(jsonResponse({ message: "Not Found" }, status)),
       );
 
-      assert.deepStrictEqual(yield* Ref.get(assigneeReads), ["#7"]);
-      assert.deepStrictEqual(yield* observation.health, [
-        { source: "github", status: "observing", message: null },
-      ]);
-      assert.deepStrictEqual(yield* observation.eligible, []);
-      assert.strictEqual(yield* Ref.get(observed), 0);
-    }).pipe(Effect.scoped),
+      return Effect.gen(function* () {
+        const tracker = makeIssueReads(yield* GitHubClient);
+        const { observation, assigneeReads, observed } = yield* observeReviewComments((itemId) =>
+          tracker.assignees(repositoryWorkspace, itemId),
+        );
+        yield* Effect.promise(() => fetch.mock.results[0]?.value);
+        yield* Effect.yieldNow;
+
+        assert.deepStrictEqual(yield* Ref.get(assigneeReads), [linkedIssueId]);
+        assert.deepStrictEqual(yield* observation.health, [
+          { source: "github", status: "observing", message: null },
+        ]);
+        assert.deepStrictEqual(yield* observation.eligible, []);
+        assert.strictEqual(yield* Ref.get(observed), 0);
+      }).pipe(withFetchClient(fetch), Effect.scoped);
+    },
   );
 
   it.effect("admits an Issue only when the assignees on its event name an allowlisted identity", () =>
