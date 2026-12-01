@@ -27,7 +27,7 @@ import {
 
 describe("worktree setup commands", () => {
   it.layer(setupEnvironmentLayer)((it) => {
-    it.effect("marks the command as CI while retaining the host environment", () =>
+    it.effect("spawns the command with the host environment unchanged", () =>
       Effect.gen(function* () {
         const fs = yield* WorktreeFs.WorktreeFs;
         yield* fs.runCommand("/repo", "pnpm install");
