@@ -50,7 +50,9 @@ describe("accepted Run Plan", () => {
         const accepted = runPlan("accepted");
         yield* ledger.acceptRun(record("accepted", 1000), accepted);
 
-        assert.isTrue(Reflect.set(accepted.messages[0] ?? {}, "content", "changed after acceptance"));
+        const [message] = accepted.messages;
+        assert.isDefined(message);
+        assert.isTrue(Reflect.set(message, "content", "changed after acceptance"));
         const stored = yield* ledger.getRunPlan(accepted.id);
 
         assert.strictEqual(stored?.messages[0]?.content, "Triage #7");

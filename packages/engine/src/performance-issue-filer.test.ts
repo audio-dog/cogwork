@@ -4,7 +4,6 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 
 import { wireCodec } from "./github/markers";
 import {
@@ -17,12 +16,12 @@ import {
   type PerformanceVerdict,
 } from "./performance-issue-filer";
 
-const decodeWorkItemId = Schema.decodeSync(WorkItemId);
-const decodeFingerprint = Schema.decodeSync(PerformanceIssueFingerprint);
-const fingerprint = decodeFingerprint("daemon.event-loop-delay-p99.above");
+const workItemId = (id: string) => WorkItemId.make(id);
+const performanceFingerprint = (value: string) => PerformanceIssueFingerprint.make(value);
+const fingerprint = performanceFingerprint("daemon.event-loop-delay-p99.above");
 const marker = wireCodec.encode({ name: "selfperf", pairs: `fingerprint=${fingerprint}` });
-const pendingFingerprint = decodeFingerprint("renderer.heap-headroom.below");
-const unconfirmedFingerprint = decodeFingerprint("daemon.heap-headroom.below");
+const pendingFingerprint = performanceFingerprint("renderer.heap-headroom.below");
+const unconfirmedFingerprint = performanceFingerprint("daemon.heap-headroom.below");
 
 interface Recorded {
   readonly created: ReadonlyArray<PerformanceIssueCreateInput>;
@@ -96,7 +95,7 @@ const filerLayer = (
             Ref.update(recorded, (current) => ({
               ...current,
               labelRepairs: [...current.labelRepairs, currentIssue.id],
-            })).pipe(Effect.map(() => true)),
+            })).pipe(Effect.as(true)),
         }),
       };
       return yield* make(host, 3);
@@ -105,7 +104,7 @@ const filerLayer = (
 
 const issue = (overrides: Partial<PerformanceIssue> = {}) =>
   ({
-    id: decodeWorkItemId("#10"),
+    id: workItemId("#10"),
     url: "https://github.com/colonylabs/cogwork/issues/10",
     state: "open",
     fingerprint,
@@ -117,14 +116,14 @@ const issue = (overrides: Partial<PerformanceIssue> = {}) =>
 
 const today = Date.UTC(2026, 8, 9, 15);
 const filedToday = issue({
-  id: decodeWorkItemId("#1"),
+  id: workItemId("#1"),
   fingerprint: undefined,
   createdAtMillis: today - 1,
 });
 const cappedIssues = [
   filedToday,
-  issue({ id: decodeWorkItemId("#2"), fingerprint: undefined, createdAtMillis: today - 2 }),
-  issue({ id: decodeWorkItemId("#3"), fingerprint: undefined, createdAtMillis: today - 3 }),
+  issue({ id: workItemId("#2"), fingerprint: undefined, createdAtMillis: today - 2 }),
+  issue({ id: workItemId("#3"), fingerprint: undefined, createdAtMillis: today - 3 }),
 ];
 const closedOccurrence = issue({
   state: "closed",
@@ -132,7 +131,7 @@ const closedOccurrence = issue({
   hasMergedFix: true,
 });
 const visiblePending = issue({
-  id: decodeWorkItemId("#2"),
+  id: workItemId("#2"),
   fingerprint: pendingFingerprint,
 });
 
@@ -147,8 +146,8 @@ describe("performance issue filer", () => {
       assert.strictEqual(result, "commented");
       assert.deepStrictEqual(yield* Ref.get(recorded), {
         created: [],
-        comments: [{ id: decodeWorkItemId("#10"), body: recurrenceBody }],
-        labelRepairs: [decodeWorkItemId("#10")],
+        comments: [{ id: workItemId("#10"), body: recurrenceBody }],
+        labelRepairs: [workItemId("#10")],
       });
     }).pipe(Effect.provide(filerLayer([issue()]))),
   );
@@ -164,7 +163,7 @@ describe("performance issue filer", () => {
       assert.deepStrictEqual(yield* Ref.get(recorded), {
         created: [],
         comments: [],
-        labelRepairs: [decodeWorkItemId("#10")],
+        labelRepairs: [workItemId("#10")],
       });
     }).pipe(Effect.provide(filerLayer([issue()], new Set([fingerprint])))),
   );

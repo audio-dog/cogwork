@@ -15,7 +15,7 @@ import {
   windowPreferences,
 } from "./ipc-fixtures";
 import type { mainLogger, rendererLogger } from "./logger";
-import type { WindowPreferencesStore } from "./window-preferences";
+import type { WindowPreferencesStoreService } from "./window-preferences";
 
 const ipc = vi.hoisted(() => ({
   handlers: new Map<string, IpcHandler>(),
@@ -48,10 +48,12 @@ it.effect("persists profiling through the shared desktop preferences", () =>
       status: yield* SubscriptionRef.make<EngineStatus>("running"),
     };
     const runtime = yield* runtimeFor(ownedSupervisor);
-    const set = vi.fn<WindowPreferencesStore["set"]>((preferences) => ({
-      closeToHide: true,
-      profiling: preferences.profiling ?? false,
-    }));
+    const set = vi.fn<WindowPreferencesStoreService["set"]>((preferences) =>
+      Effect.succeed({
+        closeToHide: true,
+        profiling: preferences.profiling ?? false,
+      }),
+    );
     const sender = new FakeSender();
 
     registerIpc({
@@ -84,10 +86,12 @@ it.effect("restores profiling preferences when the engine restart fails", () =>
     const cache: { current: WindowPreferences } = {
       current: { closeToHide: true, profiling: false },
     };
-    const set = vi.fn<WindowPreferencesStore["set"]>((preferences) => {
-      cache.current = { ...cache.current, ...preferences };
-      return cache.current;
-    });
+    const set = vi.fn<WindowPreferencesStoreService["set"]>((preferences) =>
+      Effect.sync(() => {
+        cache.current = { ...cache.current, ...preferences };
+        return cache.current;
+      }),
+    );
     const sender = new FakeSender();
 
     registerIpc({
@@ -138,10 +142,11 @@ it.effect("leaves an adopted standalone daemon alone when profiling is disabled"
       supervisor: adoptedSupervisor,
       windowPreferences: {
         get: () => ({ closeToHide: true, profiling: true }),
-        set: (preferences: { readonly profiling?: boolean }) => ({
-          closeToHide: true,
-          profiling: preferences.profiling ?? true,
-        }),
+        set: (preferences: { readonly profiling?: boolean }) =>
+          Effect.succeed({
+            closeToHide: true,
+            profiling: preferences.profiling ?? true,
+          }),
       },
     });
     const update = ipc.handlers.get(IpcChannel.setWindowPreferences);
@@ -218,7 +223,7 @@ it.effect("allows an immediate retry after a rejected profile capture", () =>
     const runtime = yield* makeRuntime();
     const sender = new FakeSender();
     const getPreferences = vi
-      .fn<WindowPreferencesStore["get"]>()
+      .fn<WindowPreferencesStoreService["get"]>()
       .mockReturnValueOnce({ closeToHide: true, profiling: false })
       .mockReturnValue({ closeToHide: true, profiling: true });
 

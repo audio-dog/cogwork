@@ -1,7 +1,7 @@
 import {
   type AgUiEvent,
   type HarnessCatalogChoice as ContractHarnessCatalogChoice,
-  type HarnessOptionCatalog as ContractHarnessOptionCatalog,
+  HarnessOptionCatalog as ContractHarnessOptionCatalog,
   type HarnessName,
   type ModelOptionSelections,
   type RunPlan,
@@ -22,6 +22,7 @@ import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import type * as Path from "effect/Path";
 import type * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
@@ -180,22 +181,25 @@ export type HarnessRunnerEnv =
   | Path.Path
   | HttpClient.HttpClient;
 
-export class HarnessError extends Schema.TaggedError<HarnessError>()("HarnessError", {
-  reason: Schema.Literals([
-    "unknown-harness",
-    "missing-harness",
-    "incompatible-harness",
-    "credential",
-    "stale-selection",
-    "policy",
-    "workspace",
-    "sandbox",
-    "launch",
-    "turn",
-  ]),
-  retryable: Schema.Boolean,
-  message: Schema.String,
-}) {}
+export class HarnessError extends Schema.TaggedError<HarnessError, { readonly brand: unique symbol }>()(
+  "HarnessError",
+  {
+    reason: Schema.Literals([
+      "unknown-harness",
+      "missing-harness",
+      "incompatible-harness",
+      "credential",
+      "stale-selection",
+      "policy",
+      "workspace",
+      "sandbox",
+      "launch",
+      "turn",
+    ]),
+    retryable: Schema.Boolean,
+    message: Schema.String,
+  },
+) {}
 
 export const validateCheckoutDirectory = Effect.fn("Harness.validateCheckoutDirectory")(function* (
   harness: HarnessName,
@@ -285,11 +289,12 @@ const unknownHarness = (harness: HarnessName) =>
     message: `no harness runner registered for ${harness}`,
   });
 
-const optionCatalog = (runner: HarnessRunner): HarnessOptionCatalog => ({
-  ...runner.catalog,
-  policyProfiles: runner.execution.profiles,
-  provenance: { source: "managed" },
-});
+const optionCatalog = (runner: HarnessRunner) =>
+  ContractHarnessOptionCatalog.make({
+    ...runner.catalog,
+    policyProfiles: runner.execution.profiles,
+    provenance: { source: "managed" },
+  });
 
 const lacksRequiredConfinement = (runner: HarnessRunner, profile: OperationPolicyProfile) =>
   profile === "read-only" && !runner.execution.worktreeConfined;
@@ -320,6 +325,8 @@ const unsupportedRunnerPosture = (runner: HarnessRunner, profile: OperationPolic
     message: `harness runner ${runner.name} cannot enforce ${posture} for the ${profile} profile`,
   });
 
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+
 const staleSelection = (runner: HarnessRunner, selection: string) =>
   new HarnessError({
     reason: "stale-selection",
@@ -349,7 +356,8 @@ const validateModelOptions = (
   const stale = unsupportedHarnessModelOption(model, selection.options);
   if (!stale) return Effect.void;
   const [id, value] = stale;
-  return Effect.fail(staleSelection(runner, `model option ${id}=${JSON.stringify(value)}`));
+  const json = Option.getOrElse(encodeJson(value), () => String(value));
+  return Effect.fail(staleSelection(runner, `model option ${id}=${json}`));
 };
 
 const validateSelection = (

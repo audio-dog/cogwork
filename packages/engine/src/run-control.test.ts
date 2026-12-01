@@ -8,12 +8,11 @@ import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as MutableRef from "effect/MutableRef";
-import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 
 import * as RunControl from "./run-control";
 
-const runId = Schema.decodeSync(RunId);
+const runId = (id: string) => RunId.make(id);
 
 describe("RunControl", () => {
   it.effect("forgets a registered fiber after ordinary completion without releasing its claim", () =>

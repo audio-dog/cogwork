@@ -8,20 +8,24 @@ import type { RegisteredWorkspace } from "./projector";
 import { makePullRequestTool } from "./pull-request-tool";
 import { emptyService } from "./source-control";
 
-const workspace: RegisteredWorkspace = {
-  source: "test",
-  repository: "owner/repo",
-  contributions: [],
-  config: Schema.decodeSync(WorkspaceConfig)({
+const registeredWorkspace = () =>
+  Schema.decodeEffect(WorkspaceConfig)({
     id: "cogwork",
     displayName: "cogwork",
     checkoutPath: "/cogwork",
     issueTracker: { type: "github" },
-  }),
-};
+  }).pipe(
+    Effect.map((config): RegisteredWorkspace => ({
+      source: "test",
+      repository: "owner/repo",
+      contributions: [],
+      config,
+    })),
+  );
 
 it.effect("reads a named pull request from a selected Workspace", () =>
   Effect.gen(function* () {
+    const workspace = yield* registeredWorkspace();
     const reads = yield* Ref.make<ReadonlyArray<readonly [RegisteredWorkspace, string]>>([]);
     const recorded = yield* Ref.make<ReadonlyArray<readonly [RegisteredWorkspace, number]>>([]);
     const pullRequest = {
@@ -41,7 +45,7 @@ it.effect("reads a named pull request from a selected Workspace", () =>
         ...emptyService,
         readPullRequest: (selected, reference) =>
           Ref.update(reads, (current) => [...current, [selected, reference] as const]).pipe(
-            Effect.map(() => pullRequest),
+            Effect.as(pullRequest),
           ),
       },
       [workspace],
