@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
 
 import {
+  RunId,
   WorkflowAttention,
   WorkflowCatalog,
   WorkflowNotification,
   WorkflowRecord,
-  RunId,
   WorkflowTouchpointFailure,
   WorkItemId,
   WorkspaceId,
@@ -121,7 +121,7 @@ const catalog = {
 const plan = {
   item: "issue:acme:%23817",
   workflow: "triage",
-  attempt: "run-817",
+  attempt,
   operation: "review",
   revision: "revision-2",
   createdAtMillis: 20,
@@ -185,7 +185,7 @@ const attentionWith = (
       changedSinceParked: false,
       commands,
       reason,
-      attempt: "run-817",
+      attempt,
       parkedAtMillis: 30,
       plan: activePlan,
     },
