@@ -6,7 +6,7 @@ Executes the 2026-09-01 amendment to
 statements-only, replacing the exact-fingerprint compare-and-refuse. Read the amendment first; this
 plan is the *how*, the ADR is the *what and why*, and where they disagree the ADR wins.
 
-Before writing code: invoke `/effect-ts`, read `docs/agent-patterns/effect-control-flow.md` and
+Before writing code: read `node_modules/effect/AGENTS.md`, read `docs/agent-patterns/effect-control-flow.md` and
 `docs/agent-patterns/effect-test-layers.md`, and load the drizzle agent skills
 (`pnpm dlx @tanstack/intent@latest list` → `drizzle-kit#drizzle`, `#drizzle-push`, `#drizzle-hints`,
 `#drizzle-responses-and-errors`). The skills ship inside the installed `drizzle-kit` package

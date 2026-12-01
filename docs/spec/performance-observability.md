@@ -16,7 +16,7 @@ The evidence base is four research documents, each cited to primary sources or `
 - `docs/research/repeatable-performance-benchmarking.md` — replay as the measurement layer;
   statistical hygiene; what the vendored repos do.
 
-Before writing code: invoke `/effect-ts`, and read `docs/agent-patterns/effect-observability.md`
+Before writing code: read `node_modules/effect/AGENTS.md` and `docs/agent-patterns/effect-observability.md`
 plus the pattern docs each ticket names.
 
 ## Shape: two tracks

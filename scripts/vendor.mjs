@@ -23,15 +23,13 @@ const headSha = (remote) => git(["ls-remote", remote, "HEAD"]).split(/\s/)[0].sl
 
 const readMarker = (marker) => (existsSync(marker) ? readFileSync(marker, "utf8").trim() : null);
 
-// Reference repos stay on the commit they were vendored at, so cited file:line stays valid.
-// `--update` is the only way to move one forward.
-const resolveRef = ({ remote }, current, update) => (current && !update ? current : headSha(remote));
-
 const vendor = (update) => (repo) => {
   const target = join(reposDir, repo.name);
   const marker = join(target, ".vendored");
   const current = readMarker(marker);
-  const ref = resolveRef(repo, current, update);
+  // Reference repos stay on the commit they were vendored at, so cited file:line stays valid.
+  // `--update` is the only way to move one forward.
+  const ref = current && !update ? current : headSha(repo.remote);
 
   if (current === ref) {
     console.log(`.repos/${repo.name} already pinned to ${ref}`);

@@ -51,7 +51,7 @@ Naming rules:
   one service.
 - The shape is either an explicit `XService` interface or inferred with
   `Effect.Success<typeof make>` when `make` is the top-level effect.
-- `make` and `layer` are module-level exports, not `static` members on the class. The vendored
+- `make` and `layer` are module-level exports, not `static` members on the class. Effect's
   `ai-docs` examples attach `static readonly layer` to the class — that is Effect's docs style, not
   this repo's. Do not copy it. Test doubles keep their own class-member shape
   (`effect-test-layers.md`). Call sites read the same either way, so a migration is local to the

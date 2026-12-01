@@ -13,7 +13,7 @@ Errors are contracts. Choose the base class by who consumes the error, not by wh
 - `Data.TaggedError(tag)<Fields>` — a plain class, no schema. For errors that are intentionally
   local to one module.
 - On the pinned 4.1 release the API is `Schema.TaggedError`. `Schema.TaggedErrorClass` is the older-beta
-  name — opencode, t3code, and the local `guide-error-handling.md` still carry it — and it does not
+  name — opencode and t3code still carry it — and it does not
   exist at `effect@4.1.4`.
 
 ## Choose the base class
