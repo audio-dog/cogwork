@@ -1,0 +1,23 @@
+apps/cli/src/workspace-commands.ts
+  s_2c20fbe033c7a1::t_04e6bdae348195 43-53,70-78,80-90,92-103
+apps/cli/src/worktree-commands.ts
+  s_2c20fbe033c7a1::t_a02ef73f63c489 49-51,64
+configs/lint/areas/e-07.ts
+  s_2c20fbe033c7a1::t_b95f796eba9faa 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "63ea410e93f1e2e2a0b1768c476702a09e44087a",
+  "prompts": {},
+  "sessions": {
+    "s_2c20fbe033c7a1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90c8adf6-b3a2-498e-8c47-eb75443bafbe",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
