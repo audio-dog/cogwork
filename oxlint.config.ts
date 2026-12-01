@@ -43,6 +43,8 @@ export default defineConfig({
     "cogwork/no-native-button-mismatch": "error",
     "cogwork/no-select-without-items": "error",
     "cogwork/no-side-effect-in-state-updater": "error",
+    "cogwork/no-ternary-in-ternary-branch-function": "error",
+    "eslint/no-nested-ternary": "error",
     "no-restricted-properties": [
       "error",
       {
@@ -104,6 +106,12 @@ export default defineConfig({
         "react/rules-of-hooks": "error",
         "react/set-state-in-effect": "error",
         "react/static-components": "error",
+      },
+    },
+    {
+      files: ["packages/ui/src/components/**"],
+      rules: {
+        "eslint/no-nested-ternary": "off",
       },
     },
     {
