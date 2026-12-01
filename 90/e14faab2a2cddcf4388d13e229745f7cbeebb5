@@ -1,0 +1,25 @@
+packages/claude-code/scripts/sync-models.ts
+  s_3c890124326c6e::t_e1e80126a64091 51,54,90-97,101,108,110
+packages/claude-code/src/harness-fixtures.ts
+  s_3c890124326c6e::t_dbf68361a4060a 4,58
+packages/claude-code/src/harness.ts
+  s_3c890124326c6e::t_95956f4522f0ec 1,287
+packages/claude-code/src/models.generated.ts
+  s_3c890124326c6e::t_53ec479544e753 1,4,53-60,64,71,73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "90e14faab2a2cddcf4388d13e229745f7cbeebb5",
+  "prompts": {},
+  "sessions": {
+    "s_3c890124326c6e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "fbc20204-ca81-4cf2-8b07-2d2e512aa06d",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
