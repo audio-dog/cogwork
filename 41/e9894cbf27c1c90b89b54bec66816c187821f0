@@ -1,0 +1,86 @@
+apps/cli/src/harness-commands.test.ts
+  h_46518a29d4dd91 3,34
+apps/desktop/src/renderer/src/components/provider-picker.test.tsx
+  h_46518a29d4dd91 2,39
+apps/desktop/src/renderer/src/features/harnesses-view.test.ts
+  h_46518a29d4dd91 4,97,110-114,123-127,149,163,178,190
+packages/claude-code/scripts/sync-models.ts
+  h_46518a29d4dd91 51,54,90-97,101,108,110
+packages/claude-code/src/harness-fixtures.ts
+  h_46518a29d4dd91 4,59
+packages/claude-code/src/harness.ts
+  h_46518a29d4dd91 1,286
+packages/claude-code/src/models.generated.ts
+  h_46518a29d4dd91 1,4,53-60,64,71,73
+packages/codex-cli/src/harness-fixtures.ts
+  h_46518a29d4dd91 7-16,18-21,62-67,131-140,145,150,152,156,165-169,174-177,182-184,187-189,191-192
+packages/codex-cli/src/harness.ts
+  h_46518a29d4dd91 1,243
+packages/codex-cli/src/model.ts
+  h_46518a29d4dd91 3,12,14-16
+packages/codex-cli/src/models.generated.ts
+  h_46518a29d4dd91 1-5,39,41-48,53
+packages/cursor-acp/scripts/sync-models.ts
+  h_46518a29d4dd91 78,82,96,101
+packages/cursor-acp/src/harness.test.ts
+  h_46518a29d4dd91 1-12,96-103,107,109,116,442,447-454,456,460
+packages/cursor-acp/src/harness.ts
+  h_46518a29d4dd91 2-7,338
+packages/cursor-acp/src/model.ts
+  h_46518a29d4dd91 3,210,215,252,257
+packages/cursor-acp/src/models.generated.ts
+  h_46518a29d4dd91 3,6,29,531,1360
+packages/engine/src/control-store-records.test.ts
+  h_46518a29d4dd91 2,32-39,41-56,64-79
+packages/engine/src/external-harness-runtime-checkout.test.ts
+  h_46518a29d4dd91 1-8,106,109-110
+packages/engine/src/external-harness-runtime-fixtures.ts
+  h_46518a29d4dd91 1-9,264
+packages/engine/src/external-harness-runtime-mcp.test.ts
+  h_46518a29d4dd91 1,72,79-80,87-88,95,207,214,257,264
+packages/engine/src/external-harness-runtime.test.ts
+  h_46518a29d4dd91 6,300-315,319
+packages/engine/src/github/host.ts
+  h_46518a29d4dd91 22,237-240
+packages/engine/src/github/pull-request-trigger-source.ts
+  h_46518a29d4dd91 9,232-240
+packages/engine/src/issue-search-tool.test.ts
+  h_46518a29d4dd91 1,57-60,108
+packages/engine/src/issue-tracker.ts
+  h_46518a29d4dd91 5,79-103
+packages/engine/src/linear/host.ts
+  h_46518a29d4dd91 17,215,217-218
+packages/engine/src/provider-runner.test.ts
+  h_46518a29d4dd91 1,136-142
+packages/engine/src/provider-runner.ts
+  h_46518a29d4dd91 1-8,191
+packages/engine/src/run-plan-resolution.ts
+  h_46518a29d4dd91 10-11,13,15-23,25,133,140-141,143,145,211,214,218,223-225,229,232-234,236-242,258-259,262-263,269,272-273,278-280,291
+packages/engine/src/run-preparation.ts
+  h_46518a29d4dd91 9,128-130
+packages/engine/src/slack-work-context.ts
+  h_46518a29d4dd91 1,58,75
+packages/engine/src/testing/engine-test-layer.ts
+  h_46518a29d4dd91 1,36
+packages/engine/src/tracker-trigger-source.test.ts
+  h_46518a29d4dd91 1-9,28,40,43-60,62,149-171
+packages/engine/src/tracker-trigger-source.ts
+  h_46518a29d4dd91 16,86
+packages/engine/src/trigger-observation-sweep.test.ts
+  h_46518a29d4dd91 4,260-261,372-373
+packages/engine/src/workflow-machine-readiness.test.ts
+  h_46518a29d4dd91 5,133
+packages/engine/src/workflow-run-run-plan.test.ts
+  h_46518a29d4dd91 5,53,59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "41e9894cbf27c1c90b89b54bec66816c187821f0",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
