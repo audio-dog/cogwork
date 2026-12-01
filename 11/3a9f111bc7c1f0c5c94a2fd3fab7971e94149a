@@ -1,0 +1,91 @@
+apps/desktop/src/main/daemon-bridge.ts
+  s_163f6cf080f29f::t_f90efe1e742b92 2,23
+apps/desktop/src/main/desktop-environment.test.ts
+  s_163f6cf080f29f::t_cf5fc421bb1cbf 4,86-90,98-104
+apps/desktop/src/main/desktop-notifications.ts
+  s_163f6cf080f29f::t_9aa0f166d900bf 1,34,85,101,131,175
+apps/desktop/src/main/engine-supervisor-fixtures.ts
+  s_163f6cf080f29f::t_147c5b67fca8da 3-14,31-35
+apps/desktop/src/main/engine-supervisor-profile.test.ts
+  s_163f6cf080f29f::t_811244d0171054 1,6-12,18-23,28-33,47-51,74-78,89-94,101-105,118-123,126,146-152,159-163
+apps/desktop/src/main/engine-supervisor-profile.ts
+  s_163f6cf080f29f::t_e28ee77584045f 7,11,27,32,75
+apps/desktop/src/main/engine-supervisor-stop.test.ts
+  s_163f6cf080f29f::t_bca0d1154590c8 5-11,72-77
+apps/desktop/src/main/ipc.ts
+  s_163f6cf080f29f::t_a6eec5505e049a 32,199
+apps/desktop/src/main/process-health.ts
+  s_163f6cf080f29f::t_10b6dbde9b5a1a 84
+oxlint.config.ts
+  s_163f6cf080f29f::t_c49994e31797e4 9,155
+packages/cursor-acp/src/harness.test.ts
+  s_163f6cf080f29f::t_18565d6d007995 18,42-44,250-256
+packages/cursor-acp/src/model.test.ts
+  s_163f6cf080f29f::t_85159d878ae9f7 70-81,89-94,101-112,132,147,149,156-161,172-180,183,185,192-203
+packages/engine/src/daemon-engine.ts
+  s_163f6cf080f29f::t_3b9d3f999919b2 58,110-111
+packages/engine/src/github/adapter.ts
+  s_163f6cf080f29f::t_bc3a96386c2b7d 6,9
+packages/engine/src/github/cli-credential.test.ts
+  s_163f6cf080f29f::t_387e3abb4ced17 3,17-21,209-215
+packages/engine/src/github/cli-credential.ts
+  s_163f6cf080f29f::t_4284748451758c 6,34,37
+packages/engine/src/github/host.test.ts
+  s_163f6cf080f29f::t_e2705a481ea79b 15,78,142,172,200,249
+packages/engine/src/github/host.ts
+  s_163f6cf080f29f::t_9e4e8946aa887e 155,301
+packages/engine/src/github/provider.ts
+  s_163f6cf080f29f::t_b002d051300bba 41,413
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_163f6cf080f29f::t_804ed7bfe06c67 1,16,151-152,316,329,355,374,478,482,487
+packages/engine/src/github/trigger-source-comments.test.ts
+  s_163f6cf080f29f::t_a086eee732ab03 11,135
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_163f6cf080f29f::t_a35d77752949ed 16,20,28
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_163f6cf080f29f::t_005b41a18c666b 1,155-156,159,197,199,202,238,323,340-346,373-374
+packages/engine/src/github/trigger-source-polling.test.ts
+  s_163f6cf080f29f::t_b6cb4cbf3d7b74 1,144-146,216-227,262-263
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_163f6cf080f29f::t_612951b8afc97b 10,28,83
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  s_163f6cf080f29f::t_aa473621b24fc8 1,13,32,47-53,62,91,131,181,248,310,354,379
+packages/engine/src/linear/adapter.ts
+  s_163f6cf080f29f::t_0e31f0681d71c8 6,9
+packages/engine/src/linear/host.test.ts
+  s_163f6cf080f29f::t_2b08cae95ce281 20,61,120,165,173,183,238
+packages/engine/src/linear/host.ts
+  s_163f6cf080f29f::t_dda213799fa285 181,278
+packages/engine/src/linear/trigger-source.test.ts
+  s_163f6cf080f29f::t_d7a74a81413254 8,21,26,29,201-202,205,240,322-324
+packages/engine/src/provider-trigger-source.ts
+  s_163f6cf080f29f::t_6c0c93f1749119 298
+packages/engine/src/tracker-trigger-source-reuse.test.ts
+  s_163f6cf080f29f::t_79d168be6005bb 10,99
+packages/engine/src/tracker-trigger-source.test.ts
+  s_163f6cf080f29f::t_e5b51bdf6e8951 17,69,134,153,175,198,220,244,279,305,337
+packages/engine/src/tracker-trigger-source.ts
+  s_163f6cf080f29f::t_ed9d02b80d1286 30,134,145
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_163f6cf080f29f::t_7edcfab6c8ae92 14-15,19,81,231,301
+packages/engine/src/trigger-observation-sources.test.ts
+  s_163f6cf080f29f::t_47a49d00bfa6e5 28,32,221,413,415
+packages/process-diagnostics/src/process-profiler.test.ts
+  s_163f6cf080f29f::t_ad34cdb38f3317 10,58-62,73-78,93-98,123-127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "113a9f111bc7c1f0c5c94a2fd3fab7971e94149a",
+  "prompts": {},
+  "sessions": {
+    "s_163f6cf080f29f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "91fb0b87-5f2d-4a34-808c-6362810b0675",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
