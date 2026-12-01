@@ -9,6 +9,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
+import * as SchemaGetter from "effect/SchemaGetter";
 
 import {
   CredentialError,
@@ -135,7 +136,14 @@ export const clientCredentialsRequest = (params: ClientCredentialsParams) =>
     }).toString(),
   }) satisfies FormRequest;
 
-const Scopes = Schema.Union([Schema.String, Schema.Array(Schema.String)]);
+const ScopesFromList = Schema.String.pipe(
+  Schema.decodeTo(Schema.Array(Schema.String), {
+    decode: SchemaGetter.transform((scope) => scope.split(/[\s,]+/).filter((entry) => entry.length > 0)),
+    encode: SchemaGetter.transform((scopes) => scopes.join(",")),
+  }),
+);
+
+const Scopes = Schema.Union([ScopesFromList, Schema.Array(Schema.String)]);
 
 export const TokenResponse = Schema.Struct({
   access_token: Schema.String.check(Schema.isNonEmpty()),
@@ -189,15 +197,12 @@ export const exchangeToken = Effect.fn("linear.oauth.exchangeToken")(function* (
   );
 });
 
-const scopesOf = (scope: TokenResponse["scope"]) =>
-  typeof scope === "string" ? scope.split(/[\s,]+/).filter((entry) => entry.length > 0) : scope;
-
 export const storedTokenFrom = (response: TokenResponse, nowMillis: number) =>
   ({
     accessToken: Redacted.make(response.access_token),
     refreshToken: response.refresh_token ? Redacted.make(response.refresh_token) : null,
     expiresAtMillis: nowMillis + response.expires_in * 1000,
-    scopes: scopesOf(response.scope),
+    scopes: response.scope,
   }) satisfies StoredToken;
 
 // A PKCE app has no client secret, so the refresh grant carries only the client id alongside the

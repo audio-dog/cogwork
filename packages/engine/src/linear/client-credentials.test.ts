@@ -43,24 +43,18 @@ interface Call {
   readonly params: Record<string, string>;
 }
 
-const sentBody = (body: BodyInit | null | undefined) => {
-  if (typeof body === "string") return body;
-  if (body instanceof Uint8Array) return new TextDecoder().decode(body);
-  return "";
-};
-
 const stubTokenEndpoint = (responses: ReadonlyArray<StubResponse>) => {
   const calls: Array<Call> = [];
-  const fetch: typeof globalThis.fetch = (input, init) => {
-    const { status = 200, body } = responses[Math.min(calls.length, responses.length - 1)] ?? { body: {} };
-    const encoded = sentBody(init?.body);
-    calls.push({
-      url: input instanceof Request ? input.url : String(input),
-      params: Object.fromEntries(new URLSearchParams(encoded)),
+  const fetch: typeof globalThis.fetch = (input, init) =>
+    new Response(init?.body).text().then((encoded) => {
+      const { status = 200, body } = responses[Math.min(calls.length, responses.length - 1)] ?? { body: {} };
+      calls.push({
+        url: input instanceof Request ? input.url : String(input),
+        params: Object.fromEntries(new URLSearchParams(encoded)),
+      });
+      return Response.json(body, { status });
     });
-    return Promise.resolve(Response.json(body, { status }));
-  };
-  return { fetch, calls: calls as ReadonlyArray<Call> };
+  return { fetch, calls };
 };
 
 const granting = (
