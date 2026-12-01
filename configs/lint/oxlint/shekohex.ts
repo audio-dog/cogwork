@@ -51,14 +51,15 @@ const notYetPassing = {
   "effect/warn-effect-sync-wrapper": "off",
 } as const;
 
+export const shekohexCoreRules = {
+  ...Object.fromEntries(coreRules.map((rule) => [rule, "error"])),
+  ...repeatsOfficialRule,
+  "effect/prefer-effect-test-layer": "off",
+};
+
 export default defineConfig({
   jsPlugins: core.jsPlugins,
-  rules: {
-    ...Object.fromEntries(coreRules.map((rule) => [rule, "error"])),
-    ...repeatsOfficialRule,
-    ...notYetPassing,
-    "effect/prefer-effect-test-layer": "off",
-  },
+  rules: { ...shekohexCoreRules, ...notYetPassing },
   overrides: [
     {
       files: ["**/*.mjs"],
