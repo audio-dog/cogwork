@@ -41,7 +41,9 @@ const kebab = (value: string) =>
     .replace(/^-+|-+$/g, "");
 
 const codePointSlug = (value: string) =>
-  [...value].map((character) => character.codePointAt(0)?.toString(36).padStart(5, "0") ?? "00000").join("");
+  Array.from(value, (character) => character.codePointAt(0)?.toString(36).padStart(5, "0") ?? "00000").join(
+    "",
+  );
 
 export const ticketSlug = (id: string) => kebab(id) || `u--${codePointSlug(id)}`;
 

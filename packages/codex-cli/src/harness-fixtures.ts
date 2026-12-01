@@ -4,7 +4,21 @@ import {
   HarnessName,
   RunId,
   RunPlan,
+  RunPlanHarness,
+  RunPlanInstruction,
+  RunPlanMcpServer,
+  RunPlanMessage,
+  RunPlanObservation,
+  RunPlanOperatingInstructions,
+  RunPlanPersistence,
+  RunPlanProjectedName,
+  RunPlanProvenance,
+  RunPlanSandbox,
   type RunPlanSubagent,
+  RunPlanWorkContext,
+  RunPlanWorkContextFacts,
+  RunPlanWorkContextProse,
+  RunPlanWorkContextReference,
   SessionId,
   WorkItemId,
 } from "@cogwork/contracts";
@@ -45,8 +59,12 @@ const workItemId = Schema.decodeSync(WorkItemId)("#150");
 const defaultModel = defaultCodexModel;
 
 const instructions = [
-  { kind: "rules" as const, source: "/home/.agents/rules/global.md", content: "global rules" },
-  { kind: "repo" as const, source: "/repo/AGENTS.md", content: "repo rules" },
+  RunPlanInstruction.make({
+    kind: "rules",
+    source: "/home/.agents/rules/global.md",
+    content: "global rules",
+  }),
+  RunPlanInstruction.make({ kind: "repo", source: "/repo/AGENTS.md", content: "repo rules" }),
 ];
 
 const sessionStore: SessionStore.SessionStoreService = {
@@ -110,30 +128,32 @@ const makeRequest = (overrides: RequestOverrides): Harness.HarnessRequest => {
   const github = githubAccess(overrides.githubToken);
   const mcpSkills = overrides.mcpSkills ?? [];
   const structuredOutput = { type: "object" as const };
-  const mcp = mcpSkills.map((server, index) => ({
-    identity: `test/mcp/${index}`,
-    name: server.name,
-    projectedName: projectedMcpName(server.name, index),
-    endpoint: server.endpoint,
-    authenticated: server.bearer !== null,
-    unavailableReason: null,
-  }));
+  const mcp = mcpSkills.map((server, index) =>
+    RunPlanMcpServer.make({
+      identity: `test/mcp/${index}`,
+      name: server.name,
+      projectedName: projectedMcpName(server.name, index),
+      endpoint: server.endpoint,
+      authenticated: server.bearer !== null,
+      unavailableReason: null,
+    }),
+  );
   return {
     plan: RunPlan.make({
       id: runId,
       operation,
-      harness: {
+      harness: RunPlanHarness.make({
         name,
         model: defaultModel,
         options: typeof overrides.effort === "string" ? { effort: overrides.effort } : {},
         profile,
-      },
+      }),
       instructions,
-      operatingInstructions: {
+      operatingInstructions: RunPlanOperatingInstructions.make({
         name: `${operation}-agent`,
         path: `/operating-instructions/${operation}`,
         resources: [],
-      },
+      }),
       tools: (overrides.engineTools ?? []).map(({ name }) => name),
       skills: [],
       mcp,
@@ -142,32 +162,34 @@ const makeRequest = (overrides: RequestOverrides): Harness.HarnessRequest => {
       middleware: ["sandbox"],
       structuredOutput,
       connections: github.connections,
-      messages: [{ role: "user", content: overrides.prompt ?? "implement the issue" }],
-      workContext: {
-        reference: { workItem: workItemId, url: null },
-        prose: { body: "", comments: [] },
-        facts: {
+      messages: [RunPlanMessage.make({ role: "user", content: overrides.prompt ?? "implement the issue" })],
+      workContext: RunPlanWorkContext.make({
+        reference: RunPlanWorkContextReference.make({ workItem: workItemId, url: null }),
+        prose: RunPlanWorkContextProse.make({ body: "", comments: [] }),
+        facts: RunPlanWorkContextFacts.make({
           assignees: [],
           openBlockers: 0,
           claim: null,
           priority: "medium",
-        },
-        observation: { generation: 1, observedAtMillis: 1 },
-      },
-      sandbox: {
+        }),
+        observation: RunPlanObservation.make({ generation: 1, observedAtMillis: 1 }),
+      }),
+      sandbox: RunPlanSandbox.make({
         workspace: overrides.checkoutPath,
         policy: profile,
         commands: { allow: [], deny: [] },
         connections: github.connections,
-      },
-      persistence: { sessionKind: "opaque-handle" },
-      provenance: {
+      }),
+      persistence: RunPlanPersistence.make({ sessionKind: "opaque-handle" }),
+      provenance: RunPlanProvenance.make({
         resolution: [],
         stamps: [],
-        projectedNames: mcp.map(({ identity, projectedName }) => ({ identity, name: projectedName })),
+        projectedNames: mcp.map(({ identity, projectedName }) =>
+          RunPlanProjectedName.make({ identity, name: projectedName }),
+        ),
         projection: [],
-        observation: { generation: 1, observedAtMillis: 1 },
-      },
+        observation: RunPlanObservation.make({ generation: 1, observedAtMillis: 1 }),
+      }),
     }),
     session: overrides.session === undefined ? freshSession : overrides.session,
     ...(overrides.engineTools ? { engineTools: overrides.engineTools } : {}),

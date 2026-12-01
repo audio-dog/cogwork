@@ -13,6 +13,7 @@ import * as Layer from "effect/Layer";
 import * as Logger from "effect/Logger";
 import * as ManagedRuntime from "effect/ManagedRuntime";
 import * as Path from "effect/Path";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Rpc from "effect/rpc/Rpc";
 import * as RpcClient from "effect/rpc/RpcClient";
@@ -265,7 +266,7 @@ const socketOpenErrorFrom = (exit: Exit.Exit<unknown, unknown> | undefined) => {
   assert(exit !== undefined && Exit.isFailure(exit), "expected the send to fail");
   const error = Cause.squash(exit.cause);
   assert(isRpcClientError(error), "expected an RPC client error");
-  assert(error.reason._tag === "SocketOpenError", "expected a socket open error");
+  assert(Predicate.isTagged(error.reason, "SocketOpenError"), "expected a socket open error");
   return error.reason;
 };
 

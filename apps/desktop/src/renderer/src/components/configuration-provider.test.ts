@@ -1,4 +1,9 @@
-import { type ContributionSettingUpdate, type ControlStore, initialBoard } from "@cogwork/contracts";
+import {
+  ContributionSettingUpdate,
+  type ControlStore,
+  initialBoard,
+  SettingsProfileScope,
+} from "@cogwork/contracts";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it } from "vitest";
 
@@ -6,14 +11,13 @@ import { BoardResult } from "../features/activity-session";
 import { contributionSettingState, retainConfigurationBoard } from "./configuration-provider";
 
 const contribution = { id: "repo-tools", kind: "mcp-server" } as const;
-const update = {
-  _tag: "Set",
+const update = ContributionSettingUpdate.cases.Set.make({
   row: {
     contribution,
-    scope: { _tag: "SettingsProfile" },
+    scope: SettingsProfileScope.make({}),
     enabled: true,
   },
-} satisfies ContributionSettingUpdate;
+});
 
 const picture = (enabled: boolean): ControlStore => ({
   daemonLimits: {
@@ -27,7 +31,7 @@ const picture = (enabled: boolean): ControlStore => ({
   contributionSettings: [
     {
       contribution,
-      scope: { _tag: "SettingsProfile" },
+      scope: SettingsProfileScope.make({}),
       enabled,
     },
   ],

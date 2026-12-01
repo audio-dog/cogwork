@@ -1,4 +1,4 @@
-import type { HarnessName } from "@cogwork/contracts";
+import { HarnessCatalogChoice, type HarnessName } from "@cogwork/contracts";
 import {
   ExternalHarnessRuntime,
   ExternalHarnessSandbox,
@@ -240,7 +240,7 @@ const codexReadiness = (executable: string) =>
   );
 
 const catalogOptions = {
-  models: codexCatalog.models,
+  models: codexCatalog.models.map((model) => HarnessCatalogChoice.make(model)),
   generatedAgainst: codexCatalog.generatedAgainst,
   rawModelIds: codexCatalog.rawModelIds,
 };

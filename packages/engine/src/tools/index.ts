@@ -13,21 +13,18 @@ export {
   BashArgs,
   EditArgs,
   editFile,
-  GlobArgs,
-  GrepArgs,
   makeOwnedToolSet,
   type OwnedToolSet,
   ownedToolNames,
   ReadArgs,
   readFile,
   runBash,
-  runGlob,
-  runGrep,
   WebFetchArgs,
   WriteArgs,
   webFetch,
   writeFile,
 } from "./owned-tools";
+export { GlobArgs, GrepArgs, runGlob, runGrep } from "./owned-tools-search";
 export {
   fullProfile,
   isPolicyDenied,

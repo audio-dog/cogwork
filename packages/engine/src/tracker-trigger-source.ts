@@ -13,6 +13,7 @@ import {
   emptyTriggerRead,
   type IssueTrackerService,
   type ListedTrackerItem,
+  providerWorkContext,
   type TrackerProse,
   type TrackerTargetRead,
 } from "./issue-tracker";
@@ -82,15 +83,7 @@ const unknownCause: Cause = { _tag: "Unknown" };
 const causeOf = (origin: WorkflowActionOrigin | null): Cause =>
   origin === null ? unknownCause : { _tag: "Cogwork", origin: origin.item, lineage: origin.lineage };
 
-const workContextOf = (prose: TrackerProse) => ({
-  body: prose.body,
-  comments: prose.comments.map(({ author, authorAssociation, body, createdAtMillis }) => ({
-    author,
-    authorAssociation,
-    body,
-    createdAtMillis,
-  })),
-});
+const workContextOf = (prose: TrackerProse) => providerWorkContext(prose.body, prose.comments);
 
 const uniqueItems = (items: ReadonlyArray<ListedTrackerItem>) => [
   ...new Map(items.map((item) => [item.id, item])).values(),

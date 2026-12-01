@@ -1,4 +1,4 @@
-import type { HarnessName } from "@cogwork/contracts";
+import { HarnessCatalogChoice, type HarnessName } from "@cogwork/contracts";
 import {
   CredentialStore,
   ExternalHarnessRuntime,
@@ -283,7 +283,7 @@ const claudeReadiness = Effect.fn("ClaudeCode.readinessResult")(
 );
 
 const managedCatalogOptions = {
-  models: claudeModelCatalog.models,
+  models: claudeModelCatalog.models.map((model) => HarnessCatalogChoice.make(model)),
   generatedAgainst: claudeModelCatalog.generatedAgainst,
   rawModelIds: claudeModelCatalog.rawModelIds,
 };

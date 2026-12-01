@@ -1,3 +1,4 @@
+import { ConnectionReadiness } from "@cogwork/contracts";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
@@ -10,12 +11,12 @@ const scriptedClient: ConnectionsValue = {
         {
           system: "granola",
           connection: null,
-          readiness: { _tag: "NotReady", reason: "Not connected" },
+          readiness: ConnectionReadiness.cases.NotReady.make({ reason: "Not connected" }),
         },
         {
           system: "slack",
           connection: null,
-          readiness: { _tag: "NotReady", reason: "Not connected" },
+          readiness: ConnectionReadiness.cases.NotReady.make({ reason: "Not connected" }),
         },
       ],
     },

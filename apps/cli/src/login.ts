@@ -1,8 +1,4 @@
-// @effect-diagnostics-next-line nodeBuiltinImport:off
-import * as Http from "node:http";
-
 import { CredentialStore, Linear, Providers } from "@cogwork/engine";
-import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
@@ -15,6 +11,8 @@ import * as Layer from "effect/Layer";
 import * as ChildProcess from "effect/process/ChildProcess";
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
 import * as Redacted from "effect/Redacted";
+
+import { loopbackServerLayer } from "./node-http";
 
 const { LinearOAuthError } = Linear.OAuth;
 
@@ -176,7 +174,7 @@ const awaitAuthorization = Effect.fn("cli.login.awaitAuthorization")(
   },
   (effect, config) =>
     effect.pipe(
-      Effect.provide(NodeHttpServer.layer(Http.createServer, { port: config.redirectPort })),
+      Effect.provide(loopbackServerLayer({ port: config.redirectPort })),
       Effect.scoped,
       Effect.catchTag("ServeError", () =>
         Effect.fail(

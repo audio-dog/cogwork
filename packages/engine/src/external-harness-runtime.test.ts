@@ -3,6 +3,7 @@ import {
   agUiUsage,
   type ModelLevel,
   RunPlan,
+  RunPlanContributionMember,
   RunPlanSubagent,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
@@ -12,6 +13,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Predicate from "effect/Predicate";
 import * as Stream from "effect/Stream";
+import * as Struct from "effect/Struct";
 
 import { externalHarnessRunner } from "./external-harness-runtime";
 import {
@@ -75,10 +77,9 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
           const probe = new ControlledProbe();
           const base = descriptor(terminalEvents, probe);
           const harness = makeHarness({ ...base, transport: {} });
-          const plan = RunPlan.make({
-            ...request,
-            sandbox: { ...request.sandbox, workspace: checkout },
-          });
+          const plan = RunPlan.make(
+            Struct.assign(request, { sandbox: Struct.assign(request.sandbox, { workspace: checkout }) }),
+          );
 
           yield* harness
             .run({ plan, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
@@ -113,11 +114,12 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
           name: "hidden-tool",
           description: "Must stay hidden",
         }).server(() => Promise.resolve({}));
-        const plan = RunPlan.make({
-          ...request,
-          tools: ["pull-request"],
-          sandbox: { ...request.sandbox, workspace: checkout },
-        });
+        const plan = RunPlan.make(
+          Struct.assign(request, {
+            tools: ["pull-request"],
+            sandbox: Struct.assign(request.sandbox, { workspace: checkout }),
+          }),
+        );
         const probe = new ControlledProbe();
 
         yield* makeHarness(descriptor(terminalEvents, probe))
@@ -183,11 +185,12 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
 
           const events = yield* harness
             .run({
-              plan: RunPlan.make({
-                ...request,
-                subagents: [subagent("reviewer", "light"), subagent("scout", "standard"), unavailable],
-                sandbox: { ...request.sandbox, workspace: checkout },
-              }),
+              plan: RunPlan.make(
+                Struct.assign(request, {
+                  subagents: [subagent("reviewer", "light"), subagent("scout", "standard"), unavailable],
+                  sandbox: Struct.assign(request.sandbox, { workspace: checkout }),
+                }),
+              ),
               session: resumedSession,
               access: ungrantedAccess,
               mcpCredentials: new Map(),
@@ -249,11 +252,12 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
 
           const events = yield* harness
             .run({
-              plan: RunPlan.make({
-                ...request,
-                subagents: [subagent("reviewer", "standard")],
-                sandbox: { ...request.sandbox, workspace: checkout },
-              }),
+              plan: RunPlan.make(
+                Struct.assign(request, {
+                  subagents: [subagent("reviewer", "standard")],
+                  sandbox: Struct.assign(request.sandbox, { workspace: checkout }),
+                }),
+              ),
               session: freshSession,
               access: ungrantedAccess,
               mcpCredentials: new Map(),
@@ -291,7 +295,9 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
             Effect.gen(function* () {
               const fs = yield* FileSystem.FileSystem;
               const checkout = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-run-cache-checkout-" });
-              const plan = RunPlan.make({ ...request, sandbox: { ...request.sandbox, workspace: checkout } });
+              const plan = RunPlan.make(
+                Struct.assign(request, { sandbox: Struct.assign(request.sandbox, { workspace: checkout }) }),
+              );
               const probe = new ControlledProbe();
               const existingCaches: Array<string> = [];
               probe.inspect = (options) =>
@@ -314,7 +320,8 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
               assert.strictEqual(failure.message, "controlled turn failed");
 
               const [first, second] = existingCaches;
-              if (!first || !second) return assert.fail(`cache directories were not seen: ${existingCaches}`);
+              if (!first || !second)
+                return assert.fail(`cache directories were not seen: ${existingCaches.join(",")}`);
               assert.notStrictEqual(first, second);
               assert.deepStrictEqual(
                 probe.resolved.map(({ request: resolved }) => resolved.writablePaths),
@@ -347,20 +354,33 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
           `${skillRoot}/oversized.md`,
           `---\nname: oversized\ndescription: Oversized ${"x".repeat(16_000)}\n---\nBody.`,
         );
-        const plan = RunPlan.make({
-          ...request,
-          skills: [
-            { identity: "local:repo/skill/release", name: "release", source: skillFile },
-            { identity: "local:repo/skill/broken", name: "broken", source: `${skillRoot}/broken.md` },
-            { identity: "local:repo/skill/missing", name: "missing", source: `${skillRoot}/missing.md` },
-            {
-              identity: "local:repo/skill/oversized",
-              name: "oversized",
-              source: `${skillRoot}/oversized.md`,
-            },
-          ],
-          sandbox: { ...request.sandbox, workspace: checkout },
-        });
+        const plan = RunPlan.make(
+          Struct.assign(request, {
+            skills: [
+              RunPlanContributionMember.make({
+                identity: "local:repo/skill/release",
+                name: "release",
+                source: skillFile,
+              }),
+              RunPlanContributionMember.make({
+                identity: "local:repo/skill/broken",
+                name: "broken",
+                source: `${skillRoot}/broken.md`,
+              }),
+              RunPlanContributionMember.make({
+                identity: "local:repo/skill/missing",
+                name: "missing",
+                source: `${skillRoot}/missing.md`,
+              }),
+              RunPlanContributionMember.make({
+                identity: "local:repo/skill/oversized",
+                name: "oversized",
+                source: `${skillRoot}/oversized.md`,
+              }),
+            ],
+            sandbox: Struct.assign(request.sandbox, { workspace: checkout }),
+          }),
+        );
         const loaded: Array<string> = [];
         const probe = new ControlledProbe();
         probe.inspect = (options) => {

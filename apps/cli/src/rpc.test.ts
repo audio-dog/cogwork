@@ -343,8 +343,9 @@ describe("daemon socket", () => {
   it.effect("lives under the ~/.cogwork home", () =>
     Effect.gen(function* () {
       const path = yield* Path.Path;
-      assert.strictEqual(path.basename(path.dirname(defaultSocketPath)), ".cogwork");
-      assert.strictEqual(path.basename(defaultSocketPath), "cogwork.sock");
+      const socketPath = yield* defaultSocketPath;
+      assert.strictEqual(path.basename(path.dirname(socketPath)), ".cogwork");
+      assert.strictEqual(path.basename(socketPath), "cogwork.sock");
     }).pipe(Effect.provide(NodeServices.layer)),
   );
 

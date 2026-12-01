@@ -25,6 +25,7 @@ import { RiAddLine, RiArrowDownSLine, RiErrorWarningLine } from "@remixicon/reac
 
 import { freshNodeId, yesOrNoQuestion } from "../features/workflow-defaults";
 import { type Answers, answersKey, transitionAt } from "../features/workflow-edits";
+import { WorkflowEditInput } from "../features/working-copy";
 import { useWorkingCopy } from "../features/working-copy-provider";
 import { BufferedInput } from "./buffered-field";
 import { OutcomeActions, OutcomeHeading, RemoveOnHover } from "./operation-outcomes-actions";
@@ -86,7 +87,12 @@ function OutcomeName({
     (record) =>
       questionIn(record, operation, question)?.choices.find(({ id }) => id === choice.id)?.name ?? "",
     (text) => [
-      { _tag: "RenameChoice", operation: operation.id, question: question.id, choice: choice.id, name: text },
+      WorkflowEditInput.RenameChoice({
+        operation: operation.id,
+        question: question.id,
+        choice: choice.id,
+        name: text,
+      }),
     ],
   );
   return (
@@ -107,7 +113,11 @@ function OutcomeName({
           className="group-hover/row:opacity-100"
           onRemove={() =>
             actions.edit([
-              { _tag: "RemoveChoice", operation: operation.id, question: question.id, choice: choice.id },
+              WorkflowEditInput.RemoveChoice({
+                operation: operation.id,
+                question: question.id,
+                choice: choice.id,
+              }),
             ])
           }
         />
@@ -125,7 +135,9 @@ function QuestionLine({ question }: { readonly question: WorkflowQuestion }) {
   const label = `Question ${operation.questions.indexOf(question) + 1}`;
   const text = actions.field(
     (record) => questionIn(record, operation, question)?.text ?? "",
-    (written) => [{ _tag: "SetQuestionText", operation: operation.id, question: question.id, text: written }],
+    (written) => [
+      WorkflowEditInput.SetQuestionText({ operation: operation.id, question: question.id, text: written }),
+    ],
   );
   return (
     <div className="group/question flex items-center gap-2 px-3 pt-3 pb-1">
@@ -144,7 +156,7 @@ function QuestionLine({ question }: { readonly question: WorkflowQuestion }) {
         label={`Remove ${label.toLowerCase()}`}
         className="group-hover/question:opacity-100"
         onRemove={() =>
-          actions.edit([{ _tag: "RemoveQuestion", operation: operation.id, question: question.id }])
+          actions.edit([WorkflowEditInput.RemoveQuestion({ operation: operation.id, question: question.id })])
         }
       />
     </div>
@@ -182,7 +194,11 @@ function QuestionBlock({ question }: { readonly question: WorkflowQuestion }) {
             question.choices.map((choice) => choice.id),
           );
           actions.edit([
-            { _tag: "AddChoice", operation: operation.id, question: question.id, choice: { id, name: id } },
+            WorkflowEditInput.AddChoice({
+              operation: operation.id,
+              question: question.id,
+              choice: { id, name: id },
+            }),
           ]);
         }}
       >
@@ -206,7 +222,9 @@ function EveryTime() {
           <RemoveOnHover
             label="Stop running anything every time"
             className="group-hover/row:opacity-100"
-            onRemove={() => actions.edit([{ _tag: "RemoveTransition", operation: operation.id, when: [] }])}
+            onRemove={() =>
+              actions.edit([WorkflowEditInput.RemoveTransition({ operation: operation.id, when: [] })])
+            }
           />
         </OutcomeHeading>
         <OutcomeActions />
@@ -234,7 +252,9 @@ function Combinations() {
               label="Remove this combination"
               className="group-hover/row:opacity-100"
               onRemove={() =>
-                actions.edit([{ _tag: "RemoveTransition", operation: operation.id, when: transition.when }])
+                actions.edit([
+                  WorkflowEditInput.RemoveTransition({ operation: operation.id, when: transition.when }),
+                ])
               }
             />
           </OutcomeHeading>
@@ -255,7 +275,7 @@ function CombinationLevel({ prefix, after }: { readonly prefix: Answers; readonl
   const canJoin = (index: number) => index > after && !(atTop && index === last);
   const addRoute = (when: Answers) => {
     if (transitionAt(operation, when)) return;
-    actions.edit([{ _tag: "AddTransition", operation: operation.id, when }]);
+    actions.edit([WorkflowEditInput.AddTransition({ operation: operation.id, when })]);
   };
   const candidates = operation.questions
     .map((question, index) => ({ question, index }))
@@ -352,7 +372,9 @@ function Footer() {
             size="xs"
             variant="ghost"
             className="font-normal text-muted-foreground"
-            onClick={() => actions.edit([{ _tag: "AddTransition", operation: operation.id, when: [] }])}
+            onClick={() =>
+              actions.edit([WorkflowEditInput.AddTransition({ operation: operation.id, when: [] })])
+            }
           >
             <RiAddLine data-icon="inline-start" />
             Every time
@@ -364,11 +386,10 @@ function Footer() {
           className="font-normal text-muted-foreground"
           onClick={() =>
             actions.edit([
-              {
-                _tag: "AddQuestion",
+              WorkflowEditInput.AddQuestion({
                 operation: operation.id,
                 question: yesOrNoQuestion(freshNodeId("question", takenIds)),
-              },
+              }),
             ])
           }
         >
@@ -395,7 +416,7 @@ function Cardinality() {
   const forEach = operation.forEach;
   const noun = actions.field(
     (record) => operationIn(record, operation)?.forEach ?? "",
-    (text) => [{ _tag: "SetForEach", operation: operation.id, forEach: text }],
+    (text) => [WorkflowEditInput.SetForEach({ operation: operation.id, forEach: text })],
   );
   return (
     <div className="flex items-center gap-1">
@@ -412,10 +433,12 @@ function Cardinality() {
               value={forEach === null ? "once" : "each"}
               onValueChange={(value) => {
                 if (value === "once" && forEach !== null) {
-                  actions.edit([{ _tag: "SetForEach", operation: operation.id, forEach: null }]);
+                  actions.edit([WorkflowEditInput.SetForEach({ operation: operation.id, forEach: null })]);
                 }
                 if (value === "each" && forEach === null) {
-                  actions.edit([{ _tag: "SetForEach", operation: operation.id, forEach: "finding" }]);
+                  actions.edit([
+                    WorkflowEditInput.SetForEach({ operation: operation.id, forEach: "finding" }),
+                  ]);
                 }
               }}
             >

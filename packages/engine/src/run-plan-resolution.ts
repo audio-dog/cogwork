@@ -7,9 +7,22 @@ import {
   type NeedIdentity,
   type RunId,
   RunPlan,
+  RunPlanHarness,
+  RunPlanInstruction,
   type RunPlanMember,
+  RunPlanMessage,
   type RunPlanMiddlewareName,
+  RunPlanObservation,
+  RunPlanOperatingInstructions,
+  RunPlanPersistence,
+  RunPlanProjectionDisposition,
+  RunPlanProvenance,
+  RunPlanResource,
+  RunPlanSandbox,
+  RunPlanWorkContext,
+  RunPlanWorkContextFacts,
   RunPlanWorkContextProse,
+  RunPlanWorkContextReference,
   type SessionKind,
   type WorkflowActionArtifact,
   type WorkflowCatalog,
@@ -23,6 +36,7 @@ import * as Data from "effect/Data";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
+import * as Struct from "effect/Struct";
 
 import type { AssembledContext } from "./context-assembler";
 import type { GitOperationInProgress } from "./git";
@@ -117,19 +131,19 @@ const projection = [
   "Structured Output",
   "Persistence",
   "Provenance",
-].map((member) => ({ member, disposition: "projected" as const }));
+].map((member) => RunPlanProjectionDisposition.make({ member, disposition: "projected" }));
 
 const memberDisposition = (
   projectedMembers: ReadonlyArray<RunPlanMember>,
   member: "Tools" | "Skills" | "Subagents",
 ) =>
   projectedMembers.includes(member)
-    ? { member, disposition: "projected" as const }
-    : {
+    ? RunPlanProjectionDisposition.make({ member, disposition: "projected" })
+    : RunPlanProjectionDisposition.make({
         member,
-        disposition: "not-projected" as const,
+        disposition: "not-projected",
         reason: `selected harness does not project ${member}`,
-      };
+      });
 
 export const harnessOptions = (operation: WorkflowOperation) =>
   Object.fromEntries(operation.model.options.map(({ id, value }) => [id, value]));
@@ -162,10 +176,11 @@ const workContextProse = ({ admission, workflow, lineageArtifacts }: RunPlanFact
     RunPlanWorkContextProse.make({ body: workContextBody(admission, workflow.id), comments: [] });
   if (lineageArtifacts.length === 0) return prose;
   const artifacts = Option.getOrElse(encodeArtifactContext(lineageArtifacts), () => "");
-  return RunPlanWorkContextProse.make({
-    ...prose,
-    body: [prose.body, "", "## Artifacts this lineage created", artifacts].join("\n"),
-  });
+  return RunPlanWorkContextProse.make(
+    Struct.assign(prose, {
+      body: [prose.body, "", "## Artifacts this lineage created", artifacts].join("\n"),
+    }),
+  );
 };
 
 const gitOperationFact = (inProgress: GitOperationInProgress | null) => {
@@ -195,31 +210,38 @@ export const readyHarness = HarnessPreflight.$match({
 
 const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: ReadonlySet<EngineToolName>) => {
   const { admission, operation, instructions } = facts;
-  const observation = {
+  const observation = RunPlanObservation.make({
     generation: facts.workflow.publishedRevision ?? 0,
     observedAtMillis: admission.event.atMillis,
-  };
+  });
   return RunPlan.make({
     id: facts.id,
     operation: operation.id,
-    harness: {
+    harness: RunPlanHarness.make({
       name: harness.name,
       model: operation.model.model,
       options: harnessOptions(operation),
       profile: operation.permissionProfile,
-    },
-    instructions: instructions.layers,
-    operatingInstructions: {
+    }),
+    instructions: instructions.layers.map((layer) => RunPlanInstruction.make(layer)),
+    operatingInstructions: RunPlanOperatingInstructions.make({
       name: instructions.operatingInstructionsName,
       path: instructions.operatingInstructionsPath,
       resources: [
-        ...instructions.operatingInstructionResources,
+        ...instructions.operatingInstructionResources.map((resource) => RunPlanResource.make(resource)),
         ...(facts.previousResultIssues === null
           ? []
-          : [{ source: "previous-result-issues", content: facts.previousResultIssues }]),
+          : [
+              RunPlanResource.make({ source: "previous-result-issues", content: facts.previousResultIssues }),
+            ]),
       ],
-    },
-    messages: [{ role: "user", content: facts.resendRequest ?? operationMessage(operation, facts.handback) }],
+    }),
+    messages: [
+      RunPlanMessage.make({
+        role: "user",
+        content: facts.resendRequest ?? operationMessage(operation, facts.handback),
+      }),
+    ],
     tools: harness.projectedMembers.includes("Tools")
       ? engineToolNames.filter((tool) => toolNeeds.has(tool))
       : [],
@@ -235,29 +257,29 @@ const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: Readon
       itemWorkspaceOf(admission),
     ),
     connections: [],
-    workContext: {
-      reference: {
+    workContext: RunPlanWorkContext.make({
+      reference: RunPlanWorkContextReference.make({
         workItem: WorkItemId.make(keyOf(admission.event.key)),
         url: admission.event.subject?.url ?? null,
-      },
-      facts: {
+      }),
+      facts: RunPlanWorkContextFacts.make({
         assignees: [],
         openBlockers: 0,
         claim: facts.claim,
         priority: admission.event.priority ?? defaultPriority,
         ...gitOperationFact(facts.gitOperationInProgress),
-      },
+      }),
       prose: workContextProse(facts),
       observation,
-    },
-    sandbox: {
+    }),
+    sandbox: RunPlanSandbox.make({
       workspace: facts.workspaceCheckout,
       policy: operation.permissionProfile,
       commands: operation.commands,
       connections: operation.connections,
-    },
-    persistence: { sessionKind: harness.sessionKind },
-    provenance: {
+    }),
+    persistence: RunPlanPersistence.make({ sessionKind: harness.sessionKind }),
+    provenance: RunPlanProvenance.make({
       resolution: [],
       stamps: [],
       projectedNames: [],
@@ -268,7 +290,7 @@ const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: Readon
         memberDisposition(harness.projectedMembers, "Subagents"),
       ],
       observation,
-    },
+    }),
   });
 };
 

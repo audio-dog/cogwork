@@ -76,12 +76,15 @@ export const PluginMutationResult = Schema.Struct({
 });
 export type PluginMutationResult = typeof PluginMutationResult.Type;
 
-export class PluginFailure extends Schema.TaggedError<PluginFailure>()("PluginFailure", {
-  operation: TrimmedNonEmptyString,
-  pluginId: Schema.NullOr(PluginId),
-  file: Schema.NullOr(TrimmedNonEmptyString),
-  message: TrimmedNonEmptyString,
-}) {}
+export class PluginFailure extends Schema.TaggedError<PluginFailure, { readonly brand: unique symbol }>()(
+  "PluginFailure",
+  {
+    operation: TrimmedNonEmptyString,
+    pluginId: Schema.NullOr(PluginId),
+    file: Schema.NullOr(TrimmedNonEmptyString),
+    message: TrimmedNonEmptyString,
+  },
+) {}
 
 export const pluginContributionId = (pluginId: string, kind: FileContributionKind, localName: string) =>
   `plugin:${pluginId}/${kind === "mcp-server" ? "mcp" : kind}/${localName}`;

@@ -128,7 +128,10 @@ export const ResolveWatchTarget = Rpc.make("ResolveWatchTarget", {
   success: Schema.NullOr(RunId),
 });
 
-export class StartOverRefused extends Schema.TaggedError<StartOverRefused>()("StartOverRefused", {
+export class StartOverRefused extends Schema.TaggedError<
+  StartOverRefused,
+  { readonly brand: unique symbol }
+>()("StartOverRefused", {
   reason: Schema.Literals(["not-a-tracker-item", "run-active", "git-failed", "source-control-failed"]),
   message: TrimmedNonEmptyString,
 }) {}
@@ -229,13 +232,19 @@ export const DaemonQueries = RpcGroup.make(
   PreviewStartOver,
 ).middleware(PrincipalMiddleware);
 
-export class CancelRunError extends Schema.TaggedError<CancelRunError>()("CancelRunError", {
-  reason: Schema.Literals(["not-found", "already-finished"]),
-  runId: RunId,
-  status: Schema.optional(RunStatus),
-}) {}
+export class CancelRunError extends Schema.TaggedError<CancelRunError, { readonly brand: unique symbol }>()(
+  "CancelRunError",
+  {
+    reason: Schema.Literals(["not-found", "already-finished"]),
+    runId: RunId,
+    status: Schema.optional(RunStatus),
+  },
+) {}
 
-export class WorkItemNotFound extends Schema.TaggedError<WorkItemNotFound>()("WorkItemNotFound", {
+export class WorkItemNotFound extends Schema.TaggedError<
+  WorkItemNotFound,
+  { readonly brand: unique symbol }
+>()("WorkItemNotFound", {
   workspace: WorkspaceId,
   workItem: WorkItemId,
 }) {}

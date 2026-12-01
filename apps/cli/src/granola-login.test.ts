@@ -1,6 +1,3 @@
-// @effect-diagnostics-next-line nodeBuiltinImport:off
-import * as Http from "node:http";
-
 import { Granola } from "@cogwork/engine";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -9,6 +6,9 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
+import type * as HttpServer from "effect/http/HttpServer";
+import * as HttpServerRequest from "effect/http/HttpServerRequest";
+import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
@@ -16,127 +16,110 @@ import * as Schema from "effect/Schema";
 
 import { type GranolaLoginConfig, granolaLoginLayer, makeTokenRefresh } from "./granola-login";
 import { BrowserOpener } from "./login";
+import { loopbackServer } from "./node-http";
 
-const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 const decodeRegistration = Schema.decodeOption(
   Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)),
 );
 
-const listen = (server: Http.Server) =>
-  Effect.callback<void, Error>((resume) => {
-    server.once("error", (error) => resume(Effect.fail(error)));
-    server.listen(0, "127.0.0.1", () => resume(Effect.void));
-  });
-
-const close = (server: Http.Server) =>
-  Effect.callback<void>((resume) => {
-    server.close(() => resume(Effect.void));
-  });
-
-const request = (url: string) =>
-  Effect.callback<void, Error>((resume) => {
-    const outgoing = Http.get(url, (response) => {
-      response.resume();
-      response.once("end", () => resume(Effect.void));
-    });
-    outgoing.once("error", (error) => resume(Effect.fail(error)));
-  });
-
-const portOf = (server: Http.Server) => {
-  const address = server.address();
-  if (!address || typeof address === "string") throw new Error("Expected TCP server address");
+const portOf = (server: HttpServer.HttpServer["Service"]) => {
+  const { address } = server;
+  if (address._tag === "UnixPathAddress") return assert.fail("Expected TCP server address");
   return address.port;
 };
 
-const freePort = () =>
-  Effect.acquireUseRelease(
-    Effect.sync(() => Http.createServer()).pipe(Effect.tap(listen)),
-    (server) => Effect.succeed(portOf(server)),
-    close,
+const freePort = () => loopbackServer({ host: "127.0.0.1", port: 0 }).pipe(Effect.map(portOf), Effect.scoped);
+
+const send = (status: number, body: unknown, headers: Record<string, string> = {}) =>
+  HttpServerResponse.jsonUnsafe(body, { status, headers });
+
+const fakeGranola = Effect.fn("granola-login.test.fakeGranola")(function* () {
+  const registrations: Array<unknown> = [];
+  const refreshRequests: Array<URLSearchParams> = [];
+  const server = yield* loopbackServer({ host: "127.0.0.1", port: 0 });
+  const base = `http://127.0.0.1:${portOf(server)}`;
+  const routes = new Map([
+    [
+      "GET /mcp",
+      Effect.succeed(send(401, {}, { "www-authenticate": `Bearer resource_metadata="${base}/resource"` })),
+    ],
+    [
+      "GET /resource",
+      Effect.succeed(
+        send(200, {
+          resource: `${base}/mcp`,
+          authorization_servers: [base],
+          scopes_supported: ["mcp"],
+        }),
+      ),
+    ],
+    [
+      "GET /.well-known/oauth-authorization-server",
+      Effect.succeed(
+        send(200, {
+          issuer: base,
+          authorization_endpoint: `${base}/authorize`,
+          token_endpoint: `${base}/token`,
+          registration_endpoint: `${base}/register`,
+          response_types_supported: ["code"],
+          grant_types_supported: ["authorization_code", "refresh_token"],
+          code_challenge_methods_supported: ["S256"],
+          token_endpoint_auth_methods_supported: ["none"],
+        }),
+      ),
+    ],
+    [
+      "POST /register",
+      HttpServerRequest.HttpServerRequest.pipe(
+        Effect.flatMap((request) => request.text),
+        Effect.map((body) =>
+          Option.match(decodeRegistration(body), {
+            onNone: () => send(400, { error: "invalid_client_metadata" }),
+            onSome: (registration) => {
+              registrations.push(registration);
+              return send(201, { ...registration, client_id: "granola-client" });
+            },
+          }),
+        ),
+      ),
+    ],
+    [
+      "POST /token",
+      HttpServerRequest.HttpServerRequest.pipe(
+        Effect.flatMap((request) => request.text),
+        Effect.map((body) => {
+          const params = new URLSearchParams(body);
+          const refreshing = params.get("grant_type") === "refresh_token";
+          if (refreshing) refreshRequests.push(params);
+          return send(200, {
+            access_token: refreshing ? "granola-refreshed" : "granola-access",
+            refresh_token: refreshing ? undefined : "granola-refresh",
+            token_type: "Bearer",
+            expires_in: 3600,
+            scope: "mcp",
+          });
+        }),
+      ),
+    ],
+  ]);
+  yield* server.serve(
+    HttpServerRequest.HttpServerRequest.pipe(
+      Effect.flatMap(
+        (request) => routes.get(`${request.method} ${request.url}`) ?? Effect.succeed(send(404, {})),
+      ),
+    ),
   );
+  return { endpoint: `${base}/mcp`, registrations, refreshRequests };
+});
 
 describe("Granola browser login", () => {
   it.live("registers dynamically, catches the loopback callback, and returns tokens", () =>
     Effect.gen(function* () {
-      const registrations: Array<unknown> = [];
-      const refreshRequests: Array<URLSearchParams> = [];
-      const server = Http.createServer((request, response) => {
-        const base = `http://127.0.0.1:${portOf(server)}`;
-        const send = (status: number, body: unknown, headers: Record<string, string> = {}) => {
-          response.writeHead(status, { "content-type": "application/json", ...headers });
-          response.end(Option.getOrElse(encodeJson(body), () => ""));
-        };
-        const readBody = (onBody: (body: string) => void) => {
-          const chunks: Array<Buffer> = [];
-          request.on("data", (chunk) => chunks.push(Buffer.from(chunk)));
-          request.on("end", () => onBody(Buffer.concat(chunks).toString("utf8")));
-        };
-        const routes = new Map<string, () => void>([
-          [
-            "GET /mcp",
-            () => send(401, {}, { "www-authenticate": `Bearer resource_metadata="${base}/resource"` }),
-          ],
-          [
-            "GET /resource",
-            () =>
-              send(200, {
-                resource: `${base}/mcp`,
-                authorization_servers: [base],
-                scopes_supported: ["mcp"],
-              }),
-          ],
-          [
-            "GET /.well-known/oauth-authorization-server",
-            () =>
-              send(200, {
-                issuer: base,
-                authorization_endpoint: `${base}/authorize`,
-                token_endpoint: `${base}/token`,
-                registration_endpoint: `${base}/register`,
-                response_types_supported: ["code"],
-                grant_types_supported: ["authorization_code", "refresh_token"],
-                code_challenge_methods_supported: ["S256"],
-                token_endpoint_auth_methods_supported: ["none"],
-              }),
-          ],
-          [
-            "POST /register",
-            () =>
-              readBody((body) =>
-                Option.match(decodeRegistration(body), {
-                  onNone: () => send(400, { error: "invalid_client_metadata" }),
-                  onSome: (registration) => {
-                    registrations.push(registration);
-                    send(201, { ...registration, client_id: "granola-client" });
-                  },
-                }),
-              ),
-          ],
-          [
-            "POST /token",
-            () =>
-              readBody((body) => {
-                const params = new URLSearchParams(body);
-                const refreshing = params.get("grant_type") === "refresh_token";
-                if (refreshing) refreshRequests.push(params);
-                send(200, {
-                  access_token: refreshing ? "granola-refreshed" : "granola-access",
-                  refresh_token: refreshing ? undefined : "granola-refresh",
-                  token_type: "Bearer",
-                  expires_in: 3600,
-                  scope: "mcp",
-                });
-              }),
-          ],
-        ]);
-        return (routes.get(`${request.method} ${request.url}`) ?? (() => send(404, {})))();
-      });
-      yield* Effect.acquireRelease(listen(server), () => close(server));
+      const { endpoint, registrations, refreshRequests } = yield* fakeGranola();
       const callbackPort = yield* freePort();
-      const config: GranolaLoginConfig = {
-        endpoint: `http://127.0.0.1:${portOf(server)}/mcp`,
-        redirectPort: callbackPort,
-      };
+      const config: GranolaLoginConfig = { endpoint, redirectPort: callbackPort };
+      const http = yield* HttpClient.HttpClient;
+      const request = (url: string) => http.get(url).pipe(Effect.flatMap((response) => response.text));
       const browser = Layer.succeed(BrowserOpener, {
         open: (url: string) =>
           Effect.suspend(() => {
@@ -161,7 +144,6 @@ describe("Granola browser login", () => {
       assert.strictEqual(Redacted.value(credential.token.accessToken), "granola-access");
       if (!credential.token.refreshToken) assert.fail("Expected refresh token");
       assert.strictEqual(Redacted.value(credential.token.refreshToken), "granola-refresh");
-      const http = yield* HttpClient.HttpClient;
       const refreshed = yield* makeTokenRefresh(http)({
         account: "granola/person@example.com",
         issueTracker: "granola",
