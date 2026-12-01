@@ -1,0 +1,38 @@
+configs/lint/areas/c-11.ts
+  h_46518a29d4dd91 1-13
+docs/adr/0042-an-mcp-server-reaches-a-run-only-through-its-read-tools.md
+  h_46518a29d4dd91 1-63
+oxlint.config.ts
+  h_46518a29d4dd91 5,144
+packages/contracts/GLOSSARY-contributions.md
+  h_46518a29d4dd91 13,30,34,37-40
+packages/contracts/GLOSSARY.md
+  h_46518a29d4dd91 17
+packages/engine/src/clock-source.test.ts
+  h_46518a29d4dd91 12,128,170
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  h_46518a29d4dd91 12,44
+packages/engine/src/linear/trigger-source.test.ts
+  h_46518a29d4dd91 23,126
+packages/engine/src/workflow-options.ts
+  h_46518a29d4dd91 35
+packages/engine/src/workflow.ts
+  h_46518a29d4dd91 5,40,43,50,54-56,192,254,256,312
+packages/engine/src/worktree-ensure-reuse.test.ts
+  h_46518a29d4dd91 7,54,114,145
+packages/engine/src/worktree-ensure.test.ts
+  h_46518a29d4dd91 11,113,163
+packages/engine/src/worktree-pull-request.test.ts
+  h_46518a29d4dd91 18-22,37,75,101,183
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "69ef915e88446060f0c85beed0a05cd25938a20a",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
