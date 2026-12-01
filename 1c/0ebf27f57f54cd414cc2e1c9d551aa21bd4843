@@ -1,0 +1,21 @@
+apps/desktop/src/renderer/src/routes/settings/providers.tsx
+  s_219242797aaec0::t_95a74fd37beeec 23,25,39-44
+apps/desktop/src/renderer/src/store/right-panel.ts
+  s_219242797aaec0::t_d75557d1fd96d5 75,80,82-83,97,99,104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1c0ebf27f57f54cd414cc2e1c9d551aa21bd4843",
+  "prompts": {},
+  "sessions": {
+    "s_219242797aaec0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "634acf55-d82f-4fe7-9dd4-6ac38723434e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
