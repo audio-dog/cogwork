@@ -1,0 +1,21 @@
+apps/cli/src/hand-back-command.ts
+  s_bfbeee77de7834::t_0041d347333373 43
+apps/cli/src/login.test.ts
+  s_bfbeee77de7834::t_b1f2cbe7203a14 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1427e93673bca5e0fe67d09bebfb634664d7ff33",
+  "prompts": {},
+  "sessions": {
+    "s_bfbeee77de7834": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "000d3113-ee7e-4187-b23a-49321f98401e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
