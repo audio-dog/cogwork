@@ -1,0 +1,29 @@
+packages/contracts/src/settings.test.ts
+  s_ff4c633df692ef::t_1ebad21ada16de 49-50,55,81,84,122-123
+packages/contracts/src/coordination.test.ts
+  s_27a82d668ba906::t_08795aa2e5bd95 30-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0a8d08cd9e28fdebf279984271ab87c26fcc4e97",
+  "prompts": {},
+  "sessions": {
+    "s_27a82d668ba906": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a1345c260436ce544",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ff4c633df692ef": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "bec970b7-f8f0-4e82-9190-e3594aa4e9ed",
+        "model": "composer-2.5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
