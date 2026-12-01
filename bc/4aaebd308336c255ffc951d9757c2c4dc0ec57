@@ -1,0 +1,161 @@
+configs/lint/tests/rule-test-harness.mjs
+  s_1125c12819a8a2::t_7db8066a350801 8-9,11-13,21-22
+configs/lint/tests/rules.test.mjs
+  s_1125c12819a8a2::t_3c739294a3b1d7 159-160
+configs/sensor/perf-campaign-context.mjs
+  s_1125c12819a8a2::t_b62e53f2f792e2 1-19
+configs/sensor/process-pressure-sampler.mjs
+  s_1125c12819a8a2::t_3633aeeb425b82 7-8,31
+packages/claude-code/src/harness-fixtures.ts
+  s_1125c12819a8a2::t_fb6a0e31782ca4 35,40,97-116,265,324,444-447,490-510,512,514
+packages/claude-code/src/harness.ts
+  s_1125c12819a8a2::t_bad108accb5534 70-77,96,106,293-294,338,345
+packages/codex-cli/src/harness-configuration.test.ts
+  s_1125c12819a8a2::t_dc393721723b1e 8,12,46-50,56-60,63
+packages/codex-cli/src/harness.ts
+  s_1125c12819a8a2::t_3a0804ac2982cf 19,78,179-181,243,325,332-334,372-374,381
+packages/contracts/src/rpc.test.ts
+  s_1125c12819a8a2::t_47d0162e7c1833 5,13-20,32-33,38,42
+packages/contracts/src/workflow-diagnostic.ts
+  s_1125c12819a8a2::t_769d7fb44294c1 3,94-103
+packages/contracts/src/workflow-operation-result.test.ts
+  s_1125c12819a8a2::t_5eebf48378a7e7 4,23-35,125-128,140,150-151,172,174-175
+packages/contracts/src/workflow-validation.test.ts
+  s_1125c12819a8a2::t_96ec12976e74e6 27,79-81
+packages/cursor-acp/src/harness-fixtures.ts
+  s_1125c12819a8a2::t_158c8355bf12cd 6-7,12,63-67,109-113,115,118-134,158
+packages/cursor-acp/src/models.generated.ts
+  s_1125c12819a8a2::t_ed833477a7310a 28-33
+packages/engine/src/workflow.ts
+  s_1125c12819a8a2::t_a2f09b69df8806 6,11,445-446
+packages/process-diagnostics/src/process-profiler.ts
+  s_1125c12819a8a2::t_2bf416e6cb8681 7-8,35,50,197,199,203,208
+scripts/format-edited-files.mjs
+  s_1125c12819a8a2::t_587d8f8d587c6e 5-18,24,26-31,33-34,37-38,64,67,69,101-102,105-108
+scripts/refuse-pull-request-creation.mjs
+  s_1125c12819a8a2::t_8dea1ecb8976d5 1-6,60,73,76,78
+configs/lint/oxlint/anti-slop.ts
+  s_1412edb0b283a3::t_8b8ed14193c7f5 5,61
+configs/sensor/perf-campaign-readout.mjs
+  s_1412edb0b283a3::t_c80e5f47f81323 1-312
+configs/sensor/perf-campaign.mjs
+  s_1412edb0b283a3::t_ab11b304fd3c17 9-21,43
+oxlint.config.ts
+  s_642d77d10524f4::t_23cd26f6b788a4 16,174
+packages/claude-code/scripts/sync-models.ts
+  s_1412edb0b283a3::t_57e7242cc89f1d 95-102
+packages/claude-code/src/model.ts
+  s_1412edb0b283a3::t_b9951d861d1e0e 4,9,55,73-75,89
+packages/claude-code/src/models.generated.ts
+  s_1412edb0b283a3::t_4ed03a1b792ff0 53-60
+packages/codex-cli/src/harness-fixtures.ts
+  s_1412edb0b283a3::t_f73a514c69e32c 148,195,346-348
+packages/contracts/src/ag-ui.ts
+  s_1412edb0b283a3::t_489c895fb3d8c0 1,210,233,238
+packages/contracts/src/board.test.ts
+  s_1412edb0b283a3::t_110b28bb410e0e 21-25,175,186
+packages/contracts/src/board.ts
+  s_1412edb0b283a3::t_e2ee17f6716194 80-81
+packages/contracts/src/coordination.ts
+  s_1412edb0b283a3::t_0de62257d034a4 60
+packages/contracts/src/harness.ts
+  s_1412edb0b283a3::t_203a94aa377b8a 3,51,56,85,88,138,152
+packages/contracts/src/workflow-validation.ts
+  s_5b69b96b7969b3::t_5ede3f561d9b56 4,514-515
+packages/cursor-acp/scripts/sync-models.ts
+  s_1412edb0b283a3::t_e44b57f958a92c 87
+packages/cursor-acp/src/fixtures/fake-cursor-agent.mjs
+  s_5b69b96b7969b3::t_8150aea6c2af26 145-147
+packages/cursor-acp/src/harness-registry.test.ts
+  s_1412edb0b283a3::t_449ed36964efdb 12,158
+packages/cursor-acp/src/harness.ts
+  s_1412edb0b283a3::t_9cbe567babfe03 200,217-220,310
+packages/cursor-acp/src/model.ts
+  s_1412edb0b283a3::t_964a8b00081bed 213,217-220,291-296,298-299
+packages/engine/src/provider-bridge.ts
+  s_1412edb0b283a3::t_0ecf12a5a5a82d 27-49
+packages/engine/src/testing/log-probe.ts
+  s_86cc2317bf48d5::t_46f63a756c1c68 9
+packages/engine/src/tools/file-diff-batch.ts
+  s_86cc2317bf48d5::t_3eccfb0177bc92 343
+packages/engine/src/tools/owned-tools.ts
+  s_6c1bcc4fbb01d6::t_951c2ea789ad5c 112,170-171
+packages/engine/src/tools/policy.ts
+  s_6c1bcc4fbb01d6::t_4083798688feab 7,95-97
+packages/engine/src/tools/sandbox.ts
+  s_86cc2317bf48d5::t_1b631a08540d55 22
+packages/ui/src/components/code-block.tsx
+  s_a9a4edacf09177::t_aa25c1b47994d8 150
+packages/ui/src/components/input-group.tsx
+  s_a9a4edacf09177::t_8add30b8deee95 57
+packages/ui/src/components/sidebar.tsx
+  s_a9a4edacf09177::t_5955f4e344c415 67,120-124,176-178,480,507-509
+packages/ui/src/components/toggle-group.tsx
+  s_a9a4edacf09177::t_7aca77c0a77b59 43
+packages/ui/src/lib/utils.ts
+  s_a9a4edacf09177::t_b6016cc3237a0d 2-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bc4aaebd308336c255ffc951d9757c2c4dc0ec57",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_1412edb0b283a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "27fde33d-357c-479b-ba27-e70fed7e6d8f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_5b69b96b7969b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e6a2611f-4af1-46e7-9de7-a32817cf6e12",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_642d77d10524f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a4cf9b03f07c9c36a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6c1bcc4fbb01d6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a0144c0a3235acc07",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_86cc2317bf48d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a967564e-4bae-43ec-9f9b-a944d88eb9a4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_a9a4edacf09177": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aad84c81b847216ec",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
