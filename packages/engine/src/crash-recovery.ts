@@ -1,4 +1,4 @@
-import { type RunRecord, refOfKey } from "@cogwork/contracts";
+import { ParkReason, type RunRecord, refOfKey } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 
@@ -25,7 +25,7 @@ const recoverItem = Effect.fn("CrashRecovery.recoverItem")(function* (run: RunRe
   if (crashes < maxConsecutiveCrashes) return;
   yield* coordination.park(
     ref,
-    { _tag: "Exhausted", reason: `The daemon stopped during ${crashes} Runs in a row.` },
+    ParkReason.cases.Exhausted.make({ reason: `The daemon stopped during ${crashes} Runs in a row.` }),
     claim?.operation,
   );
 });

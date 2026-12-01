@@ -237,7 +237,7 @@ export function ConnectionEstablishmentDialog({
           className="contents"
           onSubmit={(event) => {
             event.preventDefault();
-            form.handleSubmit();
+            void form.handleSubmit();
           }}
         >
           <DialogHeader>

@@ -97,8 +97,8 @@ export const make = Effect.gen(function* () {
     );
   return {
     publish,
-    publishActivity: (activity: RunActivity) => publish({ _tag: "RunActivity", activity }),
-    publishRun: (run: RunSummary) => publish({ _tag: "RunChanged", run }),
+    publishActivity: (activity: RunActivity) => publish(DaemonEventInput.RunActivity({ activity })),
+    publishRun: (run: RunSummary) => publish(DaemonEventInput.RunChanged({ run })),
     droppedEvents: Ref.get(droppedEvents),
     subscribe: () => PubSub.subscribe(pubsub),
     events: Stream.fromPubSub(pubsub),

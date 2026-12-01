@@ -15,6 +15,7 @@ import * as Path from "effect/Path";
 import * as PlatformError from "effect/PlatformError";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
+import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
@@ -85,7 +86,10 @@ export const processHandle = (
 
 const commandText = (command: ChildProcess.Command) => {
   if (!ChildProcess.isStandardCommand(command)) return "unsupported command";
-  return [command.command, ...command.args].join(" ");
+  return [
+    command.command,
+    ...command.args.map((word) => (Redacted.isRedacted(word) ? "<redacted>" : word)),
+  ].join(" ");
 };
 
 const textOutput = (value: string) => Stream.make(new TextEncoder().encode(value));

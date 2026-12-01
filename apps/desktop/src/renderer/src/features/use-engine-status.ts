@@ -41,7 +41,7 @@ function syncStatus() {
 
 function startStatusSubscription() {
   if (!unsubscribeIpc) {
-    window.cogwork.getEngineStatus().then(setStatus);
+    void window.cogwork.getEngineStatus().then(setStatus);
     unsubscribeIpc = window.cogwork.onEngineStatus(setStatus);
   }
 }
