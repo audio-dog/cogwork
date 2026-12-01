@@ -5,19 +5,16 @@ import {
   DaemonEvent,
   initialBoard,
   RunId,
-  RunSummary,
-  SchedulerStats,
   WorkItemId,
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
 import { flushWatch, initialWatchState, renderBoard, stepWatch, type WatchState } from "./watch";
 
-const runId = Schema.decodeSync(RunId);
-const workItemId = Schema.decodeSync(WorkItemId);
-const workspace = Schema.decodeSync(WorkspaceId)("ws");
+const workspace = WorkspaceId.make("ws");
 
 interface ActivityOverrides {
   readonly runId?: string;
@@ -27,9 +24,9 @@ interface ActivityOverrides {
 }
 
 const activity = (overrides: ActivityOverrides): RunActivity => ({
-  runId: runId(overrides.runId ?? "run-1"),
+  runId: RunId.make(overrides.runId ?? "run-1"),
   workspace,
-  workItem: workItemId(overrides.workItem ?? "#44"),
+  workItem: WorkItemId.make(overrides.workItem ?? "#44"),
   operation: overrides.operation ?? "triage",
   seq: 0,
   atMillis: 0,
@@ -209,10 +206,13 @@ describe("stepWatch", () => {
   });
 });
 
-const decodeDaemonEvent = Schema.decodeUnknownSync(DaemonEvent);
+const decodeDaemonEvent = Schema.decodeUnknownEffect(DaemonEvent);
 const daemonEvent = (value: Record<string, unknown>) => decodeDaemonEvent({ ...value, emittedAtMillis: 0 });
 
-const foldBoard = (events: ReadonlyArray<DaemonEvent>) => events.reduce(applyDaemonEvent, initialBoard);
+const foldBoard = (events: ReadonlyArray<ReturnType<typeof daemonEvent>>) =>
+  Effect.all(events, { concurrency: 1 }).pipe(
+    Effect.map((decoded) => decoded.reduce(applyDaemonEvent, initialBoard)),
+  );
 
 const readyToMergeEvent = (workspace: string, id: string, title: string, number: number) =>
   daemonEvent({
@@ -233,7 +233,7 @@ const readyToMergeEvent = (workspace: string, id: string, title: string, number:
     },
   });
 
-const runningRun = Schema.decodeSync(RunSummary)({
+const runningRun = {
   id: "run-1",
   workspace: "acme",
   workItem: "#1",
@@ -246,9 +246,9 @@ const runningRun = Schema.decodeSync(RunSummary)({
   startedAtMillis: 0,
   endedAtMillis: null,
   eventCount: 3,
-});
+};
 
-const schedulerStats = Schema.decodeSync(SchedulerStats)({
+const schedulerStats = {
   scheduling: "running",
   globalInFlight: 1,
   globalLimit: 4,
@@ -256,56 +256,62 @@ const schedulerStats = Schema.decodeSync(SchedulerStats)({
   dailyBudgetUsed: 2,
   dailyBudgetLimit: 10,
   perWorkspace: [{ id: "acme", inFlight: 1, limit: 3 }],
-});
+};
 
 describe("renderBoard", () => {
-  it("renders scheduler, items grouped by workspace, and running runs", () => {
-    const board = foldBoard([
-      daemonEvent({ _tag: "SchedulerChanged", scheduler: schedulerStats }),
-      readyToMergeEvent("acme", "#1", "First", 1),
-      readyToMergeEvent("acme", "#2", "Second", 2),
-      readyToMergeEvent("beta", "#3", "Third", 3),
-      daemonEvent({ _tag: "RunChanged", run: runningRun }),
-    ]);
+  it.effect("renders scheduler, items grouped by workspace, and running runs", () =>
+    Effect.gen(function* () {
+      const board = yield* foldBoard([
+        daemonEvent({ _tag: "SchedulerChanged", scheduler: schedulerStats }),
+        readyToMergeEvent("acme", "#1", "First", 1),
+        readyToMergeEvent("acme", "#2", "Second", 2),
+        readyToMergeEvent("beta", "#3", "Third", 3),
+        daemonEvent({ _tag: "RunChanged", run: runningRun }),
+      ]);
 
-    assert.deepStrictEqual(renderBoard(board), [
-      "scheduler: 1/4 in-flight · budget 2/10 (acme=1/3)",
-      "workspaces:",
-      "  acme",
-      "    ready-to-merge #1 First (PR #1)",
-      "    ready-to-merge #2 Second (PR #2)",
-      "  beta",
-      "    ready-to-merge #3 Third (PR #3)",
-      "running:",
-      "  implement #1 [cursor] run-1",
-    ]);
-  });
+      assert.deepStrictEqual(renderBoard(board), [
+        "scheduler: 1/4 in-flight · budget 2/10 (acme=1/3)",
+        "workspaces:",
+        "  acme",
+        "    ready-to-merge #1 First (PR #1)",
+        "    ready-to-merge #2 Second (PR #2)",
+        "  beta",
+        "    ready-to-merge #3 Third (PR #3)",
+        "running:",
+        "  implement #1 [cursor] run-1",
+      ]);
+    }),
+  );
 
-  it("stops showing a run as running once a drain interrupts it", () => {
-    const interrupted = Schema.decodeSync(RunSummary)({
-      ...runningRun,
-      status: "interrupted",
-      endedAtMillis: 1,
-    });
-    const board = foldBoard([
-      daemonEvent({ _tag: "RunChanged", run: runningRun }),
-      daemonEvent({ _tag: "RunChanged", run: interrupted }),
-    ]);
+  it.effect("stops showing a run as running once a drain interrupts it", () =>
+    Effect.gen(function* () {
+      const interrupted = {
+        ...runningRun,
+        status: "interrupted",
+        endedAtMillis: 1,
+      };
+      const board = yield* foldBoard([
+        daemonEvent({ _tag: "RunChanged", run: runningRun }),
+        daemonEvent({ _tag: "RunChanged", run: interrupted }),
+      ]);
 
-    const lines = renderBoard(board);
-    assert.notInclude(lines, "  implement #1 [cursor] run-1");
-    assert.include(lines, "  (no running runs)");
-  });
+      const lines = renderBoard(board);
+      assert.notInclude(lines, "  implement #1 [cursor] run-1");
+      assert.include(lines, "  (no running runs)");
+    }),
+  );
 
-  it("sanitizes control sequences and newlines in item titles", () => {
-    const board = foldBoard([readyToMergeEvent("acme", "#1", "safe\u001b[2Jtitle\nINJECTED", 1)]);
-    const lines = renderBoard(board);
-    const itemRow = lines.find((entry) => entry.includes("#1")) ?? "";
+  it.effect("sanitizes control sequences and newlines in item titles", () =>
+    Effect.gen(function* () {
+      const board = yield* foldBoard([readyToMergeEvent("acme", "#1", "safe\u001b[2Jtitle\nINJECTED", 1)]);
+      const lines = renderBoard(board);
+      const itemRow = lines.find((entry) => entry.includes("#1")) ?? "";
 
-    assert.isFalse(hasControlChar(itemRow));
-    assert.notInclude(lines, "INJECTED");
-    assert.include(itemRow, "safe");
-  });
+      assert.isFalse(hasControlChar(itemRow));
+      assert.notInclude(lines, "INJECTED");
+      assert.include(itemRow, "safe");
+    }),
+  );
 
   it("renders placeholders for an empty board", () => {
     assert.deepStrictEqual(renderBoard(initialBoard), [

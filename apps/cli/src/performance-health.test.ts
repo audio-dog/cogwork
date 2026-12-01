@@ -24,7 +24,7 @@ const writeHealthFixture = (storePath: string) =>
           state TEXT NOT NULL
         )`);
         const insert = database.prepare(
-          "INSERT INTO metrics (timestamp, name, type, attributes, state) VALUES (?, ?, ?, ?, ?)",
+          "INSERT INTO metrics (timestamp, name, type, attributes, state) VALUES (?, ?, ?, json_object('process', ?), json_object('value', ?))",
         );
         const rows = [
           [metricNames.sampledAtMillis, "daemon", 9_000],
@@ -36,7 +36,7 @@ const writeHealthFixture = (storePath: string) =>
           [metricNames.heapLimitBytes, "renderer", 1_000],
         ] as const;
         rows.forEach(([name, process, value]) => {
-          insert.run(10_000, name, "Gauge", JSON.stringify({ process }), JSON.stringify({ value }));
+          insert.run(10_000, name, "Gauge", process, value);
         });
       }),
     (database) => Effect.sync(() => database.close()),

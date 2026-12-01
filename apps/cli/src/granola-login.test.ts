@@ -10,10 +10,17 @@ import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
+import * as Schema from "effect/Schema";
 
 import { type GranolaLoginConfig, granolaLoginLayer, makeTokenRefresh } from "./granola-login";
 import { BrowserOpener } from "./login";
+
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+const decodeRegistration = Schema.decodeOption(
+  Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)),
+);
 
 const listen = (server: Http.Server) =>
   Effect.callback<void, Error>((resume) => {
@@ -57,7 +64,7 @@ describe("Granola browser login", () => {
         const base = `http://127.0.0.1:${portOf(server)}`;
         const send = (status: number, body: unknown, headers: Record<string, string> = {}) => {
           response.writeHead(status, { "content-type": "application/json", ...headers });
-          response.end(JSON.stringify(body));
+          response.end(Option.getOrElse(encodeJson(body), () => ""));
         };
         const readBody = (onBody: (body: string) => void) => {
           const chunks: Array<Buffer> = [];
@@ -95,11 +102,15 @@ describe("Granola browser login", () => {
           [
             "POST /register",
             () =>
-              readBody((body) => {
-                const registration = JSON.parse(body);
-                registrations.push(registration);
-                send(201, { ...registration, client_id: "granola-client" });
-              }),
+              readBody((body) =>
+                Option.match(decodeRegistration(body), {
+                  onNone: () => send(400, { error: "invalid_client_metadata" }),
+                  onSome: (registration) => {
+                    registrations.push(registration);
+                    send(201, { ...registration, client_id: "granola-client" });
+                  },
+                }),
+              ),
           ],
           [
             "POST /token",

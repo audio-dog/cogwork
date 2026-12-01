@@ -70,13 +70,11 @@ const cancel = (runId: RunId) => FiberMap.remove(fibers, runId);
 Supervisors and finalizers must distinguish drain from failure.
 
 - Test the cause before reporting: `Cause.hasInterruptsOnly(cause)` means the fiber was drained, everything else is a crash. The scheduler's `Effect.catchCauseIf((cause) => !Cause.hasInterruptsOnly(cause), ...)` is the house pattern.
-- Cleanup that must run on interruption goes in `Effect.ensuring` or `Effect.onExit`. `Effect.tapError` never sees interruption: a `git rebase` aborted only via `tapError` leaves the worktree stuck in rebase-in-progress when the daemon drains mid-run.
+- Cleanup that must run on interruption goes in `Effect.ensuring`, `Effect.onExit`, or `Effect.onError` (it runs on every failed exit, interruption included). `Effect.tapError` never sees interruption: a `git rebase` aborted only via `tapError` leaves the worktree stuck in rebase-in-progress when the daemon drains mid-run.
 
 ```ts
 runGit(worktreePath, ["rebase", `${remote}/${branch}`, branch]).pipe(
-  Effect.onExit((exit) =>
-    Exit.isSuccess(exit) ? Effect.void : Effect.ignore(runGit(worktreePath, ["rebase", "--abort"])),
-  ),
+  Effect.onError(() => Effect.ignore(runGit(worktreePath, ["rebase", "--abort"]))),
 );
 ```
 
@@ -134,6 +132,6 @@ The one smell: a bare `Effect.never` outside any scope, used as a lazy "keep the
 - `packages/engine/src/trigger-observation.ts`: one supervised `FiberMap` fiber per Trigger source, keyed by source id, restarted after a `SourceFailure` — the in-repo exemplar of this pattern's supervision section.
 - `packages/engine/src/run-control.ts`: the in-repo `FiberMap` registry keyed by run id (`cancel` must still read-and-interrupt in one atomic step, not `has` then `remove`).
 - `packages/engine/src/tools/owned-tools.ts`: the Promise-shaped tool boundary.
-- `apps/cli/src/platform.ts`: the `git rebase --abort` cleanup wired through `Effect.onExit` — the source of this doc's example.
+- `apps/cli/src/platform.ts`: the `git rebase --abort` cleanup wired through `Effect.onError` — the source of this doc's example.
 - `.repos/opencode/packages/opencode/src/control-plane/workspace.ts`: `FiberMap` keyed by workspace id for sync loops.
 - `.repos/opencode/packages/opencode/src/effect/runner.ts`: converting interrupt-only causes into a typed `Cancelled` failure.

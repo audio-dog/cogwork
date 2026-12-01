@@ -59,7 +59,7 @@ const runDaemon = Effect.fn("commands.runDaemon")(
           source: failure.source,
           message: failure.message,
         }),
-      { discard: true },
+      { discard: true, concurrency: 1 },
     );
     yield* installProcessProfileIpc();
     const abort = yield* secondStopSignal;
