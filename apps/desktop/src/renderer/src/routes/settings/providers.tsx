@@ -20,8 +20,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { ProviderGlyphIcon } from "../../components/provider-glyph";
-import { checkLabel, Providers, useProviders } from "../../components/providers-settings-provider";
+import { Providers, useProviders } from "../../components/providers-settings-provider";
 import { useFocusFlash } from "../../components/settings-parts";
+import { relativeTime } from "../../features/format";
 import {
   type HarnessItem,
   type HarnessSummary,
@@ -34,6 +35,12 @@ import { settingEntry } from "../../features/settings-catalog";
 import { useNow } from "../../features/use-now";
 
 /* ------------------------------------------------------------------------------ small pieces */
+
+const checkLabel = (checking: boolean, checkedAtMillis: number | null, now: number) => {
+  if (checking) return "Checking…";
+  if (checkedAtMillis) return `Checked ${relativeTime(checkedAtMillis, now)}`;
+  return "Check again";
+};
 
 function AttentionDot({ attention }: { readonly attention: HarnessSummary["attention"] }) {
   if (attention === "none") return null;

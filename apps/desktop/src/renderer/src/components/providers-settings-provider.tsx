@@ -12,7 +12,6 @@ import {
 } from "../daemon/atoms";
 import { BoardResult, useBoard } from "../features/activity-session";
 import { daemonFailureMessage } from "../features/daemon-failure";
-import { relativeTime } from "../features/format";
 import {
   applyHarnessEnablement,
   type HarnessEnablementOverlay,
@@ -68,12 +67,6 @@ const providerLoadRules = [
 
 const loadState = (loaded: boolean, failed: boolean): ProvidersValue["state"]["load"] =>
   providerLoadRules.find(({ when }) => when(loaded, failed))?.value ?? "loading";
-
-export const checkLabel = (checking: boolean, checkedAtMillis: number | null, now: number) => {
-  if (checking) return "Checking…";
-  if (checkedAtMillis) return `Checked ${relativeTime(checkedAtMillis, now)}`;
-  return "Check again";
-};
 
 export const harnessCheckState = (
   checkedAtMillis: number | null,
