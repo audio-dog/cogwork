@@ -15,17 +15,18 @@ export class WindowPreferencesStore extends Context.Service<
   WindowPreferencesStoreService
 >()("@cogwork/desktop/main/window-preferences/WindowPreferencesStore") {}
 
-const WindowPreferencesPatch = Schema.Struct({
-  closeToHide: Schema.optionalKey(Schema.Boolean),
-  profiling: Schema.optionalKey(Schema.Boolean),
-});
+const StoredPreference = Schema.optionalKey(
+  Schema.Boolean.pipe(Schema.catchDecoding(() => Effect.succeedNone)),
+);
 
 const mergePreferences = (patch: Partial<WindowPreferences>, fallback: WindowPreferences) => ({
   closeToHide: patch.closeToHide ?? fallback.closeToHide,
   profiling: patch.profiling ?? fallback.profiling,
 });
 
-const StoredPreferences = Schema.fromJsonString(WindowPreferencesPatch);
+const StoredPreferences = Schema.fromJsonString(
+  Schema.Struct({ closeToHide: StoredPreference, profiling: StoredPreference }),
+);
 const decodeStored = Schema.decodeEffect(StoredPreferences);
 const encodeStored = Schema.encodeEffect(StoredPreferences);
 

@@ -14,9 +14,10 @@ import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-import type { BrowserWindow, IpcMain, IpcMainInvokeEvent, WebContents } from "electron";
+import type { BrowserWindow, IpcMain, IpcMainInvokeEvent } from "electron";
 
 import {
+  type DesktopNotificationRequest,
   type DesktopNotificationStatus,
   desktopNotificationLimits,
   type EngineStatus,
@@ -34,7 +35,7 @@ import type { WindowPreferencesStoreService } from "./window-preferences";
 
 export interface IpcSender {
   isDestroyed(): boolean;
-  send(...args: Parameters<WebContents["send"]>): void;
+  send<Payload>(channel: string, payload: Payload): void;
   once(event: "destroyed", listener: () => void): void;
   off(event: "destroyed", listener: () => void): void;
 }
@@ -208,7 +209,7 @@ const setWindowPreferences = Effect.fn("DesktopIpc.setWindowPreferences")(functi
 // underlying render frame can already be disposed — so `send` throws "Render frame was disposed".
 // That throw would otherwise escape the daemon socket's data pump as an uncaught exception. The
 // renderer re-subscribes once its frame is back, so dropping the frame here is the correct recovery.
-const safeSend = (contents: IpcSender, channel: string, payload: Parameters<WebContents["send"]>[1]) => {
+const safeSend = <Payload>(contents: IpcSender, channel: string, payload: Payload) => {
   if (contents.isDestroyed()) return false;
   try {
     contents.send(channel, payload);
@@ -245,7 +246,7 @@ export const registerIpc = (deps: IpcDeps) => {
 
   ipcMain.handle(IpcChannel.getWindowPreferences, () => deps.windowPreferences.get());
   ipcMain.handle(IpcChannel.getMainProcessHealth, () => deps.runtime.runPromise(processHealth.sample));
-  ipcMain.handle(IpcChannel.setWindowPreferences, (event, preferences) =>
+  ipcMain.handle(IpcChannel.setWindowPreferences, (event, preferences: Partial<WindowPreferences>) =>
     deps.runtime.runPromise(
       setWindowPreferences(deps, event.sender, decodePreferences(preferences)).pipe(
         Effect.mapError(rendererProfileError),
@@ -253,7 +254,7 @@ export const registerIpc = (deps: IpcDeps) => {
     ),
   );
 
-  ipcMain.handle(IpcChannel.captureProcessProfile, (event, capture) =>
+  ipcMain.handle(IpcChannel.captureProcessProfile, (event, capture: ProcessProfileCapture) =>
     deps.runtime.runPromise(
       captureProfileHandler(event.sender, decodeProfileCapture(capture)).pipe(
         Effect.mapError(rendererProfileError),
@@ -264,10 +265,12 @@ export const registerIpc = (deps: IpcDeps) => {
   ipcMain.handle(IpcChannel.enableDesktopNotifications, (event) =>
     deps.isTrustedSender(event.sender) ? deps.notifications.enable() : deps.notifications.getStatus(),
   );
-  ipcMain.handle(IpcChannel.syncDesktopNotifications, (event, input) =>
-    deps.isTrustedSender(event.sender)
-      ? deps.notifications.sync(notificationRequests(input))
-      : deps.notifications.getStatus(),
+  ipcMain.handle(
+    IpcChannel.syncDesktopNotifications,
+    (event, requests: readonly DesktopNotificationRequest[]) =>
+      deps.isTrustedSender(event.sender)
+        ? deps.notifications.sync(notificationRequests(requests))
+        : deps.notifications.getStatus(),
   );
   ipcMain.handle(IpcChannel.getDesktopNotificationStatus, () => deps.notifications.getStatus());
   ipcMain.handle(IpcChannel.takeDesktopNotificationNavigation, (event) =>
