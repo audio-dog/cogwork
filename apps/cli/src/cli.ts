@@ -1,5 +1,6 @@
 import * as Command from "effect/cli/Command";
 
+import { cancelCommand } from "./cancel-command";
 import { connectionCommand } from "./connection-commands";
 import { contributionSettingsCommand } from "./contribution-settings-commands";
 import { daemonCommand } from "./daemon-commands";
@@ -31,6 +32,7 @@ export const cli = Command.make("cogwork").pipe(
     runsCommand,
     runEventsCommand,
     watchCommand,
+    cancelCommand,
     handBackCommand,
     startOverCommand,
     worktreeCommand,
