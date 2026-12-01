@@ -44,11 +44,20 @@ import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorkflowNotifications } from "./workflow-notification";
 import { WorktreeManager, type WorktreeManagerService } from "./worktree";
 
+const encodePlanPreview = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
+
 const planPreview = (plan: WorkflowActionPlan) =>
-  JSON.stringify({
+  encodePlanPreview({
     summary: plan.summary,
     steps: plan.steps.map(({ position, entry }) => ({ position, entry })),
-  });
+  }).pipe(
+    Effect.mapError(() =>
+      WorkflowActionPlanDecodeError.make({
+        reason: "invalid",
+        message: "Action plan preview encoding failed",
+      }),
+    ),
+  );
 
 interface OperationOutput {
   readonly summary: string;
@@ -132,7 +141,7 @@ const inputsFor = Effect.fn("WorkflowActionPlan.inputsFor")(function* (
       ? decodeFailure(`Action ${entry.key} needs non-empty input ${name}`)
       : Effect.succeed([name, trimmed]);
   };
-  const entries = yield* Effect.forEach(entry.agentInputs, inputFor);
+  const entries = yield* Effect.forEach(entry.agentInputs, inputFor, { concurrency: 1 });
   return Object.fromEntries(entries);
 });
 
@@ -147,27 +156,30 @@ export const buildWorkflowActionPlan = Effect.fn("WorkflowActionPlan.build")(fun
         compareActionPhase(left.action.entry, right.action.entry) ||
         left.documentPosition - right.documentPosition,
     );
-  const steps = yield* Effect.forEach(actions, ({ action }, position) =>
-    Effect.gen(function* () {
-      const entry = entries.get(action.entry);
-      if (entry?.kind !== "action") {
-        return yield* decodeFailure(`Unknown action ${action.entry}`);
-      }
-      const inputs = yield* inputsFor(entry, input.output);
-      const workspaces = selectedWorkspaces(input.document, input.workspaces);
-      const target = yield* targetFor(entry, input, workspaces, inputs, action.parameters);
-      return WorkflowActionPlanStep.make({
-        position,
-        entry: entry.key,
-        parameters: action.parameters,
-        inputs,
-        target,
-        writeKey: `${keyOf(input.admission.event.key)}:${input.operation.id}:${input.attempt}:${position}`,
-        status: "pending",
-        failures: 0,
-        artifact: null,
-      });
-    }),
+  const steps = yield* Effect.forEach(
+    actions,
+    ({ action }, position) =>
+      Effect.gen(function* () {
+        const entry = entries.get(action.entry);
+        if (entry?.kind !== "action") {
+          return yield* decodeFailure(`Unknown action ${action.entry}`);
+        }
+        const inputs = yield* inputsFor(entry, input.output);
+        const workspaces = selectedWorkspaces(input.document, input.workspaces);
+        const target = yield* targetFor(entry, input, workspaces, inputs, action.parameters);
+        return WorkflowActionPlanStep.make({
+          position,
+          entry: entry.key,
+          parameters: action.parameters,
+          inputs,
+          target,
+          writeKey: `${keyOf(input.admission.event.key)}:${input.operation.id}:${input.attempt}:${position}`,
+          status: "pending",
+          failures: 0,
+          artifact: null,
+        });
+      }),
+    { concurrency: 1 },
   );
   const handOff = matched.flatMap(({ handOff }) => (handOff === null ? [] : [handOff])).at(0) ?? null;
   const content = {
@@ -299,7 +311,7 @@ export const executeWorkflowActionPlan = Effect.fn("WorkflowActionPlan.execute")
     }
     yield* coordination.park(admission.event.key, {
       _tag: "NoWorkspaceRecognized",
-      plan: planPreview(initial),
+      plan: yield* planPreview(initial),
     });
     return { _tag: "Parked" } as const;
   }

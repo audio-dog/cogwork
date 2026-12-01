@@ -1,15 +1,23 @@
 import { EventEmitter, once } from "node:events";
-import { mkdtempSync, rmSync } from "node:fs";
 import * as net from "node:net";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 
-import { afterEach, expect, it, vi } from "vitest";
+import { NodeServices } from "@effect/platform-node";
+import { assert, layer } from "@effect/vitest";
+import { Effect, FileSystem, Path } from "effect";
+import { afterEach, vi } from "vitest";
 
 import { IpcChannel } from "../shared/ipc";
+import {
+  chooseFolder,
+  deps,
+  FakeSender,
+  type IpcHandler,
+  invoke,
+  makeRuntime,
+  notifications,
+  rejectionMessage,
+} from "./ipc-fixtures";
 import type { mainLogger, rendererLogger } from "./logger";
-
-type IpcHandler = (...args: readonly unknown[]) => unknown;
 
 const ipc = vi.hoisted(() => ({
   handlers: new Map<string, IpcHandler>(),
@@ -29,264 +37,248 @@ vi.mock("./logger", () => ({
 }));
 
 import { registerIpc } from "./ipc";
-import { chooseFolder, deps, FakeSender, makeRuntime, notifications } from "./ipc-fixtures";
-
-const listen = (server: net.Server, socketPath: string) =>
-  new Promise<void>((resolve) => server.listen(socketPath, resolve));
-
-const closeServer = (server: net.Server) => new Promise<void>((resolve) => server.close(() => resolve()));
 
 afterEach(() => {
   ipc.handlers.clear();
   ipc.listeners.clear();
 });
 
-it("closes a renderer's socket when the renderer is destroyed", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "cf-ipc-"));
-  const socketPath = join(dir, "daemon.sock");
-  const accepted = Promise.withResolvers<net.Socket>();
-  const closed = Promise.withResolvers<void>();
-  const server = net.createServer((socket) => {
-    accepted.resolve(socket);
-    socket.once("close", () => closed.resolve());
+const temporarySocketPath = (name: string) =>
+  Effect.gen(function* () {
+    const fileSystem = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cf-ipc-" });
+    return path.join(directory, name);
   });
-  await listen(server, socketPath);
-  const runtime = makeRuntime();
-  const sender = new FakeSender();
 
-  try {
-    registerIpc(deps(socketPath, runtime));
-    const connect = ipc.handlers.get(IpcChannel.rpcConnect);
-    if (!connect) throw new Error("RPC connect handler was not registered");
-
-    await connect({ sender }, 1);
-    await accepted.promise;
-    sender.emit("destroyed");
-    await closed.promise;
-
-    expect((await accepted.promise).destroyed).toBe(true);
-  } finally {
-    await runtime.dispose();
-    await closeServer(server);
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-// Real `ipcMain.handle` structured-clones the resolved value to send it to the renderer; the
-// mocked one above does not, so a non-cloneable value (an Effect port, a function) passes every
-// other test here yet rejects at runtime with "An object could not be cloned".
-it("resolves connect with a value Electron can clone across IPC", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "cf-ipc-"));
-  const socketPath = join(dir, "daemon.sock");
-  const server = net.createServer();
-  await listen(server, socketPath);
-  const runtime = makeRuntime();
-  const sender = new FakeSender();
-
-  try {
-    registerIpc(deps(socketPath, runtime));
-    const connect = ipc.handlers.get(IpcChannel.rpcConnect);
-    if (!connect) throw new Error("RPC connect handler was not registered");
-
-    const resolved = await connect({ sender }, 1);
-
-    expect(() => structuredClone(resolved)).not.toThrow();
-  } finally {
-    await runtime.dispose();
-    await closeServer(server);
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-it("rejects notification writes from an untrusted renderer", async () => {
-  const runtime = makeRuntime();
-  const sender = new FakeSender();
-  notifications.sync.mockClear();
-
-  try {
-    registerIpc({ ...deps("/tmp/test.sock", runtime), isTrustedSender: () => false });
-    const sync = ipc.handlers.get(IpcChannel.syncDesktopNotifications);
-    if (!sync) throw new Error("Notification sync handler was not registered");
-
-    await sync({ sender }, [
-      { id: "issue:acme:818", focus: "issue:acme:818", title: "Needs you", body: "Review" },
-    ]);
-
-    expect(notifications.sync).not.toHaveBeenCalled();
-  } finally {
-    await runtime.dispose();
-  }
-});
-
-it("opens no folder dialog for an untrusted renderer", async () => {
-  const runtime = makeRuntime();
-  const sender = new FakeSender();
-  chooseFolder.mockClear();
-
-  try {
-    registerIpc({ ...deps("/tmp/test.sock", runtime), isTrustedSender: () => false });
-    const choose = ipc.handlers.get(IpcChannel.chooseFolder);
-    if (!choose) throw new Error("Folder handler was not registered");
-
-    expect(await choose({ sender })).toBeNull();
-    expect(chooseFolder).not.toHaveBeenCalled();
-  } finally {
-    await runtime.dispose();
-  }
-});
-
-it("forwards bounded notification requests from the trusted renderer", async () => {
-  const runtime = makeRuntime();
-  const sender = new FakeSender();
-  notifications.enable.mockClear();
-  notifications.sync.mockClear();
-
-  try {
-    registerIpc(deps("/tmp/test.sock", runtime));
-    const enable = ipc.handlers.get(IpcChannel.enableDesktopNotifications);
-    const sync = ipc.handlers.get(IpcChannel.syncDesktopNotifications);
-    if (!enable || !sync) throw new Error("Notification handlers were not registered");
-    const request = {
-      id: "issue:acme:818",
-      focus: "issue:acme:818",
-      title: "Needs you",
-      body: "Review",
-    };
-
-    await enable({ sender });
-    await sync({ sender }, [request, { ...request, id: "x".repeat(65) }]);
-
-    expect(notifications.enable).toHaveBeenCalledOnce();
-    expect(notifications.sync).toHaveBeenCalledWith([request]);
-  } finally {
-    await runtime.dispose();
-  }
-});
-
-it("replaces a renderer's socket when it connects again", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "cf-ipc-"));
-  const socketPath = join(dir, "daemon.sock");
-  const frames = new EventEmitter();
-  const server = net.createServer((socket) =>
-    socket.on("data", (frame) => frames.emit("frame", { frame, socket })),
+const scopedServer = (onConnection?: (socket: net.Socket) => void) =>
+  Effect.acquireRelease(
+    Effect.sync(() => net.createServer(onConnection)),
+    (server) =>
+      Effect.callback<void>((resume) => {
+        server.close(() => resume(Effect.void));
+      }),
   );
-  await listen(server, socketPath);
-  const runtime = makeRuntime();
-  const sender = new FakeSender();
 
-  try {
-    registerIpc(deps(socketPath, runtime));
-    const connect = ipc.handlers.get(IpcChannel.rpcConnect);
-    const send = ipc.listeners.get(IpcChannel.rpcSend);
-    if (!connect || !send) throw new Error("RPC handlers were not registered");
-
-    await connect({ sender }, 1);
-    const firstReceived = once(frames, "frame");
-    send({ sender }, "first");
-    const [firstEvent] = await firstReceived;
-    if (!firstEvent || !(firstEvent.socket instanceof net.Socket)) {
-      throw new Error("First frame did not identify its socket");
-    }
-    const firstClosed = once(firstEvent.socket, "close");
-    await connect({ sender }, 2);
-    await firstClosed;
-    const replacementReceived = once(frames, "frame");
-    send({ sender }, "replacement");
-
-    const [replacementEvent] = await replacementReceived;
-    if (!replacementEvent || !Buffer.isBuffer(replacementEvent.frame)) {
-      throw new Error("Replacement frame was not received");
-    }
-    expect(replacementEvent.frame.toString()).toBe("replacement");
-    expect(replacementEvent.socket).not.toBe(firstEvent.socket);
-    expect(firstEvent.socket.destroyed).toBe(true);
-  } finally {
-    await runtime.dispose();
-    await closeServer(server);
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-it("closes a renderer's socket before its reconnect", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "cf-ipc-"));
-  const socketPath = join(dir, "daemon.sock");
-  const accepted = Promise.withResolvers<net.Socket>();
-  const server = net.createServer((socket) => accepted.resolve(socket));
-  await listen(server, socketPath);
-  const runtime = makeRuntime();
-  const sender = new FakeSender();
-
-  try {
-    registerIpc(deps(socketPath, runtime));
-    const connect = ipc.handlers.get(IpcChannel.rpcConnect);
-    const disconnect = ipc.handlers.get(IpcChannel.rpcDisconnect);
-    if (!connect || !disconnect) throw new Error("RPC session handlers were not registered");
-
-    await connect({ sender }, 1);
-    const socket = await accepted.promise;
-    const closed = once(socket, "close");
-    await disconnect({ sender });
-    await closed;
-
-    expect(socket.destroyed).toBe(true);
-  } finally {
-    await runtime.dispose();
-    await closeServer(server);
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-it("interrupts a pending connection when the renderer is destroyed", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "cf-ipc-"));
-  const runtime = makeRuntime();
-  const sender = new FakeSender();
-
-  try {
-    registerIpc(deps(join(dir, "missing.sock"), runtime));
-    const connect = ipc.handlers.get(IpcChannel.rpcConnect);
-    if (!connect) throw new Error("RPC connect handler was not registered");
-
-    const pending = connect({ sender }, 1);
-    await Promise.resolve();
-    expect(sender.listenerCount("destroyed")).toBe(1);
-    sender.emit("destroyed");
-
-    await expect(pending).rejects.toThrow("All fibers interrupted without error");
-  } finally {
-    await runtime.dispose();
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-it("drops renderer frames until its daemon connection is ready", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "cf-ipc-"));
-  const socketPath = join(dir, "daemon.sock");
-  const accepted = Promise.withResolvers<net.Socket>();
-  const received = Promise.withResolvers<string>();
-  const server = net.createServer((socket) => {
-    accepted.resolve(socket);
-    socket.once("data", (chunk) => received.resolve(chunk.toString()));
+const listen = (server: net.Server, socketPath: string) =>
+  Effect.callback<void>((resume) => {
+    server.listen(socketPath, () => resume(Effect.void));
   });
-  const runtime = makeRuntime();
-  const sender = new FakeSender();
 
-  try {
-    registerIpc(deps(socketPath, runtime));
-    const connect = ipc.handlers.get(IpcChannel.rpcConnect);
-    const send = ipc.listeners.get(IpcChannel.rpcSend);
-    if (!connect || !send) throw new Error("RPC handlers were not registered");
+layer(NodeServices.layer)((it) => {
+  it.effect("closes a renderer's socket when the renderer is destroyed", () =>
+    Effect.gen(function* () {
+      const socketPath = yield* temporarySocketPath("daemon.sock");
+      const accepted = Promise.withResolvers<net.Socket>();
+      const closed = Promise.withResolvers<void>();
+      const server = yield* scopedServer((socket) => {
+        accepted.resolve(socket);
+        socket.once("close", () => closed.resolve());
+      });
+      yield* listen(server, socketPath);
+      const runtime = yield* makeRuntime();
+      const sender = new FakeSender();
 
-    const pending = connect({ sender }, 1);
-    send({ sender }, "early");
-    await listen(server, socketPath);
-    await pending;
-    await accepted.promise;
-    send({ sender }, "ready");
+      registerIpc(deps(socketPath, runtime));
+      const connect = ipc.handlers.get(IpcChannel.rpcConnect);
+      if (!connect) throw new Error("RPC connect handler was not registered");
 
-    expect(await received.promise).toBe("ready");
-  } finally {
-    await runtime.dispose();
-    await closeServer(server);
-    rmSync(dir, { recursive: true, force: true });
-  }
+      yield* invoke(connect, { sender }, 1);
+      const socket = yield* Effect.promise(() => accepted.promise);
+      sender.emit("destroyed");
+      yield* Effect.promise(() => closed.promise);
+
+      assert.isTrue(socket.destroyed);
+    }),
+  );
+
+  // Real `ipcMain.handle` structured-clones the resolved value to send it to the renderer; the
+  // mocked one above does not, so a non-cloneable value (an Effect port, a function) passes every
+  // other test here yet rejects at runtime with "An object could not be cloned".
+  it.effect("resolves connect with a value Electron can clone across IPC", () =>
+    Effect.gen(function* () {
+      const socketPath = yield* temporarySocketPath("daemon.sock");
+      const server = yield* scopedServer();
+      yield* listen(server, socketPath);
+      const runtime = yield* makeRuntime();
+      const sender = new FakeSender();
+
+      registerIpc(deps(socketPath, runtime));
+      const connect = ipc.handlers.get(IpcChannel.rpcConnect);
+      if (!connect) throw new Error("RPC connect handler was not registered");
+
+      const resolved = yield* invoke(connect, { sender }, 1);
+
+      assert.doesNotThrow(() => structuredClone(resolved));
+    }),
+  );
+
+  it.effect("replaces a renderer's socket when it connects again", () =>
+    Effect.gen(function* () {
+      const socketPath = yield* temporarySocketPath("daemon.sock");
+      const frames = new EventEmitter();
+      const server = yield* scopedServer((socket) =>
+        socket.on("data", (frame) => frames.emit("frame", { frame, socket })),
+      );
+      yield* listen(server, socketPath);
+      const runtime = yield* makeRuntime();
+      const sender = new FakeSender();
+
+      registerIpc(deps(socketPath, runtime));
+      const connect = ipc.handlers.get(IpcChannel.rpcConnect);
+      const send = ipc.listeners.get(IpcChannel.rpcSend);
+      if (!connect || !send) throw new Error("RPC handlers were not registered");
+
+      yield* invoke(connect, { sender }, 1);
+      const firstReceived = once(frames, "frame");
+      send({ sender }, "first");
+      const [firstEvent] = yield* Effect.promise(() => firstReceived);
+      if (!firstEvent || !(firstEvent.socket instanceof net.Socket)) {
+        throw new Error("First frame did not identify its socket");
+      }
+      const firstClosed = once(firstEvent.socket, "close");
+      yield* invoke(connect, { sender }, 2);
+      yield* Effect.promise(() => firstClosed);
+      const replacementReceived = once(frames, "frame");
+      send({ sender }, "replacement");
+
+      const [replacementEvent] = yield* Effect.promise(() => replacementReceived);
+      if (!replacementEvent || !Buffer.isBuffer(replacementEvent.frame)) {
+        throw new Error("Replacement frame was not received");
+      }
+      assert.strictEqual(replacementEvent.frame.toString(), "replacement");
+      assert.notStrictEqual(replacementEvent.socket, firstEvent.socket);
+      assert.isTrue(firstEvent.socket.destroyed);
+    }),
+  );
+
+  it.effect("closes a renderer's socket before its reconnect", () =>
+    Effect.gen(function* () {
+      const socketPath = yield* temporarySocketPath("daemon.sock");
+      const accepted = Promise.withResolvers<net.Socket>();
+      const server = yield* scopedServer((socket) => accepted.resolve(socket));
+      yield* listen(server, socketPath);
+      const runtime = yield* makeRuntime();
+      const sender = new FakeSender();
+
+      registerIpc(deps(socketPath, runtime));
+      const connect = ipc.handlers.get(IpcChannel.rpcConnect);
+      const disconnect = ipc.handlers.get(IpcChannel.rpcDisconnect);
+      if (!connect || !disconnect) throw new Error("RPC session handlers were not registered");
+
+      yield* invoke(connect, { sender }, 1);
+      const socket = yield* Effect.promise(() => accepted.promise);
+      const closed = once(socket, "close");
+      yield* invoke(disconnect, { sender });
+      yield* Effect.promise(() => closed);
+
+      assert.isTrue(socket.destroyed);
+    }),
+  );
+
+  it.effect("interrupts a pending connection when the renderer is destroyed", () =>
+    Effect.gen(function* () {
+      const socketPath = yield* temporarySocketPath("missing.sock");
+      const runtime = yield* makeRuntime();
+      const sender = new FakeSender();
+
+      registerIpc(deps(socketPath, runtime));
+      const connect = ipc.handlers.get(IpcChannel.rpcConnect);
+      if (!connect) throw new Error("RPC connect handler was not registered");
+
+      const pending = connect({ sender }, 1);
+      yield* Effect.yieldNow;
+      assert.strictEqual(sender.listenerCount("destroyed"), 1);
+      sender.emit("destroyed");
+
+      assert.include(yield* rejectionMessage(pending), "All fibers interrupted without error");
+    }),
+  );
+
+  it.effect("drops renderer frames until its daemon connection is ready", () =>
+    Effect.gen(function* () {
+      const socketPath = yield* temporarySocketPath("daemon.sock");
+      const accepted = Promise.withResolvers<net.Socket>();
+      const received = Promise.withResolvers<string>();
+      const server = yield* scopedServer((socket) => {
+        accepted.resolve(socket);
+        socket.once("data", (chunk) => received.resolve(chunk.toString()));
+      });
+      const runtime = yield* makeRuntime();
+      const sender = new FakeSender();
+
+      registerIpc(deps(socketPath, runtime));
+      const connect = ipc.handlers.get(IpcChannel.rpcConnect);
+      const send = ipc.listeners.get(IpcChannel.rpcSend);
+      if (!connect || !send) throw new Error("RPC handlers were not registered");
+
+      const pending = connect({ sender }, 1);
+      send({ sender }, "early");
+      yield* listen(server, socketPath);
+      yield* Effect.promise(() => Promise.resolve(pending));
+      yield* Effect.promise(() => accepted.promise);
+      send({ sender }, "ready");
+
+      assert.strictEqual(yield* Effect.promise(() => received.promise), "ready");
+    }),
+  );
+
+  it.effect("rejects notification writes from an untrusted renderer", () =>
+    Effect.gen(function* () {
+      const runtime = yield* makeRuntime();
+      const sender = new FakeSender();
+      notifications.sync.mockClear();
+
+      registerIpc({ ...deps("/tmp/test.sock", runtime), isTrustedSender: () => false });
+      const sync = ipc.handlers.get(IpcChannel.syncDesktopNotifications);
+      if (!sync) throw new Error("Notification sync handler was not registered");
+
+      yield* invoke(sync, { sender }, [
+        { id: "issue:acme:818", focus: "issue:acme:818", title: "Needs you", body: "Review" },
+      ]);
+
+      assert.isEmpty(notifications.sync.mock.calls);
+    }),
+  );
+
+  it.effect("opens no folder dialog for an untrusted renderer", () =>
+    Effect.gen(function* () {
+      const runtime = yield* makeRuntime();
+      const sender = new FakeSender();
+      chooseFolder.mockClear();
+
+      registerIpc({ ...deps("/tmp/test.sock", runtime), isTrustedSender: () => false });
+      const choose = ipc.handlers.get(IpcChannel.chooseFolder);
+      if (!choose) throw new Error("Folder handler was not registered");
+
+      assert.isNull(yield* invoke(choose, { sender }));
+      assert.isEmpty(chooseFolder.mock.calls);
+    }),
+  );
+
+  it.effect("forwards bounded notification requests from the trusted renderer", () =>
+    Effect.gen(function* () {
+      const runtime = yield* makeRuntime();
+      const sender = new FakeSender();
+      notifications.enable.mockClear();
+      notifications.sync.mockClear();
+
+      registerIpc(deps("/tmp/test.sock", runtime));
+      const enable = ipc.handlers.get(IpcChannel.enableDesktopNotifications);
+      const sync = ipc.handlers.get(IpcChannel.syncDesktopNotifications);
+      if (!enable || !sync) throw new Error("Notification handlers were not registered");
+      const request = {
+        id: "issue:acme:818",
+        focus: "issue:acme:818",
+        title: "Needs you",
+        body: "Review",
+      };
+
+      yield* invoke(enable, { sender });
+      yield* invoke(sync, { sender }, [request, { ...request, id: "x".repeat(65) }]);
+
+      assert.lengthOf(notifications.enable.mock.calls, 1);
+      assert.deepInclude(notifications.sync.mock.calls, [[request]]);
+    }),
+  );
 });
