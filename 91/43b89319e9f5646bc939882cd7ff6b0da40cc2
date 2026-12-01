@@ -1,0 +1,21 @@
+apps/desktop/src/main/engine-supervisor.ts
+  s_3c890124326c6e::t_8d1fd55c49a2f7 237
+apps/desktop/src/main/index.ts
+  s_3c890124326c6e::t_6fc59f80b44f34 264-269,278-280
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9143b89319e9f5646bc939882cd7ff6b0da40cc2",
+  "prompts": {},
+  "sessions": {
+    "s_3c890124326c6e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "fbc20204-ca81-4cf2-8b07-2d2e512aa06d",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
