@@ -1,0 +1,161 @@
+.agents/skills/effect-ts/SKILL.md
+  s_11efb2c41db205::t_3205f4a4a1cec1 3,6,8,10-12,14-15,17-19,21,23,25-26,28,30-31,33-35
+AGENTS.md
+  s_11efb2c41db205::t_7c6033a5b5d140 25-33
+README.md
+  s_11efb2c41db205::t_19a50376261b17 42,49-52
+apps/desktop/src/main/engine-supervisor-output.ts
+  s_11efb2c41db205::t_27ea446c78f125 1-48
+apps/desktop/src/main/engine-supervisor-profile.ts
+  s_11efb2c41db205::t_0159b1430ffe7f 1-99
+apps/desktop/src/main/engine-supervisor.ts
+  s_11efb2c41db205::t_b5dcdd397ef9d2 29-35,76,127,215,237,239
+apps/desktop/src/main/index.ts
+  s_11efb2c41db205::t_bbabdf1c87d46a 7-18,44-48,59,66-72,117,119-120,125-152,154-159,199-208,211-221,226-232,235-244,246,249-313,324,345
+apps/desktop/src/main/ipc-fixtures.ts
+  s_11efb2c41db205::t_571f7e59ed1921 32-36
+apps/desktop/src/main/ipc-profiling.test.ts
+  s_11efb2c41db205::t_43290c9951493c 18,51-56,89-94,145-149,226
+apps/desktop/src/main/ipc.ts
+  s_11efb2c41db205::t_fa4772068a7566 33,38,167,170
+apps/desktop/src/main/socket-fixtures.ts
+  s_11efb2c41db205::t_a6c47cb90140f0 1-22
+apps/desktop/src/main/socket-probe.test.ts
+  s_11efb2c41db205::t_b26c2e03fdffc3 1-2,5,9-16,18-20,22-24
+apps/desktop/src/main/wait-for-socket.test.ts
+  s_11efb2c41db205::t_38ffdc83497380 1-2,6,9-13,15-17,19-24,26-28,32-33,41
+apps/desktop/src/main/wait-for-socket.ts
+  s_11efb2c41db205::t_bd0cec23087efe 8-11,23-26
+apps/desktop/src/main/window-preferences.test.ts
+  s_11efb2c41db205::t_1466efec20718e 1-3,5,7-14,16-24
+apps/desktop/src/main/window-preferences.ts
+  s_11efb2c41db205::t_65c60f093bd659 1,8,10,13-16,30-52,54,56-64
+apps/desktop/src/main/window.test.ts
+  s_11efb2c41db205::t_d9577e72f5b14b 1,25,32-44
+apps/desktop/src/main/window.ts
+  s_11efb2c41db205::t_16e8ece59b1ec9 2,8,15-21,23-25,27,37,41,54,65,83,89,103-104,114,118-140
+configs/lint/areas/f-04.ts
+  s_11efb2c41db205::t_5dced5f891095a 1-13
+configs/lint/areas/f-06.ts
+  s_11efb2c41db205::t_955c0abf0d646f 1-16
+configs/lint/areas/f-18.ts
+  s_11efb2c41db205::t_ef09c5617e2f60 1-45
+docs/agent-patterns/effect-control-flow.md
+  s_11efb2c41db205::t_bd670b41847c39 155-158
+docs/agent-patterns/effect-error-design.md
+  s_11efb2c41db205::t_10fc01960953a3 16,156-159,161-164
+docs/agent-patterns/effect-fiber-lifecycle.md
+  s_11efb2c41db205::t_ba6f62df6589c3 126-130
+docs/agent-patterns/effect-observability.md
+  s_11efb2c41db205::t_c4c8c010165e2d 129-133
+docs/agent-patterns/effect-process-edges.md
+  s_11efb2c41db205::t_fb4cc098b8be99 155-161
+docs/agent-patterns/effect-schema-unions.md
+  s_11efb2c41db205::t_c58ecc947059e5 150-152,159
+docs/agent-patterns/effect-service-layers.md
+  s_11efb2c41db205::t_2dbb6589fbc777 54,182,185,187-188
+docs/agent-patterns/effect-test-layers.md
+  s_11efb2c41db205::t_cdf5f4bb2317ac 120-123
+docs/agent-patterns/effect-time-bounds.md
+  s_11efb2c41db205::t_930a068a78e9f1 25,130-131
+docs/spec/control-store-convergence.md
+  s_11efb2c41db205::t_778fb92eb41a12 9
+docs/spec/per-workspace-operating-instructions.md
+  s_11efb2c41db205::t_170725015e1da0 8
+docs/spec/performance-observability.md
+  s_11efb2c41db205::t_3114c1c0cfbdd3 19,76-77
+docs/spec/trusted-bot-wake-signal.md
+  s_11efb2c41db205::t_b4e0db491dbc96 11
+oxlint.config.ts
+  s_11efb2c41db205::t_efe2983aa84f48 6,8,16,202,204,212
+packages/codex-cli/src/harness-configuration.test.ts
+  s_11efb2c41db205::t_51e5a43ff894ec 1,95-98
+packages/cursor-acp/src/harness-registry.test.ts
+  s_11efb2c41db205::t_213dc43a02f7f6 1,41-44
+packages/engine/src/harness.test.ts
+  s_11efb2c41db205::t_7a8fb06d64c215 1,25,73,86-87,126-142,163,176,178,202,210-212,227,235,237,239-240,292,368,389,411-413,459,509-512
+packages/engine/src/harness.ts
+  s_11efb2c41db205::t_c6195e38cf2c1b 4,25,184-202,292-297,328-329,359-360
+packages/engine/src/issue-search-tool.test.ts
+  s_11efb2c41db205::t_c02923d602f42a 12-13,18,21-28,59,108
+packages/engine/src/issue-search-tool.ts
+  s_11efb2c41db205::t_5fc1ece6c960fe 28-50,54
+packages/engine/src/issue-tracker-router.test.ts
+  s_11efb2c41db205::t_8d1311f5bd04d3 13,19-20,25-32,34-36,85,133,159,174,190,227,254,300-301
+packages/engine/src/issue-tracker.ts
+  s_11efb2c41db205::t_beaa948246d429 5,170
+packages/engine/src/issue-workflow-catalog.ts
+  s_11efb2c41db205::t_cfb828d1bba0f1 1,7-8,41-42,50-51,60,65,78,81-83,89-90,94,96-98,103,106,125-126,134-135,137,142,155,158-160,166,169,176-177,181-182,197,209-212,214,218-220,228-229,231,234-235,237-238,241-242,244,247-248,250,253-254,256,259-260,262,265-266,268,273,285,288-291,304,318,325,337,340-341,348,352-353
+packages/engine/src/json-event-stream.ts
+  s_11efb2c41db205::t_56c8bccffc66d3 8-11
+packages/engine/src/mcp-skill.test.ts
+  s_11efb2c41db205::t_de64c8fd7e70bc 13,38,54-63,65-72,74-79,88,109,120
+packages/engine/src/mcp-skill.ts
+  s_11efb2c41db205::t_c26c5bd1fe5156 61-82
+packages/engine/src/model-catalog.test.ts
+  s_11efb2c41db205::t_a20c196245f7d5 75,97,139
+packages/engine/src/model-catalog.ts
+  s_11efb2c41db205::t_63acbabeb522f0 38-41,120-126
+packages/engine/src/operation-result.ts
+  s_11efb2c41db205::t_acf593998865e7 29-32,37,73
+packages/engine/src/park-notice.test.ts
+  s_11efb2c41db205::t_750a97a483c8e7 37,39-51
+packages/engine/src/performance-issue-filer.test.ts
+  s_11efb2c41db205::t_dfda495d840efc 19-21,23-24,98,107,119,125-126,134,149-150,166
+packages/engine/src/performance-metrics.ts
+  s_11efb2c41db205::t_e7367d98ded07a 126
+packages/engine/src/performance-regression-sensor.test.ts
+  s_11efb2c41db205::t_a41b5e6e79c5d5 80-88,107
+packages/engine/src/performance-regression-sensor.ts
+  s_11efb2c41db205::t_6c25a948e34199 285-288
+packages/engine/src/plugin-fixtures.ts
+  s_11efb2c41db205::t_006c45d68ad225 1-189
+packages/engine/src/plugin-manifest.ts
+  s_11efb2c41db205::t_37815b971eb95e 1-111
+packages/engine/src/plugin.test.ts
+  s_11efb2c41db205::t_1f1e75079da226 1,10-24,70-73,75-78,82,136,151,208,212
+packages/engine/src/plugin.ts
+  s_11efb2c41db205::t_0d9a8572c79443 24-37,183-186,190-222,271-275,298-307,405-406,410-411,461
+packages/engine/src/provider-resolve.ts
+  s_11efb2c41db205::t_d9feaa5fb4fb64 8-15
+packages/engine/src/provider-trigger-source.ts
+  s_11efb2c41db205::t_d521e53dc9db0d 11,51,77,254-256,258
+packages/engine/src/providers.ts
+  s_11efb2c41db205::t_8f5cafce07a080 32-41
+packages/engine/src/pull-request-tool.test.ts
+  s_11efb2c41db205::t_673fb8dfdd3ba8 11-12,17-24,28,48
+packages/engine/src/read-model.ts
+  s_11efb2c41db205::t_70f11435967b94 18,23-38,40
+packages/engine/src/replay-harness.test.ts
+  s_11efb2c41db205::t_6f46a268891f55 21,27-28,30,53-54,93-100,118,171
+packages/engine/src/replay-harness.ts
+  s_11efb2c41db205::t_2e70f55dd15acf 1-6,36-38,44-46,54-56,64-66,76-79,87-90,328-334,341-347,427,440
+packages/engine/src/run-control.test.ts
+  s_11efb2c41db205::t_5d80d6269a4c83 15
+packages/engine/src/run-control.ts
+  s_11efb2c41db205::t_ace942d38a30e2 46-52
+packages/engine/src/run-ledger-memory-events.ts
+  s_11efb2c41db205::t_93bd2e261099b0 1-41
+packages/engine/src/run-ledger.test.ts
+  s_11efb2c41db205::t_accd6b176dbf95 53-55
+packages/engine/src/run-ledger.ts
+  s_11efb2c41db205::t_3c347c42809662 30-37,61-68,171,267,336,353,377,380,386,429,441-442
+scripts/vendor.mjs
+  s_11efb2c41db205::t_346c08b1fce26e 30-32,42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "932ffad317647d2214549939d9f14d453fc532b4",
+  "prompts": {},
+  "sessions": {
+    "s_11efb2c41db205": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "842d9a1e-3e62-4dc7-915e-12f4e39f3bfd",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
