@@ -1,0 +1,41 @@
+apps/cli/src/commands.test.ts
+  s_df9d5b64dd9ad2::t_a0486b8c0b113e 118,134-136,138-139,282,352
+apps/cli/src/granola-login.test.ts
+  s_df9d5b64dd9ad2::t_90b2799b4c3552 105-113
+apps/cli/src/hand-back-command.test.ts
+  s_df9d5b64dd9ad2::t_5123dbccffbeec 19-20,38-39
+apps/cli/src/harness-commands.test.ts
+  s_df9d5b64dd9ad2::t_644ea12a4a2b1c 14,33
+apps/cli/src/login.test.ts
+  s_df9d5b64dd9ad2::t_26d2651549efd6 47,59-60,63
+apps/cli/src/workflow-commands.ts
+  s_df9d5b64dd9ad2::t_97625b5382e2de 49
+apps/cli/src/workspace-commands.test.ts
+  s_df9d5b64dd9ad2::t_caddd4cd5725e0 17,34,73
+configs/lint/areas/f-01.ts
+  s_df9d5b64dd9ad2::t_ce34e98345fd5d 1-45
+configs/lint/oxlint/effect.ts
+  s_df9d5b64dd9ad2::t_dfddf186c75fe1 113,115,122
+docs/agent-patterns/effect-fiber-lifecycle.md
+  s_df9d5b64dd9ad2::t_ebc4440a45dbf6 73,77,135
+docs/agent-patterns/effect-time-bounds.md
+  s_df9d5b64dd9ad2::t_36299d41e09403 48,57-65
+oxlint.config.ts
+  s_df9d5b64dd9ad2::t_e694e3300b53f0 1-3,6,9-14,179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "20a65277b25a8c0db93b9767be4c8fd5e5399272",
+  "prompts": {},
+  "sessions": {
+    "s_df9d5b64dd9ad2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ee4edc6f-3f92-4e3e-a237-0cf03cf0bc99",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
