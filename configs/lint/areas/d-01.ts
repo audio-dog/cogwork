@@ -13,7 +13,6 @@ export default {
     "apps/cli/src/ledger.ts",
     "apps/cli/src/login.test.ts",
     "apps/cli/src/performance-health.ts",
-    "apps/cli/src/platform.test.ts",
     "apps/cli/src/platform.ts",
     "apps/cli/src/process-profile-ipc.ts",
     "apps/cli/src/rpc.test.ts",

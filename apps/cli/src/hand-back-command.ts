@@ -40,7 +40,7 @@ const inputError = (message: string, cause: unknown) =>
 const decodeInput =
   <A, I>(schema: Schema.Codec<A, I>) =>
   (input: I) =>
-    Schema.decodeUnknownEffect(schema)(input).pipe(
+    Schema.decodeEffect(schema)(input).pipe(
       Effect.mapError((error) => inputError(`Invalid hand-back input: ${error.message}`, error)),
     );
 
