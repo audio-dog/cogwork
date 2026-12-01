@@ -88,26 +88,26 @@ export const insertRunsBulk = (storePath: string, records: ReadonlyArray<RunReco
     (sqlite) => Effect.sync(() => sqlite.close()),
   );
 
-export const runId = Schema.decodeSync(RunId);
-export const branchName = Schema.decodeSync(BranchName);
-export const workspace = Schema.decodeSync(WorkspaceId)("gh");
-export const otherWorkspace = Schema.decodeSync(WorkspaceId)("other");
-export const workItem = Schema.decodeSync(WorkItemId)("#7");
-export const crashItem = Schema.decodeSync(WorkItemId)("#101");
-export const resolveItem = Schema.decodeSync(WorkItemId)("#202");
-export const bareResolveItem = Schema.decodeSync(WorkItemId)("202");
-export const resolveOther = Schema.decodeSync(WorkItemId)("#303");
-export const missingResolveItem = Schema.decodeSync(WorkItemId)("#404");
-export const triageWorkflow = Schema.decodeSync(WorkflowId)("triage-workflow");
-export const session = Schema.decodeSync(SessionId)("sess-abc");
-export const replacementSession = Schema.decodeSync(SessionId)("sess-replaced");
-export const midSession = Schema.decodeSync(SessionId)("sess-mid");
-export const foldSession = Schema.decodeSync(SessionId)("sess-fold");
-export const ownedSession = Schema.decodeSync(SessionId)("sess-owned");
-export const harness = Schema.decodeSync(HarnessName)("cursor");
+export const runId = (id: string) => RunId.make(id);
+export const branchName = (name: string) => BranchName.make(name);
+export const workspace = WorkspaceId.make("gh");
+export const otherWorkspace = WorkspaceId.make("other");
+export const workItem = WorkItemId.make("#7");
+export const crashItem = WorkItemId.make("#101");
+export const resolveItem = WorkItemId.make("#202");
+export const bareResolveItem = WorkItemId.make("202");
+export const resolveOther = WorkItemId.make("#303");
+export const missingResolveItem = WorkItemId.make("#404");
+export const triageWorkflow = WorkflowId.make("triage-workflow");
+export const session = SessionId.make("sess-abc");
+export const replacementSession = SessionId.make("sess-replaced");
+export const midSession = SessionId.make("sess-mid");
+export const foldSession = SessionId.make("sess-fold");
+export const ownedSession = SessionId.make("sess-owned");
+export const harness = HarnessName.make("cursor");
 
 export const runPlan = (id: string, message = "Triage #7") =>
-  Schema.decodeSync(RunPlan)({
+  Schema.decodeEffect(RunPlan)({
     id: runId(id),
     operation: "triage",
     harness: { name: harness, model: null, options: {}, profile: "read-only" },

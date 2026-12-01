@@ -6,14 +6,12 @@ import {
   HarnessState,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
-import * as Schema from "effect/Schema";
 
 import { formatHarnesses, formatOfflineHarnesses } from "./harness-commands";
 
-const harness = Schema.decodeSync(HarnessName);
 const item = (name: string, enabled: boolean) =>
   HarnessReadinessItem.make({
-    harness: harness(name),
+    harness: HarnessName.make(name),
     enabled,
     version: null,
     state: HarnessState.cases.Ready.make({}),
@@ -32,7 +30,7 @@ describe("Harness commands", () => {
   it("labels daemon-only readiness when the daemon is offline", () => {
     const controlStore = {
       ...defaultControlStore,
-      harnessSettings: [{ harness: harness("cursor"), enabled: false }],
+      harnessSettings: [{ harness: HarnessName.make("cursor"), enabled: false }],
     };
 
     assert.strictEqual(
