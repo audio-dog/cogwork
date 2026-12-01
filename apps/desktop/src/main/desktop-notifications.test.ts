@@ -1,6 +1,7 @@
 import { EventEmitter } from "node:events";
 
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { assert, beforeEach, describe, it, vi } from "@effect/vitest";
+import { Effect } from "effect";
 
 import {
   createDesktopNotifications,
@@ -40,7 +41,7 @@ const setup = (history: readonly FakeNotification[] = [], launchIdentifier: stri
       created.push(notification);
       return notification;
     },
-    getHistory: vi.fn<NotificationDeps["getHistory"]>(async () => history),
+    getHistory: vi.fn<NotificationDeps["getHistory"]>(() => Promise.resolve(history)),
     isSupported: vi.fn<NotificationDeps["isSupported"]>(() => true),
     remove: vi.fn<NotificationDeps["remove"]>(),
     registerActivation: vi.fn<NotificationDeps["registerActivation"]>(),
@@ -48,138 +49,161 @@ const setup = (history: readonly FakeNotification[] = [], launchIdentifier: stri
     navigate: (id: string) => navigated.push(id),
     publishStatus: (status: { readonly _tag: string }) => statuses.push(status._tag),
     logFailure: vi.fn<NotificationDeps["logFailure"]>(),
-    openSettings: vi.fn<NotificationDeps["openSettings"]>(async () => true),
+    openSettings: vi.fn<NotificationDeps["openSettings"]>(() => Promise.resolve(true)),
     launchIdentifier,
   };
-  return {
-    service: createDesktopNotifications(deps),
+  return Effect.map(createDesktopNotifications(deps), (service) => ({
+    service,
     deps,
     created,
     navigated,
     statuses,
-  };
+  }));
 };
 
 describe("desktop notifications", () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it("does not touch Electron Notification before notifications are enabled", async () => {
-    const { service, deps, created } = setup();
+  it.effect("does not touch Electron Notification before notifications are enabled", () =>
+    Effect.gen(function* () {
+      const { service, deps, created } = yield* setup();
 
-    await service.sync([request("issue:acme:818")]);
+      yield* Effect.promise(() => service.sync([request("issue:acme:818")]));
 
-    expect(deps.isSupported).not.toHaveBeenCalled();
-    expect(deps.getHistory).not.toHaveBeenCalled();
-    expect(created).toEqual([]);
-  });
+      assert.isEmpty(deps.isSupported.mock.calls);
+      assert.isEmpty(deps.getHistory.mock.calls);
+      assert.deepStrictEqual(created, []);
+    }),
+  );
 
   it("recovers the notification id from Windows activation arguments", () => {
-    expect(notificationIdFromActivation("type=click&tag=issue%3Aacme%3A818")).toBe("issue:acme:818");
-    expect(notificationIdFromActivation("issue:acme:818")).toBe("issue:acme:818");
+    assert.strictEqual(notificationIdFromActivation("type=click&tag=issue%3Aacme%3A818"), "issue:acme:818");
+    assert.strictEqual(notificationIdFromActivation("issue:acme:818"), "issue:acme:818");
   });
 
-  it("restores history and creates one live notification for each new park", async () => {
-    const restored = new FakeNotification("issue:acme:817", "Existing", "Already delivered");
-    const { service, deps, created } = setup([restored]);
+  it.effect("restores history and creates one live notification for each new park", () =>
+    Effect.gen(function* () {
+      const restored = new FakeNotification("issue:acme:817", "Existing", "Already delivered");
+      const { service, deps, created } = yield* setup([restored]);
 
-    await service.enable();
-    await service.sync([request("issue:acme:817"), request("issue:acme:818")]);
-    await service.sync([request("issue:acme:817"), request("issue:acme:818")]);
+      yield* Effect.promise(() => service.enable());
+      yield* Effect.promise(() => service.sync([request("issue:acme:817"), request("issue:acme:818")]));
+      yield* Effect.promise(() => service.sync([request("issue:acme:817"), request("issue:acme:818")]));
 
-    expect(deps.getHistory).toHaveBeenCalledOnce();
-    expect(created.map(({ id }) => id)).toEqual(["issue:acme:818"]);
-    expect(created[0]?.show).toHaveBeenCalledOnce();
-  });
+      assert.lengthOf(deps.getHistory.mock.calls, 1);
+      assert.deepStrictEqual(
+        created.map(({ id }) => id),
+        ["issue:acme:818"],
+      );
+      assert.lengthOf(created[0]?.show.mock.calls ?? [], 1);
+    }),
+  );
 
-  it("closes a delivered notification when its park leaves the read model", async () => {
-    const { service, created } = setup();
-    await service.enable();
-    await service.sync([request("issue:acme:818")]);
+  it.effect("closes a delivered notification when its park leaves the read model", () =>
+    Effect.gen(function* () {
+      const { service, created } = yield* setup();
+      yield* Effect.promise(() => service.enable());
+      yield* Effect.promise(() => service.sync([request("issue:acme:818")]));
 
-    await service.sync([]);
+      yield* Effect.promise(() => service.sync([]));
 
-    expect(created[0]?.close).toHaveBeenCalledOnce();
-    expect(created[0]?.listenerCount("click")).toBe(0);
-  });
+      assert.lengthOf(created[0]?.close.mock.calls ?? [], 1);
+      assert.strictEqual(created[0]?.listenerCount("click"), 0);
+    }),
+  );
 
-  it("deduplicates notification ids before creating native handles", async () => {
-    const { service, created } = setup();
-    await service.enable();
+  it.effect("deduplicates notification ids before creating native handles", () =>
+    Effect.gen(function* () {
+      const { service, created } = yield* setup();
+      yield* Effect.promise(() => service.enable());
 
-    await service.sync([request("issue:acme:818"), request("issue:acme:818")]);
+      yield* Effect.promise(() => service.sync([request("issue:acme:818"), request("issue:acme:818")]));
 
-    expect(created).toHaveLength(1);
-  });
+      assert.lengthOf(created, 1);
+    }),
+  );
 
-  it("shows the window and routes clicks only after the read model confirms the item", async () => {
-    const { service, deps, created, navigated } = setup();
-    await service.enable();
-    await service.sync([request("issue:acme:818")]);
+  it.effect("shows the window and routes clicks only after the read model confirms the item", () =>
+    Effect.gen(function* () {
+      const { service, deps, created, navigated } = yield* setup();
+      yield* Effect.promise(() => service.enable());
+      yield* Effect.promise(() => service.sync([request("issue:acme:818")]));
 
-    created[0]?.emit("click", {});
+      created[0]?.emit("click", {});
 
-    expect(deps.showWindow).toHaveBeenCalledOnce();
-    expect(navigated).toEqual(["issue:acme:818"]);
-  });
+      assert.lengthOf(deps.showWindow.mock.calls, 1);
+      assert.deepStrictEqual(navigated, ["issue:acme:818"]);
+    }),
+  );
 
-  it.each([
+  it.effect.each([
     ["cogwork://attention?focus=issue%3Aacme%3A818", ["issue:acme:818"]],
     ["cogwork://attention?focus=issue%3Aacme%3A999", []],
     ["cogwork://settings?focus=issue%3Aacme%3A818", []],
     ["cogwork://attention?focus=", []],
     ["cogwork://attention?focus=issue%3Aacme%3A818&extra=true", []],
-  ])("accepts only a known attention URL: %s", async (url, expected) => {
-    const { service, deps, navigated } = setup();
-    await service.enable();
+  ] as const)("accepts only a known attention URL: %s", ([url, expected]) =>
+    Effect.gen(function* () {
+      const { service, deps, navigated } = yield* setup();
+      yield* Effect.promise(() => service.enable());
 
-    service.openUrl(url);
-    await service.sync([request("issue:acme:818")]);
+      service.openUrl(url);
+      yield* Effect.promise(() => service.sync([request("issue:acme:818")]));
 
-    expect(deps.showWindow).toHaveBeenCalledOnce();
-    expect(navigated).toEqual(expected);
-  });
+      assert.lengthOf(deps.showWindow.mock.calls, 1);
+      assert.deepStrictEqual(navigated, [...expected]);
+    }),
+  );
 
-  it("uses the ready launch notification after the read model confirms it", async () => {
-    const { service, navigated } = setup([], "issue:acme:818");
+  it.effect("uses the ready launch notification after the read model confirms it", () =>
+    Effect.gen(function* () {
+      const { service, navigated } = yield* setup([], "issue:acme:818");
 
-    await service.enable();
-    await service.sync([request("issue:acme:818")]);
+      yield* Effect.promise(() => service.enable());
+      yield* Effect.promise(() => service.sync([request("issue:acme:818")]));
 
-    expect(navigated).toEqual(["issue:acme:818"]);
-  });
+      assert.deepStrictEqual(navigated, ["issue:acme:818"]);
+    }),
+  );
 
-  it("keeps valid launch input when a later candidate is unknown", async () => {
-    const { service, navigated } = setup();
-    await service.enable();
-    service.openUrl("cogwork://attention?focus=issue%3Aacme%3A818");
-    service.openUrl("cogwork://attention?focus=issue%3Aacme%3A999");
+  it.effect("keeps valid launch input when a later candidate is unknown", () =>
+    Effect.gen(function* () {
+      const { service, navigated } = yield* setup();
+      yield* Effect.promise(() => service.enable());
+      service.openUrl("cogwork://attention?focus=issue%3Aacme%3A818");
+      service.openUrl("cogwork://attention?focus=issue%3Aacme%3A999");
 
-    await service.sync([request("issue:acme:818")]);
+      yield* Effect.promise(() => service.sync([request("issue:acme:818")]));
 
-    expect(navigated).toEqual(["issue:acme:818"]);
-  });
+      assert.deepStrictEqual(navigated, ["issue:acme:818"]);
+    }),
+  );
 
-  it("routes known items when OS notification delivery is unsupported", async () => {
-    const { service, deps, navigated } = setup();
-    deps.isSupported.mockReturnValue(false);
-    service.openUrl("cogwork://attention?focus=issue%3Aacme%3A818");
-    await service.enable();
+  it.effect("routes known items when OS notification delivery is unsupported", () =>
+    Effect.gen(function* () {
+      const { service, deps, navigated } = yield* setup();
+      deps.isSupported.mockReturnValue(false);
+      service.openUrl("cogwork://attention?focus=issue%3Aacme%3A818");
+      yield* Effect.promise(() => service.enable());
 
-    await service.sync([request("issue:acme:818")]);
+      yield* Effect.promise(() => service.sync([request("issue:acme:818")]));
 
-    expect(navigated).toEqual(["issue:acme:818"]);
-  });
+      assert.deepStrictEqual(navigated, ["issue:acme:818"]);
+    }),
+  );
 
-  it("logs and publishes a failed status without removing the park", async () => {
-    const { service, deps, created, statuses } = setup();
-    await service.enable();
-    await service.sync([request("issue:acme:818")]);
+  it.effect("logs and publishes a failed status without removing the park", () =>
+    Effect.gen(function* () {
+      const { service, deps, created, statuses } = yield* setup();
+      yield* Effect.promise(() => service.enable());
+      yield* Effect.promise(() => service.sync([request("issue:acme:818")]));
 
-    created[0]?.emit("failed", {}, "Notifications are not allowed");
-    await service.sync([request("issue:acme:818")]);
+      created[0]?.emit("failed", {}, "Notifications are not allowed");
+      yield* Effect.promise(() => service.sync([request("issue:acme:818")]));
 
-    expect(deps.logFailure).toHaveBeenCalledWith("Notifications are not allowed");
-    expect(statuses.at(-1)).toBe("failed");
-    expect(created).toHaveLength(1);
-  });
+      assert.deepInclude(deps.logFailure.mock.calls, ["Notifications are not allowed"]);
+      assert.strictEqual(statuses.at(-1), "failed");
+      assert.lengthOf(created, 1);
+    }),
+  );
 });

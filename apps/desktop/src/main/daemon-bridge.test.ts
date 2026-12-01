@@ -1,63 +1,63 @@
-import { mkdtempSync, rmSync } from "node:fs";
 import * as net from "node:net";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 
-import { Effect, Exit, Scope } from "effect";
-import { expect, it } from "vitest";
+import * as NodeServices from "@effect/platform-node/NodeServices";
+import { assert, it } from "@effect/vitest";
+import { Deferred, Effect, Exit, FileSystem, Path, Scope } from "effect";
 
 import { createDaemonBridgePort } from "./daemon-bridge";
 
-it("relays opaque frames and closes the socket with its owning scope", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "cf-bridge-"));
-  const socketPath = join(dir, "daemon.sock");
-  const connection = Promise.withResolvers<net.Socket>();
-  const received = Promise.withResolvers<string>();
-  const closed = Promise.withResolvers<void>();
-  const server = net.createServer((socket) => {
-    connection.resolve(socket);
-    socket.once("data", (chunk) => received.resolve(chunk.toString()));
-    socket.once("close", () => closed.resolve());
-  });
-  await new Promise<void>((resolve) => server.listen(socketPath, resolve));
-  const scope = await Effect.runPromise(Scope.make());
-
-  try {
-    const port = await Effect.runPromise(
-      createDaemonBridgePort(socketPath, { onData: () => {}, onClosed: () => {} }).pipe(Scope.provide(scope)),
-    );
-    await Effect.runPromise(port.connect);
-    await Effect.runPromise(port.send("opaque frame"));
-
-    expect(await received.promise).toBe("opaque frame");
-    await Effect.runPromise(Scope.close(scope, Exit.void));
-    await closed.promise;
-    expect((await connection.promise).destroyed).toBe(true);
-  } finally {
-    await Effect.runPromise(Scope.close(scope, Exit.void));
-    await new Promise<void>((resolve) => server.close(() => resolve()));
-    rmSync(dir, { recursive: true, force: true });
-  }
+const socketInTempDir = Effect.fn("DaemonBridgeTest.socketInTempDir")(function* (name: string) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cf-bridge-" });
+  return path.join(directory, name);
 });
 
-it("interrupts a pending connection when its owning scope closes", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "cf-bridge-"));
-  const scope = await Effect.runPromise(Scope.make());
+const sink = { onData: () => {}, onClosed: () => {} };
 
-  try {
-    const port = await Effect.runPromise(
-      createDaemonBridgePort(join(dir, "missing.sock"), {
-        onData: () => {},
-        onClosed: () => {},
-      }).pipe(Scope.provide(scope)),
+it.live("relays opaque frames and closes the socket with its owning scope", () =>
+  Effect.gen(function* () {
+    const socketPath = yield* socketInTempDir("daemon.sock");
+    const connection = Deferred.makeUnsafe<net.Socket>();
+    const received = Deferred.makeUnsafe<string>();
+    const closed = Deferred.makeUnsafe<void>();
+    yield* Effect.acquireRelease(
+      Effect.callback<net.Server>((resume) => {
+        const server = net.createServer((socket) => {
+          Deferred.doneUnsafe(connection, Effect.succeed(socket));
+          socket.once("data", (chunk) => Deferred.doneUnsafe(received, Effect.succeed(chunk.toString())));
+          socket.once("close", () => Deferred.doneUnsafe(closed, Effect.void));
+        });
+        server.listen(socketPath, () => resume(Effect.succeed(server)));
+      }),
+      (server) =>
+        Effect.callback<void>((resume) => {
+          server.close(() => resume(Effect.void));
+        }),
     );
-    await Effect.runPromise(Scope.close(scope, Exit.void));
+    const scope = yield* Effect.acquireRelease(Scope.make(), (owned) => Scope.close(owned, Exit.void));
 
-    const exit = await Effect.runPromiseExit(port.connect);
+    const port = yield* createDaemonBridgePort(socketPath, sink).pipe(Scope.provide(scope));
+    yield* port.connect;
+    yield* port.send("opaque frame");
 
-    expect(Exit.hasInterrupts(exit)).toBe(true);
-  } finally {
-    await Effect.runPromise(Scope.close(scope, Exit.void));
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
+    assert.strictEqual(yield* Deferred.await(received), "opaque frame");
+    yield* Scope.close(scope, Exit.void);
+    yield* Deferred.await(closed);
+    assert.isTrue((yield* Deferred.await(connection)).destroyed);
+  }).pipe(Effect.provide(NodeServices.layer)),
+);
+
+it.live("interrupts a pending connection when its owning scope closes", () =>
+  Effect.gen(function* () {
+    const socketPath = yield* socketInTempDir("missing.sock");
+    const scope = yield* Effect.acquireRelease(Scope.make(), (owned) => Scope.close(owned, Exit.void));
+
+    const port = yield* createDaemonBridgePort(socketPath, sink).pipe(Scope.provide(scope));
+    yield* Scope.close(scope, Exit.void);
+
+    const exit = yield* Effect.exit(port.connect);
+
+    assert.isTrue(Exit.hasInterrupts(exit));
+  }).pipe(Effect.provide(NodeServices.layer)),
+);
