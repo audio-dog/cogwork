@@ -44,7 +44,7 @@ const listHarnesses = Effect.fn("harness.list")(function* (options: {
     Effect.gen(function* () {
       const client = yield* DaemonClient;
       return formatHarnesses(yield* client.GetHarnessReadiness());
-    }).pipe(Effect.scoped, provideClient(options.socket)),
+    }).pipe(provideClient(options.socket)),
     readControlStore(options.controlStore).pipe(Effect.map(formatOfflineHarnesses)),
   );
   yield* Console.log(output);
@@ -66,10 +66,7 @@ const enableCommand = (enabled: boolean) =>
     harness: harnessArgument,
   }).pipe(
     Command.withHandler((options) =>
-      setHarnessEnabled({ harness: options.harness, enabled }).pipe(
-        Effect.scoped,
-        provideClient(options.socket),
-      ),
+      setHarnessEnabled({ harness: options.harness, enabled }).pipe(provideClient(options.socket)),
     ),
   );
 

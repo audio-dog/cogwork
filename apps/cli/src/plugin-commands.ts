@@ -33,7 +33,7 @@ const mutatePlugin = Effect.fn("plugin.mutate")(
       formatPluginMutation(options.operation === "install" ? "Installed" : "Uninstalled", result),
     );
   },
-  (effect, options) => effect.pipe(Effect.scoped, Effect.provide(clientLayer(options.socket))),
+  (effect, options) => effect.pipe(Effect.provide(clientLayer(options.socket))),
 );
 
 const installCommand = Command.make("install", {

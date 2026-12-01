@@ -25,7 +25,7 @@ const runStatus = Effect.fn("commands.runStatus")(function* (options: {
       const client = yield* DaemonClient;
       const status = yield* client.GetStatus();
       return yield* daemonStatusPicture(status, client.GetControlStore());
-    }).pipe(Effect.scoped, Effect.provide(clientLayer(options.socketPath))),
+    }).pipe(Effect.provide(clientLayer(options.socketPath))),
     readControlStore(options.controlStorePath).pipe(Effect.map(formatOfflineStatus)),
   ).pipe(Effect.flatMap(Console.log));
 });

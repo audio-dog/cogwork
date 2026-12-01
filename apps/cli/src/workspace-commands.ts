@@ -56,7 +56,7 @@ export const registerWorkspace = Effect.fn("workspace.registerWithLayers")(funct
   readonly socket: string;
   readonly input: string;
 }) {
-  return yield* runRegister(options).pipe(Effect.scoped, Effect.provide(clientLayer(options.socket)));
+  return yield* runRegister(options).pipe(Effect.provide(clientLayer(options.socket)));
 });
 
 export const formatRebindResult = (workspace: WorkspaceState) =>
@@ -115,7 +115,7 @@ export const deregisterWorkspace = Effect.fn("workspace.deregisterWithLayers")(f
   readonly socket: string;
   readonly workspace: string;
 }) {
-  return yield* runDeregister(options).pipe(Effect.scoped, Effect.provide(clientLayer(options.socket)));
+  return yield* runDeregister(options).pipe(Effect.provide(clientLayer(options.socket)));
 });
 
 export const rebindWorkspace = Effect.fn("workspace.rebindWithLayers")(function* (options: {
@@ -123,7 +123,7 @@ export const rebindWorkspace = Effect.fn("workspace.rebindWithLayers")(function*
   readonly workspace: string;
   readonly checkout: string;
 }) {
-  return yield* runRebind(options).pipe(Effect.scoped, Effect.provide(clientLayer(options.socket)));
+  return yield* runRebind(options).pipe(Effect.provide(clientLayer(options.socket)));
 });
 
 export const updateWorkspace = Effect.fn("workspace.updateWithLayers")(function* (options: {
@@ -131,7 +131,7 @@ export const updateWorkspace = Effect.fn("workspace.updateWithLayers")(function*
   readonly workspace: string;
   readonly input: string;
 }) {
-  return yield* runUpdate(options).pipe(Effect.scoped, Effect.provide(clientLayer(options.socket)));
+  return yield* runUpdate(options).pipe(Effect.provide(clientLayer(options.socket)));
 });
 
 const registerCommand = Command.make("register", { socket: socketFlag, input: inputFlag }).pipe(

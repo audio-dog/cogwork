@@ -49,7 +49,7 @@ const encodePrettyJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknow
 const printJson = (value: unknown) => encodePrettyJson(value).pipe(Effect.flatMap(Console.log));
 
 const withClient = <A, E, R>(socket: string, effect: Effect.Effect<A, E, R>) =>
-  effect.pipe(Effect.scoped, Effect.provide(clientLayer(socket)));
+  effect.pipe(Effect.provide(clientLayer(socket)));
 
 const create = ({ socket, documentJson }: { readonly socket: string; readonly documentJson: string }) =>
   withClient(

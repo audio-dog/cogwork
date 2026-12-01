@@ -18,7 +18,6 @@ export default {
     "apps/cli/src/harness-commands.ts",
     "apps/cli/src/login-commands.ts",
     "apps/cli/src/login.test.ts",
-    "apps/cli/src/platform.test.ts",
     "apps/cli/src/platform.ts",
     "apps/cli/src/plugin-commands.ts",
     "apps/cli/src/replay-commands.ts",

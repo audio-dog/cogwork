@@ -196,7 +196,7 @@ const mutate = Effect.fn("connection.mutate")(function* (options: {
 const runMutation = Effect.fn("connection.mutateWithLayers")(function* (
   options: Parameters<typeof mutate>[0],
 ) {
-  return yield* mutate(options).pipe(Effect.scoped, Effect.provide(clientLayer(options.socket)));
+  return yield* mutate(options).pipe(Effect.provide(clientLayer(options.socket)));
 });
 
 const remove = Effect.fn("connection.remove")(function* (options: {
@@ -231,9 +231,7 @@ export const connectionCommand = Command.make("connection").pipe(
       socket: socketFlag,
       connectionId: connectionIdArgument,
     }).pipe(
-      Command.withHandler((options) =>
-        remove(options).pipe(Effect.scoped, Effect.provide(clientLayer(options.socket))),
-      ),
+      Command.withHandler((options) => remove(options).pipe(Effect.provide(clientLayer(options.socket)))),
     ),
   ]),
 );

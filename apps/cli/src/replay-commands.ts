@@ -118,7 +118,7 @@ export const exportReplayFixture = Effect.fn("replay.exportFixture")(function* (
   readonly id: string;
   readonly output: string;
 }) {
-  return yield* writeFixture(options).pipe(Effect.scoped, Effect.provide(clientLayer(options.socket)));
+  return yield* writeFixture(options).pipe(Effect.provide(clientLayer(options.socket)));
 });
 
 const readReport = Effect.fn("replay.readReport")(function* (file: string) {

@@ -65,7 +65,7 @@ const runCancel = Effect.fn("cancel.run")(
     yield* client.CancelRun(request).pipe(Effect.mapError(cancelError));
     yield* Console.log(formatCancelResult(request));
   },
-  (effect, options) => effect.pipe(Effect.scoped, Effect.provide(clientLayer(options.socket))),
+  (effect, options) => effect.pipe(Effect.provide(clientLayer(options.socket))),
 );
 
 const runArgument = Argument.String("run-id").pipe(

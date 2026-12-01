@@ -58,7 +58,6 @@ const runLogin = Effect.fn("login.linear")(
         `Logged in to Linear org "${result.organization}" as ${result.actorUserId}; Connection established.`,
       );
     }).pipe(
-      Effect.scoped,
       Effect.provide(
         Layer.mergeAll(
           clientLayer(options.socket),
@@ -93,7 +92,6 @@ const runSlackLogin = Effect.fn("login.slack")((options: { readonly socket: stri
     }
     yield* Console.log(`Logged in to Slack team "${connection.account}"; Connection established.`);
   }).pipe(
-    Effect.scoped,
     Effect.provide(clientLayer(options.socket)),
     Effect.tapError((error) => Console.error(error instanceof Error ? error.message : String(error))),
   ),
