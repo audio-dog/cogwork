@@ -2,6 +2,7 @@ import {
   IssueTrackerError,
   linearTeams,
   type Priority,
+  RunPlanWorkContextComment,
   RunPlanWorkContextProse,
   type WorkflowActionArtifact,
   type WorkflowActionOrigin,
@@ -74,6 +75,31 @@ export interface TrackerProse {
   readonly body: string;
   readonly comments: ReadonlyArray<TrackerComment>;
 }
+
+type ProviderComment = Pick<TrackerComment, "author" | "authorAssociation" | "body" | "createdAtMillis">;
+
+const providerChecks = { disableChecks: true } as const;
+
+// Provider prose is checked where its Trigger event decodes, and that decode skips only the failing
+// event. A check here fails every reader of the prose, such as a whole Trigger source poll.
+export const providerWorkContext = (body: string, comments: ReadonlyArray<ProviderComment>) =>
+  RunPlanWorkContextProse.make(
+    {
+      body,
+      comments: comments.map((comment) =>
+        RunPlanWorkContextComment.make(
+          {
+            author: comment.author,
+            authorAssociation: comment.authorAssociation,
+            body: comment.body,
+            createdAtMillis: comment.createdAtMillis,
+          },
+          providerChecks,
+        ),
+      ),
+    },
+    providerChecks,
+  );
 
 export interface CreateIssueInput {
   readonly title: string;

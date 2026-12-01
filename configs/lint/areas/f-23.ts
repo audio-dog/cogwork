@@ -10,6 +10,7 @@ export default {
     "packages/claude-code/src/harness-environment.test.ts",
     "packages/claude-code/src/harness-fixtures.ts",
     "packages/claude-code/src/harness-host.test.ts",
+    "packages/claude-code/src/harness-native-arguments.ts",
     "packages/claude-code/src/harness.ts",
     "packages/claude-code/src/model.test.ts",
     "packages/claude-code/src/model.ts",

@@ -5,6 +5,20 @@ import {
   HarnessName,
   RunId,
   RunPlan,
+  RunPlanHarness,
+  RunPlanInstruction,
+  RunPlanMcpServer,
+  RunPlanMessage,
+  RunPlanObservation,
+  RunPlanOperatingInstructions,
+  RunPlanPersistence,
+  RunPlanProjectedName,
+  RunPlanProvenance,
+  RunPlanSandbox,
+  RunPlanWorkContext,
+  RunPlanWorkContextFacts,
+  RunPlanWorkContextProse,
+  RunPlanWorkContextReference,
   SessionId,
   WorkItemId,
 } from "@cogwork/contracts";
@@ -220,14 +234,14 @@ interface RequestOverrides {
 const mcpSelection = (enabled?: boolean) => {
   if (!enabled) return [];
   return [
-    {
+    RunPlanMcpServer.make({
       identity: "local:repo/mcp/linear",
       name: "linear",
       projectedName: "linear",
       endpoint: "https://mcp.example.test/readonly",
       authenticated: true,
       unavailableReason: null,
-    },
+    }),
   ];
 };
 
@@ -247,26 +261,30 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
     plan: RunPlan.make({
       id: RunId.make("run-claude-test"),
       operation,
-      harness: {
+      harness: RunPlanHarness.make({
         name,
         model: overrides.model ?? "sonnet",
         options: typeof overrides.effort === "string" ? { effort: overrides.effort } : {},
         profile,
-      },
+      }),
       instructions: [
-        { kind: "rules", source: "/home/.agents/rules/global.md", content: "global rules" },
-        { kind: "repo", source: "/repo/AGENTS.md", content: "repo rules" },
-        {
+        RunPlanInstruction.make({
+          kind: "rules",
+          source: "/home/.agents/rules/global.md",
+          content: "global rules",
+        }),
+        RunPlanInstruction.make({ kind: "repo", source: "/repo/AGENTS.md", content: "repo rules" }),
+        RunPlanInstruction.make({
           kind: "operating-instructions",
           source: "/operating-instructions/implement-agent/INSTRUCTIONS.md",
           content: "Operating Instructions rules",
-        },
+        }),
       ],
-      operatingInstructions: {
+      operatingInstructions: RunPlanOperatingInstructions.make({
         name: "implement-agent",
         path: "/home/operating-instructions/implement-agent",
         resources: [],
-      },
+      }),
       tools: (overrides.engineTools ?? []).map(({ name }) => name),
       skills: [],
       mcp,
@@ -275,35 +293,34 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
       middleware: ["sandbox"],
       structuredOutput: outputSchema,
       connections: [],
-      messages: [{ role: "user", content: "implement the issue" }],
-      workContext: {
-        reference: { workItem: WorkItemId.make("#153"), url: null },
-        prose: { body: "", comments: [] },
-        facts: {
+      messages: [RunPlanMessage.make({ role: "user", content: "implement the issue" })],
+      workContext: RunPlanWorkContext.make({
+        reference: RunPlanWorkContextReference.make({ workItem: WorkItemId.make("#153"), url: null }),
+        prose: RunPlanWorkContextProse.make({ body: "", comments: [] }),
+        facts: RunPlanWorkContextFacts.make({
           assignees: [],
           openBlockers: 0,
           claim: null,
           priority: "medium",
-        },
-        observation: { generation: 1, observedAtMillis: 1 },
-      },
-      sandbox: {
+        }),
+        observation: RunPlanObservation.make({ generation: 1, observedAtMillis: 1 }),
+      }),
+      sandbox: RunPlanSandbox.make({
         workspace: checkoutPath,
         policy: profile,
         commands: { allow: [], deny: [] },
         connections: [],
-      },
-      persistence: { sessionKind: "opaque-handle" },
-      provenance: {
+      }),
+      persistence: RunPlanPersistence.make({ sessionKind: "opaque-handle" }),
+      provenance: RunPlanProvenance.make({
         resolution: [],
         stamps: [],
-        projectedNames: mcp.map(({ identity, projectedName }) => ({
-          identity,
-          name: projectedName,
-        })),
+        projectedNames: mcp.map(({ identity, projectedName }) =>
+          RunPlanProjectedName.make({ identity, name: projectedName }),
+        ),
         projection: [],
-        observation: { generation: 1, observedAtMillis: 1 },
-      },
+        observation: RunPlanObservation.make({ generation: 1, observedAtMillis: 1 }),
+      }),
     }),
     session: overrides.session === undefined ? freshSession : overrides.session,
     ...(overrides.engineTools ? { engineTools: overrides.engineTools } : {}),

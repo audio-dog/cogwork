@@ -1,13 +1,12 @@
 import * as Context from "effect/Context";
 import * as RpcMiddleware from "effect/rpc/RpcMiddleware";
-import * as Schema from "effect/Schema";
 
 import { makeBrand } from "./base-schemas";
 
 export const PrincipalId = makeBrand("PrincipalId");
 export type PrincipalId = typeof PrincipalId.Type;
 
-export const localOwnerId: PrincipalId = Schema.decodeSync(PrincipalId)("local-owner");
+export const localOwnerId: PrincipalId = PrincipalId.make("local-owner");
 
 export interface PrincipalIdentity {
   readonly id: PrincipalId;

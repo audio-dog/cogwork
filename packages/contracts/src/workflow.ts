@@ -134,7 +134,10 @@ export const WorkflowActionTarget = Schema.TaggedUnion({
 });
 export type WorkflowActionTarget = typeof WorkflowActionTarget.Type;
 
-export class WorkflowActionOrigin extends Schema.Class<WorkflowActionOrigin>("WorkflowActionOrigin")({
+export class WorkflowActionOrigin extends Schema.Class<
+  WorkflowActionOrigin,
+  { readonly brand: unique symbol }
+>("WorkflowActionOrigin")({
   item: WorkItemKey,
   workflow: WorkflowId,
   attempt: RunId,
@@ -142,7 +145,10 @@ export class WorkflowActionOrigin extends Schema.Class<WorkflowActionOrigin>("Wo
   lineage: Lineage,
 }) {}
 
-export class WorkflowActionArtifact extends Schema.Class<WorkflowActionArtifact>("WorkflowActionArtifact")({
+export class WorkflowActionArtifact extends Schema.Class<
+  WorkflowActionArtifact,
+  { readonly brand: unique symbol }
+>("WorkflowActionArtifact")({
   kind: Schema.Literals(["IssueCreated", "PullRequestOpened", "PullRequestUpdated"]),
   workspace: WorkspaceId,
   issue: WorkItemId,
@@ -150,9 +156,10 @@ export class WorkflowActionArtifact extends Schema.Class<WorkflowActionArtifact>
   origin: WorkflowActionOrigin,
 }) {}
 
-export class WorkflowSlackActionArtifact extends Schema.Class<WorkflowSlackActionArtifact>(
-  "WorkflowSlackActionArtifact",
-)({
+export class WorkflowSlackActionArtifact extends Schema.Class<
+  WorkflowSlackActionArtifact,
+  { readonly brand: unique symbol }
+>("WorkflowSlackActionArtifact")({
   team: SlackTeamId,
   channel: SlackChannelId,
   ts: SlackMessageTs,
@@ -181,7 +188,10 @@ export const WorkflowOperationElement = Schema.Struct({
 });
 export type WorkflowOperationElement = typeof WorkflowOperationElement.Type;
 
-export class WorkflowActionPlanStep extends Schema.Class<WorkflowActionPlanStep>("WorkflowActionPlanStep")({
+export class WorkflowActionPlanStep extends Schema.Class<
+  WorkflowActionPlanStep,
+  { readonly brand: unique symbol }
+>("WorkflowActionPlanStep")({
   position: Schema.Natural,
   entry: WorkflowCatalogKey,
   parameters: Schema.Array(WorkflowParameterValue),
@@ -193,7 +203,9 @@ export class WorkflowActionPlanStep extends Schema.Class<WorkflowActionPlanStep>
   artifact: Schema.NullOr(WorkflowActionPlanArtifact),
 }) {}
 
-export class WorkflowActionPlan extends Schema.Class<WorkflowActionPlan>("WorkflowActionPlan")({
+export class WorkflowActionPlan extends Schema.Class<WorkflowActionPlan, { readonly brand: unique symbol }>(
+  "WorkflowActionPlan",
+)({
   item: WorkItemKey,
   workflow: WorkflowId,
   attempt: RunId,
@@ -268,22 +280,22 @@ export const WorkflowAttention = Schema.Struct({
 });
 export type WorkflowAttention = typeof WorkflowAttention.Type;
 
-export class WorkflowTouchpointFailure extends Schema.TaggedError<WorkflowTouchpointFailure>()(
-  "WorkflowTouchpointFailure",
-  {
-    reason: Schema.Literals([
-      "not-found",
-      "stale-attempt",
-      "stale-digest",
-      "not-awaiting-approval",
-      "not-handed-to-you",
-      "invalid-edits",
-      "worktree-blocked",
-      "unavailable",
-    ]),
-    message: TrimmedNonEmptyString,
-  },
-) {}
+export class WorkflowTouchpointFailure extends Schema.TaggedError<
+  WorkflowTouchpointFailure,
+  { readonly brand: unique symbol }
+>()("WorkflowTouchpointFailure", {
+  reason: Schema.Literals([
+    "not-found",
+    "stale-attempt",
+    "stale-digest",
+    "not-awaiting-approval",
+    "not-handed-to-you",
+    "invalid-edits",
+    "worktree-blocked",
+    "unavailable",
+  ]),
+  message: TrimmedNonEmptyString,
+}) {}
 
 export const WorkflowTransition = Schema.Struct({
   when: Schema.Array(WorkflowTransitionAnswer),

@@ -1,5 +1,10 @@
 import { ndJsonStream, RequestError } from "@agentclientprotocol/sdk";
-import { AgUiEvent, type HarnessName, type ModelOptionSelections } from "@cogwork/contracts";
+import {
+  AgUiEvent,
+  HarnessCatalogChoice,
+  type HarnessName,
+  type ModelOptionSelections,
+} from "@cogwork/contracts";
 import { ExternalHarnessRuntime, ExternalHarnessSandbox, Harness, HarnessBridge } from "@cogwork/engine";
 import {
   type AcpCompatibleTextAdapter,
@@ -328,7 +333,7 @@ type CursorOpenTransport = Effect.Success<ReturnType<typeof openCursorTransport>
 type CursorAdapter = AcpCompatibleTextAdapter<CursorModel, CursorModelOptions>;
 
 const generatedCatalog = {
-  models: cursorCatalog.models,
+  models: cursorCatalog.models.map((model) => HarnessCatalogChoice.make(model)),
   generatedAgainst: cursorCatalog.generatedAgainst,
   rawModelIds: cursorCatalog.rawModelIds,
   rawModelSelections: cursorCatalog.rawModelSelections,
