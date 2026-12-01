@@ -1,0 +1,27 @@
+apps/cli/src/granola-login.test.ts
+  s_0443ba1fcc703b::t_5623330d586a22 13,18,23
+apps/cli/src/granola-login.ts
+  s_0443ba1fcc703b::t_7eeda14a4b70eb 2,10-11,18-33,37-38
+apps/cli/src/mcp-oauth-fixtures.ts
+  s_0443ba1fcc703b::t_a3174b7c6c4ed2 1-123
+apps/cli/src/mcp-oauth-login.test.ts
+  s_0443ba1fcc703b::t_958acb6ba393ba 1-47
+apps/cli/src/mcp-oauth-login.ts
+  s_0443ba1fcc703b::t_7e052336d512ce 1-218
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f9b0d0122762afecfd7d8f2aecdb4809e39ffa26",
+  "prompts": {},
+  "sessions": {
+    "s_0443ba1fcc703b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f09a99e9-2865-471a-a15d-5b0e2e10670a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
