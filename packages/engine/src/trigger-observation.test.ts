@@ -136,7 +136,7 @@ describe("TriggerObservation", () => {
         cases,
         ({ cause, expected }) =>
           observeLineage(cause).pipe(Effect.map((lineage) => assert.deepStrictEqual(lineage, expected))),
-        { discard: true },
+        { concurrency: 1, discard: true },
       );
     }).pipe(Effect.scoped),
   );
