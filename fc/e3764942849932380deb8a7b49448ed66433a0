@@ -1,0 +1,25 @@
+packages/engine/src/external-harness-runtime-fixtures.ts
+  s_e13863fc5ecb44::t_a5a9778945f353 1-9,264
+packages/engine/src/provider-runner.ts
+  s_e13863fc5ecb44::t_c972d9c9a56e38 1-8,191
+packages/engine/src/testing/engine-test-layer.ts
+  s_e13863fc5ecb44::t_1e69c1a2178406 1,36
+packages/engine/src/workflow-machine-readiness.test.ts
+  s_e13863fc5ecb44::t_c682ac91f69d40 5,133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fce3764942849932380deb8a7b49448ed66433a0",
+  "prompts": {},
+  "sessions": {
+    "s_e13863fc5ecb44": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "0870410d-61c6-4683-a95b-0a5482adfac0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
