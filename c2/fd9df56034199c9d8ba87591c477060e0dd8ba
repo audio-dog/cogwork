@@ -1,0 +1,45 @@
+apps/desktop/src/main/desktop-notifications.ts
+  s_8f22561e810f43::t_817495cf51b582 1,34,175
+apps/desktop/src/main/ipc-fixtures.ts
+  s_bfbeee77de7834::t_8c5174f38dd3b8 8,50-52
+apps/desktop/src/main/ipc-profiling.test.ts
+  s_8f22561e810f43::t_3f1f881c93af08 1,182,193,214,216,239,243,266
+configs/lint/areas/c-13.ts
+  s_8f22561e810f43::t_7a8cbb68ddfa43 19-20
+packages/engine/src/github/provider.ts
+  s_8f22561e810f43::t_f4087009d49569 41,413
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_8f22561e810f43::t_00766db6e3fd16 152-155,481
+packages/engine/src/github/trigger-source-comments.test.ts
+  s_8f22561e810f43::t_3fde8299f4a184 11,135
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_8f22561e810f43::t_5e222d5cbb08dc 10,28,83
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  s_8f22561e810f43::t_dac1a4842fb27c 13,32,62,91,131,181,248,310,354,379
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_8f22561e810f43::t_86a2676a2e14db 15,81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c2fd9df56034199c9d8ba87591c477060e0dd8ba",
+  "prompts": {},
+  "sessions": {
+    "s_8f22561e810f43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a005f29c951f1ce9f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_bfbeee77de7834": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "000d3113-ee7e-4187-b23a-49321f98401e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
