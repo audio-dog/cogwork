@@ -1,10 +1,7 @@
 import * as Context from "effect/Context";
 import * as RpcMiddleware from "effect/rpc/RpcMiddleware";
 
-import { makeBrand } from "./base-schemas";
-
-export const PrincipalId = makeBrand("PrincipalId");
-export type PrincipalId = typeof PrincipalId.Type;
+import { PrincipalId } from "./base-schemas";
 
 export const localOwnerId: PrincipalId = PrincipalId.make("local-owner");
 
