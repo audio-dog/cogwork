@@ -39,6 +39,7 @@ import {
 } from "./source-control";
 import { engineTestLayer } from "./testing/engine-test-layer";
 import { LogProbe } from "./testing/log-probe";
+import { toolGateTestLayer } from "./tool-gate-fixtures";
 import { TriggerObservation } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { processedRevisions } from "./trigger-observation-fixtures";
@@ -161,6 +162,7 @@ export const requirements = Layer.mergeAll(
   workflowArtifactStoreLayer,
   runControlLayer,
   CredentialStore.layerEnv,
+  toolGateTestLayer,
   NodeServices.layer,
   FetchHttpClient.layer,
   Layer.mock(SlackWrite, {

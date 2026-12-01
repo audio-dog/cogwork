@@ -46,7 +46,12 @@ describe("pluginMcpServers", () => {
       expected: { servers: [], dropped: ["Missing key at tools"] },
     },
   ])("$name", ({ contribution, settings, expected }) => {
-    const { servers, resolution } = pluginMcpServers({ contributions: [contribution], settings, workspace });
+    const { servers, resolution } = pluginMcpServers({
+      contributions: [contribution],
+      settings,
+      workspace,
+      gateEndpoint: "http://127.0.0.1:4100/mcp",
+    });
 
     assert.deepStrictEqual(
       {

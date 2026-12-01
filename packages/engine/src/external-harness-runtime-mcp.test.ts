@@ -277,7 +277,7 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
     );
 
     it.effect(
-      "launches without a credential for a Plugin MCP server that waits on the Tool gate, and does not project it",
+      "launches without a credential for an MCP server the Run Plan marks unavailable, and does not project it",
       () =>
         Effect.gen(function* () {
           const probe = new ControlledProbe();
@@ -291,7 +291,7 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
                 projectedName: "linear",
                 endpoint: "https://mcp.linear.app/mcp",
                 authenticated: true,
-                unavailableReason: "Tool gate pending",
+                unavailableReason: "its required Connection is not ready",
               }),
             ],
           });

@@ -36,6 +36,7 @@ import { RunLedger } from "./run-ledger";
 import { HarnessPreflight } from "./run-plan-resolution";
 import { make as makeRunPreparation, type RunPreparationInput } from "./run-preparation";
 import { engineTestLayer } from "./testing/engine-test-layer";
+import { ToolGate } from "./tool-gate";
 import { TriggerAdmission } from "./trigger-observation-admission";
 import { memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
 import { WorktreeManager } from "./worktree";
@@ -180,6 +181,7 @@ const testLayer = (handbacks: ReadonlyArray<HandbackRecord>) =>
         ),
     }),
     Layer.mock(PluginManager, { contributions: () => Effect.succeed([]) }),
+    Layer.mock(ToolGate, { endpoint: "http://127.0.0.1:4100/mcp" }),
     Layer.mock(ContextAssembler, {
       assemble: () =>
         Effect.succeed({

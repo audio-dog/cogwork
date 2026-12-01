@@ -38,6 +38,7 @@ import {
 } from "./run-plan-resolution";
 import { CheckoutRefused, make as makeRunPreparation, selectedWorkspaceIds } from "./run-preparation";
 import { RunRecorder } from "./run-recorder";
+import { ToolGate } from "./tool-gate";
 import { TriggerObservation } from "./trigger-observation";
 import { runWorkItemOf, runWorkspaceOf, type TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
@@ -80,6 +81,7 @@ export const make = Effect.gen(function* () {
   const observationStore = yield* TriggerObservationStore;
   const triggerObservation = yield* TriggerObservation;
   const runControl = yield* RunControl;
+  const toolGate = yield* ToolGate;
   const { executionContext, pullRequestBuildInput } = yield* makeWorkflowRunExecutionContext();
   const {
     previousRefusals,
@@ -281,11 +283,12 @@ export const make = Effect.gen(function* () {
     const runWorktree = runOwnsWorktree ? { workspace, path: prepared.checkout.path } : null;
     const engineTools = yield* runEngineTools(toolNeeds, toolWorkspaces, runWorktree);
     const harnessStarted = yield* Ref.make(false);
+    const gateTokens = yield* toolGate.open(plan.harness.profile, prepared.mcp.gated);
     const eventsExit = yield* harness
       .run({
         plan,
         session: prepared.session,
-        mcpCredentials: new Map(),
+        mcpCredentials: gateTokens,
         access: access.success,
         engineTools: engineTools.tools,
       })

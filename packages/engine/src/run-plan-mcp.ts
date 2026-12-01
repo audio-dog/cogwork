@@ -16,6 +16,8 @@ import {
 import * as Arr from "effect/Array";
 import * as Result from "effect/Result";
 
+import type { GatedMcpServer } from "./tool-gate";
+
 interface McpServerSetting {
   readonly contribution: Pick<FileContribution, "id" | "authority">;
   readonly settings: ReadonlyArray<ContributionSettingRow>;
@@ -30,8 +32,6 @@ export const mcpServerSwitchedOn = ({ contribution, settings, workspace }: McpSe
     ),
   ) ?? defaultContributionEnabled(contribution.authority);
 
-const toolGatePending = "Tool gate pending";
-
 const readyServer = (server: PluginMcpServer | undefined) =>
   server?.credentialAvailable ? Result.succeed(server) : Result.fail("its required Connection is not ready");
 
@@ -40,23 +40,31 @@ const readinessOf = PluginContributionLoad.match({
   Failed: ({ reason }) => Result.fail(reason),
 });
 
-const memberOf = (contribution: PluginContribution, server: PluginMcpServer) =>
+const memberOf = (contribution: PluginContribution, gateEndpoint: string) =>
   RunPlanMcpServer.make({
     identity: contribution.id,
     name: contribution.localName,
     projectedName: contribution.localName,
-    endpoint: server.endpoint,
-    authenticated: server.secretEnv !== null || server.connectionId !== undefined,
-    unavailableReason: toolGatePending,
+    endpoint: gateEndpoint,
+    authenticated: true,
+    unavailableReason: null,
   });
+
+const gatedServerOf = (contribution: PluginContribution, server: PluginMcpServer): GatedMcpServer => ({
+  identity: contribution.id,
+  endpoint: server.endpoint,
+  tools: server.tools,
+  connectionId: server.connectionId ?? null,
+});
 
 interface PluginMcpInput {
   readonly contributions: ReadonlyArray<PluginContribution>;
   readonly settings: ReadonlyArray<ContributionSettingRow>;
   readonly workspace: WorkspaceId;
+  readonly gateEndpoint: string;
 }
 
-export const pluginMcpServers = ({ contributions, settings, workspace }: PluginMcpInput) => {
+export const pluginMcpServers = ({ contributions, settings, workspace, gateEndpoint }: PluginMcpInput) => {
   const candidates = contributions.filter(
     (contribution) =>
       contribution.kind === "mcp-server" && mcpServerSwitchedOn({ contribution, settings, workspace }),
@@ -69,7 +77,12 @@ export const pluginMcpServers = ({ contributions, settings, workspace }: PluginM
       value: contribution.id,
     });
     return Result.match(readinessOf(contribution.load), {
-      onSuccess: (server) => Result.succeed({ candidate, member: memberOf(contribution, server) }),
+      onSuccess: (server) =>
+        Result.succeed({
+          candidate,
+          member: memberOf(contribution, gateEndpoint),
+          gated: gatedServerOf(contribution, server),
+        }),
       onFailure: (reason) => Result.fail(RunPlanDroppedCandidate.make({ candidate, reason })),
     });
   });
@@ -83,6 +96,7 @@ export const pluginMcpServers = ({ contributions, settings, workspace }: PluginM
   });
   return {
     servers: admitted.map(({ member }) => member),
+    gated: admitted.map(({ gated }) => gated),
     resolution: candidates.length === 0 ? [] : [trace],
   };
 };

@@ -25,6 +25,7 @@ import { Git, type GitService } from "./git";
 import { fullHarnessExecution, type HarnessRunner } from "./harness";
 import { PerformanceHealthSource } from "./performance-health-source";
 import * as RunLedger from "./run-ledger";
+import { inMemoryGateServer } from "./tool-gate-fixtures";
 import { WorktreeManager, type WorktreeManagerService } from "./worktree";
 
 export const harnessName = HarnessName.make("scripted");
@@ -244,6 +245,7 @@ function makeFixture() {
       clientLayer,
       serverLayer: Daemon.serverLayer({
         transport,
+        toolGateServer: inMemoryGateServer,
         credentials: credentialsLayer,
         contextAssembler: contextAssemblerLayer,
         runLedger: RunLedger.layerMemoryCore,
