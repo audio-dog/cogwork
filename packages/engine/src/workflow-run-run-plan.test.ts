@@ -28,6 +28,7 @@ import {
   linearBearer,
   linearConnection,
   linearGatedServer,
+  VendorCalls,
 } from "./tool-gate-fixtures";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { make as makeNotifications } from "./workflow-notification";
@@ -260,6 +261,9 @@ describe("WorkflowRun", () => {
               (credential) => Redacted.value(credential) === linearBearer,
             ),
             reply: call?.reply,
+            vendorAuthorization: (yield* Ref.get(yield* VendorCalls)).map(
+              ({ authorization }) => authorization,
+            ),
             afterRunStatus: afterRun?.status,
           },
           {
@@ -271,6 +275,7 @@ describe("WorkflowRun", () => {
               id: 7,
               result: { content: [{ type: "text", text: "vendor ran get_issue" }] },
             },
+            vendorAuthorization: [`Bearer ${linearBearer}`],
             afterRunStatus: 401,
           },
         );

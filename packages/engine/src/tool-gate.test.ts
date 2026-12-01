@@ -5,15 +5,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
 import { ToolGate } from "./tool-gate";
-import {
-  callGate,
-  linearBearer,
-  linearGatedServer,
-  toolGateTestLayer,
-  VendorCalls,
-} from "./tool-gate-fixtures";
-
-const testLayer = toolGateTestLayer;
+import { callGate, linearGatedServer, toolGateTestLayer, VendorCalls } from "./tool-gate-fixtures";
 
 const callTool = (name: string) => ({
   jsonrpc: "2.0",
@@ -22,7 +14,7 @@ const callTool = (name: string) => ({
   params: { name, arguments: {} },
 });
 
-const decodeListedNames = Schema.decodeUnknownSync(
+const decodeListedNames = Schema.decodeUnknownEffect(
   Schema.Struct({ result: Schema.Struct({ tools: Schema.Array(Schema.Struct({ name: Schema.String })) }) }),
 );
 
@@ -43,46 +35,32 @@ describe("ToolGate", () => {
 
       const reply = yield* call({ jsonrpc: "2.0", id: 1, method: "tools/list" });
 
+      const { result } = yield* decodeListedNames(reply.body);
+
       assert.deepStrictEqual(
-        decodeListedNames(reply.body).result.tools.map(({ name }) => name),
+        result.tools.map(({ name }) => name),
         listed,
       );
-    }).pipe(Effect.provide(testLayer)),
+    }).pipe(Effect.provide(toolGateTestLayer)),
   );
 
-  it.effect("refuses a Tool the file does not allow and calls an allowed one with the vendor bearer", () =>
+  it.effect("refuses a Tool the file does not allow for the Run, and never calls the vendor for it", () =>
     Effect.gen(function* () {
       const call = yield* openLinear("read-only");
 
       const refused = yield* Effect.forEach(["delete_issue", "save_issue"], (name) => call(callTool(name)));
-      const allowed = yield* call(callTool("get_issue"));
 
       assert.deepStrictEqual(
-        {
-          refused: refused.map(({ body }) => body),
-          allowed: allowed.body,
-          vendorCalls: yield* Ref.get(yield* VendorCalls),
-        },
+        { refused: refused.map(({ body }) => body), vendorCalls: yield* Ref.get(yield* VendorCalls) },
         {
           refused: ["delete_issue", "save_issue"].map((name) => ({
             jsonrpc: "2.0",
             id: `call-${name}`,
             error: { code: -32602, message: "The Tool gate does not allow this Tool for the Run" },
           })),
-          allowed: {
-            jsonrpc: "2.0",
-            id: "call-get_issue",
-            result: { content: [{ type: "text", text: "vendor ran get_issue" }] },
-          },
-          vendorCalls: [
-            {
-              authorization: `Bearer ${linearBearer}`,
-              method: "tools/call",
-              params: { name: "get_issue" },
-            },
-          ],
+          vendorCalls: [],
         },
       );
-    }).pipe(Effect.provide(testLayer)),
+    }).pipe(Effect.provide(toolGateTestLayer)),
   );
 });

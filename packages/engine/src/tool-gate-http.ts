@@ -38,16 +38,18 @@ const GateMessage = Schema.Struct({
   params: Schema.optionalKey(Schema.Unknown),
 });
 type GateMessage = typeof GateMessage.Type;
-const VendorReply = Schema.StructWithRest(
-  Schema.Struct({ id: JsonRpcId, result: Schema.optionalKey(JsonObject) }),
-  [JsonObject],
-);
+const VendorReply = Schema.Union([
+  Schema.StructWithRest(Schema.Struct({ id: JsonRpcId, result: JsonObject }), [JsonObject]),
+  Schema.StructWithRest(Schema.Struct({ id: JsonRpcId, error: Schema.Unknown }), [JsonObject]),
+]);
 type VendorReply = typeof VendorReply.Type;
 
 const decodeGateMessage = Schema.decodeUnknownOption(Schema.fromJsonString(GateMessage));
 const decodeVendorReply = Schema.decodeUnknownOption(Schema.fromJsonString(VendorReply));
 const decodeNamed = Schema.decodeUnknownOption(Schema.Struct({ name: Schema.String }));
-const decodeToolList = Schema.decodeUnknownOption(Schema.Struct({ tools: Schema.Array(Schema.Unknown) }));
+const decodeToolList = Schema.decodeUnknownOption(
+  Schema.StructWithRest(Schema.Struct({ tools: Schema.Array(Schema.Unknown) }), [JsonObject]),
+);
 
 const isAllowed = (tools: ReadonlySet<string>) => (value: unknown) =>
   Option.exists(decodeNamed(value), ({ name }) => tools.has(name));
@@ -72,7 +74,7 @@ const refusals = [
 const listedToolsOnly = (reply: VendorReply, tools: ReadonlySet<string>) => {
   const listed = decodeToolList(reply.result);
   if (Option.isNone(listed)) return reply;
-  return { ...reply, result: { ...reply.result, tools: listed.value.tools.filter(isAllowed(tools)) } };
+  return { ...reply, result: { ...listed.value, tools: listed.value.tools.filter(isAllowed(tools)) } };
 };
 
 const passedHeaders = (headers: Headers.Headers) =>
@@ -84,12 +86,12 @@ const passedHeaders = (headers: Headers.Headers) =>
 
 const vendorRequest = (
   endpoint: string,
-  body: string,
+  message: GateMessage,
   headers: Headers.Headers,
   bearer: Redacted.Redacted<string> | null,
 ) => {
   const request = HttpClientRequest.post(endpoint).pipe(
-    HttpClientRequest.bodyText(body, "application/json"),
+    HttpClientRequest.bodyJsonUnsafe(message),
     HttpClientRequest.setHeaders({
       accept: "application/json, text/event-stream",
       ...passedHeaders(headers),
@@ -112,12 +114,10 @@ const forward = Effect.fn("ToolGate.forward")(function* (
   client: HttpClient.HttpClient,
   registration: GateRegistration,
   message: GateMessage,
-  request: { readonly body: string; readonly headers: Headers.Headers },
+  headers: Headers.Headers,
 ) {
   const bearer = yield* registration.bearer;
-  const response = yield* client.execute(
-    vendorRequest(registration.endpoint, request.body, request.headers, bearer),
-  );
+  const response = yield* client.execute(vendorRequest(registration.endpoint, message, headers, bearer));
   if (message.id === undefined) return HttpServerResponse.empty({ status: 202 });
   if (response.status >= 300)
     return HttpServerResponse.text(yield* response.text, { status: response.status });
@@ -148,13 +148,12 @@ export const gateHandler = (
       return HttpServerResponse.empty({ status: 405, headers: { allow: "POST" } });
     const registration = yield* registrationFor(tokenOf(request.headers));
     if (!registration) return HttpServerResponse.empty({ status: 401 });
-    const body = yield* request.text;
-    const message = decodeGateMessage(body);
+    const message = decodeGateMessage(yield* request.text);
     if (Option.isNone(message))
       return rpcError(undefined, -32700, "The Tool gate could not parse the request");
     const refusal = refusals.find(({ refuses }) => refuses(message.value, registration.tools));
     if (refusal) return rpcError(message.value.id, refusal.code, refusal.reason);
-    return yield* forward(client, registration, message.value, { body, headers: request.headers }).pipe(
+    return yield* forward(client, registration, message.value, request.headers).pipe(
       Effect.timeout(vendorCallDeadline),
     );
   }).pipe(

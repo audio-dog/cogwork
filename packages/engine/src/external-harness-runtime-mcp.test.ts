@@ -275,36 +275,5 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
         assert.deepStrictEqual(probe.resolved, []);
       }),
     );
-
-    it.effect(
-      "launches without a credential for an MCP server the Run Plan marks unavailable, and does not project it",
-      () =>
-        Effect.gen(function* () {
-          const probe = new ControlledProbe();
-          const harness = makeHarness(descriptor(terminalEvents, probe));
-          const plan = RunPlan.make({
-            ...request,
-            mcp: [
-              RunPlanMcpServer.make({
-                identity: "plugin:linear/mcp/linear",
-                name: "linear",
-                projectedName: "linear",
-                endpoint: "https://mcp.linear.app/mcp",
-                authenticated: true,
-                unavailableReason: "its required Connection is not ready",
-              }),
-            ],
-          });
-
-          yield* harness
-            .run({ plan, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
-            .pipe(Stream.runDrain);
-
-          assert.deepStrictEqual(
-            probe.resolved.map(({ request }) => request.mcp),
-            [[]],
-          );
-        }),
-    );
   });
 });

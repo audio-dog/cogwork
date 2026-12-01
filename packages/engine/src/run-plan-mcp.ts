@@ -32,8 +32,21 @@ export const mcpServerSwitchedOn = ({ contribution, settings, workspace }: McpSe
     ),
   ) ?? defaultContributionEnabled(contribution.authority);
 
-const readyServer = (server: PluginMcpServer | undefined) =>
-  server?.credentialAvailable ? Result.succeed(server) : Result.fail("its required Connection is not ready");
+const connectionNotReady = "its required Connection is not ready";
+
+const unreadyReasons = [
+  { applies: (server: PluginMcpServer) => !server.credentialAvailable, reason: connectionNotReady },
+  {
+    applies: (server: PluginMcpServer) => server.secretEnv !== null && server.connectionId === undefined,
+    reason: "its file names a secret, and the Tool gate resolves a bearer only from a Connection",
+  },
+];
+
+const readyServer = (server: PluginMcpServer | undefined) => {
+  if (!server) return Result.fail(connectionNotReady);
+  const unready = unreadyReasons.find(({ applies }) => applies(server));
+  return unready ? Result.fail(unready.reason) : Result.succeed(server);
+};
 
 const readinessOf = PluginContributionLoad.match({
   Loaded: ({ mcpServer }) => readyServer(mcpServer),

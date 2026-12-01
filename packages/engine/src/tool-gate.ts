@@ -87,8 +87,9 @@ export const make = Effect.gen(function* () {
 
   return ToolGate.of({
     endpoint: yield* loopbackEndpoint(server.address),
-    open: (profile, servers) =>
-      Effect.map(Effect.forEach(servers, grant(profile)), (entries) => new Map(entries)),
+    open: Effect.fn("ToolGate.open")(function* (profile, servers) {
+      return new Map(yield* Effect.forEach(servers, grant(profile)));
+    }),
   });
 });
 

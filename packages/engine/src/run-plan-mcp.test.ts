@@ -15,7 +15,7 @@ const linearServer = (load: PluginContribution["load"]): PluginContribution => (
   load,
 });
 
-const ready = linearServer({
+const secretWithoutConnection = linearServer({
   _tag: "Loaded",
   mcpServer: {
     endpoint: "https://mcp.linear.app/mcp",
@@ -35,9 +35,18 @@ describe("pluginMcpServers", () => {
   it.each([
     {
       name: "keeps out a server that its setting switches off",
-      contribution: ready,
+      contribution: secretWithoutConnection,
       settings: [switchedOff],
       expected: { servers: [], dropped: [] },
+    },
+    {
+      name: "keeps out a server whose file names a secret but has no Connection for the Tool gate",
+      contribution: secretWithoutConnection,
+      settings: [],
+      expected: {
+        servers: [],
+        dropped: ["its file names a secret, and the Tool gate resolves a bearer only from a Connection"],
+      },
     },
     {
       name: "keeps out a server whose file did not load, with the load reason",

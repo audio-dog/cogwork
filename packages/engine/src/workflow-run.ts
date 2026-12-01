@@ -283,24 +283,28 @@ export const make = Effect.gen(function* () {
     const runWorktree = runOwnsWorktree ? { workspace, path: prepared.checkout.path } : null;
     const engineTools = yield* runEngineTools(toolNeeds, toolWorkspaces, runWorktree);
     const harnessStarted = yield* Ref.make(false);
-    const gateTokens = yield* toolGate.open(plan.harness.profile, prepared.mcp.gated);
-    const eventsExit = yield* harness
-      .run({
-        plan,
-        session: prepared.session,
-        mcpCredentials: gateTokens,
-        access: access.success,
-        engineTools: engineTools.tools,
-      })
-      .pipe(
-        Stream.tap((event) =>
-          recorder.record(run, event).pipe(Effect.andThen(Ref.set(harnessStarted, true))),
-        ),
-        Stream.filter(agUiIsStructuredOutputComplete),
-        Stream.runLast,
-        Effect.timeout(defaultRunBudget(operation.permissionProfile)),
-        Effect.exit,
-      );
+    const eventsExit = yield* toolGate.open(plan.harness.profile, prepared.mcp.gated).pipe(
+      Effect.flatMap((gateTokens) =>
+        harness
+          .run({
+            plan,
+            session: prepared.session,
+            mcpCredentials: gateTokens,
+            access: access.success,
+            engineTools: engineTools.tools,
+          })
+          .pipe(
+            Stream.tap((event) =>
+              recorder.record(run, event).pipe(Effect.andThen(Ref.set(harnessStarted, true))),
+            ),
+            Stream.filter(agUiIsStructuredOutputComplete),
+            Stream.runLast,
+          ),
+      ),
+      Effect.scoped,
+      Effect.timeout(defaultRunBudget(operation.permissionProfile)),
+      Effect.exit,
+    );
     if (Exit.isFailure(eventsExit)) {
       yield* recorder.record(run, failedTerminal);
       const precondition = (yield* Ref.get(harnessStarted)) ? null : retryableLaunchFailure(eventsExit.cause);

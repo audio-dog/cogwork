@@ -13,6 +13,7 @@ import type * as HttpServerResponse from "effect/http/HttpServerResponse";
 import * as Layer from "effect/Layer";
 import * as MutableRef from "effect/MutableRef";
 import * as NetAddress from "effect/net/NetAddress";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
@@ -47,7 +48,7 @@ const JsonRpcId = Schema.Union([Schema.String, Schema.Finite]);
 const decodeVendorMessage = Schema.decodeUnknownSync(
   Schema.fromJsonString(
     Schema.Struct({
-      id: Schema.optionalKey(JsonRpcId),
+      id: JsonRpcId,
       method: Schema.String,
       params: Schema.optionalKey(Schema.Struct({ name: Schema.String })),
     }),
@@ -68,7 +69,6 @@ const sseReply = (id: string | number, result: unknown) =>
 const vendorResponse = (request: HttpClientRequest.HttpClientRequest) => {
   const body = request.body._tag === "Uint8Array" ? new TextDecoder().decode(request.body.body) : "";
   const message = decodeVendorMessage(body);
-  if (message.id === undefined) return { message, response: new Response(null, { status: 202 }) };
   const result = vendorResult(message.method, message.params?.name);
   const response =
     message.method === "tools/call"
@@ -160,7 +160,7 @@ export const toolGateTestLayer = toolGateLayer.pipe(
   Layer.provide(linearConnectionStore),
 );
 
-const decodeJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown));
+const decodeJson = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unknown));
 
 export const callGate = Effect.fn("ToolGateTest.callGate")(function* (
   endpoint: string,
@@ -173,5 +173,5 @@ export const callGate = Effect.fn("ToolGateTest.callGate")(function* (
     token === null ? request : HttpClientRequest.bearerToken(request, token),
   );
   const text = yield* response.text;
-  return { status: response.status, body: text === "" ? null : decodeJson(text) };
+  return { status: response.status, body: Option.getOrElse(decodeJson(text), () => text) };
 });
