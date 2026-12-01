@@ -47,6 +47,7 @@ describe("sqlite RunLedger", () => {
         const statuses = yield* Effect.forEach(
           ["interrupt-stale", "interrupt-running", "interrupt-done"],
           (id) => Effect.map(ledger.getRun(runId(id)), (run) => [run?.status, run?.endedAtMillis]),
+          { concurrency: 1 },
         );
         assert.deepStrictEqual(statuses, [
           ["running", null],
@@ -70,8 +71,10 @@ describe("sqlite RunLedger", () => {
 
         yield* ledger.interruptRunningBefore(4000, 5000);
 
-        const statuses = yield* Effect.forEach(["before-orphan", "before-fresh", "before-done"], (id) =>
-          Effect.map(ledger.getRun(runId(id)), (run) => [run?.status, run?.endedAtMillis]),
+        const statuses = yield* Effect.forEach(
+          ["before-orphan", "before-fresh", "before-done"],
+          (id) => Effect.map(ledger.getRun(runId(id)), (run) => [run?.status, run?.endedAtMillis]),
+          { concurrency: 1 },
         );
         assert.deepStrictEqual(statuses, [
           ["interrupted", 5000],

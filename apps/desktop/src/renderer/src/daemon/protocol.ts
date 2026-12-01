@@ -89,7 +89,10 @@ export const makeProtocolIpc = (bridge: DaemonRpcBridge) =>
       );
 
       const broadcast = (response: FromServerEncoded) =>
-        Effect.forEach(clientIds, (clientId) => writeResponse(clientId, response), { discard: true });
+        Effect.forEach(clientIds, (clientId) => writeResponse(clientId, response), {
+          concurrency: 1,
+          discard: true,
+        });
 
       const routeResponse = (response: FromServerEncoded) => {
         if (response._tag === "Pong") return Effect.void;
@@ -105,7 +108,9 @@ export const makeProtocolIpc = (bridge: DaemonRpcBridge) =>
           try: () => conn.parser.decode(frame) as ReadonlyArray<FromServerEncoded>,
           catch: (defect) => defectError("Error decoding daemon message", defect),
         }).pipe(
-          Effect.flatMap((responses) => Effect.forEach(responses, routeResponse, { discard: true })),
+          Effect.flatMap((responses) =>
+            Effect.forEach(responses, routeResponse, { concurrency: 1, discard: true }),
+          ),
           Effect.catchTag("RpcClientError", (error) => broadcast({ _tag: "ClientProtocolError", error })),
         );
 

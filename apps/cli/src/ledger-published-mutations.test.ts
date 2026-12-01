@@ -85,7 +85,7 @@ describe("published sqlite RunLedger mutations", () => {
               data: '{"delta":"x"}',
               atMillis: 1001 + seq,
             }),
-          { discard: true },
+          { discard: true, concurrency: 1 },
         );
         const mutationStart = (yield* Ref.get(statements)).length;
 
