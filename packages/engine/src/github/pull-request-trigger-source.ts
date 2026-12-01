@@ -23,11 +23,12 @@ import {
   workspaceOptionReader,
   workspaceSubscriptions,
 } from "../provider-trigger-source";
-import type {
-  TriggerEvent,
-  TriggerHealthReport,
-  TriggerSource,
-  TriggerSubscription,
+import {
+  healthMessageOf,
+  type TriggerEvent,
+  type TriggerHealthReport,
+  type TriggerSource,
+  type TriggerSubscription,
 } from "../trigger-source";
 import {
   type GitHubClientService,
@@ -452,7 +453,7 @@ const read = Effect.fn("GitHubPullRequestTriggerSource.read")(function* (
     ),
   );
   const failures = reads.flatMap(({ failures }) => failures);
-  yield* reportHealth?.(failures.length === 0 ? null : failures.join("; ")) ?? Effect.void;
+  yield* reportHealth?.(healthMessageOf(failures)) ?? Effect.void;
   return {
     events: reads.flatMap(({ events }) => events),
     cursors: new Map([

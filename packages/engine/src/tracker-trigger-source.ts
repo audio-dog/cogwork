@@ -40,6 +40,7 @@ import {
   workspaceSubscriptions,
 } from "./provider-trigger-source";
 import {
+  healthMessageOf,
   Recheck,
   type TriggerEvent,
   type TriggerHealthReport,
@@ -352,7 +353,7 @@ export const makeTrackerTriggerSource = (
       { concurrency: 1 },
     );
     const failures = [...new Set(reads.flatMap(({ failures }) => failures))];
-    yield* reportHealth?.(failures.length === 0 ? null : failures.join("; ")) ?? Effect.void;
+    yield* reportHealth?.(healthMessageOf(failures)) ?? Effect.void;
     return {
       events: reads.flatMap(({ events }) => events),
       cursors: new Map([

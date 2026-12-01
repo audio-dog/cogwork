@@ -108,7 +108,7 @@ describe("GitHub Trigger sources", () => {
     );
   });
 
-  it.effect("skips a failed GitHub issue read and admits the unchanged issue on the next poll", () => {
+  it.effect("reads a failed GitHub issue again and admits the unchanged issue on the next poll", () => {
     const changedOnce = vi
       .fn<GitHubClientService["listIssues"]>(() => Effect.succeed([]))
       .mockReturnValueOnce(Effect.succeed([issue(1), issue(2)]));

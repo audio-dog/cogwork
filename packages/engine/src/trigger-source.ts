@@ -102,6 +102,9 @@ export interface TriggerReadPort {
 
 export type TriggerHealthReport = (message: string | null) => Effect.Effect<void>;
 
+export const healthMessageOf = (failures: ReadonlyArray<string>) =>
+  failures.length === 0 ? null : failures.join("; ");
+
 export class SourceFailure extends Schema.TaggedError<SourceFailure, { readonly brand: unique symbol }>()(
   "SourceFailure",
   {
@@ -147,19 +150,6 @@ export const Recheck = Data.taggedEnum<Recheck>();
 export const ownsEntry = (source: TriggerSource, entry: WorkflowCatalogKey) =>
   source.entries.some(({ key }) => key === entry);
 
-const memberHealthReports = (report: TriggerHealthReport | undefined, members: number) => {
-  if (report === undefined) return (_member: number) => undefined;
-  const messages = Ref.makeUnsafe<ReadonlyArray<string | null>>(Array.from({ length: members }, () => null));
-  return (member: number): TriggerHealthReport =>
-    (message) =>
-      Ref.updateAndGet(messages, (current) => current.with(member, message)).pipe(
-        Effect.flatMap((current) => {
-          const failing = current.filter((entry) => entry !== null);
-          return report(failing.length === 0 ? null : failing.join("; "));
-        }),
-      );
-};
-
 export const combineTriggerSources = (sources: ReadonlyArray<TriggerSource>) =>
   [...Map.groupBy(sources, ({ id }) => id)].map(
     ([id, grouped]) =>
@@ -178,7 +168,16 @@ export const combineTriggerSources = (sources: ReadonlyArray<TriggerSource>) =>
               subscriptions: subscriptions.filter(({ entry }) => ownsEntry(source, entry)),
             }))
             .filter(({ subscriptions: selected }) => selected.length > 0);
-          const reportFor = memberHealthReports(reportHealth, members.length);
+          const messages = Ref.makeUnsafe(members.map((): string | null => null));
+          const reportFor =
+            (member: number): TriggerHealthReport =>
+            (message) =>
+              Ref.updateAndGet(messages, (current) => current.with(member, message)).pipe(
+                Effect.flatMap(
+                  (current) =>
+                    reportHealth?.(healthMessageOf(current.filter((entry) => entry !== null))) ?? Effect.void,
+                ),
+              );
           const streams = members.map(({ source, subscriptions: selected }, member) =>
             source.observe(selected, readPort, reportFor(member)),
           );
