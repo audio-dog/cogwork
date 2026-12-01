@@ -1,13 +1,14 @@
 import * as os from "node:os";
-// @effect-diagnostics-next-line nodeBuiltinImport:off
-import * as path from "node:path";
 
-const daemonHome = path.join(os.homedir(), ".cogwork");
+import * as Path from "effect/Path";
 
-export const defaultSocketPath = path.join(daemonHome, "cogwork.sock");
+const daemonHomeFile = (name: string) =>
+  Path.Path.useSync((path) => path.join(os.homedir(), ".cogwork", name));
 
-export const defaultControlStorePath = path.join(daemonHome, "control.db");
+export const defaultSocketPath = daemonHomeFile("cogwork.sock");
 
-export const defaultTelemetryStorePath = path.join(daemonHome, "telemetry.db");
+export const defaultControlStorePath = daemonHomeFile("control.db");
 
-export const defaultCredentialsPath = path.join(daemonHome, "credentials.json");
+export const defaultTelemetryStorePath = daemonHomeFile("telemetry.db");
+
+export const defaultCredentialsPath = daemonHomeFile("credentials.json");

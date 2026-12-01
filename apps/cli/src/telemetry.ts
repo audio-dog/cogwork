@@ -67,13 +67,22 @@ function otlpTelemetryLayer() {
   }).pipe(Layer.unwrap);
 }
 
+const storePathOrDefault = (storePath: string | undefined) =>
+  storePath === undefined ? defaultTelemetryStorePath : Effect.succeed(storePath);
+
 export const telemetryLayer = (options: TelemetryOptions = {}) => {
   if (options.enabled === false) return NodeSdk.layerEmpty;
-  return localTelemetryLayer({
-    storePath: options.storePath ?? defaultTelemetryStorePath,
-    snapshotInterval: options.snapshotInterval ?? defaultSnapshotInterval,
-    maintenanceInterval: options.maintenanceInterval ?? defaultMaintenanceInterval,
-    retention: options.retention ?? defaultRetention,
-    sizeCapBytes: options.sizeCapBytes ?? defaultSizeCapBytes,
-  }).pipe(Layer.provideMerge(otlpTelemetryLayer()));
+  return storePathOrDefault(options.storePath).pipe(
+    Effect.map((storePath) =>
+      localTelemetryLayer({
+        storePath,
+        snapshotInterval: options.snapshotInterval ?? defaultSnapshotInterval,
+        maintenanceInterval: options.maintenanceInterval ?? defaultMaintenanceInterval,
+        retention: options.retention ?? defaultRetention,
+        sizeCapBytes: options.sizeCapBytes ?? defaultSizeCapBytes,
+      }),
+    ),
+    Layer.unwrap,
+    Layer.provideMerge(otlpTelemetryLayer()),
+  );
 };

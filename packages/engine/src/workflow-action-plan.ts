@@ -20,6 +20,7 @@ import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
+import * as Struct from "effect/Struct";
 
 import { Coordination } from "./coordination";
 import { IssueTracker } from "./issue-tracker";
@@ -92,7 +93,7 @@ const planJson = Schema.fromJsonString(WorkflowActionPlan);
 
 const digestWorkflowActionPlan = Effect.fn("WorkflowActionPlan.digest")(function* (plan: WorkflowActionPlan) {
   const encoded = yield* Schema.encodeEffect(planJson)(
-    WorkflowActionPlan.make({ ...plan, digest: "pending" }),
+    WorkflowActionPlan.make(Struct.assign(plan, { digest: "pending" })),
   ).pipe(
     Effect.mapError(() =>
       WorkflowActionPlanDecodeError.make({ reason: "invalid", message: "Action plan encoding failed" }),
@@ -200,7 +201,7 @@ export const buildWorkflowActionPlan = Effect.fn("WorkflowActionPlan.build")(fun
   } as const;
   const pending = WorkflowActionPlan.make({ ...content, digest: "pending" });
   const digest = yield* digestWorkflowActionPlan(pending);
-  return WorkflowActionPlan.make({ ...pending, digest });
+  return WorkflowActionPlan.make(Struct.assign(pending, { digest }));
 });
 
 const targetWorkspace = (step: WorkflowActionPlanStep) => {
@@ -233,14 +234,15 @@ const replaceStep = (
   step: WorkflowActionPlanStep,
   update: Partial<WorkflowActionPlanStep>,
 ) =>
-  WorkflowActionPlan.make({
-    ...plan,
-    steps: plan.steps.map((candidate) =>
-      candidate.position === step.position
-        ? WorkflowActionPlanStep.make({ ...candidate, ...update })
-        : candidate,
-    ),
-  });
+  WorkflowActionPlan.make(
+    Struct.assign(plan, {
+      steps: plan.steps.map((candidate) =>
+        candidate.position === step.position
+          ? WorkflowActionPlanStep.make(Object.assign({}, candidate, update))
+          : candidate,
+      ),
+    }),
+  );
 
 export type WorkflowActionPlanExecution =
   | { readonly _tag: "Complete"; readonly handOff: WorkflowNodeId | null }
@@ -336,10 +338,9 @@ export const executeWorkflowActionPlan = Effect.fn("WorkflowActionPlan.execute")
   }
   const planForParking = (plan: WorkflowActionPlan) =>
     hasFailedWrite
-      ? WorkflowActionPlan.make({
-          ...plan,
-          consumedHandbackAtMillis: coordinationView.barrierAtMillis,
-        })
+      ? WorkflowActionPlan.make(
+          Struct.assign(plan, { consumedHandbackAtMillis: coordinationView.barrierAtMillis }),
+        )
       : plan;
   const pending = initial.steps.filter(({ status }) => status === "pending");
   const state = yield* Effect.reduce(

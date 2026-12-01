@@ -1,9 +1,5 @@
-// @effect-diagnostics-next-line nodeBuiltinImport:off
-import * as Http from "node:http";
-
 import { CredentialStore } from "@cogwork/engine";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
@@ -25,6 +21,7 @@ import { afterEach, vi } from "vitest";
 
 import { makeFileStore } from "./credentials";
 import { BrowserOpener, browserOpenerLayer, type LinearLoginConfig, loginKey, loginLinear } from "./login";
+import { loopbackServer } from "./node-http";
 
 const interruptionGate = Latch.makeUnsafe();
 
@@ -125,7 +122,7 @@ describe("login linear", () => {
   it.live("catches the loopback redirect, exchanges the code, and stores the discovered identity", () =>
     Effect.gen(function* () {
       vi.stubGlobal("fetch", vi.fn(routedFetch));
-      const config: LinearLoginConfig = yield* NodeHttpServer.make(Http.createServer, { port: 0 }).pipe(
+      const config: LinearLoginConfig = yield* loopbackServer({ port: 0 }).pipe(
         Effect.map(loginConfigFromServer),
         Effect.scoped,
       );
@@ -147,7 +144,7 @@ describe("login linear", () => {
   it.live("does not store a login for a different established organization", () =>
     Effect.gen(function* () {
       vi.stubGlobal("fetch", vi.fn(routedFetch));
-      const config: LinearLoginConfig = yield* NodeHttpServer.make(Http.createServer, { port: 0 }).pipe(
+      const config: LinearLoginConfig = yield* loopbackServer({ port: 0 }).pipe(
         Effect.map(loginConfigFromServer),
         Effect.scoped,
       );
@@ -164,7 +161,7 @@ describe("login linear", () => {
   it.live("completes when the callback arrives before the browser opener returns", () =>
     Effect.gen(function* () {
       vi.stubGlobal("fetch", vi.fn(routedFetch));
-      const config: LinearLoginConfig = yield* NodeHttpServer.make(Http.createServer, { port: 0 }).pipe(
+      const config: LinearLoginConfig = yield* loopbackServer({ port: 0 }).pipe(
         Effect.map(loginConfigFromServer),
         Effect.scoped,
       );
@@ -181,7 +178,7 @@ describe("login linear", () => {
   it.effect("times out waiting for the callback and releases the loopback port", () =>
     Effect.gen(function* () {
       vi.stubGlobal("fetch", vi.fn(routedFetch));
-      const config: LinearLoginConfig = yield* NodeHttpServer.make(Http.createServer, { port: 0 }).pipe(
+      const config: LinearLoginConfig = yield* loopbackServer({ port: 0 }).pipe(
         Effect.map(loginConfigFromServer),
         Effect.scoped,
       );

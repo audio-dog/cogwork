@@ -3,6 +3,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
+import * as Struct from "effect/Struct";
 
 import { slackActionEntries } from "./slack-write";
 import { buildWorkflowActionPlan, executeWorkflowActionPlan } from "./workflow-action-plan";
@@ -110,15 +111,17 @@ describe("Workflow action plan", () => {
   it.effect("executes Slack writes in plan order", () =>
     Effect.gen(function* () {
       const probe = yield* ActionPlanProbe;
-      const initial = WorkflowActionPlan.make({
-        ...plan([
-          slackStep(0, "slack.send-message", { message: "Hello" }),
-          slackStep(1, "slack.reply-in-thread", { reply: "On it" }),
-          slackStep(2, "slack.add-reaction", {}, [{ id: "emoji", value: "eyes" }]),
-          slackStep(3, "slack.draft-reply-in-slack", { reply: "Looks good" }),
-        ]),
-        item: keyOf(slackRef),
-      });
+      const initial = WorkflowActionPlan.make(
+        Struct.assign(
+          plan([
+            slackStep(0, "slack.send-message", { message: "Hello" }),
+            slackStep(1, "slack.reply-in-thread", { reply: "On it" }),
+            slackStep(2, "slack.add-reaction", {}, [{ id: "emoji", value: "eyes" }]),
+            slackStep(3, "slack.draft-reply-in-slack", { reply: "Looks good" }),
+          ]),
+          { item: keyOf(slackRef) },
+        ),
+      );
       const store = yield* WorkflowActionPlanStore;
       yield* store.create(initial);
 
@@ -138,10 +141,11 @@ describe("Workflow action plan", () => {
   it.effect("retries Slack 429 on the next execution with the same plan", () =>
     Effect.gen(function* () {
       const probe = yield* ActionPlanProbe;
-      const initial = WorkflowActionPlan.make({
-        ...plan([slackStep(0, "slack.send-message", { message: "rate-limit" })]),
-        item: keyOf(slackRef),
-      });
+      const initial = WorkflowActionPlan.make(
+        Struct.assign(plan([slackStep(0, "slack.send-message", { message: "rate-limit" })]), {
+          item: keyOf(slackRef),
+        }),
+      );
       const store = yield* WorkflowActionPlanStore;
       yield* store.create(initial);
 
@@ -160,13 +164,15 @@ describe("Workflow action plan", () => {
 
   it.effect("records the posted timestamp and write origin before the next step retries", () =>
     Effect.gen(function* () {
-      const initial = WorkflowActionPlan.make({
-        ...plan([
-          slackStep(0, "slack.send-message", { message: "Hello" }),
-          slackStep(1, "slack.send-message", { message: "rate-limit" }),
-        ]),
-        item: keyOf(slackRef),
-      });
+      const initial = WorkflowActionPlan.make(
+        Struct.assign(
+          plan([
+            slackStep(0, "slack.send-message", { message: "Hello" }),
+            slackStep(1, "slack.send-message", { message: "rate-limit" }),
+          ]),
+          { item: keyOf(slackRef) },
+        ),
+      );
       const store = yield* WorkflowActionPlanStore;
       yield* store.create(initial);
 
@@ -188,10 +194,11 @@ describe("Workflow action plan", () => {
   it.effect("parks an unknown draft outcome and never drafts it again", () =>
     Effect.gen(function* () {
       const probe = yield* ActionPlanProbe;
-      const initial = WorkflowActionPlan.make({
-        ...plan([slackStep(0, "slack.draft-reply-in-slack", { reply: "unknown" })]),
-        item: keyOf(slackRef),
-      });
+      const initial = WorkflowActionPlan.make(
+        Struct.assign(plan([slackStep(0, "slack.draft-reply-in-slack", { reply: "unknown" })]), {
+          item: keyOf(slackRef),
+        }),
+      );
       const store = yield* WorkflowActionPlanStore;
       yield* store.create(initial);
 
@@ -212,10 +219,11 @@ describe("Workflow action plan", () => {
   it.effect("parks an in-flight draft after a crash without drafting again", () =>
     Effect.gen(function* () {
       const probe = yield* ActionPlanProbe;
-      const initial = WorkflowActionPlan.make({
-        ...plan([slackStep(0, "slack.draft-reply-in-slack", { reply: "crash" })]),
-        item: keyOf(slackRef),
-      });
+      const initial = WorkflowActionPlan.make(
+        Struct.assign(plan([slackStep(0, "slack.draft-reply-in-slack", { reply: "crash" })]), {
+          item: keyOf(slackRef),
+        }),
+      );
       const store = yield* WorkflowActionPlanStore;
       yield* store.create(initial);
 
@@ -235,10 +243,11 @@ describe("Workflow action plan", () => {
   it.effect("retries the park after an unknown draft outcome without drafting again", () =>
     Effect.gen(function* () {
       const probe = yield* ActionPlanProbe;
-      const initial = WorkflowActionPlan.make({
-        ...plan([slackStep(0, "slack.draft-reply-in-slack", { reply: "unknown" })]),
-        item: keyOf(slackRef),
-      });
+      const initial = WorkflowActionPlan.make(
+        Struct.assign(plan([slackStep(0, "slack.draft-reply-in-slack", { reply: "unknown" })]), {
+          item: keyOf(slackRef),
+        }),
+      );
       const store = yield* WorkflowActionPlanStore;
       yield* store.create(initial);
       yield* Ref.set(probe.parkFailures, 1);
