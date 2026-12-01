@@ -31,6 +31,7 @@ import {
   type SubTabKey,
   selectedRunForItem,
   subTabsFor,
+  trackerItemOfKey,
 } from "../features/item-tab";
 import { useRunTranscript } from "../features/run-activity";
 import { runStatusLabel } from "../features/run-status";
@@ -42,6 +43,7 @@ import { useRightPanelStore } from "../store/right-panel";
 import { PrChecksBadge, PrDivergenceBadge, PrReviewBadge } from "./badges";
 import { PullRequest } from "./pull-request";
 import { RunTranscript } from "./run-transcript";
+import { StartOverDialog } from "./start-over-dialog";
 import { SurfaceTab } from "./surface-tab";
 
 interface ItemTabState {
@@ -264,14 +266,17 @@ function CancelParkButton() {
 
 function ActionBar() {
   const {
-    state: { descriptor },
+    state: { descriptor, item },
     meta: { cancel },
   } = useItemTab();
-  if (!descriptor.running) return null;
+  const trackerItem = trackerItemOfKey(item.id);
+  const hasActions = descriptor.running || trackerItem !== null;
+  if (!hasActions) return null;
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex flex-wrap items-center gap-2">
         <CancelParkButton />
+        {trackerItem ? <StartOverDialog item={trackerItem} /> : null}
       </div>
       {cancel.error && <span className="text-xs text-destructive">{cancel.error}</span>}
     </div>

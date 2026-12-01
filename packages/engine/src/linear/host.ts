@@ -247,6 +247,14 @@ export const makeIssueReads = (client: LinearClientService) => {
       const target = yield* targetForIssue(workspace, id);
       return yield* client.labelAppliedAt(target, id, label);
     }),
+    openBlockerIds: Effect.fn("linear.openBlockerIds")(function* (
+      workspace: WorkspaceIssueTrackerBinding,
+      id: WorkItemId,
+    ) {
+      const target = yield* targetForIssue(workspace, id);
+      const issue = yield* client.readTriggerIssue(target, id);
+      return issue?.openBlockerIds ?? [];
+    }),
     listLabels: Effect.fn("linear.listLabels")(function* (workspace: WorkspaceIssueTrackerBinding) {
       const { reads, failures } = yield* readEachTeam(workspace, client.listLabels);
       yield* Effect.forEach(

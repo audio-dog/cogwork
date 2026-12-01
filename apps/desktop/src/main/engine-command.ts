@@ -1,4 +1,4 @@
-import { dirname, join } from "node:path";
+import type { Path } from "effect";
 
 export interface EngineCommand {
   readonly command: string;
@@ -44,13 +44,13 @@ export const resolveEngineShutdownBudgets = (drainGraceSeconds = defaultDrainGra
   terminateTimeoutMillis: drainGraceSeconds * 1_000 + terminateMarginMillis,
 });
 
-export const resolveEngineCommand = (input: ResolveEngineCommandInput): EngineCommand => {
+export const resolveEngineCommand = (path: Path.Path, input: ResolveEngineCommandInput): EngineCommand => {
   const drainGraceSeconds = input.drainGraceSeconds ?? defaultDrainGraceSeconds;
   const args = daemonArgs(input.socketPath, drainGraceSeconds, input.performanceWorkspace);
-  const diagnostics = diagnosticArgs(dirname(input.socketPath), input.profiling ?? false);
+  const diagnostics = diagnosticArgs(path.dirname(input.socketPath), input.profiling ?? false);
 
   if (input.packaged) {
-    const entry = input.engineEntry ?? join(input.baseDir, "engine", "index.js");
+    const entry = input.engineEntry ?? path.join(input.baseDir, "engine", "index.js");
     return {
       command: input.nodeBinary ?? "node",
       args: [...diagnostics, entry, ...args],
@@ -58,9 +58,9 @@ export const resolveEngineCommand = (input: ResolveEngineCommandInput): EngineCo
     };
   }
 
-  const cliDir = join(input.baseDir, "apps", "cli");
-  const tsx = join(cliDir, "node_modules", "tsx", "dist", "cli.mjs");
-  const cliEntry = join(cliDir, "src", "main.ts");
+  const cliDir = path.join(input.baseDir, "apps", "cli");
+  const tsx = path.join(cliDir, "node_modules", "tsx", "dist", "cli.mjs");
+  const cliEntry = path.join(cliDir, "src", "main.ts");
   return {
     command: input.nodeBinary ?? "node",
     args: [...diagnostics, tsx, cliEntry, ...args],

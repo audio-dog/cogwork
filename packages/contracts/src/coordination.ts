@@ -32,6 +32,11 @@ export const WorkItemRef = Schema.TaggedUnion({
 });
 export type WorkItemRef = typeof WorkItemRef.Type;
 
+export type TrackerItem = Extract<WorkItemRef, { readonly _tag: "Issue" | "PullRequest" }>;
+
+export const isTrackerItem = (item: WorkItemRef): item is TrackerItem =>
+  item._tag === "Issue" || item._tag === "PullRequest";
+
 const segment = (value: string | number) => encodeURIComponent(String(value));
 const keyProducers = {
   Issue: (ref: Extract<WorkItemRef, { readonly _tag: "Issue" }>) =>

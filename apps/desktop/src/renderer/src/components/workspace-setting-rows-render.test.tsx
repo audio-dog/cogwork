@@ -5,7 +5,6 @@ import {
   createRouter,
   RouterContextProvider,
 } from "@tanstack/react-router";
-import * as Schema from "effect/Schema";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
@@ -93,7 +92,7 @@ describe("WorkspaceRecord.IssueTrackerRows", () => {
   });
 
   it("keeps a selected field visible when GitHub no longer returns it", () => {
-    const field = { id: Schema.decodeSync(GitHubIssueFieldId)(42), name: "Priority" };
+    const field = { id: GitHubIssueFieldId.make(42), name: "Priority" };
     expect(priorityFieldItems([field], "99")).toEqual([
       { value: "none", label: "Do not order by priority" },
       { value: "99", label: "Unavailable field #99" },
