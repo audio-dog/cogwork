@@ -80,13 +80,13 @@ function GatedBody({ children }: { children: ReactNode }) {
 
 type Surface = RightPanelState["surfaces"][number];
 
+type SurfaceOfKind<K extends Surface["kind"]> = Surface & { readonly kind: K };
+
 /**
  * Component references, not thunks. Calling a component as a function folds its output into the
  * parent, so it gets no mount of its own — and switching surfaces could reuse the previous one's
  * state. Rendering `<Body />` gives each surface a real identity, hook scope and error boundary.
  */
-type SurfaceOfKind<K extends Surface["kind"]> = Surface & { readonly kind: K };
-
 type SurfaceComponents = {
   [K in Surface["kind"]]: ComponentType<{ surface: SurfaceOfKind<K> }>;
 };

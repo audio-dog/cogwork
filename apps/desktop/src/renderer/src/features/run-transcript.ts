@@ -81,11 +81,15 @@ export const repoRelative = (path: string) => worktreePath.exec(path)?.[1] ?? pa
 
 const shellCommand = (command: string) => unwrapShell(command).replace(homePath, "~/");
 
-export const commandOf = (args: string) =>
-  Option.match(decodeToolArgs(args), {
+type DecodedToolArgs = ReturnType<typeof decodeToolArgs>;
+
+const commandFrom = (decoded: DecodedToolArgs, args: string) =>
+  Option.match(decoded, {
     onNone: () => shellCommand(args),
     onSome: ({ command }) => (command ? shellCommand(command) : ""),
   });
+
+export const commandOf = (args: string) => commandFrom(decodeToolArgs(args), args);
 
 const programs = [
   { match: /^(?:rg|grep|ag|fd|find)\b/, label: "Searched", icon: RiSearchLine },
@@ -109,25 +113,25 @@ const clip = (value: string) =>
     ? { output: `${value.slice(0, maxOutput)}\n…`, clippedFrom: value.length }
     : { output: value, clippedFrom: 0 };
 
-const prettyJson = (content: string) =>
-  decodeJson(content).pipe(
-    Option.flatMap(encodePrettyJson),
-    Option.getOrElse(() => content),
-  );
-
 const shellResult = (content: string | null) => {
   if (!content) return null;
   return Option.match(decodeShellResult(content), {
     onNone: () => ({ ...clip(content), failed: false }),
     onSome: (result) => ({
-      ...clip(result.aggregated_output ?? prettyJson(content)),
+      ...clip(
+        result.aggregated_output ??
+          decodeJson(content).pipe(
+            Option.flatMap(encodePrettyJson),
+            Option.getOrElse(() => content),
+          ),
+      ),
       failed: result.exit_code !== 0 || result.status === "failed",
     }),
   });
 };
 
-const fileChanges = (args: string) =>
-  Option.match(decodeToolArgs(args), {
+const fileChanges = (decoded: DecodedToolArgs) =>
+  Option.match(decoded, {
     onNone: () => [],
     onSome: ({ changes }) =>
       changes.flatMap(({ path, kind }) => (path ? [{ path, kind: kind || "update" }] : [])),
@@ -222,9 +226,10 @@ const commandView = (
 };
 
 const toolView = (entry: Extract<StepEntry, { kind: "tool" }>, complete: boolean): StepView => {
-  const changes = fileChanges(entry.args);
+  const decoded = decodeToolArgs(entry.args);
+  const changes = fileChanges(decoded);
   if (changes.length > 0) return changeView(entry, changes, complete);
-  const command = commandOf(entry.args);
+  const command = commandFrom(decoded, entry.args);
   if (command) return commandView(entry, command, complete);
   return { ...commandView(entry, "", complete), label: "Ran", target: entry.name };
 };

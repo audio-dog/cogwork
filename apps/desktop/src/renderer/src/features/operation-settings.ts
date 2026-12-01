@@ -19,6 +19,7 @@ import {
   resolveOperationSetting,
   type WorkspaceId,
 } from "@cogwork/contracts";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
@@ -199,7 +200,7 @@ const isOverride = (row: OperationSettingRow, workspace: WorkspaceId) =>
   OperationSettingScope.guards.PrivateWorkspaceOverlay(row.scope) && row.scope.workspace === workspace;
 
 const asDisplayValue = (value: ReturnType<typeof resolveOperationSetting>) =>
-  Schema.is(Schema.String)(value) ? value : null;
+  Predicate.isString(value) ? value : null;
 
 const resolvedSettingValues = (
   controlStore: ControlStore | null,

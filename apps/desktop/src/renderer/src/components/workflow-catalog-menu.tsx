@@ -36,6 +36,7 @@ import {
   RiWebhookLine,
 } from "@remixicon/react";
 import * as Data from "effect/Data";
+import * as Predicate from "effect/Predicate";
 import { type ComponentType, createContext, type ReactNode, use, useRef, useState } from "react";
 
 import type { CatalogIcon } from "../features/workflow-catalog";
@@ -482,8 +483,7 @@ export function ParameterMenu({
               <DropdownMenuRadioGroup
                 value={value}
                 onValueChange={(next) => {
-                  const chosen = values.values.find((option) => option.value === next);
-                  if (chosen) onChange(chosen.value);
+                  if (Predicate.isString(next)) onChange(next);
                 }}
               >
                 {shown.map((option) => (

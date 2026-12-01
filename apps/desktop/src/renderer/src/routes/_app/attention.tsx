@@ -7,6 +7,7 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Schema from "effect/Schema";
 
 import { Attention } from "../../components/attention-board";
+import { AttentionLayout } from "../../components/attention-board-context";
 import {
   approveWorkflowPlanAtom,
   chooseWorkflowAnswerAtom,
@@ -22,7 +23,7 @@ import { useWorkflowSession } from "../../features/workflow-session";
 import { useRightPanelStore } from "../../store/right-panel";
 
 const AttentionSearch = Schema.Struct({
-  layout: Schema.Literals(["board", "list"]).pipe(
+  layout: AttentionLayout.pipe(
     Schema.catchDecoding(() => Effect.succeedSome("board" as const)),
     Schema.withDecodingDefaultKey(Effect.succeed("board" as const)),
   ),
