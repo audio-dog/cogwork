@@ -8,12 +8,11 @@ import {
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 
 import { ConnectionVerifier } from "./connection-verify";
 import { ControlStore, type ControlStoreService } from "./control-store";
-import { CredentialStore, type CredentialStoreService } from "./credential-store";
+import { type CredentialStoreService } from "./credential-store";
 
 export const github = Connection.make({
   id: connectionIdOf("github", "default"),
@@ -27,29 +26,6 @@ export class RemovedConnections extends Context.Service<
   Ref.Ref<ReadonlyArray<ConnectionId>>
 >()("@cogwork/engine/connection-fixtures/RemovedConnections") {
   static readonly layer = Layer.effect(RemovedConnections, Ref.make<ReadonlyArray<ConnectionId>>([]));
-  static readonly credentialStoreLayer = Layer.effect(
-    CredentialStore,
-    Effect.map(
-      RemovedConnections,
-      (removed) =>
-        ({
-          bearerToken: () => Effect.die("unexpected credential read"),
-          resolveSource: () =>
-            Effect.succeed({
-              source: "stored-key" as const,
-              token: Redacted.make("valid"),
-              identity: null,
-            }),
-          persist: () => Effect.die("unexpected credential persist"),
-          invalidate: () => Effect.void,
-          providerKey: () => Effect.die("unexpected provider key"),
-          persistProviderKey: () => Effect.die("unexpected provider key persist"),
-          configureConnection: () => Effect.void,
-          removeConnection: (connectionId: ConnectionId) =>
-            Ref.update(removed, (current) => [...current, connectionId]),
-        }) satisfies CredentialStoreService,
-    ),
-  ).pipe(Layer.provideMerge(RemovedConnections.layer));
 }
 
 export class ConfiguredCredentials extends Context.Service<

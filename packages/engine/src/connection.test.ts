@@ -8,6 +8,7 @@ import * as Ref from "effect/Ref";
 import { ConnectionStore, connectionOverview, layer } from "./connection";
 import { github, RemovedConnections, controlStoreLayer } from "./connection-fixtures";
 import { acceptingLayer as acceptingVerifierLayer } from "./connection-verify";
+import { CredentialStore, type CredentialStoreService } from "./credential-store";
 
 describe("Connection overview", () => {
   it("renders an established Connection as ready", () => {
@@ -22,10 +23,32 @@ describe("Connection overview", () => {
   });
 });
 
+const credentialStoreLayer: Layer.Layer<CredentialStore | RemovedConnections> = Layer.effect(
+  CredentialStore,
+  Effect.gen(function* () {
+    const removed = yield* RemovedConnections;
+    return {
+      bearerToken: () => Effect.die("unexpected credential read"),
+      resolveSource: () =>
+        Effect.succeed({
+          source: "stored-key" as const,
+          token: Redacted.make("valid"),
+          identity: null,
+        }),
+      persist: () => Effect.die("unexpected credential persist"),
+      invalidate: () => Effect.void,
+      providerKey: () => Effect.die("unexpected provider key"),
+      persistProviderKey: () => Effect.die("unexpected provider key persist"),
+      configureConnection: () => Effect.void,
+      removeConnection: (connectionId) => Ref.update(removed, (current) => [...current, connectionId]),
+    } satisfies CredentialStoreService;
+  }),
+).pipe(Layer.provideMerge(RemovedConnections.layer));
+
 const connectionStoreLayer = layer.pipe(
   Layer.provide(controlStoreLayer),
   Layer.provide(acceptingVerifierLayer),
-  Layer.provideMerge(RemovedConnections.credentialStoreLayer),
+  Layer.provideMerge(credentialStoreLayer),
 );
 
 describe("Connection establishment", () => {
