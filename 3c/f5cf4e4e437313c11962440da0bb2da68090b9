@@ -1,0 +1,27 @@
+configs/lint/areas/e-20.ts
+  s_a729ea197404be::t_9834ae2e23e5c1 1-8
+configs/lint/oxlint/shekohex.ts
+  s_a729ea197404be::t_156caf1246202e 54-59,62
+oxlint.config.ts
+  s_a729ea197404be::t_669650e346421d 8,152
+packages/engine/src/connection-fixtures.ts
+  s_a729ea197404be::t_a56b55b808ad13 11,16,30-52
+packages/engine/src/connection.test.ts
+  s_a729ea197404be::t_35283d6e245899 25-30,43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3cf5cf4e4e437313c11962440da0bb2da68090b9",
+  "prompts": {},
+  "sessions": {
+    "s_a729ea197404be": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f6a2f89c-51be-47e5-9905-ff0025286e8c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
