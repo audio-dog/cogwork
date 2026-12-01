@@ -1,0 +1,14 @@
+apps/desktop/src/renderer/src/features/attention-session.test.tsx
+  h_46518a29d4dd91 4,124,188
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1f041b57126ba92af89dfbaa0be89f427936f79b",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
