@@ -1,0 +1,43 @@
+configs/lint/areas/c-12.ts
+  s_1125c12819a8a2::t_50ea2f0df8c811 1-16
+oxlint.config.ts
+  s_d205bc54de07c5::t_216ea608ee5fe5 4,142
+packages/engine/src/tools/file-diff-feed-content.test.ts
+  s_1125c12819a8a2::t_10ecef94e3f641 25,182-189,243,289-290,345-346
+packages/engine/src/tools/file-diff-feed-delivery.test.ts
+  s_1125c12819a8a2::t_9b7713e4e47eee 19,41,44,48,77,82,88,118,122,155-156,178,206
+packages/engine/src/tools/file-diff-feed-fallback.test.ts
+  s_1125c12819a8a2::t_0094570abffc22 4,48,64,121,165,168,295,298,351,355
+packages/engine/src/tools/file-diff-feed-lifecycle.test.ts
+  s_1125c12819a8a2::t_79accac7b2124a 36,109,150-152,187,212,261-262,282-285,316,343,379,420,423
+packages/engine/src/tools/file-diff-feed.ts
+  s_1125c12819a8a2::t_d5730d12ea6aa9 10,182,228
+packages/engine/src/tools/file-diff-fixtures.ts
+  s_1125c12819a8a2::t_be078c81d284d6 4,21,207,218-222,224-230,273
+packages/engine/src/tools/owned-tools.test.ts
+  s_1125c12819a8a2::t_fbb628352b9c9d 265
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "63caac0b8134cb008b5a7b6bafacfb16863b7b55",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d205bc54de07c5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "48af8fdb-ce63-41f8-9add-9033364bb576",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
