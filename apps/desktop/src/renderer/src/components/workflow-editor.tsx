@@ -38,7 +38,7 @@ import {
   RiMore2Line,
 } from "@remixicon/react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import * as Schema from "effect/Schema";
+import * as Effect from "effect/Effect";
 import { useState } from "react";
 
 import { documentNodeIds, freshNodeId } from "../features/workflow-defaults";
@@ -63,8 +63,6 @@ import {
   problemsOf,
   problemTargetId,
 } from "./workflow-problems";
-
-const decodeWorkspaceSelection = Schema.decodeUnknownSync(WorkflowWorkspaceSelection);
 
 function WorkspaceSelect() {
   const {
@@ -99,7 +97,7 @@ function WorkspaceSelect() {
           next === currentWorkspace
             ? currentWorkspace
             : machine?.workspaces.find(({ id }) => id === next)?.id;
-        const workspaces = decodeWorkspaceSelection(
+        const workspaces = WorkflowWorkspaceSelection.make(
           next === "every" ? { _tag: "Every" } : { _tag: "Listed", workspaces: selected ? [selected] : [] },
         );
         actions.edit([{ _tag: "SelectWorkspaces", workspaces }]);
@@ -193,10 +191,14 @@ function MoreMenu() {
         <DropdownMenuGroup>
           <DropdownMenuItem
             variant="destructive"
-            onClick={async () => {
-              await actions.delete(workflow.id);
-              await navigate({ to: "/workflows" });
-            }}
+            onClick={() =>
+              Effect.runPromise(
+                Effect.gen(function* () {
+                  yield* Effect.promise(() => actions.delete(workflow.id));
+                  yield* Effect.promise(() => navigate({ to: "/workflows" }));
+                }),
+              )
+            }
           >
             <RiDeleteBinLine />
             Delete Workflow
