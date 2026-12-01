@@ -6,6 +6,8 @@ import * as Rpc from "effect/rpc/Rpc";
 import * as Schema from "effect/Schema";
 
 import { CreateWorkflow, EditWorkflow } from "./rpc";
+import { WorkflowWorkspaceSelection } from "./workflow";
+import { WorkflowEdit } from "./workflow-edit";
 
 const decodeWirePayload = (rpc: typeof CreateWorkflow | typeof EditWorkflow, payload: unknown) => {
   const decoded = Schema.decodeUnknownExit(
@@ -15,8 +17,13 @@ const decodeWirePayload = (rpc: typeof CreateWorkflow | typeof EditWorkflow, pay
   return Exit.isSuccess(decoded) ? "accepted" : Cause.pretty(decoded.cause);
 };
 
-const document = { name: "Triage", workspaces: { _tag: "Every" }, triggers: [], operations: [] };
-const rename = { _tag: "Rename", name: "Edited" };
+const document = {
+  name: "Triage",
+  workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
+  triggers: [],
+  operations: [],
+};
+const rename = WorkflowEdit.cases.Rename.make({ name: "Edited" });
 
 describe("Workflow RPC payloads", () => {
   it("accepts a Workflow document and edit that declare every key", () => {
