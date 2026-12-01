@@ -8,17 +8,16 @@ import { repoRoot } from "./rule-test-harness.mjs";
 
 const edgeModules = ["apps/cli/src/node-fs.ts", "apps/cli/src/node-http.ts"];
 
-// The bracket keeps this file out of its own match.
-const suppressionPattern = "nodeBuiltinImport:of[f]";
+const suppressionPattern = String.raw`@effect-diagnostics.*(nodeBuiltinImport|\*):`;
 
 const suppressedFiles = () =>
-  spawnSync("git", ["grep", "-l", "-e", suppressionPattern], { cwd: repoRoot, encoding: "utf8" })
+  spawnSync("git", ["grep", "-l", "-E", "-e", suppressionPattern], { cwd: repoRoot, encoding: "utf8" })
     .stdout.split("\n")
     .filter(Boolean)
     .toSorted();
 
 const importedBuiltins = (file) =>
-  [...readFileSync(path.join(repoRoot, file), "utf8").matchAll(/from\s+["']node:([\w/]+)["']/g)].map(
+  [...readFileSync(path.join(repoRoot, file), "utf8").matchAll(/["']node:([\w/]+)["']/g)].map(
     ([, builtin]) => builtin,
   );
 

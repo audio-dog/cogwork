@@ -29,8 +29,9 @@ this decision, nine files had the suppression, and some of them did not need it.
    the built-in, and the only file with the `nodeBuiltinImport` suppression comment. It exports
    functions that hide the built-in, so that its callers see only Effect types.
 3. **A guard test pins the list.** `configs/lint/tests/node-builtin-edges.test.mjs` runs in
-   `test:rules`. It fails when a tracked file other than an edge module has the suppression, and when
-   an edge module is not named for the one built-in that it imports.
+   `test:rules`. It fails when a tracked file other than an edge module has an `@effect-diagnostics`
+   comment for `nodeBuiltinImport` or `*`, at any severity. It also fails when an edge module is not
+   named for the one built-in that it imports.
 
 The edge modules are:
 

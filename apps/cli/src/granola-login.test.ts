@@ -41,11 +41,11 @@ const fakeGranola = Effect.fn("granola-login.test.fakeGranola")(function* () {
   const routes = new Map([
     [
       "GET /mcp",
-      Effect.sync(() => send(401, {}, { "www-authenticate": `Bearer resource_metadata="${base}/resource"` })),
+      Effect.succeed(send(401, {}, { "www-authenticate": `Bearer resource_metadata="${base}/resource"` })),
     ],
     [
       "GET /resource",
-      Effect.sync(() =>
+      Effect.succeed(
         send(200, {
           resource: `${base}/mcp`,
           authorization_servers: [base],
@@ -55,7 +55,7 @@ const fakeGranola = Effect.fn("granola-login.test.fakeGranola")(function* () {
     ],
     [
       "GET /.well-known/oauth-authorization-server",
-      Effect.sync(() =>
+      Effect.succeed(
         send(200, {
           issuer: base,
           authorization_endpoint: `${base}/authorize`,
@@ -115,10 +115,9 @@ const fakeGranola = Effect.fn("granola-login.test.fakeGranola")(function* () {
 describe("Granola browser login", () => {
   it.live("registers dynamically, catches the loopback callback, and returns tokens", () =>
     Effect.gen(function* () {
-      const granola = yield* fakeGranola();
-      const { registrations, refreshRequests } = granola;
+      const { endpoint, registrations, refreshRequests } = yield* fakeGranola();
       const callbackPort = yield* freePort();
-      const config: GranolaLoginConfig = { endpoint: granola.endpoint, redirectPort: callbackPort };
+      const config: GranolaLoginConfig = { endpoint, redirectPort: callbackPort };
       const http = yield* HttpClient.HttpClient;
       const request = (url: string) => http.get(url).pipe(Effect.flatMap((response) => response.text));
       const browser = Layer.succeed(BrowserOpener, {
