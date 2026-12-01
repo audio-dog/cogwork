@@ -1,0 +1,51 @@
+AGENTS.md
+  s_921714c9aef990::t_7aa024462d542a 122-126
+docs/agents/dependency-updates.md
+  s_921714c9aef990::t_6c70cb376d3768 1-66
+packages/engine/GLOSSARY-daemon.md
+  s_921714c9aef990::t_5fca70bdfbba87 27
+packages/engine/docs/adr/0008-assignee-ownership-gate.md
+  s_921714c9aef990::t_7de236d1ee3b89 33-41
+packages/engine/src/clock-source.ts
+  s_549cee36ab639b::t_9234abc433b452 310
+packages/engine/src/tracker-trigger-source.test.ts
+  s_921714c9aef990::t_5d5c7137af6001 67
+packages/engine/src/tracker-trigger-source.ts
+  s_921714c9aef990::t_9cbb70b137e8c5 230
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_921714c9aef990::t_f3bde5ad349076 1,13-14,16,18,23-24,49,143,145,152-156,164-165,188-218,220-225
+packages/engine/src/trigger-observation-assignees.ts
+  s_921714c9aef990::t_6e6c3f87a97dc5 21-22,75,120
+packages/engine/src/trigger-observation-fixtures.ts
+  s_921714c9aef990::t_c589f3074b8190 140
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_921714c9aef990::t_ff050150535cac 23-28,48-87,237,293,311,347-395
+packages/engine/src/trigger-observation-sweep.ts
+  s_921714c9aef990::t_9441ce5a2b533b 110
+packages/engine/src/trigger-source.ts
+  s_921714c9aef990::t_5c02fddfab284c 83,94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0a6868bf0abef9b4d323490dbabb682e8bfe90e1",
+  "prompts": {},
+  "sessions": {
+    "s_549cee36ab639b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "873af705-d53d-42f5-afcf-c16400dcfb2a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_921714c9aef990": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "53be5b43-53a9-4c47-a274-1574f49cf92d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
