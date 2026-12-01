@@ -1,8 +1,16 @@
-import { WorkflowCatalogKey, WorkflowId, WorkflowNodeId, WorkItemId, WorkspaceId } from "@cogwork/contracts";
+import {
+  WorkflowAvailability,
+  WorkflowCatalogKey,
+  WorkflowId,
+  WorkflowNodeId,
+  WorkItemId,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
@@ -109,10 +117,10 @@ describe("ClockSource", () => {
       const selected = yield* Fiber.join(events);
 
       assert.deepStrictEqual(
-        selected.map(({ key }) => (key._tag === "Issue" ? key.id : "")),
+        selected.map(({ key }) => (Predicate.isTagged(key, "Issue") ? key.id : "")),
         Array.from({ length: 50 }, (_, index) => `#${index + 1}`),
       );
-      assert.isTrue(selected.every(({ cause }) => cause._tag === "Clock"));
+      assert.isTrue(selected.every(({ cause }) => Predicate.isTagged(cause, "Clock")));
       assert.isTrue(
         selected.every(
           ({ target }) => target?.workflow === sweep.workflow && target.trigger === sweep.trigger,
@@ -152,7 +160,7 @@ describe("ClockSource", () => {
             parameters: [{ id: "label", required: true, source: "live", values: [] }],
           },
         ],
-        availability: () => Effect.succeed({ _tag: "Available" }),
+        availability: () => Effect.succeed(WorkflowAvailability.cases.Available.make({})),
         options: [
           {
             system: "github",

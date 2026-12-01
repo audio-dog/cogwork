@@ -1,7 +1,15 @@
-import { keyOf, WorkflowActionPlan, WorkflowDocument } from "@cogwork/contracts";
+import {
+  keyOf,
+  ParkReason,
+  WorkflowActionPlan,
+  WorkflowActionTarget,
+  WorkflowDocument,
+  WorkflowWorkspaceSelection,
+} from "@cogwork/contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Ref from "effect/Ref";
 import * as Struct from "effect/Struct";
 
@@ -12,7 +20,6 @@ import {
   decodeEntry,
   decodeRun,
   decodeSlackChannel,
-  decodeSlackTarget,
   decodeSlackTs,
   operation,
   plan,
@@ -55,7 +62,7 @@ describe("Workflow action plan", () => {
       } as const;
       const document = WorkflowDocument.make({
         name: "Slack writes",
-        workspaces: { _tag: "Every" },
+        workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
         triggers: [],
         operations: [slackOperation],
       });
@@ -77,31 +84,19 @@ describe("Workflow action plan", () => {
         workflowRevision: 1,
       });
 
+      const threadTarget = WorkflowActionTarget.cases.SlackMessage.make({
+        team: slackTeam,
+        channel: decodeSlackChannel("C123"),
+        ts: decodeSlackTs("900.000"),
+        threadTs: decodeSlackTs("900.000"),
+      });
       assert.deepStrictEqual(
         built.steps.map(({ target }) => target),
         [
-          decodeSlackTarget({ _tag: "SlackChannel", channel: "C456" }),
-          decodeSlackTarget({
-            _tag: "SlackMessage",
-            team: "T123",
-            channel: "C123",
-            ts: "900.000",
-            threadTs: "900.000",
-          }),
-          decodeSlackTarget({
-            _tag: "SlackMessage",
-            team: "T123",
-            channel: "C123",
-            ts: "900.000",
-            threadTs: "900.000",
-          }),
-          decodeSlackTarget({
-            _tag: "SlackMessage",
-            team: "T123",
-            channel: "C123",
-            ts: "900.000",
-            threadTs: "900.000",
-          }),
+          WorkflowActionTarget.cases.SlackChannel.make({ channel: decodeSlackChannel("C456") }),
+          threadTarget,
+          threadTarget,
+          threadTarget,
         ],
       );
       assert.strictEqual(built.digest, "5308735eeb2aeabf3ea96173c62301c615dc1ac064448605395016ab91a79cfe");
@@ -209,10 +204,10 @@ describe("Workflow action plan", () => {
       assert.strictEqual(first._tag, "Parked");
       assert.strictEqual(second._tag, "Parked");
       assert.deepStrictEqual(yield* Ref.get(probe.calls), ["draft:900.000:unknown"]);
-      assert.deepInclude((yield* Ref.get(probe.parks))[0]?.reason, {
-        _tag: "DraftOutcomeUnknown",
-        step: "slack.draft-reply-in-slack",
-      });
+      assert.deepStrictEqual(
+        (yield* Ref.get(probe.parks))[0]?.reason,
+        ParkReason.cases.DraftOutcomeUnknown.make({ step: "slack.draft-reply-in-slack" }),
+      );
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
@@ -234,7 +229,7 @@ describe("Workflow action plan", () => {
       assert.strictEqual(crashed._tag, "Failure");
       assert.strictEqual(inFlight?.steps[0]?.status, "executing");
       assert.strictEqual(recovered._tag, "Success");
-      if (recovered._tag === "Success") assert.strictEqual(recovered.value._tag, "Parked");
+      if (Exit.isSuccess(recovered)) assert.strictEqual(recovered.value._tag, "Parked");
       assert.deepStrictEqual(yield* Ref.get(probe.calls), ["draft:900.000:crash"]);
       assert.strictEqual((yield* Ref.get(probe.parks))[0]?.reason._tag, "DraftOutcomeUnknown");
     }).pipe(Effect.provide(requirements), Effect.scoped),

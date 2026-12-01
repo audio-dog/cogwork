@@ -101,7 +101,7 @@ export function SettingsSidebar() {
     const section = findSection(entry.sectionId);
     if (!section) return;
     setQuery("");
-    navigate({
+    void navigate({
       ...section.link,
       search: { focus: entry.id, jump: DateTime.nowUnsafe().epochMilliseconds },
     });

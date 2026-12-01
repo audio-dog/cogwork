@@ -96,6 +96,7 @@ export const fakeGit = (
     readonly operation?: GitOperationInProgress;
     readonly addFailure?: GitError;
     readonly addAfterRemoval?: string;
+    readonly beforeAdd?: Effect.Effect<void>;
     readonly fetchFailure?: GitError;
     readonly rebaseFailure?: GitError;
     readonly removeFailure?: GitError;
@@ -103,6 +104,24 @@ export const fakeGit = (
 ) => {
   const remotes = new Set(options.remoteBranches ?? []);
   const requiredRemoval = options.addAfterRemoval;
+  const addWorktreeOrFail = (args: AddWorktreeArgs) => {
+    if (options.addFailure) return Effect.fail(options.addFailure);
+    const add = Ref.update(recorder.added, (log) => [...log, args]);
+    if (!requiredRemoval) return add;
+    return Ref.get(recorder.removedPaths).pipe(
+      Effect.flatMap((removed) =>
+        removed.includes(requiredRemoval)
+          ? add
+          : Effect.fail(
+              new GitError({
+                command: `worktree add ${args.worktreePath}`,
+                message: `${args.worktreePath} already exists`,
+                retryable: true,
+              }),
+            ),
+      ),
+    );
+  };
   return {
     fetch: (_repoPath: string, remote: string, fetchOptions?: FetchOptions) =>
       Ref.update(recorder.fetched, (log) => [
@@ -111,24 +130,8 @@ export const fakeGit = (
       ]).pipe(Effect.andThen(options.fetchFailure ? Effect.fail(options.fetchFailure) : Effect.void)),
     remoteBranchExists: (_repoPath: string, _remote: string, branch: string) =>
       Effect.succeed(remotes.has(branch)),
-    addWorktree: (args: AddWorktreeArgs) => {
-      if (options.addFailure) return Effect.fail(options.addFailure);
-      const add = Ref.update(recorder.added, (log) => [...log, args]);
-      if (!requiredRemoval) return add;
-      return Ref.get(recorder.removedPaths).pipe(
-        Effect.flatMap((removed) =>
-          removed.includes(requiredRemoval)
-            ? add
-            : Effect.fail(
-                new GitError({
-                  command: `worktree add ${args.worktreePath}`,
-                  message: `${args.worktreePath} already exists`,
-                  retryable: true,
-                }),
-              ),
-        ),
-      );
-    },
+    addWorktree: (args: AddWorktreeArgs) =>
+      (options.beforeAdd ?? Effect.void).pipe(Effect.andThen(addWorktreeOrFail(args))),
     removeWorktree: (_repoPath: string, worktreePath: string, force: boolean) =>
       options.removeFailure === undefined
         ? Ref.update(recorder.removed, (log) => [...log, { path: worktreePath, force }])
@@ -170,7 +173,13 @@ export const fakeGit = (
 export const fakeFs = (
   recorder: Recorder,
   stats: Readonly<Record<string, FileStat>>,
-  registerOnRemove?: WorktreeEntry,
+  {
+    registerOnRemove,
+    beforeCommand,
+  }: {
+    readonly registerOnRemove?: WorktreeEntry;
+    readonly beforeCommand?: Effect.Effect<void>;
+  } = {},
 ) =>
   ({
     linkFile: (target: string, linkPath: string) =>
@@ -185,12 +194,17 @@ export const fakeFs = (
         Effect.andThen(
           preservesTarget
             ? Effect.succeed(false)
-            : Ref.update(recorder.removedPaths, (paths) => [...paths, target]).pipe(Effect.as(true)),
+            : Effect.as(
+                Ref.update(recorder.removedPaths, (paths) => [...paths, target]),
+                true,
+              ),
         ),
       );
     },
     runCommand: (cwd: string, command: string) =>
-      Ref.update(recorder.commands, (log) => [...log, { cwd, command }]),
+      (beforeCommand ?? Effect.void).pipe(
+        Effect.andThen(Ref.update(recorder.commands, (log) => [...log, { cwd, command }])),
+      ),
     stat: (target: string) => Effect.succeed(stats[target] ?? null),
   }) satisfies WorktreeFsService;
 
@@ -209,7 +223,7 @@ const recordedDependencies = (
     ),
     Layer.effect(
       WorktreeFs,
-      Effect.map(WorktreeRecorder, (recorder) => fakeFs(recorder, stats, registerOnRemove)),
+      Effect.map(WorktreeRecorder, (recorder) => fakeFs(recorder, stats, { registerOnRemove })),
     ),
   );
 

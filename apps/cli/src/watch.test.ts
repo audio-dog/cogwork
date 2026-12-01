@@ -45,7 +45,7 @@ const drain = (activities: ReadonlyArray<RunActivity>): ReadonlyArray<string> =>
   )[1];
 
 const hasControlChar = (text: string) =>
-  [...text].some((char) => {
+  Array.from(text).some((char) => {
     const code = char.codePointAt(0) ?? 0;
     return code <= 0x1f || (code >= 0x7f && code <= 0x9f);
   });

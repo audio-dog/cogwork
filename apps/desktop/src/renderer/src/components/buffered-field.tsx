@@ -64,7 +64,7 @@ const useBufferedText = (value: string, save: (text: string) => Promise<string>)
     },
     blur: () => {
       editing.current = false;
-      if (draft.dirty) submit(draft.text);
+      if (draft.dirty) void submit(draft.text);
     },
   };
 };

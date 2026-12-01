@@ -3,7 +3,7 @@ import {
   Priority,
   RunPlanWorkContextProse,
   RunSubject,
-  type WorkflowAvailability,
+  WorkflowAvailability,
   type WorkflowCatalogEntry,
   WorkflowCatalogKey,
   WorkflowId,
@@ -161,7 +161,7 @@ export const combineTriggerSources = (sources: ReadonlyArray<TriggerSource>) =>
         filters: grouped.flatMap(({ filters = [] }) => filters),
         availability: (entry) =>
           grouped.find((source) => ownsEntry(source, entry))?.availability(entry) ??
-          Effect.succeed({ _tag: "Unavailable", reason: `Unknown ${entry} entry` }),
+          Effect.succeed(WorkflowAvailability.cases.Unavailable.make({ reason: `Unknown ${entry} entry` })),
         options: grouped.flatMap(({ options = [] }) => options),
         observe: (subscriptions, readPort, reportHealth) => {
           const members = grouped
