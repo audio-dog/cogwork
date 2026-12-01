@@ -3,6 +3,7 @@ import {
   agUiUsage,
   type ModelLevel,
   RunPlan,
+  RunPlanContributionMember,
   RunPlanSubagent,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
@@ -296,14 +297,26 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
         const plan = RunPlan.make({
           ...request,
           skills: [
-            { identity: "local:repo/skill/release", name: "release", source: skillFile },
-            { identity: "local:repo/skill/broken", name: "broken", source: `${skillRoot}/broken.md` },
-            { identity: "local:repo/skill/missing", name: "missing", source: `${skillRoot}/missing.md` },
-            {
+            RunPlanContributionMember.make({
+              identity: "local:repo/skill/release",
+              name: "release",
+              source: skillFile,
+            }),
+            RunPlanContributionMember.make({
+              identity: "local:repo/skill/broken",
+              name: "broken",
+              source: `${skillRoot}/broken.md`,
+            }),
+            RunPlanContributionMember.make({
+              identity: "local:repo/skill/missing",
+              name: "missing",
+              source: `${skillRoot}/missing.md`,
+            }),
+            RunPlanContributionMember.make({
               identity: "local:repo/skill/oversized",
               name: "oversized",
               source: `${skillRoot}/oversized.md`,
-            },
+            }),
           ],
           sandbox: { ...request.sandbox, workspace: checkout },
         });

@@ -1,4 +1,11 @@
-import { type AgUiEvent, agUiIsFileDiffUnavailableEvent, type RunId, RunPlan } from "@cogwork/contracts";
+import {
+  type AgUiEvent,
+  agUiIsFileDiffUnavailableEvent,
+  type RunId,
+  RunPlan,
+  RunPlanOperatingInstructions,
+  RunPlanResource,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import { EventType } from "@tanstack/ai";
 import { getSandbox } from "@tanstack/ai-sandbox";
@@ -96,11 +103,11 @@ describe("external Harness runtime checkout", { timeout: 30_000 }, () => {
         const plan = RunPlan.make({
           ...request,
           sandbox: { ...request.sandbox, workspace: checkout },
-          operatingInstructions: {
+          operatingInstructions: RunPlanOperatingInstructions.make({
             name: "implement-agent",
             path: resourceDirectory,
-            resources: [{ source: resource, content: "supporting guide" }],
-          },
+            resources: [RunPlanResource.make({ source: resource, content: "supporting guide" })],
+          }),
         });
         const base = descriptor(terminalEvents, probe);
         const harness = make([

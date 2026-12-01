@@ -1,4 +1,12 @@
-import { keyOf, LineageId, RunId, WorkflowActionOrigin, type WorkspaceId } from "@cogwork/contracts";
+import {
+  keyOf,
+  LineageId,
+  RunId,
+  RunPlanWorkContextComment,
+  RunPlanWorkContextProse,
+  WorkflowActionOrigin,
+  type WorkspaceId,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -17,6 +25,7 @@ import {
   issueNotBlockedKey,
   firstIssueId,
   unchangedIssueId,
+  comment,
   commentedTrigger,
   label,
   subscription,
@@ -28,14 +37,29 @@ import {
 import type { TriggerEvent } from "./trigger-source";
 import type { WorkflowArtifactStoreService } from "./workflow-artifact-store";
 
-const workContext = {
+const workContext = RunPlanWorkContextProse.make({
   body: "Body",
   comments: [
-    { author: "maintainer", authorAssociation: "MEMBER", body: "1", createdAtMillis: 900 },
-    { author: "maintainer", authorAssociation: "MEMBER", body: "2", createdAtMillis: 2_000 },
-    { author: "outside-user", authorAssociation: "NONE", body: "5", createdAtMillis: 1_600 },
+    RunPlanWorkContextComment.make({
+      author: "maintainer",
+      authorAssociation: "MEMBER",
+      body: "1",
+      createdAtMillis: 900,
+    }),
+    RunPlanWorkContextComment.make({
+      author: "maintainer",
+      authorAssociation: "MEMBER",
+      body: "2",
+      createdAtMillis: 2_000,
+    }),
+    RunPlanWorkContextComment.make({
+      author: "outside-user",
+      authorAssociation: "NONE",
+      body: "5",
+      createdAtMillis: 1_600,
+    }),
   ],
-};
+});
 
 describe("Tracker Trigger source", () => {
   it.effect(
@@ -121,6 +145,29 @@ describe("Tracker Trigger source", () => {
       assert.deepStrictEqual(event?.cause, { _tag: "Cogwork", origin: origin.item, lineage });
     });
   });
+
+  it.effect(
+    "leaves a provider comment that fails the Work Context checks to the Trigger event decode",
+    () => {
+      const untrimmed = { ...comment("1", 900, true), author: " maintainer " };
+      const source = makeTrackerTriggerSource(
+        "github",
+        {
+          ...tracker({ labelled: [item(1)] }),
+          readTriggerProse: () => Effect.succeed({ body: "Body", comments: [untrimmed] }),
+        },
+        Effect.succeed(registryState),
+        null,
+      );
+      return Effect.gen(function* () {
+        const [event] = yield* source
+          .observe([subscription(issueHasLabelKey, "labelled")])
+          .pipe(Stream.take(1), Stream.runCollect);
+
+        assert.strictEqual(event?.workContext?.comments[0]?.author, " maintainer ");
+      });
+    },
+  );
 
   it.effect(
     "reads open items with a filtered Trigger's label, so an unblocked item that did not change is seen",

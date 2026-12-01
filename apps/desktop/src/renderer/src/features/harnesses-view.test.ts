@@ -1,6 +1,7 @@
 import {
   defaultControlStore,
   HarnessCatalog,
+  HarnessEnablement,
   HarnessName,
   HarnessOptionCatalog,
   HarnessReadiness,
@@ -93,7 +94,7 @@ describe("applyHarnessEnablement", () => {
     const codex = item(HarnessState.cases.Ready.make({}), null);
     const controlStore = {
       ...defaultControlStore,
-      harnessSettings: [{ harness: codex.harness, enabled: false }],
+      harnessSettings: [HarnessEnablement.make({ harness: codex.harness, enabled: false })],
     };
 
     expect(applyHarnessEnablement([codex], controlStore)[0]?.enabled).toBe(false);
@@ -106,7 +107,11 @@ describe("harnessItems", () => {
     const readiness = HarnessReadiness.make({ harnesses: [observed], checkedAtMillis: 12 });
     const catalog = HarnessCatalog.make({
       harness: observed.harness,
-      catalog: { models: [], policyProfiles: [], provenance: { source: "managed" } },
+      catalog: HarnessOptionCatalog.make({
+        models: [],
+        policyProfiles: [],
+        provenance: { source: "managed" },
+      }),
     });
 
     expect(harnessItems(readiness, [catalog])).toEqual([{ ...observed, catalog: catalog.catalog }]);
@@ -115,7 +120,11 @@ describe("harnessItems", () => {
   it("shows catalog entries while readiness is still loading", () => {
     const catalog = HarnessCatalog.make({
       harness: HarnessName.make("codex"),
-      catalog: { models: [], policyProfiles: [], provenance: { source: "managed" } },
+      catalog: HarnessOptionCatalog.make({
+        models: [],
+        policyProfiles: [],
+        provenance: { source: "managed" },
+      }),
     });
 
     expect(harnessItems(null, [catalog])).toEqual([
@@ -137,7 +146,7 @@ describe("harnessEnablementView", () => {
     const harness = HarnessName.make("codex");
     const updated = {
       ...board,
-      harnessSettings: [{ harness, enabled: false }],
+      harnessSettings: [HarnessEnablement.make({ harness, enabled: false })],
     };
 
     expect(harnessEnablementView(board, { base: board, updated })).toEqual({
@@ -151,7 +160,7 @@ describe("harnessEnablementView", () => {
     const harness = HarnessName.make("codex");
     const updated = {
       ...base,
-      harnessSettings: [{ harness, enabled: false }],
+      harnessSettings: [HarnessEnablement.make({ harness, enabled: false })],
     };
 
     expect(harnessEnablementView(null, { base, updated })).toEqual({
@@ -166,7 +175,7 @@ describe("harnessEnablementView", () => {
     const harness = HarnessName.make("codex");
     const updated = {
       ...base,
-      harnessSettings: [{ harness, enabled: false }],
+      harnessSettings: [HarnessEnablement.make({ harness, enabled: false })],
     };
 
     expect(harnessEnablementView(board, { base, updated })).toEqual({
@@ -178,7 +187,7 @@ describe("harnessEnablementView", () => {
   it("uses the Board after it publishes the submitted enablement", () => {
     const base = defaultControlStore;
     const harness = HarnessName.make("codex");
-    const updated = { ...base, harnessSettings: [{ harness, enabled: false }] };
+    const updated = { ...base, harnessSettings: [HarnessEnablement.make({ harness, enabled: false })] };
     const board = { ...updated };
 
     expect(harnessEnablementView(board, { base, updated })).toEqual({
