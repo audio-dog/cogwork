@@ -5,7 +5,7 @@ import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
-import { IssueSearchInput, makeIssueSearchTool } from "./issue-search-tool";
+import * as IssueSearchTool from "./issue-search-tool";
 import { makeEmpty } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 
@@ -21,7 +21,7 @@ it.effect("rejects blank and oversized issue searches", () =>
   Effect.forEach(
     [" ", "x".repeat(201)],
     (query) =>
-      Schema.decodeEffect(IssueSearchInput)({ query }).pipe(
+      Schema.decodeEffect(IssueSearchTool.IssueSearchInput)({ query }).pipe(
         Effect.result,
         Effect.map((decoded) => assert.isTrue(Result.isFailure(decoded))),
       ),
@@ -32,7 +32,7 @@ it.effect("rejects blank and oversized issue searches", () =>
 it.effect("searches supplied Workspace issue titles", () =>
   Effect.gen(function* () {
     const base = yield* makeEmpty;
-    const tool = makeIssueSearchTool(
+    const tool = IssueSearchTool.make(
       {
         ...base,
         observe: () =>
@@ -99,7 +99,7 @@ it.effect("bounds issue reads and returned prose", () =>
       priority: "medium" as const,
       followUp: null,
     }));
-    const tool = makeIssueSearchTool(
+    const tool = IssueSearchTool.make(
       {
         ...base,
         observe: () => Effect.succeed(items),

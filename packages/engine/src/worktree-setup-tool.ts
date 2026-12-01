@@ -16,7 +16,7 @@ const failedSetup = (error: WorktreeFsError) => ({
 
 type RunPromise = <A>(effect: Effect.Effect<A>, options?: Effect.RunOptions) => Promise<A>;
 
-export const makeWorktreeSetupTool = (setup: Effect.Effect<void, WorktreeFsError>, runPromise: RunPromise) =>
+export const make = (setup: Effect.Effect<void, WorktreeFsError>, runPromise: RunPromise) =>
   toolDefinition({
     name: "worktree-setup",
     description:
