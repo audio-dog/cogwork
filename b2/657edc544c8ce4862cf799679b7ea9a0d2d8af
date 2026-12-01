@@ -1,0 +1,121 @@
+oxlint.config.ts
+  s_3c890124326c6e::t_5f8704196cd274 6,10,12,56-57,121-126,142-143,195,199,201
+CODING_STANDARDS.md
+  s_4dd1b4558a88a2::t_2e821c1df17846 41-43
+apps/desktop/src/main/ipc-fixtures.ts
+  s_4dd1b4558a88a2::t_5101c0893cd3f1 1-83
+apps/desktop/src/main/ipc-profiling.test.ts
+  s_4dd1b4558a88a2::t_f8402c59f7a176 1-264
+apps/desktop/src/main/ipc.test.ts
+  s_4dd1b4558a88a2::t_47975094c59ec0 4-7,9-19,39,46-51,54-61,63-66,68-93,95-114,116-153,155-177,179-183,185-187,189-192,194-196,198-224,226-230,232-234,236-238,240-242,244-248,250-252,254-257,259-283
+apps/desktop/src/main/ipc.ts
+  s_4dd1b4558a88a2::t_9bdbf3854b0c45 32,199
+apps/desktop/src/main/process-health.ts
+  s_4dd1b4558a88a2::t_242dc163c7ba2f 4-5,20-23,29,34,44,51-54,81-86
+apps/desktop/src/main/quit.test.ts
+  s_4dd1b4558a88a2::t_ce98a1f63e5f59 1-2,4,40-45,47-48,50-53,55-57,59,61-66,68-72,74,76-77,79,81-83
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  s_4dd1b4558a88a2::t_e3d2bd95f7483f 30,146-188,249-259
+apps/desktop/src/renderer/src/components/customize-place-menu.tsx
+  s_4dd1b4558a88a2::t_fe61d38624bdab 36-38,167
+apps/desktop/src/renderer/src/components/provider-picker.tsx
+  s_4dd1b4558a88a2::t_16de92816b949b 251-281,285,310-312
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  s_4dd1b4558a88a2::t_12cba4924b167d 187-217,351
+apps/desktop/src/renderer/src/features/workflow-daemon-provider.test.tsx
+  s_4dd1b4558a88a2::t_9f74bb5492c121 4-5,8,22,27,35-36,41-42,44,52-53,67,70,78-109,114-115,128-130,132,134-136,138-146
+apps/desktop/src/renderer/src/features/workflow-defaults.ts
+  s_4dd1b4558a88a2::t_bf4721567db2a9 10,20-21
+apps/desktop/src/renderer/src/features/workflow-edits.test.ts
+  s_4dd1b4558a88a2::t_5d48febd0c3663 1-6,12-13,33-34,51,66-86,88
+apps/desktop/src/renderer/src/features/workflow-edits.ts
+  s_4dd1b4558a88a2::t_ef8b74e1b4c049 10,24
+apps/desktop/src/renderer/src/features/workflow-import-review.test.ts
+  s_4dd1b4558a88a2::t_3558b0321d0627 2-3,6,9,11,49,52-64,66-71
+configs/lint/areas/f-05.ts
+  s_4dd1b4558a88a2::t_8bff535d5c9a88 1-14
+configs/lint/areas/f-11.ts
+  s_4dd1b4558a88a2::t_6a52ff2ae022c7 1-14
+configs/lint/areas/f-20.ts
+  s_4dd1b4558a88a2::t_4fbc202395e3c5 1-20
+configs/lint/oxlint-plugin/index.ts
+  s_4dd1b4558a88a2::t_7f69e7ad25062a 11,24
+configs/lint/oxlint-plugin/rules/no-ternary-in-ternary-branch-function.ts
+  s_4dd1b4558a88a2::t_7d852b25f86d56 1-38
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function-arrow-branch/invalid-example.ts
+  s_4dd1b4558a88a2::t_02ac7d13645be3 1-4
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function-arrow-branch/valid-example.ts
+  s_4dd1b4558a88a2::t_6e7bc9135be805 1-6
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function/invalid-example.ts
+  s_4dd1b4558a88a2::t_0d54d729a16c49 1-4
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function/valid-example.ts
+  s_4dd1b4558a88a2::t_41817504bace94 1-8
+configs/lint/tests/rules.test.mjs
+  s_4dd1b4558a88a2::t_737e12824002d9 252-269
+packages/contracts/src/workflow-edit.ts
+  s_4dd1b4558a88a2::t_e288fabae5a197 108-112,120
+packages/engine/src/connection-verify.test.ts
+  s_4dd1b4558a88a2::t_543165f03bdb21 26
+packages/engine/src/connection.ts
+  s_4dd1b4558a88a2::t_56abf0ab572c03 261-262
+packages/engine/src/coordination-control-store.ts
+  s_4dd1b4558a88a2::t_0f293ead4aa7cd 73-77,229
+packages/engine/src/granola-source-fixtures.ts
+  s_4dd1b4558a88a2::t_6cc6c7df4d6f2f 146
+packages/engine/src/linear/oauth.test.ts
+  s_4dd1b4558a88a2::t_493b19ed0bf3d0 280-281,283
+packages/engine/src/tracker-trigger-source.ts
+  s_4dd1b4558a88a2::t_b40f2b6da159c6 1-7,80-82,156
+packages/engine/src/trigger-observation-fixtures.ts
+  s_4dd1b4558a88a2::t_92a0214c074511 285-287,296
+packages/engine/src/trigger-observation.test.ts
+  s_4dd1b4558a88a2::t_5772ac717d72e7 139
+packages/engine/src/trigger-observation.ts
+  s_4dd1b4558a88a2::t_d98e3f2a43b6d9 70,74,94-96,177,199,227,294,309,328,372,375,388,417,426,428-431,442-453,464,475
+packages/engine/src/trigger-source.ts
+  s_4dd1b4558a88a2::t_fed786ae085687 104-112
+packages/engine/src/watch-activity.test.ts
+  s_4dd1b4558a88a2::t_c0d7069916fcf7 17-19,24,29,59,68-70,89,125,164,167,186,213,234,284,293,320,372
+packages/engine/src/workflow-action-entry.ts
+  s_4dd1b4558a88a2::t_6a395f485d3f07 31-37
+packages/engine/src/workflow-action-plan-store.ts
+  s_4dd1b4558a88a2::t_9b352c9c6917a8 85,136,170,189-196,199,217
+packages/engine/src/workflow-action-plan.ts
+  s_4dd1b4558a88a2::t_f0d7e5822ac595 47-48,50,53-60,144,159-182,314
+packages/engine/src/workflow-actions-cogwork.ts
+  s_4dd1b4558a88a2::t_02ff8d7417e3bf 25,115,119
+packages/engine/src/workflow-actions-issue.test.ts
+  s_4dd1b4558a88a2::t_97ada714fbbf55 3,38-41,47-48,53-59,63,74-75,84,108-117,156,168-169,202,242
+packages/engine/src/workflow-actions-issue.ts
+  s_4dd1b4558a88a2::t_1f03231dd90df3 135
+packages/engine/src/workflow-actions-slack.test.ts
+  s_4dd1b4558a88a2::t_2e6fe25dd1fe42 3,20,24-26,34,65-66,68,76,80
+packages/engine/src/workflow-fixtures.ts
+  s_4dd1b4558a88a2::t_f2078c9d055cab 89,111
+packages/engine/src/workflow-run-cancel.test.ts
+  s_4dd1b4558a88a2::t_a444018520da84 67-70,75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b2657edc544c8ce4862cf799679b7ea9a0d2d8af",
+  "prompts": {},
+  "sessions": {
+    "s_3c890124326c6e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "fbc20204-ca81-4cf2-8b07-2d2e512aa06d",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4dd1b4558a88a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0881b5ff-ee9d-454a-be00-e1cb74d77654",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
