@@ -1,13 +1,17 @@
 import {
+  Cause,
   keyOf,
   LineageId,
   RunId,
   validateWorkflow,
+  WorkflowActionTarget,
   WorkflowCatalogKey,
   WorkflowDocument,
   WorkflowId,
   WorkflowNodeId,
+  WorkflowWorkspaceSelection,
   WorkItemId,
+  WorkItemRef,
   WorkspaceConfig,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
@@ -59,13 +63,13 @@ const workspaceFor = (system: IssueTrackerApp) =>
   );
 
 const admissionFor = (workspace: RegisteredWorkspace): TriggerAdmission => {
-  const ref = { _tag: "Issue", workspace: workspace.config.id, id: item } as const;
+  const ref = WorkItemRef.cases.Issue.make({ workspace: workspace.config.id, id: item });
   const entry = WorkflowCatalogKey.make(`${workspace.config.issueTracker.type}.issue-changed`);
   return {
     event: {
       key: ref,
       revision: "1",
-      cause: { _tag: "Unknown" },
+      cause: Cause.cases.Unknown.make({}),
       atMillis: 1,
       entry,
       workspace: workspace.config.id,
@@ -162,7 +166,7 @@ describe("Issue Action entries", () => {
       validateWorkflow(
         WorkflowDocument.make({
           name: "Cross-tracker writes",
-          workspaces: { _tag: "Every" },
+          workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
           triggers: [
             {
               id: WorkflowNodeId.make("labelled"),
@@ -221,14 +225,17 @@ describe("Issue Action entries", () => {
           repository: null,
         };
 
-        assert.deepStrictEqual(yield* targetOf("create-issue", workspaceId, {}), {
-          _tag: "NewIssue",
-          ...frozen,
-        });
-        assert.deepStrictEqual(yield* targetOf("create-issue", "none", {}), { _tag: "NoWorkspace" });
+        assert.deepStrictEqual(
+          yield* targetOf("create-issue", workspaceId, {}),
+          WorkflowActionTarget.cases.NewIssue.make(frozen),
+        );
+        assert.deepStrictEqual(
+          yield* targetOf("create-issue", "none", {}),
+          WorkflowActionTarget.cases.NoWorkspace.make({}),
+        );
         assert.deepStrictEqual(
           yield* targetOf("comment-issue", workspaceId, { issue: `${workspaceId}:${existingIssue}` }),
-          { _tag: "ExistingIssue", ...frozen, issue: existingIssue },
+          WorkflowActionTarget.cases.ExistingIssue.make({ ...frozen, issue: existingIssue }),
         );
         const otherWorkspace = yield* Effect.result(
           targetOf("comment-issue", workspaceId, { issue: `other-repo:${existingIssue}` }),
@@ -243,7 +250,7 @@ describe("Issue Action entries", () => {
         const admission = admissionFor(workspace);
         const document = WorkflowDocument.make({
           name: "Issue writes",
-          workspaces: { _tag: "Every" },
+          workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
           triggers: [],
           operations: [writeOperation(system)],
         });

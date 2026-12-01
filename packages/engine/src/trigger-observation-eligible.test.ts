@@ -16,7 +16,7 @@ import { DaemonEventBus, make as makeDaemonEventBus } from "./daemon-event-bus";
 import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
-import { make } from "./trigger-observation";
+import { internalLayer, make } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import {
   coordinationService,
@@ -84,6 +84,7 @@ const observeWaitingOrder = Effect.fn("TriggerObservationTest.observeWaitingOrde
   const store = yield* makeMemoryTriggerObservationStore;
   yield* store.putAll(admissions);
   const observation = yield* make.pipe(
+    Effect.provide(internalLayer),
     Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true)))),
     Effect.provideService(Coordination, coordination),
     Effect.provideService(TriggerSources, []),
@@ -114,6 +115,7 @@ const observeDisabledSibling = Effect.fn("TriggerObservationTest.observeDisabled
     }),
   } satisfies WorkflowsService;
   const observation = yield* make.pipe(
+    Effect.provide(internalLayer),
     Effect.provideService(Workflows, workflows),
     Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
     Effect.provideService(TriggerSources, []),
@@ -162,6 +164,7 @@ describe("TriggerObservation", () => {
       });
       yield* store.putAll([admission("200.000", 200_000), admission("100.000", 100_000)]);
       const observation = yield* make.pipe(
+        Effect.provide(internalLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, []),
@@ -232,6 +235,7 @@ describe("TriggerObservation", () => {
           ),
       } satisfies CoordinationService;
       const observation = yield* make.pipe(
+        Effect.provide(internalLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, parkedCoordination),
         Effect.provideService(TriggerSources, []),
@@ -333,6 +337,7 @@ describe("TriggerObservation", () => {
         admission("conflict:head:base-2", 4_000),
       ]);
       const observation = yield* make.pipe(
+        Effect.provide(internalLayer),
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true)))),
         Effect.provideService(Coordination, coordination),
         Effect.provideService(TriggerSources, []),

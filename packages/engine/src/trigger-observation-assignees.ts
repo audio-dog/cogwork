@@ -1,6 +1,8 @@
 import { WorkItemId, WorkItemRef, type WorkspaceId } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Semaphore from "effect/Semaphore";
@@ -23,7 +25,7 @@ const namesAllowlisted = (allowlist: ReadonlyArray<string>, assignees: ReadonlyA
 const freshAssignees = (snapshot: AssigneeSnapshot | undefined, now: number) =>
   snapshot && now - snapshot.atMillis < assigneeSnapshotTtl ? snapshot.assignees : null;
 
-export const makeAssigneeGate = Effect.gen(function* () {
+export const make = Effect.gen(function* () {
   const tracker = yield* IssueTracker;
   const registry = yield* WorkspaceRegistry;
   const assigneeGate = Semaphore.makeUnsafe(1);
@@ -129,3 +131,9 @@ export const makeAssigneeGate = Effect.gen(function* () {
 
   return passesAssigneeGate;
 });
+
+export class AssigneeGate extends Context.Service<AssigneeGate, Effect.Success<typeof make>>()(
+  "@cogwork/engine/trigger-observation-assignees/AssigneeGate",
+) {}
+
+export const layer = Layer.effect(AssigneeGate, make);

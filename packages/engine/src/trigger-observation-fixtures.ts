@@ -29,7 +29,7 @@ import {
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { makeScriptedSource } from "./scripted-source";
-import { make } from "./trigger-observation";
+import { internalLayer, make } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import {
   makeMemoryTriggerObservationStore,
@@ -186,6 +186,7 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
     const coordination =
       options.coordination ?? coordinationService(memoryStore.processed, observed, sourceRevision);
     const observation = yield* make.pipe(
+      Effect.provide(internalLayer),
       Effect.provideService(Workflows, workflowService(current)),
       Effect.provideService(Coordination, coordination),
       Effect.provideService(TriggerSources, options.sources ?? [scripted.source]),

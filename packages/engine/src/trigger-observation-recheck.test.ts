@@ -11,7 +11,7 @@ import { DaemonEventBus, make as makeDaemonEventBus } from "./daemon-event-bus";
 import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
-import { make } from "./trigger-observation";
+import { internalLayer, make } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import {
   coordinationService,
@@ -58,6 +58,7 @@ describe("TriggerObservation recheck", () => {
       recheck: sourceRecheck,
     };
     const observation = yield* make.pipe(
+      Effect.provide(internalLayer),
       Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, published)))),
       Effect.provideService(
         Coordination,

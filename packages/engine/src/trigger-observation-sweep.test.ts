@@ -28,7 +28,7 @@ import {
 } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
-import { make } from "./trigger-observation";
+import { internalLayer, make } from "./trigger-observation";
 import {
   coordinationService,
   lineage,
@@ -245,6 +245,7 @@ describe("TriggerObservation", () => {
         },
       } satisfies TriggerSource;
       const observation = yield* make.pipe(
+        Effect.provide(internalLayer),
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordination),
         Effect.provideService(TriggerSources, [sweepSource]),
@@ -310,6 +311,7 @@ describe("TriggerObservation", () => {
       ]);
       const parked = yield* parkedCoordination(start - 60 * 86_400_000);
       const observation = yield* make.pipe(
+        Effect.provide(internalLayer),
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, sweepDocument)))),
         Effect.provideService(Coordination, parked),
         Effect.provideService(TriggerSources, [clockSource]),
@@ -360,6 +362,7 @@ describe("TriggerObservation", () => {
       const ownedItem = { ...selectedTrackerItem, lastTouchedAtMillis: idleSince } satisfies TrackerItem;
       const parked = yield* parkedCoordination(idleSince);
       const observation = yield* make.pipe(
+        Effect.provide(internalLayer),
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, sweepDocument)))),
         Effect.provideService(Coordination, parked),
         Effect.provideService(TriggerSources, [clockSource]),

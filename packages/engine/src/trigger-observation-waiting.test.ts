@@ -11,7 +11,7 @@ import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracke
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { trackerTriggerFilters } from "./tracker-trigger-source";
-import { make } from "./trigger-observation";
+import { internalLayer, make } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import {
   coordinationService,
@@ -45,6 +45,7 @@ const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssu
     observe: () => Stream.empty,
   } satisfies TriggerSource;
   const observation = yield* make.pipe(
+    Effect.provide(internalLayer),
     Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true)))),
     Effect.provideService(
       Coordination,

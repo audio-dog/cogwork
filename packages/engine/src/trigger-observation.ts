@@ -2,11 +2,12 @@ import {
   type ControlStoreFailure,
   DaemonEvent,
   keyOf,
-  type ParkReason,
+  ParkReason,
   type SchedulerQueue,
   type TriggerSourceHealth,
   type WaitingItem,
   type WorkflowCatalog,
+  WorkItemRef,
 } from "@cogwork/contracts";
 import * as EffectCause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -14,6 +15,7 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FiberMap from "effect/FiberMap";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
 import * as Schedule from "effect/Schedule";
@@ -36,7 +38,7 @@ import {
   type TriggerAdmission,
   queuedAdmissionOrder,
 } from "./trigger-observation-admission";
-import { makeAssigneeGate } from "./trigger-observation-assignees";
+import { AssigneeGate, layer as assigneeGateLayer } from "./trigger-observation-assignees";
 import { TriggerObservationStore, type TriggerObservationStoreError } from "./trigger-observation-store";
 import {
   addressedSubscriptions,
@@ -49,7 +51,7 @@ import {
   subscriptionIdentity,
   subscriptionsOf,
 } from "./trigger-observation-subscriptions";
-import { makeSweepReadPort } from "./trigger-observation-sweep";
+import { layer as sweepReadPortLayer, SweepReadPort } from "./trigger-observation-sweep";
 import {
   ownsEntry,
   Recheck,
@@ -83,7 +85,7 @@ const olderFirst = (left: TriggerAdmission, right: TriggerAdmission) =>
   admissionIsOlder(left, right) ? -1 : 1;
 
 const isOpenAndUnprocessed = ({ gate, isUnprocessedRevision }: AdmissionState) =>
-  isUnprocessedRevision && gate._tag === "Open";
+  isUnprocessedRevision && Predicate.isTagged(gate, "Open");
 
 const passesFilters = ({ admission }: AdmissionState) =>
   passesTriggerFilters(admission.subscription, admission.event);
@@ -94,7 +96,10 @@ const isWaiting = (state: AdmissionState) => isOpenAndUnprocessed(state) && !pas
 
 const planRejectionOf = (event: TriggerEvent) =>
   event.payload?._tag === "GranolaNoteRejected"
-    ? ({ _tag: "PlanRejected", reason: event.payload.reason, entry: event.entry } satisfies ParkReason)
+    ? ParkReason.cases.PlanRejected.make(
+        { reason: event.payload.reason, entry: event.entry },
+        { disableChecks: true },
+      )
     : null;
 
 const samePlanRejection = (left: ParkReason | undefined, right: ParkReason | null) =>
@@ -152,8 +157,8 @@ export const make = Effect.gen(function* () {
   const changes = yield* PubSub.unbounded<TriggerAdmission>();
   const refreshGate = Semaphore.makeUnsafe(1);
 
-  const sweepReadPort = yield* makeSweepReadPort;
-  const passesAssigneeGate = yield* makeAssigneeGate;
+  const sweepReadPort = yield* SweepReadPort;
+  const passesAssigneeGate = yield* AssigneeGate;
 
   const setHealth = (
     source: TriggerSource["id"],
@@ -363,7 +368,7 @@ export const make = Effect.gen(function* () {
   const wakeFollowUps = (pending: ReadonlyArray<TriggerAdmission>) =>
     Effect.forEach(
       Map.groupBy(
-        pending.filter(({ event }) => event.key._tag === "PullRequest"),
+        pending.filter(({ event }) => WorkItemRef.guards.PullRequest(event.key)),
         ({ event }) => keyOf(event.key),
       ).values(),
       wakeFollowUp,
@@ -486,4 +491,6 @@ export const TriggerObservation = Context.Reference<TriggerObservationService>(
   { defaultValue: () => unavailableObservation },
 );
 
-export const layer = Layer.effect(TriggerObservation, make);
+export const internalLayer = Layer.mergeAll(assigneeGateLayer, sweepReadPortLayer);
+
+export const layer = Layer.effect(TriggerObservation, make).pipe(Layer.provide(internalLayer));
