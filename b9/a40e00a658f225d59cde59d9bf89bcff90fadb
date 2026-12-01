@@ -1,0 +1,51 @@
+packages/claude-code/src/harness-environment.test.ts
+  s_acd7956e21325e::t_d6f603507a84ad 171-172
+  s_acd7956e21325e::t_8737d50bc24f1e 181
+  s_acd7956e21325e::t_ec976ea568ade1 180
+  s_acd7956e21325e::t_3e34c2b30fc94d 67
+packages/claude-code/src/fixtures/fake-claude.mjs
+  s_acd7956e21325e::t_ef43ceec77f326 11
+  s_acd7956e21325e::t_c36ac7d7675e3b 91-92
+packages/claude-code/src/harness-fixtures.ts
+  s_acd7956e21325e::t_8f850ecfdb21f5 415-416
+  s_acd7956e21325e::t_c390b0c726654c 376-377
+packages/claude-code/src/harness-host.test.ts
+  s_65a72a017b163f::t_8c04f12e4c4f58 252,255
+  s_65a72a017b163f::t_19c6c938da11fe 40
+  s_acd7956e21325e::t_1f2c2842946108 253-254
+  s_acd7956e21325e::t_b4ba245702bc7c 214,216
+  s_acd7956e21325e::t_6119eaf8a3b322 1-2
+  s_acd7956e21325e::t_86434f429e2c79 244-251,256-267
+  s_acd7956e21325e::t_d05e533e5aa766 37-38
+  s_acd7956e21325e::t_3e479ce822d181 39,41,268-271
+packages/claude-code/src/harness.ts
+  s_acd7956e21325e::t_08f0c3ec1beb98 9,16
+  s_acd7956e21325e::t_3099eb95c81e4b 33
+packages/claude-code/src/harness-launch-config.ts
+  s_acd7956e21325e::t_059b1586586186 1-127
+  s_acd7956e21325e::t_c678a6e180fbcd 128-132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b9a40e00a658f225d59cde59d9bf89bcff90fadb",
+  "prompts": {},
+  "sessions": {
+    "s_65a72a017b163f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "947c1e11-0076-4125-a895-63542d25c62d",
+        "model": "claude-opus-5-5-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_acd7956e21325e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b291a210-b7bc-4f7a-b657-f0f92e62ec45",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
