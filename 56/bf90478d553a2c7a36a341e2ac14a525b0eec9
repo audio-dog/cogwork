@@ -1,0 +1,20 @@
+apps/desktop/src/main/daemon-bridge.test.ts
+  h_46518a29d4dd91 24-37
+apps/desktop/src/main/daemon-paths.ts
+  h_46518a29d4dd91 3,5
+apps/desktop/src/main/engine-command.test.ts
+  h_46518a29d4dd91 2,15,23,30-31,38,45-49,52
+apps/desktop/src/main/index.ts
+  h_46518a29d4dd91 46-47,110-115,117-131,176
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "56bf90478d553a2c7a36a341e2ac14a525b0eec9",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
