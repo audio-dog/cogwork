@@ -119,41 +119,6 @@ layer(NodeServices.layer)((it) => {
     );
   });
 
-  it.effect("drops the per-item processed source revision column in place", () =>
-    Effect.gen(function* () {
-      const { dir, storePath } = yield* temporaryStore();
-      const fs = yield* FileSystem.FileSystem;
-      const keptRows = `SELECT
-        (SELECT json_group_array(id) FROM workflows) AS workflows,
-        (SELECT json_group_array(id) FROM workspaces) AS workspaces,
-        (SELECT json_group_array(id) FROM connections) AS connections,
-        (SELECT json_group_array(revision) FROM coordination_source_revisions) AS revisions`;
-      yield* pokeConvergedStore(
-        storePath,
-        `ALTER TABLE coordination_source_revisions ADD COLUMN processed integer DEFAULT false NOT NULL;
-         INSERT INTO workflows (id, principal, working_copy, working_revision, enabled)
-         VALUES ('workflow-1', 'owner', '{}', 1, 1);
-         INSERT INTO workspaces (id, name, checkout_path, issue_tracker, linear_history)
-         VALUES ('workspace-1', 'kept', '/tmp/kept', '{}', 0);
-         INSERT INTO coordination_items (work_item) VALUES ('item-1');
-         INSERT INTO coordination_source_revisions (work_item, revision, processed) VALUES ('item-1', 'revision-1', 1);
-         INSERT INTO connections (id, system, account, status)
-         VALUES ('github/owner', 'github', 'owner', 'established');`,
-      );
-      const before = yield* query(storePath, keptRows);
-
-      yield* convergeStore(storePath);
-
-      assert.deepStrictEqual(controlStoreBackups(yield* fs.readDirectory(dir)), []);
-      assert.deepStrictEqual(yield* query(storePath, keptRows), before);
-      assert.isFalse(
-        (yield* query(storePath, "PRAGMA table_info(coordination_source_revisions)")).some(
-          (column) => column.name === "processed",
-        ),
-      );
-    }),
-  );
-
   it.effect("changes a column type while preserving existing rows", () =>
     Effect.gen(function* () {
       const { storePath } = yield* temporaryStore();

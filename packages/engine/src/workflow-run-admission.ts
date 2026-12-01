@@ -3,6 +3,7 @@ import {
   LineageId,
   RunPlanWorkContextProse,
   type RunId,
+  type WorkflowActionPlan,
   type WorkflowOperationElement,
   type WorkflowRecord,
 } from "@cogwork/contracts";
@@ -34,6 +35,14 @@ export const actedAdmission = (admission: TriggerAdmission, attempt: RunId): Tri
   ...admission,
   lineage: { ...admission.lineage, parent: LineageId.make(attempt) },
 });
+
+export const resumedLineageParentOf = (admission: TriggerAdmission, plan: WorkflowActionPlan) =>
+  admission.event.key._tag === "FanOutChild" ? null : plan.attempt;
+
+export const replannedAdmission = (admission: TriggerAdmission, plan: WorkflowActionPlan) => {
+  const parent = resumedLineageParentOf(admission, plan);
+  return parent === null ? admission : actedAdmission(admission, parent);
+};
 
 const encodeElement = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown, { space: 2 }));
 
