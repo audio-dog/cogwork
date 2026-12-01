@@ -1,0 +1,75 @@
+apps/desktop/src/renderer/src/features/working-copy-provider.tsx
+  s_3c3e7f71810635::t_6c77affc485ddb 45,61,68
+apps/desktop/src/renderer/src/routes/settings/scheduling.tsx
+  s_3c3e7f71810635::t_2ea04b8527096d 11,87
+apps/desktop/src/renderer/src/testing/working-copies.ts
+  s_3c3e7f71810635::t_8fde7e24618571 8,23
+apps/desktop/src/renderer/src/testing/working-copy-daemon.ts
+  s_3c3e7f71810635::t_7bb64ba8176690 8,12,20-25,56,106,114,119
+configs/lint/areas/c-04.ts
+  s_3c3e7f71810635::t_c36295c67c49e8 1-13
+configs/lint/areas/c-09.ts
+  s_3c3e7f71810635::t_22bc6595cfdacd 1-20
+oxlint.config.ts
+  s_3c3e7f71810635::t_d7fb4c19d3a89a 4,8,149,155
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_3c3e7f71810635::t_3a30d791c37d3e 20,485
+packages/engine/src/provider-trigger-source.ts
+  s_3c3e7f71810635::t_da6c2f8c1ec862 298
+packages/engine/src/tracker-trigger-source.test.ts
+  s_3c3e7f71810635::t_e75170f7eb93cd 2,9,85,102,109,124,147,193-195,217-219
+packages/engine/src/tracker-trigger-source.ts
+  s_3c3e7f71810635::t_2b8e50f663b898 2,4,7,37,83,86,147,221,251,366,381
+packages/engine/src/trigger-observation-assignees.ts
+  s_3c3e7f71810635::t_f6e2cf33bc39ad 3,5,28,31,72,86,134-139
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  s_3c3e7f71810635::t_e9b816710df995 14-21,58
+packages/engine/src/trigger-observation-eligible.test.ts
+  s_3c3e7f71810635::t_27fe78d55b41f7 31,88,119,168,239,341
+packages/engine/src/trigger-observation-fixtures.ts
+  s_3c3e7f71810635::t_ef821dd9035fa2 16,35,41,52-53,194
+packages/engine/src/trigger-observation-recheck.test.ts
+  s_3c3e7f71810635::t_3ecfcc8f6103c2 24,62
+packages/engine/src/trigger-observation-sources.test.ts
+  s_3c3e7f71810635::t_5cc5b25b0dda3f 51,67,194,256,294,333
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_3c3e7f71810635::t_0faba9a61cbe27 43,249,315,366
+packages/engine/src/trigger-observation-sweep.ts
+  s_3c3e7f71810635::t_80fb893f6dd4d6 2,4,43-47,193-194
+packages/engine/src/trigger-observation-waiting.test.ts
+  s_3c3e7f71810635::t_1800ac54630beb 23,49
+packages/engine/src/trigger-observation.test.ts
+  s_3c3e7f71810635::t_876a7882f5f78a 1-9,42,50,70,89,113,121,131,134,177,190,237,248,297,314,317,319,323-325,332,364,376,379,388,408
+packages/engine/src/trigger-observation.ts
+  s_3c3e7f71810635::t_a10955ae496b90 5,10,18,41,54,88,98-102,106-107,160-161,371,494-496
+packages/engine/src/trigger-source.ts
+  s_3c3e7f71810635::t_50636de58bd515 6,164
+packages/engine/src/workflow-action-plan-parking.test.ts
+  s_3c3e7f71810635::t_dfa64d8dba7030 2,16,52,69,127-129,265-271
+packages/engine/src/workflow-action-plan-pull-requests.test.ts
+  s_3c3e7f71810635::t_e021d3d6ff47f6 8,25-29,90,144-146,208,261,299,407
+packages/engine/src/workflow-action-plan-slack.test.ts
+  s_3c3e7f71810635::t_42a56f213b408d 1-8,12,65,87-92,96-99,207-210,232
+packages/engine/src/workflow-action-plan.ts
+  s_3c3e7f71810635::t_c3fd2a3fcf1892 5,19,22,25-26,90-92,110,251-262,294,299-302,305,312,315,320,322-326,333,338,342,345,367-368,395,404-408,411,414-416,425,427-428,439-440,444
+packages/engine/src/workflow-actions-cogwork.ts
+  s_3c3e7f71810635::t_01f47117d9a0bb 4,41
+packages/engine/src/workflow-actions-issue.test.ts
+  s_3c3e7f71810635::t_39dbd6a6a5a887 2,7,12,14,66,72,169,228-235,238,253,291-299
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dce1b036381820f140ad9679619d6935eff3be4c",
+  "prompts": {},
+  "sessions": {
+    "s_3c3e7f71810635": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "da82afc3-170c-4e89-8a01-568d714655d9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
