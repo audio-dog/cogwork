@@ -42,20 +42,14 @@ const tokenBody = {
 
 const realFetch = globalThis.fetch.bind(globalThis);
 
-const requestBody = (init: RequestInit | undefined) => (typeof init?.body === "string" ? init.body : "");
-
-const requestUrl = (input: string | URL | Request) => {
-  if (typeof input === "string") return input;
-  if (input instanceof URL) return input.href;
-  return input.url;
-};
+const requestUrl = (input: string | URL | Request) => (input instanceof Request ? input.url : String(input));
 
 // Routes the two Linear endpoints the flow touches to canned responses. The loopback callback is
 // driven separately by the fake browser opener, which hits the real server directly.
 const routedFetch: typeof globalThis.fetch = (input, init) => {
   const url = requestUrl(input);
   if (url.includes("/oauth/token")) return Promise.resolve(Response.json(tokenBody));
-  const data = requestBody(init).includes("query viewer")
+  const data = String(init?.body).includes("query viewer")
     ? { data: { viewer: { id: "bot-user" } } }
     : { data: { organization: { id: "org-uuid", name: "Acme", urlKey: "acme", projectStatuses: [] } } };
   return Promise.resolve(Response.json(data));

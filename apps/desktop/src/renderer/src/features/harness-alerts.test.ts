@@ -4,10 +4,14 @@ import {
   HarnessReadinessItem,
   HarnessSignIn,
   HarnessState,
+  ParkReason,
   WorkflowPark,
   WorkflowRecord,
+  WorkflowWorkspaceSelection,
+  WorkItemRef,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
@@ -37,7 +41,7 @@ const operation = (id: string, harness: string | null) => ({
 const workflow = (enabled: boolean, harness: string | null) => {
   const document = {
     name: "Triage",
-    workspaces: { _tag: "Every" },
+    workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
     triggers: [],
     operations: [operation("triage", harness)],
   };
@@ -64,9 +68,11 @@ const notSignedIn = HarnessState.cases.NotSignedIn.make({
   signIn: HarnessSignIn.make({ command: "claude auth login" }),
 });
 
-const park = (reason: { readonly _tag: string }, operation = "triage") =>
+const WorkItemInput = Data.taggedEnum<typeof WorkItemRef.Encoded>();
+
+const park = (reason: ParkReason, operation = "triage") =>
   decodePark({
-    item: { _tag: "Issue", workspace: "acme", id: "#1" },
+    item: WorkItemInput.Issue({ workspace: "acme", id: "#1" }),
     workflow: "triage",
     publishedRevision: 1,
     operation,
@@ -180,9 +186,9 @@ describe("harnessAlerts", () => {
         defaultHarness: null,
         readiness: readiness(notSignedIn),
         parks: [
-          yield* park({ _tag: "MissingOperation" }),
-          yield* park({ _tag: "HopCap" }),
-          yield* park({ _tag: "MissingOperation" }, "review"),
+          yield* park(ParkReason.cases.MissingOperation.make({})),
+          yield* park(ParkReason.cases.HopCap.make({})),
+          yield* park(ParkReason.cases.MissingOperation.make({}), "review"),
         ],
         dismissed: {},
       });

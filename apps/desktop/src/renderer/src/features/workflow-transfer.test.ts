@@ -1,4 +1,4 @@
-import { WorkflowDocument } from "@cogwork/contracts";
+import { WorkflowDocument, WorkflowWorkspaceSelection } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
@@ -12,7 +12,7 @@ const stringifyJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown))
 
 const decodedWorkflowDocument = Schema.decodeEffect(WorkflowDocument)({
   name: "Ship the review",
-  workspaces: { _tag: "Every" },
+  workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
   triggers: [
     {
       id: "started",
@@ -82,7 +82,11 @@ describe("workflow transfer", () => {
   it.effect("asks for a field the file left out", () =>
     Effect.gen(function* () {
       const failure = yield* importedFailure(
-        yield* stringifyJson({ workspaces: { _tag: "Every" }, triggers: [], operations: [] }),
+        yield* stringifyJson({
+          workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
+          triggers: [],
+          operations: [],
+        }),
       );
 
       assert.strictEqual(failure._tag, "WorkflowImportError");
