@@ -28,6 +28,7 @@ import f22 from "./configs/lint/areas/f-22.ts";
 import f23 from "./configs/lint/areas/f-23.ts";
 import f24 from "./configs/lint/areas/f-24.ts";
 import t01 from "./configs/lint/areas/t-01.ts";
+import t02 from "./configs/lint/areas/t-02.ts";
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
 import effect from "./configs/lint/oxlint/effect.ts";
 import shekohex from "./configs/lint/oxlint/shekohex.ts";
@@ -144,6 +145,7 @@ export default defineConfig({
     c07,
     f24,
     t01,
+    t02,
     c11,
     c12,
   ],

@@ -132,7 +132,7 @@ export function RegisterWorkspaceDialog() {
           return;
         }
         setOpen(false);
-        navigate({ to: "/workspaces/$workspaceId", params: { workspaceId: workspace } });
+        void navigate({ to: "/workspaces/$workspaceId", params: { workspaceId: workspace } });
       }),
     );
   };

@@ -6,6 +6,7 @@ import {
   HarnessReadinessItem,
   HarnessState,
 } from "@cogwork/contracts";
+import * as Struct from "effect/Struct";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
@@ -34,14 +35,14 @@ const model = {
     { type: "boolean" as const, id: "speed", label: "Speed", defaultValue: false },
   ],
 };
-const catalog = {
-  ...HarnessOptionCatalog.make({
+const catalog = Struct.assign(
+  HarnessOptionCatalog.make({
     models: [HarnessCatalogChoice.make(model)],
     policyProfiles: ["full"],
     provenance: { source: "managed" },
   }),
-  harness,
-} satisfies AvailableHarnessCatalog;
+  { harness },
+) satisfies AvailableHarnessCatalog;
 const readiness = HarnessReadiness.make({
   checkedAtMillis: 1,
   harnesses: [

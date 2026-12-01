@@ -110,7 +110,9 @@ export class WorkflowImportError extends Data.TaggedError("WorkflowImportError")
 }> {}
 
 const visibleFileName = (name: string) =>
-  [...name].filter((character) => character.charCodeAt(0) >= 32).join("");
+  Array.from(name)
+    .filter((character) => character.charCodeAt(0) >= 32)
+    .join("");
 
 export const workflowExportFileName = (name: string) => {
   const cleaned = visibleFileName(name)

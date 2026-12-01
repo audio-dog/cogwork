@@ -22,11 +22,11 @@ import { installShutdownBeforeQuit } from "./quit";
 
 const makeApp = () => {
   const requestQuit = () => {
-    const event: Event = { preventDefault: vi.fn<Event["preventDefault"]>(), defaultPrevented: false };
+    const preventDefault = vi.fn<Event["preventDefault"]>();
     const handler = electron.callbacks.willQuit;
     if (!handler) throw new Error("Quit handler was not installed");
-    handler(event);
-    return event;
+    handler({ preventDefault, defaultPrevented: false });
+    return { preventDefault };
   };
   return { app, requestQuit };
 };
@@ -47,21 +47,21 @@ it.effect("waits for one shutdown before permitting quit", () =>
     const first = requestQuit();
     const repeated = requestQuit();
 
-    assert.lengthOf(vi.mocked(first.preventDefault).mock.calls, 1);
-    assert.lengthOf(vi.mocked(repeated.preventDefault).mock.calls, 1);
+    assert.lengthOf(first.preventDefault.mock.calls, 1);
+    assert.lengthOf(repeated.preventDefault.mock.calls, 1);
     assert.lengthOf(dispose.mock.calls, 1);
-    assert.isEmpty(vi.mocked(app.quit).mock.calls);
+    assert.isEmpty(electron.app.quit.mock.calls);
 
     shutdown.resolve();
     yield* Effect.promise(() => shutdown.promise);
     yield* Effect.yieldNow;
 
-    assert.lengthOf(vi.mocked(app.quit).mock.calls, 1);
+    assert.lengthOf(electron.app.quit.mock.calls, 1);
 
     const resumed = requestQuit();
-    assert.isEmpty(vi.mocked(resumed.preventDefault).mock.calls);
+    assert.isEmpty(resumed.preventDefault.mock.calls);
     assert.lengthOf(dispose.mock.calls, 1);
-    assert.lengthOf(vi.mocked(app.quit).mock.calls, 1);
+    assert.lengthOf(electron.app.quit.mock.calls, 1);
   }),
 );
 
@@ -73,11 +73,11 @@ it.effect("resumes quit when shutdown fails", () =>
 
     const event = requestQuit();
 
-    assert.lengthOf(vi.mocked(event.preventDefault).mock.calls, 1);
+    assert.lengthOf(event.preventDefault.mock.calls, 1);
     assert.lengthOf(dispose.mock.calls, 1);
 
     yield* Effect.yieldNow;
 
-    assert.lengthOf(vi.mocked(app.quit).mock.calls, 1);
+    assert.lengthOf(electron.app.quit.mock.calls, 1);
   }),
 );

@@ -5,6 +5,7 @@ import {
   HarnessOptionCatalog,
   type ModelOptionSelections,
 } from "@cogwork/contracts";
+import * as Struct from "effect/Struct";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
@@ -30,14 +31,14 @@ const speed = {
 
 const model = HarnessCatalogChoice.make({ value: "model-a", label: "Model A", options: [effort, speed] });
 
-const catalog = {
-  ...HarnessOptionCatalog.make({
+const catalog = Struct.assign(
+  HarnessOptionCatalog.make({
     models: [model],
     policyProfiles: ["full"],
     provenance: { source: "managed" },
   }),
-  harness: HarnessName.make("cursor"),
-} satisfies AvailableHarnessCatalog;
+  { harness: HarnessName.make("cursor") },
+) satisfies AvailableHarnessCatalog;
 
 const options = [
   { descriptor: effort, value: "high", source: "inherited" },
