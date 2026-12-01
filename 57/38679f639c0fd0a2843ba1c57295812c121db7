@@ -1,0 +1,120 @@
+apps/cli/src/platform-fixtures.ts
+  h_46518a29d4dd91 18,89-92
+apps/cli/src/rpc.ts
+  h_46518a29d4dd91 226,238,261
+apps/cli/src/terminal-text.ts
+  h_46518a29d4dd91 7-9
+apps/cli/src/watch.test.ts
+  h_46518a29d4dd91 48
+apps/desktop/src/main/index.ts
+  h_46518a29d4dd91 102,324
+apps/desktop/src/main/quit.test.ts
+  h_46518a29d4dd91 25,28-29,50-51,53,59,62,64,76,81
+apps/desktop/src/main/window.ts
+  h_46518a29d4dd91 25,27,97
+apps/desktop/src/renderer/src/components/buffered-field.tsx
+  h_46518a29d4dd91 67
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  h_46518a29d4dd91 240
+apps/desktop/src/renderer/src/components/provider-picker.test.tsx
+  h_46518a29d4dd91 9,38-39,44-45
+apps/desktop/src/renderer/src/components/providers-settings-provider.test.ts
+  h_46518a29d4dd91 5
+apps/desktop/src/renderer/src/components/providers-settings-provider.tsx
+  h_46518a29d4dd91 1-155
+apps/desktop/src/renderer/src/components/register-workspace-dialog.tsx
+  h_46518a29d4dd91 135
+apps/desktop/src/renderer/src/components/route-error.tsx
+  h_46518a29d4dd91 21
+apps/desktop/src/renderer/src/components/settings-sidebar.tsx
+  h_46518a29d4dd91 104
+apps/desktop/src/renderer/src/components/traits-menu.test.tsx
+  h_46518a29d4dd91 8,34-35,40-41
+apps/desktop/src/renderer/src/features/connection-form.test.ts
+  h_46518a29d4dd91 58
+apps/desktop/src/renderer/src/features/desktop-notifications.tsx
+  h_46518a29d4dd91 83
+apps/desktop/src/renderer/src/features/harnesses-view.test.ts
+  h_46518a29d4dd91 12,35,117-119
+apps/desktop/src/renderer/src/features/harnesses-view.ts
+  h_46518a29d4dd91 10,25-32,39-41
+apps/desktop/src/renderer/src/features/operation-settings.ts
+  h_46518a29d4dd91 22,52,135
+apps/desktop/src/renderer/src/features/use-engine-status.ts
+  h_46518a29d4dd91 44
+apps/desktop/src/renderer/src/features/use-window-preferences.ts
+  h_46518a29d4dd91 18
+apps/desktop/src/renderer/src/features/workflow-transfer.ts
+  h_46518a29d4dd91 113-115
+apps/desktop/src/renderer/src/routes/_app/attention.tsx
+  h_46518a29d4dd91 72,75,83
+apps/desktop/src/renderer/src/routes/settings/providers.tsx
+  h_46518a29d4dd91 20,23,37
+apps/desktop/src/renderer/src/store/right-panel.test.ts
+  h_46518a29d4dd91 19-21
+apps/desktop/src/renderer/src/store/right-panel.ts
+  h_46518a29d4dd91 75,80,82-83,97,99,104
+configs/lint/areas/c-07.ts
+  h_46518a29d4dd91 1-30
+configs/lint/areas/t-02.ts
+  h_46518a29d4dd91 1-48
+oxlint.config.ts
+  h_46518a29d4dd91 6,32,147,150
+packages/cursor-acp/src/harness.test.ts
+  h_46518a29d4dd91 22,90-94,96-106,108-120,176,206-212,347-352,441-448,450-466
+packages/engine/src/authoring-tree.ts
+  h_46518a29d4dd91 12,44
+packages/engine/src/clock-source.test.ts
+  h_46518a29d4dd91 1-8,13,120,123,163
+packages/engine/src/clock-source.ts
+  h_46518a29d4dd91 2,4,9,259,261,305,403
+packages/engine/src/commands.ts
+  h_46518a29d4dd91 39,56,198,277
+packages/engine/src/connection-verify.ts
+  h_46518a29d4dd91 10,47,60,71,75,85
+packages/engine/src/connection.test.ts
+  h_46518a29d4dd91 1,17,33
+packages/engine/src/connection.ts
+  h_46518a29d4dd91 8,16,52-53,169-170,270-273,280,303,387
+packages/engine/src/coordination-contract.ts
+  h_46518a29d4dd91 1,7,32-36,48-51,59
+packages/engine/src/coordination-control-store.test.ts
+  h_46518a29d4dd91 1-10,20,26-27,30,51,70,84,130,136,140,147,158
+packages/engine/src/coordination-control-store.ts
+  h_46518a29d4dd91 19,416
+packages/engine/src/coordination-fold.test.ts
+  h_46518a29d4dd91 1,4,69,97,114-116,124-125,132,138,158-161,167,169,200,219,227,235,243,251,259,261-263
+packages/engine/src/coordination.ts
+  h_46518a29d4dd91 10,18,22,48-55,158,162,166,170,174-175,233-234,248,411-431
+packages/engine/src/crash-recovery.ts
+  h_46518a29d4dd91 1,28
+packages/engine/src/credential-store.ts
+  h_46518a29d4dd91 11,379,387,397
+packages/engine/src/daemon-event-bus.test.ts
+  h_46518a29d4dd91 19,30,115
+packages/engine/src/daemon-event-bus.ts
+  h_46518a29d4dd91 11,78,100-101
+packages/engine/src/github/cli-credential.test.ts
+  h_46518a29d4dd91 35-38
+packages/engine/src/github/ready-to-merge.test.ts
+  h_46518a29d4dd91 12,59-61
+packages/engine/src/granola-http.ts
+  h_46518a29d4dd91 1,3,6,87-92
+packages/engine/src/linear/client-credentials.test.ts
+  h_46518a29d4dd91 57-60
+packages/engine/src/linear/oauth.test.ts
+  h_46518a29d4dd91 296-299
+packages/process-diagnostics/src/process-profiler.ts
+  h_46518a29d4dd91 195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5738679f639c0fd0a2843ba1c57295812c121db7",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
