@@ -13,18 +13,6 @@ const socketInTempDir = Effect.fn("DaemonBridgeTest.socketInTempDir")(function* 
   return path.join(directory, name);
 });
 
-const listen = (socketPath: string, onConnection: (socket: net.Socket) => void) =>
-  Effect.acquireRelease(
-    Effect.callback<net.Server>((resume) => {
-      const server = net.createServer(onConnection);
-      server.listen(socketPath, () => resume(Effect.succeed(server)));
-    }),
-    (server) =>
-      Effect.callback<void>((resume) => {
-        server.close(() => resume(Effect.void));
-      }),
-  );
-
 const sink = { onData: () => {}, onClosed: () => {} };
 
 it.live("relays opaque frames and closes the socket with its owning scope", () =>
@@ -33,11 +21,20 @@ it.live("relays opaque frames and closes the socket with its owning scope", () =
     const connection = Deferred.makeUnsafe<net.Socket>();
     const received = Deferred.makeUnsafe<string>();
     const closed = Deferred.makeUnsafe<void>();
-    yield* listen(socketPath, (socket) => {
-      Deferred.doneUnsafe(connection, Effect.succeed(socket));
-      socket.once("data", (chunk) => Deferred.doneUnsafe(received, Effect.succeed(chunk.toString())));
-      socket.once("close", () => Deferred.doneUnsafe(closed, Effect.void));
-    });
+    yield* Effect.acquireRelease(
+      Effect.callback<net.Server>((resume) => {
+        const server = net.createServer((socket) => {
+          Deferred.doneUnsafe(connection, Effect.succeed(socket));
+          socket.once("data", (chunk) => Deferred.doneUnsafe(received, Effect.succeed(chunk.toString())));
+          socket.once("close", () => Deferred.doneUnsafe(closed, Effect.void));
+        });
+        server.listen(socketPath, () => resume(Effect.succeed(server)));
+      }),
+      (server) =>
+        Effect.callback<void>((resume) => {
+          server.close(() => resume(Effect.void));
+        }),
+    );
     const scope = yield* Effect.acquireRelease(Scope.make(), (owned) => Scope.close(owned, Exit.void));
 
     const port = yield* createDaemonBridgePort(socketPath, sink).pipe(Scope.provide(scope));

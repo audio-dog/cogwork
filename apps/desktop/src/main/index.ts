@@ -43,7 +43,8 @@ const requestQuit = () => {
 };
 
 const windowPreferences = createWindowPreferencesStore();
-const socketPath: string = Effect.runSync(defaultSocketPath.pipe(Effect.provide(NodePath.layer)));
+const path: Path.Path = Effect.runSync(Effect.provide(Path.Path, NodePath.layer));
+const socketPath = defaultSocketPath(path);
 const diagnosticsDirectory = dirname(socketPath);
 
 const windowDeps: MainWindowDeps = {
@@ -106,31 +107,28 @@ const makeDesktopNotifications = () =>
     launchIdentifier: shellState.launchIdentifier,
   });
 
-const makeSupervisorLayer = (environment: NodeJS.ProcessEnv) =>
-  Layer.unwrap(
-    Effect.map(Path.Path, (path) => {
-      const baseDir = app.isPackaged ? process.resourcesPath : join(app.getAppPath(), "..", "..");
-      const shutdown = resolveEngineShutdownBudgets();
-      return engineSupervisorLayer({
-        command: () =>
-          resolveEngineCommand(path, {
-            socketPath,
-            packaged: app.isPackaged,
-            baseDir,
-            nodeBinary: process.env.COGWORK_NODE,
-            engineEntry: process.env.COGWORK_ENGINE_ENTRY,
-            drainGraceSeconds: shutdown.drainGraceSeconds,
-            profiling: windowPreferences.get().profiling,
-            performanceWorkspace: process.env.COGWORK_PERFORMANCE_WORKSPACE,
-          }),
-        environment,
+const makeSupervisorLayer = (environment: NodeJS.ProcessEnv) => {
+  const baseDir = app.isPackaged ? process.resourcesPath : join(app.getAppPath(), "..", "..");
+  const shutdown = resolveEngineShutdownBudgets();
+  return engineSupervisorLayer({
+    command: () =>
+      resolveEngineCommand(path, {
         socketPath,
-        probe: isDaemonListening,
-        awaitReachable: waitForDaemonListening,
-        terminateTimeout: shutdown.terminateTimeoutMillis,
-      });
-    }),
-  );
+        packaged: app.isPackaged,
+        baseDir,
+        nodeBinary: process.env.COGWORK_NODE,
+        engineEntry: process.env.COGWORK_ENGINE_ENTRY,
+        drainGraceSeconds: shutdown.drainGraceSeconds,
+        profiling: windowPreferences.get().profiling,
+        performanceWorkspace: process.env.COGWORK_PERFORMANCE_WORKSPACE,
+      }),
+    environment,
+    socketPath,
+    probe: isDaemonListening,
+    awaitReachable: waitForDaemonListening,
+    terminateTimeout: shutdown.terminateTimeoutMillis,
+  });
+};
 
 const captureMainProfile = (input: ProcessProfileInput) =>
   makeLiveProcessProfiler().pipe(
@@ -175,9 +173,7 @@ const childProcessSpawnerLayer = NodeChildProcessSpawner.layer.pipe(
 );
 
 const makeRuntimeLayer = (environment: NodeJS.ProcessEnv) => {
-  const supervisor = makeSupervisorLayer(environment).pipe(
-    Layer.provide(Layer.merge(childProcessSpawnerLayer, NodePath.layer)),
-  );
+  const supervisor = makeSupervisorLayer(environment).pipe(Layer.provide(childProcessSpawnerLayer));
   const publisher = engineStatusPublisherLayer.pipe(
     Layer.provide(supervisor),
     Layer.provide(engineLoggerLayer),

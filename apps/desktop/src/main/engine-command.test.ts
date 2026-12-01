@@ -1,5 +1,5 @@
 import * as NodePath from "@effect/platform-node/NodePath";
-import { assert, describe, expect, it, layer } from "@effect/vitest";
+import { assert, describe, it, layer } from "@effect/vitest";
 import { Effect, Path } from "effect";
 
 import { type EngineCommand, resolveEngineCommand, resolveEngineShutdownBudgets } from "./engine-command";
@@ -12,7 +12,7 @@ describe("resolveEngineShutdownBudgets", () => {
   it("allows daemon drain to finish before supervisor termination", () => {
     const budgets = resolveEngineShutdownBudgets();
 
-    expect(budgets.terminateTimeoutMillis).toBeGreaterThan(budgets.drainGraceSeconds * 1_000);
+    assert.isAbove(budgets.terminateTimeoutMillis, budgets.drainGraceSeconds * 1_000);
   });
 });
 
@@ -20,35 +20,36 @@ layer(NodePath.layer)("resolveEngineCommand", (it) => {
   it.effect("starts development diagnostics before the CLI's tsx loader", () =>
     Effect.gen(function* () {
       const path = yield* Path.Path;
-      const baseDir = "/repo";
-      const cliDir = path.join(baseDir, "apps", "cli");
-      const command = resolveEngineCommand(path, { socketPath, packaged: false, baseDir });
+      const command = resolveEngineCommand(path, { socketPath, packaged: false, baseDir: "/repo" });
 
       assert.strictEqual(command.command, "node");
       assert.deepStrictEqual(command.args, [
         "--report-on-fatalerror",
         "--diagnostic-dir=/home/me/.cogwork",
         "--heapsnapshot-near-heap-limit=3",
-        path.join(cliDir, "node_modules", "tsx", "dist", "cli.mjs"),
-        path.join(cliDir, "src", "main.ts"),
+        "/repo/apps/cli/node_modules/tsx/dist/cli.mjs",
+        "/repo/apps/cli/src/main.ts",
         "daemon",
         "--socket",
         socketPath,
         "--drain-grace",
         "5",
       ]);
-      assert.strictEqual(command.cwd, cliDir);
+      assert.strictEqual(command.cwd, "/repo/apps/cli");
     }),
   );
 
   it.effect("runs a bundled engine entry with node when packaged", () =>
     Effect.gen(function* () {
       const path = yield* Path.Path;
-      const baseDir = "/Applications/cogwork.app/Contents/Resources";
-      const command = resolveEngineCommand(path, { socketPath, packaged: true, baseDir });
+      const command = resolveEngineCommand(path, {
+        socketPath,
+        packaged: true,
+        baseDir: "/Applications/cogwork.app/Contents/Resources",
+      });
 
       assert.strictEqual(command.command, "node");
-      assert.include(command.args, path.join(baseDir, "engine", "index.js"));
+      assert.include(command.args, "/Applications/cogwork.app/Contents/Resources/engine/index.js");
       assert.include(command.args, socketPath);
     }),
   );
