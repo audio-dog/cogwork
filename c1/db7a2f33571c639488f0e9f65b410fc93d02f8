@@ -1,0 +1,41 @@
+configs/lint/areas/f-20.ts
+  s_414b744f388a45::t_240a5d9602cd7e 1-20
+packages/engine/src/trigger-observation.test.ts
+  s_414b744f388a45::t_b76c214a93a126 139
+packages/engine/src/trigger-observation.ts
+  s_414b744f388a45::t_ae5d86ab9a0c2e 70,74,174,196,224,291,306,325,372,385,423,425-428,439-450,461,472
+packages/engine/src/trigger-source.ts
+  s_414b744f388a45::t_20005008067b0f 104-112
+packages/engine/src/watch-activity.test.ts
+  s_414b744f388a45::t_5ae5bb0572407f 17-19,24,29,59,68-70,89,125,164,167,186,213,234,284,293,320,372
+packages/engine/src/workflow-action-entry.ts
+  s_414b744f388a45::t_18522c5e25bce8 31-37
+packages/engine/src/workflow-action-plan-store.ts
+  s_414b744f388a45::t_dd4e2bef92ec53 85,136,170,189-196,199,217
+packages/engine/src/workflow-action-plan.ts
+  s_414b744f388a45::t_3692eabaf136b0 47-48,50,53-60,144,159-182,314
+packages/engine/src/workflow-actions-cogwork.ts
+  s_414b744f388a45::t_8f138d026d0192 25,115,119
+packages/engine/src/workflow-actions-issue.test.ts
+  s_414b744f388a45::t_dc8681b8e445cd 3,38-41,47-48,53-59,63,74-75,84,108-117,156,168-169,202,242
+packages/engine/src/workflow-actions-issue.ts
+  s_414b744f388a45::t_386e601087e3f3 135
+packages/engine/src/workflow-actions-slack.test.ts
+  s_414b744f388a45::t_815d92150f92bc 3,20,24-26,34,65-66,68,76,80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c1db7a2f33571c639488f0e9f65b410fc93d02f8",
+  "prompts": {},
+  "sessions": {
+    "s_414b744f388a45": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "ee7b383a-de97-4b8a-be0f-0964608c25c0",
+        "model": "claude-opus-5-5-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
