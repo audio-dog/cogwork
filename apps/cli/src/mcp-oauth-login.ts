@@ -33,13 +33,6 @@ export interface McpOAuthLoginConfig {
   readonly loginName: string;
 }
 
-export interface McpOAuthGrant {
-  readonly clientId: string;
-  readonly tokenEndpoint: string;
-  readonly resource: string;
-  readonly token: CredentialStore.StoredToken;
-}
-
 const failure = (message: string) => new McpOAuthLoginError({ message });
 
 const redirectUri = (port: number) => `http://127.0.0.1:${port}/oauth/callback`;
@@ -152,7 +145,7 @@ export const login = Effect.fn("mcp-oauth.login")(function* (config: McpOAuthLog
     tokenEndpoint,
     resource: session.discovery?.resourceMetadata?.resource ?? config.endpoint,
     token: storedToken(session.tokens, now),
-  } satisfies McpOAuthGrant;
+  };
 });
 
 const RefreshResponse = Schema.Struct({

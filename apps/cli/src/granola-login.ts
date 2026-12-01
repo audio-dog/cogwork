@@ -1,5 +1,5 @@
 import { ConnectionFailure } from "@cogwork/contracts";
-import { Granola } from "@cogwork/engine";
+import { type CredentialStore, Granola } from "@cogwork/engine";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -32,10 +32,13 @@ const makeLogin = (config: GranolaLoginConfig, account: string) =>
       (error) =>
         new ConnectionFailure({ operation: "login Granola", connectionId: null, message: error.message }),
     ),
+    Effect.withSpan("granola.login"),
   );
 
-export const makeTokenRefresh = (client: HttpClient.HttpClient) =>
-  McpOAuth.makeTokenRefresh(client, loginName);
+export const makeTokenRefresh = (client: HttpClient.HttpClient): CredentialStore.TokenRefresh => {
+  const refresh = McpOAuth.makeTokenRefresh(client, loginName);
+  return (request) => refresh(request).pipe(Effect.withSpan("granola.oauth.tokenRefresh"));
+};
 
 export const granolaLoginLayer = (
   config: GranolaLoginConfig = { endpoint: "https://mcp.granola.ai/mcp", redirectPort: 63_339 },
