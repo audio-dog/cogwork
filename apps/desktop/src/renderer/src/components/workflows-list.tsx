@@ -52,7 +52,9 @@ const fileDrag = (event: { readonly dataTransfer: DataTransfer | null }) => {
 };
 
 const downloadWorkflow = (workflow: WorkflowDocument) => {
-  const url = URL.createObjectURL(new Blob([exportWorkflow(workflow)], { type: "application/json" }));
+  const url = URL.createObjectURL(
+    new Blob([Effect.runSync(exportWorkflow(workflow))], { type: "application/json" }),
+  );
   const anchor = document.createElement("a");
   anchor.href = url;
   anchor.download = workflowExportFileName(workflow.name);

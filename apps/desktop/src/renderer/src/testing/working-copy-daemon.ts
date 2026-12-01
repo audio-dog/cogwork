@@ -35,7 +35,7 @@ export interface MemoryDaemonProbe {
 }
 
 export class MemoryDaemon extends Context.Service<MemoryDaemon, MemoryDaemonProbe>()(
-  "@cogwork/desktop/testing/working-copy-daemon/MemoryDaemon",
+  "@cogwork/desktop/renderer/src/testing/working-copy-daemon/MemoryDaemon",
 ) {}
 
 const encodeEdits = Schema.encodeEffect(WorkflowEditBatch);

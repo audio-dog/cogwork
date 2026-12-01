@@ -13,7 +13,6 @@ import {
 } from "@cogwork/contracts";
 import { useAtomRefresh, useAtomSet, useAtomValue } from "@effect/atom-react";
 import { useUpdateEffect } from "@react-hookz/web";
-import * as Schema from "effect/Schema";
 import { createContext, type ReactNode, use, useState } from "react";
 
 import { useConfiguration } from "../components/configuration-provider";
@@ -72,8 +71,6 @@ export interface WorkflowSessionState {
   readonly loading: boolean;
 }
 
-const decodeNeed = Schema.decodeUnknownSync(NeedIdentity);
-
 const isNeedKind = (kind: string): kind is NeedKind => NeedKind.some((candidate) => candidate === kind);
 
 export const needChoices = (
@@ -82,7 +79,7 @@ export const needChoices = (
 ) => {
   const fromContributions = contributions.flatMap(({ id, kind, localName, authority }) =>
     isNeedKind(kind)
-      ? [{ identity: decodeNeed(id), kind, name: localName, source: authorityLabel(authority) }]
+      ? [{ identity: NeedIdentity.make(id), kind, name: localName, source: authorityLabel(authority) }]
       : [],
   );
   const fromConnections = (connections?.connections ?? []).flatMap(({ connection }) =>
@@ -90,7 +87,7 @@ export const needChoices = (
       ? []
       : [
           {
-            identity: decodeNeed(connection.id),
+            identity: NeedIdentity.make(connection.id),
             kind: "connection" as const,
             name: `${connection.system} · ${connection.account}`,
             source: "",
@@ -171,23 +168,23 @@ export function DaemonWorkflowProvider({ children }: { readonly children: ReactN
     });
   }, [queried?.workflows, session.workflows]);
   const client: WorkflowClient = {
-    create: async (document) => {
-      const workflow = await create({ payload: { document } });
-      setCreatedWorkflows((current) => new Map(current).set(workflow.id, workflow));
-      return workflow;
-    },
-    switchEnabled: async (id, enabled) =>
-      enableNotificationsWhenOn((await switchEnabled({ payload: { id, enabled } })).workflow),
-    delete: async (id) => {
-      const deleted = await deleteWorkflow({ payload: { id } });
-      setCreatedWorkflows((current) => {
-        if (!current.has(deleted)) return current;
-        const pending = new Map(current);
-        pending.delete(deleted);
-        return pending;
-      });
-      return deleted;
-    },
+    create: (document) =>
+      create({ payload: { document } }).then((workflow) => {
+        setCreatedWorkflows((current) => new Map(current).set(workflow.id, workflow));
+        return workflow;
+      }),
+    switchEnabled: (id, enabled) =>
+      switchEnabled({ payload: { id, enabled } }).then(({ workflow }) => enableNotificationsWhenOn(workflow)),
+    delete: (id) =>
+      deleteWorkflow({ payload: { id } }).then((deleted) => {
+        setCreatedWorkflows((current) => {
+          if (!current.has(deleted)) return current;
+          const pending = new Map(current);
+          pending.delete(deleted);
+          return pending;
+        });
+        return deleted;
+      }),
   };
   const value = workflowProviderValue(
     {

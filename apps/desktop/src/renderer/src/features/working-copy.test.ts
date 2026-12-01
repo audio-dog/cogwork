@@ -6,19 +6,18 @@ import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { WorkingCopyDaemon } from "../daemon/working-copy-daemon";
 import { MemoryDaemon, memoryDaemonLayer } from "../testing/working-copy-daemon";
 import { WorkingCopies, type WorkingCopySnapshot, layer as workingCopiesLayer } from "./working-copy";
 
-const workflowId = Schema.decodeUnknownSync(WorkflowId)("workflow-1");
+const workflowId = WorkflowId.make("workflow-1");
 
 const draft: WorkflowRecord = {
   id: workflowId,
-  principal: Schema.decodeUnknownSync(PrincipalId)("person"),
-  workingCopy: Schema.decodeUnknownSync(WorkflowDocument)({
+  principal: PrincipalId.make("person"),
+  workingCopy: WorkflowDocument.make({
     name: "Draft",
     workspaces: { _tag: "Every" },
     triggers: [],
@@ -147,7 +146,7 @@ describe("WorkingCopies", () => {
     Effect.gen(function* () {
       const daemon = yield* MemoryDaemon;
       const copies = yield* WorkingCopies;
-      const laterWorkflow = { ...draft, id: Schema.decodeUnknownSync(WorkflowId)("workflow-2") };
+      const laterWorkflow = { ...draft, id: WorkflowId.make("workflow-2") };
 
       yield* daemon.editAsAnotherAuthor(workflowId, [{ _tag: "Rename", name: "Agent name" }]);
       const merged = yield* snapshotWhere(({ accepted }) => accepted.workingRevision === 2);

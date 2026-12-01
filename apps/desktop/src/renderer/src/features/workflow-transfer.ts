@@ -101,7 +101,6 @@ const importFailureMessage = (error: unknown) => {
 
 const decodeWorkflowJson = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
 const decodeWorkflowDocument = Schema.decodeUnknownEffect(WorkflowDocument, { onExcessProperty: "error" });
-const encodeWorkflowJson = Schema.encodeSync(Schema.fromJsonString(WorkflowDocument, { space: 2 }));
 
 // Windows and POSIX reject these characters in a file name. Control characters are dropped separately.
 const reservedFileNameCharacter = /[<>:"/\\|?*]/g;
@@ -123,7 +122,7 @@ export const workflowExportFileName = (name: string) => {
   return base.toLowerCase().endsWith(".json") ? base : `${base}.json`;
 };
 
-export const exportWorkflow = (document: WorkflowDocument) => encodeWorkflowJson(document);
+export const exportWorkflow = Schema.encodeEffect(Schema.fromJsonString(WorkflowDocument, { space: 2 }));
 
 export const importWorkflow = (text: string) =>
   decodeWorkflowJson(text).pipe(

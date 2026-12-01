@@ -5,10 +5,12 @@ import {
   type WorkspaceId,
   WorkspaceState,
 } from "@cogwork/contracts";
+import { assert, describe, expect, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { assert, describe, expect, it } from "vitest";
 
 import {
+  changedFieldCount,
   draftAfterSubmission,
   emptyDraft,
   seededDraft,
@@ -18,39 +20,39 @@ import {
   workspaceUpdateFromDraft,
 } from "./workspace-record";
 
-const decodeDaemonEvent = Schema.decodeUnknownSync(DaemonEvent);
+const decodeDaemonEvent = Schema.decodeUnknownEffect(DaemonEvent);
+const decodeWorkspaceState = Schema.decodeEffect(WorkspaceState);
 
 const registered = (id: string, displayName: string) =>
-  applyDaemonEvent(
-    initialBoard,
-    decodeDaemonEvent({
-      _tag: "WorkspaceChanged",
-      emittedAtMillis: 0,
-      workspace: {
-        _tag: "Registered",
-        id,
+  decodeDaemonEvent({
+    _tag: "WorkspaceChanged",
+    emittedAtMillis: 0,
+    workspace: {
+      _tag: "Registered",
+      id,
+      displayName,
+      checkoutPath: "/tmp/checkout",
+      issueTracker: "github",
+      record: {
         displayName,
         checkoutPath: "/tmp/checkout",
-        issueTracker: "github",
-        record: {
-          displayName,
-          checkoutPath: "/tmp/checkout",
-          issueTracker: { type: "github" },
-          linearHistory: false,
-        },
-        contributions: [],
+        issueTracker: { type: "github" },
+        linearHistory: false,
       },
-    }),
-  );
+      contributions: [],
+    },
+  }).pipe(Effect.map((event) => applyDaemonEvent(initialBoard, event)));
 
 const id = (value: string) => value as WorkspaceId;
 
 describe("workspaceLabelById", () => {
-  it("reads the name a person gave the workspace", () => {
-    const board = registered("01a05d92-f135-7e4a-b80b-40484b5d9775", "cogwork");
+  it.effect("reads the name a person gave the workspace", () =>
+    Effect.gen(function* () {
+      const board = yield* registered("01a05d92-f135-7e4a-b80b-40484b5d9775", "cogwork");
 
-    expect(workspaceLabelById(board, id("01a05d92-f135-7e4a-b80b-40484b5d9775"))).toBe("cogwork");
-  });
+      assert.strictEqual(workspaceLabelById(board, id("01a05d92-f135-7e4a-b80b-40484b5d9775")), "cogwork");
+    }),
+  );
 
   it("falls back to the id for a workspace the board has never seen", () => {
     expect(workspaceLabelById(initialBoard, id("01a05d92-f5a6-769c-99d7-b8f5332baa72"))).toBe(
@@ -60,59 +62,77 @@ describe("workspaceLabelById", () => {
 });
 
 describe("workspace record draft", () => {
-  it("round-trips every editable registration field", () => {
-    const state = Schema.decodeSync(WorkspaceState)({
-      _tag: "Registered",
-      id: "01a05d92-f135-7e4a-b80b-40484b5d9775",
-      displayName: "cogwork",
-      checkoutPath: "/repos/cogwork",
-      issueTracker: "linear",
-      record: {
+  it.effect("round-trips every editable registration field", () =>
+    Effect.gen(function* () {
+      const state = yield* decodeWorkspaceState({
+        _tag: "Registered",
+        id: "01a05d92-f135-7e4a-b80b-40484b5d9775",
         displayName: "cogwork",
         checkoutPath: "/repos/cogwork",
+        issueTracker: "linear",
+        record: {
+          displayName: "cogwork",
+          checkoutPath: "/repos/cogwork",
+          issueTracker: {
+            type: "linear",
+            connectionId: "linear/acme",
+            teams: ["ENG"],
+            organization: "acme",
+          },
+          sourceControl: {
+            type: "github",
+            connectionId: "github/acme",
+            botAllowlist: ["dependabot"],
+          },
+          linearHistory: true,
+          worktrees: {
+            root: "/worktrees",
+            linkPaths: ["config/a,b.json"],
+            setup: ["pnpm install --filter=a,b"],
+          },
+          concurrency: 3,
+          mcpSkills: [],
+        },
+        contributions: [],
+      });
+
+      const draft = seededDraft(state);
+      const update = workspaceUpdateFromDraft(draft);
+      assert(WorkspaceState.guards.Registered(state), "expected record");
+      const { checkoutPath: _checkoutPath, ...expected } = state.record;
+
+      assert.deepStrictEqual(update, {
+        ...expected,
         issueTracker: {
-          type: "linear",
-          connectionId: "linear/acme",
-          teams: ["ENG"],
-          organization: "acme",
+          ...expected.issueTracker,
+          assigneeAllowlist: undefined,
+          botAllowlist: undefined,
+          priority: undefined,
         },
-        sourceControl: {
-          type: "github",
-          connectionId: "github/acme",
-          botAllowlist: ["dependabot"],
-        },
-        linearHistory: true,
         worktrees: {
-          root: "/worktrees",
-          linkPaths: ["config/a,b.json"],
-          setup: ["pnpm install --filter=a,b"],
+          ...expected.worktrees,
+          remote: undefined,
+          baseBranch: undefined,
+          reapAfterMillis: undefined,
         },
-        concurrency: 3,
-        mcpSkills: [],
-      },
-      contributions: [],
-    });
+      });
+    }),
+  );
 
-    const draft = seededDraft(state);
-    const update = workspaceUpdateFromDraft(draft);
-    assert(WorkspaceState.guards.Registered(state), "expected record");
-    const { checkoutPath: _checkoutPath, ...expected } = state.record;
+  it.effect("keeps failed workspace records read-only while preserving their checkout path", () =>
+    Effect.gen(function* () {
+      const state = yield* decodeWorkspaceState({
+        _tag: "Failed",
+        id: "01a05d92-f135-7e4a-b80b-40484b5d9775",
+        displayName: "cogwork",
+        source: "/repos/cogwork",
+        message: "Workspace input failed",
+      });
 
-    expect(update).toEqual(expected);
-  });
-
-  it("keeps failed workspace records read-only while preserving their checkout path", () => {
-    const state = Schema.decodeSync(WorkspaceState)({
-      _tag: "Failed",
-      id: "01a05d92-f135-7e4a-b80b-40484b5d9775",
-      displayName: "cogwork",
-      source: "/repos/cogwork",
-      message: "Workspace input failed",
-    });
-
-    expect(seededDraft(state).checkoutPath).toBe("/repos/cogwork");
-    expect(workspaceRecordWritable(state)).toBe(false);
-  });
+      assert.strictEqual(seededDraft(state).checkoutPath, "/repos/cogwork");
+      assert.strictEqual(workspaceRecordWritable(state), false);
+    }),
+  );
 
   it("rejects an invalid priority field ID instead of clearing it", () => {
     expect(
@@ -192,5 +212,12 @@ describe("workspace record draft", () => {
       worktreeReapAfterMillis: "60000",
       concurrency: "3",
     });
+  });
+
+  it("counts a list field as changed only when its entries differ", () => {
+    const draft = { ...emptyDraft, teams: ["ENG"] };
+
+    expect(changedFieldCount(draft, { ...emptyDraft, teams: ["ENG"] })).toBe(0);
+    expect(changedFieldCount(draft, { ...emptyDraft, teams: ["APP"] })).toBe(1);
   });
 });

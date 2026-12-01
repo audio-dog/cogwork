@@ -1,11 +1,16 @@
 import { WorkflowDocument } from "@cogwork/contracts";
+import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { describe, expect, it } from "vitest";
 
 import { exportWorkflow, importWorkflow } from "./workflow-transfer";
 
-const document = Schema.decodeUnknownSync(WorkflowDocument)({
+const parseJsonObject = Schema.decodeUnknownEffect(
+  Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)),
+);
+const stringifyJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
+
+const decodedWorkflowDocument = Schema.decodeEffect(WorkflowDocument)({
   name: "Ship the review",
   workspaces: { _tag: "Every" },
   triggers: [
@@ -35,51 +40,53 @@ const document = Schema.decodeUnknownSync(WorkflowDocument)({
   ],
 });
 
-const importedFailure = (text: string) =>
-  Effect.runSync(
-    importWorkflow(text).pipe(
-      Effect.match({
-        onFailure: (error) => error,
-        onSuccess: () => {
-          throw new Error("import succeeded");
-        },
-      }),
-    ),
-  );
+const importedFailure = (text: string) => importWorkflow(text).pipe(Effect.flip);
 
 describe("workflow transfer", () => {
-  it("round-trips a workflow document without record fields", () => {
-    const encoded = exportWorkflow(document);
-    const parsed: unknown = JSON.parse(encoded);
+  it.effect("round-trips a workflow document without record fields", () =>
+    Effect.gen(function* () {
+      const document = yield* decodedWorkflowDocument;
+      const encoded = yield* exportWorkflow(document);
+      const parsed = yield* parseJsonObject(encoded);
 
-    expect(parsed).not.toHaveProperty("id");
-    expect(parsed).not.toHaveProperty("enabled");
-    expect(parsed).not.toHaveProperty("publishedRevision");
-    expect(parsed).not.toHaveProperty("diagnostics");
-    expect(Effect.runSync(importWorkflow(encoded))).toEqual(document);
-  });
+      assert.notProperty(parsed, "id");
+      assert.notProperty(parsed, "enabled");
+      assert.notProperty(parsed, "publishedRevision");
+      assert.notProperty(parsed, "diagnostics");
+      assert.deepStrictEqual(yield* importWorkflow(encoded), document);
+    }),
+  );
 
-  it("fails invalid JSON as a workflow import error", () => {
-    const failure = importedFailure("{");
+  it.effect("fails invalid JSON as a workflow import error", () =>
+    Effect.gen(function* () {
+      const failure = yield* importedFailure("{");
 
-    expect(failure._tag).toBe("WorkflowImportError");
-    expect(failure.message).toBe("This file is not valid JSON.");
-  });
+      assert.strictEqual(failure._tag, "WorkflowImportError");
+      assert.strictEqual(failure.message, "This file is not valid JSON.");
+    }),
+  );
 
-  it("fails a payload that adds a field the document schema rejects", () => {
-    const payload: Record<string, unknown> = JSON.parse(exportWorkflow(document));
-    payload.extra = "nope";
-    const failure = importedFailure(JSON.stringify(payload));
+  it.effect("fails a payload that adds a field the document schema rejects", () =>
+    Effect.gen(function* () {
+      const payload = yield* decodedWorkflowDocument.pipe(
+        Effect.flatMap(exportWorkflow),
+        Effect.flatMap(parseJsonObject),
+      );
+      const failure = yield* importedFailure(yield* stringifyJson({ ...payload, extra: "nope" }));
 
-    expect(failure._tag).toBe("WorkflowImportError");
-    expect(failure.message).toBe("Remove extra. A workflow file does not include that field.");
-  });
+      assert.strictEqual(failure._tag, "WorkflowImportError");
+      assert.strictEqual(failure.message, "Remove extra. A workflow file does not include that field.");
+    }),
+  );
 
-  it("asks for a field the file left out", () => {
-    const failure = importedFailure(
-      JSON.stringify({ workspaces: { _tag: "Every" }, triggers: [], operations: [] }),
-    );
+  it.effect("asks for a field the file left out", () =>
+    Effect.gen(function* () {
+      const failure = yield* importedFailure(
+        yield* stringifyJson({ workspaces: { _tag: "Every" }, triggers: [], operations: [] }),
+      );
 
-    expect(failure.message).toBe("Add name and try again.");
-  });
+      assert.strictEqual(failure._tag, "WorkflowImportError");
+      assert.strictEqual(failure.message, "Add name and try again.");
+    }),
+  );
 });
