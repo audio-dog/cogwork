@@ -12,7 +12,7 @@ import {
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vitest";
 
-import { describeItemState, itemTabSubject, queueStateOf, subTabsFor } from "./item-tab";
+import { describeItemState, itemTabSubject, queueStateOf, subTabsFor, trackerItemOfKey } from "./item-tab";
 
 const workItem = Schema.decodeSync(WorkItemId)("issue:acme:%237");
 
@@ -132,5 +132,15 @@ describe("queue state", () => {
     ],
   ])("shows %s", (_case, board, parks, expected) => {
     expect(queueStateOf(board, parks, acme, workItem)).toBe(expected);
+  });
+});
+
+describe("start over", () => {
+  it.each([
+    ["reads an issue", "issue:acme:%237", { _tag: "Issue", workspace: "acme", id: "#7" }],
+    ["reads a pull request", "pull-request:acme:9", { _tag: "PullRequest", workspace: "acme", number: 9 }],
+    ["refuses a Slack message", "slack-message:T1:C1:1.2", null],
+  ])("%s as a tracker item", (_case, key, expected) => {
+    expect(trackerItemOfKey(Schema.decodeSync(WorkItemId)(key))).toStrictEqual(expected);
   });
 });
