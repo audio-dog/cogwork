@@ -87,7 +87,7 @@ const StoredSurface = Schema.Union([
 
 const decodeStoredSurface = Schema.decodeUnknownOption(StoredSurface);
 
-const restoreSurface = (stored: typeof StoredSurface.Type): Surface =>
+const restoreSurface = (stored: typeof StoredSurface.Type) =>
   stored.kind === "file" ? fileSurface(stored.path, stored.title) : stored;
 
 const persistedSurface = (surface: Surface) => {
