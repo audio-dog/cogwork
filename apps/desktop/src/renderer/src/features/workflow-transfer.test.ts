@@ -5,13 +5,12 @@ import * as Schema from "effect/Schema";
 
 import { exportWorkflow, importWorkflow } from "./workflow-transfer";
 
-const parseJson = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
 const parseJsonObject = Schema.decodeUnknownEffect(
   Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)),
 );
 const stringifyJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
-const workflowDocument = Schema.decodeEffect(WorkflowDocument)({
+const decodedWorkflowDocument = Schema.decodeEffect(WorkflowDocument)({
   name: "Ship the review",
   workspaces: { _tag: "Every" },
   triggers: [
@@ -46,9 +45,9 @@ const importedFailure = (text: string) => importWorkflow(text).pipe(Effect.flip)
 describe("workflow transfer", () => {
   it.effect("round-trips a workflow document without record fields", () =>
     Effect.gen(function* () {
-      const document = yield* workflowDocument;
+      const document = yield* decodedWorkflowDocument;
       const encoded = yield* exportWorkflow(document);
-      const parsed = yield* parseJson(encoded);
+      const parsed = yield* parseJsonObject(encoded);
 
       assert.notProperty(parsed, "id");
       assert.notProperty(parsed, "enabled");
@@ -69,7 +68,7 @@ describe("workflow transfer", () => {
 
   it.effect("fails a payload that adds a field the document schema rejects", () =>
     Effect.gen(function* () {
-      const payload = yield* workflowDocument.pipe(
+      const payload = yield* decodedWorkflowDocument.pipe(
         Effect.flatMap(exportWorkflow),
         Effect.flatMap(parseJsonObject),
       );
@@ -86,6 +85,7 @@ describe("workflow transfer", () => {
         yield* stringifyJson({ workspaces: { _tag: "Every" }, triggers: [], operations: [] }),
       );
 
+      assert.strictEqual(failure._tag, "WorkflowImportError");
       assert.strictEqual(failure.message, "Add name and try again.");
     }),
   );

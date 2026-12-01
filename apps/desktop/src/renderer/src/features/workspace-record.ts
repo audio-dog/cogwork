@@ -86,7 +86,7 @@ const draftFromRecord = (record: WorkspaceUpdate & { readonly checkoutPath: stri
     worktreeSetup: joined(worktrees?.setup, "\n"),
     worktreeReapAfterMillis: worktrees?.reapAfterMillis?.toString() ?? "",
     concurrency: record.concurrency?.toString() ?? "",
-    mcpSkills: Option.getOrElse(encodeMcpSkills(record.mcpSkills ?? []), () => emptyDraft.mcpSkills),
+    mcpSkills: Option.getOrThrow(encodeMcpSkills(record.mcpSkills ?? [])),
   } satisfies WorkspaceRecordDraft;
 };
 
