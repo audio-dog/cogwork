@@ -1,0 +1,25 @@
+apps/cli/src/granola-login.test.ts
+  s_b8d5171faf85e9::t_85f95b591cf054 44,48,58,118,120
+apps/cli/src/node-fs.ts
+  s_b8d5171faf85e9::t_12e516d87c1cb8 10-13
+configs/lint/tests/node-builtin-edges.test.mjs
+  s_b8d5171faf85e9::t_78b7b21eca6e7e 11,14,20
+docs/adr/0041-node-built-ins-that-effect-requires-live-in-one-edge-module.md
+  s_b8d5171faf85e9::t_9c4d92188f2ca9 32-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f99809224889dc38b975ae70de8df416ca75d8aa",
+  "prompts": {},
+  "sessions": {
+    "s_b8d5171faf85e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01e03619-6e22-4e2c-8dfb-3f03944a392c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
