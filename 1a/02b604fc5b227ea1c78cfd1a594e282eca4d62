@@ -1,0 +1,63 @@
+apps/cli/src/commands.ts
+  s_1412edb0b283a3::t_aa935d08392e65 22,26,36
+apps/cli/src/credentials.ts
+  s_1412edb0b283a3::t_b9412470bac880 204-208,214
+apps/cli/src/hand-back-command.ts
+  s_1412edb0b283a3::t_4b380e787a6b04 42-43,55-56
+apps/cli/src/ledger.test.ts
+  s_1412edb0b283a3::t_b76a6e2d0e0916 228-231,248-250
+apps/cli/src/ledger.ts
+  s_1412edb0b283a3::t_5754e932b34e45 102
+apps/cli/src/login.test.ts
+  s_1412edb0b283a3::t_0f12a9a40b58bb 45,52
+apps/cli/src/performance-health.ts
+  s_1412edb0b283a3::t_686ca4cc1ab14d 73-74,80-81
+apps/cli/src/platform.ts
+  s_1412edb0b283a3::t_ff1c7e320a4610 213-214
+apps/cli/src/process-profile-ipc.ts
+  s_1412edb0b283a3::t_16fa62cb3b5798 46-48,55,95,177-179,181,185
+apps/cli/src/rpc.test.ts
+  s_1412edb0b283a3::t_e93c9c75dad050 38
+apps/cli/src/rpc.ts
+  s_1412edb0b283a3::t_891012be665c9e 221-222,244-251
+apps/cli/src/slack-login.test.ts
+  s_1412edb0b283a3::t_cca82457d12917 59
+apps/cli/src/slack-login.ts
+  s_1412edb0b283a3::t_4196f853e4b77d 13,136,138-145,148
+apps/cli/src/telemetry-store.ts
+  s_1412edb0b283a3::t_dc2f8641c73c31 169,182-184,223-224,280,284
+apps/cli/src/watch.test.ts
+  s_1412edb0b283a3::t_f44c2d47420a7d 9-10,214-217,255,265,298
+apps/cli/src/watch.ts
+  s_1412edb0b283a3::t_c4c7c53aacfd92 34-35,37-38,206-208
+apps/cli/src/workflow-commands.ts
+  s_1412edb0b283a3::t_7534bc1d577c6e 49-50
+configs/lint/areas/d-01.ts
+  s_1412edb0b283a3::t_dd9a556588026a 1-28
+oxlint.config.ts
+  s_6c1bcc4fbb01d6::t_638d493e4ce3f4 16,178
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1a02b604fc5b227ea1c78cfd1a594e282eca4d62",
+  "prompts": {},
+  "sessions": {
+    "s_1412edb0b283a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "27fde33d-357c-479b-ba27-e70fed7e6d8f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6c1bcc4fbb01d6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a0144c0a3235acc07",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
