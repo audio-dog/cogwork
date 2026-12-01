@@ -404,7 +404,7 @@ const NativeSettings = Schema.fromJsonString(
       pr: Schema.String,
       sessionUrl: Schema.Boolean,
     }),
-    permissions: Schema.Struct({ deny: Schema.Array(Schema.String) }),
+    permissions: Schema.Struct({ allow: Schema.Array(Schema.String), deny: Schema.Array(Schema.String) }),
     sandbox: Schema.Struct({
       enabled: Schema.Boolean,
       failIfUnavailable: Schema.Boolean,

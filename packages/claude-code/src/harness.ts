@@ -21,6 +21,7 @@ import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
+import { claudeExecutableFor } from "./harness-native-arguments";
 import { ClaudeNativeSelectionResult, claudeModelLevels, claudeNativeSelection } from "./model";
 import { claudeModelCatalog } from "./models.generated";
 
@@ -296,64 +297,6 @@ const turnDiagnostics = (mode: ClaudeAuthenticationMode, cause: unknown) => {
     return setupGuidance(mode, harnessError("credential", false, message));
   }
   return harnessError("turn", true, message);
-};
-
-const mcpServerEntry = (server: ExternalHarnessRuntime.ExternalHarnessMcpServer) => {
-  return [
-    server.name,
-    {
-      type: "http",
-      url: server.endpoint,
-      ...(server.bearer === null
-        ? {}
-        : { headers: { Authorization: `Bearer \${${server.bearerEnvironmentName}}` } }),
-    },
-  ] as const;
-};
-
-// The adapter splits `claudeExecutable` on spaces, so an inline JSON argument must hold none.
-const inlineJson = (value: unknown) => JSON.stringify(value).replaceAll(" ", "\\u0020");
-
-const inlineMcpConfig = (servers: ReadonlyArray<ExternalHarnessRuntime.ExternalHarnessMcpServer>) => {
-  if (servers.length === 0) return "";
-  return inlineJson({ mcpServers: Object.fromEntries(servers.map(mcpServerEntry)) });
-};
-
-// Go CLIs such as `gh` verify TLS through macOS trustd. Claude Code's Seatbelt profile blocks that
-// lookup by default, and `gh` then fails with `x509: OSStatus -26276`.
-const goTlsMachServices = ["com.apple.trustd.agent"];
-
-const sandboxNetwork = (allowedDomains: ReadonlyArray<string>) =>
-  allowedDomains.length === 0 ? { allowedDomains } : { allowedDomains, allowMachLookup: goTlsMachServices };
-
-const nativeSettings = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) =>
-  inlineJson({
-    // `attribution: false` needs Claude Code 2.1.281; an earlier version rejects it and drops every
-    // setting in this argument, the sandbox included.
-    attribution: { commit: "", pr: "", sessionUrl: false },
-    permissions: { deny: (request.access.policy.commands?.deny ?? []).map((rule) => `Bash(${rule})`) },
-    sandbox: {
-      enabled: true,
-      failIfUnavailable: true,
-      allowUnsandboxedCommands: false,
-      autoAllowBashIfSandboxed: request.policy === "full",
-      network: sandboxNetwork(request.access.allowedDomains),
-    },
-  });
-
-const claudeExecutableFor = (
-  executable: string,
-  request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest,
-  effort: string | undefined,
-) => {
-  const mcpConfig = inlineMcpConfig(request.mcp);
-  return [
-    executable,
-    ...(effort ? ["--effort", effort] : []),
-    "--settings",
-    nativeSettings(request),
-    ...(mcpConfig ? ["--mcp-config", mcpConfig] : []),
-  ].join(" ");
 };
 
 const disallowedToolsFor = (policy: Harness.OperationPolicyProfile) => [
