@@ -24,7 +24,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import {
-  backupStoreIfRequired,
+  backupStoreForRenameDiffIfRequired,
   bootFailureMessage,
   ControlStoreBootError,
   controlStoreSchemaStatements,
@@ -425,7 +425,7 @@ const prepareSchemaFallback = Effect.fn("ControlStore.prepareSchemaFallback")(
             Effect.provide(controlStoreClientLayer(storePath, options)),
           ),
         ).pipe(
-          Effect.flatMap((requiresBackup) => backupStoreIfRequired(storePath, requiresBackup)),
+          Effect.flatMap((requiresBackup) => backupStoreForRenameDiffIfRequired(storePath, requiresBackup)),
           Effect.andThen(initializeStoreFile(storePath)),
           Effect.as<ControlStoreBootError | null>(null),
         ),

@@ -152,9 +152,7 @@ const revisionClearedParks = new Set<ParkReason["_tag"]>([
 
 const failureParks = new Set<ParkReason["_tag"]>(["Stuck", "Exhausted"]);
 
-type GateRule = (input: GateInput) => CoordinationGate | null;
-
-const gateRules: ReadonlyArray<GateRule> = [
+const gateRules: ReadonlyArray<(input: GateInput) => CoordinationGate | null> = [
   ({ ledger }) => (ledger.claim === null ? null : CoordinationGate.Claimed({ claim: ledger.claim })),
   ({ ledger, processedRevision }) =>
     ledger.revision?.observed === processedRevision ? CoordinationGate.Quiet() : null,

@@ -257,8 +257,8 @@ interface ProviderPollState<Cursor> extends ProviderPollCheckpoint<Cursor> {
 const batchSize = 50;
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
-type EventIdentityPart = TriggerEvent["target"] | TriggerEvent["parameters"] | null;
-const jsonText = (value: EventIdentityPart) => Option.getOrElse(encodeJson(value), () => String(value));
+const jsonText = (value: TriggerEvent["target"] | TriggerEvent["parameters"] | null) =>
+  Option.getOrElse(encodeJson(value), () => String(value));
 
 const eventIdentity = (event: TriggerEvent) =>
   `${keyOf(event.key)}:${event.entry}:${event.workspace}:${event.revision}:${jsonText(event.target ?? null)}:${jsonText(event.parameters ?? [])}`;

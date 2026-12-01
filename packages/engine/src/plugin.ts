@@ -209,11 +209,10 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
             return loadedContribution(manifest.pluginId, pointer, canonicalFile);
           }
           const loaded = yield* loadMcpServer(manifest.pluginId, canonicalFile);
-          const mcpServer = {
-            ...loaded,
-            credentialAvailable,
-            connectionId,
-          };
+          const mcpServer =
+            connectionId === undefined
+              ? { ...loaded, credentialAvailable }
+              : { ...loaded, credentialAvailable, connectionId };
           return loadedContribution(manifest.pluginId, pointer, canonicalFile, mcpServer);
         }).pipe(
           Effect.match({
