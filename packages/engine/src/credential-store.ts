@@ -5,15 +5,25 @@ import {
   connectionSystemOf,
   TrimmedNonEmptyString,
 } from "@cogwork/contracts";
-import * as Clock from "effect/Clock";
-import * as Config from "effect/Config";
 import * as Context from "effect/Context";
-import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
+
+import {
+  annotateAccount,
+  connectionCredentialPriority,
+  firstEnvKey,
+  grantedCredential,
+  matchStored,
+  missingProviderKeyMessage,
+  redactedEnv,
+  rotate,
+  storedCredential,
+  tokenEnvs,
+} from "./credential-store-resolution";
 
 // Naming the secret's env var is how an operator asks for the client-credentials source at all: an
 // OAuth app configured for browser login alone leaves it unset and keeps the legacy env-key floor.
@@ -32,11 +42,14 @@ export interface CredentialAccount {
   readonly oauthClientId: string | null;
 }
 
-export class CredentialError extends Schema.TaggedError<CredentialError>()("CredentialError", {
-  account: Schema.String,
-  message: Schema.String,
-  retryable: Schema.Boolean,
-}) {}
+export class CredentialError extends Schema.TaggedError<CredentialError, { readonly brand: unique symbol }>()(
+  "CredentialError",
+  {
+    account: Schema.String,
+    message: Schema.String,
+    retryable: Schema.Boolean,
+  },
+) {}
 
 export const StoredToken = Schema.Struct({
   accessToken: Schema.RedactedFromValue(TrimmedNonEmptyString),
@@ -226,14 +239,6 @@ export class CredentialStore extends Context.Service<CredentialStore, Credential
 export const accountOf = (credential: StoredCredential) =>
   `${credential.issueTracker}/${credential.organization}`;
 
-const annotateAccount =
-  (account: string) =>
-  <A, E, R>(effect: Effect.Effect<A, E, R>) =>
-    effect.pipe(Effect.annotateLogs({ account }), Effect.annotateSpans({ account }));
-
-const redactedEnv = (name: string) =>
-  Config.Redacted(name).pipe(Effect.orElseSucceed(() => Redacted.make("")));
-
 const envCredential = Effect.fn("CredentialStore.env")(function* (account: CredentialAccount) {
   const configured = yield* redactedEnv(account.tokenEnv);
   const token = Redacted.value(configured).trim();
@@ -247,61 +252,6 @@ const envCredential = Effect.fn("CredentialStore.env")(function* (account: Crede
   return { source: "env", token: Redacted.make(token), identity: null } satisfies Credential;
 });
 
-const matching = (account: CredentialAccount) => (credential: StoredCredential) =>
-  credential.issueTracker === account.issueTracker &&
-  (account.organization === null || credential.organization === account.organization);
-
-const connectionCredentialPriority: Record<StoredConnectionCredential["_tag"], number> = {
-  ApiKey: 0,
-  Stored: 1,
-  Env: 2,
-  GitHubCli: 3,
-};
-
-const tokenEnvs = {
-  github: "GITHUB_TOKEN",
-  linear: "LINEAR_API_KEY",
-  granola: "GRANOLA_API_KEY",
-  slack: "SLACK_TOKEN",
-} as const;
-
-export const expiryMargin = Duration.minutes(1);
-
-interface StoredMatch {
-  readonly credential: StoredCredential;
-  readonly live: boolean;
-}
-
-const matchStored = Effect.fn("CredentialStore.matchStored")(function* (
-  stored: StoredCredentials,
-  account: CredentialAccount,
-) {
-  const candidates = (yield* stored.load).filter(matching(account));
-  if (candidates.length > 1) {
-    yield* Effect.logWarning("multiple stored credentials match; set issueTracker.organization", {
-      matches: candidates.length,
-    });
-    return null;
-  }
-  const credential = candidates[0];
-  if (!credential) return null;
-  const now = yield* Clock.currentTimeMillis;
-  const live = credential.token.expiresAtMillis > now + Duration.toMillis(expiryMargin);
-  return { credential, live } satisfies StoredMatch;
-});
-
-const storedCredential = (credential: StoredCredential) =>
-  ({
-    source: "stored-oauth",
-    token: credential.token.accessToken,
-    identity: { organization: credential.organization, actorUserId: credential.actorUserId },
-  }) satisfies Credential;
-
-const missingProviderKeyMessage = (account: ProviderAccount) =>
-  account.envVars.length > 0
-    ? `no api key for ${account.provider}: log in or set ${account.envVars.join(" or ")}`
-    : `no api key for ${account.provider}: log in to store one`;
-
 export const make = (sources: CredentialSources): CredentialStoreService => {
   const refresh = sources.refresh ?? refreshUnavailable;
   const gates = new Map<string, Semaphore.Semaphore>();
@@ -312,45 +262,6 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
     gates.set(key, gate);
     return gate;
   };
-
-  const rotate = Effect.fn("CredentialStore.rotate")(function* (
-    account: CredentialAccount,
-    stale: StoredCredential,
-    clientId: string,
-    fallbackRefreshToken: Redacted.Redacted<string>,
-  ) {
-    // Not a redundant load: whoever held the gate first rewrote the file, and reading it again is
-    // what stops the fibers queued behind them spending the same refresh token over again.
-    const match = yield* matchStored(sources.stored, account);
-    if (match?.live) return match.credential;
-    const credential = match?.credential ?? stale;
-    const presented = credential.token.refreshToken ?? fallbackRefreshToken;
-    const rotated = yield* Effect.uninterruptibleMask((restore) =>
-      restore(
-        refresh({
-          account: account.key,
-          issueTracker: credential.issueTracker,
-          clientId,
-          tokenEndpoint: credential.oauthTokenEndpoint,
-          resource: credential.oauthResource,
-          refreshToken: presented,
-        }),
-      ).pipe(
-        Effect.map(
-          (token) =>
-            ({
-              ...credential,
-              token: { ...token, refreshToken: token.refreshToken ?? presented },
-            }) satisfies StoredCredential,
-        ),
-        Effect.tap(sources.stored.save),
-      ),
-    );
-    yield* Effect.logInfo("refreshed the stored credential", {
-      organization: rotated.organization,
-    });
-    return rotated;
-  });
 
   const resolveStored = Effect.fn("CredentialStore.resolveStored")(function* (account: CredentialAccount) {
     const match = yield* matchStored(sources.stored, account);
@@ -365,17 +276,8 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
       return null;
     }
     return yield* gateFor(accountOf(match.credential)).withPermit(
-      rotate(account, match.credential, clientId, refreshToken),
+      rotate(sources.stored, refresh, account, match.credential, clientId, refreshToken),
     );
-  });
-
-  const grantedCredential = Effect.fn("CredentialStore.clientCredentials")(function* (
-    grant: ClientCredentialsGrant | undefined,
-    account: CredentialAccount,
-  ) {
-    const token = grant ? yield* grant.token(account) : null;
-    if (!token) return null;
-    return { source: "client-credentials", token, identity: null } satisfies Credential;
   });
 
   const resolveStoredGrant = Effect.fn("CredentialStore.resolveStoredGrant")(function* (
@@ -504,16 +406,6 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
     yield* forgetGitHubCliToken(connectionId, source);
   });
 
-  const firstEnvKey = (envVars: ReadonlyArray<string>) =>
-    Effect.reduce(
-      envVars,
-      () => "",
-      (found, name) =>
-        found !== ""
-          ? Effect.succeed(found)
-          : Effect.map(redactedEnv(name), (value) => Redacted.value(value).trim()),
-    );
-
   const providerKey = Effect.fn("CredentialStore.providerKey")(function* (account: ProviderAccount) {
     const stored = (yield* loadProviderKeys).find((entry) => entry.provider === account.provider);
     if (stored) {
@@ -601,7 +493,7 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
         system === null ? Effect.void : (sources.stored.removeCredential?.(system, account) ?? Effect.void);
       const remove =
         sources.stored.removeConnection?.(connectionId) ??
-        Effect.all([removeConnectionCredential, removeCredential], { discard: true });
+        Effect.all([removeConnectionCredential, removeCredential], { concurrency: 1, discard: true });
       return gateFor(connectionId).withPermit(remove);
     },
   };

@@ -100,6 +100,7 @@ export const scanAuthoringTrees = Effect.fn("AuthoringTree.scan")(function* (
         containedFile(tree.root, path.join(directory, name)).pipe(
           Effect.map((file) => (file === null ? [] : [{ file, name }])),
         ),
+      { concurrency: 1 },
     );
     return entries
       .flat()
@@ -111,22 +112,27 @@ export const scanAuthoringTrees = Effect.fn("AuthoringTree.scan")(function* (
   const scanSkills = Effect.fn("AuthoringTree.scanSkills")(function* (tree: TreeSpec) {
     const directory = path.join(tree.root, "skills");
     const names = (yield* readDirectory(directory)).filter(isCanonicalLocalName).sort();
-    const entries = yield* Effect.forEach(names, (name) =>
-      containedFile(tree.root, path.join(directory, name, "SKILL.md")).pipe(
-        Effect.map((file) => (file === null ? [] : [{ file, name }])),
-      ),
+    const entries = yield* Effect.forEach(
+      names,
+      (name) =>
+        containedFile(tree.root, path.join(directory, name, "SKILL.md")).pipe(
+          Effect.map((file) => (file === null ? [] : [{ file, name }])),
+        ),
+      { concurrency: 1 },
     );
     return entries.flat().map(({ file, name }) => contribution(tree.authority, "skill", name, file));
   });
 
   const scanTree = Effect.fn("AuthoringTree.scanTree")(function* (tree: TreeSpec) {
-    const [boundary, root] = yield* Effect.all([realPath(tree.boundary), realPath(tree.root)]);
+    const [boundary, root] = yield* Effect.all([realPath(tree.boundary), realPath(tree.root)], {
+      concurrency: 1,
+    });
     if (boundary === null || root === null || !isWithin(boundary, root)) return [];
     const canonicalTree = { ...tree, boundary, root };
-    const [skills, ...flat] = yield* Effect.all([
-      scanSkills(canonicalTree),
-      ...flatKinds.map((kind) => scanFlatKind(canonicalTree, kind)),
-    ]);
+    const [skills, ...flat] = yield* Effect.all(
+      [scanSkills(canonicalTree), ...flatKinds.map((kind) => scanFlatKind(canonicalTree, kind))],
+      { concurrency: 1 },
+    );
     return [...skills, ...flat.flat()];
   });
 
@@ -146,6 +152,6 @@ export const scanAuthoringTrees = Effect.fn("AuthoringTree.scan")(function* (
       root: path.join(request.cogworkHome, "workspaces", request.workspace),
     },
   ];
-  const scanned = yield* Effect.forEach(trees, scanTree);
+  const scanned = yield* Effect.forEach(trees, scanTree, { concurrency: 1 });
   return scanned.flat().toSorted((left, right) => left.id.localeCompare(right.id));
 });

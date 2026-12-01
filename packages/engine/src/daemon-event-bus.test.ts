@@ -5,15 +5,12 @@ import * as Fiber from "effect/Fiber";
 import * as Logger from "effect/Logger";
 import * as Metric from "effect/Metric";
 import * as MutableRef from "effect/MutableRef";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import * as DaemonEventBus from "./daemon-event-bus";
 
-const stats = Schema.decodeSync(SchedulerStats);
-const runId = Schema.decodeSync(RunId);
-const workspace = Schema.decodeSync(WorkspaceId)("example");
-const workItem = Schema.decodeSync(WorkItemId)("#7");
+const workspace = WorkspaceId.make("example");
+const workItem = WorkItemId.make("#7");
 const droppedEvents = Metric.counter("cogwork_daemon_event_bus_dropped_events_total", {
   description: "Daemon events evicted before every subscriber consumed them.",
 });
@@ -22,7 +19,7 @@ const schedulerEvent = (globalInFlight: number) =>
   ({
     _tag: "SchedulerChanged",
     emittedAtMillis: 0,
-    scheduler: stats({
+    scheduler: SchedulerStats.make({
       scheduling: "running",
       globalInFlight,
       globalLimit: 4,
@@ -43,7 +40,7 @@ describe("DaemonEventBus", () => {
       yield* Effect.forEach(
         Array.from({ length: 1026 }, (_, i) => i),
         (i) => bus.publish(schedulerEvent(i)),
-        { discard: true },
+        { concurrency: 1, discard: true },
       ).pipe(
         Effect.withLogger(
           Logger.make(({ message }) => MutableRef.update(logs, (current) => [...current, String(message)])),
@@ -67,7 +64,7 @@ describe("DaemonEventBus", () => {
       yield* Effect.forEach(
         Array.from({ length: 100 }, (_, i) => i),
         (i) => bus.publish(schedulerEvent(i)),
-        { discard: true },
+        { concurrency: 1, discard: true },
       ).pipe(
         Effect.withLogger(
           Logger.make(({ message }) => MutableRef.update(logs, (current) => [...current, String(message)])),
@@ -87,7 +84,10 @@ describe("DaemonEventBus", () => {
       yield* bus.subscribe();
       const active = yield* Effect.forkChild(Stream.runCollect(Stream.take(bus.events, 3)));
       yield* Effect.yieldNow;
-      yield* Effect.forEach([0, 1, 2], (i) => bus.publish(schedulerEvent(i)), { discard: true });
+      yield* Effect.forEach([0, 1, 2], (i) => bus.publish(schedulerEvent(i)), {
+        concurrency: 1,
+        discard: true,
+      });
 
       const received = yield* Fiber.join(active);
       assert.deepStrictEqual(
@@ -106,7 +106,7 @@ describe("DaemonEventBus", () => {
   it.effect("projects only run activity out of a mixed event stream", () =>
     Effect.gen(function* () {
       const activity = DaemonEventBus.activityOf(
-        { id: runId("run-1"), workspace, workItem, operation: "implement" },
+        { id: RunId.make("run-1"), workspace, workItem, operation: "implement" },
         0,
         1000,
         { type: "RUN_STARTED" },

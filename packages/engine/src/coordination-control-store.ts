@@ -145,7 +145,7 @@ const makeControlStoreAuthority = () =>
       WHERE work_item = ${workItem}
       ORDER BY sequence DESC
     `;
-      return yield* Effect.forEach(rows, decodeClaimEvent).pipe(
+      return yield* Effect.forEach(rows, decodeClaimEvent, { concurrency: 1 }).pipe(
         Effect.map((events) => events.filter((event): event is DecodedClaimEvent => event !== null)),
       );
     });
@@ -170,22 +170,25 @@ const makeControlStoreAuthority = () =>
       WHERE work_item = ${workItem}
       ORDER BY sequence
     `;
-      return yield* Effect.forEach(rows, (unknown) =>
-        decoded("Attempt row", Schema.decodeUnknownResult(StoredAttempt)(unknown)).pipe(
-          Effect.flatMap((row) =>
-            row === null
-              ? Effect.succeed(null)
-              : decoded(
-                  "Attempt",
-                  Schema.decodeResult(AttemptRecord)({
-                    operation: { workflow: row.workflow, operation: row.operation },
-                    outcome: row.outcome,
-                    atMillis: row.atMillis,
-                    lineage: { root: row.lineageRoot, parent: row.lineageParent, hop: row.lineageHop },
-                  }),
-                ),
+      return yield* Effect.forEach(
+        rows,
+        (unknown) =>
+          decoded("Attempt row", Schema.decodeUnknownResult(StoredAttempt)(unknown)).pipe(
+            Effect.flatMap((row) =>
+              row === null
+                ? Effect.succeed(null)
+                : decoded(
+                    "Attempt",
+                    Schema.decodeResult(AttemptRecord)({
+                      operation: { workflow: row.workflow, operation: row.operation },
+                      outcome: row.outcome,
+                      atMillis: row.atMillis,
+                      lineage: { root: row.lineageRoot, parent: row.lineageParent, hop: row.lineageHop },
+                    }),
+                  ),
+            ),
           ),
-        ),
+        { concurrency: 1 },
       ).pipe(Effect.map((records) => records.filter((record): record is AttemptRecord => record !== null)));
     });
 
@@ -196,14 +199,17 @@ const makeControlStoreAuthority = () =>
       WHERE work_item = ${workItem}
       ORDER BY sequence
     `;
-      return yield* Effect.forEach(rows, (unknown) =>
-        decoded("Handback row", Schema.decodeUnknownResult(StoredHandback)(unknown)).pipe(
-          Effect.flatMap((row) =>
-            row === null
-              ? Effect.succeed(null)
-              : decoded("Handback", Schema.decodeResult(HandbackRecord)(row)),
+      return yield* Effect.forEach(
+        rows,
+        (unknown) =>
+          decoded("Handback row", Schema.decodeUnknownResult(StoredHandback)(unknown)).pipe(
+            Effect.flatMap((row) =>
+              row === null
+                ? Effect.succeed(null)
+                : decoded("Handback", Schema.decodeResult(HandbackRecord)(row)),
+            ),
           ),
-        ),
+        { concurrency: 1 },
       ).pipe(Effect.map((records) => records.filter((record): record is HandbackRecord => record !== null)));
     });
 
@@ -214,26 +220,29 @@ const makeControlStoreAuthority = () =>
       WHERE work_item = ${workItem}
       ORDER BY sequence
     `;
-      return yield* Effect.forEach(rows, (unknown) =>
-        decoded("Park row", Schema.decodeUnknownResult(StoredPark)(unknown)).pipe(
-          Effect.flatMap((row) =>
-            row === null
-              ? Effect.succeed(null)
-              : decoded("Park reason", Schema.decodeResult(ParkReasonJson)(row.reason)).pipe(
-                  Effect.flatMap((reason) => {
-                    if (reason === null) return Effect.succeed(null);
-                    return decoded(
-                      "Park record",
-                      Schema.decodeUnknownResult(ParkRecord)({
-                        reason,
-                        ...storedParkOperation(row),
-                        atMillis: row.atMillis,
-                      }),
-                    );
-                  }),
-                ),
+      return yield* Effect.forEach(
+        rows,
+        (unknown) =>
+          decoded("Park row", Schema.decodeUnknownResult(StoredPark)(unknown)).pipe(
+            Effect.flatMap((row) =>
+              row === null
+                ? Effect.succeed(null)
+                : decoded("Park reason", Schema.decodeResult(ParkReasonJson)(row.reason)).pipe(
+                    Effect.flatMap((reason) => {
+                      if (reason === null) return Effect.succeed(null);
+                      return decoded(
+                        "Park record",
+                        Schema.decodeUnknownResult(ParkRecord)({
+                          reason,
+                          ...storedParkOperation(row),
+                          atMillis: row.atMillis,
+                        }),
+                      );
+                    }),
+                  ),
+            ),
           ),
-        ),
+        { concurrency: 1 },
       ).pipe(Effect.map((records) => records.filter((record): record is ParkRecord => record !== null)));
     });
 
@@ -254,13 +263,16 @@ const makeControlStoreAuthority = () =>
 
     const read = Effect.fn("ControlStoreCoordination.read")(function* (ref: WorkItemRef) {
       const workItem = keyOf(ref);
-      const [claims, attempts, handbacks, parks, revision] = yield* Effect.all([
-        claimEvents(workItem),
-        readAttempts(workItem),
-        readHandbacks(workItem),
-        readParks(workItem),
-        readRevision(workItem),
-      ]);
+      const [claims, attempts, handbacks, parks, revision] = yield* Effect.all(
+        [
+          claimEvents(workItem),
+          readAttempts(workItem),
+          readHandbacks(workItem),
+          readParks(workItem),
+          readRevision(workItem),
+        ],
+        { concurrency: 1 },
+      );
       const [latest] = claims;
       const claimHistory = claims.flatMap(({ claim }) => (claim === null ? [] : [claim]));
       const [latestClaim] = claimHistory;

@@ -119,9 +119,11 @@ export const make = Effect.gen(function* () {
     yield* Ref.set(readyToMergeView, current);
     const workspaces = workspaceStatesOf(state, current);
     yield* Effect.forEach(workspaces, (workspace) => bus.publish({ _tag: "WorkspaceChanged", workspace }), {
+      concurrency: 1,
       discard: true,
     });
     yield* Effect.forEach([...removedItems(previous, current), ...readyToMergeEvents(current)], bus.publish, {
+      concurrency: 1,
       discard: true,
     });
     return workspaces;

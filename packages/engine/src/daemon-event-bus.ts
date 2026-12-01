@@ -30,7 +30,7 @@ const logDropStart = (count: number) => {
 
 const recordDrop = (droppedEvents: Ref.Ref<number>) =>
   Ref.updateAndGet(droppedEvents, (current) => current + 1).pipe(
-    Effect.tap(() => Metric.update(droppedEventsMetric, 1)),
+    Effect.trackSuccesses(droppedEventsMetric, () => 1),
     Effect.tap(logDropStart),
     Effect.asVoid,
   );
