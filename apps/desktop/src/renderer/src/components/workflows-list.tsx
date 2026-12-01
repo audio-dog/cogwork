@@ -184,20 +184,20 @@ function TemplateCards() {
   );
 }
 
-function WorkflowsLoading() {
-  return (
-    <Empty>
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <RiNodeTree />
-        </EmptyMedia>
-        <EmptyTitle>Loading Workflows</EmptyTitle>
-      </EmptyHeader>
-    </Empty>
-  );
-}
-
-function WorkflowsEmpty() {
+function WorkflowsPlaceholder() {
+  const { state } = useWorkflowSession();
+  if (state.loading) {
+    return (
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <RiNodeTree />
+          </EmptyMedia>
+          <EmptyTitle>Loading Workflows</EmptyTitle>
+        </EmptyHeader>
+      </Empty>
+    );
+  }
   return (
     <div className="flex flex-col gap-4">
       <Empty>
@@ -213,11 +213,6 @@ function WorkflowsEmpty() {
       <TemplateCards />
     </div>
   );
-}
-
-function NoWorkflows() {
-  const { state } = useWorkflowSession();
-  return state.loading ? <WorkflowsLoading /> : <WorkflowsEmpty />;
 }
 
 export function WorkflowCreation() {
@@ -353,7 +348,7 @@ export function WorkflowsList() {
             ))}
           </div>
         ) : (
-          <NoWorkflows />
+          <WorkflowsPlaceholder />
         )}
       </div>
     </div>

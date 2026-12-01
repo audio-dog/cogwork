@@ -10,11 +10,11 @@ const isBranchOf = (child: ESTree.Node, parent: ESTree.Node | undefined) =>
 const isFunction = (node: ESTree.Node) => functionTypes.has(node.type);
 
 const isInFunctionInTernaryBranch = (conditional: ESTree.ConditionalExpression) => {
-  const path = [conditional, ...ancestors(conditional)];
-  const functionIndex = path.findIndex(isFunction);
+  const enclosing = ancestors(conditional);
+  const functionIndex = enclosing.findIndex(isFunction);
   return (
     functionIndex >= 0 &&
-    path.some((node, index) => index >= functionIndex && isBranchOf(node, path[index + 1]))
+    enclosing.slice(functionIndex).some((node, index, rest) => isBranchOf(node, rest[index + 1]))
   );
 };
 
@@ -23,7 +23,7 @@ export default defineRule({
     type: "problem",
     messages: {
       ternaryInTernaryBranchFunction:
-        "Rule: do not put a ternary inside a function that is a branch of another ternary. Why: the inner condition is still nested in the outer one (CODING_STANDARDS.md, Control flow), and the function only hides it from eslint/no-nested-ternary. Fix: move the inner function out of the ternary into a const with a name, and use that name in the branch.",
+        "Rule: do not put a ternary inside a function inside a branch of another ternary. Why: the inner condition is still nested in the outer one (CODING_STANDARDS.md, Control flow), and the function only hides it from eslint/no-nested-ternary. Fix: move the inner function out of the ternary into a const with a name, and use that name in the branch.",
     },
   },
   create(context) {

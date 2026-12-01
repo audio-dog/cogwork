@@ -255,7 +255,16 @@ const oxlintRuleCases = [
     reports: {
       code: "cogwork(no-ternary-in-ternary-branch-function)",
       message:
-        "Rule: do not put a ternary inside a function that is a branch of another ternary. Why: the inner condition is still nested in the outer one (CODING_STANDARDS.md, Control flow), and the function only hides it from eslint/no-nested-ternary. Fix: move the inner function out of the ternary into a const with a name, and use that name in the branch.",
+        "Rule: do not put a ternary inside a function inside a branch of another ternary. Why: the inner condition is still nested in the outer one (CODING_STANDARDS.md, Control flow), and the function only hides it from eslint/no-nested-ternary. Fix: move the inner function out of the ternary into a const with a name, and use that name in the branch.",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-ternary-in-ternary-branch-function-arrow-branch",
+    reports: {
+      code: "cogwork(no-ternary-in-ternary-branch-function)",
+      message:
+        "Rule: do not put a ternary inside a function inside a branch of another ternary. Why: the inner condition is still nested in the outer one (CODING_STANDARDS.md, Control flow), and the function only hides it from eslint/no-nested-ternary. Fix: move the inner function out of the ternary into a const with a name, and use that name in the branch.",
     },
   },
   {
