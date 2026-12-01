@@ -286,7 +286,7 @@ it.effect.each([
   ),
 );
 
-it.effect("skips a failed Linear issue read and admits the unchanged issue on the next poll", () => {
+it.effect("reads a failed Linear issue again and admits the unchanged issue on the next poll", () => {
   const changedOnce = vi
     .fn<LinearClientService["observeOpenIssuesSince"]>(() => Effect.succeed([]))
     .mockReturnValueOnce(Effect.succeed([issue(1), issue(2)]));

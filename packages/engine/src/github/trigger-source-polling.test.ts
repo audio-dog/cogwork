@@ -108,7 +108,7 @@ describe("GitHub Trigger sources", () => {
     );
   });
 
-  it.effect("skips a failed GitHub issue read and admits the unchanged issue on the next poll", () => {
+  it.effect("reads a failed GitHub issue again and admits the unchanged issue on the next poll", () => {
     const changedOnce = vi
       .fn<GitHubClientService["listIssues"]>(() => Effect.succeed([]))
       .mockReturnValueOnce(Effect.succeed([issue(1), issue(2)]));
@@ -156,6 +156,79 @@ describe("GitHub Trigger sources", () => {
       ),
     );
   });
+
+  it.effect(
+    "reports a failed comment read in health and emits its comment on the next poll though the issue did not change",
+    () => {
+      const changedBeforeFirstPoll = (number: number) => ({ ...issue(number), updatedAtMillis: 50_000 });
+      const listIssues: GitHubClientService["listIssues"] = (_target, query) =>
+        Effect.succeed(
+          [changedBeforeFirstPoll(1), changedBeforeFirstPoll(2)].filter(
+            ({ updatedAtMillis }) => updatedAtMillis >= (query?.since ?? 0),
+          ),
+        );
+      const firstIssueCommentReads = { count: 0 };
+      const listTriggerComments: GitHubClientService["listTriggerComments"] = (_target, number) => {
+        if (number === 1) firstIssueCommentReads.count += 1;
+        const fails = number === 1 && firstIssueCommentReads.count === 1;
+        if (fails) {
+          return Effect.fail(
+            new IssueTrackerError({ reason: "unavailable", message: "comment read failed" }),
+          );
+        }
+        return Effect.succeed([
+          {
+            id: number * 100,
+            authorLogin: "maintainer",
+            authorAssociation: "MEMBER",
+            body: "new",
+            createdAtMillis: 40_000 + number,
+          },
+        ]);
+      };
+
+      return Effect.gen(function* () {
+        yield* TestClock.setTime(100_000);
+        const client = yield* GitHubClient;
+        const source = githubTrackerInstance(client, Effect.succeed(registryState));
+        const emitted: Array<[TriggerEvent["key"], string]> = [];
+        const health: Array<string | null> = [];
+        const observing = yield* source
+          .observe(
+            [
+              subscription("github.new-comment-from-person", "comment", [
+                { id: "label", value: "needs-triage" },
+              ]),
+            ],
+            undefined,
+            (message) => Effect.sync(() => health.push(message)),
+          )
+          .pipe(
+            Stream.runForEach(({ key, revision }) => Effect.sync(() => emitted.push([key, revision]))),
+            Effect.forkChild({ startImmediately: true }),
+          );
+        yield* Effect.yieldNow;
+        yield* TestClock.adjust("60 seconds");
+        yield* Effect.yieldNow;
+        yield* Fiber.interrupt(observing);
+
+        assert.deepStrictEqual(emitted, [
+          [{ _tag: "Issue", workspace: workspaceId, id: secondIssueId }, "comment:200:label:needs-triage"],
+          [{ _tag: "Issue", workspace: workspaceId, id: firstIssueId }, "comment:100:label:needs-triage"],
+          [{ _tag: "Issue", workspace: workspaceId, id: secondIssueId }, "comment:200:label:needs-triage"],
+        ]);
+        assert.deepStrictEqual(health, ["#1: comment read failed (workspace github-workspace)", null]);
+      }).pipe(
+        Effect.provide(
+          Layer.mock(GitHubClient, {
+            ...issueReads,
+            listIssues,
+            listTriggerComments,
+          }),
+        ),
+      );
+    },
+  );
 
   it.effect("keeps distinct items that share one source revision", () =>
     Effect.gen(function* () {

@@ -15,6 +15,7 @@ import {
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
+import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
@@ -103,6 +104,9 @@ export interface TriggerReadPort {
 
 export type TriggerHealthReport = (message: string | null) => Effect.Effect<void>;
 
+export const healthMessageOf = (failures: ReadonlyArray<string>) =>
+  failures.length === 0 ? null : failures.join("; ");
+
 export class SourceFailure extends Schema.TaggedError<SourceFailure, { readonly brand: unique symbol }>()(
   "SourceFailure",
   {
@@ -160,13 +164,25 @@ export const combineTriggerSources = (sources: ReadonlyArray<TriggerSource>) =>
           Effect.succeed({ _tag: "Unavailable", reason: `Unknown ${entry} entry` }),
         options: grouped.flatMap(({ options = [] }) => options),
         observe: (subscriptions, readPort, reportHealth) => {
-          const streams = grouped
+          const members = grouped
             .map((source) => ({
               source,
               subscriptions: subscriptions.filter(({ entry }) => ownsEntry(source, entry)),
             }))
-            .filter(({ subscriptions: selected }) => selected.length > 0)
-            .map(({ source, subscriptions: selected }) => source.observe(selected, readPort, reportHealth));
+            .filter(({ subscriptions: selected }) => selected.length > 0);
+          const messages = Ref.makeUnsafe(members.map((): string | null => null));
+          const reportFor =
+            (member: number): TriggerHealthReport =>
+            (message) =>
+              Ref.updateAndGet(messages, (current) => current.with(member, message)).pipe(
+                Effect.flatMap(
+                  (current) =>
+                    reportHealth?.(healthMessageOf(current.filter((entry) => entry !== null))) ?? Effect.void,
+                ),
+              );
+          const streams = members.map(({ source, subscriptions: selected }, member) =>
+            source.observe(selected, readPort, reportFor(member)),
+          );
           return streams.length === 0 ? Stream.empty : Stream.mergeAll(streams, { concurrency: "unbounded" });
         },
         acknowledge: (event, subscriptions) =>
