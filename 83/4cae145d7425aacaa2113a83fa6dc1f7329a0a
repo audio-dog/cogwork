@@ -1,0 +1,121 @@
+AGENTS.md
+  s_3c890124326c6e::t_45fb1d3baf89ed 122-126
+configs/lint/areas/f-17.ts
+  s_3c890124326c6e::t_d45bf8a0d44d1f 1-47
+docs/agents/dependency-updates.md
+  s_3c890124326c6e::t_0c1a7b8e13ef76 1-66
+oxlint.config.ts
+  s_e13863fc5ecb44::t_8168c8670b35b8 16,213
+packages/engine/GLOSSARY-daemon.md
+  s_3c890124326c6e::t_65b9f9fab83814 27
+packages/engine/docs/adr/0008-assignee-ownership-gate.md
+  s_3c890124326c6e::t_28b935388858a8 33-41
+packages/engine/src/authoring-tree.test.ts
+  s_3c890124326c6e::t_f1deb22c188e7b 10
+packages/engine/src/authoring-tree.ts
+  s_3c890124326c6e::t_fdcc754fb472f2 103,115-121,127-129,132-135,155
+packages/engine/src/clock-source.test.ts
+  s_3c890124326c6e::t_dff78f1eccc246 18-21,94-95,97,126,151,167
+packages/engine/src/clock-source.ts
+  s_3c890124326c6e::t_f5917189eecb9f 25-28,293-313,373-376
+packages/engine/src/connection-account.test.ts
+  s_3c890124326c6e::t_c7286c7235a84b 1-198
+packages/engine/src/connection-fixtures.ts
+  s_3c890124326c6e::t_8d1166d24e8149 1-78
+packages/engine/src/connection-readiness.test.ts
+  s_3c890124326c6e::t_d19509e4be6f68 1-234
+packages/engine/src/connection-recovery.test.ts
+  s_3c890124326c6e::t_5b20e40b092f73 1-199
+packages/engine/src/connection-verify.test.ts
+  s_3c890124326c6e::t_dead13981a256c 28-29,44,48,122
+packages/engine/src/connection-verify.ts
+  s_3c890124326c6e::t_63499b74283188 77
+packages/engine/src/connection.test.ts
+  s_3c890124326c6e::t_0f0257ff02e5c5 1,9-11
+packages/engine/src/connection.ts
+  s_3c890124326c6e::t_79734c5440151e 375-377
+packages/engine/src/context-assembler.ts
+  s_3c890124326c6e::t_c6d453d0736c3a 48-55,175-177,184-187,198-210,229,273-280,303-310,370-373
+packages/engine/src/context-fs.ts
+  s_3c890124326c6e::t_971be5743c8824 5-12
+packages/engine/src/control-store.ts
+  s_3c890124326c6e::t_88540bf709e4bc 225,250,421,423
+packages/engine/src/coordination-control-store.ts
+  s_3c890124326c6e::t_a0a6a9b13bc444 148,173-189,191,202-210,212,223-243,245,266-275
+packages/engine/src/coordination.ts
+  s_3c890124326c6e::t_b63a0d76f2e21a 269-272,349
+packages/engine/src/crash-recovery.ts
+  s_3c890124326c6e::t_27b77bb2ebfd96 45
+packages/engine/src/credential-store-resolution.ts
+  s_3c890124326c6e::t_e15ebf87695bb4 1-140
+packages/engine/src/credential-store.ts
+  s_3c890124326c6e::t_c0517dde7d025b 15-27,45-52,279,496
+packages/engine/src/daemon-engine.ts
+  s_3c890124326c6e::t_e4f9b4a28dabb7 30-31
+packages/engine/src/daemon-event-bus.test.ts
+  s_3c890124326c6e::t_a1ef4d8c1662e4 12-13,22,43,67,87-90,109
+packages/engine/src/daemon-event-bus.ts
+  s_3c890124326c6e::t_ae7e470fd80698 33
+packages/engine/src/event-publisher.test.ts
+  s_3c890124326c6e::t_00208648130e23 3,14,29,33,37-38,43,82,92,130-131
+packages/engine/src/event-publisher.ts
+  s_3c890124326c6e::t_d31e51909ea1b1 122,126
+packages/engine/src/external-harness-runtime.ts
+  s_3c890124326c6e::t_a267507bc03c95 359-362,364
+packages/engine/src/git.ts
+  s_3c890124326c6e::t_048b7461f83922 5
+packages/engine/src/granola-http.ts
+  s_3c890124326c6e::t_07ab93f5fded7e 14-17,79-82
+packages/engine/src/granola-source-adapters.ts
+  s_3c890124326c6e::t_601101b73a64f9 1-421
+packages/engine/src/granola-source-fixtures.ts
+  s_3c890124326c6e::t_b873d5b235ade3 24
+packages/engine/src/granola-source.test.ts
+  s_3c890124326c6e::t_c080ff8ef3ec69 10-11
+packages/engine/src/granola-source.ts
+  s_3c890124326c6e::t_b34983973933b0 13-17,28-29,142
+packages/engine/src/harness-readiness.test.ts
+  s_3c890124326c6e::t_61014d9dfc226f 1-7,31,81,88
+packages/engine/src/linear/client-credentials.ts
+  s_3c890124326c6e::t_2778161076cb75 17
+packages/engine/src/tracker-trigger-source.test.ts
+  s_3c890124326c6e::t_6d9a4fb5f5fbb7 67
+packages/engine/src/tracker-trigger-source.ts
+  s_3c890124326c6e::t_6f95f31928ec05 230
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_3c890124326c6e::t_2fc6cff48ab6f7 1,13-14,16,18,23-24,49,143,145,152-156,164-165,188-218,220-225
+packages/engine/src/trigger-observation-assignees.ts
+  s_3c890124326c6e::t_e9e6733fd62e4a 21-22,75,120
+packages/engine/src/trigger-observation-fixtures.ts
+  s_3c890124326c6e::t_72235f0004d0ab 140
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_3c890124326c6e::t_9b6202f7d11bca 23-28,48-87,237,293,311,347-395
+packages/engine/src/trigger-observation-sweep.ts
+  s_3c890124326c6e::t_368aae703e10a9 110
+packages/engine/src/trigger-source.ts
+  s_3c890124326c6e::t_e006b5e3e4c95b 83,94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "834cae145d7425aacaa2113a83fa6dc1f7329a0a",
+  "prompts": {},
+  "sessions": {
+    "s_3c890124326c6e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "fbc20204-ca81-4cf2-8b07-2d2e512aa06d",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e13863fc5ecb44": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "0870410d-61c6-4683-a95b-0a5482adfac0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
