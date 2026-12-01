@@ -8,7 +8,6 @@ import { afterEach, expect, it, vi } from "vitest";
 
 import { IpcChannel } from "../shared/ipc";
 import type { mainLogger, rendererLogger } from "./logger";
-import type { WindowPreferencesStoreService } from "./window-preferences";
 
 type IpcHandler = (...args: readonly unknown[]) => unknown;
 
@@ -30,14 +29,7 @@ vi.mock("./logger", () => ({
 }));
 
 import { registerIpc } from "./ipc";
-import {
-  chooseFolder,
-  deps,
-  FakeSender,
-  makeRuntime,
-  notifications,
-  windowPreferences,
-} from "./ipc-fixtures";
+import { chooseFolder, deps, FakeSender, makeRuntime, notifications } from "./ipc-fixtures";
 
 const listen = (server: net.Server, socketPath: string) =>
   new Promise<void>((resolve) => server.listen(socketPath, resolve));
@@ -296,112 +288,5 @@ it("drops renderer frames until its daemon connection is ready", async () => {
     await runtime.dispose();
     await closeServer(server);
     rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-it("captures profiles from the main process and owned daemon", async () => {
-  const runtime = makeRuntime();
-  const sender = new FakeSender();
-  const profilingPreferences = {
-    ...windowPreferences,
-    get: () => ({ closeToHide: true, profiling: true }),
-  };
-
-  try {
-    registerIpc({
-      ...deps("/tmp/test.sock", runtime),
-      windowPreferences: profilingPreferences,
-    });
-    const captureMain = ipc.handlers.get(IpcChannel.captureProcessProfile);
-    if (!captureMain) throw new Error("Process profile handler was not registered");
-
-    await expect(captureMain({ sender }, { _tag: "MainHeapSnapshot" })).resolves.toBe(
-      "/diagnostics/main.heapsnapshot",
-    );
-
-    registerIpc({
-      ...deps("/tmp/test.sock", runtime),
-      windowPreferences: profilingPreferences,
-    });
-    const captureEngine = ipc.handlers.get(IpcChannel.captureProcessProfile);
-    if (!captureEngine) throw new Error("Process profile handler was not registered");
-    await expect(captureEngine({ sender }, { _tag: "DaemonHeapSnapshot" })).resolves.toBe(
-      "/diagnostics/engine.heapsnapshot",
-    );
-  } finally {
-    await runtime.dispose();
-  }
-});
-
-it("rejects rapid repeated profile captures", async () => {
-  const runtime = makeRuntime();
-  const sender = new FakeSender();
-
-  try {
-    registerIpc({
-      ...deps("/tmp/test.sock", runtime),
-      windowPreferences: {
-        ...windowPreferences,
-        get: () => ({ closeToHide: true, profiling: true }),
-      },
-    });
-    const capture = ipc.handlers.get(IpcChannel.captureProcessProfile);
-    if (!capture) throw new Error("Process profile handler was not registered");
-
-    await capture({ sender }, { _tag: "MainHeapSnapshot" });
-    await expect(capture({ sender }, { _tag: "MainHeapSnapshot" })).rejects.toThrow(
-      "Wait before starting another process profile",
-    );
-  } finally {
-    await runtime.dispose();
-  }
-});
-
-it("allows an immediate retry after a rejected profile capture", async () => {
-  const runtime = makeRuntime();
-  const sender = new FakeSender();
-  const getPreferences = vi
-    .fn<WindowPreferencesStoreService["get"]>()
-    .mockReturnValueOnce({ closeToHide: true, profiling: false })
-    .mockReturnValue({ closeToHide: true, profiling: true });
-
-  try {
-    registerIpc({
-      ...deps("/tmp/test.sock", runtime),
-      windowPreferences: { ...windowPreferences, get: getPreferences },
-    });
-    const capture = ipc.handlers.get(IpcChannel.captureProcessProfile);
-    if (!capture) throw new Error("Process profile handler was not registered");
-
-    await expect(capture({ sender }, { _tag: "MainHeapSnapshot" })).rejects.toThrow("Profiling is disabled");
-    await expect(capture({ sender }, { _tag: "MainHeapSnapshot" })).resolves.toBe(
-      "/diagnostics/main.heapsnapshot",
-    );
-  } finally {
-    await runtime.dispose();
-  }
-});
-
-it("rejects diagnostics from an untrusted renderer", async () => {
-  const runtime = makeRuntime();
-  const sender = new FakeSender();
-
-  try {
-    registerIpc({
-      ...deps("/tmp/test.sock", runtime),
-      isTrustedSender: () => false,
-      windowPreferences: {
-        ...windowPreferences,
-        get: () => ({ closeToHide: true, profiling: true }),
-      },
-    });
-    const capture = ipc.handlers.get(IpcChannel.captureProcessProfile);
-    if (!capture) throw new Error("Process profile handler was not registered");
-
-    await expect(capture({ sender }, { _tag: "MainHeapSnapshot" })).rejects.toThrow(
-      "Diagnostics are unavailable from this renderer",
-    );
-  } finally {
-    await runtime.dispose();
   }
 });

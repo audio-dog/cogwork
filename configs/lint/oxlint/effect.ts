@@ -99,18 +99,16 @@ const notYetPassing = {
   "typescript/unbound-method": "off",
 } as const;
 
-const effectStrictFiles = [
-  "apps/desktop/src/main/socket-probe.test.ts",
-  "apps/desktop/src/main/wait-for-socket.test.ts",
-  "apps/desktop/src/main/wait-for-socket.ts",
-  "apps/desktop/src/main/window-preferences.test.ts",
-  "apps/desktop/src/main/window-preferences.ts",
-  "apps/desktop/src/main/window.ts",
-];
+const beyondStrict = {
+  "effecttsgo/effect-try-without-catch": "error",
+  "effecttsgo/global-json": "error",
+  "effecttsgo/missing-concurrency-option": "error",
+  "effecttsgo/schema-sync": "error",
+} as const;
 
-const notYetPassingEffectRules = Object.keys(notYetPassing).filter((rule) => rule.startsWith("effecttsgo/"));
+export const effectStrictRules = { ...strict.rules, ...severityFromTsconfig, ...beyondStrict };
 
-const effectRules = [...Object.keys(strict.rules ?? {}), ...Object.keys(severityFromTsconfig)];
+const effectRules = Object.keys(effectStrictRules);
 
 export default defineConfig({
   extends: [strict],
@@ -119,10 +117,6 @@ export default defineConfig({
   },
   rules: { ...severityFromTsconfig, ...notYetPassing },
   overrides: [
-    {
-      files: effectStrictFiles,
-      rules: Object.fromEntries(notYetPassingEffectRules.map((rule) => [rule, "error"])),
-    },
     {
       files: ["**/*.mjs"],
       rules: Object.fromEntries([...effectRules, ...typeAwareRules].map((rule) => [rule, "off"])),

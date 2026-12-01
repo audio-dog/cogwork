@@ -1,5 +1,6 @@
 import { defineConfig } from "oxlint";
 
+import f06 from "./configs/lint/areas/f-06.ts";
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
 import effect from "./configs/lint/oxlint/effect.ts";
 import shekohex from "./configs/lint/oxlint/shekohex.ts";
@@ -120,6 +121,8 @@ export default defineConfig({
         "apps/desktop/src/main/engine-supervisor-restart.test.ts",
         "apps/desktop/src/main/engine-supervisor-start.test.ts",
         "apps/desktop/src/main/engine-supervisor-stop.test.ts",
+        "apps/desktop/src/main/ipc-fixtures.ts",
+        "apps/desktop/src/main/ipc-profiling.test.ts",
         "apps/desktop/src/main/ipc.test.ts",
         "apps/desktop/src/main/quit.test.ts",
         "apps/desktop/src/main/window.test.ts",
@@ -168,5 +171,6 @@ export default defineConfig({
         "vitest/no-disabled-tests": "error",
       },
     },
+    f06,
   ],
 });

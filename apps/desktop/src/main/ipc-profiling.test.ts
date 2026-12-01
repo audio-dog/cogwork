@@ -26,7 +26,7 @@ vi.mock("./logger", () => ({
 }));
 
 import { registerIpc } from "./ipc";
-import { deps, FakeSender, makeRuntime, supervisor } from "./ipc-fixtures";
+import { deps, FakeSender, makeRuntime, supervisor, windowPreferences } from "./ipc-fixtures";
 
 afterEach(() => {
   ipc.handlers.clear();
@@ -155,6 +155,113 @@ it("leaves an adopted standalone daemon alone when profiling is disabled", async
     });
     expect(stop).not.toHaveBeenCalled();
     expect(start).not.toHaveBeenCalled();
+  } finally {
+    await runtime.dispose();
+  }
+});
+
+it("captures profiles from the main process and owned daemon", async () => {
+  const runtime = makeRuntime();
+  const sender = new FakeSender();
+  const profilingPreferences = {
+    ...windowPreferences,
+    get: () => ({ closeToHide: true, profiling: true }),
+  };
+
+  try {
+    registerIpc({
+      ...deps("/tmp/test.sock", runtime),
+      windowPreferences: profilingPreferences,
+    });
+    const captureMain = ipc.handlers.get(IpcChannel.captureProcessProfile);
+    if (!captureMain) throw new Error("Process profile handler was not registered");
+
+    await expect(captureMain({ sender }, { _tag: "MainHeapSnapshot" })).resolves.toBe(
+      "/diagnostics/main.heapsnapshot",
+    );
+
+    registerIpc({
+      ...deps("/tmp/test.sock", runtime),
+      windowPreferences: profilingPreferences,
+    });
+    const captureEngine = ipc.handlers.get(IpcChannel.captureProcessProfile);
+    if (!captureEngine) throw new Error("Process profile handler was not registered");
+    await expect(captureEngine({ sender }, { _tag: "DaemonHeapSnapshot" })).resolves.toBe(
+      "/diagnostics/engine.heapsnapshot",
+    );
+  } finally {
+    await runtime.dispose();
+  }
+});
+
+it("rejects rapid repeated profile captures", async () => {
+  const runtime = makeRuntime();
+  const sender = new FakeSender();
+
+  try {
+    registerIpc({
+      ...deps("/tmp/test.sock", runtime),
+      windowPreferences: {
+        ...windowPreferences,
+        get: () => ({ closeToHide: true, profiling: true }),
+      },
+    });
+    const capture = ipc.handlers.get(IpcChannel.captureProcessProfile);
+    if (!capture) throw new Error("Process profile handler was not registered");
+
+    await capture({ sender }, { _tag: "MainHeapSnapshot" });
+    await expect(capture({ sender }, { _tag: "MainHeapSnapshot" })).rejects.toThrow(
+      "Wait before starting another process profile",
+    );
+  } finally {
+    await runtime.dispose();
+  }
+});
+
+it("allows an immediate retry after a rejected profile capture", async () => {
+  const runtime = makeRuntime();
+  const sender = new FakeSender();
+  const getPreferences = vi
+    .fn<WindowPreferencesStoreService["get"]>()
+    .mockReturnValueOnce({ closeToHide: true, profiling: false })
+    .mockReturnValue({ closeToHide: true, profiling: true });
+
+  try {
+    registerIpc({
+      ...deps("/tmp/test.sock", runtime),
+      windowPreferences: { ...windowPreferences, get: getPreferences },
+    });
+    const capture = ipc.handlers.get(IpcChannel.captureProcessProfile);
+    if (!capture) throw new Error("Process profile handler was not registered");
+
+    await expect(capture({ sender }, { _tag: "MainHeapSnapshot" })).rejects.toThrow("Profiling is disabled");
+    await expect(capture({ sender }, { _tag: "MainHeapSnapshot" })).resolves.toBe(
+      "/diagnostics/main.heapsnapshot",
+    );
+  } finally {
+    await runtime.dispose();
+  }
+});
+
+it("rejects diagnostics from an untrusted renderer", async () => {
+  const runtime = makeRuntime();
+  const sender = new FakeSender();
+
+  try {
+    registerIpc({
+      ...deps("/tmp/test.sock", runtime),
+      isTrustedSender: () => false,
+      windowPreferences: {
+        ...windowPreferences,
+        get: () => ({ closeToHide: true, profiling: true }),
+      },
+    });
+    const capture = ipc.handlers.get(IpcChannel.captureProcessProfile);
+    if (!capture) throw new Error("Process profile handler was not registered");
+
+    await expect(capture({ sender }, { _tag: "MainHeapSnapshot" })).rejects.toThrow(
+      "Diagnostics are unavailable from this renderer",
+    );
   } finally {
     await runtime.dispose();
   }

@@ -1,4 +1,4 @@
-import { Context, Effect, FileSystem, Layer, Path, Schema } from "effect";
+import { Context, Effect, FileSystem, Layer, Path, Schema, Semaphore } from "effect";
 import { app } from "electron";
 
 import type { WindowPreferences } from "../shared/ipc";
@@ -31,7 +31,7 @@ const StoredPreferences = Schema.fromJsonString(Schema.Unknown);
 const decodeStored = Schema.decodeEffect(StoredPreferences);
 const encodeStored = Schema.encodeEffect(StoredPreferences);
 
-const make = Effect.fn("WindowPreferencesStore.make")(function* (file?: string) {
+export const make = Effect.fn("WindowPreferencesStore.make")(function* (file?: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const storeFile = file ?? path.join(app.getPath("userData"), "window-preferences.json");
@@ -41,13 +41,15 @@ const make = Effect.fn("WindowPreferencesStore.make")(function* (file?: string) 
     Effect.orElseSucceed(() => defaults),
   );
   const cache = { current: stored };
+  const writes = yield* Semaphore.make(1);
 
-  const persist = (preferences: WindowPreferences) =>
+  const persistCurrent = writes.withPermits(1)(
     fs.makeDirectory(path.dirname(storeFile), { recursive: true }).pipe(
-      Effect.andThen(encodeStored(preferences)),
+      Effect.andThen(Effect.suspend(() => encodeStored(cache.current))),
       Effect.flatMap((json) => fs.writeFileString(storeFile, json)),
-      Effect.catch((error) => Effect.logWarning(`Failed to persist window preferences: ${error.message}`)),
-    );
+      Effect.catch((error) => Effect.logWarning("Failed to persist window preferences", { error })),
+    ),
+  );
 
   return WindowPreferencesStore.of({
     get: () => cache.current,
@@ -55,8 +57,8 @@ const make = Effect.fn("WindowPreferencesStore.make")(function* (file?: string) 
       Effect.sync(() => {
         cache.current = normalizePreferences(preferences, cache.current);
         return cache.current;
-      }).pipe(Effect.tap(persist)),
+      }).pipe(Effect.tap(() => persistCurrent)),
   });
 });
 
-export const layer = (file?: string) => Layer.effect(WindowPreferencesStore, make(file));
+export const layer = Layer.effect(WindowPreferencesStore, make());

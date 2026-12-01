@@ -1,30 +1,10 @@
-import * as net from "node:net";
-
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { Effect, FileSystem, Fiber, Path } from "effect";
+import { Effect, Fiber } from "effect";
 import { TestClock } from "effect/testing";
 
+import { listen, socketInTempDir } from "./socket-fixtures";
 import { waitForDaemonListening } from "./wait-for-socket";
-
-const socketInTempDir = Effect.fn("WaitForSocketTest.socketInTempDir")(function* (name: string) {
-  const fs = yield* FileSystem.FileSystem;
-  const path = yield* Path.Path;
-  const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cf-ready-" });
-  return path.join(directory, name);
-});
-
-const listen = (socketPath: string) =>
-  Effect.acquireRelease(
-    Effect.callback<net.Server>((resume) => {
-      const server = net.createServer();
-      server.listen(socketPath, () => resume(Effect.succeed(server)));
-    }),
-    (server) =>
-      Effect.callback<void>((resume) => {
-        server.close(() => resume(Effect.void));
-      }).pipe(Effect.provide(NodeServices.layer)),
-  );
 
 describe("waitForDaemonListening", () => {
   it.live("resolves true when the socket is already listening", () =>

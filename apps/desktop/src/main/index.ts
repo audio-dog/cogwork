@@ -54,7 +54,11 @@ const windowDeps: MainWindowDeps = {
 };
 
 const showWindow = () => {
-  runtime.runFork(showMainWindow(windowDeps));
+  runtime.runFork(
+    showMainWindow(windowDeps).pipe(
+      Effect.tapCause((cause) => Effect.logError("Main window failed to open", { cause })),
+    ),
+  );
 };
 
 const notificationSettingsUrls: Partial<Record<NodeJS.Platform, string>> = {
@@ -178,7 +182,7 @@ const nodePlatformLayer = Layer.merge(NodeFileSystem.layer, NodePath.layer);
 
 const childProcessSpawnerLayer = NodeChildProcessSpawner.layer.pipe(Layer.provide(nodePlatformLayer));
 
-const windowLayer = windowPreferencesLayer().pipe(Layer.provideMerge(nodePlatformLayer));
+const windowLayer = windowPreferencesLayer.pipe(Layer.provideMerge(nodePlatformLayer));
 
 const makeRuntimeLayer = (
   environment: NodeJS.ProcessEnv,

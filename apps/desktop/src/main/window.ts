@@ -12,23 +12,19 @@ export interface MainWindowDeps {
   readonly requestQuit: () => void;
 }
 
-interface RendererSource {
-  readonly devUrl: string | undefined;
-  readonly file: string;
-}
-
-interface MainWindowEnvironment {
-  readonly renderer: RendererSource;
+interface MainWindowResources {
+  readonly rendererUrl: string | undefined;
+  readonly rendererFile: string;
   readonly preload: string;
   readonly clock: Clock.Clock;
   readonly preferences: WindowPreferencesStoreService;
 }
 
-const loadRenderer = (window: BrowserWindow, renderer: RendererSource): void => {
-  if (is.dev && renderer.devUrl) {
-    window.loadURL(renderer.devUrl);
+const loadRenderer = (window: BrowserWindow, resources: MainWindowResources): void => {
+  if (is.dev && resources.rendererUrl) {
+    window.loadURL(resources.rendererUrl);
   } else {
-    window.loadFile(renderer.file);
+    window.loadFile(resources.rendererFile);
   }
 };
 
@@ -38,11 +34,11 @@ const loadRenderer = (window: BrowserWindow, renderer: RendererSource): void => 
 const maxReloadsPerWindow = 3;
 const reloadCooldownMs = 30_000;
 
-const installCrashRecovery = (window: BrowserWindow, environment: MainWindowEnvironment): void => {
+const installCrashRecovery = (window: BrowserWindow, resources: MainWindowResources): void => {
   const reloads = { count: 0, firstAt: 0 };
 
   const reload = (why: string): void => {
-    const now = environment.clock.currentTimeMillisUnsafe();
+    const now = resources.clock.currentTimeMillisUnsafe();
     if (now - reloads.firstAt > reloadCooldownMs) {
       reloads.count = 0;
       reloads.firstAt = now;
@@ -55,7 +51,7 @@ const installCrashRecovery = (window: BrowserWindow, environment: MainWindowEnvi
     }
     reloads.count += 1;
     mainLogger.warn(`Recovering renderer (${why}); reload ${reloads.count}/${maxReloadsPerWindow}`);
-    loadRenderer(window, environment.renderer);
+    loadRenderer(window, resources);
   };
 
   window.webContents.on("render-process-gone", (_event, details) => {
@@ -66,7 +62,7 @@ const installCrashRecovery = (window: BrowserWindow, environment: MainWindowEnvi
   window.webContents.on("unresponsive", () => reload("unresponsive"));
 };
 
-const createMainWindow = (deps: MainWindowDeps, environment: MainWindowEnvironment): BrowserWindow => {
+const createMainWindow = (deps: MainWindowDeps, resources: MainWindowResources): BrowserWindow => {
   const windowState = windowStateKeeper({ defaultWidth: 1100, defaultHeight: 760 });
 
   const window = new BrowserWindow({
@@ -84,13 +80,13 @@ const createMainWindow = (deps: MainWindowDeps, environment: MainWindowEnvironme
           titleBarOverlay: { color: "#00000000", symbolColor: "#9ca3af", height: 44 },
         }),
     webPreferences: {
-      preload: environment.preload,
+      preload: resources.preload,
       sandbox: false,
     },
   });
 
   windowState.manage(window);
-  installCrashRecovery(window, environment);
+  installCrashRecovery(window, resources);
 
   window.on("ready-to-show", () => window.show());
 
@@ -105,7 +101,7 @@ const createMainWindow = (deps: MainWindowDeps, environment: MainWindowEnvironme
   window.on("close", (event) => {
     if (deps.shouldQuit()) return;
     // Read live on each close so a Settings toggle takes effect without recreating the window.
-    if (environment.preferences.get().closeToHide) {
+    if (resources.preferences.get().closeToHide) {
       event.preventDefault();
       window.hide();
       return;
@@ -115,7 +111,7 @@ const createMainWindow = (deps: MainWindowDeps, environment: MainWindowEnvironme
     deps.requestQuit();
   });
 
-  loadRenderer(window, environment.renderer);
+  loadRenderer(window, resources);
 
   return window;
 };
@@ -131,11 +127,12 @@ export const showMainWindow = Effect.fn("MainWindow.show")(function* (deps: Main
   const window = BrowserWindow.getAllWindows()[0];
   if (window) return focusMainWindow(window);
   const path = yield* Path.Path;
-  const devUrl = yield* Config.option(Config.String("ELECTRON_RENDERER_URL")).pipe(Effect.orDie);
+  const rendererUrl = yield* Config.option(Config.String("ELECTRON_RENDERER_URL")).pipe(Effect.orDie);
   const clock = yield* Clock.Clock;
   const preferences = yield* WindowPreferencesStore;
   createMainWindow(deps, {
-    renderer: { devUrl: Option.getOrUndefined(devUrl), file: path.join(__dirname, "../renderer/index.html") },
+    rendererUrl: Option.getOrUndefined(rendererUrl),
+    rendererFile: path.join(__dirname, "../renderer/index.html"),
     preload: path.join(__dirname, "../preload/index.js"),
     clock,
     preferences,

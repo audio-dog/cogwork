@@ -2,10 +2,7 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import { Effect, FileSystem, Path } from "effect";
 
-import { layer as windowPreferencesLayer, WindowPreferencesStore } from "./window-preferences";
-
-const storeAt = (file: string) =>
-  Effect.service(WindowPreferencesStore).pipe(Effect.provide(windowPreferencesLayer(file)));
+import { make } from "./window-preferences";
 
 layer(NodeServices.layer)("window preferences", (it) => {
   it.effect("keeps continuous profiling off until explicitly enabled", () =>
@@ -14,14 +11,14 @@ layer(NodeServices.layer)("window preferences", (it) => {
       const path = yield* Path.Path;
       const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-preferences-" });
       const file = path.join(directory, "preferences.json");
-      const store = yield* storeAt(file);
+      const store = yield* make(file);
 
       assert.deepStrictEqual(store.get(), { closeToHide: true, profiling: false });
       assert.deepStrictEqual(yield* store.set({ closeToHide: true, profiling: true }), {
         closeToHide: true,
         profiling: true,
       });
-      const reloaded = yield* storeAt(file);
+      const reloaded = yield* make(file);
       assert.deepStrictEqual(reloaded.get(), { closeToHide: true, profiling: true });
     }),
   );
