@@ -1,0 +1,31 @@
+packages/engine/plugins/bundles/github/plugin.json
+  s_219242797aaec0::t_a551818e7e4881 3
+packages/engine/plugins/bundles/granola/plugin.json
+  s_219242797aaec0::t_3d132663c0e6ce 3
+packages/engine/plugins/bundles/linear/plugin.json
+  s_219242797aaec0::t_f35dc0671728dd 3
+packages/engine/plugins/bundles/slack/plugin.json
+  s_219242797aaec0::t_824861359fb612 3
+packages/engine/src/external-harness-runtime-mcp.test.ts
+  s_219242797aaec0::t_7b21de6af61bdf 280,304-305
+packages/engine/src/plugin.test.ts
+  s_219242797aaec0::t_c66e4fc727f824 252
+packages/engine/src/run-plan-mcp.test.ts
+  s_219242797aaec0::t_93510c5f618b67 53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "34abcf35f2e6e0d0154bd4c56cae9941c57c46ef",
+  "prompts": {},
+  "sessions": {
+    "s_219242797aaec0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "634acf55-d82f-4fe7-9dd4-6ac38723434e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
