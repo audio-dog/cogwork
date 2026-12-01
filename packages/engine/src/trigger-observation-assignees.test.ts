@@ -1,4 +1,4 @@
-import { WorkItemId, WorkspaceConfig } from "@cogwork/contracts";
+import { WorkflowDocument, WorkItemId, WorkspaceConfig } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -10,15 +10,18 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { IssueTrackerError, type TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
+import { makeTrackerTriggerSource } from "./tracker-trigger-source";
+import { item, label, newCommentKey, tracker } from "./tracker-trigger-source-fixtures";
 import {
+  issueHasLabelKey,
   makeWorkspaceObservation,
-  nextSelectedIssueId,
+  selectedDocument,
   selectedEvent,
-  selectedIssueId,
   selectedTrackerItem,
   selectedWorkspace,
   selectedWorkspaceId,
-  unassignedIssueId,
+  subscription,
+  triggerId,
   ungatedWorkspace,
 } from "./trigger-observation-fixtures";
 
@@ -43,6 +46,7 @@ const linearTrackerItem: TrackerItem = {
   id: Schema.decodeSync(WorkItemId)("FEL-157"),
   assignees: ["linear-owner"],
 };
+const ownedItem = item(1, { assignees: ["owner"] });
 const trackerUnavailable = () =>
   Effect.fail(
     new IssueTrackerError({
@@ -136,29 +140,20 @@ describe("TriggerObservation", () => {
     }).pipe(Effect.scoped),
   );
 
-  it.effect("admits an Issue only when its own assignee is on the allowlist", () =>
+  it.effect("admits an Issue only when the assignees on its event name an allowlisted identity", () =>
     Effect.gen(function* () {
-      const assigneesById = new Map([
-        [nextSelectedIssueId, ["someone-else"]],
-        [unassignedIssueId, []],
-      ]);
-      const { observation, scripted, assigneeReads } = yield* makeWorkspaceObservation({
-        assignees: (itemId) => Effect.succeed(assigneesById.get(itemId) ?? ["owner"]),
-      });
+      const { observation, scripted, assigneeReads, observed } = yield* makeWorkspaceObservation();
       const changed = yield* observation.changes.pipe(
         Stream.take(1),
         Stream.runCollect,
         Effect.timeoutOption("1 second"),
         Effect.forkChild({ startImmediately: true }),
       );
-      const issueEvent = (id: WorkItemId, revision: string) => ({
-        ...selectedEvent,
-        key: { ...selectedEvent.key, id },
-        revision,
-      });
-      yield* scripted.emit(issueEvent(nextSelectedIssueId, "someone-else"));
-      yield* scripted.emit(issueEvent(unassignedIssueId, "unassigned"));
-      yield* scripted.emit(issueEvent(selectedIssueId, "owner"));
+      const { assignees: _owner, ...withoutAssignees } = selectedEvent;
+      yield* scripted.emit({ ...selectedEvent, revision: "someone-else", assignees: ["someone-else"] });
+      yield* scripted.emit({ ...selectedEvent, revision: "unassigned", assignees: [] });
+      yield* scripted.emit({ ...withoutAssignees, revision: "without-assignees" });
+      yield* scripted.emit({ ...selectedEvent, revision: "owner" });
       yield* TestClock.adjust("1 second");
       const result = yield* Fiber.join(changed);
 
@@ -166,11 +161,8 @@ describe("TriggerObservation", () => {
         Option.map(result, (admissions) => admissions.map(({ event }) => event.revision)),
         Option.some(["owner"]),
       );
-      assert.deepStrictEqual(yield* Ref.get(assigneeReads), [
-        nextSelectedIssueId,
-        unassignedIssueId,
-        selectedIssueId,
-      ]);
+      assert.strictEqual(yield* Ref.get(observed), 1);
+      assert.deepStrictEqual(yield* Ref.get(assigneeReads), []);
     }).pipe(Effect.scoped),
   );
 
@@ -193,41 +185,43 @@ describe("TriggerObservation", () => {
     }).pipe(Effect.scoped),
   );
 
-  it.effect("keeps observing after one assignee lookup fails", () =>
-    Effect.gen(function* () {
-      const { observation, scripted, assigneeReads } = yield* makeWorkspaceObservation({
-        assignees: (itemId) =>
-          itemId === selectedIssueId
-            ? Effect.fail(
-                new IssueTrackerError({
-                  reason: "unavailable",
-                  retryable: false,
-                  message: "unrecognized work item id",
-                }),
-              )
-            : Effect.succeed(["owner"]),
-      });
-      const changed = yield* observation.changes.pipe(
-        Stream.take(1),
-        Stream.runCollect,
-        Effect.timeoutOption("1 second"),
-        Effect.forkChild({ startImmediately: true }),
-      );
-      yield* Effect.yieldNow;
-      yield* scripted.emit(selectedEvent);
-      yield* scripted.emit({
-        ...selectedEvent,
-        key: { ...selectedEvent.key, id: nextSelectedIssueId },
-        revision: "issue-2",
-      });
-      yield* Effect.yieldNow;
-      yield* TestClock.adjust("1 second");
+  it.effect.each([
+    { entry: newCommentKey, revision: "comment:2:label:needs-triage" },
+    { entry: issueHasLabelKey, revision: "label:needs-triage:1500" },
+  ])(
+    "admits an allowlisted Issue's $entry event while the assignee read is rate-limited",
+    ({ entry, revision }) =>
+      Effect.gen(function* () {
+        yield* TestClock.setTime(1_000);
+        const trackerSource = makeTrackerTriggerSource(
+          "github",
+          tracker({ changed: [ownedItem], labelled: [ownedItem] }),
+          Effect.succeed({ workspaces: [selectedWorkspace], failures: [] }),
+          null,
+        );
+        const document = yield* Schema.decodeEffect(WorkflowDocument)({
+          ...selectedDocument,
+          triggers: [{ id: triggerId, entry, parameters: label, start: subscription.operation }],
+        });
+        const { observation, assigneeReads } = yield* makeWorkspaceObservation({
+          document,
+          sources: [trackerSource],
+          assignees: () =>
+            Effect.fail(
+              new IssueTrackerError({
+                reason: "rate-limited",
+                retryable: true,
+                message: "rate limit exceeded",
+              }),
+            ),
+        });
+        yield* Effect.yieldNow;
 
-      const result = yield* Fiber.join(changed);
-      assert.strictEqual((yield* Ref.get(assigneeReads)).length, 2);
-      assert.isTrue(Option.isSome(result));
-      assert.strictEqual(Option.getOrThrow(result)[0]?.event.key._tag, "Issue");
-      assert.strictEqual(Option.getOrThrow(result)[0]?.event.revision, "issue-2");
-    }).pipe(Effect.scoped),
+        assert.deepStrictEqual(
+          (yield* observation.eligible).map(({ event }) => event.revision),
+          [revision],
+        );
+        assert.deepStrictEqual(yield* Ref.get(assigneeReads), []);
+      }).pipe(Effect.scoped),
   );
 });

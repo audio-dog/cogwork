@@ -107,6 +107,7 @@ export const makeSweepReadPort = Effect.gen(function* () {
           subject: providerSubject(item.title, item.url),
           lastTouchedAtMillis,
           loadWorkContext: tracker.readProse(workspace, item.id).pipe(Effect.mapError(sweepFailure)),
+          assignees: item.assignees,
         },
       ];
     });
