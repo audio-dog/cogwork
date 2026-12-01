@@ -1,0 +1,25 @@
+packages/engine/src/workflow-attention.test.ts
+  s_1125c12819a8a2::t_514ace394e8413 27,156
+packages/engine/src/workflow-run-fixtures.ts
+  s_1125c12819a8a2::t_8f63185380e6ae 225-227
+packages/engine/src/workflow-run-touchpoints.ts
+  s_1125c12819a8a2::t_ef730438965ab9 22,39,49,98,101,107-110,133-136,155,159-162,188,199-202,229,241
+packages/engine/src/workflow-run.ts
+  s_1125c12819a8a2::t_4af8412465e24b 57,59,61,83,100,105,107,110-115,121,124,136,153,215,229,277,366,420
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d4a2e3889dbde69b2cbf7625ed24179573aa3063",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
