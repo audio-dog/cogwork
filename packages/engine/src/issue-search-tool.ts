@@ -19,10 +19,7 @@ const matchesQuery = (query: ReadonlyArray<string>, text: string) => {
 const maxIssueSearchResults = 20;
 const maxIssueSearchBodyLength = 4_000;
 
-export const makeIssueSearchTool = (
-  tracker: IssueTrackerService,
-  workspaces: ReadonlyArray<RegisteredWorkspace>,
-) => {
+export const make = (tracker: IssueTrackerService, workspaces: ReadonlyArray<RegisteredWorkspace>) => {
   const search = Effect.fn("IssueSearchTool.search")(function* ({ query }: typeof IssueSearchInput.Type) {
     const terms = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
     const byWorkspace = yield* Effect.forEach(

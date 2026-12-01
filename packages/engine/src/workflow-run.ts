@@ -2,7 +2,7 @@ import {
   type AgUiEvent,
   agUiIsStructuredOutputComplete,
   keyOf,
-  type ParkReason,
+  ParkReason,
   RunId,
   type RunRecord,
   WorkflowTouchpointFailure,
@@ -54,11 +54,11 @@ import {
   resumedLineageParentOf,
   startableOperation,
 } from "./workflow-run-admission";
-import { type ClaimedWork, ClaimState, makeWorkflowRunAttempts, resendOf } from "./workflow-run-attempts";
+import { type ClaimedWork, ClaimState, make as makeRunAttempts, resendOf } from "./workflow-run-attempts";
 import { make as makeRunEngineTools } from "./workflow-run-engine-tools";
-import { makeWorkflowRunExecutionContext } from "./workflow-run-execution-context";
+import { make as makeRunExecutionContext } from "./workflow-run-execution-context";
 import { touchpointFailure } from "./workflow-run-pending-plan";
-import { makeWorkflowRunTouchpoints } from "./workflow-run-touchpoints";
+import { make as makeRunTouchpoints } from "./workflow-run-touchpoints";
 
 const failedTerminal: AgUiEvent = { type: "RUN_FINISHED", finishReason: "failed" };
 
@@ -80,7 +80,7 @@ export const make = Effect.gen(function* () {
   const observationStore = yield* TriggerObservationStore;
   const triggerObservation = yield* TriggerObservation;
   const runControl = yield* RunControl;
-  const { executionContext, pullRequestBuildInput } = yield* makeWorkflowRunExecutionContext();
+  const { executionContext, pullRequestBuildInput } = yield* makeRunExecutionContext();
   const {
     previousRefusals,
     takePriorRefusal,
@@ -97,7 +97,7 @@ export const make = Effect.gen(function* () {
     settleCompletion,
     followCompletion,
     actOnResult,
-  } = yield* makeWorkflowRunAttempts(pullRequestBuildInput);
+  } = yield* makeRunAttempts(pullRequestBuildInput);
   const preparation = yield* makeRunPreparation;
   const runEngineTools = yield* makeRunEngineTools;
   const touchpointGate = Semaphore.makeUnsafe(1);
@@ -118,7 +118,7 @@ export const make = Effect.gen(function* () {
       Effect.flatMap(Ref.get(claimed), (state) =>
         ClaimState.$is("Idle")(state)
           ? Effect.void
-          : parkRun(admission, { _tag: "Cancelled", note }, state.key, run).pipe(
+          : parkRun(admission, ParkReason.cases.Cancelled.make({ note }), state.key, run).pipe(
               Effect.andThen(settleInterrupted(claimed)),
             ),
       ).pipe(Effect.catchCause((cause) => Effect.logError("cancelled Run could not be parked", { cause })));
@@ -412,7 +412,7 @@ export const make = Effect.gen(function* () {
       Effect.map(({ outcome }) => outcome),
     );
 
-  const touchpoints = yield* makeWorkflowRunTouchpoints({
+  const touchpoints = yield* makeRunTouchpoints({
     complete,
     executeAdmission,
     pullRequestBuildInput,

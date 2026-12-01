@@ -10,6 +10,7 @@ import {
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Struct from "effect/Struct";
 
 import { Coordination } from "./coordination";
@@ -20,7 +21,7 @@ import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { operationKeyOf } from "./workflow-run-admission";
 import {
   failTouchpoint,
-  makeWorkflowRunPendingPlans,
+  make as makePendingPlans,
   type PendingPlanDependencies,
 } from "./workflow-run-pending-plan";
 import { WorktreeManager } from "./worktree";
@@ -35,10 +36,10 @@ const waitingReviewTarget = (plan: WorkflowActionPlan) => {
     ({ entry, status }) => entry === "cogwork.wait-for-approval" && status === "pending",
   );
   if (!waiting) return null;
-  return plan.steps.find(({ target }) => target._tag === "NamedPullRequest")?.target ?? null;
+  return plan.steps.find(({ target }) => Predicate.isTagged(target, "NamedPullRequest"))?.target ?? null;
 };
 
-export const makeWorkflowRunTouchpoints = Effect.fn("WorkflowRun.makeTouchpoints")(function* <E, R>(
+export const make = Effect.fn("WorkflowRun.makeTouchpoints")(function* <E, R>(
   dependencies: PendingPlanDependencies<E, R>,
 ) {
   const { complete } = dependencies;
@@ -49,7 +50,7 @@ export const makeWorkflowRunTouchpoints = Effect.fn("WorkflowRun.makeTouchpoints
   const sourceControl = Option.getOrNull(yield* Effect.serviceOption(SourceControlProvider));
   const worktrees = Option.getOrNull(yield* Effect.serviceOption(WorktreeManager));
   const { currentPlan, rebuildPlan, recordDecision, finishTouchpointPlan, executeClaimedPlan } =
-    yield* makeWorkflowRunPendingPlans(dependencies);
+    yield* makePendingPlans(dependencies);
 
   const refreshReviewPlans = Effect.fn("WorkflowRun.refreshReviewPlans")(function* () {
     if (sourceControl === null) return;
@@ -231,7 +232,8 @@ export const makeWorkflowRunTouchpoints = Effect.fn("WorkflowRun.makeTouchpoints
     if (view.park === null) {
       return yield* failTouchpoint("not-found", "This item is not parked");
     }
-    if (view.park.reason._tag === "WorktreeBlocked") yield* refuseBlockedWorktree(view.park.reason);
+    if (Predicate.isTagged(view.park.reason, "WorktreeBlocked"))
+      yield* refuseBlockedWorktree(view.park.reason);
     const principal = yield* Principal;
     yield* coordination.handBack(payload.item, { by: principal.id, note: payload.note });
   });

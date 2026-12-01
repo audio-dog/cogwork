@@ -3,11 +3,13 @@ import {
   LineageId,
   WorkflowActionArtifact,
   WorkflowDocument,
+  WorkflowWorkspaceSelection,
   WorkItemId,
   WorkspaceConfig,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
@@ -57,15 +59,19 @@ const exerciseFanOut = Effect.fn("WorkflowRunTest.exerciseFanOut")(function* (
   assert.strictEqual(yield* runner.execute(granolaAdmission), "completed");
   const children = yield* observationStore.admissions;
   assert.lengthOf(children, summaries.length);
-  const childRun = children[0]?.event.key._tag === "FanOutChild" ? children[0].event.key.run : null;
+  const firstKey = children[0]?.event.key;
+  const childRun = Predicate.isTagged(firstKey, "FanOutChild") ? firstKey.run : null;
   assert.deepStrictEqual(
-    children.map(({ event, lineage }) => ({
-      tag: event.key._tag,
-      parent: event.key._tag === "FanOutChild" ? event.key.parent : null,
-      run: event.key._tag === "FanOutChild" ? event.key.run : null,
-      position: event.key._tag === "FanOutChild" ? event.key.position : null,
-      lineage,
-    })),
+    children.map(({ event, lineage }) => {
+      const child = Predicate.isTagged(event.key, "FanOutChild") ? event.key : null;
+      return {
+        tag: event.key._tag,
+        parent: child?.parent ?? null,
+        run: child?.run ?? null,
+        position: child?.position ?? null,
+        lineage,
+      };
+    }),
     summaries.map((_, position) => ({
       tag: "FanOutChild" as const,
       parent: keyOf(granolaAdmission.event.key),
@@ -184,7 +190,7 @@ describe("WorkflowRun", () => {
       });
       const granolaDocument = WorkflowDocument.make({
         ...document,
-        workspaces: { _tag: "Listed", workspaces: [repo.config.id] },
+        workspaces: WorkflowWorkspaceSelection.cases.Listed.make({ workspaces: [repo.config.id] }),
         operations: [
           {
             ...document.operations[0],

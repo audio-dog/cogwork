@@ -1,6 +1,8 @@
 import {
   keyOf,
   NeedIdentity,
+  ParkReason,
+  PluginContributionLoad,
   WorkflowActionArtifact,
   WorkflowActionOrigin,
   WorkflowActionPlan,
@@ -184,7 +186,7 @@ describe("WorkflowRun", () => {
             localName: "triage-notes",
             summary: "Triage notes",
             file: "/plugins/linear/skills/triage-notes/SKILL.md",
-            load: { _tag: "Loaded" },
+            load: PluginContributionLoad.cases.Loaded.make({}),
           },
         ],
       },
@@ -238,11 +240,13 @@ describe("WorkflowRun", () => {
       const { plan, parks } = yield* skillProgram(["Tools"]);
 
       assert.isNull(plan);
-      assert.deepStrictEqual(parks.at(-1)?.reason, {
-        _tag: "PlanRejected",
-        reason: `${harnessName} does not project Skills, so it cannot supply the required Skill ${releaseNeed}`,
-        entry: admission.event.entry,
-      });
+      assert.deepStrictEqual(
+        parks.at(-1)?.reason,
+        ParkReason.cases.PlanRejected.make({
+          reason: `${harnessName} does not project Skills, so it cannot supply the required Skill ${releaseNeed}`,
+          entry: admission.event.entry,
+        }),
+      );
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
@@ -280,11 +284,13 @@ describe("WorkflowRun", () => {
 
       assert.strictEqual(yield* Ref.get(launches), 0);
       assert.deepStrictEqual(yield* (yield* RunLedger).listRuns(1), []);
-      assert.deepStrictEqual((yield* Ref.get(coordination.parks)).at(-1)?.reason, {
-        _tag: "PlanRejected",
-        reason: "the Operation grants the github Connection, but Workspace repo has no github Connection",
-        entry: admission.event.entry,
-      });
+      assert.deepStrictEqual(
+        (yield* Ref.get(coordination.parks)).at(-1)?.reason,
+        ParkReason.cases.PlanRejected.make({
+          reason: "the Operation grants the github Connection, but Workspace repo has no github Connection",
+          entry: admission.event.entry,
+        }),
+      );
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 

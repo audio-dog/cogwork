@@ -5,7 +5,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
 import type { RegisteredWorkspace } from "./projector";
-import { makePullRequestTool } from "./pull-request-tool";
+import * as PullRequestTool from "./pull-request-tool";
 import { emptyService } from "./source-control";
 
 const registeredWorkspace = () =>
@@ -40,7 +40,7 @@ it.effect("reads a named pull request from a selected Workspace", () =>
       changedFiles: [],
       comments: [],
     };
-    const tool = makePullRequestTool(
+    const tool = PullRequestTool.make(
       {
         ...emptyService,
         readPullRequest: (selected, reference) =>
