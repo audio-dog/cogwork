@@ -14,11 +14,10 @@ import * as RunLedger from "./run-ledger";
 import { RunRecorder, type RunRecorderService } from "./run-recorder";
 import { engineTestLayer } from "./testing/engine-test-layer";
 
-const runId = Schema.decodeSync(RunId);
-const branchName = Schema.decodeSync(BranchName);
-const workspace = Schema.decodeSync(WorkspaceId)("example");
-const workItem = Schema.decodeSync(WorkItemId)("#49");
-const harness = Schema.decodeSync(HarnessName)("cursor");
+const runId = (id: string) => RunId.make(id);
+const workspace = WorkspaceId.make("example");
+const workItem = WorkItemId.make("#49");
+const harness = HarnessName.make("cursor");
 
 const layer = engineTestLayer();
 
@@ -28,7 +27,7 @@ const record = (id: string, status: "running" | "succeeded" = "running"): RunRec
   workItem,
   operation: "implement" as const,
   harness,
-  branch: branchName("49-backfill"),
+  branch: BranchName.make("49-backfill"),
   session: null,
   usage: null,
   status,
@@ -58,7 +57,7 @@ const recordWatching = (rec: RunRecord, events: ReadonlyArray<AgUiEvent>) =>
     const recorder = yield* RunRecorder;
     const eventBus = yield* DaemonEventBus.DaemonEventBus;
     const subscription = yield* eventBus.subscribe();
-    yield* Effect.forEach(events, (item) => recorder.record(rec, item));
+    yield* Effect.forEach(events, (item) => recorder.record(rec, item), { concurrency: 1 });
     const live = yield* DaemonEventBus.runActivityStream(Stream.fromSubscription(subscription)).pipe(
       Stream.take(events.length),
       Stream.runCollect,
@@ -67,7 +66,9 @@ const recordWatching = (rec: RunRecord, events: ReadonlyArray<AgUiEvent>) =>
   });
 
 const seed = (rec: RunRecord, events: ReadonlyArray<AgUiEvent>) =>
-  Effect.flatMap(RunRecorder, (recorder) => Effect.forEach(events, (item) => recorder.record(rec, item)));
+  Effect.flatMap(RunRecorder, (recorder) =>
+    Effect.forEach(events, (item) => recorder.record(rec, item), { concurrency: 1 }),
+  );
 
 const watchActivities = (id: RunId | undefined) =>
   Stream.unwrap(watchActivity(id)).pipe(
@@ -164,6 +165,7 @@ describe("watchActivity", () => {
       const id = runId("run-1");
       const rec = record("run-1");
       const late = event({ type: "TEXT_MESSAGE_CONTENT", delta: "late" });
+      const lateData = yield* Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown))(late);
 
       yield* ledger.insertRun(rec);
       yield* seed(rec, [
@@ -182,7 +184,7 @@ describe("watchActivity", () => {
                       seq: 2,
                       type: late.type,
                       name: null,
-                      data: JSON.stringify(late),
+                      data: lateData,
                       atMillis: 1002,
                     }),
                     eventBus.publishActivity(activity("run-1", 2, late, 1002)),

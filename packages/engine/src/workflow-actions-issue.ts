@@ -132,7 +132,7 @@ const issueActionRow = (
   parameters: WorkflowCatalogEntry["parameters"] = [],
 ) =>
   ({
-    key: Schema.decodeSync(WorkflowCatalogKey)(`${system}.${id}`),
+    key: WorkflowCatalogKey.make(`${system}.${id}`),
     name,
     kind: "action",
     system,
