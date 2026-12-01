@@ -1,7 +1,7 @@
-import { LineageId } from "@cogwork/contracts";
+import { LineageId, ParkReason } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 
-import { fold, maxLineageHops } from "./coordination";
+import { CoordinationGate, fold, maxLineageHops } from "./coordination";
 
 const operationOf = (operation: string) => ({ workflow: "workflow", operation });
 const operation = operationOf("operate");
@@ -66,7 +66,7 @@ describe("coordination fold", () => {
 
   it("prioritizes claimed, quiet, parked, then open gates", () => {
     const claim = { by: "cogwork", claimedAtMillis: 4, operation, lineage: lineage() };
-    const reason = { _tag: "Stuck", summary: "needs a person" } as const;
+    const reason = ParkReason.cases.Stuck.make({ summary: "needs a person" });
     const parked = {
       claim: null,
       attempts: [],
@@ -94,10 +94,7 @@ describe("coordination fold", () => {
     assert.strictEqual(fold(parked, "cogwork", 0).gate(operation, "2")._tag, "Parked");
     assert.deepStrictEqual(
       fold(ledger([attempt("failed", 1, maxLineageHops)]), "cogwork", 0).gate(operation),
-      {
-        _tag: "Parked",
-        reason: { _tag: "HopCap" },
-      },
+      CoordinationGate.Parked({ reason: ParkReason.cases.HopCap.make({}) }),
     );
     assert.strictEqual(
       fold(ledger([attempt("failed", 1), attempt("failed", 2), attempt("failed", 3)]), "cogwork", 0).gate(
@@ -114,9 +111,9 @@ describe("coordination fold", () => {
       attempts: [attempt("failed", 1)],
       handbacks: [],
       cases: [
-        { nowMillis: 1, gate: { _tag: "AwaitingRetry", retryAtMillis: 60_001 } },
-        { nowMillis: 60_000, gate: { _tag: "AwaitingRetry", retryAtMillis: 60_001 } },
-        { nowMillis: 60_001, gate: { _tag: "Open" } },
+        { nowMillis: 1, gate: CoordinationGate.AwaitingRetry({ retryAtMillis: 60_001 }) },
+        { nowMillis: 60_000, gate: CoordinationGate.AwaitingRetry({ retryAtMillis: 60_001 }) },
+        { nowMillis: 60_001, gate: CoordinationGate.Open() },
       ],
     },
     {
@@ -124,21 +121,21 @@ describe("coordination fold", () => {
       attempts: [attempt("failed", 1), attempt("failed", 2)],
       handbacks: [],
       cases: [
-        { nowMillis: 60_001, gate: { _tag: "AwaitingRetry", retryAtMillis: 120_002 } },
-        { nowMillis: 120_002, gate: { _tag: "Open" } },
+        { nowMillis: 60_001, gate: CoordinationGate.AwaitingRetry({ retryAtMillis: 120_002 }) },
+        { nowMillis: 120_002, gate: CoordinationGate.Open() },
       ],
     },
     {
       name: "clears the delay after a later success",
       attempts: [attempt("failed", 1), attempt("succeeded", 2)],
       handbacks: [],
-      cases: [{ nowMillis: 2, gate: { _tag: "Open" } }],
+      cases: [{ nowMillis: 2, gate: CoordinationGate.Open() }],
     },
     {
       name: "clears the delay at a handback",
       attempts: [attempt("failed", 1)],
       handbacks: [{ by: "person", atMillis: 2, note: null }],
-      cases: [{ nowMillis: 2, gate: { _tag: "Open" } }],
+      cases: [{ nowMillis: 2, gate: CoordinationGate.Open() }],
     },
   ] as const;
 
@@ -158,15 +155,18 @@ describe("coordination fold", () => {
       1,
     );
 
-    assert.deepStrictEqual(view.gate(operation, "2"), { _tag: "AwaitingRetry", retryAtMillis: 60_001 });
+    assert.deepStrictEqual(
+      view.gate(operation, "2"),
+      CoordinationGate.AwaitingRetry({ retryAtMillis: 60_001 }),
+    );
   });
 
   const revisionRetryCases = [
     {
       name: "plan rejection",
-      reason: { _tag: "PlanRejected", reason: "Granola note has no transcript" },
+      reason: ParkReason.cases.PlanRejected.make({ reason: "Granola note has no transcript" }),
     },
-    { name: "missing operation", reason: { _tag: "MissingOperation" } },
+    { name: "missing operation", reason: ParkReason.cases.MissingOperation.make({}) },
   ] as const;
 
   revisionRetryCases.forEach(({ name, reason }) => {
@@ -197,7 +197,7 @@ describe("coordination fold", () => {
         handbacks: [],
         parks: [
           {
-            reason: { _tag: "AwaitingApproval", plan: "plan", digest: "digest", revision: "1" },
+            reason: ParkReason.cases.AwaitingApproval.make({ plan: "plan", digest: "digest", revision: "1" }),
             operation,
             atMillis: 1,
           },
@@ -216,7 +216,7 @@ describe("coordination fold", () => {
   const failureParkCases = [
     {
       name: "a stuck park holds it from the newest failed attempt",
-      reason: { _tag: "Stuck", summary: "needs a person" },
+      reason: ParkReason.cases.Stuck.make({ summary: "needs a person" }),
       handbacks: [],
       otherParks: [],
       key: operation,
@@ -224,7 +224,7 @@ describe("coordination fold", () => {
     },
     {
       name: "an exhausted park holds it from the newest failed attempt",
-      reason: { _tag: "Exhausted", reason: "failure limit" },
+      reason: ParkReason.cases.Exhausted.make({ reason: "failure limit" }),
       handbacks: [],
       otherParks: [],
       key: operation,
@@ -232,7 +232,7 @@ describe("coordination fold", () => {
     },
     {
       name: "a park that is not a failure does not hold it",
-      reason: { _tag: "HandedToYou" },
+      reason: ParkReason.cases.HandedToYou.make({}),
       handbacks: [],
       otherParks: [],
       key: operation,
@@ -240,7 +240,7 @@ describe("coordination fold", () => {
     },
     {
       name: "a handback after the park releases it",
-      reason: { _tag: "Stuck", summary: "needs a person" },
+      reason: ParkReason.cases.Stuck.make({ summary: "needs a person" }),
       handbacks: [{ by: "person", atMillis: 5, note: null }],
       otherParks: [],
       key: operation,
@@ -248,7 +248,7 @@ describe("coordination fold", () => {
     },
     {
       name: "a park on another Operation does not hold it",
-      reason: { _tag: "Stuck", summary: "needs a person" },
+      reason: ParkReason.cases.Stuck.make({ summary: "needs a person" }),
       handbacks: [],
       otherParks: [],
       key: operationOf("verify"),
@@ -256,9 +256,11 @@ describe("coordination fold", () => {
     },
     {
       name: "another Operation's park on the item keeps a hand-back from releasing it",
-      reason: { _tag: "Stuck", summary: "needs a person" },
+      reason: ParkReason.cases.Stuck.make({ summary: "needs a person" }),
       handbacks: [],
-      otherParks: [{ reason: { _tag: "HandedToYou" }, operation: operationOf("verify"), atMillis: 2 }],
+      otherParks: [
+        { reason: ParkReason.cases.HandedToYou.make({}), operation: operationOf("verify"), atMillis: 2 },
+      ],
       key: operation,
       expected: null,
     },
