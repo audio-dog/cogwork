@@ -1,7 +1,6 @@
 import * as Schema from "effect/Schema";
 
-import { HarnessName, TrimmedNonEmptyString, WorkflowId, WorkspaceId } from "./base-schemas";
-import { PrincipalId } from "./principal";
+import { HarnessName, PrincipalId, TrimmedNonEmptyString, WorkflowId, WorkspaceId } from "./base-schemas";
 import { RunPlanPolicyProfile } from "./settings";
 import { NeedIdentity, WorkflowCatalogKey, WorkflowDocument, WorkflowNodeId } from "./workflow";
 import { WorkflowDiagnostic } from "./workflow-diagnostic";
