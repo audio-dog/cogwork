@@ -1,16 +1,29 @@
-import { PrincipalId, WorkflowDocument, WorkflowId, type WorkflowRecord } from "@cogwork/contracts";
+import {
+  PrincipalId,
+  WorkflowDocument,
+  WorkflowEdit,
+  WorkflowId,
+  type WorkflowRecord,
+  WorkflowWorkspaceSelection,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
 import { WorkingCopyDaemon } from "../daemon/working-copy-daemon";
 import { MemoryDaemon, memoryDaemonLayer } from "../testing/working-copy-daemon";
-import { WorkingCopies, type WorkingCopySnapshot, layer as workingCopiesLayer } from "./working-copy";
+import {
+  WorkflowEditInput,
+  WorkingCopies,
+  type WorkingCopySnapshot,
+  layer as workingCopiesLayer,
+} from "./working-copy";
 
 const workflowId = WorkflowId.make("workflow-1");
 
@@ -19,7 +32,7 @@ const draft: WorkflowRecord = {
   principal: PrincipalId.make("person"),
   workingCopy: WorkflowDocument.make({
     name: "Draft",
-    workspaces: { _tag: "Every" },
+    workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
     triggers: [],
     operations: [],
   }),
@@ -44,17 +57,19 @@ describe("WorkingCopies", () => {
       const daemon = yield* MemoryDaemon;
       const copies = yield* WorkingCopies;
 
-      const renamed = yield* Effect.exit(copies.edit(workflowId, [{ _tag: "Rename", name: "Triage " }]));
-      const refused = yield* Effect.exit(copies.edit(workflowId, [{ _tag: "Rename", name: "" }]));
+      const renamed = yield* Effect.exit(
+        copies.edit(workflowId, [WorkflowEditInput.Rename({ name: "Triage " })]),
+      );
+      const refused = yield* Effect.exit(copies.edit(workflowId, [WorkflowEditInput.Rename({ name: "" })]));
 
       assert.deepStrictEqual(
-        (yield* daemon.calls).map((call) => (call._tag === "edit" ? call.edits : null)),
-        [[{ _tag: "Rename", name: "Triage" }]],
+        (yield* daemon.calls).map((call) => (Predicate.isTagged(call, "edit") ? call.edits : null)),
+        [[WorkflowEdit.cases.Rename.make({ name: "Triage" })]],
       );
       assert.strictEqual(Exit.isSuccess(renamed) ? renamed.value.workingCopy.name : null, "Triage");
       assert.strictEqual(Option.getOrNull(Exit.findErrorOption(refused))?._tag, "WorkingCopyInputInvalid");
       const snapshot = yield* snapshotWhere(() => true);
-      assert.strictEqual(snapshot._tag === "Some" ? snapshot.value.saveStatus : null, "saved");
+      assert.strictEqual(Option.isSome(snapshot) ? snapshot.value.saveStatus : null, "saved");
     }).pipe(Effect.provide(testLayer)),
   );
 
@@ -64,8 +79,12 @@ describe("WorkingCopies", () => {
       const copies = yield* WorkingCopies;
       yield* daemon.holdReplies;
 
-      const first = yield* Effect.forkChild(copies.edit(workflowId, [{ _tag: "Rename", name: "First" }]));
-      const second = yield* Effect.forkChild(copies.edit(workflowId, [{ _tag: "Rename", name: "Second" }]));
+      const first = yield* Effect.forkChild(
+        copies.edit(workflowId, [WorkflowEditInput.Rename({ name: "First" })]),
+      );
+      const second = yield* Effect.forkChild(
+        copies.edit(workflowId, [WorkflowEditInput.Rename({ name: "Second" })]),
+      );
       yield* snapshotWhere(({ pending }) => pending.length === 2);
       yield* daemon.releaseReplies;
 
@@ -89,30 +108,36 @@ describe("WorkingCopies", () => {
       const copies = yield* WorkingCopies;
 
       const failure = yield* Effect.flip(
-        copies.edit(workflowId, [{ _tag: "RemoveOperation", operation: "missing" }]),
+        copies.edit(workflowId, [WorkflowEditInput.RemoveOperation({ operation: "missing" })]),
       );
       const notSaved = yield* snapshotWhere(() => true);
-      yield* copies.edit(workflowId, [{ _tag: "Rename", name: "Again" }]);
+      yield* copies.edit(workflowId, [WorkflowEditInput.Rename({ name: "Again" })]);
       const saved = yield* snapshotWhere(() => true);
 
       assert.strictEqual(failure._tag, "WorkingCopyDaemonError");
-      assert.strictEqual(notSaved._tag === "Some" ? notSaved.value.saveStatus : null, "not-saved");
-      assert.strictEqual(saved._tag === "Some" ? saved.value.saveStatus : null, "saved");
+      assert.strictEqual(Option.isSome(notSaved) ? notSaved.value.saveStatus : null, "not-saved");
+      assert.strictEqual(Option.isSome(saved) ? saved.value.saveStatus : null, "saved");
     }).pipe(Effect.provide(testLayer)),
   );
 
   it.effect("fails a call whose daemon reply dies or is interrupted, and keeps the queue working", () =>
     Effect.gen(function* () {
       const copies = yield* WorkingCopies;
-      const died = yield* Effect.exit(copies.edit(workflowId, [{ _tag: "Rename", name: "Triage" }]));
-      const interrupted = yield* Effect.exit(copies.edit(workflowId, [{ _tag: "Rename", name: "Triage" }]));
+      const died = yield* Effect.exit(
+        copies.edit(workflowId, [WorkflowEditInput.Rename({ name: "Triage" })]),
+      );
+      const interrupted = yield* Effect.exit(
+        copies.edit(workflowId, [WorkflowEditInput.Rename({ name: "Triage" })]),
+      );
 
       assert.deepStrictEqual(
         [died, interrupted].map((exit) => Option.getOrNull(Exit.findErrorOption(exit))?._tag),
         ["WorkingCopyDaemonError", "WorkingCopyDaemonError"],
       );
 
-      const answered = yield* Effect.exit(copies.edit(workflowId, [{ _tag: "Rename", name: "Triage" }]));
+      const answered = yield* Effect.exit(
+        copies.edit(workflowId, [WorkflowEditInput.Rename({ name: "Triage" })]),
+      );
       assert.isTrue(Exit.isSuccess(answered));
     }).pipe(
       Effect.provide(
@@ -148,18 +173,15 @@ describe("WorkingCopies", () => {
       const copies = yield* WorkingCopies;
       const laterWorkflow = { ...draft, id: WorkflowId.make("workflow-2") };
 
-      yield* daemon.editAsAnotherAuthor(workflowId, [{ _tag: "Rename", name: "Agent name" }]);
+      yield* daemon.editAsAnotherAuthor(workflowId, [WorkflowEdit.cases.Rename.make({ name: "Agent name" })]);
       const merged = yield* snapshotWhere(({ accepted }) => accepted.workingRevision === 2);
       yield* daemon.seed(draft);
       yield* daemon.seed(laterWorkflow);
       yield* Stream.runHead(copies.snapshots(laterWorkflow.id));
       const kept = yield* snapshotWhere(() => true);
 
-      assert.strictEqual(
-        merged._tag === "Some" ? merged.value.accepted.workingCopy.name : null,
-        "Agent name",
-      );
-      assert.strictEqual(kept._tag === "Some" ? kept.value.accepted.workingRevision : null, 2);
+      assert.strictEqual(Option.isSome(merged) ? merged.value.accepted.workingCopy.name : null, "Agent name");
+      assert.strictEqual(Option.isSome(kept) ? kept.value.accepted.workingRevision : null, 2);
     }).pipe(Effect.provide(testLayer)),
   );
 
@@ -169,7 +191,9 @@ describe("WorkingCopies", () => {
       const copies = yield* WorkingCopies;
       yield* daemon.holdReplies;
 
-      const edit = yield* Effect.forkChild(copies.edit(workflowId, [{ _tag: "Rename", name: "Ready" }]));
+      const edit = yield* Effect.forkChild(
+        copies.edit(workflowId, [WorkflowEditInput.Rename({ name: "Ready" })]),
+      );
       yield* snapshotWhere(({ pending }) => pending.length === 1);
       const publish = yield* Effect.forkChild(copies.publish(workflowId));
       yield* daemon.releaseReplies;
@@ -177,7 +201,7 @@ describe("WorkingCopies", () => {
       yield* Fiber.await(publish);
 
       assert.deepStrictEqual(
-        (yield* daemon.calls).flatMap((call) => (call._tag === "publish" ? [call.revision] : [])),
+        (yield* daemon.calls).flatMap((call) => (Predicate.isTagged(call, "publish") ? [call.revision] : [])),
         [2],
       );
       assert.strictEqual((yield* daemon.record(workflowId))?.publishedCopy?.name, "Ready");
@@ -191,7 +215,7 @@ describe("WorkingCopies", () => {
       yield* daemon.holdReplies;
 
       const edit = yield* Effect.forkChild(
-        copies.edit(workflowId, [{ _tag: "RemoveOperation", operation: "missing" }]),
+        copies.edit(workflowId, [WorkflowEditInput.RemoveOperation({ operation: "missing" })]),
       );
       yield* snapshotWhere(({ pending }) => pending.length === 1);
       const publish = yield* Effect.forkChild(copies.publish(workflowId));
@@ -206,7 +230,7 @@ describe("WorkingCopies", () => {
         (yield* daemon.calls).map(({ _tag }) => _tag),
         ["edit"],
       );
-      assert.strictEqual(refused._tag === "Some" ? refused.value.publishRefusal : null, "not-saved");
+      assert.strictEqual(Option.isSome(refused) ? refused.value.publishRefusal : null, "not-saved");
     }).pipe(Effect.provide(testLayer)),
   );
 
@@ -219,7 +243,7 @@ describe("WorkingCopies", () => {
 
       const publish = yield* Effect.forkChild(copies.publish(workflowId));
       yield* Effect.yieldNow;
-      yield* daemon.editAsAnotherAuthor(workflowId, [{ _tag: "Rename", name: "Agent name" }]);
+      yield* daemon.editAsAnotherAuthor(workflowId, [WorkflowEdit.cases.Rename.make({ name: "Agent name" })]);
       yield* daemon.releaseReplies;
       const refusal = Option.getOrNull(Exit.findErrorOption(yield* Effect.exit(Fiber.join(publish))));
 
@@ -229,7 +253,7 @@ describe("WorkingCopies", () => {
       );
       const refused = yield* snapshotWhere(({ publishRefusal }) => publishRefusal !== null);
       assert.strictEqual((yield* daemon.record(workflowId))?.publishedRevision, null);
-      assert.strictEqual(refused._tag === "Some" ? refused.value.publishRefusal : null, "stale-revision");
+      assert.strictEqual(Option.isSome(refused) ? refused.value.publishRefusal : null, "stale-revision");
     }).pipe(Effect.provide(testLayer)),
   );
 
@@ -239,7 +263,9 @@ describe("WorkingCopies", () => {
       const copies = yield* WorkingCopies;
       yield* daemon.holdDelivery;
 
-      const edit = yield* Effect.forkChild(copies.edit(workflowId, [{ _tag: "Rename", name: "Ready" }]));
+      const edit = yield* Effect.forkChild(
+        copies.edit(workflowId, [WorkflowEditInput.Rename({ name: "Ready" })]),
+      );
       yield* snapshotWhere(({ accepted, pending }) => accepted.workingRevision === 2 && pending.length === 1);
       const publish = yield* Effect.forkChild(copies.publish(workflowId));
       yield* Effect.yieldNow;
@@ -261,7 +287,7 @@ describe("WorkingCopies", () => {
 
       const switched = yield* Effect.forkChild(copies.switchEnabled(workflowId, true));
       yield* Effect.yieldNow;
-      yield* daemon.editAsAnotherAuthor(workflowId, [{ _tag: "Rename", name: "Agent name" }]);
+      yield* daemon.editAsAnotherAuthor(workflowId, [WorkflowEdit.cases.Rename.make({ name: "Agent name" })]);
       yield* daemon.releaseReplies;
       const refusal = Option.getOrNull(Exit.findErrorOption(yield* Effect.exit(Fiber.join(switched))));
 

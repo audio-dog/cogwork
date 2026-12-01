@@ -3,6 +3,7 @@ import {
   WorkflowActionArtifact,
   WorkflowActionPlan,
   WorkflowActionPlanStep,
+  WorkflowActionTarget,
   WorkItemId,
   WorkspaceConfig,
 } from "@cogwork/contracts";
@@ -267,7 +268,7 @@ describe("WorkflowRun", () => {
             entry: waitForApprovalEntry,
             parameters: [],
             inputs: { approval_request: "Post this review?" },
-            target: { _tag: "Cogwork" },
+            target: WorkflowActionTarget.cases.Cogwork.make({}),
             writeKey: "wait-review",
             status: "pending",
             failures: 0,
@@ -282,8 +283,7 @@ describe("WorkflowRun", () => {
               review_body: "Looks good.",
               review_comments: [],
             },
-            target: {
-              _tag: "NamedPullRequest",
+            target: WorkflowActionTarget.cases.NamedPullRequest.make({
               workspace: reviewWorkspace.config.id,
               app: githubSourceControlType,
               issueTracker: reviewWorkspace.config.issueTracker,
@@ -293,7 +293,7 @@ describe("WorkflowRun", () => {
               headBranch: "826-review-actions",
               baseBranch: "main",
               headSha: "old-head",
-            },
+            }),
             writeKey: "post-review",
             status: "pending",
             failures: 0,

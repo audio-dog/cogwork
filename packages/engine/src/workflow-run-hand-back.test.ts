@@ -3,6 +3,7 @@ import {
   LineageId,
   WorkflowActionPlan,
   WorkflowActionPlanStep,
+  WorkflowActionTarget,
   WorkflowDocument,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
@@ -83,7 +84,7 @@ describe("WorkflowRun", () => {
             entry: notifyEntry,
             parameters: [],
             inputs: { notification: "stale" },
-            target: { _tag: "NoWorkspace" },
+            target: WorkflowActionTarget.cases.NoWorkspace.make({}),
             writeKey: "publish-plan:0",
             status: "pending",
             failures: 0,
@@ -160,7 +161,7 @@ describe("WorkflowRun", () => {
             entry: notifyEntry,
             parameters: [],
             inputs: { notification: "stale" },
-            target: { _tag: "NoWorkspace" },
+            target: WorkflowActionTarget.cases.NoWorkspace.make({}),
             writeKey: "removed-operation-plan:0",
             status: "pending",
             failures: 0,

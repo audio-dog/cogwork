@@ -6,6 +6,7 @@ import {
   WorkflowActionOrigin,
   WorkflowId,
   WorkItemId,
+  WorkItemRef,
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
@@ -19,7 +20,7 @@ const workspace = WorkspaceId.make("repo");
 const pullRequest = WorkItemId.make("#943");
 
 const artifact = (kind: WorkflowActionArtifact["kind"], writeKey: string, implementedIssue: string) => {
-  const item = keyOf({ _tag: "Issue", workspace, id: WorkItemId.make(implementedIssue) });
+  const item = keyOf(WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make(implementedIssue) }));
   return WorkflowActionArtifact.make({
     kind,
     workspace,

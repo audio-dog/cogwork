@@ -1,0 +1,40 @@
+import type { OxlintOverride } from "oxlint";
+
+import { antiSlopEffectRules } from "../oxlint/anti-slop.ts";
+
+export default {
+  files: [
+    "apps/desktop/src/renderer/src/features/attention.test.ts",
+    "apps/desktop/src/renderer/src/features/configuration-picture.test.ts",
+    "apps/desktop/src/renderer/src/features/connection-form.test.ts",
+    "apps/desktop/src/renderer/src/features/connections-view.test.ts",
+    "apps/desktop/src/renderer/src/features/connections-view.ts",
+    "apps/desktop/src/renderer/src/features/desktop-notifications.tsx",
+    "apps/desktop/src/renderer/src/features/feed.test.ts",
+    "apps/desktop/src/renderer/src/features/harness-alerts.test.ts",
+    "apps/desktop/src/renderer/src/features/item-tab.test.ts",
+    "apps/desktop/src/renderer/src/features/operation-settings.ts",
+    "apps/desktop/src/renderer/src/features/plugin-configuration.test.ts",
+    "apps/desktop/src/renderer/src/features/plugin-configuration.ts",
+    "apps/desktop/src/renderer/src/features/run-activity.test.ts",
+    "apps/desktop/src/renderer/src/features/run-activity.ts",
+    "apps/desktop/src/renderer/src/features/run-transcript.test.ts",
+    "apps/desktop/src/renderer/src/features/use-daemon-limit.ts",
+    "apps/desktop/src/renderer/src/features/workflow-daemon-provider.test.tsx",
+    "apps/desktop/src/renderer/src/features/workflow-edits.test.ts",
+    "apps/desktop/src/renderer/src/features/workflow-edits.ts",
+    "apps/desktop/src/renderer/src/features/workflow-import-review.test.ts",
+    "apps/desktop/src/renderer/src/features/workflow-import-review.ts",
+    "apps/desktop/src/renderer/src/features/workflow-session.test.tsx",
+    "apps/desktop/src/renderer/src/features/workflow-session.tsx",
+    "apps/desktop/src/renderer/src/features/workflow-transfer.test.ts",
+    "apps/desktop/src/renderer/src/features/workflow-transfer.ts",
+    "apps/desktop/src/renderer/src/features/working-copy-provider.tsx",
+    "apps/desktop/src/renderer/src/features/working-copy.test.ts",
+    "apps/desktop/src/renderer/src/features/working-copy.ts",
+    "apps/desktop/src/renderer/src/features/workspace-record.test.ts",
+    "apps/desktop/src/renderer/src/routes/_app/attention.tsx",
+    "apps/desktop/src/renderer/src/routes/settings/general.tsx",
+  ],
+  rules: antiSlopEffectRules,
+} satisfies OxlintOverride;

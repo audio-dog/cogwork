@@ -18,6 +18,7 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
@@ -40,7 +41,9 @@ export class MachineReadinessSource extends Context.Service<
 const isDefaultHarnessSetting = (
   row: OperationSettingRow,
 ): row is Extract<OperationSettingRow, { readonly setting: "harness" }> =>
-  row.setting === "harness" && row.level._tag === "Default" && row.scope._tag === "SettingsProfile";
+  row.setting === "harness" &&
+  Predicate.isTagged(row.level, "Default") &&
+  Predicate.isTagged(row.scope, "SettingsProfile");
 
 const decodeHarnessOption = Schema.decodeUnknownOption(HarnessName);
 

@@ -3,7 +3,7 @@ import {
   RunActivity,
   RunId,
   type RunStatus,
-  type RunWatchItem,
+  RunWatchItem,
   WorkItemId,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -369,8 +369,8 @@ describe("statusLine", () => {
 describe("headingLine while history replays", () => {
   type ActivityResult = Parameters<ReturnType<typeof makeTranscriptSource>>[0];
 
-  const watched = (value: RunActivity) => ({ _tag: "RunActivity", activity: value }) satisfies RunWatchItem;
-  const historyEnd = { _tag: "HistoryEnd" } satisfies RunWatchItem;
+  const watched = (value: RunActivity) => RunWatchItem.cases.RunActivity.make({ activity: value });
+  const historyEnd = RunWatchItem.cases.HistoryEnd.make({});
 
   const pulled = ([first, ...rest]: ReadonlyArray<RunWatchItem>) => {
     if (!first) throw new Error("expected a non-empty chunk");

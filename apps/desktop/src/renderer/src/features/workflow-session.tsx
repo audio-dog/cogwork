@@ -13,6 +13,7 @@ import {
 } from "@cogwork/contracts";
 import { useAtomRefresh, useAtomSet, useAtomValue } from "@effect/atom-react";
 import { useUpdateEffect } from "@react-hookz/web";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { createContext, type ReactNode, use, useState } from "react";
 
 import { useConfiguration } from "../components/configuration-provider";
@@ -129,8 +130,8 @@ export function useWorkflowSession() {
   return value;
 }
 
-const successValue = <Value,>(result: { readonly _tag: string; readonly value?: Value }) =>
-  result._tag === "Success" ? (result.value ?? null) : null;
+const successValue = <Value, E>(result: AsyncResult.AsyncResult<Value, E>) =>
+  AsyncResult.isSuccess(result) ? (result.value ?? null) : null;
 
 const mergeWorkflowRecords = (...groups: ReadonlyArray<ReadonlyArray<WorkflowRecord>>) =>
   groups.flat().reduce<ReadonlyMap<WorkflowId, WorkflowRecord>>((records, workflow) => {
@@ -201,7 +202,7 @@ export function DaemonWorkflowProvider({ children }: { readonly children: ReactN
         controlStore: session.board.controlStore,
       },
       needs: needChoices(configuration.state.picture.contributions, session.board.connections),
-      loading: listed._tag === "Initial" || catalogResult._tag === "Initial",
+      loading: AsyncResult.isInitial(listed) || AsyncResult.isInitial(catalogResult),
     },
     client,
     queried?.unreadable ?? [],

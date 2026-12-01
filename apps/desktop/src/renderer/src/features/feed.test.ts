@@ -1,6 +1,7 @@
 import {
   applyDaemonEvent,
   BranchName,
+  DaemonEvent,
   HarnessName,
   initialBoard,
   PrincipalId,
@@ -10,6 +11,7 @@ import {
   WorkflowDocument,
   WorkflowId,
   type WorkflowRecord,
+  WorkflowWorkspaceSelection,
   WorkItemId,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -23,25 +25,27 @@ const decodeWorkflowDocument = Schema.decodeEffect(WorkflowDocument);
 
 describe("recentlyDone", () => {
   it("includes a pull request creation decline", () => {
-    const board = applyDaemonEvent(initialBoard, {
-      _tag: "RunChanged",
-      emittedAtMillis: 0,
-      run: RunSummary.make({
-        id: RunId.make("run-1"),
-        workspace: WorkspaceId.make("acme"),
-        workItem: WorkItemId.make("1"),
-        operation: "implement",
-        harness: HarnessName.make("codex"),
-        branch: BranchName.make("1-fix"),
-        session: null,
-        usage: null,
-        status: "declined",
-        startedAtMillis: 1,
-        endedAtMillis: 2,
-        eventCount: 0,
-        eventsPrunedAtMillis: null,
+    const board = applyDaemonEvent(
+      initialBoard,
+      DaemonEvent.cases.RunChanged.make({
+        emittedAtMillis: 0,
+        run: RunSummary.make({
+          id: RunId.make("run-1"),
+          workspace: WorkspaceId.make("acme"),
+          workItem: WorkItemId.make("1"),
+          operation: "implement",
+          harness: HarnessName.make("codex"),
+          branch: BranchName.make("1-fix"),
+          session: null,
+          usage: null,
+          status: "declined",
+          startedAtMillis: 1,
+          endedAtMillis: 2,
+          eventCount: 0,
+          eventsPrunedAtMillis: null,
+        }),
       }),
-    });
+    );
 
     expect(recentlyDone(board, null).map(({ run }) => run.status)).toEqual(["declined"]);
   });
@@ -56,14 +60,16 @@ describe("queuedItems", () => {
       workflow: WorkflowId.make("coding"),
       operation: "implement",
     });
-    const board = applyDaemonEvent(initialBoard, {
-      _tag: "QueueChanged",
-      emittedAtMillis: 0,
-      queue: SchedulerQueue.make({
-        queued: [queued(1, "acme", "3"), queued(2, "beta", "1"), queued(3, "acme", "2")],
-        waiting: [],
+    const board = applyDaemonEvent(
+      initialBoard,
+      DaemonEvent.cases.QueueChanged.make({
+        emittedAtMillis: 0,
+        queue: SchedulerQueue.make({
+          queued: [queued(1, "acme", "3"), queued(2, "beta", "1"), queued(3, "acme", "2")],
+          waiting: [],
+        }),
       }),
-    });
+    );
 
     expect(queuedItems(board, null).map(({ item }) => item.workItem)).toEqual(["3", "1", "2"]);
     expect(
@@ -84,14 +90,19 @@ describe("waitingItems", () => {
       operation: "implement",
       reason,
     });
-    const board = applyDaemonEvent(initialBoard, {
-      _tag: "QueueChanged",
-      emittedAtMillis: 0,
-      queue: SchedulerQueue.make({
-        queued: [],
-        waiting: [waiting("acme", "3", "Issue is not blocked"), waiting("beta", "1", "Issue is not blocked")],
+    const board = applyDaemonEvent(
+      initialBoard,
+      DaemonEvent.cases.QueueChanged.make({
+        emittedAtMillis: 0,
+        queue: SchedulerQueue.make({
+          queued: [],
+          waiting: [
+            waiting("acme", "3", "Issue is not blocked"),
+            waiting("beta", "1", "Issue is not blocked"),
+          ],
+        }),
       }),
-    });
+    );
 
     expect(
       waitingItems(board, WorkspaceId.make("acme")).map(({ item }) => [item.workItem, item.reason]),
@@ -103,7 +114,7 @@ const workflowWithOperation = (id: string, name: string) =>
   Effect.gen(function* () {
     const document = yield* decodeWorkflowDocument({
       name: id,
-      workspaces: { _tag: "Every" },
+      workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
       triggers: [],
       operations: [
         {

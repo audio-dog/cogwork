@@ -1,13 +1,15 @@
 import {
+  Cause,
   IssueTrackerType,
   keyOf,
   LineageId,
   SourceControlType,
+  WorkflowActionTarget,
   WorkflowCatalogKey,
   WorkflowId,
   WorkflowNodeId,
   WorkItemId,
-  type WorkItemRef,
+  WorkItemRef,
   WorkspaceConfig,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -46,9 +48,9 @@ const workspace: RegisteredWorkspace = {
 };
 const otherWorkspace = WorkspaceId.make("other");
 
-const issueRef = { _tag: "Issue", workspace: workspace.config.id, id: item } as const;
-const pullRequestRef = { _tag: "PullRequest", workspace: workspace.config.id, number: 42 } as const;
-const slackRef = { _tag: "SlackMessage", team: "T1", channel: "C1", ts: "1700.01" } as const;
+const issueRef = WorkItemRef.cases.Issue.make({ workspace: workspace.config.id, id: item });
+const pullRequestRef = WorkItemRef.cases.PullRequest.make({ workspace: workspace.config.id, number: 42 });
+const slackRef = WorkItemRef.cases.SlackMessage.make({ team: "T1", channel: "C1", ts: "1700.01" });
 
 const admissionFor = (ref: WorkItemRef): TriggerAdmission => {
   const entry = WorkflowCatalogKey.make("github.issue-changed");
@@ -56,7 +58,7 @@ const admissionFor = (ref: WorkItemRef): TriggerAdmission => {
     event: {
       key: ref,
       revision: "1",
-      cause: { _tag: "Unknown" },
+      cause: Cause.cases.Unknown.make({}),
       atMillis: 1,
       entry,
       workspace: workspace.config.id,
@@ -136,11 +138,7 @@ describe("Source control Action entries", () => {
       const worktrees = yield* WorktreeManager;
       assert.deepStrictEqual(
         yield* targetOf("open-pull-request", issueRef, { worktrees, runBranch: "901-run" }),
-        {
-          _tag: "NewPullRequest",
-          ...frozen,
-          issue: item,
-        },
+        WorkflowActionTarget.cases.NewPullRequest.make({ ...frozen, issue: item }),
       );
       const fromPullRequest = yield* Effect.flip(targetOf("open-pull-request", pullRequestRef));
       assert.strictEqual(
@@ -165,11 +163,10 @@ describe("Source control Action entries", () => {
     Effect.gen(function* () {
       for (const action of currentPullRequestActions) {
         for (const ref of [issueRef, pullRequestRef]) {
-          assert.deepStrictEqual(yield* targetOf(action, ref), {
-            _tag: "CurrentPullRequest",
-            ...frozen,
-            item: ref,
-          });
+          assert.deepStrictEqual(
+            yield* targetOf(action, ref),
+            WorkflowActionTarget.cases.CurrentPullRequest.make({ ...frozen, item: ref }),
+          );
         }
         const elsewhere = yield* Effect.flip(
           targetOf(action, { ...pullRequestRef, workspace: otherWorkspace }),
