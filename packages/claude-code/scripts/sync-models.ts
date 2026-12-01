@@ -7,8 +7,10 @@ import * as Console from "effect/Console";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as Option from "effect/Option";
 import * as ChildProcess from "effect/process/ChildProcess";
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
+import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 const target = fileURLToPath(new URL("../src/models.generated.ts", import.meta.url));
@@ -34,6 +36,9 @@ const modelSpecs = [
   ["claude-haiku-4-5", "Claude Haiku 4.5", false, "none"],
 ] as const;
 
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+const json = (value: unknown) => Option.getOrThrow(encodeJson(value));
+
 const parseEffortValues = (help: string) =>
   help
     .match(/--effort <level>[\s\S]*?\(([^)]+)\)/)?.[1]
@@ -41,17 +46,17 @@ const parseEffortValues = (help: string) =>
     .map((value) => value.trim()) ?? [];
 
 const render = (generatedAgainst: string) => {
-  const renderedEffortValues = effortValues.map((value) => JSON.stringify(value)).join(", ");
+  const renderedEffortValues = effortValues.map(json).join(", ");
   const renderedSpecs = modelSpecs
     .map(
       ([value, label, defaultModel, options]) =>
-        `  [${JSON.stringify(value)}, ${JSON.stringify(label)}, ${defaultModel}, ${JSON.stringify(options)}],`,
+        `  [${json(value)}, ${json(label)}, ${defaultModel}, ${json(options)}],`,
     )
     .join("\n");
-  return `import type {
+  return `import {
   HarnessManagedCatalog,
   HarnessManagedCatalogModel,
-  HarnessModelOptionDescriptor,
+  type HarnessModelOptionDescriptor,
 } from "@cogwork/contracts";
 
 type SelectOption = Extract<HarnessModelOptionDescriptor, { type: "select" }>;
@@ -87,25 +92,27 @@ const optionsByKind = {
 const modelSpecs = [
 ${renderedSpecs}
 ] as const;
-const models = modelSpecs.map(([value, label, defaultModel, options]) => ({
-  value,
-  label,
-  default: defaultModel,
-  ...(optionsByKind[options] ? { options: optionsByKind[options] } : {}),
-})) satisfies ReadonlyArray<HarnessManagedCatalogModel>;
+const models = modelSpecs.map(([value, label, defaultModel, options]) =>
+  HarnessManagedCatalogModel.make({
+    value,
+    label,
+    default: defaultModel,
+    ...(optionsByKind[options] ? { options: optionsByKind[options] } : {}),
+  }),
+);
 const defaultOptions = (entry: HarnessManagedCatalogModel) =>
   Object.fromEntries((entry.options ?? []).map(({ id, defaultValue }) => [id, defaultValue]));
 
-export const claudeModelCatalog = {
+export const claudeModelCatalog = HarnessManagedCatalog.make({
   models,
-  generatedAgainst: ${JSON.stringify(generatedAgainst)},
+  generatedAgainst: ${json(generatedAgainst)},
   rawModelIds: models.map(({ value }) => value),
   rawModelSelections: Object.fromEntries(
     models.map((entry) => [entry.value, { model: entry.value, options: defaultOptions(entry) }]),
   ),
-} satisfies HarnessManagedCatalog;
+});
 
-export type ClaudeCatalogModel = (typeof claudeModelCatalog.models)[number]["value"];
+export type ClaudeCatalogModel = (typeof modelSpecs)[number][0];
 `;
 };
 

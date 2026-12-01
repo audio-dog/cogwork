@@ -2,7 +2,6 @@ import { HarnessName, RunId, type RunRecord, WorkItemId, WorkspaceId } from "@co
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import * as DaemonEventBus from "../daemon-event-bus";
@@ -11,10 +10,10 @@ import { RunRecorder } from "../run-recorder";
 import { SessionStore } from "../session-store";
 import { engineTestLayer } from "./engine-test-layer";
 
-const runId = Schema.decodeSync(RunId)("run-1");
-const workspace = Schema.decodeSync(WorkspaceId)("example");
-const workItem = Schema.decodeSync(WorkItemId)("#315");
-const harness = Schema.decodeSync(HarnessName)("cursor");
+const runId = RunId.make("run-1");
+const workspace = WorkspaceId.make("example");
+const workItem = WorkItemId.make("#315");
+const harness = HarnessName.make("cursor");
 
 const run: RunRecord = {
   id: runId,

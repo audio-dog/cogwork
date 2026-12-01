@@ -1,9 +1,12 @@
 import {
   agUiIsSessionHandleEvent,
   agUiIsStructuredOutputComplete,
+  HarnessCatalogChoice,
   HarnessName,
+  RunId,
   RunPlan,
   SessionId,
+  WorkItemId,
 } from "@cogwork/contracts";
 import { ContextAssembler, CredentialStore, Harness, SessionStore, Tools } from "@cogwork/engine";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
@@ -26,8 +29,8 @@ import * as Stream from "effect/Stream";
 
 import { type ClaudeCodeRunnerOptions, claudeCodeRunner } from "./harness";
 
-const name = Schema.decodeSync(HarnessName)("claude");
-const companionName = Schema.decodeSync(HarnessName)("companion");
+const name = HarnessName.make("claude");
+const companionName = HarnessName.make("companion");
 const hostAuthentication = { mode: "host" } as const;
 const byokAuthentication = { mode: "byok" } as const;
 const authenticationByMode = {
@@ -55,7 +58,7 @@ const companionRunner = {
   },
   authentication: { mode: "host", reference: "companion login" },
   catalog: {
-    models: [{ value: "companion", label: "Companion" }],
+    models: [HarnessCatalogChoice.make({ value: "companion", label: "Companion" })],
   },
   projectedMembers: [],
   planMiddleware: [],
@@ -73,8 +76,8 @@ const companionRunner = {
 
 type AdapterHasEffort = "effort" extends keyof ClaudeCodeTextProviderOptions ? true : false;
 const adapterHasEffort: AdapterHasEffort = false;
-const freshSession = Schema.decodeSync(SessionId)("session-claude-fresh");
-const resumedSession = Schema.decodeSync(SessionId)("session-claude-test");
+const freshSession = SessionId.make("session-claude-fresh");
+const resumedSession = SessionId.make("session-claude-test");
 const environmentValue = (name: string) => {
   const value = Reflect.get(process.env, name);
   return typeof value === "string" ? value : undefined;
@@ -241,8 +244,8 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
   const profile = overrides.profile ?? "full";
   const mcp = mcpSelection(overrides.mcp);
   return {
-    plan: Schema.decodeSync(RunPlan)({
-      id: "run-claude-test",
+    plan: RunPlan.make({
+      id: RunId.make("run-claude-test"),
       operation,
       harness: {
         name,
@@ -274,7 +277,7 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
       connections: [],
       messages: [{ role: "user", content: "implement the issue" }],
       workContext: {
-        reference: { workItem: "#153", url: null },
+        reference: { workItem: WorkItemId.make("#153"), url: null },
         prose: { body: "", comments: [] },
         facts: {
           assignees: [],

@@ -1,5 +1,6 @@
 import {
   IssueTrackerError,
+  IssueTrackerType,
   WorkflowCatalogKey,
   WorkflowId,
   WorkflowNodeId,
@@ -11,7 +12,6 @@ import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import { vi } from "vitest";
@@ -27,27 +27,33 @@ import { makeIssueReads } from "./host";
 const linearTrackerInstance = (client: LinearClientService, registry: Effect.Effect<RegistryState>) =>
   makeTrackerTriggerSource("linear", makeIssueReads(client), registry, null);
 
-const workspaceId = Schema.decodeSync(WorkspaceId)("linear-workspace");
+const workspaceId = WorkspaceId.make("linear-workspace");
 const workspace: RegisteredWorkspace = {
   source: "test",
   contributions: [],
-  config: Schema.decodeSync(WorkspaceConfig)({
+  config: WorkspaceConfig.make({
     id: workspaceId,
     displayName: "Test workspace",
     checkoutPath: "/repos/example",
-    issueTracker: { type: "linear", teams: ["ENG"], assigneeAllowlist: ["owner"] },
+    issueTracker: {
+      type: IssueTrackerType.make("linear"),
+      connectionId: "unbound",
+      teams: ["ENG"],
+      assigneeAllowlist: ["owner"],
+    },
+    linearHistory: false,
   }),
 };
 const registryState = { workspaces: [workspace], failures: [] };
-const issueHasLabelKey = Schema.decodeSync(WorkflowCatalogKey)("linear.issue-has-label");
-const issueNotBlockedKey = Schema.decodeSync(WorkflowCatalogKey)("linear.issue-not-blocked");
-const firstIssueId = Schema.decodeSync(WorkItemId)("ENG-1");
-const secondIssueId = Schema.decodeSync(WorkItemId)("ENG-2");
+const issueHasLabelKey = WorkflowCatalogKey.make("linear.issue-has-label");
+const issueNotBlockedKey = WorkflowCatalogKey.make("linear.issue-not-blocked");
+const firstIssueId = WorkItemId.make("ENG-1");
+const secondIssueId = WorkItemId.make("ENG-2");
 const subscription = (entry: string, trigger: string, label = "needs-triage"): TriggerSubscription => ({
-  workflow: Schema.decodeSync(WorkflowId)("coding"),
-  trigger: Schema.decodeSync(WorkflowNodeId)(trigger),
-  operation: Schema.decodeSync(WorkflowNodeId)("triage"),
-  entry: Schema.decodeSync(WorkflowCatalogKey)(entry),
+  workflow: WorkflowId.make("coding"),
+  trigger: WorkflowNodeId.make(trigger),
+  operation: WorkflowNodeId.make("triage"),
+  entry: WorkflowCatalogKey.make(entry),
   parameters: [{ id: "label", value: label }],
   filters: [],
   workspaces: [workspaceId],

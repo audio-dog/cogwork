@@ -35,11 +35,11 @@ import {
 } from "./harness";
 import { defaultCodexModel } from "./models.generated";
 
-const name = Schema.decodeSync(HarnessName)("codex");
-const freshSession = Schema.decodeSync(SessionId)("session-codex-fresh");
-const resumedSession = Schema.decodeSync(SessionId)("session-codex-resumed");
-const runId = Schema.decodeSync(RunId)("run-codex-test");
-const workItemId = Schema.decodeSync(WorkItemId)("#150");
+const name = HarnessName.make("codex");
+const freshSession = SessionId.make("session-codex-fresh");
+const resumedSession = SessionId.make("session-codex-resumed");
+const runId = RunId.make("run-codex-test");
+const workItemId = WorkItemId.make("#150");
 // The runner's own default: the live probe runs against the real backend, and the stale
 // upstream CODEX_MODELS pin is not accepted by a ChatGPT account.
 const defaultModel = defaultCodexModel;
@@ -236,10 +236,10 @@ const assertInsideFixture = Effect.fn("test.assertInsideFixture")(function* (
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const [realFixtureRoot, realCandidate] = yield* Effect.all([
-    fs.realPath(fixtureRoot),
-    fs.realPath(candidate),
-  ]);
+  const [realFixtureRoot, realCandidate] = yield* Effect.all(
+    [fs.realPath(fixtureRoot), fs.realPath(candidate)],
+    { concurrency: 1 },
+  );
   const relative = path.relative(realFixtureRoot, realCandidate);
   if (relative === "" || (!relative.startsWith("..") && !path.isAbsolute(relative))) return;
   return yield* Effect.die(

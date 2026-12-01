@@ -1,9 +1,10 @@
 import {
   HarnessManagedCatalog,
-  type HarnessManagedCatalogModel,
+  HarnessManagedCatalogModel,
   harnessModelOptionAccepts,
 } from "@cogwork/contracts";
 import * as Data from "effect/Data";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 export const cursorEfforts = ["none", "low", "medium", "high", "xhigh", "max"] as const;
@@ -30,7 +31,8 @@ const effortSpecs = [
 
 const effortOrder = effortSpecs.map(({ value }) => value);
 const effortSuffixSpecs = effortSpecs.toSorted((left, right) => right.value.length - left.value.length);
-const decodeManagedCatalog = Schema.decodeUnknownSync(HarnessManagedCatalog);
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+const json = (value: unknown) => Option.getOrThrow(encodeJson(value));
 
 export type CursorNativeModelIdResult = Data.TaggedEnum<{
   Success: { readonly value: string };
@@ -209,12 +211,12 @@ const catalogModel = (base: string, entries: ReadonlyArray<DecomposedCursorModel
       const isDefaultVariant = effort === defaultEffort && !speed && !thinking;
       return isDefaultVariant;
     }) ?? entries[0];
-  return {
+  return HarnessManagedCatalogModel.make({
     value: base,
     label: modelLabel(labelEntry?.label ?? base),
     default: entries.some((entry) => entry.default),
     ...(options.length > 0 ? { options } : {}),
-  } satisfies HarnessManagedCatalogModel;
+  });
 };
 
 export const createCursorModelCatalog = (output: string, generatedAgainst: string) => {
@@ -251,12 +253,12 @@ export const createCursorModelCatalog = (output: string, generatedAgainst: strin
       ];
     }),
   );
-  const catalog = decodeManagedCatalog({
+  const catalog = HarnessManagedCatalog.make({
     models,
     generatedAgainst,
     rawModelIds: entries.map(({ id }) => id),
     rawModelSelections,
-  } satisfies HarnessManagedCatalog);
+  });
   return { catalog, opaqueModelIds };
 };
 
@@ -274,9 +276,7 @@ const selectionError = (model: HarnessManagedCatalogModel, selections: CursorMod
       const descriptor = model.options?.find((option) => option.id === id);
       if (!descriptor) return [`Cursor model ${model.value} does not declare option ${id}`];
       const isValid = harnessModelOptionAccepts(descriptor, value);
-      return isValid
-        ? []
-        : [`Cursor model ${model.value} option ${id} does not allow ${JSON.stringify(value)}`];
+      return isValid ? [] : [`Cursor model ${model.value} option ${id} does not allow ${json(value)}`];
     })
     .at(0);
 

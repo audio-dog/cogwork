@@ -55,9 +55,7 @@ const stubTokenEndpoint = (responses: ReadonlyArray<StubResponse>) => {
     const { status = 200, body } = responses[Math.min(calls.length, responses.length - 1)] ?? { body: {} };
     const encoded = sentBody(init?.body);
     calls.push({ url: String(input), params: Object.fromEntries(new URLSearchParams(encoded)) });
-    return Promise.resolve(
-      new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } }),
-    );
+    return Promise.resolve(Response.json(body, { status }));
   };
   return { fetch, calls: calls as ReadonlyArray<Call> };
 };

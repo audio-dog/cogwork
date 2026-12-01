@@ -18,6 +18,7 @@ import { claudeCodeByok } from "@tanstack/ai-claude-code/byok";
 import { createSecrets, type SandboxHandle } from "@tanstack/ai-sandbox";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
@@ -123,8 +124,10 @@ const claudeCommand = Effect.fn("ClaudeCode.command")(
       try: (signal) => sandbox.process.exec(`${executable} ${argument}`, { signal }),
       catch: commandCauseError,
     }).pipe(
-      Effect.timeout(commandDeadline),
-      Effect.catchTag("TimeoutError", () => commandTimeoutError(argument)),
+      Effect.timeoutOrElse({
+        duration: commandDeadline,
+        orElse: () => Effect.fail(commandTimeoutError(argument)),
+      }),
     ),
 );
 
@@ -242,7 +245,7 @@ const readVersion = (sandbox: SandboxHandle, executable: string) =>
 
 const probeHostAuthentication = (sandbox: SandboxHandle, executable: string) =>
   successfulCommand(sandbox, executable, "auth status --json", authenticationExitError).pipe(
-    Effect.map(() => null),
+    Effect.as(null),
     Effect.catch((error) => Effect.succeed(setupGuidance("host", error))),
   );
 
@@ -252,7 +255,7 @@ const byokCredentialError = (error: CredentialStore.CredentialError) =>
 const probeByokAuthentication = Effect.fn("ClaudeCode.probeByokAuthentication")(function* () {
   const credentials = yield* CredentialStore.CredentialStore;
   return yield* credentials.providerKey(anthropicProviderAccount).pipe(
-    Effect.map(() => null),
+    Effect.as(null),
     Effect.catch((error) => Effect.succeed(byokCredentialError(error))),
   );
 });
@@ -311,8 +314,10 @@ const mcpServerEntry = (server: ExternalHarnessRuntime.ExternalHarnessMcpServer)
   ] as const;
 };
 
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+
 // The adapter splits `claudeExecutable` on spaces, so an inline JSON argument must hold none.
-const inlineJson = (value: unknown) => JSON.stringify(value).replaceAll(" ", "\\u0020");
+const inlineJson = (value: unknown) => Option.getOrThrow(encodeJson(value)).replaceAll(" ", "\\u0020");
 
 const inlineMcpConfig = (servers: ReadonlyArray<ExternalHarnessRuntime.ExternalHarnessMcpServer>) => {
   if (servers.length === 0) return "";

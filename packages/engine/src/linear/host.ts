@@ -149,8 +149,8 @@ const listItems = Effect.fn("linear.listItems")(function* (
   workspace: WorkspaceIssueTrackerBinding,
   readTeam: ReadTeam<ReadonlyArray<RawIssue>>,
 ) {
-  const perTeam = yield* Effect.forEach(targetsFor(workspace), readTeam);
-  return yield* Effect.forEach(perTeam.flat(), listedItem);
+  const perTeam = yield* Effect.forEach(targetsFor(workspace), readTeam, { concurrency: 1 });
+  return yield* Effect.forEach(perTeam.flat(), listedItem, { concurrency: 1 });
 });
 
 const readEachTeam = <A>(workspace: WorkspaceIssueTrackerBinding, readTeam: ReadTeam<A>) =>
@@ -170,7 +170,7 @@ const triggerRead = Effect.fn("linear.triggerRead")(function* (
 ) {
   const { reads, failures } = yield* readEachTeam(workspace, (target) =>
     readTeam(target).pipe(
-      Effect.flatMap((issues) => Effect.forEach(issues, listedItem)),
+      Effect.flatMap((issues) => Effect.forEach(issues, listedItem, { concurrency: 1 })),
       Effect.map((items): TrackerTargetRead => ({ target: target.team, items })),
     ),
   );
@@ -265,7 +265,7 @@ export const makeIssueReads = (client: LinearClientService) => {
             team: target,
             message: error.message,
           }),
-        { discard: true },
+        { concurrency: 1, discard: true },
       );
       return reads.flat();
     }),
@@ -375,7 +375,10 @@ export const makeIssueActions = (client: LinearClientService) => {
         client
           .readActionIssue(target, id)
           .pipe(Effect.map((issue) => labels.every((label) => issue.labels.includes(label)))),
-        Effect.forEach(labels, (label) => client.addLabel(target, id, label), { discard: true }),
+        Effect.forEach(labels, (label) => client.addLabel(target, id, label), {
+          concurrency: 1,
+          discard: true,
+        }),
       );
     }),
     removeLabel: Effect.fn("linear.workflowRemoveLabel")(function* (
@@ -417,7 +420,7 @@ export const makeIssueActions = (client: LinearClientService) => {
           ({ authorId, body }) => authorId === actor && wireCodec.scan(body).some(isParkNoticeMarker),
         ),
         (comment) => client.deleteComment(target, comment.id),
-        { discard: true },
+        { concurrency: 1, discard: true },
       );
     }),
   };
