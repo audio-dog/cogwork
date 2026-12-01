@@ -38,15 +38,13 @@ const combineIssues = (left: ImportIssues, right: ImportIssues): ImportIssues =>
   invalid: [...left.invalid, ...right.invalid],
 });
 
-const isInvalidIssue = Predicate.or(Predicate.isTagged("InvalidValue"), Predicate.isTagged("InvalidType"));
-
 const walkIssue = (node: SchemaIssueNode, path: ReadonlyArray<PropertyKey>): ImportIssues => {
   const { path: pointerPath, issue, issues } = node;
   if (Predicate.isTagged(node, "Pointer") && pointerPath && issue)
     return walkIssue(issue, [...path, ...pointerPath]);
   if (Predicate.isTagged(node, "UnexpectedKey")) return { ...noImportIssues, unexpected: [fieldName(path)] };
   if (Predicate.isTagged(node, "MissingKey")) return { ...noImportIssues, missing: [fieldName(path)] };
-  if (isInvalidIssue(node)) {
+  if (Predicate.isTagged(node, "InvalidValue") || Predicate.isTagged(node, "InvalidType")) {
     if (path.length === 0) return { ...noImportIssues, invalidJson: true };
     return { ...noImportIssues, invalid: [fieldName(path)] };
   }

@@ -54,7 +54,6 @@ describe("Connection form", () => {
         apiKey: "ghp_secret",
       });
       assert.notProperty(establishment, "account");
-      assert.isTrue(ConnectionSource.guards.ApiKey(establishment.source));
       if (!ConnectionSource.guards.ApiKey(establishment.source))
         throw new Error("expected an API key source");
       assert.notInclude(JSON.stringify(establishment), "ghp_secret");

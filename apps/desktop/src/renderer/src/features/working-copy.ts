@@ -333,7 +333,7 @@ export const viewOf = (
   const [first, ...rest] = pending.flat();
   if (!first) return accepted;
   const applied = applyWorkflowEdits(accepted.workingCopy, [first, ...rest]);
-  if (Predicate.isTagged(applied, "Refused")) return accepted;
+  if (!Predicate.isTagged(applied, "Ok")) return accepted;
   return {
     ...accepted,
     workingCopy: applied.value,

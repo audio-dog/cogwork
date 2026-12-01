@@ -432,15 +432,13 @@ const resetTranscriptCell = (cell: TranscriptCell, result: TranscriptResult) => 
 const streamCompleted = (cause: Cause.Cause<ActivityError>) =>
   Option.exists(Cause.findErrorOption(cause), Cause.isNoSuchElementError);
 
-const isReconnectableReason = Predicate.or(
-  Predicate.isTagged("SocketOpenError"),
-  Predicate.isTagged("SocketCloseError"),
-);
-
 const streamReconnectable = (cause: Cause.Cause<ActivityError>) =>
   Option.exists(Cause.findErrorOption(cause), (error) => {
     if (!Schema.is(RpcClientError)(error)) return false;
-    return isReconnectableReason(error.reason);
+    return (
+      Predicate.isTagged(error.reason, "SocketOpenError") ||
+      Predicate.isTagged(error.reason, "SocketCloseError")
+    );
   });
 
 const completeTranscriptCell = (cell: TranscriptCell) => {
