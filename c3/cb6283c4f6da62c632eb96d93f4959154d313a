@@ -1,0 +1,93 @@
+packages/contracts/src/coordination.ts
+  s_1125c12819a8a2::t_42bb394974b771 219
+packages/engine/src/coordination-control-store.test.ts
+  s_1125c12819a8a2::t_bb7c1acd3fbff8 1,13-14,29-33,51,100-103,108-111
+packages/engine/src/coordination-fold.test.ts
+  s_1125c12819a8a2::t_8dc5fb21669749 80-84,87-92,153-156,180
+packages/engine/src/daemon-engine.ts
+  s_1125c12819a8a2::t_a01aa1bfbe5633 221
+packages/engine/src/granola-source-fixtures.ts
+  s_1125c12819a8a2::t_6b0d90ea93d161 65
+packages/engine/src/run-preparation.test.ts
+  s_1125c12819a8a2::t_b435f66dd79b18 175
+packages/engine/src/trigger-observation-admission.ts
+  s_1125c12819a8a2::t_0a5d99197baad3 5,23-35
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  s_1125c12819a8a2::t_f392ad721d1050 14-15,36-39,49
+packages/engine/src/trigger-observation-eligible.test.ts
+  s_1125c12819a8a2::t_5a95b59e5bbd34 32,56,76,84,100,118,125,149,166,184,205,227,253,261-264,270,313,321,329
+packages/engine/src/trigger-observation-fixtures.ts
+  s_1125c12819a8a2::t_c385f702870a87 33,173-174,186-187,249-250,253,259,266-269
+packages/engine/src/trigger-observation-recheck.test.ts
+  s_1125c12819a8a2::t_87ebf768d22c73 25,62-65,67
+packages/engine/src/trigger-observation-sources.test.ts
+  s_1125c12819a8a2::t_1f922c3c037d86 52,60,67,182,193,248,254,275,291,321,329
+packages/engine/src/trigger-observation-store.test.ts
+  s_1125c12819a8a2::t_025051bb4d1c57 1,20-43,45-48,50-61,64-86,90-91,117,128,132-135,137-187,206-210,219,229,233,275-277,279
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_1125c12819a8a2::t_3d4e65f24d9aca 44,72,176,196,295,310,365
+packages/engine/src/trigger-observation-waiting.test.ts
+  s_1125c12819a8a2::t_460e591fae216c 24,33,49-56
+packages/engine/src/trigger-observation.test.ts
+  s_1125c12819a8a2::t_8610adc6873d24 36,48,62,146,169,197,228,268,272,335,340,385-388
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_1125c12819a8a2::t_d79b7407b0bd76 403,407,409-415
+packages/engine/src/workflow-actions-issue.test.ts
+  s_1125c12819a8a2::t_661ed5ee343f7d 129-135,137
+packages/engine/src/workflow-attention.test.ts
+  s_1125c12819a8a2::t_f36ac078eea973 97,149,151,169
+packages/engine/src/workflow-run-admission.test.ts
+  s_1125c12819a8a2::t_cb582d4da60605 49,69-70,90-95,97-104,107,123,139,163,219,225,229-231,234-236,258,279
+packages/engine/src/workflow-run-admission.ts
+  s_1125c12819a8a2::t_ea0c6fa31390f3 33
+packages/engine/src/workflow-run-fixtures.ts
+  s_1125c12819a8a2::t_3a92706cf81cf5 43-44,62,75,99,139,225-226,272-275
+docs/adr/0033-work-items-without-a-tracker-are-coordinated-in-the-control-store.md
+  s_e4add593c11848::t_0b603b0ee21453 33-36
+docs/adr/0034-trigger-observation-is-level-triggered.md
+  s_e4add593c11848::t_aa4e81dd953aba 15-21,29-30
+docs/spec/customizable-workflows-interfaces.md
+  s_e4add593c11848::t_54de2f6f573ff1 100,109,147
+docs/spec/customizable-workflows-work-items-coordination-lineage.md
+  s_e4add593c11848::t_1209f18e8dde18 7
+packages/contracts/GLOSSARY-triggers.md
+  s_e4add593c11848::t_21dab904fddd39 26
+packages/engine/src/control-store-convergence.test.ts
+  s_e4add593c11848::t_c18b756a2893f5 122-153
+packages/engine/src/coordination.ts
+  s_e4add593c11848::t_f9a3b47beab9a6 136,160,231-232,243
+packages/engine/src/trigger-observation-eligible-filters.test.ts
+  s_e4add593c11848::t_21c017fa1015f2 114,139-178
+packages/engine/src/trigger-observation-store.ts
+  s_e4add593c11848::t_b953715ee9ec6d 14,37,51,55,71-74,91,98-104,119,122-128,140,185-186,197-198,206-233,244,247
+packages/engine/src/trigger-observation.ts
+  s_e4add593c11848::t_3900dbff0b6e17 30,69,193-194,196-200,356,431-432,446
+packages/engine/src/workflow-run-retry.test.ts
+  s_e4add593c11848::t_fcfaa0b3655642 399,493
+packages/engine/src/workflow-run.ts
+  s_e4add593c11848::t_9b6ec5c2452943 51,88,112,170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c3cb6283c4f6da62c632eb96d93f4959154d313a",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e4add593c11848": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3d8c30e-e492-4078-9008-31b53088d3ad",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
