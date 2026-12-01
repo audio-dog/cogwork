@@ -1,6 +1,5 @@
 import {
   Cause,
-  ConnectionReadiness,
   ParkReason,
   WorkflowAvailability,
   WorkflowCatalogKey,
@@ -9,6 +8,7 @@ import {
 } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Stream from "effect/Stream";
 
 import type { ConnectionStoreService } from "./connection";
@@ -139,7 +139,7 @@ function pollGranola(
       .pipe(Effect.mapError((error) => connectionFailure(error.message)));
     if (connection === null) return yield* connectionFailure("Granola Connection is not established");
     const readiness = yield* connections.readiness(connection.id);
-    if (ConnectionReadiness.guards.NotReady(readiness)) return yield* connectionFailure(readiness.reason);
+    if (Predicate.isTagged(readiness, "NotReady")) return yield* connectionFailure(readiness.reason);
     const credential = yield* connections
       .bearer(connection.id)
       .pipe(Effect.mapError((error) => connectionFailure(error.message)));
@@ -162,12 +162,9 @@ export const makeGranolaSource = (
         const connection = yield* connections.findSystem("granola");
         if (connection === null) return WorkflowAvailability.cases.ConnectionNeeded.make({});
         const readiness = yield* connections.readiness(connection.id);
-        return ConnectionReadiness.guards.Ready(readiness)
-          ? WorkflowAvailability.cases.Available.make({})
-          : WorkflowAvailability.cases.Unavailable.make(
-              { reason: readiness.reason },
-              { disableChecks: true },
-            );
+        return Predicate.isTagged(readiness, "NotReady")
+          ? WorkflowAvailability.cases.Unavailable.make({ reason: readiness.reason }, { disableChecks: true })
+          : WorkflowAvailability.cases.Available.make({});
       }).pipe(
         Effect.catch((error) =>
           Effect.succeed(

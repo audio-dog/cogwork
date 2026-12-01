@@ -8,6 +8,7 @@ import {
 } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
@@ -69,11 +70,12 @@ export const activityOf = (
   event,
 });
 
-type DaemonEventInput = DaemonEvent extends infer Event
+export type DaemonEventInput = DaemonEvent extends infer Event
   ? Event extends { readonly emittedAtMillis: number }
     ? Omit<Event, "emittedAtMillis">
     : never
   : never;
+export const DaemonEventInput = Data.taggedEnum<DaemonEventInput>();
 
 export const isRunActivity = DaemonEvent.guards.RunActivity;
 

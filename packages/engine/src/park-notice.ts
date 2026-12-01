@@ -1,8 +1,9 @@
-import { keyOf, type ParkReason, type WorkflowParkCommand, WorkItemRef } from "@cogwork/contracts";
+import { keyOf, type ParkReason, type WorkflowParkCommand, type WorkItemRef } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as FiberSet from "effect/FiberSet";
+import * as Predicate from "effect/Predicate";
 
 import type { CoordinationService } from "./coordination";
 import { IssueTracker, parkNoticeKeyPrefix } from "./issue-tracker";
@@ -49,7 +50,7 @@ export const withParkNotices = Effect.fn("ParkNotice.withParkNotices")(function*
 
   const post = Effect.fn("ParkNotice.post")(
     function* (ref: WorkItemRef, reason: ParkReason) {
-      if (!WorkItemRef.guards.Issue(ref)) return;
+      if (!Predicate.isTagged(ref, "Issue")) return;
       const workspace = findWorkspace(yield* registry.state, ref.workspace);
       if (!workspace) return yield* Effect.logWarning("Park notice skipped: the Workspace is not registered");
       const atMillis = yield* Clock.currentTimeMillis;

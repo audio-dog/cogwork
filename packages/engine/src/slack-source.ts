@@ -9,6 +9,7 @@ import {
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schedule from "effect/Schedule";
 import * as Stream from "effect/Stream";
@@ -370,9 +371,13 @@ const availabilityFrom = (
   }> = [
     { matches: !connectionExists, value: WorkflowAvailability.cases.ConnectionNeeded.make({}) },
     {
-      matches: readiness?._tag === "NotReady",
+      matches: Predicate.isTagged(readiness, "NotReady"),
       value: WorkflowAvailability.cases.Unavailable.make(
-        { reason: readiness?._tag === "NotReady" ? readiness.reason : "Slack Connection unavailable" },
+        {
+          reason: Predicate.isTagged(readiness, "NotReady")
+            ? readiness.reason
+            : "Slack Connection unavailable",
+        },
         { disableChecks: true },
       ),
     },
@@ -458,7 +463,8 @@ export const make = Effect.gen(function* () {
             ),
           ),
     acknowledge: (event, subscriptions) => {
-      if (event.entry !== ambientKey || !WorkItemRef.guards.SlackConversation(event.key)) return Effect.void;
+      if (event.entry !== ambientKey || !Predicate.isTagged(event.key, "SlackConversation"))
+        return Effect.void;
       const { channel, threadTs } = event.key;
       return Clock.currentTimeMillis.pipe(
         Effect.flatMap((atMillis) =>

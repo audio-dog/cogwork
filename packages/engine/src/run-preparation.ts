@@ -9,7 +9,6 @@ import {
   RunPlanContributionMember,
   sessionResumable,
   type WorkflowDocument,
-  WorkflowWorkspaceSelection,
   type WorkflowOperation,
   WorkItemId,
   WorkItemRef,
@@ -20,6 +19,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Match from "effect/Match";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 
 import { ContextAssembler } from "./context-assembler";
 import { Coordination } from "./coordination";
@@ -78,9 +78,9 @@ export const selectedWorkspaceIds = (
   workspaces: ReadonlyArray<RegisteredWorkspace>,
 ) => {
   const registered = workspaces.map(({ config }) => config.id);
-  return WorkflowWorkspaceSelection.guards.Every(document.workspaces)
-    ? registered
-    : document.workspaces.workspaces.filter((workspace) => registered.includes(workspace));
+  return Predicate.isTagged(document.workspaces, "Listed")
+    ? document.workspaces.workspaces.filter((workspace) => registered.includes(workspace))
+    : registered;
 };
 
 export interface RunPreparationInput {

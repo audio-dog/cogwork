@@ -2,7 +2,6 @@ import {
   ConnectionReadiness,
   type ConnectionSystem as ConnectionSystemType,
   type PluginContribution,
-  PluginContributionLoad,
   PluginFailure,
   type PluginInstall,
   type PluginItem,
@@ -19,6 +18,7 @@ import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import * as Predicate from "effect/Predicate";
 
 import { ConnectionStore } from "./connection";
 import { ControlStore } from "./control-store";
@@ -184,7 +184,7 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
       { concurrency: 1 },
     );
     const credentialAvailable = requirements.every((requirement) =>
-      ConnectionReadiness.guards.Ready(requirement.readiness),
+      Predicate.isTagged(requirement.readiness, "Ready"),
     );
     const connectionId = requirements[0]?.connection?.id;
     return yield* Effect.forEach(
@@ -353,7 +353,7 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
               pluginContributionId(pluginId, pointer.kind, pointer.localName),
             ),
             contributions.flatMap((contribution) =>
-              contribution.kind === "mcp-server" && PluginContributionLoad.guards.Loaded(contribution.load)
+              contribution.kind === "mcp-server" && Predicate.isTagged(contribution.load, "Loaded")
                 ? [contribution.id]
                 : [],
             ),
@@ -443,8 +443,7 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
                     pluginContributionId(record.pluginId, pointer.kind, pointer.localName),
                   ),
                   contributions.flatMap((contribution) =>
-                    contribution.kind === "mcp-server" &&
-                    PluginContributionLoad.guards.Loaded(contribution.load)
+                    contribution.kind === "mcp-server" && Predicate.isTagged(contribution.load, "Loaded")
                       ? [contribution.id]
                       : [],
                   ),

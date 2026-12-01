@@ -11,21 +11,17 @@ import {
   type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Context from "effect/Context";
-import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
-import { DaemonEventBus, type DaemonEventBusService } from "./daemon-event-bus";
+import { DaemonEventBus, DaemonEventInput } from "./daemon-event-bus";
 import type { RegistryState } from "./projector";
 import { readyToMergeByWorkspace, schedulerStatsOf, workspaceStatesOf } from "./read-model";
 import { WorkspaceRegistry } from "./registry-service";
 import { Scheduler } from "./scheduler";
 import { TriggerObservation } from "./trigger-observation";
-
-type DaemonEventInput = Parameters<DaemonEventBusService["publish"]>[0];
-const DaemonEventInput = Data.taggedEnum<DaemonEventInput>();
 
 const withoutContributionDiagnostic = ({
   diagnostic: _diagnostic,
@@ -92,7 +88,10 @@ type ReadyToMergeView = ReadonlyMap<WorkspaceId, ReadonlyArray<ReadyToMergeItem>
 export const readyToMergeEvents = (view: ReadyToMergeView) =>
   [...view].flatMap(([workspace, items]) =>
     items.map((item) =>
-      DaemonEventInput.ItemChanged({ workspace, item: ReadModelItem.cases.ReadyToMerge.make(item) }),
+      DaemonEventInput.ItemChanged({
+        workspace,
+        item: ReadModelItem.cases.ReadyToMerge.make(item, { disableChecks: true }),
+      }),
     ),
   );
 
