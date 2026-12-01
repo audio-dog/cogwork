@@ -1,0 +1,91 @@
+CODING_STANDARDS.md
+  s_ba318f017d427d::t_1a8a042f37be4e 41-43
+apps/desktop/src/main/ipc-fixtures.ts
+  s_ba318f017d427d::t_a5bfdb30815376 1-83
+apps/desktop/src/main/ipc-profiling.test.ts
+  s_ba318f017d427d::t_d360da2d84a968 1-264
+apps/desktop/src/main/ipc.test.ts
+  s_ba318f017d427d::t_8317ef2141e824 4-7,9-19,39,46-51,54-61,63-66,68-93,95-114,116-153,155-177,179-183,185-187,189-192,194-196,198-224,226-230,232-234,236-238,240-242,244-248,250-252,254-257,259-283
+apps/desktop/src/main/ipc.ts
+  s_ba318f017d427d::t_11d8175ca9f2be 32,199
+apps/desktop/src/main/process-health.ts
+  s_ba318f017d427d::t_8fc8ac0a8b409b 4-5,20-23,29,34,44,51-54,81-86
+apps/desktop/src/main/quit.test.ts
+  s_ba318f017d427d::t_7782b563391ae7 1-2,4,40-45,47-48,50-53,55-57,59,61-66,68-72,74,76-77,79,81-83
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  s_ba318f017d427d::t_744e637422c5f3 30,146-188,249-259
+apps/desktop/src/renderer/src/components/customize-place-menu.tsx
+  s_ba318f017d427d::t_e3abf6bd8ad076 36-38,167
+apps/desktop/src/renderer/src/components/provider-picker.tsx
+  s_ba318f017d427d::t_24c94871073a9f 251-281,285,310-312
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  s_ba318f017d427d::t_3f96fc39bedfc8 187-217,351
+apps/desktop/src/renderer/src/features/workflow-daemon-provider.test.tsx
+  s_ba318f017d427d::t_6e1595e3ffa508 4-5,8,22,27,35-36,41-42,44,52-53,67,70,78-109,114-115,128-130,132,134-136,138-146
+apps/desktop/src/renderer/src/features/workflow-defaults.ts
+  s_ba318f017d427d::t_1ea3f47c6adce7 10,20-21
+apps/desktop/src/renderer/src/features/workflow-edits.test.ts
+  s_ba318f017d427d::t_fb9ac0baa83208 1-6,12-13,33-34,51,66-86,88
+apps/desktop/src/renderer/src/features/workflow-edits.ts
+  s_ba318f017d427d::t_b24958cf2145a1 10,24
+apps/desktop/src/renderer/src/features/workflow-import-review.test.ts
+  s_ba318f017d427d::t_fd490d4b6aefc2 2-3,6,9,11,49,52-64,66-71
+configs/lint/areas/f-05.ts
+  s_ba318f017d427d::t_b858c1c9a32329 1-14
+configs/lint/areas/f-11.ts
+  s_ba318f017d427d::t_ffeb1ae947d408 1-14
+configs/lint/oxlint-plugin/index.ts
+  s_ba318f017d427d::t_b1a905860581a1 11,24
+configs/lint/oxlint-plugin/rules/no-ternary-in-ternary-branch-function.ts
+  s_ba318f017d427d::t_fde114181385be 1-38
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function-arrow-branch/invalid-example.ts
+  s_ba318f017d427d::t_2d6e8139211322 1-4
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function-arrow-branch/valid-example.ts
+  s_ba318f017d427d::t_8ccf94cf4ee463 1-6
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function/invalid-example.ts
+  s_ba318f017d427d::t_fc15a4de759b36 1-4
+configs/lint/tests/fixtures/no-ternary-in-ternary-branch-function/valid-example.ts
+  s_ba318f017d427d::t_91af79941144d2 1-8
+configs/lint/tests/rules.test.mjs
+  s_ba318f017d427d::t_2af129cc48b16d 252-269
+oxlint.config.ts
+  s_ba318f017d427d::t_eb7cc361923108 6,10,56-57,121-126,142-143,195,199
+packages/contracts/src/workflow-edit.ts
+  s_ba318f017d427d::t_1e3f56587202d5 108-112,120
+packages/engine/src/connection-verify.test.ts
+  s_ba318f017d427d::t_7181f72d3d0209 26
+packages/engine/src/connection.ts
+  s_ba318f017d427d::t_b23a1b7e095ffa 261-262
+packages/engine/src/coordination-control-store.ts
+  s_ba318f017d427d::t_1a2d838c144114 73-77,229
+packages/engine/src/granola-source-fixtures.ts
+  s_ba318f017d427d::t_8bf7b3e7e03b2a 146
+packages/engine/src/linear/oauth.test.ts
+  s_ba318f017d427d::t_076ffb7b073e6c 280-281,283
+packages/engine/src/tracker-trigger-source.ts
+  s_ba318f017d427d::t_53fc5a5411bfa1 1-7,80-82,156
+packages/engine/src/trigger-observation-fixtures.ts
+  s_ba318f017d427d::t_9bed74f5d04689 285-287,296
+packages/engine/src/trigger-observation.ts
+  s_ba318f017d427d::t_5fa4c0391b968f 94-96,372,417
+packages/engine/src/workflow-fixtures.ts
+  s_ba318f017d427d::t_e504e1eab34049 89,111
+packages/engine/src/workflow-run-cancel.test.ts
+  s_ba318f017d427d::t_f025117643047d 67-70,75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e5ad0d4af5ee087041a3ee340a393ee3a9522744",
+  "prompts": {},
+  "sessions": {
+    "s_ba318f017d427d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2539fab5-5037-46eb-8096-4929fbaad615",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
