@@ -1,0 +1,21 @@
+packages/engine/src/workflow-run-admission.ts
+  s_bac8b347c923f7::t_5291f76d7d00d4 48,67
+packages/engine/src/workflow-run-fixtures.ts
+  s_bac8b347c923f7::t_f4908d147b8c31 146,149,214
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3d38f640b14f3c3b5148cdc5932a46a1cc3fa36c",
+  "prompts": {},
+  "sessions": {
+    "s_bac8b347c923f7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a072da7dac90fb066",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
