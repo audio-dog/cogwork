@@ -1,10 +1,9 @@
 import {
   HarnessManagedCatalog,
-  type HarnessManagedCatalogModel,
+  HarnessManagedCatalogModel,
   harnessModelOptionAccepts,
 } from "@cogwork/contracts";
 import * as Data from "effect/Data";
-import * as Schema from "effect/Schema";
 
 export const cursorEfforts = ["none", "low", "medium", "high", "xhigh", "max"] as const;
 export type CursorEffort = (typeof cursorEfforts)[number];
@@ -30,7 +29,6 @@ const effortSpecs = [
 
 const effortOrder = effortSpecs.map(({ value }) => value);
 const effortSuffixSpecs = effortSpecs.toSorted((left, right) => right.value.length - left.value.length);
-const decodeManagedCatalog = Schema.decodeUnknownSync(HarnessManagedCatalog);
 
 export type CursorNativeModelIdResult = Data.TaggedEnum<{
   Success: { readonly value: string };
@@ -209,12 +207,12 @@ const catalogModel = (base: string, entries: ReadonlyArray<DecomposedCursorModel
       const isDefaultVariant = effort === defaultEffort && !speed && !thinking;
       return isDefaultVariant;
     }) ?? entries[0];
-  return {
+  return HarnessManagedCatalogModel.make({
     value: base,
     label: modelLabel(labelEntry?.label ?? base),
     default: entries.some((entry) => entry.default),
     ...(options.length > 0 ? { options } : {}),
-  } satisfies HarnessManagedCatalogModel;
+  });
 };
 
 export const createCursorModelCatalog = (output: string, generatedAgainst: string) => {
@@ -251,12 +249,12 @@ export const createCursorModelCatalog = (output: string, generatedAgainst: strin
       ];
     }),
   );
-  const catalog = decodeManagedCatalog({
+  const catalog = HarnessManagedCatalog.make({
     models,
     generatedAgainst,
     rawModelIds: entries.map(({ id }) => id),
     rawModelSelections,
-  } satisfies HarnessManagedCatalog);
+  });
   return { catalog, opaqueModelIds };
 };
 
