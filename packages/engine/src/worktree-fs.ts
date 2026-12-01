@@ -2,13 +2,16 @@ import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-export class WorktreeFsError extends Schema.TaggedError<WorktreeFsError>()("WorktreeFsError", {
-  operation: Schema.String,
-  message: Schema.String,
-  exitCode: Schema.optional(Schema.Number),
-  output: Schema.optional(Schema.String),
-  retryable: Schema.Boolean,
-}) {}
+export class WorktreeFsError extends Schema.TaggedError<WorktreeFsError, { readonly brand: unique symbol }>()(
+  "WorktreeFsError",
+  {
+    operation: Schema.String,
+    message: Schema.String,
+    exitCode: Schema.optional(Schema.Finite),
+    output: Schema.optional(Schema.String),
+    retryable: Schema.Boolean,
+  },
+) {}
 
 export interface FileStat {
   readonly mtimeMillis: number;

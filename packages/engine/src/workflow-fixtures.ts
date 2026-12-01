@@ -86,6 +86,7 @@ export const labelWorkspaces = [
   Schema.decodeSync(WorkspaceId)("first"),
   Schema.decodeSync(WorkspaceId)("second"),
 ] as const;
+const listedInOf = (workspace: WorkspaceId | undefined) => (workspace === undefined ? [] : [workspace]);
 const githubLabelOptions: WorkflowCatalogContribution = {
   entries: [],
   templates: [],
@@ -107,7 +108,7 @@ const githubLabelOptions: WorkflowCatalogContribution = {
                 ["needs-triage", workspace ?? "none"].map((value) => ({
                   value,
                   name: value,
-                  listedIn: workspace === undefined ? [] : [workspace],
+                  listedIn: listedInOf(workspace),
                 })),
               ),
       },

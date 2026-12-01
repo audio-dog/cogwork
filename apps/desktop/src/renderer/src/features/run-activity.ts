@@ -17,6 +17,7 @@ import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { RpcClientError } from "effect/rpc/RpcClientError";
+import * as Schema from "effect/Schema";
 import { useCallback } from "react";
 
 import { runActivityAtom } from "../daemon/atoms";
@@ -36,10 +37,12 @@ const clip = (value: string) =>
 const firstString = (...values: ReadonlyArray<unknown>) =>
   values.find((value): value is string => typeof value === "string") ?? "";
 
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+
 const customDetailText = (value: unknown) => {
   if (typeof value === "string") return value;
   if (value === undefined || value === null) return "";
-  return JSON.stringify(value) ?? "";
+  return Option.getOrElse(encodeJson(value), () => "");
 };
 
 interface TextBuffer {
@@ -430,7 +433,7 @@ const streamCompleted = (cause: Cause.Cause<ActivityError>) =>
 
 const streamReconnectable = (cause: Cause.Cause<ActivityError>) =>
   Option.exists(Cause.findErrorOption(cause), (error) => {
-    if (!(error instanceof RpcClientError)) return false;
+    if (!Schema.is(RpcClientError)(error)) return false;
     return error.reason._tag === "SocketOpenError" || error.reason._tag === "SocketCloseError";
   });
 

@@ -241,12 +241,40 @@ const oxlintRuleCases = [
     },
   },
   {
+    count: 3,
+    extension: "ts",
+    name: "no-schema-parse-options-annotation",
+    reports: {
+      code: "cogwork(no-schema-parse-options-annotation)",
+      message:
+        'Rule: do not put parseOptions in a schema annotation. Why: Effect 4.x ignores the parseOptions annotation (Effect-TS/effect#8131), so excess keys pass silently and typecheck does not see it. Fix: pass the options to the decode or encode call, for example `Schema.decodeUnknownEffect(schema, { onExcessProperty: "error" })`, or use `.annotate(Rpc.ParseOptions, { ... })` for an RPC.',
+    },
+  },
+  {
     extension: "ts",
     name: "no-side-effect-in-state-updater",
     reports: {
       code: "cogwork(no-side-effect-in-state-updater)",
       message:
         "Rule: no side effect inside a React state updater. Why: React may run the updater more than once (StrictMode double-invoke, concurrent replay), so a browser-storage write here can run twice or observe stale external state. Fix: compute the next state and return it; write to storage in the event handler or effect (reuse the setter that persists + sets state).",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-ternary-in-ternary-branch-function",
+    reports: {
+      code: "cogwork(no-ternary-in-ternary-branch-function)",
+      message:
+        "Rule: do not put a ternary inside a function inside a branch of another ternary. Why: the inner condition is still nested in the outer one (CODING_STANDARDS.md, Control flow), and the function only hides it from eslint/no-nested-ternary. Fix: move the inner function out of the ternary into a const with a name, and use that name in the branch.",
+    },
+  },
+  {
+    extension: "ts",
+    name: "no-ternary-in-ternary-branch-function-arrow-branch",
+    reports: {
+      code: "cogwork(no-ternary-in-ternary-branch-function)",
+      message:
+        "Rule: do not put a ternary inside a function inside a branch of another ternary. Why: the inner condition is still nested in the outer one (CODING_STANDARDS.md, Control flow), and the function only hides it from eslint/no-nested-ternary. Fix: move the inner function out of the ternary into a const with a name, and use that name in the branch.",
     },
   },
   {
@@ -361,8 +389,11 @@ for (const ruleCase of oxlintRuleCases) {
   test(`${ruleCase.name} catches its prohibited pattern`, () => {
     const reported = diagnosticsFor("invalid-example").filter(matchesReport(ruleCase.reports));
 
-    assert.equal(reported.length, 1, oxlintRun.output);
-    assert.equal(reported[0].severity, "error");
+    assert.deepEqual(
+      reported.map((diagnostic) => diagnostic.severity),
+      Array(ruleCase.count ?? 1).fill("error"),
+      oxlintRun.output,
+    );
   });
 
   test(`${ruleCase.name} allows its supported alternative`, () => {

@@ -186,6 +186,37 @@ function TemplateCards() {
   );
 }
 
+function WorkflowsPlaceholder() {
+  const { state } = useWorkflowSession();
+  if (state.loading) {
+    return (
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <RiNodeTree />
+          </EmptyMedia>
+          <EmptyTitle>Loading Workflows</EmptyTitle>
+        </EmptyHeader>
+      </Empty>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-4">
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <RiNodeTree />
+          </EmptyMedia>
+          <EmptyTitle>No Workflows yet</EmptyTitle>
+          <EmptyDescription>Start with a template or build one from scratch.</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent />
+      </Empty>
+      <TemplateCards />
+    </div>
+  );
+}
+
 export function WorkflowCreation() {
   const { state } = useWorkflowSession();
   const createAndOpen = useCreateAndOpen();
@@ -318,29 +349,8 @@ export function WorkflowsList() {
               <WorkflowRow key={workflow.id} id={workflow.id} />
             ))}
           </div>
-        ) : state.loading ? (
-          <Empty>
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <RiNodeTree />
-              </EmptyMedia>
-              <EmptyTitle>Loading Workflows</EmptyTitle>
-            </EmptyHeader>
-          </Empty>
         ) : (
-          <div className="flex flex-col gap-4">
-            <Empty>
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <RiNodeTree />
-                </EmptyMedia>
-                <EmptyTitle>No Workflows yet</EmptyTitle>
-                <EmptyDescription>Start with a template or build one from scratch.</EmptyDescription>
-              </EmptyHeader>
-              <EmptyContent />
-            </Empty>
-            <TemplateCards />
-          </div>
+          <WorkflowsPlaceholder />
         )}
       </div>
     </div>

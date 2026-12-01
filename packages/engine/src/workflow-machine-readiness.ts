@@ -45,7 +45,6 @@ const isDefaultHarnessSetting = (
   row.setting === "harness" && row.level._tag === "Default" && row.scope._tag === "SettingsProfile";
 
 const decodeHarnessOption = Schema.decodeUnknownOption(HarnessName);
-const needOf = Schema.decodeSync(NeedIdentity);
 
 const defaultHarnessOf = (rows: ReadonlyArray<OperationSettingRow>) =>
   Option.getOrNull(decodeHarnessOption(rows.find(isDefaultHarnessSetting)?.value));
@@ -89,11 +88,13 @@ const satisfiesNeedByKind = {
 
 const satisfiesNeed = (input: NeedInput) => satisfiesNeedByKind[input.contribution.kind](input);
 
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
+
 const pluginReadKey = (installs: ReadonlyArray<PluginInstall>, overview: ConnectionOverview) =>
-  JSON.stringify([
+  encodeJson([
     installs.map(({ pluginId, resolvedIdentity }) => [pluginId, resolvedIdentity]),
     overview.connections.map(({ system, connection, readiness }) => [system, connection?.id, readiness._tag]),
-  ]);
+  ]).pipe(Effect.orDie);
 
 interface PluginRead {
   readonly key: string;
@@ -132,13 +133,16 @@ export const make = Effect.gen(function* () {
     );
     const harnessReadiness = yield* harnesses.readiness(picture?.harnessSettings ?? []);
     const settings = picture?.contributionSettings ?? [];
-    const key = pluginReadKey(picture?.pluginInstalls ?? [], connectionOverview);
-    const satisfyingIds = yield* Effect.forEach(registryState.workspaces, ({ config, contributions }) =>
-      Effect.map(pluginContributions(config.id, key), (fromPlugins) =>
-        [...contributions, ...fromPlugins]
-          .filter((contribution) => satisfiesNeed({ contribution, settings, workspace: config.id }))
-          .map(({ id }) => id),
-      ),
+    const key = yield* pluginReadKey(picture?.pluginInstalls ?? [], connectionOverview);
+    const satisfyingIds = yield* Effect.forEach(
+      registryState.workspaces,
+      ({ config, contributions }) =>
+        Effect.map(pluginContributions(config.id, key), (fromPlugins) =>
+          [...contributions, ...fromPlugins]
+            .filter((contribution) => satisfiesNeed({ contribution, settings, workspace: config.id }))
+            .map(({ id }) => id),
+        ),
+      { concurrency: 1 },
     );
     const readyConnections = connectionOverview.connections.flatMap(({ connection, readiness }) =>
       connection !== null && ConnectionReadiness.guards.Ready(readiness) ? [connection.id] : [],
@@ -157,7 +161,7 @@ export const make = Effect.gen(function* () {
         available: enabled && HarnessState.guards.Ready(state),
       })),
       defaultHarness: defaultHarnessOf(picture?.operationSettings ?? []),
-      readyNeeds: [...readyNeedIds].map((id) => needOf(id)),
+      readyNeeds: [...readyNeedIds].map((id) => NeedIdentity.make(id)),
     } satisfies MachineReadiness;
   });
 

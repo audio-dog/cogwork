@@ -27,7 +27,7 @@ const startGatedRun = Effect.fn("startGatedRun")(function* () {
     Stream.fromEffect(
       Deferred.succeed(started, undefined).pipe(
         Effect.andThen(Deferred.await(release)),
-        Effect.map(() => resultEvent(allClear)),
+        Effect.andThen(resultEvent(allClear)),
         Effect.onInterrupt(() => Deferred.succeed(aborted, undefined)),
       ),
     );
@@ -64,15 +64,15 @@ describe("WorkflowRun cancellation", () => {
     Effect.gen(function* () {
       const settling = yield* Deferred.make<void>();
       const ledger = yield* RunLedger;
+      const holdFirstFailure: typeof ledger.updateRun = (runId, update) =>
+        Effect.flatMap(Deferred.succeed(settling, undefined), (first) =>
+          first ? Effect.never : ledger.updateRun(runId, update),
+        );
       const { runner, coordination } = yield* testProgram([{ ...allClear, stuck: true }]).pipe(
         Effect.provideService(RunLedger, {
           ...ledger,
           updateRun: (runId, update) =>
-            update.status === "failed"
-              ? Effect.flatMap(Deferred.succeed(settling, undefined), (first) =>
-                  first ? Effect.never : ledger.updateRun(runId, update),
-                )
-              : ledger.updateRun(runId, update),
+            update.status === "failed" ? holdFirstFailure(runId, update) : ledger.updateRun(runId, update),
         }),
       );
       const running = yield* Effect.forkChild(runner.execute(admission), { startImmediately: true });

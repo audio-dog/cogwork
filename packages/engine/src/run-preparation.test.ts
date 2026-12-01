@@ -40,14 +40,14 @@ import { TriggerAdmission } from "./trigger-observation-admission";
 import { memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
 import { WorktreeManager } from "./worktree";
 
-const harnessName = Schema.decodeSync(HarnessName)("scripted");
-const signedOutHarness = Schema.decodeSync(HarnessName)("signed-out");
-const priorAttempt = Schema.decodeSync(RunId)("run-prior");
-const priorSession = Schema.decodeSync(SessionId)("session-prior");
-const priorWorkItem = Schema.decodeSync(WorkItemId)("issue:cogwork:%2342");
-const runWorkspace = Schema.decodeSync(WorkspaceId)("cogwork");
+const harnessName = HarnessName.make("scripted");
+const signedOutHarness = HarnessName.make("signed-out");
+const priorAttempt = RunId.make("run-prior");
+const priorSession = SessionId.make("session-prior");
+const priorWorkItem = WorkItemId.make("issue:cogwork:%2342");
+const runWorkspace = WorkspaceId.make("cogwork");
 
-const operation = Schema.decodeSync(WorkflowOperation)({
+const operation = Schema.decodeEffect(WorkflowOperation)({
   id: "implement",
   name: "Implement",
   instructionPackage: "implement-agent",
@@ -63,7 +63,7 @@ const operation = Schema.decodeSync(WorkflowOperation)({
   hints: [],
 });
 
-const admission = Schema.decodeSync(TriggerAdmission)({
+const admission = Schema.decodeEffect(TriggerAdmission)({
   event: {
     key: { _tag: "Issue", workspace: "cogwork", id: "#42" },
     revision: "r1",
@@ -84,17 +84,12 @@ const admission = Schema.decodeSync(TriggerAdmission)({
   lineage: { root: "issue:cogwork:%2342", parent: priorAttempt, hop: 1 },
 });
 
-const workspace: RegisteredWorkspace = {
-  source: "test",
-  repository: "owner/cogwork",
-  contributions: [],
-  config: Schema.decodeSync(WorkspaceConfig)({
-    id: "cogwork",
-    displayName: "cogwork",
-    checkoutPath: "/cogwork",
-    issueTracker: { type: "github" },
-  }),
-};
+const workspaceConfig = Schema.decodeEffect(WorkspaceConfig)({
+  id: "cogwork",
+  displayName: "cogwork",
+  checkoutPath: "/cogwork",
+  issueTracker: { type: "github" },
+});
 
 const scriptedRunner = (name: HarnessName, preflight: HarnessRunner["preflight"]): HarnessRunner => ({
   name,
@@ -222,14 +217,21 @@ const seedPriorAttempt = Effect.fn("RunPreparationTest.seedPriorAttempt")(functi
   });
 });
 
-const input = (pendingPlanAttempt: RunId | null): RunPreparationInput => ({
-  admission,
-  workspace,
-  operation,
-  harness: harnessName,
-  run: { id: Schema.decodeSync(RunId)("run-next"), workspace: runWorkspace, startedAtMillis: 6_000 },
-  pendingPlanAttempt,
-  resend: null,
+const input = Effect.fn("RunPreparationTest.input")(function* (pendingPlanAttempt: RunId | null) {
+  return {
+    admission: yield* admission,
+    workspace: {
+      source: "test",
+      repository: "owner/cogwork",
+      contributions: [],
+      config: yield* workspaceConfig,
+    } satisfies RegisteredWorkspace,
+    operation: yield* operation,
+    harness: harnessName,
+    run: { id: RunId.make("run-next"), workspace: runWorkspace, startedAtMillis: 6_000 },
+    pendingPlanAttempt,
+    resend: null,
+  } satisfies RunPreparationInput;
 });
 
 const handback: HandbackRecord = { by: "taylor", atMillis: 7_000, note: "Use the smaller fix." };
@@ -249,7 +251,7 @@ describe("Run preparation", () => {
       yield* seedPriorAttempt();
       const preparation = yield* makeRunPreparation;
 
-      const prepared = yield* preparation.prepare(input(pending));
+      const prepared = yield* preparation.prepare(yield* input(pending));
 
       assert.deepStrictEqual(
         {
@@ -266,12 +268,13 @@ describe("Run preparation", () => {
     }).pipe(Effect.provide(testLayer(handbacks)), Effect.scoped),
   );
 
-  const githubNeed = Schema.decodeSync(NeedIdentity)("connection:github");
-  const requiringOperation = (harness: HarnessName | null) => ({
-    ...operation,
-    requires: [githubNeed],
-    model: { ...operation.model, harness },
-  });
+  const githubNeed = NeedIdentity.make("connection:github");
+  const requiringOperation = (harness: HarnessName | null) =>
+    Effect.map(operation, (decoded) => ({
+      ...decoded,
+      requires: [githubNeed],
+      model: { ...decoded.model, harness },
+    }));
 
   it.effect.each([
     {
@@ -308,7 +311,10 @@ describe("Run preparation", () => {
       const preparation = yield* makeRunPreparation;
 
       assert.deepStrictEqual(
-        yield* preparation.preflight(requiringOperation(harness), { defaultHarness: null, readyNeeds }),
+        yield* preparation.preflight(yield* requiringOperation(harness), {
+          defaultHarness: null,
+          readyNeeds,
+        }),
         preflight,
       );
     }).pipe(Effect.provide(testLayer([])), Effect.scoped),

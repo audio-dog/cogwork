@@ -1,23 +1,28 @@
-import { type Board, LocalContribution, WorkspaceId, WorkspaceState } from "@cogwork/contracts";
-import * as Schema from "effect/Schema";
+import {
+  type Board,
+  IssueTrackerType,
+  LocalContribution,
+  WorkspaceId,
+  WorkspaceState,
+} from "@cogwork/contracts";
 import { describe, expect, it } from "vitest";
 
 import { Authority, Diagnostic, LoadState } from "./configuration-model";
 import { configurationPicture } from "./configuration-picture";
 
-const workspace = Schema.decodeSync(WorkspaceId)("example");
+const workspace = WorkspaceId.make("example");
+const github = IssueTrackerType.make("github");
 const workspaceRecord = (displayName: string, checkoutPath: string) => ({
   displayName,
   checkoutPath,
-  issueTracker: { type: "github" as const },
+  issueTracker: { type: github, connectionId: "unbound" as const },
   linearHistory: false,
 });
-const registeredWorkspace = Schema.decodeSync(WorkspaceState)({
-  _tag: "Registered",
+const registeredWorkspace = WorkspaceState.cases.Registered.make({
   id: workspace,
   displayName: "Example",
   checkoutPath: "/repos/example",
-  issueTracker: "github",
+  issueTracker: github,
   record: workspaceRecord("Example", "/repos/example"),
   contributions: [
     {
@@ -112,15 +117,15 @@ describe("configurationPicture", () => {
   });
 
   it("projects each user MCP overlay in its workspace view", () => {
-    const other = Schema.decodeSync(WorkspaceId)("other");
-    const userServer = Schema.decodeSync(LocalContribution)({
+    const other = WorkspaceId.make("other");
+    const userServer = LocalContribution.make({
       id: "local:user/mcp/review",
       authority: "local:user",
       kind: "mcp-server",
       localName: "review",
       file: "/home/.agents/mcp/review.json",
     });
-    const userSkill = Schema.decodeSync(LocalContribution)({
+    const userSkill = LocalContribution.make({
       id: "local:user/skill/commit",
       authority: "local:user",
       kind: "skill",
@@ -134,12 +139,11 @@ describe("configurationPicture", () => {
       localName: "tools",
     } satisfies Omit<LocalContribution, "file">;
     const projectedWorkspace = (id: WorkspaceId, checkoutPath: string) =>
-      Schema.decodeSync(WorkspaceState)({
-        _tag: "Registered",
+      WorkspaceState.cases.Registered.make({
         id,
         displayName: id,
         checkoutPath,
-        issueTracker: "github",
+        issueTracker: github,
         record: workspaceRecord(id, checkoutPath),
         contributions: [userServer, userSkill, { ...sharedRepoServer, file: `${checkoutPath}/tools.json` }],
       });
@@ -192,8 +196,8 @@ describe("configurationPicture", () => {
   });
 
   it("keeps user MCP instances for workspaces without an overlay", () => {
-    const other = Schema.decodeSync(WorkspaceId)("other");
-    const userServer = Schema.decodeSync(LocalContribution)({
+    const other = WorkspaceId.make("other");
+    const userServer = LocalContribution.make({
       id: "local:user/mcp/review",
       authority: "local:user",
       kind: "mcp-server",
@@ -201,12 +205,11 @@ describe("configurationPicture", () => {
       file: "/home/.agents/mcp/review.json",
     });
     const projectedWorkspace = (id: WorkspaceId) =>
-      Schema.decodeSync(WorkspaceState)({
-        _tag: "Registered",
+      WorkspaceState.cases.Registered.make({
         id,
         displayName: id,
         checkoutPath: `/repos/${id}`,
-        issueTracker: "github",
+        issueTracker: github,
         record: workspaceRecord(id, `/repos/${id}`),
         contributions: [userServer],
       });
@@ -248,20 +251,19 @@ describe("configurationPicture", () => {
   });
 
   it("keeps a dangling workspace overlay separate from the live user contribution", () => {
-    const missing = Schema.decodeSync(WorkspaceId)("missing");
-    const userServer = Schema.decodeSync(LocalContribution)({
+    const missing = WorkspaceId.make("missing");
+    const userServer = LocalContribution.make({
       id: "local:user/mcp/review",
       authority: "local:user",
       kind: "mcp-server",
       localName: "review",
       file: "/home/.agents/mcp/review.json",
     });
-    const state = Schema.decodeSync(WorkspaceState)({
-      _tag: "Registered",
+    const state = WorkspaceState.cases.Registered.make({
       id: workspace,
       displayName: "Example",
       checkoutPath: "/repos/example",
-      issueTracker: "github",
+      issueTracker: github,
       record: workspaceRecord("Example", "/repos/example"),
       contributions: [userServer],
     });

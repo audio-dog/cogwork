@@ -41,7 +41,7 @@ import { buildWorkflowActionPlan, executeWorkflowActionPlan } from "./workflow-a
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { handOffAdmission, type operationKeyOf, parkedAdmission } from "./workflow-run-admission";
 
-const encodeActionPlan = Schema.encodeSync(Schema.fromJsonString(WorkflowActionPlan));
+const encodeActionPlan = Schema.encodeEffect(Schema.fromJsonString(WorkflowActionPlan));
 
 const unexpectedFailureText = (cause: Cause.Cause<unknown>) =>
   failureDetail(cause).trim() || "The Run failed without an error message";
@@ -355,7 +355,7 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
     plan,
   }: AcceptedResult) {
     if ("elements" in output) {
-      const completion = fanOutCompletion(admission, run.id, output.elements);
+      const completion = yield* fanOutCompletion(admission, run.id, output.elements);
       const { children } = completion.route;
       const acceptPlans = (plans: ReadonlyArray<WorkflowActionPlan>) =>
         actionPlans
@@ -366,21 +366,24 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
                 children,
                 ({ admission: child }) =>
                   coordination.observe(child.event.key, child.event.revision, child.event.cause),
-                { discard: true },
+                { discard: true, concurrency: 1 },
               ),
             ),
             Effect.andThen(settleCompletion(admission, claimed, accepted, completion)),
             Effect.andThen(followCompletion(admission, accepted, completion, run.id)),
           );
-      return yield* Effect.forEach(children, ({ admission: child, element }) =>
-        buildWorkflowActionPlan({
-          ...plan,
-          admission: child,
-          output: element,
-          attempt: run.id,
-          createdAtMillis: startedAtMillis,
-          ...pullRequestBuildInput(run.branch),
-        }),
+      return yield* Effect.forEach(
+        children,
+        ({ admission: child, element }) =>
+          buildWorkflowActionPlan({
+            ...plan,
+            admission: child,
+            output: element,
+            attempt: run.id,
+            createdAtMillis: startedAtMillis,
+            ...pullRequestBuildInput(run.branch),
+          }),
+        { concurrency: 1 },
       ).pipe(
         Effect.matchEffect({
           onFailure: (error) => refusePlan(admission, claimed, accepted, error),
@@ -406,7 +409,7 @@ export const makeWorkflowRunAttempts = Effect.fn("WorkflowRun.makeAttempts")(fun
     const actionPlanEvent: AgUiEvent = {
       type: "CUSTOM",
       name: "workflow.action-plan",
-      value: { object: actionPlan, raw: encodeActionPlan(actionPlan) },
+      value: { object: actionPlan, raw: yield* encodeActionPlan(actionPlan).pipe(Effect.orDie) },
     };
     yield* recorder.record(run, actionPlanEvent);
     const completion = actionPlanCompletion(yield* executeWorkflowActionPlan(actionPlan, admission));

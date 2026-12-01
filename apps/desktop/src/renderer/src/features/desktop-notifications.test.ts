@@ -1,14 +1,10 @@
 import { WorkItemId, WorkItemRef, WorkspaceId } from "@cogwork/contracts";
-import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vitest";
 
 import { notificationChanges } from "./desktop-notifications";
 
-const workItemId = Schema.decodeSync(WorkItemId);
-const workspaceId = Schema.decodeSync(WorkspaceId);
-
 const park = (id: string, summary = "Review the parked item") => ({
-  item: WorkItemRef.cases.Issue.make({ workspace: workspaceId("acme"), id: workItemId(id) }),
+  item: WorkItemRef.cases.Issue.make({ workspace: WorkspaceId.make("acme"), id: WorkItemId.make(id) }),
   summary,
 });
 

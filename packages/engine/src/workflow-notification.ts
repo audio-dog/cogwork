@@ -71,14 +71,19 @@ export const make = Effect.gen(function* () {
     write: (run, notification) =>
       recorder.record(run, { type: "CUSTOM", name: eventName, value: notification }).pipe(Effect.asVoid),
     list: ledger.listRuns(Number.MAX_SAFE_INTEGER).pipe(
-      Effect.flatMap((runs) => Effect.forEach(runs, (run) => notificationsIn(recorder, run))),
+      Effect.flatMap((runs) =>
+        Effect.forEach(runs, (run) => notificationsIn(recorder, run), { concurrency: 1 }),
+      ),
       Effect.map((notifications) => notifications.flatMap((active) => [...active.values()])),
     ),
     dismiss: (id) =>
       ledger.listRuns(Number.MAX_SAFE_INTEGER).pipe(
         Effect.flatMap((runs) =>
-          Effect.forEach(runs, (run) =>
-            notificationsIn(recorder, run).pipe(Effect.map((notifications) => ({ run, notifications }))),
+          Effect.forEach(
+            runs,
+            (run) =>
+              notificationsIn(recorder, run).pipe(Effect.map((notifications) => ({ run, notifications }))),
+            { concurrency: 1 },
           ),
         ),
         Effect.flatMap((active) => {

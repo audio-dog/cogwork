@@ -12,6 +12,7 @@ import {
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
 
@@ -19,18 +20,19 @@ import { RunLedger } from "./run-ledger";
 import { foldThread, SessionStore } from "./session-store";
 import { engineTestLayer } from "./testing/engine-test-layer";
 
-const runId = Schema.decodeSync(RunId);
-const branchName = Schema.decodeSync(BranchName);
-const workspace = Schema.decodeSync(WorkspaceId)("gh");
-const workItem = Schema.decodeSync(WorkItemId)("#7");
-const session = Schema.decodeSync(SessionId)("sess-1");
-const harness = Schema.decodeSync(HarnessName)("cursor");
+const runId = (id: string) => RunId.make(id);
+const branchName = (name: string) => BranchName.make(name);
+const workspace = WorkspaceId.make("gh");
+const workItem = WorkItemId.make("#7");
+const session = SessionId.make("sess-1");
+const harness = HarnessName.make("cursor");
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
 const event = (seq: number, value: AgUiEvent): RunEvent => ({
   seq,
   type: value.type,
   name: typeof value.name === "string" ? value.name : null,
-  data: JSON.stringify(value),
+  data: Option.getOrElse(encodeJson(value), () => ""),
   atMillis: 1000 + seq,
 });
 
@@ -150,7 +152,9 @@ describe("SessionStore ledger-backed message store", () => {
           startedAtMillis,
           endedAtMillis: null,
         })
-        .pipe(Effect.andThen(Effect.forEach(events, (e) => ledger.appendEvent(runId(id), e)))),
+        .pipe(
+          Effect.andThen(Effect.forEach(events, (e) => ledger.appendEvent(runId(id), e), { concurrency: 1 })),
+        ),
     );
 
   const loadThread = (store: typeof SessionStore.Service, id: SessionId) =>
