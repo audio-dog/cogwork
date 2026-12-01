@@ -103,7 +103,7 @@ export function SettingsSidebar() {
     setQuery("");
     navigate({
       ...section.link,
-      search: { focus: entry.id, jump: DateTime.toEpochMillis(DateTime.nowUnsafe()) },
+      search: { focus: entry.id, jump: DateTime.nowUnsafe().epochMilliseconds },
     });
   };
 

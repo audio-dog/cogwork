@@ -328,7 +328,7 @@ function EmptyEvents() {
   );
 }
 
-const toLocaleStringFormat = {
+const fullTimestampFormat = {
   year: "numeric",
   month: "numeric",
   day: "numeric",
@@ -343,7 +343,7 @@ function RelativeTimestamp({ atMillis }: { atMillis: number }) {
   return (
     <time
       className="shrink-0 text-[11px] text-muted-foreground tabular-nums"
-      title={DateTime.formatLocal(DateTime.makeUnsafe(atMillis), toLocaleStringFormat)}
+      title={DateTime.formatLocal(DateTime.makeUnsafe(atMillis), fullTimestampFormat)}
     >
       {relativeTime(atMillis, now)}
     </time>

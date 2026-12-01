@@ -72,9 +72,8 @@ export const reportDesktopProcessHealth = <E, R>(
   report: (samples: ReadonlyArray<DesktopProcessHealthSample>) => Effect.Effect<void, E, R>,
 ) =>
   Effect.gen(function* () {
-    const startedAtMillis = yield* Clock.currentTimeMillis;
     const previous = yield* Ref.make<RendererBaseline>({
-      sampledAtMillis: startedAtMillis,
+      sampledAtMillis: yield* Clock.currentTimeMillis,
       eventsApplied: MutableRef.get(counters).eventsApplied,
     });
     yield* Effect.tryPromise({ try: read, catch: (cause) => new ProcessHealthReadError({ cause }) }).pipe(
