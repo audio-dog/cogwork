@@ -9,6 +9,7 @@ import {
   HarnessSignIn,
   HarnessState,
 } from "@cogwork/contracts";
+import * as Struct from "effect/Struct";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -31,8 +32,7 @@ const readinessItem = (state: HarnessState, version: string | null, enabled = tr
   });
 
 const item = (state: HarnessState, version: string | null, enabled = true) =>
-  ({
-    ...readinessItem(state, version, enabled),
+  Struct.assign(readinessItem(state, version, enabled), {
     catalog: HarnessOptionCatalog.make({ models: [], policyProfiles: [], provenance: { source: "managed" } }),
   }) satisfies HarnessItem;
 
@@ -114,7 +114,9 @@ describe("harnessItems", () => {
       }),
     });
 
-    expect(harnessItems(readiness, [catalog])).toEqual([{ ...observed, catalog: catalog.catalog }]);
+    expect(harnessItems(readiness, [catalog])).toEqual([
+      Struct.assign(observed, { catalog: catalog.catalog }),
+    ]);
   });
 
   it("shows catalog entries while readiness is still loading", () => {

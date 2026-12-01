@@ -19,6 +19,7 @@ import {
   type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Schema from "effect/Schema";
+import * as Struct from "effect/Struct";
 
 import { providerLabel } from "./provider-presentation";
 
@@ -48,7 +49,7 @@ export interface ModelOptionState {
 }
 
 export const availableHarnessCatalogs = (catalogs: ReadonlyArray<HarnessCatalog> | null) =>
-  catalogs?.map(({ harness, catalog }) => ({ harness, ...catalog })) ?? [];
+  catalogs?.map(({ harness, catalog }) => Struct.assign({ harness }, catalog)) ?? [];
 
 const catalogLoadRules = [
   {
@@ -131,7 +132,7 @@ export const providerPickerCatalogs = (
       readinessItem && readiness
         ? providerAvailability(readiness, readinessItem.state)
         : pendingProviderAvailability;
-    return { ...catalog, availability } satisfies ProviderPickerCatalog;
+    return Struct.assign(catalog, { availability }) satisfies ProviderPickerCatalog;
   });
 
 export const harnessIsDisabled = (controlStore: ControlStore | null, harness: string | null) => {

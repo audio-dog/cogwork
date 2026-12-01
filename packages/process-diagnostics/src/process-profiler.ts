@@ -192,7 +192,7 @@ export const makeLiveProcessProfiler = Effect.fn("ProcessProfiler.live")(functio
           catch: profileError("open heap snapshot"),
         }),
         (writer) => {
-          const state: { failure: unknown | null } = { failure: null };
+          const state: { failure: unknown } = { failure: null };
           return produce((chunk) => {
             if (state.failure !== null) return;
             try {

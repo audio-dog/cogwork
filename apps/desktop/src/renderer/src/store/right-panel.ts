@@ -72,7 +72,7 @@ const toolKinds: readonly ToolKind[] = ["attention", "activity", "terminal"];
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 
-const isString = (value: unknown) => typeof value === "string" && value.length > 0;
+const isString = (value: unknown): value is string => typeof value === "string" && value.length > 0;
 
 const isToolKind = (value: unknown): value is ToolKind => toolKinds.some((kind) => kind === value);
 
