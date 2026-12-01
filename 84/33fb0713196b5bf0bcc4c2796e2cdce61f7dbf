@@ -1,0 +1,87 @@
+packages/engine/src/daemon-engine.ts
+  s_26caabd857b33b::t_56667940c131de 60,221-223
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  s_26caabd857b33b::t_9093024964e290 14-22,53-55,58
+packages/engine/src/trigger-observation-fixtures.ts
+  s_26caabd857b33b::t_6eb4a37c1159d6 173-174,200,247-249
+packages/engine/src/trigger-observation-recheck.test.ts
+  s_26caabd857b33b::t_d92e8d22a74504 18,26,61-65,68,70
+packages/engine/src/trigger-observation-sources.test.ts
+  s_26caabd857b33b::t_19069d45e3ec36 41,53,65,188,254,283,330
+packages/engine/src/trigger-observation-store.test.ts
+  s_26caabd857b33b::t_b52bbe84f689de 11,24-31,35,46,50,61-62,72-77,105-106,108,111-112,114-115,118,138-139,161-165,174-196,238,254,256
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_26caabd857b33b::t_4a337cb0327ed1 35,45,198,297-298,367
+packages/engine/src/trigger-observation-waiting.test.ts
+  s_26caabd857b33b::t_8c0c09671c7fb2 19,25,34-39,55
+packages/engine/src/trigger-observation.test.ts
+  s_26caabd857b33b::t_492c97cdc14be7 27,52,153,206,286,357
+packages/engine/src/workflow-actions-cogwork.ts
+  s_26caabd857b33b::t_a08a6bbf6bdca7 110
+packages/engine/src/workflow-actions-issue.test.ts
+  s_26caabd857b33b::t_d5814717d0082e 129-137,139-140
+packages/engine/src/workflow-attention.test.ts
+  s_26caabd857b33b::t_30a07526f46339 111,150-152,171,192
+packages/engine/src/workflow-run-admission.test.ts
+  s_26caabd857b33b::t_de1d440bb31d8f 1,14,17-25,29-34,96-118,120-130,134-149,151-153
+packages/engine/src/workflow-run-fan-out.test.ts
+  s_26caabd857b33b::t_126b6aa0cbcfc0 117,122
+docs/adr/0034-trigger-observation-is-level-triggered.md
+  s_8fa91f47b5db93::t_02fe3126e60397 15,23-24
+packages/contracts/GLOSSARY-triggers.md
+  s_8fa91f47b5db93::t_8c0d459db40a5b 26
+packages/engine/src/control-store-schema.ts
+  s_0175bd83d48181::t_5da7f2be7b1920 130
+packages/engine/src/trigger-observation-store.ts
+  s_6b243277255039::t_bca9202aaa7be5 12,42-43,53,55-57,60,76-78,93,96-99,106-115,130,135,137-149,160-162,165-166,168,199,213-216,238-242,258-264,266-279,295,297,299-301,304,306-308,310-311,313-315
+packages/engine/src/trigger-observation.ts
+  s_6b243277255039::t_ef96a3f7532319 368,457,460
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_6b243277255039::t_bcf7d6fc201b5b 404-406,411
+packages/engine/src/workflow-run-attempts.ts
+  s_6b243277255039::t_c3091cdf9d5c67 180-184,207,426
+packages/engine/src/workflow-run-fixtures.ts
+  s_6b243277255039::t_b44d103db3a2ea 226-229,275
+packages/engine/src/workflow-run.ts
+  s_6b243277255039::t_1bacc8b3e22894 88,170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8433fb0713196b5bf0bcc4c2796e2cdce61f7dbf",
+  "prompts": {},
+  "sessions": {
+    "s_0175bd83d48181": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b75f5b0-ac88-4ef6-847f-f7b481e69c63",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_26caabd857b33b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "a2981c68-fb39-4f0d-987b-e6b61c29c73b",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6b243277255039": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "09465640-0b11-4dfb-87e5-0ce58eb807c2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8fa91f47b5db93": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7a61473a-5803-40d5-b0fa-7cbbca99d515",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
