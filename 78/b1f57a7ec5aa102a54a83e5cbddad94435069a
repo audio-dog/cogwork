@@ -1,0 +1,25 @@
+apps/desktop/src/renderer/src/components/activity-transcript.tsx
+  s_07657a098d19ae::t_ff61354cd1b793 331,346
+apps/desktop/src/renderer/src/components/buffered-field.tsx
+  s_07657a098d19ae::t_9344da4c751d13 4,14-15,24-47,49
+apps/desktop/src/renderer/src/components/settings-sidebar.tsx
+  s_07657a098d19ae::t_eba1dfcce681c3 106
+apps/desktop/src/renderer/src/daemon/process-health.ts
+  s_07657a098d19ae::t_ae76aae0d1bf14 76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "78b1f57a7ec5aa102a54a83e5cbddad94435069a",
+  "prompts": {},
+  "sessions": {
+    "s_07657a098d19ae": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f5ca3627-1a97-4208-a4fa-13165d0794c0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
