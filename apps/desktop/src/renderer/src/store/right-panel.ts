@@ -72,15 +72,15 @@ const toolKinds: readonly ToolKind[] = ["attention", "activity", "terminal"];
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 
-const isString = (value: unknown) => typeof value === "string" && value.length > 0;
+const isNonEmptyString = (value: unknown): value is string => typeof value === "string" && value.length > 0;
 
 const isToolKind = (value: unknown): value is ToolKind => toolKinds.some((kind) => kind === value);
 
 const isRestorableSurface = (value: unknown): value is Surface => {
-  if (!isRecord(value) || !isString(value.id)) return false;
+  if (!isRecord(value) || !isNonEmptyString(value.id)) return false;
   if (isToolKind(value.kind)) return value.kind === value.id;
-  if (value.kind === "item") return isString(value.workspace) && isString(value.workItem);
-  if (value.kind === "file") return isString(value.path) && isString(value.title);
+  if (value.kind === "item") return isNonEmptyString(value.workspace) && isNonEmptyString(value.workItem);
+  if (value.kind === "file") return isNonEmptyString(value.path) && isNonEmptyString(value.title);
   return false;
 };
 
@@ -94,14 +94,14 @@ const restoreSurfaces = (value: unknown) =>
   Array.isArray(value) ? value.flatMap((surface) => restoreSurface(surface) ?? []) : [];
 
 const restoredActive = (surfaces: unknown, active: unknown) => {
-  if (!Array.isArray(surfaces) || !isString(active)) return active;
+  if (!Array.isArray(surfaces) || !isNonEmptyString(active)) return active;
   const surface = surfaces.find((candidate) => isRecord(candidate) && candidate.id === active);
-  if (!isRecord(surface) || surface.kind !== "file" || !isString(surface.path)) return active;
+  if (!isRecord(surface) || surface.kind !== "file" || !isNonEmptyString(surface.path)) return active;
   return `file:${surface.path}`;
 };
 
 const restoredActiveSurfaceId = (surfaces: readonly Surface[], active: unknown) =>
-  (isString(active) ? surfaces.find((surface) => surface.id === active)?.id : undefined) ??
+  (isNonEmptyString(active) ? surfaces.find((surface) => surface.id === active)?.id : undefined) ??
   surfaces.at(-1)?.id ??
   null;
 

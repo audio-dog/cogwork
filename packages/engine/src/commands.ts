@@ -36,6 +36,7 @@ import {
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { ConnectionStore } from "./connection";
@@ -52,7 +53,7 @@ import type { RegisteredWorkspace, RegistryState } from "./projector";
 import { workspaceInfoOf } from "./read-model";
 import { WorkspaceManagement, type WorkspaceRegistrationChange } from "./registry-management";
 import { WorkspaceRegistry } from "./registry-service";
-import { RunControl } from "./run-control";
+import { RunCancellation, RunControl } from "./run-control";
 import { RunLedger } from "./run-ledger";
 import { Scheduler } from "./scheduler";
 import { WorkflowRun } from "./workflow-run";
@@ -194,7 +195,7 @@ export const cancelRun = Effect.fn("Daemon.CancelRun")(function* (payload: {
   if (run.status !== "running") return yield* runAlreadyFinished(payload.runId, run.status);
   const cancellation = yield* (yield* RunControl).cancel(payload.runId, { note: payload.note });
   const drained =
-    cancellation._tag === "NotFound" ||
+    RunCancellation.$is("NotFound")(cancellation) ||
     Option.isSome(yield* cancellation.awaitTermination.pipe(Effect.timeoutOption(cancelDrainDeadline)));
   if (!drained) yield* Effect.logWarning("run cancellation still draining", { runId: payload.runId });
   const settled = yield* ledger.getRun(payload.runId);
@@ -273,7 +274,7 @@ export const setHarnessEnabled = Effect.fn("Daemon.SetHarnessEnabled")(function*
 });
 
 const workspaceStateFromChange = (change: WorkspaceRegistrationChange) => {
-  if (change._tag === "Failed") return workspaceFailureState(change.failure);
+  if (Predicate.isTagged(change, "Failed")) return workspaceFailureState(change.failure);
   return workspaceStateFromInfo(workspaceInfoOf(change.workspace, undefined));
 };
 

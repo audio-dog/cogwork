@@ -80,7 +80,7 @@ const subscribe = (listener: () => void) => {
       publishSnapshot({ status }),
     );
     notificationStore.unsubscribeNavigation = window.cogwork.notifications.onNavigation(takeNavigation);
-    takeNavigation();
+    void takeNavigation();
   }
   return () => {
     notificationStore.listeners.delete(listener);

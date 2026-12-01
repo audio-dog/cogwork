@@ -2,7 +2,7 @@ import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it } from "vitest";
 
-import { harnessCheckState, providerMutationFailure } from "./providers";
+import { harnessCheckState, providerMutationFailure } from "./providers-settings-provider";
 
 describe("harnessCheckState", () => {
   it("keeps checking after the request returns until the board publishes the probe", () => {

@@ -1,4 +1,4 @@
-import { type ConnectionReadiness, connectionIdOf } from "@cogwork/contracts";
+import { ConnectionReadiness, ConnectionSource, connectionIdOf } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -14,7 +14,7 @@ describe("Connection overview", () => {
   it("renders an established Connection as ready", () => {
     const overview = connectionOverview(
       [github],
-      new Map([[github.id, { _tag: "Ready" } satisfies ConnectionReadiness]]),
+      new Map([[github.id, ConnectionReadiness.cases.Ready.make({})]]),
     );
 
     const card = overview.connections.find((item) => item.system === "github");
@@ -30,7 +30,7 @@ describe("Connection establishment", () => {
       const connection = yield* connections.establish({
         system: "linear",
         account: "acme",
-        source: { _tag: "ApiKey", key: Redacted.make("valid") },
+        source: ConnectionSource.cases.ApiKey.make({ key: Redacted.make("valid") }),
       });
 
       assert.strictEqual(connection.id, connectionIdOf("linear", "acme"));

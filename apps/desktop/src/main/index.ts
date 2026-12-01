@@ -99,7 +99,7 @@ const makeDesktopNotifications = () =>
   createDesktopNotifications({
     create: (request) => new Notification(request),
     getHistory: () => (process.platform === "darwin" ? Notification.getHistory() : Promise.resolve([])),
-    isSupported: Notification.isSupported,
+    isSupported: () => Notification.isSupported(),
     remove: (id) => {
       if (process.platform === "darwin") Notification.remove(id);
     },
@@ -321,7 +321,7 @@ const bootstrap = () => {
     event.preventDefault();
     acceptCogworkUrl(url);
   });
-  app.whenReady().then(() => {
+  void app.whenReady().then(() => {
     app.on("before-quit", () => {
       control.quitting = true;
       shellState.notifications?.closeAll();

@@ -7,7 +7,7 @@ import {
   type HandbackRecord as HandbackRecordType,
   type Lineage,
   type OperationKey,
-  type ParkReason,
+  ParkReason,
   type ParkRecord,
   type SourceRevision,
   type WorkflowId,
@@ -15,9 +15,11 @@ import {
 } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 export const defaultClaimant = "cogwork";
@@ -43,12 +45,14 @@ export interface CoordinationCounters {
   readonly hopCapped: boolean;
 }
 
-export type CoordinationGate =
-  | { readonly _tag: "Open" }
-  | { readonly _tag: "Claimed"; readonly claim: ClaimType }
-  | { readonly _tag: "Quiet" }
-  | { readonly _tag: "Parked"; readonly reason: ParkReason }
-  | { readonly _tag: "AwaitingRetry"; readonly retryAtMillis: number };
+export type CoordinationGate = Data.TaggedEnum<{
+  Open: {};
+  Claimed: { readonly claim: ClaimType };
+  Quiet: {};
+  Parked: { readonly reason: ParkReason };
+  AwaitingRetry: { readonly retryAtMillis: number };
+}>;
+export const CoordinationGate = Data.taggedEnum<CoordinationGate>();
 
 export interface CoordinationView {
   readonly claim: ClaimType | null;
@@ -151,32 +155,24 @@ const failureParks = new Set<ParkReason["_tag"]>(["Stuck", "Exhausted"]);
 const gateRules = [
   {
     when: ({ ledger }: GateInput) => ledger.claim !== null,
-    resolve: ({ ledger }: GateInput): CoordinationGate => ({
-      _tag: "Claimed",
-      claim: ledger.claim as ClaimType,
-    }),
+    resolve: ({ ledger }: GateInput) => CoordinationGate.Claimed({ claim: ledger.claim as ClaimType }),
   },
   {
     when: ({ ledger, processedRevision }: GateInput) => ledger.revision?.observed === processedRevision,
-    resolve: (): CoordinationGate => ({ _tag: "Quiet" }),
+    resolve: () => CoordinationGate.Quiet(),
   },
   {
     when: ({ park }: GateInput) => park !== null,
-    resolve: ({ park }: GateInput): CoordinationGate => ({
-      _tag: "Parked",
-      reason: (park as ParkRecord).reason,
-    }),
+    resolve: ({ park }: GateInput) => CoordinationGate.Parked({ reason: (park as ParkRecord).reason }),
   },
   {
     when: ({ counters }: GateInput) => counters.hopCapped,
-    resolve: (): CoordinationGate => ({ _tag: "Parked", reason: { _tag: "HopCap" } }),
+    resolve: () => CoordinationGate.Parked({ reason: ParkReason.cases.HopCap.make({}) }),
   },
   {
     when: ({ retryAtMillis, nowMillis }: GateInput) => retryAtMillis !== null && nowMillis < retryAtMillis,
-    resolve: ({ retryAtMillis }: GateInput): CoordinationGate => ({
-      _tag: "AwaitingRetry",
-      retryAtMillis: retryAtMillis as number,
-    }),
+    resolve: ({ retryAtMillis }: GateInput) =>
+      CoordinationGate.AwaitingRetry({ retryAtMillis: retryAtMillis as number }),
   },
 ] as const;
 
@@ -234,7 +230,8 @@ export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: nu
       sourceRevision !== undefined &&
       (hasProcessedRevision
         ? sourceRevision !== processedRevision
-        : candidate.reason._tag === "AwaitingApproval" && sourceRevision !== candidate.reason.revision);
+        : Predicate.isTagged(candidate.reason, "AwaitingApproval") &&
+          sourceRevision !== candidate.reason.revision);
     const isNewSourceRevision =
       sourceRevision !== undefined &&
       (hasProcessedRevision ? sourceRevision !== processedRevision : activeParks.some(revisionMovedPast));
@@ -248,7 +245,7 @@ export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: nu
       retryAtMillis: failureStateFor(ledger.attempts, barrierAtMillis, key).retryAtMillis,
       nowMillis,
     };
-    return gateRules.find(({ when }) => when(input))?.resolve(input) ?? { _tag: "Open" };
+    return gateRules.find(({ when }) => when(input))?.resolve(input) ?? CoordinationGate.Open();
   };
   return {
     claim: ledger.claim,
@@ -410,6 +407,27 @@ export const makeCoordination = (
     observe: (ref, revision, cause) => authority(ref).observe(ref, revision, cause),
   };
 };
+
+const unavailableAuthority = (error: CoordinationError): CoordinationAuthority => ({
+  read: () => Effect.fail(error),
+  claim: () => Effect.fail(error),
+  release: () => Effect.fail(error),
+  recordAttempt: () => Effect.fail(error),
+  park: () => Effect.fail(error),
+  handBack: () => Effect.fail(error),
+  observe: () => Effect.fail(error),
+});
+
+export const coordinationFromAuthority = <R>(
+  authority: Effect.Effect<CoordinationAuthority, CoordinationError, R>,
+) =>
+  Effect.match(authority, {
+    onFailure: (error) => {
+      const unavailable = unavailableAuthority(error);
+      return makeCoordination(unavailable, unavailable);
+    },
+    onSuccess: (control) => makeCoordination(control, control),
+  });
 
 export class Coordination extends Context.Service<Coordination, CoordinationService>()(
   "@cogwork/engine/coordination",

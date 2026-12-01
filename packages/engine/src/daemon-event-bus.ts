@@ -8,6 +8,7 @@ import {
 } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
@@ -74,6 +75,7 @@ type DaemonEventInput = DaemonEvent extends infer Event
     ? Omit<Event, "emittedAtMillis">
     : never
   : never;
+const DaemonEventInput = Data.taggedEnum<DaemonEventInput>();
 
 export const isRunActivity = DaemonEvent.guards.RunActivity;
 
@@ -95,8 +97,8 @@ export const make = Effect.gen(function* () {
     );
   return {
     publish,
-    publishActivity: (activity: RunActivity) => publish({ _tag: "RunActivity", activity }),
-    publishRun: (run: RunSummary) => publish({ _tag: "RunChanged", run }),
+    publishActivity: (activity: RunActivity) => publish(DaemonEventInput.RunActivity({ activity })),
+    publishRun: (run: RunSummary) => publish(DaemonEventInput.RunChanged({ run })),
     droppedEvents: Ref.get(droppedEvents),
     subscribe: () => PubSub.subscribe(pubsub),
     events: Stream.fromPubSub(pubsub),

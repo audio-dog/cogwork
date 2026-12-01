@@ -19,6 +19,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
+import * as Struct from "effect/Struct";
 
 import { cursorRunner, estimatedUsage } from "./harness";
 import {
@@ -86,37 +87,37 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
           const base = request(checkout.id);
           const projectedRequest = {
             ...base,
-            plan: new RunPlan({
-              ...base.plan,
-              harness: {
-                ...base.plan.harness,
-                model: "gpt-5.6-sol",
-                options: { effort: "high" },
-              },
-              instructions: [
-                RunPlanInstruction.make({
-                  kind: "repo",
-                  source: "repo",
-                  content: "Mandatory repository context.",
+            plan: new RunPlan(
+              Struct.assign(base.plan, {
+                harness: Struct.assign(base.plan.harness, {
+                  model: "gpt-5.6-sol",
+                  options: { effort: "high" },
                 }),
-              ],
-              operatingInstructions: RunPlanOperatingInstructions.make({
-                name: "triage-agent",
-                path: "/operating-instructions/triage-agent",
-                resources: [],
+                instructions: [
+                  RunPlanInstruction.make({
+                    kind: "repo",
+                    source: "repo",
+                    content: "Mandatory repository context.",
+                  }),
+                ],
+                operatingInstructions: RunPlanOperatingInstructions.make({
+                  name: "triage-agent",
+                  path: "/operating-instructions/triage-agent",
+                  resources: [],
+                }),
+                mcp: [
+                  RunPlanMcpServer.make({
+                    identity: "local:user/mcp-server/linear",
+                    name: "linear",
+                    projectedName: "linear",
+                    endpoint: "https://mcp.example.test/readonly",
+                    authenticated: true,
+                    unavailableReason: null,
+                  }),
+                ],
+                structuredOutput: null,
               }),
-              mcp: [
-                RunPlanMcpServer.make({
-                  identity: "local:user/mcp-server/linear",
-                  name: "linear",
-                  projectedName: "linear",
-                  endpoint: "https://mcp.example.test/readonly",
-                  authenticated: true,
-                  unavailableReason: null,
-                }),
-              ],
-              structuredOutput: null,
-            }),
+            ),
             mcpCredentials: new Map([["local:user/mcp-server/linear", Redacted.make("cursor-mcp-secret")]]),
           } satisfies Harness.HarnessRequest;
           const runner = cursorRunner({
@@ -172,7 +173,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
           const base = request(checkout.id);
           const granted = {
             ...base,
-            plan: new RunPlan({ ...base.plan, structuredOutput: null }),
+            plan: new RunPlan(Struct.assign(base.plan, { structuredOutput: null })),
             access: { ...base.access, secrets: new Map([["GH_TOKEN", Redacted.make("granted-gh-token")]]) },
           } satisfies Harness.HarnessRequest;
           const runner = cursorRunner({ name: cursorName, agentBin: `node ${fakeCursorAgent} --observe` });
@@ -202,13 +203,13 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
         const base = request(checkout.id);
         const staleRequest = {
           ...base,
-          plan: new RunPlan({
-            ...base.plan,
-            harness: {
-              ...base.plan.harness,
-              model: "retired-cursor-model",
-            },
-          }),
+          plan: new RunPlan(
+            Struct.assign(base.plan, {
+              harness: Struct.assign(base.plan.harness, {
+                model: "retired-cursor-model",
+              }),
+            }),
+          ),
         } satisfies Harness.HarnessRequest;
         const runner = cursorRunner({ name: cursorName, agentBin: `node ${fakeCursorAgent}` });
 
@@ -343,11 +344,12 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
         const base = request(checkout.id);
         const fullRequest = {
           ...base,
-          plan: new RunPlan({
-            ...base.plan,
-            harness: { ...base.plan.harness, profile: "full" },
-            sandbox: { ...base.plan.sandbox, policy: "full" },
-          }),
+          plan: new RunPlan(
+            Struct.assign(base.plan, {
+              harness: Struct.assign(base.plan.harness, { profile: "full" as const }),
+              sandbox: Struct.assign(base.plan.sandbox, { policy: "full" as const }),
+            }),
+          ),
         } satisfies Harness.HarnessRequest;
         const runner = cursorRunner({
           name: cursorName,
@@ -436,31 +438,32 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
         const base = request(checkout);
         const probeRequest = {
           ...base,
-          plan: new RunPlan({
-            ...base.plan,
-            harness: { ...base.plan.harness, profile: "full" },
-            sandbox: RunPlanSandbox.make({
-              workspace: checkout,
-              policy: "full",
-              commands: { allow: [], deny: [] },
-              connections: [],
+          plan: new RunPlan(
+            Struct.assign(base.plan, {
+              harness: Struct.assign(base.plan.harness, { profile: "full" as const }),
+              sandbox: RunPlanSandbox.make({
+                workspace: checkout,
+                policy: "full",
+                commands: { allow: [], deny: [] },
+                connections: [],
+              }),
+              skills: [
+                RunPlanContributionMember.make({
+                  identity: "local:repo/skill/probe-canary",
+                  name: "probe-canary",
+                  source: skillFile,
+                }),
+              ],
+              messages: [
+                RunPlanMessage.make({
+                  role: "user",
+                  content:
+                    "Load the Skill named probe-canary with the load_skill tool. Reply with only the secret word that Skill holds.",
+                }),
+              ],
+              structuredOutput: null,
             }),
-            skills: [
-              RunPlanContributionMember.make({
-                identity: "local:repo/skill/probe-canary",
-                name: "probe-canary",
-                source: skillFile,
-              }),
-            ],
-            messages: [
-              RunPlanMessage.make({
-                role: "user",
-                content:
-                  "Load the Skill named probe-canary with the load_skill tool. Reply with only the secret word that Skill holds.",
-              }),
-            ],
-            structuredOutput: null,
-          }),
+          ),
         } satisfies Harness.HarnessRequest;
 
         const events = yield* Harness.make([cursorRunner({ name: cursorName })])
