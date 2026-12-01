@@ -140,36 +140,11 @@ export type HarnessPreflightInput = Data.TaggedEnum<{
 
 export const HarnessPreflightInput = Data.taggedEnum<HarnessPreflightInput>();
 
-type HarnessPreflightTag = HarnessPreflightInput["_tag"];
-type HarnessPreflightVariant<Tag extends HarnessPreflightTag> = Extract<
-  HarnessPreflightInput,
-  { readonly _tag: Tag }
->;
-type HarnessPreflightTable<Value, Arguments extends ReadonlyArray<unknown> = []> = {
-  readonly [Tag in HarnessPreflightTag]: (
-    input: HarnessPreflightVariant<Tag>,
-    ...arguments_: Arguments
-  ) => Value;
-};
-
-const applyPreflightTable = <
-  Tag extends HarnessPreflightTag,
-  Value,
-  Arguments extends ReadonlyArray<unknown>,
->(
-  input: HarnessPreflightVariant<Tag>,
-  table: HarnessPreflightTable<Value, Arguments>,
-  ...arguments_: Arguments
-) => (table[input._tag] as HarnessPreflightTable<Value, Arguments>[Tag])(input, ...arguments_);
-
-const selectionByPreflightTag = {
-  Static: ({ selection }) => selection,
-  Launch: ({ request }) => request.plan.harness,
-} satisfies HarnessPreflightTable<HarnessSelection>;
-
-export const selectionOfPreflightInput = <Tag extends HarnessPreflightTag>(
-  input: HarnessPreflightVariant<Tag>,
-) => applyPreflightTable(input, selectionByPreflightTag);
+export const selectionOfPreflightInput = (input: HarnessPreflightInput) =>
+  HarnessPreflightInput.$match(input, {
+    Static: ({ selection }) => selection,
+    Launch: ({ request }) => request.plan.harness,
+  });
 
 export const fullHarnessExecution: HarnessExecution = {
   nonInteractive: true,
@@ -438,18 +413,11 @@ const runnerFor = Effect.fn("Harness.runnerFor")(function* (
   return runner;
 });
 
-const launchValidationByPreflightTag = {
-  Static: () => Effect.void,
-  Launch: ({ request }, runner) => runner.validateLaunch?.(request) ?? Effect.void,
-} satisfies HarnessPreflightTable<
-  Effect.Effect<void, HarnessError, HarnessRunnerEnv>,
-  [runner: HarnessRunner]
->;
-
-const validateLaunch = <Tag extends HarnessPreflightTag>(
-  input: HarnessPreflightVariant<Tag>,
-  runner: HarnessRunner,
-) => applyPreflightTable(input, launchValidationByPreflightTag, runner);
+const validateLaunch = (input: HarnessPreflightInput, runner: HarnessRunner) =>
+  HarnessPreflightInput.$match(input, {
+    Static: () => Effect.void,
+    Launch: ({ request }) => runner.validateLaunch?.(request) ?? Effect.void,
+  });
 
 const preflightRunner = Effect.fn("Harness.preflightRunner")(function* (
   registry: ReadonlyMap<HarnessName, HarnessRunner>,

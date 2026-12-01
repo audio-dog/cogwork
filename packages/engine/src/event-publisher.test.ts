@@ -105,7 +105,7 @@ const publishTwice = (reads: ReadonlyArray<ReadyToMergeRead>) =>
   }).pipe(Effect.provide(publisherWithReads(Ref.makeUnsafe(reads))), Effect.scoped);
 
 const itemTags = (events: ReadonlyArray<DaemonEvent>) =>
-  events.filter(({ _tag }) => _tag === "ItemChanged" || _tag === "ItemRemoved").map(({ _tag }) => _tag);
+  events.flatMap(({ _tag }) => (_tag === "ItemChanged" || _tag === "ItemRemoved" ? [_tag] : []));
 
 describe("DaemonEventPublisher.publishWorkspaces", () => {
   it.effect("removes a Ready-to-merge item the next read no longer returns", () =>
