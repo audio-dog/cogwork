@@ -1,0 +1,51 @@
+apps/desktop/src/renderer/src/components/activity-transcript.tsx
+  s_1a7d51b9fc12f4::t_037a2dae372149 26,331-339,346
+apps/desktop/src/renderer/src/components/attention-board-parked.tsx
+  s_1a7d51b9fc12f4::t_dd31b5750f0b64 40,146-151
+apps/desktop/src/renderer/src/components/buffered-field.tsx
+  s_1a7d51b9fc12f4::t_e692443e3a3d59 4-5,14-15,24,28-48,50,52
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  s_1a7d51b9fc12f4::t_5b9574a2a8cfd0 28,171-180
+apps/desktop/src/renderer/src/components/connections-surface.tsx
+  s_1a7d51b9fc12f4::t_1c482b60093901 66,125-130,221,225-233,429,432-438
+apps/desktop/src/renderer/src/components/provider-picker.test.tsx
+  s_1a7d51b9fc12f4::t_de2fb3ace52ebc 18
+apps/desktop/src/renderer/src/components/register-workspace-dialog.tsx
+  s_1a7d51b9fc12f4::t_d2363296acd76f 28,101-108,120-137
+apps/desktop/src/renderer/src/components/settings-sidebar.tsx
+  s_1a7d51b9fc12f4::t_c53a1ee907ede0 21,104-107
+apps/desktop/src/renderer/src/components/traits-menu.test.tsx
+  s_1a7d51b9fc12f4::t_e7826bd3287156 2-3,14-20,22-31,39,43-44,66,88
+apps/desktop/src/renderer/src/components/workflow-editor.tsx
+  s_1a7d51b9fc12f4::t_43a3bafc02210a 41,100,194-201
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  s_1a7d51b9fc12f4::t_de6e3cd6040ce7 109,111,151-152,154-167,177,188-189,196,210-226,230,252,259
+apps/desktop/src/renderer/src/components/workspace-setting-rows-render.test.tsx
+  s_1a7d51b9fc12f4::t_b26e3e168fdc1f 95
+apps/desktop/src/renderer/src/daemon/atoms.test.ts
+  s_1a7d51b9fc12f4::t_5d5b10dd070a53 1,8,11-13,15,17-23,25-27,29-31
+apps/desktop/src/renderer/src/daemon/process-health.test.ts
+  s_1a7d51b9fc12f4::t_95c6e1ec84d422 2,27-30,32-37,39-43
+apps/desktop/src/renderer/src/daemon/process-health.ts
+  s_1a7d51b9fc12f4::t_280f81c23b3234 7-8,27-30,76,79,81-86
+configs/lint/areas/f-07.ts
+  s_1a7d51b9fc12f4::t_9587e20b0e5cd3 1-25
+oxlint.config.ts
+  s_1a7d51b9fc12f4::t_8c1c3cc2bd10ce 3,173
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "49f87ee3aecbddc21f47248703aa675e5d89ac56",
+  "prompts": {},
+  "sessions": {
+    "s_1a7d51b9fc12f4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90f560f3-7a4e-4243-a63e-5c6f756a441d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
