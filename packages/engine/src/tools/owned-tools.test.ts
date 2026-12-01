@@ -14,7 +14,7 @@ import { TestClock } from "effect/testing";
 import * as Tracer from "effect/Tracer";
 
 import * as RunControl from "../run-control";
-import { editFile, makeOwnedToolSet, readFile, runBash, webFetch, writeFile } from "./owned-tools";
+import { editFile, ownedToolSetOf, readFile, runBash, webFetch, writeFile } from "./owned-tools";
 import { openSandbox } from "./owned-tools-fixtures";
 import { fullProfile } from "./policy";
 import type { WorktreeSandbox } from "./sandbox";
@@ -29,7 +29,7 @@ const makeTools = Effect.fn("owned-tools.test.makeTools")(function* (
   const runPromise = yield* FiberSet.makeRuntimePromise<HttpClient.HttpClient>().pipe(
     Effect.provide(FetchHttpClient.layer),
   );
-  return makeOwnedToolSet(sandbox, runPromise, profile);
+  return ownedToolSetOf(sandbox, runPromise, profile);
 });
 
 interface SpanProbeService {

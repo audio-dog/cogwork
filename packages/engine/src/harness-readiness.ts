@@ -16,7 +16,7 @@ import * as Ref from "effect/Ref";
 import * as Struct from "effect/Struct";
 
 import { ControlStore } from "./control-store";
-import { DaemonEventBus } from "./daemon-event-bus";
+import { DaemonEventBus, DaemonEventInput } from "./daemon-event-bus";
 import {
   Harness,
   type HarnessError,
@@ -164,7 +164,7 @@ export const make = Effect.gen(function* () {
           ),
         )
       : Effect.succeed<ReadonlyArray<HarnessEnablement>>([]);
-    yield* bus.publish({ _tag: "HarnessesChanged", readiness: yield* readiness(settings) });
+    yield* bus.publish(DaemonEventInput.HarnessesChanged({ readiness: yield* readiness(settings) }));
   });
 
   yield* Queue.take(signals).pipe(

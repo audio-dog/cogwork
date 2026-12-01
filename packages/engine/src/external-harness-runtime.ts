@@ -67,7 +67,7 @@ import { runPlanSkillsMiddleware } from "./run-plan-skill-source";
 import {
   type AvailableSubagent,
   type ModelLevels,
-  makeSubagentFeed,
+  openSubagentFeed,
   mergeSubagentFeed,
   modelLevelRunner,
   type SubagentFeed,
@@ -362,7 +362,7 @@ export const externalHarnessRunner = <Adapter extends AnyTextAdapter>(
         resolveExternalLaunch(descriptor, inputs, request).pipe(
           Effect.zipWith(
             Effect.all(
-              { skills: runPlanSkillsMiddleware(request.plan.skills), feed: makeSubagentFeed },
+              { skills: runPlanSkillsMiddleware(request.plan.skills), feed: openSubagentFeed },
               { concurrency: 1 },
             ),
             (launch, projected) => ({ ...launch, ...projected }),

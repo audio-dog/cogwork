@@ -60,11 +60,10 @@ layer(NodeServices.layer)((it) => {
         members.map((member) =>
           RunPlanSubagent.guards.Available(member)
             ? { ...member }
-            : { _tag: member._tag, identity: member.identity, reason: member.reason },
+            : { identity: member.identity, reason: member.reason },
         ),
         [
-          {
-            _tag: "Available",
+          RunPlanSubagent.cases.Available.make({
             identity: "local:user/subagent/griller",
             name: "griller",
             source: griller,
@@ -72,19 +71,16 @@ layer(NodeServices.layer)((it) => {
             tools: ["Read"],
             modelLevel: "deep",
             prompt: "Grill.",
-          },
+          }),
           {
-            _tag: "Unavailable",
             identity: "local:user/subagent/broken",
             reason: "the frontmatter is not valid YAML (BAD_INDENT at line 2)",
           },
           {
-            _tag: "Unavailable",
             identity: "plugin:gh-review/subagent/reviewer",
             reason: "no Subagent file in this Run's Workspace has this identity",
           },
           {
-            _tag: "Unavailable",
             identity: "local:user/subagent/escaped",
             reason: "the file changed to a link after the scan",
           },

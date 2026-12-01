@@ -69,7 +69,7 @@ describe("RunControl", () => {
 
       const cancellation = yield* control.cancel(runId("run-1"), { note: "Wrong approach" });
       assert.strictEqual(cancellation._tag, "Interrupting");
-      if (cancellation._tag !== "Interrupting") return;
+      if (!RunControl.RunCancellation.$is("Interrupting")(cancellation)) return;
 
       yield* cancellation.awaitTermination;
       assert.deepStrictEqual(yield* Deferred.await(released), { note: "Wrong approach" });
@@ -131,12 +131,12 @@ describe("RunControl", () => {
       );
       yield* Deferred.await(replacementStarted);
       yield* Deferred.succeed(finishFirstTeardown, undefined);
-      if (cancellation._tag === "Interrupting") yield* cancellation.awaitTermination;
+      if (RunControl.RunCancellation.$is("Interrupting")(cancellation)) yield* cancellation.awaitTermination;
 
       assert.isUndefined(replacement.pollUnsafe());
       const replacementCancellation = yield* control.cancel(runId("run-1"));
       assert.strictEqual(replacementCancellation._tag, "Interrupting");
-      if (replacementCancellation._tag === "Interrupting") {
+      if (RunControl.RunCancellation.$is("Interrupting")(replacementCancellation)) {
         yield* replacementCancellation.awaitTermination;
         assert.isTrue(yield* Deferred.isDone(replacementCancelled));
       }
