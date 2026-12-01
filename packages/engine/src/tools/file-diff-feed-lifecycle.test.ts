@@ -30,10 +30,10 @@ import {
   startBlockedBatch,
   takeAllCalls,
   testProcessSignal,
+  WatchEvent,
   withExecProbe,
   withHeldListCalls,
   yieldToHost,
-  WatchEvent,
 } from "./file-diff-fixtures";
 import { computeDiff, fileDiffExecDuration } from "./file-diff-git";
 import { writeFile } from "./owned-tools";

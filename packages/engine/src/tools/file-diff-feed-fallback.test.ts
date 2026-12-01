@@ -44,7 +44,7 @@ const WatcherFallbackLog = Schema.Struct({
   annotations: Schema.Struct({ checkout: Schema.String, source: Schema.String }),
 });
 
-type WatcherSignal = FileSystem.WatchEvent | { readonly _tag: "Fail" };
+type WatcherSignal = FileSystem.WatchEvent | Data.TaggedEnum<{ Fail: {} }>;
 const WatcherSignal = Data.taggedEnum<WatcherSignal>();
 
 class WatcherSignals extends Context.Service<WatcherSignals, Queue.Queue<WatcherSignal>>()(

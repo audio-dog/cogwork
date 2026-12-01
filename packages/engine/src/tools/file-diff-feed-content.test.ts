@@ -20,9 +20,9 @@ import {
   openSandbox,
   takeAllCalls,
   testProcessSignal,
+  WatchEvent,
   withExecProbe,
   yieldToHost,
-  WatchEvent,
 } from "./file-diff-fixtures";
 import {
   boundedDiff,

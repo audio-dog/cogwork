@@ -261,8 +261,9 @@ describe("owned tools", { timeout: 30_000 }, () => {
       yield* Deferred.await(started);
 
       const cancellation = yield* control.cancel(runId);
-      assert.strictEqual(cancellation._tag, "Interrupting");
-      if (RunControl.RunCancellation.$is("Interrupting")(cancellation)) yield* cancellation.awaitTermination;
+      if (!RunControl.RunCancellation.$is("Interrupting")(cancellation))
+        return assert.fail("expected Interrupting");
+      yield* cancellation.awaitTermination;
       yield* Effect.yieldNow;
       assert.isTrue(Option.isSome(yield* Deferred.poll(aborted)));
     }).pipe(Effect.provide(RunControl.layer), Effect.scoped),

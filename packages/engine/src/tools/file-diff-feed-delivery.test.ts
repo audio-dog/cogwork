@@ -14,9 +14,9 @@ import {
   fileDiffMaxBytes,
   openSandbox,
   settleDiff,
+  WatchEvent,
   withExecProbe,
   yieldToHost,
-  WatchEvent,
 } from "./file-diff-fixtures";
 import { writeFile } from "./owned-tools";
 import { resolveBaseSha, type WorktreeSandbox } from "./sandbox";

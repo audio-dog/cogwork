@@ -215,10 +215,10 @@ const startBlockedBatch = Effect.fn("file-diff-feed.test.startBlockedBatch")(fun
   return { fiber, terminated, killed };
 });
 
-type UnknownSystemError = ConstructorParameters<typeof PlatformError.SystemError>[0] & {
-  readonly _tag: "Unknown";
-};
-const SystemErrorReason = Data.taggedEnum<UnknownSystemError>();
+type SystemErrorReason = Data.TaggedEnum<{
+  Unknown: Omit<ConstructorParameters<typeof PlatformError.SystemError>[0], "_tag">;
+}>;
+const SystemErrorReason = Data.taggedEnum<SystemErrorReason>();
 
 const watcherFailure = () =>
   PlatformError.systemError(
