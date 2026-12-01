@@ -9,23 +9,23 @@ import { IssueSearchInput, makeIssueSearchTool } from "./issue-search-tool";
 import { makeEmpty } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 
-const workspace: RegisteredWorkspace = {
-  source: "test",
-  contributions: [],
-  config: Schema.decodeSync(WorkspaceConfig)({
+const workspace = () =>
+  Schema.decodeEffect(WorkspaceConfig)({
     id: "cogwork",
     displayName: "cogwork",
     checkoutPath: "/cogwork",
     issueTracker: { type: "github" },
-  }),
-};
+  }).pipe(Effect.map((config): RegisteredWorkspace => ({ source: "test", contributions: [], config })));
 
 it.effect("rejects blank and oversized issue searches", () =>
-  Effect.forEach([" ", "x".repeat(201)], (query) =>
-    Schema.decodeEffect(IssueSearchInput)({ query }).pipe(
-      Effect.result,
-      Effect.map((decoded) => assert.isTrue(Result.isFailure(decoded))),
-    ),
+  Effect.forEach(
+    [" ", "x".repeat(201)],
+    (query) =>
+      Schema.decodeEffect(IssueSearchInput)({ query }).pipe(
+        Effect.result,
+        Effect.map((decoded) => assert.isTrue(Result.isFailure(decoded))),
+      ),
+    { concurrency: 1 },
   ),
 );
 
@@ -56,7 +56,7 @@ it.effect("searches supplied Workspace issue titles", () =>
           ]),
         readProse: () => Effect.succeed({ body: "Create one child per commitment.", comments: [] }),
       },
-      [workspace],
+      [yield* workspace()],
     );
     const execute = tool.execute;
     if (execute === undefined) throw new Error("issue search tool is missing a server executor");
@@ -105,7 +105,7 @@ it.effect("bounds issue reads and returned prose", () =>
             Effect.map(() => ({ body: "x".repeat(5_000), comments: [] })),
           ),
       },
-      [workspace],
+      [yield* workspace()],
     );
     const execute = tool.execute;
     if (execute === undefined) throw new Error("issue search tool is missing a server executor");

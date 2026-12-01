@@ -18,15 +18,16 @@ import {
   ReplayCounts,
   ReplayFixture,
   ReplayReport,
+  ReplaySample,
   type ReplaySpeed,
   replayFixtureEvents,
   replayRunner,
 } from "./replay-harness";
 
-const runId = Schema.decodeSync(RunId);
-const reportVersion = Schema.decodeSync(Schema.Literal(1))(1);
+const runId = (id: string) => RunId.make(id);
+const reportVersion = 1 as const;
 const reportSpeed: ReplaySpeed = "8x";
-const replayHarnessName = Schema.decodeSync(HarnessName)("replay");
+const replayHarnessName = HarnessName.make("replay");
 
 const fixture = ReplayFixture.make({
   version: reportVersion,
@@ -49,8 +50,8 @@ const fixture = ReplayFixture.make({
   ],
 });
 
-const replayRequest = (speed: ReplaySpeed) => ({
-  plan: Schema.decodeSync(RunPlan)({
+const replayRequest = (speed: ReplaySpeed) =>
+  Schema.decodeEffect(RunPlan)({
     id: "run-replay-test",
     operation: "implement",
     harness: { name: replayHarnessName, model: "fixture", options: { speed }, profile: "read-only" },
@@ -89,11 +90,14 @@ const replayRequest = (speed: ReplaySpeed) => ({
       projection: [],
       observation: { generation: 1, observedAtMillis: 1 },
     },
-  }),
-  session: null,
-  access: ungrantedAccess,
-  mcpCredentials: new Map(),
-});
+  }).pipe(
+    Effect.map((plan) => ({
+      plan,
+      session: null,
+      access: ungrantedAccess,
+      mcpCredentials: new Map(),
+    })),
+  );
 
 const counts = (eventsProcessed: number) =>
   ReplayCounts.make({
@@ -111,7 +115,7 @@ const rawReport = (observations: ReadonlyArray<number>, reportCounts = counts(16
   concurrency: 8,
   speed: reportSpeed,
   warmupMillis: Array.from({ length: 10 }, () => 100),
-  samples: observations.map((elapsedMillis) => ({ counts: reportCounts, elapsedMillis })),
+  samples: observations.map((elapsedMillis) => ReplaySample.make({ counts: reportCounts, elapsedMillis })),
 });
 
 const report = (observations: ReadonlyArray<number>, reportCounts = counts(16)) =>
@@ -164,7 +168,7 @@ describe("replay fixture", () => {
       });
       assert.strictEqual((yield* runner.readiness()).operational.status, "ready");
       const fiber = yield* runner
-        .run(replayRequest("2x"))
+        .run(yield* replayRequest("2x"))
         .pipe(Stream.runCollect, Effect.forkChild({ startImmediately: true }));
 
       yield* TestClock.adjust("299 millis");

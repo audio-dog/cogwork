@@ -11,6 +11,7 @@ import f09 from "./configs/lint/areas/f-09.ts";
 import f10 from "./configs/lint/areas/f-10.ts";
 import f11 from "./configs/lint/areas/f-11.ts";
 import f12 from "./configs/lint/areas/f-12.ts";
+import f18 from "./configs/lint/areas/f-18.ts";
 import f19 from "./configs/lint/areas/f-19.ts";
 import f20 from "./configs/lint/areas/f-20.ts";
 import f21 from "./configs/lint/areas/f-21.ts";
@@ -204,6 +205,7 @@ export default defineConfig({
     f10,
     f11,
     f12,
+    f18,
     f19,
     f20,
     f21,

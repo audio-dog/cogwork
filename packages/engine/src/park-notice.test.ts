@@ -34,23 +34,21 @@ const workspace = WorkspaceId.make("cogwork");
 const issue = { _tag: "Issue", workspace, id: WorkItemId.make("#901") } as const satisfies WorkItemRef;
 const operation = { workflow: "implement", operation: "operation" };
 
-const registry = Layer.succeed(
+const registry = Layer.effect(
   WorkspaceRegistry,
-  readOnlyRegistry({
-    workspaces: [
-      {
-        source: "test",
-        contributions: [],
-        config: Schema.decodeSync(WorkspaceConfig)({
-          id: workspace,
-          displayName: "Test workspace",
-          checkoutPath: "/cogwork",
-          issueTracker: { type: "github" },
-        }),
-      },
-    ],
-    failures: [],
-  }),
+  Schema.decodeEffect(WorkspaceConfig)({
+    id: workspace,
+    displayName: "Test workspace",
+    checkoutPath: "/cogwork",
+    issueTracker: { type: "github" },
+  }).pipe(
+    Effect.map((config) =>
+      readOnlyRegistry({
+        workspaces: [{ source: "test", contributions: [], config }],
+        failures: [],
+      }),
+    ),
+  ),
 );
 
 const tracker = (write: Effect.Effect<void>) =>

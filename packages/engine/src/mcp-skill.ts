@@ -58,25 +58,28 @@ export const make = (
   return {
     assemble: Effect.fn("McpSkillAssembler.assemble")(function* (config: WorkspaceConfig) {
       const skills = config.mcpSkills ?? [];
-      return yield* Effect.forEach(skills, (skill) =>
-        resolveBearer(config, skill).pipe(
-          Effect.match({
-            onFailure: (error) =>
-              ({
-                name: skill.name,
-                endpoint: skill.endpoint,
-                bearer: null,
-                unavailableReason: error.message,
-              }) satisfies ResolvedMcpSkill,
-            onSuccess: (bearer) =>
-              ({
-                name: skill.name,
-                endpoint: skill.endpoint,
-                bearer,
-                unavailableReason: null,
-              }) satisfies ResolvedMcpSkill,
-          }),
-        ),
+      return yield* Effect.forEach(
+        skills,
+        (skill) =>
+          resolveBearer(config, skill).pipe(
+            Effect.match({
+              onFailure: (error) =>
+                ({
+                  name: skill.name,
+                  endpoint: skill.endpoint,
+                  bearer: null,
+                  unavailableReason: error.message,
+                }) satisfies ResolvedMcpSkill,
+              onSuccess: (bearer) =>
+                ({
+                  name: skill.name,
+                  endpoint: skill.endpoint,
+                  bearer,
+                  unavailableReason: null,
+                }) satisfies ResolvedMcpSkill,
+            }),
+          ),
+        { concurrency: 1 },
       );
     }),
   };

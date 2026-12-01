@@ -1,4 +1,9 @@
-import { type HarnessName, RunEvent as RunEventSchema, RunId } from "@cogwork/contracts";
+import {
+  HarnessCatalogChoice,
+  type HarnessName,
+  RunEvent as RunEventSchema,
+  RunId,
+} from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import type { ConfigError } from "effect/Config";
 import * as Duration from "effect/Duration";
@@ -28,13 +33,17 @@ const timedMillis = Schema.Array(positiveMillis).check(
   Schema.isBetweenLength(replaySampleMinimum, replaySampleMaximum),
 );
 
-export class ReplayFixture extends Schema.Class<ReplayFixture>("ReplayFixture")({
+export class ReplayFixture extends Schema.Class<ReplayFixture, { readonly brand: unique symbol }>(
+  "ReplayFixture",
+)({
   version: Schema.Literal(1),
   sourceRunId: RunId,
   events: Schema.Array(RunEventSchema).check(Schema.isBetweenLength(1, 1_000_000)),
 }) {}
 
-export class ReplayCounts extends Schema.Class<ReplayCounts>("ReplayCounts")({
+export class ReplayCounts extends Schema.Class<ReplayCounts, { readonly brand: unique symbol }>(
+  "ReplayCounts",
+)({
   eventsProcessed: Schema.Natural,
   sqliteInserts: Schema.Natural,
   ipcFrames: Schema.Natural,
@@ -42,7 +51,9 @@ export class ReplayCounts extends Schema.Class<ReplayCounts>("ReplayCounts")({
   eventBusDrops: Schema.Natural,
 }) {}
 
-export class ReplaySample extends Schema.Class<ReplaySample>("ReplaySample")({
+export class ReplaySample extends Schema.Class<ReplaySample, { readonly brand: unique symbol }>(
+  "ReplaySample",
+)({
   counts: ReplayCounts,
   elapsedMillis: positiveMillis,
 }) {}
@@ -50,7 +61,9 @@ export class ReplaySample extends Schema.Class<ReplaySample>("ReplaySample")({
 export const ReplaySpeed = Schema.Literals(["1x", "2x", "4x", "6x", "8x", "unpaced"]);
 export type ReplaySpeed = typeof ReplaySpeed.Type;
 
-export class ReplayReport extends Schema.Class<ReplayReport>("ReplayReport")({
+export class ReplayReport extends Schema.Class<ReplayReport, { readonly brand: unique symbol }>(
+  "ReplayReport",
+)({
   version: Schema.Literal(1),
   fixture: Schema.String,
   fixtureDigest: Schema.String.check(Schema.isPattern(/^sha256:[0-9a-f]{64}$/)),
@@ -60,10 +73,10 @@ export class ReplayReport extends Schema.Class<ReplayReport>("ReplayReport")({
   samples: Schema.Array(ReplaySample).check(Schema.isBetweenLength(replaySampleMinimum, replaySampleMaximum)),
 }) {}
 
-export class ReplayComparisonError extends Schema.TaggedError<ReplayComparisonError>()(
-  "ReplayComparisonError",
-  { message: Schema.String },
-) {}
+export class ReplayComparisonError extends Schema.TaggedError<
+  ReplayComparisonError,
+  { readonly brand: unique symbol }
+>()("ReplayComparisonError", { message: Schema.String }) {}
 
 const ReplayFixtureJson = Schema.fromJsonString(ReplayFixture);
 const ReplayReportJson = Schema.fromJsonString(ReplayReport);
@@ -71,7 +84,10 @@ const ReplayReportJson = Schema.fromJsonString(ReplayReport);
 export const encodeReplayFixture = Schema.encodeEffect(ReplayFixtureJson);
 export const decodeReplayFixture = Effect.fn("Replay.decodeFixture")(function* (input: unknown) {
   const fixture = yield* Schema.decodeUnknownEffect(ReplayFixtureJson)(input);
-  yield* Effect.forEach(fixture.events, (event) => decodeStoredRunEvent(event.data), { discard: true });
+  yield* Effect.forEach(fixture.events, (event) => decodeStoredRunEvent(event.data), {
+    discard: true,
+    concurrency: 1,
+  });
   return fixture;
 });
 export const encodeReplayReport = Schema.encodeEffect(ReplayReportJson);
@@ -309,20 +325,26 @@ const readReplayFixture = Effect.fn("ReplayHarness.readFixture")(function* (fixt
   const fs = yield* FileSystem.FileSystem;
   const info = yield* fs.stat(fixturePath).pipe(
     Effect.mapError(() => fixtureFailure(`replay fixture cannot be inspected: ${fixturePath}`)),
-    Effect.timeout(fixtureDeadline),
-    Effect.catchTag("TimeoutError", () =>
-      fixtureFailure(`replay fixture inspect timed out after ${fixtureDeadline}: ${fixturePath}`, true),
-    ),
+    Effect.timeoutOrElse({
+      duration: fixtureDeadline,
+      orElse: () =>
+        Effect.fail(
+          fixtureFailure(`replay fixture inspect timed out after ${fixtureDeadline}: ${fixturePath}`, true),
+        ),
+    }),
   );
   if (info.size > fixtureMaxBytes) {
     return yield* fixtureFailure(`replay fixture exceeds ${fixtureMaxBytes} bytes: ${fixturePath}`);
   }
   const encoded = yield* fs.readFileString(fixturePath).pipe(
     Effect.mapError(() => fixtureFailure(`replay fixture could not be read: ${fixturePath}`)),
-    Effect.timeout(fixtureDeadline),
-    Effect.catchTag("TimeoutError", () =>
-      fixtureFailure(`replay fixture read timed out after ${fixtureDeadline}: ${fixturePath}`, true),
-    ),
+    Effect.timeoutOrElse({
+      duration: fixtureDeadline,
+      orElse: () =>
+        Effect.fail(
+          fixtureFailure(`replay fixture read timed out after ${fixtureDeadline}: ${fixturePath}`, true),
+        ),
+    }),
   );
   return yield* decodeReplayFixture(encoded).pipe(
     Effect.mapError(() => fixtureFailure(`replay fixture could not be decoded: ${fixturePath}`)),
@@ -402,7 +424,7 @@ export const replayRunner = Effect.fn("ReplayHarness.runner")(function* (options
           authentication: { mode: "host", reference: "fixture" },
           catalog: {
             models: [
-              {
+              HarnessCatalogChoice.make({
                 value: "fixture",
                 label: "Exported fixture",
                 default: true,
@@ -415,7 +437,7 @@ export const replayRunner = Effect.fn("ReplayHarness.runner")(function* (options
                     defaultValue: "1x",
                   },
                 ],
-              },
+              }),
             ],
           },
           projectedMembers: [],
