@@ -1,0 +1,67 @@
+apps/cli/src/rpc.ts
+  s_3a5e765e1667e0::t_77a0f03a06c1df 32,362
+packages/claude-code/src/harness-environment.test.ts
+  s_3c3e7f71810635::t_1f12fa322f1889 85,100,103,106-107,124,229
+packages/claude-code/src/harness-fixtures.ts
+  s_3c3e7f71810635::t_41c7b3f8f3f61e 241,333
+packages/claude-code/src/harness-native-arguments.ts
+  s_287408123df056::t_f192695c879327 32-41,62,70
+packages/engine/src/daemon-composition-fixtures.ts
+  s_3a5e765e1667e0::t_e41fdadb0d82eb 28,248
+packages/engine/src/daemon-composition-slack-review-fixtures.ts
+  s_3a5e765e1667e0::t_484f084632570b 32,262
+packages/engine/src/external-harness-runtime-mcp.test.ts
+  s_0aba62512f5513::t_450e9e82869196 280,294
+packages/engine/src/run-plan-mcp.test.ts
+  s_3a5e765e1667e0::t_5e81d1f99e48f1 49-54
+packages/engine/src/run-plan-mcp.ts
+  s_3a5e765e1667e0::t_75f252e43e7d6f 19-20,43,48-50,53-59,64,67,80-85,99
+packages/engine/src/run-plan-resolution.ts
+  s_3a5e765e1667e0::t_4e6148d18e2d91 94
+packages/engine/src/run-preparation.test.ts
+  s_3a5e765e1667e0::t_3b6d7f4dfc8315 39,184
+packages/engine/src/run-preparation.ts
+  s_3a5e765e1667e0::t_4fd7b844f31eee 36,111,149
+packages/engine/src/workflow-run.ts
+  s_3a5e765e1667e0::t_2722f0a678ea91 41,84,286,291
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6a6ba384e7142d57f954c8260900da9ba095ce69",
+  "prompts": {},
+  "sessions": {
+    "s_0aba62512f5513": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0d4b54c7-2c01-4f2c-83e0-2a4aa993ddf3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_287408123df056": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "0f62d829-6f7b-4736-af38-77319dfa7e2a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3a5e765e1667e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "52ec0ae3-d133-4af2-a3b6-a170a22120f6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3c3e7f71810635": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "da82afc3-170c-4e89-8a01-568d714655d9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
