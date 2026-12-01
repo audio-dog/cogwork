@@ -1,0 +1,37 @@
+packages/engine/src/tools/file-diff-feed-content.test.ts
+  s_f917c6b82c19ec::t_8a792e7702eb8c 23
+packages/engine/src/tools/file-diff-feed-delivery.test.ts
+  s_f917c6b82c19ec::t_e3f4c4ab9910c2 17
+packages/engine/src/tools/file-diff-feed-fallback.test.ts
+  s_f917c6b82c19ec::t_2e01068ac75e93 47
+packages/engine/src/tools/file-diff-feed-lifecycle.test.ts
+  s_f917c6b82c19ec::t_327a0136cf9455 33
+packages/engine/src/tools/file-diff-fixtures.ts
+  s_f917c6b82c19ec::t_6efddb93edb2ab 218-221
+packages/engine/src/tools/owned-tools.test.ts
+  s_219242797aaec0::t_9f77e7113f5624 264-266
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5cc52e83d949e2fd9830bc15f4ea52b6d032b708",
+  "prompts": {},
+  "sessions": {
+    "s_219242797aaec0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "634acf55-d82f-4fe7-9dd4-6ac38723434e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f917c6b82c19ec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fbc074f5-8fa6-4cc4-8166-582c26a9cc7c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
