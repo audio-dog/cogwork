@@ -1,0 +1,135 @@
+apps/cli/src/harness-commands.test.ts
+  s_f912ecebf8e058::t_5acf6840813a8e 3,34
+apps/desktop/src/renderer/src/components/provider-picker.test.tsx
+  s_f912ecebf8e058::t_b09e76e0bf8625 2,39
+apps/desktop/src/renderer/src/features/harnesses-view.test.ts
+  s_f912ecebf8e058::t_612f6216049e5c 4,97,110-114,123-127,149,163,178,190
+apps/desktop/src/renderer/src/testing/router-links.tsx
+  s_f912ecebf8e058::t_1378d36abb84b5 4
+configs/lint/areas/f-24.ts
+  s_f912ecebf8e058::t_23a9e189ade599 1-21
+oxlint.config.ts
+  s_5345a2487e4e8e::t_d6b63baad30e5d 21,79-80,131
+packages/claude-code/scripts/sync-models.ts
+  s_f912ecebf8e058::t_85709ea894b7be 51,54,90-97,101,108,110
+packages/claude-code/src/harness-fixtures.ts
+  s_f912ecebf8e058::t_769e117a12d240 4,59
+packages/claude-code/src/harness.ts
+  s_f912ecebf8e058::t_18f65f2fdadbd0 1,286
+packages/claude-code/src/models.generated.ts
+  s_f912ecebf8e058::t_d0eb07d447ae98 1,4,53-60,64,71,73
+packages/codex-cli/src/harness-fixtures.ts
+  s_f912ecebf8e058::t_1f3f505fcfa177 7-16,18-21,62-67,131-140,145,150,152,156,165-169,174-177,182-184,187-189,191-192
+packages/codex-cli/src/harness.ts
+  s_f912ecebf8e058::t_f1ab27114fd55e 1,243
+packages/codex-cli/src/model.ts
+  s_f912ecebf8e058::t_7c8bee72e0b9ae 3,12,14-16
+packages/codex-cli/src/models.generated.ts
+  s_f912ecebf8e058::t_a27d488cbb11ea 1-5,39,41-48,53
+packages/cursor-acp/scripts/sync-models.ts
+  s_f912ecebf8e058::t_e41c937d58147e 78,82,96,101
+packages/cursor-acp/src/harness.test.ts
+  s_f912ecebf8e058::t_50dbeba2ab88f7 1-12,96-103,107,109,116,442,447-454,456,460
+packages/cursor-acp/src/harness.ts
+  s_f912ecebf8e058::t_109f4e1ec4c5a2 2-7,338
+packages/cursor-acp/src/model.ts
+  s_f912ecebf8e058::t_212c68a7bd4f78 3,210,215,252,257
+packages/cursor-acp/src/models.generated.ts
+  s_f912ecebf8e058::t_fec02c53b747f0 3,6,29,531,1360
+packages/engine/src/control-store-records.test.ts
+  s_f912ecebf8e058::t_18bf45a5f30f49 2,32-39,41-56,64-79
+packages/engine/src/daemon-composition-slack-review-fixtures.ts
+  s_f912ecebf8e058::t_153482d68c4ad6 193
+packages/engine/src/external-harness-runtime-checkout.test.ts
+  s_f912ecebf8e058::t_025a5895026281 1-8,106,109-110
+packages/engine/src/external-harness-runtime-fixtures.ts
+  s_f912ecebf8e058::t_7c268578a6a47b 1-9,264
+packages/engine/src/external-harness-runtime-mcp.test.ts
+  s_f912ecebf8e058::t_4464a628582d94 1,72,79-80,87-88,95,207,214,257,264
+packages/engine/src/external-harness-runtime.test.ts
+  s_5345a2487e4e8e::t_dede99180f4621 6,303-318,322
+packages/engine/src/github/host.ts
+  s_f912ecebf8e058::t_7de7794dad271a 22,237-240
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_f912ecebf8e058::t_1099ded1481f9a 9,232-240
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_f912ecebf8e058::t_f341b95edea1c1 7,9,13-15,19,22,77
+packages/engine/src/issue-search-tool.test.ts
+  s_f912ecebf8e058::t_ce22ed317279c2 1,57-60,108
+packages/engine/src/issue-tracker.ts
+  s_f912ecebf8e058::t_96a2f7f088c579 5,79-103
+packages/engine/src/linear/host.ts
+  s_f912ecebf8e058::t_dcfd66fa3d8ed9 17,215,217-218
+packages/engine/src/provider-runner.test.ts
+  s_f912ecebf8e058::t_32a1e4dfa3f689 1,137-143
+packages/engine/src/provider-runner.ts
+  s_f912ecebf8e058::t_c7490d2fe11840 1-8,191
+packages/engine/src/run-plan-resolution.ts
+  s_f912ecebf8e058::t_85691c8a8bfbff 10-11,13,15-23,25,134,141-142,144,146,213,216,220,225-227,231,234-236,238-244,260-261,264-265,271,274-275,280-282,293
+packages/engine/src/run-preparation.ts
+  s_f912ecebf8e058::t_18524576a2ac08 9,128-130
+packages/engine/src/slack-work-context.ts
+  s_f912ecebf8e058::t_019ab350e40eaf 1,58,75
+packages/engine/src/testing/engine-test-layer.ts
+  s_f912ecebf8e058::t_2ab3a87cef8178 1,36
+packages/engine/src/tools/errors.ts
+  s_f912ecebf8e058::t_5f6c25548b66be 3-21,25-33
+packages/engine/src/tools/file-diff-feed-content.test.ts
+  s_f912ecebf8e058::t_93f734787a4620 175,198-204,250-252,300-302,356-358
+packages/engine/src/tools/file-diff-feed-delivery.test.ts
+  s_f912ecebf8e058::t_db7a0883da4eeb 52-54,92-94,126-128
+packages/engine/src/tools/file-diff-feed-fallback.test.ts
+  s_f912ecebf8e058::t_e09d78bade7fdd 24,26-27,34,201-203
+packages/engine/src/tools/file-diff-feed-polling.test.ts
+  s_f912ecebf8e058::t_74da4df4f57d9b 1-226
+packages/engine/src/tools/file-diff-feed.ts
+  s_f912ecebf8e058::t_0ab6fe17630be9 22,122-126,140-143
+packages/engine/src/tools/file-diff-fixtures.ts
+  s_f912ecebf8e058::t_b4461cb1da5ad2 13,222-243,246,250-251,271
+packages/engine/src/tools/index.ts
+  s_f912ecebf8e058::t_dd0f14ef9d9993 27
+packages/engine/src/tools/owned-tools-search.test.ts
+  s_f912ecebf8e058::t_1617c34af6fc98 8,10
+packages/engine/src/tools/owned-tools-search.ts
+  s_f912ecebf8e058::t_dc935f4d1814c3 1-496
+packages/engine/src/tools/owned-tools.test.ts
+  s_f912ecebf8e058::t_c47ea6c0f1a9bb 22
+packages/engine/src/tools/owned-tools.ts
+  s_f912ecebf8e058::t_5bf8e146ec21d0 2,9-10
+packages/engine/src/tracker-trigger-source.test.ts
+  s_f912ecebf8e058::t_70c4c08d9c0a88 1-9,28,40,43-60,62,149-171
+packages/engine/src/tracker-trigger-source.ts
+  s_f912ecebf8e058::t_7f273a91f69dc9 16,86
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_f912ecebf8e058::t_ff6713c6add8b3 4,260-261,372-373
+packages/engine/src/workflow-machine-readiness.test.ts
+  s_f912ecebf8e058::t_e1078196b32e77 5,133
+packages/engine/src/workflow-run-run-plan.test.ts
+  s_f912ecebf8e058::t_ab806dc096bedd 5,53,59
+packages/process-diagnostics/src/process-profiler.ts
+  s_f912ecebf8e058::t_c4cfcf55d22c37 24-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "be141ac7d377611b0241860049985a1a7bfde568",
+  "prompts": {},
+  "sessions": {
+    "s_5345a2487e4e8e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cfbbb118-9291-48a4-9992-f7f02c599622",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f912ecebf8e058": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8dfd6d0c-20dd-4ce3-b107-68895468e86f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
