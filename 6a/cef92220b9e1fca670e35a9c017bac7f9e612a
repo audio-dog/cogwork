@@ -1,0 +1,37 @@
+packages/claude-code/src/harness.ts
+  s_f912ecebf8e058::t_26f6871f9eaf6c 396
+packages/codex-cli/src/fixtures/fake-codex.mjs
+  s_f912ecebf8e058::t_85ab19653a64c6 78
+packages/codex-cli/src/harness-configuration.test.ts
+  s_f912ecebf8e058::t_cb8996a3ec2984 120,141
+packages/codex-cli/src/harness-execution.test.ts
+  s_f912ecebf8e058::t_cf357166c13f83 136-138,142,170-172
+packages/codex-cli/src/harness-fixtures.ts
+  s_f912ecebf8e058::t_e8a8e9398ff3ab 308
+packages/codex-cli/src/harness.ts
+  s_f912ecebf8e058::t_6513b580493898 379
+packages/engine/src/external-harness-runtime-launch.ts
+  s_f912ecebf8e058::t_30b38819f1a21b 148,152,156-191,199,204-209,226-227,247-255,261
+packages/engine/src/external-harness-runtime-local-process.ts
+  s_f912ecebf8e058::t_446e1e0265ccf3 11,62-63,69,81-86
+packages/engine/src/external-harness-runtime.test.ts
+  s_f912ecebf8e058::t_b1339362361af3 10,281-334
+packages/engine/src/external-harness-runtime.ts
+  s_f912ecebf8e058::t_56f135ea161091 119,345
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6acef92220b9e1fca670e35a9c017bac7f9e612a",
+  "prompts": {},
+  "sessions": {
+    "s_f912ecebf8e058": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8dfd6d0c-20dd-4ce3-b107-68895468e86f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
