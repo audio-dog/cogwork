@@ -1,0 +1,23 @@
+apps/desktop/src/renderer/src/features/workflow-session.test.tsx
+  s_58449f56e43d3a::t_e033e05e767e3b 3-5,7,9,23-27,32-49,51-164,166-210,212-255
+configs/lint/areas/f-12.ts
+  s_58449f56e43d3a::t_dacccf6dd43e33 1-8
+oxlint.config.ts
+  s_58449f56e43d3a::t_8e5aba3ba3d7bc 4,174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "726297a164cd5ff623735a7de279c76a1604f496",
+  "prompts": {},
+  "sessions": {
+    "s_58449f56e43d3a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a6dd80cd-4638-4e1c-84b4-ca84580eadfd",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
