@@ -1,11 +1,11 @@
-import type {
-  WorkflowAction,
-  WorkflowCatalogEntry,
+import {
+  type WorkflowAction,
+  type WorkflowCatalogEntry,
   WorkflowEdit,
-  WorkflowNodeId,
-  WorkflowOperation,
-  WorkflowTransition,
-  WorkflowTransitionAnswer,
+  type WorkflowNodeId,
+  type WorkflowOperation,
+  type WorkflowTransition,
+  type WorkflowTransitionAnswer,
 } from "@cogwork/contracts";
 import * as Equal from "effect/Equal";
 
@@ -34,7 +34,9 @@ const requiredProfile = (
     : "read-only";
 
 const ensureTransition = (operation: WorkflowOperation, when: Answers): ReadonlyArray<WorkflowEdit> =>
-  transitionAt(operation, when) ? [] : [{ _tag: "AddTransition", operation: operation.id, when }];
+  transitionAt(operation, when)
+    ? []
+    : [WorkflowEdit.cases.AddTransition.make({ operation: operation.id, when })];
 
 /**
  * The permission profile follows the actions: an Operation is `full` exactly when one of its
@@ -51,10 +53,10 @@ const withActions = (
   const profile = requiredProfile([...others, { when, actions, handOff: null }], entries);
   return [
     ...ensureTransition(operation, when),
-    { _tag: "SetTransitionActions", operation: operation.id, when, actions },
+    WorkflowEdit.cases.SetTransitionActions.make({ operation: operation.id, when, actions }),
     ...(profile === operation.permissionProfile
       ? []
-      : [{ _tag: "SetPermissionProfile" as const, operation: operation.id, profile }]),
+      : [WorkflowEdit.cases.SetPermissionProfile.make({ operation: operation.id, profile })]),
   ];
 };
 
@@ -114,6 +116,6 @@ export const outcomeEdits = {
     handOff: WorkflowNodeId | null,
   ): ReadonlyArray<WorkflowEdit> => [
     ...ensureTransition(operation, when),
-    { _tag: "SetTransitionHandOff", operation: operation.id, when, handOff },
+    WorkflowEdit.cases.SetTransitionHandOff.make({ operation: operation.id, when, handOff }),
   ],
 };

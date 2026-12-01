@@ -13,6 +13,7 @@ import {
   type OperationSettingBatch,
   type OperationSettingName,
   type OperationSettingRow,
+  OperationSettingScope,
   OperationSettingUpdate,
   type RunPlanPolicyProfile,
   resolveOperationSetting,
@@ -223,7 +224,7 @@ export const harnessSelectionUpdates = (harness: string | null, model: string | 
 };
 
 const isOverride = (row: OperationSettingRow, workspace: WorkspaceId) =>
-  row.scope._tag === "PrivateWorkspaceOverlay" && row.scope.workspace === workspace;
+  OperationSettingScope.guards.PrivateWorkspaceOverlay(row.scope) && row.scope.workspace === workspace;
 
 const asDisplayValue = (value: ReturnType<typeof resolveOperationSetting>) => {
   if (value === null) return null;

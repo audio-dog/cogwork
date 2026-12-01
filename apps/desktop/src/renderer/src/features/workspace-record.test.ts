@@ -6,6 +6,7 @@ import {
   WorkspaceState,
 } from "@cogwork/contracts";
 import { assert, describe, expect, it } from "@effect/vitest";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
@@ -22,26 +23,28 @@ import {
 
 const decodeDaemonEvent = Schema.decodeUnknownEffect(DaemonEvent);
 const decodeWorkspaceState = Schema.decodeEffect(WorkspaceState);
+const DaemonEventInput = Data.taggedEnum<typeof DaemonEvent.Encoded>();
+const WorkspaceStateInput = Data.taggedEnum<typeof WorkspaceState.Encoded>();
 
 const registered = (id: string, displayName: string) =>
-  decodeDaemonEvent({
-    _tag: "WorkspaceChanged",
-    emittedAtMillis: 0,
-    workspace: {
-      _tag: "Registered",
-      id,
-      displayName,
-      checkoutPath: "/tmp/checkout",
-      issueTracker: "github",
-      record: {
+  decodeDaemonEvent(
+    DaemonEventInput.WorkspaceChanged({
+      emittedAtMillis: 0,
+      workspace: WorkspaceStateInput.Registered({
+        id,
         displayName,
         checkoutPath: "/tmp/checkout",
-        issueTracker: { type: "github" },
-        linearHistory: false,
-      },
-      contributions: [],
-    },
-  }).pipe(Effect.map((event) => applyDaemonEvent(initialBoard, event)));
+        issueTracker: "github",
+        record: {
+          displayName,
+          checkoutPath: "/tmp/checkout",
+          issueTracker: { type: "github" },
+          linearHistory: false,
+        },
+        contributions: [],
+      }),
+    }),
+  ).pipe(Effect.map((event) => applyDaemonEvent(initialBoard, event)));
 
 const id = (value: string) => value as WorkspaceId;
 
@@ -64,37 +67,38 @@ describe("workspaceLabelById", () => {
 describe("workspace record draft", () => {
   it.effect("round-trips every editable registration field", () =>
     Effect.gen(function* () {
-      const state = yield* decodeWorkspaceState({
-        _tag: "Registered",
-        id: "01a05d92-f135-7e4a-b80b-40484b5d9775",
-        displayName: "cogwork",
-        checkoutPath: "/repos/cogwork",
-        issueTracker: "linear",
-        record: {
+      const state = yield* decodeWorkspaceState(
+        WorkspaceStateInput.Registered({
+          id: "01a05d92-f135-7e4a-b80b-40484b5d9775",
           displayName: "cogwork",
           checkoutPath: "/repos/cogwork",
-          issueTracker: {
-            type: "linear",
-            connectionId: "linear/acme",
-            teams: ["ENG"],
-            organization: "acme",
+          issueTracker: "linear",
+          record: {
+            displayName: "cogwork",
+            checkoutPath: "/repos/cogwork",
+            issueTracker: {
+              type: "linear",
+              connectionId: "linear/acme",
+              teams: ["ENG"],
+              organization: "acme",
+            },
+            sourceControl: {
+              type: "github",
+              connectionId: "github/acme",
+              botAllowlist: ["dependabot"],
+            },
+            linearHistory: true,
+            worktrees: {
+              root: "/worktrees",
+              linkPaths: ["config/a,b.json"],
+              setup: ["pnpm install --filter=a,b"],
+            },
+            concurrency: 3,
+            mcpSkills: [],
           },
-          sourceControl: {
-            type: "github",
-            connectionId: "github/acme",
-            botAllowlist: ["dependabot"],
-          },
-          linearHistory: true,
-          worktrees: {
-            root: "/worktrees",
-            linkPaths: ["config/a,b.json"],
-            setup: ["pnpm install --filter=a,b"],
-          },
-          concurrency: 3,
-          mcpSkills: [],
-        },
-        contributions: [],
-      });
+          contributions: [],
+        }),
+      );
 
       const draft = seededDraft(state);
       const update = workspaceUpdateFromDraft(draft);
@@ -121,13 +125,14 @@ describe("workspace record draft", () => {
 
   it.effect("keeps failed workspace records read-only while preserving their checkout path", () =>
     Effect.gen(function* () {
-      const state = yield* decodeWorkspaceState({
-        _tag: "Failed",
-        id: "01a05d92-f135-7e4a-b80b-40484b5d9775",
-        displayName: "cogwork",
-        source: "/repos/cogwork",
-        message: "Workspace input failed",
-      });
+      const state = yield* decodeWorkspaceState(
+        WorkspaceStateInput.Failed({
+          id: "01a05d92-f135-7e4a-b80b-40484b5d9775",
+          displayName: "cogwork",
+          source: "/repos/cogwork",
+          message: "Workspace input failed",
+        }),
+      );
 
       assert.strictEqual(seededDraft(state).checkoutPath, "/repos/cogwork");
       assert.strictEqual(workspaceRecordWritable(state), false);

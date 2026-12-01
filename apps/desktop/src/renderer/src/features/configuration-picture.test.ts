@@ -1,5 +1,7 @@
 import {
   type Board,
+  ContributionSettingDiagnostic,
+  ContributionSettingScope,
   IssueTrackerType,
   LocalContribution,
   WorkspaceId,
@@ -54,7 +56,7 @@ const controlStore = {
   contributionSettings: [
     {
       contribution: { id: "local:repo/mcp/tools", kind: "mcp-server" },
-      scope: { _tag: "PrivateWorkspaceOverlay", workspace },
+      scope: ContributionSettingScope.cases.PrivateWorkspaceOverlay.make({ workspace }),
       enabled: true,
     },
   ],
@@ -153,7 +155,7 @@ describe("configurationPicture", () => {
         ...controlStore,
         contributionSettings: [workspace, other].map((workspaceId, index) => ({
           contribution: { id: userServer.id, kind: "mcp-server" },
-          scope: { _tag: "PrivateWorkspaceOverlay", workspace: workspaceId },
+          scope: ContributionSettingScope.cases.PrivateWorkspaceOverlay.make({ workspace: workspaceId }),
           enabled: index === 1,
         })),
       },
@@ -220,7 +222,7 @@ describe("configurationPicture", () => {
         contributionSettings: [
           {
             contribution: { id: userServer.id, kind: "mcp-server" },
-            scope: { _tag: "PrivateWorkspaceOverlay", workspace },
+            scope: ContributionSettingScope.cases.PrivateWorkspaceOverlay.make({ workspace }),
             enabled: false,
           },
         ],
@@ -274,13 +276,12 @@ describe("configurationPicture", () => {
         contributionSettings: [
           {
             contribution: { id: userServer.id, kind: "mcp-server" },
-            scope: { _tag: "PrivateWorkspaceOverlay", workspace: missing },
+            scope: ContributionSettingScope.cases.PrivateWorkspaceOverlay.make({ workspace: missing }),
             enabled: false,
-            diagnostic: {
-              _tag: "Dangling",
+            diagnostic: ContributionSettingDiagnostic.make({
               source: "Control store",
               detail: "No loaded MCP server has this identity.",
-            },
+            }),
           },
         ],
       },
