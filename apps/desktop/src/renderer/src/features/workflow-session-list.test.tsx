@@ -151,7 +151,9 @@ describe("WorkflowEditor", () => {
     if (!(view instanceof HTMLElement)) throw new Error("Workflow list did not render");
     const transfer = new DataTransfer();
     transfer.items.add(
-      new File([exportWorkflow(workflowDocument)], "local-name.json", { type: "application/json" }),
+      new File([Effect.runSync(exportWorkflow(workflowDocument))], "local-name.json", {
+        type: "application/json",
+      }),
     );
     const drop = new DragEvent("drop", { bubbles: true, cancelable: true });
     Object.defineProperty(drop, "dataTransfer", { value: transfer });

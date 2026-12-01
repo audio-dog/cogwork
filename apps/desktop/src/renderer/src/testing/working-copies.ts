@@ -10,7 +10,7 @@ import { MemoryDaemon, type MemoryDaemonProbe, memoryDaemonLayer } from "./worki
 
 const listNothing: ListWorkflowOptions = () => Effect.succeed([]);
 
-export const openTestWorkingCopies = async (
+export const openTestWorkingCopies = (
   records: ReadonlyArray<WorkflowRecord>,
   listOptions: ListWorkflowOptions = listNothing,
 ) => {
@@ -19,8 +19,7 @@ export const openTestWorkingCopies = async (
   );
   const daemon = <A, E>(use: (probe: MemoryDaemonProbe) => Effect.Effect<A, E>) =>
     runtime.runPromise(Effect.flatMap(MemoryDaemon, use));
-  const client = await runtime.runPromise(
-    makeWorkingCopiesClient(listOptions).pipe(Scope.provide(runtime.scope)),
-  );
-  return { client, daemon, dispose: () => runtime.dispose() };
+  return runtime
+    .runPromise(makeWorkingCopiesClient(listOptions).pipe(Scope.provide(runtime.scope)))
+    .then((client) => ({ client, daemon, dispose: () => runtime.dispose() }));
 };

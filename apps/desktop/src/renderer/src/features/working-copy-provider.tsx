@@ -12,11 +12,16 @@ import * as FiberSet from "effect/FiberSet";
 import * as Layer from "effect/Layer";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
+import * as Schema from "effect/Schema";
 import { createContext, type ReactNode, use } from "react";
 
 import type { ListValues } from "../components/workflow-catalog-menu";
 import { DaemonAtomRpc } from "../daemon/atoms";
-import { boundDaemonCall, layer as workingCopyDaemonLayer } from "../daemon/working-copy-daemon";
+import {
+  boundDaemonCall,
+  type WorkingCopyDaemonError,
+  layer as workingCopyDaemonLayer,
+} from "../daemon/working-copy-daemon";
 import { reportRendererError } from "./report-error";
 import { enableNotificationsWhenOn, useWorkflowSession } from "./workflow-session";
 import {
@@ -35,7 +40,7 @@ export type ListWorkflowOptions = (
   entry: WorkflowCatalogKey,
   parameter: string,
   workspaces: ReadonlyArray<WorkspaceId>,
-) => Effect.Effect<ReadonlyArray<WorkflowOption>, unknown>;
+) => Effect.Effect<ReadonlyArray<WorkflowOption>, WorkingCopyDaemonError>;
 
 export const makeWorkingCopiesClient = Effect.fn("WorkingCopies.client")(function* (
   listOptions: ListWorkflowOptions,
@@ -119,6 +124,8 @@ export function useWorkingCopy() {
   return value;
 }
 
+const isInputInvalid = Schema.is(WorkingCopyInputInvalid);
+
 const reportFailure = (error: unknown) => reportRendererError(error, "workflow working copy");
 
 const reportUnlessRefused = (error: unknown) => {
@@ -149,7 +156,7 @@ function OpenWorkingCopy({
     : { accepted: opened, pending: [], saveStatus: "saved", publishRefusal: null };
   const workflow = viewOf(snapshot, session.catalog, session.machine);
   const keepOnInvalidInput = (read: (workflow: WorkflowRecord) => string) => (error: unknown) => {
-    if (error instanceof WorkingCopyInputInvalid) return read(workflow);
+    if (isInputInvalid(error)) return read(workflow);
     throw error;
   };
   const value: WorkingCopyValue = {
@@ -173,10 +180,10 @@ function OpenWorkingCopy({
       },
     },
     meta: {
-      listValues: async (entry, parameter) =>
-        (await copies.listOptions(entry.key, parameter.id, workspaceIds(workflow, session.machine))).map(
-          (option) => ({ value: option.value, label: option.name }),
-        ),
+      listValues: (entry, parameter) =>
+        copies
+          .listOptions(entry.key, parameter.id, workspaceIds(workflow, session.machine))
+          .then((options) => options.map((option) => ({ value: option.value, label: option.name }))),
     },
   };
   return <WorkingCopyContext value={value}>{children}</WorkingCopyContext>;

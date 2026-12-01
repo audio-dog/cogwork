@@ -1,4 +1,5 @@
 import { type Board, McpSkill, type WorkspaceId, WorkspaceState, WorkspaceUpdate } from "@cogwork/contracts";
+import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
@@ -51,13 +52,13 @@ export const emptyDraft: WorkspaceRecordDraft = {
 };
 
 const joined = (values: readonly string[] | undefined, separator = ", ") => values?.join(separator) ?? "";
-const encodeMcpSkills = Schema.encodeSync(Schema.fromJsonString(Schema.Array(McpSkill)));
+const encodeMcpSkills = Schema.encodeOption(Schema.fromJsonString(Schema.Array(McpSkill)));
 const decodeMcpSkills = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Array(McpSkill)));
 const decodeWorkspaceUpdate = Schema.decodeUnknownOption(WorkspaceUpdate);
 
 export const changedFieldCount = (draft: WorkspaceRecordDraft, against: WorkspaceRecordDraft) =>
   (Object.keys(draft) as ReadonlyArray<keyof WorkspaceRecordDraft>).filter(
-    (key) => JSON.stringify(draft[key]) !== JSON.stringify(against[key]),
+    (key) => !Equal.equals(draft[key], against[key]),
   ).length;
 
 const draftFromRecord = (record: WorkspaceUpdate & { readonly checkoutPath: string }) => {
@@ -85,7 +86,7 @@ const draftFromRecord = (record: WorkspaceUpdate & { readonly checkoutPath: stri
     worktreeSetup: joined(worktrees?.setup, "\n"),
     worktreeReapAfterMillis: worktrees?.reapAfterMillis?.toString() ?? "",
     concurrency: record.concurrency?.toString() ?? "",
-    mcpSkills: encodeMcpSkills(record.mcpSkills ?? []),
+    mcpSkills: Option.getOrElse(encodeMcpSkills(record.mcpSkills ?? []), () => emptyDraft.mcpSkills),
   } satisfies WorkspaceRecordDraft;
 };
 

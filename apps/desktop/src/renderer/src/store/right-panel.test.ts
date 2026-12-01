@@ -1,7 +1,8 @@
 import { RunId, WorkItemId, WorkspaceId } from "@cogwork/contracts";
-import { Schema } from "effect";
+import { assert, beforeEach, describe, expect, it, vi } from "@effect/vitest";
+import * as Effect from "effect/Effect";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import * as Schema from "effect/Schema";
 
 import { rightPanelAtom } from "./right-panel";
 
@@ -15,9 +16,11 @@ vi.stubGlobal("localStorage", {
 const registry = AtomRegistry.make();
 const panel = () => registry.get(rightPanelAtom);
 
-const workspace = Schema.decodeSync(WorkspaceId);
-const workItem = Schema.decodeSync(WorkItemId);
-const runId = Schema.decodeSync(RunId);
+const workspace = WorkspaceId.make;
+const workItem = WorkItemId.make;
+const runId = RunId.make;
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
+const decodeJson = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
 const item = (ws: string, id: string, run?: string) =>
   expect.objectContaining({
     kind: "item" as const,
@@ -37,11 +40,14 @@ const reset = () => {
   registry.reset();
 };
 
-const restore = (persisted: unknown) => {
-  reset();
-  storageEntries.set("right-panel", JSON.stringify({ state: persisted, version: 0 }));
-  return panel();
-};
+const restore = (persisted: unknown) =>
+  encodeJson({ state: persisted, version: 0 }).pipe(
+    Effect.map((text) => {
+      reset();
+      storageEntries.set("right-panel", text);
+      return panel();
+    }),
+  );
 
 describe("right-panel store", () => {
   beforeEach(reset);
@@ -219,100 +225,126 @@ describe("right-panel store", () => {
     expect(state.maximized).toBe(false);
   });
 
-  it("persists assembled surfaces and active tab without panel state or run pins", () => {
-    const { openItem, openTool } = panel();
-    openTool("attention");
-    openItem(workspace("acme"), workItem("#50"), runId("run-1"));
+  it.effect("persists assembled surfaces and active tab without panel state or run pins", () =>
+    Effect.gen(function* () {
+      const { openItem, openTool } = panel();
+      openTool("attention");
+      openItem(workspace("acme"), workItem("#50"), runId("run-1"));
 
-    const persisted = JSON.parse(storageEntries.get("right-panel") ?? "");
+      const persisted = yield* decodeJson(storageEntries.get("right-panel") ?? "");
 
-    expect(persisted).toEqual({
-      state: {
-        surfaces: [
-          { id: "attention", kind: "attention" },
-          {
-            id: "item:acme:#50",
-            kind: "item",
-            workspace: workspace("acme"),
-            workItem: workItem("#50"),
-          },
-        ],
-        active: surfaceIdAt(1),
-      },
-    });
+      assert.deepStrictEqual(persisted, {
+        state: {
+          surfaces: [
+            { id: "attention", kind: "attention" },
+            {
+              id: "item:acme:#50",
+              kind: "item",
+              workspace: workspace("acme"),
+              workItem: workItem("#50"),
+            },
+          ],
+          active: surfaceIdAt(1),
+        },
+      });
 
-    registry.reset();
+      registry.reset();
 
-    const state = panel();
-    expect(state.open).toBe(false);
-    expect(state.maximized).toBe(false);
-    expect(state.surfaces).toEqual([{ id: "attention", kind: "attention" }, item("acme", "#50")]);
-    expect(state.active).toBe("item:acme:#50");
-  });
+      const state = panel();
+      assert.strictEqual(state.open, false);
+      assert.strictEqual(state.maximized, false);
+      assert.deepStrictEqual(state.surfaces, [
+        { id: "attention", kind: "attention" },
+        { id: "item:acme:#50", kind: "item", workspace: workspace("acme"), workItem: workItem("#50") },
+      ]);
+      assert.strictEqual(state.active, "item:acme:#50");
+    }),
+  );
 });
 
 describe("restoring persisted surfaces", () => {
-  it("keeps the surfaces it recognises", () => {
-    const state = restore({
-      surfaces: [
-        { id: "terminal", kind: "terminal" },
-        {
-          id: "file:~/a/SKILL.md",
-          kind: "file",
-          path: "~/a/SKILL.md",
-          title: "SKILL.md",
-        },
-      ],
-      active: "terminal",
-    });
-    expect(state.surfaces.map((surface) => surface.kind)).toEqual(["terminal", "file"]);
-    expect(state.active).toBe("terminal");
-  });
+  it.effect("keeps the surfaces it recognises", () =>
+    Effect.gen(function* () {
+      const state = yield* restore({
+        surfaces: [
+          { id: "terminal", kind: "terminal" },
+          {
+            id: "file:~/a/SKILL.md",
+            kind: "file",
+            path: "~/a/SKILL.md",
+            title: "SKILL.md",
+          },
+        ],
+        active: "terminal",
+      });
+      assert.deepStrictEqual(
+        state.surfaces.map((surface) => surface.kind),
+        ["terminal", "file"],
+      );
+      assert.strictEqual(state.active, "terminal");
+    }),
+  );
 
-  it("canonicalizes a legacy file tab before the same path opens again", () => {
-    const path = "~/a/SKILL.md";
-    const state = restore({
-      surfaces: [
-        {
-          id: "file:plugin:skill-id",
-          kind: "file",
-          path,
-          title: "SKILL.md",
-        },
-        { id: "terminal", kind: "terminal" },
-      ],
-      active: "file:plugin:skill-id",
-    });
+  it.effect("canonicalizes a legacy file tab before the same path opens again", () =>
+    Effect.gen(function* () {
+      const path = "~/a/SKILL.md";
+      const state = yield* restore({
+        surfaces: [
+          {
+            id: "file:plugin:skill-id",
+            kind: "file",
+            path,
+            title: "SKILL.md",
+          },
+          { id: "terminal", kind: "terminal" },
+        ],
+        active: "file:plugin:skill-id",
+      });
 
-    expect(state.surfaces.map((surface) => surface.id)).toEqual([`file:${path}`, "terminal"]);
-    expect(state.active).toBe(`file:${path}`);
+      assert.deepStrictEqual(
+        state.surfaces.map((surface) => surface.id),
+        [`file:${path}`, "terminal"],
+      );
+      assert.strictEqual(state.active, `file:${path}`);
 
-    state.openFile(path, "SKILL.md");
-    expect(panel().surfaces.map((surface) => surface.id)).toEqual([`file:${path}`, "terminal"]);
-  });
+      state.openFile(path, "SKILL.md");
+      assert.deepStrictEqual(
+        panel().surfaces.map((surface) => surface.id),
+        [`file:${path}`, "terminal"],
+      );
+    }),
+  );
 
-  it("drops a surface kind it does not know", () => {
-    const state = restore({ surfaces: [{ id: "wat", kind: "wat" }], active: "wat" });
-    expect(state.surfaces).toEqual([]);
-    expect(state.active).toBeNull();
-  });
+  it.effect("drops a surface kind it does not know", () =>
+    Effect.gen(function* () {
+      const state = yield* restore({ surfaces: [{ id: "wat", kind: "wat" }], active: "wat" });
+      assert.deepStrictEqual(state.surfaces, []);
+      assert.isNull(state.active);
+    }),
+  );
 
-  it("drops a file surface missing its fields", () => {
-    const state = restore({ surfaces: [{ id: "file:x", kind: "file" }], active: "file:x" });
-    expect(state.surfaces).toEqual([]);
-  });
+  it.effect("drops a file surface missing its fields", () =>
+    Effect.gen(function* () {
+      const state = yield* restore({ surfaces: [{ id: "file:x", kind: "file" }], active: "file:x" });
+      assert.deepStrictEqual(state.surfaces, []);
+    }),
+  );
 
-  it("survives surfaces that are not an array", () => {
-    const state = restore({ surfaces: "nope", active: 7 });
-    expect(state.surfaces).toEqual([]);
-    expect(state.active).toBeNull();
-  });
+  it.effect("survives surfaces that are not an array", () =>
+    Effect.gen(function* () {
+      const state = yield* restore({ surfaces: "nope", active: 7 });
+      assert.deepStrictEqual(state.surfaces, []);
+      assert.isNull(state.active);
+    }),
+  );
 
-  it("falls back to the last surface when the active id is stale", () => {
-    const state = restore({
-      surfaces: [{ id: "activity", kind: "activity" }],
-      active: "gone",
-    });
-    expect(state.active).toBe("activity");
-  });
+  it.effect("falls back to the last surface when the active id is stale", () =>
+    Effect.gen(function* () {
+      const state = yield* restore({
+        surfaces: [{ id: "activity", kind: "activity" }],
+        active: "gone",
+      });
+      assert.strictEqual(state.active, "activity");
+    }),
+  );
 });

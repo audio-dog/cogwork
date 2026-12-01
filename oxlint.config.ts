@@ -9,6 +9,7 @@ import f08 from "./configs/lint/areas/f-08.ts";
 import f09 from "./configs/lint/areas/f-09.ts";
 import f11 from "./configs/lint/areas/f-11.ts";
 import f12 from "./configs/lint/areas/f-12.ts";
+import f15 from "./configs/lint/areas/f-15.ts";
 import f20 from "./configs/lint/areas/f-20.ts";
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
 import effect from "./configs/lint/oxlint/effect.ts";
@@ -189,6 +190,7 @@ export default defineConfig({
     f09,
     f11,
     f12,
+    f15,
     f20,
   ],
 });

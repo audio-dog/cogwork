@@ -25,14 +25,15 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 
 import { WorkingCopyDaemon, WorkingCopyDaemonError } from "../daemon/working-copy-daemon";
 
-export class WorkingCopyInputInvalid extends Schema.TaggedError<WorkingCopyInputInvalid>()(
-  "WorkingCopyInputInvalid",
-  { message: Schema.String },
-) {}
+export class WorkingCopyInputInvalid extends Schema.TaggedError<
+  WorkingCopyInputInvalid,
+  { readonly brand: unique symbol }
+>()("WorkingCopyInputInvalid", { message: Schema.String }) {}
 
-export class WorkingCopyNotSaved extends Schema.TaggedError<WorkingCopyNotSaved>()("WorkingCopyNotSaved", {
-  message: Schema.String,
-}) {}
+export class WorkingCopyNotSaved extends Schema.TaggedError<
+  WorkingCopyNotSaved,
+  { readonly brand: unique symbol }
+>()("WorkingCopyNotSaved", { message: Schema.String }) {}
 
 export type WorkingCopyInput = ReadonlyArray<typeof WorkflowEdit.Encoded>;
 
@@ -63,7 +64,7 @@ export interface WorkingCopiesService {
 }
 
 export class WorkingCopies extends Context.Service<WorkingCopies, WorkingCopiesService>()(
-  "@cogwork/desktop/features/working-copy/WorkingCopies",
+  "@cogwork/desktop/renderer/src/features/working-copy/WorkingCopies",
 ) {}
 
 interface PendingEdit {
@@ -105,6 +106,10 @@ const replyDeadline = "2 minutes";
 
 const decodeEdits = Schema.decodeUnknownEffect(WorkflowEditBatch);
 
+const isNotSaved = Schema.is(WorkingCopyNotSaved);
+
+const isDaemonError = Schema.is(WorkingCopyDaemonError);
+
 const withRecord = (state: WorkingCopiesState, record: WorkflowRecord): WorkingCopiesState => {
   const known = state.records.get(record.id);
   if (known && known.workingRevision > record.workingRevision) return state;
@@ -136,8 +141,8 @@ const settledEdit = (
   }));
 
 export const publishRefusalOf = (error: unknown): PublishRefusal | null => {
-  if (error instanceof WorkingCopyNotSaved) return "not-saved";
-  return (error instanceof WorkingCopyDaemonError && error.reason) || null;
+  if (isNotSaved(error)) return "not-saved";
+  return (isDaemonError(error) && error.reason) || null;
 };
 
 const settledPublish = (
@@ -204,7 +209,7 @@ export const make = Effect.gen(function* () {
             })),
           ),
         ),
-        Effect.flatMap((queue) => Effect.map(Semaphore.make(1), (order): Session => ({ queue, order }))),
+        Effect.zipWith(Semaphore.make(1), (queue, order): Session => ({ queue, order })),
       ),
     idleTimeToLive: sessionIdleTimeToLive,
   });
@@ -214,7 +219,9 @@ export const make = Effect.gen(function* () {
     prepare: (reply: Deferred.Deferred<WorkflowRecord, E | WorkingCopyDaemonError>) => Effect.Effect<Job<E>>,
   ) =>
     Effect.scoped(
-      Effect.all([RcMap.get(sessions, id), Deferred.make<WorkflowRecord, E | WorkingCopyDaemonError>()]).pipe(
+      Effect.all([RcMap.get(sessions, id), Deferred.make<WorkflowRecord, E | WorkingCopyDaemonError>()], {
+        concurrency: 1,
+      }).pipe(
         Effect.tap(([session, reply]) =>
           session.order.withPermits(1)(
             prepare(reply).pipe(Effect.flatMap((job) => Queue.offer(session.queue, runJob(job, reply)))),
@@ -242,7 +249,7 @@ export const make = Effect.gen(function* () {
     SubscriptionRef.update(state, (current) => settledPublish(current, id, exit));
 
   const publishSeen = (id: WorkflowId, { accepted, earlier }: SeenWorkingCopy) =>
-    Effect.forEach(earlier, ({ reply }) => Deferred.await(reply)).pipe(
+    Effect.forEach(earlier, ({ reply }) => Deferred.await(reply), { concurrency: 1 }).pipe(
       Effect.mapError(() => new WorkingCopyNotSaved({ message: "An earlier edit was not saved" })),
       Effect.flatMap((replies) =>
         accepted ? daemon.publish(id, seenRevisionOf(accepted, replies)) : Effect.fail(notLoaded(id)),
