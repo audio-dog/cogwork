@@ -6,6 +6,8 @@ import {
   initialBoard,
   ReadModelItem,
   RunId,
+  RunSummary,
+  SchedulerStats,
   WorkItemId,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -209,8 +211,10 @@ describe("stepWatch", () => {
 });
 
 const decodeDaemonEvent = Schema.decodeUnknownEffect(DaemonEvent);
-const daemonEvent = (tag: DaemonEvent["_tag"], fields: Record<string, unknown>) =>
-  decodeDaemonEvent({ ...fields, _tag: tag, emittedAtMillis: 0 });
+const daemonEvent = <Tag extends DaemonEvent["_tag"]>(
+  tag: Tag,
+  fields: Omit<Extract<typeof DaemonEvent.Encoded, { readonly _tag: Tag }>, "_tag" | "emittedAtMillis">,
+) => decodeDaemonEvent({ ...fields, _tag: tag, emittedAtMillis: 0 });
 const ItemInput = Data.taggedEnum<typeof ReadModelItem.Encoded>();
 
 const foldBoard = (events: ReadonlyArray<ReturnType<typeof daemonEvent>>) =>
@@ -248,7 +252,7 @@ const runningRun = {
   startedAtMillis: 0,
   endedAtMillis: null,
   eventCount: 3,
-};
+} satisfies typeof RunSummary.Encoded;
 
 const schedulerStats = {
   scheduling: "running",
@@ -258,7 +262,7 @@ const schedulerStats = {
   dailyBudgetUsed: 2,
   dailyBudgetLimit: 10,
   perWorkspace: [{ id: "acme", inFlight: 1, limit: 3 }],
-};
+} satisfies typeof SchedulerStats.Encoded;
 
 describe("renderBoard", () => {
   it.effect("renders scheduler, items grouped by workspace, and running runs", () =>
@@ -291,7 +295,7 @@ describe("renderBoard", () => {
         ...runningRun,
         status: "interrupted",
         endedAtMillis: 1,
-      };
+      } satisfies typeof RunSummary.Encoded;
       const board = yield* foldBoard([
         daemonEvent("RunChanged", { run: runningRun }),
         daemonEvent("RunChanged", { run: interrupted }),

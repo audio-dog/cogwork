@@ -1,12 +1,15 @@
 import { Button } from "@cogwork/ui/components/button";
 import { Switch } from "@cogwork/ui/components/switch";
 import { createFileRoute } from "@tanstack/react-router";
+import * as Data from "effect/Data";
 import { useState } from "react";
 
 import type { ProcessProfileCapture } from "../../../../shared/ipc";
 import { SettingRow, SettingsSection, SubSectionCard } from "../../components/settings-parts";
 import { settingEntry } from "../../features/settings-catalog";
 import { useWindowPreferences } from "../../features/use-window-preferences";
+
+const ProfileCapture = Data.taggedEnum<ProcessProfileCapture>();
 
 function ProcessCaptureControls() {
   const { preferences } = useWindowPreferences();
@@ -32,17 +35,32 @@ function ProcessCaptureControls() {
         variant="outline"
         size="sm"
         disabled={disabled}
-        onClick={capture({ _tag: "DaemonHeapSnapshot" })}
+        onClick={capture(ProfileCapture.DaemonHeapSnapshot())}
       >
         Daemon heap
       </Button>
-      <Button variant="outline" size="sm" disabled={disabled} onClick={capture({ _tag: "DaemonCpuProfile" })}>
+      <Button
+        variant="outline"
+        size="sm"
+        disabled={disabled}
+        onClick={capture(ProfileCapture.DaemonCpuProfile())}
+      >
         Daemon CPU
       </Button>
-      <Button variant="outline" size="sm" disabled={disabled} onClick={capture({ _tag: "MainHeapSnapshot" })}>
+      <Button
+        variant="outline"
+        size="sm"
+        disabled={disabled}
+        onClick={capture(ProfileCapture.MainHeapSnapshot())}
+      >
         Main heap
       </Button>
-      <Button variant="outline" size="sm" disabled={disabled} onClick={capture({ _tag: "MainCpuProfile" })}>
+      <Button
+        variant="outline"
+        size="sm"
+        disabled={disabled}
+        onClick={capture(ProfileCapture.MainCpuProfile())}
+      >
         Main CPU
       </Button>
     </div>

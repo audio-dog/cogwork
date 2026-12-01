@@ -1,6 +1,8 @@
 import { WorkItemRef } from "@cogwork/contracts";
 import { useAtomRefresh, useAtomSet, useAtomValue } from "@effect/atom-react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import * as Predicate from "effect/Predicate";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { Attention } from "../../components/attention-board";
 import { type AttentionLayout, isAttentionLayout } from "../../components/attention-board-context";
@@ -46,8 +48,8 @@ function AttentionRoute() {
   const { state } = useWorkflowSession();
   const notificationStatus = useDesktopNotificationStatus();
   const openItem = useRightPanelStore((panel) => panel.openItem);
-  const attention = attentionResult._tag === "Success" ? attentionResult.value : null;
-  const notifications = notificationsResult._tag === "Success" ? notificationsResult.value : [];
+  const attention = AsyncResult.isSuccess(attentionResult) ? attentionResult.value : null;
+  const notifications = AsyncResult.isSuccess(notificationsResult) ? notificationsResult.value : [];
   if (!attention || !state.catalog) return null;
   const updateSearch = (next: Partial<AttentionSearch>) =>
     navigate({ search: (current) => ({ ...current, ...next }), replace: true });
@@ -78,7 +80,9 @@ function AttentionRoute() {
         if (WorkItemRef.guards.Issue(item)) openItem(item.workspace, item.id);
       }}
       onRefresh={refresh}
-      notificationFailure={notificationStatus._tag === "failed" ? notificationStatus.message : null}
+      notificationFailure={
+        Predicate.isTagged(notificationStatus, "failed") ? notificationStatus.message : null
+      }
       onOpenNotificationSettings={() => {
         void window.cogwork.notifications.openSettings();
       }}

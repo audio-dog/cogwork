@@ -1,10 +1,11 @@
-import type {
-  MachineReadiness,
-  WorkflowCatalogKey,
-  WorkflowId,
-  WorkflowOption,
-  WorkflowRecord,
-  WorkspaceId,
+import {
+  type MachineReadiness,
+  type WorkflowCatalogKey,
+  type WorkflowId,
+  type WorkflowOption,
+  type WorkflowRecord,
+  WorkflowWorkspaceSelection,
+  type WorkspaceId,
 } from "@cogwork/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import * as Effect from "effect/Effect";
@@ -134,7 +135,7 @@ const reportUnlessRefused = (error: unknown) => {
 };
 
 const workspaceIds = (workflow: WorkflowRecord, machine: MachineReadiness | null) =>
-  workflow.workingCopy.workspaces._tag === "Listed"
+  WorkflowWorkspaceSelection.guards.Listed(workflow.workingCopy.workspaces)
     ? workflow.workingCopy.workspaces.workspaces
     : (machine?.workspaces.map(({ id }) => id) ?? []);
 
