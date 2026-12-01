@@ -1,7 +1,6 @@
 import { ContextFs, Git, Worktree, WorktreeFs } from "@cogwork/engine";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
-import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -60,17 +59,16 @@ export const gitLayer = Layer.effect(
       const fail = (message: string) => new Git.GitError({ command, message, retryable: true });
       return capture(ChildProcess.make("git", [...args], { cwd })).pipe(
         Effect.mapError((cause) => fail(describe(cause))),
-        Effect.timeout(gitCommandDeadline),
-        Effect.catchTag(
-          "TimeoutError",
-          () =>
+        Effect.timeoutOrElse({
+          duration: gitCommandDeadline,
+          orElse: () =>
             new Git.GitError({
               command,
               message: timeoutMessage(command, gitCommandDeadline),
               reason: "timeout",
               retryable: true,
             }),
-        ),
+        }),
         Effect.flatMap((result) =>
           successfulExitCodes.includes(result.exitCode)
             ? Effect.succeed(result.stdout)
@@ -110,7 +108,9 @@ export const gitLayer = Layer.effect(
       readGitPathWith(worktreePath, statePath, (resolved) => fs.readFileString(resolved), "");
 
     const operationIdentity = (worktreePath: string, identityPaths: ReadonlyArray<string>) =>
-      Effect.forEach(identityPaths, (identityPath) => readGitPath(worktreePath, identityPath)).pipe(
+      Effect.forEach(identityPaths, (identityPath) => readGitPath(worktreePath, identityPath), {
+        concurrency: 1,
+      }).pipe(
         Effect.map((contents) =>
           contents.flatMap((content) => content.split(/\s+/).filter(Boolean)).join(","),
         ),
@@ -187,7 +187,7 @@ export const gitLayer = Layer.effect(
       yield* Effect.forEach(
         missingTrackingRefs,
         ([trackingRef, objectId]) => runGit(repoPath, ["update-ref", "-d", trackingRef, objectId]),
-        { discard: true },
+        { discard: true, concurrency: 1 },
       ).pipe(Effect.ignore);
       return missingBranches;
     });
@@ -220,7 +220,7 @@ export const gitLayer = Layer.effect(
       }),
       remoteBranchExists: (repoPath, remote, branch) =>
         runGit(repoPath, ["rev-parse", "--verify", "--quiet", `refs/remotes/${remote}/${branch}`]).pipe(
-          Effect.map(() => true),
+          Effect.as(true),
           Effect.catchIf(
             (error) => error.reason !== "timeout",
             () => Effect.succeed(false),
@@ -272,9 +272,7 @@ export const gitLayer = Layer.effect(
       recordOperation,
       rebase: (worktreePath, remote, branch) =>
         runGit(worktreePath, ["rebase", `${remote}/${branch}`, branch]).pipe(
-          Effect.onExit((exit) =>
-            Exit.isSuccess(exit) ? Effect.void : Effect.ignore(runGit(worktreePath, ["rebase", "--abort"])),
-          ),
+          Effect.onError(() => Effect.ignore(runGit(worktreePath, ["rebase", "--abort"]))),
           Effect.asVoid,
         ),
       remoteUrl: (repoPath, remote) =>
@@ -335,7 +333,7 @@ export const worktreeFsLayer = Layer.effect(
             Effect.mapError(fail(`link ${linkPath}`)),
           ),
       removeDebris: (root, target) =>
-        Effect.all([fs.realPath(root), fs.realPath(path.dirname(target))]).pipe(
+        Effect.all([fs.realPath(root), fs.realPath(path.dirname(target))], { concurrency: 1 }).pipe(
           Effect.mapError(fail(`resolve ${target}`)),
           Effect.flatMap(([realRoot, realParent]) => {
             if (!isWithinRoot(realRoot, realParent)) {
@@ -355,10 +353,12 @@ export const worktreeFsLayer = Layer.effect(
                   fs.stat(quarantine).pipe(
                     Effect.flatMap((info) =>
                       info.type === "Directory"
-                        ? fs.stat(gitEntry).pipe(
-                            Effect.map(() => true),
-                            Effect.catch(recoverNotFound(false, fail(`stat ${gitEntry}`))),
-                          )
+                        ? fs
+                            .stat(gitEntry)
+                            .pipe(
+                              Effect.as(true),
+                              Effect.catch(recoverNotFound(false, fail(`stat ${gitEntry}`))),
+                            )
                         : Effect.succeed(false),
                     ),
                     Effect.onError(() => fs.rename(quarantine, resolvedTarget).pipe(Effect.ignore)),
@@ -366,8 +366,8 @@ export const worktreeFsLayer = Layer.effect(
                 ),
                 Effect.flatMap((containsGitEntry) =>
                   containsGitEntry
-                    ? fs.rename(quarantine, resolvedTarget).pipe(Effect.map(() => false))
-                    : fs.remove(quarantine, { recursive: true }).pipe(Effect.map(() => true)),
+                    ? fs.rename(quarantine, resolvedTarget).pipe(Effect.as(false))
+                    : fs.remove(quarantine, { recursive: true }).pipe(Effect.as(true)),
                 ),
                 Effect.mapError(fail(`remove debris ${target}`)),
               ),
@@ -384,16 +384,15 @@ export const worktreeFsLayer = Layer.effect(
           }),
         ).pipe(
           Effect.mapError(fail(command)),
-          Effect.timeout(setupCommandDeadline),
-          Effect.catchTag(
-            "TimeoutError",
-            () =>
+          Effect.timeoutOrElse({
+            duration: setupCommandDeadline,
+            orElse: () =>
               new WorktreeFs.WorktreeFsError({
                 operation: command,
                 message: timeoutMessage(command, setupCommandDeadline),
                 retryable: true,
               }),
-          ),
+          }),
           Effect.flatMap((result) =>
             result.exitCode === 0
               ? Effect.void

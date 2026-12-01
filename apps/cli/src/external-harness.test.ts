@@ -3,13 +3,12 @@ import { Harness } from "@cogwork/engine";
 import { assert, describe, layer } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
 
 import { harnessRunners } from "./rpc";
 
 const externalProfiles = [
   {
-    name: Schema.decodeSync(HarnessName)("claude"),
+    name: HarnessName.make("claude"),
     session: { affinity: "sandbox-lineage", fork: true, humanAttach: false },
     structuredOutput: "native",
     policyFidelity: { commands: "profile-only", network: "exact" },
@@ -19,7 +18,7 @@ const externalProfiles = [
     takeover: true,
   },
   {
-    name: Schema.decodeSync(HarnessName)("codex"),
+    name: HarnessName.make("codex"),
     session: { affinity: "runtime-host", fork: false, humanAttach: "codex-cli" },
     structuredOutput: "native",
     policyFidelity: { commands: "none", network: "profile-only" },
@@ -29,7 +28,7 @@ const externalProfiles = [
     takeover: true,
   },
   {
-    name: Schema.decodeSync(HarnessName)("cursor"),
+    name: HarnessName.make("cursor"),
     session: { affinity: "runtime-host", fork: false, humanAttach: false },
     structuredOutput: "prompt-and-parse",
     policyFidelity: { commands: "none", network: "none" },

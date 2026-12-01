@@ -126,7 +126,10 @@ const applySchemaStatements = Effect.fn("TelemetryStore.applySchemaStatements")(
   const schemaChanges = statements.filter((statement) => !foreignKeysPragma.test(statement));
   const disablesForeignKeys = statements.some((statement) => /foreign_keys\s*=\s*OFF/i.test(statement));
   const applyChanges = sqlClient.withTransaction(
-    Effect.forEach(schemaChanges, (statement) => sqlClient.unsafe(statement), { discard: true }),
+    Effect.forEach(schemaChanges, (statement) => sqlClient.unsafe(statement), {
+      discard: true,
+      concurrency: 1,
+    }),
   );
   if (!disablesForeignKeys) return yield* applyChanges;
   yield* sqlClient.unsafe("PRAGMA foreign_keys = OFF");
@@ -334,7 +337,7 @@ const makeStore = Effect.fn("TelemetryStore.make")(function* (options: LocalTele
         Effect.forEach(
           chunksOf(rows, spanInsertChunkSize),
           (chunk) => tx.insert(spanTable).values(chunk).run(),
-          { discard: true },
+          { discard: true, concurrency: 1 },
         ),
       );
     },
@@ -348,7 +351,7 @@ const makeStore = Effect.fn("TelemetryStore.make")(function* (options: LocalTele
         Effect.forEach(
           chunksOf(metrics, metricInsertChunkSize),
           (chunk) => tx.insert(metricTable).values(chunk).run(),
-          { discard: true },
+          { discard: true, concurrency: 1 },
         ),
       );
     },

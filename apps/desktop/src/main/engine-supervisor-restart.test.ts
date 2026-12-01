@@ -1,54 +1,47 @@
-import { describe, expect, it, vi } from "@effect/vitest";
-import { Effect, ManagedRuntime, Stream, SubscriptionRef } from "effect";
+import { assert, describe, it, vi } from "@effect/vitest";
+import { Deferred, Effect, Fiber, Stream, SubscriptionRef } from "effect";
 
 import type { EngineStatus } from "../shared/ipc";
-import type { EngineSupervisor, EngineSupervisorService } from "./engine-supervisor";
+import { EngineSupervisor, type EngineSupervisorService } from "./engine-supervisor";
 import {
   collectStatuses,
   crashChild,
-  currentStatus,
   FakeChild,
   options,
   type SpawnChild,
-  withSupervisor,
+  supervisorTestLayer,
   yieldUntil,
 } from "./engine-supervisor-fixtures";
 
-const awaitStatus = (
-  runtime: ManagedRuntime.ManagedRuntime<EngineSupervisor, never>,
-  supervisor: EngineSupervisorService,
-  expected: EngineStatus,
-) =>
-  runtime.runPromise(
-    SubscriptionRef.changes(supervisor.status).pipe(
-      Stream.filter((status) => status === expected),
-      Stream.take(1),
-      Stream.runDrain,
-    ),
+const awaitStatus = (supervisor: EngineSupervisorService, expected: EngineStatus) =>
+  SubscriptionRef.changes(supervisor.status).pipe(
+    Stream.filter((status) => status === expected),
+    Stream.take(1),
+    Stream.runDrain,
+    Effect.forkChild({ startImmediately: true }),
   );
 
 describe("EngineSupervisor", () => {
-  it("never reports running after the child exits", async () => {
+  it.live("never reports running after the child exits", () => {
     const child = new FakeChild();
-    const reachable = Promise.withResolvers<void>();
+    const reachable = Deferred.makeUnsafe<void>();
+    const supervisorOptions = options({
+      spawn: () => child,
+      maxRestarts: 0,
+      awaitReachable: () => Deferred.await(reachable),
+    });
 
-    await withSupervisor(
-      options({
-        spawn: () => child,
-        maxRestarts: 0,
-        awaitReachable: () => Effect.promise(() => reachable.promise),
-      }),
-      async (runtime, supervisor) => {
-        const statuses = collectStatuses(runtime, supervisor, 3);
-        await runtime.runPromise(supervisor.start);
-        crashChild(child);
+    return Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      const statuses = yield* collectStatuses(supervisor, 3);
+      yield* supervisor.start;
+      crashChild(child);
 
-        expect(await statuses).toEqual(["stopped", "starting", "failed"]);
-      },
-    );
+      assert.deepStrictEqual(yield* Fiber.join(statuses), ["stopped", "starting", "failed"]);
+    }).pipe(Effect.provide(supervisorTestLayer(supervisorOptions)));
   });
 
-  it("restarts unexpected exits up to the schedule budget", async () => {
+  it.live("restarts unexpected exits up to the schedule budget", () => {
     const children: FakeChild[] = [];
     const spawn = vi.fn<SpawnChild>(() => {
       const child = new FakeChild();
@@ -56,18 +49,19 @@ describe("EngineSupervisor", () => {
       return child;
     });
 
-    await withSupervisor(options({ spawn, maxRestarts: 2 }), async (runtime, supervisor) => {
-      const failed = awaitStatus(runtime, supervisor, "failed");
-      await runtime.runPromise(supervisor.start);
+    return Effect.gen(function* () {
+      const supervisor = yield* EngineSupervisor;
+      const failed = yield* awaitStatus(supervisor, "failed");
+      yield* supervisor.start;
       if (children[0]) crashChild(children[0]);
-      await yieldUntil(runtime, () => children.length === 2);
+      yield* yieldUntil(() => children.length === 2);
       if (children[1]) crashChild(children[1]);
-      await yieldUntil(runtime, () => children.length === 3);
+      yield* yieldUntil(() => children.length === 3);
       if (children[2]) crashChild(children[2]);
-      await failed;
+      yield* Fiber.join(failed);
 
-      expect(spawn).toHaveBeenCalledTimes(3);
-      expect(await currentStatus(runtime, supervisor)).toBe("failed");
-    });
+      assert.lengthOf(spawn.mock.calls, 3);
+      assert.strictEqual(yield* SubscriptionRef.get(supervisor.status), "failed");
+    }).pipe(Effect.provide(supervisorTestLayer(options({ spawn, maxRestarts: 2 }))));
   });
 });

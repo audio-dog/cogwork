@@ -45,7 +45,7 @@ Do not retry indiscriminately. An `auth` or `invalid` failure returns the same a
 
 The deadline lives at the port that owns the boundary, not sprinkled at call sites. One bound in the port covers every caller.
 
-`Effect.timeout` interrupts the work and fails with `Cause.TimeoutError`. Convert it to the port's tagged error at the boundary, the same way schema errors are converted in the control-flow pattern.
+`Effect.timeout` interrupts the work and fails with `Cause.TimeoutError`. Convert it to the port's tagged error at the boundary, the same way schema errors are converted in the control-flow pattern. `Effect.timeoutOrElse` does both in one step.
 
 ```ts
 const gitCommandDeadline = "5 minutes";
@@ -54,14 +54,15 @@ const runGit = (cwd: string, args: ReadonlyArray<string>) => {
   const command = `git ${args.join(" ")}`;
   return capture(ChildProcess.make("git", [...args], { cwd })).pipe(
     Effect.mapError((cause) => fail(describe(cause))),
-    Effect.timeout(gitCommandDeadline),
-    Effect.catchTag("TimeoutError", () =>
-      new Git.GitError({
-        command,
-        message: timeoutMessage(command, gitCommandDeadline),
-        reason: "timeout",
-      }),
-    ),
+    Effect.timeoutOrElse({
+      duration: gitCommandDeadline,
+      orElse: () =>
+        new Git.GitError({
+          command,
+          message: timeoutMessage(command, gitCommandDeadline),
+          reason: "timeout",
+        }),
+    }),
     // exit-code and stderr handling follow
   );
 };

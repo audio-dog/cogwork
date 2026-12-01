@@ -59,8 +59,10 @@ const withReplayFileDeadline = <A, E, R>(
 ) =>
   effect.pipe(
     Effect.mapError(failure),
-    Effect.timeout(replayFileDeadline),
-    Effect.catchTag("TimeoutError", () => replayFileFailure(timeoutMessage)),
+    Effect.timeoutOrElse({
+      duration: replayFileDeadline,
+      orElse: () => replayFileFailure(timeoutMessage),
+    }),
   );
 
 const readBoundedFile = Effect.fn("replay.readBoundedFile")(function* (
@@ -131,7 +133,9 @@ export const compareReplayFiles = Effect.fn("replay.compare")(function* (options
   readonly base: string;
   readonly head: string;
 }) {
-  const [base, head] = yield* Effect.all([readReport(options.base), readReport(options.head)]);
+  const [base, head] = yield* Effect.all([readReport(options.base), readReport(options.head)], {
+    concurrency: 1,
+  });
   const comparison = yield* Replay.compareReplayReports(base, head);
   yield* Console.log(Replay.formatReplayComparison(comparison));
 });

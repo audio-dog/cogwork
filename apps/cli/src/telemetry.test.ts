@@ -98,9 +98,8 @@ describe("telemetryLayer", () => {
         const server = yield* HttpServer.HttpServer;
         const endpoint = yield* collectorEndpoint(server.address);
         const tracesEndpoint = `${endpoint}/custom/traces`;
-        yield* Effect.all([Effect.logInfo("telemetry test"), Metric.update(requests, 1)], {
-          discard: true,
-        }).pipe(
+        yield* Effect.logInfo("telemetry test").pipe(
+          Effect.andThen(Metric.update(requests, 1)),
           Effect.withSpan("telemetry test"),
           Effect.provide(
             telemetryLayer({
@@ -142,7 +141,7 @@ describe("local telemetry", () => {
           ),
           Metric.update(localRequests, 1),
         ],
-        { discard: true },
+        { discard: true, concurrency: 1 },
       ).pipe(Effect.provide(localLayer(storePath)), Effect.scoped);
 
       assert.deepEqual(

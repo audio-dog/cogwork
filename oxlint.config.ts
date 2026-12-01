@@ -1,6 +1,8 @@
 import { defineConfig } from "oxlint";
 
+import f01 from "./configs/lint/areas/f-01.ts";
 import f02 from "./configs/lint/areas/f-02.ts";
+import f03 from "./configs/lint/areas/f-03.ts";
 import f07 from "./configs/lint/areas/f-07.ts";
 import f09 from "./configs/lint/areas/f-09.ts";
 import f20 from "./configs/lint/areas/f-20.ts";
@@ -172,7 +174,9 @@ export default defineConfig({
         "vitest/no-disabled-tests": "error",
       },
     },
+    f01,
     f02,
+    f03,
     f07,
     f09,
     f20,
