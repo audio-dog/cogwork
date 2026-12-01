@@ -68,7 +68,10 @@ export interface HarnessExecution {
 
 export type HarnessCatalogChoice = ContractHarnessCatalogChoice;
 
-export type HarnessCatalogOptions = Omit<ContractHarnessOptionCatalog, "policyProfiles" | "provenance">;
+export type HarnessCatalogOptions = Omit<
+  ContractHarnessOptionCatalog,
+  "policyProfiles" | "provenance" | "brand"
+>;
 
 export type HarnessOptionCatalog = ContractHarnessOptionCatalog;
 

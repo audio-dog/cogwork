@@ -162,23 +162,23 @@ export const ContributionSettingRow = Schema.Struct({
 });
 export type ContributionSettingRow = typeof ContributionSettingRow.Type;
 
-export class ContributionSettingRefused extends Schema.TaggedError<ContributionSettingRefused>()(
-  "ContributionSettingRefused",
-  {
-    contribution: TrimmedNonEmptyString,
-    source: TrimmedNonEmptyString,
-    reason: TrimmedNonEmptyString,
-  },
-) {}
+export class ContributionSettingRefused extends Schema.TaggedError<
+  ContributionSettingRefused,
+  { readonly brand: unique symbol }
+>()("ContributionSettingRefused", {
+  contribution: TrimmedNonEmptyString,
+  source: TrimmedNonEmptyString,
+  reason: TrimmedNonEmptyString,
+}) {}
 
-export class OperationSettingRefused extends Schema.TaggedError<OperationSettingRefused>()(
-  "OperationSettingRefused",
-  {
-    setting: OperationSettingName,
-    source: TrimmedNonEmptyString,
-    reason: TrimmedNonEmptyString,
-  },
-) {}
+export class OperationSettingRefused extends Schema.TaggedError<
+  OperationSettingRefused,
+  { readonly brand: unique symbol }
+>()("OperationSettingRefused", {
+  setting: OperationSettingName,
+  source: TrimmedNonEmptyString,
+  reason: TrimmedNonEmptyString,
+}) {}
 
 export const ResolutionOperator = Schema.Literals(["override-scalar", "union-values"]);
 export type ResolutionOperator = typeof ResolutionOperator.Type;

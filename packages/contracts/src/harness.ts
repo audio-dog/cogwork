@@ -5,7 +5,9 @@ import * as Schema from "effect/Schema";
 import { HarnessName, TrimmedNonEmptyString } from "./base-schemas";
 import { ModelOptionSelections, RunPlanPolicyProfile } from "./settings";
 
-export class HarnessEnablement extends Schema.Class<HarnessEnablement>("HarnessEnablement")({
+export class HarnessEnablement extends Schema.Class<HarnessEnablement, { readonly brand: unique symbol }>(
+  "HarnessEnablement",
+)({
   harness: HarnessName,
   enabled: Schema.Boolean,
 }) {}
@@ -13,12 +15,17 @@ export class HarnessEnablement extends Schema.Class<HarnessEnablement>("HarnessE
 export const harnessEnabled = (settings: ReadonlyArray<HarnessEnablement>, harness: HarnessName) =>
   settings.find((setting) => setting.harness === harness)?.enabled ?? true;
 
-export class HarnessNotRegistered extends Schema.TaggedError<HarnessNotRegistered>()("HarnessNotRegistered", {
+export class HarnessNotRegistered extends Schema.TaggedError<
+  HarnessNotRegistered,
+  { readonly brand: unique symbol }
+>()("HarnessNotRegistered", {
   harness: HarnessName,
 }) {}
 
 /** Cogwork never runs this: the credential is harness-owned, so a person runs it themselves. */
-export class HarnessSignIn extends Schema.Class<HarnessSignIn>("HarnessSignIn")({
+export class HarnessSignIn extends Schema.Class<HarnessSignIn, { readonly brand: unique symbol }>(
+  "HarnessSignIn",
+)({
   command: TrimmedNonEmptyString,
 }) {}
 
@@ -93,7 +100,10 @@ const HarnessRawModelSelection = Schema.Struct({
   options: ModelOptionSelections,
 });
 
-export class HarnessCatalogChoice extends Schema.Class<HarnessCatalogChoice>("HarnessCatalogChoice")({
+export class HarnessCatalogChoice extends Schema.Class<
+  HarnessCatalogChoice,
+  { readonly brand: unique symbol }
+>("HarnessCatalogChoice")({
   ...HarnessCatalogModelFields,
   default: Schema.optionalKey(Schema.Boolean),
 }) {}
@@ -116,9 +126,10 @@ export const unsupportedHarnessModelOption = (
     return isUnsupported;
   });
 
-export class HarnessManagedCatalogModel extends Schema.Class<HarnessManagedCatalogModel>(
-  "HarnessManagedCatalogModel",
-)({
+export class HarnessManagedCatalogModel extends Schema.Class<
+  HarnessManagedCatalogModel,
+  { readonly brand: unique symbol }
+>("HarnessManagedCatalogModel")({
   ...HarnessCatalogModelFields,
   default: Schema.Boolean,
 }) {}
@@ -184,7 +195,10 @@ const validManagedCatalog = Schema.makeFilter((catalog: ManagedCatalogShape) => 
     : "Expected unique ids, valid raw model selections, and exactly one default model";
 });
 
-export class HarnessManagedCatalog extends Schema.Class<HarnessManagedCatalog>("HarnessManagedCatalog")(
+export class HarnessManagedCatalog extends Schema.Class<
+  HarnessManagedCatalog,
+  { readonly brand: unique symbol }
+>("HarnessManagedCatalog")(
   Schema.Struct({
     models: Schema.Array(HarnessManagedCatalogModel),
     generatedAgainst: TrimmedNonEmptyString,
@@ -193,7 +207,10 @@ export class HarnessManagedCatalog extends Schema.Class<HarnessManagedCatalog>("
   }).check(validManagedCatalog),
 ) {}
 
-export class HarnessOptionCatalog extends Schema.Class<HarnessOptionCatalog>("HarnessOptionCatalog")({
+export class HarnessOptionCatalog extends Schema.Class<
+  HarnessOptionCatalog,
+  { readonly brand: unique symbol }
+>("HarnessOptionCatalog")({
   models: Schema.Array(HarnessCatalogChoice),
   generatedAgainst: Schema.optionalKey(TrimmedNonEmptyString),
   rawModelIds: Schema.optionalKey(Schema.Array(TrimmedNonEmptyString)),
@@ -202,12 +219,17 @@ export class HarnessOptionCatalog extends Schema.Class<HarnessOptionCatalog>("Ha
   provenance: Schema.Struct({ source: Schema.Literal("managed") }),
 }) {}
 
-export class HarnessCatalog extends Schema.Class<HarnessCatalog>("HarnessCatalog")({
+export class HarnessCatalog extends Schema.Class<HarnessCatalog, { readonly brand: unique symbol }>(
+  "HarnessCatalog",
+)({
   harness: HarnessName,
   catalog: HarnessOptionCatalog,
 }) {}
 
-export class HarnessReadinessItem extends Schema.Class<HarnessReadinessItem>("HarnessReadinessItem")({
+export class HarnessReadinessItem extends Schema.Class<
+  HarnessReadinessItem,
+  { readonly brand: unique symbol }
+>("HarnessReadinessItem")({
   harness: HarnessName,
   enabled: Schema.Boolean.pipe(
     Schema.withConstructorDefault(Effect.succeed(true)),
@@ -222,7 +244,9 @@ export class HarnessReadinessItem extends Schema.Class<HarnessReadinessItem>("Ha
   ),
 }) {}
 
-export class HarnessReadiness extends Schema.Class<HarnessReadiness>("HarnessReadiness")({
+export class HarnessReadiness extends Schema.Class<HarnessReadiness, { readonly brand: unique symbol }>(
+  "HarnessReadiness",
+)({
   harnesses: Schema.Array(HarnessReadinessItem),
   checkedAtMillis: Schema.Natural,
 }) {}
