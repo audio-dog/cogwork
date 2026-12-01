@@ -1,6 +1,8 @@
 import { WorkItemId, WorkItemRef, type WorkspaceId } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Semaphore from "effect/Semaphore";
@@ -23,10 +25,10 @@ const namesAllowlisted = (allowlist: ReadonlyArray<string>, assignees: ReadonlyA
 const freshAssignees = (snapshot: AssigneeSnapshot | undefined, now: number) =>
   snapshot && now - snapshot.atMillis < assigneeSnapshotTtl ? snapshot.assignees : null;
 
-export const makeAssigneeGate = Effect.gen(function* () {
+export const make = Effect.gen(function* () {
   const tracker = yield* IssueTracker;
   const registry = yield* WorkspaceRegistry;
-  const assigneeGate = Semaphore.makeUnsafe(1);
+  const refreshPermit = Semaphore.makeUnsafe(1);
   const assigneeSnapshots = yield* Ref.make<ReadonlyMap<WorkspaceId, AssigneeSnapshot>>(new Map());
 
   const refreshWorkspaceAssignees = Effect.fn("TriggerObservation.refreshWorkspaceAssignees")(function* (
@@ -67,7 +69,7 @@ export const makeAssigneeGate = Effect.gen(function* () {
     const now = yield* Clock.currentTimeMillis;
     const cached = freshAssignees((yield* Ref.get(assigneeSnapshots)).get(workspace.config.id), now);
     if (cached?.has(itemId)) return cached.get(itemId) ?? [];
-    return yield* assigneeGate.withPermit(refreshItemAssignees(workspace, itemId, now));
+    return yield* refreshPermit.withPermit(refreshItemAssignees(workspace, itemId, now));
   });
 
   const linkedItemHasAllowlistedAssignee = Effect.fn("TriggerObservation.linkedItemHasAllowlistedAssignee")(
@@ -81,7 +83,7 @@ export const makeAssigneeGate = Effect.gen(function* () {
     pullRequest: NonNullable<TriggerEvent["pullRequest"]>,
   ) {
     const now = yield* Clock.currentTimeMillis;
-    const observed = yield* assigneeGate.withPermit(refreshWorkspaceAssignees(workspace, now));
+    const observed = yield* refreshPermit.withPermit(refreshWorkspaceAssignees(workspace, now));
     const numbered =
       workspace.config.issueTracker.type === "github"
         ? [...pullRequest.closingIssueNumbers, ...(/^\d+/.exec(pullRequest.headRef) ?? [])].map((number) =>
@@ -129,3 +131,9 @@ export const makeAssigneeGate = Effect.gen(function* () {
 
   return passesAssigneeGate;
 });
+
+export class AssigneeGate extends Context.Service<AssigneeGate, Effect.Success<typeof make>>()(
+  "@cogwork/engine/trigger-observation-assignees/AssigneeGate",
+) {}
+
+export const layer = Layer.effect(AssigneeGate, make);

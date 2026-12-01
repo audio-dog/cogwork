@@ -1,10 +1,12 @@
 import {
+  Cause,
   keyOf,
   LineageId,
   RunId,
   RunPlanWorkContextComment,
   RunPlanWorkContextProse,
   WorkflowActionOrigin,
+  WorkItemRef,
   type WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
@@ -80,7 +82,7 @@ describe("Tracker Trigger source", () => {
           .observe([subscription(issueHasLabelKey, "labelled"), subscription(newCommentKey, "commented")])
           .pipe(Stream.take(2), Stream.runCollect);
         const shared = {
-          key: { _tag: "Issue", workspace: workspaceId, id: firstIssueId },
+          key: WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
           workspace: workspaceId,
           priority: "high",
           parameters: label,
@@ -97,14 +99,14 @@ describe("Tracker Trigger source", () => {
             {
               ...shared,
               revision: "label:needs-triage:1500",
-              cause: { _tag: "Unknown" },
+              cause: Cause.cases.Unknown.make({}),
               atMillis: 1_500,
               entry: issueHasLabelKey,
             },
             {
               ...shared,
               revision: "comment:2:label:needs-triage",
-              cause: { _tag: "Person" },
+              cause: Cause.cases.Person.make({}),
               atMillis: 2_000,
               entry: newCommentKey,
               target: { workflow, trigger: commentedTrigger },
@@ -119,7 +121,7 @@ describe("Tracker Trigger source", () => {
   it.effect("names the Cogwork write in an item's origin record as the label event's cause", () => {
     const lineage = { root: LineageId.make("issue:root"), parent: null, hop: 4 } as const;
     const origin = WorkflowActionOrigin.make({
-      item: keyOf({ _tag: "Issue", workspace: workspaceId, id: firstIssueId }),
+      item: keyOf(WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId })),
       workflow,
       attempt: RunId.make("creating-run"),
       writeKey: "create-issue",
@@ -142,7 +144,7 @@ describe("Tracker Trigger source", () => {
         .observe([subscription(issueHasLabelKey, "labelled")])
         .pipe(Stream.take(1), Stream.runCollect);
 
-      assert.deepStrictEqual(event?.cause, { _tag: "Cogwork", origin: origin.item, lineage });
+      assert.deepStrictEqual(event?.cause, Cause.cases.Cogwork.make({ origin: origin.item, lineage }));
     });
   });
 
@@ -188,7 +190,9 @@ describe("Tracker Trigger source", () => {
         yield* Effect.yieldNow;
         yield* Fiber.interrupt(observing);
 
-        assert.deepStrictEqual(admitted, [{ _tag: "Issue", workspace: workspaceId, id: unchangedIssueId }]);
+        assert.deepStrictEqual(admitted, [
+          WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: unchangedIssueId }),
+        ]);
       });
     },
   );
@@ -210,7 +214,9 @@ describe("Tracker Trigger source", () => {
       yield* Effect.yieldNow;
       yield* Fiber.interrupt(observing);
 
-      assert.deepStrictEqual(admitted, [{ _tag: "Issue", workspace: workspaceId, id: unchangedIssueId }]);
+      assert.deepStrictEqual(admitted, [
+        WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: unchangedIssueId }),
+      ]);
       assert.deepStrictEqual(changedReads, []);
     });
   });

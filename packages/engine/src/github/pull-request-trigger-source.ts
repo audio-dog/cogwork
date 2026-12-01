@@ -13,11 +13,11 @@ import {
   conditionEntryKeys,
   isolateProviderItemRead,
   liveParameter,
-  providerPollingStreamOf,
   type ProviderPollCheckpoint,
   parameterValue,
   providerCursorAfterRead,
   providerModifiedSinceGraceMillis,
+  providerPollingStream,
   providerSubject,
   triggerEntry,
   workspaceOptionReader,
@@ -482,7 +482,7 @@ export const githubPullRequestTriggerSourceOf = (
   client: GitHubClientService,
   registry: Effect.Effect<RegistryState>,
 ): TriggerSource => {
-  const pollingStream = providerPollingStreamOf<number>("github");
+  const pollingStream = providerPollingStream<number>("github");
   const conflictStarts = Ref.makeUnsafe<ConflictStarts>(new Map());
   return {
     id: "github",
