@@ -8,7 +8,7 @@ import {
 import { useAtom, useAtomValue } from "@effect/atom-react";
 import type * as Cause from "effect/Cause";
 import * as Data from "effect/Data";
-import type * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { createContext, type ReactNode, use, useState } from "react";
 
 import {
@@ -159,8 +159,8 @@ export const contributionSettingState = (
       waiting: true,
       settled: false,
     };
-  if (result._tag === "Failure") return { controlStore: board, waiting: false, settled: true };
-  if (result._tag !== "Success" || result.waiting)
+  if (AsyncResult.isFailure(result)) return { controlStore: board, waiting: false, settled: true };
+  if (!AsyncResult.isSuccess(result) || result.waiting)
     return {
       controlStore: applyContributionSetting(board, submission.update),
       waiting: true,
@@ -231,7 +231,7 @@ export function DaemonConfigurationProvider({ children }: { children: ReactNode 
   const activeResult = operation === "install" ? installResult : uninstallResult;
   const { loadState, notices, overview } = pluginSurfaceOf(board, pluginQuery);
   const queryFailure = pluginQueryFailure(pluginQuery);
-  const mutationFailure = activeResult._tag === "Failure" ? activeResult.cause : null;
+  const mutationFailure = AsyncResult.isFailure(activeResult) ? activeResult.cause : null;
   const pluginFailure = pluginFailureOf(mutationFailure, queryFailure);
   const localPicture = board
     ? configurationPicture({ ...board, controlStore: settingState.controlStore })

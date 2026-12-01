@@ -1,4 +1,4 @@
-import { RunPlanWorkContextComment } from "@cogwork/contracts";
+import { RunPlanWorkContextComment, RunPlanWorkContextProse } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 
 import {
@@ -55,7 +55,7 @@ export const resolvedWorkContext = Effect.fn("SlackSource.workContext")(function
       (_mention, user: string) => `@${names.get(user) ?? user}`,
     );
   const permalinkLine = permalink ? [`Permalink: ${permalink}`] : [];
-  return {
+  return RunPlanWorkContextProse.make({
     body: [
       `${heading} in #${channelName}`,
       ...permalinkLine,
@@ -72,7 +72,7 @@ export const resolvedWorkContext = Effect.fn("SlackSource.workContext")(function
           createdAtMillis: timestampMillis(message.ts),
         }),
       ),
-  };
+  });
 });
 
 export const hydratedThread = Effect.fn("SlackSource.hydratedThread")(function* (

@@ -75,6 +75,7 @@ const capture = JSON.stringify({
   hasGhToken: process.env.GH_TOKEN !== undefined,
   hasLinearApiKey: process.env.LINEAR_API_KEY !== undefined,
   codexHome: process.env.CODEX_HOME ?? null,
+  cacheHome: process.env.XDG_CACHE_HOME ?? null,
 });
 const outputSchemaPath = () => {
   const index = process.argv.indexOf("--output-schema");

@@ -176,19 +176,22 @@ export const ControlStore = Schema.Struct({
 });
 export type ControlStore = typeof ControlStore.Type;
 
-export class ControlStoreFailure extends Schema.TaggedError<ControlStoreFailure>()("ControlStoreFailure", {
+export class ControlStoreFailure extends Schema.TaggedError<
+  ControlStoreFailure,
+  { readonly brand: unique symbol }
+>()("ControlStoreFailure", {
   operation: Schema.String,
   message: Schema.String,
   retryable: Schema.Boolean.pipe(Schema.withDecodingDefaultKey(Effect.succeed(true))),
 }) {}
 
-export class StaleControlStoreWrite extends Schema.TaggedError<StaleControlStoreWrite>()(
-  "StaleControlStoreWrite",
-  {
-    expectedRevision: Schema.Natural,
-    actualRevision: Schema.Natural,
-  },
-) {}
+export class StaleControlStoreWrite extends Schema.TaggedError<
+  StaleControlStoreWrite,
+  { readonly brand: unique symbol }
+>()("StaleControlStoreWrite", {
+  expectedRevision: Schema.Natural,
+  actualRevision: Schema.Natural,
+}) {}
 
 export const TriggerSourceHealth = Schema.Struct({
   source: Schema.Literals(["github", "linear", "granola", "slack", "clock"]),

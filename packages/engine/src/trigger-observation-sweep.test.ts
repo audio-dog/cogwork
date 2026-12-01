@@ -1,7 +1,7 @@
 import {
   keyOf,
   LineageId,
-  type RunPlanWorkContextProse,
+  RunPlanWorkContextProse,
   WorkflowCatalogKey,
   WorkflowDocument,
   WorkItemId,
@@ -256,7 +256,8 @@ describe("TriggerObservation", () => {
             Effect.succeed(
               workspace.config.issueTracker.type === "linear" ? [parked(99, start - 200 * day)] : candidates,
             ),
-          readProse: (_workspace, id) => Effect.succeed({ body: `Parked body ${id}`, comments: [] }),
+          readProse: (_workspace, id) =>
+            Effect.succeed(RunPlanWorkContextProse.make({ body: `Parked body ${id}`, comments: [] })),
         }),
         Effect.provideService(
           WorkspaceRegistry,
@@ -367,7 +368,8 @@ describe("TriggerObservation", () => {
         Effect.provideService(IssueTracker, {
           ...(yield* makeEmptyIssueTracker),
           observe: () => Effect.succeed([teammateItem, ownedItem]),
-          readProse: () => Effect.succeed({ body: "Parked body", comments: [] }),
+          readProse: () =>
+            Effect.succeed(RunPlanWorkContextProse.make({ body: "Parked body", comments: [] })),
           assignees: () =>
             Effect.fail(
               new IssueTrackerError({

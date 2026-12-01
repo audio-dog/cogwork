@@ -145,18 +145,46 @@ const resolveGitWritablePaths = Effect.fn("ExternalHarnessRuntime.resolveGitWrit
     }),
 );
 
-// A read-only Operation commits nothing, so it is granted nothing: Codex protects `<checkout>/.git`
-// on its own, and an `--add-dir` over that path overrides the protection.
-const gitWritablePaths = (
+// A read-only Operation writes nothing outside its checkout, so it is granted nothing: Codex protects
+// `<checkout>/.git` on its own, and an `--add-dir` over that path overrides the protection. The cache
+// directory is granted even though it sits in the engine's `TMPDIR`: Claude Code gives its commands a
+// `TMPDIR` of its own and does not let them write the engine's.
+const runWritablePaths = Effect.fn("ExternalHarnessRuntime.runWritablePaths")(function* (
   descriptor: { readonly sharedGit: ExternalHarnessDescriptor<AnyTextAdapter>["sharedGit"] },
   profile: OperationPolicyProfile,
   checkoutPath: string,
-) => {
-  if (descriptor.sharedGit === "none" || profile === "read-only") {
-    return Effect.succeed<ReadonlyArray<string>>([]);
-  }
-  return resolveGitWritablePaths(checkoutPath).pipe(Effect.mapError(() => sharedGitError(checkoutPath)));
-};
+  cacheDirectory: string,
+) {
+  if (profile === "read-only") return [];
+  const gitPaths =
+    descriptor.sharedGit === "none"
+      ? []
+      : yield* resolveGitWritablePaths(checkoutPath).pipe(
+          Effect.mapError(() => sharedGitError(checkoutPath)),
+        );
+  return [...gitPaths, cacheDirectory];
+});
+
+const cacheDirectoryError = (cause: unknown) =>
+  new HarnessError({
+    reason: "sandbox",
+    retryable: true,
+    message: `the Run cache directory could not be created: ${String(cause)}`,
+  });
+
+const runCacheDirectory = Effect.fn("ExternalHarnessRuntime.runCacheDirectory")(function* () {
+  const fs = yield* FileSystem.FileSystem;
+  const directory = yield* Effect.acquireRelease(
+    fs.makeTempDirectory({ prefix: "cogwork-run-cache-" }),
+    (created) =>
+      fs
+        .remove(created, { recursive: true, force: true })
+        .pipe(
+          Effect.catch((error) => Effect.logWarning("Run cache directory was not removed", created, error)),
+        ),
+  );
+  return yield* fs.realPath(directory);
+}, Effect.mapError(cacheDirectoryError));
 
 const projectedTools = (request: HarnessRequest) =>
   request.engineTools?.filter(({ name }) => request.plan.tools.includes(name)) ?? [];
@@ -165,11 +193,17 @@ const resolvedRequest = Effect.fn("ExternalHarnessRuntime.resolveRequest")(funct
   descriptor: Pick<ExternalHarnessDescriptor<AnyTextAdapter>, "sharedGit" | "declaredMembers">,
   request: HarnessRequest,
   checkoutPath: string,
+  cacheDirectory: string,
   session: SessionId,
   authentication: ExternalHarnessAuthentication,
 ) {
   const resumeHandle = yield* resolveResumeHandle(session);
-  const writablePaths = yield* gitWritablePaths(descriptor, request.plan.harness.profile, checkoutPath);
+  const writablePaths = yield* runWritablePaths(
+    descriptor,
+    request.plan.harness.profile,
+    checkoutPath,
+    cacheDirectory,
+  );
   const mcp = yield* Effect.forEach(resolvedMcpSkills(request), (server) =>
     Effect.map(mcpBearerEnvironmentName(server.name), (bearerEnvironmentName) => ({
       ...server,
@@ -186,7 +220,8 @@ const resolvedRequest = Effect.fn("ExternalHarnessRuntime.resolveRequest")(funct
     operatingInstructions: request.plan.operatingInstructions,
     mcp,
     secrets: { mcp: request.mcpCredentials },
-    checkout: { path: checkoutPath, gitWritablePaths: writablePaths },
+    checkout: { path: checkoutPath },
+    writablePaths,
     prompt: [workContextMessage(request.plan.workContext), ...request.plan.messages],
     outputSchema: request.plan.structuredOutput,
     tools: projectedTools(request),
@@ -206,12 +241,21 @@ export const resolveExternalLaunch = Effect.fn("ExternalHarnessRuntime.resolveLa
   const checkoutPath = yield* validateCheckoutDirectory(descriptor.name, request.plan.sandbox.workspace);
   const session = yield* requireSession(request.session);
   const authentication = yield* inputs.authentication(request);
-  const resolved = yield* resolvedRequest(descriptor, request, checkoutPath, session, authentication);
+  const cacheDirectory = yield* runCacheDirectory();
+  const resolved = yield* resolvedRequest(
+    descriptor,
+    request,
+    checkoutPath,
+    cacheDirectory,
+    session,
+    authentication,
+  );
   yield* validateExternalRequest(descriptor, request, resolved);
   const workspaceDefinition = harnessWorkspace(descriptor, resolved);
   const provider = localProcessSandboxProvider(resolved.checkout.path, {
     inherited: descriptor.inheritedEnvironment,
     allowed: Object.keys(workspaceDefinition.secrets ?? {}),
+    assigned: { XDG_CACHE_HOME: cacheDirectory },
   });
   return {
     resolved,

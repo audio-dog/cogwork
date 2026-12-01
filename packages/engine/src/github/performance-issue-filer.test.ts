@@ -1,10 +1,9 @@
-import { WorkItemId, WorkspaceConfig, WorkspaceId } from "@cogwork/contracts";
+import { IssueTrackerType, WorkItemId, WorkspaceConfig, WorkspaceId } from "@cogwork/contracts";
 import { assert, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 
 import { IssueTrackerError } from "../issue-tracker";
 import {
@@ -23,11 +22,7 @@ const marker = wireCodec.encode({
   name: "selfperf",
   pairs: "fingerprint=daemon.event-loop-delay-p99.above",
 });
-const decodeWorkItemId = Schema.decodeSync(WorkItemId);
-const decodeWorkspaceId = Schema.decodeSync(WorkspaceId);
-const performanceFingerprint = Schema.decodeSync(PerformanceIssueFingerprint)(
-  "daemon.event-loop-delay-p99.above",
-);
+const performanceFingerprint = PerformanceIssueFingerprint.make("daemon.event-loop-delay-p99.above");
 const performanceVerdict = {
   kind: "health-signal",
   signal: "event-loop-delay-p99",
@@ -79,27 +74,29 @@ class CreateIssueCalls extends Context.Service<CreateIssueCalls, Ref.Ref<number>
   static readonly layer = Layer.effect(CreateIssueCalls, Ref.make(0));
 }
 
-const performanceWorkspaceId = decodeWorkspaceId("performance");
+const performanceWorkspaceId = WorkspaceId.make("performance");
 const performanceWorkspace: RegisteredWorkspace = {
   source: "control-store:performance",
   repository: "colonylabs/cogwork",
   contributions: [],
-  config: Schema.decodeSync(WorkspaceConfig)({
+  config: WorkspaceConfig.make({
     id: performanceWorkspaceId,
     displayName: "Test workspace",
     checkoutPath: "/repos/cogwork",
-    issueTracker: { type: "github" },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+    linearHistory: false,
   }),
 };
-const linearPerformanceWorkspaceId = decodeWorkspaceId("linear-performance");
+const linearPerformanceWorkspaceId = WorkspaceId.make("linear-performance");
 const linearPerformanceWorkspace: RegisteredWorkspace = {
   ...performanceWorkspace,
   repository: "colonylabs/cogwork",
-  config: Schema.decodeSync(WorkspaceConfig)({
+  config: WorkspaceConfig.make({
     id: linearPerformanceWorkspaceId,
     displayName: "Test workspace",
     checkoutPath: "/repos/linear-performance",
-    issueTracker: { type: "linear", teams: ["CGW"] },
+    issueTracker: { type: IssueTrackerType.make("linear"), connectionId: "unbound", teams: ["CGW"] },
+    linearHistory: false,
   }),
 };
 
@@ -286,7 +283,7 @@ it.effect("confirms the accepted occurrence after it closes", () =>
       client,
       { owner: "colonylabs", name: "cogwork", tokenEnv: "GITHUB_TOKEN" },
       performanceFingerprint,
-      new Set([decodeWorkItemId("#1000")]),
+      new Set([WorkItemId.make("#1000")]),
     );
 
     assert.deepStrictEqual(yield* Ref.get(labeledNumbers), [2_000, 2_000]);

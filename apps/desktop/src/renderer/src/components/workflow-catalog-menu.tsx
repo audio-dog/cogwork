@@ -1,6 +1,7 @@
 import {
   availabilityOf,
   type MachineReadiness,
+  WorkflowAvailability,
   type WorkflowCatalogEntry,
   type WorkflowCatalogParameter,
   type WorkflowNodeId,
@@ -34,6 +35,7 @@ import {
   RiSlackLine,
   RiWebhookLine,
 } from "@remixicon/react";
+import * as Data from "effect/Data";
 import { type ComponentType, createContext, type ReactNode, use, useRef, useState } from "react";
 
 import type { CatalogIcon } from "../features/workflow-catalog";
@@ -80,13 +82,14 @@ export type ListValues = (
   parameter: WorkflowCatalogParameter,
 ) => Promise<ReadonlyArray<CatalogValue>>;
 
-export type CatalogChoice =
-  | {
-      readonly _tag: "Entry";
-      readonly entry: WorkflowCatalogEntry;
-      readonly parameters: ReadonlyArray<WorkflowParameterValue>;
-    }
-  | { readonly _tag: "HandOff"; readonly operation: WorkflowNodeId };
+export type CatalogChoice = Data.TaggedEnum<{
+  Entry: {
+    readonly entry: WorkflowCatalogEntry;
+    readonly parameters: ReadonlyArray<WorkflowParameterValue>;
+  };
+  HandOff: { readonly operation: WorkflowNodeId };
+}>;
+export const CatalogChoice = Data.taggedEnum<CatalogChoice>();
 
 export interface HandOffTarget {
   readonly id: WorkflowNodeId;
@@ -228,18 +231,22 @@ function Provider({
   );
 }
 
-const availabilityStatus = (availability: ReturnType<typeof availabilityOf>) => {
-  if (availability._tag === "ConnectionNeeded") return "Connect";
-  if (availability._tag === "Unavailable") return availability.reason;
-  return null;
-};
+const availabilityStatus = (availability: WorkflowAvailability) =>
+  WorkflowAvailability.match(availability, {
+    Available: () => null,
+    ConnectionNeeded: () => "Connect",
+    Unavailable: ({ reason }) => reason,
+  });
 
 function useEntryAvailability(entry: WorkflowCatalogEntry) {
   const {
     meta: { machine },
   } = useCatalogMenu();
   const availability = availabilityOf(entry, machine);
-  return { disabled: availability._tag === "Unavailable", status: availabilityStatus(availability) };
+  return {
+    disabled: WorkflowAvailability.guards.Unavailable(availability),
+    status: availabilityStatus(availability),
+  };
 }
 
 function EntryItem({ entry }: { readonly entry: WorkflowCatalogEntry }) {
@@ -251,7 +258,7 @@ function EntryItem({ entry }: { readonly entry: WorkflowCatalogEntry }) {
     <DropdownMenuItem
       disabled={disabled}
       label={entry.name}
-      onClick={() => choose({ _tag: "Entry", entry, parameters: [] })}
+      onClick={() => choose(CatalogChoice.Entry({ entry, parameters: [] }))}
     >
       <span className="flex-1 truncate">{entry.name}</span>
       {status ? <Badge variant="secondary">{status}</Badge> : null}
@@ -288,7 +295,9 @@ function EntryValues({
             <DropdownMenuItem
               key={value}
               label={label}
-              onClick={() => choose({ _tag: "Entry", entry, parameters: [{ id: parameter.id, value }] })}
+              onClick={() =>
+                choose(CatalogChoice.Entry({ entry, parameters: [{ id: parameter.id, value }] }))
+              }
             >
               {label}
             </DropdownMenuItem>
@@ -314,7 +323,7 @@ function HandOffItems({ targets }: { readonly targets: ReadonlyArray<HandOffTarg
     <DropdownMenuItem
       key={target.id}
       label={target.name}
-      onClick={() => choose({ _tag: "HandOff", operation: target.id })}
+      onClick={() => choose(CatalogChoice.HandOff({ operation: target.id }))}
     >
       <RiRobot2Line className="text-muted-foreground" />
       <span className="truncate">{target.name}</span>
@@ -382,7 +391,7 @@ function SearchResult({ entry, needle }: { readonly entry: WorkflowCatalogEntry;
       <DropdownMenuItem
         key={value}
         disabled={disabled}
-        onClick={() => choose({ _tag: "Entry", entry, parameters: [{ id: parameter.id, value }] })}
+        onClick={() => choose(CatalogChoice.Entry({ entry, parameters: [{ id: parameter.id, value }] }))}
       >
         <CatalogAppIcon app={appOf(entry)} className="text-muted-foreground" />
         <span className="truncate">{entry.name}</span>

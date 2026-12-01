@@ -1,4 +1,4 @@
-import type { HarnessName } from "@cogwork/contracts";
+import { HarnessCatalogChoice, type HarnessName } from "@cogwork/contracts";
 import {
   CredentialStore,
   ExternalHarnessRuntime,
@@ -283,7 +283,7 @@ const claudeReadiness = Effect.fn("ClaudeCode.readinessResult")(
 );
 
 const managedCatalogOptions = {
-  models: claudeModelCatalog.models,
+  models: claudeModelCatalog.models.map((model) => HarnessCatalogChoice.make(model)),
   generatedAgainst: claudeModelCatalog.generatedAgainst,
   rawModelIds: claudeModelCatalog.rawModelIds,
 };
@@ -393,9 +393,7 @@ const adapterConfig = (
     claudeExecutable: claudeExecutableFor(executable, request, effort),
     disallowedTools: disallowedToolsFor(request.policy),
     env: engineToolTimeoutEnvironment(request),
-    ...(request.checkout.gitWritablePaths.length > 0
-      ? { addDirs: [...request.checkout.gitWritablePaths] }
-      : {}),
+    ...(request.writablePaths.length > 0 ? { addDirs: [...request.writablePaths] } : {}),
   } satisfies ClaudeCodeTextConfig;
 };
 

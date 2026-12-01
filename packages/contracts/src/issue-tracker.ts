@@ -3,7 +3,10 @@ import * as Schema from "effect/Schema";
 import { ConnectionId } from "./connection";
 import { PollPauseReason } from "./daemon";
 
-export class IssueTrackerError extends Schema.TaggedError<IssueTrackerError>()("IssueTrackerError", {
+export class IssueTrackerError extends Schema.TaggedError<
+  IssueTrackerError,
+  { readonly brand: unique symbol }
+>()("IssueTrackerError", {
   reason: PollPauseReason,
   message: Schema.String,
   retryable: Schema.optional(Schema.Boolean),

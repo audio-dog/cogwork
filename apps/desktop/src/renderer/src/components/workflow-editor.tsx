@@ -44,7 +44,7 @@ import { useState } from "react";
 import { documentNodeIds, freshNodeId } from "../features/workflow-defaults";
 import { importReviewMark } from "../features/workflow-import-review";
 import { useWorkflowSession } from "../features/workflow-session";
-import type { PublishRefusal } from "../features/working-copy";
+import { type PublishRefusal, WorkflowEditInput } from "../features/working-copy";
 import { useWorkingCopy, WorkingCopyProvider } from "../features/working-copy-provider";
 import { BufferedInput } from "./buffered-field";
 import {
@@ -53,7 +53,7 @@ import {
   ImportReviewProvider,
   useDismissImportReview,
 } from "./import-review";
-import { appOf, CatalogAppIcon, CatalogMenu, ParameterMenu } from "./workflow-catalog-menu";
+import { appOf, CatalogAppIcon, CatalogChoice, CatalogMenu, ParameterMenu } from "./workflow-catalog-menu";
 import { Operations, orderedOperations } from "./workflow-editor-operations";
 import {
   blocksPublish,
@@ -75,8 +75,10 @@ function WorkspaceSelect() {
   const dismissImportReview = useDismissImportReview();
   const labelOf = (workspace: WorkspaceId) => workspaceLabels.get(workspace) ?? workspace;
   const current = workflow.workingCopy.workspaces;
-  const currentWorkspace = current._tag === "Listed" ? current.workspaces[0] : undefined;
-  const value = current._tag === "Every" ? "every" : (currentWorkspace ?? "none");
+  const currentWorkspace = WorkflowWorkspaceSelection.guards.Listed(current)
+    ? current.workspaces[0]
+    : undefined;
+  const value = WorkflowWorkspaceSelection.guards.Every(current) ? "every" : (currentWorkspace ?? "none");
   const machineItems = machine?.workspaces.map(({ id }) => ({ value: id, label: labelOf(id) })) ?? [];
   const currentWorkspaceIsMissing =
     currentWorkspace !== undefined && !machineItems.some(({ value: id }) => id === currentWorkspace);
@@ -97,10 +99,11 @@ function WorkspaceSelect() {
           next === currentWorkspace
             ? currentWorkspace
             : machine?.workspaces.find(({ id }) => id === next)?.id;
-        const workspaces = WorkflowWorkspaceSelection.make(
-          next === "every" ? { _tag: "Every" } : { _tag: "Listed", workspaces: selected ? [selected] : [] },
-        );
-        actions.edit([{ _tag: "SelectWorkspaces", workspaces }]);
+        const workspaces =
+          next === "every"
+            ? WorkflowWorkspaceSelection.cases.Every.make({})
+            : WorkflowWorkspaceSelection.cases.Listed.make({ workspaces: selected ? [selected] : [] });
+        actions.edit([WorkflowEditInput.SelectWorkspaces({ workspaces })]);
       }}
     >
       <ImportReview mark={importReviewMark.workspaces}>
@@ -216,7 +219,7 @@ function EditorHeader() {
   } = useWorkingCopy();
   const name = actions.field(
     (current) => current.workingCopy.name,
-    (text) => [{ _tag: "Rename", name: text }],
+    (text) => [WorkflowEditInput.Rename({ name: text })],
   );
   const problems = problemsOf(workflow);
   const workspaceProblems = problemsAt(problems, { trigger: null, operation: null, field: "workspaces" });
@@ -282,7 +285,9 @@ function TriggerStart({ trigger, label }: { readonly trigger: WorkflowTrigger; r
             onValueChange={(next) => {
               const operation = operations.find(({ id }) => id === next);
               if (operation)
-                actions.edit([{ _tag: "SetTriggerStart", trigger: trigger.id, start: operation.id }]);
+                actions.edit([
+                  WorkflowEditInput.SetTriggerStart({ trigger: trigger.id, start: operation.id }),
+                ]);
             }}
           >
             {operations.map((operation) => (
@@ -328,7 +333,9 @@ function TriggerFilters({
             variant="ghost"
             aria-label={`Remove filter ${nameOf(added.entry)}`}
             onClick={() =>
-              actions.edit([{ _tag: "RemoveTriggerFilter", trigger: trigger.id, entry: added.entry }])
+              actions.edit([
+                WorkflowEditInput.RemoveTriggerFilter({ trigger: trigger.id, entry: added.entry }),
+              ])
             }
           >
             <RiCloseLine />
@@ -351,7 +358,10 @@ function TriggerFilters({
                   label={candidate.name}
                   onClick={() =>
                     actions.edit([
-                      { _tag: "AddTriggerFilter", trigger: trigger.id, filter: { entry: candidate.key } },
+                      WorkflowEditInput.AddTriggerFilter({
+                        trigger: trigger.id,
+                        filter: { entry: candidate.key },
+                      }),
                     ])
                   }
                 >
@@ -398,12 +408,11 @@ function TriggerRow({ trigger }: { readonly trigger: WorkflowTrigger }) {
             onChange={(value) => {
               dismissImportReview(importReviewMark.triggerParameter(trigger.id, parameter.id));
               actions.edit([
-                {
-                  _tag: "SetTriggerParameter",
+                WorkflowEditInput.SetTriggerParameter({
                   trigger: trigger.id,
                   parameter: parameter.id,
                   values: [value],
-                },
+                }),
               ]);
             }}
           />
@@ -420,7 +429,7 @@ function TriggerRow({ trigger }: { readonly trigger: WorkflowTrigger }) {
           size="icon-sm"
           variant="ghost"
           aria-label={`Remove ${name}`}
-          onClick={() => actions.edit([{ _tag: "RemoveTrigger", trigger: trigger.id }])}
+          onClick={() => actions.edit([WorkflowEditInput.RemoveTrigger({ trigger: trigger.id })])}
         >
           <RiCloseLine />
         </Button>
@@ -451,10 +460,9 @@ function Triggers() {
           machine={machine}
           listValues={listValues}
           onChoose={(choice) => {
-            if (choice._tag !== "Entry") return;
+            if (!CatalogChoice.$is("Entry")(choice)) return;
             actions.edit([
-              {
-                _tag: "AddTrigger",
+              WorkflowEditInput.AddTrigger({
                 trigger: {
                   id: freshNodeId("trigger", documentNodeIds(workflow.workingCopy)),
                   entry: choice.entry.key,
@@ -462,7 +470,7 @@ function Triggers() {
                   filters: [],
                   start,
                 },
-              },
+              }),
             ]);
           }}
         >

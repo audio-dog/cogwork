@@ -1,3 +1,4 @@
+import { HarnessReadiness } from "@cogwork/contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -32,7 +33,7 @@ export const engineTestLayer = ({
   const sessionStore = SessionStore.layer.pipe(Layer.provide(runLedger), Layer.provide(runRecorder));
   return Layer.mergeAll(
     Layer.mock(HarnessReadinessCache, {
-      readiness: () => Effect.succeed({ harnesses: [], checkedAtMillis: 0 }),
+      readiness: () => Effect.succeed(HarnessReadiness.make({ harnesses: [], checkedAtMillis: 0 })),
       requestAll: () => Effect.void,
       requestOne: () => Effect.void,
     }),

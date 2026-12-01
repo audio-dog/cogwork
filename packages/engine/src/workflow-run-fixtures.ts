@@ -127,7 +127,7 @@ const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<Trigg
               atMillis: current.length + 1,
             }),
           ]).pipe(Effect.andThen(read())),
-        handBack: (_ref, input = { by: "Taylor" }) =>
+        handBack: (_ref, input) =>
           Ref.update(handbacks, (current) => [
             ...current,
             HandbackRecord.make({ by: input.by, atMillis: 2_000, note: input.note ?? null }),

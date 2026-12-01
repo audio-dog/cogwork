@@ -1,4 +1,4 @@
-import type { HarnessName } from "@cogwork/contracts";
+import { HarnessCatalogChoice, type HarnessName } from "@cogwork/contracts";
 import {
   ExternalHarnessRuntime,
   ExternalHarnessSandbox,
@@ -240,7 +240,7 @@ const codexReadiness = (executable: string) =>
   );
 
 const catalogOptions = {
-  models: codexCatalog.models,
+  models: codexCatalog.models.map((model) => HarnessCatalogChoice.make(model)),
   generatedAgainst: codexCatalog.generatedAgainst,
   rawModelIds: codexCatalog.rawModelIds,
 };
@@ -376,9 +376,7 @@ const codexDescriptor = (
         modelReasoningEffort: codexSelectionEffort(request),
         codexExecutable: executable,
         networkAccessEnabled: request.access.allowedDomains.length > 0,
-        ...(request.checkout.gitWritablePaths.length > 0
-          ? { additionalDirectories: [...request.checkout.gitWritablePaths] }
-          : {}),
+        ...(request.writablePaths.length > 0 ? { additionalDirectories: [...request.writablePaths] } : {}),
         ...(Object.keys(config).length > 0 ? { config } : {}),
         ...(Object.keys(mcp.env).length > 0 ? { env: mcp.env } : {}),
       });

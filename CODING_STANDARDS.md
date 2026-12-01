@@ -19,6 +19,9 @@ Other documents hold the other rules:
 - If a lint rule gives the wrong result, read the reason first. Then write a new rule that tests the
   correct condition.
 - Do not suppress a lint rule. Do not make its condition more narrow. Do not delete it.
+- A Node built-in that an Effect API requires is imported only in the `node-<builtin>.ts` edge
+  module of its package. That module is the only place for the `nodeBuiltinImport` suppression
+  comment. See [ADR 0041](docs/adr/0041-node-built-ins-that-effect-requires-live-in-one-edge-module.md).
 - The `useEffect` rules in `oxlint.config.ts` permit an inline suppression. Do not use that
   suppression. See [React](#react).
 

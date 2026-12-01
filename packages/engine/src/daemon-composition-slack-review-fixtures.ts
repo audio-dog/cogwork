@@ -188,7 +188,7 @@ function makeSlackReviewServerFixture() {
         status,
         headers: { "content-type": "application/json" },
       });
-    const fetchStub = vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
+    const fetchStub = vi.fn<typeof globalThis.fetch>((input, init) => {
       const request = new Request(input, init);
       const url = new URL(request.url);
       if (url.hostname === "slack.com") {

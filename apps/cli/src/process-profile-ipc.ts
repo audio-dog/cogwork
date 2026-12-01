@@ -5,7 +5,6 @@ import {
   ProcessProfileResponse,
   type ProcessProfileResponse as ProcessProfileResponseValue,
 } from "@cogwork/process-diagnostics";
-import { NodeSink, NodeStream } from "@effect/platform-node";
 import * as Cause from "effect/Cause";
 import * as Config from "effect/Config";
 import * as Deferred from "effect/Deferred";
@@ -16,7 +15,7 @@ import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import { profileFdStreams } from "./profile-fd-streams";
+import { profileFdTransport } from "./node-fs";
 
 const decodeRequest = Schema.decodeUnknownOption(ProcessProfileRequest);
 const decodeRequestLine = Schema.decodeOption(Schema.fromJsonString(ProcessProfileRequest));
@@ -118,22 +117,7 @@ const respondToProfileRequest = Effect.fn("ProcessProfileIpc.respond")(function*
 });
 
 const installFdProfileTransport = Effect.fn("ProcessProfileIpc.installFdTransport")(function* () {
-  const { requests, responses } = yield* Effect.acquireRelease(
-    Effect.try({
-      try: profileFdStreams,
-      catch: (cause) => ProcessProfileError.make({ operation: "open process profile transport", cause }),
-    }),
-    ({ requests, responses }) =>
-      Effect.sync(() => {
-        requests.destroy();
-        responses.destroy();
-      }),
-  );
-  const responseSink = NodeSink.fromWritable({
-    evaluate: () => responses,
-    onError: (cause) => ProcessProfileError.make({ operation: "send process profile response", cause }),
-    endOnDone: true,
-  });
+  const { requests, responses } = yield* profileFdTransport;
   const responseQueue = yield* Queue.bounded<Uint8Array>(1);
   const responseTransportClosed = yield* Deferred.make<void>();
   const sendResponse = (response: ProcessProfileResponseValue) =>
@@ -160,7 +144,7 @@ const installFdProfileTransport = Effect.fn("ProcessProfileIpc.installFdTranspor
       ),
     );
   yield* Stream.fromQueue(responseQueue).pipe(
-    Stream.run(responseSink),
+    Stream.run(responses),
     Effect.catch((error) => Effect.logError("Process profile response stream failed", { error })),
     Effect.catchCauseIf(
       (cause) => !Cause.hasInterruptsOnly(cause),
@@ -170,7 +154,7 @@ const installFdProfileTransport = Effect.fn("ProcessProfileIpc.installFdTranspor
     Effect.forkScoped,
   );
   const profiler = yield* makeLiveProcessProfiler();
-  yield* NodeStream.fromReadable({ evaluate: () => requests, closeOnDone: true }).pipe(
+  yield* requests.pipe(
     Stream.decodeText(),
     Stream.mapAccum(() => emptyProfileRequestLine, decodeProfileRequestChunk),
     Stream.runForEach((request) =>

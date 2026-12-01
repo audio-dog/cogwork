@@ -117,7 +117,7 @@ describe("codexRunner configuration", { timeout: 30_000 }, () => {
     });
 
     it.effect(
-      "projects host authentication and native options, granting no Git path to a checkout that owns its Git directory",
+      "projects host authentication and native options, granting only the Run cache to a checkout that owns its Git directory",
       () =>
         withInheritedEnvironmentProbe(
           Effect.scoped(
@@ -138,7 +138,7 @@ describe("codexRunner configuration", { timeout: 30_000 }, () => {
               if (!call) return assert.fail("Codex adapter was not created");
               assert.strictEqual(call.model, defaultModel);
               assert.strictEqual(call.config.authMode, "host");
-              assert.isUndefined(call.config.additionalDirectories);
+              assert.deepStrictEqual(call.config.additionalDirectories, [capture.cacheHome]);
               assert.isUndefined(call.config.config);
               assert.isUndefined(call.config.env);
               assert.include(capture.args, 'model_reasoning_effort="minimal"');
