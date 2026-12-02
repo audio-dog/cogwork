@@ -1,0 +1,31 @@
+apps/cli/src/slack-login.ts
+  s_82d933141950c2::t_bf87f75ce8c4d0 204,207-211,219-221,224-235,284-285,290-291
+apps/cli/src/stop-signal.test.ts
+  s_82d933141950c2::t_957b4d14f7e127 11
+apps/cli/src/stop-signal.ts
+  s_82d933141950c2::t_19618414b72034 21-26,29-32
+apps/cli/src/telemetry-store.ts
+  s_82d933141950c2::t_ffc82ebabe9b28 127,157-161,170-171,180-183,200-216,270-272
+apps/cli/src/telemetry.test.ts
+  s_82d933141950c2::t_2bf6e85e5ed818 37-39,41-43,47-49,52-57,99-100,106-115,117-123,141-148,200,215-220,235-237,252-254,264-269,286-292,309-329,331,351,366,378-380,395-397
+apps/cli/src/watch.test.ts
+  s_82d933141950c2::t_753c28a33f03d9 41-51,54
+configs/lint/areas/e-06.ts
+  s_82d933141950c2::t_6357ea66cf6b80 3-4,6-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d02e058b9b51aa649ba9fe681cf36b1efef3097b",
+  "prompts": {},
+  "sessions": {
+    "s_82d933141950c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a43c9ba4ae9b6c0cd",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
