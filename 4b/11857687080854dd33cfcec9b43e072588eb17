@@ -1,0 +1,61 @@
+packages/engine/GLOSSARY-adapters.md
+  s_06eb016364298c::t_ad610a0b611c3c 14
+packages/engine/src/github/client-stacks.test.ts
+  s_06eb016364298c::t_e6c5ca37c2126a 1-74
+packages/engine/src/github/client-stacks.ts
+  s_4ca77e2ff0907e::t_75efd465230535 1-68
+packages/engine/src/github/client.ts
+  s_06eb016364298c::t_0da046a70e39ed 19,205,223
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_ee96624e84ce7e::t_f2fe95f4f46f57 361-362
+packages/engine/src/github/provider-stacks.ts
+  s_06eb016364298c::t_513a45c260730a 3,7,31-56
+packages/engine/src/github/provider.test.ts
+  s_06eb016364298c::t_af0daebf66f63b 16,85,95,103,126-133,242-284
+packages/engine/src/github/provider.ts
+  s_20e115f6f2055b::t_2cefdbce5a4fc8 42,44-49,417
+packages/engine/src/github/source-control-target.ts
+  s_06eb016364298c::t_67c6ebf1053359 2,4,53-62
+packages/engine/src/source-control.ts
+  s_ee96624e84ce7e::t_77c4d4450c545e 104-108,187
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4b11857687080854dd33cfcec9b43e072588eb17",
+  "prompts": {},
+  "sessions": {
+    "s_06eb016364298c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8fecb906-4790-4474-b814-9937da7f986a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_20e115f6f2055b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a1fef12b7a1f21021",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4ca77e2ff0907e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3b134037-feed-49d5-bc15-d82c4c2d0f39",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ee96624e84ce7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-af70740288e8a8d3a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
