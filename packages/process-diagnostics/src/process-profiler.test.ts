@@ -1,6 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
 import {
@@ -18,37 +19,32 @@ const takeHeapSnapshot: ProcessInspector["takeHeapSnapshot"] = (write) =>
   });
 
 const makeProbe = (captureHeapSnapshot: ProcessInspector["takeHeapSnapshot"] = takeHeapSnapshot) => {
-  const calls: string[] = [];
-  const files = new Map<string, string>();
+  const calls = Ref.makeUnsafe<ReadonlyArray<string>>([]);
+  const files = Ref.makeUnsafe<ReadonlyMap<string, string>>(new Map());
+  const record = (call: string) => Ref.update(calls, (current) => [...current, call]);
+  const saveFile = (path: string, contents: string) =>
+    Ref.update(files, (current) => new Map(current).set(path, contents));
   const inspector: ProcessInspector = {
-    takeHeapSnapshot: (write) =>
-      Effect.sync(() => {
-        calls.push("heap");
-      }).pipe(Effect.andThen(captureHeapSnapshot(write))),
-    startCpuProfile: Effect.sync(() => calls.push("cpu:start")),
-    stopCpuProfile: Effect.sync(() => {
-      calls.push("cpu:stop");
-      return { nodes: [{ id: 1 }] };
-    }),
+    takeHeapSnapshot: (write) => record("heap").pipe(Effect.andThen(captureHeapSnapshot(write))),
+    startCpuProfile: record("cpu:start"),
+    stopCpuProfile: record("cpu:stop").pipe(Effect.as({ nodes: [{ id: 1 }] })),
   };
   const platform: ProcessProfilerPlatform = {
     pid: 42,
     joinPath: (...segments) => segments.join("/"),
     currentTimeMillis: Effect.succeed(1_234),
-    openInspector: Effect.acquireRelease(Effect.succeed(inspector), () =>
-      Effect.sync(() => calls.push("disconnect")),
-    ),
-    ensureDirectory: (directory) => Effect.sync(() => calls.push(`mkdir:${directory}`)),
-    removeFile: (path) => Effect.sync(() => calls.push(`remove:${path}`)),
-    writeFile: (path, contents) => Effect.sync(() => files.set(path, contents)),
+    openInspector: Effect.addFinalizer(() => record("disconnect")).pipe(Effect.as(inspector)),
+    ensureDirectory: (directory) => record(`mkdir:${directory}`),
+    removeFile: (path) => record(`remove:${path}`),
+    writeFile: saveFile,
     writeChunks: (path, produce) => {
       const chunks: string[] = [];
       return produce((chunk) => chunks.push(chunk)).pipe(
-        Effect.andThen(Effect.sync(() => files.set(path, chunks.join("")))),
+        Effect.andThen(() => saveFile(path, chunks.join(""))),
       );
     },
   };
-  return { calls, files, profiler: makeProcessProfiler(platform) };
+  return { calls: Ref.get(calls), files: Ref.get(files), profiler: makeProcessProfiler(platform) };
 };
 
 describe("ProcessProfiler", () => {
@@ -62,8 +58,8 @@ describe("ProcessProfiler", () => {
       );
 
       assert.strictEqual(path, "/diagnostics/Heap.42.1234.heapsnapshot");
-      assert.strictEqual(probe.files.get(path), "firstsecond");
-      assert.deepStrictEqual(probe.calls, ["mkdir:/diagnostics", "heap", "disconnect"]);
+      assert.strictEqual((yield* probe.files).get(path), "firstsecond");
+      assert.deepStrictEqual(yield* probe.calls, ["mkdir:/diagnostics", "heap", "disconnect"]);
     }),
   );
 
@@ -79,10 +75,15 @@ describe("ProcessProfiler", () => {
 
       assert.strictEqual(path, "/diagnostics/CPU.42.1234.cpuprofile");
       const profile = yield* Schema.decodeEffect(Schema.fromJsonString(Schema.Unknown))(
-        probe.files.get(path) ?? "",
+        (yield* probe.files).get(path) ?? "",
       );
       assert.deepStrictEqual(profile, { nodes: [{ id: 1 }] });
-      assert.deepStrictEqual(probe.calls, ["mkdir:/diagnostics", "cpu:start", "cpu:stop", "disconnect"]);
+      assert.deepStrictEqual(yield* probe.calls, [
+        "mkdir:/diagnostics",
+        "cpu:start",
+        "cpu:stop",
+        "disconnect",
+      ]);
     }),
   );
 
@@ -100,7 +101,7 @@ describe("ProcessProfiler", () => {
       yield* Effect.yieldNow;
       yield* Fiber.interrupt(fiber);
 
-      assert.deepStrictEqual(probe.calls, [
+      assert.deepStrictEqual(yield* probe.calls, [
         "mkdir:/diagnostics",
         "cpu:start",
         "cpu:stop",
@@ -113,8 +114,10 @@ describe("ProcessProfiler", () => {
   it.effect("removes a partial heap snapshot after capture fails", () =>
     Effect.gen(function* () {
       const probe = makeProbe((write) =>
-        Effect.sync(() => write("partial")).pipe(
-          Effect.andThen(
+        Effect.sync(() => {
+          write("partial");
+        }).pipe(
+          Effect.andThen(() =>
             Effect.fail(ProcessProfileError.make({ operation: "capture heap", cause: "failed" })),
           ),
         ),
@@ -127,7 +130,7 @@ describe("ProcessProfiler", () => {
         ),
       );
 
-      assert.deepStrictEqual(probe.calls, [
+      assert.deepStrictEqual(yield* probe.calls, [
         "mkdir:/diagnostics",
         "heap",
         "remove:/diagnostics/Heap.42.1234.heapsnapshot",

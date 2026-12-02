@@ -198,12 +198,10 @@ const rotatingByokHarnessLayer = Layer.merge(
     CredentialVersion.pipe(
       Effect.map((version) =>
         credentialStore(() =>
-          Ref.get(version).pipe(
-            Effect.map((current) => ({
-              source: "stored-key" as const,
-              key: Redacted.make(`anthropic-test-key-${current}`),
-            })),
-          ),
+          Effect.map(Ref.get(version), (current) => ({
+            source: "stored-key" as const,
+            key: Redacted.make(`anthropic-test-key-${current}`),
+          })),
         ),
       ),
     ),
@@ -333,34 +331,41 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
   };
 };
 
+const initTestRepository = (handle: SandboxHandle) =>
+  Effect.promise(() =>
+    handle.process.exec(
+      [
+        "git init",
+        'git config user.email "cogwork@example.com"',
+        'git config user.name "Cogwork"',
+        'printf "initial\\n" > tracked.txt',
+        'printf "existing repo agents\\n" > AGENTS.md',
+        "git add tracked.txt AGENTS.md",
+        'git commit -m "initial"',
+      ].join(" && "),
+    ),
+  ).pipe(Effect.timeout(testProcessDeadline));
+
+const liveHarness = (
+  handle: SandboxHandle,
+  args: string,
+  authentication: ClaudeCodeRunnerOptions["authentication"],
+) => {
+  const runner = claudeCodeRunner({
+    name,
+    authentication,
+    claudeExecutable: fakeClaudeExecutable(args),
+  });
+  return { handle, harness: Harness.make([runner]), runner };
+};
+
 const makeLiveHarness = (
   args = "",
   authentication: ClaudeCodeRunnerOptions["authentication"] = hostAuthentication,
 ) =>
   Effect.acquireRelease(createTestSandbox(), destroyTestSandbox).pipe(
-    Effect.tap((handle) =>
-      Effect.promise(() =>
-        handle.process.exec(
-          [
-            "git init",
-            'git config user.email "cogwork@example.com"',
-            'git config user.name "Cogwork"',
-            'printf "initial\\n" > tracked.txt',
-            'printf "existing repo agents\\n" > AGENTS.md',
-            "git add tracked.txt AGENTS.md",
-            'git commit -m "initial"',
-          ].join(" && "),
-        ),
-      ).pipe(Effect.timeout(testProcessDeadline)),
-    ),
-    Effect.map((handle) => {
-      const runner = claudeCodeRunner({
-        name,
-        authentication,
-        claudeExecutable: fakeClaudeExecutable(args),
-      });
-      return { handle, harness: Harness.make([runner]), runner };
-    }),
+    Effect.tap(initTestRepository),
+    Effect.map((handle) => liveHarness(handle, args, authentication)),
   );
 
 const structuredObjects = (events: ReadonlyArray<Harness.AgUiEvent>) =>
@@ -449,12 +454,12 @@ const containsString = (events: ReadonlyArray<Harness.AgUiEvent>, expected: stri
 const captureRunFailure = (args: string) =>
   Effect.gen(function* () {
     const { handle, harness } = yield* makeLiveHarness(args);
-    const seen: Array<Harness.AgUiEvent> = [];
+    const seen = yield* Ref.make<ReadonlyArray<Harness.AgUiEvent>>([]);
     const error = yield* harness.run(makeRequest(handle.id)).pipe(
-      Stream.runForEach((event) => Effect.sync(() => seen.push(event))),
+      Stream.runForEach((event) => Ref.update(seen, (current) => [...current, event])),
       Effect.flip,
     );
-    return { error, seen };
+    return { error, seen: yield* Ref.get(seen) };
   });
 
 const occurrences = (content: string, expected: string) => content.split(expected).length - 1;
@@ -471,7 +476,7 @@ const captureOperation = (operation: string, profile: "read-only" | "full") =>
   Effect.scoped(
     makeLiveHarness().pipe(
       Effect.flatMap(({ handle, harness }) =>
-        harness.run(makeRequest(handle.id, { operation, profile })).pipe(Stream.runCollect),
+        Stream.runCollect(harness.run(makeRequest(handle.id, { operation, profile }))),
       ),
       Effect.flatMap(captureFrom),
       Effect.map((capture) => [profile, capture] as const),

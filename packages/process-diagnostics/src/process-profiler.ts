@@ -7,6 +7,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as MutableRef from "effect/MutableRef";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
+import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
 
@@ -144,19 +145,47 @@ const liveInspector = (session: Session): ProcessInspector => ({
   ),
 });
 
+const connectInspector = () =>
+  Effect.try({
+    try: () => {
+      const session = new Session();
+      session.connect();
+      return session;
+    },
+    catch: profileError("connect inspector"),
+  });
+
 function acquireInspector() {
-  return Effect.acquireRelease(
-    Effect.try({
-      try: () => {
-        const session = new Session();
-        session.connect();
-        return session;
-      },
-      catch: profileError("connect inspector"),
-    }),
-    (session) => Effect.sync(() => session.disconnect()),
+  return Effect.acquireRelease(connectInspector(), (session) =>
+    Effect.sync(session.disconnect.bind(session)),
   ).pipe(Effect.map(liveInspector));
 }
+
+const openChunkWriter = (target: string) =>
+  Effect.try({
+    try: () => openSynchronousFileWriter(target),
+    catch: profileError("open heap snapshot"),
+  });
+
+const writeEachChunk = (
+  writer: ReturnType<typeof openSynchronousFileWriter>,
+  produce: (write: (chunk: string) => void) => Effect.Effect<void, ProcessProfileError>,
+) => {
+  const failure = MutableRef.make(Option.none<ProcessProfileError>());
+  const write = (chunk: string) => {
+    if (Option.isSome(MutableRef.get(failure))) return;
+    const written = Result.try({
+      try: () => writer.write(chunk),
+      catch: profileError("write heap snapshot"),
+    });
+    MutableRef.set(failure, Result.getFailure(written));
+  };
+  return produce(write).pipe(
+    Effect.flatMap(() =>
+      Option.match(MutableRef.get(failure), { onNone: () => Effect.void, onSome: Effect.fail }),
+    ),
+  );
+};
 
 export const makeLiveProcessProfiler = Effect.fn("ProcessProfiler.live")(function* () {
   const fs = yield* FileSystem.FileSystem;
@@ -189,27 +218,8 @@ export const makeLiveProcessProfiler = Effect.fn("ProcessProfiler.live")(functio
         .pipe(Effect.andThen(secureFile(target)), Effect.mapError(profileError("write profile"))),
     writeChunks: (target, produce) =>
       Effect.acquireUseRelease(
-        Effect.try({
-          try: () => openSynchronousFileWriter(target),
-          catch: profileError("open heap snapshot"),
-        }),
-        (writer) => {
-          const failure = MutableRef.make(Option.none<ProcessProfileError>());
-          return produce((chunk) => {
-            if (Option.isSome(MutableRef.get(failure))) return;
-            try {
-              writer.write(chunk);
-            } catch (cause) {
-              MutableRef.set(failure, Option.some(profileError("write heap snapshot")(cause)));
-            }
-          }).pipe(
-            Effect.andThen(
-              Effect.suspend(() =>
-                Option.match(MutableRef.get(failure), { onNone: () => Effect.void, onSome: Effect.fail }),
-              ),
-            ),
-          );
-        },
+        openChunkWriter(target),
+        (writer) => writeEachChunk(writer, produce),
         (writer, exit) =>
           Effect.try({
             try: writer.close,

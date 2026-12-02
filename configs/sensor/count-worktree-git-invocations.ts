@@ -44,7 +44,7 @@ const platformLayer = Layer.mergeAll(
     Effect.map(ChildProcessSpawner.ChildProcessSpawner, (spawner) =>
       ChildProcessSpawner.make((command) => spawner.spawn(withGitEnvironment(command))),
     ),
-  ).pipe(Layer.provide(NodeChildProcessSpawner.layer.pipe(Layer.provide(nodeDependencies)))),
+  ).pipe(Layer.provide(NodeChildProcessSpawner.layer), Layer.provide(nodeDependencies)),
   nodeDependencies,
 );
 const countedGitLayer = countingLayer.pipe(Layer.provide(gitLayer));

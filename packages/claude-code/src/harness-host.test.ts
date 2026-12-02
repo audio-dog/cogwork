@@ -3,6 +3,7 @@ import { assert, describe, it } from "@effect/vitest";
 import { toolDefinition } from "@tanstack/ai";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
@@ -74,8 +75,7 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
       ]);
       const catalog = harness.catalogs.get(name);
 
-      assert.isNotNull(catalog);
-      if (!catalog) return;
+      assert.exists(catalog);
       assert.deepStrictEqual(
         catalog.models.map(({ value }) => value),
         claudeModelCatalog.models.map(({ value }) => value),
@@ -295,14 +295,15 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
           const fresh = yield* harness
             .run(makeRequest(handle.id))
             .pipe(Stream.runCollect, Effect.timeout("2 minutes"));
-          const handleId = sessionHandles(fresh)[0];
-          if (!handleId) return assert.fail("authenticated Claude emitted no Session handle");
+          const sessionHandle = Option.fromNullishOr(sessionHandles(fresh)[0]);
+          if (Option.isNone(sessionHandle))
+            return assert.fail("authenticated Claude emitted no Session handle");
           assert.lengthOf(structuredObjects(fresh), 1);
           const resumed = yield* harness.run(makeRequest(handle.id, { session: resumedSession })).pipe(
             Stream.runCollect,
             Effect.provideService(SessionStore.SessionStore, {
               ...sessionStore,
-              resumeHandle: () => Effect.succeed(handleId),
+              resumeHandle: () => Effect.succeed(Option.getOrNull(sessionHandle)),
             }),
             Effect.timeout("2 minutes"),
           );
