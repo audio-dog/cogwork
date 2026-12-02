@@ -83,7 +83,7 @@ const registeredWorkspace = Effect.fn("Daemon.registeredWorkspace")(function* (i
   });
 });
 
-const orUnavailable = <A>(target: A | null, message: string) =>
+const orUnavailable = <A>(target: A, message: string) =>
   Effect.fromNullishOr(target).pipe(
     Effect.mapError(() => new IssueTrackerError({ reason: "unavailable", message })),
   );
@@ -142,7 +142,7 @@ export const getIssueTrackerPeople = Effect.fn("Daemon.GetIssueTrackerPeople")(f
     });
   }
   const people = yield* orUnavailable(
-    issueTrackerPeople.get(tracker) ?? null,
+    issueTrackerPeople.get(tracker),
     `Issue tracker ${tracker} has no people list`,
   );
   const listed = yield* people(workspace, payload.connection);

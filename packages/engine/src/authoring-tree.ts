@@ -80,9 +80,9 @@ export const scanAuthoringTrees = Effect.fn("AuthoringTree.scan")(function* (
     target: string,
   ) {
     const canonical = yield* realPath(target);
-    if (canonical === null || !isWithin(boundary, canonical)) return Option.none<string>();
+    if (canonical === null || !isWithin(boundary, canonical)) return Option.none();
     const info = yield* fs.stat(canonical);
-    return info.type === "File" ? Option.some(canonical) : Option.none<string>();
+    return info.type === "File" ? Option.some(canonical) : Option.none();
   });
 
   const scanFlatKind = Effect.fn("AuthoringTree.scanFlatKind")(function* (
