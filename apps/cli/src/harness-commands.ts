@@ -50,32 +50,26 @@ const listHarnesses = Effect.fn("harness.list")(function* (options: {
   yield* Console.log(output);
 });
 
-const setHarnessEnabled = Effect.fn("harness.setEnabled")(function* (options: {
-  readonly harness: string;
-  readonly enabled: boolean;
-}) {
-  const harness = yield* decodeHarness(options.harness);
-  const client = yield* DaemonClient;
-  yield* client.SetHarnessEnabled({ harness, enabled: options.enabled });
-  yield* Console.log(`${harness} Harness ${enablementLabel(options.enabled)}.`);
-});
+const setHarnessEnabled = Effect.fn("harness.setEnabled")(
+  function* (options: { readonly socket: string; readonly harness: string; readonly enabled: boolean }) {
+    const harness = yield* decodeHarness(options.harness);
+    const client = yield* DaemonClient;
+    yield* client.SetHarnessEnabled({ harness, enabled: options.enabled });
+    yield* Console.log(`${harness} Harness ${enablementLabel(options.enabled)}.`);
+  },
+  (effect, options) => effect.pipe(provideClient(options.socket)),
+);
 
 const enableCommand = (enabled: boolean) =>
   Command.make(enabled ? "enable" : "disable", {
     socket: socketFlag,
     harness: harnessArgument,
-  }).pipe(
-    Command.withHandler((options) =>
-      setHarnessEnabled({ harness: options.harness, enabled }).pipe(provideClient(options.socket)),
-    ),
-  );
+  }).pipe(Command.withHandler((options) => setHarnessEnabled({ ...options, enabled })));
+
+const listCommand = Command.make("list", { socket: socketFlag, controlStore: controlStoreFlag }).pipe(
+  Command.withHandler(listHarnesses),
+);
 
 export const harnessCommand = Command.make("harness").pipe(
-  Command.withSubcommands([
-    Command.make("list", { socket: socketFlag, controlStore: controlStoreFlag }).pipe(
-      Command.withHandler(listHarnesses),
-    ),
-    enableCommand(true),
-    enableCommand(false),
-  ]),
+  Command.withSubcommands([listCommand, enableCommand(true), enableCommand(false)]),
 );
