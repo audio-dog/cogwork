@@ -31,6 +31,7 @@ import {
 import type { HarnessRunner } from "./harness";
 import { PerformanceHealthSource } from "./performance-health-source";
 import * as RunLedger from "./run-ledger";
+import { inMemoryGateServer } from "./tool-gate-fixtures";
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
@@ -263,6 +264,7 @@ function makeSlackReviewServerFixture() {
       clientLayer,
       serverLayer: Daemon.serverLayer({
         transport,
+        toolGateServer: inMemoryGateServer,
         credentials: slackReviewCredentials,
         contextAssembler: contextAssemblerLayer,
         runLedger: RunLedger.layerMemoryCore,

@@ -2,27 +2,22 @@ import { spawnSync } from "node:child_process";
 import { realpath, stat } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
-const isRecord = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
-
 const patchPaths = (patch) =>
   [...patch.matchAll(/^\*\*\* (?:(?:Add|Update|Delete) File|Move to): (.+)$/gm)].map((match) => match[1]);
 
-const singleFilePath = (value) =>
-  isRecord(value) && typeof value.file_path === "string" ? [value.file_path] : [];
+const singleFilePath = (value) => {
+  const path = `${value?.file_path ?? ""}`;
+  return path === "" ? [] : [path];
+};
 
 const codexPaths = (payload) => {
-  if (payload.tool_name === "apply_patch") {
-    return isRecord(payload.tool_input) && typeof payload.tool_input.command === "string"
-      ? patchPaths(payload.tool_input.command)
-      : [];
-  }
+  if (payload.tool_name === "apply_patch") return patchPaths(`${payload.tool_input?.command ?? ""}`);
   if (payload.tool_name !== "Edit" && payload.tool_name !== "Write") return [];
   return singleFilePath(payload.tool_input);
 };
 
 const pathsFromPayload = (payload) => {
-  if (!isRecord(payload)) return [];
-  if (payload.hook_event_name === "PostToolUse") return codexPaths(payload);
+  if (payload?.hook_event_name === "PostToolUse") return codexPaths(payload);
   return singleFilePath(payload);
 };
 
@@ -91,7 +86,7 @@ const run = async () => {
   const paths = pathsFromPayload(payload);
   if (paths.length === 0) return;
 
-  const workingDirectory = typeof payload.cwd === "string" ? payload.cwd : process.cwd();
+  const workingDirectory = `${payload.cwd ?? ""}` || process.cwd();
   const files = await eligibleFiles(paths, checkout, workingDirectory);
   if (files.length === 0) return;
   process.exitCode = tidyFiles(checkout, files);

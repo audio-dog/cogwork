@@ -1,5 +1,6 @@
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { HarnessName, TrimmedNonEmptyString } from "./base-schemas";
@@ -47,12 +48,12 @@ const HarnessModelOptionValue = Schema.Struct({
   label: TrimmedNonEmptyString,
 });
 
-interface SelectOptionShape {
+interface SelectOptionCandidate {
   readonly values: ReadonlyArray<{ readonly value: string }>;
   readonly defaultValue: string;
 }
 
-const validSelectOption = Schema.makeFilter((descriptor: SelectOptionShape) => {
+const validSelectOption = Schema.makeFilter((descriptor: SelectOptionCandidate) => {
   const values = descriptor.values.map(({ value }) => value);
   const hasValidValues =
     values.length > 0 && new Set(values).size === values.length && values.includes(descriptor.defaultValue);
@@ -81,10 +82,10 @@ export const harnessModelOptionAccepts = (
   value: string | boolean | undefined,
 ) =>
   HarnessModelOptionDescriptor.match(descriptor, {
-    boolean: () => typeof value === "boolean",
+    boolean: () => Predicate.isBoolean(value),
     select: ({ values }) => {
       const isAllowedSelectValue =
-        typeof value === "string" && values.some((choice) => choice.value === value);
+        Predicate.isString(value) && values.some((choice) => choice.value === value);
       return isAllowedSelectValue;
     },
   });
@@ -134,7 +135,7 @@ export class HarnessManagedCatalogModel extends Schema.Class<
   default: Schema.Boolean,
 }) {}
 
-interface ManagedCatalogShape {
+interface ManagedCatalogCandidate {
   readonly models: ReadonlyArray<{
     readonly value: string;
     readonly default: boolean;
@@ -148,7 +149,7 @@ interface ManagedCatalogShape {
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
-const validManagedCatalog = Schema.makeFilter((catalog: ManagedCatalogShape) => {
+const validManagedCatalog = Schema.makeFilter((catalog: ManagedCatalogCandidate) => {
   const modelIds = catalog.models.map(({ value }) => value);
   const modelsById = new Map(catalog.models.map((model) => [model.value, model]));
   const hasUniqueModels = new Set(modelIds).size === modelIds.length;

@@ -340,7 +340,7 @@ export const computeFileDiffBatch = Effect.fn("Tools.computeFileDiffBatch")(func
   const scope = yield* externalDiff;
   if (yield* externalDiffConfigured(sandbox, scope, paths)) return yield* computeIndividually();
   const entries = yield* baseEntries(sandbox, baseSha, paths);
-  const diffablePaths = files.filter(({ path }) => !entries.get(path)?.directory).map(({ path }) => path);
+  const diffablePaths = paths.filter((path) => !entries.get(path)?.directory);
   const trackedDiffs = yield* streamBatchDiff(sandbox, baseSha, diffablePaths);
   if (Option.isNone(trackedDiffs)) return yield* computeIndividually();
   return yield* Effect.forEach(

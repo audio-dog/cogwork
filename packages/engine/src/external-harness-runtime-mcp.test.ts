@@ -281,37 +281,5 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
         assert.deepStrictEqual(probe.resolved, []);
       }),
     );
-
-    it.effect(
-      "launches without a credential for a Plugin MCP server that waits on the Tool gate, and does not project it",
-      () =>
-        Effect.gen(function* () {
-          const probe = new ControlledProbe();
-          const harness = makeHarness(descriptor(terminalEvents, probe));
-          const plan = RunPlan.make(
-            Struct.assign(request, {
-              mcp: [
-                RunPlanMcpServer.make({
-                  identity: "plugin:linear/mcp/linear",
-                  name: "linear",
-                  projectedName: "linear",
-                  endpoint: "https://mcp.linear.app/mcp",
-                  authenticated: true,
-                  unavailableReason: "Tool gate pending",
-                }),
-              ],
-            }),
-          );
-
-          yield* harness
-            .run({ plan, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
-            .pipe(Stream.runDrain);
-
-          assert.deepStrictEqual(
-            probe.resolved.map(({ request }) => request.mcp),
-            [[]],
-          );
-        }),
-    );
   });
 });

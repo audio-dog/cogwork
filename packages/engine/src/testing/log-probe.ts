@@ -6,7 +6,7 @@ import * as MutableRef from "effect/MutableRef";
 import * as References from "effect/References";
 
 export interface CapturedLog {
-  readonly annotations: Record<string, unknown>;
+  readonly annotations: ReturnType<typeof References.CurrentLogAnnotations.defaultValue>;
   readonly message: unknown;
 }
 

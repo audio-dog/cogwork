@@ -2,6 +2,7 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
+import { flow } from "effect/Function";
 import * as Schema from "effect/Schema";
 
 import { WorkspaceId } from "./base-schemas";
@@ -13,8 +14,19 @@ import {
   workflowOperationResultSchema,
 } from "./workflow-operation-result";
 
-const jsonMember = (value: unknown, key: string) =>
-  typeof value === "object" && value !== null ? Reflect.get(value, key) : undefined;
+const decodeResultProperties = Schema.decodeUnknownEffect(
+  Schema.Struct({ properties: Schema.Struct({ answers: Schema.Unknown, inputs: Schema.Unknown }) }),
+);
+const decodeInputProperties = Schema.decodeUnknownEffect(
+  Schema.Struct({
+    properties: Schema.Struct({
+      inputs: Schema.Struct({
+        required: Schema.Unknown,
+        properties: Schema.Struct({ review_comments: Schema.Unknown }),
+      }),
+    }),
+  }),
+);
 
 const cogworkWorkspace = WorkspaceId.make("cogwork");
 
@@ -105,10 +117,10 @@ describe("Workflow Operation result", () => {
         cogworkWorkspace,
       ),
     );
-    const refusal = (result: unknown) => {
-      const exit = decodeEmpty(result);
-      return Exit.isFailure(exit) ? Cause.pretty(exit.cause) : "decoded";
-    };
+    const refusal = flow(
+      decodeEmpty,
+      Exit.match({ onFailure: (cause) => Cause.pretty(cause), onSuccess: () => "decoded" }),
+    );
 
     it("decodes empty answers and inputs and refuses any key in them", () => {
       assert.isTrue(Exit.isSuccess(decodeEmpty(emptyResult)));
@@ -119,65 +131,60 @@ describe("Workflow Operation result", () => {
       );
     });
 
-    it("builds answers and inputs as strict empty objects", () => {
-      const properties = jsonMember(
-        workflowOperationResultJsonSchema(
-          noQuestionsOperation,
-          noInputsCatalog,
-          [cogworkWorkspace],
-          cogworkWorkspace,
-        ),
-        "properties",
-      );
-      const strictEmptyObject = { type: "object", additionalProperties: false };
+    it.effect("builds answers and inputs as strict empty objects", () =>
+      Effect.gen(function* () {
+        const { properties } = yield* decodeResultProperties(
+          workflowOperationResultJsonSchema(
+            noQuestionsOperation,
+            noInputsCatalog,
+            [cogworkWorkspace],
+            cogworkWorkspace,
+          ),
+        );
+        const strictEmptyObject = { type: "object", additionalProperties: false };
 
-      assert.deepStrictEqual(jsonMember(properties, "answers"), strictEmptyObject);
-      assert.deepStrictEqual(jsonMember(properties, "inputs"), strictEmptyObject);
-    });
+        assert.deepStrictEqual(properties.answers, strictEmptyObject);
+        assert.deepStrictEqual(properties.inputs, strictEmptyObject);
+      }),
+    );
   });
 
-  it("builds review comments as one required list shape", () => {
-    const reviewEntry = {
-      ...baseCatalog.entries[1],
-      key: WorkflowCatalogKey.make("github.post-review"),
-      agentInputs: ["pull_request", "review_body", "review_comments"],
-    };
-    const reviewCatalog = { ...baseCatalog, entries: [reviewEntry] };
-    const reviewOperation = {
-      ...operation,
-      transitions: [
-        {
-          ...transition,
-          actions: [{ entry: reviewEntry.key, parameters: [] }],
-        },
-      ],
-    };
-    const json = workflowOperationResultJsonSchema(reviewOperation, reviewCatalog);
-    const inputs = jsonMember(jsonMember(json, "properties"), "inputs");
+  it.effect("builds review comments as one required list shape", () =>
+    Effect.gen(function* () {
+      const reviewEntry = {
+        ...baseCatalog.entries[1],
+        key: WorkflowCatalogKey.make("github.post-review"),
+        agentInputs: ["pull_request", "review_body", "review_comments"],
+      };
+      const reviewCatalog = { ...baseCatalog, entries: [reviewEntry] };
+      const reviewOperation = {
+        ...operation,
+        transitions: [
+          {
+            ...transition,
+            actions: [{ entry: reviewEntry.key, parameters: [] }],
+          },
+        ],
+      };
+      const json = workflowOperationResultJsonSchema(reviewOperation, reviewCatalog);
+      const { inputs } = (yield* decodeInputProperties(json)).properties;
 
-    assert.isObject(inputs);
-    if (typeof inputs !== "object" || inputs === null || !("properties" in inputs)) {
-      return assert.fail("expected input properties");
-    }
-    assert.deepStrictEqual(jsonMember(inputs, "required"), [
-      "pull_request",
-      "review_body",
-      "review_comments",
-    ]);
-    assert.deepStrictEqual(jsonMember(jsonMember(inputs, "properties"), "review_comments"), {
-      type: "array",
-      items: {
-        type: "object",
-        properties: {
-          path: { type: "string" },
-          line: { type: "integer", exclusiveMinimum: 0, maximum: Number.MAX_SAFE_INTEGER },
-          body: { type: "string" },
+      assert.deepStrictEqual(inputs.required, ["pull_request", "review_body", "review_comments"]);
+      assert.deepStrictEqual(inputs.properties.review_comments, {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            path: { type: "string" },
+            line: { type: "integer", exclusiveMinimum: 0, maximum: Number.MAX_SAFE_INTEGER },
+            body: { type: "string" },
+          },
+          required: ["path", "line", "body"],
+          additionalProperties: false,
         },
-        required: ["path", "line", "body"],
-        additionalProperties: false,
-      },
-    });
-  });
+      });
+    }),
+  );
 
   it.effect("decodes at most 50 for-each elements", () =>
     Effect.gen(function* () {

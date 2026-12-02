@@ -12,17 +12,26 @@ import {
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { externalHarnessDeclaration } from "./external-harness-runtime";
-import type { HarnessRunner } from "./harness";
+import type { HarnessRequest, HarnessRunner } from "./harness";
 import type { RegisteredWorkspace } from "./projector";
 import { emptyRegistry } from "./projector";
 import { RunLedger } from "./run-ledger";
 import { RunRecorder } from "./run-recorder";
 import { emptyService as emptySourceControl } from "./source-control";
+import {
+  callGate,
+  GateClient,
+  linearBearer,
+  linearConnection,
+  linearGatedServer,
+  VendorCalls,
+} from "./tool-gate-fixtures";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { make as makeNotifications } from "./workflow-notification";
 import { admission, granolaAdmission } from "./workflow-run-admissions-fixtures";
@@ -44,6 +53,14 @@ import {
   workflowServiceWith,
 } from "./workflow-run-documents-fixtures";
 import { requirements, resultEvent, testProgram } from "./workflow-run-fixtures";
+
+const gatedEndpointOf = (request: HarnessRequest) => {
+  const [server] = request.plan.mcp;
+  return server && "endpoint" in server ? server.endpoint : "";
+};
+
+const gateTokenOf = (request: HarnessRequest) =>
+  request.mcpCredentials.get(request.plan.mcp[0]?.identity ?? "") ?? null;
 
 describe("WorkflowRun", () => {
   it.effect("includes artifacts already created by the lineage in Work context", () =>
@@ -167,6 +184,7 @@ describe("WorkflowRun", () => {
           {
             mcp: plan?.mcp.map((server) => [
               server.identity,
+              "endpoint" in server ? server.endpoint : null,
               "unavailableReason" in server ? server.unavailableReason : null,
             ]),
             dropped: plan?.provenance.resolution.flatMap(({ dropped }) =>
@@ -174,8 +192,91 @@ describe("WorkflowRun", () => {
             ),
           },
           {
-            mcp: [["plugin:linear/mcp/linear", "Tool gate pending"]],
+            mcp: [["plugin:linear/mcp/linear", "http://127.0.0.1:4100/mcp", null]],
             dropped: [["plugin:slack/mcp/slack", "its required Connection is not ready"]],
+          },
+        );
+      }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
+  const linearContribution: PluginContribution = {
+    ...pluginServer("linear", true),
+    load: PluginContributionLoad.cases.Loaded.make({
+      mcpServer: {
+        endpoint: linearGatedServer.endpoint,
+        secretEnv: null,
+        tools: linearGatedServer.tools,
+        credentialAvailable: true,
+        connectionId: linearConnection,
+      },
+    }),
+  };
+  const getIssue = {
+    jsonrpc: "2.0",
+    id: 7,
+    method: "tools/call",
+    params: { name: "get_issue", arguments: { id: "LIN-1" } },
+  };
+
+  it.effect(
+    "a read-only Run calls a Linear read tool through the Tool gate, and the gate refuses its token after the Run",
+    () =>
+      Effect.gen(function* () {
+        const gateClient = yield* GateClient;
+        const seen = yield* Ref.make<
+          ReadonlyArray<{ readonly request: HarnessRequest; readonly reply: unknown }>
+        >([]);
+        const { runner } = yield* testProgram([], {
+          pluginContributions: [linearContribution],
+          run: (request) =>
+            Stream.fromEffect(
+              callGate(gatedEndpointOf(request), gateTokenOf(request), getIssue).pipe(
+                Effect.provideService(GateClient, gateClient),
+                Effect.orDie,
+                Effect.tap(({ body }) => Ref.update(seen, (calls) => [...calls, { request, reply: body }])),
+                Effect.andThen(
+                  resultEvent({
+                    summary: "Read",
+                    stuck: false,
+                    answers: { done: "yes" },
+                    inputs: { notification: "Read" },
+                  }),
+                ),
+              ),
+            ),
+        });
+
+        yield* runner.execute(admission);
+        const [call] = yield* Ref.get(seen);
+        const request = call?.request;
+        const afterRun = request
+          ? yield* callGate(gatedEndpointOf(request), gateTokenOf(request), getIssue)
+          : null;
+
+        assert.deepStrictEqual(
+          {
+            profile: request?.plan.harness.profile,
+            endpoints: request?.plan.mcp.map((server) => ("endpoint" in server ? server.endpoint : null)),
+            credentials: [...(request?.mcpCredentials.values() ?? [])].map(
+              (credential) => Redacted.value(credential) === linearBearer,
+            ),
+            reply: call?.reply,
+            vendorAuthorization: (yield* Ref.get(yield* VendorCalls)).map(
+              ({ authorization }) => authorization,
+            ),
+            afterRunStatus: afterRun?.status,
+          },
+          {
+            profile: "read-only",
+            endpoints: ["http://127.0.0.1:4100/mcp"],
+            credentials: [false],
+            reply: {
+              jsonrpc: "2.0",
+              id: 7,
+              result: { content: [{ type: "text", text: "vendor ran get_issue" }] },
+            },
+            vendorAuthorization: [`Bearer ${linearBearer}`],
+            afterRunStatus: 401,
           },
         );
       }).pipe(Effect.provide(requirements), Effect.scoped),

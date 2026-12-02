@@ -1,3 +1,4 @@
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import type { TokenUsage } from "./run";
@@ -206,7 +207,7 @@ export type AgUiCorrelation = typeof AgUiCorrelation.Type;
 
 const stringField = (event: AgUiEvent, key: string) => {
   const value = event[key];
-  return typeof value === "string" ? value : null;
+  return Predicate.isString(value) ? value : null;
 };
 
 export const agUiCorrelation = (event: AgUiEvent) => ({
@@ -229,12 +230,12 @@ export const agUiIsSessionHandleEvent = Schema.is(AgUiSessionHandleEvent);
 
 export const agUiUsage = (event: AgUiEvent): TokenUsage | null => {
   if (!AgUiEvent.guards.RUN_FINISHED(event) || !event.usage) return null;
-  return {
+  const usage = {
     inputTokens: event.usage.promptTokens,
     outputTokens: event.usage.completionTokens,
     totalTokens: event.usage.totalTokens,
-    ...(event.usage.estimated ? { estimated: true } : {}),
   };
+  return event.usage.estimated ? { ...usage, estimated: true } : usage;
 };
 
 export const agUiDisplayName = (event: AgUiEvent) =>

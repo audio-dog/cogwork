@@ -10,7 +10,7 @@ import * as Struct from "effect/Struct";
 import { TestClock } from "effect/testing";
 
 import { cursorRunner } from "./harness";
-import { cursorName, fakeCursorAgent, harnessRunnerLayer, request } from "./harness-fixtures";
+import { cursorName, directoryInfo, fakeCursorAgent, harnessRunnerLayer, request } from "./harness-fixtures";
 import { cursorCatalog } from "./models.generated";
 
 const makeProbedRunners = Effect.fn("CursorTest.makeProbedRunners")(
@@ -156,7 +156,7 @@ describe("Cursor Harness registry", { timeout: 30_000 }, () => {
       const invalid = request("/unreadable-cursor-checkout");
       const runner = cursorRunner({ name: cursorName });
       const unreadable = FileSystem.makeNoop({
-        stat: () => Effect.succeed({ type: "Directory" } as FileSystem.File.Info),
+        stat: () => Effect.succeed(directoryInfo),
       });
 
       const error = yield* Harness.make([runner])
