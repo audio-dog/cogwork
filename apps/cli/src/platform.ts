@@ -231,13 +231,12 @@ export const gitLayer = Layer.effect(
         ),
       addWorktree: ({ repoPath, worktreePath, branch, startPoint }) =>
         runGit(repoPath, ["worktree", "add", "-B", branch, worktreePath, startPoint]).pipe(Effect.asVoid),
-      removeWorktree: (repoPath, worktreePath, force) => {
-        return runGit(repoPath, ["worktree", "remove", ...(force ? ["--force"] : []), worktreePath]).pipe(
+      removeWorktree: (repoPath, worktreePath, force) =>
+        runGit(repoPath, ["worktree", "remove", ...(force ? ["--force"] : []), worktreePath]).pipe(
           Effect.onError(() => pruneWorktrees(repoPath)),
           Effect.andThen(pruneWorktrees(repoPath)),
           Effect.asVoid,
-        );
-      },
+        ),
       listWorktrees: (repoPath) =>
         runGit(repoPath, ["worktree", "list", "--porcelain", "-z"]).pipe(
           Effect.map(parseWorktrees),
@@ -331,7 +330,7 @@ export const worktreeFsLayer = Layer.effect(
         onSuccess: () => Effect.succeed(true),
       });
 
-    const quarantineHoldsRepository = (quarantine: string, resolvedTarget: string) =>
+    const inspectOrRestore = (quarantine: string, resolvedTarget: string) =>
       fs.stat(quarantine).pipe(
         Effect.flatMap((info) =>
           info.type === "Directory" ? holdsGitEntry(path.join(quarantine, ".git")) : Effect.succeed(false),
@@ -343,7 +342,7 @@ export const worktreeFsLayer = Layer.effect(
       const resolvedTarget = path.join(realParent, path.basename(target));
       const quarantine = `${resolvedTarget}.cogwork-debris-${SecureRandom.uuidV4Unsafe()}`;
       return fs.rename(resolvedTarget, quarantine).pipe(
-        Effect.andThen(quarantineHoldsRepository(quarantine, resolvedTarget)),
+        Effect.andThen(inspectOrRestore(quarantine, resolvedTarget)),
         Effect.flatMap((holdsRepository) =>
           holdsRepository
             ? Effect.as(fs.rename(quarantine, resolvedTarget), false)
@@ -437,9 +436,11 @@ export const contextFsLayer = Layer.effect(
       );
 
     const readFiles = (target: string, options?: { readonly recursive?: boolean }) =>
-      fs.readDirectory(target, options).pipe(
+      Effect.catch(
+        fs.readDirectory(target, options),
+        recoverNotFound(Effect.succeed([]), fail(`read files ${target}`)),
+      ).pipe(
         Effect.flatMap((entries) => Effect.filter(entries, (entry) => isFile(path.join(target, entry)))),
-        Effect.catchTag("PlatformError", recoverNotFound(Effect.succeed([]), fail(`read files ${target}`))),
       );
 
     return {
