@@ -423,8 +423,8 @@ export function AttentionClientProvider({
         }),
       ),
     );
-  const withCurrentAttempt = (item: ParkedItem, run: (attempt: RunId) => Promise<boolean>) => {
-    if (item.attempt) return run(item.attempt);
+  const withCurrentAttempt = (item: ParkedItem, send: (attempt: RunId) => Promise<boolean>) => {
+    if (item.attempt) return send(item.attempt);
     setFailure("This parked item has no current attempt");
     return Promise.resolve(false);
   };
