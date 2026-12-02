@@ -7,6 +7,8 @@ import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as HttpClient from "effect/http/HttpClient";
+import type * as HttpServer from "effect/http/HttpServer";
+import type * as HttpServerError from "effect/http/HttpServerError";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import type { PlatformError } from "effect/PlatformError";
@@ -55,6 +57,7 @@ import { httpClientLayer as slackClientLayer } from "./slack-client";
 import { make as makeSlackSource } from "./slack-source";
 import { layer as slackWriteLayer } from "./slack-write";
 import { SourceControlProvider } from "./source-control";
+import { layer as toolGateLayer } from "./tool-gate";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";
 import { layer as triggerObservationLayer } from "./trigger-observation";
 import { controlStoreTriggerObservationStoreLayer } from "./trigger-observation-store";
@@ -74,6 +77,7 @@ import type { WorktreeManager } from "./worktree";
 
 export interface HostAdapters<E = never, R = never> {
   readonly transport: Layer.Layer<RpcServer.Protocol, E, RpcSerialization.RpcSerialization | R>;
+  readonly toolGateServer: Layer.Layer<HttpServer.HttpServer, E | HttpServerError.ServeError, R>;
   readonly credentials: Layer.Layer<CredentialStore, E, HttpClient.HttpClient | R>;
   readonly granolaLogin?: Layer.Layer<never, E, R | SecureRandom.SecureRandom>;
   readonly slackLogin?: Layer.Layer<
@@ -142,6 +146,7 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
       adapters.pluginCatalogPath ?? fileURLToPath(new URL("../plugins/catalog.json", import.meta.url)),
     provisionRoot: adapters.pluginProvisionRoot ?? `${adapters.controlStorePath}.plugins`,
   }).pipe(Layer.provide(controlStore), Layer.provide(connections));
+  const toolGate = toolGateLayer.pipe(Layer.provide(adapters.toolGateServer), Layer.provide(connections));
   const registry = workspaceRegistryLayer(adapters.controlStorePath, adapters.userAgentsDir).pipe(
     Layer.provideMerge(controlStore),
   );
@@ -255,6 +260,7 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
         triggerObservation,
         adapters.worktrees,
         runControlLayer,
+        toolGate,
       ),
     ),
   );

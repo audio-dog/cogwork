@@ -238,7 +238,7 @@ const mcpSelection = (enabled?: boolean) => {
       identity: "local:repo/mcp/linear",
       name: "linear",
       projectedName: "linear",
-      endpoint: "https://mcp.example.test/readonly",
+      endpoint: "http://127.0.0.1:4100/mcp",
       authenticated: true,
       unavailableReason: null,
     }),
@@ -330,7 +330,7 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
       allowedDomains: [],
     },
     mcpCredentials: overrides.mcp
-      ? new Map([["local:repo/mcp/linear", Redacted.make("mcp-test-bearer")]])
+      ? new Map([["local:repo/mcp/linear", Redacted.make("gate-test-token")]])
       : new Map(),
   };
 };
