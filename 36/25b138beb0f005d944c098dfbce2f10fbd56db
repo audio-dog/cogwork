@@ -1,0 +1,121 @@
+configs/lint/areas/d-03.ts
+  s_b3115ce64b2707::t_1985708ccdf0e4 1-6
+configs/lint/areas/d-06.ts
+  s_b3115ce64b2707::t_96c7be5d6631f7 1-6
+configs/lint/areas/d-07.ts
+  s_b3115ce64b2707::t_c2b0b735d14249 1-21
+configs/lint/areas/e-01.ts
+  s_b3115ce64b2707::t_b4acd266b40c47 1-6
+configs/lint/areas/e-02.ts
+  s_b3115ce64b2707::t_60fa34c2017689 1-6
+configs/lint/areas/e-03.ts
+  s_b3115ce64b2707::t_f59cd7fabf5fe0 1-6
+configs/lint/areas/e-04.ts
+  s_b3115ce64b2707::t_cb71d7b381e6f3 1-6
+configs/lint/areas/e-05.ts
+  s_b3115ce64b2707::t_55e8fced243efd 1-6
+configs/lint/areas/e-06.ts
+  s_b3115ce64b2707::t_4dde44aa4bd5fa 1-6
+configs/lint/areas/e-08.ts
+  s_b3115ce64b2707::t_24336f8abe32e5 1-6
+configs/lint/areas/e-09.ts
+  s_b3115ce64b2707::t_153549759f3788 1-6
+configs/lint/areas/e-10.ts
+  s_b3115ce64b2707::t_66ef9897628869 1-6
+configs/lint/areas/e-11.ts
+  s_b3115ce64b2707::t_9be1ed8acc7132 1-6
+configs/lint/areas/e-12.ts
+  s_b3115ce64b2707::t_b9916f7735cba9 1-6
+configs/lint/areas/e-13.ts
+  s_b3115ce64b2707::t_5fe1982b4b49cd 1-6
+configs/lint/areas/e-14.ts
+  s_b3115ce64b2707::t_09cab8679a662e 1-6
+configs/lint/areas/e-15.ts
+  s_b3115ce64b2707::t_f6469a12ca1473 1-6
+configs/lint/areas/e-16.ts
+  s_b3115ce64b2707::t_e1833a8c8d9b07 1-6
+configs/lint/areas/e-17.ts
+  s_b3115ce64b2707::t_a6cf9916e60fa8 1-6
+configs/lint/areas/e-18.ts
+  s_b3115ce64b2707::t_4b2949d6956647 1-6
+configs/lint/areas/e-19.ts
+  s_b3115ce64b2707::t_98bfdb95ac5092 1-6
+configs/lint/areas/e-21.ts
+  s_b3115ce64b2707::t_bca8806dff186a 1-6
+configs/lint/areas/e-22.ts
+  s_b3115ce64b2707::t_31b3d7a980e3d1 1-6
+configs/lint/areas/e-23.ts
+  s_b3115ce64b2707::t_8f171a6bd84c96 1-6
+configs/lint/areas/e-24.ts
+  s_b3115ce64b2707::t_0e76ebdbf02a93 1-6
+configs/lint/areas/e-25.ts
+  s_b3115ce64b2707::t_86685780a4fe86 1-6
+configs/lint/areas/e-26.ts
+  s_b3115ce64b2707::t_3f4d839d075689 1-6
+configs/lint/areas/e-27.ts
+  s_b3115ce64b2707::t_6e9c064359e70f 1-6
+configs/lint/areas/e-28.ts
+  s_b3115ce64b2707::t_56dbcd351d0cbd 1-6
+configs/lint/areas/e-29.ts
+  s_b3115ce64b2707::t_80edb183523650 1-6
+configs/lint/areas/e-30.ts
+  s_b3115ce64b2707::t_8e417204719df3 1-6
+configs/lint/areas/e-31.ts
+  s_b3115ce64b2707::t_7b811f47cdcd39 1-6
+configs/lint/areas/e-32.ts
+  s_b3115ce64b2707::t_d1fd7f1ee3ff6f 1-6
+configs/lint/areas/e-33.ts
+  s_b3115ce64b2707::t_c0faf151a7f553 1-6
+configs/lint/areas/e-35.ts
+  s_b3115ce64b2707::t_f0ecdcf2ea9764 1-6
+configs/lint/areas/e-36.ts
+  s_b3115ce64b2707::t_1627f98d7ec6b6 1-6
+configs/lint/areas/e-37.ts
+  s_b3115ce64b2707::t_36e6508032b0f1 1-6
+configs/lint/areas/e-38.ts
+  s_b3115ce64b2707::t_d0692b1a40c7bf 1-6
+configs/lint/areas/e-39.ts
+  s_b3115ce64b2707::t_576fed5f594787 1-6
+configs/lint/areas/e-41.ts
+  s_b3115ce64b2707::t_573089d421381b 1-6
+configs/lint/areas/e-42.ts
+  s_b3115ce64b2707::t_34cbfe9ba7409f 1-6
+configs/lint/areas/e-43.ts
+  s_b3115ce64b2707::t_54febce4682fc4 1-6
+configs/lint/areas/h-01.ts
+  s_b3115ce64b2707::t_c4a70919b3d839 1-6
+configs/lint/areas/h-02.ts
+  s_b3115ce64b2707::t_65a58953a2398d 1-6
+configs/lint/areas/h-03.ts
+  s_b3115ce64b2707::t_0b7729bd192454 1-6
+packages/engine/src/github/client.ts
+  s_b3115ce64b2707::t_2fab883d6d2765 157-159,175
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_b3115ce64b2707::t_be26347b58f98c 16,133,232,253,275
+packages/engine/src/github/performance-issue-filer.ts
+  s_b3115ce64b2707::t_7ffb8e5b51cec7 198,281-282
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_b3115ce64b2707::t_6c0c189277ae7a 119,129,143
+packages/engine/src/github/source-control-target.ts
+  s_b3115ce64b2707::t_7f48ea1432c074 1,33
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_b3115ce64b2707::t_3d13fb038c13dc 152
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  s_b3115ce64b2707::t_db917c72f79c7d 385
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3625b138beb0f005d944c098dfbce2f10fbd56db",
+  "prompts": {},
+  "sessions": {
+    "s_b3115ce64b2707": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "aeb65128-6eca-447b-88cb-5edc4f39b6f2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
