@@ -1,0 +1,81 @@
+apps/desktop/src/main/engine-supervisor-profile.test.ts
+  s_6bdb4e1d35f36b::t_576a3a0f2a4518 1-5,18-26,28-36,38-41,43-44,46-97,99-106,108-141,143-152,154-156,158-164,167-170,178-182,185-188
+apps/desktop/src/main/daemon-bridge.test.ts
+  s_2c70700b0bace3::t_07b887b8d50c45 1,25-30,32-33
+apps/desktop/src/main/daemon-bridge.ts
+  s_2c70700b0bace3::t_e63bc1ae75cc16 2,22-25,28-66,76-78
+apps/desktop/src/main/desktop-environment.test.ts
+  s_2c70700b0bace3::t_a244e51ae7b408 5,35,64-73,77,198,222,238-244,281-283
+apps/desktop/src/main/desktop-environment.ts
+  s_5477c6e565044a::t_2b4cc7041baf7f 31-35,37-39,44-45,54,68,75,82,84,120-121,147,149
+apps/desktop/src/main/desktop-notifications.ts
+  s_aec296d8d119c6::t_60e5effe476600 1,66-82,146-160,195-198
+apps/desktop/src/main/engine-supervisor-fixtures.ts
+  s_09853bc7480719::t_87c901092080b4 44-47,67-69,84-85,100,123-124,133,139,142-146,173-178,202-207
+apps/desktop/src/main/engine-supervisor-output.test.ts
+  s_f6013423649e95::t_cbdd43a87b871c 7-18,20-27,29-35,37-39,41-45,47-52,54-62,64-66,68-71,73-82,84-90,92-99
+apps/desktop/src/main/engine-supervisor-restart.test.ts
+  s_09853bc7480719::t_3ce23b14b89d59 24-28,30-36,39-43,45-47,49-71
+apps/desktop/src/main/engine-supervisor-start.test.ts
+  s_5477c6e565044a::t_77fe06307db874 17-23,25-76,79-101,103-107,109-111,113-115,126-128
+apps/desktop/src/main/engine-supervisor-stop.test.ts
+  s_5477c6e565044a::t_4687b6ffa14aa3 20-21,23-27,29-34,36-37,39-42,44-47,49-52,54-57,59-64,66-68,70-79,81-84,86-93,95-103
+configs/lint/areas/e-08.ts
+  s_5477c6e565044a::t_0d1723a4181d9f 3-4,6-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b8d07e448879284cb833c4dbe123e01578df5ea6",
+  "prompts": {},
+  "sessions": {
+    "s_09853bc7480719": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1ecbba1b-499e-4b79-97a9-c5854c4c0bd8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_2c70700b0bace3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d8cd19bc-f996-42cf-8d4e-d28731c644fb",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_5477c6e565044a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bac5d3d0-99d2-479f-804e-7339db19d80b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6bdb4e1d35f36b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6c8482f2-0784-471f-849c-9db8edc14ec0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_aec296d8d119c6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a8bba5d7-56a5-4ddf-b095-d8aa6add250d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f6013423649e95": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2b280dcf-a5b9-4e17-8226-00b2c41896e8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
