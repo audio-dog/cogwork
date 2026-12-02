@@ -1,0 +1,23 @@
+packages/engine/src/notion-plugin-install.test.ts
+  s_c358c5c52373cc::t_265083c5edae73 1,3,13,34-48,50-54,56-80,82-96
+packages/engine/src/tool-gate-fixtures.ts
+  s_c358c5c52373cc::t_8f15c62de2298e 177-189
+packages/engine/src/tool-gate.test.ts
+  s_c358c5c52373cc::t_63fdf814d0524f 8-15,58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d6b6e930e95e8160ed33dd3f6834f7f9f2d57ab6",
+  "prompts": {},
+  "sessions": {
+    "s_c358c5c52373cc": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d8b89953-198e-4c1e-b78b-a98ea1507993",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
