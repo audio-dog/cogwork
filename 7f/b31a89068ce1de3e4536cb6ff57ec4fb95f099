@@ -1,0 +1,19 @@
+packages/engine/src/hosted-plugin-install.test.ts
+  s_dd78d2774d9e64::t_b8fef9dd4ad4fe 1-7,21-71,73-89,97-99,103,111,114,121,127-130,133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7fb31a89068ce1de3e4536cb6ff57ec4fb95f099",
+  "prompts": {},
+  "sessions": {
+    "s_dd78d2774d9e64": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc28517a-565a-4623-8e2c-8a174370e3c6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
