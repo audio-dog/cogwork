@@ -39,6 +39,7 @@ import {
 } from "./client";
 import { wireCodec } from "./markers";
 import { slackReviewTemplate } from "./provider-slack-review-template";
+import { baseBranchOf, openPullRequestsOf, sameRepositoryHead } from "./provider-stacks";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import { baseDivergenceOf, type GitHubTargetConfig, sourceControlTargetFor } from "./source-control-target";
 
@@ -118,9 +119,6 @@ const make = (
   const daemonPull = (target: GitHubTarget, pull: RawPull) =>
     pull.authorLogin === target.actorLogin || writeAccess.has(pull.authorAssociation);
 
-  const sameRepositoryHead = (target: GitHubRepoRef, pull: RawPull) =>
-    pull.headRepository?.toLowerCase() === `${target.owner}/${target.name}`.toLowerCase();
-
   // The final key is the PR number: the higher number is the newer PR, since GitHub numbers them in
   // creation order.
   const rank = (target: GitHubTarget, item: WorkItem, branch: string, pull: RawPull) =>
@@ -184,9 +182,6 @@ const make = (
       url: pullRequest.url,
       origin,
     });
-
-  const baseBranchOf = (workspace: RegisteredWorkspace, pull: RawPull) =>
-    pull.baseRef ?? workspace.config.worktrees?.baseBranch ?? "main";
 
   const resolvedPull = (workspace: RegisteredWorkspace, pull: RawPull): ResolvedPullRequest => ({
     number: pull.number,
@@ -427,6 +422,7 @@ const make = (
     workflowCatalogContribution: contribution,
     readyToMerge,
     openPullRequestBranches,
+    openPullRequests: openPullRequestsOf(client),
     resolvePullRequest,
     readPullRequest,
     openWorkflowPullRequest: (workspace, input) =>

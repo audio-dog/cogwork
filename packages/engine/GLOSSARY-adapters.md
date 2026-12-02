@@ -11,7 +11,7 @@ The one Trigger source implementation for issue trackers, instantiated once per 
 _Avoid_: GitHub Trigger source, Linear Trigger source (instances, not modules), pull request Trigger source (the source control port's own)
 
 **Source control provider adapter**:
-A concrete implementation of pull-request Trigger sources and Workflow actions, with GitHub the only one today. It also projects the ready-to-merge view from Cogwork origin records and live pull-request state.
+A concrete implementation of pull-request Trigger sources and Workflow actions, with GitHub the only one today. It also projects the ready-to-merge view from Cogwork origin records and live pull-request state. It lists each open pull request of a Workspace with no trust filter: a draft, a pull request that a person opened, and a pull request from a fork are in the list. Each entry has the facts that the **link key** match needs (the head branch and the closing issue numbers), if the head is in the same repository, and the **stack** that holds it, or none. The list does not name a Work item (ADR 0044).
 _Avoid_: Forge, code host, client (the HTTP client is a lower-level detail), plugin
 
 **Link key**:

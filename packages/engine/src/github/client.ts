@@ -11,6 +11,7 @@ import * as Layer from "effect/Layer";
 import type * as Redacted from "effect/Redacted";
 
 import type { IssueTrackerError } from "../issue-tracker";
+import type { PullRequestStack } from "../source-control";
 import { actionsJobLogExcerpt } from "./actions-job-log";
 import { makeIssueClient } from "./client-issues";
 import { makePullClient } from "./client-pulls";
@@ -79,6 +80,7 @@ export interface RawPull {
   readonly headRef: string;
   readonly headRepository: string | null;
   readonly closingIssueNumbers: ReadonlyArray<number>;
+  readonly stack?: PullRequestStack;
   readonly updatedAtMillis: number;
 }
 

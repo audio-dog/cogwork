@@ -17,7 +17,7 @@ import * as Ref from "effect/Ref";
 import type { RegisteredWorkspace } from "../projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "../registry-service";
 import { SourceControlProvider } from "../source-control";
-import { GitHubClient, type RawIssueComment } from "./client";
+import { GitHubClient, type RawIssueComment, type RawPull } from "./client";
 import { wireCodec } from "./markers";
 import { layer } from "./provider";
 
@@ -37,6 +37,21 @@ const workspace: RegisteredWorkspace = {
     linearHistory: false,
   }),
 };
+
+const openPull = (number: number, overrides: Partial<RawPull>): RawPull => ({
+  number,
+  url: `https://github.com/colonylabs/cogwork/pull/${number}`,
+  authorLogin: actor,
+  authorAssociation: "OWNER",
+  draft: false,
+  headSha: `sha-${number}`,
+  baseRef: "main",
+  headRef: `${number}-work-item`,
+  headRepository: "colonylabs/cogwork",
+  closingIssueNumbers: [],
+  updatedAtMillis: 0,
+  ...overrides,
+});
 
 const pullRequest = {
   number: 943,
@@ -85,6 +100,17 @@ const clientLayer = Layer.unwrap(
   Effect.map(GitHubWriteProbe, ({ comments, requested, closed }) =>
     Layer.mock(GitHubClient, {
       authenticatedLogin: () => Effect.succeed("cogwork-bot"),
+      listPulls: () =>
+        Effect.succeed([
+          openPull(1440, { closingIssueNumbers: [1430], stack: { number: 3, position: 1, size: 2 } }),
+          openPull(1441, {
+            baseRef: "1440-work-item",
+            draft: true,
+            stack: { number: 3, position: 2, size: 2 },
+          }),
+          openPull(1442, { authorLogin: "a-person", authorAssociation: "NONE" }),
+          openPull(1443, { headRepository: "a-person/cogwork" }),
+        ]),
       listAllComments: () => Ref.get(comments),
       createComment: (_target, _number, body) =>
         Ref.update(comments, (current) => [
@@ -149,5 +175,56 @@ it.effect("posts a comment on a pull request, then closes it", () =>
       [summary],
     );
     assert.deepStrictEqual(yield* Ref.get(probe.closed), [pullRequest.number]);
+  }).pipe(Effect.provide(providerLayer)),
+);
+
+it.effect("lists each open pull request with its link key facts and its stack, with no trust filter", () =>
+  Effect.gen(function* () {
+    const provider = yield* SourceControlProvider;
+    const noTarget = { ...workspace, repository: undefined };
+
+    assert.deepStrictEqual(yield* provider.openPullRequests(noTarget), []);
+    assert.deepStrictEqual(yield* provider.openPullRequests(workspace), [
+      {
+        number: 1440,
+        headBranch: "1440-work-item",
+        baseBranch: "main",
+        draft: false,
+        author: actor,
+        closingIssueNumbers: [1430],
+        sameRepositoryHead: true,
+        stack: { number: 3, position: 1, size: 2 },
+      },
+      {
+        number: 1441,
+        headBranch: "1441-work-item",
+        baseBranch: "1440-work-item",
+        draft: true,
+        author: actor,
+        closingIssueNumbers: [],
+        sameRepositoryHead: true,
+        stack: { number: 3, position: 2, size: 2 },
+      },
+      {
+        number: 1442,
+        headBranch: "1442-work-item",
+        baseBranch: "main",
+        draft: false,
+        author: "a-person",
+        closingIssueNumbers: [],
+        sameRepositoryHead: true,
+        stack: null,
+      },
+      {
+        number: 1443,
+        headBranch: "1443-work-item",
+        baseBranch: "main",
+        draft: false,
+        author: actor,
+        closingIssueNumbers: [],
+        sameRepositoryHead: false,
+        stack: null,
+      },
+    ]);
   }).pipe(Effect.provide(providerLayer)),
 );
