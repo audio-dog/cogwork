@@ -1,0 +1,25 @@
+packages/engine/src/event-publisher.ts
+  s_0ce48d39f81eca::t_2c4f5c24f9576c 106-116,119
+packages/engine/src/external-harness-runtime.test.ts
+  s_0ce48d39f81eca::t_5ede13e82215cc 20,246,248-249,260
+packages/engine/src/external-harness-runtime.ts
+  s_0ce48d39f81eca::t_4a851dc7f0b370 338-342,365
+packages/engine/src/harness-readiness.test.ts
+  s_0ce48d39f81eca::t_deca590ad62520 1,11,88,136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0504433b55266a36318ac6ab7d68024f3267ff3f",
+  "prompts": {},
+  "sessions": {
+    "s_0ce48d39f81eca": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a877db416c63b9a13",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
