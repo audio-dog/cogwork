@@ -11,7 +11,7 @@ import {
   WorkflowWorkspaceSelection,
 } from "@cogwork/contracts";
 import { RegistryContext } from "@effect/atom-react";
-import { assert, beforeEach, describe, it } from "@effect/vitest";
+import { assert, beforeEach, describe, it, vi } from "@effect/vitest";
 import {
   createMemoryHistory,
   createRootRoute,
@@ -29,7 +29,6 @@ import * as RpcSerialization from "effect/rpc/RpcSerialization";
 import * as Schema from "effect/Schema";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { vi } from "vitest";
 
 import type { CogworkBridge, DesktopNotificationStatus } from "../../../shared/ipc";
 import { Configuration } from "../components/configuration-provider";
@@ -134,48 +133,40 @@ function SessionProbe() {
   );
 }
 
-const actThenSettle = (work: () => void) =>
-  Effect.promise(() =>
-    act(() => {
-      work();
-      return Promise.resolve();
-    }),
-  );
+const actThenSettle = (work: () => void) => Effect.promise(() => act(() => Promise.resolve(work())));
 
 const renderSession = () =>
-  Effect.acquireRelease(
-    Effect.gen(function* () {
-      const container = document.createElement("div");
-      document.body.append(container);
-      const root = createRoot(container);
-      yield* actThenSettle(() =>
-        root.render(
-          <RegistryContext
-            value={AtomRegistry.make({ initialValues: [[DaemonAtomRpc.runtime.layer, memoryDaemon]] })}
+  Effect.gen(function* () {
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    yield* actThenSettle(() =>
+      root.render(
+        <RegistryContext
+          value={AtomRegistry.make({ initialValues: [[DaemonAtomRpc.runtime.layer, memoryDaemon]] })}
+        >
+          <RouterContextProvider
+            router={createRouter({
+              routeTree: createRootRoute(),
+              history: createMemoryHistory({ initialEntries: ["/"] }),
+            })}
           >
-            <RouterContextProvider
-              router={createRouter({
-                routeTree: createRootRoute(),
-                history: createMemoryHistory({ initialEntries: ["/"] }),
-              })}
-            >
-              <ActivitySessionContext value={{ ...initialActivitySession, seed: false }}>
-                <Configuration.Provider
-                  picture={{ workspaces: [], plugins: [], catalogPlugins: [], contributions: [] }}
-                >
-                  <DaemonWorkflowProvider>
-                    <SessionProbe />
-                  </DaemonWorkflowProvider>
-                </Configuration.Provider>
-              </ActivitySessionContext>
-            </RouterContextProvider>
-          </RegistryContext>,
-        ),
-      );
-      return { container, root };
-    }),
-    ({ root }) => actThenSettle(() => root.unmount()),
-  );
+            <ActivitySessionContext value={{ ...initialActivitySession, seed: false }}>
+              <Configuration.Provider
+                picture={{ workspaces: [], plugins: [], catalogPlugins: [], contributions: [] }}
+              >
+                <DaemonWorkflowProvider>
+                  <SessionProbe />
+                </DaemonWorkflowProvider>
+              </Configuration.Provider>
+            </ActivitySessionContext>
+          </RouterContextProvider>
+        </RegistryContext>,
+      ),
+    );
+    yield* Effect.addFinalizer(() => actThenSettle(() => root.unmount()));
+    return { container, root };
+  });
 
 describe("DaemonWorkflowProvider", () => {
   beforeEach(() => {

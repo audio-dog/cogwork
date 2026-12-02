@@ -133,18 +133,32 @@ export function useWorkflowSession() {
 const successValue = <Value, E>(result: AsyncResult.AsyncResult<Value, E>) =>
   AsyncResult.isSuccess(result) ? (result.value ?? null) : null;
 
+type WorkflowRecords = ReadonlyMap<WorkflowId, WorkflowRecord>;
+
+const keepNewest = (records: WorkflowRecords, workflow: WorkflowRecord) => {
+  const current = records.get(workflow.id);
+  const isNewest = current === undefined || workflow.workingRevision >= current.workingRevision;
+  return isNewest ? new Map(records).set(workflow.id, workflow) : records;
+};
+
 const mergeWorkflowRecords = (...groups: ReadonlyArray<ReadonlyArray<WorkflowRecord>>) =>
-  groups.flat().reduce<ReadonlyMap<WorkflowId, WorkflowRecord>>((records, workflow) => {
-    const current = records.get(workflow.id);
-    const isNewest = current === undefined || workflow.workingRevision >= current.workingRevision;
-    return isNewest ? new Map(records).set(workflow.id, workflow) : records;
-  }, new Map());
+  groups.flat().reduce<WorkflowRecords>(keepNewest, new Map());
+
+const unobservedWorkflows = (created: WorkflowRecords, observed: WorkflowRecords) => {
+  const pending = new Map([...created].filter(([id]) => !observed.has(id)));
+  return pending.size === created.size ? created : pending;
+};
+
+const withoutWorkflow = (created: WorkflowRecords, id: WorkflowId) => {
+  if (!created.has(id)) return created;
+  const pending = new Map(created);
+  pending.delete(id);
+  return pending;
+};
 
 export function DaemonWorkflowProvider({ children }: { readonly children: ReactNode }) {
   const session = useActivitySession();
-  const [createdWorkflows, setCreatedWorkflows] = useState<ReadonlyMap<WorkflowId, WorkflowRecord>>(
-    new Map(),
-  );
+  const [createdWorkflows, setCreatedWorkflows] = useState<WorkflowRecords>(new Map());
   const configuration = useConfiguration();
   const listed = useAtomValue(workflowsAtom);
   const harnessCatalogs = useAtomValue(harnessCatalogsAtom);
@@ -163,29 +177,21 @@ export function DaemonWorkflowProvider({ children }: { readonly children: ReactN
   const createdBeforeEvent = [...createdWorkflows.values()].filter(({ id }) => !observedWorkflows.has(id));
   const workflows = [...observedWorkflows.values(), ...createdBeforeEvent];
   useUpdateEffect(() => {
-    setCreatedWorkflows((current) => {
-      const pending = new Map([...current].filter(([id]) => !observedWorkflows.has(id)));
-      return pending.size === current.size ? current : pending;
-    });
+    setCreatedWorkflows((current) => unobservedWorkflows(current, observedWorkflows));
   }, [queried?.workflows, session.workflows]);
+  const rememberCreated = (workflow: WorkflowRecord) => {
+    setCreatedWorkflows((current) => new Map(current).set(workflow.id, workflow));
+    return workflow;
+  };
+  const forgetDeleted = (deleted: WorkflowId) => {
+    setCreatedWorkflows((current) => withoutWorkflow(current, deleted));
+    return deleted;
+  };
   const client: WorkflowClient = {
-    create: (document) =>
-      create({ payload: { document } }).then((workflow) => {
-        setCreatedWorkflows((current) => new Map(current).set(workflow.id, workflow));
-        return workflow;
-      }),
+    create: (document) => create({ payload: { document } }).then(rememberCreated),
     switchEnabled: (id, enabled) =>
       switchEnabled({ payload: { id, enabled } }).then(({ workflow }) => enableNotificationsWhenOn(workflow)),
-    delete: (id) =>
-      deleteWorkflow({ payload: { id } }).then((deleted) => {
-        setCreatedWorkflows((current) => {
-          if (!current.has(deleted)) return current;
-          const pending = new Map(current);
-          pending.delete(deleted);
-          return pending;
-        });
-        return deleted;
-      }),
+    delete: (id) => deleteWorkflow({ payload: { id } }).then(forgetDeleted),
   };
   const value = workflowProviderValue(
     {
