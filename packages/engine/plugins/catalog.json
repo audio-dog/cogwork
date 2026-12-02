@@ -29,6 +29,12 @@
       "name": "Notion",
       "summary": "Notion pages and data sources through its hosted MCP server.",
       "bundle": "bundles/notion"
+    },
+    {
+      "pluginId": "magic-patterns",
+      "name": "Magic Patterns",
+      "summary": "Magic Patterns designs and MagicOS projects through its hosted MCP server.",
+      "bundle": "bundles/magic-patterns"
     }
   ]
 }
