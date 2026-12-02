@@ -10,6 +10,7 @@ import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
@@ -82,8 +83,8 @@ const ReplayFixtureJson = Schema.fromJsonString(ReplayFixture);
 const ReplayReportJson = Schema.fromJsonString(ReplayReport);
 
 export const encodeReplayFixture = Schema.encodeEffect(ReplayFixtureJson);
-export const decodeReplayFixture = Effect.fn("Replay.decodeFixture")(function* (input: unknown) {
-  const fixture = yield* Schema.decodeUnknownEffect(ReplayFixtureJson)(input);
+export const decodeReplayFixture = Effect.fn("Replay.decodeFixture")(function* (input: string) {
+  const fixture = yield* Schema.decodeEffect(ReplayFixtureJson)(input);
   yield* Effect.forEach(fixture.events, (event) => decodeStoredRunEvent(event.data), {
     discard: true,
     concurrency: 1,
@@ -375,7 +376,7 @@ export const replaySpeeds: ReadonlyArray<ReplaySpeed> = ["1x", "2x", "4x", "6x",
 
 const speedFrom = (selection: string | boolean | undefined) => {
   const namedSpeed = selection === "unpaced" ? Infinity : null;
-  const parsed = namedSpeed ?? Number.parseInt(typeof selection === "string" ? selection : "1x", 10);
+  const parsed = namedSpeed ?? Number.parseInt(Predicate.isString(selection) ? selection : "1x", 10);
   const isValidSpeed = parsed === Infinity || (Number.isFinite(parsed) && parsed > 0);
   return isValidSpeed ? parsed : 1;
 };

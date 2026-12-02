@@ -131,9 +131,9 @@ export const make = Effect.gen(function* () {
       registryState.workspaces,
       ({ config, contributions }) =>
         Effect.map(pluginContributions(config.id, key), (fromPlugins) =>
-          [...contributions, ...fromPlugins]
-            .filter((contribution) => satisfiesNeed({ contribution, settings, workspace: config.id }))
-            .map(({ id }) => id),
+          [...contributions, ...fromPlugins].flatMap((contribution) =>
+            satisfiesNeed({ contribution, settings, workspace: config.id }) ? [contribution.id] : [],
+          ),
         ),
       { concurrency: 1 },
     );

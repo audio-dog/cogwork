@@ -5,6 +5,7 @@ import {
   IssueTrackerType,
   keyOf,
   LineageId,
+  type StructuredOutputCompleteValue,
   WorkflowActionArtifact,
   WorkItemRef,
   WorkspaceConfig,
@@ -213,7 +214,10 @@ describe("WorkflowRun", () => {
           Ref.update(calls, (current) => [...current, `unlabel:${issue}:${label}`]),
       } satisfies IssueTrackerService;
       const registry = { ...emptyRegistry, workspaces: [workspace] };
-      const runCodingAdmission = (admission: TriggerAdmission, result: unknown) =>
+      const runCodingAdmission = (
+        admission: TriggerAdmission,
+        result: StructuredOutputCompleteValue["object"],
+      ) =>
         testProgram([result], { issueTracker: tracker, registry, sourceControl }, codingService).pipe(
           Effect.tap(({ observationStore }) => observationStore.putAll([admission])),
           Effect.tap(({ runner }) => runner.execute(admission)),

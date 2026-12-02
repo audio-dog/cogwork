@@ -77,11 +77,11 @@ const notify = Effect.fn("WorkflowActionPlan.notify")(function* (context: Action
   return null;
 });
 
-const actionFailure = (error: unknown) =>
+const actionFailure = (error: { readonly message: string }) =>
   new IssueTrackerError({
     reason: "unavailable",
     retryable: true,
-    message: error instanceof Error ? error.message : String(error),
+    message: error.message,
   });
 
 const withdrawPendingApprovalRaw = Effect.fn("WorkflowActionPlan.withdrawPendingApproval")(function* (

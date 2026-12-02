@@ -86,10 +86,10 @@ const decodeRows = Schema.decodeUnknownEffect(Schema.Array(StoredArtifact));
 const ArtifactJson = Schema.fromJsonString(WorkflowActionArtifact);
 const decodeArtifact = Schema.decodeUnknownEffect(ArtifactJson);
 const encodeArtifact = Schema.encodeEffect(ArtifactJson);
-const failure = (operation: string) => (error: unknown) =>
+const failure = (operation: string) => (error: { readonly message: string }) =>
   ControlStoreFailure.make({
     operation,
-    message: error instanceof Error ? error.message : String(error),
+    message: error.message,
     retryable: true,
   });
 

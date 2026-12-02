@@ -114,7 +114,7 @@ const existingIssueTarget = Effect.fn("WorkflowActionPlan.existingIssueTarget")(
 const existingIssueTargetProducer: TargetProducer = (context) =>
   issueTarget(context).pipe(
     Effect.flatMap((target) =>
-      existingIssueTarget(typeof context.inputs.issue === "string" ? context.inputs.issue : "", target),
+      existingIssueTarget(Predicate.isString(context.inputs.issue) ? context.inputs.issue : "", target),
     ),
   );
 

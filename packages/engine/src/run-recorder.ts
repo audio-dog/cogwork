@@ -5,6 +5,7 @@ import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
@@ -16,8 +17,6 @@ import { encodeRunEventOperation, RunLedger, RunLedgerError } from "./run-ledger
 // fenced shell block in the human handoff comment. Whitespace or a backtick would break out of that
 // fence, so a handle carrying either is refused rather than stored.
 const cleanHandle = (raw: string | null) => (raw && !/[\s`]/.test(raw) ? raw : null);
-
-const optionalString = (value: unknown) => (typeof value === "string" ? value : null);
 
 const sessionHandle = (event: AgUiEvent) =>
   agUiIsSessionHandleEvent(event) && !agUiIsSubagentEvent(event) ? event.value.sessionId : null;
@@ -31,7 +30,7 @@ const displayName = (event: AgUiEvent) =>
       STEP_STARTED: ({ stepName }) => stepName ?? null,
       STEP_FINISHED: ({ stepName }) => stepName ?? null,
     },
-    () => optionalString(event.toolCallName) ?? optionalString(event.name) ?? optionalString(event.stepName),
+    () => [event.toolCallName, event.name, event.stepName].find(Predicate.isString) ?? null,
   );
 
 interface RunTrack {

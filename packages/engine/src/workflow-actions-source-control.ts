@@ -39,13 +39,16 @@ type FrozenSourceControlTarget = Pick<RegisteredWorkspace, "repository"> & {
 
 const githubSourceControlType = SourceControlType.make("github");
 
-const sourceControlTargetFields = (target: FrozenSourceControlTarget) => ({
-  workspace: target.config.id,
-  app: target.app,
-  issueTracker: target.config.issueTracker,
-  ...(target.config.sourceControl ? { sourceControl: target.config.sourceControl } : {}),
-  repository: target.repository ?? null,
-});
+const sourceControlTargetFields = (target: FrozenSourceControlTarget) => {
+  const fields = {
+    workspace: target.config.id,
+    app: target.app,
+    issueTracker: target.config.issueTracker,
+    repository: target.repository ?? null,
+  };
+  const sourceControl = target.config.sourceControl;
+  return sourceControl ? { ...fields, sourceControl } : fields;
+};
 
 const frozenSourceControlTarget = Effect.fn("WorkflowActionPlan.frozenSourceControlTarget")(function* (
   entry: WorkflowCatalogEntry,
@@ -61,11 +64,7 @@ const frozenSourceControlTarget = Effect.fn("WorkflowActionPlan.frozenSourceCont
   }
   return {
     app: githubSourceControlType,
-    config: {
-      id: workspace.config.id,
-      issueTracker: workspace.config.issueTracker,
-      ...(workspace.config.sourceControl ? { sourceControl: workspace.config.sourceControl } : {}),
-    },
+    config: workspace.config,
     repository: workspace.repository,
   } satisfies FrozenSourceControlTarget;
 });
@@ -158,7 +157,7 @@ const namedPullRequestTarget = Effect.fn("WorkflowActionPlan.namedPullRequestTar
   const { inputs, sourceControl, pullRequestSnapshots: snapshots } = context;
   const target = yield* sourceControlTarget(context);
   if (target === null) return WorkflowActionTarget.cases.NoWorkspace.make({});
-  const reference = typeof inputs.pull_request === "string" ? inputs.pull_request : "";
+  const reference = Predicate.isString(inputs.pull_request) ? inputs.pull_request : "";
   const workspace = context.workspaces.find(({ config }) => config.id === target.config.id);
   if (!workspace) return yield* decodeFailure("The named pull request Workspace is unavailable");
   if (!sourceControl) return yield* decodeFailure("Source control provider is not configured");
