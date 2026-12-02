@@ -359,18 +359,24 @@ const futureEvents = (
     }),
   ).pipe(Stream.flatMap(Stream.fromIterable));
 
+const subscriptionEventsFrom = (
+  subscription: TriggerSubscription,
+  readPort: TriggerReadPort | undefined,
+  now: number,
+) => {
+  const latest = latestScheduledInstant(subscription, now);
+  const shouldCatchUp = latest !== null && latest > (subscription.catchUp?.since ?? now);
+  const catchUp = shouldCatchUp
+    ? Stream.fromEffect(eventsAt(subscription, latest, now, readPort)).pipe(
+        Stream.flatMap(Stream.fromIterable),
+      )
+    : Stream.empty;
+  return Stream.concat(catchUp, futureEvents(subscription, latest ?? now, readPort));
+};
+
 const observeSubscription = (subscription: TriggerSubscription, readPort: TriggerReadPort | undefined) =>
   Stream.unwrap(
-    Effect.map(Clock.currentTimeMillis, (now) => {
-      const latest = latestScheduledInstant(subscription, now);
-      const shouldCatchUp = latest !== null && latest > (subscription.catchUp?.since ?? now);
-      const catchUp = shouldCatchUp
-        ? Stream.fromEffect(eventsAt(subscription, latest, now, readPort)).pipe(
-            Stream.flatMap(Stream.fromIterable),
-          )
-        : Stream.empty;
-      return Stream.concat(catchUp, futureEvents(subscription, latest ?? now, readPort));
-    }),
+    Effect.map(Clock.currentTimeMillis, (now) => subscriptionEventsFrom(subscription, readPort, now)),
   );
 
 const valueOptions = (values: ReadonlyArray<string>) =>

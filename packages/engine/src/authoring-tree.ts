@@ -7,6 +7,7 @@ import {
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import type { PlatformError } from "effect/PlatformError";
 import * as Predicate from "effect/Predicate";
@@ -79,9 +80,9 @@ export const scanAuthoringTrees = Effect.fn("AuthoringTree.scan")(function* (
     target: string,
   ) {
     const canonical = yield* realPath(target);
-    if (canonical === null || !isWithin(boundary, canonical)) return null;
+    if (canonical === null || !isWithin(boundary, canonical)) return Option.none<string>();
     const info = yield* fs.stat(canonical);
-    return info.type === "File" ? canonical : null;
+    return info.type === "File" ? Option.some(canonical) : Option.none<string>();
   });
 
   const scanFlatKind = Effect.fn("AuthoringTree.scanFlatKind")(function* (
@@ -99,7 +100,7 @@ export const scanAuthoringTrees = Effect.fn("AuthoringTree.scan")(function* (
         .sort(),
       (name) =>
         containedFile(tree.root, path.join(directory, name)).pipe(
-          Effect.map((file) => (file === null ? [] : [{ file, name }])),
+          Effect.map((contained) => Option.toArray(Option.map(contained, (file) => ({ file, name })))),
         ),
       { concurrency: 1 },
     );
@@ -117,7 +118,7 @@ export const scanAuthoringTrees = Effect.fn("AuthoringTree.scan")(function* (
       names,
       (name) =>
         containedFile(tree.root, path.join(directory, name, "SKILL.md")).pipe(
-          Effect.map((file) => (file === null ? [] : [{ file, name }])),
+          Effect.map((contained) => Option.toArray(Option.map(contained, (file) => ({ file, name })))),
         ),
       { concurrency: 1 },
     );
