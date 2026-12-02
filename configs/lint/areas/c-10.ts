@@ -19,6 +19,7 @@ export default {
     "packages/engine/src/workflow-run-admissions-fixtures.ts",
     "packages/engine/src/workflow-run-approval.test.ts",
     "packages/engine/src/workflow-run-attempts.ts",
+    "packages/engine/src/workflow-run-cancel.ts",
     "packages/engine/src/workflow-run-checkout.test.ts",
     "packages/engine/src/workflow-run-coding-template.test.ts",
     "packages/engine/src/workflow-run-documents-fixtures.ts",

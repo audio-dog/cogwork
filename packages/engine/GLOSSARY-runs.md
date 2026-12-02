@@ -51,7 +51,7 @@ The decision that combines the published Operation, Default settings, Operating 
 _Avoid_: Fixed Operation resolution, stage resolution, prompt assembly, decline (the runner's act on a rejection)
 
 **Resource reference**:
-A typed pointer from frozen Work Context prose to one resource in an external system, such as a Figma frame, derived by the Engine at admission. Each one makes a ready MCP server that **reads** its system — a **reader** — a required need of that Run. A reader the person has switched off does not count, and a link that no installed server reads makes nothing required. A server only declares which systems it reads, so the requirement stays the Engine's and no Plugin marks itself required.
+A typed pointer from frozen Work Context prose to one resource in an external system, such as a Figma frame, derived by the Engine at admission. Each one makes a ready MCP server that **reads** its system — a **reader** — a required need of that Run. A reader the person has switched off does not count, and a link that no installed server reads makes nothing required. A server only declares which systems it reads, so the requirement stays the Engine's and no Plugin marks itself required. A required MCP server — a reader, or a server the Operation requires — is ready only when it answers MCP `initialize` and `tools/list`. The Tool gate sends both straight to the server with the bearer it holds, before the Engine accepts the Run Plan, so the bearer never reaches a Harness. This proves the server works, not the resource.
 _Avoid_: Link, attachment, design spec, conditional need
 
 **Action entry**:

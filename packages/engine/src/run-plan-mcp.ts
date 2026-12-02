@@ -70,7 +70,7 @@ const gatedServerOf = (contribution: PluginContribution, server: PluginMcpServer
   connectionId: server.connectionId ?? null,
 });
 
-interface PluginMcpInput {
+export interface PluginMcpInput {
   readonly contributions: ReadonlyArray<PluginContribution>;
   readonly settings: ReadonlyArray<ContributionSettingRow>;
   readonly workspace: WorkspaceId;

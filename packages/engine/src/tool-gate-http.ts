@@ -37,7 +37,7 @@ const GateMessage = Schema.Struct({
   method: Schema.String,
   params: Schema.optionalKey(Schema.Unknown),
 });
-type GateMessage = typeof GateMessage.Type;
+export type GateMessage = typeof GateMessage.Type;
 const VendorReply = Schema.Union([
   Schema.StructWithRest(Schema.Struct({ id: JsonRpcId, result: JsonObject }), [JsonObject]),
   Schema.StructWithRest(Schema.Struct({ id: JsonRpcId, error: Schema.Unknown }), [JsonObject]),
@@ -84,7 +84,7 @@ const passedHeaders = (headers: Headers.Headers) =>
     ),
   );
 
-const vendorRequest = (
+export const vendorRequest = (
   endpoint: string,
   message: GateMessage,
   headers: Headers.Headers,
@@ -100,7 +100,7 @@ const vendorRequest = (
   return bearer === null ? request : HttpClientRequest.bearerToken(request, bearer);
 };
 
-const replyTexts = (response: HttpClientResponse.HttpClientResponse) => {
+export const replyTexts = (response: HttpClientResponse.HttpClientResponse) => {
   const contentType = Option.getOrElse(Headers.get(response.headers, "content-type"), () => "");
   if (!contentType.includes("text/event-stream")) return Stream.fromEffect(response.text);
   return response.stream.pipe(
