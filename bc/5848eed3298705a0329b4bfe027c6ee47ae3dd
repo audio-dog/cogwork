@@ -1,0 +1,127 @@
+apps/cli/src/connection-commands.test.ts
+  s_f6013423649e95::t_6368c13e64db0e 133-136,141,147
+apps/cli/src/credentials.ts
+  s_0f4f44ea4fe6f6::t_3c331f237ccf4c 13,208
+apps/cli/src/login-commands.ts
+  s_0f4f44ea4fe6f6::t_0c3ac8a68922a7 103-126,155
+apps/cli/src/notion-login.test.ts
+  s_d1083b96409df0::t_ae66b06368a6e6 1-122
+apps/cli/src/rpc.ts
+  s_ddac1926ac14e2::t_d959f7d87a5bdf 36,377
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  s_0f4f44ea4fe6f6::t_64270ff6fb8e53 112,119,132,209
+apps/desktop/src/renderer/src/components/connections-surface.test.tsx
+  s_0f4f44ea4fe6f6::t_a8bcddeb19674e 31
+apps/desktop/src/renderer/src/components/connections-surface.tsx
+  s_ddac1926ac14e2::t_9e77e424f5c0df 62,76,106,152,167,307-313,433-441,449,459,466-479,485
+apps/desktop/src/renderer/src/daemon/atoms.ts
+  s_0f4f44ea4fe6f6::t_9e8e232ef3b6aa 151
+apps/desktop/src/renderer/src/features/connection-form.ts
+  s_0f4f44ea4fe6f6::t_14e71a178807c9 1,14,22
+apps/desktop/src/renderer/src/features/connections-view.ts
+  s_0f4f44ea4fe6f6::t_e0ecbda9938e95 25
+packages/contracts/src/connection.test.ts
+  s_276bfc68b6ce78::t_32c5090468790b 82,86,92,97,106
+packages/contracts/src/rpc.ts
+  s_d1083b96409df0::t_670bc59b76ba44 19,388-392,469
+packages/engine/src/commands-connections.ts
+  s_63d42593b3fdeb::t_a70b0219a44b48 5,19,22,137,208,210-211,214,218,224,226-230,232,237,243,252,261-267,272-283
+packages/engine/src/connection-verify.test.ts
+  s_276bfc68b6ce78::t_93a27f7295a948 114-133
+packages/engine/src/connection.ts
+  s_aec296d8d119c6::t_453ca58372d046 35,43,104-111,120,254,267,337
+packages/engine/src/control-store-schema.ts
+  s_aec296d8d119c6::t_f053b463a6feb9 46
+packages/engine/src/credential-store-resolution.ts
+  s_aec296d8d119c6::t_79fabbd6a2a369 42
+packages/engine/src/daemon-engine.ts
+  s_381254bca9a97c::t_ea2bb946532b4b 83,283
+packages/engine/src/daemon-handlers.ts
+  s_381254bca9a97c::t_9d9d7168d6e66a 30,172
+packages/engine/src/granola-http.ts
+  s_d1083b96409df0::t_24cb2ced5f3a6b 40-41,45-46,51-52,56,61,64-65,70-71,80-81,84,89-95,98
+packages/engine/src/index.ts
+  s_5477c6e565044a::t_7f4715d37f55ea 43
+packages/engine/src/notion-login.ts
+  s_5477c6e565044a::t_97c64446bf4544 1-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bc5848eed3298705a0329b4bfe027c6ee47ae3dd",
+  "prompts": {},
+  "sessions": {
+    "s_0f4f44ea4fe6f6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-afa12fda6594e7e7c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_276bfc68b6ce78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a1bfc28fc1f806dcf",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_381254bca9a97c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a7fbd9c10b2aff48c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_5477c6e565044a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bac5d3d0-99d2-479f-804e-7339db19d80b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_63d42593b3fdeb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a279481f9edafdeb6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_aec296d8d119c6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a8bba5d7-56a5-4ddf-b095-d8aa6add250d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d1083b96409df0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c0ec864-295a-4670-a660-685c7934acf0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ddac1926ac14e2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7105110c-f858-4ad8-a117-c8ea0098cff7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f6013423649e95": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2b280dcf-a5b9-4e17-8226-00b2c41896e8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
