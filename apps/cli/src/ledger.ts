@@ -78,6 +78,11 @@ const runPlanError = (message: string) =>
     RunLedger.RunLedgerError.make({ operation: RunLedger.acceptRunOperation, message, retryable: false }),
   );
 
+const isRetryableCause = (cause: Cause.Cause<unknown>) =>
+  cause.reasons.some(
+    (reason) => Cause.isFailReason(reason) && SqlError.isSqlError(reason.error) && reason.error.isRetryable,
+  );
+
 const make = Effect.fn("ledger.make")(function* () {
   const db = yield* SQLiteNodeDrizzle.makeWithDefaults();
   const sqlClient = yield* SqliteClient.SqliteClient;
@@ -86,13 +91,14 @@ const make = Effect.fn("ledger.make")(function* () {
   // Effect exists to fail.
   const swallow = <A, E>(operation: string, query: () => Effect.Effect<A, E>, fallback: () => A) =>
     Effect.suspend(query).pipe(
-      Effect.catchCause((cause) => {
-        if (Cause.hasInterruptsOnly(cause)) return Effect.interrupt;
-        return Effect.andThen(
-          Effect.logWarning(`run ledger ${operation} failed`, { cause: Cause.pretty(cause) }),
-          Effect.sync(fallback),
-        );
-      }),
+      Effect.catchCause((cause) =>
+        Cause.hasInterruptsOnly(cause)
+          ? Effect.interrupt
+          : Effect.gen(function* () {
+              yield* Effect.logWarning(`run ledger ${operation} failed`, { cause: Cause.pretty(cause) });
+              return fallback();
+            }),
+      ),
     );
 
   const write = <E>(operation: string, query: () => Effect.Effect<unknown, E>) =>
@@ -106,20 +112,17 @@ const make = Effect.fn("ledger.make")(function* () {
     query: () => Effect.Effect<A, E>,
   ) =>
     Effect.suspend(query).pipe(
-      Effect.catchCause((cause) => {
-        if (Cause.hasInterruptsOnly(cause)) return Effect.interrupt;
-        const retryable = cause.reasons.some(
-          (reason) =>
-            Cause.isFailReason(reason) && SqlError.isSqlError(reason.error) && reason.error.isRetryable,
-        );
-        return Effect.fail(
-          RunLedger.RunLedgerError.make({
-            operation,
-            message: Cause.pretty(cause),
-            retryable,
-          }),
-        );
-      }),
+      Effect.catchCause((cause) =>
+        Cause.hasInterruptsOnly(cause)
+          ? Effect.interrupt
+          : Effect.fail(
+              RunLedger.RunLedgerError.make({
+                operation,
+                message: Cause.pretty(cause),
+                retryable: isRetryableCause(cause),
+              }),
+            ),
+      ),
     );
 
   const hardWrite = <A, E>(query: () => Effect.Effect<A, E>) =>
@@ -236,11 +239,9 @@ const make = Effect.fn("ledger.make")(function* () {
       readRows("getRunPlan", () =>
         db.select({ plan: runPlans.plan }).from(runPlans).where(eq(runPlans.runId, runId)).limit(1).all(),
       ).pipe(
-        Effect.flatMap((rows) => {
-          const row = rows[0];
-          if (!row) return Effect.succeed(null);
-          return decodeOrElse("getRunPlan", runId, decodeRunPlan(row.plan), null);
-        }),
+        Effect.flatMap(([row]) =>
+          row ? decodeOrElse("getRunPlan", runId, decodeRunPlan(row.plan), null) : Effect.succeed(null),
+        ),
       ),
 
     insertRun: (record: RunRecord) => {
@@ -331,11 +332,11 @@ const make = Effect.fn("ledger.make")(function* () {
           .limit(1)
           .all(),
       ).pipe(
-        Effect.flatMap((rows) => {
-          const row = rows[0];
-          if (!row || row.session === null) return Effect.succeed(null);
-          return decodeOrElse("sessionForBranch", row.id, decodeSessionId(row.session), null);
-        }),
+        Effect.flatMap(([row]) =>
+          row === undefined || row.session === null
+            ? Effect.succeed(null)
+            : decodeOrElse("sessionForBranch", row.id, decodeSessionId(row.session), null),
+        ),
       ),
 
     sessionEvents: (session) =>
