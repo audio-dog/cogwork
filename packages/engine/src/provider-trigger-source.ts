@@ -237,22 +237,7 @@ export interface ProviderPollCheckpoint<Cursor> {
   readonly cursors: ReadonlyMap<WorkspaceId, Cursor>;
 }
 
-export interface ProviderPollRead<
-  Cursor,
-  Report extends ConditionState | TriggerEvent,
-> extends ProviderPollCheckpoint<Cursor> {
-  readonly events: ReadonlyArray<Report>;
-}
-
-interface ProviderPollState<
-  Cursor,
-  Report extends ConditionState | TriggerEvent,
-> extends ProviderPollCheckpoint<Cursor> {
-  readonly pending: ReadonlyArray<Report>;
-  readonly admitted: number;
-}
-
-export type ReportedStates = ReadonlyMap<WorkItemKey, ConditionState>;
+type ReportedStates = ReadonlyMap<WorkItemKey, ConditionState>;
 
 export interface WorkspaceConditions {
   readonly workspace: WorkspaceId;
@@ -260,7 +245,18 @@ export interface WorkspaceConditions {
   readonly unread: ReadonlySet<WorkItemKey> | "every item";
 }
 
-const changedStates = (reported: ReportedStates, read: WorkspaceConditions) => {
+export interface ProviderPollRead<Cursor> extends ProviderPollCheckpoint<Cursor> {
+  readonly events: ReadonlyArray<TriggerEvent>;
+  readonly conditions: ReadonlyArray<WorkspaceConditions>;
+}
+
+interface ProviderPollState<Cursor> extends ProviderPollCheckpoint<Cursor> {
+  readonly reported: ReportedStates;
+  readonly pending: ReadonlyArray<ConditionState | TriggerEvent>;
+  readonly admitted: number;
+}
+
+const changedStates = (reported: ReportedStates, read: WorkspaceConditions, everyState: boolean) => {
   const current = new Map(read.states.map((state) => [keyOf(state.key), state] as const));
   const isEnded = (item: WorkItemKey, state: ConditionState) =>
     state.workspace === read.workspace &&
@@ -268,21 +264,13 @@ const changedStates = (reported: ReportedStates, read: WorkspaceConditions) => {
     read.unread !== "every item" &&
     !read.unread.has(item);
   const ended = [...reported].flatMap(([item, state]) =>
-    isEnded(item, state) ? [[item, { ...state, conditions: [] }] as const] : [],
+    isEnded(item, state) ? [{ ...state, conditions: [] }] : [],
   );
-  return [...current, ...ended].filter(([item, state]) => !Equal.equals(reported.get(item), state));
+  const changed = [...current].flatMap(([item, state]) =>
+    everyState || !Equal.equals(reported.get(item), state) ? [state] : [],
+  );
+  return [...changed, ...ended];
 };
-
-const reportChanges = (previous: ReportedStates, reads: ReadonlyArray<WorkspaceConditions>) => {
-  const changed = reads.flatMap((read) => changedStates(previous, read));
-  const held = [...new Map([...previous, ...changed])].filter(([, state]) => state.conditions.length > 0);
-  return [changed.map(([, state]) => state), new Map(held)] as const;
-};
-
-export const changedConditionStates = (
-  reported: Ref.Ref<ReportedStates>,
-  reads: ReadonlyArray<WorkspaceConditions>,
-) => Ref.modify(reported, (previous) => reportChanges(previous, reads));
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 const jsonText = (value: TriggerEvent["target"] | TriggerEvent["parameters"] | null) =>
@@ -297,21 +285,39 @@ const reportIdentity = (report: ConditionState | TriggerEvent) =>
 const reportOrder = (report: ConditionState | TriggerEvent) =>
   isConditionState(report) ? 0 : report.atMillis;
 
-const uniqueReports = <Report extends ConditionState | TriggerEvent>(reports: ReadonlyArray<Report>) =>
+const uniqueReports = (reports: ReadonlyArray<ConditionState | TriggerEvent>) =>
   [...new Map(reports.map((report) => [reportIdentity(report), report])).values()].sort(
     (left, right) => reportOrder(left) - reportOrder(right),
   );
 
-const poll = <Cursor, Report extends ConditionState | TriggerEvent, R>(
+const stateAfterRead = <Cursor>(
+  previous: ReportedStates,
+  { events, conditions, cursors }: ProviderPollRead<Cursor>,
+  everyState: boolean,
+): ProviderPollState<Cursor> => {
+  const changed = conditions.flatMap((read) => changedStates(previous, read, everyState));
+  const updated = new Map([...previous, ...changed.map((state) => [keyOf(state.key), state] as const)]);
+  return {
+    cursors,
+    reported: new Map([...updated].filter(([, state]) => state.conditions.length > 0)),
+    pending: uniqueReports([...changed, ...events]),
+    admitted: 0,
+  };
+};
+
+// A restarted observation holds none of the states its Trigger observation still holds, so its first
+// read reports every current state; ended states come from what the source reported before.
+const poll = <Cursor, R>(
   source: TriggerSourceId,
-  state: Ref.Ref<ProviderPollState<Cursor, Report>>,
+  state: Ref.Ref<ProviderPollState<Cursor>>,
+  firstRead: Ref.Ref<boolean>,
   read: (
     checkpoint: ProviderPollCheckpoint<Cursor>,
-  ) => Effect.Effect<ProviderPollRead<Cursor, Report>, IssueTrackerError, R>,
+  ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
 ) => {
-  const refill = (checkpoint: ProviderPollCheckpoint<Cursor>) =>
-    read(checkpoint).pipe(
-      Effect.map(({ events, cursors }) => ({ cursors, pending: uniqueReports(events), admitted: 0 })),
+  const refill = (current: ProviderPollState<Cursor>) =>
+    Effect.zipWith(read(current), Ref.getAndSet(firstRead, false), (polled, everyState) =>
+      stateAfterRead(current.reported, polled, everyState),
     );
   return Ref.get(state).pipe(
     Effect.map((current) => ({ ...current, pending: current.pending.slice(current.admitted), admitted: 0 })),
@@ -322,11 +328,11 @@ const poll = <Cursor, Report extends ConditionState | TriggerEvent, R>(
   );
 };
 
-// The stream pulls a report only after Trigger observation has admitted the one before it, so the
-// count of pulled reports is the count admitted; an interrupted admission emits the rest again.
-const admitInOrder = <Cursor, Report extends ConditionState | TriggerEvent>(
-  state: Ref.Ref<ProviderPollState<Cursor, Report>>,
-  reports: ReadonlyArray<Report>,
+// The stream pulls a report only after Trigger observation has finished the one before it, so an
+// interrupt emits again from the report that was in admission, and never from an earlier one.
+const admitInOrder = <Cursor>(
+  state: Ref.Ref<ProviderPollState<Cursor>>,
+  reports: ReadonlyArray<ConditionState | TriggerEvent>,
 ) => {
   const setAdmitted = (admitted: number) => Ref.update(state, (current) => ({ ...current, admitted }));
   return Stream.fromIterable(reports.entries(), { chunkSize: 1 }).pipe(
@@ -335,21 +341,24 @@ const admitInOrder = <Cursor, Report extends ConditionState | TriggerEvent>(
   );
 };
 
-export const providerPollingStream = <Cursor, Report extends ConditionState | TriggerEvent = TriggerEvent>(
-  source: TriggerSourceId,
-) => {
-  const state = Ref.makeUnsafe<ProviderPollState<Cursor, Report>>({
+export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
+  const state = Ref.makeUnsafe<ProviderPollState<Cursor>>({
     cursors: new Map(),
+    reported: new Map(),
     pending: [],
     admitted: 0,
   });
   return <R>(
     read: (
       checkpoint: ProviderPollCheckpoint<Cursor>,
-    ) => Effect.Effect<ProviderPollRead<Cursor, Report>, IssueTrackerError, R>,
+    ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
   ) =>
-    Stream.fromEffect(poll(source, state, read)).pipe(
-      Stream.repeat(Schedule.spaced(providerPollInterval)),
-      Stream.flatMap((reports) => admitInOrder(state, reports)),
+    Stream.unwrap(
+      Effect.map(Ref.make(true), (firstRead) =>
+        Stream.fromEffect(poll(source, state, firstRead, read)).pipe(
+          Stream.repeat(Schedule.spaced(providerPollInterval)),
+          Stream.flatMap((reports) => admitInOrder(state, reports)),
+        ),
+      ),
     );
 };

@@ -10,7 +10,6 @@ import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
-import * as Stream from "effect/Stream";
 
 import { type CheckRun, isFailing, latestFailingCheckAtMillis } from "../ci";
 import { providerWorkContext } from "../issue-tracker";
@@ -18,7 +17,6 @@ import type { RegisteredWorkspace, RegistryState } from "../projector";
 import {
   catchUpParameter,
   catchUpSince,
-  changedConditionStates,
   conditionEntryKeys,
   isolateProviderItemRead,
   liveParameter,
@@ -28,7 +26,6 @@ import {
   providerModifiedSinceGraceMillis,
   providerPollingStream,
   providerSubject,
-  type ReportedStates,
   triggerEntry,
   type WorkspaceConditions,
   workspaceOptionReader,
@@ -166,6 +163,8 @@ const itemRef = (workspace: RegistryState["workspaces"][number], pull: RawPull):
     { disableChecks: true },
   );
 
+const pullLabel = ({ number }: RawPull) => `pull request #${number}`;
+
 const indented = (text: string) =>
   text
     .split("\n")
@@ -285,14 +284,13 @@ const conflictStartOf = (seen: SeenConflicts, item: WorkItemKey, firstSeenAtMill
 
 const conflictObservation =
   (item: WorkItemKey, pull: RawPull, mergeableState: string | null, now: number) => (seen: SeenConflicts) => {
+    const revision = `conflict:${pull.headSha}:${pull.baseSha ?? "unknown"}`;
+    const known = seen.get(item) ?? null;
     const recomputing = mergeableState === null || mergeableState === "unknown";
-    if (recomputing) return [seen.get(item) ?? null, seen] as const;
+    if (recomputing) return [known?.revision === revision ? known : null, seen] as const;
     const conflict =
       baseDivergenceOf(mergeableState) === "conflict"
-        ? {
-            revision: `conflict:${pull.headSha}:${pull.baseSha ?? "unknown"}`,
-            atMillis: conflictStartOf(seen, item, pull.updatedAtMillis, now),
-          }
+        ? { revision, atMillis: conflictStartOf(seen, item, pull.updatedAtMillis, now) }
         : null;
     return [conflict, new Map(seen).set(item, conflict)] as const;
   };
@@ -443,7 +441,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
       pulls,
       (pull) =>
         isolateProviderItemRead(
-          { source: "github", workspace: workspaceId, item: `pull request #${pull.number}` },
+          { source: "github", workspace: workspaceId, item: pullLabel(pull) },
           readPull(client, target, workspace, selected, pull, now, seenConflicts),
         ),
       { concurrency: 1 },
@@ -455,9 +453,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
     workspace: workspaceId,
     states: observations.flatMap(({ state }) => (state.conditions.length > 0 ? [state] : [])),
     unread: new Set(
-      pulls
-        .filter(({ number }) => failedItems.has(`pull request #${number}`))
-        .map((pull) => keyOf(itemRef(workspace, pull))),
+      pulls.filter((pull) => failedItems.has(pullLabel(pull))).map((pull) => keyOf(itemRef(workspace, pull))),
     ),
   };
   return {
@@ -475,7 +471,6 @@ const read = Effect.fn("GitHubPullRequestTriggerSource.read")(function* (
   subscriptions: ReadonlyArray<TriggerSubscription>,
   checkpoint: ProviderPollCheckpoint<number>,
   seenConflicts: Ref.Ref<SeenConflicts>,
-  reported: Ref.Ref<ReportedStates>,
   reportHealth: TriggerHealthReport | undefined,
 ) {
   const now = yield* Clock.currentTimeMillis;
@@ -495,12 +490,9 @@ const read = Effect.fn("GitHubPullRequestTriggerSource.read")(function* (
   );
   const failures = reads.flatMap(({ failures }) => failures);
   yield* reportHealth?.(healthMessageOf(failures)) ?? Effect.void;
-  const changed = yield* changedConditionStates(
-    reported,
-    reads.map(({ conditions }) => conditions),
-  );
   return {
-    events: [...changed, ...reads.flatMap(({ events }) => events)],
+    events: reads.flatMap(({ events }) => events),
+    conditions: reads.map(({ conditions }) => conditions),
     cursors: new Map([
       ...checkpoint.cursors,
       ...reads.map(({ workspace, cursor }) => [workspace, cursor] as const),
@@ -517,7 +509,7 @@ export const githubPullRequestTriggerSourceOf = (
   client: GitHubClientService,
   registry: Effect.Effect<RegistryState>,
 ): TriggerSource => {
-  const pollingStream = providerPollingStream<number, ConditionState | TriggerEvent>("github");
+  const pollingStream = providerPollingStream<number>("github");
   const seenConflicts = Ref.makeUnsafe<SeenConflicts>(new Map());
   return {
     id: "github",
@@ -534,12 +526,8 @@ export const githubPullRequestTriggerSourceOf = (
       },
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
-      Stream.unwrap(
-        Effect.map(Ref.make<ReportedStates>(new Map()), (reported) =>
-          pollingStream((checkpoint) =>
-            read(client, registry, subscriptions, checkpoint, seenConflicts, reported, reportHealth),
-          ),
-        ),
+      pollingStream((checkpoint) =>
+        read(client, registry, subscriptions, checkpoint, seenConflicts, reportHealth),
       ),
   };
 };

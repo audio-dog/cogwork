@@ -166,13 +166,21 @@ export const make = (
         ? admitConditionState(source, subscriptions, report)
         : admitEvent(source, subscriptions, report);
 
+    const ownershipLapse = (admission: TriggerAdmission) =>
+      passesAssigneeGate(admission.event).pipe(
+        Effect.map((owned) => (owned ? null : "no allowlisted assignee owns it now")),
+        Effect.catch((error) => Effect.succeed(`its assignees cannot be read: ${error.message}`)),
+      );
+
     const recheck = Effect.fn("TriggerObservation.recheck")(function* (admission: TriggerAdmission) {
       const source = sources.find((candidate) => ownsEntry(candidate, admission.event.entry));
-      if (!source?.recheck) return Recheck.Matches();
       const published = (yield* publishedSubscriptions()).find((candidate) =>
         startsSamePublishedTrigger(candidate, admission),
       );
-      if (published === undefined) return Recheck.Matches();
+      if (source === undefined || published === undefined) return Recheck.Matches();
+      const lapse = yield* ownershipLapse(admission);
+      if (lapse !== null) return Recheck.Waiting({ reason: lapse });
+      if (!source.recheck) return Recheck.Matches();
       return yield* source
         .recheck(admission.event, published)
         .pipe(

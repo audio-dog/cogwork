@@ -163,7 +163,7 @@ export const pullDetail = (number: number, mergeableState: string) => ({
   mergeableState,
 });
 
-export const pullClientLayer = () =>
+export const pullClientLayer = (overrides: Partial<GitHubClientService> = {}) =>
   Layer.mock(GitHubClient, {
     authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
     listPulls: () => Effect.succeed(pulls),
@@ -205,6 +205,7 @@ export const pullClientLayer = () =>
           submittedAtMillis: 2_800,
         },
       ]),
+    ...overrides,
   });
 
 export const conditionsOf = (reports: Iterable<ConditionState | TriggerEvent>) =>

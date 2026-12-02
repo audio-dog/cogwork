@@ -397,25 +397,21 @@ describe("GitHub Trigger sources", () => {
       });
     }).pipe(Effect.provide(pullClientLayer())),
   );
-  const personComments = (count: number) =>
-    Array.from({ length: count }, (_, index) => ({
-      id: index + 1,
-      authorLogin: "maintainer",
-      authorAssociation: "MEMBER",
-      body: `comment ${index + 1}`,
-      createdAtMillis: 2_000 + index,
-    }));
   const commentsLayer = (count: number) =>
-    Layer.mock(GitHubClient, {
-      authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
-      listPulls: () => Effect.succeed([trustedPull]),
-      listCheckRuns: () => Effect.succeed([]),
-      getPull: (_target, number) => Effect.succeed(pullDetail(number, "clean")),
-      listPullFiles: () => Effect.succeed([]),
-      listTriggerComments: () => Effect.succeed(personComments(count)),
-      listReviewComments: () => Effect.succeed([]),
+    pullClientLayer({
+      listTriggerComments: () =>
+        Effect.succeed(
+          Array.from({ length: count }, (_, index) => ({
+            id: index + 1,
+            authorLogin: "maintainer",
+            authorAssociation: "MEMBER",
+            body: `comment ${index + 1}`,
+            createdAtMillis: 2_000 + index,
+          })),
+        ),
       listReviews: () => Effect.succeed([]),
     });
+
   const revisionsOf = (reports: Iterable<ConditionState | TriggerEvent>) =>
     triggerEventsOf(reports).map(({ revision }) => revision);
 
