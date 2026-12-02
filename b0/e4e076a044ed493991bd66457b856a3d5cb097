@@ -1,0 +1,91 @@
+apps/desktop/src/renderer/src/features/attention-session.test.tsx
+  s_6bdb4e1d35f36b::t_527de9b71587a4 21,370,401,437,535
+apps/desktop/src/renderer/src/features/connection-form.test.ts
+  s_6bdb4e1d35f36b::t_ed7109ffe83b3b 6,18-20,55-57,59,67-69,79-81
+apps/desktop/src/renderer/src/features/daemon-failure.test.ts
+  s_6bdb4e1d35f36b::t_ebdcf916bcbeb9 2
+apps/desktop/src/renderer/src/features/harnesses-view.test.ts
+  s_6bdb4e1d35f36b::t_ef8b96d7d87b7f 12
+apps/desktop/src/renderer/src/features/operation-settings.ts
+  s_6bdb4e1d35f36b::t_89476d75e0910c 127-135,139,289-305,307
+apps/desktop/src/renderer/src/features/plugin-configuration.test.ts
+  s_6bdb4e1d35f36b::t_b33fed895d12b4 11
+apps/desktop/src/renderer/src/features/plugin-configuration.ts
+  s_b3115ce64b2707::t_e657b3501c1ff8 13,160-161,167,189,197
+apps/desktop/src/renderer/src/features/plugins-view.test.ts
+  s_6bdb4e1d35f36b::t_5d6525d7dacb5c 1-2,30-32,47
+apps/desktop/src/renderer/src/features/run-activity.test.ts
+  s_6bdb4e1d35f36b::t_0d1d0561338882 9,11,177,194-195
+apps/desktop/src/renderer/src/features/attention-session.tsx
+  s_801b92f01f85cc::t_fa0a39a9cea575 178-199,204,207-211,214,233,253-254,345-346,369-372,376-377,408,426-427,429,449-461
+apps/desktop/src/renderer/src/features/configuration-picture.ts
+  s_0eb7eef1f9afa0::t_35999a35096c16 134-143,150
+apps/desktop/src/renderer/src/features/connection-form.ts
+  s_801b92f01f85cc::t_4d86b4e9cecdbb 20,26-51,54
+apps/desktop/src/renderer/src/features/customize-places.ts
+  s_801b92f01f85cc::t_f6e6295bc59ea3 117,131-133
+apps/desktop/src/renderer/src/features/desktop-notifications.tsx
+  s_0eb7eef1f9afa0::t_d4e1fe47baa944 20-31,125,143-144,152-156,158
+apps/desktop/src/renderer/src/features/harness-alerts.ts
+  s_45da0cb3b7ebae::t_806be83ea5f4f0 68,90-91
+apps/desktop/src/renderer/src/features/run-activity.ts
+  s_0eb7eef1f9afa0::t_bf70192627042c 80-86,91-101,382-387,389,442-448
+configs/lint/areas/e-13.ts
+  s_6168b6d86e629b::t_1dad7fb78cc798 3-4,6-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b0e4e076a044ed493991bd66457b856a3d5cb097",
+  "prompts": {},
+  "sessions": {
+    "s_0eb7eef1f9afa0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8c502457-8382-4c34-82a0-c4879f88c3d8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_45da0cb3b7ebae": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "447e2d6d-23ea-476d-8935-7836437d803e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6168b6d86e629b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a8286fead0dc569da",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6bdb4e1d35f36b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6c8482f2-0784-471f-849c-9db8edc14ec0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_801b92f01f85cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "761f83b0-ad27-4738-abac-7a5cc049bd57",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b3115ce64b2707": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "aeb65128-6eca-447b-88cb-5edc4f39b6f2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
