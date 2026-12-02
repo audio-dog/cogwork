@@ -1,0 +1,31 @@
+docs/research/starting-work-on-unmerged-blockers-prior-art-comparison.md
+  s_6bdb4e1d35f36b::t_fa2ec732ccb48c 1-68
+docs/research/starting-work-on-unmerged-blockers-prior-art-gerrit-and-stacking-tools.md
+  s_6bdb4e1d35f36b::t_bc67c0d616303e 1-186
+docs/research/starting-work-on-unmerged-blockers-prior-art-git.md
+  s_6bdb4e1d35f36b::t_e21ff51da52608 1-182
+docs/research/starting-work-on-unmerged-blockers-prior-art-more-stacking-tools.md
+  s_6bdb4e1d35f36b::t_92864fa0c576c6 1-122
+docs/research/starting-work-on-unmerged-blockers-prior-art-patterns.md
+  s_6bdb4e1d35f36b::t_cb740caeb6be61 1-136
+docs/research/starting-work-on-unmerged-blockers-prior-art-zuul-and-merge-queues.md
+  s_6bdb4e1d35f36b::t_1b7ddbafcb50eb 1-133
+docs/research/starting-work-on-unmerged-blockers-prior-art.md
+  s_6bdb4e1d35f36b::t_f2a5b3f377b44b 1-210
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9c0312a64b2e50a74fc52e0cc30a8d80d401b5da",
+  "prompts": {},
+  "sessions": {
+    "s_6bdb4e1d35f36b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6c8482f2-0784-471f-849c-9db8edc14ec0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
