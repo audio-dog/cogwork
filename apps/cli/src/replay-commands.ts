@@ -80,46 +80,36 @@ const readBoundedFile = Effect.fn("replay.readBoundedFile")(function* (
   );
 });
 
-const writeFixture = Effect.fn("replay.writeFixture")(function* (options: {
-  readonly id: string;
-  readonly output: string;
-}) {
+const writeFixtureFile = Effect.fn("replay.writeFixtureFile")(function* (output: string, contents: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const client = yield* DaemonClient;
-  const id = yield* decodeRunId(options.id);
-  const { events, eventsPrunedAtMillis } = yield* client.GetRunEvents({ id });
-  if (events.length === 0) return yield* new EmptyReplayFixture({ runId: id, eventsPrunedAtMillis });
-  const encoded = yield* Replay.encodeReplayFixture(
-    Replay.ReplayFixture.make({ version: 1, sourceRunId: id, events }),
-  );
-  const directory = path.dirname(options.output);
-  const pending = path.join(
-    directory,
-    `.${path.basename(options.output)}.${SecureRandom.uuidV4Unsafe()}.pending`,
-  );
-  yield* withReplayFileDeadline(
-    fs
-      .makeDirectory(directory, { recursive: true })
-      .pipe(
-        Effect.andThen(fs.writeFileString(pending, `${encoded}\n`, { flag: "w", mode: fixtureFileMode })),
-        Effect.andThen(fs.chmod(pending, fixtureFileMode)),
-        Effect.andThen(fs.rename(pending, options.output)),
-        Effect.ensuring(fs.remove(pending, { force: true }).pipe(Effect.ignore)),
-      ),
-    `Timed out while writing ${options.output}`,
-    () => replayFileFailure(`Could not write ${options.output}`),
-  );
-  yield* Console.log(`Exported ${events.length} events to ${options.output}`);
-});
+  const directory = path.dirname(output);
+  const pending = path.join(directory, `.${path.basename(output)}.${SecureRandom.uuidV4Unsafe()}.pending`);
+  yield* Effect.addFinalizer(() => Effect.ignore(fs.remove(pending, { force: true })));
+  yield* fs.makeDirectory(directory, { recursive: true });
+  yield* fs.writeFileString(pending, contents, { flag: "w", mode: fixtureFileMode });
+  yield* fs.chmod(pending, fixtureFileMode);
+  yield* fs.rename(pending, output);
+}, Effect.scoped);
 
-export const exportReplayFixture = Effect.fn("replay.exportFixture")(function* (options: {
-  readonly socket: string;
-  readonly id: string;
-  readonly output: string;
-}) {
-  return yield* writeFixture(options).pipe(Effect.provide(clientLayer(options.socket)));
-});
+export const exportReplayFixture = Effect.fn("replay.exportFixture")(
+  function* (options: { readonly socket: string; readonly id: string; readonly output: string }) {
+    const client = yield* DaemonClient;
+    const id = yield* decodeRunId(options.id);
+    const { events, eventsPrunedAtMillis } = yield* client.GetRunEvents({ id });
+    if (events.length === 0) return yield* new EmptyReplayFixture({ runId: id, eventsPrunedAtMillis });
+    const encoded = yield* Replay.encodeReplayFixture(
+      Replay.ReplayFixture.make({ version: 1, sourceRunId: id, events }),
+    );
+    yield* withReplayFileDeadline(
+      writeFixtureFile(options.output, `${encoded}\n`),
+      `Timed out while writing ${options.output}`,
+      () => replayFileFailure(`Could not write ${options.output}`),
+    );
+    yield* Console.log(`Exported ${events.length} events to ${options.output}`);
+  },
+  (effect, options) => effect.pipe(Effect.provide(clientLayer(options.socket))),
+);
 
 const readReport = Effect.fn("replay.readReport")(function* (file: string) {
   return yield* readBoundedFile(

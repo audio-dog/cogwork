@@ -67,8 +67,7 @@ class DeadlineDefectLog extends Context.Service<DeadlineDefectLog, Deferred.Defe
   static readonly captureLayer = Logger.layer([
     Effect.map(DeadlineDefectLog, (logged) =>
       Logger.make(({ message }) => {
-        if (!String(message).includes("RPC deadline fiber failed")) return;
-        Deferred.doneUnsafe(logged, Effect.void);
+        if (String(message).includes("RPC deadline fiber failed")) Deferred.doneUnsafe(logged, Effect.void);
       }),
     ),
   ]).pipe(Layer.provideMerge(DeadlineDefectLog.layer));
@@ -89,10 +88,9 @@ class SentMessages extends Context.Service<SentMessages, Ref.Ref<ReadonlyArray<F
             const serialization = yield* RpcSerialization.RpcSerialization;
             return {
               send: (_clientId, message) =>
-                Ref.update(messages, (current) => [...current, message]).pipe(
-                  Effect.andThen(
-                    ClientMessage.$is("Request")(message) ? interruptionGate.await : Effect.void,
-                  ),
+                Effect.andThen(
+                  Ref.update(messages, (current) => [...current, message]),
+                  ClientMessage.$is("Request")(message) ? interruptionGate.await : Effect.void,
                 ),
               supportsAck: true,
               supportsTransferables: false,
@@ -100,8 +98,9 @@ class SentMessages extends Context.Service<SentMessages, Ref.Ref<ReadonlyArray<F
             };
           }),
         ),
-      ).pipe(Layer.provide(RpcSerialization.layerNdjson)),
+      ),
     ),
+    Layer.provide(RpcSerialization.layerNdjson),
     Layer.provideMerge(SentMessages.layer),
   );
 
@@ -116,22 +115,20 @@ class SentMessages extends Context.Service<SentMessages, Ref.Ref<ReadonlyArray<F
             const serialization = yield* RpcSerialization.RpcSerialization;
             return {
               send: (clientId, message) =>
-                Ref.update(messages, (current) => [...current, message]).pipe(
-                  Effect.andThen(
-                    ClientMessage.$is("Request")(message)
-                      ? responseGate.await.pipe(
-                          Effect.andThen(
-                            writeResponse(
-                              clientId,
-                              ServerMessage.Exit({
-                                requestId: message.id,
-                                exit: EncodedExit.Success({ value: [] }),
-                              }),
-                            ),
-                          ),
-                        )
-                      : Effect.void,
-                  ),
+                Effect.andThen(
+                  Ref.update(messages, (current) => [...current, message]),
+                  ClientMessage.$is("Request")(message)
+                    ? Effect.andThen(
+                        responseGate.await,
+                        writeResponse(
+                          clientId,
+                          ServerMessage.Exit({
+                            requestId: message.id,
+                            exit: EncodedExit.Success({ value: [] }),
+                          }),
+                        ),
+                      )
+                    : Effect.void,
                 ),
               supportsAck: true,
               supportsTransferables: false,
@@ -139,8 +136,9 @@ class SentMessages extends Context.Service<SentMessages, Ref.Ref<ReadonlyArray<F
             };
           }),
         ),
-      ).pipe(Layer.provide(RpcSerialization.layerNdjson)),
+      ),
     ),
+    Layer.provide(RpcSerialization.layerNdjson),
     Layer.provideMerge(Layer.merge(SentMessages.layer, ResponseGate.layer)),
   );
 }
@@ -178,7 +176,7 @@ const socketTestLayer = <E, R>(fixtureLayer: Layer.Layer<SocketFixture, E, R>) =
 
 const withTransport = <A, E, R>(socketPath: string, effect: Effect.Effect<A, E, R>) =>
   effect.pipe(
-    Effect.provide(transportLayer(socketPath).pipe(Layer.provide(RpcSerialization.layerNdjson))),
+    Effect.provide(Layer.provide(transportLayer(socketPath), RpcSerialization.layerNdjson)),
     Effect.scoped,
   );
 
@@ -383,6 +381,6 @@ describe("daemon socket", () => {
       assert.isFalse(yield* fs.exists(socketPath));
 
       yield* withTransport(socketPath, Effect.void);
-    }).pipe(Effect.provide(SocketFixture.layer.pipe(Layer.provideMerge(NodeServices.layer)))),
+    }).pipe(Effect.provide(Layer.provideMerge(SocketFixture.layer, NodeServices.layer))),
   );
 });

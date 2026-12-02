@@ -74,7 +74,7 @@ const boundSocketServer = (socketPath: string) =>
     Layer.unwrap,
   );
 
-const restrictSocket = (socketPath: string) =>
+const restrictedSocketServer = (socketPath: string) =>
   Layer.effectDiscard(
     Effect.gen(function* () {
       // Depend on SocketServer so this chmod runs after the bind creates the socket, never before.
@@ -82,12 +82,10 @@ const restrictSocket = (socketPath: string) =>
       const fs = yield* FileSystem.FileSystem;
       yield* fs.chmod(socketPath, 0o600);
     }),
-  );
+  ).pipe(Layer.provideMerge(boundSocketServer(socketPath)));
 
 export const transportLayer = (socketPath: string) =>
-  RpcServer.layerProtocolSocketServer.pipe(
-    Layer.provide(restrictSocket(socketPath).pipe(Layer.provideMerge(boundSocketServer(socketPath)))),
-  );
+  RpcServer.layerProtocolSocketServer.pipe(Layer.provide(restrictedSocketServer(socketPath)));
 
 const providerName = HarnessName.make("provider");
 const cursorName = HarnessName.make("cursor");
@@ -102,11 +100,13 @@ const standardHarnessRunners = [
   codexRunner({ name: codexName }),
 ];
 
-export const harnessRunners = Config.option(Config.String("COGWORK_REPLAY_FIXTURE")).pipe(
+const replayFixturePath = Config.String("COGWORK_REPLAY_FIXTURE");
+
+export const harnessRunners = Config.option(replayFixturePath).pipe(
   Effect.flatMap((fixturePath) =>
     Effect.forEach(
       Option.toArray(fixturePath),
-      (path) => Replay.replayRunner({ name: replayName, fixturePath: Effect.succeed(path) }),
+      () => Replay.replayRunner({ name: replayName, fixturePath: replayFixturePath }),
       { concurrency: 1 },
     ),
   ),
@@ -177,18 +177,19 @@ const replaceClientDeadlineKeys = (
 };
 
 const addDeadlineKey = (deadlineKeys: Ref.Ref<ClientDeadlineKeys>, clientId: number, key: string) =>
-  Ref.update(deadlineKeys, (current) => {
-    const clientKeys = new Set([...(current.get(clientId) ?? []), key]);
-    return replaceClientDeadlineKeys(current, clientId, clientKeys);
-  });
+  Ref.update(deadlineKeys, (current) =>
+    replaceClientDeadlineKeys(current, clientId, new Set([...(current.get(clientId) ?? []), key])),
+  );
+
+const claimClientDeadlineKey = (current: ClientDeadlineKeys, clientId: number, key: string) => {
+  const clientKeys = current.get(clientId);
+  if (!clientKeys?.has(key)) return Tuple.make(false, current);
+  const remainingKeys = new Set([...clientKeys].filter((currentKey) => currentKey !== key));
+  return Tuple.make(true, replaceClientDeadlineKeys(current, clientId, remainingKeys));
+};
 
 const claimDeadlineKey = (deadlineKeys: Ref.Ref<ClientDeadlineKeys>, clientId: number, key: string) =>
-  Ref.modify(deadlineKeys, (current) => {
-    const clientKeys = current.get(clientId);
-    if (!clientKeys?.has(key)) return Tuple.make(false, current);
-    const remainingKeys = new Set([...clientKeys].filter((currentKey) => currentKey !== key));
-    return Tuple.make(true, replaceClientDeadlineKeys(current, clientId, remainingKeys));
-  });
+  Ref.modify(deadlineKeys, (current) => claimClientDeadlineKey(current, clientId, key));
 
 const takeClientDeadlineKeys = (deadlineKeys: Ref.Ref<ClientDeadlineKeys>, clientId: number) =>
   Ref.modify(deadlineKeys, (current) =>
@@ -213,7 +214,10 @@ const sendInterrupt = (
   upstream: RpcClient.Protocol["Service"],
   clientId: number,
   requestId: string | number,
-) => upstream.send(clientId, ClientMessage.Interrupt({ requestId }));
+) =>
+  upstream
+    .send(clientId, ClientMessage.Interrupt({ requestId }))
+    .pipe(Effect.timeout("1 second"), Effect.ignoreCause);
 
 const notifyDeadline = (
   handlers: Ref.Ref<ReadonlyMap<number, (response: FromServerEncoded) => Effect.Effect<void>>>,
@@ -234,31 +238,20 @@ function startDeadline(
   return deadlines.run(
     clientId,
     key,
-    Effect.sleep(deadline).pipe(
-      Effect.andThen(deadlines.claim(clientId, key)),
-      Effect.flatMap((claimed) => {
-        if (!claimed) return Effect.void;
-        return encodeError(deadlineFailure(request.tag, deadline)).pipe(
-          Effect.orDie,
-          Effect.flatMap((encodedError) =>
-            notifyDeadline(
-              handlers,
-              clientId,
-              ServerMessage.Exit({
-                requestId: request.id,
-                exit: EncodedExit.Failure({ cause: [EncodedCause.Fail({ error: encodedError })] }),
-              }),
-            ).pipe(
-              Effect.ensuring(
-                sendInterrupt(upstream, clientId, request.id).pipe(
-                  Effect.timeout("1 second"),
-                  Effect.ignoreCause,
-                ),
-              ),
-            ),
-          ),
-        );
-      }),
+    Effect.gen(function* () {
+      yield* Effect.sleep(deadline);
+      const claimed = yield* deadlines.claim(clientId, key);
+      if (!claimed) return;
+      const encodedError = yield* encodeError(deadlineFailure(request.tag, deadline)).pipe(Effect.orDie);
+      yield* notifyDeadline(
+        handlers,
+        clientId,
+        ServerMessage.Exit({
+          requestId: request.id,
+          exit: EncodedExit.Failure({ cause: [EncodedCause.Fail({ error: encodedError })] }),
+        }),
+      ).pipe(Effect.ensuring(sendInterrupt(upstream, clientId, request.id)));
+    }).pipe(
       Effect.catchCauseIf(
         (cause) => !Cause.hasInterruptsOnly(cause),
         (cause) => Effect.logError("RPC deadline fiber failed", { cause }),
@@ -314,18 +307,11 @@ export const daemonRpcDeadlineLayer = (
           Ref.update(handlers, (current) => new Map(current).set(clientId, handler)).pipe(
             Effect.andThen(
               upstream.run(clientId, (response) =>
-                cancelResponseDeadline(deadlines, clientId, response).pipe(Effect.andThen(handler(response))),
+                Effect.andThen(cancelResponseDeadline(deadlines, clientId, response), handler(response)),
               ),
             ),
-            Effect.ensuring(
-              deadlines
-                .removeClient(clientId)
-                .pipe(
-                  Effect.andThen(
-                    Ref.update(handlers, (current) => new Map(entriesWithoutKey(current, clientId))),
-                  ),
-                ),
-            ),
+            Effect.ensuring(deadlines.removeClient(clientId)),
+            Effect.ensuring(Ref.update(handlers, (current) => new Map(entriesWithoutKey(current, clientId)))),
           ),
         send: (clientId, request, transferables) => {
           if (ClientMessage.$is("Interrupt")(request)) {

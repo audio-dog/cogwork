@@ -64,8 +64,7 @@ const signIn = <TokenBody>(tokenBody: TokenBody) =>
         if (Predicate.isTagged(request.body, "Uint8Array")) {
           tokenRequests.push(new URLSearchParams(new TextDecoder().decode(request.body.body)));
         }
-        return HttpClientResponse.fromWeb(request, Response.json(tokenBody));
-      }),
+      }).pipe(Effect.map(() => HttpClientResponse.fromWeb(request, Response.json(tokenBody)))),
     );
     const served = yield* Deferred.make<CallbackApp<never>>();
     const serve = <E>(app: CallbackApp<E>) => Deferred.succeed(served, Effect.orDie(app)).pipe(Effect.asVoid);
@@ -78,26 +77,18 @@ const signIn = <TokenBody>(tokenBody: TokenBody) =>
     );
     const opened: Array<URL> = [];
     const browser = Layer.succeed(BrowserOpener, {
-      open: (url: string) =>
-        Effect.suspend(() => {
-          const authorize = new URL(url);
-          opened.push(authorize);
-          const redirect = authorize.searchParams.get("redirect_uri") ?? "";
-          const state = authorize.searchParams.get("state") ?? "";
-          const callback = new Request(`${redirect}?code=stub-code&state=${encodeURIComponent(state)}`);
-          return Deferred.await(served).pipe(
-            Effect.flatMap((app) =>
-              app.pipe(
-                Effect.provideService(
-                  HttpServerRequest.HttpServerRequest,
-                  HttpServerRequest.fromWeb(callback),
-                ),
-                Effect.scoped,
-              ),
-            ),
-            Effect.asVoid,
-          );
-        }),
+      open: Effect.fn("test.openBrowser")(function* (url: string) {
+        const authorize = new URL(url);
+        opened.push(authorize);
+        const redirect = authorize.searchParams.get("redirect_uri") ?? "";
+        const state = authorize.searchParams.get("state") ?? "";
+        const callback = new Request(`${redirect}?code=stub-code&state=${encodeURIComponent(state)}`);
+        const app = yield* Deferred.await(served);
+        yield* app.pipe(
+          Effect.provideService(HttpServerRequest.HttpServerRequest, HttpServerRequest.fromWeb(callback)),
+          Effect.scoped,
+        );
+      }),
     });
     const context = yield* Layer.build(
       slackLoginLayer(config, browser, callbackServer).pipe(

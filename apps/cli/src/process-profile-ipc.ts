@@ -16,13 +16,13 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { profileFdTransport } from "./node-fs";
+import { listenForProcessMessages, processSendTimeout, sendProcessResponse } from "./process-channel";
 
 const decodeRequest = Schema.decodeUnknownOption(ProcessProfileRequest);
 const decodeRequestLine = Schema.decodeOption(Schema.fromJsonString(ProcessProfileRequest));
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 const daemonProfileTimeout = "110 seconds";
 const maxProfileRequestLineLength = 16_384;
-const processSendTimeout = "5 seconds";
 
 interface ProfileRequestLineState {
   readonly buffer: string;
@@ -39,6 +39,9 @@ const appendProfileRequestSegment = (state: ProfileRequestLineState, segment: st
   return { buffer: `${state.buffer}${segment}`, dropping: false };
 };
 
+const decodeProfileRequestLine = (line: ProfileRequestLineState) =>
+  line.dropping ? [] : Option.toArray(decodeRequestLine(line.buffer.replace(/\r$/, "")));
+
 const decodeProfileRequestChunk = (state: ProfileRequestLineState, text: string) => {
   const segments = text.split("\n");
   const pending = segments.at(-1) ?? "";
@@ -46,75 +49,44 @@ const decodeProfileRequestChunk = (state: ProfileRequestLineState, text: string)
   const [next, requests] = complete.reduce<
     readonly [ProfileRequestLineState, ReadonlyArray<ProcessProfileRequest>]
   >(
-    ([current, output], segment) => {
-      const line = appendProfileRequestSegment(current, segment);
-      if (line.dropping) return [emptyProfileRequestLine, output] as const;
-      const request = decodeRequestLine(line.buffer.replace(/\r$/, ""));
-      return [emptyProfileRequestLine, Option.isSome(request) ? [...output, request.value] : output] as const;
-    },
+    ([current, output], segment) =>
+      [
+        emptyProfileRequestLine,
+        [...output, ...decodeProfileRequestLine(appendProfileRequestSegment(current, segment))],
+      ] as const,
     [state, []],
   );
   return [appendProfileRequestSegment(next, pending), requests] as const;
 };
 
-const sendProcessResponse = (response: ProcessProfileResponseValue) =>
-  Effect.callback<void, ProcessProfileError>((resume) => {
-    if (!process.send) {
-      resume(
-        Effect.fail(
-          ProcessProfileError.make({
-            operation: "send process profile response",
-            cause: "Process channel is unavailable",
+const respondToProfileRequest = Effect.fn("ProcessProfileIpc.respond")(
+  function* (
+    profiler: Effect.Success<ReturnType<typeof makeLiveProcessProfiler>>,
+    request: ProcessProfileRequest,
+    sendResponse: (response: ProcessProfileResponseValue) => Effect.Effect<void, ProcessProfileError>,
+  ) {
+    const response = yield* profiler.capture(request.input).pipe(
+      Effect.timeout(daemonProfileTimeout),
+      Effect.catchTag("TimeoutError", (cause) =>
+        ProcessProfileError.make({ operation: "capture daemon profile", cause }),
+      ),
+      Effect.match({
+        onFailure: (error) =>
+          ProcessProfileResponse.cases.ProcessProfileFailed.make({
+            requestId: request.requestId,
+            message: `${error.operation}: ${String(error.cause)}`,
           }),
-        ),
-      );
-      return;
-    }
-    try {
-      process.send(response, (error) => {
-        if (!error) {
-          resume(Effect.void);
-          return;
-        }
-        resume(
-          Effect.fail(ProcessProfileError.make({ operation: "send process profile response", cause: error })),
-        );
-      });
-    } catch (cause) {
-      resume(Effect.fail(ProcessProfileError.make({ operation: "send process profile response", cause })));
-    }
-  }).pipe(
-    Effect.timeout(processSendTimeout),
-    Effect.catchTag("TimeoutError", (cause) =>
-      ProcessProfileError.make({ operation: "send process profile response", cause }),
-    ),
-  );
-
-const respondToProfileRequest = Effect.fn("ProcessProfileIpc.respond")(function* (
-  profiler: Effect.Success<ReturnType<typeof makeLiveProcessProfiler>>,
-  request: ProcessProfileRequest,
-  sendResponse: (response: ProcessProfileResponseValue) => Effect.Effect<void, ProcessProfileError>,
-) {
-  const response = yield* profiler.capture(request.input).pipe(
-    Effect.timeout(daemonProfileTimeout),
-    Effect.catchTag("TimeoutError", (cause) =>
-      ProcessProfileError.make({ operation: "capture daemon profile", cause }),
-    ),
-    Effect.match({
-      onFailure: (error) =>
-        ProcessProfileResponse.cases.ProcessProfileFailed.make({
-          requestId: request.requestId,
-          message: `${error.operation}: ${String(error.cause)}`,
-        }),
-      onSuccess: (path) =>
-        ProcessProfileResponse.cases.ProcessProfileCompleted.make({
-          requestId: request.requestId,
-          path,
-        }),
-    }),
-  );
-  yield* sendResponse(response);
-});
+        onSuccess: (path) =>
+          ProcessProfileResponse.cases.ProcessProfileCompleted.make({
+            requestId: request.requestId,
+            path,
+          }),
+      }),
+    );
+    yield* sendResponse(response);
+  },
+  Effect.catch((error) => Effect.logError("Process profile request failed", { error })),
+);
 
 const installFdProfileTransport = Effect.fn("ProcessProfileIpc.installFdTransport")(function* () {
   const { requests, responses } = yield* profileFdTransport;
@@ -157,11 +129,7 @@ const installFdProfileTransport = Effect.fn("ProcessProfileIpc.installFdTranspor
   yield* requests.pipe(
     Stream.decodeText(),
     Stream.mapAccum(() => emptyProfileRequestLine, decodeProfileRequestChunk),
-    Stream.runForEach((request) =>
-      respondToProfileRequest(profiler, request, sendResponse).pipe(
-        Effect.catch((error) => Effect.logError("Process profile request failed", { error })),
-      ),
-    ),
+    Stream.runForEach((request) => respondToProfileRequest(profiler, request, sendResponse)),
     Effect.catch((error) => Effect.logError("Process profile transport failed", { error })),
     Effect.catchCauseIf(
       (cause) => !Cause.hasInterruptsOnly(cause),
@@ -177,16 +145,9 @@ const installProcessProfileTransport = Effect.fn("ProcessProfileIpc.installProce
   const onMessage = (message: Parameters<typeof decodeRequest>[0]) => {
     const request = decodeRequest(message);
     if (Option.isNone(request)) return;
-    runPromise(
-      respondToProfileRequest(profiler, request.value, sendProcessResponse).pipe(
-        Effect.catch((error) => Effect.logError("Process profile request failed", { error })),
-      ),
-    );
+    runPromise(respondToProfileRequest(profiler, request.value, sendProcessResponse));
   };
-  yield* Effect.acquireRelease(
-    Effect.sync(() => process.on("message", onMessage)),
-    () => Effect.sync(() => process.off("message", onMessage)),
-  );
+  yield* listenForProcessMessages(onMessage);
 });
 
 export const installProcessProfileIpc = Effect.fn("ProcessProfileIpc.install")(function* () {
