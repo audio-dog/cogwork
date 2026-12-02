@@ -1,0 +1,168 @@
+import { keyOf, type WaitingItem, WorkItemRef } from "@cogwork/contracts";
+import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
+
+import { Coordination, type CoordinationGate, defaultClaimant } from "./coordination";
+import {
+  admissionIsOlder,
+  oldestRevisionAdmissions,
+  queuedItemOf,
+  queueEntryOf,
+  revisionAdvancedParks,
+  sameSubscription,
+  type TriggerAdmission,
+  queuedAdmissionOrder,
+} from "./trigger-observation-admission";
+import { TriggerObservationStore } from "./trigger-observation-store";
+import { failingFilterReasons, passesTriggerFilters } from "./trigger-observation-subscriptions";
+import type { TriggerSource } from "./trigger-source";
+import { Workflows } from "./workflow";
+import { operationKeyOf } from "./workflow-run-admission";
+
+interface AdmissionState {
+  readonly admission: TriggerAdmission;
+  readonly actedOn: boolean;
+  readonly gate: CoordinationGate;
+  readonly isUnprocessedRevision: boolean;
+}
+
+const heldOperationOf = (admission: TriggerAdmission) =>
+  operationKeyOf(admission, admission.subscription.operation);
+
+const olderFirst = (left: TriggerAdmission, right: TriggerAdmission) =>
+  admissionIsOlder(left, right) ? -1 : 1;
+
+const isOpenAndUnprocessed = ({ gate, isUnprocessedRevision }: AdmissionState) =>
+  isUnprocessedRevision && Predicate.isTagged(gate, "Open");
+
+const passesFilters = ({ admission }: AdmissionState) =>
+  passesTriggerFilters(admission.subscription, admission.event);
+
+const isOfferable = (state: AdmissionState) => isOpenAndUnprocessed(state) && passesFilters(state);
+
+const isWaiting = (state: AdmissionState) => isOpenAndUnprocessed(state) && !passesFilters(state);
+
+export const make = (sources: ReadonlyArray<TriggerSource>) =>
+  Effect.gen(function* () {
+    const workflows = yield* Workflows;
+    const coordination = yield* Coordination;
+    const store = yield* TriggerObservationStore;
+    const filterNames = new Map(
+      sources.flatMap(({ filters = [] }) => filters).map(({ key, name }) => [key, name]),
+    );
+    const waitingItemOf = ({ admission }: AdmissionState) =>
+      ({
+        ...queueEntryOf(admission),
+        reason: failingFilterReasons(admission.subscription, admission.event, filterNames).join(", "),
+      }) satisfies WaitingItem;
+
+    const wakeFollowUp = Effect.fn("TriggerObservation.wakeFollowUp")(function* (
+      pending: ReadonlyArray<TriggerAdmission>,
+    ) {
+      const [first] = pending;
+      if (first === undefined) return;
+      const view = yield* coordination.read(first.event.key);
+      const held = pending.flatMap((admission) => {
+        const failedAtMillis = view.failedAttemptAtMillis(heldOperationOf(admission));
+        return failedAtMillis === null ? [] : [{ admission, failedAtMillis }];
+      });
+      const woken = held.some(({ admission, failedAtMillis }) => admission.event.atMillis > failedAtMillis);
+      if (!woken) return;
+      const superseded = held
+        .map(({ admission }) => admission)
+        .toSorted(olderFirst)
+        .slice(0, -1);
+      yield* Effect.forEach(superseded, (admission) => store.complete(admission, "withdrawn"), {
+        concurrency: 1,
+        discard: true,
+      });
+      yield* coordination.handBack(first.event.key, { by: defaultClaimant });
+    });
+
+    const wakeFollowUps = (pending: ReadonlyArray<TriggerAdmission>) =>
+      Effect.forEach(
+        Map.groupBy(
+          pending.filter(({ event }) => WorkItemRef.isAnyOf(["PullRequest"])(event.key)),
+          ({ event }) => keyOf(event.key),
+        ).values(),
+        wakeFollowUp,
+        { concurrency: 1, discard: true },
+      );
+
+    const advancedPast = (current: ReadonlyArray<TriggerAdmission>, admission: TriggerAdmission) =>
+      coordination.read(admission.event.key).pipe(
+        Effect.map((view) => {
+          const canAdvance = view.park !== null && revisionAdvancedParks.has(view.park.reason._tag);
+          const next = canAdvance
+            ? current
+                .filter((candidate) => sameSubscription(candidate, admission))
+                .filter((candidate) => admissionIsOlder(admission, candidate))
+                .toSorted(olderFirst)
+                .at(0)
+            : undefined;
+          if (next === undefined) return { admission, superseded: [] };
+          return { admission: next, superseded: [admission] };
+        }),
+      );
+
+    const candidates = Effect.fn("TriggerObservation.candidates")(function* () {
+      const [listed, current] = yield* Effect.all([workflows.list, store.admissions], { concurrency: 1 });
+      const enabled = new Set(listed.workflows.filter(({ enabled }) => enabled).map(({ id }) => id));
+      const advanced = yield* Effect.forEach(
+        oldestRevisionAdmissions(current),
+        (admission) => advancedPast(current, admission),
+        { concurrency: 1 },
+      );
+      const oldest = advanced.map(({ admission }) => admission);
+      return {
+        superseded: advanced.flatMap(({ superseded }) => superseded),
+        active: oldest.filter(({ subscription }) => enabled.has(subscription.workflow)),
+        inactive: oldest.filter(({ subscription }) => !enabled.has(subscription.workflow)),
+      };
+    });
+
+    const admissionStates = (active: ReadonlyArray<TriggerAdmission>) =>
+      Effect.forEach(
+        active,
+        (admission) =>
+          coordination.read(admission.event.key).pipe(
+            Effect.map((view) => ({
+              admission,
+              actedOn: view.actedOn(admission.subscription.workflow),
+              isUnprocessedRevision:
+                view.revision?.processed[admission.subscription.workflow] !== admission.event.revision,
+              gate: view.gate(heldOperationOf(admission), admission.event.revision),
+            })),
+          ),
+        { concurrency: 1 },
+      );
+
+    const offerable = (states: ReadonlyArray<AdmissionState>) =>
+      states
+        .filter(isOfferable)
+        .toSorted(queuedAdmissionOrder)
+        .map(({ admission }) => admission);
+
+    const settleStale = ({ superseded, inactive }: Effect.Success<ReturnType<typeof candidates>>) =>
+      Effect.forEach([...superseded, ...inactive], (admission) => store.complete(admission, "withdrawn"), {
+        concurrency: 1,
+        discard: true,
+      });
+
+    return {
+      eligible: Effect.flatMap(store.admissions, wakeFollowUps).pipe(
+        Effect.andThen(candidates()),
+        Effect.tap(settleStale),
+        Effect.flatMap(({ active }) => admissionStates(active)),
+        Effect.map(offerable),
+        Effect.catchCause(() => Effect.succeed([])),
+      ),
+      queue: candidates().pipe(
+        Effect.flatMap(({ active }) => admissionStates(active)),
+        Effect.map((states) => ({
+          queued: offerable(states).map(queuedItemOf),
+          waiting: states.filter(isWaiting).map(waitingItemOf),
+        })),
+      ),
+    };
+  });
