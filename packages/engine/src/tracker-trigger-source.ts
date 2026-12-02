@@ -10,15 +10,14 @@ import {
 import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
-import * as Option from "effect/Option";
 
 import {
+  emptyTriggerRead,
   type IssueTrackerService,
   type ListedTrackerItem,
   providerWorkContext,
   type TrackerProse,
   type TrackerTargetRead,
-  type TrackerTriggerRead,
 } from "./issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "./projector";
 import {
@@ -178,15 +177,12 @@ export const trackerTriggerSourceOf = (
         issueTracker.labelAppliedAt(workspace, item.id, label),
         (appliedAt) => [label, appliedAt ?? item.createdAtMillis] as const,
       );
-    const labelAppliedAt = yield* Effect.forEach(
-      conditionLabels,
-      (label) =>
-        Option.match(Option.fromUndefinedOr(kept?.labelAppliedAt.get(label)), {
-          onNone: () => readLabelAppliedAt(label),
-          onSome: (keptAt) => Effect.succeed([label, keptAt] as const),
-        }),
-      { concurrency: 1 },
-    );
+    const labelEntry = (label: string) => {
+      const keptAt = kept?.labelAppliedAt.get(label);
+      if (keptAt !== undefined) return Effect.succeed([label, keptAt] as const);
+      return readLabelAppliedAt(label);
+    };
+    const labelAppliedAt = yield* Effect.forEach(conditionLabels, labelEntry, { concurrency: 1 });
     const openBlockerIds = knownBlockerIds(item, kept) ?? (yield* readBlockerIds(workspace, item.id));
     return {
       changedAtMillis: item.changedAtMillis,
@@ -276,7 +272,7 @@ export const trackerTriggerSourceOf = (
     const [changed, labelled] = yield* Effect.all(
       [
         occurrences.length === 0
-          ? Effect.succeed<TrackerTriggerRead>({ targets: [], failures: [] })
+          ? Effect.succeed({ ...emptyTriggerRead })
           : issueTracker.openItemsChangedSince(workspace, (target) =>
               modifiedSinceLowerBound(cursors.get(target), occurrences, now),
             ),
