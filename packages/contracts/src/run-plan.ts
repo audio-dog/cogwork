@@ -5,6 +5,7 @@ import { HarnessName, TrimmedNonEmptyString, WorkItemId } from "./base-schemas";
 import { ConnectionSystem } from "./connection";
 import { Claim } from "./coordination";
 import { ProvenanceStamp } from "./provenance";
+import { ResourceReference } from "./resource-reference";
 import { RunId, SessionKind } from "./run";
 import { ModelOptionSelections, ResolutionOperator, RunPlanPolicyProfile } from "./settings";
 import { Priority } from "./work-item";
@@ -162,6 +163,7 @@ export class RunPlanWorkContext extends Schema.Class<RunPlanWorkContext, { reado
   reference: RunPlanWorkContextReference,
   facts: RunPlanWorkContextFacts,
   prose: RunPlanWorkContextProse,
+  resourceReferences: Schema.Array(ResourceReference),
   observation: RunPlanObservation,
 }) {}
 

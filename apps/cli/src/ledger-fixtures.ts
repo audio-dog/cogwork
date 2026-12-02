@@ -129,6 +129,7 @@ export const runPlan = (id: string, message = "Triage #7") =>
     workContext: {
       reference: { workItem, url: "https://example.test/issues/7" },
       prose: { body: "", comments: [] },
+      resourceReferences: [],
       facts: {
         assignees: [],
         openBlockers: 0,
