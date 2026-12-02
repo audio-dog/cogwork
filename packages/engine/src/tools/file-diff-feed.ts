@@ -14,7 +14,6 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Metric from "effect/Metric";
 import * as Option from "effect/Option";
-import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as References from "effect/References";
 import * as Schedule from "effect/Schedule";
@@ -80,7 +79,7 @@ export const ignored = (rel: string) =>
 const debounceByPath = <A extends { readonly path: string }, E, R>(stream: Stream.Stream<A, E, R>) =>
   stream.pipe(
     Stream.groupByKey((event) => event.path, { idleTimeToLive: diffDebounce }),
-    Stream.flatMap(([, events]) => events.pipe(Stream.debounce(diffDebounce)), {
+    Stream.flatMap(([, events]) => Stream.debounce(events, diffDebounce), {
       concurrency: debouncedPathConcurrency,
     }),
   );
@@ -120,12 +119,10 @@ const dedupeFileDiff = (previous: ReadonlyMap<string, string>, current: FileDiff
 };
 
 const isDirectory = (sandbox: WorktreeSandbox, path: string) =>
-  Effect.isSuccess(
-    Effect.tryPromise({
-      try: () => sandbox.handle.fs.list(path),
-      catch: (cause) => readFailure(path, cause),
-    }),
-  );
+  Effect.tryPromise({
+    try: () => sandbox.handle.fs.list(path),
+    catch: (cause) => readFailure(path, cause),
+  }).pipe(Effect.isSuccess);
 
 // FileSystem.watch reports paths relative to the watched root, and its
 // create/remove classification stats them against the process cwd, so it
@@ -137,29 +134,28 @@ const classifyWorktreeEvent = Effect.fn("Tools.classifyWorktreeEvent")(function*
   rel: string,
 ) {
   const path = `${DEFAULT_WORKSPACE_ROOT}/${rel}`;
-  if (yield* isDirectory(sandbox, path)) return null;
+  if (yield* isDirectory(sandbox, path)) return Option.none<SandboxFileEvent>();
   const exists = yield* Effect.tryPromise({
     try: () => sandbox.handle.fs.exists(path),
     catch: (cause) => readFailure(path, cause),
   }).pipe(Effect.orElseSucceed(() => false));
-  return { type: exists ? "change" : "delete", path, timestamp: 0 } satisfies SandboxFileEvent;
+  return Option.some({ type: exists ? "change" : "delete", path, timestamp: 0 } satisfies SandboxFileEvent);
 });
 
+const feedUnavailable = (message: string, cause: Cause.Cause<unknown>) =>
+  Effect.logWarning(message, { cause: Cause.pretty(cause) }).pipe(
+    Effect.andThen(Metric.update(fileDiffFeedFailures, 1)),
+    Effect.map(() => agUiFileDiffUnavailableEvent()),
+  );
+
 /** Interruption is a consumer tearing the feed down, not a death. */
+const unavailableUnlessInterrupted = (message: string) => (cause: Cause.Cause<unknown>) =>
+  Cause.hasInterruptsOnly(cause) ? Stream.empty : Stream.fromEffect(feedUnavailable(message, cause));
+
 export const tolerateFeedDeath =
   (message: string) =>
   <A, E, R>(feed: Stream.Stream<A, E, R>) =>
-    feed.pipe(
-      Stream.catchCause((cause) => {
-        if (Cause.hasInterruptsOnly(cause)) return Stream.empty;
-        return Stream.fromEffect(
-          Effect.logWarning(message, { cause: Cause.pretty(cause) }).pipe(
-            Effect.andThen(Metric.update(fileDiffFeedFailures, 1)),
-            Effect.map(() => agUiFileDiffUnavailableEvent()),
-          ),
-        );
-      }),
-    );
+    feed.pipe(Stream.catchCause(unavailableUnlessInterrupted(message)));
 
 const changedPathsCommand = (baseSha: string) =>
   baseSha === ""
@@ -207,26 +203,25 @@ const pollingContext = <A, E, R>(
         Effect.provideService(References.TracerEnabled, false),
       );
 
+const skipFailedPoll = (error: ToolError) =>
+  Effect.logWarning("file-diff poll failed; continuing on the next poll", {
+    cause: error.message,
+  }).pipe(Effect.map(() => Option.none<Array<string>>()));
+
 const pollWorktreePathsOrNone = Effect.fn("Tools.pollWorktreePathsOrNone")(
   (sandbox: WorktreeSandbox, baseSha: string) =>
-    pollWorktreePaths(sandbox, baseSha).pipe(
-      Effect.asSome,
-      Effect.catch((error) =>
-        Effect.logWarning("file-diff poll failed; continuing on the next poll", {
-          cause: error.message,
-        }).pipe(Effect.map(() => Option.none<Array<string>>())),
-      ),
-      (effect) => pollingContext(sandbox, "polling", effect),
+    pollWorktreePaths(sandbox, baseSha).pipe(Effect.asSome, Effect.catch(skipFailedPoll), (effect) =>
+      pollingContext(sandbox, "polling", effect),
     ),
 );
 
+const pollingWatchEvent = (pathGenerations: ReadonlyMap<string, number>) => (path: string) => {
+  const generation = pathGenerations.get(path);
+  return generation === undefined ? [] : [SourcedWatchEvent.Update({ path, source: "polling", generation })];
+};
+
 const watchEvents = ({ paths, pathGenerations }: PollSnapshot) =>
-  paths.flatMap((path) => {
-    const generation = pathGenerations.get(path);
-    return generation === undefined
-      ? []
-      : [SourcedWatchEvent.Update({ path, source: "polling", generation })];
-  });
+  paths.flatMap(pollingWatchEvent(pathGenerations));
 
 const pollEvents = (snapshot: Option.Option<PollSnapshot>) =>
   Stream.fromIterable(
@@ -236,33 +231,28 @@ const pollEvents = (snapshot: Option.Option<PollSnapshot>) =>
     }),
   );
 
-const advanceFingerprintGeneration = Effect.fn("Tools.advanceFileDiffFingerprintGeneration")(function* (
-  state: Ref.Ref<FingerprintState>,
-  paths: ReadonlyArray<string>,
-) {
+const nextFingerprintGeneration = (paths: ReadonlyArray<string>) => (previous: FingerprintState) => {
   const dirty = new Set(paths);
-  return yield* Ref.modify(state, (previous) => {
-    const generation = previous.generation + 1;
-    const fingerprints = new Map([...previous.fingerprints].filter(([path]) => dirty.has(path)));
-    const pathGenerations = new Map(
-      paths.map((path) => [path, previous.pathGenerations.get(path) ?? generation]),
-    );
-    return [
-      { paths, pathGenerations },
-      { ...previous, generation, fingerprints, pathGenerations },
-    ];
-  });
-});
+  const generation = previous.generation + 1;
+  const fingerprints = new Map([...previous.fingerprints].filter(([path]) => dirty.has(path)));
+  const pathGenerations = new Map(
+    paths.map((path) => [path, previous.pathGenerations.get(path) ?? generation]),
+  );
+  const snapshot: PollSnapshot = { paths, pathGenerations };
+  const next: FingerprintState = { ...previous, generation, fingerprints, pathGenerations };
+  return [snapshot, next] as const;
+};
+
+const advanceFingerprintGeneration = Effect.fn("Tools.advanceFileDiffFingerprintGeneration")(
+  (state: Ref.Ref<FingerprintState>, paths: ReadonlyArray<string>) =>
+    Ref.modify(state, nextFingerprintGeneration(paths)),
+);
 
 const pollingPathSnapshot = Effect.fn("Tools.pollingFileDiffPathSnapshot")(
   (sandbox: WorktreeSandbox, baseSha: string, state: Ref.Ref<FingerprintState>) =>
     pollWorktreePathsOrNone(sandbox, baseSha).pipe(
-      Effect.flatMap(
-        Option.match({
-          onNone: () => Effect.succeedNone,
-          onSome: (paths) => advanceFingerprintGeneration(state, paths).pipe(Effect.asSome),
-        }),
-      ),
+      Effect.map(Option.map((paths) => advanceFingerprintGeneration(state, paths))),
+      Effect.flatMap(Effect.transposeOption),
     ),
 );
 
@@ -349,7 +339,7 @@ const recoverFeedStep = <A>(
   fallback: A,
 ) =>
   awaitFallback(fallbackStarted, error).pipe(
-    Effect.andThen(
+    Effect.andThen(() =>
       Effect.logWarning("file-diff processing step failed; continuing", {
         cause: error.message,
       }),
@@ -358,14 +348,14 @@ const recoverFeedStep = <A>(
     Effect.map(() => fallback),
   );
 
-const filterConfiguredEvents = Effect.fn("Tools.filterConfiguredFileDiffEvents")((
+const filterConfiguredEvents = Effect.fn("Tools.filterConfiguredFileDiffEvents")(function* (
   sandbox: WorktreeSandbox,
   baseSha: string,
   fallbackStarted: Deferred.Deferred<void>,
   events: ReadonlyArray<SourcedWatchEvent>,
-) => {
+) {
   const source = feedSource(events);
-  return retainConfiguredEvents(sandbox, baseSha, events).pipe(
+  return yield* retainConfiguredEvents(sandbox, baseSha, events).pipe(
     Effect.catch((error) => recoverFeedStep(sandbox, source, fallbackStarted, error, [])),
     (effect) => pollingContext(sandbox, source, effect),
   );
@@ -376,9 +366,15 @@ const classifySourcedEvent = Effect.fn("Tools.classifySourcedFileDiffEvent")(fun
   sourced: SourcedWatchEvent,
 ) {
   const event = yield* classifyWorktreeEvent(sandbox, sourced.path);
-  return event === null
-    ? null
-    : ({ ...event, source: sourced.source, generation: sourced.generation } satisfies SourcedSandboxEvent);
+  return Option.map(
+    event,
+    (classified) =>
+      ({
+        ...classified,
+        source: sourced.source,
+        generation: sourced.generation,
+      }) satisfies SourcedSandboxEvent,
+  );
 });
 
 const attachSource =
@@ -410,24 +406,25 @@ const classifyAndComputeFileDiffBatch = Effect.fn("Tools.classifyAndComputeFileD
 ) {
   const classified = yield* Effect.forEach(events, (event) => classifySourcedEvent(sandbox, event), {
     concurrency: classificationConcurrency,
-  }).pipe(Effect.map(Arr.filter(Predicate.isNotNull)));
+  }).pipe(Effect.map(Arr.getSomes));
   if (classified.length === 0) return [];
   return yield* computeSourcedFileDiffBatch(sandbox, baseSha, externalDiff, fallbackStarted, classified);
 });
 
+const dedupeCurrentFileDiff = (current: SourcedFileDiff) => (previous: FingerprintState) => {
+  const currentGeneration = previous.pathGenerations.get(current.path);
+  const nativeIsCurrent = current.source === "native" && previous.generation === 0;
+  const pollingIsCurrent = current.source === "polling" && current.generation === currentGeneration;
+  const stale: ReadonlyArray<FileDiff> = [];
+  if (!nativeIsCurrent && !pollingIsCurrent) return [stale, previous] as const;
+  const [fingerprints, events] = dedupeFileDiff(previous.fingerprints, current);
+  const next: FingerprintState = { ...previous, fingerprints };
+  return [events, next] as const;
+};
+
 const dedupeWithFingerprints = Effect.fn("Tools.dedupeFileDiffWithFingerprints")(
   (state: Ref.Ref<FingerprintState>, current: SourcedFileDiff) =>
-    Ref.modify(state, (previous) => {
-      const currentGeneration = previous.pathGenerations.get(current.path);
-      const nativeIsCurrent = current.source === "native" && previous.generation === 0;
-      const pollingIsCurrent = current.source === "polling" && current.generation === currentGeneration;
-      if (!nativeIsCurrent && !pollingIsCurrent) {
-        const events: ReadonlyArray<FileDiff> = [];
-        return [events, previous];
-      }
-      const [fingerprints, events] = dedupeFileDiff(previous.fingerprints, current);
-      return [events, { ...previous, fingerprints }];
-    }),
+    Ref.modify(state, dedupeCurrentFileDiff(current)),
 );
 
 export const watchWorktreeDiffs = (
@@ -462,19 +459,21 @@ export const watchWorktreeDiffs = (
         debounceByPath,
         Stream.groupedWithin(diffBatchSize, diffBatchWindow),
         Stream.mapEffect((events) =>
-          classifyAndComputeFileDiffBatch(
+          pollingContext(
             sandbox,
-            baseSha,
-            cachedExternalDiff.pipe(Effect.tapError(() => invalidateExternalDiff)),
-            fallbackStarted,
-            events,
-          ).pipe((effect) => pollingContext(sandbox, feedSource(events), effect)),
+            feedSource(events),
+            classifyAndComputeFileDiffBatch(
+              sandbox,
+              baseSha,
+              Effect.tapError(cachedExternalDiff, () => invalidateExternalDiff),
+              fallbackStarted,
+              events,
+            ),
+          ),
         ),
         Stream.flatMap(Stream.fromIterable),
         Stream.mapEffect((event) =>
-          dedupeWithFingerprints(state, event).pipe((effect) =>
-            pollingContext(sandbox, event.source, effect),
-          ),
+          pollingContext(sandbox, event.source, dedupeWithFingerprints(state, event)),
         ),
         Stream.flatMap(Stream.fromIterable),
         Stream.map(({ path, diff }) => fileDiffEvent(path, diff)),
