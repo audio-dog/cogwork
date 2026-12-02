@@ -1,0 +1,51 @@
+configs/lint/areas/e-34.ts
+  s_0b283003ee6a67::t_4a723d7956b14d 10
+packages/engine/src/github/provider.ts
+  s_0b283003ee6a67::t_7e2f083b48cf0e 30
+packages/engine/src/run-preparation.ts
+  s_0b283003ee6a67::t_3c56933fba3043 40,42
+packages/engine/src/start-over.ts
+  s_1fcf04f0450322::t_dab47d3927ad65 27-28
+packages/engine/src/worktree-ensure.test.ts
+  s_0b283003ee6a67::t_54e657b607c87c 25,148
+packages/engine/src/worktree-fixtures.ts
+  s_0b283003ee6a67::t_19ff30ba85fd49 20,24-25
+packages/engine/src/worktree-link-key.ts
+  s_1fcf04f0450322::t_27a36ff228e3e6 1
+packages/engine/src/worktree-maintenance.ts
+  s_1fcf04f0450322::t_4ae916d5f67e2c 12-13
+packages/engine/src/worktree-naming.test.ts
+  s_1fcf04f0450322::t_b8333518ac0daa 3
+packages/engine/src/worktree-naming.ts
+  s_0b283003ee6a67::t_5c4ddd56460280 1-39
+packages/engine/src/worktree-pull-request.test.ts
+  s_0b283003ee6a67::t_6c2922bc747937 17,20,59,61,83,90,129,135,141,171,194-195,210,228,238,247,263
+packages/engine/src/worktree-reconcile.test.ts
+  s_0b283003ee6a67::t_54ea3e8467d5d7 21,98
+packages/engine/src/worktree.ts
+  s_0b283003ee6a67::t_b7f11d8d460fe9 1,24-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "62f5ff63a3c8d3b49c36c2e9e4b7d8b914fc717f",
+  "prompts": {},
+  "sessions": {
+    "s_0b283003ee6a67": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "59e27398-d1e8-4b1a-a5e1-49147c38f61f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_1fcf04f0450322": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3a4091e3-9ba8-44f7-9b4d-c3d6022495b1",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
