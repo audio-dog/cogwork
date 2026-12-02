@@ -1,0 +1,19 @@
+apps/cli/src/process-profile-ipc.ts
+  s_f62c9deb146ab2::t_4f634fdb90a4b7 22,142-143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9f83de9e5eab9257a628e94c2715b9dfea5e3053",
+  "prompts": {},
+  "sessions": {
+    "s_f62c9deb146ab2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "339b1974-39dd-4076-b030-b90a7e36f2c8",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
