@@ -6,6 +6,7 @@ import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
+import { isTriggerEvent } from "../tracker-trigger-source-fixtures";
 import { matchTriggerEvent } from "../trigger-observation-subscriptions";
 import { GitHubClient } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
@@ -34,6 +35,7 @@ describe("GitHub Trigger sources", () => {
           ]),
         ])
         .pipe(
+          Stream.filter(isTriggerEvent),
           Stream.take(1),
           Stream.runCollect,
           Effect.timeoutOption("1 second"),
@@ -96,7 +98,9 @@ describe("GitHub Trigger sources", () => {
         ],
         0,
       );
-      const events = yield* source.observe([wide, live]).pipe(Stream.take(1), Stream.runCollect);
+      const events = yield* source
+        .observe([wide, live])
+        .pipe(Stream.filter(isTriggerEvent), Stream.take(1), Stream.runCollect);
 
       assert.deepStrictEqual(
         matchTriggerEvent([wide, live], events[0] ?? assert.fail("missing comment event")).map(

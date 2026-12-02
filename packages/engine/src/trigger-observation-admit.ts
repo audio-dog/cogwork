@@ -1,4 +1,4 @@
-import { ParkReason, type WorkflowCatalogKey } from "@cogwork/contracts";
+import { keyOf, ParkReason, type WorkflowCatalogKey } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import * as PubSub from "effect/PubSub";
@@ -8,7 +8,10 @@ import { sourceFailure } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
 import { AssigneeGate } from "./trigger-observation-assignees";
-import type { ConditionState } from "./trigger-observation-condition-state";
+import {
+  type ConditionState as HeldConditionState,
+  conditionEventsOf,
+} from "./trigger-observation-condition-state";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import {
   addressedSubscriptions,
@@ -19,8 +22,10 @@ import {
   subscriptionsOf,
 } from "./trigger-observation-subscriptions";
 import {
+  type ConditionState,
   ownsEntry,
   Recheck,
+  type SourceReport,
   type TriggerEvent,
   type TriggerSource,
   type TriggerSubscription,
@@ -50,7 +55,7 @@ export const make = (
   sources: ReadonlyArray<TriggerSource>,
   conditionEntries: ReadonlySet<WorkflowCatalogKey>,
   changes: PubSub.PubSub<TriggerAdmission>,
-  conditionState: ConditionState,
+  conditionState: HeldConditionState,
 ) =>
   Effect.gen(function* () {
     const workflows = yield* Workflows;
@@ -74,16 +79,25 @@ export const make = (
         discard: true,
       });
 
+    const firstObserved = Effect.fn("TriggerObservation.firstObserved")(function* (event: TriggerEvent) {
+      if (yield* conditionState.holdsRevision(event)) return [];
+      const outcome = yield* coordination.observe(event.key, event.revision, event.cause);
+      return outcome === "redelivered" ? [] : [event];
+    });
+
+    const publishMatches = (
+      active: ReadonlyArray<TriggerSubscription>,
+      events: ReadonlyArray<TriggerEvent>,
+    ) => publish(events.flatMap((event) => admissionsOf(matchTriggerEvent(active, event), event)));
+
     const observeCondition = Effect.fn("TriggerObservation.observeCondition")(function* (
       addressed: ReadonlyArray<TriggerSubscription>,
       event: TriggerEvent,
     ) {
       if (addressed.length === 0) return;
-      if (yield* conditionState.holdsRevision(event)) return yield* conditionState.replace(event);
-      const outcome = yield* coordination.observe(event.key, event.revision, event.cause);
+      const observed = yield* firstObserved(event);
       yield* conditionState.replace(event);
-      if (outcome === "redelivered") return;
-      yield* publish(admissionsOf(matchTriggerEvent(addressed, event), event));
+      yield* publishMatches(addressed, observed);
     });
 
     const admitOccurrence = Effect.fn("TriggerObservation.admitOccurrence")(function* (
@@ -112,7 +126,17 @@ export const make = (
       yield* publish(admissions);
     });
 
-    const admit = Effect.fn("TriggerObservation.admit")(function* (
+    const activeSubscriptions = Effect.fn("TriggerObservation.activeSubscriptions")(function* (
+      source: TriggerSource,
+      subscriptions: ReadonlyArray<TriggerSubscription>,
+    ) {
+      const current = new Set(
+        sourceSubscriptions(source, yield* publishedSubscriptions()).map(subscriptionIdentity),
+      );
+      return subscriptions.filter((subscription) => current.has(subscriptionIdentity(subscription)));
+    });
+
+    const admitEvent = Effect.fn("TriggerObservation.admitEvent")(function* (
       source: TriggerSource,
       subscriptions: ReadonlyArray<TriggerSubscription>,
       event: TriggerEvent,
@@ -122,14 +146,37 @@ export const make = (
         Effect.mapError((error) => sourceFailure(source.id, error)),
       );
       if (!passesGate) return yield* isCondition ? conditionState.forget(event) : Effect.void;
-      const current = new Set(
-        sourceSubscriptions(source, yield* publishedSubscriptions()).map(subscriptionIdentity),
-      );
-      const active = subscriptions.filter((subscription) => current.has(subscriptionIdentity(subscription)));
+      const active = yield* activeSubscriptions(source, subscriptions);
       if (active.length === 0) return;
       if (isCondition) return yield* observeCondition(addressedSubscriptions(active, event), event);
       yield* admitOccurrence(source, active, event);
     });
+
+    const admitConditionState = Effect.fn("TriggerObservation.admitConditionState")(function* (
+      source: TriggerSource,
+      subscriptions: ReadonlyArray<TriggerSubscription>,
+      state: ConditionState,
+    ) {
+      const passesGate = yield* passesAssigneeGate(state).pipe(
+        Effect.mapError((error) => sourceFailure(source.id, error)),
+      );
+      const active = passesGate ? yield* activeSubscriptions(source, subscriptions) : [];
+      const addressed = conditionEventsOf(state).filter(
+        (event) => addressedSubscriptions(active, event).length > 0,
+      );
+      const observed = yield* Effect.forEach(addressed, firstObserved, { concurrency: 1 });
+      yield* conditionState.report(keyOf(state.key), addressed);
+      yield* publishMatches(active, observed.flat());
+    });
+
+    const admit = (
+      source: TriggerSource,
+      subscriptions: ReadonlyArray<TriggerSubscription>,
+      report: SourceReport,
+    ) =>
+      Predicate.isTagged(report, "ConditionState")
+        ? admitConditionState(source, subscriptions, report)
+        : admitEvent(source, subscriptions, report);
 
     const recheck = Effect.fn("TriggerObservation.recheck")(function* (admission: TriggerAdmission) {
       const source = sources.find((candidate) => ownsEntry(candidate, admission.event.entry));

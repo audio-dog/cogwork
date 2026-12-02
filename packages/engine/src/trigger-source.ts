@@ -85,6 +85,35 @@ export const TriggerEvent = Schema.Struct({
 });
 export type TriggerEvent = typeof TriggerEvent.Type;
 
+export const ConditionState = Schema.TaggedStruct("ConditionState", {
+  key: WorkItemRef,
+  workspace: Schema.NullOr(WorkspaceId),
+  conditions: Schema.Array(
+    Schema.Struct({
+      entry: WorkflowCatalogKey,
+      parameters: Schema.Array(WorkflowParameterValue),
+      revision: Schema.String,
+      cause: Cause,
+      atMillis: Schema.Natural,
+    }),
+  ),
+  filters: Schema.Array(
+    Schema.Struct({
+      filter: WorkflowCatalogKey,
+      holds: Schema.Boolean,
+      reason: Schema.NullOr(Schema.String),
+    }),
+  ),
+  priority: Schema.optional(Priority),
+  subject: Schema.optional(RunSubject),
+  workContext: Schema.optional(RunPlanWorkContextProse),
+  assignees: Schema.Array(Schema.String),
+});
+export type ConditionState = typeof ConditionState.Type;
+
+export const SourceReport = Schema.Union([ConditionState, TriggerEvent]);
+export type SourceReport = typeof SourceReport.Type;
+
 export interface SweepCandidate {
   readonly key: WorkItemRef;
   readonly workspace: WorkspaceId | null;
@@ -121,7 +150,7 @@ export interface TriggerEntry extends WorkflowCatalogEntry {
   readonly triggerKind: "condition" | "occurrence";
 }
 
-export interface TriggerSource {
+export interface TriggerSource<Report extends SourceReport = SourceReport> {
   readonly id: TriggerSourceId;
   readonly entries: ReadonlyArray<TriggerEntry>;
   readonly filters?: ReadonlyArray<WorkflowCatalogEntry>;
@@ -131,7 +160,7 @@ export interface TriggerSource {
     subscriptions: ReadonlyArray<TriggerSubscription>,
     readPort?: TriggerReadPort,
     reportHealth?: TriggerHealthReport,
-  ) => Stream.Stream<TriggerEvent, SourceFailure>;
+  ) => Stream.Stream<Report, SourceFailure>;
   readonly acknowledge?: (
     event: TriggerEvent,
     subscriptions: ReadonlyArray<TriggerSubscription>,

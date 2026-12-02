@@ -404,7 +404,9 @@ const clockReaders = (sources: ReadonlyArray<TriggerSource>) => {
   };
 };
 
-export const makeClockSource = (sweepStateSources: ReadonlyArray<TriggerSource> = []): TriggerSource => ({
+export const makeClockSource = (
+  sweepStateSources: ReadonlyArray<TriggerSource> = [],
+): TriggerSource<TriggerEvent> => ({
   id: "clock",
   entries: clockEntries,
   availability: () => Effect.succeed(WorkflowAvailability.cases.Available.make({})),

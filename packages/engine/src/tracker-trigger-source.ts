@@ -1,15 +1,20 @@
 import {
   Cause,
+  keyOf,
   type WorkflowActionOrigin,
   WorkflowAvailability,
   WorkflowCatalogKey,
   type WorkItemId,
+  type WorkItemKey,
   WorkItemRef,
   type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
+import * as Equal from "effect/Equal";
+import * as Ref from "effect/Ref";
+import * as Stream from "effect/Stream";
 
 import {
   emptyTriggerRead,
@@ -43,8 +48,10 @@ import {
   workspaceSubscriptions,
 } from "./provider-trigger-source";
 import {
+  ConditionState,
   healthMessageOf,
   Recheck,
+  type SourceReport,
   type TriggerEvent,
   type TriggerHealthReport,
   type TriggerSource,
@@ -87,6 +94,8 @@ const causeOf = (origin: WorkflowActionOrigin | null): Cause =>
 
 const workContextOf = (prose: TrackerProse) => providerWorkContext(prose.body, prose.comments);
 
+const issueRef = (workspace: WorkspaceId, id: WorkItemId) => WorkItemRef.cases.Issue.make({ workspace, id });
+
 const uniqueItems = (items: ReadonlyArray<ListedTrackerItem>) => [
   ...new Map(items.map((item) => [item.id, item])).values(),
 ];
@@ -107,6 +116,32 @@ interface WorkspacePollState {
 }
 
 const emptyPollState: WorkspacePollState = { targets: new Map(), kept: new Map() };
+
+type ReportedStates = ReadonlyMap<WorkItemKey, ConditionState>;
+
+interface WorkspaceConditions {
+  readonly workspace: WorkspaceId;
+  readonly states: ReadonlyArray<ConditionState>;
+  readonly unread: ReadonlySet<WorkItemKey> | "every item";
+}
+
+const isUnread = ({ unread }: WorkspaceConditions, item: WorkItemKey) =>
+  unread === "every item" || unread.has(item);
+
+const changedStates = (reported: ReportedStates, read: WorkspaceConditions) => {
+  const current = new Map(read.states.map((state) => [keyOf(state.key), state] as const));
+  const ended = [...reported]
+    .filter(([item, state]) => state.workspace === read.workspace && !current.has(item))
+    .filter(([item]) => !isUnread(read, item))
+    .map(([item, state]) => [item, { ...state, conditions: [] }] as const);
+  return [...current, ...ended].filter(([item, state]) => !Equal.equals(reported.get(item), state));
+};
+
+const reportedAfter = (
+  reported: ReportedStates,
+  changed: ReadonlyArray<readonly [WorkItemKey, ConditionState]>,
+): ReportedStates =>
+  new Map([...new Map([...reported, ...changed])].filter(([, state]) => state.conditions.length > 0));
 
 const unchangedReads = (kept: ItemReads | undefined, item: ListedTrackerItem) =>
   kept?.changedAtMillis === item.changedAtMillis ? kept : undefined;
@@ -144,7 +179,7 @@ export const trackerTriggerSourceOf = (
   const issueFilters = [issueNotBlockedFilter(system)];
   const entries = trackerTriggerEntries(system);
   const conditionEntries = conditionEntryKeys(entries);
-  const pollingStream = providerPollingStream<WorkspacePollState>(system);
+  const pollingStream = providerPollingStream<WorkspacePollState, SourceReport>(system);
 
   const originCause = (workspace: WorkspaceId, id: WorkItemId) =>
     artifacts === null
@@ -216,28 +251,35 @@ export const trackerTriggerSourceOf = (
       matching.flatMap(({ subscription, label }) => (subscription.entry === issueHasLabelKey ? [label] : [])),
     );
     const reads = yield* itemReads(workspace, item, conditionLabels, unchangedReads(kept, item));
-    const cause = yield* originCause(workspaceId, item.id);
-    const shared = {
-      key: WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: item.id }),
+    const described = {
+      key: issueRef(workspaceId, item.id),
       workspace: workspaceId,
       priority: item.priority,
-      passes: passedFilters(issueFilters, reads),
-      failureReasons: filterFailureReasons(issueFilters, reads),
       subject: providerSubject(item.title, item.url),
       workContext: workContextOf(reads.prose),
       assignees: item.assignees,
     } as const;
-    const labelEvents = [...reads.labelAppliedAt].map(
-      ([label, atMillis]) =>
-        ({
-          ...shared,
-          revision: `label:${label}:${atMillis}`,
-          cause,
-          atMillis,
-          entry: issueHasLabelKey,
-          parameters: [{ id: "label", value: label }],
-        }) satisfies TriggerEvent,
-    );
+    const shared = {
+      ...described,
+      passes: passedFilters(issueFilters, reads),
+      failureReasons: filterFailureReasons(issueFilters, reads),
+    } as const;
+    const cause = yield* originCause(workspaceId, item.id);
+    const state = ConditionState.make({
+      ...described,
+      conditions: [...reads.labelAppliedAt].map(([label, atMillis]) => ({
+        entry: issueHasLabelKey,
+        parameters: [{ id: "label", value: label }],
+        revision: `label:${label}:${atMillis}`,
+        cause,
+        atMillis,
+      })),
+      filters: issueFilters.map(({ entry, holds, failureReason }) => ({
+        filter: entry.key,
+        holds: holds(reads),
+        reason: holds(reads) ? null : (failureReason(reads) ?? null),
+      })),
+    });
     const commentEvents = matching.flatMap(({ subscription, label }) => {
       if (subscription.entry !== newCommentKey) return [];
       const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);
@@ -256,7 +298,7 @@ export const trackerTriggerSourceOf = (
             }) satisfies TriggerEvent,
         );
     });
-    return [{ id: item.id, reads, events: [...labelEvents, ...commentEvents] }];
+    return [{ id: item.id, reads, state, events: commentEvents }];
   });
 
   const readWorkspace = Effect.fn("TrackerTriggerSource.readWorkspace")(function* (
@@ -270,7 +312,8 @@ export const trackerTriggerSourceOf = (
     const selected = workspaceSubscriptions(workspaceId, subscriptions);
     if (selected.length === 0) {
       const unread: WorkspacePollState = { ...state, kept: new Map() };
-      return { events: [], state: unread, failures: [], workspace: workspaceId };
+      const conditions: WorkspaceConditions = { workspace: workspaceId, states: [], unread: new Set() };
+      return { events: [], conditions, state: unread, failures: [], workspace: workspaceId };
     }
     const occurrences = selected.filter(({ entry }) => !conditionEntries.has(entry));
     const [changed, labelled] = yield* Effect.all(
@@ -289,10 +332,12 @@ export const trackerTriggerSourceOf = (
       { concurrency: 1 },
     );
     const triggerReads = [changed, ...labelled];
-    const items = triggerReads.flatMap(({ targets }) => targets.flatMap((target) => target.items));
+    const items = uniqueItems(
+      triggerReads.flatMap(({ targets }) => targets.flatMap((target) => target.items)),
+    );
     const [observed, itemFailures] = Arr.separate(
       yield* Effect.forEach(
-        uniqueItems(items),
+        items,
         (item) =>
           isolateProviderItemRead(
             { source: system, workspace: workspaceId, item: item.id },
@@ -316,8 +361,19 @@ export const trackerTriggerSourceOf = (
         observations.flatMap(({ id, reads }) => (settled(reads, now) ? [[id, reads] as const] : [])),
       ),
     };
+    const isLabelledReadIncomplete = labelled.some(({ failures }) => failures.length > 0);
+    const conditions: WorkspaceConditions = {
+      workspace: workspaceId,
+      states: observations.flatMap(({ state }) => (state.conditions.length > 0 ? [state] : [])),
+      unread: isLabelledReadIncomplete
+        ? "every item"
+        : new Set(
+            items.filter(({ id }) => failedItems.has(id)).map(({ id }) => keyOf(issueRef(workspaceId, id))),
+          ),
+    };
     return {
       events: observations.flatMap(({ events }) => events),
+      conditions,
       state: next,
       failures: [
         ...triggerReads.flatMap(({ failures }) =>
@@ -333,6 +389,7 @@ export const trackerTriggerSourceOf = (
     subscriptions: ReadonlyArray<TriggerSubscription>,
     checkpoint: ProviderPollCheckpoint<WorkspacePollState>,
     reportHealth: TriggerHealthReport | undefined,
+    reported: Ref.Ref<ReportedStates>,
   ) {
     const now = yield* Clock.currentTimeMillis;
     const state = yield* registry;
@@ -350,8 +407,11 @@ export const trackerTriggerSourceOf = (
     );
     const failures = [...new Set(reads.flatMap(({ failures }) => failures))];
     yield* reportHealth?.(healthMessageOf(failures)) ?? Effect.void;
+    const previous = yield* Ref.get(reported);
+    const changed = reads.flatMap(({ conditions }) => changedStates(previous, conditions));
+    yield* Ref.set(reported, reportedAfter(previous, changed));
     return {
-      events: reads.flatMap(({ events }) => events),
+      events: [...changed.map(([, state]) => state), ...reads.flatMap(({ events }) => events)],
       cursors: new Map([
         ...checkpoint.cursors,
         ...reads.map(({ workspace, state }) => [workspace, state] as const),
@@ -383,7 +443,11 @@ export const trackerTriggerSourceOf = (
       { system, readers: { label: workspaceOptionReader(system, registry, issueTracker.listLabels) } },
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
-      pollingStream((checkpoint) => read(subscriptions, checkpoint, reportHealth)),
+      Stream.unwrap(
+        Effect.map(Ref.make<ReportedStates>(new Map()), (reported) =>
+          pollingStream((checkpoint) => read(subscriptions, checkpoint, reportHealth, reported)),
+        ),
+      ),
     recheck,
   };
 };

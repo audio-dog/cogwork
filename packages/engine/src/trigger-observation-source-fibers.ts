@@ -18,13 +18,13 @@ import { fingerprintOf, sourceSubscriptions, subscriptionsOf } from "./trigger-o
 import { SweepReadPort } from "./trigger-observation-sweep";
 import {
   type SourceFailure,
-  TriggerEvent,
+  SourceReport,
   type TriggerSource,
   type TriggerSubscription,
 } from "./trigger-source";
 import { Workflows } from "./workflow";
 
-const decodeTriggerEvent = Schema.decodeUnknownEffect(TriggerEvent);
+const decodeSourceReport = Schema.decodeUnknownEffect(SourceReport);
 
 const waitForRetry = (failure: SourceFailure) => {
   const retryRules = [
@@ -68,13 +68,13 @@ export const make = (
       fingerprint: string,
     ) =>
       source.observe(subscriptions, sweepReadPort, reportHealthOf(source)).pipe(
-        Stream.runForEach((event) =>
-          decodeTriggerEvent(event).pipe(
+        Stream.runForEach((report) =>
+          decodeSourceReport(report).pipe(
             Effect.matchEffect({
               onFailure: (error) =>
-                Effect.logWarning("Trigger event does not decode; skipping it", {
+                Effect.logWarning("Trigger source report does not decode; skipping it", {
                   source: source.id,
-                  item: keyOf(event.key),
+                  item: keyOf(report.key),
                   message: error.message,
                 }),
               onSuccess: (decoded) => admit(source, subscriptions, decoded),

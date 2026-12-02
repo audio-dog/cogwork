@@ -9,6 +9,7 @@ import {
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
@@ -19,6 +20,7 @@ import type { RegisteredWorkspace, RegistryState } from "./projector";
 import {
   Recheck,
   SourceFailure,
+  type SourceReport,
   type TriggerEntry,
   type TriggerEvent,
   type TriggerSourceId,
@@ -246,12 +248,15 @@ export interface ProviderPollCheckpoint<Cursor> {
   readonly cursors: ReadonlyMap<WorkspaceId, Cursor>;
 }
 
-export interface ProviderPollRead<Cursor> extends ProviderPollCheckpoint<Cursor> {
-  readonly events: ReadonlyArray<TriggerEvent>;
+export interface ProviderPollRead<
+  Cursor,
+  Report extends SourceReport,
+> extends ProviderPollCheckpoint<Cursor> {
+  readonly events: ReadonlyArray<Report>;
 }
 
-interface ProviderPollState<Cursor> extends ProviderPollCheckpoint<Cursor> {
-  readonly pending: ReadonlyArray<TriggerEvent>;
+interface ProviderPollState<Cursor, Report extends SourceReport> extends ProviderPollCheckpoint<Cursor> {
+  readonly pending: ReadonlyArray<Report>;
 }
 
 const batchSize = 50;
@@ -263,22 +268,30 @@ const jsonText = (value: TriggerEvent["target"] | TriggerEvent["parameters"] | n
 const eventIdentity = (event: TriggerEvent) =>
   `${keyOf(event.key)}:${event.entry}:${event.workspace}:${event.revision}:${jsonText(event.target ?? null)}:${jsonText(event.parameters ?? [])}`;
 
-const uniqueEvents = (events: ReadonlyArray<TriggerEvent>) =>
-  [...new Map(events.map((event) => [eventIdentity(event), event])).values()].sort(
-    (left, right) => left.atMillis - right.atMillis,
+const reportIdentity = (report: SourceReport) =>
+  Predicate.isTagged(report, "ConditionState")
+    ? `condition-state:${keyOf(report.key)}`
+    : eventIdentity(report);
+
+const reportOrder = (report: SourceReport) =>
+  Predicate.isTagged(report, "ConditionState") ? 0 : report.atMillis;
+
+const uniqueReports = <Report extends SourceReport>(reports: ReadonlyArray<Report>) =>
+  [...new Map(reports.map((report) => [reportIdentity(report), report])).values()].sort(
+    (left, right) => reportOrder(left) - reportOrder(right),
   );
 
-const poll = <Cursor, R>(
+const poll = <Cursor, Report extends SourceReport, R>(
   source: TriggerSourceId,
-  state: Ref.Ref<ProviderPollState<Cursor>>,
+  state: Ref.Ref<ProviderPollState<Cursor, Report>>,
   delivered: Ref.Ref<number>,
   read: (
     checkpoint: ProviderPollCheckpoint<Cursor>,
-  ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
+  ) => Effect.Effect<ProviderPollRead<Cursor, Report>, IssueTrackerError, R>,
 ) => {
   const refill = (checkpoint: ProviderPollCheckpoint<Cursor>) =>
     read(checkpoint).pipe(
-      Effect.map(({ events, cursors }) => ({ cursors, pending: uniqueEvents(events) })),
+      Effect.map(({ events, cursors }) => ({ cursors, pending: uniqueReports(events) })),
       Effect.tap((next) => Ref.set(state, next)),
     );
   return Ref.getAndSet(delivered, 0).pipe(
@@ -294,12 +307,14 @@ const poll = <Cursor, R>(
 
 // A batch leaves `pending` only when the stream pulls again, so a restart that interrupts admission
 // emits the rest of the batch again rather than losing it behind an advanced cursor.
-export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
-  const state = Ref.makeUnsafe<ProviderPollState<Cursor>>({ cursors: new Map(), pending: [] });
+export const providerPollingStream = <Cursor, Report extends SourceReport = TriggerEvent>(
+  source: TriggerSourceId,
+) => {
+  const state = Ref.makeUnsafe<ProviderPollState<Cursor, Report>>({ cursors: new Map(), pending: [] });
   return <R>(
     read: (
       checkpoint: ProviderPollCheckpoint<Cursor>,
-    ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
+    ) => Effect.Effect<ProviderPollRead<Cursor, Report>, IssueTrackerError, R>,
   ) =>
     Stream.unwrap(
       Effect.map(Ref.make(0), (delivered) =>

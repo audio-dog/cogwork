@@ -8,10 +8,18 @@ import {
   WorkspaceId,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 
 import type { ListedTrackerItem, TrackerComment, TrackerTriggerRead } from "./issue-tracker";
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
-import type { TriggerSubscription } from "./trigger-source";
+import { conditionEventsOf } from "./trigger-observation-condition-state";
+import type { SourceReport, TriggerEvent, TriggerSubscription } from "./trigger-source";
+
+export const isTriggerEvent = (report: SourceReport): report is TriggerEvent =>
+  !Predicate.isTagged(report, "ConditionState");
+
+export const triggerEventsOf = (reports: Iterable<SourceReport>) =>
+  [...reports].flatMap((report) => (isTriggerEvent(report) ? [report] : conditionEventsOf(report)));
 
 export const workspaceId = WorkspaceId.make("github-workspace");
 const linearWorkspaceId = WorkspaceId.make("linear-workspace");
