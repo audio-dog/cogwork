@@ -82,6 +82,7 @@ export const runPlan = (id: string) => {
     workContext: RunPlanWorkContext.make({
       reference: RunPlanWorkContextReference.make({ workItem, url: "https://example.test/issues/7" }),
       prose: RunPlanWorkContextProse.make({ body: "", comments: [] }),
+      resourceReferences: [],
       facts: RunPlanWorkContextFacts.make({
         assignees: [],
         openBlockers: 0,

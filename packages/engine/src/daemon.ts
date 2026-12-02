@@ -1,5 +1,6 @@
 import { DaemonRpcs, localOwner, Principal, PrincipalMiddleware } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
@@ -82,7 +83,7 @@ export interface HeartbeatOptions {
 
 const activeHeartbeats = (options: HeartbeatOptions) =>
   continueAfterHeartbeatFailure(recoverCrashedRuns(), "crashed Run recovery failed").pipe(
-    Effect.andThen(
+    Effect.andThen(() =>
       Effect.all([maintenanceHeartbeat(options.pollIntervalMillis), executeHeartbeat()], {
         concurrency: "unbounded",
       }),
@@ -90,13 +91,12 @@ const activeHeartbeats = (options: HeartbeatOptions) =>
     Effect.onInterrupt(() => Effect.flatMap(Scheduler, (scheduler) => scheduler.drain(options.drain))),
   );
 
-const awaitHeartbeatInterruption = () => Effect.callback<never>(() => Effect.void);
+const awaitHeartbeatInterruption = () => Deferred.make<never>().pipe(Effect.flatMap(Deferred.await));
 
 const operationalHeartbeats = (options: HeartbeatOptions) =>
-  Effect.flatMap(ControlStore, (controlStore) => {
-    if (controlStore.health === "unavailable") return awaitHeartbeatInterruption();
-    return activeHeartbeats(options);
-  });
+  Effect.flatMap(ControlStore, (controlStore) =>
+    controlStore.health === "unavailable" ? awaitHeartbeatInterruption() : activeHeartbeats(options),
+  );
 
 export const heartbeats = (options: HeartbeatOptions) =>
   Effect.all([operationalHeartbeats(options), reportDaemonProcessHealth, performanceRegressionHeartbeat()], {

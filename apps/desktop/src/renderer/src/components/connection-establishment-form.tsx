@@ -24,10 +24,12 @@ import {
 import { Input } from "@cogwork/ui/components/input";
 import { RadioGroup, RadioGroupItem } from "@cogwork/ui/components/radio-group";
 import { Spinner } from "@cogwork/ui/components/spinner";
+import { useAtom } from "@effect/atom-react";
 import { revalidateLogic, useForm } from "@tanstack/react-form";
 import * as Effect from "effect/Effect";
+import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
-import { type ComponentProps, type ReactNode, useId, useState } from "react";
+import { type ComponentProps, type ReactNode, useId } from "react";
 
 import {
   CredentialSourceTag,
@@ -188,6 +190,9 @@ function AccountField({
   );
 }
 
+const establishmentOpenAtom = Atom.family((_instance: string) => Atom.make(false));
+const establishmentRefusalAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+
 export function ConnectionEstablishmentDialog({
   system,
   account,
@@ -205,9 +210,9 @@ export function ConnectionEstablishmentDialog({
   readonly submitLabel: string;
   readonly onEstablish: (establishment: ConnectionEstablishment) => Promise<string | null>;
 }) {
-  const [open, setOpen] = useState(false);
-  const [refusal, setRefusal] = useState<string | null>(null);
   const fieldId = useId();
+  const [open, setOpen] = useAtom(establishmentOpenAtom(fieldId));
+  const [refusal, setRefusal] = useAtom(establishmentRefusalAtom(fieldId));
   const showsCredentialSource = system !== "granola" && system !== "slack" && system !== "notion";
   const form = useForm({
     defaultValues: emptyEstablishmentFields(system, account),

@@ -2,7 +2,8 @@ import { ConnectionReadiness } from "@cogwork/contracts";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { Connections, type ConnectionsValue } from "./connections-surface";
+import type { ConnectionsValue } from "./connections-provider";
+import { Connections } from "./connections-surface";
 
 const scriptedClient: ConnectionsValue = {
   state: {

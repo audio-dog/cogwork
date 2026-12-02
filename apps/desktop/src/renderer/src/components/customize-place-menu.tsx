@@ -14,9 +14,11 @@ import { Popover, PopoverContent, PopoverTrigger } from "@cogwork/ui/components/
 import { Separator } from "@cogwork/ui/components/separator";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import { RiArrowDownSLine, RiArrowRightSLine, RiCheckDoubleLine } from "@remixicon/react";
 import * as Data from "effect/Data";
-import { type ComponentProps, type ReactNode, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentProps, type ReactNode, useId } from "react";
 
 import { scopeIcons } from "../features/configuration-icons";
 import {
@@ -157,6 +159,8 @@ function PlaceRow({
   );
 }
 
+const highlightAtom = Atom.family((_instance: string) => Atom.make<Highlight>(Highlight.user({})));
+
 /**
  * The Place filter for a Facet whose rows live somewhere. `kind` is what the counts count.
  */
@@ -169,7 +173,7 @@ export function CustomizePlaceMenu({ kind }: { kind: ContributionKind }) {
     state: { places },
     actions: { setPlaces, togglePlace },
   } = useCustomizeFilter();
-  const [highlight, setHighlight] = useState<Highlight>(Highlight.user({}));
+  const [highlight, setHighlight] = useAtom(highlightAtom(useId()));
 
   const { workspaces } = picture;
   const profileKey = scopeKey(profilePlace);

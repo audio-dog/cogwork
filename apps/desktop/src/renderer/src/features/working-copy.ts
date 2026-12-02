@@ -152,14 +152,16 @@ const settledPublish = (
   state: WorkingCopiesState,
   id: WorkflowId,
   exit: Exit.Exit<WorkflowRecord, unknown>,
-) =>
-  withSession(Exit.isSuccess(exit) ? withRecord(state, exit.value) : state, id, (session) => ({
+) => {
+  const publishRefusal = Option.match(Exit.findErrorOption(exit), {
+    onNone: () => null,
+    onSome: publishRefusalOf,
+  });
+  return withSession(Exit.isSuccess(exit) ? withRecord(state, exit.value) : state, id, (session) => ({
     ...session,
-    publishRefusal: Option.match(Exit.findErrorOption(exit), {
-      onNone: () => null,
-      onSome: publishRefusalOf,
-    }),
+    publishRefusal,
   }));
+};
 
 const seenOf = (state: WorkingCopiesState, id: WorkflowId): SeenWorkingCopy => ({
   accepted: state.records.get(id),
@@ -189,9 +191,21 @@ const failureOf = <E>(cause: Cause.Cause<E>): E | WorkingCopyDaemonError =>
 const runJob = <E>(job: Job<E>, reply: Deferred.Deferred<WorkflowRecord, E | WorkingCopyDaemonError>) =>
   job.call.pipe(
     Effect.catchCause((cause) => Effect.fail(failureOf(cause))),
-    Effect.onExit((exit) => job.settle(exit).pipe(Effect.andThen(Deferred.done(reply, exit)))),
+    Effect.onExit((exit) => Effect.andThen(job.settle(exit), Deferred.done(reply, exit))),
     Effect.ignore,
   );
+
+const enqueueJob = <E>(
+  session: Session,
+  reply: Deferred.Deferred<WorkflowRecord, E | WorkingCopyDaemonError>,
+  prepared: Effect.Effect<Job<E>>,
+) =>
+  session.order.withPermits(1)(
+    prepared.pipe(Effect.flatMap((job) => Queue.offer(session.queue, runJob(job, reply)))),
+  );
+
+const runQueuedWork = (queue: Queue.Queue<Effect.Effect<void>>) =>
+  Queue.take(queue).pipe(Effect.flatten, Effect.forever, Effect.forkScoped);
 
 export const make = Effect.gen(function* () {
   const daemon = yield* WorkingCopyDaemon;
@@ -203,7 +217,7 @@ export const make = Effect.gen(function* () {
   const sessions = yield* RcMap.make({
     lookup: (id: WorkflowId) =>
       Queue.unbounded<Effect.Effect<void>>().pipe(
-        Effect.tap((queue) => Queue.take(queue).pipe(Effect.flatten, Effect.forever, Effect.forkScoped)),
+        Effect.tap(runQueuedWork),
         Effect.tap(() =>
           Effect.addFinalizer(() =>
             SubscriptionRef.update(state, (current) => ({
@@ -225,11 +239,7 @@ export const make = Effect.gen(function* () {
       Effect.all([RcMap.get(sessions, id), Deferred.make<WorkflowRecord, E | WorkingCopyDaemonError>()], {
         concurrency: 1,
       }).pipe(
-        Effect.tap(([session, reply]) =>
-          session.order.withPermits(1)(
-            prepare(reply).pipe(Effect.flatMap((job) => Queue.offer(session.queue, runJob(job, reply)))),
-          ),
-        ),
+        Effect.tap(([session, reply]) => enqueueJob(session, reply, prepare(reply))),
         Effect.flatMap(([, reply]) => Deferred.await(reply)),
         Effect.timeoutOrElse({
           duration: replyDeadline,
@@ -243,10 +253,9 @@ export const make = Effect.gen(function* () {
     new WorkingCopyDaemonError({ message: `Workflow ${id} is not loaded` });
 
   const recordOf = (id: WorkflowId) =>
-    Effect.flatMap(SubscriptionRef.get(state), ({ records }) => {
-      const record = records.get(id);
-      return record ? Effect.succeed(record) : Effect.fail(notLoaded(id));
-    });
+    Effect.flatMap(SubscriptionRef.get(state), ({ records }) =>
+      Effect.fromOption(Option.fromNullishOr(records.get(id)), () => notLoaded(id)),
+    );
 
   const settlePublish = (id: WorkflowId) => (exit: Exit.Exit<WorkflowRecord, unknown>) =>
     SubscriptionRef.update(state, (current) => settledPublish(current, id, exit));
@@ -263,7 +272,7 @@ export const make = Effect.gen(function* () {
     const edits = yield* decodeEdits(input, { onExcessProperty: "error" }).pipe(
       Effect.mapError((error) => new WorkingCopyInputInvalid({ message: error.message })),
     );
-    return yield* submit(id, (reply: PendingEdit["reply"]) => {
+    const addPendingEdit = (reply: PendingEdit["reply"]) => {
       const entry: PendingEdit = { edits, reply };
       return SubscriptionRef.update(state, (current) =>
         withSession(current, id, (session) => ({ ...session, pending: [...session.pending, entry] })),
@@ -273,7 +282,8 @@ export const make = Effect.gen(function* () {
           settle: (exit) => SubscriptionRef.update(state, (current) => settledEdit(current, id, entry, exit)),
         }),
       );
-    });
+    };
+    return yield* submit(id, addPendingEdit);
   });
 
   const publish = Effect.fn("WorkingCopies.publish")(function* (id: WorkflowId) {
@@ -299,7 +309,7 @@ export const make = Effect.gen(function* () {
           call: recordOf(id).pipe(
             Effect.flatMap((record) =>
               needsPublishBeforeSwitch(record, enabled)
-                ? publishSeen(id, seenOf(current, id)).pipe(Effect.flatMap(acceptRecord))
+                ? Effect.flatMap(publishSeen(id, seenOf(current, id)), acceptRecord)
                 : Effect.void,
             ),
             Effect.andThen(daemon.switchEnabled(id, enabled)),

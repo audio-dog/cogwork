@@ -110,6 +110,7 @@ const request = () =>
     workContext: {
       reference: { workItem: "#1", url: null },
       prose: { body: "", comments: [] },
+      resourceReferences: [],
       facts: {
         assignees: [],
         openBlockers: 0,

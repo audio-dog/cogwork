@@ -7,10 +7,11 @@ import { ScrollArea } from "@cogwork/ui/components/scroll-area";
 import { Spinner } from "@cogwork/ui/components/spinner";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
-import { useAtom, useAtomValue } from "@effect/atom-react";
+import { useAtom, useAtomInitialValues, useAtomValue } from "@effect/atom-react";
 import { RiArrowRightLine, RiFileList2Line, RiPulseLine, RiStopCircleLine } from "@remixicon/react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { createContext, type ReactNode, use, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { createContext, type ReactNode, use, useId } from "react";
 
 import { cancelRunAtom, workflowAttentionAtom } from "../daemon/atoms";
 import { BoardResult, useBoard, useOperationName } from "../features/activity-session";
@@ -93,6 +94,8 @@ const mutationStatus = <A, E>(result: AsyncResult.AsyncResult<A, E>, active = tr
   error: active && AsyncResult.isFailure(result) ? daemonFailureMessage(result.cause) : null,
 });
 
+const subTabAtom = Atom.family((_instance: string) => Atom.make<SubTabKey>("main"));
+
 function ItemTabProvider({
   workspace,
   workspaceLabel,
@@ -112,9 +115,11 @@ function ItemTabProvider({
   initialSubTab?: SubTabKey;
   children: ReactNode;
 }) {
-  const [subTab, setSubTab] = useState<SubTabKey>(
-    initialSubTab ?? (run?.status === "running" ? "run" : "main"),
-  );
+  const instance = useId();
+  useAtomInitialValues([
+    [subTabAtom(instance), initialSubTab ?? (run?.status === "running" ? "run" : "main")],
+  ]);
+  const [subTab, setSubTab] = useAtom(subTabAtom(instance));
   const [cancelResult, cancelRun] = useAtom(cancelRunAtom);
   const now = useNow();
   const operationName = useOperationName();

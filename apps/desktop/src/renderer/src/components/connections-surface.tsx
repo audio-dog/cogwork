@@ -1,12 +1,8 @@
 import {
-  type ConnectionEstablishment,
-  type ConnectionId,
   type ConnectionItem,
-  type ConnectionOverview,
   ConnectionReadiness,
   type ConnectionSystem,
   type PluginItem,
-  type PluginOverview,
 } from "@cogwork/contracts";
 import { Alert, AlertDescription, AlertTitle } from "@cogwork/ui/components/alert";
 import {
@@ -53,7 +49,7 @@ import {
   ItemTitle,
 } from "@cogwork/ui/components/item";
 import { Spinner } from "@cogwork/ui/components/spinner";
-import { useAtom, useAtomSet, useAtomValue } from "@effect/atom-react";
+import { useAtom, useAtomInitialValues } from "@effect/atom-react";
 import {
   RiAlertLine,
   RiCheckLine,
@@ -65,123 +61,17 @@ import {
 } from "@remixicon/react";
 import { Link, linkOptions } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
-import * as Exit from "effect/Exit";
-import * as AsyncResult from "effect/reactivity/AsyncResult";
-import {
-  type ComponentType,
-  createContext,
-  type FormEvent,
-  type ReactNode,
-  use,
-  useId,
-  useState,
-} from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentType, type FormEvent, type ReactNode, useId } from "react";
 
-import {
-  connectionsAtom,
-  establishConnectionAtom,
-  loginGranolaAtom,
-  loginNotionAtom,
-  loginSlackAtom,
-  pluginsAtom,
-  reconnectConnectionAtom,
-  removeConnectionAtom,
-} from "../daemon/atoms";
-import { BoardResult, useBoard } from "../features/activity-session";
 import {
   connectionAction,
   connectionStatus,
   connectionSystemLabel,
   pluginRequiring,
 } from "../features/connections-view";
-import { daemonFailureMessage } from "../features/daemon-failure";
-import { type PluginLoadState, pluginSurfaceOf } from "../features/plugin-configuration";
 import { ConnectionEstablishmentDialog } from "./connection-establishment-form";
-
-export interface ConnectionsValue {
-  readonly state: {
-    readonly overview: ConnectionOverview | null;
-    readonly plugins: PluginOverview;
-    readonly pluginsLoad: PluginLoadState;
-  };
-  readonly actions: {
-    // Answer null on success, or the daemon's message when it refused — the establish dialog shows
-    // that inline and stays open, so a rejected credential can be corrected without re-typing.
-    readonly establish: (establishment: ConnectionEstablishment) => Promise<string | null>;
-    readonly reconnect: (establishment: ConnectionEstablishment) => Promise<string | null>;
-    readonly loginGranola: (account: string) => Promise<string | null>;
-    readonly loginSlack: () => Promise<string | null>;
-    readonly loginNotion: () => Promise<string | null>;
-    readonly remove: (connectionId: ConnectionId) => void;
-  };
-  readonly meta: { readonly failure: string | null; readonly danglingWorkspaces: readonly string[] };
-}
-
-const ConnectionsContext = createContext<ConnectionsValue | null>(null);
-
-const useConnections = () => {
-  const value = use(ConnectionsContext);
-  if (!value) throw new Error("Connections readers must render inside Connections.Provider");
-  return value;
-};
-
-const failureOf = (...results: ReadonlyArray<AsyncResult.AsyncResult<unknown, unknown>>) => {
-  const failure = results.find(AsyncResult.isFailure);
-  return failure ? daemonFailureMessage(failure.cause) : null;
-};
-
-// Establishment is the one mutation whose failure belongs to a form rather than to the page: the
-// person is looking at the field that caused it, so it never reaches the surface-level Alert.
-const rejectionOf = (pending: Promise<Exit.Exit<unknown, unknown>>) =>
-  Effect.runPromise(
-    Effect.promise(() => pending).pipe(
-      Effect.map((exit) => (Exit.isSuccess(exit) ? null : daemonFailureMessage(exit.cause))),
-    ),
-  );
-
-function ConnectionsProvider({
-  value,
-  children,
-}: {
-  readonly value: ConnectionsValue;
-  readonly children: ReactNode;
-}) {
-  return <ConnectionsContext value={value}>{children}</ConnectionsContext>;
-}
-
-function ConnectionsLiveProvider({ children }: { readonly children: ReactNode }) {
-  const boardResult = useBoard();
-  const queried = useAtomValue(connectionsAtom);
-  const queriedPlugins = useAtomValue(pluginsAtom);
-  const establish = useAtomSet(establishConnectionAtom, { mode: "promiseExit" });
-  const reconnect = useAtomSet(reconnectConnectionAtom, { mode: "promiseExit" });
-  const loginGranola = useAtomSet(loginGranolaAtom, { mode: "promiseExit" });
-  const loginSlack = useAtomSet(loginSlackAtom, { mode: "promiseExit" });
-  const loginNotion = useAtomSet(loginNotionAtom, { mode: "promiseExit" });
-  const [removeResult, remove] = useAtom(removeConnectionAtom);
-  const board = BoardResult.$is("Success")(boardResult) ? boardResult.board : null;
-  const overview = board?.connections ?? (AsyncResult.isSuccess(queried) ? queried.value : null);
-  // The Board carries Connections and Plugins on separate events, and the Connection overview has a
-  // query fallback the Plugin overview did not. Without the same fallback a card reached that way
-  // shows live Connection state under a Plugin line that never resolves.
-  const pluginSurface = pluginSurfaceOf(board, queriedPlugins);
-  const value: ConnectionsValue = {
-    state: { overview, plugins: pluginSurface.overview, pluginsLoad: pluginSurface.loadState },
-    actions: {
-      establish: (establishment) => rejectionOf(establish({ payload: { establishment } })),
-      reconnect: (establishment) => rejectionOf(reconnect({ payload: { establishment } })),
-      loginGranola: (account) => rejectionOf(loginGranola({ payload: { account } })),
-      loginSlack: () => rejectionOf(loginSlack({ payload: undefined })),
-      loginNotion: () => rejectionOf(loginNotion({ payload: undefined })),
-      remove: (connectionId) => remove({ payload: { connectionId } }),
-    },
-    meta: {
-      failure: failureOf(removeResult, queried),
-      danglingWorkspaces: board?.connectionNotices ?? [],
-    },
-  };
-  return <ConnectionsProvider value={value}>{children}</ConnectionsProvider>;
-}
+import { ConnectionsLiveProvider, ConnectionsProvider, useConnections } from "./connections-provider";
 
 function EstablishConnectionDialog({ system }: { readonly system: ConnectionSystem }) {
   const {
@@ -217,15 +107,21 @@ function ReconnectConnectionDialog({ item }: { readonly item: ConnectionItem }) 
   );
 }
 
+const granolaOpenAtom = Atom.family((_instance: string) => Atom.make(false));
+const granolaAccountAtom = Atom.family((_instance: string) => Atom.make(""));
+const loginRefusalAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+const loginSubmittingAtom = Atom.family((_instance: string) => Atom.make(false));
+
 function GranolaLoginDialog({ item }: { readonly item: ConnectionItem }) {
   const {
     actions: { loginGranola },
   } = useConnections();
-  const [open, setOpen] = useState(false);
-  const [account, setAccount] = useState(item.connection?.account ?? "");
-  const [refusal, setRefusal] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
   const accountId = useId();
+  useAtomInitialValues([[granolaAccountAtom(accountId), item.connection?.account ?? ""]]);
+  const [open, setOpen] = useAtom(granolaOpenAtom(accountId));
+  const [account, setAccount] = useAtom(granolaAccountAtom(accountId));
+  const [refusal, setRefusal] = useAtom(loginRefusalAtom(accountId));
+  const [submitting, setSubmitting] = useAtom(loginSubmittingAtom(accountId));
   const openChange = (next: boolean) => {
     setOpen(next);
     setRefusal(null);
@@ -450,8 +346,9 @@ function BrowserLoginAction({
   readonly login: () => Promise<string | null>;
   readonly children: ReactNode;
 }) {
-  const [submitting, setSubmitting] = useState(false);
-  const [refusal, setRefusal] = useState<string | null>(null);
+  const instance = useId();
+  const [submitting, setSubmitting] = useAtom(loginSubmittingAtom(instance));
+  const [refusal, setRefusal] = useAtom(loginRefusalAtom(instance));
   const submit = () => {
     if (submitting) return;
     setSubmitting(true);
