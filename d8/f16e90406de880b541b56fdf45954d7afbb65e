@@ -1,0 +1,29 @@
+packages/engine/src/stack-selection.test.ts
+  s_091732e3988b51::t_51a71612685ad0 6-10,25
+packages/engine/src/stack-selection.ts
+  s_7bb893fc2e7830::t_17f8825ecb3f04 27,53,60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d8f16e90406de880b541b56fdf45954d7afbb65e",
+  "prompts": {},
+  "sessions": {
+    "s_091732e3988b51": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b4ff02f9-729d-4265-bd7f-3ac75427b836",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7bb893fc2e7830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6556a522-da5e-48f5-b699-bd14952276a7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
