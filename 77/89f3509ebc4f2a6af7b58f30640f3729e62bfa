@@ -1,0 +1,75 @@
+apps/cli/src/workspace-commands.ts
+  s_bd0267df685d12::t_718bf1dd928d54 43-53,70-78,80-90,92-103
+apps/cli/src/worktree-commands.ts
+  s_bd0267df685d12::t_b2e927c51579b8 49-51,64
+configs/lint/areas/d-05.ts
+  s_bd0267df685d12::t_6e717d655c077c 1-33
+configs/lint/areas/e-07.ts
+  s_bd0267df685d12::t_075eadb2d09e36 1-8
+oxlint.config.ts
+  s_d9e8a8669d5267::t_7607d178eb81f3 18,20,175,180
+packages/engine/src/clock-source.ts
+  s_bd0267df685d12::t_23e2fe26a3efe1 114,140-165,168,306,317-319
+packages/engine/src/context-assembler.ts
+  s_bd0267df685d12::t_7cacead7754b3d 5,87-90,127-131,135,138,302,352
+packages/engine/src/control-store-boot.ts
+  s_bd0267df685d12::t_75754e307ba686 240
+packages/engine/src/control-store.ts
+  s_bd0267df685d12::t_cc896cdaaf7851 27,408,428
+packages/engine/src/coordination-control-store.ts
+  s_bd0267df685d12::t_7f10cf45eaa48d 17,126,128,136,162,192,213,246,262
+packages/engine/src/coordination.ts
+  s_bd0267df685d12::t_49baa226530605 155-166,237-242,377
+packages/engine/src/event-publisher.test.ts
+  s_bd0267df685d12::t_25281279ae77c4 108
+packages/engine/src/external-harness-runtime.test.ts
+  s_bd0267df685d12::t_4a645c438779e4 12,15,291-293,335-338,407
+packages/engine/src/external-harness-runtime.ts
+  s_bd0267df685d12::t_c756fe72ddbd10 256,264,266,351
+packages/engine/src/harness-readiness.ts
+  s_bd0267df685d12::t_6c733b270c923c 32-37
+packages/engine/src/harness.ts
+  s_bd0267df685d12::t_269eefdeaa73cc 143-147,416-420
+packages/engine/src/interrupt-store.ts
+  s_bd0267df685d12::t_1b4e7257ade032 25,35,49-51
+packages/engine/src/issue-tracker-router.test.ts
+  s_bd0267df685d12::t_105b5028d1d3e3 29
+packages/engine/src/model-catalog.test.ts
+  s_bd0267df685d12::t_4a304c1c8db6eb 8,140
+packages/engine/src/operation-result.ts
+  s_bd0267df685d12::t_a9919d9cf470b2 6,36-38,47-52,58,110-113,116
+packages/engine/src/plugin.test.ts
+  s_bd0267df685d12::t_8f10b2a2d1550a 6,18,376-385
+packages/engine/src/plugin.ts
+  s_bd0267df685d12::t_d949f4da75b571 61,63,212-215
+packages/engine/src/provider-bridge.ts
+  s_bd0267df685d12::t_dd479b22b7a720 10,15-20,26-27,36
+packages/engine/src/provider-trigger-source.ts
+  s_bd0267df685d12::t_0800607e66da8f 116,162-164,260-261
+packages/engine/src/read-model.ts
+  s_bd0267df685d12::t_a29100a904eea8 51-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7789f3509ebc4f2a6af7b58f30640f3729e62bfa",
+  "prompts": {},
+  "sessions": {
+    "s_bd0267df685d12": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c5ebfec4-b381-404d-a6a6-b16c8f57015b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d9e8a8669d5267": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b5843dd3-23fc-4ac9-9372-86b718172b1a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
