@@ -25,7 +25,7 @@ import {
 } from "./client-issue-mapping";
 import { type CoordinationScope, makeIssueReads } from "./client-issue-reads";
 import {
-  actionIssueMarkerShape,
+  actionIssueMarkerQuery,
   actionIssueQuery,
   activeUsersQuery,
   commentsQuery,
@@ -36,8 +36,8 @@ import {
   issueMarkerQuery,
   type LinearUser,
   labelNames,
-  labelShape,
-  metaShape,
+  teamLabelQuery,
+  teamMetaQuery,
   triggerIssueQuery,
   workContextCommentLimit,
   workContextProseByteLimit,
@@ -104,7 +104,7 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
   });
 
   const resolveLabel = Effect.fn("linear.resolveLabel")(function* (ref: LinearTeamRef, name: string) {
-    const team = yield* loadTeam(ref, labelShape, { label: name });
+    const team = yield* loadTeam(ref, teamLabelQuery, { label: name });
     const scoped = team.labels.nodes.at(0);
     if (scoped) return { teamId: team.id, labelId: scoped.id };
     const data = yield* rawData(ref, workspaceLabelQuery, { label: name });
@@ -144,7 +144,7 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
 
   // Team labels and workspace labels both apply to the team's issues.
   const listLabels = Effect.fn("linear.listLabels")(function* (ref: LinearTeamRef) {
-    const team = yield* loadTeam(ref, metaShape);
+    const team = yield* loadTeam(ref, teamMetaQuery);
     return yield* call(ref, (sdk) =>
       sdk
         .issueLabels({
@@ -177,7 +177,7 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
       readonly success: boolean;
       readonly issue: { readonly id: string; readonly identifier: string; readonly url: string } | null;
     }
-    const team = yield* loadTeam(ref, metaShape);
+    const team = yield* loadTeam(ref, teamMetaQuery);
     const labelIds = yield* Effect.forEach(input.labels, (label) => ensureLabel(ref, label), {
       concurrency: 1,
     });
@@ -300,7 +300,7 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
     issueAssignees,
     labelAppliedAt,
     listWorkflowStates: (ref: LinearTeamRef) =>
-      Effect.map(loadTeam(ref, metaShape), (team): ReadonlyArray<RawWorkflowState> => team.states.nodes),
+      Effect.map(loadTeam(ref, teamMetaQuery), (team): ReadonlyArray<RawWorkflowState> => team.states.nodes),
     listComments: Effect.fn("linear.listComments")(function* (
       ref: LinearTeamRef,
       issueId: string,
@@ -344,7 +344,7 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
       return issue;
     }),
     findActionIssue: Effect.fn("linear.findActionIssue")(function* (ref: LinearTeamRef, marker: string) {
-      const team = yield* loadTeam(ref, actionIssueMarkerShape, { marker });
+      const team = yield* loadTeam(ref, actionIssueMarkerQuery, { marker });
       const issue = team.issues.nodes.at(0);
       return issue ? toActionIssue(issue) : null;
     }),

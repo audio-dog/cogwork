@@ -4,38 +4,19 @@ import { Effect, SubscriptionRef } from "effect";
 import { afterEach, vi } from "vitest";
 
 import { type EngineStatus, IpcChannel, type WindowPreferences } from "../shared/ipc";
+import { registerIpc } from "./ipc";
 import {
   deps,
   FakeSender,
-  type IpcHandler,
   invoke,
+  ipc,
   makeRuntime,
   rejectionMessage,
   runtimeFor,
   supervisor,
   windowPreferences,
 } from "./ipc-fixtures";
-import type { mainLogger, rendererLogger } from "./logger";
 import type { WindowPreferencesStoreService } from "./window-preferences";
-
-const ipc = vi.hoisted(() => ({
-  handlers: new Map<string, IpcHandler>(),
-  listeners: new Map<string, IpcHandler>(),
-}));
-
-vi.mock("electron", () => ({
-  ipcMain: {
-    handle: (channel: string, handler: IpcHandler) => ipc.handlers.set(channel, handler),
-    on: (channel: string, listener: IpcHandler) => ipc.listeners.set(channel, listener),
-  },
-}));
-
-vi.mock("./logger", () => ({
-  mainLogger: { warn: vi.fn<typeof mainLogger.warn>() },
-  rendererLogger: { error: vi.fn<typeof rendererLogger.error>() },
-}));
-
-import { registerIpc } from "./ipc";
 
 afterEach(() => {
   ipc.handlers.clear();

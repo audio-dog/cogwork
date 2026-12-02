@@ -12,13 +12,13 @@ import {
   toObservedIssue,
 } from "./client-issue-mapping";
 import {
-  coordinatedIssuesShape,
+  coordinatedTeamIssuesQuery,
   decodeHistory,
   issueHistoryQuery,
   issueRelationsQuery,
-  issuesShape,
+  teamIssuesQuery,
   openIssuesFilter,
-  type TeamShape,
+  type TeamQuery,
   teamIdPattern,
   uncompletedIssuesFilter,
 } from "./client-queries";
@@ -102,11 +102,11 @@ export const makeIssueReads = ({ rawData }: LinearTransport) => {
 
   const loadTeam = <A>(
     ref: LinearTeamRef,
-    shape: TeamShape<A>,
+    query: TeamQuery<A>,
     extraVariables: Record<string, unknown> = {},
   ) =>
     Effect.gen(function* () {
-      const route = teamIdPattern.test(ref.team) ? shape.byId : shape.byKey;
+      const route = teamIdPattern.test(ref.team) ? query.byId : query.byKey;
       const data = yield* rawData(ref, route.document, {
         ...route.variables(ref.team),
         ...extraVariables,
@@ -152,7 +152,7 @@ export const makeIssueReads = ({ rawData }: LinearTransport) => {
     coordination: CoordinationScope | null,
     filter: Record<string, unknown>,
   ) {
-    const shape = coordination ? coordinatedIssuesShape : issuesShape;
+    const query = coordination ? coordinatedTeamIssuesQuery : teamIssuesQuery;
     const scopeVariables = coordination
       ? {
           bot: coordination.actorUserId,
@@ -160,7 +160,7 @@ export const makeIssueReads = ({ rawData }: LinearTransport) => {
           proposal: coordination.proposalMarker,
         }
       : {};
-    const loadPage = (after: string | null) => loadTeam(ref, shape, { ...scopeVariables, filter, after });
+    const loadPage = (after: string | null) => loadTeam(ref, query, { ...scopeVariables, filter, after });
     const issues = yield* Stream.paginate<string | null, typeof IssueNode.Type, IssueTrackerError>(
       null,
       (after) =>

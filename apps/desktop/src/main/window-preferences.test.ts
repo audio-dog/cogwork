@@ -22,4 +22,18 @@ layer(NodeServices.layer)("window preferences", (it) => {
       assert.deepStrictEqual(reloaded.get(), { closeToHide: true, profiling: true });
     }),
   );
+
+  it.effect("keeps each valid stored preference when another stored preference is invalid", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-preferences-" });
+      const file = path.join(directory, "preferences.json");
+      yield* fs.writeFileString(file, '{"closeToHide":false,"profiling":null}');
+
+      const store = yield* make(file);
+
+      assert.deepStrictEqual(store.get(), { closeToHide: false, profiling: false });
+    }),
+  );
 });

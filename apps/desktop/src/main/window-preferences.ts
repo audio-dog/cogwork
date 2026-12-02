@@ -15,19 +15,18 @@ export class WindowPreferencesStore extends Context.Service<
   WindowPreferencesStoreService
 >()("@cogwork/desktop/main/window-preferences/WindowPreferencesStore") {}
 
-const booleanProperty = (value: unknown, key: keyof WindowPreferences, fallback: boolean) => {
-  if (typeof value !== "object" || value === null) return fallback;
-  if (!(key in value)) return fallback;
-  const property = Reflect.get(value, key);
-  return typeof property === "boolean" ? property : fallback;
-};
+const StoredPreference = Schema.optionalKey(
+  Schema.Boolean.pipe(Schema.catchDecoding(() => Effect.succeedNone)),
+);
 
-const normalizePreferences = (value: unknown, fallback = defaults): WindowPreferences => ({
-  closeToHide: booleanProperty(value, "closeToHide", fallback.closeToHide),
-  profiling: booleanProperty(value, "profiling", fallback.profiling),
+const mergePreferences = (patch: Partial<WindowPreferences>, fallback: WindowPreferences) => ({
+  closeToHide: patch.closeToHide ?? fallback.closeToHide,
+  profiling: patch.profiling ?? fallback.profiling,
 });
 
-const StoredPreferences = Schema.fromJsonString(Schema.Unknown);
+const StoredPreferences = Schema.fromJsonString(
+  Schema.Struct({ closeToHide: StoredPreference, profiling: StoredPreference }),
+);
 const decodeStored = Schema.decodeEffect(StoredPreferences);
 const encodeStored = Schema.encodeEffect(StoredPreferences);
 
@@ -37,7 +36,7 @@ export const make = Effect.fn("WindowPreferencesStore.make")(function* (file?: s
   const storeFile = file ?? path.join(app.getPath("userData"), "window-preferences.json");
   const stored = yield* fs.readFileString(storeFile).pipe(
     Effect.flatMap(decodeStored),
-    Effect.map((value) => normalizePreferences(value)),
+    Effect.map((patch) => mergePreferences(patch, defaults)),
     Effect.orElseSucceed(() => defaults),
   );
   const cache = { current: stored };
@@ -55,7 +54,7 @@ export const make = Effect.fn("WindowPreferencesStore.make")(function* (file?: s
     get: () => cache.current,
     set: (preferences) =>
       Effect.sync(() => {
-        cache.current = normalizePreferences(preferences, cache.current);
+        cache.current = mergePreferences(preferences, cache.current);
         return cache.current;
       }).pipe(Effect.tap(() => persistCurrent)),
   });
