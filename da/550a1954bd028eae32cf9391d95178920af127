@@ -1,0 +1,251 @@
+apps/cli/src/commands.ts
+  s_b3115ce64b2707::t_ca1f2700851fe2 22,26,36
+apps/cli/src/credentials.ts
+  s_b3115ce64b2707::t_0e1c44b9253793 204-208,214
+apps/cli/src/hand-back-command.ts
+  s_b3115ce64b2707::t_bb2f6b81c63072 42-43,55-56
+apps/cli/src/ledger.test.ts
+  s_b3115ce64b2707::t_7b9c68e9774cba 228-231,248-250
+apps/cli/src/ledger.ts
+  s_b3115ce64b2707::t_3c1e803f30e124 102
+apps/cli/src/performance-health.ts
+  s_b3115ce64b2707::t_4bb4419cccd38f 73-74,80-81
+apps/cli/src/platform.ts
+  s_b3115ce64b2707::t_5f7fe67c0eaaf6 213-214
+apps/cli/src/rpc.test.ts
+  s_b3115ce64b2707::t_047ef496ee264f 38
+apps/cli/src/rpc.ts
+  s_b3115ce64b2707::t_59c35644e08159 221-222,244-251
+apps/cli/src/slack-login.test.ts
+  s_b3115ce64b2707::t_7b2adf5022689f 59
+apps/cli/src/slack-login.ts
+  s_b3115ce64b2707::t_0db96d83a2452a 13,136,138-145,148
+apps/cli/src/telemetry-store.ts
+  s_b3115ce64b2707::t_59513bf2318089 169,182-184,223-224,280,284
+apps/cli/src/watch.test.ts
+  s_b3115ce64b2707::t_671b17b30784e6 9-10,214-217,255,265,298
+apps/cli/src/watch.ts
+  s_b3115ce64b2707::t_233624daad044f 34-35,37-38,206-208
+apps/cli/src/workflow-commands.ts
+  s_b3115ce64b2707::t_6cb0b03499373c 49-50
+apps/cli/src/workspace-commands.ts
+  s_b3115ce64b2707::t_f7e954773bb96e 43-53,70-78,80-90,92-103
+apps/cli/src/worktree-commands.ts
+  s_b3115ce64b2707::t_879491fdf21c77 49-51,64
+apps/desktop/src/main/desktop-notifications.ts
+  s_b3115ce64b2707::t_bbdebdcd819063 2,15,17-18,35-45,62,78,84
+apps/desktop/src/main/index.ts
+  s_b3115ce64b2707::t_0bc592b2061323 15,17,21-31,50,62-63,78,94-98,102,106-108,298,310,336
+apps/desktop/src/main/ipc-fixtures.ts
+  s_b3115ce64b2707::t_eb6900d0dbea51 10,12-24,76,88
+apps/desktop/src/main/ipc-profiling.test.ts
+  s_b3115ce64b2707::t_8f47cf68e8b8c4 7,12
+apps/desktop/src/main/ipc.test.ts
+  s_b3115ce64b2707::t_9e36d0fa36cb54 7,10,16,77
+apps/desktop/src/main/ipc.ts
+  s_b3115ce64b2707::t_91f9d1abb5185e 9,17,36-62,64,70,73,76-94,116,161-164,173-176,186-187,190,212,232,249,251-253,257,259-261,268-273,286,288,295
+apps/desktop/src/main/logger.ts
+  s_b3115ce64b2707::t_f732ef84b2a861 1,5-10,32-33,39-40
+apps/desktop/src/main/quit.test.ts
+  s_b3115ce64b2707::t_d821dc7cca2c4f 3-4,6,9-15,18,37,43,48,65
+apps/desktop/src/main/quit.ts
+  s_b3115ce64b2707::t_1346dab9190a3d 1,3-14
+apps/desktop/src/main/window-preferences.test.ts
+  s_b3115ce64b2707::t_53080004f2caa1 25-38
+apps/desktop/src/main/window-preferences.ts
+  s_b3115ce64b2707::t_47fb30749a1065 18-20,22-24,27-29,39,57
+apps/desktop/src/main/window.test.ts
+  s_b3115ce64b2707::t_191bb19a259da5 1-2,4,8-22,26-27
+apps/desktop/src/main/window.ts
+  s_b3115ce64b2707::t_5d3281fd830f9e 2,12,24,65-74,85,131
+configs/lint/areas/d-01.ts
+  s_b3115ce64b2707::t_5bf2c5efb9d542 1-28
+configs/lint/areas/d-02.ts
+  s_b3115ce64b2707::t_2035228f7b9acd 1-20
+configs/lint/areas/d-03.ts
+  s_b3115ce64b2707::t_6043b9006e6743 1-6
+configs/lint/areas/d-05.ts
+  s_b3115ce64b2707::t_e6d0635504d687 1-33
+configs/lint/areas/d-06.ts
+  s_b3115ce64b2707::t_98f33e82d4061f 1-6
+configs/lint/areas/d-07.ts
+  s_b3115ce64b2707::t_9decd1a290a817 1-21
+configs/lint/areas/d-08.ts
+  s_b3115ce64b2707::t_3b689b14c4375b 1-16
+configs/lint/areas/d-09.ts
+  s_b3115ce64b2707::t_04d295a07260d8 1-6
+configs/lint/areas/e-01.ts
+  s_b3115ce64b2707::t_26cecabd4667ef 1-6
+configs/lint/areas/e-02.ts
+  s_b3115ce64b2707::t_6cb23a9e21fe7e 1-6
+configs/lint/areas/e-03.ts
+  s_b3115ce64b2707::t_9d0a1b21d1b391 1-6
+configs/lint/areas/e-04.ts
+  s_b3115ce64b2707::t_72c129d9a83057 1-6
+configs/lint/areas/e-05.ts
+  s_b3115ce64b2707::t_9339d649832e6f 1-6
+configs/lint/areas/e-06.ts
+  s_b3115ce64b2707::t_ae3b766e3ecb52 1-6
+configs/lint/areas/e-07.ts
+  s_b3115ce64b2707::t_8a90765d4b744f 1-8
+configs/lint/areas/e-08.ts
+  s_b3115ce64b2707::t_844a02d4d7e050 1-6
+configs/lint/areas/e-09.ts
+  s_b3115ce64b2707::t_b8703ab86387b2 1-6
+configs/lint/areas/e-10.ts
+  s_b3115ce64b2707::t_2cd1f16180e21a 1-6
+configs/lint/areas/e-11.ts
+  s_b3115ce64b2707::t_c8845597b7fe83 1-6
+configs/lint/areas/e-12.ts
+  s_b3115ce64b2707::t_b9383b63bed7f3 1-6
+configs/lint/areas/e-13.ts
+  s_b3115ce64b2707::t_8ec5c3b0b9e772 1-6
+configs/lint/areas/e-14.ts
+  s_b3115ce64b2707::t_af10100dbe2abf 1-6
+configs/lint/areas/e-15.ts
+  s_b3115ce64b2707::t_ea9a76fbf764d8 1-6
+configs/lint/areas/e-16.ts
+  s_b3115ce64b2707::t_17ca657317c93a 1-6
+configs/lint/areas/e-17.ts
+  s_b3115ce64b2707::t_cd58c0199b8f6c 1-6
+configs/lint/areas/e-18.ts
+  s_b3115ce64b2707::t_94a5741e7bf25d 1-6
+configs/lint/areas/e-19.ts
+  s_b3115ce64b2707::t_57e541a6625bb2 1-6
+configs/lint/areas/e-21.ts
+  s_b3115ce64b2707::t_a08a23494b88de 1-6
+configs/lint/areas/e-22.ts
+  s_b3115ce64b2707::t_fcfc2535aa9dd9 1-6
+configs/lint/areas/e-23.ts
+  s_b3115ce64b2707::t_72659b911ee3f4 1-6
+configs/lint/areas/e-24.ts
+  s_b3115ce64b2707::t_8f5646cc808121 1-6
+configs/lint/areas/e-25.ts
+  s_b3115ce64b2707::t_8707786de16396 1-6
+configs/lint/areas/e-26.ts
+  s_b3115ce64b2707::t_84698110b36b16 1-6
+configs/lint/areas/e-27.ts
+  s_b3115ce64b2707::t_63e17415d7f954 1-6
+configs/lint/areas/e-28.ts
+  s_b3115ce64b2707::t_f1bd187cec35b2 1-6
+configs/lint/areas/e-29.ts
+  s_b3115ce64b2707::t_522c1094e2cbe5 1-6
+configs/lint/areas/e-30.ts
+  s_b3115ce64b2707::t_131c540ab375c5 1-6
+configs/lint/areas/e-31.ts
+  s_b3115ce64b2707::t_bca98db4fc8837 1-6
+configs/lint/areas/e-32.ts
+  s_b3115ce64b2707::t_b11eb8fc083266 1-6
+configs/lint/areas/e-33.ts
+  s_b3115ce64b2707::t_1aa1e9deeb13ef 1-6
+configs/lint/areas/e-35.ts
+  s_b3115ce64b2707::t_d5e0a8b36a2ea7 1-6
+configs/lint/areas/e-36.ts
+  s_b3115ce64b2707::t_7314a60e3edc99 1-6
+configs/lint/areas/e-37.ts
+  s_b3115ce64b2707::t_f4154a9462c34a 1-6
+configs/lint/areas/e-38.ts
+  s_b3115ce64b2707::t_863bbae890180f 1-6
+configs/lint/areas/e-39.ts
+  s_b3115ce64b2707::t_d3a148fb9e5d28 1-6
+configs/lint/areas/e-41.ts
+  s_b3115ce64b2707::t_c767f4172e6e55 1-6
+configs/lint/areas/e-42.ts
+  s_b3115ce64b2707::t_d6820a1cb09041 1-6
+configs/lint/areas/e-43.ts
+  s_b3115ce64b2707::t_65666852865161 1-6
+configs/lint/areas/h-01.ts
+  s_b3115ce64b2707::t_b6d3ac93a0e309 1-6
+configs/lint/areas/h-02.ts
+  s_b3115ce64b2707::t_659407453cd589 1-6
+configs/lint/areas/h-03.ts
+  s_b3115ce64b2707::t_eb97be5166ed70 1-6
+oxlint.config.ts
+  s_b3115ce64b2707::t_65098ac2a6ba58 3,17-19,21-44,46-58,60-64,66-71,175,180-229
+packages/engine/src/clock-source.ts
+  s_b3115ce64b2707::t_51d6910a78e97a 114,140-165,168,306,317-319
+packages/engine/src/context-assembler.ts
+  s_b3115ce64b2707::t_a140950d0106e0 5,87-90,127-131,135,138,302,352
+packages/engine/src/control-store-boot.ts
+  s_b3115ce64b2707::t_86872e66dc8212 255
+packages/engine/src/control-store.ts
+  s_b3115ce64b2707::t_2a5362aee07ec6 27,408,428
+packages/engine/src/coordination-control-store.ts
+  s_b3115ce64b2707::t_950d064a907ece 17,126,128,136,162,192,213,246,262
+packages/engine/src/coordination.ts
+  s_b3115ce64b2707::t_7e99514bd256af 155-166,237-242,377
+packages/engine/src/event-publisher.test.ts
+  s_b3115ce64b2707::t_c1f88dbed537b6 108
+packages/engine/src/external-harness-runtime.test.ts
+  s_b3115ce64b2707::t_2fc4f3a4221d82 12,15,291-293,335-338,407
+packages/engine/src/external-harness-runtime.ts
+  s_b3115ce64b2707::t_ca1112fadaf7d1 256,264,266,351
+packages/engine/src/github/client.ts
+  s_b3115ce64b2707::t_05c11c053949ba 157-159,175
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_b3115ce64b2707::t_650e0d0805db0c 16,133,232,253,275
+packages/engine/src/github/performance-issue-filer.ts
+  s_b3115ce64b2707::t_151d63a6d794c2 198,281-282
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_b3115ce64b2707::t_87ed3506c1d438 119,129,143
+packages/engine/src/github/source-control-target.ts
+  s_b3115ce64b2707::t_96d23569ff9439 1,33
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_b3115ce64b2707::t_266866a804882c 152
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  s_b3115ce64b2707::t_ec11d5dc342bd2 388
+packages/engine/src/harness-readiness.ts
+  s_b3115ce64b2707::t_b9f5dc1e7ea4e2 32-37
+packages/engine/src/harness.ts
+  s_b3115ce64b2707::t_72814ba3d49b61 143-147,416-420
+packages/engine/src/interrupt-store.ts
+  s_b3115ce64b2707::t_338e6366c1a04d 25,35,49-51
+packages/engine/src/issue-tracker-router.test.ts
+  s_b3115ce64b2707::t_db6c35dd4b0856 29
+packages/engine/src/linear/account.ts
+  s_b3115ce64b2707::t_bb7beb39853c02 24
+packages/engine/src/linear/client-credentials.test.ts
+  s_b3115ce64b2707::t_bfb07b31e870dd 48-55,57
+packages/engine/src/linear/client-issue-reads.ts
+  s_b3115ce64b2707::t_f4ec8cbf8731ea 15,19,21,105,109,155,163
+packages/engine/src/linear/client-queries.ts
+  s_b3115ce64b2707::t_67b83e5a171385 229,234,238,262-265,270
+packages/engine/src/linear/client.ts
+  s_b3115ce64b2707::t_7ef9ebcea8c993 28,39-40,107,147,180,303,347
+packages/engine/src/linear/host.ts
+  s_b3115ce64b2707::t_2178b1afdfd246 64-65
+packages/engine/src/linear/oauth.test.ts
+  s_b3115ce64b2707::t_f6bcc820a245a8 57,59-60,68-72,87-89,284-289,364
+packages/engine/src/linear/oauth.ts
+  s_b3115ce64b2707::t_1b158058e08cd4 12,139-146,205
+packages/engine/src/linear/trigger-source.test.ts
+  s_b3115ce64b2707::t_f632920e145cbd 145,194
+packages/engine/src/model-catalog.test.ts
+  s_b3115ce64b2707::t_d5aeb8176284a4 8,140
+packages/engine/src/operation-result.ts
+  s_b3115ce64b2707::t_2f02b696f15ecb 6,36-38,47-52,58,110-113,116
+packages/engine/src/plugin.test.ts
+  s_b3115ce64b2707::t_f56732be341930 6,18,376-385
+packages/engine/src/plugin.ts
+  s_b3115ce64b2707::t_1e435ff6db4f38 61,63,212-215
+packages/engine/src/provider-bridge.ts
+  s_b3115ce64b2707::t_0b72b5492087c8 10,15-20,26-27,36
+packages/engine/src/read-model.ts
+  s_b3115ce64b2707::t_689eacfe2dab94 51-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "da550a1954bd028eae32cf9391d95178920af127",
+  "prompts": {},
+  "sessions": {
+    "s_b3115ce64b2707": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "aeb65128-6eca-447b-88cb-5edc4f39b6f2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
