@@ -1,0 +1,21 @@
+apps/desktop/src/renderer/src/features/run-transcript.test.ts
+  s_3d829ee58cb157::t_25a695b81acf31 11,56-57,127,137,176,190,209,219,237,290,321,400-408,411
+apps/desktop/src/renderer/src/features/run-transcript.ts
+  s_3d829ee58cb157::t_0757d6ef6dbd41 13,39,112,114-129,193,216,220-221,223-224,232,269-277,279-281,283-285,288,290-291,294,299,303
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e94216b5983bebe6eb6ee5c46e9526b561e5b0d5",
+  "prompts": {},
+  "sessions": {
+    "s_3d829ee58cb157": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c1a593b-083d-4ba6-ad0e-c4a22a920a94",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
