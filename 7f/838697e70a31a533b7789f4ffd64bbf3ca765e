@@ -1,0 +1,160 @@
+apps/desktop/src/renderer/src/components/activity-view.tsx
+  h_46518a29d4dd91 69-71
+apps/desktop/src/renderer/src/components/attention-board-notification.tsx
+  h_46518a29d4dd91 70-79,91-93
+apps/desktop/src/renderer/src/components/attention-board-parked.tsx
+  h_46518a29d4dd91 147-149,179-180,193,198-199,249-269,272,274,276-278,280,513,518,550,554,559,563
+apps/desktop/src/renderer/src/components/configuration-provider.test.ts
+  h_46518a29d4dd91 7
+apps/desktop/src/renderer/src/components/configuration-provider.tsx
+  h_46518a29d4dd91 63,122,156,163
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  h_46518a29d4dd91 217-224,279,282-306
+apps/desktop/src/renderer/src/components/connections-surface.tsx
+  h_46518a29d4dd91 70-78,237-243,286,308,409-416,418-419,458-462
+apps/desktop/src/renderer/src/components/customize-empty.test.tsx
+  h_46518a29d4dd91 61,63
+apps/desktop/src/renderer/src/components/customize-place-menu.tsx
+  h_46518a29d4dd91 55-59,213-224,240-242,250
+apps/desktop/src/renderer/src/components/funnel-filter.tsx
+  h_46518a29d4dd91 103-115
+apps/desktop/src/renderer/src/components/harness-alerts.tsx
+  h_46518a29d4dd91 69,75
+apps/desktop/src/renderer/src/components/item-tab.tsx
+  h_46518a29d4dd91 258,263,273,281,314,318,355-357,389
+apps/desktop/src/renderer/src/components/mcp-server-row.test.tsx
+  h_46518a29d4dd91 33-40,42-43,67,69
+apps/desktop/src/renderer/src/components/operation-outcomes.tsx
+  h_46518a29d4dd91 43-49,54,282-285,293-303,312-314,319,322-323
+apps/desktop/src/renderer/src/components/plugin-detail.tsx
+  h_46518a29d4dd91 115-117,168-175
+apps/desktop/src/renderer/src/components/provider-picker.test.tsx
+  h_46518a29d4dd91 9
+apps/desktop/src/renderer/src/components/right-panel-resize.tsx
+  h_46518a29d4dd91 84-86
+apps/desktop/src/renderer/src/components/run-transcript.tsx
+  h_46518a29d4dd91 447,452
+apps/desktop/src/renderer/src/components/traits-menu.test.tsx
+  h_46518a29d4dd91 8
+apps/desktop/src/renderer/src/components/traits-menu.tsx
+  h_46518a29d4dd91 84-96,131-158
+apps/desktop/src/renderer/src/components/workflow-catalog-menu.tsx
+  h_46518a29d4dd91 166,385
+apps/desktop/src/renderer/src/components/workflow-editor.tsx
+  h_46518a29d4dd91 131,143-145,198-201
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  h_46518a29d4dd91 1,44-46,62,64-68,155-160,240-252,263,268-269,274,280-281
+apps/desktop/src/renderer/src/daemon/atom-registry.test.ts
+  h_46518a29d4dd91 2,6,15-16,19-21,28
+apps/desktop/src/renderer/src/daemon/atoms.ts
+  h_46518a29d4dd91 27-32,35-39,53
+apps/desktop/src/renderer/src/daemon/process-health.ts
+  h_46518a29d4dd91 70-103,105-106,113
+apps/desktop/src/renderer/src/features/attention-session.test.tsx
+  h_46518a29d4dd91 21,370,401,437,535
+apps/desktop/src/renderer/src/features/attention-session.tsx
+  h_46518a29d4dd91 178-199,204,207-211,214,233,253-254,345-346,369-372,376-377,408,426-427,429,449-461
+apps/desktop/src/renderer/src/features/configuration-picture.ts
+  h_46518a29d4dd91 134-143,150
+apps/desktop/src/renderer/src/features/connection-form.test.ts
+  h_46518a29d4dd91 6,18-20,55-57,59,67-69,79-81
+apps/desktop/src/renderer/src/features/connection-form.ts
+  h_46518a29d4dd91 21,27-52,55
+apps/desktop/src/renderer/src/features/customize-places.ts
+  h_46518a29d4dd91 117,131-133
+apps/desktop/src/renderer/src/features/daemon-failure.test.ts
+  h_46518a29d4dd91 2
+apps/desktop/src/renderer/src/features/desktop-notifications.tsx
+  h_46518a29d4dd91 20-31,125,143-144,152-156,158
+apps/desktop/src/renderer/src/features/harness-alerts.ts
+  h_46518a29d4dd91 68,90-91
+apps/desktop/src/renderer/src/features/harnesses-view.test.ts
+  h_46518a29d4dd91 12
+apps/desktop/src/renderer/src/features/operation-settings.ts
+  h_46518a29d4dd91 127-135,139,289-305,307
+apps/desktop/src/renderer/src/features/plugin-configuration.test.ts
+  h_46518a29d4dd91 11
+apps/desktop/src/renderer/src/features/plugin-configuration.ts
+  h_46518a29d4dd91 13,160-161,167,189,197
+apps/desktop/src/renderer/src/features/plugins-view.test.ts
+  h_46518a29d4dd91 1-2,30-32,47
+apps/desktop/src/renderer/src/features/run-activity.test.ts
+  h_46518a29d4dd91 9,11,177,194-195
+apps/desktop/src/renderer/src/features/run-activity.ts
+  h_46518a29d4dd91 80-86,91-101,382-387,389,442-448
+configs/lint/areas/e-11.ts
+  h_46518a29d4dd91 3-4,6-41
+configs/lint/areas/e-13.ts
+  h_46518a29d4dd91 3-4,6-30
+configs/lint/areas/e-24.ts
+  h_46518a29d4dd91 3-4,6-15
+configs/lint/areas/e-25.ts
+  h_46518a29d4dd91 3-4,6-24
+configs/lint/areas/e-26.ts
+  h_46518a29d4dd91 3-4,6-14
+packages/engine/src/event-publisher.ts
+  h_46518a29d4dd91 67-82,85-87,106-116,118-120
+packages/engine/src/external-harness-runtime.test.ts
+  h_46518a29d4dd91 49-56,246,249,301,342
+packages/engine/src/external-harness-runtime.ts
+  h_46518a29d4dd91 281-290,317-319,338-393,420-428
+packages/engine/src/git.test.ts
+  h_46518a29d4dd91 28-30,59-60
+packages/engine/src/granola-source.ts
+  h_46518a29d4dd91 180-195,200,203
+packages/engine/src/harness-readiness.test.ts
+  h_46518a29d4dd91 1,11,88-99,136
+packages/engine/src/harness-readiness.ts
+  h_46518a29d4dd91 122-124,164-165,167,175-178
+packages/engine/src/harness.test.ts
+  h_46518a29d4dd91 10,16,149-163,168-181,192-193,212,215,356-372,375-376,380,388,396,490-509,511,513-517
+packages/engine/src/harness.ts
+  h_46518a29d4dd91 365,367-373,376-382,385-391,394-400,402-409,450-452
+packages/engine/src/issue-search-tool.test.ts
+  h_46518a29d4dd91 65,89-107,116
+packages/engine/src/issue-search-tool.ts
+  h_46518a29d4dd91 6,23-45,48-50
+packages/engine/src/json-event-stream.ts
+  h_46518a29d4dd91 23-37,49,63-69,72,102-105
+packages/engine/src/mcp-skill.ts
+  h_46518a29d4dd91 5,46,56,78
+packages/engine/src/model-catalog.test.ts
+  h_46518a29d4dd91 1,72-73,75-78,83,85,150-164,166-173,186-187
+packages/engine/src/model-catalog.ts
+  h_46518a29d4dd91 57-64,66
+packages/engine/src/park-notice.test.ts
+  h_46518a29d4dd91 62-63,96
+packages/engine/src/performance-issue-filer.test.ts
+  h_46518a29d4dd91 80-81
+packages/engine/src/performance-metrics.ts
+  h_46518a29d4dd91 152,155-165
+packages/engine/src/performance-regression-sensor.ts
+  h_46518a29d4dd91 106-107,110,115
+packages/engine/src/plugin.ts
+  h_46518a29d4dd91 20,195-223,315-317,331,378,383,387-388,390-396,412,424-445,447-455,457-460
+packages/engine/src/provider-adapter.ts
+  h_46518a29d4dd91 52
+packages/engine/src/provider-runner.test.ts
+  h_46518a29d4dd91 37-43,74,99-106,125,128,148-152,164-165,167,169,173-174,189-190,192-193,217-220,227-228,242-243,248-249
+packages/engine/src/provider-runner.ts
+  h_46518a29d4dd91 121-128,250,260-261
+packages/engine/src/provider-trigger-source.ts
+  h_46518a29d4dd91 107-109,116-122,124,278-284,288-289,293,305-308
+packages/engine/src/providers.test.ts
+  h_46518a29d4dd91 10-13,22,53-55,63
+packages/engine/src/pull-request-tool.test.ts
+  h_46518a29d4dd91 56
+packages/engine/src/read-model.ts
+  h_46518a29d4dd91 16-17,19,32,36,38,90-101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7f838697e70a31a533b7789f4ffd64bbf3ca765e",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
