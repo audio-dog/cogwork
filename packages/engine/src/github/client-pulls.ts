@@ -372,9 +372,7 @@ export const makePullClient = (transport: GitHubTransport) => {
         headRepository: pull.head.repo?.full_name ?? null,
         ...(pull.base?.ref ? { baseRef: pull.base.ref } : {}),
         closingIssueNumbers: references.get(pull.number) ?? [],
-        ...(pull.stack
-          ? { stack: { number: pull.stack.number, position: pull.stack.position, size: pull.stack.size } }
-          : {}),
+        ...(pull.stack ? { stack: pull.stack } : {}),
         updatedAtMillis: millisFromIso(pull.updated_at ?? null),
       }));
     }),

@@ -408,21 +408,17 @@ const make = (
       }));
   });
 
-  const openPullRequestBranches = Effect.fn("github.openPullRequestBranches")(function* (
-    workspace: RegisteredWorkspace,
-  ) {
-    const target = sourceControlTargetFor(workspace);
-    if (!target) return [];
-    const pulls = yield* client.listPulls(target);
-    return pulls.map(({ headRef }) => headRef);
-  });
+  const openPullRequests = openPullRequestsOf(client);
+
+  const openPullRequestBranches = (workspace: RegisteredWorkspace) =>
+    openPullRequests(workspace).pipe(Effect.map((pulls) => pulls.map(({ headBranch }) => headBranch)));
 
   return {
     triggerSources: [githubPullRequestTriggerSourceOf(client, registry)],
     workflowCatalogContribution: contribution,
     readyToMerge,
     openPullRequestBranches,
-    openPullRequests: openPullRequestsOf(client),
+    openPullRequests,
     resolvePullRequest,
     readPullRequest,
     openWorkflowPullRequest: (workspace, input) =>
