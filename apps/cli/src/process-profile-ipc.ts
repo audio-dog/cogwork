@@ -9,19 +9,17 @@ import * as Cause from "effect/Cause";
 import * as Config from "effect/Config";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
-import * as FiberSet from "effect/FiberSet";
 import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { profileFdTransport } from "./node-fs";
-import { listenForProcessMessages, processSendTimeout, sendProcessResponse } from "./process-channel";
 
-const decodeRequest = Schema.decodeUnknownOption(ProcessProfileRequest);
 const decodeRequestLine = Schema.decodeOption(Schema.fromJsonString(ProcessProfileRequest));
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 const daemonProfileTimeout = "110 seconds";
+const processSendTimeout = "5 seconds";
 const maxProfileRequestLineLength = 16_384;
 
 interface ProfileRequestLineState {
@@ -139,20 +137,8 @@ const installFdProfileTransport = Effect.fn("ProcessProfileIpc.installFdTranspor
   );
 });
 
-const installProcessProfileTransport = Effect.fn("ProcessProfileIpc.installProcessTransport")(function* () {
-  const profiler = yield* makeLiveProcessProfiler();
-  const runPromise = yield* FiberSet.makeRuntimePromise();
-  const onMessage = (message: Parameters<typeof decodeRequest>[0]) => {
-    const request = decodeRequest(message);
-    if (Option.isNone(request)) return;
-    runPromise(respondToProfileRequest(profiler, request.value, sendProcessResponse));
-  };
-  yield* listenForProcessMessages(onMessage);
-});
-
 export const installProcessProfileIpc = Effect.fn("ProcessProfileIpc.install")(function* () {
   const fdTransport = yield* Config.String("COGWORK_PROFILE_FD_TRANSPORT").pipe(Config.withDefault("0"));
-  if (fdTransport === "1") return yield* installFdProfileTransport();
-  if (!process.send) return;
-  yield* installProcessProfileTransport();
+  if (fdTransport !== "1") return;
+  yield* installFdProfileTransport();
 });
