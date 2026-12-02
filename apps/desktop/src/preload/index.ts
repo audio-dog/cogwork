@@ -67,13 +67,11 @@ const bridge: CogworkBridge = {
   reportError: (report) => ipcRenderer.send(IpcChannel.rendererError, report),
 };
 
-const exposeInMainWorld = () => {
-  contextBridge.exposeInMainWorld("electron", electronAPI);
-  contextBridge.exposeInMainWorld("cogwork", bridge);
-};
-
 if (process.contextIsolated) {
-  const exposed = Result.try(exposeInMainWorld);
+  const exposed = Result.try(() => {
+    contextBridge.exposeInMainWorld("electron", electronAPI);
+    contextBridge.exposeInMainWorld("cogwork", bridge);
+  });
   if (Result.isFailure(exposed)) Effect.runSync(Console.error(exposed.failure));
 } else {
   // @ts-expect-error (define in dts)

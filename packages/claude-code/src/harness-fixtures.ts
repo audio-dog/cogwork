@@ -346,7 +346,7 @@ const initTestRepository = (handle: SandboxHandle) =>
     ),
   ).pipe(Effect.timeout(testProcessDeadline));
 
-const liveHarness = (
+const harnessInSandbox = (
   handle: SandboxHandle,
   args: string,
   authentication: ClaudeCodeRunnerOptions["authentication"],
@@ -365,7 +365,7 @@ const makeLiveHarness = (
 ) =>
   Effect.acquireRelease(createTestSandbox(), destroyTestSandbox).pipe(
     Effect.tap(initTestRepository),
-    Effect.map((handle) => liveHarness(handle, args, authentication)),
+    Effect.map((handle) => harnessInSandbox(handle, args, authentication)),
   );
 
 const structuredObjects = (events: ReadonlyArray<Harness.AgUiEvent>) =>
