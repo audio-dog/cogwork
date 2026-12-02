@@ -1,0 +1,29 @@
+apps/desktop/src/renderer/src/daemon/protocol.test.ts
+  s_9def50118cf2a5::t_050670f755541f 115-122,125,130,136-141,143,146-154,279-296,337,342-343,348-349,356,361-363,377,382,404-405,410,412
+apps/desktop/src/renderer/src/daemon/protocol.ts
+  s_ff49a750baa783::t_2a75efa9679e25 150,172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3e02f184773ce67f3d2779b661b6cc756e48de67",
+  "prompts": {},
+  "sessions": {
+    "s_9def50118cf2a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a6554ca0cf5f773c9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ff49a750baa783": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a8b3242fe634d580d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
