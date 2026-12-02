@@ -1,0 +1,41 @@
+apps/cli/src/login-commands.ts
+  s_d1083b96409df0::t_0b539fa52d1bf9 1-8,89-111,113-120,124-125,127-134
+apps/cli/src/notion-login.test.ts
+  s_d1083b96409df0::t_258401946c1b6b 78,85-89,120-121,123-124
+apps/cli/src/notion-login.ts
+  s_d1083b96409df0::t_e42a2feefb1903 1,16-17,25,27-29,42-43,46-67,70,73,80-84,88-89,104,107,109-126
+apps/cli/src/rpc.ts
+  s_d1083b96409df0::t_9fb387dbe882d4 377
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  s_d1083b96409df0::t_166eaff088d2ec 109-110,114,121,134
+apps/desktop/src/renderer/src/components/connections-surface.tsx
+  s_d1083b96409df0::t_007befe7c2fd33 436,440,459,470-474,481-485
+packages/engine/src/granola-http.ts
+  s_1b511b1aa48fe1::t_fe1148d0ce5031 89-95
+packages/engine/src/index.ts
+  s_d1083b96409df0::t_7790c5f00b5180 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "564e5db6276700fc2ece8cf999b254551612d67d",
+  "prompts": {},
+  "sessions": {
+    "s_1b511b1aa48fe1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a8afb8e76705c3bf3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d1083b96409df0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c0ec864-295a-4670-a660-685c7934acf0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
