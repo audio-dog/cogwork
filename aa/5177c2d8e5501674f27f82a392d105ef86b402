@@ -1,0 +1,81 @@
+configs/lint/areas/c-10.ts
+  s_7a647875a82541::t_9534bf9d114ae6 22
+configs/lint/areas/d-06.ts
+  s_7a647875a82541::t_1984d05fd458b6 34
+configs/lint/areas/e-33.ts
+  s_7a647875a82541::t_00af5223b5d5cb 7
+packages/engine/GLOSSARY-adapters.md
+  s_7a647875a82541::t_1be0753233ec00 14
+packages/engine/GLOSSARY-runs.md
+  s_7a647875a82541::t_78f65191c81115 54
+packages/engine/src/connection-verify.ts
+  s_7a647875a82541::t_c9759d17ea01e5 12,51-54
+packages/engine/src/github/client-pull-requests.test.ts
+  s_7a647875a82541::t_adc8d720b7679e 191-214
+packages/engine/src/github/client-pulls.ts
+  s_7a647875a82541::t_e1e4f8de90cda2 375
+packages/engine/src/github/client-responses.ts
+  s_7a647875a82541::t_2fcdf1a5eca8a2 69-71
+packages/engine/src/github/client.ts
+  s_7a647875a82541::t_92fc2586f8b147 14,83
+packages/engine/src/github/provider-stacks.ts
+  s_7a647875a82541::t_3a7922b8a716c3 1-29
+packages/engine/src/github/provider.test.ts
+  s_7a647875a82541::t_0d365e123b8ba1 20,41-55,103-113,180-230
+packages/engine/src/github/provider.ts
+  s_7a647875a82541::t_502c209cb956cc 42,411-414,421
+packages/engine/src/mcp-server-verify.test.ts
+  s_7a647875a82541::t_6d19ceebb73c3b 1-43
+packages/engine/src/mcp-server-verify.ts
+  s_7a647875a82541::t_5bccafc44d34d7 1-86
+packages/engine/src/run-plan-mcp.ts
+  s_7a647875a82541::t_ddd64309c96726 73
+packages/engine/src/run-plan-resolution.ts
+  s_7a647875a82541::t_8f6b9d4c85ccf8 61,71,85,234
+packages/engine/src/run-preparation.test.ts
+  s_4ca77e2ff0907e::t_ed68cce797920b 7-8,44-49,146-155,207-208,313,317-342,345,353,355,361,363,369,371,377,379-390,393-401,407,413
+packages/engine/src/run-preparation.ts
+  s_7a647875a82541::t_ad3ee05974c674 37,41,74-116,197-219,221-226,238-239
+packages/engine/src/source-control.ts
+  s_7a647875a82541::t_42f9a8b3e65773 37-53,101-103,181
+packages/engine/src/stack-selection.test.ts
+  s_7a647875a82541::t_784db6ada890e7 1-118
+packages/engine/src/stack-selection.ts
+  s_7a647875a82541::t_9cc6d65492b8e9 1-115
+packages/engine/src/tool-gate-fixtures.ts
+  s_7a647875a82541::t_07c3ad4c1562cb 27,46-53,60,62,67-75,77,96-98,116-121
+packages/engine/src/tool-gate-http.ts
+  s_7a647875a82541::t_b5b3cd1600ef2c 40,87,103
+packages/engine/src/tool-gate.ts
+  s_7a647875a82541::t_17829661c1f75c 14,30,58-61,95-103
+packages/engine/src/workflow-run-cancel.ts
+  s_7a647875a82541::t_8449882ce687ea 1-45
+packages/engine/src/workflow-run-resource-needs.test.ts
+  s_7a647875a82541::t_832277ae6dc8cf 12,18-21,30,79-92,94-101
+packages/engine/src/workflow-run.ts
+  s_7a647875a82541::t_c1eeda19583417 25,31,53,100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "aa5177c2d8e5501674f27f82a392d105ef86b402",
+  "prompts": {},
+  "sessions": {
+    "s_4ca77e2ff0907e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3b134037-feed-49d5-bc15-d82c4c2d0f39",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7a647875a82541": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24b92583-ebb6-4ec5-a756-e307560b9c55",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
