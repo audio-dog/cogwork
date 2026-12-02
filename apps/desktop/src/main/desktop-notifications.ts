@@ -63,23 +63,15 @@ const normalizedRequests = (requests: readonly DesktopNotificationRequest[]) => 
   ).values(),
 ];
 
-const isAttentionUrl = (url: URL) =>
-  url.protocol === "cogwork:" &&
-  url.hostname === "attention" &&
-  (url.pathname === "" || url.pathname === "/") &&
-  !url.username &&
-  !url.password &&
-  !url.port &&
-  !url.hash &&
-  [...url.searchParams.keys()].length === 1 &&
-  url.searchParams.has("focus");
-
-export const attentionFocusFromUrl = (value: string) =>
-  Option.fromNullishOr(URL.parse(value)).pipe(
-    Option.filter(isAttentionUrl),
-    Option.flatMap((url) => Option.fromNullishOr(url.searchParams.get("focus"))),
-    Option.filter(validId),
-  );
+export const attentionFocusFromUrl = (value: string) => {
+  const url = URL.parse(value);
+  if (url?.protocol !== "cogwork:") return Option.none();
+  if (url.hostname !== "attention" || (url.pathname !== "" && url.pathname !== "/")) return Option.none();
+  if (url.username || url.password || url.port || url.hash) return Option.none();
+  if ([...url.searchParams.keys()].length !== 1 || !url.searchParams.has("focus")) return Option.none();
+  const focus = url.searchParams.get("focus") ?? "";
+  return validId(focus) ? Option.some(focus) : Option.none();
+};
 
 export const notificationIdFromActivation = (value: string) => new URLSearchParams(value).get("tag") ?? value;
 

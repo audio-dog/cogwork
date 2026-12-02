@@ -175,7 +175,7 @@ export const options = (
         const child = spawn(childCommand);
         yield* Effect.addFinalizer(() => child.finalize());
         return child.handle;
-      }),
+      }).pipe(Effect.uninterruptible),
     ),
   };
 };

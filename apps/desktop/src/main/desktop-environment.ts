@@ -28,15 +28,15 @@ const executableName = (command: ChildProcess.StandardCommand) => command.comman
 
 const warnProbe = (message: string, fields = {}) => Effect.logWarning(message, fields);
 
-const appendChunk = (output: Buffer, chunk: Uint8Array) =>
-  output.length + chunk.length > outputLimit
-    ? Effect.fail("probe output exceeds 64 KiB")
-    : Effect.succeed(Buffer.concat([output, chunk]));
-
 const collectOutput = (stream: Stream.Stream<Uint8Array, PlatformError.PlatformError>) =>
-  Stream.runFoldEffect(stream, () => Buffer.alloc(0), appendChunk).pipe(
-    Effect.map((output) => output.toString("utf8")),
-  );
+  Stream.runFoldEffect(
+    stream,
+    () => Buffer.alloc(0),
+    (output, chunk) =>
+      output.length + chunk.length > outputLimit
+        ? Effect.fail("probe output exceeds 64 KiB")
+        : Effect.succeed(Buffer.concat([output, chunk])),
+  ).pipe(Effect.map((output) => output.toString("utf8")));
 
 const capture = (command: ChildProcess.StandardCommand) =>
   Effect.gen(function* () {

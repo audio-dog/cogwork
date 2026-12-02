@@ -1,8 +1,4 @@
-import {
-  ProcessProfileInput,
-  type ProcessProfileRequest,
-  ProcessProfileResponse,
-} from "@cogwork/process-diagnostics";
+import { ProcessProfileInput, ProcessProfileResponse } from "@cogwork/process-diagnostics";
 import { assert, describe, it } from "@effect/vitest";
 import { Effect, Fiber, PlatformError } from "effect";
 
@@ -113,17 +109,19 @@ const rejectsOversizedResponses = () => {
   }).pipe(Effect.provide(supervisorTestLayer(options({ spawn: () => child }))));
 };
 
-const respondCompleted = (child: FakeChild, request: ProcessProfileRequest) =>
-  child.respond(
-    ProcessProfileResponse.cases.ProcessProfileCompleted.make({
-      requestId: request.requestId,
-      path: `/diagnostics/${request.requestId}.cpuprofile`,
-    }),
-  );
-
 const childRespondingAfter = (delay: Effect.Effect<void>) => {
   const child = new FakeChild();
-  child.onSend = (request) => delay.pipe(Effect.andThen(respondCompleted(child, request)));
+  child.onSend = (request) =>
+    delay.pipe(
+      Effect.andThen(
+        child.respond(
+          ProcessProfileResponse.cases.ProcessProfileCompleted.make({
+            requestId: request.requestId,
+            path: `/diagnostics/${request.requestId}.cpuprofile`,
+          }),
+        ),
+      ),
+    );
   return child;
 };
 
