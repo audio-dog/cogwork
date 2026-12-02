@@ -1,4 +1,4 @@
-import { branchBelongsToTicketSlug, ticketSlug } from "./worktree";
+import { branchBelongsToTicketSlug, ticketSlug } from "./worktree-naming";
 
 interface LinkKeyPull {
   readonly headRef: string;

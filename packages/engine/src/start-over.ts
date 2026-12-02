@@ -24,7 +24,8 @@ import { latestRunWhere, RunLedger, type RunLedgerError } from "./run-ledger";
 import { SourceControlProvider } from "./source-control";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
-import { branchBelongsToTicketSlug, ticketSlug, WorktreeManager } from "./worktree";
+import { WorktreeManager } from "./worktree";
+import { branchBelongsToTicketSlug, ticketSlug } from "./worktree-naming";
 
 const coordinationTables = [
   "trigger_admissions",

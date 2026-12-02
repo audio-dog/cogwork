@@ -26,8 +26,8 @@ import {
 } from "../source-control";
 import { sourceControlActionEntries } from "../workflow-actions-source-control";
 import type { WorkflowCatalogContribution } from "../workflow-catalog";
-import { branchName } from "../worktree";
 import { pullClosesWorkItem, pullMatchesLinkKey } from "../worktree-link-key";
+import { branchName } from "../worktree-naming";
 import {
   GitHubClient,
   type GitHubClientService,
