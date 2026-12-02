@@ -1,0 +1,213 @@
+import { WorkflowCatalogKey, WorkItemId } from "@cogwork/contracts";
+import * as NodeServices from "@effect/platform-node/NodeServices";
+import { assert, layer } from "@effect/vitest";
+import * as Deferred from "effect/Deferred";
+import * as Effect from "effect/Effect";
+import * as Metric from "effect/Metric";
+import * as Ref from "effect/Ref";
+import { TestClock } from "effect/testing";
+import * as Tracer from "effect/Tracer";
+
+import { CoordinationGate, type CoordinationService, fold } from "./coordination";
+import { trackerTriggerEntries } from "./tracker-trigger-source";
+import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
+import { decideItem, type ItemFacts, Verdict } from "./trigger-observation-eligibility";
+import {
+  coordinationService,
+  event,
+  issueHasLabelKey,
+  labelledIssueEvent,
+  lineage,
+  makeWorkspaceObservation,
+  notBlockedKey,
+  notBlockedLabelDocument,
+  subscription,
+  workflowId,
+} from "./trigger-observation-fixtures";
+import { makeMemoryTriggerObservationStore } from "./trigger-observation-store";
+
+const github = { id: "github", entries: trackerTriggerEntries("github") } as const;
+const admission = { event, subscription, lineage };
+const blocked = WorkflowCatalogKey.make("github.issue-not-blocked");
+
+const viewOf = (processed: Record<string, string>) =>
+  fold(
+    {
+      claim: null,
+      attempts: [],
+      handbacks: [],
+      parks: [],
+      revision: { observed: event.revision, processed },
+    },
+    "cogwork",
+    0,
+  );
+
+const facts: ItemFacts = {
+  stored: [admission],
+  conditions: [],
+  subscriptions: [subscription],
+  enabled: new Set([workflowId]),
+  view: viewOf({}),
+  readAtMillis: 5_000,
+};
+
+const waitingAdmission = {
+  event: { ...event, failureReasons: [{ filter: blocked, reason: "Blocked by #7" }] },
+  subscription: { ...subscription, filters: [blocked] },
+  lineage,
+};
+
+const decisionCases: ReadonlyArray<{
+  readonly name: string;
+  readonly facts: ItemFacts;
+  readonly conditionEntries: ReadonlyArray<WorkflowCatalogKey>;
+  readonly verdicts: ReadonlyArray<Verdict>;
+}> = [
+  {
+    name: "ready when its revision is open, unprocessed, and passes every filter",
+    facts,
+    conditionEntries: [],
+    verdicts: [Verdict.Ready({ admission, actedOn: false })],
+  },
+  {
+    name: "waiting with the failing filter's reason and when the item was read",
+    facts: { ...facts, stored: [waitingAdmission], subscriptions: [waitingAdmission.subscription] },
+    conditionEntries: [],
+    verdicts: [
+      Verdict.Waiting({ admission: waitingAdmission, reason: "Blocked by #7", readAtMillis: 5_000 }),
+    ],
+  },
+  {
+    name: "done when its Workflow processed the revision",
+    facts: { ...facts, view: viewOf({ [workflowId]: event.revision }) },
+    conditionEntries: [],
+    verdicts: [Verdict.Done({ admission, gate: CoordinationGate.Quiet() })],
+  },
+  {
+    name: "not matching when its Workflow is not enabled",
+    facts: { ...facts, enabled: new Set() },
+    conditionEntries: [],
+    verdicts: [Verdict.NotMatching({ admission })],
+  },
+  {
+    name: "ready from a held Condition state that a subscription addresses",
+    facts: { ...facts, stored: [], conditions: [event] },
+    conditionEntries: [event.entry],
+    verdicts: [
+      Verdict.Ready({ admission: { ...admission, lineage: admittedLineage(event) }, actedOn: false }),
+    ],
+  },
+];
+
+const changeToReady = "cogwork_trigger_observation_change_to_ready_duration";
+const changeToReadyCount = (snapshots: ReadonlyArray<Metric.Metric.Snapshot>) =>
+  snapshots
+    .flatMap((snapshot) => (snapshot.id === changeToReady && snapshot.type === "Histogram" ? [snapshot] : []))
+    .reduce((count, { state }) => count + state.count, 0);
+
+const countingReads = (base: CoordinationService, reads: Ref.Ref<number>, firstRead = Effect.void) =>
+  ({
+    ...base,
+    read: (ref) =>
+      Ref.updateAndGet(reads, (count) => count + 1).pipe(
+        Effect.tap((count) => (count === 1 ? firstRead : Effect.void)),
+        Effect.andThen(base.read(ref)),
+      ),
+  }) satisfies CoordinationService;
+
+layer(NodeServices.layer)((it) => {
+  for (const decision of decisionCases) {
+    it(`decides an item ${decision.name}`, () => {
+      const decided = decideItem(decision.facts, {
+        conditionEntries: new Set(decision.conditionEntries),
+        filterNames: new Map(),
+      });
+
+      assert.deepStrictEqual(decided.verdicts, decision.verdicts);
+    });
+  }
+
+  it.effect("does not decide an unchanged item again, nor read its Coordination view again", () =>
+    Effect.gen(function* () {
+      const store = yield* makeMemoryTriggerObservationStore;
+      yield* store.putAll([admission]);
+      const reads = yield* Ref.make(0);
+      const base = coordinationService(
+        store.processed,
+        yield* Ref.make(0),
+        yield* Ref.make<string | null>(null),
+      );
+      const { observation } = yield* makeWorkspaceObservation({
+        store,
+        coordination: countingReads(base, reads),
+      });
+      const revisionsOf = (ready: ReadonlyArray<TriggerAdmission>) =>
+        ready.map(({ event: { revision } }) => revision);
+
+      assert.deepStrictEqual(revisionsOf(yield* observation.eligible), [event.revision]);
+      yield* observation.queue;
+      assert.deepStrictEqual(revisionsOf(yield* observation.eligible), [event.revision]);
+
+      assert.strictEqual(yield* Ref.get(reads), 1);
+    }).pipe(Effect.scoped),
+  );
+
+  it.effect("decides an item once more after ten changes arrive while it is decided", () =>
+    Effect.gen(function* () {
+      const reads = yield* Ref.make(0);
+      const release = yield* Deferred.make<void>();
+      const base = coordinationService(
+        Effect.succeed([]),
+        yield* Ref.make(0),
+        yield* Ref.make<string | null>(null),
+      );
+      const { scripted } = yield* makeWorkspaceObservation({
+        document: yield* notBlockedLabelDocument(issueHasLabelKey),
+        source: github,
+        coordination: countingReads(base, reads, Deferred.await(release)),
+      });
+      const issue = labelledIssueEvent(WorkItemId.make("#1"), 1_500);
+      yield* scripted.emit(issue);
+      yield* TestClock.adjust("1 second");
+
+      yield* Effect.forEach(
+        Array.from({ length: 10 }, (_, index) => `Blocked by #${index + 10}`),
+        (reason) => scripted.emit({ ...issue, failureReasons: [{ filter: notBlockedKey, reason }] }),
+        { concurrency: 1, discard: true },
+      );
+      yield* TestClock.adjust("1 second");
+      yield* Deferred.succeed(release, undefined);
+      yield* TestClock.adjust("1 second");
+
+      assert.strictEqual(yield* Ref.get(reads), 2);
+    }).pipe(Effect.scoped),
+  );
+
+  it.effect("records a span for each decision and the time from a change to ready", () => {
+    const spans: Array<Tracer.NativeSpan> = [];
+    const tracer = Tracer.make({
+      span: (options) => {
+        const span = new Tracer.NativeSpan(options);
+        spans.push(span);
+        return span;
+      },
+    });
+    return Effect.gen(function* () {
+      const before = changeToReadyCount(yield* Metric.snapshot);
+      const { scripted } = yield* makeWorkspaceObservation({
+        document: yield* notBlockedLabelDocument(issueHasLabelKey),
+        source: github,
+      });
+      const issue = { ...labelledIssueEvent(WorkItemId.make("#1"), 1_500), passes: [notBlockedKey] };
+
+      yield* scripted.emit(issue);
+      yield* TestClock.adjust("1 second");
+      yield* scripted.emit({ ...issue, priority: "urgent" });
+      yield* TestClock.adjust("1 second");
+
+      assert.strictEqual(spans.filter(({ name }) => name === "TriggerObservation.decide").length, 2);
+      assert.strictEqual(changeToReadyCount(yield* Metric.snapshot) - before, 1);
+    }).pipe(Effect.withTracer(tracer), Effect.scoped);
+  });
+});

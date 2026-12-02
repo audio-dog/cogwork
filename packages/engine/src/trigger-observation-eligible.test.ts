@@ -270,18 +270,6 @@ describe("TriggerObservation", () => {
     }).pipe(Effect.scoped),
   );
 
-  it.effect("reads the queue without completing a disabled sibling", () =>
-    Effect.gen(function* () {
-      const { observation, store } = yield* observeDisabledSibling();
-
-      assert.deepStrictEqual(
-        (yield* observation.queue).queued.map(({ workflow }) => workflow),
-        [workflowId],
-      );
-      assert.strictEqual((yield* store.admissions).length, 2);
-    }).pipe(Effect.scoped),
-  );
-
   it.effect("wakes one round when a pull request event starts after a stuck attempt", () =>
     Effect.gen(function* () {
       const pullRequest = { _tag: "PullRequest", workspace: selectedWorkspaceId, number: 7 } as const;

@@ -19,6 +19,7 @@ import {
   makeWorkspaceObservation,
   notBlockedKey,
   notBlockedLabelDocument,
+  runEndedOn,
   selectedDocument,
   selectedIssueId,
   selectedWorkspaceId,
@@ -147,7 +148,10 @@ layer(NodeServices.layer)((it) => {
         ...selectedDocument,
         triggers: [labelTrigger("first"), labelTrigger("second")],
       });
-      const { observation, scripted, store } = yield* makeWorkspaceObservation({ document, source: github });
+      const { observation, scripted, store, bus } = yield* makeWorkspaceObservation({
+        document,
+        source: github,
+      });
       const labelled = (label: string, atMillis: number) => ({
         ...labelledIssueEvent(selectedIssueId, atMillis),
         revision: `label:${label}:${atMillis}`,
@@ -160,6 +164,8 @@ layer(NodeServices.layer)((it) => {
       if (older === undefined) return assert.fail("expected the older condition to be offered");
 
       yield* store.complete(older, "acted");
+      yield* bus.publishRun(runEndedOn(older));
+      yield* TestClock.adjust("1 second");
 
       assert.deepStrictEqual(
         (yield* observation.eligible).map(({ event }) => event.revision),

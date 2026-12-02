@@ -1,14 +1,15 @@
 import { keyOf, type WorkflowCatalogKey } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
 import { Coordination, type CoordinationView } from "./coordination";
-import { admittedLineage, lineageActed, type TriggerAdmission } from "./trigger-observation-admission";
+import { lineageActed, type TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
-import { addressedSubscriptions, fingerprintOf } from "./trigger-observation-subscriptions";
+import { addressedSubscriptions } from "./trigger-observation-subscriptions";
 import type { TriggerEvent, TriggerSubscription } from "./trigger-source";
 import { operationKeyOf } from "./workflow-run-admission";
 
@@ -26,12 +27,11 @@ const conditionIdentity = (event: TriggerEvent) =>
   );
 
 interface HeldConditions {
-  readonly events: ReadonlyMap<string, TriggerEvent>;
+  readonly items: ReadonlyMap<string, ReadonlyMap<string, TriggerEvent>>;
   readonly settled: ReadonlyMap<string, string>;
-  readonly fingerprint: string;
 }
 
-interface ConditionDecision {
+export interface ConditionDecision {
   readonly event: TriggerEvent;
   readonly addressed: ReadonlyArray<TriggerSubscription>;
   readonly unprocessed: ReadonlyArray<TriggerSubscription>;
@@ -40,7 +40,21 @@ interface ConditionDecision {
 const without = <A>(entries: ReadonlyMap<string, A>, identity: string) =>
   new Map([...entries].filter(([key]) => key !== identity));
 
-const decisionOf = (
+const heldEvent = (current: HeldConditions, event: TriggerEvent) =>
+  current.items.get(keyOf(event.key))?.get(conditionIdentity(event));
+
+const withEvent = (items: HeldConditions["items"], event: TriggerEvent) => {
+  const item = keyOf(event.key);
+  return new Map(items).set(item, new Map(items.get(item)).set(conditionIdentity(event), event));
+};
+
+const withoutEvent = (items: HeldConditions["items"], event: TriggerEvent) => {
+  const item = keyOf(event.key);
+  const remaining = without(items.get(item) ?? new Map<string, TriggerEvent>(), conditionIdentity(event));
+  return remaining.size === 0 ? without(items, item) : new Map(items).set(item, remaining);
+};
+
+export const decisionOf = (
   subscriptions: ReadonlyArray<TriggerSubscription>,
   event: TriggerEvent,
   view: CoordinationView,
@@ -55,74 +69,67 @@ const decisionOf = (
 };
 
 const settleDecision = (current: HeldConditions, { event, addressed, unprocessed }: ConditionDecision) => {
-  const identity = conditionIdentity(event);
-  const isStillHeld = current.events.get(identity)?.revision === event.revision;
+  const isStillHeld = heldEvent(current, event)?.revision === event.revision;
   if (!isStillHeld || unprocessed.length > 0) return current;
-  const events = without(current.events, identity);
-  if (addressed.length === 0) return { ...current, events };
-  return { ...current, events, settled: new Map(current.settled).set(identity, event.revision) };
+  const items = withoutEvent(current.items, event);
+  if (addressed.length === 0) return { ...current, items };
+  return { items, settled: new Map(current.settled).set(conditionIdentity(event), event.revision) };
 };
 
 export const isConditionMatchRow =
   (conditionEntries: ReadonlySet<WorkflowCatalogKey>) => (admission: TriggerAdmission) =>
     conditionEntries.has(admission.event.entry) && !lineageActed(admission);
 
-export const make = Effect.gen(function* () {
-  const coordination = yield* Coordination;
-  const held = yield* Ref.make<HeldConditions>({ events: new Map(), settled: new Map(), fingerprint: "" });
+export const make = (changed: (item: string) => Effect.Effect<void>) =>
+  Effect.gen(function* () {
+    const held = yield* Ref.make<HeldConditions>({ items: new Map(), settled: new Map() });
 
-  const holdsRevision = (event: TriggerEvent) =>
-    Effect.map(Ref.get(held), ({ events, settled }) => {
-      const identity = conditionIdentity(event);
-      return events.get(identity)?.revision === event.revision || settled.get(identity) === event.revision;
-    });
+    const signalWhen = (event: TriggerEvent) => (isChanged: boolean) =>
+      isChanged ? changed(keyOf(event.key)) : Effect.void;
 
-  const replace = (event: TriggerEvent) =>
-    Ref.update(held, (current) => {
-      const identity = conditionIdentity(event);
-      if (current.settled.get(identity) === event.revision) return current;
-      return {
-        ...current,
-        events: new Map(current.events).set(identity, event),
-        settled: without(current.settled, identity),
-      };
-    });
+    const holdsRevision = (event: TriggerEvent) =>
+      Effect.map(
+        Ref.get(held),
+        (current) =>
+          heldEvent(current, event)?.revision === event.revision ||
+          current.settled.get(conditionIdentity(event)) === event.revision,
+      );
 
-  const forget = (event: TriggerEvent) =>
-    Ref.update(held, (current) => {
-      const identity = conditionIdentity(event);
-      return {
-        ...current,
-        events: without(current.events, identity),
-        settled: without(current.settled, identity),
-      };
-    });
+    const replace = (event: TriggerEvent) =>
+      Ref.modify(held, (current) => {
+        const identity = conditionIdentity(event);
+        const isUnchanged =
+          current.settled.get(identity) === event.revision || Equal.equals(heldEvent(current, event), event);
+        if (isUnchanged) return [false, current] as const;
+        return [
+          true,
+          { items: withEvent(current.items, event), settled: without(current.settled, identity) },
+        ] as const;
+      }).pipe(Effect.flatMap(signalWhen(event)));
 
-  const matches = Effect.fn("TriggerObservation.conditionMatches")(function* (
-    subscriptions: ReadonlyArray<TriggerSubscription>,
-  ) {
-    const fingerprint = fingerprintOf(subscriptions);
-    const { events } = yield* Ref.updateAndGet(held, (current) =>
-      current.fingerprint === fingerprint ? current : { ...current, settled: new Map(), fingerprint },
-    );
-    const decisions = yield* Effect.forEach(
-      events.values(),
-      (event) => Effect.map(coordination.read(event.key), (view) => decisionOf(subscriptions, event, view)),
-      { concurrency: 1 },
-    );
-    yield* Ref.update(held, (current) => decisions.reduce(settleDecision, current));
-    return decisions.flatMap(({ event, unprocessed }) =>
-      unprocessed.map(
-        (subscription) =>
-          ({ event, subscription, lineage: admittedLineage(event) }) satisfies TriggerAdmission,
-      ),
-    );
+    const forget = (event: TriggerEvent) =>
+      Ref.modify(held, (current) => [
+        heldEvent(current, event) !== undefined,
+        {
+          items: withoutEvent(current.items, event),
+          settled: without(current.settled, conditionIdentity(event)),
+        },
+      ]).pipe(Effect.flatMap(signalWhen(event)));
+
+    return {
+      holdsRevision,
+      replace,
+      forget,
+      heldOf: (item: string) =>
+        Effect.map(Ref.get(held), ({ items }) => [...(items.get(item)?.values() ?? [])]),
+      items: Effect.map(Ref.get(held), ({ items }) => [...items.keys()]),
+      clearSettled: Ref.update(held, (current) => ({ ...current, settled: new Map() })),
+      settle: (decisions: ReadonlyArray<ConditionDecision>) =>
+        Ref.update(held, (current) => decisions.reduce(settleDecision, current)),
+    };
   });
 
-  return { holdsRevision, replace, forget, matches };
-});
-
-export type ConditionState = Effect.Success<typeof make>;
+export type ConditionState = Effect.Success<ReturnType<typeof make>>;
 
 export const withdrawUnclaimedRows = Effect.fn("TriggerObservation.withdrawUnclaimedRows")(function* (
   conditionEntries: ReadonlySet<WorkflowCatalogKey>,

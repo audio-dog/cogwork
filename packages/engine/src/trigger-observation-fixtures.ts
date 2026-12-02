@@ -1,8 +1,11 @@
 import {
+  HarnessName,
   IssueTrackerType,
   keyOf,
   LineageId,
   localOwnerId,
+  RunId,
+  type RunSummary,
   WorkflowCatalogKey,
   WorkflowDocument,
   WorkflowId,
@@ -32,7 +35,7 @@ import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projec
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { makeScriptedSource } from "./scripted-source";
 import { make } from "./trigger-observation";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import { runWorkItemOf, runWorkspaceOf, type TriggerAdmission } from "./trigger-observation-admission";
 import { layer as assigneeGateLayer } from "./trigger-observation-assignees";
 import {
   makeMemoryTriggerObservationStore,
@@ -238,9 +241,26 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
     );
     yield* Effect.yieldNow;
     yield* observation.refresh;
-    return { observation, scripted, assigneeReads, observed, coordination, store, current };
+    return { observation, scripted, assigneeReads, observed, coordination, store, current, bus };
   },
 );
+
+export const runEndedOn = (admission: TriggerAdmission) =>
+  ({
+    id: RunId.make("run-ended"),
+    workspace: runWorkspaceOf(admission),
+    workItem: runWorkItemOf(admission),
+    operation: admission.subscription.operation,
+    harness: HarnessName.make("codex"),
+    branch: null,
+    session: null,
+    usage: null,
+    status: "succeeded",
+    startedAtMillis: 0,
+    endedAtMillis: 1,
+    eventCount: 0,
+    eventsPrunedAtMillis: null,
+  }) satisfies RunSummary;
 
 export const observeLineage = Effect.fn("TriggerObservationTest.observeLineage")(function* (
   cause: TriggerEvent["cause"],
