@@ -1,0 +1,19 @@
+packages/engine/src/trigger-observation.ts
+  s_6bdb4e1d35f36b::t_9da6c8d304e865 47-48,62,65-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "81e5c9dcc38fe1c61ad9e9a55b53f3168728a76a",
+  "prompts": {},
+  "sessions": {
+    "s_6bdb4e1d35f36b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6c8482f2-0784-471f-849c-9db8edc14ec0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
