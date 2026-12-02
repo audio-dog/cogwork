@@ -52,6 +52,7 @@ import { defaultCodexModel } from "./models.generated";
 const name = HarnessName.make("codex");
 const freshSession = SessionId.make("session-codex-fresh");
 const resumedSession = SessionId.make("session-codex-resumed");
+const resumedThread = "fake-thread-1";
 const runId = RunId.make("run-codex-test");
 const workItemId = WorkItemId.make("#150");
 // The runner's own default: the live probe runs against the real backend, and the stale
@@ -69,7 +70,7 @@ const instructions = [
 
 const sessionStore: SessionStore.SessionStoreService = {
   persistence: memoryPersistence(),
-  resumeHandle: (session) => Effect.succeed(session === resumedSession ? "thread-123" : null),
+  resumeHandle: (session) => Effect.succeed(session === resumedSession ? resumedThread : null),
   mint: () => Effect.die(new Error("unexpected mint")),
 };
 
@@ -241,14 +242,14 @@ const runner = (options: Partial<CodexRunnerOptions> = {}) =>
     ...options,
   });
 
-const createSandbox = () =>
-  Effect.acquireRelease(
-    Effect.promise(() => localProcessSandbox({}).create({})),
-    (sandbox) => Effect.promise(() => sandbox.destroy()),
-  );
+const openSandbox = () => Effect.promise(() => localProcessSandbox({}).create({}));
+
+const destroySandbox = (sandbox: SandboxHandle) => Effect.promise(() => sandbox.destroy());
+
+const createSandbox = () => Effect.acquireRelease(openSandbox(), destroySandbox);
 
 const ensureSuccess = (result: Awaited<ReturnType<SandboxHandle["process"]["exec"]>>) => {
-  if (result.exitCode === 0) return Effect.succeed(result);
+  if (result.exitCode === 0) return Effect.void;
   return Effect.die(new Error(`${result.stderr}\n${result.stdout}`));
 };
 
@@ -390,6 +391,7 @@ export {
   name,
   projectedMcpName,
   resumedSession,
+  resumedThread,
   runId,
   runInRepository,
   runner,

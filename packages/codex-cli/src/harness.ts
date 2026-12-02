@@ -16,6 +16,7 @@ import {
 import { BRIDGED_MCP_SERVER_NAME, type SandboxHandle } from "@tanstack/ai-sandbox";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 
@@ -103,10 +104,11 @@ const commandFailure = (result: CodexCommandResult, classify: (message: string) 
   return classify(`${result.stderr}\n${result.stdout}`);
 };
 
-const requireCommandSuccess = (
-  result: CodexCommandResult,
-  classify: (message: string) => Harness.HarnessError,
-) => (result.exitCode === 0 ? Effect.succeed(result) : Effect.fail(commandFailure(result, classify)));
+const requireCommandSuccess = (classify: (message: string) => Harness.HarnessError) =>
+  Effect.filterOrFail<CodexCommandResult, Harness.HarnessError>(
+    (result) => result.exitCode === 0,
+    (result) => commandFailure(result, classify),
+  );
 
 const readinessTimeout = (subject: string) =>
   harnessError(
@@ -136,24 +138,21 @@ const codexPreflight = Effect.fn("CodexRunner.preflight")((executable: string) =
     (sandbox) =>
       Effect.gen(function* () {
         const version = yield* codexCommand(sandbox, executable, "--version").pipe(
-          Effect.flatMap((result) => requireCommandSuccess(result, launchError)),
+          requireCommandSuccess(launchError),
         );
-        yield* codexCommand(sandbox, executable, "login status").pipe(
-          Effect.flatMap((result) => requireCommandSuccess(result, credentialError)),
-        );
+        yield* codexCommand(sandbox, executable, "login status").pipe(requireCommandSuccess(credentialError));
         return version.stdout.trim() || version.stderr.trim();
       }),
   ).pipe(Effect.mapError(addRemediation)),
 );
 
-const parseCodexVersion = (version: string) => {
-  const match = version.match(/\b(\d+)\.(\d+)\.(\d+)\b/);
-  if (!match) return null;
-  return {
-    value: match[0],
-    parts: [Number(match[1]), Number(match[2]), Number(match[3])] as const,
-  };
-};
+const parseCodexVersion = (version: string) =>
+  Option.fromNullishOr(version.match(/\b(\d+)\.(\d+)\.(\d+)\b/)).pipe(
+    Option.map((match) => ({
+      value: match[0],
+      parts: [Number(match[1]), Number(match[2]), Number(match[3])] as const,
+    })),
+  );
 
 interface CodexReadinessDiagnosticInput {
   readonly compatible: boolean;
@@ -205,9 +204,9 @@ const codexReadiness = (executable: string) =>
         }) satisfies Harness.HarnessReadiness,
       onSuccess: (version) => {
         const installedVersion = parseCodexVersion(version);
-        const compatible =
-          installedVersion !== null &&
-          HarnessBridge.versionAtLeast(installedVersion.parts, minimumCodexVersion);
+        const compatible = Option.exists(installedVersion, ({ parts }) =>
+          HarnessBridge.versionAtLeast(parts, minimumCodexVersion),
+        );
         return {
           operational: { status: "ready", retryable: false, diagnostic: "Codex is ready" },
           installation: { status: "installed", version: version || null },
@@ -222,7 +221,7 @@ const codexReadiness = (executable: string) =>
           },
           diagnostics: codexReadinessDiagnostics({
             compatible,
-            installedVersion: installedVersion?.value ?? null,
+            installedVersion: Option.getOrNull(Option.map(installedVersion, ({ value }) => value)),
             version,
           }),
         } satisfies Harness.HarnessReadiness;
@@ -263,8 +262,10 @@ const tomlString = (value: string) =>
 // stay inside it; refuse anything else rather than launch misconfigured.
 const codexConfigKeySafe = /^[A-Za-z0-9_-]+$/;
 
+type CodexConfigEntries = ReadonlyArray<readonly [string, string]>;
+
 interface CodexMcpProjection {
-  readonly config: Record<string, string>;
+  readonly config: CodexConfigEntries;
   readonly env: Record<string, string>;
 }
 
@@ -273,33 +274,33 @@ interface CodexMcpProjection {
 // variable NAME; the resolved bearer value travels in the child environment alone —
 // never in argv and never in a file under the prepared Worktree. Codex prepends
 // "Bearer " itself, so the variable holds the raw token.
+const codexMcpServerProjection = (server: ExternalHarnessRuntime.ExternalHarnessMcpServer) => {
+  if (!codexConfigKeySafe.test(server.name)) {
+    throw new Error(`MCP server name is not a safe Codex config key: ${server.name}`);
+  }
+  return {
+    config: [
+      [`mcp_servers.${server.name}.url`, tomlString(server.endpoint)] as const,
+      ...(server.bearer === null
+        ? []
+        : [
+            [
+              `mcp_servers.${server.name}.bearer_token_env_var`,
+              tomlString(server.bearerEnvironmentName),
+            ] as const,
+          ]),
+    ],
+    env:
+      server.bearer === null ? [] : [[server.bearerEnvironmentName, Redacted.value(server.bearer)] as const],
+  };
+};
+
 const codexMcpProjection = (
   servers: ReadonlyArray<ExternalHarnessRuntime.ExternalHarnessMcpServer>,
 ): CodexMcpProjection => {
-  const projected = servers.map((server) => {
-    if (!codexConfigKeySafe.test(server.name)) {
-      throw new Error(`MCP server name is not a safe Codex config key: ${server.name}`);
-    }
-    return {
-      config: [
-        [`mcp_servers.${server.name}.url`, tomlString(server.endpoint)] as const,
-        ...(server.bearer === null
-          ? []
-          : [
-              [
-                `mcp_servers.${server.name}.bearer_token_env_var`,
-                tomlString(server.bearerEnvironmentName),
-              ] as const,
-            ]),
-      ],
-      env:
-        server.bearer === null
-          ? []
-          : [[server.bearerEnvironmentName, Redacted.value(server.bearer)] as const],
-    };
-  });
+  const projected = servers.map(codexMcpServerProjection);
   return {
-    config: Object.fromEntries(projected.flatMap(({ config }) => config)),
+    config: projected.flatMap(({ config }) => config),
     env: Object.fromEntries(projected.flatMap(({ env }) => env)),
   };
 };
@@ -322,11 +323,11 @@ const bridgedToolTimeouts = [
 
 const bridgedToolTimeout = (
   request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest,
-): NonNullable<CodexTextConfig["config"]> => {
+): CodexConfigEntries => {
   const rule = bridgedToolTimeouts.find(({ applies }) => applies(request));
-  if (rule === undefined) return {};
+  if (rule === undefined) return [];
   const seconds = Duration.toSeconds(rule.timeout(request));
-  return { [`mcp_servers.${BRIDGED_MCP_SERVER_NAME}.tool_timeout_sec`]: String(seconds) };
+  return [[`mcp_servers.${BRIDGED_MCP_SERVER_NAME}.tool_timeout_sec`, String(seconds)]];
 };
 
 const nonEmptyRecord = <Value>(record: Readonly<Record<string, Value>>) =>
@@ -370,7 +371,7 @@ const codexDescriptor = (
         codexExecutable: executable,
         networkAccessEnabled: request.access.allowedDomains.length > 0,
         additionalDirectories: request.writablePaths.length > 0 ? [...request.writablePaths] : undefined,
-        config: nonEmptyRecord({ ...mcp.config, ...bridgedToolTimeout(request) }),
+        config: nonEmptyRecord(Object.fromEntries([...mcp.config, ...bridgedToolTimeout(request)])),
         env: nonEmptyRecord(mcp.env),
       });
     },
