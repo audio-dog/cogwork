@@ -17,7 +17,7 @@ import * as Predicate from "effect/Predicate";
 import * as Stream from "effect/Stream";
 import * as Struct from "effect/Struct";
 
-import { externalHarnessRunner } from "./external-harness-runtime";
+import { type ExternalHarnessDescriptor, externalHarnessRunner } from "./external-harness-runtime";
 import {
   ControlledAdapter,
   type ControlledOptions,
@@ -44,6 +44,14 @@ const subagent = (subagentName: string, modelLevel: ModelLevel) =>
     tools: [],
     modelLevel,
     prompt: `You are the ${subagentName}.`,
+  });
+
+const setProcessCacheHome = (value: Option.Option<string>) =>
+  Effect.sync(() => {
+    Option.match(value, {
+      onNone: () => Reflect.deleteProperty(process.env, "XDG_CACHE_HOME"),
+      onSome: (path) => Reflect.set(process.env, "XDG_CACHE_HOME", path),
+    });
   });
 
 describe("external Harness runtime", { timeout: 30_000 }, () => {
@@ -236,8 +244,7 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
           const secret = "anthropic-test-key-secret";
           const probe = new ControlledProbe();
           const harness = makeHarness(
-            {
-              ...descriptor([], probe),
+            Struct.assign(descriptor([], probe), {
               declaredMembers: ["Subagents"],
               makeAdapter: ({ request: resolved }) => {
                 const turn = (options: TextOptions<ControlledOptions>) => {
@@ -248,7 +255,10 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
                 };
                 return new ControlledAdapter((options) => toAsyncIterable(turn(options)), probe);
               },
-            },
+            } satisfies Pick<
+              ExternalHarnessDescriptor<ControlledAdapter>,
+              "declaredMembers" | "makeAdapter"
+            >),
             { authentication: Effect.succeed({ mode: "host", secrets: createSecrets({ KEY: secret }) }) },
           );
 
@@ -289,7 +299,7 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
       () =>
         Effect.acquireUseRelease(
           Config.option(Config.String("XDG_CACHE_HOME")).pipe(
-            Effect.tap(() => Effect.sync(() => Reflect.set(process.env, "XDG_CACHE_HOME", "/host/cache"))),
+            Effect.tap(() => setProcessCacheHome(Option.some("/host/cache"))),
           ),
           () =>
             Effect.gen(function* () {
@@ -330,13 +340,7 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
               assert.isFalse(yield* fs.exists(first));
               assert.isFalse(yield* fs.exists(second));
             }),
-          (host) =>
-            Effect.sync(() =>
-              Option.match(host, {
-                onNone: () => Reflect.deleteProperty(process.env, "XDG_CACHE_HOME"),
-                onSome: (value) => Reflect.set(process.env, "XDG_CACHE_HOME", value),
-              }),
-            ),
+          setProcessCacheHome,
         ),
     );
 

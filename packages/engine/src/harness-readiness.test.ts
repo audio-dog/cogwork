@@ -94,9 +94,22 @@ const runner = (probe: ReadinessProbeService): HarnessRunner => ({
 const controlStoreLayer = Layer.mock(ControlStore, {
   health: "available" as const,
   seed: defaultControlStore,
-  picture: Effect.succeed(defaultControlStore),
+  picture: Effect.sync(() => defaultControlStore),
   withWrite: <A, E, R>(effect: Effect.Effect<A, E, R>) => effect,
 });
+
+const readinessCacheLayer = () =>
+  harnessReadinessLayer.pipe(
+    Layer.provide(
+      Layer.effect(
+        Harness,
+        Effect.map(ReadinessProbe, (service) => makeHarness([runner(service)])),
+      ),
+    ),
+    Layer.provide(Layer.mergeAll(harnessProbeTestLayer(), engineTestLayer(), controlStoreLayer)),
+    Layer.provideMerge(readinessProbeLayer),
+    Layer.provideMerge(DaemonEventBus.layer),
+  );
 
 describe("HarnessReadinessCache", () => {
   it.effect("serves an immediate unknown snapshot while the boot probe runs, then publishes it", () =>
@@ -133,20 +146,6 @@ describe("HarnessReadinessCache", () => {
       ]);
       assert.strictEqual(credentialEvent.readiness.checkedAtMillis, event.readiness.checkedAtMillis);
       assert.strictEqual(yield* Ref.get(probe.calls), 2);
-    }).pipe(
-      Effect.provide(
-        harnessReadinessLayer.pipe(
-          Layer.provide(
-            Layer.effect(
-              Harness,
-              Effect.map(ReadinessProbe, (service) => makeHarness([runner(service)])),
-            ),
-          ),
-          Layer.provide(Layer.mergeAll(harnessProbeTestLayer(), engineTestLayer(), controlStoreLayer)),
-          Layer.provideMerge(readinessProbeLayer),
-          Layer.provideMerge(DaemonEventBus.layer),
-        ),
-      ),
-    ),
+    }).pipe(Effect.provide(readinessCacheLayer())),
   );
 });

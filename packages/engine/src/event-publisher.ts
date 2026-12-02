@@ -64,19 +64,27 @@ const contributionSettingExists = (
   return contributionSettingExistsInWorkspace(registry, row);
 };
 
+const diagnosedContributionSetting = (
+  controlStore: ControlStorePicture,
+  registry: RegistryState,
+  stored: ControlStorePicture["contributionSettings"][number],
+) => {
+  const row = withoutContributionDiagnostic(stored);
+  if (contributionSettingExists(controlStore, registry, row)) return row;
+  return {
+    ...row,
+    diagnostic: ContributionSettingDiagnostic.make({
+      source: "Control store",
+      detail: `No loaded MCP server has identity ${row.contribution.id}. The setting remains stored and will apply if the contribution returns.`,
+    }),
+  };
+};
+
 export const controlStoreWithDiagnostics = (controlStore: ControlStorePicture, registry: RegistryState) => {
   const contributionSettings: ControlStorePicture["contributionSettings"] =
-    controlStore.contributionSettings.map((stored) => {
-      const row = withoutContributionDiagnostic(stored);
-      if (contributionSettingExists(controlStore, registry, row)) return row;
-      return {
-        ...row,
-        diagnostic: ContributionSettingDiagnostic.make({
-          source: "Control store",
-          detail: `No loaded MCP server has identity ${row.contribution.id}. The setting remains stored and will apply if the contribution returns.`,
-        }),
-      };
-    });
+    controlStore.contributionSettings.map((stored) =>
+      diagnosedContributionSetting(controlStore, registry, stored),
+    );
   return {
     ...controlStore,
     contributionSettings,
@@ -96,12 +104,11 @@ export const readyToMergeEvents = (view: ReadyToMergeView) =>
   );
 
 const removedItems = (previous: ReadyToMergeView, current: ReadyToMergeView) =>
-  [...previous].flatMap(([workspace, items]) => {
-    const kept = new Set(current.get(workspace)?.map(({ id }) => id));
-    return items
-      .filter(({ id }) => !kept.has(id))
-      .map(({ id }) => DaemonEventInput.ItemRemoved({ workspace, id }));
-  });
+  [...previous].flatMap(([workspace, items]) =>
+    items
+      .filter(({ id }) => !current.get(workspace)?.some((kept) => kept.id === id))
+      .map(({ id }) => DaemonEventInput.ItemRemoved({ workspace, id })),
+  );
 
 const sameQueue = Schema.toEquivalence(SchedulerQueue);
 
