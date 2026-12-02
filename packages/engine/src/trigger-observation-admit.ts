@@ -8,6 +8,7 @@ import { sourceFailure } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
 import { AssigneeGate } from "./trigger-observation-assignees";
+import type { ConditionState } from "./trigger-observation-condition-state";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import {
   addressedSubscriptions,
@@ -49,6 +50,7 @@ export const make = (
   sources: ReadonlyArray<TriggerSource>,
   conditionEntries: ReadonlySet<WorkflowCatalogKey>,
   changes: PubSub.PubSub<TriggerAdmission>,
+  conditionState: ConditionState,
 ) =>
   Effect.gen(function* () {
     const workflows = yield* Workflows;
@@ -66,26 +68,31 @@ export const make = (
       );
     });
 
-    const conditionsAddressedBy = (subscriptions: ReadonlyArray<TriggerSubscription>, event: TriggerEvent) =>
-      addressedSubscriptions(subscriptions, event).filter(({ entry }) => conditionEntries.has(entry));
+    const publish = (admissions: ReadonlyArray<TriggerAdmission>) =>
+      Effect.forEach(admissions, (admission) => PubSub.publish(changes, admission), {
+        concurrency: 1,
+        discard: true,
+      });
 
-    const admit = Effect.fn("TriggerObservation.admit")(function* (
-      source: TriggerSource,
-      subscriptions: ReadonlyArray<TriggerSubscription>,
+    const observeCondition = Effect.fn("TriggerObservation.observeCondition")(function* (
+      addressed: ReadonlyArray<TriggerSubscription>,
       event: TriggerEvent,
     ) {
-      const passesGate = yield* passesAssigneeGate(event).pipe(
-        Effect.mapError((error) => sourceFailure(source.id, error)),
-      );
-      if (!passesGate) return;
-      const current = new Set(
-        sourceSubscriptions(source, yield* publishedSubscriptions()).map(subscriptionIdentity),
-      );
-      const active = subscriptions.filter((subscription) => current.has(subscriptionIdentity(subscription)));
-      if (active.length === 0) return;
+      if (addressed.length === 0) return;
+      if (yield* conditionState.holdsRevision(event)) return yield* conditionState.replace(event);
+      const outcome = yield* coordination.observe(event.key, event.revision, event.cause);
+      yield* conditionState.replace(event);
+      if (outcome === "redelivered") return;
+      yield* publish(admissionsOf(matchTriggerEvent(addressed, event), event));
+    });
+
+    const admitOccurrence = Effect.fn("TriggerObservation.admitOccurrence")(function* (
+      source: TriggerSource,
+      active: ReadonlyArray<TriggerSubscription>,
+      event: TriggerEvent,
+    ) {
       const outcome = yield* coordination.observe(event.key, event.revision, event.cause);
       const redelivered = outcome === "redelivered";
-      if (redelivered) yield* store.refreshPending(admissionsOf(conditionsAddressedBy(active, event), event));
       const matching = matchTriggerEvent(active, event);
       if (matching.length === 0) return;
       const redeliveryView = redelivered ? yield* coordination.read(event.key) : null;
@@ -102,10 +109,26 @@ export const make = (
       yield* store.putAll(admissions);
       yield* source.acknowledge?.(event, matched) ?? Effect.void;
       if (redelivered) return;
-      yield* Effect.forEach(admissions, (admission) => PubSub.publish(changes, admission), {
-        concurrency: 1,
-        discard: true,
-      });
+      yield* publish(admissions);
+    });
+
+    const admit = Effect.fn("TriggerObservation.admit")(function* (
+      source: TriggerSource,
+      subscriptions: ReadonlyArray<TriggerSubscription>,
+      event: TriggerEvent,
+    ) {
+      const isCondition = conditionEntries.has(event.entry);
+      const passesGate = yield* passesAssigneeGate(event).pipe(
+        Effect.mapError((error) => sourceFailure(source.id, error)),
+      );
+      if (!passesGate) return yield* isCondition ? conditionState.forget(event) : Effect.void;
+      const current = new Set(
+        sourceSubscriptions(source, yield* publishedSubscriptions()).map(subscriptionIdentity),
+      );
+      const active = subscriptions.filter((subscription) => current.has(subscriptionIdentity(subscription)));
+      if (active.length === 0) return;
+      if (isCondition) return yield* observeCondition(addressedSubscriptions(active, event), event);
+      yield* admitOccurrence(source, active, event);
     });
 
     const recheck = Effect.fn("TriggerObservation.recheck")(function* (admission: TriggerAdmission) {
@@ -126,7 +149,7 @@ export const make = (
         );
     });
 
-    return { admit, recheck };
+    return { admit, recheck, publishedSubscriptions };
   });
 
 export type Admit = Effect.Success<ReturnType<typeof make>>["admit"];

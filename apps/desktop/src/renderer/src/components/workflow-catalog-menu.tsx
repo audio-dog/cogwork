@@ -27,6 +27,7 @@ import {
   DropdownMenuTrigger,
 } from "@cogwork/ui/components/dropdown-menu";
 import { Spinner } from "@cogwork/ui/components/spinner";
+import { useAtom } from "@effect/atom-react";
 import {
   RiCalendarScheduleLine,
   RiMicLine,
@@ -37,7 +38,8 @@ import {
 } from "@remixicon/react";
 import * as Data from "effect/Data";
 import * as Predicate from "effect/Predicate";
-import { type ComponentType, createContext, type ReactNode, use, useRef, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentType, createContext, type ReactNode, use, useId, useRef } from "react";
 
 import type { CatalogIcon } from "../features/workflow-catalog";
 
@@ -112,9 +114,12 @@ interface Listing {
 const listingKey = (entry: WorkflowCatalogEntry, parameter: WorkflowCatalogParameter) =>
   `${entry.key}/${parameter.id}`;
 
+const listingsAtom = Atom.family((_instance: string) => Atom.make<ReadonlyMap<string, Listing>>(new Map()));
+const catalogQueryAtom = Atom.family((_instance: string) => Atom.make(""));
+
 /** Keeps each parameter's last list where the menu that shows it unmounts on close. */
 const useListings = (listValues: ListValues) => {
-  const [listings, setListings] = useState<ReadonlyMap<string, Listing>>(new Map());
+  const [listings, setListings] = useAtom(listingsAtom(useId()));
   const latestRequest = useRef(new Map<string, number>());
   const settle = (key: string, request: number, next: (previous: Listing | undefined) => Listing) => {
     if (latestRequest.current.get(key) !== request) return;
@@ -202,7 +207,7 @@ function Provider({
   readonly onChoose: (choice: CatalogChoice) => void;
   readonly children: ReactNode;
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useAtom(catalogQueryAtom(useId()));
   const listings = useListings(listValues);
   const lastPick = useRef<CatalogChoice | null>(null);
   const choose = (choice: CatalogChoice) => {
@@ -449,7 +454,7 @@ export function ParameterMenu({
   readonly listValues: ListValues;
   readonly onChange: (value: string) => void;
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useAtom(catalogQueryAtom(useId()));
   const listings = useListings(listValues);
   const values = listings.valuesOf(entry, parameter, value ? [{ value, label: value }] : []);
   const needle = query.trim().toLowerCase();

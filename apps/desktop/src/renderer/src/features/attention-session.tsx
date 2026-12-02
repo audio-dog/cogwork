@@ -16,10 +16,12 @@ import {
   type WorkItemRef,
   WorkItemRef as WorkItemRefSchema,
 } from "@cogwork/contracts";
+import { useAtom } from "@effect/atom-react";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
+import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useId } from "react";
 
 import { Attention } from "../components/attention-board";
 import type { AttentionLayout } from "../components/attention-board-context";
@@ -376,6 +378,8 @@ const failureMessage = <E,>(error: E) => (error instanceof Error ? error.message
 const withNote = <Input extends object>(input: Input, note: string) =>
   note.trim() ? { ...input, note } : input;
 
+const attentionFailureAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+
 export function AttentionClientProvider({
   snapshot,
   client,
@@ -401,7 +405,7 @@ export function AttentionClientProvider({
   readonly onOpenNotificationSettings: () => void;
   readonly children: ReactNode;
 }) {
-  const [failure, setFailure] = useState<string | null>(null);
+  const [failure, setFailure] = useAtom(attentionFailureAtom(useId()));
   const execute = <A,>(request: () => Promise<A>) =>
     Effect.runPromise(
       Effect.tryPromise({ try: request, catch: failureMessage }).pipe(

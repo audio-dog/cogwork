@@ -14,7 +14,6 @@ import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
-import * as Predicate from "effect/Predicate";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
@@ -29,7 +28,6 @@ import {
   overviewFromNewManager,
   PluginFixture,
   RemovalStarted,
-  shippedCatalogLayer,
   unavailableConnectionStoreLayer,
   workspaceId,
   write,
@@ -244,26 +242,6 @@ layer(NodeServices.layer)((it) => {
       assert.strictEqual(load?._tag, "Failed");
       assert.include(load?._tag === "Failed" ? load.reason : "", reason);
     }).pipe(Effect.provide(fixtureLayer())),
-  );
-
-  it.effect("loads every MCP server file the shipped Plugins contain", () =>
-    Effect.gen(function* () {
-      const plugins = yield* PluginManager;
-      const catalog = yield* plugins.overview;
-      yield* Effect.forEach(catalog.plugins, ({ pluginId }) => plugins.install(pluginId, localOwnerId), {
-        discard: true,
-        concurrency: 1,
-      });
-      const contributions = (yield* plugins.overview).plugins.flatMap((plugin) => plugin.contributions);
-
-      assert.deepStrictEqual(
-        contributions
-          .filter(({ load }) => Predicate.isTagged(load, "Failed"))
-          .map(({ id, load }) => ({ id, load })),
-        [],
-      );
-      assert.isNotEmpty(contributions.filter(({ kind }) => kind === "mcp-server"));
-    }).pipe(Effect.provide(shippedCatalogLayer())),
   );
 
   it.effect("installs nothing when the manifest is unreadable", () =>

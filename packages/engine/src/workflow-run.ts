@@ -389,16 +389,16 @@ export const make = Effect.gen(function* () {
 
   const executeAdmission = (admission: TriggerAdmission, runStarted: Effect.Effect<void> = Effect.void) =>
     observationStore.admissions.pipe(
-      Effect.map(
-        (admissions) =>
-          admissions.find(
-            (candidate) =>
-              keyOf(candidate.event.key) === keyOf(admission.event.key) &&
-              candidate.event.revision === admission.event.revision &&
-              candidate.subscription.workflow === admission.subscription.workflow &&
-              candidate.subscription.trigger === admission.subscription.trigger,
-          ) ?? admission,
-      ),
+      Effect.map((admissions) => {
+        const stored = admissions.find(
+          (candidate) =>
+            keyOf(candidate.event.key) === keyOf(admission.event.key) &&
+            candidate.event.revision === admission.event.revision &&
+            candidate.subscription.workflow === admission.subscription.workflow &&
+            candidate.subscription.trigger === admission.subscription.trigger,
+        );
+        return stored === undefined ? admission : { ...stored, event: admission.event };
+      }),
       Effect.flatMap((current) =>
         Effect.reduce(
           Array.from({ length: maxLineageHops + 1 }),

@@ -44,15 +44,18 @@ const emptyOutput: AsyncIterable<string> = {
   }),
 };
 
+const advanceClockForever = (duration: Duration.Input) => TestClock.adjust(duration).pipe(Effect.forever);
+
 const advanceUntil = (deferred: Deferred.Deferred<void>, duration: Duration.Input) =>
-  Deferred.await(deferred).pipe(Effect.raceFirst(TestClock.adjust(duration).pipe(Effect.forever)));
+  Deferred.await(deferred).pipe(Effect.raceFirst(advanceClockForever(duration)));
 
 const yieldToHost = () => Effect.yieldNow.pipe(Effect.repeat({ times: 9 }));
 
+const advanceClockYieldingToHost = () =>
+  TestClock.adjust("10 millis").pipe(Effect.andThen(yieldToHost()), Effect.forever);
+
 const settleWhileAdvancingClock = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
-  effect.pipe(
-    Effect.raceFirst(TestClock.adjust("10 millis").pipe(Effect.andThen(yieldToHost()), Effect.forever)),
-  );
+  effect.pipe(Effect.raceFirst(advanceClockYieldingToHost()));
 
 const coalesceOutput = (output: AsyncIterable<string>) => ({
   [Symbol.asyncIterator]: () => {
@@ -61,9 +64,12 @@ const coalesceOutput = (output: AsyncIterable<string>) => ({
   },
 });
 
-const recordAfterProcessConsumerResumes = (calls: Queue.Queue<string>, command: string) => {
-  setImmediate(() => setImmediate(() => Queue.offerUnsafe(calls, command)));
-};
+const recordAfterProcessConsumerResumes =
+  (calls: Queue.Queue<string>, command: string) =>
+  <A>(result: A) => {
+    setImmediate(() => setImmediate(() => Queue.offerUnsafe(calls, command)));
+    return result;
+  };
 
 const takeAllCalls = (calls: Queue.Queue<string>) => yieldToHost().pipe(Effect.andThen(Queue.takeAll(calls)));
 
@@ -96,11 +102,10 @@ class HeldListCalls extends Context.Service<HeldListCalls, Queue.Queue<() => voi
   static readonly layer = Layer.effect(HeldListCalls, Queue.unbounded<() => void>());
 }
 
+const createLocalSandbox = () => Effect.promise(() => localProcessSandbox({}).create({}));
+
 const openSandbox = Effect.fn("file-diff-feed.test.openSandbox")(function* () {
-  const handle = yield* Effect.acquireRelease(
-    Effect.promise(() => localProcessSandbox({}).create({})),
-    (h) => Effect.promise(() => h.destroy()),
-  );
+  const handle = yield* Effect.acquireRelease(createLocalSandbox(), (h) => Effect.promise(() => h.destroy()));
   const sandbox: WorktreeSandbox = { handle, root: handle.id };
   const init = yield* Effect.promise(() =>
     handle.process.exec("git init -q && printf 'seed\\n' > seed.txt && git add -A && git commit -q -m init", {
@@ -113,21 +118,13 @@ const openSandbox = Effect.fn("file-diff-feed.test.openSandbox")(function* () {
 
 const withExecProbe = Effect.fn("file-diff-feed.test.withExecProbe")(function* (sandbox: WorktreeSandbox) {
   const calls = yield* ExecCalls;
-  const exec: WorktreeSandbox["handle"]["process"]["exec"] = (command, options) => {
-    return sandbox.handle.process.exec(command, options).then((result) => {
-      recordAfterProcessConsumerResumes(calls, command);
-      return result;
-    });
-  };
+  const exec: WorktreeSandbox["handle"]["process"]["exec"] = (command, options) =>
+    sandbox.handle.process.exec(command, options).then(recordAfterProcessConsumerResumes(calls, command));
   const spawn: WorktreeSandbox["handle"]["process"]["spawn"] = (command, options) =>
     sandbox.handle.process.spawn(command, options).then((process) => ({
       ...process,
       stdout: command.includes("--raw -z --patch") ? coalesceOutput(process.stdout) : process.stdout,
-      wait: () =>
-        process.wait().then((exitCode) => {
-          recordAfterProcessConsumerResumes(calls, command);
-          return exitCode;
-        }),
+      wait: () => process.wait().then(recordAfterProcessConsumerResumes(calls, command)),
     }));
   return {
     ...sandbox,
@@ -165,6 +162,14 @@ const settleDiff = Effect.fn("file-diff-feed.test.settleDiff")(function* (calls:
   if (Option.isNone(diffCommand)) return assert.fail("diff did not complete");
   return [ignoreCommand.value, diffCommand.value] as const;
 });
+
+const drainBlockedBatch = (sandbox: WorktreeSandbox, baseSha: string) =>
+  watchWorktreeDiffs(sandbox, baseSha).pipe(
+    Stream.runDrain,
+    Effect.provide(
+      finiteWatcherLayer([WatchEvent.Update({ path: "seed.txt" }), WatchEvent.Update({ path: "other.txt" })]),
+    ),
+  );
 
 const startBlockedBatch = Effect.fn("file-diff-feed.test.startBlockedBatch")(function* (
   exitOn: "SIGTERM" | "SIGKILL",
@@ -221,12 +226,7 @@ const startBlockedBatch = Effect.fn("file-diff-feed.test.startBlockedBatch")(fun
       process: { ...original.handle.process, spawn },
     },
   };
-  const events = [WatchEvent.Update({ path: "seed.txt" }), WatchEvent.Update({ path: "other.txt" })];
-  const fiber = yield* watchWorktreeDiffs(sandbox, baseSha).pipe(
-    Stream.runDrain,
-    Effect.provide(FileSystem.layerNoop({ watch: () => Stream.fromIterable(events) })),
-    Effect.forkChild,
-  );
+  const fiber = yield* drainBlockedBatch(sandbox, baseSha).pipe(Effect.forkChild);
   yield* Deferred.await(started);
   yield* Deferred.await(reading);
   return { fiber, terminated, killed };
@@ -248,15 +248,14 @@ const watcherFailure = () =>
 
 const deniedWatcherLayer = FileSystem.layerNoop({ watch: () => Stream.fail(watcherFailure()) });
 
-const awaitTestEffect = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
-  effect.pipe(
-    Effect.raceFirst(
-      TestClock.adjust("50 millis").pipe(
-        Effect.andThen(TestClock.withLive(Effect.sleep("1 millis"))),
-        Effect.forever,
-      ),
-    ),
+const advanceClockSleepingLive = () =>
+  TestClock.adjust("50 millis").pipe(
+    Effect.andThen(TestClock.withLive(Effect.sleep("1 millis"))),
+    Effect.forever,
   );
+
+const awaitTestEffect = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+  effect.pipe(Effect.raceFirst(advanceClockSleepingLive()));
 
 const deniedWatcherWithExecCalls = Layer.mergeAll(deniedWatcherLayer, ExecCalls.layer);
 

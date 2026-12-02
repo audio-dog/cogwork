@@ -22,13 +22,14 @@ import {
 import { SidebarGroupAction } from "@cogwork/ui/components/sidebar";
 import { Spinner } from "@cogwork/ui/components/spinner";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
-import { useAtomSet } from "@effect/atom-react";
+import { useAtom, useAtomSet } from "@effect/atom-react";
 import { RiAddLine, RiFolderOpenLine } from "@remixicon/react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Predicate from "effect/Predicate";
-import { type FormEvent, useRef, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type FormEvent, useId, useRef } from "react";
 
 import { registerWorkspaceAtom } from "../daemon/atoms";
 import { BoardResult, useBoard } from "../features/activity-session";
@@ -81,14 +82,21 @@ function LinearRegistrationFields() {
   );
 }
 
+const registerOpenAtom = Atom.family((_instance: string) => Atom.make(false));
+const registerCheckoutPathAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+const registerTrackerAtom = Atom.family((_instance: string) => Atom.make<WorkspaceTracker>("github"));
+const registerSubmittingAtom = Atom.family((_instance: string) => Atom.make(false));
+const registerRefusalAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+
 export function RegisterWorkspaceDialog() {
   const register = useAtomSet(registerWorkspaceAtom, { mode: "promiseExit" });
   const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
-  const [checkoutPath, setCheckoutPath] = useState<string | null>(null);
-  const [tracker, setTracker] = useState<WorkspaceTracker>("github");
-  const [submitting, setSubmitting] = useState(false);
-  const [refusal, setRefusal] = useState<string | null>(null);
+  const instance = useId();
+  const [open, setOpen] = useAtom(registerOpenAtom(instance));
+  const [checkoutPath, setCheckoutPath] = useAtom(registerCheckoutPathAtom(instance));
+  const [tracker, setTracker] = useAtom(registerTrackerAtom(instance));
+  const [submitting, setSubmitting] = useAtom(registerSubmittingAtom(instance));
+  const [refusal, setRefusal] = useAtom(registerRefusalAtom(instance));
   const openings = useRef(0);
   const connection = useTrackerConnection(tracker);
 

@@ -14,13 +14,13 @@ import {
   WorkspaceState,
   workspaceLabel,
 } from "@cogwork/contracts";
-import { useAtomRefresh, useAtomSet, useAtomSubscribe } from "@effect/atom-react";
+import { useAtomValue } from "@effect/atom-react";
 import * as Data from "effect/Data";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import type * as Atom from "effect/reactivity/Atom";
+import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
-import { createContext, type ReactNode, use, useCallback, useState } from "react";
+import { createContext, type ReactNode, use } from "react";
 
 import { daemonEventAtom } from "../daemon/atoms";
 import { recordDaemonEventsApplied } from "../daemon/process-health";
@@ -32,7 +32,7 @@ import {
   type RunPreviewState,
   withoutRunPreview,
 } from "./run-activity";
-import { type EnginePhase, enginePhase, useEngineStatus } from "./use-engine-status";
+import { type EnginePhase, enginePhase, engineStatusAtom } from "./use-engine-status";
 
 export type ActivityKind =
   | "item"
@@ -424,8 +424,8 @@ export const activityNow = (session: ActivitySession): NowState => ({
 
 type EventResult = typeof daemonEventAtom extends Atom.Atom<infer Value> ? Value : never;
 
-// One live wiring per provider mount. The cell is the provider's mutable scratch state, so
-// consecutive subscription callbacks compose synchronously between renders.
+// One live wiring per atom build. The cell is the atom's mutable scratch state, so consecutive
+// subscription callbacks compose synchronously.
 interface SessionCell {
   session: ActivitySession;
   lastResult: EventResult | null;
@@ -441,12 +441,6 @@ const makeSessionCell = (): SessionCell => ({
 });
 
 type Publish = (next: ActivitySession) => void;
-
-const publishSession = (cell: SessionCell, setSession: Publish, next: ActivitySession) => {
-  if (next === cell.session) return;
-  cell.session = next;
-  setSession(next);
-};
 
 const resetDaemonFolds = (
   cell: SessionCell,
@@ -511,33 +505,31 @@ const pumpDaemonResult = (
 // daemon event atom. A test renders this context with a literal session instead.
 export const ActivitySessionContext = createContext<ActivitySession | null>(null);
 
-export function ActivitySessionProvider({
-  children,
-  clock = Date.now,
-}: {
-  readonly children: ReactNode;
-  readonly clock?: () => number;
-}) {
-  const [cell] = useState(makeSessionCell);
-  const [session, setSession] = useState(cell.session);
-  const publish = useCallback<Publish>((next) => publishSession(cell, setSession, next), [cell]);
-  const record = useCallback(
-    (result: EventResult) => recordDaemonResult(cell, publish, result, clock),
-    [cell, publish, clock],
-  );
-  const pull = useAtomSet(daemonEventAtom);
-  const resubscribe = useAtomRefresh(daemonEventAtom);
-  const pump = useCallback(
-    (current: EventResult) => pumpDaemonResult(cell, current, pull, resubscribe),
-    [cell, pull, resubscribe],
-  );
-  useAtomSubscribe(daemonEventAtom, record, { immediate: true });
-  useAtomSubscribe(daemonEventAtom, pump, { immediate: true });
-  // Engine transitions fold during render: a status change re-renders via useEngineStatus's store
-  // read, updateLifecycle returns the identical session when the phase is unchanged, and publish
-  // skips identical sessions — so this cannot loop.
-  const { status } = useEngineStatus();
-  recordEngineStatus(cell, publish, status, clock);
+const watchActivitySession = (get: Atom.AtomContext) => {
+  const cell = makeSessionCell();
+  const publish: Publish = (next) => {
+    if (next === cell.session) return;
+    cell.session = next;
+    get.setSelf(next);
+  };
+  const pull = () => get.set(daemonEventAtom, undefined);
+  const resubscribe = () => get.refresh(daemonEventAtom);
+  get.subscribe(engineStatusAtom, (status) => recordEngineStatus(cell, publish, status, Date.now), {
+    immediate: true,
+  });
+  get.subscribe(daemonEventAtom, (result) => recordDaemonResult(cell, publish, result, Date.now), {
+    immediate: true,
+  });
+  get.subscribe(daemonEventAtom, (current) => pumpDaemonResult(cell, current, pull, resubscribe), {
+    immediate: true,
+  });
+  return cell.session;
+};
+
+const activitySessionAtom = Atom.make(watchActivitySession);
+
+export function ActivitySessionProvider({ children }: { readonly children: ReactNode }) {
+  const session = useAtomValue(activitySessionAtom);
   return <ActivitySessionContext value={session}>{children}</ActivitySessionContext>;
 }
 
