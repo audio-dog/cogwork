@@ -1,0 +1,16 @@
+apps/cli/src/platform.ts
+  h_46518a29d4dd91 26,28-33,36-37,47,78-80,82,102,105-106,110,113,128,137-138,187-189,198-199,208-220,236-237,244,259-269,328-356,369-372,376-378,418,433-438,441-442,449,452-454
+configs/lint/areas/e-04.ts
+  h_46518a29d4dd91 3-4,6-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "32969df2166b1562d950a0c8f09c7fb1313e36d9",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
