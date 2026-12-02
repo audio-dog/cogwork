@@ -149,6 +149,8 @@ export const login = Effect.fn("mcp-oauth.login")(function* (config: McpOAuthLog
   };
 });
 
+export type Grant = Effect.Success<ReturnType<typeof login>>;
+
 const RefreshResponse = Schema.Struct({
   access_token: Schema.NonEmptyString,
   refresh_token: Schema.optional(Schema.NonEmptyString),

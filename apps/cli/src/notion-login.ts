@@ -83,9 +83,7 @@ const getSelf = Effect.fn("notion.getSelf")(function* (
   return decoded.content[0].text;
 });
 
-type OAuthGrant = Effect.Success<ReturnType<typeof McpOAuth.login>>;
-
-export const notionGrant = Effect.fn("notion.grant")(function* (server: string, grant: OAuthGrant) {
+export const notionGrant = Effect.fn("notion.grant")(function* (server: string, grant: McpOAuth.Grant) {
   const self = yield* getSelf(server, grant.token.accessToken);
   return {
     credential: {

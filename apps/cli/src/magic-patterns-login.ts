@@ -33,9 +33,7 @@ const IdTokenClaims = Schema.StringFromBase64Url.pipe(
 
 const decodeIdTokenClaims = Schema.decodeUnknownEffect(IdTokenClaims);
 
-type OAuthGrant = Effect.Success<ReturnType<typeof McpOAuth.login>>;
-
-export const magicPatternsCredential = (grant: OAuthGrant) =>
+export const magicPatternsCredential = (grant: McpOAuth.Grant) =>
   decodeIdTokenClaims(grant.idToken?.split(".")[1]).pipe(
     Effect.mapError(() => failure("Magic Patterns did not report the connected user")),
     Effect.map((claims): CredentialStore.StoredCredential => ({
