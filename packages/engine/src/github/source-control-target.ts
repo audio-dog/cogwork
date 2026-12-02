@@ -1,4 +1,4 @@
-import type { ConnectionBindingId, ConnectionId, PrBaseDivergence } from "@cogwork/contracts";
+import type { ConnectionBindingId, PrBaseDivergence } from "@cogwork/contracts";
 
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import { type GitHubRepoRef, repoRefFromRepository } from "./client";
@@ -28,10 +28,9 @@ const targetFromRepo = (
 ): GitHubTargetConfig | null => {
   const repository = repoRefFromRepository(repo);
   if (!repository) return null;
-  const boundConnectionId: ConnectionId | undefined = connectionId === "unbound" ? undefined : connectionId;
   return {
     ...repository,
-    ...(boundConnectionId ? { connectionId: boundConnectionId } : {}),
+    connectionId: connectionId === "unbound" ? undefined : connectionId,
     botAllowlist: botAllowlistFrom(botAllowlist ?? []),
   };
 };

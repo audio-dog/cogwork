@@ -13,7 +13,7 @@ import {
 } from "../performance-issue-filer";
 import type { RegisteredWorkspace } from "../projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "../registry-service";
-import { GitHubClient, type GitHubClientService } from "./client";
+import { GitHubClient, type GitHubClientService, type GitHubRepoRef } from "./client";
 import { makePerformanceIssueFilerTarget } from "./index";
 import { wireCodec } from "./markers";
 import { confirmPerformanceIssue, layer, performanceIssueHistory } from "./performance-issue-filer";
@@ -130,7 +130,7 @@ it.effect("decodes fingerprints once and keeps labeled markerless issues for cap
           issue(6, marker, "closed"),
           { ...issue(7, "malformed marker"), labels: ["origin:selfperf"] },
         ]),
-      issuePullReferences: (_repo: unknown, issueNumber: number) =>
+      issuePullReferences: (_repo: GitHubRepoRef, issueNumber: number) =>
         Effect.succeed(references.get(issueNumber) ?? []),
     };
 
@@ -229,7 +229,7 @@ it.effect("recognizes merged pull requests with GitHub closing keywords", () =>
       authenticatedLogin: () => Effect.succeed("cogwork-bot"),
       listIssues: () =>
         Effect.succeed([issue(1, marker, "closed"), issue(2, marker, "closed"), issue(3, marker, "closed")]),
-      issuePullReferences: (_repo: unknown, issueNumber: number) =>
+      issuePullReferences: (_repo: GitHubRepoRef, issueNumber: number) =>
         Effect.succeed(references.get(issueNumber) ?? []),
     };
 
@@ -250,7 +250,7 @@ it.effect("repairs labels before confirming a created performance issue", () =>
   Effect.gen(function* () {
     const labels = yield* Ref.make<ReadonlyArray<string>>([]);
     const client = {
-      addLabel: (_repo: unknown, _number: number, label: string) =>
+      addLabel: (_repo: GitHubRepoRef, _number: number, label: string) =>
         Ref.update(labels, (current) => [...current, label]),
       authenticatedLogin: () => Effect.succeed("cogwork-bot"),
       listIssues: () => Effect.succeed([issue(2, marker)]),
@@ -272,7 +272,7 @@ it.effect("confirms the accepted occurrence after it closes", () =>
     const labeled = [issue(1_000, marker, "closed"), issue(2_000, marker, "closed")];
     const labeledNumbers = yield* Ref.make<ReadonlyArray<number>>([]);
     const client = {
-      addLabel: (_repo: unknown, number: number) =>
+      addLabel: (_repo: GitHubRepoRef, number: number) =>
         Ref.update(labeledNumbers, (current) => [...current, number]),
       authenticatedLogin: () => Effect.succeed("cogwork-bot"),
       listIssues: () => Effect.succeed(labeled),
