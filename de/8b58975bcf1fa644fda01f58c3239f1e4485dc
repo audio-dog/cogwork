@@ -1,0 +1,105 @@
+packages/engine/src/coordination-control-store.ts
+  s_10b11a33b881e0::t_8bc1c35ce3cf7a 7,11,13,16,27-32,80-89,283-306,309,316,332,336-340,355-360,449-451
+packages/engine/src/start-over-fixtures.ts
+  s_10b11a33b881e0::t_4616df37e91ab2 61,205-209,247
+packages/contracts/src/coordination.ts
+  s_4a6656be3612dd::t_f0f38c092ca922 6,168-174
+packages/engine/GLOSSARY-coordination.md
+  s_091732e3988b51::t_5ab113cd9bf07f 6,38
+packages/engine/src/control-store-creation.test.ts
+  s_091732e3988b51::t_6e0633cdcd4ba1 36
+packages/engine/src/control-store-schema.ts
+  s_091732e3988b51::t_f10218230bbfe6 212-228
+packages/engine/src/coordination-control-store.test.ts
+  s_7bb893fc2e7830::t_7a9e250274a54f 2,7,41-83,223-283
+packages/engine/src/coordination.ts
+  s_091732e3988b51::t_a24e41d8ccc8e3 13-14,17,43,69,250,270-280,283-290,309-312,362,366,414,426
+packages/engine/src/granola-source-fixtures.ts
+  s_091732e3988b51::t_0971590ba85545 77
+packages/engine/src/run-preparation.test.ts
+  s_7bb893fc2e7830::t_61892f6dd64dc0 9,45,129-136,139,147,184,269,281-299
+packages/engine/src/run-preparation.ts
+  s_67c619b4d05c22::t_d6baa92896919f 12,209,231,278
+packages/engine/src/start-over.ts
+  s_67c619b4d05c22::t_1addd877c6663a 37
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  s_091732e3988b51::t_6cd79ecedf02fa 50
+packages/engine/src/trigger-observation-fixtures.ts
+  s_091732e3988b51::t_1e1c913a3b3574 300
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_091732e3988b51::t_91d07740886e70 163
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_b2d6f9e51a4a25::t_4063b0cc91601b 314
+packages/engine/src/workflow-attention.test.ts
+  s_b2d6f9e51a4a25::t_3239c06aa5d4e8 99
+packages/engine/src/workflow-run-fixtures.ts
+  s_091732e3988b51::t_d947e44a191e86 114
+packages/engine/src/worktree-ensure.test.ts
+  s_af2a3587983222::t_7e950912fa9a37 255-272
+packages/engine/src/worktree.ts
+  s_091732e3988b51::t_c3e2354620c370 54,304-305
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "de8b58975bcf1fa644fda01f58c3239f1e4485dc",
+  "prompts": {},
+  "sessions": {
+    "s_091732e3988b51": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b4ff02f9-729d-4265-bd7f-3ac75427b836",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_10b11a33b881e0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "9685b492-f9cd-4848-b8dc-09e9ceafa9bc",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4a6656be3612dd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "39360e70-dd61-402a-9357-9e06ddb29140",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_67c619b4d05c22": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "acd2a5c6-4e9b-46e6-9b30-06fe38245186",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7bb893fc2e7830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6556a522-da5e-48f5-b699-bd14952276a7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_af2a3587983222": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-abc020fcc2d08e1f2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b2d6f9e51a4a25": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ad8d58e607ee2ff1b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
