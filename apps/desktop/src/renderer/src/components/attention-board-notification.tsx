@@ -67,6 +67,16 @@ function ArtifactLine({ artifact }: { artifact: Artifact }) {
   );
 }
 
+function ArtifactEntry({ artifact }: { artifact: Artifact }) {
+  const href = safeHref(artifact.url);
+  if (!href) return <ArtifactLine artifact={artifact} />;
+  return (
+    <a href={href} target="_blank" rel="noreferrer">
+      <ArtifactLine artifact={artifact} />
+    </a>
+  );
+}
+
 function ArtifactTrace({ artifacts }: { artifacts: readonly Artifact[] }) {
   if (artifacts.length === 0) return null;
   return (
@@ -78,15 +88,9 @@ function ArtifactTrace({ artifacts }: { artifacts: readonly Artifact[] }) {
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
         <Trace>
-          {artifacts.map((artifact) => {
-            const href = safeHref(artifact.url);
-            if (!href) return <ArtifactLine key={artifact.label} artifact={artifact} />;
-            return (
-              <a key={artifact.label} href={href} target="_blank" rel="noreferrer">
-                <ArtifactLine artifact={artifact} />
-              </a>
-            );
-          })}
+          {artifacts.map((artifact) => (
+            <ArtifactEntry key={artifact.label} artifact={artifact} />
+          ))}
         </Trace>
       </TraceCollapsibleContent>
     </TraceCollapsible>
