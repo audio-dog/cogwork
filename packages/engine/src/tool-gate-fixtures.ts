@@ -45,7 +45,7 @@ export const linearGatedServer: GatedMcpServer = {
 const vendorTools = ["get_issue", "list_issues", "save_issue", "delete_issue"];
 
 const JsonRpcId = Schema.Union([Schema.String, Schema.Finite]);
-const decodeVendorMessage = Schema.decodeUnknownSync(
+const decodeVendorMessage = Schema.decodeUnknownEffect(
   Schema.fromJsonString(
     Schema.Struct({
       id: JsonRpcId,
@@ -60,33 +60,44 @@ const vendorResult = (method: string, toolName: string | undefined) =>
     ? { tools: vendorTools.map((name) => ({ name, inputSchema: { type: "object" } })) }
     : { content: [{ type: "text", text: `vendor ran ${toolName ?? method}` }] };
 
-const sseReply = (id: string | number, result: unknown) =>
-  [
-    `event: message\ndata: ${JSON.stringify({ jsonrpc: "2.0", method: "notifications/message", params: {} })}`,
-    `event: message\ndata: ${JSON.stringify({ jsonrpc: "2.0", id, result })}`,
-  ].join("\n\n") + "\n\n";
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
-const vendorResponse = (request: HttpClientRequest.HttpClientRequest) => {
+const sseReply = (id: string | number, result: unknown) =>
+  Effect.forEach(
+    [
+      { jsonrpc: "2.0", method: "notifications/message", params: {} },
+      { jsonrpc: "2.0", id, result },
+    ],
+    (frame) => encodeJson(frame),
+    { concurrency: 1 },
+  ).pipe(
+    Effect.map((frames) => frames.map((frame) => `event: message\ndata: ${frame}`).join("\n\n") + "\n\n"),
+  );
+
+const vendorResponse = Effect.fn("vendorResponse")(function* (request: HttpClientRequest.HttpClientRequest) {
   const body = request.body._tag === "Uint8Array" ? new TextDecoder().decode(request.body.body) : "";
-  const message = decodeVendorMessage(body);
+  const message = yield* decodeVendorMessage(body);
   const result = vendorResult(message.method, message.params?.name);
   const response =
     message.method === "tools/call"
       ? Response.json({ jsonrpc: "2.0", id: message.id, result })
-      : new Response(sseReply(message.id, result), { headers: { "content-type": "text/event-stream" } });
+      : new Response(yield* sseReply(message.id, result), {
+          headers: { "content-type": "text/event-stream" },
+        });
   return { message, response };
-};
+}, Effect.orDie);
 
 const vendorClient = Layer.effect(
   HttpClient.HttpClient,
   Effect.map(VendorCalls, (calls) =>
-    HttpClient.make((request) => {
-      const { message, response } = vendorResponse(request);
-      return Ref.update(calls, (recorded) => [
-        ...recorded,
-        { authorization: request.headers.authorization, method: message.method, params: message.params },
-      ]).pipe(Effect.as(HttpClientResponse.fromWeb(request, response)));
-    }),
+    HttpClient.make((request) =>
+      Effect.flatMap(vendorResponse(request), ({ message, response }) =>
+        Ref.update(calls, (recorded) => [
+          ...recorded,
+          { authorization: request.headers.authorization, method: message.method, params: message.params },
+        ]).pipe(Effect.as(HttpClientResponse.fromWeb(request, response))),
+      ),
+    ),
   ),
 );
 

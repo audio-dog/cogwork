@@ -16,7 +16,7 @@ export const mergeBeforeRunFinished = Effect.fn("Tools.mergeBeforeRunFinished")(
     harnessEvents.pipe(
       Stream.filterEffect((event) =>
         AgUiEvent.guards.RUN_FINISHED(event)
-          ? Effect.map(Ref.set(withheldTerminal, event), () => false)
+          ? Effect.as(Ref.set(withheldTerminal, event), false)
           : Effect.succeed(true),
       ),
       Stream.ensuring(Deferred.succeed(harnessDone, undefined)),

@@ -4,6 +4,7 @@ import { EventType, type StreamChunk } from "@tanstack/ai";
 import { SandboxDurabilityCapability } from "@tanstack/ai-sandbox";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
+import * as Struct from "effect/Struct";
 
 import type { ExternalHarnessDescriptor } from "./external-harness-runtime";
 import {
@@ -147,10 +148,11 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
       Effect.gen(function* () {
         const probe = new ControlledProbe();
         const harness = makeHarness(descriptor([], probe));
-        const plan = RunPlan.make({
-          ...request,
-          middleware: [],
-        });
+        const plan = RunPlan.make(
+          Struct.assign(request, {
+            middleware: [],
+          }),
+        );
         const error = yield* harness
           .run({ plan, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
           .pipe(Stream.runDrain, Effect.flip);
@@ -165,10 +167,11 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
       Effect.gen(function* () {
         const probe = new ControlledProbe();
         const harness = makeHarness(descriptor([], probe));
-        const plan = RunPlan.make({
-          ...request,
-          sandbox: { ...request.sandbox, policy: "read-only" },
-        });
+        const plan = RunPlan.make(
+          Struct.assign(request, {
+            sandbox: Struct.assign(request.sandbox, { policy: "read-only" as const }),
+          }),
+        );
         const error = yield* harness
           .run({ plan, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
           .pipe(Stream.runDrain, Effect.flip);

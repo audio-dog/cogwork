@@ -1,7 +1,7 @@
 import { CredentialStore } from "@cogwork/engine";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { assert, describe, it } from "@effect/vitest";
+import { afterEach, assert, describe, it, vi } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -15,14 +15,12 @@ import * as Path from "effect/Path";
 import * as Predicate from "effect/Predicate";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Redacted from "effect/Redacted";
-import * as Sink from "effect/Sink";
-import * as Stream from "effect/Stream";
 import { TestClock } from "effect/testing";
-import { afterEach, vi } from "vitest";
 
 import { makeFileStore } from "./credentials";
 import { BrowserOpener, browserOpenerLayer, type LinearLoginConfig, loginKey, loginLinear } from "./login";
 import { loopbackServer } from "./node-http";
+import { processHandle } from "./platform-fixtures";
 
 const interruptionGate = Latch.makeUnsafe();
 
@@ -42,6 +40,8 @@ const tokenBody = {
 
 const realFetch = globalThis.fetch.bind(globalThis);
 
+const bodyText = (body: RequestInit["body"]) => (Predicate.isString(body) ? body : "");
+
 const requestUrl = (input: string | URL | Request) => (input instanceof Request ? input.url : String(input));
 
 // Routes the two Linear endpoints the flow touches to canned responses. The loopback callback is
@@ -49,20 +49,21 @@ const requestUrl = (input: string | URL | Request) => (input instanceof Request 
 const routedFetch: typeof globalThis.fetch = (input, init) => {
   const url = requestUrl(input);
   if (url.includes("/oauth/token")) return Promise.resolve(Response.json(tokenBody));
-  const data = String(init?.body).includes("query viewer")
+  const data = bodyText(init?.body).includes("query viewer")
     ? { data: { viewer: { id: "bot-user" } } }
     : { data: { organization: { id: "org-uuid", name: "Acme", urlKey: "acme", projectStatuses: [] } } };
   return Promise.resolve(Response.json(data));
 };
 
+const callbackUrl = (url: string) => {
+  const authorize = new URL(url);
+  const state = authorize.searchParams.get("state") ?? "";
+  const redirectUri = authorize.searchParams.get("redirect_uri") ?? "";
+  return `${redirectUri}?code=canned-code&state=${encodeURIComponent(state)}`;
+};
+
 const completeCallback = (url: string) =>
-  Effect.promise(() => {
-    const authorize = new URL(url);
-    const state = authorize.searchParams.get("state") ?? "";
-    const redirectUri = authorize.searchParams.get("redirect_uri") ?? "";
-    const callback = `${redirectUri}?code=canned-code&state=${encodeURIComponent(state)}`;
-    return realFetch(callback).then(() => undefined);
-  });
+  Effect.promise(() => realFetch(callbackUrl(url)).then(() => undefined));
 
 const fakeBrowser = Layer.succeed(BrowserOpener, {
   open: completeCallback,
@@ -72,40 +73,41 @@ class LoginCredentialFile extends Context.Service<LoginCredentialFile, string>()
   "@cogwork/cli/login.test/LoginCredentialFile",
 ) {}
 
+const fileCredentialStoreLayer = () =>
+  Layer.effect(
+    CredentialStore.CredentialStore,
+    Effect.gen(function* () {
+      const filePath = yield* LoginCredentialFile;
+      const stored = yield* makeFileStore(filePath);
+      return CredentialStore.make({ stored });
+    }),
+  ).pipe(
+    Layer.provideMerge(
+      Layer.effect(
+        LoginCredentialFile,
+        Effect.gen(function* () {
+          const fs = yield* FileSystem.FileSystem;
+          const path = yield* Path.Path;
+          const dir = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-login-" });
+          return path.join(dir, "credentials.json");
+        }),
+      ),
+    ),
+  );
+
+const loginTestLayer = (openerLayer: Layer.Layer<BrowserOpener>) =>
+  Layer.mergeAll(fileCredentialStoreLayer(), openerLayer, FetchHttpClient.layer).pipe(
+    Layer.provideMerge(
+      Layer.mergeAll(NodeServices.layer, NodeCrypto.layerSecureRandom, NodeCrypto.layerDigest),
+    ),
+  );
+
 const withLoginTest = <A, E, R>(
   effect: Effect.Effect<A, E, R>,
   openerLayer: Layer.Layer<BrowserOpener> = fakeBrowser,
 ) =>
   effect.pipe(
-    Effect.provide(
-      Layer.mergeAll(
-        Layer.effect(
-          CredentialStore.CredentialStore,
-          Effect.gen(function* () {
-            const filePath = yield* LoginCredentialFile;
-            const stored = yield* makeFileStore(filePath);
-            return CredentialStore.make({ stored });
-          }),
-        ),
-        openerLayer,
-        FetchHttpClient.layer,
-      ).pipe(
-        Layer.provideMerge(
-          Layer.effect(
-            LoginCredentialFile,
-            Effect.gen(function* () {
-              const fs = yield* FileSystem.FileSystem;
-              const path = yield* Path.Path;
-              const dir = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-login-" });
-              return path.join(dir, "credentials.json");
-            }),
-          ),
-        ),
-        Layer.provideMerge(
-          Layer.mergeAll(NodeServices.layer, NodeCrypto.layerSecureRandom, NodeCrypto.layerDigest),
-        ),
-      ),
-    ),
+    Effect.provide(loginTestLayer(openerLayer)),
     Effect.provideService(FetchHttpClient.Fetch, routedFetch),
   );
 
@@ -197,6 +199,15 @@ describe("login linear", () => {
   );
 });
 
+const openerSpawning = (exitCode: Effect.Effect<ChildProcessSpawner.ExitCode>) =>
+  Layer.provide(
+    browserOpenerLayer,
+    Layer.succeed(
+      ChildProcessSpawner.ChildProcessSpawner,
+      ChildProcessSpawner.make(() => Effect.succeed(processHandle(exitCode))),
+    ),
+  );
+
 describe("browser opener", () => {
   it.effect("rejects a non-HTTPS authorization URL before spawning", () =>
     Effect.gen(function* () {
@@ -204,40 +215,15 @@ describe("browser opener", () => {
       const error = yield* Effect.flip(opener.open("http://example.com/authorize"));
 
       assert.include(error.message, "non-HTTPS URL");
-    }).pipe(
-      Effect.provide(
-        browserOpenerLayer.pipe(
-          Layer.provide(
-            Layer.succeed(
-              ChildProcessSpawner.ChildProcessSpawner,
-              ChildProcessSpawner.make(() =>
-                Effect.succeed(
-                  ChildProcessSpawner.makeHandle({
-                    pid: ChildProcessSpawner.ProcessId(1),
-                    stdin: Sink.drain,
-                    stdout: Stream.empty,
-                    stderr: Stream.empty,
-                    all: Stream.empty,
-                    exitCode: Effect.succeed(ChildProcessSpawner.ExitCode(0)),
-                    isRunning: Effect.succeed(false),
-                    kill: () => Effect.void,
-                    getInputFd: () => Sink.drain,
-                    getOutputFd: () => Stream.empty,
-                    unref: Effect.succeed(Effect.void),
-                  }),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    ),
+    }).pipe(Effect.provide(openerSpawning(Effect.succeed(ChildProcessSpawner.ExitCode(0))))),
   );
 
   it.effect("times out a hanging browser subprocess with retry guidance", () =>
     Effect.gen(function* () {
       const opener = yield* BrowserOpener;
-      const fiber = yield* Effect.forkChild(Effect.flip(opener.open("https://linear.app/oauth/authorize")));
+      const fiber = yield* opener
+        .open("https://linear.app/oauth/authorize")
+        .pipe(Effect.flip, Effect.forkChild);
 
       yield* TestClock.adjust("30 seconds");
       const error = yield* Fiber.join(fiber);
@@ -246,58 +232,18 @@ describe("browser opener", () => {
       assert.strictEqual(error.message, "Opening the browser timed out after 30 seconds; retry the login.");
     }).pipe(
       Effect.provide(
-        browserOpenerLayer.pipe(
-          Layer.provide(
-            Layer.succeed(
-              ChildProcessSpawner.ChildProcessSpawner,
-              ChildProcessSpawner.make(() =>
-                Effect.succeed(
-                  ChildProcessSpawner.makeHandle({
-                    pid: ChildProcessSpawner.ProcessId(1),
-                    stdin: Sink.drain,
-                    stdout: Stream.empty,
-                    stderr: Stream.empty,
-                    all: Stream.empty,
-                    exitCode: Effect.map(interruptionGate.await, () => ChildProcessSpawner.ExitCode(0)),
-                    isRunning: Effect.succeed(true),
-                    kill: () => Effect.void,
-                    getInputFd: () => Sink.drain,
-                    getOutputFd: () => Stream.empty,
-                    unref: Effect.succeed(Effect.void),
-                  }),
-                ),
-              ),
-            ),
-          ),
-        ),
+        openerSpawning(Effect.map(interruptionGate.await, () => ChildProcessSpawner.ExitCode(0))),
       ),
     ),
   );
 });
 
-const onDiskStore = <A, E>(
-  use: (
-    filePath: string,
-  ) => Effect.Effect<A, E, CredentialStore.CredentialStore | FileSystem.FileSystem | Path.Path>,
-) =>
-  Effect.gen(function* () {
-    const fs = yield* FileSystem.FileSystem;
-    const path = yield* Path.Path;
-    const dir = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-login-key-" });
-    const filePath = path.join(dir, "credentials.json");
-    return yield* use(filePath).pipe(
-      Effect.provide(
-        Layer.effect(
-          CredentialStore.CredentialStore,
-          Effect.map(makeFileStore(filePath), (stored) => CredentialStore.make({ stored })),
-        ),
-      ),
-    );
-  }).pipe(Effect.scoped, Effect.provide(NodeServices.layer));
+const onDiskStore = <A, E>(test: Effect.Effect<A, E, CredentialStore.CredentialStore>) =>
+  test.pipe(Effect.provide(Layer.provide(fileCredentialStoreLayer(), NodeServices.layer)));
 
 describe("login key", () => {
   it.effect("stores a pasted key and resolves it back through the seam", () =>
-    onDiskStore((filePath) =>
+    onDiskStore(
       Effect.gen(function* () {
         const result = yield* loginKey({ provider: "anthropic", key: "  sk-ant-123  " });
         assert.deepStrictEqual(result, { provider: "anthropic", displayName: "Anthropic" });
@@ -308,13 +254,12 @@ describe("login key", () => {
         });
         assert.strictEqual(credential.source, "stored-key");
         assert.strictEqual(Redacted.value(credential.key), "sk-ant-123");
-        return filePath;
       }),
     ),
   );
 
   it.effect("rejects an unknown provider", () =>
-    onDiskStore(() =>
+    onDiskStore(
       Effect.gen(function* () {
         const error = yield* Effect.flip(loginKey({ provider: "nope", key: "sk-x" }));
         assert.include(error.message, `unknown provider "nope"`);
@@ -323,7 +268,7 @@ describe("login key", () => {
   );
 
   it.effect("rejects a blank key", () =>
-    onDiskStore(() =>
+    onDiskStore(
       Effect.gen(function* () {
         const error = yield* Effect.flip(loginKey({ provider: "openai", key: "   " }));
         assert.include(error.message, "no api key provided");

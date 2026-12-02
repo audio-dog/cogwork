@@ -26,12 +26,12 @@ type PersistedHealthMetric = typeof PersistedHealthMetric.Type;
 const decodePersistedHealthMetric = Schema.decodeUnknownOption(PersistedHealthMetric);
 
 const readLatestRows = (storePath: string) =>
-  Effect.acquireUseRelease(
-    Effect.try({
-      try: () => new DatabaseSync(storePath, { readOnly: true }),
-      catch: (cause) => new Cause.UnknownError(cause, "could not open the telemetry store"),
-    }),
-    (database) =>
+  Effect.try({
+    try: () => new DatabaseSync(storePath, { readOnly: true }),
+    catch: (cause) => new Cause.UnknownError(cause, "could not open the telemetry store"),
+  }).pipe(
+    Effect.acquireDisposable,
+    Effect.flatMap((database) =>
       Effect.try({
         try: () =>
           database
@@ -48,7 +48,8 @@ const readLatestRows = (storePath: string) =>
             .flatMap((row) => Option.toArray(decodePersistedHealthMetric(row))),
         catch: (cause) => new Cause.UnknownError(cause, "could not read the telemetry store"),
       }),
-    (database) => Effect.sync(() => database.close()),
+    ),
+    Effect.scoped,
   );
 
 const metricValue = (

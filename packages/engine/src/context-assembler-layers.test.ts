@@ -121,7 +121,7 @@ describe("ContextAssembler.assemble", () => {
         ...base,
         readFile: (target) =>
           target === rule
-            ? Ref.update(reads, (count) => count + 1).pipe(Effect.map(() => "rule content"))
+            ? Ref.update(reads, (count) => count + 1).pipe(Effect.as("rule content"))
             : base.readFile(target),
       });
 

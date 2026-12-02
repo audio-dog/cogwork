@@ -1,7 +1,6 @@
 import { RunId, WorkspaceId } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 
 import type { AssembleRequest } from "./context-assembler";
 import type { ContextFsService } from "./context-fs";
@@ -29,8 +28,8 @@ export const config = {
 };
 
 export const request: AssembleRequest = {
-  runId: Schema.decodeSync(RunId)("run-context-test"),
-  workspace: Schema.decodeSync(WorkspaceId)("gh"),
+  runId: RunId.make("run-context-test"),
+  workspace: WorkspaceId.make("gh"),
   cwd: "/repos/app/packages/web",
   projectRoot: "/repos/app",
   operatingInstructions: "implement-agent",

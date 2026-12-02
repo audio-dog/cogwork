@@ -34,19 +34,26 @@ const collectorEndpoint = (address: NetAddress.SocketAddress) =>
     ? Effect.die("collector address unavailable")
     : Effect.succeed(`http://127.0.0.1:${address.port}`);
 
+const openDatabase = (storePath: string) =>
+  Effect.sync(() => new DatabaseSync(storePath)).pipe(Effect.acquireDisposable);
+
 const query = (storePath: string, statement: string) =>
-  Effect.acquireUseRelease(
-    Effect.sync(() => new DatabaseSync(storePath)),
-    (database) => Effect.sync(() => database.prepare(statement).all()),
-    (database) => Effect.sync(() => database.close()),
+  openDatabase(storePath).pipe(
+    Effect.map((database) => database.prepare(statement).all()),
+    Effect.scoped,
   );
 
 const update = (storePath: string, statement: string) =>
-  Effect.acquireUseRelease(
-    Effect.sync(() => new DatabaseSync(storePath)),
-    (database) => Effect.sync(() => database.exec(statement)),
-    (database) => Effect.sync(() => database.close()),
+  openDatabase(storePath).pipe(
+    Effect.map((database) => database.exec(statement)),
+    Effect.scoped,
   );
+
+const unserializable = {
+  toJSON() {
+    throw new Error("cannot serialize");
+  },
+};
 
 const temporaryStore = Effect.fn("telemetry.test.temporaryStore")(function* () {
   const fs = yield* FileSystem.FileSystem;
@@ -89,34 +96,30 @@ describe("telemetryLayer", () => {
           "*",
           "*",
           HttpServerRequest.HttpServerRequest.pipe(
-            Effect.flatMap((request) =>
-              Ref.update(paths, (seen) => new Set([...seen, request.url])).pipe(
-                Effect.map(() => HttpServerResponse.empty({ status: 200 })),
-              ),
-            ),
+            Effect.flatMap((request) => Ref.update(paths, (seen) => new Set([...seen, request.url]))),
+            Effect.map(() => HttpServerResponse.empty({ status: 200 })),
           ),
         ).pipe(HttpRouter.serve, Layer.build);
         const server = yield* HttpServer.HttpServer;
         const endpoint = yield* collectorEndpoint(server.address);
         const tracesEndpoint = `${endpoint}/custom/traces`;
-        yield* Effect.logInfo("telemetry test").pipe(
-          Effect.andThen(Metric.update(requests, 1)),
-          Effect.withSpan("telemetry test"),
-          Effect.provide(
-            telemetryLayer({
-              storePath,
-              snapshotInterval: "1 hour",
-              maintenanceInterval: "1 hour",
-            }).pipe(
-              Layer.provide(
-                configLayer({
-                  OTEL_EXPORTER_OTLP_ENDPOINT: endpoint,
-                  OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: tracesEndpoint,
-                }),
-              ),
+        yield* Effect.provide(
+          Effect.logInfo("telemetry test").pipe(
+            Effect.andThen(Metric.update(requests, 1)),
+            Effect.withSpan("telemetry test"),
+          ),
+          telemetryLayer({
+            storePath,
+            snapshotInterval: "1 hour",
+            maintenanceInterval: "1 hour",
+          }).pipe(
+            Layer.provide(
+              configLayer({
+                OTEL_EXPORTER_OTLP_ENDPOINT: endpoint,
+                OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: tracesEndpoint,
+              }),
             ),
           ),
-          Effect.scoped,
         );
 
         assert.deepEqual(yield* Ref.get(paths), new Set(["/custom/traces", "/v1/metrics", "/v1/logs"]));
@@ -134,16 +137,14 @@ describe("local telemetry", () => {
       const storePath = yield* temporaryStore();
       const localRequests = Metric.counter("cogwork_local_telemetry_test_requests_total");
 
-      yield* Effect.all(
-        [
-          Effect.succeed("done").pipe(
-            Effect.withSpan("Telemetry.testOperation"),
-            Effect.annotateSpans({ workspace: "test" }),
-          ),
-          Metric.update(localRequests, 1),
-        ],
-        { discard: true, concurrency: 1 },
-      ).pipe(Effect.provide(localLayer(storePath)), Effect.scoped);
+      yield* Effect.provide(
+        Effect.succeed("done").pipe(
+          Effect.withSpan("Telemetry.testOperation"),
+          Effect.annotateSpans({ workspace: "test" }),
+          Effect.andThen(Metric.update(localRequests, 1)),
+        ),
+        localLayer(storePath),
+      );
 
       assert.deepEqual(
         yield* query(
@@ -195,7 +196,7 @@ describe("local telemetry", () => {
         VALUES ('Telemetry.existing', 'trace', 'span', ${start}, 1, 'success', '{}');`,
       );
 
-      yield* Effect.void.pipe(Effect.provide(localLayer(storePath)), Effect.scoped);
+      yield* Effect.provide(Effect.void, localLayer(storePath));
 
       assert.isTrue(
         (yield* query(storePath, "PRAGMA table_info(spans)")).some((column) => column.name === "parent"),
@@ -210,11 +211,12 @@ describe("local telemetry", () => {
     Effect.gen(function* () {
       const storePath = yield* temporaryStore();
 
-      yield* Effect.succeed("done").pipe(
-        Effect.withSpan("Telemetry.shutdownFlush"),
-        Effect.andThen(Effect.sleep("100 millis")),
-        Effect.provide(localLayer(storePath)),
-        Effect.scoped,
+      yield* Effect.provide(
+        Effect.succeed("done").pipe(
+          Effect.withSpan("Telemetry.shutdownFlush"),
+          Effect.andThen(() => Effect.sleep("100 millis")),
+        ),
+        localLayer(storePath),
       );
 
       assert.deepEqual(
@@ -229,10 +231,9 @@ describe("local telemetry", () => {
       const fs = yield* FileSystem.FileSystem;
       const storePath = yield* temporaryStore();
 
-      yield* Effect.succeed("done").pipe(
-        Effect.withSpan("Telemetry.disabledOperation"),
-        Effect.provide(localLayer(storePath, false)),
-        Effect.scoped,
+      yield* Effect.provide(
+        Effect.succeed("done").pipe(Effect.withSpan("Telemetry.disabledOperation")),
+        localLayer(storePath, false),
       );
 
       assert.isFalse(yield* fs.exists(storePath));
@@ -247,10 +248,9 @@ describe("local telemetry", () => {
       const blockedDirectory = path.join(dir, "blocked");
       yield* fs.writeFileString(blockedDirectory, "not a directory");
 
-      const result = yield* Effect.succeed("started").pipe(
-        Effect.withSpan("Telemetry.unavailableStore"),
-        Effect.provide(localLayer(path.join(blockedDirectory, "telemetry.db"))),
-        Effect.scoped,
+      const result = yield* Effect.provide(
+        Effect.succeed("started").pipe(Effect.withSpan("Telemetry.unavailableStore")),
+        localLayer(path.join(blockedDirectory, "telemetry.db")),
       );
 
       assert.strictEqual(result, "started");
@@ -260,17 +260,12 @@ describe("local telemetry", () => {
   it.live("persists a span when an attribute cannot be serialized", () =>
     Effect.gen(function* () {
       const storePath = yield* temporaryStore();
-      yield* Effect.succeed("done").pipe(
-        Effect.withSpan("Telemetry.unserializableAttribute"),
-        Effect.annotateSpans({
-          invalid: {
-            toJSON() {
-              throw new Error("cannot serialize");
-            },
-          },
-        }),
-        Effect.provide(localLayer(storePath)),
-        Effect.scoped,
+      yield* Effect.provide(
+        Effect.succeed("done").pipe(
+          Effect.withSpan("Telemetry.unserializableAttribute"),
+          Effect.annotateSpans({ invalid: unserializable }),
+        ),
+        localLayer(storePath),
       );
 
       assert.deepEqual(
@@ -287,12 +282,13 @@ describe("local telemetry", () => {
     Effect.gen(function* () {
       const storePath = yield* temporaryStore();
       const payload = { phase: "at-end" };
-      yield* Effect.succeed("done").pipe(
-        Effect.withSpan("Telemetry.attributeSnapshot"),
-        Effect.annotateSpans({ payload }),
-        Effect.andThen(Effect.sync(() => Object.assign(payload, { phase: "after-end" }))),
-        Effect.provide(localLayer(storePath)),
-        Effect.scoped,
+      yield* Effect.provide(
+        Effect.succeed("done").pipe(
+          Effect.withSpan("Telemetry.attributeSnapshot"),
+          Effect.annotateSpans({ payload }),
+          Effect.map(() => Object.assign(payload, { phase: "after-end" })),
+        ),
+        localLayer(storePath),
       );
 
       assert.deepEqual(
@@ -309,28 +305,29 @@ describe("local telemetry", () => {
     Effect.gen(function* () {
       const storePath = yield* temporaryStore();
       const baseStartTime = yield* Clock.currentTimeNanos;
-      yield* Tracer.Tracer.pipe(
-        Effect.flatMap((tracer) =>
-          Effect.sync(() => {
-            Array.from({ length: 10_001 }, (_, index) => index).forEach((index) => {
-              const startTime = baseStartTime + BigInt(index);
-              tracer
-                .span({
-                  name: `Telemetry.buffer.${index}`,
-                  parent: Option.none(),
-                  annotations: Context.empty(),
-                  links: [],
-                  startTime,
-                  kind: "internal",
-                  root: true,
-                  sampled: true,
-                })
-                .end(startTime + 1n, Exit.void);
-            });
-          }),
+      yield* Effect.provide(
+        Tracer.Tracer.pipe(
+          Effect.flatMap((tracer) =>
+            Effect.sync(() => {
+              Array.from({ length: 10_001 }, (_, index) => index).forEach((index) => {
+                const startTime = baseStartTime + BigInt(index);
+                tracer
+                  .span({
+                    name: `Telemetry.buffer.${index}`,
+                    parent: Option.none(),
+                    annotations: Context.empty(),
+                    links: [],
+                    startTime,
+                    kind: "internal",
+                    root: true,
+                    sampled: true,
+                  })
+                  .end(startTime + 1n, Exit.void);
+              });
+            }),
+          ),
         ),
-        Effect.provide(localLayer(storePath, true, 32 * 1024 * 1024)),
-        Effect.scoped,
+        localLayer(storePath, true, 32 * 1024 * 1024),
       );
 
       assert.deepEqual(
@@ -350,7 +347,7 @@ describe("local telemetry", () => {
   it.live("keeps fresh evidence when expired rows relieve size pressure", () =>
     Effect.gen(function* () {
       const storePath = yield* temporaryStore();
-      yield* Effect.void.pipe(Effect.provide(localLayer(storePath)), Effect.scoped);
+      yield* Effect.provide(Effect.void, localLayer(storePath));
       yield* update(
         storePath,
         `WITH RECURSIVE rows(n) AS (
@@ -365,7 +362,7 @@ describe("local telemetry", () => {
         VALUES (CAST(unixepoch('now') AS INTEGER) * 1000 - 86400000, 'fresh-probe', 'Gauge', '{}', '1');`,
       );
 
-      yield* Effect.void.pipe(Effect.provide(localLayer(storePath)), Effect.scoped);
+      yield* Effect.provide(Effect.void, localLayer(storePath));
 
       assert.deepEqual(yield* query(storePath, "SELECT name FROM metrics WHERE name = 'fresh-probe'"), [
         { name: "fresh-probe" },
@@ -377,10 +374,9 @@ describe("local telemetry", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const storePath = yield* temporaryStore();
-      yield* Effect.succeed("done").pipe(
-        Effect.withSpan("Telemetry.expiredOperation"),
-        Effect.provide(localLayer(storePath)),
-        Effect.scoped,
+      yield* Effect.provide(
+        Effect.succeed("done").pipe(Effect.withSpan("Telemetry.expiredOperation")),
+        localLayer(storePath),
       );
       yield* update(storePath, "UPDATE spans SET start = 0; UPDATE metrics SET timestamp = 0;");
       yield* update(
@@ -395,10 +391,9 @@ describe("local telemetry", () => {
         FROM rows`,
       );
 
-      yield* Effect.succeed("done").pipe(
-        Effect.withSpan("Telemetry.maintenanceOperation"),
-        Effect.provide(localLayer(storePath)),
-        Effect.scoped,
+      yield* Effect.provide(
+        Effect.succeed("done").pipe(Effect.withSpan("Telemetry.maintenanceOperation")),
+        localLayer(storePath),
       );
 
       assert.deepEqual(yield* query(storePath, "SELECT COUNT(*) AS count FROM spans WHERE start = 0"), [

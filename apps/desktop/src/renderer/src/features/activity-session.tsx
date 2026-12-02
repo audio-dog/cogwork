@@ -118,7 +118,8 @@ export const activityCategory = (kind: ActivityKind): ActivityCategory => {
 };
 
 const encodePrettyJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown, { space: 2 }));
-const pretty = (value: unknown) => Option.getOrElse(encodePrettyJson(value), () => "");
+const pretty = (value: Parameters<typeof encodePrettyJson>[0]) =>
+  Option.getOrElse(encodePrettyJson(value), () => "");
 const rowId = (ordinal: number) => `activity:${ordinal}`;
 const bound = <Value,>(values: readonly Value[]) =>
   values.length <= defaultActivityLimit ? values : values.slice(-defaultActivityLimit);

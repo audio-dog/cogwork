@@ -35,13 +35,12 @@ const oneLine = (value: string) => value.replace(/\s+/g, " ").trim();
 const clip = (value: string) =>
   value.length > maxTextLength ? `${value.slice(0, maxTextLength - 1)}…` : value;
 
-const firstString = (...values: ReadonlyArray<unknown>) =>
-  values.find((value): value is string => typeof value === "string") ?? "";
+const firstString = (...values: ReadonlyArray<unknown>) => values.find(Predicate.isString) ?? "";
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
-const customDetailText = (value: unknown) => {
-  if (typeof value === "string") return value;
+const customDetailText = (value: Parameters<typeof encodeJson>[0]) => {
+  if (Predicate.isString(value)) return value;
   if (value === undefined || value === null) return "";
   return Option.getOrElse(encodeJson(value), () => "");
 };
@@ -405,8 +404,12 @@ type TranscriptResult = AsyncResult.AsyncResult<TranscriptSnapshot, ActivityErro
 export const transcriptReplaying = (result: TranscriptResult) =>
   !AsyncResult.isSuccess(result) || result.value.replaying;
 
+interface TranscriptPumpCell {
+  source: TranscriptResult | null;
+}
+
 export const makeTranscriptPump = () => {
-  const cell: { source: TranscriptResult | null } = { source: null };
+  const cell: TranscriptPumpCell = { source: null };
   return (current: TranscriptResult, pull: () => void, refresh: () => void) => {
     if (current.waiting || current === cell.source) return;
     cell.source = current;
@@ -448,7 +451,7 @@ const completeTranscriptCell = (cell: TranscriptCell) => {
 };
 
 const watchedActivities = (items: ReadonlyArray<RunWatchItem>) =>
-  items.filter(RunWatchItem.guards.RunActivity).map((item) => item.activity);
+  items.flatMap((item) => (RunWatchItem.guards.RunActivity(item) ? [item.activity] : []));
 
 const applyActivityResult = (cell: TranscriptCell, current: ActivityResult) => {
   if (current === cell.source) return cell.result;

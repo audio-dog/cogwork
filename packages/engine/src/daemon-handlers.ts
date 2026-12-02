@@ -152,7 +152,7 @@ export const handlersLayer = DaemonRpcs.toLayer({
   StartOver: startOver,
   SetScheduling: setScheduling,
   ReportProcessHealth: Effect.fn("Daemon.ReportProcessHealth")(function* ({ samples }) {
-    yield* Effect.forEach(samples, recordProcessHealth, { discard: true });
+    yield* Effect.forEach(samples, recordProcessHealth, { concurrency: 1, discard: true });
   }),
   CheckHarnesses: Effect.fn("Daemon.CheckHarnesses")(function* () {
     yield* (yield* HarnessReadinessCache).requestAll();

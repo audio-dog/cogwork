@@ -1,5 +1,6 @@
 import type { StructuredOutputCompleteValue } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
@@ -29,8 +30,12 @@ const result: typeof schema.Type = {
 
 const repaired = { summary: result.summary, stuck: result.stuck, inputs: result.inputs };
 
-const json = JSON.stringify(result);
-const indented = JSON.stringify(result, null, 2);
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+const encodeIndentedJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown, { space: 2 }));
+
+const json = Option.getOrThrow(encodeJson(result));
+const indented = Option.getOrThrow(encodeIndentedJson(result));
+const repairedJson = Option.getOrThrow(encodeJson(repaired));
 const fence = "```";
 
 const accept = (
@@ -40,7 +45,7 @@ const accept = (
 
 const promptAndParse = (raw: string) => accept({ object: repaired, raw }, "prompt-and-parse");
 
-const keyAfterObject = `${JSON.stringify(repaired)},"workspace":"${workspace}"}`;
+const keyAfterObject = `${repairedJson},"workspace":"${workspace}"}`;
 
 describe("acceptOperationResult", () => {
   const acceptedTexts = [
@@ -74,7 +79,7 @@ describe("acceptOperationResult", () => {
     {
       name: "a key after the closed object",
       raw: keyAfterObject,
-      refusal: RefusedResult.NotJson({ end: JSON.stringify(repaired).length, follows: ',"workspace":"01…' }),
+      refusal: RefusedResult.NotJson({ end: repairedJson.length, follows: ',"workspace":"01…' }),
     },
     {
       name: "a second top-level value",
@@ -98,7 +103,7 @@ describe("acceptOperationResult", () => {
     assert.deepStrictEqual(
       Result.mapError(promptAndParse(keyAfterObject), refusalForAgent),
       Result.fail(
-        `Your previous result is not valid JSON. The object closes at position ${JSON.stringify(repaired).length}, and \`,"workspace":"01…\` follows it. Put every key inside the one object.`,
+        `Your previous result is not valid JSON. The object closes at position ${repairedJson.length}, and \`,"workspace":"01…\` follows it. Put every key inside the one object.`,
       ),
     );
   });

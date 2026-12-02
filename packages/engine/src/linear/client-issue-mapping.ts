@@ -62,7 +62,7 @@ export const continuationCursor = Effect.fn("linear.continuationCursor")(functio
   return yield* pageInfo.hasNextPage
     ? Option.match(Option.fromNullOr(pageInfo.endCursor), {
         onNone: () => Effect.fail(unavailable(`Linear ${kind} page missing cursor: ${issueIdentifier}`)),
-        onSome: (cursor) => Effect.succeed(Option.some(cursor)),
+        onSome: (cursor) => Effect.succeedSome(cursor),
       })
     : Effect.succeed(Option.none<string>());
 });

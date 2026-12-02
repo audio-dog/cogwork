@@ -86,7 +86,9 @@ export const resolveRunAccess = Effect.fn("RunAccess.resolve")(function* (
   sandbox: RunPlanSandbox,
   workspace: WorkspaceIssueTrackerBinding | null,
 ) {
-  const granted = yield* Effect.forEach(sandbox.connections, (system) => grants[system](workspace));
+  const granted = yield* Effect.forEach(sandbox.connections, (system) => grants[system](workspace), {
+    concurrency: 1,
+  });
   return {
     policy: sandboxPolicy(sandbox),
     secrets: new Map(granted.flatMap(({ secrets }) => secrets)),

@@ -108,7 +108,9 @@ const providerTriggerSourcesLayer = <E, R>(
 ) =>
   Layer.effect(
     TriggerSources,
-    Effect.all([IssueTracker, SourceControlProvider, WorkspaceRegistry, WorkflowArtifactStore]).pipe(
+    Effect.all([IssueTracker, SourceControlProvider, WorkspaceRegistry, WorkflowArtifactStore], {
+      concurrency: 1,
+    }).pipe(
       Effect.map(([tracker, provider, registry, artifacts]) => {
         const sources = [
           trackerTriggerSourceOf("github", tracker, registry.state, artifacts),

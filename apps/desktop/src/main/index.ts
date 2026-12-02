@@ -68,7 +68,7 @@ const requestQuit = () => {
   app.quit();
 };
 
-const path: Path.Path = Effect.runSync(Effect.provide(Path.Path, NodePath.layer));
+const path: Path.Path = Path.Path.pipe(Effect.provide(NodePath.layer), Effect.runSync);
 const socketPath = defaultSocketPath(path);
 const diagnosticsDirectory = path.dirname(socketPath);
 
@@ -186,7 +186,7 @@ const publishEngineStatus = Effect.fn("DesktopMain.publishEngineStatus")(functio
   status: Parameters<typeof broadcastEngineStatus>[1],
 ) {
   yield* Effect.logInfo("Engine status changed", { status });
-  yield* Effect.sync(() => broadcastEngineStatus(BrowserWindow.getAllWindows(), status));
+  broadcastEngineStatus(BrowserWindow.getAllWindows(), status);
 });
 
 const engineStatusPublisherLayer = Layer.effectDiscard(
@@ -203,15 +203,14 @@ const engineStatusPublisherLayer = Layer.effectDiscard(
   }),
 );
 
+const listenForSystemResume = () => {
+  const publish = () => broadcastSystemResume(BrowserWindow.getAllWindows());
+  powerMonitor.on("resume", publish);
+  return { [Symbol.dispose]: () => powerMonitor.off("resume", publish) };
+};
+
 const systemResumePublisherLayer = Layer.effectDiscard(
-  Effect.acquireRelease(
-    Effect.sync(() => {
-      const publish = () => broadcastSystemResume(BrowserWindow.getAllWindows());
-      powerMonitor.on("resume", publish);
-      return publish;
-    }),
-    (publish) => Effect.sync(() => powerMonitor.off("resume", publish)),
-  ),
+  Effect.sync(listenForSystemResume).pipe(Effect.acquireDisposable),
 );
 
 const nodePlatformLayer = Layer.merge(NodeFileSystem.layer, NodePath.layer);
@@ -256,15 +255,26 @@ const mainLayer = Layer.provideMerge(
       const environment = yield* resolveDesktopEnvironment({
         inherited: process.env,
         platform: process.platform,
-      }).pipe(Effect.provide(Layer.merge(childProcessSpawnerLayer, engineLoggerLayer)));
+      });
       const windowPreferences = yield* WindowPreferencesStore;
       return makeRuntimeLayer(environment, windowPreferences);
-    }),
+    }).pipe(Effect.provide(Layer.merge(childProcessSpawnerLayer, engineLoggerLayer))),
   ),
   windowLayer,
 );
 
 const runtime = ManagedRuntime.make(mainLayer);
+
+const handleSecondInstance = (notifications: DesktopNotifications, commandLine: readonly string[]) => {
+  const urls = cogworkUrls(commandLine);
+  if (urls.length === 0) {
+    showWindow();
+    return;
+  }
+  urls.forEach((url) => {
+    notifications.openUrl(url);
+  });
+};
 
 const openShell = (notifications: DesktopNotifications) => {
   showWindow();
@@ -278,41 +288,30 @@ const openShell = (notifications: DesktopNotifications) => {
   });
 
   app.on("activate", showWindow);
-  app.on("second-instance", (_event, commandLine) => {
-    const urls = cogworkUrls(commandLine);
-    if (urls.length === 0) {
-      showWindow();
-      return;
-    }
-    urls.forEach((url) => {
-      notifications.openUrl(url);
-    });
-  });
+  app.on("second-instance", (_event, commandLine) => handleSecondInstance(notifications, commandLine));
 };
 
 const startEngine = Effect.fn("DesktopMain.startEngine")(function* (notifications: DesktopNotifications) {
   const supervisor = yield* EngineSupervisor;
   const windowPreferences = yield* WindowPreferencesStore;
-  yield* Effect.sync(() =>
-    registerIpc({
-      ipcMain,
-      socketPath,
-      supervisor,
-      windowPreferences,
-      diagnosticsDirectory,
-      captureMainProfile,
-      isTrustedSender: (sender) =>
-        BrowserWindow.getAllWindows().some((window) => window.webContents === sender),
-      runtime,
-      notifications,
-      chooseFolder: (sender) => {
-        const options = { properties: ["openDirectory" as const] };
-        const window = BrowserWindow.getAllWindows().find((candidate) => candidate.webContents === sender);
-        const opened = window ? dialog.showOpenDialog(window, options) : dialog.showOpenDialog(options);
-        return opened.then((result) => (result.canceled ? null : (result.filePaths[0] ?? null)));
-      },
-    }),
-  );
+  registerIpc({
+    ipcMain,
+    socketPath,
+    supervisor,
+    windowPreferences,
+    diagnosticsDirectory,
+    captureMainProfile,
+    isTrustedSender: (sender) =>
+      BrowserWindow.getAllWindows().some((window) => window.webContents === sender),
+    runtime,
+    notifications,
+    chooseFolder: (sender) => {
+      const options = { properties: ["openDirectory" as const] };
+      const window = BrowserWindow.getAllWindows().find((candidate) => candidate.webContents === sender);
+      const opened = window ? dialog.showOpenDialog(window, options) : dialog.showOpenDialog(options);
+      return opened.then((result) => (result.canceled ? null : (result.filePaths[0] ?? null)));
+    },
+  });
 
   const startExit = yield* Effect.exit(supervisor.start);
   if (Exit.isFailure(startExit) && Cause.hasInterruptsOnly(startExit.cause)) return;
@@ -321,13 +320,37 @@ const startEngine = Effect.fn("DesktopMain.startEngine")(function* (notification
   if (status === "adopted" && windowPreferences.get().profiling) {
     yield* windowPreferences.set({ profiling: false });
   }
-  yield* Effect.sync(() => openShell(notifications));
+  openShell(notifications);
 });
 
 const logStartupFailure = (exit: Exit.Exit<void>) => {
   if (Exit.isFailure(exit) && !Cause.hasInterruptsOnly(exit.cause)) {
     mainLogger.error("Desktop startup failed", exit.cause);
   }
+};
+
+const startShell = () => {
+  app.on("before-quit", () => {
+    control.quitting = true;
+    shellState.notifications?.closeAll();
+  });
+  installShutdownBeforeQuit(app, () => runtime.dispose());
+  electronApp.setAppUserModelId(appIdentity.appId);
+  app.on("browser-window-created", (_event, window) => optimizer.watchWindowShortcuts(window));
+
+  // GPU/utility/network-service crashes (the `exit_code=15` that starts the white-screen cascade)
+  // surface here rather than only on stderr, so they land in the same node logs as everything else.
+  app.on("child-process-gone", (_event, details) => {
+    const label = details.name ?? details.serviceName ?? details.type;
+    mainLogger.error(`Child process gone: ${label} — ${details.reason} (exitCode ${details.exitCode})`);
+  });
+  app.on("render-process-gone", (_event, _contents, details) => {
+    mainLogger.error(`Render process gone: ${details.reason} (exitCode ${details.exitCode})`);
+  });
+
+  const notifications: DesktopNotifications = Effect.runSync(makeDesktopNotifications());
+  shellState.notifications = notifications;
+  return runtime.runPromiseExit(startEngine(notifications)).then(logStartupFailure);
 };
 
 const bootstrap = () => {
@@ -340,29 +363,7 @@ const bootstrap = () => {
     event.preventDefault();
     acceptCogworkUrl(url);
   });
-  void app.whenReady().then(() => {
-    app.on("before-quit", () => {
-      control.quitting = true;
-      shellState.notifications?.closeAll();
-    });
-    installShutdownBeforeQuit(app, () => runtime.dispose());
-    electronApp.setAppUserModelId(appIdentity.appId);
-    app.on("browser-window-created", (_event, window) => optimizer.watchWindowShortcuts(window));
-
-    // GPU/utility/network-service crashes (the `exit_code=15` that starts the white-screen cascade)
-    // surface here rather than only on stderr, so they land in the same node logs as everything else.
-    app.on("child-process-gone", (_event, details) => {
-      const label = details.name ?? details.serviceName ?? details.type;
-      mainLogger.error(`Child process gone: ${label} — ${details.reason} (exitCode ${details.exitCode})`);
-    });
-    app.on("render-process-gone", (_event, _contents, details) => {
-      mainLogger.error(`Render process gone: ${details.reason} (exitCode ${details.exitCode})`);
-    });
-
-    const notifications: DesktopNotifications = Effect.runSync(makeDesktopNotifications());
-    shellState.notifications = notifications;
-    return runtime.runPromiseExit(startEngine(notifications)).then(logStartupFailure);
-  });
+  void app.whenReady().then(startShell);
 };
 
 if (app.requestSingleInstanceLock()) {

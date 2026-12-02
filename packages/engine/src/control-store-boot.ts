@@ -72,17 +72,13 @@ const databaseFileFailure = (operation: string) => (error: unknown) =>
     message: `Control store database ${operation} failed: ${messageOf(error)}`,
   });
 
-const withDatabaseFile = <A>(storePath: string, operation: string, run: (database: DatabaseSync) => A) =>
+const withDatabase = <A, E>(storePath: string, use: (database: DatabaseSync) => Effect.Effect<A, E>) =>
   Effect.acquireUseRelease(
     Effect.try({
       try: () => new DatabaseSync(storePath),
       catch: databaseFileFailure("open"),
     }),
-    (database) =>
-      Effect.try({
-        try: () => run(database),
-        catch: databaseFileFailure(operation),
-      }),
+    use,
     (database) =>
       Effect.try({
         try: () => database.close(),
@@ -90,19 +86,37 @@ const withDatabaseFile = <A>(storePath: string, operation: string, run: (databas
       }),
   );
 
+const withDatabaseFile = <A>(storePath: string, operation: string, run: (database: DatabaseSync) => A) =>
+  withDatabase(storePath, (database) =>
+    Effect.try({
+      try: () => run(database),
+      catch: databaseFileFailure(operation),
+    }),
+  );
+
 export const runDatabasePragma = Effect.fn("ControlStore.runDatabasePragma")(
   (storePath: string, statement: string) =>
     withDatabaseFile(storePath, "pragma", (database) => database.exec(statement)),
 );
 
+const decodePageCount = Schema.decodeUnknownEffect(PageCount);
+
 export const initializeStoreFile = Effect.fn("ControlStore.initializeStoreFile")((storePath: string) =>
-  withDatabaseFile(storePath, "initialize", (database) => {
-    const { page_count: pageCount } = Schema.decodeUnknownSync(PageCount)(
-      database.prepare("PRAGMA page_count;").get(),
-    );
-    if (pageCount > 0) return;
-    database.exec("PRAGMA auto_vacuum=INCREMENTAL;");
-  }),
+  withDatabase(storePath, (database) =>
+    Effect.gen(function* () {
+      const initializeFailure = databaseFileFailure("initialize");
+      const row = yield* Effect.try({
+        try: () => database.prepare("PRAGMA page_count;").get(),
+        catch: initializeFailure,
+      });
+      const { page_count: pageCount } = yield* decodePageCount(row).pipe(Effect.mapError(initializeFailure));
+      if (pageCount > 0) return;
+      yield* Effect.try({
+        try: () => database.exec("PRAGMA auto_vacuum=INCREMENTAL;"),
+        catch: initializeFailure,
+      });
+    }),
+  ),
 );
 
 const schemaDiffError = (error: SqliteSchema.SqliteSchemaDiffError) => {
@@ -146,13 +160,14 @@ export const convergeSchema = Effect.fn("ControlStore.convergeSchema")(function*
   const transaction = sql.withTransaction(
     Effect.gen(function* () {
       yield* Effect.forEach(resetTables, (table) => sql.unsafe(`DROP TABLE \`${table}\`;`), {
+        concurrency: 1,
         discard: true,
       });
       const pending = resetTables.length === 0 ? statements : yield* schemaStatements;
       yield* Effect.forEach(
         pending.filter((statement) => !isForeignKeysPragma(statement)),
         (statement) => sql.unsafe(statement),
-        { discard: true },
+        { concurrency: 1, discard: true },
       );
       const remaining = yield* schemaStatements;
       if (remaining.length === 0) return;

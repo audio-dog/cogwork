@@ -49,16 +49,10 @@ const registrationInputFrom = (draft: WorkspaceRegistrationDraft) => {
   if (teams.length === 0) return null;
   const organization = optional(draft.linearOrganization);
   const sourceControl = githubSourceControlFrom(optional(draft.sourceControlConnectionId));
-  return {
-    ...registration,
-    issueTracker: {
-      type: "linear",
-      connectionId: issueTrackerConnectionId,
-      teams,
-      ...(organization ? { organization } : {}),
-    },
-    ...(sourceControl ? { sourceControl } : {}),
-  };
+  const linearTracker = { type: "linear", connectionId: issueTrackerConnectionId, teams };
+  const issueTracker = organization ? { ...linearTracker, organization } : linearTracker;
+  const linearRegistration = { ...registration, issueTracker };
+  return sourceControl ? { ...linearRegistration, sourceControl } : linearRegistration;
 };
 
 export const workspaceRegistrationFrom = (draft: WorkspaceRegistrationDraft) => {

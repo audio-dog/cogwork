@@ -1,11 +1,13 @@
 import { WorkItemRef } from "@cogwork/contracts";
 import { useAtomRefresh, useAtomSet, useAtomValue } from "@effect/atom-react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Schema from "effect/Schema";
 
 import { Attention } from "../../components/attention-board";
-import { type AttentionLayout, isAttentionLayout } from "../../components/attention-board-context";
+import { AttentionLayout } from "../../components/attention-board-context";
 import {
   approveWorkflowPlanAtom,
   chooseWorkflowAnswerAtom,
@@ -20,16 +22,17 @@ import { useDesktopNotificationStatus } from "../../features/desktop-notificatio
 import { useWorkflowSession } from "../../features/workflow-session";
 import { useRightPanelStore } from "../../store/right-panel";
 
-interface AttentionSearch {
-  readonly layout: AttentionLayout;
-  readonly focus?: string;
-}
+const AttentionSearch = Schema.Struct({
+  layout: AttentionLayout.pipe(
+    Schema.catchDecoding(() => Effect.succeedSome("board" as const)),
+    Schema.withDecodingDefaultKey(Effect.succeed("board" as const)),
+  ),
+  focus: Schema.optionalKey(Schema.String.pipe(Schema.catchDecoding(() => Effect.succeedNone))),
+});
+type AttentionSearch = typeof AttentionSearch.Type;
 
 export const Route = createFileRoute("/_app/attention")({
-  validateSearch: (search: Record<string, unknown>): AttentionSearch => ({
-    layout: isAttentionLayout(search.layout) ? search.layout : "board",
-    focus: typeof search.focus === "string" ? search.focus : undefined,
-  }),
+  validateSearch: Schema.toStandardSchemaV1(AttentionSearch),
   component: AttentionRoute,
 });
 

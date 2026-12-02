@@ -12,9 +12,9 @@ import { readPerformanceHealthSnapshot } from "./performance-health";
 const metricNames = PerformanceMetrics.processHealthMetricNames;
 
 const writeHealthFixture = (storePath: string) =>
-  Effect.acquireUseRelease(
-    Effect.sync(() => new DatabaseSync(storePath)),
-    (database) =>
+  Effect.sync(() => new DatabaseSync(storePath)).pipe(
+    Effect.acquireDisposable,
+    Effect.flatMap((database) =>
       Effect.sync(() => {
         database.exec(`CREATE TABLE metrics (
           timestamp INTEGER NOT NULL,
@@ -39,7 +39,8 @@ const writeHealthFixture = (storePath: string) =>
           insert.run(10_000, name, "Gauge", process, value);
         });
       }),
-    (database) => Effect.sync(() => database.close()),
+    ),
+    Effect.scoped,
   );
 
 it.effect("reads one persisted telemetry window", () =>

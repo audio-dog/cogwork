@@ -108,7 +108,7 @@ export function RightPanelWidthProvider({
   const rightPanel = useStoredRightPanelWidth(sidebarWidth, expanded);
   const panelStyle = {
     "--right-panel-width": `${rightPanel.width}px`,
-  } as CSSProperties;
+  } satisfies CSSProperties;
 
   return (
     <RightPanelWidthContext value={{ setWidth: rightPanel.setWidth, reset: rightPanel.reset }}>

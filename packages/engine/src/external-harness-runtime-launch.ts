@@ -207,11 +207,14 @@ const resolvedRequest = Effect.fn("ExternalHarnessRuntime.resolveRequest")(funct
     checkoutPath,
     cacheDirectory,
   );
-  const mcp = yield* Effect.forEach(resolvedMcpSkills(request), (server) =>
-    Effect.map(mcpBearerEnvironmentName(server.name), (bearerEnvironmentName) => ({
-      ...server,
-      bearerEnvironmentName,
-    })),
+  const mcp = yield* Effect.forEach(
+    resolvedMcpSkills(request),
+    (server) =>
+      Effect.map(mcpBearerEnvironmentName(server.name), (bearerEnvironmentName) => ({
+        ...server,
+        bearerEnvironmentName,
+      })),
+    { concurrency: 1 },
   );
   return {
     identity: { run: request.plan.id, session, resumeHandle },

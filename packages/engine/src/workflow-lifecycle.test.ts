@@ -73,7 +73,7 @@ layer(NodeServices.layer)((it) => {
               {
                 _tag: "SetTriggerStart",
                 trigger: trigger.id,
-                start: Schema.decodeSync(WorkflowNodeId)("missing"),
+                start: WorkflowNodeId.make("missing"),
               },
             ],
           }),
@@ -182,12 +182,15 @@ layer(NodeServices.layer)((it) => {
   );
 
   it.effect("publishes a committed Workflow after the caller disconnects", () =>
-    Effect.all({
-      storePath: temporaryStore(),
-      started: Deferred.make<void>(),
-      release: Deferred.make<void>(),
-      published: Ref.make(0),
-    }).pipe(
+    Effect.all(
+      {
+        storePath: temporaryStore(),
+        started: Deferred.make<void>(),
+        release: Deferred.make<void>(),
+        published: Ref.make(0),
+      },
+      { concurrency: 1 },
+    ).pipe(
       Effect.flatMap(({ storePath, started, release, published }) => {
         const busLayer = Layer.effect(
           DaemonEventBus.DaemonEventBus,
@@ -197,7 +200,7 @@ layer(NodeServices.layer)((it) => {
               Deferred.succeed(started, undefined).pipe(
                 Effect.andThen(Deferred.await(release)),
                 Effect.andThen(Ref.update(published, (count) => count + 1)),
-                Effect.map(() => true),
+                Effect.as(true),
               ),
           })),
         );

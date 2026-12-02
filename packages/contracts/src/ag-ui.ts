@@ -1,3 +1,4 @@
+import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
@@ -228,15 +229,21 @@ export const agUiIsStructuredOutputComplete = Schema.is(AgUiStructuredOutputComp
 
 export const agUiIsSessionHandleEvent = Schema.is(AgUiSessionHandleEvent);
 
-export const agUiUsage = (event: AgUiEvent): TokenUsage | null => {
-  if (!AgUiEvent.guards.RUN_FINISHED(event) || !event.usage) return null;
-  const usage = {
-    inputTokens: event.usage.promptTokens,
-    outputTokens: event.usage.completionTokens,
-    totalTokens: event.usage.totalTokens,
+const tokenUsage = (usage: typeof AgUiUsage.Type) => {
+  const counts = {
+    inputTokens: usage.promptTokens,
+    outputTokens: usage.completionTokens,
+    totalTokens: usage.totalTokens,
   };
-  return event.usage.estimated ? { ...usage, estimated: true } : usage;
+  return usage.estimated ? { ...counts, estimated: true } : counts;
 };
+
+export const agUiUsage = (event: AgUiEvent): TokenUsage | null =>
+  Option.liftPredicate(event, AgUiEvent.guards.RUN_FINISHED).pipe(
+    Option.flatMapNullishOr((finished) => finished.usage),
+    Option.map(tokenUsage),
+    Option.getOrNull,
+  );
 
 export const agUiDisplayName = (event: AgUiEvent) =>
   stringField(event, "toolCallName") ?? stringField(event, "name") ?? stringField(event, "stepName");

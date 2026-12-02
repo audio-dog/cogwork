@@ -33,12 +33,9 @@ export const admittedLineage = (event: TriggerEvent): Lineage => {
 export const lineageActed = (admission: TriggerAdmission) =>
   admission.lineage.parent !== admittedLineage(admission.event).parent;
 
-const decodeWorkspaceId = Schema.decodeSync(WorkspaceId);
-const decodeWorkItemId = Schema.decodeSync(WorkItemId);
-
 export const runWorkspaceOf = (admission: TriggerAdmission) =>
-  admission.event.workspace ?? decodeWorkspaceId(admission.subscription.workflow);
-export const runWorkItemOf = (admission: TriggerAdmission) => decodeWorkItemId(keyOf(admission.event.key));
+  admission.event.workspace ?? WorkspaceId.make(admission.subscription.workflow);
+export const runWorkItemOf = (admission: TriggerAdmission) => WorkItemId.make(keyOf(admission.event.key));
 
 export const queueEntryOf = (admission: TriggerAdmission) => ({
   workspace: runWorkspaceOf(admission),

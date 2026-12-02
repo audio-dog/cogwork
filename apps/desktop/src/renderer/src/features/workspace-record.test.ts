@@ -1,10 +1,4 @@
-import {
-  applyDaemonEvent,
-  DaemonEvent,
-  initialBoard,
-  type WorkspaceId,
-  WorkspaceState,
-} from "@cogwork/contracts";
+import { applyDaemonEvent, DaemonEvent, initialBoard, WorkspaceId, WorkspaceState } from "@cogwork/contracts";
 import { assert, describe, expect, it } from "@effect/vitest";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
@@ -46,19 +40,20 @@ const registered = (id: string, displayName: string) =>
     }),
   ).pipe(Effect.map((event) => applyDaemonEvent(initialBoard, event)));
 
-const id = (value: string) => value as WorkspaceId;
-
 describe("workspaceLabelById", () => {
   it.effect("reads the name a person gave the workspace", () =>
     Effect.gen(function* () {
       const board = yield* registered("01a05d92-f135-7e4a-b80b-40484b5d9775", "cogwork");
 
-      assert.strictEqual(workspaceLabelById(board, id("01a05d92-f135-7e4a-b80b-40484b5d9775")), "cogwork");
+      assert.strictEqual(
+        workspaceLabelById(board, WorkspaceId.make("01a05d92-f135-7e4a-b80b-40484b5d9775")),
+        "cogwork",
+      );
     }),
   );
 
   it("falls back to the id for a workspace the board has never seen", () => {
-    expect(workspaceLabelById(initialBoard, id("01a05d92-f5a6-769c-99d7-b8f5332baa72"))).toBe(
+    expect(workspaceLabelById(initialBoard, WorkspaceId.make("01a05d92-f5a6-769c-99d7-b8f5332baa72"))).toBe(
       "01a05d92-f5a6-769c-99d7-b8f5332baa72",
     );
   });

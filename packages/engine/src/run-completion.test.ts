@@ -7,7 +7,6 @@ import {
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
 
 import { fold } from "./coordination";
 import {
@@ -21,7 +20,7 @@ import {
 import type { WorkflowActionPlanExecution } from "./workflow-action-plan";
 import { admission } from "./workflow-run-admissions-fixtures";
 
-const review = Schema.decodeSync(WorkflowNodeId)("review");
+const review = WorkflowNodeId.make("review");
 
 const cases: ReadonlyArray<readonly [string, WorkflowActionPlanExecution, RunCompletion]> = [
   [

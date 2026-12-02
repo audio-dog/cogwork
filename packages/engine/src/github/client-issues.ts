@@ -180,6 +180,7 @@ export const makeIssueClient = (transport: GitHubTransport) => {
       yield* Effect.forEach(
         input.labels.filter((label) => !applied.has(label)),
         (label) => addLabel(repo, created.number, label),
+        { concurrency: 1 },
       );
       return toRawIssue(repo, created);
     }).pipe(Effect.mapError(toAcceptedWriteError));

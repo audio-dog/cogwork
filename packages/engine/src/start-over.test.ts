@@ -1,8 +1,11 @@
 import {
   keyOf,
   LineageId,
+  RunId,
   WorkflowActionArtifact,
+  WorkflowActionOrigin,
   WorkflowActionPlan,
+  WorkflowId,
   WorkItemId,
   type WorkItemRef,
   WorkspaceId,
@@ -16,8 +19,8 @@ import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
+import * as Struct from "effect/Struct";
 import { TestClock } from "effect/testing";
 
 import { makeControlStoreCoordination } from "./coordination-control-store";
@@ -93,18 +96,18 @@ const pullRequestArtifact = (
     item = issue,
   }: { readonly number?: number; readonly item?: WorkItemRef } = {},
 ) =>
-  Schema.decodeSync(WorkflowActionArtifact)({
+  WorkflowActionArtifact.make({
     kind,
     workspace,
-    issue: `#${number}`,
+    issue: WorkItemId.make(`#${number}`),
     url: `https://github.com/colonylabs/cogwork/pull/${number}`,
-    origin: {
+    origin: WorkflowActionOrigin.make({
       item: keyOf(item),
-      workflow: "workflow",
-      attempt: "run-1",
+      workflow: WorkflowId.make("workflow"),
+      attempt: RunId.make("run-1"),
       writeKey: `write-${kind}-${number}-${keyOf(item)}`,
-      lineage: { root: keyOf(item), parent: null, hop: 0 },
-    },
+      lineage: { root: LineageId.make(keyOf(item)), parent: null, hop: 0 },
+    }),
   });
 
 class SourceControlCalls extends Context.Service<SourceControlCalls, Ref.Ref<ReadonlyArray<string>>>()(
@@ -216,7 +219,7 @@ const seed = Effect.fn("test.seed")(function* (ref: WorkItemRef) {
     INSERT INTO trigger_admissions (work_item, revision, payload)
     VALUES (${key}, 'revision-1', '{"subscription":{"workflow":"workflow","trigger":"label"}}')
   `;
-  yield* plans.create(WorkflowActionPlan.make({ ...plan([]), item: key }));
+  yield* plans.create(WorkflowActionPlan.make(Struct.assign(plan([]), { item: key })));
   yield* (yield* RunLedger).insertRun(
     runOf(ref, `${key}-run`, { branch: itemBranch, status: "failed", endedAtMillis: 2000 }),
   );
@@ -227,10 +230,13 @@ const rowCounts = Effect.fn("test.rowCounts")(function* (
   tables: ReadonlyArray<string> = itemTables,
 ) {
   const sql = yield* SqlClient.SqlClient;
-  const counts = yield* Effect.forEach(tables, (table) =>
-    sql<{ readonly count: number }>`
+  const counts = yield* Effect.forEach(
+    tables,
+    (table) =>
+      sql<{ readonly count: number }>`
       SELECT COUNT(*) AS count FROM ${sql(table)} WHERE work_item = ${keyOf(ref)}
     `.pipe(Effect.map((rows) => [table, rows[0]?.count ?? 0] as const)),
+    { concurrency: 1 },
   );
   return Object.fromEntries(counts);
 });
@@ -389,7 +395,7 @@ describe("startOver", () => {
         yield* seed(issue);
         yield* seed(otherIssue);
         yield* (yield* RunLedger).insertRun(runOf(issue, "second-run"));
-        yield* Effect.forEach(artifacts, (yield* WorkflowArtifactStore).record);
+        yield* Effect.forEach(artifacts, (yield* WorkflowArtifactStore).record, { concurrency: 1 });
 
         assert.deepStrictEqual(yield* previewStartOver({ item: issue }), {
           runs: 2,
@@ -426,7 +432,7 @@ describe("startOver", () => {
   ])("$case", ({ artifacts, calls }) =>
     Effect.gen(function* () {
       yield* seed(issue);
-      yield* Effect.forEach(artifacts, (yield* WorkflowArtifactStore).record);
+      yield* Effect.forEach(artifacts, (yield* WorkflowArtifactStore).record, { concurrency: 1 });
 
       yield* startOver({ item: issue });
 

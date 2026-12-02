@@ -48,7 +48,9 @@ describe("ToolGate", () => {
     Effect.gen(function* () {
       const call = yield* openLinear("read-only");
 
-      const refused = yield* Effect.forEach(["delete_issue", "save_issue"], (name) => call(callTool(name)));
+      const refused = yield* Effect.forEach(["delete_issue", "save_issue"], (name) => call(callTool(name)), {
+        concurrency: 1,
+      });
 
       assert.deepStrictEqual(
         { refused: refused.map(({ body }) => body), vendorCalls: yield* Ref.get(yield* VendorCalls) },

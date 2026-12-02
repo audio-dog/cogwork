@@ -53,7 +53,7 @@ const settleTwoWorkflows = Effect.fn("TriggerObservationStoreTest.settleTwoWorkf
   ];
   yield* coordination.observe(event.key, event.revision, event.cause);
   yield* store.putAll([startAdmission, otherWorkflowAdmission]);
-  yield* Effect.all(actingFirst ? settles : settles.toReversed(), { discard: true });
+  yield* Effect.all(actingFirst ? settles : settles.toReversed(), { concurrency: 1, discard: true });
   yield* store.putAll([startAdmission, otherWorkflowAdmission]);
   return {
     processed: (yield* coordination.read(event.key)).revision?.processed,
@@ -139,7 +139,9 @@ layer(NodeServices.layer)((it) => {
             Effect.tap((store) => store.putAll([startAdmission])),
             Effect.tap(processedCase.settle),
             Effect.tap((store) => store.putAll([startAdmission])),
-            Effect.flatMap((store) => Effect.all({ pending: store.admissions, processed: store.processed })),
+            Effect.flatMap((store) =>
+              Effect.all({ pending: store.admissions, processed: store.processed }, { concurrency: 1 }),
+            ),
             Effect.provide(bootControlStoreLayer(storePath)),
           );
 
@@ -189,7 +191,9 @@ layer(NodeServices.layer)((it) => {
         Effect.tap((store) => store.putAll([pending, processed])),
         Effect.tap((store) => store.complete(processed, "acted")),
         Effect.tap((store) => store.refreshPending([pending, processed, neverStored].map(refreshed))),
-        Effect.flatMap((store) => Effect.all({ admissions: store.admissions, done: store.processed })),
+        Effect.flatMap((store) =>
+          Effect.all({ admissions: store.admissions, done: store.processed }, { concurrency: 1 }),
+        ),
         Effect.provide(bootControlStoreLayer(path.join(directory, "control.db"))),
       );
 
@@ -275,7 +279,7 @@ layer(NodeServices.layer)((it) => {
         ),
       );
       yield* useStore((store) =>
-        Effect.all([store.admissions, store.activate([subscription], 4_000)]).pipe(
+        Effect.all([store.admissions, store.activate([subscription], 4_000)], { concurrency: 1 }).pipe(
           Effect.tap(([admissions, active]) =>
             Effect.sync(() => {
               assert.strictEqual(admissions[0]?.event.revision, "1500");

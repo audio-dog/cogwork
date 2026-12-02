@@ -94,6 +94,14 @@ const setStatus = (status: SubscriptionRef.SubscriptionRef<EngineStatus>, next: 
 
 const logExpectedClose = (closed: EngineClose) => Effect.logInfo("Engine closed", { code: closed.code });
 
+const logUnexpectedClose = (closed: EngineClose) =>
+  Effect.logWarning("Engine closed unexpectedly", { code: closed.code }).pipe(
+    Effect.annotateLogs({ pid: closed.pid }),
+  );
+
+const recoverShutdownFailure = (cause: Cause.Cause<unknown>) =>
+  Effect.logWarning("Engine shutdown failed", { cause }).pipe(Effect.map(() => Option.none<EngineClose>()));
+
 const attemptChildClose = (
   owned: OwnedChild,
   terminateTimeout: Duration.Input,
@@ -103,15 +111,13 @@ const attemptChildClose = (
     Duration.fromInputUnsafe(terminateTimeout),
     Duration.fromInputUnsafe(forceKillTimeout),
   );
-  return owned.child.kill({ killSignal: "SIGTERM", forceKillAfter: terminateTimeout }).pipe(
-    Effect.andThen(Deferred.await(owned.closed)),
-    Effect.timeoutOption(closeTimeout),
-    Effect.catchCause((cause) =>
-      Effect.logWarning("Engine shutdown failed", { cause }).pipe(
-        Effect.map(() => Option.none<EngineClose>()),
-      ),
-    ),
-  );
+  return owned.child
+    .kill({ killSignal: "SIGTERM", forceKillAfter: terminateTimeout })
+    .pipe(
+      Effect.andThen(Deferred.await(owned.closed)),
+      Effect.timeoutOption(closeTimeout),
+      Effect.catchCause(recoverShutdownFailure),
+    );
 };
 
 const releaseChild = (
@@ -134,6 +140,11 @@ const releaseChild = (
 
 const setRunning = (status: SubscriptionRef.SubscriptionRef<EngineStatus>) =>
   Effect.logInfo("Engine is listening on the socket").pipe(Effect.andThen(setStatus(status, "running")));
+
+const setSupervisorFailed = (
+  status: SubscriptionRef.SubscriptionRef<EngineStatus>,
+  cause: Cause.Cause<unknown>,
+) => Effect.logError("Engine supervisor failed", { cause }).pipe(Effect.andThen(setStatus(status, "failed")));
 
 const spawnEngine = (
   spawner: ChildProcessSpawner.ChildProcessSpawner["Service"],
@@ -217,6 +228,46 @@ const drainOutput = (fibers: ReadonlyArray<Fiber.Fiber<void>>) =>
     Effect.asVoid,
   );
 
+const awaitProfileTransportLoss = (owned: OwnedChild) =>
+  Effect.raceFirst(
+    Deferred.await(owned.closed).pipe(
+      Effect.flatMap((closed) =>
+        ProcessProfileError.make({
+          operation: "capture daemon profile",
+          cause: describeProfileClose(closed),
+        }),
+      ),
+    ),
+    Deferred.await(owned.profileTransportClosed).pipe(
+      Effect.flatMap(() =>
+        ProcessProfileError.make({
+          operation: "capture daemon profile",
+          cause: "Profile response stream closed",
+        }),
+      ),
+    ),
+  );
+
+const awaitProfileResult = (owned: OwnedChild, requestId: ProcessProfileRequest["requestId"]) =>
+  Effect.raceFirst(
+    Stream.fromQueue(owned.profileResponses).pipe(
+      Stream.filter((candidate) => candidate.requestId === requestId),
+      Stream.take(1),
+      Stream.runHead,
+      Effect.flatMap((result) =>
+        Option.isSome(result)
+          ? profileResponseEffect(result.value)
+          : Effect.fail(
+              ProcessProfileError.make({
+                operation: "capture daemon profile",
+                cause: "Profile response stream closed",
+              }),
+            ),
+      ),
+    ),
+    awaitProfileTransportLoss(owned),
+  );
+
 function captureChildProfile(
   activeChild: Ref.Ref<OwnedChild | null>,
   profileRequestCounter: Ref.Ref<number>,
@@ -237,42 +288,7 @@ function captureChildProfile(
     const line = yield* encodeProfileRequestLine(request).pipe(Effect.orDie);
     return yield* Effect.raceFirst(
       Queue.offer(owned.profileRequests, new TextEncoder().encode(`${line}\n`)).pipe(
-        Effect.andThen(
-          Effect.raceFirst(
-            Stream.fromQueue(owned.profileResponses).pipe(
-              Stream.filter((candidate) => candidate.requestId === request.requestId),
-              Stream.take(1),
-              Stream.runHead,
-              Effect.flatMap((result) => {
-                if (Option.isSome(result)) return profileResponseEffect(result.value);
-                return Effect.fail(
-                  ProcessProfileError.make({
-                    operation: "capture daemon profile",
-                    cause: "Profile response stream closed",
-                  }),
-                );
-              }),
-            ),
-            Effect.raceFirst(
-              Deferred.await(owned.closed).pipe(
-                Effect.flatMap((closed) =>
-                  ProcessProfileError.make({
-                    operation: "capture daemon profile",
-                    cause: describeProfileClose(closed),
-                  }),
-                ),
-              ),
-              Deferred.await(owned.profileTransportClosed).pipe(
-                Effect.flatMap(() =>
-                  ProcessProfileError.make({
-                    operation: "capture daemon profile",
-                    cause: "Profile response stream closed",
-                  }),
-                ),
-              ),
-            ),
-          ),
-        ),
+        Effect.andThen(awaitProfileResult(owned, request.requestId)),
       ),
       Deferred.await(owned.profileRequestTransportClosed).pipe(
         Effect.flatMap(() =>
@@ -322,12 +338,8 @@ export function make(options: EngineSupervisorOptions) {
       return yield* Effect.raceFirst(
         awaitClose,
         options.awaitReachable(options.socketPath).pipe(
-          Effect.catchTag("DaemonReachabilityError", (error) =>
-            Effect.logError(error.message, { error }).pipe(
-              Effect.andThen(setStatus(status, "failed")),
-              Effect.andThen(Effect.fail(error)),
-            ),
-          ),
+          Effect.tapError((error) => Effect.logError(error.message, { error })),
+          Effect.tapError(() => setStatus(status, "failed")),
           Effect.andThen(setRunning(status)),
           Effect.andThen(awaitClose),
         ),
@@ -336,11 +348,7 @@ export function make(options: EngineSupervisorOptions) {
 
     const supervise = Effect.fn("EngineSupervisor.supervise")(function* (launched: Deferred.Deferred<void>) {
       yield* Effect.scoped(runChild(launched)).pipe(
-        Effect.tap((exit) =>
-          Effect.logWarning("Engine closed unexpectedly", {
-            code: exit.code,
-          }).pipe(Effect.annotateLogs({ pid: exit.pid })),
-        ),
+        Effect.tap(logUnexpectedClose),
         Effect.repeat(restartSchedule),
       );
       yield* Effect.logWarning("Engine restart budget exhausted", { restarts: restartBudget });
@@ -369,10 +377,7 @@ export function make(options: EngineSupervisorOptions) {
         Effect.catchTag("DaemonReachabilityError", () => Effect.void),
         Effect.catchCauseIf(
           (cause) => !Cause.hasInterruptsOnly(cause),
-          (cause) =>
-            Effect.logError("Engine supervisor failed", { cause }).pipe(
-              Effect.andThen(setStatus(status, "failed")),
-            ),
+          (cause) => setSupervisorFailed(status, cause),
         ),
         Effect.ensuring(Deferred.succeed(launched, undefined)),
         Effect.forkIn(scope, { startImmediately: true }),

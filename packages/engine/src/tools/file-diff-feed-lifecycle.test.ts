@@ -176,7 +176,9 @@ describe("file diff lifecycle", { timeout: 30_000 }, () => {
       const original = yield* openSandbox();
       const baseSha = yield* resolveBaseSha(original);
       const paths = ["seed.txt", "other.txt", "third.txt"];
-      yield* Effect.forEach(paths, (path) => writeFile(original, { path, content: `${path} changed\n` }));
+      yield* Effect.forEach(paths, (path) => writeFile(original, { path, content: `${path} changed\n` }), {
+        concurrency: 1,
+      });
       const calls = yield* ExecCalls;
       const held = yield* HeldListCalls;
       const sandbox = yield* withHeldListCalls(yield* withExecProbe(original));
