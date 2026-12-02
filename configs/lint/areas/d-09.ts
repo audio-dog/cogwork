@@ -36,7 +36,6 @@ export default {
     "packages/contracts/src/workflow.ts",
     "packages/cursor-acp/src/fixtures/fake-cursor-agent.mjs",
     "packages/cursor-acp/src/harness-fixtures.ts",
-    "packages/cursor-acp/src/harness-projection.test.ts",
     "packages/cursor-acp/src/harness-registry.test.ts",
     "packages/cursor-acp/src/harness-telemetry.test.ts",
     "packages/cursor-acp/src/harness.test.ts",

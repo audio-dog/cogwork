@@ -2,40 +2,24 @@ import { spawnSync } from "node:child_process";
 import { realpath, stat } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
-import * as Option from "effect/Option";
-import * as Schema from "effect/Schema";
-
-const decodeJson = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unknown));
-const decodeToolEvent = Schema.decodeUnknownOption(
-  Schema.Struct({
-    hook_event_name: Schema.Literal("PostToolUse"),
-    tool_name: Schema.optional(Schema.Unknown),
-    tool_input: Schema.optional(Schema.Unknown),
-  }),
-);
-const decodeFilePath = Schema.decodeUnknownOption(Schema.Struct({ file_path: Schema.String }));
-const decodePatch = Schema.decodeUnknownOption(Schema.Struct({ command: Schema.String }));
-const decodeWorkingDirectory = Schema.decodeUnknownOption(Schema.Struct({ cwd: Schema.String }));
-
 const patchPaths = (patch) =>
   [...patch.matchAll(/^\*\*\* (?:(?:Add|Update|Delete) File|Move to): (.+)$/gm)].map((match) => match[1]);
 
-const singleFilePath = (value) =>
-  Option.match(decodeFilePath(value), { onNone: () => [], onSome: ({ file_path }) => [file_path] });
-
-const codexPaths = (event) => {
-  if (event.tool_name === "apply_patch") {
-    return Option.match(decodePatch(event.tool_input), {
-      onNone: () => [],
-      onSome: ({ command }) => patchPaths(command),
-    });
-  }
-  if (event.tool_name !== "Edit" && event.tool_name !== "Write") return [];
-  return singleFilePath(event.tool_input);
+const singleFilePath = (value) => {
+  const path = `${value?.file_path ?? ""}`;
+  return path === "" ? [] : [path];
 };
 
-const pathsFromPayload = (payload) =>
-  Option.match(decodeToolEvent(payload), { onNone: () => singleFilePath(payload), onSome: codexPaths });
+const codexPaths = (payload) => {
+  if (payload.tool_name === "apply_patch") return patchPaths(`${payload.tool_input?.command ?? ""}`);
+  if (payload.tool_name !== "Edit" && payload.tool_name !== "Write") return [];
+  return singleFilePath(payload.tool_input);
+};
+
+const pathsFromPayload = (payload) => {
+  if (payload?.hook_event_name === "PostToolUse") return codexPaths(payload);
+  return singleFilePath(payload);
+};
 
 const within = (path, root) => {
   const fromRoot = relative(root, path);
@@ -61,12 +45,13 @@ const eligibleFiles = async (paths, root, workingDirectory) => {
 };
 
 const readPayload = async () => {
-  if (process.stdin.isTTY) return Option.none();
+  if (process.stdin.isTTY) return null;
   try {
     process.stdin.setEncoding("utf8");
-    return decodeJson((await Array.fromAsync(process.stdin)).join(""));
+    const raw = (await Array.fromAsync(process.stdin)).join("");
+    return raw.trim() === "" ? null : JSON.parse(raw);
   } catch {
-    return Option.none();
+    return null;
   }
 };
 
@@ -98,14 +83,10 @@ const tidyFiles = (checkout, files) => {
 const run = async () => {
   const checkout = await realpath(join(import.meta.dirname, ".."));
   const payload = await readPayload();
-  if (Option.isNone(payload)) return;
-  const paths = pathsFromPayload(payload.value);
+  const paths = pathsFromPayload(payload);
   if (paths.length === 0) return;
 
-  const workingDirectory = Option.match(decodeWorkingDirectory(payload.value), {
-    onNone: () => process.cwd(),
-    onSome: ({ cwd }) => cwd,
-  });
+  const workingDirectory = `${payload.cwd ?? ""}` || process.cwd();
   const files = await eligibleFiles(paths, checkout, workingDirectory);
   if (files.length === 0) return;
   process.exitCode = tidyFiles(checkout, files);
