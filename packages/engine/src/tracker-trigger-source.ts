@@ -85,6 +85,9 @@ const unknownCause = Cause.cases.Unknown.make({});
 const causeOf = (origin: WorkflowActionOrigin | null): Cause =>
   origin === null ? unknownCause : Cause.cases.Cogwork.make({ origin: origin.item, lineage: origin.lineage });
 
+const unknownCauseAfterWarning = (error: unknown) =>
+  Effect.logWarning("Workflow artifact origin read failed", { error }).pipe(Effect.as(unknownCause));
+
 const workContextOf = (prose: TrackerProse) => providerWorkContext(prose.body, prose.comments);
 
 const uniqueItems = (items: ReadonlyArray<ListedTrackerItem>) => [
@@ -147,27 +150,19 @@ export const trackerTriggerSourceOf = (
   const pollingStream = providerPollingStream<WorkspacePollState>(system);
 
   const originCause = (workspace: WorkspaceId, id: WorkItemId) =>
-    artifacts === null
-      ? Effect.succeed(unknownCause)
-      : artifacts.origin(workspace, id).pipe(
-          Effect.map(causeOf),
-          Effect.catch((error) =>
-            Effect.logWarning("Workflow artifact origin read failed", { error }).pipe(
-              Effect.as(unknownCause),
-            ),
-          ),
-        );
+    (artifacts?.origin(workspace, id) ?? Effect.succeed(null)).pipe(
+      Effect.map(causeOf),
+      Effect.catch(unknownCauseAfterWarning),
+    );
 
   const readBlockerIds = (workspace: RegisteredWorkspace, id: WorkItemId) =>
-    issueTracker.openBlockerIds(workspace, id).pipe(
-      Effect.catchTag("IssueTrackerError", (error) =>
-        Effect.logWarning("open blocker read failed; the blockers stay unnamed", {
-          source: system,
-          workspace: workspace.config.id,
-          item: id,
-          message: error.message,
-        }).pipe(Effect.as(undefined)),
-      ),
+    Effect.catchTag(issueTracker.openBlockerIds(workspace, id), "IssueTrackerError", (error) =>
+      Effect.logWarning("open blocker read failed; the blockers stay unnamed", {
+        source: system,
+        workspace: workspace.config.id,
+        item: id,
+        message: error.message,
+      }).pipe(Effect.as(undefined)),
     );
 
   const itemReads = Effect.fn("TrackerTriggerSource.itemReads")(function* (
@@ -177,18 +172,17 @@ export const trackerTriggerSourceOf = (
     kept: ItemReads | undefined,
   ) {
     const prose = kept?.prose ?? (yield* issueTracker.readTriggerProse(workspace, item.id));
-    const labelAppliedAt = yield* Effect.forEach(
-      conditionLabels,
-      (label) => {
-        const keptAt = kept?.labelAppliedAt.get(label);
-        if (keptAt !== undefined) return Effect.succeed([label, keptAt] as const);
-        return Effect.map(
-          issueTracker.labelAppliedAt(workspace, item.id, label),
-          (appliedAt) => [label, appliedAt ?? item.createdAtMillis] as const,
-        );
-      },
-      { concurrency: 1 },
-    );
+    const readLabelAppliedAt = (label: string) =>
+      Effect.map(
+        issueTracker.labelAppliedAt(workspace, item.id, label),
+        (appliedAt) => [label, appliedAt ?? item.createdAtMillis] as const,
+      );
+    const labelEntry = (label: string) => {
+      const keptAt = kept?.labelAppliedAt.get(label);
+      if (keptAt !== undefined) return Effect.succeed([label, keptAt] as const);
+      return readLabelAppliedAt(label);
+    };
+    const labelAppliedAt = yield* Effect.forEach(conditionLabels, labelEntry, { concurrency: 1 });
     const openBlockerIds = knownBlockerIds(item, kept) ?? (yield* readBlockerIds(workspace, item.id));
     return {
       changedAtMillis: item.changedAtMillis,
@@ -206,10 +200,11 @@ export const trackerTriggerSourceOf = (
     kept: ItemReads | undefined,
     now: number,
   ) {
-    const matching = selected.flatMap((subscription) => {
+    const labelMatch = (subscription: TriggerSubscription) => {
       const label = parameterValue(subscription.parameters, "label");
       return label !== undefined && item.labels.includes(label) ? [{ subscription, label }] : [];
-    });
+    };
+    const matching = selected.flatMap(labelMatch);
     if (!item.open || matching.length === 0) return [];
     const workspaceId = workspace.config.id;
     const conditionLabels = new Set(
@@ -238,7 +233,7 @@ export const trackerTriggerSourceOf = (
           parameters: [{ id: "label", value: label }],
         }) satisfies TriggerEvent,
     );
-    const commentEvents = matching.flatMap(({ subscription, label }) => {
+    const commentEventsOf = ({ subscription, label }: (typeof matching)[number]) => {
       if (subscription.entry !== newCommentKey) return [];
       const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);
       return reads.prose.comments
@@ -255,7 +250,8 @@ export const trackerTriggerSourceOf = (
               parameters: [{ id: "label", value: label }],
             }) satisfies TriggerEvent,
         );
-    });
+    };
+    const commentEvents = matching.flatMap(commentEventsOf);
     return [{ id: item.id, reads, events: [...labelEvents, ...commentEvents] }];
   });
 
@@ -276,7 +272,7 @@ export const trackerTriggerSourceOf = (
     const [changed, labelled] = yield* Effect.all(
       [
         occurrences.length === 0
-          ? Effect.succeed(emptyTriggerRead)
+          ? Effect.succeed({ ...emptyTriggerRead })
           : issueTracker.openItemsChangedSince(workspace, (target) =>
               modifiedSinceLowerBound(cursors.get(target), occurrences, now),
             ),
