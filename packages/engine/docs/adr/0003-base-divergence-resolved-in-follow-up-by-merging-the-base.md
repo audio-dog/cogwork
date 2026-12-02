@@ -2,6 +2,8 @@
 
 Amended by ADR 0019. The engine owns push and pushes only with a plain push, so the agent no longer rebases and force-pushes for a linear-history repo. It escalates a base divergence instead.
 
+Amended by ADR [0044](../../../../docs/adr/0044-a-blocked-work-item-starts-on-the-stack-of-its-blockers.md). A branch that is only behind its base is left alone, with one exception: a branch behind a merged pull request that it was stacked on. The stack-aware follow-up Workflow merges the base into that branch.
+
 When the engine cuts an implement branch it starts from `origin/main` at that instant, and nothing re-integrates the base afterward. Once main moves and the two overlap, the pull request is `dirty` — it cannot merge — yet none of the three existing follow-up triggers (failing checks, changes-requested, new human comment) fire on it, so the PR sits silently unmergeable. We name this state **base divergence** (distinct from *branch divergence*, which is a branch versus its own remote) and make it a fourth follow-up trigger, read from GitHub's `mergeable_state` (`dirty`) during the reconcile poll. Only real conflicts count: a branch merely `behind` its base is left alone.
 
 The follow-up agent resolves it by **merging the base into the branch** and pushing to the same branch — the existing plain-push flow, no new authority granted. Only where a repo requires linear history does it **rebase and `git push --force-with-lease`**, escalating to a human if the lease fails rather than looping. The stall counter treats "was `dirty`, now mergeable" as progress, so an agent doing its job while main keeps moving is not mistaken for a stuck one.
