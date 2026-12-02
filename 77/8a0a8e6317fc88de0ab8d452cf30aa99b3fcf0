@@ -1,0 +1,19 @@
+apps/desktop/src/renderer/src/features/attention-session.tsx
+  s_9e3b23418a41b0::t_8f76f1cc8d1cc2 426-427
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "778a0a8e6317fc88de0ab8d452cf30aa99b3fcf0",
+  "prompts": {},
+  "sessions": {
+    "s_9e3b23418a41b0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "dd4bbab8-fe3f-4331-b583-48c8399814ce",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
