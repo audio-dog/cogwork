@@ -1,4 +1,4 @@
-import { assert, describe, it } from "@effect/vitest";
+import { assert, describe, it, vi } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -7,7 +7,6 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as Ref from "effect/Ref";
 import type * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
-import { vi } from "vitest";
 
 import { type CatalogApi, CatalogError, type CatalogSource, httpSource, makeService } from "./model-catalog";
 
@@ -70,16 +69,20 @@ describe("ModelCatalog", () => {
   it.effect("starts the TTL when the fetch completes", () =>
     Effect.gen(function* () {
       const fetches = yield* Ref.make(0);
+      const started = yield* Deferred.make<void>();
+      const release = yield* Deferred.make<void>();
       const source: CatalogSource = {
-        fetch: Ref.getAndUpdate(fetches, (count) => count + 1).pipe(
-          Effect.flatMap((attempt) =>
-            attempt === 0 ? Effect.sleep("2 seconds").pipe(Effect.as(api)) : Effect.succeed(api),
-          ),
+        fetch: Ref.update(fetches, (count) => count + 1).pipe(
+          Effect.andThen(Deferred.succeed(started, undefined)),
+          Effect.andThen(Deferred.await(release)),
+          Effect.as(api),
         ),
       };
       const catalog = yield* makeService(source, 1_000);
       const firstRead = yield* catalog.models(["anthropic"]).pipe(Effect.forkChild);
+      yield* Deferred.await(started);
       yield* TestClock.adjust("2 seconds");
+      yield* Deferred.succeed(release, undefined);
       yield* Fiber.join(firstRead);
       yield* catalog.models(["openai"]);
       assert.strictEqual(yield* Ref.get(fetches), 1);
@@ -144,25 +147,30 @@ const withFetch =
   <A, E, R>(effect: Effect.Effect<A, E, R>) =>
     effect.pipe(Effect.provide(FetchHttpClient.layer), Effect.provideService(FetchHttpClient.Fetch, fetch));
 
+const pendingUntilAbort =
+  (onAbort: () => void): typeof globalThis.fetch =>
+  (_input, init) => {
+    const response = Promise.withResolvers<Response>();
+    init?.signal?.addEventListener(
+      "abort",
+      () => {
+        onAbort();
+        response.reject(new DOMException("The request was aborted", "AbortError"));
+      },
+      { once: true },
+    );
+    return response.promise;
+  };
+
 describe("ModelCatalog httpSource", () => {
-  it.effect("serves the stale catalog when a refresh times out", () => {
-    const onAbort = vi.fn<() => void>();
-    const fetchStub = vi
-      .fn<typeof globalThis.fetch>()
-      .mockResolvedValueOnce(jsonResponse(api))
-      .mockImplementation((_input, init) => {
-        const response = Promise.withResolvers<Response>();
-        init?.signal?.addEventListener(
-          "abort",
-          () => {
-            onAbort();
-            response.reject(new DOMException("The request was aborted", "AbortError"));
-          },
-          { once: true },
-        );
-        return response.promise;
-      });
-    return Effect.gen(function* () {
+  const onAbort = vi.fn<() => void>();
+  const fetchStub = vi
+    .fn<typeof globalThis.fetch>()
+    .mockResolvedValueOnce(jsonResponse(api))
+    .mockImplementation(pendingUntilAbort(onAbort));
+
+  it.effect("serves the stale catalog when a refresh times out", () =>
+    Effect.gen(function* () {
       const client = yield* HttpClient.HttpClient;
       const catalog = yield* makeService(httpSource(client), 0);
       yield* catalog.models(["anthropic"]);
@@ -175,8 +183,8 @@ describe("ModelCatalog httpSource", () => {
       );
       assert.strictEqual(fetchStub.mock.calls.length, 2);
       assert.strictEqual(onAbort.mock.calls.length, 1);
-    }).pipe(withFetch(fetchStub));
-  });
+    }).pipe(withFetch(fetchStub)),
+  );
 
   it.effect("decodes a 200 api.json into the catalog shape", () =>
     Effect.gen(function* () {

@@ -25,10 +25,9 @@ const baseGit = {
 } satisfies GitService;
 
 it.layer(LogProbe.captureLayer)((it) => {
-  it.effect("logs each Git worktree and branch mutation once", () => {
-    const git = withTransitionLogging(baseGit);
-
-    return Effect.gen(function* () {
+  it.effect("logs each Git worktree and branch mutation once", () =>
+    Effect.gen(function* () {
+      const git = withTransitionLogging(baseGit);
       const logs = yield* LogProbe;
       yield* git.addWorktree({
         repoPath: "/repo",
@@ -57,6 +56,6 @@ it.layer(LogProbe.captureLayer)((it) => {
           ["rebased Git branch", { worktreePath: "/worktrees/feature", remote: "origin", branch: "feature" }],
         ],
       );
-    });
-  });
+    }),
+  );
 });

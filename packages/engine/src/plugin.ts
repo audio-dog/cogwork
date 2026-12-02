@@ -17,6 +17,7 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Predicate from "effect/Predicate";
 
@@ -191,38 +192,35 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
       Predicate.isTagged(requirement.readiness, "Ready"),
     );
     const connectionId = requirements[0]?.connection?.id;
-    return yield* Effect.forEach(
-      manifest.contributions,
-      (pointer) => {
-        const file = path.resolve(bundlePath, pointer.file);
-        return Effect.gen(function* () {
-          if (!isWithin(path, bundlePath, file)) {
-            return yield* failure("load Plugin contribution", manifest.pluginId, file, "file escapes bundle");
-          }
-          const canonicalBundle = yield* fs.realPath(bundlePath);
-          const canonicalFile = yield* fs.realPath(file);
-          if (!isWithin(path, canonicalBundle, canonicalFile)) {
-            return yield* failure("load Plugin contribution", manifest.pluginId, file, "file escapes bundle");
-          }
-          if (pointer.kind !== "mcp-server") {
-            yield* loadMarkdown(manifest.pluginId, canonicalFile);
-            return loadedContribution(manifest.pluginId, pointer, canonicalFile);
-          }
-          const loaded = yield* loadMcpServer(manifest.pluginId, canonicalFile);
-          const mcpServer =
-            connectionId === undefined
-              ? { ...loaded, credentialAvailable }
-              : { ...loaded, credentialAvailable, connectionId };
-          return loadedContribution(manifest.pluginId, pointer, canonicalFile, mcpServer);
-        }).pipe(
-          Effect.match({
-            onFailure: (error) => failedContribution(manifest.pluginId, pointer, file, error.message),
-            onSuccess: (contribution) => contribution,
-          }),
-        );
-      },
-      { concurrency: 1 },
-    );
+    const contributionOf = (pointer: PluginManifest["contributions"][number]) => {
+      const file = path.resolve(bundlePath, pointer.file);
+      return Effect.gen(function* () {
+        if (!isWithin(path, bundlePath, file)) {
+          return yield* failure("load Plugin contribution", manifest.pluginId, file, "file escapes bundle");
+        }
+        const canonicalBundle = yield* fs.realPath(bundlePath);
+        const canonicalFile = yield* fs.realPath(file);
+        if (!isWithin(path, canonicalBundle, canonicalFile)) {
+          return yield* failure("load Plugin contribution", manifest.pluginId, file, "file escapes bundle");
+        }
+        if (pointer.kind !== "mcp-server") {
+          yield* loadMarkdown(manifest.pluginId, canonicalFile);
+          return loadedContribution(manifest.pluginId, pointer, canonicalFile);
+        }
+        const loaded = yield* loadMcpServer(manifest.pluginId, canonicalFile);
+        const mcpServer =
+          connectionId === undefined
+            ? { ...loaded, credentialAvailable }
+            : { ...loaded, credentialAvailable, connectionId };
+        return loadedContribution(manifest.pluginId, pointer, canonicalFile, mcpServer);
+      }).pipe(
+        Effect.match({
+          onFailure: (error) => failedContribution(manifest.pluginId, pointer, file, error.message),
+          onSuccess: (contribution) => contribution,
+        }),
+      );
+    };
+    return yield* Effect.forEach(manifest.contributions, contributionOf, { concurrency: 1 });
   });
 
   const itemFrom = Effect.fn("PluginManager.itemFrom")(function* (
@@ -314,6 +312,9 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
     );
   });
 
+  const removeStaging = (staging: string) =>
+    fs.remove(staging, { recursive: true, force: true }).pipe(Effect.ignore);
+
   const provision = Effect.fn("PluginManager.provision")(function* (bundlePath: string, identity: string) {
     yield* fs.makeDirectory(config.provisionRoot, { recursive: true, mode: 0o700 });
     const destination = path.resolve(config.provisionRoot, identity);
@@ -327,10 +328,7 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
     });
     yield* fs
       .copy(bundlePath, staging, { overwrite: true })
-      .pipe(
-        Effect.andThen(fs.rename(staging, destination)),
-        Effect.ensuring(fs.remove(staging, { recursive: true, force: true }).pipe(Effect.ignore)),
-      );
+      .pipe(Effect.andThen(fs.rename(staging, destination)), Effect.ensuring(removeStaging(staging)));
     return destination;
   });
 
@@ -377,19 +375,25 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
         "identity escapes provision root",
       );
     }
-    if (!(yield* fs.exists(installedPath))) return null;
+    if (!(yield* fs.exists(installedPath))) return Option.none();
     const reclaimer = path.join(config.provisionRoot, ".reclaim");
     yield* fs.makeDirectory(reclaimer, { recursive: true, mode: 0o700 });
     const target = path.join(reclaimer, `${record.resolvedIdentity}--${record.installedAtMillis}`);
     yield* fs.rename(installedPath, target);
-    return { installedPath, target };
+    return Option.some({ installedPath, target });
   });
 
   const restore = Effect.fn("PluginManager.restore")(function* (
-    reclaimed: { readonly installedPath: string; readonly target: string } | null,
+    pluginId: string,
+    reclaimed: Option.Option<{ readonly installedPath: string; readonly target: string }>,
   ) {
-    if (!reclaimed) return;
-    yield* fs.rename(reclaimed.target, reclaimed.installedPath);
+    if (Option.isNone(reclaimed)) return;
+    const { installedPath, target } = reclaimed.value;
+    yield* fs
+      .rename(target, installedPath)
+      .pipe(
+        Effect.mapError((restoreError) => failure("restore Plugin", pluginId, installedPath, restoreError)),
+      );
   });
 
   const uninstall = Effect.fn("PluginManager.uninstall")(function* (pluginId: string) {
@@ -405,13 +409,7 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
         );
         yield* store.uninstallPlugin(pluginId).pipe(
           Effect.mapError((error) => failure("uninstall Plugin", pluginId, null, error)),
-          Effect.onExitIf(Exit.isFailure, () =>
-            restore(reclaimed).pipe(
-              Effect.mapError((restoreError) =>
-                failure("restore Plugin", pluginId, reclaimed?.installedPath ?? null, restoreError),
-              ),
-            ),
-          ),
+          Effect.onExitIf(Exit.isFailure, () => restore(pluginId, reclaimed)),
         );
         return {
           overview: yield* overview(),
@@ -423,46 +421,43 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
 
   if (store.health === "available") {
     const availableStore = store;
+    const adoptUpdate = (record: PluginInstall) =>
+      Effect.gen(function* () {
+        const entries = yield* readCatalog();
+        const entry = entries.find((candidate) => candidate.pluginId === record.pluginId);
+        if (!entry) return;
+        const bundlePath = yield* bundlePathOf(entry);
+        const manifest = yield* loadManifest(entry, bundlePath);
+        const identity = resolvedIdentity(manifest);
+        if (identity === record.resolvedIdentity) return;
+        const contributions = yield* contributionsOf(manifest, bundlePath);
+        yield* provision(bundlePath, identity);
+        const installedAtMillis = yield* Clock.currentTimeMillis;
+        yield* availableStore.withWrite(
+          availableStore.installPlugin(
+            { ...record, resolvedIdentity: identity, installedAtMillis },
+            manifest.contributions.map((pointer) =>
+              pluginContributionId(record.pluginId, pointer.kind, pointer.localName),
+            ),
+            contributions.flatMap((contribution) =>
+              contribution.kind === "mcp-server" && Predicate.isTagged(contribution.load, "Loaded")
+                ? [contribution.id]
+                : [],
+            ),
+          ),
+        );
+        yield* reclaim(record);
+      }).pipe(
+        Effect.catch((error) =>
+          Effect.logWarning("Plugin update was not adopted", {
+            pluginId: record.pluginId,
+            message: messageOf(error),
+          }),
+        ),
+      );
     yield* availableStore.picture.pipe(
       Effect.flatMap((picture) =>
-        Effect.forEach(
-          picture.pluginInstalls,
-          (record) =>
-            Effect.gen(function* () {
-              const entries = yield* readCatalog();
-              const entry = entries.find((candidate) => candidate.pluginId === record.pluginId);
-              if (!entry) return;
-              const bundlePath = yield* bundlePathOf(entry);
-              const manifest = yield* loadManifest(entry, bundlePath);
-              const identity = resolvedIdentity(manifest);
-              if (identity === record.resolvedIdentity) return;
-              const contributions = yield* contributionsOf(manifest, bundlePath);
-              yield* provision(bundlePath, identity);
-              const installedAtMillis = yield* Clock.currentTimeMillis;
-              yield* availableStore.withWrite(
-                availableStore.installPlugin(
-                  { ...record, resolvedIdentity: identity, installedAtMillis },
-                  manifest.contributions.map((pointer) =>
-                    pluginContributionId(record.pluginId, pointer.kind, pointer.localName),
-                  ),
-                  contributions.flatMap((contribution) =>
-                    contribution.kind === "mcp-server" && Predicate.isTagged(contribution.load, "Loaded")
-                      ? [contribution.id]
-                      : [],
-                  ),
-                ),
-              );
-              yield* reclaim(record);
-            }).pipe(
-              Effect.catch((error) =>
-                Effect.logWarning("Plugin update was not adopted", {
-                  pluginId: record.pluginId,
-                  message: messageOf(error),
-                }),
-              ),
-            ),
-          { discard: true, concurrency: 1 },
-        ),
+        Effect.forEach(picture.pluginInstalls, adoptUpdate, { discard: true, concurrency: 1 }),
       ),
       Effect.mapError((error) => failure("load Plugin installs", null, null, error)),
     );

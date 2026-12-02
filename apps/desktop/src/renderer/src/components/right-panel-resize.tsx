@@ -10,14 +10,6 @@ export const RIGHT_PANEL_MIN_WIDTH = 22 * 16;
 // Keep the main column usable no matter how wide the panel is dragged.
 const MAIN_CONTENT_MIN_WIDTH = 30 * 16;
 
-function storedPanelBounds(sidebarWidth: number, sidebarExpanded: boolean) {
-  return {
-    minWidth: RIGHT_PANEL_MIN_WIDTH,
-    mainContentMinWidth: MAIN_CONTENT_MIN_WIDTH,
-    reservedWidth: sidebarExpanded ? sidebarWidth : 0,
-  };
-}
-
 function insetWidth(wrapper: HTMLElement): number {
   const inset = wrapper.querySelector<HTMLElement>("[data-slot='sidebar-inset']");
   return inset?.getBoundingClientRect().width ?? window.innerWidth;
@@ -89,7 +81,9 @@ function useStoredRightPanelWidth(sidebarWidth: number, sidebarExpanded: boolean
   return useResizableWidth({
     storageKey: RIGHT_PANEL_STORAGE_KEY,
     defaultWidth: RIGHT_PANEL_DEFAULT_WIDTH,
-    ...storedPanelBounds(sidebarWidth, sidebarExpanded),
+    minWidth: RIGHT_PANEL_MIN_WIDTH,
+    mainContentMinWidth: MAIN_CONTENT_MIN_WIDTH,
+    reservedWidth: sidebarExpanded ? sidebarWidth : 0,
   });
 }
 
@@ -108,7 +102,7 @@ export function RightPanelWidthProvider({
   const rightPanel = useStoredRightPanelWidth(sidebarWidth, expanded);
   const panelStyle = {
     "--right-panel-width": `${rightPanel.width}px`,
-  } as CSSProperties;
+  } satisfies CSSProperties;
 
   return (
     <RightPanelWidthContext value={{ setWidth: rightPanel.setWidth, reset: rightPanel.reset }}>

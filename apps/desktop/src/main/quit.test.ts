@@ -1,7 +1,6 @@
-import { assert, it } from "@effect/vitest";
+import { assert, it, vi } from "@effect/vitest";
 import { Effect } from "effect";
 import type { Event } from "electron";
-import { vi } from "vitest";
 
 import { installShutdownBeforeQuit, type QuitApp } from "./quit";
 

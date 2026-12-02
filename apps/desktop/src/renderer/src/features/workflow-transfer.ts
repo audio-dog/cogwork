@@ -25,11 +25,8 @@ const noImportIssues: ImportIssues = {
   invalid: [],
 };
 
-const isSchemaIssue = (value: object): value is SchemaIssueNode =>
-  "_tag" in value && typeof value._tag === "string";
-
 const fieldName = (path: ReadonlyArray<PropertyKey>) =>
-  path.map((segment) => (typeof segment === "number" ? `item ${segment + 1}` : String(segment))).join(" ");
+  path.map((segment) => (Predicate.isNumber(segment) ? `item ${segment + 1}` : String(segment))).join(" ");
 
 const combineIssues = (left: ImportIssues, right: ImportIssues): ImportIssues => ({
   invalidJson: left.invalidJson || right.invalidJson,
@@ -71,11 +68,7 @@ const fieldSentence = (
   return [fields.length === 1 ? one(first) : many(fields)];
 };
 
-const importFailureMessage = (error: unknown) => {
-  if (typeof error !== "object" || error === null || !("issue" in error) || typeof error.issue !== "object") {
-    return "This file does not match a workflow.";
-  }
-  if (error.issue === null || !isSchemaIssue(error.issue)) return "This file does not match a workflow.";
+const importFailureMessage = (error: Schema.SchemaError) => {
   const found = walkIssue(error.issue, []);
   const sentences = [
     ...(found.invalidJson ? ["This file is not valid JSON."] : []),

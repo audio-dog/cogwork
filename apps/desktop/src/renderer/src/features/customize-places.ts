@@ -114,20 +114,23 @@ export function customizePlaces(picture: ConfigurationPicture): CustomizePlaces 
         ),
       }));
 
-    const inRepos = allPlaces
-      .filter((place) => place.workspaceId !== undefined)
-      .map((place) => {
-        const key = scopeKey(place);
-        const workspace = workspaces.find((entry) => entry.id === place.workspaceId);
-        return {
+    const repoGroups = (place: ScopeRef) => {
+      if (place.workspaceId === undefined) return [];
+      const key = scopeKey(place);
+      const workspace = workspaces.find((entry) => entry.id === place.workspaceId);
+      return [
+        {
           key,
           label: `${workspace?.name ?? "Unknown"} · ${scopeCopy[place.kind].name}`,
           rows: visible.filter(
             (contribution) =>
               !Authority.$is("plugin")(contribution.authority) && placeOf(contribution) === key,
           ),
-        };
-      });
+        },
+      ];
+    };
+
+    const inRepos = allPlaces.flatMap(repoGroups);
 
     return [
       { key: "settings-profile", label: scopeCopy["settings-profile"].name, rows: mine },

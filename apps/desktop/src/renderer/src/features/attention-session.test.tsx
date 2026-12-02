@@ -18,6 +18,7 @@ import { assert, beforeEach, describe, it, vi } from "@effect/vitest";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
+import * as Struct from "effect/Struct";
 import { act, useState } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -182,10 +183,10 @@ const plan = {
   ],
 };
 
-const attentionWith = (
+const attentionWith = <Plan,>(
   reason: typeof ParkReason.Encoded,
   commands: ReadonlyArray<string>,
-  activePlan: unknown = plan,
+  activePlan: Plan,
   summary = "Ready to comment",
   parked: { readonly lineage: unknown; readonly parentRun: unknown } = { lineage, parentRun: null },
 ) => ({
@@ -219,7 +220,7 @@ const notification = {
   atMillis: 40,
 };
 
-const snapshot = (attention: unknown, notifications: ReadonlyArray<unknown> = []) =>
+const snapshot = (attention: ReturnType<typeof attentionWith>, notifications: ReadonlyArray<unknown> = []) =>
   Effect.gen(function* () {
     return {
       attention: yield* decodeAttention(attention),
@@ -237,7 +238,7 @@ const defaultClient = (): AttentionClient => ({
   dismiss: () => Promise.resolve(),
 });
 
-const actOn = (run: () => unknown) => Effect.promise(() => act(() => Promise.resolve(run())));
+const actOn = <A,>(run: () => A) => Effect.promise(() => act(() => Promise.resolve(run())));
 
 const renderAttention = (value: {
   snapshot: AttentionSnapshot;
@@ -363,9 +364,10 @@ describe("AttentionClientProvider", () => {
           attentionWith(
             ReasonInput.AwaitingApproval({ plan: "run-817", digest: "shown-digest", revision: "revision-2" }),
             ["approve", "reject", "hand-back"],
+            plan,
           ),
         ),
-        client: { ...defaultClient(), approve },
+        client: Struct.assign(defaultClient(), { approve }),
       });
 
       yield* actOn(() => container.querySelector<HTMLButtonElement>('[aria-label="More"]')?.click());
@@ -396,7 +398,7 @@ describe("AttentionClientProvider", () => {
         snapshot: yield* snapshot(
           attentionWith(ReasonInput.HandedToYou(), ["choose-answer", "hand-back"], handedPlan),
         ),
-        client: { ...defaultClient(), chooseAnswer },
+        client: Struct.assign(defaultClient(), { chooseAnswer }),
       });
 
       yield* actOn(() => button(container, "Needs info")?.click());
@@ -432,7 +434,7 @@ describe("AttentionClientProvider", () => {
         snapshot: yield* snapshot(
           attentionWith(ReasonInput.Stuck({ summary: "Need a person" }), ["hand-back"], null),
         ),
-        client: { ...defaultClient(), handBack },
+        client: Struct.assign(defaultClient(), { handBack }),
       });
 
       yield* actOn(() => button(container, "Hand back")?.click());
@@ -530,7 +532,7 @@ describe("AttentionClientProvider", () => {
           attentionWith(ReasonInput.Stuck({ summary: "Need a person" }), ["hand-back"], null),
           [notification],
         ),
-        client: { ...defaultClient(), dismiss },
+        client: Struct.assign(defaultClient(), { dismiss }),
       });
 
       yield* actOn(() =>

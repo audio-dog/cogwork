@@ -104,12 +104,17 @@ export interface FailedWorkspace {
 /** A Failed workspace has no work to filter, but its settings page carries the error. */
 export const failedWorkspaces = (board: Board): FailedWorkspace[] =>
   [...board.workspaces.values()]
-    .filter(WorkspaceState.guards.Failed)
-    .map(({ id, displayName, source, message }) => ({
-      id: id ?? null,
-      label: displayName ?? id ?? source,
-      message,
-    }))
+    .flatMap((state) =>
+      WorkspaceState.guards.Failed(state)
+        ? [
+            {
+              id: state.id ?? null,
+              label: state.displayName ?? state.id ?? state.source,
+              message: state.message,
+            },
+          ]
+        : [],
+    )
     .sort((left, right) => left.label.localeCompare(right.label));
 
 export const runningRuns = (board: Board, filter: WorkspaceId | null): FeedRun[] =>
@@ -123,9 +128,11 @@ const feedQueueEntries = <Item extends TitledItem>(
   filter: WorkspaceId | null,
   items: ReadonlyArray<Item>,
 ) =>
-  items
-    .filter((item) => inWorkspace(filter, item.workspace))
-    .map((item) => ({ item, label: workItemLabel(item.workItem), title: titleOf(board, item) }));
+  items.flatMap((item) =>
+    inWorkspace(filter, item.workspace)
+      ? [{ item, label: workItemLabel(item.workItem), title: titleOf(board, item) }]
+      : [],
+  );
 
 export const queuedItems = (board: Board, filter: WorkspaceId | null): FeedQueued[] =>
   feedQueueEntries(board, filter, board.queue.queued);

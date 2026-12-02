@@ -65,7 +65,7 @@ export const harnessAlerts = ({
   readonly dismissed: Readonly<Record<string, string>>;
 }) => {
   const operations = enabledOperations(workflows, defaultHarness);
-  return (readiness?.harnesses ?? []).flatMap(({ harness, enabled, state }) => {
+  const alertsFor = ({ harness, enabled, state }: HarnessReadiness["harnesses"][number]) => {
     const label = providerLabel(harness);
     const problem = harnessProblem(label)(state);
     if (!problem) return [];
@@ -87,5 +87,6 @@ export const harnessAlerts = ({
       parked,
     };
     return [alert];
-  });
+  };
+  return (readiness?.harnesses ?? []).flatMap(alertsFor);
 };
