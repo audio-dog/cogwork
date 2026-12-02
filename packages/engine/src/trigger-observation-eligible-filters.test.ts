@@ -78,11 +78,10 @@ describe("TriggerObservation filters", () => {
     }).pipe(Effect.scoped),
   );
 
-  it.effect("admits a revision again after its Workflow is switched off and on", () =>
+  it.effect("offers a revision again after its Workflow is switched off and on only after a new read", () =>
     Effect.gen(function* () {
       const { observation, first, redeliver, current, document } =
         yield* observeFilteredTrigger(issueHasLabelKey);
-      yield* redeliver(first.revision, []);
 
       yield* Ref.set(current, record(false, document));
       assert.deepStrictEqual(yield* observation.eligible, []);
