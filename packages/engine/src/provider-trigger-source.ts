@@ -9,7 +9,6 @@ import {
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
@@ -18,9 +17,10 @@ import * as Stream from "effect/Stream";
 import type { IssueTrackerError, TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "./projector";
 import {
+  type ConditionState,
+  isConditionState,
   Recheck,
   SourceFailure,
-  type SourceReport,
   type TriggerEntry,
   type TriggerEvent,
   type TriggerSourceId,
@@ -111,19 +111,6 @@ export const labelsReadEveryPoll = (
       .flatMap(({ parameters }) => parameterValue(parameters, "label") ?? []),
   ),
 ];
-
-export const passedFilters = <Item>(filters: ReadonlyArray<ItemFilter<Item>>, item: Item) =>
-  filters.flatMap(({ entry, holds }) => (holds(item) ? [entry.key] : []));
-
-const failureReasonOf =
-  <Item>(item: Item) =>
-  ({ entry, failureReason }: ItemFilter<Item>) => {
-    const reason = failureReason(item);
-    return reason === undefined ? [] : [{ filter: entry.key, reason }];
-  };
-
-export const filterFailureReasons = <Item>(filters: ReadonlyArray<ItemFilter<Item>>, item: Item) =>
-  filters.filter(({ holds }) => !holds(item)).flatMap(failureReasonOf(item));
 
 interface IssueSnapshot<Item> {
   readonly id: string;
@@ -250,12 +237,15 @@ export interface ProviderPollCheckpoint<Cursor> {
 
 export interface ProviderPollRead<
   Cursor,
-  Report extends SourceReport,
+  Report extends ConditionState | TriggerEvent,
 > extends ProviderPollCheckpoint<Cursor> {
   readonly events: ReadonlyArray<Report>;
 }
 
-interface ProviderPollState<Cursor, Report extends SourceReport> extends ProviderPollCheckpoint<Cursor> {
+interface ProviderPollState<
+  Cursor,
+  Report extends ConditionState | TriggerEvent,
+> extends ProviderPollCheckpoint<Cursor> {
   readonly pending: ReadonlyArray<Report>;
 }
 
@@ -268,20 +258,18 @@ const jsonText = (value: TriggerEvent["target"] | TriggerEvent["parameters"] | n
 const eventIdentity = (event: TriggerEvent) =>
   `${keyOf(event.key)}:${event.entry}:${event.workspace}:${event.revision}:${jsonText(event.target ?? null)}:${jsonText(event.parameters ?? [])}`;
 
-const reportIdentity = (report: SourceReport) =>
-  Predicate.isTagged(report, "ConditionState")
-    ? `condition-state:${keyOf(report.key)}`
-    : eventIdentity(report);
+const reportIdentity = (report: ConditionState | TriggerEvent) =>
+  isConditionState(report) ? `condition-state:${keyOf(report.key)}` : eventIdentity(report);
 
-const reportOrder = (report: SourceReport) =>
-  Predicate.isTagged(report, "ConditionState") ? 0 : report.atMillis;
+const reportOrder = (report: ConditionState | TriggerEvent) =>
+  isConditionState(report) ? 0 : report.atMillis;
 
-const uniqueReports = <Report extends SourceReport>(reports: ReadonlyArray<Report>) =>
+const uniqueReports = <Report extends ConditionState | TriggerEvent>(reports: ReadonlyArray<Report>) =>
   [...new Map(reports.map((report) => [reportIdentity(report), report])).values()].sort(
     (left, right) => reportOrder(left) - reportOrder(right),
   );
 
-const poll = <Cursor, Report extends SourceReport, R>(
+const poll = <Cursor, Report extends ConditionState | TriggerEvent, R>(
   source: TriggerSourceId,
   state: Ref.Ref<ProviderPollState<Cursor, Report>>,
   delivered: Ref.Ref<number>,
@@ -307,7 +295,7 @@ const poll = <Cursor, Report extends SourceReport, R>(
 
 // A batch leaves `pending` only when the stream pulls again, so a restart that interrupts admission
 // emits the rest of the batch again rather than losing it behind an advanced cursor.
-export const providerPollingStream = <Cursor, Report extends SourceReport = TriggerEvent>(
+export const providerPollingStream = <Cursor, Report extends ConditionState | TriggerEvent = TriggerEvent>(
   source: TriggerSourceId,
 ) => {
   const state = Ref.makeUnsafe<ProviderPollState<Cursor, Report>>({ cursors: new Map(), pending: [] });

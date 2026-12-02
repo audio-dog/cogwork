@@ -7,8 +7,9 @@ import * as Stream from "effect/Stream";
 import type * as Take from "effect/Take";
 
 import type {
+  ConditionState,
   SourceFailure,
-  SourceReport,
+  TriggerEvent,
   TriggerSource,
   TriggerSourceId,
   TriggerSubscription,
@@ -16,14 +17,14 @@ import type {
 
 export interface ScriptedSource {
   readonly source: TriggerSource;
-  readonly emit: (report: SourceReport) => Effect.Effect<void>;
+  readonly emit: (report: ConditionState | TriggerEvent) => Effect.Effect<void>;
   readonly fail: (failure: SourceFailure) => Effect.Effect<void>;
   readonly subscriptions: Effect.Effect<ReadonlyArray<TriggerSubscription>>;
 }
 
 export const makeScriptedSource = (id: TriggerSourceId, entries: TriggerSource["entries"]) =>
   Effect.gen(function* () {
-    const signals = yield* PubSub.unbounded<Take.Take<SourceReport, SourceFailure>>();
+    const signals = yield* PubSub.unbounded<Take.Take<ConditionState | TriggerEvent, SourceFailure>>();
     const subscriptions = yield* Ref.make<ReadonlyArray<TriggerSubscription>>([]);
     const source: TriggerSource = {
       id,

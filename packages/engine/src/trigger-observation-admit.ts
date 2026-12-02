@@ -23,9 +23,9 @@ import {
 } from "./trigger-observation-subscriptions";
 import {
   type ConditionState,
+  isConditionState,
   ownsEntry,
   Recheck,
-  type SourceReport,
   type TriggerEvent,
   type TriggerSource,
   type TriggerSubscription,
@@ -172,9 +172,9 @@ export const make = (
     const admit = (
       source: TriggerSource,
       subscriptions: ReadonlyArray<TriggerSubscription>,
-      report: SourceReport,
+      report: ConditionState | TriggerEvent,
     ) =>
-      Predicate.isTagged(report, "ConditionState")
+      isConditionState(report)
         ? admitConditionState(source, subscriptions, report)
         : admitEvent(source, subscriptions, report);
 

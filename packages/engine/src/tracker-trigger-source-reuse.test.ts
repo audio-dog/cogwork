@@ -2,7 +2,6 @@ import { keyOf, type WorkItemId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import * as Predicate from "effect/Predicate";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
@@ -21,7 +20,12 @@ import {
   repositoryRead,
   tracker,
 } from "./tracker-trigger-source-fixtures";
-import type { SourceReport, TriggerSource } from "./trigger-source";
+import {
+  type ConditionState,
+  isConditionState,
+  type TriggerEvent,
+  type TriggerSource,
+} from "./trigger-source";
 
 describe("reuses the reads of an issue whose change time did not move", () => {
   const pollStart = 864_000_000;
@@ -80,7 +84,7 @@ describe("reuses the reads of an issue whose change time did not move", () => {
     source: TriggerSource,
     polls: number,
   ) {
-    const emitted: Array<SourceReport> = [];
+    const emitted: Array<ConditionState | TriggerEvent> = [];
     const observing = yield* source.observe(subscriptions).pipe(
       Stream.runForEach((event) => Effect.sync(() => emitted.push(event))),
       Effect.forkChild({ startImmediately: true }),
@@ -97,13 +101,9 @@ describe("reuses the reads of an issue whose change time did not move", () => {
     const reports = perPoll.flat();
     return {
       latestStates: new Map(
-        reports.flatMap((report) =>
-          Predicate.isTagged(report, "ConditionState") ? [[keyOf(report.key), report] as const] : [],
-        ),
+        reports.filter(isConditionState).map((state) => [keyOf(state.key), state] as const),
       ),
-      lastPollEvents: (perPoll.at(-1) ?? []).filter(
-        (report) => !Predicate.isTagged(report, "ConditionState"),
-      ),
+      lastPollEvents: (perPoll.at(-1) ?? []).filter((report) => !isConditionState(report)),
     };
   });
 

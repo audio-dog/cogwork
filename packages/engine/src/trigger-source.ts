@@ -15,6 +15,7 @@ import {
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
@@ -111,8 +112,15 @@ export const ConditionState = Schema.TaggedStruct("ConditionState", {
 });
 export type ConditionState = typeof ConditionState.Type;
 
-export const SourceReport = Schema.Union([ConditionState, TriggerEvent]);
-export type SourceReport = typeof SourceReport.Type;
+export const isConditionState = (report: ConditionState | TriggerEvent): report is ConditionState =>
+  Predicate.isTagged(report, "ConditionState");
+
+export const filterResultsOf = (filters: ConditionState["filters"]) => ({
+  passes: filters.flatMap(({ filter, holds }) => (holds ? [filter] : [])),
+  failureReasons: filters.flatMap(({ filter, holds, reason }) =>
+    holds || reason === null ? [] : [{ filter, reason }],
+  ),
+});
 
 export interface SweepCandidate {
   readonly key: WorkItemRef;
@@ -150,7 +158,7 @@ export interface TriggerEntry extends WorkflowCatalogEntry {
   readonly triggerKind: "condition" | "occurrence";
 }
 
-export interface TriggerSource<Report extends SourceReport = SourceReport> {
+export interface TriggerSource<Report extends ConditionState | TriggerEvent = ConditionState | TriggerEvent> {
   readonly id: TriggerSourceId;
   readonly entries: ReadonlyArray<TriggerEntry>;
   readonly filters?: ReadonlyArray<WorkflowCatalogEntry>;

@@ -10,10 +10,11 @@ import { Coordination, type CoordinationView } from "./coordination";
 import { lineageActed, type TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import { addressedSubscriptions } from "./trigger-observation-subscriptions";
-import type {
-  ConditionState as ReportedConditionState,
-  TriggerEvent,
-  TriggerSubscription,
+import {
+  type ConditionState as ReportedConditionState,
+  filterResultsOf,
+  type TriggerEvent,
+  type TriggerSubscription,
 } from "./trigger-source";
 import { operationKeyOf } from "./workflow-run-admission";
 
@@ -64,14 +65,7 @@ export const conditionEventsOf = ({
   filters,
   ...described
 }: ReportedConditionState): ReadonlyArray<TriggerEvent> =>
-  conditions.map((condition) => ({
-    ...described,
-    ...condition,
-    passes: filters.flatMap(({ filter, holds }) => (holds ? [filter] : [])),
-    failureReasons: filters.flatMap(({ filter, holds, reason }) =>
-      holds || reason === null ? [] : [{ filter, reason }],
-    ),
-  }));
+  conditions.map((condition) => ({ ...described, ...condition, ...filterResultsOf(filters) }));
 
 export const decisionOf = (
   subscriptions: ReadonlyArray<TriggerSubscription>,

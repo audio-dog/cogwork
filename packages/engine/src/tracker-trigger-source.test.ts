@@ -12,7 +12,6 @@ import {
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import * as Predicate from "effect/Predicate";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
@@ -37,7 +36,7 @@ import {
   repositoryRead,
   tracker,
 } from "./tracker-trigger-source-fixtures";
-import { ConditionState, type SourceReport, type TriggerEvent } from "./trigger-source";
+import { ConditionState, isConditionState, type TriggerEvent } from "./trigger-source";
 import type { WorkflowArtifactStoreService } from "./workflow-artifact-store";
 
 const workContext = RunPlanWorkContextProse.make({
@@ -64,13 +63,8 @@ const workContext = RunPlanWorkContextProse.make({
   ],
 });
 
-const conditionsOf = (report: SourceReport | undefined) =>
-  Predicate.isTagged(report, "ConditionState") ? report.conditions : [];
-
-const revisionsOf = (report: SourceReport) =>
-  Predicate.isTagged(report, "ConditionState")
-    ? report.conditions.map(({ revision }) => revision)
-    : [report.revision];
+const revisionsOf = (report: ConditionState | TriggerEvent) =>
+  isConditionState(report) ? report.conditions.map(({ revision }) => revision) : [report.revision];
 
 describe("Tracker Trigger source", () => {
   it.effect(
@@ -155,12 +149,12 @@ describe("Tracker Trigger source", () => {
       artifacts,
     );
     return Effect.gen(function* () {
-      const [state] = yield* source
+      const states = yield* source
         .observe([subscription(issueHasLabelKey, "labelled")])
-        .pipe(Stream.take(1), Stream.runCollect);
+        .pipe(Stream.take(1), Stream.filter(isConditionState), Stream.runCollect);
 
       assert.deepStrictEqual(
-        conditionsOf(state).map(({ cause }) => cause),
+        states.flatMap(({ conditions }) => conditions.map(({ cause }) => cause)),
         [Cause.cases.Cogwork.make({ origin: origin.item, lineage })],
       );
     });
@@ -426,7 +420,7 @@ describe("reports an issue's Condition state only when it changes", () => {
       Effect.succeed(registryState),
       null,
     );
-    const emitted: Array<SourceReport> = [];
+    const emitted: Array<ConditionState | TriggerEvent> = [];
     const observing = yield* source
       .observe([{ ...subscription(issueHasLabelKey, "labelled"), filters: [issueNotBlockedKey] }])
       .pipe(
@@ -445,7 +439,7 @@ describe("reports an issue's Condition state only when it changes", () => {
     return perPoll.map((reports) =>
       reports.map((report) => ({
         revisions: revisionsOf(report),
-        unblocked: Predicate.isTagged(report, "ConditionState") && report.filters.every(({ holds }) => holds),
+        unblocked: isConditionState(report) && report.filters.every(({ holds }) => holds),
       })),
     );
   });

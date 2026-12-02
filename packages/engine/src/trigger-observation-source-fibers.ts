@@ -3,6 +3,7 @@ import * as EffectCause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as FiberMap from "effect/FiberMap";
+import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
@@ -10,6 +11,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
 import { DaemonEventBus } from "./daemon-event-bus";
+import type { RegistryState } from "./projector";
 import { providerPollInterval } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";
 import type { Admit } from "./trigger-observation-admit";
@@ -17,14 +19,24 @@ import { TriggerObservationStore } from "./trigger-observation-store";
 import { fingerprintOf, sourceSubscriptions, subscriptionsOf } from "./trigger-observation-subscriptions";
 import { SweepReadPort } from "./trigger-observation-sweep";
 import {
+  ConditionState,
   type SourceFailure,
-  SourceReport,
+  TriggerEvent,
   type TriggerSource,
   type TriggerSubscription,
 } from "./trigger-source";
 import { Workflows } from "./workflow";
 
-const decodeSourceReport = Schema.decodeUnknownEffect(SourceReport);
+const decodeReport = Schema.decodeUnknownEffect(Schema.Union([ConditionState, TriggerEvent]));
+
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+
+// A source reports a Condition state only when it changes, and the assignee gate runs only when one
+// arrives; observing again from the start sends every state through a narrowed allowlist.
+const assigneeAllowlistsOf = ({ workspaces }: RegistryState) =>
+  Option.getOrThrow(
+    encodeJson(workspaces.map(({ config }) => [config.id, config.issueTracker.assigneeAllowlist ?? null])),
+  );
 
 const waitForRetry = (failure: SourceFailure) => {
   const retryRules = [
@@ -69,10 +81,10 @@ export const make = (
     ) =>
       source.observe(subscriptions, sweepReadPort, reportHealthOf(source)).pipe(
         Stream.runForEach((report) =>
-          decodeSourceReport(report).pipe(
+          decodeReport(report).pipe(
             Effect.matchEffect({
               onFailure: (error) =>
-                Effect.logWarning("Trigger source report does not decode; skipping it", {
+                Effect.logWarning("Condition state or Trigger event does not decode; skipping it", {
                   source: source.id,
                   item: keyOf(report.key),
                   message: error.message,
@@ -102,8 +114,9 @@ export const make = (
     const syncSource = Effect.fn("TriggerObservation.syncSource")(function* (
       source: TriggerSource,
       subscriptions: ReadonlyArray<TriggerSubscription>,
+      allowlists: string,
     ) {
-      const nextFingerprint = fingerprintOf(subscriptions);
+      const nextFingerprint = `${fingerprintOf(subscriptions)}:${allowlists}`;
       const currentFingerprint = (yield* Ref.get(fingerprints)).get(source.id);
       if (currentFingerprint === nextFingerprint) return;
       yield* Ref.update(fingerprints, (current) => new Map(current).set(source.id, nextFingerprint));
@@ -117,30 +130,30 @@ export const make = (
       yield* FiberMap.run(fibers, source.id, observe(source, subscriptions, nextFingerprint));
     });
 
+    const syncSources = Effect.fn("TriggerObservation.syncSources")(function* () {
+      const listed = yield* workflows.list;
+      const [atMillis, registryState] = yield* Effect.all([Clock.currentTimeMillis, registry.state], {
+        concurrency: 1,
+      });
+      const subscriptions = yield* store.activate(
+        subscriptionsOf(
+          listed.workflows,
+          registryState.workspaces.map(({ config }) => config.id),
+          conditionEntries,
+        ),
+        atMillis,
+      );
+      const allowlists = assigneeAllowlistsOf(registryState);
+      yield* Effect.forEach(
+        sources,
+        (source) => syncSource(source, sourceSubscriptions(source, subscriptions), allowlists),
+        { concurrency: 1, discard: true },
+      );
+    });
+
     const refresh = () =>
       refreshGate.withPermit(
-        workflows.list.pipe(
-          Effect.flatMap((listed) =>
-            Effect.all([Clock.currentTimeMillis, registry.state], { concurrency: 1 }).pipe(
-              Effect.flatMap(([atMillis, registryState]) =>
-                store.activate(
-                  subscriptionsOf(
-                    listed.workflows,
-                    registryState.workspaces.map(({ config }) => config.id),
-                    conditionEntries,
-                  ),
-                  atMillis,
-                ),
-              ),
-              Effect.flatMap((subscriptions) =>
-                Effect.forEach(
-                  sources,
-                  (source) => syncSource(source, sourceSubscriptions(source, subscriptions)),
-                  { concurrency: 1, discard: true },
-                ),
-              ),
-            ),
-          ),
+        syncSources().pipe(
           Effect.catchCause((cause) => Effect.logError("trigger subscription refresh failed", { cause })),
         ),
       );

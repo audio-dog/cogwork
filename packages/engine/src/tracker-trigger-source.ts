@@ -29,14 +29,12 @@ import {
   catchUpParameter,
   catchUpSince,
   conditionEntryKeys,
-  filterFailureReasons,
   isolateProviderItemRead,
   issueNotBlockedFilter,
   labelsReadEveryPoll,
   liveParameter,
   type ProviderPollCheckpoint,
   parameterValue,
-  passedFilters,
   providerCursorAfterRead,
   providerModifiedSinceGraceMillis,
   providerPollingStream,
@@ -49,9 +47,9 @@ import {
 } from "./provider-trigger-source";
 import {
   ConditionState,
+  filterResultsOf,
   healthMessageOf,
   Recheck,
-  type SourceReport,
   type TriggerEvent,
   type TriggerHealthReport,
   type TriggerSource,
@@ -125,14 +123,11 @@ interface WorkspaceConditions {
   readonly unread: ReadonlySet<WorkItemKey> | "every item";
 }
 
-const isUnread = ({ unread }: WorkspaceConditions, item: WorkItemKey) =>
-  unread === "every item" || unread.has(item);
-
 const changedStates = (reported: ReportedStates, read: WorkspaceConditions) => {
   const current = new Map(read.states.map((state) => [keyOf(state.key), state] as const));
   const ended = [...reported]
     .filter(([item, state]) => state.workspace === read.workspace && !current.has(item))
-    .filter(([item]) => !isUnread(read, item))
+    .filter(([item]) => read.unread !== "every item" && !read.unread.has(item))
     .map(([item, state]) => [item, { ...state, conditions: [] }] as const);
   return [...current, ...ended].filter(([item, state]) => !Equal.equals(reported.get(item), state));
 };
@@ -179,7 +174,7 @@ export const trackerTriggerSourceOf = (
   const issueFilters = [issueNotBlockedFilter(system)];
   const entries = trackerTriggerEntries(system);
   const conditionEntries = conditionEntryKeys(entries);
-  const pollingStream = providerPollingStream<WorkspacePollState, SourceReport>(system);
+  const pollingStream = providerPollingStream<WorkspacePollState, ConditionState | TriggerEvent>(system);
 
   const originCause = (workspace: WorkspaceId, id: WorkItemId) =>
     artifacts === null
@@ -259,11 +254,11 @@ export const trackerTriggerSourceOf = (
       workContext: workContextOf(reads.prose),
       assignees: item.assignees,
     } as const;
-    const shared = {
-      ...described,
-      passes: passedFilters(issueFilters, reads),
-      failureReasons: filterFailureReasons(issueFilters, reads),
-    } as const;
+    const filters = issueFilters.map(({ entry, holds, failureReason }) => {
+      const isHeld = holds(reads);
+      return { filter: entry.key, holds: isHeld, reason: isHeld ? null : (failureReason(reads) ?? null) };
+    });
+    const shared = { ...described, ...filterResultsOf(filters) } as const;
     const cause = yield* originCause(workspaceId, item.id);
     const state = ConditionState.make({
       ...described,
@@ -274,11 +269,7 @@ export const trackerTriggerSourceOf = (
         cause,
         atMillis,
       })),
-      filters: issueFilters.map(({ entry, holds, failureReason }) => ({
-        filter: entry.key,
-        holds: holds(reads),
-        reason: holds(reads) ? null : (failureReason(reads) ?? null),
-      })),
+      filters,
     });
     const commentEvents = matching.flatMap(({ subscription, label }) => {
       if (subscription.entry !== newCommentKey) return [];
