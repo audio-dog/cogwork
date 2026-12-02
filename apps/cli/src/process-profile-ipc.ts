@@ -19,8 +19,8 @@ import { profileFdTransport } from "./node-fs";
 const decodeRequestLine = Schema.decodeOption(Schema.fromJsonString(ProcessProfileRequest));
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 const daemonProfileTimeout = "110 seconds";
-const processSendTimeout = "5 seconds";
 const maxProfileRequestLineLength = 16_384;
+const profileResponseSendTimeout = "5 seconds";
 
 interface ProfileRequestLineState {
   readonly buffer: string;
@@ -108,7 +108,7 @@ const installFdProfileTransport = Effect.fn("ProcessProfileIpc.installFdTranspor
         ),
       ),
     ).pipe(
-      Effect.timeout(processSendTimeout),
+      Effect.timeout(profileResponseSendTimeout),
       Effect.catchTag("TimeoutError", (cause) =>
         ProcessProfileError.make({ operation: "send process profile response", cause }),
       ),
