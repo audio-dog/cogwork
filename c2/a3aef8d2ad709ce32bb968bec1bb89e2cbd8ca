@@ -1,0 +1,55 @@
+packages/engine/src/provider-runner.test.ts
+  s_1125c12819a8a2::t_b71b766bbd8b0a 37-43,74-78,124-126,150-154,166-167,169,171,175-176,191-192,194-195,219-222,229-230,244-245,250-251
+packages/engine/src/provider-runner.ts
+  s_1125c12819a8a2::t_f46df660820dfe 121-128,250,260-261
+configs/lint/areas/e-26.ts
+  s_4cfdfffb19f7f3::t_dd58670989286d 3-4,6-14
+packages/engine/src/provider-trigger-source.ts
+  s_381c4d43de10e7::t_ab2196a29dfd49 107-109,116-122,124,271-283,296-297,312-315
+packages/engine/src/providers.test.ts
+  s_ebcbaeac316d08::t_fce2026c6b7fe2 10-13,22,53-55,63
+packages/engine/src/pull-request-tool.test.ts
+  s_ebcbaeac316d08::t_db304e5b1a0cbf 56
+packages/engine/src/read-model.ts
+  s_ebcbaeac316d08::t_31c950e722d5ab 16-17,19,32,36,38,90-101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c2a3aef8d2ad709ce32bb968bec1bb89e2cbd8ca",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_381c4d43de10e7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b4f96dc1-0910-4357-b7b3-a5d509b1a635",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4cfdfffb19f7f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e247408-9224-413d-a6d9-35c752ff4327",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ebcbaeac316d08": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-af4250d213c5b7779",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
