@@ -4,6 +4,7 @@ import { SessionId, WorkItemId } from "@cogwork/contracts";
 import { RunLedger } from "@cogwork/engine";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, layer } from "@effect/vitest";
+import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -33,6 +34,17 @@ import {
   triageWorkflow,
   workspace,
 } from "./ledger-fixtures";
+
+const writeStore = (storePath: string, write: (sqlite: DatabaseSync) => void) =>
+  Effect.sync(() => new DatabaseSync(storePath)).pipe(
+    Effect.acquireDisposable,
+    Effect.flatMap((sqlite) =>
+      Effect.try({
+        try: () => write(sqlite),
+        catch: (cause) => new Cause.UnknownError(cause, "could not write the ledger store"),
+      }),
+    ),
+  );
 
 describe("sqlite RunLedger", () => {
   layer(
@@ -96,11 +108,7 @@ describe("sqlite RunLedger", () => {
       Effect.gen(function* () {
         const ledger = yield* RunLedger.CoreRunLedger;
         const storePath = yield* TestStorePath;
-        const sqlite = yield* Effect.acquireRelease(
-          Effect.sync(() => new DatabaseSync(storePath)),
-          (database) => Effect.sync(() => database.close()),
-        );
-        yield* Effect.sync(() => sqlite.exec("BEGIN EXCLUSIVE"));
+        yield* writeStore(storePath, (sqlite) => sqlite.exec("BEGIN EXCLUSIVE"));
 
         const error = yield* Effect.flip(ledger.acceptRun(record("locked", 1000), yield* runPlan("locked")));
 
@@ -165,12 +173,9 @@ describe("sqlite RunLedger", () => {
         );
 
         const storePath = yield* TestStorePath;
-        yield* Effect.acquireUseRelease(
-          Effect.sync(() => new DatabaseSync(storePath)),
-          (sqlite) =>
-            Effect.sync(() => sqlite.prepare("UPDATE runs SET events_pruned_at = 3000 WHERE id = ?").run(id)),
-          (sqlite) => Effect.sync(() => sqlite.close()),
-        );
+        yield* writeStore(storePath, (sqlite) =>
+          sqlite.prepare("UPDATE runs SET events_pruned_at = 3000 WHERE id = ?").run(id),
+        ).pipe(Effect.scoped);
         assert.strictEqual((yield* ledger.getRunSummary(id))?.eventsPrunedAtMillis, 3000);
       }),
     );
@@ -215,22 +220,17 @@ describe("sqlite RunLedger", () => {
         yield* ledger.insertRun(
           record(sessionReference, 3000, { branch: branchName("corrupt-session-branch"), session }),
         );
-        yield* Effect.acquireUseRelease(
-          Effect.sync(() => new DatabaseSync(storePath)),
-          (sqlite) =>
-            Effect.sync(() => {
-              sqlite.prepare("UPDATE runs SET status = 'unknown' WHERE id = ?").run(run);
-              sqlite.prepare("UPDATE run_plans SET plan = '' WHERE run_id = ?").run(plan);
-              sqlite.prepare("UPDATE runs SET session = '' WHERE id = ?").run(sessionReference);
-            }),
-          (sqlite) => Effect.sync(() => sqlite.close()),
-        );
+        yield* writeStore(storePath, (sqlite) => {
+          sqlite.prepare("UPDATE runs SET status = 'unknown' WHERE id = ?").run(run);
+          sqlite.prepare("UPDATE run_plans SET plan = '' WHERE run_id = ?").run(plan);
+          sqlite.prepare("UPDATE runs SET session = '' WHERE id = ?").run(sessionReference);
+        }).pipe(Effect.scoped);
         const logs: Array<{
           readonly message: unknown;
           readonly annotations: (typeof References.CurrentLogAnnotations)["Service"];
         }> = [];
         const logger = Logger.make<unknown, void>(({ fiber, message }) => {
-          logs.push({ message, annotations: { ...fiber.getRef(References.CurrentLogAnnotations) } });
+          logs.push({ message, annotations: fiber.getRef(References.CurrentLogAnnotations) });
         });
 
         const [storedRun, storedPlan, storedSession] = yield* Effect.all(
@@ -319,7 +319,7 @@ describe("sqlite RunLedger", () => {
       Effect.gen(function* () {
         const ledger = yield* RunLedger.CoreRunLedger;
         const subject = { title: "Fix login", url: "https://github.com/acme/web/issues/7" };
-        yield* ledger.insertRun({ ...record("subject-titled", 9200), subject, workflow: triageWorkflow });
+        yield* ledger.insertRun(record("subject-titled", 9200, { subject, workflow: triageWorkflow }));
         yield* ledger.insertRun(record("subject-absent", 9300));
 
         const summaries = yield* ledger.listRuns(10);

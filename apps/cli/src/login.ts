@@ -128,20 +128,17 @@ export const awaitLoopbackAuthorization = Effect.fn("cli.login.awaitLoopbackAuth
   const result = yield* Deferred.make<CallbackParams>();
   yield* HttpServer.serveEffect(callbackApp(result, config.expectedState, config.loginName));
   const opener = yield* BrowserOpener;
-  const callback = yield* Deferred.await(result).pipe(
-    Effect.timeout(callbackDeadline),
-    Effect.mapError(
-      () =>
+  const callback = yield* opener.open(config.authorizationUrl.href).pipe(
+    Effect.mapError((error) => new LoopbackAuthorizationError({ message: error.message })),
+    Effect.andThen(Deferred.await(result)),
+    Effect.raceFirst(Deferred.await(result)),
+    Effect.timeoutOrElse({
+      duration: callbackDeadline,
+      orElse: () =>
         new LoopbackAuthorizationError({
           message: `${config.loginName} login timed out waiting for the browser callback; retry.`,
         }),
-    ),
-    Effect.raceFirst(
-      opener.open(config.authorizationUrl.href).pipe(
-        Effect.mapError((error) => new LoopbackAuthorizationError({ message: error.message })),
-        Effect.andThen(Deferred.await(result)),
-      ),
-    ),
+    }),
   );
   if (callback.error !== null) {
     return yield* new LoopbackAuthorizationError({
