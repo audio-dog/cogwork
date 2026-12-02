@@ -1,0 +1,23 @@
+configs/lint/tests/rule-test-harness.mjs
+  s_1412edb0b283a3::t_e4576d86278df0 16
+scripts/format-edited-files.mjs
+  s_1412edb0b283a3::t_a9943db8de4683 8-11,13-16,19-22,48,51-52,54,86,89
+scripts/refuse-pull-request-creation.mjs
+  s_1412edb0b283a3::t_974fb867136da9 52,65,68-69,71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e3603be62dcbe5273df9a7b4163911c7ce5cb4a2",
+  "prompts": {},
+  "sessions": {
+    "s_1412edb0b283a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "27fde33d-357c-479b-ba27-e70fed7e6d8f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
