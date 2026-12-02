@@ -24,7 +24,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import {
-  backupRenameShapedStoreIfRequired,
+  backupStoreForRenameDiffIfRequired,
   bootFailureMessage,
   ControlStoreBootError,
   controlStoreSchemaStatements,
@@ -405,7 +405,7 @@ export const controlStoreClientLayer = (storePath: string, options: ControlStore
     Effect.map(prepareStoreDirectory(storePath), () =>
       SqliteClient.layer({
         filename: storePath,
-        ...(options.busyTimeout === undefined ? {} : { busyTimeout: options.busyTimeout }),
+        busyTimeout: options.busyTimeout,
       }),
     ),
   );
@@ -425,7 +425,7 @@ const prepareSchemaFallback = Effect.fn("ControlStore.prepareSchemaFallback")(
             Effect.provide(controlStoreClientLayer(storePath, options)),
           ),
         ).pipe(
-          Effect.flatMap((requiresBackup) => backupRenameShapedStoreIfRequired(storePath, requiresBackup)),
+          Effect.flatMap((requiresBackup) => backupStoreForRenameDiffIfRequired(storePath, requiresBackup)),
           Effect.andThen(initializeStoreFile(storePath)),
           Effect.as<ControlStoreBootError | null>(null),
         ),

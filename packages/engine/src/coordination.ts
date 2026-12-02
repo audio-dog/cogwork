@@ -152,29 +152,18 @@ const revisionClearedParks = new Set<ParkReason["_tag"]>([
 
 const failureParks = new Set<ParkReason["_tag"]>(["Stuck", "Exhausted"]);
 
-const gateRules = [
-  {
-    when: ({ ledger }: GateInput) => ledger.claim !== null,
-    resolve: ({ ledger }: GateInput) => CoordinationGate.Claimed({ claim: ledger.claim as ClaimType }),
-  },
-  {
-    when: ({ ledger, processedRevision }: GateInput) => ledger.revision?.observed === processedRevision,
-    resolve: () => CoordinationGate.Quiet(),
-  },
-  {
-    when: ({ park }: GateInput) => park !== null,
-    resolve: ({ park }: GateInput) => CoordinationGate.Parked({ reason: (park as ParkRecord).reason }),
-  },
-  {
-    when: ({ counters }: GateInput) => counters.hopCapped,
-    resolve: () => CoordinationGate.Parked({ reason: ParkReason.cases.HopCap.make({}) }),
-  },
-  {
-    when: ({ retryAtMillis, nowMillis }: GateInput) => retryAtMillis !== null && nowMillis < retryAtMillis,
-    resolve: ({ retryAtMillis }: GateInput) =>
-      CoordinationGate.AwaitingRetry({ retryAtMillis: retryAtMillis as number }),
-  },
-] as const;
+const gateRules: ReadonlyArray<(input: GateInput) => CoordinationGate | null> = [
+  ({ ledger }) => (ledger.claim === null ? null : CoordinationGate.Claimed({ claim: ledger.claim })),
+  ({ ledger, processedRevision }) =>
+    ledger.revision?.observed === processedRevision ? CoordinationGate.Quiet() : null,
+  ({ park }) => (park === null ? null : CoordinationGate.Parked({ reason: park.reason })),
+  ({ counters }) =>
+    counters.hopCapped ? CoordinationGate.Parked({ reason: ParkReason.cases.HopCap.make({}) }) : null,
+  ({ retryAtMillis, nowMillis }) =>
+    retryAtMillis !== null && nowMillis < retryAtMillis
+      ? CoordinationGate.AwaitingRetry({ retryAtMillis })
+      : null,
+];
 
 export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: number): CoordinationView => {
   const handback = newestByTime(ledger.handbacks);
@@ -245,7 +234,12 @@ export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: nu
       retryAtMillis: failureStateFor(ledger.attempts, barrierAtMillis, key).retryAtMillis,
       nowMillis,
     };
-    return gateRules.find(({ when }) => when(input))?.resolve(input) ?? CoordinationGate.Open();
+    return (
+      gateRules
+        .values()
+        .map((rule) => rule(input))
+        .find((gate) => gate !== null) ?? CoordinationGate.Open()
+    );
   };
   return {
     claim: ledger.claim,
@@ -380,7 +374,7 @@ export const makeCoordination = (
   ) {
     yield* authority(ref).park(ref, {
       reason,
-      ...(operation ? { operation } : {}),
+      operation,
       atMillis: yield* Clock.currentTimeMillis,
     });
     return yield* read(ref);

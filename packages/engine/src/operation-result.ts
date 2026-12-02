@@ -3,6 +3,7 @@ import * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
 import * as Data from "effect/Data";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as SchemaIssue from "effect/SchemaIssue";
@@ -32,9 +33,9 @@ const decodeJson = Schema.decodeUnknownResult(Schema.fromJsonString(Schema.Unkno
 const quotedKey = (key: string | number) => Option.getOrElse(encodeJson(key), () => String(key));
 
 const pathSegment = (entry: PathEntry, position: number) => {
-  const key = typeof entry === "object" ? entry.key : entry;
-  const named = typeof key === "string" && identifier.test(key);
-  if (!named) return `[${quotedKey(typeof key === "symbol" ? String(key) : key)}]`;
+  const key = Predicate.isPropertyKey(entry) ? entry : entry.key;
+  const named = Predicate.isString(key) && identifier.test(key);
+  if (!named) return `[${quotedKey(Predicate.isSymbol(key) ? String(key) : key)}]`;
   return position === 0 ? key : `.${key}`;
 };
 
@@ -43,13 +44,18 @@ const pathText = (path: ResultIssue["path"]) => path?.map(pathSegment).join("") 
 const issueText = ({ path, message }: ResultIssue) => `${pathText(path)}: ${message}`;
 
 const jsonToken = /"(?:[^"\\]|\\.)*"?|[{}[\]]/g;
-const depthChange: Record<string, number> = { "{": 1, "[": 1, "}": -1, "]": -1 };
+const depthChange = new Map([
+  ["{", 1],
+  ["[", 1],
+  ["}", -1],
+  ["]", -1],
+]);
 
 const objectEnd = (text: string, start: number) => {
   const brackets = Array.from(text.slice(start).matchAll(jsonToken)).filter(
     ([token]) => !token.startsWith('"'),
   );
-  const depths = Arr.scan(brackets, 0, (depth, [token]) => depth + (depthChange[token] ?? 0));
+  const depths = Arr.scan(brackets, 0, (depth, [token]) => depth + (depthChange.get(token) ?? 0));
   const closing = brackets.find((_, position) => depths[position + 1] === 0);
   return closing && start + closing.index + 1;
 };
@@ -101,10 +107,13 @@ const plainFailures = [
   },
 ];
 
-const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
+const squashedMessage = (cause: Cause.Cause<unknown>) => {
+  const error = Cause.squash(cause);
+  return error instanceof Error ? error.message : String(error);
+};
 
 export const failureDetail = (cause: Cause.Cause<unknown>) =>
-  plainFailures.find(({ matches }) => matches(cause))?.detail ?? errorMessage(Cause.squash(cause));
+  plainFailures.find(({ matches }) => matches(cause))?.detail ?? squashedMessage(cause);
 
 export const harnessStreamFailed = (cause: Cause.Cause<unknown>) =>
   RefusedResult.HarnessStreamFailed({ detail: failureDetail(cause) });

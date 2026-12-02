@@ -26,7 +26,7 @@ const workspaceOf = (
     Effect.map((config): RegisteredWorkspace => ({
       source: `${workspaceId}.workspace.ts`,
       contributions: [],
-      ...(repository ? { repository } : {}),
+      repository,
       config,
     })),
   );
