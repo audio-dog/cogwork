@@ -1,0 +1,93 @@
+apps/cli/src/connection-commands.ts
+  s_c358c5c52373cc::t_81059d245a56ea 60
+apps/cli/src/credentials.ts
+  s_c358c5c52373cc::t_e53b44770b7e95 13,210
+apps/cli/src/notion-login.test.ts
+  s_c358c5c52373cc::t_d77e9f8fa6e3f4 68
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  s_c358c5c52373cc::t_4989a8c6ab3710 111,118-120,219
+apps/desktop/src/renderer/src/components/connections-provider.tsx
+  s_c358c5c52373cc::t_b58a341752f6bc 17,42,89,105
+apps/desktop/src/renderer/src/components/connections-surface.test.tsx
+  s_c358c5c52373cc::t_01513ccba40444 33
+apps/desktop/src/renderer/src/components/connections-surface.tsx
+  s_c358c5c52373cc::t_35c66effff4b79 58,215,396-406,413
+apps/desktop/src/renderer/src/daemon/atoms.ts
+  s_c358c5c52373cc::t_c88181baebc04c 150
+apps/desktop/src/renderer/src/features/connection-form.ts
+  s_c358c5c52373cc::t_93d439cc389088 15
+apps/desktop/src/renderer/src/features/connections-view.ts
+  s_c358c5c52373cc::t_cfae1fcbdb4a79 26
+packages/contracts/src/rpc.ts
+  s_c358c5c52373cc::t_a05a3f83095fd5 393-397,475
+packages/engine/src/commands-connections.ts
+  s_c358c5c52373cc::t_3a1d7254231a5a 22,139,226,286-296
+packages/engine/src/connection-verify.ts
+  s_c358c5c52373cc::t_2261820beb4250 70,83-84
+packages/engine/src/connection.ts
+  s_c358c5c52373cc::t_fb15f8c4738c0a 37,46,127-134,144,284,298,389
+packages/engine/src/credential-store-resolution.ts
+  s_c358c5c52373cc::t_78b327855d2b00 43
+packages/engine/src/daemon-engine.ts
+  s_c358c5c52373cc::t_fe39e3521ea14b 84,285
+packages/engine/src/daemon-handlers.ts
+  s_c358c5c52373cc::t_08e63a9ba1bb73 30,174
+packages/engine/src/index.ts
+  s_c358c5c52373cc::t_1859a1edba69a1 22
+packages/engine/src/magic-patterns-login.ts
+  s_c358c5c52373cc::t_e70092fefb0452 1-24
+apps/cli/GLOSSARY.md
+  s_5596b616562515::t_fe2dc13e6078b7 58-61
+apps/cli/src/connection-commands.test.ts
+  s_5596b616562515::t_541a1b781353b1 136
+apps/cli/src/login-commands.ts
+  s_5596b616562515::t_d4d018447b2f9e 90,137-147,176
+apps/cli/src/magic-patterns-login.test.ts
+  s_5596b616562515::t_9b85e90c0eca9e 1-115
+apps/cli/src/magic-patterns-login.ts
+  s_5596b616562515::t_625cc554c0dc0e 1-74
+apps/cli/src/mcp-oauth-login.ts
+  s_5596b616562515::t_c9b63b848510f1 148
+apps/cli/src/rpc.ts
+  s_5596b616562515::t_31ecea5ab3282d 35,365
+packages/contracts/src/connection.test.ts
+  s_5596b616562515::t_7710275acb0ede 82-91,93-102,108
+packages/contracts/src/connection.ts
+  s_5596b616562515::t_14a49a4304982b 5-12,16,63-67
+packages/engine/src/connection-verify.test.ts
+  s_deea6f0341a8e6::t_aaf0622a13e471 116-121,124,127,131,134,137
+packages/engine/src/control-store-schema.ts
+  s_5596b616562515::t_d412356eeafe39 46-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e6435ac91c741526b9a0b4a103ba787520ed98d7",
+  "prompts": {},
+  "sessions": {
+    "s_5596b616562515": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "baaddd30-1b74-43ae-a811-0c5d27965a8d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c358c5c52373cc": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d8b89953-198e-4c1e-b78b-a98ea1507993",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_deea6f0341a8e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2237248d-cf03-4323-82cd-700d3eb53412",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
