@@ -201,8 +201,7 @@ describe("WorkflowRun", () => {
 
   const linearContribution: PluginContribution = {
     ...pluginServer("linear", true),
-    load: {
-      _tag: "Loaded",
+    load: PluginContributionLoad.cases.Loaded.make({
       mcpServer: {
         endpoint: linearGatedServer.endpoint,
         secretEnv: null,
@@ -210,7 +209,7 @@ describe("WorkflowRun", () => {
         credentialAvailable: true,
         connectionId: linearConnection,
       },
-    },
+    }),
   };
   const getIssue = {
     jsonrpc: "2.0",
