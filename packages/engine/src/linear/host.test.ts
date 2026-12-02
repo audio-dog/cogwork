@@ -205,7 +205,7 @@ describe("Linear reads over several teams", () => {
 });
 
 describe("Linear workflow issue creation", () => {
-  it.effect("creates the issue in the team that owns the origin item", () =>
+  it.effect("targets the team that owns the origin item when it replays a created issue", () =>
     Effect.gen(function* () {
       const artifact = yield* issueActionsOf(yield* LinearClient).createIssue(twoTeamWorkspace, {
         title: "Follow-up",

@@ -1,4 +1,4 @@
-import { afterEach, assert, describe, it, vi } from "@effect/vitest";
+import { afterEach, assert, describe, it, type Mock, vi } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -61,8 +61,6 @@ const documentOf = (init: RequestInit | undefined) =>
 
 const jsonResponse = ({ status = 200, body }: StubResponse) => Response.json(body, { status });
 
-// The Fetch reference resolves `globalThis.fetch` once and keeps it, so a stubbed global would leak
-// the first test's routing into every later one; the reference has to carry the stub instead.
 interface SentRequest {
   readonly url: string;
   readonly body: string;
@@ -72,6 +70,12 @@ class TokenEndpoint extends Context.Service<TokenEndpoint, { readonly sent: Read
   "@cogwork/engine/linear/oauth.test/TokenEndpoint",
 ) {}
 
+class AbortListener extends Context.Service<AbortListener, Mock<() => void>>()(
+  "@cogwork/engine/linear/oauth.test/AbortListener",
+) {}
+
+// The Fetch reference resolves `globalThis.fetch` once and keeps it, so a stubbed global would leak
+// the first test's routing into every later one; the reference has to carry the stub instead.
 const tokenEndpoint = (route: () => StubResponse) => {
   const sent: Array<SentRequest> = [];
   const respond = (input: RequestInfo | URL, body: string) => {
@@ -89,15 +93,19 @@ const tokenEndpoint = (route: () => StubResponse) => {
 const lastSentParams = (sent: ReadonlyArray<SentRequest>) =>
   Object.fromEntries(new URLSearchParams(sent.at(-1)?.body ?? ""));
 
-const withFetch =
-  (impl: typeof globalThis.fetch) =>
-  <A, E, R>(effect: Effect.Effect<A, E, R>) =>
-    effect.pipe(Effect.provide(FetchHttpClient.layer), Effect.provideService(FetchHttpClient.Fetch, impl));
-
 const hangingFetch = (onAbort: () => void) => (_input: RequestInfo | URL, init?: RequestInit) => {
   init?.signal?.addEventListener("abort", onAbort);
   return Promise.withResolvers<Response>().promise;
 };
+
+const hangingTokenEndpoint = Layer.provideMerge(
+  Layer.unwrap(
+    Effect.map(AbortListener, (onAbort) =>
+      Layer.merge(FetchHttpClient.layer, Layer.succeed(FetchHttpClient.Fetch, hangingFetch(onAbort))),
+    ),
+  ),
+  Layer.sync(AbortListener, () => vi.fn<() => void>()),
+);
 
 const stubLinear = (route: (document: string) => StubResponse) => {
   vi.stubGlobal(
@@ -211,18 +219,13 @@ describe("linear oauth helpers", () => {
 
   it.effect("fails a hanging refresh at the token endpoint deadline", () =>
     Effect.gen(function* () {
-      const onAbort = vi.fn<() => void>();
-      const requestFiber = yield* refresh("refresh-1").pipe(
-        Effect.flip,
-        withFetch(hangingFetch(onAbort)),
-        Effect.forkChild,
-      );
+      const requestFiber = yield* refresh("refresh-1").pipe(Effect.flip, Effect.forkChild);
       yield* TestClock.adjust("1 minute");
       const error = yield* Fiber.join(requestFiber);
       assert.strictEqual(error.account, "AUD");
       assert.include(error.message, "timed out");
-      assert.strictEqual(onAbort.mock.calls.length, 1);
-    }),
+      assert.strictEqual((yield* AbortListener).mock.calls.length, 1);
+    }).pipe(Effect.provide(hangingTokenEndpoint)),
   );
 
   it.effect("rejects a token response the schema does not accept", () =>
@@ -300,28 +303,19 @@ describe("linear oauth helpers", () => {
 
   it.effect("reports a clear error when Linear rejects the token exchange", () =>
     Effect.gen(function* () {
-      const error = yield* Effect.flip(
-        exchangeToken(exchangeParams).pipe(
-          withFetch(() => Promise.resolve(new Response("denied", { status: 400 }))),
-        ),
-      );
+      const error = yield* Effect.flip(exchangeToken(exchangeParams));
       assert.include(error.message, "HTTP 400");
-    }),
+    }).pipe(Effect.provide(tokenEndpoint(() => ({ status: 400, body: "denied" })))),
   );
 
   it.effect("fails a hanging token exchange at the token endpoint deadline", () =>
     Effect.gen(function* () {
-      const onAbort = vi.fn<() => void>();
-      const requestFiber = yield* exchangeToken(exchangeParams).pipe(
-        withFetch(hangingFetch(onAbort)),
-        Effect.flip,
-        Effect.forkChild,
-      );
+      const requestFiber = yield* exchangeToken(exchangeParams).pipe(Effect.flip, Effect.forkChild);
       yield* TestClock.adjust("1 minute");
       const error = yield* Fiber.join(requestFiber);
       assert.include(error.message, "timed out");
-      assert.strictEqual(onAbort.mock.calls.length, 1);
-    }),
+      assert.strictEqual((yield* AbortListener).mock.calls.length, 1);
+    }).pipe(Effect.provide(hangingTokenEndpoint)),
   );
 
   it.effect("discovers the organization's urlKey and the viewer's id via the SDK", () =>

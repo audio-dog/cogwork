@@ -1,4 +1,4 @@
-import { assert, describe, it, vi } from "@effect/vitest";
+import { assert, describe, it, type Mock, vi } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -82,10 +82,14 @@ const hangingFetch = (onAbort: () => void) => (_input: RequestInfo | URL, init?:
   return Promise.withResolvers<Response>().promise;
 };
 
-const withHangingTokenEndpoint =
-  (onAbort: () => void) =>
-  <A, E, R>(effect: Effect.Effect<A, E, R>) =>
-    Effect.provide(effect, grantEnvironment(hangingFetch(onAbort)));
+class AbortListener extends Context.Service<AbortListener, Mock<() => void>>()(
+  "@cogwork/engine/linear/client-credentials.test/AbortListener",
+) {}
+
+const hangingTokenEndpoint = Layer.provideMerge(
+  Layer.unwrap(Effect.map(AbortListener, (onAbort) => grantEnvironment(hangingFetch(onAbort)))),
+  Layer.sync(AbortListener, () => vi.fn<() => void>()),
+);
 
 const ok = (accessToken: string) => ({ body: tokenBody(accessToken) });
 
@@ -188,18 +192,14 @@ describe("linear client credentials", () => {
 
   it.effect("fails a hanging mint at the token endpoint deadline", () =>
     Effect.gen(function* () {
-      const onAbort = vi.fn<() => void>();
-      const requestFiber = yield* make().pipe(
-        Effect.flatMap((grant) => Effect.flip(grant.token(account))),
-        withHangingTokenEndpoint(onAbort),
-        Effect.forkChild,
-      );
+      const grant = yield* make();
+      const requestFiber = yield* grant.token(account).pipe(Effect.flip, Effect.forkChild);
       yield* TestClock.adjust("1 minute");
       const error = yield* Fiber.join(requestFiber);
       assert.strictEqual(error.account, "AUD");
       assert.include(error.message, "timed out");
-      assert.strictEqual(onAbort.mock.calls.length, 1);
-    }),
+      assert.strictEqual((yield* AbortListener).mock.calls.length, 1);
+    }).pipe(Effect.provide(hangingTokenEndpoint)),
   );
 
   it.effect("reports a token response it cannot read", () =>
