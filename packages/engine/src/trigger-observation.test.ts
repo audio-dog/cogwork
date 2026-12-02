@@ -1,12 +1,4 @@
-import {
-  Cause,
-  connectionIdOf,
-  keyOf,
-  LineageId,
-  ParkReason,
-  type WorkflowRecord,
-  WorkItemRef,
-} from "@cogwork/contracts";
+import { Cause, connectionIdOf, keyOf, LineageId, ParkReason, WorkItemRef } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -47,35 +39,50 @@ import {
   TriggerObservationStoreError,
   type TriggerObservationStoreService,
 } from "./trigger-observation-store";
-import { TriggerEventPayload, TriggerSources } from "./trigger-source";
+import { TriggerEventPayload, type TriggerSource, TriggerSources } from "./trigger-source";
 import { Workflows, type WorkflowsService } from "./workflow";
+
+const listedWorkflow = record(true);
+
+const listingBoth = (single: WorkflowsService): WorkflowsService => ({
+  ...single,
+  list: Effect.succeed({
+    workflows: [listedWorkflow, { ...listedWorkflow, id: otherWorkflowId }],
+    unreadable: [],
+  }),
+});
+
+const observationOf = (services: {
+  readonly workflows: WorkflowsService;
+  readonly coordination: CoordinationService;
+  readonly source: TriggerSource;
+  readonly store: TriggerObservationStoreService;
+}) =>
+  make.pipe(
+    Effect.provide(observationServicesLayer),
+    Effect.provideService(Workflows, services.workflows),
+    Effect.provideService(Coordination, services.coordination),
+    Effect.provideService(TriggerSources, [services.source]),
+    Effect.provideService(TriggerObservationStore, services.store),
+    Effect.provideServiceEffect(DaemonEventBus, makeDaemonEventBus),
+    Effect.provideServiceEffect(IssueTracker, makeEmptyIssueTracker),
+    Effect.provideService(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
+  );
 
 describe("TriggerObservation", () => {
   it.effect("admits every matching Workflow for one source revision", () =>
     Effect.gen(function* () {
-      const current = yield* Ref.make(record(true));
+      const current = yield* Ref.make(listedWorkflow);
       const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const scripted = yield* makeScriptedSource("clock", clockEntries);
-      const bus = yield* makeDaemonEventBus;
-      const workflows = {
-        ...workflowService(current),
-        list: Effect.succeed({
-          workflows: [record(true), { ...record(true), id: otherWorkflowId }],
-          unreadable: [],
-        }),
-      } satisfies WorkflowsService;
-      const observation = yield* make.pipe(
-        Effect.provide(observationServicesLayer),
-        Effect.provideService(Workflows, workflows),
-        Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
-        Effect.provideService(TriggerSources, [scripted.source]),
-        Effect.provideService(TriggerObservationStore, store),
-        Effect.provideService(DaemonEventBus, bus),
-        Effect.provideService(IssueTracker, yield* makeEmptyIssueTracker),
-        Effect.provideService(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
-      );
+      const observation = yield* observationOf({
+        workflows: listingBoth(workflowService(current)),
+        coordination: coordinationService(store.processed, observed, sourceRevision),
+        source: scripted.source,
+        store,
+      });
       yield* observation.refresh;
       yield* Effect.yieldNow;
       const changes = yield* observation.changes.pipe(
@@ -151,7 +158,7 @@ describe("TriggerObservation", () => {
 
   it.effect("keeps matching Workflow admissions invisible until the batch is durable", () =>
     Effect.gen(function* () {
-      const current = yield* Ref.make(record(true));
+      const current = yield* Ref.make(listedWorkflow);
       const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
@@ -166,23 +173,12 @@ describe("TriggerObservation", () => {
             Effect.andThen(store.putAll(admissions)),
           ),
       };
-      const workflows = {
-        ...workflowService(current),
-        list: Effect.succeed({
-          workflows: [record(true), { ...record(true), id: otherWorkflowId }],
-          unreadable: [],
-        }),
-      } satisfies WorkflowsService;
-      const observation = yield* make.pipe(
-        Effect.provide(observationServicesLayer),
-        Effect.provideService(Workflows, workflows),
-        Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
-        Effect.provideService(TriggerSources, [scripted.source]),
-        Effect.provideService(TriggerObservationStore, blockedStore),
-        Effect.provideService(DaemonEventBus, yield* makeDaemonEventBus),
-        Effect.provideService(IssueTracker, yield* makeEmptyIssueTracker),
-        Effect.provideService(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
-      );
+      const observation = yield* observationOf({
+        workflows: listingBoth(workflowService(current)),
+        coordination: coordinationService(store.processed, observed, sourceRevision),
+        source: scripted.source,
+        store: blockedStore,
+      });
       yield* observation.refresh;
       yield* Effect.yieldNow;
       yield* scripted.emit({
@@ -203,7 +199,7 @@ describe("TriggerObservation", () => {
 
   it.effect("retries an atomic Workflow admission batch on source redelivery", () =>
     Effect.gen(function* () {
-      const current = yield* Ref.make(record(true));
+      const current = yield* Ref.make(listedWorkflow);
       const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
@@ -217,32 +213,19 @@ describe("TriggerObservation", () => {
           Ref.updateAndGet(putCount, (count) => count + 1).pipe(
             Effect.flatMap((count) =>
               count === 1
-                ? Deferred.succeed(failedPut, undefined).pipe(
-                    Effect.andThen(
-                      Effect.fail(new TriggerObservationStoreError({ message: "write failed" })),
-                    ),
-                  )
-                : store.putAll(admissions).pipe(Effect.tap(() => Deferred.succeed(repairedPut, undefined))),
+                ? Effect.fail(new TriggerObservationStoreError({ message: "write failed" }))
+                : store.putAll(admissions),
             ),
+            Effect.tapError(() => Deferred.succeed(failedPut, undefined)),
+            Effect.tap(() => Deferred.succeed(repairedPut, undefined)),
           ),
       };
-      const workflows = {
-        ...workflowService(current),
-        list: Effect.succeed({
-          workflows: [record(true), { ...record(true), id: otherWorkflowId }],
-          unreadable: [],
-        }),
-      } satisfies WorkflowsService;
-      const observation = yield* make.pipe(
-        Effect.provide(observationServicesLayer),
-        Effect.provideService(Workflows, workflows),
-        Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
-        Effect.provideService(TriggerSources, [scripted.source]),
-        Effect.provideService(TriggerObservationStore, flakyStore),
-        Effect.provideService(DaemonEventBus, yield* makeDaemonEventBus),
-        Effect.provideService(IssueTracker, yield* makeEmptyIssueTracker),
-        Effect.provideService(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
-      );
+      const observation = yield* observationOf({
+        workflows: listingBoth(workflowService(current)),
+        coordination: coordinationService(store.processed, observed, sourceRevision),
+        source: scripted.source,
+        store: flakyStore,
+      });
       const sourceEvent = {
         ...event,
         key: WorkItemRef.cases.SlackMessage.make({ team: "T123", channel: "C123", ts: "900.000" }),
@@ -271,38 +254,31 @@ describe("TriggerObservation", () => {
 
   it.effect("observes and parks one rejection before admitting every matching Trigger", () =>
     Effect.gen(function* () {
-      const current = yield* Ref.make<WorkflowRecord>({
-        ...record(true),
-        workingCopy: granolaDocument,
-        publishedCopy: granolaDocument,
-      });
+      const current = yield* Ref.make(record(true, granolaDocument));
       const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
-      const parks = yield* Ref.make<ReadonlyArray<unknown>>([]);
+      const parks = yield* Ref.make<ReadonlyArray<{ readonly observed: unknown; readonly reason: unknown }>>(
+        [],
+      );
       const baseCoordination = coordinationService(store.processed, observed, sourceRevision);
       const coordination: CoordinationService = {
         ...baseCoordination,
         park: (ref, reason) =>
           baseCoordination.read(ref).pipe(
-            Effect.tap((view) => Effect.sync(() => assert.isNotNull(view.revision))),
-            Effect.andThen(Ref.update(parks, (current) => [...current, reason])),
+            Effect.flatMap((view) =>
+              Ref.update(parks, (current) => [...current, { observed: view.revision?.observed, reason }]),
+            ),
             Effect.andThen(baseCoordination.read(ref)),
           ),
       };
       const scripted = yield* makeScriptedSource("granola", granolaEntries);
-      const bus = yield* makeDaemonEventBus;
-      const tracker = yield* makeEmptyIssueTracker;
-      const observation = yield* make.pipe(
-        Effect.provide(observationServicesLayer),
-        Effect.provideService(Workflows, workflowService(current)),
-        Effect.provideService(Coordination, coordination),
-        Effect.provideService(TriggerSources, [scripted.source]),
-        Effect.provideService(TriggerObservationStore, store),
-        Effect.provideService(DaemonEventBus, bus),
-        Effect.provideService(IssueTracker, tracker),
-        Effect.provideService(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
-      );
+      const observation = yield* observationOf({
+        workflows: workflowService(current),
+        coordination,
+        source: scripted.source,
+        store,
+      });
       yield* Effect.yieldNow;
       yield* observation.refresh;
       const changes = yield* observation.changes.pipe(
@@ -329,18 +305,20 @@ describe("TriggerObservation", () => {
       assert.lengthOf(yield* observation.eligible, 2);
       assert.strictEqual(yield* Ref.get(observed), 1);
       assert.deepStrictEqual(yield* Ref.get(parks), [
-        ParkReason.cases.PlanRejected.make({ reason: "Granola note has no transcript", entry: granolaEntry }),
+        {
+          observed: "2026-10-29T15:00:00.000Z",
+          reason: ParkReason.cases.PlanRejected.make({
+            reason: "Granola note has no transcript",
+            entry: granolaEntry,
+          }),
+        },
       ]);
     }).pipe(Effect.scoped),
   );
 
   it.effect("records an unmatched revision without reopening prior admissions", () =>
     Effect.gen(function* () {
-      const current = yield* Ref.make<WorkflowRecord>({
-        ...record(true),
-        workingCopy: granolaDocument,
-        publishedCopy: granolaDocument,
-      });
+      const current = yield* Ref.make(record(true, granolaDocument));
       const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
@@ -359,17 +337,12 @@ describe("TriggerObservation", () => {
             ),
       };
       const scripted = yield* makeScriptedSource("granola", granolaEntries);
-      const bus = yield* makeDaemonEventBus;
-      const observation = yield* make.pipe(
-        Effect.provide(observationServicesLayer),
-        Effect.provideService(Workflows, workflowService(current)),
-        Effect.provideService(Coordination, coordination),
-        Effect.provideService(TriggerSources, [scripted.source]),
-        Effect.provideService(TriggerObservationStore, store),
-        Effect.provideService(DaemonEventBus, bus),
-        Effect.provideService(IssueTracker, yield* makeEmptyIssueTracker),
-        Effect.provideService(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
-      );
+      const observation = yield* observationOf({
+        workflows: workflowService(current),
+        coordination,
+        source: scripted.source,
+        store,
+      });
       yield* Effect.yieldNow;
       yield* observation.refresh;
       const firstRevision = "2026-10-29T15:00:00.000Z";
