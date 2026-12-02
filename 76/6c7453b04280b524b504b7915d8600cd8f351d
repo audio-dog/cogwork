@@ -1,0 +1,131 @@
+apps/desktop/src/renderer/src/features/plugin-configuration.test.ts
+  s_b5eb88ca91b67e::t_87e45b60869c8f 54
+configs/lint/areas/e-27.ts
+  s_b5eb88ca91b67e::t_cfea10c136ad61 3-4,6-18
+configs/lint/areas/e-28.ts
+  s_b5eb88ca91b67e::t_e78bd16b9690a8 3-4,6-15
+configs/lint/areas/e-32.ts
+  s_b5eb88ca91b67e::t_34806b7e51c934 3-4,6-21
+packages/claude-code/GLOSSARY.md
+  s_b5eb88ca91b67e::t_d043cfbf92ce1d 24
+packages/claude-code/src/fixtures/fake-claude.mjs
+  s_b5eb88ca91b67e::t_4ef1beabf4c8e6 91
+packages/claude-code/src/harness-environment.test.ts
+  s_b5eb88ca91b67e::t_6f0cb6f0add3e7 107
+packages/claude-code/src/harness-fixtures.ts
+  s_b5eb88ca91b67e::t_29e20a3c6bde17 402
+packages/claude-code/src/harness-host.test.ts
+  s_b5eb88ca91b67e::t_2b189c36239200 218-220
+packages/claude-code/src/harness-native-arguments.ts
+  s_b5eb88ca91b67e::t_85ffc9d59793f3 49,72
+packages/claude-code/src/harness.ts
+  s_b5eb88ca91b67e::t_678445ed54fda2 307,313-316,335
+packages/contracts/src/plugin.ts
+  s_b5eb88ca91b67e::t_5ef2d292076ce4 7,30
+packages/contracts/src/resource-reference.ts
+  s_b5eb88ca91b67e::t_92b30367591a85 5-7,11
+packages/engine/GLOSSARY-runs.md
+  s_b5eb88ca91b67e::t_510ec8e542269f 54
+packages/engine/plugins/bundles/notion/mcp/notion.json
+  s_b5eb88ca91b67e::t_b87e67fd0eda7d 14-15
+packages/engine/src/hosted-plugin-install.test.ts
+  s_b5eb88ca91b67e::t_d9a6a6794e87a8 24,32,49,102,107,109,127,134
+packages/engine/src/plugin-manifest.ts
+  s_b5eb88ca91b67e::t_0e310165d574f6 9,58
+packages/engine/src/plugin.test.ts
+  s_b5eb88ca91b67e::t_89ce03ab007cb3 229-233
+packages/engine/src/plugin.ts
+  s_b5eb88ca91b67e::t_cf8cdd989044d7 159
+packages/engine/src/registry.ts
+  s_b5eb88ca91b67e::t_8176fcb11e4a82 142,144,160-163,165-167
+packages/engine/src/replay-harness.test.ts
+  s_b5eb88ca91b67e::t_f6b6b63c092e18 5,125,160,208
+packages/engine/src/replay-harness.ts
+  s_b5eb88ca91b67e::t_e3671fe2ebfb18 111-118,121-123,302-304,306,403,407-464
+packages/engine/src/run-control.test.ts
+  s_b5eb88ca91b67e::t_29f32ecf6edb37 10,17-21,26,28,30,41,43,51,61-62,84,86,92,106,116-117
+packages/engine/src/run-control.ts
+  s_b5eb88ca91b67e::t_37a1e9c761e7d8 6,40-71,77-93
+packages/engine/src/run-ledger.test.ts
+  s_b5eb88ca91b67e::t_91caf1ee409367 69-71,101-102
+packages/engine/src/run-ledger.ts
+  s_b5eb88ca91b67e::t_295909ecb31d22 147-149,151,196-203,213-227,242-244,260,342,402,408-410
+packages/engine/src/run-plan-mcp.test.ts
+  s_b5eb88ca91b67e::t_eebb46a8062503 24
+packages/engine/src/run-plan-resolution.ts
+  s_b5eb88ca91b67e::t_7defea4a495bfd 8,60,69,74-85,191-199,230
+packages/engine/src/run-preparation.test.ts
+  s_b5eb88ca91b67e::t_69fc7331bbcf73 318-322
+packages/engine/src/run-preparation.ts
+  s_b5eb88ca91b67e::t_1126cf677c7a0b 6,8,10,34,37-38,42,73-77,145,154-172,178,184-185,299
+packages/engine/src/run-recorder.test.ts
+  s_b5eb88ca91b67e::t_fe556d8ae6d70a 14,115-117,119-120,199-201
+packages/engine/src/scheduler.ts
+  s_b5eb88ca91b67e::t_4c4ec33e578458 264-276,292-301,303-305,320,326-328,334
+packages/engine/src/session-store.test.ts
+  s_b5eb88ca91b67e::t_fa21e27763fe85 157-159
+packages/engine/src/slack-source.test.ts
+  s_b5eb88ca91b67e::t_d549fd93c2da77 170,172
+packages/engine/src/slack-source.ts
+  s_b5eb88ca91b67e::t_07552aa3526157 9,13,166-167,170-172,180,183,207-219,221,223,225,227-229,252-256,285,287-288,292,294,299,307,310,323-324,329,332,334,342,345,406-408,414-421,446-448,460-461
+packages/engine/src/slack-write.test.ts
+  s_b5eb88ca91b67e::t_4a0cf0137efd7f 28-34,49-50,125-127,130-131,140-166,170,172-173,202,209-210,274,295-296
+packages/engine/src/sqlite-schema.ts
+  s_b5eb88ca91b67e::t_d300ff83064f5a 72-95,97-98
+packages/engine/src/tracker-trigger-source.test.ts
+  s_b5eb88ca91b67e::t_efa88e4fc21b82 15,19,66-71,75-84,121,124-143,148-150,152-165,167-172,177-183,189,192,195-202,204,210,214-215,217-224,233-234,236-241,248-249,264-265,267-271,285-286,288-293,298-302,304,306,312-317,319-324,340,353-354
+packages/engine/src/tracker-trigger-source.ts
+  s_b5eb88ca91b67e::t_3747d669e1685d 88-90,153-156,159-165,175-185,203,206-207,236,253-254,275
+packages/engine/src/trigger-observation-eligibility.ts
+  s_b5eb88ca91b67e::t_02abc852dee610 273,455-460,464,468-486,488-491
+packages/engine/src/trigger-observation-waiting.test.ts
+  s_b5eb88ca91b67e::t_787b36d6503563 1,75-109
+packages/engine/src/trigger-observation.ts
+  s_b5eb88ca91b67e::t_b3aff30b439950 33-34,64,77-78,90-91
+packages/engine/src/workflow-action-plan.ts
+  s_b5eb88ca91b67e::t_b0d8e4144641ed 211-241,246-250
+packages/engine/src/workflow-actions-cogwork.ts
+  s_b5eb88ca91b67e::t_c33995f475d08f 52,76,123
+packages/engine/src/workflow-actions-issue.test.ts
+  s_b5eb88ca91b67e::t_1e1852842c2f83 95-117,130,142-144,159-165
+packages/engine/src/workflow-actions-issue.ts
+  s_b5eb88ca91b67e::t_19b69538909856 11,45,52,56,59,64,67-68,70,76,88-93,99,101-102,117,163-164,167,189-191,199,207,213
+packages/engine/src/workflow-actions-slack.ts
+  s_b5eb88ca91b67e::t_e074de1fb79352 14,65-68,109,114
+packages/engine/src/workflow-actions-source-control.ts
+  s_b5eb88ca91b67e::t_dc856a9fbc7f47 13,43-47,52,55,63,70,74,83-85,107-109,115-117,122,131-144,146-147,164-166,193-201,205,208,211,274-276
+packages/engine/src/workflow-attention.test.ts
+  s_b5eb88ca91b67e::t_eba22c6209c047 22,99-112,168-170,172-173,188-190,194-195
+packages/engine/src/workflow-attention.ts
+  s_b5eb88ca91b67e::t_6716c31606c548 6,8-9,13,17,20,96-161,180-214,220-222
+packages/engine/src/workflow-machine-readiness.test.ts
+  s_b5eb88ca91b67e::t_f19de58bd2225a 16,120,144-158,161,163-165,168-200,225-226,228-229,234
+packages/engine/src/workflow-notification.ts
+  s_b5eb88ca91b67e::t_a6a08bf2780a5e 48-56,61,65-78,100-106
+packages/engine/src/workflow-options.ts
+  s_b5eb88ca91b67e::t_66053754572c46 25-32
+packages/engine/src/workflow-run-attempts.ts
+  s_b5eb88ca91b67e::t_2382d1aba9192f 36,38,113-118,127,131,181,225-229,287,320-321,372,377-383,385-388,398-400,418-420,447
+packages/engine/src/workflow-run-fixtures.ts
+  s_b5eb88ca91b67e::t_f2ce82b6fecece 208,292
+packages/engine/src/workflow-run-resource-needs.test.ts
+  s_b5eb88ca91b67e::t_ad805c3bc92b12 1-110
+packages/engine/src/workflow-run-run-plan.test.ts
+  s_b5eb88ca91b67e::t_c52585139170c4 165,177-179,212,234,335,345
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "766c7453b04280b524b504b7915d8600cd8f351d",
+  "prompts": {},
+  "sessions": {
+    "s_b5eb88ca91b67e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97119e0f-c95c-4ac9-a9fd-ad968a0604be",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
