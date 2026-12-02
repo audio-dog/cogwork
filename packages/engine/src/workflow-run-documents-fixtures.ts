@@ -102,7 +102,7 @@ export const workflowService: WorkflowsService = {
   switch: () => Effect.die("unused"),
   delete: () => Effect.die("unused"),
   list: Effect.succeed({ workflows: [workflowRecord], unreadable: [] }),
-  get: () => Effect.succeed(workflowRecord),
+  get: () => Effect.succeed({ ...workflowRecord }),
   validate: () => Effect.succeed([]),
   catalog: Effect.succeed({
     catalog: {

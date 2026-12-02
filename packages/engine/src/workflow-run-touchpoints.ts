@@ -14,8 +14,11 @@ import * as Predicate from "effect/Predicate";
 import * as Struct from "effect/Struct";
 
 import { Coordination } from "./coordination";
+import type { GitError } from "./git";
+import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
 import { SourceControlProvider } from "./source-control";
+import type { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { operationKeyOf } from "./workflow-run-admission";
@@ -31,9 +34,17 @@ const waitingReviewTarget = (plan: WorkflowActionPlan) => {
   const waiting = plan.steps.some(
     ({ entry, status }) => entry === "cogwork.wait-for-approval" && status === "pending",
   );
-  if (!waiting) return null;
-  return plan.steps.find(({ target }) => Predicate.isTagged(target, "NamedPullRequest"))?.target ?? null;
+  if (!waiting) return Option.none();
+  return Option.fromNullishOr(
+    plan.steps.find(({ target }) => Predicate.isTagged(target, "NamedPullRequest"))?.target,
+  );
 };
+
+const skipFailedProbe = (path: string, error: GitError) =>
+  Effect.logWarning("worktree probe failed; handing back without it", {
+    path,
+    message: error.message,
+  }).pipe(Effect.as(null));
 
 export const make = Effect.fn("WorkflowRun.makeTouchpoints")(function* <E, R>(
   dependencies: PendingPlan.PendingPlanDependencies<E, R>,
@@ -48,39 +59,43 @@ export const make = Effect.fn("WorkflowRun.makeTouchpoints")(function* <E, R>(
   const { currentPlan, rebuildPlan, recordDecision, finishTouchpointPlan, executeClaimedPlan } =
     yield* PendingPlan.make(dependencies);
 
+  const refreshReviewPlan = Effect.fn("WorkflowRun.refreshReviewPlan")(function* (
+    source: SourceControlProvider["Service"],
+    plan: WorkflowActionPlan,
+    admissions: ReadonlyArray<TriggerAdmission>,
+    workspaces: ReadonlyArray<RegisteredWorkspace>,
+  ) {
+    const waitingTarget = waitingReviewTarget(plan);
+    if (Option.isNone(waitingTarget)) return;
+    const target = waitingTarget.value;
+    if (!Predicate.isTagged(target, "NamedPullRequest")) return;
+    const workspace = workspaces.find(({ config }) => config.id === target.workspace);
+    if (!workspace) return;
+    const pullRequest = yield* source.readPullRequest(workspace, `#${target.number}`);
+    if (pullRequest === null || pullRequest.headSha === target.headSha) return;
+    const admission = admissions.find(
+      (candidate) =>
+        keyOf(candidate.event.key) === plan.item &&
+        candidate.subscription.workflow === plan.workflow &&
+        candidate.event.revision === plan.revision,
+    );
+    if (!admission) return;
+    yield* coordination.handBack(admission.event.key, {
+      by: "cogwork",
+      note: "The pull request received a new commit. Review the new head.",
+    });
+    yield* actionPlans.remove(plan.item, plan.workflow, plan.attempt);
+  });
+
   const refreshReviewPlans = Effect.fn("WorkflowRun.refreshReviewPlans")(function* () {
     if (sourceControl === null) return;
     const plans = yield* actionPlans.list;
     const admissions = yield* observationStore.admissions;
     const workspaces = (yield* registry.state).workspaces;
-    yield* Effect.forEach(
-      plans,
-      (plan) => {
-        const target = waitingReviewTarget(plan);
-        if (target?._tag !== "NamedPullRequest") return Effect.void;
-        const workspace = workspaces.find(({ config }) => config.id === target.workspace);
-        if (!workspace) return Effect.void;
-        return sourceControl.readPullRequest(workspace, `#${target.number}`).pipe(
-          Effect.flatMap((pullRequest) => {
-            if (pullRequest === null || pullRequest.headSha === target.headSha) return Effect.void;
-            const admission = admissions.find(
-              (candidate) =>
-                keyOf(candidate.event.key) === plan.item &&
-                candidate.subscription.workflow === plan.workflow &&
-                candidate.event.revision === plan.revision,
-            );
-            if (!admission) return Effect.void;
-            return coordination
-              .handBack(admission.event.key, {
-                by: "cogwork",
-                note: "The pull request received a new commit. Review the new head.",
-              })
-              .pipe(Effect.andThen(actionPlans.remove(plan.item, plan.workflow, plan.attempt)));
-          }),
-        );
-      },
-      { discard: true, concurrency: 1 },
-    );
+    yield* Effect.forEach(plans, (plan) => refreshReviewPlan(sourceControl, plan, admissions, workspaces), {
+      discard: true,
+      concurrency: 1,
+    });
   });
 
   const approve = Effect.fn("WorkflowRun.approve")(function* (payload: {
@@ -217,14 +232,9 @@ export const make = Effect.fn("WorkflowRun.makeTouchpoints")(function* <E, R>(
     if (worktrees === null) return;
     const path = probedWorktreePath(blocked);
     if (path === undefined) return;
-    const operation = yield* worktrees.operationInProgress(path).pipe(
-      Effect.catchTag("GitError", (error) =>
-        Effect.logWarning("worktree probe failed; handing back without it", {
-          path,
-          message: error.message,
-        }).pipe(Effect.as(null)),
-      ),
-    );
+    const operation = yield* worktrees
+      .operationInProgress(path)
+      .pipe(Effect.catchTag("GitError", (error) => skipFailedProbe(path, error)));
     if (operation === null) return;
     return yield* PendingPlan.failTouchpoint(
       "worktree-blocked",

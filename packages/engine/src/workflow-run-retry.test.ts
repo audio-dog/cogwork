@@ -107,180 +107,180 @@ const executeRepeatedly = Effect.fn("WorkflowRunTest.executeRepeatedly")(functio
 const resendRequest = (agentText: string) =>
   `${agentText}\n\nDo no other work unless an issue above needs it.`;
 
-describe("WorkflowRun", () => {
-  it.effect("declines an empty pull request before recording its action plan", () => {
-    const workspace = {
-      source: "control-store:workspace",
-      repository: "owner/repo",
-      contributions: [],
-      config: WorkspaceConfig.make({
-        id: WorkspaceId.make("github"),
-        displayName: "github",
-        checkoutPath: "/repos/github",
-        issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
-        linearHistory: false,
-      }),
-    } satisfies RegisteredWorkspace;
-    const issue = decodeWorkItem("#820");
-    const issueEntry = decodeEntry("github.issue-label");
-    const openEntry = decodeEntry("github.open-pull-request");
-    const reason = "head 820 is not ahead of origin/main";
-    const issueAdmission = {
-      ...admission,
-      event: {
-        ...admission.event,
-        key: WorkItemRef.cases.Issue.make({ workspace: workspace.config.id, id: issue }),
-        entry: issueEntry,
-        workspace: workspace.config.id,
+const declinesEmptyPullRequest = () => {
+  const workspace = {
+    source: "control-store:workspace",
+    repository: "owner/repo",
+    contributions: [],
+    config: WorkspaceConfig.make({
+      id: WorkspaceId.make("github"),
+      displayName: "github",
+      checkoutPath: "/repos/github",
+      issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+      linearHistory: false,
+    }),
+  } satisfies RegisteredWorkspace;
+  const issue = decodeWorkItem("#820");
+  const issueEntry = decodeEntry("github.issue-label");
+  const openEntry = decodeEntry("github.open-pull-request");
+  const reason = "head 820 is not ahead of origin/main";
+  const issueAdmission = {
+    ...admission,
+    event: {
+      ...admission.event,
+      key: WorkItemRef.cases.Issue.make({ workspace: workspace.config.id, id: issue }),
+      entry: issueEntry,
+      workspace: workspace.config.id,
+    },
+    subscription: {
+      ...admission.subscription,
+      entry: issueEntry,
+      workspaces: [workspace.config.id],
+    },
+  } satisfies TriggerAdmission;
+  const pullRequestDocument = WorkflowDocument.make({
+    ...document,
+    workspaces: WorkflowWorkspaceSelection.cases.Listed.make({ workspaces: [workspace.config.id] }),
+    triggers: [{ ...document.triggers[0], entry: issueEntry, parameters: [] }],
+    operations: [
+      {
+        ...document.operations[0],
+        permissionProfile: "full",
+        questions: [],
+        transitions: [
+          {
+            when: [],
+            actions: [{ entry: openEntry, parameters: [] }],
+            handOff: null,
+          },
+        ],
       },
-      subscription: {
-        ...admission.subscription,
-        entry: issueEntry,
-        workspaces: [workspace.config.id],
+    ],
+  });
+  const sourceService = {
+    ...emptySourceControl,
+    resolvePullRequest: () => Effect.succeed(null),
+    openWorkflowPullRequest: () => Effect.die("must not open"),
+  };
+  const worktreeService = {
+    ensure: () =>
+      Effect.succeed({
+        branch: BranchName.make("820"),
+        path: "/worktrees/820",
+        created: true,
+        operationInProgress: null,
+      }),
+    pullRequestReadiness: () => Effect.succeed(PullRequestReadiness.Declined({ reason })),
+  };
+  const service = {
+    ...workflowService,
+    list: Effect.succeed({
+      workflows: [{ ...workflowRecord, publishedCopy: pullRequestDocument }],
+      unreadable: [],
+    }),
+    get: () => Effect.succeed({ ...workflowRecord, publishedCopy: pullRequestDocument }),
+    catalog: Effect.succeed({
+      catalog: {
+        entries: [
+          {
+            key: issueEntry,
+            name: "Issue has label",
+            kind: "trigger",
+            system: "github",
+            connection: "github",
+            requires: [],
+            parameters: [],
+            itemKind: "issue",
+            actsOn: [],
+            requiresWorkspace: true,
+            workspaceSource: null,
+            permissionProfile: "read-only",
+            agentInputs: [],
+            emits: [],
+          },
+          {
+            key: openEntry,
+            name: "Open a pull request",
+            kind: "action",
+            system: "github",
+            connection: "github",
+            requires: [],
+            parameters: [],
+            itemKind: null,
+            actsOn: ["issue"],
+            requiresWorkspace: true,
+            workspaceSource: "item-else-agent",
+            permissionProfile: "full",
+            agentInputs: ["pr_title", "pr_body"],
+            emits: [],
+          },
+        ],
+        instructionPackages: [],
+        harnesses: [],
       },
-    } satisfies TriggerAdmission;
-    const pullRequestDocument = WorkflowDocument.make({
-      ...document,
-      workspaces: WorkflowWorkspaceSelection.cases.Listed.make({ workspaces: [workspace.config.id] }),
-      triggers: [{ ...document.triggers[0], entry: issueEntry, parameters: [] }],
-      operations: [
-        {
-          ...document.operations[0],
-          permissionProfile: "full",
-          questions: [],
-          transitions: [
-            {
-              when: [],
-              actions: [{ entry: openEntry, parameters: [] }],
-              handOff: null,
-            },
-          ],
-        },
-      ],
-    });
-    const sourceService = {
-      ...emptySourceControl,
-      resolvePullRequest: () => Effect.succeed(null),
-      openWorkflowPullRequest: () => Effect.die("must not open"),
-    };
-    const worktreeService = {
-      ensure: () =>
-        Effect.succeed({
-          branch: BranchName.make("820"),
-          path: "/worktrees/820",
-          created: true,
-          operationInProgress: null,
-        }),
-      pullRequestReadiness: () => Effect.succeed(PullRequestReadiness.Declined({ reason })),
-    };
-    const service = {
-      ...workflowService,
-      list: Effect.succeed({
-        workflows: [{ ...workflowRecord, publishedCopy: pullRequestDocument }],
-        unreadable: [],
-      }),
-      get: () => Effect.succeed({ ...workflowRecord, publishedCopy: pullRequestDocument }),
-      catalog: Effect.succeed({
-        catalog: {
-          entries: [
-            {
-              key: issueEntry,
-              name: "Issue has label",
-              kind: "trigger",
-              system: "github",
-              connection: "github",
-              requires: [],
-              parameters: [],
-              itemKind: "issue",
-              actsOn: [],
-              requiresWorkspace: true,
-              workspaceSource: null,
-              permissionProfile: "read-only",
-              agentInputs: [],
-              emits: [],
-            },
-            {
-              key: openEntry,
-              name: "Open a pull request",
-              kind: "action",
-              system: "github",
-              connection: "github",
-              requires: [],
-              parameters: [],
-              itemKind: null,
-              actsOn: ["issue"],
-              requiresWorkspace: true,
-              workspaceSource: "item-else-agent",
-              permissionProfile: "full",
-              agentInputs: ["pr_title", "pr_body"],
-              emits: [],
-            },
-          ],
-          instructionPackages: [],
-          harnesses: [],
-        },
-        machine: {
-          workspaces: [
-            {
-              id: workspace.config.id,
-              binds: ["github"],
-            },
-          ],
-          connections: [],
-          harnesses: [{ name: harnessName, available: true }],
-          defaultHarness: harnessName,
-          readyNeeds: [],
-        },
-      }),
-    } satisfies WorkflowsService;
+      machine: {
+        workspaces: [
+          {
+            id: workspace.config.id,
+            binds: ["github"],
+          },
+        ],
+        connections: [],
+        harnesses: [{ name: harnessName, available: true }],
+        defaultHarness: harnessName,
+        readyNeeds: [],
+      },
+    }),
+  } satisfies WorkflowsService;
 
-    const testLayer = Layer.mergeAll(
-      requirements,
-      Layer.succeed(SourceControlProvider, sourceService),
-      Layer.mock(WorktreeManager, worktreeService),
+  const testLayer = Layer.mergeAll(
+    requirements,
+    Layer.succeed(SourceControlProvider, sourceService),
+    Layer.mock(WorktreeManager, worktreeService),
+  );
+
+  const result = {
+    summary: "Open it",
+    stuck: false,
+    answers: {},
+    inputs: { pr_title: "Open output actions", pr_body: "Closes #820" },
+  };
+  const personText = `The engine did not open the pull request: ${reason}.`;
+  const agentText = `The engine did not open a pull request from your previous result: ${reason}. Correct the branch before you return the result.`;
+
+  return Effect.gen(function* () {
+    const { runner, coordination } = yield* testProgram(
+      [result, result, result],
+      { registry: { ...emptyRegistry, workspaces: [workspace] } },
+      service,
     );
 
-    const result = {
-      summary: "Open it",
-      stuck: false,
-      answers: {},
-      inputs: { pr_title: "Open output actions", pr_body: "Closes #820" },
-    };
-    const personText = `The engine did not open the pull request: ${reason}.`;
-    const agentText = `The engine did not open a pull request from your previous result: ${reason}. Correct the branch before you return the result.`;
+    assert.strictEqual(yield* runner.execute(issueAdmission), "retry");
+    assert.strictEqual(yield* runner.execute(issueAdmission), "retry");
+    assert.strictEqual(yield* runner.execute(issueAdmission), "completed");
+    const ledger = yield* RunLedger;
+    const runs = yield* ledger.listRuns(10);
+    const attempts = yield* Ref.get(coordination.attempts);
+    assert.deepStrictEqual(
+      {
+        statuses: runs.map(({ status }) => status).toSorted(),
+        reasons: attempts.map(({ reason }) => reason),
+        park: (yield* Ref.get(coordination.parks)).at(-1)?.reason,
+        nextRunIssues: yield* previousResultIssues(),
+      },
+      {
+        statuses: ["declined", "declined", "exhausted"],
+        reasons: [personText, personText, personText],
+        park: ParkReason.cases.Exhausted.make({ reason: personText }),
+        nextRunIssues: [agentText, agentText],
+      },
+    );
+    assert.isNull(yield* (yield* WorkflowActionPlanStore).pending(keyOf(issueAdmission.event.key), workflow));
+  }).pipe(Effect.provide(testLayer), Effect.scoped);
+};
 
-    return Effect.gen(function* () {
-      const { runner, coordination } = yield* testProgram(
-        [result, result, result],
-        { registry: { ...emptyRegistry, workspaces: [workspace] } },
-        service,
-      );
-
-      assert.strictEqual(yield* runner.execute(issueAdmission), "retry");
-      assert.strictEqual(yield* runner.execute(issueAdmission), "retry");
-      assert.strictEqual(yield* runner.execute(issueAdmission), "completed");
-      const ledger = yield* RunLedger;
-      const runs = yield* ledger.listRuns(10);
-      const attempts = yield* Ref.get(coordination.attempts);
-      assert.deepStrictEqual(
-        {
-          statuses: runs.map(({ status }) => status).toSorted(),
-          reasons: attempts.map(({ reason }) => reason),
-          park: (yield* Ref.get(coordination.parks)).at(-1)?.reason,
-          nextRunIssues: yield* previousResultIssues(),
-        },
-        {
-          statuses: ["declined", "declined", "exhausted"],
-          reasons: [personText, personText, personText],
-          park: ParkReason.cases.Exhausted.make({ reason: personText }),
-          nextRunIssues: [agentText, agentText],
-        },
-      );
-      assert.isNull(
-        yield* (yield* WorkflowActionPlanStore).pending(keyOf(issueAdmission.event.key), workflow),
-      );
-    }).pipe(Effect.provide(testLayer), Effect.scoped);
-  });
+describe("WorkflowRun", () => {
+  it.effect("declines an empty pull request before recording its action plan", declinesEmptyPullRequest);
 
   const refusedResults = [
     {

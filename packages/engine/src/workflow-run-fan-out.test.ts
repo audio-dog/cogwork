@@ -13,10 +13,12 @@ import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
+import * as Struct from "effect/Struct";
 
 import { type IssueTrackerService, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { RunLedger } from "./run-ledger";
+import type { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStoreError } from "./trigger-observation-store";
 import type { WorkflowsService } from "./workflow";
 import { admission, granolaAdmission } from "./workflow-run-admissions-fixtures";
@@ -28,6 +30,17 @@ import {
   workflowServiceWith,
 } from "./workflow-run-documents-fixtures";
 import { requirements, testProgram } from "./workflow-run-fixtures";
+
+const fanOutChildShape = ({ event, lineage }: TriggerAdmission) => {
+  const child = Predicate.isTagged(event.key, "FanOutChild") ? event.key : null;
+  return {
+    tag: event.key._tag,
+    parent: child?.parent ?? null,
+    run: child?.run ?? null,
+    position: child?.position ?? null,
+    lineage,
+  };
+};
 
 const exerciseFanOut = Effect.fn("WorkflowRunTest.exerciseFanOut")(function* (
   summaries: ReadonlyArray<string>,
@@ -62,16 +75,7 @@ const exerciseFanOut = Effect.fn("WorkflowRunTest.exerciseFanOut")(function* (
   const firstKey = children[0]?.event.key;
   const childRun = Predicate.isTagged(firstKey, "FanOutChild") ? firstKey.run : null;
   assert.deepStrictEqual(
-    children.map(({ event, lineage }) => {
-      const child = Predicate.isTagged(event.key, "FanOutChild") ? event.key : null;
-      return {
-        tag: event.key._tag,
-        parent: child?.parent ?? null,
-        run: child?.run ?? null,
-        position: child?.position ?? null,
-        lineage,
-      };
-    }),
+    children.map(fanOutChildShape),
     summaries.map((_, position) => ({
       tag: "FanOutChild" as const,
       parent: keyOf(granolaAdmission.event.key),
@@ -222,8 +226,7 @@ describe("WorkflowRun", () => {
         ],
       });
       const baseCatalogResult = yield* workflowService.catalog;
-      const granolaService = {
-        ...workflowServiceWith(granolaDocument),
+      const granolaService = Struct.assign(workflowServiceWith(granolaDocument), {
         catalog: Effect.succeed({
           ...baseCatalogResult,
           catalog: {
@@ -235,25 +238,22 @@ describe("WorkflowRun", () => {
             ],
           },
         }),
-      } satisfies WorkflowsService;
+      }) satisfies WorkflowsService;
       const writes = yield* Ref.make<ReadonlyArray<string>>([]);
       const baseTracker = yield* makeEmptyIssueTracker;
       const tracker = {
         ...baseTracker,
         createIssue: (workspace: Parameters<IssueTrackerService["createIssue"]>[0], input) =>
-          Ref.modify(writes, (current) => {
-            const issue = WorkItemId.make(`#${current.length + 100}`);
-            return [
-              WorkflowActionArtifact.make({
-                kind: "IssueCreated",
-                workspace: workspace.config.id,
-                issue,
-                url: `https://example.test/issues/${issue.slice(1)}`,
-                origin: input.origin,
-              }),
-              [...current, `create:${input.title}`],
-            ];
-          }),
+          Ref.modify(writes, (current) => [
+            WorkflowActionArtifact.make({
+              kind: "IssueCreated",
+              workspace: workspace.config.id,
+              issue: WorkItemId.make(`#${current.length + 100}`),
+              url: `https://example.test/issues/${current.length + 100}`,
+              origin: input.origin,
+            }),
+            [...current, `create:${input.title}`],
+          ]),
         commentIssue: (_workspace, issue, body) =>
           Ref.update(writes, (current) => [...current, `comment:${issue}:${body}`]),
       } satisfies IssueTrackerService;

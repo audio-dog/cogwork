@@ -176,7 +176,6 @@ export const make = Effect.gen(function* () {
   const machineSource = yield* MachineReadinessSource;
   const harness = yield* Harness;
   const catalog = catalogOf(contributions, harness);
-  const templates = contributions.flatMap((contribution) => contribution.templates);
   const options = workflowOptionsOf(contributions.flatMap((contribution) => contribution.options ?? []));
   const unavailable = ControlStoreFailure.make({
     operation: "read Workflows",
@@ -246,17 +245,19 @@ export const make = Effect.gen(function* () {
   const writeAndPublish = <A, E>(write: Effect.Effect<A, E>, publish: (value: A) => Effect.Effect<unknown>) =>
     store.withWrite(Effect.uninterruptibleMask((restore) => restore(write).pipe(Effect.tap(publish))));
 
+  const decodeStoredRow = (machine: MachineReadiness) => (row: SqlConnection.Row) => {
+    const id = storedWorkflowId(row);
+    return Schema.decodeEffect(WorkflowIdSchema)(id).pipe(
+      Effect.flatMap((workflowId) => decodeRecordFor(workflowId, machine)(row)),
+      Effect.mapError((error) => ({ id, message: error.message })),
+    );
+  };
+
   const listWorkflows = Effect.fn("Workflows.list")(function* () {
     yield* requireStore;
     const machine = yield* machineSource.current;
     const rows = yield* readStoredWorkflows();
-    const [workflows, unreadable] = yield* Effect.partition(rows, (row) => {
-      const id = storedWorkflowId(row);
-      return Schema.decodeEffect(WorkflowIdSchema)(id).pipe(
-        Effect.flatMap((workflowId) => decodeRecordFor(workflowId, machine)(row)),
-        Effect.mapError((error) => ({ id, message: error.message })),
-      );
-    });
+    const [workflows, unreadable] = yield* Effect.partition(rows, decodeStoredRow(machine));
     return { workflows, unreadable } satisfies WorkflowList;
   });
 
@@ -272,20 +273,17 @@ export const make = Effect.gen(function* () {
     if (malformed.length > 0) return yield* new WorkflowEditRefused({ diagnostics: malformed });
     const principal = yield* Principal;
     const machine = yield* machineSource.current;
+    const id = yield* Schema.decodeEffect(WorkflowIdSchema)(SecureRandom.uuidV4Unsafe());
     const write = sql.withTransaction(
-      Schema.decodeEffect(WorkflowIdSchema)(SecureRandom.uuidV4Unsafe()).pipe(
-        Effect.flatMap((id) =>
-          encodeWorkflowDocument(payload.document).pipe(
-            Effect.tap(
-              (workingCopy) => sql`
-                INSERT INTO workflows (
-                  id, principal, working_copy, working_revision, published_copy, published_revision, enabled
-                ) VALUES (${id}, ${principal.id}, ${workingCopy}, 1, NULL, NULL, 0)
-              `,
-            ),
-            Effect.andThen(getRecord(id, machine)),
-          ),
+      encodeWorkflowDocument(payload.document).pipe(
+        Effect.tap(
+          (workingCopy) => sql`
+            INSERT INTO workflows (
+              id, principal, working_copy, working_revision, published_copy, published_revision, enabled
+            ) VALUES (${id}, ${principal.id}, ${workingCopy}, 1, NULL, NULL, 0)
+          `,
         ),
+        Effect.andThen(getRecord(id, machine)),
       ),
     );
     return yield* writeAndPublish(write, publishChanged);
@@ -432,7 +430,7 @@ export const make = Effect.gen(function* () {
     validate: ({ document }) =>
       Effect.succeed(validateDecodedWorkflow(decodeWorkflowDocument(document), catalog)),
     catalog: machineSource.current.pipe(Effect.map((machine) => ({ catalog, machine }))),
-    templates: Effect.succeed(templates),
+    templates: Effect.succeed(contributions.flatMap((contribution) => contribution.templates)),
     listOptions,
   } satisfies WorkflowsService;
 });
