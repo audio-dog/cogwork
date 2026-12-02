@@ -1,6 +1,8 @@
 import type { OxlintOverride } from "oxlint";
 
+import { shekohexCoreRules } from "../oxlint/shekohex.ts";
+
 export default {
-  files: [],
-  rules: {},
+  files: ["packages/engine/src/trigger-observation.test.ts"],
+  rules: shekohexCoreRules,
 } satisfies OxlintOverride;
