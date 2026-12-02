@@ -114,6 +114,7 @@ const catalog = Schema.decodeEffect(WorkflowCatalog)({
 });
 
 const lineage = { root: "issue:cogwork:%2342", parent: null, hop: 0 };
+const notionPlan = "https://www.notion.so/acme/Plan-418901189afa81488871fa3f216fdedf";
 
 const issueAdmissionInput: typeof TriggerAdmission.Encoded = {
   event: {
@@ -128,7 +129,12 @@ const issueAdmissionInput: typeof TriggerAdmission.Encoded = {
     workContext: {
       body: "Make it a pure module.",
       comments: [
-        { author: "Taylor", authorAssociation: "OWNER", body: "Keep it small.", createdAtMillis: 4_000 },
+        {
+          author: "Taylor",
+          authorAssociation: "OWNER",
+          body: `Keep it small, per ${notionPlan}.`,
+          createdAtMillis: 4_000,
+        },
       ],
     },
   },
@@ -221,9 +227,15 @@ const issueWorkContext: (typeof RunPlan.Encoded)["workContext"] = {
   prose: {
     body: "Make it a pure module.",
     comments: [
-      { author: "Taylor", authorAssociation: "OWNER", body: "Keep it small.", createdAtMillis: 4_000 },
+      {
+        author: "Taylor",
+        authorAssociation: "OWNER",
+        body: `Keep it small, per ${notionPlan}.`,
+        createdAtMillis: 4_000,
+      },
     ],
   },
+  resourceReferences: [{ system: "notion", id: "418901189afa81488871fa3f216fdedf", url: notionPlan }],
   observation: { generation: 7, observedAtMillis: 5_000 },
 };
 
@@ -350,6 +362,7 @@ describe("resolveRunPlan", () => {
     reference: { workItem, url: null },
     facts: { ...issueWorkContext.facts, priority: "medium" as const },
     prose: { body, comments: [] },
+    resourceReferences: [],
     observation: { generation: 7, observedAtMillis },
   });
 

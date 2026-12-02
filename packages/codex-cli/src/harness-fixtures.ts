@@ -166,6 +166,7 @@ const makeRequest = (overrides: RequestOverrides): Harness.HarnessRequest => {
       workContext: RunPlanWorkContext.make({
         reference: RunPlanWorkContextReference.make({ workItem: workItemId, url: null }),
         prose: RunPlanWorkContextProse.make({ body: "", comments: [] }),
+        resourceReferences: [],
         facts: RunPlanWorkContextFacts.make({
           assignees: [],
           openBlockers: 0,
