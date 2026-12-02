@@ -15,13 +15,12 @@ import * as Path from "effect/Path";
 import * as Predicate from "effect/Predicate";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Redacted from "effect/Redacted";
-import * as Sink from "effect/Sink";
-import * as Stream from "effect/Stream";
 import { TestClock } from "effect/testing";
 
 import { makeFileStore } from "./credentials";
 import { BrowserOpener, browserOpenerLayer, type LinearLoginConfig, loginKey, loginLinear } from "./login";
 import { loopbackServer } from "./node-http";
+import { processHandle } from "./platform-fixtures";
 
 const interruptionGate = Latch.makeUnsafe();
 
@@ -198,31 +197,12 @@ describe("login linear", () => {
   );
 });
 
-const openerSpawning = (child: {
-  readonly exitCode: ChildProcessSpawner.ChildProcessHandle["exitCode"];
-  readonly isRunning: ChildProcessSpawner.ChildProcessHandle["isRunning"];
-}) =>
+const openerSpawning = (exitCode: Effect.Effect<ChildProcessSpawner.ExitCode>) =>
   Layer.provide(
     browserOpenerLayer,
     Layer.succeed(
       ChildProcessSpawner.ChildProcessSpawner,
-      ChildProcessSpawner.make(() =>
-        Effect.succeed(
-          ChildProcessSpawner.makeHandle({
-            pid: ChildProcessSpawner.ProcessId(1),
-            stdin: Sink.drain,
-            stdout: Stream.empty,
-            stderr: Stream.empty,
-            all: Stream.empty,
-            exitCode: child.exitCode,
-            isRunning: child.isRunning,
-            kill: () => Effect.void,
-            getInputFd: () => Sink.drain,
-            getOutputFd: () => Stream.empty,
-            unref: Effect.sync(() => Effect.void),
-          }),
-        ),
-      ),
+      ChildProcessSpawner.make(() => Effect.succeed(processHandle(exitCode))),
     ),
   );
 
@@ -233,14 +213,7 @@ describe("browser opener", () => {
       const error = yield* Effect.flip(opener.open("http://example.com/authorize"));
 
       assert.include(error.message, "non-HTTPS URL");
-    }).pipe(
-      Effect.provide(
-        openerSpawning({
-          exitCode: Effect.succeed(ChildProcessSpawner.ExitCode(0)),
-          isRunning: Effect.succeed(false),
-        }),
-      ),
-    ),
+    }).pipe(Effect.provide(openerSpawning(Effect.succeed(ChildProcessSpawner.ExitCode(0))))),
   );
 
   it.effect("times out a hanging browser subprocess with retry guidance", () =>
@@ -257,10 +230,7 @@ describe("browser opener", () => {
       assert.strictEqual(error.message, "Opening the browser timed out after 30 seconds; retry the login.");
     }).pipe(
       Effect.provide(
-        openerSpawning({
-          exitCode: Effect.map(interruptionGate.await, () => ChildProcessSpawner.ExitCode(0)),
-          isRunning: Effect.succeed(true),
-        }),
+        openerSpawning(Effect.map(interruptionGate.await, () => ChildProcessSpawner.ExitCode(0))),
       ),
     ),
   );

@@ -41,7 +41,7 @@ const writeStore = (storePath: string, write: (sqlite: DatabaseSync) => void) =>
     Effect.flatMap((sqlite) =>
       Effect.try({
         try: () => write(sqlite),
-        catch: (cause) => new Cause.UnknownError(cause, "could not write the ledger store"),
+        catch: (cause) => new Cause.UnknownError(cause, "the ledger store statement failed"),
       }),
     ),
   );
@@ -108,9 +108,12 @@ describe("sqlite RunLedger", () => {
       Effect.gen(function* () {
         const ledger = yield* RunLedger.CoreRunLedger;
         const storePath = yield* TestStorePath;
-        yield* writeStore(storePath, (sqlite) => sqlite.exec("BEGIN EXCLUSIVE"));
+        const plan = yield* runPlan("locked");
 
-        const error = yield* Effect.flip(ledger.acceptRun(record("locked", 1000), yield* runPlan("locked")));
+        const error = yield* writeStore(storePath, (sqlite) => sqlite.exec("BEGIN EXCLUSIVE")).pipe(
+          Effect.andThen(() => Effect.flip(ledger.acceptRun(record("locked", 1000), plan))),
+          Effect.scoped,
+        );
 
         assert.strictEqual(error._tag, "RunLedgerError");
         assert.isTrue(error.retryable);
