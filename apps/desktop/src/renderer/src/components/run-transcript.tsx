@@ -444,13 +444,12 @@ function CancelButton() {
     actions: { cancel },
     meta: { cancelPending },
   } = useRunTranscriptContext();
-  if (!running) return null;
-  return (
+  return running ? (
     <Button className="ms-auto" disabled={cancelPending} size="sm" variant="outline" onClick={cancel}>
       {cancelPending ? <Spinner data-icon="inline-start" /> : <RiStopCircleLine data-icon="inline-start" />}
       Cancel &amp; park
     </Button>
-  );
+  ) : null;
 }
 
 function RunNow() {

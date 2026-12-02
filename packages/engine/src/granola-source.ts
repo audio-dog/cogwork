@@ -177,25 +177,29 @@ export const makeGranolaSource = (
       const next = (state: { readonly watermark: number; readonly first: boolean }) =>
         (state.first ? Effect.void : Effect.sleep("60 seconds")).pipe(
           Effect.andThen(pollGranola(connections, adapters, coordination, state.watermark)),
-          Effect.map((events) => {
-            const watermark = events.reduce(
-              (latest, event) => Math.max(latest, event.atMillis),
-              state.watermark,
-            );
-            return [events, { watermark, first: false }] satisfies readonly [
-              ReadonlyArray<TriggerEvent>,
-              { readonly watermark: number; readonly first: boolean },
-            ];
-          }),
+          Effect.map(
+            (events) =>
+              [
+                events,
+                {
+                  watermark: events.reduce(
+                    (latest, event) => Math.max(latest, event.atMillis),
+                    state.watermark,
+                  ),
+                  first: false,
+                },
+              ] satisfies readonly [
+                ReadonlyArray<TriggerEvent>,
+                { readonly watermark: number; readonly first: boolean },
+              ],
+          ),
         );
       return Stream.unwrap(
         Clock.currentTimeMillis.pipe(
           Effect.map((now) =>
-            Stream.unfold({ watermark: updatedAfter(subscriptions, now), first: true }, next).pipe(
-              Stream.flatMap(Stream.fromIterable),
-            ),
+            Stream.unfold({ watermark: updatedAfter(subscriptions, now), first: true }, next),
           ),
         ),
-      );
+      ).pipe(Stream.flatMap(Stream.fromIterable));
     },
   }) satisfies TriggerSource;

@@ -4,8 +4,8 @@ import {
   initialBoard,
   SettingsProfileScope,
 } from "@cogwork/contracts";
+import { describe, expect, it } from "@effect/vitest";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { describe, expect, it } from "vitest";
 
 import { BoardResult } from "../features/activity-session";
 import { contributionSettingState, retainConfigurationBoard } from "./configuration-provider";

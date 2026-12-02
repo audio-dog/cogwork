@@ -40,16 +40,18 @@ import { ProblemMark, problemsAt, problemTargetId } from "./workflow-problems";
 
 const namesQuestions = (operation: WorkflowOperation) => operation.questions.length > 1;
 
+function conditionPart(question: WorkflowQuestion, when: Answers) {
+  const answer = when.find((candidate) => candidate.question === question.id);
+  if (!answer) return [];
+  const choice = question.choices.find(({ id }) => id === answer.choice);
+  return [{ questionId: question.id, choice: choice?.name ?? answer.choice }];
+}
+
 function ConditionBadges({ when }: { readonly when: Answers }) {
   const {
     state: { operation },
   } = useOperationOutcomes();
-  const parts = operation.questions.flatMap((question) => {
-    const answer = when.find((candidate) => candidate.question === question.id);
-    if (!answer) return [];
-    const choice = question.choices.find(({ id }) => id === answer.choice);
-    return [{ questionId: question.id, choice: choice?.name ?? answer.choice }];
-  });
+  const parts = operation.questions.flatMap((question) => conditionPart(question, when));
   if (parts.length === 0) {
     return (
       <Badge variant="outline" className="font-normal">
@@ -277,6 +279,10 @@ function CombinationLevel({ prefix, after }: { readonly prefix: Answers; readonl
     if (transitionAt(operation, when)) return;
     actions.edit([WorkflowEditInput.AddTransition({ operation: operation.id, when })]);
   };
+  const whenChosen = (question: WorkflowQuestion, choice: WorkflowQuestionChoice): Answers => [
+    ...prefix,
+    { question: question.id, choice: choice.id },
+  ];
   const candidates = operation.questions
     .map((question, index) => ({ question, index }))
     .filter(({ index }) => canJoin(index));
@@ -284,21 +290,17 @@ function CombinationLevel({ prefix, after }: { readonly prefix: Answers; readonl
     <DropdownMenuGroup key={question.id}>
       {at > 0 ? <DropdownMenuSeparator /> : null}
       <DropdownMenuLabel className="font-mono">{question.id}</DropdownMenuLabel>
-      {question.choices.map((choice) => {
-        const when = [...prefix, { question: question.id, choice: choice.id }];
-        if (index === last) {
-          return (
-            <DropdownMenuItem
-              key={choice.id}
-              label={choice.name}
-              className="font-mono text-xs"
-              onClick={() => addRoute(when)}
-            >
-              {choice.name}
-            </DropdownMenuItem>
-          );
-        }
-        return (
+      {question.choices.map((choice) =>
+        index === last ? (
+          <DropdownMenuItem
+            key={choice.id}
+            label={choice.name}
+            className="font-mono text-xs"
+            onClick={() => addRoute(whenChosen(question, choice))}
+          >
+            {choice.name}
+          </DropdownMenuItem>
+        ) : (
           <DropdownMenuSub key={choice.id}>
             <DropdownMenuSubTrigger label={choice.name} className="font-mono text-xs">
               {choice.name}
@@ -307,16 +309,18 @@ function CombinationLevel({ prefix, after }: { readonly prefix: Answers; readonl
               {atTop ? null : (
                 <>
                   <DropdownMenuGroup>
-                    <DropdownMenuItem onClick={() => addRoute(when)}>This combination</DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => addRoute(whenChosen(question, choice))}>
+                      This combination
+                    </DropdownMenuItem>
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                 </>
               )}
-              <CombinationLevel prefix={when} after={index} />
+              <CombinationLevel prefix={whenChosen(question, choice)} after={index} />
             </DropdownMenuSubContent>
           </DropdownMenuSub>
-        );
-      })}
+        ),
+      )}
     </DropdownMenuGroup>
   ));
 }

@@ -7,7 +7,10 @@ import * as Redacted from "effect/Redacted";
 import { CredentialStore, make, type StoredProviderKey } from "./credential-store";
 import { accountFor, configuredProviders, findProvider } from "./providers";
 
-const withStore = (providerKeys: ReadonlyArray<StoredProviderKey>, env: Record<string, string> = {}) =>
+const withStore = (
+  loadProviderKeys: Effect.Effect<ReadonlyArray<StoredProviderKey>>,
+  env: Record<string, string> = {},
+) =>
   Effect.provide(
     Layer.mergeAll(
       Layer.succeed(
@@ -16,7 +19,7 @@ const withStore = (providerKeys: ReadonlyArray<StoredProviderKey>, env: Record<s
           stored: {
             load: Effect.succeed([]),
             save: () => Effect.void,
-            loadProviderKeys: Effect.succeed(providerKeys),
+            loadProviderKeys,
           },
         }),
       ),
@@ -47,7 +50,9 @@ describe("configuredProviders", () => {
         ],
       );
     }).pipe(
-      withStore([{ provider: "openrouter", key: Redacted.make("sk-or-1") }], { GEMINI_API_KEY: "sk-gem" }),
+      withStore(Effect.succeed([{ provider: "openrouter", key: Redacted.make("sk-or-1") }]), {
+        GEMINI_API_KEY: "sk-gem",
+      }),
     ),
   );
 
@@ -55,6 +60,6 @@ describe("configuredProviders", () => {
     Effect.gen(function* () {
       const configured = yield* configuredProviders();
       assert.deepStrictEqual(configured, []);
-    }).pipe(withStore([])),
+    }).pipe(withStore(Effect.succeed([]))),
   );
 });

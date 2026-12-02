@@ -112,6 +112,9 @@ export function PluginDetail({ plugin }: { plugin: InstalledPlugin }) {
     meta: { plugins, pluginFailure },
   } = useConfiguration();
   const rows = plugins.contributionsOf(plugin);
+  const kindGroups = contributionKinds
+    .map((kind) => ({ kind, ofKind: rows.filter((contribution) => contribution.kind === kind) }))
+    .filter(({ ofKind }) => ofKind.length > 0);
   const remaining = plugin.setup.filter((step) => !step.done);
 
   return (
@@ -162,18 +165,14 @@ export function PluginDetail({ plugin }: { plugin: InstalledPlugin }) {
           </ListSection>
         ) : null}
 
-        {contributionKinds.map((kind) => {
-          const ofKind = rows.filter((contribution) => contribution.kind === kind);
-          if (ofKind.length === 0) return null;
-          return (
-            <ListSection key={kind}>
-              <ListSectionHeader title={kindLabelsPlural[kind]} count={ofKind.length} />
-              <ListSectionRows items={ofKind} keyOf={(contribution) => contribution.id}>
-                {(contribution) => <ContributionRow contribution={contribution} />}
-              </ListSectionRows>
-            </ListSection>
-          );
-        })}
+        {kindGroups.map(({ kind, ofKind }) => (
+          <ListSection key={kind}>
+            <ListSectionHeader title={kindLabelsPlural[kind]} count={ofKind.length} />
+            <ListSectionRows items={ofKind} keyOf={(contribution) => contribution.id}>
+              {(contribution) => <ContributionRow contribution={contribution} />}
+            </ListSectionRows>
+          </ListSection>
+        ))}
 
         {rows.length === 0 ? (
           <Empty className="py-8">
