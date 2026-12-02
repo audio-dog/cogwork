@@ -183,15 +183,13 @@ const workspaceUpdateInput = (draft: WorkspaceRecordDraft, mcpSkills: ReadonlyAr
   };
 };
 
-const workspaceUpdateOf = (draft: WorkspaceRecordDraft) => {
-  if (!connectionsAreBound(draft)) return Option.none();
-  return decodeMcpSkills(draft.mcpSkills.trim() || "[]").pipe(
-    Option.flatMap((mcpSkills) => decodeWorkspaceUpdate(workspaceUpdateInput(draft, mcpSkills))),
-  );
-};
-
 export const workspaceUpdateFromDraft = (draft: WorkspaceRecordDraft) =>
-  Option.getOrNull(workspaceUpdateOf(draft));
+  connectionsAreBound(draft)
+    ? decodeMcpSkills(draft.mcpSkills.trim() || "[]").pipe(
+        Option.flatMap((mcpSkills) => decodeWorkspaceUpdate(workspaceUpdateInput(draft, mcpSkills))),
+        Option.getOrNull,
+      )
+    : null;
 
 export const draftAfterSubmission = (
   draft: WorkspaceRecordDraft,
