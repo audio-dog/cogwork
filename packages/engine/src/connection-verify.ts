@@ -9,6 +9,7 @@ import type { Credential } from "./credential-store";
 import { GitHubClient } from "./github/client";
 import { type GranolaHttpFailure, layer as mcpHttpLayer, McpHttp } from "./granola-http";
 import { verifyCredential as verifyLinear } from "./linear/client-transport";
+import { mcpInitializeRequest } from "./mcp-server-verify";
 
 // Connection readiness is "established, unrevoked, and usable" (contracts GLOSSARY.md). Resolving a
 // token locally answers the first two; only the system itself answers the third, so establishment
@@ -47,16 +48,10 @@ const verifyMcpInitialize = Effect.fn("mcp.verifyCredential")(function* (
   server: { readonly endpoint: string; readonly label: string },
   credential: Credential,
 ) {
-  const request = yield* HttpClientRequest.bodyJson(HttpClientRequest.post(server.endpoint), {
-    jsonrpc: "2.0",
-    id: 1,
-    method: "initialize",
-    params: {
-      protocolVersion: "2025-06-18",
-      capabilities: {},
-      clientInfo: { name: "cogwork", version: "0.0.1" },
-    },
-  }).pipe(Effect.mapError(() => mcpFailure("unavailable", `could not build the ${server.label} probe`)));
+  const request = yield* HttpClientRequest.bodyJson(
+    HttpClientRequest.post(server.endpoint),
+    mcpInitializeRequest,
+  ).pipe(Effect.mapError(() => mcpFailure("unavailable", `could not build the ${server.label} probe`)));
   const body = yield* http.execute(credential, request, server.label).pipe(Effect.mapError(sourceFailure));
   yield* Schema.decodeUnknownEffect(McpInitializeResponse)(body).pipe(
     Effect.mapError(() =>

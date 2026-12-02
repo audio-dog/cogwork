@@ -6,7 +6,6 @@ import { ToolGate } from "./tool-gate";
 import {
   linearBearer,
   linearGatedServer,
-  noInitializeEndpoint,
   noToolListEndpoint,
   toolGateTestLayer,
   VendorCalls,
@@ -18,23 +17,27 @@ describe("MCP server verification", () => {
       yield* (yield* ToolGate).verify(linearGatedServer);
 
       assert.deepStrictEqual(
-        (yield* Ref.get(yield* VendorCalls)).map(({ method, authorization }) => ({ method, authorization })),
-        ["initialize", "notifications/initialized", "tools/list"].map((method) => ({
+        (yield* Ref.get(yield* VendorCalls)).map(({ method, authorization, protocolVersion }) => ({
           method,
-          authorization: `Bearer ${linearBearer}`,
+          authorization,
+          protocolVersion,
         })),
+        [
+          { method: "initialize", protocolVersion: undefined },
+          { method: "notifications/initialized", protocolVersion: "2025-06-18" },
+          { method: "tools/list", protocolVersion: "2025-06-18" },
+        ].map((call) => ({ ...call, authorization: `Bearer ${linearBearer}` })),
       );
     }).pipe(Effect.provide(toolGateTestLayer)),
   );
 
-  it.effect.each([
-    { endpoint: noInitializeEndpoint, reason: "initialize returned HTTP 503" },
-    { endpoint: noToolListEndpoint, reason: "tools/list returned HTTP 503" },
-  ])("reports a server whose $reason", ({ endpoint, reason }) =>
+  it.effect("reports a server that fails tools/list after it answers initialize", () =>
     Effect.gen(function* () {
-      const failure = yield* (yield* ToolGate).verify({ ...linearGatedServer, endpoint }).pipe(Effect.flip);
+      const failure = yield* (yield* ToolGate)
+        .verify({ ...linearGatedServer, endpoint: noToolListEndpoint })
+        .pipe(Effect.flip);
 
-      assert.strictEqual(failure.message, reason);
+      assert.strictEqual(failure.message, "tools/list returned HTTP 503");
     }).pipe(Effect.provide(toolGateTestLayer)),
   );
 });

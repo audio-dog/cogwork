@@ -92,14 +92,15 @@ export const make = Effect.gen(function* () {
     open: Effect.fn("ToolGate.open")(function* (profile, servers) {
       return new Map(yield* Effect.forEach(servers, grant(profile), { concurrency: 1 }));
     }),
-    verify: (gated) =>
-      bearerOf(gated.connectionId).pipe(
+    verify: Effect.fn("ToolGate.verify")(function* (gated) {
+      const bearer = yield* bearerOf(gated.connectionId).pipe(
         Effect.mapError(
           ({ message }) =>
             new McpServerUnready({ message: `its Connection credential could not be read: ${message}` }),
         ),
-        Effect.flatMap((bearer) => verifyMcpServer(client, gated.endpoint, bearer)),
-      ),
+      );
+      yield* verifyMcpServer(client, gated.endpoint, bearer);
+    }),
   });
 });
 

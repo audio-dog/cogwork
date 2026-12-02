@@ -283,58 +283,6 @@ describe("Run preparation", () => {
   );
 
   const githubNeed = NeedIdentity.make("connection:github");
-  const requiringOperation = (harness: HarnessName | null) =>
-    Effect.map(operation, (decoded) => ({
-      ...decoded,
-      requires: [githubNeed],
-      model: { ...decoded.model, harness },
-    }));
-
-  it.effect.each([
-    {
-      name: "no Harness is selected",
-      harness: null,
-      readyNeeds: [githubNeed],
-      preflight: HarnessPreflight.Unselected(),
-    },
-    {
-      name: "a required need is not ready, without probing the Harness",
-      harness: signedOutHarness,
-      readyNeeds: [],
-      preflight: HarnessPreflight.NeedMissing({ need: githubNeed }),
-    },
-    {
-      name: "the Harness preflight fails",
-      harness: signedOutHarness,
-      readyNeeds: [githubNeed],
-      preflight: HarnessPreflight.Failed({ name: signedOutHarness, message: "Harness signed out" }),
-    },
-    {
-      name: "the Harness preflight passes",
-      harness: harnessName,
-      readyNeeds: [githubNeed],
-      preflight: HarnessPreflight.Passed({
-        name: harnessName,
-        projectedMembers: ["Tools"],
-        middleware: ["sandbox"],
-        sessionKind: "owned-transcript",
-      }),
-    },
-  ])("reports $name", ({ harness, readyNeeds, preflight }) =>
-    Effect.gen(function* () {
-      const preparation = yield* makeRunPreparation;
-
-      assert.deepStrictEqual(
-        yield* preparation.preflight(
-          yield* requiringOperation(harness),
-          { defaultHarness: null, readyNeeds },
-          yield* admission,
-        ),
-        preflight,
-      );
-    }).pipe(Effect.provide(testLayer([])), Effect.scoped),
-  );
-
   const linearNeed = NeedIdentity.make(linearGatedServer.identity);
   const linearServer = (endpoint: string): PluginContribution => ({
     id: linearNeed,
@@ -354,39 +302,83 @@ describe("Run preparation", () => {
       },
     }),
   });
+  const passed = HarnessPreflight.Passed({
+    name: harnessName,
+    projectedMembers: ["Tools"],
+    middleware: ["sandbox"],
+    sessionKind: "owned-transcript",
+  });
+  const requiringOperation = (harness: HarnessName | null, requires: ReadonlyArray<NeedIdentity>) =>
+    Effect.map(operation, (decoded) => ({
+      ...decoded,
+      requires,
+      model: { ...decoded.model, harness },
+    }));
 
   it.effect.each([
     {
-      name: "fails initialize",
-      endpoint: noInitializeEndpoint,
+      name: "no Harness is selected",
+      harness: null,
+      requires: [githubNeed],
+      readyNeeds: [githubNeed],
+      servers: [],
+      preflight: HarnessPreflight.Unselected(),
+    },
+    {
+      name: "a required need is not ready, without probing the Harness",
+      harness: signedOutHarness,
+      requires: [githubNeed],
+      readyNeeds: [],
+      servers: [],
+      preflight: HarnessPreflight.NeedMissing({ need: githubNeed }),
+    },
+    {
+      name: "the Harness preflight fails",
+      harness: signedOutHarness,
+      requires: [githubNeed],
+      readyNeeds: [githubNeed],
+      servers: [],
+      preflight: HarnessPreflight.Failed({ name: signedOutHarness, message: "Harness signed out" }),
+    },
+    {
+      name: "the Harness preflight passes",
+      harness: harnessName,
+      requires: [githubNeed],
+      readyNeeds: [githubNeed],
+      servers: [],
+      preflight: passed,
+    },
+    {
+      name: "a required MCP server fails initialize",
+      harness: harnessName,
+      requires: [linearNeed],
+      readyNeeds: [linearNeed],
+      servers: [linearServer(noInitializeEndpoint)],
       preflight: HarnessPreflight.McpServerUnready({
         need: linearNeed,
         reason: "initialize returned HTTP 503",
       }),
     },
     {
-      name: "answers initialize and tools/list",
-      endpoint: linearGatedServer.endpoint,
-      preflight: HarnessPreflight.Passed({
-        name: harnessName,
-        projectedMembers: ["Tools"],
-        middleware: ["sandbox"],
-        sessionKind: "owned-transcript",
-      }),
+      name: "a required MCP server answers initialize and tools/list",
+      harness: harnessName,
+      requires: [linearNeed],
+      readyNeeds: [linearNeed],
+      servers: [linearServer(linearGatedServer.endpoint)],
+      preflight: passed,
     },
-  ])("checks a required MCP server that $name", ({ endpoint, preflight }) =>
+  ])("reports $name", ({ harness, requires, readyNeeds, servers, preflight }) =>
     Effect.gen(function* () {
       const preparation = yield* makeRunPreparation;
-      const decoded = yield* operation;
 
       assert.deepStrictEqual(
         yield* preparation.preflight(
-          { ...decoded, requires: [linearNeed] },
-          { defaultHarness: null, readyNeeds: [linearNeed] },
+          yield* requiringOperation(harness, requires),
+          { defaultHarness: null, readyNeeds },
           yield* admission,
         ),
         preflight,
       );
-    }).pipe(Effect.provide(testLayer([], [linearServer(endpoint)])), Effect.scoped),
+    }).pipe(Effect.provide(testLayer([], servers)), Effect.scoped),
   );
 });

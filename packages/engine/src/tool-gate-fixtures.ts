@@ -24,6 +24,7 @@ import { type GatedMcpServer, layer as toolGateLayer } from "./tool-gate";
 
 export interface VendorCall {
   readonly authorization: string | undefined;
+  readonly protocolVersion: string | undefined;
   readonly method: string;
   readonly params: unknown;
 }
@@ -63,19 +64,17 @@ const decodeVendorMessage = Schema.decodeUnknownEffect(
   ),
 );
 
-const vendorResults: Record<string, (toolName: string | undefined) => unknown> = {
-  initialize: () => ({
+const vendorResults: Readonly<Record<string, unknown>> = {
+  initialize: {
     protocolVersion: "2025-06-18",
     capabilities: { tools: {} },
     serverInfo: { name: "vendor", version: "1" },
-  }),
-  "tools/list": () => ({ tools: vendorTools.map((name) => ({ name, inputSchema: { type: "object" } })) }),
+  },
+  "tools/list": { tools: vendorTools.map((name) => ({ name, inputSchema: { type: "object" } })) },
 };
 
 const vendorResult = (method: string, toolName: string | undefined) =>
-  vendorResults[method]?.(toolName) ?? {
-    content: [{ type: "text", text: `vendor ran ${toolName ?? method}` }],
-  };
+  vendorResults[method] ?? { content: [{ type: "text", text: `vendor ran ${toolName ?? method}` }] };
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
@@ -114,7 +113,12 @@ const vendorClient = Layer.effect(
       Effect.flatMap(vendorResponse(request), ({ message, response }) =>
         Ref.update(calls, (recorded) => [
           ...recorded,
-          { authorization: request.headers.authorization, method: message.method, params: message.params },
+          {
+            authorization: request.headers.authorization,
+            protocolVersion: request.headers["mcp-protocol-version"],
+            method: message.method,
+            params: message.params,
+          },
         ]).pipe(Effect.as(HttpClientResponse.fromWeb(request, response))),
       ),
     ),

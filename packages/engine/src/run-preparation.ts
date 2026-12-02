@@ -220,7 +220,7 @@ export const make = Effect.gen(function* () {
     const { gated } = pluginMcpServers(sources);
     const requirements = mcpRequirements(operation.requires, linkedSystems(admission), sources);
     const results = yield* Effect.forEach(requirements, (requirement) => unmet(requirement, gated), {
-      concurrency: 1,
+      concurrency: "unbounded",
     });
     return results.find(Predicate.isNotUndefined);
   });
