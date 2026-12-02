@@ -1,0 +1,21 @@
+packages/engine/src/sqlite-schema.ts
+  s_22780721fcd8cc::t_574d852bc46d19 72-98
+packages/engine/src/tracker-trigger-source.ts
+  s_22780721fcd8cc::t_df05e7030c442c 15,180-185,275
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c070170090c61fc0ec15543fd8d87795e794a8c5",
+  "prompts": {},
+  "sessions": {
+    "s_22780721fcd8cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a6849264ea5ff5103",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
