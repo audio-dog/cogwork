@@ -341,36 +341,33 @@ const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(
         ]
       : []),
   ];
-  const reviewCommentEvents = (
-    subscription: TriggerSubscription,
-    cutoff: number,
-  ): ReadonlyArray<TriggerEvent> =>
-    feedback
-      .filter(
-        (comment) =>
-          comment.atMillis > cutoff &&
-          comment.authorType !== "Bot" &&
-          !target.botAllowlist.has(comment.authorLogin) &&
-          personAssociations.has(comment.authorAssociation) &&
-          !hasCogworkMarker(comment.body),
-      )
-      .map(
-        (comment) =>
-          ({
-            key: ref,
-            revision: comment.id,
-            cause: Cause.cases.Person.make({}),
-            atMillis: comment.atMillis,
-            entry: reviewCommentKey,
-            workspace: workspace.config.id,
-            target: { workflow: subscription.workflow, trigger: subscription.trigger },
-            subject,
-          }) satisfies TriggerEvent,
-      );
-  const botFindingEvents = (
-    subscription: TriggerSubscription,
-    cutoff: number,
-  ): ReadonlyArray<TriggerEvent> => {
+  const occurrenceEventsOf = (subscription: TriggerSubscription): ReadonlyArray<TriggerEvent> => {
+    const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);
+    if (subscription.entry === reviewCommentKey) {
+      return feedback
+        .filter(
+          (comment) =>
+            comment.atMillis > cutoff &&
+            comment.authorType !== "Bot" &&
+            !target.botAllowlist.has(comment.authorLogin) &&
+            personAssociations.has(comment.authorAssociation) &&
+            !hasCogworkMarker(comment.body),
+        )
+        .map(
+          (comment) =>
+            ({
+              key: ref,
+              revision: comment.id,
+              cause: Cause.cases.Person.make({}),
+              atMillis: comment.atMillis,
+              entry: reviewCommentKey,
+              workspace: workspace.config.id,
+              target: { workflow: subscription.workflow, trigger: subscription.trigger },
+              subject,
+            }) satisfies TriggerEvent,
+        );
+    }
+    if (subscription.entry !== botFindingKey) return [];
     const bot = parameterValue(subscription.parameters, "bot");
     const allowlist = bot ? botAllowlistFrom([bot]) : new Map();
     return trustedBotFeedback(feedback, allowlist)
@@ -390,17 +387,7 @@ const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(
           }) satisfies TriggerEvent,
       );
   };
-  const occurrenceEventsByEntry = new Map([
-    [reviewCommentKey, reviewCommentEvents],
-    [botFindingKey, botFindingEvents],
-  ]);
-  const occurrenceEvents = selected.flatMap(
-    (subscription) =>
-      occurrenceEventsByEntry.get(subscription.entry)?.(
-        subscription,
-        catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now),
-      ) ?? [],
-  );
+  const occurrenceEvents = selected.flatMap(occurrenceEventsOf);
   const events = [...conditionEvents, ...occurrenceEvents];
   if (events.length === 0) return events;
   const [files, logs] = yield* Effect.all(

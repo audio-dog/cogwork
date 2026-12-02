@@ -16,7 +16,7 @@ export const agentNoteMarker = "<!-- cogwork:agent-note -->";
 
 const scanPattern = /<!--\s*cogwork:([^>]*)-->/g;
 
-const markerSpans = (match: RegExpExecArray): ReadonlyArray<MarkerSpan> => {
+const markerSpans = (match: RegExpExecArray) => {
   const inner = (match[1] ?? "").trim();
   const gap = inner.search(/\s/);
   const name = gap < 0 ? inner : inner.slice(0, gap);

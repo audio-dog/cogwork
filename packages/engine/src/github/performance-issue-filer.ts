@@ -81,13 +81,15 @@ export const performanceIssueHistory = Effect.fn("github.performanceIssueHistory
   const authenticatedLogin = yield* shouldAuthenticateMarker
     ? client.authenticatedLogin(repo).pipe(Effect.map((login) => login.toLowerCase()))
     : Effect.void;
-  const relevant = candidates.filter(
-    ({ issue, fingerprint }) =>
-      issue.labels.includes(originLabel) ||
-      (authenticatedLogin !== undefined &&
-        fingerprint !== undefined &&
-        issue.authorLogin?.toLowerCase() === authenticatedLogin),
-  );
+  const isRelevant = ({ issue, fingerprint }: (typeof candidates)[number]) => {
+    const hasOriginLabel = issue.labels.includes(originLabel);
+    const hasTrustedMarker =
+      authenticatedLogin !== undefined &&
+      fingerprint !== undefined &&
+      issue.authorLogin?.toLowerCase() === authenticatedLogin;
+    return hasOriginLabel || hasTrustedMarker;
+  };
+  const relevant = candidates.filter(isRelevant);
   const issues = yield* Effect.forEach(
     relevant,
     ({ issue, fingerprint }) =>

@@ -6,6 +6,7 @@ import {
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
@@ -56,31 +57,56 @@ const issue = (labels: ReadonlyArray<string>): RawIssue => ({
   createdAtMillis: 0,
 });
 
-const clientWith = (implementation: Layer.PartialEffectful<GitHubClientService>) =>
-  GitHubClient.pipe(Effect.provide(Layer.mock(GitHubClient, implementation)));
+class GitHubCalls extends Context.Service<
+  GitHubCalls,
+  {
+    readonly labels: Ref.Ref<ReadonlyArray<string>>;
+    readonly comments: Ref.Ref<ReadonlyArray<string>>;
+    readonly issueQueries: Ref.Ref<ReadonlyArray<unknown>>;
+    readonly deletedComments: Ref.Ref<ReadonlyArray<number>>;
+  }
+>()("@cogwork/engine/github/host.test/GitHubCalls") {}
 
-const trackerWith = Effect.fn("GitHubHostTest.trackerWith")(function* (
-  initial: ReadonlyArray<string>,
-  options: { readonly dropLabelWrites?: boolean } = {},
-) {
-  const labels = yield* Ref.make(initial);
-  const comments = yield* Ref.make<ReadonlyArray<string>>([]);
-  const client = yield* clientWith({
-    readIssue: () => Effect.map(Ref.get(labels), issue),
-    addLabel: (_repo, _number, label) =>
-      options.dropLabelWrites ? Effect.void : Ref.update(labels, (current) => [...current, label]),
-    removeLabel: (_repo, _number, label) =>
-      Ref.update(labels, (current) => current.filter((candidate) => candidate !== label)),
-    createComment: (_repo, _number, body) =>
-      Ref.update(comments, (current) => [...current, body]).pipe(Effect.map(() => ({ id: 1 }))),
-  });
-  return { actions: issueActionsOf(client), labels, comments };
-});
+const clientLayer = (
+  client: (calls: GitHubCalls["Service"]) => Layer.PartialEffectful<GitHubClientService>,
+  initialLabels: ReadonlyArray<string> = [],
+) =>
+  Layer.unwrap(Effect.map(GitHubCalls, (calls) => Layer.mock(GitHubClient, client(calls)))).pipe(
+    Layer.provideMerge(
+      Layer.effect(
+        GitHubCalls,
+        Effect.all(
+          {
+            labels: Ref.make(initialLabels),
+            comments: Ref.make<ReadonlyArray<string>>([]),
+            issueQueries: Ref.make<ReadonlyArray<unknown>>([]),
+            deletedComments: Ref.make<ReadonlyArray<number>>([]),
+          },
+          { concurrency: 1 },
+        ),
+      ),
+    ),
+  );
+
+const trackerLayer = (initial: ReadonlyArray<string>, options: { readonly dropLabelWrites?: boolean } = {}) =>
+  clientLayer(
+    ({ labels, comments }) => ({
+      readIssue: () => Effect.map(Ref.get(labels), issue),
+      addLabel: (_repo, _number, label) =>
+        options.dropLabelWrites ? Effect.void : Ref.update(labels, (current) => [...current, label]),
+      removeLabel: (_repo, _number, label) =>
+        Ref.update(labels, (current) => current.filter((candidate) => candidate !== label)),
+      createComment: (_repo, _number, body) =>
+        Ref.update(comments, (current) => [...current, body]).pipe(Effect.map(() => ({ id: 1 }))),
+    }),
+    initial,
+  );
 
 describe("GitHub Workflow label writes", () => {
   it.effect("changes the labels and posts no comment", () =>
     Effect.gen(function* () {
-      const { actions, labels, comments } = yield* trackerWith(["needs-triage"]);
+      const actions = issueActionsOf(yield* GitHubClient);
+      const { labels, comments } = yield* GitHubCalls;
 
       yield* actions.addLabels(workspace, issueId, ["wontfix"]);
       yield* actions.removeLabel(workspace, issueId, "needs-triage");
@@ -88,51 +114,40 @@ describe("GitHub Workflow label writes", () => {
 
       assert.deepStrictEqual(yield* Ref.get(labels), ["wontfix"]);
       assert.deepStrictEqual(yield* Ref.get(comments), []);
-    }),
+    }).pipe(Effect.provide(trackerLayer(["needs-triage"]))),
   );
 
   it.effect("fails when the read-back does not show the label", () =>
     Effect.gen(function* () {
-      const { actions } = yield* trackerWith([], { dropLabelWrites: true });
+      const actions = issueActionsOf(yield* GitHubClient);
 
       const error = yield* Effect.flip(actions.addLabels(workspace, issueId, ["wontfix"]));
 
       assert.strictEqual(error.reason, "unavailable");
       assert.include(error.message, "not confirmed by read-back");
-    }),
+    }).pipe(Effect.provide(trackerLayer([], { dropLabelWrites: true }))),
   );
+});
+
+const comment = (
+  id: number,
+  authorLogin: string,
+  authorAssociation: string,
+  authorType: string,
+  body = "",
+): RawIssueComment => ({
+  id,
+  authorLogin,
+  authorAssociation,
+  authorType,
+  body,
+  createdAtMillis: id,
 });
 
 describe("GitHub trigger prose", () => {
   it.effect("marks only a member's own comment as a person's", () =>
     Effect.gen(function* () {
-      const comment = (
-        id: number,
-        authorLogin: string,
-        authorAssociation: string,
-        authorType: string,
-        body = "",
-      ): RawIssueComment => ({
-        id,
-        authorLogin,
-        authorAssociation,
-        authorType,
-        body,
-        createdAtMillis: id,
-      });
-      const client = yield* clientWith({
-        readIssue: () => Effect.succeed(issue([])),
-        listTriggerComments: () =>
-          Effect.succeed([
-            comment(1, "maintainer", "MEMBER", "User"),
-            comment(2, "dependabot[bot]", "MEMBER", "Bot"),
-            comment(3, "release-bot", "MEMBER", "User"),
-            comment(4, "stranger", "NONE", "User"),
-            comment(5, "maintainer", "MEMBER", "User", wireCodec.encode({ name: "agent-note", pairs: "" })),
-          ]),
-      });
-
-      const prose = yield* issueReadsOf(client).readTriggerProse(allowlistedWorkspace, issueId);
+      const prose = yield* issueReadsOf(yield* GitHubClient).readTriggerProse(allowlistedWorkspace, issueId);
 
       assert.deepStrictEqual(
         prose.comments.map(({ author, authoredByPerson }) => ({ author, authoredByPerson })),
@@ -144,89 +159,100 @@ describe("GitHub trigger prose", () => {
           { author: "maintainer", authoredByPerson: false },
         ],
       );
-    }),
+    }).pipe(
+      Effect.provide(
+        Layer.mock(GitHubClient, {
+          readIssue: () => Effect.succeed(issue([])),
+          listTriggerComments: () =>
+            Effect.succeed([
+              comment(1, "maintainer", "MEMBER", "User"),
+              comment(2, "dependabot[bot]", "MEMBER", "Bot"),
+              comment(3, "release-bot", "MEMBER", "User"),
+              comment(4, "stranger", "NONE", "User"),
+              comment(5, "maintainer", "MEMBER", "User", wireCodec.encode({ name: "agent-note", pairs: "" })),
+            ]),
+        }),
+      ),
+    ),
   );
 });
+
+const listingLayer = (issues: ReadonlyArray<RawIssue>) =>
+  clientLayer(({ issueQueries }) => ({
+    listIssues: (_repo, query) =>
+      Ref.update(issueQueries, (current) => [...current, query]).pipe(Effect.as(issues)),
+  }));
 
 describe("GitHub issue listing", () => {
   it.effect("asks GitHub for open issues since a cursor, when observing, and by label", () =>
     Effect.gen(function* () {
-      const queries: Array<unknown> = [];
-      const client = yield* clientWith({
-        listIssues: (_repo, query) => {
-          queries.push(query);
-          return Effect.succeed([issue([])]);
-        },
-      });
-      const reads = issueReadsOf(client);
+      const reads = issueReadsOf(yield* GitHubClient);
+      const { issueQueries } = yield* GitHubCalls;
 
       yield* reads.observe(workspace);
       yield* reads.openItemsChangedSince(workspace, () => 1);
       yield* reads.openItemsWithLabel(workspace, "needs-triage");
 
-      assert.deepStrictEqual(queries, [
+      assert.deepStrictEqual(yield* Ref.get(issueQueries), [
         { state: "open" },
         { state: "open", since: 1 },
         { state: "open", label: "needs-triage" },
       ]);
-    }),
+    }).pipe(Effect.provide(listingLayer([issue([])]))),
   );
 
   it.effect("omits the lower bound when it lists issues changed since the epoch", () =>
     Effect.gen(function* () {
-      const sentSince: Array<number | undefined> = [];
-      const client = yield* clientWith({
-        listIssues: (_repo, query) => {
-          sentSince.push(query?.since);
-          return Effect.succeed([]);
-        },
-      });
+      const { issueQueries } = yield* GitHubCalls;
 
-      yield* issueReadsOf(client).openItemsChangedSince(workspace, () => 0);
+      yield* issueReadsOf(yield* GitHubClient).openItemsChangedSince(workspace, () => 0);
 
-      assert.deepStrictEqual(sentSince, [undefined]);
-    }),
+      assert.deepStrictEqual(yield* Ref.get(issueQueries), [{ state: "open" }]);
+    }).pipe(Effect.provide(listingLayer([]))),
   );
 });
+
+const parkNotice = (id: number, body: string, authorLogin = "cogwork-bot") =>
+  comment(id, authorLogin, "MEMBER", "User", body);
 
 describe("GitHub park notices", () => {
   it.effect("deletes only Cogwork's comments that carry a park notice marker", () =>
     Effect.gen(function* () {
-      const deleted = yield* Ref.make<ReadonlyArray<number>>([]);
-      const comment = (id: number, body: string, authorLogin = "cogwork-bot"): RawIssueComment => ({
-        id,
-        authorLogin,
-        authorAssociation: "MEMBER",
-        body,
-        createdAtMillis: id,
-      });
-      const client = yield* clientWith({
-        authenticatedLogin: () => Effect.succeed("cogwork-bot"),
-        listTriggerComments: () =>
-          Effect.succeed([
-            comment(
-              1,
-              "Cogwork stopped work.\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A1000 -->",
-            ),
-            comment(2, "Plan posted.\n\n<!-- cogwork:write key=issue%3Agh%3A%25237%3Aimplement%3A1%3A0 -->"),
-            comment(3, "<!-- cogwork:agent-note --> park: noted"),
-            comment(4, "Please park this one."),
-            comment(
-              5,
-              "Cogwork stopped work.\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A2000 -->",
-            ),
-            comment(
-              6,
-              "Quoting it:\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A1000 -->",
-              "maintainer",
-            ),
-          ]),
-        deleteComment: (_repo, commentId) => Ref.update(deleted, (current) => [...current, commentId]),
-      });
+      const { deletedComments } = yield* GitHubCalls;
 
-      yield* issueActionsOf(client).deleteParkNotices(workspace, issueId);
+      yield* issueActionsOf(yield* GitHubClient).deleteParkNotices(workspace, issueId);
 
-      assert.deepStrictEqual(yield* Ref.get(deleted), [1, 5]);
-    }),
+      assert.deepStrictEqual(yield* Ref.get(deletedComments), [1, 5]);
+    }).pipe(
+      Effect.provide(
+        clientLayer(({ deletedComments }) => ({
+          authenticatedLogin: () => Effect.succeed("cogwork-bot"),
+          listTriggerComments: () =>
+            Effect.succeed([
+              parkNotice(
+                1,
+                "Cogwork stopped work.\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A1000 -->",
+              ),
+              parkNotice(
+                2,
+                "Plan posted.\n\n<!-- cogwork:write key=issue%3Agh%3A%25237%3Aimplement%3A1%3A0 -->",
+              ),
+              parkNotice(3, "<!-- cogwork:agent-note --> park: noted"),
+              parkNotice(4, "Please park this one."),
+              parkNotice(
+                5,
+                "Cogwork stopped work.\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A2000 -->",
+              ),
+              parkNotice(
+                6,
+                "Quoting it:\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A1000 -->",
+                "maintainer",
+              ),
+            ]),
+          deleteComment: (_repo, commentId) =>
+            Ref.update(deletedComments, (current) => [...current, commentId]),
+        })),
+      ),
+    ),
   );
 });
