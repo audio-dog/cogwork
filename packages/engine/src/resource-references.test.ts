@@ -62,9 +62,9 @@ describe("resourceReferencesOf", () => {
       expected: [notion(page, `https://acme.notion.site/Plan-${page}`)],
     },
     {
-      name: "a title word that looks like an id",
-      body: `https://www.notion.com/deadbeef-${page}`,
-      expected: [notion(page, `https://www.notion.com/deadbeef-${page}`)],
+      name: "the last of two ids in the path",
+      body: `https://www.notion.com/${row}/Plan-${page}`,
+      expected: [notion(page, `https://www.notion.com/${row}/Plan-${page}`)],
     },
     {
       name: "non-Notion links, a custom domain, and a bare id",
@@ -80,10 +80,12 @@ describe("resourceReferencesOf", () => {
   }
 
   it("reads links in comments and keeps one reference per resource", () => {
-    const url = `https://www.notion.so/Plan-${page}`;
+    const pageUrl = `https://www.notion.so/Plan-${page}`;
+    const rowUrl = `https://www.notion.so/Tasks-${row}`;
 
-    assert.deepStrictEqual(resourceReferencesOf(proseOf(`Plan: ${url}`, [`Still ${url}?`])), [
-      notion(page, url),
-    ]);
+    assert.deepStrictEqual(
+      resourceReferencesOf(proseOf(`Plan: ${pageUrl}`, [`Still ${pageUrl}? See ${rowUrl}`])),
+      [notion(page, pageUrl), notion(row, rowUrl)],
+    );
   });
 });
