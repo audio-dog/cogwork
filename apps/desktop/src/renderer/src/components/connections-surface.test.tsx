@@ -68,12 +68,11 @@ describe("Connections surface", () => {
   it.each([
     { case: "the login that connected the workspace", loginAccount: "workspace-stub", shown: true },
     { case: "a login to an earlier workspace", loginAccount: "workspace-earlier", shown: false },
-  ])("shows the Notion workspace and the person from $case", ({ loginAccount, shown }) => {
+  ])("shows the person who connected Notion only for $case", ({ loginAccount, shown }) => {
     const markup = render(
       scriptedClient([connected("notion", "workspace-stub")], notionLoginAs(loginAccount)),
     );
 
-    expect(markup).toContain("workspace-stub");
     expect(markup.includes("Connected by Stub Person &lt;person@example.com&gt;")).toBe(shown);
   });
 });

@@ -45,12 +45,10 @@ export const connectionAction = (item: ConnectionItem) => {
   return "re-connect";
 };
 
-const loggedInConnectionId = (item: ConnectionItem, login: ConnectionLoginResult) =>
-  login.overview.connections.find(({ system }) => system === item.system)?.connection?.id;
-
 export const loginPersonOf = (item: ConnectionItem, login: ConnectionLoginResult | null) => {
   if (!login || !item.connection) return null;
-  return loggedInConnectionId(item, login) === item.connection.id ? login.person : null;
+  const loggedIn = login.overview.connections.find(({ system }) => system === item.system)?.connection;
+  return loggedIn?.id === item.connection.id ? login.person : null;
 };
 
 export const connectionPersonLabel = ({ name, email }: ConnectionPerson) =>
