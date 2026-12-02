@@ -1,10 +1,14 @@
 import { Button } from "@cogwork/ui/components/button";
 import { Item, ItemActions, ItemMedia } from "@cogwork/ui/components/item";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import { RiArrowDownSLine } from "@remixicon/react";
-import { type ComponentProps, Fragment, type ReactNode, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentProps, Fragment, type ReactNode, useId } from "react";
 
 const collapseAt = 5;
+
+const rowsExpandedAtom = Atom.family((_instance: string) => Atom.make(false));
 
 export function ListSection({ children }: { children: ReactNode }) {
   return <section className="flex flex-col gap-2">{children}</section>;
@@ -64,7 +68,7 @@ export function ListSectionRows<T>({
   keyOf: (item: T) => string;
   children: (item: T) => ReactNode;
 }) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useAtom(rowsExpandedAtom(useId()));
   const hidden = items.length - collapseAt;
   const shown = hidden > 0 && !expanded ? items.slice(0, collapseAt) : items;
 

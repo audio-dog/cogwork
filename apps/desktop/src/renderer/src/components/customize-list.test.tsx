@@ -1,7 +1,14 @@
-import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+// @vitest-environment happy-dom
 
+import { assert, describe, expect, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
+import { createRoot } from "react-dom/client";
+import { renderToStaticMarkup } from "react-dom/server";
+
+import { settle } from "../testing/settle";
 import { ListSectionRows } from "./customize-list";
+
+Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 const rows = (count: number) => Array.from({ length: count }, (_, index) => ({ id: `row-${index}` }));
 
@@ -45,4 +52,35 @@ describe("ListSectionRows", () => {
     expect(markup).toContain("row-2");
     expect(markup).not.toContain("Show");
   });
+
+  it.effect("expands one list without expanding another list on the same screen", () =>
+    Effect.gen(function* () {
+      const container = document.createElement("div");
+      const root = createRoot(container);
+      yield* settle(() =>
+        root.render(
+          <>
+            <section>
+              <ListSectionRows items={rows(7)} keyOf={(row) => row.id}>
+                {(row) => <p>first-{row.id}</p>}
+              </ListSectionRows>
+            </section>
+            <section>
+              <ListSectionRows items={rows(7)} keyOf={(row) => row.id}>
+                {(row) => <p>second-{row.id}</p>}
+              </ListSectionRows>
+            </section>
+          </>,
+        ),
+      );
+
+      const [first] = container.querySelectorAll("button");
+      yield* settle(() => first?.click());
+
+      assert.include(container.textContent, "first-row-6");
+      assert.notInclude(container.textContent, "second-row-6");
+      assert.include(container.textContent, "Show 2 more");
+      yield* settle(() => root.unmount());
+    }),
+  );
 });

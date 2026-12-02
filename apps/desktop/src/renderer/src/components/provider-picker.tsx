@@ -6,8 +6,10 @@ import { Popover, PopoverContent, PopoverTrigger } from "@cogwork/ui/components/
 import { ScrollArea } from "@cogwork/ui/components/scroll-area";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import { RiAlertLine, RiArrowDownSLine, RiCheckLine, RiSearchLine } from "@remixicon/react";
-import { createContext, type ReactNode, use, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { createContext, type ReactNode, use, useId } from "react";
 
 import {
   catalogChoiceLabel,
@@ -67,6 +69,10 @@ const useProviderPicker = () => {
   return value;
 };
 
+const pickerOpenAtom = Atom.family((_instance: string) => Atom.make(false));
+const pickerQueryAtom = Atom.family((_instance: string) => Atom.make(""));
+const pickerRailAtom = Atom.family((_instance: string) => Atom.make<HarnessName | null>(null));
+
 function ProviderPickerProvider({
   value,
   children,
@@ -74,9 +80,10 @@ function ProviderPickerProvider({
   readonly value: ProviderPickerValue;
   readonly children: ReactNode;
 }) {
-  const [open, setOpenState] = useState(false);
-  const [query, setQuery] = useState("");
-  const [rail, setRail] = useState<HarnessName | null>(null);
+  const instance = useId();
+  const [open, setOpenState] = useAtom(pickerOpenAtom(instance));
+  const [query, setQuery] = useAtom(pickerQueryAtom(instance));
+  const [rail, setRail] = useAtom(pickerRailAtom(instance));
   const close = () => {
     setOpenState(false);
     setQuery("");
@@ -216,8 +223,7 @@ function ProviderRail() {
 function ProviderUnavailable() {
   const { state } = useProviderPicker();
   const provider = activeRailProviderFrom(state);
-  if (!provider) return null;
-  return (
+  return provider ? (
     <Empty className="min-h-52 p-4">
       <EmptyHeader>
         <EmptyMedia variant="icon">
@@ -231,21 +237,20 @@ function ProviderUnavailable() {
         ) : null}
       </EmptyHeader>
     </Empty>
-  );
+  ) : null;
 }
 
 function ProviderSearchEmpty() {
   const { state } = useProviderPicker();
   const provider = activeRailProviderFrom(state);
-  if (!provider) return null;
-  return (
+  return provider ? (
     <Empty className="min-h-40 p-4">
       <EmptyHeader>
         <EmptyTitle>No matching models</EmptyTitle>
         <EmptyDescription>No {providerLabel(provider.harness)} model matches that search.</EmptyDescription>
       </EmptyHeader>
     </Empty>
-  );
+  ) : null;
 }
 
 function ProviderModelChoice({
@@ -280,14 +285,17 @@ function ProviderModelChoice({
 }
 
 function ProviderModels() {
+  const { state } = useProviderPicker();
+  const provider = activeRailProviderFrom(state);
+  if (provider && !provider.availability.pickable) return <ProviderUnavailable />;
+  return provider ? <ProviderModelSearch provider={provider} /> : null;
+}
+
+function ProviderModelSearch({ provider }: { readonly provider: ProviderPickerCatalog }) {
   const {
-    state,
+    state: { query },
     actions: { setQuery },
   } = useProviderPicker();
-  const provider = activeRailProviderFrom(state);
-  if (!provider) return null;
-  const query = state.query;
-  if (!provider.availability.pickable) return <ProviderUnavailable />;
   const shown = provider.models.filter((model) => catalogChoiceMatches(model, query));
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -333,12 +341,11 @@ function ProviderPickerRoot({ children }: { readonly children: ReactNode }) {
 
 function ProviderPickerContent({ children }: { readonly children: ReactNode }) {
   const { state } = useProviderPicker();
-  if (!activeRailProviderFrom(state)) return null;
-  return (
+  return activeRailProviderFrom(state) ? (
     <PopoverContent align="start" className="w-[28rem] gap-0 p-2">
       <div className="flex gap-1.5">{children}</div>
     </PopoverContent>
-  );
+  ) : null;
 }
 
 export const ProviderPicker = {
