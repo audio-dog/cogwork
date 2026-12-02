@@ -1,0 +1,59 @@
+packages/engine/GLOSSARY-runs.md
+  s_64cf6e23b4fd3f::t_a6d0582c15fd8b 58
+packages/engine/src/publish-pull-request-tool.test.ts
+  s_64cf6e23b4fd3f::t_fb6e117a159192 1-219
+packages/engine/src/publish-pull-request-tool.ts
+  s_06eb016364298c::t_5117da1c97d188 1-17
+packages/engine/src/workflow-action-entry.ts
+  s_7a647875a82541::t_866cbaff217b13 89-94
+packages/engine/src/workflow-action-registry.ts
+  s_7a647875a82541::t_aa9ec03d14cee1 4,10-15
+packages/engine/src/workflow-actions-source-control.ts
+  s_7a647875a82541::t_ffbc9fa473ea85 112,369,395
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  s_64cf6e23b4fd3f::t_028ba0fb3d492b 1-161
+packages/engine/src/workflow-run.ts
+  s_7a647875a82541::t_0f1c9b1a96ac9e 264
+packages/engine/src/worktree-setup-tool.test.ts
+  s_3bfe9d2b076fa1::t_fcd9813b0fdaa7 11-13,38,49,53-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d6dcc3bf4e9bdd4e53b4395a18b5d69c5fb1a893",
+  "prompts": {},
+  "sessions": {
+    "s_06eb016364298c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8fecb906-4790-4474-b814-9937da7f986a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3bfe9d2b076fa1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ae97d89659086f17d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_64cf6e23b4fd3f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-af6c7d150a3772ad1",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7a647875a82541": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24b92583-ebb6-4ec5-a756-e307560b9c55",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
