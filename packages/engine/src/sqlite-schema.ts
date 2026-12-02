@@ -1,5 +1,6 @@
 import type { Hint } from "drizzle-kit/payload/sqlite";
 import * as DrizzleSqlite from "drizzle-kit/payload/sqlite";
+import * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as FiberSet from "effect/FiberSet";
@@ -7,6 +8,11 @@ import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
+
+export const PushSchema = Context.Reference<typeof DrizzleSqlite.pushSchema>(
+  "@cogwork/engine/sqlite-schema/PushSchema",
+  { defaultValue: () => DrizzleSqlite.pushSchema },
+);
 
 export class SqliteSchemaDiffError extends Data.TaggedError("SqliteSchemaDiffError")<{
   readonly reason: "rename-shaped" | "diff";
@@ -60,6 +66,7 @@ const confirmedDiffFailure = (error: UnconfirmedDataLoss | SqliteSchemaDiffError
 
 export const statements = Effect.fn("SqliteSchema.statements")(function* (schema: Record<string, unknown>) {
   const sql = yield* SqlClient.SqlClient;
+  const pushSchema = yield* PushSchema;
   return yield* Effect.scoped(
     Effect.gen(function* () {
       const runPromise = yield* FiberSet.makeRuntimePromise();
@@ -77,7 +84,7 @@ export const statements = Effect.fn("SqliteSchema.statements")(function* (schema
       };
       const diff = (hints: Array<Hint>) =>
         Effect.tryPromise({
-          try: () => DrizzleSqlite.pushSchema(schema, database, undefined, { hints }),
+          try: () => pushSchema(schema, database, undefined, { hints }),
           catch: diffFailure,
         });
       // A schema convergence accepts the data loss that a drop or a table recreate causes, so the

@@ -1,9 +1,11 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { assert, layer } from "@effect/vitest";
+import { afterEach, assert, layer, vi } from "@effect/vitest";
+import * as DrizzleSqlite from "drizzle-kit/payload/sqlite";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
+import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
 import * as MutableRef from "effect/MutableRef";
 import * as Option from "effect/Option";
@@ -11,7 +13,6 @@ import * as Path from "effect/Path";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as Stream from "effect/Stream";
-import { afterEach, vi } from "vitest";
 
 import { controlStoreClientLayer, controlStoreWriteGateWaitDuration } from "./control-store";
 import {
@@ -23,17 +24,11 @@ import {
   temporaryStore,
   withStore,
 } from "./control-store-fixtures";
+import { PushSchema } from "./sqlite-schema";
 
-const pushSchemaMock = vi.hoisted(() => vi.fn<typeof import("drizzle-kit/payload/sqlite").pushSchema>());
+type PushSchemaFn = typeof DrizzleSqlite.pushSchema;
 
-vi.mock("drizzle-kit/payload/sqlite", () =>
-  vi
-    .importActual<typeof import("drizzle-kit/payload/sqlite")>("drizzle-kit/payload/sqlite")
-    .then((actual) => {
-      pushSchemaMock.mockImplementation(actual.pushSchema);
-      return { ...actual, pushSchema: pushSchemaMock };
-    }),
-);
+const pushSchemaMock = vi.fn<PushSchemaFn>(DrizzleSqlite.pushSchema);
 
 const lockHolderScript = `
 const lockfile = require("proper-lockfile");
@@ -50,9 +45,29 @@ const busyTimeoutAt = (storePath: string, busyTimeout: number) =>
     Effect.scoped,
   );
 
+const countingConcurrency =
+  (concurrency: MutableRef.MutableRef<{ active: number; maximum: number }>): PushSchemaFn =>
+  (...args) => {
+    const current = MutableRef.get(concurrency);
+    MutableRef.set(concurrency, {
+      active: current.active + 1,
+      maximum: Math.max(current.maximum, current.active + 1),
+    });
+    return Promise.resolve()
+      .then(() => DrizzleSqlite.pushSchema(...args))
+      .finally(() => MutableRef.update(concurrency, (state) => ({ ...state, active: state.active - 1 })));
+  };
+
+const signalThen =
+  <A>(started: Deferred.Deferred<void>, result: Promise<A>) =>
+  () => {
+    Deferred.doneUnsafe(started, Effect.void);
+    return result;
+  };
+
 afterEach(() => pushSchemaMock.mockClear());
 
-layer(NodeServices.layer)((it) => {
+layer(Layer.merge(NodeServices.layer, Layer.succeed(PushSchema, pushSchemaMock)))((it) => {
   it.effect("keeps a store valid when two boots race to converge it", () =>
     Effect.gen(function* () {
       const { storePath } = yield* temporaryStore();
@@ -68,21 +83,12 @@ layer(NodeServices.layer)((it) => {
 
   it.effect("serializes racing rename-shaped preflights", () =>
     Effect.gen(function* () {
-      const actualPushSchema = pushSchemaMock.getMockImplementation();
-      if (!actualPushSchema) return yield* Effect.die("missing pushSchema implementation");
       const concurrency = MutableRef.make({ active: 0, maximum: 0 });
-      pushSchemaMock.mockImplementation((...args) => {
-        const current = MutableRef.get(concurrency);
-        MutableRef.set(concurrency, {
-          active: current.active + 1,
-          maximum: Math.max(current.maximum, current.active + 1),
-        });
-        return Promise.resolve()
-          .then(() => actualPushSchema(...args))
-          .finally(() => MutableRef.update(concurrency, (state) => ({ ...state, active: state.active - 1 })));
-      });
+      pushSchemaMock.mockImplementation(countingConcurrency(concurrency));
       yield* Effect.addFinalizer(() =>
-        Effect.sync(() => pushSchemaMock.mockImplementation(actualPushSchema)),
+        Effect.sync(() => {
+          pushSchemaMock.mockImplementation(DrizzleSqlite.pushSchema);
+        }),
       );
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
@@ -135,18 +141,13 @@ layer(NodeServices.layer)((it) => {
 
   it.effect("fails closed when the schema preflight lock is compromised", () =>
     Effect.gen(function* () {
-      const actualPushSchema = pushSchemaMock.getMockImplementation();
-      if (!actualPushSchema) return yield* Effect.die("missing pushSchema implementation");
-      const pending = Promise.withResolvers<Awaited<ReturnType<typeof actualPushSchema>>>();
+      const pending = Promise.withResolvers<Awaited<ReturnType<PushSchemaFn>>>();
       const started = Deferred.makeUnsafe<void>();
-      pushSchemaMock.mockImplementation(() => {
-        Deferred.doneUnsafe(started, Effect.void);
-        return pending.promise;
-      });
+      pushSchemaMock.mockImplementation(signalThen(started, pending.promise));
       yield* Effect.addFinalizer(() =>
         Effect.sync(() => {
           pending.resolve(schemaDiff([]));
-          pushSchemaMock.mockImplementation(actualPushSchema);
+          pushSchemaMock.mockImplementation(DrizzleSqlite.pushSchema);
         }),
       );
       const fs = yield* FileSystem.FileSystem;

@@ -50,19 +50,13 @@ layer(NodeServices.layer)((it) => {
         storePath,
         "ALTER TABLE workspaces RENAME COLUMN source_control TO source_control_old",
       );
-      const writer = yield* Effect.acquireRelease(
-        Effect.sync(() => {
-          const db = new DatabaseSync(storePath);
-          db.exec(
-            `PRAGMA journal_mode=WAL;
-             PRAGMA wal_autocheckpoint=0;
-             INSERT INTO workspaces (
-               id, name, checkout_path, issue_tracker, source_control_old, linear_history
-             ) VALUES ('workspace-1', 'kept', '/tmp/kept', '{}', 'original', 0);`,
-          );
-          return db;
-        }),
-        (db) => Effect.sync(() => db.close()),
+      const writer = yield* Effect.sync(() => new DatabaseSync(storePath)).pipe(Effect.acquireDisposable);
+      writer.exec(
+        `PRAGMA journal_mode=WAL;
+         PRAGMA wal_autocheckpoint=0;
+         INSERT INTO workspaces (
+           id, name, checkout_path, issue_tracker, source_control_old, linear_history
+         ) VALUES ('workspace-1', 'kept', '/tmp/kept', '{}', 'original', 0);`,
       );
 
       assert.isTrue(yield* fs.exists(`${storePath}-wal`));

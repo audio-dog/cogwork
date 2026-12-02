@@ -24,16 +24,17 @@ export const withStore = <A, E, R>(
   storePath: string,
   use: (store: Extract<ControlStoreService, { readonly health: "available" }>) => Effect.Effect<A, E, R>,
 ) =>
-  Effect.flatMap(ControlStore, (store) => {
-    if (store.health === "unavailable") return Effect.die(new Error(store.message));
-    return use(store);
-  }).pipe(Effect.provide(bootControlStoreLayer(storePath)));
+  Effect.flatMap(ControlStore, (store) =>
+    store.health === "unavailable" ? Effect.die(new Error(store.message)) : use(store),
+  ).pipe(Effect.provide(bootControlStoreLayer(storePath)));
+
+const openDatabase = (storePath: string) =>
+  Effect.sync(() => new DatabaseSync(storePath)).pipe(Effect.acquireDisposable);
 
 export const poke = (storePath: string, statements: string) =>
-  Effect.acquireUseRelease(
-    Effect.sync(() => new DatabaseSync(storePath)),
-    (db) => Effect.sync(() => db.exec(statements)),
-    (db) => Effect.sync(() => db.close()),
+  openDatabase(storePath).pipe(
+    Effect.map((db) => db.exec(statements)),
+    Effect.scoped,
   );
 
 export const pokeConvergedStore = (storePath: string, statements: string) =>
@@ -49,10 +50,9 @@ export const pokeRenameShapedStore = (storePath: string) =>
   );
 
 export const query = (storePath: string, sql: string) =>
-  Effect.acquireUseRelease(
-    Effect.sync(() => new DatabaseSync(storePath)),
-    (db) => Effect.sync(() => db.prepare(sql).all()),
-    (db) => Effect.sync(() => db.close()),
+  openDatabase(storePath).pipe(
+    Effect.map((db) => db.prepare(sql).all()),
+    Effect.scoped,
   );
 
 export const temporaryStore = Effect.fn("test.temporaryStore")(function* (name = "control.db") {
@@ -70,6 +70,13 @@ export const schemaDiff = (sqlStatements: ReadonlyArray<string>) => ({
 
 type StructuredLog = ReturnType<typeof Logger.formatStructured.log>;
 
+const logProbe = (entries: MutableRef.MutableRef<ReadonlyArray<StructuredLog>>) => ({
+  entries: Effect.sync(() => entries.current),
+  logger: Logger.make((options) =>
+    MutableRef.update(entries, (current) => [...current, Logger.formatStructured.log(options)]),
+  ),
+});
+
 export class ControlStoreLogProbe extends Context.Service<
   ControlStoreLogProbe,
   {
@@ -77,15 +84,9 @@ export class ControlStoreLogProbe extends Context.Service<
     readonly logger: Logger.Logger<unknown, void>;
   }
 >()("@cogwork/engine/control-store-fixtures/ControlStoreLogProbe") {
-  static readonly layer = Layer.sync(ControlStoreLogProbe, () => {
-    const entries = MutableRef.make<ReadonlyArray<StructuredLog>>([]);
-    return {
-      entries: Effect.sync(() => MutableRef.get(entries)),
-      logger: Logger.make((options) =>
-        MutableRef.update(entries, (current) => [...current, Logger.formatStructured.log(options)]),
-      ),
-    };
-  });
+  static readonly layer = Layer.sync(ControlStoreLogProbe, () =>
+    logProbe(MutableRef.make<ReadonlyArray<StructuredLog>>([])),
+  );
 }
 
 export const controlStoreBackups = (names: ReadonlyArray<string>) =>

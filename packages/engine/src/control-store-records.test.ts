@@ -22,6 +22,9 @@ import {
   withStore,
 } from "./control-store-fixtures";
 
+const reloadedSeed = (storePath: string) =>
+  withStore(storePath, Effect.succeed).pipe(Effect.map((store) => store.seed));
+
 const persistConnectionState = Effect.fn("test.persistConnectionState")((storePath: string) =>
   withStore(storePath, (store) =>
     Effect.gen(function* () {
@@ -126,7 +129,7 @@ layer(NodeServices.layer)((it) => {
           { concurrency: 1, discard: true },
         ),
       );
-      const seed = yield* withStore(storePath, (store) => Effect.succeed(store.seed));
+      const seed = yield* reloadedSeed(storePath);
 
       assert.deepStrictEqual(seed.daemonLimits, {
         globalConcurrency: 8,
@@ -172,7 +175,7 @@ layer(NodeServices.layer)((it) => {
         ]),
       );
 
-      const reloaded = yield* withStore(storePath, (store) => Effect.succeed(store.seed));
+      const reloaded = yield* reloadedSeed(storePath);
 
       assert.strictEqual(
         resolveOperationSetting(reloaded.operationSettings, "model", { workspace }),
@@ -254,7 +257,7 @@ layer(NodeServices.layer)((it) => {
         }),
       );
 
-      const reloaded = yield* withStore(storePath, (store) => Effect.succeed(store.seed));
+      const reloaded = yield* reloadedSeed(storePath);
 
       assert.deepStrictEqual(reloaded.contributionSettings, [{ contribution, scope, enabled: true }]);
 
@@ -276,7 +279,7 @@ layer(NodeServices.layer)((it) => {
 
       yield* withStore(storePath, (store) => store.setHarnessEnabled(codex, false));
 
-      const reloaded = yield* withStore(storePath, (store) => Effect.succeed(store.seed));
+      const reloaded = yield* reloadedSeed(storePath);
       assert.deepStrictEqual(reloaded.harnessSettings, [
         HarnessEnablement.make({ harness: codex, enabled: false }),
       ]);
@@ -318,13 +321,10 @@ layer(NodeServices.layer)((it) => {
     Effect.gen(function* () {
       const { storePath } = yield* temporaryStore();
       const stale = yield* withStore(storePath, (store) =>
-        store
-          .setDaemonLimit({ key: "global-concurrency", value: 8, expectedRevision: 0 })
-          .pipe(
-            Effect.andThen(
-              Effect.flip(store.setDaemonLimit({ key: "daily-budget", value: 20, expectedRevision: 0 })),
-            ),
-          ),
+        Effect.andThen(
+          store.setDaemonLimit({ key: "global-concurrency", value: 8, expectedRevision: 0 }),
+          store.setDaemonLimit({ key: "daily-budget", value: 20, expectedRevision: 0 }).pipe(Effect.flip),
+        ),
       );
 
       assert.strictEqual(stale._tag, "StaleControlStoreWrite");

@@ -50,9 +50,9 @@ const expectedSchemaObjects = [
 ];
 
 const modeOf = (path: string) =>
-  Effect.map(
-    Effect.flatMap(FileSystem.FileSystem, (fs) => fs.stat(path)),
-    (info) => (info.mode & 0o777).toString(8),
+  FileSystem.FileSystem.pipe(
+    Effect.flatMap((fs) => fs.stat(path)),
+    Effect.map((info) => (info.mode & 0o777).toString(8)),
   );
 
 layer(NodeServices.layer)((it) => {

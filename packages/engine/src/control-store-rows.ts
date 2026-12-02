@@ -19,7 +19,9 @@ import {
   PluginInstall as PluginInstallSchema,
   StaleControlStoreWrite,
 } from "@cogwork/contracts";
+import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
@@ -157,15 +159,16 @@ const decodeStoredOperationSettingRow = Effect.fn("ControlStore.decodeStoredOper
     yield* Effect.logWarning("ignored stored retired or unknown Operation setting", {
       setting: row.setting,
     });
-    return null;
+    return Option.none();
   }
   const value = yield* decodeJson(row.value);
-  return yield* decodeOperationSettingRow({
+  const decoded = yield* decodeOperationSettingRow({
     setting: row.setting,
     level: { _tag: "Default" },
     scope: scopeOf(row),
     value,
   });
+  return Option.some(decoded);
 });
 
 const readOperationSettings = (sql: SqlClient.SqlClient) =>
@@ -177,7 +180,7 @@ const readOperationSettings = (sql: SqlClient.SqlClient) =>
     `;
     const rows = yield* decodeStoredOperationSettingRows(stored);
     return yield* Effect.forEach(rows, decodeStoredOperationSettingRow, { concurrency: 1 }).pipe(
-      Effect.map((decoded) => decoded.filter((row) => row !== null)),
+      Effect.map(Arr.getSomes),
     );
   });
 
@@ -246,19 +249,19 @@ export const writeHarnessEnabled = Effect.fn("ControlStore.writeHarnessEnabled")
   `;
 });
 
-const storedContributionScope = (scope: ContributionSettingCell["scope"]) =>
-  ContributionSettingScope.match(scope, {
-    SettingsProfile: () => ({ scope: "settings-profile", workspace: "" }),
+const storedContributionCell = (cell: ContributionSettingCell) =>
+  ContributionSettingScope.match(cell.scope, {
+    SettingsProfile: () => ({
+      contribution: cell.contribution.id,
+      scope: "settings-profile",
+      workspace: "",
+    }),
     PrivateWorkspaceOverlay: ({ workspace }) => ({
+      contribution: cell.contribution.id,
       scope: "private-workspace-overlay",
       workspace,
     }),
   });
-
-const storedContributionCell = (cell: ContributionSettingCell) => ({
-  contribution: cell.contribution.id,
-  ...storedContributionScope(cell.scope),
-});
 
 export const setContributionSetting = Effect.fn("ControlStore.setContributionSetting")(function* (
   sql: SqlClient.SqlClient,
@@ -286,20 +289,16 @@ export const clearContributionSetting = Effect.fn("ControlStore.clearContributio
   `;
 });
 
-const storedScope = (scope: OperationSettingCell["scope"]) =>
-  OperationSettingScope.match(scope, {
-    SettingsProfile: () => ({ scope: "settings-profile", workspace: "" }),
-    RuntimeHost: () => ({ scope: "runtime-host", workspace: "" }),
+const storedCell = (cell: OperationSettingCell) =>
+  OperationSettingScope.match(cell.scope, {
+    SettingsProfile: () => ({ setting: cell.setting, scope: "settings-profile", workspace: "" }),
+    RuntimeHost: () => ({ setting: cell.setting, scope: "runtime-host", workspace: "" }),
     PrivateWorkspaceOverlay: ({ workspace }) => ({
+      setting: cell.setting,
       scope: "private-workspace-overlay",
       workspace,
     }),
   });
-
-const storedCell = (cell: OperationSettingCell) => ({
-  setting: cell.setting,
-  ...storedScope(cell.scope),
-});
 
 export const setOperationSetting = Effect.fn("ControlStore.setOperationSetting")(function* (
   sql: SqlClient.SqlClient,

@@ -1,8 +1,9 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { assert, layer } from "@effect/vitest";
+import { afterEach, assert, layer, vi } from "@effect/vitest";
+import * as DrizzleSqlite from "drizzle-kit/payload/sqlite";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
-import { afterEach, vi } from "vitest";
+import * as Layer from "effect/Layer";
 
 import {
   controlStoreBackups,
@@ -12,21 +13,21 @@ import {
   storeAt,
   temporaryStore,
 } from "./control-store-fixtures";
+import { PushSchema } from "./sqlite-schema";
 
-const pushSchemaMock = vi.hoisted(() => vi.fn<typeof import("drizzle-kit/payload/sqlite").pushSchema>());
+const pushSchemaMock = vi.fn<typeof DrizzleSqlite.pushSchema>(DrizzleSqlite.pushSchema);
 
-vi.mock("drizzle-kit/payload/sqlite", () =>
-  vi
-    .importActual<typeof import("drizzle-kit/payload/sqlite")>("drizzle-kit/payload/sqlite")
-    .then((actual) => {
-      pushSchemaMock.mockImplementation(actual.pushSchema);
-      return { ...actual, pushSchema: pushSchemaMock };
-    }),
-);
+const defectiveSchemaDiff = {
+  get sqlStatements(): string[] {
+    throw new Error("unexpected preflight defect");
+  },
+  hints: [],
+  apply: () => Promise.resolve(),
+};
 
 afterEach(() => pushSchemaMock.mockClear());
 
-layer(NodeServices.layer)((it) => {
+layer(Layer.merge(NodeServices.layer, Layer.succeed(PushSchema, pushSchemaMock)))((it) => {
   it.effect("fails closed when the verification re-diff is not empty", () =>
     Effect.gen(function* () {
       const { storePath } = yield* temporaryStore();
@@ -88,13 +89,7 @@ layer(NodeServices.layer)((it) => {
         `CREATE TABLE extra_data (value TEXT NOT NULL);
          INSERT INTO extra_data VALUES ('kept');`,
       );
-      pushSchemaMock.mockResolvedValueOnce({
-        get sqlStatements(): string[] {
-          throw new Error("unexpected preflight defect");
-        },
-        hints: [],
-        apply: () => Promise.resolve(),
-      });
+      pushSchemaMock.mockResolvedValueOnce(defectiveSchemaDiff);
 
       const store = yield* storeAt(storePath);
       const backups = controlStoreBackups(yield* fs.readDirectory(dir));
