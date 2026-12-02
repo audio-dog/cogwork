@@ -1,0 +1,53 @@
+packages/engine/GLOSSARY-coordination.md
+  s_091732e3988b51::t_6829811a03f11a 38
+packages/engine/src/coordination-control-store.test.ts
+  s_091732e3988b51::t_3a076d7783bfc8 63-73,97,101,237-238,277,279
+packages/engine/src/coordination.ts
+  s_091732e3988b51::t_89d97291d76ee6 275
+packages/engine/src/granola-source-fixtures.ts
+  s_091732e3988b51::t_4eb3e023faef8e 77
+packages/engine/src/run-preparation.test.ts
+  s_c52547a89967a9::t_b2f3268f830599 269-272,277,286,295
+packages/engine/src/run-preparation.ts
+  s_091732e3988b51::t_d4af57fb1d2796 208,230,277
+packages/engine/src/trigger-observation-fixtures.ts
+  s_091732e3988b51::t_f7995f4204885c 300
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_091732e3988b51::t_78ec1c3d9499f4 163
+packages/engine/src/workflow-run-fixtures.ts
+  s_091732e3988b51::t_76b0c76f9e6de0 114
+packages/engine/src/worktree-ensure.test.ts
+  s_4fcd1f7d6f5e00::t_73ff514be3ae8f 244,247-253,257,260,265
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "314c5ee27fdd47e3012af5e9ac322b4c593d2295",
+  "prompts": {},
+  "sessions": {
+    "s_091732e3988b51": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b4ff02f9-729d-4265-bd7f-3ac75427b836",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4fcd1f7d6f5e00": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ad3a8138-9518-45e3-aaa6-02c993c7be16",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c52547a89967a9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3e1fb423-24c1-40c6-b6b2-f169718df437",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
