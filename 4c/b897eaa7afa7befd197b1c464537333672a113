@@ -1,0 +1,41 @@
+packages/engine/plugins/bundles/magic-patterns/plugin.json
+  s_84d1073610132f::t_a9ea6b7b5c7dd4 1-15
+packages/engine/plugins/catalog.json
+  s_84d1073610132f::t_325a38f193c444 32-37
+packages/engine/plugins/bundles/magic-patterns/mcp/magic-patterns.json
+  s_4d05adb5b19561::t_40e37c458fe87f 1-26
+packages/engine/src/magic-patterns-plugin-install.test.ts
+  s_dd78d2774d9e64::t_8e0dde239ed1da 1-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4cb897eaa7afa7befd197b1c464537333672a113",
+  "prompts": {},
+  "sessions": {
+    "s_4d05adb5b19561": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d780f285-8c1d-47c2-ad66-941977e91d54",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_84d1073610132f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "a15e0034-217d-4a4d-97a7-48dc64fbc1f7",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_dd78d2774d9e64": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc28517a-565a-4623-8e2c-8a174370e3c6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
