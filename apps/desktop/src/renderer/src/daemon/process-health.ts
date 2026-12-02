@@ -67,42 +67,50 @@ const rendererBaseline = (sample: RendererProcessHealthSample, eventsApplied: nu
   eventsApplied,
 });
 
+type ReadProcessHealth = () => Promise<ReadonlyArray<DesktopProcessHealthSample>>;
+
+type ReportProcessHealth<E, R> = (
+  samples: ReadonlyArray<DesktopProcessHealthSample>,
+) => Effect.Effect<void, E, R>;
+
+const reportProcessHealthOnce = <E, R>(
+  read: ReadProcessHealth,
+  report: ReportProcessHealth<E, R>,
+  previous: Ref.Ref<RendererBaseline>,
+) =>
+  Effect.gen(function* () {
+    const samples = yield* Effect.tryPromise({
+      try: read,
+      catch: (cause) => new ProcessHealthReadError({ cause }),
+    });
+    const current = MutableRef.get(counters);
+    const baseline = yield* Ref.get(previous);
+    const measured = samples.map((sample) =>
+      DesktopProcessHealthSampleSchema.match(sample, {
+        main: (main) => main,
+        renderer: (renderer) => measureRendererSample(renderer, current, baseline),
+      }),
+    );
+    const renderer = samples.flatMap((sample) =>
+      DesktopProcessHealthSampleSchema.match(sample, {
+        main: () => [],
+        renderer: (currentRenderer) => [currentRenderer],
+      }),
+    )[0];
+    if (renderer) yield* Ref.set(previous, rendererBaseline(renderer, current.eventsApplied));
+    yield* report(measured);
+  });
+
 export const reportDesktopProcessHealth = <E, R>(
-  read: () => Promise<ReadonlyArray<DesktopProcessHealthSample>>,
-  report: (samples: ReadonlyArray<DesktopProcessHealthSample>) => Effect.Effect<void, E, R>,
+  read: ReadProcessHealth,
+  report: ReportProcessHealth<E, R>,
 ) =>
   Effect.gen(function* () {
     const previous = yield* Ref.make<RendererBaseline>({
       sampledAtMillis: yield* Clock.currentTimeMillis,
       eventsApplied: MutableRef.get(counters).eventsApplied,
     });
-    yield* Effect.tryPromise({ try: read, catch: (cause) => new ProcessHealthReadError({ cause }) }).pipe(
-      Effect.flatMap((samples) =>
-        Effect.all(
-          [Effect.succeed(samples), Effect.sync(() => MutableRef.get(counters)), Ref.get(previous)],
-          {
-            concurrency: 1,
-          },
-        ),
-      ),
-      Effect.flatMap(([samples, current, baseline]) => {
-        const measured = samples.map((sample) =>
-          DesktopProcessHealthSampleSchema.match(sample, {
-            main: (main) => main,
-            renderer: (renderer) => measureRendererSample(renderer, current, baseline),
-          }),
-        );
-        const renderer = samples.flatMap((sample) =>
-          DesktopProcessHealthSampleSchema.match(sample, {
-            main: () => [],
-            renderer: (currentRenderer) => [currentRenderer],
-          }),
-        )[0];
-        const updateBaseline = renderer
-          ? Ref.set(previous, rendererBaseline(renderer, current.eventsApplied))
-          : Effect.void;
-        return updateBaseline.pipe(Effect.andThen(report(measured)));
-      }),
+    yield* reportProcessHealthOnce(read, report, previous).pipe(
       Effect.catchCauseIf(
         (cause) => !Cause.hasInterruptsOnly(cause),
         (cause) => Effect.logWarning("desktop process health report failed", { cause }),

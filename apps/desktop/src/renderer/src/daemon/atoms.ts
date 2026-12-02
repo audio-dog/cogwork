@@ -24,21 +24,19 @@ export class DaemonAtomRpc extends AtomRpc.Service<DaemonAtomRpc>()("DaemonAtomR
   makeEffect: Effect.gen(function* () {
     const client = yield* RpcClient.make(DaemonRpcs, { flatten: true });
     const runPromise = yield* FiberSet.makeRuntimePromise();
-    yield* Effect.acquireRelease(
-      Effect.sync(() =>
-        window.cogwork.onSystemResume(() =>
-          runPromise(
-            client("CheckHarnesses", undefined).pipe(
-              Effect.catchCauseIf(
-                (cause) => !Cause.hasInterruptsOnly(cause),
-                (cause) => Effect.logError("Harness readiness wake check failed", { cause }),
-              ),
-            ),
+    const checkHarnessesOnResume = () =>
+      runPromise(
+        client("CheckHarnesses", undefined).pipe(
+          Effect.catchCauseIf(
+            (cause) => !Cause.hasInterruptsOnly(cause),
+            (cause) => Effect.logError("Harness readiness wake check failed", { cause }),
           ),
         ),
-      ),
-      (unsubscribe) => Effect.sync(unsubscribe),
-    );
+      );
+    const listenForSystemResume = () => ({
+      [Symbol.dispose]: window.cogwork.onSystemResume(checkHarnessesOnResume),
+    });
+    yield* Effect.sync(listenForSystemResume).pipe(Effect.acquireDisposable);
     yield* reportDesktopProcessHealth(
       () => window.cogwork.getProcessHealth(),
       (samples) => client("ReportProcessHealth", { samples }),
@@ -52,7 +50,7 @@ export const pullChunkSize = 256;
 export const boundPullChunks = <A, E, R>(stream: Stream.Stream<A, E, R>) =>
   stream.pipe(
     Stream.chunks,
-    Stream.flatMap((chunk) => Stream.fromIterable(chunk).pipe(Stream.rechunk(pullChunkSize))),
+    Stream.flatMap((chunk) => Stream.rechunk(Stream.fromIterable(chunk), pullChunkSize)),
   );
 
 export const daemonEventAtom = DaemonAtomRpc.runtime.pull(

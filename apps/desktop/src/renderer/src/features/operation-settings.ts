@@ -124,18 +124,19 @@ const providerAvailability = (readiness: HarnessReadiness, state: HarnessState) 
           },
   })(state);
 
+const providerPickerCatalog = (readiness: HarnessReadiness | null) => (catalog: AvailableHarnessCatalog) => {
+  const readinessItem = readiness?.harnesses.find(({ harness }) => harness === catalog.harness);
+  const availability =
+    readinessItem && readiness
+      ? providerAvailability(readiness, readinessItem.state)
+      : pendingProviderAvailability;
+  return Struct.assign(catalog, { availability }) satisfies ProviderPickerCatalog;
+};
+
 export const providerPickerCatalogs = (
   catalogs: ReadonlyArray<AvailableHarnessCatalog>,
   readiness: HarnessReadiness | null,
-) =>
-  catalogs.map((catalog) => {
-    const readinessItem = readiness?.harnesses.find(({ harness }) => harness === catalog.harness);
-    const availability =
-      readinessItem && readiness
-        ? providerAvailability(readiness, readinessItem.state)
-        : pendingProviderAvailability;
-    return Struct.assign(catalog, { availability }) satisfies ProviderPickerCatalog;
-  });
+) => catalogs.map(providerPickerCatalog(readiness));
 
 export const harnessIsDisabled = (controlStore: ControlStore | null, harness: string | null) => {
   if (!controlStore || !harness) return false;
@@ -285,23 +286,25 @@ const modelOptionSource = (
   return sources.find(({ matches }) => matches)?.value ?? "default";
 };
 
+const modelOptionState = (cell: ModelOptionsCell) => (descriptor: HarnessModelOptionDescriptor) => {
+  const selected = cell.effective[descriptor.id];
+  const isSelected = harnessModelOptionAccepts(descriptor, selected);
+  const hasEffectiveSelection = Object.hasOwn(cell.effective, descriptor.id);
+  const isStale = hasEffectiveSelection && !isSelected;
+  const source = modelOptionSources.find(({ selections }) => selections(cell) !== null);
+  const storedSelections = source?.selections(cell);
+  const hasStoredSelection = storedSelections ? Object.hasOwn(storedSelections, descriptor.id) : false;
+  const usesStoredSelection = isSelected && source !== undefined && hasStoredSelection;
+  const state = {
+    descriptor,
+    value: isSelected ? selected : descriptor.defaultValue,
+    source: modelOptionSource(isStale, source?.source, usesStoredSelection),
+  } satisfies ModelOptionState;
+  return isStale ? { ...state, staleValue: selected } : state;
+};
+
 export const modelOptionStates = (model: HarnessCatalogChoice, cell: ModelOptionsCell) =>
-  (model.options ?? []).map((descriptor) => {
-    const selected = cell.effective[descriptor.id];
-    const isSelected = harnessModelOptionAccepts(descriptor, selected);
-    const hasEffectiveSelection = Object.hasOwn(cell.effective, descriptor.id);
-    const isStale = hasEffectiveSelection && !isSelected;
-    const source = modelOptionSources.find(({ selections }) => selections(cell) !== null);
-    const storedSelections = source?.selections(cell);
-    const hasStoredSelection = storedSelections ? Object.hasOwn(storedSelections, descriptor.id) : false;
-    const usesStoredSelection = isSelected && source !== undefined && hasStoredSelection;
-    const state = {
-      descriptor,
-      value: isSelected ? selected : descriptor.defaultValue,
-      source: modelOptionSource(isStale, source?.source, usesStoredSelection),
-    } satisfies ModelOptionState;
-    return isStale ? { ...state, staleValue: selected } : state;
-  });
+  (model.options ?? []).map(modelOptionState(cell));
 
 export const modelOptionLabel = (option: ModelOptionState) => {
   const current = HarnessModelOptionDescriptor.match(option.descriptor, {
