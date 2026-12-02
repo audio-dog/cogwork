@@ -1,0 +1,25 @@
+docs/research/agent-write-tools-in-coding-harnesses-patterns.md
+  s_6bdb4e1d35f36b::t_2a81913e6db95b 1-145
+docs/research/agent-write-tools-in-coding-harnesses-prior-art.md
+  s_6bdb4e1d35f36b::t_e5b2d3aaa28b37 1-243
+docs/research/agent-write-tools-in-coding-harnesses-tanstack.md
+  s_6bdb4e1d35f36b::t_0705dafca8d89e 1-149
+docs/research/agent-write-tools-in-coding-harnesses.md
+  s_6bdb4e1d35f36b::t_b2371b25d03cc1 1-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f649d6ebbaadf09e6e22b3877b25b9ba361688f9",
+  "prompts": {},
+  "sessions": {
+    "s_6bdb4e1d35f36b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6c8482f2-0784-471f-849c-9db8edc14ec0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
