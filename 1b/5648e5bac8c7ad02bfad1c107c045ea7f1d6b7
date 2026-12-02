@@ -1,0 +1,39 @@
+apps/desktop/src/renderer/src/components/attention-board-parked.tsx
+  s_f62c9deb146ab2::t_507e8a33c7b93c 193
+apps/desktop/src/renderer/src/components/customize-place-menu.tsx
+  s_f62c9deb146ab2::t_d679f528ddba02 240-250
+apps/desktop/src/renderer/src/components/mcp-server-row.test.tsx
+  s_f62c9deb146ab2::t_86ac70add8e78d 33-36
+apps/desktop/src/renderer/src/components/operation-outcomes.tsx
+  s_f62c9deb146ab2::t_7bf70b9753ccc5 274,278-285,295,297-302,304-321
+apps/desktop/src/renderer/src/components/workflow-catalog-menu.tsx
+  s_f62c9deb146ab2::t_1d36e7c6dce1d7 148-158,163-166
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  s_f62c9deb146ab2::t_09a902ab27e702 45,269,281
+apps/desktop/src/renderer/src/components/item-tab.tsx
+  s_8750ba30455a45::t_26de304c8b0005 337,355-389
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1b5648e5bac8c7ad02bfad1c107c045ea7f1d6b7",
+  "prompts": {},
+  "sessions": {
+    "s_8750ba30455a45": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "681de434-cfb0-465d-9b9f-ac9d41939471",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f62c9deb146ab2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "339b1974-39dd-4076-b030-b90a7e36f2c8",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
