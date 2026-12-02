@@ -1,0 +1,19 @@
+configs/lint/areas/e-14.ts
+  s_801b92f01f85cc::t_1f5856b84fc257 3-4,6-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "181b1fda0f880aafa415a259226564daf9b6d6af",
+  "prompts": {},
+  "sessions": {
+    "s_801b92f01f85cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "761f83b0-ad27-4738-abac-7a5cc049bd57",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
