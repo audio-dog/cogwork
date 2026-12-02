@@ -1,0 +1,41 @@
+packages/engine/src/github/client-stacks.test.ts
+  s_da0ea374f1c034::t_c925085594aa79 22,30,38,40-44,50,52-55,57-58,75
+packages/engine/src/github/client-stacks.ts
+  s_176574296fd328::t_e2eb29f029b664 16,34-50
+packages/engine/src/github/provider.test.ts
+  s_da0ea374f1c034::t_2de7db2b240418 263-269
+packages/engine/src/github/provider-stacks.ts
+  s_7837e09e6ac7c2::t_2a2c4c788c2251 32-33,46-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "80aca2cb605dc92269ea854a10c9029d51f39660",
+  "prompts": {},
+  "sessions": {
+    "s_176574296fd328": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "8916040b-cd07-4f20-93dd-ebf32dcf1652",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7837e09e6ac7c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-adbb36a4e9551fcd1",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_da0ea374f1c034": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "dc77dadf-0cc4-44e4-8a07-facc5a7e1988",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
