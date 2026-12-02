@@ -2,7 +2,6 @@ import {
   type AgUiEvent,
   agUiIsStructuredOutputComplete,
   keyOf,
-  ParkReason,
   RunId,
   type RunRecord,
   WorkflowTouchpointFailure,
@@ -23,13 +22,13 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import { Coordination, maxLineageHops } from "./coordination";
+import { maxLineageHops } from "./coordination";
 import { Harness, type HarnessRequest } from "./harness";
 import { acceptOperationResult, harnessStreamFailed, retryableLaunchFailure } from "./operation-result";
 import { defaultRunBudget } from "./provider-runner";
 import { WorkspaceRegistry } from "./registry-service";
 import { actionPlanCompletion, RunCompletionRoute, stuckCompletion } from "./run-completion";
-import { type ManualCancellation, RunControl } from "./run-control";
+import { RunControl } from "./run-control";
 import { RunLedger } from "./run-ledger";
 import { RunPlanResolution, readyHarness, resolveRunPlan } from "./run-plan-resolution";
 import { CheckoutRefused, make as makeRunPreparation, selectedWorkspaceIds } from "./run-preparation";
@@ -45,13 +44,13 @@ import { executeWorkflowActionPlan } from "./workflow-action-plan";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { admittedRunAccess } from "./workflow-run-access";
 import {
-  actedAdmission,
   operationKeyOf,
   replannedAdmission,
   resumedLineageParentOf,
   startableOperation,
 } from "./workflow-run-admission";
 import * as RunAttempts from "./workflow-run-attempts";
+import * as RunCancel from "./workflow-run-cancel";
 import { make as makeRunEngineTools } from "./workflow-run-engine-tools";
 import * as RunExecutionContext from "./workflow-run-execution-context";
 import { touchpointFailure } from "./workflow-run-pending-plan";
@@ -68,7 +67,6 @@ interface AdmissionExecutionState {
 
 export const make = Effect.gen(function* () {
   const workflows = yield* Workflows;
-  const coordination = yield* Coordination;
   const harness = yield* Harness;
   const ledger = yield* RunLedger;
   const recorder = yield* RunRecorder;
@@ -99,33 +97,8 @@ export const make = Effect.gen(function* () {
   } = yield* RunAttempts.make(pullRequestBuildInput);
   const preparation = yield* makeRunPreparation;
   const runEngineTools = yield* makeRunEngineTools;
+  const { settleInterrupted, parkCancelled } = yield* RunCancel.make(settleClaimed);
   const touchpointGate = Semaphore.makeUnsafe(1);
-
-  const settleInterrupted = (claimed: Ref.Ref<RunAttempts.ClaimState>) =>
-    Effect.flatMap(Ref.get(claimed), (state) =>
-      settleClaimed(claimed, RunAttempts.ClaimState.$is("Attempted")(state) ? state.status : "interrupted"),
-    );
-
-  const parkRun = (
-    admission: TriggerAdmission,
-    reason: ParkReason,
-    key: RunAttempts.ClaimedWork["key"],
-    run: RunId,
-  ) =>
-    coordination
-      .park(admission.event.key, reason, key)
-      .pipe(Effect.andThen(observationStore.putAll([actedAdmission(admission, run)])));
-
-  const parkCancelled =
-    (admission: TriggerAdmission, claimed: Ref.Ref<RunAttempts.ClaimState>, run: RunId) =>
-    ({ note }: ManualCancellation) =>
-      Effect.flatMap(Ref.get(claimed), (state) =>
-        RunAttempts.ClaimState.$is("Idle")(state)
-          ? Effect.void
-          : parkRun(admission, ParkReason.cases.Cancelled.make({ note }), state.key, run).pipe(
-              Effect.andThen(settleInterrupted(claimed)),
-            ),
-      ).pipe(Effect.catchCause((cause) => Effect.logError("cancelled Run could not be parked", { cause })));
 
   const runHarnessToResult = (request: HarnessRequest, run: RunRecord, harnessStarted: Ref.Ref<boolean>) =>
     harness.run(request).pipe(

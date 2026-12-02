@@ -31,6 +31,7 @@ export default {
     "packages/engine/src/workflow-artifact-store.ts",
     "packages/engine/src/workflow-machine-readiness.ts",
     "packages/engine/src/workflow-notification.ts",
+    "packages/engine/src/workflow-run-cancel.ts",
     "packages/engine/src/workflow-run-coding-template.test.ts",
     "packages/engine/src/workflow-run-execution-context.ts",
     "packages/engine/src/workflow-run-fixtures.ts",
