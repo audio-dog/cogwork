@@ -1,0 +1,41 @@
+packages/engine/src/provider-trigger-source.ts
+  s_0b283003ee6a67::t_6b7fb2e277bef9 20-21,240,245-248,261-262,264-265,267,272,298
+packages/engine/src/scripted-source.ts
+  s_0b283003ee6a67::t_f9557b88e4f898 10,12,20,27
+packages/engine/src/tracker-trigger-source-fixtures.ts
+  s_0b283003ee6a67::t_43804b71eb3979 15-20,22-23,25-26
+packages/engine/src/tracker-trigger-source-reuse.test.ts
+  s_0b283003ee6a67::t_2e350dcf0ddc58 23-28,87,104,106
+packages/engine/src/tracker-trigger-source.test.ts
+  s_0b283003ee6a67::t_3de176e6dae61e 39,66-67,152,154,157,423,442
+packages/engine/src/tracker-trigger-source.ts
+  s_0b283003ee6a67::t_0fa21903f38c0a 50,130,177,257-261,272
+packages/engine/src/trigger-observation-admit.ts
+  s_0b283003ee6a67::t_64a4d20ce4ffb2 26,175,177
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_0b283003ee6a67::t_5700a394ef84e4 307-352
+packages/engine/src/trigger-observation-condition-state.ts
+  s_0b283003ee6a67::t_42d48843e9c731 13-17,68
+packages/engine/src/trigger-observation-fixtures.ts
+  s_0b283003ee6a67::t_a7bb26184889fe 32,201,237-238
+packages/engine/src/trigger-observation-source-fibers.ts
+  s_0b283003ee6a67::t_f3e419e5afc13f 6,14,22,24,30-39,84,87,117,119,133-153,156
+packages/engine/src/trigger-source.ts
+  s_0b283003ee6a67::t_09ed609b0f7e21 18,115-123,161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "252b257b277a253413023062a036970b4ba341ac",
+  "prompts": {},
+  "sessions": {
+    "s_0b283003ee6a67": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "59e27398-d1e8-4b1a-a5e1-49147c38f61f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
