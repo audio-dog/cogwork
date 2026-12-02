@@ -21,6 +21,7 @@ import { callGate, callTool, refusal, toolGateLayerWith } from "./tool-gate-fixt
 const hostedPlugins: ReadonlyArray<{
   readonly system: ConnectionSystem;
   readonly endpoint: string;
+  readonly reads: ReadonlyArray<string>;
   readonly read: ReadonlyArray<string>;
   readonly allowed: ReadonlyArray<string>;
   readonly refused: ReadonlyArray<string>;
@@ -28,6 +29,7 @@ const hostedPlugins: ReadonlyArray<{
   {
     system: "notion",
     endpoint: "https://mcp.notion.com/mcp",
+    reads: ["notion"],
     read: [
       "notion-search",
       "notion-fetch",
@@ -44,6 +46,7 @@ const hostedPlugins: ReadonlyArray<{
   {
     system: "magic-patterns",
     endpoint: "https://mcp.magicpatterns.com/mcp",
+    reads: [],
     read: [
       "legacy_list_design_systems",
       "legacy_get_editor_id_from_url",
@@ -96,13 +99,14 @@ const vendorRan = (name: string) => ({
 
 it.effect.each(hostedPlugins)(
   "installs the $system Plugin, which reaches a full Run through the Tool gate with read tools only",
-  ({ system, endpoint, read, allowed, refused }) =>
+  ({ system, endpoint, reads, read, allowed, refused }) =>
     Effect.gen(function* () {
       const plugins = yield* PluginManager;
       const gate = yield* ToolGate;
       const { overview } = yield* plugins.install(system, localOwnerId);
+      const contributions = yield* plugins.contributions(workspaceId);
       const admitted = pluginMcpServers({
-        contributions: yield* plugins.contributions(workspaceId),
+        contributions,
         settings: [],
         workspace: workspaceId,
         gateEndpoint: gate.endpoint,
@@ -120,12 +124,14 @@ it.effect.each(hostedPlugins)(
         {
           requiredBy: pluginRequiringConnection(overview, system)?.pluginId,
           servers: admitted.servers.map(({ name }) => name),
+          reads: contributions.map(({ load }) => (load._tag === "Loaded" ? load.mcpServer?.reads : null)),
           gated: admitted.gated.map(({ endpoint, tools }) => ({ endpoint, tools })),
           replies: replies.map(({ body }) => body),
         },
         {
           requiredBy: system,
           servers: [system],
+          reads: [reads],
           gated: [{ endpoint, tools: { read, write: [] } }],
           replies: [...allowed.map(vendorRan), ...refused.map(refusal)],
         },

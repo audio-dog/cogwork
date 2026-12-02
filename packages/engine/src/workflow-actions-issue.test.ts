@@ -92,7 +92,29 @@ const admissionFor = (workspace: RegisteredWorkspace): TriggerAdmission => {
   };
 };
 
-const writeOperation = (system: IssueTrackerApp) =>
+const writeTransitions = (system: IssueTrackerApp) => [
+  {
+    when: [],
+    actions: [
+      { entry: WorkflowCatalogKey.make(`${system}.comment-this-item`), parameters: [] },
+      {
+        entry: WorkflowCatalogKey.make(`${system}.add-label`),
+        parameters: [{ id: "label", value: "ready" }],
+      },
+      {
+        entry: WorkflowCatalogKey.make(`${system}.remove-label`),
+        parameters: [{ id: "label", value: "triage" }],
+      },
+      { entry: WorkflowCatalogKey.make(`${system}.close-this-issue`), parameters: [] },
+    ],
+    handOff: null,
+  },
+];
+
+const writeOperation = (
+  system: IssueTrackerApp,
+  transitions: WorkflowDocument["operations"][number]["transitions"] = writeTransitions(system),
+) =>
   ({
     id: operation,
     name: "Write",
@@ -105,24 +127,7 @@ const writeOperation = (system: IssueTrackerApp) =>
     model: { harness: null, model: null, options: [] },
     forEach: null,
     questions: [],
-    transitions: [
-      {
-        when: [],
-        actions: [
-          { entry: WorkflowCatalogKey.make(`${system}.comment-this-item`), parameters: [] },
-          {
-            entry: WorkflowCatalogKey.make(`${system}.add-label`),
-            parameters: [{ id: "label", value: "ready" }],
-          },
-          {
-            entry: WorkflowCatalogKey.make(`${system}.remove-label`),
-            parameters: [{ id: "label", value: "triage" }],
-          },
-          { entry: WorkflowCatalogKey.make(`${system}.close-this-issue`), parameters: [] },
-        ],
-        handOff: null,
-      },
-    ],
+    transitions,
     hints: [],
   }) as const;
 
@@ -134,10 +139,9 @@ const requirements = Layer.mergeAll(
   Layer.mock(Coordination, {
     fold,
     read: () =>
-      Effect.succeed({
-        ...fold({ claim: null, attempts: [], handbacks: [], parks: [], revision: null }, "cogwork", 0),
-        barrierAtMillis: 0,
-      }),
+      Effect.succeed(
+        fold({ claim: null, attempts: [], handbacks: [], parks: [], revision: null }, "cogwork", 0),
+      ),
   }),
   Layer.mock(SlackWrite, {}),
 );
@@ -152,16 +156,13 @@ describe("Issue Action entries", () => {
       instructionPackages: [],
       harnesses: [],
     };
-    const openPullRequest = {
-      ...writeOperation("github"),
-      transitions: [
-        {
-          when: [],
-          actions: [{ entry: WorkflowCatalogKey.make("github.open-pull-request"), parameters: [] }],
-          handOff: null,
-        },
-      ],
-    };
+    const openPullRequest = writeOperation("github", [
+      {
+        when: [],
+        actions: [{ entry: WorkflowCatalogKey.make("github.open-pull-request"), parameters: [] }],
+        handOff: null,
+      },
+    ]);
     const itemKindMessages = (triggerApp: IssueTrackerApp, write: WorkflowDocument["operations"][number]) =>
       validateWorkflow(
         WorkflowDocument.make({

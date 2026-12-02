@@ -205,7 +205,7 @@ export interface HarnessBehavior {
   readonly actionPlans?: (service: WorkflowActionPlanStoreService) => WorkflowActionPlanStoreService;
   readonly issueTracker?: IssueTrackerService;
   readonly registry?: RegistryState;
-  readonly pluginContributions?: ReadonlyArray<PluginContribution>;
+  readonly pluginContributions?: Effect.Effect<ReadonlyArray<PluginContribution>>;
   readonly sourceControl?: SourceControlProviderService;
   readonly recheck?: Recheck;
 }
@@ -287,7 +287,7 @@ export const testProgram = (
         overview: Effect.die("unused"),
         install: () => Effect.die("unused"),
         uninstall: () => Effect.die("unused"),
-        contributions: () => Effect.succeed(behavior.pluginContributions ?? []),
+        contributions: () => behavior.pluginContributions ?? Effect.succeed([]),
       }),
       Effect.provideService(IssueTracker, issueTracker),
       Effect.provideService(WorkspaceRegistry, registry),

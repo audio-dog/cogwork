@@ -304,13 +304,16 @@ const disallowedToolsFor = (policy: Harness.OperationPolicyProfile) => [
 // Claude Code cuts an HTTP MCP tool call at `MCP_TOOL_TIMEOUT` (60 seconds when unset) and after
 // `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT` without output (5 minutes when unset). An engine tool such as
 // `worktree-setup` can run a cold dependency install, so the bridge gets the Run's own budget.
-const engineToolTimeoutEnvironment = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) => {
+const claudeChildEnvironment = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) => {
   const milliseconds = String(Duration.toMillis(Provider.defaultRunBudget(request.policy)));
   const timeouts = ["MCP_TOOL_TIMEOUT", "CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT"].map((name) => [
     name,
     milliseconds,
   ]);
-  return Object.fromEntries(request.tools.length === 0 ? [] : timeouts);
+  return Object.fromEntries([
+    ["ENABLE_CLAUDEAI_MCP_SERVERS", "false"],
+    ...(request.tools.length === 0 ? [] : timeouts),
+  ]);
 };
 
 const adapterConfig = (
@@ -329,7 +332,7 @@ const adapterConfig = (
     cwd: ".",
     claudeExecutable: claudeExecutableFor(executable, request, effort),
     disallowedTools: disallowedToolsFor(request.policy),
-    env: engineToolTimeoutEnvironment(request),
+    env: claudeChildEnvironment(request),
     addDirs: [...request.writablePaths],
   } satisfies ClaudeCodeTextConfig;
 };

@@ -19,6 +19,7 @@ import {
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Struct from "effect/Struct";
 
 import { Coordination, type CoordinationService, fold } from "./coordination";
 import { layer as daemonEventBusLayer } from "./daemon-event-bus";
@@ -93,20 +94,22 @@ const admission = (
   },
 });
 
-const coordinationView = fold(
-  {
-    claim: null,
-    attempts: [],
-    handbacks: [],
-    parks: [{ reason: ParkReason.cases.Stuck.make({ summary: "Needs a decision" }), atMillis: 2 }],
-    revision: { observed: "2", processed: {} },
-  },
-  "cogwork",
-  0,
-);
 const coordinationLayer = Layer.succeed(Coordination, {
   fold,
-  read: () => Effect.succeed(coordinationView),
+  read: () =>
+    Effect.succeed(
+      fold(
+        {
+          claim: null,
+          attempts: [],
+          handbacks: [],
+          parks: [{ reason: ParkReason.cases.Stuck.make({ summary: "Needs a decision" }), atMillis: 2 }],
+          revision: { observed: "2", processed: {} },
+        },
+        "cogwork",
+        0,
+      ),
+    ),
   claim: () => Effect.die("unused"),
   release: () => Effect.die("unused"),
   recordAttempt: () => Effect.die("unused"),
@@ -162,13 +165,12 @@ const requirements = Layer.mergeAll(
 it.effect("lists an item that no longer matched its Trigger as a skipped event", () =>
   Effect.gen(function* () {
     const observationStore = yield* TriggerObservationStore;
-    const skipped = {
-      ...admission("0", 0),
-      event: {
-        ...admission("0", 0).event,
+    const skipped = Struct.evolve(admission("0", 0), {
+      event: (event) => ({
+        ...event,
         payload: TriggerEventPayload.cases.NoLongerMatches.make({ reason: "#7 is closed" }),
-      },
-    };
+      }),
+    });
     yield* observationStore.putAll([skipped]);
     yield* observationStore.complete(skipped, "acted");
 
@@ -183,15 +185,14 @@ it.effect("lists an item that no longer matched its Trigger as a skipped event",
 it.effect("lists one parked item and marks a later source revision", () =>
   Effect.gen(function* () {
     const observationStore = yield* TriggerObservationStore;
-    const rejected = {
-      ...admission("0", 0),
-      event: {
-        ...admission("0", 0).event,
+    const rejected = Struct.evolve(admission("0", 0), {
+      event: (event) => ({
+        ...event,
         payload: TriggerEventPayload.cases.GranolaNoteRejected.make({
           reason: "Granola note has no transcript",
         }),
-      },
-    };
+      }),
+    });
     yield* observationStore.putAll([rejected]);
     yield* observationStore.complete(rejected, "acted");
     yield* observationStore.putAll([admission("1", 1), admission("2", 3)]);

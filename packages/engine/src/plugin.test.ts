@@ -227,6 +227,11 @@ layer(NodeServices.layer)((it) => {
       reason: "tools",
     },
     {
+      name: "a system no reference parser knows",
+      file: { endpoint: "https://mcp.linear.app/mcp", tools: { read: [] }, reads: ["figma"] },
+      reason: "reads",
+    },
+    {
       name: "an unknown tool list key",
       file: { endpoint: "https://mcp.linear.app/mcp", tools: { read: [], admin: ["delete_issue"] } },
       reason: "admin",

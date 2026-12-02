@@ -2,6 +2,7 @@ import { HarnessName, RunId, RunPlan } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -121,9 +122,7 @@ const rawReport = (observations: ReadonlyArray<number>, reportCounts = counts(16
 });
 
 const report = (observations: ReadonlyArray<number>, reportCounts = counts(16)) =>
-  ReplayReport.make({
-    ...rawReport(observations, reportCounts),
-  });
+  ReplayReport.make(rawReport(observations, reportCounts));
 
 describe("replay fixture", () => {
   it.effect("preserves exported run-event timestamps and payloads", () =>
@@ -158,7 +157,7 @@ describe("replay fixture", () => {
       yield* fs.writeFileString(fixturePath, yield* encodeReplayFixture(fixture));
       const runner = yield* replayRunner({
         name: replayHarnessName,
-        fixturePath: Effect.succeed(fixturePath),
+        fixturePath: Exit.succeed(fixturePath),
       });
       const speed = runner.catalog.models[0]?.options?.find(({ id }) => id === "speed");
       assert.deepStrictEqual(speed, {
@@ -206,7 +205,7 @@ describe("replay fixture", () => {
       const fixturePath = path.join(directory, "fixture.json");
       const runner = yield* replayRunner({
         name: replayHarnessName,
-        fixturePath: Effect.succeed(fixturePath),
+        fixturePath: Exit.succeed(fixturePath),
       });
 
       assert.strictEqual((yield* runner.readiness()).operational.status, "unavailable");

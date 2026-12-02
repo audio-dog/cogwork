@@ -69,34 +69,30 @@ export const statements = Effect.fn("SqliteSchema.statements")(function* (
 ) {
   const sql = yield* SqlClient.SqlClient;
   const pushSchema = yield* PushSchema;
-  return yield* Effect.scoped(
-    Effect.gen(function* () {
-      const runPromise = yield* FiberSet.makeRuntimePromise();
-      const database = {
-        query: <T = never>(query: string, params: ReadonlyArray<unknown> = []) =>
-          runPromise(sql.unsafe<T & object>(query, params)).then((rows) => rows.map((row) => row)),
-        run: (query: string) => runPromise(sql.unsafe(query)).then(() => undefined),
-        batch: (statements: ReadonlyArray<string>) =>
-          runPromise(
-            Effect.forEach(statements, (statement) => sql.unsafe(statement), {
-              discard: true,
-              concurrency: 1,
-            }),
-          ).then(() => undefined),
-      };
-      const diff = (hints: Array<Hint>) =>
-        Effect.tryPromise({
-          try: () => pushSchema(schema, database, undefined, { hints }),
-          catch: diffFailure,
-        });
-      // A schema convergence accepts the data loss that a drop or a table recreate causes, so the
-      // diff is run again with each of those confirmed. A rename question has no safe answer here.
-      const result = yield* diff([]).pipe(
-        Effect.catchTag("UnconfirmedDataLoss", ({ confirmations }) =>
-          diff([...confirmations]).pipe(Effect.mapError(confirmedDiffFailure)),
-        ),
-      );
-      return result.sqlStatements;
-    }),
+  const runPromise = yield* FiberSet.makeRuntimePromise();
+  const database = {
+    query: <T = never>(query: string, params: ReadonlyArray<unknown> = []) =>
+      runPromise(sql.unsafe<T & object>(query, params)).then((rows) => rows.map((row) => row)),
+    run: (query: string) => runPromise(sql.unsafe(query)).then(() => undefined),
+    batch: (statements: ReadonlyArray<string>) =>
+      runPromise(
+        Effect.forEach(statements, (statement) => sql.unsafe(statement), {
+          discard: true,
+          concurrency: 1,
+        }),
+      ).then(() => undefined),
+  };
+  const diff = (hints: Array<Hint>) =>
+    Effect.tryPromise({
+      try: () => pushSchema(schema, database, undefined, { hints }),
+      catch: diffFailure,
+    });
+  // A schema convergence accepts the data loss that a drop or a table recreate causes, so the
+  // diff is run again with each of those confirmed. A rename question has no safe answer here.
+  const result = yield* diff([]).pipe(
+    Effect.catchTag("UnconfirmedDataLoss", ({ confirmations }) =>
+      Effect.mapError(diff([...confirmations]), confirmedDiffFailure),
+    ),
   );
-});
+  return result.sqlStatements;
+}, Effect.scoped);

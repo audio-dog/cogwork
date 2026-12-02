@@ -6,9 +6,11 @@ import {
   type WorkflowOption,
   WorkItemRef,
 } from "@cogwork/contracts";
+import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schedule from "effect/Schedule";
@@ -161,13 +163,13 @@ const mentionEvents = Effect.fn("SlackSource.mentionEvents")(function* (
     messages,
     (message) =>
       Effect.gen(function* () {
-        if (timestampMillis(message.ts) <= since) return null;
-        if (channel && message.channel !== channel) return null;
+        if (timestampMillis(message.ts) <= since) return Option.none();
+        if (channel && message.channel !== channel) return Option.none();
         const hydrated = yield* hydratedThread(client, session, message);
         const cogworkOriginUnknown = message.appId === cogworkAppId && !hydrated.selectedFromThread;
-        if (cogworkOriginUnknown) return null;
-        if (isCogworkMessage(hydrated.selected)) return null;
-        if (!mentionedUserIds(hydrated.selected.text).includes(session.user)) return null;
+        if (cogworkOriginUnknown) return Option.none();
+        if (isCogworkMessage(hydrated.selected)) return Option.none();
+        if (!mentionedUserIds(hydrated.selected.text).includes(session.user)) return Option.none();
         const workContext = yield* resolvedWorkContext(
           client,
           session,
@@ -175,10 +177,10 @@ const mentionEvents = Effect.fn("SlackSource.mentionEvents")(function* (
           hydrated.thread,
           "Slack message",
         );
-        return messageEvent(session, subscription, hydrated.selected, workContext);
+        return Option.some(messageEvent(session, subscription, hydrated.selected, workContext));
       }),
     { concurrency: 1 },
-  ).pipe(Effect.map((events) => events.filter((event) => event !== null)));
+  ).pipe(Effect.map(Arr.getSomes));
 });
 
 interface AmbientEmission {
@@ -202,28 +204,29 @@ const trackedAmbientRoots = Effect.fn("SlackSource.trackedAmbientRoots")(functio
 ) {
   const subscriptionId = ambientSubscriptionKey(subscription);
   const oldestMillis = catchUpSince(subscription, now);
-  return yield* Ref.modify(tracked, (current) => {
+  const belongsToSubscription = (root: AmbientRoot) =>
+    root.subscription === subscriptionId && root.channel === channel;
+  const withDiscovered = (roots: ReadonlyMap<string, AmbientRoot>, message: SlackMessage) => {
+    const key = ambientEmissionKey(subscription, channel, rootTimestampOf(message));
+    const previous = roots.get(key);
+    return new Map(roots).set(key, {
+      subscription: subscriptionId,
+      channel,
+      message,
+      latestMillis: Math.max(previous?.latestMillis ?? 0, timestampMillis(message.ts)),
+    });
+  };
+  const nextRoots = (current: ReadonlyMap<string, AmbientRoot>) => {
     const retained = new Map(
-      [...current].filter(([, root]) => {
-        const belongsToSubscription = root.subscription === subscriptionId && root.channel === channel;
-        return !belongsToSubscription || root.latestMillis > oldestMillis;
-      }),
+      [...current].filter(([, root]) => !belongsToSubscription(root) || root.latestMillis > oldestMillis),
     );
-    const next = discovered.reduce((roots, message) => {
-      const key = ambientEmissionKey(subscription, channel, rootTimestampOf(message));
-      const previous = roots.get(key);
-      return new Map(roots).set(key, {
-        subscription: subscriptionId,
-        channel,
-        message,
-        latestMillis: Math.max(previous?.latestMillis ?? 0, timestampMillis(message.ts)),
-      });
-    }, retained);
+    const next = discovered.reduce(withDiscovered, retained);
     const messages = [...next.values()].flatMap((root) =>
-      root.subscription === subscriptionId && root.channel === channel ? [root.message] : [],
+      belongsToSubscription(root) ? [root.message] : [],
     );
-    return [messages, next];
-  });
+    return [messages, next] as const;
+  };
+  return yield* Ref.modify(tracked, nextRoots);
 });
 
 const ambientEvent = (
@@ -245,6 +248,11 @@ const ambientEvent = (
   parameters: subscription.parameters,
   workContext,
 });
+
+const withLatestMillis = (roots: ReadonlyMap<string, AmbientRoot>, key: string, latestMillis: number) => {
+  const tracked = roots.get(key);
+  return tracked ? new Map(roots).set(key, { ...tracked, latestMillis }) : roots;
+};
 
 const ambientEvents = Effect.fn("SlackSource.ambientEvents")(function* (
   client: SlackClientService,
@@ -274,27 +282,21 @@ const ambientEvents = Effect.fn("SlackSource.ambientEvents")(function* (
           timestampMillis(root.ts),
         );
         const rootKey = ambientEmissionKey(subscription, channel, rootTimestampOf(root));
-        yield* Ref.update(trackedRoots, (current) => {
-          const tracked = current.get(rootKey);
-          return tracked ? new Map(current).set(rootKey, { ...tracked, latestMillis }) : current;
-        });
+        yield* Ref.update(trackedRoots, (current) => withLatestMillis(current, rootKey, latestMillis));
         const author = parameterValue(subscription, "author") ?? "anyone";
-        const relevant = complete.filter((message) => {
-          const matchesAuthor = author !== "me" || message.user === session.user;
-          const isRelevantMessage = !isCogworkMessage(message) && matchesAuthor;
-          return isRelevantMessage;
-        });
+        const matchesAuthor = (message: SlackMessage) => author !== "me" || message.user === session.user;
+        const relevant = complete.filter((message) => !isCogworkMessage(message) && matchesAuthor(message));
         const newest = relevant
           .toSorted((left, right) => timestampMillis(left.ts) - timestampMillis(right.ts))
           .at(-1);
-        if (!newest || timestampMillis(newest.ts) <= since) return null;
+        if (!newest || timestampMillis(newest.ts) <= since) return Option.none();
         const quietFor = durationOf(subscription, "quiet-for", defaultQuietMillis);
-        if (now - timestampMillis(newest.ts) < quietFor) return null;
+        if (now - timestampMillis(newest.ts) < quietFor) return Option.none();
         const key = ambientEmissionKey(subscription, channel, rootTimestampOf(root));
         const prior = (yield* Ref.get(emissions)).get(key);
         const priorAt = prior?.atMillis ?? 0;
         const atMostEvery = durationOf(subscription, "at-most-every", defaultAtMostMillis);
-        if (prior?.revision === newest.ts || now - priorAt < atMostEvery) return null;
+        if (prior?.revision === newest.ts || now - priorAt < atMostEvery) return Option.none();
         const workContext = yield* resolvedWorkContext(
           client,
           session,
@@ -302,10 +304,10 @@ const ambientEvents = Effect.fn("SlackSource.ambientEvents")(function* (
           complete,
           "Slack conversation",
         );
-        return ambientEvent(session, subscription, conversationRoot, newest.ts, workContext);
+        return Option.some(ambientEvent(session, subscription, conversationRoot, newest.ts, workContext));
       }),
     { concurrency: 1 },
-  ).pipe(Effect.map((events) => events.filter((event) => event !== null)));
+  ).pipe(Effect.map(Arr.getSomes));
 });
 
 const reactionEvents = Effect.fn("SlackSource.reactionEvents")(function* (
@@ -318,19 +320,18 @@ const reactionEvents = Effect.fn("SlackSource.reactionEvents")(function* (
   const emoji = parameterValue(subscription, "emoji");
   if (!emoji) return [];
   const messages = yield* client.reactions(session, since);
+  const isPersonsReaction = (reaction: SlackMessage["reactions"][number]) =>
+    reaction.name === emoji && reaction.users.includes(session.user);
   return yield* Effect.forEach(
     messages,
     (message) =>
       Effect.gen(function* () {
-        const matches = message.reactions.some((reaction) => {
-          const isPersonsReaction = reaction.name === emoji && reaction.users.includes(session.user);
-          return isPersonsReaction;
-        });
+        const matches = message.reactions.some(isPersonsReaction);
         const isOutsideCatchUp = timestampMillis(message.ts) <= since;
         const shouldIgnore = !matches || isOutsideCatchUp;
-        if (shouldIgnore) return null;
+        if (shouldIgnore) return Option.none();
         const hydrated = yield* hydratedThread(client, session, message);
-        if (isCogworkMessage(hydrated.selected)) return null;
+        if (isCogworkMessage(hydrated.selected)) return Option.none();
         const workContext = yield* resolvedWorkContext(
           client,
           session,
@@ -338,10 +339,10 @@ const reactionEvents = Effect.fn("SlackSource.reactionEvents")(function* (
           hydrated.thread,
           `Slack reaction :${emoji}:`,
         );
-        return messageEvent(session, subscription, hydrated.selected, workContext);
+        return Option.some(messageEvent(session, subscription, hydrated.selected, workContext));
       }),
     { concurrency: 1 },
-  ).pipe(Effect.map((events) => events.filter((event) => event !== null)));
+  ).pipe(Effect.map(Arr.getSomes));
 });
 
 type EventReader = (
@@ -402,16 +403,21 @@ export const make = Effect.gen(function* () {
     const now = yield* Clock.currentTimeMillis;
     const nested = yield* Effect.forEach(
       subscriptions,
-      (subscription) => {
-        const reader = eventReaders[subscription.entry];
-        return reader
-          ? reader(client, connected, subscription, now, emissions, trackedRoots)
-          : Effect.succeed([]);
-      },
+      (subscription) =>
+        eventReaders[subscription.entry]?.(client, connected, subscription, now, emissions, trackedRoots) ??
+        Effect.succeed([]),
       { concurrency: 1 },
     );
     return nested.flat();
   });
+
+  const pollEvents = (subscriptions: ReadonlyArray<TriggerSubscription>, startedAtMillis: number) =>
+    Stream.fromIterableEffect(
+      readEvents(
+        subscriptions.map((subscription) => withCatchUpWindow(subscription, startedAtMillis)),
+        emissions,
+      ),
+    ).pipe(Stream.repeat(pollSchedule));
 
   const readers: SystemOptions["readers"] = {
     channel: () =>
@@ -437,9 +443,9 @@ export const make = Effect.gen(function* () {
       connections.findSystem("slack").pipe(
         Effect.flatMap((connection) =>
           connection
-            ? connections
-                .readiness(connection.id)
-                .pipe(Effect.map((readiness) => availabilityFrom(true, readiness)))
+            ? Effect.map(connections.readiness(connection.id), (readiness) =>
+                availabilityFrom(true, readiness),
+              )
             : Effect.succeed(availabilityFrom(false, null)),
         ),
         Effect.orElseSucceed(() =>
@@ -451,15 +457,8 @@ export const make = Effect.gen(function* () {
       subscriptions.length === 0
         ? Stream.empty
         : Stream.unwrap(
-            Clock.currentTimeMillis.pipe(
-              Effect.map((startedAtMillis) => {
-                const activeSubscriptions = subscriptions.map((subscription) =>
-                  withCatchUpWindow(subscription, startedAtMillis),
-                );
-                return Stream.fromIterableEffect(readEvents(activeSubscriptions, emissions)).pipe(
-                  Stream.repeat(pollSchedule),
-                );
-              }),
+            Effect.map(Clock.currentTimeMillis, (startedAtMillis) =>
+              pollEvents(subscriptions, startedAtMillis),
             ),
           ),
     acknowledge: (event, subscriptions) => {
