@@ -1,0 +1,19 @@
+configs/lint/areas/e-30.ts
+  s_2fe10c9ba8dbcb::t_497f28ebb0adf1 3-4,6-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7163314585c47faab9a60d04697a31c1d771e9e5",
+  "prompts": {},
+  "sessions": {
+    "s_2fe10c9ba8dbcb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "91fdc743-d85d-49ef-8f49-7b5188dbe538",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
