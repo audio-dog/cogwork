@@ -1,0 +1,22 @@
+packages/engine/GLOSSARY-triggers.md
+  s_b3115ce64b2707::t_dbbf76716dd01e 6,9-11
+  s_b3115ce64b2707::t_32168e223eaa76 12
+packages/engine/GLOSSARY.md
+  s_b3115ce64b2707::t_5fb9e781456e37 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "008e6ec37b4eb6fab3d60b32913128c3fd7401b6",
+  "prompts": {},
+  "sessions": {
+    "s_b3115ce64b2707": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "aeb65128-6eca-447b-88cb-5edc4f39b6f2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
