@@ -1,0 +1,21 @@
+packages/engine/src/github/client-pulls.ts
+  s_10b11a33b881e0::t_bdf4e7fdf63bf8 375
+packages/engine/src/github/provider.ts
+  s_10b11a33b881e0::t_9129cdaf5535d0 411-414,421
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4c3beb6ef003f7a3b0dae5d348e1ccf46e9b9e79",
+  "prompts": {},
+  "sessions": {
+    "s_10b11a33b881e0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "9685b492-f9cd-4848-b8dc-09e9ceafa9bc",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
