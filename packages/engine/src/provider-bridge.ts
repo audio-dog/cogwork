@@ -7,28 +7,24 @@ import * as Stream from "effect/Stream";
 import { HarnessError } from "./harness";
 
 const decodeEvent = Schema.decodeUnknownOption(AgUiEvent);
+const decodeMessage = Schema.decodeUnknownOption(Schema.Struct({ message: Schema.String }));
 
 export const toEvent = (chunk: StreamChunk) =>
   Option.getOrElse(decodeEvent(chunk), () => ({ type: chunk.type }));
 
-export const messageFromUnknown = (error: unknown) => {
-  if (error instanceof Error) return error.message;
-  if (
-    typeof error === "object" &&
-    error !== null &&
-    "message" in error &&
-    typeof error.message === "string"
-  ) {
-    return error.message;
-  }
-  return String(error);
+export const messageFromUnknown = (cause: unknown) => {
+  if (cause instanceof Error) return cause.message;
+  return Option.match(decodeMessage(cause), {
+    onNone: () => String(cause),
+    onSome: ({ message }) => message,
+  });
 };
 
 export const versionAtLeast = (actual: ReadonlyArray<number>, minimum: ReadonlyArray<number>) =>
   (actual.map((part, index) => Math.sign(part - (minimum[index] ?? 0))).find((part) => part !== 0) ?? 0) >= 0;
 
-const fromThrown = (error: unknown) => {
-  const message = messageFromUnknown(error);
+const fromThrown = (cause: unknown) => {
+  const message = messageFromUnknown(cause);
   return new HarnessError({ reason: "turn", retryable: true, message });
 };
 
@@ -37,7 +33,7 @@ const fromRunError = (chunk: Extract<StreamChunk, { type: EventType.RUN_ERROR }>
 
 export const bridgeChat = (
   stream: AsyncIterable<StreamChunk>,
-  onThrown: (error: unknown) => HarnessError = fromThrown,
+  onThrown: (cause: unknown) => HarnessError = fromThrown,
   onRunError: (event: Extract<StreamChunk, { type: EventType.RUN_ERROR }>) => HarnessError = fromRunError,
 ) =>
   Stream.fromAsyncIterable(stream, onThrown).pipe(

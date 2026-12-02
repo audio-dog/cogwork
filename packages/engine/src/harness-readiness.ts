@@ -29,7 +29,12 @@ const probeDeadline = "10 seconds";
 const notCheckedDiagnostic = "Harness readiness has not been checked yet";
 const readableDiagnostic = (message: string) => message.trim() || "the harness gave no reason";
 const readableDiagnostics = (messages: ReadonlyArray<string>) => [
-  ...new Set(messages.map((message) => message.trim()).filter(Boolean)),
+  ...new Set(
+    messages
+      .values()
+      .map((message) => message.trim())
+      .filter(Boolean),
+  ),
 ];
 
 interface CacheState {
