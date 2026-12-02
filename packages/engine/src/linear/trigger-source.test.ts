@@ -109,10 +109,6 @@ const readTriggerProse = vi.fn<LinearClientService["readTriggerProse"]>(() =>
   }),
 );
 const readProse = vi.fn<LinearClientService["readProse"]>((ref, issueId) => readTriggerProse(ref, issueId));
-const targetTriggerOf = (event: object) => {
-  if (!("target" in event) || typeof event.target !== "object" || event.target === null) return undefined;
-  return "trigger" in event.target ? event.target.trigger : undefined;
-};
 
 it.effect("lists the team's Linear labels without reading its issues", () => {
   const listLabels = vi.fn<LinearClientService["listLabels"]>(() =>
@@ -146,7 +142,7 @@ it.effect("reads Linear updates and keeps comment revisions distinct by label", 
       .pipe(Stream.take(3), Stream.runCollect);
 
     assert.deepStrictEqual(
-      [...events].map((event) => [event.revision, event.cause._tag, targetTriggerOf(event)]),
+      [...events].map((event) => [event.revision, event.cause._tag, event.target?.trigger]),
       [
         ["comment:new:label:needs-triage", "Person", "comment"],
         ["comment:new:label:ready-for-human", "Person", "ready-comment"],
@@ -195,7 +191,7 @@ it.effect("matches open issues only, and a not-blocked filter only unblocked iss
     };
     const events = yield* source.observe([labelled, unblocked]).pipe(Stream.take(2), Stream.runCollect);
     const admitted = (selected: TriggerSubscription) =>
-      [...events].filter((event) => matchTriggerEvent([selected], event).length > 0).map(({ key }) => key);
+      [...events].flatMap((event) => (matchTriggerEvent([selected], event).length > 0 ? [event.key] : []));
 
     assert.deepStrictEqual(admitted(labelled), [
       WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),

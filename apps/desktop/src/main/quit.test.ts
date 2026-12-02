@@ -1,41 +1,25 @@
 import { assert, it } from "@effect/vitest";
 import { Effect } from "effect";
-import type { App, Event } from "electron";
-import { beforeEach, vi } from "vitest";
+import type { Event } from "electron";
+import { vi } from "vitest";
 
-const electron = vi.hoisted(() => {
-  const callbacks: { willQuit?: (event: Event) => void } = {};
-  const app = {
-    on: vi.fn<(event: "will-quit", handler: (event: Event) => void) => void>((_event, handler) => {
-      callbacks.willQuit = handler;
-    }),
-    quit: vi.fn<App["quit"]>(),
-  };
-  return { app, callbacks };
-});
-
-vi.mock("electron", () => ({ app: electron.app }));
-
-import { app } from "electron";
-
-import { installShutdownBeforeQuit } from "./quit";
+import { installShutdownBeforeQuit, type QuitApp } from "./quit";
 
 const makeApp = () => {
+  const listeners: Array<(event: Event) => void> = [];
+  const app = {
+    on: (_event: "will-quit", listener: (event: Event) => void) => {
+      listeners.push(listener);
+    },
+    quit: vi.fn<QuitApp["quit"]>(),
+  } satisfies QuitApp;
   const requestQuit = () => {
     const preventDefault = vi.fn<Event["preventDefault"]>();
-    const handler = electron.callbacks.willQuit;
-    if (!handler) throw new Error("Quit handler was not installed");
-    handler({ preventDefault, defaultPrevented: false });
+    listeners.forEach((listener) => listener({ preventDefault, defaultPrevented: false }));
     return { preventDefault };
   };
   return { app, requestQuit };
 };
-
-beforeEach(() => {
-  electron.callbacks.willQuit = undefined;
-  electron.app.on.mockClear();
-  electron.app.quit.mockClear();
-});
 
 it.effect("waits for one shutdown before permitting quit", () =>
   Effect.gen(function* () {
@@ -50,18 +34,18 @@ it.effect("waits for one shutdown before permitting quit", () =>
     assert.lengthOf(first.preventDefault.mock.calls, 1);
     assert.lengthOf(repeated.preventDefault.mock.calls, 1);
     assert.lengthOf(dispose.mock.calls, 1);
-    assert.isEmpty(electron.app.quit.mock.calls);
+    assert.isEmpty(app.quit.mock.calls);
 
     shutdown.resolve();
     yield* Effect.promise(() => shutdown.promise);
     yield* Effect.yieldNow;
 
-    assert.lengthOf(electron.app.quit.mock.calls, 1);
+    assert.lengthOf(app.quit.mock.calls, 1);
 
     const resumed = requestQuit();
     assert.isEmpty(resumed.preventDefault.mock.calls);
     assert.lengthOf(dispose.mock.calls, 1);
-    assert.lengthOf(electron.app.quit.mock.calls, 1);
+    assert.lengthOf(app.quit.mock.calls, 1);
   }),
 );
 
@@ -78,6 +62,6 @@ it.effect("resumes quit when shutdown fails", () =>
 
     yield* Effect.yieldNow;
 
-    assert.lengthOf(electron.app.quit.mock.calls, 1);
+    assert.lengthOf(app.quit.mock.calls, 1);
   }),
 );

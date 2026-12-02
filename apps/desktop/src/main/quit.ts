@@ -1,7 +1,17 @@
-import type { App } from "electron";
+import type { Event } from "electron";
 
-export const installShutdownBeforeQuit = (app: App, shutdown: () => Promise<void>) => {
-  const state: { permitted: boolean; shutdown?: Promise<void> } = { permitted: false };
+export interface QuitApp {
+  on(event: "will-quit", listener: (event: Event) => void): void;
+  quit(): void;
+}
+
+interface ShutdownGate {
+  permitted: boolean;
+  shutdown?: Promise<void>;
+}
+
+export const installShutdownBeforeQuit = (app: QuitApp, shutdown: () => Promise<void>) => {
+  const state: ShutdownGate = { permitted: false };
   const resume = () => {
     state.permitted = true;
     app.quit();

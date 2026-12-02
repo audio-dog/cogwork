@@ -21,7 +21,7 @@ export const connectionCredentialAccount = (key: string, connectionId: Connectio
   const bound = connectionId === "unbound" ? undefined : connectionId;
   const account = bound ? connectionAccountOf(bound) : null;
   return {
-    ...(bound ? { connectionId: bound } : {}),
+    connectionId: bound,
     key,
     issueTracker: "linear",
     organization: account === "default" ? null : account,
