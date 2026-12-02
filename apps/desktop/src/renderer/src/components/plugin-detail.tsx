@@ -15,9 +15,11 @@ import { Button } from "@cogwork/ui/components/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@cogwork/ui/components/empty";
 import { ItemContent, ItemDescription, ItemTitle } from "@cogwork/ui/components/item";
 import { TooltipProvider } from "@cogwork/ui/components/tooltip";
+import { useAtom } from "@effect/atom-react";
 import { RiArrowLeftSLine, RiBox3Line, RiCheckLine, RiDeleteBinLine, RiSubtractLine } from "@remixicon/react";
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import {
   type Contribution,
@@ -67,8 +69,10 @@ function SetupRow({ step }: { step: SetupStep }) {
   );
 }
 
+const uninstallOpenAtom = Atom.family((_instance: string) => Atom.make(false));
+
 function UninstallDialog({ plugin }: { plugin: InstalledPlugin }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useAtom(uninstallOpenAtom(useId()));
   const {
     actions: { uninstallPlugin },
   } = useConfiguration();

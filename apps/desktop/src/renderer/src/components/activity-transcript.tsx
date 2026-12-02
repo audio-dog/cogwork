@@ -5,6 +5,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@cogwork/ui/compon
 import { ScrollArea } from "@cogwork/ui/components/scroll-area";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import {
   RiArrowDownSLine,
   RiArrowRightSLine,
@@ -24,8 +25,9 @@ import {
   RiWifiLine,
 } from "@remixicon/react";
 import * as DateTime from "effect/DateTime";
+import * as Atom from "effect/reactivity/Atom";
 import type { ComponentType, ReactNode } from "react";
-import { createContext, use, useState } from "react";
+import { createContext, use, useId } from "react";
 
 import {
   type ActivityKind,
@@ -350,8 +352,10 @@ function RelativeTimestamp({ atMillis }: { atMillis: number }) {
   );
 }
 
+const eventExpandedAtom = Atom.family((_instance: string) => Atom.make(false));
+
 function TranscriptEvent({ row }: { row: ActivityRow }) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useAtom(eventExpandedAtom(useId()));
   const Icon = kindIcons[row.kind];
   return (
     <div className="flex flex-col rounded-md px-1 py-1 hover:bg-accent/20">
@@ -391,8 +395,10 @@ function EventStack({ rows }: { rows: readonly ActivityRow[] }) {
   );
 }
 
+const historyOpenAtom = Atom.family((_instance: string) => Atom.make(false));
+
 function InlineDisclosure({ newest, previous }: { newest: ActivityRow; previous: readonly ActivityRow[] }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useAtom(historyOpenAtom(useId()));
   if (previous.length === 0) return <TranscriptEvent row={newest} />;
   return (
     <div className="flex flex-col gap-0.5">
