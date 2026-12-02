@@ -1,0 +1,19 @@
+packages/engine/src/linear/host.test.ts
+  s_09853bc7480719::t_fb78562c8c120f 4-7,9,203-237
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6b31ae87245ab48b8c2a088a91083c74522a62bd",
+  "prompts": {},
+  "sessions": {
+    "s_09853bc7480719": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1ecbba1b-499e-4b79-97a9-c5854c4c0bd8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
