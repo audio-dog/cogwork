@@ -135,7 +135,7 @@ function SessionProbe() {
 
 const actThenSettle = (work: () => void) => Effect.promise(() => act(() => Promise.resolve(work())));
 
-const renderSession = () =>
+const mountSession = () =>
   Effect.gen(function* () {
     const container = document.createElement("div");
     document.body.append(container);
@@ -164,9 +164,11 @@ const renderSession = () =>
         </RegistryContext>,
       ),
     );
-    yield* Effect.addFinalizer(() => actThenSettle(() => root.unmount()));
     return { container, root };
   });
+
+const renderSession = () =>
+  Effect.acquireRelease(mountSession(), ({ root }) => actThenSettle(() => root.unmount()));
 
 describe("DaemonWorkflowProvider", () => {
   beforeEach(() => {

@@ -174,7 +174,7 @@ export function DaemonWorkflowProvider({ children }: { readonly children: ReactN
   const templates = successValue(templatesResult);
   const queriedWorkflows = session.seed ? (queried?.workflows ?? []) : [];
   const observedWorkflows = mergeWorkflowRecords(queriedWorkflows, [...session.workflows.values()]);
-  const createdBeforeEvent = [...createdWorkflows.values()].filter(({ id }) => !observedWorkflows.has(id));
+  const createdBeforeEvent = [...unobservedWorkflows(createdWorkflows, observedWorkflows).values()];
   const workflows = [...observedWorkflows.values(), ...createdBeforeEvent];
   useUpdateEffect(() => {
     setCreatedWorkflows((current) => unobservedWorkflows(current, observedWorkflows));
