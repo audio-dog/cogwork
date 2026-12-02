@@ -147,7 +147,7 @@ export const makeProtocolIpc = (bridge: DaemonRpcBridge) =>
           Effect.andThen(() => Effect.tryPromise({ try: () => bridge.connect(sessionId), catch: openError })),
         );
 
-      const closeSession = (error: RpcClientError) =>
+      const failSession = (error: RpcClientError) =>
         broadcast(FromServerEncoded.ClientProtocolError({ error })).pipe(
           Effect.andThen(Deferred.make<void, RpcClientError>()),
           Effect.map((gate) => {
@@ -169,7 +169,7 @@ export const makeProtocolIpc = (bridge: DaemonRpcBridge) =>
           ),
         ),
         Effect.flatMap(({ inbox, overflow }) => Effect.raceFirst(consume(inbox), Deferred.await(overflow))),
-        Effect.tapError(closeSession),
+        Effect.tapError(failSession),
         Effect.retry({
           while: isReconnectable,
           schedule: reconnectSchedule(),
