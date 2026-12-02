@@ -3,8 +3,11 @@ import {
   type HarnessName,
   issueTrackerErrorIsPermanent,
   type MachineReadiness,
+  NeedIdentity,
   ParkReason,
+  type PluginContribution,
   PluginContributionLoad,
+  type ResourceSystem,
   RunId,
   RunPlanContributionMember,
   sessionResumable,
@@ -28,14 +31,15 @@ import { Harness } from "./harness";
 import { IssueTrackerError } from "./issue-tracker";
 import { PluginManager } from "./plugin";
 import type { RegisteredWorkspace } from "./projector";
+import { resourceReferencesOf } from "./resource-references";
 import { RunLedger } from "./run-ledger";
 import { subagentMembers } from "./run-plan";
-import { pluginMcpServers } from "./run-plan-mcp";
-import { HarnessPreflight, harnessOptions } from "./run-plan-resolution";
+import { mcpServerSwitchedOn, pluginMcpServers } from "./run-plan-mcp";
+import { admissionProse, HarnessPreflight, harnessOptions } from "./run-plan-resolution";
 import { SessionStore } from "./session-store";
 import { SourceControlProvider } from "./source-control";
 import { ToolGate } from "./tool-gate";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import { runWorkspaceOf, type TriggerAdmission } from "./trigger-observation-admission";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { ticketSlug, WorktreeManager } from "./worktree";
 import type { WorktreeError } from "./worktree-error";
@@ -65,6 +69,11 @@ const worktreeBlocked = ({ reason, branch, path, operation, unmergedPaths }: Wor
     { reason, branch, path, operation, unmergedPaths },
     { disableChecks: true },
   );
+
+const readsSystem = ({ kind, load }: PluginContribution, system: ResourceSystem) =>
+  kind === "mcp-server" &&
+  PluginContributionLoad.guards.Loaded(load) &&
+  load.mcpServer?.reads.includes(system) === true;
 
 const exhaustedUnlessRetryable = (error: { readonly retryable: boolean; readonly message: string }) =>
   error.retryable
@@ -135,9 +144,7 @@ export const make = Effect.gen(function* () {
       );
   });
 
-  const admittedMcpServers = Effect.fn("RunPreparation.admittedMcpServers")(function* (
-    workspace: WorkspaceId,
-  ) {
+  const mcpSources = Effect.fn("RunPreparation.mcpSources")(function* (workspace: WorkspaceId) {
     const contributions = yield* plugins.contributions(workspace).pipe(Effect.orElseSucceed(() => []));
     const settings =
       store.health === "available"
@@ -146,17 +153,38 @@ export const make = Effect.gen(function* () {
             Effect.orElseSucceed(() => []),
           )
         : [];
-    return pluginMcpServers({ contributions, settings, workspace, gateEndpoint: toolGate.endpoint });
+    return { contributions, settings, workspace, gateEndpoint: toolGate.endpoint };
+  });
+
+  const unreadResource = Effect.fn("RunPreparation.unreadResource")(function* (admission: TriggerAdmission) {
+    const systems = new Set(resourceReferencesOf(admissionProse(admission)).map(({ system }) => system));
+    if (systems.size === 0) return undefined;
+    const sources = yield* mcpSources(runWorkspaceOf(admission));
+    const admitted = pluginMcpServers(sources).servers.map(({ identity }) => identity);
+    return [...systems]
+      .map((system) => ({
+        system,
+        readers: sources.contributions
+          .filter(
+            (contribution) =>
+              readsSystem(contribution, system) && mcpServerSwitchedOn({ ...sources, contribution }),
+          )
+          .map(({ id }) => NeedIdentity.make(id)),
+      }))
+      .find(({ readers }) => readers.length > 0 && !readers.some((need) => admitted.includes(need)));
   });
 
   const preflight = Effect.fn("RunPreparation.preflight")(function* (
     operation: WorkflowOperation,
     machine: Pick<MachineReadiness, "defaultHarness" | "readyNeeds">,
+    admission: TriggerAdmission,
   ) {
     const name = operation.model.harness ?? machine.defaultHarness;
     if (name === null) return HarnessPreflight.Unselected();
     const need = operation.requires.find((required) => !machine.readyNeeds.includes(required));
     if (need !== undefined) return HarnessPreflight.NeedMissing({ need });
+    const unread = yield* unreadResource(admission);
+    if (unread !== undefined) return HarnessPreflight.ResourceUnread(unread);
     return yield* harness
       .preflight(name, operation.permissionProfile, operation.model.model, harnessOptions(operation))
       .pipe(
@@ -270,7 +298,7 @@ export const make = Effect.gen(function* () {
       resendRequest: resent?.request ?? null,
       instructions,
       lineageArtifacts: yield* artifacts.byLineage(admission.lineage.root),
-      mcp: yield* admittedMcpServers(run.workspace),
+      mcp: pluginMcpServers(yield* mcpSources(run.workspace)),
       subagents: yield* subagentMembers(workspace?.contributions ?? [], operation.requires),
     };
   });

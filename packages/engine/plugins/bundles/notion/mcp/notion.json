@@ -11,5 +11,6 @@
       "notion-get-self",
       "notion-get-users"
     ]
-  }
+  },
+  "reads": ["notion"]
 }

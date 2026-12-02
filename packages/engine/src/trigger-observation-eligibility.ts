@@ -1,6 +1,7 @@
 import { keyOf, type WaitingItem, type WorkflowCatalogKey, WorkItemRef } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
+import * as Ref from "effect/Ref";
 
 import { Coordination, type CoordinationGate, defaultClaimant } from "./coordination";
 import {
@@ -63,6 +64,7 @@ export const make = <E>(
     const workflows = yield* Workflows;
     const coordination = yield* Coordination;
     const store = yield* TriggerObservationStore;
+    const rejections = yield* Ref.make<ReadonlyMap<string, string>>(new Map());
     const filterNames = new Map(
       sources.flatMap(({ filters = [] }) => filters).map(({ key, name }) => [key, name]),
     );
@@ -164,6 +166,12 @@ export const make = <E>(
         .toSorted(queuedAdmissionOrder)
         .map(({ admission }) => admission);
 
+    const keepLiveRejections = ({ active }: Effect.Success<ReturnType<typeof candidates>>) =>
+      Ref.update(rejections, (current) => {
+        const live = new Set(active.map(admissionKey));
+        return new Map([...current].filter(([key]) => live.has(key)));
+      });
+
     const settleStale = ({ superseded, inactive }: Effect.Success<ReturnType<typeof candidates>>) =>
       Effect.forEach([...superseded, ...inactive], (admission) => store.complete(admission, "withdrawn"), {
         concurrency: 1,
@@ -174,16 +182,33 @@ export const make = <E>(
       eligible: Effect.flatMap(pending(), wakeFollowUps).pipe(
         Effect.andThen(candidates()),
         Effect.tap(settleStale),
+        Effect.tap(keepLiveRejections),
         Effect.flatMap(({ active }) => admissionStates(active)),
         Effect.map(offerable),
         Effect.catchCause(() => Effect.succeed([])),
       ),
       queue: candidates().pipe(
         Effect.flatMap(({ active }) => admissionStates(active)),
-        Effect.map((states) => ({
-          queued: offerable(states).map(queuedItemOf),
-          waiting: states.filter(isWaiting).map(waitingItemOf),
-        })),
+        Effect.zipWith(Ref.get(rejections), (states, rejected) => {
+          const reasonOf = ({ admission }: AdmissionState) => rejected.get(admissionKey(admission));
+          const held = states.filter(isOfferable).flatMap((state) => {
+            const reason = reasonOf(state);
+            return reason === undefined
+              ? []
+              : [{ ...queueEntryOf(state.admission), reason } satisfies WaitingItem];
+          });
+          return {
+            queued: offerable(states.filter((state) => reasonOf(state) === undefined)).map(queuedItemOf),
+            waiting: [...states.filter(isWaiting).map(waitingItemOf), ...held],
+          };
+        }),
       ),
+      recordRejection: (admission: TriggerAdmission, reason: string) =>
+        Ref.update(rejections, (current) => new Map(current).set(admissionKey(admission), reason)),
+      clearRejection: (admission: TriggerAdmission) =>
+        Ref.update(rejections, (current) => {
+          const key = admissionKey(admission);
+          return new Map([...current].filter(([rejected]) => rejected !== key));
+        }),
     };
   });

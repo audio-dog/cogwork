@@ -38,8 +38,9 @@ it.effect(
       const plugins = yield* PluginManager;
       const gate = yield* ToolGate;
       const { overview } = yield* plugins.install("notion", localOwnerId);
+      const contributions = yield* plugins.contributions(workspaceId);
       const admitted = pluginMcpServers({
-        contributions: yield* plugins.contributions(workspaceId),
+        contributions,
         settings: [],
         workspace: workspaceId,
         gateEndpoint: gate.endpoint,
@@ -57,12 +58,14 @@ it.effect(
         {
           requiredBy: pluginRequiringConnection(overview, "notion")?.pluginId,
           servers: admitted.servers.map(({ name }) => name),
+          reads: contributions.map(({ load }) => (load._tag === "Loaded" ? load.mcpServer?.reads : null)),
           gated: admitted.gated.map(({ endpoint, tools }) => ({ endpoint, tools })),
           replies: replies.map(({ body }) => body),
         },
         {
           requiredBy: "notion",
           servers: ["notion"],
+          reads: [["notion"]],
           gated: [
             {
               endpoint: "https://mcp.notion.com/mcp",

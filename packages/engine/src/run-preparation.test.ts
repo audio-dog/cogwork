@@ -315,10 +315,11 @@ describe("Run preparation", () => {
       const preparation = yield* makeRunPreparation;
 
       assert.deepStrictEqual(
-        yield* preparation.preflight(yield* requiringOperation(harness), {
-          defaultHarness: null,
-          readyNeeds,
-        }),
+        yield* preparation.preflight(
+          yield* requiringOperation(harness),
+          { defaultHarness: null, readyNeeds },
+          yield* admission,
+        ),
         preflight,
       );
     }).pipe(Effect.provide(testLayer([])), Effect.scoped),

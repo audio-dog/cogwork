@@ -30,6 +30,8 @@ export interface TriggerObservationService {
     ControlStoreFailure | TriggerObservationStoreError | CoordinationError
   >;
   readonly recheck: (admission: TriggerAdmission) => Effect.Effect<Recheck, ControlStoreFailure>;
+  readonly recordRejection: (admission: TriggerAdmission, reason: string) => Effect.Effect<void>;
+  readonly clearRejection: (admission: TriggerAdmission) => Effect.Effect<void>;
   readonly changes: Stream.Stream<TriggerAdmission>;
   readonly health: Effect.Effect<ReadonlyArray<TriggerSourceHealth>>;
   readonly catalog: WorkflowCatalog["entries"];
@@ -58,7 +60,7 @@ export const make = Effect.gen(function* () {
     conditionState,
   );
   const { health, refresh } = yield* TriggerSourceFibers.make(sources, conditionEntries, admit);
-  const { eligible, queue } = yield* TriggerEligibility.make(
+  const { eligible, queue, recordRejection, clearRejection } = yield* TriggerEligibility.make(
     sources,
     conditionEntries,
     Effect.flatMap(publishedSubscriptions(), conditionState.matches),
@@ -68,6 +70,8 @@ export const make = Effect.gen(function* () {
     eligible,
     queue,
     recheck,
+    recordRejection,
+    clearRejection,
     changes: Stream.fromPubSub(changes),
     health: Effect.map(Ref.get(health), (current) => [...current.values()]),
     catalog: sources.flatMap(({ entries }) => entries),
@@ -79,6 +83,8 @@ const unavailableObservation: TriggerObservationService = {
   eligible: Effect.succeed([]),
   queue: Effect.succeed({ queued: [], waiting: [] }),
   recheck: () => Effect.succeed(Recheck.Matches()),
+  recordRejection: () => Effect.void,
+  clearRejection: () => Effect.void,
   changes: Stream.empty,
   health: Effect.succeed([]),
   catalog: [],
