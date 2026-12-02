@@ -174,6 +174,19 @@ export const toolGateLayerWith = (connections: typeof linearConnectionStore) =>
 
 export const toolGateTestLayer = toolGateLayerWith(linearConnectionStore);
 
+export const callTool = (name: string) => ({
+  jsonrpc: "2.0",
+  id: `call-${name}`,
+  method: "tools/call",
+  params: { name, arguments: {} },
+});
+
+export const refusal = (name: string) => ({
+  jsonrpc: "2.0",
+  id: `call-${name}`,
+  error: { code: -32602, message: "The Tool gate does not allow this Tool for the Run" },
+});
+
 const decodeJson = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unknown));
 
 export const callGate = Effect.fn("ToolGateTest.callGate")(function* (

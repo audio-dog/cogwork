@@ -5,14 +5,14 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
 import { ToolGate } from "./tool-gate";
-import { callGate, linearGatedServer, toolGateTestLayer, VendorCalls } from "./tool-gate-fixtures";
-
-const callTool = (name: string) => ({
-  jsonrpc: "2.0",
-  id: `call-${name}`,
-  method: "tools/call",
-  params: { name, arguments: {} },
-});
+import {
+  callGate,
+  callTool,
+  linearGatedServer,
+  refusal,
+  toolGateTestLayer,
+  VendorCalls,
+} from "./tool-gate-fixtures";
 
 const decodeListedNames = Schema.decodeUnknownEffect(
   Schema.Struct({ result: Schema.Struct({ tools: Schema.Array(Schema.Struct({ name: Schema.String })) }) }),
@@ -55,11 +55,7 @@ describe("ToolGate", () => {
       assert.deepStrictEqual(
         { refused: refused.map(({ body }) => body), vendorCalls: yield* Ref.get(yield* VendorCalls) },
         {
-          refused: ["delete_issue", "save_issue"].map((name) => ({
-            jsonrpc: "2.0",
-            id: `call-${name}`,
-            error: { code: -32602, message: "The Tool gate does not allow this Tool for the Run" },
-          })),
+          refused: ["delete_issue", "save_issue"].map(refusal),
           vendorCalls: [],
         },
       );
