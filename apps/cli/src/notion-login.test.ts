@@ -75,14 +75,18 @@ describe("Notion browser login", () => {
     }).pipe(Effect.provideService(FetchHttpClient.Fetch, notionMcp)),
   );
 
-  it.effect("sends one refresh request when two callers refresh one grant", () =>
+  it.effect("sends one refresh request when two callers refresh one grant, and keeps the rotated token", () =>
     onDisk(({ filePath }) =>
       Effect.gen(function* () {
         const refreshRequests: Array<URLSearchParams> = [];
         const tokenEndpoint: typeof globalThis.fetch = (input, init) =>
           new Request(input, init).text().then((body) => {
             refreshRequests.push(new URLSearchParams(body));
-            return Response.json({ access_token: "notion-refreshed", expires_in: 28_800 });
+            return Response.json({
+              access_token: "notion-refreshed",
+              refresh_token: "notion-refresh-2",
+              expires_in: 28_800,
+            });
           });
         const file = yield* makeFileStore(filePath);
         yield* file.save({
@@ -113,9 +117,11 @@ describe("Notion browser login", () => {
           ["notion-refreshed", "notion-refreshed"],
         );
         assert.deepStrictEqual(
-          refreshRequests.map((request) => request.get("client_id")),
-          ["notion-client"],
+          refreshRequests.map((request) => [request.get("client_id"), request.get("refresh_token")]),
+          [["notion-client", "notion-refresh"]],
         );
+        const saved = (yield* file.load)[0]?.token.refreshToken;
+        assert.strictEqual(saved && Redacted.value(saved), "notion-refresh-2");
       }).pipe(Effect.provide(Layer.provide(credentialsLayer(filePath), FetchHttpClient.layer))),
     ),
   );

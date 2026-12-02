@@ -106,17 +106,19 @@ function LinearCredentialSources({ id }: { readonly id: string }) {
   );
 }
 
+type CredentialSourceSystem = Exclude<ConnectionSystem, "granola" | "slack" | "notion">;
+
 const credentialSources = {
   github: GitHubCredentialSources,
   linear: LinearCredentialSources,
-} satisfies Record<Exclude<ConnectionSystem, "granola" | "slack" | "notion">, typeof GitHubCredentialSources>;
+} satisfies Record<CredentialSourceSystem, typeof GitHubCredentialSources>;
 
 function CredentialSourceOptions({
   id,
   system,
 }: {
   readonly id: string;
-  readonly system: Exclude<ConnectionSystem, "granola" | "slack" | "notion">;
+  readonly system: CredentialSourceSystem;
 }) {
   const Sources = credentialSources[system];
   return <Sources id={id} />;
@@ -129,7 +131,7 @@ function CredentialSourceField({
   onChange,
 }: {
   readonly id: string;
-  readonly system: Exclude<ConnectionSystem, "granola" | "slack" | "notion">;
+  readonly system: CredentialSourceSystem;
   readonly value: CredentialSourceTag;
   readonly onChange: (next: CredentialSourceTag) => void;
 }) {

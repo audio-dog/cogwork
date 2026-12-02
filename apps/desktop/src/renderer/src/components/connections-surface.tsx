@@ -433,11 +433,11 @@ function GranolaConnectionActions({ item }: { readonly item: ConnectionItem }) {
 function BrowserLoginAction({
   item,
   login,
-  connectLabel,
+  children,
 }: {
   readonly item: ConnectionItem;
   readonly login: () => Promise<string | null>;
-  readonly connectLabel: string;
+  readonly children: ReactNode;
 }) {
   const [submitting, setSubmitting] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
@@ -456,7 +456,7 @@ function BrowserLoginAction({
     <div className="flex flex-col items-end gap-1">
       <Button size="sm" onClick={submit} disabled={submitting}>
         {submitting ? <Spinner data-icon="inline-start" /> : null}
-        {item.connection ? "Re-connect" : connectLabel}
+        {item.connection ? "Re-connect" : children}
       </Button>
       {refusal ? <p className="text-xs text-destructive">{refusal}</p> : null}
     </div>
@@ -467,14 +467,22 @@ function SlackConnectionAction({ item }: { readonly item: ConnectionItem }) {
   const {
     actions: { loginSlack },
   } = useConnections();
-  return <BrowserLoginAction item={item} login={loginSlack} connectLabel="Connect Slack" />;
+  return (
+    <BrowserLoginAction item={item} login={loginSlack}>
+      Connect Slack
+    </BrowserLoginAction>
+  );
 }
 
 function NotionConnectionAction({ item }: { readonly item: ConnectionItem }) {
   const {
     actions: { loginNotion },
   } = useConnections();
-  return <BrowserLoginAction item={item} login={loginNotion} connectLabel="Connect Notion" />;
+  return (
+    <BrowserLoginAction item={item} login={loginNotion}>
+      Connect Notion
+    </BrowserLoginAction>
+  );
 }
 
 const connectionActionComponents = {

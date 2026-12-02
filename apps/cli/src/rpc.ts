@@ -374,7 +374,7 @@ export const serverLayer = (options: DaemonOptions) =>
         credentials: credentialsLayer(options.credentialsPath),
         granolaLogin: granolaLoginLayer(),
         slackLogin: slackLoginLayer(),
-        notionLogin: notionLoginLayer(),
+        notionLogin: notionLoginLayer,
         contextAssembler: ContextAssembler.layer({
           homeDir,
           userAgentsDir,

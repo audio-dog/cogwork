@@ -86,10 +86,13 @@ const makeMcpHttp = (client: HttpClient.HttpClient) => ({
       ),
 });
 
-export const makeGranolaHttp = (client: HttpClient.HttpClient) => ({
-  execute: (credential: Credential, request: HttpClientRequest.HttpClientRequest) =>
-    makeMcpHttp(client).execute(credential, request, "Granola"),
-});
+export const makeGranolaHttp = (client: HttpClient.HttpClient) => {
+  const mcp = makeMcpHttp(client);
+  return {
+    execute: (credential: Credential, request: HttpClientRequest.HttpClientRequest) =>
+      mcp.execute(credential, request, "Granola"),
+  };
+};
 
 export class McpHttp extends Context.Service<McpHttp, ReturnType<typeof makeMcpHttp>>()(
   "@cogwork/engine/granola-http/McpHttp",
