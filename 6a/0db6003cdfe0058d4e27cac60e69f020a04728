@@ -1,0 +1,23 @@
+packages/engine/src/authoring-tree.ts
+  s_4cfdfffb19f7f3::t_19b22ffaeae63a 83,85
+packages/engine/src/clock-source.ts
+  s_4cfdfffb19f7f3::t_296b8e5521163c 364-374
+packages/engine/src/commands.ts
+  s_4cfdfffb19f7f3::t_4b2fff66909e43 86,145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6a0db6003cdfe0058d4e27cac60e69f020a04728",
+  "prompts": {},
+  "sessions": {
+    "s_4cfdfffb19f7f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e247408-9224-413d-a6d9-35c752ff4327",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
