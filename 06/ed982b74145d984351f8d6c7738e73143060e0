@@ -1,0 +1,79 @@
+packages/claude-code/src/harness-fixtures.ts
+  s_276bfc68b6ce78::t_bc567ea508bf68 298
+packages/codex-cli/src/harness-fixtures.ts
+  s_276bfc68b6ce78::t_e8ab93a86eebd3 169
+packages/contracts/src/index.ts
+  s_21de8c5752568a::t_22869037677b39 15
+packages/contracts/src/resource-reference.ts
+  s_21de8c5752568a::t_e549c789cf85cc 1-15
+packages/contracts/src/run-plan.ts
+  s_21de8c5752568a::t_f40b8072e11d15 8,166
+packages/cursor-acp/src/harness-fixtures.ts
+  s_276bfc68b6ce78::t_f370effe5fb3b4 222
+packages/engine/src/external-harness-runtime-fixtures.ts
+  s_276bfc68b6ce78::t_84d6b38d682ef3 239
+packages/engine/src/harness.test.ts
+  s_c082eb5d96dbac::t_3d9e1549506be3 112
+packages/engine/src/provider-runner-fixtures.ts
+  s_276bfc68b6ce78::t_6032fd5d40fac3 217
+packages/engine/src/replay-harness.test.ts
+  s_c082eb5d96dbac::t_13ef5ad86865ef 77
+packages/engine/src/resource-references.test.ts
+  s_276bfc68b6ce78::t_90062d936449a2 1-89
+packages/engine/src/resource-references.ts
+  s_c082eb5d96dbac::t_ea6898433a9d9d 1-37
+packages/engine/src/run-ledger-fixtures.ts
+  s_276bfc68b6ce78::t_60f53f6bf4732c 85
+packages/engine/src/run-plan-resolution.test.ts
+  s_e6ec86fae1165e::t_e0c4cc34c4dd53 117,132-137,230-235,238,365
+packages/engine/src/run-plan-resolution.ts
+  s_4f9ae622777bc5::t_3a8dfb5bbae87c 43,216,276-277
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "06ed982b74145d984351f8d6c7738e73143060e0",
+  "prompts": {},
+  "sessions": {
+    "s_21de8c5752568a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a4f7eb7b573e80743",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_276bfc68b6ce78": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a1bfc28fc1f806dcf",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4f9ae622777bc5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ade69e83d1a9eae1d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c082eb5d96dbac": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec0ce386-fd34-4e41-8089-5ff9acbb94c4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e6ec86fae1165e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f986ce36-4bd0-4287-8319-9021e4477994",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
