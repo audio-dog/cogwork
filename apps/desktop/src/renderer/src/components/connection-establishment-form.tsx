@@ -214,16 +214,14 @@ export function ConnectionEstablishmentDialog({
     validationLogic: revalidateLogic(),
     validators: { onDynamic: EstablishmentFieldsValidator },
     onSubmit: ({ value }) =>
-      Effect.runPromise(
-        Effect.gen(function* () {
-          setRefusal(null);
-          const establishment = yield* establishmentFrom(value);
-          const refused = yield* Effect.promise(() => onEstablish(establishment));
-          if (refused !== null) return setRefusal(refused);
-          setOpen(false);
-          form.reset();
-        }),
-      ),
+      Effect.gen(function* () {
+        setRefusal(null);
+        const establishment = yield* establishmentFrom(value);
+        const refused = yield* Effect.promise(() => onEstablish(establishment));
+        if (refused !== null) return setRefusal(refused);
+        setOpen(false);
+        form.reset();
+      }).pipe(Effect.runPromise),
   });
 
   const openChange = (next: boolean) => {
@@ -278,32 +276,34 @@ export function ConnectionEstablishmentDialog({
 
             <form.Subscribe selector={(state) => state.values.source}>
               {(source) => {
-                if (source === "Stored" || source === "GitHubCli") return null;
+                const typedCredential = source !== "Stored" && source !== "GitHubCli";
                 const secret = source === "ApiKey";
                 return (
-                  <form.Field name={secret ? "apiKey" : "environment"}>
-                    {(field) => {
-                      const invalid = field.state.meta.isTouched && !field.state.meta.isValid;
-                      return (
-                        <Field data-invalid={invalid}>
-                          <FieldLabel htmlFor={`${fieldId}-credential`}>
-                            {secret ? "API key" : "Environment variable"}
-                          </FieldLabel>
-                          <Input
-                            id={`${fieldId}-credential`}
-                            name={field.name}
-                            type={secret ? "password" : "text"}
-                            value={field.state.value}
-                            onBlur={field.handleBlur}
-                            onChange={(event) => field.handleChange(event.target.value)}
-                            aria-invalid={invalid}
-                            autoComplete="off"
-                          />
-                          {invalid ? <FieldError errors={field.state.meta.errors} /> : null}
-                        </Field>
-                      );
-                    }}
-                  </form.Field>
+                  typedCredential && (
+                    <form.Field name={secret ? "apiKey" : "environment"}>
+                      {(field) => {
+                        const invalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                        return (
+                          <Field data-invalid={invalid}>
+                            <FieldLabel htmlFor={`${fieldId}-credential`}>
+                              {secret ? "API key" : "Environment variable"}
+                            </FieldLabel>
+                            <Input
+                              id={`${fieldId}-credential`}
+                              name={field.name}
+                              type={secret ? "password" : "text"}
+                              value={field.state.value}
+                              onBlur={field.handleBlur}
+                              onChange={(event) => field.handleChange(event.target.value)}
+                              aria-invalid={invalid}
+                              autoComplete="off"
+                            />
+                            {invalid ? <FieldError errors={field.state.meta.errors} /> : null}
+                          </Field>
+                        );
+                      }}
+                    </form.Field>
+                  )
                 );
               }}
             </form.Subscribe>

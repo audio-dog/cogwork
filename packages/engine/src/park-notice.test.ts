@@ -59,6 +59,8 @@ const tracker = (write: Effect.Effect<void>) =>
     }),
   ).pipe(Layer.provideMerge(Layer.effect(TrackerWrite, Deferred.make<PostedComment>())));
 
+const openTrackerWrite = () => Deferred.make<void>().pipe(Effect.flatMap(Deferred.await));
+
 const environment = (write: Effect.Effect<void>) =>
   Layer.mergeAll(tracker(write), registry, temporaryControlStoreLayer).pipe(
     Layer.provideMerge(NodeServices.layer),
@@ -91,7 +93,7 @@ it.effect("returns the park while the issue tracker write is still open", () =>
     const { gate } = yield* park(ParkReason.cases.Stuck.make({ summary: "The gate commands were refused." }));
 
     assert.strictEqual(gate, "Parked");
-  }).pipe(Effect.provide(environment(Effect.never))),
+  }).pipe(Effect.provide(environment(openTrackerWrite()))),
 );
 
 const rawFailure = "fatal: unable to access /Users/someone/.local/bin/agent";

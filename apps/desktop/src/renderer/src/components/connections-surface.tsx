@@ -67,7 +67,15 @@ import { Link, linkOptions } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { createContext, type FormEvent, type ReactNode, use, useId, useState } from "react";
+import {
+  type ComponentType,
+  createContext,
+  type FormEvent,
+  type ReactNode,
+  use,
+  useId,
+  useState,
+} from "react";
 
 import {
   connectionsAtom,
@@ -226,15 +234,13 @@ function GranolaLoginDialog({ item }: { readonly item: ConnectionItem }) {
     event.preventDefault();
     if (submitting) return;
     setSubmitting(true);
-    return Effect.runPromise(
-      Effect.gen(function* () {
-        const result = yield* Effect.promise(() => loginGranola(account.trim()));
-        setSubmitting(false);
-        setRefusal(result);
-        if (result !== null) return;
-        setOpen(false);
-      }),
-    );
+    return Effect.gen(function* () {
+      const result = yield* Effect.promise(() => loginGranola(account.trim()));
+      setSubmitting(false);
+      setRefusal(result);
+      if (result !== null) return;
+      setOpen(false);
+    }).pipe(Effect.runPromise);
   };
   return (
     <Dialog open={open} onOpenChange={openChange}>
@@ -277,8 +283,7 @@ function RemoveConnectionDialog({ item }: { readonly item: ConnectionItem }) {
     actions: { remove },
   } = useConnections();
   const connection = item.connection;
-  if (!connection) return null;
-  return (
+  return connection ? (
     <AlertDialog>
       <AlertDialogTrigger render={<Button size="sm" variant="ghost" />}>
         <RiDeleteBinLine data-icon="inline-start" />
@@ -300,7 +305,7 @@ function RemoveConnectionDialog({ item }: { readonly item: ConnectionItem }) {
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  );
+  ) : null;
 }
 
 function ConnectionSystemTile({ system }: { readonly system: ConnectionSystem }) {
@@ -401,11 +406,17 @@ function ConnectionCard({ item }: { readonly item: ConnectionItem }) {
   );
 }
 
+const connectionMutationDialogs = {
+  none: () => null,
+  establish: ({ item }: { readonly item: ConnectionItem }) => (
+    <EstablishConnectionDialog system={item.system} />
+  ),
+  "re-connect": ReconnectConnectionDialog,
+} satisfies Record<ReturnType<typeof connectionAction>, ComponentType<{ readonly item: ConnectionItem }>>;
+
 function ConnectionMutationDialog({ item }: { readonly item: ConnectionItem }) {
-  const action = connectionAction(item);
-  if (action === "none") return null;
-  if (action === "establish") return <EstablishConnectionDialog system={item.system} />;
-  return <ReconnectConnectionDialog item={item} />;
+  const MutationDialog = connectionMutationDialogs[connectionAction(item)];
+  return <MutationDialog item={item} />;
 }
 
 function GranolaConnectionActions({ item }: { readonly item: ConnectionItem }) {
@@ -444,13 +455,11 @@ function BrowserLoginAction({
   const submit = () => {
     if (submitting) return;
     setSubmitting(true);
-    return Effect.runPromise(
-      Effect.gen(function* () {
-        const result = yield* Effect.promise(() => login());
-        setSubmitting(false);
-        setRefusal(result);
-      }),
-    );
+    return Effect.gen(function* () {
+      const result = yield* Effect.promise(() => login());
+      setSubmitting(false);
+      setRefusal(result);
+    }).pipe(Effect.runPromise);
   };
   return (
     <div className="flex flex-col items-end gap-1">
