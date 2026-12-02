@@ -19,6 +19,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import type { RegisteredWorkspace } from "../projector";
 import { trackerTriggerSourceOf } from "../tracker-trigger-source";
+import { triggerEventsOf } from "../tracker-trigger-source-fixtures";
 import { matchTriggerEvent } from "../trigger-observation-subscriptions";
 import { Recheck, type TriggerEvent, type TriggerSubscription } from "../trigger-source";
 import { workflowOptionsOf } from "../workflow-options";
@@ -159,11 +160,11 @@ it.effect("reads Linear updates and keeps comment revisions distinct by label", 
       .pipe(Stream.take(3), Stream.runCollect);
 
     assert.deepStrictEqual(
-      [...events].map((event) => [event.revision, event.cause._tag, event.target?.trigger]),
+      triggerEventsOf(events).map((event) => [event.revision, event.cause._tag, event.target?.trigger]),
       [
+        ["label:needs-triage:3000", "Unknown", undefined],
         ["comment:new:label:needs-triage", "Person", "comment"],
         ["comment:new:label:ready-for-human", "Person", "ready-comment"],
-        ["label:needs-triage:3000", "Unknown", undefined],
       ],
     );
     assert.strictEqual(readTriggerProse.mock.calls.length, 1);
@@ -213,7 +214,9 @@ it.effect("matches open issues only, and a not-blocked filter only unblocked iss
     });
     const events = yield* source.observe([labelled, unblocked]).pipe(Stream.take(2), Stream.runCollect);
     const admitted = (selected: TriggerSubscription) =>
-      [...events].flatMap((event) => (matchTriggerEvent([selected], event).length > 0 ? [event.key] : []));
+      triggerEventsOf(events).flatMap((event) =>
+        matchTriggerEvent([selected], event).length > 0 ? [event.key] : [],
+      );
 
     assert.deepStrictEqual(admitted(labelled), [
       WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
@@ -343,7 +346,6 @@ it.effect("reads a failed Linear issue again and admits the unchanged issue on t
     assert.deepStrictEqual(yield* Ref.get(admitted), [
       WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }),
       WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
-      WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }),
     ]);
   }).pipe(Effect.provide(failedReadLayer())),
 );

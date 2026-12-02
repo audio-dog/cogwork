@@ -10,7 +10,12 @@ import { Coordination, type CoordinationView } from "./coordination";
 import { lineageActed, type TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import { addressedSubscriptions } from "./trigger-observation-subscriptions";
-import type { TriggerEvent, TriggerSubscription } from "./trigger-source";
+import {
+  type ConditionState as ReportedConditionState,
+  filterResultsOf,
+  type TriggerEvent,
+  type TriggerSubscription,
+} from "./trigger-source";
 import { operationKeyOf } from "./workflow-run-admission";
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
@@ -53,6 +58,14 @@ const withoutEvent = (items: HeldConditions["items"], event: TriggerEvent) => {
   const remaining = without(items.get(item) ?? new Map<string, TriggerEvent>(), conditionIdentity(event));
   return remaining.size === 0 ? without(items, item) : new Map(items).set(item, remaining);
 };
+
+export const conditionEventsOf = ({
+  _tag,
+  conditions,
+  filters,
+  ...described
+}: ReportedConditionState): ReadonlyArray<TriggerEvent> =>
+  conditions.map((condition) => ({ ...described, ...condition, ...filterResultsOf(filters) }));
 
 export const decisionOf = (
   subscriptions: ReadonlyArray<TriggerSubscription>,
@@ -116,10 +129,20 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
         },
       ]).pipe(Effect.flatMap(signalWhen(event)));
 
+    const report = (item: WorkItemKey, events: ReadonlyArray<TriggerEvent>) =>
+      Ref.modify(held, (current) => {
+        const next = new Map(events.map((event) => [conditionIdentity(event), event]));
+        const isChanged = !Equal.equals(current.items.get(item) ?? new Map<string, TriggerEvent>(), next);
+        const items = next.size === 0 ? without(current.items, item) : new Map(current.items).set(item, next);
+        const settled = new Map([...current.settled].filter(([identity]) => !next.has(identity)));
+        return [isChanged, { items, settled }] as const;
+      }).pipe(Effect.flatMap((isChanged) => (isChanged ? changed(item) : Effect.void)));
+
     return {
       holdsRevision,
       replace,
       forget,
+      report,
       heldOf: (item: WorkItemKey) =>
         Effect.map(Ref.get(held), ({ items }) => [...(items.get(item)?.values() ?? [])]),
       items: Effect.map(Ref.get(held), ({ items }) => [...items.keys()]),

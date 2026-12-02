@@ -110,7 +110,7 @@ export const make = Effect.gen(function* () {
   });
 
   const passesAssigneeGate = Effect.fn("TriggerObservation.passesAssigneeGate")(function* (
-    event: TriggerEvent,
+    event: Pick<TriggerEvent, "key" | "workspace" | "assignees" | "pullRequest">,
   ) {
     if (event.workspace === null) return true;
     const state = yield* registry.state;

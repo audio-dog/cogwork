@@ -16,7 +16,7 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { IssueTrackerError, type TrackerComment } from "./issue-tracker";
+import { IssueTrackerError, type TrackerComment, type TrackerTriggerRead } from "./issue-tracker";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";
 import {
   workspaceId,
@@ -36,7 +36,7 @@ import {
   repositoryRead,
   tracker,
 } from "./tracker-trigger-source-fixtures";
-import type { TriggerEvent } from "./trigger-source";
+import { ConditionState, isConditionState, type TriggerEvent } from "./trigger-source";
 import type { WorkflowArtifactStoreService } from "./workflow-artifact-store";
 
 const workContext = RunPlanWorkContextProse.make({
@@ -63,6 +63,9 @@ const workContext = RunPlanWorkContextProse.make({
   ],
 });
 
+const revisionsOf = (report: ConditionState | TriggerEvent) =>
+  isConditionState(report) ? report.conditions.map(({ revision }) => revision) : [report.revision];
+
 const sourceOf = (
   system: Parameters<typeof trackerTriggerSourceOf>[0],
   reads: Parameters<typeof trackerTriggerSourceOf>[1],
@@ -85,30 +88,36 @@ describe("Tracker Trigger source", () => {
         const events = yield* source
           .observe([subscription(issueHasLabelKey, "labelled"), subscription(newCommentKey, "commented")])
           .pipe(Stream.take(2), Stream.runCollect);
-        const shared = {
+        const described = {
           key: WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
           workspace: workspaceId,
           priority: "high",
-          parameters: label,
-          passes: [issueNotBlockedKey],
-          failureReasons: [],
           subject: { title: "Issue 1", url: "https://github.com/acme/example/issues/1" },
           workContext,
           assignees: [],
-        };
+        } as const;
 
         assert.deepStrictEqual(
           [...events],
           [
+            ConditionState.make({
+              ...described,
+              conditions: [
+                {
+                  entry: issueHasLabelKey,
+                  parameters: label,
+                  revision: "label:needs-triage:1500",
+                  cause: Cause.cases.Unknown.make({}),
+                  atMillis: 1_500,
+                },
+              ],
+              filters: [{ filter: issueNotBlockedKey, holds: true, reason: null }],
+            }),
             {
-              ...shared,
-              revision: "label:needs-triage:1500",
-              cause: Cause.cases.Unknown.make({}),
-              atMillis: 1_500,
-              entry: issueHasLabelKey,
-            },
-            {
-              ...shared,
+              ...described,
+              parameters: label,
+              passes: [issueNotBlockedKey],
+              failureReasons: [],
               revision: "comment:2:label:needs-triage",
               cause: Cause.cases.Person.make({}),
               atMillis: 2_000,
@@ -141,11 +150,14 @@ describe("Tracker Trigger source", () => {
           ),
       } satisfies WorkflowArtifactStoreService;
       const source = sourceOf("github", tracker({ labelled: [item(1)] }), artifacts);
-      const [event] = yield* source
+      const states = yield* source
         .observe([subscription(issueHasLabelKey, "labelled")])
-        .pipe(Stream.take(1), Stream.runCollect);
+        .pipe(Stream.take(1), Stream.filter(isConditionState), Stream.runCollect);
 
-      assert.deepStrictEqual(event?.cause, Cause.cases.Cogwork.make({ origin: originItem, lineage }));
+      assert.deepStrictEqual(
+        states.flatMap(({ conditions }) => conditions.map(({ cause }) => cause)),
+        [Cause.cases.Cogwork.make({ origin: originItem, lineage })],
+      );
     }),
   );
 
@@ -303,7 +315,9 @@ describe("Tracker Trigger source", () => {
       yield* source.observe(subscriptions).pipe(Stream.take(1), Stream.runDrain);
       const emitted = yield* Ref.make<ReadonlyArray<string>>([]);
       const restarted = yield* source.observe(subscriptions).pipe(
-        Stream.runForEach(({ revision }) => Ref.update(emitted, (revisions) => [...revisions, revision])),
+        Stream.runForEach((report) =>
+          Ref.update(emitted, (revisions) => [...revisions, ...revisionsOf(report)]),
+        ),
         Effect.forkChild({ startImmediately: true }),
       );
       yield* Effect.yieldNow;
@@ -350,6 +364,90 @@ describe("Tracker Trigger source", () => {
         { AUD: 259_170_000, PLAT: 259_170_000 },
         { AUD: 863_970_000, PLAT: 259_230_000 },
       ]);
+    }),
+  );
+});
+
+describe("reports an issue's Condition state only when it changes", () => {
+  const failedRead: TrackerTriggerRead = {
+    targets: [],
+    failures: [
+      {
+        target: repository,
+        error: new IssueTrackerError({ reason: "unavailable", message: "GitHub returned 502" }),
+      },
+    ],
+  };
+
+  const reportsPerPoll = Effect.fn("TrackerTriggerSourceTest.reportsPerPoll")(function* (
+    polls: ReadonlyArray<TrackerTriggerRead>,
+  ) {
+    const pollIndex = yield* Ref.make(0);
+    const unlisted = tracker({});
+    const source = sourceOf("github", {
+      ...unlisted,
+      openItemsWithLabel: () =>
+        Ref.modify(pollIndex, (index) => [polls[index] ?? repositoryRead([]), index + 1]),
+    });
+    const unblockedLabel = subscription(issueHasLabelKey, "labelled");
+    const emitted = yield* Ref.make<ReadonlyArray<ConditionState | TriggerEvent>>([]);
+    const observing = yield* source.observe([{ ...unblockedLabel, filters: [issueNotBlockedKey] }]).pipe(
+      Stream.runForEach((report) => Ref.update(emitted, (reports) => [...reports, report])),
+      Effect.forkChild({ startImmediately: true }),
+    );
+    const perPoll = yield* Effect.forEach(
+      polls,
+      (_, poll) =>
+        (poll === 0 ? Effect.yieldNow : TestClock.adjust("60 seconds")).pipe(
+          Effect.andThen(Ref.getAndSet(emitted, [])),
+        ),
+      { concurrency: 1 },
+    );
+    yield* Fiber.interrupt(observing);
+    return perPoll.map((reports) =>
+      reports.map((report) => ({
+        revisions: revisionsOf(report),
+        unblocked: isConditionState(report) && report.filters.every(({ holds }) => holds),
+      })),
+    );
+  });
+
+  const labelled = { revisions: ["label:needs-triage:3"], unblocked: true };
+
+  it.effect("reports nothing on a poll in which no labelled issue changed", () =>
+    Effect.gen(function* () {
+      const perPoll = yield* reportsPerPoll([repositoryRead([item(3)]), repositoryRead([item(3)])]);
+
+      assert.deepStrictEqual(perPoll, [[labelled], []]);
+    }),
+  );
+
+  it.effect("reports an issue once, on the first poll that reads its last blocker closed", () =>
+    Effect.gen(function* () {
+      const blocked = repositoryRead([item(3, { openBlockers: 1 })]);
+      const unblocked = repositoryRead([item(3)]);
+      const perPoll = yield* reportsPerPoll([blocked, blocked, unblocked, unblocked]);
+
+      assert.deepStrictEqual(perPoll, [[{ ...labelled, unblocked: false }], [], [labelled], []]);
+    }),
+  );
+
+  it.effect.each([
+    { case: "the issue leaves the labelled list", next: repositoryRead([]) },
+    { case: "the issue is listed closed", next: repositoryRead([item(3, { open: false })]) },
+  ])("reports that the condition no longer holds when $case", ({ next }) =>
+    Effect.gen(function* () {
+      const perPoll = yield* reportsPerPoll([repositoryRead([item(3)]), next]);
+
+      assert.deepStrictEqual(perPoll, [[labelled], [{ revisions: [], unblocked: true }]]);
+    }),
+  );
+
+  it.effect("reports no ended condition when the labelled read fails", () =>
+    Effect.gen(function* () {
+      const perPoll = yield* reportsPerPoll([repositoryRead([item(3)]), failedRead]);
+
+      assert.deepStrictEqual(perPoll, [[labelled], []]);
     }),
   );
 });

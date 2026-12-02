@@ -5,6 +5,7 @@ import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 
 import { IssueTrackerError } from "../issue-tracker";
+import { triggerEventsOf } from "../tracker-trigger-source-fixtures";
 import { matchTriggerEvent } from "../trigger-observation-subscriptions";
 import { Recheck, type TriggerSubscription } from "../trigger-source";
 import type { WorkflowArtifactStoreService } from "../workflow-artifact-store";
@@ -71,7 +72,7 @@ describe("GitHub Trigger sources", () => {
         .pipe(Stream.take(3), Stream.runCollect);
 
       assert.deepStrictEqual(
-        [...events].map(({ entry, revision, cause }) => [entry, revision, cause._tag]),
+        triggerEventsOf(events).map(({ entry, revision, cause }) => [entry, revision, cause._tag]),
         [
           [issueHasLabelKey, "label:needs-triage:1500", "Unknown"],
           [newIssueCommentKey, "comment:2:label:needs-triage", "Person"],
@@ -152,7 +153,9 @@ describe("GitHub Trigger sources", () => {
       const unblocked = { ...labelled, trigger: reviewTrigger, filters: [issueNotBlockedKey] };
       const events = yield* source.observe([labelled, unblocked]).pipe(Stream.take(2), Stream.runCollect);
       const admitted = (selected: TriggerSubscription) =>
-        [...events].flatMap((event) => (matchTriggerEvent([selected], event).length > 0 ? [event.key] : []));
+        triggerEventsOf(events).flatMap((event) =>
+          matchTriggerEvent([selected], event).length > 0 ? [event.key] : [],
+        );
 
       assert.deepStrictEqual(admitted(labelled), [
         WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
@@ -194,7 +197,7 @@ describe("GitHub Trigger sources", () => {
       const events = yield* source.observe([labelled]).pipe(Stream.take(3), Stream.runCollect);
 
       assert.deepStrictEqual(
-        [...events].map(({ key, failureReasons }) => [key, failureReasons]),
+        triggerEventsOf(events).map(({ key, failureReasons }) => [key, failureReasons]),
         [
           [WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }), []],
           [
@@ -338,9 +341,13 @@ describe("GitHub Trigger sources", () => {
           ),
       } satisfies WorkflowArtifactStoreService;
       const client = yield* GitHubClient;
-      const [event] = yield* githubTrackerInstance(client, Effect.succeed({ ...registryState }), artifacts)
-        .observe([subscription("github.issue-has-label", "label", [{ id: "label", value: "needs-triage" }])])
-        .pipe(Stream.take(1), Stream.runCollect);
+      const [event] = triggerEventsOf(
+        yield* githubTrackerInstance(client, Effect.succeed({ ...registryState }), artifacts)
+          .observe([
+            subscription("github.issue-has-label", "label", [{ id: "label", value: "needs-triage" }]),
+          ])
+          .pipe(Stream.take(1), Stream.runCollect),
+      );
 
       assert.deepStrictEqual(
         event?.cause,
