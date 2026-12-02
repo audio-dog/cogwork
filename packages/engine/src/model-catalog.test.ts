@@ -5,6 +5,7 @@ import * as Fiber from "effect/Fiber";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
 import * as Ref from "effect/Ref";
+import type * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
 import { vi } from "vitest";
 
@@ -136,7 +137,7 @@ describe("ModelCatalog", () => {
   );
 });
 
-const jsonResponse = (body: unknown, status = 200) => Response.json(body, { status });
+const jsonResponse = (body: Schema.Json, status = 200) => Response.json(body, { status });
 
 const withFetch =
   (fetch: typeof globalThis.fetch) =>

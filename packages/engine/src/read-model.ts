@@ -48,10 +48,10 @@ const workspaceRecordOf = (workspace: RegisteredWorkspace) =>
     checkoutPath: workspace.config.checkoutPath,
     issueTracker: workspace.config.issueTracker,
     linearHistory: workspace.config.linearHistory,
-    ...(workspace.config.sourceControl ? { sourceControl: workspace.config.sourceControl } : {}),
-    ...(workspace.config.mcpSkills ? { mcpSkills: workspace.config.mcpSkills } : {}),
-    ...(workspace.config.worktrees ? { worktrees: workspace.config.worktrees } : {}),
-    ...(workspace.workspaceLimit ? { concurrency: workspace.workspaceLimit } : {}),
+    sourceControl: workspace.config.sourceControl,
+    mcpSkills: workspace.config.mcpSkills,
+    worktrees: workspace.config.worktrees,
+    concurrency: workspace.workspaceLimit,
   };
 
 export const workspaceInfoOf = (

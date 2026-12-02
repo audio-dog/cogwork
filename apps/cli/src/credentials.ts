@@ -201,17 +201,17 @@ export const layer = (filePath: string) =>
       const spawner = yield* ChildProcessSpawner;
       const clientCredentials = yield* Linear.ClientCredentials.make();
       const githubCli = yield* GitHub.makeCliCredentialSource(spawner);
-      const refreshers: Record<string, CredentialStore.TokenRefresh> = {
-        linear: Linear.OAuth.makeTokenRefresh(client),
-        granola: yield* granolaTokenRefresh,
-        slack: yield* slackTokenRefresh,
-      };
+      const refreshers = new Map([
+        ["linear", Linear.OAuth.makeTokenRefresh(client)],
+        ["granola", yield* granolaTokenRefresh],
+        ["slack", yield* slackTokenRefresh],
+      ]);
       return CredentialStore.make({
         stored,
         clientCredentials,
         githubCli,
         refresh: (request) =>
-          refreshers[request.issueTracker]?.(request) ??
+          refreshers.get(request.issueTracker)?.(request) ??
           Effect.fail(
             new CredentialStore.CredentialError({
               account: request.account,

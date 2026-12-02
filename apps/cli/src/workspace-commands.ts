@@ -40,24 +40,17 @@ export const formatRegistrationResult = (requestedName: string, workspace: Works
         : `Registered ${requestedName} as ${failed.id}, but Workspace input failed: ${failed.message}`,
   });
 
-const runRegister = Effect.fn("workspace.register")(function* (options: {
-  readonly socket: string;
-  readonly input: string;
-}) {
-  const registration = yield* readRegistration(options.input);
-  const client = yield* DaemonClient;
-  const workspace = yield* client.RegisterWorkspace({ registration });
-  const message = formatRegistrationResult(registration.displayName, workspace);
-  if (WorkspaceState.guards.Failed(workspace)) return yield* Console.error(message);
-  yield* Console.log(message);
-});
-
-export const registerWorkspace = Effect.fn("workspace.registerWithLayers")(function* (options: {
-  readonly socket: string;
-  readonly input: string;
-}) {
-  return yield* runRegister(options).pipe(Effect.provide(clientLayer(options.socket)));
-});
+export const registerWorkspace = Effect.fn("workspace.register")(
+  function* (options: { readonly socket: string; readonly input: string }) {
+    const registration = yield* readRegistration(options.input);
+    const client = yield* DaemonClient;
+    const workspace = yield* client.RegisterWorkspace({ registration });
+    const message = formatRegistrationResult(registration.displayName, workspace);
+    if (WorkspaceState.guards.Failed(workspace)) return yield* Console.error(message);
+    yield* Console.log(message);
+  },
+  (effect, options) => effect.pipe(Effect.provide(clientLayer(options.socket))),
+);
 
 export const formatRebindResult = (workspace: WorkspaceState) =>
   WorkspaceState.match(workspace, {
@@ -74,65 +67,40 @@ export const formatUpdateResult = (workspace: WorkspaceState) =>
     Registered: (registered) => `Updated ${registered.displayName}.`,
   });
 
-const runDeregister = Effect.fn("workspace.deregister")(function* (options: {
-  readonly socket: string;
-  readonly workspace: string;
-}) {
-  const workspace = yield* decodeWorkspaceId(options.workspace);
-  const client = yield* DaemonClient;
-  const deregistered = yield* client.DeregisterWorkspace({ workspace });
-  yield* Console.log(`Deregistered ${deregistered}.`);
-});
+export const deregisterWorkspace = Effect.fn("workspace.deregister")(
+  function* (options: { readonly socket: string; readonly workspace: string }) {
+    const workspace = yield* decodeWorkspaceId(options.workspace);
+    const client = yield* DaemonClient;
+    const deregistered = yield* client.DeregisterWorkspace({ workspace });
+    yield* Console.log(`Deregistered ${deregistered}.`);
+  },
+  (effect, options) => effect.pipe(Effect.provide(clientLayer(options.socket))),
+);
 
-const runRebind = Effect.fn("workspace.rebind")(function* (options: {
-  readonly socket: string;
-  readonly workspace: string;
-  readonly checkout: string;
-}) {
-  const workspace = yield* decodeWorkspaceId(options.workspace);
-  const client = yield* DaemonClient;
-  const rebound = yield* client.RebindWorkspace({ workspace, checkoutPath: options.checkout });
-  const message = formatRebindResult(rebound);
-  if (WorkspaceState.guards.Failed(rebound)) return yield* Console.error(message);
-  yield* Console.log(message);
-});
+export const rebindWorkspace = Effect.fn("workspace.rebind")(
+  function* (options: { readonly socket: string; readonly workspace: string; readonly checkout: string }) {
+    const workspace = yield* decodeWorkspaceId(options.workspace);
+    const client = yield* DaemonClient;
+    const rebound = yield* client.RebindWorkspace({ workspace, checkoutPath: options.checkout });
+    const message = formatRebindResult(rebound);
+    if (WorkspaceState.guards.Failed(rebound)) return yield* Console.error(message);
+    yield* Console.log(message);
+  },
+  (effect, options) => effect.pipe(Effect.provide(clientLayer(options.socket))),
+);
 
-const runUpdate = Effect.fn("workspace.update")(function* (options: {
-  readonly socket: string;
-  readonly workspace: string;
-  readonly input: string;
-}) {
-  const workspace = yield* decodeWorkspaceId(options.workspace);
-  const update = yield* readUpdate(options.input);
-  const client = yield* DaemonClient;
-  const updated = yield* client.UpdateWorkspace({ workspace, update });
-  const message = formatUpdateResult(updated);
-  if (WorkspaceState.guards.Failed(updated)) return yield* Console.error(message);
-  yield* Console.log(message);
-});
-
-export const deregisterWorkspace = Effect.fn("workspace.deregisterWithLayers")(function* (options: {
-  readonly socket: string;
-  readonly workspace: string;
-}) {
-  return yield* runDeregister(options).pipe(Effect.provide(clientLayer(options.socket)));
-});
-
-export const rebindWorkspace = Effect.fn("workspace.rebindWithLayers")(function* (options: {
-  readonly socket: string;
-  readonly workspace: string;
-  readonly checkout: string;
-}) {
-  return yield* runRebind(options).pipe(Effect.provide(clientLayer(options.socket)));
-});
-
-export const updateWorkspace = Effect.fn("workspace.updateWithLayers")(function* (options: {
-  readonly socket: string;
-  readonly workspace: string;
-  readonly input: string;
-}) {
-  return yield* runUpdate(options).pipe(Effect.provide(clientLayer(options.socket)));
-});
+export const updateWorkspace = Effect.fn("workspace.update")(
+  function* (options: { readonly socket: string; readonly workspace: string; readonly input: string }) {
+    const workspace = yield* decodeWorkspaceId(options.workspace);
+    const update = yield* readUpdate(options.input);
+    const client = yield* DaemonClient;
+    const updated = yield* client.UpdateWorkspace({ workspace, update });
+    const message = formatUpdateResult(updated);
+    if (WorkspaceState.guards.Failed(updated)) return yield* Console.error(message);
+    yield* Console.log(message);
+  },
+  (effect, options) => effect.pipe(Effect.provide(clientLayer(options.socket))),
+);
 
 const registerCommand = Command.make("register", { socket: socketFlag, input: inputFlag }).pipe(
   Command.withHandler(registerWorkspace),

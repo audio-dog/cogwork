@@ -219,20 +219,8 @@ const sendInterrupt = (
 const notifyDeadline = (
   handlers: Ref.Ref<ReadonlyMap<number, (response: FromServerEncoded) => Effect.Effect<void>>>,
   clientId: number,
-  requestId: string | number,
-  encodedError: unknown,
-) =>
-  Ref.get(handlers).pipe(
-    Effect.flatMap(
-      (current) =>
-        current.get(clientId)?.(
-          ServerMessage.Exit({
-            requestId,
-            exit: EncodedExit.Failure({ cause: [EncodedCause.Fail({ error: encodedError })] }),
-          }),
-        ) ?? Effect.void,
-    ),
-  );
+  response: FromServerEncoded,
+) => Ref.get(handlers).pipe(Effect.flatMap((current) => current.get(clientId)?.(response) ?? Effect.void));
 
 function startDeadline(
   deadlines: DeadlineRegistry,
@@ -254,7 +242,14 @@ function startDeadline(
         return encodeError(deadlineFailure(request.tag, deadline)).pipe(
           Effect.orDie,
           Effect.flatMap((encodedError) =>
-            notifyDeadline(handlers, clientId, request.id, encodedError).pipe(
+            notifyDeadline(
+              handlers,
+              clientId,
+              ServerMessage.Exit({
+                requestId: request.id,
+                exit: EncodedExit.Failure({ cause: [EncodedCause.Fail({ error: encodedError })] }),
+              }),
+            ).pipe(
               Effect.ensuring(
                 sendInterrupt(upstream, clientId, request.id).pipe(
                   Effect.timeout("1 second"),

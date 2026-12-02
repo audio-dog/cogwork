@@ -113,7 +113,7 @@ export const labelsReadEveryPoll = (
 ];
 
 export const passedFilters = <Item>(filters: ReadonlyArray<ItemFilter<Item>>, item: Item) =>
-  filters.filter(({ holds }) => holds(item)).map(({ entry }) => entry.key);
+  filters.flatMap(({ entry, holds }) => (holds(item) ? [entry.key] : []));
 
 export const filterFailureReasons = <Item>(filters: ReadonlyArray<ItemFilter<Item>>, item: Item) =>
   filters
@@ -159,9 +159,9 @@ export const recheckIssue = <Item>(
   const facts: IssueFacts = {
     ...issue,
     label: parameterValue(subscription.parameters, "label") ?? "",
-    failed: filters
-      .filter(({ entry, holds }) => subscription.filters.includes(entry.key) && !holds(item))
-      .map(({ entry }) => entry),
+    failed: filters.flatMap(({ entry, holds }) =>
+      subscription.filters.includes(entry.key) && !holds(item) ? [entry] : [],
+    ),
   };
   return issueRecheckRules.find(({ holds }) => holds(facts))?.make(facts) ?? Recheck.Matches();
 };
@@ -257,7 +257,8 @@ interface ProviderPollState<Cursor> extends ProviderPollCheckpoint<Cursor> {
 const batchSize = 50;
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
-const jsonText = (value: unknown) => Option.getOrElse(encodeJson(value), () => String(value));
+const jsonText = (value: TriggerEvent["target"] | TriggerEvent["parameters"] | null) =>
+  Option.getOrElse(encodeJson(value), () => String(value));
 
 const eventIdentity = (event: TriggerEvent) =>
   `${keyOf(event.key)}:${event.entry}:${event.workspace}:${event.revision}:${jsonText(event.target ?? null)}:${jsonText(event.parameters ?? [])}`;

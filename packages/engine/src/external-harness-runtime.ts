@@ -253,7 +253,7 @@ const makeChatStream = <Adapter extends AnyTextAdapter>(
     threadId: request.identity.session,
     runId: request.identity.run,
     stream: true,
-    ...(secretValues.length > 0 ? { debug: false } : {}),
+    debug: secretValues.length > 0 ? false : undefined,
   });
 
 const abortOnReturn = <Value>(stream: AsyncIterable<Value>, abortController: AbortController) => ({
@@ -261,12 +261,9 @@ const abortOnReturn = <Value>(stream: AsyncIterable<Value>, abortController: Abo
     const iterator = stream[Symbol.asyncIterator]();
     return {
       next: () => iterator.next(),
-      return: (value?: unknown): Promise<IteratorResult<Value>> => {
+      return: (): Promise<IteratorResult<Value>> => {
         abortController.abort(RUN_CANCEL_REASON);
-        if (iterator.return) {
-          return iterator.return(value);
-        }
-        return Promise.resolve({ done: true, value: undefined });
+        return iterator.return?.() ?? Promise.resolve({ done: true, value: undefined });
       },
     };
   },
@@ -351,7 +348,7 @@ export const externalHarnessRunner = <Adapter extends AnyTextAdapter>(
     execution: descriptor.capabilities.execution,
     capabilities: descriptor.capabilities.profile,
     authentication: descriptor.authentication,
-    ...(descriptor.signIn ? { signIn: descriptor.signIn } : {}),
+    signIn: descriptor.signIn,
     catalog: descriptor.catalog,
     readiness: descriptor.readiness,
     validateLaunch: (request) =>

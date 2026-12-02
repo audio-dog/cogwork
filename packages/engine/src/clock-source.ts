@@ -111,7 +111,7 @@ type ClockSchedule = Data.TaggedEnum<{
 const ClockSchedule = Data.taggedEnum<ClockSchedule>();
 
 const valuesOf = (parameters: ReadonlyArray<WorkflowParameterValue>, id: string) =>
-  parameters.filter((parameter) => parameter.id === id).map(({ value }) => value);
+  parameters.flatMap((parameter) => (parameter.id === id ? [parameter.value] : []));
 
 const firstValue = (parameters: ReadonlyArray<WorkflowParameterValue>, id: string) =>
   valuesOf(parameters, id)[0];
@@ -137,29 +137,35 @@ const dailyParser: ScheduleParser = (parameters) => {
     : ClockSchedule.Daily({ hour, minute, zone });
 };
 
-const scheduleParsers: Readonly<Record<string, ScheduleParser>> = {
-  [hourlyKey]: (parameters) => {
-    const minute = integerOf(parameters, "minute", 60);
-    const zone = zoneOf(parameters);
-    return minute === null || zone === null ? null : ClockSchedule.Hourly({ minute, zone });
-  },
-  [dailyKey]: dailyParser,
-  [sweepKey]: dailyParser,
-  [weeklyKey]: (parameters) => {
-    const hour = integerOf(parameters, "hour", 24);
-    const minute = integerOf(parameters, "minute", 60);
-    const zone = zoneOf(parameters);
-    const days = valuesOf(parameters, "weekday")
-      .map(Number)
-      .filter((day) => weekdays.includes(String(day)));
-    return hour === null || minute === null || zone === null || days.length === 0
-      ? null
-      : ClockSchedule.Weekly({ hour, minute, zone, weekdays: new Set(days) });
-  },
-};
+const scheduleParsers = new Map<WorkflowCatalogKey, ScheduleParser>([
+  [
+    hourlyKey,
+    (parameters) => {
+      const minute = integerOf(parameters, "minute", 60);
+      const zone = zoneOf(parameters);
+      return minute === null || zone === null ? null : ClockSchedule.Hourly({ minute, zone });
+    },
+  ],
+  [dailyKey, dailyParser],
+  [sweepKey, dailyParser],
+  [
+    weeklyKey,
+    (parameters) => {
+      const hour = integerOf(parameters, "hour", 24);
+      const minute = integerOf(parameters, "minute", 60);
+      const zone = zoneOf(parameters);
+      const days = valuesOf(parameters, "weekday")
+        .map(Number)
+        .filter((day) => weekdays.includes(String(day)));
+      return hour === null || minute === null || zone === null || days.length === 0
+        ? null
+        : ClockSchedule.Weekly({ hour, minute, zone, weekdays: new Set(days) });
+    },
+  ],
+]);
 
 const scheduleOf = (subscription: TriggerSubscription) =>
-  scheduleParsers[subscription.entry]?.(subscription.parameters) ?? null;
+  scheduleParsers.get(subscription.entry)?.(subscription.parameters) ?? null;
 
 const localPartsAt = (millis: number, zone: string) =>
   DateTime.toParts(DateTime.makeZonedUnsafe(millis, { timeZone: zone }));
@@ -297,7 +303,7 @@ const sweepEventsAt = Effect.fn("ClockSource.sweepEventsAt")(function* (
     selected,
     (candidate) =>
       Effect.gen(function* () {
-        const loadWorkContext = candidate.loadWorkContext ?? Effect.void;
+        const loadWorkContext = candidate.loadWorkContext ?? Effect.undefined;
         const workContext = yield* loadWorkContext;
         return {
           key: candidate.key,
@@ -308,9 +314,9 @@ const sweepEventsAt = Effect.fn("ClockSource.sweepEventsAt")(function* (
           workspace: candidate.workspace,
           subject: candidate.subject,
           target: { workflow: subscription.workflow, trigger: subscription.trigger },
-          ...(workContext === undefined ? {} : { workContext }),
-          ...(candidate.pullRequest === undefined ? {} : { pullRequest: candidate.pullRequest }),
-          ...(candidate.assignees === undefined ? {} : { assignees: candidate.assignees }),
+          workContext,
+          pullRequest: candidate.pullRequest,
+          assignees: candidate.assignees,
         } satisfies TriggerEvent;
       }),
     { concurrency: 1 },
