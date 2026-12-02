@@ -1,0 +1,21 @@
+packages/engine/src/daemon-engine.ts
+  s_39f4efd37d0f3b::t_7cc77dc0ceeb21 26,200-203,241
+packages/engine/src/trigger-observation-condition-state.ts
+  s_39f4efd37d0f3b::t_98751757933f1f 1,30,34,40-41,83,123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a821ce05acd4b1d1d6b6bdff3e36deb922bda371",
+  "prompts": {},
+  "sessions": {
+    "s_39f4efd37d0f3b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fda21cbb-0f7d-47a3-a23b-20960bfd4152",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
