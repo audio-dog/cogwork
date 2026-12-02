@@ -1,0 +1,73 @@
+packages/engine/src/workflow-actions-cogwork.ts
+  s_6bdb4e1d35f36b::t_8242a3d6ffcecc 52,76,123
+packages/engine/src/workflow-actions-issue.test.ts
+  s_6bdb4e1d35f36b::t_3cff331c7183b0 95-117,130,142-144,159-165
+packages/engine/src/workflow-attention.test.ts
+  s_6bdb4e1d35f36b::t_74ed66b1476969 22,99-112,168-170,172-173,188-190,194-195
+packages/engine/src/workflow-machine-readiness.test.ts
+  s_6bdb4e1d35f36b::t_678f1ea9ee3754 142-146,155-159,171-173,179,209
+packages/engine/src/workflow-notification.ts
+  s_6bdb4e1d35f36b::t_75c6abed98f1f4 53-57,63-76,98-104
+packages/engine/src/workflow-run-attempts.ts
+  s_6bdb4e1d35f36b::t_bb9d89fafad6fc 111-116,128,278,311-312,363,368-374,376-379,389-391,409-411
+configs/lint/areas/e-32.ts
+  s_2fe10c9ba8dbcb::t_32a7d172fce088 3-4,6-21
+packages/engine/src/workflow-action-plan.ts
+  s_79a91de5c87801::t_6b53c3a86a368b 211-233,238-247
+packages/engine/src/workflow-actions-issue.ts
+  s_1fcf04f0450322::t_9dd199eeddd4f1 11,45,52,56,59,64,67-68,70,76,88-93,99,101-102,117,163-164,167,189-191,199,207,213
+packages/engine/src/workflow-actions-slack.ts
+  s_2fe10c9ba8dbcb::t_34619e089475eb 14,65-68,109,114
+packages/engine/src/workflow-actions-source-control.ts
+  s_1fcf04f0450322::t_ae2239065397c0 13,43-47,52,55,63,70,74,83-85,107-109,115-117,122,131-144,146-147,164-166,193-201,204-207,209,211,274-276
+packages/engine/src/workflow-options.ts
+  s_5623fdeca7d88f::t_f12045f87c65a6 25-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d77ce1ccd794e8c8c73e5e4674abbb168a296233",
+  "prompts": {},
+  "sessions": {
+    "s_1fcf04f0450322": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3a4091e3-9ba8-44f7-9b4d-c3d6022495b1",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_2fe10c9ba8dbcb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "91fdc743-d85d-49ef-8f49-7b5188dbe538",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_5623fdeca7d88f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a926c9b151ef0529d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6bdb4e1d35f36b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6c8482f2-0784-471f-849c-9db8edc14ec0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_79a91de5c87801": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bd7a7611-f38e-4d88-9b6c-2b43eafd9871",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
