@@ -287,8 +287,11 @@ function ProviderModelChoice({
 function ProviderModels() {
   const { state } = useProviderPicker();
   const provider = activeRailProviderFrom(state);
-  if (provider && !provider.availability.pickable) return <ProviderUnavailable />;
-  return provider ? <ProviderModelSearch provider={provider} /> : null;
+  return provider?.availability.pickable ? (
+    <ProviderModelSearch provider={provider} />
+  ) : (
+    <ProviderUnavailable />
+  );
 }
 
 function ProviderModelSearch({ provider }: { readonly provider: ProviderPickerCatalog }) {

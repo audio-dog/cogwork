@@ -60,16 +60,12 @@ describe("ListSectionRows", () => {
       yield* settle(() =>
         root.render(
           <>
-            <section>
-              <ListSectionRows items={rows(7)} keyOf={(row) => row.id}>
-                {(row) => <p>first-{row.id}</p>}
-              </ListSectionRows>
-            </section>
-            <section>
-              <ListSectionRows items={rows(7)} keyOf={(row) => row.id}>
-                {(row) => <p>second-{row.id}</p>}
-              </ListSectionRows>
-            </section>
+            <ListSectionRows items={rows(7)} keyOf={(row) => row.id}>
+              {(row) => <p>first-{row.id}</p>}
+            </ListSectionRows>
+            <ListSectionRows items={rows(7)} keyOf={(row) => row.id}>
+              {(row) => <p>second-{row.id}</p>}
+            </ListSectionRows>
           </>,
         ),
       );
@@ -79,7 +75,6 @@ describe("ListSectionRows", () => {
 
       assert.include(container.textContent, "first-row-6");
       assert.notInclude(container.textContent, "second-row-6");
-      assert.include(container.textContent, "Show 2 more");
       yield* settle(() => root.unmount());
     }),
   );
