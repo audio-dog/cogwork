@@ -188,26 +188,20 @@ const failureOf = <E>(cause: Cause.Cause<E>): E | WorkingCopyDaemonError =>
     () => new WorkingCopyDaemonError({ message: Cause.pretty(cause) }),
   );
 
-const settleJob = <E>(
-  job: Job<E>,
-  reply: Deferred.Deferred<WorkflowRecord, E | WorkingCopyDaemonError>,
-  exit: Exit.Exit<WorkflowRecord, E | WorkingCopyDaemonError>,
-) => job.settle(exit).pipe(Effect.andThen(Deferred.done(reply, exit)));
-
 const runJob = <E>(job: Job<E>, reply: Deferred.Deferred<WorkflowRecord, E | WorkingCopyDaemonError>) =>
   job.call.pipe(
     Effect.catchCause((cause) => Effect.fail(failureOf(cause))),
-    Effect.onExit((exit) => settleJob(job, reply, exit)),
+    Effect.onExit((exit) => Effect.andThen(job.settle(exit), Deferred.done(reply, exit))),
     Effect.ignore,
   );
 
 const enqueueJob = <E>(
   session: Session,
   reply: Deferred.Deferred<WorkflowRecord, E | WorkingCopyDaemonError>,
-  prepare: (reply: Deferred.Deferred<WorkflowRecord, E | WorkingCopyDaemonError>) => Effect.Effect<Job<E>>,
+  prepared: Effect.Effect<Job<E>>,
 ) =>
   session.order.withPermits(1)(
-    prepare(reply).pipe(Effect.flatMap((job) => Queue.offer(session.queue, runJob(job, reply)))),
+    prepared.pipe(Effect.flatMap((job) => Queue.offer(session.queue, runJob(job, reply)))),
   );
 
 const runQueuedWork = (queue: Queue.Queue<Effect.Effect<void>>) =>
@@ -245,7 +239,7 @@ export const make = Effect.gen(function* () {
       Effect.all([RcMap.get(sessions, id), Deferred.make<WorkflowRecord, E | WorkingCopyDaemonError>()], {
         concurrency: 1,
       }).pipe(
-        Effect.tap(([session, reply]) => enqueueJob(session, reply, prepare)),
+        Effect.tap(([session, reply]) => enqueueJob(session, reply, prepare(reply))),
         Effect.flatMap(([, reply]) => Deferred.await(reply)),
         Effect.timeoutOrElse({
           duration: replyDeadline,
@@ -273,9 +267,6 @@ export const make = Effect.gen(function* () {
         accepted ? daemon.publish(id, seenRevisionOf(accepted, replies)) : Effect.fail(notLoaded(id)),
       ),
     );
-
-  const publishAndAccept = (id: WorkflowId, seen: SeenWorkingCopy) =>
-    publishSeen(id, seen).pipe(Effect.flatMap(acceptRecord));
 
   const edit = Effect.fn("WorkingCopies.edit")(function* (id: WorkflowId, input: WorkingCopyInput) {
     const edits = yield* decodeEdits(input, { onExcessProperty: "error" }).pipe(
@@ -318,7 +309,7 @@ export const make = Effect.gen(function* () {
           call: recordOf(id).pipe(
             Effect.flatMap((record) =>
               needsPublishBeforeSwitch(record, enabled)
-                ? publishAndAccept(id, seenOf(current, id))
+                ? Effect.flatMap(publishSeen(id, seenOf(current, id)), acceptRecord)
                 : Effect.void,
             ),
             Effect.andThen(daemon.switchEnabled(id, enabled)),
