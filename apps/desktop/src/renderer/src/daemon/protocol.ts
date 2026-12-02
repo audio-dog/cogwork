@@ -73,12 +73,10 @@ export const makeProtocolIpc = (bridge: DaemonRpcBridge) =>
         recordProtocolInboxChange(1);
       };
       const offData = bridge.onData((message) => {
-        if (message.sessionId !== conn.sessionId) return;
-        offerIncoming(Incoming.data({ frame: message.frame }));
+        if (message.sessionId === conn.sessionId) offerIncoming(Incoming.data({ frame: message.frame }));
       });
       const offClosed = bridge.onClosed((message) => {
-        if (message.sessionId !== conn.sessionId) return;
-        offerIncoming(Incoming.closed({ reason: message.reason }));
+        if (message.sessionId === conn.sessionId) offerIncoming(Incoming.closed({ reason: message.reason }));
       });
       yield* Effect.addFinalizer(() =>
         Effect.sync(() => {
@@ -124,48 +122,54 @@ export const makeProtocolIpc = (bridge: DaemonRpcBridge) =>
 
       const consume = (inbox: Queue.Queue<Incoming>) =>
         Queue.take(inbox).pipe(
-          Effect.tap(() => Effect.sync(() => recordProtocolInboxChange(-1))),
+          Effect.tap(() =>
+            Effect.sync(() => {
+              recordProtocolInboxChange(-1);
+            }),
+          ),
           Effect.flatMap(processIncoming),
           Effect.forever,
         );
 
-      yield* Queue.bounded<Incoming>(protocolInboxCapacity).pipe(
-        Effect.flatMap((inbox) =>
-          Deferred.make<never, RpcClientError>().pipe(
-            Effect.flatMap((overflow) => {
-              const replacedSessionId = conn.sessionId;
-              const sessionId = replacedSessionId + 1;
-              return Effect.sync(() => {
-                conn.parser = serialization.makeUnsafe();
-                conn.inbox = inbox;
-                conn.overflow = overflow;
-                conn.sessionId = sessionId;
-                resetProtocolInboxDepth();
-              }).pipe(
-                Effect.andThen(
-                  Effect.tryPromise({
-                    try: () => bridge.disconnect(),
-                    catch: openError,
-                  }),
-                ),
-                Effect.andThen(Effect.tryPromise({ try: () => bridge.connect(sessionId), catch: openError })),
-                Effect.onExit((exit) => Deferred.done(conn.gate, exit)),
-                Effect.andThen(Effect.raceFirst(consume(inbox), Deferred.await(overflow))),
-              );
-            }),
+      const startSession = (
+        inbox: Queue.Queue<Incoming>,
+        overflow: Deferred.Deferred<never, RpcClientError>,
+        sessionId: number,
+      ) =>
+        Effect.sync(() => {
+          conn.parser = serialization.makeUnsafe();
+          conn.inbox = inbox;
+          conn.overflow = overflow;
+          conn.sessionId = sessionId;
+          resetProtocolInboxDepth();
+        }).pipe(
+          Effect.andThen(() => Effect.tryPromise({ try: () => bridge.disconnect(), catch: openError })),
+          Effect.andThen(() => Effect.tryPromise({ try: () => bridge.connect(sessionId), catch: openError })),
+        );
+
+      const closeSession = (error: RpcClientError) =>
+        broadcast(FromServerEncoded.ClientProtocolError({ error })).pipe(
+          Effect.andThen(Deferred.make<void, RpcClientError>()),
+          Effect.map((gate) => {
+            requestClientMap.clear();
+            conn.gate = gate;
+          }),
+        );
+
+      yield* Effect.all(
+        {
+          inbox: Queue.bounded<Incoming>(protocolInboxCapacity),
+          overflow: Deferred.make<never, RpcClientError>(),
+        },
+        { concurrency: 1 },
+      ).pipe(
+        Effect.tap(({ inbox, overflow }) =>
+          Effect.onExit(startSession(inbox, overflow, conn.sessionId + 1), (exit) =>
+            Deferred.done(conn.gate, exit),
           ),
         ),
-        Effect.tapError((error) =>
-          broadcast(FromServerEncoded.ClientProtocolError({ error })).pipe(
-            Effect.andThen(Deferred.make<void, RpcClientError>()),
-            Effect.tap((gate) =>
-              Effect.sync(() => {
-                requestClientMap.clear();
-                conn.gate = gate;
-              }),
-            ),
-          ),
-        ),
+        Effect.flatMap(({ inbox, overflow }) => Effect.raceFirst(consume(inbox), Deferred.await(overflow))),
+        Effect.tapError(closeSession),
         Effect.retry({
           while: isReconnectable,
           schedule: reconnectSchedule(),
@@ -187,7 +191,7 @@ export const makeProtocolIpc = (bridge: DaemonRpcBridge) =>
           return Deferred.await(conn.gate).pipe(
             Effect.timeout(connectionGateTimeout),
             Effect.catchTag("TimeoutError", (cause) => Effect.fail(timeoutError(cause))),
-            Effect.andThen(Effect.sync(() => bridge.send(frame))),
+            Effect.map(() => bridge.send(frame)),
           );
         },
         supportsAck: true,

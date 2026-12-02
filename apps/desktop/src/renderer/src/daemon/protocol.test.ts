@@ -107,10 +107,8 @@ const scopedSocketBridge = () =>
       yield* fileSystem.makeTempDirectoryScoped({ prefix: "cf-ipc-rpc-" }),
       "daemon.sock",
     );
-    const bridge = yield* Effect.acquireRelease(
-      Effect.sync(() => makeBridge(socketPath)),
-      (bridge) => Effect.promise(() => bridge.dispose()),
-    );
+    const bridge = makeBridge(socketPath);
+    yield* Effect.addFinalizer(() => Effect.promise(() => bridge.dispose()));
     return { socketPath, bridge };
   });
 
@@ -138,12 +136,15 @@ const makeObservedFailingBridge = (cause: Error) => {
   const attempted = Promise.withResolvers<void>();
   return {
     bridge: {
-      ...failingBridge(cause),
       connect: () => {
         attempted.resolve();
         return Promise.reject(cause);
       },
-    },
+      disconnect: () => Promise.resolve(),
+      send: () => undefined,
+      onData: () => () => undefined,
+      onClosed: () => () => undefined,
+    } satisfies DaemonRpcBridge,
     attempted: attempted.promise,
   };
 };
@@ -174,29 +175,20 @@ class FloodBridgeProbe extends Context.Service<
       const resumeReconnect = yield* Deferred.make<void>();
       const dataListeners = new Set<Parameters<DaemonRpcBridge["onData"]>[0]>();
       const closedListeners = new Set<Parameters<DaemonRpcBridge["onClosed"]>[0]>();
+      const connect = Effect.fn("FloodBridgeProbe.connect")(function* (sessionId: RpcSessionId) {
+        const count = yield* Ref.updateAndGet(connections, (count) => count + 1);
+        if (count > 1) {
+          yield* Deferred.succeed(reconnectStarted, undefined);
+          yield* Deferred.await(resumeReconnect);
+        }
+        yield* Ref.set(connectedSession, sessionId);
+        yield* Deferred.succeed(initialSession, sessionId);
+        if (count === 2) yield* Deferred.succeed(reconnectReady, undefined);
+        yield* Deferred.succeed(initialConnectionReady, undefined);
+      });
       return {
         bridge: {
-          connect: (sessionId) =>
-            runPromise(
-              Ref.updateAndGet(connections, (count) => count + 1).pipe(
-                Effect.flatMap((count) => {
-                  const waitForReconnect =
-                    count === 1
-                      ? Effect.void
-                      : Deferred.succeed(reconnectStarted, undefined).pipe(
-                          Effect.andThen(Deferred.await(resumeReconnect)),
-                        );
-                  return waitForReconnect.pipe(
-                    Effect.andThen(Ref.set(connectedSession, sessionId)),
-                    Effect.tap(() => Deferred.succeed(initialSession, sessionId)),
-                    Effect.tap(() =>
-                      count === 2 ? Deferred.succeed(reconnectReady, undefined) : Effect.void,
-                    ),
-                  );
-                }),
-                Effect.tap(() => Deferred.succeed(initialConnectionReady, undefined)),
-              ),
-            ),
+          connect: (sessionId) => runPromise(connect(sessionId)),
           disconnect: () => runPromise(Ref.set(connectedSession, null)),
           send: () => undefined,
           onData: (listener) => {
@@ -208,18 +200,14 @@ class FloodBridgeProbe extends Context.Service<
             return () => closedListeners.delete(listener);
           },
         },
-        flood: (count: number) =>
-          Ref.get(connectedSession).pipe(
-            Effect.flatMap((sessionId) => {
-              if (sessionId === null) return Effect.void;
-              return Effect.sync(() => {
-                const frame = new TextEncoder().encode("{}\n");
-                for (const _ of Array.from({ length: count })) {
-                  for (const listener of dataListeners) listener({ sessionId, frame });
-                }
-              });
-            }),
-          ),
+        flood: Effect.fn("FloodBridgeProbe.flood")(function* (count: number) {
+          const sessionId = yield* Ref.get(connectedSession);
+          if (sessionId === null) return;
+          const frame = new TextEncoder().encode("{}\n");
+          for (const _ of Array.from({ length: count })) {
+            for (const listener of dataListeners) listener({ sessionId, frame });
+          }
+        }),
         connectionCount: Ref.get(connections),
         initialConnectionReady: Deferred.await(initialConnectionReady),
         reconnectStarted: Deferred.await(reconnectStarted),
@@ -323,36 +311,40 @@ describe("IPC RPC protocol", () => {
     }).pipe(Effect.provide(FloodBridgeProbe.layer)),
   );
 
-  it.live("settles the connection gate when connecting fails", () => {
-    const cause = new Error("connection refused");
-    return Effect.gen(function* () {
-      const client = yield* RpcClient.make(TestRpcs);
+  it.live("settles the connection gate when connecting fails", () =>
+    Effect.gen(function* () {
+      const cause = new Error("connection refused");
+      const protocol = yield* Layer.build(layerProtocolIpc(failingBridge(cause)));
+      const client = yield* RpcClient.make(TestRpcs).pipe(Effect.provideContext(protocol));
       const exit = yield* Effect.exit(client.Ping());
 
       const error = socketOpenErrorFrom(exit);
       assert.strictEqual(error.kind, "Unknown");
       assert.strictEqual(error.cause, cause);
-    }).pipe(Effect.provide(layerProtocolIpc(failingBridge(cause))));
-  });
+    }),
+  );
 
-  it.effect("fails a send when the daemon connection never returns", () => {
-    const connection = makeStalledBridge();
-    return Effect.gen(function* () {
-      const client = yield* RpcClient.make(TestRpcs);
-      const request = yield* Effect.forkChild(Effect.exit(client.Ping()));
+  it.effect("fails a send when the daemon connection never returns", () =>
+    Effect.gen(function* () {
+      const connection = makeStalledBridge();
+      const protocol = yield* Layer.build(layerProtocolIpc(connection.bridge));
+      const client = yield* RpcClient.make(TestRpcs).pipe(Effect.provideContext(protocol));
+      const request = yield* client.Ping().pipe(Effect.exit, Effect.forkChild);
       const exit = yield* pollAfterOneMinute(request);
       connection.resolve();
 
       const error = socketOpenErrorFrom(exit);
       assert.strictEqual(error.kind, "Timeout");
-    }).pipe(Effect.provide(layerProtocolIpc(connection.bridge)));
-  });
+    }),
+  );
 
-  it.live("settles the connection gate when the connection fiber is interrupted", () => {
-    const connection = makeStalledBridge();
-    const capture = makeLogCapture();
-    return Effect.gen(function* () {
-      const { protocol, scope } = yield* buildProtocol(connection.bridge);
+  it.live("settles the connection gate when the connection fiber is interrupted", () =>
+    Effect.gen(function* () {
+      const connection = makeStalledBridge();
+      const capture = makeLogCapture();
+      const { protocol, scope } = yield* buildProtocol(connection.bridge).pipe(
+        Effect.withLogger(capture.logger),
+      );
       const closing = yield* Effect.forkChild(Scope.close(scope, Exit.void));
       yield* Effect.yieldNow;
       connection.resolve();
@@ -366,12 +358,12 @@ describe("IPC RPC protocol", () => {
 
       assert.isTrue(Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause));
       assert.isFalse(capture.messages.some((message) => message.includes("daemon connection fiber crashed")));
-    }).pipe(Effect.withLogger(capture.logger));
-  });
+    }),
+  );
 
-  it.live("settles the connection gate when interrupted during reconnect backoff", () => {
-    const connection = makeObservedFailingBridge(new Error("connection refused"));
-    return Effect.gen(function* () {
+  it.live("settles the connection gate when interrupted during reconnect backoff", () =>
+    Effect.gen(function* () {
+      const connection = makeObservedFailingBridge(new Error("connection refused"));
       const { protocol, scope } = yield* buildProtocol(connection.bridge);
       yield* Effect.promise(() => connection.attempted);
       yield* Effect.yieldNow;
@@ -388,30 +380,31 @@ describe("IPC RPC protocol", () => {
       const exit = request.pollUnsafe();
 
       assert.isTrue(exit !== undefined && Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause));
-    });
-  });
+    }),
+  );
 
-  it.effect("settles the connection gate and logs when the connection fiber defects", () => {
-    const connection = makeStalledBridge();
-    connection.resolve();
-    const defect = new Error("parser reset failed");
-    const capture = makeLogCapture();
-    const protocolLayer = Layer.effect(RpcClient.Protocol)(makeProtocolIpc(connection.bridge)).pipe(
-      Layer.provide(
-        Layer.succeed(RpcSerialization.RpcSerialization, serializationThatDefectsOnReset(defect)),
-      ),
-    );
-
-    return Effect.gen(function* () {
-      const client = yield* RpcClient.make(TestRpcs);
-      const request = yield* Effect.forkChild(Effect.exit(client.Ping()));
+  it.effect("settles the connection gate and logs when the connection fiber defects", () =>
+    Effect.gen(function* () {
+      const connection = makeStalledBridge();
+      connection.resolve();
+      const defect = new Error("parser reset failed");
+      const capture = makeLogCapture();
+      const protocol = yield* Layer.effect(RpcClient.Protocol)(makeProtocolIpc(connection.bridge)).pipe(
+        Layer.provide(
+          Layer.succeed(RpcSerialization.RpcSerialization, serializationThatDefectsOnReset(defect)),
+        ),
+        Layer.build,
+        Effect.withLogger(capture.logger),
+      );
+      const client = yield* RpcClient.make(TestRpcs).pipe(Effect.provideContext(protocol));
+      const request = yield* client.Ping().pipe(Effect.exit, Effect.forkChild);
       const exit = yield* pollAfterOneMinute(request);
 
       assert(exit !== undefined && Exit.isFailure(exit), "expected the send to fail");
       assert.strictEqual(Cause.squash(exit.cause), defect);
       assert.isTrue(capture.messages.some((message) => message.includes("daemon connection fiber crashed")));
-    }).pipe(Effect.provide(protocolLayer), Effect.withLogger(capture.logger));
-  });
+    }),
+  );
 
   it.live("carries a query and a stream over the relay to a real RPC server", () =>
     Effect.gen(function* () {
