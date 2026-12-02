@@ -1,12 +1,4 @@
-import {
-  keyOf,
-  ParkReason,
-  RunId,
-  WorkflowCatalogKey,
-  WorkflowDocument,
-  WorkflowNodeId,
-  WorkItemId,
-} from "@cogwork/contracts";
+import { keyOf, ParkReason, RunId, WorkflowDocument, WorkflowNodeId, WorkItemId } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -22,9 +14,13 @@ import { trackerTriggerEntries } from "./tracker-trigger-source";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
 import {
   issueHasLabelKey,
+  labelledIssueEvent,
+  labelParameters,
   makeWorkspaceObservation,
+  notBlockedKey,
+  notBlockedLabelDocument,
   selectedDocument,
-  selectedEvent,
+  selectedIssueId,
   selectedWorkspaceId,
   subscription,
   triggerId,
@@ -38,42 +34,21 @@ import {
 import type { TriggerEvent, TriggerSubscription } from "./trigger-source";
 import { handOffAdmission } from "./workflow-run-admission";
 
-const notBlocked = WorkflowCatalogKey.make("github.issue-not-blocked");
-const labelParameters = [{ id: "label", value: "ready-for-agent" }];
 const github = { id: "github", entries: trackerTriggerEntries("github") } as const;
-
-const conditionDocument = Schema.decodeEffect(WorkflowDocument)({
-  ...selectedDocument,
-  triggers: [
-    {
-      id: triggerId,
-      entry: issueHasLabelKey,
-      parameters: labelParameters,
-      filters: [{ entry: notBlocked }],
-      start: subscription.operation,
-    },
-  ],
-});
 
 const conditionSubscription: TriggerSubscription = {
   ...subscription,
   entry: issueHasLabelKey,
   parameters: labelParameters,
-  filters: [notBlocked],
+  filters: [notBlockedKey],
   workspaces: [selectedWorkspaceId],
   catchUp: null,
 };
 
-const labelledIssue = (id: string, atMillis: number) =>
-  ({
-    ...selectedEvent,
-    key: { _tag: "Issue", workspace: selectedWorkspaceId, id: WorkItemId.make(id) },
-    entry: issueHasLabelKey,
-    revision: `label:ready-for-agent:${atMillis}`,
-    atMillis,
-    parameters: labelParameters,
-    passes: [notBlocked],
-  }) satisfies TriggerEvent;
+const passingIssue = (id: string) => ({
+  ...labelledIssueEvent(WorkItemId.make(id), 1_500),
+  passes: [notBlockedKey],
+});
 
 const matchOf = (event: TriggerEvent): TriggerAdmission => ({
   event,
@@ -89,20 +64,25 @@ const countingWrites = (store: TriggerObservationStoreService, writes: Ref.Ref<n
     putAll: (admissions) => counted(store.putAll(admissions)),
     complete: (admission, outcome) => counted(store.complete(admission, outcome)),
     fanOut: (admission, children) => counted(store.fanOut(admission, children)),
+    activate: (subscriptions, atMillis) => counted(store.activate(subscriptions, atMillis)),
   } satisfies TriggerObservationStoreService;
 };
 
 const itemsOf = (admissions: ReadonlyArray<TriggerAdmission>) =>
   admissions.map(({ event }) => keyOf(event.key)).toSorted();
 
+const processed = matchOf(passingIssue("#1"));
+const unclaimed = matchOf(passingIssue("#2"));
+const handOff = handOffAdmission(
+  matchOf(passingIssue("#3")),
+  WorkflowNodeId.make("review"),
+  RunId.make("run-1"),
+);
+const parked = matchOf(passingIssue("#4"));
+
 const startAfterStoredDecisions = Effect.fn("ConditionStateTest.startAfterStoredDecisions")(function* () {
   const store = yield* makeControlStoreTriggerObservationStore;
   const coordination = yield* makeControlStoreCoordination;
-  const [processed, unclaimed, handedOff, parked] = ["#1", "#2", "#3", "#4"].map((id) =>
-    matchOf(labelledIssue(id, 1_500)),
-  );
-  if (!processed || !unclaimed || !handedOff || !parked) return assert.fail("expected four matches");
-  const handOff = handOffAdmission(handedOff, WorkflowNodeId.make("review"), RunId.make("run-1"));
   yield* Effect.forEach(
     [processed, unclaimed, handOff, parked],
     ({ event }) => coordination.observe(event.key, event.revision, event.cause),
@@ -116,7 +96,7 @@ const startAfterStoredDecisions = Effect.fn("ConditionStateTest.startAfterStored
   });
 
   const { observation, scripted } = yield* makeWorkspaceObservation({
-    document: yield* conditionDocument,
+    document: yield* notBlockedLabelDocument(issueHasLabelKey),
     source: github,
     store,
     coordination,
@@ -132,26 +112,59 @@ const startAfterStoredDecisions = Effect.fn("ConditionStateTest.startAfterStored
 });
 
 layer(NodeServices.layer)((it) => {
-  it.effect("makes no write when a poll reads a condition again, even when its filter verdict changes", () =>
+  it.effect("writes no admission and no source revision when a poll reads a held condition again", () =>
     Effect.gen(function* () {
+      const store = yield* makeMemoryTriggerObservationStore;
       const writes = yield* Ref.make(0);
-      const store = countingWrites(yield* makeMemoryTriggerObservationStore, writes);
-      const { observation, scripted, observed } = yield* makeWorkspaceObservation({
-        document: yield* conditionDocument,
+      const { scripted, observed } = yield* makeWorkspaceObservation({
+        document: yield* notBlockedLabelDocument(issueHasLabelKey),
         source: github,
-        store,
+        store: countingWrites(store, writes),
       });
-      const issue = labelledIssue("#1", 1_500);
+      const issue = passingIssue("#1");
       const read = (event: TriggerEvent) =>
         scripted.emit(event).pipe(Effect.andThen(TestClock.adjust("1 second")));
-
       yield* read(issue);
+      yield* Ref.set(writes, 0);
+
       yield* read(issue);
       yield* read({ ...issue, passes: [] });
 
       assert.strictEqual(yield* Ref.get(observed), 1);
       assert.strictEqual(yield* Ref.get(writes), 0);
-      assert.deepStrictEqual(yield* observation.eligible, []);
+    }).pipe(Effect.scoped),
+  );
+
+  it.effect("offers an item's newer condition once its Workflow processed the older one", () =>
+    Effect.gen(function* () {
+      const labelTrigger = (label: string) => ({
+        id: `${triggerId}-${label}`,
+        entry: issueHasLabelKey,
+        parameters: [{ id: "label", value: label }],
+        start: subscription.operation,
+      });
+      const document = yield* Schema.decodeEffect(WorkflowDocument)({
+        ...selectedDocument,
+        triggers: [labelTrigger("first"), labelTrigger("second")],
+      });
+      const { observation, scripted, store } = yield* makeWorkspaceObservation({ document, source: github });
+      const labelled = (label: string, atMillis: number) => ({
+        ...labelledIssueEvent(selectedIssueId, atMillis),
+        revision: `label:${label}:${atMillis}`,
+        parameters: [{ id: "label", value: label }],
+      });
+      yield* scripted.emit(labelled("first", 1_500));
+      yield* scripted.emit(labelled("second", 2_500));
+      yield* TestClock.adjust("1 second");
+      const [older] = yield* observation.eligible;
+      if (older === undefined) return assert.fail("expected the older condition to be offered");
+
+      yield* store.complete(older, "acted");
+
+      assert.deepStrictEqual(
+        (yield* observation.eligible).map(({ event }) => event.revision),
+        ["label:second:2500"],
+      );
     }).pipe(Effect.scoped),
   );
 

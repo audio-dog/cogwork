@@ -12,7 +12,10 @@ import { trackerTriggerEntries } from "./tracker-trigger-source";
 import {
   coordinationService,
   issueHasLabelKey,
+  labelParameters,
   makeWorkspaceObservation,
+  notBlockedKey,
+  notBlockedLabelDocument,
   record,
   selectedDocument,
   selectedEvent,
@@ -20,27 +23,14 @@ import {
   triggerId,
 } from "./trigger-observation-fixtures";
 
-const notBlocked = WorkflowCatalogKey.make("github.issue-not-blocked");
 const newCommentKey = WorkflowCatalogKey.make("github.new-comment-from-person");
-const labelParameters = [{ id: "label", value: "ready-for-agent" }];
 
 const observeFilteredTrigger = Effect.fn("TriggerObservationTest.observeFilteredTrigger")(function* (
   entry: WorkflowCatalogKey,
   coordination?: CoordinationService,
 ) {
   yield* TestClock.setTime(1_000);
-  const document = yield* Schema.decodeEffect(WorkflowDocument)({
-    ...selectedDocument,
-    triggers: [
-      {
-        id: triggerId,
-        entry,
-        parameters: labelParameters,
-        filters: [{ entry: notBlocked }],
-        start: subscription.operation,
-      },
-    ],
-  });
+  const document = yield* notBlockedLabelDocument(entry);
   const { observation, scripted, current } = yield* makeWorkspaceObservation({
     document,
     source: { id: "github", entries: trackerTriggerEntries("github") },
@@ -58,7 +48,7 @@ const observeFilteredTrigger = Effect.fn("TriggerObservationTest.observeFiltered
     atMillis: 1_500,
     parameters: labelParameters,
   };
-  yield* scripted.emit({ ...first, passes: [notBlocked] });
+  yield* scripted.emit({ ...first, passes: [notBlockedKey] });
   yield* Fiber.join(admitted);
   const redeliver = (revision: string, passes: ReadonlyArray<WorkflowCatalogKey>) =>
     scripted.emit({ ...first, revision, passes }).pipe(Effect.andThen(TestClock.adjust("1 second")));
@@ -80,7 +70,7 @@ describe("TriggerObservation filters", () => {
         [],
       );
 
-      yield* redeliver(first.revision, [notBlocked]);
+      yield* redeliver(first.revision, [notBlockedKey]);
       assert.deepStrictEqual(
         (yield* observation.eligible).map(({ event: candidate }) => candidate.revision),
         [first.revision],
@@ -97,7 +87,8 @@ describe("TriggerObservation filters", () => {
       yield* Ref.set(current, record(false, document));
       assert.deepStrictEqual(yield* observation.eligible, []);
       yield* Ref.set(current, record(true, document));
-      yield* redeliver(first.revision, [notBlocked]);
+      assert.deepStrictEqual(yield* observation.eligible, []);
+      yield* redeliver(first.revision, [notBlockedKey]);
 
       assert.deepStrictEqual(
         (yield* observation.eligible).map(({ event: candidate }) => candidate.revision),
@@ -127,7 +118,7 @@ describe("TriggerObservation filters", () => {
 
       yield* redeliver(first.revision, []);
       yield* redeliver(`${issueHasLabelKey}:2500`, []);
-      yield* redeliver(first.revision, [notBlocked]);
+      yield* redeliver(first.revision, [notBlockedKey]);
 
       assert.deepStrictEqual(
         (yield* observation.eligible).map(({ event: candidate }) => candidate.revision),

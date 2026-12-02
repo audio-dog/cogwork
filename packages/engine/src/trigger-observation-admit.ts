@@ -11,6 +11,7 @@ import { AssigneeGate } from "./trigger-observation-assignees";
 import type { ConditionState } from "./trigger-observation-condition-state";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import {
+  addressedSubscriptions,
   matchTriggerEvent,
   sourceSubscriptions,
   startsSamePublishedTrigger,
@@ -74,14 +75,15 @@ export const make = (
       });
 
     const observeCondition = Effect.fn("TriggerObservation.observeCondition")(function* (
-      active: ReadonlyArray<TriggerSubscription>,
+      addressed: ReadonlyArray<TriggerSubscription>,
       event: TriggerEvent,
     ) {
+      if (addressed.length === 0) return;
       if (yield* conditionState.holdsRevision(event)) return yield* conditionState.replace(event);
       const outcome = yield* coordination.observe(event.key, event.revision, event.cause);
       yield* conditionState.replace(event);
       if (outcome === "redelivered") return;
-      yield* publish(admissionsOf(matchTriggerEvent(active, event), event));
+      yield* publish(admissionsOf(matchTriggerEvent(addressed, event), event));
     });
 
     const admitOccurrence = Effect.fn("TriggerObservation.admitOccurrence")(function* (
@@ -119,14 +121,13 @@ export const make = (
       const passesGate = yield* passesAssigneeGate(event).pipe(
         Effect.mapError((error) => sourceFailure(source.id, error)),
       );
-      if (!passesGate && isCondition) return yield* conditionState.forget(event);
-      if (!passesGate) return;
+      if (!passesGate) return yield* isCondition ? conditionState.forget(event) : Effect.void;
       const current = new Set(
         sourceSubscriptions(source, yield* publishedSubscriptions()).map(subscriptionIdentity),
       );
       const active = subscriptions.filter((subscription) => current.has(subscriptionIdentity(subscription)));
       if (active.length === 0) return;
-      if (isCondition) return yield* observeCondition(active, event);
+      if (isCondition) return yield* observeCondition(addressedSubscriptions(active, event), event);
       yield* admitOccurrence(source, active, event);
     });
 

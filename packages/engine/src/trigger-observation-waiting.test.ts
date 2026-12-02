@@ -1,55 +1,35 @@
-import { keyOf, WorkflowCatalogKey, WorkflowDocument } from "@cogwork/contracts";
+import { keyOf, type WorkflowCatalogKey } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
 
 import { makeScriptedSource } from "./scripted-source";
 import { trackerTriggerEntries, trackerTriggerFilters } from "./tracker-trigger-source";
 import {
   issueHasLabelKey,
+  labelledIssueEvent,
   makeWorkspaceObservation,
-  selectedDocument,
+  notBlockedKey,
+  notBlockedLabelDocument,
   selectedEvent,
-  subscription,
-  triggerId,
+  selectedIssueId,
 } from "./trigger-observation-fixtures";
 import type { TriggerEvent } from "./trigger-source";
-
-const notBlocked = WorkflowCatalogKey.make("github.issue-not-blocked");
-const labelParameters = [{ id: "label", value: "ready-for-agent" }];
-const labelled = {
-  ...selectedEvent,
-  entry: issueHasLabelKey,
-  revision: "label:ready-for-agent:1500",
-  atMillis: 1_500,
-  parameters: labelParameters,
-} satisfies TriggerEvent;
 
 const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssue")(function* (
   failureReasons?: TriggerEvent["failureReasons"],
 ) {
-  const document = yield* Schema.decodeEffect(WorkflowDocument)({
-    ...selectedDocument,
-    triggers: [
-      {
-        id: triggerId,
-        entry: issueHasLabelKey,
-        parameters: labelParameters,
-        filters: [{ entry: notBlocked }],
-        start: subscription.operation,
-      },
-    ],
-  });
   const scripted = yield* makeScriptedSource("github", trackerTriggerEntries("github"));
   const { observation, store } = yield* makeWorkspaceObservation({
-    document,
+    document: yield* notBlockedLabelDocument(issueHasLabelKey),
     sources: [{ ...scripted.source, filters: trackerTriggerFilters("github") }],
   });
   const read = (passes: ReadonlyArray<WorkflowCatalogKey>) =>
-    scripted.emit({ ...labelled, passes, failureReasons }).pipe(Effect.andThen(TestClock.adjust("1 second")));
+    scripted
+      .emit({ ...labelledIssueEvent(selectedIssueId, 1_500), passes, failureReasons })
+      .pipe(Effect.andThen(TestClock.adjust("1 second")));
   yield* read([]);
-  return { observation, store, unblock: read([notBlocked]) };
+  return { observation, store, unblock: read([notBlockedKey]) };
 });
 
 describe("TriggerObservation queue", () => {
@@ -81,7 +61,7 @@ describe("TriggerObservation queue", () => {
   it.effect("gives the reason of a failing filter as the Waiting reason when the source knows it", () =>
     Effect.gen(function* () {
       const { observation } = yield* observeBlockedIssue([
-        { filter: notBlocked, reason: "blocked by #1050, #1051" },
+        { filter: notBlockedKey, reason: "blocked by #1050, #1051" },
       ]);
 
       const { waiting } = yield* observation.queue;

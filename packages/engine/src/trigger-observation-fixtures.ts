@@ -16,6 +16,7 @@ import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
+import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { clockEntries } from "./clock-source";
@@ -160,6 +161,31 @@ export const selectedTrackerItem: TrackerItem = {
   openBlockers: 0,
   priority: "medium",
 };
+
+export const notBlockedKey = WorkflowCatalogKey.make("github.issue-not-blocked");
+export const labelParameters = [{ id: "label", value: "ready-for-agent" }];
+export const notBlockedLabelDocument = (triggerEntry: WorkflowCatalogKey) =>
+  Schema.decodeEffect(WorkflowDocument)({
+    ...selectedDocument,
+    triggers: [
+      {
+        id: triggerId,
+        entry: triggerEntry,
+        parameters: labelParameters,
+        filters: [{ entry: notBlockedKey }],
+        start: subscription.operation,
+      },
+    ],
+  });
+export const labelledIssueEvent = (id: WorkItemId, atMillis: number) =>
+  ({
+    ...selectedEvent,
+    key: { _tag: "Issue", workspace: selectedWorkspaceId, id },
+    entry: issueHasLabelKey,
+    revision: `label:ready-for-agent:${atMillis}`,
+    atMillis,
+    parameters: labelParameters,
+  }) satisfies TriggerEvent;
 
 export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWorkspaceObservation")(
   function* (

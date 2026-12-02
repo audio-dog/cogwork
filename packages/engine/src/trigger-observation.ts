@@ -4,6 +4,7 @@ import {
   type TriggerSourceHealth,
   type WorkflowCatalog,
 } from "@cogwork/contracts";
+import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -45,7 +46,10 @@ export const make = Effect.gen(function* () {
   const changes = yield* PubSub.unbounded<TriggerAdmission>();
   const conditionState = yield* ConditionState.make;
   yield* ConditionState.withdrawUnclaimedRows(conditionEntries).pipe(
-    Effect.catchCause((cause) => Effect.logError("unclaimed condition rows were not withdrawn", { cause })),
+    Effect.catchCauseIf(
+      (cause) => !Cause.hasInterruptsOnly(cause),
+      (cause) => Effect.logError("unclaimed condition rows were not withdrawn", { cause }),
+    ),
   );
   const { admit, recheck, publishedSubscriptions } = yield* TriggerAdmit.make(
     sources,
