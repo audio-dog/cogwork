@@ -8,6 +8,7 @@ import * as Exit from "effect/Exit";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import type * as Redacted from "effect/Redacted";
 
 import type { IssueTrackerError } from "../issue-tracker";
@@ -32,8 +33,10 @@ export interface GitHubIssueCreateInput {
 
 export const repoRefFromRepository = (repository: string) => {
   const [owner, name, extra] = repository.split("/");
-  if (!owner || !name || extra) return null;
-  return { owner, name, tokenEnv: "GITHUB_TOKEN" };
+  const isRepositoryPath = owner && name && !extra;
+  return Option.getOrNull(
+    isRepositoryPath ? Option.some({ owner, name, tokenEnv: "GITHUB_TOKEN" }) : Option.none(),
+  );
 };
 
 export type ReviewDecision = "changes-requested" | "approved" | "none";
@@ -198,6 +201,8 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     );
     return actionsJobLogExcerpt(log);
   });
+  const issues = makeIssueClient(transport);
+  const pulls = makePullClient(transport);
   const actionsJobLogExcerpts = yield* Cache.makeWith(readActionsJobLogExcerpt, {
     capacity: actionsJobLogCapacity,
     timeToLive: actionsJobLogTimeToLive,
@@ -213,8 +218,8 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
       const user = yield* Effect.mapError(decodeAuthenticatedUser(json), toUnavailable);
       return user.login;
     }),
-    ...makeIssueClient(transport),
-    ...makePullClient(transport),
+    ...issues,
+    ...pulls,
     verifyCredential: (token: Redacted.Redacted<string>) =>
       execute(HttpClientRequest.get("https://api.github.com/user"), token, (response) => response.json).pipe(
         Effect.mapError((error) => error.error),
