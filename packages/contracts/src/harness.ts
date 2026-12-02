@@ -160,7 +160,7 @@ const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
 type RawModelSelection = ManagedCatalogCandidate["rawModelSelections"][string];
 
-const selectionFillsEveryOption = (
+const selectionMatchesDescriptors = (
   selection: RawModelSelection,
   descriptors: ReadonlyArray<HarnessModelOptionDescriptor>,
 ) =>
@@ -187,7 +187,7 @@ const isValidManagedCatalog = (catalog: ManagedCatalogCandidate) => {
     optionOracleIds.every((id) => catalog.rawModelIds.includes(id));
   const hasValidSelections = selections.every(
     (selection) =>
-      modelsById.has(selection.model) && selectionFillsEveryOption(selection, descriptorsOf(selection)),
+      modelsById.has(selection.model) && selectionMatchesDescriptors(selection, descriptorsOf(selection)),
   );
   const selectionFingerprints = selections.map((selection) =>
     Option.getOrElse(

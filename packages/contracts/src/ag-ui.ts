@@ -229,7 +229,7 @@ export const agUiIsStructuredOutputComplete = Schema.is(AgUiStructuredOutputComp
 
 export const agUiIsSessionHandleEvent = Schema.is(AgUiSessionHandleEvent);
 
-const tokenUsage = (usage: typeof AgUiUsage.Type): TokenUsage => {
+const tokenUsage = (usage: typeof AgUiUsage.Type) => {
   const counts = {
     inputTokens: usage.promptTokens,
     outputTokens: usage.completionTokens,
