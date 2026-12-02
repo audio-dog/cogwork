@@ -1,0 +1,37 @@
+configs/lint/areas/e-35.ts
+  s_1125c12819a8a2::t_ffdf61d2763872 3-4,6-14
+packages/engine/src/github/cli-credential.ts
+  s_1125c12819a8a2::t_eb0c3e232910ae 47-53,61-70,72,83-89
+packages/engine/src/github/client.test.ts
+  s_1125c12819a8a2::t_cf811b9098e998 1,7-9,11-13,20-21
+packages/engine/src/github/adapter.ts
+  s_c18fc4c3f86f72::t_8ca87768407888 8-12
+packages/engine/src/github/cli-credential.test.ts
+  s_c18fc4c3f86f72::t_d32aa65d289c3a 36,61-62,66
+packages/engine/src/github/feedback.ts
+  s_c18fc4c3f86f72::t_3685d5141d4819 11-16,20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2c3d2a4e40ff04567af426fb5086bcdb6aa5d3f5",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c18fc4c3f86f72": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a26323f8493fcd101",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
