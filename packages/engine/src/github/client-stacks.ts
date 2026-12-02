@@ -1,8 +1,5 @@
 import * as Effect from "effect/Effect";
-import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import type * as HttpClientResponse from "effect/http/HttpClientResponse";
-import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
 import { IssueTrackerError } from "../issue-tracker";
@@ -16,28 +13,11 @@ const stackRefusals: Record<number, { readonly retryable: boolean; readonly reas
   422: {
     retryable: false,
     reason:
-      "the pull requests cannot form a stack: the base of the upper one must be the head branch of the lower one",
+      "the pull requests cannot form a stack, for example because the base of the upper one is not the head branch of the lower one",
   },
 };
 
 const refusedStatuses = Object.keys(stackRefusals).map(Number);
-
-const stackOutcome = (
-  response: HttpClientResponse.HttpClientResponse,
-): Effect.Effect<Result.Result<unknown, IssueTrackerError>, HttpClientError.HttpClientError> => {
-  const refusal = stackRefusals[response.status];
-  if (!refusal) return Effect.map(response.json, Result.succeed);
-  return Effect.succeed(
-    Result.fail(
-      new IssueTrackerError({
-        reason: "unavailable",
-        retryable: refusal.retryable,
-        writeMayHaveCommitted: false,
-        message: `GitHub refused the stack write (${response.status}): ${refusal.reason}`,
-      }),
-    ),
-  );
-};
 
 export const makeStackClient = ({ send }: GitHubTransport) => {
   const writeStack = Effect.fn("github.writeStack")(function* (
@@ -51,11 +31,24 @@ export const makeStackClient = ({ send }: GitHubTransport) => {
       }),
       (error) => unavailable(error.message, false),
     );
-    const outcome = yield* send(repo, request, stackOutcome, refusedStatuses).pipe(
-      Effect.mapError((error) => error.error),
+    const response = yield* send(
+      repo,
+      request,
+      (response) => Effect.map(response.json, (body) => ({ status: response.status, body })),
+      refusedStatuses,
+    ).pipe(Effect.mapError((error) => error.error));
+    const refusal = stackRefusals[response.status];
+    if (refusal) {
+      return yield* new IssueTrackerError({
+        reason: "unavailable",
+        retryable: refusal.retryable,
+        writeMayHaveCommitted: false,
+        message: `GitHub refused the stack write (${response.status}): ${refusal.reason}`,
+      });
+    }
+    const stack = yield* Effect.mapError(decodeStack(response.body), (error) =>
+      unavailable(error.message, true),
     );
-    const body = yield* Effect.fromResult(outcome);
-    const stack = yield* Effect.mapError(decodeStack(body), (error) => unavailable(error.message, true));
     return stack.number;
   });
 

@@ -19,6 +19,7 @@ describe("GitHub stack writes", () => {
       case: "creates a stack from the lower and the upper pull request, bottom to top",
       write: create,
       status: 201,
+      body: { number: 3 },
       call: createCall,
       outcome: Result.succeed(3),
     },
@@ -26,6 +27,7 @@ describe("GitHub stack writes", () => {
       case: "adds the upper pull request to the stack",
       write: add,
       status: 200,
+      body: { number: 3 },
       call: addCall,
       outcome: Result.succeed(3),
     },
@@ -33,20 +35,27 @@ describe("GitHub stack writes", () => {
       case: "fails a create that GitHub refuses with 422, and does not send it again",
       write: create,
       status: 422,
+      body: { message: "Validation Failed" },
       call: createCall,
-      outcome: Result.fail({ retryable: false, status: "(422)" }),
+      outcome: Result.fail({
+        retryable: false,
+        message:
+          "GitHub refused the stack write (422): the pull requests cannot form a stack, for example because the base of the upper one is not the head branch of the lower one",
+      }),
     },
     {
       case: "fails an add that GitHub refuses with 409, and does not send it again",
       write: add,
       status: 409,
+      body: { message: "Conflict" },
       call: addCall,
-      outcome: Result.fail({ retryable: true, status: "(409)" }),
+      outcome: Result.fail({
+        retryable: true,
+        message: "GitHub refused the stack write (409): a different request is changing the stack",
+      }),
     },
-  ])("$case", ({ write, status, call, outcome }) => {
-    const fetch = vi.fn<typeof globalThis.fetch>(() =>
-      Promise.resolve(jsonResponse({ number: 3, message: "Validation Failed" }, status)),
-    );
+  ])("$case", ({ write, status, body, call, outcome }) => {
+    const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse(body, status)));
 
     return Effect.gen(function* () {
       const result = yield* Effect.result(write(yield* GitHubClient));
@@ -63,10 +72,7 @@ describe("GitHub stack writes", () => {
       );
       assert.deepStrictEqual(requests, [call]);
       assert.deepStrictEqual(
-        Result.mapError(result, (error) => ({
-          retryable: error.retryable,
-          status: /\(\d+\)/.exec(error.message)?.[0],
-        })),
+        Result.mapError(result, ({ retryable, message }) => ({ retryable, message })),
         outcome,
       );
     }).pipe(Effect.provide(fetchLayer(fetch)));

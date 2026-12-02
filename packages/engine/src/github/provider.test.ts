@@ -261,6 +261,13 @@ it.effect.each([
     outcome: Result.succeed(3),
   },
   {
+    case: "fails with the reason when the pull request is already in a different place in a stack",
+    below: 1442,
+    pullRequest: 1441,
+    writes: [],
+    outcome: Result.fail("Pull request #1441 is already in stack 3"),
+  },
+  {
     case: "fails with the reason when the pull request below is not the top of its stack",
     below: 1440,
     writes: [],
