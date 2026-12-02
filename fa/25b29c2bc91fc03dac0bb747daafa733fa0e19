@@ -1,0 +1,37 @@
+packages/engine/plugins/bundles/github/mcp/github.json
+  s_0b201147249f10::t_9e179ee5455e9d 7-34
+packages/engine/plugins/bundles/github/plugin.json
+  s_0b201147249f10::t_89f8481cd5428f 3
+packages/engine/plugins/bundles/granola/mcp/granola.json
+  s_0b201147249f10::t_574043b051c0cb 4-16
+packages/engine/plugins/bundles/granola/plugin.json
+  s_0b201147249f10::t_b1ce303a8cbe12 3
+packages/engine/plugins/bundles/slack/plugin.json
+  s_0b201147249f10::t_5baebba277f830 3
+packages/engine/plugins/bundles/slack/mcp/slack.json
+  s_8f80404fae60f2::t_fee578d0bde91f 4-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fa25b29c2bc91fc03dac0bb747daafa733fa0e19",
+  "prompts": {},
+  "sessions": {
+    "s_0b201147249f10": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "ed0391eb-86d0-4198-9bec-b9d62c735484",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8f80404fae60f2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bbc4ff00-e8d8-42cf-b543-526327234b57",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
