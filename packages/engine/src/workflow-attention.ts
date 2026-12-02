@@ -99,12 +99,6 @@ interface ParkSources {
   readonly records: ReadonlyMap<string, WorkflowList["workflows"][number]>;
 }
 
-const latestPlanOf = (plans: ReadonlyArray<WorkflowActionPlan>, item: string, workflow: string) =>
-  plans
-    .filter((candidate) => candidate.item === item && candidate.workflow === workflow)
-    .toSorted((left, right) => right.createdAtMillis - left.createdAtMillis)
-    .at(0);
-
 const parkOf = (admission: TriggerAdmission, view: CoordinationView, sources: ParkSources) => {
   const operation = {
     workflow: admission.subscription.workflow,
@@ -113,7 +107,10 @@ const parkOf = (admission: TriggerAdmission, view: CoordinationView, sources: Pa
   const gate = view.gate(operation, admission.event.revision);
   if (!Predicate.isTagged(gate, "Parked")) return Option.none();
   const item = keyOf(admission.event.key);
-  const plan = latestPlanOf(sources.plans, item, operation.workflow);
+  const plan = sources.plans
+    .filter((candidate) => candidate.item === item && candidate.workflow === operation.workflow)
+    .toSorted((left, right) => right.createdAtMillis - left.createdAtMillis)
+    .at(0);
   const changedSinceParked = sources.admissions.some(
     (candidate) =>
       keyOf(candidate.event.key) === item && candidate.event.revision !== admission.event.revision,
@@ -180,9 +177,6 @@ export const make = Effect.gen(function* () {
       );
   };
 
-  const parkedRead = (admission: TriggerAdmission, sources: ParkSources) =>
-    coordination.read(admission.event.key).pipe(Effect.map((view) => parkOf(admission, view, sources)));
-
   const attentionOf = (
     admissions: ReadonlyArray<TriggerAdmission>,
     processed: ReadonlyArray<TriggerAdmission>,
@@ -194,9 +188,14 @@ export const make = Effect.gen(function* () {
       plans,
       records: new Map(listed.workflows.map((record) => [record.id, record])),
     };
-    return Effect.forEach(parkedAdmissions(admissions), (admission) => parkedRead(admission, sources), {
-      concurrency: 1,
-    }).pipe(
+    return Effect.forEach(
+      parkedAdmissions(admissions),
+      (admission) =>
+        coordination.read(admission.event.key).pipe(Effect.map((view) => parkOf(admission, view, sources))),
+      {
+        concurrency: 1,
+      },
+    ).pipe(
       Effect.flatMap((parked) =>
         Effect.forEach(
           Arr.getSomes(parked),

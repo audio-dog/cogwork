@@ -13,6 +13,7 @@ import {
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
@@ -139,46 +140,62 @@ const browserOverlay = (workspace: string): ContributionSettingRow => ({
   enabled: true,
 });
 
+class ReadinessInputs extends Context.Service<
+  ReadinessInputs,
+  {
+    readonly connections: Ref.Ref<ConnectionOverview>;
+    readonly plugins: Ref.Ref<ReadonlyArray<PluginContribution>>;
+  }
+>()("@cogwork/engine/workflow-machine-readiness.test/ReadinessInputs") {
+  static readonly layer = Layer.effect(
+    ReadinessInputs,
+    Effect.all(
+      {
+        connections: Effect.flatMap(connectionsWith("NotReady"), Ref.make),
+        plugins: Effect.flatMap(pluginContributions(), Ref.make<ReadonlyArray<PluginContribution>>),
+      },
+      { concurrency: 1 },
+    ),
+  );
+}
+
 const pictureWith = (settings: ReadonlyArray<ContributionSettingRow>) => ({
   ...defaultControlStore,
   contributionSettings: settings,
 });
 
-const readinessLayer = (input: {
-  readonly settings: ReadonlyArray<ContributionSettingRow>;
-  readonly connections: Ref.Ref<ConnectionOverview>;
-  readonly plugins: Ref.Ref<ReadonlyArray<PluginContribution>>;
-}) => {
-  return machineReadinessLayer.pipe(
-    Layer.provide(
-      Layer.mergeAll(
-        Layer.mock(ControlStore, {
-          health: "available",
-          seed: pictureWith(input.settings),
-          picture: Effect.succeed(pictureWith(input.settings)),
-        }),
-        Layer.mock(ConnectionStore, { overview: Ref.get(input.connections) }),
-        Layer.succeed(WorkspaceRegistry, readOnlyRegistry({ workspaces: [workspace], failures: [] })),
-        Layer.mock(HarnessReadinessCache, {
-          readiness: () => Effect.succeed(HarnessReadiness.make({ harnesses: [], checkedAtMillis: 0 })),
-        }),
-        Layer.mock(PluginManager, { contributions: () => Ref.get(input.plugins) }),
-      ),
+const inputDoubles = Layer.unwrap(
+  Effect.map(ReadinessInputs, (inputs) =>
+    Layer.mergeAll(
+      Layer.mock(ConnectionStore, { overview: Ref.get(inputs.connections) }),
+      Layer.mock(PluginManager, { contributions: () => Ref.get(inputs.plugins) }),
     ),
+  ),
+);
+
+const readinessDoubles = (settings: ReadonlyArray<ContributionSettingRow>) =>
+  Layer.mergeAll(
+    Layer.mock(ControlStore, {
+      health: "available",
+      seed: pictureWith(settings),
+      picture: Effect.succeed(pictureWith(settings)),
+    }),
+    Layer.succeed(WorkspaceRegistry, readOnlyRegistry({ workspaces: [workspace], failures: [] })),
+    Layer.mock(HarnessReadinessCache, {
+      readiness: () => Effect.succeed(HarnessReadiness.make({ harnesses: [], checkedAtMillis: 0 })),
+    }),
+    inputDoubles,
+  ).pipe(Layer.provideMerge(ReadinessInputs.layer));
+
+const readinessLayer = (settings: ReadonlyArray<ContributionSettingRow>) =>
+  machineReadinessLayer.pipe(Layer.provideMerge(readinessDoubles(settings)));
+
+const readyNeedsWith = (settings: ReadonlyArray<ContributionSettingRow>) =>
+  MachineReadinessSource.pipe(
+    Effect.flatMap((source) => source.current),
+    Effect.map(({ readyNeeds }) => readyNeeds),
+    Effect.provide(readinessLayer(settings)),
   );
-};
-
-const readinessSource = (input: Parameters<typeof readinessLayer>[0]) =>
-  MachineReadinessSource.pipe(Effect.provide(readinessLayer(input)));
-
-const readyNeedsWith = Effect.fn("MachineReadinessTest.readyNeedsWith")(function* (
-  settings: ReadonlyArray<ContributionSettingRow>,
-) {
-  const connections = yield* Ref.make(yield* connectionsWith("NotReady"));
-  const plugins = yield* Ref.make<ReadonlyArray<PluginContribution>>(yield* pluginContributions());
-  const source = yield* readinessSource({ settings, connections, plugins });
-  return (yield* source.current).readyNeeds;
-});
 
 describe("MachineReadinessSource", () => {
   it.effect("reports ready Connections and contributions that satisfy a need", () =>
@@ -204,16 +221,15 @@ describe("MachineReadinessSource", () => {
 
   it.effect("reads Plugin contributions again when a Connection's readiness changes", () =>
     Effect.gen(function* () {
-      const connections = yield* Ref.make(yield* connectionsWith("NotReady"));
-      const plugins = yield* Ref.make<ReadonlyArray<PluginContribution>>(yield* pluginContributions());
-      const source = yield* readinessSource({ settings: [], connections, plugins });
+      const source = yield* MachineReadinessSource;
+      const inputs = yield* ReadinessInputs;
       const before = (yield* source.current).readyNeeds;
-      yield* Ref.set(plugins, [yield* linearServer(true)]);
-      yield* Ref.set(connections, yield* connectionsWith("Ready"));
+      yield* Ref.set(inputs.plugins, [yield* linearServer(true)]);
+      yield* Ref.set(inputs.connections, yield* connectionsWith("Ready"));
       const after = (yield* source.current).readyNeeds;
 
       assert.isFalse(before.includes(NeedIdentity.make("plugin:linear/mcp/linear")));
       assert.isTrue(after.includes(NeedIdentity.make("plugin:linear/mcp/linear")));
-    }),
+    }).pipe(Effect.provide(readinessLayer([]))),
   );
 });

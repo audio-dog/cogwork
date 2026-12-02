@@ -360,7 +360,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     startedAtMillis,
     plan,
   }: AcceptedResult) {
-    const pullRequest = pullRequestBuildInput(run.branch);
+    const { sourceControl, worktrees, runBranch } = pullRequestBuildInput(run.branch);
     if ("elements" in output) {
       const completion = yield* fanOutCompletion(admission, run.id, output.elements);
       const { children } = completion.route;
@@ -386,9 +386,9 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
             output: element,
             attempt: run.id,
             createdAtMillis: startedAtMillis,
-            sourceControl: pullRequest.sourceControl,
-            worktrees: pullRequest.worktrees,
-            runBranch: pullRequest.runBranch,
+            sourceControl,
+            worktrees,
+            runBranch,
           }),
         { concurrency: 1 },
       ).pipe(
@@ -406,9 +406,9 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
         output,
         attempt: run.id,
         createdAtMillis: yield* Clock.currentTimeMillis,
-        sourceControl: pullRequest.sourceControl,
-        worktrees: pullRequest.worktrees,
-        runBranch: pullRequest.runBranch,
+        sourceControl,
+        worktrees,
+        runBranch,
       }),
     );
     if (Result.isFailure(actionPlanResult)) {

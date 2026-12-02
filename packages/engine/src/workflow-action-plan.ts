@@ -229,20 +229,23 @@ const targetWorkspace = (step: WorkflowActionPlanStep) =>
     Option.getOrNull,
   );
 
-const workspaceApp = (workspace: RegisteredWorkspace | undefined) =>
-  workspace?.config.sourceControl?.type ?? workspace?.config.issueTracker.type;
+const workspaceApp = ({ config }: RegisteredWorkspace) =>
+  config.sourceControl?.type ?? config.issueTracker.type;
+
+const sourceWorkspaceFor = (
+  target: { readonly workspace: string; readonly app: string },
+  workspaces: ReadonlyArray<RegisteredWorkspace>,
+) =>
+  Option.fromUndefinedOr(workspaces.find(({ config }) => config.id === target.workspace)).pipe(
+    Option.filter((workspace) => workspaceApp(workspace) === target.app),
+  );
 
 const sourceTargetWorkspace = (
   step: WorkflowActionPlanStep,
   workspaces: ReadonlyArray<RegisteredWorkspace>,
 ) =>
   Option.liftPredicate(step.target, isPullRequestTarget).pipe(
-    Option.map((target) => ({
-      target,
-      workspace: workspaces.find(({ config }) => config.id === target.workspace),
-    })),
-    Option.filter(({ target, workspace }) => workspaceApp(workspace) === target.app),
-    Option.flatMapNullishOr(({ workspace }) => workspace),
+    Option.flatMap((target) => sourceWorkspaceFor(target, workspaces)),
     Option.getOrNull,
   );
 

@@ -201,14 +201,14 @@ const namedPullRequestTarget = Effect.fn("WorkflowActionPlan.namedPullRequestTar
   );
 });
 
-const requirePresent = <A>(value: A | null, context: ActionContext) =>
-  Effect.fromNullishOr(value).pipe(Effect.mapError(() => invalidTarget(context.step)));
+const requireSourceWorkspace = (context: ActionContext) =>
+  Effect.fromNullishOr(context.sourceWorkspace).pipe(Effect.mapError(() => invalidTarget(context.step)));
 
-const requireSourceWorkspace = (context: ActionContext) => requirePresent(context.sourceWorkspace, context);
+const requireSourceControl = (context: ActionContext) =>
+  Effect.fromNullishOr(context.sourceControl).pipe(Effect.mapError(() => invalidTarget(context.step)));
 
-const requireSourceControl = (context: ActionContext) => requirePresent(context.sourceControl, context);
-
-const requireWorktrees = (context: ActionContext) => requirePresent(context.worktrees, context);
+const requireWorktrees = (context: ActionContext) =>
+  Effect.fromNullishOr(context.worktrees).pipe(Effect.mapError(() => invalidTarget(context.step)));
 
 const actionOrigin = (context: ActionContext) =>
   WorkflowActionOrigin.make({

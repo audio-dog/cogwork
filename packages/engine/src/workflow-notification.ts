@@ -45,18 +45,20 @@ const eventReducers = [
   },
 ] as const;
 
+const applyEvent = (
+  notifications: ReadonlyMap<WorkflowNotificationId, WorkflowNotification>,
+  { event }: { readonly event: AgUiEvent },
+) => {
+  if (event.type !== "CUSTOM") return notifications;
+  const reducer = eventReducers.find(({ name }) => name === event.name);
+  return reducer?.reduce(notifications, event) ?? notifications;
+};
+
 const notificationsIn = (recorder: Effect.Success<typeof RunRecorder>, run: RunRecord) =>
   recorder.replay(run).pipe(
     Stream.runCollect,
     Effect.map((activities) =>
-      activities.reduce<ReadonlyMap<WorkflowNotificationId, WorkflowNotification>>(
-        (notifications, { event }) =>
-          event.type === "CUSTOM"
-            ? (eventReducers.find(({ name }) => name === event.name)?.reduce(notifications, event) ??
-              notifications)
-            : notifications,
-        new Map(),
-      ),
+      activities.reduce<ReadonlyMap<WorkflowNotificationId, WorkflowNotification>>(applyEvent, new Map()),
     ),
   );
 
