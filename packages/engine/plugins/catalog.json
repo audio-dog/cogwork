@@ -23,6 +23,12 @@
       "name": "Slack",
       "summary": "Slack tools through its hosted MCP server.",
       "bundle": "bundles/slack"
+    },
+    {
+      "pluginId": "notion",
+      "name": "Notion",
+      "summary": "Notion pages and data sources through its hosted MCP server.",
+      "bundle": "bundles/notion"
     }
   ]
 }

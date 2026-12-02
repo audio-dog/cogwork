@@ -99,6 +99,6 @@ layer(NodeServices.layer)((it) => {
             },
           ],
         );
-      }).pipe(Effect.provide(shippedCatalogLayer)),
+      }).pipe(Effect.provide(shippedCatalogLayer())),
   );
 });

@@ -1,0 +1,15 @@
+{
+  "endpoint": "https://mcp.notion.com/mcp",
+  "tools": {
+    "read": [
+      "notion-search",
+      "notion-fetch",
+      "notion-get-comments",
+      "notion-query-data-sources",
+      "notion-query-multiple-data-sources",
+      "notion-list-page-backlinks",
+      "notion-get-self",
+      "notion-get-users"
+    ]
+  }
+}

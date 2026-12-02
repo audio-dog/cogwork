@@ -1,0 +1,15 @@
+{
+  "pluginId": "notion",
+  "version": "1.0.0",
+  "provenance": "cogwork-0.0.1",
+  "authRecipe": null,
+  "requiredConnections": ["notion"],
+  "contributions": [
+    {
+      "kind": "mcp-server",
+      "localName": "notion",
+      "summary": "Notion's hosted MCP server.",
+      "file": "mcp/notion.json"
+    }
+  ]
+}
