@@ -1,0 +1,71 @@
+packages/engine/src/control-store-convergence.test.ts
+  s_f62c9deb146ab2::t_5e50865d7de94a 2-3,6,19,21,38
+packages/engine/src/control-store-fail-closed.test.ts
+  s_f62c9deb146ab2::t_5c6f2a3ce98880 2-3,6,16,18,20-26,30,92
+packages/engine/src/control-store-locking.test.ts
+  s_f62c9deb146ab2::t_aa442fc9a0d555 2-3,8,27,29,31,48-67,70,87,89-91,144,146,150
+configs/lint/areas/e-22.ts
+  s_31e3300c43925e::t_97694562cde672 8-12,14-23
+packages/engine/src/context-assembler-fixtures.ts
+  s_2c70700b0bace3::t_784affa4914b29 39-62,73,76-80
+packages/engine/src/control-store-boot.ts
+  s_2c70700b0bace3::t_6cc0a373d619a7 75-80,82,84-85,260-285,288
+packages/engine/src/control-store-creation.test.ts
+  s_d81d8beb8f70b1::t_3732d973335a64 53-55
+packages/engine/src/control-store-fixtures.ts
+  s_7bc985218eb7d7::t_06091d4fd43de9 27-32,35-37,53-55,73-79,87-89
+packages/engine/src/control-store-records.test.ts
+  s_d81d8beb8f70b1::t_cc5157b513c5af 25-27,132,178,260,282,324-327
+packages/engine/src/control-store-rename-shaped.test.ts
+  s_d81d8beb8f70b1::t_e937c1dd4c5dba 53-59
+packages/engine/src/control-store-rows.ts
+  s_31e3300c43925e::t_01f78f0ae4e183 22,24,162,165,171,183,252-258,260,292-295,297
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1ef54032ec0da590ce54eae278699852aa0daace",
+  "prompts": {},
+  "sessions": {
+    "s_2c70700b0bace3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d8cd19bc-f996-42cf-8d4e-d28731c644fb",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_31e3300c43925e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcf18aac-cdfa-4e74-910d-e8eb0894e23a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7bc985218eb7d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "228ad8fe-8c75-4cd2-aff2-148eb6d5d972",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d81d8beb8f70b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "211c8a6a-75ea-4422-9cbe-8ad8691e46bc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f62c9deb146ab2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "339b1974-39dd-4076-b030-b90a7e36f2c8",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
