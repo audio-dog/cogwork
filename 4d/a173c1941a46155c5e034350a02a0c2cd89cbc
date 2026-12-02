@@ -1,0 +1,21 @@
+packages/engine/docs/adr/0003-base-divergence-resolved-in-follow-up-by-merging-the-base.md
+  s_6bdb4e1d35f36b::t_03e319a89bda61 5-6
+packages/engine/docs/adr/0019-full-runs-act-on-github-with-the-connection-token.md
+  s_6bdb4e1d35f36b::t_fd6b493f81be79 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4da173c1941a46155c5e034350a02a0c2cd89cbc",
+  "prompts": {},
+  "sessions": {
+    "s_6bdb4e1d35f36b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6c8482f2-0784-471f-849c-9db8edc14ec0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
