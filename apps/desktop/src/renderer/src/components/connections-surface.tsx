@@ -67,8 +67,10 @@ import { type ComponentType, type FormEvent, type ReactNode, useId } from "react
 
 import {
   connectionAction,
+  connectionPersonLabel,
   connectionStatus,
   connectionSystemLabel,
+  loginPersonOf,
   pluginRequiring,
 } from "../features/connections-view";
 import { ConnectionEstablishmentDialog } from "./connection-establishment-form";
@@ -273,7 +275,36 @@ function ConnectionPlugin({ item }: { readonly item: ConnectionItem }) {
   );
 }
 
+function ConnectionAccount({ item }: { readonly item: ConnectionItem }) {
+  return <CardDescription className="truncate">{item.connection?.account ?? "No account"}</CardDescription>;
+}
+
+function NotionConnectionAccount({ item }: { readonly item: ConnectionItem }) {
+  const {
+    state: { notionLogin },
+  } = useConnections();
+  const person = loginPersonOf(item, notionLogin);
+  return (
+    <>
+      <ConnectionAccount item={item} />
+      {person ? (
+        <CardDescription className="truncate">Connected by {connectionPersonLabel(person)}</CardDescription>
+      ) : null}
+    </>
+  );
+}
+
+const connectionAccounts = {
+  github: ConnectionAccount,
+  linear: ConnectionAccount,
+  granola: ConnectionAccount,
+  slack: ConnectionAccount,
+  notion: NotionConnectionAccount,
+  "magic-patterns": ConnectionAccount,
+} satisfies Record<ConnectionSystem, typeof ConnectionAccount>;
+
 function ConnectionCard({ item }: { readonly item: ConnectionItem }) {
+  const Account = connectionAccounts[item.system];
   return (
     // Subgrid pins header, body, and footer to rows shared with every sibling card, so a Connection
     // that needs six Plugins does not shove its neighbour's footer up the page.
@@ -283,7 +314,7 @@ function ConnectionCard({ item }: { readonly item: ConnectionItem }) {
           <ConnectionSystemTile system={item.system} />
           <div className="flex min-w-0 flex-col">
             <CardTitle>{connectionSystemLabel(item.system)}</CardTitle>
-            <CardDescription className="truncate">{item.connection?.account ?? "No account"}</CardDescription>
+            <Account item={item} />
           </div>
         </div>
         <CardAction>

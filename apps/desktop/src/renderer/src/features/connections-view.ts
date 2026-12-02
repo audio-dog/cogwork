@@ -1,6 +1,8 @@
 import {
   type ConnectionItem,
+  type ConnectionLoginResult,
   type ConnectionOverview,
+  type ConnectionPerson,
   ConnectionReadiness,
   type ConnectionSystem,
 } from "@cogwork/contracts";
@@ -42,5 +44,16 @@ export const connectionAction = (item: ConnectionItem) => {
   if (ConnectionReadiness.guards.Ready(item.readiness)) return "none";
   return "re-connect";
 };
+
+const loggedInConnectionId = (item: ConnectionItem, login: ConnectionLoginResult) =>
+  login.overview.connections.find(({ system }) => system === item.system)?.connection?.id;
+
+export const loginPersonOf = (item: ConnectionItem, login: ConnectionLoginResult | null) => {
+  if (!login || !item.connection) return null;
+  return loggedInConnectionId(item, login) === item.connection.id ? login.person : null;
+};
+
+export const connectionPersonLabel = ({ name, email }: ConnectionPerson) =>
+  email ? `${name} <${email}>` : name;
 
 export { pluginRequiringConnection as pluginRequiring } from "@cogwork/contracts";
