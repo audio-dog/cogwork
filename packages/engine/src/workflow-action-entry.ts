@@ -86,7 +86,12 @@ export type ActionExecutor = (
 export const actionPhases = ["approval", "write", "notify", "terminal"] as const;
 export type ActionPhase = (typeof actionPhases)[number];
 
-export const engineToolNames = ["issue-search", "pull-request", "worktree-setup"] as const;
+export const engineToolNames = [
+  "issue-search",
+  "pull-request",
+  "worktree-setup",
+  "publish-pull-request",
+] as const;
 export type EngineToolName = (typeof engineToolNames)[number];
 
 export interface ActionEntry {
