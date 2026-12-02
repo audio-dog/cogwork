@@ -1,0 +1,45 @@
+packages/engine/src/workflow-action-plan.ts
+  s_0b283003ee6a67::t_0d6785bf6a4519 232-241,248
+packages/engine/src/workflow-actions-source-control.ts
+  s_e419f5450298f3::t_be678a2be3c34c 204-205,207-208,210-211
+packages/engine/src/workflow-attention.ts
+  s_0b283003ee6a67::t_0475d658005541 110-113,191-198
+packages/engine/src/workflow-machine-readiness.test.ts
+  s_1d2241633497db::t_6dfe2a53e89a97 16,143-161,167-171,173-188,190-191,193-198,224-225,227-228,233
+packages/engine/src/workflow-notification.ts
+  s_0b283003ee6a67::t_88b07cad524a38 48-56,61
+packages/engine/src/workflow-run-attempts.ts
+  s_e419f5450298f3::t_c9483286680843 363,389-391,409-411
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1154ee831c7c7a687fcb372850399727da6ed86a",
+  "prompts": {},
+  "sessions": {
+    "s_0b283003ee6a67": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "59e27398-d1e8-4b1a-a5e1-49147c38f61f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_1d2241633497db": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ad0351dfdf666b366",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e419f5450298f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e7dae6ff-f1a4-49ec-81fa-4079f534055a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
