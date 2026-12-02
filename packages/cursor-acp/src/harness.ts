@@ -265,39 +265,53 @@ export const interceptCursorTelemetry = (
   runPromise: CursorRunPromise,
 ): AcpJsonRpcStream => {
   const outbound = Semaphore.makeUnsafe(1);
+  const lockWriter = () => {
+    const writer = base.writable.getWriter();
+    return { writer, [Symbol.dispose]: () => writer.releaseLock() };
+  };
   const withWriter = <A>(run: (writer: WritableStreamDefaultWriter<AcpMessage>) => Promise<A>) =>
-    outbound.withPermit(
-      Effect.acquireUseRelease(
-        Effect.sync(() => base.writable.getWriter()),
-        (writer) => Effect.tryPromise({ try: () => run(writer), catch: transportError }),
-        (writer) => Effect.sync(() => writer.releaseLock()),
-      ),
+    Effect.sync(lockWriter).pipe(
+      Effect.acquireDisposable,
+      Effect.flatMap(({ writer }) => Effect.tryPromise({ try: () => run(writer), catch: transportError })),
+      Effect.scoped,
+      outbound.withPermit,
     );
   const runWithWriter = <A>(run: (writer: WritableStreamDefaultWriter<AcpMessage>) => Promise<A>) =>
     runPromise(withWriter(run));
+  const keepsMessage = (message: AcpMessage) => {
+    if (!("method" in message && "id" in message && swallowedCursorMethods.has(message.method))) {
+      return Effect.succeed(true);
+    }
+    return Effect.tryPromise({
+      try: () => runWithWriter((writer) => writer.write({ jsonrpc: "2.0", id: message.id, result: {} })),
+      catch: transportError,
+    }).pipe(Effect.ignore, Effect.as(false));
+  };
 
   return {
     readable: Stream.fromReadableStream({
       evaluate: () => base.readable,
       onError: transportError,
-    }).pipe(
-      Stream.filterEffect((message) => {
-        if (!("method" in message && "id" in message && swallowedCursorMethods.has(message.method))) {
-          return Effect.succeed(true);
-        }
-        return Effect.tryPromise({
-          try: () => runWithWriter((writer) => writer.write({ jsonrpc: "2.0", id: message.id, result: {} })),
-          catch: transportError,
-        }).pipe(Effect.ignore, Effect.as(false));
-      }),
-      Stream.toReadableStream(),
-    ),
+    }).pipe(Stream.filterEffect(keepsMessage), Stream.toReadableStream()),
     writable: new WritableStream<AcpMessage>({
       write: (message) => runWithWriter((writer) => writer.write(message)),
       close: () => runWithWriter((writer) => writer.close()),
       abort: (reason) => runWithWriter((writer) => writer.abort(reason)),
     }),
   };
+};
+
+const cursorSessionTransport = (
+  handle: Parameters<typeof spawnHandleToAcpTransport>[0],
+  runPromise: CursorRunPromise,
+) => {
+  const bytes = spawnHandleToAcpTransport(handle);
+  return {
+    kind: "stream",
+    stream: interceptCursorTelemetry(ndJsonStream(bytes.writable, bytes.readable), runPromise),
+    dispose: () => bytes.kill(),
+    stderrTail: bytes.stderrTail,
+  } satisfies AcpSessionTransport;
 };
 
 const openCursorTransport = (agentBin: string) =>
@@ -309,15 +323,7 @@ const openCursorTransport = (agentBin: string) =>
           cwd: ctx.cwd,
           signal: ctx.signal,
         })
-        .then((handle) => {
-          const bytes = spawnHandleToAcpTransport(handle);
-          return {
-            kind: "stream",
-            stream: interceptCursorTelemetry(ndJsonStream(bytes.writable, bytes.readable), runPromise),
-            dispose: () => bytes.kill(),
-            stderrTail: bytes.stderrTail,
-          };
-        });
+        .then((handle) => cursorSessionTransport(handle, runPromise));
     }),
   );
 
@@ -449,12 +455,11 @@ export const cursorRunner = (options: CursorRunnerOptions): Harness.HarnessRunne
     preflight: (input) =>
       resolveCursorModel(input).pipe(
         Effect.flatMap((model) =>
-          Effect.scoped(
-            openCursorTransport(agentBin).pipe(
-              Effect.flatMap((openTransport) => makeRunner(openTransport, model).preflight(input)),
-            ),
+          Effect.flatMap(openCursorTransport(agentBin), (openTransport) =>
+            makeRunner(openTransport, model).preflight(input),
           ),
         ),
+        Effect.scoped,
       ),
     run: (request) =>
       Stream.unwrap(

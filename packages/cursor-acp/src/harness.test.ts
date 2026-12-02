@@ -42,6 +42,11 @@ import {
 type TriageResult = Data.TaggedEnum<{ triage: { readonly role: string; readonly proposal: string } }>;
 const TriageResult = Data.taggedEnum<TriageResult>();
 
+const createSandbox = () => Effect.promise(() => localProcessSandbox({}).create({}));
+
+const sandboxCheckout = () =>
+  Effect.acquireRelease(createSandbox(), (sandbox) => Effect.promise(() => sandbox.destroy()));
+
 const grantedGhTokenSha256 = "ea77fda7312a3386923dc2fecea0db0469fc6e215d90d714dfa3009b2d090624";
 
 layer(harnessRunnerLayer)("cursorRunner", (it) => {
@@ -82,10 +87,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
     () =>
       withCursorEnvironment(
         Effect.gen(function* () {
-          const checkout = yield* Effect.acquireRelease(
-            Effect.promise(() => localProcessSandbox({}).create({})),
-            (sandbox) => Effect.promise(() => sandbox.destroy()),
-          );
+          const checkout = yield* sandboxCheckout();
           yield* Effect.promise(() => checkout.fs.write("AGENTS.md", "existing repo agents\n"));
           yield* Effect.promise(() => checkout.fs.write("CLAUDE.md", "existing repo claude\n"));
           const base = request(checkout.id);
@@ -170,10 +172,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
     () =>
       withCursorEnvironment(
         Effect.gen(function* () {
-          const checkout = yield* Effect.acquireRelease(
-            Effect.promise(() => localProcessSandbox({}).create({})),
-            (sandbox) => Effect.promise(() => sandbox.destroy()),
-          );
+          const checkout = yield* sandboxCheckout();
           const base = request(checkout.id);
           const granted = {
             ...base,
@@ -200,10 +199,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
     "refuses a stale model at dispatch",
     () =>
       Effect.gen(function* () {
-        const checkout = yield* Effect.acquireRelease(
-          Effect.promise(() => localProcessSandbox({}).create({})),
-          (sandbox) => Effect.promise(() => sandbox.destroy()),
-        );
+        const checkout = yield* sandboxCheckout();
         const base = request(checkout.id);
         const staleRequest = {
           ...base,
@@ -229,10 +225,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
     "streams a fresh ACP session, parsed structured result, and estimated terminal usage",
     () =>
       Effect.gen(function* () {
-        const checkout = yield* Effect.acquireRelease(
-          Effect.promise(() => localProcessSandbox({}).create({})),
-          (sandbox) => Effect.promise(() => sandbox.destroy()),
-        );
+        const checkout = yield* sandboxCheckout();
         const runner = cursorRunner({ name: cursorName, agentBin: `node ${fakeCursorAgent}` });
 
         const events = yield* Stream.runCollect(runner.run(request(checkout.id)));
@@ -265,16 +258,13 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
     "projects the persisted opaque handle through modelOptions.sessionId",
     () =>
       Effect.gen(function* () {
-        const checkout = yield* Effect.acquireRelease(
-          Effect.promise(() => localProcessSandbox({}).create({})),
-          (sandbox) => Effect.promise(() => sandbox.destroy()),
-        );
-        const resumeHandle = "persisted-cursor-session";
-        const resumedRequest = {
-          ...request(checkout.id),
-          session: resumedSessionId,
-        } satisfies Harness.HarnessRequest;
-        const resumedStore = { ...sessionStore, resumeHandle: () => Effect.succeed(resumeHandle) };
+        const checkout = yield* sandboxCheckout();
+        const base = request(checkout.id);
+        const resumedRequest = { ...base, session: resumedSessionId } satisfies Harness.HarnessRequest;
+        const resumedStore = {
+          ...sessionStore,
+          resumeHandle: () => Effect.succeed("persisted-cursor-session"),
+        };
         const runner = cursorRunner({ name: cursorName, agentBin: `node ${fakeCursorAgent}` });
 
         const events = yield* Stream.runCollect(
@@ -284,7 +274,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
           (event) => AgUiEvent.guards.CUSTOM(event) && event.name === "cursor.session-id",
         );
 
-        assert.deepStrictEqual(session?.value, { sessionId: resumeHandle });
+        assert.deepStrictEqual(session?.value, { sessionId: "persisted-cursor-session" });
         assert.deepNestedInclude(
           Array.from(events).find((event) => event.type === "RUN_STARTED"),
           { runId: "run-cursor-test", threadId: resumedSessionId },
@@ -297,10 +287,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
     "preserves metered ACP usage instead of estimating it",
     () =>
       Effect.gen(function* () {
-        const checkout = yield* Effect.acquireRelease(
-          Effect.promise(() => localProcessSandbox({}).create({})),
-          (sandbox) => Effect.promise(() => sandbox.destroy()),
-        );
+        const checkout = yield* sandboxCheckout();
         const runner = cursorRunner({
           name: cursorName,
           agentBin: `node ${fakeCursorAgent} --metered`,
@@ -322,10 +309,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
     "refuses a blocking Cursor extension without hanging the turn",
     () =>
       Effect.gen(function* () {
-        const checkout = yield* Effect.acquireRelease(
-          Effect.promise(() => localProcessSandbox({}).create({})),
-          (sandbox) => Effect.promise(() => sandbox.destroy()),
-        );
+        const checkout = yield* sandboxCheckout();
         const runner = cursorRunner({
           name: cursorName,
           agentBin: `node ${fakeCursorAgent} --blocking-extension`,
@@ -343,10 +327,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
     "allows a command Cursor asks permission for, because a headless Run has nobody to answer",
     () =>
       Effect.gen(function* () {
-        const checkout = yield* Effect.acquireRelease(
-          Effect.promise(() => localProcessSandbox({}).create({})),
-          (sandbox) => Effect.promise(() => sandbox.destroy()),
-        );
+        const checkout = yield* sandboxCheckout();
         const base = request(checkout.id);
         const fullRequest = {
           ...base,
@@ -380,14 +361,9 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
     "exposes a new handle when ACP silently falls back after rejected load",
     () =>
       Effect.gen(function* () {
-        const checkout = yield* Effect.acquireRelease(
-          Effect.promise(() => localProcessSandbox({}).create({})),
-          (sandbox) => Effect.promise(() => sandbox.destroy()),
-        );
-        const resumedRequest = {
-          ...request(checkout.id),
-          session: resumedSessionId,
-        } satisfies Harness.HarnessRequest;
+        const checkout = yield* sandboxCheckout();
+        const base = request(checkout.id);
+        const resumedRequest = { ...base, session: resumedSessionId } satisfies Harness.HarnessRequest;
         const resumedStore = {
           ...sessionStore,
           resumeHandle: () => Effect.succeed("missing-cursor-session"),
@@ -413,10 +389,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
     "surfaces post-launch transport failures through the Harness runner",
     () =>
       Effect.gen(function* () {
-        const checkout = yield* Effect.acquireRelease(
-          Effect.promise(() => localProcessSandbox({}).create({})),
-          (sandbox) => Effect.promise(() => sandbox.destroy()),
-        );
+        const checkout = yield* sandboxCheckout();
         const runner = cursorRunner({ name: cursorName, agentBin: "missing-cursor-agent-151" });
 
         const error = yield* runner.run(request(checkout.id)).pipe(Stream.runDrain, Effect.flip);
