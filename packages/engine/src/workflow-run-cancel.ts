@@ -41,5 +41,5 @@ export const make = Effect.fn("WorkflowRun.makeCancel")(function* (
             ),
       ).pipe(Effect.catchCause((cause) => Effect.logError("cancelled Run could not be parked", { cause })));
 
-  return { settleInterrupted, parkCancelled } as const;
+  return { settleInterrupted, parkCancelled };
 });
