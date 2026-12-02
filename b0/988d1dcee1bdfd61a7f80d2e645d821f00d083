@@ -1,0 +1,37 @@
+docs/spec/customizable-workflows-interfaces.md
+  s_4fcd1f7d6f5e00::t_71c5d03e7e975a 139,143-144,156
+docs/spec/customizable-workflows-trigger-observation.md
+  s_4fcd1f7d6f5e00::t_433e566a2fc877 4,15
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_4fcd1f7d6f5e00::t_3388326f9ecd23 166-167,287-288,290,293,444,456,494-495,512,529-530
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_4fcd1f7d6f5e00::t_1d4b00fadc4eaa 166,208
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_4fcd1f7d6f5e00::t_85f07dd80e983c 5,36-40,48,76-77,151-200
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  s_4fcd1f7d6f5e00::t_8df2587f8f428f 401-411,414
+packages/engine/src/provider-trigger-source.ts
+  s_4fcd1f7d6f5e00::t_01e1a7a3ff6350 240,248-259,267,269-272,288,293-310,312-313,316,318-320,331-335,344-345,347,354,356-362
+packages/engine/src/tracker-trigger-source.ts
+  s_4fcd1f7d6f5e00::t_555155864074ab 154,373-374,406
+packages/engine/src/trigger-observation-admit.ts
+  s_4fcd1f7d6f5e00::t_6c9a6b5ebcbc25 169-174,180-183
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_4fcd1f7d6f5e00::t_9ca95e19c3e574 22-25,32,44,397-437
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b0988d1dcee1bdfd61a7f80d2e645d821f00d083",
+  "prompts": {},
+  "sessions": {
+    "s_4fcd1f7d6f5e00": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ad3a8138-9518-45e3-aaa6-02c993c7be16",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
