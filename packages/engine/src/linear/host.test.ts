@@ -1,7 +1,12 @@
 import {
   IssueTrackerError,
   IssueTrackerType,
+  LineageId,
+  RunId,
+  WorkflowActionOrigin,
+  WorkflowId,
   WorkItemId,
+  WorkItemKey,
   WorkspaceConfig,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -194,6 +199,41 @@ describe("Linear reads over several teams", () => {
     }).pipe(
       Effect.provide(
         Layer.mock(LinearClient, { observeLabelledIssues: (ref) => Effect.fail(teamNotFound(ref.team)) }),
+      ),
+    ),
+  );
+});
+
+describe("Linear workflow issue creation", () => {
+  it.effect("creates the issue in the team that owns the origin item", () =>
+    Effect.gen(function* () {
+      const artifact = yield* issueActionsOf(yield* LinearClient).createIssue(twoTeamWorkspace, {
+        title: "Follow-up",
+        body: "Follow-up body",
+        labels: [],
+        origin: WorkflowActionOrigin.make({
+          item: WorkItemKey.make("issue:colony:PLAT-3"),
+          workflow: WorkflowId.make("triage"),
+          attempt: RunId.make("run-1"),
+          writeKey: "issue:colony:PLAT-3:triage:1:0",
+          lineage: { root: LineageId.make("issue:colony:PLAT-3"), parent: null, hop: 0 },
+        }),
+      });
+
+      assert.strictEqual(artifact.issue, "PLAT-9");
+    }).pipe(
+      Effect.provide(
+        Layer.mock(LinearClient, {
+          findActionIssue: (ref) =>
+            Effect.succeed({
+              id: `${ref.team}-issue`,
+              identifier: `${ref.team}-9`,
+              url: `https://linear.app/acme/issue/${ref.team}-9`,
+              body: "",
+              labels: [],
+              stateType: "unstarted",
+            }),
+        }),
       ),
     ),
   );
