@@ -26,16 +26,13 @@ const nextCooldown = Effect.fn("Cooldown.next")(function* (
 ) {
   const step =
     current?.step ??
-    (yield* Schedule.toStep(backoff).pipe(
-      Effect.map(
-        (next) => (now: number) =>
-          next(now, undefined).pipe(
-            Pull.catchDone((duration) =>
-              Effect.succeed<readonly [Duration.Duration, Duration.Duration]>([duration, duration]),
-            ),
-            Effect.map(([, duration]) => duration),
-          ),
-      ),
+    (yield* Effect.map(
+      Schedule.toStep(backoff),
+      (next) => (now: number) =>
+        next(now, undefined).pipe(
+          Effect.map(([, duration]) => duration),
+          Pull.catchDone(Effect.succeed),
+        ),
     ));
   const fallback = yield* step(nowMillis);
   const duration = holdMillis === undefined ? fallback : Duration.millis(holdMillis);
@@ -44,6 +41,31 @@ const nextCooldown = Effect.fn("Cooldown.next")(function* (
 
 const activeAt = (cooldown: Cooldown | undefined, nowMillis: number) =>
   cooldown !== undefined && cooldown.untilMillis > nowMillis ? cooldown : null;
+
+type CooldownTransition = readonly [CooldownEntry, Map<string, Cooldown>];
+
+const transition = (
+  current: Map<string, Cooldown>,
+  scope: string,
+  nowMillis: number,
+  holdMillis: number | undefined,
+) => {
+  const active = activeAt(current.get(scope), nowMillis);
+  if (active) {
+    return Effect.succeed<CooldownTransition>([
+      { entered: false, retryAtMillis: active.untilMillis },
+      current,
+    ]);
+  }
+  return Effect.map(
+    nextCooldown(current.get(scope), nowMillis, holdMillis),
+    (cooldown) =>
+      [
+        { entered: true, retryAtMillis: cooldown.untilMillis },
+        new Map(current).set(scope, cooldown),
+      ] satisfies CooldownTransition,
+  );
+};
 
 const withoutScope = (cooldowns: Map<string, Cooldown>, scope: string) => {
   if (!cooldowns.has(scope)) return cooldowns;
@@ -62,20 +84,9 @@ export const make = Effect.gen(function* () {
 
   const enter = Effect.fn("Cooldown.enter")(function* (scope: string, holdMillis?: number) {
     const nowMillis = yield* Clock.currentTimeMillis;
-    return yield* SynchronizedRef.modifyEffect(cooldowns, (current) => {
-      const active = activeAt(current.get(scope), nowMillis);
-      if (active) {
-        const entry: CooldownEntry = { entered: false, retryAtMillis: active.untilMillis };
-        return Effect.succeed<readonly [CooldownEntry, Map<string, Cooldown>]>([entry, current]);
-      }
-      return Effect.map(nextCooldown(current.get(scope), nowMillis, holdMillis), (cooldown) => {
-        const entry: CooldownEntry = { entered: true, retryAtMillis: cooldown.untilMillis };
-        return [entry, new Map(current).set(scope, cooldown)] satisfies readonly [
-          CooldownEntry,
-          Map<string, Cooldown>,
-        ];
-      });
-    });
+    return yield* SynchronizedRef.modifyEffect(cooldowns, (current) =>
+      transition(current, scope, nowMillis, holdMillis),
+    );
   });
 
   const clear = (scope: string) =>

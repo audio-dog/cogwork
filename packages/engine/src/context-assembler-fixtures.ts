@@ -36,6 +36,30 @@ export const request: AssembleRequest = {
   contributions: [],
 };
 
+const copiedSource = (calls: ReadonlyArray<CopyCall>, target: string) => {
+  const copy = calls.findLast(({ dest }) => target === dest || target.startsWith(`${dest}/`));
+  return copy ? `${copy.source}${target.slice(copy.dest.length)}` : target;
+};
+
+const stubDirectoryEntries = (
+  files: Record<string, string>,
+  calls: ReadonlyArray<CopyCall>,
+  target: string,
+) => {
+  const resolved = copiedSource(calls, target);
+  const entries = Object.keys(files)
+    .filter((file) => file.startsWith(`${resolved}/`))
+    .map((file) => file.slice(resolved.length + 1));
+  const mountedEntries = calls
+    .filter(({ dest }) => dest.startsWith(`${target}/`))
+    .flatMap(({ source, dest }) =>
+      Object.keys(files)
+        .filter((file) => file.startsWith(`${source}/`))
+        .map((file) => `${dest.slice(target.length + 1)}/${file.slice(source.length + 1)}`),
+    );
+  return [...entries, ...mountedEntries];
+};
+
 export const stubFs = (
   files: Record<string, string>,
   copies: Ref.Ref<ReadonlyArray<CopyCall>>,
@@ -46,30 +70,14 @@ export const stubFs = (
       directories.includes(target) || Object.keys(files).some((file) => file.startsWith(`${target}/`)),
     ),
   readFile: (target) =>
-    Ref.get(copies).pipe(
-      Effect.map((calls) => {
-        const copy = calls.findLast(({ dest }) => target === dest || target.startsWith(`${dest}/`));
-        const resolved = copy ? `${copy.source}${target.slice(copy.dest.length)}` : target;
-        return files[resolved] ?? null;
-      }),
-    ),
+    Ref.get(copies).pipe(Effect.map((calls) => files[copiedSource(calls, target)] ?? null)),
   readDirectory: (target, options) =>
     Ref.get(copies).pipe(
-      Effect.map((calls) => {
-        const copy = calls.findLast(({ dest }) => target === dest || target.startsWith(`${dest}/`));
-        const resolved = copy ? `${copy.source}${target.slice(copy.dest.length)}` : target;
-        const entries = Object.keys(files)
-          .filter((file) => file.startsWith(`${resolved}/`))
-          .map((file) => file.slice(resolved.length + 1));
-        const mountedEntries = calls
-          .filter(({ dest }) => dest.startsWith(`${target}/`))
-          .flatMap(({ source, dest }) =>
-            Object.keys(files)
-              .filter((file) => file.startsWith(`${source}/`))
-              .map((file) => `${dest.slice(target.length + 1)}/${file.slice(source.length + 1)}`),
-          );
-        return [...entries, ...mountedEntries].filter((name) => options?.recursive || !name.includes("/"));
-      }),
+      Effect.map((calls) =>
+        stubDirectoryEntries(files, calls, target).filter(
+          (name) => options?.recursive || !name.includes("/"),
+        ),
+      ),
     ),
   writeFile: (target, content) =>
     writes ? Ref.update(writes, (calls) => [...calls, { target, content }]) : Effect.void,

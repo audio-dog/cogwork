@@ -41,6 +41,19 @@ const withCoordination = <A, E, R>(
   use: (coordination: Effect.Success<typeof makeControlStoreCoordination>) => Effect.Effect<A, E, R>,
 ) => Effect.flatMap(makeControlStoreCoordination, use).pipe(Effect.provide(bootControlStoreLayer(storePath)));
 
+const duplicateAndStaleClaims = Effect.fn("coordination-control-store.test.duplicateAndStaleClaims")(
+  function* (coordination: Effect.Success<typeof makeControlStoreCoordination>) {
+    yield* coordination.observe(item, "message:1", Cause.cases.Unknown.make({}));
+    const claim = yield* coordination.claim(item, { operation, lineage });
+    const duplicate = yield* Effect.result(coordination.claim(item, { operation, lineage }));
+    yield* coordination.release(item, claim);
+    yield* TestClock.setTime(1);
+    yield* coordination.claim(item, { operation, lineage });
+    const stale = yield* Effect.result(coordination.release(item, claim));
+    return { duplicate, stale };
+  },
+);
+
 layer(NodeServices.layer)((it) => {
   it.effect("coordinates tracker issues in the Control store", () =>
     Effect.gen(function* () {
@@ -102,9 +115,8 @@ layer(NodeServices.layer)((it) => {
           ),
           Effect.andThen(coordination.release(item, claim)),
           Effect.andThen(makeControlStoreTriggerObservationStore),
-          Effect.flatMap((store) =>
-            store.putAll([actedAdmission]).pipe(Effect.andThen(store.complete(actedAdmission, "acted"))),
-          ),
+          Effect.tap((store) => store.putAll([actedAdmission])),
+          Effect.flatMap((store) => store.complete(actedAdmission, "acted")),
           Effect.andThen(coordination.read(item)),
           Effect.tap((view) =>
             Effect.sync(() => {
@@ -154,31 +166,12 @@ layer(NodeServices.layer)((it) => {
       const path = yield* Path.Path;
       const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-coordination-" });
 
-      yield* withCoordination(path.join(directory, "control.db"), (coordination) =>
-        coordination.observe(item, "message:1", Cause.cases.Unknown.make({})).pipe(
-          Effect.andThen(coordination.claim(item, { operation, lineage })),
-          Effect.flatMap((claim) =>
-            Effect.result(coordination.claim(item, { operation, lineage })).pipe(
-              Effect.zipWith(
-                coordination
-                  .release(item, claim)
-                  .pipe(
-                    Effect.andThen(TestClock.setTime(1)),
-                    Effect.andThen(coordination.claim(item, { operation, lineage })),
-                    Effect.andThen(Effect.result(coordination.release(item, claim))),
-                  ),
-                (duplicate, stale) => [duplicate, stale] as const,
-              ),
-            ),
-          ),
-          Effect.tap(([duplicate, stale]) =>
-            Effect.sync(() => {
-              assert.isTrue(Result.isFailure(duplicate) && duplicate.failure.reason === "claim-held");
-              assert.isTrue(Result.isFailure(stale) && stale.failure.reason === "stale-claim");
-            }),
-          ),
-        ),
+      const { duplicate, stale } = yield* withCoordination(
+        path.join(directory, "control.db"),
+        duplicateAndStaleClaims,
       );
+      assert.isTrue(Result.isFailure(duplicate) && duplicate.failure.reason === "claim-held");
+      assert.isTrue(Result.isFailure(stale) && stale.failure.reason === "stale-claim");
     }),
   );
 

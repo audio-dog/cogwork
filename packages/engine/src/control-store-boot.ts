@@ -72,18 +72,18 @@ const databaseFileFailure = (operation: string) => (error: unknown) =>
     message: `Control store database ${operation} failed: ${messageOf(error)}`,
   });
 
+const openDatabase = (storePath: string) =>
+  Effect.try({
+    try: () => new DatabaseSync(storePath),
+    catch: databaseFileFailure("open"),
+  });
+
 const withDatabase = <A, E>(storePath: string, use: (database: DatabaseSync) => Effect.Effect<A, E>) =>
-  Effect.acquireUseRelease(
+  Effect.acquireUseRelease(openDatabase(storePath), use, (database) =>
     Effect.try({
-      try: () => new DatabaseSync(storePath),
-      catch: databaseFileFailure("open"),
+      try: () => database.close(),
+      catch: databaseFileFailure("close"),
     }),
-    use,
-    (database) =>
-      Effect.try({
-        try: () => database.close(),
-        catch: databaseFileFailure("close"),
-      }),
   );
 
 const withDatabaseFile = <A>(storePath: string, operation: string, run: (database: DatabaseSync) => A) =>
@@ -257,32 +257,35 @@ export const backupStoreForRenameDiffIfRequired = (storePath: string, required: 
   return backupRenameShapedStore(storePath);
 };
 
+const acquireSchemaPreflightLock = (storePath: string) =>
+  Effect.gen(function* () {
+    yield* prepareStoreDirectory(storePath);
+    const compromised = yield* Deferred.make<never, ControlStoreBootError>();
+    const release = yield* Effect.tryPromise({
+      try: () =>
+        lockfile.lock(storePath, {
+          ...schemaPreflightLockOptions,
+          onCompromised: (error) =>
+            Deferred.doneUnsafe(
+              compromised,
+              Effect.fail(
+                new ControlStoreBootError({
+                  message: `Control store schema lock was compromised: ${messageOf(error)}`,
+                }),
+              ),
+            ),
+        }),
+      catch: (error) =>
+        new ControlStoreBootError({
+          message: `Control store schema lock failed: ${messageOf(error)}`,
+        }),
+    });
+    return { compromised, release };
+  });
+
 export const withSchemaPreflightLock = <A, E, R>(storePath: string, effect: Effect.Effect<A, E, R>) =>
   Effect.acquireUseRelease(
-    Effect.gen(function* () {
-      yield* prepareStoreDirectory(storePath);
-      const compromised = yield* Deferred.make<never, ControlStoreBootError>();
-      const release = yield* Effect.tryPromise({
-        try: () =>
-          lockfile.lock(storePath, {
-            ...schemaPreflightLockOptions,
-            onCompromised: (error) =>
-              Deferred.doneUnsafe(
-                compromised,
-                Effect.fail(
-                  new ControlStoreBootError({
-                    message: `Control store schema lock was compromised: ${messageOf(error)}`,
-                  }),
-                ),
-              ),
-          }),
-        catch: (error) =>
-          new ControlStoreBootError({
-            message: `Control store schema lock failed: ${messageOf(error)}`,
-          }),
-      });
-      return { compromised, release };
-    }),
+    acquireSchemaPreflightLock(storePath),
     ({ compromised }) => Effect.raceFirst(effect, Deferred.await(compromised)),
     ({ release }) =>
       Effect.tryPromise({

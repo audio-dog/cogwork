@@ -116,10 +116,11 @@ export const readControlStore = Effect.fn("ControlStore.read")((storePath: strin
   Effect.flatMap(SqlClient.SqlClient, readPicture).pipe(
     Effect.provide(readOnlyControlStoreClientLayer(storePath)),
     Effect.scoped,
-    Effect.catchCause((cause) => {
-      if (Cause.hasInterruptsOnly(cause)) return Effect.interrupt;
-      return Effect.fail(storeFailure("read Control store")(Cause.squash(cause)));
-    }),
+    Effect.catchCause((cause) =>
+      Cause.hasInterruptsOnly(cause)
+        ? Effect.interrupt
+        : Effect.fail(storeFailure("read Control store")(Cause.squash(cause))),
+    ),
   ),
 );
 
@@ -420,7 +421,7 @@ const prepareSchemaFallback = Effect.fn("ControlStore.prepareSchemaFallback")(
           controlStoreSchemaStatements().pipe(
             Effect.as(false),
             Effect.catchTag("RenameShapedControlStoreDiff", () =>
-              prepareStoreForRenameBackup().pipe(Effect.as(true)),
+              Effect.as(prepareStoreForRenameBackup(), true),
             ),
             Effect.provide(controlStoreClientLayer(storePath, options)),
           ),
@@ -458,13 +459,12 @@ export const ControlStore = Context.Reference<ControlStoreService>(
   { defaultValue: () => unavailable("Control store did not boot") },
 );
 
-const recoverBootFailure = (cause: Cause.Cause<unknown>) => {
-  if (Cause.hasInterruptsOnly(cause)) return Effect.interrupt;
-  return Effect.andThen(
-    Effect.logError("control store boot failed", { cause: Cause.pretty(cause) }),
-    Effect.succeed(unavailable(bootFailureMessage(cause))),
-  );
-};
+const recoverBootFailure = (cause: Cause.Cause<unknown>) =>
+  Cause.hasInterruptsOnly(cause)
+    ? Effect.interrupt
+    : Effect.logError("control store boot failed", { cause: Cause.pretty(cause) }).pipe(
+        Effect.as(unavailable(bootFailureMessage(cause))),
+      );
 
 const bootControlStore = (storePath: string, preflightError: ControlStoreBootError | null) => {
   if (preflightError) return Effect.succeed(unavailable(preflightError.message));
@@ -475,11 +475,9 @@ const bootControlStore = (storePath: string, preflightError: ControlStoreBootErr
 
 export const bootControlStoreLayer = (storePath: string, options: ControlStoreClientOptions = {}) =>
   Layer.unwrap(
-    Effect.map(prepareSchemaFallback(storePath, options), (preflightError) => {
-      const client = controlStoreClientLayer(storePath, options);
-      return Layer.merge(
-        Layer.effect(ControlStore, bootControlStore(storePath, preflightError)).pipe(Layer.provide(client)),
-        client,
-      );
-    }),
+    Effect.map(prepareSchemaFallback(storePath, options), (preflightError) =>
+      Layer.effect(ControlStore, bootControlStore(storePath, preflightError)).pipe(
+        Layer.provideMerge(controlStoreClientLayer(storePath, options)),
+      ),
+    ),
   );

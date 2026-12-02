@@ -162,6 +162,11 @@ export const make = (config: ContextAssemblerConfig, fs: ContextFsService): Cont
     return trimmed.length > 0 ? trimmed : null;
   };
 
+  const instructionResource = (source: string, content: string | null) => {
+    const trimmed = trimmedContent(content);
+    return trimmed === null ? [] : [{ source, content: trimmed }];
+  };
+
   const readLayer = Effect.fn("ContextAssembler.readLayer")(function* (
     kind: InstructionLayerKind,
     source: string,
@@ -273,10 +278,9 @@ export const make = (config: ContextAssemblerConfig, fs: ContextFsService): Cont
       const resources = yield* Effect.forEach(
         names,
         (name) =>
-          Effect.map(fs.readFile(joinPath(packageDir, name)), (content) => {
-            const trimmed = trimmedContent(content);
-            return trimmed === null ? [] : [{ source: joinPath(packageDir, name), content: trimmed }];
-          }),
+          Effect.map(fs.readFile(joinPath(packageDir, name)), (content) =>
+            instructionResource(joinPath(packageDir, name), content),
+          ),
         { concurrency: 1 },
       );
       return resources.flat();

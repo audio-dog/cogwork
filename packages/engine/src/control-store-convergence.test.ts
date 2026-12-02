@@ -1,9 +1,7 @@
-import * as NodeServices from "@effect/platform-node/NodeServices";
-import { assert, layer } from "@effect/vitest";
+import { afterEach, assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
-import { afterEach, vi } from "vitest";
 
 import {
   ControlStoreLogProbe,
@@ -14,18 +12,9 @@ import {
   storeAt,
   temporaryStore,
   withStore,
+  pushSchemaMock,
+  pushSchemaMockLayer,
 } from "./control-store-fixtures";
-
-const pushSchemaMock = vi.hoisted(() => vi.fn<typeof import("drizzle-kit/payload/sqlite").pushSchema>());
-
-vi.mock("drizzle-kit/payload/sqlite", () =>
-  vi
-    .importActual<typeof import("drizzle-kit/payload/sqlite")>("drizzle-kit/payload/sqlite")
-    .then((actual) => {
-      pushSchemaMock.mockImplementation(actual.pushSchema);
-      return { ...actual, pushSchema: pushSchemaMock };
-    }),
-);
 
 const convergeStore = (storePath: string) => withStore(storePath, () => Effect.void);
 
@@ -40,9 +29,9 @@ const LoggedSchemaConvergence = Schema.Tuple([
   Schema.Struct({ changes: LoggedSchemaChanges }),
 ]);
 
-afterEach(() => pushSchemaMock.mockClear());
+afterEach(() => pushSchemaMock.mockReset());
 
-layer(NodeServices.layer)((it) => {
+layer(pushSchemaMockLayer)((it) => {
   it.layer(ControlStoreLogProbe.layer)((it) => {
     it.effect("adds a column and table while preserving workspace and Operation settings", () =>
       Effect.gen(function* () {

@@ -1,8 +1,6 @@
-import * as NodeServices from "@effect/platform-node/NodeServices";
-import { assert, layer } from "@effect/vitest";
+import { afterEach, assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
-import { afterEach, vi } from "vitest";
 
 import {
   controlStoreBackups,
@@ -11,22 +9,21 @@ import {
   schemaDiff,
   storeAt,
   temporaryStore,
+  pushSchemaMock,
+  pushSchemaMockLayer,
 } from "./control-store-fixtures";
 
-const pushSchemaMock = vi.hoisted(() => vi.fn<typeof import("drizzle-kit/payload/sqlite").pushSchema>());
+const defectiveSchemaDiff = {
+  get sqlStatements(): string[] {
+    throw new Error("unexpected preflight defect");
+  },
+  hints: [],
+  apply: () => Promise.resolve(),
+};
 
-vi.mock("drizzle-kit/payload/sqlite", () =>
-  vi
-    .importActual<typeof import("drizzle-kit/payload/sqlite")>("drizzle-kit/payload/sqlite")
-    .then((actual) => {
-      pushSchemaMock.mockImplementation(actual.pushSchema);
-      return { ...actual, pushSchema: pushSchemaMock };
-    }),
-);
+afterEach(() => pushSchemaMock.mockReset());
 
-afterEach(() => pushSchemaMock.mockClear());
-
-layer(NodeServices.layer)((it) => {
+layer(pushSchemaMockLayer)((it) => {
   it.effect("fails closed when the verification re-diff is not empty", () =>
     Effect.gen(function* () {
       const { storePath } = yield* temporaryStore();
@@ -88,13 +85,7 @@ layer(NodeServices.layer)((it) => {
         `CREATE TABLE extra_data (value TEXT NOT NULL);
          INSERT INTO extra_data VALUES ('kept');`,
       );
-      pushSchemaMock.mockResolvedValueOnce({
-        get sqlStatements(): string[] {
-          throw new Error("unexpected preflight defect");
-        },
-        hints: [],
-        apply: () => Promise.resolve(),
-      });
+      pushSchemaMock.mockResolvedValueOnce(defectiveSchemaDiff);
 
       const store = yield* storeAt(storePath);
       const backups = controlStoreBackups(yield* fs.readDirectory(dir));
