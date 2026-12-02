@@ -14,9 +14,10 @@ import {
   worktreeLayer,
   worktreePath,
 } from "./worktree-fixtures";
+import { branchName } from "./worktree-naming";
 
 const ready = Worktree.PullRequestReadiness.Ready({
-  headBranch: Worktree.branchName(item),
+  headBranch: branchName(item),
   baseBranch: "main",
 });
 
@@ -55,9 +56,9 @@ describe("Worktree.pullRequestReadiness", () => {
       Effect.provide(
         Layer.merge(
           worktreeLayer({
-            worktrees: [{ path: worktreePath(), branch: Worktree.branchName(item) }],
+            worktrees: [{ path: worktreePath(), branch: branchName(item) }],
             fetchFailure: lockedRefFailure,
-            remoteBranches: [Worktree.branchName(item)],
+            remoteBranches: [branchName(item)],
             divergenceByBase: { main: { ahead: 1, behind: 0 } },
           }),
           LogProbe.captureLayer,
@@ -79,14 +80,14 @@ describe("Worktree.pullRequestReadiness", () => {
           path: "/repo",
           remote: "origin",
           branch: "main",
-          head: { branch: Worktree.branchName(item) },
+          head: { branch: branchName(item) },
         },
       ]);
     }).pipe(
       Effect.provide(
         worktreeLayer({
           worktrees: [{ path: worktreePath(), branch: "another-branch" }],
-          remoteBranches: [Worktree.branchName(item)],
+          remoteBranches: [branchName(item)],
           divergenceByBase: { main: { ahead: 2, behind: 0 } },
         }),
       ),
@@ -125,19 +126,19 @@ describe("Worktree.pullRequestReadiness", () => {
           path: "/repo",
           remote: "origin",
           branch: "trunk",
-          head: { branch: Worktree.branchName(item) },
+          head: { branch: branchName(item) },
         },
       ]);
     }).pipe(
       Effect.provide(
         worktreeLayer({
-          worktrees: [{ path: worktreePath(), branch: Worktree.branchName(item) }],
+          worktrees: [{ path: worktreePath(), branch: branchName(item) }],
           fetchFailure: new GitError({
             command: "fetch origin",
             message: "cannot lock ref refs/remotes/origin/trunk",
             retryable: true,
           }),
-          remoteBranches: [Worktree.branchName(item)],
+          remoteBranches: [branchName(item)],
           divergenceByBase: {
             trunk: { ahead: 0, behind: 0 },
           },
@@ -167,7 +168,7 @@ describe("Worktree.pullRequestReadiness", () => {
             missingBranches: ["main"],
             retryable: true,
           }),
-          remoteBranches: [Worktree.branchName(item)],
+          remoteBranches: [branchName(item)],
         }),
       ),
     ),
@@ -190,8 +191,8 @@ describe("Worktree.pullRequestReadiness", () => {
     }).pipe(
       Effect.provide(
         worktreeLayer({
-          worktrees: [{ path: worktreePath(), branch: Worktree.branchName(item) }],
-          remoteBranches: [Worktree.branchName(item)],
+          worktrees: [{ path: worktreePath(), branch: branchName(item) }],
+          remoteBranches: [branchName(item)],
           divergenceByBase: {
             main: { ahead: 2, behind: 1 },
           },
@@ -206,7 +207,7 @@ describe("Worktree.pushBranch", () => {
     Effect.gen(function* () {
       const recorder = yield* WorktreeRecorder;
       const manager = yield* LayeredWorktree;
-      const headBranch = Worktree.branchName(item);
+      const headBranch = branchName(item);
 
       yield* manager.pushBranch(workspaceWith(), headBranch);
 
@@ -224,7 +225,7 @@ describe("Worktree.pushBranch", () => {
     Effect.gen(function* () {
       const recorder = yield* WorktreeRecorder;
       const manager = yield* LayeredWorktree;
-      const headBranch = Worktree.branchName(item);
+      const headBranch = branchName(item);
       const pushBranchIfAhead = manager.pushBranchIfAhead;
       if (!pushBranchIfAhead) return yield* Effect.die("push-if-ahead unavailable");
 
@@ -234,7 +235,7 @@ describe("Worktree.pushBranch", () => {
       assert.isEmpty(yield* Ref.get(recorder.pushedBranches));
     }).pipe(
       Effect.provide(
-        worktreeLayer({ remoteBranches: [Worktree.branchName(item)], divergence: { ahead: 0, behind: 0 } }),
+        worktreeLayer({ remoteBranches: [branchName(item)], divergence: { ahead: 0, behind: 0 } }),
       ),
     ),
   );
@@ -243,7 +244,7 @@ describe("Worktree.pushBranch", () => {
     Effect.gen(function* () {
       const recorder = yield* WorktreeRecorder;
       const manager = yield* LayeredWorktree;
-      const headBranch = Worktree.branchName(item);
+      const headBranch = branchName(item);
       const pushBranchIfAhead = manager.pushBranchIfAhead;
       if (!pushBranchIfAhead) return yield* Effect.die("push-if-ahead unavailable");
 
@@ -259,7 +260,7 @@ describe("Worktree.pushBranch", () => {
       ]);
     }).pipe(
       Effect.provide(
-        worktreeLayer({ remoteBranches: [Worktree.branchName(item)], divergence: { ahead: 1, behind: 0 } }),
+        worktreeLayer({ remoteBranches: [branchName(item)], divergence: { ahead: 1, behind: 0 } }),
       ),
     ),
   );

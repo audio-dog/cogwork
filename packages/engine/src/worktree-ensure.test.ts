@@ -22,6 +22,7 @@ import {
   worktreeLayer,
   worktreePath,
 } from "./worktree-fixtures";
+import { branchName } from "./worktree-naming";
 
 const interruptionGate = Latch.makeUnsafe();
 
@@ -144,7 +145,7 @@ describe("Worktree.ensure", () => {
         worktreeLayer(
           {},
           { [worktreePath()]: { mtimeMillis: 1 } },
-          { path: worktreePath(), branch: Worktree.branchName(item) },
+          { path: worktreePath(), branch: branchName(item) },
         ),
       ),
     ),
