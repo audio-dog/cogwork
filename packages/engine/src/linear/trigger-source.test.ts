@@ -62,21 +62,6 @@ const subscription = (entry: string, trigger: string, label = "needs-triage"): T
   catchUp: { since: 1_000 },
 });
 
-const issue = (number: number): ObservedRawIssue => ({
-  id: `issue-${number}`,
-  identifier: `ENG-${number}`,
-  title: `Issue ${number}`,
-  url: `https://linear.app/acme/issue/ENG-${number}`,
-  labels: ["needs-triage"],
-  assignees: ["owner"],
-  stateName: "In Progress",
-  stateType: "started",
-  openBlockerIds: [],
-  priority: "medium" as const,
-  updatedAtMillis: number + 3_000,
-  coordinationComments: [],
-});
-
 const labelledPage = (issues: ReadonlyArray<ObservedRawIssue>) => () =>
   Effect.succeed({
     issues: issues.map((listed) => ({ ...listed, blockerIds: listed.openBlockerIds })),
@@ -185,6 +170,21 @@ it.effect("reads Linear updates and keeps comment revisions distinct by label", 
     ),
   ),
 );
+
+const issue = (number: number) => ({
+  id: `issue-${number}`,
+  identifier: `ENG-${number}`,
+  title: `Issue ${number}`,
+  url: `https://linear.app/acme/issue/ENG-${number}`,
+  labels: ["needs-triage"],
+  assignees: ["owner"],
+  stateName: "In Progress",
+  stateType: "started",
+  openBlockerIds: [],
+  priority: "medium" as const,
+  updatedAtMillis: number + 3_000,
+  coordinationComments: [],
+});
 
 it.effect("matches open issues only, and a not-blocked filter only unblocked issues", () =>
   Effect.gen(function* () {

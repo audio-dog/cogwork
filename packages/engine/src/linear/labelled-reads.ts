@@ -79,6 +79,14 @@ export const labelledReadsOf = (client: LinearClientService) => {
     level: LabelledLevel,
     startedAtMillis: number,
   ) {
+    const pages = yield* readPass(target, scope, level.passAfter, rollingPagesPerPoll);
+    const passed = pages.flatMap(({ issues }) => issues);
+    const passAfter = pages.at(-1)?.after ?? null;
+    const readWholeSet = level.passAfter === null && passAfter === null;
+    if (readWholeSet) {
+      return { ...level, items: new Map(keyed(passed)), changedSinceMillis: startedAtMillis };
+    }
+
     const sinceMillis = level.changedSinceMillis - providerModifiedSinceGraceMillis;
     const changed = yield* client.issuesChangedSince(target, sinceMillis);
     const dependents = yield* blockedByChange(target, level, sinceMillis);
@@ -89,25 +97,19 @@ export const labelledReadsOf = (client: LinearClientService) => {
             target,
             dependents.map(({ id }) => id),
           );
-    const pages = yield* readPass(target, scope, level.passAfter, rollingPagesPerPoll);
 
     const fresh = [...changed, ...reread];
     const holds = holdsLabel(scope);
-    const rereadIds = new Set(reread.map(({ identifier }) => identifier));
-    const gone = new Set(
-      [
-        ...dependents.filter(({ identifier }) => !rereadIds.has(identifier)),
-        ...fresh.filter((issue) => !holds(issue)),
-      ].map(({ identifier }) => identifier),
-    );
-    const passed = pages.flatMap(({ issues }) => issues);
-    const updated = [...fresh.filter(holds), ...passed];
+    const gone = new Set(fresh.filter((issue) => !holds(issue)).map(({ identifier }) => identifier));
+    const held = fresh.filter(holds);
     const items = new Map([
-      ...[...level.items].filter(([identifier]) => !gone.has(identifier)),
-      ...keyed(updated),
+      ...[...level.items, ...keyed(passed)].filter(([identifier]) => !gone.has(identifier)),
+      ...keyed(held),
     ]);
-    const passSeen = new Set([...level.passSeen, ...updated.map(({ identifier }) => identifier)]);
-    const passAfter = pages.at(-1)?.after ?? null;
+    const passSeen = new Set([
+      ...level.passSeen,
+      ...[...passed, ...held].map(({ identifier }) => identifier),
+    ]);
     const passComplete = passAfter === null;
     return {
       items: passComplete ? new Map([...items].filter(([identifier]) => passSeen.has(identifier))) : items,
@@ -117,19 +119,24 @@ export const labelledReadsOf = (client: LinearClientService) => {
     } satisfies LabelledLevel;
   });
 
+  const restartPass = (key: string, level: LabelledLevel) =>
+    Effect.sync(() => levels.set(key, { ...level, passAfter: null, passSeen: new Set() }));
+
   return Effect.fn("linear.readLabelled")(function* (
     workspace: WorkspaceId,
     target: LinearTeamRef,
     scope: LabelScope,
   ) {
     const assignees = scope.assigneeIds?.join("\n") ?? "any";
-    const key = [workspace, target.team, scope.label, assignees].join("\u0000");
+    const key = [workspace, target.account.key, target.team, scope.label, assignees].join("\u0000");
     const startedAtMillis = yield* Clock.currentTimeMillis;
     const known = levels.get(key);
     const level =
       known === undefined
         ? yield* seed(target, scope, startedAtMillis)
-        : yield* advance(target, scope, known, startedAtMillis);
+        : yield* advance(target, scope, known, startedAtMillis).pipe(
+            Effect.tapError(() => restartPass(key, known)),
+          );
     levels.set(key, level);
     return [...level.items.values()];
   });

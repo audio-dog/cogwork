@@ -302,11 +302,15 @@ const quietPollRequests = (count: number) => {
 };
 
 describe("Linear labelled reads", () => {
-  it.effect("makes the same number of requests on a quiet poll at 1,000 and at 10,000 labelled issues", () =>
-    Effect.map(
-      Effect.all([quietPollRequests(1_000), quietPollRequests(10_000)], { concurrency: 1 }),
-      (counts) => assert.deepStrictEqual(counts, [9, 9]),
-    ),
+  it.effect(
+    "makes one request on a quiet poll of a one-page team, and the same number at 1,000 and 10,000 issues",
+    () =>
+      Effect.map(
+        Effect.all([quietPollRequests(100), quietPollRequests(1_000), quietPollRequests(10_000)], {
+          concurrency: 1,
+        }),
+        (counts) => assert.deepStrictEqual(counts, [1, 9, 9]),
+      ),
   );
 
   it.effect("shows an issue in the next poll after its label is added", () => {
