@@ -1,0 +1,41 @@
+packages/engine/src/trigger-observation-admit.ts
+  s_b2a7e1944286dd::t_2aad78595a7efc 14,78,81,86,124,130
+packages/engine/src/trigger-observation-condition-state.test.ts
+  s_b2a7e1944286dd::t_36e165d1047b8f 1,17-18,20-21,23,43,48-51,67,74-82,99,115,117,119-120,122,124,128-129,135-167
+packages/engine/src/trigger-observation-condition-state.ts
+  s_b2a7e1944286dd::t_01e64da79009e4 8,11,28-65,71-72,75-78,81-89,92-98,101-117,120
+packages/engine/src/trigger-observation-eligible-filters.test.ts
+  s_b2a7e1944286dd::t_7bedf554cd8275 15,17-18,33,51,73,90-91,121
+packages/engine/src/trigger-observation-fixtures.ts
+  s_00775c181deaf4::t_cb03f0d455a140 19,165-189
+packages/engine/src/trigger-observation-waiting.test.ts
+  s_00775c181deaf4::t_17d3f7b216fab2 1,10,12-13,15,24,28-30,32,64
+packages/engine/src/trigger-observation.ts
+  s_b2a7e1944286dd::t_b65b9498e9ec2d 7,49-52
+packages/engine/src/workflow-run.ts
+  s_00775c181deaf4::t_cda168a5892c8c 392-401
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "81631a86fecf485f4ddf11c0b5b742da585e2fc9",
+  "prompts": {},
+  "sessions": {
+    "s_00775c181deaf4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-abb5422f77fce2bf4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b2a7e1944286dd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b7ee5d6-ce8a-479a-80c1-75bd3c76d609",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
