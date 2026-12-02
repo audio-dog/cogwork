@@ -25,7 +25,7 @@ describe("GitHub Trigger sources", () => {
     Effect.gen(function* () {
       yield* TestClock.setTime(120_000);
       const client = yield* GitHubClient;
-      const source = githubTrackerInstance(client, Effect.succeed(registryState));
+      const source = githubTrackerInstance(client, Effect.succeed({ ...registryState }));
       const collected = yield* source
         .observe([
           subscription("github.new-comment-from-person", "comment", [
@@ -77,7 +77,7 @@ describe("GitHub Trigger sources", () => {
     Effect.gen(function* () {
       yield* TestClock.setTime(1_000_000);
       const client = yield* GitHubClient;
-      const source = githubTrackerInstance(client, Effect.succeed(registryState));
+      const source = githubTrackerInstance(client, Effect.succeed({ ...registryState }));
       const wide = subscription(
         "github.new-comment-from-person",
         "wide-comment",
@@ -129,10 +129,10 @@ describe("GitHub Trigger sources", () => {
     Effect.gen(function* () {
       const client = yield* GitHubClient;
       const sources = [
-        githubTrackerInstance(client, Effect.succeed(botRegistryState)).observe([
+        githubTrackerInstance(client, Effect.succeed({ ...botRegistryState })).observe([
           subscription("github.new-comment-from-person", "comment", [{ id: "label", value: "needs-triage" }]),
         ]),
-        githubPullRequestTriggerSourceOf(client, Effect.succeed(botRegistryState)).observe([
+        githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...botRegistryState })).observe([
           subscription("github.new-review-comment-from-person", "review"),
         ]),
       ];
