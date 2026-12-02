@@ -21,7 +21,6 @@ import { GitHubClient, type RawIssueComment } from "./client";
 import { wireCodec } from "./markers";
 import { layer } from "./provider";
 
-const actor = "cogwork-bot";
 const reviewer = "maintainer";
 const summary = "Pushed the review fixes.";
 
@@ -84,12 +83,18 @@ class GitHubWriteProbe extends Context.Service<
 const clientLayer = Layer.unwrap(
   Effect.map(GitHubWriteProbe, ({ comments, requested, closed }) =>
     Layer.mock(GitHubClient, {
-      authenticatedLogin: () => Effect.succeed(actor),
+      authenticatedLogin: () => Effect.succeed("cogwork-bot"),
       listAllComments: () => Ref.get(comments),
       createComment: (_target, _number, body) =>
         Ref.update(comments, (current) => [
           ...current,
-          { id: current.length, authorLogin: actor, authorAssociation: "OWNER", body, createdAtMillis: 0 },
+          {
+            id: current.length,
+            authorLogin: "cogwork-bot",
+            authorAssociation: "OWNER",
+            body,
+            createdAtMillis: 0,
+          },
         ]),
       listRequestedReviewers: () => Ref.get(requested),
       requestReview: (_target, _number, login) => Ref.update(requested, (current) => [...current, login]),

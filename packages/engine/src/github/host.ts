@@ -38,24 +38,26 @@ export interface GitHubTarget extends GitHubRepoRef {
   readonly priority: GitHubPrioritySource | null;
 }
 
-export const repoTargetFor = (workspace: WorkspaceIssueTrackerBinding, connection: ConnectionBindingId) => {
-  if (!workspace.repository) return null;
-  const repo = repoRefFromRepository(workspace.repository);
-  if (!repo) return null;
-  const target: GitHubRepoRef = connection === "unbound" ? repo : { ...repo, connectionId: connection };
-  return target;
-};
+const repoTarget = (workspace: WorkspaceIssueTrackerBinding, connection: ConnectionBindingId) =>
+  Option.fromNullishOr(workspace.repository).pipe(
+    Option.flatMapNullishOr(repoRefFromRepository),
+    Option.map((repo): GitHubRepoRef =>
+      connection === "unbound" ? repo : { ...repo, connectionId: connection },
+    ),
+  );
+
+export const repoTargetFor = (workspace: WorkspaceIssueTrackerBinding, connection: ConnectionBindingId) =>
+  Option.getOrNull(repoTarget(workspace, connection));
 
 export const targetFor = (workspace: WorkspaceIssueTrackerBinding) => {
   const source = workspace.config.issueTracker;
-  if (source.type !== "github") return null;
-  const repo = repoTargetFor(workspace, source.connectionId);
-  if (!repo) return null;
-  return {
-    ...repo,
-    priority: source.priority ?? null,
-  } satisfies GitHubTarget;
+  if (source.type !== "github") return Option.none<GitHubTarget>();
+  return repoTarget(workspace, source.connectionId).pipe(
+    Option.map((repo): GitHubTarget => ({ ...repo, priority: source.priority ?? null })),
+  );
 };
+
+const sinceQuery = (since: number) => (since > 0 ? { since } : {});
 
 const decodeItemId = Schema.decodeUnknownEffect(WorkItemId);
 const personAssociations = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
@@ -109,14 +111,25 @@ const ambiguousWriteNotConfirmed = (writeKey: string) =>
     message: `GitHub write ${writeKey} may have committed but was not confirmed by read-back`,
   });
 
+const defaultPriorities = (
+  target: GitHubTarget,
+  field: GitHubPrioritySource["field"],
+  error: IssueTrackerError,
+) =>
+  Effect.logWarning("priority issue field read failed; defaulting every item to medium", {
+    owner: target.owner,
+    name: target.name,
+    field,
+    message: error.message,
+  }).pipe(Effect.as(new Map<number, Priority>()));
+
 const issuePriorities = Effect.fn("github.issuePriorities")(function* (
   client: GitHubClientService,
   target: GitHubTarget,
   issues: ReadonlyArray<RawIssue>,
 ) {
-  const fallback = new Map<number, Priority>();
   const source = target.priority;
-  if (!source) return fallback;
+  if (!source) return new Map<number, Priority>();
   return yield* client.listPriorityFields(target).pipe(
     Effect.filterOrFail(
       (fields) => fields.some((field) => field.id === source.field),
@@ -141,14 +154,7 @@ const issuePriorities = Effect.fn("github.issuePriorities")(function* (
           ]),
         ),
     ),
-    Effect.catchTag("IssueTrackerError", (error) =>
-      Effect.logWarning("priority issue field read failed; defaulting every item to medium", {
-        owner: target.owner,
-        name: target.name,
-        field: source.field,
-        message: error.message,
-      }).pipe(Effect.as(fallback)),
-    ),
+    Effect.catchTag("IssueTrackerError", (error) => defaultPriorities(target, source.field, error)),
   );
 });
 
@@ -158,8 +164,8 @@ export const issueReadsOf = (client: GitHubClientService) => {
     id: WorkItemId,
   ) {
     const target = targetFor(workspace);
-    if (!target) return yield* notGitHub(workspace);
-    return { target, number: yield* issueNumberOf(id) };
+    if (Option.isNone(target)) return yield* notGitHub(workspace);
+    return { target: target.value, number: yield* issueNumberOf(id) };
   });
   const listedItems = Effect.fn("github.listedItems")(function* (
     target: GitHubTarget,
@@ -191,10 +197,10 @@ export const issueReadsOf = (client: GitHubClientService) => {
     query: { readonly since?: number; readonly label?: string },
   ) {
     const target = targetFor(workspace);
-    if (!target) return [];
-    const issues = yield* client.listIssues(target, { state: "open", ...query });
+    if (Option.isNone(target)) return [];
+    const issues = yield* client.listIssues(target.value, { state: "open", ...query });
     return yield* listedItems(
-      target,
+      target.value,
       issues.filter((issue) => !issue.isPullRequest),
     );
   });
@@ -213,11 +219,7 @@ export const issueReadsOf = (client: GitHubClientService) => {
     openItemsChangedSince: (
       workspace: WorkspaceIssueTrackerBinding,
       sinceMillisFor: (target: string) => number,
-    ) =>
-      triggerRead(workspace, (repository) => {
-        const since = sinceMillisFor(repository);
-        return since > 0 ? { since } : {};
-      }),
+    ) => triggerRead(workspace, (repository) => sinceQuery(sinceMillisFor(repository))),
     openItemsWithLabel: (workspace: WorkspaceIssueTrackerBinding, label: string) =>
       triggerRead(workspace, () => ({ label })),
     readItem: Effect.fn("github.readItem")(function* (
@@ -284,8 +286,8 @@ export const issueReadsOf = (client: GitHubClientService) => {
     }),
     listLabels: Effect.fn("github.listLabels")(function* (workspace: WorkspaceIssueTrackerBinding) {
       const target = targetFor(workspace);
-      if (!target) return [];
-      return yield* client.listLabels(target);
+      if (Option.isNone(target)) return [];
+      return yield* client.listLabels(target.value);
     }),
     assignees: Effect.fn("github.assignees")(function* (
       workspace: WorkspaceIssueTrackerBinding,
@@ -303,8 +305,8 @@ export const issueActionsOf = (client: GitHubClientService) => {
     workspace: WorkspaceIssueTrackerBinding,
   ) {
     const resolved = targetFor(workspace);
-    if (!resolved) return yield* notGitHub(workspace);
-    return resolved;
+    if (Option.isNone(resolved)) return yield* notGitHub(workspace);
+    return resolved.value;
   });
   const artifact = Effect.fn("github.workflowActionArtifact")(function* (
     workspace: WorkspaceIssueTrackerBinding,

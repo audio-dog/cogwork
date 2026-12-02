@@ -11,7 +11,7 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 
 import type { WorkspaceIssueTrackerBinding } from "../projector";
-import { GitHubClient, type RawIssue, type RawIssueComment } from "./client";
+import { GitHubClient, type GitHubClientService, type RawIssue, type RawIssueComment } from "./client";
 import { issueActionsOf, issueReadsOf } from "./host";
 import { wireCodec } from "./markers";
 
@@ -56,25 +56,24 @@ const issue = (labels: ReadonlyArray<string>): RawIssue => ({
   createdAtMillis: 0,
 });
 
+const clientWith = (implementation: Layer.PartialEffectful<GitHubClientService>) =>
+  GitHubClient.pipe(Effect.provide(Layer.mock(GitHubClient, implementation)));
+
 const trackerWith = Effect.fn("GitHubHostTest.trackerWith")(function* (
   initial: ReadonlyArray<string>,
   options: { readonly dropLabelWrites?: boolean } = {},
 ) {
   const labels = yield* Ref.make(initial);
   const comments = yield* Ref.make<ReadonlyArray<string>>([]);
-  const client = yield* GitHubClient.pipe(
-    Effect.provide(
-      Layer.mock(GitHubClient, {
-        readIssue: () => Effect.map(Ref.get(labels), issue),
-        addLabel: (_repo, _number, label) =>
-          options.dropLabelWrites ? Effect.void : Ref.update(labels, (current) => [...current, label]),
-        removeLabel: (_repo, _number, label) =>
-          Ref.update(labels, (current) => current.filter((candidate) => candidate !== label)),
-        createComment: (_repo, _number, body) =>
-          Ref.update(comments, (current) => [...current, body]).pipe(Effect.map(() => ({ id: 1 }))),
-      }),
-    ),
-  );
+  const client = yield* clientWith({
+    readIssue: () => Effect.map(Ref.get(labels), issue),
+    addLabel: (_repo, _number, label) =>
+      options.dropLabelWrites ? Effect.void : Ref.update(labels, (current) => [...current, label]),
+    removeLabel: (_repo, _number, label) =>
+      Ref.update(labels, (current) => current.filter((candidate) => candidate !== label)),
+    createComment: (_repo, _number, body) =>
+      Ref.update(comments, (current) => [...current, body]).pipe(Effect.map(() => ({ id: 1 }))),
+  });
   return { actions: issueActionsOf(client), labels, comments };
 });
 
@@ -112,32 +111,26 @@ describe("GitHub trigger prose", () => {
         authorLogin: string,
         authorAssociation: string,
         authorType: string,
+        body = "",
       ): RawIssueComment => ({
         id,
         authorLogin,
         authorAssociation,
         authorType,
-        body: "",
+        body,
         createdAtMillis: id,
       });
-      const client = yield* GitHubClient.pipe(
-        Effect.provide(
-          Layer.mock(GitHubClient, {
-            readIssue: () => Effect.succeed(issue([])),
-            listTriggerComments: () =>
-              Effect.succeed([
-                comment(1, "maintainer", "MEMBER", "User"),
-                comment(2, "dependabot[bot]", "MEMBER", "Bot"),
-                comment(3, "release-bot", "MEMBER", "User"),
-                comment(4, "stranger", "NONE", "User"),
-                {
-                  ...comment(5, "maintainer", "MEMBER", "User"),
-                  body: wireCodec.encode({ name: "agent-note", pairs: "" }),
-                },
-              ]),
-          }),
-        ),
-      );
+      const client = yield* clientWith({
+        readIssue: () => Effect.succeed(issue([])),
+        listTriggerComments: () =>
+          Effect.succeed([
+            comment(1, "maintainer", "MEMBER", "User"),
+            comment(2, "dependabot[bot]", "MEMBER", "Bot"),
+            comment(3, "release-bot", "MEMBER", "User"),
+            comment(4, "stranger", "NONE", "User"),
+            comment(5, "maintainer", "MEMBER", "User", wireCodec.encode({ name: "agent-note", pairs: "" })),
+          ]),
+      });
 
       const prose = yield* issueReadsOf(client).readTriggerProse(allowlistedWorkspace, issueId);
 
@@ -159,16 +152,12 @@ describe("GitHub issue listing", () => {
   it.effect("asks GitHub for open issues since a cursor, when observing, and by label", () =>
     Effect.gen(function* () {
       const queries: Array<unknown> = [];
-      const client = yield* GitHubClient.pipe(
-        Effect.provide(
-          Layer.mock(GitHubClient, {
-            listIssues: (_repo, query) => {
-              queries.push(query);
-              return Effect.succeed([issue([])]);
-            },
-          }),
-        ),
-      );
+      const client = yield* clientWith({
+        listIssues: (_repo, query) => {
+          queries.push(query);
+          return Effect.succeed([issue([])]);
+        },
+      });
       const reads = issueReadsOf(client);
 
       yield* reads.observe(workspace);
@@ -186,16 +175,12 @@ describe("GitHub issue listing", () => {
   it.effect("omits the lower bound when it lists issues changed since the epoch", () =>
     Effect.gen(function* () {
       const sentSince: Array<number | undefined> = [];
-      const client = yield* GitHubClient.pipe(
-        Effect.provide(
-          Layer.mock(GitHubClient, {
-            listIssues: (_repo, query) => {
-              sentSince.push(query?.since);
-              return Effect.succeed([]);
-            },
-          }),
-        ),
-      );
+      const client = yield* clientWith({
+        listIssues: (_repo, query) => {
+          sentSince.push(query?.since);
+          return Effect.succeed([]);
+        },
+      });
 
       yield* issueReadsOf(client).openItemsChangedSince(workspace, () => 0);
 
@@ -207,7 +192,7 @@ describe("GitHub issue listing", () => {
 describe("GitHub park notices", () => {
   it.effect("deletes only Cogwork's comments that carry a park notice marker", () =>
     Effect.gen(function* () {
-      const deleted: Array<number> = [];
+      const deleted = yield* Ref.make<ReadonlyArray<number>>([]);
       const comment = (id: number, body: string, authorLogin = "cogwork-bot"): RawIssueComment => ({
         id,
         authorLogin,
@@ -215,40 +200,33 @@ describe("GitHub park notices", () => {
         body,
         createdAtMillis: id,
       });
-      const client = yield* GitHubClient.pipe(
-        Effect.provide(
-          Layer.mock(GitHubClient, {
-            authenticatedLogin: () => Effect.succeed("cogwork-bot"),
-            listTriggerComments: () =>
-              Effect.succeed([
-                comment(
-                  1,
-                  "Cogwork stopped work.\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A1000 -->",
-                ),
-                comment(
-                  2,
-                  "Plan posted.\n\n<!-- cogwork:write key=issue%3Agh%3A%25237%3Aimplement%3A1%3A0 -->",
-                ),
-                comment(3, "<!-- cogwork:agent-note --> park: noted"),
-                comment(4, "Please park this one."),
-                comment(
-                  5,
-                  "Cogwork stopped work.\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A2000 -->",
-                ),
-                comment(
-                  6,
-                  "Quoting it:\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A1000 -->",
-                  "maintainer",
-                ),
-              ]),
-            deleteComment: (_repo, commentId) => Effect.sync(() => deleted.push(commentId)),
-          }),
-        ),
-      );
+      const client = yield* clientWith({
+        authenticatedLogin: () => Effect.succeed("cogwork-bot"),
+        listTriggerComments: () =>
+          Effect.succeed([
+            comment(
+              1,
+              "Cogwork stopped work.\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A1000 -->",
+            ),
+            comment(2, "Plan posted.\n\n<!-- cogwork:write key=issue%3Agh%3A%25237%3Aimplement%3A1%3A0 -->"),
+            comment(3, "<!-- cogwork:agent-note --> park: noted"),
+            comment(4, "Please park this one."),
+            comment(
+              5,
+              "Cogwork stopped work.\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A2000 -->",
+            ),
+            comment(
+              6,
+              "Quoting it:\n\n<!-- cogwork:write key=park%3Aissue%3Agh%3A%25237%3A1000 -->",
+              "maintainer",
+            ),
+          ]),
+        deleteComment: (_repo, commentId) => Ref.update(deleted, (current) => [...current, commentId]),
+      });
 
       yield* issueActionsOf(client).deleteParkNotices(workspace, issueId);
 
-      assert.deepStrictEqual(deleted, [1, 5]);
+      assert.deepStrictEqual(yield* Ref.get(deleted), [1, 5]);
     }),
   );
 });
