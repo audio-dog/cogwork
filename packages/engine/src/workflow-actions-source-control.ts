@@ -10,6 +10,7 @@ import {
   WorkItemRef,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 
 import { IssueTrackerError } from "./issue-tracker";
@@ -39,15 +40,19 @@ type FrozenSourceControlTarget = Pick<RegisteredWorkspace, "repository"> & {
 
 const githubSourceControlType = SourceControlType.make("github");
 
-const sourceControlTargetFields = (target: FrozenSourceControlTarget) => {
-  const fields = {
+const sourceControlTargetFields = <const Fields extends object>(
+  target: FrozenSourceControlTarget,
+  fields: Fields,
+) => {
+  const shared = {
     workspace: target.config.id,
     app: target.app,
     issueTracker: target.config.issueTracker,
     repository: target.repository ?? null,
+    ...fields,
   };
   const sourceControl = target.config.sourceControl;
-  return sourceControl ? { ...fields, sourceControl } : fields;
+  return sourceControl ? { ...shared, sourceControl } : shared;
 };
 
 const frozenSourceControlTarget = Effect.fn("WorkflowActionPlan.frozenSourceControlTarget")(function* (
@@ -55,18 +60,18 @@ const frozenSourceControlTarget = Effect.fn("WorkflowActionPlan.frozenSourceCont
   selected: ReadonlyArray<RegisteredWorkspace>,
   workspaceId: string | undefined,
 ) {
-  if (workspaceId === "none") return null;
+  if (workspaceId === "none") return Option.none<FrozenSourceControlTarget>();
   if (workspaceId === undefined) return yield* decodeFailure(`Action ${entry.key} needs a Workspace`);
   const workspace = selected.find(({ config }) => config.id === workspaceId);
   const app = workspace?.config.sourceControl?.type ?? workspace?.config.issueTracker.type;
   if (entry.system !== "github" || app !== "github" || !workspace) {
     return yield* decodeFailure(`Workspace ${workspaceId} does not bind ${entry.system ?? "the action app"}`);
   }
-  return {
+  return Option.some<FrozenSourceControlTarget>({
     app: githubSourceControlType,
     config: workspace.config,
     repository: workspace.repository,
-  } satisfies FrozenSourceControlTarget;
+  });
 });
 
 const sourceControlTarget = (context: TargetContext) =>
@@ -75,8 +80,9 @@ const sourceControlTarget = (context: TargetContext) =>
 const newPullRequestTarget = Effect.fn("WorkflowActionPlan.newPullRequestTarget")(function* (
   context: TargetContext,
 ) {
-  const target = yield* sourceControlTarget(context);
-  if (target === null) return WorkflowActionTarget.cases.NoWorkspace.make({});
+  const frozen = yield* sourceControlTarget(context);
+  if (Option.isNone(frozen)) return WorkflowActionTarget.cases.NoWorkspace.make({});
+  const target = frozen.value;
   const item = context.admission.event.key;
   if (!Predicate.isTagged(item, "Issue") || item.workspace !== target.config.id) {
     return yield* decodeFailure("Open a pull request needs an Issue in the selected Workspace");
@@ -98,22 +104,22 @@ const newPullRequestTarget = Effect.fn("WorkflowActionPlan.newPullRequestTarget"
   if (PullRequestReadiness.$is("Declined")(readiness)) {
     return yield* WorkflowActionPlanDecodeError.make({ reason: "declined", message: readiness.reason });
   }
-  return WorkflowActionTarget.cases.NewPullRequest.make({
-    ...sourceControlTargetFields(target),
-    issue: item.id,
-  });
+  return WorkflowActionTarget.cases.NewPullRequest.make(
+    sourceControlTargetFields(target, { issue: item.id }),
+  );
 });
 
 const currentPullRequestTarget = Effect.fn("WorkflowActionPlan.currentPullRequestTarget")(function* (
   context: TargetContext,
 ) {
-  const target = yield* sourceControlTarget(context);
-  if (target === null) return WorkflowActionTarget.cases.NoWorkspace.make({});
+  const frozen = yield* sourceControlTarget(context);
+  if (Option.isNone(frozen)) return WorkflowActionTarget.cases.NoWorkspace.make({});
+  const target = frozen.value;
   const item = context.admission.event.key;
   if (!WorkItemRef.isAnyOf(["Issue", "PullRequest"])(item) || item.workspace !== target.config.id) {
     return yield* decodeFailure("The action cannot target this pull request in the selected Workspace");
   }
-  return WorkflowActionTarget.cases.CurrentPullRequest.make({ ...sourceControlTargetFields(target), item });
+  return WorkflowActionTarget.cases.CurrentPullRequest.make(sourceControlTargetFields(target, { item }));
 });
 
 interface DiffLineState {
@@ -122,23 +128,23 @@ interface DiffLineState {
   readonly lines: Set<number>;
 }
 
+const advanceDiffLine = (state: DiffLineState, line: string) => {
+  const hunk = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(line);
+  if (hunk) {
+    state.inHunk = true;
+    state.newLine = Number(hunk[1]);
+    return state;
+  }
+  if (!state.inHunk || line.startsWith("\\")) return state;
+  if (line.startsWith("-")) return state;
+  state.lines.add(state.newLine);
+  state.newLine += 1;
+  return state;
+};
+
 const diffNewSideLines = (patch: string) =>
-  patch.split("\n").reduce<DiffLineState>(
-    (state, line) => {
-      const hunk = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(line);
-      if (hunk) {
-        state.inHunk = true;
-        state.newLine = Number(hunk[1]);
-        return state;
-      }
-      if (!state.inHunk || line.startsWith("\\")) return state;
-      if (line.startsWith("-")) return state;
-      state.lines.add(state.newLine);
-      state.newLine += 1;
-      return state;
-    },
-    { inHunk: false, newLine: 0, lines: new Set() },
-  ).lines;
+  patch.split("\n").reduce<DiffLineState>(advanceDiffLine, { inHunk: false, newLine: 0, lines: new Set() })
+    .lines;
 
 const reviewCommentFailure = (comment: WorkflowReviewComment, pullRequest: PullRequestContext) => {
   const fileIsChanged = pullRequest.changedFiles.some(({ path }) => path === comment.path);
@@ -155,8 +161,9 @@ const namedPullRequestTarget = Effect.fn("WorkflowActionPlan.namedPullRequestTar
   context: TargetContext,
 ) {
   const { inputs, sourceControl, pullRequestSnapshots: snapshots } = context;
-  const target = yield* sourceControlTarget(context);
-  if (target === null) return WorkflowActionTarget.cases.NoWorkspace.make({});
+  const frozen = yield* sourceControlTarget(context);
+  if (Option.isNone(frozen)) return WorkflowActionTarget.cases.NoWorkspace.make({});
+  const target = frozen.value;
   const reference = Predicate.isString(inputs.pull_request) ? inputs.pull_request : "";
   const workspace = context.workspaces.find(({ config }) => config.id === target.config.id);
   if (!workspace) return yield* decodeFailure("The named pull request Workspace is unavailable");
@@ -183,28 +190,25 @@ const namedPullRequestTarget = Effect.fn("WorkflowActionPlan.namedPullRequestTar
   const comments = Array.isArray(inputs.review_comments) ? inputs.review_comments : [];
   const failure = comments.map((comment) => reviewCommentFailure(comment, pullRequest)).find(Boolean);
   if (failure) return yield* decodeFailure(failure);
-  return WorkflowActionTarget.cases.NamedPullRequest.make({
-    ...sourceControlTargetFields(target),
-    number: pullRequest.number,
-    url: pullRequest.url,
-    headBranch: pullRequest.headBranch,
-    baseBranch: pullRequest.baseBranch,
-    headSha: pullRequest.headSha,
-  });
+  return WorkflowActionTarget.cases.NamedPullRequest.make(
+    sourceControlTargetFields(target, {
+      number: pullRequest.number,
+      url: pullRequest.url,
+      headBranch: pullRequest.headBranch,
+      baseBranch: pullRequest.baseBranch,
+      headSha: pullRequest.headSha,
+    }),
+  );
 });
 
 const requireSourceWorkspace = (context: ActionContext) =>
-  context.sourceWorkspace === null
-    ? Effect.fail(invalidTarget(context.step))
-    : Effect.succeed(context.sourceWorkspace);
+  Effect.fromNullishOr(context.sourceWorkspace).pipe(Effect.mapError(() => invalidTarget(context.step)));
 
 const requireSourceControl = (context: ActionContext) =>
-  context.sourceControl === null
-    ? Effect.fail(invalidTarget(context.step))
-    : Effect.succeed(context.sourceControl);
+  Effect.fromNullishOr(context.sourceControl).pipe(Effect.mapError(() => invalidTarget(context.step)));
 
 const requireWorktrees = (context: ActionContext) =>
-  context.worktrees === null ? Effect.fail(invalidTarget(context.step)) : Effect.succeed(context.worktrees);
+  Effect.fromNullishOr(context.worktrees).pipe(Effect.mapError(() => invalidTarget(context.step)));
 
 const actionOrigin = (context: ActionContext) =>
   WorkflowActionOrigin.make({
@@ -267,8 +271,9 @@ const pushPullRequest = Effect.fn("WorkflowActionPlan.pushPullRequest")(function
   const pushed = yield* worktrees
     .pushBranchIfAhead(workspace, pullRequest.headBranch)
     .pipe(Effect.mapError((error) => worktreeError(error.message, error.retryable)));
-  if (!pushed) return null;
-  return yield* sourceControl.recordPullRequestPush(workspace, pullRequest, actionOrigin(context));
+  return pushed
+    ? yield* sourceControl.recordPullRequestPush(workspace, pullRequest, actionOrigin(context))
+    : null;
 });
 
 const commentPullRequest = Effect.fn("WorkflowActionPlan.commentPullRequest")(function* (

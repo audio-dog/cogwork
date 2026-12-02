@@ -110,6 +110,12 @@ const planRefusal = {
   declined: { status: "declined", result: (reason: string) => RefusedResult.PullRequestDeclined({ reason }) },
 } as const;
 
+const takeRefusal = (current: ReadonlyMap<string, PriorRefusal>, itemKey: string) => {
+  const prior = current.get(itemKey) ?? null;
+  if (prior === null) return [prior, current] as const;
+  return [prior, new Map(current).set(itemKey, { ...prior, resumableRun: null })] as const;
+};
+
 export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
   pullRequestBuildInput: PullRequestBuildInput,
 ) {
@@ -122,11 +128,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
   const previousRefusals = yield* Ref.make<ReadonlyMap<string, PriorRefusal>>(new Map());
 
   const takePriorRefusal = (itemKey: string) =>
-    Ref.modify(previousRefusals, (current) => {
-      const prior = current.get(itemKey) ?? null;
-      if (prior === null) return [prior, current];
-      return [prior, new Map(current).set(itemKey, { ...prior, resumableRun: null })];
-    });
+    Ref.modify(previousRefusals, (current) => takeRefusal(current, itemKey));
 
   const settleRun = (attempt: RunId | null, status: RunRecord["status"]) =>
     attempt === null
@@ -282,7 +284,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
 
   const declineLaunch = (claimed: Ref.Ref<ClaimState>, run: RunId, failure: HarnessError) =>
     settleClaimed(claimed, "declined").pipe(
-      Effect.andThen(
+      Effect.andThen(() =>
         Effect.logWarning("Harness launch precondition failed; the next poll checks again", {
           run,
           reason: failure.message,
@@ -315,7 +317,8 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     return yield* ClaimState.$match(yield* Ref.get(claimed), {
       Idle: () => Effect.failCause(cause),
       Claimed: (work) => failAttempt(admission, claimed, work, unexpectedFailureText(cause)),
-      Attempted: ({ status }) => settleClaimed(claimed, status).pipe(Effect.andThen(Effect.failCause(cause))),
+      Attempted: ({ status }) =>
+        settleClaimed(claimed, status).pipe(Effect.andThen(() => Effect.failCause(cause))),
     });
   });
 
@@ -366,24 +369,23 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     startedAtMillis,
     plan,
   }: AcceptedResult) {
+    const { sourceControl, worktrees, runBranch } = pullRequestBuildInput(run.branch);
     if ("elements" in output) {
       const completion = yield* fanOutCompletion(admission, run.id, output.elements);
       const { children } = completion.route;
       const acceptPlans = (plans: ReadonlyArray<WorkflowActionPlan>) =>
-        actionPlans
-          .createAll(plans)
-          .pipe(
-            Effect.andThen(
-              Effect.forEach(
-                children,
-                ({ admission: child }) =>
-                  coordination.observe(child.event.key, child.event.revision, child.event.cause),
-                { discard: true, concurrency: 1 },
-              ),
+        actionPlans.createAll(plans).pipe(
+          Effect.andThen(() =>
+            Effect.forEach(
+              children,
+              ({ admission: child }) =>
+                coordination.observe(child.event.key, child.event.revision, child.event.cause),
+              { discard: true, concurrency: 1 },
             ),
-            Effect.andThen(settleCompletion(admission, claimed, accepted, completion)),
-            Effect.andThen(followCompletion(admission, accepted, completion, run.id)),
-          );
+          ),
+          Effect.andThen(settleCompletion(admission, claimed, accepted, completion)),
+          Effect.andThen(followCompletion(admission, accepted, completion, run.id)),
+        );
       return yield* Effect.forEach(
         children,
         ({ admission: child, element }) =>
@@ -393,7 +395,9 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
             output: element,
             attempt: run.id,
             createdAtMillis: startedAtMillis,
-            ...pullRequestBuildInput(run.branch),
+            sourceControl,
+            worktrees,
+            runBranch,
           }),
         { concurrency: 1 },
       ).pipe(
@@ -411,7 +415,9 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
         output,
         attempt: run.id,
         createdAtMillis: yield* Clock.currentTimeMillis,
-        ...pullRequestBuildInput(run.branch),
+        sourceControl,
+        worktrees,
+        runBranch,
       }),
     );
     if (Result.isFailure(actionPlanResult)) {
