@@ -36,7 +36,10 @@ describe("useEngineStatus", () => {
         setEngineEnabled: (enabled) => (enabled ? started.promise : stopped.promise),
       } satisfies Partial<CogworkBridge>;
       Reflect.set(window, "cogwork", bridge);
-      const report = (status: EngineStatus) => [...listeners].map((listener) => listener(status));
+      const report = (status: EngineStatus) =>
+        listeners.forEach((listener) => {
+          listener(status);
+        });
       const container = document.createElement("div");
       const root = createRoot(container);
       yield* settle(() =>

@@ -488,7 +488,11 @@ export const makeTranscriptSource = () => {
   return (current: ActivityResult) => applyActivityResult(cell, current);
 };
 
-const pumpingOf = (atom: Atom.Writable<TranscriptResult, void>) => {
+const runTranscriptAtom = Atom.family((runId: RunId) =>
+  Atom.map(runActivityAtom(runId), makeTranscriptSource()),
+);
+
+const transcriptPumpOf = (atom: Atom.Writable<TranscriptResult, void>) => {
   const pump = makeTranscriptPump();
   const pumpCurrent = (get: Atom.AtomContext, current: TranscriptResult) =>
     pump(
@@ -499,15 +503,9 @@ const pumpingOf = (atom: Atom.Writable<TranscriptResult, void>) => {
   return Atom.make((get) => get.subscribe(atom, (current) => pumpCurrent(get, current), { immediate: true }));
 };
 
-const transcriptOf = (runId: RunId) => {
-  const atom = Atom.map(runActivityAtom(runId), makeTranscriptSource());
-  return { atom, pumping: pumpingOf(atom) };
-};
-
-const runTranscript = Atom.family(transcriptOf);
+const runTranscriptPumpAtom = Atom.family((runId: RunId) => transcriptPumpOf(runTranscriptAtom(runId)));
 
 export function useRunTranscript(runId: RunId) {
-  const { atom, pumping } = runTranscript(runId);
-  useAtomMount(pumping);
-  return useAtomValue(atom);
+  useAtomMount(runTranscriptPumpAtom(runId));
+  return useAtomValue(runTranscriptAtom(runId));
 }

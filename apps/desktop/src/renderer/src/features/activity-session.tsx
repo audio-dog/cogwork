@@ -507,7 +507,6 @@ export const ActivitySessionContext = createContext<ActivitySession | null>(null
 
 const watchActivitySession = (get: Atom.AtomContext) => {
   const cell = makeSessionCell();
-  const clock = Date.now;
   const publish: Publish = (next) => {
     if (next === cell.session) return;
     cell.session = next;
@@ -515,10 +514,10 @@ const watchActivitySession = (get: Atom.AtomContext) => {
   };
   const pull = () => get.set(daemonEventAtom, undefined);
   const resubscribe = () => get.refresh(daemonEventAtom);
-  get.subscribe(engineStatusAtom, (status) => recordEngineStatus(cell, publish, status, clock), {
+  get.subscribe(engineStatusAtom, (status) => recordEngineStatus(cell, publish, status, Date.now), {
     immediate: true,
   });
-  get.subscribe(daemonEventAtom, (result) => recordDaemonResult(cell, publish, result, clock), {
+  get.subscribe(daemonEventAtom, (result) => recordDaemonResult(cell, publish, result, Date.now), {
     immediate: true,
   });
   get.subscribe(daemonEventAtom, (current) => pumpDaemonResult(cell, current, pull, resubscribe), {

@@ -19,7 +19,9 @@ import { Spinner } from "@cogwork/ui/components/spinner";
 import { cn } from "@cogwork/ui/lib/utils";
 import { useAtom } from "@effect/atom-react";
 import { RiAlertLine, RiDeleteBinLine, RiGitRepositoryLine } from "@remixicon/react";
+import * as Equal from "effect/Equal";
 import * as Atom from "effect/reactivity/Atom";
+import * as Struct from "effect/Struct";
 import { useId } from "react";
 
 import { BoardResult, useBoard } from "../features/activity-session";
@@ -69,8 +71,14 @@ interface WorkspaceSettings {
 
 interface WorkspaceDraftEdits {
   readonly workspace: string;
-  readonly draft: WorkspaceRecordDraft;
+  readonly fields: Partial<WorkspaceRecordDraft>;
 }
+
+const fieldsChangedFrom = (draft: WorkspaceRecordDraft, against: WorkspaceRecordDraft) =>
+  Struct.pick(
+    draft,
+    Struct.keys(draft).filter((key) => !Equal.equals(draft[key], against[key])),
+  );
 
 const draftEditsAtom = Atom.family((_instance: string) => Atom.make<WorkspaceDraftEdits | null>(null));
 const pathRefusedAtom = Atom.family((_instance: string) => Atom.make(false));
@@ -112,15 +120,16 @@ function useWorkspaceSettings(workspaceId: string): WorkspaceSettings {
   const identity = workspace ? workspaceIdentity(workspace) : null;
   const recordWritable = workspace ? workspaceRecordWritable(workspace) : false;
   const editWorkspace = workspace ? `${workspaceKey(workspace)}:${workspace._tag}` : null;
-  const activeEdits = edits?.workspace === editWorkspace ? edits.draft : null;
+  const editedFields = edits?.workspace === editWorkspace ? edits.fields : {};
+  const edited = baseline ? { ...baseline, ...editedFields } : null;
+  const changes = edited && baseline ? changedFieldCount(edited, baseline) : 0;
+  const activeEdits = changes > 0 ? edited : null;
   const setDraft = (draft: WorkspaceRecordDraft | null) =>
-    setEdits(draft && editWorkspace ? { workspace: editWorkspace, draft } : null);
-
-  // The daemon has caught up, so the draft is no longer an edit.
-  if (activeEdits && baseline && changedFieldCount(activeEdits, baseline) === 0) {
-    setDraft(null);
-    setSubmitted({ update: false, rebind: false });
-  }
+    setEdits(
+      draft && baseline && editWorkspace
+        ? { workspace: editWorkspace, fields: fieldsChangedFrom(draft, baseline) }
+        : null,
+    );
   const draft = activeEdits ?? baseline;
   const connections = workspaceConnectionChoices(connectionOverview, [
     draft?.issueTrackerConnectionId ?? "unbound",
@@ -134,7 +143,7 @@ function useWorkspaceSettings(workspaceId: string): WorkspaceSettings {
     workspace,
     label: workspace ? workspaceStateLabel(workspace) : workspaceId,
     draft: draft ?? emptyDraft,
-    changes: draft && baseline ? changedFieldCount(draft, baseline) : 0,
+    changes,
     controlStore,
     connections,
     workspaceId: identity,

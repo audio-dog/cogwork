@@ -242,7 +242,7 @@ const defaultClient = (): AttentionClient => ({
 
 const actOn = <A,>(run: () => A) => Effect.promise(() => act(() => Promise.resolve(run())));
 
-const harnessFocusAtom = Atom.family((_instance: string) => Atom.make<string | null>("issue:acme:%23817"));
+const focusAtom = Atom.family((_instance: string) => Atom.make<string | null>("issue:acme:%23817"));
 
 const renderAttention = (value: {
   snapshot: AttentionSnapshot;
@@ -252,7 +252,7 @@ const renderAttention = (value: {
 }) =>
   Effect.gen(function* () {
     function Harness() {
-      const [focus, setFocus] = useAtom(harnessFocusAtom(useId()));
+      const [focus, setFocus] = useAtom(focusAtom(useId()));
       return (
         <AttentionClientProvider
           snapshot={value.snapshot}
