@@ -1,0 +1,21 @@
+packages/engine/src/provider-runner.test.ts
+  s_8750ba30455a45::t_52bddd805101df 74,99-106,125,128
+packages/engine/src/provider-trigger-source.ts
+  s_8750ba30455a45::t_56fdec0854dc70 278-284,288,293
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cd3be7678043bacf398e32d6747ca91fdb1f10c4",
+  "prompts": {},
+  "sessions": {
+    "s_8750ba30455a45": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "681de434-cfb0-465d-9b9f-ac9d41939471",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
