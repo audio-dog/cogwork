@@ -1,0 +1,21 @@
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_5477c6e565044a::t_1bb8f2c7007f3e 25,42,58,147,189,231,279,301,341
+packages/engine/src/github/trigger-source-polling.test.ts
+  s_5477c6e565044a::t_897402ed448499 20,31,76,118,130,153,168,191,238,247
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dcc4fb2f855153474409b0c2091428382f4e23b7",
+  "prompts": {},
+  "sessions": {
+    "s_5477c6e565044a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bac5d3d0-99d2-479f-804e-7339db19d80b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
