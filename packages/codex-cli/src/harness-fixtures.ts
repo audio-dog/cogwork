@@ -363,7 +363,7 @@ const runInRepository = (
 const authenticatedMcp = (secret: string): ReadonlyArray<Harness.ResolvedMcpSkill> => [
   {
     name: "linear.api",
-    endpoint: "https://mcp.linear.app/mcp/readonly",
+    endpoint: "http://127.0.0.1:4100/mcp",
     bearer: Redacted.make(secret),
   },
 ];

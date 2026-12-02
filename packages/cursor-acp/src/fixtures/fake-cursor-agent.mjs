@@ -31,6 +31,9 @@ const promptText = (prompt) =>
     .map((block) => block.text)
     .join("");
 
+const sha256OrNull = (value) =>
+  value === undefined ? null : createHash("sha256").update(value).digest("hex");
+
 const responseContent = (sessionParams, prompt) => {
   if (process.argv.includes("--malformed")) return "Disposition: ready-for-agent";
   if (!process.argv.includes("--observe")) return result;
@@ -40,7 +43,9 @@ const responseContent = (sessionParams, prompt) => {
     mcp: sessionParams.mcpServers.map((server) => ({
       name: server.name,
       url: server.url,
-      authenticated: server.headers.some((header) => header.name === "Authorization"),
+      authorizationSha256: sha256OrNull(
+        server.headers.find((header) => header.name === "Authorization")?.value,
+      ),
     })),
     cursorConfigDir: process.env.CURSOR_CONFIG_DIR ?? null,
     windowsEnvironment: {
@@ -60,10 +65,7 @@ const responseContent = (sessionParams, prompt) => {
       NODE_EXTRA_CA_CERTS: process.env.NODE_EXTRA_CA_CERTS ?? null,
     },
     hasCursorApiKey: process.env.CURSOR_API_KEY !== undefined,
-    ghTokenSha256:
-      process.env.GH_TOKEN === undefined
-        ? null
-        : createHash("sha256").update(process.env.GH_TOKEN).digest("hex"),
+    ghTokenSha256: sha256OrNull(process.env.GH_TOKEN),
   });
 };
 

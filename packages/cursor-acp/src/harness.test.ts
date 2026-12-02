@@ -43,6 +43,7 @@ type TriageResult = Data.TaggedEnum<{ triage: { readonly role: string; readonly 
 const TriageResult = Data.taggedEnum<TriageResult>();
 
 const grantedGhTokenSha256 = "ea77fda7312a3386923dc2fecea0db0469fc6e215d90d714dfa3009b2d090624";
+const gateBearerSha256 = "87fc04473be44ecc1ff3122b2025b713049fd4658b7d171012105817496246bc";
 
 layer(harnessRunnerLayer)("cursorRunner", (it) => {
   it("declares programmatic resume, Tools and Skills, and Cursor's lower runtime fidelity", () => {
@@ -78,7 +79,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
   );
 
   it.effect(
-    "uses host login and projects instructions without touching repo instruction files",
+    "uses host login, and projects instructions and each MCP server with its bearer without touching repo instruction files",
     () =>
       withCursorEnvironment(
         Effect.gen(function* () {
@@ -114,7 +115,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
                     identity: "local:user/mcp-server/linear",
                     name: "linear",
                     projectedName: "linear",
-                    endpoint: "https://mcp.example.test/readonly",
+                    endpoint: "http://127.0.0.1:4100/mcp",
                     authenticated: true,
                     unavailableReason: null,
                   }),
@@ -122,7 +123,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
                 structuredOutput: null,
               }),
             ),
-            mcpCredentials: new Map([["local:user/mcp-server/linear", Redacted.make("cursor-mcp-secret")]]),
+            mcpCredentials: new Map([["local:user/mcp-server/linear", Redacted.make("gate-test-token")]]),
           } satisfies Harness.HarnessRequest;
           const runner = cursorRunner({
             name: cursorName,
@@ -142,8 +143,8 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
           assert.deepStrictEqual(observation.mcp, [
             {
               name: "linear",
-              url: "https://mcp.example.test/readonly",
-              authenticated: true,
+              url: "http://127.0.0.1:4100/mcp",
+              authorizationSha256: gateBearerSha256,
             },
           ]);
           assert.strictEqual(observation.cursorConfigDir, cursorEnvironmentProbe.CURSOR_CONFIG_DIR);
@@ -151,7 +152,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
           assert.deepStrictEqual(observation.networkEnvironment, cursorNetworkEnvironmentProbe);
           assert.isFalse(observation.hasCursorApiKey);
           assert.isNull(observation.ghTokenSha256);
-          assert.notInclude(output, "cursor-mcp-secret");
+          assert.notInclude(output, "gate-test-token");
           assert.strictEqual(
             yield* Effect.promise(() => checkout.fs.read("AGENTS.md")),
             "existing repo agents\n",
