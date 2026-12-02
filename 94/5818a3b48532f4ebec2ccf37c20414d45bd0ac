@@ -1,0 +1,33 @@
+apps/desktop/src/main/ipc.ts
+  s_0b1dca0498188d::t_b0b7015eb04404 13,215-220,309-312,314,326-327,338-339
+apps/desktop/src/main/process-health.ts
+  s_0b1dca0498188d::t_f9d8c023344d10 39,79,85
+apps/desktop/src/main/quit.test.ts
+  s_0b1dca0498188d::t_92ac5b1789f01a 1
+apps/desktop/src/main/quit.ts
+  s_0b1dca0498188d::t_9747e7296c1b72 20,23-26
+apps/desktop/src/main/socket-probe.ts
+  s_0b1dca0498188d::t_50840dc15124c9 1,5-7
+apps/desktop/src/main/window-preferences.ts
+  s_0b1dca0498188d::t_bed0591ff577ec 1,42,46-50,54,56-58
+apps/desktop/src/main/window.ts
+  s_0b1dca0498188d::t_3f68084aaa5801 2-9,82-89,112,114,116,124-126
+configs/lint/areas/e-10.ts
+  s_0b1dca0498188d::t_4c16af80cd96fa 3-4,6-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "945818a3b48532f4ebec2ccf37c20414d45bd0ac",
+  "prompts": {},
+  "sessions": {
+    "s_0b1dca0498188d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7bc8df78-102d-42dc-a395-34d4a61a6b84",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
