@@ -1,0 +1,33 @@
+packages/engine/src/linear/client-issue-mapping.ts
+  s_1ca71a5338c032::t_74529f7235b990 32-35,55-56,58-61
+packages/engine/src/linear/client-queries.ts
+  s_1ca71a5338c032::t_dc5f3d4497dcb5 17,161-176
+packages/engine/src/linear/client.ts
+  s_1ca71a5338c032::t_3e65d0676e071e 93-96,302-305
+packages/engine/src/linear/host.ts
+  s_f2004df7715dda::t_b5db13cae912fb 29,183,200-203
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "28eb0aa0dae275146208e0a6d3be957885157a3c",
+  "prompts": {},
+  "sessions": {
+    "s_1ca71a5338c032": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a6dce80f-347f-4396-b9be-eff38e248fed",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f2004df7715dda": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "39c2a863-0a86-4810-988b-a4448bbb35f9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
