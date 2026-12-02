@@ -1,12 +1,32 @@
-import { HarnessName, RunPlan, SessionId } from "@cogwork/contracts";
+import {
+  HarnessName,
+  RunId,
+  RunPlan,
+  RunPlanHarness,
+  RunPlanMessage,
+  RunPlanObservation,
+  RunPlanOperatingInstructions,
+  RunPlanPersistence,
+  RunPlanProvenance,
+  RunPlanSandbox,
+  RunPlanWorkContext,
+  RunPlanWorkContextFacts,
+  RunPlanWorkContextProse,
+  RunPlanWorkContextReference,
+  SessionId,
+  WorkItemId,
+} from "@cogwork/contracts";
 import { ContextAssembler, CredentialStore, type Harness, SessionStore, Tools } from "@cogwork/engine";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import type { AcpJsonRpcStream } from "@tanstack/ai-acp";
 import { memoryPersistence } from "@tanstack/ai-persistence";
+import * as ByteSize from "effect/ByteSize";
+import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
@@ -14,11 +34,11 @@ export type AcpMessage = AcpJsonRpcStream extends { readable: ReadableStream<inf
   ? Message
   : never;
 
-export const cursorName = Schema.decodeSync(HarnessName)("cursor");
-export const freshSessionId = Schema.decodeSync(SessionId)("sess-cursor-fresh");
-export const resumedSessionId = Schema.decodeSync(SessionId)("sess-cursor-resume");
+export const cursorName = HarnessName.make("cursor");
+export const freshSessionId = SessionId.make("sess-cursor-fresh");
+export const resumedSessionId = SessionId.make("sess-cursor-resume");
 
-export const decodeObservation = Schema.decodeUnknownSync(
+export const decodeObservation = Schema.decodeUnknownEffect(
   Schema.fromJsonString(
     Schema.Struct({
       prompt: Schema.String,
@@ -53,12 +73,15 @@ export const decodeObservation = Schema.decodeUnknownSync(
   ),
 );
 
-export const decodePermissionOutcome = Schema.decodeUnknownSync(
+export const decodePermissionOutcome = Schema.decodeUnknownEffect(
   Schema.fromJsonString(Schema.Struct({ outcome: Schema.String, optionId: Schema.String })),
 );
 
-const restoreEnvironment = (name: string, value: string | undefined) =>
-  value === undefined ? Reflect.deleteProperty(process.env, name) : Reflect.set(process.env, name, value);
+const restoreEnvironment = (name: string, value: Option.Option<string>) =>
+  Option.match(value, {
+    onNone: () => Reflect.deleteProperty(process.env, name),
+    onSome: (original) => Reflect.set(process.env, name, original),
+  });
 
 export const cursorEnvironmentProbe = {
   CURSOR_CONFIG_DIR: "/tmp/cogwork-cursor-config",
@@ -100,15 +123,31 @@ export const withCursorEnvironment = <Value, Error, Requirements>(
   effect: Effect.Effect<Value, Error, Requirements>,
 ) =>
   Effect.acquireUseRelease(
-    Effect.sync(() =>
-      Object.fromEntries(
-        Object.keys(cursorEnvironmentProbe).map((name) => [name, Reflect.get(process.env, name)]),
-      ),
-    ),
+    Effect.forEach(
+      Object.keys(cursorEnvironmentProbe),
+      (name) => Config.option(Config.String(name)).pipe(Effect.map((value) => [name, value] as const)),
+      { concurrency: 1 },
+    ).pipe(Effect.orDie),
     () => Effect.sync(() => Object.assign(process.env, cursorEnvironmentProbe)).pipe(Effect.andThen(effect)),
-    (original) =>
-      Effect.sync(() => Object.entries(original).map(([name, value]) => restoreEnvironment(name, value))),
+    (original) => Effect.sync(() => original.map(([name, value]) => restoreEnvironment(name, value))),
   );
+
+export const directoryInfo = {
+  type: "Directory",
+  mtime: Option.none(),
+  atime: Option.none(),
+  birthtime: Option.none(),
+  dev: 0n,
+  ino: Option.none(),
+  mode: 0o755,
+  nlink: Option.none(),
+  uid: Option.none(),
+  gid: Option.none(),
+  rdev: Option.none(),
+  size: ByteSize.zero,
+  blksize: Option.none(),
+  blocks: Option.none(),
+} satisfies FileSystem.File.Info;
 
 export const sessionStore: SessionStore.SessionStoreService = {
   persistence: memoryPersistence(),
@@ -133,7 +172,7 @@ const harnessServices = {
   },
   fileSystem: FileSystem.makeNoop({
     access: () => Effect.void,
-    stat: () => Effect.succeed({ type: "Directory" } as FileSystem.File.Info),
+    stat: () => Effect.succeed(directoryInfo),
     makeTempDirectory: () => Effect.succeed("/cursor-run-cache"),
     realPath: Effect.succeed,
     remove: () => Effect.void,
@@ -153,21 +192,21 @@ export const harnessRunnerLayer = Layer.mergeAll(
 export const request = (checkoutPath: string, operation = "operate") => {
   const profile = "read-only" as const;
   return {
-    plan: Schema.decodeSync(RunPlan)({
-      id: "run-cursor-test",
+    plan: RunPlan.make({
+      id: RunId.make("run-cursor-test"),
       operation,
-      harness: {
+      harness: RunPlanHarness.make({
         name: cursorName,
         model: "auto",
         options: {},
         profile,
-      },
+      }),
       instructions: [],
-      operatingInstructions: {
+      operatingInstructions: RunPlanOperatingInstructions.make({
         name: `${operation}-agent`,
         path: `/operating-instructions/${operation}-agent`,
         resources: [],
-      },
+      }),
       tools: [],
       skills: [],
       mcp: [],
@@ -176,27 +215,32 @@ export const request = (checkoutPath: string, operation = "operate") => {
       middleware: ["sandbox"],
       structuredOutput: { type: "object" },
       connections: [],
-      messages: [{ role: "user", content: "triage the issue" }],
-      workContext: {
-        reference: { workItem: "#1", url: null },
-        prose: { body: "", comments: [] },
-        facts: { assignees: [], openBlockers: 0, claim: null, priority: "medium" },
-        observation: { generation: 1, observedAtMillis: 1 },
-      },
-      sandbox: {
+      messages: [RunPlanMessage.make({ role: "user", content: "triage the issue" })],
+      workContext: RunPlanWorkContext.make({
+        reference: RunPlanWorkContextReference.make({ workItem: WorkItemId.make("#1"), url: null }),
+        prose: RunPlanWorkContextProse.make({ body: "", comments: [] }),
+        facts: RunPlanWorkContextFacts.make({
+          assignees: [],
+          openBlockers: 0,
+          claim: null,
+          priority: "medium",
+        }),
+        observation: RunPlanObservation.make({ generation: 1, observedAtMillis: 1 }),
+      }),
+      sandbox: RunPlanSandbox.make({
         workspace: checkoutPath,
         policy: profile,
         commands: { allow: [], deny: [] },
         connections: [],
-      },
-      persistence: { sessionKind: "opaque-handle" },
-      provenance: {
+      }),
+      persistence: RunPlanPersistence.make({ sessionKind: "opaque-handle" }),
+      provenance: RunPlanProvenance.make({
         resolution: [],
         stamps: [],
         projectedNames: [],
         projection: [],
-        observation: { generation: 1, observedAtMillis: 1 },
-      },
+        observation: RunPlanObservation.make({ generation: 1, observedAtMillis: 1 }),
+      }),
     }),
     session: freshSessionId,
     access: { policy: Tools.policyForProfile(profile), secrets: new Map(), allowedDomains: [] },

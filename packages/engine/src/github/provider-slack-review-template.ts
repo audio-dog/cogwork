@@ -1,10 +1,10 @@
-import { WorkflowTemplate } from "@cogwork/contracts";
-import * as Schema from "effect/Schema";
+import { WorkflowCatalogKey, WorkflowNodeId, WorkflowTemplate } from "@cogwork/contracts";
 
-const decodeTemplate = Schema.decodeUnknownSync(WorkflowTemplate);
+const nodeId = (id: string) => WorkflowNodeId.make(id);
+const catalogKey = (key: string) => WorkflowCatalogKey.make(key);
 
-export const slackReviewTemplate = decodeTemplate({
-  id: "slack-to-github-review",
+export const slackReviewTemplate = WorkflowTemplate.make({
+  id: nodeId("slack-to-github-review"),
   name: "Slack → Review",
   description: "Review a GitHub pull request when someone asks in Slack.",
   document: {
@@ -12,15 +12,15 @@ export const slackReviewTemplate = decodeTemplate({
     workspaces: { _tag: "Every" },
     triggers: [
       {
-        id: "slack-mention",
-        entry: "slack.i-am-mentioned",
+        id: nodeId("slack-mention"),
+        entry: catalogKey("slack.i-am-mentioned"),
         parameters: [],
-        start: "classify",
+        start: nodeId("classify"),
       },
     ],
     operations: [
       {
-        id: "classify",
+        id: nodeId("classify"),
         name: "Classify",
         instructionPackage: null,
         instruction:
@@ -33,39 +33,39 @@ export const slackReviewTemplate = decodeTemplate({
         forEach: null,
         questions: [
           {
-            id: "ask",
+            id: nodeId("ask"),
             text: "What does the Slack message ask for?",
             choices: [
-              { id: "review-request", name: "Review request" },
-              { id: "question", name: "Question" },
-              { id: "not-actionable", name: "Not actionable" },
+              { id: nodeId("review-request"), name: "Review request" },
+              { id: nodeId("question"), name: "Question" },
+              { id: nodeId("not-actionable"), name: "Not actionable" },
             ],
           },
         ],
         transitions: [
           {
-            when: [{ question: "ask", choice: "review-request" }],
+            when: [{ question: nodeId("ask"), choice: nodeId("review-request") }],
             actions: [
-              { entry: "slack.add-reaction", parameters: [{ id: "emoji", value: "eyes" }] },
-              { entry: "slack.reply-in-thread", parameters: [] },
+              { entry: catalogKey("slack.add-reaction"), parameters: [{ id: "emoji", value: "eyes" }] },
+              { entry: catalogKey("slack.reply-in-thread"), parameters: [] },
             ],
-            handOff: "review",
+            handOff: nodeId("review"),
           },
           {
-            when: [{ question: "ask", choice: "question" }],
-            actions: [{ entry: "slack.draft-reply-in-slack", parameters: [] }],
+            when: [{ question: nodeId("ask"), choice: nodeId("question") }],
+            actions: [{ entry: catalogKey("slack.draft-reply-in-slack"), parameters: [] }],
             handOff: null,
           },
           {
-            when: [{ question: "ask", choice: "not-actionable" }],
-            actions: [{ entry: "cogwork.stop", parameters: [] }],
+            when: [{ question: nodeId("ask"), choice: nodeId("not-actionable") }],
+            actions: [{ entry: catalogKey("cogwork.stop"), parameters: [] }],
             handOff: null,
           },
         ],
         hints: [{ field: "reply", text: "Say that you are reviewing the pull request." }],
       },
       {
-        id: "review",
+        id: nodeId("review"),
         name: "Review",
         instructionPackage: null,
         instruction:
@@ -78,49 +78,49 @@ export const slackReviewTemplate = decodeTemplate({
         forEach: null,
         questions: [
           {
-            id: "verdict",
+            id: nodeId("verdict"),
             text: "What is the review verdict?",
             choices: [
-              { id: "approve", name: "Approve" },
-              { id: "comment", name: "Comment" },
-              { id: "request-changes", name: "Request changes" },
-              { id: "cannot-review", name: "Cannot review" },
+              { id: nodeId("approve"), name: "Approve" },
+              { id: nodeId("comment"), name: "Comment" },
+              { id: nodeId("request-changes"), name: "Request changes" },
+              { id: nodeId("cannot-review"), name: "Cannot review" },
             ],
           },
         ],
         transitions: [
           {
-            when: [{ question: "verdict", choice: "approve" }],
+            when: [{ question: nodeId("verdict"), choice: nodeId("approve") }],
             actions: [
-              { entry: "github.post-review", parameters: [{ id: "event", value: "approve" }] },
-              { entry: "cogwork.wait-for-approval", parameters: [] },
-              { entry: "slack.reply-in-thread", parameters: [] },
+              { entry: catalogKey("github.post-review"), parameters: [{ id: "event", value: "approve" }] },
+              { entry: catalogKey("cogwork.wait-for-approval"), parameters: [] },
+              { entry: catalogKey("slack.reply-in-thread"), parameters: [] },
             ],
             handOff: null,
           },
           {
-            when: [{ question: "verdict", choice: "comment" }],
+            when: [{ question: nodeId("verdict"), choice: nodeId("comment") }],
             actions: [
-              { entry: "github.post-review", parameters: [{ id: "event", value: "comment" }] },
-              { entry: "slack.reply-in-thread", parameters: [] },
+              { entry: catalogKey("github.post-review"), parameters: [{ id: "event", value: "comment" }] },
+              { entry: catalogKey("slack.reply-in-thread"), parameters: [] },
             ],
             handOff: null,
           },
           {
-            when: [{ question: "verdict", choice: "request-changes" }],
+            when: [{ question: nodeId("verdict"), choice: nodeId("request-changes") }],
             actions: [
               {
-                entry: "github.post-review",
+                entry: catalogKey("github.post-review"),
                 parameters: [{ id: "event", value: "request-changes" }],
               },
-              { entry: "cogwork.wait-for-approval", parameters: [] },
-              { entry: "slack.reply-in-thread", parameters: [] },
+              { entry: catalogKey("cogwork.wait-for-approval"), parameters: [] },
+              { entry: catalogKey("slack.reply-in-thread"), parameters: [] },
             ],
             handOff: null,
           },
           {
-            when: [{ question: "verdict", choice: "cannot-review" }],
-            actions: [{ entry: "cogwork.hand-to-me", parameters: [] }],
+            when: [{ question: nodeId("verdict"), choice: nodeId("cannot-review") }],
+            actions: [{ entry: catalogKey("cogwork.hand-to-me"), parameters: [] }],
             handOff: null,
           },
         ],

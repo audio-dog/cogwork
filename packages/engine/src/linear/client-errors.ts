@@ -97,19 +97,20 @@ const paginationDeadline = "5 minutes";
 
 export const withTransientAttemptDeadline = <A, R>(attempt: Effect.Effect<A, LinearRequestFailure, R>) =>
   attempt.pipe(
-    Effect.timeout(transientAttemptDeadline),
-    Effect.catchTag("TimeoutError", () =>
-      Effect.fail(
-        new LinearRequestFailure({
-          error: new IssueTrackerError({
-            reason: "unavailable",
-            message: `Linear request timed out after ${transientAttemptDeadline}`,
+    Effect.timeoutOrElse({
+      duration: transientAttemptDeadline,
+      orElse: () =>
+        Effect.fail(
+          new LinearRequestFailure({
+            error: new IssueTrackerError({
+              reason: "unavailable",
+              message: `Linear request timed out after ${transientAttemptDeadline}`,
+              retryable: true,
+            }),
             retryable: true,
           }),
-          retryable: true,
-        }),
-      ),
-    ),
+        ),
+    }),
   );
 
 export const withPaginationDeadline = <A, R>(
@@ -117,8 +118,9 @@ export const withPaginationDeadline = <A, R>(
   operation: Effect.Effect<A, IssueTrackerError, R>,
 ) =>
   operation.pipe(
-    Effect.timeout(paginationDeadline),
-    Effect.catchTag("TimeoutError", () =>
-      Effect.fail(unavailable(`Linear ${kind} pagination timed out after ${paginationDeadline}`)),
-    ),
+    Effect.timeoutOrElse({
+      duration: paginationDeadline,
+      orElse: () =>
+        Effect.fail(unavailable(`Linear ${kind} pagination timed out after ${paginationDeadline}`)),
+    }),
   );

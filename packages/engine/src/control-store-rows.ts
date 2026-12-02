@@ -113,12 +113,15 @@ const readContributionSettings = (sql: SqlClient.SqlClient) =>
       ORDER BY contribution, scope, workspace
     `;
     const rows = yield* decodeStoredContributionSettingRows(stored);
-    return yield* Effect.forEach(rows, (row) =>
-      decodeContributionSettingRow({
-        contribution: { id: row.contribution, kind: "mcp-server" },
-        scope: contributionScopeOf(row),
-        enabled: row.enabled === 1,
-      }),
+    return yield* Effect.forEach(
+      rows,
+      (row) =>
+        decodeContributionSettingRow({
+          contribution: { id: row.contribution, kind: "mcp-server" },
+          scope: contributionScopeOf(row),
+          enabled: row.enabled === 1,
+        }),
+      { concurrency: 1 },
     );
   });
 
@@ -138,7 +141,7 @@ const readConnections = Effect.fn("ControlStore.readConnections")(function* (sql
       ORDER BY system, account
     `;
   const rows = yield* decodeStoredConnections(stored);
-  return yield* Effect.forEach(rows, (row) => decodeConnection(row));
+  return yield* Effect.forEach(rows, (row) => decodeConnection(row), { concurrency: 1 });
 });
 
 const scopeOf = (row: StoredOperationSettingRow) => {
@@ -173,7 +176,7 @@ const readOperationSettings = (sql: SqlClient.SqlClient) =>
       ORDER BY setting, scope, workspace
     `;
     const rows = yield* decodeStoredOperationSettingRows(stored);
-    return yield* Effect.forEach(rows, decodeStoredOperationSettingRow).pipe(
+    return yield* Effect.forEach(rows, decodeStoredOperationSettingRow, { concurrency: 1 }).pipe(
       Effect.map((decoded) => decoded.filter((row) => row !== null)),
     );
   });
@@ -190,7 +193,7 @@ export const readPluginInstalls = (sql: SqlClient.SqlClient) =>
       ORDER BY plugin_id
     `;
     const rows = yield* decodeStoredPluginInstalls(stored);
-    return yield* Effect.forEach(rows, (row) => decodePluginInstall(row));
+    return yield* Effect.forEach(rows, (row) => decodePluginInstall(row), { concurrency: 1 });
   });
 
 export const readPicture = (sql: SqlClient.SqlClient) =>
@@ -206,13 +209,16 @@ export const readPicture = (sql: SqlClient.SqlClient) =>
     `;
     const daemonLimits = yield* decodeDaemonLimits(row);
     const [connections, harnessSettings, operationSettings, pluginInstalls, contributionSettings] =
-      yield* Effect.all([
-        readConnections(sql),
-        readHarnessSettings(sql),
-        readOperationSettings(sql),
-        readPluginInstalls(sql),
-        readContributionSettings(sql),
-      ]);
+      yield* Effect.all(
+        [
+          readConnections(sql),
+          readHarnessSettings(sql),
+          readOperationSettings(sql),
+          readPluginInstalls(sql),
+          readContributionSettings(sql),
+        ],
+        { concurrency: 1 },
+      );
     return {
       daemonLimits,
       connections,
@@ -336,6 +342,7 @@ export const deleteDroppedContributionSettings = Effect.fn("ControlStore.deleteD
       dropped,
       (id) => sql`DELETE FROM contribution_settings WHERE contribution = ${id}`,
       {
+        concurrency: 1,
         discard: true,
       },
     );

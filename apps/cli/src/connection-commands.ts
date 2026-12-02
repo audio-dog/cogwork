@@ -14,6 +14,7 @@ import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
+import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
@@ -117,11 +118,14 @@ export const readApiKeyFrom = Effect.fn("connection.readApiKeyFrom")(function* (
   ).pipe(
     Stream.runFoldEffect(
       () => Buffer.alloc(0),
-      (buffer, chunk) => {
-        const combined = Buffer.concat([buffer, chunk]);
-        if (combined.length <= apiKeyInputLimit) return Effect.succeed(combined);
-        return Effect.fail(apiKeyInputFailure("API key input exceeds 64 KiB"));
-      },
+      (buffer, chunk) =>
+        Effect.fromResult(
+          Result.liftPredicate(
+            Buffer.concat([buffer, chunk]),
+            (combined) => combined.length <= apiKeyInputLimit,
+            () => apiKeyInputFailure("API key input exceeds 64 KiB"),
+          ),
+        ),
     ),
   );
   const key = bytes.toString("utf8").trim();
@@ -171,67 +175,58 @@ export const establishmentOf = Effect.fn("connection.establishment")(function* (
   });
 });
 
-const mutate = Effect.fn("connection.mutate")(function* (options: {
-  readonly socket: string;
-  readonly system: string;
-  readonly account: Option.Option<string>;
-  readonly env: Option.Option<string>;
-  readonly githubCli: boolean;
-  readonly stored: boolean;
-  readonly operation: "establish" | "re-connect";
-}) {
-  const system = yield* decodeSystem(options.system);
-  const source = yield* sourceOf(options, system);
-  const client = yield* DaemonClient;
-  const establishment = yield* establishmentOf(system, options.account, source);
-  const result =
-    options.operation === "establish"
-      ? yield* client.EstablishConnection({ establishment })
-      : yield* client.ReconnectConnection({ establishment });
-  yield* Console.log(
-    formatConnectionMutation(options.operation === "establish" ? "Established" : "Re-connected", result),
-  );
-});
+type MutationOperation = "establish" | "re-connect";
 
-const runMutation = Effect.fn("connection.mutateWithLayers")(function* (
-  options: Parameters<typeof mutate>[0],
-) {
-  return yield* mutate(options).pipe(Effect.provide(clientLayer(options.socket)));
-});
+const mutate = Effect.fn("connection.mutate")(
+  function* (options: {
+    readonly socket: string;
+    readonly system: string;
+    readonly account: Option.Option<string>;
+    readonly env: Option.Option<string>;
+    readonly githubCli: boolean;
+    readonly stored: boolean;
+    readonly operation: MutationOperation;
+  }) {
+    const system = yield* decodeSystem(options.system);
+    const source = yield* sourceOf(options, system);
+    const client = yield* DaemonClient;
+    const establishment = yield* establishmentOf(system, options.account, source);
+    const result =
+      options.operation === "establish"
+        ? yield* client.EstablishConnection({ establishment })
+        : yield* client.ReconnectConnection({ establishment });
+    yield* Console.log(
+      formatConnectionMutation(options.operation === "establish" ? "Established" : "Re-connected", result),
+    );
+  },
+  (effect, options) => effect.pipe(Effect.provide(clientLayer(options.socket))),
+);
 
-const remove = Effect.fn("connection.remove")(function* (options: {
-  readonly socket: string;
-  readonly connectionId: string;
-}) {
-  const client = yield* DaemonClient;
-  const connectionId = yield* decodeConnectionId(options.connectionId);
-  const result = yield* client.RemoveConnection({ connectionId });
-  yield* Console.log(formatConnectionMutation("Removed", result));
-});
+const remove = Effect.fn("connection.remove")(
+  function* (options: { readonly socket: string; readonly connectionId: string }) {
+    const client = yield* DaemonClient;
+    const connectionId = yield* decodeConnectionId(options.connectionId);
+    const result = yield* client.RemoveConnection({ connectionId });
+    yield* Console.log(formatConnectionMutation("Removed", result));
+  },
+  (effect, options) => effect.pipe(Effect.provide(clientLayer(options.socket))),
+);
+
+const mutationCommand = (operation: MutationOperation) =>
+  Command.make(operation, {
+    socket: socketFlag,
+    system: systemArgument,
+    account: accountArgument,
+    env: envFlag,
+    githubCli: githubCliFlag,
+    stored: storedFlag,
+  }).pipe(Command.withHandler((options) => mutate({ ...options, operation })));
+
+const removeCommand = Command.make("remove", {
+  socket: socketFlag,
+  connectionId: connectionIdArgument,
+}).pipe(Command.withHandler(remove));
 
 export const connectionCommand = Command.make("connection").pipe(
-  Command.withSubcommands([
-    Command.make("establish", {
-      socket: socketFlag,
-      system: systemArgument,
-      account: accountArgument,
-      env: envFlag,
-      githubCli: githubCliFlag,
-      stored: storedFlag,
-    }).pipe(Command.withHandler((options) => runMutation({ ...options, operation: "establish" }))),
-    Command.make("re-connect", {
-      socket: socketFlag,
-      system: systemArgument,
-      account: accountArgument,
-      env: envFlag,
-      githubCli: githubCliFlag,
-      stored: storedFlag,
-    }).pipe(Command.withHandler((options) => runMutation({ ...options, operation: "re-connect" }))),
-    Command.make("remove", {
-      socket: socketFlag,
-      connectionId: connectionIdArgument,
-    }).pipe(
-      Command.withHandler((options) => remove(options).pipe(Effect.provide(clientLayer(options.socket)))),
-    ),
-  ]),
+  Command.withSubcommands([mutationCommand("establish"), mutationCommand("re-connect"), removeCommand]),
 );

@@ -156,10 +156,8 @@ test("every message a plugin file registers belongs to a tested rule", () => {
     const registered = [...source.matchAll(/message\s*=\s*"((?:[^"\\]|\\.)*)"/g)].map(([, message]) =>
       message.replace(/\\"/g, '"').replace(/\\\\/g, "\\"),
     );
-    const tested = new Set(ruleCases.filter((rule) => rule.plugin === name).map((rule) => rule.message));
-    return [...new Set(registered)]
-      .filter((message) => !tested.has(message))
-      .map((message) => ({ name, message }));
+    const tested = new Set(ruleCases.flatMap((rule) => (rule.plugin === name ? [rule.message] : [])));
+    return [...new Set(registered)].flatMap((message) => (tested.has(message) ? [] : [{ name, message }]));
   });
 
   assert.deepEqual(untested, []);

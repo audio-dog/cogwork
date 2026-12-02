@@ -11,7 +11,6 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
-import * as Schema from "effect/Schema";
 
 import { readControlStore } from "./control-store";
 import {
@@ -23,24 +22,21 @@ import {
   withStore,
 } from "./control-store-fixtures";
 
-const connectionId = Schema.decodeSync(ConnectionId);
-const harnessName = Schema.decodeSync(HarnessName);
-
 const persistConnectionState = Effect.fn("test.persistConnectionState")((storePath: string) =>
   withStore(storePath, (store) =>
     Effect.gen(function* () {
       yield* store.establishConnection(
         Connection.make({
-          id: connectionId("linear/acme"),
+          id: ConnectionId.make("linear/acme"),
           system: "linear",
           account: "acme",
           status: "established",
         }),
       );
-      yield* store.revokeConnection(connectionId("linear/acme"));
+      yield* store.revokeConnection(ConnectionId.make("linear/acme"));
       yield* store.establishConnection(
         Connection.make({
-          id: connectionId("granola/person@example.com"),
+          id: ConnectionId.make("granola/person@example.com"),
           system: "granola",
           account: "person@example.com",
           status: "established",
@@ -48,7 +44,7 @@ const persistConnectionState = Effect.fn("test.persistConnectionState")((storePa
       );
       yield* store.establishConnection(
         Connection.make({
-          id: connectionId("slack/T-STUB"),
+          id: ConnectionId.make("slack/T-STUB"),
           system: "slack",
           account: "T-STUB",
           status: "established",
@@ -63,7 +59,7 @@ const establishSecondAccount = Effect.fn("test.establishSecondAccount")((storePa
     Effect.gen(function* () {
       yield* store.establishConnection(
         Connection.make({
-          id: connectionId("linear/acme"),
+          id: ConnectionId.make("linear/acme"),
           system: "linear",
           account: "acme",
           status: "established",
@@ -71,7 +67,7 @@ const establishSecondAccount = Effect.fn("test.establishSecondAccount")((storePa
       );
       yield* store.establishConnection(
         Connection.make({
-          id: connectionId("linear/other"),
+          id: ConnectionId.make("linear/other"),
           system: "linear",
           account: "other",
           status: "established",
@@ -81,7 +77,7 @@ const establishSecondAccount = Effect.fn("test.establishSecondAccount")((storePa
   ),
 );
 
-const workspace = Schema.decodeSync(WorkspaceId)("example");
+const workspace = WorkspaceId.make("example");
 
 layer(NodeServices.layer)((it) => {
   it.effect("persists Connection lifecycle state", () =>
@@ -127,7 +123,7 @@ layer(NodeServices.layer)((it) => {
             store.setDaemonLimit({ key: "per-workspace-concurrency", value: 3, expectedRevision: 1 }),
             store.setDaemonLimit({ key: "daily-budget", value: 20, expectedRevision: 2 }),
           ],
-          { discard: true },
+          { concurrency: 1, discard: true },
         ),
       );
       const seed = yield* withStore(storePath, (store) => Effect.succeed(store.seed));
@@ -276,7 +272,7 @@ layer(NodeServices.layer)((it) => {
   it.effect("sets and reloads Harness enablement", () =>
     Effect.gen(function* () {
       const { storePath } = yield* temporaryStore();
-      const codex = harnessName("codex");
+      const codex = HarnessName.make("codex");
 
       yield* withStore(storePath, (store) => store.setHarnessEnabled(codex, false));
 

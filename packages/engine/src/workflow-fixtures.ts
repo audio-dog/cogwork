@@ -5,14 +5,15 @@ import {
   MachineReadiness,
   Principal,
   WorkflowCatalogEntry,
+  WorkflowCatalogKey,
   WorkflowDocument,
+  WorkflowNodeId,
   WorkspaceId,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
-import * as Schema from "effect/Schema";
 
 import { clockEntries, clockSource } from "./clock-source";
 import { bootControlStoreLayer } from "./control-store";
@@ -35,10 +36,8 @@ import {
 } from "./workflow-catalog";
 import * as MachineReadinessSource from "./workflow-machine-readiness";
 
-const decodeDocument = Schema.decodeUnknownSync(WorkflowDocument);
-const decodeEntry = Schema.decodeUnknownSync(WorkflowCatalogEntry);
-export const machine = Schema.decodeSync(MachineReadiness)({
-  workspaces: [{ id: "cogwork", binds: ["github"] }],
+export const machine = MachineReadiness.make({
+  workspaces: [{ id: WorkspaceId.make("cogwork"), binds: ["github"] }],
   connections: [
     { system: "github", ready: true, reason: null },
     { system: "granola", ready: false, reason: "Granola login expired" },
@@ -50,8 +49,8 @@ export const machine = Schema.decodeSync(MachineReadiness)({
 
 const triggerContribution: WorkflowCatalogContribution = {
   entries: [
-    decodeEntry({
-      key: "github.issue-opened",
+    WorkflowCatalogEntry.make({
+      key: WorkflowCatalogKey.make("github.issue-opened"),
       name: "Issue opened",
       kind: "trigger",
       system: "github",
@@ -81,11 +80,8 @@ const githubReviewContribution: WorkflowCatalogContribution = {
   templates: [],
 };
 
-export const unreachableWorkspace = Schema.decodeSync(WorkspaceId)("unreachable");
-export const labelWorkspaces = [
-  Schema.decodeSync(WorkspaceId)("first"),
-  Schema.decodeSync(WorkspaceId)("second"),
-] as const;
+export const unreachableWorkspace = WorkspaceId.make("unreachable");
+export const labelWorkspaces = [WorkspaceId.make("first"), WorkspaceId.make("second")] as const;
 const listedInOf = (workspace: WorkspaceId | undefined) => (workspace === undefined ? [] : [workspace]);
 const githubLabelOptions: WorkflowCatalogContribution = {
   entries: [],
@@ -116,13 +112,20 @@ const githubLabelOptions: WorkflowCatalogContribution = {
   ],
 };
 
-export const document = decodeDocument({
+export const document = WorkflowDocument.make({
   name: "Complete",
   workspaces: { _tag: "Every" },
-  triggers: [{ id: "start", entry: "github.issue-opened", parameters: [], start: "run" }],
+  triggers: [
+    {
+      id: WorkflowNodeId.make("start"),
+      entry: WorkflowCatalogKey.make("github.issue-opened"),
+      parameters: [],
+      start: WorkflowNodeId.make("run"),
+    },
+  ],
   operations: [
     {
-      id: "run",
+      id: WorkflowNodeId.make("run"),
       name: "Run",
       instructionPackage: null,
       instruction: "Do the work.",
@@ -133,13 +136,19 @@ export const document = decodeDocument({
       model: { harness: null, model: null, options: [] },
       forEach: null,
       questions: [],
-      transitions: [{ when: [], actions: [{ entry: "cogwork.stop", parameters: [] }], handOff: null }],
+      transitions: [
+        {
+          when: [],
+          actions: [{ entry: WorkflowCatalogKey.make("cogwork.stop"), parameters: [] }],
+          handOff: null,
+        },
+      ],
       hints: [],
     },
   ],
 });
 
-export const incompleteDocument = decodeDocument({ ...document, triggers: [] });
+export const incompleteDocument = WorkflowDocument.make({ ...document, triggers: [] });
 
 export const temporaryStore = Effect.fn("test.temporaryWorkflowsStore")(function* () {
   const fs = yield* FileSystem.FileSystem;

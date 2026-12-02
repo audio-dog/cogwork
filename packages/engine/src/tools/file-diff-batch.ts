@@ -331,7 +331,7 @@ export const computeFileDiffBatch = Effect.fn("Tools.computeFileDiffBatch")(func
   yield* Metric.update(fileDiffBatches, 1);
   yield* Metric.update(fileDiffSettledEvents, events.length);
   const computeIndividually = () =>
-    Effect.forEach(events, (event) => computeFileDiff(sandbox, baseSha, event));
+    Effect.forEach(events, (event) => computeFileDiff(sandbox, baseSha, event), { concurrency: 1 });
   if (events.length === 1 || baseSha === "") {
     return yield* computeIndividually();
   }
@@ -340,23 +340,27 @@ export const computeFileDiffBatch = Effect.fn("Tools.computeFileDiffBatch")(func
   const scope = yield* externalDiff;
   if (yield* externalDiffConfigured(sandbox, scope, paths)) return yield* computeIndividually();
   const entries = yield* baseEntries(sandbox, baseSha, paths);
-  const diffablePaths = files.filter(({ path }) => !entries.get(path)?.directory).map(({ path }) => path);
+  const diffablePaths = paths.filter((path) => !entries.get(path)?.directory);
   const trackedDiffs = yield* streamBatchDiff(sandbox, baseSha, diffablePaths);
   if (Option.isNone(trackedDiffs)) return yield* computeIndividually();
-  return yield* Effect.forEach(files, ({ event, path }) => {
-    const baseEntry = entries.get(path);
-    if (!baseEntry?.directory) {
-      const trackedDiff = trackedDiffs.value.get(path);
-      return resolveFileDiff(
-        sandbox,
-        baseSha,
-        event,
-        path,
-        trackedDiff ?? emptyDiff(),
-        baseEntry !== undefined,
-      );
-    }
-    if (event.type === "delete") return Effect.succeed({ path, ...emptyDiff() });
-    return computeFileDiff(sandbox, baseSha, event);
-  });
+  return yield* Effect.forEach(
+    files,
+    ({ event, path }) => {
+      const baseEntry = entries.get(path);
+      if (!baseEntry?.directory) {
+        const trackedDiff = trackedDiffs.value.get(path);
+        return resolveFileDiff(
+          sandbox,
+          baseSha,
+          event,
+          path,
+          trackedDiff ?? emptyDiff(),
+          baseEntry !== undefined,
+        );
+      }
+      if (event.type === "delete") return Effect.succeed({ path, ...emptyDiff() });
+      return computeFileDiff(sandbox, baseSha, event);
+    },
+    { concurrency: 1 },
+  );
 });

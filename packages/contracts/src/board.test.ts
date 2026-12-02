@@ -18,7 +18,11 @@ import { assertRejected } from "./schema-rejection-fixtures";
 import { DefaultSettingLevel, SettingsProfileScope } from "./settings";
 
 const decodeEvent = Schema.decodeUnknownEffect(DaemonEvent);
-const event = (tag: DaemonEvent["_tag"], fields: Record<string, unknown> = {}) =>
+type DaemonEventFields<Tag extends DaemonEvent["_tag"]> = Omit<
+  Extract<typeof DaemonEvent.Encoded, { readonly _tag: Tag }>,
+  "_tag" | "emittedAtMillis"
+>;
+const event = <Tag extends DaemonEvent["_tag"]>(tag: Tag, fields: DaemonEventFields<Tag>) =>
   decodeEvent({ ...fields, _tag: tag, emittedAtMillis: 0 });
 const ItemInput = Data.taggedEnum<typeof ReadModelItem.Encoded>();
 const WorkspaceStateInput = Data.taggedEnum<typeof WorkspaceState.Encoded>();
@@ -168,7 +172,7 @@ describe("applyDaemonEvent", () => {
 
   it.effect("leaves the board unchanged for the SeedEnd subscription-control event", () =>
     Effect.gen(function* () {
-      const board = applyDaemonEvent(initialBoard, yield* event("SeedEnd"));
+      const board = applyDaemonEvent(initialBoard, yield* event("SeedEnd", {}));
 
       assert.strictEqual(board, initialBoard);
     }),
@@ -179,7 +183,7 @@ describe("applyDaemonEvent", () => {
       const events = yield* Effect.all(
         [
           event("ItemChanged", { workspace: "acme", item: readyToMerge("seed", "Seed") }),
-          event("SeedEnd"),
+          event("SeedEnd", {}),
           event("ItemChanged", { workspace: "acme", item: readyToMerge("live", "Live") }),
         ],
         { concurrency: 1 },

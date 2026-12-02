@@ -7,6 +7,7 @@ import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
+import * as Struct from "effect/Struct";
 
 import { ConnectionStore, layer } from "./connection";
 import {
@@ -90,7 +91,9 @@ describe("Connection verification", () => {
                           }),
                         );
                       }
-                      const established = Connection.make({ ...connection, status: "established" });
+                      const established = Connection.make(
+                        Struct.assign(connection, { status: "established" as const }),
+                      );
                       return Ref.set(state, { ...current, connection: established }).pipe(
                         Effect.map(() => ({ ...defaultControlStore, connections: [established] })),
                       );

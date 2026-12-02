@@ -18,11 +18,15 @@ export const stopSignalTracker = () => {
 const listen = () => {
   const tracker = stopSignalTracker();
   for (const signal of stopSignals) process.on(signal, tracker.onSignal);
-  return tracker;
+  return {
+    abort: tracker.abort,
+    [Symbol.dispose]: () => {
+      for (const signal of stopSignals) process.removeListener(signal, tracker.onSignal);
+    },
+  };
 };
 
-export const secondStopSignal = Effect.acquireRelease(Effect.sync(listen), (tracker) =>
-  Effect.sync(() => {
-    for (const signal of stopSignals) process.removeListener(signal, tracker.onSignal);
-  }),
-).pipe(Effect.map((tracker) => tracker.abort));
+export const secondStopSignal = Effect.sync(listen).pipe(
+  Effect.acquireDisposable,
+  Effect.map((listener) => listener.abort),
+);

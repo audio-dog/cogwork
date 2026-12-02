@@ -54,7 +54,7 @@ export const make = Effect.gen(function* () {
   const lastSweepTimes = Effect.fn("TriggerObservation.lastSweepTimes")(function* (
     subscription: TriggerSubscription,
   ) {
-    const admissions = yield* Effect.all([store.admissions, store.processed]).pipe(
+    const admissions = yield* Effect.all([store.admissions, store.processed], { concurrency: 1 }).pipe(
       Effect.map((all) => all.flat()),
     );
     return admissions
@@ -88,15 +88,22 @@ export const make = Effect.gen(function* () {
         trackerSystems.some((system) => systems.has(system) && config.issueTracker.type === system);
       return isSelected && matchesSystem;
     });
-    const listed = yield* Effect.forEach(workspaces, (workspace) =>
-      tracker.observe(workspace).pipe(
-        Effect.flatMap((items) =>
-          Effect.forEach(items, (item) => {
-            const key = { _tag: "Issue", workspace: workspace.config.id, id: item.id } as const;
-            return coordination.read(key).pipe(Effect.map((view) => ({ item, key, view, workspace })));
-          }),
+    const listed = yield* Effect.forEach(
+      workspaces,
+      (workspace) =>
+        tracker.observe(workspace).pipe(
+          Effect.flatMap((items) =>
+            Effect.forEach(
+              items,
+              (item) => {
+                const key = { _tag: "Issue", workspace: workspace.config.id, id: item.id } as const;
+                return coordination.read(key).pipe(Effect.map((view) => ({ item, key, view, workspace })));
+              },
+              { concurrency: 1 },
+            ),
+          ),
         ),
-      ),
+      { concurrency: 1 },
     );
     return listed.flat().flatMap(({ item, key, view, workspace }): ReadonlyArray<SweepCandidate> => {
       const matchesState = state === "parked" ? view.park !== null : (item.states ?? []).includes(state);
@@ -124,7 +131,7 @@ export const make = Effect.gen(function* () {
     state: string,
     sweptAt: ReadonlyMap<string, number>,
   ) {
-    const admissions = yield* Effect.all([store.admissions, store.processed]).pipe(
+    const admissions = yield* Effect.all([store.admissions, store.processed], { concurrency: 1 }).pipe(
       Effect.map((all) => all.flat()),
     );
     const latest = admissions
@@ -141,25 +148,28 @@ export const make = Effect.gen(function* () {
           ? new Map(items).set(item, admission)
           : items;
       }, new Map<string, TriggerAdmission>());
-    return yield* Effect.forEach([...latest.values()], (admission) =>
-      coordination.read(admission.event.key).pipe(
-        Effect.map((view): SweepCandidate | null => {
-          const matchesState = state === "parked" && view.park !== null;
-          if (!matchesState) return null;
-          return {
-            key: admission.event.key,
-            workspace: admission.event.workspace,
-            subject: admission.event.subject,
-            lastTouchedAtMillis: Math.max(
-              admission.event.atMillis,
-              view.park?.atMillis ?? 0,
-              sweptAt.get(keyOf(admission.event.key)) ?? 0,
-            ),
-            loadWorkContext: Effect.succeed(admission.event.workContext),
-            pullRequest: admission.event.pullRequest,
-          };
-        }),
-      ),
+    return yield* Effect.forEach(
+      [...latest.values()],
+      (admission) =>
+        coordination.read(admission.event.key).pipe(
+          Effect.map((view): SweepCandidate | null => {
+            const matchesState = state === "parked" && view.park !== null;
+            if (!matchesState) return null;
+            return {
+              key: admission.event.key,
+              workspace: admission.event.workspace,
+              subject: admission.event.subject,
+              lastTouchedAtMillis: Math.max(
+                admission.event.atMillis,
+                view.park?.atMillis ?? 0,
+                sweptAt.get(keyOf(admission.event.key)) ?? 0,
+              ),
+              loadWorkContext: Effect.succeed(admission.event.workContext),
+              pullRequest: admission.event.pullRequest,
+            };
+          }),
+        ),
+      { concurrency: 1 },
     ).pipe(Effect.map((candidates) => candidates.filter((candidate) => candidate !== null)));
   });
 

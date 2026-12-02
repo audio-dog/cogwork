@@ -60,11 +60,10 @@ const planJson = {
   steps: [],
 };
 
-const actionPlanEvent = {
-  type: "CUSTOM",
-  name: "workflow.action-plan",
-  value: { object: Schema.decodeSync(Schema.toCodecJson(WorkflowActionPlan))(planJson), raw: "plan" },
-} as const;
+const decodePlanJson = Schema.decodeUnknownEffect(Schema.toCodecJson(WorkflowActionPlan));
+
+const actionPlanEvent = <Plan>(object: Plan) =>
+  ({ type: "CUSTOM", name: "workflow.action-plan", value: { object, raw: "plan" } }) as const;
 
 describe("daemon composition WatchEvents", () => {
   it.effect("includes the queue picture in the WatchEvents seed", () =>
@@ -100,12 +99,12 @@ describe("daemon composition WatchEvents", () => {
       );
       yield* Deferred.await(seeded);
 
-      yield* (yield* RunRecorder).record(run, actionPlanEvent);
+      yield* (yield* RunRecorder).record(run, actionPlanEvent(yield* decodePlanJson(planJson)));
 
       const delivered = yield* Fiber.join(watcher);
       assert.deepStrictEqual(
         delivered.pipe(Option.map(({ activity }) => activity.event)),
-        Option.some({ ...actionPlanEvent, value: { object: planJson, raw: "plan" } }),
+        Option.some(actionPlanEvent(planJson)),
       );
     }).pipe(Effect.provide(testLayer()), Effect.scoped),
   );

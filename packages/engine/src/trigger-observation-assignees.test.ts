@@ -1,4 +1,11 @@
-import { WorkflowDocument, WorkItemId, WorkspaceConfig } from "@cogwork/contracts";
+import {
+  type IssueTrackerConfig,
+  IssueTrackerType,
+  WorkflowCatalogKey,
+  WorkflowDocument,
+  WorkItemId,
+  WorkspaceConfig,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -31,25 +38,24 @@ import {
   ungatedWorkspace,
 } from "./trigger-observation-fixtures";
 
-const workspaceTrackedBy = (
-  issueTracker: (typeof WorkspaceConfig.Encoded)["issueTracker"],
-): RegisteredWorkspace => ({
+const workspaceTrackedBy = (issueTracker: IssueTrackerConfig): RegisteredWorkspace => ({
   ...selectedWorkspace,
-  config: Schema.decodeSync(WorkspaceConfig)({
+  config: WorkspaceConfig.make({
     id: selectedWorkspaceId,
     displayName: "Test workspace",
     checkoutPath: "/repos/selected",
     issueTracker,
+    linearHistory: false,
   }),
 });
 const teammateTrackerItem: TrackerItem = {
   ...selectedTrackerItem,
-  id: Schema.decodeSync(WorkItemId)("#3"),
+  id: WorkItemId.make("#3"),
   assignees: ["teammate"],
 };
 const linearTrackerItem: TrackerItem = {
   ...selectedTrackerItem,
-  id: Schema.decodeSync(WorkItemId)("FEL-157"),
+  id: WorkItemId.make("FEL-157"),
   assignees: ["linear-owner"],
 };
 const ownedItem = item(1, { assignees: ["owner"] });
@@ -63,13 +69,14 @@ const trackerUnavailable = () =>
   );
 const linkedIssueId = WorkItemId.make("#7");
 const repositoryWorkspace: RegisteredWorkspace = { ...selectedWorkspace, repository: "acme/example" };
-const reviewCommentDocument = Schema.decodeSync(WorkflowDocument)({
+const reviewCommentDocument = WorkflowDocument.make({
   ...selectedDocument,
   triggers: [
     {
       id: triggerId,
-      entry: "github.new-review-comment-from-person",
+      entry: WorkflowCatalogKey.make("github.new-review-comment-from-person"),
       parameters: [],
+      filters: [],
       start: subscription.operation,
     },
   ],
@@ -138,7 +145,12 @@ const pullRequestGateCases = [
   {
     case: "admits a pull request linked to a Linear item by its branch prefix, without reading closing numbers",
     options: {
-      workspace: workspaceTrackedBy({ type: "linear", teams: ["FEL"], assigneeAllowlist: ["linear-owner"] }),
+      workspace: workspaceTrackedBy({
+        type: IssueTrackerType.make("linear"),
+        connectionId: "unbound",
+        teams: ["FEL"],
+        assigneeAllowlist: ["linear-owner"],
+      }),
       observedItems: [linearTrackerItem],
       assignees: trackerUnavailable,
     },
@@ -147,7 +159,9 @@ const pullRequestGateCases = [
   },
   {
     case: "admits a pull request event without ownership when no allowlist is set",
-    options: { workspace: workspaceTrackedBy({ type: "github" }) },
+    options: {
+      workspace: workspaceTrackedBy({ type: IssueTrackerType.make("github"), connectionId: "unbound" }),
+    },
     pullRequest: undefined,
     admitted: true,
   },

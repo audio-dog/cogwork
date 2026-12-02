@@ -29,6 +29,15 @@ const credentialsFlag = Flag.String("credentials").pipe(
   Flag.withDefault(defaultCredentialsPath),
 );
 
+const linearLoginLayer = (options: { readonly socket: string; readonly credentials: string }) =>
+  Layer.mergeAll(
+    clientLayer(options.socket),
+    browserOpenerLayer.pipe(
+      Layer.provideMerge(credentialsLayer(options.credentials)),
+      Layer.provide(FetchHttpClient.layer),
+    ),
+  );
+
 const runLogin = Effect.fn("login.linear")(
   (options: {
     readonly clientId: string;
@@ -58,15 +67,7 @@ const runLogin = Effect.fn("login.linear")(
         `Logged in to Linear org "${result.organization}" as ${result.actorUserId}; Connection established.`,
       );
     }).pipe(
-      Effect.provide(
-        Layer.mergeAll(
-          clientLayer(options.socket),
-          browserOpenerLayer.pipe(
-            Layer.provideMerge(credentialsLayer(options.credentials)),
-            Layer.provide(FetchHttpClient.layer),
-          ),
-        ),
-      ),
+      Effect.provide(linearLoginLayer(options)),
       Effect.tapError((error) => Console.error(error instanceof Error ? error.message : String(error))),
     ),
 );
@@ -117,7 +118,7 @@ const runKeyLogin = (options: { readonly provider: string; readonly credentials:
     const result = yield* loginKey({ provider: options.provider, key });
     yield* Console.log(`Stored an API key for ${result.displayName}.`);
   }).pipe(
-    Effect.provide(credentialsLayer(options.credentials).pipe(Layer.provide(FetchHttpClient.layer))),
+    Effect.provide(Layer.provide(credentialsLayer(options.credentials), FetchHttpClient.layer)),
     Effect.tapError((error) => Console.error(error instanceof Error ? error.message : String(error))),
   );
 

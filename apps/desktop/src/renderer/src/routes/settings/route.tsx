@@ -9,7 +9,7 @@ import { SettingsSidebar } from "../../components/settings-sidebar";
 
 const SettingsSearch = Schema.Struct({
   focus: Schema.optionalKey(Schema.String.pipe(Schema.catchDecoding(() => Effect.succeedNone))),
-  jump: Schema.optionalKey(Schema.Number.pipe(Schema.catchDecoding(() => Effect.succeedNone))),
+  jump: Schema.optionalKey(Schema.Finite.pipe(Schema.catchDecoding(() => Effect.succeedNone))),
 });
 
 export const Route = createFileRoute("/settings")({

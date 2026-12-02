@@ -57,7 +57,7 @@ const keyProducers = {
   [Tag in WorkItemRef["_tag"]]: (ref: Extract<WorkItemRef, { readonly _tag: Tag }>) => string;
 };
 
-export const keyOf = (ref: WorkItemRef) => WorkItemKey.make(keyProducers[ref._tag](ref as never));
+export const keyOf = (ref: WorkItemRef) => WorkItemKey.make(WorkItemRef.match(ref, keyProducers));
 
 const RefInput = Data.taggedEnum<typeof WorkItemRef.Encoded>();
 const keyParsers = new Map<

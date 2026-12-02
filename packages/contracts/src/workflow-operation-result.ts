@@ -1,9 +1,9 @@
 import * as JsonSchema from "effect/JsonSchema";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import { TrimmedNonEmptyString, type WorkspaceId } from "./base-schemas";
 import {
-  WorkflowNodeId,
   type WorkflowOperation,
   WorkflowReviewComment,
   type WorkflowTransition,
@@ -112,21 +112,19 @@ export const matchWorkflowTransitions = (
   operation: WorkflowOperation,
   answers: Readonly<Record<string, string>>,
 ) =>
-  operation.transitions.filter((transition) =>
-    transitionMatches(
-      transition,
-      Object.entries(answers).map(([question, choice]) => ({
-        question: Schema.decodeSync(WorkflowNodeId)(question),
-        choice: Schema.decodeSync(WorkflowNodeId)(choice),
-      })),
-    ),
+  operation.transitions.filter(({ when }) =>
+    when.every(({ question, choice }) => answers[question] === choice),
   );
 
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+
 export const transitionKey = (transition: Pick<WorkflowTransition, "when">) =>
-  JSON.stringify(
-    [...transition.when]
-      .sort((left, right) => left.question.localeCompare(right.question))
-      .map(({ question, choice }) => [question, choice]),
+  Option.getOrThrow(
+    encodeJson(
+      [...transition.when]
+        .sort((left, right) => left.question.localeCompare(right.question))
+        .map(({ question, choice }) => [question, choice]),
+    ),
   );
 
 export const answerCombinations = (operation: WorkflowOperation) =>

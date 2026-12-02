@@ -4,6 +4,8 @@ import {
   connectionIdOf,
   type ParkRecord,
   WorkflowCatalogKey,
+  WorkflowId,
+  WorkflowNodeId,
 } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -12,7 +14,6 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 
 import type { ConnectionStoreService } from "./connection";
 import { CoordinationError, type CoordinationService, fold } from "./coordination";
@@ -31,12 +32,12 @@ const connection = Connection.make({
   account: "person@example.com",
   status: "established",
 });
-export const generated = Schema.decodeSync(WorkflowCatalogKey)("granola.note-generated");
-export const edited = Schema.decodeSync(WorkflowCatalogKey)("granola.note-edited");
+export const generated = WorkflowCatalogKey.make("granola.note-generated");
+export const edited = WorkflowCatalogKey.make("granola.note-edited");
 export const subscription: TriggerSubscription = {
-  workflow: Schema.decodeSync(Schema.String.pipe(Schema.brand("WorkflowId")))("granola-to-issue"),
-  trigger: Schema.decodeSync(Schema.String.pipe(Schema.brand("WorkflowNodeId")))("note"),
-  operation: Schema.decodeSync(Schema.String.pipe(Schema.brand("WorkflowNodeId")))("extract"),
+  workflow: WorkflowId.make("granola-to-issue"),
+  trigger: WorkflowNodeId.make("note"),
+  operation: WorkflowNodeId.make("extract"),
   entry: generated,
   parameters: [],
   filters: [],
@@ -151,33 +152,31 @@ export const httpAdapters = (
 ) =>
   Effect.gen(function* () {
     const index = yield* Ref.make(0);
+    const context = yield* Effect.context<never>();
     const fetch = (input: RequestInfo | URL, init?: RequestInit) => {
       const request = input instanceof Request ? input : new Request(input, init);
-      return Effect.all({
-        body: Effect.promise(() => request.clone().text()),
-        response: Ref.modify(index, (current) => [responses[current], current + 1]),
-      }).pipe(
+      return Effect.all(
+        {
+          body: Effect.promise(() => request.clone().text()),
+          response: Ref.modify(index, (current) => [responses[current], current + 1]),
+        },
+        { concurrency: 1 },
+      ).pipe(
         Effect.tap(({ body }) =>
           Effect.all(
             [
               Ref.update(urls, (current) => [...current, urlOf(input)]),
               Ref.update(bodies, (current) => [...current, body]),
             ],
-            { discard: true },
+            { concurrency: 1, discard: true },
           ),
         ),
-        Effect.map(
-          ({ response }) =>
-            new Response(JSON.stringify(response), {
-              status: 200,
-              headers: { "content-type": "application/json" },
-            }),
-        ),
-        Effect.runPromise,
+        Effect.map(({ response }) => Response.json(response, { status: 200 })),
+        Effect.runPromiseWith(context),
       );
     };
-    const context = yield* Layer.build(
+    const clientContext = yield* Layer.build(
       FetchHttpClient.layer.pipe(Layer.provide(Layer.succeed(FetchHttpClient.Fetch, fetch))),
     );
-    return makeGranolaSourceAdapters(Context.get(context, HttpClient.HttpClient));
+    return makeGranolaSourceAdapters(Context.get(clientContext, HttpClient.HttpClient));
   });

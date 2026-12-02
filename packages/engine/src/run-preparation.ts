@@ -34,6 +34,7 @@ import { pluginMcpServers } from "./run-plan-mcp";
 import { HarnessPreflight, harnessOptions } from "./run-plan-resolution";
 import { SessionStore } from "./session-store";
 import { SourceControlProvider } from "./source-control";
+import { ToolGate } from "./tool-gate";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { ticketSlug, WorktreeManager } from "./worktree";
@@ -107,6 +108,7 @@ export const make = Effect.gen(function* () {
   const worktrees = Option.getOrNull(yield* Effect.serviceOption(WorktreeManager));
   const plugins = yield* PluginManager;
   const store = yield* ControlStore;
+  const toolGate = yield* ToolGate;
 
   const admittedSkills = Effect.fn("RunPreparation.admittedSkills")(function* (
     workspace: RegisteredWorkspace | null,
@@ -144,7 +146,7 @@ export const make = Effect.gen(function* () {
             Effect.orElseSucceed(() => []),
           )
         : [];
-    return pluginMcpServers({ contributions, settings, workspace });
+    return pluginMcpServers({ contributions, settings, workspace, gateEndpoint: toolGate.endpoint });
   });
 
   const preflight = Effect.fn("RunPreparation.preflight")(function* (

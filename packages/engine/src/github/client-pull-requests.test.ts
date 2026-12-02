@@ -258,11 +258,14 @@ describe("GitHub client", () => {
 
     return Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const [pull, diff, files] = yield* Effect.all([
-        client.getPull(repo, 480),
-        client.getPullDiff(repo, "base-sha", "head-sha"),
-        client.listPullFiles(repo, "base-sha", "head-sha"),
-      ]);
+      const [pull, diff, files] = yield* Effect.all(
+        [
+          client.getPull(repo, 480),
+          client.getPullDiff(repo, "base-sha", "head-sha"),
+          client.listPullFiles(repo, "base-sha", "head-sha"),
+        ],
+        { concurrency: 1 },
+      );
 
       assert.strictEqual(pull.title, "Review this change");
       assert.strictEqual(pull.body, "Please review the implementation.");

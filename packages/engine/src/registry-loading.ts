@@ -241,8 +241,10 @@ export const loadAvailableState = Effect.fn("WorkspaceRegistry.loadAvailableStat
   authoringRoots: AuthoringRoots,
 ) {
   const rows = yield* selectRows(sql);
-  const outcomes = yield* Effect.forEach(rows, (row) =>
-    loadRegistrationChange(services, row, authoringRoots),
+  const outcomes = yield* Effect.forEach(
+    rows,
+    (row) => loadRegistrationChange(services, row, authoringRoots),
+    { concurrency: 1 },
   );
   const workspaces = outcomes.flatMap((outcome) =>
     outcome._tag === "Registered" ? [outcome.workspace] : [],
