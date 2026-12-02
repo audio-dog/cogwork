@@ -23,6 +23,7 @@ import type { ContextAssembler } from "./context-assembler";
 import { bootControlStoreLayer, ControlStore } from "./control-store";
 import { Coordination } from "./coordination";
 import { makeControlStoreCoordination } from "./coordination-control-store";
+import { layer as coordinationWritesLayer, withWriteSignals } from "./coordination-writes";
 import type { CredentialStore } from "./credential-store";
 import { layer as daemonEventBusLayer } from "./daemon-event-bus";
 import { daemonInfoLayer } from "./daemon-handlers";
@@ -196,9 +197,10 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
   const machineReadiness = machineReadinessLayer.pipe(
     Layer.provide(Layer.mergeAll(controlStore, registry, connections, harnessReadiness, plugins)),
   );
-  const coordination = Layer.effect(Coordination, withParkNotices(makeControlStoreCoordination)).pipe(
-    Layer.provide(Layer.mergeAll(controlStore, issueTracker, registry)),
-  );
+  const coordination = Layer.effect(
+    Coordination,
+    withWriteSignals(withParkNotices(makeControlStoreCoordination)),
+  ).pipe(Layer.provide(Layer.mergeAll(controlStore, issueTracker, registry, coordinationWritesLayer)));
   const workflowActionPlans = workflowActionPlanStoreLayer.pipe(Layer.provide(controlStore));
   const triggerSources: Layer.Layer<
     TriggerSources,
@@ -236,6 +238,7 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
       Layer.mergeAll(
         workflows,
         coordination,
+        coordinationWritesLayer,
         triggerSources,
         triggerObservationStore,
         daemonEventBusLayer,

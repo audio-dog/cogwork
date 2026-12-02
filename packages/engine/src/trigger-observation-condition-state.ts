@@ -1,4 +1,4 @@
-import { keyOf, type WorkflowCatalogKey } from "@cogwork/contracts";
+import { keyOf, type WorkflowCatalogKey, type WorkItemKey } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
@@ -27,18 +27,18 @@ const conditionIdentity = (event: TriggerEvent) =>
   );
 
 interface HeldConditions {
-  readonly items: ReadonlyMap<string, ReadonlyMap<string, TriggerEvent>>;
+  readonly items: ReadonlyMap<WorkItemKey, ReadonlyMap<string, TriggerEvent>>;
   readonly settled: ReadonlyMap<string, string>;
 }
 
-export interface ConditionDecision {
+interface ConditionDecision {
   readonly event: TriggerEvent;
   readonly addressed: ReadonlyArray<TriggerSubscription>;
   readonly unprocessed: ReadonlyArray<TriggerSubscription>;
 }
 
-const without = <A>(entries: ReadonlyMap<string, A>, identity: string) =>
-  new Map([...entries].filter(([key]) => key !== identity));
+export const without = <K, A>(entries: ReadonlyMap<K, A>, key: K) =>
+  new Map([...entries].filter(([candidate]) => candidate !== key));
 
 const heldEvent = (current: HeldConditions, event: TriggerEvent) =>
   current.items.get(keyOf(event.key))?.get(conditionIdentity(event));
@@ -80,7 +80,7 @@ export const isConditionMatchRow =
   (conditionEntries: ReadonlySet<WorkflowCatalogKey>) => (admission: TriggerAdmission) =>
     conditionEntries.has(admission.event.entry) && !lineageActed(admission);
 
-export const make = (changed: (item: string) => Effect.Effect<void>) =>
+export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
   Effect.gen(function* () {
     const held = yield* Ref.make<HeldConditions>({ items: new Map(), settled: new Map() });
 
@@ -120,7 +120,7 @@ export const make = (changed: (item: string) => Effect.Effect<void>) =>
       holdsRevision,
       replace,
       forget,
-      heldOf: (item: string) =>
+      heldOf: (item: WorkItemKey) =>
         Effect.map(Ref.get(held), ({ items }) => [...(items.get(item)?.values() ?? [])]),
       items: Effect.map(Ref.get(held), ({ items }) => [...items.keys()]),
       clearSettled: Ref.update(held, (current) => ({ ...current, settled: new Map() })),

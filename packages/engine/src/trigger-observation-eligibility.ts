@@ -1,9 +1,9 @@
 import {
-  DaemonEvent,
   keyOf,
   type WaitingItem,
   type WorkflowCatalogKey,
   type WorkflowId,
+  type WorkItemKey,
   WorkItemRef,
 } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
@@ -22,7 +22,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
 import { Coordination, type CoordinationGate, type CoordinationView, defaultClaimant } from "./coordination";
-import { DaemonEventBus } from "./daemon-event-bus";
+import { CoordinationWrites } from "./coordination-writes";
 import { providerPollInterval } from "./provider-trigger-source";
 import {
   admissionIsOlder,
@@ -36,7 +36,12 @@ import {
   type TriggerAdmission,
   queuedAdmissionOrder,
 } from "./trigger-observation-admission";
-import { type ConditionState, decisionOf, isConditionMatchRow } from "./trigger-observation-condition-state";
+import {
+  type ConditionState,
+  decisionOf,
+  isConditionMatchRow,
+  without,
+} from "./trigger-observation-condition-state";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import { failingFilterReasons, fingerprintOf } from "./trigger-observation-subscriptions";
 import type { TriggerEvent, TriggerSource, TriggerSubscription } from "./trigger-source";
@@ -64,7 +69,7 @@ export interface ItemFacts {
   readonly readAtMillis: number;
 }
 
-export interface DecisionContext {
+interface DecisionContext {
   readonly conditionEntries: ReadonlySet<WorkflowCatalogKey>;
   readonly filterNames: ReadonlyMap<WorkflowCatalogKey, string>;
 }
@@ -102,7 +107,7 @@ const followUpOf = (pending: ReadonlyArray<TriggerAdmission>, view: Coordination
     .map(({ admission }) => admission)
     .toSorted(olderFirst)
     .slice(0, -1);
-  return { handBack, superseded: handBack ? superseded : [] };
+  return { handBack, superseded };
 };
 
 const advancedPast = (
@@ -187,9 +192,6 @@ const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 const rowsFingerprint = (rows: ReadonlyArray<TriggerAdmission>) => Option.getOrThrow(encodeJson(rows));
 const noRows = rowsFingerprint([]);
 
-const withoutKey = <A>(entries: ReadonlyMap<string, A>, key: string) =>
-  new Map([...entries].filter(([candidate]) => candidate !== key));
-
 const hasReady = (verdicts: ReadonlyArray<Verdict>) => verdicts.some(Verdict.$is("Ready"));
 
 const retryAtOf = (verdicts: ReadonlyArray<Verdict>) =>
@@ -208,9 +210,9 @@ const readyOf = (verdicts: ReadonlyArray<Verdict>) =>
     .map(({ admission }) => admission);
 
 export const makeDecisionQueue = Effect.gen(function* () {
-  const queued = yield* Ref.make<ReadonlyMap<string, number | null>>(new Map());
+  const queued = yield* Ref.make<ReadonlyMap<WorkItemKey, number | null>>(new Map());
   const wake = yield* Queue.sliding<void>(1);
-  const add = (items: ReadonlyArray<string>, changedAtMillis: number | null) =>
+  const add = (items: ReadonlyArray<WorkItemKey>, changedAtMillis: number | null) =>
     Ref.update(
       queued,
       (current) =>
@@ -220,24 +222,24 @@ export const makeDecisionQueue = Effect.gen(function* () {
         ]),
     ).pipe(Effect.andThen(Queue.offer(wake, undefined)), Effect.asVoid);
   return {
-    enqueue: (items: ReadonlyArray<string>) => add(items, null),
-    enqueueChange: (item: string) =>
+    enqueue: (items: ReadonlyArray<WorkItemKey>) => add(items, null),
+    enqueueChange: (item: WorkItemKey) =>
       Effect.flatMap(Clock.currentTimeMillis, (atMillis) => add([item], atMillis)),
-    take: Ref.getAndSet(queued, new Map<string, number | null>()),
+    take: Ref.getAndSet(queued, new Map<WorkItemKey, number | null>()),
     awaitQueued: Queue.take(wake),
   };
 });
 
-export type DecisionQueue = Effect.Success<typeof makeDecisionQueue>;
+type DecisionQueue = Effect.Success<typeof makeDecisionQueue>;
 
 interface Decided {
-  readonly verdicts: ReadonlyMap<string, ReadonlyArray<Verdict>>;
-  readonly storedFingerprints: ReadonlyMap<string, string>;
+  readonly verdicts: ReadonlyMap<WorkItemKey, ReadonlyArray<Verdict>>;
+  readonly storedFingerprints: ReadonlyMap<WorkItemKey, string>;
   readonly subscriptionsFingerprint: string;
 }
 
-interface Snapshot {
-  readonly storedByItem: ReadonlyMap<string, ReadonlyArray<TriggerAdmission>>;
+interface PendingWork {
+  readonly storedByItem: ReadonlyMap<WorkItemKey, ReadonlyArray<TriggerAdmission>>;
   readonly subscriptions: ReadonlyArray<TriggerSubscription>;
   readonly enabled: ReadonlySet<WorkflowId>;
   readonly subscriptionsFingerprint: string;
@@ -256,7 +258,7 @@ export const make = <E>(options: {
     const workflows = yield* Workflows;
     const coordination = yield* Coordination;
     const store = yield* TriggerObservationStore;
-    const bus = yield* DaemonEventBus;
+    const writes = yield* CoordinationWrites;
     const context = {
       conditionEntries: options.conditionEntries,
       filterNames: new Map(
@@ -268,24 +270,24 @@ export const make = <E>(options: {
       storedFingerprints: new Map(),
       subscriptionsFingerprint: "",
     });
-    const timers = yield* FiberMap.make<string>();
+    const timers = yield* FiberMap.make<WorkItemKey>();
     const deciding = Semaphore.makeUnsafe(1);
 
-    const snapshot = Effect.fn("TriggerObservation.snapshot")(function* () {
+    const readPending = Effect.fn("TriggerObservation.readPending")(function* () {
       const [stored, listed, subscriptions] = yield* Effect.all(
         [store.admissions, workflows.list, options.publishedSubscriptions],
         { concurrency: 1 },
       );
       const enabled = new Set(listed.workflows.filter(({ enabled }) => enabled).map(({ id }) => id));
       return {
-        storedByItem: Map.groupBy<string, TriggerAdmission>(stored, ({ event }) => keyOf(event.key)),
+        storedByItem: Map.groupBy(stored, ({ event }) => keyOf(event.key)),
         subscriptions,
         enabled,
         subscriptionsFingerprint: `${[...enabled].join(",")}:${fingerprintOf(subscriptions)}`,
-      } satisfies Snapshot;
+      } satisfies PendingWork;
     });
 
-    const decideAfter = (item: string, delay: Duration.Input) =>
+    const decideAfter = (item: WorkItemKey, delay: Duration.Input) =>
       FiberMap.run(timers, item, Effect.sleep(delay).pipe(Effect.andThen(decisions.enqueue([item])))).pipe(
         Effect.asVoid,
       );
@@ -311,17 +313,17 @@ export const make = <E>(options: {
       return { facts: next, decision: decideItem(next, context) };
     });
 
-    const forgetItem = (item: string) =>
+    const forgetItem = (item: WorkItemKey) =>
       Ref.update(decided, (current) => ({
         ...current,
-        verdicts: withoutKey(current.verdicts, item),
-        storedFingerprints: withoutKey(current.storedFingerprints, item),
+        verdicts: without(current.verdicts, item),
+        storedFingerprints: without(current.storedFingerprints, item),
       }));
 
     const decide = Effect.fn("TriggerObservation.decide")(function* (
-      item: string,
+      item: WorkItemKey,
       changedAtMillis: number | null,
-      current: Snapshot,
+      current: PendingWork,
     ) {
       yield* Effect.annotateCurrentSpan({ item });
       const stored = current.storedByItem.get(item) ?? [];
@@ -343,10 +345,13 @@ export const make = <E>(options: {
       const remaining = facts.stored.filter((row) => !decision.withdrawn.includes(row));
       const previous = yield* Ref.getAndUpdate(decided, (state) => ({
         ...state,
-        verdicts: new Map(state.verdicts).set(item, decision.verdicts),
+        verdicts:
+          decision.verdicts.length === 0
+            ? without(state.verdicts, item)
+            : new Map(state.verdicts).set(item, decision.verdicts),
         storedFingerprints:
           remaining.length === 0
-            ? withoutKey(state.storedFingerprints, item)
+            ? without(state.storedFingerprints, item)
             : new Map(state.storedFingerprints).set(item, rowsFingerprint(remaining)),
       }));
       yield* Effect.annotateCurrentSpan({ verdicts: decision.verdicts.map(({ _tag }) => _tag).join(",") });
@@ -359,7 +364,7 @@ export const make = <E>(options: {
     });
 
     const decideLaterOnFailure =
-      (items: ReadonlyArray<string>) =>
+      (items: ReadonlyArray<WorkItemKey>) =>
       <A, E2, R>(effect: Effect.Effect<A, E2, R>) =>
         effect.pipe(
           Effect.catchCause((cause) =>
@@ -381,13 +386,16 @@ export const make = <E>(options: {
           ),
         );
 
-    const decideBatch = (batch: ReadonlyMap<string, number | null>) =>
-      snapshot().pipe(
+    const decideBatch = (batch: ReadonlyMap<WorkItemKey, number | null>) =>
+      readPending().pipe(
         Effect.flatMap((current) =>
           Effect.forEach(
             batch,
             ([item, changedAtMillis]) =>
-              decide(item, changedAtMillis, current).pipe(decideLaterOnFailure([item])),
+              decide(item, changedAtMillis, current).pipe(
+                decideLaterOnFailure([item]),
+                Effect.annotateLogs({ item }),
+              ),
             { concurrency: 1, discard: true },
           ),
         ),
@@ -402,7 +410,7 @@ export const make = <E>(options: {
       );
 
     const resync = Effect.fn("TriggerObservation.resync")(function* () {
-      const current = yield* snapshot();
+      const current = yield* readPending();
       const { verdicts, storedFingerprints, subscriptionsFingerprint } = yield* Ref.get(decided);
       if (subscriptionsFingerprint !== current.subscriptionsFingerprint) {
         yield* Ref.update(decided, (state) => ({
@@ -414,7 +422,7 @@ export const make = <E>(options: {
         return yield* decisions.enqueue([...verdicts.keys(), ...current.storedByItem.keys(), ...held]);
       }
       const items = new Set([...current.storedByItem.keys(), ...storedFingerprints.keys()]);
-      const isMoved = (item: string) =>
+      const isMoved = (item: WorkItemKey) =>
         rowsFingerprint(current.storedByItem.get(item) ?? []) !== (storedFingerprints.get(item) ?? noRows);
       yield* decisions.enqueue([...items].filter(isMoved));
     });
@@ -425,11 +433,9 @@ export const make = <E>(options: {
       Effect.forever,
       Effect.forkScoped,
     );
-    const daemonEvents = yield* bus.subscribe();
-    yield* PubSub.take(daemonEvents).pipe(
-      Effect.flatMap((event) =>
-        DaemonEvent.guards.RunChanged(event) ? decisions.enqueue([event.run.workItem]) : Effect.void,
-      ),
+    const written = yield* writes.subscribe;
+    yield* PubSub.take(written).pipe(
+      Effect.flatMap((item) => decisions.enqueue([item])),
       Effect.forever,
       Effect.forkScoped,
     );

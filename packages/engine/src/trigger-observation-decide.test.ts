@@ -1,4 +1,4 @@
-import { WorkflowCatalogKey, WorkItemId } from "@cogwork/contracts";
+import { type HandbackRecord, ParkRecord, WorkflowCatalogKey, WorkItemId } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
@@ -9,6 +9,7 @@ import { TestClock } from "effect/testing";
 import * as Tracer from "effect/Tracer";
 
 import { CoordinationGate, type CoordinationService, fold } from "./coordination";
+import { layer as coordinationWritesLayer, withWriteSignals } from "./coordination-writes";
 import { trackerTriggerEntries } from "./tracker-trigger-source";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
 import { decideItem, type ItemFacts, Verdict } from "./trigger-observation-eligibility";
@@ -100,6 +101,9 @@ const decisionCases: ReadonlyArray<{
   },
 ];
 
+const revisionsOf = (ready: ReadonlyArray<TriggerAdmission>) =>
+  ready.map(({ event: { revision } }) => revision);
+
 const changeToReady = "cogwork_trigger_observation_change_to_ready_duration";
 const changeToReadyCount = (snapshots: ReadonlyArray<Metric.Metric.Snapshot>) =>
   snapshots
@@ -142,15 +146,56 @@ layer(NodeServices.layer)((it) => {
         store,
         coordination: countingReads(base, reads),
       });
-      const revisionsOf = (ready: ReadonlyArray<TriggerAdmission>) =>
-        ready.map(({ event: { revision } }) => revision);
-
       assert.deepStrictEqual(revisionsOf(yield* observation.eligible), [event.revision]);
       yield* observation.queue;
       assert.deepStrictEqual(revisionsOf(yield* observation.eligible), [event.revision]);
 
       assert.strictEqual(yield* Ref.get(reads), 1);
     }).pipe(Effect.scoped),
+  );
+
+  it.effect("decides an item again when the engine writes its Coordination", () =>
+    Effect.gen(function* () {
+      const store = yield* makeMemoryTriggerObservationStore;
+      yield* store.putAll([admission]);
+      const handbacks = yield* Ref.make<ReadonlyArray<HandbackRecord>>([]);
+      const read = () =>
+        Effect.map(Ref.get(handbacks), (recorded) =>
+          fold(
+            {
+              claim: null,
+              attempts: [],
+              handbacks: recorded,
+              parks: [ParkRecord.make({ reason: { _tag: "Stuck", summary: "needs a person" }, atMillis: 1 })],
+              revision: { observed: event.revision, processed: {} },
+            },
+            "cogwork",
+            0,
+          ),
+        );
+      const base = coordinationService(
+        store.processed,
+        yield* Ref.make(0),
+        yield* Ref.make<string | null>(null),
+      );
+      const coordination = yield* withWriteSignals(
+        Effect.succeed({
+          ...base,
+          read,
+          handBack: (_ref, { by }) =>
+            Ref.update(handbacks, (current) => [...current, { by, note: null, atMillis: 2 }]).pipe(
+              Effect.andThen(read()),
+            ),
+        } satisfies CoordinationService),
+      );
+      const { observation } = yield* makeWorkspaceObservation({ store, coordination });
+      assert.deepStrictEqual(revisionsOf(yield* observation.eligible), []);
+
+      yield* coordination.handBack(event.key, { by: "owner" });
+      yield* TestClock.adjust("1 second");
+
+      assert.deepStrictEqual(revisionsOf(yield* observation.eligible), [event.revision]);
+    }).pipe(Effect.provide(coordinationWritesLayer), Effect.scoped),
   );
 
   it.effect("decides an item once more after ten changes arrive while it is decided", () =>
