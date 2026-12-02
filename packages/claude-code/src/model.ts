@@ -47,15 +47,17 @@ const resolvedOptions = (model: HarnessManagedCatalogModel, selections: ClaudeMo
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
+const optionErrors = (model: HarnessManagedCatalogModel, id: string, value: string | boolean) => {
+  const descriptor = model.options?.find((option) => option.id === id);
+  if (!descriptor) return [`Claude model ${model.value} does not declare option ${id}`];
+  return harnessModelOptionAccepts(descriptor, value)
+    ? []
+    : [`Claude model ${model.value} option ${id} does not allow ${Option.getOrThrow(encodeJson(value))}`];
+};
+
 const selectionError = (model: HarnessManagedCatalogModel, selections: ClaudeModelOptions) =>
   Object.entries(selections)
-    .flatMap(([id, value]) => {
-      const descriptor = model.options?.find((option) => option.id === id);
-      if (!descriptor) return [`Claude model ${model.value} does not declare option ${id}`];
-      return harnessModelOptionAccepts(descriptor, value)
-        ? []
-        : [`Claude model ${model.value} option ${id} does not allow ${Option.getOrThrow(encodeJson(value))}`];
-    })
+    .flatMap(([id, value]) => optionErrors(model, id, value))
     .at(0);
 
 export const claudeNativeSelection = (

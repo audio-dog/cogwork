@@ -15,20 +15,21 @@ interface LogProbeService {
   readonly entries: Effect.Effect<ReadonlyArray<CapturedLog>>;
 }
 
+const logProbeOf = (entries: MutableRef.MutableRef<ReadonlyArray<CapturedLog>>): LogProbeService => ({
+  capture: (entry) => MutableRef.update(entries, (current) => [...current, entry]),
+  entries: Effect.sync(() => entries.current),
+});
+
 export class LogProbe extends Context.Service<LogProbe, LogProbeService>()(
   "@cogwork/engine/testing/log-probe/LogProbe",
 ) {
-  static readonly layer = Layer.sync(LogProbe, () => {
-    const entries = MutableRef.make<ReadonlyArray<CapturedLog>>([]);
-    return {
-      capture: (entry) => MutableRef.update(entries, (current) => [...current, entry]),
-      entries: Effect.sync(() => MutableRef.get(entries)),
-    };
-  });
+  static readonly layer = Layer.sync(LogProbe, () =>
+    logProbeOf(MutableRef.make<ReadonlyArray<CapturedLog>>([])),
+  );
   static readonly captureLayer = Logger.layer([
     Effect.map(LogProbe, (probe) =>
       Logger.make<unknown, void>(({ fiber, message }) =>
-        probe.capture({ message, annotations: { ...fiber.getRef(References.CurrentLogAnnotations) } }),
+        probe.capture({ message, annotations: fiber.getRef(References.CurrentLogAnnotations) }),
       ),
     ),
   ]).pipe(Layer.provideMerge(LogProbe.layer));

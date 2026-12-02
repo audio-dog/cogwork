@@ -18,6 +18,7 @@ import { claudeCodeByok } from "@tanstack/ai-claude-code/byok";
 import { createSecrets, type SandboxHandle } from "@tanstack/ai-sandbox";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
@@ -127,11 +128,6 @@ const claudeCommand = Effect.fn("ClaudeCode.command")(
     ),
 );
 
-const requireCommandSuccess = (
-  result: ClaudeCommandResult,
-  failure: (result: ClaudeCommandResult) => Harness.HarnessError,
-) => (result.exitCode === 0 ? Effect.succeed(result) : Effect.fail(failure(result)));
-
 const commandOutput = (result: ClaudeCommandResult) => result.stdout.trim() || result.stderr.trim();
 
 const successfulCommand = (
@@ -141,7 +137,7 @@ const successfulCommand = (
   failure: (result: ClaudeCommandResult) => Harness.HarnessError,
 ) =>
   claudeCommand(sandbox, executable, argument).pipe(
-    Effect.flatMap((result) => requireCommandSuccess(result, failure)),
+    Effect.filterOrFail((result) => result.exitCode === 0, failure),
   );
 
 const successfulCommandOutput = (
@@ -161,14 +157,15 @@ const authenticationExitError = (result: ClaudeCommandResult) =>
 
 const versionParts = (version: string) => {
   const match = version.match(/\b(\d+)\.(\d+)\.(\d+)\b/);
-  if (!match) return null;
-  return [Number(match[1]), Number(match[2]), Number(match[3])] as const;
+  if (!match) return Option.none();
+  return Option.some([Number(match[1]), Number(match[2]), Number(match[3])] as const);
 };
 
-const versionCompatible = (version: string) => {
-  const parts = versionParts(version);
-  return parts?.[0] === supportedClaudeMajor && HarnessBridge.versionAtLeast(parts, minimumClaudeVersion);
-};
+const versionCompatible = (version: string) =>
+  Option.exists(
+    versionParts(version),
+    (parts) => parts[0] === supportedClaudeMajor && HarnessBridge.versionAtLeast(parts, minimumClaudeVersion),
+  );
 
 const setupGuidance = (mode: ClaudeAuthenticationMode, error: Harness.HarnessError) => {
   const profile = authenticationProfiles[mode];
@@ -241,8 +238,7 @@ const readVersion = (sandbox: SandboxHandle, executable: string) =>
 
 const probeHostAuthentication = (sandbox: SandboxHandle, executable: string) =>
   successfulCommand(sandbox, executable, "auth status --json", authenticationExitError).pipe(
-    Effect.as(null),
-    Effect.catch((error) => Effect.succeed(setupGuidance("host", error))),
+    Effect.match({ onSuccess: () => null, onFailure: (error) => setupGuidance("host", error) }),
   );
 
 const byokCredentialError = (error: CredentialStore.CredentialError) =>
@@ -250,10 +246,9 @@ const byokCredentialError = (error: CredentialStore.CredentialError) =>
 
 const probeByokAuthentication = Effect.fn("ClaudeCode.probeByokAuthentication")(function* () {
   const credentials = yield* CredentialStore.CredentialStore;
-  return yield* credentials.providerKey(anthropicProviderAccount).pipe(
-    Effect.as(null),
-    Effect.catch((error) => Effect.succeed(byokCredentialError(error))),
-  );
+  return yield* credentials
+    .providerKey(anthropicProviderAccount)
+    .pipe(Effect.match({ onSuccess: () => null, onFailure: byokCredentialError }));
 });
 
 const probeAuthentication = (mode: ClaudeAuthenticationMode, sandbox: SandboxHandle, executable: string) =>
