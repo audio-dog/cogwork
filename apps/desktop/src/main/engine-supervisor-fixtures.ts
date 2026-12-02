@@ -41,6 +41,10 @@ class FakeOutput {
     Queue.offerUnsafe(this.queue, encoder.encode(text));
   }
 
+  offer(text: string) {
+    return Queue.offer(this.queue, encoder.encode(text));
+  }
+
   end(text = "") {
     if (text) this.write(text);
     Queue.endUnsafe(this.queue);
@@ -60,6 +64,9 @@ export class FakeChild {
   private readonly exited = Deferred.makeUnsafe<ChildProcessSpawner.ExitCode>();
   private readonly profileResponses = new FakeOutput();
   private referenced = true;
+  private readonly reference = Effect.sync(() => {
+    this.referenced = true;
+  });
   readonly handle = ChildProcessSpawner.makeHandle({
     pid: ChildProcessSpawner.ProcessId(this.pid),
     stdin: Sink.drain,
@@ -74,11 +81,8 @@ export class FakeChild {
         this.killOptions.push(options ?? {});
         this.beforeKill();
         this.signals.push(signal);
-        if (signal === this.exitOnSignal) {
-          this.close(0);
-          return;
-        }
-        if (options?.forceKillAfter !== undefined) this.signals.push("SIGKILL");
+        if (signal === this.exitOnSignal) this.close(0);
+        else if (options?.forceKillAfter !== undefined) this.signals.push("SIGKILL");
       }).pipe(Effect.andThen(this.awaitExitAfterKill())),
     getInputFd: (fd) =>
       fd === 3
@@ -93,10 +97,7 @@ export class FakeChild {
     unref: Effect.sync(() => {
       this.unrefCount += 1;
       this.referenced = false;
-      return Effect.sync(() => {
-        this.referenced = true;
-      });
-    }),
+    }).pipe(Effect.map(() => this.reference)),
   });
 
   constructor(
@@ -108,7 +109,6 @@ export class FakeChild {
 
   private awaitExitAfterKill() {
     if (this.killFailure) return Effect.fail(this.killFailure);
-    if (this.exitOnSignal === null) return Effect.never;
     return Deferred.await(this.exited).pipe(Effect.asVoid);
   }
 
@@ -120,7 +120,8 @@ export class FakeChild {
   respond(response: ProcessProfileResponse) {
     return encodeProfileResponse(response).pipe(
       Effect.orDie,
-      Effect.flatMap((text) => Effect.sync(() => this.profileResponses.write(`${text}\n`))),
+      Effect.flatMap((text) => this.profileResponses.offer(`${text}\n`)),
+      Effect.asVoid,
     );
   }
 
@@ -129,17 +130,19 @@ export class FakeChild {
   }
 
   finalize() {
-    return Deferred.isDone(this.exited).pipe(
-      Effect.flatMap((exited) => (exited || !this.referenced ? Effect.void : Effect.never)),
-    );
+    return this.referenced ? Deferred.await(this.exited).pipe(Effect.asVoid) : Effect.void;
   }
 
   private send(text: string) {
     return decodeProfileRequest(text).pipe(
       Effect.orDie,
-      Effect.tap((message) => Effect.sync(() => this.messages.push(message))),
-      Effect.flatMap((message) => this.onSend(message)),
+      Effect.flatMap((message) => this.receive(message)),
     );
+  }
+
+  private receive(message: ProcessProfileRequest) {
+    this.messages.push(message);
+    return this.onSend(message);
   }
 }
 
@@ -167,14 +170,12 @@ export const options = (
     forceKillTimeout: 0,
     ...supervisor,
     spawner: ChildProcessSpawner.make((childCommand) =>
-      Effect.acquireRelease(
-        Effect.sync(() => {
-          expect(ChildProcess.isStandardCommand(childCommand)).toBe(true);
-          const child = spawn(childCommand);
-          return { child, handle: child.handle };
-        }),
-        ({ child }) => child.finalize(),
-      ).pipe(Effect.map(({ handle }) => handle)),
+      Effect.gen(function* () {
+        expect(ChildProcess.isStandardCommand(childCommand)).toBe(true);
+        const child = spawn(childCommand);
+        yield* Effect.addFinalizer(() => child.finalize());
+        return child.handle;
+      }),
     ),
   };
 };
@@ -198,8 +199,9 @@ export const collectStatuses = (supervisor: EngineSupervisorService, count: numb
 export const yieldUntil = (predicate: () => boolean) =>
   Effect.yieldNow.pipe(Effect.repeat({ until: predicate }));
 
-export const crashChild = (child: FakeChild) => {
-  child.stdout.end();
-  child.stderr.end();
-  child.close(1);
-};
+export const crashChild = (child: FakeChild) =>
+  Effect.sync(() => {
+    child.stdout.end();
+    child.stderr.end();
+    child.close(1);
+  });

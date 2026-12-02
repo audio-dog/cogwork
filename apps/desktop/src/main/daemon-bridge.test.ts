@@ -1,3 +1,4 @@
+import { once } from "node:events";
 import * as net from "node:net";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -21,20 +22,15 @@ it.live("relays opaque frames and closes the socket with its owning scope", () =
     const connection = Deferred.makeUnsafe<net.Socket>();
     const received = Deferred.makeUnsafe<string>();
     const closed = Deferred.makeUnsafe<void>();
-    yield* Effect.acquireRelease(
-      Effect.callback<net.Server>((resume) => {
-        const server = net.createServer((socket) => {
-          Deferred.doneUnsafe(connection, Effect.succeed(socket));
-          socket.once("data", (chunk) => Deferred.doneUnsafe(received, Effect.succeed(chunk.toString())));
-          socket.once("close", () => Deferred.doneUnsafe(closed, Effect.void));
-        });
-        server.listen(socketPath, () => resume(Effect.succeed(server)));
-      }),
-      (server) =>
-        Effect.callback<void>((resume) => {
-          server.close(() => resume(Effect.void));
+    const server = yield* Effect.sync(
+      () =>
+        new net.Server((socket) => {
+          Deferred.doneUnsafe(connection, Exit.succeed(socket));
+          socket.once("data", (chunk) => Deferred.doneUnsafe(received, Exit.succeed(chunk.toString())));
+          socket.once("close", () => Deferred.doneUnsafe(closed, Exit.void));
         }),
-    );
+    ).pipe(Effect.acquireDisposable);
+    yield* Effect.promise(() => once(server.listen(socketPath), "listening"));
     const scope = yield* Effect.acquireRelease(Scope.make(), (owned) => Scope.close(owned, Exit.void));
 
     const port = yield* createDaemonBridgePort(socketPath, sink).pipe(Scope.provide(scope));

@@ -2,6 +2,7 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
@@ -31,7 +32,7 @@ const processHandle = (stdout = "", exitCode = 0) =>
     kill: () => Effect.void,
     getInputFd: () => Sink.drain,
     getOutputFd: () => Stream.empty,
-    unref: Effect.succeed(Effect.void),
+    unref: Exit.succeed(Effect.void),
   });
 
 const outputWithPath = (path: string) =>
@@ -60,15 +61,20 @@ class ResolverProbe extends Context.Service<ResolverProbe, ResolverProbeService>
 
 type Spawn = ChildProcessSpawner.ChildProcessSpawner["Service"]["spawn"];
 
+const stalledSpawn: Spawn = () =>
+  Deferred.await(Deferred.makeUnsafe<ChildProcessSpawner.ChildProcessHandle, PlatformError.PlatformError>());
+
+const recordingSpawn =
+  (probe: ResolverProbeService, spawn: Spawn): Spawn =>
+  (command) => {
+    MutableRef.update(probe.commands, (commands) => [...commands, command]);
+    return spawn(command);
+  };
+
 const spawnerLayer = (spawn: Spawn) =>
   Layer.effect(
     ChildProcessSpawner.ChildProcessSpawner,
-    Effect.map(ResolverProbe, (probe) =>
-      ChildProcessSpawner.make((command) => {
-        MutableRef.update(probe.commands, (commands) => [...commands, command]);
-        return spawn(command);
-      }),
-    ),
+    Effect.map(ResolverProbe, (probe) => ChildProcessSpawner.make(recordingSpawn(probe, spawn))),
   );
 
 const loggerLayer = Layer.unwrap(
@@ -189,7 +195,7 @@ describe("desktop environment", () => {
 
       assert.deepStrictEqual(environment, inheritedLinuxEnvironment);
       assert.isAbove(MutableRef.get(probe.messages).length, 0);
-    }).pipe(Effect.provide(testLayer(() => Effect.never))),
+    }).pipe(Effect.provide(testLayer(stalledSpawn))),
   );
 
   it.effect("preserves login shell defects", () =>
@@ -213,7 +219,7 @@ describe("desktop environment", () => {
       const exit = yield* Fiber.await(resolving);
 
       assert.isTrue(Exit.isFailure(exit) && Cause.hasInterrupts(exit.cause));
-    }).pipe(Effect.provide(testLayer(() => Effect.never))),
+    }).pipe(Effect.provide(testLayer(stalledSpawn))),
   );
 
   it.effect("reads launchctl only when the macOS login shell has no PATH", () =>
@@ -229,11 +235,13 @@ describe("desktop environment", () => {
       assert.strictEqual(environment.PATH, "/opt/homebrew/bin:/usr/bin:/bin");
     }).pipe(
       Effect.provide(
-        testLayer((command) => {
-          const stdout =
-            commandExecutable(command) === "/bin/launchctl" ? "/opt/homebrew/bin:/usr/bin\n" : "";
-          return Effect.succeed(processHandle(stdout));
-        }),
+        testLayer((command) =>
+          Effect.succeed(
+            processHandle(
+              commandExecutable(command) === "/bin/launchctl" ? "/opt/homebrew/bin:/usr/bin\n" : "",
+            ),
+          ),
+        ),
       ),
     ),
   );
@@ -270,7 +278,9 @@ describe("desktop environment", () => {
     }).pipe(
       Effect.provide(
         testLayer((command) =>
-          commandExecutable(command) === "/bin/launchctl" ? Effect.never : Effect.succeed(processHandle()),
+          commandExecutable(command) === "/bin/launchctl"
+            ? stalledSpawn(command)
+            : Effect.succeed(processHandle()),
         ),
       ),
     ),

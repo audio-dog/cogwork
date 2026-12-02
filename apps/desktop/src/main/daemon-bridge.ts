@@ -1,5 +1,5 @@
 import { NodeSocket } from "@effect/platform-node";
-import { Deferred, Effect, Predicate, Scope } from "effect";
+import { Deferred, Effect, Option, Predicate, Scope } from "effect";
 import * as Socket from "effect/socket/Socket";
 
 import { type DaemonReachabilityError, waitForDaemonListening } from "./wait-for-socket";
@@ -19,11 +19,50 @@ export interface DaemonBridgePort {
 const connectTimeout = "10 seconds";
 
 const closedReason = (error: BridgeFailure) => {
-  if (!Socket.SocketError.is(error)) return error.message;
-  if (!Predicate.isTagged(error.reason, "SocketCloseError")) return error.message;
-  if (error.reason.code === 1000) return null;
-  return error.reason.closeReason ?? error.message;
+  if (!Socket.SocketError.is(error)) return Option.some(error.message);
+  if (!Predicate.isTagged(error.reason, "SocketCloseError")) return Option.some(error.message);
+  if (error.reason.code === 1000) return Option.none();
+  return Option.some(error.reason.closeReason ?? error.message);
 };
+
+const deliverFrames = (
+  pull: Effect.Effect<ReadonlyArray<Uint8Array>, Socket.SocketError>,
+  sink: DaemonBridgeSink,
+) =>
+  pull.pipe(
+    Effect.map((frames) => frames.forEach(sink.onData)),
+    Effect.forever,
+  );
+
+const relayFrames = (
+  socket: Socket.Socket,
+  connected: Deferred.Deferred<void, BridgeFailure>,
+  sink: DaemonBridgeSink,
+) =>
+  Socket.readerBytes(socket).pipe(
+    Effect.tap(() => Deferred.succeed(connected, undefined)),
+    Effect.flatMap((pull) => deliverFrames(pull, sink)),
+    Effect.scoped,
+  );
+
+const listenAndRelay = (
+  socketPath: string,
+  socket: Socket.Socket,
+  connected: Deferred.Deferred<void, BridgeFailure>,
+  sink: DaemonBridgeSink,
+) => waitForDaemonListening(socketPath).pipe(Effect.andThen(relayFrames(socket, connected, sink)));
+
+const settleFailure = Effect.fn("DaemonBridge.settleFailure")(function* (
+  connected: Deferred.Deferred<void, BridgeFailure>,
+  sink: DaemonBridgeSink,
+  error: BridgeFailure,
+) {
+  if (yield* Deferred.isDone(connected)) {
+    sink.onClosed(Option.getOrNull(closedReason(error)));
+    return;
+  }
+  yield* Deferred.fail(connected, error);
+});
 
 export const createDaemonBridgePort = Effect.fn("DaemonBridge.createPort")(function* (
   socketPath: string,
@@ -34,33 +73,9 @@ export const createDaemonBridgePort = Effect.fn("DaemonBridge.createPort")(funct
   const writer = yield* socket.writer;
   const connected = yield* Deferred.make<void, BridgeFailure>();
   yield* Scope.addFinalizer(scope, Deferred.interrupt(connected));
-  yield* Effect.forkIn(
-    waitForDaemonListening(socketPath).pipe(
-      Effect.andThen(
-        Effect.scoped(
-          Socket.readerBytes(socket).pipe(
-            Effect.tap(() => Deferred.succeed(connected, undefined)),
-            Effect.flatMap((pull) =>
-              pull.pipe(
-                Effect.flatMap((frames) => Effect.sync(() => frames.forEach(sink.onData))),
-                Effect.forever,
-              ),
-            ),
-          ),
-        ),
-      ),
-      Effect.catch((error: BridgeFailure) =>
-        Deferred.isDone(connected).pipe(
-          Effect.flatMap((wasConnected) =>
-            wasConnected
-              ? Effect.sync(() => sink.onClosed(closedReason(error)))
-              : Deferred.fail(connected, error),
-          ),
-          Effect.asVoid,
-        ),
-      ),
-    ),
-    scope,
+  yield* listenAndRelay(socketPath, socket, connected, sink).pipe(
+    Effect.catch((error: BridgeFailure) => settleFailure(connected, sink, error)),
+    Effect.forkIn(scope),
   );
 
   return {
