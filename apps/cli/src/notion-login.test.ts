@@ -65,6 +65,7 @@ describe("Notion browser login", () => {
         tokenEndpoint: "https://notion.example/token",
         resource: endpoint,
         token: token("notion-access", Number.MAX_SAFE_INTEGER),
+        idToken: undefined,
       });
 
       assert.deepStrictEqual(

@@ -67,6 +67,7 @@ const verifyMcpInitialize = Effect.fn("mcp.verifyCredential")(function* (
 
 const granolaServer = { endpoint: "https://mcp.granola.ai/mcp", label: "Granola" };
 const notionServer = { endpoint: "https://mcp.notion.com/mcp", label: "Notion" };
+const magicPatternsServer = { endpoint: "https://mcp.magicpatterns.com/mcp", label: "Magic Patterns" };
 
 export const layer = Layer.effect(
   ConnectionVerifier,
@@ -79,6 +80,8 @@ export const layer = Layer.effect(
       granola: (credential) => verifyMcpInitialize(mcpHttp, granolaServer, credential).pipe(Effect.as(null)),
       slack: (_credential) => Effect.succeed(null),
       notion: (credential) => verifyMcpInitialize(mcpHttp, notionServer, credential).pipe(Effect.as(null)),
+      "magic-patterns": (credential) =>
+        verifyMcpInitialize(mcpHttp, magicPatternsServer, credential).pipe(Effect.as(null)),
     } satisfies Record<
       ConnectionSystem,
       (credential: Credential) => Effect.Effect<string | null, IssueTrackerError>

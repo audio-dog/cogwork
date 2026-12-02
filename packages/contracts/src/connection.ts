@@ -2,11 +2,18 @@ import * as Schema from "effect/Schema";
 
 import { TrimmedNonEmptyString, WorkspaceId } from "./base-schemas";
 
-export const ConnectionSystem = Schema.Literals(["github", "linear", "granola", "slack", "notion"]);
+export const ConnectionSystem = Schema.Literals([
+  "github",
+  "linear",
+  "granola",
+  "slack",
+  "notion",
+  "magic-patterns",
+]);
 export type ConnectionSystem = typeof ConnectionSystem.Type;
 
 export const ConnectionId = TrimmedNonEmptyString.check(
-  Schema.isPattern(/^(github|linear|granola|slack|notion)\/.+$/),
+  Schema.isPattern(/^(github|linear|granola|slack|notion|magic-patterns)\/.+$/),
 ).pipe(Schema.brand("ConnectionId"));
 export type ConnectionId = typeof ConnectionId.Type;
 
@@ -50,6 +57,11 @@ export const ConnectionEstablishment = Schema.Union([
   }),
   Schema.Struct({
     system: Schema.Literal("notion"),
+    account: TrimmedNonEmptyString,
+    source: Schema.TaggedStruct("Stored", {}),
+  }),
+  Schema.Struct({
+    system: Schema.Literal("magic-patterns"),
     account: TrimmedNonEmptyString,
     source: Schema.TaggedStruct("Stored", {}),
   }),

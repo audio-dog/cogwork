@@ -133,6 +133,7 @@ describe("Connection commands", () => {
   it.effect.each([
     ["slack", "Slack Connections use browser sign-in; run cogwork login slack"],
     ["notion", "Notion Connections use browser sign-in; run cogwork login notion"],
+    ["magic-patterns", "Magic Patterns Connections use browser sign-in; run cogwork login magic-patterns"],
   ] as const)("routes %s to browser sign-in", ([system, message]) =>
     Effect.gen(function* () {
       const result = yield* Effect.result(

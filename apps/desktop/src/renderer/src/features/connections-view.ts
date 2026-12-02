@@ -23,6 +23,7 @@ const connectionSystemLabels: Record<ConnectionSystem, string> = {
   granola: "Granola",
   slack: "Slack",
   notion: "Notion",
+  "magic-patterns": "Magic Patterns",
 };
 
 export const connectionSystemLabel = (system: ConnectionSystem) => connectionSystemLabels[system];

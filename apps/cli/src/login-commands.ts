@@ -87,7 +87,7 @@ const linearCommand = Command.make("linear", {
 }).pipe(Command.withHandler(runLogin));
 
 const runDaemonLogin = <R extends ConnectionMutationResult, E>(
-  system: "slack" | "notion",
+  system: "slack" | "notion" | "magic-patterns",
   label: string,
   login: (client: DaemonClient["Service"]) => Effect.Effect<R, E>,
   report: (connection: Connection, result: R) => string,
@@ -134,6 +134,17 @@ const notionCommand = Command.make("notion", { socket: socketFlag }).pipe(
   ),
 );
 
+const magicPatternsCommand = Command.make("magic-patterns", { socket: socketFlag }).pipe(
+  Command.withHandler(
+    runDaemonLogin(
+      "magic-patterns",
+      "Magic Patterns",
+      (client) => client.LoginMagicPatterns(),
+      (connection) => `Connected ${connection.id}.`,
+    ),
+  ),
+);
+
 const providerFlag = Flag.String("provider").pipe(
   Flag.withDescription("Provider id to store a key for (anthropic, openai, google, openrouter)"),
 );
@@ -162,5 +173,5 @@ const keyCommand = Command.make("key", {
 }).pipe(Command.withHandler(runKeyLogin));
 
 export const loginCommand = Command.make("login").pipe(
-  Command.withSubcommands([linearCommand, slackCommand, notionCommand, keyCommand]),
+  Command.withSubcommands([linearCommand, slackCommand, notionCommand, magicPatternsCommand, keyCommand]),
 );

@@ -10,6 +10,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
 import { tokenRefresh as granolaTokenRefresh } from "./granola-login";
+import { tokenRefresh as magicPatternsTokenRefresh } from "./magic-patterns-login";
 import { tokenRefresh as notionTokenRefresh } from "./notion-login";
 import { tokenRefresh as slackTokenRefresh } from "./slack-login";
 
@@ -206,6 +207,7 @@ export const layer = (filePath: string) =>
         ["granola", yield* granolaTokenRefresh],
         ["slack", yield* slackTokenRefresh],
         ["notion", yield* notionTokenRefresh],
+        ["magic-patterns", yield* magicPatternsTokenRefresh],
       ]);
       return CredentialStore.make({
         stored,

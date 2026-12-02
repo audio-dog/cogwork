@@ -12,6 +12,7 @@ const environmentVariables: Record<ConnectionSystem, string> = {
   granola: "GRANOLA_API_KEY",
   slack: "SLACK_TOKEN",
   notion: "NOTION_TOKEN",
+  "magic-patterns": "MAGIC_PATTERNS_TOKEN",
 };
 
 export const environmentVariableFor = (system: ConnectionSystem) => environmentVariables[system];

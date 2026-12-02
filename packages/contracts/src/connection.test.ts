@@ -79,31 +79,33 @@ describe("Connection", () => {
     }),
   );
 
-  it.effect.each(["slack", "notion"] as const)("accepts %s only through a saved browser grant", (system) =>
-    Effect.gen(function* () {
-      const decode = Schema.decodeUnknownEffect(ConnectionEstablishment);
-      const establishment = yield* decode({
-        system,
-        account: "T-STUB",
-        source: SourceInput.Stored(),
-      });
+  it.effect.each(["slack", "notion", "magic-patterns"] as const)(
+    "accepts %s only through a saved browser grant",
+    (system) =>
+      Effect.gen(function* () {
+        const decode = Schema.decodeUnknownEffect(ConnectionEstablishment);
+        const establishment = yield* decode({
+          system,
+          account: "T-STUB",
+          source: SourceInput.Stored(),
+        });
 
-      assert.deepStrictEqual(establishment, {
-        system,
-        account: "T-STUB",
-        source: ConnectionSource.cases.Stored.make({}),
-      });
-      yield* assertRejected(
-        decode({ system, account: "T-STUB", source: SourceInput.ApiKey({ key: "secret" }) }),
-        'Expected "Stored"',
-      );
-    }),
+        assert.deepStrictEqual(establishment, {
+          system,
+          account: "T-STUB",
+          source: ConnectionSource.cases.Stored.make({}),
+        });
+        yield* assertRejected(
+          decode({ system, account: "T-STUB", source: SourceInput.ApiKey({ key: "secret" }) }),
+          'Expected "Stored"',
+        );
+      }),
   );
 
   it.effect("rejects ids without a known system and account", () =>
     Effect.gen(function* () {
       const decode = Schema.decodeEffect(ConnectionId);
-      const knownSystemAndAccount = String.raw`^(github|linear|granola|slack|notion)\/.+$`;
+      const knownSystemAndAccount = String.raw`^(github|linear|granola|slack|notion|magic-patterns)\/.+$`;
       yield* assertRejected(decode("unbound"), knownSystemAndAccount);
       yield* assertRejected(decode("linear/"), knownSystemAndAccount);
       yield* assertRejected(decode("unknown/acme"), knownSystemAndAccount);

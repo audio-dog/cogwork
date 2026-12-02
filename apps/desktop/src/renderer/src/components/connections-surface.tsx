@@ -55,6 +55,7 @@ import {
   RiCheckLine,
   RiDeleteBinLine,
   RiFileTextLine,
+  RiMagicLine,
   RiNotionLine,
   RiPlugLine,
   RiSlackLine,
@@ -211,6 +212,7 @@ function ConnectionSystemTile({ system }: { readonly system: ConnectionSystem })
     granola: RiFileTextLine,
     slack: RiSlackLine,
     notion: RiNotionLine,
+    "magic-patterns": RiMagicLine,
   };
   const Icon = icons[system];
   return (
@@ -391,12 +393,24 @@ function NotionConnectionAction({ item }: { readonly item: ConnectionItem }) {
   );
 }
 
+function MagicPatternsConnectionAction({ item }: { readonly item: ConnectionItem }) {
+  const {
+    actions: { loginMagicPatterns },
+  } = useConnections();
+  return (
+    <BrowserLoginAction item={item} login={loginMagicPatterns}>
+      Connect Magic Patterns
+    </BrowserLoginAction>
+  );
+}
+
 const connectionActionComponents = {
   github: ConnectionMutationDialog,
   linear: ConnectionMutationDialog,
   granola: GranolaConnectionActions,
   slack: SlackConnectionAction,
   notion: NotionConnectionAction,
+  "magic-patterns": MagicPatternsConnectionAction,
 } satisfies Record<ConnectionSystem, typeof ConnectionMutationDialog>;
 
 function ConnectionActions({ item }: { readonly item: ConnectionItem }) {

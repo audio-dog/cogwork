@@ -43,7 +43,10 @@ export const connections = sqliteTable(
     status: text("status").notNull(),
   },
   (table) => [
-    check("connections_system", sql`${table.system} IN ('github', 'linear', 'granola', 'slack', 'notion')`),
+    check(
+      "connections_system",
+      sql`${table.system} IN ('github', 'linear', 'granola', 'slack', 'notion', 'magic-patterns')`,
+    ),
     check("connections_status", sql`${table.status} IN ('established', 'revoked')`),
   ],
 );

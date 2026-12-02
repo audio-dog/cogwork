@@ -34,6 +34,7 @@ const tokenEnvs: Record<ConnectionSystem, string> = {
   granola: "GRANOLA_API_KEY",
   slack: "SLACK_TOKEN",
   notion: "NOTION_TOKEN",
+  "magic-patterns": "MAGIC_PATTERNS_TOKEN",
 };
 
 const systemLabels: Record<ConnectionSystem, string> = {
@@ -42,6 +43,7 @@ const systemLabels: Record<ConnectionSystem, string> = {
   granola: "Granola",
   slack: "Slack",
   notion: "Notion",
+  "magic-patterns": "Magic Patterns",
 };
 
 const overviewEntry = (
@@ -122,6 +124,14 @@ const credentialAccountForEstablishment = (input: ConnectionEstablishment) =>
       clientCredentials: null,
       oauthClientId: null,
     }),
+    "magic-patterns": ({ account }) => ({
+      key: `magic-patterns/${account}`,
+      issueTracker: "magic-patterns",
+      organization: account,
+      tokenEnv: "MAGIC_PATTERNS_TOKEN",
+      clientCredentials: null,
+      oauthClientId: null,
+    }),
   });
 
 const requestedAccount = (input: ConnectionEstablishment) =>
@@ -131,6 +141,7 @@ const requestedAccount = (input: ConnectionEstablishment) =>
     granola: ({ account }) => account,
     slack: ({ account }) => account,
     notion: ({ account }) => account,
+    "magic-patterns": ({ account }) => account,
   });
 
 const knownConnectionId = (input: ConnectionEstablishment, expectedAccount?: string) =>
@@ -270,6 +281,7 @@ export const layer = Layer.effect(
       granola: verifyGranolaWhenAvailable,
       slack: (_credential) => Effect.succeed(null),
       notion: (_credential) => Effect.succeed(null),
+      "magic-patterns": (_credential) => Effect.succeed(null),
     };
     const verifyReadiness = (connection: Connection, credential: Credential) =>
       readinessVerifiers[connection.system](credential);
@@ -283,6 +295,7 @@ export const layer = Layer.effect(
       granola: verifyGranolaWhenAvailable,
       slack: (_credential) => Effect.succeed(null),
       notion: (credential) => verifier.verify("notion", credential),
+      "magic-patterns": (credential) => verifier.verify("magic-patterns", credential),
     };
 
     const configureSourceOrRollback = (
@@ -373,6 +386,7 @@ export const layer = Layer.effect(
         granola: ({ account }) => account,
         slack: ({ account }) => account,
         notion: ({ account }) => account,
+        "magic-patterns": ({ account }) => account,
       });
       if (!account) {
         return yield* new ConnectionNotReady({
