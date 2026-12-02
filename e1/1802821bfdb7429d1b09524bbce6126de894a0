@@ -1,0 +1,24 @@
+docs/adr/0044-a-blocked-work-item-starts-on-the-stack-of-its-blockers.md
+  s_6bdb4e1d35f36b::t_5064b9730522c5 84-89
+  s_6bdb4e1d35f36b::t_4062b7aa35d9df 68-70
+  s_6bdb4e1d35f36b::t_885788b39a6144 104-107,111-112
+  s_6bdb4e1d35f36b::t_b8670cf5ba3e24 96-98
+  s_6bdb4e1d35f36b::t_a3bb6d41304aed 136-138
+  s_6bdb4e1d35f36b::t_bf159086584f34 142-146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e11802821bfdb7429d1b09524bbce6126de894a0",
+  "prompts": {},
+  "sessions": {
+    "s_6bdb4e1d35f36b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6c8482f2-0784-471f-849c-9db8edc14ec0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
