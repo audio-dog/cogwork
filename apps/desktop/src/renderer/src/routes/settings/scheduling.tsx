@@ -6,10 +6,12 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@cogwork/ui/components/input-group";
+import { useAtom } from "@effect/atom-react";
 import { RiAddLine, RiSubtractLine } from "@remixicon/react";
 import { createFileRoute } from "@tanstack/react-router";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import { SettingRow, SettingsSection, SubSectionCard } from "../../components/settings-parts";
 import { BoardResult, useBoard } from "../../features/activity-session";
@@ -18,6 +20,9 @@ import { settingEntry } from "../../features/settings-catalog";
 import { minConcurrency, minDailyBudget, settingsOfflineFallbacks } from "../../features/settings-defaults";
 import { parseCount, sanitizeCountDraft } from "../../features/settings-values";
 import { useDaemonLimit } from "../../features/use-daemon-limit";
+
+const stepperEditingAtom = Atom.family((_instance: string) => Atom.make(false));
+const stepperDraftAtom = Atom.family((_instance: string) => Atom.make(""));
 
 function LimitStepper({
   value,
@@ -32,8 +37,9 @@ function LimitStepper({
   readonly disabled: boolean;
   readonly onChange: (value: number) => void;
 }) {
-  const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState("");
+  const instance = useId();
+  const [editing, setEditing] = useAtom(stepperEditingAtom(instance));
+  const [draft, setDraft] = useAtom(stepperDraftAtom(instance));
   const commit = (next: number) => {
     setEditing(false);
     const clamped = Math.min(maxSchedulerLimit, Math.max(min, next));
