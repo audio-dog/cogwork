@@ -7,12 +7,15 @@ import {
   ParkRecord,
   type PluginContribution,
   Principal,
+  type StructuredOutputCompleteValue,
+  type WorkItemRef,
 } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
@@ -68,7 +71,7 @@ const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<Trigg
     const observed = yield* Ref.make("1000");
     const claims = yield* Ref.make(0);
     const activeClaim = yield* Ref.make<Claim | null>(null);
-    const read = (_ref?: unknown) =>
+    const read = (_ref?: WorkItemRef) =>
       Effect.all(
         [
           Ref.get(attempts),
@@ -124,7 +127,7 @@ const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<Trigg
             ...current,
             ParkRecord.make({
               reason,
-              ...(operation ? { operation } : {}),
+              operation,
               atMillis: current.length + 1,
             }),
           ]).pipe(Effect.andThen(read())),
@@ -146,7 +149,7 @@ const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<Trigg
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
-export const resultEvent = (object: unknown) =>
+export const resultEvent = (object: StructuredOutputCompleteValue["object"]) =>
   Effect.map(encodeJson(object).pipe(Effect.orDie), (raw) => ({
     type: "CUSTOM" as const,
     name: "structured-output.complete" as const,
@@ -178,10 +181,9 @@ export const requirements = Layer.mergeAll(
           {
             kind: "operating-instructions",
             source: "workflow-operation",
-            content:
-              typeof operatingInstructions === "string"
-                ? operatingInstructions
-                : `${operatingInstructions.instructionPackage}:${operatingInstructions.instruction}`,
+            content: Predicate.isString(operatingInstructions)
+              ? operatingInstructions
+              : `${operatingInstructions.instructionPackage}:${operatingInstructions.instruction}`,
           },
         ],
         operatingInstructionsName: "workflow-operation",

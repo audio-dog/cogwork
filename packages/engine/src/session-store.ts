@@ -20,6 +20,7 @@ import * as Effect from "effect/Effect";
 import * as FiberSet from "effect/FiberSet";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
@@ -91,18 +92,13 @@ const appendTool = (state: FoldState, callId: string | undefined, content = "", 
   } satisfies FoldState;
 };
 
-const optionalString = (value: unknown) => (typeof value === "string" ? value : undefined);
-
 const foldUnknownToolEvent = (state: FoldState, event: AgUiEvent) => {
   if (!event.type.startsWith("TOOL_CALL_")) return state;
   return appendTool(
     state,
-    optionalString(event.toolCallId),
-    optionalString(event.args),
-    optionalString(event.toolCallName) ??
-      optionalString(event.name) ??
-      optionalString(event.stepName) ??
-      "tool",
+    Predicate.isString(event.toolCallId) ? event.toolCallId : undefined,
+    Predicate.isString(event.args) ? event.args : undefined,
+    [event.toolCallName, event.name, event.stepName].find(Predicate.isString) ?? "tool",
   );
 };
 

@@ -14,6 +14,7 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Logger from "effect/Logger";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
@@ -61,7 +62,7 @@ const text = (delta: string) => ({ type: "TEXT_MESSAGE_CONTENT", delta }) satisf
 const ledgerEvent = (seq: number, agUi: AgUiEvent, atMillis = 1000 + seq): RunEvent => ({
   seq,
   type: agUi.type,
-  name: typeof agUi.name === "string" ? agUi.name : null,
+  name: Predicate.isString(agUi.name) ? agUi.name : null,
   data: Option.getOrElse(encodeJson(agUi), () => ""),
   atMillis,
 });

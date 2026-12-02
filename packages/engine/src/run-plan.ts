@@ -9,6 +9,7 @@ import {
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { decodeSubagentFile } from "./subagent-file";
@@ -72,10 +73,8 @@ export const subagentMembers = Effect.fn("RunPlan.subagentMembers")(function* (
   return yield* Effect.forEach(requires.filter(isSubagentNeed), memberOf, { concurrency: 1 });
 });
 
-const isObject = (value: unknown): value is object => typeof value === "object" && value !== null;
-
 const deepFreeze = <A>(value: A): A => {
-  if (!isObject(value)) return value;
+  if (!Predicate.isObjectOrArray(value)) return value;
   Object.freeze(value);
   Object.values(value).forEach(deepFreeze);
   return value;

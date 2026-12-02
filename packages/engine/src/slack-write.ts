@@ -10,6 +10,7 @@ import {
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
+import { flow } from "effect/Function";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
@@ -180,15 +181,16 @@ const apiFailure = (error: string) => {
   return fail(retryable ? "unavailable" : "invalid", retryable, `Slack API error: ${error}`);
 };
 
-const decodeResponse =
-  <S extends Schema.Top>(schema: S, message: string) =>
-  (input: unknown) =>
-    Schema.decodeUnknownEffect(schema)(input).pipe(Effect.mapError(() => fail("unavailable", true, message)));
-
-const decodeDraftResponse = (input: unknown) =>
-  Schema.decodeUnknownEffect(DraftResponse)(input).pipe(
-    Effect.mapError(() => fail("draft-outcome-unknown", false, "Slack returned an unreadable draft result")),
+const decodeResponse = <S extends Schema.Top>(schema: S, message: string) =>
+  flow(
+    Schema.decodeUnknownEffect(schema),
+    Effect.mapError(() => fail("unavailable", true, message)),
   );
+
+const decodeDraftResponse = flow(
+  Schema.decodeUnknownEffect(DraftResponse),
+  Effect.mapError(() => fail("draft-outcome-unknown", false, "Slack returned an unreadable draft result")),
+);
 
 const decodeSlackTeamId = Schema.decodeEffect(SlackTeamId);
 
@@ -197,7 +199,7 @@ const readSlackBody = (response: HttpClientResponse.HttpClientResponse, reason: 
     Effect.mapError((error) => fail(reason, reason === "unavailable", error.message)),
   );
 
-const apiRequest = (method: string, body: unknown) =>
+const apiRequest = (method: string, body: Schema.JsonObject) =>
   HttpClientRequest.bodyJson(HttpClientRequest.post(`${slackApi}/${method}`), body).pipe(
     Effect.mapError(() => fail("invalid", false, "Could not encode the Slack write")),
   );
@@ -206,7 +208,7 @@ const apiResponse = Effect.fn("SlackWrite.apiResponse")(function* (
   http: HttpClient.HttpClient,
   session: SlackSession,
   method: string,
-  body: unknown,
+  body: Schema.JsonObject,
 ) {
   const request = yield* apiRequest(method, body);
   return yield* Effect.gen(function* () {
@@ -288,12 +290,17 @@ const post = Effect.fn("SlackWrite.post")(function* (
   writeKey: SlackWriteKey,
   threadTs: SlackMessageTs | null,
 ) {
-  const response = yield* apiResponse(http, session, "chat.postMessage", {
+  const body = {
     channel,
     text: message,
-    ...(threadTs ? { thread_ts: threadTs } : {}),
     metadata: { event_type: "cogwork_write", event_payload: { write_key: writeKey } },
-  });
+  };
+  const response = yield* apiResponse(
+    http,
+    session,
+    "chat.postMessage",
+    threadTs === null ? body : { ...body, thread_ts: threadTs },
+  );
   if (!response.envelope.ok) return yield* apiFailure(response.envelope.error ?? "unknown");
   const posted = yield* decodeResponse(
     PostResponse,

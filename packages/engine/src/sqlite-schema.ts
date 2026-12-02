@@ -49,14 +49,14 @@ class UnconfirmedDataLoss extends Data.TaggedError("UnconfirmedDataLoss")<{
   readonly message: string;
 }> {}
 
-const diffFailure = (error: unknown) => {
-  const message = error instanceof Error ? error.message : String(error);
-  const dataLoss = decodeDataLossConfirmations(error);
+const diffFailure = (cause: unknown) => {
+  const message = cause instanceof Error ? cause.message : String(cause);
+  const dataLoss = decodeDataLossConfirmations(cause);
   if (Option.isSome(dataLoss))
     return new UnconfirmedDataLoss({ confirmations: dataLoss.value.missingHints, message });
-  const renameShaped =
-    isMissingHints(error) && error.missingHints.some((hint) => hint.type === "rename_or_create");
-  return new SqliteSchemaDiffError({ reason: renameShaped ? "rename-shaped" : "diff", message });
+  const asksRename =
+    isMissingHints(cause) && cause.missingHints.some((hint) => hint.type === "rename_or_create");
+  return new SqliteSchemaDiffError({ reason: asksRename ? "rename-shaped" : "diff", message });
 };
 
 const confirmedDiffFailure = (error: UnconfirmedDataLoss | SqliteSchemaDiffError) => {
@@ -64,7 +64,9 @@ const confirmedDiffFailure = (error: UnconfirmedDataLoss | SqliteSchemaDiffError
   return new SqliteSchemaDiffError({ reason: "diff", message: error.message });
 };
 
-export const statements = Effect.fn("SqliteSchema.statements")(function* (schema: Record<string, unknown>) {
+export const statements = Effect.fn("SqliteSchema.statements")(function* (
+  schema: Parameters<typeof DrizzleSqlite.pushSchema>[0],
+) {
   const sql = yield* SqlClient.SqlClient;
   const pushSchema = yield* PushSchema;
   return yield* Effect.scoped(

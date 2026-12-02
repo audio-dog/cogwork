@@ -8,6 +8,7 @@ import {
   type WorkItemRef,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { Coordination } from "./coordination";
@@ -27,12 +28,10 @@ import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { handOffAdmission, operationKeyOf } from "./workflow-run-admission";
 import type { PullRequestBuildInput, WorkflowRunAttempts } from "./workflow-run-attempts";
 
-const encodeDecision = Schema.encodeEffect(
-  Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)),
-);
+const encodeDecision = Schema.encodeEffect(Schema.fromJsonString(Schema.JsonObject));
 
 const agentInputIsMissing = (value: WorkflowAgentInputValue | undefined) =>
-  value === undefined || (typeof value === "string" && value.trim().length === 0);
+  value === undefined || (Predicate.isString(value) && value.trim().length === 0);
 
 export const touchpointFailure = (reason: WorkflowTouchpointFailure["reason"], message: string) =>
   new WorkflowTouchpointFailure({ reason, message });
@@ -141,7 +140,7 @@ export const make = Effect.fn("WorkflowRun.makePendingPlans")(function* <E, R>({
         summary: plan.summary,
         answers,
         inputs,
-        ...(plan.workspace === null ? {} : { workspace: plan.workspace }),
+        workspace: plan.workspace ?? undefined,
       },
       attempt: plan.attempt,
       createdAtMillis,
@@ -153,7 +152,7 @@ export const make = Effect.fn("WorkflowRun.makePendingPlans")(function* <E, R>({
   const recordDecision = Effect.fn("WorkflowRun.recordDecision")(function* (
     plan: WorkflowActionPlan,
     name: string,
-    value: Readonly<Record<string, unknown>>,
+    value: Schema.JsonObject,
   ) {
     const run = yield* ledger.getRun(plan.attempt);
     if (run === null) return;

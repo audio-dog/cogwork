@@ -13,6 +13,7 @@ import {
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
 
@@ -31,7 +32,7 @@ const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 const event = (seq: number, value: AgUiEvent): RunEvent => ({
   seq,
   type: value.type,
-  name: typeof value.name === "string" ? value.name : null,
+  name: Predicate.isString(value.name) ? value.name : null,
   data: Option.getOrElse(encodeJson(value), () => ""),
   atMillis: 1000 + seq,
 });

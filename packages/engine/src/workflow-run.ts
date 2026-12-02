@@ -16,6 +16,7 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
@@ -262,11 +263,10 @@ export const make = Effect.gen(function* () {
       const { message, park } = access.failure;
       return yield* refusePreparation(admission, claimed, preparing, message, park);
     }
-    const run: RunRecord = {
+    const runFields: RunRecord = {
       id,
       workspace: runWorkspace,
       workItem: runWorkItemOf(admission),
-      ...(admission.event.subject ? { subject: admission.event.subject } : {}),
       workflow: record.id,
       operation: operation.id,
       harness: selectedHarness,
@@ -277,6 +277,8 @@ export const make = Effect.gen(function* () {
       startedAtMillis,
       endedAtMillis: null,
     };
+    const subject = admission.event.subject;
+    const run = subject ? { ...runFields, subject } : runFields;
     const accepted = RunAttempts.ClaimState.Claimed({ key, run: id, lineageParent: id });
     yield* Ref.set(claimed, accepted).pipe(
       Effect.andThen(ledger.acceptRun(run, plan)),
@@ -408,7 +410,7 @@ export const make = Effect.gen(function* () {
             return executeToOutcome(state.current, runStarted).pipe(
               Effect.scoped,
               Effect.flatMap((next) => {
-                if (typeof next === "string") {
+                if (Predicate.isString(next)) {
                   return Effect.succeed<AdmissionExecutionState>({ current: null, outcome: next });
                 }
                 return observationStore
