@@ -120,7 +120,7 @@ const prettyJson = (content: string) =>
     Option.getOrElse(() => content),
   );
 
-const shellResult = (content: string) =>
+const shellOutput = (content: string) =>
   Option.match(decodeShellResult(content), {
     onNone: () => clip(content, false),
     onSome: (result) =>
@@ -129,6 +129,8 @@ const shellResult = (content: string) =>
         result.exit_code !== 0 || result.status === "failed",
       ),
   });
+
+const shellResult = (content: string | null) => (content ? shellOutput(content) : clip("", false));
 
 const fileChanges = (decoded: DecodedToolArgs) =>
   Option.match(decoded, {
@@ -190,7 +192,7 @@ const changeView = (
   complete: boolean,
 ): StepView => {
   const deleted = changes.every((change) => change.kind === "delete");
-  const { failed } = shellResult(entry.result ?? "");
+  const { failed } = shellResult(entry.result);
   return {
     key: entry.key,
     label: deleted ? "Deleted" : "Edited",
@@ -213,7 +215,7 @@ const commandView = (
   complete: boolean,
 ): StepView => {
   const program = programOf(command);
-  const result = shellResult(entry.result ?? "");
+  const result = shellResult(entry.result);
   return {
     key: entry.key,
     label: program.label,
