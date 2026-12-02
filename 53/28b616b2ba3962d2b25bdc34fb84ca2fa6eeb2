@@ -1,0 +1,21 @@
+configs/lint/areas/d-06.ts
+  s_9f30caf10d0570::t_fc39064d72f18c 34
+packages/engine/src/workflow-run-cancel.ts
+  s_9f30caf10d0570::t_5068e30189e91e 44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5328b616b2ba3962d2b25bdc34fb84ca2fa6eeb2",
+  "prompts": {},
+  "sessions": {
+    "s_9f30caf10d0570": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "948b710e-fb3c-40c5-b0f1-2b58d9911fa7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
