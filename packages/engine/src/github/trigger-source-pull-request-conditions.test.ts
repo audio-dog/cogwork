@@ -1,10 +1,9 @@
-import { assert, describe, it } from "@effect/vitest";
+import { assert, describe, it, type Mock, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
-import { type Mock, vi } from "vitest";
 
 import { GitHubClient, type GitHubClientService } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
@@ -14,18 +13,18 @@ type ListPulls = GitHubClientService["listPulls"];
 type GetPull = GitHubClientService["getPull"];
 
 describe("GitHub pull request condition dates", () => {
-  it.effect("dates a failing check by its completion and a conflict by the poll that first saw it", () => {
-    const mergeability = ["clean", "dirty", "unknown"];
-    const listPulls: Mock<ListPulls> = vi.fn<ListPulls>(() =>
-      Effect.succeed([{ ...trustedPull, baseSha: listPulls.mock.calls.length > 3 ? "base-2" : "base-sha" }]),
-    );
-    const getPull: Mock<GetPull> = vi.fn<GetPull>((_target, number) =>
-      Effect.succeed(pullDetail(number, mergeability[getPull.mock.calls.length - 1] ?? "dirty")),
-    );
+  const mergeability = ["clean", "dirty", "unknown"];
+  const listPulls: Mock<ListPulls> = vi.fn<ListPulls>(() =>
+    Effect.succeed([{ ...trustedPull, baseSha: listPulls.mock.calls.length > 3 ? "base-2" : "base-sha" }]),
+  );
+  const getPullByPoll: Mock<GetPull> = vi.fn<GetPull>((_target, number) =>
+    Effect.succeed(pullDetail(number, mergeability[getPullByPoll.mock.calls.length - 1] ?? "dirty")),
+  );
 
-    return Effect.gen(function* () {
+  it.effect("dates a failing check by its completion and a conflict by the poll that first saw it", () =>
+    Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const observed = yield* githubPullRequestTriggerSourceOf(client, Effect.succeed(registryState))
+      const observed = yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }))
         .observe([
           subscription("github.pull-request-checks-failed", "checks"),
           subscription("github.pull-request-conflicts-with-base", "conflicts"),
@@ -63,24 +62,24 @@ describe("GitHub pull request condition dates", () => {
                 completedAtMillis: 2_900,
               },
             ]),
-          getPull,
+          getPull: getPullByPoll,
           listPullFiles: () => Effect.succeed([]),
           listTriggerComments: () => Effect.succeed([]),
           listReviewComments: () => Effect.succeed([]),
           listReviews: () => Effect.succeed([]),
         }),
       ),
-    );
-  });
+    ),
+  );
 
-  it.effect("remembers a clean pull across a restarted observation", () => {
-    const getPull: Mock<GetPull> = vi.fn<GetPull>((_target, number) =>
-      Effect.succeed(pullDetail(number, getPull.mock.calls.length > 1 ? "dirty" : "clean")),
-    );
+  const getPullCleanThenDirty: Mock<GetPull> = vi.fn<GetPull>((_target, number) =>
+    Effect.succeed(pullDetail(number, getPullCleanThenDirty.mock.calls.length > 1 ? "dirty" : "clean")),
+  );
 
-    return Effect.gen(function* () {
+  it.effect("remembers a clean pull across a restarted observation", () =>
+    Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed(registryState));
+      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
       const observe = source
         .observe([
           subscription("github.pull-request-checks-failed", "checks"),
@@ -114,13 +113,13 @@ describe("GitHub pull request condition dates", () => {
             Effect.succeed([
               { name: "test", status: "completed", conclusion: "failure", startedAtMillis: 2_500 },
             ]),
-          getPull,
+          getPull: getPullCleanThenDirty,
           listPullFiles: () => Effect.succeed([]),
           listTriggerComments: () => Effect.succeed([]),
           listReviewComments: () => Effect.succeed([]),
           listReviews: () => Effect.succeed([]),
         }),
       ),
-    );
-  });
+    ),
+  );
 });
