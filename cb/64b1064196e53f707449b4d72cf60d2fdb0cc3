@@ -1,0 +1,21 @@
+apps/cli/src/connection-commands.ts
+  s_6a4cef113ae593::t_1c47db5a48f8bf 178-179,188,215
+apps/cli/src/credentials.test.ts
+  s_6a4cef113ae593::t_1501dc5fab7ad6 292-300,302-322,329-335,337-342
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cb64b1064196e53f707449b4d72cf60d2fdb0cc3",
+  "prompts": {},
+  "sessions": {
+    "s_6a4cef113ae593": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c8db5a43-46cc-4136-aac6-eb8a387cafc5",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
