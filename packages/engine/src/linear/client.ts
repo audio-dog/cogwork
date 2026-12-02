@@ -189,15 +189,12 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
           description: input.body,
           labelIds,
         })
-        .then((created): Promise<CreatedIssue> => {
-          const issue = created.issue;
-          return issue === undefined
-            ? Promise.resolve({ success: created.success, issue: null })
-            : issue.then((value) => ({
-                success: created.success,
-                issue: { id: value.id, identifier: value.identifier, url: value.url },
-              }));
-        }),
+        .then((created) =>
+          Promise.resolve(created.issue).then((value): CreatedIssue => ({
+            success: created.success,
+            issue: value ? { id: value.id, identifier: value.identifier, url: value.url } : null,
+          })),
+        ),
     ).pipe(Effect.mapError(classifyCreateFailure));
     yield* requireSuccess("issueCreate", payload);
     if (payload.issue === null) {
@@ -274,13 +271,10 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
         loadPage,
       ).pipe(
         Stream.runCollect,
-        Effect.map((pages) => {
-          const collected = Array.from(pages);
-          return {
-            body: collected.at(0)?.body ?? "",
-            comments: collected.flatMap((page) => page.comments),
-          };
-        }),
+        Effect.map((pages) => ({
+          body: pages.at(0)?.body ?? "",
+          comments: pages.flatMap((page) => page.comments),
+        })),
       ),
     );
   };
@@ -339,8 +333,9 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
     readTriggerIssue: Effect.fn("linear.readTriggerIssue")(function* (ref: LinearTeamRef, issueId: string) {
       const data = yield* rawData(ref, triggerIssueQuery, { id: issueId });
       const payload = yield* Effect.mapError(decodeTriggerIssue(data), toUnavailable);
-      if (!payload.issue) return null;
-      const issue: RawIssue = toRawIssue(payload.issue, yield* openBlockersOf(ref, payload.issue));
+      const issue: RawIssue | null = payload.issue
+        ? toRawIssue(payload.issue, yield* openBlockersOf(ref, payload.issue))
+        : null;
       return issue;
     }),
     findActionIssue: Effect.fn("linear.findActionIssue")(function* (ref: LinearTeamRef, marker: string) {

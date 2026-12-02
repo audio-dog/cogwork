@@ -62,11 +62,8 @@ const decodeKeySegment = Option.liftThrowable(decodeURIComponent);
 const issueOriginOf = (key: string) => {
   const [kind, encodedWorkspace, encodedId, extra] = key.split(":");
   const malformed = kind !== "issue" || !encodedWorkspace || !encodedId || extra !== undefined;
-  if (malformed) return null;
-  const workspace = decodeKeySegment(encodedWorkspace);
-  const id = decodeKeySegment(encodedId);
-  if (Option.isNone(workspace) || Option.isNone(id)) return null;
-  return { workspace: workspace.value, id: id.value };
+  if (malformed) return Option.none();
+  return Option.all({ workspace: decodeKeySegment(encodedWorkspace), id: decodeKeySegment(encodedId) });
 };
 
 const decodeItemId = Schema.decodeUnknownEffect(WorkItemId);
@@ -154,16 +151,16 @@ const listItems = Effect.fn("linear.listItems")(function* (
   return yield* Effect.forEach(perTeam.flat(), listedItem, { concurrency: 1 });
 });
 
+const requireOneTeamRead = <A>(reads: ReadonlyArray<A>, failures: ReadonlyArray<TrackerTargetFailure>) => {
+  const [firstFailure] = failures;
+  if (reads.length === 0 && firstFailure) return Effect.fail(firstFailure.error);
+  return Effect.succeed({ reads, failures });
+};
+
 const readEachTeam = <A>(workspace: WorkspaceIssueTrackerBinding, readTeam: ReadTeam<A>) =>
   Effect.partition(targetsFor(workspace), (target) =>
     readTeam(target).pipe(Effect.mapError((error): TrackerTargetFailure => ({ target: target.team, error }))),
-  ).pipe(
-    Effect.flatMap(([reads, failures]) => {
-      const [firstFailure] = failures;
-      if (reads.length === 0 && firstFailure) return Effect.fail(firstFailure.error);
-      return Effect.succeed({ reads, failures });
-    }),
-  );
+  ).pipe(Effect.flatMap(([reads, failures]) => requireOneTeamRead(reads, failures)));
 
 const triggerRead = Effect.fn("linear.triggerRead")(function* (
   workspace: WorkspaceIssueTrackerBinding,
@@ -203,8 +200,7 @@ export const issueReadsOf = (client: LinearClientService) => {
     ) {
       const target = yield* targetForIssue(workspace, id);
       const issue = yield* client.readTriggerIssue(target, id);
-      if (issue === null) return null;
-      return yield* listedItem(issue);
+      return issue === null ? null : yield* listedItem(issue);
     }),
     readProse: Effect.fn("linear.readProse")(function* (
       workspace: WorkspaceIssueTrackerBinding,
@@ -281,10 +277,11 @@ export const issueActionsOf = (client: LinearClientService) => {
     input: CreateIssueInput,
   ) {
     const targets = targetsFor(workspace);
-    const origin = issueOriginOf(input.origin.item);
-    const originMatchesWorkspace = origin?.workspace === workspace.config.id;
-    const originTeam = originMatchesWorkspace ? teamKeyOf(origin.id) : null;
-    const target = targets.find(({ team }) => team === originTeam) ?? targets.at(0);
+    const originTeam = issueOriginOf(input.origin.item).pipe(
+      Option.filter((origin) => origin.workspace === workspace.config.id),
+      Option.map((origin) => teamKeyOf(origin.id)),
+    );
+    const target = targets.find(({ team }) => Option.contains(originTeam, team)) ?? targets.at(0);
     if (!target) return yield* notLinear(workspace);
     return target;
   });

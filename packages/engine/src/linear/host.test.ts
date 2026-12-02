@@ -5,13 +5,14 @@ import {
   WorkspaceConfig,
   WorkspaceId,
 } from "@cogwork/contracts";
-import { assert, describe, it } from "@effect/vitest";
+import { afterEach, assert, describe, it, vi } from "@effect/vitest";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
+import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
-import { afterEach, vi } from "vitest";
 
 import { CredentialStore } from "../credential-store";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
@@ -35,30 +36,7 @@ const issueId = WorkItemId.make("AUD-7");
 describe("Linear trigger prose", () => {
   it.effect("marks a comment with no steering association as not a person's", () =>
     Effect.gen(function* () {
-      const client = yield* LinearClient.pipe(
-        Effect.provide(
-          Layer.mock(LinearClient, {
-            readTriggerProse: () =>
-              Effect.succeed({
-                body: "",
-                comments: [
-                  { id: "a", authorId: "owner", authorAssociation: "OWNER", body: "", createdAtMillis: 1 },
-                  { id: "b", authorId: "member", authorAssociation: "MEMBER", body: "", createdAtMillis: 2 },
-                  { id: "c", authorId: "guest", authorAssociation: "NONE", body: "", createdAtMillis: 3 },
-                  {
-                    id: "d",
-                    authorId: "member",
-                    authorAssociation: "MEMBER",
-                    body: wireCodec.encode({ name: "agent-note", pairs: "" }),
-                    createdAtMillis: 4,
-                  },
-                ],
-              }),
-          }),
-        ),
-      );
-
-      const prose = yield* issueReadsOf(client).readTriggerProse(workspace, issueId);
+      const prose = yield* issueReadsOf(yield* LinearClient).readTriggerProse(workspace, issueId);
 
       assert.deepStrictEqual(
         prose.comments.map(({ author, authoredByPerson }) => ({ author, authoredByPerson })),
@@ -69,7 +47,28 @@ describe("Linear trigger prose", () => {
           { author: "member", authoredByPerson: false },
         ],
       );
-    }),
+    }).pipe(
+      Effect.provide(
+        Layer.mock(LinearClient, {
+          readTriggerProse: () =>
+            Effect.succeed({
+              body: "",
+              comments: [
+                { id: "a", authorId: "owner", authorAssociation: "OWNER", body: "", createdAtMillis: 1 },
+                { id: "b", authorId: "member", authorAssociation: "MEMBER", body: "", createdAtMillis: 2 },
+                { id: "c", authorId: "guest", authorAssociation: "NONE", body: "", createdAtMillis: 3 },
+                {
+                  id: "d",
+                  authorId: "member",
+                  authorAssociation: "MEMBER",
+                  body: wireCodec.encode({ name: "agent-note", pairs: "" }),
+                  createdAtMillis: 4,
+                },
+              ],
+            }),
+        }),
+      ),
+    ),
   );
 });
 
@@ -98,10 +97,11 @@ const decodeFilterRequest = Schema.decodeUnknownOption(
 
 const recordSentFilters = () => {
   const filters: Array<unknown> = [];
-  vi.stubGlobal("fetch", (_input: unknown, init?: RequestInit) => {
+  const recordFilter = (_input: unknown, init?: RequestInit) => {
     filters.push(Option.getOrThrow(decodeFilterRequest(init?.body)).variables.filter);
     return Promise.resolve(Response.json(emptyIssuePage));
-  });
+  };
+  vi.stubGlobal("fetch", recordFilter);
   return filters;
 };
 
@@ -155,9 +155,9 @@ const teamNotFound = (team: string) =>
   new IssueTrackerError({ reason: "unavailable", message: `Linear team not found: ${team}` });
 
 const failForTeam =
-  <A>(failing: string, value: A) =>
+  <A>(failing: string, read: Effect.Effect<A>) =>
   (ref: LinearTeamRef) =>
-    ref.team === failing ? Effect.fail(teamNotFound(failing)) : Effect.succeed(value);
+    ref.team === failing ? Effect.fail(teamNotFound(failing)) : read;
 
 describe("Linear reads over several teams", () => {
   it.effect("lists the labels of the teams that read when another team fails", () =>
@@ -165,7 +165,11 @@ describe("Linear reads over several teams", () => {
       const reads = issueReadsOf(yield* LinearClient);
 
       assert.deepStrictEqual(yield* reads.listLabels(twoTeamWorkspace), ["needs-triage"]);
-    }).pipe(Effect.provide(Layer.mock(LinearClient, { listLabels: failForTeam("PLAT", ["needs-triage"]) }))),
+    }).pipe(
+      Effect.provide(
+        Layer.mock(LinearClient, { listLabels: failForTeam("PLAT", Effect.succeed(["needs-triage"])) }),
+      ),
+    ),
   );
 
   it.effect("fails observe when one team fails, so no team's items look inactive", () =>
@@ -175,7 +179,9 @@ describe("Linear reads over several teams", () => {
       const error = yield* Effect.flip(reads.observe(twoTeamWorkspace));
 
       assert.strictEqual(error.message, "Linear team not found: PLAT");
-    }).pipe(Effect.provide(Layer.mock(LinearClient, { observeIssues: failForTeam("PLAT", []) }))),
+    }).pipe(
+      Effect.provide(Layer.mock(LinearClient, { observeIssues: failForTeam("PLAT", Effect.succeed([])) })),
+    ),
   );
 
   it.effect("fails a Trigger read when every team fails", () =>
@@ -193,51 +199,60 @@ describe("Linear reads over several teams", () => {
   );
 });
 
+class DeletedComments extends Context.Service<DeletedComments, Ref.Ref<ReadonlyArray<string>>>()(
+  "@cogwork/engine/linear/host.test/DeletedComments",
+) {
+  static readonly layer = Layer.effect(DeletedComments, Ref.make<ReadonlyArray<string>>([]));
+}
+
+const parkComment = (id: string, body: string, authorId = "cogwork-app") => ({
+  id,
+  authorId,
+  authorAssociation: "NONE" as const,
+  body,
+  createdAtMillis: 1,
+});
+
+const parkNoticeClient = Layer.provideMerge(
+  Layer.unwrap(
+    Effect.map(DeletedComments, (deleted) =>
+      Layer.mock(LinearClient, {
+        authenticatedUserId: () => Effect.succeed("cogwork-app"),
+        readTriggerProse: () =>
+          Effect.succeed({
+            body: "",
+            comments: [
+              parkComment(
+                "a",
+                "Cogwork stopped work.\n\ncogwork:write key=park%3Aissue%3Alin%3AAUD-7%3A1000",
+              ),
+              parkComment("b", "Plan posted.\n\ncogwork:write key=issue%3Alin%3AAUD-7%3Aimplement%3A1%3A0"),
+              parkComment("c", "cogwork:agent-note park: noted"),
+              parkComment("d", "Please park this one."),
+              parkComment(
+                "e",
+                "Cogwork stopped work.\n\ncogwork:write key=park%3Aissue%3Alin%3AAUD-7%3A2000",
+              ),
+              parkComment(
+                "f",
+                "Quoting it:\n\ncogwork:write key=park%3Aissue%3Alin%3AAUD-7%3A1000",
+                "maintainer",
+              ),
+            ],
+          }),
+        deleteComment: (_ref, commentId) => Ref.update(deleted, (ids) => [...ids, commentId]),
+      }),
+    ),
+  ),
+  DeletedComments.layer,
+);
+
 describe("Linear park notices", () => {
   it.effect("deletes only Cogwork's comments that carry a park notice marker", () =>
     Effect.gen(function* () {
-      const deleted: Array<string> = [];
-      const comment = (id: string, body: string, authorId = "cogwork-app") => ({
-        id,
-        authorId,
-        authorAssociation: "NONE" as const,
-        body,
-        createdAtMillis: 1,
-      });
-      const client = yield* LinearClient.pipe(
-        Effect.provide(
-          Layer.mock(LinearClient, {
-            authenticatedUserId: () => Effect.succeed("cogwork-app"),
-            readTriggerProse: () =>
-              Effect.succeed({
-                body: "",
-                comments: [
-                  comment(
-                    "a",
-                    "Cogwork stopped work.\n\ncogwork:write key=park%3Aissue%3Alin%3AAUD-7%3A1000",
-                  ),
-                  comment("b", "Plan posted.\n\ncogwork:write key=issue%3Alin%3AAUD-7%3Aimplement%3A1%3A0"),
-                  comment("c", "cogwork:agent-note park: noted"),
-                  comment("d", "Please park this one."),
-                  comment(
-                    "e",
-                    "Cogwork stopped work.\n\ncogwork:write key=park%3Aissue%3Alin%3AAUD-7%3A2000",
-                  ),
-                  comment(
-                    "f",
-                    "Quoting it:\n\ncogwork:write key=park%3Aissue%3Alin%3AAUD-7%3A1000",
-                    "maintainer",
-                  ),
-                ],
-              }),
-            deleteComment: (_ref, commentId) => Effect.sync(() => deleted.push(commentId)),
-          }),
-        ),
-      );
+      yield* issueActionsOf(yield* LinearClient).deleteParkNotices(workspace, issueId);
 
-      yield* issueActionsOf(client).deleteParkNotices(workspace, issueId);
-
-      assert.deepStrictEqual(deleted, ["a", "e"]);
-    }),
+      assert.deepStrictEqual(yield* Ref.get(yield* DeletedComments), ["a", "e"]);
+    }).pipe(Effect.provide(parkNoticeClient)),
   );
 });
