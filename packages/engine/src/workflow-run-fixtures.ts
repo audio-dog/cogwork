@@ -113,7 +113,7 @@ const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<Trigg
         read,
         claim: (_ref, input) =>
           Ref.update(claims, (current) => current + 1).pipe(
-            Effect.andThen(Effect.sync(() => Claim.make({ ...input, by: "cogwork", claimedAtMillis: 1 }))),
+            Effect.map(() => Claim.make({ ...input, by: "cogwork", claimedAtMillis: 1 })),
             Effect.tap((claim) => Ref.set(activeClaim, claim)),
           ),
         release: () => Ref.set(activeClaim, null),
@@ -226,9 +226,7 @@ export const testProgram = (
 ) =>
   Effect.gen(function* () {
     const output = yield* Ref.make(objects);
-    const baseObservationStore = yield* TriggerObservationStore.pipe(
-      Effect.provide(memoryTriggerObservationStoreLayer),
-    );
+    const baseObservationStore = yield* TriggerObservationStore;
     const coordination = yield* makeCoordination(Effect.orDie(baseObservationStore.processed));
     const observationStore = behavior.observationStore?.(baseObservationStore) ?? baseObservationStore;
     const baseActionPlans = yield* WorkflowActionPlanStore;
@@ -301,7 +299,7 @@ export const testProgram = (
       }),
     );
     return { runner, coordination, notifications, observationStore };
-  });
+  }).pipe(Effect.provide(memoryTriggerObservationStoreLayer));
 
 export const previousResultIssues = Effect.fn("WorkflowRunTest.previousResultIssues")(function* () {
   const ledger = yield* RunLedger;

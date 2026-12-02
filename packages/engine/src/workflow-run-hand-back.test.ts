@@ -12,6 +12,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
 
+import type { CoordinationService } from "./coordination";
 import { RunLedger } from "./run-ledger";
 import type { WorkflowsService } from "./workflow";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
@@ -32,6 +33,11 @@ import {
   workflowService,
 } from "./workflow-run-documents-fixtures";
 import { probedRequirements, refusedRunUpdates, requirements, testProgram } from "./workflow-run-fixtures";
+
+const handBackAndAdvanceClock = (service: CoordinationService) =>
+  service
+    .handBack(admission.event.key, { by: "Taylor" })
+    .pipe(Effect.andThen(TestClock.adjust("2001 millis")));
 
 describe("WorkflowRun", () => {
   it.effect("replans the frozen operation after handback and keeps its prior Run's status", () =>
@@ -354,16 +360,8 @@ describe("WorkflowRun", () => {
             ...service,
             read: (...args) =>
               Ref.updateAndGet(coordinationReads, (count) => count + 1).pipe(
-                Effect.flatMap((count) =>
-                  count === 3
-                    ? service
-                        .handBack(admission.event.key, { by: "Taylor" })
-                        .pipe(
-                          Effect.andThen(TestClock.adjust("2001 millis")),
-                          Effect.andThen(service.read(...args)),
-                        )
-                    : service.read(...args),
-                ),
+                Effect.flatMap((count) => (count === 3 ? handBackAndAdvanceClock(service) : Effect.void)),
+                Effect.andThen(service.read(...args)),
               ),
           }),
         },

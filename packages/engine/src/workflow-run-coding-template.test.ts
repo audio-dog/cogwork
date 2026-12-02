@@ -7,6 +7,7 @@ import {
   LineageId,
   type StructuredOutputCompleteValue,
   WorkflowActionArtifact,
+  type WorkflowDocument,
   WorkItemRef,
   WorkspaceConfig,
   WorkspaceId,
@@ -18,6 +19,7 @@ import * as Layer from "effect/Layer";
 import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
+import * as Struct from "effect/Struct";
 
 import { CredentialStore } from "./credential-store";
 import { githubSourceControlActionEntries } from "./github/provider";
@@ -50,17 +52,17 @@ const codingSourceControlLayer = Layer.effect(
   Effect.map(CodingPipelineProbe, (calls) => ({
     ...emptySourceControl,
     workflowCatalogContribution: { entries: githubSourceControlActionEntries, templates: [] },
-    resolvePullRequest: (_workspace, item) => {
-      const pullRequest = Predicate.isTagged(item, "PullRequest")
-        ? {
-            number: item.number,
-            url: `https://example.test/pull/${item.number}`,
-            headBranch: `${item.number}-follow-up`,
-            baseBranch: "main",
-          }
-        : null;
-      return Effect.succeed(pullRequest);
-    },
+    resolvePullRequest: (_workspace, item) =>
+      Effect.succeed(
+        Predicate.isTagged(item, "PullRequest")
+          ? {
+              number: item.number,
+              url: `https://example.test/pull/${item.number}`,
+              headBranch: `${item.number}-follow-up`,
+              baseBranch: "main",
+            }
+          : null,
+      ),
     openWorkflowPullRequest: (_workspace, input) =>
       Ref.update(calls, (current) => [...current, `open:${input.title}`]).pipe(
         Effect.map(() =>
@@ -119,88 +121,90 @@ const githubConnectionCredentials = Layer.mock(CredentialStore, {
     }),
 });
 
-describe("WorkflowRun", () => {
-  it.effect("runs the GitHub coding template through tracker and source-control seams", () => {
-    const workspace = {
-      source: "control-store:workspace",
-      repository: "owner/repo",
-      contributions: [],
-      config: WorkspaceConfig.make({
-        id: WorkspaceId.make("github"),
-        displayName: "github",
-        checkoutPath: "/repos/github",
-        issueTracker: {
-          type: IssueTrackerType.make("github"),
-          connectionId: ConnectionId.make("github/owner"),
-        },
-        linearHistory: false,
-      }),
-    } satisfies RegisteredWorkspace;
-    const contribution = issueTrackerWorkflowCatalogContribution("github");
-    const template = contribution.templates.find(({ id }) => id === "github-coding-pipeline");
-    if (!template) return Effect.die("GitHub coding template is missing");
-    const codingDocument = template.document;
-    const catalogEntries = [
-      ...cogworkWorkflowCatalogContribution.entries,
-      ...contribution.entries,
-      ...githubSourceControlActionEntries,
-    ];
-    const codingService = {
-      ...workflowServiceWith(codingDocument),
-      catalog: Effect.succeed({
-        catalog: {
-          entries: catalogEntries,
-          instructionPackages: ["triage-agent", "implement-agent", "follow-up-agent"],
-          harnesses: [],
-        },
-        machine: {
-          workspaces: [{ id: workspace.config.id, binds: ["github"] }],
-          connections: [],
-          harnesses: [{ name: harnessName, available: true }],
-          defaultHarness: harnessName,
-          readyNeeds: [],
-        },
-      }),
-    } satisfies WorkflowsService;
-    const admissionFor = (triggerId: string, item: WorkItemRef) => {
-      const selected = codingDocument.triggers.find(({ id }) => id === triggerId);
-      if (!selected) throw new Error(`Missing coding Trigger ${triggerId}`);
-      return {
-        event: {
-          key: item,
-          revision: `${triggerId}:${keyOf(item)}`,
-          cause:
-            triggerId === "needs-info-comment" ? Cause.cases.Person.make({}) : Cause.cases.Unknown.make({}),
-          atMillis: 1_000,
-          entry: selected.entry,
-          workspace: workspace.config.id,
-          parameters: selected.parameters,
-        },
-        subscription: {
-          workflow,
-          trigger: selected.id,
-          operation: selected.start,
-          entry: selected.entry,
-          parameters: selected.parameters,
-          filters: [],
-          workspaces: [workspace.config.id],
-          catchUp: { since: 0 },
-        },
-        lineage: {
-          root: LineageId.make(`${triggerId}:${keyOf(item)}`),
-          parent: null,
-          hop: 0,
-        },
-      } satisfies TriggerAdmission;
-    };
-    const testLayer = Layer.mergeAll(
-      requirements,
-      githubConnectionCredentials,
-      codingSourceControlLayer,
-      codingWorktreeLayer,
-    ).pipe(Layer.provideMerge(CodingPipelineProbe.layer));
+const codingWorkspace = {
+  source: "control-store:workspace",
+  repository: "owner/repo",
+  contributions: [],
+  config: WorkspaceConfig.make({
+    id: WorkspaceId.make("github"),
+    displayName: "github",
+    checkoutPath: "/repos/github",
+    issueTracker: {
+      type: IssueTrackerType.make("github"),
+      connectionId: ConnectionId.make("github/owner"),
+    },
+    linearHistory: false,
+  }),
+} satisfies RegisteredWorkspace;
 
-    return Effect.gen(function* () {
+const codingContribution = issueTrackerWorkflowCatalogContribution("github");
+
+const codingCatalog: WorkflowsService["catalog"] = Effect.succeed({
+  catalog: {
+    entries: [
+      ...cogworkWorkflowCatalogContribution.entries,
+      ...codingContribution.entries,
+      ...githubSourceControlActionEntries,
+    ],
+    instructionPackages: ["triage-agent", "implement-agent", "follow-up-agent"],
+    harnesses: [],
+  },
+  machine: {
+    workspaces: [{ id: codingWorkspace.config.id, binds: ["github"] }],
+    connections: [],
+    harnesses: [{ name: harnessName, available: true }],
+    defaultHarness: harnessName,
+    readyNeeds: [],
+  },
+});
+
+const codingAdmission = (codingDocument: WorkflowDocument, triggerId: string, item: WorkItemRef) => {
+  const selected = codingDocument.triggers.find(({ id }) => id === triggerId);
+  if (!selected) throw new Error(`Missing coding Trigger ${triggerId}`);
+  return {
+    event: {
+      key: item,
+      revision: `${triggerId}:${keyOf(item)}`,
+      cause: triggerId === "needs-info-comment" ? Cause.cases.Person.make({}) : Cause.cases.Unknown.make({}),
+      atMillis: 1_000,
+      entry: selected.entry,
+      workspace: codingWorkspace.config.id,
+      parameters: selected.parameters,
+    },
+    subscription: {
+      workflow,
+      trigger: selected.id,
+      operation: selected.start,
+      entry: selected.entry,
+      parameters: selected.parameters,
+      filters: [],
+      workspaces: [codingWorkspace.config.id],
+      catchUp: { since: 0 },
+    },
+    lineage: {
+      root: LineageId.make(`${triggerId}:${keyOf(item)}`),
+      parent: null,
+      hop: 0,
+    },
+  } satisfies TriggerAdmission;
+};
+
+const codingTestLayer = Layer.mergeAll(
+  requirements,
+  githubConnectionCredentials,
+  codingSourceControlLayer,
+  codingWorktreeLayer,
+).pipe(Layer.provideMerge(CodingPipelineProbe.layer));
+
+describe("WorkflowRun", () => {
+  it.effect("runs the GitHub coding template through tracker and source-control seams", () =>
+    Effect.gen(function* () {
+      const template = codingContribution.templates.find(({ id }) => id === "github-coding-pipeline");
+      if (!template) return yield* Effect.die("GitHub coding template is missing");
+      const codingDocument = template.document;
+      const codingService = Struct.assign(workflowServiceWith(codingDocument), { catalog: codingCatalog });
+      const admissionFor = (triggerId: string, item: WorkItemRef) =>
+        codingAdmission(codingDocument, triggerId, item);
       const calls = yield* CodingPipelineProbe;
       const sourceControl = yield* SourceControlProvider;
       const baseTracker = yield* makeEmptyIssueTracker;
@@ -213,7 +217,7 @@ describe("WorkflowRun", () => {
         removeLabel: (_workspace, issue, label) =>
           Ref.update(calls, (current) => [...current, `unlabel:${issue}:${label}`]),
       } satisfies IssueTrackerService;
-      const registry = { ...emptyRegistry, workspaces: [workspace] };
+      const registry = { ...emptyRegistry, workspaces: [codingWorkspace] };
       const runCodingAdmission = (
         admission: TriggerAdmission,
         result: StructuredOutputCompleteValue["object"],
@@ -224,7 +228,7 @@ describe("WorkflowRun", () => {
         );
       const issue = (id: string) =>
         WorkItemRef.cases.Issue.make({
-          workspace: workspace.config.id,
+          workspace: codingWorkspace.config.id,
           id: decodeWorkItem(id),
         });
       const needsInfoProgram = yield* runCodingAdmission(admissionFor("needs-triage", issue("#800")), {
@@ -249,7 +253,7 @@ describe("WorkflowRun", () => {
         admissionFor(
           "checks-failed",
           WorkItemRef.cases.PullRequest.make({
-            workspace: workspace.config.id,
+            workspace: codingWorkspace.config.id,
             number: 803,
           }),
         ),
@@ -277,6 +281,6 @@ describe("WorkflowRun", () => {
         (yield* Ref.get(needsInfoProgram.coordination.parks)).at(-1)?.reason._tag,
         "HandedToYou",
       );
-    }).pipe(Effect.provide(testLayer), Effect.scoped);
-  });
+    }).pipe(Effect.provide(codingTestLayer), Effect.scoped),
+  );
 });

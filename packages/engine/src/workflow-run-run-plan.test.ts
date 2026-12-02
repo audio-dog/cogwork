@@ -16,6 +16,7 @@ import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+import * as Struct from "effect/Struct";
 
 import { externalHarnessDeclaration } from "./external-harness-runtime";
 import type { HarnessRequest, HarnessRunner } from "./harness";
@@ -199,8 +200,7 @@ describe("WorkflowRun", () => {
       }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
-  const linearContribution: PluginContribution = {
-    ...pluginServer("linear", true),
+  const linearContribution: PluginContribution = Struct.assign(pluginServer("linear", true), {
     load: PluginContributionLoad.cases.Loaded.make({
       mcpServer: {
         endpoint: linearGatedServer.endpoint,
@@ -210,7 +210,7 @@ describe("WorkflowRun", () => {
         connectionId: linearConnection,
       },
     }),
-  };
+  });
   const getIssue = {
     jsonrpc: "2.0",
     id: 7,
@@ -340,12 +340,11 @@ describe("WorkflowRun", () => {
           },
         ],
       },
-      {
-        ...workflowServiceWith(requiredDocument),
+      Struct.assign(workflowServiceWith(requiredDocument), {
         catalog: workflowService.catalog.pipe(
           Effect.map((result) => ({ ...result, machine: { ...result.machine, readyNeeds: [releaseNeed] } })),
         ),
-      },
+      }),
     );
     yield* runner.execute({
       ...admission,

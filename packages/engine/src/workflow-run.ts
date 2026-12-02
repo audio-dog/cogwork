@@ -24,7 +24,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
 import { Coordination, maxLineageHops } from "./coordination";
-import { Harness } from "./harness";
+import { Harness, type HarnessRequest } from "./harness";
 import { acceptOperationResult, harnessStreamFailed, retryableLaunchFailure } from "./operation-result";
 import { defaultRunBudget } from "./provider-runner";
 import { WorkspaceRegistry } from "./registry-service";
@@ -130,6 +130,13 @@ export const make = Effect.gen(function* () {
               Effect.andThen(settleInterrupted(claimed)),
             ),
       ).pipe(Effect.catchCause((cause) => Effect.logError("cancelled Run could not be parked", { cause })));
+
+  const runHarnessToResult = (request: HarnessRequest, run: RunRecord, harnessStarted: Ref.Ref<boolean>) =>
+    harness.run(request).pipe(
+      Stream.tap((event) => Effect.andThen(recorder.record(run, event), Ref.set(harnessStarted, true))),
+      Stream.filter(agUiIsStructuredOutputComplete),
+      Stream.runLast,
+    );
 
   const declineRun = (reason: RunPlanRejection) =>
     Effect.logDebug("Run Plan rejected", { reason }).pipe(Effect.map(() => "waiting" as const));
@@ -292,21 +299,17 @@ export const make = Effect.gen(function* () {
     const harnessStarted = yield* Ref.make(false);
     const eventsExit = yield* toolGate.open(plan.harness.profile, prepared.mcp.gated).pipe(
       Effect.flatMap((gateTokens) =>
-        harness
-          .run({
+        runHarnessToResult(
+          {
             plan,
             session: prepared.session,
             mcpCredentials: gateTokens,
             access: access.success,
             engineTools: engineTools.tools,
-          })
-          .pipe(
-            Stream.tap((event) =>
-              recorder.record(run, event).pipe(Effect.andThen(Ref.set(harnessStarted, true))),
-            ),
-            Stream.filter(agUiIsStructuredOutputComplete),
-            Stream.runLast,
-          ),
+          },
+          run,
+          harnessStarted,
+        ),
       ),
       Effect.scoped,
       Effect.timeout(defaultRunBudget(operation.permissionProfile)),
@@ -326,11 +329,10 @@ export const make = Effect.gen(function* () {
     });
     if (Result.isFailure(decoded)) return yield* refuseResult(admission, claimed, accepted, decoded.failure);
 
-    yield* Ref.update(previousRefusals, (current) => {
-      const next = new Map(current);
-      next.delete(keyOf(admission.event.key));
-      return next;
-    });
+    yield* Ref.update(
+      previousRefusals,
+      (current) => new Map(Array.from(current).filter(([key]) => key !== keyOf(admission.event.key))),
+    );
     if (decoded.success.stuck) {
       const completion = stuckCompletion(decoded.success.summary);
       yield* settleCompletion(admission, claimed, accepted, completion);
@@ -389,43 +391,36 @@ export const make = Effect.gen(function* () {
       .pipe(Effect.onInterrupt(() => settleInterrupted(claimed)));
   });
 
-  const executeAdmission = (admission: TriggerAdmission, runStarted: Effect.Effect<void> = Effect.void) =>
-    observationStore.admissions.pipe(
-      Effect.map((admissions) => {
-        const stored = admissions.find(
-          (candidate) =>
-            keyOf(candidate.event.key) === keyOf(admission.event.key) &&
-            candidate.event.revision === admission.event.revision &&
-            candidate.subscription.workflow === admission.subscription.workflow &&
-            candidate.subscription.trigger === admission.subscription.trigger,
-        );
-        return stored === undefined ? admission : { ...stored, event: admission.event };
-      }),
-      Effect.flatMap((current) =>
-        Effect.reduce(
-          Array.from({ length: maxLineageHops + 1 }),
-          (): AdmissionExecutionState => ({ current, outcome: "completed" }),
-          (state) => {
-            if (state.current === null) return Effect.succeed(state);
-            return executeToOutcome(state.current, runStarted).pipe(
-              Effect.scoped,
-              Effect.flatMap((next) => {
-                if (Predicate.isString(next)) {
-                  return Effect.succeed<AdmissionExecutionState>({ current: null, outcome: next });
-                }
-                return observationStore
-                  .putAll([next])
-                  .pipe(
-                    Effect.map((): AdmissionExecutionState => ({ current: next, outcome: state.outcome })),
-                  );
-              }),
-            );
-          },
-        ),
-      ),
-      Effect.provide(executionContext),
-      Effect.map(({ outcome }) => outcome),
+  const executeHop = Effect.fn("WorkflowRun.executeHop")(function* (
+    state: AdmissionExecutionState,
+    runStarted: Effect.Effect<void>,
+  ) {
+    if (state.current === null) return state;
+    const next = yield* Effect.scoped(executeToOutcome(state.current, runStarted));
+    if (Predicate.isString(next)) return { current: null, outcome: next };
+    yield* observationStore.putAll([next]);
+    return { current: next, outcome: state.outcome };
+  });
+
+  const executeAdmission = Effect.fn("WorkflowRun.executeAdmission")(function* (
+    admission: TriggerAdmission,
+    runStarted: Effect.Effect<void> = Effect.void,
+  ) {
+    const stored = (yield* observationStore.admissions).find(
+      (candidate) =>
+        keyOf(candidate.event.key) === keyOf(admission.event.key) &&
+        candidate.event.revision === admission.event.revision &&
+        candidate.subscription.workflow === admission.subscription.workflow &&
+        candidate.subscription.trigger === admission.subscription.trigger,
     );
+    const current = stored === undefined ? admission : { ...stored, event: admission.event };
+    const { outcome } = yield* Effect.reduce(
+      Array.from({ length: maxLineageHops + 1 }),
+      (): AdmissionExecutionState => ({ current, outcome: "completed" }),
+      (state) => executeHop(state, runStarted),
+    );
+    return outcome;
+  }, Effect.provide(executionContext));
 
   const touchpoints = yield* RunTouchpoints.make({
     complete,
@@ -443,7 +438,7 @@ export const make = Effect.gen(function* () {
     );
 
   const runTouchpoint = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
-    touchpointGate.withPermit(touchpoint(effect).pipe(Effect.provide(executionContext)));
+    touchpointGate.withPermit(Effect.provide(touchpoint(effect), executionContext));
 
   return {
     execute: executeAdmission,
