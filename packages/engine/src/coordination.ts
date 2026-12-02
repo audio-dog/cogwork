@@ -272,7 +272,7 @@ export interface StackedOnRecord {
   readonly stackedOn: StackedOn;
 }
 
-export interface ClaimInput {
+interface ClaimInput {
   readonly operation: OperationKey;
   readonly lineage: Lineage;
   readonly stackedOn?: StackedOn;

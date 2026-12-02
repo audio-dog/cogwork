@@ -266,12 +266,15 @@ describe("Run preparation", () => {
       assert.deepStrictEqual(
         {
           resumedSession: prepared.session === priorSession,
-          ensuredWithResume: (yield* Ref.get(yield* EnsuredCheckouts)).map((options) => options?.resume),
+          ensured: (yield* Ref.get(yield* EnsuredCheckouts)).map((options) => ({
+            resume: options?.resume,
+            startPoint: options?.startPoint,
+          })),
           handback: prepared.handback,
         },
         {
           resumedSession: resumes,
-          ensuredWithResume: [resumes],
+          ensured: [{ resume: resumes, startPoint: undefined }],
           handback: handbacks[0] ?? null,
         },
       );
@@ -280,10 +283,7 @@ describe("Run preparation", () => {
 
   const stackedOn = StackedOn.make({ pullRequest: 41, headBranch: BranchName.make("41-below"), stack: 7 });
 
-  it.effect.each([
-    { name: "cuts a stacked item from the head branch it is stacked on", stackedOn, startPoint: "41-below" },
-    { name: "passes no start point for an item stacked on nothing", stackedOn: null, startPoint: undefined },
-  ])("$name", ({ stackedOn, startPoint }) =>
+  it.effect("cuts a stacked item from the head branch it is stacked on", () =>
     Effect.gen(function* () {
       const preparation = yield* makeRunPreparation;
 
@@ -292,7 +292,7 @@ describe("Run preparation", () => {
       const ensured = yield* Ref.get(yield* EnsuredCheckouts);
       assert.deepStrictEqual(
         ensured.map((options) => options?.startPoint),
-        [startPoint],
+        [stackedOn.headBranch],
       );
     }).pipe(Effect.provide(testLayer([], stackedOn)), Effect.scoped),
   );

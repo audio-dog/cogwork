@@ -74,7 +74,7 @@ export const coordinationService = (
   planRejected: (noteId: string) => boolean = () => false,
 ): CoordinationService => ({
   fold,
-  stackedOnIn: () => Effect.succeed([]),
+  stackedOnIn: () => Effect.die("unused"),
   read: (ref) => {
     const noteId = ref._tag === "GranolaNote" ? ref.noteId : null;
     const revision = noteId === null ? null : revisionOf(noteId);

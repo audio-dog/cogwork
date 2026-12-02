@@ -297,7 +297,7 @@ export const coordinationService = (
   sourceRevision: Ref.Ref<string | null>,
 ): CoordinationService => ({
   fold,
-  stackedOnIn: () => Effect.succeed([]),
+  stackedOnIn: () => Effect.die("unused"),
   read: () =>
     Effect.map(
       Effect.all([processed, Ref.get(sourceRevision)], { concurrency: 1 }),

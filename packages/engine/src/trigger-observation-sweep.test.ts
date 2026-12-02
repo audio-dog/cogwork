@@ -160,7 +160,7 @@ describe("TriggerObservation", () => {
       const sourceRevisions = yield* Ref.make<ReadonlyMap<string, string>>(new Map());
       const coordination: CoordinationService = {
         fold,
-        stackedOnIn: () => Effect.succeed([]),
+        stackedOnIn: () => Effect.die("unused"),
         read: (ref) =>
           Ref.get(sourceRevisions).pipe(
             Effect.map((revisions) =>

@@ -9,7 +9,6 @@ import {
   PluginContributionLoad,
   type ResourceSystem,
   RunId,
-  type StackedOn,
   RunPlanContributionMember,
   sessionResumable,
   type WorkflowDocument,
@@ -206,7 +205,7 @@ export const make = Effect.gen(function* () {
     workspace: RegisteredWorkspace | null,
     permissionProfile: WorkflowOperation["permissionProfile"],
     resume: boolean,
-    stackedOn: StackedOn | null,
+    startPoint: BranchName | undefined,
   ) {
     if (workspace === null) {
       const path = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-workflow-" });
@@ -228,7 +227,7 @@ export const make = Effect.gen(function* () {
     }
     const checkout = yield* worktrees.ensure(workspace, item, {
       branch,
-      startPoint: stackedOn?.headBranch,
+      startPoint,
       pushOwner: "engine",
       resume,
     });
@@ -275,7 +274,7 @@ export const make = Effect.gen(function* () {
       workspace,
       operation.permissionProfile,
       resumedSession !== null,
-      view.stackedOn,
+      view.stackedOn?.headBranch,
     ).pipe(
       Effect.mapError((error) => new CheckoutRefused({ message: error.message, park: checkoutPark(error) })),
     );

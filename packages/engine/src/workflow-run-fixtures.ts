@@ -111,7 +111,7 @@ const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<Trigg
       service: {
         fold,
         read,
-        stackedOnIn: () => Effect.succeed([]),
+        stackedOnIn: () => Effect.die("unused"),
         claim: (_ref, input) =>
           Ref.update(claims, (current) => current + 1).pipe(
             Effect.map(() => Claim.make({ ...input, by: "cogwork", claimedAtMillis: 1 })),
