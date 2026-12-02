@@ -287,6 +287,73 @@ describe("file-backed credential store", () => {
     ),
   );
 
+  it.effect.each([
+    { system: "notion", organization: "workspace-stub", tokenEnv: "NOTION_TOKEN" },
+    { system: "magic-patterns", organization: "person@example.com", tokenEnv: "MAGIC_PATTERNS_TOKEN" },
+  ])(
+    "sends one $system refresh request when two callers refresh one grant, and keeps the rotated token",
+    (row) =>
+      onDisk(({ filePath }) =>
+        Effect.gen(function* () {
+          const resource = "https://mcp.example/mcp";
+          const refreshRequests: Array<URLSearchParams> = [];
+          const respond = (body: string) => {
+            refreshRequests.push(new URLSearchParams(body));
+            return Response.json({
+              access_token: "mcp-refreshed",
+              refresh_token: "mcp-refresh-2",
+              expires_in: 3600,
+            });
+          };
+          const mcpTokenEndpoint: typeof globalThis.fetch = (input, init) =>
+            new Request(input, init).text().then(respond);
+          const file = yield* makeFileStore(filePath);
+          yield* file.save({
+            issueTracker: row.system,
+            organization: row.organization,
+            actorUserId: "user-stub",
+            oauthClientId: "mcp-client",
+            oauthTokenEndpoint: "https://mcp.example/token",
+            oauthResource: resource,
+            token: {
+              accessToken: Redacted.make("mcp-stale"),
+              refreshToken: Redacted.make("mcp-refresh"),
+              expiresAtMillis: 0,
+              scopes: [],
+            },
+          });
+          const store = yield* CredentialStore.CredentialStore;
+          const mcpAccount: CredentialStore.CredentialAccount = {
+            key: `${row.system}/${row.organization}`,
+            issueTracker: row.system,
+            organization: row.organization,
+            tokenEnv: row.tokenEnv,
+            clientCredentials: null,
+            oauthClientId: null,
+          };
+
+          const tokens = yield* Effect.all([store.bearerToken(mcpAccount), store.bearerToken(mcpAccount)], {
+            concurrency: "unbounded",
+          }).pipe(Effect.provideService(FetchHttpClient.Fetch, mcpTokenEndpoint));
+
+          assert.deepStrictEqual(
+            tokens.map((credential) => Redacted.value(credential.token)),
+            ["mcp-refreshed", "mcp-refreshed"],
+          );
+          assert.deepStrictEqual(
+            refreshRequests.map((request) => [
+              request.get("client_id"),
+              request.get("refresh_token"),
+              request.get("resource"),
+            ]),
+            [["mcp-client", "mcp-refresh", resource]],
+          );
+          const saved = (yield* file.load)[0]?.token.refreshToken;
+          assert.strictEqual(saved && Redacted.value(saved), "mcp-refresh-2");
+        }).pipe(Effect.provide(Layer.provide(layer(filePath), FetchHttpClient.layer))),
+      ),
+  );
+
   it.effect("stores Slack's rotated refresh token", () =>
     onDisk(({ filePath }) =>
       Effect.gen(function* () {

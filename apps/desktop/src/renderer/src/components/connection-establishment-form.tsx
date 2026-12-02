@@ -108,12 +108,15 @@ function LinearCredentialSources({ id }: { readonly id: string }) {
   );
 }
 
-type CredentialSourceSystem = Exclude<ConnectionSystem, "granola" | "slack" | "notion">;
+type CredentialSourceSystem = Exclude<ConnectionSystem, "granola" | "slack" | "notion" | "magic-patterns">;
 
 const credentialSources = {
   github: GitHubCredentialSources,
   linear: LinearCredentialSources,
 } satisfies Record<CredentialSourceSystem, typeof GitHubCredentialSources>;
+
+const hasCredentialSources = (system: ConnectionSystem): system is CredentialSourceSystem =>
+  system in credentialSources;
 
 function CredentialSourceOptions({
   id,
@@ -213,7 +216,7 @@ export function ConnectionEstablishmentDialog({
   const fieldId = useId();
   const [open, setOpen] = useAtom(establishmentOpenAtom(fieldId));
   const [refusal, setRefusal] = useAtom(establishmentRefusalAtom(fieldId));
-  const showsCredentialSource = system !== "granola" && system !== "slack" && system !== "notion";
+  const showsCredentialSource = hasCredentialSources(system);
   const form = useForm({
     defaultValues: emptyEstablishmentFields(system, account),
     validationLogic: revalidateLogic(),

@@ -145,8 +145,11 @@ export const login = Effect.fn("mcp-oauth.login")(function* (config: McpOAuthLog
     tokenEndpoint,
     resource: session.discovery?.resourceMetadata?.resource ?? config.endpoint,
     token: storedToken(session.tokens, now),
+    idToken: session.tokens.id_token,
   };
 });
+
+export type Grant = Effect.Success<ReturnType<typeof login>>;
 
 const RefreshResponse = Schema.Struct({
   access_token: Schema.NonEmptyString,

@@ -40,6 +40,7 @@ export const tokenEnvs = {
   granola: "GRANOLA_API_KEY",
   slack: "SLACK_TOKEN",
   notion: "NOTION_TOKEN",
+  "magic-patterns": "MAGIC_PATTERNS_TOKEN",
 } as const;
 
 export const expiryMargin = Duration.minutes(1);

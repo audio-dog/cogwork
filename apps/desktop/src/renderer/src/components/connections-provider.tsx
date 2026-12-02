@@ -14,6 +14,7 @@ import {
   connectionsAtom,
   establishConnectionAtom,
   loginGranolaAtom,
+  loginMagicPatternsAtom,
   loginNotionAtom,
   loginSlackAtom,
   pluginsAtom,
@@ -38,6 +39,7 @@ export interface ConnectionsValue {
     readonly loginGranola: (account: string) => Promise<string | null>;
     readonly loginSlack: () => Promise<string | null>;
     readonly loginNotion: () => Promise<string | null>;
+    readonly loginMagicPatterns: () => Promise<string | null>;
     readonly remove: (connectionId: ConnectionId) => void;
   };
   readonly meta: { readonly failure: string | null; readonly danglingWorkspaces: readonly string[] };
@@ -84,6 +86,7 @@ export function ConnectionsLiveProvider({ children }: { readonly children: React
   const loginGranola = useAtomSet(loginGranolaAtom, { mode: "promiseExit" });
   const loginSlack = useAtomSet(loginSlackAtom, { mode: "promiseExit" });
   const loginNotion = useAtomSet(loginNotionAtom, { mode: "promiseExit" });
+  const loginMagicPatterns = useAtomSet(loginMagicPatternsAtom, { mode: "promiseExit" });
   const [removeResult, remove] = useAtom(removeConnectionAtom);
   const board = BoardResult.$is("Success")(boardResult) ? boardResult.board : null;
   const overview = board?.connections ?? (AsyncResult.isSuccess(queried) ? queried.value : null);
@@ -99,6 +102,7 @@ export function ConnectionsLiveProvider({ children }: { readonly children: React
       loginGranola: (account) => rejectionOf(loginGranola({ payload: { account } })),
       loginSlack: () => rejectionOf(loginSlack({ payload: undefined })),
       loginNotion: () => rejectionOf(loginNotion({ payload: undefined })),
+      loginMagicPatterns: () => rejectionOf(loginMagicPatterns({ payload: undefined })),
       remove: (connectionId) => remove({ payload: { connectionId } }),
     },
     meta: {

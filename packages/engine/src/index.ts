@@ -19,6 +19,7 @@ export * as Harness from "./harness";
 export * as IssueTracker from "./issue-tracker";
 export { routedLayer as issueTrackerRoutedLayer } from "./issue-tracker-router";
 export * as Linear from "./linear";
+export * as MagicPatterns from "./magic-patterns-login";
 export * as McpSkill from "./mcp-skill";
 export * as ModelCatalog from "./model-catalog";
 export * as Notion from "./notion-login";

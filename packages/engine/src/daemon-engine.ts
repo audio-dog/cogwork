@@ -81,6 +81,7 @@ export interface HostAdapters<E = never, R = never> {
   readonly credentials: Layer.Layer<CredentialStore, E, HttpClient.HttpClient | R>;
   readonly granolaLogin?: Layer.Layer<never, E, R | SecureRandom.SecureRandom>;
   readonly notionLogin?: Layer.Layer<never, E, R | SecureRandom.SecureRandom>;
+  readonly magicPatternsLogin?: Layer.Layer<never, E, R | SecureRandom.SecureRandom>;
   readonly slackLogin?: Layer.Layer<
     never,
     E,
@@ -281,6 +282,7 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
     ...(adapters.granolaLogin ? [adapters.granolaLogin] : []),
     ...(adapters.slackLogin ? [adapters.slackLogin] : []),
     ...(adapters.notionLogin ? [adapters.notionLogin] : []),
+    ...(adapters.magicPatternsLogin ? [adapters.magicPatternsLogin] : []),
     daemonInfoLayer,
     issueTracker,
     adapters.performanceHealth,

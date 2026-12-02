@@ -30,6 +30,7 @@ const scriptedClient: ConnectionsValue = {
     loginGranola: () => Promise.resolve(null),
     loginSlack: () => Promise.resolve(null),
     loginNotion: () => Promise.resolve(null),
+    loginMagicPatterns: () => Promise.resolve(null),
     remove: () => undefined,
   },
   meta: { failure: null, danglingWorkspaces: [] },

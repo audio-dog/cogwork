@@ -113,23 +113,28 @@ describe("ConnectionVerifier", () => {
     }),
   );
 
-  it.effect("asks Notion to accept the credential with an MCP initialize", () =>
+  const mcpLoginServers = [
+    { system: "notion", label: "Notion", endpoint: "https://mcp.notion.com/mcp" },
+    { system: "magic-patterns", label: "Magic Patterns", endpoint: "https://mcp.magicpatterns.com/mcp" },
+  ] as const;
+
+  it.effect.each(mcpLoginServers)("asks $label to accept the credential with an MCP initialize", (server) =>
     Effect.gen(function* () {
       const verifier = yield* ConnectionVerifier;
-      const account = yield* verifier.verify("notion", apiKey("notion-access"));
+      const account = yield* verifier.verify(server.system, apiKey("mcp-access"));
 
       assert.strictEqual(account, null);
-      assert.deepStrictEqual(yield* Ref.get(yield* FetchedUrls), ["https://mcp.notion.com/mcp"]);
+      assert.deepStrictEqual(yield* Ref.get(yield* FetchedUrls), [server.endpoint]);
     }).pipe(Effect.provide(respondingWith(200))),
   );
 
-  it.effect("reports a credential Notion refuses as an auth failure", () =>
+  it.effect.each(mcpLoginServers)("reports a credential $label refuses as an auth failure", (server) =>
     Effect.gen(function* () {
       const verifier = yield* ConnectionVerifier;
-      const error = yield* Effect.flip(verifier.verify("notion", apiKey("notion-revoked")));
+      const error = yield* Effect.flip(verifier.verify(server.system, apiKey("mcp-revoked")));
 
       assert.strictEqual(error.reason, "auth");
-      assert.strictEqual(error.message, "Notion returned 401");
+      assert.strictEqual(error.message, `${server.label} returned 401`);
     }).pipe(Effect.provide(respondingWith(401))),
   );
 

@@ -390,6 +390,11 @@ export const LoginNotion = Rpc.make("LoginNotion", {
   error: Schema.Union([ConnectionFailure, PluginFailure]),
 });
 
+export const LoginMagicPatterns = Rpc.make("LoginMagicPatterns", {
+  success: ConnectionMutationResult,
+  error: Schema.Union([ConnectionFailure, PluginFailure]),
+});
+
 export const ReconnectConnection = Rpc.make("ReconnectConnection", {
   payload: { establishment: ConnectionEstablishment },
   success: ConnectionMutationResult,
@@ -467,6 +472,7 @@ export const DaemonCommands = RpcGroup.make(
   LoginGranola,
   LoginSlack,
   LoginNotion,
+  LoginMagicPatterns,
   ReconnectConnection,
   RemoveConnection,
   DeregisterWorkspace,

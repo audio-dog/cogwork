@@ -32,6 +32,7 @@ import * as Tuple from "effect/Tuple";
 import { layer as credentialsLayer } from "./credentials";
 import { granolaLoginLayer } from "./granola-login";
 import { layer as ledgerLayer } from "./ledger";
+import { magicPatternsLoginLayer } from "./magic-patterns-login";
 import { loopbackServerLayer } from "./node-http";
 import { notionLoginLayer } from "./notion-login";
 import { defaultTelemetryStorePath } from "./paths";
@@ -361,6 +362,7 @@ export const serverLayer = (options: DaemonOptions) =>
         granolaLogin: granolaLoginLayer(),
         slackLogin: slackLoginLayer(),
         notionLogin: notionLoginLayer,
+        magicPatternsLogin: magicPatternsLoginLayer,
         contextAssembler: ContextAssembler.layer({
           homeDir,
           userAgentsDir,

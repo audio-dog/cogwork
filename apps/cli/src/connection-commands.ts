@@ -57,7 +57,7 @@ const apiKeyInputFailure = (message: string) =>
     message,
   });
 
-const browserLoginLabels = { slack: "Slack", notion: "Notion" } as const;
+const browserLoginLabels = { slack: "Slack", notion: "Notion", "magic-patterns": "Magic Patterns" } as const;
 type BrowserLoginSystem = keyof typeof browserLoginLabels;
 
 const isBrowserLoginSystem = (system: ConnectionSystemType): system is BrowserLoginSystem =>

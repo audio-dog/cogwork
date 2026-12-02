@@ -55,6 +55,10 @@ _Avoid_: A client secret, pasted token, bot token, app-level token, or separate 
 The browser OAuth flow for Notion through the shared MCP OAuth login: dynamic client registration and PKCE against Notion's MCP server. The account is the Notion workspace that Notion reports for the accepted grant, never a typed value. The command prints the Connection id and the person who connected. Notion rotates the refresh token on every refresh, so the Credential store refreshes one grant at a time and keeps the registered client id.
 _Avoid_: A typed account, pasted token, or separate establish step
 
+**login magic-patterns**:
+The browser OAuth flow for Magic Patterns through the shared MCP OAuth login: dynamic client registration and PKCE against Magic Patterns' MCP server, with the `openid`, `email`, and `offline_access` scopes. The account is the email in the ID token that Magic Patterns issues with the grant, never a typed value. The command prints the Connection id. The Credential store refreshes the grant without a browser and keeps the registered client id.
+_Avoid_: A typed account, pasted token, API key, or separate establish step
+
 **workspace**:
 The daemon-backed management group. `register` admits a checkout and mints its `WorkspaceId`; `update` replaces its mutable non-path record from schema-decoded JSON; `re-bind` changes that identity's checkout path; `deregister` removes the registration and private tree without erasing Run history. All four require a running daemon.
 _Avoid_: The `worktree` command, which manages disposable checkouts under one registered Workspace

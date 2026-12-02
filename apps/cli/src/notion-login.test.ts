@@ -1,13 +1,10 @@
-import { CredentialStore } from "@cogwork/engine";
+import type { CredentialStore } from "@cogwork/engine";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
-import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
-import { layer as credentialsLayer, makeFileStore } from "./credentials";
-import { onDisk } from "./credentials-fixtures";
 import { notionGrant } from "./notion-login";
 
 const endpoint = "https://notion.example/mcp";
@@ -65,6 +62,7 @@ describe("Notion browser login", () => {
         tokenEndpoint: "https://notion.example/token",
         resource: endpoint,
         token: token("notion-access", Number.MAX_SAFE_INTEGER),
+        idToken: undefined,
       });
 
       assert.deepStrictEqual(
@@ -73,56 +71,5 @@ describe("Notion browser login", () => {
       );
       assert.deepStrictEqual(person, { id: "user-stub", name: "Stub Person", email: "person@example.com" });
     }).pipe(Effect.provideService(FetchHttpClient.Fetch, notionMcp)),
-  );
-
-  it.effect("sends one refresh request when two callers refresh one grant, and keeps the rotated token", () =>
-    onDisk(({ filePath }) =>
-      Effect.gen(function* () {
-        const refreshRequests: Array<URLSearchParams> = [];
-        const tokenEndpoint: typeof globalThis.fetch = (input, init) =>
-          new Request(input, init).text().then((body) => {
-            refreshRequests.push(new URLSearchParams(body));
-            return Response.json({
-              access_token: "notion-refreshed",
-              refresh_token: "notion-refresh-2",
-              expires_in: 28_800,
-            });
-          });
-        const file = yield* makeFileStore(filePath);
-        yield* file.save({
-          issueTracker: "notion",
-          organization: workspaceId,
-          actorUserId: "user-stub",
-          oauthClientId: "notion-client",
-          oauthTokenEndpoint: "https://notion.example/token",
-          oauthResource: endpoint,
-          token: token("notion-stale", 0),
-        });
-        const store = yield* CredentialStore.CredentialStore;
-        const account: CredentialStore.CredentialAccount = {
-          key: `notion/${workspaceId}`,
-          issueTracker: "notion",
-          organization: workspaceId,
-          tokenEnv: "NOTION_TOKEN",
-          clientCredentials: null,
-          oauthClientId: null,
-        };
-
-        const tokens = yield* Effect.all([store.bearerToken(account), store.bearerToken(account)], {
-          concurrency: "unbounded",
-        }).pipe(Effect.provideService(FetchHttpClient.Fetch, tokenEndpoint));
-
-        assert.deepStrictEqual(
-          tokens.map((credential) => Redacted.value(credential.token)),
-          ["notion-refreshed", "notion-refreshed"],
-        );
-        assert.deepStrictEqual(
-          refreshRequests.map((request) => [request.get("client_id"), request.get("refresh_token")]),
-          [["notion-client", "notion-refresh"]],
-        );
-        const saved = (yield* file.load)[0]?.token.refreshToken;
-        assert.strictEqual(saved && Redacted.value(saved), "notion-refresh-2");
-      }).pipe(Effect.provide(Layer.provide(credentialsLayer(filePath), FetchHttpClient.layer))),
-    ),
   );
 });

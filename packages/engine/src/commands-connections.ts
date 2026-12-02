@@ -19,6 +19,7 @@ import { ControlStore } from "./control-store";
 import { CredentialStore, type StoredCredential } from "./credential-store";
 import { DaemonEventPublisher } from "./event-publisher";
 import { GranolaLogin } from "./granola-login";
+import { MagicPatternsLogin } from "./magic-patterns-login";
 import { NotionLogin } from "./notion-login";
 import { PluginManager } from "./plugin";
 import type { RegistryState } from "./projector";
@@ -135,6 +136,7 @@ export const reconnectConnection = Effect.fn("Daemon.ReconnectConnection")(funct
     granola: ({ account }) => account,
     slack: ({ account }) => account,
     notion: ({ account }) => account,
+    "magic-patterns": ({ account }) => account,
   });
   if (requestedAccount !== null && existing.account !== requestedAccount) {
     return yield* connectionFailure(
@@ -221,7 +223,7 @@ const findBrowserLoginConnection = Effect.fn("Daemon.findBrowserLoginConnection"
   );
 });
 
-type BrowserLoginSystem = "slack" | "notion";
+type BrowserLoginSystem = "slack" | "notion" | "magic-patterns";
 
 const connectBrowserGrant = Effect.fn("Daemon.connectBrowserGrant")(function* (
   system: BrowserLoginSystem,
@@ -279,6 +281,17 @@ const loginNotionUnlocked = Effect.fn("Daemon.LoginNotion.unlocked")(function* (
 
 export const loginNotion = Effect.fn("Daemon.LoginNotion")(() =>
   notionLoginGate.withPermit(loginNotionUnlocked()),
+);
+
+const magicPatternsLoginGate = Semaphore.makeUnsafe(1);
+
+const loginMagicPatternsUnlocked = Effect.fn("Daemon.LoginMagicPatterns.unlocked")(function* () {
+  const credential = yield* (yield* MagicPatternsLogin).login;
+  return yield* connectBrowserGrant("magic-patterns", "login Magic Patterns", credential);
+});
+
+export const loginMagicPatterns = Effect.fn("Daemon.LoginMagicPatterns")(() =>
+  magicPatternsLoginGate.withPermit(loginMagicPatternsUnlocked()),
 );
 
 const boundWorkspaceId = (workspace: RegistryState["workspaces"][number], connectionId: ConnectionId) => {
