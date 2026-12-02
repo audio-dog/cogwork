@@ -38,21 +38,20 @@ const activity = (overrides: ActivityOverrides): RunActivity => ({
   event: overrides.event,
 });
 
-const drain = (activities: ReadonlyArray<RunActivity>): ReadonlyArray<string> =>
-  activities.reduce<readonly [WatchState, ReadonlyArray<string>]>(
-    (acc, next) => {
-      const [state, lines] = acc;
-      const [nextState, produced] = stepWatch(state, next);
-      return [nextState, [...lines, ...produced]];
-    },
-    [initialWatchState, []],
-  )[1];
+type Drained = readonly [WatchState, ReadonlyArray<string>];
+
+const drainStep = ([state, lines]: Drained, next: RunActivity): Drained => {
+  const [nextState, produced] = stepWatch(state, next);
+  return [nextState, [...lines, ...produced]];
+};
+
+const drain = (activities: ReadonlyArray<RunActivity>) =>
+  activities.reduce<Drained>(drainStep, [initialWatchState, []])[1];
+
+const isControlCode = (code: number) => code <= 0x1f || (code >= 0x7f && code <= 0x9f);
 
 const hasControlChar = (text: string) =>
-  Array.from(text).some((char) => {
-    const code = char.codePointAt(0) ?? 0;
-    return code <= 0x1f || (code >= 0x7f && code <= 0x9f);
-  });
+  Array.from(text).some((char) => isControlCode(char.codePointAt(0) ?? 0));
 
 const content = (delta: string, overrides: Omit<ActivityOverrides, "event"> = {}) =>
   activity({ ...overrides, event: { type: "TEXT_MESSAGE_CONTENT", delta } });
