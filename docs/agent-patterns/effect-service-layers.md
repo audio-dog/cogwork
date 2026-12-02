@@ -9,9 +9,9 @@ layers (`effect-test-layers.md`) or fiber supervision (`effect-fiber-lifecycle.m
 A service is one module exporting three parts: a shape, a tag class, and a layer.
 
 - `Context.Service<Self, Shape>()(tagString)` is the tag mechanism for ordinary services.
-  `Context.Reference` is the mechanism for a key with a default value — the repo's two sites are
-  `ConnectionStore` (`packages/engine/src/connection.ts`) and `ControlStore`
-  (`packages/engine/src/control-store.ts`). `Effect.Service`, `Context.Tag`, and
+  `Context.Reference` is the mechanism for a key with a default value — the repo's three sites are
+  `ConnectionStore` (`packages/engine/src/connection.ts`), `ControlStore`
+  (`packages/engine/src/control-store.ts`), and `PushSchema` (`packages/engine/src/sqlite-schema.ts`). `Effect.Service`, `Context.Tag`, and
   `Context.GenericTag` do not exist at `effect@4.1.4`; the repo has zero uses of them.
 - `Layer.effect` is the effectful layer constructor and it covers scoped construction: its result is
   `Layer<I, E, Exclude<R, Scope.Scope>>`, so an acquire/release effect fits directly. `Layer.scoped`

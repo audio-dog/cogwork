@@ -1,11 +1,9 @@
-import * as NodeServices from "@effect/platform-node/NodeServices";
-import { afterEach, assert, layer, vi } from "@effect/vitest";
+import { afterEach, assert, layer } from "@effect/vitest";
 import * as DrizzleSqlite from "drizzle-kit/payload/sqlite";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
-import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
 import * as MutableRef from "effect/MutableRef";
 import * as Option from "effect/Option";
@@ -23,12 +21,11 @@ import {
   storeAt,
   temporaryStore,
   withStore,
+  pushSchemaMock,
+  pushSchemaMockLayer,
 } from "./control-store-fixtures";
-import { PushSchema } from "./sqlite-schema";
 
 type PushSchemaFn = typeof DrizzleSqlite.pushSchema;
-
-const pushSchemaMock = vi.fn<PushSchemaFn>(DrizzleSqlite.pushSchema);
 
 const lockHolderScript = `
 const lockfile = require("proper-lockfile");
@@ -65,9 +62,9 @@ const signalThen =
     return result;
   };
 
-afterEach(() => pushSchemaMock.mockClear());
+afterEach(() => pushSchemaMock.mockReset());
 
-layer(Layer.merge(NodeServices.layer, Layer.succeed(PushSchema, pushSchemaMock)))((it) => {
+layer(pushSchemaMockLayer)((it) => {
   it.effect("keeps a store valid when two boots race to converge it", () =>
     Effect.gen(function* () {
       const { storePath } = yield* temporaryStore();
@@ -85,11 +82,6 @@ layer(Layer.merge(NodeServices.layer, Layer.succeed(PushSchema, pushSchemaMock))
     Effect.gen(function* () {
       const concurrency = MutableRef.make({ active: 0, maximum: 0 });
       pushSchemaMock.mockImplementation(countingConcurrency(concurrency));
-      yield* Effect.addFinalizer(() =>
-        Effect.sync(() => {
-          pushSchemaMock.mockImplementation(DrizzleSqlite.pushSchema);
-        }),
-      );
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const { dir, storePath } = yield* temporaryStore();
@@ -147,7 +139,6 @@ layer(Layer.merge(NodeServices.layer, Layer.succeed(PushSchema, pushSchemaMock))
       yield* Effect.addFinalizer(() =>
         Effect.sync(() => {
           pending.resolve(schemaDiff([]));
-          pushSchemaMock.mockImplementation(DrizzleSqlite.pushSchema);
         }),
       );
       const fs = yield* FileSystem.FileSystem;

@@ -1,9 +1,6 @@
-import * as NodeServices from "@effect/platform-node/NodeServices";
-import { afterEach, assert, layer, vi } from "@effect/vitest";
-import * as DrizzleSqlite from "drizzle-kit/payload/sqlite";
+import { afterEach, assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
-import * as Layer from "effect/Layer";
 
 import {
   controlStoreBackups,
@@ -12,10 +9,9 @@ import {
   schemaDiff,
   storeAt,
   temporaryStore,
+  pushSchemaMock,
+  pushSchemaMockLayer,
 } from "./control-store-fixtures";
-import { PushSchema } from "./sqlite-schema";
-
-const pushSchemaMock = vi.fn<typeof DrizzleSqlite.pushSchema>(DrizzleSqlite.pushSchema);
 
 const defectiveSchemaDiff = {
   get sqlStatements(): string[] {
@@ -25,9 +21,9 @@ const defectiveSchemaDiff = {
   apply: () => Promise.resolve(),
 };
 
-afterEach(() => pushSchemaMock.mockClear());
+afterEach(() => pushSchemaMock.mockReset());
 
-layer(Layer.merge(NodeServices.layer, Layer.succeed(PushSchema, pushSchemaMock)))((it) => {
+layer(pushSchemaMockLayer)((it) => {
   it.effect("fails closed when the verification re-diff is not empty", () =>
     Effect.gen(function* () {
       const { storePath } = yield* temporaryStore();

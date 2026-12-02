@@ -1,5 +1,3 @@
-import { DatabaseSync } from "node:sqlite";
-
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -9,6 +7,7 @@ import { TestClock } from "effect/testing";
 
 import {
   controlStoreBackups,
+  openDatabase,
   poke,
   pokeConvergedStore,
   pokeRenameShapedStore,
@@ -50,7 +49,7 @@ layer(NodeServices.layer)((it) => {
         storePath,
         "ALTER TABLE workspaces RENAME COLUMN source_control TO source_control_old",
       );
-      const writer = yield* Effect.sync(() => new DatabaseSync(storePath)).pipe(Effect.acquireDisposable);
+      const writer = yield* openDatabase(storePath);
       writer.exec(
         `PRAGMA journal_mode=WAL;
          PRAGMA wal_autocheckpoint=0;

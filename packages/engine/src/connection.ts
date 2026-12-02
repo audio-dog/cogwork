@@ -42,29 +42,30 @@ const systemLabels: Record<ConnectionSystem, string> = {
   slack: "Slack",
 };
 
-const readinessOf = (
+const overviewEntry = (
+  system: ConnectionSystem,
   connection: Connection | null,
   readinessById: ReadonlyMap<string, ConnectionReadiness>,
-) =>
-  connection
+) => ({
+  system,
+  connection,
+  readiness: connection
     ? (readinessById.get(connection.id) ??
       ConnectionReadiness.cases.NotReady.make({ reason: "Connection unavailable" }))
-    : ConnectionReadiness.cases.NotReady.make({ reason: "Not connected" });
+    : ConnectionReadiness.cases.NotReady.make({ reason: "Not connected" }),
+});
 
 export const connectionOverview = (
   connections: ReadonlyArray<Connection>,
   readinessById: ReadonlyMap<string, ConnectionReadiness>,
 ): ConnectionOverview => ({
-  connections: knownSystems
-    .map((system) => ({
+  connections: knownSystems.map((system) =>
+    overviewEntry(
       system,
-      connection: connections.find((candidate) => candidate.system === system) ?? null,
-    }))
-    .map(({ system, connection }) => ({
-      system,
-      connection,
-      readiness: readinessOf(connection, readinessById),
-    })),
+      connections.find((candidate) => candidate.system === system) ?? null,
+      readinessById,
+    ),
+  ),
 });
 
 export const credentialAccountFor = (connection: Connection): CredentialAccount => ({

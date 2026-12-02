@@ -1,5 +1,8 @@
 import { DatabaseSync } from "node:sqlite";
 
+import * as NodeServices from "@effect/platform-node/NodeServices";
+import { vi } from "@effect/vitest";
+import * as DrizzleSqlite from "drizzle-kit/payload/sqlite";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -9,6 +12,7 @@ import * as MutableRef from "effect/MutableRef";
 import * as Path from "effect/Path";
 
 import { bootControlStoreLayer, ControlStore, type ControlStoreService } from "./control-store";
+import { PushSchema } from "./sqlite-schema";
 
 export const storeAt = (
   storePath: string,
@@ -28,7 +32,7 @@ export const withStore = <A, E, R>(
     store.health === "unavailable" ? Effect.die(new Error(store.message)) : use(store),
   ).pipe(Effect.provide(bootControlStoreLayer(storePath)));
 
-const openDatabase = (storePath: string) =>
+export const openDatabase = (storePath: string) =>
   Effect.sync(() => new DatabaseSync(storePath)).pipe(Effect.acquireDisposable);
 
 export const poke = (storePath: string, statements: string) =>
@@ -70,12 +74,15 @@ export const schemaDiff = (sqlStatements: ReadonlyArray<string>) => ({
 
 type StructuredLog = ReturnType<typeof Logger.formatStructured.log>;
 
-const logProbe = (entries: MutableRef.MutableRef<ReadonlyArray<StructuredLog>>) => ({
-  entries: Effect.sync(() => entries.current),
-  logger: Logger.make((options) =>
-    MutableRef.update(entries, (current) => [...current, Logger.formatStructured.log(options)]),
-  ),
-});
+const makeLogProbe = () => {
+  const entries = MutableRef.make<ReadonlyArray<StructuredLog>>([]);
+  return {
+    entries: Effect.sync(() => entries.current),
+    logger: Logger.make((options) =>
+      MutableRef.update(entries, (current) => [...current, Logger.formatStructured.log(options)]),
+    ),
+  };
+};
 
 export class ControlStoreLogProbe extends Context.Service<
   ControlStoreLogProbe,
@@ -84,10 +91,12 @@ export class ControlStoreLogProbe extends Context.Service<
     readonly logger: Logger.Logger<unknown, void>;
   }
 >()("@cogwork/engine/control-store-fixtures/ControlStoreLogProbe") {
-  static readonly layer = Layer.sync(ControlStoreLogProbe, () =>
-    logProbe(MutableRef.make<ReadonlyArray<StructuredLog>>([])),
-  );
+  static readonly layer = Layer.sync(ControlStoreLogProbe, makeLogProbe);
 }
 
 export const controlStoreBackups = (names: ReadonlyArray<string>) =>
   names.filter((name) => name.startsWith("control.db.") && name.endsWith(".backup"));
+
+export const pushSchemaMock = vi.fn<typeof DrizzleSqlite.pushSchema>(DrizzleSqlite.pushSchema);
+
+export const pushSchemaMockLayer = Layer.merge(NodeServices.layer, Layer.succeed(PushSchema, pushSchemaMock));
