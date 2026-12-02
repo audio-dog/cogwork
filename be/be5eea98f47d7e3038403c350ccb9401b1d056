@@ -1,0 +1,31 @@
+configs/lint/areas/c-10.ts
+  s_0b283003ee6a67::t_5fe5dc61ef0cd2 22
+packages/engine/src/workflow-run-cancel.ts
+  s_1fcf04f0450322::t_1425473294b30a 1-45
+packages/engine/src/workflow-run.ts
+  s_0b283003ee6a67::t_75a02fdd9318e2 25,31,58,104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bebe5eea98f47d7e3038403c350ccb9401b1d056",
+  "prompts": {},
+  "sessions": {
+    "s_0b283003ee6a67": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "59e27398-d1e8-4b1a-a5e1-49147c38f61f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_1fcf04f0450322": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3a4091e3-9ba8-44f7-9b4d-c3d6022495b1",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
