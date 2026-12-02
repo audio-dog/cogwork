@@ -1,0 +1,23 @@
+apps/desktop/src/main/engine-supervisor.ts
+  s_bfdb54c1a194c4::t_c9d1122b9c07ad 102,119,252-269
+apps/desktop/src/main/index.ts
+  s_bfdb54c1a194c4::t_a0d7e2f53d7c9f 268,291
+apps/desktop/src/main/ipc.test.ts
+  s_bfdb54c1a194c4::t_94400fc2ab662d 38,203-204,222-223
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "37a048e6b6fe6be66e71e5fbf7195a33417f54c1",
+  "prompts": {},
+  "sessions": {
+    "s_bfdb54c1a194c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "47d43ccf-d853-4ae2-9434-25e8f3928a29",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
