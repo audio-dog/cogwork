@@ -1,0 +1,21 @@
+packages/engine/src/github/client.test.ts
+  s_45da0cb3b7ebae::t_6cb18b3e3a8818 7,16,20
+packages/engine/src/github/client.ts
+  s_45da0cb3b7ebae::t_3190199eaea64e 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f0ab331b50e4ef9ecd02258a34096a120128caa1",
+  "prompts": {},
+  "sessions": {
+    "s_45da0cb3b7ebae": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "447e2d6d-23ea-476d-8935-7836437d803e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
