@@ -274,7 +274,7 @@ export const interceptCursorTelemetry = (
       Effect.acquireDisposable,
       Effect.flatMap(({ writer }) => Effect.tryPromise({ try: () => run(writer), catch: transportError })),
       Effect.scoped,
-      outbound.withPermit,
+      Semaphore.withPermit(outbound),
     );
   const runWithWriter = <A>(run: (writer: WritableStreamDefaultWriter<AcpMessage>) => Promise<A>) =>
     runPromise(withWriter(run));
