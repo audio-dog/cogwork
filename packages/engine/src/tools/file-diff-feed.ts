@@ -149,13 +149,14 @@ const feedUnavailable = (message: string, cause: Cause.Cause<unknown>) =>
   );
 
 /** Interruption is a consumer tearing the feed down, not a death. */
-const unavailableUnlessInterrupted = (message: string) => (cause: Cause.Cause<unknown>) =>
-  Cause.hasInterruptsOnly(cause) ? Stream.empty : Stream.fromEffect(feedUnavailable(message, cause));
-
 export const tolerateFeedDeath =
   (message: string) =>
   <A, E, R>(feed: Stream.Stream<A, E, R>) =>
-    feed.pipe(Stream.catchCause(unavailableUnlessInterrupted(message)));
+    feed.pipe(
+      Stream.catchCause((cause) =>
+        Cause.hasInterruptsOnly(cause) ? Stream.empty : Stream.fromEffect(feedUnavailable(message, cause)),
+      ),
+    );
 
 const changedPathsCommand = (baseSha: string) =>
   baseSha === ""
@@ -231,17 +232,20 @@ const pollEvents = (snapshot: Option.Option<PollSnapshot>) =>
     }),
   );
 
-const nextFingerprintGeneration = (paths: ReadonlyArray<string>) => (previous: FingerprintState) => {
-  const dirty = new Set(paths);
-  const generation = previous.generation + 1;
-  const fingerprints = new Map([...previous.fingerprints].filter(([path]) => dirty.has(path)));
-  const pathGenerations = new Map(
-    paths.map((path) => [path, previous.pathGenerations.get(path) ?? generation]),
-  );
-  const snapshot: PollSnapshot = { paths, pathGenerations };
-  const next: FingerprintState = { ...previous, generation, fingerprints, pathGenerations };
-  return [snapshot, next] as const;
-};
+const nextFingerprintGeneration =
+  (paths: ReadonlyArray<string>) =>
+  (previous: FingerprintState): readonly [PollSnapshot, FingerprintState] => {
+    const dirty = new Set(paths);
+    const generation = previous.generation + 1;
+    const fingerprints = new Map([...previous.fingerprints].filter(([path]) => dirty.has(path)));
+    const pathGenerations = new Map(
+      paths.map((path) => [path, previous.pathGenerations.get(path) ?? generation]),
+    );
+    return [
+      { paths, pathGenerations },
+      { ...previous, generation, fingerprints, pathGenerations },
+    ];
+  };
 
 const advanceFingerprintGeneration = Effect.fn("Tools.advanceFileDiffFingerprintGeneration")(
   (state: Ref.Ref<FingerprintState>, paths: ReadonlyArray<string>) =>
@@ -411,16 +415,16 @@ const classifyAndComputeFileDiffBatch = Effect.fn("Tools.classifyAndComputeFileD
   return yield* computeSourcedFileDiffBatch(sandbox, baseSha, externalDiff, fallbackStarted, classified);
 });
 
-const dedupeCurrentFileDiff = (current: SourcedFileDiff) => (previous: FingerprintState) => {
-  const currentGeneration = previous.pathGenerations.get(current.path);
-  const nativeIsCurrent = current.source === "native" && previous.generation === 0;
-  const pollingIsCurrent = current.source === "polling" && current.generation === currentGeneration;
-  const stale: ReadonlyArray<FileDiff> = [];
-  if (!nativeIsCurrent && !pollingIsCurrent) return [stale, previous] as const;
-  const [fingerprints, events] = dedupeFileDiff(previous.fingerprints, current);
-  const next: FingerprintState = { ...previous, fingerprints };
-  return [events, next] as const;
-};
+const dedupeCurrentFileDiff =
+  (current: SourcedFileDiff) =>
+  (previous: FingerprintState): readonly [ReadonlyArray<FileDiff>, FingerprintState] => {
+    const currentGeneration = previous.pathGenerations.get(current.path);
+    const nativeIsCurrent = current.source === "native" && previous.generation === 0;
+    const pollingIsCurrent = current.source === "polling" && current.generation === currentGeneration;
+    if (!nativeIsCurrent && !pollingIsCurrent) return [[], previous];
+    const [fingerprints, events] = dedupeFileDiff(previous.fingerprints, current);
+    return [events, { ...previous, fingerprints }];
+  };
 
 const dedupeWithFingerprints = Effect.fn("Tools.dedupeFileDiffWithFingerprints")(
   (state: Ref.Ref<FingerprintState>, current: SourcedFileDiff) =>
