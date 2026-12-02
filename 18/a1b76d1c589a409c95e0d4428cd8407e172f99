@@ -1,0 +1,14 @@
+.stack-live-test/c.txt
+  h_46518a29d4dd91 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "18a1b76d1c589a409c95e0d4428cd8407e172f99",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
