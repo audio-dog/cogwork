@@ -1,0 +1,111 @@
+apps/desktop/src/renderer/src/components/plugin-detail.tsx
+  s_b3115ce64b2707::t_049feacf1f14ff 115-117,168-175
+apps/desktop/src/renderer/src/components/activity-view.tsx
+  s_801b92f01f85cc::t_b78e42898c462f 69-71
+apps/desktop/src/renderer/src/components/attention-board-notification.tsx
+  s_801b92f01f85cc::t_03de8f6007f64f 70-79,91-93
+apps/desktop/src/renderer/src/components/attention-board-parked.tsx
+  s_45da0cb3b7ebae::t_b7c2d3542332e5 147-149,179-180,193-194,199-200,250-270,273,275,277-279,281,514,519,551,555,560,564
+apps/desktop/src/renderer/src/components/configuration-provider.test.ts
+  s_45da0cb3b7ebae::t_fc98bfd8964d09 7
+apps/desktop/src/renderer/src/components/configuration-provider.tsx
+  s_8750ba30455a45::t_78a202d53fc844 63,122,156,163
+apps/desktop/src/renderer/src/components/connection-establishment-form.tsx
+  s_45da0cb3b7ebae::t_3d1f068c51c4de 215-222,277,280-304
+apps/desktop/src/renderer/src/components/connections-surface.tsx
+  s_801b92f01f85cc::t_8b994913541a97 69-77,232-238,281,303,398-405,407-408,442-446
+apps/desktop/src/renderer/src/components/customize-empty.test.tsx
+  s_0eb7eef1f9afa0::t_391f12eb23a2f2 61,63
+apps/desktop/src/renderer/src/components/customize-place-menu.tsx
+  s_0eb7eef1f9afa0::t_514373a87b7b28 55-59,213-224,240-248
+apps/desktop/src/renderer/src/components/funnel-filter.tsx
+  s_45da0cb3b7ebae::t_81f5b95a97d4d1 103-115
+apps/desktop/src/renderer/src/components/harness-alerts.tsx
+  s_0eb7eef1f9afa0::t_33aa7924bfa6e6 69,75
+apps/desktop/src/renderer/src/components/item-tab.tsx
+  s_801b92f01f85cc::t_3f728e49912ff7 258,263,273,281,314,318,334-373,394-396
+apps/desktop/src/renderer/src/components/mcp-server-row.test.tsx
+  s_45da0cb3b7ebae::t_de7e900a066b87 33-42,44-45,69,71
+apps/desktop/src/renderer/src/components/operation-outcomes.tsx
+  s_45da0cb3b7ebae::t_dc2ed4e805e1ec 43-49,54,270,275,279-327,335-350
+apps/desktop/src/renderer/src/components/provider-picker.test.tsx
+  s_45da0cb3b7ebae::t_cc14d689f2cc41 9
+apps/desktop/src/renderer/src/components/right-panel-resize.tsx
+  s_0eb7eef1f9afa0::t_a30d69de25dc47 84-86
+apps/desktop/src/renderer/src/components/run-transcript.tsx
+  s_0eb7eef1f9afa0::t_0a34e98d392a8d 447,452
+apps/desktop/src/renderer/src/components/traits-menu.test.tsx
+  s_45da0cb3b7ebae::t_48116be3d00ec4 8
+apps/desktop/src/renderer/src/components/traits-menu.tsx
+  s_45da0cb3b7ebae::t_8ac15b03b41f04 84-96,131-158
+apps/desktop/src/renderer/src/components/workflow-catalog-menu.tsx
+  s_801b92f01f85cc::t_c86405c66db6e8 148-160,165-178,397
+apps/desktop/src/renderer/src/components/workflow-editor.tsx
+  s_45da0cb3b7ebae::t_7e8fe2d75e9cb5 131,143-145,198-201
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  s_0eb7eef1f9afa0::t_e1626009a0054e 1,44-46,62,64-68,155-160,240-252,263,268-269,274,280-281
+apps/desktop/src/renderer/src/daemon/atom-registry.test.ts
+  s_45da0cb3b7ebae::t_645fcacc981a02 2,6,15-16,19-21,28
+apps/desktop/src/renderer/src/daemon/atoms.ts
+  s_801b92f01f85cc::t_5bbfbc12d60623 27-32,35-39,53
+apps/desktop/src/renderer/src/daemon/process-health.ts
+  s_801b92f01f85cc::t_46da96be46afa7 70-103,105-106,113
+configs/lint/areas/e-11.ts
+  s_0ce48d39f81eca::t_f915a64a536edc 3-4,6-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "628c40c113dd0f126f6fdeebd163d8e4ed248830",
+  "prompts": {},
+  "sessions": {
+    "s_0ce48d39f81eca": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a877db416c63b9a13",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_0eb7eef1f9afa0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8c502457-8382-4c34-82a0-c4879f88c3d8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_45da0cb3b7ebae": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "447e2d6d-23ea-476d-8935-7836437d803e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_801b92f01f85cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "761f83b0-ad27-4738-abac-7a5cc049bd57",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8750ba30455a45": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "681de434-cfb0-465d-9b9f-ac9d41939471",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b3115ce64b2707": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "aeb65128-6eca-447b-88cb-5edc4f39b6f2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
