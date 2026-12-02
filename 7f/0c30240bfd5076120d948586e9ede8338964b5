@@ -1,0 +1,45 @@
+packages/engine/src/mcp-server-verify.test.ts
+  s_4a6656be3612dd::t_7f01460e3c0c23 1-40
+packages/engine/src/mcp-server-verify.ts
+  s_4a6656be3612dd::t_7b0d944a0f692a 1-77
+packages/engine/src/run-plan-mcp.ts
+  s_4a6656be3612dd::t_53abd96874dd7d 73
+packages/engine/src/run-plan-resolution.ts
+  s_109ae689c565c0::t_907ba8c7e95f76 61,71,85,234
+packages/engine/src/run-preparation.test.ts
+  s_109ae689c565c0::t_c49925dbf16260 7-8,43-48,141-144,195-196,337-391
+packages/engine/src/run-preparation.ts
+  s_4a6656be3612dd::t_b344645a4ef437 37,41,73-115,196-218,220-225,237-238
+packages/engine/src/tool-gate-fixtures.ts
+  s_109ae689c565c0::t_7aa2d002506fed 45-52,59,61,66-74,76-78,97-99
+packages/engine/src/tool-gate-http.ts
+  s_4a6656be3612dd::t_8829c2a1405e4e 40,87,103
+packages/engine/src/tool-gate.ts
+  s_4a6656be3612dd::t_b90b3b3a617f57 14,30,58-61,95-102
+packages/engine/src/workflow-run-resource-needs.test.ts
+  s_109ae689c565c0::t_52889ce202b532 12,18-21,30,79-92,94-101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7f0c30240bfd5076120d948586e9ede8338964b5",
+  "prompts": {},
+  "sessions": {
+    "s_109ae689c565c0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eaab5233-43fd-4307-b680-5bf06d9c2a0d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4a6656be3612dd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "39360e70-dd61-402a-9357-9e06ddb29140",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
