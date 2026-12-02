@@ -1,0 +1,19 @@
+apps/cli/src/platform.ts
+  s_e373fc711cf25c::t_48ca2aba35d517 234-235,239,333,345,439-442
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "29fc155e08c13798671a0a8efbfff72f41465b46",
+  "prompts": {},
+  "sessions": {
+    "s_e373fc711cf25c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2ca04738-e631-4f7d-a55c-ae65376051a9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
