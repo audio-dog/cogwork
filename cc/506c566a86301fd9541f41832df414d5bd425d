@@ -1,0 +1,23 @@
+packages/engine/src/trigger-observation-admit.ts
+  s_1ca71a5338c032::t_4d4887055d8f78 131-132
+packages/engine/src/trigger-observation-source-fibers.ts
+  s_1ca71a5338c032::t_c0dae68ebaed9c 15
+packages/engine/src/trigger-observation.ts
+  s_1ca71a5338c032::t_d83a317c9538b7 14-15,20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cc506c566a86301fd9541f41832df414d5bd425d",
+  "prompts": {},
+  "sessions": {
+    "s_1ca71a5338c032": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a6dce80f-347f-4396-b9be-eff38e248fed",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
