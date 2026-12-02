@@ -53,7 +53,17 @@ mechanism now that the owned model loop exists. Note the corollary — **requiri
 An Operation Definition declaring a required need is a precondition, and it never implies the power
 to exclude everything it did not name.
 
-🛑 **Open fork — cost and latency against correctness.** Undecided. Live options: correctness wins
+**Correct, then fast, in the engine's machinery.** For sensing, scheduling, and coordination,
+correctness is a hard constraint: no duplicate Run, and no Run on an item that does not match its
+Trigger. Latency is a first-class goal inside that constraint, so a design that is correct but slow
+is rejected, not accepted. When a poll or a push shows the engine work it can do, the Run starts
+within seconds if a concurrency slot is free, and the time the engine adds does not grow with the
+number of open items or Workspaces. The poll interval is a separate choice, set by the provider's
+rate limit. Cost here is provider API budget and engine work, not model tokens. (Maintainer
+decision, 2026-12-02, after #1364 waited minutes behind a poll that had already seen it unblocked.)
+
+🛑 **Open fork — cost and latency against correctness, outside the engine's machinery.** Undecided
+for model cost and for interactive surfaces. Live options: correctness wins
 outright because the pipeline is unattended and nobody is waiting; cost and latency are first-class
 and an expensive-but-right design is rejected; or the answer splits by surface, with the AFK pipeline
 optimising correctness and interactive surfaces optimising latency. Note that high cost is often a

@@ -47,13 +47,14 @@ const diagnosticOf = (diagnostic: ContributionSettingDiagnostic) =>
     detail: diagnostic.detail,
   });
 
-const enablementRowOf = (row: ContributionSettingRow) =>
-  ({
+const enablementRowOf = (row: ContributionSettingRow) => {
+  const enablement = {
     scope: settingScope(row),
     value: row.enabled,
     source: "Control store",
-    ...(row.diagnostic ? { diagnostic: diagnosticOf(row.diagnostic) } : {}),
-  }) satisfies EnablementRow;
+  } satisfies EnablementRow;
+  return row.diagnostic ? { ...enablement, diagnostic: diagnosticOf(row.diagnostic) } : enablement;
+};
 
 const settingApplies = (
   row: ContributionSettingRow,
@@ -75,7 +76,7 @@ const enablementRows = (
   contribution: LocalContribution,
   workspace: WorkspaceId | undefined,
   rows: readonly ContributionSettingRow[],
-) => rows.filter((row) => settingApplies(row, contribution, workspace)).map(enablementRowOf);
+) => rows.flatMap((row) => (settingApplies(row, contribution, workspace) ? [enablementRowOf(row)] : []));
 
 const contributionOf = (
   contribution: LocalContribution,
@@ -83,7 +84,7 @@ const contributionOf = (
   settings: readonly ContributionSettingRow[],
 ) => {
   const definedIn = definedInWorkspace(contribution, workspace);
-  return {
+  const projected = {
     id: contribution.id,
     kind: contribution.kind,
     localName: contribution.localName,
@@ -91,10 +92,10 @@ const contributionOf = (
     summary: contribution.file,
     file: contribution.file,
     definedAt: definedAtByAuthority[contribution.authority],
-    ...(definedIn === undefined ? {} : { definedIn }),
     load: LoadState.loaded({}),
     rows: enablementRows(contribution, definedIn, settings),
   } satisfies Contribution;
+  return definedIn === undefined ? projected : { ...projected, definedIn };
 };
 
 const registeredWorkspaces = (board: Board) =>
@@ -107,13 +108,11 @@ const workspaceOf = (state: ReturnType<typeof registeredWorkspaces>[number]) =>
     checkoutPath: state.checkoutPath,
   }) satisfies Workspace;
 
-const uniqueContributions = (contributions: readonly Contribution[]) =>
-  [
-    ...contributions.reduce(
-      (unique, contribution) => new Map(unique).set(contributionInstanceKey(contribution), contribution),
-      new Map<string, Contribution>(),
-    ),
-  ].map(([, contribution]) => contribution);
+const uniqueContributions = (contributions: readonly Contribution[]) => [
+  ...new Map(
+    contributions.map((contribution) => [contributionInstanceKey(contribution), contribution]),
+  ).values(),
+];
 
 const sameSettingScope = (enablement: EnablementRow, setting: ContributionSettingRow) => {
   const scope = settingScope(setting);
@@ -132,20 +131,23 @@ const danglingContribution = (matches: readonly Contribution[], setting: Contrib
   };
 };
 
+const withDanglingSetting = (projected: Contribution[], setting: ContributionSettingRow) => {
+  const matches = projected.filter((contribution) => contribution.id === setting.contribution.id);
+  if (matches.some((contribution) => contribution.rows.some((row) => sameSettingScope(row, setting)))) {
+    return projected;
+  }
+  const dangling = danglingContribution(matches, setting);
+  if (dangling) projected.push(dangling);
+  return projected;
+};
+
 export const withDanglingSettings = (
   contributions: readonly Contribution[],
   settings: readonly ContributionSettingRow[],
 ) =>
   settings
     .filter((setting) => setting.diagnostic !== undefined)
-    .reduce<readonly Contribution[]>((projected, setting) => {
-      const matches = projected.filter((contribution) => contribution.id === setting.contribution.id);
-      if (matches.some((contribution) => contribution.rows.some((row) => sameSettingScope(row, setting)))) {
-        return projected;
-      }
-      const dangling = danglingContribution(matches, setting);
-      return dangling ? projected.concat(dangling) : projected;
-    }, contributions);
+    .reduce<Contribution[]>(withDanglingSetting, [...contributions]);
 
 export const configurationPicture = (board: Board) => {
   const registered = registeredWorkspaces(board);

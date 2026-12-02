@@ -17,26 +17,41 @@ export const environmentVariableFor = (system: ConnectionSystem) => environmentV
 
 // One flat record, because that is what the form binds to: every field stays mounted so switching
 // source keeps what was already typed. Which credential field is *required* is the filter's job.
-export const EstablishmentFields = Schema.Struct({
+const EstablishmentFieldsStruct = Schema.Struct({
   system: Schema.Literals(["github", "linear", "granola", "slack"]),
   account: Schema.String,
   source: CredentialSourceTag,
   apiKey: Schema.String,
   environment: Schema.String,
-}).check(
+});
+
+const establishmentFieldIssues: ReadonlyArray<{
+  readonly applies: (fields: typeof EstablishmentFieldsStruct.Type) => boolean;
+  readonly issue: { readonly path: ReadonlyArray<string>; readonly issue: string };
+}> = [
+  {
+    applies: (fields) => fields.system !== "github" && fields.account.trim() === "",
+    issue: { path: ["account"], issue: "Name the account this Connection signs in as." },
+  },
+  {
+    applies: (fields) => fields.source === "ApiKey" && fields.apiKey.trim() === "",
+    issue: { path: ["apiKey"], issue: "Paste the API key." },
+  },
+  {
+    applies: (fields) =>
+      fields.system === "granola" && fields.source === "ApiKey" && !fields.apiKey.trim().startsWith("grn_"),
+    issue: { path: ["apiKey"], issue: "Granola API keys start with grn_." },
+  },
+  {
+    applies: (fields) => fields.source === "Env" && fields.environment.trim() === "",
+    issue: { path: ["environment"], issue: "Name the environment variable to read." },
+  },
+];
+
+export const EstablishmentFields = EstablishmentFieldsStruct.check(
   // A struct-level filter is what lets the conditional requirement report at the field the person
   // is looking at: `path` puts the issue on `apiKey`/`environment`, not on the form as a whole.
-  Schema.makeFilter((fields) => {
-    if (fields.system !== "github" && fields.account.trim() === "")
-      return { path: ["account"], issue: "Name the account this Connection signs in as." };
-    if (fields.source === "ApiKey" && fields.apiKey.trim() === "")
-      return { path: ["apiKey"], issue: "Paste the API key." };
-    if (fields.system === "granola" && fields.source === "ApiKey" && !fields.apiKey.trim().startsWith("grn_"))
-      return { path: ["apiKey"], issue: "Granola API keys start with grn_." };
-    if (fields.source === "Env" && fields.environment.trim() === "")
-      return { path: ["environment"], issue: "Name the environment variable to read." };
-    return undefined;
-  }),
+  Schema.makeFilter((fields) => establishmentFieldIssues.find(({ applies }) => applies(fields))?.issue),
 );
 export type EstablishmentFields = typeof EstablishmentFields.Type;
 

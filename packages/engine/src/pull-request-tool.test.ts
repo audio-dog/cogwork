@@ -53,7 +53,7 @@ it.effect("reads a named pull request from a selected Workspace", () =>
         Ref.update(recorded, (current) => [...current, [selected, observed.number] as const]),
     );
     const execute = tool.execute;
-    if (execute === undefined) throw new Error("pull request tool is missing a server executor");
+    if (execute === undefined) return assert.fail("pull request tool is missing a server executor");
     const result = yield* Effect.promise(() =>
       Promise.resolve(execute({ workspace: "cogwork", pull_request: "#826" })),
     );

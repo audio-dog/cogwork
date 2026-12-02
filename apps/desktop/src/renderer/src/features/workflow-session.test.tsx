@@ -27,13 +27,6 @@ Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 const DaemonCall = Data.taggedEnum<Effect.Success<MemoryDaemonProbe["calls"]>[number]>();
 const NotificationStatus = Data.taggedEnum<DesktopNotificationStatus>();
 
-vi.mock("@tanstack/react-router", (importOriginal) =>
-  Promise.all([
-    import("../testing/router-links"),
-    importOriginal<typeof import("@tanstack/react-router")>(),
-  ]).then(([{ withRouterLinks }, original]) => withRouterLinks(original)),
-);
-
 afterEach(unmountEditors);
 
 const typeText = (input: HTMLInputElement, text: string) => Effect.promise(() => typeInto(input, text));

@@ -385,16 +385,16 @@ describe("TriggerObservation", () => {
         openBlockerIds: [],
         priority: "medium" as const,
         updatedAtMillis: 3_000,
-        coordinationComments: [],
+        blockerIds: [],
       };
-      const observeLabelledIssues = (ref: LinearTeamRef) => {
-        if (ref.team === "AUD") return Effect.succeed([auditIssue]);
+      const labelledIssuePage = (ref: LinearTeamRef) => {
+        if (ref.team === "AUD") return Effect.succeed({ issues: [auditIssue], after: null });
         platReads.count += 1;
         return platReads.count === 1
           ? Effect.fail(
               new IssueTrackerError({ reason: "unavailable", message: "Linear team not found: PLAT" }),
             )
-          : Effect.succeed([]);
+          : Effect.succeed({ issues: [], after: null });
       };
       const linearWorkspace = {
         ...ungatedWorkspace,
@@ -458,7 +458,8 @@ describe("TriggerObservation", () => {
         Effect.scoped,
         Effect.provide(
           Layer.mock(LinearClient, {
-            observeLabelledIssues,
+            labelledIssuePage,
+            issuesChangedSince: () => Effect.succeed([]),
             readTriggerProse: () => Effect.succeed({ body: "", comments: [] }),
             labelAppliedAt: () => Effect.succeed(3_000),
           }),

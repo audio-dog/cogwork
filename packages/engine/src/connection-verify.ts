@@ -61,7 +61,6 @@ const verifyGranola = Effect.fn("granola.verifyCredential")(function* (
   yield* Schema.decodeUnknownEffect(GranolaInitializeResponse)(body).pipe(
     Effect.mapError(() => granolaFailure("unavailable", "Granola returned an invalid initialize response")),
   );
-  return null;
 });
 
 export const layer = Layer.effect(
@@ -72,7 +71,7 @@ export const layer = Layer.effect(
     const verifiers = {
       github: (credential: Credential) => github.verifyCredential(credential.token),
       linear: (credential: Credential) => verifyLinear(credential).pipe(Effect.as(null)),
-      granola: (credential) => verifyGranola(granolaHttp, credential),
+      granola: (credential) => verifyGranola(granolaHttp, credential).pipe(Effect.as(null)),
       slack: (_credential) => Effect.succeed(null),
     } satisfies Record<
       ConnectionSystem,

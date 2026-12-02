@@ -19,6 +19,7 @@ import {
   resolveOperationSetting,
   type WorkspaceId,
 } from "@cogwork/contracts";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
@@ -123,18 +124,19 @@ const providerAvailability = (readiness: HarnessReadiness, state: HarnessState) 
           },
   })(state);
 
+const providerPickerCatalog = (readiness: HarnessReadiness | null) => (catalog: AvailableHarnessCatalog) => {
+  const readinessItem = readiness?.harnesses.find(({ harness }) => harness === catalog.harness);
+  const availability =
+    readinessItem && readiness
+      ? providerAvailability(readiness, readinessItem.state)
+      : pendingProviderAvailability;
+  return Struct.assign(catalog, { availability }) satisfies ProviderPickerCatalog;
+};
+
 export const providerPickerCatalogs = (
   catalogs: ReadonlyArray<AvailableHarnessCatalog>,
   readiness: HarnessReadiness | null,
-) =>
-  catalogs.map((catalog) => {
-    const readinessItem = readiness?.harnesses.find(({ harness }) => harness === catalog.harness);
-    const availability =
-      readinessItem && readiness
-        ? providerAvailability(readiness, readinessItem.state)
-        : pendingProviderAvailability;
-    return Struct.assign(catalog, { availability }) satisfies ProviderPickerCatalog;
-  });
+) => catalogs.map(providerPickerCatalog(readiness));
 
 export const harnessIsDisabled = (controlStore: ControlStore | null, harness: string | null) => {
   if (!controlStore || !harness) return false;
@@ -186,34 +188,6 @@ export type OperationSettingChanges = readonly [
   ...ReadonlyArray<OperationSettingChange>,
 ];
 
-type OperationSettingWriteName = OperationSettingChange["setting"];
-type OperationSettingWriteValue = string | ModelOptionSelections;
-type OperationSettingRowBase = Pick<
-  Extract<OperationSettingRow, { readonly setting: "model" }>,
-  "level" | "scope"
->;
-
-const operationSettingRowProducers: Record<
-  OperationSettingWriteName,
-  (base: OperationSettingRowBase, value: OperationSettingWriteValue) => OperationSettingRow
-> = {
-  harness: (base, value) => ({
-    ...base,
-    setting: "harness",
-    value: typeof value === "string" ? value : "",
-  }),
-  model: (base, value) => ({
-    ...base,
-    setting: "model",
-    value: typeof value === "string" ? value : "",
-  }),
-  "model-options": (base, value) => ({
-    ...base,
-    setting: "model-options",
-    value: typeof value === "object" ? value : {},
-  }),
-};
-
 export const harnessSelectionUpdates = (harness: string | null, model: string | null) => {
   const restoresInheritedSelection = harness === null && model === null;
   return [
@@ -226,12 +200,8 @@ export const harnessSelectionUpdates = (harness: string | null, model: string | 
 const isOverride = (row: OperationSettingRow, workspace: WorkspaceId) =>
   OperationSettingScope.guards.PrivateWorkspaceOverlay(row.scope) && row.scope.workspace === workspace;
 
-const asDisplayValue = (value: ReturnType<typeof resolveOperationSetting>) => {
-  if (value === null) return null;
-  if (typeof value === "boolean") return String(value);
-  if (typeof value === "object") return null;
-  return value;
-};
+const asDisplayValue = (value: ReturnType<typeof resolveOperationSetting>) =>
+  Predicate.isString(value) ? value : null;
 
 const resolvedSettingValues = (
   controlStore: ControlStore | null,
@@ -316,23 +286,25 @@ const modelOptionSource = (
   return sources.find(({ matches }) => matches)?.value ?? "default";
 };
 
+const modelOptionState = (cell: ModelOptionsCell) => (descriptor: HarnessModelOptionDescriptor) => {
+  const selected = cell.effective[descriptor.id];
+  const isSelected = harnessModelOptionAccepts(descriptor, selected);
+  const hasEffectiveSelection = Object.hasOwn(cell.effective, descriptor.id);
+  const isStale = hasEffectiveSelection && !isSelected;
+  const source = modelOptionSources.find(({ selections }) => selections(cell) !== null);
+  const storedSelections = source?.selections(cell);
+  const hasStoredSelection = storedSelections ? Object.hasOwn(storedSelections, descriptor.id) : false;
+  const usesStoredSelection = isSelected && source !== undefined && hasStoredSelection;
+  const state = {
+    descriptor,
+    value: isSelected ? selected : descriptor.defaultValue,
+    source: modelOptionSource(isStale, source?.source, usesStoredSelection),
+  } satisfies ModelOptionState;
+  return isStale ? { ...state, staleValue: selected } : state;
+};
+
 export const modelOptionStates = (model: HarnessCatalogChoice, cell: ModelOptionsCell) =>
-  (model.options ?? []).map((descriptor) => {
-    const selected = cell.effective[descriptor.id];
-    const isSelected = harnessModelOptionAccepts(descriptor, selected);
-    const hasEffectiveSelection = Object.hasOwn(cell.effective, descriptor.id);
-    const isStale = hasEffectiveSelection && !isSelected;
-    const source = modelOptionSources.find(({ selections }) => selections(cell) !== null);
-    const storedSelections = source?.selections(cell);
-    const hasStoredSelection = storedSelections ? Object.hasOwn(storedSelections, descriptor.id) : false;
-    const usesStoredSelection = isSelected && source !== undefined && hasStoredSelection;
-    return {
-      descriptor,
-      value: isSelected ? selected : descriptor.defaultValue,
-      source: modelOptionSource(isStale, source?.source, usesStoredSelection),
-      ...(isStale ? { staleValue: selected } : {}),
-    } satisfies ModelOptionState;
-  });
+  (model.options ?? []).map(modelOptionState(cell));
 
 export const modelOptionLabel = (option: ModelOptionState) => {
   const current = HarnessModelOptionDescriptor.match(option.descriptor, {
@@ -413,27 +385,27 @@ export const operationSummaryLine = (
   const harness = settingCell(controlStore, catalogs, workspace, "harness").effective;
   const model = settingCell(controlStore, catalogs, workspace, "model").effective;
   const harnessLabel = harness && catalogFor(catalogs, harness) ? providerLabel(harness) : harness;
-  const parts = [harnessLabel, model].filter(
-    (part): part is string => typeof part === "string" && part.length > 0,
-  );
+  const parts = [harnessLabel, model].filter((part): part is string => Boolean(part));
   return parts.length === 0 ? "Inherited" : parts.join(" · ");
 };
 
 /** The act that writes one setting, or clears it back onto the default. */
-export const operationSettingUpdate = (
-  workspace: WorkspaceId,
-  setting: OperationSettingChange["setting"],
-  value: string | ModelOptionSelections | null,
-) => {
+export const operationSettingUpdate = (workspace: WorkspaceId, change: OperationSettingChange) => {
   const level = { _tag: "Default" as const };
   const scope = { _tag: "PrivateWorkspaceOverlay" as const, workspace };
-  if (value === null) return OperationSettingUpdate.cases.Clear.make({ cell: { setting, level, scope } });
-  const row = operationSettingRowProducers[setting]({ level, scope }, value);
-  return OperationSettingUpdate.cases.Set.make({ row });
+  if (change.value === null)
+    return OperationSettingUpdate.cases.Clear.make({ cell: { setting: change.setting, level, scope } });
+  if (change.setting === "model-options")
+    return OperationSettingUpdate.cases.Set.make({
+      row: { level, scope, setting: change.setting, value: change.value },
+    });
+  return OperationSettingUpdate.cases.Set.make({
+    row: { level, scope, setting: change.setting, value: change.value },
+  });
 };
 
 export const operationSettingBatch = (workspace: WorkspaceId, [first, ...rest]: OperationSettingChanges) =>
   [
-    operationSettingUpdate(workspace, first.setting, first.value),
-    ...rest.map(({ setting, value }) => operationSettingUpdate(workspace, setting, value)),
+    operationSettingUpdate(workspace, first),
+    ...rest.map((change) => operationSettingUpdate(workspace, change)),
   ] satisfies OperationSettingBatch;

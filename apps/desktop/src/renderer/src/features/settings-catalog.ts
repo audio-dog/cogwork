@@ -112,7 +112,7 @@ export function findSection(id: SettingsSectionId) {
 
 export function searchSettings(query: string) {
   const needle = query.trim().toLowerCase();
-  if (needle === "") return [] as SettingEntry[];
+  if (needle === "") return [];
   return settingsIndex.filter((entry) =>
     [entry.title, ...entry.keywords].join(" ").toLowerCase().includes(needle),
   );
