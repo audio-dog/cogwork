@@ -1,0 +1,89 @@
+packages/engine/src/harness-readiness.ts
+  s_1125c12819a8a2::t_06ae77b4bd9ad7 122-124,164-165,167,175-178
+packages/engine/src/mcp-skill.ts
+  s_1125c12819a8a2::t_2cc9dd360f23b1 5,46,56,78
+packages/engine/src/model-catalog.test.ts
+  s_1125c12819a8a2::t_b470953fc1e874 1,72-73,75-78,83,85,150-164,166-173,186-187
+packages/engine/src/performance-metrics.ts
+  s_1125c12819a8a2::t_f68716f828cb2e 152,155-165
+packages/engine/src/performance-regression-sensor.ts
+  s_1125c12819a8a2::t_2e79c144949bda 106-107,110,115
+packages/engine/src/provider-adapter.ts
+  s_1125c12819a8a2::t_a08d191586070d 52
+configs/lint/areas/e-25.ts
+  s_a48aeb5fe1a156::t_a7d68a11df2f5f 3-4,6-24
+packages/engine/src/harness.test.ts
+  s_ebcbaeac316d08::t_e37c480e171da3 10,16,149-163,168-181,192-193,212,215,356-372,375-376,380,388,396,490-509,511,513-517
+packages/engine/src/harness.ts
+  s_f9ddb3ee7d2ed0::t_c4e77b9dcd48f6 365,367-373,376-382,385-391,394-400,402-409,450-452
+packages/engine/src/issue-search-tool.test.ts
+  s_4cfdfffb19f7f3::t_6a71860f5d3696 65,89-107,116
+packages/engine/src/issue-search-tool.ts
+  s_f9ddb3ee7d2ed0::t_e4b322ad98ad70 6,23-45,48-50
+packages/engine/src/json-event-stream.ts
+  s_a48aeb5fe1a156::t_a962ac9f170e31 23-37,49,63-74,77,106
+packages/engine/src/model-catalog.ts
+  s_f9ddb3ee7d2ed0::t_a94d6cedf4236c 57-64,66
+packages/engine/src/park-notice.test.ts
+  s_c82bd0c19646ae::t_5c7bb5f3e1b261 62-63,96
+packages/engine/src/performance-issue-filer.test.ts
+  s_c82bd0c19646ae::t_4fb667e56f2715 80-81
+packages/engine/src/plugin.ts
+  s_f9ddb3ee7d2ed0::t_4e47c26529ab5a 2,21,183-217,233,327-329,343,390,395,399-400,402-408,424,436-457,459-470,472-475
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a8e9ceab7fe43ac12315fbdd397963d9f8dd0520",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4cfdfffb19f7f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e247408-9224-413d-a6d9-35c752ff4327",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_a48aeb5fe1a156": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8b5cc716-18f2-4a49-b924-c2672b578c0b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c82bd0c19646ae": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a4241b46823647039",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ebcbaeac316d08": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-af4250d213c5b7779",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f9ddb3ee7d2ed0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "385b8b66-9e57-4189-8169-99166b8e0eed",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
