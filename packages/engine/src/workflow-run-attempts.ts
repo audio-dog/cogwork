@@ -33,7 +33,9 @@ import {
   RunCompletionRoute,
 } from "./run-completion";
 import { RunLedger } from "./run-ledger";
+import { type RunPlanRejection, rejectionReason } from "./run-plan-resolution";
 import { RunRecorder } from "./run-recorder";
+import { TriggerObservation } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import { TriggerEventPayload } from "./trigger-source";
@@ -116,6 +118,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
   const recorder = yield* RunRecorder;
   const actionPlans = yield* WorkflowActionPlanStore;
   const observationStore = yield* TriggerObservationStore;
+  const triggerObservation = yield* TriggerObservation;
   const previousRefusals = yield* Ref.make<ReadonlyMap<string, PriorRefusal>>(new Map());
 
   const takePriorRefusal = (itemKey: string) =>
@@ -173,6 +176,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
           coordination.claim(admission.event.key, { operation: work.key, lineage: admission.lineage }),
         ),
         Effect.tap(() => Ref.set(claimed, work)),
+        Effect.tap(() => triggerObservation.clearRejection(admission)),
       ),
       (activeClaim) =>
         coordination
@@ -215,6 +219,11 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
         Effect.andThen(complete(admission)),
         Effect.map(() => "skipped" as const),
       );
+
+  const declineRun = (admission: TriggerAdmission, rejection: RunPlanRejection) =>
+    triggerObservation
+      .recordRejection(admission, rejectionReason(rejection))
+      .pipe(Effect.as("waiting" as const));
 
   const parkClaimed = Effect.fn("WorkflowRun.parkClaimed")(function* (
     admission: TriggerAdmission,
@@ -429,6 +438,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     parkCappedLineage,
     skipNoLongerMatching,
     rejectPlan,
+    declineRun,
     refuseResult,
     declineLaunch,
     refusePreparation,

@@ -116,6 +116,7 @@ const linearServer = (credentialAvailable: boolean) =>
         endpoint: "https://mcp.linear.app",
         secretEnv: null,
         tools: { read: [], write: [] },
+        reads: [],
         credentialAvailable,
       },
     }),
