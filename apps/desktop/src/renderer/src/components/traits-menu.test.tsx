@@ -5,9 +5,9 @@ import {
   HarnessOptionCatalog,
   type ModelOptionSelections,
 } from "@cogwork/contracts";
+import { describe, expect, it, vi } from "@effect/vitest";
 import * as Struct from "effect/Struct";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
 
 import type { AvailableHarnessCatalog, ModelOptionState } from "../features/operation-settings";
 import { TraitsMenu } from "./traits-menu";

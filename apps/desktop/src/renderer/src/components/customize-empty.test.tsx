@@ -58,8 +58,9 @@ describe("readinessCopy", () => {
   });
 
   it("passes the Engine's own reason through when it says not ready", () => {
+    const linear = required("plugin:linear/mcp/linear");
     const copy = readinessCopy({
-      ...required("plugin:linear/mcp/linear"),
+      ...linear,
       readiness: McpReadiness["not-ready"]({ reason: "The command exited before the handshake." }),
     });
     expect(copy.title).toBe("Not ready");

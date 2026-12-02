@@ -49,8 +49,7 @@ export interface ResolvedModel {
 
 export const parseModelRef = (raw: string): ResolvedModel | null => {
   const slash = raw.indexOf("/");
-  if (slash <= 0) return null;
-  const provider = asProviderId(raw.slice(0, slash));
+  const provider = slash > 0 ? asProviderId(raw.slice(0, slash)) : null;
   return provider === null ? null : { provider, model: raw.slice(slash + 1) };
 };
 

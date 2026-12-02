@@ -18,7 +18,7 @@ import {
   gitLayerWithSpawner,
   hangingSpawnerLayer,
   processHandle,
-  recordedSpawnerLayer,
+  recordedGitLayer,
   setupCommandFailures,
   setupEnvironmentLayer,
   setupFailureLayer,
@@ -136,6 +136,38 @@ describe("worktree debris removal", () => {
 });
 
 describe("platform read failures", () => {
+  const statDeniedWorktreeFsLayer: Layer.Layer<WorktreeFs.WorktreeFs> = worktreeFsLayer.pipe(
+    Layer.provide(
+      Layer.mergeAll(
+        hangingSpawnerLayer,
+        FileSystem.layerNoop({ stat: (target) => Effect.fail(denied("stat", target)) }),
+        Path.layer,
+      ),
+    ),
+  );
+
+  const readDeniedContextFsLayer: Layer.Layer<ContextFs.ContextFs> = contextFsLayer.pipe(
+    Layer.provide(
+      Layer.mergeAll(
+        FileSystem.layerNoop({ readFileString: (target) => Effect.fail(denied("readFileString", target)) }),
+        Path.layer,
+      ),
+    ),
+  );
+
+  const existsDeniedGitLayer: Layer.Layer<Git.Git> = gitLayer.pipe(
+    Layer.provide(
+      Layer.mergeAll(
+        Layer.succeed(
+          ChildProcessSpawner.ChildProcessSpawner,
+          ChildProcessSpawner.make(() => Effect.succeed(exitedProcess(0, ".git/MERGE_HEAD\n"))),
+        ),
+        FileSystem.layerNoop({ exists: (target) => Effect.fail(denied("exists", target)) }),
+        Path.layer,
+      ),
+    ),
+  );
+
   it.effect("keeps a stat permission failure typed", () =>
     Effect.gen(function* () {
       const fs = yield* WorktreeFs.WorktreeFs;
@@ -143,19 +175,7 @@ describe("platform read failures", () => {
 
       assert.strictEqual(error._tag, "WorktreeFsError");
       assert.strictEqual(error.operation, "stat /private/repo");
-    }).pipe(
-      Effect.provide(
-        worktreeFsLayer.pipe(
-          Layer.provide(
-            Layer.mergeAll(
-              hangingSpawnerLayer,
-              FileSystem.layerNoop({ stat: (target) => Effect.fail(denied("stat", target)) }),
-              Path.layer,
-            ),
-          ),
-        ),
-      ),
-    ),
+    }).pipe(Effect.provide(statDeniedWorktreeFsLayer)),
   );
 
   it.effect("keeps a file-read permission failure typed", () =>
@@ -165,20 +185,7 @@ describe("platform read failures", () => {
 
       assert.strictEqual(error._tag, "ContextFsError");
       assert.strictEqual(error.operation, "read /private/AGENTS.md");
-    }).pipe(
-      Effect.provide(
-        contextFsLayer.pipe(
-          Layer.provide(
-            Layer.mergeAll(
-              FileSystem.layerNoop({
-                readFileString: (target) => Effect.fail(denied("readFileString", target)),
-              }),
-              Path.layer,
-            ),
-          ),
-        ),
-      ),
-    ),
+    }).pipe(Effect.provide(readDeniedContextFsLayer)),
   );
 
   it.effect("keeps an existence-check permission failure typed", () =>
@@ -188,33 +195,16 @@ describe("platform read failures", () => {
 
       assert.strictEqual(error._tag, "GitError");
       assert.strictEqual(error.command, "git rev-parse --git-path MERGE_HEAD");
-    }).pipe(
-      Effect.provide(
-        gitLayer.pipe(
-          Layer.provide(
-            Layer.mergeAll(
-              Layer.succeed(
-                ChildProcessSpawner.ChildProcessSpawner,
-                ChildProcessSpawner.make(() =>
-                  Effect.succeed(
-                    processHandle(
-                      Effect.succeed(ChildProcessSpawner.ExitCode(0)),
-                      Stream.make(new TextEncoder().encode(".git/MERGE_HEAD\n")),
-                    ),
-                  ),
-                ),
-              ),
-              FileSystem.layerNoop({ exists: (target) => Effect.fail(denied("exists", target)) }),
-              Path.layer,
-            ),
-          ),
-        ),
-      ),
-    ),
+    }).pipe(Effect.provide(existsDeniedGitLayer)),
   );
 });
 
 describe("worktree porcelain", () => {
+  const stalePorcelain = [
+    "worktree /repo\0branch refs/heads/main",
+    "worktree /repo.worktrees/277-stale\0branch refs/heads/277-stale\0prunable stale",
+  ].join("\0\0");
+
   it.effect("does not report entries marked prunable", () =>
     Effect.gen(function* () {
       const git = yield* Git.Git;
@@ -275,27 +265,8 @@ describe("worktree porcelain", () => {
       ]);
     }).pipe(
       Effect.provide(
-        gitLayer.pipe(
-          Layer.provideMerge(
-            Layer.mergeAll(
-              recordedSpawnerLayer((text) => {
-                const isPrune = text === "git worktree prune";
-                const stdout = isPrune
-                  ? Stream.empty
-                  : Stream.make(
-                      new TextEncoder().encode(
-                        [
-                          "worktree /repo\0branch refs/heads/main",
-                          "worktree /repo.worktrees/277-stale\0branch refs/heads/277-stale\0prunable stale",
-                        ].join("\0\0"),
-                      ),
-                    );
-                return processHandle(Effect.succeed(ChildProcessSpawner.ExitCode(isPrune ? 1 : 0)), stdout);
-              }),
-              FileSystem.layerNoop({}),
-              Path.layer,
-            ),
-          ),
+        recordedGitLayer((text) =>
+          text === "git worktree prune" ? exitedProcess(1) : exitedProcess(0, stalePorcelain),
         ),
       ),
     ),
@@ -314,20 +285,7 @@ describe("worktree removal", () => {
         "git worktree prune",
       ]);
     }).pipe(
-      Effect.provide(
-        gitLayer.pipe(
-          Layer.provideMerge(
-            Layer.mergeAll(
-              recordedSpawnerLayer((text) => {
-                const exitCode = text.includes(" worktree remove ") ? 1 : 0;
-                return processHandle(Effect.succeed(ChildProcessSpawner.ExitCode(exitCode)));
-              }),
-              FileSystem.layerNoop({}),
-              Path.layer,
-            ),
-          ),
-        ),
-      ),
+      Effect.provide(recordedGitLayer((text) => exitedProcess(text.includes(" worktree remove ") ? 1 : 0))),
     ),
   );
 
@@ -337,7 +295,7 @@ describe("worktree removal", () => {
       const logs = yield* GitLogProbe;
       yield* git.removeWorktree("/repo", "/repo.worktrees/277-stale", true);
 
-      assert.deepStrictEqual(yield* logs.entries, [
+      assert.deepStrictEqual(yield* Ref.get(logs), [
         ["removed Git worktree", { worktreePath: "/repo.worktrees/277-stale", force: true }],
       ]);
       assert.deepStrictEqual(yield* Ref.get(yield* GitCommands), [
@@ -347,15 +305,7 @@ describe("worktree removal", () => {
     }).pipe(
       Effect.provide(
         Layer.merge(
-          gitLayer.pipe(
-            Layer.provideMerge(
-              Layer.mergeAll(
-                recordedSpawnerLayer((text) => exitedProcess(text === "git worktree prune" ? 1 : 0)),
-                FileSystem.layerNoop({}),
-                Path.layer,
-              ),
-            ),
-          ),
+          recordedGitLayer((text) => exitedProcess(text === "git worktree prune" ? 1 : 0)),
           GitLogProbe.captureLayer,
         ),
       ),

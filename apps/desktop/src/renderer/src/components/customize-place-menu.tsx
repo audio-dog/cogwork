@@ -14,9 +14,11 @@ import { Popover, PopoverContent, PopoverTrigger } from "@cogwork/ui/components/
 import { Separator } from "@cogwork/ui/components/separator";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import { RiArrowDownSLine, RiArrowRightSLine, RiCheckDoubleLine } from "@remixicon/react";
 import * as Data from "effect/Data";
-import { type ComponentProps, type ReactNode, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentProps, type ReactNode, useId } from "react";
 
 import { scopeIcons } from "../features/configuration-icons";
 import {
@@ -50,6 +52,11 @@ type Selection = "none" | "some" | "all";
 const selectionOf = (picked: number, total: number): Selection => {
   if (picked === 0) return "none";
   return picked === total ? "all" : "some";
+};
+
+const workspaceSelection = (workspaceId: Workspace["id"], places: readonly string[]) => {
+  const keys = workspaceScopeKinds.map((scopeKind) => scopeKey({ kind: scopeKind, workspaceId }));
+  return selectionOf(keys.filter((key) => places.includes(key)).length, keys.length);
 };
 
 /**
@@ -152,6 +159,8 @@ function PlaceRow({
   );
 }
 
+const highlightAtom = Atom.family((_instance: string) => Atom.make<Highlight>(Highlight.user({})));
+
 /**
  * The Place filter for a Facet whose rows live somewhere. `kind` is what the counts count.
  */
@@ -164,7 +173,7 @@ export function CustomizePlaceMenu({ kind }: { kind: ContributionKind }) {
     state: { places },
     actions: { setPlaces, togglePlace },
   } = useCustomizeFilter();
-  const [highlight, setHighlight] = useState<Highlight>(Highlight.user({}));
+  const [highlight, setHighlight] = useAtom(highlightAtom(useId()));
 
   const { workspaces } = picture;
   const profileKey = scopeKey(profilePlace);
@@ -205,24 +214,18 @@ export function CustomizePlaceMenu({ kind }: { kind: ContributionKind }) {
             />
 
             <span className="px-2 pt-3 pb-1 text-xs text-muted-foreground">Workspaces</span>
-            {workspaces.map((entry) => {
-              const keys = workspaceScopeKinds.map((scopeKind) =>
-                scopeKey({ kind: scopeKind, workspaceId: entry.id }),
-              );
-              const picked = keys.filter((key) => places.includes(key)).length;
-              return (
-                <NavRow
-                  key={entry.id}
-                  title={entry.name}
-                  // How many contributions live here, matching the User row above. Selection is the
-                  // badge's tone, never its number.
-                  count={placeAxis.countInWorkspace(entry.id, kind)}
-                  selection={selectionOf(picked, keys.length)}
-                  active={Highlight.$is("workspace")(highlight) && highlight.id === entry.id}
-                  onHighlight={() => setHighlight(Highlight.workspace({ id: entry.id }))}
-                />
-              );
-            })}
+            {workspaces.map((entry) => (
+              <NavRow
+                key={entry.id}
+                title={entry.name}
+                // How many contributions live here, matching the User row above. Selection is the
+                // badge's tone, never its number.
+                count={placeAxis.countInWorkspace(entry.id, kind)}
+                selection={workspaceSelection(entry.id, places)}
+                active={Highlight.$is("workspace")(highlight) && highlight.id === entry.id}
+                onHighlight={() => setHighlight(Highlight.workspace({ id: entry.id }))}
+              />
+            ))}
           </div>
 
           <Separator orientation="vertical" />
@@ -238,9 +241,9 @@ export function CustomizePlaceMenu({ kind }: { kind: ContributionKind }) {
             </div>
             <Separator />
             <div className="flex flex-col gap-0.5 pt-1">
-              {shown.map((place) => {
-                const key = scopeKey(place);
-                return (
+              {shown
+                .map((place) => ({ place, key: scopeKey(place) }))
+                .map(({ place, key }) => (
                   <PlaceRow
                     key={key}
                     place={place}
@@ -248,8 +251,7 @@ export function CustomizePlaceMenu({ kind }: { kind: ContributionKind }) {
                     checked={places.includes(key)}
                     onToggle={() => togglePlace(key)}
                   />
-                );
-              })}
+                ))}
             </div>
           </div>
         </div>

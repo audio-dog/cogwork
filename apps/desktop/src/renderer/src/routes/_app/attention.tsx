@@ -53,7 +53,6 @@ function AttentionRoute() {
   const openItem = useRightPanelStore((panel) => panel.openItem);
   const attention = AsyncResult.isSuccess(attentionResult) ? attentionResult.value : null;
   const notifications = AsyncResult.isSuccess(notificationsResult) ? notificationsResult.value : [];
-  if (!attention || !state.catalog) return null;
   const updateSearch = (next: Partial<AttentionSearch>) =>
     navigate({ search: (current) => ({ ...current, ...next }), replace: true });
   const refresh = () => {
@@ -61,7 +60,7 @@ function AttentionRoute() {
     refreshNotifications();
   };
 
-  return (
+  return attention && state.catalog ? (
     <AttentionClientProvider
       snapshot={{ attention, notifications, workflows: state.workflows, catalog: state.catalog }}
       client={{
@@ -94,5 +93,5 @@ function AttentionRoute() {
         <Attention.Lanes />
       </Attention.Frame>
     </AttentionClientProvider>
-  );
+  ) : null;
 }

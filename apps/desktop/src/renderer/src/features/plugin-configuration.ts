@@ -10,6 +10,7 @@ import {
 import type * as Cause from "effect/Cause";
 import * as Data from "effect/Data";
 import * as DateTime from "effect/DateTime";
+import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import {
@@ -156,14 +157,14 @@ const contributionOf = (
   return readiness === undefined ? located : { ...located, readiness };
 };
 
-const installedPluginOf = (plugin: PluginItem): InstalledPlugin | null => {
-  if (!plugin.record) return null;
+const installedPluginOf = (plugin: PluginItem): Option.Option<InstalledPlugin> => {
+  if (!plugin.record) return Option.none();
   const connectionReady = plugin.contributions.some(
     (contribution) =>
       PluginContributionLoad.guards.Loaded(contribution.load) &&
       contribution.load.mcpServer?.credentialAvailable,
   );
-  return {
+  return Option.some({
     record: {
       pluginId: plugin.pluginId,
       resolvedIdentity: plugin.record.resolvedIdentity,
@@ -185,7 +186,7 @@ const installedPluginOf = (plugin: PluginItem): InstalledPlugin | null => {
       detail: `Required by ${plugin.name}`,
       done: connectionReady,
     })),
-  };
+  });
 };
 
 export const configurationWithPlugins = (
@@ -193,10 +194,7 @@ export const configurationWithPlugins = (
   overview: PluginOverview,
   controlStore: ControlStore | null,
 ): ConfigurationPicture => {
-  const installed = overview.plugins.flatMap((plugin) => {
-    const mapped = installedPluginOf(plugin);
-    return mapped ? [mapped] : [];
-  });
+  const installed = overview.plugins.flatMap((plugin) => Option.toArray(installedPluginOf(plugin)));
   const contributions = overview.plugins.flatMap((plugin) =>
     plugin.record
       ? plugin.contributions.flatMap((contribution) =>

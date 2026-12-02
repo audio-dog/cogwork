@@ -73,13 +73,12 @@ export const WorkflowQuestion = Schema.Struct({
 });
 export type WorkflowQuestion = typeof WorkflowQuestion.Type;
 
-const boundedAnswerSpace = Schema.makeFilter((questions: ReadonlyArray<WorkflowQuestion>) => {
-  const combinations = questions.reduce(
-    (count, question) => Math.min(count * question.choices.length, 4097),
-    1,
-  );
-  return combinations <= 4096 ? undefined : "Expected at most 4096 answer combinations";
-});
+const answerCombinations = (questions: ReadonlyArray<WorkflowQuestion>) =>
+  questions.reduce((count, question) => Math.min(count * question.choices.length, 4097), 1);
+
+const boundedAnswerSpace = Schema.makeFilter((questions: ReadonlyArray<WorkflowQuestion>) =>
+  answerCombinations(questions) <= 4096 ? undefined : "Expected at most 4096 answer combinations",
+);
 
 export const WorkflowTransitionAnswer = Schema.Struct({
   question: WorkflowNodeId,

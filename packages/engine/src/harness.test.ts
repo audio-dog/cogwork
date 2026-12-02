@@ -7,12 +7,13 @@ import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as Struct from "effect/Struct";
 
 import { ContextAssembler } from "./context-assembler";
-import { CredentialStore } from "./credential-store";
+import { CredentialStore, type CredentialStoreService } from "./credential-store";
 import { ungrantedAccess } from "./external-harness-runtime-fixtures";
 import {
   fullHarnessExecution,
@@ -109,6 +110,7 @@ const request = () =>
     workContext: {
       reference: { workItem: "#1", url: null },
       prose: { body: "", comments: [] },
+      resourceReferences: [],
       facts: {
         assignees: [],
         openBlockers: 0,
@@ -145,38 +147,39 @@ const requestFor = (harness: typeof name, model: string | null = null) =>
 
 describe("Harness", () => {
   it.layer(Layer.merge(harnessRunnerLayer, LogProbe.captureLayer))((it) => {
-    it.effect("logs each Harness launch and exit once", () => {
-      const failure = new HarnessError({
-        reason: "turn",
-        retryable: true,
-        message: "turn failed",
-      });
-      const runs = [
-        { stream: Stream.empty, outcome: "success" },
-        { stream: Stream.fail(failure), outcome: "failure" },
-        { stream: Stream.fromEffect(Effect.interrupt), outcome: "interrupt" },
-      ] satisfies ReadonlyArray<{
-        readonly stream: Stream.Stream<never, HarnessError>;
-        readonly outcome: "success" | "failure" | "interrupt";
-      }>;
-
-      return Effect.gen(function* () {
+    it.effect("logs each Harness launch and exit once", () =>
+      Effect.gen(function* () {
+        const failure = new HarnessError({
+          reason: "turn",
+          retryable: true,
+          message: "turn failed",
+        });
+        const runs = [
+          { stream: Stream.empty, outcome: "success" },
+          { stream: Stream.fail(failure), outcome: "failure" },
+          { stream: Stream.fromEffect(Effect.interrupt), outcome: "interrupt" },
+        ] satisfies ReadonlyArray<{
+          readonly stream: Stream.Stream<never, HarnessError>;
+          readonly outcome: "success" | "failure" | "interrupt";
+        }>;
         const logs = yield* LogProbe;
         const runRequest = yield* request();
         yield* Effect.forEach(
           runs,
-          (run) => {
-            const runner = {
-              ...controlledRunnerDefaults,
-              name,
-              sessionKind: "opaque-handle",
-              projectedMembers: [],
-              planMiddleware: [],
-              execution: fullHarnessExecution,
-              run: () => run.stream,
-            } satisfies HarnessRunner;
-            return make([runner]).run(runRequest).pipe(Stream.runDrain, Effect.exit);
-          },
+          (run) =>
+            make([
+              {
+                ...controlledRunnerDefaults,
+                name,
+                sessionKind: "opaque-handle",
+                projectedMembers: [],
+                planMiddleware: [],
+                execution: fullHarnessExecution,
+                run: () => run.stream,
+              } satisfies HarnessRunner,
+            ])
+              .run(runRequest)
+              .pipe(Stream.runDrain, Effect.exit),
           { discard: true, concurrency: 1 },
         );
 
@@ -187,8 +190,8 @@ describe("Harness", () => {
             ["exited Harness", { harness: name, outcome }],
           ]),
         );
-      });
-    });
+      }),
+    );
   });
 
   it.layer(harnessRunnerLayer)((it) => {
@@ -207,12 +210,10 @@ describe("Harness", () => {
       } satisfies HarnessRunner;
       const catalog = make([runner]).catalogs.get(name);
 
-      assert.isNotNull(catalog);
-      if (!catalog) return;
-      assert.deepStrictEqual(catalog.models, [
+      assert.deepStrictEqual(catalog?.models, [
         HarnessCatalogChoice.make({ value: "managed-model", label: "Managed model" }),
       ]);
-      assert.deepStrictEqual(catalog.provenance, { source: "managed" });
+      assert.deepStrictEqual(catalog?.provenance, { source: "managed" });
     });
 
     it.effect("rejects saved model options when the current model omits the control", () =>
@@ -353,32 +354,13 @@ describe("Harness", () => {
       }),
     );
 
-    it.effect("preserves a launch failure after positive readiness", () => {
-      const failure = new HarnessError({
-        reason: "launch",
-        retryable: true,
-        message: "native launch disappeared after readiness",
-      });
-      const runner = {
-        ...controlledRunnerDefaults,
-        name,
-        sessionKind: "opaque-handle",
-        projectedMembers: [],
-        planMiddleware: [],
-        execution: fullHarnessExecution,
-        run: () => Stream.fail(failure),
-      } satisfies HarnessRunner;
-      const harness = make([runner]);
-
-      return Effect.gen(function* () {
-        const error = yield* harness.run(yield* request()).pipe(Stream.runDrain, Effect.flip);
-        assert.strictEqual(error, failure);
-      });
-    });
-
-    it.effect("runs static preflight before claim inputs and launch preflight before dispatch", () =>
+    it.effect("preserves a launch failure after positive readiness", () =>
       Effect.gen(function* () {
-        const phases: Array<string> = [];
+        const failure = new HarnessError({
+          reason: "launch",
+          retryable: true,
+          message: "native launch disappeared after readiness",
+        });
         const runner = {
           ...controlledRunnerDefaults,
           name,
@@ -386,7 +368,25 @@ describe("Harness", () => {
           projectedMembers: [],
           planMiddleware: [],
           execution: fullHarnessExecution,
-          preflight: (input) => Effect.sync(() => phases.push(input._tag)),
+          run: () => Stream.fail(failure),
+        } satisfies HarnessRunner;
+        const harness = make([runner]);
+        const error = yield* harness.run(yield* request()).pipe(Stream.runDrain, Effect.flip);
+        assert.strictEqual(error, failure);
+      }),
+    );
+
+    it.effect("runs static preflight before claim inputs and launch preflight before dispatch", () =>
+      Effect.gen(function* () {
+        const phases = yield* Ref.make<ReadonlyArray<string>>([]);
+        const runner = {
+          ...controlledRunnerDefaults,
+          name,
+          sessionKind: "opaque-handle",
+          projectedMembers: [],
+          planMiddleware: [],
+          execution: fullHarnessExecution,
+          preflight: (input) => Ref.update(phases, (recorded) => [...recorded, input._tag]),
           run: () => Stream.empty,
         } satisfies HarnessRunner;
         const harness = make([runner]);
@@ -394,7 +394,7 @@ describe("Harness", () => {
         yield* harness.preflight(name, "read-only", null);
         yield* harness.run(yield* requestFor(name)).pipe(Stream.runDrain);
 
-        assert.deepStrictEqual(phases, ["Static", "Launch"]);
+        assert.deepStrictEqual(yield* Ref.get(phases), ["Static", "Launch"]);
       }),
     );
 
@@ -488,34 +488,33 @@ describe("Harness", () => {
       }),
     );
 
-    it.effect("uses runner services from the caller context", () => {
-      const providedCredentialStore = { ...harnessServices.credentialStore };
-      const harness = make([
-        {
-          ...controlledRunnerDefaults,
-          name,
-          sessionKind: "opaque-handle",
-          projectedMembers: [],
-          planMiddleware: [],
-          execution: {
-            nonInteractive: true,
-            worktreeConfined: true,
-            profiles: ["read-only"],
+    it.effect("uses runner services from the caller context", () =>
+      Effect.gen(function* () {
+        const providedCredentialStore = { ...harnessServices.credentialStore };
+        const startedWithProvidedStore = (credentials: CredentialStoreService) => {
+          assert.strictEqual(credentials, providedCredentialStore);
+          return { type: "RUN_STARTED" } as const;
+        };
+        const harness = make([
+          {
+            ...controlledRunnerDefaults,
+            name,
+            sessionKind: "opaque-handle",
+            projectedMembers: [],
+            planMiddleware: [],
+            execution: {
+              nonInteractive: true,
+              worktreeConfined: true,
+              profiles: ["read-only"],
+            },
+            run: () => Stream.fromEffect(Effect.map(CredentialStore, startedWithProvidedStore)),
           },
-          run: () =>
-            Stream.fromEffect(
-              Effect.map(CredentialStore, (credentials) => {
-                assert.strictEqual(credentials, providedCredentialStore);
-                return { type: "RUN_STARTED" };
-              }),
-            ),
-        },
-      ]);
+        ]);
 
-      return request().pipe(
-        Effect.flatMap((runRequest) => harness.run(runRequest).pipe(Stream.runDrain)),
-        Effect.provideService(CredentialStore, providedCredentialStore),
-      );
-    });
+        yield* harness
+          .run(yield* request())
+          .pipe(Stream.runDrain, Effect.provideService(CredentialStore, providedCredentialStore));
+      }),
+    );
   });
 });

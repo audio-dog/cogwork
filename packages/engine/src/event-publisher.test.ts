@@ -78,8 +78,10 @@ const publisherWithReads = (
       Layer.mock(Scheduler, {}),
       Layer.mock(TriggerObservation, {
         catalog: [],
-        queue: Ref.modify(queues, ([next = emptyQueue, ...rest]) => [next, rest]).pipe(
-          Effect.filterOrFail(Predicate.isNotNull, () => queueReadFailure),
+        queue: Effect.filterOrFail(
+          Ref.modify(queues, ([next = emptyQueue, ...rest]) => [next, rest]),
+          Predicate.isNotNull,
+          () => queueReadFailure,
         ),
       }),
     ]),
@@ -88,8 +90,10 @@ const publisherWithReads = (
       Layer.succeed(SourceControlProvider, {
         ...emptyService,
         readyToMerge: () =>
-          Ref.modify(reads, ([next = [], ...rest]) => [next, rest]).pipe(
-            Effect.filterOrFail(Predicate.isNotNull, () => readFailure),
+          Effect.filterOrFail(
+            Ref.modify(reads, ([next = [], ...rest]) => [next, rest]),
+            Predicate.isNotNull,
+            () => readFailure,
           ),
       }),
     ]),

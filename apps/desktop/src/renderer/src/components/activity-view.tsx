@@ -1,5 +1,7 @@
+import { useAtom } from "@effect/atom-react";
+import * as Atom from "effect/reactivity/Atom";
 import type { ReactNode } from "react";
-import { createContext, use, useState } from "react";
+import { createContext, use, useId } from "react";
 
 import {
   type ActivityCategory,
@@ -54,22 +56,26 @@ export function useActivityView() {
   return value;
 }
 
+const queryAtom = Atom.family((_instance: string) => Atom.make(""));
+const verboseAtom = Atom.family((_instance: string) => Atom.make(false));
+const frozenRowsAtom = Atom.family((_instance: string) => Atom.make<readonly ActivityRow[] | null>(null));
+
 export function ActivityViewProvider({ children }: { children: ReactNode }) {
   const session = useActivitySession();
   const feed = { now: activityNow(session), log: session.log };
   const openItem = useRightPanelStore((state) => state.openItem);
-  const [query, setQuery] = useState("");
-  const [verbose, setVerbose] = useState(false);
-  const [frozen, setFrozen] = useState(false);
-  const [snapshot, setSnapshot] = useState<readonly ActivityRow[]>([]);
+  const instance = useId();
+  const [query, setQuery] = useAtom(queryAtom(instance));
+  const [verbose, setVerbose] = useAtom(verboseAtom(instance));
+  const [frozenRows, setFrozenRows] = useAtom(frozenRowsAtom(instance));
   const selection = useFunnelSelection();
-  const source = frozen ? snapshot : feed.log;
+  const frozen = frozenRows !== null;
+  const source = frozenRows ?? feed.log;
   const visible = source.filter((row) => verbose || !row.lowSignal);
   const normalizedQuery = query.trim().toLocaleLowerCase();
-  const searched = visible.filter((row) => {
-    const content = `${row.summary} ${row.label} ${row.entity?.id ?? ""}`.toLocaleLowerCase();
-    return content.includes(normalizedQuery);
-  });
+  const searched = visible.filter((row) =>
+    `${row.summary} ${row.label} ${row.entity?.id ?? ""}`.toLocaleLowerCase().includes(normalizedQuery),
+  );
   const rows = searched
     .filter((row) => funnelSelectionMatches(selection.selected, activityCategory(row.kind)))
     .toReversed();
@@ -77,14 +83,7 @@ export function ActivityViewProvider({ children }: { children: ReactNode }) {
     ...option,
     count: visible.filter((row) => activityCategory(row.kind) === option.key).length,
   }));
-  const toggleFrozen = () => {
-    if (frozen) {
-      setFrozen(false);
-      return;
-    }
-    setSnapshot(feed.log);
-    setFrozen(true);
-  };
+  const toggleFrozen = () => setFrozenRows(frozen ? null : feed.log);
   const openRow = (row: ActivityRow) => {
     const entity = row.entity;
     if (!entity) return;

@@ -62,7 +62,7 @@ it.effect("searches supplied Workspace issue titles", () =>
       [yield* workspace()],
     );
     const execute = tool.execute;
-    if (execute === undefined) throw new Error("issue search tool is missing a server executor");
+    assert.isDefined(execute, "issue search tool is missing a server executor");
     const searched = yield* Effect.promise(() => Promise.resolve(execute({ query: "fan workflow" })));
 
     assert.deepStrictEqual(searched, {
@@ -83,26 +83,28 @@ it.effect("bounds issue reads and returned prose", () =>
   Effect.gen(function* () {
     const base = yield* makeEmpty;
     const proseReads = yield* Ref.make(0);
-    const items = Array.from({ length: 25 }, (_, index) => ({
-      claimHeld: false,
-      claim: null,
-      claimedByUs: false,
-      attempts: [],
-      handback: null,
-      id: WorkItemId.make(`#${index + 1}`),
-      title: `Matching issue ${index + 1}`,
-      url: `https://example.test/issues/${index + 1}`,
-      roles: [],
-      assignees: [],
-      openBlockers: 0,
-      proposal: null,
-      priority: "medium" as const,
-      followUp: null,
-    }));
     const tool = IssueSearchTool.make(
       {
         ...base,
-        observe: () => Effect.succeed(items),
+        observe: () =>
+          Effect.succeed(
+            Array.from({ length: 25 }, (_, index) => ({
+              claimHeld: false,
+              claim: null,
+              claimedByUs: false,
+              attempts: [],
+              handback: null,
+              id: WorkItemId.make(`#${index + 1}`),
+              title: `Matching issue ${index + 1}`,
+              url: `https://example.test/issues/${index + 1}`,
+              roles: [],
+              assignees: [],
+              openBlockers: 0,
+              proposal: null,
+              priority: "medium" as const,
+              followUp: null,
+            })),
+          ),
         readProse: () =>
           Ref.update(proseReads, (count) => count + 1).pipe(
             Effect.map(() => RunPlanWorkContextProse.make({ body: "x".repeat(5_000), comments: [] })),
@@ -111,7 +113,7 @@ it.effect("bounds issue reads and returned prose", () =>
       [yield* workspace()],
     );
     const execute = tool.execute;
-    if (execute === undefined) throw new Error("issue search tool is missing a server executor");
+    assert.isDefined(execute, "issue search tool is missing a server executor");
     const searched = yield* Effect.promise(() => Promise.resolve(execute({ query: "matching" }))).pipe(
       Effect.flatMap(
         Schema.decodeUnknownEffect(

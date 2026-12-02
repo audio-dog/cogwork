@@ -7,9 +7,6 @@ const linkSchemes = new Set(["http:", "https:", "mailto:"]);
 export const safeHref = (href: string | undefined) => {
   if (!href) return undefined;
   if (href.startsWith("#") || href.startsWith("/")) return href;
-  try {
-    return linkSchemes.has(new URL(href, "https://localhost").protocol) ? href : undefined;
-  } catch {
-    return undefined;
-  }
+  const url = URL.parse(href, "https://localhost");
+  return url && linkSchemes.has(url.protocol) ? href : undefined;
 };
