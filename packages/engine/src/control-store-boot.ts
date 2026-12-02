@@ -252,7 +252,7 @@ const backupRenameShapedStore = Effect.fn("ControlStore.backupRenameShapedStore"
   yield* Effect.logWarning("backed up rename-shaped Control store", { backupPath });
 });
 
-export const backupRenameShapedStoreIfRequired = (storePath: string, required: boolean) => {
+export const backupStoreForRenameDiffIfRequired = (storePath: string, required: boolean) => {
   if (!required) return Effect.void;
   return backupRenameShapedStore(storePath);
 };

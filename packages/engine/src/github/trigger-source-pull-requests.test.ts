@@ -17,7 +17,6 @@ import {
   registryState,
   reviewTrigger,
   subscription,
-  targetOf,
   trustedPull,
   workflow,
   workspaceId,
@@ -386,7 +385,7 @@ describe("GitHub Trigger sources", () => {
 
       assert.strictEqual(events[0]?.revision, "review-88");
       assert.strictEqual(events[0]?.workContext?.comments[0]?.body, "Review body");
-      assert.deepStrictEqual(events[0] ? targetOf(events[0]) : undefined, {
+      assert.deepStrictEqual(events[0]?.target, {
         workflow,
         trigger: reviewTrigger,
       });

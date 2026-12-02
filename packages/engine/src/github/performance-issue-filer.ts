@@ -195,7 +195,7 @@ const resolvePerformanceIssueTarget = Effect.fn("github.resolvePerformanceIssueT
   const connectionId = workspace.config.issueTracker.connectionId;
   return {
     ...repo,
-    ...(connectionId === "unbound" ? {} : { connectionId }),
+    connectionId: connectionId === "unbound" ? undefined : connectionId,
   } satisfies GitHubRepoRef;
 });
 
@@ -278,7 +278,8 @@ const targetForRepository = (
       Effect.map(
         (pending) =>
           new Set(
-            [...pending.values()]
+            pending
+              .values()
               .filter((reservation) => reservation.target === repositoryIdentity)
               .map((reservation) => reservation.fingerprint),
           ),

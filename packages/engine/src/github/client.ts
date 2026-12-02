@@ -154,9 +154,9 @@ export const writeAccess = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
 
 export const writeAccessReviewDecision = (reviews: ReadonlyArray<RawReview>) =>
   reviewDecisionOf(
-    reviews
-      .filter((review) => writeAccess.has(review.authorAssociation))
-      .map((review) => ({ login: review.authorLogin, state: review.state })),
+    reviews.flatMap((review) =>
+      writeAccess.has(review.authorAssociation) ? [{ login: review.authorLogin, state: review.state }] : [],
+    ),
   );
 
 class ActionsJobKey extends Data.Class<{
@@ -172,7 +172,7 @@ const actionsJobKeyOf = (repo: GitHubRepoRef, jobId: number) =>
     owner: repo.owner,
     name: repo.name,
     tokenEnv: repo.tokenEnv,
-    ...(repo.connectionId ? { connectionId: repo.connectionId } : {}),
+    connectionId: repo.connectionId,
     jobId,
   });
 
