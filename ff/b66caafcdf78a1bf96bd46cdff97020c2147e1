@@ -1,0 +1,33 @@
+packages/engine/src/trigger-observation-eligibility.ts
+  s_4ca77e2ff0907e::t_5fe5e3c647652e 225-228
+packages/engine/src/trigger-observation-sweep.ts
+  s_4ca77e2ff0907e::t_8a9d0ae0107b26 65,67-81,190
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_3a29666cf691ed::t_fca57ee4cb2e53 179-182,469-472,487-488
+packages/engine/src/workflow-action-plan-pull-requests.test.ts
+  s_3a29666cf691ed::t_573b03160303d2 46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ffb66caafcdf78a1bf96bd46cdff97020c2147e1",
+  "prompts": {},
+  "sessions": {
+    "s_3a29666cf691ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "972a1c5c-ad8c-4c51-bb73-c88da8cd029f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4ca77e2ff0907e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3b134037-feed-49d5-bc15-d82c4c2d0f39",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
