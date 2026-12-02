@@ -104,7 +104,8 @@ describe("Claude Code inherited environment", { timeout: 30_000 }, () => {
         assert.strictEqual(capture.mcpBearer, "[redacted]");
         assert.isTrue(capture.mcpBearerPresent);
         assert.deepStrictEqual(settings.sandbox.network, { allowedDomains: ["127.0.0.1"] });
-        assert.include(settings.permissions.allow, "mcp__linear");
+        assert.deepStrictEqual(settings.permissions.allow, ["mcp__linear"]);
+        assert.include(capture.args, "--strict-mcp-config");
         assert.deepStrictEqual(capturedDisallowedTools(capture), [
           "Write",
           "Edit",

@@ -329,7 +329,7 @@ const adapterConfig = (
     cwd: ".",
     claudeExecutable: claudeExecutableFor(executable, request, effort),
     disallowedTools: disallowedToolsFor(request.policy),
-    env: engineToolTimeoutEnvironment(request),
+    env: { ENABLE_CLAUDEAI_MCP_SERVERS: "false", ...engineToolTimeoutEnvironment(request) },
     addDirs: [...request.writablePaths],
   } satisfies ClaudeCodeTextConfig;
 };
