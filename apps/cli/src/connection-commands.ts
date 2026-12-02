@@ -175,6 +175,8 @@ export const establishmentOf = Effect.fn("connection.establishment")(function* (
   });
 });
 
+type MutationOperation = "establish" | "re-connect";
+
 const mutate = Effect.fn("connection.mutate")(
   function* (options: {
     readonly socket: string;
@@ -183,7 +185,7 @@ const mutate = Effect.fn("connection.mutate")(
     readonly env: Option.Option<string>;
     readonly githubCli: boolean;
     readonly stored: boolean;
-    readonly operation: "establish" | "re-connect";
+    readonly operation: MutationOperation;
   }) {
     const system = yield* decodeSystem(options.system);
     const source = yield* sourceOf(options, system);
@@ -210,7 +212,7 @@ const remove = Effect.fn("connection.remove")(
   (effect, options) => effect.pipe(Effect.provide(clientLayer(options.socket))),
 );
 
-const mutationCommand = (operation: "establish" | "re-connect") =>
+const mutationCommand = (operation: MutationOperation) =>
   Command.make(operation, {
     socket: socketFlag,
     system: systemArgument,

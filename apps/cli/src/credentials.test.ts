@@ -49,23 +49,6 @@ const tokenEndpoint: typeof globalThis.fetch = () =>
     }),
   );
 
-const withRecordedSlackRequests = <A, E, R>(
-  test: (requests: ReadonlyArray<URLSearchParams>) => Effect.Effect<A, E, R>,
-) => {
-  const requests: Array<URLSearchParams> = [];
-  const respond = (body: string) => {
-    requests.push(new URLSearchParams(body));
-    return Response.json({
-      ok: true,
-      access_token: "slack-rotated",
-      refresh_token: "slack-refresh-2",
-      expires_in: 43_200,
-    });
-  };
-  const endpoint: typeof globalThis.fetch = (input, init) => new Request(input, init).text().then(respond);
-  return test(requests).pipe(Effect.provideService(FetchHttpClient.Fetch, endpoint));
-};
-
 const seed = Effect.fn("seed")(function* (
   fs: FileSystem.FileSystem,
   filePath: string,
@@ -306,45 +289,57 @@ describe("file-backed credential store", () => {
 
   it.effect("stores Slack's rotated refresh token", () =>
     onDisk(({ filePath }) =>
-      withRecordedSlackRequests((requests) =>
-        Effect.gen(function* () {
-          const file = yield* makeFileStore(filePath);
-          yield* file.save({
-            issueTracker: "slack",
-            organization: "T-STUB",
-            actorUserId: "U-STUB",
-            oauthClientId: "slack-client",
-            oauthTokenEndpoint: "https://slack.example/token",
-            token: {
-              accessToken: Redacted.make("slack-stale"),
-              refreshToken: Redacted.make("slack-refresh-1"),
-              expiresAtMillis: 0,
-              scopes: ["channels:history"],
-            },
+      Effect.gen(function* () {
+        const requests: Array<URLSearchParams> = [];
+        const respond = (body: string) => {
+          requests.push(new URLSearchParams(body));
+          return Response.json({
+            ok: true,
+            access_token: "slack-rotated",
+            refresh_token: "slack-refresh-2",
+            expires_in: 43_200,
           });
-          const store = yield* CredentialStore.CredentialStore;
-          const result = yield* Effect.result(
-            store.bearerToken({
+        };
+        const endpoint: typeof globalThis.fetch = (input, init) =>
+          new Request(input, init).text().then(respond);
+        const file = yield* makeFileStore(filePath);
+        yield* file.save({
+          issueTracker: "slack",
+          organization: "T-STUB",
+          actorUserId: "U-STUB",
+          oauthClientId: "slack-client",
+          oauthTokenEndpoint: "https://slack.example/token",
+          token: {
+            accessToken: Redacted.make("slack-stale"),
+            refreshToken: Redacted.make("slack-refresh-1"),
+            expiresAtMillis: 0,
+            scopes: ["channels:history"],
+          },
+        });
+        const store = yield* CredentialStore.CredentialStore;
+        const result = yield* Effect.result(
+          store
+            .bearerToken({
               key: "slack/T-STUB",
               issueTracker: "slack",
               organization: "T-STUB",
               tokenEnv: "SLACK_TOKEN",
               clientCredentials: null,
               oauthClientId: null,
-            }),
-          );
-          assert.isTrue(Result.isSuccess(result));
-          if (Result.isFailure(result)) return;
-          const credential = result.success;
-          const saved = (yield* file.load)[0]?.token;
+            })
+            .pipe(Effect.provideService(FetchHttpClient.Fetch, endpoint)),
+        );
+        assert.isTrue(Result.isSuccess(result));
+        if (Result.isFailure(result)) return;
+        const credential = result.success;
+        const saved = (yield* file.load)[0]?.token;
 
-          assert.strictEqual(Redacted.value(credential.token), "slack-rotated");
-          assert.strictEqual(saved?.refreshToken && Redacted.value(saved.refreshToken), "slack-refresh-2");
-          assert.deepStrictEqual(saved?.scopes, []);
-          assert.strictEqual(requests[0]?.get("client_secret"), null);
-          assert.strictEqual(requests[0]?.get("refresh_token"), "slack-refresh-1");
-        }).pipe(Effect.provide(Layer.provide(layer(filePath), FetchHttpClient.layer))),
-      ),
+        assert.strictEqual(Redacted.value(credential.token), "slack-rotated");
+        assert.strictEqual(saved?.refreshToken && Redacted.value(saved.refreshToken), "slack-refresh-2");
+        assert.deepStrictEqual(saved?.scopes, []);
+        assert.strictEqual(requests[0]?.get("client_secret"), null);
+        assert.strictEqual(requests[0]?.get("refresh_token"), "slack-refresh-1");
+      }).pipe(Effect.provide(Layer.provide(layer(filePath), FetchHttpClient.layer))),
     ),
   );
 });
