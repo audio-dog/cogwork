@@ -1,0 +1,67 @@
+apps/desktop/src/main/desktop-notifications.ts
+  s_52587f6087f92d::t_eed6b6557f23e1 2,15,17-18,35-45,62,78,84
+apps/desktop/src/main/index.ts
+  s_52587f6087f92d::t_409e6f8987d468 15,17,21-31,50,62-63,78,94-98,102,106-108,298,310,336
+apps/desktop/src/main/ipc-fixtures.ts
+  s_52587f6087f92d::t_3eb76c2214ae06 10,12-24,76,88
+apps/desktop/src/main/ipc-profiling.test.ts
+  s_52587f6087f92d::t_5740cad46cd932 7,12
+apps/desktop/src/main/ipc.test.ts
+  s_52587f6087f92d::t_f2a3facd7a8174 7,10,16,77
+apps/desktop/src/main/ipc.ts
+  s_52587f6087f92d::t_a2517746416ee0 9,17,36-62,64,70,73,76-94,116,161-164,173-176,186-187,190,212,232,249,251-253,257,259-261,268-273,286,288,295
+apps/desktop/src/main/logger.ts
+  s_52587f6087f92d::t_6509bfd066383e 1,5-10,32-33,39-40
+apps/desktop/src/main/quit.test.ts
+  s_52587f6087f92d::t_50c9962a470e03 3-4,6,9-15,18,37,43,48,65
+apps/desktop/src/main/quit.ts
+  s_52587f6087f92d::t_6eb2352748b709 1,3-14
+apps/desktop/src/main/window-preferences.test.ts
+  s_52587f6087f92d::t_59b71c8a3c2568 25-38
+apps/desktop/src/main/window-preferences.ts
+  s_52587f6087f92d::t_227bf09f4772c7 18-20,22-24,27-29,39,57
+apps/desktop/src/main/window.test.ts
+  s_52587f6087f92d::t_52320963f89a15 1-2,4,8-22,26-27
+apps/desktop/src/main/window.ts
+  s_52587f6087f92d::t_771ac612f43dc4 2,12,24,65-74,85,131
+configs/lint/areas/d-02.ts
+  s_52587f6087f92d::t_faf2326e33eacb 1-20
+configs/lint/areas/d-08.ts
+  s_52587f6087f92d::t_0b98f2fb53a335 1-16
+oxlint.config.ts
+  s_52587f6087f92d::t_fb05d70163ddb1 17,21,182,185
+packages/engine/src/linear/account.ts
+  s_52587f6087f92d::t_7f6226bf66b7a9 24
+packages/engine/src/linear/client-credentials.test.ts
+  s_52587f6087f92d::t_e775615d2b1cbd 48-55,57
+packages/engine/src/linear/client-issue-reads.ts
+  s_52587f6087f92d::t_a306b9bb695b18 15,19,21,105,109,155,163
+packages/engine/src/linear/client-queries.ts
+  s_52587f6087f92d::t_d87fedb7e13e5f 229,234,238,262-265,270
+packages/engine/src/linear/client.ts
+  s_52587f6087f92d::t_5e087e1fec9e6b 28,39-40,107,147,180,303,347
+packages/engine/src/linear/host.ts
+  s_52587f6087f92d::t_8294ee68236bff 64-65
+packages/engine/src/linear/oauth.test.ts
+  s_52587f6087f92d::t_9d8821e0f88237 57,59-60,68-72,87-89,284-289,364
+packages/engine/src/linear/oauth.ts
+  s_52587f6087f92d::t_b65fbb12b63ab2 12,139-146,205
+packages/engine/src/linear/trigger-source.test.ts
+  s_52587f6087f92d::t_1fdf6b4bcb819b 145,194
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "05750d83c4c14c6e5679e265e8ec8fafd2a58efe",
+  "prompts": {},
+  "sessions": {
+    "s_52587f6087f92d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90b0dacb-920d-4317-8ddc-488af2cd551e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
