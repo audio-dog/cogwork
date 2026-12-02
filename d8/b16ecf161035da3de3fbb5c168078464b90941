@@ -1,0 +1,31 @@
+apps/cli/src/platform-context-fs.test.ts
+  s_7bc985218eb7d7::t_21601e544de3af 16-30,42
+apps/cli/src/platform-git.test.ts
+  s_7bc985218eb7d7::t_989747d135fc4f 21,55,71-73,87,124,127-130,143-144,161-164,180,199
+configs/lint/areas/e-03.ts
+  s_31e3300c43925e::t_24b30f688c5c46 3-4,6-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d8b16ecf161035da3de3fbb5c168078464b90941",
+  "prompts": {},
+  "sessions": {
+    "s_31e3300c43925e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bcf18aac-cdfa-4e74-910d-e8eb0894e23a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7bc985218eb7d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "228ad8fe-8c75-4cd2-aff2-148eb6d5d972",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
