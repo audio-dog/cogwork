@@ -1,0 +1,33 @@
+configs/lint/areas/e-19.ts
+  s_d501be1b51c9cf::t_b77ae86018b176 3-4,6-15
+packages/engine/src/ci.ts
+  s_4cfdfffb19f7f3::t_ce9044cb147b78 19-21,24-27
+packages/engine/src/clock-source.test.ts
+  s_4cfdfffb19f7f3::t_894b9a5c517fb0 100-111
+packages/engine/src/commands.ts
+  s_4cfdfffb19f7f3::t_f99add3ba03c48 87-89,328,337-345,352
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "98a63dd7d979cafda5842aab0896e6595bbb9293",
+  "prompts": {},
+  "sessions": {
+    "s_4cfdfffb19f7f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e247408-9224-413d-a6d9-35c752ff4327",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d501be1b51c9cf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e8f4a97-1551-48ea-bea1-dbe599eab31c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
