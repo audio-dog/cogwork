@@ -2,6 +2,7 @@ import type { McpSkill, WorkspaceConfig } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import type * as Redacted from "effect/Redacted";
 
 import {
@@ -42,7 +43,7 @@ export const make = (
     config: WorkspaceConfig,
     skill: McpSkill,
   ) {
-    if (!skill.auth) return null;
+    if (!skill.auth) return Option.none();
     const account = accountFor(config);
     if (!account) {
       return yield* new CredentialError({
@@ -52,7 +53,7 @@ export const make = (
       });
     }
     const credential = yield* store.bearerToken(account);
-    return credential.token;
+    return Option.some(credential.token);
   });
 
   return {
@@ -74,7 +75,7 @@ export const make = (
                 ({
                   name: skill.name,
                   endpoint: skill.endpoint,
-                  bearer,
+                  bearer: Option.getOrNull(bearer),
                   unavailableReason: null,
                 }) satisfies ResolvedMcpSkill,
             }),

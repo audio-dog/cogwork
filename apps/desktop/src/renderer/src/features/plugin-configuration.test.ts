@@ -8,9 +8,9 @@ import {
   type PluginOverview,
   WorkspaceId,
 } from "@cogwork/contracts";
+import { describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { describe, expect, it } from "vitest";
 
 import { placeholderConfiguration } from "../testing/configuration";
 import { Diagnostic, McpReadiness } from "./configuration-model";

@@ -66,10 +66,9 @@ export function ActivityViewProvider({ children }: { children: ReactNode }) {
   const source = frozen ? snapshot : feed.log;
   const visible = source.filter((row) => verbose || !row.lowSignal);
   const normalizedQuery = query.trim().toLocaleLowerCase();
-  const searched = visible.filter((row) => {
-    const content = `${row.summary} ${row.label} ${row.entity?.id ?? ""}`.toLocaleLowerCase();
-    return content.includes(normalizedQuery);
-  });
+  const searched = visible.filter((row) =>
+    `${row.summary} ${row.label} ${row.entity?.id ?? ""}`.toLocaleLowerCase().includes(normalizedQuery),
+  );
   const rows = searched
     .filter((row) => funnelSelectionMatches(selection.selected, activityCategory(row.kind)))
     .toReversed();

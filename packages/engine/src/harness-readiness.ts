@@ -119,10 +119,9 @@ export const make = Effect.gen(function* () {
     settings: ReadonlyArray<HarnessEnablement>,
   ) {
     const cached = yield* Ref.get(cache);
-    const harnesses = [...harness.catalogs.keys()].map((name) => {
-      const observed = cached.items.get(name) ?? unknownItem(name);
-      return enabledItem(settings, observed);
-    });
+    const harnesses = [...harness.catalogs.keys()].map((name) =>
+      enabledItem(settings, cached.items.get(name) ?? unknownItem(name)),
+    );
     return HarnessReadiness.make({ harnesses, checkedAtMillis: cached.checkedAtMillis });
   });
 
@@ -162,11 +161,10 @@ export const make = Effect.gen(function* () {
     const settings = yield* store.health === "available"
       ? store.picture.pipe(
           Effect.map((picture) => picture.harnessSettings),
-          Effect.catch((error) =>
-            Effect.logError("Harness readiness could not read Control store settings", { error }).pipe(
-              Effect.map(() => store.seed.harnessSettings),
-            ),
+          Effect.tapError((error) =>
+            Effect.logError("Harness readiness could not read Control store settings", { error }),
           ),
+          Effect.orElseSucceed(() => store.seed.harnessSettings),
         )
       : Effect.succeed<ReadonlyArray<HarnessEnablement>>([]);
     yield* bus.publish(DaemonEventInput.HarnessesChanged({ readiness: yield* readiness(settings) }));
@@ -174,13 +172,10 @@ export const make = Effect.gen(function* () {
 
   yield* Queue.take(signals).pipe(
     Effect.flatMap(() => Ref.getAndSet(pending, emptyPendingRefresh())),
-    Effect.flatMap((request) =>
-      refresh(request).pipe(
-        Effect.catchCauseIf(
-          (cause) => !Cause.hasInterruptsOnly(cause),
-          (cause) => Effect.logError("Harness readiness refresh failed", { cause }),
-        ),
-      ),
+    Effect.flatMap(refresh),
+    Effect.catchCauseIf(
+      (cause) => !Cause.hasInterruptsOnly(cause),
+      (cause) => Effect.logError("Harness readiness refresh failed", { cause }),
     ),
     Effect.forever,
     Effect.forkScoped({ startImmediately: true }),
