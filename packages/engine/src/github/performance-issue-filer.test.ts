@@ -53,12 +53,13 @@ const issue = (
   body: string,
   state: "open" | "closed" = "open",
   authorLogin = "cogwork-bot",
+  labels: ReadonlyArray<string> = [],
 ) => ({
   nodeId: `I_issue_${number}`,
   number,
   title: `Issue ${number}`,
   url: `https://github.com/colonylabs/cogwork/issues/${number}`,
-  labels: [],
+  labels,
   assignees: [],
   isPullRequest: false,
   openBlockers: 0,
@@ -128,7 +129,7 @@ it.effect("decodes fingerprints once and keeps labeled markerless issues for cap
           issue(1, marker, "closed"),
           issue(5, marker, "closed"),
           issue(6, marker, "closed"),
-          { ...issue(7, "malformed marker"), labels: ["origin:selfperf"] },
+          issue(7, "malformed marker", "open", "cogwork-bot", ["origin:selfperf"]),
         ]),
       issuePullReferences: (_repo: GitHubRepoRef, issueNumber: number) =>
         Effect.succeed(references.get(issueNumber) ?? []),
@@ -158,7 +159,7 @@ it.effect("does not require an authenticated login for origin-labeled history", 
     const client = {
       authenticatedLogin: unexpectedClientCall,
       listIssues: () =>
-        Effect.succeed([{ ...issue(2, marker), labels: ["needs-triage", "origin:selfperf"] }]),
+        Effect.succeed([issue(2, marker, "open", "cogwork-bot", ["needs-triage", "origin:selfperf"])]),
       issuePullReferences: noPullReferences,
     };
 
@@ -269,13 +270,12 @@ it.effect("repairs labels before confirming a created performance issue", () =>
 
 it.effect("confirms the accepted occurrence after it closes", () =>
   Effect.gen(function* () {
-    const labeled = [issue(1_000, marker, "closed"), issue(2_000, marker, "closed")];
     const labeledNumbers = yield* Ref.make<ReadonlyArray<number>>([]);
     const client = {
       addLabel: (_repo: GitHubRepoRef, number: number) =>
         Ref.update(labeledNumbers, (current) => [...current, number]),
       authenticatedLogin: () => Effect.succeed("cogwork-bot"),
-      listIssues: () => Effect.succeed(labeled),
+      listIssues: () => Effect.succeed([issue(1_000, marker, "closed"), issue(2_000, marker, "closed")]),
       issuePullReferences: noPullReferences,
     };
 
@@ -318,6 +318,80 @@ it.effect("builds a target from a GitHub client and repository reference", () =>
   }).pipe(Effect.provide(CreateIssueCalls.layer)),
 );
 
+const flakyCreateClient = Layer.effect(
+  GitHubClient,
+  Effect.gen(function* () {
+    const calls = yield* CreateIssueCalls;
+    return {
+      authenticatedLogin: () => Effect.succeed("cogwork-bot"),
+      listIssues: () => Ref.get(calls).pipe(Effect.map((count) => (count >= 2 ? [issue(2, marker)] : []))),
+      findIssueWithMarker: unexpectedClientCall,
+      readIssue: unexpectedClientCall,
+      readIssueIfPresent: unexpectedClientCall,
+      listOpenBlockerNumbers: unexpectedClientCall,
+      listIssueFieldValues: unexpectedClientCall,
+      listPriorityFields: unexpectedClientCall,
+      issuePullReferences: noPullReferences,
+      addLabel: () => Effect.void,
+      createPerformanceComment: unexpectedClientCall,
+      listPulls: unexpectedClientCall,
+      pullMergeableState: unexpectedClientCall,
+      listComments: unexpectedClientCall,
+      listIssueEvents: unexpectedClientCall,
+      listAllComments: unexpectedClientCall,
+      listTriggerComments: unexpectedClientCall,
+      listReviewComments: unexpectedClientCall,
+      listReviews: unexpectedClientCall,
+      listCheckRuns: unexpectedClientCall,
+      createIssue: () =>
+        Ref.updateAndGet(calls, (count) => count + 1).pipe(
+          Effect.flatMap((count) =>
+            count === 1
+              ? Effect.fail(
+                  new IssueTrackerError({
+                    reason: "unavailable",
+                    message: "transient create failure",
+                  }),
+                )
+              : Effect.succeed(issue(2, marker)),
+          ),
+        ),
+      createPull: unexpectedClientCall,
+      deleteBranch: unexpectedClientCall,
+      getPull: unexpectedClientCall,
+      getPullDiff: unexpectedClientCall,
+      listPullFiles: unexpectedClientCall,
+      createReview: unexpectedClientCall,
+      removeLabel: unexpectedClientCall,
+      closeIssue: unexpectedClientCall,
+      createComment: unexpectedClientCall,
+      listCollaborators: unexpectedClientCall,
+      listAssignees: unexpectedClientCall,
+      listLabels: unexpectedClientCall,
+      listRequestedReviewers: unexpectedClientCall,
+      requestReview: unexpectedClientCall,
+      editComment: unexpectedClientCall,
+      deleteComment: unexpectedClientCall,
+      verifyCredential: unexpectedClientCall,
+      getActionsJobLogExcerpt: unexpectedClientCall,
+    } satisfies GitHubClientService;
+  }),
+);
+
+const flakyCreateFilerLayer = Layer.provideMerge(
+  layer(performanceWorkspaceId),
+  Layer.provideMerge(
+    Layer.mergeAll(
+      flakyCreateClient,
+      Layer.succeed(
+        WorkspaceRegistry,
+        readOnlyRegistry({ workspaces: [performanceWorkspace], failures: [] }),
+      ),
+    ),
+    CreateIssueCalls.layer,
+  ),
+);
+
 it.effect("retries creation after a transient failure that did not report acceptance", () =>
   Effect.gen(function* () {
     const filer = yield* PerformanceIssueFiler;
@@ -328,80 +402,7 @@ it.effect("retries creation after a transient failure that did not report accept
 
     assert.strictEqual(result, "filed");
     assert.strictEqual(yield* Ref.get(calls), 2);
-  }).pipe(
-    Effect.provide(
-      layer(performanceWorkspaceId).pipe(
-        Layer.provideMerge(
-          Layer.mergeAll(
-            Layer.effect(
-              GitHubClient,
-              Effect.gen(function* () {
-                const calls = yield* CreateIssueCalls;
-                return {
-                  authenticatedLogin: () => Effect.succeed("cogwork-bot"),
-                  listIssues: () =>
-                    Ref.get(calls).pipe(Effect.map((count) => (count >= 2 ? [issue(2, marker)] : []))),
-                  findIssueWithMarker: unexpectedClientCall,
-                  readIssue: unexpectedClientCall,
-                  readIssueIfPresent: unexpectedClientCall,
-                  listOpenBlockerNumbers: unexpectedClientCall,
-                  listIssueFieldValues: unexpectedClientCall,
-                  listPriorityFields: unexpectedClientCall,
-                  issuePullReferences: noPullReferences,
-                  addLabel: () => Effect.void,
-                  createPerformanceComment: unexpectedClientCall,
-                  listPulls: unexpectedClientCall,
-                  pullMergeableState: unexpectedClientCall,
-                  listComments: unexpectedClientCall,
-                  listIssueEvents: unexpectedClientCall,
-                  listAllComments: unexpectedClientCall,
-                  listTriggerComments: unexpectedClientCall,
-                  listReviewComments: unexpectedClientCall,
-                  listReviews: unexpectedClientCall,
-                  listCheckRuns: unexpectedClientCall,
-                  createIssue: () =>
-                    Ref.updateAndGet(calls, (count) => count + 1).pipe(
-                      Effect.flatMap((count) =>
-                        count === 1
-                          ? Effect.fail(
-                              new IssueTrackerError({
-                                reason: "unavailable",
-                                message: "transient create failure",
-                              }),
-                            )
-                          : Effect.succeed(issue(2, marker)),
-                      ),
-                    ),
-                  createPull: unexpectedClientCall,
-                  deleteBranch: unexpectedClientCall,
-                  getPull: unexpectedClientCall,
-                  getPullDiff: unexpectedClientCall,
-                  listPullFiles: unexpectedClientCall,
-                  createReview: unexpectedClientCall,
-                  removeLabel: unexpectedClientCall,
-                  closeIssue: unexpectedClientCall,
-                  createComment: unexpectedClientCall,
-                  listCollaborators: unexpectedClientCall,
-                  listAssignees: unexpectedClientCall,
-                  listLabels: unexpectedClientCall,
-                  listRequestedReviewers: unexpectedClientCall,
-                  requestReview: unexpectedClientCall,
-                  editComment: unexpectedClientCall,
-                  deleteComment: unexpectedClientCall,
-                  verifyCredential: unexpectedClientCall,
-                  getActionsJobLogExcerpt: unexpectedClientCall,
-                } satisfies GitHubClientService;
-              }),
-            ),
-            Layer.succeed(
-              WorkspaceRegistry,
-              readOnlyRegistry({ workspaces: [performanceWorkspace], failures: [] }),
-            ),
-          ).pipe(Layer.provideMerge(CreateIssueCalls.layer)),
-        ),
-      ),
-    ),
-  ),
+  }).pipe(Effect.provide(flakyCreateFilerLayer)),
 );
 
 it.effect("keeps an unregistered performance workspace retryable", () =>

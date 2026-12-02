@@ -81,14 +81,15 @@ export const performanceIssueHistory = Effect.fn("github.performanceIssueHistory
   const authenticatedLogin = yield* shouldAuthenticateMarker
     ? client.authenticatedLogin(repo).pipe(Effect.map((login) => login.toLowerCase()))
     : Effect.void;
-  const relevant = candidates.filter(({ issue, fingerprint }) => {
+  const isRelevant = ({ issue, fingerprint }: (typeof candidates)[number]) => {
     const hasOriginLabel = issue.labels.includes(originLabel);
     const hasTrustedMarker =
       authenticatedLogin !== undefined &&
       fingerprint !== undefined &&
       issue.authorLogin?.toLowerCase() === authenticatedLogin;
     return hasOriginLabel || hasTrustedMarker;
-  });
+  };
+  const relevant = candidates.filter(isRelevant);
   const issues = yield* Effect.forEach(
     relevant,
     ({ issue, fingerprint }) =>
@@ -221,6 +222,11 @@ const targetForRepository = (
   const clearAllPending = Ref.set(pendingCreations, new Map());
   const clearPendingOnPermanent = (fingerprint: PerformanceIssueFingerprint) => (error: IssueTrackerError) =>
     issueTrackerErrorIsPermanent(error) ? clearPending(fingerprint) : Effect.void;
+  const ensureLabelsClearingPending = (issue: PerformanceIssue, fingerprint: PerformanceIssueFingerprint) =>
+    ensurePerformanceIssueLabels(client, targetRepo, issue).pipe(
+      Effect.andThen(clearPending(fingerprint)),
+      Effect.tapError(clearPendingOnPermanent(fingerprint)),
+    );
   const confirmCreated = Effect.fn("github.confirmCreatedPerformanceIssue")((reservation: PendingCreation) =>
     confirmPerformanceIssue(
       client,
@@ -236,10 +242,7 @@ const targetForRepository = (
     if (!issue.fingerprint) return false;
     const reservation = (yield* Ref.get(pendingCreations)).get(pendingKey(targetRepo, issue.fingerprint));
     if (!reservation || reservation.knownIssueIds.has(issue.id)) return false;
-    yield* ensurePerformanceIssueLabels(client, targetRepo, issue).pipe(
-      Effect.andThen(clearPending(issue.fingerprint)),
-      Effect.tapError(clearPendingOnPermanent(issue.fingerprint)),
-    );
+    yield* ensureLabelsClearingPending(issue, issue.fingerprint);
     return true;
   });
   const create = Effect.fn("github.createPerformanceIssue")(function* (input: PerformanceIssueCreateInput) {
@@ -292,14 +295,11 @@ const targetForRepository = (
         Effect.flatMap((number) => client.createPerformanceComment(targetRepo, number, body)),
       ),
     ),
-    ensureLabels: Effect.fn("github.ensurePerformanceIssueLabels")((issue) => {
-      const ensured = ensurePerformanceIssueLabels(client, targetRepo, issue);
-      if (!issue.fingerprint) return ensured;
-      return ensured.pipe(
-        Effect.andThen(clearPending(issue.fingerprint)),
-        Effect.tapError(clearPendingOnPermanent(issue.fingerprint)),
-      );
-    }),
+    ensureLabels: Effect.fn("github.ensurePerformanceIssueLabels")((issue) =>
+      issue.fingerprint
+        ? ensureLabelsClearingPending(issue, issue.fingerprint)
+        : ensurePerformanceIssueLabels(client, targetRepo, issue),
+    ),
   } satisfies PerformanceIssueFilerTarget;
 };
 

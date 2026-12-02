@@ -8,6 +8,7 @@ import {
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 
 import { checkState } from "../ci";
 import { IssueTrackerError } from "../issue-tracker";
@@ -56,10 +57,8 @@ const missingSourceControlTarget = () =>
     message: "GitHub source control target is not configured",
   });
 
-const sourceControlTarget = (workspace: RegisteredWorkspace) => {
-  const target = sourceControlTargetFor(workspace);
-  return target ? Effect.succeed(target) : Effect.fail(missingSourceControlTarget());
-};
+const sourceControlTarget = (workspace: RegisteredWorkspace) =>
+  Effect.fromNullishOr(sourceControlTargetFor(workspace)).pipe(Effect.mapError(missingSourceControlTarget));
 
 export const prReview = (pull: RawPull, decision: ReviewDecision): PrReviewStatus => {
   if (pull.draft) return "pending";
@@ -186,11 +185,14 @@ const make = (
       origin,
     });
 
+  const baseBranchOf = (workspace: RegisteredWorkspace, pull: RawPull) =>
+    pull.baseRef ?? workspace.config.worktrees?.baseBranch ?? "main";
+
   const resolvedPull = (workspace: RegisteredWorkspace, pull: RawPull): ResolvedPullRequest => ({
     number: pull.number,
     url: pull.url,
     headBranch: pull.headRef,
-    baseBranch: pull.baseRef ?? workspace.config.worktrees?.baseBranch ?? "main",
+    baseBranch: baseBranchOf(workspace, pull),
   });
 
   const pullNumberFromReference = (
@@ -201,24 +203,22 @@ const make = (
     const prefix = `${workspace.config.id}:`;
     const raw = reference.startsWith(prefix) ? reference.slice(prefix.length) : reference;
     const numeric = /^#?(\d+)$/.exec(raw)?.[1];
-    if (numeric) return Number(numeric);
-    if (!URL.canParse(raw)) return null;
+    if (numeric) return Option.some(Number(numeric));
+    if (!URL.canParse(raw)) return Option.none<number>();
     const url = new URL(raw);
     const match = /^\/([^/]+)\/([^/]+)\/pull\/(\d+)\/?$/.exec(url.pathname);
     const sameRepository =
       url.origin === "https://github.com" &&
       match?.[1]?.toLowerCase() === target.owner.toLowerCase() &&
       match?.[2]?.toLowerCase() === target.name.toLowerCase();
-    return sameRepository && match?.[3] ? Number(match[3]) : null;
+    return sameRepository && match?.[3] ? Option.some(Number(match[3])) : Option.none<number>();
   };
 
-  const readPullRequest = Effect.fn("github.readPullRequest")(function* (
+  const pullRequestContext = Effect.fn("github.pullRequestContext")(function* (
     workspace: RegisteredWorkspace,
-    reference: string,
+    target: GitHubTargetConfig,
+    number: number,
   ) {
-    const target = yield* sourceControlTarget(workspace);
-    const number = pullNumberFromReference(workspace, target, reference.trim());
-    if (number === null) return null;
     const pull = yield* client.getPull(target, number);
     if (!pull.baseSha) {
       return yield* new IssueTrackerError({
@@ -255,7 +255,10 @@ const make = (
       })),
     ];
     return {
-      ...resolvedPull(workspace, pull),
+      number: pull.number,
+      url: pull.url,
+      headBranch: pull.headRef,
+      baseBranch: baseBranchOf(workspace, pull),
       headSha: pull.headSha,
       title: pull.title,
       description: pull.body,
@@ -263,6 +266,15 @@ const make = (
       changedFiles,
       comments,
     } satisfies PullRequestContext;
+  });
+
+  const readPullRequest = Effect.fn("github.readPullRequest")(function* (
+    workspace: RegisteredWorkspace,
+    reference: string,
+  ) {
+    const target = yield* sourceControlTarget(workspace);
+    const number = pullNumberFromReference(workspace, target, reference.trim());
+    return Option.isSome(number) ? yield* pullRequestContext(workspace, target, number.value) : null;
   });
 
   const pullForItem = (target: GitHubTarget, item: WorkItemRef, pulls: ReadonlyArray<RawPull>) =>
@@ -352,10 +364,12 @@ const make = (
     return workflowArtifact("PullRequestUpdated", workspace, pullRequest, origin);
   });
 
-  const reviewer = workspaceOptionReader("github", registry, (workspace) => {
+  const collaborators = (workspace: RegisteredWorkspace) => {
     const target = sourceControlTargetFor(workspace);
     return target ? client.listCollaborators(target) : Effect.succeed([]);
-  });
+  };
+
+  const reviewer = workspaceOptionReader("github", registry, collaborators);
 
   const contribution: WorkflowCatalogContribution = {
     entries: [],
@@ -370,34 +384,33 @@ const make = (
     const configuredTarget = sourceControlTargetFor(workspace);
     if (!configuredTarget) return [];
     const target = yield* authenticatedTarget(configuredTarget);
-    const opened = (yield* client.listPulls(target)).flatMap((pull) => {
-      const artifact = readyToMergeArtifact(pull, artifacts);
-      return artifact === null ? [] : [{ pull, artifact }];
-    });
+    const opened = (yield* client.listPulls(target)).flatMap((pull) =>
+      Option.fromNullishOr(readyToMergeArtifact(pull, artifacts)).pipe(
+        Option.map((artifact) => ({ pull, artifact })),
+        Option.toArray,
+      ),
+    );
     const observed = yield* Effect.forEach(
       opened,
       ({ pull, artifact }) =>
         observePr(target, pull).pipe(Effect.map((signals) => ({ pull, artifact, signals }))),
       { concurrency: 1 },
     );
-    return observed.flatMap(({ pull, artifact, signals }) => {
-      if (!isReadyToMerge(signals)) return [];
-      return [
-        {
-          id: artifact.issue,
-          title: pull.title ?? `Pull request #${pull.number}`,
-          url: pull.url,
-          pr: {
-            number: signals.number,
-            url: signals.url,
-            checks: signals.checks,
-            review: signals.review,
-            baseDivergence: signals.baseDivergence,
-            waitingSinceMillis: signals.waitingSinceMillis,
-          },
+    return observed
+      .filter(({ signals }) => isReadyToMerge(signals))
+      .map(({ pull, artifact, signals }) => ({
+        id: artifact.issue,
+        title: pull.title ?? `Pull request #${pull.number}`,
+        url: pull.url,
+        pr: {
+          number: signals.number,
+          url: signals.url,
+          checks: signals.checks,
+          review: signals.review,
+          baseDivergence: signals.baseDivergence,
+          waitingSinceMillis: signals.waitingSinceMillis,
         },
-      ];
-    });
+      }));
   });
 
   const openPullRequestBranches = Effect.fn("github.openPullRequestBranches")(function* (

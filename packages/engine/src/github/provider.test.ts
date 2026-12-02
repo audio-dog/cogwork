@@ -84,7 +84,7 @@ class GitHubWriteProbe extends Context.Service<
 const clientLayer = Layer.unwrap(
   Effect.map(GitHubWriteProbe, ({ comments, requested, closed }) =>
     Layer.mock(GitHubClient, {
-      authenticatedLogin: () => Effect.succeed(actor),
+      authenticatedLogin: () => Effect.succeed("cogwork-bot"),
       listAllComments: () => Ref.get(comments),
       createComment: (_target, _number, body) =>
         Ref.update(comments, (current) => [

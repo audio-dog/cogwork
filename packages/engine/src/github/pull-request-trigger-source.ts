@@ -266,20 +266,23 @@ const conflictStartOf = (seen: ConflictStarts, item: string, firstSeenAtMillis: 
   return seen.get(item) ?? now;
 };
 
+const conflictObservation =
+  (item: string, mergeableState: string | null, firstSeenAtMillis: number, now: number) =>
+  (seen: ConflictStarts) => {
+    const recomputing = mergeableState === null || mergeableState === "unknown";
+    if (recomputing) return [null, seen] as const;
+    const conflicts = baseDivergenceOf(mergeableState) === "conflict";
+    const startedAtMillis = conflicts ? conflictStartOf(seen, item, firstSeenAtMillis, now) : null;
+    return [startedAtMillis, new Map(seen).set(item, startedAtMillis)] as const;
+  };
+
 const observeConflict = (
   starts: Ref.Ref<ConflictStarts>,
   item: string,
   mergeableState: string | null,
   firstSeenAtMillis: number,
   now: number,
-) =>
-  Ref.modify(starts, (seen) => {
-    const recomputing = mergeableState === null || mergeableState === "unknown";
-    if (recomputing) return [null, seen] as const;
-    const conflicts = baseDivergenceOf(mergeableState) === "conflict";
-    const startedAtMillis = conflicts ? conflictStartOf(seen, item, firstSeenAtMillis, now) : null;
-    return [startedAtMillis, new Map(seen).set(item, startedAtMillis)] as const;
-  });
+) => Ref.modify(starts, conflictObservation(item, mergeableState, firstSeenAtMillis, now));
 
 const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(function* (
   client: GitHubClientService,
@@ -338,7 +341,7 @@ const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(
         ]
       : []),
   ];
-  const occurrenceEvents = selected.flatMap((subscription): ReadonlyArray<TriggerEvent> => {
+  const occurrenceEventsOf = (subscription: TriggerSubscription): ReadonlyArray<TriggerEvent> => {
     const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);
     if (subscription.entry === reviewCommentKey) {
       return feedback
@@ -383,7 +386,8 @@ const eventsForPull = Effect.fn("GitHubPullRequestTriggerSource.eventsForPull")(
             subject,
           }) satisfies TriggerEvent,
       );
-  });
+  };
+  const occurrenceEvents = selected.flatMap(occurrenceEventsOf);
   const events = [...conditionEvents, ...occurrenceEvents];
   if (events.length === 0) return events;
   const [files, logs] = yield* Effect.all(
