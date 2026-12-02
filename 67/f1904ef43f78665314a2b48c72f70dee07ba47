@@ -1,0 +1,56 @@
+configs/lint/areas/d-05.ts
+  h_46518a29d4dd91 1-33
+oxlint.config.ts
+  h_46518a29d4dd91 18,181
+packages/engine/src/clock-source.ts
+  h_46518a29d4dd91 114,140-165,168,306,317-319
+packages/engine/src/context-assembler.ts
+  h_46518a29d4dd91 5,87-90,127-131,135,138,302,352
+packages/engine/src/control-store-boot.ts
+  h_46518a29d4dd91 240
+packages/engine/src/control-store.ts
+  h_46518a29d4dd91 27,408,428
+packages/engine/src/coordination-control-store.ts
+  h_46518a29d4dd91 17,126,128,136,162,192,213,246,262
+packages/engine/src/coordination.ts
+  h_46518a29d4dd91 155-166,237-242,377
+packages/engine/src/event-publisher.test.ts
+  h_46518a29d4dd91 108
+packages/engine/src/external-harness-runtime.test.ts
+  h_46518a29d4dd91 12,15,291-293,335-338,407
+packages/engine/src/external-harness-runtime.ts
+  h_46518a29d4dd91 256,264,266,351
+packages/engine/src/harness-readiness.ts
+  h_46518a29d4dd91 32-37
+packages/engine/src/harness.ts
+  h_46518a29d4dd91 143-147,416-420
+packages/engine/src/interrupt-store.ts
+  h_46518a29d4dd91 25,35,49-51
+packages/engine/src/issue-tracker-router.test.ts
+  h_46518a29d4dd91 29
+packages/engine/src/model-catalog.test.ts
+  h_46518a29d4dd91 8,140
+packages/engine/src/operation-result.ts
+  h_46518a29d4dd91 6,36-38,47-52,58,110-113,116
+packages/engine/src/plugin.test.ts
+  h_46518a29d4dd91 6,18,376-385
+packages/engine/src/plugin.ts
+  h_46518a29d4dd91 61,63,212-215
+packages/engine/src/provider-bridge.ts
+  h_46518a29d4dd91 10,15-20,26-27,36
+packages/engine/src/provider-trigger-source.ts
+  h_46518a29d4dd91 116,162-164,260-261
+packages/engine/src/read-model.ts
+  h_46518a29d4dd91 51-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "67f1904ef43f78665314a2b48c72f70dee07ba47",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
