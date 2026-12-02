@@ -1,0 +1,19 @@
+packages/engine/src/start-over.test.ts
+  s_30511ec92f456d::t_0edce88c9357cc 1,15,19-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "25880a6111d9c86cb3335945250799a6c42a242e",
+  "prompts": {},
+  "sessions": {
+    "s_30511ec92f456d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a01b9b15c94166022",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
