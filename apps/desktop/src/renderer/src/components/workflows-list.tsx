@@ -1,4 +1,4 @@
-import { type WorkflowDocument, WorkflowWorkspaceSelection } from "@cogwork/contracts";
+import { type WorkflowDocument, type WorkflowRecord, WorkflowWorkspaceSelection } from "@cogwork/contracts";
 import { Alert, AlertDescription, AlertTitle } from "@cogwork/ui/components/alert";
 import { Badge } from "@cogwork/ui/components/badge";
 import { Button } from "@cogwork/ui/components/button";
@@ -41,15 +41,9 @@ const stopCardActivation = (event: { preventDefault: () => void; stopPropagation
   event.stopPropagation();
 };
 
-const fileDrag = (event: { readonly dataTransfer: DataTransfer | null }) => {
-  const transfer = event.dataTransfer;
-  if (!transfer) return null;
-  // The file list stays empty until drop. "Files" is how the drag announces itself before then.
-  for (const type of transfer.types) {
-    if (type === "Files") return transfer;
-  }
-  return transfer.files.length > 0 ? transfer : null;
-};
+// The file list stays empty until drop. "Files" is how the drag announces itself before then.
+const carriesFiles = (transfer: DataTransfer | null): transfer is DataTransfer =>
+  transfer !== null && (transfer.types.includes("Files") || transfer.files.length > 0);
 
 const downloadWorkflow = (workflow: WorkflowDocument) => {
   const url = URL.createObjectURL(
@@ -65,9 +59,13 @@ const downloadWorkflow = (workflow: WorkflowDocument) => {
 };
 
 function WorkflowRow({ id }: { readonly id: string }) {
-  const { state, actions } = useWorkflowSession();
+  const { state } = useWorkflowSession();
   const workflow = state.workflows.find((candidate) => candidate.id === id);
-  if (!workflow) return null;
+  return workflow ? <WorkflowCard workflow={workflow} /> : null;
+}
+
+function WorkflowCard({ workflow }: { readonly workflow: WorkflowRecord }) {
+  const { actions } = useWorkflowSession();
   const incomplete = workflow.diagnostics.filter(
     ({ class: diagnosticClass }) => diagnosticClass === "incomplete",
   );
@@ -154,14 +152,12 @@ const useCreateAndOpen = () => {
   const { actions } = useWorkflowSession();
   const navigate = useNavigate();
   return (document: WorkflowDocument) =>
-    Effect.runPromise(
-      Effect.gen(function* () {
-        const workflow = yield* Effect.promise(() => actions.create(document));
-        yield* Effect.promise(() =>
-          navigate({ to: "/workflows/$workflowId", params: { workflowId: workflow.id } }),
-        );
-      }),
-    );
+    Effect.gen(function* () {
+      const workflow = yield* Effect.promise(() => actions.create(document));
+      yield* Effect.promise(() =>
+        navigate({ to: "/workflows/$workflowId", params: { workflowId: workflow.id } }),
+      );
+    }).pipe(Effect.runPromise);
 };
 
 function TemplateCards() {
@@ -241,21 +237,19 @@ export function WorkflowsList() {
   const [importFailure, setImportFailure] = useState<string | null>(null);
   const [fileOver, setFileOver] = useState(false);
   const importFile = (file: File) =>
-    Effect.runPromise(
-      Effect.gen(function* () {
-        const text = yield* Effect.promise(() => file.text());
-        const imported = yield* importWorkflow(text).pipe(Effect.result);
-        if (Result.isFailure(imported)) {
-          setImportFailure(imported.failure.message);
-          return;
-        }
-        setImportFailure(null);
-        const workflow = yield* Effect.promise(() => actions.create(imported.success));
-        yield* Effect.promise(() =>
-          navigate({ to: "/workflows/$workflowId/review", params: { workflowId: workflow.id } }),
-        );
-      }),
-    );
+    Effect.gen(function* () {
+      const text = yield* Effect.promise(() => file.text());
+      const imported = yield* importWorkflow(text).pipe(Effect.result);
+      if (Result.isFailure(imported)) {
+        setImportFailure(imported.failure.message);
+        return;
+      }
+      setImportFailure(null);
+      const workflow = yield* Effect.promise(() => actions.create(imported.success));
+      yield* Effect.promise(() =>
+        navigate({ to: "/workflows/$workflowId/review", params: { workflowId: workflow.id } }),
+      );
+    }).pipe(Effect.runPromise);
   const onImportFile = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.currentTarget.files?.[0];
     event.currentTarget.value = "";
@@ -266,25 +260,25 @@ export function WorkflowsList() {
   const watchImportDrop = (node: HTMLDivElement | null) => {
     if (!node) return;
     const onDragEnter = (event: DragEvent) => {
-      if (!fileDrag(event)) return;
+      if (!carriesFiles(event.dataTransfer)) return;
       event.preventDefault();
       setFileOver(true);
     };
     const onDragOver = (event: DragEvent) => {
-      const transfer = fileDrag(event);
-      if (!transfer) return;
+      const transfer = event.dataTransfer;
+      if (!carriesFiles(transfer)) return;
       event.preventDefault();
       transfer.dropEffect = "copy";
     };
     const onDragLeave = (event: DragEvent) => {
-      if (!fileDrag(event)) return;
+      if (!carriesFiles(event.dataTransfer)) return;
       const next = event.relatedTarget;
       if (next instanceof Node && node.contains(next)) return;
       setFileOver(false);
     };
     const onDrop = (event: DragEvent) => {
-      const transfer = fileDrag(event);
-      if (!transfer) return;
+      const transfer = event.dataTransfer;
+      if (!carriesFiles(transfer)) return;
       event.preventDefault();
       setFileOver(false);
       const file = transfer.files[0];

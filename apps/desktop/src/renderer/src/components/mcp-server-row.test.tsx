@@ -30,14 +30,19 @@ function render(id: string) {
   return renderContribution(required(id));
 }
 
+interface ButtonDepthScan {
+  readonly depth: number;
+  readonly deepest: number;
+}
+
+function scanButtonToken(state: ButtonDepthScan, token: RegExpMatchArray): ButtonDepthScan {
+  const depth = state.depth + (token[0] === "</button>" ? -1 : 1);
+  return { depth, deepest: Math.max(state.deepest, depth) };
+}
+
 function buttonDepth(markup: string) {
-  return [...markup.matchAll(/<button\b|<\/button>/g)].reduce(
-    (state, token) => {
-      const depth = state.depth + (token[0] === "</button>" ? -1 : 1);
-      return { depth, deepest: Math.max(state.deepest, depth) };
-    },
-    { depth: 0, deepest: 0 },
-  ).deepest;
+  return [...markup.matchAll(/<button\b|<\/button>/g)].reduce(scanButtonToken, { depth: 0, deepest: 0 })
+    .deepest;
 }
 
 describe("McpServerRow", () => {
@@ -61,8 +66,9 @@ describe("McpServerRow", () => {
   });
 
   it("renders a disabled disconnected server as off without error status", () => {
+    const linear = required("plugin:linear/mcp/linear");
     const contribution = {
-      ...required("plugin:linear/mcp/linear"),
+      ...linear,
       readiness: McpReadiness["not-ready"]({ reason: "Connection needed" }),
       rows: [{ scope: { kind: "settings-profile" }, value: false, source: "Control store" }],
     } satisfies Contribution;

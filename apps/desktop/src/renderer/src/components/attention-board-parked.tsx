@@ -144,11 +144,9 @@ function ParkedProvider({ item, children }: { item: ParkedItem; children: ReactN
   const draft = drafts[item.id] ?? emptyDraft;
   const digest = item.reason.tag === "awaiting-approval" ? item.reason.digest : "";
   const send = (command: () => Promise<boolean>) =>
-    Effect.runPromise(
-      Effect.gen(function* () {
-        if (yield* Effect.promise(command)) discard(item.id);
-      }),
-    );
+    Effect.gen(function* () {
+      if (yield* Effect.promise(command)) discard(item.id);
+    }).pipe(Effect.runPromise);
   return (
     <ParkedContext
       value={{
@@ -178,9 +176,8 @@ function StepInputs({ step }: { step: PlanStep }) {
   const editable = draft.mode === "edit" && isRunnable(step);
   return (
     <FieldGroup>
-      {step.inputs.map((input, index) => {
-        const isLead = index === 0;
-        return editable ? (
+      {step.inputs.map((input, index) =>
+        editable ? (
           <Field key={input.id}>
             <Textarea
               aria-label={input.label}
@@ -193,14 +190,14 @@ function StepInputs({ step }: { step: PlanStep }) {
             key={input.id}
             className={cn(
               "text-sm whitespace-pre-wrap",
-              isLead && "text-foreground",
-              !isLead && "text-muted-foreground",
+              index === 0 && "text-foreground",
+              index !== 0 && "text-muted-foreground",
             )}
           >
             {inputText(draft.edits, input)}
           </p>
-        );
-      })}
+        ),
+      )}
     </FieldGroup>
   );
 }
@@ -250,32 +247,38 @@ function StepDetail({ step }: { step: PlanStep }) {
 
 const hasStepDetail = (step: PlanStep) => step.inputs.length > 0 || failureNote(step) !== null;
 
+function PlanStepRow({ step }: { step: PlanStep }) {
+  const {
+    state: { draft },
+  } = useParked();
+  return hasStepDetail(step) ? (
+    <TraceCollapsible
+      key={`${step.id}:${draft.mode}`}
+      defaultOpen={draft.mode === "edit" || step.state === "failed"}
+    >
+      <TraceCollapsibleTrigger>
+        <StepLine step={step} />
+      </TraceCollapsibleTrigger>
+      <TraceCollapsibleContent>
+        <StepDetail step={step} />
+      </TraceCollapsibleContent>
+    </TraceCollapsible>
+  ) : (
+    <StepLine step={step} />
+  );
+}
+
 function ParkedPlan() {
   const {
-    state: { item, draft },
+    state: { item },
   } = useParked();
-  if (item.plan.length === 0) return null;
-  return (
+  return item.plan.length > 0 ? (
     <Trace>
-      {item.plan.map((step) =>
-        hasStepDetail(step) ? (
-          <TraceCollapsible
-            key={`${step.id}:${draft.mode}`}
-            defaultOpen={draft.mode === "edit" || step.state === "failed"}
-          >
-            <TraceCollapsibleTrigger>
-              <StepLine step={step} />
-            </TraceCollapsibleTrigger>
-            <TraceCollapsibleContent>
-              <StepDetail step={step} />
-            </TraceCollapsibleContent>
-          </TraceCollapsible>
-        ) : (
-          <StepLine key={step.id} step={step} />
-        ),
-      )}
+      {item.plan.map((step) => (
+        <PlanStepRow key={step.id} step={step} />
+      ))}
     </Trace>
-  );
+  ) : null;
 }
 
 function NoteCommand({
@@ -508,14 +511,12 @@ function ParkedCommands() {
     state: { item },
   } = useParked();
   const entry = commandPanels.find(({ command }) => item.commands.includes(command));
-  if (!entry) return null;
-  return <entry.Panel />;
+  return entry ? <entry.Panel /> : null;
 }
 
 function LineageTrace({ item }: { item: ParkedItem }) {
   const [root] = item.lineage;
-  if (!root) return null;
-  return (
+  return root ? (
     <TraceCollapsible>
       <TraceCollapsibleTrigger>
         <TraceLine>
@@ -547,22 +548,20 @@ function LineageTrace({ item }: { item: ParkedItem }) {
         </Trace>
       </TraceCollapsibleContent>
     </TraceCollapsible>
-  );
+  ) : null;
 }
 
 function ExhaustedFailure({ item }: { item: ParkedItem }) {
-  if (item.reason.tag !== "exhausted") return null;
-  return <FailureText text={item.reason.failure} />;
+  return item.reason.tag === "exhausted" ? <FailureText text={item.reason.failure} /> : null;
 }
 
 function WorktreeBlockedLocation({ item }: { item: ParkedItem }) {
   const lines = item.reason.tag === "worktree-blocked" ? worktreeBlockedLines(item.reason) : [];
-  if (lines.length === 0) return null;
-  return (
+  return lines.length > 0 ? (
     <CodeBlock size="sm">
       <CodeBlockContent wrap>{lines.join("\n")}</CodeBlockContent>
     </CodeBlock>
-  );
+  ) : null;
 }
 
 export function ParkedCard({ item }: { item: ParkedItem }) {

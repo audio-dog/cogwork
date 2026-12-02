@@ -145,26 +145,37 @@ const useListings = (listValues: ListValues) => {
 
 type Listings = ReturnType<typeof useListings>;
 
-function ValuesState({
-  values,
-}: {
-  readonly values: {
-    readonly loading: boolean;
-    readonly failed: boolean;
-    readonly values: ReadonlyArray<CatalogValue>;
-  };
-}) {
-  if (values.loading) {
-    return (
+interface ListedValues {
+  readonly loading: boolean;
+  readonly failed: boolean;
+  readonly values: ReadonlyArray<CatalogValue>;
+}
+
+const valuesNotices: ReadonlyArray<{
+  readonly applies: (values: ListedValues) => boolean;
+  readonly notice: ReactNode;
+}> = [
+  {
+    applies: (values) => values.loading,
+    notice: (
       <DropdownMenuLabel className="flex items-center gap-2">
         <Spinner />
         Loading
       </DropdownMenuLabel>
-    );
-  }
-  if (values.failed) return <DropdownMenuLabel>Could not load options</DropdownMenuLabel>;
-  if (values.values.length === 0) return <DropdownMenuLabel>No options</DropdownMenuLabel>;
-  return null;
+    ),
+  },
+  {
+    applies: (values) => values.failed,
+    notice: <DropdownMenuLabel>Could not load options</DropdownMenuLabel>,
+  },
+  {
+    applies: (values) => values.values.length === 0,
+    notice: <DropdownMenuLabel>No options</DropdownMenuLabel>,
+  },
+];
+
+function ValuesState({ values }: { readonly values: ListedValues }) {
+  return valuesNotices.find(({ applies }) => applies(values))?.notice ?? null;
 }
 
 interface CatalogMenuValue {
@@ -383,8 +394,7 @@ function SearchResult({ entry, needle }: { readonly entry: WorkflowCatalogEntry;
   const values = parameter?.source === "fixed" ? fixedValues(parameter) : [];
   const haystack = `${appName(appOf(entry))} ${entry.name}`.toLowerCase();
   if (!parameter || values.length === 0) {
-    if (!haystack.includes(needle)) return null;
-    return <EntryItem entry={entry} />;
+    return haystack.includes(needle) ? <EntryItem entry={entry} /> : null;
   }
   return values
     .filter(({ label }) => `${haystack} ${label.toLowerCase()}`.includes(needle))

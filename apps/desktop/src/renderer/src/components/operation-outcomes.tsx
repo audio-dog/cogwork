@@ -40,16 +40,18 @@ import { ProblemMark, problemsAt, problemTargetId } from "./workflow-problems";
 
 const namesQuestions = (operation: WorkflowOperation) => operation.questions.length > 1;
 
+function conditionPart(question: WorkflowQuestion, when: Answers) {
+  const answer = when.find((candidate) => candidate.question === question.id);
+  if (!answer) return [];
+  const choice = question.choices.find(({ id }) => id === answer.choice);
+  return [{ questionId: question.id, choice: choice?.name ?? answer.choice }];
+}
+
 function ConditionBadges({ when }: { readonly when: Answers }) {
   const {
     state: { operation },
   } = useOperationOutcomes();
-  const parts = operation.questions.flatMap((question) => {
-    const answer = when.find((candidate) => candidate.question === question.id);
-    if (!answer) return [];
-    const choice = question.choices.find(({ id }) => id === answer.choice);
-    return [{ questionId: question.id, choice: choice?.name ?? answer.choice }];
-  });
+  const parts = operation.questions.flatMap((question) => conditionPart(question, when));
   if (parts.length === 0) {
     return (
       <Badge variant="outline" className="font-normal">
@@ -265,18 +267,64 @@ function Combinations() {
   );
 }
 
-function CombinationLevel({ prefix, after }: { readonly prefix: Answers; readonly after: number }) {
+function useAddRoute() {
   const {
     state: { operation },
   } = useOperationOutcomes();
   const { actions } = useWorkingCopy();
-  const last = operation.questions.length - 1;
-  const atTop = prefix.length === 0;
-  const canJoin = (index: number) => index > after && !(atTop && index === last);
-  const addRoute = (when: Answers) => {
+  return (when: Answers) => {
     if (transitionAt(operation, when)) return;
     actions.edit([WorkflowEditInput.AddTransition({ operation: operation.id, when })]);
   };
+}
+
+function FinalRouteChoice({ when, name }: { readonly when: Answers; readonly name: string }) {
+  const addRoute = useAddRoute();
+  return (
+    <DropdownMenuItem label={name} className="font-mono text-xs" onClick={() => addRoute(when)}>
+      {name}
+    </DropdownMenuItem>
+  );
+}
+
+function NestedRouteChoice({
+  when,
+  name,
+  after,
+}: {
+  readonly when: Answers;
+  readonly name: string;
+  readonly after: number;
+}) {
+  const addRoute = useAddRoute();
+  const atTop = when.length === 1;
+  return (
+    <DropdownMenuSub>
+      <DropdownMenuSubTrigger label={name} className="font-mono text-xs">
+        {name}
+      </DropdownMenuSubTrigger>
+      <DropdownMenuSubContent className="min-w-48">
+        {atTop ? null : (
+          <>
+            <DropdownMenuGroup>
+              <DropdownMenuItem onClick={() => addRoute(when)}>This combination</DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+          </>
+        )}
+        <CombinationLevel prefix={when} after={after} />
+      </DropdownMenuSubContent>
+    </DropdownMenuSub>
+  );
+}
+
+function CombinationLevel({ prefix, after }: { readonly prefix: Answers; readonly after: number }) {
+  const {
+    state: { operation },
+  } = useOperationOutcomes();
+  const last = operation.questions.length - 1;
+  const atTop = prefix.length === 0;
+  const canJoin = (index: number) => index > after && !(atTop && index === last);
   const candidates = operation.questions
     .map((question, index) => ({ question, index }))
     .filter(({ index }) => canJoin(index));
@@ -284,39 +332,22 @@ function CombinationLevel({ prefix, after }: { readonly prefix: Answers; readonl
     <DropdownMenuGroup key={question.id}>
       {at > 0 ? <DropdownMenuSeparator /> : null}
       <DropdownMenuLabel className="font-mono">{question.id}</DropdownMenuLabel>
-      {question.choices.map((choice) => {
-        const when = [...prefix, { question: question.id, choice: choice.id }];
-        if (index === last) {
-          return (
-            <DropdownMenuItem
-              key={choice.id}
-              label={choice.name}
-              className="font-mono text-xs"
-              onClick={() => addRoute(when)}
-            >
-              {choice.name}
-            </DropdownMenuItem>
-          );
-        }
-        return (
-          <DropdownMenuSub key={choice.id}>
-            <DropdownMenuSubTrigger label={choice.name} className="font-mono text-xs">
-              {choice.name}
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent className="min-w-48">
-              {atTop ? null : (
-                <>
-                  <DropdownMenuGroup>
-                    <DropdownMenuItem onClick={() => addRoute(when)}>This combination</DropdownMenuItem>
-                  </DropdownMenuGroup>
-                  <DropdownMenuSeparator />
-                </>
-              )}
-              <CombinationLevel prefix={when} after={index} />
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-        );
-      })}
+      {question.choices.map((choice) =>
+        index === last ? (
+          <FinalRouteChoice
+            key={choice.id}
+            name={choice.name}
+            when={[...prefix, { question: question.id, choice: choice.id }]}
+          />
+        ) : (
+          <NestedRouteChoice
+            key={choice.id}
+            name={choice.name}
+            when={[...prefix, { question: question.id, choice: choice.id }]}
+            after={index}
+          />
+        ),
+      )}
     </DropdownMenuGroup>
   ));
 }

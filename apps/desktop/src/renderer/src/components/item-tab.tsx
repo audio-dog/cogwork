@@ -255,13 +255,12 @@ function CancelParkButton() {
     actions: { cancel: submitCancel },
     meta: { cancel },
   } = useItemTab();
-  if (!descriptor.running) return null;
-  return (
+  return descriptor.running ? (
     <Button size="sm" variant="outline" disabled={cancel.pending} onClick={submitCancel}>
       {cancel.pending ? <Spinner data-icon="inline-start" /> : <RiStopCircleLine data-icon="inline-start" />}
       Cancel &amp; park
     </Button>
-  );
+  ) : null;
 }
 
 function ActionBar() {
@@ -271,8 +270,7 @@ function ActionBar() {
   } = useItemTab();
   const trackerItem = trackerItemOfKey(item.id);
   const hasActions = descriptor.running || trackerItem !== null;
-  if (!hasActions) return null;
-  return (
+  return hasActions ? (
     <div className="flex flex-col gap-1.5">
       <div className="flex flex-wrap items-center gap-2">
         <CancelParkButton />
@@ -280,7 +278,7 @@ function ActionBar() {
       </div>
       {cancel.error && <span className="text-xs text-destructive">{cancel.error}</span>}
     </div>
-  );
+  ) : null;
 }
 
 function RunningAffordance({ run }: { run: RunSummary }) {
@@ -313,12 +311,11 @@ function QueueState() {
   const {
     state: { queueState },
   } = useItemTab();
-  if (queueState === null) return null;
-  return (
+  return queueState !== null ? (
     <Section title="Queue state">
       <p className="text-xs">{queueState}</p>
     </Section>
-  );
+  ) : null;
 }
 
 function PullRequestSummary({ pr }: { pr: PrSummary }) {
@@ -334,10 +331,49 @@ function PullRequestSummary({ pr }: { pr: PrSummary }) {
   );
 }
 
+function PreviousAttempt({ attempt }: { readonly attempt: RunSummary }) {
+  const {
+    meta: { now, operationName },
+  } = useItemTab();
+  const tone = attemptTone[attempt.status];
+  return (
+    <li className="flex flex-col gap-0.5 text-xs">
+      <div className="flex items-center gap-2">
+        <span
+          className={cn(
+            "font-medium",
+            tone === "succeeded" && "text-success",
+            tone === "failed" && "text-destructive",
+            tone === "abandoned" && "text-muted-foreground",
+          )}
+        >
+          {runStatusLabel[attempt.status]}
+        </span>
+        <span className="text-muted-foreground">{operationName(attempt)}</span>
+        <span aria-hidden className="text-muted-foreground">
+          ·
+        </span>
+        <span className="text-muted-foreground">
+          {relativeTime(attempt.endedAtMillis ?? attempt.startedAtMillis, now)}
+        </span>
+      </div>
+      <Collapsible>
+        <CollapsibleTrigger className="w-fit cursor-pointer text-muted-foreground hover:text-foreground">
+          Show transcript
+        </CollapsibleTrigger>
+        <CollapsibleContent className="mt-2 flex h-96 flex-col rounded-md border">
+          <RunTranscript.Provider run={attempt}>
+            <RunTranscript.Conversation />
+          </RunTranscript.Provider>
+        </CollapsibleContent>
+      </Collapsible>
+    </li>
+  );
+}
+
 function PreviousAttempts() {
   const {
     state: { attempts },
-    meta: { now, operationName },
   } = useItemTab();
   if (attempts.length === 0) {
     return (
@@ -355,42 +391,9 @@ function PreviousAttempts() {
         </CollapsibleTrigger>
         <CollapsibleContent>
           <ul className="mt-2 flex flex-col gap-2">
-            {attempts.map((attempt) => {
-              const tone = attemptTone[attempt.status];
-              return (
-                <li key={attempt.id} className="flex flex-col gap-0.5 text-xs">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={cn(
-                        "font-medium",
-                        tone === "succeeded" && "text-success",
-                        tone === "failed" && "text-destructive",
-                        tone === "abandoned" && "text-muted-foreground",
-                      )}
-                    >
-                      {runStatusLabel[attempt.status]}
-                    </span>
-                    <span className="text-muted-foreground">{operationName(attempt)}</span>
-                    <span aria-hidden className="text-muted-foreground">
-                      ·
-                    </span>
-                    <span className="text-muted-foreground">
-                      {relativeTime(attempt.endedAtMillis ?? attempt.startedAtMillis, now)}
-                    </span>
-                  </div>
-                  <Collapsible>
-                    <CollapsibleTrigger className="w-fit cursor-pointer text-muted-foreground hover:text-foreground">
-                      Show transcript
-                    </CollapsibleTrigger>
-                    <CollapsibleContent className="mt-2 flex h-96 flex-col rounded-md border">
-                      <RunTranscript.Provider run={attempt}>
-                        <RunTranscript.Conversation />
-                      </RunTranscript.Provider>
-                    </CollapsibleContent>
-                  </Collapsible>
-                </li>
-              );
-            })}
+            {attempts.map((attempt) => (
+              <PreviousAttempt key={attempt.id} attempt={attempt} />
+            ))}
           </ul>
         </CollapsibleContent>
       </Collapsible>

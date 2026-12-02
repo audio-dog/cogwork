@@ -52,6 +52,11 @@ const selectionOf = (picked: number, total: number): Selection => {
   return picked === total ? "all" : "some";
 };
 
+const workspaceSelection = (workspaceId: Workspace["id"], places: readonly string[]) => {
+  const keys = workspaceScopeKinds.map((scopeKind) => scopeKey({ kind: scopeKind, workspaceId }));
+  return selectionOf(keys.filter((key) => places.includes(key)).length, keys.length);
+};
+
 /**
  * `PopoverTrigger` hosts this through `render`, which injects the ref, the click handler and the
  * ARIA wiring as props. They have to reach the native button or the menu never opens, so this
@@ -205,24 +210,18 @@ export function CustomizePlaceMenu({ kind }: { kind: ContributionKind }) {
             />
 
             <span className="px-2 pt-3 pb-1 text-xs text-muted-foreground">Workspaces</span>
-            {workspaces.map((entry) => {
-              const keys = workspaceScopeKinds.map((scopeKind) =>
-                scopeKey({ kind: scopeKind, workspaceId: entry.id }),
-              );
-              const picked = keys.filter((key) => places.includes(key)).length;
-              return (
-                <NavRow
-                  key={entry.id}
-                  title={entry.name}
-                  // How many contributions live here, matching the User row above. Selection is the
-                  // badge's tone, never its number.
-                  count={placeAxis.countInWorkspace(entry.id, kind)}
-                  selection={selectionOf(picked, keys.length)}
-                  active={Highlight.$is("workspace")(highlight) && highlight.id === entry.id}
-                  onHighlight={() => setHighlight(Highlight.workspace({ id: entry.id }))}
-                />
-              );
-            })}
+            {workspaces.map((entry) => (
+              <NavRow
+                key={entry.id}
+                title={entry.name}
+                // How many contributions live here, matching the User row above. Selection is the
+                // badge's tone, never its number.
+                count={placeAxis.countInWorkspace(entry.id, kind)}
+                selection={workspaceSelection(entry.id, places)}
+                active={Highlight.$is("workspace")(highlight) && highlight.id === entry.id}
+                onHighlight={() => setHighlight(Highlight.workspace({ id: entry.id }))}
+              />
+            ))}
           </div>
 
           <Separator orientation="vertical" />
@@ -238,18 +237,15 @@ export function CustomizePlaceMenu({ kind }: { kind: ContributionKind }) {
             </div>
             <Separator />
             <div className="flex flex-col gap-0.5 pt-1">
-              {shown.map((place) => {
-                const key = scopeKey(place);
-                return (
-                  <PlaceRow
-                    key={key}
-                    place={place}
-                    count={placeAxis.countAt(place, kind)}
-                    checked={places.includes(key)}
-                    onToggle={() => togglePlace(key)}
-                  />
-                );
-              })}
+              {shown.map((place) => (
+                <PlaceRow
+                  key={scopeKey(place)}
+                  place={place}
+                  count={placeAxis.countAt(place, kind)}
+                  checked={places.includes(scopeKey(place))}
+                  onToggle={() => togglePlace(scopeKey(place))}
+                />
+              ))}
             </div>
           </div>
         </div>
