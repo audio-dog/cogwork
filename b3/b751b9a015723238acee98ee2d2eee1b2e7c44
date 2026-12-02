@@ -1,0 +1,31 @@
+docs/agent-patterns/effect-service-layers.md
+  s_6bdb4e1d35f36b::t_3d7afa30655a7b 12-14
+packages/engine/src/connection.ts
+  s_6bdb4e1d35f36b::t_3f333552641396 45-46,49-52,55-56,62-63,65-68
+packages/engine/src/control-store-convergence.test.ts
+  s_6bdb4e1d35f36b::t_e84ec8f9e81ce3 1,15-16,32,34
+packages/engine/src/control-store-fail-closed.test.ts
+  s_6bdb4e1d35f36b::t_96eb1163dd7ca0 1,12-13,24,26
+packages/engine/src/control-store-fixtures.ts
+  s_6bdb4e1d35f36b::t_4851066bd0939c 3-5,15,35,77-85,94,99-102
+packages/engine/src/control-store-locking.test.ts
+  s_6bdb4e1d35f36b::t_8573cf05948cf6 1,24-25,65,67
+packages/engine/src/control-store-rename-shaped.test.ts
+  s_6bdb4e1d35f36b::t_07d298dfeeaeb0 10,52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b3b751b9a015723238acee98ee2d2eee1b2e7c44",
+  "prompts": {},
+  "sessions": {
+    "s_6bdb4e1d35f36b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6c8482f2-0784-471f-849c-9db8edc14ec0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
