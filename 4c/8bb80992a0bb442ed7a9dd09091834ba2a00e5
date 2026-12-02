@@ -1,0 +1,65 @@
+packages/engine/src/mcp-server-verify.test.ts
+  s_09c0c3909440a7::t_c6622cf2651872 20,22-23,25-29,34,36-38,40
+packages/engine/src/run-preparation.test.ts
+  s_c3297349fa29ac::t_fc685fe421eac3 286-311,314,322,324,330,332,338,340,346,348-349,352-356,363-368,370,376-377,382
+packages/engine/src/tool-gate-fixtures.ts
+  s_09c0c3909440a7::t_a47ba9e083fcd4 27,67-68,72-73,77,116-121
+packages/engine/GLOSSARY-runs.md
+  s_4a6656be3612dd::t_36fac4b9944772 54
+packages/engine/src/connection-verify.ts
+  s_4a6656be3612dd::t_c60324dee316a7 12,51-54
+packages/engine/src/mcp-server-verify.ts
+  s_091732e3988b51::t_05e8442043e208 2,18,33-36,49-64,76-80
+packages/engine/src/run-preparation.ts
+  s_67c619b4d05c22::t_c42e72e5f1cd06 223
+packages/engine/src/tool-gate.ts
+  s_4a6656be3612dd::t_236df5500e5235 95-96,101-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4c8bb80992a0bb442ed7a9dd09091834ba2a00e5",
+  "prompts": {},
+  "sessions": {
+    "s_091732e3988b51": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b4ff02f9-729d-4265-bd7f-3ac75427b836",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_09c0c3909440a7": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "fcad175d-0cb7-474a-a105-cd81a0fc7cdf",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4a6656be3612dd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "39360e70-dd61-402a-9357-9e06ddb29140",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_67c619b4d05c22": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "acd2a5c6-4e9b-46e6-9b30-06fe38245186",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c3297349fa29ac": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "591f993b-7d38-4fad-b8bf-e52fc9a14ebd",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
