@@ -1,0 +1,29 @@
+apps/desktop/src/renderer/src/features/connections-view.ts
+  s_84d1073610132f::t_00f91d0c9da06a 50-51
+apps/desktop/src/renderer/src/components/connections-surface.test.tsx
+  s_86f890046ba607::t_6863c95baa4489 71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c6dd18ea7cf46f834d74733358684f689077a495",
+  "prompts": {},
+  "sessions": {
+    "s_84d1073610132f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "a15e0034-217d-4a4d-97a7-48dc64fbc1f7",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_86f890046ba607": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "85b5c4f9-dfa4-4e93-af82-6340f099f2ad",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
