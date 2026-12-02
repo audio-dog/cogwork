@@ -1,0 +1,51 @@
+packages/engine/src/slack-write.test.ts
+  s_6bdb4e1d35f36b::t_f9ea7cd42c7c46 28-34,49-50,125-127,130-131,140-166,170,172-173,202,209-210,274,295-296
+configs/lint/areas/e-28.ts
+  s_2fe10c9ba8dbcb::t_66932c77706b7b 3-4,6-15
+packages/engine/src/session-store.test.ts
+  s_79a91de5c87801::t_ff1ed8dbcce209 157-159
+packages/engine/src/slack-source.test.ts
+  s_79a91de5c87801::t_ca9db579302b14 170,172
+packages/engine/src/sqlite-schema.ts
+  s_6f95db7883fa24::t_f7a72dbbb34f26 72-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f337ab25d630e9a5c81b7e01a80651cb79f80545",
+  "prompts": {},
+  "sessions": {
+    "s_2fe10c9ba8dbcb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "91fdc743-d85d-49ef-8f49-7b5188dbe538",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6bdb4e1d35f36b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6c8482f2-0784-471f-849c-9db8edc14ec0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6f95db7883fa24": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38e9f8d7-dfb4-479e-bcde-3fc71b2fde10",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_79a91de5c87801": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bd7a7611-f38e-4d88-9b6c-2b43eafd9871",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
