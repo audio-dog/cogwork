@@ -175,34 +175,43 @@ const stepStates = {
   failed: "failed",
 } satisfies Record<"pending" | "executing" | "completed" | "failed", StepState>;
 
+type WorkflowPlanStep = NonNullable<WorkflowPark["plan"]>["steps"][number];
+
+const planStep = (park: WorkflowPark, catalog: WorkflowCatalog) => (step: WorkflowPlanStep) => {
+  const entry = catalog.entries.find(({ key }) => key === step.entry);
+  const failedReason = ParkReasonSchema.guards.WriteFailed(park.reason) ? park.reason.error : null;
+  const issueArtifact = Schema.is(WorkflowActionArtifact)(step.artifact) ? step.artifact : null;
+  return {
+    id: `${step.position}:${step.entry}`,
+    app: catalogIcon(entry?.system ?? null),
+    action: entry?.name ?? titleCase(step.entry.slice(step.entry.indexOf(".") + 1)),
+    target: targetLabel(step.target),
+    parameters: step.parameters.map(({ value }) => value),
+    inputs: Object.entries(step.inputs).map(([id, input]) => ({
+      id,
+      label: titleCase(id),
+      text: agentInputText(input),
+    })),
+    state: stepStates[step.status],
+    note: step.status === "failed" ? failedReason : (issueArtifact?.issue ?? null),
+  } satisfies PlanStep;
+};
+
 const planSteps = (park: WorkflowPark, catalog: WorkflowCatalog) => {
   const hiddenEntries = new Set(["cogwork.wait-for-approval", "cogwork.hand-to-me"]);
   return (park.plan?.steps ?? [])
     .filter(({ entry }) => !hiddenEntries.has(entry))
-    .map((step) => {
-      const entry = catalog.entries.find(({ key }) => key === step.entry);
-      const failedReason = ParkReasonSchema.guards.WriteFailed(park.reason) ? park.reason.error : null;
-      const issueArtifact = Schema.is(WorkflowActionArtifact)(step.artifact) ? step.artifact : null;
-      return {
-        id: `${step.position}:${step.entry}`,
-        app: catalogIcon(entry?.system ?? null),
-        action: entry?.name ?? titleCase(step.entry.slice(step.entry.indexOf(".") + 1)),
-        target: targetLabel(step.target),
-        parameters: step.parameters.map(({ value }) => value),
-        inputs: Object.entries(step.inputs).map(([id, input]) => ({
-          id,
-          label: titleCase(id),
-          text: agentInputText(input),
-        })),
-        state: stepStates[step.status],
-        note: step.status === "failed" ? failedReason : (issueArtifact?.issue ?? null),
-      } satisfies PlanStep;
-    });
+    .map(planStep(park, catalog));
 };
+
+interface AnswerSet {
+  readonly answers: Readonly<Record<string, string>>;
+  readonly labels: string[];
+}
 
 const answerSets = (park: WorkflowPark, workflows: ReadonlyArray<WorkflowRecord>) => {
   const questions = operationOf(park, workflows)?.questions ?? [];
-  return questions.reduce<ReadonlyArray<{ answers: Readonly<Record<string, string>>; labels: string[] }>>(
+  return questions.reduce<ReadonlyArray<AnswerSet>>(
     (sets, question) =>
       sets.flatMap((set) =>
         question.choices.map((choice) => ({
@@ -221,7 +230,7 @@ const choicesFor = (
 ) => {
   const operation = operationOf(park, workflows);
   if (!operation) return [];
-  return answerSets(park, workflows).map(({ answers, labels }) => {
+  const choiceOf = ({ answers, labels }: AnswerSet) => {
     const entries = new Set(
       matchWorkflowTransitions(operation, answers).flatMap(({ actions }) =>
         actions.map(({ entry }) => entry),
@@ -241,7 +250,8 @@ const choicesFor = (
       answers,
       inputs,
     };
-  });
+  };
+  return answerSets(park, workflows).map(choiceOf);
 };
 
 const reasonOf = (
@@ -332,8 +342,8 @@ const notificationRecord = (notification: WorkflowNotification, workflows: Reado
   } satisfies NotificationRecord;
 };
 
-const skippedRecords = (attention: WorkflowAttention, workflows: ReadonlyArray<WorkflowRecord>) =>
-  attention.skipped.flatMap((group) => {
+const skippedGroupRecords =
+  (workflows: ReadonlyArray<WorkflowRecord>) => (group: WorkflowAttention["skipped"][number]) => {
     const workflow = workflows.find(({ id }) => id === group.workflow);
     const ref = workflowRef(group.workflow, workflow?.publishedRevision ?? 0, workflows);
     return [
@@ -356,11 +366,15 @@ const skippedRecords = (attention: WorkflowAttention, workflows: ReadonlyArray<W
         atMillis: record.atMillis,
       })),
     ];
-  });
+  };
+
+const skippedRecords = (attention: WorkflowAttention, workflows: ReadonlyArray<WorkflowRecord>) =>
+  attention.skipped.flatMap(skippedGroupRecords(workflows));
 
 const failureMessage = <E,>(error: E) => (error instanceof Error ? error.message : String(error));
 
-const noteField = (note: string) => (note.trim() ? { note } : {});
+const withNote = <Input extends object>(input: Input, note: string) =>
+  note.trim() ? { ...input, note } : input;
 
 export function AttentionClientProvider({
   snapshot,
@@ -391,7 +405,7 @@ export function AttentionClientProvider({
   const execute = <A,>(request: () => Promise<A>) =>
     Effect.runPromise(
       Effect.tryPromise({ try: request, catch: failureMessage }).pipe(
-        Effect.andThen(
+        Effect.andThen(() =>
           Effect.try({
             try: () => {
               setFailure(null);
@@ -409,10 +423,10 @@ export function AttentionClientProvider({
         }),
       ),
     );
-  const currentAttempt = (item: ParkedItem) => {
-    if (item.attempt) return item.attempt;
+  const withCurrentAttempt = (item: ParkedItem, run: (attempt: RunId) => Promise<boolean>) => {
+    if (item.attempt) return run(item.attempt);
     setFailure("This parked item has no current attempt");
-    return null;
+    return Promise.resolve(false);
   };
   const parked = snapshot.attention.parks.map((park) =>
     parkedItem(park, snapshot.workflows, snapshot.catalog),
@@ -432,25 +446,19 @@ export function AttentionClientProvider({
         notificationFailure,
       }}
       actions={{
-        approve: ({ item, digest, edits }) => {
-          const attempt = currentAttempt(item);
-          return attempt
-            ? execute(() => client.approve({ item: item.ref, attempt, digest, edits }))
-            : Promise.resolve(false);
-        },
-        reject: ({ item, note }) => {
-          const attempt = currentAttempt(item);
-          return attempt
-            ? execute(() => client.reject({ item: item.ref, attempt, ...noteField(note) }))
-            : Promise.resolve(false);
-        },
-        handBack: ({ item, note }) => execute(() => client.handBack({ item: item.ref, ...noteField(note) })),
-        chooseAnswer: ({ item, choice, inputs }) => {
-          const attempt = currentAttempt(item);
-          return attempt
-            ? execute(() => client.chooseAnswer({ item: item.ref, attempt, answers: choice.answers, inputs }))
-            : Promise.resolve(false);
-        },
+        approve: ({ item, digest, edits }) =>
+          withCurrentAttempt(item, (attempt) =>
+            execute(() => client.approve({ item: item.ref, attempt, digest, edits })),
+          ),
+        reject: ({ item, note }) =>
+          withCurrentAttempt(item, (attempt) =>
+            execute(() => client.reject(withNote({ item: item.ref, attempt }, note))),
+          ),
+        handBack: ({ item, note }) => execute(() => client.handBack(withNote({ item: item.ref }, note))),
+        chooseAnswer: ({ item, choice, inputs }) =>
+          withCurrentAttempt(item, (attempt) =>
+            execute(() => client.chooseAnswer({ item: item.ref, attempt, answers: choice.answers, inputs })),
+          ),
         dismiss: (notification) => execute(() => client.dismiss({ id: notification.id })),
         openItem: onOpenItem,
         setFocus: onFocusChange,
