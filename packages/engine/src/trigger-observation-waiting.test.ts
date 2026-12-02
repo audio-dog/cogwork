@@ -1,4 +1,4 @@
-import { keyOf, type WorkflowCatalogKey } from "@cogwork/contracts";
+import { keyOf, type SchedulerQueue, type WorkflowCatalogKey } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { TestClock } from "effect/testing";
@@ -71,5 +71,40 @@ describe("TriggerObservation queue", () => {
         ["blocked by #1050, #1051"],
       );
     }).pipe(Effect.scoped),
+  );
+
+  it.effect(
+    "shows a Run Plan rejection as the Waiting reason and keeps offering the item to the scheduler",
+    () =>
+      Effect.gen(function* () {
+        const { observation, unblock } = yield* observeBlockedIssue();
+        yield* unblock;
+        const [admission] = yield* observation.eligible;
+        if (admission === undefined) return assert.fail("the unblocked item is not eligible");
+        const queueRow = ({ queued, waiting }: SchedulerQueue) => ({
+          queued: queued.map(({ workItem }) => String(workItem)),
+          waiting: waiting.map(({ workItem, reason }) => [String(workItem), reason]),
+        });
+
+        yield* observation.recordRejection(admission, "No MCP server that reads notion is ready");
+        const rejected = {
+          ...queueRow(yield* observation.queue),
+          offered: (yield* observation.eligible).length,
+        };
+        yield* observation.clearRejection(admission);
+        const cleared = queueRow(yield* observation.queue);
+
+        assert.deepStrictEqual(
+          { rejected, cleared },
+          {
+            rejected: {
+              queued: [],
+              waiting: [[keyOf(selectedEvent.key), "No MCP server that reads notion is ready"]],
+              offered: 1,
+            },
+            cleared: { queued: [keyOf(selectedEvent.key)], waiting: [] },
+          },
+        );
+      }).pipe(Effect.scoped),
   );
 });

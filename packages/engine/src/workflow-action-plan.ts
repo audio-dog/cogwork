@@ -208,30 +208,46 @@ export const buildWorkflowActionPlan = Effect.fn("WorkflowActionPlan.build")(fun
   return WorkflowActionPlan.make(Struct.assign(pending, { digest }));
 });
 
-const targetWorkspace = (step: WorkflowActionPlanStep) => {
-  const target = step.target;
-  if (!WorkflowActionTarget.isAnyOf(["CurrentIssue", "ExistingIssue", "NewIssue"])(target)) return null;
-  const app = actionEntryFor(step.entry)?.row.system;
-  const matchesApp = app === target.app && target.issueTracker.type === target.app;
-  if (!matchesApp) return null;
-  return {
-    config: { id: target.workspace, issueTracker: target.issueTracker },
-    repository: target.repository ?? undefined,
-  };
-};
+const isIssueTarget = WorkflowActionTarget.isAnyOf(["CurrentIssue", "ExistingIssue", "NewIssue"]);
+
+const isPullRequestTarget = WorkflowActionTarget.isAnyOf([
+  "NewPullRequest",
+  "CurrentPullRequest",
+  "NamedPullRequest",
+]);
+
+const targetWorkspace = (step: WorkflowActionPlanStep) =>
+  Option.liftPredicate(step.target, isIssueTarget).pipe(
+    Option.filter(
+      (target) =>
+        actionEntryFor(step.entry)?.row.system === target.app && target.issueTracker.type === target.app,
+    ),
+    Option.map((target) => ({
+      config: { id: target.workspace, issueTracker: target.issueTracker },
+      repository: target.repository ?? undefined,
+    })),
+    Option.getOrNull,
+  );
+
+const workspaceApp = ({ config }: RegisteredWorkspace) =>
+  config.sourceControl?.type ?? config.issueTracker.type;
+
+const sourceWorkspaceFor = (
+  target: { readonly workspace: string; readonly app: string },
+  workspaces: ReadonlyArray<RegisteredWorkspace>,
+) =>
+  Option.fromUndefinedOr(workspaces.find(({ config }) => config.id === target.workspace)).pipe(
+    Option.filter((workspace) => workspaceApp(workspace) === target.app),
+  );
 
 const sourceTargetWorkspace = (
   step: WorkflowActionPlanStep,
   workspaces: ReadonlyArray<RegisteredWorkspace>,
-) => {
-  const target = step.target;
-  if (!WorkflowActionTarget.isAnyOf(["NewPullRequest", "CurrentPullRequest", "NamedPullRequest"])(target)) {
-    return null;
-  }
-  const workspace = workspaces.find(({ config }) => config.id === target.workspace);
-  const app = workspace?.config.sourceControl?.type ?? workspace?.config.issueTracker.type;
-  return app === target.app ? (workspace ?? null) : null;
-};
+) =>
+  Option.liftPredicate(step.target, isPullRequestTarget).pipe(
+    Option.flatMap((target) => sourceWorkspaceFor(target, workspaces)),
+    Option.getOrNull,
+  );
 
 const replaceStep = (
   plan: WorkflowActionPlan,

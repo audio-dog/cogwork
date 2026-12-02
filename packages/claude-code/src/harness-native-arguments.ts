@@ -40,26 +40,13 @@ const sandboxNetwork = (request: ExternalHarnessRuntime.ExternalHarnessResolvedR
     : { allowedDomains, allowMachLookup: goTlsMachServices };
 };
 
-// The person's claude.ai connectors. Claude Code loads them only under host authentication, so a BYOK
-// Run has none of these tools. Each rule names one read tool: a server-wide rule such as
-// `mcp__claude_ai_Notion` would also allow the connector's write tools in a `read-only` Run.
-const claudeAiConnectorReadTools = [
-  "mcp__claude_ai_Notion__notion-fetch",
-  "mcp__claude_ai_Notion__notion-search",
-  "mcp__claude_ai_Magic_Patterns__legacy_get_editor_id_from_url",
-  "mcp__claude_ai_Magic_Patterns__legacy_get_artifact",
-  "mcp__claude_ai_Magic_Patterns__legacy_read_artifact_files",
-  "mcp__claude_ai_Magic_Patterns__read_magic_patterns_design",
-  "mcp__claude_ai_Magic_Patterns__read_magic_patterns_design_files",
-];
-
 const nativeSettings = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) =>
   inlineJson({
     // `attribution: false` needs Claude Code 2.1.281; an earlier version rejects it and drops every
     // setting in this argument, the sandbox included.
     attribution: { commit: "", pr: "", sessionUrl: false },
     permissions: {
-      allow: [...claudeAiConnectorReadTools, ...request.mcp.map(({ name }) => `mcp__${name}`)],
+      allow: request.mcp.map(({ name }) => `mcp__${name}`),
       deny: (request.access.policy.commands?.deny ?? []).map((rule) => `Bash(${rule})`),
     },
     sandbox: {
@@ -82,6 +69,7 @@ export const claudeExecutableFor = (
     ...(effort ? ["--effort", effort] : []),
     "--settings",
     nativeSettings(request),
+    "--strict-mcp-config",
     ...(mcpConfig ? ["--mcp-config", mcpConfig] : []),
   ].join(" ");
 };

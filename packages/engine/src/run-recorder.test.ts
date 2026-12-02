@@ -11,6 +11,7 @@ import {
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
 import * as Logger from "effect/Logger";
 import * as Option from "effect/Option";
@@ -111,17 +112,12 @@ describe("RunRecorder", () => {
 
         assert.strictEqual(appended.length, events.length);
         assert.strictEqual(activities.length, events.length);
-        events.forEach((event, index) => {
-          const appendedEvent = appended[index];
-          const activity = activities[index];
-          assert.isDefined(appendedEvent);
-          assert.isDefined(activity);
-          if (!appendedEvent || !activity) return;
-          assert.deepStrictEqual(
-            activity,
+        assert.deepStrictEqual(
+          activities,
+          Arr.zipWith(appended, events, (appendedEvent, event) =>
             activityOf(record, appendedEvent.seq, appendedEvent.atMillis, event),
-          );
-        });
+          ),
+        );
       }),
     );
 
@@ -200,7 +196,9 @@ describe("RunRecorder", () => {
         const recorder = yield* RunRecorder;
         yield* recorder.record(record, sessionEvent("parent-native", "claude-code"));
         const carried = yield* recorder.record(record, {
-          ...sessionEvent("child-native", "claude-code"),
+          type: "CUSTOM",
+          name: "claude-code.session-id",
+          value: { sessionId: "child-native" },
           subagentRunId: "child-1",
         });
 

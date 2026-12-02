@@ -399,6 +399,7 @@ const Capture = Schema.Struct({
   githubToken: Schema.NullOr(Schema.String),
   ghToken: Schema.NullOr(Schema.String),
   claudeConfigDir: Schema.NullOr(Schema.String),
+  claudeAiMcpServers: Schema.NullOr(Schema.String),
   mcpToolTimeout: Schema.NullOr(Schema.String),
   mcpToolIdleTimeout: Schema.NullOr(Schema.String),
   windowsEnvironment: Schema.Struct({

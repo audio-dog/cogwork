@@ -25,12 +25,13 @@ import type { Credential } from "./credential-store";
 import type { SlackMessage, SlackSession } from "./slack-client";
 import { make } from "./slack-write";
 
-const slackConnection = Connection.make({
-  id: connectionIdOf("slack", "T123"),
-  system: "slack",
-  account: "T123",
-  status: "established",
-});
+const slackConnection = () =>
+  Connection.make({
+    id: connectionIdOf("slack", "T123"),
+    system: "slack",
+    account: "T123",
+    status: "established",
+  });
 const session: SlackSession = {
   team: "T123",
   user: "U123",
@@ -45,8 +46,8 @@ const messageTarget = (channel: string, ts: string, threadTs: string) =>
   });
 const connections: ConnectionStoreService = {
   overview: Effect.die("unused"),
-  find: () => Effect.succeed(slackConnection),
-  findSystem: () => Effect.succeed(slackConnection),
+  find: () => Effect.succeed(slackConnection()),
+  findSystem: () => Effect.succeed(slackConnection()),
   bearer: () =>
     Effect.succeed({
       source: "stored-oauth",
@@ -121,15 +122,13 @@ const slackClient = (state: Ref.Ref<SlackState>) => ({
     lookup: { readonly threadTs: string | null; readonly writeKey: string },
   ) =>
     Ref.get(state).pipe(
-      Effect.map((current) => {
-        const messages = lookup.threadTs ? current.replies : current.history;
-        return (
-          messages.find(
+      Effect.map(
+        (current) =>
+          (lookup.threadTs ? current.replies : current.history).find(
             ({ metadata }) =>
               metadata?.eventType === "cogwork_write" && metadata.writeKey === lookup.writeKey,
-          ) ?? null
-        );
-      }),
+          ) ?? null,
+      ),
     ),
 });
 
@@ -138,38 +137,40 @@ describe("Slack write port", () => {
     Effect.gen(function* () {
       const state = yield* Ref.make<SlackState>({ history: [], replies: [] });
       const posts = yield* Ref.make<ReadonlyArray<typeof PostBody.Type>>([]);
-      const http = HttpClient.make((request, url) => {
+      const recordPost = (request: HttpClientRequest.HttpClientRequest, body: typeof PostBody.Type) => {
+        const ts = body.thread_ts ? "902.000" : "901.000";
+        const posted: SlackMessage = {
+          channel: body.channel,
+          ts,
+          threadTs: body.thread_ts ?? null,
+          text: body.text,
+          user: session.user,
+          appId: "A0CD4UYHKPX",
+          metadata: {
+            eventType: body.metadata.event_type,
+            writeKey: body.metadata.event_payload.write_key,
+          },
+          reactions: [],
+        };
+        return Ref.update(posts, (current) => [...current, body]).pipe(
+          Effect.andThen(
+            Ref.update(state, (current) =>
+              body.thread_ts
+                ? { ...current, replies: [...current.replies, posted] }
+                : { ...current, history: [...current.history, posted] },
+            ),
+          ),
+          Effect.map(() => response(request, { ok: true, channel: body.channel, ts })),
+        );
+      };
+      const postMessage = (request: HttpClientRequest.HttpClientRequest, url: URL) => {
         assert.strictEqual(url.pathname, "/api/chat.postMessage");
         return decodePostBody(requestText(request)).pipe(
           Effect.orDie,
-          Effect.flatMap((body) => {
-            const ts = body.thread_ts ? "902.000" : "901.000";
-            const posted: SlackMessage = {
-              channel: body.channel,
-              ts,
-              threadTs: body.thread_ts ?? null,
-              text: body.text,
-              user: session.user,
-              appId: "A0CD4UYHKPX",
-              metadata: {
-                eventType: body.metadata.event_type,
-                writeKey: body.metadata.event_payload.write_key,
-              },
-              reactions: [],
-            };
-            return Ref.update(posts, (current) => [...current, body]).pipe(
-              Effect.andThen(
-                Ref.update(state, (current) =>
-                  body.thread_ts
-                    ? { ...current, replies: [...current.replies, posted] }
-                    : { ...current, history: [...current.history, posted] },
-                ),
-              ),
-              Effect.map(() => response(request, { ok: true, channel: body.channel, ts })),
-            );
-          }),
+          Effect.flatMap((body) => recordPost(request, body)),
         );
-      });
+      };
+      const http = HttpClient.make(postMessage);
       const slack = make(slackClient(state), http, connections);
       const item = messageTarget("C123", "900.000", "900.000");
 
@@ -198,14 +199,15 @@ describe("Slack write port", () => {
     Effect.gen(function* () {
       const state = yield* Ref.make<SlackState>({ history: [], replies: [] });
       const reactions = yield* Ref.make<ReadonlyArray<typeof ReactionBody.Type>>([]);
-      const http = HttpClient.make((request, url) => {
+      const addReaction = (request: HttpClientRequest.HttpClientRequest, url: URL) => {
         assert.strictEqual(url.pathname, "/api/reactions.add");
         return decodeReactionBody(requestText(request)).pipe(
           Effect.orDie,
           Effect.flatMap((body) => Ref.update(reactions, (current) => [...current, body])),
           Effect.map(() => response(request, { ok: false, error: "already_reacted" })),
         );
-      });
+      };
+      const http = HttpClient.make(addReaction);
       const slack = make(slackClient(state), http, connections);
 
       const result = yield* Effect.exit(
@@ -269,7 +271,7 @@ describe("Slack write port", () => {
     Effect.gen(function* () {
       const state = yield* Ref.make<SlackState>({ history: [], replies: [] });
       const drafts = yield* Ref.make<ReadonlyArray<typeof DraftBody.Type>>([]);
-      const http = HttpClient.make((request, url) => {
+      const sendDraft = (request: HttpClientRequest.HttpClientRequest, url: URL) => {
         assert.strictEqual(url.toString(), "https://mcp.slack.com/mcp");
         return decodeDraftBody(requestText(request)).pipe(
           Effect.tap((body) => Ref.update(drafts, (current) => [...current, body])),
@@ -290,7 +292,8 @@ describe("Slack write port", () => {
             ),
           ),
         );
-      });
+      };
+      const http = HttpClient.make(sendDraft);
       const slack = make(slackClient(state), http, connections);
 
       const result = yield* Effect.exit(

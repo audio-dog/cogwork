@@ -215,15 +215,9 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
                       network: { allowedDomains: [] },
                     });
                     assert.include(settings.permissions.deny, "Bash(*rm*-rf /*)");
-                    assert.deepStrictEqual(settings.permissions.allow, [
-                      "mcp__claude_ai_Notion__notion-fetch",
-                      "mcp__claude_ai_Notion__notion-search",
-                      "mcp__claude_ai_Magic_Patterns__legacy_get_editor_id_from_url",
-                      "mcp__claude_ai_Magic_Patterns__legacy_get_artifact",
-                      "mcp__claude_ai_Magic_Patterns__legacy_read_artifact_files",
-                      "mcp__claude_ai_Magic_Patterns__read_magic_patterns_design",
-                      "mcp__claude_ai_Magic_Patterns__read_magic_patterns_design_files",
-                    ]);
+                    assert.deepStrictEqual(settings.permissions.allow, []);
+                    assert.include(capture.args, "--strict-mcp-config");
+                    assert.strictEqual(capture.claudeAiMcpServers, "false");
                     assert.deepStrictEqual(settings.attribution, { commit: "", pr: "", sessionUrl: false });
                     assert.strictEqual(capture.settingSources, "");
                     assert.strictEqual(

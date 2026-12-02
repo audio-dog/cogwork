@@ -4,6 +4,7 @@ import { PrincipalId, TrimmedNonEmptyString } from "./base-schemas";
 import { ConnectionId, ConnectionSystem } from "./connection";
 import { FileContributionKind, PluginContributionAuthority } from "./contribution";
 import { ProvenanceStamp } from "./provenance";
+import { ResourceSystem } from "./resource-reference";
 
 export const PluginId = TrimmedNonEmptyString;
 export type PluginId = typeof PluginId.Type;
@@ -26,6 +27,7 @@ export const PluginMcpServer = Schema.Struct({
   endpoint: TrimmedNonEmptyString,
   secretEnv: Schema.NullOr(TrimmedNonEmptyString),
   tools: PluginMcpServerTools,
+  reads: Schema.Array(ResourceSystem),
   credentialAvailable: Schema.Boolean,
   connectionId: Schema.optionalKey(ConnectionId),
 });
