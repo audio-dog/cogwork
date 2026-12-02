@@ -4,6 +4,7 @@ import { shekohexCoreRules } from "../oxlint/shekohex.ts";
 
 export default {
   files: [
+    "packages/engine/src/workflow-run-cancel.ts",
     "packages/engine/src/workflow-run-coding-template.test.ts",
     "packages/engine/src/workflow-run-documents-fixtures.ts",
     "packages/engine/src/workflow-run-fan-out.test.ts",
