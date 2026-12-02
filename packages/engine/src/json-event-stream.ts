@@ -20,6 +20,21 @@ interface BodyAccumulator {
 
 const failure = (message: string) => new JsonEventStreamError({ message });
 
+const appendWithinLimit =
+  (label: string, byteLimit: number) => (accumulator: BodyAccumulator, chunk: Uint8Array) => {
+    const size = accumulator.size + chunk.byteLength;
+    return size > byteLimit
+      ? Effect.fail(failure(`${label} exceeded the size limit`))
+      : Effect.succeed({ chunks: [...accumulator.chunks, chunk], size });
+  };
+
+const countWithinLimit = (label: string, byteLimit: number) => (size: number, chunk: Uint8Array) => {
+  const nextSize = size + chunk.byteLength;
+  return nextSize > byteLimit
+    ? Effect.fail(failure(`${label} exceeded the size limit`))
+    : Effect.succeed([nextSize, [chunk]] as const);
+};
+
 const readLimitedText = (
   response: HttpClientResponse.HttpClientResponse,
   label: string,
@@ -31,12 +46,7 @@ const readLimitedText = (
   return response.stream.pipe(
     Stream.runFoldEffect(
       (): BodyAccumulator => ({ chunks: [], size: 0 }),
-      (accumulator, chunk) => {
-        const size = accumulator.size + chunk.byteLength;
-        return size > byteLimit
-          ? Effect.fail(failure(`${label} exceeded the size limit`))
-          : Effect.succeed({ chunks: [...accumulator.chunks, chunk], size });
-      },
+      appendWithinLimit(label, byteLimit),
     ),
     Effect.map(({ chunks }) => Buffer.concat(chunks.map((chunk) => Buffer.from(chunk))).toString("utf8")),
     Effect.mapError((error) =>
@@ -50,17 +60,16 @@ const parseJson = (text: string, label: string) =>
     Effect.mapError(() => failure(`${label} contained invalid JSON`)),
   );
 
+const eventData = (text: string) =>
+  text
+    .split(/\r?\n/)
+    .filter((line) => line.startsWith("data:"))
+    .map((line) => line.slice(5).replace(/^ /, ""))
+    .join("\n");
+
 const readEventText = (response: HttpClientResponse.HttpClientResponse, label: string, byteLimit: number) =>
   response.stream.pipe(
-    Stream.mapAccumEffect(
-      () => 0,
-      (size, chunk) => {
-        const nextSize = size + chunk.byteLength;
-        return nextSize > byteLimit
-          ? Effect.fail(failure(`${label} exceeded the size limit`))
-          : Effect.succeed([nextSize, [chunk]] as const);
-      },
-    ),
+    Stream.mapAccumEffect(() => 0, countWithinLimit(label, byteLimit)),
     Stream.decodeText(),
     Stream.splitLines,
     Stream.takeUntil((line) => line === ""),
@@ -90,14 +99,10 @@ const bodyReaders = new Map<
     "text/event-stream",
     (response, label, byteLimit) =>
       readEventText(response, label, byteLimit).pipe(
-        Effect.flatMap((text) => {
-          const data = text
-            .split(/\r?\n/)
-            .filter((line) => line.startsWith("data:"))
-            .map((line) => line.slice(5).replace(/^ /, ""))
-            .join("\n");
-          return data ? parseJson(data, label) : Effect.fail(failure(`${label} was empty`));
-        }),
+        Effect.map(eventData),
+        Effect.flatMap((data) =>
+          data ? parseJson(data, label) : Effect.fail(failure(`${label} was empty`)),
+        ),
       ),
   ],
 ]);

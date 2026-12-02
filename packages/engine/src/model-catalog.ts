@@ -54,14 +54,16 @@ export class ModelCatalog extends Context.Service<ModelCatalog, ModelCatalogServ
   "@cogwork/engine/model-catalog/ModelCatalog",
 ) {}
 
+const providerModels = (api: CatalogApi, providerId: string): ReadonlyArray<CatalogModel> => {
+  const provider = api[providerId];
+  if (!provider) return [];
+  return Object.values(provider.models)
+    .map((model) => ({ provider: providerId, id: model.id, name: model.name ?? model.id }))
+    .sort((left, right) => left.id.localeCompare(right.id));
+};
+
 const modelsFor = (api: CatalogApi, providerIds: ReadonlyArray<string>) =>
-  providerIds.flatMap((providerId): ReadonlyArray<CatalogModel> => {
-    const provider = api[providerId];
-    if (!provider) return [];
-    return Object.values(provider.models)
-      .map((model) => ({ provider: providerId, id: model.id, name: model.name ?? model.id }))
-      .sort((left, right) => left.id.localeCompare(right.id));
-  });
+  providerIds.flatMap((providerId) => providerModels(api, providerId));
 
 export const makeService = Effect.fn("ModelCatalog.make")(function* (
   source: CatalogSource,

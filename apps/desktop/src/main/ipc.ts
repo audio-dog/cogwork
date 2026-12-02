@@ -10,6 +10,7 @@ import { flow } from "effect/Function";
 import type * as ManagedRuntime from "effect/ManagedRuntime";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
+import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
@@ -211,14 +212,12 @@ const setWindowPreferences = Effect.fn("DesktopIpc.setWindowPreferences")(functi
 // renderer re-subscribes once its frame is back, so dropping the frame here is the correct recovery.
 const safeSend = <Payload>(contents: IpcSender, channel: string, payload: Payload) => {
   if (contents.isDestroyed()) return false;
-  try {
-    contents.send(channel, payload);
-    return true;
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    mainLogger.warn(`Dropped ${channel} to a disposed frame: ${message}`);
-    return false;
-  }
+  const sent = Result.try({
+    try: () => contents.send(channel, payload),
+    catch: (error) => (error instanceof Error ? error.message : String(error)),
+  });
+  if (Result.isFailure(sent)) mainLogger.warn(`Dropped ${channel} to a disposed frame: ${sent.failure}`);
+  return Result.isSuccess(sent);
 };
 
 interface RendererSession {
@@ -307,15 +306,12 @@ export const registerIpc = (deps: IpcDeps) => {
       onClosed: (reason) => safeSend(sender, IpcChannel.rpcClosed, { sessionId, reason }),
     }).pipe(Scope.provide(scope));
     const onDestroyed = () => deps.runtime.runFork(closeSessionScope(scope));
+    const forgetSession = () => {
+      sessions.delete(sender);
+      sender.off("destroyed", onDestroyed);
+    };
     sender.once("destroyed", onDestroyed);
-    yield* Scope.addFinalizer(
-      scope,
-      Effect.sync(() => sender.off("destroyed", onDestroyed)),
-    );
-    yield* Scope.addFinalizer(
-      scope,
-      Effect.sync(() => sessions.delete(sender)),
-    );
+    yield* Scope.addFinalizer(scope, Effect.sync(forgetSession));
     sessions.set(sender, { scope });
     yield* port.connect.pipe(Effect.onError(() => closeSessionScope(scope)));
     // The port never crosses IPC: the renderer contract is `Promise<void>`, and Electron cannot
@@ -327,8 +323,8 @@ export const registerIpc = (deps: IpcDeps) => {
     deps.runtime.runPromise(openSession(event.sender, sessionId)),
   );
   ipcMain.handle(IpcChannel.rpcDisconnect, (event) => deps.runtime.runPromise(closeSession(event.sender)));
-  ipcMain.on(IpcChannel.rpcSend, (event, frame: string) => {
-    const session = sessions.get(event.sender);
+  const sendToDaemon = (sender: IpcSender, frame: string) => {
+    const session = sessions.get(sender);
     if (!session?.port) return;
     deps.runtime.runFork(
       Effect.forkIn(
@@ -339,7 +335,8 @@ export const registerIpc = (deps: IpcDeps) => {
         session.scope,
       ),
     );
-  });
+  };
+  ipcMain.on(IpcChannel.rpcSend, (event, frame: string) => sendToDaemon(event.sender, frame));
   ipcMain.on(IpcChannel.rendererError, (_event, report: RendererErrorReport) => {
     rendererLogger.error(`${report.origin ?? "renderer"}: ${report.message}`, report.stack);
   });

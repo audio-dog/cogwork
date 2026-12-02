@@ -16,13 +16,15 @@ const failingConclusions = new Set(["failure", "timed_out", "cancelled", "startu
 
 export const isFailing = (run: CheckRun) => run.conclusion !== null && failingConclusions.has(run.conclusion);
 
+const supersedes = (run: CheckRun, seen: CheckRun | undefined) =>
+  !seen || run.startedAtMillis >= seen.startedAtMillis;
+
 const latestPerName = (runs: ReadonlyArray<CheckRun>) => [
   ...runs
-    .reduce((byName, run) => {
-      const seen = byName.get(run.name);
-      if (!seen || run.startedAtMillis >= seen.startedAtMillis) byName.set(run.name, run);
-      return byName;
-    }, new Map<string, CheckRun>())
+    .reduce(
+      (byName, run) => (supersedes(run, byName.get(run.name)) ? byName.set(run.name, run) : byName),
+      new Map<string, CheckRun>(),
+    )
     .values(),
 ];
 

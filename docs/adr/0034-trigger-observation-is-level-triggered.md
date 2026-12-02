@@ -2,7 +2,8 @@
 
 ## Status
 
-Accepted
+Accepted. Amended by ADR [0043](./0043-trigger-observation-holds-condition-state-and-writes-only-decisions.md),
+which keeps this decision and replaces how admission and eligibility are built.
 
 ## Context
 

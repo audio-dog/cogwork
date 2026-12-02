@@ -1,0 +1,146 @@
+# 0043 — Trigger observation holds condition state and writes only decisions
+
+- **Status:** accepted
+- **Date:** 2026-12-02
+- **Amends:** ADR [0034](./0034-trigger-observation-is-level-triggered.md)
+
+## Context
+
+ADR 0034 makes Trigger observation level-triggered: one Run for each Workflow and source revision,
+and recovery from the Control store alone. That decision stands. The way it was built does not.
+
+Every poll turned each item that matched a condition into a Trigger event. The events went through
+a stream in batches of 50, and each one was admitted alone, with write transactions, even when
+nothing had changed. The filter result was frozen into the stored admission. A separate Scheduler
+read the store every 5 seconds. On 2026-12-02, issue #1364 waited about 3 minutes after a poll had
+already read it as unblocked. The batches waited a full poll interval each, the newest item came
+last, and the stored filter result changed only when a redelivered event rewrote it. Nothing
+measured the delay, because the admission path recorded no spans.
+
+The maintainer set the target in the technical disposition (**Correct, then fast, in the engine's
+machinery**). When a poll shows work the engine can do, the Run starts within about 5 seconds if a
+concurrency slot is free. The poll interval stays 60 seconds. The time the engine adds, and the
+rate-limit budget each poll uses, must not grow with the number of open items. The design target
+is about 50 Workspaces and about 10,000 open matching items.
+
+The prior art converges on one shape: keep the current level of each object in memory, put only
+keys on a queue that merges duplicates, decide each key from the current level, and write durable
+records only for decisions. The Kubernetes controller pattern is the reference
+([design principles](https://github.com/kubernetes/design-proposals-archive/blob/acc25e14ca83dfda4f66d8cb1f1b491f26e78ffe/architecture/principles.md#L29-L33):
+"Edge-triggered behavior must be just an optimization"; client-go's
+[work queue](https://github.com/kubernetes/client-go/blob/96596e7a999d6a7b10f037ee1eabe384c4dd91a2/util/workqueue/queue.go#L208-L221);
+controller-runtime's
+[`EnqueueRequestsFromMapFunc`](https://github.com/kubernetes-sigs/controller-runtime/blob/1e19b8e06116d06d05dc518c6632817cef14e083/pkg/handler/enqueue_mapped.go#L39-L51)
+for dependent objects). Prow's
+[Tide](https://github.com/kubernetes-sigs/prow/blob/29a357c7396f3ec965f529aba2386a8109f3a5a2/pkg/tide/github.go#L103-L131)
+reads GitHub's level on each sync, OpenAI
+[Symphony](https://github.com/openai/symphony/blob/be10a1b79df723d6d7612b5651c8522704dafb2e/SPEC.md#L735-L752)
+polls a tracker and dispatches from the level, and t3code's `KeyedCoalescingWorker`
+(`.repos/t3code/packages/shared/src/KeyedCoalescingWorker.ts`) is the keyed queue written in
+Effect. This is a **convergence**: independent implementations, no spec between them.
+
+## Decision
+
+**A Trigger source reports two kinds of fact.** For a condition subscription, it reports the
+**Condition state** of each Work item: each condition that holds, with its source revision, and each
+filter with its verdict and reason. It reports a Condition state only when the state differs from
+its own last read. For an occurrence subscription, it emits Trigger events, as before. A source can
+also read one item now, which returns its current Condition state and its Work context prose. The
+source still sees subscriptions, never Workflows, and still writes nothing.
+
+**The budget a poll uses grows with changes, not with items.** Each source chooses how:
+
+- Where the provider supports conditional requests, the source reads the full level on each poll.
+  A GitHub `304` does not count against the primary rate limit
+  ([conditional requests](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api#use-conditional-requests)),
+  so an unchanged page costs nothing.
+- Where it does not, the source reads only what changed since its last read. When an item changes,
+  it also reads the items whose filters depend on it, such as the issues a closed blocker blocked.
+  A rolling full read of a fixed number of pages on each poll is the safety net. At the design
+  target, one full pass takes at most 15 minutes.
+- Filters are level facts in the same reads: GitHub's `issue_dependencies_summary.blocked_by`
+  counts open blockers (observed; the
+  [issue dependencies API](https://docs.github.com/en/rest/issues/issue-dependencies) lists the field
+  without defining it), and Linear's `hasBlockedByRelations` filter runs on the server
+  ([schema](https://github.com/linear/linear/blob/63a5eabc37c5798436cbd002e93a989bbd3a6c2b/packages/sdk/src/schema.graphql#L15162-L15169)).
+  Closing a blocker does not move the blocked issue's GitHub `updated_at` (observed on #1151 and
+  #1102), so a read of changed items alone cannot see it.
+
+There are no batches. A source advances an occurrence cursor only after Trigger observation has
+admitted the events before it. Every polled source keeps the one 60-second poll interval.
+
+**Trigger observation holds the Condition state in memory and decides each Work item from it.** It
+keeps the latest Condition state of every subscribed item, keyed by Work item, and a queue of items
+to decide. A key is on the queue at most once, and one fiber at a time decides it. A key enters the
+queue when its Condition state changes, when a Trigger event names it, when a Workflow's
+subscriptions change, when a Run on it ends, when a retry on it falls due, and when the engine wrote
+to it. An Action plan names the items it writes, and an origin record names the items it creates.
+For those items, the engine reads the item again at once instead of waiting for a poll.
+
+To decide a Work item, Trigger observation pairs its Condition state and its pending Trigger events
+with the active subscriptions and the item's Coordination view. Each pair is ready, waiting (with
+the reason, and when it was last read), done, or not matching. The decision is a pure function of
+those facts.
+
+**Only decisions are written.** Trigger observation writes a source revision the first time it
+sees it, and the engine writes processed and withdrawn admissions, Claims, attempts, and parks, as
+before. A condition match is never written as a pending admission row. Pending rows remain only for
+work that no read can rebuild: occurrences, and work the engine mints, such as hand-offs, fan-out
+children, and pending Action plans. After a restart, the first read of each source rebuilds the
+Condition state, and a processed row still stops a second Run for its revision.
+
+**The Scheduler wakes on change.** It dispatches when ready work changes, when a Run ends, when a
+limit or the pause changes, and when the earliest retry falls due. The 5-second heartbeat is
+removed. The read model publishes on change, behind the coalescing refresh of engine ADR
+[0014](../../packages/engine/docs/adr/0014-mutations-acknowledge-the-write-and-the-snapshot-converges-behind-a-coalescing-refresh.md).
+The order of waiting work does not change.
+
+**One live read before the Claim.** At a Trigger's start Operation, the Workflow runner reads the
+item now before it claims, as today. The result also updates the Condition state. When the item
+fails a filter, it goes back to waiting with the fresh state, and it is not offered again until the
+state changes. The Scheduler's own check before it reserves a slot is removed.
+
+**The latency is measured.** Trigger observation records a span for each decision. Two metrics give
+the time from a Condition state change or a Trigger event to ready, and from ready to the start of a
+Run. A test with the test clock drives one change through 10,000 items and holds the first metric to
+the target.
+
+## Considered Options
+
+- **Keep the event pipeline and remove its costs.** Skip the writes for an unchanged redelivery,
+  add the spans, and wake the Scheduler on admission. Rejected: the redelivery path is still the
+  path for every item on every poll, and the filter result still lives in two places, the stored
+  admission and the provider.
+- **Write a pending row for each new condition revision.** Rejected: the row freezes a filter result
+  that the provider can change without a new revision, which is how #1364 waited. A match that stops
+  holding also needs a withdrawal write. The in-memory state cannot go stale, because a read
+  replaces it.
+- **A periodic full sync on each poll, as Tide does.** Rejected: Tide's latency floor is its sync
+  period, and on a provider without conditional requests a full read on each poll uses a budget that
+  grows with the number of items.
+- **Recover from the tracker alone, as Symphony does.** Rejected: Symphony keeps no durable state,
+  so it gives up one Run for each source revision, and it loses occurrences across a restart.
+- **A durable-execution engine such as Temporal.** Rejected: its SQLite store is
+  [for development and testing only](https://github.com/temporalio/documentation/blob/ce77b8d4ea775e09e3a1c8409c1b99eb9ed523e1/docs/encyclopedia/temporal-service/persistence.mdx),
+  it would be a second coordination system, and it does not sense trackers.
+- **Webhooks now.** Rejected for now: a laptop has no public endpoint, GitHub's forwarding tools are
+  [for testing only](https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/using-the-github-cli-to-forward-webhooks-for-testing),
+  and Linear needs a [public HTTPS URL](https://linear.app/developers/webhooks). Push comes later as a change inside one Trigger source: the source reports a
+  Condition state sooner, and nothing outside it changes.
+
+## Consequences
+
+- The old path is removed, not kept beside the new one: the pending admission row written on each
+  poll, `refreshPending`, the filter verdicts stored on admitted events, the 50-event batches, the
+  5-second Scheduler heartbeat, the Scheduler's `isWaiting` check, and the `changes`, `catalog`, and
+  `refresh` members of `TriggerObservation`, which have no production caller.
+- Views that listed pending condition admissions read Trigger observation's in-memory state.
+  Mission control shows why an item waits and when it was last read. It has no "check now" control.
+- The Work context prose is read once, when the Run is admitted, through the source's read of one
+  item. It is no longer read on every poll. ADR 0030 still holds.
+- Until the first read after a start finishes, condition matches are not visible. That is one read,
+  a few seconds.
+- About 10,000 Condition states fit in a few megabytes of memory.
+- Some provider behaviour is not documented. GitHub does not document `issue_dependencies_summary`,
+  and Linear does not say whether a relation change moves `updatedAt`. Dependent reads cover the
+  documented changes within one poll. The rolling full read bounds the rest.

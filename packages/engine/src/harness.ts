@@ -362,46 +362,51 @@ const validateAuthenticationMode = (runner: HarnessRunner) => {
   return Effect.void;
 };
 
-const readinessFailure = (runner: HarnessRunner, readiness: HarnessReadiness) => {
+const validateReadiness = (runner: HarnessRunner, readiness: HarnessReadiness) => {
   if (readiness.installation.status === "missing") {
-    return new HarnessError({
-      reason: "missing-harness",
-      retryable: false,
-      message: readiness.diagnostics[0] ?? `${runner.name} is not installed on this Runtime Host`,
-    });
+    return Effect.fail(
+      new HarnessError({
+        reason: "missing-harness",
+        retryable: false,
+        message: readiness.diagnostics[0] ?? `${runner.name} is not installed on this Runtime Host`,
+      }),
+    );
   }
   if (readiness.compatibility.status === "incompatible") {
-    return new HarnessError({
-      reason: "incompatible-harness",
-      retryable: false,
-      message: readiness.diagnostics[0] ?? `${runner.name} is incompatible with this Cogwork version`,
-    });
+    return Effect.fail(
+      new HarnessError({
+        reason: "incompatible-harness",
+        retryable: false,
+        message: readiness.diagnostics[0] ?? `${runner.name} is incompatible with this Cogwork version`,
+      }),
+    );
   }
   if (readiness.authentication.mode !== runner.authentication.mode) {
-    return new HarnessError({
-      reason: "credential",
-      retryable: false,
-      message: `harness runner ${runner.name} did not report readiness for its selected ${runner.authentication.mode} authentication binding`,
-    });
+    return Effect.fail(
+      new HarnessError({
+        reason: "credential",
+        retryable: false,
+        message: `harness runner ${runner.name} did not report readiness for its selected ${runner.authentication.mode} authentication binding`,
+      }),
+    );
   }
   if (readiness.authentication.status === "unavailable") {
-    return new HarnessError({
-      reason: "credential",
-      retryable: false,
-      message: readiness.authentication.diagnostic,
-    });
+    return Effect.fail(
+      new HarnessError({
+        reason: "credential",
+        retryable: false,
+        message: readiness.authentication.diagnostic,
+      }),
+    );
   }
-  if (readiness.operational.status !== "unavailable") return null;
-  return new HarnessError({
-    reason: "launch",
-    retryable: readiness.operational.retryable,
-    message: readiness.operational.diagnostic,
-  });
-};
-
-const validateReadiness = (runner: HarnessRunner, readiness: HarnessReadiness) => {
-  const failure = readinessFailure(runner, readiness);
-  return failure ? Effect.fail(failure) : Effect.void;
+  if (readiness.operational.status !== "unavailable") return Effect.void;
+  return Effect.fail(
+    new HarnessError({
+      reason: "launch",
+      retryable: readiness.operational.retryable,
+      message: readiness.operational.diagnostic,
+    }),
+  );
 };
 
 const runnerFor = Effect.fn("Harness.runnerFor")(function* (
@@ -442,12 +447,9 @@ const harnessOutcome = (exit: Exit.Exit<unknown, HarnessError>) => {
 };
 
 const dispatch = (runner: HarnessRunner, request: HarnessRequest) =>
-  Stream.unwrap(
-    Effect.andThen(
-      Effect.logInfo("launched Harness", { harness: runner.name }),
-      Effect.sync(() => runner.run(request)),
-    ),
-  ).pipe(
+  Effect.logInfo("launched Harness", { harness: runner.name }).pipe(
+    Effect.map(() => runner.run(request)),
+    Stream.unwrap,
     Stream.onExit((exit) =>
       Effect.logInfo("exited Harness", { harness: runner.name, outcome: harnessOutcome(exit) }),
     ),

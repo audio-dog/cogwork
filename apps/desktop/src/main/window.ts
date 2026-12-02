@@ -1,5 +1,12 @@
 import { Clock, Config, Effect, Option, Path } from "effect";
-import { app, BrowserWindow, type BrowserWindowConstructorOptions, shell } from "electron";
+import {
+  app,
+  BrowserWindow,
+  type BrowserWindowConstructorOptions,
+  type Event,
+  type HandlerDetails,
+  shell,
+} from "electron";
 import windowStateKeeper from "electron-window-state";
 
 import icon from "../../resources/icon.png?asset";
@@ -72,6 +79,14 @@ const platformWindowOptions = new Map<NodeJS.Platform, BrowserWindowConstructorO
   ["linux", { ...hiddenTitleBar, icon }],
 ]);
 
+const openWebLinkOutsideApp = ({ url }: HandlerDetails) => {
+  // Only hand real web links to the OS — never a file:// or custom-scheme url that shell.openExternal
+  // would launch as a local handler.
+  const protocol = URL.parse(url)?.protocol;
+  if (protocol === "https:" || protocol === "http:") void shell.openExternal(url);
+  return { action: "deny" } as const;
+};
+
 const createMainWindow = (deps: MainWindowDeps, resources: MainWindowResources): BrowserWindow => {
   const windowState = windowStateKeeper({ defaultWidth: 1100, defaultHeight: 760 });
 
@@ -94,26 +109,21 @@ const createMainWindow = (deps: MainWindowDeps, resources: MainWindowResources):
 
   window.on("ready-to-show", () => window.show());
 
-  window.webContents.setWindowOpenHandler((details) => {
-    // Only hand real web links to the OS — never a file:// or custom-scheme url that shell.openExternal
-    // would launch as a local handler.
-    const protocol = URL.parse(details.url)?.protocol;
-    if (protocol === "https:" || protocol === "http:") void shell.openExternal(details.url);
-    return { action: "deny" };
-  });
+  window.webContents.setWindowOpenHandler(openWebLinkOutsideApp);
 
-  window.on("close", (event) => {
+  const hideOrQuitOnClose = (event: Event) => {
     if (deps.shouldQuit()) return;
+    event.preventDefault();
     // Read live on each close so a Settings toggle takes effect without recreating the window.
     if (resources.preferences.get().closeToHide) {
-      event.preventDefault();
       window.hide();
       return;
     }
     // Close-to-hide is off: closing the window quits the app, which stops a spawned engine.
-    event.preventDefault();
     deps.requestQuit();
-  });
+  };
+
+  window.on("close", hideOrQuitOnClose);
 
   loadRenderer(window, resources);
 
