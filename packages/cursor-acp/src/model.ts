@@ -216,19 +216,17 @@ const catalogModel = (base: string, entries: ReadonlyArray<DecomposedCursorModel
     : HarnessManagedCatalogModel.make(fields);
 };
 
-const opaqueEntry = (entry: DecomposedCursorModelEntry) => ({
-  ...entry,
-  base: entry.id,
-  effort: undefined,
-  speed: false,
-  thinking: false,
-  context: false,
-});
-
 const groupCatalogModel = (base: string, variants: ReadonlyArray<DecomposedCursorModelEntry>) => {
   const isRecognizedGroup = variants.length > 1 || variants[0]?.id === base;
   if (isRecognizedGroup) return catalogModel(base, variants);
-  const opaque = variants.map(opaqueEntry);
+  const opaque = variants.map((entry) => ({
+    ...entry,
+    base: entry.id,
+    effort: undefined,
+    speed: false,
+    thinking: false,
+    context: false,
+  }));
   return catalogModel(opaque[0]?.id ?? base, opaque);
 };
 
