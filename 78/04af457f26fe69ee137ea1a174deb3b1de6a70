@@ -1,0 +1,21 @@
+docs/agents/technical-disposition.md
+  s_b3115ce64b2707::t_db803645f6ad90 89
+docs/agents/technical-disposition-failures-and-limits.md
+  s_b3115ce64b2707::t_c645a50ea2bb43 56-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7804af457f26fe69ee137ea1a174deb3b1de6a70",
+  "prompts": {},
+  "sessions": {
+    "s_b3115ce64b2707": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "aeb65128-6eca-447b-88cb-5edc4f39b6f2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
