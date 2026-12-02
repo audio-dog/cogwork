@@ -1,10 +1,4 @@
-import {
-  LineageId,
-  type OperationKey,
-  ParkReason,
-  type ParkRecord,
-  type SourceRevision,
-} from "@cogwork/contracts";
+import { LineageId, ParkReason } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 
 import { CoordinationGate, fold, maxLineageHops } from "./coordination";
@@ -13,13 +7,8 @@ const operationOf = (operation: string) => ({ workflow: "workflow", operation })
 const operation = operationOf("operate");
 const root = LineageId.make("issue:1");
 const lineage = (hop = 0) => ({ root, parent: null, hop });
-const attempt = (
-  outcome: "succeeded" | "failed" | "abandoned",
-  atMillis: number,
-  hop = 0,
-  key: OperationKey = operation,
-) => ({
-  operation: key,
+const attempt = (outcome: "succeeded" | "failed" | "abandoned", atMillis: number, hop = 0) => ({
+  operation,
   outcome,
   atMillis,
   lineage: lineage(hop),
@@ -27,11 +16,7 @@ const attempt = (
 const ledger = (
   attempts: ReadonlyArray<ReturnType<typeof attempt>>,
   handbacks: ReadonlyArray<{ by: string; atMillis: number; note: string | null }> = [],
-  {
-    parks = [],
-    revision = null,
-  }: { readonly parks?: ReadonlyArray<ParkRecord>; readonly revision?: SourceRevision | null } = {},
-) => ({ claim: null, attempts, handbacks, parks, revision });
+) => ({ claim: null, attempts, handbacks, parks: [], revision: null });
 
 describe("coordination fold", () => {
   const counterCases = [
@@ -55,7 +40,7 @@ describe("coordination fold", () => {
       name: "does not count or reset from another Operation",
       attempts: [
         attempt("failed", 1),
-        attempt("succeeded", 2, 0, operationOf("verify")),
+        { operation: operationOf("verify"), outcome: "succeeded", atMillis: 2, lineage: lineage() },
         attempt("failed", 3),
       ],
       handbacks: [],
@@ -162,9 +147,13 @@ describe("coordination fold", () => {
 
   it("delays the failed revision after an earlier revision was processed", () => {
     const view = fold(
-      ledger([attempt("failed", 1)], [], {
+      {
+        claim: null,
+        attempts: [attempt("failed", 1)],
+        handbacks: [],
+        parks: [],
         revision: { observed: "2", processed: { [operation.workflow]: "1" } },
-      }),
+      },
       "cogwork",
       1,
     );
@@ -283,9 +272,13 @@ describe("coordination fold", () => {
   failureParkCases.forEach(({ name, reason, handbacks, otherParks, key, expected }) => {
     it(`reports the failed attempt behind a failure park: ${name}`, () => {
       const view = fold(
-        ledger([attempt("failed", 1), attempt("succeeded", 2), attempt("failed", 3)], handbacks, {
+        {
+          claim: null,
+          attempts: [attempt("failed", 1), attempt("succeeded", 2), attempt("failed", 3)],
+          handbacks,
           parks: [{ reason, operation, atMillis: 4 }, ...otherParks],
-        }),
+          revision: null,
+        },
         "cogwork",
         0,
       );
