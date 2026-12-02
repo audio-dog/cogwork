@@ -1,0 +1,21 @@
+apps/desktop/src/preload/index.ts
+  s_c082eb5d96dbac::t_ea071db88ea43e 71-74
+packages/claude-code/src/harness-fixtures.ts
+  s_c082eb5d96dbac::t_cd8d08c23a22c3 349,368
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "df22d77626769521f11416548ca933e7533c8e3c",
+  "prompts": {},
+  "sessions": {
+    "s_c082eb5d96dbac": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec0ce386-fd34-4e41-8089-5ff9acbb94c4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
