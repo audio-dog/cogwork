@@ -226,16 +226,16 @@ interface TeamAddressing<A> {
   readonly decode: (data: unknown) => Effect.Effect<A | null, IssueTrackerError>;
 }
 
-export interface TeamShape<A> {
+export interface TeamQuery<A> {
   readonly byId: TeamAddressing<A>;
   readonly byKey: TeamAddressing<A>;
 }
 
-const teamShape = <S extends Schema.Top & { readonly DecodingServices: never }>(
+const teamQuery = <S extends Schema.Top & { readonly DecodingServices: never }>(
   node: S,
   selection: string,
   extraArgs = "",
-): TeamShape<S["Type"]> => {
+): TeamQuery<S["Type"]> => {
   const decodeById = Schema.decodeUnknownEffect(Schema.Struct({ team: Schema.NullOr(node) }));
   const decodeByKey = Schema.decodeUnknownEffect(
     Schema.Struct({ teams: Schema.Struct({ nodes: Schema.Array(node) }) }),
@@ -259,15 +259,15 @@ const teamShape = <S extends Schema.Top & { readonly DecodingServices: never }>(
   };
 };
 
-export const metaShape = teamShape(MetaTeamNode, metaSelection);
-export const labelShape = teamShape(LabelTeamNode, labelSelection, ", $label: String!");
-export const issuesShape = teamShape(IssuesTeamNode, issuesSelection(""), issuesArgs);
-export const coordinatedIssuesShape = teamShape(
+export const teamMetaQuery = teamQuery(MetaTeamNode, metaSelection);
+export const teamLabelQuery = teamQuery(LabelTeamNode, labelSelection, ", $label: String!");
+export const teamIssuesQuery = teamQuery(IssuesTeamNode, issuesSelection(""), issuesArgs);
+export const coordinatedTeamIssuesQuery = teamQuery(
   IssuesTeamNode,
   issuesSelection(coordinationFields),
   `${issuesArgs}, $bot: ID!, $ledger: String!, $proposal: String!`,
 );
-export const actionIssueMarkerShape = teamShape(
+export const actionIssueMarkerQuery = teamQuery(
   ActionIssuesTeamNode,
   `
   issues(filter: { description: { contains: $marker } }, first: 1) {

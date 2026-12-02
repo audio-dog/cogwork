@@ -54,17 +54,10 @@ const decodeGraphqlDocument = Schema.decodeUnknownOption(
   Schema.fromJsonString(Schema.Struct({ query: Schema.optionalKey(Schema.String) })),
 );
 
-const documentOf = (init: RequestInit | undefined) => {
-  const body = init?.body;
-  if (typeof body !== "string") return "";
-  return Option.getOrThrow(decodeGraphqlDocument(body)).query ?? "";
-};
+const bodyText = (init: RequestInit | undefined) => new Response(init?.body).text();
 
-const formBodyOf = (init: RequestInit | undefined) => {
-  const body = init?.body;
-  if (typeof body === "string") return body;
-  return body instanceof Uint8Array ? new TextDecoder().decode(body) : "";
-};
+const documentOf = (init: RequestInit | undefined) =>
+  bodyText(init).then((body) => Option.getOrThrow(decodeGraphqlDocument(body)).query ?? "");
 
 const jsonResponse = ({ status = 200, body }: StubResponse) => Response.json(body, { status });
 
@@ -72,10 +65,11 @@ const jsonResponse = ({ status = 200, body }: StubResponse) => Response.json(bod
 // the first test's routing into every later one; the reference has to carry the stub instead.
 const tokenEndpoint = (route: () => StubResponse) => {
   const sent: Array<string> = [];
-  const fetch: typeof globalThis.fetch = (_input, init) => {
-    sent.push(formBodyOf(init));
-    return Promise.resolve(jsonResponse(route()));
-  };
+  const fetch: typeof globalThis.fetch = (_input, init) =>
+    bodyText(init).then((body) => {
+      sent.push(body);
+      return jsonResponse(route());
+    });
   return { fetch, sentBody: () => sent.at(-1) ?? "" };
 };
 
@@ -90,9 +84,9 @@ const withTokenEndpoint =
 const stubLinear = (route: (document: string) => StubResponse) => {
   vi.stubGlobal(
     "fetch",
-    vi.fn((_input: unknown, init?: RequestInit) => {
-      return Promise.resolve(jsonResponse(route(documentOf(init))));
-    }),
+    vi.fn<typeof globalThis.fetch>((_input, init) =>
+      documentOf(init).then((document) => jsonResponse(route(document))),
+    ),
   );
 };
 
@@ -278,11 +272,6 @@ describe("linear oauth helpers", () => {
     verifier: "verifier-1",
   };
 
-  const decodedBytes = (body: BodyInit | null | undefined) =>
-    body instanceof Uint8Array ? new TextDecoder().decode(body) : "";
-  const bodyText = (body: BodyInit | null | undefined) =>
-    typeof body === "string" ? body : decodedBytes(body);
-
   const withFetch =
     (impl: typeof globalThis.fetch) =>
     <A, E, R>(effect: Effect.Effect<A, E, R>) =>
@@ -292,13 +281,12 @@ describe("linear oauth helpers", () => {
     Effect.gen(function* () {
       const calls: Array<{ readonly url: string; readonly body: string }> = [];
       const response = yield* exchangeToken(exchangeParams).pipe(
-        withFetch((input, init) => {
-          calls.push({
-            url: input instanceof Request ? input.url : String(input),
-            body: bodyText(init?.body),
-          });
-          return Promise.resolve(Response.json(tokenBody));
-        }),
+        withFetch((input, init) =>
+          bodyText(init).then((body) => {
+            calls.push({ url: input instanceof Request ? input.url : String(input), body });
+            return Response.json(tokenBody);
+          }),
+        ),
       );
       assert.strictEqual(response.access_token, "linear-access-token");
       assert.strictEqual(calls[0]?.url, "https://api.linear.app/oauth/token");
@@ -373,7 +361,7 @@ describe("linear oauth helpers", () => {
       const signals: Array<AbortSignal> = [];
       vi.stubGlobal(
         "fetch",
-        vi.fn((_input: unknown, init?: RequestInit) => {
+        vi.fn<typeof globalThis.fetch>((_input, init) => {
           if (init?.signal) signals.push(init.signal);
           return Promise.withResolvers<Response>().promise;
         }),
