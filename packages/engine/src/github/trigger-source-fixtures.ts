@@ -201,5 +201,3 @@ export const pullClientLayer = () =>
         },
       ]),
   });
-
-export const targetOf = (event: object) => ("target" in event ? event.target : undefined);

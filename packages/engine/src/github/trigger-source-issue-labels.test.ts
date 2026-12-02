@@ -149,7 +149,7 @@ describe("GitHub Trigger sources", () => {
       const unblocked = { ...labelled, trigger: reviewTrigger, filters: [issueNotBlockedKey] };
       const events = yield* source.observe([labelled, unblocked]).pipe(Stream.take(2), Stream.runCollect);
       const admitted = (selected: TriggerSubscription) =>
-        [...events].filter((event) => matchTriggerEvent([selected], event).length > 0).map(({ key }) => key);
+        [...events].flatMap((event) => (matchTriggerEvent([selected], event).length > 0 ? [event.key] : []));
 
       assert.deepStrictEqual(admitted(labelled), [
         WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
