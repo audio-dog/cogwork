@@ -22,7 +22,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@cogwork/ui/components/sidebar";
-import { useTheme } from "@cogwork/ui/components/theme-provider";
+import { type Theme, useTheme } from "@cogwork/ui/components/theme-provider";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { useAtom } from "@effect/atom-react";
 import {
@@ -168,6 +168,8 @@ function WorkspaceFilter() {
   );
 }
 
+const themes = ["system", "light", "dark"] as const satisfies readonly Theme[];
+
 function UserButton() {
   const { theme, setTheme } = useTheme();
   return (
@@ -186,7 +188,13 @@ function UserButton() {
           Settings
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuRadioGroup value={theme} onValueChange={(value) => setTheme(value as typeof theme)}>
+        <DropdownMenuRadioGroup
+          value={theme}
+          onValueChange={(value) => {
+            const chosen = themes.find((candidate) => candidate === value);
+            if (chosen) setTheme(chosen);
+          }}
+        >
           <DropdownMenuLabel>Theme</DropdownMenuLabel>
           <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
           <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>

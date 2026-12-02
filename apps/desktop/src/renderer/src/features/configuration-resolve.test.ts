@@ -1,14 +1,8 @@
+import { WorkspaceId } from "@cogwork/contracts";
 import { describe, expect, it } from "vitest";
 
 import { cogworkWorkspaceId, contributionById } from "../testing/configuration";
-import {
-  Authority,
-  type Contribution,
-  Diagnostic,
-  enablementScopes,
-  LoadState,
-  type WorkspaceId,
-} from "./configuration-model";
+import { Authority, type Contribution, Diagnostic, enablementScopes, LoadState } from "./configuration-model";
 import {
   definedScope,
   diagnosticsOf,
@@ -53,7 +47,7 @@ describe("resolveEnablement", () => {
   });
 
   it("ignores rows belonging to a workspace that is not in view", () => {
-    const other = { workspaceId: "ws_nothing" as WorkspaceId };
+    const other = { workspaceId: WorkspaceId.make("ws_nothing") };
     const resolved = resolveEnablement(required("plugin:linear/mcp/linear"), other);
     // The overlay row belongs to another workspace, so the profile row wins here.
     expect(resolved.effective).toBe(true);
