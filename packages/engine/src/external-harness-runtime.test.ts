@@ -17,7 +17,7 @@ import * as Predicate from "effect/Predicate";
 import * as Stream from "effect/Stream";
 import * as Struct from "effect/Struct";
 
-import { type ExternalHarnessDescriptor, externalHarnessRunner } from "./external-harness-runtime";
+import { externalHarnessRunner } from "./external-harness-runtime";
 import {
   ControlledAdapter,
   type ControlledOptions,
@@ -243,8 +243,10 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
           const checkout = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-subagent-events-" });
           const secret = "anthropic-test-key-secret";
           const probe = new ControlledProbe();
+          const base = descriptor([], probe);
           const harness = makeHarness(
-            Struct.assign(descriptor([], probe), {
+            {
+              ...base,
               declaredMembers: ["Subagents"],
               makeAdapter: ({ request: resolved }) => {
                 const turn = (options: TextOptions<ControlledOptions>) => {
@@ -255,10 +257,7 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
                 };
                 return new ControlledAdapter((options) => toAsyncIterable(turn(options)), probe);
               },
-            } satisfies Pick<
-              ExternalHarnessDescriptor<ControlledAdapter>,
-              "declaredMembers" | "makeAdapter"
-            >),
+            },
             { authentication: Effect.succeed({ mode: "host", secrets: createSecrets({ KEY: secret }) }) },
           );
 

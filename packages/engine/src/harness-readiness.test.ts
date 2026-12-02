@@ -1,10 +1,4 @@
-import {
-  DaemonEvent,
-  defaultControlStore,
-  HarnessCatalogChoice,
-  HarnessName,
-  HarnessState,
-} from "@cogwork/contracts";
+import { DaemonEvent, HarnessCatalogChoice, HarnessName, HarnessState } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -14,7 +8,7 @@ import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
-import { ControlStore } from "./control-store";
+import { controlStoreLayer } from "./connection-fixtures";
 import * as DaemonEventBus from "./daemon-event-bus";
 import {
   fullHarnessExecution,
@@ -91,14 +85,7 @@ const runner = (probe: ReadinessProbeService): HarnessRunner => ({
   run: () => Stream.empty,
 });
 
-const controlStoreLayer = Layer.mock(ControlStore, {
-  health: "available" as const,
-  seed: defaultControlStore,
-  picture: Effect.sync(() => defaultControlStore),
-  withWrite: <A, E, R>(effect: Effect.Effect<A, E, R>) => effect,
-});
-
-const readinessCacheLayer = () =>
+const testLayer = () =>
   harnessReadinessLayer.pipe(
     Layer.provide(
       Layer.effect(
@@ -146,6 +133,6 @@ describe("HarnessReadinessCache", () => {
       ]);
       assert.strictEqual(credentialEvent.readiness.checkedAtMillis, event.readiness.checkedAtMillis);
       assert.strictEqual(yield* Ref.get(probe.calls), 2);
-    }).pipe(Effect.provide(readinessCacheLayer())),
+    }).pipe(Effect.provide(testLayer())),
   );
 });

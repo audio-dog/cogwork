@@ -103,11 +103,20 @@ export const readyToMergeEvents = (view: ReadyToMergeView) =>
     ),
   );
 
+const removedFromWorkspace = (
+  workspace: WorkspaceId,
+  items: ReadonlyArray<ReadyToMergeItem>,
+  current: ReadonlyArray<ReadyToMergeItem>,
+) => {
+  const kept = new Set(current.map(({ id }) => id));
+  return items
+    .filter(({ id }) => !kept.has(id))
+    .map(({ id }) => DaemonEventInput.ItemRemoved({ workspace, id }));
+};
+
 const removedItems = (previous: ReadyToMergeView, current: ReadyToMergeView) =>
   [...previous].flatMap(([workspace, items]) =>
-    items
-      .filter(({ id }) => !current.get(workspace)?.some((kept) => kept.id === id))
-      .map(({ id }) => DaemonEventInput.ItemRemoved({ workspace, id })),
+    removedFromWorkspace(workspace, items, current.get(workspace) ?? []),
   );
 
 const sameQueue = Schema.toEquivalence(SchedulerQueue);

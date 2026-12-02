@@ -335,6 +335,11 @@ const openChat = <Adapter extends AnyTextAdapter>(
   return { abortController, stream };
 };
 
+const abortChat = (abortController: AbortController) =>
+  Effect.sync(() => {
+    abortController.abort();
+  });
+
 const chatEvents = <Adapter extends AnyTextAdapter>(
   descriptor: ExternalHarnessDescriptor<Adapter>,
   resolved: ExternalHarnessResolvedRequest,
@@ -357,11 +362,7 @@ const chatEvents = <Adapter extends AnyTextAdapter>(
       Stream.filter(publicFileEvent),
       Stream.mapEffect((event) => scrubEvent(event, secretValues)),
       Stream.mapError((error) => scrubHarnessError(error, secretValues)),
-      Stream.ensuring(
-        Effect.sync(() => {
-          abortController.abort();
-        }),
-      ),
+      Stream.ensuring(abortChat(abortController)),
     ),
   );
 
