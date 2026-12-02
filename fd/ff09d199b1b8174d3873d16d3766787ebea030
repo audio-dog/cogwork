@@ -1,0 +1,19 @@
+packages/engine/src/workflow-run-run-plan.test.ts
+  s_76f460ce2aca35::t_6ffd05b0e18d4d 204,212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fdff09d199b1b8174d3873d16d3766787ebea030",
+  "prompts": {},
+  "sessions": {
+    "s_76f460ce2aca35": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "52a94021-3bad-48b2-8431-151049ec3315",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
