@@ -30,12 +30,7 @@ import { WorkspaceRegistry } from "./registry-service";
 import { actionPlanCompletion, RunCompletionRoute, stuckCompletion } from "./run-completion";
 import { RunControl } from "./run-control";
 import { RunLedger } from "./run-ledger";
-import {
-  type RunPlanRejection,
-  RunPlanResolution,
-  readyHarness,
-  resolveRunPlan,
-} from "./run-plan-resolution";
+import { RunPlanResolution, readyHarness, resolveRunPlan } from "./run-plan-resolution";
 import { CheckoutRefused, make as makeRunPreparation, selectedWorkspaceIds } from "./run-preparation";
 import { RunRecorder } from "./run-recorder";
 import { ToolGate } from "./tool-gate";
@@ -91,6 +86,7 @@ export const make = Effect.gen(function* () {
     parkCappedLineage,
     skipNoLongerMatching,
     rejectPlan,
+    declineRun,
     refuseResult,
     declineLaunch,
     refusePreparation,
@@ -103,9 +99,6 @@ export const make = Effect.gen(function* () {
   const runEngineTools = yield* makeRunEngineTools;
   const { settleInterrupted, parkCancelled } = yield* RunCancel.make(settleClaimed);
   const touchpointGate = Semaphore.makeUnsafe(1);
-
-  const declineRun = (reason: RunPlanRejection) =>
-    Effect.logDebug("Run Plan rejected", { reason }).pipe(Effect.map(() => "waiting" as const));
 
   const executeRaw = Effect.fn("WorkflowRun.execute")(function* (
     admitted: TriggerAdmission,
@@ -173,9 +166,9 @@ export const make = Effect.gen(function* () {
     const toolWorkspaces = registryState.workspaces.filter(({ config }) =>
       outputWorkspaces.includes(config.id),
     );
-    const preflight = yield* preparation.preflight(operation, catalogResult.machine);
+    const preflight = yield* preparation.preflight(operation, catalogResult.machine, admission);
     const ready = readyHarness(preflight);
-    if (Result.isFailure(ready)) return yield* declineRun(ready.failure);
+    if (Result.isFailure(ready)) return yield* declineRun(admission, ready.failure);
     const selectedHarness = ready.success.name;
     const skills = yield* preparation.admittedSkills(workspace, operation.requires);
     const requiredSkill = skills.find(({ identity }) => operation.requires.some((need) => need === identity));
@@ -229,7 +222,7 @@ export const make = Effect.gen(function* () {
       mcp: prepared.mcp,
       subagents: prepared.subagents,
     });
-    if (RunPlanResolution.$is("Rejected")(resolution)) return yield* declineRun(resolution.reason);
+    if (RunPlanResolution.$is("Rejected")(resolution)) return yield* declineRun(admission, resolution.reason);
     const { plan, toolNeeds } = resolution;
     const access = yield* admittedRunAccess(admission, plan.sandbox, workspace);
     if (Result.isFailure(access)) {

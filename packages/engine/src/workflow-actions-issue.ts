@@ -8,6 +8,7 @@ import {
   WorkItemId,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
@@ -41,36 +42,38 @@ const frozenIssueTarget = Effect.fn("WorkflowActionPlan.frozenIssueTarget")(func
   selected: ReadonlyArray<RegisteredWorkspace>,
   workspaceId: string | undefined,
 ) {
-  if (workspaceId === "none") return null;
+  if (workspaceId === "none") return Option.none<FrozenIssueTarget>();
   if (workspaceId === undefined) return yield* decodeFailure(`Action ${entry.key} needs a Workspace`);
   const app = issueTrackerApps.find((candidate) => candidate === entry.system);
   const workspace = selected.find(({ config }) => config.id === workspaceId);
   if (!app || workspace?.config.issueTracker.type !== app) {
     return yield* decodeFailure(`Workspace ${workspaceId} does not bind ${entry.system ?? "the action app"}`);
   }
-  return {
+  return Option.some<FrozenIssueTarget>({
     app: workspace.config.issueTracker.type,
     config: { id: workspace.config.id, issueTracker: workspace.config.issueTracker },
     repository: workspace.repository,
-  } satisfies FrozenIssueTarget;
+  });
 });
 
-const targetFields = (target: FrozenIssueTarget) => ({
+const targetFields = <const Fields extends object>(target: FrozenIssueTarget, fields: Fields) => ({
   workspace: target.config.id,
   app: target.app,
   issueTracker: target.config.issueTracker,
   repository: target.repository ?? null,
+  ...fields,
 });
 
-const currentIssueTarget = (admission: TriggerAdmission, target: FrozenIssueTarget | null) => {
-  if (target === null)
+const currentIssueTarget = (admission: TriggerAdmission, frozen: Option.Option<FrozenIssueTarget>) => {
+  if (Option.isNone(frozen))
     return Effect.succeed<WorkflowActionTarget>(WorkflowActionTarget.cases.NoWorkspace.make({}));
+  const target = frozen.value;
   const ref = admission.event.key;
   if (!Predicate.isTagged(ref, "Issue") || ref.workspace !== target.config.id) {
     return decodeFailure("The action cannot target this item in the selected Workspaces");
   }
   return Effect.succeed<WorkflowActionTarget>(
-    WorkflowActionTarget.cases.CurrentIssue.make({ ...targetFields(target), issue: ref.id }),
+    WorkflowActionTarget.cases.CurrentIssue.make(targetFields(target, { issue: ref.id })),
   );
 };
 
@@ -82,18 +85,21 @@ const currentIssueTargetProducer: TargetProducer = (context) =>
 
 const newIssueTargetProducer: TargetProducer = (context) =>
   issueTarget(context).pipe(
-    Effect.map((target): WorkflowActionTarget =>
-      target === null
-        ? WorkflowActionTarget.cases.NoWorkspace.make({})
-        : WorkflowActionTarget.cases.NewIssue.make(targetFields(target)),
+    Effect.map(
+      Option.match({
+        onNone: (): WorkflowActionTarget => WorkflowActionTarget.cases.NoWorkspace.make({}),
+        onSome: (target): WorkflowActionTarget =>
+          WorkflowActionTarget.cases.NewIssue.make(targetFields(target, {})),
+      }),
     ),
   );
 
 const existingIssueTarget = Effect.fn("WorkflowActionPlan.existingIssueTarget")(function* (
   issueInput: string,
-  target: FrozenIssueTarget | null,
+  frozen: Option.Option<FrozenIssueTarget>,
 ) {
-  if (target === null) return WorkflowActionTarget.cases.NoWorkspace.make({});
+  if (Option.isNone(frozen)) return WorkflowActionTarget.cases.NoWorkspace.make({});
+  const target = frozen.value;
   const prefix = `${target.config.id}:`;
   const hasWorkspacePrefix = issueInput.includes(":");
   if (hasWorkspacePrefix && !issueInput.startsWith(prefix)) {
@@ -108,7 +114,7 @@ const existingIssueTarget = Effect.fn("WorkflowActionPlan.existingIssueTarget")(
       }),
     ),
   );
-  return WorkflowActionTarget.cases.ExistingIssue.make({ ...targetFields(target), issue });
+  return WorkflowActionTarget.cases.ExistingIssue.make(targetFields(target, { issue }));
 });
 
 const existingIssueTargetProducer: TargetProducer = (context) =>
@@ -154,13 +160,11 @@ const targetIssue = (step: WorkflowActionPlanStep) => {
   return WorkflowActionTarget.isAnyOf(["CurrentIssue", "ExistingIssue"])(target) ? target.issue : null;
 };
 
-const requireIssueTarget = (step: WorkflowActionPlanStep) => {
-  const issue = targetIssue(step);
-  return issue === null ? Effect.fail(invalidTarget(step)) : Effect.succeed(issue);
-};
+const requireIssueTarget = (step: WorkflowActionPlanStep) =>
+  Effect.fromNullishOr(targetIssue(step)).pipe(Effect.mapError(() => invalidTarget(step)));
 
 const requireWorkspace = (context: ActionContext) =>
-  context.workspace === null ? Effect.fail(invalidTarget(context.step)) : Effect.succeed(context.workspace);
+  Effect.fromNullishOr(context.workspace).pipe(Effect.mapError(() => invalidTarget(context.step)));
 
 const createIssue = Effect.fn("WorkflowActionPlan.createIssue")(function* (context: ActionContext) {
   const workspace = yield* requireWorkspace(context);
@@ -182,13 +186,9 @@ const createIssue = Effect.fn("WorkflowActionPlan.createIssue")(function* (conte
 const commentIssue = Effect.fn("WorkflowActionPlan.commentIssue")(function* (context: ActionContext) {
   const workspace = yield* requireWorkspace(context);
   const issue = yield* requireIssueTarget(context.step);
-  yield* context.tracker.commentIssue(
-    workspace,
-    issue,
-    stringInput(context.step, "comment"),
-    context.step.writeKey,
-  );
-  return null;
+  return yield* context.tracker
+    .commentIssue(workspace, issue, stringInput(context.step, "comment"), context.step.writeKey)
+    .pipe(Effect.as(null));
 });
 
 const addLabel = Effect.fn("WorkflowActionPlan.addLabel")(function* (context: ActionContext) {
@@ -196,8 +196,7 @@ const addLabel = Effect.fn("WorkflowActionPlan.addLabel")(function* (context: Ac
   const issue = yield* requireIssueTarget(context.step);
   const labels = parameterValues(context.step.parameters, "label");
   if (labels.length === 0) return yield* invalidTarget(context.step);
-  yield* context.tracker.addLabels(workspace, issue, labels);
-  return null;
+  return yield* context.tracker.addLabels(workspace, issue, labels).pipe(Effect.as(null));
 });
 
 const removeLabel = Effect.fn("WorkflowActionPlan.removeLabel")(function* (context: ActionContext) {
@@ -205,15 +204,13 @@ const removeLabel = Effect.fn("WorkflowActionPlan.removeLabel")(function* (conte
   const issue = yield* requireIssueTarget(context.step);
   const label = parameterValues(context.step.parameters, "label").at(0);
   if (!label) return yield* invalidTarget(context.step);
-  yield* context.tracker.removeLabel(workspace, issue, label);
-  return null;
+  return yield* context.tracker.removeLabel(workspace, issue, label).pipe(Effect.as(null));
 });
 
 const closeIssue = Effect.fn("WorkflowActionPlan.closeIssue")(function* (context: ActionContext) {
   const workspace = yield* requireWorkspace(context);
   const issue = yield* requireIssueTarget(context.step);
-  yield* context.tracker.closeIssue(workspace, issue);
-  return null;
+  return yield* context.tracker.closeIssue(workspace, issue).pipe(Effect.as(null));
 });
 
 type IssueActionRow = ReturnType<typeof issueActionRow>;

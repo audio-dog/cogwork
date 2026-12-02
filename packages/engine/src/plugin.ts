@@ -156,6 +156,7 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
       endpoint: decoded.endpoint,
       secretEnv: decoded.secret?.env ?? null,
       tools: { read: decoded.tools.read, write: decoded.tools.write ?? [] },
+      reads: decoded.reads ?? [],
     };
   });
 

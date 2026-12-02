@@ -154,7 +154,9 @@ describe("SessionStore ledger-backed message store", () => {
           endedAtMillis: null,
         })
         .pipe(
-          Effect.andThen(Effect.forEach(events, (e) => ledger.appendEvent(runId(id), e), { concurrency: 1 })),
+          Effect.andThen(() =>
+            Effect.forEach(events, (e) => ledger.appendEvent(runId(id), e), { concurrency: 1 }),
+          ),
         ),
     );
 

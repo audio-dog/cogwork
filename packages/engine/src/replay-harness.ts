@@ -108,20 +108,19 @@ const replayDelays = (fixture: ReplayFixture, speed: number) =>
     delayMillis: replayDelayMillis(fixture, index, speed),
   }));
 
+const replayEventOnTime =
+  (startedAtMillis: number) =>
+  ({ event, delayMillis }: ReturnType<typeof replayDelays>[number]) =>
+    Clock.currentTimeMillis.pipe(
+      Effect.flatMap((now) => Effect.sleep(`${Math.max(0, startedAtMillis + delayMillis - now)} millis`)),
+      Effect.andThen(decodeStoredRunEvent(event.data)),
+    );
+
 export const replayFixtureEvents = (fixture: ReplayFixture, speed: number) =>
   Stream.unwrap(
-    Clock.currentTimeMillis.pipe(
-      Effect.map((startedAtMillis) =>
-        Stream.fromIterable(replayDelays(fixture, speed)).pipe(
-          Stream.mapEffect(({ event, delayMillis }) =>
-            Clock.currentTimeMillis.pipe(
-              Effect.flatMap((now) =>
-                Effect.sleep(`${Math.max(0, startedAtMillis + delayMillis - now)} millis`),
-              ),
-              Effect.andThen(decodeStoredRunEvent(event.data)),
-            ),
-          ),
-        ),
+    Effect.map(Clock.currentTimeMillis, (startedAtMillis) =>
+      Stream.fromIterable(replayDelays(fixture, speed)).pipe(
+        Stream.mapEffect(replayEventOnTime(startedAtMillis)),
       ),
     ),
   );
@@ -300,11 +299,11 @@ export const compareReplayReports = Effect.fn("Replay.compareReports")(function*
   } satisfies ReplayComparison;
 });
 
+const countLine = (name: ReplayCountName, { base, head, status }: CountComparison) =>
+  `${name}: ${base} -> ${head} (${status})`;
+
 export const formatReplayComparison = (comparison: ReplayComparison) => {
-  const countLines = replayCountNames.map((name) => {
-    const metric = comparison.counts.metrics[name];
-    return `${name}: ${metric.base} -> ${metric.head} (${metric.status})`;
-  });
+  const countLines = replayCountNames.map((name) => countLine(name, comparison.counts.metrics[name]));
   const timing = comparison.timings;
   return [
     `counts: ${comparison.counts.status}`,
@@ -401,70 +400,66 @@ export const replayRunner = Effect.fn("ReplayHarness.runner")(function* (options
   readonly name: HarnessName;
   readonly fixturePath: Effect.Effect<string | undefined, ConfigError>;
 }) {
-  return yield* Effect.cachedInvalidateWithTTL(
+  const [fixture, invalidateFixture] = yield* Effect.cachedInvalidateWithTTL(
     configuredFixture(options.fixturePath),
     Duration.infinity,
-  ).pipe(
-    Effect.map(
-      ([fixture, invalidateFixture]) =>
-        ({
-          name: options.name,
-          sessionKind: "owned-transcript",
-          execution: replayHarnessExecution,
-          capabilities: {
-            authenticationModes: ["host"],
-            session: { affinity: "portable", fork: false, humanAttach: false },
-            structuredOutput: "native",
-            policyFidelity: { commands: "exact", network: "exact" },
-            fileEventFidelity: "absent",
-            usageQuality: "none",
-            readinessDiagnostics: true,
-            journal: false,
-            takeover: false,
-          },
-          authentication: { mode: "host", reference: "fixture" },
-          catalog: {
-            models: [
-              HarnessCatalogChoice.make({
-                value: "fixture",
-                label: "Exported fixture",
-                default: true,
-                options: [
-                  {
-                    type: "select",
-                    id: "speed",
-                    label: "Speed",
-                    values: replaySpeeds.map((speed) => ({ value: speed, label: speed })),
-                    defaultValue: "1x",
-                  },
-                ],
-              }),
-            ],
-          },
-          projectedMembers: [],
-          planMiddleware: [],
-          readiness: () =>
-            fixture.pipe(
-              Effect.onExit(invalidateFailedFixture(invalidateFixture)),
-              Effect.match({
-                onFailure: (error) => unavailable(error.message, error.retryable),
-                onSuccess: ready,
-              }),
-            ),
-          preflight: () =>
-            fixture.pipe(Effect.onExit(invalidateFailedFixture(invalidateFixture)), Effect.asVoid),
-          run: (request) =>
-            Stream.unwrap(
-              fixture.pipe(
-                Effect.onExit(invalidateFailedFixture(invalidateFixture)),
-                Effect.map((loadedFixture) =>
-                  replayFixtureEvents(loadedFixture, speedFrom(request.plan.harness.options.speed)).pipe(
-                    Stream.mapError(() => fixtureFailure("replay fixture contains an invalid event")),
-                  ),
-                ),
-              ),
-            ),
-        }) satisfies HarnessRunner,
-    ),
   );
+  return {
+    name: options.name,
+    sessionKind: "owned-transcript",
+    execution: replayHarnessExecution,
+    capabilities: {
+      authenticationModes: ["host"],
+      session: { affinity: "portable", fork: false, humanAttach: false },
+      structuredOutput: "native",
+      policyFidelity: { commands: "exact", network: "exact" },
+      fileEventFidelity: "absent",
+      usageQuality: "none",
+      readinessDiagnostics: true,
+      journal: false,
+      takeover: false,
+    },
+    authentication: { mode: "host", reference: "fixture" },
+    catalog: {
+      models: [
+        HarnessCatalogChoice.make({
+          value: "fixture",
+          label: "Exported fixture",
+          default: true,
+          options: [
+            {
+              type: "select",
+              id: "speed",
+              label: "Speed",
+              values: replaySpeeds.map((speed) => ({ value: speed, label: speed })),
+              defaultValue: "1x",
+            },
+          ],
+        }),
+      ],
+    },
+    projectedMembers: [],
+    planMiddleware: [],
+    readiness: () =>
+      fixture.pipe(
+        Effect.onExit(invalidateFailedFixture(invalidateFixture)),
+        Effect.match({
+          onFailure: (error) => unavailable(error.message, error.retryable),
+          onSuccess: ready,
+        }),
+      ),
+    preflight: () => fixture.pipe(Effect.onExit(invalidateFailedFixture(invalidateFixture)), Effect.asVoid),
+    run: (request) =>
+      Stream.unwrap(
+        fixture.pipe(
+          Effect.onExit(invalidateFailedFixture(invalidateFixture)),
+          Effect.map((loadedFixture) =>
+            Stream.mapError(
+              replayFixtureEvents(loadedFixture, speedFrom(request.plan.harness.options.speed)),
+              () => fixtureFailure("replay fixture contains an invalid event"),
+            ),
+          ),
+        ),
+      ),
+  } satisfies HarnessRunner;
 });

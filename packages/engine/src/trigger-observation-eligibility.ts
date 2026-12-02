@@ -270,6 +270,7 @@ export const make = <E>(options: {
       storedFingerprints: new Map(),
       subscriptionsFingerprint: "",
     });
+    const rejections = yield* Ref.make<ReadonlyMap<string, string>>(new Map());
     const timers = yield* FiberMap.make<WorkItemKey>();
     const deciding = Semaphore.makeUnsafe(1);
 
@@ -451,18 +452,42 @@ export const make = <E>(options: {
       return [...(yield* Ref.get(decided)).verdicts.values()].flat();
     });
 
+    const keepLiveRejections = (ready: ReadonlyArray<TriggerAdmission>) =>
+      Ref.update(rejections, (current) => {
+        const live = new Set(ready.map(admissionKey));
+        return new Map([...current].filter(([key]) => live.has(key)));
+      });
+
     return {
       eligible: verdictsNow().pipe(
         Effect.map(readyOf),
+        Effect.tap(keepLiveRejections),
         Effect.catchCause(() => Effect.succeed([])),
       ),
       queue: verdictsNow().pipe(
-        Effect.map((verdicts) => ({
-          queued: readyOf(verdicts).map(queuedItemOf),
-          waiting: verdicts
-            .filter(Verdict.$is("Waiting"))
-            .map(({ admission, reason }) => ({ ...queueEntryOf(admission), reason }) satisfies WaitingItem),
-        })),
+        Effect.zipWith(Ref.get(rejections), (verdicts, rejected) => {
+          const ready = readyOf(verdicts);
+          const reasonOf = (admission: TriggerAdmission) => rejected.get(admissionKey(admission));
+          const held = ready.flatMap((admission) => {
+            const reason = reasonOf(admission);
+            return reason === undefined ? [] : [{ ...queueEntryOf(admission), reason } satisfies WaitingItem];
+          });
+          return {
+            queued: ready.filter((admission) => reasonOf(admission) === undefined).map(queuedItemOf),
+            waiting: [
+              ...verdicts
+                .filter(Verdict.$is("Waiting"))
+                .map(
+                  ({ admission, reason }) => ({ ...queueEntryOf(admission), reason }) satisfies WaitingItem,
+                ),
+              ...held,
+            ],
+          };
+        }),
       ),
+      recordRejection: (admission: TriggerAdmission, reason: string) =>
+        Ref.update(rejections, (current) => new Map(current).set(admissionKey(admission), reason)),
+      clearRejection: (admission: TriggerAdmission) =>
+        Ref.update(rejections, (current) => without(current, admissionKey(admission))),
     };
   });

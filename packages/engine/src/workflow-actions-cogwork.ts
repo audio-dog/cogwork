@@ -49,7 +49,7 @@ const cogworkEntry = (
 const notify = Effect.fn("WorkflowActionPlan.notify")(function* (context: ActionContext) {
   const run = yield* context.ledger.getRun(context.plan.attempt);
   if (run === null) return yield* invalidTarget(context.step);
-  yield* context.notifications
+  return yield* context.notifications
     .write(run, {
       id: WorkflowNotificationId.make(
         `${keyOf(context.item)}:${context.plan.attempt}:${context.step.writeKey}`,
@@ -73,8 +73,8 @@ const notify = Effect.fn("WorkflowActionPlan.notify")(function* (context: Action
             message: error.message,
           }),
       ),
+      Effect.as(null),
     );
-  return null;
 });
 
 const actionFailure = (error: { readonly message: string }) =>
@@ -117,11 +117,10 @@ const withdrawPendingApprovalRaw = Effect.fn("WorkflowActionPlan.withdrawPending
   if (waiting.length > 0) {
     yield* context.coordination.handBack(context.item, { by: defaultClaimant });
   }
-  return null;
 });
 
 const withdrawPendingApproval = (context: ActionContext) =>
-  withdrawPendingApprovalRaw(context).pipe(Effect.mapError(actionFailure));
+  withdrawPendingApprovalRaw(context).pipe(Effect.mapError(actionFailure), Effect.as(null));
 
 const completes = () => Effect.succeed(null);
 

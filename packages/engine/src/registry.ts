@@ -139,11 +139,9 @@ export const layer = (controlStorePath: string, userAgentsDir: string) =>
         state: Ref.get(cell).pipe(Effect.map((current) => current.state)),
         refresh: Ref.get(cell).pipe(
           Effect.flatMap(({ revision }) =>
-            loadState().pipe(
-              Effect.flatMap((state) => store.withWrite(commitRefresh(revision, state))),
-              Effect.mapError((error) => registrationError(error)),
-            ),
+            Effect.flatMap(loadState(), (state) => store.withWrite(commitRefresh(revision, state))),
           ),
+          Effect.mapError((error) => registrationError(error)),
         ),
       };
       const register = Effect.fn("WorkspaceManagement.register")(function* (
@@ -159,21 +157,14 @@ export const layer = (controlStorePath: string, userAgentsDir: string) =>
         };
         const row = yield* store.withWrite(
           selectWorkspaceBinding(sql, normalizedRegistration.checkoutPath).pipe(
-            Effect.mapError((error) => registrationError(error)),
-            Effect.flatMap((existing) => {
-              if (existing) {
-                return registrationError(`Workspace checkout path is already registered as ${existing.id}`);
-              }
-              return random.uuidV7().pipe(
-                Effect.flatMap(decodeWorkspaceId),
-                Effect.mapError((error) => registrationError(error)),
-              );
-            }),
-            Effect.flatMap((id) =>
-              insertWorkspace(sql, id, normalizedRegistration).pipe(
-                Effect.mapError((error) => registrationError(error)),
-              ),
+            Effect.flatMap((existing) =>
+              existing
+                ? Effect.fail(`Workspace checkout path is already registered as ${existing.id}`)
+                : random.uuidV7(),
             ),
+            Effect.flatMap(decodeWorkspaceId),
+            Effect.flatMap((id) => insertWorkspace(sql, id, normalizedRegistration)),
+            Effect.mapError((error) => registrationError(error)),
           ),
         );
         const change = yield* loadRegistrationChange(loadingServices, row, authoringRoots);

@@ -6,6 +6,7 @@ import {
   type PluginContribution,
   type PluginMcpServer,
   pluginContributionId,
+  ResourceSystem,
   TrimmedNonEmptyString,
 } from "@cogwork/contracts";
 import * as Option from "effect/Option";
@@ -54,6 +55,7 @@ const McpServerFile = Schema.Struct({
     read: Schema.Array(TrimmedNonEmptyString),
     write: Schema.optionalKey(Schema.Array(TrimmedNonEmptyString)),
   }),
+  reads: Schema.optionalKey(Schema.Array(ResourceSystem)),
 });
 
 export const decodeCatalog = Schema.decodeUnknownEffect(Schema.fromJsonString(CatalogDocument));

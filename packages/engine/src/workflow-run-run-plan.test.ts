@@ -162,6 +162,7 @@ describe("WorkflowRun", () => {
         endpoint: `https://mcp.${pluginId}.example.test/mcp`,
         secretEnv: null,
         tools: { read: ["list_items"], write: [] },
+        reads: [],
         credentialAvailable,
       },
     }),
@@ -173,7 +174,9 @@ describe("WorkflowRun", () => {
       Effect.gen(function* () {
         const { runner } = yield* testProgram(
           [{ summary: "Done", stuck: false, answers: { done: "yes" }, inputs: { notification: "Done" } }],
-          { pluginContributions: [pluginServer("linear", true), pluginServer("slack", false)] },
+          {
+            pluginContributions: Effect.succeed([pluginServer("linear", true), pluginServer("slack", false)]),
+          },
         );
 
         yield* runner.execute(admission);
@@ -206,6 +209,7 @@ describe("WorkflowRun", () => {
         endpoint: linearGatedServer.endpoint,
         secretEnv: null,
         tools: linearGatedServer.tools,
+        reads: [],
         credentialAvailable: true,
         connectionId: linearConnection,
       },
@@ -227,7 +231,7 @@ describe("WorkflowRun", () => {
           ReadonlyArray<{ readonly request: HarnessRequest; readonly reply: unknown }>
         >([]);
         const { runner } = yield* testProgram([], {
-          pluginContributions: [linearContribution],
+          pluginContributions: Effect.succeed([linearContribution]),
           run: (request) =>
             Stream.fromEffect(
               callGate(gatedEndpointOf(request), gateTokenOf(request), getIssue).pipe(
@@ -328,7 +332,7 @@ describe("WorkflowRun", () => {
       {
         projectedMembers,
         registry: { ...emptyRegistry, workspaces: [skillWorkspace] },
-        pluginContributions: [
+        pluginContributions: Effect.succeed([
           {
             id: "plugin:linear/skill/triage-notes",
             authority: "plugin:linear",
@@ -338,7 +342,7 @@ describe("WorkflowRun", () => {
             file: "/plugins/linear/skills/triage-notes/SKILL.md",
             load: PluginContributionLoad.cases.Loaded.make({}),
           },
-        ],
+        ]),
       },
       {
         ...workflowServiceWith(requiredDocument),
