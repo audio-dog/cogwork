@@ -1,0 +1,21 @@
+packages/contracts/src/ag-ui.ts
+  s_3e501820555e8f::t_3b344083bad87c 232
+packages/contracts/src/harness.ts
+  s_3e501820555e8f::t_bc3925ff395ef7 163,190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c8943962fdad7811362f5564e50d5640a9db54db",
+  "prompts": {},
+  "sessions": {
+    "s_3e501820555e8f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ab3319424e03aadb3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
