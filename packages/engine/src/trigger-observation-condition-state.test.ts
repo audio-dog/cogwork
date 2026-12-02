@@ -14,12 +14,14 @@ import { CoordinationWrites, layer as coordinationWritesLayer } from "./coordina
 import { trackerTriggerEntries } from "./tracker-trigger-source";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
 import {
+  conditionStateOf,
   issueHasLabelKey,
   labelledIssueEvent,
   labelParameters,
   makeWorkspaceObservation,
   notBlockedKey,
   notBlockedLabelDocument,
+  notBlockedVerdict,
   selectedDocument,
   selectedIssueId,
   selectedWorkspaceId,
@@ -105,8 +107,8 @@ const startAfterStoredDecisions = Effect.fn("ConditionStateTest.startAfterStored
 
   assert.deepStrictEqual(itemsOf(yield* store.admissions), itemsOf([handOff, parked]));
 
-  yield* scripted.emit(processed.event);
-  yield* scripted.emit(unclaimed.event);
+  yield* scripted.emit(conditionStateOf(processed.event, notBlockedVerdict(true)));
+  yield* scripted.emit(conditionStateOf(unclaimed.event, notBlockedVerdict(true)));
   yield* TestClock.adjust("1 second");
 
   assert.deepStrictEqual(itemsOf(yield* observation.eligible), itemsOf([unclaimed, handOff]));
@@ -123,13 +125,13 @@ layer(NodeServices.layer)((it) => {
         store: countingWrites(store, writes),
       });
       const issue = passingIssue("#1");
-      const read = (event: TriggerEvent) =>
-        scripted.emit(event).pipe(Effect.andThen(TestClock.adjust("1 second")));
-      yield* read(issue);
+      const read = (state: ConditionState) =>
+        scripted.emit(state).pipe(Effect.andThen(TestClock.adjust("1 second")));
+      yield* read(conditionStateOf(issue, notBlockedVerdict(true)));
       yield* Ref.set(writes, 0);
 
-      yield* read(issue);
-      yield* read({ ...issue, passes: [] });
+      yield* read(conditionStateOf(issue, notBlockedVerdict(true)));
+      yield* read(conditionStateOf(issue, notBlockedVerdict(false)));
 
       assert.strictEqual(yield* Ref.get(observed), 1);
       assert.strictEqual(yield* Ref.get(writes), 0);
@@ -192,13 +194,14 @@ layer(NodeServices.layer)((it) => {
         triggers: [labelTrigger("first"), labelTrigger("second")],
       });
       const { observation, scripted, store } = yield* makeWorkspaceObservation({ document, source: github });
-      const labelled = (label: string, atMillis: number) => ({
-        ...labelledIssueEvent(selectedIssueId, atMillis),
-        revision: `label:${label}:${atMillis}`,
-        parameters: [{ id: "label", value: label }],
-      });
-      yield* scripted.emit(labelled("first", 1_500));
-      yield* scripted.emit(labelled("second", 2_500));
+      const labelled = (label: string, atMillis: number) =>
+        conditionStateOf({
+          ...labelledIssueEvent(selectedIssueId, atMillis),
+          revision: `label:${label}:${atMillis}`,
+          parameters: [{ id: "label", value: label }],
+        });
+      const [first, second] = [labelled("first", 1_500), labelled("second", 2_500)];
+      yield* scripted.emit({ ...first, conditions: [...first.conditions, ...second.conditions] });
       yield* TestClock.adjust("1 second");
       const [older] = yield* observation.eligible;
       if (older === undefined) return assert.fail("expected the older condition to be offered");

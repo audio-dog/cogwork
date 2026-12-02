@@ -14,14 +14,15 @@ import { trackerTriggerEntries } from "./tracker-trigger-source";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
 import { decideItem, type ItemFacts, Verdict } from "./trigger-observation-eligibility";
 import {
+  conditionStateOf,
   coordinationService,
   event,
   issueHasLabelKey,
   labelledIssueEvent,
   lineage,
   makeWorkspaceObservation,
-  notBlockedKey,
   notBlockedLabelDocument,
+  notBlockedVerdict,
   subscription,
   workflowId,
 } from "./trigger-observation-fixtures";
@@ -213,12 +214,12 @@ layer(NodeServices.layer)((it) => {
         coordination: countingReads(base, reads, Deferred.await(release)),
       });
       const issue = labelledIssueEvent(WorkItemId.make("#1"), 1_500);
-      yield* scripted.emit(issue);
+      yield* scripted.emit(conditionStateOf(issue));
       yield* TestClock.adjust("1 second");
 
       yield* Effect.forEach(
         Array.from({ length: 10 }, (_, index) => `Blocked by #${index + 10}`),
-        (reason) => scripted.emit({ ...issue, failureReasons: [{ filter: notBlockedKey, reason }] }),
+        (reason) => scripted.emit(conditionStateOf(issue, notBlockedVerdict(false, reason))),
         { concurrency: 1, discard: true },
       );
       yield* TestClock.adjust("1 second");
@@ -244,7 +245,10 @@ layer(NodeServices.layer)((it) => {
         document: yield* notBlockedLabelDocument(issueHasLabelKey),
         source: github,
       });
-      const issue = { ...labelledIssueEvent(WorkItemId.make("#1"), 1_500), passes: [notBlockedKey] };
+      const issue = conditionStateOf(
+        labelledIssueEvent(WorkItemId.make("#1"), 1_500),
+        notBlockedVerdict(true),
+      );
 
       yield* scripted.emit(issue);
       yield* TestClock.adjust("1 second");

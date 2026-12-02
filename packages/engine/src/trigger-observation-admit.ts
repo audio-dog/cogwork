@@ -90,16 +90,6 @@ export const make = (
       events: ReadonlyArray<TriggerEvent>,
     ) => publish(events.flatMap((event) => admissionsOf(matchTriggerEvent(active, event), event)));
 
-    const observeCondition = Effect.fn("TriggerObservation.observeCondition")(function* (
-      addressed: ReadonlyArray<TriggerSubscription>,
-      event: TriggerEvent,
-    ) {
-      if (addressed.length === 0) return;
-      const observed = yield* firstObserved(event);
-      yield* conditionState.replace(event);
-      yield* publishMatches(addressed, observed);
-    });
-
     const admitOccurrence = Effect.fn("TriggerObservation.admitOccurrence")(function* (
       source: TriggerSource,
       active: ReadonlyArray<TriggerSubscription>,
@@ -141,14 +131,12 @@ export const make = (
       subscriptions: ReadonlyArray<TriggerSubscription>,
       event: TriggerEvent,
     ) {
-      const isCondition = conditionEntries.has(event.entry);
       const passesGate = yield* passesAssigneeGate(event).pipe(
         Effect.mapError((error) => sourceFailure(source.id, error)),
       );
-      if (!passesGate) return yield* isCondition ? conditionState.forget(event) : Effect.void;
+      if (!passesGate) return;
       const active = yield* activeSubscriptions(source, subscriptions);
       if (active.length === 0) return;
-      if (isCondition) return yield* observeCondition(addressedSubscriptions(active, event), event);
       yield* admitOccurrence(source, active, event);
     });
 

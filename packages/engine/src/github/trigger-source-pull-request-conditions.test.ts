@@ -2,74 +2,99 @@ import { assert, describe, it, type Mock, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
+import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
+import type { ConditionState, TriggerEvent } from "../trigger-source";
 import { GitHubClient, type GitHubClientService } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
-import { pullDetail, registryState, subscription, trustedPull } from "./trigger-source-fixtures";
+import {
+  conditionsOf,
+  pullDetail,
+  registryState,
+  subscription,
+  trustedPull,
+} from "./trigger-source-fixtures";
 
 type ListPulls = GitHubClientService["listPulls"];
 type GetPull = GitHubClientService["getPull"];
 
-describe("GitHub pull request condition dates", () => {
-  const mergeability = ["clean", "dirty", "unknown"];
+const conditionSubscriptions = [
+  subscription("github.pull-request-checks-failed", "checks"),
+  subscription("github.pull-request-conflicts-with-base", "conflicts"),
+];
+
+describe("GitHub pull request Condition state", () => {
+  const polls = [
+    { mergeability: "clean", conclusion: "failure", baseSha: "base-sha" },
+    { mergeability: "dirty", conclusion: "failure", baseSha: "base-sha" },
+    { mergeability: "unknown", conclusion: "failure", baseSha: "base-sha" },
+    { mergeability: "dirty", conclusion: "failure", baseSha: "base-2" },
+    { mergeability: "dirty", conclusion: "failure", baseSha: "base-2" },
+    { mergeability: "clean", conclusion: "failure", baseSha: "base-2" },
+    { mergeability: "clean", conclusion: "success", baseSha: "base-2" },
+    { mergeability: "clean", conclusion: "success", baseSha: "base-2" },
+  ];
   const listPulls: Mock<ListPulls> = vi.fn<ListPulls>(() =>
-    Effect.succeed([{ ...trustedPull, baseSha: listPulls.mock.calls.length > 3 ? "base-2" : "base-sha" }]),
+    Effect.succeed([{ ...trustedPull, baseSha: currentPoll().baseSha }]),
   );
-  const getPullByPoll: Mock<GetPull> = vi.fn<GetPull>((_target, number) =>
-    Effect.succeed(pullDetail(number, mergeability[getPullByPoll.mock.calls.length - 1] ?? "dirty")),
-  );
+  const currentPoll = () => polls[listPulls.mock.calls.length - 1] ?? polls[0];
 
-  it.effect("dates a failing check by its completion and a conflict by the poll that first saw it", () =>
-    Effect.gen(function* () {
-      const client = yield* GitHubClient;
-      const observed = yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }))
-        .observe([
-          subscription("github.pull-request-checks-failed", "checks"),
-          subscription("github.pull-request-conflicts-with-base", "conflicts"),
-        ])
-        .pipe(Stream.take(6), Stream.runCollect, Effect.forkChild({ startImmediately: true }));
-      yield* Effect.yieldNow;
-      yield* TestClock.adjust("61 seconds");
-      yield* TestClock.adjust("61 seconds");
-      yield* TestClock.adjust("61 seconds");
-      const events = yield* Fiber.join(observed);
+  it.effect(
+    "reports a pull request's conditions only when they change, and dates a conflict by the poll that first saw it",
+    () =>
+      Effect.gen(function* () {
+        const client = yield* GitHubClient;
+        const reports = yield* Ref.make<ReadonlyArray<ConditionState | TriggerEvent>>([]);
+        const observing = yield* githubPullRequestTriggerSourceOf(
+          client,
+          Effect.succeed({ ...registryState }),
+        )
+          .observe(conditionSubscriptions)
+          .pipe(
+            Stream.runForEach((report) => Ref.update(reports, (current) => [...current, report])),
+            Effect.forkChild({ startImmediately: true }),
+          );
+        yield* Effect.yieldNow;
+        yield* Effect.forEach(polls.slice(1), () => TestClock.adjust("60 seconds"), {
+          concurrency: 1,
+          discard: true,
+        });
+        yield* Fiber.interrupt(observing);
 
-      assert.deepStrictEqual(
-        [...events].map(({ revision, atMillis }) => [revision, atMillis]),
-        [
-          ["checks:head-sha:test:failure", 2_900],
-          ["checks:head-sha:test:failure", 2_900],
-          ["conflict:head-sha:base-sha", 60_000],
-          ["checks:head-sha:test:failure", 2_900],
-          ["checks:head-sha:test:failure", 2_900],
-          ["conflict:head-sha:base-2", 60_000],
-        ],
-      );
-    }).pipe(
-      Effect.provide(
-        Layer.mock(GitHubClient, {
-          authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
-          listPulls,
-          listCheckRuns: () =>
-            Effect.succeed([
-              {
-                name: "test",
-                status: "completed",
-                conclusion: "failure",
-                startedAtMillis: 2_500,
-                completedAtMillis: 2_900,
-              },
-            ]),
-          getPull: getPullByPoll,
-          listPullFiles: () => Effect.succeed([]),
-          listTriggerComments: () => Effect.succeed([]),
-          listReviewComments: () => Effect.succeed([]),
-          listReviews: () => Effect.succeed([]),
-        }),
+        const checks = ["checks:head-sha:test:failure", 2_900] as const;
+        assert.deepStrictEqual(conditionsOf(yield* Ref.get(reports)), [
+          [checks],
+          [checks, ["conflict:head-sha:base-sha", 60_000]],
+          [checks, ["conflict:head-sha:base-sha", 60_000]],
+          [checks, ["conflict:head-sha:base-2", 60_000]],
+          [checks],
+          [],
+        ]);
+      }).pipe(
+        Effect.provide(
+          Layer.mock(GitHubClient, {
+            authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
+            listPulls,
+            listCheckRuns: () =>
+              Effect.succeed([
+                {
+                  name: "test",
+                  status: "completed",
+                  conclusion: currentPoll().conclusion,
+                  startedAtMillis: 2_500,
+                  completedAtMillis: 2_900,
+                },
+              ]),
+            getPull: (_target, number) => Effect.succeed(pullDetail(number, currentPoll().mergeability)),
+            listPullFiles: () => Effect.succeed([]),
+            listTriggerComments: () => Effect.succeed([]),
+            listReviewComments: () => Effect.succeed([]),
+            listReviews: () => Effect.succeed([]),
+          }),
+        ),
       ),
-    ),
   );
 
   const getPullCleanThenDirty: Mock<GetPull> = vi.fn<GetPull>((_target, number) =>
@@ -80,30 +105,26 @@ describe("GitHub pull request condition dates", () => {
     Effect.gen(function* () {
       const client = yield* GitHubClient;
       const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
-      const observe = source
-        .observe([
-          subscription("github.pull-request-checks-failed", "checks"),
-          subscription("github.pull-request-conflicts-with-base", "conflicts"),
-        ])
-        .pipe(Stream.take(1), Stream.runCollect);
-      yield* observe;
+      yield* source.observe(conditionSubscriptions).pipe(Stream.take(1), Stream.runDrain);
       yield* TestClock.adjust("10 seconds");
       const restarted = yield* source
         .observe([subscription("github.pull-request-conflicts-with-base", "conflicts")])
         .pipe(
-          Stream.filter(({ revision }) => revision.startsWith("conflict:")),
+          Stream.filter((report) =>
+            conditionsOf([report])
+              .flat()
+              .some(([revision]) => revision.startsWith("conflict:")),
+          ),
           Stream.take(1),
           Stream.runCollect,
           Effect.forkChild({ startImmediately: true }),
         );
       yield* Effect.yieldNow;
       yield* TestClock.adjust("60 seconds");
-      const events = yield* Fiber.join(restarted);
 
-      assert.deepStrictEqual(
-        [...events].map(({ revision, atMillis }) => [revision, atMillis]),
+      assert.deepStrictEqual(conditionsOf(yield* Fiber.join(restarted)), [
         [["conflict:head-sha:base-sha", 70_000]],
-      );
+      ]);
     }).pipe(
       Effect.provide(
         Layer.mock(GitHubClient, {

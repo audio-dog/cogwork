@@ -5,14 +5,12 @@ import {
   WorkflowAvailability,
   WorkflowCatalogKey,
   type WorkItemId,
-  type WorkItemKey,
   WorkItemRef,
   type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
-import * as Equal from "effect/Equal";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
@@ -28,6 +26,7 @@ import type { RegisteredWorkspace, RegistryState } from "./projector";
 import {
   catchUpParameter,
   catchUpSince,
+  changedConditionStates,
   conditionEntryKeys,
   isolateProviderItemRead,
   issueNotBlockedFilter,
@@ -39,10 +38,12 @@ import {
   providerModifiedSinceGraceMillis,
   providerPollingStream,
   providerSubject,
+  type ReportedStates,
   recheckIssue,
   sourceFailure,
   triggerEntry,
   workspaceOptionReader,
+  type WorkspaceConditions,
   workspaceSubscriptions,
 } from "./provider-trigger-source";
 import {
@@ -117,29 +118,6 @@ interface WorkspacePollState {
 }
 
 const emptyPollState: WorkspacePollState = { targets: new Map(), kept: new Map() };
-
-type ReportedStates = ReadonlyMap<WorkItemKey, ConditionState>;
-
-interface WorkspaceConditions {
-  readonly workspace: WorkspaceId;
-  readonly states: ReadonlyArray<ConditionState>;
-  readonly unread: ReadonlySet<WorkItemKey> | "every item";
-}
-
-const changedStates = (reported: ReportedStates, read: WorkspaceConditions) => {
-  const current = new Map(read.states.map((state) => [keyOf(state.key), state] as const));
-  const ended = [...reported]
-    .filter(([item, state]) => state.workspace === read.workspace && !current.has(item))
-    .filter(([item]) => read.unread !== "every item" && !read.unread.has(item))
-    .map(([item, state]) => [item, { ...state, conditions: [] }] as const);
-  return [...current, ...ended].filter(([item, state]) => !Equal.equals(reported.get(item), state));
-};
-
-const reportedAfter = (
-  reported: ReportedStates,
-  changed: ReadonlyArray<readonly [WorkItemKey, ConditionState]>,
-): ReportedStates =>
-  new Map([...new Map([...reported, ...changed])].filter(([, state]) => state.conditions.length > 0));
 
 const unchangedReads = (kept: ItemReads | undefined, item: ListedTrackerItem) =>
   kept?.changedAtMillis === item.changedAtMillis ? kept : undefined;
@@ -396,11 +374,12 @@ export const trackerTriggerSourceOf = (
     );
     const failures = [...new Set(reads.flatMap(({ failures }) => failures))];
     yield* reportHealth?.(healthMessageOf(failures)) ?? Effect.void;
-    const previous = yield* Ref.get(reported);
-    const changed = reads.flatMap(({ conditions }) => changedStates(previous, conditions));
-    yield* Ref.set(reported, reportedAfter(previous, changed));
+    const changed = yield* changedConditionStates(
+      reported,
+      reads.map(({ conditions }) => conditions),
+    );
     return {
-      events: [...changed.map(([, state]) => state), ...reads.flatMap(({ events }) => events)],
+      events: [...changed, ...reads.flatMap(({ events }) => events)],
       cursors: new Map([
         ...checkpoint.cursors,
         ...reads.map(({ workspace, state }) => [workspace, state] as const),

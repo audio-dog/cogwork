@@ -109,6 +109,7 @@ export const ConditionState = Schema.TaggedStruct("ConditionState", {
   subject: Schema.optional(RunSubject),
   workContext: Schema.optional(RunPlanWorkContextProse),
   assignees: Schema.Array(Schema.String),
+  pullRequest: TriggerEvent.fields.pullRequest,
 });
 export type ConditionState = typeof ConditionState.Type;
 
