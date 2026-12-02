@@ -47,7 +47,7 @@ export const decodeObservation = Schema.decodeUnknownEffect(
         Schema.Struct({
           name: Schema.String,
           url: Schema.String,
-          authenticated: Schema.Boolean,
+          authorizationSha256: Schema.NullOr(Schema.String),
         }),
       ),
       cursorConfigDir: Schema.NullOr(Schema.String),

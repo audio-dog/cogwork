@@ -184,7 +184,7 @@ describe("codexRunner configuration", { timeout: 30_000 }, () => {
     );
 
     it.effect(
-      "projects one shared Workspace with context and fresh MCP SecretRefs",
+      "projects one shared Workspace with context, and each MCP server with a fresh bearer and its Tools approved",
       () =>
         Effect.gen(function* () {
           const handle = yield* createSandbox();
@@ -236,6 +236,11 @@ describe("codexRunner configuration", { timeout: 30_000 }, () => {
           assert.include(capture.prompt, "implement the issue");
           assert.isFalse(capture.hasCodexConfig);
           assert.include(capture.args.join("\n"), "bearer_token_env_var");
+          assert.include(capture.args, 'mcp_servers.test__linear_api__0.url="http://127.0.0.1:4100/mcp"');
+          assert.include(
+            capture.args,
+            'mcp_servers.test__linear_api__0.default_tools_approval_mode="approve"',
+          );
           assert.notInclude(capture.args.join("\n"), "rotated-secret");
           assert.isFalse(yield* fs.exists(`${checkoutPath}/.codex/config.toml`));
           assert.notInclude(serializedEvents, "first-secret");

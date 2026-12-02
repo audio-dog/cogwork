@@ -274,6 +274,10 @@ interface CodexMcpProjection {
 // variable NAME; the resolved bearer value travels in the child environment alone —
 // never in argv and never in a file under the prepared Worktree. Codex prepends
 // "Bearer " itself, so the variable holds the raw token.
+//
+// Under `approval_policy="never"` Codex refuses every MCP Tool call that would need approval,
+// which is any Tool its annotations do not mark safe. Each server here is a Tool gate that
+// already passes only the Tools the Run may call, so Codex approves them all.
 const codexMcpServerProjection = (server: ExternalHarnessRuntime.ExternalHarnessMcpServer) => {
   if (!codexConfigKeySafe.test(server.name)) {
     throw new Error(`MCP server name is not a safe Codex config key: ${server.name}`);
@@ -281,6 +285,7 @@ const codexMcpServerProjection = (server: ExternalHarnessRuntime.ExternalHarness
   return {
     config: [
       [`mcp_servers.${server.name}.url`, tomlString(server.endpoint)] as const,
+      [`mcp_servers.${server.name}.default_tools_approval_mode`, tomlString("approve")] as const,
       ...(server.bearer === null
         ? []
         : [
