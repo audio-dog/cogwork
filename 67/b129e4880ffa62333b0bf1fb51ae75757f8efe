@@ -1,0 +1,129 @@
+packages/engine/src/trigger-observation.ts
+  s_8b33b6596189b3::t_fc8af500032047 49-50,64,67-71
+apps/desktop/src/renderer/src/components/connections-provider.tsx
+  s_37dbaf3f218d56::t_d159e8b02bd9e8 4,11,35,91,101-106
+apps/desktop/src/renderer/src/components/connections-surface.test.tsx
+  s_37dbaf3f218d56::t_c65774aeb1af6a 1,8-23,25,28,40-55,59,67-77
+apps/desktop/src/renderer/src/components/connections-surface.tsx
+  s_37dbaf3f218d56::t_97cdec26009bc4 70,73,278-305,307,317
+apps/desktop/src/renderer/src/daemon/atoms.ts
+  s_37dbaf3f218d56::t_b30c37aa1eb511 149
+apps/desktop/src/renderer/src/features/connections-view.ts
+  s_37dbaf3f218d56::t_70c2a960aef071 3,5,48-56
+configs/lint/areas/d-06.ts
+  s_37dbaf3f218d56::t_72c91782cc8304 3-4,6-41
+configs/lint/areas/e-29.ts
+  s_37dbaf3f218d56::t_9f0ffc0627bf83 3-4,6-7
+configs/lint/areas/e-30.ts
+  s_37dbaf3f218d56::t_1acd4971afb24e 3-4,6-7
+docs/adr/0044-a-blocked-work-item-starts-on-the-stack-of-its-blockers.md
+  s_37dbaf3f218d56::t_32d10434f9bea8 68-70,84-89,96-98,104-107,111-112,136-138,142-146
+packages/engine/plugins/bundles/magic-patterns/mcp/magic-patterns.json
+  s_37dbaf3f218d56::t_eb3f7f7de8524e 1-26
+packages/engine/plugins/bundles/magic-patterns/plugin.json
+  s_37dbaf3f218d56::t_c09d9ae593588e 1-15
+packages/engine/plugins/catalog.json
+  s_37dbaf3f218d56::t_98c94af0d2e3d6 32-37
+packages/engine/src/coordination-writes.ts
+  s_37dbaf3f218d56::t_2d121cb4e3c0c2 1-50
+packages/engine/src/daemon-engine.ts
+  s_37dbaf3f218d56::t_1c51c2c015a92f 26,201-204,242
+packages/engine/src/hosted-plugin-install.test.ts
+  s_2ffa620aea21a6::t_b509b52713b5c3 1-7,21-74,76-92,94-98,100-102,106,115,118,125,132-136,139
+packages/engine/src/replay-harness.ts
+  s_37dbaf3f218d56::t_25b896bcd2eff9 13,86-87,379
+packages/engine/src/run-ledger.ts
+  s_37dbaf3f218d56::t_8acb04e3bef7a9 105
+packages/engine/src/run-plan.ts
+  s_37dbaf3f218d56::t_20ce13b6a09759 12,77
+packages/engine/src/run-preparation.ts
+  s_37dbaf3f218d56::t_497c1dcd6bad46 138-142
+packages/engine/src/run-recorder.test.ts
+  s_37dbaf3f218d56::t_3e2a34aa58ecdd 17,65
+packages/engine/src/run-recorder.ts
+  s_37dbaf3f218d56::t_dd48388e46f2bb 8,33
+packages/engine/src/session-store.test.ts
+  s_37dbaf3f218d56::t_e9ab047d11ca7d 16,35
+packages/engine/src/session-store.ts
+  s_37dbaf3f218d56::t_2e36c91be5c333 23,99-101
+packages/engine/src/slack-source.ts
+  s_37dbaf3f218d56::t_b652bbad5df8dc 124,222-224
+packages/engine/src/slack-write.test.ts
+  s_37dbaf3f218d56::t_e47ad871770224 104,109
+packages/engine/src/slack-write.ts
+  s_37dbaf3f218d56::t_3389c64cba3876 13,184-187,190-194,202,211,293,297-303
+packages/engine/src/sqlite-schema.ts
+  s_37dbaf3f218d56::t_0afd5fd0f1d2e1 52-54,57-59,67-69
+packages/engine/src/subagent-file.ts
+  s_37dbaf3f218d56::t_3d61fa469915b7 5,61-63,69,79
+packages/engine/src/trigger-observation-condition-state.test.ts
+  s_37dbaf3f218d56::t_ff3f820aa7e82e 13,164-165,171
+packages/engine/src/trigger-observation-condition-state.ts
+  s_37dbaf3f218d56::t_3f53db7af45447 1,3,10,12,30,40-41,43-57,72,74-76,83-129,132
+packages/engine/src/trigger-observation-decide.test.ts
+  s_37dbaf3f218d56::t_c445a455437716 1-258
+packages/engine/src/trigger-observation.test.ts
+  s_37dbaf3f218d56::t_4a37b2a73e92cd 1,42,45-72,81-86,177-182,217-218,220-221,224-229,258,262-264,270-272,277-282,309-315,322,341-346
+packages/engine/src/workflow-action-entry.ts
+  s_37dbaf3f218d56::t_b27440a603a54a 13,102,113
+packages/engine/src/workflow-action-plan-store.ts
+  s_37dbaf3f218d56::t_53d9fb24b8a185 118,121,131
+packages/engine/src/workflow-action-plan.ts
+  s_37dbaf3f218d56::t_cb7bacc1353b35 142,219
+packages/engine/src/workflow-actions-cogwork.ts
+  s_37dbaf3f218d56::t_325c18acc72de1 80,84
+packages/engine/src/workflow-actions-issue.ts
+  s_37dbaf3f218d56::t_e598d50e2beac6 117
+packages/engine/src/workflow-actions-source-control.ts
+  s_37dbaf3f218d56::t_92db5a732e3acb 42-51,67,160
+packages/engine/src/workflow-artifact-store.ts
+  s_37dbaf3f218d56::t_bd5bf4b78c1ec4 89,92
+packages/engine/src/workflow-machine-readiness.ts
+  s_37dbaf3f218d56::t_5fec359569f1ff 134-136
+packages/engine/src/workflow-notification.ts
+  s_37dbaf3f218d56::t_79bb9778b87333 2,20-23,28-29,31,36-37,39,56
+packages/engine/src/workflow-run-coding-template.test.ts
+  s_37dbaf3f218d56::t_1062b7a03a6975 8,217-220
+packages/engine/src/workflow-run-execution-context.ts
+  s_37dbaf3f218d56::t_78e5d2922b205d 51-53
+packages/engine/src/workflow-run-fixtures.ts
+  s_37dbaf3f218d56::t_7873e63f2903ff 10-11,18,74,130,152,184-186
+packages/engine/src/workflow-run-pending-plan.ts
+  s_37dbaf3f218d56::t_b6a0728913a71a 11,31,34,143,155
+packages/engine/src/workflow-run.ts
+  s_37dbaf3f218d56::t_a7920d61cf32cd 19,259,273-274,406
+packages/engine/src/workflow.ts
+  s_37dbaf3f218d56::t_89cc0e601b0eaf 44,140-141,143,146,189,197,231,234,257
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "67b129e4880ffa62333b0bf1fb51ae75757f8efe",
+  "prompts": {},
+  "sessions": {
+    "s_2ffa620aea21a6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9bbc9b76-8104-4c5d-8d85-252f85e4a356",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_37dbaf3f218d56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a6087d6e0cb3ac3c8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8b33b6596189b3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b617b05f-899a-4daa-9e3d-2d0e34961f0f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
