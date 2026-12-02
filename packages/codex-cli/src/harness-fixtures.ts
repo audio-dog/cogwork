@@ -244,9 +244,8 @@ const runner = (options: Partial<CodexRunnerOptions> = {}) =>
 
 const openSandbox = () => Effect.promise(() => localProcessSandbox({}).create({}));
 
-const destroySandbox = (sandbox: SandboxHandle) => Effect.promise(() => sandbox.destroy());
-
-const createSandbox = () => Effect.acquireRelease(openSandbox(), destroySandbox);
+const createSandbox = () =>
+  Effect.acquireRelease(openSandbox(), (sandbox) => Effect.promise(() => sandbox.destroy()));
 
 const ensureSuccess = (result: Awaited<ReturnType<SandboxHandle["process"]["exec"]>>) => {
   if (result.exitCode === 0) return Effect.void;
@@ -396,7 +395,6 @@ export {
   runInRepository,
   runner,
   sessionHandles,
-  sessionStore,
   sourceWrapperPath,
   structuredCapture,
   structuredCompletions,
