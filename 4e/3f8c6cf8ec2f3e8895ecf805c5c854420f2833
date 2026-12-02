@@ -1,0 +1,19 @@
+packages/engine/src/tools/file-diff-feed.ts
+  s_d1083b96409df0::t_10b23389b6b4ae 155-159,235-248,418-427
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4e3f8c6cf8ec2f3e8895ecf805c5c854420f2833",
+  "prompts": {},
+  "sessions": {
+    "s_d1083b96409df0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c0ec864-295a-4670-a660-685c7934acf0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
