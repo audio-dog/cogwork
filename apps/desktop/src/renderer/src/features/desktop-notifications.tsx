@@ -17,17 +17,18 @@ import { reportRendererError } from "./report-error";
 
 type NotificationPark = Pick<WorkflowPark, "item" | "summary">;
 
-const parkRequests = (parks: readonly NotificationPark[]) =>
-  parks.map((park) => {
-    const focus = keyOf(park.item);
-    const id = desktopNotificationIdOf(focus);
-    return {
-      id,
-      focus,
-      title: "Cogwork needs you",
-      body: `${focus}: ${park.summary}`.slice(0, desktopNotificationLimits.body),
-    } satisfies DesktopNotificationRequest;
-  });
+const parkRequest = (park: NotificationPark) => {
+  const focus = keyOf(park.item);
+  const id = desktopNotificationIdOf(focus);
+  return {
+    id,
+    focus,
+    title: "Cogwork needs you",
+    body: `${focus}: ${park.summary}`.slice(0, desktopNotificationLimits.body),
+  } satisfies DesktopNotificationRequest;
+};
+
+const parkRequests = (parks: readonly NotificationPark[]) => parks.map(parkRequest);
 
 export const notificationChanges = (previous: ReadonlySet<string>, parks: readonly NotificationPark[]) => {
   const current = parkRequests(parks);
@@ -121,8 +122,7 @@ export function DesktopNotificationCoordinator({
   const hasEnabledWorkflow = workflows.some(({ enabled }) => enabled);
   const parks = AsyncResult.isSuccess(attention) ? attention.value.parks : null;
 
-  useUpdateEffect(refreshAttention, [refreshAttention, activityOrdinal]);
-  useUpdateEffect(() => {
+  const syncNotifications = () => {
     if (!parks) return;
     const changes = notificationChanges(previous.current, parks);
     const shouldSync = hasEnabledWorkflow || previous.current.size > 0 || changes.current.length > 0;
@@ -140,8 +140,8 @@ export function DesktopNotificationCoordinator({
         hasSynced.current = true;
       })
       .catch((error) => reportRendererError(error, "desktop notifications"));
-  }, [parks, hasEnabledWorkflow]);
-  useUpdateEffect(() => {
+  };
+  const openNotifiedItem = () => {
     if (!navigation || !parks) return;
     const known = parks.some((park) => keyOf(park.item) === navigation);
     publishSnapshot({ navigation: null });
@@ -149,7 +149,11 @@ export function DesktopNotificationCoordinator({
     router
       .navigate({ to: "/attention", search: { layout: "board", focus: navigation } })
       .catch((error) => reportRendererError(error, "desktop notification navigation"));
-  }, [parks, navigation, router]);
+  };
 
-  return null;
+  useUpdateEffect(refreshAttention, [refreshAttention, activityOrdinal]);
+  useUpdateEffect(syncNotifications, [parks, hasEnabledWorkflow]);
+  useUpdateEffect(openNotifiedItem, [parks, navigation, router]);
+
+  return undefined;
 }

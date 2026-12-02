@@ -8,6 +8,7 @@ import {
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
@@ -266,26 +267,26 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
 
   const resolveStored = Effect.fn("CredentialStore.resolveStored")(function* (account: CredentialAccount) {
     const match = yield* matchStored(sources.stored, account);
-    if (!match) return null;
-    if (match.live) return match.credential;
+    if (!match) return Option.none<StoredCredential>();
+    if (match.live) return Option.some(match.credential);
     const clientId = account.oauthClientId ?? match.credential.oauthClientId;
     const refreshToken = match.credential.token.refreshToken;
     if (!clientId || !refreshToken) {
       yield* Effect.logInfo("stored credential expired and cannot be refreshed; falling through", {
         organization: match.credential.organization,
       });
-      return null;
+      return Option.none<StoredCredential>();
     }
-    return yield* gateFor(accountOf(match.credential)).withPermit(
-      rotate(sources.stored, refresh, account, match.credential, clientId, refreshToken),
-    );
+    return yield* gateFor(accountOf(match.credential))
+      .withPermit(rotate(sources.stored, refresh, account, match.credential, clientId, refreshToken))
+      .pipe(Effect.asSome);
   });
 
   const resolveStoredGrant = Effect.fn("CredentialStore.resolveStoredGrant")(function* (
     account: CredentialAccount,
   ) {
     const candidate = yield* resolveStored(account);
-    if (candidate) return storedCredential(candidate);
+    if (Option.isSome(candidate)) return storedCredential(candidate.value);
     return yield* new CredentialError({
       account: account.key,
       message: `no saved browser login for ${account.key}`,
@@ -339,7 +340,7 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
       return yield* Effect.firstSuccessOf(configured.map((entry) => resolveSource(account, entry)));
     }
     const candidate = yield* resolveStored(account);
-    if (candidate) return storedCredential(candidate);
+    if (Option.isSome(candidate)) return storedCredential(candidate.value);
     const granted = yield* grantedCredential(sources.clientCredentials, account);
     return granted ?? (yield* envCredential(account));
   });
@@ -365,7 +366,7 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
       clientCredentials: null,
       oauthClientId: null,
     });
-    if (credential) return;
+    if (Option.isSome(credential)) return;
     return yield* new CredentialError({
       account: connectionId,
       message: `no saved browser login for ${connectionId}`,
@@ -442,18 +443,16 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
         const previous = yield* gateFor(account).withPermit(
           sources.stored.load.pipe(
             Effect.map((entries) => entries.find((entry) => accountOf(entry) === account)),
-            Effect.flatMap((previous) => {
-              if (!previous && !remove) {
-                return Effect.fail(
-                  new CredentialError({
-                    account,
-                    message: "this credential store cannot stage a browser login",
-                    retryable: false,
-                  }),
-                );
-              }
-              return sources.stored.save(credential).pipe(Effect.map(() => previous));
-            }),
+            Effect.filterOrFail(
+              (previous) => previous !== undefined || remove !== undefined,
+              () =>
+                new CredentialError({
+                  account,
+                  message: "this credential store cannot stage a browser login",
+                  retryable: false,
+                }),
+            ),
+            Effect.tap(() => sources.stored.save(credential)),
           ),
         );
         const rollback = previous
@@ -461,7 +460,7 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
           : remove?.(credential.issueTracker, credential.organization);
         return yield* restore(effect).pipe(
           Effect.onError(() =>
-            rollback ? gateFor(account).withPermit(rollback).pipe(Effect.ignore) : Effect.void,
+            rollback ? Effect.ignore(gateFor(account).withPermit(rollback)) : Effect.void,
           ),
         );
       }),

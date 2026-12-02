@@ -16,6 +16,11 @@ function emit(next: WindowPreferences) {
   for (const listener of listeners) listener();
 }
 
+function emitSaved(next: WindowPreferences) {
+  emit(next);
+  return next;
+}
+
 function subscribe(onStoreChange: () => void): () => void {
   listeners.add(onStoreChange);
   if (cache.current === null) {
@@ -36,10 +41,7 @@ const persistPreferences = (next: Partial<WindowPreferences>) => {
     () => undefined,
     () => undefined,
   );
-  return write.then((preferences) => {
-    emit(preferences);
-    return preferences;
-  });
+  return write.then(emitSaved);
 };
 
 export function useWindowPreferences() {

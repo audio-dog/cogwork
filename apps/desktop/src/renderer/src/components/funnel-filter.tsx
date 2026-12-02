@@ -2,8 +2,10 @@ import { Button } from "@cogwork/ui/components/button";
 import { Checkbox } from "@cogwork/ui/components/checkbox";
 import { Popover, PopoverContent, PopoverTrigger } from "@cogwork/ui/components/popover";
 import { Separator } from "@cogwork/ui/components/separator";
+import { useAtom } from "@effect/atom-react";
 import { RiCheckLine, RiFilter3Line } from "@remixicon/react";
-import { createContext, type ReactNode, use, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { createContext, type ReactNode, use, useId } from "react";
 
 export interface FunnelOption {
   key: string;
@@ -61,8 +63,12 @@ export interface FunnelSelection {
   clear: () => void;
 }
 
+const funnelSelectionAtom = Atom.family((_instance: string) =>
+  Atom.make<ReadonlySet<string>>(new Set<string>()),
+);
+
 export function useFunnelSelection() {
-  const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set());
+  const [selected, setSelected] = useAtom(funnelSelectionAtom(useId()));
   return {
     selected,
     toggle: (key: string) => setSelected((current) => toggleFunnelKey(current, key)),
@@ -100,19 +106,19 @@ function FunnelFilterControl() {
             {state.selected.size === 0 && <RiCheckLine className="size-4 text-muted-foreground" />}
           </button>
           <Separator className="my-0.5" />
-          {state.options.map((opt) => {
-            const checked = state.selected.has(opt.key);
-            return (
-              <label
-                key={opt.key}
-                className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1.5 text-sm hover:bg-accent"
-              >
-                <Checkbox checked={checked} onCheckedChange={() => actions.toggle(opt.key)} />
-                <span className="flex-1 truncate">{opt.label}</span>
-                <span className="text-xs text-muted-foreground">{opt.count}</span>
-              </label>
-            );
-          })}
+          {state.options.map((opt) => (
+            <label
+              key={opt.key}
+              className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1.5 text-sm hover:bg-accent"
+            >
+              <Checkbox
+                checked={state.selected.has(opt.key)}
+                onCheckedChange={() => actions.toggle(opt.key)}
+              />
+              <span className="flex-1 truncate">{opt.label}</span>
+              <span className="text-xs text-muted-foreground">{opt.count}</span>
+            </label>
+          ))}
         </div>
       </PopoverContent>
     </Popover>
@@ -121,12 +127,11 @@ function FunnelFilterControl() {
 
 function FunnelFilterBanner() {
   const { state, actions } = useFunnelFilterContext("Banner");
-  if (state.selected.size === 0) return null;
   const names = state.options
     .filter((opt) => state.selected.has(opt.key))
     .map((opt) => opt.label)
     .join(", ");
-  return (
+  return state.selected.size > 0 ? (
     <div className="flex shrink-0 items-center gap-2 border-b bg-muted/30 px-3 py-1.5 text-xs text-muted-foreground">
       <RiFilter3Line className="size-3.5 shrink-0" />
       <span className="min-w-0 flex-1 truncate">{names}</span>
@@ -134,7 +139,7 @@ function FunnelFilterBanner() {
         Clear
       </button>
     </div>
-  );
+  ) : null;
 }
 
 export const FunnelFilter = {

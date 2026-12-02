@@ -6,8 +6,9 @@ import {
   WorkItemId,
   WorkspaceId,
 } from "@cogwork/contracts";
+import { describe, expect, it, vi } from "@effect/vitest";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { describe, expect, it, vi } from "vitest";
+import * as Struct from "effect/Struct";
 
 import {
   applyRunPreview,
@@ -173,7 +174,7 @@ describe("foldTranscript", () => {
 
     expect(entries).toEqual([
       { kind: "text", key: "text:m1", text: "parent text" },
-      { ...card("child-1", "reviewer"), status: "finished", text: "child text" },
+      Struct.assign(card("child-1", "reviewer"), { status: "finished", text: "child text" }),
     ]);
   });
 
@@ -190,8 +191,8 @@ describe("foldTranscript", () => {
     );
 
     expect(entries).toEqual([
-      { ...card("a", "reviewer"), status: "running", text: "review passed" },
-      { ...card("b", "tester"), status: "error", text: "tests ", message: "model overloaded" },
+      Struct.assign(card("a", "reviewer"), { status: "running", text: "review passed" }),
+      Struct.assign(card("b", "tester"), { status: "error", text: "tests ", message: "model overloaded" }),
     ]);
   });
 

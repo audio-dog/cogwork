@@ -219,6 +219,7 @@ export const request = (checkoutPath: string, operation = "operate") => {
       workContext: RunPlanWorkContext.make({
         reference: RunPlanWorkContextReference.make({ workItem: WorkItemId.make("#1"), url: null }),
         prose: RunPlanWorkContextProse.make({ body: "", comments: [] }),
+        resourceReferences: [],
         facts: RunPlanWorkContextFacts.make({
           assignees: [],
           openBlockers: 0,

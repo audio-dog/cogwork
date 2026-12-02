@@ -39,14 +39,14 @@ const reset = () => {
   registry.reset();
 };
 
+const restoredPanel = (text: string) => {
+  reset();
+  storageEntries.set("right-panel", text);
+  return panel();
+};
+
 const restore = <Persisted>(persisted: Persisted) =>
-  encodeJson({ state: persisted, version: 0 }).pipe(
-    Effect.map((text) => {
-      reset();
-      storageEntries.set("right-panel", text);
-      return panel();
-    }),
-  );
+  encodeJson({ state: persisted, version: 0 }).pipe(Effect.map(restoredPanel));
 
 describe("right-panel store", () => {
   beforeEach(reset);
@@ -138,7 +138,12 @@ describe("right-panel store", () => {
     setActive(surfaceIdAt(0));
 
     expect(panel().surfaces).toContainEqual(
-      expect.objectContaining({ ...itemFields("acme", "#50"), runId: runId("run-1") }),
+      expect.objectContaining({
+        kind: "item",
+        workspace: workspace("acme"),
+        workItem: workItem("#50"),
+        runId: runId("run-1"),
+      }),
     );
     expect(panel().surfaces.map((surface) => surface.id)).toEqual([surfaceIdAt(0), "attention"]);
   });

@@ -96,17 +96,19 @@ describe("ClockSource", () => {
     Effect.gen(function* () {
       const day = 86_400_000;
       const start = millis("2026-01-01T00:00:00Z");
-      const candidates = Array.from({ length: 60 }, (_, index) => ({
-        key: {
-          _tag: "Issue" as const,
-          workspace: WorkspaceId.make("cogwork"),
-          id: WorkItemId.make(`#${index + 1}`),
-        },
-        workspace: WorkspaceId.make("cogwork"),
-        lastTouchedAtMillis: start - (120 - index) * day,
-      }));
       const readPort: TriggerReadPort = {
-        sweep: () => Effect.succeed(candidates),
+        sweep: () =>
+          Effect.succeed(
+            Array.from({ length: 60 }, (_, index) => ({
+              key: {
+                _tag: "Issue" as const,
+                workspace: WorkspaceId.make("cogwork"),
+                id: WorkItemId.make(`#${index + 1}`),
+              },
+              workspace: WorkspaceId.make("cogwork"),
+              lastTouchedAtMillis: start - (120 - index) * day,
+            })),
+          ),
       };
       yield* TestClock.setTime(start);
       const events = yield* clockSource

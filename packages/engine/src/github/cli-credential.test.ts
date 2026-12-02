@@ -33,7 +33,7 @@ const handle = (exitCode: number, stdout = "", stderr = "") =>
     kill: () => Effect.void,
     getInputFd: () => Sink.drain,
     getOutputFd: () => Stream.empty,
-    unref: Effect.succeed(Effect.void),
+    unref: Effect.sync(() => Effect.void),
   });
 
 const commandText = (command: ChildProcess.Command) => {
@@ -58,13 +58,12 @@ const spawnerLayer = (
     Effect.gen(function* () {
       const commands = yield* SpawnedCommands;
       const attempts = yield* Ref.make(0);
-      return ChildProcessSpawner.make((command) => {
-        const text = commandText(command);
-        return Ref.update(commands, (current) => [...current, text]).pipe(
+      const spawnRecorded = (text: string) =>
+        Ref.update(commands, (current) => [...current, text]).pipe(
           Effect.andThen(Ref.updateAndGet(attempts, (current) => current + 1)),
           Effect.map((attempt) => response(text, attempt)),
         );
-      });
+      return ChildProcessSpawner.make((command) => spawnRecorded(commandText(command)));
     }),
   ).pipe(Layer.provideMerge(SpawnedCommands.layer));
 

@@ -131,24 +131,23 @@ const danglingContribution = (matches: readonly Contribution[], setting: Contrib
   };
 };
 
+const withDanglingSetting = (projected: Contribution[], setting: ContributionSettingRow) => {
+  const matches = projected.filter((contribution) => contribution.id === setting.contribution.id);
+  if (matches.some((contribution) => contribution.rows.some((row) => sameSettingScope(row, setting)))) {
+    return projected;
+  }
+  const dangling = danglingContribution(matches, setting);
+  if (dangling) projected.push(dangling);
+  return projected;
+};
+
 export const withDanglingSettings = (
   contributions: readonly Contribution[],
   settings: readonly ContributionSettingRow[],
 ) =>
   settings
     .filter((setting) => setting.diagnostic !== undefined)
-    .reduce<Contribution[]>(
-      (projected, setting) => {
-        const matches = projected.filter((contribution) => contribution.id === setting.contribution.id);
-        if (matches.some((contribution) => contribution.rows.some((row) => sameSettingScope(row, setting)))) {
-          return projected;
-        }
-        const dangling = danglingContribution(matches, setting);
-        if (dangling) projected.push(dangling);
-        return projected;
-      },
-      [...contributions],
-    );
+    .reduce<Contribution[]>(withDanglingSetting, [...contributions]);
 
 export const configurationPicture = (board: Board) => {
   const registered = registeredWorkspaces(board);
