@@ -1,0 +1,27 @@
+docs/research/github-stacked-pull-requests-for-cogwork.md
+  s_6bdb4e1d35f36b::t_a82a9c3a3d16c0 1-125
+docs/research/github-stacked-pull-requests-gh-stack-cli.md
+  s_6bdb4e1d35f36b::t_7dafb611cc200a 1-189
+docs/research/github-stacked-pull-requests-merging-and-building.md
+  s_6bdb4e1d35f36b::t_618e582d6f7f05 1-142
+docs/research/github-stacked-pull-requests-stack-object.md
+  s_6bdb4e1d35f36b::t_b08614ae7f371c 1-187
+docs/research/github-stacked-pull-requests.md
+  s_6bdb4e1d35f36b::t_5e9f81ac4d3012 1-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c87314f8ef5117bc4b1788780250e718b4bfcd2b",
+  "prompts": {},
+  "sessions": {
+    "s_6bdb4e1d35f36b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6c8482f2-0784-471f-849c-9db8edc14ec0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
