@@ -14,12 +14,14 @@ import {
   WorkflowWorkspaceSelection,
   WorkspaceId,
 } from "@cogwork/contracts";
+import { useAtom } from "@effect/atom-react";
 import { assert, beforeEach, describe, it, vi } from "@effect/vitest";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
+import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
-import { act, useState } from "react";
+import { act, useId } from "react";
 import { createRoot } from "react-dom/client";
 
 import { Attention } from "../components/attention-board";
@@ -240,6 +242,8 @@ const defaultClient = (): AttentionClient => ({
 
 const actOn = <A,>(run: () => A) => Effect.promise(() => act(() => Promise.resolve(run())));
 
+const focusAtom = Atom.family((_instance: string) => Atom.make<string | null>("issue:acme:%23817"));
+
 const renderAttention = (value: {
   snapshot: AttentionSnapshot;
   client: AttentionClient;
@@ -248,7 +252,7 @@ const renderAttention = (value: {
 }) =>
   Effect.gen(function* () {
     function Harness() {
-      const [focus, setFocus] = useState<string | null>("issue:acme:%23817");
+      const [focus, setFocus] = useAtom(focusAtom(useId()));
       return (
         <AttentionClientProvider
           snapshot={value.snapshot}

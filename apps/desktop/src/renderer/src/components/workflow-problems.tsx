@@ -7,8 +7,10 @@ import type {
 import { Button } from "@cogwork/ui/components/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@cogwork/ui/components/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
+import { useAtom } from "@effect/atom-react";
 import { RiErrorWarningLine, RiInformationLine } from "@remixicon/react";
-import { useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 export const problemsOf = (workflow: WorkflowRecord) => [...workflow.diagnostics, ...workflow.readiness];
 
@@ -101,6 +103,8 @@ export function ProblemMark({
   );
 }
 
+const problemsOpenAtom = Atom.family((_instance: string) => Atom.make(false));
+
 export function ProblemsButton({
   problems,
   workflowDocument,
@@ -108,7 +112,7 @@ export function ProblemsButton({
   readonly problems: ReadonlyArray<WorkflowDiagnostic>;
   readonly workflowDocument: WorkflowDocument;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useAtom(problemsOpenAtom(useId()));
   if (problems.length === 0) return null;
   const blocking = problems.some(blocksPublish);
   const show = (problem: WorkflowDiagnostic) => {

@@ -8,7 +8,8 @@ import type {
 } from "@cogwork/contracts";
 import { useAtom } from "@effect/atom-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { createContext, type ReactNode, use, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { createContext, type ReactNode, use, useId } from "react";
 
 import { deregisterWorkspaceAtom, rebindWorkspaceAtom, updateWorkspaceAtom } from "../daemon/atoms";
 import { BoardResult, useBoard } from "../features/activity-session";
@@ -70,14 +71,19 @@ export function WorkspacesProvider({ value, children }: { value: WorkspacesValue
   return <WorkspacesContext value={value}>{children}</WorkspacesContext>;
 }
 
+const rebindTargetAtom = Atom.family((_instance: string) => Atom.make<WorkspaceId | null>(null));
+const updateTargetAtom = Atom.family((_instance: string) => Atom.make<WorkspaceId | null>(null));
+const deregisterTargetAtom = Atom.family((_instance: string) => Atom.make<WorkspaceId | null>(null));
+
 export function LiveWorkspacesProvider({ children }: { children: ReactNode }) {
   const board = useBoard();
   const [rebindResult, runRebind] = useAtom(rebindWorkspaceAtom);
   const [updateResult, runUpdate] = useAtom(updateWorkspaceAtom);
   const [deregisterResult, runDeregister] = useAtom(deregisterWorkspaceAtom);
-  const [rebindTarget, setRebindTarget] = useState<WorkspaceId | null>(null);
-  const [updateTarget, setUpdateTarget] = useState<WorkspaceId | null>(null);
-  const [deregisterTarget, setDeregisterTarget] = useState<WorkspaceId | null>(null);
+  const instance = useId();
+  const [rebindTarget, setRebindTarget] = useAtom(rebindTargetAtom(instance));
+  const [updateTarget, setUpdateTarget] = useAtom(updateTargetAtom(instance));
+  const [deregisterTarget, setDeregisterTarget] = useAtom(deregisterTargetAtom(instance));
   const status = BoardResult.$match(board, {
     Initial: (): WorkspacesStatus => "loading",
     Failure: (): WorkspacesStatus => "offline",

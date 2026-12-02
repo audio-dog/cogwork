@@ -9,7 +9,7 @@ import {
   type RunId,
   RunWatchItem,
 } from "@cogwork/contracts";
-import { useAtomRefresh, useAtomSet, useAtomSubscribe, useAtomValue } from "@effect/atom-react";
+import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
 import * as Chunk from "effect/Chunk";
 import * as HashMap from "effect/HashMap";
@@ -19,7 +19,6 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { RpcClientError } from "effect/rpc/RpcClientError";
 import * as Schema from "effect/Schema";
-import { useCallback } from "react";
 
 import { runActivityAtom } from "../daemon/atoms";
 
@@ -489,24 +488,24 @@ export const makeTranscriptSource = () => {
   return (current: ActivityResult) => applyActivityResult(cell, current);
 };
 
-const runTranscript = Atom.family((runId: RunId) => ({
-  atom: Atom.map(runActivityAtom(runId), makeTranscriptSource()),
-  pump: makeTranscriptPump(),
-}));
+const runTranscriptAtom = Atom.family((runId: RunId) =>
+  Atom.map(runActivityAtom(runId), makeTranscriptSource()),
+);
+
+const transcriptPumpOf = (atom: Atom.Writable<TranscriptResult, void>) => {
+  const pump = makeTranscriptPump();
+  const pumpCurrent = (get: Atom.AtomContext, current: TranscriptResult) =>
+    pump(
+      current,
+      () => get.set(atom, undefined),
+      () => get.refresh(atom),
+    );
+  return Atom.make((get) => get.subscribe(atom, (current) => pumpCurrent(get, current), { immediate: true }));
+};
+
+const runTranscriptPumpAtom = Atom.family((runId: RunId) => transcriptPumpOf(runTranscriptAtom(runId)));
 
 export function useRunTranscript(runId: RunId) {
-  const transcript = runTranscript(runId);
-  const atom = transcript.atom;
-  const result = useAtomValue(atom);
-  const pull = useAtomSet(atom);
-  const refresh = useAtomRefresh(atom);
-
-  const pump = useCallback(
-    (current: TranscriptResult) => transcript.pump(current, pull, refresh),
-    [pull, refresh, transcript],
-  );
-
-  useAtomSubscribe(atom, pump, { immediate: true });
-
-  return result;
+  useAtomMount(runTranscriptPumpAtom(runId));
+  return useAtomValue(runTranscriptAtom(runId));
 }

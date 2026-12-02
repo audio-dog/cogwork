@@ -28,6 +28,7 @@ import {
   SelectValue,
 } from "@cogwork/ui/components/select";
 import { Switch } from "@cogwork/ui/components/switch";
+import { useAtom, useAtomInitialValues } from "@effect/atom-react";
 import {
   RiAddLine,
   RiArrowLeftLine,
@@ -39,7 +40,8 @@ import {
 } from "@remixicon/react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
-import { useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import { documentNodeIds, freshNodeId } from "../features/workflow-defaults";
 import { importReviewMark } from "../features/workflow-import-review";
@@ -490,6 +492,8 @@ function Triggers() {
   );
 }
 
+const reviewMarksAtom = Atom.family((_instance: string) => Atom.make<readonly string[]>([]));
+
 export function WorkflowEditor({
   workflow,
   importReview = [],
@@ -499,7 +503,9 @@ export function WorkflowEditor({
   readonly importReview?: readonly string[];
   readonly onPublished?: () => void;
 }) {
-  const [reviewMarks, setReviewMarks] = useState(importReview);
+  const marks = reviewMarksAtom(useId());
+  useAtomInitialValues([[marks, importReview]]);
+  const [reviewMarks, setReviewMarks] = useAtom(marks);
   const dismissImportReview = (mark: string) =>
     setReviewMarks((current) => current.filter((item) => item !== mark));
   return (
