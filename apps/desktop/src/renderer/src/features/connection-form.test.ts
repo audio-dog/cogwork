@@ -2,6 +2,7 @@ import { ConnectionSource } from "@cogwork/contracts";
 import { assert, describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
+import * as Schema from "effect/Schema";
 
 import {
   type EstablishmentFields,
@@ -9,6 +10,8 @@ import {
   emptyEstablishmentFields,
   establishmentFrom,
 } from "./connection-form";
+
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 const validate = (fields: Partial<EstablishmentFields>) =>
   EstablishmentFieldsValidator["~standard"].validate({
@@ -56,7 +59,7 @@ describe("Connection form", () => {
       assert.notProperty(establishment, "account");
       if (!ConnectionSource.guards.ApiKey(establishment.source))
         throw new Error("expected an API key source");
-      assert.notInclude(JSON.stringify(establishment), "ghp_secret");
+      assert.notInclude(yield* encodeJson(establishment), "ghp_secret");
       assert.strictEqual(Redacted.value(establishment.source.key), "ghp_secret");
     }),
   );

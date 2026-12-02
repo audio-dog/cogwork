@@ -121,6 +121,7 @@ describe("daemon composition", () => {
               ["/api/reactions.add", "/api/chat.postMessage"].includes(new URL(request.url).pathname),
           ),
           (request) => Effect.promise(() => request.json()),
+          { concurrency: 1 },
         );
       const writesBeforeApproval = yield* slackWriteBodies();
       assert.deepStrictEqual(

@@ -2,7 +2,6 @@ import { WorkflowNodeId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 
 import { make } from "./context-assembler";
 import {
@@ -13,8 +12,6 @@ import {
   type StubFsOptions,
   type WriteCall,
 } from "./context-assembler-fixtures";
-
-const workflowNodeId = Schema.decodeSync(WorkflowNodeId);
 
 const workspaceOverrideDir = "/home/.cogwork/workspaces/gh/operating-instructions/implement-agent";
 const engineInstructions = {
@@ -109,11 +106,11 @@ describe("ContextAssembler.assemble", () => {
           instruction: "Keep the change focused.",
           questions: [
             {
-              id: workflowNodeId("decision"),
+              id: WorkflowNodeId.make("decision"),
               text: "What should happen?",
               choices: [
-                { id: workflowNodeId("ship"), name: "Ship it" },
-                { id: workflowNodeId("stop"), name: "Stop" },
+                { id: WorkflowNodeId.make("ship"), name: "Ship it" },
+                { id: WorkflowNodeId.make("stop"), name: "Stop" },
               ],
             },
           ],

@@ -1,4 +1,25 @@
-import { HarnessName, RunPlan, type RunPlanSubagent, SessionId } from "@cogwork/contracts";
+import {
+  HarnessName,
+  RunId,
+  RunPlan,
+  RunPlanHarness,
+  RunPlanInstruction,
+  RunPlanMessage,
+  RunPlanObservation,
+  RunPlanOperatingInstructions,
+  RunPlanPersistence,
+  RunPlanProvenance,
+  RunPlanResource,
+  RunPlanSandbox,
+  RunPlanWorkContext,
+  RunPlanWorkContextComment,
+  RunPlanWorkContextFacts,
+  RunPlanWorkContextProse,
+  RunPlanWorkContextReference,
+  type RunPlanSubagent,
+  SessionId,
+  WorkItemId,
+} from "@cogwork/contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
@@ -14,7 +35,6 @@ import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
 
 import { ContextAssembler, type ContextAssemblerService, type InstructionLayer } from "./context-assembler";
 import { CredentialError, CredentialStore, type CredentialStoreService } from "./credential-store";
@@ -24,8 +44,8 @@ import { SessionStore, type SessionStoreService } from "./session-store";
 import { policyForProfile } from "./tools/policy";
 
 export const SECRET = "sk-super-secret-value";
-export const harnessName = Schema.decodeSync(HarnessName)("provider");
-export const sessionId = Schema.decodeSync(SessionId)("sess-resume-1");
+export const harnessName = HarnessName.make("provider");
+export const sessionId = SessionId.make("sess-resume-1");
 
 export const sampleLayer: InstructionLayer = {
   kind: "operating-instructions",
@@ -150,17 +170,28 @@ export const request = (overrides: RequestOverrides): HarnessRequest => {
   const operation = overrides.operation ?? "operate";
   const profile = operation === "triage" ? "read-only" : "full";
   const structuredOutput = { type: "object" as const };
+  const observation = RunPlanObservation.make({ generation: 1, observedAtMillis: 1 });
   return {
-    plan: Schema.decodeSync(RunPlan)({
-      id: "run-provider-test",
+    plan: RunPlan.make({
+      id: RunId.make("run-provider-test"),
       operation,
-      harness: { name: harnessName, model: overrides.model ?? "openai/gpt-4o", options: {}, profile },
-      instructions: [{ ...sampleLayer, kind: "repo" }],
-      operatingInstructions: {
+      harness: RunPlanHarness.make({
+        name: harnessName,
+        model: overrides.model ?? "openai/gpt-4o",
+        options: {},
+        profile,
+      }),
+      instructions: [RunPlanInstruction.make({ ...sampleLayer, kind: "repo" })],
+      operatingInstructions: RunPlanOperatingInstructions.make({
         name: "implement-agent",
         path: "/operating-instructions/implement-agent",
-        resources: [{ source: "/operating-instructions/implement-agent/GUIDE.md", content: "guide" }],
-      },
+        resources: [
+          RunPlanResource.make({
+            source: "/operating-instructions/implement-agent/GUIDE.md",
+            content: "guide",
+          }),
+        ],
+      }),
       tools: ["read", "write", "edit", "bash", "glob", "grep", "webfetch"],
       skills: [],
       mcp: [],
@@ -169,37 +200,42 @@ export const request = (overrides: RequestOverrides): HarnessRequest => {
       middleware: ["persistence", "instruction-context"],
       structuredOutput,
       connections: [],
-      messages: [{ role: "user", content: "do the thing" }],
-      workContext: {
-        reference: { workItem: "#1", url: null },
-        prose: {
+      messages: [RunPlanMessage.make({ role: "user", content: "do the thing" })],
+      workContext: RunPlanWorkContext.make({
+        reference: RunPlanWorkContextReference.make({ workItem: WorkItemId.make("#1"), url: null }),
+        prose: RunPlanWorkContextProse.make({
           body: "Ship the requested provider change.",
           comments: [
-            {
+            RunPlanWorkContextComment.make({
               author: "maintainer",
               authorAssociation: "MEMBER",
               body: "Keep the adapter contract stable.",
               createdAtMillis: 2,
-            },
+            }),
           ],
-        },
-        facts: { assignees: [], openBlockers: 0, claim: null, priority: "medium" },
-        observation: { generation: 1, observedAtMillis: 1 },
-      },
-      sandbox: {
+        }),
+        facts: RunPlanWorkContextFacts.make({
+          assignees: [],
+          openBlockers: 0,
+          claim: null,
+          priority: "medium",
+        }),
+        observation,
+      }),
+      sandbox: RunPlanSandbox.make({
         workspace: overrides.checkoutPath === undefined ? "/tmp/does-not-matter" : overrides.checkoutPath,
         policy: profile,
         commands: { allow: [], deny: [] },
         connections: [],
-      },
-      persistence: { sessionKind: "owned-transcript" },
-      provenance: {
+      }),
+      persistence: RunPlanPersistence.make({ sessionKind: "owned-transcript" }),
+      provenance: RunPlanProvenance.make({
         resolution: [],
         stamps: [],
         projectedNames: [],
         projection: [],
-        observation: { generation: 1, observedAtMillis: 1 },
-      },
+        observation,
+      }),
     }),
     session: "session" in overrides ? (overrides.session ?? null) : sessionId,
     access: { policy: policyForProfile(profile), secrets: new Map(), allowedDomains: [] },

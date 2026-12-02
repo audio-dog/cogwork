@@ -1,4 +1,5 @@
 import {
+  IssueTrackerType,
   WorkflowCatalogKey,
   WorkflowId,
   WorkflowNodeId,
@@ -7,44 +8,48 @@ import {
   WorkspaceId,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
 
 import type { ListedTrackerItem, TrackerComment, TrackerTriggerRead } from "./issue-tracker";
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
 import type { TriggerSubscription } from "./trigger-source";
 
-export const workspaceId = Schema.decodeSync(WorkspaceId)("github-workspace");
-const linearWorkspaceId = Schema.decodeSync(WorkspaceId)("linear-workspace");
-const registered = (
-  id: WorkspaceId,
-  issueTracker: (typeof WorkspaceConfig.Encoded)["issueTracker"],
-): RegisteredWorkspace => ({
+export const workspaceId = WorkspaceId.make("github-workspace");
+const linearWorkspaceId = WorkspaceId.make("linear-workspace");
+const registered = (id: WorkspaceId, issueTracker: WorkspaceConfig["issueTracker"]): RegisteredWorkspace => ({
   source: "test",
   contributions: [],
-  config: Schema.decodeSync(WorkspaceConfig)({
+  config: WorkspaceConfig.make({
     id,
     displayName: id,
     checkoutPath: `/repos/${id}`,
     issueTracker,
+    linearHistory: false,
   }),
 });
-const githubWorkspace = registered(workspaceId, { type: "github" });
-const linearWorkspace = registered(linearWorkspaceId, { type: "linear", teams: ["AUD"] });
+const githubWorkspace = registered(workspaceId, {
+  type: IssueTrackerType.make("github"),
+  connectionId: "unbound",
+});
+const linearWorkspace = registered(linearWorkspaceId, {
+  type: IssueTrackerType.make("linear"),
+  connectionId: "unbound",
+  teams: ["AUD"],
+});
 export const registryState = { workspaces: [linearWorkspace, githubWorkspace], failures: [] };
-export const workflow = Schema.decodeSync(WorkflowId)("coding");
-export const issueHasLabelKey = Schema.decodeSync(WorkflowCatalogKey)("github.issue-has-label");
-export const newCommentKey = Schema.decodeSync(WorkflowCatalogKey)("github.new-comment-from-person");
-export const linearNewCommentKey = Schema.decodeSync(WorkflowCatalogKey)("linear.new-comment-from-person");
-export const issueNotBlockedKey = Schema.decodeSync(WorkflowCatalogKey)("github.issue-not-blocked");
-export const firstIssueId = Schema.decodeSync(WorkItemId)("#1");
-export const unchangedIssueId = Schema.decodeSync(WorkItemId)("#3");
-export const commentedTrigger = Schema.decodeSync(WorkflowNodeId)("commented");
+export const workflow = WorkflowId.make("coding");
+export const issueHasLabelKey = WorkflowCatalogKey.make("github.issue-has-label");
+export const newCommentKey = WorkflowCatalogKey.make("github.new-comment-from-person");
+export const linearNewCommentKey = WorkflowCatalogKey.make("linear.new-comment-from-person");
+export const issueNotBlockedKey = WorkflowCatalogKey.make("github.issue-not-blocked");
+export const firstIssueId = WorkItemId.make("#1");
+export const unchangedIssueId = WorkItemId.make("#3");
+export const commentedTrigger = WorkflowNodeId.make("commented");
 export const label = [{ id: "label", value: "needs-triage" }];
 
 export const subscription = (entry: WorkflowCatalogKey, trigger: string): TriggerSubscription => ({
   workflow,
-  trigger: Schema.decodeSync(WorkflowNodeId)(trigger),
-  operation: Schema.decodeSync(WorkflowNodeId)("follow-up"),
+  trigger: WorkflowNodeId.make(trigger),
+  operation: WorkflowNodeId.make("follow-up"),
   entry,
   parameters: label,
   filters: [],
@@ -53,7 +58,7 @@ export const subscription = (entry: WorkflowCatalogKey, trigger: string): Trigge
 });
 
 export const item = (number: number, overrides: Partial<ListedTrackerItem> = {}): ListedTrackerItem => ({
-  id: Schema.decodeSync(WorkItemId)(`#${number}`),
+  id: WorkItemId.make(`#${number}`),
   title: `Issue ${number}`,
   url: `https://github.com/acme/example/issues/${number}`,
   assignees: [],

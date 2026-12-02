@@ -94,7 +94,10 @@ describe("GitHub Trigger sources", () => {
           ])
           .pipe(Stream.take(1), Stream.runCollect);
 
-        assert.deepStrictEqual(getPull.mock.calls.map(([, number]) => number).toSorted(), [10, 12]);
+        assert.deepStrictEqual(
+          getPull.mock.calls.map(([, number]) => number).toSorted((left, right) => left - right),
+          [10, 12],
+        );
         assert.deepStrictEqual(
           listPullFiles.mock.calls.map(([, baseSha, headSha]) => [baseSha, headSha]),
           [["base-sha", "head-sha"]],
@@ -191,7 +194,7 @@ describe("GitHub Trigger sources", () => {
         "- typecheck: completed, failure, no details URL\n  - Title: none\n  - Summary:\n    none\n  - Log excerpt:\n    unavailable",
       );
       assert.deepStrictEqual(
-        getActionsJobLogExcerpt.mock.calls.map(([, jobId]) => jobId).toSorted(),
+        getActionsJobLogExcerpt.mock.calls.map(([, jobId]) => jobId).toSorted((left, right) => left - right),
         [801, 802],
       );
     }).pipe(

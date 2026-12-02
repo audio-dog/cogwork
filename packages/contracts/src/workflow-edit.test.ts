@@ -1,15 +1,8 @@
 import { assert, describe, it } from "@effect/vitest";
 
+import { WorkflowCatalogKey, WorkflowDocument, WorkflowNodeId } from "./workflow";
 import { applyWorkflowEdits, type WorkflowEditBatch } from "./workflow-edit";
-import {
-  baseDocument,
-  codesOf,
-  decodeCatalogKey,
-  decodeDocument,
-  decodeNodeId,
-  operation,
-  transition,
-} from "./workflow-fixtures";
+import { baseDocument, codesOf, operation, transition } from "./workflow-fixtures";
 import { decodeWorkflowDocument } from "./workflow-validation";
 
 describe("Workflow edits", () => {
@@ -26,16 +19,16 @@ describe("Workflow edits", () => {
 
   it("refuses edits that exceed the answer-space bound", () => {
     const questions = Array.from({ length: 12 }, (_, index) => ({
-      id: `question-${index}`,
+      id: WorkflowNodeId.make(`question-${index}`),
       text: `Question ${index}`,
       choices: [
-        { id: "yes", name: "Yes" },
-        { id: "no", name: "No" },
+        { id: WorkflowNodeId.make("yes"), name: "Yes" },
+        { id: WorkflowNodeId.make("no"), name: "No" },
       ],
     }));
     const targetQuestion = questions[0];
     if (!targetQuestion) throw new Error("missing target Question");
-    const document = decodeDocument({
+    const document = WorkflowDocument.make({
       ...baseDocument,
       operations: [{ ...operation, questions }],
     });
@@ -43,8 +36,8 @@ describe("Workflow edits", () => {
       {
         _tag: "AddChoice",
         operation: operation.id,
-        question: decodeNodeId(targetQuestion.id),
-        choice: { id: decodeNodeId("maybe"), name: "Maybe" },
+        question: targetQuestion.id,
+        choice: { id: WorkflowNodeId.make("maybe"), name: "Maybe" },
       },
     ]);
 
@@ -58,17 +51,18 @@ describe("Workflow edits", () => {
   });
 
   it("applies removal cascades before validating the final document", () => {
-    const withNext = decodeDocument({
+    const nextId = WorkflowNodeId.make("next");
+    const withNext = WorkflowDocument.make({
       ...baseDocument,
-      triggers: [{ ...baseDocument.triggers[0], start: "next" }],
+      triggers: [{ ...baseDocument.triggers[0], start: nextId }],
       operations: [
-        { ...operation, transitions: [{ ...transition, handOff: "next" }] },
-        { ...operation, id: "next" },
+        { ...operation, transitions: [{ ...transition, handOff: nextId }] },
+        { ...operation, id: nextId },
       ],
     });
     const result = applyWorkflowEdits(withNext, [
-      { _tag: "RemoveOperation", operation: decodeNodeId("next") },
-      { _tag: "RemoveTrigger", trigger: decodeNodeId("issue-opened") },
+      { _tag: "RemoveOperation", operation: nextId },
+      { _tag: "RemoveTrigger", trigger: WorkflowNodeId.make("issue-opened") },
     ]);
 
     assert.strictEqual(result._tag, "Ok");
@@ -78,7 +72,7 @@ describe("Workflow edits", () => {
   });
 
   it("drops transitions that name a removed question or choice", () => {
-    const document = decodeDocument({
+    const document = WorkflowDocument.make({
       ...baseDocument,
       operations: [
         {
@@ -86,20 +80,20 @@ describe("Workflow edits", () => {
           transitions: [
             {
               ...transition,
-              when: [{ question: "decision", choice: "yes" }],
+              when: [{ question: WorkflowNodeId.make("decision"), choice: WorkflowNodeId.make("yes") }],
             },
           ],
         },
       ],
     });
     const edits = [
-      [{ _tag: "RemoveQuestion", operation: operation.id, question: decodeNodeId("decision") }],
+      [{ _tag: "RemoveQuestion", operation: operation.id, question: WorkflowNodeId.make("decision") }],
       [
         {
           _tag: "RemoveChoice",
           operation: operation.id,
-          question: decodeNodeId("decision"),
-          choice: decodeNodeId("yes"),
+          question: WorkflowNodeId.make("decision"),
+          choice: WorkflowNodeId.make("yes"),
         },
       ],
     ] as const;
@@ -113,8 +107,8 @@ describe("Workflow edits", () => {
   });
 
   it("adds a Trigger filter once, removes it, and clears filters when the entry changes", () => {
-    const trigger = decodeNodeId("issue-opened");
-    const filter = { entry: decodeCatalogKey("github.issue-not-blocked") };
+    const trigger = WorkflowNodeId.make("issue-opened");
+    const filter = { entry: WorkflowCatalogKey.make("github.issue-not-blocked") };
     const added = applyWorkflowEdits(baseDocument, [
       { _tag: "AddTriggerFilter", trigger, filter },
       { _tag: "AddTriggerFilter", trigger, filter },
@@ -130,7 +124,11 @@ describe("Workflow edits", () => {
     assert.deepStrictEqual(added.value.triggers[0]?.filters, [filter]);
     assert.deepStrictEqual(filtersAfter({ _tag: "RemoveTriggerFilter", trigger, entry: filter.entry }), []);
     assert.deepStrictEqual(
-      filtersAfter({ _tag: "SetTriggerEntry", trigger, entry: decodeCatalogKey("github.issue-closed") }),
+      filtersAfter({
+        _tag: "SetTriggerEntry",
+        trigger,
+        entry: WorkflowCatalogKey.make("github.issue-closed"),
+      }),
       [],
     );
   });

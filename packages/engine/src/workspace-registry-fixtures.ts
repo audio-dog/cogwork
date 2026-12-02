@@ -1,4 +1,4 @@
-import { WorkspaceRegistration } from "@cogwork/contracts";
+import { IssueTrackerType, WorkspaceRegistration } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -10,13 +10,13 @@ import * as Schema from "effect/Schema";
 import { Git, type GitService } from "./git";
 import { layerAt, readOnlyLayerAt } from "./registry";
 
-export const registration = Schema.decodeSync(WorkspaceRegistration);
+export const registration = Schema.decodeEffect(WorkspaceRegistration);
 
 export const githubRegistration = (name: string, checkoutPath: string) =>
-  registration({
+  WorkspaceRegistration.make({
     displayName: name,
     checkoutPath,
-    issueTracker: { type: "github" },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
     linearHistory: false,
   });
 

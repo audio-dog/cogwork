@@ -118,7 +118,10 @@ layer(NodeServices.layer)((it) => {
         assert.strictEqual(Option.getOrUndefined(ready)?.trim(), "locked");
 
         const bootFiber = yield* Effect.forkChild(storeAt(storePath));
-        yield* Effect.forEach(Array.from({ length: 20 }), () => Effect.yieldNow, { discard: true });
+        yield* Effect.forEach(Array.from({ length: 20 }), () => Effect.yieldNow, {
+          concurrency: 1,
+          discard: true,
+        });
         assert.isUndefined(bootFiber.pollUnsafe());
 
         yield* child.kill({ killSignal: "SIGTERM", forceKillAfter: "5 seconds" });

@@ -118,14 +118,14 @@ const scrubValue = (value: unknown, secrets: ReadonlyArray<string>): unknown => 
 };
 
 export const scrubEvent = (event: AgUiEvent, secrets: ReadonlyArray<string>) => {
-  if (secrets.length === 0) return event;
+  if (secrets.length === 0) return Effect.succeed(event);
   const scrubbed = Object.fromEntries(
     Object.entries(event).map(([key, value]) => [
       key,
       eventMetadataFields.has(key) ? value : scrubValue(value, secrets),
     ]),
   );
-  return Schema.decodeUnknownSync(AgUiEvent)(scrubbed);
+  return Schema.decodeUnknownEffect(AgUiEvent)(scrubbed).pipe(Effect.orDie);
 };
 
 export const scrubHarnessError = (error: HarnessError, secrets: ReadonlyArray<string>) =>

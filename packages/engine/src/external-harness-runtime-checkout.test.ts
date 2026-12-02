@@ -12,6 +12,7 @@ import { getSandbox } from "@tanstack/ai-sandbox";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Stream from "effect/Stream";
+import * as Struct from "effect/Struct";
 
 import { externalHarnessRunner } from "./external-harness-runtime";
 import { mergeCheckoutFileDiffs } from "./external-harness-runtime-events";
@@ -43,7 +44,9 @@ describe("external Harness runtime checkout", { timeout: 30_000 }, () => {
 
         yield* harness
           .run({
-            plan: RunPlan.make({ ...request, sandbox: { ...request.sandbox, workspace: checkout } }),
+            plan: RunPlan.make(
+              Struct.assign(request, { sandbox: Struct.assign(request.sandbox, { workspace: checkout }) }),
+            ),
             session: freshSession,
             access: ungrantedAccess,
             mcpCredentials: new Map(),
@@ -100,15 +103,16 @@ describe("external Harness runtime checkout", { timeout: 30_000 }, () => {
               reads.push(result.stdout);
             });
         };
-        const plan = RunPlan.make({
-          ...request,
-          sandbox: { ...request.sandbox, workspace: checkout },
-          operatingInstructions: RunPlanOperatingInstructions.make({
-            name: "implement-agent",
-            path: resourceDirectory,
-            resources: [RunPlanResource.make({ source: resource, content: "supporting guide" })],
+        const plan = RunPlan.make(
+          Struct.assign(request, {
+            sandbox: Struct.assign(request.sandbox, { workspace: checkout }),
+            operatingInstructions: RunPlanOperatingInstructions.make({
+              name: "implement-agent",
+              path: resourceDirectory,
+              resources: [RunPlanResource.make({ source: resource, content: "supporting guide" })],
+            }),
           }),
-        });
+        );
         const base = descriptor(terminalEvents, probe);
         const harness = make([
           externalHarnessRunner(
@@ -150,11 +154,12 @@ describe("external Harness runtime checkout", { timeout: 30_000 }, () => {
         const runAt = (id: RunId, workspace: string) =>
           harness
             .run({
-              plan: RunPlan.make({
-                ...request,
-                id,
-                sandbox: { ...request.sandbox, workspace },
-              }),
+              plan: RunPlan.make(
+                Struct.assign(request, {
+                  id,
+                  sandbox: Struct.assign(request.sandbox, { workspace }),
+                }),
+              ),
               session: resumedSession,
               access: ungrantedAccess,
               mcpCredentials: new Map(),

@@ -98,7 +98,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const checkoutPath = yield* makeCheckout(root, "allowlist");
       const context = yield* Layer.build(registryLayerAt(storePath));
       const change = yield* Context.get(context, WorkspaceManagement).register(
-        registration({
+        yield* registration({
           displayName: "allowlist",
           checkoutPath,
           issueTracker: { type: "linear", teams: ["ENG"] },
@@ -158,7 +158,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const context = yield* Layer.build(registryLayerAt(storePath));
       const management = Context.get(context, WorkspaceManagement);
       const change = yield* management.register(
-        registration({
+        yield* registration({
           displayName: "settings",
           checkoutPath,
           issueTracker: { type: "linear", teams: ["ENG"] },
