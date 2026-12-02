@@ -128,3 +128,5 @@ export const make = (
 
     return { admit, recheck };
   });
+
+export type Admit = Effect.Success<ReturnType<typeof make>>["admit"];

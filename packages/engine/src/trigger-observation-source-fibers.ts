@@ -12,7 +12,7 @@ import * as Stream from "effect/Stream";
 import { DaemonEventBus } from "./daemon-event-bus";
 import { providerPollInterval } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";
-import type * as TriggerAdmit from "./trigger-observation-admit";
+import type { Admit } from "./trigger-observation-admit";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import { fingerprintOf, sourceSubscriptions, subscriptionsOf } from "./trigger-observation-subscriptions";
 import { SweepReadPort } from "./trigger-observation-sweep";
@@ -33,8 +33,6 @@ const waitForRetry = (failure: SourceFailure) => {
   ];
   return retryRules.find(({ matches }) => matches)?.wait ?? Effect.sleep(failure.retryAfterMillis ?? 0);
 };
-
-type Admit = Effect.Success<ReturnType<typeof TriggerAdmit.make>>["admit"];
 
 export const make = (
   sources: ReadonlyArray<TriggerSource>,

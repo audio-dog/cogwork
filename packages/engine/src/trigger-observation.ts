@@ -11,13 +11,13 @@ import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
-import { type CoordinationError } from "./coordination";
-import { type TriggerAdmission } from "./trigger-observation-admission";
+import type { CoordinationError } from "./coordination";
+import type { TriggerAdmission } from "./trigger-observation-admission";
 import * as TriggerAdmit from "./trigger-observation-admit";
 import { layer as assigneeGateLayer } from "./trigger-observation-assignees";
 import * as TriggerEligibility from "./trigger-observation-eligibility";
 import * as TriggerSourceFibers from "./trigger-observation-source-fibers";
-import { type TriggerObservationStoreError } from "./trigger-observation-store";
+import type { TriggerObservationStoreError } from "./trigger-observation-store";
 import { layer as sweepReadPortLayer } from "./trigger-observation-sweep";
 import { Recheck, TriggerSources } from "./trigger-source";
 
