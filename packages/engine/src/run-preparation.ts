@@ -34,11 +34,11 @@ import type { RegisteredWorkspace } from "./projector";
 import { resourceReferencesOf } from "./resource-references";
 import { RunLedger } from "./run-ledger";
 import { subagentMembers } from "./run-plan";
-import { mcpServerSwitchedOn, pluginMcpServers } from "./run-plan-mcp";
+import { mcpServerSwitchedOn, type PluginMcpInput, pluginMcpServers } from "./run-plan-mcp";
 import { admissionProse, HarnessPreflight, harnessOptions } from "./run-plan-resolution";
 import { SessionStore } from "./session-store";
 import { SourceControlProvider } from "./source-control";
-import { ToolGate } from "./tool-gate";
+import { type GatedMcpServer, ToolGate } from "./tool-gate";
 import { runWorkspaceOf, type TriggerAdmission } from "./trigger-observation-admission";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { ticketSlug, WorktreeManager } from "./worktree";
@@ -70,10 +70,49 @@ const worktreeBlocked = ({ reason, branch, path, operation, unmergedPaths }: Wor
     { disableChecks: true },
   );
 
-const readsSystem = ({ kind, load }: PluginContribution, system: ResourceSystem) =>
-  kind === "mcp-server" &&
-  PluginContributionLoad.guards.Loaded(load) &&
-  load.mcpServer?.reads.includes(system) === true;
+const readsSystem = ({ load }: PluginContribution, system: ResourceSystem) =>
+  PluginContributionLoad.guards.Loaded(load) && load.mcpServer?.reads.includes(system) === true;
+
+interface McpRequirement {
+  readonly candidates: ReadonlyArray<string>;
+  readonly unadmitted: HarnessPreflight;
+}
+
+const linkedSystems = (admission: TriggerAdmission) => [
+  ...new Set(resourceReferencesOf(admissionProse(admission)).map(({ system }) => system)),
+];
+
+const mcpRequirements = (
+  requires: ReadonlyArray<NeedIdentity>,
+  systems: ReadonlyArray<ResourceSystem>,
+  sources: PluginMcpInput,
+): ReadonlyArray<McpRequirement> => {
+  const switchedOn = sources.contributions.filter(
+    (contribution) => contribution.kind === "mcp-server" && mcpServerSwitchedOn({ ...sources, contribution }),
+  );
+  const required = switchedOn
+    .filter(({ id }) => requires.includes(NeedIdentity.make(id)))
+    .map(({ id }) => ({
+      candidates: [id],
+      unadmitted: HarnessPreflight.NeedMissing({ need: NeedIdentity.make(id) }),
+    }));
+  const read = systems.flatMap((system) => {
+    const readers = switchedOn
+      .filter((contribution) => readsSystem(contribution, system))
+      .map(({ id }) => id);
+    if (readers.length === 0) return [];
+    return [
+      {
+        candidates: readers,
+        unadmitted: HarnessPreflight.ResourceUnread({
+          system,
+          readers: readers.map((reader) => NeedIdentity.make(reader)),
+        }),
+      },
+    ];
+  });
+  return [...required, ...read];
+};
 
 const exhaustedUnlessRetryable = (error: { readonly retryable: boolean; readonly message: string }) =>
   error.retryable
@@ -154,22 +193,36 @@ export const make = Effect.gen(function* () {
     return { contributions, settings, workspace, gateEndpoint: toolGate.endpoint };
   });
 
-  const unreadResource = Effect.fn("RunPreparation.unreadResource")(function* (admission: TriggerAdmission) {
-    const systems = new Set(resourceReferencesOf(admissionProse(admission)).map(({ system }) => system));
-    if (systems.size === 0) return undefined;
+  const probe = (server: GatedMcpServer) =>
+    toolGate.verify(server).pipe(
+      Effect.match({
+        onSuccess: () => undefined,
+        onFailure: ({ message }) =>
+          HarnessPreflight.McpServerUnready({ need: NeedIdentity.make(server.identity), reason: message }),
+      }),
+    );
+
+  const unmet = Effect.fn("RunPreparation.unmet")(function* (
+    { candidates, unadmitted }: McpRequirement,
+    gated: ReadonlyArray<GatedMcpServer>,
+  ) {
+    const servers = gated.filter(({ identity }) => candidates.includes(identity));
+    if (servers.length === 0) return unadmitted;
+    const unready = yield* Effect.forEach(servers, probe, { concurrency: "unbounded" });
+    return unready.every(Predicate.isNotUndefined) ? unready[0] : undefined;
+  });
+
+  const unreadyMcpServer = Effect.fn("RunPreparation.unreadyMcpServer")(function* (
+    operation: WorkflowOperation,
+    admission: TriggerAdmission,
+  ) {
     const sources = yield* mcpSources(runWorkspaceOf(admission));
-    const admitted = pluginMcpServers(sources).servers.map(({ identity }) => identity);
-    return [...systems]
-      .map((system) => ({
-        system,
-        readers: sources.contributions
-          .filter(
-            (contribution) =>
-              readsSystem(contribution, system) && mcpServerSwitchedOn({ ...sources, contribution }),
-          )
-          .map(({ id }) => NeedIdentity.make(id)),
-      }))
-      .find(({ readers }) => readers.length > 0 && !readers.some((need) => admitted.includes(need)));
+    const { gated } = pluginMcpServers(sources);
+    const requirements = mcpRequirements(operation.requires, linkedSystems(admission), sources);
+    const results = yield* Effect.forEach(requirements, (requirement) => unmet(requirement, gated), {
+      concurrency: 1,
+    });
+    return results.find(Predicate.isNotUndefined);
   });
 
   const preflight = Effect.fn("RunPreparation.preflight")(function* (
@@ -181,8 +234,8 @@ export const make = Effect.gen(function* () {
     if (name === null) return HarnessPreflight.Unselected();
     const need = operation.requires.find((required) => !machine.readyNeeds.includes(required));
     if (need !== undefined) return HarnessPreflight.NeedMissing({ need });
-    const unread = yield* unreadResource(admission);
-    if (unread !== undefined) return HarnessPreflight.ResourceUnread(unread);
+    const unready = yield* unreadyMcpServer(operation, admission);
+    if (unready !== undefined) return unready;
     return yield* harness
       .preflight(name, operation.permissionProfile, operation.model.model, harnessOptions(operation))
       .pipe(

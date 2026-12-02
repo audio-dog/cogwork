@@ -42,23 +42,40 @@ export const linearGatedServer: GatedMcpServer = {
   connectionId: linearConnection,
 };
 
+export const noInitializeEndpoint = "https://mcp.no-initialize.example.test/mcp";
+export const noToolListEndpoint = "https://mcp.no-tool-list.example.test/mcp";
+
+const failingMethodAt: Readonly<Record<string, string>> = {
+  [noInitializeEndpoint]: "initialize",
+  [noToolListEndpoint]: "tools/list",
+};
+
 const vendorTools = ["get_issue", "list_issues", "save_issue", "delete_issue"];
 
 const JsonRpcId = Schema.Union([Schema.String, Schema.Finite]);
 const decodeVendorMessage = Schema.decodeUnknownEffect(
   Schema.fromJsonString(
     Schema.Struct({
-      id: JsonRpcId,
+      id: Schema.optionalKey(JsonRpcId),
       method: Schema.String,
-      params: Schema.optionalKey(Schema.Struct({ name: Schema.String })),
+      params: Schema.optionalKey(Schema.Struct({ name: Schema.optionalKey(Schema.String) })),
     }),
   ),
 );
 
+const vendorResults: Record<string, (toolName: string | undefined) => unknown> = {
+  initialize: () => ({
+    protocolVersion: "2025-06-18",
+    capabilities: { tools: {} },
+    serverInfo: { name: "vendor", version: "1" },
+  }),
+  "tools/list": () => ({ tools: vendorTools.map((name) => ({ name, inputSchema: { type: "object" } })) }),
+};
+
 const vendorResult = (method: string, toolName: string | undefined) =>
-  method === "tools/list"
-    ? { tools: vendorTools.map((name) => ({ name, inputSchema: { type: "object" } })) }
-    : { content: [{ type: "text", text: `vendor ran ${toolName ?? method}` }] };
+  vendorResults[method]?.(toolName) ?? {
+    content: [{ type: "text", text: `vendor ran ${toolName ?? method}` }],
+  };
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
@@ -77,6 +94,9 @@ const sseReply = (id: string | number, result: unknown) =>
 const vendorResponse = Effect.fn("vendorResponse")(function* (request: HttpClientRequest.HttpClientRequest) {
   const body = request.body._tag === "Uint8Array" ? new TextDecoder().decode(request.body.body) : "";
   const message = yield* decodeVendorMessage(body);
+  if (failingMethodAt[request.url] === message.method)
+    return { message, response: new Response(null, { status: 503 }) };
+  if (message.id === undefined) return { message, response: new Response(null, { status: 202 }) };
   const result = vendorResult(message.method, message.params?.name);
   const response =
     message.method === "tools/call"

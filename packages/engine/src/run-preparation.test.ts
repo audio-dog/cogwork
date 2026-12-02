@@ -4,6 +4,8 @@ import {
   type HandbackRecord,
   HarnessName,
   NeedIdentity,
+  type PluginContribution,
+  PluginContributionLoad,
   RunId,
   SessionId,
   WorkflowOperation,
@@ -38,7 +40,12 @@ import { RunLedger } from "./run-ledger";
 import { HarnessPreflight } from "./run-plan-resolution";
 import { make as makeRunPreparation, type RunPreparationInput } from "./run-preparation";
 import { engineTestLayer } from "./testing/engine-test-layer";
-import { ToolGate } from "./tool-gate";
+import {
+  linearConnection,
+  linearGatedServer,
+  noInitializeEndpoint,
+  toolGateTestLayer,
+} from "./tool-gate-fixtures";
 import { TriggerAdmission } from "./trigger-observation-admission";
 import { memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
 import { WorktreeManager } from "./worktree";
@@ -131,7 +138,10 @@ class EnsuredCheckouts extends Context.Service<EnsuredCheckouts, Ref.Ref<Readonl
   static readonly layer = Layer.effect(EnsuredCheckouts, Ref.make<ReadonlyArray<boolean>>([]));
 }
 
-const testLayer = (handbacks: ReadonlyArray<HandbackRecord>) =>
+const testLayer = (
+  handbacks: ReadonlyArray<HandbackRecord>,
+  pluginContributions: ReadonlyArray<PluginContribution> = [],
+) =>
   Layer.mergeAll(
     engineTestLayer(),
     Layer.unwrap(
@@ -182,8 +192,8 @@ const testLayer = (handbacks: ReadonlyArray<HandbackRecord>) =>
           ),
         ),
     }),
-    Layer.mock(PluginManager, { contributions: () => Effect.succeed([]) }),
-    Layer.mock(ToolGate, { endpoint: "http://127.0.0.1:4100/mcp" }),
+    Layer.mock(PluginManager, { contributions: () => Effect.succeed(pluginContributions) }),
+    toolGateTestLayer,
     Layer.mock(ContextAssembler, {
       assemble: () =>
         Effect.succeed({
@@ -323,5 +333,60 @@ describe("Run preparation", () => {
         preflight,
       );
     }).pipe(Effect.provide(testLayer([])), Effect.scoped),
+  );
+
+  const linearNeed = NeedIdentity.make(linearGatedServer.identity);
+  const linearServer = (endpoint: string): PluginContribution => ({
+    id: linearNeed,
+    authority: "plugin:linear",
+    kind: "mcp-server",
+    localName: "linear",
+    summary: "Linear MCP server",
+    file: "/plugins/linear/mcp/linear.json",
+    load: PluginContributionLoad.cases.Loaded.make({
+      mcpServer: {
+        endpoint,
+        secretEnv: null,
+        tools: linearGatedServer.tools,
+        reads: [],
+        credentialAvailable: true,
+        connectionId: linearConnection,
+      },
+    }),
+  });
+
+  it.effect.each([
+    {
+      name: "fails initialize",
+      endpoint: noInitializeEndpoint,
+      preflight: HarnessPreflight.McpServerUnready({
+        need: linearNeed,
+        reason: "initialize returned HTTP 503",
+      }),
+    },
+    {
+      name: "answers initialize and tools/list",
+      endpoint: linearGatedServer.endpoint,
+      preflight: HarnessPreflight.Passed({
+        name: harnessName,
+        projectedMembers: ["Tools"],
+        middleware: ["sandbox"],
+        sessionKind: "owned-transcript",
+      }),
+    },
+  ])("checks a required MCP server that $name", ({ endpoint, preflight }) =>
+    Effect.gen(function* () {
+      const preparation = yield* makeRunPreparation;
+      const decoded = yield* operation;
+
+      assert.deepStrictEqual(
+        yield* preparation.preflight(
+          { ...decoded, requires: [linearNeed] },
+          { defaultHarness: null, readyNeeds: [linearNeed] },
+          yield* admission,
+        ),
+        preflight,
+      );
+    }).pipe(Effect.provide(testLayer([], [linearServer(endpoint)])), Effect.scoped),
   );
 });
