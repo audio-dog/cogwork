@@ -30,10 +30,13 @@ class ClientCredentialsGrantCalls extends Context.Service<ClientCredentialsGrant
 ) {
   static readonly layer = Layer.effect(
     ClientCredentialsGrantCalls,
-    Effect.all({
-      minted: Ref.make<ReadonlyArray<string>>([]),
-      forgotten: Ref.make<ReadonlyArray<string>>([]),
-    }),
+    Effect.all(
+      {
+        minted: Ref.make<ReadonlyArray<string>>([]),
+        forgotten: Ref.make<ReadonlyArray<string>>([]),
+      },
+      { concurrency: 1 },
+    ),
   );
 }
 

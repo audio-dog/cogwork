@@ -88,7 +88,7 @@ export const checkoutFileDiffs = (
       const baseSha = yield* resolveBaseSha(sandbox);
       return watchWorktreeDiffs(sandbox, baseSha, stop);
     }),
-  ).pipe(Stream.map((event) => scrubEvent(event, secretValues)));
+  ).pipe(Stream.mapEffect((event) => scrubEvent(event, secretValues)));
 
 export const mergeCheckoutFileDiffs = Effect.fn("ExternalHarnessRuntime.mergeCheckoutFileDiffs")(function* <
   E,

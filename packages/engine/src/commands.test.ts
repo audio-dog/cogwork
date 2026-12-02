@@ -2,6 +2,7 @@ import {
   connectionIdOf,
   defaultControlStore,
   type IssueTrackerConfig,
+  IssueTrackerType,
   WorkspaceConfig,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -11,7 +12,6 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 
 import { deregisterWorkspace, getIssueTrackerPeople, getLinearTeams } from "./commands";
 import { ControlStore } from "./control-store";
@@ -22,21 +22,26 @@ import { emptyRegistry, type RegisteredWorkspace, type RegistryState } from "./p
 import { WorkspaceManagement } from "./registry-management";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 
-const workspaceOf = (name: string, issueTracker: typeof IssueTrackerConfig.Encoded): RegisteredWorkspace => ({
+const workspaceOf = (name: string, issueTracker: IssueTrackerConfig): RegisteredWorkspace => ({
   source: "test",
   contributions: [],
   repository: "acme/web",
-  config: Schema.decodeSync(WorkspaceConfig)({
-    id: Schema.decodeSync(WorkspaceId)(name),
+  config: WorkspaceConfig.make({
+    id: WorkspaceId.make(name),
     displayName: name,
     checkoutPath: `/repos/${name}`,
     issueTracker,
+    linearHistory: false,
   }),
 });
 
-const github = workspaceOf("web", { type: "github" });
-const linear = workspaceOf("app", { type: "linear", teams: ["ENG"] });
-const teamless = workspaceOf("ops", { type: "linear" });
+const github = workspaceOf("web", { type: IssueTrackerType.make("github"), connectionId: "unbound" });
+const linear = workspaceOf("app", {
+  type: IssueTrackerType.make("linear"),
+  connectionId: "unbound",
+  teams: ["ENG"],
+});
+const teamless = workspaceOf("ops", { type: IssueTrackerType.make("linear"), connectionId: "unbound" });
 
 const trackers = Layer.mergeAll(
   Layer.succeed(

@@ -1,12 +1,11 @@
-import { WorkspaceConfig, WorkspaceId } from "@cogwork/contracts";
+import { IssueTrackerType, WorkspaceConfig, WorkspaceId } from "@cogwork/contracts";
 import { assert, it } from "@effect/vitest";
-import * as Schema from "effect/Schema";
 
 import { schedulerStatsOf } from "./read-model";
 import { initialState } from "./scheduler";
 
-const registered = Schema.decodeSync(WorkspaceId)("01a1a28e-b763-7ccb-9208-2b284d962dae");
-const failed = Schema.decodeSync(WorkspaceId)("01a1ebe3-0000-7000-8000-000000000000");
+const registered = WorkspaceId.make("01a1a28e-b763-7ccb-9208-2b284d962dae");
+const failed = WorkspaceId.make("01a1ebe3-0000-7000-8000-000000000000");
 
 it("names each workspace's scheduler load with its display name", () => {
   const stats = schedulerStatsOf(
@@ -15,11 +14,12 @@ it("names each workspace's scheduler load with its display name", () => {
         {
           source: "test",
           contributions: [],
-          config: Schema.decodeSync(WorkspaceConfig)({
+          config: WorkspaceConfig.make({
             id: registered,
             displayName: "cogwork",
             checkoutPath: "/repos/cogwork",
-            issueTracker: { type: "github" },
+            issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+            linearHistory: false,
           }),
         },
       ],

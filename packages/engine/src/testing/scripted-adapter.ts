@@ -1,11 +1,17 @@
 import { EventType, type StreamChunk, type TextOptions } from "@tanstack/ai";
 import type { AnyTextAdapter } from "@tanstack/ai/adapters";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 
 export interface SubagentCall {
   readonly id: string;
   readonly agent: string;
   readonly task: string;
 }
+
+const encodeTaskArguments = Schema.encodeOption(
+  Schema.fromJsonString(Schema.Struct({ task: Schema.String })),
+);
 
 const toAsyncIterable = <Value>(values: ReadonlyArray<Value>) => ({
   [Symbol.asyncIterator]: () => {
@@ -41,7 +47,11 @@ export const subagentCallTurn = (
   { type: EventType.RUN_STARTED, runId: "scripted", threadId: "scripted" },
   ...calls.flatMap(({ id, agent, task }): ReadonlyArray<StreamChunk> => [
     { type: EventType.TOOL_CALL_START, toolCallId: id, toolCallName: agent },
-    { type: EventType.TOOL_CALL_ARGS, toolCallId: id, delta: JSON.stringify({ task }) },
+    {
+      type: EventType.TOOL_CALL_ARGS,
+      toolCallId: id,
+      delta: Option.getOrThrow(encodeTaskArguments({ task })),
+    },
     { type: EventType.TOOL_CALL_END, toolCallId: id },
   ]),
   {

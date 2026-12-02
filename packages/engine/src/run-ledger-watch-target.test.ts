@@ -1,13 +1,12 @@
 import { WorkItemId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
 
 import { RunLedger } from "./run-ledger";
 import { bareWorkItem, layerMemory, record, workItem } from "./run-ledger-fixtures";
 
 describe("RunLedger resolveWatchTarget (memory)", () => {
-  const otherItem = Schema.decodeSync(WorkItemId)("#999");
+  const otherItem = WorkItemId.make("#999");
   const targetId = (workItem: WorkItemId) =>
     Effect.flatMap(RunLedger, (ledger) => ledger.resolveWatchTarget(workItem)).pipe(
       Effect.map((run) => run?.id ?? null),
@@ -50,6 +49,7 @@ describe("RunLedger resolveWatchTarget (memory)", () => {
                 endedAtMillis: 2001 + index,
               }),
             ),
+          { concurrency: 1 },
         );
         assert.strictEqual(yield* targetId(workItem), "target");
       }),

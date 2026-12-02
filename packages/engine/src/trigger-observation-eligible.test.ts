@@ -161,7 +161,7 @@ describe("TriggerObservation", () => {
       const admission = (revision: string, atMillis: number) => ({
         event: { ...event, key: conversation, revision, atMillis },
         subscription,
-        lineage: { ...lineage, root: Schema.decodeSync(LineageId)(keyOf(conversation)) },
+        lineage: { ...lineage, root: LineageId.make(keyOf(conversation)) },
       });
       yield* store.putAll([admission("200.000", 200_000), admission("100.000", 100_000)]);
       const observation = yield* make.pipe(

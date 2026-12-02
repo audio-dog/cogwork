@@ -1,39 +1,28 @@
-import * as Schema from "effect/Schema";
-
-import { WorkspaceId } from "./base-schemas";
-import {
-  WorkflowCatalogKey,
-  type WorkflowDocument,
-  WorkflowDocument as WorkflowDocumentSchema,
-  WorkflowNodeId,
-} from "./workflow";
-import {
-  MachineReadiness,
-  type WorkflowCatalog,
-  WorkflowCatalog as WorkflowCatalogSchema,
-} from "./workflow-catalog";
+import { HarnessName, WorkspaceId } from "./base-schemas";
+import { NeedIdentity, WorkflowCatalogKey, WorkflowDocument, WorkflowNodeId } from "./workflow";
+import { MachineReadiness, WorkflowCatalog } from "./workflow-catalog";
 import { validateWorkflow } from "./workflow-validation";
 
-export const decodeDocument = Schema.decodeUnknownSync(WorkflowDocumentSchema);
-export const decodeCatalog = Schema.decodeUnknownSync(WorkflowCatalogSchema);
-export const decodeMachine = Schema.decodeUnknownSync(MachineReadiness);
-export const decodeNodeId = Schema.decodeUnknownSync(WorkflowNodeId);
-export const decodeCatalogKey = Schema.decodeUnknownSync(WorkflowCatalogKey);
-export const decodeWorkspaceId = Schema.decodeUnknownSync(WorkspaceId);
-export const baseDocument = decodeDocument({
+const codex = HarnessName.make("codex");
+const issueOpenedKey = WorkflowCatalogKey.make("github.issue-opened");
+const commentKey = WorkflowCatalogKey.make("github.comment");
+const triageId = WorkflowNodeId.make("triage");
+const decisionId = WorkflowNodeId.make("decision");
+
+export const baseDocument = WorkflowDocument.make({
   name: "Issue helper",
   workspaces: { _tag: "Every" },
   triggers: [
     {
-      id: "issue-opened",
-      entry: "github.issue-opened",
+      id: WorkflowNodeId.make("issue-opened"),
+      entry: issueOpenedKey,
       parameters: [{ id: "label", value: "ready" }],
-      start: "triage",
+      start: triageId,
     },
   ],
   operations: [
     {
-      id: "triage",
+      id: triageId,
       name: "Triage",
       instructionPackage: null,
       instruction: "Decide what to do.",
@@ -41,22 +30,22 @@ export const baseDocument = decodeDocument({
       commands: { allow: [], deny: [] },
       connections: [],
       requires: [],
-      model: { harness: "codex", model: "gpt-5", options: [] },
+      model: { harness: codex, model: "gpt-5", options: [] },
       forEach: null,
       questions: [
         {
-          id: "decision",
+          id: decisionId,
           text: "Proceed?",
           choices: [
-            { id: "yes", name: "Yes" },
-            { id: "no", name: "No" },
+            { id: WorkflowNodeId.make("yes"), name: "Yes" },
+            { id: WorkflowNodeId.make("no"), name: "No" },
           ],
         },
       ],
       transitions: [
         {
           when: [],
-          actions: [{ entry: "github.comment", parameters: [] }],
+          actions: [{ entry: commentKey, parameters: [] }],
           handOff: null,
         },
       ],
@@ -65,10 +54,10 @@ export const baseDocument = decodeDocument({
   ],
 });
 
-export const baseCatalog = decodeCatalog({
+export const baseCatalog = WorkflowCatalog.make({
   entries: [
     {
-      key: "github.issue-opened",
+      key: issueOpenedKey,
       name: "Issue opened",
       kind: "trigger",
       system: "github",
@@ -84,7 +73,7 @@ export const baseCatalog = decodeCatalog({
       emits: [],
     },
     {
-      key: "github.comment",
+      key: commentKey,
       name: "Comment",
       kind: "action",
       system: "github",
@@ -103,18 +92,18 @@ export const baseCatalog = decodeCatalog({
   instructionPackages: ["triage-agent"],
   harnesses: [
     {
-      name: "codex",
+      name: codex,
       models: [{ id: "gpt-5", options: [] }],
     },
   ],
 });
 
-export const baseMachine = decodeMachine({
-  workspaces: [{ id: "cogwork", binds: ["github"] }],
+export const baseMachine = MachineReadiness.make({
+  workspaces: [{ id: WorkspaceId.make("cogwork"), binds: ["github"] }],
   connections: [{ system: "github", ready: true, reason: null }],
-  harnesses: [{ name: "codex", available: true }],
-  defaultHarness: "codex",
-  readyNeeds: ["tools"],
+  harnesses: [{ name: codex, available: true }],
+  defaultHarness: codex,
+  readyNeeds: [NeedIdentity.make("tools")],
 });
 
 export const operation = baseDocument.operations[0];
@@ -123,8 +112,9 @@ export const transition = operation.transitions[0];
 if (!transition) throw new Error("missing base Transition");
 
 export const documentWith = (change: Partial<WorkflowDocument>) =>
-  decodeDocument({ ...baseDocument, ...change });
-export const catalogWith = (change: Partial<WorkflowCatalog>) => decodeCatalog({ ...baseCatalog, ...change });
+  WorkflowDocument.make({ ...baseDocument, ...change });
+export const catalogWith = (change: Partial<WorkflowCatalog>) =>
+  WorkflowCatalog.make({ ...baseCatalog, ...change });
 
 export const replaceOperation = (change: Partial<(typeof baseDocument.operations)[number]>) =>
   documentWith({ operations: [{ ...operation, ...change }] });

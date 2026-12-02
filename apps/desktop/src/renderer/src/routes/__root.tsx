@@ -23,7 +23,7 @@ function RootLayout() {
       "calc(100% - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100%) + 0.75rem)",
     "--workspace-controls-top": "0px",
     "--workspace-titlebar-content-left": `calc(${controlsLeft} + 1.75rem + 0.5rem)`,
-  } as CSSProperties;
+  } satisfies CSSProperties;
 
   return (
     <ActivitySessionProvider>

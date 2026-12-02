@@ -1,14 +1,13 @@
 import { GitHubIssueFieldId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
 import { vi } from "vitest";
 
 import { GitHubClient } from "./client";
 import { fetchLayer, issueResponse, jsonResponse, repo, withFetchClient } from "./client-fixtures";
 
-const priorityFieldId = Schema.decodeSync(GitHubIssueFieldId)(42);
-const secondaryFieldId = Schema.decodeSync(GitHubIssueFieldId)(43);
+const priorityFieldId = GitHubIssueFieldId.make(42);
+const secondaryFieldId = GitHubIssueFieldId.make(43);
 
 describe("GitHub issue reads", () => {
   it.effect("reads the numbers of an issue's open blockers", () => {
@@ -89,7 +88,7 @@ describe("GitHub client", () => {
     return Effect.gen(function* () {
       const client = yield* GitHubClient;
       const issues = yield* client.listIssues(repo, { state: "all", label: "origin:selfperf" });
-      const request = new URL(String(fetch.mock.calls[0]?.[0]));
+      const request = new URL(new Request(fetch.mock.calls[0]?.[0] ?? "").url);
 
       assert.strictEqual(request.searchParams.get("state"), "all");
       assert.strictEqual(request.searchParams.get("labels"), "origin:selfperf");
@@ -291,10 +290,14 @@ describe("GitHub client", () => {
         ]),
       );
       assert.strictEqual(fetch.mock.calls.length, 2);
-      const bodies = yield* Effect.forEach(fetch.mock.calls, ([input, init]) => {
-        const request = new Request(input, init);
-        return Effect.promise(() => request.json());
-      });
+      const bodies = yield* Effect.forEach(
+        fetch.mock.calls,
+        ([input, init]) => {
+          const request = new Request(input, init);
+          return Effect.promise(() => request.json());
+        },
+        { concurrency: 1 },
+      );
       assert.deepStrictEqual(
         bodies.map(({ variables }) => variables),
         [{ ids: ["I_issue_454"] }, { id0: "I_issue_454", cursor0: "cursor-454" }],

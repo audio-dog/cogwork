@@ -37,7 +37,7 @@ import { formatDaemonLimits } from "./status";
 import { daemonStatusPicture } from "./status-commands";
 import { resolveTarget, withWatchReconnect } from "./watch-commands";
 
-const constResolver = (result: RunId | null) => () => Effect.succeed(result);
+const resolveNoRun = () => Effect.succeed(null);
 const unavailableSocket = new SocketOpenError({
   kind: "Unknown",
   cause: new Error("socket unavailable"),
@@ -128,7 +128,7 @@ describe("resolveTarget", () => {
 
   it.effect("resolves to none when neither id nor work item is given", () =>
     Effect.gen(function* () {
-      const target = yield* resolveTarget(constResolver(null), Option.none(), Option.none());
+      const target = yield* resolveTarget(resolveNoRun, Option.none(), Option.none());
       assert.isTrue(Option.isNone(target));
     }),
   );
@@ -148,7 +148,7 @@ describe("resolveTarget", () => {
 
   it.effect("resolves to none when the work item has no run", () =>
     Effect.gen(function* () {
-      const target = yield* resolveTarget(constResolver(null), Option.none(), Option.some("#7"));
+      const target = yield* resolveTarget(resolveNoRun, Option.none(), Option.some("#7"));
       assert.isTrue(Option.isNone(target));
     }),
   );
@@ -401,7 +401,9 @@ describe("daemon fallback", () => {
       const storeReads = yield* Ref.make(0);
       const output = yield* daemonStatusPicture(
         unavailableStoreStatus,
-        Ref.update(storeReads, (count) => count + 1).pipe(Effect.andThen(Effect.fail("store unavailable"))),
+        Ref.update(storeReads, (count) => count + 1).pipe(
+          Effect.andThen(() => Effect.fail("store unavailable")),
+        ),
       );
 
       assert.include(output, "daemon: store-unavailable");

@@ -1,4 +1,6 @@
 import type { WorkflowCatalogKey, WorkflowRecord } from "@cogwork/contracts";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 
 import { matchesScheduledInstant } from "./clock-source";
 import type { TriggerAdmission } from "./trigger-observation-admission";
@@ -101,6 +103,8 @@ export const sourceSubscriptions = (
   return subscriptions.filter(({ entry }) => entries.has(entry));
 };
 
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+
 export const subscriptionIdentity = ({
   workflow,
   trigger,
@@ -110,17 +114,19 @@ export const subscriptionIdentity = ({
   filters,
   workspaces,
 }: TriggerSubscription) =>
-  JSON.stringify({ workflow, trigger, operation, entry, parameters, filters, workspaces });
+  Option.getOrThrow(encodeJson({ workflow, trigger, operation, entry, parameters, filters, workspaces }));
 
 export const fingerprintOf = (subscriptions: ReadonlyArray<TriggerSubscription>) =>
-  JSON.stringify(
-    subscriptions.map(({ workflow, trigger, operation, entry, parameters, filters, workspaces }) => ({
-      workflow,
-      trigger,
-      operation,
-      entry,
-      parameters,
-      filters,
-      workspaces,
-    })),
+  Option.getOrThrow(
+    encodeJson(
+      subscriptions.map(({ workflow, trigger, operation, entry, parameters, filters, workspaces }) => ({
+        workflow,
+        trigger,
+        operation,
+        entry,
+        parameters,
+        filters,
+        workspaces,
+      })),
+    ),
   );

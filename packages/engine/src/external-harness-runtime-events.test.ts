@@ -270,7 +270,7 @@ describe("external Harness runtime events", { timeout: 30_000 }, () => {
           endedAtMillis: null,
         };
         const recorder = yield* RunRecorder;
-        yield* Effect.forEach(output, (event) => recorder.record(record, event));
+        yield* Effect.forEach(output, (event) => recorder.record(record, event), { concurrency: 1 });
         const persisted = yield* (yield* RunLedger.RunLedger).events(record.id).pipe(Stream.runCollect);
         assert.notInclude(yield* encodeJson(persisted), secret);
         assert.notInclude(yield* encodeJson(persisted), githubToken);

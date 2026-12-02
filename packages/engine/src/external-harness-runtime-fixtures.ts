@@ -3,6 +3,19 @@ import {
   HarnessName,
   RunId,
   RunPlan,
+  RunPlanHarness,
+  RunPlanInstruction,
+  RunPlanMessage,
+  RunPlanObservation,
+  RunPlanOperatingInstructions,
+  RunPlanPersistence,
+  RunPlanProvenance,
+  RunPlanSandbox,
+  RunPlanWorkContext,
+  RunPlanWorkContextComment,
+  RunPlanWorkContextFacts,
+  RunPlanWorkContextProse,
+  RunPlanWorkContextReference,
   SessionId,
   WorkItemId,
   WorkspaceId,
@@ -37,13 +50,13 @@ import type { RunAccess } from "./run-access";
 import { SessionStore } from "./session-store";
 import { policyForProfile } from "./tools/policy";
 
-export const name = Schema.decodeSync(HarnessName)("controlled-external");
+export const name = HarnessName.make("controlled-external");
 export const checkoutPath = process.cwd();
-export const freshSession = Schema.decodeSync(SessionId)("sess-external-fresh");
-export const resumedSession = Schema.decodeSync(SessionId)("sess-external-147");
-export const secondCheckoutRunId = Schema.decodeSync(RunId)("run-second-checkout");
-export const secretWorkspace = Schema.decodeSync(WorkspaceId)("workspace-secret-test");
-export const secretWorkItem = Schema.decodeSync(WorkItemId)("#153");
+export const freshSession = SessionId.make("sess-external-fresh");
+export const resumedSession = SessionId.make("sess-external-147");
+export const secondCheckoutRunId = RunId.make("run-second-checkout");
+export const secretWorkspace = WorkspaceId.make("workspace-secret-test");
+export const secretWorkItem = WorkItemId.make("#153");
 export const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 export interface ControlledOptions {
@@ -185,16 +198,18 @@ export const ungrantedAccess = {
   allowedDomains: [],
 } satisfies RunAccess;
 
-export const request = Schema.decodeSync(RunPlan)({
-  id: "run-external-test",
+const requestObservation = RunPlanObservation.make({ generation: 1, observedAtMillis: 1 });
+
+export const request = RunPlan.make({
+  id: RunId.make("run-external-test"),
   operation: "implement",
-  harness: { name, model: "controlled", options: {}, profile: "full" },
-  instructions: [{ kind: "repo", source: "repo", content: "Follow repo rules." }],
-  operatingInstructions: {
+  harness: RunPlanHarness.make({ name, model: "controlled", options: {}, profile: "full" }),
+  instructions: [RunPlanInstruction.make({ kind: "repo", source: "repo", content: "Follow repo rules." })],
+  operatingInstructions: RunPlanOperatingInstructions.make({
     name: "implement-agent",
     path: "/instructions/implement-agent",
     resources: [],
-  },
+  }),
   tools: [],
   skills: [],
   mcp: [],
@@ -207,37 +222,42 @@ export const request = Schema.decodeSync(RunPlan)({
     required: ["outcome"],
   },
   connections: [],
-  messages: [{ role: "user", content: "Implement #147." }],
-  workContext: {
-    reference: { workItem: "#147", url: null },
-    prose: {
+  messages: [RunPlanMessage.make({ role: "user", content: "Implement #147." })],
+  workContext: RunPlanWorkContext.make({
+    reference: RunPlanWorkContextReference.make({ workItem: WorkItemId.make("#147"), url: null }),
+    prose: RunPlanWorkContextProse.make({
       body: "Ship the external Harness change.",
       comments: [
-        {
+        RunPlanWorkContextComment.make({
           author: "maintainer",
           authorAssociation: "MEMBER",
           body: "Keep this instruction in the admitted snapshot.",
           createdAtMillis: 2,
-        },
+        }),
       ],
-    },
-    facts: {
+    }),
+    facts: RunPlanWorkContextFacts.make({
       assignees: [],
       openBlockers: 0,
       claim: null,
       priority: "medium",
-    },
-    observation: { generation: 1, observedAtMillis: 1 },
-  },
-  sandbox: { workspace: checkoutPath, policy: "full", commands: { allow: [], deny: [] }, connections: [] },
-  persistence: { sessionKind: "opaque-handle" },
-  provenance: {
+    }),
+    observation: requestObservation,
+  }),
+  sandbox: RunPlanSandbox.make({
+    workspace: checkoutPath,
+    policy: "full",
+    commands: { allow: [], deny: [] },
+    connections: [],
+  }),
+  persistence: RunPlanPersistence.make({ sessionKind: "opaque-handle" }),
+  provenance: RunPlanProvenance.make({
     resolution: [],
     stamps: [],
     projectedNames: [],
     projection: [],
-    observation: { generation: 1, observedAtMillis: 1 },
-  },
+    observation: requestObservation,
+  }),
 });
 
 export const descriptor = (

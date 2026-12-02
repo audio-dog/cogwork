@@ -191,7 +191,7 @@ export const startOver = Effect.fn("Daemon.StartOver")(
     const activeRuns = runs.filter((run) => run.status === "running");
     const worktreeTarget = yield* itemWorktreeTarget(item, runs);
     if (activeRuns.length > 0) {
-      yield* Effect.forEach(activeRuns, stopRun(yield* RunControl), { discard: true }).pipe(
+      yield* Effect.forEach(activeRuns, stopRun(yield* RunControl), { concurrency: 1, discard: true }).pipe(
         Effect.andThen(
           claimHeld(sql, key).pipe(
             Effect.repeat({ until: (held) => !held, schedule: Schedule.spaced(claimReleaseInterval) }),
@@ -217,6 +217,7 @@ export const startOver = Effect.fn("Daemon.StartOver")(
           coordinationTables,
           (table) => sql`DELETE FROM ${sql(table)} WHERE work_item = ${key}`,
           {
+            concurrency: 1,
             discard: true,
           },
         ),

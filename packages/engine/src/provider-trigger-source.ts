@@ -258,7 +258,7 @@ const batchSize = 50;
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 const jsonText = (value: TriggerEvent["target"] | TriggerEvent["parameters"] | null) =>
-  Option.getOrElse(encodeJson(value), () => String(value));
+  Option.getOrThrow(encodeJson(value));
 
 const eventIdentity = (event: TriggerEvent) =>
   `${keyOf(event.key)}:${event.entry}:${event.workspace}:${event.revision}:${jsonText(event.target ?? null)}:${jsonText(event.parameters ?? [])}`;

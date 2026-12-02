@@ -173,11 +173,11 @@ const installFdProfileTransport = Effect.fn("ProcessProfileIpc.installFdTranspor
 
 const installProcessProfileTransport = Effect.fn("ProcessProfileIpc.installProcessTransport")(function* () {
   const profiler = yield* makeLiveProcessProfiler();
-  const runPromise = yield* FiberSet.makeRuntimePromise();
+  const runFork = yield* FiberSet.makeRuntime();
   const onMessage = (message: Parameters<typeof decodeRequest>[0]) => {
     const request = decodeRequest(message);
     if (Option.isNone(request)) return;
-    runPromise(
+    runFork(
       respondToProfileRequest(profiler, request.value, sendProcessResponse).pipe(
         Effect.catch((error) => Effect.logError("Process profile request failed", { error })),
       ),

@@ -1,21 +1,30 @@
 import {
+  HarnessName,
   MachineReadiness,
   PrincipalId,
   WorkflowCatalog,
+  WorkflowCatalogKey,
   WorkflowDocument,
   WorkflowId,
+  WorkflowNodeId,
   type WorkflowOption,
   type WorkflowRecord,
   WorkspaceId,
 } from "@cogwork/contracts";
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRouter,
+  RouterContextProvider,
+} from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { vi } from "vitest";
 
 import { WorkflowEditor } from "../components/workflow-editor";
 import { openTestWorkingCopies } from "../testing/working-copies";
+import type { MemoryDaemonProbe } from "../testing/working-copy-daemon";
 import {
   type WorkflowClient,
   WorkflowProvider,
@@ -24,23 +33,23 @@ import {
 } from "./workflow-session";
 import { type ListWorkflowOptions, WorkingCopiesProvider } from "./working-copy-provider";
 
-export const decodeWorkflowId = Schema.decodeUnknownSync(WorkflowId);
-const decodePrincipalId = Schema.decodeUnknownSync(PrincipalId);
-const decodeWorkspaceId = Schema.decodeUnknownSync(WorkspaceId);
-const decodeDocument = Schema.decodeUnknownSync(WorkflowDocument);
-const decodeCatalog = Schema.decodeUnknownSync(WorkflowCatalog);
-const decodeMachine = Schema.decodeUnknownSync(MachineReadiness);
+const codex = HarnessName.make("codex");
+const startedKey = WorkflowCatalogKey.make("test.started");
+const doneKey = WorkflowCatalogKey.make("test.done");
+const workId = WorkflowNodeId.make("work");
+const outcomeId = WorkflowNodeId.make("outcome");
+const yesId = WorkflowNodeId.make("yes");
 
-export const workflowDocument = decodeDocument({
+export const workflowDocument = WorkflowDocument.make({
   name: "Local name",
-  workspaces: { _tag: "Listed", workspaces: [decodeWorkspaceId("cogwork")] },
+  workspaces: { _tag: "Listed", workspaces: [WorkspaceId.make("cogwork")] },
   triggers: [],
   operations: [],
 });
 
 export const record: WorkflowRecord = {
-  id: decodeWorkflowId("workflow-1"),
-  principal: decodePrincipalId("person"),
+  id: WorkflowId.make("workflow-1"),
+  principal: PrincipalId.make("person"),
   workingCopy: workflowDocument,
   workingRevision: 1,
   publishedCopy: null,
@@ -50,20 +59,21 @@ export const record: WorkflowRecord = {
   readiness: [],
 };
 
-export const everyDocument = decodeDocument({
+export const everyDocument = WorkflowDocument.make({
   name: "Every workspace",
   workspaces: { _tag: "Every" },
   triggers: [
     {
-      id: "started",
-      entry: "test.started",
+      id: WorkflowNodeId.make("started"),
+      entry: startedKey,
       parameters: [{ id: "target", value: "" }],
-      start: "work",
+      filters: [],
+      start: workId,
     },
   ],
   operations: [
     {
-      id: "work",
+      id: workId,
       name: "Work",
       instructionPackage: null,
       instruction: "Do the work.",
@@ -71,13 +81,13 @@ export const everyDocument = decodeDocument({
       commands: { allow: [], deny: [] },
       connections: [],
       requires: [],
-      model: { harness: "codex", model: "gpt-5", options: [] },
+      model: { harness: codex, model: "gpt-5", options: [] },
       forEach: null,
-      questions: [{ id: "outcome", text: "Done?", choices: [{ id: "yes", name: "Yes" }] }],
+      questions: [{ id: outcomeId, text: "Done?", choices: [{ id: yesId, name: "Yes" }] }],
       transitions: [
         {
-          when: [{ question: "outcome", choice: "yes" }],
-          actions: [{ entry: "test.done", parameters: [] }],
+          when: [{ question: outcomeId, choice: yesId }],
+          actions: [{ entry: doneKey, parameters: [] }],
           handOff: null,
         },
       ],
@@ -86,10 +96,10 @@ export const everyDocument = decodeDocument({
   ],
 });
 
-export const catalog = decodeCatalog({
+export const catalog = WorkflowCatalog.make({
   entries: [
     {
-      key: "test.started",
+      key: startedKey,
       name: "Started",
       kind: "trigger",
       system: null,
@@ -105,7 +115,7 @@ export const catalog = decodeCatalog({
       emits: [],
     },
     {
-      key: "test.done",
+      key: doneKey,
       name: "Done",
       kind: "action",
       system: null,
@@ -122,13 +132,13 @@ export const catalog = decodeCatalog({
     },
   ],
   instructionPackages: [],
-  harnesses: [{ name: "codex", models: [{ id: "gpt-5", options: [] }] }],
+  harnesses: [{ name: codex, models: [{ id: "gpt-5", options: [] }] }],
 });
 
 const filterEntry = (key: string, name: string, system: string | null) => ({
-  key,
+  key: WorkflowCatalogKey.make(key),
   name,
-  kind: "filter",
+  kind: "filter" as const,
   system,
   connection: null,
   requires: [],
@@ -137,12 +147,12 @@ const filterEntry = (key: string, name: string, system: string | null) => ({
   actsOn: [],
   requiresWorkspace: true,
   workspaceSource: null,
-  permissionProfile: "read-only",
+  permissionProfile: "read-only" as const,
   agentInputs: [],
   emits: [],
 });
 
-export const filterCatalog = decodeCatalog({
+export const filterCatalog = WorkflowCatalog.make({
   ...catalog,
   entries: [
     ...catalog.entries,
@@ -151,14 +161,14 @@ export const filterCatalog = decodeCatalog({
   ],
 });
 
-export const machine = decodeMachine({
+export const machine = MachineReadiness.make({
   workspaces: [
-    { id: "first", binds: [] },
-    { id: "second", binds: [] },
+    { id: WorkspaceId.make("first"), binds: [] },
+    { id: WorkspaceId.make("second"), binds: [] },
   ],
   connections: [],
-  harnesses: [{ name: "codex", available: true }],
-  defaultHarness: "codex",
+  harnesses: [{ name: codex, available: true }],
+  defaultHarness: codex,
   readyNeeds: [],
 });
 
@@ -184,29 +194,31 @@ export const everyRecord: WorkflowRecord = {
   publishedRevision: 1,
 };
 
-const transitionDocument = decodeDocument({
+const noId = WorkflowNodeId.make("no");
+
+const transitionDocument = WorkflowDocument.make({
   ...everyDocument,
   operations: everyDocument.operations.map((operation) => ({
     ...operation,
     questions: [
       {
-        id: "outcome",
+        id: outcomeId,
         text: "Done?",
         choices: [
-          { id: "yes", name: "Yes" },
-          { id: "no", name: "No" },
+          { id: yesId, name: "Yes" },
+          { id: noId, name: "No" },
         ],
       },
     ],
     transitions: [
       {
-        when: [{ question: "outcome", choice: "yes" }],
-        actions: [{ entry: "test.done", parameters: [{ id: "target", value: "first" }] }],
+        when: [{ question: outcomeId, choice: yesId }],
+        actions: [{ entry: doneKey, parameters: [{ id: "target", value: "first" }] }],
         handOff: null,
       },
       {
-        when: [{ question: "outcome", choice: "no" }],
-        actions: [{ entry: "test.done", parameters: [{ id: "target", value: "second" }] }],
+        when: [{ question: outcomeId, choice: noId }],
+        actions: [{ entry: doneKey, parameters: [{ id: "target", value: "second" }] }],
         handOff: null,
       },
     ],
@@ -219,9 +231,7 @@ export const transitionRecord: WorkflowRecord = {
   publishedCopy: transitionDocument,
 };
 
-export const unused = async () => {
-  throw new Error("unexpected call");
-};
+export const unused = () => Promise.reject(new Error("unexpected call"));
 
 export const sessionClient: WorkflowClient = { create: unused, switchEnabled: unused, delete: unused };
 
@@ -234,7 +244,7 @@ export const listFrom =
 
 export const disposers: Array<() => Promise<void>> = [];
 
-export const mountEditor = async (
+export const mountEditor = (
   workflow: WorkflowRecord,
   {
     session = { catalog, machine },
@@ -247,42 +257,58 @@ export const mountEditor = async (
     readonly importReview?: ReadonlyArray<string>;
     readonly onPublished?: () => void;
   } = {},
-) => {
-  const copies = await openTestWorkingCopies([workflow], listOptions);
-  disposers.push(copies.dispose);
-  const container = document.createElement("div");
-  document.body.append(container);
-  const root = createRoot(container);
-  await act(async () => {
-    root.render(
-      <WorkflowProvider value={workflowProviderValue(sessionState([workflow], session), sessionClient)}>
-        <WorkingCopiesProvider client={copies.client}>
-          <WorkflowEditor workflow={workflow} importReview={importReview} onPublished={onPublished} />
-        </WorkingCopiesProvider>
-      </WorkflowProvider>,
-    );
+) =>
+  openTestWorkingCopies([workflow], listOptions).then((copies) => {
+    disposers.push(copies.dispose);
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    return act(() => {
+      root.render(
+        <RouterContextProvider
+          router={createRouter({
+            routeTree: createRootRoute(),
+            history: createMemoryHistory({ initialEntries: ["/"] }),
+          })}
+        >
+          <WorkflowProvider value={workflowProviderValue(sessionState([workflow], session), sessionClient)}>
+            <WorkingCopiesProvider client={copies.client}>
+              <WorkflowEditor workflow={workflow} importReview={importReview} onPublished={onPublished} />
+            </WorkingCopiesProvider>
+          </WorkflowProvider>
+        </RouterContextProvider>,
+      );
+      return Promise.resolve({ container, root, daemon: copies.daemon });
+    });
   });
-  return { container, root, daemon: copies.daemon };
-};
 
 export const eventually = (assertion: () => void | Promise<void>) =>
-  vi.waitFor(async () => {
-    await act(() => Effect.runPromise(Effect.yieldNow));
-    await assertion();
-  });
+  vi.waitFor(() => Promise.resolve(act(() => Effect.runPromise(Effect.yieldNow))).then(() => assertion()));
 
 export const typeInto = (input: HTMLInputElement, text: string) =>
-  act(async () => {
+  act(() => {
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, text);
     input.dispatchEvent(new Event("input", { bubbles: true }));
+    return Promise.resolve();
   });
 
 export const buttonNamed = (container: HTMLElement, text: string) =>
   [...container.querySelectorAll("button")].find(({ textContent }) => textContent === text);
 
-export const unmountEditors = async () => {
+export const unmountEditors = () => {
   vi.useRealTimers();
   vi.restoreAllMocks();
   document.body.replaceChildren();
-  await Promise.all(disposers.splice(0).map((dispose) => dispose()));
+  return Promise.all(disposers.splice(0).map((dispose) => dispose())).then(() => undefined);
 };
+
+export const mount = (workflow: WorkflowRecord, options?: Parameters<typeof mountEditor>[1]) =>
+  Effect.promise(() => mountEditor(workflow, options)).pipe(
+    Effect.map((mounted) => ({
+      ...mounted,
+      probe: <A, E>(use: (probe: MemoryDaemonProbe) => Effect.Effect<A, E>) =>
+        Effect.promise(() => mounted.daemon(use)),
+    })),
+  );
+
+export const until = (assertion: () => void | Promise<void>) => Effect.promise(() => eventually(assertion));

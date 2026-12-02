@@ -80,13 +80,15 @@ function GatedBody({ children }: { children: ReactNode }) {
 
 type Surface = RightPanelState["surfaces"][number];
 
+type SurfaceOfKind<K extends Surface["kind"]> = Surface & { readonly kind: K };
+
 /**
  * Component references, not thunks. Calling a component as a function folds its output into the
  * parent, so it gets no mount of its own — and switching surfaces could reuse the previous one's
  * state. Rendering `<Body />` gives each surface a real identity, hook scope and error boundary.
  */
 type SurfaceComponents = {
-  [K in Surface["kind"]]: ComponentType<{ surface: Extract<Surface, { kind: K }> }>;
+  [K in Surface["kind"]]: ComponentType<{ surface: SurfaceOfKind<K> }>;
 };
 
 const surfaceBodyByKind: SurfaceComponents = {
@@ -118,15 +120,20 @@ const surfaceTabByKind: SurfaceComponents = {
   item: ({ surface }) => <ItemSurfaceTab {...surface} />,
 };
 
-// One contained cast: TypeScript cannot narrow the map and the surface together on a lookup.
+const renderSurface = <K extends Surface["kind"]>(
+  components: SurfaceComponents,
+  surface: SurfaceOfKind<K>,
+) => {
+  const Component: ComponentType<{ surface: SurfaceOfKind<K> }> = components[surface.kind];
+  return <Component surface={surface} />;
+};
+
 function SurfaceBody({ surface }: { surface: Surface }) {
-  const Body = surfaceBodyByKind[surface.kind] as ComponentType<{ surface: Surface }>;
-  return <Body surface={surface} />;
+  return renderSurface(surfaceBodyByKind, surface);
 }
 
 function SurfaceTabFor({ surface }: { surface: Surface }) {
-  const Tab = surfaceTabByKind[surface.kind] as ComponentType<{ surface: Surface }>;
-  return <Tab surface={surface} />;
+  return renderSurface(surfaceTabByKind, surface);
 }
 
 function SortableSurfaceTab({ surface }: { surface: Surface }) {

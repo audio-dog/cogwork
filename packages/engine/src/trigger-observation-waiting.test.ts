@@ -2,7 +2,6 @@ import { keyOf, WorkflowCatalogKey } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { Coordination } from "./coordination";
@@ -26,7 +25,7 @@ import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./tr
 import { type TriggerEvent, type TriggerSource, TriggerSources } from "./trigger-source";
 import { Workflows } from "./workflow";
 
-const notBlocked = Schema.decodeSync(WorkflowCatalogKey)("github.issue-not-blocked");
+const notBlocked = WorkflowCatalogKey.make("github.issue-not-blocked");
 
 const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssue")(function* (
   failureReasons?: TriggerEvent["failureReasons"],
