@@ -77,8 +77,8 @@ const filerLayer = (
       const host: PerformanceIssueFilerHost = {
         codec: wireCodec,
         target: Effect.succeed({
-          list: Effect.succeed(issues),
-          pendingFingerprints: Effect.succeed(pendingFingerprints),
+          list: Effect.sync(() => issues),
+          pendingFingerprints: Effect.sync(() => pendingFingerprints),
           create: (created) =>
             Ref.update(recorded, (current) => ({ ...current, created: [...current.created, created] })),
           comment: (id, body) =>
