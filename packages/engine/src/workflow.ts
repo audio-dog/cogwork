@@ -41,6 +41,7 @@ import * as Layer from "effect/Layer";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
+import type * as SqlConnection from "effect/sql/SqlConnection";
 import * as Struct from "effect/Struct";
 
 import { ControlStore } from "./control-store";
@@ -133,30 +134,16 @@ const decodeStoredWorkflow = Schema.decodeUnknownEffect(
   }),
 );
 type StoredWorkflowRow = Effect.Success<ReturnType<typeof decodeStoredWorkflow>>;
-type StoredWorkflowInput = Record<string, unknown>;
 
 const isWorkflowFailure = Schema.is(WorkflowFailureSchema);
-const messageRules = [
-  {
-    matches: (error: unknown) => error instanceof Error,
-    make: (error: unknown) => (error as Error).message,
-  },
-  {
-    matches: (error: unknown) => typeof error === "object" && error !== null && "message" in error,
-    make: (error: unknown) => String((error as { readonly message: unknown }).message),
-  },
-];
 
-const messageOf = (error: unknown) =>
-  messageRules.find(({ matches }) => matches(error))?.make(error) ?? String(error);
+const storeFailure = (operation: string) => (error: { readonly message: string }) =>
+  ControlStoreFailure.make({ operation, message: error.message, retryable: true });
 
-const storeFailure = (operation: string) => (error: unknown) =>
-  ControlStoreFailure.make({ operation, message: messageOf(error), retryable: true });
-
-const workflowFailure = (operation: string) => (error: unknown) =>
+const workflowFailure = (operation: string) => (error: { readonly message: string }) =>
   isWorkflowFailure(error) ? error : storeFailure(operation)(error);
 
-const storedWorkflowId = (row: StoredWorkflowInput) => (typeof row.id === "string" ? row.id : "<unreadable>");
+const storedWorkflowId = (row: SqlConnection.Row) => (Predicate.isString(row.id) ? row.id : "<unreadable>");
 
 const blockingDiagnostics = (record: WorkflowRecord) =>
   record.diagnostics.filter(({ class: diagnosticClass }) => diagnosticClass !== "advisory");
@@ -199,7 +186,7 @@ export const make = Effect.gen(function* () {
   const requireStore = store.health === "available" ? Effect.void : Effect.fail(unavailable);
 
   const readStoredWorkflows = Effect.fn("Workflows.readRows")(function* () {
-    return yield* sql<StoredWorkflowInput>`
+    return yield* sql<SqlConnection.Row>`
       SELECT id, principal, working_copy, working_revision, published_copy, published_revision, enabled
       FROM workflows
       ORDER BY id
@@ -207,7 +194,7 @@ export const make = Effect.gen(function* () {
   });
 
   const readStoredWorkflow = Effect.fn("Workflows.readRow")(function* (id: WorkflowId) {
-    const rows = yield* sql<StoredWorkflowInput>`
+    const rows = yield* sql<SqlConnection.Row>`
       SELECT id, principal, working_copy, working_revision, published_copy, published_revision, enabled
       FROM workflows
       WHERE id = ${id}
@@ -241,10 +228,10 @@ export const make = Effect.gen(function* () {
     });
   });
 
-  const decodeRecordFor = (id: WorkflowId, machine: MachineReadiness) => (row: StoredWorkflowInput) =>
+  const decodeRecordFor = (id: WorkflowId, machine: MachineReadiness) => (row: SqlConnection.Row) =>
     decodeStoredWorkflow(row).pipe(
       Effect.flatMap((stored) => decodeRecord(stored, machine)),
-      Effect.mapError((error) => new WorkflowUnreadable({ id, message: messageOf(error) })),
+      Effect.mapError((error) => new WorkflowUnreadable({ id, message: error.message })),
     );
 
   const getRecord = Effect.fn("Workflows.getRecord")(function* (id: WorkflowId, machine: MachineReadiness) {
@@ -267,7 +254,7 @@ export const make = Effect.gen(function* () {
       const id = storedWorkflowId(row);
       return Schema.decodeEffect(WorkflowIdSchema)(id).pipe(
         Effect.flatMap((workflowId) => decodeRecordFor(workflowId, machine)(row)),
-        Effect.mapError((error) => ({ id, message: messageOf(error) })),
+        Effect.mapError((error) => ({ id, message: error.message })),
       );
     });
     return { workflows, unreadable } satisfies WorkflowList;

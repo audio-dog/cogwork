@@ -1,4 +1,5 @@
 import {
+  type AgUiEvent,
   type RunRecord,
   type WorkflowNotification,
   WorkflowNotificationId,
@@ -16,25 +17,26 @@ import { RunRecorder } from "./run-recorder";
 
 const eventName = "workflow.notification";
 const dismissedEventName = "workflow.notification-dismissed";
-const decodeNotification = Schema.decodeUnknownOption(WorkflowNotificationSchema);
-const NotificationDismissed = Schema.Struct({ id: WorkflowNotificationId });
-const decodeDismissed = Schema.decodeUnknownOption(NotificationDismissed);
+const decodeNotification = Schema.decodeUnknownOption(Schema.Struct({ value: WorkflowNotificationSchema }));
+const decodeDismissed = Schema.decodeUnknownOption(
+  Schema.Struct({ value: Schema.Struct({ id: WorkflowNotificationId }) }),
+);
 
 const eventReducers = [
   {
     name: eventName,
-    reduce: (notifications: ReadonlyMap<WorkflowNotificationId, WorkflowNotification>, value: unknown) =>
-      Option.match(decodeNotification(value), {
+    reduce: (notifications: ReadonlyMap<WorkflowNotificationId, WorkflowNotification>, event: AgUiEvent) =>
+      Option.match(decodeNotification(event), {
         onNone: () => notifications,
-        onSome: (notification) => new Map(notifications).set(notification.id, notification),
+        onSome: ({ value: notification }) => new Map(notifications).set(notification.id, notification),
       }),
   },
   {
     name: dismissedEventName,
-    reduce: (notifications: ReadonlyMap<WorkflowNotificationId, WorkflowNotification>, value: unknown) =>
-      Option.match(decodeDismissed(value), {
+    reduce: (notifications: ReadonlyMap<WorkflowNotificationId, WorkflowNotification>, event: AgUiEvent) =>
+      Option.match(decodeDismissed(event), {
         onNone: () => notifications,
-        onSome: ({ id }) => {
+        onSome: ({ value: { id } }) => {
           const active = new Map(notifications);
           active.delete(id);
           return active;
@@ -51,7 +53,7 @@ const notificationsIn = (recorder: Effect.Success<typeof RunRecorder>, run: RunR
         (notifications, { event }) => {
           if (event.type !== "CUSTOM") return notifications;
           const reducer = eventReducers.find(({ name }) => name === event.name);
-          return reducer?.reduce(notifications, event.value) ?? notifications;
+          return reducer?.reduce(notifications, event) ?? notifications;
         },
         new Map(),
       ),

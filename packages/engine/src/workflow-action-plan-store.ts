@@ -115,10 +115,10 @@ const PlanJson = Schema.fromJsonString(WorkflowActionPlan);
 const decodePlan = Schema.decodeUnknownEffect(PlanJson);
 const encodePlan = Schema.encodeEffect(PlanJson);
 
-const failure = (operation: string) => (error: unknown) =>
+const failure = (operation: string) => (error: { readonly message: string }) =>
   ControlStoreFailure.make({
     operation,
-    message: error instanceof Error ? error.message : String(error),
+    message: error.message,
     retryable: true,
   });
 
@@ -128,7 +128,7 @@ const encodeStoredPlan = (operation: string, plan: WorkflowActionPlan) =>
 export const makeControlStore = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;
   const store = yield* ControlStore;
-  const write = <A, E>(operation: string, effect: Effect.Effect<A, E>) =>
+  const write = <A, E extends { readonly message: string }>(operation: string, effect: Effect.Effect<A, E>) =>
     store.withWrite(effect).pipe(Effect.mapError(failure(operation)));
   return {
     list: sql<StoredPlan>`SELECT plan FROM workflow_action_plans`.pipe(

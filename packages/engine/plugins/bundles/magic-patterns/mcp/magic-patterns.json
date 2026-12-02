@@ -1,0 +1,26 @@
+{
+  "endpoint": "https://mcp.magicpatterns.com/mcp",
+  "tools": {
+    "read": [
+      "legacy_list_design_systems",
+      "legacy_get_editor_id_from_url",
+      "legacy_get_inspiration_document",
+      "legacy_get_design_status",
+      "legacy_read_recent_message_history",
+      "legacy_list_version_history",
+      "legacy_get_artifact",
+      "legacy_read_artifact_files",
+      "legacy_get_design_system",
+      "legacy_read_design_system_files",
+      "list_os",
+      "read_os_guide",
+      "list_files",
+      "read_file",
+      "grep",
+      "glob",
+      "read_magic_patterns_design",
+      "read_magic_patterns_design_files",
+      "grep_magic_patterns_design"
+    ]
+  }
+}

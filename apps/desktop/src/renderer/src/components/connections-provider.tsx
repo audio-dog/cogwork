@@ -1,12 +1,14 @@
 import type {
   ConnectionEstablishment,
   ConnectionId,
+  ConnectionLoginResult,
   ConnectionOverview,
   PluginOverview,
 } from "@cogwork/contracts";
 import { useAtom, useAtomSet, useAtomValue } from "@effect/atom-react";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
+import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { createContext, type ReactNode, use } from "react";
 
@@ -30,6 +32,7 @@ export interface ConnectionsValue {
     readonly overview: ConnectionOverview | null;
     readonly plugins: PluginOverview;
     readonly pluginsLoad: PluginLoadState;
+    readonly notionLogin: ConnectionLoginResult | null;
   };
   readonly actions: {
     // Answer null on success, or the daemon's message when it refused — the establish dialog shows
@@ -85,7 +88,7 @@ export function ConnectionsLiveProvider({ children }: { readonly children: React
   const reconnect = useAtomSet(reconnectConnectionAtom, { mode: "promiseExit" });
   const loginGranola = useAtomSet(loginGranolaAtom, { mode: "promiseExit" });
   const loginSlack = useAtomSet(loginSlackAtom, { mode: "promiseExit" });
-  const loginNotion = useAtomSet(loginNotionAtom, { mode: "promiseExit" });
+  const [notionLogin, loginNotion] = useAtom(loginNotionAtom, { mode: "promiseExit" });
   const loginMagicPatterns = useAtomSet(loginMagicPatternsAtom, { mode: "promiseExit" });
   const [removeResult, remove] = useAtom(removeConnectionAtom);
   const board = BoardResult.$is("Success")(boardResult) ? boardResult.board : null;
@@ -95,7 +98,12 @@ export function ConnectionsLiveProvider({ children }: { readonly children: React
   // shows live Connection state under a Plugin line that never resolves.
   const pluginSurface = pluginSurfaceOf(board, queriedPlugins);
   const value: ConnectionsValue = {
-    state: { overview, plugins: pluginSurface.overview, pluginsLoad: pluginSurface.loadState },
+    state: {
+      overview,
+      plugins: pluginSurface.overview,
+      pluginsLoad: pluginSurface.loadState,
+      notionLogin: Option.getOrNull(AsyncResult.value(notionLogin)),
+    },
     actions: {
       establish: (establishment) => rejectionOf(establish({ payload: { establishment } })),
       reconnect: (establishment) => rejectionOf(reconnect({ payload: { establishment } })),

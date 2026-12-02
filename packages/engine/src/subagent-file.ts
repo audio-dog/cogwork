@@ -2,6 +2,7 @@ import { ModelLevel, TrimmedNonEmptyString } from "@cogwork/contracts";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as SchemaIssue from "effect/SchemaIssue";
 import { parse, YAMLParseError } from "yaml";
@@ -57,15 +58,15 @@ const yamlPosition = (error: YAMLParseError) => {
   return line === undefined ? error.code : `${error.code} at line ${line}`;
 };
 
-const yamlProblem = (error: unknown) =>
-  error instanceof YAMLParseError
-    ? `the frontmatter is not valid YAML (${yamlPosition(error)})`
+const yamlProblem = (cause: unknown) =>
+  cause instanceof YAMLParseError
+    ? `the frontmatter is not valid YAML (${yamlPosition(cause)})`
     : "the frontmatter is not valid YAML";
 
 const issuePaths = SchemaIssue.makeFormatterStandardSchemaV1({ leafHook: () => "", checkHook: () => "" });
 
 const pathKey = (segment: PropertyKey | { readonly key: PropertyKey }) =>
-  typeof segment === "object" ? segment.key : segment;
+  Predicate.isObject(segment) ? segment.key : segment;
 
 const failedFields = (issue: SchemaIssue.Issue) => {
   const fields = issuePaths(issue).issues.map(({ path }) =>
@@ -75,7 +76,7 @@ const failedFields = (issue: SchemaIssue.Issue) => {
 };
 
 const toolList = (tools: SubagentFrontmatter["tools"]) =>
-  typeof tools === "string"
+  Predicate.isString(tools)
     ? tools
         .split(",")
         .map((tool) => tool.trim())

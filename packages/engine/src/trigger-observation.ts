@@ -46,7 +46,8 @@ export const make = Effect.gen(function* () {
     ),
   );
   const changes = yield* PubSub.unbounded<TriggerAdmission>();
-  const conditionState = yield* ConditionState.make;
+  const decisions = yield* TriggerEligibility.makeDecisionQueue;
+  const conditionState = yield* ConditionState.make(decisions.enqueueChange);
   yield* ConditionState.withdrawUnclaimedRows(conditionEntries).pipe(
     Effect.catchCauseIf(
       (cause) => !Cause.hasInterruptsOnly(cause),
@@ -60,11 +61,14 @@ export const make = Effect.gen(function* () {
     conditionState,
   );
   const { health, refresh } = yield* TriggerSourceFibers.make(sources, conditionEntries, admit);
-  const { eligible, queue, recordRejection, clearRejection } = yield* TriggerEligibility.make(
+  const { eligible, queue, recordRejection, clearRejection } = yield* TriggerEligibility.make({
     sources,
     conditionEntries,
-    Effect.flatMap(publishedSubscriptions(), conditionState.matches),
-  );
+    conditionState,
+    decisions,
+    admitted: changes,
+    publishedSubscriptions: publishedSubscriptions(),
+  });
 
   return {
     eligible,

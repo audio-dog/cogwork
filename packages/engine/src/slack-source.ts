@@ -121,7 +121,7 @@ const catchUpSince = (subscription: TriggerSubscription, now: number) => subscri
 const isCogworkMessage = (message: SlackMessage) =>
   message.appId === cogworkAppId &&
   message.metadata?.eventType === "cogwork_write" &&
-  typeof message.metadata.writeKey === "string";
+  Predicate.isString(message.metadata.writeKey);
 
 const ambientEmissionKey = (subscription: TriggerSubscription, channel: string, threadTs: string) =>
   `${subscription.workflow}:${subscription.trigger}:${channel}:${threadTs}`;
@@ -219,9 +219,9 @@ const trackedAmbientRoots = Effect.fn("SlackSource.trackedAmbientRoots")(functio
         latestMillis: Math.max(previous?.latestMillis ?? 0, timestampMillis(message.ts)),
       });
     }, retained);
-    const messages = [...next.values()]
-      .filter((root) => root.subscription === subscriptionId && root.channel === channel)
-      .map((root) => root.message);
+    const messages = [...next.values()].flatMap((root) =>
+      root.subscription === subscriptionId && root.channel === channel ? [root.message] : [],
+    );
     return [messages, next];
   });
 });

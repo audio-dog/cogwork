@@ -10,6 +10,7 @@ import { TestClock } from "effect/testing";
 
 import { bootControlStoreLayer } from "./control-store";
 import { makeControlStoreCoordination } from "./coordination-control-store";
+import { CoordinationWrites, layer as coordinationWritesLayer } from "./coordination-writes";
 import { trackerTriggerEntries } from "./tracker-trigger-source";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
 import {
@@ -160,12 +161,14 @@ layer(NodeServices.layer)((it) => {
       if (older === undefined) return assert.fail("expected the older condition to be offered");
 
       yield* store.complete(older, "acted");
+      yield* (yield* CoordinationWrites).publish(older.event.key);
+      yield* TestClock.adjust("1 second");
 
       assert.deepStrictEqual(
         (yield* observation.eligible).map(({ event }) => event.revision),
         ["label:second:2500"],
       );
-    }).pipe(Effect.scoped),
+    }).pipe(Effect.provide(coordinationWritesLayer), Effect.scoped),
   );
 
   it.effect(

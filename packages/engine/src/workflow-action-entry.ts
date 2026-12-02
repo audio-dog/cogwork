@@ -10,6 +10,7 @@ import {
   WorkItemRef,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import type { Coordination } from "./coordination";
@@ -98,7 +99,7 @@ export interface ActionEntry {
 
 export const stringInput = (step: WorkflowActionPlanStep, name: string) => {
   const value = step.inputs[name];
-  return typeof value === "string" ? value : "";
+  return Predicate.isString(value) ? value : "";
 };
 
 export const invalidTarget = (step: WorkflowActionPlanStep) =>
@@ -109,7 +110,7 @@ export const invalidTarget = (step: WorkflowActionPlanStep) =>
   });
 
 export const parameterValues = (parameters: ReadonlyArray<WorkflowParameterValue>, id: string) =>
-  parameters.filter((parameter) => parameter.id === id).map(({ value }) => value);
+  parameters.flatMap((parameter) => (parameter.id === id ? [parameter.value] : []));
 
 export const itemWorkspaceOf = (admission: TriggerAdmission) =>
   WorkItemRef.matchOrElse(

@@ -135,13 +135,11 @@ export const make = Effect.gen(function* () {
       ...available.filter(({ id }) => required.includes(id)),
       ...available.filter(({ id }) => !required.includes(id)),
     ];
-    return contributions
-      .filter(
-        (skill, index) => contributions.findIndex(({ localName }) => localName === skill.localName) === index,
-      )
-      .map(({ id, localName, file }) =>
-        RunPlanContributionMember.make({ identity: id, name: localName, source: file }),
-      );
+    return contributions.flatMap(({ id, localName, file }, index) =>
+      contributions.findIndex((skill) => skill.localName === localName) === index
+        ? [RunPlanContributionMember.make({ identity: id, name: localName, source: file })]
+        : [],
+    );
   });
 
   const mcpSources = Effect.fn("RunPreparation.mcpSources")(function* (workspace: WorkspaceId) {

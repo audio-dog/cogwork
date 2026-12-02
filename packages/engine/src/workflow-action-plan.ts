@@ -139,7 +139,7 @@ const inputsFor = Effect.fn("WorkflowActionPlan.inputsFor")(function* (
     name: string,
   ): Effect.Effect<readonly [string, WorkflowAgentInputValue], WorkflowActionPlanDecodeError> => {
     const value = output.inputs[name];
-    if (value !== undefined && typeof value !== "string") return Effect.succeed([name, value]);
+    if (value !== undefined && !Predicate.isString(value)) return Effect.succeed([name, value]);
     const trimmed = value?.trim() ?? "";
     return trimmed.length === 0
       ? decodeFailure(`Action ${entry.key} needs non-empty input ${name}`)
@@ -216,7 +216,7 @@ const targetWorkspace = (step: WorkflowActionPlanStep) => {
   if (!matchesApp) return null;
   return {
     config: { id: target.workspace, issueTracker: target.issueTracker },
-    ...(target.repository === null ? {} : { repository: target.repository }),
+    repository: target.repository ?? undefined,
   };
 };
 

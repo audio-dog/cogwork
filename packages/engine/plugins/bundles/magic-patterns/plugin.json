@@ -1,0 +1,15 @@
+{
+  "pluginId": "magic-patterns",
+  "version": "1.0.0",
+  "provenance": "cogwork-0.0.1",
+  "authRecipe": null,
+  "requiredConnections": ["magic-patterns"],
+  "contributions": [
+    {
+      "kind": "mcp-server",
+      "localName": "magic-patterns",
+      "summary": "Magic Patterns' hosted MCP server.",
+      "file": "mcp/magic-patterns.json"
+    }
+  ]
+}

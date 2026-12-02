@@ -102,7 +102,7 @@ const transition = (
   match: (run: RunRecord) => boolean,
   apply: (run: RunRecord) => RunRecord,
 ) => {
-  const affected = runs.filter(match).map((run) => run.id);
+  const affected = runs.flatMap((run) => (match(run) ? [run.id] : []));
   if (affected.length === 0) return [affected, runs] as const;
   return [affected, runs.map((run) => (match(run) ? apply(run) : run))] as const;
 };
