@@ -265,7 +265,7 @@ const mainLayer = Layer.provideMerge(
 
 const runtime = ManagedRuntime.make(mainLayer);
 
-const openSecondInstance = (notifications: DesktopNotifications, commandLine: readonly string[]) => {
+const handleSecondInstance = (notifications: DesktopNotifications, commandLine: readonly string[]) => {
   const urls = cogworkUrls(commandLine);
   if (urls.length === 0) {
     showWindow();
@@ -288,7 +288,7 @@ const openShell = (notifications: DesktopNotifications) => {
   });
 
   app.on("activate", showWindow);
-  app.on("second-instance", (_event, commandLine) => openSecondInstance(notifications, commandLine));
+  app.on("second-instance", (_event, commandLine) => handleSecondInstance(notifications, commandLine));
 };
 
 const startEngine = Effect.fn("DesktopMain.startEngine")(function* (notifications: DesktopNotifications) {

@@ -99,7 +99,7 @@ const logUnexpectedClose = (closed: EngineClose) =>
     Effect.annotateLogs({ pid: closed.pid }),
   );
 
-const logShutdownFailure = (cause: Cause.Cause<unknown>) =>
+const recoverShutdownFailure = (cause: Cause.Cause<unknown>) =>
   Effect.logWarning("Engine shutdown failed", { cause }).pipe(Effect.map(() => Option.none<EngineClose>()));
 
 const attemptChildClose = (
@@ -116,7 +116,7 @@ const attemptChildClose = (
     .pipe(
       Effect.andThen(Deferred.await(owned.closed)),
       Effect.timeoutOption(closeTimeout),
-      Effect.catchCause(logShutdownFailure),
+      Effect.catchCause(recoverShutdownFailure),
     );
 };
 
@@ -228,23 +228,6 @@ const drainOutput = (fibers: ReadonlyArray<Fiber.Fiber<void>>) =>
     Effect.asVoid,
   );
 
-const awaitProfileResponse = (owned: OwnedChild, requestId: ProcessProfileRequest["requestId"]) =>
-  Stream.fromQueue(owned.profileResponses).pipe(
-    Stream.filter((candidate) => candidate.requestId === requestId),
-    Stream.take(1),
-    Stream.runHead,
-    Effect.flatMap((result) =>
-      Option.isSome(result)
-        ? profileResponseEffect(result.value)
-        : Effect.fail(
-            ProcessProfileError.make({
-              operation: "capture daemon profile",
-              cause: "Profile response stream closed",
-            }),
-          ),
-    ),
-  );
-
 const awaitProfileTransportLoss = (owned: OwnedChild) =>
   Effect.raceFirst(
     Deferred.await(owned.closed).pipe(
@@ -266,7 +249,24 @@ const awaitProfileTransportLoss = (owned: OwnedChild) =>
   );
 
 const awaitProfileResult = (owned: OwnedChild, requestId: ProcessProfileRequest["requestId"]) =>
-  Effect.raceFirst(awaitProfileResponse(owned, requestId), awaitProfileTransportLoss(owned));
+  Effect.raceFirst(
+    Stream.fromQueue(owned.profileResponses).pipe(
+      Stream.filter((candidate) => candidate.requestId === requestId),
+      Stream.take(1),
+      Stream.runHead,
+      Effect.flatMap((result) =>
+        Option.isSome(result)
+          ? profileResponseEffect(result.value)
+          : Effect.fail(
+              ProcessProfileError.make({
+                operation: "capture daemon profile",
+                cause: "Profile response stream closed",
+              }),
+            ),
+      ),
+    ),
+    awaitProfileTransportLoss(owned),
+  );
 
 function captureChildProfile(
   activeChild: Ref.Ref<OwnedChild | null>,

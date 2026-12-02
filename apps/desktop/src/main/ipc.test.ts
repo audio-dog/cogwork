@@ -35,7 +35,7 @@ const scopedServer = (onConnection?: (socket: net.Socket) => void) =>
   Effect.sync(() => new net.Server(onConnection)).pipe(Effect.acquireDisposable);
 
 const listen = (server: net.Server, socketPath: string) =>
-  Effect.promise(() => once(server.listen(socketPath), "listening"));
+  Effect.promise(() => once(server.listen(socketPath), "listening")).pipe(Effect.asVoid);
 
 layer(NodeServices.layer)((it) => {
   it.effect("closes a renderer's socket when the renderer is destroyed", () =>
@@ -200,8 +200,8 @@ layer(NodeServices.layer)((it) => {
       const sender = new FakeSender();
       notifications.sync.mockClear();
 
-      const trustedDeps = deps("/tmp/test.sock", runtime);
-      registerIpc({ ...trustedDeps, isTrustedSender: () => false });
+      const baseDeps = deps("/tmp/test.sock", runtime);
+      registerIpc({ ...baseDeps, isTrustedSender: () => false });
       const sync = ipc.handlers.get(IpcChannel.syncDesktopNotifications);
       assert.isDefined(sync, "Notification sync handler was not registered");
 
@@ -219,8 +219,8 @@ layer(NodeServices.layer)((it) => {
       const sender = new FakeSender();
       chooseFolder.mockClear();
 
-      const trustedDeps = deps("/tmp/test.sock", runtime);
-      registerIpc({ ...trustedDeps, isTrustedSender: () => false });
+      const baseDeps = deps("/tmp/test.sock", runtime);
+      registerIpc({ ...baseDeps, isTrustedSender: () => false });
       const choose = ipc.handlers.get(IpcChannel.chooseFolder);
       assert.isDefined(choose, "Folder handler was not registered");
 
