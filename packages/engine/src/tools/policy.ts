@@ -4,6 +4,7 @@ import {
   type PolicyDecision,
   type SandboxPolicy,
 } from "@tanstack/ai-sandbox";
+import * as Schema from "effect/Schema";
 
 import type { OperationPolicyProfile } from "../harness";
 
@@ -91,8 +92,9 @@ export const policyDenied = (tool: OwnedToolName, reason: string): PolicyDenied 
   reason,
 });
 
-export const isPolicyDenied = (result: unknown): result is PolicyDenied =>
-  typeof result === "object" && result !== null && "policy" in result && result.policy === "denied";
+const isDeniedResult = Schema.is(Schema.Struct({ policy: Schema.Literal("denied") }));
+
+export const isPolicyDenied = (result: unknown): result is PolicyDenied => isDeniedResult(result);
 
 const reasonByCapability: Record<Capability, string> = {
   read: "This read-only tool is always available under every policy profile.",

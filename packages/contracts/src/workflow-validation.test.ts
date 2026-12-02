@@ -24,7 +24,7 @@ import {
   transition,
 } from "./workflow-fixtures";
 import { adviseReadiness, availabilityOf } from "./workflow-readiness";
-import { validateWorkflow, validateWorkflowInput } from "./workflow-validation";
+import { decodeWorkflowDocument, validateDecodedWorkflow, validateWorkflow } from "./workflow-validation";
 
 const decodeHarness = Schema.decodeUnknownSync(HarnessName);
 
@@ -76,7 +76,9 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
   {
     code: "schema",
     produce: () =>
-      validateWorkflowInput({ ...baseDocument, extra: true }, baseCatalog).map(({ code }) => code),
+      validateDecodedWorkflow(decodeWorkflowDocument({ ...baseDocument, extra: true }), baseCatalog).map(
+        ({ code }) => code,
+      ),
   },
   {
     code: "unknown-target",

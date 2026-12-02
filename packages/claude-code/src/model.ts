@@ -1,11 +1,12 @@
 import {
   type HarnessManagedCatalog,
   type HarnessManagedCatalogModel,
-  HarnessModelOptionDescriptor,
+  harnessModelOptionAccepts,
 } from "@cogwork/contracts";
 import type { SubagentRunner } from "@cogwork/engine";
 import * as Data from "effect/Data";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import type { ClaudeCatalogModel } from "./models.generated";
@@ -51,15 +52,7 @@ const selectionError = (model: HarnessManagedCatalogModel, selections: ClaudeMod
     .flatMap(([id, value]) => {
       const descriptor = model.options?.find((option) => option.id === id);
       if (!descriptor) return [`Claude model ${model.value} does not declare option ${id}`];
-      const valid = HarnessModelOptionDescriptor.match(descriptor, {
-        boolean: () => typeof value === "boolean",
-        select: ({ values }) => {
-          const isDeclaredValue =
-            typeof value === "string" && values.some((choice) => choice.value === value);
-          return isDeclaredValue;
-        },
-      });
-      return valid
+      return harnessModelOptionAccepts(descriptor, value)
         ? []
         : [`Claude model ${model.value} option ${id} does not allow ${Option.getOrThrow(encodeJson(value))}`];
     })
@@ -77,6 +70,9 @@ export const claudeNativeSelection = (
   const nativeModelValue = model?.value ?? selectedModelId ?? "default";
   const nativeModel = options.context === true ? `${nativeModelValue}[1m]` : nativeModelValue;
   const effort = options.effort;
+  const success = Predicate.isString(effort)
+    ? ClaudeNativeSelectionResult.Success({ model: nativeModel, effort })
+    : ClaudeNativeSelectionResult.Success({ model: nativeModel });
   const rules = [
     {
       when: model === undefined,
@@ -90,10 +86,7 @@ export const claudeNativeSelection = (
     },
     {
       when: true,
-      result: ClaudeNativeSelectionResult.Success({
-        model: nativeModel,
-        ...(typeof effort === "string" ? { effort } : {}),
-      }),
+      result: success,
     },
   ];
   return firstMatchingResult<ClaudeNativeSelectionResult>(rules);

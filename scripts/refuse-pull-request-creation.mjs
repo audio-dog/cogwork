@@ -1,5 +1,3 @@
-const isRecord = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
-
 const pullsCollection = /(?:^|[\s'"/])repos\/[^/\s'"?]+\/[^/\s'"?]+\/pulls(?:[?\s'";]|$)/i;
 const explicitVerb = /(?:^|\s)(?:-X|--request|--method)(?:=|\s*)([A-Za-z]+)/;
 const apiField = /(?:^|\s)(?:-[fF](?:(?=\S)|\s+)|(?:--field|--raw-field|--input)(?:=|\s+))/;
@@ -47,13 +45,11 @@ const createsPullRequestInSegment = (command) => {
 };
 
 export const createsPullRequest = (command) => {
-  if (typeof command !== "string") return false;
   const joined = command.replaceAll(/\\\r?\n/g, " ");
   return (joined.match(commandSegment) ?? []).some((segment) => createsPullRequestInSegment(segment.trim()));
 };
 
-export const shouldRefuse = (payload) =>
-  isRecord(payload) && isRecord(payload.tool_input) && createsPullRequest(payload.tool_input.command);
+export const shouldRefuse = (payload) => createsPullRequest(`${payload?.tool_input?.command ?? ""}`);
 
 // Codex reads the whole reason back to the agent. A refused agent searches the repository for that
 // wording. An empty reason makes Codex ignore the refusal and run the command.

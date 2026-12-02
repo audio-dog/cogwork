@@ -25,8 +25,12 @@ const model = (
   label: string,
   defaultModel: boolean,
   options?: HarnessManagedCatalogModel["options"],
-) =>
-  HarnessManagedCatalogModel.make({ value, label, default: defaultModel, ...(options ? { options } : {}) });
+) => {
+  const fields = { value, label, default: defaultModel };
+  return options
+    ? HarnessManagedCatalogModel.make({ ...fields, options })
+    : HarnessManagedCatalogModel.make(fields);
+};
 
 const effortOption_medium_low_medium_high_xhigh = selectOption(
   "effort",

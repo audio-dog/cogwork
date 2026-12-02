@@ -19,7 +19,7 @@ export interface WorktreeSandbox {
 
 export const openWorktreeSandbox = (root: string | null) => {
   const provider = localProcessSandbox({
-    ...(root === null ? {} : { dir: root }),
+    dir: root ?? undefined,
     passEnv: Object.keys(process.env),
   });
   return Effect.acquireRelease(

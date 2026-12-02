@@ -16,6 +16,7 @@ import {
 import { BRIDGED_MCP_SERVER_NAME, type SandboxHandle } from "@tanstack/ai-sandbox";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 
 import { codexModelLevels, codexNativeEffort } from "./model";
@@ -42,7 +43,6 @@ export const codexExecutableWithRepositoryHooks = `sh -c '${codexHookWrapper.rep
 const missingExecutablePattern = /ENOENT|EACCES|command not found/i;
 const missingLoginPattern = /codex login|not (?:logged|signed) in/i;
 const incompatibleVersionPattern = /incompatible|unsupported Codex|update Codex/i;
-const missingExecutableCodes = new Set(["ENOENT", "EACCES"]);
 const missingExecutableExitCodes = new Set([126, 127]);
 
 const harnessError = (reason: Harness.HarnessError["reason"], retryable: boolean, message: string) =>
@@ -53,17 +53,6 @@ const missingHarnessError = (message = "Codex CLI is not installed or executable
 
 const launchError = (message: string) => harnessError("launch", false, message);
 const credentialError = (message: string) => harnessError("credential", false, message);
-
-const isMissingExecutableCause = (cause: unknown, seen: ReadonlySet<object> = new Set()): boolean => {
-  if (typeof cause !== "object" || cause === null || seen.has(cause)) return false;
-  if ("code" in cause && typeof cause.code === "string" && missingExecutableCodes.has(cause.code)) {
-    return true;
-  }
-  const nextSeen = new Set(seen).add(cause);
-  return ["error", "rawEvent", "cause"].some(
-    (field) => field in cause && isMissingExecutableCause(Reflect.get(cause, field), nextSeen),
-  );
-};
 
 const withMessage = (error: Harness.HarnessError, message: string) =>
   harnessError(error.reason, error.retryable, message);
@@ -86,7 +75,7 @@ const addRemediation = (error: Harness.HarnessError) => {
 
 const codexTurnDiagnostics = (cause: unknown) => {
   const message = HarnessBridge.messageFromUnknown(cause);
-  if (isMissingExecutableCause(cause)) {
+  if (HarnessBridge.hasMissingExecutableCause(cause)) {
     return addRemediation(missingHarnessError(message));
   }
   if (missingLoginPattern.test(message)) return addRemediation(credentialError(message));
@@ -187,9 +176,9 @@ const codexReadinessDiagnosticRules = [
 ] as const;
 
 const codexReadinessDiagnostics = (input: CodexReadinessDiagnosticInput) => {
-  return codexReadinessDiagnosticRules
-    .filter(({ when }) => when(input))
-    .map(({ diagnostic }) => diagnostic(input));
+  return codexReadinessDiagnosticRules.flatMap(({ when, diagnostic }) =>
+    when(input) ? [diagnostic(input)] : [],
+  );
 };
 
 const codexReadiness = (executable: string) =>
@@ -251,7 +240,7 @@ const codexSelectionEffort = (request: ExternalHarnessRuntime.ExternalHarnessRes
   const effort = request.selection.options.effort;
   return codexNativeEffort(
     request.selection.model ?? defaultCodexModel,
-    typeof effort === "string" ? effort : null,
+    Predicate.isString(effort) ? effort : null,
   );
 };
 
@@ -333,12 +322,15 @@ const bridgedToolTimeouts = [
 
 const bridgedToolTimeout = (
   request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest,
-): Record<string, string> => {
+): NonNullable<CodexTextConfig["config"]> => {
   const rule = bridgedToolTimeouts.find(({ applies }) => applies(request));
   if (rule === undefined) return {};
   const seconds = Duration.toSeconds(rule.timeout(request));
   return { [`mcp_servers.${BRIDGED_MCP_SERVER_NAME}.tool_timeout_sec`]: String(seconds) };
 };
+
+const nonEmptyRecord = <Value>(record: Readonly<Record<string, Value>>) =>
+  Object.keys(record).length > 0 ? record : undefined;
 
 const codexDescriptor = (
   options: CodexRunnerOptions,
@@ -371,23 +363,22 @@ const codexDescriptor = (
     inheritedEnvironment: ExternalHarnessRuntime.defaultInheritedEnvironment,
     makeAdapter: ({ model, nativeAuthentication, request }) => {
       const mcp = codexMcpProjection(request.mcp);
-      const config = { ...mcp.config, ...bridgedToolTimeout(request) };
       return makeAdapter(model, {
         authMode: nativeAuthentication,
         approvalPolicy: "never",
         modelReasoningEffort: codexSelectionEffort(request),
         codexExecutable: executable,
         networkAccessEnabled: request.access.allowedDomains.length > 0,
-        ...(request.writablePaths.length > 0 ? { additionalDirectories: [...request.writablePaths] } : {}),
-        ...(Object.keys(config).length > 0 ? { config } : {}),
-        ...(Object.keys(mcp.env).length > 0 ? { env: mcp.env } : {}),
+        additionalDirectories: request.writablePaths.length > 0 ? [...request.writablePaths] : undefined,
+        config: nonEmptyRecord({ ...mcp.config, ...bridgedToolTimeout(request) }),
+        env: nonEmptyRecord(mcp.env),
       });
     },
     projectModel: (request) =>
       codexModels.find((model) => model === request.selection.model) ?? defaultCodexModel,
     projectOptions: (request) =>
       ({
-        ...(request.identity.resumeHandle ? { sessionId: request.identity.resumeHandle } : {}),
+        sessionId: request.identity.resumeHandle || undefined,
         authMode: "host",
       }) satisfies CodexTextProviderOptions,
     transport: {
