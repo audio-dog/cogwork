@@ -268,19 +268,6 @@ const uniqueEvents = (events: ReadonlyArray<TriggerEvent>) =>
     (left, right) => left.atMillis - right.atMillis,
   );
 
-const refill =
-  <Cursor, R>(
-    state: Ref.Ref<ProviderPollState<Cursor>>,
-    read: (
-      checkpoint: ProviderPollCheckpoint<Cursor>,
-    ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
-  ) =>
-  (checkpoint: ProviderPollCheckpoint<Cursor>) =>
-    read(checkpoint).pipe(
-      Effect.map(({ events, cursors }) => ({ cursors, pending: uniqueEvents(events) })),
-      Effect.tap((next) => Ref.set(state, next)),
-    );
-
 const poll = <Cursor, R>(
   source: TriggerSourceId,
   state: Ref.Ref<ProviderPollState<Cursor>>,
@@ -288,16 +275,22 @@ const poll = <Cursor, R>(
   read: (
     checkpoint: ProviderPollCheckpoint<Cursor>,
   ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
-) =>
-  Ref.getAndSet(delivered, 0).pipe(
+) => {
+  const refill = (checkpoint: ProviderPollCheckpoint<Cursor>) =>
+    read(checkpoint).pipe(
+      Effect.map(({ events, cursors }) => ({ cursors, pending: uniqueEvents(events) })),
+      Effect.tap((next) => Ref.set(state, next)),
+    );
+  return Ref.getAndSet(delivered, 0).pipe(
     Effect.flatMap((consumed) =>
       Ref.updateAndGet(state, (current) => ({ ...current, pending: current.pending.slice(consumed) })),
     ),
-    Effect.filterOrElse((current) => current.pending.length > 0, refill(state, read)),
+    Effect.filterOrElse((current) => current.pending.length > 0, refill),
     Effect.map(({ pending }) => pending.slice(0, batchSize)),
     Effect.tap((emitted) => Ref.set(delivered, emitted.length)),
     Effect.mapError((error) => sourceFailure(source, error)),
   );
+};
 
 // A batch leaves `pending` only when the stream pulls again, so a restart that interrupts admission
 // emits the rest of the batch again rather than losing it behind an advanced cursor.

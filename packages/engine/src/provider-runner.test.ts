@@ -71,13 +71,7 @@ describe("providerRunner", { timeout: 30_000 }, () => {
         };
         const runner = providerRunner({ name: harnessName, makeAdapter, runChat });
 
-        const events = yield* Effect.provide(
-          Stream.runCollect(runner.run(request({ checkoutPath, session: sessionId }))),
-          Layer.mergeAll(
-            providerRunnerLayer(),
-            sessionLayer([{ role: "assistant", content: "earlier turn" }]),
-          ),
-        );
+        const events = yield* Stream.runCollect(runner.run(request({ checkoutPath, session: sessionId })));
 
         const serialized = yield* Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown))(events);
         assert.include(serialized, "hello world");
@@ -102,7 +96,14 @@ describe("providerRunner", { timeout: 30_000 }, () => {
         assert.isTrue(options.middleware.some((middleware) => middleware.name === "chat-persistence"));
         assert.strictEqual(options.runId, "run-provider-test");
         assert.strictEqual(options.threadId, sessionId);
-      }),
+      }).pipe(
+        Effect.provide(
+          Layer.mergeAll(
+            providerRunnerLayer(),
+            sessionLayer([{ role: "assistant", content: "earlier turn" }]),
+          ),
+        ),
+      ),
     30000,
   );
 
@@ -121,13 +122,10 @@ describe("providerRunner", { timeout: 30_000 }, () => {
       }).server(() => Promise.resolve({ matches: [] }));
       const plan = RunPlan.make(Struct.assign(base.plan, { tools: [...base.plan.tools, "issue-search"] }));
 
-      yield* Effect.provide(
-        Stream.runDrain(runner.run({ ...base, plan, engineTools: [issueSearch] })),
-        providerRunnerLayer(),
-      );
+      yield* Stream.runDrain(runner.run({ ...base, plan, engineTools: [issueSearch] }));
 
       assert.isTrue(capturedOptions[0]?.tools.some(({ name }) => name === "issue-search"));
-    }),
+    }).pipe(Effect.provide(providerRunnerLayer())),
   );
 
   it.live("supplies the Run Plan's Skills to the chat through the skills middleware", () =>
