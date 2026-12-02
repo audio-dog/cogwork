@@ -34,6 +34,13 @@ import {
 import { resolveRunAccess } from "./run-access";
 import { isPolicyDenied } from "./tools";
 
+const executeTool = (options: RunChatOptions, name: string, input: unknown) => {
+  const execute = options.tools.find((tool) => tool.name === name)?.execute;
+  return execute
+    ? Promise.resolve(execute(input))
+    : Promise.reject(new Error(`${name} tool was not provided`));
+};
+
 describe("providerRunner", { timeout: 30_000 }, () => {
   it("projects Operating Instructions resources into provider context", () => {
     assert.deepStrictEqual(
@@ -64,14 +71,11 @@ describe("providerRunner", { timeout: 30_000 }, () => {
         };
         const runner = providerRunner({ name: harnessName, makeAdapter, runChat });
 
-        const events = yield* Stream.runCollect(
-          runner.run(request({ checkoutPath, session: sessionId })),
-        ).pipe(
-          Effect.provide(
-            Layer.mergeAll(
-              providerRunnerLayer(),
-              sessionLayer([{ role: "assistant", content: "earlier turn" }]),
-            ),
+        const events = yield* Effect.provide(
+          Stream.runCollect(runner.run(request({ checkoutPath, session: sessionId }))),
+          Layer.mergeAll(
+            providerRunnerLayer(),
+            sessionLayer([{ role: "assistant", content: "earlier turn" }]),
           ),
         );
 
@@ -117,8 +121,9 @@ describe("providerRunner", { timeout: 30_000 }, () => {
       }).server(() => Promise.resolve({ matches: [] }));
       const plan = RunPlan.make(Struct.assign(base.plan, { tools: [...base.plan.tools, "issue-search"] }));
 
-      yield* Stream.runDrain(runner.run({ ...base, plan, engineTools: [issueSearch] })).pipe(
-        Effect.provide(providerRunnerLayer()),
+      yield* Effect.provide(
+        Stream.runDrain(runner.run({ ...base, plan, engineTools: [issueSearch] })),
+        providerRunnerLayer(),
       );
 
       assert.isTrue(capturedOptions[0]?.tools.some(({ name }) => name === "issue-search"));
@@ -142,10 +147,11 @@ describe("providerRunner", { timeout: 30_000 }, () => {
         }),
       ];
 
-      yield* Stream.runDrain(
-        runner.run({ ...base, plan: RunPlan.make(Struct.assign(base.plan, { skills })) }),
-      ).pipe(Effect.provide(providerRunnerLayer()));
-      yield* Stream.runDrain(runner.run(base)).pipe(Effect.provide(providerRunnerLayer()));
+      yield* Effect.provide(
+        Stream.runDrain(runner.run({ ...base, plan: RunPlan.make(Struct.assign(base.plan, { skills })) })),
+        providerRunnerLayer(),
+      );
+      yield* Effect.provide(Stream.runDrain(runner.run(base)), providerRunnerLayer());
 
       assert.deepStrictEqual(
         capturedOptions.map(({ middleware }) => middleware.some(({ name }) => name === "skills")),
@@ -157,19 +163,17 @@ describe("providerRunner", { timeout: 30_000 }, () => {
   it.live("runs without a Workspace in an empty scratch directory and removes it after the Run", () =>
     Effect.gen(function* () {
       const roots: Array<string> = [];
-      const runChat = scriptedRunChat((options) => {
-        const bash = options.tools.find((tool) => tool.name === "bash")?.execute;
-        if (!bash) return Promise.reject(new Error("bash tool was not provided"));
-        return Promise.resolve(bash({ command: "pwd\nfind . -mindepth 1 -maxdepth 1 -print" })).then(
+      const runChat = scriptedRunChat((options) =>
+        executeTool(options, "bash", { command: "pwd\nfind . -mindepth 1 -maxdepth 1 -print" }).then(
           (result) => {
-            if (isPolicyDenied(result)) throw new Error(result.reason);
+            assert.isFalse(isPolicyDenied(result), result.reason);
             const [root, ...entries] = result.stdout.trim().split("\n");
-            if (!root) throw new Error("scratch directory path was empty");
+            assert.isOk(root, "scratch directory path was empty");
             roots.push(root);
             assert.deepStrictEqual(entries, []);
           },
-        );
-      });
+        ),
+      );
       const runner = providerRunner({ name: harnessName, runChat });
 
       yield* Stream.runDrain(runner.run(request({ checkoutPath: null })));
@@ -184,13 +188,11 @@ describe("providerRunner", { timeout: 30_000 }, () => {
   it.live("denies a bash Tool call that matches an Operation deny rule", () =>
     Effect.gen(function* () {
       const results: Array<unknown> = [];
-      const runChat = scriptedRunChat((options) => {
-        const bash = options.tools.find((tool) => tool.name === "bash")?.execute;
-        if (!bash) return Promise.reject(new Error("bash tool was not provided"));
-        return Promise.resolve(bash({ command: "gh pr merge 12 --squash" })).then((result) => {
+      const runChat = scriptedRunChat((options) =>
+        executeTool(options, "bash", { command: "gh pr merge 12 --squash" }).then((result) => {
           results.push(result);
-        });
-      });
+        }),
+      );
       const base = request({ checkoutPath: null });
       const sandbox = RunPlanSandbox.make(
         Struct.assign(base.plan.sandbox, { commands: { allow: [], deny: ["gh pr merge*"] } }),
@@ -214,21 +216,18 @@ describe("providerRunner", { timeout: 30_000 }, () => {
       const fs = yield* FileSystem.FileSystem;
       const checkoutPath = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-provider-read-only-" });
       yield* fs.writeFileString(`${checkoutPath}/seed.txt`, "workspace checkout");
-      const runChat = scriptedRunChat((options) => {
-        const read = options.tools.find((tool) => tool.name === "read")?.execute;
-        const write = options.tools.find((tool) => tool.name === "write")?.execute;
-        if (!read || !write) return Promise.reject(new Error("owned file tools were not provided"));
-        return Promise.all([
-          read({ path: "seed.txt" }),
-          write({ path: "changed.txt", content: "blocked" }),
+      const runChat = scriptedRunChat((options) =>
+        Promise.all([
+          executeTool(options, "read", { path: "seed.txt" }),
+          executeTool(options, "write", { path: "changed.txt", content: "blocked" }),
         ]).then(([readResult, writeResult]) => {
           assert.deepStrictEqual(readResult, {
             path: "seed.txt",
             content: "workspace checkout",
           });
           assert.isTrue(isPolicyDenied(writeResult));
-        });
-      });
+        }),
+      );
       const runner = providerRunner({ name: harnessName, runChat });
 
       yield* Stream.runDrain(runner.run(request({ operation: "triage", checkoutPath })));
@@ -242,16 +241,14 @@ describe("providerRunner", { timeout: 30_000 }, () => {
       const fs = yield* FileSystem.FileSystem;
       const checkoutPath = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-provider-worktree-" });
       yield* fs.writeFileString(`${checkoutPath}/branch.txt`, "branch worktree");
-      const runChat = scriptedRunChat((options) => {
-        const read = options.tools.find((tool) => tool.name === "read")?.execute;
-        if (!read) return Promise.reject(new Error("read tool was not provided"));
-        return Promise.resolve(read({ path: "branch.txt" })).then((result) => {
+      const runChat = scriptedRunChat((options) =>
+        executeTool(options, "read", { path: "branch.txt" }).then((result) => {
           assert.deepStrictEqual(result, {
             path: "branch.txt",
             content: "branch worktree",
           });
-        });
-      });
+        }),
+      );
       const runner = providerRunner({ name: harnessName, runChat });
 
       yield* Stream.runDrain(runner.run(request({ checkoutPath })));
