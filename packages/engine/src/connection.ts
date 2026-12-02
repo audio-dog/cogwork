@@ -32,6 +32,7 @@ const tokenEnvs: Record<ConnectionSystem, string> = {
   linear: "LINEAR_API_KEY",
   granola: "GRANOLA_API_KEY",
   slack: "SLACK_TOKEN",
+  notion: "NOTION_TOKEN",
 };
 
 const systemLabels: Record<ConnectionSystem, string> = {
@@ -39,6 +40,7 @@ const systemLabels: Record<ConnectionSystem, string> = {
   linear: "Linear",
   granola: "Granola",
   slack: "Slack",
+  notion: "Notion",
 };
 
 export const connectionOverview = (
@@ -99,6 +101,14 @@ const credentialAccountForEstablishment = (input: ConnectionEstablishment) =>
       clientCredentials: null,
       oauthClientId: null,
     }),
+    notion: ({ account }) => ({
+      key: `notion/${account}`,
+      issueTracker: "notion",
+      organization: account,
+      tokenEnv: "NOTION_TOKEN",
+      clientCredentials: null,
+      oauthClientId: null,
+    }),
   });
 
 const knownConnectionId = (input: ConnectionEstablishment, expectedAccount?: string) => {
@@ -107,6 +117,7 @@ const knownConnectionId = (input: ConnectionEstablishment, expectedAccount?: str
     linear: ({ account }) => account,
     granola: ({ account }) => account,
     slack: ({ account }) => account,
+    notion: ({ account }) => account,
   });
   if (requested !== null) return connectionIdOf(input.system, requested);
   if (expectedAccount !== undefined) return connectionIdOf(input.system, expectedAccount);
@@ -240,6 +251,7 @@ export const layer = Layer.effect(
       linear: (_credential) => Effect.succeed(null),
       granola: verifyGranolaWhenAvailable,
       slack: (_credential) => Effect.succeed(null),
+      notion: (_credential) => Effect.succeed(null),
     };
     const verifyReadiness = (connection: Connection, credential: Credential) =>
       readinessVerifiers[connection.system](credential);
@@ -252,6 +264,7 @@ export const layer = Layer.effect(
       linear: (credential) => verifier.verify("linear", credential),
       granola: verifyGranolaWhenAvailable,
       slack: (_credential) => Effect.succeed(null),
+      notion: (credential) => verifier.verify("notion", credential),
     };
 
     const readiness = Effect.fn("ConnectionStore.readiness")(function* (connectionId: ConnectionId) {
@@ -321,6 +334,7 @@ export const layer = Layer.effect(
         linear: ({ account }) => account,
         granola: ({ account }) => account,
         slack: ({ account }) => account,
+        notion: ({ account }) => account,
       });
       if (!account) {
         return yield* new ConnectionNotReady({

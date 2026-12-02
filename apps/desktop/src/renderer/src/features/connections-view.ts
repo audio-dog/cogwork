@@ -22,6 +22,7 @@ const connectionSystemLabels: Record<ConnectionSystem, string> = {
   linear: "Linear",
   granola: "Granola",
   slack: "Slack",
+  notion: "Notion",
 };
 
 export const connectionSystemLabel = (system: ConnectionSystem) => connectionSystemLabels[system];

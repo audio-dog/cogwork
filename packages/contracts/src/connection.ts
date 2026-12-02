@@ -2,11 +2,11 @@ import * as Schema from "effect/Schema";
 
 import { TrimmedNonEmptyString, WorkspaceId } from "./base-schemas";
 
-export const ConnectionSystem = Schema.Literals(["github", "linear", "granola", "slack"]);
+export const ConnectionSystem = Schema.Literals(["github", "linear", "granola", "slack", "notion"]);
 export type ConnectionSystem = typeof ConnectionSystem.Type;
 
 export const ConnectionId = TrimmedNonEmptyString.check(
-  Schema.isPattern(/^(github|linear|granola|slack)\/.+$/),
+  Schema.isPattern(/^(github|linear|granola|slack|notion)\/.+$/),
 ).pipe(Schema.brand("ConnectionId"));
 export type ConnectionId = typeof ConnectionId.Type;
 
@@ -48,6 +48,11 @@ export const ConnectionEstablishment = Schema.Union([
     account: TrimmedNonEmptyString,
     source: Schema.TaggedStruct("Stored", {}),
   }),
+  Schema.Struct({
+    system: Schema.Literal("notion"),
+    account: TrimmedNonEmptyString,
+    source: Schema.TaggedStruct("Stored", {}),
+  }),
 ]).pipe(Schema.toTaggedUnion("system"));
 export type ConnectionEstablishment = typeof ConnectionEstablishment.Type;
 
@@ -74,6 +79,19 @@ export const ConnectionMutationResult = Schema.Struct({
   danglingWorkspaces: Schema.Array(WorkspaceId),
 });
 export type ConnectionMutationResult = typeof ConnectionMutationResult.Type;
+
+export const ConnectionPerson = Schema.Struct({
+  id: TrimmedNonEmptyString,
+  name: TrimmedNonEmptyString,
+  email: Schema.NullOr(TrimmedNonEmptyString),
+});
+export type ConnectionPerson = typeof ConnectionPerson.Type;
+
+export const ConnectionLoginResult = Schema.Struct({
+  ...ConnectionMutationResult.fields,
+  person: ConnectionPerson,
+});
+export type ConnectionLoginResult = typeof ConnectionLoginResult.Type;
 
 export class ConnectionFailure extends Schema.TaggedError<
   ConnectionFailure,

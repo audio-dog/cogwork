@@ -59,6 +59,7 @@ import {
   RiCheckLine,
   RiDeleteBinLine,
   RiFileTextLine,
+  RiNotionLine,
   RiPlugLine,
   RiSlackLine,
 } from "@remixicon/react";
@@ -72,6 +73,7 @@ import {
   connectionsAtom,
   establishConnectionAtom,
   loginGranolaAtom,
+  loginNotionAtom,
   loginSlackAtom,
   pluginsAtom,
   reconnectConnectionAtom,
@@ -101,6 +103,7 @@ export interface ConnectionsValue {
     readonly reconnect: (establishment: ConnectionEstablishment) => Promise<string | null>;
     readonly loginGranola: (account: string) => Promise<string | null>;
     readonly loginSlack: () => Promise<string | null>;
+    readonly loginNotion: () => Promise<string | null>;
     readonly remove: (connectionId: ConnectionId) => void;
   };
   readonly meta: { readonly failure: string | null; readonly danglingWorkspaces: readonly string[] };
@@ -146,6 +149,7 @@ function ConnectionsLiveProvider({ children }: { readonly children: ReactNode })
   const reconnect = useAtomSet(reconnectConnectionAtom, { mode: "promiseExit" });
   const loginGranola = useAtomSet(loginGranolaAtom, { mode: "promiseExit" });
   const loginSlack = useAtomSet(loginSlackAtom, { mode: "promiseExit" });
+  const loginNotion = useAtomSet(loginNotionAtom, { mode: "promiseExit" });
   const [removeResult, remove] = useAtom(removeConnectionAtom);
   const board = BoardResult.$is("Success")(boardResult) ? boardResult.board : null;
   const overview = board?.connections ?? (AsyncResult.isSuccess(queried) ? queried.value : null);
@@ -160,6 +164,7 @@ function ConnectionsLiveProvider({ children }: { readonly children: ReactNode })
       reconnect: (establishment) => rejectionOf(reconnect({ payload: { establishment } })),
       loginGranola: (account) => rejectionOf(loginGranola({ payload: { account } })),
       loginSlack: () => rejectionOf(loginSlack({ payload: undefined })),
+      loginNotion: () => rejectionOf(loginNotion({ payload: undefined })),
       remove: (connectionId) => remove({ payload: { connectionId } }),
     },
     meta: {
@@ -299,7 +304,13 @@ function RemoveConnectionDialog({ item }: { readonly item: ConnectionItem }) {
 }
 
 function ConnectionSystemTile({ system }: { readonly system: ConnectionSystem }) {
-  const icons = { github: GithubIcon, linear: LinearIcon, granola: RiFileTextLine, slack: RiSlackLine };
+  const icons = {
+    github: GithubIcon,
+    linear: LinearIcon,
+    granola: RiFileTextLine,
+    slack: RiSlackLine,
+    notion: RiNotionLine,
+  };
   const Icon = icons[system];
   return (
     <ItemMedia variant="icon" className="size-9 rounded-lg bg-muted text-foreground">
@@ -419,10 +430,15 @@ function GranolaConnectionActions({ item }: { readonly item: ConnectionItem }) {
   );
 }
 
-function SlackConnectionAction({ item }: { readonly item: ConnectionItem }) {
-  const {
-    actions: { loginSlack },
-  } = useConnections();
+function BrowserLoginAction({
+  item,
+  login,
+  connectLabel,
+}: {
+  readonly item: ConnectionItem;
+  readonly login: () => Promise<string | null>;
+  readonly connectLabel: string;
+}) {
   const [submitting, setSubmitting] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
   const submit = () => {
@@ -430,7 +446,7 @@ function SlackConnectionAction({ item }: { readonly item: ConnectionItem }) {
     setSubmitting(true);
     return Effect.runPromise(
       Effect.gen(function* () {
-        const result = yield* Effect.promise(() => loginSlack());
+        const result = yield* Effect.promise(() => login());
         setSubmitting(false);
         setRefusal(result);
       }),
@@ -440,11 +456,25 @@ function SlackConnectionAction({ item }: { readonly item: ConnectionItem }) {
     <div className="flex flex-col items-end gap-1">
       <Button size="sm" onClick={submit} disabled={submitting}>
         {submitting ? <Spinner data-icon="inline-start" /> : null}
-        {item.connection ? "Re-connect" : "Connect Slack"}
+        {item.connection ? "Re-connect" : connectLabel}
       </Button>
       {refusal ? <p className="text-xs text-destructive">{refusal}</p> : null}
     </div>
   );
+}
+
+function SlackConnectionAction({ item }: { readonly item: ConnectionItem }) {
+  const {
+    actions: { loginSlack },
+  } = useConnections();
+  return <BrowserLoginAction item={item} login={loginSlack} connectLabel="Connect Slack" />;
+}
+
+function NotionConnectionAction({ item }: { readonly item: ConnectionItem }) {
+  const {
+    actions: { loginNotion },
+  } = useConnections();
+  return <BrowserLoginAction item={item} login={loginNotion} connectLabel="Connect Notion" />;
 }
 
 const connectionActionComponents = {
@@ -452,6 +482,7 @@ const connectionActionComponents = {
   linear: ConnectionMutationDialog,
   granola: GranolaConnectionActions,
   slack: SlackConnectionAction,
+  notion: NotionConnectionAction,
 } satisfies Record<ConnectionSystem, typeof ConnectionMutationDialog>;
 
 function ConnectionActions({ item }: { readonly item: ConnectionItem }) {

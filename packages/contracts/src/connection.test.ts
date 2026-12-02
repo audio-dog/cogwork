@@ -79,22 +79,22 @@ describe("Connection", () => {
     }),
   );
 
-  it.effect("accepts Slack only through a saved browser grant", () =>
+  it.effect.each(["slack", "notion"] as const)("accepts %s only through a saved browser grant", (system) =>
     Effect.gen(function* () {
       const decode = Schema.decodeUnknownEffect(ConnectionEstablishment);
       const establishment = yield* decode({
-        system: "slack",
+        system,
         account: "T-STUB",
         source: SourceInput.Stored(),
       });
 
       assert.deepStrictEqual(establishment, {
-        system: "slack",
+        system,
         account: "T-STUB",
         source: ConnectionSource.cases.Stored.make({}),
       });
       yield* assertRejected(
-        decode({ system: "slack", account: "T-STUB", source: SourceInput.ApiKey({ key: "secret" }) }),
+        decode({ system, account: "T-STUB", source: SourceInput.ApiKey({ key: "secret" }) }),
         'Expected "Stored"',
       );
     }),
@@ -103,7 +103,7 @@ describe("Connection", () => {
   it.effect("rejects ids without a known system and account", () =>
     Effect.gen(function* () {
       const decode = Schema.decodeEffect(ConnectionId);
-      const knownSystemAndAccount = String.raw`^(github|linear|granola|slack)\/.+$`;
+      const knownSystemAndAccount = String.raw`^(github|linear|granola|slack|notion)\/.+$`;
       yield* assertRejected(decode("unbound"), knownSystemAndAccount);
       yield* assertRejected(decode("linear/"), knownSystemAndAccount);
       yield* assertRejected(decode("unknown/acme"), knownSystemAndAccount);

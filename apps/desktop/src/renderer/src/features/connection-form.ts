@@ -1,4 +1,4 @@
-import { ConnectionEstablishment, type ConnectionSystem } from "@cogwork/contracts";
+import { ConnectionEstablishment, ConnectionSystem } from "@cogwork/contracts";
 import * as Schema from "effect/Schema";
 
 // The form holds the source's tag, not a parallel "method" vocabulary, so the value the Select
@@ -11,6 +11,7 @@ const environmentVariables: Record<ConnectionSystem, string> = {
   linear: "LINEAR_API_KEY",
   granola: "GRANOLA_API_KEY",
   slack: "SLACK_TOKEN",
+  notion: "NOTION_TOKEN",
 };
 
 export const environmentVariableFor = (system: ConnectionSystem) => environmentVariables[system];
@@ -18,7 +19,7 @@ export const environmentVariableFor = (system: ConnectionSystem) => environmentV
 // One flat record, because that is what the form binds to: every field stays mounted so switching
 // source keeps what was already typed. Which credential field is *required* is the filter's job.
 export const EstablishmentFields = Schema.Struct({
-  system: Schema.Literals(["github", "linear", "granola", "slack"]),
+  system: ConnectionSystem,
   account: Schema.String,
   source: CredentialSourceTag,
   apiKey: Schema.String,

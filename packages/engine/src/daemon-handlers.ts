@@ -27,6 +27,7 @@ import {
 import {
   establishConnection,
   loginGranola,
+  loginNotion,
   loginSlack,
   reconnectConnection,
   removeConnection,
@@ -168,6 +169,7 @@ export const handlersLayer = DaemonRpcs.toLayer({
   EstablishConnection: establishConnection,
   LoginGranola: loginGranola,
   LoginSlack: loginSlack,
+  LoginNotion: loginNotion,
   ReconnectConnection: reconnectConnection,
   RemoveConnection: removeConnection,
   DeregisterWorkspace: deregisterWorkspace,

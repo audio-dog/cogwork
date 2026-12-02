@@ -28,6 +28,7 @@ const scriptedClient: ConnectionsValue = {
     reconnect: () => Promise.resolve(null),
     loginGranola: () => Promise.resolve(null),
     loginSlack: () => Promise.resolve(null),
+    loginNotion: () => Promise.resolve(null),
     remove: () => undefined,
   },
   meta: { failure: null, danglingWorkspaces: [] },

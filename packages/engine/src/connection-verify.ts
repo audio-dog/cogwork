@@ -7,7 +7,7 @@ import * as Schema from "effect/Schema";
 
 import type { Credential } from "./credential-store";
 import { GitHubClient } from "./github/client";
-import { GranolaHttp, type GranolaHttpFailure, layer as granolaHttpLayer } from "./granola-http";
+import { type GranolaHttpFailure, layer as mcpHttpLayer, McpHttp } from "./granola-http";
 import { verifyCredential as verifyLinear } from "./linear/client-transport";
 
 // Connection readiness is "established, unrevoked, and usable" (contracts GLOSSARY.md). Resolving a
@@ -26,11 +26,10 @@ export class ConnectionVerifier extends Context.Service<ConnectionVerifier, Conn
   "@cogwork/engine/connection-verify/ConnectionVerifier",
 ) {}
 
-const granolaEndpoint = "https://mcp.granola.ai/mcp";
-const granolaFailure = (reason: IssueTrackerError["reason"], message: string) =>
+const mcpFailure = (reason: IssueTrackerError["reason"], message: string) =>
   new IssueTrackerError({ reason, message });
 
-const GranolaInitializeResponse = Schema.Struct({
+const McpInitializeResponse = Schema.Struct({
   jsonrpc: Schema.Literal("2.0"),
   id: Schema.Literal(1),
   result: Schema.Struct({
@@ -41,13 +40,14 @@ const GranolaInitializeResponse = Schema.Struct({
 });
 
 const sourceFailure = (error: GranolaHttpFailure) =>
-  granolaFailure(error.reason === "auth" ? "auth" : "unavailable", error.message);
+  mcpFailure(error.reason === "auth" ? "auth" : "unavailable", error.message);
 
-const verifyGranola = Effect.fn("granola.verifyCredential")(function* (
-  granola: typeof GranolaHttp.Service,
+const verifyMcpInitialize = Effect.fn("mcp.verifyCredential")(function* (
+  http: typeof McpHttp.Service,
+  server: { readonly endpoint: string; readonly label: string },
   credential: Credential,
 ) {
-  const request = yield* HttpClientRequest.bodyJson(HttpClientRequest.post(granolaEndpoint), {
+  const request = yield* HttpClientRequest.bodyJson(HttpClientRequest.post(server.endpoint), {
     jsonrpc: "2.0",
     id: 1,
     method: "initialize",
@@ -56,24 +56,30 @@ const verifyGranola = Effect.fn("granola.verifyCredential")(function* (
       capabilities: {},
       clientInfo: { name: "cogwork", version: "0.0.1" },
     },
-  }).pipe(Effect.mapError(() => granolaFailure("unavailable", "could not build the Granola probe")));
-  const body = yield* granola.execute(credential, request).pipe(Effect.mapError(sourceFailure));
-  yield* Schema.decodeUnknownEffect(GranolaInitializeResponse)(body).pipe(
-    Effect.mapError(() => granolaFailure("unavailable", "Granola returned an invalid initialize response")),
+  }).pipe(Effect.mapError(() => mcpFailure("unavailable", `could not build the ${server.label} probe`)));
+  const body = yield* http.execute(credential, request, server.label).pipe(Effect.mapError(sourceFailure));
+  yield* Schema.decodeUnknownEffect(McpInitializeResponse)(body).pipe(
+    Effect.mapError(() =>
+      mcpFailure("unavailable", `${server.label} returned an invalid initialize response`),
+    ),
   );
   return null;
 });
+
+const granolaServer = { endpoint: "https://mcp.granola.ai/mcp", label: "Granola" };
+const notionServer = { endpoint: "https://mcp.notion.com/mcp", label: "Notion" };
 
 export const layer = Layer.effect(
   ConnectionVerifier,
   Effect.gen(function* () {
     const github = yield* GitHubClient;
-    const granolaHttp = yield* GranolaHttp;
+    const mcpHttp = yield* McpHttp;
     const verifiers = {
       github: (credential: Credential) => github.verifyCredential(credential.token),
       linear: (credential: Credential) => verifyLinear(credential).pipe(Effect.as(null)),
-      granola: (credential) => verifyGranola(granolaHttp, credential),
+      granola: (credential) => verifyMcpInitialize(mcpHttp, granolaServer, credential),
       slack: (_credential) => Effect.succeed(null),
+      notion: (credential) => verifyMcpInitialize(mcpHttp, notionServer, credential),
     } satisfies Record<
       ConnectionSystem,
       (credential: Credential) => Effect.Effect<string | null, IssueTrackerError>
@@ -82,7 +88,7 @@ export const layer = Layer.effect(
       verify: (system, credential) => verifiers[system](credential),
     } satisfies ConnectionVerifierService;
   }),
-).pipe(Layer.provide(granolaHttpLayer));
+).pipe(Layer.provide(mcpHttpLayer));
 
 // A verifier that accepts every credential. For tests and for hosts with no network egress; wiring
 // it into the daemon would silently restore the hole this service exists to close.

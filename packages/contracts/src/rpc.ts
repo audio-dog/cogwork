@@ -16,6 +16,7 @@ import {
   ConnectionEstablishment,
   ConnectionFailure,
   ConnectionId,
+  ConnectionLoginResult,
   ConnectionMutationResult,
   ConnectionOverview,
 } from "./connection";
@@ -384,6 +385,11 @@ export const LoginSlack = Rpc.make("LoginSlack", {
   error: Schema.Union([ConnectionFailure, PluginFailure]),
 });
 
+export const LoginNotion = Rpc.make("LoginNotion", {
+  success: ConnectionLoginResult,
+  error: Schema.Union([ConnectionFailure, PluginFailure]),
+});
+
 export const ReconnectConnection = Rpc.make("ReconnectConnection", {
   payload: { establishment: ConnectionEstablishment },
   success: ConnectionMutationResult,
@@ -460,6 +466,7 @@ export const DaemonCommands = RpcGroup.make(
   EstablishConnection,
   LoginGranola,
   LoginSlack,
+  LoginNotion,
   ReconnectConnection,
   RemoveConnection,
   DeregisterWorkspace,

@@ -100,6 +100,30 @@ const runSlackLogin = Effect.fn("login.slack")((options: { readonly socket: stri
 
 const slackCommand = Command.make("slack", { socket: socketFlag }).pipe(Command.withHandler(runSlackLogin));
 
+const runNotionLogin = Effect.fn("login.notion")((options: { readonly socket: string }) =>
+  Effect.gen(function* () {
+    const client = yield* DaemonClient;
+    const result = yield* client.LoginNotion();
+    const connection = result.overview.connections.find((item) => item.system === "notion")?.connection;
+    if (!connection) {
+      return yield* new ConnectionFailure({
+        operation: "login Notion",
+        connectionId: null,
+        message: "Notion login completed without a Connection",
+      });
+    }
+    const email = result.person.email ? ` <${result.person.email}>` : "";
+    yield* Console.log(`Connected ${connection.id} as ${result.person.name}${email}.`);
+  }).pipe(
+    Effect.provide(clientLayer(options.socket)),
+    Effect.tapError((error) => Console.error(error instanceof Error ? error.message : String(error))),
+  ),
+);
+
+const notionCommand = Command.make("notion", { socket: socketFlag }).pipe(
+  Command.withHandler(runNotionLogin),
+);
+
 const providerFlag = Flag.String("provider").pipe(
   Flag.withDescription("Provider id to store a key for (anthropic, openai, google, openrouter)"),
 );
@@ -128,5 +152,5 @@ const keyCommand = Command.make("key", {
 }).pipe(Command.withHandler(runKeyLogin));
 
 export const loginCommand = Command.make("login").pipe(
-  Command.withSubcommands([linearCommand, slackCommand, keyCommand]),
+  Command.withSubcommands([linearCommand, slackCommand, notionCommand, keyCommand]),
 );

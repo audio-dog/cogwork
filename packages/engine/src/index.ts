@@ -40,6 +40,7 @@ export * as RunLedger from "./run-ledger";
 export * as Scheduler from "./scheduler";
 export * as ScriptedSource from "./scripted-source";
 export * as SessionStore from "./session-store";
+export * as Notion from "./notion-login";
 export * as Slack from "./slack-login";
 export * as SlackWrite from "./slack-write";
 export * as SourceControl from "./source-control";

@@ -148,6 +148,7 @@ export const establishConnectionAtom = DaemonAtomRpc.mutation("EstablishConnecti
 export const loginGranolaAtom = DaemonAtomRpc.mutation("LoginGranola");
 
 export const loginSlackAtom = DaemonAtomRpc.mutation("LoginSlack");
+export const loginNotionAtom = DaemonAtomRpc.mutation("LoginNotion");
 
 export const reconnectConnectionAtom = DaemonAtomRpc.mutation("ReconnectConnection");
 
