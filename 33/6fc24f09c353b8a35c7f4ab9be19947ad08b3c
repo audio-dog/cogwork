@@ -1,0 +1,19 @@
+packages/engine/src/trigger-observation.test.ts
+  s_2fe10c9ba8dbcb::t_c0534db58ceeff 47-54,76,162,203
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "336fc24f09c353b8a35c7f4ab9be19947ad08b3c",
+  "prompts": {},
+  "sessions": {
+    "s_2fe10c9ba8dbcb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "91fdc743-d85d-49ef-8f49-7b5188dbe538",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
