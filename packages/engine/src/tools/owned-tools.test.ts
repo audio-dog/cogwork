@@ -14,7 +14,15 @@ import { TestClock } from "effect/testing";
 import * as Tracer from "effect/Tracer";
 
 import * as RunControl from "../run-control";
-import { editFile, ownedToolSetOf, readFile, runBash, webFetch, writeFile } from "./owned-tools";
+import {
+  editFile,
+  type OwnedToolSet,
+  ownedToolSetOf,
+  readFile,
+  runBash,
+  webFetch,
+  writeFile,
+} from "./owned-tools";
 import { openSandbox } from "./owned-tools-fixtures";
 import { fullProfile } from "./policy";
 import type { WorktreeSandbox } from "./sandbox";
@@ -26,29 +34,35 @@ const makeTools = Effect.fn("owned-tools.test.makeTools")(function* (
   sandbox: WorktreeSandbox,
   profile = fullProfile,
 ) {
-  const runPromise = yield* FiberSet.makeRuntimePromise<HttpClient.HttpClient>().pipe(
-    Effect.provide(FetchHttpClient.layer),
-  );
+  const runPromise = yield* FiberSet.makeRuntimePromise<HttpClient.HttpClient>();
   return ownedToolSetOf(sandbox, runPromise, profile);
-});
+}, Effect.provide(FetchHttpClient.layer));
+
+const runWaitThroughBashTool = (tools: OwnedToolSet) => {
+  const bash = tools.bash.execute;
+  if (bash === undefined) return Effect.die("bash tool is missing a server executor");
+  return Effect.promise(() => Promise.resolve(bash({ command: "wait" })));
+};
 
 interface SpanProbeService {
   readonly record: (span: Tracer.NativeSpan) => void;
   readonly find: (name: string) => Tracer.NativeSpan | undefined;
 }
 
+const makeSpanProbe = () => {
+  const spans: Array<Tracer.NativeSpan> = [];
+  return {
+    record: (span) => {
+      spans.push(span);
+    },
+    find: (name) => spans.find((span) => span.name === name),
+  } satisfies SpanProbeService;
+};
+
 class SpanProbe extends Context.Service<SpanProbe, SpanProbeService>()(
   "@cogwork/engine/tools/owned-tools.test/SpanProbe",
 ) {
-  static readonly layer = Layer.sync(SpanProbe, () => {
-    const spans: Array<Tracer.NativeSpan> = [];
-    return {
-      record: (span) => {
-        spans.push(span);
-      },
-      find: (name) => spans.find((span) => span.name === name),
-    };
-  });
+  static readonly layer = Layer.sync(SpanProbe, makeSpanProbe);
 
   static readonly testLayer = Layer.effect(
     Tracer.Tracer,
@@ -245,18 +259,7 @@ describe("owned tools", { timeout: 30_000 }, () => {
       };
       const control = yield* RunControl.RunControl;
       yield* Effect.forkScoped(
-        control.run(
-          runId,
-          Effect.scoped(
-            makeTools(controlled).pipe(
-              Effect.flatMap((tools) => {
-                const bash = tools.bash.execute;
-                if (bash === undefined) return Effect.die("bash tool is missing a server executor");
-                return Effect.promise(() => Promise.resolve(bash({ command: "wait" })));
-              }),
-            ),
-          ),
-        ),
+        control.run(runId, Effect.scoped(makeTools(controlled).pipe(Effect.flatMap(runWaitThroughBashTool)))),
       );
       yield* Deferred.await(started);
 
@@ -289,12 +292,9 @@ describe("owned tools", { timeout: 30_000 }, () => {
   it.effect("surfaces a webfetch failure as a typed error", () =>
     Effect.gen(function* () {
       const sandbox = yield* openSandbox();
-      const error = yield* webFetch(sandbox, { url: "http://not-a-real-host.invalid" }).pipe(
-        Effect.provide(FetchHttpClient.layer),
-        Effect.flip,
-      );
+      const error = yield* webFetch(sandbox, { url: "http://not-a-real-host.invalid" }).pipe(Effect.flip);
       assert.strictEqual(error.reason, "fetch-failed");
-    }),
+    }).pipe(Effect.provide(FetchHttpClient.layer)),
   );
 
   it.effect("aborts webfetch when its deadline expires", () =>
@@ -303,11 +303,13 @@ describe("owned tools", { timeout: 30_000 }, () => {
       const started = yield* Deferred.make<void>();
       const aborted = yield* Deferred.make<void>();
       const client = HttpClient.make((_request, _url, signal) =>
-        Effect.suspend(() => {
+        Effect.sync(() => {
           Deferred.doneUnsafe(started, Effect.void);
           signal.addEventListener("abort", () => Deferred.doneUnsafe(aborted, Effect.void), { once: true });
-          return interruptionGate.await.pipe(Effect.flatMap(() => Effect.die("interruption gate opened")));
-        }),
+        }).pipe(
+          Effect.andThen(interruptionGate.await),
+          Effect.flatMap(() => Effect.die("interruption gate opened")),
+        ),
       );
       const fiber = yield* webFetch(sandbox, { url: "https://example.com" }).pipe(
         Effect.provideService(HttpClient.HttpClient, client),
@@ -336,7 +338,7 @@ describe("owned tools", { timeout: 30_000 }, () => {
         "write",
       ]);
       const execute = tools.write.execute;
-      if (execute === undefined) throw new Error("write tool is missing a server executor");
+      assert.isDefined(execute);
       const result = yield* Effect.promise(() =>
         Promise.resolve(execute({ path: "via-tool.txt", content: "ok" })),
       );
