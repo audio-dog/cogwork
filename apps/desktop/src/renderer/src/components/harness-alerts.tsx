@@ -66,12 +66,11 @@ export function HarnessAlerts() {
     parks: AsyncResult.isSuccess(attentionResult) ? attentionResult.value.parks : [],
     dismissed,
   });
-  if (alerts.length === 0) return null;
-  return (
+  return alerts.length > 0 ? (
     <div className="flex shrink-0 flex-col gap-2 px-6 pt-6">
       {alerts.map((alert) => (
         <HarnessAlertCard key={alert.harness} alert={alert} />
       ))}
     </div>
-  );
+  ) : null;
 }
