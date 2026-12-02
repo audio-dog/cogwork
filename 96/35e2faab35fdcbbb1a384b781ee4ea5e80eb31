@@ -1,0 +1,23 @@
+apps/desktop/src/renderer/src/features/safe-href.ts
+  s_801b92f01f85cc::t_19ffb5fe423d26 10-11
+apps/desktop/src/renderer/src/features/use-engine-status.ts
+  s_801b92f01f85cc::t_7a11621e18d668 42-46,82,104
+apps/desktop/src/renderer/src/features/use-window-preferences.ts
+  s_801b92f01f85cc::t_7349e37d8a878e 19-23,44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9635e2faab35fdcbbb1a384b781ee4ea5e80eb31",
+  "prompts": {},
+  "sessions": {
+    "s_801b92f01f85cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "761f83b0-ad27-4738-abac-7a5cc049bd57",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
