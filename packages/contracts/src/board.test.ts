@@ -27,7 +27,7 @@ const event = <Tag extends DaemonEvent["_tag"]>(tag: Tag, fields: DaemonEventFie
 const ItemInput = Data.taggedEnum<typeof ReadModelItem.Encoded>();
 const WorkspaceStateInput = Data.taggedEnum<typeof WorkspaceState.Encoded>();
 
-const registered = (id: string) =>
+const registered = (id: string, contributions: ReadonlyArray<typeof LocalContribution.Encoded> = []) =>
   WorkspaceStateInput.Registered({
     id,
     displayName: id,
@@ -39,7 +39,7 @@ const registered = (id: string) =>
       issueTracker: { type: "github" },
       linearHistory: false,
     },
-    contributions: [],
+    contributions,
   });
 
 const readyToMerge = (id: string, title: string) =>
@@ -60,8 +60,8 @@ const readyToMerge = (id: string, title: string) =>
 const titleOf = (item: ReadModelItem | undefined) => item?.title ?? null;
 
 const fold = <E>(events: ReadonlyArray<Effect.Effect<DaemonEvent, E>>) =>
-  Effect.map(Effect.all(events, { concurrency: 1 }), (decoded) =>
-    decoded.reduce(applyDaemonEvent, initialBoard),
+  Effect.all(events, { concurrency: 1 }).pipe(
+    Effect.map((decoded) => decoded.reduce(applyDaemonEvent, initialBoard)),
   );
 
 describe("applyDaemonEvent", () => {
@@ -460,12 +460,7 @@ describe("applyDaemonEvent", () => {
         file: "/repos/acme/.agents/mcp/tools.json",
       });
       const board = yield* fold([
-        event("WorkspaceChanged", {
-          workspace: {
-            ...registered("acme"),
-            contributions: [contribution],
-          },
-        }),
+        event("WorkspaceChanged", { workspace: registered("acme", [contribution]) }),
       ]);
 
       const acme = board.workspaces.get("acme");

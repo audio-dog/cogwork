@@ -53,12 +53,16 @@ interface SelectOptionCandidate {
   readonly defaultValue: string;
 }
 
-const validSelectOption = Schema.makeFilter((descriptor: SelectOptionCandidate) => {
+const isUnique = (values: ReadonlyArray<unknown>) => new Set(values).size === values.length;
+
+const hasUniqueValuesWithDefault = (descriptor: SelectOptionCandidate) => {
   const values = descriptor.values.map(({ value }) => value);
-  const hasValidValues =
-    values.length > 0 && new Set(values).size === values.length && values.includes(descriptor.defaultValue);
-  return hasValidValues ? undefined : "Expected unique values containing the default value";
-});
+  return values.length > 0 && isUnique(values) && values.includes(descriptor.defaultValue);
+};
+
+const validSelectOption = Schema.makeFilter((descriptor: SelectOptionCandidate) =>
+  hasUniqueValuesWithDefault(descriptor) ? undefined : "Expected unique values containing the default value",
+);
 
 export const HarnessModelOptionDescriptor = Schema.Union([
   Schema.Struct({
@@ -117,15 +121,20 @@ export const selectedHarnessCatalogModel = (
     ? models.find(({ value }) => value === selected)
     : (models.find(({ default: isDefault }) => isDefault) ?? models[0]);
 
+const descriptorAccepts = (descriptor: HarnessModelOptionDescriptor | undefined, value: string | boolean) =>
+  descriptor !== undefined && harnessModelOptionAccepts(descriptor, value);
+
 export const unsupportedHarnessModelOption = (
   model: HarnessCatalogChoice | undefined,
   options: ModelOptionSelections,
 ) =>
-  Object.entries(options).find(([id, value]) => {
-    const descriptor = model?.options?.find((candidate) => candidate.id === id);
-    const isUnsupported = descriptor === undefined || !harnessModelOptionAccepts(descriptor, value);
-    return isUnsupported;
-  });
+  Object.entries(options).find(
+    ([id, value]) =>
+      !descriptorAccepts(
+        model?.options?.find((candidate) => candidate.id === id),
+        value,
+      ),
+  );
 
 export class HarnessManagedCatalogModel extends Schema.Class<
   HarnessManagedCatalogModel,
@@ -149,52 +158,60 @@ interface ManagedCatalogCandidate {
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
-const validManagedCatalog = Schema.makeFilter((catalog: ManagedCatalogCandidate) => {
-  const modelIds = catalog.models.map(({ value }) => value);
+type RawModelSelection = ManagedCatalogCandidate["rawModelSelections"][string];
+
+const selectionFillsEveryOption = (
+  selection: RawModelSelection,
+  descriptors: ReadonlyArray<HarnessModelOptionDescriptor>,
+) =>
+  Object.keys(selection.options).length === descriptors.length &&
+  descriptors.every(
+    (descriptor) =>
+      Object.hasOwn(selection.options, descriptor.id) &&
+      harnessModelOptionAccepts(descriptor, selection.options[descriptor.id]),
+  );
+
+const isValidManagedCatalog = (catalog: ManagedCatalogCandidate) => {
   const modelsById = new Map(catalog.models.map((model) => [model.value, model]));
-  const hasUniqueModels = new Set(modelIds).size === modelIds.length;
+  const descriptorsOf = (selection: RawModelSelection) => modelsById.get(selection.model)?.options ?? [];
+  const selections = Object.values(catalog.rawModelSelections);
+  const hasUniqueModels = isUnique(catalog.models.map(({ value }) => value));
   const hasOneDefault = catalog.models.filter(({ default: isDefault }) => isDefault).length === 1;
-  const hasUniqueOptionIds = catalog.models.every(({ options = [] }) => {
-    const optionIds = options.map(({ id }) => id);
-    return new Set(optionIds).size === optionIds.length;
-  });
-  const hasUniqueRawIds = new Set(catalog.rawModelIds).size === catalog.rawModelIds.length;
+  const hasUniqueOptionIds = catalog.models.every(({ options = [] }) =>
+    isUnique(options.map(({ id }) => id)),
+  );
+  const hasUniqueRawIds = isUnique(catalog.rawModelIds);
   const optionOracleIds = Object.keys(catalog.rawModelSelections);
   const hasCompleteOptionOracle =
     optionOracleIds.length === catalog.rawModelIds.length &&
     optionOracleIds.every((id) => catalog.rawModelIds.includes(id));
-  const hasValidSelections = Object.values(catalog.rawModelSelections).every((selection) => {
-    const model = modelsById.get(selection.model);
-    if (!model) return false;
-    const descriptors = model.options ?? [];
-    const optionIds = Object.keys(selection.options);
-    const hasExactOptions =
-      optionIds.length === descriptors.length &&
-      descriptors.every(({ id }) => Object.hasOwn(selection.options, id));
-    const hasValidValues = descriptors.every((descriptor) =>
-      harnessModelOptionAccepts(descriptor, selection.options[descriptor.id]),
-    );
-    const isValidSelection = hasExactOptions && hasValidValues;
-    return isValidSelection;
-  });
-  const selectionFingerprints = Object.values(catalog.rawModelSelections).map((selection) => {
-    const descriptors = modelsById.get(selection.model)?.options ?? [];
-    const values = descriptors.map(({ id }) => selection.options[id]);
-    return Option.getOrElse(encodeJson([selection.model, values]), () => "");
-  });
-  const hasUniqueSelections = new Set(selectionFingerprints).size === selectionFingerprints.length;
-  const isValid =
+  const hasValidSelections = selections.every(
+    (selection) =>
+      modelsById.has(selection.model) && selectionFillsEveryOption(selection, descriptorsOf(selection)),
+  );
+  const selectionFingerprints = selections.map((selection) =>
+    Option.getOrElse(
+      encodeJson([selection.model, descriptorsOf(selection).map(({ id }) => selection.options[id])]),
+      () => "",
+    ),
+  );
+  const hasUniqueSelections = isUnique(selectionFingerprints);
+  return (
     hasUniqueModels &&
     hasOneDefault &&
     hasUniqueOptionIds &&
     hasUniqueRawIds &&
     hasCompleteOptionOracle &&
     hasValidSelections &&
-    hasUniqueSelections;
-  return isValid
+    hasUniqueSelections
+  );
+};
+
+const validManagedCatalog = Schema.makeFilter((catalog: ManagedCatalogCandidate) =>
+  isValidManagedCatalog(catalog)
     ? undefined
-    : "Expected unique ids, valid raw model selections, and exactly one default model";
-});
+    : "Expected unique ids, valid raw model selections, and exactly one default model",
+);
 
 export class HarnessManagedCatalog extends Schema.Class<
   HarnessManagedCatalog,
