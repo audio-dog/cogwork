@@ -1,0 +1,21 @@
+apps/desktop/src/renderer/src/features/working-copy-provider.tsx
+  s_801b92f01f85cc::t_e3e07604291b83 205,209
+apps/desktop/src/renderer/src/features/workspace-record.ts
+  s_801b92f01f85cc::t_927b6f951d7500 2,127-140,143-146,148,150,160-189,193-195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "60e58959ad5c9fe246dcfdb377e5907b64ac0b8a",
+  "prompts": {},
+  "sessions": {
+    "s_801b92f01f85cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "761f83b0-ad27-4738-abac-7a5cc049bd57",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
