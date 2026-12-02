@@ -8,7 +8,7 @@ import { stopSignalTracker } from "./stop-signal";
 
 const settled = (abort: Effect.Effect<void>) =>
   Effect.gen(function* () {
-    const waiting = yield* Effect.forkChild(Effect.timeoutOption(abort, "1 minute"));
+    const waiting = yield* abort.pipe(Effect.timeoutOption("1 minute"), Effect.forkChild);
     yield* TestClock.adjust("1 minute");
     return Option.isSome(yield* Fiber.join(waiting));
   });

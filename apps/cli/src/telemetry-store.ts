@@ -124,7 +124,7 @@ const applySchemaStatements = Effect.fn("TelemetryStore.applySchemaStatements")(
   );
   if (!disablesForeignKeys) return yield* applyChanges;
   yield* sqlClient.unsafe("PRAGMA foreign_keys = OFF");
-  yield* applyChanges.pipe(Effect.ensuring(Effect.ignore(sqlClient.unsafe("PRAGMA foreign_keys = ON"))));
+  yield* Effect.ensuring(applyChanges, sqlClient.unsafe("PRAGMA foreign_keys = ON").pipe(Effect.ignore));
 });
 
 const convergeSchema = Effect.fn("TelemetryStore.convergeSchema")(function* () {
@@ -154,10 +154,11 @@ const clientLayer = (storePath: string) =>
   );
 
 const logWriteFailure = (operation: string) =>
-  Effect.catchCause((cause) => {
-    if (Cause.hasInterruptsOnly(cause)) return Effect.interrupt;
-    return Effect.logWarning(`local telemetry ${operation} failed`, { cause: Cause.pretty(cause) });
-  });
+  Effect.catchCause((cause) =>
+    Cause.hasInterruptsOnly(cause)
+      ? Effect.interrupt
+      : Effect.logWarning(`local telemetry ${operation} failed`, { cause: Cause.pretty(cause) }),
+  );
 
 const metricState = (snapshot: Metric.Metric.Snapshot) => {
   if (snapshot.type === "Frequency") {
@@ -166,13 +167,8 @@ const metricState = (snapshot: Metric.Metric.Snapshot) => {
   return snapshot.state;
 };
 
-const formatJson = (value: Parameters<typeof Formatter.formatJson>[0], fallback: string) => {
-  try {
-    return Formatter.formatJson(value);
-  } catch {
-    return fallback;
-  }
-};
+const formatJson = (value: Parameters<typeof Formatter.formatJson>[0], fallback: string) =>
+  Option.liftThrowable(Formatter.formatJson)(value).pipe(Option.getOrElse(() => fallback));
 
 const chunksOf = <A>(values: ReadonlyArray<A>, size: number) =>
   Array.from({ length: Math.ceil(values.length / size) }, (_, index) =>
@@ -181,13 +177,10 @@ const chunksOf = <A>(values: ReadonlyArray<A>, size: number) =>
 
 type SpanAttributeValue = Parameters<Tracer.Span["attribute"]>[1];
 
-const snapshotAttribute = (value: SpanAttributeValue) => {
-  try {
-    return structuredClone(value);
-  } catch {
-    return "[unserializable]";
-  }
-};
+const snapshotAttribute = (value: SpanAttributeValue) =>
+  Option.liftThrowable(structuredClone<SpanAttributeValue>)(value).pipe(
+    Option.getOrElse(() => "[unserializable]"),
+  );
 
 const metricRows = (timestamp: number, snapshots: ReadonlyArray<Metric.Metric.Snapshot>) =>
   snapshots.map((snapshot) => ({
@@ -204,23 +197,23 @@ const exitOf = (exit: Exit.Exit<unknown, unknown>) => {
   return "failure" as const;
 };
 
-const spanRow = (span: Tracer.Span) => {
-  if (!Predicate.isTagged(span.status, "Ended")) return null;
-  return {
-    name: span.name,
-    traceId: span.traceId,
-    spanId: span.spanId,
-    parent: Option.getOrUndefined(span.parent)?.spanId ?? null,
-    start: Number(span.status.startTime / 1_000_000n),
-    duration: Number(span.status.endTime - span.status.startTime) / 1_000_000,
-    exit: exitOf(span.status.exit),
-    attributes: Object.fromEntries(
-      Array.from(span.attributes, ([key, value]) => [key, snapshotAttribute(value)]),
-    ),
-  };
-};
+const spanRow = (span: Tracer.Span) =>
+  Predicate.isTagged(span.status, "Ended")
+    ? Option.some({
+        name: span.name,
+        traceId: span.traceId,
+        spanId: span.spanId,
+        parent: Option.getOrUndefined(span.parent)?.spanId ?? null,
+        start: Number(span.status.startTime / 1_000_000n),
+        duration: Number(span.status.endTime - span.status.startTime) / 1_000_000,
+        exit: exitOf(span.status.exit),
+        attributes: Object.fromEntries(
+          Array.from(span.attributes, ([key, value]) => [key, snapshotAttribute(value)]),
+        ),
+      })
+    : Option.none();
 
-type SpanRow = NonNullable<ReturnType<typeof spanRow>>;
+type SpanRow = Option.Option.Value<ReturnType<typeof spanRow>>;
 
 class PersistedSpan implements Tracer.Span {
   readonly _tag = "Span" as const;
@@ -274,7 +267,9 @@ class PersistedSpan implements Tracer.Span {
   end(endTime: bigint, exit: Parameters<Tracer.Span["end"]>[1]) {
     this.span.end(endTime, exit);
     const row = spanRow(this);
-    if (row && !Queue.offerUnsafe(this.queue, row)) spansDropped.updateUnsafe(1, this.metricContext);
+    if (Option.isSome(row) && !Queue.offerUnsafe(this.queue, row.value)) {
+      spansDropped.updateUnsafe(1, this.metricContext);
+    }
   }
 
   attribute(key: string, value: SpanAttributeValue) {
