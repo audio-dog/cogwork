@@ -1,0 +1,19 @@
+apps/desktop/src/renderer/src/features/workspace-record.ts
+  s_6bdb4e1d35f36b::t_5eb3c2463ff4e8 187-192
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "00ade32670d35c7f1b48b867f64865acf8aa95b2",
+  "prompts": {},
+  "sessions": {
+    "s_6bdb4e1d35f36b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6c8482f2-0784-471f-849c-9db8edc14ec0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
