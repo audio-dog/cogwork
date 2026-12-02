@@ -48,10 +48,10 @@ const drainStep = ([state, lines]: Drained, next: RunActivity): Drained => {
 const drain = (activities: ReadonlyArray<RunActivity>) =>
   activities.reduce<Drained>(drainStep, [initialWatchState, []])[1];
 
-const isControlCode = (code: number) => code <= 0x1f || (code >= 0x7f && code <= 0x9f);
-
 const hasControlChar = (text: string) =>
-  Array.from(text).some((char) => isControlCode(char.codePointAt(0) ?? 0));
+  Array.from(text, (char) => char.codePointAt(0) ?? 0).some(
+    (code) => code <= 0x1f || (code >= 0x7f && code <= 0x9f),
+  );
 
 const content = (delta: string, overrides: Omit<ActivityOverrides, "event"> = {}) =>
   activity({ ...overrides, event: { type: "TEXT_MESSAGE_CONTENT", delta } });

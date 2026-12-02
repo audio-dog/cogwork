@@ -103,24 +103,23 @@ describe("telemetryLayer", () => {
         const server = yield* HttpServer.HttpServer;
         const endpoint = yield* collectorEndpoint(server.address);
         const tracesEndpoint = `${endpoint}/custom/traces`;
-        const exportingLayer = telemetryLayer({
-          storePath,
-          snapshotInterval: "1 hour",
-          maintenanceInterval: "1 hour",
-        }).pipe(
-          Layer.provide(
-            configLayer({
-              OTEL_EXPORTER_OTLP_ENDPOINT: endpoint,
-              OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: tracesEndpoint,
-            }),
-          ),
-        );
         yield* Effect.provide(
           Effect.logInfo("telemetry test").pipe(
             Effect.andThen(Metric.update(requests, 1)),
             Effect.withSpan("telemetry test"),
           ),
-          exportingLayer,
+          telemetryLayer({
+            storePath,
+            snapshotInterval: "1 hour",
+            maintenanceInterval: "1 hour",
+          }).pipe(
+            Layer.provide(
+              configLayer({
+                OTEL_EXPORTER_OTLP_ENDPOINT: endpoint,
+                OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: tracesEndpoint,
+              }),
+            ),
+          ),
         );
 
         assert.deepEqual(yield* Ref.get(paths), new Set(["/custom/traces", "/v1/metrics", "/v1/logs"]));
