@@ -159,9 +159,7 @@ export const layer = (controlStorePath: string, userAgentsDir: string) =>
           selectWorkspaceBinding(sql, normalizedRegistration.checkoutPath).pipe(
             Effect.flatMap((existing) =>
               existing
-                ? Effect.fail(
-                    registrationError(`Workspace checkout path is already registered as ${existing.id}`),
-                  )
+                ? Effect.fail(`Workspace checkout path is already registered as ${existing.id}`)
                 : random.uuidV7(),
             ),
             Effect.flatMap(decodeWorkspaceId),
