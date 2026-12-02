@@ -23,7 +23,6 @@ export default {
     "packages/engine/src/watch-activity.test.ts",
     "packages/engine/src/workflow-action-entry.ts",
     "packages/engine/src/workflow-action-plan-store.ts",
-    "packages/engine/src/workflow-action-plan.test.ts",
     "packages/engine/src/workflow-action-plan.ts",
     "packages/engine/src/workflow-actions-cogwork.ts",
     "packages/engine/src/workflow-actions-issue.ts",

@@ -101,14 +101,12 @@ const decodeReactionBody = Schema.decodeEffect(Schema.fromJsonString(ReactionBod
 const decodeDraftBody = Schema.decodeEffect(Schema.fromJsonString(DraftBody));
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
-const jsonHeaders = { "content-type": "application/json" };
-
 const response = (request: HttpClientRequest.HttpClientRequest, body: Schema.JsonObject, status = 200) =>
   HttpClientResponse.fromWeb(
     request,
     Response.json(body, {
       status,
-      headers: status === 429 ? { ...jsonHeaders, "retry-after": "12" } : jsonHeaders,
+      headers: status === 429 ? { "retry-after": "12" } : undefined,
     }),
   );
 
