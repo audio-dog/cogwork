@@ -1,0 +1,23 @@
+apps/desktop/src/renderer/src/features/use-window-preferences.ts
+  s_6bdb4e1d35f36b::t_1b7fc5cfc4dbcd 19,44
+apps/desktop/src/renderer/src/features/workflow-daemon-provider.test.tsx
+  s_6bdb4e1d35f36b::t_9ab175b57ad05b 138,170-172
+apps/desktop/src/renderer/src/features/workflow-session.tsx
+  s_6bdb4e1d35f36b::t_91fbb363bf3263 177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "953451b5f50f1055546930f85469e9f7a81eef6b",
+  "prompts": {},
+  "sessions": {
+    "s_6bdb4e1d35f36b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6c8482f2-0784-471f-849c-9db8edc14ec0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
