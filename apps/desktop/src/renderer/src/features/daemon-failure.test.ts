@@ -1,6 +1,6 @@
 import { IssueTrackerError } from "@cogwork/contracts";
+import { describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
-import { describe, expect, it } from "vitest";
 
 import { daemonFailureMessage } from "./daemon-failure";
 

@@ -114,7 +114,7 @@ export function customizePlaces(picture: ConfigurationPicture): CustomizePlaces 
         ),
       }));
 
-    const inRepos = allPlaces.flatMap((place) => {
+    const repoGroups = (place: ScopeRef) => {
       if (place.workspaceId === undefined) return [];
       const key = scopeKey(place);
       const workspace = workspaces.find((entry) => entry.id === place.workspaceId);
@@ -128,7 +128,9 @@ export function customizePlaces(picture: ConfigurationPicture): CustomizePlaces 
           ),
         },
       ];
-    });
+    };
+
+    const inRepos = allPlaces.flatMap(repoGroups);
 
     return [
       { key: "settings-profile", label: scopeCopy["settings-profile"].name, rows: mine },
