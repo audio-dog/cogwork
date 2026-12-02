@@ -1,7 +1,9 @@
 import { type Board, McpSkill, type WorkspaceId, WorkspaceState, WorkspaceUpdate } from "@cogwork/contracts";
+import * as Arr from "effect/Array";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
+import * as Struct from "effect/Struct";
 
 export interface WorkspaceRecordDraft {
   readonly displayName: string;
@@ -57,9 +59,7 @@ const decodeMcpSkills = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.
 const decodeWorkspaceUpdate = Schema.decodeUnknownOption(WorkspaceUpdate);
 
 export const changedFieldCount = (draft: WorkspaceRecordDraft, against: WorkspaceRecordDraft) =>
-  (Object.keys(draft) as ReadonlyArray<keyof WorkspaceRecordDraft>).filter(
-    (key) => !Equal.equals(draft[key], against[key]),
-  ).length;
+  Struct.keys(draft).filter((key) => !Equal.equals(draft[key], against[key])).length;
 
 const draftFromRecord = (record: WorkspaceUpdate & { readonly checkoutPath: string }) => {
   const tracker = record.issueTracker;
@@ -124,23 +124,30 @@ const priorityFrom = (draft: WorkspaceRecordDraft) => {
   if (!draft.priorityFieldId.trim()) return undefined;
   return { field: positiveNumber(draft.priorityFieldId) };
 };
-const missingConnectionError = (draft: WorkspaceRecordDraft) => {
-  if (draft.issueTrackerConnectionId === "unbound") return "Choose an issue tracker Connection.";
-  if (draft.sourceControlType === "github" && draft.sourceControlConnectionId === "unbound") {
-    return "Choose a source control Connection.";
-  }
-  return null;
-};
+const connectionChecks = [
+  {
+    unbound: (draft: WorkspaceRecordDraft) => draft.issueTrackerConnectionId === "unbound",
+    error: "Choose an issue tracker Connection.",
+  },
+  {
+    unbound: (draft: WorkspaceRecordDraft) =>
+      draft.sourceControlType === "github" && draft.sourceControlConnectionId === "unbound",
+    error: "Choose a source control Connection.",
+  },
+] as const;
+
+const missingConnectionError = (draft: WorkspaceRecordDraft) =>
+  Arr.findFirst(connectionChecks, (check) => check.unbound(draft)).pipe(Option.map(({ error }) => error));
 
 export const workspaceRecordDraftError = (draft: WorkspaceRecordDraft) =>
-  missingConnectionError(draft) ?? "Check the workspace fields. JSON and positive numbers must be valid.";
+  Option.getOrElse(
+    missingConnectionError(draft),
+    () => "Check the workspace fields. JSON and positive numbers must be valid.",
+  );
 
-const connectionsAreBound = (draft: WorkspaceRecordDraft) => missingConnectionError(draft) === null;
+const connectionsAreBound = (draft: WorkspaceRecordDraft) => Option.isNone(missingConnectionError(draft));
 
-export const workspaceUpdateFromDraft = (draft: WorkspaceRecordDraft) => {
-  if (!connectionsAreBound(draft)) return null;
-  const mcpSkills = Option.getOrUndefined(decodeMcpSkills(draft.mcpSkills.trim() || "[]"));
-  if (!mcpSkills) return null;
+const workspaceUpdateInput = (draft: WorkspaceRecordDraft, mcpSkills: ReadonlyArray<McpSkill>) => {
   const worktrees = {
     root: optional(draft.worktreeRoot),
     remote: optional(draft.worktreeRemote),
@@ -150,33 +157,39 @@ export const workspaceUpdateFromDraft = (draft: WorkspaceRecordDraft) => {
     reapAfterMillis: positiveNumber(draft.worktreeReapAfterMillis),
   };
   const hasWorktrees = Object.values(worktrees).some((value) => value !== undefined);
-  return Option.getOrNull(
-    decodeWorkspaceUpdate({
-      displayName: draft.displayName,
-      issueTracker: {
-        type: draft.issueTrackerType,
-        connectionId: draft.issueTrackerConnectionId,
-        teams: draft.teams.length > 0 ? draft.teams : undefined,
-        organization: optional(draft.organization),
-        assigneeAllowlist: draft.assigneeAllowlist.length > 0 ? draft.assigneeAllowlist : undefined,
-        botAllowlist: list(draft.trackerBotAllowlist),
-        priority: priorityFrom(draft),
-      },
-      sourceControl:
-        draft.sourceControlType === "github"
-          ? {
-              type: "github",
-              connectionId: draft.sourceControlConnectionId,
-              botAllowlist: list(draft.sourceControlBotAllowlist),
-            }
-          : undefined,
-      mcpSkills,
-      linearHistory: draft.linearHistory,
-      worktrees: hasWorktrees ? worktrees : undefined,
-      concurrency: positiveNumber(draft.concurrency),
-    }),
-  );
+  return {
+    displayName: draft.displayName,
+    issueTracker: {
+      type: draft.issueTrackerType,
+      connectionId: draft.issueTrackerConnectionId,
+      teams: draft.teams.length > 0 ? draft.teams : undefined,
+      organization: optional(draft.organization),
+      assigneeAllowlist: draft.assigneeAllowlist.length > 0 ? draft.assigneeAllowlist : undefined,
+      botAllowlist: list(draft.trackerBotAllowlist),
+      priority: priorityFrom(draft),
+    },
+    sourceControl:
+      draft.sourceControlType === "github"
+        ? {
+            type: "github",
+            connectionId: draft.sourceControlConnectionId,
+            botAllowlist: list(draft.sourceControlBotAllowlist),
+          }
+        : undefined,
+    mcpSkills,
+    linearHistory: draft.linearHistory,
+    worktrees: hasWorktrees ? worktrees : undefined,
+    concurrency: positiveNumber(draft.concurrency),
+  };
 };
+
+export const workspaceUpdateFromDraft = (draft: WorkspaceRecordDraft) =>
+  connectionsAreBound(draft)
+    ? decodeMcpSkills(draft.mcpSkills.trim() || "[]").pipe(
+        Option.flatMap((mcpSkills) => decodeWorkspaceUpdate(workspaceUpdateInput(draft, mcpSkills))),
+        Option.getOrNull,
+      )
+    : null;
 
 export const draftAfterSubmission = (
   draft: WorkspaceRecordDraft,

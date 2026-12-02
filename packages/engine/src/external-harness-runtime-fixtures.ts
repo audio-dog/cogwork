@@ -236,6 +236,7 @@ export const request = RunPlan.make({
         }),
       ],
     }),
+    resourceReferences: [],
     facts: RunPlanWorkContextFacts.make({
       assignees: [],
       openBlockers: 0,

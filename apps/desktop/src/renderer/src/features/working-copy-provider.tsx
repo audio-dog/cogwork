@@ -127,9 +127,9 @@ export function useWorkingCopy() {
 
 const isInputInvalid = Schema.is(WorkingCopyInputInvalid);
 
-const reportFailure = (error: unknown) => reportRendererError(error, "workflow working copy");
+const reportFailure = <E,>(error: E) => reportRendererError(error, "workflow working copy");
 
-const reportUnlessRefused = (error: unknown) => {
+const reportUnlessRefused = <E,>(error: E) => {
   if (publishRefusalOf(error)) return;
   reportFailure(error);
 };
@@ -156,10 +156,12 @@ function OpenWorkingCopy({
     ? result.value
     : { accepted: opened, pending: [], saveStatus: "saved", publishRefusal: null };
   const workflow = viewOf(snapshot, session.catalog, session.machine);
-  const keepOnInvalidInput = (read: (workflow: WorkflowRecord) => string) => (error: unknown) => {
-    if (isInputInvalid(error)) return read(workflow);
-    throw error;
-  };
+  const keepOnInvalidInput =
+    (read: (workflow: WorkflowRecord) => string) =>
+    <E,>(error: E) => {
+      if (isInputInvalid(error)) return read(workflow);
+      throw error;
+    };
   const value: WorkingCopyValue = {
     state: { workflow, saveStatus: snapshot.saveStatus, publishRefusal: snapshot.publishRefusal },
     actions: {
@@ -200,10 +202,9 @@ export function WorkingCopyProvider({
   readonly children: ReactNode;
 }) {
   const copies = use(WorkingCopiesContext);
-  if (!copies) return null;
-  return (
+  return copies ? (
     <OpenWorkingCopy copies={copies} opened={workflow} onPublished={onPublished}>
       {children}
     </OpenWorkingCopy>
-  );
+  ) : null;
 }

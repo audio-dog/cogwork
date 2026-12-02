@@ -40,6 +40,7 @@ import * as Struct from "effect/Struct";
 
 import type { AssembledContext } from "./context-assembler";
 import type { GitOperationInProgress } from "./git";
+import { resourceReferencesOf } from "./resource-references";
 import type { PluginMcpServers } from "./run-plan-mcp";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { type EngineToolName, engineToolNames, itemWorkspaceOf } from "./workflow-action-entry";
@@ -212,6 +213,7 @@ export const readyHarness = HarnessPreflight.$match({
 
 const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: ReadonlySet<EngineToolName>) => {
   const { admission, operation, instructions } = facts;
+  const prose = workContextProse(facts);
   const observation = RunPlanObservation.make({
     generation: facts.workflow.publishedRevision ?? 0,
     observedAtMillis: admission.event.atMillis,
@@ -271,7 +273,8 @@ const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: Readon
         priority: admission.event.priority ?? defaultPriority,
         ...gitOperationFact(facts.gitOperationInProgress),
       }),
-      prose: workContextProse(facts),
+      prose,
+      resourceReferences: resourceReferencesOf(prose),
       observation,
     }),
     sandbox: RunPlanSandbox.make({

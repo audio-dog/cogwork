@@ -7,7 +7,7 @@ The long-lived host process that runs the engine on one machine: it serves the R
 _Avoid_: Engine, orchestrator app, server (that's the RPC transport)
 
 **Trigger observation**:
-The background service that asks every active Trigger source for source revisions, matches each event to published Workflows, and durably admits each match. It is the scheduler's source of waiting work.
+The background service that keeps the latest **Condition state** of every subscribed Work item in memory, admits each occurrence's Trigger event durably, and decides each Work item for each subscription: ready, waiting (with the reason and when it was last read), done, or not matching. It decides an item again only when something about it changed, and it writes only decisions, never a pending row for a condition match (ADR 0043). It is the Scheduler's source of ready work.
 _Avoid_: Reconcile worker, snapshot, classifier
 
 **Rate-limit scope**:
@@ -28,7 +28,7 @@ An issue event carries the assignees from the read that made it, and the gate de
 _Avoid_: Assignee filter (it gates every Workflow, not just a view), permission check
 
 **Scheduler**:
-The in-memory concurrency gate. It picks eligible Trigger admissions under global, per-workspace, and daily-budget limits, then forks a Workflow Run. Waiting work orders by whether the Workflow already acted on the item, priority, then oldest observed revision.
+The in-memory concurrency gate. It picks ready work under global, per-workspace, and daily-budget limits, then forks a Workflow Run. It has no fixed tick: it dispatches when ready work changes, a Run ends, a limit or the pause changes, or the earliest retry falls due. Waiting work orders by whether the Workflow already acted on the item, priority, then oldest observed revision.
 _Avoid_: Queue, dispatcher, runner
 
 **Drain**:
@@ -36,9 +36,9 @@ The scheduler's graceful stop: it picks no further candidates and gives the runs
 _Avoid_: Shutdown (the whole process exit, of which this is one step), quiesce, graceful kill
 
 **Crash recovery**:
-The boot pass that runs once before the first scheduler tick. Each Run still `running` from a daemon that stopped without draining is marked `crashed`, the Claim this daemon holds on its item is released so the item is admitted again, and three crashed Runs in a row since the last handback park the item `exhausted` (ADR 0036).
+The boot pass that runs once before the Scheduler first dispatches. Each Run still `running` from a daemon that stopped without draining is marked `crashed`, the Claim this daemon holds on its item is released so the item is admitted again, and three crashed Runs in a row since the last handback park the item `exhausted` (ADR 0036).
 _Avoid_: Claim recovery (the fixed pipeline's sweep, deleted), drain (the graceful stop, the mirror image of this)
 
 **Candidate**:
-A schedulable Trigger admission plus the reservation keys that keep it from being picked twice.
+One piece of ready work — a Workflow, a Work item, and its source revision — plus the reservation keys that keep it from being picked twice.
 _Avoid_: Job, task

@@ -10,6 +10,7 @@ import {
 import type * as Cause from "effect/Cause";
 import * as Data from "effect/Data";
 import * as DateTime from "effect/DateTime";
+import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import {
@@ -105,59 +106,65 @@ const contributionWorkspaces = (
   return workspaces.map((workspace) => workspace.id);
 };
 
+const readinessOf = (contribution: PluginItem["contributions"][number]) => {
+  if (contribution.kind !== "mcp-server" || !PluginContributionLoad.guards.Loaded(contribution.load))
+    return undefined;
+  return contribution.load.mcpServer?.credentialAvailable
+    ? McpReadiness.ready({})
+    : McpReadiness["not-ready"]({ reason: "Connection needed" });
+};
+
+const settingRowOf = (setting: ControlStore["contributionSettings"][number]) => {
+  const row = {
+    scope: scopeOf(setting),
+    value: setting.enabled,
+    source: ContributionSettingScope.match(setting.scope, {
+      SettingsProfile: () => "Control store",
+      PrivateWorkspaceOverlay: () => "Private overlay",
+    }),
+  };
+  if (!setting.diagnostic) return row;
+  return {
+    ...row,
+    diagnostic: Diagnostic.dangling({ source: setting.diagnostic.source, detail: setting.diagnostic.detail }),
+  };
+};
+
 const contributionOf = (
   plugin: PluginItem,
   contribution: PluginItem["contributions"][number],
   controlStore: ControlStore | null,
   workspace: WorkspaceId | undefined,
-): Contribution => ({
-  id: contribution.id,
-  kind: contribution.kind,
-  localName: contribution.localName,
-  authority: Authority.plugin({ pluginId: plugin.pluginId }),
-  summary: contribution.summary,
-  file: contribution.file,
-  definedAt: "settings-profile",
-  ...(workspace === undefined ? {} : { definedIn: workspace }),
-  load: PluginContributionLoad.match(contribution.load, {
-    Loaded: () => LoadState.loaded({}),
-    Failed: ({ reason }) => LoadState.failed({ reason }),
-  }),
-  rows: (controlStore?.contributionSettings ?? [])
-    .filter((setting) => settingApplies(setting, contribution.id, workspace))
-    .map((setting) => ({
-      scope: scopeOf(setting),
-      value: setting.enabled,
-      source: ContributionSettingScope.match(setting.scope, {
-        SettingsProfile: () => "Control store",
-        PrivateWorkspaceOverlay: () => "Private overlay",
-      }),
-      ...(setting.diagnostic
-        ? {
-            diagnostic: Diagnostic.dangling({
-              source: setting.diagnostic.source,
-              detail: setting.diagnostic.detail,
-            }),
-          }
-        : {}),
-    })),
-  ...(contribution.kind === "mcp-server" && PluginContributionLoad.guards.Loaded(contribution.load)
-    ? {
-        readiness: contribution.load.mcpServer?.credentialAvailable
-          ? McpReadiness.ready({})
-          : McpReadiness["not-ready"]({ reason: "Connection needed" }),
-      }
-    : {}),
-});
+): Contribution => {
+  const projected = {
+    id: contribution.id,
+    kind: contribution.kind,
+    localName: contribution.localName,
+    authority: Authority.plugin({ pluginId: plugin.pluginId }),
+    summary: contribution.summary,
+    file: contribution.file,
+    definedAt: "settings-profile",
+    load: PluginContributionLoad.match(contribution.load, {
+      Loaded: () => LoadState.loaded({}),
+      Failed: ({ reason }) => LoadState.failed({ reason }),
+    }),
+    rows: (controlStore?.contributionSettings ?? [])
+      .filter((setting) => settingApplies(setting, contribution.id, workspace))
+      .map(settingRowOf),
+  } satisfies Contribution;
+  const readiness = readinessOf(contribution);
+  const located = workspace === undefined ? projected : { ...projected, definedIn: workspace };
+  return readiness === undefined ? located : { ...located, readiness };
+};
 
-const installedPluginOf = (plugin: PluginItem): InstalledPlugin | null => {
-  if (!plugin.record) return null;
+const installedPluginOf = (plugin: PluginItem): Option.Option<InstalledPlugin> => {
+  if (!plugin.record) return Option.none();
   const connectionReady = plugin.contributions.some(
     (contribution) =>
       PluginContributionLoad.guards.Loaded(contribution.load) &&
       contribution.load.mcpServer?.credentialAvailable,
   );
-  return {
+  return Option.some({
     record: {
       pluginId: plugin.pluginId,
       resolvedIdentity: plugin.record.resolvedIdentity,
@@ -179,7 +186,7 @@ const installedPluginOf = (plugin: PluginItem): InstalledPlugin | null => {
       detail: `Required by ${plugin.name}`,
       done: connectionReady,
     })),
-  };
+  });
 };
 
 export const configurationWithPlugins = (
@@ -187,10 +194,7 @@ export const configurationWithPlugins = (
   overview: PluginOverview,
   controlStore: ControlStore | null,
 ): ConfigurationPicture => {
-  const installed = overview.plugins.flatMap((plugin) => {
-    const mapped = installedPluginOf(plugin);
-    return mapped ? [mapped] : [];
-  });
+  const installed = overview.plugins.flatMap((plugin) => Option.toArray(installedPluginOf(plugin)));
   const contributions = overview.plugins.flatMap((plugin) =>
     plugin.record
       ? plugin.contributions.flatMap((contribution) =>

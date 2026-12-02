@@ -1,30 +1,38 @@
 // @vitest-environment happy-dom
 
 import {
+  DaemonRpcs,
   PrincipalId,
   WorkflowDocument,
   WorkflowId,
-  type WorkflowRecord,
+  WorkflowList,
+  WorkflowRecord,
+  WorkflowSwitchResult,
   WorkflowWorkspaceSelection,
 } from "@cogwork/contracts";
-import { assert, beforeEach, describe, it } from "@effect/vitest";
+import { RegistryContext } from "@effect/atom-react";
+import { assert, beforeEach, describe, it, vi } from "@effect/vitest";
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRouter,
+  RouterContextProvider,
+} from "@tanstack/react-router";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
-import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
+import * as RpcClient from "effect/rpc/RpcClient";
+import type { ExitEncoded, FromServerEncoded } from "effect/rpc/RpcMessage";
+import * as RpcSerialization from "effect/rpc/RpcSerialization";
+import * as Schema from "effect/Schema";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { vi } from "vitest";
 
 import type { CogworkBridge, DesktopNotificationStatus } from "../../../shared/ipc";
 import { Configuration } from "../components/configuration-provider";
-import {
-  createWorkflowAtom,
-  harnessCatalogsAtom,
-  switchWorkflowAtom,
-  workflowCatalogAtom,
-  workflowsAtom,
-  workflowTemplatesAtom,
-} from "../daemon/atoms";
+import { DaemonAtomRpc } from "../daemon/atoms";
 import { ActivitySessionContext, initialActivitySession } from "./activity-session";
 import { DaemonWorkflowProvider, useWorkflowSession } from "./workflow-session";
 import { buttonNamed } from "./workflow-session-fixtures";
@@ -32,23 +40,11 @@ import { buttonNamed } from "./workflow-session-fixtures";
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 const NotificationStatus = Data.taggedEnum<DesktopNotificationStatus>();
+const FromServerEncoded = Data.taggedEnum<FromServerEncoded>();
+const ExitEncoded = Data.taggedEnum<ExitEncoded<unknown, unknown>>();
 
 const enableNotifications = vi.fn<CogworkBridge["notifications"]["enable"]>(() =>
   Promise.resolve(NotificationStatus.ready()),
-);
-
-vi.mock("./desktop-notifications", () => ({ DesktopNotificationCoordinator: () => null }));
-
-const atomActions: Map<unknown, (value: unknown) => Promise<unknown>> = vi.hoisted(() => new Map());
-const atomValues: Map<unknown, unknown> = vi.hoisted(() => new Map());
-
-vi.mock("@effect/atom-react", (importOriginal) =>
-  importOriginal<typeof import("@effect/atom-react")>().then((actual) => ({
-    ...actual,
-    useAtomRefresh: () => () => undefined,
-    useAtomSet: (atom: unknown) => atomActions.get(atom),
-    useAtomValue: (atom: unknown) => atomValues.get(atom),
-  })),
 );
 
 const workflowDocument = WorkflowDocument.make({
@@ -70,6 +66,58 @@ const record: WorkflowRecord = {
   readiness: [],
 };
 
+const memoryDaemonProtocol = Layer.effect(RpcClient.Protocol)(
+  Effect.gen(function* () {
+    const { codecFor } = yield* RpcSerialization.RpcSerialization;
+    const replies = yield* Effect.all(
+      {
+        ListWorkflows: Schema.encodeEffect(Schema.toCodecJson(WorkflowList))({
+          workflows: [],
+          unreadable: [],
+        }),
+        CreateWorkflow: Schema.encodeEffect(Schema.toCodecJson(WorkflowRecord))(record),
+        SwitchWorkflow: Schema.encodeEffect(Schema.toCodecJson(WorkflowSwitchResult))({
+          workflow: { ...record, enabled: true },
+          matchingItems: 0,
+        }),
+      },
+      { concurrency: 1 },
+    ).pipe(
+      Effect.map((encoded) => new Map(Object.entries(encoded))),
+      Effect.orDie,
+    );
+    return yield* RpcClient.Protocol.make((write) =>
+      Effect.succeed({
+        send: (clientId, request) => {
+          if (!Predicate.isTagged(request, "Request")) return Effect.void;
+          const reply = replies.get(request.tag);
+          if (reply === undefined) return Effect.void;
+          return write(
+            clientId,
+            FromServerEncoded.Exit({ requestId: request.id, exit: ExitEncoded.Success({ value: reply }) }),
+          );
+        },
+        supportsAck: false,
+        supportsTransferables: false,
+        codecFor,
+      }),
+    );
+  }),
+);
+
+const memoryDaemon = Layer.effect(DaemonAtomRpc)(RpcClient.make(DaemonRpcs, { flatten: true })).pipe(
+  Layer.provide(memoryDaemonProtocol),
+  Layer.provide(RpcSerialization.layerJson),
+);
+
+const notificationBridge = {
+  enable: enableNotifications,
+  getStatus: () => Promise.resolve(NotificationStatus.ready()),
+  onStatus: () => () => undefined,
+  onNavigation: () => () => undefined,
+  takeNavigation: () => Promise.resolve(null),
+} satisfies Partial<CogworkBridge["notifications"]>;
+
 function SessionProbe() {
   const { state, actions } = useWorkflowSession();
   return (
@@ -85,50 +133,47 @@ function SessionProbe() {
   );
 }
 
-const actThenSettle = (work: () => void) =>
-  Effect.promise(() =>
-    act(() => {
-      work();
-      return Promise.resolve();
-    }),
-  );
+const actThenSettle = (work: () => void) => Effect.promise(() => act(() => Promise.resolve(work())));
+
+const mountSession = () =>
+  Effect.gen(function* () {
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    yield* actThenSettle(() =>
+      root.render(
+        <RegistryContext
+          value={AtomRegistry.make({ initialValues: [[DaemonAtomRpc.runtime.layer, memoryDaemon]] })}
+        >
+          <RouterContextProvider
+            router={createRouter({
+              routeTree: createRootRoute(),
+              history: createMemoryHistory({ initialEntries: ["/"] }),
+            })}
+          >
+            <ActivitySessionContext value={{ ...initialActivitySession, seed: false }}>
+              <Configuration.Provider
+                picture={{ workspaces: [], plugins: [], catalogPlugins: [], contributions: [] }}
+              >
+                <DaemonWorkflowProvider>
+                  <SessionProbe />
+                </DaemonWorkflowProvider>
+              </Configuration.Provider>
+            </ActivitySessionContext>
+          </RouterContextProvider>
+        </RegistryContext>,
+      ),
+    );
+    return { container, root };
+  });
 
 const renderSession = () =>
-  Effect.acquireRelease(
-    Effect.gen(function* () {
-      const container = document.createElement("div");
-      document.body.append(container);
-      const root = createRoot(container);
-      yield* actThenSettle(() =>
-        root.render(
-          <ActivitySessionContext value={{ ...initialActivitySession, seed: false }}>
-            <Configuration.Provider
-              picture={{ workspaces: [], plugins: [], catalogPlugins: [], contributions: [] }}
-            >
-              <DaemonWorkflowProvider>
-                <SessionProbe />
-              </DaemonWorkflowProvider>
-            </Configuration.Provider>
-          </ActivitySessionContext>,
-        ),
-      );
-      return { container, root };
-    }),
-    ({ root }) => actThenSettle(() => root.unmount()),
-  );
+  Effect.acquireRelease(mountSession(), ({ root }) => actThenSettle(() => root.unmount()));
 
 describe("DaemonWorkflowProvider", () => {
   beforeEach(() => {
-    atomActions.clear();
-    atomValues.clear();
-    atomActions.set(createWorkflowAtom, () => Promise.resolve(record));
-    atomActions.set(switchWorkflowAtom, () => Promise.resolve({ workflow: { ...record, enabled: true } }));
-    Reflect.set(window, "cogwork", { notifications: { enable: enableNotifications } });
+    Reflect.set(window, "cogwork", { notifications: notificationBridge });
     enableNotifications.mockClear();
-    atomValues.set(workflowsAtom, AsyncResult.success({ workflows: [], unreadable: [] }));
-    atomValues.set(workflowCatalogAtom, AsyncResult.initial());
-    atomValues.set(harnessCatalogsAtom, AsyncResult.initial());
-    atomValues.set(workflowTemplatesAtom, AsyncResult.initial());
   });
 
   it.effect("shows a created Workflow before its change event arrives", () =>

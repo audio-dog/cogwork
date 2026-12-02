@@ -46,6 +46,23 @@ const draft: WorkflowRecord = {
 
 const testLayer = workingCopiesLayer.pipe(Layer.provideMerge(memoryDaemonLayer([draft])));
 
+const dyingThenInterruptedDaemon = Layer.effect(WorkingCopyDaemon)(
+  Effect.map(
+    Ref.make<ReadonlyArray<Exit.Exit<WorkflowRecord>>>([
+      Exit.die(new Error("encode failed")),
+      Exit.interrupt(),
+    ]),
+    (replies) =>
+      WorkingCopyDaemon.of({
+        edit: () =>
+          Effect.flatten(Ref.modify(replies, ([next, ...rest]) => [next ?? Exit.succeed(draft), rest])),
+        publish: () => Effect.die(new Error("unused")),
+        switchEnabled: () => Effect.die(new Error("unused")),
+        changes: Stream.make(draft),
+      }),
+  ),
+);
+
 const snapshotWhere = (predicate: (snapshot: WorkingCopySnapshot) => boolean) =>
   Effect.flatMap(WorkingCopies, (copies) =>
     copies.snapshots(workflowId).pipe(Stream.filter(predicate), Stream.runHead),
@@ -139,32 +156,7 @@ describe("WorkingCopies", () => {
         copies.edit(workflowId, [WorkflowEditInput.Rename({ name: "Triage" })]),
       );
       assert.isTrue(Exit.isSuccess(answered));
-    }).pipe(
-      Effect.provide(
-        workingCopiesLayer.pipe(
-          Layer.provide(
-            Layer.effect(WorkingCopyDaemon)(
-              Effect.map(
-                Ref.make<ReadonlyArray<Effect.Effect<WorkflowRecord>>>([
-                  Effect.die(new Error("encode failed")),
-                  Effect.interrupt,
-                ]),
-                (replies) =>
-                  WorkingCopyDaemon.of({
-                    edit: () =>
-                      Ref.modify(replies, ([next, ...rest]) => [next ?? Effect.succeed(draft), rest]).pipe(
-                        Effect.flatten,
-                      ),
-                    publish: () => Effect.die(new Error("unused")),
-                    switchEnabled: () => Effect.die(new Error("unused")),
-                    changes: Stream.make(draft),
-                  }),
-              ),
-            ),
-          ),
-        ),
-      ),
-    ),
+    }).pipe(Effect.provide(Layer.provide(workingCopiesLayer, dyingThenInterruptedDaemon))),
   );
 
   it.effect("merges an edit from another author, and keeps the highest working revision", () =>

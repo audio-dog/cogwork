@@ -39,6 +39,11 @@ function syncStatus() {
   return window.cogwork.getEngineStatus().then(setStatus);
 }
 
+function recoverStatus(error: unknown) {
+  reportRendererError(error, "engine-toggle");
+  return syncStatus();
+}
+
 function startStatusSubscription() {
   if (!unsubscribeIpc) {
     void window.cogwork.getEngineStatus().then(setStatus);
@@ -74,11 +79,7 @@ export function useEngineStatus() {
   const status = useSyncExternalStore(subscribe, getSnapshot);
   const isRestarting = useSyncExternalStore(subscribe, getRestartingSnapshot);
 
-  const applyStatus = (transition: Promise<EngineStatus>) =>
-    transition.then(setStatus).catch((error) => {
-      reportRendererError(error, "engine-toggle");
-      return syncStatus();
-    });
+  const applyStatus = (transition: Promise<EngineStatus>) => transition.then(setStatus).catch(recoverStatus);
 
   const setEnabled = (enabled: boolean) => {
     if (restarting) return;
@@ -100,9 +101,7 @@ export function useEngineStatus() {
       .finally(() => {
         setRestarting(false);
       })
-      .then(() => {
-        if (failed) return syncStatus();
-      });
+      .then(() => (failed ? syncStatus() : undefined));
   };
 
   return { status, isRestarting, setEnabled, restart };

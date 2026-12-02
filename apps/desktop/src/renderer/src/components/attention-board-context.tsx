@@ -1,5 +1,8 @@
 import type { WorkItemRef } from "@cogwork/contracts";
-import { createContext, type ReactNode, use, useState } from "react";
+import { useAtom } from "@effect/atom-react";
+import * as Atom from "effect/reactivity/Atom";
+import * as Schema from "effect/Schema";
+import { createContext, type ReactNode, use, useId } from "react";
 
 import type {
   AnswerChoice,
@@ -9,10 +12,10 @@ import type {
   SkippedRecord,
 } from "../features/workflow-parks";
 
-export type AttentionLayout = "board" | "list";
+export const AttentionLayout = Schema.Literals(["board", "list"]);
+export type AttentionLayout = typeof AttentionLayout.Type;
 
-export const isAttentionLayout = (value: unknown): value is AttentionLayout =>
-  value === "board" || value === "list";
+export const isAttentionLayout = Schema.is(AttentionLayout);
 
 export interface Approval {
   readonly item: ParkedItem;
@@ -103,8 +106,10 @@ export function useDrafts() {
   return value;
 }
 
+const draftsAtom = Atom.family((_instance: string) => Atom.make<Readonly<Record<string, ParkDraft>>>({}));
+
 export function AttentionProvider({ children, ...value }: AttentionContextValue & { children: ReactNode }) {
-  const [drafts, setDrafts] = useState<Readonly<Record<string, ParkDraft>>>({});
+  const [drafts, setDrafts] = useAtom(draftsAtom(useId()));
   const discard = (id: string) => setDrafts(({ [id]: _discarded, ...rest }) => rest);
   return (
     <AttentionContext value={value}>

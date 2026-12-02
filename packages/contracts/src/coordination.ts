@@ -84,10 +84,13 @@ const decodeRef = Schema.decodeUnknownOption(WorkItemRef);
 
 export const refOfKey = (key: string) => {
   const [kind = "", ...encoded] = key.split(":");
-  const parse = keyParsers.get(kind);
-  if (parse === undefined) return null;
-  return Option.all(encoded.map(decodeKeySegment)).pipe(
-    Option.flatMap(([first = "", second = "", third = ""]) => decodeRef(parse([first, second, third]))),
+  return Option.all([
+    Option.fromUndefinedOr(keyParsers.get(kind)),
+    Option.all(encoded.map(decodeKeySegment)),
+  ]).pipe(
+    Option.flatMap(([parse, [first = "", second = "", third = ""]]) =>
+      decodeRef(parse([first, second, third])),
+    ),
     Option.filter((ref) => keyOf(ref) === key),
     Option.getOrNull,
   );

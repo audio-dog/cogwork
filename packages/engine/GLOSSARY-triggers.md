@@ -3,8 +3,12 @@
 Part of the [engine glossary](./GLOSSARY.md).
 
 **Trigger event**:
-One observation a Trigger source makes: the Work item it names, that item's new source revision, its **cause**, and its time. A redelivered event names a revision already seen and starts nothing.
+One occurrence a Trigger source observes: the Work item it names, that item's new source revision, its **cause**, and its time. A redelivered event names a revision already seen and starts nothing. A condition is not reported as a Trigger event; it is a **Condition state**.
 _Avoid_: Webhook, delivery, notification, Daemon event (the client feed)
+
+**Condition state**:
+What a Trigger source last read about one Work item for its condition subscriptions: each condition that holds, with its source revision, and each **Trigger filter** with its verdict and reason. A source reports it only when it differs from the source's last read, and Trigger observation keeps the latest one in memory, so a restart rebuilds it with one read (ADR 0043).
+_Avoid_: Snapshot, Trigger event, admission (a condition match is never stored as a pending admission)
 
 **Origin record**:
 The engine's record on each artifact it creates — an issue, a pull request, a comment, a Slack post — naming the Work item and Run behind it. Cogwork writes through the person's account, so the account cannot tell Cogwork's writes from the person's; the origin record does. It decides a Trigger event's **cause** and carries lineage across Workflows, and a Slack post Cogwork made never moves the source revision of the conversation it lands in.

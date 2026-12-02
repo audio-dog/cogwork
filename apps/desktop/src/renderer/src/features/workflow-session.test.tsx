@@ -1,12 +1,11 @@
 // @vitest-environment happy-dom
 
 import { WorkflowCatalogKey, WorkflowEdit, WorkflowNodeId } from "@cogwork/contracts";
-import { assert, describe, it } from "@effect/vitest";
+import { afterEach, assert, describe, it, vi } from "@effect/vitest";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import { act } from "react";
-import { afterEach, vi } from "vitest";
 
 import type { DesktopNotificationStatus } from "../../../shared/ipc";
 import { settle } from "../testing/settle";
@@ -27,13 +26,6 @@ Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 const DaemonCall = Data.taggedEnum<Effect.Success<MemoryDaemonProbe["calls"]>[number]>();
 const NotificationStatus = Data.taggedEnum<DesktopNotificationStatus>();
 
-vi.mock("@tanstack/react-router", (importOriginal) =>
-  Promise.all([
-    import("../testing/router-links"),
-    importOriginal<typeof import("@tanstack/react-router")>(),
-  ]).then(([{ withRouterLinks }, original]) => withRouterLinks(original)),
-);
-
 afterEach(unmountEditors);
 
 const typeText = (input: HTMLInputElement, text: string) => Effect.promise(() => typeInto(input, text));
@@ -43,7 +35,7 @@ describe("WorkflowEditor", () => {
     Effect.gen(function* () {
       const { container, root, daemon, probe } = yield* mount(everyRecord);
       const input = container.querySelector<HTMLInputElement>('input[aria-label="Workflow name"]');
-      if (!input) throw new Error("Workflow name input did not render");
+      assert.exists(input, "Workflow name input did not render");
 
       input.focus();
       yield* typeText(input, "Triage ");
@@ -75,7 +67,7 @@ describe("WorkflowEditor", () => {
       const pause = () => Effect.promise(() => act(() => vi.advanceTimersByTimeAsync(600)));
       const { container, root, probe } = yield* mount(everyRecord);
       const input = container.querySelector<HTMLInputElement>('input[aria-label="Outcome 1"]');
-      if (!input) throw new Error("Outcome name input did not render");
+      assert.exists(input, "Outcome name input did not render");
 
       input.focus();
       yield* typeText(input, "");
@@ -99,7 +91,7 @@ describe("WorkflowEditor", () => {
     Effect.gen(function* () {
       const { container, root, probe } = yield* mount(everyRecord);
       const remove = container.querySelector<HTMLButtonElement>('button[aria-label="Remove question 1"]');
-      if (!remove) throw new Error("The only question has no remove control");
+      assert.exists(remove, "The only question has no remove control");
 
       yield* settle(() => remove.click());
 
@@ -125,7 +117,7 @@ describe("WorkflowEditor", () => {
         session: { catalog: filterCatalog, machine },
       });
       const addFilter = buttonNamed(container, "Add filter");
-      if (!addFilter) throw new Error("Add filter did not render");
+      assert.exists(addFilter, "Add filter did not render");
       const started = WorkflowNodeId.make("started");
       const unblocked = WorkflowCatalogKey.make("test.unblocked");
       const menuItem = (text: string) =>
@@ -163,7 +155,7 @@ describe("WorkflowEditor", () => {
       });
       const { container, root } = yield* mount(record, { session: {} });
       const enable = container.querySelector<HTMLElement>('[aria-label="Turn this Workflow on"]');
-      if (!enable) throw new Error("Switch did not render");
+      assert.exists(enable, "Switch did not render");
 
       yield* settle(() => enable.click());
 
@@ -178,7 +170,7 @@ describe("WorkflowEditor", () => {
       const { container, root, probe } = yield* mount(everyRecord, { session: {} });
       yield* probe((current) => current.holdReplies);
       const input = container.querySelector<HTMLInputElement>('input[aria-label="Workflow name"]');
-      if (!input) throw new Error("Workflow name input did not render");
+      assert.exists(input, "Workflow name input did not render");
 
       input.focus();
       yield* typeText(input, "Changed");
@@ -194,7 +186,7 @@ describe("WorkflowEditor", () => {
     Effect.gen(function* () {
       const { container, root } = yield* mount(everyRecord);
       const remove = container.querySelector<HTMLButtonElement>('button[aria-label="Remove Work"]');
-      if (!remove) throw new Error("Operation remove control did not render");
+      assert.exists(remove, "Operation remove control did not render");
 
       yield* settle(() => remove.click());
 
@@ -224,7 +216,7 @@ describe("WorkflowEditor", () => {
       const { container, root, probe } = yield* mount(everyRecord);
       yield* probe((current) => current.holdReplies);
       const input = container.querySelector<HTMLInputElement>('input[aria-label="Workflow name"]');
-      if (!input) throw new Error("Workflow name input did not render");
+      assert.exists(input, "Workflow name input did not render");
       input.focus();
       yield* typeText(input, "Changed");
       yield* settle(() => input.blur());

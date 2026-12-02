@@ -9,8 +9,8 @@ import {
   HarnessSignIn,
   HarnessState,
 } from "@cogwork/contracts";
+import { describe, expect, it } from "@effect/vitest";
 import * as Struct from "effect/Struct";
-import { describe, expect, it } from "vitest";
 
 import {
   applyHarnessEnablement,

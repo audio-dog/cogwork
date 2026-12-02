@@ -21,13 +21,12 @@ const workItem = (id: string) => WorkItemId.make(id);
 const runId = (id: string) => RunId.make(id);
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 const decodeJson = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
-const item = (ws: string, id: string, run?: string) =>
-  expect.objectContaining({
-    kind: "item" as const,
-    workspace: workspace(ws),
-    workItem: workItem(id),
-    ...(run ? { runId: runId(run) } : {}),
-  });
+const itemFields = (ws: string, id: string) => ({
+  kind: "item" as const,
+  workspace: workspace(ws),
+  workItem: workItem(id),
+});
+const item = (ws: string, id: string) => expect.objectContaining(itemFields(ws, id));
 
 const surfaceIdAt = (index: number) => {
   const surface = panel().surfaces[index];
@@ -40,14 +39,14 @@ const reset = () => {
   registry.reset();
 };
 
-const restore = (persisted: unknown) =>
-  encodeJson({ state: persisted, version: 0 }).pipe(
-    Effect.map((text) => {
-      reset();
-      storageEntries.set("right-panel", text);
-      return panel();
-    }),
-  );
+const restoredPanel = (text: string) => {
+  reset();
+  storageEntries.set("right-panel", text);
+  return panel();
+};
+
+const restore = <Persisted>(persisted: Persisted) =>
+  encodeJson({ state: persisted, version: 0 }).pipe(Effect.map(restoredPanel));
 
 describe("right-panel store", () => {
   beforeEach(reset);
@@ -138,7 +137,14 @@ describe("right-panel store", () => {
     openTool("attention");
     setActive(surfaceIdAt(0));
 
-    expect(panel().surfaces).toContainEqual(item("acme", "#50", "run-1"));
+    expect(panel().surfaces).toContainEqual(
+      expect.objectContaining({
+        kind: "item",
+        workspace: workspace("acme"),
+        workItem: workItem("#50"),
+        runId: runId("run-1"),
+      }),
+    );
     expect(panel().surfaces.map((surface) => surface.id)).toEqual([surfaceIdAt(0), "attention"]);
   });
 

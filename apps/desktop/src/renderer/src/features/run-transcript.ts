@@ -10,6 +10,8 @@ import {
   RiTerminalBoxLine,
   RiTestTubeLine,
 } from "@remixicon/react";
+import type { NonEmptyArray } from "effect/Array";
+import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import type { ComponentType } from "react";
@@ -28,21 +30,41 @@ import type { SubagentCard, TranscriptEntry } from "./run-activity";
 const decodeJson = Schema.decodeOption(Schema.fromJsonString(Schema.Unknown));
 const encodePrettyJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown, { space: 2 }));
 
-const parseJson = (value: string) => Option.getOrNull(decodeJson(value));
+const recovered = <S extends Schema.Top>(schema: S, fallback: S["Type"]) =>
+  schema.pipe(Schema.catchDecoding(() => Effect.succeedSome(fallback)));
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null;
+const defaulted = <S extends Schema.Top>(schema: S, fallback: S["Type"]) =>
+  recovered(schema, fallback).pipe(
+    Schema.withDecodingDefaultType<Schema.middlewareDecoding<S, S["DecodingServices"]>>(
+      Effect.sync(() => fallback),
+    ),
+  );
 
-const asString = (value: unknown) => (typeof value === "string" ? value : "");
+const WireText = defaulted(Schema.String, "");
+
+const StageResult = Schema.Struct({ _tag: Schema.NonEmptyString, summary: WireText, proposal: WireText });
+
+const WireFileChange = defaulted(Schema.Struct({ path: WireText, kind: WireText }), { path: "", kind: "" });
+
+const ToolArgs = Schema.Struct({ command: WireText, changes: defaulted(Schema.Array(WireFileChange), []) });
+
+const ShellResult = Schema.Struct({
+  exit_code: defaulted(Schema.Finite, 0),
+  status: WireText,
+  aggregated_output: Schema.optionalKey(recovered(Schema.String, "")),
+});
+
+const decodeStageResult = Schema.decodeOption(Schema.fromJsonString(StageResult));
+const decodeToolArgs = Schema.decodeOption(Schema.fromJsonString(ToolArgs));
+const decodeShellResult = Schema.decodeOption(Schema.fromJsonString(ShellResult));
 
 const firstLine = (value: string) => value.split("\n", 1)[0] ?? "";
 
-export const stageNote = (text: string) => {
-  const value = parseJson(text.trim());
-  if (!isRecord(value)) return null;
-  if (!asString(value._tag)) return null;
-  return asString(value.summary) || asString(value.proposal) || null;
-};
+export const stageNote = (text: string) =>
+  Option.match(decodeStageResult(text.trim()), {
+    onNone: () => null,
+    onSome: (result) => result.summary || result.proposal || null,
+  });
 
 const unwrapShell = (command: string) => {
   const inner = /^\s*(?:\S*\/)?(?:sh|zsh|bash)\s+-[a-z]*c\s+(.*)$/s.exec(command)?.[1]?.trim();
@@ -58,13 +80,17 @@ const worktreePath = /\.worktrees\/[^/]+\/(.*)$/s;
 
 export const repoRelative = (path: string) => worktreePath.exec(path)?.[1] ?? path.replace(homePath, "~/");
 
-const commandFrom = (parsed: unknown, raw: string) => {
-  if (!isRecord(parsed)) return unwrapShell(raw).replace(homePath, "~/");
-  const command = asString(parsed.command);
-  return command ? unwrapShell(command).replace(homePath, "~/") : "";
-};
+const shellCommand = (command: string) => unwrapShell(command).replace(homePath, "~/");
 
-export const commandOf = (args: string) => commandFrom(parseJson(args), args);
+type DecodedToolArgs = ReturnType<typeof decodeToolArgs>;
+
+const commandFrom = (decoded: DecodedToolArgs, args: string) =>
+  Option.match(decoded, {
+    onNone: () => shellCommand(args),
+    onSome: ({ command }) => (command ? shellCommand(command) : ""),
+  });
+
+export const commandOf = (args: string) => commandFrom(decodeToolArgs(args), args);
 
 const programs = [
   { match: /^(?:rg|grep|ag|fd|find)\b/, label: "Searched", icon: RiSearchLine },
@@ -83,32 +109,35 @@ const programOf = (command: string) => {
 
 const maxOutput = 8000;
 
-const clip = (value: string) =>
+const clip = (value: string, failed: boolean) =>
   value.length > maxOutput
-    ? { output: `${value.slice(0, maxOutput)}\n…`, clippedFrom: value.length }
-    : { output: value, clippedFrom: 0 };
+    ? { output: `${value.slice(0, maxOutput)}\n…`, clippedFrom: value.length, failed }
+    : { output: value, clippedFrom: 0, failed };
 
-const shellResult = (content: string | null) => {
-  if (!content) return null;
-  const value = parseJson(content);
-  if (!isRecord(value)) return { ...clip(content), failed: false };
-  const exitCode = typeof value.exit_code === "number" ? value.exit_code : 0;
-  const failed = exitCode !== 0 || asString(value.status) === "failed";
-  const output =
-    "aggregated_output" in value
-      ? asString(value.aggregated_output)
-      : Option.getOrElse(encodePrettyJson(value), () => content);
-  return { ...clip(output), failed };
-};
+const prettyJson = (content: string) =>
+  decodeJson(content).pipe(
+    Option.flatMap(encodePrettyJson),
+    Option.getOrElse(() => content),
+  );
 
-const fileChanges = (parsed: unknown) => {
-  if (!isRecord(parsed) || !Array.isArray(parsed.changes)) return [];
-  return parsed.changes.flatMap((change) => {
-    if (!isRecord(change)) return [];
-    const path = asString(change.path);
-    return path ? [{ path, kind: asString(change.kind) || "update" }] : [];
+const shellOutput = (content: string) =>
+  Option.match(decodeShellResult(content), {
+    onNone: () => clip(content, false),
+    onSome: (result) =>
+      clip(
+        result.aggregated_output ?? prettyJson(content),
+        result.exit_code !== 0 || result.status === "failed",
+      ),
   });
-};
+
+const shellResult = (content: string | null) => (content ? shellOutput(content) : clip("", false));
+
+const fileChanges = (decoded: DecodedToolArgs) =>
+  Option.match(decoded, {
+    onNone: () => [],
+    onSome: ({ changes }) =>
+      changes.flatMap(({ path, kind }) => (path ? [{ path, kind: kind || "update" }] : [])),
+  });
 
 type FileChange = ReturnType<typeof fileChanges>[number];
 
@@ -163,7 +192,7 @@ const changeView = (
   complete: boolean,
 ): StepView => {
   const deleted = changes.every((change) => change.kind === "delete");
-  const failed = shellResult(entry.result)?.failed ?? false;
+  const { failed } = shellResult(entry.result);
   return {
     key: entry.key,
     label: deleted ? "Deleted" : "Edited",
@@ -190,21 +219,19 @@ const commandView = (
   return {
     key: entry.key,
     label: program.label,
-    target: command,
-    detail: result?.output ?? "",
+    target: command || entry.name,
+    detail: result.output,
     icon: program.icon,
-    status: commandStatus(complete, result?.failed ?? false),
-    note: result?.clippedFrom ? `Clipped from ${result.clippedFrom.toLocaleString()} characters` : null,
+    status: commandStatus(complete, result.failed),
+    note: result.clippedFrom ? `Clipped from ${result.clippedFrom.toLocaleString()} characters` : null,
   };
 };
 
 const toolView = (entry: Extract<StepEntry, { kind: "tool" }>, complete: boolean): StepView => {
-  const parsedArgs = parseJson(entry.args);
-  const changes = fileChanges(parsedArgs);
+  const decoded = decodeToolArgs(entry.args);
+  const changes = fileChanges(decoded);
   if (changes.length > 0) return changeView(entry, changes, complete);
-  const command = commandFrom(parsedArgs, entry.args);
-  if (command) return commandView(entry, command, complete);
-  return { ...commandView(entry, "", complete), label: "Ran", target: entry.name };
+  return commandView(entry, commandFrom(decoded, entry.args), complete);
 };
 
 const stepView = (entry: StepEntry, runComplete: boolean): StepView => {
@@ -241,38 +268,41 @@ export type TranscriptRowKind = TranscriptRow["kind"];
 
 export type TranscriptRowOf<Kind extends TranscriptRowKind> = Extract<TranscriptRow, { kind: Kind }>;
 
-const groupEntries = (entries: Iterable<TranscriptEntry>) =>
-  Array.from(entries).reduce<TranscriptEntry[][]>((groups, entry) => {
-    const group = groups.at(-1);
-    if (isStep(entry) && group?.every(isStep)) group.push(entry);
-    else groups.push([entry]);
-    return groups;
-  }, []);
+type EntryGroup = NonEmptyArray<TranscriptEntry>;
 
-const noteRow = (entry: Extract<TranscriptEntry, { kind: "text" }>): TranscriptRow | null => {
-  const note = stageNote(entry.text);
-  if (note) return { kind: "note", key: entry.key, text: note };
-  if (entry.text.trimStart().startsWith("{")) return null;
-  return { kind: "note", key: entry.key, text: entry.text };
+const appendEntry = (groups: EntryGroup[], entry: TranscriptEntry) => {
+  const group = groups.at(-1);
+  if (isStep(entry) && group?.every(isStep)) group.push(entry);
+  else groups.push([entry]);
+  return groups;
 };
 
-const toRow = (group: readonly TranscriptEntry[], runComplete: boolean): TranscriptRow | null => {
+const groupEntries = (entries: Iterable<TranscriptEntry>) =>
+  Array.from(entries).reduce<EntryGroup[]>(appendEntry, []);
+
+const noteRow = (entry: Extract<TranscriptEntry, { kind: "text" }>): Option.Option<TranscriptRow> => {
+  const note = stageNote(entry.text);
+  if (note) return Option.some({ kind: "note", key: entry.key, text: note });
+  if (entry.text.trimStart().startsWith("{")) return Option.none();
+  return Option.some({ kind: "note", key: entry.key, text: entry.text });
+};
+
+const toRow = (group: EntryGroup, runComplete: boolean): Option.Option<TranscriptRow> => {
   const [first] = group;
-  if (!first) return null;
-  if (isAlertEntry(first)) return first;
-  if (first.kind === "subagent") return settledCard(first, runComplete);
+  if (isAlertEntry(first)) return Option.some(first);
+  if (first.kind === "subagent") return Option.some(settledCard(first, runComplete));
   if (first.kind === "text") return noteRow(first);
   const steps = group.filter(isStep);
-  return {
+  return Option.some({
     kind: "work",
     key: first.key,
     steps: steps.map((entry) => stepView(entry, runComplete)),
     foldNoun: steps.every((entry) => entry.kind === "tool") ? "tool call" : "step",
-  };
+  });
 };
 
 export const transcriptRows = (entries: Iterable<TranscriptEntry>, runComplete: boolean) =>
-  groupEntries(entries).flatMap((group) => toRow(group, runComplete) ?? []);
+  groupEntries(entries).flatMap((group) => Option.toArray(toRow(group, runComplete)));
 
 const terminalLine: Partial<Record<RunStatus, string>> = {
   succeeded: "Run finished.",
@@ -296,7 +326,9 @@ const workLine = (steps: readonly StepView[]) => {
     : `Ran ${clipTarget(latest.target)}`;
 };
 
-const rowLine: { readonly [Kind in TranscriptRowKind]: (row: TranscriptRowOf<Kind>) => string } = {
+type RowLines = { readonly [Kind in TranscriptRowKind]: (row: TranscriptRowOf<Kind>) => string };
+
+const rowLine: RowLines = {
   work: (row) => workLine(row.steps),
   note: (row) => firstLine(row.text),
   warning: (row) => row.message,
