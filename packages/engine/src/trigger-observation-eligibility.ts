@@ -95,13 +95,15 @@ const withConditionMatches = (
   return [...kept, ...conditionMatches.filter((match) => !keptKeys.has(admissionKey(match)))];
 };
 
+const failedHoldOf = (view: CoordinationView) => (admission: TriggerAdmission) => {
+  const failedAtMillis = view.failedAttemptAtMillis(heldOperationOf(admission));
+  return failedAtMillis === null ? [] : [{ admission, failedAtMillis }];
+};
+
 const followUpOf = (pending: ReadonlyArray<TriggerAdmission>, view: CoordinationView) => {
   const held = pending
     .filter(({ event }) => WorkItemRef.isAnyOf(["PullRequest"])(event.key))
-    .flatMap((admission) => {
-      const failedAtMillis = view.failedAttemptAtMillis(heldOperationOf(admission));
-      return failedAtMillis === null ? [] : [{ admission, failedAtMillis }];
-    });
+    .flatMap(failedHoldOf(view));
   const handBack = held.some(({ admission, failedAtMillis }) => admission.event.atMillis > failedAtMillis);
   const superseded = held
     .map(({ admission }) => admission)
@@ -208,6 +210,33 @@ const readyOf = (verdicts: ReadonlyArray<Verdict>) =>
     .filter(Verdict.$is("Ready"))
     .toSorted(queuedAdmissionOrder)
     .map(({ admission }) => admission);
+
+const liveRejectionsOf = (current: ReadonlyMap<string, string>, live: ReadonlySet<string>) =>
+  new Map([...current].filter(([key]) => live.has(key)));
+
+const waitingItemOf = (admission: TriggerAdmission, reason: string) => {
+  const entry = queueEntryOf(admission);
+  return { ...entry, reason } satisfies WaitingItem;
+};
+
+const queueOf = (verdicts: ReadonlyArray<Verdict>, rejected: ReadonlyMap<string, string>) => {
+  const ready = readyOf(verdicts);
+  const reasonOf = (admission: TriggerAdmission) => rejected.get(admissionKey(admission));
+  const heldOf = (admission: TriggerAdmission) =>
+    Option.match(Option.fromUndefinedOr(reasonOf(admission)), {
+      onNone: () => [],
+      onSome: (reason) => [waitingItemOf(admission, reason)],
+    });
+  return {
+    queued: ready.filter((admission) => reasonOf(admission) === undefined).map(queuedItemOf),
+    waiting: [
+      ...verdicts
+        .filter(Verdict.$is("Waiting"))
+        .map(({ admission, reason }) => waitingItemOf(admission, reason)),
+      ...ready.flatMap(heldOf),
+    ],
+  };
+};
 
 export const makeDecisionQueue = Effect.gen(function* () {
   const queued = yield* Ref.make<ReadonlyMap<WorkItemKey, number | null>>(new Map());
@@ -364,41 +393,40 @@ export const make = <E>(options: {
       if (retryAtMillis !== null) yield* decideAfter(item, Duration.millis(retryAtMillis - nowMillis));
     });
 
+    const decideLater = (items: ReadonlyArray<WorkItemKey>, cause: Cause.Cause<unknown>) =>
+      Effect.logWarning("Trigger observation did not decide a Work item; it decides it again later", {
+        cause,
+      }).pipe(
+        Effect.andThen(() =>
+          Effect.forEach(items, (item) => decideAfter(item, providerPollInterval), {
+            concurrency: 1,
+            discard: true,
+          }),
+        ),
+      );
+
     const decideLaterOnFailure =
       (items: ReadonlyArray<WorkItemKey>) =>
       <A, E2, R>(effect: Effect.Effect<A, E2, R>) =>
         effect.pipe(
           Effect.catchCause((cause) =>
-            Cause.hasInterruptsOnly(cause)
-              ? Effect.interrupt
-              : Effect.logWarning(
-                  "Trigger observation did not decide a Work item; it decides it again later",
-                  {
-                    cause,
-                  },
-                ).pipe(
-                  Effect.andThen(
-                    Effect.forEach(items, (item) => decideAfter(item, providerPollInterval), {
-                      concurrency: 1,
-                      discard: true,
-                    }),
-                  ),
-                ),
+            Cause.hasInterruptsOnly(cause) ? Effect.interrupt : decideLater(items, cause),
           ),
         );
+
+    const decideEntry = (
+      [item, changedAtMillis]: readonly [WorkItemKey, number | null],
+      current: PendingWork,
+    ) =>
+      decide(item, changedAtMillis, current).pipe(
+        decideLaterOnFailure([item]),
+        Effect.annotateLogs({ item }),
+      );
 
     const decideBatch = (batch: ReadonlyMap<WorkItemKey, number | null>) =>
       readPending().pipe(
         Effect.flatMap((current) =>
-          Effect.forEach(
-            batch,
-            ([item, changedAtMillis]) =>
-              decide(item, changedAtMillis, current).pipe(
-                decideLaterOnFailure([item]),
-                Effect.annotateLogs({ item }),
-              ),
-            { concurrency: 1, discard: true },
-          ),
+          Effect.forEach(batch, (entry) => decideEntry(entry, current), { concurrency: 1, discard: true }),
         ),
         decideLaterOnFailure([...batch.keys()]),
       );
@@ -406,7 +434,7 @@ export const make = <E>(options: {
     const decideQueued = (): Effect.Effect<void> =>
       decisions.take.pipe(
         Effect.flatMap((batch) =>
-          batch.size === 0 ? Effect.void : decideBatch(batch).pipe(Effect.andThen(decideQueued)),
+          batch.size === 0 ? Effect.void : Effect.andThen(decideBatch(batch), decideQueued),
         ),
       );
 
@@ -453,10 +481,7 @@ export const make = <E>(options: {
     });
 
     const keepLiveRejections = (ready: ReadonlyArray<TriggerAdmission>) =>
-      Ref.update(rejections, (current) => {
-        const live = new Set(ready.map(admissionKey));
-        return new Map([...current].filter(([key]) => live.has(key)));
-      });
+      Ref.update(rejections, (current) => liveRejectionsOf(current, new Set(ready.map(admissionKey))));
 
     return {
       eligible: verdictsNow().pipe(
@@ -464,27 +489,7 @@ export const make = <E>(options: {
         Effect.tap(keepLiveRejections),
         Effect.catchCause(() => Effect.succeed([])),
       ),
-      queue: verdictsNow().pipe(
-        Effect.zipWith(Ref.get(rejections), (verdicts, rejected) => {
-          const ready = readyOf(verdicts);
-          const reasonOf = (admission: TriggerAdmission) => rejected.get(admissionKey(admission));
-          const held = ready.flatMap((admission) => {
-            const reason = reasonOf(admission);
-            return reason === undefined ? [] : [{ ...queueEntryOf(admission), reason } satisfies WaitingItem];
-          });
-          return {
-            queued: ready.filter((admission) => reasonOf(admission) === undefined).map(queuedItemOf),
-            waiting: [
-              ...verdicts
-                .filter(Verdict.$is("Waiting"))
-                .map(
-                  ({ admission, reason }) => ({ ...queueEntryOf(admission), reason }) satisfies WaitingItem,
-                ),
-              ...held,
-            ],
-          };
-        }),
-      ),
+      queue: verdictsNow().pipe(Effect.zipWith(Ref.get(rejections), queueOf)),
       recordRejection: (admission: TriggerAdmission, reason: string) =>
         Ref.update(rejections, (current) => new Map(current).set(admissionKey(admission), reason)),
       clearRejection: (admission: TriggerAdmission) =>

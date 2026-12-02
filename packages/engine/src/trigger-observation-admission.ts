@@ -45,8 +45,10 @@ export const queueEntryOf = (admission: TriggerAdmission) => ({
   operation: admission.subscription.operation,
 });
 
-export const queuedItemOf = (admission: TriggerAdmission, index: number) =>
-  ({ place: index + 1, ...queueEntryOf(admission) }) satisfies QueuedItem;
+export const queuedItemOf = (admission: TriggerAdmission, index: number) => {
+  const entry = queueEntryOf(admission);
+  return { place: index + 1, ...entry } satisfies QueuedItem;
+};
 
 export const subscriptionKey = ({ workflow, trigger }: TriggerSubscription) => `${workflow}:${trigger}`;
 export const admissionKey = (admission: TriggerAdmission) =>
@@ -56,18 +58,23 @@ export const sameRevision = (left: TriggerAdmission, right: TriggerAdmission) =>
 export const admissionIsOlder = (candidate: TriggerAdmission, current: TriggerAdmission) =>
   candidate.event.atMillis < current.event.atMillis ||
   (candidate.event.atMillis === current.event.atMillis && candidate.event.revision < current.event.revision);
+const withOldestRevision = (oldest: Map<string, TriggerAdmission>, admission: TriggerAdmission) => {
+  const item = keyOf(admission.event.key);
+  const current = oldest.get(item);
+  return current === undefined || admissionIsOlder(admission, current)
+    ? new Map(oldest).set(item, admission)
+    : oldest;
+};
+const isOldestRevision = (
+  oldestByItem: ReadonlyMap<string, TriggerAdmission>,
+  admission: TriggerAdmission,
+) => {
+  const oldest = oldestByItem.get(keyOf(admission.event.key));
+  return oldest !== undefined && sameRevision(admission, oldest);
+};
 export const oldestRevisionAdmissions = (admissions: ReadonlyArray<TriggerAdmission>) => {
-  const oldestByItem = admissions.reduce((oldest, admission) => {
-    const item = keyOf(admission.event.key);
-    const current = oldest.get(item);
-    return current === undefined || admissionIsOlder(admission, current)
-      ? new Map(oldest).set(item, admission)
-      : oldest;
-  }, new Map<string, TriggerAdmission>());
-  return admissions.filter((admission) => {
-    const oldest = oldestByItem.get(keyOf(admission.event.key));
-    return oldest !== undefined && sameRevision(admission, oldest);
-  });
+  const oldestByItem = admissions.reduce(withOldestRevision, new Map<string, TriggerAdmission>());
+  return admissions.filter((admission) => isOldestRevision(oldestByItem, admission));
 };
 
 interface QueuedAdmission {

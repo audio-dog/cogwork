@@ -38,13 +38,22 @@ const assigneeAllowlistsOf = ({ workspaces }: RegistryState) =>
     encodeJson(workspaces.map(({ config }) => [config.id, config.issueTracker.assigneeAllowlist ?? null])),
   );
 
-const waitForRetry = (failure: SourceFailure) => {
+const waitForRetry = (failure: SourceFailure, connectionsChanged: Effect.Effect<void>) => {
   const retryRules = [
-    { matches: failure.reason === "connection-not-ready", wait: Effect.never },
+    { matches: failure.reason === "connection-not-ready", wait: connectionsChanged },
     { matches: failure.retryAfterMillis === null, wait: Effect.sleep(providerPollInterval) },
   ];
   return retryRules.find(({ matches }) => matches)?.wait ?? Effect.sleep(failure.retryAfterMillis ?? 0);
 };
+
+const withoutFingerprint =
+  (source: TriggerSource["id"], fingerprint: string) =>
+  (current: ReadonlyMap<TriggerSource["id"], string>) => {
+    if (current.get(source) !== fingerprint) return current;
+    const next = new Map(current);
+    next.delete(source);
+    return next;
+  };
 
 export const make = (
   sources: ReadonlyArray<TriggerSource>,
@@ -74,41 +83,46 @@ export const make = (
     const reportHealthOf = (source: TriggerSource) => (message: string | null) =>
       setHealth(source.id, "observing", message);
 
+    const connectionsChanged = bus.events.pipe(
+      Stream.filter(DaemonEvent.guards.ConnectionsChanged),
+      Stream.take(1),
+      Stream.runDrain,
+    );
+
+    const admitReport =
+      (source: TriggerSource, subscriptions: ReadonlyArray<TriggerSubscription>) =>
+      (report: Stream.Success<ReturnType<TriggerSource["observe"]>>) =>
+        decodeReport(report).pipe(
+          Effect.matchEffect({
+            onFailure: (error) =>
+              Effect.logWarning("Condition state or Trigger event does not decode; skipping it", {
+                source: source.id,
+                item: keyOf(report.key),
+                message: error.message,
+              }),
+            onSuccess: (decoded) => admit(source, subscriptions, decoded),
+          }),
+        );
+
+    const failAndWait = (source: TriggerSource, error: SourceFailure) =>
+      setHealth(source.id, "failed", error.message).pipe(
+        Effect.andThen(() => waitForRetry(error, connectionsChanged)),
+      );
+
     const observe = (
       source: TriggerSource,
       subscriptions: ReadonlyArray<TriggerSubscription>,
       fingerprint: string,
     ) =>
       source.observe(subscriptions, sweepReadPort, reportHealthOf(source)).pipe(
-        Stream.runForEach((report) =>
-          decodeReport(report).pipe(
-            Effect.matchEffect({
-              onFailure: (error) =>
-                Effect.logWarning("Condition state or Trigger event does not decode; skipping it", {
-                  source: source.id,
-                  item: keyOf(report.key),
-                  message: error.message,
-                }),
-              onSuccess: (decoded) => admit(source, subscriptions, decoded),
-            }),
-          ),
-        ),
-        Effect.catchTag("SourceFailure", (error: SourceFailure) =>
-          setHealth(source.id, "failed", error.message).pipe(Effect.andThen(waitForRetry(error))),
-        ),
+        Stream.runForEach(admitReport(source, subscriptions)),
+        Effect.catchTag("SourceFailure", (error: SourceFailure) => failAndWait(source, error)),
         Effect.catchCause((cause) =>
           EffectCause.hasInterruptsOnly(cause)
             ? Effect.void
             : setHealth(source.id, "failed", EffectCause.pretty(cause)),
         ),
-        Effect.ensuring(
-          Ref.update(fingerprints, (current) => {
-            if (current.get(source.id) !== fingerprint) return current;
-            const next = new Map(current);
-            next.delete(source.id);
-            return next;
-          }),
-        ),
+        Effect.ensuring(Ref.update(fingerprints, withoutFingerprint(source.id, fingerprint))),
       );
 
     const syncSource = Effect.fn("TriggerObservation.syncSource")(function* (
@@ -162,40 +176,25 @@ export const make = (
       DaemonEvent.guards.WorkflowChanged(event) || DaemonEvent.guards.WorkflowDeleted(event);
     const subscriptionsChanged = (event: DaemonEvent) =>
       workflowChanged(event) || DaemonEvent.guards.ConnectionsChanged(event);
-    function resetFailedSources() {
-      return Ref.get(health).pipe(
-        Effect.map((current) => [...current.values()].filter(({ status }) => status === "failed")),
-        Effect.flatMap((failed) => {
-          const failedIds = new Set(failed.map(({ source }) => source));
-          return Effect.forEach(failed, ({ source }) => FiberMap.remove(fibers, source), {
-            concurrency: 1,
-            discard: true,
-          }).pipe(
-            Effect.andThen(
-              Ref.update(
-                fingerprints,
-                (current) => new Map([...current].filter(([source]) => !failedIds.has(source))),
-              ),
-            ),
-          );
-        }),
+    const resetFailedSources = Effect.fn("TriggerObservation.resetFailedSources")(function* () {
+      const failed = [...(yield* Ref.get(health)).values()].filter(({ status }) => status === "failed");
+      const failedIds = new Set(failed.map(({ source }) => source));
+      yield* Effect.forEach(failed, ({ source }) => FiberMap.remove(fibers, source), {
+        concurrency: 1,
+        discard: true,
+      });
+      yield* Ref.update(
+        fingerprints,
+        (current) => new Map([...current].filter(([source]) => !failedIds.has(source))),
       );
-    }
-    yield* Effect.forkScoped(
-      Effect.all(
-        [
-          refresh().pipe(Effect.repeat(Schedule.spaced("5 seconds"))),
-          bus.events.pipe(
-            Stream.filter(subscriptionsChanged),
-            Stream.runForEach((event) =>
-              (DaemonEvent.guards.ConnectionsChanged(event) ? resetFailedSources() : Effect.void).pipe(
-                Effect.andThen(refresh),
-              ),
-            ),
-          ),
-        ],
-        { concurrency: "unbounded", discard: true },
-      ),
+    });
+    const resetWhenConnectionsChanged = (event: DaemonEvent) =>
+      DaemonEvent.guards.ConnectionsChanged(event) ? resetFailedSources() : Effect.void;
+    yield* refresh().pipe(Effect.repeat(Schedule.spaced("5 seconds")), Effect.forkScoped);
+    yield* bus.events.pipe(
+      Stream.filter(subscriptionsChanged),
+      Stream.runForEach((event) => Effect.andThen(resetWhenConnectionsChanged(event), refresh)),
+      Effect.forkScoped,
     );
 
     return { health, refresh };
