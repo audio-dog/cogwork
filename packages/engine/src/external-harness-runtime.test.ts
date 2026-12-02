@@ -9,8 +9,10 @@ import {
 import { assert, describe, it } from "@effect/vitest";
 import { EventType, type StreamChunk, type TextOptions, toolDefinition } from "@tanstack/ai";
 import { createSecrets, getSandbox, getWorkspaceProjection } from "@tanstack/ai-sandbox";
+import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Stream from "effect/Stream";
 import * as Struct from "effect/Struct";
@@ -286,11 +288,9 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
       "gives each Run its own writable cache directory, ignores the host's, and removes it when the Run ends or fails",
       () =>
         Effect.acquireUseRelease(
-          Effect.sync(() => {
-            const host = Reflect.get(process.env, "XDG_CACHE_HOME");
-            Reflect.set(process.env, "XDG_CACHE_HOME", "/host/cache");
-            return host;
-          }),
+          Config.option(Config.String("XDG_CACHE_HOME")).pipe(
+            Effect.tap(() => Effect.sync(() => Reflect.set(process.env, "XDG_CACHE_HOME", "/host/cache"))),
+          ),
           () =>
             Effect.gen(function* () {
               const fs = yield* FileSystem.FileSystem;
@@ -332,9 +332,10 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
             }),
           (host) =>
             Effect.sync(() =>
-              host === undefined
-                ? Reflect.deleteProperty(process.env, "XDG_CACHE_HOME")
-                : Reflect.set(process.env, "XDG_CACHE_HOME", host),
+              Option.match(host, {
+                onNone: () => Reflect.deleteProperty(process.env, "XDG_CACHE_HOME"),
+                onSome: (value) => Reflect.set(process.env, "XDG_CACHE_HOME", value),
+              }),
             ),
         ),
     );
@@ -403,7 +404,7 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
           .pipe(Stream.runDrain);
 
         const catalog = (probe.chatOptions[0]?.systemPrompts ?? [])
-          .map((prompt) => (typeof prompt === "string" ? prompt : prompt.content))
+          .map((prompt) => (Predicate.isString(prompt) ? prompt : prompt.content))
           .join("\n");
         assert.include(catalog, "Cut a release.");
         assert.notInclude(catalog, "release-notes");

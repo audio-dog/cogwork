@@ -14,6 +14,7 @@ import * as Effect from "effect/Effect";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
+import type * as SqlConnection from "effect/sql/SqlConnection";
 
 import { ControlStore } from "./control-store";
 import { CoordinationError, type CoordinationLedger, coordinationFromAuthority } from "./coordination";
@@ -122,9 +123,9 @@ const makeControlStoreAuthority = () =>
       );
 
     const decodeClaimEvent = Effect.fn("ControlStoreCoordination.decodeClaimEvent")(function* (
-      unknown: Record<string, unknown>,
+      row: SqlConnection.Row,
     ) {
-      const event = yield* decoded("Claim event", Schema.decodeUnknownResult(StoredClaimEvent)(unknown));
+      const event = yield* decoded("Claim event", Schema.decodeUnknownResult(StoredClaimEvent)(row));
       if (event === null) return null;
       if (event.action === "release") return { event, claim: null } satisfies DecodedClaimEvent;
       const claim = yield* decodeClaim(event);
@@ -132,7 +133,7 @@ const makeControlStoreAuthority = () =>
     });
 
     const claimEvents = Effect.fn("ControlStoreCoordination.claimEvents")(function* (workItem: string) {
-      const rows = yield* sql<Record<string, unknown>>`
+      const rows = yield* sql`
       SELECT sequence, action, by, claimed_at_millis AS claimedAtMillis,
         workflow, operation, lineage_root AS lineageRoot,
         lineage_parent AS lineageParent, lineage_hop AS lineageHop
@@ -158,7 +159,7 @@ const makeControlStoreAuthority = () =>
     });
 
     const readAttempts = Effect.fn("ControlStoreCoordination.readAttempts")(function* (workItem: string) {
-      const rows = yield* sql<Record<string, unknown>>`
+      const rows = yield* sql`
       SELECT workflow, operation, outcome, at_millis AS atMillis,
         lineage_root AS lineageRoot, lineage_parent AS lineageParent, lineage_hop AS lineageHop
       FROM coordination_attempts
@@ -188,7 +189,7 @@ const makeControlStoreAuthority = () =>
     });
 
     const readHandbacks = Effect.fn("ControlStoreCoordination.readHandbacks")(function* (workItem: string) {
-      const rows = yield* sql<Record<string, unknown>>`
+      const rows = yield* sql`
       SELECT by, at_millis AS atMillis, note
       FROM coordination_handbacks
       WHERE work_item = ${workItem}
@@ -209,7 +210,7 @@ const makeControlStoreAuthority = () =>
     });
 
     const readParks = Effect.fn("ControlStoreCoordination.readParks")(function* (workItem: string) {
-      const rows = yield* sql<Record<string, unknown>>`
+      const rows = yield* sql`
       SELECT reason, workflow, operation, at_millis AS atMillis
       FROM coordination_parks
       WHERE work_item = ${workItem}
@@ -242,7 +243,7 @@ const makeControlStoreAuthority = () =>
     });
 
     const readProcessed = Effect.fn("ControlStoreCoordination.readProcessed")(function* (workItem: string) {
-      const rows = yield* sql<Record<string, unknown>>`
+      const rows = yield* sql`
       SELECT admission.workflow AS workflow, revision.revision AS revision
       FROM trigger_admissions AS admission
       JOIN coordination_source_revisions AS revision
@@ -258,7 +259,7 @@ const makeControlStoreAuthority = () =>
     });
 
     const readRevision = Effect.fn("ControlStoreCoordination.readRevision")(function* (workItem: string) {
-      const [unknown] = yield* sql<Record<string, unknown>>`
+      const [unknown] = yield* sql`
       SELECT revision AS observed
       FROM coordination_source_revisions
       WHERE work_item = ${workItem}

@@ -39,8 +39,8 @@ const inputError = (message: string, cause: unknown) =>
 
 const decodeInput =
   <A, I>(schema: Schema.Codec<A, I>) =>
-  (input: unknown) =>
-    Schema.decodeUnknownEffect(schema)(input).pipe(
+  (input: I) =>
+    Schema.decodeEffect(schema)(input).pipe(
       Effect.mapError((error) => inputError(`Invalid hand-back input: ${error.message}`, error)),
     );
 
@@ -52,8 +52,8 @@ export const makeHandBackRequest = Effect.fn("handBack.makeRequest")(function* (
   const item = yield* Effect.fromResult(parseWorkItemReference(workspace, options.item)).pipe(
     Effect.mapError((message) => inputError(terminalLine(message), message)),
   );
-  const note = options.note === undefined ? undefined : yield* decodeNote(options.note);
-  return { item, ...(note ? { note } : {}) };
+  if (options.note === undefined) return { item };
+  return { item, note: yield* decodeNote(options.note) };
 });
 
 export const handBackError = (error: WorkflowTouchpointFailure | RpcClientError) => {

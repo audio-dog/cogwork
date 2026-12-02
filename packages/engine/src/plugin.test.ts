@@ -3,6 +3,7 @@ import {
   ContributionSettingUpdate,
   DeclaredVersion,
   localOwnerId,
+  PluginOverview,
   PrivateWorkspaceOverlayScope,
   SettingsProfileScope,
 } from "@cogwork/contracts";
@@ -14,6 +15,7 @@ import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Predicate from "effect/Predicate";
+import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
 import { ControlStore } from "./control-store";
@@ -370,6 +372,16 @@ layer(NodeServices.layer)((it) => {
         contributions.map((contribution) => contribution.kind),
         ["mcp-server", "rules"],
       );
+    }).pipe(Effect.provide(fixtureLayer(unavailableConnectionStoreLayer))),
+  );
+
+  it.effect("encodes the overview of a Plugin whose MCP server has no Connection", () =>
+    Effect.gen(function* () {
+      const { overview } = yield* (yield* PluginManager).install("linear", localOwnerId);
+
+      const encoded = yield* Effect.result(Schema.encodeEffect(PluginOverview)(overview));
+
+      assert.isTrue(Result.isSuccess(encoded), String(encoded));
     }).pipe(Effect.provide(fixtureLayer(unavailableConnectionStoreLayer))),
   );
 
