@@ -21,7 +21,7 @@ The ownership boundary for an opaque Claude session handle. Resume is allowed on
 _Avoid_: Transcript replay, cross-worktree resume
 
 **MCP config projection**:
-The Run's MCP servers travel through Claude's inline `--mcp-config` argument. The JSON holds only URLs and `${...}` environment references, so no generated MCP file can enter the driven checkout. The shared runtime resolves each bearer token onto the live Sandbox environment. Claude loads only these servers: `--strict-mcp-config` drops every other MCP configuration, and `ENABLE_CLAUDEAI_MCP_SERVERS=false` drops the person's claude.ai connectors. A repository's own `.mcp.json` is untouched, and Claude does not load it.
+The Run's MCP servers travel through Claude's inline `--mcp-config` argument. The JSON holds only URLs and `${...}` environment references, so no generated MCP file can enter the driven checkout. The shared runtime resolves each bearer token onto the live Sandbox environment. Claude loads only these servers: `--strict-mcp-config` drops every other MCP configuration, and `ENABLE_CLAUDEAI_MCP_SERVERS=false` drops the person's claude.ai connectors. A repository's own `.mcp.json` stays untouched.
 _Avoid_: `.mcp.json` (that name belongs to the repository), credential file, adapter patch
 
 **Native Sandbox policy**:
