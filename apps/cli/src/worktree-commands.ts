@@ -46,6 +46,9 @@ const findWorkspace = Effect.fn("worktree.findWorkspace")(function* (id: string)
   return workspace;
 });
 
+const worktreeCommandLayer = (controlStore: string) =>
+  Layer.mergeAll(worktreeManagerLayer, Registry.readOnlyLayerAt(controlStore).pipe(Layer.provide(gitLayer)));
+
 const runWorktree = <E>(
   options: { readonly controlStore: string; readonly workspace: string },
   use: (
@@ -58,12 +61,7 @@ const runWorktree = <E>(
     const manager = yield* Worktree.WorktreeManager;
     yield* use(workspace, manager);
   }).pipe(
-    Effect.provide(
-      Layer.mergeAll(
-        worktreeManagerLayer,
-        Registry.readOnlyLayerAt(options.controlStore).pipe(Layer.provide(gitLayer)),
-      ),
-    ),
+    Effect.provide(worktreeCommandLayer(options.controlStore)),
     Effect.tapError((error) => Console.error(error instanceof Error ? error.message : String(error))),
   );
 

@@ -19,11 +19,11 @@ export const controlStoreFlag = Flag.String("control-store").pipe(
   Flag.withDefault(defaultControlStorePath),
 );
 
-const isUnavailableDaemonError = (error: unknown) =>
+const isUnavailableDaemonError = <E>(error: E) =>
   Schema.is(SocketOpenError)(error) ||
   (Schema.is(RpcClientError)(error) && Schema.is(SocketOpenError)(error.reason));
 
-const isDaemonTransportError = (error: unknown) =>
+const isDaemonTransportError = <E>(error: E) =>
   Schema.is(SocketErrorReason)(error) ||
   (Schema.is(RpcClientError)(error) && Schema.is(SocketErrorReason)(error.reason));
 
@@ -33,7 +33,7 @@ export const daemonOrStore = <A, E, R, E2, R2>(
 ): Effect.Effect<A, E | E2 | RpcClientError, R | R2> =>
   Effect.catchIf(daemon, isUnavailableDaemonError, () => store);
 
-export const reportDaemonTransportError = (socketPath: string, error: unknown) =>
+export const reportDaemonTransportError = <E>(socketPath: string, error: E) =>
   isDaemonTransportError(error)
     ? Console.error(`Could not reach cogwork daemon at ${socketPath}: ${String(error)}`)
     : Effect.void;

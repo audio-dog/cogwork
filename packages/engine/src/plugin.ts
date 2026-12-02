@@ -58,9 +58,9 @@ export class PluginManager extends Context.Service<PluginManager, PluginManagerS
   "@cogwork/engine/plugin/PluginManager",
 ) {}
 
-const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
+const messageOf = (error: Error | string) => (Predicate.isString(error) ? error : error.message);
 
-const failure = (operation: string, pluginId: string | null, file: string | null, error: unknown) =>
+const failure = (operation: string, pluginId: string | null, file: string | null, error: Error | string) =>
   new PluginFailure({ operation, pluginId, file, message: messageOf(error) });
 
 const isWithin = (path: Path.Path, boundary: string, target: string) => {
@@ -209,11 +209,10 @@ export const make = Effect.fn("PluginManager.make")(function* (config: PluginMan
             return loadedContribution(manifest.pluginId, pointer, canonicalFile);
           }
           const loaded = yield* loadMcpServer(manifest.pluginId, canonicalFile);
-          const mcpServer = {
-            ...loaded,
-            credentialAvailable,
-            ...(connectionId ? { connectionId } : {}),
-          };
+          const mcpServer =
+            connectionId === undefined
+              ? { ...loaded, credentialAvailable }
+              : { ...loaded, credentialAvailable, connectionId };
           return loadedContribution(manifest.pluginId, pointer, canonicalFile, mcpServer);
         }).pipe(
           Effect.match({

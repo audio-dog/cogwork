@@ -1,3 +1,4 @@
+import { WorkspaceId } from "@cogwork/contracts";
 import type { ReactNode } from "react";
 
 import { Configuration } from "../components/configuration-provider";
@@ -10,14 +11,11 @@ import {
   LoadState,
   McpReadiness,
   type Workspace,
-  type WorkspaceId,
 } from "../features/configuration-model";
 
-const id = (value: string) => value as WorkspaceId;
-
-export const cogworkWorkspaceId = id("ws_01H8Z3");
-const reviewWorkspaceId = id("ws_01H8Z9");
-export const clankerWorkspaceId = id("ws_01H9A2");
+export const cogworkWorkspaceId = WorkspaceId.make("ws_01H8Z3");
+const reviewWorkspaceId = WorkspaceId.make("ws_01H8Z9");
+export const clankerWorkspaceId = WorkspaceId.make("ws_01H9A2");
 
 const workspaces: readonly Workspace[] = [
   {
