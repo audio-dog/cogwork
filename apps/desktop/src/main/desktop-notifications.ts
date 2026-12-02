@@ -1,4 +1,4 @@
-import { Data, Effect, Predicate } from "effect";
+import { Data, Effect, Option, Predicate } from "effect";
 import type { Event } from "electron";
 
 import {
@@ -65,12 +65,12 @@ const normalizedRequests = (requests: readonly DesktopNotificationRequest[]) => 
 
 export const attentionFocusFromUrl = (value: string) => {
   const url = URL.parse(value);
-  if (url?.protocol !== "cogwork:") return null;
-  if (url.hostname !== "attention" || (url.pathname !== "" && url.pathname !== "/")) return null;
-  if (url.username || url.password || url.port || url.hash) return null;
-  if ([...url.searchParams.keys()].length !== 1 || !url.searchParams.has("focus")) return null;
+  if (url?.protocol !== "cogwork:") return Option.none();
+  if (url.hostname !== "attention" || (url.pathname !== "" && url.pathname !== "/")) return Option.none();
+  if (url.username || url.password || url.port || url.hash) return Option.none();
+  if ([...url.searchParams.keys()].length !== 1 || !url.searchParams.has("focus")) return Option.none();
   const focus = url.searchParams.get("focus") ?? "";
-  return validId(focus) ? focus : null;
+  return validId(focus) ? Option.some(focus) : Option.none();
 };
 
 export const notificationIdFromActivation = (value: string) => new URLSearchParams(value).get("tag") ?? value;
@@ -135,23 +135,21 @@ export const createDesktopNotifications = Effect.fn("DesktopNotifications.make")
     return status;
   };
 
-  const enable = yield* Effect.cached(
-    Effect.gen(function* () {
-      state.enabled = true;
-      if (!deps.isSupported()) return fail("OS notifications are not supported on this system");
-      state.supported = true;
-      return yield* Effect.tryPromise({
-        try: () => {
-          deps.registerActivation(requestNavigation);
-          return deps.getHistory();
-        },
-        catch: errorMessage,
-      }).pipe(
-        Effect.flatMap((history) => Effect.try({ try: () => restoreHistory(history), catch: errorMessage })),
-        Effect.catch((message) => Effect.sync(() => fail(message))),
-      );
-    }),
-  );
+  const enable = yield* Effect.gen(function* () {
+    state.enabled = true;
+    if (!deps.isSupported()) return fail("OS notifications are not supported on this system");
+    state.supported = true;
+    return yield* Effect.tryPromise({
+      try: () => {
+        deps.registerActivation(requestNavigation);
+        return deps.getHistory();
+      },
+      catch: errorMessage,
+    }).pipe(
+      Effect.flatMap((history) => Effect.try({ try: () => restoreHistory(history), catch: errorMessage })),
+      Effect.match({ onFailure: fail, onSuccess: (status) => status }),
+    );
+  }).pipe(Effect.cached);
 
   const sync = Effect.fn("DesktopNotifications.sync")(function* (
     requests: readonly DesktopNotificationRequest[],
@@ -186,8 +184,10 @@ export const createDesktopNotifications = Effect.fn("DesktopNotifications.make")
   const openUrl = (url: string) => {
     deps.showWindow();
     const focus = attentionFocusFromUrl(url);
-    if (!focus) return;
-    state.pendingCandidates = [...state.pendingCandidates, focus].slice(-desktopNotificationLimits.requests);
+    if (Option.isNone(focus)) return;
+    state.pendingCandidates = [...state.pendingCandidates, focus.value].slice(
+      -desktopNotificationLimits.requests,
+    );
     flushNavigation();
   };
 

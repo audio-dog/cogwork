@@ -32,17 +32,17 @@ const collectOutput = (stream: Stream.Stream<Uint8Array, PlatformError.PlatformE
   Stream.runFoldEffect(
     stream,
     () => Buffer.alloc(0),
-    (output, chunk) => {
-      if (output.length + chunk.length > outputLimit) return Effect.fail("probe output exceeds 64 KiB");
-      return Effect.succeed(Buffer.concat([output, chunk]));
-    },
+    (output, chunk) =>
+      output.length + chunk.length > outputLimit
+        ? Effect.fail("probe output exceeds 64 KiB")
+        : Effect.succeed(Buffer.concat([output, chunk])),
   ).pipe(Effect.map((output) => output.toString("utf8")));
 
 const capture = (command: ChildProcess.StandardCommand) =>
   Effect.gen(function* () {
     const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-    return yield* Effect.scoped(
-      Effect.flatMap(spawner.spawn(command), (handle) =>
+    return yield* spawner.spawn(command).pipe(
+      Effect.flatMap((handle) =>
         Effect.all(
           {
             stdout: collectOutput(handle.stdout),
@@ -51,6 +51,7 @@ const capture = (command: ChildProcess.StandardCommand) =>
           { concurrency: "unbounded" },
         ),
       ),
+      Effect.scoped,
     );
   });
 
@@ -64,23 +65,23 @@ const runProbe = Effect.fn("DesktopEnvironment.runProbe")(function* (
       error: result.failure,
       executable: executableName(command),
     });
-    return null;
+    return Option.none();
   }
   if (Option.isNone(result.success)) {
     yield* warnProbe("Desktop PATH probe timed out", {
       executable: executableName(command),
       timeout,
     });
-    return null;
+    return Option.none();
   }
   if (result.success.value.exitCode !== 0) {
     yield* warnProbe("Desktop PATH probe exited unsuccessfully", {
       executable: executableName(command),
       exitCode: result.success.value.exitCode,
     });
-    return null;
+    return Option.none();
   }
-  return result.success.value.stdout;
+  return Option.some(result.success.value.stdout);
 });
 
 const extractLoginPath = (output: string) => {
@@ -116,8 +117,8 @@ const readLoginPath = Effect.fn("DesktopEnvironment.readLoginPath")(
       }),
       loginShellTimeout,
     );
-    if (output === null) return undefined;
-    const path = extractLoginPath(output);
+    if (Option.isNone(output)) return undefined;
+    const path = extractLoginPath(output.value);
     if (path) return path;
     yield* warnProbe("Desktop PATH probe returned no PATH", {
       executable: shell.split("/").at(-1),
@@ -143,9 +144,9 @@ const readLaunchctlPath = Effect.fn("DesktopEnvironment.readLaunchctlPath")(
       }),
       launchctlTimeout,
     );
-    const path = output?.trim();
+    const path = Option.getOrUndefined(output)?.trim();
     if (path) return path;
-    if (output !== null) yield* warnProbe("Desktop PATH probe returned no PATH");
+    if (Option.isSome(output)) yield* warnProbe("Desktop PATH probe returned no PATH");
     return undefined;
   },
   (effect) =>
