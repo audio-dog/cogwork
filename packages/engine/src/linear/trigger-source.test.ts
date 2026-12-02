@@ -305,14 +305,19 @@ it.effect.each([
   ),
 );
 
-const changedOnce = vi
-  .fn<LinearClientService["observeOpenIssuesSince"]>(() => Effect.succeed([]))
-  .mockReturnValueOnce(Effect.succeed([issue(1), issue(2)]));
-const readFailsOnce = vi
-  .fn<LinearClientService["readTriggerProse"]>(() => Effect.succeed({ body: "Body", comments: [] }))
-  .mockReturnValueOnce(
-    Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "issue read failed" })),
-  );
+const failedReadLayer = () =>
+  Layer.mock(LinearClient, {
+    observeOpenIssuesSince: vi
+      .fn<LinearClientService["observeOpenIssuesSince"]>(() => Effect.succeed([]))
+      .mockReturnValueOnce(Effect.succeed([issue(1), issue(2)])),
+    observeLabelledIssues: () => Effect.succeed([issue(1), issue(2)]),
+    readTriggerProse: vi
+      .fn<LinearClientService["readTriggerProse"]>(() => Effect.succeed({ body: "Body", comments: [] }))
+      .mockReturnValueOnce(
+        Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "issue read failed" })),
+      ),
+    labelAppliedAt: (_target, id) => Effect.succeed(id === "ENG-1" ? 1_000 : 2_000),
+  });
 
 it.effect("reads a failed Linear issue again and admits the unchanged issue on the next poll", () =>
   Effect.gen(function* () {
@@ -335,14 +340,5 @@ it.effect("reads a failed Linear issue again and admits the unchanged issue on t
       WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
       WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }),
     ]);
-  }).pipe(
-    Effect.provide(
-      Layer.mock(LinearClient, {
-        observeOpenIssuesSince: changedOnce,
-        observeLabelledIssues: () => Effect.succeed([issue(1), issue(2)]),
-        readTriggerProse: readFailsOnce,
-        labelAppliedAt: (_target, id) => Effect.succeed(id === "ENG-1" ? 1_000 : 2_000),
-      }),
-    ),
-  ),
+  }).pipe(Effect.provide(failedReadLayer())),
 );
