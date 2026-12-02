@@ -7,7 +7,7 @@ A Workflow's start rule: one Trigger entry, its parameter values, its **Trigger 
 _Avoid_: Event (that is a **Trigger event**), Hook (a contribution kind), webhook, follow-up trigger (the fixed pipeline's wake conditions)
 
 **Trigger filter**:
-A catalog entry of kind *filter* that narrows a Trigger to items it holds for (*Issue is not blocked*). A filter belongs to one app and item kind, and a Trigger may name only filters of its own entry's app and item kind. The Trigger source decides it from a level fact it reads with the item (*no open blockers*), and Trigger observation makes a subscription ready only while the item passes all of its filters. Before a Run claims an item at its Trigger's start Operation, the source checks the item again: a closed, gone, or unlabelled item is skipped with the reason, with no attempt and no park; an item that only fails a filter waits until it passes.
+A catalog entry of kind *filter* that narrows a Trigger to items it holds for (*Issue is not blocked*, *Blockers have open pull requests*). A filter belongs to one app and item kind, and a Trigger may name only filters of its own entry's app and item kind. The Trigger source decides it from a level fact it reads with the item (*no open blockers*), and Trigger observation makes a subscription ready only while the item passes all of its filters. Before a Run claims an item at its Trigger's start Operation, the source checks the item again: a closed, gone, or unlabelled item is skipped with the reason, with no attempt and no park; an item that only fails a filter waits until it passes.
 _Avoid_: Condition (a Trigger entry kind), parameter (an author-set value, not a test of the item), guard
 
 **Condition / occurrence**:
