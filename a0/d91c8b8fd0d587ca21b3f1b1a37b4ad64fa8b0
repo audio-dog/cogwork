@@ -1,0 +1,19 @@
+apps/desktop/src/renderer/src/components/workspace-settings.tsx
+  s_8f80404fae60f2::t_a3df6502b9cf6a 22,24,74,77-82,123-126,128-132,146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a0d91c8b8fd0d587ca21b3f1b1a37b4ad64fa8b0",
+  "prompts": {},
+  "sessions": {
+    "s_8f80404fae60f2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bbc4ff00-e8d8-42cf-b543-526327234b57",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
