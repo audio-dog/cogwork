@@ -1,0 +1,21 @@
+packages/engine/src/registry.ts
+  s_79a91de5c87801::t_8142f77b665cd5 162
+packages/engine/src/scheduler.ts
+  s_79a91de5c87801::t_9d1730638ef89e 267,305-322,334
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7893572e1972516162524a7f6fc173896347f632",
+  "prompts": {},
+  "sessions": {
+    "s_79a91de5c87801": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bd7a7611-f38e-4d88-9b6c-2b43eafd9871",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
