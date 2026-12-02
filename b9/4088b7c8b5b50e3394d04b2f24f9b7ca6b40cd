@@ -1,0 +1,23 @@
+apps/cli/src/login.test.ts
+  s_f9c80b70589989::t_4049efd0bc6ec4 45-46,54
+apps/cli/src/process-profile-ipc.ts
+  s_f9c80b70589989::t_84251362da6bbd 176,180
+packages/engine/src/provider-trigger-source.ts
+  s_f9c80b70589989::t_f39fffdc2014bc 261
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b94088b7c8b5b50e3394d04b2f24f9b7ca6b40cd",
+  "prompts": {},
+  "sessions": {
+    "s_f9c80b70589989": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4d5b7c7d-8077-48e1-890d-2d5cfbfeb6b0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
