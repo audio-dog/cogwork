@@ -44,13 +44,14 @@ import { Workflows, type WorkflowsService } from "./workflow";
 
 const listedWorkflow = record(true);
 
-const listingBoth = (single: WorkflowsService): WorkflowsService => ({
-  ...single,
-  list: Effect.succeed({
-    workflows: [listedWorkflow, { ...listedWorkflow, id: otherWorkflowId }],
-    unreadable: [],
-  }),
-});
+const listingBoth = (single: WorkflowsService) =>
+  ({
+    ...single,
+    list: Effect.succeed({
+      workflows: [listedWorkflow, { ...listedWorkflow, id: otherWorkflowId }],
+      unreadable: [],
+    }),
+  }) satisfies WorkflowsService;
 
 const observationOf = (services: {
   readonly workflows: WorkflowsService;
@@ -72,7 +73,7 @@ const observationOf = (services: {
 describe("TriggerObservation", () => {
   it.effect("admits every matching Workflow for one source revision", () =>
     Effect.gen(function* () {
-      const current = yield* Ref.make(listedWorkflow);
+      const current = yield* Ref.make(record(true));
       const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
@@ -158,7 +159,7 @@ describe("TriggerObservation", () => {
 
   it.effect("keeps matching Workflow admissions invisible until the batch is durable", () =>
     Effect.gen(function* () {
-      const current = yield* Ref.make(listedWorkflow);
+      const current = yield* Ref.make(record(true));
       const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
@@ -199,7 +200,7 @@ describe("TriggerObservation", () => {
 
   it.effect("retries an atomic Workflow admission batch on source redelivery", () =>
     Effect.gen(function* () {
-      const current = yield* Ref.make(listedWorkflow);
+      const current = yield* Ref.make(record(true));
       const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
