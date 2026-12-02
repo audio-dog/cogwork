@@ -1,10 +1,4 @@
-import {
-  DaemonEvent,
-  defaultControlStore,
-  HarnessCatalogChoice,
-  HarnessName,
-  HarnessState,
-} from "@cogwork/contracts";
+import { DaemonEvent, HarnessCatalogChoice, HarnessName, HarnessState } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -14,7 +8,7 @@ import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
-import { ControlStore } from "./control-store";
+import { controlStoreLayer } from "./connection-fixtures";
 import * as DaemonEventBus from "./daemon-event-bus";
 import {
   fullHarnessExecution,
@@ -91,12 +85,18 @@ const runner = (probe: ReadinessProbeService): HarnessRunner => ({
   run: () => Stream.empty,
 });
 
-const controlStoreLayer = Layer.mock(ControlStore, {
-  health: "available" as const,
-  seed: defaultControlStore,
-  picture: Effect.succeed(defaultControlStore),
-  withWrite: <A, E, R>(effect: Effect.Effect<A, E, R>) => effect,
-});
+const testLayer = () =>
+  harnessReadinessLayer.pipe(
+    Layer.provide(
+      Layer.effect(
+        Harness,
+        Effect.map(ReadinessProbe, (service) => makeHarness([runner(service)])),
+      ),
+    ),
+    Layer.provide(Layer.mergeAll(harnessProbeTestLayer(), engineTestLayer(), controlStoreLayer)),
+    Layer.provideMerge(readinessProbeLayer),
+    Layer.provideMerge(DaemonEventBus.layer),
+  );
 
 describe("HarnessReadinessCache", () => {
   it.effect("serves an immediate unknown snapshot while the boot probe runs, then publishes it", () =>
@@ -133,20 +133,6 @@ describe("HarnessReadinessCache", () => {
       ]);
       assert.strictEqual(credentialEvent.readiness.checkedAtMillis, event.readiness.checkedAtMillis);
       assert.strictEqual(yield* Ref.get(probe.calls), 2);
-    }).pipe(
-      Effect.provide(
-        harnessReadinessLayer.pipe(
-          Layer.provide(
-            Layer.effect(
-              Harness,
-              Effect.map(ReadinessProbe, (service) => makeHarness([runner(service)])),
-            ),
-          ),
-          Layer.provide(Layer.mergeAll(harnessProbeTestLayer(), engineTestLayer(), controlStoreLayer)),
-          Layer.provideMerge(readinessProbeLayer),
-          Layer.provideMerge(DaemonEventBus.layer),
-        ),
-      ),
-    ),
+    }).pipe(Effect.provide(testLayer())),
   );
 });

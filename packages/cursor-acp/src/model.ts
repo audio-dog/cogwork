@@ -58,22 +58,23 @@ const firstMatchingResult = <Result>(
   return match.result;
 };
 
-const parseCursorModelEntries = (output: string) =>
-  output.split("\n").flatMap((line) => {
-    const match = line.trim().match(/^(\S+) - (.+)$/);
-    const id = match?.[1];
-    const label = match?.[2];
-    const hasModelEntry = id !== undefined && label !== undefined;
-    if (!hasModelEntry) return [];
-    const isDefault = label.endsWith(" (default)");
-    return [
-      {
-        id,
-        label: isDefault ? label.slice(0, -" (default)".length) : label,
-        default: isDefault,
-      },
-    ];
-  });
+const cursorModelEntriesOf = (line: string) => {
+  const match = line.trim().match(/^(\S+) - (.+)$/);
+  const id = match?.[1];
+  const label = match?.[2];
+  const hasModelEntry = id !== undefined && label !== undefined;
+  if (!hasModelEntry) return [];
+  const isDefault = label.endsWith(" (default)");
+  return [
+    {
+      id,
+      label: isDefault ? label.slice(0, -" (default)".length) : label,
+      default: isDefault,
+    },
+  ];
+};
+
+const parseCursorModelEntries = (output: string) => output.split("\n").flatMap(cursorModelEntriesOf);
 
 export const parseCursorModelList = (output: string) => parseCursorModelEntries(output).map(({ id }) => id);
 
@@ -88,14 +89,20 @@ const decomposeCursorModelId = (id: string) => {
   return { base, effort, speed, thinking };
 };
 
-type DecomposedCursorModelEntry = CursorModelEntry &
-  ReturnType<typeof decomposeCursorModelId> & { readonly context: boolean };
+const decomposeCursorModelEntry = (entry: CursorModelEntry) => {
+  const { base, effort, speed, thinking } = decomposeCursorModelId(entry.id);
+  return { ...entry, base, effort, speed, thinking, context: /\b1M\b/.test(entry.label) };
+};
+
+type DecomposedCursorModelEntry = ReturnType<typeof decomposeCursorModelEntry>;
+
+const isDefaultVariantOf =
+  (defaultEffort: string | boolean | undefined) =>
+  ({ effort, speed, thinking }: DecomposedCursorModelEntry) =>
+    effort === defaultEffort && !speed && !thinking;
 
 const labelContainsEffort = (label: string, effort: string) =>
-  effortSpecs.some(({ value, label: effortLabel }) => {
-    const isMatchingEffort = value === effort && label.includes(effortLabel);
-    return isMatchingEffort;
-  });
+  effortSpecs.some(({ value, label: effortLabel }) => value === effort && label.includes(effortLabel));
 
 const modelLabel = (label: string) =>
   label
@@ -132,10 +139,9 @@ const defaultEffortOf = (
 ) => {
   const defaultEntry = entries.find(({ default: isDefault }) => isDefault);
   const markedDefault = defaultEntry?.effort ?? (defaultEntry ? "medium" : undefined);
-  const implicit = entries.find(({ effort, label }) => {
-    const hasUnlabelledEffort = effort !== undefined && !labelContainsEffort(label, effort);
-    return hasUnlabelledEffort;
-  })?.effort;
+  const implicit = entries.find(
+    ({ effort, label }) => effort !== undefined && !labelContainsEffort(label, effort),
+  )?.effort;
   const hasBareVariant = entries.some(({ effort }) => effort === undefined);
   const context = { implicit: markedDefault ?? implicit, hasBareVariant, values };
   return defaultEffortRules.find(({ when }) => when(context))?.select(context) ?? values[0];
@@ -147,18 +153,12 @@ const optionDescriptors = (entries: ReadonlyArray<DecomposedCursorModelEntry>) =
   const needsImplicitMedium =
     explicitEfforts.length > 0 && hasBareVariant && !explicitEfforts.includes("medium");
   const effortValues = needsImplicitMedium
-    ? effortOrder.filter((effort) => {
-        const isAvailableEffort = effort === "medium" || explicitEfforts.includes(effort);
-        return isAvailableEffort;
-      })
+    ? effortOrder.filter((effort) => effort === "medium" || explicitEfforts.includes(effort))
     : explicitEfforts;
   const defaultEffort = defaultEffortOf(entries, effortValues);
   const defaultEntry =
     entries.find(({ default: isDefault }) => isDefault) ??
-    entries.find(({ effort, speed, thinking }) => {
-      const isDefaultVariant = effort === defaultEffort && !speed && !thinking;
-      return isDefaultVariant;
-    }) ??
+    entries.find(isDefaultVariantOf(defaultEffort)) ??
     entries[0];
   const hasEffortOption = effortValues.length > 0 && defaultEffort !== undefined;
   const descriptors = [
@@ -205,11 +205,7 @@ const optionDescriptors = (entries: ReadonlyArray<DecomposedCursorModelEntry>) =
 const catalogModel = (base: string, entries: ReadonlyArray<DecomposedCursorModelEntry>) => {
   const options = optionDescriptors(entries);
   const defaultEffort = options.find(({ id }) => id === "effort")?.defaultValue;
-  const labelEntry =
-    entries.find(({ effort, speed, thinking }) => {
-      const isDefaultVariant = effort === defaultEffort && !speed && !thinking;
-      return isDefaultVariant;
-    }) ?? entries[0];
+  const labelEntry = entries.find(isDefaultVariantOf(defaultEffort)) ?? entries[0];
   const fields = {
     value: base,
     label: modelLabel(labelEntry?.label ?? base),
@@ -220,39 +216,39 @@ const catalogModel = (base: string, entries: ReadonlyArray<DecomposedCursorModel
     : HarnessManagedCatalogModel.make(fields);
 };
 
-export const createCursorModelCatalog = (output: string, generatedAgainst: string) => {
-  const entries = parseCursorModelEntries(output).map((entry) => ({
+const groupCatalogModel = (base: string, variants: ReadonlyArray<DecomposedCursorModelEntry>) => {
+  const isRecognizedGroup = variants.length > 1 || variants[0]?.id === base;
+  if (isRecognizedGroup) return catalogModel(base, variants);
+  const opaque = variants.map((entry) => ({
     ...entry,
-    ...decomposeCursorModelId(entry.id),
-    context: /\b1M\b/.test(entry.label),
+    base: entry.id,
+    effort: undefined,
+    speed: false,
+    thinking: false,
+    context: false,
   }));
+  return catalogModel(opaque[0]?.id ?? base, opaque);
+};
+
+const rawModelSelection = (
+  model: HarnessManagedCatalogModel | undefined,
+  entry: DecomposedCursorModelEntry,
+) => ({
+  model: model?.value ?? entry.id,
+  options: model?.options ? nativeOptions(model, entry) : {},
+});
+
+export const createCursorModelCatalog = (output: string, generatedAgainst: string) => {
+  const entries = parseCursorModelEntries(output).map(decomposeCursorModelEntry);
   const groups = Map.groupBy(entries, ({ base }) => base);
-  const models = Array.from(groups, ([base, variants]) => {
-    const isRecognizedGroup = variants.length > 1 || variants[0]?.id === base;
-    if (isRecognizedGroup) return catalogModel(base, variants);
-    const opaque = variants.map((entry) => ({
-      ...entry,
-      base: entry.id,
-      effort: undefined,
-      speed: false,
-      thinking: false,
-      context: false,
-    }));
-    return catalogModel(opaque[0]?.id ?? base, opaque);
-  });
+  const models = Array.from(groups, ([base, variants]) => groupCatalogModel(base, variants));
   const opaqueModelIds = models.filter(({ options }) => !options).map(({ value }) => value);
   const modelsByValue = new Map(models.map((model) => [model.value, model]));
   const rawModelSelections = Object.fromEntries(
-    entries.map((entry) => {
-      const model = modelsByValue.get(entry.base) ?? modelsByValue.get(entry.id);
-      return [
-        entry.id,
-        {
-          model: model?.value ?? entry.id,
-          options: model?.options ? nativeOptions(model, entry) : {},
-        },
-      ];
-    }),
+    entries.map((entry) => [
+      entry.id,
+      rawModelSelection(modelsByValue.get(entry.base) ?? modelsByValue.get(entry.id), entry),
+    ]),
   );
   const catalog = HarnessManagedCatalog.make({
     models,
@@ -271,34 +267,30 @@ const resolvedOptions = (model: HarnessManagedCatalogModel, selections: CursorMo
     ]),
   );
 
+const optionSelectionErrors = (model: HarnessManagedCatalogModel, id: string, value: string | boolean) => {
+  const descriptor = model.options?.find((option) => option.id === id);
+  if (!descriptor) return [`Cursor model ${model.value} does not declare option ${id}`];
+  const isValid = harnessModelOptionAccepts(descriptor, value);
+  return isValid
+    ? []
+    : [`Cursor model ${model.value} option ${id} does not allow ${Option.getOrThrow(encodeJson(value))}`];
+};
+
 const selectionError = (model: HarnessManagedCatalogModel, selections: CursorModelOptions) =>
   Object.entries(selections)
-    .flatMap(([id, value]) => {
-      const descriptor = model.options?.find((option) => option.id === id);
-      if (!descriptor) return [`Cursor model ${model.value} does not declare option ${id}`];
-      const isValid = harnessModelOptionAccepts(descriptor, value);
-      return isValid
-        ? []
-        : [`Cursor model ${model.value} option ${id} does not allow ${Option.getOrThrow(encodeJson(value))}`];
-    })
+    .flatMap(([id, value]) => optionSelectionErrors(model, id, value))
     .at(0);
 
 const nativeOptions = (
   model: HarnessManagedCatalogModel,
   decomposed: ReturnType<typeof decomposeCursorModelId> & { readonly context?: boolean },
-) => {
-  const optionIds = new Set(model.options?.map(({ id }) => id));
-  const decomposedOptions = [
-    ["effort", decomposed.effort ?? "medium"],
-    ["speed", decomposed.speed],
-    ["context", decomposed.context ?? false],
-    ["thinking", decomposed.thinking],
-  ] as const;
-  return {
-    ...resolvedOptions(model, {}),
-    ...Object.fromEntries(decomposedOptions.filter(([id]) => optionIds.has(id))),
-  };
-};
+) =>
+  resolvedOptions(model, {
+    effort: decomposed.effort ?? "medium",
+    speed: decomposed.speed,
+    context: decomposed.context ?? false,
+    thinking: decomposed.thinking,
+  });
 
 const sameOptions = (left: CursorModelOptions, right: CursorModelOptions) => {
   const leftEntries = Object.entries(left);
@@ -307,6 +299,12 @@ const sameOptions = (left: CursorModelOptions, right: CursorModelOptions) => {
     leftEntries.every(([id, value]) => right[id] === value);
   return hasSameEntries;
 };
+
+const isSelectedVariant = (
+  selection: CursorModelSelection | undefined,
+  modelId: string,
+  options: CursorModelOptions,
+) => selection?.model === modelId && sameOptions(selection.options, options);
 
 export const cursorNativeModelId = (
   catalog: HarnessManagedCatalog,
@@ -317,12 +315,9 @@ export const cursorNativeModelId = (
   const invalid = model ? selectionError(model, selections) : undefined;
   const options = model ? resolvedOptions(model, selections) : {};
   const nativeId = model
-    ? catalog.rawModelIds.find((candidate) => {
-        const candidateSelection = catalog.rawModelSelections[candidate];
-        const isSelectedVariant =
-          candidateSelection?.model === modelId && sameOptions(candidateSelection.options, options);
-        return isSelectedVariant;
-      })
+    ? catalog.rawModelIds.find((candidate) =>
+        isSelectedVariant(catalog.rawModelSelections[candidate], modelId, options),
+      )
     : undefined;
   const rules = [
     {

@@ -29,6 +29,10 @@ export interface RawIssue {
   readonly updatedAtMillis: number;
 }
 
+export interface LabelledIssue extends RawIssue {
+  readonly blockerIds: ReadonlyArray<string>;
+}
+
 export interface ObservedRawIssue extends RawIssue {
   readonly coordinationComments: ReadonlyArray<RawComment>;
 }
@@ -48,8 +52,13 @@ export const millisFromIso = (value: string) => {
   return Number.isNaN(parsed) ? 0 : parsed;
 };
 
+const isBlocker = (relation: typeof RelationNode.Type) => relation.type === "blocks";
+
 const isOpenBlocker = (relation: typeof RelationNode.Type) =>
-  relation.type === "blocks" && !isResolvedState(relation.issue.state.type);
+  isBlocker(relation) && !isResolvedState(relation.issue.state.type);
+
+export const blockerIdentifiers = (relations: ReadonlyArray<typeof RelationNode.Type>) =>
+  relations.filter(isBlocker).map(({ issue }) => issue.identifier);
 
 export const openBlockerIdentifiers = (relations: ReadonlyArray<typeof RelationNode.Type>) =>
   relations.filter(isOpenBlocker).map(({ issue }) => issue.identifier);

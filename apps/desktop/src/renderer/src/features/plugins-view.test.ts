@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "@effect/vitest";
+import * as Struct from "effect/Struct";
 
 import { placeholderConfiguration } from "../testing/configuration";
 import { attentionAction, attentionLine, PluginAttention, pluginsView } from "./plugins-view";
@@ -26,10 +27,9 @@ describe("attentionOf", () => {
   });
 
   it("puts an installed Plugin with a broken manifest in Needs Attention", () => {
-    const attention = attentionOf({
-      ...plugin("gh-review"),
-      manifestFailure: "plugin.json is invalid",
-    });
+    const attention = attentionOf(
+      Struct.assign(plugin("gh-review"), { manifestFailure: "plugin.json is invalid" }),
+    );
     expect(attention).toEqual(PluginAttention["manifest-failed"]({ reason: "plugin.json is invalid" }));
     expect(attentionLine(attention)).toBe("plugin.json is invalid");
   });
@@ -44,7 +44,7 @@ describe("attentionLine and attentionAction", () => {
   it("names the act the state calls for", () => {
     expect(attentionAction(attentionOf(plugin("granola")))).toBe("Show the file");
     expect(attentionAction(attentionOf(plugin("linear")))).toBe("Finish setup");
-    expect(attentionAction(attentionOf({ ...plugin("linear"), setup: [] }))).toBeUndefined();
+    expect(attentionAction(attentionOf(Struct.assign(plugin("linear"), { setup: [] })))).toBeUndefined();
   });
 
   it("names the one failed contribution rather than counting to one", () => {

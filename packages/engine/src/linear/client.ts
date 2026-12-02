@@ -105,7 +105,10 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
     loadTeam,
     observeIssues,
     observeOpenIssuesSince,
-    observeLabelledIssues,
+    labelledIssuePage,
+    issuesChangedSince,
+    issuesById,
+    blockersChangedSince,
     labelAppliedAt,
   } = makeIssueReads(transport);
 
@@ -296,7 +299,10 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
     }),
     observeIssues,
     observeOpenIssuesSince,
-    observeLabelledIssues,
+    labelledIssuePage,
+    issuesChangedSince,
+    issuesById,
+    blockersChangedSince,
     issueAssignees,
     labelAppliedAt,
     listWorkflowStates: (ref: LinearTeamRef) =>

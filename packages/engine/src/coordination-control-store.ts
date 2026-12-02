@@ -7,10 +7,13 @@ import {
   keyOf,
   ParkReason,
   ParkRecord,
+  type SourceRevision,
   TrimmedNonEmptyString,
   type WorkItemRef,
 } from "@cogwork/contracts";
+import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
@@ -66,10 +69,10 @@ const StoredProcessedRevisions = Schema.Array(
 );
 const ParkReasonJson = Schema.fromJsonString(ParkReason);
 
-const storedParkOperation = (row: typeof StoredPark.Type) =>
+const storedParkInput = (row: typeof StoredPark.Type, reason: ParkReason) =>
   row.workflow === null && row.operation === null
-    ? {}
-    : { operation: { workflow: row.workflow, operation: row.operation } };
+    ? { reason, atMillis: row.atMillis }
+    : { reason, operation: { workflow: row.workflow, operation: row.operation }, atMillis: row.atMillis };
 
 const coordinationError = (
   reason: CoordinationError["reason"],
@@ -95,21 +98,26 @@ const makeControlStoreAuthority = () =>
     const sql = yield* SqlClient.SqlClient;
     const reported = new Set<string>();
 
-    const reportInvalid = (kind: string) =>
-      reported.has(kind)
-        ? Effect.void
-        : Effect.sync(() => reported.add(kind)).pipe(
-            Effect.andThen(Effect.logError("invalid persisted coordination record dropped", { kind })),
-          );
-
     const decoded = Effect.fn("ControlStoreCoordination.decoded")(function* <A>(
       kind: string,
       result: Result.Result<A, unknown>,
     ) {
-      if (Result.isSuccess(result)) return result.success;
-      yield* reportInvalid(kind);
-      return null;
+      if (Result.isSuccess(result)) return Option.some(result.success);
+      if (!reported.has(kind))
+        yield* Effect.logError("invalid persisted coordination record dropped", { kind });
+      reported.add(kind);
+      return Option.none<A>();
     });
+
+    const thenDecoded = <A, B>(next: (value: A) => Effect.Effect<Option.Option<B>>) =>
+      Effect.flatMap((value: Option.Option<A>) =>
+        Option.match(value, { onNone: () => Effect.succeedNone, onSome: next }),
+      );
+
+    const decodedRows = <B>(
+      rows: ReadonlyArray<SqlConnection.Row>,
+      decodeRow: (row: SqlConnection.Row) => Effect.Effect<Option.Option<B>>,
+    ) => Effect.forEach(rows, decodeRow, { concurrency: 1 }).pipe(Effect.map(Arr.getSomes));
 
     const decodeClaim = (row: StoredClaimEvent) =>
       decoded(
@@ -125,11 +133,12 @@ const makeControlStoreAuthority = () =>
     const decodeClaimEvent = Effect.fn("ControlStoreCoordination.decodeClaimEvent")(function* (
       row: SqlConnection.Row,
     ) {
-      const event = yield* decoded("Claim event", Schema.decodeUnknownResult(StoredClaimEvent)(row));
-      if (event === null) return null;
-      if (event.action === "release") return { event, claim: null } satisfies DecodedClaimEvent;
+      const decodedEvent = yield* decoded("Claim event", Schema.decodeUnknownResult(StoredClaimEvent)(row));
+      if (Option.isNone(decodedEvent)) return Option.none<DecodedClaimEvent>();
+      const event = decodedEvent.value;
+      if (event.action === "release") return Option.some<DecodedClaimEvent>({ event, claim: null });
       const claim = yield* decodeClaim(event);
-      return claim === null ? null : ({ event, claim } satisfies DecodedClaimEvent);
+      return Option.map(claim, (claim): DecodedClaimEvent => ({ event, claim }));
     });
 
     const claimEvents = Effect.fn("ControlStoreCoordination.claimEvents")(function* (workItem: string) {
@@ -141,9 +150,7 @@ const makeControlStoreAuthority = () =>
       WHERE work_item = ${workItem}
       ORDER BY sequence DESC
     `;
-      return yield* Effect.forEach(rows, decodeClaimEvent, { concurrency: 1 }).pipe(
-        Effect.map((events) => events.filter((event): event is DecodedClaimEvent => event !== null)),
-      );
+      return yield* decodedRows(rows, decodeClaimEvent);
     });
 
     const activeClaim = Effect.fn("ControlStoreCoordination.activeClaim")(function* (workItem: string) {
@@ -166,26 +173,21 @@ const makeControlStoreAuthority = () =>
       WHERE work_item = ${workItem}
       ORDER BY sequence
     `;
-      return yield* Effect.forEach(
-        rows,
-        (unknown) =>
-          decoded("Attempt row", Schema.decodeUnknownResult(StoredAttempt)(unknown)).pipe(
-            Effect.flatMap((row) =>
-              row === null
-                ? Effect.succeed(null)
-                : decoded(
-                    "Attempt",
-                    Schema.decodeResult(AttemptRecord)({
-                      operation: { workflow: row.workflow, operation: row.operation },
-                      outcome: row.outcome,
-                      atMillis: row.atMillis,
-                      lineage: { root: row.lineageRoot, parent: row.lineageParent, hop: row.lineageHop },
-                    }),
-                  ),
+      return yield* decodedRows(rows, (unknown) =>
+        decoded("Attempt row", Schema.decodeUnknownResult(StoredAttempt)(unknown)).pipe(
+          thenDecoded((row) =>
+            decoded(
+              "Attempt",
+              Schema.decodeResult(AttemptRecord)({
+                operation: { workflow: row.workflow, operation: row.operation },
+                outcome: row.outcome,
+                atMillis: row.atMillis,
+                lineage: { root: row.lineageRoot, parent: row.lineageParent, hop: row.lineageHop },
+              }),
             ),
           ),
-        { concurrency: 1 },
-      ).pipe(Effect.map((records) => records.filter((record): record is AttemptRecord => record !== null)));
+        ),
+      );
     });
 
     const readHandbacks = Effect.fn("ControlStoreCoordination.readHandbacks")(function* (workItem: string) {
@@ -195,19 +197,19 @@ const makeControlStoreAuthority = () =>
       WHERE work_item = ${workItem}
       ORDER BY sequence
     `;
-      return yield* Effect.forEach(
-        rows,
-        (unknown) =>
-          decoded("Handback row", Schema.decodeUnknownResult(StoredHandback)(unknown)).pipe(
-            Effect.flatMap((row) =>
-              row === null
-                ? Effect.succeed(null)
-                : decoded("Handback", Schema.decodeResult(HandbackRecord)(row)),
-            ),
-          ),
-        { concurrency: 1 },
-      ).pipe(Effect.map((records) => records.filter((record): record is HandbackRecord => record !== null)));
+      return yield* decodedRows(rows, (unknown) =>
+        decoded("Handback row", Schema.decodeUnknownResult(StoredHandback)(unknown)).pipe(
+          thenDecoded((row) => decoded("Handback", Schema.decodeResult(HandbackRecord)(row))),
+        ),
+      );
     });
+
+    const decodePark = (row: typeof StoredPark.Type) =>
+      decoded("Park reason", Schema.decodeResult(ParkReasonJson)(row.reason)).pipe(
+        thenDecoded((reason) =>
+          decoded("Park record", Schema.decodeUnknownResult(ParkRecord)(storedParkInput(row, reason))),
+        ),
+      );
 
     const readParks = Effect.fn("ControlStoreCoordination.readParks")(function* (workItem: string) {
       const rows = yield* sql`
@@ -216,30 +218,9 @@ const makeControlStoreAuthority = () =>
       WHERE work_item = ${workItem}
       ORDER BY sequence
     `;
-      return yield* Effect.forEach(
-        rows,
-        (unknown) =>
-          decoded("Park row", Schema.decodeUnknownResult(StoredPark)(unknown)).pipe(
-            Effect.flatMap((row) =>
-              row === null
-                ? Effect.succeed(null)
-                : decoded("Park reason", Schema.decodeResult(ParkReasonJson)(row.reason)).pipe(
-                    Effect.flatMap((reason) => {
-                      if (reason === null) return Effect.succeed(null);
-                      return decoded(
-                        "Park record",
-                        Schema.decodeUnknownResult(ParkRecord)({
-                          reason,
-                          ...storedParkOperation(row),
-                          atMillis: row.atMillis,
-                        }),
-                      );
-                    }),
-                  ),
-            ),
-          ),
-        { concurrency: 1 },
-      ).pipe(Effect.map((records) => records.filter((record): record is ParkRecord => record !== null)));
+      return yield* decodedRows(rows, (unknown) =>
+        decoded("Park row", Schema.decodeUnknownResult(StoredPark)(unknown)).pipe(thenDecoded(decodePark)),
+      );
     });
 
     const readProcessed = Effect.fn("ControlStoreCoordination.readProcessed")(function* (workItem: string) {
@@ -255,7 +236,9 @@ const makeControlStoreAuthority = () =>
         "Processed source revisions",
         Schema.decodeUnknownResult(StoredProcessedRevisions)(rows),
       );
-      return Object.fromEntries((processed ?? []).map(({ workflow, revision }) => [workflow, revision]));
+      return Object.fromEntries(
+        Option.getOrElse(processed, () => []).map(({ workflow, revision }) => [workflow, revision]),
+      );
     });
 
     const readRevision = Effect.fn("ControlStoreCoordination.readRevision")(function* (workItem: string) {
@@ -266,13 +249,16 @@ const makeControlStoreAuthority = () =>
       ORDER BY sequence DESC
       LIMIT 1
     `;
-      if (unknown === undefined) return null;
+      if (unknown === undefined) return Option.none<SourceRevision>();
       const stored = yield* decoded(
         "Source revision",
         Schema.decodeUnknownResult(StoredObservedRevision)(unknown),
       );
-      if (stored === null) return null;
-      return { observed: stored.observed, processed: yield* readProcessed(workItem) };
+      if (Option.isNone(stored)) return Option.none<SourceRevision>();
+      return Option.some<SourceRevision>({
+        observed: stored.value.observed,
+        processed: yield* readProcessed(workItem),
+      });
     });
 
     const read = Effect.fn("ControlStoreCoordination.read")(function* (ref: WorkItemRef) {
@@ -298,7 +284,7 @@ const makeControlStoreAuthority = () =>
         attempts,
         handbacks,
         parks,
-        revision,
+        revision: Option.getOrNull(revision),
       } satisfies CoordinationLedger;
     });
 

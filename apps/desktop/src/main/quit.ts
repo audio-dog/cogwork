@@ -17,10 +17,11 @@ export const installShutdownBeforeQuit = (app: QuitApp, shutdown: () => Promise<
     app.quit();
   };
 
-  app.on("will-quit", (event) => {
+  const holdQuitUntilShutdown = (event: Event) => {
     if (state.permitted) return;
     event.preventDefault();
-    if (state.shutdown) return;
-    state.shutdown = shutdown().then(resume, resume);
-  });
+    state.shutdown ??= shutdown().then(resume, resume);
+  };
+
+  app.on("will-quit", holdQuitUntilShutdown);
 };

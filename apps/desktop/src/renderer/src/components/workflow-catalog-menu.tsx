@@ -163,8 +163,7 @@ function ValuesState({
     );
   }
   if (values.failed) return <DropdownMenuLabel>Could not load options</DropdownMenuLabel>;
-  if (values.values.length === 0) return <DropdownMenuLabel>No options</DropdownMenuLabel>;
-  return null;
+  return values.values.length === 0 ? <DropdownMenuLabel>No options</DropdownMenuLabel> : null;
 }
 
 interface CatalogMenuValue {
@@ -383,8 +382,7 @@ function SearchResult({ entry, needle }: { readonly entry: WorkflowCatalogEntry;
   const values = parameter?.source === "fixed" ? fixedValues(parameter) : [];
   const haystack = `${appName(appOf(entry))} ${entry.name}`.toLowerCase();
   if (!parameter || values.length === 0) {
-    if (!haystack.includes(needle)) return null;
-    return <EntryItem entry={entry} />;
+    return haystack.includes(needle) ? <EntryItem entry={entry} /> : null;
   }
   return values
     .filter(({ label }) => `${haystack} ${label.toLowerCase()}`.includes(needle))

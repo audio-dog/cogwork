@@ -18,10 +18,12 @@ import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
+import * as TestClock from "effect/testing/TestClock";
 
 import { CredentialStore } from "../credential-store";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import { LinearClient, layer } from "./client";
+import type { LabelledIssue } from "./client-issue-mapping";
 import type { LinearTeamRef } from "./client-transport";
 import { issueActionsOf, issueReadsOf } from "./host";
 import { wireCodec } from "./markers";
@@ -198,7 +200,7 @@ describe("Linear reads over several teams", () => {
       assert.strictEqual(error.message, "Linear team not found: AUD");
     }).pipe(
       Effect.provide(
-        Layer.mock(LinearClient, { observeLabelledIssues: (ref) => Effect.fail(teamNotFound(ref.team)) }),
+        Layer.mock(LinearClient, { labelledIssuePage: (ref) => Effect.fail(teamNotFound(ref.team)) }),
       ),
     ),
   );
@@ -286,6 +288,189 @@ const parkNoticeClient = Layer.provideMerge(
   ),
   DeletedComments.layer,
 );
+
+interface StoredIssue extends Omit<LabelledIssue, "openBlockerIds"> {}
+
+const storedIssue = (
+  identifier: string,
+  labels: ReadonlyArray<string> = ["ready-for-agent"],
+  blockerIds: ReadonlyArray<string> = [],
+): StoredIssue => ({
+  id: `uuid-${identifier}`,
+  identifier,
+  title: identifier,
+  url: `https://linear.app/acme/issue/${identifier}`,
+  labels,
+  assignees: [],
+  stateName: "Todo",
+  stateType: "unstarted",
+  priority: "medium",
+  updatedAtMillis: -86_400_000,
+  blockerIds,
+});
+
+const fillerIssues = (count: number) =>
+  Array.from({ length: count }, (_, index) => storedIssue(`AUD-${index + 1000}`));
+
+class FakeLinear extends Context.Service<
+  FakeLinear,
+  {
+    readonly requests: { readonly count: number };
+    readonly change: (identifier: string, patch: Partial<StoredIssue>) => Effect.Effect<void>;
+  }
+>()("@cogwork/engine/linear/host.test/FakeLinear") {}
+
+const fakeLinear = (issues: ReadonlyArray<StoredIssue>) => {
+  const store = new Map(issues.map((issue) => [issue.identifier, issue]));
+  const requests = { count: 0 };
+  const isOpen = (issue: StoredIssue) => issue.stateType !== "completed" && issue.stateType !== "canceled";
+  const isOpenIssueId = (id: string) => {
+    const issue = store.get(id);
+    return issue !== undefined && isOpen(issue);
+  };
+  const view = (issue: StoredIssue): LabelledIssue => ({
+    ...issue,
+    openBlockerIds: issue.blockerIds.filter(isOpenIssueId),
+  });
+  const countRequests = (count: number) =>
+    Effect.sync(() => {
+      requests.count += count;
+    });
+  const read = <A>(value: () => A) => countRequests(1).pipe(Effect.map(value));
+  const readAll = <A>(value: () => Array<A>) =>
+    Effect.sync(value).pipe(Effect.tap((all) => countRequests(Math.max(1, Math.ceil(all.length / 100)))));
+  const ofTeam = (ref: LinearTeamRef) =>
+    [...store.values()].filter(({ identifier }) => identifier.startsWith(`${ref.team}-`));
+  const blocking = (identifier: string) =>
+    [...store.values()].some(({ blockerIds }) => blockerIds.includes(identifier));
+  const labelledPage = (ref: LinearTeamRef, label: string, after: string | null) => {
+    const labelled = ofTeam(ref).filter((issue) => isOpen(issue) && issue.labels.includes(label));
+    const start = Number(after ?? 0);
+    const end = start + 100;
+    return {
+      issues: labelled.slice(start, end).map(view),
+      after: end < labelled.length ? String(end) : null,
+    };
+  };
+  const client = Layer.mock(LinearClient, {
+    labelledIssuePage: (ref, label, _assigneeIds, after) => read(() => labelledPage(ref, label, after)),
+    issuesChangedSince: (ref, sinceMillis) =>
+      readAll(() =>
+        ofTeam(ref)
+          .filter(({ updatedAtMillis }) => updatedAtMillis >= sinceMillis)
+          .map(view),
+      ),
+    issuesById: (ref, ids) =>
+      readAll(() =>
+        ofTeam(ref)
+          .filter(({ id }) => ids.includes(id))
+          .map(view),
+      ),
+    blockersChangedSince: (_ref, sinceMillis) =>
+      readAll(() =>
+        [...store.values()]
+          .filter(({ identifier, updatedAtMillis }) => updatedAtMillis >= sinceMillis && blocking(identifier))
+          .map(({ identifier }) => identifier),
+      ),
+  });
+  const change = (identifier: string, patch: Partial<StoredIssue>) =>
+    Effect.sync(() => {
+      const current = store.get(identifier);
+      if (current) store.set(identifier, { ...current, ...patch });
+    });
+  return Layer.merge(client, Layer.succeed(FakeLinear, { requests, change }));
+};
+
+const nextPoll = TestClock.adjust("60 seconds");
+
+const pollOnce = (reads: ReturnType<typeof issueReadsOf>) =>
+  Effect.map(reads.openItemsWithLabel(workspace, "ready-for-agent"), ({ targets }) =>
+    targets.flatMap(({ items }) => items),
+  );
+
+const quietPollRequests = (count: number) =>
+  Effect.gen(function* () {
+    const linear = yield* FakeLinear;
+    const reads = issueReadsOf(yield* LinearClient);
+    yield* pollOnce(reads);
+    yield* nextPoll;
+    const before = linear.requests.count;
+    yield* pollOnce(reads);
+    return linear.requests.count - before;
+  }).pipe(
+    Effect.provide(
+      fakeLinear([
+        ...fillerIssues(count - 2),
+        storedIssue("AUD-1", undefined, ["AUD-2"]),
+        storedIssue("AUD-2"),
+      ]),
+    ),
+  );
+
+describe("Linear labelled reads", () => {
+  it.effect(
+    "makes one request on a quiet poll of a one-page team, and the same number at 1,000 and 10,000 issues",
+    () =>
+      Effect.all([quietPollRequests(100), quietPollRequests(1_000), quietPollRequests(10_000)], {
+        concurrency: 1,
+      }).pipe(Effect.map((counts) => assert.deepStrictEqual(counts, [1, 9, 9]))),
+  );
+
+  it.effect("shows an issue in the next poll after its label is added", () =>
+    Effect.gen(function* () {
+      const linear = yield* FakeLinear;
+      const reads = issueReadsOf(yield* LinearClient);
+      yield* pollOnce(reads);
+      yield* nextPoll;
+      yield* linear.change("AUD-1", { labels: ["ready-for-agent"], updatedAtMillis: 60_000 });
+
+      const items = yield* pollOnce(reads);
+
+      assert.isTrue(items.some(({ id }) => id === "AUD-1"));
+    }).pipe(Effect.provide(fakeLinear([...fillerIssues(1_000), storedIssue("AUD-1", [])]))),
+  );
+
+  it.effect(
+    "shows a blocked issue with no open blockers in the next poll after its last blocker resolves",
+    () =>
+      Effect.gen(function* () {
+        const linear = yield* FakeLinear;
+        const reads = issueReadsOf(yield* LinearClient);
+        yield* pollOnce(reads);
+        yield* nextPoll;
+        yield* linear.change("PLAT-1", { stateType: "completed", updatedAtMillis: 60_000 });
+
+        const items = yield* pollOnce(reads);
+
+        assert.deepStrictEqual(items.find(({ id }) => id === "AUD-1")?.openBlockerIds, []);
+      }).pipe(
+        Effect.provide(
+          fakeLinear([
+            ...fillerIssues(1_000),
+            storedIssue("AUD-1", undefined, ["PLAT-1"]),
+            storedIssue("PLAT-1", []),
+          ]),
+        ),
+      ),
+  );
+
+  it.effect("drops an issue that left the label without a change time within 15 polls at 10,000 issues", () =>
+    Effect.gen(function* () {
+      const linear = yield* FakeLinear;
+      const reads = issueReadsOf(yield* LinearClient);
+      yield* pollOnce(reads);
+      yield* linear.change("AUD-1", { labels: [] });
+
+      const polls = yield* Effect.forEach(
+        Array.from({ length: 15 }),
+        () => Effect.andThen(nextPoll, pollOnce(reads)),
+        { concurrency: 1 },
+      );
+
+      assert.isFalse(polls.at(-1)?.some(({ id }) => id === "AUD-1"));
+    }).pipe(Effect.provide(fakeLinear([...fillerIssues(9_999), storedIssue("AUD-1")]))),
+  );
+});
 
 describe("Linear park notices", () => {
   it.effect("deletes only Cogwork's comments that carry a park notice marker", () =>

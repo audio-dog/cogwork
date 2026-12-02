@@ -46,10 +46,8 @@ const encodeEdits = Schema.encodeEffect(WorkflowEditBatch);
 
 const refused = (message: string) => new WorkingCopyDaemonError({ message });
 
-const storedIn = (records: ReadonlyMap<WorkflowId, WorkflowRecord>, id: WorkflowId) => {
-  const record = records.get(id);
-  return record ? Effect.succeed(record) : Effect.fail(refused(`WorkflowNotFound ${id}`));
-};
+const storedIn = (records: ReadonlyMap<WorkflowId, WorkflowRecord>, id: WorkflowId) =>
+  Effect.fromNullishOr(records.get(id)).pipe(Effect.mapError(() => refused(`WorkflowNotFound ${id}`)));
 
 const editedRecord = (record: WorkflowRecord, edits: WorkflowEditBatch) => {
   const applied = applyWorkflowEdits(record.workingCopy, edits);
