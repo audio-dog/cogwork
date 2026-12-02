@@ -106,19 +106,17 @@ interface ClaimStamp {
   readonly operation: OperationKey;
 }
 
+const parkCoversOperation = (park: ParkRecord, operation: OperationKey) =>
+  park.operation === undefined || sameOperation(park.operation, operation);
+
 const claimClearsPark = (park: ParkRecord | null, claims: ReadonlyArray<ClaimStamp>) =>
   park !== null &&
-  claims.some((claim) => {
-    const claimMatchesOperation =
-      park.operation === undefined || sameOperation(park.operation, claim.operation);
-    return claim.atMillis >= park.atMillis && claimMatchesOperation;
-  });
+  claims.some((claim) => claim.atMillis >= park.atMillis && parkCoversOperation(park, claim.operation));
 
-const recordedClaimOf = (ledger: CoordinationLedger) => {
+const recordedClaimsOf = (ledger: CoordinationLedger) => {
   const { latestClaimAtMillis, latestClaimOperation } = ledger;
   const hasRecordedClaim = latestClaimAtMillis !== undefined && latestClaimOperation !== undefined;
-  if (!hasRecordedClaim) return null;
-  return { atMillis: latestClaimAtMillis, operation: latestClaimOperation };
+  return hasRecordedClaim ? [{ atMillis: latestClaimAtMillis, operation: latestClaimOperation }] : [];
 };
 
 const claimStampsOf = (ledger: CoordinationLedger) => {
@@ -126,8 +124,7 @@ const claimStampsOf = (ledger: CoordinationLedger) => {
     atMillis: claimedAtMillis,
     operation,
   }));
-  const recordedClaim = recordedClaimOf(ledger);
-  const legacyClaims = recordedClaim === null ? [] : [recordedClaim];
+  const legacyClaims = recordedClaimsOf(ledger);
   const activeClaims =
     ledger.claim === null
       ? []
@@ -187,13 +184,10 @@ export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: nu
   };
   const counters = (key: OperationKey) => countersAfter(key, barrierAtMillis);
   const holdingPark = (key: OperationKey, revisionMovedPast: (candidate: ParkRecord) => boolean) => {
+    const clearedByRevision = (candidate: ParkRecord) =>
+      revisionMovedPast(candidate) && revisionClearedParks.has(candidate.reason._tag);
     const matchingPark = newestByTime(
-      activeParks.filter((candidate) => {
-        const matchesOperation = candidate.operation === undefined || sameOperation(candidate.operation, key);
-        const clearedByRevision =
-          revisionMovedPast(candidate) && revisionClearedParks.has(candidate.reason._tag);
-        return matchesOperation && !clearedByRevision;
-      }),
+      activeParks.filter((candidate) => parkCoversOperation(candidate, key) && !clearedByRevision(candidate)),
     );
     return claimClearsPark(matchingPark, claims) ? null : matchingPark;
   };
@@ -206,11 +200,11 @@ export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: nu
           sameOperation(candidate.operation, key) &&
           failureParks.has(candidate.reason._tag)),
     );
-    if (held === null || !releasesOnlyThisFailure) return null;
     const failures = ledger.attempts.filter(
       (attempt) => attempt.outcome === "failed" && sameOperation(attempt.operation, key),
     );
-    return newestByTime(failures)?.atMillis ?? held.atMillis;
+    const heldByThisFailure = held !== null && releasesOnlyThisFailure;
+    return heldByThisFailure ? (newestByTime(failures)?.atMillis ?? held.atMillis) : null;
   };
   const gate = (key: OperationKey, sourceRevision?: string): CoordinationGate => {
     const processedRevision = ledger.revision?.processed[key.workflow] ?? null;
