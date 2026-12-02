@@ -71,13 +71,12 @@ describe("chars/4 token estimate vs a real tokenizer", () => {
   });
 
   it("tracks the tokenizer within +/-25% across the whole corpus", () => {
-    const totals = corpus.reduce(
-      (acc, { text }) => {
-        const { real, estimate } = ratioOf(text);
-        return { real: acc.real + real, estimate: acc.estimate + estimate };
-      },
-      { real: 0, estimate: 0 },
-    );
+    const totals = corpus
+      .map(({ text }) => ratioOf(text))
+      .reduce((acc, { real, estimate }) => ({ real: acc.real + real, estimate: acc.estimate + estimate }), {
+        real: 0,
+        estimate: 0,
+      });
 
     const ratio = totals.estimate / totals.real;
     assert.isAtLeast(ratio, 0.75);

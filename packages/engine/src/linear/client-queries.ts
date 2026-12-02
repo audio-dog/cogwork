@@ -14,7 +14,7 @@ import {
 
 export const teamIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const issuePageSize = 100;
+export const issuePageSize = 100;
 const labelPageSize = 50;
 export const workContextCommentLimit = 10_000;
 export const workContextProseByteLimit = 16 * 1024 * 1024;
@@ -157,6 +157,22 @@ const HistoryPayload = Schema.Struct({
   ),
 });
 export const decodeHistory = Schema.decodeUnknownEffect(HistoryPayload);
+
+export const changedBlockersQuery = `
+query ChangedBlockers($filter: IssueFilter, $after: String) {
+  issues(filter: $filter, first: 250, after: $after) {
+    nodes { identifier }
+    pageInfo { hasNextPage endCursor }
+  }
+}`;
+
+const ChangedBlockersPayload = Schema.Struct({
+  issues: Schema.Struct({
+    nodes: Schema.Array(Schema.Struct({ identifier: Schema.String })),
+    pageInfo: PageInfoNode,
+  }),
+});
+export const decodeChangedBlockers = Schema.decodeUnknownEffect(ChangedBlockersPayload);
 
 export const activeUsersQuery = `
 query ActiveUsers($after: String) {
