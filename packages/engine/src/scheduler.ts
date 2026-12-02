@@ -261,6 +261,19 @@ const jobOutcome = <A, E>(exit: Exit.Exit<A, E>) => {
 const recordJobOutcome = <A, E>(exit: Exit.Exit<A, E>) =>
   Metric.update(Metric.withAttributes(jobOutcomes, { outcome: jobOutcome(exit) }), 1);
 
+const readyAfterFailedCheck = <E>(cause: Cause.Cause<E>) =>
+  Effect.logWarning("readiness check failed; the candidate counts as ready", cause).pipe(Effect.as(false));
+
+const reserveIfFitting =
+  (candidate: WorkflowCandidate, config: SchedulerConfig) =>
+  (
+    state: SchedulerState,
+  ): readonly [{ readonly reserved: boolean; readonly state: SchedulerState }, SchedulerState] => {
+    if (!fits(candidate, state, config)) return [{ reserved: false, state }, state];
+    const next = reserve(state, candidate);
+    return [{ reserved: true, state: next }, next];
+  };
+
 export const make = (config: SchedulerConfig) =>
   Effect.gen(function* () {
     const registry = yield* WorkspaceRegistry;
@@ -276,55 +289,51 @@ export const make = (config: SchedulerConfig) =>
     const updateState = (next: (state: SchedulerState) => SchedulerState) =>
       stateMetricsGate.withPermit(Ref.updateAndGet(stateRef, next).pipe(Effect.flatMap(updateStateMetrics)));
 
-    const runWorkflow = (candidate: WorkflowCandidate) =>
-      Ref.make<ReservationDisposition>({ refundBudget: false, retry: true, defer: false }).pipe(
-        Effect.flatMap((dispositionRef) =>
-          workflowRun
-            .execute(
-              candidate.admission,
-              updateState((state) => startRun(state, candidate)),
-            )
-            .pipe(
-              Effect.map((outcome) => workflowRunDispositions[outcome]),
-              Effect.tap((disposition) => Ref.set(dispositionRef, disposition)),
-              Effect.asVoid,
-              Effect.onExit(recordJobOutcome),
-              Effect.catchCauseIf(
-                (cause) => !Cause.hasInterruptsOnly(cause),
-                (cause) => Effect.logWarning("scheduled job crashed", cause),
-              ),
-              Effect.ensuring(
-                Effect.all([Ref.get(dispositionRef), Clock.currentTimeMillis], { concurrency: 1 }).pipe(
-                  Effect.flatMap(([disposition, nowMillis]) =>
-                    updateState((state) => finishReservation(state, candidate, disposition, nowMillis)),
-                  ),
-                ),
-              ),
-              Effect.annotateLogs(correlationOf(candidate)),
-            ),
+    const settleReservation = (
+      candidate: WorkflowCandidate,
+      dispositionRef: Ref.Ref<ReservationDisposition>,
+    ) =>
+      Effect.all([Ref.get(dispositionRef), Clock.currentTimeMillis], { concurrency: 1 }).pipe(
+        Effect.flatMap(([disposition, nowMillis]) =>
+          updateState((state) => finishReservation(state, candidate, disposition, nowMillis)),
         ),
       );
 
+    const executeReserved = (candidate: WorkflowCandidate, dispositionRef: Ref.Ref<ReservationDisposition>) =>
+      workflowRun
+        .execute(
+          candidate.admission,
+          updateState((state) => startRun(state, candidate)),
+        )
+        .pipe(
+          Effect.map((outcome) => workflowRunDispositions[outcome]),
+          Effect.tap((disposition) => Ref.set(dispositionRef, disposition)),
+          Effect.asVoid,
+          Effect.onExit(recordJobOutcome),
+          Effect.catchCauseIf(
+            (cause) => !Cause.hasInterruptsOnly(cause),
+            (cause) => Effect.logWarning("scheduled job crashed", cause),
+          ),
+          Effect.ensuring(settleReservation(candidate, dispositionRef)),
+          Effect.annotateLogs(correlationOf(candidate)),
+        );
+
+    const runWorkflow = (candidate: WorkflowCandidate) =>
+      Effect.flatMap(
+        Ref.make<ReservationDisposition>({ refundBudget: false, retry: true, defer: false }),
+        (dispositionRef) => executeReserved(candidate, dispositionRef),
+      );
+
     const isWaiting = Effect.fn("Scheduler.isWaiting")((candidate: WorkflowCandidate) =>
-      workflowRun.isWaiting(candidate.admission).pipe(
-        Effect.catchCauseIf(
-          (cause) => !Cause.hasInterruptsOnly(cause),
-          (cause) =>
-            Effect.logWarning("readiness check failed; the candidate counts as ready", cause).pipe(
-              Effect.as(false),
-            ),
-        ),
-      ),
+      workflowRun
+        .isWaiting(candidate.admission)
+        .pipe(Effect.catchCauseIf((cause) => !Cause.hasInterruptsOnly(cause), readyAfterFailedCheck)),
     );
 
     const reserveIfFits = Effect.fn("Scheduler.reserveIfFits")(
       (candidate: WorkflowCandidate, config: SchedulerConfig) =>
         stateMetricsGate.withPermit(
-          Ref.modify(stateRef, (state) => {
-            if (!fits(candidate, state, config)) return [{ reserved: false, state }, state];
-            const next = reserve(state, candidate);
-            return [{ reserved: true, state: next }, next];
-          }).pipe(
+          Ref.modify(stateRef, reserveIfFitting(candidate, config)).pipe(
             Effect.tap(({ state }) => updateStateMetrics(state)),
             Effect.map(({ reserved }) => reserved),
           ),

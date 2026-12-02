@@ -144,12 +144,11 @@ const consecutiveCrashesOf = (runs: ReadonlyArray<RunRecord>, sinceMillis: numbe
   return ordered.length - (lastNonCrash + 1);
 };
 
+const laterRun = (latest: RunRecord | null, run: RunRecord) =>
+  latest !== null && latest.startedAtMillis > run.startedAtMillis ? latest : run;
+
 export const latestRunWhere = (runs: ReadonlyArray<RunRecord>, match: (run: RunRecord) => boolean) =>
-  runs.reduce<RunRecord | null>((latest, run) => {
-    if (!match(run)) return latest;
-    if (latest !== null && latest.startedAtMillis > run.startedAtMillis) return latest;
-    return run;
-  }, null);
+  runs.filter(match).reduce<RunRecord | null>(laterRun, null);
 
 const resolveWatchTargetFrom = (runs: ReadonlyArray<RunRecord>, workItem: WorkItemId) => {
   const candidates = workItemCandidates(workItem);
@@ -194,6 +193,14 @@ const eventPageAt = (events: ReadonlyArray<RunEvent>, index: number) =>
 const nextPageIndex = (index: number, page: ReadonlyArray<RunEvent>) =>
   page.length === 0 ? Option.none<number>() : Option.some(index + page.length);
 
+const eventPageFrom = (snapshot: ReadonlyArray<RunEvent>) => (index: number) => {
+  const page = eventPageAt(snapshot, index);
+  return Effect.succeed([page, nextPageIndex(index, page)] satisfies readonly [
+    ReadonlyArray<RunEvent>,
+    Option.Option<number>,
+  ]);
+};
+
 const withoutKeys = <K, V>(map: ReadonlyMap<K, V>, keys: ReadonlySet<K>) =>
   new Map([...map].filter(([key]) => !keys.has(key)));
 
@@ -202,6 +209,21 @@ const sessionsOf = (runs: ReadonlyArray<RunRecord>) =>
 
 const withHandle = (session: Session, handle: string): Session =>
   session.kind === "opaque-handle" ? { ...session, handle } : session;
+
+const withSessionHandle = (sessions: ReadonlyMap<string, Session>, id: SessionId, handle: string) => {
+  const existing = sessions.get(id);
+  return existing ? new Map(sessions).set(id, withHandle(existing, handle)) : sessions;
+};
+
+const updateIfRunning = (runs: ReadonlyArray<RunRecord>, runId: RunId, update: RunUpdate) => {
+  const running = runs.some((run) => run.id === runId && run.status === "running");
+  return [running, running ? patchRun(runs, runId, (run) => applyUpdate(run, update)) : runs] as const;
+};
+
+const runSummaryOf = (runs: ReadonlyArray<RunRecord>, events: MemoryEvents, runId: RunId) => {
+  const run = runs.find((candidate) => candidate.id === runId);
+  return run ? summaryOf(events)(run) : null;
+};
 
 export const makeMemory = Effect.gen(function* () {
   const runsRef = yield* Ref.make<ReadonlyArray<RunRecord>>([]);
@@ -217,10 +239,9 @@ export const makeMemory = Effect.gen(function* () {
       return yield* acceptRunError(`Run ${record.id} does not match Plan ${plan.id}`);
     }
     const snapshot = yield* snapshotRunPlan(plan);
-    const accepted = yield* Ref.modify(plansRef, (plans) => {
-      if (plans.has(record.id)) return [false, plans];
-      return [true, new Map(plans).set(record.id, snapshot)];
-    });
+    const accepted = yield* Ref.modify(plansRef, (plans) =>
+      plans.has(record.id) ? [false, plans] : [true, new Map(plans).set(record.id, snapshot)],
+    );
     if (!accepted) {
       return yield* acceptRunError(`Run ${record.id} already has a Plan`);
     }
@@ -236,10 +257,7 @@ export const makeMemory = Effect.gen(function* () {
   });
 
   const updateRun = Effect.fn("RunLedger.updateRun")(function* (runId: RunId, update: RunUpdate) {
-    const updated = yield* Ref.modify(runsRef, (runs) => {
-      const running = runs.some((run) => run.id === runId && run.status === "running");
-      return [running, running ? patchRun(runs, runId, (run) => applyUpdate(run, update)) : runs];
-    });
+    const updated = yield* Ref.modify(runsRef, (runs) => updateIfRunning(runs, runId, update));
     if (!updated) return yield* logRunUpdateRefused(update.status);
     yield* logRunSettled(update.status);
   });
@@ -321,10 +339,7 @@ export const makeMemory = Effect.gen(function* () {
       Ref.update(sessionsRef, (sessions) => new Map(sessions).set(session.id, session)),
     getSession,
     recordSessionHandle: (id: SessionId, handle: string) =>
-      Ref.update(sessionsRef, (sessions) => {
-        const existing = sessions.get(id);
-        return existing ? new Map(sessions).set(id, withHandle(existing, handle)) : sessions;
-      }),
+      Ref.update(sessionsRef, (sessions) => withSessionHandle(sessions, id, handle)),
     sessionForBranch: (workspace: WorkspaceId, branch: BranchName) =>
       Effect.map(
         Ref.get(runsRef),
@@ -384,25 +399,15 @@ export const makeMemory = Effect.gen(function* () {
       Effect.map(Ref.get(runsRef), (runs) => runs.find((run) => run.id === runId) ?? null),
     getRunSummary: (runId: RunId) =>
       Effect.all([Ref.get(runsRef), Ref.get(eventsRef)], { concurrency: 1 }).pipe(
-        Effect.map(([runs, events]) => {
-          const run = runs.find((candidate) => candidate.id === runId);
-          return run ? summaryOf(events)(run) : null;
-        }),
+        Effect.map(([runs, events]) => runSummaryOf(runs, events, runId)),
       ),
     latestSeq: (runId: RunId): Effect.Effect<number | null, RunLedgerError> =>
       Effect.map(Ref.get(eventsRef), (events) => eventsForRun(events, runId).at(-1)?.seq ?? null),
     events: (runId: RunId): Stream.Stream<RunEvent, RunLedgerError> =>
       Stream.unwrap(
-        Effect.map(Ref.get(eventsRef), (events) => {
-          const snapshot = eventsForRun(events, runId);
-          return Stream.paginate(0, (index) => {
-            const page = eventPageAt(snapshot, index);
-            return Effect.succeed([page, nextPageIndex(index, page)] satisfies readonly [
-              ReadonlyArray<RunEvent>,
-              Option.Option<number>,
-            ]);
-          });
-        }),
+        Effect.map(Ref.get(eventsRef), (events) =>
+          Stream.paginate(0, eventPageFrom(eventsForRun(events, runId))),
+        ),
       ),
   } as const;
 });
