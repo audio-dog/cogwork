@@ -263,7 +263,7 @@ layer(NodeServices.layer)((it) => {
         [],
       );
       assert.isNotEmpty(contributions.filter(({ kind }) => kind === "mcp-server"));
-    }).pipe(Effect.provide(shippedCatalogLayer)),
+    }).pipe(Effect.provide(shippedCatalogLayer())),
   );
 
   it.effect("installs nothing when the manifest is unreadable", () =>

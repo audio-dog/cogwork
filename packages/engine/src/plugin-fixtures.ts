@@ -154,22 +154,23 @@ export const fixtureLayer = (connections: typeof connectionStoreLayer = connecti
     ),
   ).pipe(Layer.provideMerge(PluginFixture.layer));
 
-export const shippedCatalogLayer = Layer.unwrap(
-  Effect.gen(function* () {
-    const fs = yield* FileSystem.FileSystem;
-    const path = yield* Path.Path;
-    const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-shipped-plugins-" });
-    const storePath = path.join(root, "control.db");
-    const fixture = {
-      root,
-      catalogPath: yield* path.fromFileUrl(new URL("../plugins/catalog.json", import.meta.url)),
-      bundlePath: root,
-      storePath,
-      provisionRoot: path.join(root, "provisioned"),
-    };
-    return managerLayerFor(fixture, connectionStoreLayer, storeLayerAt(storePath));
-  }),
-);
+export const shippedCatalogLayer = (connections: typeof connectionStoreLayer = connectionStoreLayer) =>
+  Layer.unwrap(
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-shipped-plugins-" });
+      const storePath = path.join(root, "control.db");
+      const fixture = {
+        root,
+        catalogPath: yield* path.fromFileUrl(new URL("../plugins/catalog.json", import.meta.url)),
+        bundlePath: root,
+        storePath,
+        provisionRoot: path.join(root, "provisioned"),
+      };
+      return managerLayerFor(fixture, connections, storeLayerAt(storePath));
+    }),
+  );
 
 export const overviewFromNewManager = (fixture: PluginFixtureState) =>
   Effect.flatMap(PluginManager, (plugins) => plugins.overview).pipe(

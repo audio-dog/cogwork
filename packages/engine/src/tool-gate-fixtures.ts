@@ -163,13 +163,16 @@ export const inMemoryGateServer = Layer.mergeAll(
   ),
 );
 
-export const toolGateTestLayer = toolGateLayer.pipe(
-  Layer.provide(vendorClient),
-  Layer.provideMerge(Layer.effect(VendorCalls, Ref.make<ReadonlyArray<VendorCall>>([]))),
-  Layer.provideMerge(inMemoryGateServer),
-  Layer.provide(SecureRandom.layerWebCrypto),
-  Layer.provide(linearConnectionStore),
-);
+export const toolGateLayerWith = (connections: typeof linearConnectionStore) =>
+  toolGateLayer.pipe(
+    Layer.provide(vendorClient),
+    Layer.provideMerge(Layer.effect(VendorCalls, Ref.make<ReadonlyArray<VendorCall>>([]))),
+    Layer.provideMerge(inMemoryGateServer),
+    Layer.provide(SecureRandom.layerWebCrypto),
+    Layer.provide(connections),
+  );
+
+export const toolGateTestLayer = toolGateLayerWith(linearConnectionStore);
 
 const decodeJson = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unknown));
 
