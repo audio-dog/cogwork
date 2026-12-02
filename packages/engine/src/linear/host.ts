@@ -26,6 +26,7 @@ import type { LinearClientService } from "./client";
 import type { RawIssue } from "./client-issue-mapping";
 import { isResolvedState } from "./client-queries";
 import type { LinearTeamRef } from "./client-transport";
+import { labelledReadsOf } from "./labelled-reads";
 import { hasCogworkMarker, wireCodec } from "./markers";
 
 interface LinearTarget extends LinearTeamRef {
@@ -179,6 +180,7 @@ const triggerRead = Effect.fn("linear.triggerRead")(function* (
 });
 
 export const issueReadsOf = (client: LinearClientService) => {
+  const readLabelled = labelledReadsOf(client);
   return {
     observe: (workspace: WorkspaceIssueTrackerBinding) =>
       listItems(workspace, (target) => client.observeIssues(target, null)),
@@ -195,7 +197,10 @@ export const issueReadsOf = (client: LinearClientService) => {
       ),
     openItemsWithLabel: (workspace: WorkspaceIssueTrackerBinding, label: string) =>
       triggerRead(workspace, (target) =>
-        client.observeLabelledIssues(target, label, workspace.config.issueTracker.assigneeAllowlist),
+        readLabelled(workspace.config.id, target, {
+          label,
+          assigneeIds: workspace.config.issueTracker.assigneeAllowlist,
+        }),
       ),
     readItem: Effect.fn("linear.readItem")(function* (
       workspace: WorkspaceIssueTrackerBinding,

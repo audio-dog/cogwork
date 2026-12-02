@@ -15,9 +15,11 @@ import { Button } from "@cogwork/ui/components/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@cogwork/ui/components/empty";
 import { ItemContent, ItemDescription, ItemTitle } from "@cogwork/ui/components/item";
 import { TooltipProvider } from "@cogwork/ui/components/tooltip";
+import { useAtom } from "@effect/atom-react";
 import { RiArrowLeftSLine, RiBox3Line, RiCheckLine, RiDeleteBinLine, RiSubtractLine } from "@remixicon/react";
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import {
   type Contribution,
@@ -67,8 +69,10 @@ function SetupRow({ step }: { step: SetupStep }) {
   );
 }
 
+const uninstallOpenAtom = Atom.family((_instance: string) => Atom.make(false));
+
 function UninstallDialog({ plugin }: { plugin: InstalledPlugin }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useAtom(uninstallOpenAtom(useId()));
   const {
     actions: { uninstallPlugin },
   } = useConfiguration();
@@ -112,6 +116,9 @@ export function PluginDetail({ plugin }: { plugin: InstalledPlugin }) {
     meta: { plugins, pluginFailure },
   } = useConfiguration();
   const rows = plugins.contributionsOf(plugin);
+  const kindGroups = contributionKinds
+    .map((kind) => ({ kind, ofKind: rows.filter((contribution) => contribution.kind === kind) }))
+    .filter(({ ofKind }) => ofKind.length > 0);
   const remaining = plugin.setup.filter((step) => !step.done);
 
   return (
@@ -162,18 +169,14 @@ export function PluginDetail({ plugin }: { plugin: InstalledPlugin }) {
           </ListSection>
         ) : null}
 
-        {contributionKinds.map((kind) => {
-          const ofKind = rows.filter((contribution) => contribution.kind === kind);
-          if (ofKind.length === 0) return null;
-          return (
-            <ListSection key={kind}>
-              <ListSectionHeader title={kindLabelsPlural[kind]} count={ofKind.length} />
-              <ListSectionRows items={ofKind} keyOf={(contribution) => contribution.id}>
-                {(contribution) => <ContributionRow contribution={contribution} />}
-              </ListSectionRows>
-            </ListSection>
-          );
-        })}
+        {kindGroups.map(({ kind, ofKind }) => (
+          <ListSection key={kind}>
+            <ListSectionHeader title={kindLabelsPlural[kind]} count={ofKind.length} />
+            <ListSectionRows items={ofKind} keyOf={(contribution) => contribution.id}>
+              {(contribution) => <ContributionRow contribution={contribution} />}
+            </ListSectionRows>
+          </ListSection>
+        ))}
 
         {rows.length === 0 ? (
           <Empty className="py-8">

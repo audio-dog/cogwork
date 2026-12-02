@@ -1,9 +1,11 @@
 import { Input } from "@cogwork/ui/components/input";
 import { Textarea } from "@cogwork/ui/components/textarea";
+import { useAtom } from "@effect/atom-react";
 import { useDebouncedCallback } from "@react-hookz/web";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
-import { type Ref, useRef, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type Ref, useId, useRef } from "react";
 
 interface BufferedTextState {
   readonly server: string;
@@ -11,10 +13,14 @@ interface BufferedTextState {
   readonly dirty: boolean;
 }
 
+const bufferedTextAtom = Atom.family((_instance: string) =>
+  Atom.make<BufferedTextState>({ server: "", text: "", dirty: false }),
+);
+
 class FieldSaveRefused extends Data.TaggedError("FieldSaveRefused")<{ readonly cause: unknown }> {}
 
 const useBufferedText = (value: string, save: (text: string) => Promise<string>) => {
-  const [state, setState] = useState<BufferedTextState>({ server: value, text: value, dirty: false });
+  const [state, setState] = useAtom(bufferedTextAtom(useId()));
   const submitted = useRef(value);
   const generation = useRef(0);
   const editing = useRef(false);

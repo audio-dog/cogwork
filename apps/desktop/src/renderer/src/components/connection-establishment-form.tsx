@@ -24,10 +24,12 @@ import {
 import { Input } from "@cogwork/ui/components/input";
 import { RadioGroup, RadioGroupItem } from "@cogwork/ui/components/radio-group";
 import { Spinner } from "@cogwork/ui/components/spinner";
+import { useAtom } from "@effect/atom-react";
 import { revalidateLogic, useForm } from "@tanstack/react-form";
 import * as Effect from "effect/Effect";
+import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
-import { type ComponentProps, type ReactNode, useId, useState } from "react";
+import { type ComponentProps, type ReactNode, useId } from "react";
 
 import {
   CredentialSourceTag,
@@ -186,6 +188,9 @@ function AccountField({
   );
 }
 
+const establishmentOpenAtom = Atom.family((_instance: string) => Atom.make(false));
+const establishmentRefusalAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+
 export function ConnectionEstablishmentDialog({
   system,
   account,
@@ -203,25 +208,23 @@ export function ConnectionEstablishmentDialog({
   readonly submitLabel: string;
   readonly onEstablish: (establishment: ConnectionEstablishment) => Promise<string | null>;
 }) {
-  const [open, setOpen] = useState(false);
-  const [refusal, setRefusal] = useState<string | null>(null);
   const fieldId = useId();
+  const [open, setOpen] = useAtom(establishmentOpenAtom(fieldId));
+  const [refusal, setRefusal] = useAtom(establishmentRefusalAtom(fieldId));
   const showsCredentialSource = system !== "granola" && system !== "slack";
   const form = useForm({
     defaultValues: emptyEstablishmentFields(system, account),
     validationLogic: revalidateLogic(),
     validators: { onDynamic: EstablishmentFieldsValidator },
     onSubmit: ({ value }) =>
-      Effect.runPromise(
-        Effect.gen(function* () {
-          setRefusal(null);
-          const establishment = yield* establishmentFrom(value);
-          const refused = yield* Effect.promise(() => onEstablish(establishment));
-          if (refused !== null) return setRefusal(refused);
-          setOpen(false);
-          form.reset();
-        }),
-      ),
+      Effect.gen(function* () {
+        setRefusal(null);
+        const establishment = yield* establishmentFrom(value);
+        const refused = yield* Effect.promise(() => onEstablish(establishment));
+        if (refused !== null) return setRefusal(refused);
+        setOpen(false);
+        form.reset();
+      }).pipe(Effect.runPromise),
   });
 
   const openChange = (next: boolean) => {
@@ -276,32 +279,34 @@ export function ConnectionEstablishmentDialog({
 
             <form.Subscribe selector={(state) => state.values.source}>
               {(source) => {
-                if (source === "Stored" || source === "GitHubCli") return null;
+                const typedCredential = source !== "Stored" && source !== "GitHubCli";
                 const secret = source === "ApiKey";
                 return (
-                  <form.Field name={secret ? "apiKey" : "environment"}>
-                    {(field) => {
-                      const invalid = field.state.meta.isTouched && !field.state.meta.isValid;
-                      return (
-                        <Field data-invalid={invalid}>
-                          <FieldLabel htmlFor={`${fieldId}-credential`}>
-                            {secret ? "API key" : "Environment variable"}
-                          </FieldLabel>
-                          <Input
-                            id={`${fieldId}-credential`}
-                            name={field.name}
-                            type={secret ? "password" : "text"}
-                            value={field.state.value}
-                            onBlur={field.handleBlur}
-                            onChange={(event) => field.handleChange(event.target.value)}
-                            aria-invalid={invalid}
-                            autoComplete="off"
-                          />
-                          {invalid ? <FieldError errors={field.state.meta.errors} /> : null}
-                        </Field>
-                      );
-                    }}
-                  </form.Field>
+                  typedCredential && (
+                    <form.Field name={secret ? "apiKey" : "environment"}>
+                      {(field) => {
+                        const invalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                        return (
+                          <Field data-invalid={invalid}>
+                            <FieldLabel htmlFor={`${fieldId}-credential`}>
+                              {secret ? "API key" : "Environment variable"}
+                            </FieldLabel>
+                            <Input
+                              id={`${fieldId}-credential`}
+                              name={field.name}
+                              type={secret ? "password" : "text"}
+                              value={field.state.value}
+                              onBlur={field.handleBlur}
+                              onChange={(event) => field.handleChange(event.target.value)}
+                              aria-invalid={invalid}
+                              autoComplete="off"
+                            />
+                            {invalid ? <FieldError errors={field.state.meta.errors} /> : null}
+                          </Field>
+                        );
+                      }}
+                    </form.Field>
+                  )
                 );
               }}
             </form.Subscribe>

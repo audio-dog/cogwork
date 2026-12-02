@@ -103,19 +103,16 @@ const isConsecutiveWindow = (state: HealthSignalState, sampledAtMillis: number) 
 
 const nextUtcDay = (millis: number) => (Math.floor(millis / dayMillis) + 1) * dayMillis;
 
-const heapHeadroomPercent = (reading: ProcessHealthReading) => {
-  if (reading.heapLimitBytes <= 0) return null;
-  return (Math.max(0, reading.heapLimitBytes - reading.heapUsedBytes) / reading.heapLimitBytes) * 100;
-};
+const heapHeadroomPercent = (reading: ProcessHealthReading) =>
+  (Math.max(0, reading.heapLimitBytes - reading.heapUsedBytes) / reading.heapLimitBytes) * 100;
 
 const heapHealthSignal = (process: "daemon" | "renderer", reading: ProcessHealthReading) => {
-  const observed = heapHeadroomPercent(reading);
-  if (observed === null) return [];
+  if (reading.heapLimitBytes <= 0) return [];
   return [
     {
       signal: "heap-headroom",
       subsystem: process,
-      observed,
+      observed: heapHeadroomPercent(reading),
       threshold: 25,
       unit: "%",
       direction: "below",

@@ -32,8 +32,7 @@ export interface GitHubIssueCreateInput {
 
 export const repoRefFromRepository = (repository: string) => {
   const [owner, name, extra] = repository.split("/");
-  if (!owner || !name || extra) return null;
-  return { owner, name, tokenEnv: "GITHUB_TOKEN" };
+  return owner && name && !extra ? { owner, name, tokenEnv: "GITHUB_TOKEN" } : null;
 };
 
 export type ReviewDecision = "changes-requested" | "approved" | "none";
@@ -198,6 +197,8 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     );
     return actionsJobLogExcerpt(log);
   });
+  const issues = makeIssueClient(transport);
+  const pulls = makePullClient(transport);
   const actionsJobLogExcerpts = yield* Cache.makeWith(readActionsJobLogExcerpt, {
     capacity: actionsJobLogCapacity,
     timeToLive: actionsJobLogTimeToLive,
@@ -213,8 +214,8 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
       const user = yield* Effect.mapError(decodeAuthenticatedUser(json), toUnavailable);
       return user.login;
     }),
-    ...makeIssueClient(transport),
-    ...makePullClient(transport),
+    ...issues,
+    ...pulls,
     verifyCredential: (token: Redacted.Redacted<string>) =>
       execute(HttpClientRequest.get("https://api.github.com/user"), token, (response) => response.json).pipe(
         Effect.mapError((error) => error.error),

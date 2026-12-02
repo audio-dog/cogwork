@@ -8,9 +8,11 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@cogwork/ui/components/empty";
+import { useAtom } from "@effect/atom-react";
 import { useTimeoutEffect } from "@react-hookz/web";
 import { RiErrorWarningLine, RiFlashlightLine, RiRestartLine, RiShutDownLine } from "@remixicon/react";
-import { createContext, type ReactNode, use, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { createContext, type ReactNode, use, useId } from "react";
 
 import { useBoard } from "../features/activity-session";
 import { type BrokenReason, brokenReason, type Treatment, treatmentFor } from "../features/engine-gate";
@@ -86,8 +88,10 @@ function RestartEngineButton({ size }: { size?: "sm" }) {
   );
 }
 
+const connectingPersistedAtom = Atom.family((_instance: string) => Atom.make(false));
+
 function ConnectingFull({ children }: { children: ReactNode }) {
-  const [persisted, setPersisted] = useState(false);
+  const [persisted, setPersisted] = useAtom(connectingPersistedAtom(useId()));
   useTimeoutEffect(() => setPersisted(true), CONNECTING_HINT_MS);
   return (
     <div className="relative size-full">

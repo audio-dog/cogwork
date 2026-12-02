@@ -53,7 +53,7 @@ import {
   ItemTitle,
 } from "@cogwork/ui/components/item";
 import { Spinner } from "@cogwork/ui/components/spinner";
-import { useAtom, useAtomSet, useAtomValue } from "@effect/atom-react";
+import { useAtom, useAtomInitialValues, useAtomSet, useAtomValue } from "@effect/atom-react";
 import {
   RiAlertLine,
   RiCheckLine,
@@ -66,7 +66,8 @@ import { Link, linkOptions } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { createContext, type FormEvent, type ReactNode, use, useId, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentType, createContext, type FormEvent, type ReactNode, use, useId } from "react";
 
 import {
   connectionsAtom,
@@ -204,15 +205,21 @@ function ReconnectConnectionDialog({ item }: { readonly item: ConnectionItem }) 
   );
 }
 
+const granolaOpenAtom = Atom.family((_instance: string) => Atom.make(false));
+const granolaAccountAtom = Atom.family((_instance: string) => Atom.make(""));
+const loginRefusalAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+const loginSubmittingAtom = Atom.family((_instance: string) => Atom.make(false));
+
 function GranolaLoginDialog({ item }: { readonly item: ConnectionItem }) {
   const {
     actions: { loginGranola },
   } = useConnections();
-  const [open, setOpen] = useState(false);
-  const [account, setAccount] = useState(item.connection?.account ?? "");
-  const [refusal, setRefusal] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
   const accountId = useId();
+  useAtomInitialValues([[granolaAccountAtom(accountId), item.connection?.account ?? ""]]);
+  const [open, setOpen] = useAtom(granolaOpenAtom(accountId));
+  const [account, setAccount] = useAtom(granolaAccountAtom(accountId));
+  const [refusal, setRefusal] = useAtom(loginRefusalAtom(accountId));
+  const [submitting, setSubmitting] = useAtom(loginSubmittingAtom(accountId));
   const openChange = (next: boolean) => {
     setOpen(next);
     setRefusal(null);
@@ -221,15 +228,13 @@ function GranolaLoginDialog({ item }: { readonly item: ConnectionItem }) {
     event.preventDefault();
     if (submitting) return;
     setSubmitting(true);
-    return Effect.runPromise(
-      Effect.gen(function* () {
-        const result = yield* Effect.promise(() => loginGranola(account.trim()));
-        setSubmitting(false);
-        setRefusal(result);
-        if (result !== null) return;
-        setOpen(false);
-      }),
-    );
+    return Effect.gen(function* () {
+      const result = yield* Effect.promise(() => loginGranola(account.trim()));
+      setSubmitting(false);
+      setRefusal(result);
+      if (result !== null) return;
+      setOpen(false);
+    }).pipe(Effect.runPromise);
   };
   return (
     <Dialog open={open} onOpenChange={openChange}>
@@ -272,8 +277,7 @@ function RemoveConnectionDialog({ item }: { readonly item: ConnectionItem }) {
     actions: { remove },
   } = useConnections();
   const connection = item.connection;
-  if (!connection) return null;
-  return (
+  return connection ? (
     <AlertDialog>
       <AlertDialogTrigger render={<Button size="sm" variant="ghost" />}>
         <RiDeleteBinLine data-icon="inline-start" />
@@ -295,7 +299,7 @@ function RemoveConnectionDialog({ item }: { readonly item: ConnectionItem }) {
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  );
+  ) : null;
 }
 
 function ConnectionSystemTile({ system }: { readonly system: ConnectionSystem }) {
@@ -390,11 +394,17 @@ function ConnectionCard({ item }: { readonly item: ConnectionItem }) {
   );
 }
 
+const connectionMutationDialogs = {
+  none: () => null,
+  establish: ({ item }: { readonly item: ConnectionItem }) => (
+    <EstablishConnectionDialog system={item.system} />
+  ),
+  "re-connect": ReconnectConnectionDialog,
+} satisfies Record<ReturnType<typeof connectionAction>, ComponentType<{ readonly item: ConnectionItem }>>;
+
 function ConnectionMutationDialog({ item }: { readonly item: ConnectionItem }) {
-  const action = connectionAction(item);
-  if (action === "none") return null;
-  if (action === "establish") return <EstablishConnectionDialog system={item.system} />;
-  return <ReconnectConnectionDialog item={item} />;
+  const MutationDialog = connectionMutationDialogs[connectionAction(item)];
+  return <MutationDialog item={item} />;
 }
 
 function GranolaConnectionActions({ item }: { readonly item: ConnectionItem }) {
@@ -423,18 +433,17 @@ function SlackConnectionAction({ item }: { readonly item: ConnectionItem }) {
   const {
     actions: { loginSlack },
   } = useConnections();
-  const [submitting, setSubmitting] = useState(false);
-  const [refusal, setRefusal] = useState<string | null>(null);
+  const instance = useId();
+  const [submitting, setSubmitting] = useAtom(loginSubmittingAtom(instance));
+  const [refusal, setRefusal] = useAtom(loginRefusalAtom(instance));
   const submit = () => {
     if (submitting) return;
     setSubmitting(true);
-    return Effect.runPromise(
-      Effect.gen(function* () {
-        const result = yield* Effect.promise(() => loginSlack());
-        setSubmitting(false);
-        setRefusal(result);
-      }),
-    );
+    return Effect.gen(function* () {
+      const result = yield* Effect.promise(() => loginSlack());
+      setSubmitting(false);
+      setRefusal(result);
+    }).pipe(Effect.runPromise);
   };
   return (
     <div className="flex flex-col items-end gap-1">

@@ -44,11 +44,13 @@ const collectOutput = (account: string, stream: Stream.Stream<Uint8Array, Platfo
   Stream.runFoldEffect(
     stream,
     () => Buffer.alloc(0),
-    (buffer, chunk) => {
-      const combined = Buffer.concat([buffer, chunk]);
-      if (combined.length <= outputLimit) return Effect.succeed(combined);
-      return Effect.fail(failure(account, "GitHub CLI (`gh`) output exceeds 64 KiB"));
-    },
+    (buffer, chunk) =>
+      Effect.succeed(Buffer.concat([buffer, chunk])).pipe(
+        Effect.filterOrFail(
+          (combined) => combined.length <= outputLimit,
+          () => failure(account, "GitHub CLI (`gh`) output exceeds 64 KiB"),
+        ),
+      ),
   ).pipe(Effect.map((output) => output.toString("utf8")));
 
 const capture = (
@@ -56,20 +58,18 @@ const capture = (
   account: string,
   args: ReadonlyArray<string>,
 ) =>
-  Effect.scoped(
-    Effect.flatMap(
-      spawner.spawn(ChildProcess.make("gh", [...args], { forceKillAfter: "1 second" })),
-      (handle) =>
-        Effect.all(
-          {
-            stdout: collectOutput(account, handle.stdout),
-            stderr: Stream.runDrain(handle.stderr),
-            exitCode: handle.exitCode,
-          },
-          { concurrency: "unbounded" },
-        ),
+  spawner.spawn(ChildProcess.make("gh", [...args], { forceKillAfter: "1 second" })).pipe(
+    Effect.flatMap((handle) =>
+      Effect.all(
+        {
+          stdout: collectOutput(account, handle.stdout),
+          stderr: Stream.runDrain(handle.stderr),
+          exitCode: handle.exitCode,
+        },
+        { concurrency: "unbounded" },
+      ),
     ),
-  ).pipe(
+    Effect.scoped,
     Effect.mapError((error) => processFailure(account, error)),
     Effect.timeoutOrElse({
       duration: commandDeadline,
@@ -80,11 +80,13 @@ const capture = (
 const requireOutput = (
   account: string,
   result: { readonly stdout: string; readonly exitCode: ChildProcessSpawner.ExitCode },
-) => {
-  const output = result.stdout.trim();
-  if (result.exitCode === 0 && output !== "") return Effect.succeed(output);
-  return Effect.fail(failure(account, "Run `gh auth login` and retry"));
-};
+) =>
+  Effect.succeed(result.stdout.trim()).pipe(
+    Effect.filterOrFail(
+      (output) => result.exitCode === 0 && output !== "",
+      () => failure(account, "Run `gh auth login` and retry"),
+    ),
+  );
 
 const acquisitionLifetime = (exit: Exit.Exit<Redacted.Redacted<string>, CredentialError>) =>
   Exit.isSuccess(exit) ? successLifetime : Duration.zero;
