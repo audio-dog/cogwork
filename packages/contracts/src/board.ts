@@ -77,8 +77,8 @@ export const workspaceStateFromInfo = (info: WorkspaceInfo) => ({
 
 export const workspaceFailureState = (failure: WorkspaceFailureInfo) => ({
   _tag: "Failed" as const,
-  ...(failure.id ? { id: failure.id } : {}),
-  ...(failure.displayName ? { displayName: failure.displayName } : {}),
+  id: failure.id,
+  displayName: failure.displayName,
   source: failure.source,
   message: failure.message,
 });

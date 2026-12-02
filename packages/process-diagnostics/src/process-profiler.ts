@@ -4,6 +4,8 @@ import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
+import * as MutableRef from "effect/MutableRef";
+import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
@@ -30,7 +32,7 @@ export class ProcessProfileError extends Schema.TaggedError<
 }) {}
 
 export interface ProcessInspector {
-  readonly takeHeapSnapshot: (write: (chunk: string) => unknown) => Effect.Effect<void, ProcessProfileError>;
+  readonly takeHeapSnapshot: (write: (chunk: string) => void) => Effect.Effect<void, ProcessProfileError>;
   readonly startCpuProfile: Effect.Effect<void, ProcessProfileError>;
   readonly stopCpuProfile: Effect.Effect<unknown, ProcessProfileError>;
 }
@@ -45,7 +47,7 @@ export interface ProcessProfilerPlatform {
   readonly writeFile: (path: string, contents: string) => Effect.Effect<void, ProcessProfileError>;
   readonly writeChunks: (
     path: string,
-    produce: (write: (chunk: string) => unknown) => Effect.Effect<void, ProcessProfileError>,
+    produce: (write: (chunk: string) => void) => Effect.Effect<void, ProcessProfileError>,
   ) => Effect.Effect<void, ProcessProfileError>;
 }
 
@@ -192,20 +194,18 @@ export const makeLiveProcessProfiler = Effect.fn("ProcessProfiler.live")(functio
           catch: profileError("open heap snapshot"),
         }),
         (writer) => {
-          const state: { failure: unknown } = { failure: null };
+          const failure = MutableRef.make(Option.none<ProcessProfileError>());
           return produce((chunk) => {
-            if (state.failure !== null) return;
+            if (Option.isSome(MutableRef.get(failure))) return;
             try {
               writer.write(chunk);
             } catch (cause) {
-              state.failure = cause;
+              MutableRef.set(failure, Option.some(profileError("write heap snapshot")(cause)));
             }
           }).pipe(
             Effect.andThen(
               Effect.suspend(() =>
-                state.failure === null
-                  ? Effect.void
-                  : Effect.fail(profileError("write heap snapshot")(state.failure)),
+                Option.match(MutableRef.get(failure), { onNone: () => Effect.void, onSome: Effect.fail }),
               ),
             ),
           );

@@ -29,8 +29,16 @@ const inlineMcpConfig = (servers: ReadonlyArray<ExternalHarnessRuntime.ExternalH
 // lookup by default, and `gh` then fails with `x509: OSStatus -26276`.
 const goTlsMachServices = ["com.apple.trustd.agent"];
 
-const sandboxNetwork = (allowedDomains: ReadonlyArray<string>) =>
-  allowedDomains.length === 0 ? { allowedDomains } : { allowedDomains, allowMachLookup: goTlsMachServices };
+const gateHosts = (servers: ReadonlyArray<ExternalHarnessRuntime.ExternalHarnessMcpServer>) => [
+  ...new Set(servers.map(({ endpoint }) => new URL(endpoint).hostname)),
+];
+
+const sandboxNetwork = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) => {
+  const allowedDomains = [...request.access.allowedDomains, ...gateHosts(request.mcp)];
+  return request.access.allowedDomains.length === 0
+    ? { allowedDomains }
+    : { allowedDomains, allowMachLookup: goTlsMachServices };
+};
 
 // The person's claude.ai connectors. Claude Code loads them only under host authentication, so a BYOK
 // Run has none of these tools. Each rule names one read tool: a server-wide rule such as
@@ -51,7 +59,7 @@ const nativeSettings = (request: ExternalHarnessRuntime.ExternalHarnessResolvedR
     // setting in this argument, the sandbox included.
     attribution: { commit: "", pr: "", sessionUrl: false },
     permissions: {
-      allow: claudeAiConnectorReadTools,
+      allow: [...claudeAiConnectorReadTools, ...request.mcp.map(({ name }) => `mcp__${name}`)],
       deny: (request.access.policy.commands?.deny ?? []).map((rule) => `Bash(${rule})`),
     },
     sandbox: {
@@ -59,7 +67,7 @@ const nativeSettings = (request: ExternalHarnessRuntime.ExternalHarnessResolvedR
       failIfUnavailable: true,
       allowUnsandboxedCommands: false,
       autoAllowBashIfSandboxed: request.policy === "full",
-      network: sandboxNetwork(request.access.allowedDomains),
+      network: sandboxNetwork(request),
     },
   });
 

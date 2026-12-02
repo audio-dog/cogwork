@@ -52,8 +52,10 @@ describe("RunLedger (memory)", () => {
 
         yield* ledger.crashRunning(workspace, workItem, 5000);
 
-        const statuses = yield* Effect.forEach(["crash-running", "crash-done"], (id) =>
-          Effect.map(ledger.getRun(runId(id)), (run) => [run?.status, run?.endedAtMillis]),
+        const statuses = yield* Effect.forEach(
+          ["crash-running", "crash-done"],
+          (id) => Effect.map(ledger.getRun(runId(id)), (run) => [run?.status, run?.endedAtMillis]),
+          { concurrency: 1 },
         );
         assert.deepStrictEqual(statuses, [
           ["crashed", 5000],
@@ -80,13 +82,16 @@ describe("RunLedger (memory)", () => {
 
           yield* ledger.closeRunning(workspace, workItem, 5000);
 
-          const state = yield* Effect.forEach(["running", "other-running", "done"], (id) =>
-            Effect.map(ledger.getRun(runId(id)), (run) => [
-              run?.status,
-              run?.endedAtMillis,
-              run?.session,
-              run?.usage,
-            ]),
+          const state = yield* Effect.forEach(
+            ["running", "other-running", "done"],
+            (id) =>
+              Effect.map(ledger.getRun(runId(id)), (run) => [
+                run?.status,
+                run?.endedAtMillis,
+                run?.session,
+                run?.usage,
+              ]),
+            { concurrency: 1 },
           );
           assert.deepStrictEqual(state, [
             ["failed", 5000, session, null],
@@ -156,8 +161,10 @@ describe("RunLedger (memory)", () => {
 
         yield* ledger.interruptRunning(4000, 5000);
 
-        const statuses = yield* Effect.forEach(["stale", "in-flight", "done"], (id) =>
-          Effect.map(ledger.getRun(runId(id)), (run) => [run?.status, run?.endedAtMillis]),
+        const statuses = yield* Effect.forEach(
+          ["stale", "in-flight", "done"],
+          (id) => Effect.map(ledger.getRun(runId(id)), (run) => [run?.status, run?.endedAtMillis]),
+          { concurrency: 1 },
         );
         assert.deepStrictEqual(statuses, [
           ["running", null],
@@ -183,8 +190,10 @@ describe("RunLedger (memory)", () => {
 
         yield* ledger.interruptRunningBefore(4000, 5000);
 
-        const statuses = yield* Effect.forEach(["orphan", "fresh", "done"], (id) =>
-          Effect.map(ledger.getRun(runId(id)), (run) => [run?.status, run?.endedAtMillis]),
+        const statuses = yield* Effect.forEach(
+          ["orphan", "fresh", "done"],
+          (id) => Effect.map(ledger.getRun(runId(id)), (run) => [run?.status, run?.endedAtMillis]),
+          { concurrency: 1 },
         );
         assert.deepStrictEqual(statuses, [
           ["interrupted", 5000],

@@ -91,7 +91,7 @@ export interface RunPlanFacts {
   readonly handback: HandbackRecord | null;
   readonly gitOperationInProgress: GitOperationInProgress | null;
   readonly skills: RunPlan["skills"];
-  readonly mcp: PluginMcpServers;
+  readonly mcp: Omit<PluginMcpServers, "gated">;
   readonly subagents: RunPlan["subagents"];
 }
 

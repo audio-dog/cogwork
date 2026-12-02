@@ -159,13 +159,15 @@ layer(NodeServices.layer)((it) => {
           Effect.andThen(coordination.claim(item, { operation, lineage })),
           Effect.flatMap((claim) =>
             Effect.result(coordination.claim(item, { operation, lineage })).pipe(
-              Effect.flatMap((duplicate) =>
-                coordination.release(item, claim).pipe(
-                  Effect.andThen(TestClock.setTime(1)),
-                  Effect.andThen(coordination.claim(item, { operation, lineage })),
-                  Effect.andThen(Effect.result(coordination.release(item, claim))),
-                  Effect.map((stale) => [duplicate, stale] as const),
-                ),
+              Effect.zipWith(
+                coordination
+                  .release(item, claim)
+                  .pipe(
+                    Effect.andThen(TestClock.setTime(1)),
+                    Effect.andThen(coordination.claim(item, { operation, lineage })),
+                    Effect.andThen(Effect.result(coordination.release(item, claim))),
+                  ),
+                (duplicate, stale) => [duplicate, stale] as const,
               ),
             ),
           ),

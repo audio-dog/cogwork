@@ -278,6 +278,16 @@ const childRequest = (request: ExternalHarnessResolvedRequest, model: string) =>
     subagents: [],
   }) satisfies ExternalHarnessResolvedRequest;
 
+const childAdapter = <Adapter extends AnyTextAdapter>(
+  descriptor: ExternalHarnessDescriptor<Adapter>,
+  child: ExternalHarnessResolvedRequest,
+) =>
+  descriptor.makeAdapter({
+    model: descriptor.projectModel(child),
+    nativeAuthentication: "host",
+    request: child,
+  });
+
 const openChat = <Adapter extends AnyTextAdapter>(
   descriptor: ExternalHarnessDescriptor<Adapter>,
   request: ExternalHarnessResolvedRequest,
@@ -304,14 +314,9 @@ const openChat = <Adapter extends AnyTextAdapter>(
     ...extra,
     ...(writesWorkspaceFiles(workspaceDefinition) ? [] : [satisfiedProjection()]),
   ];
-  const runner = modelLevelRunner(descriptor.modelLevels ?? {}, model, (childModel) => {
-    const child = childRequest(request, childModel);
-    return descriptor.makeAdapter({
-      model: descriptor.projectModel(child),
-      nativeAuthentication: "host",
-      request: child,
-    });
-  });
+  const runner = modelLevelRunner(descriptor.modelLevels ?? {}, model, (childModel) =>
+    childAdapter(descriptor, childRequest(request, childModel)),
+  );
   const subagents = subagentProjection(
     request.subagents,
     { runId: request.identity.run, threadId: request.identity.session, tools: request.tools },
@@ -329,6 +334,62 @@ const openChat = <Adapter extends AnyTextAdapter>(
   );
   return { abortController, stream };
 };
+
+const abortChat = (abortController: AbortController) =>
+  Effect.sync(() => {
+    abortController.abort();
+  });
+
+const chatEvents = <Adapter extends AnyTextAdapter>(
+  descriptor: ExternalHarnessDescriptor<Adapter>,
+  resolved: ExternalHarnessResolvedRequest,
+  secretValues: ReadonlyArray<string>,
+  feed: SubagentFeed,
+  { stream, abortController }: ReturnType<typeof openChat>,
+) =>
+  withUsage(
+    resolved,
+    descriptor.estimateUsage ?? preserveUsage,
+    mergeSubagentFeed(
+      bridgeChat(
+        abortOnReturn(stream, abortController),
+        descriptor.turnDiagnostics ?? descriptor.diagnostics,
+        descriptor.turnDiagnostics ?? descriptor.diagnostics,
+      ),
+      feed,
+    ).pipe(
+      Stream.map((event) => normalizeFileEvent(event, resolved.checkout.path)),
+      Stream.filter(publicFileEvent),
+      Stream.mapEffect((event) => scrubEvent(event, secretValues)),
+      Stream.mapError((error) => scrubHarnessError(error, secretValues)),
+      Stream.ensuring(abortChat(abortController)),
+    ),
+  );
+
+const launchedChatEvents = <Adapter extends AnyTextAdapter>(
+  descriptor: ExternalHarnessDescriptor<Adapter>,
+  {
+    resolved,
+    provider,
+    workspaceDefinition,
+    secretValues,
+  }: Effect.Success<ReturnType<typeof resolveExternalLaunch>>,
+  skills: ReadonlyArray<ChatMiddleware>,
+  feed: SubagentFeed,
+) =>
+  Effect.try({
+    try: () => openChat(descriptor, resolved, provider, workspaceDefinition, secretValues, skills, feed),
+    catch: descriptor.diagnostics,
+  }).pipe(
+    Effect.mapError((error) => scrubHarnessError(error, secretValues)),
+    Effect.flatMap((opened) =>
+      descriptor.transport.runtimeFileDiffFeed
+        ? mergeCheckoutFileDiffs(chatEvents(descriptor, resolved, secretValues, feed, opened), (stop) =>
+            checkoutFileDiffs(resolved.checkout.path, secretValues, stop),
+          )
+        : Effect.succeed(chatEvents(descriptor, resolved, secretValues, feed, opened)),
+    ),
+  );
 
 export const externalHarnessRunner = <Adapter extends AnyTextAdapter>(
   descriptor: ExternalHarnessDescriptor<Adapter>,
@@ -356,48 +417,15 @@ export const externalHarnessRunner = <Adapter extends AnyTextAdapter>(
     preflight,
     run: (request) =>
       Stream.unwrap(
-        resolveExternalLaunch(descriptor, inputs, request).pipe(
-          Effect.zipWith(
-            Effect.all(
-              { skills: runPlanSkillsMiddleware(request.plan.skills), feed: openSubagentFeed },
-              { concurrency: 1 },
-            ),
-            (launch, projected) => ({ ...launch, ...projected }),
-          ),
-          Effect.flatMap(({ resolved, provider, workspaceDefinition, secretValues, skills, feed }) =>
-            Effect.try({
-              try: () =>
-                openChat(descriptor, resolved, provider, workspaceDefinition, secretValues, skills, feed),
-              catch: descriptor.diagnostics,
-            }).pipe(
-              Effect.mapError((error) => scrubHarnessError(error, secretValues)),
-              Effect.flatMap((opened) => {
-                const harnessEvents = withUsage(
-                  resolved,
-                  descriptor.estimateUsage ?? preserveUsage,
-                  mergeSubagentFeed(
-                    bridgeChat(
-                      abortOnReturn(opened.stream, opened.abortController),
-                      descriptor.turnDiagnostics ?? descriptor.diagnostics,
-                      descriptor.turnDiagnostics ?? descriptor.diagnostics,
-                    ),
-                    feed,
-                  ).pipe(
-                    Stream.map((event) => normalizeFileEvent(event, resolved.checkout.path)),
-                    Stream.filter(publicFileEvent),
-                    Stream.map((event) => scrubEvent(event, secretValues)),
-                    Stream.mapError((error) => scrubHarnessError(error, secretValues)),
-                    Stream.ensuring(Effect.sync(() => opened.abortController.abort())),
-                  ),
-                );
-                return descriptor.transport.runtimeFileDiffFeed
-                  ? mergeCheckoutFileDiffs(harnessEvents, (stop) =>
-                      checkoutFileDiffs(resolved.checkout.path, secretValues, stop),
-                    )
-                  : Effect.succeed(harnessEvents);
-              }),
-            ),
-          ),
+        Effect.all(
+          {
+            launch: resolveExternalLaunch(descriptor, inputs, request),
+            skills: runPlanSkillsMiddleware(request.plan.skills),
+            feed: openSubagentFeed,
+          },
+          { concurrency: 1 },
+        ).pipe(
+          Effect.flatMap(({ launch, skills, feed }) => launchedChatEvents(descriptor, launch, skills, feed)),
           Effect.withSpan("ExternalHarnessRuntime.run"),
         ),
       ),

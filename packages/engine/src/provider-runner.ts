@@ -118,9 +118,14 @@ const launchError = (retryable: boolean, message: string) =>
   new HarnessError({ reason: "launch", retryable, message });
 
 const requireSession = (session: SessionId | null) =>
-  session
-    ? Effect.succeed(session)
-    : Effect.fail(launchError(false, "provider Harness launch requires a Cogwork Session"));
+  Effect.fromNullishOr(session).pipe(
+    Effect.mapError(() => launchError(false, "provider Harness launch requires a Cogwork Session")),
+  );
+
+const abortOnDispose = () => {
+  const controller = new AbortController();
+  return { controller, [Symbol.dispose]: () => controller.abort() };
+};
 
 const contextMiddleware = (instructions: ReadonlyArray<{ readonly content: string }>): ChatMiddleware => ({
   name: "cogwork-context",
@@ -242,10 +247,7 @@ export const providerRunner = (options: ProviderRunnerOptions): HarnessRunner =>
           const runPromise = yield* FiberSet.makeRuntimePromise<HttpClient.HttpClient>();
           const toolSet = ownedToolSetOf(sandbox, runPromise, request.access.policy);
           const toolsByName: ReadonlyMap<string, AnyTool> = new Map(Object.entries(toolSet));
-          const tools = plan.tools.flatMap((name) => {
-            const tool = toolsByName.get(name);
-            return tool ? [tool] : [];
-          });
+          const tools = plan.tools.flatMap((name) => toolsByName.get(name) ?? []);
           const engineTools = request.engineTools?.filter(({ name }) => plan.tools.includes(name)) ?? [];
           const persistence = withPersistence(store.persistence);
           const instructions = providerInstructionContext(plan);
@@ -255,9 +257,8 @@ export const providerRunner = (options: ProviderRunnerOptions): HarnessRunner =>
             ...skills,
           ];
 
-          const abortController = yield* Effect.acquireRelease(
-            Effect.sync(() => new AbortController()),
-            (controller) => Effect.sync(() => controller.abort()),
+          const { controller: abortController } = yield* Effect.sync(abortOnDispose).pipe(
+            Effect.acquireDisposable,
           );
           const subagents = availableSubagents(plan.subagents);
           const levels = modelLevelRefs(reference);
@@ -267,11 +268,14 @@ export const providerRunner = (options: ProviderRunnerOptions): HarnessRunner =>
               .filter((model) => model !== reference),
           );
           const childAdapters = new Map(
-            yield* Effect.forEach(childReferences, (model) =>
-              resolveModelAdapter(credentials, model, makeAdapter).pipe(
-                Effect.map((child) => [model, child] as const),
-                Effect.mapError((error) => launchError(false, error.message)),
-              ),
+            yield* Effect.forEach(
+              childReferences,
+              (model) =>
+                resolveModelAdapter(credentials, model, makeAdapter).pipe(
+                  Effect.map((child) => [model, child] as const),
+                  Effect.mapError((error) => launchError(false, error.message)),
+                ),
+              { concurrency: 1 },
             ),
           );
           const agentLoopStrategy = maxIterations(defaultLoopBudget(plan.harness.profile));

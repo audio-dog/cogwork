@@ -128,17 +128,16 @@ export const makeFileStore = Effect.fn("credentials.file")(function* (filePath: 
   const saveConnectionCredential = Effect.fn("credentials.saveConnectionCredential")(function* (
     credential: CredentialStore.StoredConnectionCredential,
   ) {
-    yield* update(credential.connectionId, (contents) => {
-      const preservesGranolaLogin =
-        CredentialStore.StoredConnectionCredential.guards.ApiKey(credential) &&
-        connectionSystemOf(credential.connectionId) === "granola";
-      const others = contents.connectionCredentials.filter(
-        (entry) =>
-          entry.connectionId !== credential.connectionId ||
-          (preservesGranolaLogin && CredentialStore.StoredConnectionCredential.guards.Stored(entry)),
-      );
-      return { ...contents, connectionCredentials: [...others, credential] };
-    });
+    const preservesGranolaLogin =
+      CredentialStore.StoredConnectionCredential.guards.ApiKey(credential) &&
+      connectionSystemOf(credential.connectionId) === "granola";
+    const kept = (entry: CredentialStore.StoredConnectionCredential) =>
+      entry.connectionId !== credential.connectionId ||
+      (preservesGranolaLogin && CredentialStore.StoredConnectionCredential.guards.Stored(entry));
+    yield* update(credential.connectionId, (contents) => ({
+      ...contents,
+      connectionCredentials: [...contents.connectionCredentials.filter(kept), credential],
+    }));
   });
 
   const removeConnectionCredential = Effect.fn("credentials.removeConnectionCredential")(function* (

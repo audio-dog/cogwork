@@ -62,7 +62,10 @@ export const exec = (sandbox: WorktreeSandbox, command: string): Effect.Effect<E
   );
 
 const currentContent = (sandbox: WorktreeSandbox, path: string): Effect.Effect<string> =>
-  Effect.tryPromise(() => sandbox.handle.fs.read(path)).pipe(Effect.orElseSucceed(() => ""));
+  Effect.tryPromise({
+    try: () => sandbox.handle.fs.read(path),
+    catch: (cause) => toolError("read-failed", `read failed: ${String(cause)}`, path),
+  }).pipe(Effect.orElseSucceed(() => ""));
 
 export const trackedAtBase = Effect.fn("Tools.trackedAtBase")(function* (
   sandbox: WorktreeSandbox,
@@ -230,9 +233,11 @@ const acquireProcess = (sandbox: WorktreeSandbox, command: string) =>
           catch: (cause) => toolError("exec-failed", `process command failed: ${String(cause)}`),
         }),
       ),
-      Effect.flatMap((process) =>
-        Deferred.make<void>().pipe(Effect.map((completed) => ({ process, completed, exit: process.wait() }))),
-      ),
+      Effect.zipWith(Deferred.make<void>(), (process, completed) => ({
+        process,
+        completed,
+        exit: process.wait(),
+      })),
     ),
     ({ process, completed, exit }) =>
       Deferred.poll(completed).pipe(

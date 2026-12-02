@@ -13,11 +13,10 @@ export const readyToMergeByWorkspace = Effect.fn("ReadModel.readyToMergeByWorksp
   const artifactStore = yield* WorkflowArtifactStore;
   const sourceControl = yield* SourceControlProvider;
   const artifacts = yield* artifactStore.all.pipe(
-    Effect.catchTag("ControlStoreFailure", (error) =>
-      Effect.logWarning("Ready to merge artifacts unavailable", { message: error.message }).pipe(
-        Effect.as(null),
-      ),
+    Effect.tapErrorTag("ControlStoreFailure", (error) =>
+      Effect.logWarning("Ready to merge artifacts unavailable", { message: error.message }),
     ),
+    Effect.catchTag("ControlStoreFailure", () => Effect.succeed(null)),
   );
   if (artifacts === null) return new Map<WorkspaceId, ReadonlyArray<ReadyToMergeItem>>();
   const entries = yield* Effect.forEach(
@@ -30,12 +29,13 @@ export const readyToMergeByWorkspace = Effect.fn("ReadModel.readyToMergeByWorksp
         )
         .pipe(
           Effect.map((items) => [[workspace.config.id, items] as const]),
-          Effect.catchTag("IssueTrackerError", (error) =>
+          Effect.tapErrorTag("IssueTrackerError", (error) =>
             Effect.logWarning("Ready to merge read failed", {
               workspace: workspace.config.id,
               message: error.message,
-            }).pipe(Effect.map(() => [])),
+            }),
           ),
+          Effect.catchTag("IssueTrackerError", () => Effect.succeed([])),
         ),
     { concurrency: 1 },
   );
@@ -87,17 +87,18 @@ const workspaceLoadsOf = (registry: RegistryState, config: SchedulerConfig, stat
     inFlight: runsIn(state, workspace.config.id),
     limit: workspace.workspaceLimit ?? config.perWorkspaceLimit,
   })),
-  ...registry.failures.flatMap((failure) => {
-    if (failure.id === undefined) return [];
-    return [
-      {
-        id: failure.id,
-        displayName: failure.displayName,
-        inFlight: runsIn(state, failure.id),
-        limit: failure.workspaceLimit ?? config.perWorkspaceLimit,
-      },
-    ];
-  }),
+  ...registry.failures.flatMap((failure) =>
+    failure.id === undefined
+      ? []
+      : [
+          {
+            id: failure.id,
+            displayName: failure.displayName,
+            inFlight: runsIn(state, failure.id),
+            limit: failure.workspaceLimit ?? config.perWorkspaceLimit,
+          },
+        ],
+  ),
 ];
 
 const budgetChargedToRuns = (state: SchedulerState) =>

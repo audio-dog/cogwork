@@ -103,17 +103,10 @@ describe("GitHub client", () => {
     const response = vi
       .fn<() => Response>()
       .mockReturnValueOnce(
-        new Response(
-          JSON.stringify({
-            message: "You have exceeded a secondary rate limit. Please wait before retrying.",
-          }),
-          {
-            status: 403,
-            headers: {
-              "content-type": "application/json",
-              "x-ratelimit-reset": "4102444800",
-            },
-          },
+        jsonResponse(
+          { message: "You have exceeded a secondary rate limit. Please wait before retrying." },
+          403,
+          { "x-ratelimit-reset": "4102444800" },
         ),
       )
       .mockReturnValue(jsonResponse());

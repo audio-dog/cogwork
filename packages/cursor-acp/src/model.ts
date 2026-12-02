@@ -210,12 +210,14 @@ const catalogModel = (base: string, entries: ReadonlyArray<DecomposedCursorModel
       const isDefaultVariant = effort === defaultEffort && !speed && !thinking;
       return isDefaultVariant;
     }) ?? entries[0];
-  return HarnessManagedCatalogModel.make({
+  const fields = {
     value: base,
     label: modelLabel(labelEntry?.label ?? base),
     default: entries.some((entry) => entry.default),
-    ...(options.length > 0 ? { options } : {}),
-  });
+  };
+  return options.length > 0
+    ? HarnessManagedCatalogModel.make({ ...fields, options })
+    : HarnessManagedCatalogModel.make(fields);
 };
 
 export const createCursorModelCatalog = (output: string, generatedAgainst: string) => {
@@ -285,15 +287,16 @@ const nativeOptions = (
   model: HarnessManagedCatalogModel,
   decomposed: ReturnType<typeof decomposeCursorModelId> & { readonly context?: boolean },
 ) => {
-  const defaults = resolvedOptions(model, {});
   const optionIds = new Set(model.options?.map(({ id }) => id));
-  const effort = optionIds.has("effort") ? (decomposed.effort ?? "medium") : undefined;
+  const decomposedOptions = [
+    ["effort", decomposed.effort ?? "medium"],
+    ["speed", decomposed.speed],
+    ["context", decomposed.context ?? false],
+    ["thinking", decomposed.thinking],
+  ] as const;
   return {
-    ...defaults,
-    ...(effort ? { effort } : {}),
-    ...(optionIds.has("speed") ? { speed: decomposed.speed } : {}),
-    ...(optionIds.has("context") ? { context: decomposed.context ?? false } : {}),
-    ...(optionIds.has("thinking") ? { thinking: decomposed.thinking } : {}),
+    ...resolvedOptions(model, {}),
+    ...Object.fromEntries(decomposedOptions.filter(([id]) => optionIds.has(id))),
   };
 };
 

@@ -98,7 +98,7 @@ describe("GitHub pull request reads", () => {
       );
       assert.strictEqual(second, first);
       assert.deepStrictEqual(
-        fetch.mock.calls.map(([input]) => String(input)),
+        fetch.mock.calls.map(([input]) => new Request(input).url),
         ["https://api.github.com/repos/colonylabs/cogwork/actions/jobs/136510915743/logs"],
       );
     }).pipe(Effect.provide(fetchLayer(fetch)));

@@ -142,7 +142,9 @@ interface ReasonSpec<Tag extends ParkTag> {
   readonly detail: (reason: ReasonOf<Tag>, item: ParkedItem) => string | null;
 }
 
-const reasonSpecs: { readonly [Tag in ParkTag]: ReasonSpec<Tag> } = {
+type ReasonSpecs = { readonly [Tag in ParkTag]: ReasonSpec<Tag> };
+
+const reasonSpecs: ReasonSpecs = {
   "awaiting-approval": {
     label: "Approval",
     urgency: 0,
@@ -233,24 +235,24 @@ export const cardDescription = (item: ParkedItem) => detailOf(item.reason, item)
 export const workflowLabel = (workflow: WorkflowRef, operation: string) =>
   `${workflow.name} r${workflow.revision} · ${operation}`;
 
-const pastTenses: Record<string, string> = {
-  Add: "Added",
-  Close: "Closed",
-  Comment: "Commented",
-  Create: "Created",
-  Notify: "Notified",
-  Open: "Opened",
-  Remove: "Removed",
-  Reply: "Replied",
-  Request: "Requested",
-  Send: "Sent",
-};
+const pastTenses = new Map([
+  ["Add", "Added"],
+  ["Close", "Closed"],
+  ["Comment", "Commented"],
+  ["Create", "Created"],
+  ["Notify", "Notified"],
+  ["Open", "Opened"],
+  ["Remove", "Removed"],
+  ["Reply", "Replied"],
+  ["Request", "Requested"],
+  ["Send", "Sent"],
+]);
 
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
 const pastTense = (action: string) => {
   const [verb = "", ...rest] = action.split(" ");
-  return [pastTenses[verb] ?? verb, ...rest].join(" ");
+  return [pastTenses.get(verb) ?? verb, ...rest].join(" ");
 };
 
 const stepTitles: Record<StepState, (action: string) => string> = {

@@ -63,11 +63,18 @@ const anthropicProviderAccount = {
   envVars: [anthropicApiKeyEnvironment],
 } as const;
 const nativeAuthenticationMode = "host" as const;
-const missingExecutableCodes = new Set(["ENOENT", "EACCES"]);
 const missingExecutableExitCodes = new Set([126, 127]);
 const missingLoginPattern = /not (?:logged|signed) in|claude (?:auth )?login/i;
 const rejectedApiKeyPattern =
   /\bauthentication_error\b|\binvalid x-api-key\b|(?:claude|anthropic).{0,80}(?:api[- ]?key|x-api-key|invalid (?:credential|key))|(?:api[- ]?key|x-api-key|invalid (?:credential|key)).{0,80}(?:claude|anthropic)/i;
+interface ClaudeAuthenticationProfile {
+  readonly binding: { readonly mode: ClaudeAuthenticationMode; readonly reference: string };
+  readonly signIn: string;
+  readonly availableDiagnostic: string;
+  readonly installNextStep: string;
+  readonly credentialGuidance: string;
+  readonly failurePattern: RegExp;
+}
 const authenticationProfiles = {
   host: {
     binding: { mode: "host", reference: "Claude Code host login on this Runtime Host" },
@@ -86,18 +93,7 @@ const authenticationProfiles = {
       "Claude Code API-key authentication is unavailable. Store an Anthropic key with `cogwork login key --provider anthropic`, then retry.",
     failurePattern: rejectedApiKeyPattern,
   },
-} as const satisfies Record<ClaudeAuthenticationMode, unknown>;
-
-const isMissingExecutableCause = (cause: unknown, seen: ReadonlySet<object> = new Set()): boolean => {
-  if (typeof cause !== "object" || cause === null || seen.has(cause)) return false;
-  if ("code" in cause && typeof cause.code === "string" && missingExecutableCodes.has(cause.code)) {
-    return true;
-  }
-  const nextSeen = new Set(seen).add(cause);
-  return ["error", "rawEvent", "cause"].some(
-    (field) => field in cause && isMissingExecutableCause(Reflect.get(cause, field), nextSeen),
-  );
-};
+} as const satisfies Record<ClaudeAuthenticationMode, ClaudeAuthenticationProfile>;
 
 const harnessError = (reason: Harness.HarnessError["reason"], retryable: boolean, message: string) =>
   new Harness.HarnessError({ reason, retryable, message });
@@ -107,7 +103,7 @@ const missingHarnessError = (message = "Claude Code is not installed or executab
   harnessError("missing-harness", false, message);
 
 const commandCauseError = (cause: unknown) => {
-  if (isMissingExecutableCause(cause)) return missingHarnessError();
+  if (HarnessBridge.hasMissingExecutableCause(cause)) return missingHarnessError();
   return harnessError("launch", true, HarnessBridge.messageFromUnknown(cause));
 };
 
@@ -294,7 +290,8 @@ const managedCatalogOptions = {
 const turnDiagnostics = (mode: ClaudeAuthenticationMode, cause: unknown) => {
   if (isHarnessError(cause)) return cause;
   const message = HarnessBridge.messageFromUnknown(cause);
-  if (isMissingExecutableCause(cause)) return setupGuidance(mode, missingHarnessError(message));
+  if (HarnessBridge.hasMissingExecutableCause(cause))
+    return setupGuidance(mode, missingHarnessError(message));
   if (authenticationProfiles[mode].failurePattern.test(message)) {
     return setupGuidance(mode, harnessError("credential", false, message));
   }
@@ -338,14 +335,14 @@ const adapterConfig = (
     claudeExecutable: claudeExecutableFor(executable, request, effort),
     disallowedTools: disallowedToolsFor(request.policy),
     env: engineToolTimeoutEnvironment(request),
-    ...(request.writablePaths.length > 0 ? { addDirs: [...request.writablePaths] } : {}),
+    addDirs: [...request.writablePaths],
   } satisfies ClaudeCodeTextConfig;
 };
 
 const providerOptions = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) =>
   ({
     authMode: nativeAuthenticationMode,
-    ...(request.identity.resumeHandle ? { sessionId: request.identity.resumeHandle } : {}),
+    sessionId: request.identity.resumeHandle || undefined,
   }) satisfies ClaudeCodeTextProviderOptions;
 
 const nativeSelection = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) => {

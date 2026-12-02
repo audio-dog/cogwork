@@ -128,8 +128,7 @@ function SaveFailure() {
   const {
     state: { saveStatus },
   } = useWorkingCopy();
-  if (saveStatus === "saved") return null;
-  return <span className="text-xs text-destructive">Not saved</span>;
+  return saveStatus !== "saved" ? <span className="text-xs text-destructive">Not saved</span> : null;
 }
 
 const publishRefusalText: Record<PublishRefusal, string> = {
@@ -141,8 +140,9 @@ function PublishRefusalNote() {
   const {
     state: { publishRefusal },
   } = useWorkingCopy();
-  if (!publishRefusal) return null;
-  return <span className="text-xs text-destructive">{publishRefusalText[publishRefusal]}</span>;
+  return publishRefusal ? (
+    <span className="text-xs text-destructive">{publishRefusalText[publishRefusal]}</span>
+  ) : null;
 }
 
 function EnabledSwitch() {
@@ -195,12 +195,10 @@ function MoreMenu() {
           <DropdownMenuItem
             variant="destructive"
             onClick={() =>
-              Effect.runPromise(
-                Effect.gen(function* () {
-                  yield* Effect.promise(() => actions.delete(workflow.id));
-                  yield* Effect.promise(() => navigate({ to: "/workflows" }));
-                }),
-              )
+              Effect.gen(function* () {
+                yield* Effect.promise(() => actions.delete(workflow.id));
+                yield* Effect.promise(() => navigate({ to: "/workflows" }));
+              }).pipe(Effect.runPromise)
             }
           >
             <RiDeleteBinLine />

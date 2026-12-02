@@ -27,6 +27,7 @@ import { RiAddLine, RiFolderOpenLine } from "@remixicon/react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
+import * as Predicate from "effect/Predicate";
 import { type FormEvent, useRef, useState } from "react";
 
 import { registerWorkspaceAtom } from "../daemon/atoms";
@@ -39,7 +40,7 @@ import { trackerItems } from "./workspace-setting-rows";
 
 const textFrom = (data: FormData, name: string) => {
   const value = data.get(name);
-  return typeof value === "string" ? value : "";
+  return Predicate.isString(value) ? value : "";
 };
 
 const registrationDraftFrom = (

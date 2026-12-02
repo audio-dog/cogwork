@@ -7,7 +7,7 @@ A Workflow's start rule: one Trigger entry, its parameter values, its **Trigger 
 _Avoid_: Event (that is a **Trigger event**), Hook (a contribution kind), webhook, follow-up trigger (the fixed pipeline's wake conditions)
 
 **Trigger filter**:
-A catalog entry of kind *filter* that narrows a Trigger to items it holds for (*Issue is not blocked*). A filter belongs to one app and item kind, and a Trigger may name only filters of its own entry's app and item kind. The Trigger source decides it: it lists on each event the filters the item passes, and Trigger observation admits a subscription only when the event passes all of its filters. Before a Run claims an item at its Trigger's start Operation, the source checks the item again: a closed, gone, or unlabelled item is skipped with the reason, with no attempt and no park; an item that only fails a filter waits until it passes.
+A catalog entry of kind *filter* that narrows a Trigger to items it holds for (*Issue is not blocked*). A filter belongs to one app and item kind, and a Trigger may name only filters of its own entry's app and item kind. The Trigger source decides it from a level fact it reads with the item (*no open blockers*), and Trigger observation makes a subscription ready only while the item passes all of its filters. Before a Run claims an item at its Trigger's start Operation, the source checks the item again: a closed, gone, or unlabelled item is skipped with the reason, with no attempt and no park; an item that only fails a filter waits until it passes.
 _Avoid_: Condition (a Trigger entry kind), parameter (an author-set value, not a test of the item), guard
 
 **Condition / occurrence**:
@@ -19,7 +19,7 @@ An author-set, typed value on a Trigger or an output action — a label, a chann
 _Avoid_: Option (that is a **model option**), *filter* (that is a **Trigger filter**), setting, argument
 
 **Trigger source**:
-The observer of one source — the issue tracker, source control, Granola, Slack, or the clock — that emits Trigger events for its subscriptions. It sees subscriptions (an entry, its parameter values, and its Workspaces), never Workflows, and writes nothing; the engine admits its events and pairs them with Triggers. Receiving events instead of polling is a change inside one source, never a second model.
+The observer of one source — the issue tracker, source control, Granola, Slack, or the clock — that reports what holds for its condition subscriptions and emits the occurrences of its occurrence subscriptions. It can also read one item now. It sees subscriptions (an entry, its parameter values, and its Workspaces), never Workflows, and writes nothing; the engine pairs what it reports with Triggers. The rate-limit budget each poll uses grows with what changed, not with how many items match. Receiving events instead of polling is a change inside one source, never a second model.
 _Avoid_: Sensor (the self-correction layer's health watcher), connector, listener, webhook
 
 **Source revision**:

@@ -201,6 +201,27 @@ const callbackServerLayer = (redirectUri: string): CallbackServerLayer => {
   return loopbackServerLayer({ host: callback.hostname, port: Number(callback.port) });
 };
 
+const authorizationCode = (
+  config: SlackLoginConfig,
+  serverLayer: CallbackServerLayer,
+  state: string,
+  challenge: string,
+) =>
+  awaitLoopbackAuthorization({
+    authorizationUrl: authorizeUrl(config, state, challenge),
+    expectedState: state,
+    loginName: "Slack",
+  }).pipe(
+    Effect.mapError((error) => failure(error.message)),
+    Effect.provide(serverLayer),
+    Effect.scoped,
+    Effect.catchTag("ServeError", () =>
+      Effect.fail(
+        failure(`Could not start the Slack callback server on ${new URL(config.redirectUri).host}`),
+      ),
+    ),
+  );
+
 const makeLogin = Effect.fn("slack.login")(function* (
   config: SlackLoginConfig,
   serverLayer: CallbackServerLayer,
@@ -211,19 +232,7 @@ const makeLogin = Effect.fn("slack.login")(function* (
   const state = yield* Linear.OAuth.makeState().pipe(
     Effect.mapError(() => failure("Could not create a secure Slack OAuth state")),
   );
-  const callback = new URL(config.redirectUri);
-  const code = yield* awaitLoopbackAuthorization({
-    authorizationUrl: authorizeUrl(config, state, pkce.challenge),
-    expectedState: state,
-    loginName: "Slack",
-  }).pipe(
-    Effect.mapError((error) => failure(error.message)),
-    Effect.provide(serverLayer),
-    Effect.scoped,
-    Effect.catchTag("ServeError", () =>
-      Effect.fail(failure(`Could not start the Slack callback server on ${callback.host}`)),
-    ),
-  );
+  const code = yield* authorizationCode(config, serverLayer, state, pkce.challenge);
   const client = yield* HttpClient.HttpClient;
   const { identity, grant } = yield* exchange(client, config, code, pkce.verifier);
   const appIdMismatched = identity.app_id !== undefined && identity.app_id !== config.appId;
@@ -272,18 +281,14 @@ const makeTokenRefresh = (client: HttpClient.HttpClient): CredentialStore.TokenR
         Effect.mapError(() => refreshFailure(request.account, "the token endpoint could not be reached")),
         Effect.flatMap((response) =>
           response.status === 200
-            ? response.json.pipe(
-                Effect.mapError(() =>
-                  refreshFailure(request.account, "the token endpoint returned an unreadable body"),
-                ),
+            ? Effect.mapError(response.json, () =>
+                refreshFailure(request.account, "the token endpoint returned an unreadable body"),
               )
             : Effect.fail(refreshFailure(request.account, `the token endpoint returned ${response.status}`)),
         ),
         Effect.flatMap((body) =>
-          decodeRefreshResponse(body).pipe(
-            Effect.mapError(() =>
-              refreshFailure(request.account, "the token endpoint returned an unexpected payload"),
-            ),
+          Effect.mapError(decodeRefreshResponse(body), () =>
+            refreshFailure(request.account, "the token endpoint returned an unexpected payload"),
           ),
         ),
         Effect.timeoutOrElse({

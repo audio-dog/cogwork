@@ -197,14 +197,7 @@ const cursorReadiness = Effect.fn("CursorRunner.readiness")((agentBin: string) =
 // Cursor keeps conversation history server-side; the opaque handle is how you resume it.
 const cursorModelOptions = (handle: string | null) => (handle ? { sessionId: handle } : {});
 
-const launchCodes = new Set(["ENOENT", "EACCES"]);
-
-const hasLaunchCode = (error: unknown) =>
-  typeof error === "object" &&
-  error !== null &&
-  "code" in error &&
-  typeof error.code === "string" &&
-  launchCodes.has(error.code);
+const hasLaunchCode = Schema.is(Schema.Struct({ code: Schema.Literals(["ENOENT", "EACCES"]) }));
 
 const fromRequestError = (error: RequestError) => {
   if (error.code === -32000) {
@@ -221,10 +214,10 @@ const fromRequestError = (error: RequestError) => {
   });
 };
 
-const cursorDiagnostics = (error: unknown) => {
-  if (error instanceof RequestError) return fromRequestError(error);
-  const message = HarnessBridge.messageFromUnknown(error);
-  const launch = hasLaunchCode(error);
+const cursorDiagnostics = (cause: unknown) => {
+  if (cause instanceof RequestError) return fromRequestError(cause);
+  const message = HarnessBridge.messageFromUnknown(cause);
+  const launch = hasLaunchCode(cause);
   return new Harness.HarnessError({ reason: launch ? "launch" : "turn", retryable: !launch, message });
 };
 
@@ -314,7 +307,7 @@ const openCursorTransport = (agentBin: string) =>
       return ctx.sandbox.process
         .spawn(`${agentBin} --model ${flag} acp`, {
           cwd: ctx.cwd,
-          ...(ctx.signal ? { signal: ctx.signal } : {}),
+          signal: ctx.signal,
         })
         .then((handle) => {
           const bytes = spawnHandleToAcpTransport(handle);

@@ -100,19 +100,19 @@ function FunnelFilterControl() {
             {state.selected.size === 0 && <RiCheckLine className="size-4 text-muted-foreground" />}
           </button>
           <Separator className="my-0.5" />
-          {state.options.map((opt) => {
-            const checked = state.selected.has(opt.key);
-            return (
-              <label
-                key={opt.key}
-                className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1.5 text-sm hover:bg-accent"
-              >
-                <Checkbox checked={checked} onCheckedChange={() => actions.toggle(opt.key)} />
-                <span className="flex-1 truncate">{opt.label}</span>
-                <span className="text-xs text-muted-foreground">{opt.count}</span>
-              </label>
-            );
-          })}
+          {state.options.map((opt) => (
+            <label
+              key={opt.key}
+              className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1.5 text-sm hover:bg-accent"
+            >
+              <Checkbox
+                checked={state.selected.has(opt.key)}
+                onCheckedChange={() => actions.toggle(opt.key)}
+              />
+              <span className="flex-1 truncate">{opt.label}</span>
+              <span className="text-xs text-muted-foreground">{opt.count}</span>
+            </label>
+          ))}
         </div>
       </PopoverContent>
     </Popover>

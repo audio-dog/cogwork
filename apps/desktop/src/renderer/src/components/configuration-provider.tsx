@@ -60,8 +60,7 @@ const pluginFailureOf = (
     { cause: mutationFailure, present: PluginFailurePresentation.Mutation },
     { cause: queryFailure, present: PluginFailurePresentation.Load },
   ].find(({ cause }) => cause !== null);
-  if (!failure?.cause) return null;
-  return failure.present({ message: daemonFailureMessage(failure.cause) });
+  return failure?.cause ? failure.present({ message: daemonFailureMessage(failure.cause) }) : null;
 };
 
 interface ConfigurationActions {
@@ -120,8 +119,7 @@ const contributionSettingCell = (update: ContributionSettingUpdate) =>
     Clear: ({ cell }) => cell,
   });
 
-const applyContributionSetting = (controlStore: ControlStore | null, update: ContributionSettingUpdate) => {
-  if (controlStore === null) return null;
+const applyContributionSetting = (controlStore: ControlStore, update: ContributionSettingUpdate) => {
   const cell = contributionSettingCell(update);
   const remaining = controlStore.contributionSettings.filter(
     (row) => contributionSettingKey(row) !== contributionSettingKey(cell),
@@ -155,14 +153,14 @@ export const contributionSettingState = (
     return { controlStore: board, waiting: result.waiting, settled: true };
   if (result === submission.previousResult)
     return {
-      controlStore: applyContributionSetting(board, submission.update),
+      controlStore: board && applyContributionSetting(board, submission.update),
       waiting: true,
       settled: false,
     };
   if (AsyncResult.isFailure(result)) return { controlStore: board, waiting: false, settled: true };
   if (!AsyncResult.isSuccess(result) || result.waiting)
     return {
-      controlStore: applyContributionSetting(board, submission.update),
+      controlStore: board && applyContributionSetting(board, submission.update),
       waiting: true,
       settled: false,
     };

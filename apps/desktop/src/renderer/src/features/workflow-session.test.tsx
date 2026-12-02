@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 
-import { WorkflowCatalogKey, WorkflowEdit, WorkflowNodeId, type WorkflowRecord } from "@cogwork/contracts";
+import { WorkflowCatalogKey, WorkflowEdit, WorkflowNodeId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
@@ -9,47 +9,27 @@ import { act } from "react";
 import { afterEach, vi } from "vitest";
 
 import type { DesktopNotificationStatus } from "../../../shared/ipc";
+import { settle } from "../testing/settle";
 import type { MemoryDaemonProbe } from "../testing/working-copy-daemon";
 import {
   buttonNamed,
-  eventually,
   everyRecord,
   filterCatalog,
   machine,
-  mountEditor,
+  mount,
   record,
   typeInto,
   unmountEditors,
+  until,
 } from "./workflow-session-fixtures";
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 const DaemonCall = Data.taggedEnum<Effect.Success<MemoryDaemonProbe["calls"]>[number]>();
 const NotificationStatus = Data.taggedEnum<DesktopNotificationStatus>();
 
-vi.mock("@tanstack/react-router", (importOriginal) =>
-  Promise.all([
-    import("../testing/router-links"),
-    importOriginal<typeof import("@tanstack/react-router")>(),
-  ]).then(([{ withRouterLinks }, original]) => withRouterLinks(original)),
-);
-
 afterEach(unmountEditors);
 
-const mount = (workflow: WorkflowRecord, options?: Parameters<typeof mountEditor>[1]) =>
-  Effect.promise(() => mountEditor(workflow, options)).pipe(
-    Effect.map((mounted) => ({
-      ...mounted,
-      probe: <A, E>(use: (probe: MemoryDaemonProbe) => Effect.Effect<A, E>) =>
-        Effect.promise(() => mounted.daemon(use)),
-    })),
-  );
-
-const settle = (interaction: () => unknown) =>
-  Effect.promise(() => act(() => Promise.resolve(interaction())));
-
 const typeText = (input: HTMLInputElement, text: string) => Effect.promise(() => typeInto(input, text));
-
-const until = (assertion: () => void | Promise<void>) => Effect.promise(() => eventually(assertion));
 
 describe("WorkflowEditor", () => {
   it.effect("saves a name typed with a trailing space as the trimmed name, then publishes it", () =>

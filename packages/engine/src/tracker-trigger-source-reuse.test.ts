@@ -90,6 +90,7 @@ describe("reuses the reads of an issue whose change time did not move", () => {
         (poll === 0 ? Effect.yieldNow : TestClock.adjust("60 seconds")).pipe(
           Effect.map(() => emitted.splice(0)),
         ),
+      { concurrency: 1 },
     );
     yield* Fiber.interrupt(observing);
     return perPoll.at(-1) ?? [];

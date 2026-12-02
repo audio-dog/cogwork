@@ -11,10 +11,10 @@ import * as Result from "effect/Result";
 import { layer, makeFileStore } from "./credentials";
 import { onDisk, providerKey } from "./credentials-fixtures";
 
-const stored = (accessToken: string, expiresAtMillis = Number.MAX_SAFE_INTEGER) =>
+const stored = (accessToken: string, expiresAtMillis = Number.MAX_SAFE_INTEGER, organization = "acme") =>
   ({
     issueTracker: "linear",
-    organization: "acme",
+    organization,
     actorUserId: "bot-user",
     token: {
       accessToken: Redacted.make(accessToken),
@@ -129,8 +129,8 @@ describe("file-backed credential store", () => {
     onDisk(({ filePath }) =>
       Effect.gen(function* () {
         const file = yield* makeFileStore(filePath);
-        yield* file.save({ ...stored("acme-token"), organization: "acme" });
-        yield* file.save({ ...stored("other-token"), organization: "other" });
+        yield* file.save(stored("acme-token"));
+        yield* file.save(stored("other-token", Number.MAX_SAFE_INTEGER, "other"));
         const credentials = yield* file.load;
         assert.deepStrictEqual(
           credentials.map((entry) => entry.organization),
@@ -288,11 +288,10 @@ describe("file-backed credential store", () => {
   );
 
   it.effect("stores Slack's rotated refresh token", () =>
-    onDisk(({ filePath }) => {
-      const requests: Array<URLSearchParams> = [];
-      const endpoint: typeof globalThis.fetch = (input, init) => {
-        const request = new Request(input, init);
-        return request.text().then((body) => {
+    onDisk(({ filePath }) =>
+      Effect.gen(function* () {
+        const requests: Array<URLSearchParams> = [];
+        const respond = (body: string) => {
           requests.push(new URLSearchParams(body));
           return Response.json({
             ok: true,
@@ -300,9 +299,9 @@ describe("file-backed credential store", () => {
             refresh_token: "slack-refresh-2",
             expires_in: 43_200,
           });
-        });
-      };
-      return Effect.gen(function* () {
+        };
+        const endpoint: typeof globalThis.fetch = (input, init) =>
+          new Request(input, init).text().then(respond);
         const file = yield* makeFileStore(filePath);
         yield* file.save({
           issueTracker: "slack",
@@ -319,14 +318,16 @@ describe("file-backed credential store", () => {
         });
         const store = yield* CredentialStore.CredentialStore;
         const result = yield* Effect.result(
-          store.bearerToken({
-            key: "slack/T-STUB",
-            issueTracker: "slack",
-            organization: "T-STUB",
-            tokenEnv: "SLACK_TOKEN",
-            clientCredentials: null,
-            oauthClientId: null,
-          }),
+          store
+            .bearerToken({
+              key: "slack/T-STUB",
+              issueTracker: "slack",
+              organization: "T-STUB",
+              tokenEnv: "SLACK_TOKEN",
+              clientCredentials: null,
+              oauthClientId: null,
+            })
+            .pipe(Effect.provideService(FetchHttpClient.Fetch, endpoint)),
         );
         assert.isTrue(Result.isSuccess(result));
         if (Result.isFailure(result)) return;
@@ -338,10 +339,7 @@ describe("file-backed credential store", () => {
         assert.deepStrictEqual(saved?.scopes, []);
         assert.strictEqual(requests[0]?.get("client_secret"), null);
         assert.strictEqual(requests[0]?.get("refresh_token"), "slack-refresh-1");
-      }).pipe(
-        Effect.provide(Layer.provide(layer(filePath), FetchHttpClient.layer)),
-        Effect.provideService(FetchHttpClient.Fetch, endpoint),
-      );
-    }),
+      }).pipe(Effect.provide(Layer.provide(layer(filePath), FetchHttpClient.layer))),
+    ),
   );
 });

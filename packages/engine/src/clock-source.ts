@@ -361,7 +361,8 @@ const futureEvents = (
 
 const observeSubscription = (subscription: TriggerSubscription, readPort: TriggerReadPort | undefined) =>
   Stream.unwrap(
-    Effect.map(Clock.currentTimeMillis, (now) => {
+    Effect.gen(function* () {
+      const now = yield* Clock.currentTimeMillis;
       const latest = latestScheduledInstant(subscription, now);
       const shouldCatchUp = latest !== null && latest > (subscription.catchUp?.since ?? now);
       const catchUp = shouldCatchUp

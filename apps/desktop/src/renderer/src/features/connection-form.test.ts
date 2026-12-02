@@ -2,6 +2,8 @@ import { ConnectionSource } from "@cogwork/contracts";
 import { assert, describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
+import * as Schema from "effect/Schema";
+import * as Struct from "effect/Struct";
 
 import {
   type EstablishmentFields,
@@ -10,11 +12,12 @@ import {
   establishmentFrom,
 } from "./connection-form";
 
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
+
 const validate = (fields: Partial<EstablishmentFields>) =>
-  EstablishmentFieldsValidator["~standard"].validate({
-    ...emptyEstablishmentFields("github"),
-    ...fields,
-  });
+  EstablishmentFieldsValidator["~standard"].validate(
+    Struct.assign(emptyEstablishmentFields("github"), fields),
+  );
 
 const issuesOf = (result: ReturnType<typeof validate>) => {
   if (result instanceof Promise) throw new Error("validation is synchronous");
@@ -49,24 +52,21 @@ describe("Connection form", () => {
 
   it.effect("builds an Establishment whose key is redacted", () =>
     Effect.gen(function* () {
-      const establishment = yield* establishmentFrom({
-        ...emptyEstablishmentFields("github", "  acme  "),
-        apiKey: "ghp_secret",
-      });
+      const establishment = yield* establishmentFrom(
+        Struct.assign(emptyEstablishmentFields("github", "  acme  "), { apiKey: "ghp_secret" }),
+      );
       assert.notProperty(establishment, "account");
-      if (!ConnectionSource.guards.ApiKey(establishment.source))
-        throw new Error("expected an API key source");
-      assert.notInclude(JSON.stringify(establishment), "ghp_secret");
+      assert(ConnectionSource.guards.ApiKey(establishment.source), "expected an API key source");
+      assert.notInclude(yield* encodeJson(establishment), "ghp_secret");
       assert.strictEqual(Redacted.value(establishment.source.key), "ghp_secret");
     }),
   );
 
   it.effect("builds the GitHub CLI marker without an account or token", () =>
     Effect.gen(function* () {
-      const establishment = yield* establishmentFrom({
-        ...emptyEstablishmentFields("github"),
-        source: "GitHubCli",
-      });
+      const establishment = yield* establishmentFrom(
+        Struct.assign(emptyEstablishmentFields("github"), { source: "GitHubCli" } as const),
+      );
       assert.deepStrictEqual(establishment, {
         system: "github",
         source: ConnectionSource.cases.GitHubCli.make({}),
@@ -76,10 +76,9 @@ describe("Connection form", () => {
 
   it.effect("carries the environment reference through without copying a value", () =>
     Effect.gen(function* () {
-      const establishment = yield* establishmentFrom({
-        ...emptyEstablishmentFields("linear", "acme"),
-        source: "Env",
-      });
+      const establishment = yield* establishmentFrom(
+        Struct.assign(emptyEstablishmentFields("linear", "acme"), { source: "Env" } as const),
+      );
       assert.deepStrictEqual(
         establishment.source,
         ConnectionSource.cases.Env.make({ name: "LINEAR_API_KEY" }),

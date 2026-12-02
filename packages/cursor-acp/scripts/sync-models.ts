@@ -84,7 +84,7 @@ const render = (agentBin: string, catalog: ReturnType<typeof createCursorModelCa
     "",
     'type SelectOption = Extract<HarnessModelOptionDescriptor, { type: "select" }>;',
     'const selectOption = (id: string, label: string, values: ReadonlyArray<readonly [string, string]>, defaultValue: string) => ({type:"select" as const,id,label,values:values.map(([value,valueLabel])=>({value,label:valueLabel})),defaultValue}) satisfies SelectOption;',
-    'const model = (value: string, label: string, defaultModel: boolean, options?: HarnessManagedCatalogModel["options"]) => HarnessManagedCatalogModel.make({value,label,default:defaultModel,...(options ? { options } : {})});',
+    'const model = (value: string, label: string, defaultModel: boolean, options?: HarnessManagedCatalogModel["options"]) => {const fields = {value,label,default:defaultModel};return options ? HarnessManagedCatalogModel.make({...fields,options}) : HarnessManagedCatalogModel.make(fields);};',
     "",
     ...uniqueDescriptors.map((descriptor) =>
       HarnessModelOptionDescriptor.match(descriptor, {

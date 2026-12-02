@@ -1,4 +1,5 @@
 import type { WorkItemRef } from "@cogwork/contracts";
+import * as Schema from "effect/Schema";
 import { createContext, type ReactNode, use, useState } from "react";
 
 import type {
@@ -9,10 +10,10 @@ import type {
   SkippedRecord,
 } from "../features/workflow-parks";
 
-export type AttentionLayout = "board" | "list";
+export const AttentionLayout = Schema.Literals(["board", "list"]);
+export type AttentionLayout = typeof AttentionLayout.Type;
 
-export const isAttentionLayout = (value: unknown): value is AttentionLayout =>
-  value === "board" || value === "list";
+export const isAttentionLayout = Schema.is(AttentionLayout);
 
 export interface Approval {
   readonly item: ParkedItem;
