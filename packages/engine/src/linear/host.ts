@@ -61,8 +61,8 @@ const decodeKeySegment = Option.liftThrowable(decodeURIComponent);
 
 const issueOriginOf = (key: string) => {
   const [kind, encodedWorkspace, encodedId, extra] = key.split(":");
-  const invalidShape = kind !== "issue" || !encodedWorkspace || !encodedId || extra !== undefined;
-  if (invalidShape) return null;
+  const malformed = kind !== "issue" || !encodedWorkspace || !encodedId || extra !== undefined;
+  if (malformed) return null;
   const workspace = decodeKeySegment(encodedWorkspace);
   const id = decodeKeySegment(encodedId);
   if (Option.isNone(workspace) || Option.isNone(id)) return null;
