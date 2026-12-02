@@ -1,4 +1,4 @@
-import type { LinearClient as LinearSdk } from "@linear/sdk";
+import type { IssuePayload, LinearClient as LinearSdk } from "@linear/sdk";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -81,6 +81,21 @@ const labelCreateRefused = (ref: LinearTeamRef, name: string) => (error: IssueTr
     retryAfterMillis: error.retryAfterMillis,
     connectionId: error.connectionId,
   });
+
+interface CreatedIssue {
+  readonly success: boolean;
+  readonly issue: { readonly id: string; readonly identifier: string; readonly url: string } | null;
+}
+
+const createdIssueOf = (created: IssuePayload): Promise<CreatedIssue> => {
+  const issue = created.issue;
+  return issue === undefined
+    ? Promise.resolve({ success: created.success, issue: null })
+    : issue.then((value) => ({
+        success: created.success,
+        issue: { id: value.id, identifier: value.identifier, url: value.url },
+      }));
+};
 
 const make = Effect.fn("linear.client.make")(function* (credentials: CredentialStoreService) {
   const transport = yield* makeTransport(credentials);
@@ -176,10 +191,6 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
     ref: LinearTeamRef,
     input: { readonly title: string; readonly body: string; readonly labels: ReadonlyArray<string> },
   ) {
-    interface CreatedIssue {
-      readonly success: boolean;
-      readonly issue: { readonly id: string; readonly identifier: string; readonly url: string } | null;
-    }
     const team = yield* loadTeam(ref, teamMetaQuery);
     const labelIds = yield* Effect.forEach(input.labels, (label) => ensureLabel(ref, label), {
       concurrency: 1,
@@ -192,15 +203,7 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
           description: input.body,
           labelIds,
         })
-        .then((created): Promise<CreatedIssue> => {
-          const issue = created.issue;
-          return issue === undefined
-            ? Promise.resolve({ success: created.success, issue: null })
-            : issue.then((value) => ({
-                success: created.success,
-                issue: { id: value.id, identifier: value.identifier, url: value.url },
-              }));
-        }),
+        .then(createdIssueOf),
     ).pipe(Effect.mapError(classifyCreateFailure));
     yield* requireSuccess("issueCreate", payload);
     if (payload.issue === null) {
@@ -277,13 +280,10 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
         loadPage,
       ).pipe(
         Stream.runCollect,
-        Effect.map((pages) => {
-          const collected = Array.from(pages);
-          return {
-            body: collected.at(0)?.body ?? "",
-            comments: collected.flatMap((page) => page.comments),
-          };
-        }),
+        Effect.map((pages) => ({
+          body: pages.at(0)?.body ?? "",
+          comments: pages.flatMap((page) => page.comments),
+        })),
       ),
     );
   };
@@ -345,8 +345,9 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
     readTriggerIssue: Effect.fn("linear.readTriggerIssue")(function* (ref: LinearTeamRef, issueId: string) {
       const data = yield* rawData(ref, triggerIssueQuery, { id: issueId });
       const payload = yield* Effect.mapError(decodeTriggerIssue(data), toUnavailable);
-      if (!payload.issue) return null;
-      const issue: RawIssue = toRawIssue(payload.issue, yield* openBlockersOf(ref, payload.issue));
+      const issue: RawIssue | null = payload.issue
+        ? toRawIssue(payload.issue, yield* openBlockersOf(ref, payload.issue))
+        : null;
       return issue;
     }),
     findActionIssue: Effect.fn("linear.findActionIssue")(function* (ref: LinearTeamRef, marker: string) {

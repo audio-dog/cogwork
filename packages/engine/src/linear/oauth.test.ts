@@ -1,4 +1,5 @@
-import { assert, describe, it } from "@effect/vitest";
+import { afterEach, assert, describe, it, type Mock, vi } from "@effect/vitest";
+import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -10,7 +11,6 @@ import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
-import { afterEach, vi } from "vitest";
 
 import {
   authorizeUrl,
@@ -61,25 +61,51 @@ const documentOf = (init: RequestInit | undefined) =>
 
 const jsonResponse = ({ status = 200, body }: StubResponse) => Response.json(body, { status });
 
+interface SentRequest {
+  readonly url: string;
+  readonly body: string;
+}
+
+class TokenEndpoint extends Context.Service<TokenEndpoint, { readonly sent: ReadonlyArray<SentRequest> }>()(
+  "@cogwork/engine/linear/oauth.test/TokenEndpoint",
+) {}
+
+class AbortListener extends Context.Service<AbortListener, Mock<() => void>>()(
+  "@cogwork/engine/linear/oauth.test/AbortListener",
+) {}
+
 // The Fetch reference resolves `globalThis.fetch` once and keeps it, so a stubbed global would leak
 // the first test's routing into every later one; the reference has to carry the stub instead.
 const tokenEndpoint = (route: () => StubResponse) => {
-  const sent: Array<string> = [];
-  const fetch: typeof globalThis.fetch = (_input, init) =>
-    bodyText(init).then((body) => {
-      sent.push(body);
-      return jsonResponse(route());
-    });
-  return { fetch, sentBody: () => sent.at(-1) ?? "" };
+  const sent: Array<SentRequest> = [];
+  const respond = (input: RequestInfo | URL, body: string) => {
+    sent.push({ url: input instanceof Request ? input.url : String(input), body });
+    return jsonResponse(route());
+  };
+  const fetch: typeof globalThis.fetch = (input, init) => bodyText(init).then((body) => respond(input, body));
+  return Layer.mergeAll(
+    FetchHttpClient.layer,
+    Layer.succeed(FetchHttpClient.Fetch, fetch),
+    Layer.succeed(TokenEndpoint, { sent }),
+  );
 };
 
-const withTokenEndpoint =
-  (stub: ReturnType<typeof tokenEndpoint>) =>
-  <A, E, R>(effect: Effect.Effect<A, E, R>) =>
-    effect.pipe(
-      Effect.provide(FetchHttpClient.layer),
-      Effect.provideService(FetchHttpClient.Fetch, stub.fetch),
-    );
+const lastSentParams = (sent: ReadonlyArray<SentRequest>) =>
+  Object.fromEntries(new URLSearchParams(sent.at(-1)?.body ?? ""));
+
+const hangingFetch = (onAbort: () => void) => (_input: RequestInfo | URL, init?: RequestInit) => {
+  init?.signal?.addEventListener("abort", onAbort);
+  return Promise.withResolvers<Response>().promise;
+};
+
+const hangingTokenEndpoint = Layer.provideMerge(
+  Layer.unwrap(
+    Effect.map(AbortListener, (onAbort) =>
+      Layer.merge(FetchHttpClient.layer, Layer.succeed(FetchHttpClient.Fetch, hangingFetch(onAbort))),
+    ),
+  ),
+  Layer.sync(AbortListener, () => vi.fn<() => void>()),
+);
 
 const stubLinear = (route: (document: string) => StubResponse) => {
   vi.stubGlobal(
@@ -168,53 +194,46 @@ describe("linear oauth helpers", () => {
       }),
     );
 
-  it.effect("exchanges a refresh token for a rotated pair", () => {
-    const endpoint = tokenEndpoint(() => ({ body: tokenBody }));
-    return Effect.gen(function* () {
+  it.effect("exchanges a refresh token for a rotated pair", () =>
+    Effect.gen(function* () {
+      const { sent } = yield* TokenEndpoint;
       const token = yield* refresh("refresh-1");
-      assert.deepStrictEqual(Object.fromEntries(new URLSearchParams(endpoint.sentBody())), {
+      assert.deepStrictEqual(lastSentParams(sent), {
         grant_type: "refresh_token",
         client_id: "client-1",
         refresh_token: "refresh-1",
       });
       assert.strictEqual(Redacted.value(token.accessToken), "linear-access-token");
       assert.strictEqual(token.refreshToken && Redacted.value(token.refreshToken), "linear-refresh-token");
-    }).pipe(withTokenEndpoint(endpoint));
-  });
+    }).pipe(Effect.provide(tokenEndpoint(() => ({ body: tokenBody })))),
+  );
 
-  it.effect("reports a rejected refresh without quoting the refresh token", () => {
-    const endpoint = tokenEndpoint(() => ({ status: 400, body: { error: "invalid_grant" } }));
-    return Effect.gen(function* () {
+  it.effect("reports a rejected refresh without quoting the refresh token", () =>
+    Effect.gen(function* () {
       const error = yield* Effect.flip(refresh("super-secret-refresh"));
       assert.strictEqual(error.account, "AUD");
       assert.include(error.message, "400");
       assert.notInclude(error.message, "super-secret-refresh");
-    }).pipe(withTokenEndpoint(endpoint));
-  });
+    }).pipe(Effect.provide(tokenEndpoint(() => ({ status: 400, body: { error: "invalid_grant" } })))),
+  );
 
-  it.effect("fails a hanging refresh at the token endpoint deadline", () => {
-    const onAbort = vi.fn<() => void>();
-    const fetch: typeof globalThis.fetch = (_input, init) => {
-      init?.signal?.addEventListener("abort", onAbort);
-      return Promise.withResolvers<Response>().promise;
-    };
-    return Effect.gen(function* () {
-      const requestFiber = yield* Effect.forkChild(Effect.flip(refresh("refresh-1")));
+  it.effect("fails a hanging refresh at the token endpoint deadline", () =>
+    Effect.gen(function* () {
+      const requestFiber = yield* refresh("refresh-1").pipe(Effect.flip, Effect.forkChild);
       yield* TestClock.adjust("1 minute");
       const error = yield* Fiber.join(requestFiber);
       assert.strictEqual(error.account, "AUD");
       assert.include(error.message, "timed out");
-      assert.strictEqual(onAbort.mock.calls.length, 1);
-    }).pipe(Effect.provide(FetchHttpClient.layer), Effect.provideService(FetchHttpClient.Fetch, fetch));
-  });
+      assert.strictEqual((yield* AbortListener).mock.calls.length, 1);
+    }).pipe(Effect.provide(hangingTokenEndpoint)),
+  );
 
-  it.effect("rejects a token response the schema does not accept", () => {
-    const endpoint = tokenEndpoint(() => ({ body: { token_type: "Bearer" } }));
-    return Effect.gen(function* () {
+  it.effect("rejects a token response the schema does not accept", () =>
+    Effect.gen(function* () {
       const error = yield* Effect.flip(refresh("refresh-1"));
       assert.include(error.message, "unexpected payload");
-    }).pipe(withTokenEndpoint(endpoint));
-  });
+    }).pipe(Effect.provide(tokenEndpoint(() => ({ body: { token_type: "Bearer" } })))),
+  );
 
   it("builds a form-encoded client-credentials request carrying the secret", () => {
     const grant = clientCredentialsRequest({
@@ -272,57 +291,31 @@ describe("linear oauth helpers", () => {
     verifier: "verifier-1",
   };
 
-  const withFetch =
-    (impl: typeof globalThis.fetch) =>
-    <A, E, R>(effect: Effect.Effect<A, E, R>) =>
-      effect.pipe(Effect.provide(FetchHttpClient.layer), Effect.provideService(FetchHttpClient.Fetch, impl));
-
   it.effect("posts the code and decodes the token pair Linear returns", () =>
     Effect.gen(function* () {
-      const calls: Array<{ readonly url: string; readonly body: string }> = [];
-      const response = yield* exchangeToken(exchangeParams).pipe(
-        withFetch((input, init) =>
-          bodyText(init).then((body) => {
-            calls.push({ url: input instanceof Request ? input.url : String(input), body });
-            return Response.json(tokenBody);
-          }),
-        ),
-      );
+      const { sent } = yield* TokenEndpoint;
+      const response = yield* exchangeToken(exchangeParams);
       assert.strictEqual(response.access_token, "linear-access-token");
-      assert.strictEqual(calls[0]?.url, "https://api.linear.app/oauth/token");
-      assert.include(calls[0]?.body ?? "", "code=auth-code");
-    }),
+      assert.strictEqual(sent[0]?.url, "https://api.linear.app/oauth/token");
+      assert.include(sent[0]?.body ?? "", "code=auth-code");
+    }).pipe(Effect.provide(tokenEndpoint(() => ({ body: tokenBody })))),
   );
 
   it.effect("reports a clear error when Linear rejects the token exchange", () =>
     Effect.gen(function* () {
-      const error = yield* Effect.flip(
-        exchangeToken(exchangeParams).pipe(
-          withFetch(() => Promise.resolve(new Response("denied", { status: 400 }))),
-        ),
-      );
+      const error = yield* Effect.flip(exchangeToken(exchangeParams));
       assert.include(error.message, "HTTP 400");
-    }),
+    }).pipe(Effect.provide(tokenEndpoint(() => ({ status: 400, body: "denied" })))),
   );
 
   it.effect("fails a hanging token exchange at the token endpoint deadline", () =>
     Effect.gen(function* () {
-      const onAbort = vi.fn<() => void>();
-      const requestFiber = yield* Effect.forkChild(
-        Effect.flip(
-          exchangeToken(exchangeParams).pipe(
-            withFetch((_input, init) => {
-              init?.signal?.addEventListener("abort", onAbort);
-              return Promise.withResolvers<Response>().promise;
-            }),
-          ),
-        ),
-      );
+      const requestFiber = yield* exchangeToken(exchangeParams).pipe(Effect.flip, Effect.forkChild);
       yield* TestClock.adjust("1 minute");
       const error = yield* Fiber.join(requestFiber);
       assert.include(error.message, "timed out");
-      assert.strictEqual(onAbort.mock.calls.length, 1);
-    }),
+      assert.strictEqual((yield* AbortListener).mock.calls.length, 1);
+    }).pipe(Effect.provide(hangingTokenEndpoint)),
   );
 
   it.effect("discovers the organization's urlKey and the viewer's id via the SDK", () =>
@@ -358,17 +351,12 @@ describe("linear oauth helpers", () => {
 
   it.effect("aborts identity discovery at its deadline", () =>
     Effect.gen(function* () {
-      const signals: Array<AbortSignal> = [];
-      vi.stubGlobal(
-        "fetch",
-        vi.fn<typeof globalThis.fetch>((_input, init) => {
-          if (init?.signal) signals.push(init.signal);
-          return Promise.withResolvers<Response>().promise;
-        }),
-      );
-      const requestFiber = yield* Effect.forkChild(Effect.flip(discoverIdentity("access-token")));
+      const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.withResolvers<Response>().promise);
+      vi.stubGlobal("fetch", fetch);
+      const requestFiber = yield* discoverIdentity("access-token").pipe(Effect.flip, Effect.forkChild);
       yield* TestClock.adjust("1 minute");
       const error = yield* Fiber.join(requestFiber);
+      const signals = fetch.mock.calls.flatMap(([, init]) => (init?.signal ? [init.signal] : []));
       assert.include(error.message, "timed out");
       assert.isAbove(signals.length, 0);
       assert.isTrue(signals.every((signal) => signal.aborted));

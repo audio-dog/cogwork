@@ -76,8 +76,11 @@ const mint = (http: HttpClient.HttpClient) =>
             `Linear rejected the client credentials for ${key.account} (HTTP ${response.status})`,
           );
         }
-        const decoded = yield* Effect.mapError(Effect.flatMap(response.json, decodeTokenResponse), () =>
-          failure(key, `Linear returned an unreadable token response for ${key.account}`),
+        const decoded = yield* response.json.pipe(
+          Effect.flatMap(decodeTokenResponse),
+          Effect.mapError(() =>
+            failure(key, `Linear returned an unreadable token response for ${key.account}`),
+          ),
         );
         yield* Effect.logInfo("minted a Linear client-credentials token", {
           account: key.account,
