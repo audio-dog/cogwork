@@ -36,6 +36,7 @@ const mainProcessHealthSince = (startedAtMillis: number) => {
     toDaemon: 0,
   });
   delay.enable();
+  const stopDelayMonitor = () => delay.disable();
 
   return {
     recordToRenderer: () => increment(counts, "toRenderer"),
@@ -75,12 +76,10 @@ const mainProcessHealthSince = (startedAtMillis: number) => {
       delay.reset();
       return health;
     }),
-    close: Effect.sync(() => delay.disable()),
+    close: Effect.sync(stopDelayMonitor),
   } as const;
 };
 
 export type MainProcessHealth = ReturnType<typeof mainProcessHealthSince>;
 
-export const mainProcessHealth = Effect.flatMap(Clock.currentTimeMillis, (startedAtMillis) =>
-  Effect.sync(() => mainProcessHealthSince(startedAtMillis)),
-);
+export const mainProcessHealth = Effect.map(Clock.currentTimeMillis, mainProcessHealthSince);

@@ -1,4 +1,4 @@
-import { Context, Effect, FileSystem, Layer, Path, Schema, Semaphore } from "effect";
+import { Context, Effect, FileSystem, Layer, Path, Ref, Schema, Semaphore } from "effect";
 import { app } from "electron";
 
 import type { WindowPreferences } from "../shared/ipc";
@@ -39,24 +39,23 @@ export const make = Effect.fn("WindowPreferencesStore.make")(function* (file?: s
     Effect.map((patch) => mergePreferences(patch, defaults)),
     Effect.orElseSucceed(() => defaults),
   );
-  const cache = { current: stored };
+  const cache = yield* Ref.make(stored);
   const writes = yield* Semaphore.make(1);
 
   const persistCurrent = writes.withPermits(1)(
-    fs.makeDirectory(path.dirname(storeFile), { recursive: true }).pipe(
-      Effect.andThen(Effect.suspend(() => encodeStored(cache.current))),
-      Effect.flatMap((json) => fs.writeFileString(storeFile, json)),
-      Effect.catch((error) => Effect.logWarning("Failed to persist window preferences", { error })),
-    ),
+    Effect.gen(function* () {
+      yield* fs.makeDirectory(path.dirname(storeFile), { recursive: true });
+      const json = yield* encodeStored(yield* Ref.get(cache));
+      yield* fs.writeFileString(storeFile, json);
+    }).pipe(Effect.catch((error) => Effect.logWarning("Failed to persist window preferences", { error }))),
   );
 
   return WindowPreferencesStore.of({
-    get: () => cache.current,
+    get: () => Ref.getUnsafe(cache),
     set: (preferences) =>
-      Effect.sync(() => {
-        cache.current = mergePreferences(preferences, cache.current);
-        return cache.current;
-      }).pipe(Effect.tap(() => persistCurrent)),
+      Ref.updateAndGet(cache, (current) => mergePreferences(preferences, current)).pipe(
+        Effect.tap(() => persistCurrent),
+      ),
   });
 });
 
