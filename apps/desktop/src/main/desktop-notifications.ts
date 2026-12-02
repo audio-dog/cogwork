@@ -1,4 +1,5 @@
 import { Data, Effect, Predicate } from "effect";
+import type { Event } from "electron";
 
 import {
   type DesktopNotificationRequest,
@@ -11,10 +12,10 @@ export interface DesktopNotificationHandle {
   readonly title: string;
   readonly body: string;
   readonly close: () => void;
-  readonly removeAllListeners: () => unknown;
+  readonly removeAllListeners: () => void;
   readonly show: () => void;
-  on(event: "click", listener: () => void): unknown;
-  on(event: "failed", listener: (event: unknown, error: string) => void): unknown;
+  on(event: "click", listener: () => void): void;
+  on(event: "failed", listener: (event: Event, error: string) => void): void;
 }
 
 interface DesktopNotificationDeps {
@@ -29,6 +30,17 @@ interface DesktopNotificationDeps {
   readonly logFailure: (message: string) => void;
   readonly openSettings: () => Promise<boolean>;
   readonly launchIdentifier: string | null;
+}
+
+interface DesktopNotificationState {
+  enabled: boolean;
+  supported: boolean;
+  status: DesktopNotificationStatus;
+  live: Map<string, DesktopNotificationHandle>;
+  knownItems: ReadonlyMap<string, string>;
+  hasReadModel: boolean;
+  pendingCandidates: readonly string[];
+  pendingNavigation: string | null;
 }
 
 export const NotificationStatus = Data.taggedEnum<DesktopNotificationStatus>();
@@ -47,8 +59,7 @@ const normalizedRequests = (requests: readonly DesktopNotificationRequest[]) => 
   ...new Map(
     requests
       .slice(0, desktopNotificationLimits.requests)
-      .filter(validRequest)
-      .map((request) => [request.id, request] as const),
+      .flatMap((request) => (validRequest(request) ? [[request.id, request] as const] : [])),
   ).values(),
 ];
 
@@ -64,22 +75,13 @@ export const attentionFocusFromUrl = (value: string) => {
 
 export const notificationIdFromActivation = (value: string) => new URLSearchParams(value).get("tag") ?? value;
 
-const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
+const errorMessage = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
 
 export const createDesktopNotifications = Effect.fn("DesktopNotifications.make")(function* (
   deps: DesktopNotificationDeps,
 ) {
   const context = yield* Effect.context();
-  const state: {
-    enabled: boolean;
-    supported: boolean;
-    status: DesktopNotificationStatus;
-    live: Map<string, DesktopNotificationHandle>;
-    knownItems: ReadonlyMap<string, string>;
-    hasReadModel: boolean;
-    pendingCandidates: readonly string[];
-    pendingNavigation: string | null;
-  } = {
+  const state: DesktopNotificationState = {
     enabled: false,
     supported: false,
     status: NotificationStatus.inactive(),
