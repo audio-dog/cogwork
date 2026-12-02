@@ -42,7 +42,7 @@ const stopCardActivation = (event: { preventDefault: () => void; stopPropagation
 };
 
 // The file list stays empty until drop. "Files" is how the drag announces itself before then.
-const carriesFiles = (transfer: DataTransfer | null): transfer is DataTransfer =>
+const carriesFiles = (transfer: DataTransfer | null) =>
   transfer !== null && (transfer.types.includes("Files") || transfer.files.length > 0);
 
 const downloadWorkflow = (workflow: WorkflowDocument) => {
@@ -266,7 +266,7 @@ export function WorkflowsList() {
     };
     const onDragOver = (event: DragEvent) => {
       const transfer = event.dataTransfer;
-      if (!carriesFiles(transfer)) return;
+      if (!transfer || !carriesFiles(transfer)) return;
       event.preventDefault();
       transfer.dropEffect = "copy";
     };
@@ -278,7 +278,7 @@ export function WorkflowsList() {
     };
     const onDrop = (event: DragEvent) => {
       const transfer = event.dataTransfer;
-      if (!carriesFiles(transfer)) return;
+      if (!transfer || !carriesFiles(transfer)) return;
       event.preventDefault();
       setFileOver(false);
       const file = transfer.files[0];

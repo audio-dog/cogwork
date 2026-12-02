@@ -267,64 +267,22 @@ function Combinations() {
   );
 }
 
-function useAddRoute() {
-  const {
-    state: { operation },
-  } = useOperationOutcomes();
-  const { actions } = useWorkingCopy();
-  return (when: Answers) => {
-    if (transitionAt(operation, when)) return;
-    actions.edit([WorkflowEditInput.AddTransition({ operation: operation.id, when })]);
-  };
-}
-
-function FinalRouteChoice({ when, name }: { readonly when: Answers; readonly name: string }) {
-  const addRoute = useAddRoute();
-  return (
-    <DropdownMenuItem label={name} className="font-mono text-xs" onClick={() => addRoute(when)}>
-      {name}
-    </DropdownMenuItem>
-  );
-}
-
-function NestedRouteChoice({
-  when,
-  name,
-  after,
-}: {
-  readonly when: Answers;
-  readonly name: string;
-  readonly after: number;
-}) {
-  const addRoute = useAddRoute();
-  const atTop = when.length === 1;
-  return (
-    <DropdownMenuSub>
-      <DropdownMenuSubTrigger label={name} className="font-mono text-xs">
-        {name}
-      </DropdownMenuSubTrigger>
-      <DropdownMenuSubContent className="min-w-48">
-        {atTop ? null : (
-          <>
-            <DropdownMenuGroup>
-              <DropdownMenuItem onClick={() => addRoute(when)}>This combination</DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-          </>
-        )}
-        <CombinationLevel prefix={when} after={after} />
-      </DropdownMenuSubContent>
-    </DropdownMenuSub>
-  );
-}
-
 function CombinationLevel({ prefix, after }: { readonly prefix: Answers; readonly after: number }) {
   const {
     state: { operation },
   } = useOperationOutcomes();
+  const { actions } = useWorkingCopy();
   const last = operation.questions.length - 1;
   const atTop = prefix.length === 0;
   const canJoin = (index: number) => index > after && !(atTop && index === last);
+  const addRoute = (when: Answers) => {
+    if (transitionAt(operation, when)) return;
+    actions.edit([WorkflowEditInput.AddTransition({ operation: operation.id, when })]);
+  };
+  const whenChosen = (question: WorkflowQuestion, choice: WorkflowQuestionChoice): Answers => [
+    ...prefix,
+    { question: question.id, choice: choice.id },
+  ];
   const candidates = operation.questions
     .map((question, index) => ({ question, index }))
     .filter(({ index }) => canJoin(index));
@@ -334,18 +292,33 @@ function CombinationLevel({ prefix, after }: { readonly prefix: Answers; readonl
       <DropdownMenuLabel className="font-mono">{question.id}</DropdownMenuLabel>
       {question.choices.map((choice) =>
         index === last ? (
-          <FinalRouteChoice
+          <DropdownMenuItem
             key={choice.id}
-            name={choice.name}
-            when={[...prefix, { question: question.id, choice: choice.id }]}
-          />
+            label={choice.name}
+            className="font-mono text-xs"
+            onClick={() => addRoute(whenChosen(question, choice))}
+          >
+            {choice.name}
+          </DropdownMenuItem>
         ) : (
-          <NestedRouteChoice
-            key={choice.id}
-            name={choice.name}
-            when={[...prefix, { question: question.id, choice: choice.id }]}
-            after={index}
-          />
+          <DropdownMenuSub key={choice.id}>
+            <DropdownMenuSubTrigger label={choice.name} className="font-mono text-xs">
+              {choice.name}
+            </DropdownMenuSubTrigger>
+            <DropdownMenuSubContent className="min-w-48">
+              {atTop ? null : (
+                <>
+                  <DropdownMenuGroup>
+                    <DropdownMenuItem onClick={() => addRoute(whenChosen(question, choice))}>
+                      This combination
+                    </DropdownMenuItem>
+                  </DropdownMenuGroup>
+                  <DropdownMenuSeparator />
+                </>
+              )}
+              <CombinationLevel prefix={whenChosen(question, choice)} after={index} />
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
         ),
       )}
     </DropdownMenuGroup>

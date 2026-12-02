@@ -145,37 +145,25 @@ const useListings = (listValues: ListValues) => {
 
 type Listings = ReturnType<typeof useListings>;
 
-interface ListedValues {
-  readonly loading: boolean;
-  readonly failed: boolean;
-  readonly values: ReadonlyArray<CatalogValue>;
-}
-
-const valuesNotices: ReadonlyArray<{
-  readonly applies: (values: ListedValues) => boolean;
-  readonly notice: ReactNode;
-}> = [
-  {
-    applies: (values) => values.loading,
-    notice: (
+function ValuesState({
+  values,
+}: {
+  readonly values: {
+    readonly loading: boolean;
+    readonly failed: boolean;
+    readonly values: ReadonlyArray<CatalogValue>;
+  };
+}) {
+  if (values.loading) {
+    return (
       <DropdownMenuLabel className="flex items-center gap-2">
         <Spinner />
         Loading
       </DropdownMenuLabel>
-    ),
-  },
-  {
-    applies: (values) => values.failed,
-    notice: <DropdownMenuLabel>Could not load options</DropdownMenuLabel>,
-  },
-  {
-    applies: (values) => values.values.length === 0,
-    notice: <DropdownMenuLabel>No options</DropdownMenuLabel>,
-  },
-];
-
-function ValuesState({ values }: { readonly values: ListedValues }) {
-  return valuesNotices.find(({ applies }) => applies(values))?.notice ?? null;
+    );
+  }
+  if (values.failed) return <DropdownMenuLabel>Could not load options</DropdownMenuLabel>;
+  return values.values.length === 0 ? <DropdownMenuLabel>No options</DropdownMenuLabel> : null;
 }
 
 interface CatalogMenuValue {

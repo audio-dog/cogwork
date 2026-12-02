@@ -190,8 +190,7 @@ function StepInputs({ step }: { step: PlanStep }) {
             key={input.id}
             className={cn(
               "text-sm whitespace-pre-wrap",
-              index === 0 && "text-foreground",
-              index !== 0 && "text-muted-foreground",
+              index === 0 ? "text-foreground" : "text-muted-foreground",
             )}
           >
             {inputText(draft.edits, input)}

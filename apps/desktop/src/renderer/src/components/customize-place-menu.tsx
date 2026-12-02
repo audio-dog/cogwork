@@ -237,15 +237,17 @@ export function CustomizePlaceMenu({ kind }: { kind: ContributionKind }) {
             </div>
             <Separator />
             <div className="flex flex-col gap-0.5 pt-1">
-              {shown.map((place) => (
-                <PlaceRow
-                  key={scopeKey(place)}
-                  place={place}
-                  count={placeAxis.countAt(place, kind)}
-                  checked={places.includes(scopeKey(place))}
-                  onToggle={() => togglePlace(scopeKey(place))}
-                />
-              ))}
+              {shown
+                .map((place) => ({ place, key: scopeKey(place) }))
+                .map(({ place, key }) => (
+                  <PlaceRow
+                    key={key}
+                    place={place}
+                    count={placeAxis.countAt(place, kind)}
+                    checked={places.includes(key)}
+                    onToggle={() => togglePlace(key)}
+                  />
+                ))}
             </div>
           </div>
         </div>

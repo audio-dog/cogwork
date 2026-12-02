@@ -30,12 +30,10 @@ function render(id: string) {
   return renderContribution(required(id));
 }
 
-interface ButtonDepthScan {
-  readonly depth: number;
-  readonly deepest: number;
-}
-
-function scanButtonToken(state: ButtonDepthScan, token: RegExpMatchArray): ButtonDepthScan {
+function scanButtonToken(
+  state: { readonly depth: number; readonly deepest: number },
+  token: RegExpMatchArray,
+) {
   const depth = state.depth + (token[0] === "</button>" ? -1 : 1);
   return { depth, deepest: Math.max(state.deepest, depth) };
 }
