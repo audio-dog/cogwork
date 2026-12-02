@@ -13,6 +13,21 @@ import { missing } from "./platform-fixtures";
 
 const contextTestLayer = contextFsLayer.pipe(Layer.provideMerge(NodeServices.layer));
 
+const vanishingChildFileSystemLayer: Layer.Layer<FileSystem.FileSystem> = Layer.effect(
+  FileSystem.FileSystem,
+  Effect.map(FileSystem.FileSystem, (fs) =>
+    FileSystem.FileSystem.of({
+      ...fs,
+      stat: (target) =>
+        String(target).endsWith("gone.md") ? Effect.fail(missing("stat", String(target))) : fs.stat(target),
+    }),
+  ),
+).pipe(Layer.provide(NodeFileSystem.layer));
+
+const vanishingChildContextLayer = contextFsLayer.pipe(
+  Layer.provideMerge(Layer.merge(vanishingChildFileSystemLayer, NodePath.layer)),
+);
+
 describe("contextFsLayer against a real filesystem", () => {
   it.effect("keeps readable files when a listed child disappears", () =>
     Effect.gen(function* () {
@@ -24,30 +39,7 @@ describe("contextFsLayer against a real filesystem", () => {
       yield* fs.writeFileString(path.join(root, "gone.md"), "gone");
 
       assert.deepStrictEqual(yield* context.readDirectory(root), ["keep.md"]);
-    }).pipe(
-      Effect.scoped,
-      Effect.provide(
-        contextFsLayer.pipe(
-          Layer.provideMerge(
-            Layer.merge(
-              Layer.effect(
-                FileSystem.FileSystem,
-                Effect.map(FileSystem.FileSystem, (fs) =>
-                  FileSystem.FileSystem.of({
-                    ...fs,
-                    stat: (target) =>
-                      String(target).endsWith("gone.md")
-                        ? Effect.fail(missing("stat", String(target)))
-                        : fs.stat(target),
-                  }),
-                ),
-              ).pipe(Layer.provide(NodeFileSystem.layer)),
-              NodePath.layer,
-            ),
-          ),
-        ),
-      ),
-    ),
+    }).pipe(Effect.scoped, Effect.provide(vanishingChildContextLayer)),
   );
 
   it.effect("lists only files from an Authoring tree and treats a missing directory as empty", () =>

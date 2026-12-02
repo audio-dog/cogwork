@@ -42,27 +42,21 @@ const withGitFixtureEnvironment = (command: ChildProcess.Command) => {
   });
 };
 
+const nodeSpawnerLayer = NodeChildProcessSpawner.layer.pipe(
+  Layer.provide(Layer.merge(NodeFileSystem.layer, NodePath.layer)),
+);
+
+const gitFixtureSpawnerLayer: Layer.Layer<ChildProcessSpawner.ChildProcessSpawner> = Layer.effect(
+  ChildProcessSpawner.ChildProcessSpawner,
+  Effect.map(ChildProcessSpawner.ChildProcessSpawner, (spawner) =>
+    ChildProcessSpawner.make((command) => spawner.spawn(withGitFixtureEnvironment(command))),
+  ),
+).pipe(Layer.provide(nodeSpawnerLayer));
+
 export const testLayer: Layer.Layer<
   Git.Git | ChildProcessSpawner.ChildProcessSpawner | FileSystem.FileSystem | Path.Path
 > = gitLayer.pipe(
-  Layer.provideMerge(
-    Layer.mergeAll(
-      Layer.effect(
-        ChildProcessSpawner.ChildProcessSpawner,
-        Effect.map(ChildProcessSpawner.ChildProcessSpawner, (spawner) =>
-          ChildProcessSpawner.make((command) => spawner.spawn(withGitFixtureEnvironment(command))),
-        ),
-      ).pipe(
-        Layer.provide(
-          NodeChildProcessSpawner.layer.pipe(
-            Layer.provide(Layer.merge(NodeFileSystem.layer, NodePath.layer)),
-          ),
-        ),
-      ),
-      NodeFileSystem.layer,
-      NodePath.layer,
-    ),
-  ),
+  Layer.provideMerge(Layer.mergeAll(gitFixtureSpawnerLayer, NodeFileSystem.layer, NodePath.layer)),
 );
 
 export const processHandle = (
@@ -81,7 +75,7 @@ export const processHandle = (
     kill: () => Effect.void,
     getInputFd: () => Sink.drain,
     getOutputFd: () => Stream.empty,
-    unref: Effect.succeed(Effect.void),
+    unref: Effect.sync(() => Effect.void),
   });
 
 const commandText = (command: ChildProcess.Command) => {
@@ -137,25 +131,21 @@ export class GitCommands extends Context.Service<GitCommands, Ref.Ref<ReadonlyAr
   static readonly layer = Layer.effect(GitCommands, Ref.make<ReadonlyArray<string>>([]));
 }
 
-interface GitLogProbeService {
-  readonly capture: (entry: unknown) => void;
-  readonly entries: Effect.Effect<ReadonlyArray<unknown>>;
-}
-
-export class GitLogProbe extends Context.Service<GitLogProbe, GitLogProbeService>()(
+export class GitLogProbe extends Context.Service<GitLogProbe, Ref.Ref<ReadonlyArray<unknown>>>()(
   "@cogwork/cli/platform-fixtures/GitLogProbe",
 ) {
-  static readonly layer = Layer.sync(GitLogProbe, () => {
-    const entries = MutableRef.make<ReadonlyArray<unknown>>([]);
-    return {
-      capture: (entry) => MutableRef.update(entries, (current) => [...current, entry]),
-      entries: Effect.sync(() => MutableRef.get(entries)),
-    };
-  });
+  static readonly layer = Layer.effect(GitLogProbe, Ref.make<ReadonlyArray<unknown>>([]));
   static readonly captureLayer = Logger.layer([
-    Effect.map(GitLogProbe, (probe) => Logger.make<unknown, void>(({ message }) => probe.capture(message))),
+    Effect.map(GitLogProbe, (entries) =>
+      Logger.make<unknown, void>(({ message }) =>
+        MutableRef.update(entries.ref, (current) => [...current, message]),
+      ),
+    ),
   ]).pipe(Layer.provideMerge(GitLogProbe.layer));
 }
+
+const recordCommand = (commands: Ref.Ref<ReadonlyArray<string>>, text: string) =>
+  Ref.update(commands, (current) => [...current, text]).pipe(Effect.as(text));
 
 export const recordedSpawnerLayer = (
   handleFor: (command: string) => ChildProcessSpawner.ChildProcessHandle,
@@ -163,29 +153,23 @@ export const recordedSpawnerLayer = (
   Layer.effect(
     ChildProcessSpawner.ChildProcessSpawner,
     Effect.map(GitCommands, (commands) =>
-      ChildProcessSpawner.make((command) => {
-        const text = commandText(command);
-        return Ref.update(commands, (current) => [...current, text]).pipe(Effect.map(() => handleFor(text)));
-      }),
+      ChildProcessSpawner.make((command) =>
+        recordCommand(commands, commandText(command)).pipe(Effect.map(handleFor)),
+      ),
     ),
   ).pipe(Layer.provideMerge(GitCommands.layer));
 
-export const interruptedGitLayer = () =>
+export const recordedGitLayer = (handleFor: (command: string) => ChildProcessSpawner.ChildProcessHandle) =>
   gitLayer.pipe(
-    Layer.provideMerge(
-      Layer.mergeAll(
-        recordedSpawnerLayer((text) =>
-          processHandle(
-            text.endsWith(" --abort")
-              ? Effect.succeed(ChildProcessSpawner.ExitCode(0))
-              : Effect.sleep("1 hour").pipe(Effect.map(() => ChildProcessSpawner.ExitCode(0))),
-          ),
-        ),
-        FileSystem.layerNoop({}),
-        Path.layer,
-      ),
-    ),
+    Layer.provideMerge(Layer.mergeAll(recordedSpawnerLayer(handleFor), FileSystem.layerNoop({}), Path.layer)),
   );
+
+const interruptedExitCode = (text: string) =>
+  text.endsWith(" --abort")
+    ? Effect.succeed(ChildProcessSpawner.ExitCode(0))
+    : Effect.sleep("1 hour").pipe(Effect.as(ChildProcessSpawner.ExitCode(0)));
+
+export const interruptedGitLayer = () => recordedGitLayer((text) => processHandle(interruptedExitCode(text)));
 
 export const hangingWorktreeFsLayer = worktreeFsLayer.pipe(
   Layer.provide(Layer.mergeAll(hangingSpawnerLayer, FileSystem.layerNoop({}), Path.layer)),
@@ -196,12 +180,14 @@ const worktreeFsLayerWithSpawner = (spawner: ChildProcessSpawner.ChildProcessSpa
 
 export const worktreeFsTestLayer = worktreeFsLayer.pipe(Layer.provideMerge(NodeServices.layer));
 
+const spawnWithHostEnvironment = (command: ChildProcess.Command) => {
+  if (!ChildProcess.isStandardCommand(command)) return Effect.die("unsupported command");
+  assert.isUndefined(command.options.env);
+  return Effect.succeed(exitedProcess(0));
+};
+
 export const setupEnvironmentLayer = worktreeFsLayerWithSpawner(
-  ChildProcessSpawner.make((command) => {
-    if (!ChildProcess.isStandardCommand(command)) return Effect.die("unsupported command");
-    assert.isUndefined(command.options.env);
-    return Effect.succeed(exitedProcess(0));
-  }),
+  ChildProcessSpawner.make(spawnWithHostEnvironment),
 );
 
 export const setupCommandFailures: ReadonlyArray<{
@@ -227,14 +213,14 @@ export const setupCommandFailures: ReadonlyArray<{
   { command: "fail-silently", exitCode: 17, expectedMessage: "exited with code 17" },
 ];
 
-export const setupFailureLayer = worktreeFsLayerWithSpawner(
-  ChildProcessSpawner.make((command) => {
-    if (!ChildProcess.isStandardCommand(command)) return Effect.die("unsupported command");
-    const failure = setupCommandFailures.find(({ command: expected }) => command.command === expected);
-    if (!failure) return Effect.die(`unexpected command: ${command.command}`);
-    return Effect.succeed(exitedProcess(failure.exitCode, failure.stdout, failure.stderr));
-  }),
-);
+const spawnSetupFailure = (command: ChildProcess.Command) => {
+  if (!ChildProcess.isStandardCommand(command)) return Effect.die("unsupported command");
+  const failure = setupCommandFailures.find(({ command: expected }) => command.command === expected);
+  if (!failure) return Effect.die(`unexpected command: ${command.command}`);
+  return Effect.succeed(exitedProcess(failure.exitCode, failure.stdout, failure.stderr));
+};
+
+export const setupFailureLayer = worktreeFsLayerWithSpawner(ChildProcessSpawner.make(spawnSetupFailure));
 
 export const denied = (method: string, target: string) =>
   PlatformError.systemError({
@@ -252,27 +238,23 @@ export const missing = (method: string, target: string) =>
     pathOrDescriptor: target,
   });
 
+const debrisStatDeniedFileSystemLayer: Layer.Layer<FileSystem.FileSystem> = Layer.effect(
+  FileSystem.FileSystem,
+  Effect.map(FileSystem.FileSystem, (fs) =>
+    FileSystem.FileSystem.of({
+      ...fs,
+      stat: (target) =>
+        String(target).includes(".cogwork-debris-")
+          ? Effect.fail(denied("stat", String(target)))
+          : fs.stat(target),
+    }),
+  ),
+).pipe(Layer.provide(NodeFileSystem.layer));
+
 export const debrisInspectionFailureLayer: Layer.Layer<
   WorktreeFs.WorktreeFs | FileSystem.FileSystem | Path.Path | ChildProcessSpawner.ChildProcessSpawner
 > = worktreeFsLayer.pipe(
-  Layer.provideMerge(
-    Layer.mergeAll(
-      Layer.effect(
-        FileSystem.FileSystem,
-        Effect.map(FileSystem.FileSystem, (fs) =>
-          FileSystem.FileSystem.of({
-            ...fs,
-            stat: (target) =>
-              String(target).includes(".cogwork-debris-")
-                ? Effect.fail(denied("stat", String(target)))
-                : fs.stat(target),
-          }),
-        ),
-      ).pipe(Layer.provide(NodeFileSystem.layer)),
-      NodePath.layer,
-      hangingSpawnerLayer,
-    ),
-  ),
+  Layer.provideMerge(Layer.mergeAll(debrisStatDeniedFileSystemLayer, NodePath.layer, hangingSpawnerLayer)),
 );
 
 export const executeFixtureCommand = Effect.fn("test.executeFixtureCommand")(function* (
