@@ -66,6 +66,9 @@ export const PullSchema = Schema.Struct({
   base: Schema.optional(Schema.Struct({ sha: Schema.String, ref: Schema.optional(Schema.String) })),
   author_association: Schema.optional(Schema.String),
   updated_at: Schema.optional(Schema.NullOr(Schema.String)),
+  stack: Schema.optional(
+    Schema.NullOr(Schema.Struct({ number: Schema.Finite, position: Schema.Finite, size: Schema.Finite })),
+  ),
 });
 
 const PullDetailSchema = Schema.Struct({
