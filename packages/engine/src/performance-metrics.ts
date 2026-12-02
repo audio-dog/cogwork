@@ -149,20 +149,17 @@ const readDaemonProcessHealth = (
       eventLoopDelayP99Millis: nanosecondsToMillis(delay.percentile(99)),
       eventLoopUtilization: Number.isFinite(utilization) ? utilization : 0,
     });
-    yield* Effect.sync(() => delay.reset());
+    delay.reset();
   });
 
-export const reportDaemonProcessHealth = Effect.scoped(
-  Effect.gen(function* () {
-    const delay = yield* Effect.acquireRelease(
-      Effect.sync(() => {
-        const nextDelay = monitorEventLoopDelay({ resolution: 20 });
-        nextDelay.enable();
-        return nextDelay;
-      }),
-      (currentDelay) => Effect.sync(() => currentDelay.disable()),
-    );
-    const previousElu = yield* Ref.make(performance.eventLoopUtilization());
-    yield* readDaemonProcessHealth(delay, previousElu).pipe(Effect.repeat(Schedule.spaced("5 seconds")));
-  }).pipe(Effect.provideService(References.TracerEnabled, false)),
-);
+const startEventLoopDelayMonitor = () => {
+  const delay = monitorEventLoopDelay({ resolution: 20 });
+  delay.enable();
+  return { delay, [Symbol.dispose]: () => delay.disable() };
+};
+
+export const reportDaemonProcessHealth = Effect.gen(function* () {
+  const { delay } = yield* Effect.sync(startEventLoopDelayMonitor).pipe(Effect.acquireDisposable);
+  const previousElu = yield* Ref.make(performance.eventLoopUtilization());
+  yield* readDaemonProcessHealth(delay, previousElu).pipe(Effect.repeat(Schedule.spaced("5 seconds")));
+}).pipe(Effect.provideService(References.TracerEnabled, false), Effect.scoped);
