@@ -203,8 +203,6 @@ describe("WorkflowRun", () => {
       if (!template) return yield* Effect.die("GitHub coding template is missing");
       const codingDocument = template.document;
       const codingService = Struct.assign(workflowServiceWith(codingDocument), { catalog: codingCatalog });
-      const admissionFor = (triggerId: string, item: WorkItemRef) =>
-        codingAdmission(codingDocument, triggerId, item);
       const calls = yield* CodingPipelineProbe;
       const sourceControl = yield* SourceControlProvider;
       const baseTracker = yield* makeEmptyIssueTracker;
@@ -231,26 +229,30 @@ describe("WorkflowRun", () => {
           workspace: codingWorkspace.config.id,
           id: decodeWorkItem(id),
         });
-      const needsInfoProgram = yield* runCodingAdmission(admissionFor("needs-triage", issue("#800")), {
-        summary: "More information needed",
-        stuck: false,
-        answers: { role: "needs-info" },
-        inputs: { comment: "Please add the failing logs.", hand_off: "Waiting for logs." },
-      });
-      yield* runCodingAdmission(admissionFor("needs-info-comment", issue("#801")), {
+      const needsInfoProgram = yield* runCodingAdmission(
+        codingAdmission(codingDocument, "needs-triage", issue("#800")),
+        {
+          summary: "More information needed",
+          stuck: false,
+          answers: { role: "needs-info" },
+          inputs: { comment: "Please add the failing logs.", hand_off: "Waiting for logs." },
+        },
+      );
+      yield* runCodingAdmission(codingAdmission(codingDocument, "needs-info-comment", issue("#801")), {
         summary: "Ready after reporter reply",
         stuck: false,
         answers: { role: "ready-for-agent" },
         inputs: { comment: "Thanks, this is ready.", hand_off: "" },
       });
-      yield* runCodingAdmission(admissionFor("ready-for-agent", issue("#802")), {
+      yield* runCodingAdmission(codingAdmission(codingDocument, "ready-for-agent", issue("#802")), {
         summary: "Implementation complete",
         stuck: false,
         answers: {},
         inputs: { pr_title: "Implement retries", pr_body: "Closes #802" },
       });
       yield* runCodingAdmission(
-        admissionFor(
+        codingAdmission(
+          codingDocument,
           "checks-failed",
           WorkItemRef.cases.PullRequest.make({
             workspace: codingWorkspace.config.id,

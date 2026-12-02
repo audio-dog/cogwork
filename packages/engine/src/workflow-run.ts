@@ -329,9 +329,10 @@ export const make = Effect.gen(function* () {
     });
     if (Result.isFailure(decoded)) return yield* refuseResult(admission, claimed, accepted, decoded.failure);
 
+    const itemKey = keyOf(admission.event.key);
     yield* Ref.update(
       previousRefusals,
-      (current) => new Map(Array.from(current).filter(([key]) => key !== keyOf(admission.event.key))),
+      (current) => new Map(Array.from(current).filter(([key]) => key !== itemKey)),
     );
     if (decoded.success.stuck) {
       const completion = stuckCompletion(decoded.success.summary);
@@ -437,8 +438,11 @@ export const make = Effect.gen(function* () {
       ),
     );
 
-  const runTouchpoint = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
-    touchpointGate.withPermit(Effect.provide(touchpoint(effect), executionContext));
+  const runTouchpoint = Effect.fn("WorkflowRun.runTouchpoint")(function* <A, E, R>(
+    effect: Effect.Effect<A, E, R>,
+  ) {
+    return yield* touchpointGate.withPermit(touchpoint(effect));
+  }, Effect.provide(executionContext));
 
   return {
     execute: executeAdmission,

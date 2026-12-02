@@ -42,25 +42,6 @@ const fanOutChildShape = ({ event, lineage }: TriggerAdmission) => {
   };
 };
 
-const recordCreatedIssue =
-  (
-    workspace: Parameters<IssueTrackerService["createIssue"]>[0],
-    input: Parameters<IssueTrackerService["createIssue"]>[1],
-  ) =>
-  (current: ReadonlyArray<string>) => {
-    const issue = WorkItemId.make(`#${current.length + 100}`);
-    return [
-      WorkflowActionArtifact.make({
-        kind: "IssueCreated",
-        workspace: workspace.config.id,
-        issue,
-        url: `https://example.test/issues/${issue.slice(1)}`,
-        origin: input.origin,
-      }),
-      [...current, `create:${input.title}`],
-    ] as const;
-  };
-
 const exerciseFanOut = Effect.fn("WorkflowRunTest.exerciseFanOut")(function* (
   summaries: ReadonlyArray<string>,
 ) {
@@ -262,7 +243,17 @@ describe("WorkflowRun", () => {
       const baseTracker = yield* makeEmptyIssueTracker;
       const tracker = {
         ...baseTracker,
-        createIssue: (workspace, input) => Ref.modify(writes, recordCreatedIssue(workspace, input)),
+        createIssue: (workspace: Parameters<IssueTrackerService["createIssue"]>[0], input) =>
+          Ref.modify(writes, (current) => [
+            WorkflowActionArtifact.make({
+              kind: "IssueCreated",
+              workspace: workspace.config.id,
+              issue: WorkItemId.make(`#${current.length + 100}`),
+              url: `https://example.test/issues/${current.length + 100}`,
+              origin: input.origin,
+            }),
+            [...current, `create:${input.title}`],
+          ]),
         commentIssue: (_workspace, issue, body) =>
           Ref.update(writes, (current) => [...current, `comment:${issue}:${body}`]),
       } satisfies IssueTrackerService;

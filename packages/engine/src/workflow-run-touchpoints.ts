@@ -34,11 +34,13 @@ const waitingReviewTarget = (plan: WorkflowActionPlan) => {
   const waiting = plan.steps.some(
     ({ entry, status }) => entry === "cogwork.wait-for-approval" && status === "pending",
   );
-  if (!waiting) return undefined;
-  return plan.steps.find(({ target }) => Predicate.isTagged(target, "NamedPullRequest"))?.target;
+  if (!waiting) return Option.none();
+  return Option.fromNullishOr(
+    plan.steps.find(({ target }) => Predicate.isTagged(target, "NamedPullRequest"))?.target,
+  );
 };
 
-const handBackWithoutProbe = (path: string, error: GitError) =>
+const skipFailedProbe = (path: string, error: GitError) =>
   Effect.logWarning("worktree probe failed; handing back without it", {
     path,
     message: error.message,
@@ -63,8 +65,10 @@ export const make = Effect.fn("WorkflowRun.makeTouchpoints")(function* <E, R>(
     admissions: ReadonlyArray<TriggerAdmission>,
     workspaces: ReadonlyArray<RegisteredWorkspace>,
   ) {
-    const target = waitingReviewTarget(plan);
-    if (target?._tag !== "NamedPullRequest") return;
+    const waitingTarget = waitingReviewTarget(plan);
+    if (Option.isNone(waitingTarget)) return;
+    const target = waitingTarget.value;
+    if (!Predicate.isTagged(target, "NamedPullRequest")) return;
     const workspace = workspaces.find(({ config }) => config.id === target.workspace);
     if (!workspace) return;
     const pullRequest = yield* source.readPullRequest(workspace, `#${target.number}`);
@@ -230,7 +234,7 @@ export const make = Effect.fn("WorkflowRun.makeTouchpoints")(function* <E, R>(
     if (path === undefined) return;
     const operation = yield* worktrees
       .operationInProgress(path)
-      .pipe(Effect.catchTag("GitError", (error) => handBackWithoutProbe(path, error)));
+      .pipe(Effect.catchTag("GitError", (error) => skipFailedProbe(path, error)));
     if (operation === null) return;
     return yield* PendingPlan.failTouchpoint(
       "worktree-blocked",
