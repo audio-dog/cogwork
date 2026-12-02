@@ -9,6 +9,7 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
+import { isTriggerEvent, triggerEventsOf } from "../tracker-trigger-source-fixtures";
 import type { TriggerEvent } from "../trigger-source";
 import { GitHubClient, type GitHubClientService, type RawIssue } from "./client";
 import {
@@ -39,7 +40,7 @@ describe("GitHub Trigger sources", () => {
       yield* TestClock.adjust("60 seconds");
       const events = yield* Fiber.join(collected);
       assert.lengthOf(events, 51);
-      assert.strictEqual(events.at(-1)?.revision, "label:needs-triage:51");
+      assert.strictEqual(triggerEventsOf(events).at(-1)?.revision, "label:needs-triage:51");
     }).pipe(
       Effect.provide(
         Layer.mock(GitHubClient, {
@@ -143,7 +144,6 @@ describe("GitHub Trigger sources", () => {
       assert.deepStrictEqual(yield* Ref.get(admitted), [
         WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }),
         WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
-        WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId }),
       ]);
     }).pipe(
       Effect.provide(
@@ -202,6 +202,7 @@ describe("GitHub Trigger sources", () => {
             (message) => Ref.update(health, (messages) => [...messages, message]),
           )
           .pipe(
+            Stream.filter(isTriggerEvent),
             Stream.runForEach(({ key, revision }) =>
               Ref.update(emitted, (events) => [...events, [key, revision] as const]),
             ),

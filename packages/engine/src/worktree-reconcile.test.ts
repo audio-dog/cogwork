@@ -18,6 +18,7 @@ import {
   workspaceWith,
   worktreeLayer,
 } from "./worktree-fixtures";
+import { branchName } from "./worktree-naming";
 
 describe("Worktree.reconcile", () => {
   const retention = (
@@ -94,7 +95,7 @@ describe("Worktree.reconcile", () => {
   it.effect("does not let a normal ticket claim an encoded fallback worktree", () =>
     Effect.gen(function* () {
       const recorder = yield* makeRecorder();
-      const branch = Worktree.branchName({ id: "!", title: "encoded" });
+      const branch = branchName({ id: "!", title: "encoded" });
       const manager = yield* Effect.provide(
         Worktree.make,
         provide(

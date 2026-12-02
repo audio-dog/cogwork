@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
 
-import { branchName, slugify, ticketSlug, worktreePathFor, worktreeRoot } from "./worktree";
+import { branchName, slugify, ticketSlug, worktreePathFor, worktreeRoot } from "./worktree-naming";
 
 describe("worktree naming", () => {
   it("strips the leading hash from a GitHub issue id", () => {

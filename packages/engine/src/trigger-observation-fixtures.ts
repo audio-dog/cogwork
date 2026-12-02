@@ -29,7 +29,7 @@ import {
   type TrackerItem,
 } from "./issue-tracker";
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import { readOnlyRegistry, WorkspaceRegistry, type WorkspaceRegistryService } from "./registry-service";
 import { makeScriptedSource } from "./scripted-source";
 import { make } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
@@ -198,6 +198,7 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
       readonly source?: { readonly id: TriggerSourceId; readonly entries: TriggerSource["entries"] };
       readonly sources?: ReadonlyArray<TriggerSource>;
       readonly coordination?: CoordinationService;
+      readonly registry?: WorkspaceRegistryService;
     } = {},
   ) {
     const current = yield* Ref.make(record(true, options.document ?? selectedDocument));
@@ -233,7 +234,8 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
       Effect.provideService(IssueTracker, tracker),
       Effect.provideService(
         WorkspaceRegistry,
-        readOnlyRegistry({ workspaces: [options.workspace ?? selectedWorkspace], failures: [] }),
+        options.registry ??
+          readOnlyRegistry({ workspaces: [options.workspace ?? selectedWorkspace], failures: [] }),
       ),
     );
     yield* Effect.yieldNow;

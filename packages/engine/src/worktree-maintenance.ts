@@ -9,7 +9,8 @@ import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
 import { RunLedger } from "./run-ledger";
 import { SourceControlProvider } from "./source-control";
-import { ticketSlug, WorktreeManager, worktreePathFor, worktreeRoot } from "./worktree";
+import { WorktreeManager } from "./worktree";
+import { ticketSlug, worktreePathFor, worktreeRoot } from "./worktree-naming";
 
 const canonicalWorktreeRoot = Effect.fn("WorktreeMaintenance.canonicalWorktreeRoot")(function* (
   workspace: RegisteredWorkspace,

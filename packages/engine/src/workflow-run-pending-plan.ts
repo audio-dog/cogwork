@@ -130,6 +130,7 @@ export const make = Effect.fn("WorkflowRun.makePendingPlans")(function* <E, R>({
       return yield* failTouchpoint("invalid-edits", `The plan needs input ${missingInput}`);
     }
     const attemptRun = yield* ledger.getRun(plan.attempt);
+    const { sourceControl, worktrees, runBranch } = pullRequestBuildInput(attemptRun?.branch ?? null);
     return yield* buildWorkflowActionPlan({
       admission,
       document,
@@ -145,7 +146,9 @@ export const make = Effect.fn("WorkflowRun.makePendingPlans")(function* <E, R>({
       attempt: plan.attempt,
       createdAtMillis,
       workflowRevision: plan.workflowRevision,
-      ...pullRequestBuildInput(attemptRun?.branch ?? null),
+      sourceControl,
+      worktrees,
+      runBranch,
     }).pipe(Effect.mapError((error) => touchpointFailure("invalid-edits", error.message)));
   });
 

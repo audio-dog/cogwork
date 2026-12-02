@@ -11,7 +11,19 @@ import * as Effect from "effect/Effect";
 
 import type { ListedTrackerItem, TrackerComment, TrackerTriggerRead } from "./issue-tracker";
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
-import type { TriggerSubscription } from "./trigger-source";
+import { conditionEventsOf } from "./trigger-observation-condition-state";
+import {
+  type ConditionState,
+  isConditionState,
+  type TriggerEvent,
+  type TriggerSubscription,
+} from "./trigger-source";
+
+export const isTriggerEvent = (report: ConditionState | TriggerEvent): report is TriggerEvent =>
+  !isConditionState(report);
+
+export const triggerEventsOf = (reports: Iterable<ConditionState | TriggerEvent>) =>
+  [...reports].flatMap((report) => (isConditionState(report) ? conditionEventsOf(report) : [report]));
 
 export const workspaceId = WorkspaceId.make("github-workspace");
 const linearWorkspaceId = WorkspaceId.make("linear-workspace");

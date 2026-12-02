@@ -304,6 +304,52 @@ describe("TriggerObservation", () => {
     }).pipe(Effect.scoped),
   );
 
+  it.effect(
+    "releases a held condition when the allowlist drops its assignee, though the issue did not change",
+    () =>
+      Effect.gen(function* () {
+        yield* TestClock.setTime(1_000);
+        const registryState = yield* Ref.make({ workspaces: [selectedWorkspace], failures: [] });
+        const trackerSource = trackerTriggerSourceOf(
+          "github",
+          tracker({ labelled: [ownedItem] }),
+          Ref.get(registryState),
+          null,
+        );
+        const document = yield* Schema.decodeEffect(WorkflowDocument)({
+          ...selectedDocument,
+          triggers: [
+            { id: triggerId, entry: issueHasLabelKey, parameters: label, start: subscription.operation },
+          ],
+        });
+        const { observation } = yield* makeWorkspaceObservation({
+          document,
+          sources: [trackerSource],
+          registry: { state: Ref.get(registryState), refresh: Ref.get(registryState) },
+        });
+        yield* TestClock.adjust("1 second");
+        const beforeNarrowing = (yield* observation.eligible).map(({ event }) => event.revision);
+
+        yield* Ref.set(registryState, {
+          workspaces: [
+            workspaceTrackedBy({
+              type: IssueTrackerType.make("github"),
+              connectionId: "unbound",
+              assigneeAllowlist: ["teammate"],
+            }),
+          ],
+          failures: [],
+        });
+        yield* observation.refresh;
+        yield* TestClock.adjust("1 second");
+
+        assert.deepStrictEqual(
+          [beforeNarrowing, (yield* observation.eligible).map(({ event }) => event.revision)],
+          [["label:needs-triage:1500"], []],
+        );
+      }).pipe(Effect.scoped),
+  );
+
   it.effect.each([
     { entry: newCommentKey, revision: "comment:2:label:needs-triage" },
     { entry: issueHasLabelKey, revision: "label:needs-triage:1500" },

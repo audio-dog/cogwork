@@ -32,7 +32,7 @@ import {
   makeMemoryTriggerObservationStore,
   type TriggerObservationStoreService,
 } from "./trigger-observation-store";
-import type { TriggerEvent, TriggerSubscription } from "./trigger-source";
+import { ConditionState, type TriggerEvent, type TriggerSubscription } from "./trigger-source";
 import { handOffAdmission } from "./workflow-run-admission";
 
 const github = { id: "github", entries: trackerTriggerEntries("github") } as const;
@@ -133,6 +133,49 @@ layer(NodeServices.layer)((it) => {
 
       assert.strictEqual(yield* Ref.get(observed), 1);
       assert.strictEqual(yield* Ref.get(writes), 0);
+    }).pipe(Effect.scoped),
+  );
+
+  it.effect("decides an item from each Condition state its source reports", () =>
+    Effect.gen(function* () {
+      const { observation, scripted } = yield* makeWorkspaceObservation({
+        document: yield* notBlockedLabelDocument(issueHasLabelKey),
+        source: github,
+      });
+      const { key, workspace, assignees, entry, parameters, revision, cause, atMillis } = labelledIssueEvent(
+        selectedIssueId,
+        1_500,
+      );
+      const reported = (conditionHolds: boolean, reason: string | null) =>
+        ConditionState.make({
+          key,
+          workspace,
+          assignees,
+          conditions: conditionHolds ? [{ entry, parameters, revision, cause, atMillis }] : [],
+          filters: [{ filter: notBlockedKey, holds: reason === null, reason }],
+        });
+      const decided = (state: ConditionState) =>
+        scripted.emit(state).pipe(
+          Effect.andThen(TestClock.adjust("1 second")),
+          Effect.andThen(observation.queue),
+          Effect.map(({ queued, waiting }) => ({
+            queued: queued.map(({ workItem }) => String(workItem)),
+            waiting: waiting.map(({ reason }) => reason),
+          })),
+        );
+
+      assert.deepStrictEqual(
+        [
+          yield* decided(reported(true, "blocked by #9")),
+          yield* decided(reported(true, null)),
+          yield* decided(reported(false, null)),
+        ],
+        [
+          { queued: [], waiting: ["blocked by #9"] },
+          { queued: [keyOf(key)], waiting: [] },
+          { queued: [], waiting: [] },
+        ],
+      );
     }).pipe(Effect.scoped),
   );
 

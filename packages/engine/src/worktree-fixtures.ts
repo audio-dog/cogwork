@@ -17,12 +17,12 @@ import {
 } from "./git";
 import * as Worktree from "./worktree";
 import { type FileStat, WorktreeFs, type WorktreeFsService } from "./worktree-fs";
+import { branchName, type WorkItemRef, worktreePathFor, worktreeRoot } from "./worktree-naming";
 import type { WorktreeSettings } from "./worktree-settings";
 
 export const decodeBranchName = (value: string) => BranchName.make(value);
-export const item = { id: "#13", title: "Worktree lifecycle" } satisfies Worktree.WorkItemRef;
-export const worktreePath = (branch = Worktree.branchName(item)) =>
-  Worktree.worktreePathFor(Worktree.worktreeRoot("/repo"), branch);
+export const item = { id: "#13", title: "Worktree lifecycle" } satisfies WorkItemRef;
+export const worktreePath = (branch = branchName(item)) => worktreePathFor(worktreeRoot("/repo"), branch);
 
 export const workspaceWith = (worktrees?: WorktreeSettings) => ({
   source: "test.workspace.ts",

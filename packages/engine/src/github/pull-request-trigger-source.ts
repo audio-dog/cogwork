@@ -485,7 +485,7 @@ const configuredBots = ({ config }: RegisteredWorkspace) =>
 export const githubPullRequestTriggerSourceOf = (
   client: GitHubClientService,
   registry: Effect.Effect<RegistryState>,
-): TriggerSource => {
+): TriggerSource<TriggerEvent> => {
   const pollingStream = providerPollingStream<number>("github");
   const conflictStarts = Ref.makeUnsafe<ConflictStarts>(new Map());
   return {
