@@ -1,0 +1,21 @@
+packages/engine/src/coordination-fold.test.ts
+  s_4cfdfffb19f7f3::t_5d57adee375545 1,10-11,19,43,150-154,156,275-278,280-281
+packages/engine/src/coordination.ts
+  s_4cfdfffb19f7f3::t_5bf3a1e042fb99 22,132,203,207,251
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3e615ba3314273a5e2a5d0eae1b147086ede8dd4",
+  "prompts": {},
+  "sessions": {
+    "s_4cfdfffb19f7f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e247408-9224-413d-a6d9-35c752ff4327",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
