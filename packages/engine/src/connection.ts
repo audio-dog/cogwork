@@ -13,6 +13,7 @@ import {
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 
@@ -41,18 +42,29 @@ const systemLabels: Record<ConnectionSystem, string> = {
   slack: "Slack",
 };
 
+const readinessOf = (
+  connection: Connection | null,
+  readinessById: ReadonlyMap<string, ConnectionReadiness>,
+) =>
+  connection
+    ? (readinessById.get(connection.id) ??
+      ConnectionReadiness.cases.NotReady.make({ reason: "Connection unavailable" }))
+    : ConnectionReadiness.cases.NotReady.make({ reason: "Not connected" });
+
 export const connectionOverview = (
   connections: ReadonlyArray<Connection>,
   readinessById: ReadonlyMap<string, ConnectionReadiness>,
 ): ConnectionOverview => ({
-  connections: knownSystems.map((system) => {
-    const connection = connections.find((candidate) => candidate.system === system) ?? null;
-    const readiness = connection
-      ? (readinessById.get(connection.id) ??
-        ConnectionReadiness.cases.NotReady.make({ reason: "Connection unavailable" }))
-      : ConnectionReadiness.cases.NotReady.make({ reason: "Not connected" });
-    return { system, connection, readiness };
-  }),
+  connections: knownSystems
+    .map((system) => ({
+      system,
+      connection: connections.find((candidate) => candidate.system === system) ?? null,
+    }))
+    .map(({ system, connection }) => ({
+      system,
+      connection,
+      readiness: readinessOf(connection, readinessById),
+    })),
 });
 
 export const credentialAccountFor = (connection: Connection): CredentialAccount => ({
@@ -101,17 +113,18 @@ const credentialAccountForEstablishment = (input: ConnectionEstablishment) =>
     }),
   });
 
-const knownConnectionId = (input: ConnectionEstablishment, expectedAccount?: string) => {
-  const requested = ConnectionEstablishment.match(input, {
-    github: () => null,
+const requestedAccount = (input: ConnectionEstablishment) =>
+  ConnectionEstablishment.match(input, {
+    github: () => undefined,
     linear: ({ account }) => account,
     granola: ({ account }) => account,
     slack: ({ account }) => account,
   });
-  if (requested !== null) return connectionIdOf(input.system, requested);
-  if (expectedAccount !== undefined) return connectionIdOf(input.system, expectedAccount);
-  return null;
-};
+
+const knownConnectionId = (input: ConnectionEstablishment, expectedAccount?: string) =>
+  Option.fromUndefinedOr(requestedAccount(input) ?? expectedAccount).pipe(
+    Option.map((account) => connectionIdOf(input.system, account)),
+  );
 
 const accountsMatch = (system: ConnectionSystem, account: string, expectedAccount: string) =>
   system === "github" ? account.toLowerCase() === expectedAccount.toLowerCase() : account === expectedAccount;
@@ -179,7 +192,11 @@ const missingStore: ConnectionStoreService = {
     ),
   establish: (input) =>
     Effect.fail(
-      unavailable("establish Connection", knownConnectionId(input), "Connection store unavailable"),
+      unavailable(
+        "establish Connection",
+        Option.getOrNull(knownConnectionId(input)),
+        "Connection store unavailable",
+      ),
     ),
   revoke: (connectionId) =>
     Effect.fail(unavailable("revoke Connection", connectionId, "Connection store unavailable")),
@@ -254,16 +271,36 @@ export const layer = Layer.effect(
       slack: (_credential) => Effect.succeed(null),
     };
 
+    const configureSourceOrRollback = (
+      connection: Connection,
+      source: ConnectionEstablishment["source"],
+      previous: Connection | null,
+    ) =>
+      credentials
+        .configureConnection(connection.id, source)
+        .pipe(
+          Effect.onError(() =>
+            Effect.ignore(
+              previous
+                ? controlStore.establishConnection(previous)
+                : controlStore.removeConnection(connection.id),
+            ),
+          ),
+        );
+
+    const verifyConnection = (connectionId: ConnectionId, connection: Connection) =>
+      bearer(connectionId).pipe(
+        Effect.flatMap((credential) => verifyReadiness(connection, credential)),
+        Effect.catchTag("IssueTrackerError", (error) =>
+          Effect.fail(refused(connectionId, connection.system, error)),
+        ),
+      );
+
     const readiness = Effect.fn("ConnectionStore.readiness")(function* (connectionId: ConnectionId) {
       return yield* find(connectionId).pipe(
         Effect.flatMap((connection) =>
           connection
-            ? bearer(connectionId).pipe(
-                Effect.flatMap((credential) => verifyReadiness(connection, credential)),
-                Effect.catchTag("IssueTrackerError", (error) =>
-                  Effect.fail(refused(connectionId, connection.system, error)),
-                ),
-              )
+            ? verifyConnection(connectionId, connection)
             : Effect.fail(new ConnectionNotReady({ connectionId, message: "Connection does not exist" })),
         ),
         Effect.match({
@@ -296,7 +333,7 @@ export const layer = Layer.effect(
       input: ConnectionEstablishment,
       expectedAccount?: string,
     ) {
-      const expectedConnectionId = knownConnectionId(input, expectedAccount);
+      const expectedConnectionId = Option.getOrNull(knownConnectionId(input, expectedAccount));
       const previous = expectedConnectionId ? yield* find(expectedConnectionId) : null;
       const invalidGranolaKey =
         input.system === "granola" &&
@@ -342,21 +379,12 @@ export const layer = Layer.effect(
         account: establishedAccount,
         status: "established",
       });
-      const rollback = previous
-        ? controlStore.establishConnection(previous)
-        : controlStore.removeConnection(connection.id);
       yield* Effect.uninterruptibleMask((restore) =>
         restore(
           controlStore
             .establishConnection(connection)
             .pipe(Effect.mapError((error) => unavailable("establish Connection", id, error.message))),
-        ).pipe(
-          Effect.andThen(
-            credentials
-              .configureConnection(id, input.source)
-              .pipe(Effect.onError(() => rollback.pipe(Effect.ignore))),
-          ),
-        ),
+        ).pipe(Effect.andThen(configureSourceOrRollback(connection, input.source, previous))),
       );
       return connection;
     });
