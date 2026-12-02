@@ -1,0 +1,21 @@
+apps/cli/src/telemetry.test.ts
+  s_0b1dca0498188d::t_1ae55842feb7bf 111-122
+apps/cli/src/watch.test.ts
+  s_0b1dca0498188d::t_43c8315a308aaa 52-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8a994dd8463845c60054fb992f0c06da138c1912",
+  "prompts": {},
+  "sessions": {
+    "s_0b1dca0498188d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7bc8df78-102d-42dc-a395-34d4a61a6b84",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
