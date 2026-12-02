@@ -81,7 +81,7 @@ const classifyForbiddenResponse = Effect.fn("github.classifyForbiddenResponse")(
   if (remaining === "0" || response.headers["retry-after"] !== undefined) return "rate-limited";
   const body = yield* response.json.pipe(
     Effect.timeoutOption(transientAttemptDeadline),
-    Effect.catchTag("HttpClientError", () => Effect.succeed(Option.none())),
+    Effect.catchTag("HttpClientError", () => Effect.succeedNone),
   );
   return Option.match(body, { onNone: () => "unknown", onSome: classifyGitHubError });
 });
@@ -103,10 +103,11 @@ const paginationDeadline = "5 minutes";
 const withTransientAttemptDeadline = <A, R>(attempt: Effect.Effect<A, HttpClientError.HttpClientError, R>) =>
   attempt.pipe(
     Effect.catchTag("HttpClientError", (error) => Effect.fail(transientAttemptError(error.message))),
-    Effect.timeout(transientAttemptDeadline),
-    Effect.catchTag("TimeoutError", () =>
-      Effect.fail(transientAttemptError(`GitHub request timed out after ${transientAttemptDeadline}`)),
-    ),
+    Effect.timeoutOrElse({
+      duration: transientAttemptDeadline,
+      orElse: () =>
+        Effect.fail(transientAttemptError(`GitHub request timed out after ${transientAttemptDeadline}`)),
+    }),
   );
 
 export const withTransientRetry = <A, R>(attempt: Effect.Effect<A, GitHubAttemptError, R>) =>
@@ -117,10 +118,10 @@ export const withTransientRetry = <A, R>(attempt: Effect.Effect<A, GitHubAttempt
 
 export const withPaginationDeadline = <A, R>(operation: Effect.Effect<A, IssueTrackerError, R>) =>
   operation.pipe(
-    Effect.timeout(paginationDeadline),
-    Effect.catchTag("TimeoutError", () =>
-      Effect.fail(unavailable(`GitHub pagination timed out after ${paginationDeadline}`)),
-    ),
+    Effect.timeoutOrElse({
+      duration: paginationDeadline,
+      orElse: () => Effect.fail(unavailable(`GitHub pagination timed out after ${paginationDeadline}`)),
+    }),
   );
 
 interface EtagEntry {

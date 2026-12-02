@@ -1,4 +1,4 @@
-import { keyOf, WorkItemId, WorkspaceConfig, WorkspaceId } from "@cogwork/contracts";
+import { IssueTrackerType, keyOf, WorkItemId, WorkspaceConfig, WorkspaceId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -9,7 +9,6 @@ import * as Latch from "effect/Latch";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
 
 import { emptyRegistry, type RegistryState } from "./projector";
@@ -27,7 +26,7 @@ import { workflow } from "./workflow-run-documents-fixtures";
 const admissionOf = (id: string): TriggerAdmission => ({
   event: {
     ...selectedEvent,
-    key: { ...selectedEvent.key, id: Schema.decodeSync(WorkItemId)(id) },
+    key: { ...selectedEvent.key, id: WorkItemId.make(id) },
     revision: `issue-${id}`,
   },
   subscription,
@@ -52,11 +51,14 @@ class Probe extends Context.Service<
 >()("@cogwork/engine/scheduler.test/Probe") {
   static readonly layer = Layer.effect(
     Probe,
-    Effect.all({
-      state: Ref.make<ProbeState>({ waiting: new Set(), declined: new Set(), checks: [], executions: [] }),
-      checkStarted: Deferred.make<void>(),
-      checkGate: Latch.make(true),
-    }),
+    Effect.all(
+      {
+        state: Ref.make<ProbeState>({ waiting: new Set(), declined: new Set(), checks: [], executions: [] }),
+        checkStarted: Deferred.make<void>(),
+        checkGate: Latch.make(true),
+      },
+      { concurrency: 1 },
+    ),
   );
 }
 
@@ -206,17 +208,18 @@ const runsInFlight = Metric.gauge("cogwork_scheduler_runs_in_flight", {
   description: "Runs currently executing across all workflows.",
 });
 
-const workspaceId = Schema.decodeSync(WorkspaceId)("web");
+const workspaceId = WorkspaceId.make("web");
 const registry: RegistryState = {
   workspaces: [
     {
       source: "test",
       contributions: [],
-      config: Schema.decodeSync(WorkspaceConfig)({
+      config: WorkspaceConfig.make({
         id: workspaceId,
         displayName: "Test workspace",
         checkoutPath: "/repos/web",
-        issueTracker: { type: "github" },
+        issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+        linearHistory: false,
       }),
     },
   ],
@@ -240,7 +243,7 @@ class JobGates extends Context.Service<
 >()("@cogwork/engine/scheduler.test/JobGates") {
   static readonly layer = Layer.effect(
     JobGates,
-    Effect.all({ started: Deferred.make<void>(), release: Deferred.make<void>() }),
+    Effect.all({ started: Deferred.make<void>(), release: Deferred.make<void>() }, { concurrency: 1 }),
   );
 }
 

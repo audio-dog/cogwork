@@ -86,7 +86,7 @@ group rather than founding a group of one.
 - [What runs where](./technical-disposition-engine-and-trust.md): **The engine assembles; the runner renders.** · **Explicit over ambient.** · **Put the decision where the information is.** · **Name the authority; derive the rest.**
 - [Trust and boundaries](./technical-disposition-engine-and-trust.md): **Secure the channel, not the payload.** · **Data over code.** · **Enforce at the mechanism, not by instructing the agent.** · **A bundle names a secret; the engine holds it.** · **Approval names what it approves.**
 - [Failures](./technical-disposition-failures-and-limits.md): **Report a normal failure as data.** · **Decline, don't unwind.** · **Self-halt over gates.**
-- [Limits and cost](./technical-disposition-failures-and-limits.md): **Bound the resource, not the axis.** · **Weigh the cost at scale, the benefit at the margin.** · **Pay for capability; reject security theater.** · **Relieve crowding with a loading mechanism, never a scoping gate.** · **Open fork — cost and latency against correctness.**
+- [Limits and cost](./technical-disposition-failures-and-limits.md): **Bound the resource, not the axis.** · **Weigh the cost at scale, the benefit at the margin.** · **Pay for capability; reject security theater.** · **Relieve crowding with a loading mechanism, never a scoping gate.** · **Correct, then fast, in the engine's machinery.** · **Open fork — cost and latency against correctness, outside the engine's machinery.**
 - [Testing](./technical-disposition-failures-and-limits.md): **Test through the interface, never past it.** · **Test what fails silently.** · **Coverage is a structural diagnostic, not a target.**
 - [Naming](./technical-disposition-failures-and-limits.md): **Name the kind.**
 

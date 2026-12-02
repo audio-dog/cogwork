@@ -5,9 +5,11 @@ import * as NodePath from "@effect/platform-node/NodePath";
 import { assert, describe, it } from "@effect/vitest";
 import { toolDefinition } from "@tanstack/ai";
 import { type CodexTextConfig, codexText } from "@tanstack/ai-codex";
+import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
@@ -41,24 +43,24 @@ const inheritedEnvironmentProbe = {
   OPENAI_API_KEY: "inherited-openai-key",
 };
 
-const restoreEnvironment = (name: string, value: unknown) =>
-  typeof value === "string"
-    ? Reflect.set(process.env, name, value)
-    : Reflect.deleteProperty(process.env, name);
+const restoreEnvironment = (name: string, value: Option.Option<string>) =>
+  Option.match(value, {
+    onNone: () => Reflect.deleteProperty(process.env, name),
+    onSome: (original) => Reflect.set(process.env, name, original),
+  });
 
 const withInheritedEnvironmentProbe = <Value, Error, Requirements>(
   effect: Effect.Effect<Value, Error, Requirements>,
 ) =>
   Effect.acquireUseRelease(
-    Effect.sync(() =>
-      Object.fromEntries(
-        Object.keys(inheritedEnvironmentProbe).map((name) => [name, Reflect.get(process.env, name)]),
-      ),
-    ),
+    Effect.forEach(
+      Object.keys(inheritedEnvironmentProbe),
+      (name) => Config.option(Config.String(name)).pipe(Effect.map((value) => [name, value] as const)),
+      { concurrency: 1 },
+    ).pipe(Effect.orDie),
     () =>
       Effect.sync(() => Object.assign(process.env, inheritedEnvironmentProbe)).pipe(Effect.andThen(effect)),
-    (original) =>
-      Effect.sync(() => Object.entries(original).map(([name, value]) => restoreEnvironment(name, value))),
+    (original) => Effect.sync(() => original.map(([name, value]) => restoreEnvironment(name, value))),
   );
 
 describe("repository fixtures", { timeout: 30_000 }, () => {
@@ -320,12 +322,15 @@ describe("codexRunner configuration", { timeout: 30_000 }, () => {
             { profile: "full", githubToken: "granted-gh-token", sandbox: "workspace-write" },
             { profile: "read-only", githubToken: "granted-gh-token", sandbox: "read-only" },
           ] as const;
-          const captures = yield* Effect.forEach(launches, (launch) =>
-            createSandbox().pipe(
-              Effect.flatMap((handle) => runInRepository(harness, handle, launch)),
-              Effect.flatMap(structuredCapture),
-              Effect.map((capture) => [launch, capture] as const),
-            ),
+          const captures = yield* Effect.forEach(
+            launches,
+            (launch) =>
+              createSandbox().pipe(
+                Effect.flatMap((handle) => runInRepository(harness, handle, launch)),
+                Effect.flatMap(structuredCapture),
+                Effect.map((capture) => [launch, capture] as const),
+              ),
+            { concurrency: 1 },
           );
 
           captures.forEach(([launch, capture]) => {

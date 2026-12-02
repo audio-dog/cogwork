@@ -18,13 +18,17 @@ import type { WorkspaceRecordDraft } from "../features/workspace-record";
 import { useWorkspaceRecord, WorkspaceRecordProvider } from "./workspace-record-context";
 import { AssigneeAllowlistRow, LinearTeamsRow, PriorityFieldRow } from "./workspace-setting-tracker-choices";
 
+type DraftTextField = {
+  [Field in keyof WorkspaceRecordDraft]: string extends WorkspaceRecordDraft[Field] ? Field : never;
+}[keyof WorkspaceRecordDraft];
+
 function DraftInput({
   field,
   label,
   placeholder,
   type = "text",
 }: {
-  readonly field: keyof WorkspaceRecordDraft;
+  readonly field: DraftTextField;
   readonly label: string;
   readonly placeholder?: string;
   readonly type?: "text" | "number";
@@ -35,7 +39,6 @@ function DraftInput({
     meta: { disabled },
   } = useWorkspaceRecord();
   const value = draft[field];
-  if (typeof value !== "string") return null;
   return (
     <Input
       aria-label={label}
@@ -54,7 +57,7 @@ function DraftTextarea({
   label,
   placeholder,
 }: {
-  readonly field: keyof WorkspaceRecordDraft;
+  readonly field: DraftTextField;
   readonly label: string;
   readonly placeholder?: string;
 }) {
@@ -64,7 +67,6 @@ function DraftTextarea({
     meta: { disabled },
   } = useWorkspaceRecord();
   const value = draft[field];
-  if (typeof value !== "string") return null;
   return (
     <Textarea
       aria-label={label}
@@ -78,13 +80,11 @@ function DraftTextarea({
 }
 
 export const connectionItems = (connections: readonly Connection[], system: "github" | "linear") =>
-  connections
-    .filter((connection) => connection.system === system)
-    .map((connection) => ({
-      value: connection.id,
-      label: connection.account,
-      disabled: connection.status !== "established",
-    }));
+  connections.flatMap((connection) =>
+    connection.system === system
+      ? [{ value: connection.id, label: connection.account, disabled: connection.status !== "established" }]
+      : [],
+  );
 
 const establishedConnectionId = (connections: readonly Connection[], system: "github" | "linear") =>
   connectionItems(connections, system).find((item) => !item.disabled)?.value ?? "unbound";
@@ -135,7 +135,7 @@ function ConnectionSelect({
         value={draft[field]}
         disabled={disabled}
         onValueChange={(value) => {
-          if (typeof value === "string") patch({ [field]: value });
+          if (value !== null) patch({ [field]: value });
         }}
       >
         <SelectTrigger aria-label={label} className="w-56">

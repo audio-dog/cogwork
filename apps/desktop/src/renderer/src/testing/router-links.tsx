@@ -1,7 +1,7 @@
 import type { KeyboardEvent, ReactNode } from "react";
 import { vi } from "vitest";
 
-export const navigate = vi.fn<(destination: unknown) => Promise<undefined>>(async () => undefined);
+export const navigate = vi.fn<(destination: unknown) => Promise<undefined>>(() => Promise.resolve(undefined));
 
 export const withRouterLinks = <Router extends object>(router: Router) => ({
   ...router,
@@ -23,10 +23,11 @@ export const withRouterLinks = <Router extends object>(router: Router) => ({
     <a
       href={to ?? "/workflows"}
       aria-label={ariaLabel}
-      onClick={async (event) => {
+      onClick={(event) => {
         onClick?.(event);
-        if (event.defaultPrevented || to !== "/workflows/$workflowId" || !params?.workflowId) return;
-        await navigate({ to, params: { workflowId: params.workflowId } });
+        const workflowId =
+          event.defaultPrevented || to !== "/workflows/$workflowId" ? undefined : params?.workflowId;
+        return workflowId ? navigate({ to, params: { workflowId } }) : Promise.resolve(undefined);
       }}
       onKeyDown={onKeyDown}
     >

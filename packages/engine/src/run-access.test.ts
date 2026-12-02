@@ -1,9 +1,15 @@
-import { RunPlanSandbox, WorkspaceConfig, WorkspaceId } from "@cogwork/contracts";
+import {
+  type ConnectionBindingId,
+  ConnectionId,
+  IssueTrackerType,
+  RunPlanSandbox,
+  WorkspaceConfig,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
 
 import { CredentialStore } from "./credential-store";
 import type { WorkspaceIssueTrackerBinding } from "./projector";
@@ -19,18 +25,19 @@ const connectionCredentials = Layer.mock(CredentialStore, {
     }),
 });
 
-const githubWorkspace = (connectionId?: string): WorkspaceIssueTrackerBinding => ({
+const githubWorkspace = (connectionId: ConnectionBindingId = "unbound"): WorkspaceIssueTrackerBinding => ({
   repository: "acme/web",
-  config: Schema.decodeSync(WorkspaceConfig)({
-    id: Schema.decodeSync(WorkspaceId)("acme-web"),
+  config: WorkspaceConfig.make({
+    id: WorkspaceId.make("acme-web"),
     displayName: "Acme web",
     checkoutPath: "/repos/web",
-    issueTracker: { type: "github", ...(connectionId ? { connectionId } : {}) },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId },
+    linearHistory: false,
   }),
 });
 
 const sandbox = (fields: Partial<typeof RunPlanSandbox.Encoded>) =>
-  Schema.decodeSync(RunPlanSandbox)({
+  RunPlanSandbox.make({
     workspace: "/repos/web",
     policy: "full",
     commands: { allow: [], deny: [] },
@@ -40,7 +47,7 @@ const sandbox = (fields: Partial<typeof RunPlanSandbox.Encoded>) =>
 
 const resolve = (
   fields: Partial<typeof RunPlanSandbox.Encoded>,
-  workspace = githubWorkspace("github/acme"),
+  workspace = githubWorkspace(ConnectionId.make("github/acme")),
 ) => resolveRunAccess(sandbox(fields), workspace).pipe(Effect.provide(connectionCredentials));
 
 const hardDeniedCommands = [

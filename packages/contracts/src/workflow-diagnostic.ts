@@ -1,5 +1,6 @@
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
+import { flow } from "effect/Function";
 import * as Schema from "effect/Schema";
 
 import { TrimmedNonEmptyString } from "./base-schemas";
@@ -90,14 +91,13 @@ export const refused = <A>(diagnostics: ReadonlyArray<WorkflowDiagnostic>): Deco
   diagnostics,
 });
 
-export const decodeWorkflowDocumentValue = (input: unknown) => {
-  const decoded = Schema.decodeUnknownExit(WorkflowDocument, {
-    errors: "all",
-    onExcessProperty: "error",
-  })(input);
-  return Exit.isFailure(decoded)
-    ? refused<WorkflowDocument>([
-        diagnostic("schema", "malformed", Cause.pretty(decoded.cause), location("document")),
-      ])
-    : ok(decoded.value);
-};
+export const decodeWorkflowDocumentValue = flow(
+  Schema.decodeUnknownExit(WorkflowDocument, { errors: "all", onExcessProperty: "error" }),
+  Exit.match({
+    onFailure: (cause) =>
+      refused<WorkflowDocument>([
+        diagnostic("schema", "malformed", Cause.pretty(cause), location("document")),
+      ]),
+    onSuccess: ok,
+  }),
+);

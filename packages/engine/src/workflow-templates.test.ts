@@ -327,34 +327,38 @@ layer(NodeServices.layer)((it) => {
           },
         ],
       );
-      yield* Effect.forEach(templates, (template) => {
-        assert.deepStrictEqual(template.document.workspaces, { _tag: "Every" });
-        assert.isTrue(
-          template.document.operations.every(
-            ({ model }) => model.harness === null && model.model === null && model.options.length === 0,
-          ),
-        );
-        return withWorkflows(storePath, ({ create, publish }) =>
-          create({ document: template.document }).pipe(
-            Effect.tap((created) =>
-              Effect.sync(() => {
-                assert.isFalse(
-                  created.diagnostics.some(
-                    ({ class: diagnosticClass }) =>
-                      diagnosticClass === "malformed" || diagnosticClass === "incomplete",
-                  ),
-                );
-                if (!template.id.endsWith("-coding-pipeline")) return;
-                const codes = created.diagnostics.map(({ code }) => code);
-                ["hand-off-and-trigger", "unreachable-operation"].forEach((code) => {
-                  assert.notInclude(codes, code);
-                });
-              }),
+      yield* Effect.forEach(
+        templates,
+        (template) => {
+          assert.deepStrictEqual(template.document.workspaces, { _tag: "Every" });
+          assert.isTrue(
+            template.document.operations.every(
+              ({ model }) => model.harness === null && model.model === null && model.options.length === 0,
             ),
-            Effect.flatMap((created) => publish({ id: created.id, revision: created.workingRevision })),
-          ),
-        );
-      });
+          );
+          return withWorkflows(storePath, ({ create, publish }) =>
+            create({ document: template.document }).pipe(
+              Effect.tap((created) =>
+                Effect.sync(() => {
+                  assert.isFalse(
+                    created.diagnostics.some(
+                      ({ class: diagnosticClass }) =>
+                        diagnosticClass === "malformed" || diagnosticClass === "incomplete",
+                    ),
+                  );
+                  if (!template.id.endsWith("-coding-pipeline")) return;
+                  const codes = created.diagnostics.map(({ code }) => code);
+                  ["hand-off-and-trigger", "unreachable-operation"].forEach((code) => {
+                    assert.notInclude(codes, code);
+                  });
+                }),
+              ),
+              Effect.flatMap((created) => publish({ id: created.id, revision: created.workingRevision })),
+            ),
+          );
+        },
+        { concurrency: 1 },
+      );
     }),
   );
 
@@ -430,7 +434,7 @@ layer(NodeServices.layer)((it) => {
     Effect.gen(function* () {
       const storePath = yield* temporaryStore();
       const initial = yield* withWorkflows(storePath, ({ list, templates }) =>
-        Effect.all({ list, templates }),
+        Effect.all({ list, templates }, { concurrency: 1 }),
       );
       assert.deepStrictEqual(initial.list.workflows, []);
       const template = initial.templates.find(({ id }) => id === "github-coding-pipeline");

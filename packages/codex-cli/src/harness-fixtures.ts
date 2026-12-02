@@ -145,7 +145,7 @@ const makeRequest = (overrides: RequestOverrides): Harness.HarnessRequest => {
       harness: RunPlanHarness.make({
         name,
         model: defaultModel,
-        options: typeof overrides.effort === "string" ? { effort: overrides.effort } : {},
+        options: overrides.effort ? { effort: overrides.effort } : {},
         profile,
       }),
       instructions,
@@ -192,7 +192,7 @@ const makeRequest = (overrides: RequestOverrides): Harness.HarnessRequest => {
       }),
     }),
     session: overrides.session === undefined ? freshSession : overrides.session,
-    ...(overrides.engineTools ? { engineTools: overrides.engineTools } : {}),
+    engineTools: overrides.engineTools,
     access: {
       policy: Tools.policyForProfile(profile),
       secrets: github.secrets,
@@ -343,11 +343,9 @@ const collectEvents = <Error, Requirements>(stream: Stream.Stream<Harness.AgUiEv
 const structuredCapture = (events: ReadonlyArray<Harness.AgUiEvent>) => {
   const completion = structuredCompletions(events)[0];
   if (!completion) return Effect.die(new Error("fake Codex emitted no structured result"));
-  const summary =
-    typeof completion.object === "object" && completion.object !== null
-      ? Reflect.get(completion.object, "summary")
-      : null;
-  return Schema.decodeUnknownEffect(Capture)(summary);
+  return Schema.decodeUnknownEffect(Schema.Struct({ summary: Capture }))(completion.object).pipe(
+    Effect.map(({ summary }) => summary),
+  );
 };
 
 const runInRepository = (

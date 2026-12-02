@@ -142,9 +142,9 @@ class FakeCursorAgent {
     });
     return {
       stopReason: "end_turn",
-      ...(process.argv.includes("--metered")
-        ? { usage: { inputTokens: 100, outputTokens: 20, totalTokens: 120 } }
-        : {}),
+      usage: process.argv.includes("--metered")
+        ? { inputTokens: 100, outputTokens: 20, totalTokens: 120 }
+        : undefined,
     };
   }
 

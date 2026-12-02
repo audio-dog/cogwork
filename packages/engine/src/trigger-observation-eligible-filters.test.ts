@@ -20,8 +20,8 @@ import {
   triggerId,
 } from "./trigger-observation-fixtures";
 
-const notBlocked = Schema.decodeSync(WorkflowCatalogKey)("github.issue-not-blocked");
-const newCommentKey = Schema.decodeSync(WorkflowCatalogKey)("github.new-comment-from-person");
+const notBlocked = WorkflowCatalogKey.make("github.issue-not-blocked");
+const newCommentKey = WorkflowCatalogKey.make("github.new-comment-from-person");
 const labelParameters = [{ id: "label", value: "ready-for-agent" }];
 
 const observeFilteredTrigger = Effect.fn("TriggerObservationTest.observeFilteredTrigger")(function* (

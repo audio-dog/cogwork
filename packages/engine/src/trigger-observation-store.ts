@@ -18,10 +18,10 @@ import {
 } from "./trigger-observation-admission";
 import type { TriggerSubscription } from "./trigger-source";
 
-export class TriggerObservationStoreError extends Schema.TaggedError<TriggerObservationStoreError>()(
-  "TriggerObservationStoreError",
-  { message: Schema.String },
-) {}
+export class TriggerObservationStoreError extends Schema.TaggedError<
+  TriggerObservationStoreError,
+  { readonly brand: unique symbol }
+>()("TriggerObservationStoreError", { message: Schema.String }) {}
 
 interface StoredCheckpoint {
   readonly workflow: string;
@@ -65,7 +65,7 @@ export class TriggerObservationStore extends Context.Service<
 >()("@cogwork/engine/trigger-observation-store/TriggerObservationStore") {}
 
 const admissionJson = Schema.fromJsonString(TriggerAdmission);
-const encodeAdmission = Schema.encodeSync(admissionJson);
+const encodeAdmission = Schema.encodeEffect(admissionJson);
 const decodeAdmission = Schema.decodeUnknownEffect(admissionJson);
 const storeError = (error: unknown) => new TriggerObservationStoreError({ message: String(error) });
 const processes = (admission: TriggerAdmission, outcome: AdmissionOutcome) =>
@@ -174,16 +174,19 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
     Effect.forEach(
       admissions,
       (admission) =>
-        sql`
+        encodeAdmission(admission).pipe(
+          Effect.flatMap(
+            (payload) => sql`
                 INSERT INTO trigger_admissions (work_item, revision, payload)
                 VALUES (
                   ${keyOf(admission.event.key)},
                   ${admission.event.revision},
-                  ${encodeAdmission(admission)}
+                  ${payload}
                 )
                 ON CONFLICT (work_item, revision, workflow, trigger)
                 DO UPDATE SET payload = excluded.payload
-              `.pipe(
+              `,
+          ),
           Effect.andThen(sql`
                   UPDATE trigger_subscription_checkpoints
                   SET checkpoint_millis = MAX(checkpoint_millis, ${checkpointOf(admission)})
@@ -191,7 +194,7 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
                     AND trigger = ${admission.subscription.trigger}
                 `),
         ),
-      { discard: true },
+      { concurrency: 1, discard: true },
     );
   const write = <A, E, R>(statements: Effect.Effect<A, E, R>) =>
     controlStore.withWrite(sql.withTransaction(statements)).pipe(Effect.asVoid, Effect.mapError(storeError));
@@ -203,11 +206,14 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
       sql`trigger = ${admission.subscription.trigger}`,
     ]);
   const processStatements = (admission: TriggerAdmission) =>
-    sql`
+    encodeAdmission(admission).pipe(
+      Effect.flatMap(
+        (payload) => sql`
       INSERT INTO trigger_admissions (work_item, revision, payload, processed)
-      VALUES (${keyOf(admission.event.key)}, ${admission.event.revision}, ${encodeAdmission(admission)}, 1)
+      VALUES (${keyOf(admission.event.key)}, ${admission.event.revision}, ${payload}, 1)
       ON CONFLICT (work_item, revision, workflow, trigger) DO UPDATE SET processed = 1
-    `.pipe(
+    `,
+      ),
       Effect.andThen(sql`
         DELETE FROM trigger_admissions
         WHERE work_item = ${keyOf(admission.event.key)}
@@ -224,7 +230,9 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
     sql<StoredAdmission>`SELECT payload FROM trigger_admissions WHERE processed = ${processed}`.pipe(
       Effect.mapError(storeError),
       Effect.flatMap((rows) =>
-        Effect.forEach(rows, ({ payload }) => decodeAdmission(payload).pipe(Effect.mapError(storeError))),
+        Effect.forEach(rows, ({ payload }) => decodeAdmission(payload).pipe(Effect.mapError(storeError)), {
+          concurrency: 1,
+        }),
       ),
     );
   return {
@@ -236,11 +244,16 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
         write(
           Effect.forEach(
             admissions,
-            (admission) => sql`
-              UPDATE trigger_admissions SET payload = ${encodeAdmission(admission)}
+            (admission) =>
+              encodeAdmission(admission).pipe(
+                Effect.flatMap(
+                  (payload) => sql`
+              UPDATE trigger_admissions SET payload = ${payload}
               WHERE ${admissionRow(admission)} AND processed = 0
             `,
-            { discard: true },
+                ),
+              ),
+            { concurrency: 1, discard: true },
           ),
         ),
       ),
@@ -280,10 +293,10 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
                     active = 1,
                     checkpoint_millis = excluded.checkpoint_millis
                 `,
-                      { discard: true },
+                      { concurrency: 1, discard: true },
                     ),
                   ),
-                  Effect.map(() => activated),
+                  Effect.as(activated),
                 );
               }),
             ),

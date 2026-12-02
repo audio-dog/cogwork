@@ -64,10 +64,29 @@ export const decodeLegacyGitHubRepositoryOption = Schema.decodeUnknownOption(
 export const decodeWorkspaceBindingColumns = Schema.decodeUnknownEffect(WorkspaceBindingColumns);
 export const decodeWorkspaceConfig = Schema.decodeUnknownEffect(WorkspaceConfig);
 export const decodeWorkspaceRecord = Schema.decodeUnknownEffect(WorkspaceRecord);
-const encodeIssueTracker = Schema.encodeSync(Schema.fromJsonString(IssueTrackerConfig));
-const encodeSourceControl = Schema.encodeSync(Schema.fromJsonString(SourceControlConfig));
-const encodeMcpSkills = Schema.encodeSync(Schema.fromJsonString(McpSkills));
-const encodeWorktreeValues = Schema.encodeSync(Schema.fromJsonString(WorktreeValues));
+const encodeIssueTracker = Schema.encodeEffect(Schema.fromJsonString(IssueTrackerConfig));
+const encodeSourceControl = Schema.encodeEffect(Schema.fromJsonString(SourceControlConfig));
+const encodeMcpSkills = Schema.encodeEffect(Schema.fromJsonString(McpSkills));
+const encodeWorktreeValues = Schema.encodeEffect(Schema.fromJsonString(WorktreeValues));
+
+const encodePresent = <A>(
+  encode: (value: A) => Effect.Effect<string, Schema.SchemaError>,
+  value: A | undefined,
+) => (value ? encode(value) : Effect.succeed(null));
+
+const encodeJsonColumns = (
+  config: Pick<WorkspaceRegistration, "issueTracker" | "sourceControl" | "mcpSkills" | "worktrees">,
+) =>
+  Effect.all(
+    {
+      issueTracker: encodeIssueTracker(config.issueTracker),
+      sourceControl: encodePresent(encodeSourceControl, config.sourceControl),
+      mcpSkills: encodePresent(encodeMcpSkills, config.mcpSkills),
+      linkPaths: encodePresent(encodeWorktreeValues, config.worktrees?.linkPaths),
+      setup: encodePresent(encodeWorktreeValues, config.worktrees?.setup),
+    },
+    { concurrency: 1 },
+  ).pipe(Effect.orDie);
 
 export const selectRows = Effect.fn("WorkspaceRegistry.selectRows")(function* (sql: SqlClient.SqlClient) {
   return yield* sql<WorkspaceRow>`SELECT
@@ -162,17 +181,18 @@ export const updateWorkspaceRow = Effect.fn("WorkspaceRegistry.updateWorkspaceRo
   update: WorkspaceUpdate,
 ) {
   const worktrees = update.worktrees;
+  const columns = yield* encodeJsonColumns(update);
   const [row] = yield* sql<WorkspaceRow>`UPDATE workspaces SET
     name = ${update.displayName},
-    issue_tracker = ${encodeIssueTracker(update.issueTracker)},
-    source_control = ${update.sourceControl ? encodeSourceControl(update.sourceControl) : null},
-    mcp_skills = ${update.mcpSkills ? encodeMcpSkills(update.mcpSkills) : null},
+    issue_tracker = ${columns.issueTracker},
+    source_control = ${columns.sourceControl},
+    mcp_skills = ${columns.mcpSkills},
     linear_history = ${update.linearHistory ? 1 : 0},
     worktree_root = ${worktrees?.root ?? null},
     worktree_remote = ${worktrees?.remote ?? null},
     worktree_base_branch = ${worktrees?.baseBranch ?? null},
-    worktree_link_paths = ${worktrees?.linkPaths ? encodeWorktreeValues(worktrees.linkPaths) : null},
-    worktree_setup = ${worktrees?.setup ? encodeWorktreeValues(worktrees.setup) : null},
+    worktree_link_paths = ${columns.linkPaths},
+    worktree_setup = ${columns.setup},
     worktree_reap_after_millis = ${worktrees?.reapAfterMillis ?? null},
     concurrency = ${update.concurrency ?? null}
     WHERE id = ${workspace}
@@ -202,6 +222,7 @@ export const insertWorkspace = Effect.fn("WorkspaceRegistry.insertWorkspace")(fu
   registration: WorkspaceRegistration,
 ) {
   const worktrees = registration.worktrees;
+  const columns = yield* encodeJsonColumns(registration);
   const [row] = yield* sql<WorkspaceRow>`INSERT INTO workspaces (
     id, name, checkout_path, issue_tracker, source_control, mcp_skills, linear_history,
     worktree_root, worktree_remote, worktree_base_branch, worktree_link_paths, worktree_setup,
@@ -210,15 +231,15 @@ export const insertWorkspace = Effect.fn("WorkspaceRegistry.insertWorkspace")(fu
     ${id},
     ${registration.displayName},
     ${registration.checkoutPath},
-    ${encodeIssueTracker(registration.issueTracker)},
-    ${registration.sourceControl ? encodeSourceControl(registration.sourceControl) : null},
-    ${registration.mcpSkills ? encodeMcpSkills(registration.mcpSkills) : null},
+    ${columns.issueTracker},
+    ${columns.sourceControl},
+    ${columns.mcpSkills},
     ${registration.linearHistory ? 1 : 0},
     ${worktrees?.root ?? null},
     ${worktrees?.remote ?? null},
     ${worktrees?.baseBranch ?? null},
-    ${worktrees?.linkPaths ? encodeWorktreeValues(worktrees.linkPaths) : null},
-    ${worktrees?.setup ? encodeWorktreeValues(worktrees.setup) : null},
+    ${columns.linkPaths},
+    ${columns.setup},
     ${worktrees?.reapAfterMillis ?? null},
     ${registration.concurrency ?? null}
   ) RETURNING
@@ -273,9 +294,11 @@ export const persistStateRepositories = Effect.fn("WorkspaceRegistry.persistStat
   state: RegistryState,
 ) {
   yield* Effect.forEach(state.workspaces, (workspace) => persistWorkspaceRepository(sql, workspace), {
+    concurrency: 1,
     discard: true,
   });
   yield* Effect.forEach(state.failures, (failure) => persistFailureRepository(sql, failure), {
+    concurrency: 1,
     discard: true,
   });
 });

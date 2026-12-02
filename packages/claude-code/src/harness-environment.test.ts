@@ -82,6 +82,7 @@ describe("Claude Code inherited environment", { timeout: 30_000 }, () => {
           harness.run(makeRequest(handle.id, { mcp: true })).pipe(Stream.runCollect),
         );
         const capture = yield* captureFrom(events);
+        const settings = yield* Schema.decodeUnknownEffect(NativeSettings)(capture.settings);
         const mcpConfig = capture.mcpConfig ?? "";
         const systemPrompt = capture.systemPrompt ?? "";
 
@@ -96,12 +97,14 @@ describe("Claude Code inherited environment", { timeout: 30_000 }, () => {
         assert.notInclude(capture.files, ".mcp.json");
         assert.match(capture.mcpConfigArgument ?? "", /^\{"mcpServers":/);
         assert.notInclude(capture.files, ".cogwork-mcp.json");
-        assert.include(mcpConfig, "https://mcp.example.test/readonly");
+        assert.include(mcpConfig, "http://127.0.0.1:4100/mcp");
         assert.include(mcpConfig, "${COGWORK_MCP_");
         assert.include(mcpConfig, "Bearer\\u0020${COGWORK_MCP_");
-        assert.notInclude(mcpConfig, "mcp-test-bearer");
+        assert.notInclude(mcpConfig, "gate-test-token");
         assert.strictEqual(capture.mcpBearer, "[redacted]");
         assert.isTrue(capture.mcpBearerPresent);
+        assert.deepStrictEqual(settings.sandbox.network, { allowedDomains: ["127.0.0.1"] });
+        assert.include(settings.permissions.allow, "mcp__linear");
         assert.deepStrictEqual(capturedDisallowedTools(capture), [
           "Write",
           "Edit",
@@ -118,7 +121,7 @@ describe("Claude Code inherited environment", { timeout: 30_000 }, () => {
           "Mandatory Operating Instructions: /home/operating-instructions/implement-agent",
         );
         assert.lengthOf(structuredObjects(events), 1);
-        assert.isFalse(containsString(events, "mcp-test-bearer"));
+        assert.isFalse(containsString(events, "gate-test-token"));
         assert.deepStrictEqual(sessionHandles(events), ["fake-claude-session-1"]);
         assert.isNull(capture.resume);
         assert.deepNestedInclude(
@@ -223,7 +226,7 @@ describe("Claude Code inherited environment", { timeout: 30_000 }, () => {
         assert.strictEqual(capture.mcpBearer, "[redacted]");
         assert.isTrue(capture.mcpBearerPresent);
         assert.isFalse(containsString(events, "anthropic-test-key-one"));
-        assert.isFalse(containsString(events, "mcp-test-bearer"));
+        assert.isFalse(containsString(events, "gate-test-token"));
         assert.notInclude(capture.args.join(" "), "anthropic-test-key-one");
         assert.notInclude(capture.files.join(" "), "anthropic-test-key-one");
       }),

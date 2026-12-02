@@ -18,12 +18,16 @@ import { assertRejected } from "./schema-rejection-fixtures";
 import { DefaultSettingLevel, SettingsProfileScope } from "./settings";
 
 const decodeEvent = Schema.decodeUnknownEffect(DaemonEvent);
-const event = (tag: DaemonEvent["_tag"], fields: Record<string, unknown> = {}) =>
+type DaemonEventFields<Tag extends DaemonEvent["_tag"]> = Omit<
+  Extract<typeof DaemonEvent.Encoded, { readonly _tag: Tag }>,
+  "_tag" | "emittedAtMillis"
+>;
+const event = <Tag extends DaemonEvent["_tag"]>(tag: Tag, fields: DaemonEventFields<Tag>) =>
   decodeEvent({ ...fields, _tag: tag, emittedAtMillis: 0 });
 const ItemInput = Data.taggedEnum<typeof ReadModelItem.Encoded>();
 const WorkspaceStateInput = Data.taggedEnum<typeof WorkspaceState.Encoded>();
 
-const registered = (id: string) =>
+const registered = (id: string, contributions: ReadonlyArray<typeof LocalContribution.Encoded> = []) =>
   WorkspaceStateInput.Registered({
     id,
     displayName: id,
@@ -35,7 +39,7 @@ const registered = (id: string) =>
       issueTracker: { type: "github" },
       linearHistory: false,
     },
-    contributions: [],
+    contributions,
   });
 
 const readyToMerge = (id: string, title: string) =>
@@ -56,8 +60,8 @@ const readyToMerge = (id: string, title: string) =>
 const titleOf = (item: ReadModelItem | undefined) => item?.title ?? null;
 
 const fold = <E>(events: ReadonlyArray<Effect.Effect<DaemonEvent, E>>) =>
-  Effect.map(Effect.all(events, { concurrency: 1 }), (decoded) =>
-    decoded.reduce(applyDaemonEvent, initialBoard),
+  Effect.all(events, { concurrency: 1 }).pipe(
+    Effect.map((decoded) => decoded.reduce(applyDaemonEvent, initialBoard)),
   );
 
 describe("applyDaemonEvent", () => {
@@ -168,7 +172,7 @@ describe("applyDaemonEvent", () => {
 
   it.effect("leaves the board unchanged for the SeedEnd subscription-control event", () =>
     Effect.gen(function* () {
-      const board = applyDaemonEvent(initialBoard, yield* event("SeedEnd"));
+      const board = applyDaemonEvent(initialBoard, yield* event("SeedEnd", {}));
 
       assert.strictEqual(board, initialBoard);
     }),
@@ -179,7 +183,7 @@ describe("applyDaemonEvent", () => {
       const events = yield* Effect.all(
         [
           event("ItemChanged", { workspace: "acme", item: readyToMerge("seed", "Seed") }),
-          event("SeedEnd"),
+          event("SeedEnd", {}),
           event("ItemChanged", { workspace: "acme", item: readyToMerge("live", "Live") }),
         ],
         { concurrency: 1 },
@@ -456,12 +460,7 @@ describe("applyDaemonEvent", () => {
         file: "/repos/acme/.agents/mcp/tools.json",
       });
       const board = yield* fold([
-        event("WorkspaceChanged", {
-          workspace: {
-            ...registered("acme"),
-            contributions: [contribution],
-          },
-        }),
+        event("WorkspaceChanged", { workspace: registered("acme", [contribution]) }),
       ]);
 
       const acme = board.workspaces.get("acme");

@@ -46,12 +46,14 @@ interface NotificationSnapshot {
   readonly navigation: string | null;
 }
 
-const notificationStore: {
+interface NotificationStore {
   snapshot: NotificationSnapshot;
   listeners: Set<() => void>;
   unsubscribeStatus: (() => void) | null;
   unsubscribeNavigation: (() => void) | null;
-} = {
+}
+
+const notificationStore: NotificationStore = {
   snapshot: { status: NotificationStatus.inactive(), navigation: null },
   listeners: new Set(),
   unsubscribeStatus: null,

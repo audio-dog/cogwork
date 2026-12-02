@@ -12,10 +12,7 @@ export const repo: GitHubRepoRef = {
 };
 
 export const jsonResponse = (body: unknown = {}, status = 200, headers?: HeadersInit) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { "content-type": "application/json", ...headers },
-  });
+  Response.json(body, { status, headers });
 
 export const issueResponse = (number: number, labels: ReadonlyArray<string> = []) => ({
   node_id: `I_issue_${number}`,

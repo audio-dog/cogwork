@@ -13,9 +13,7 @@ export const repoRoot = path.resolve(lintRoot, "../..");
 
 const resolveBiomeBin = () => {
   const packagePath = require.resolve("@biomejs/biome/package.json");
-  const biomePackage = require(packagePath);
-  const bin = typeof biomePackage.bin === "string" ? biomePackage.bin : biomePackage.bin.biome;
-  return path.resolve(path.dirname(packagePath), bin);
+  return path.resolve(path.dirname(packagePath), require(packagePath).bin.biome);
 };
 
 const resolveOxlintBin = () =>

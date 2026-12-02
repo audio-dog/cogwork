@@ -2,9 +2,8 @@ import { EventEmitter, once } from "node:events";
 import * as net from "node:net";
 
 import { NodeServices } from "@effect/platform-node";
-import { assert, layer } from "@effect/vitest";
+import { afterEach, assert, layer } from "@effect/vitest";
 import { Effect, FileSystem, Path } from "effect";
-import { afterEach } from "vitest";
 
 import { IpcChannel } from "../shared/ipc";
 import { registerIpc } from "./ipc";
@@ -33,18 +32,10 @@ const temporarySocketPath = (name: string) =>
   });
 
 const scopedServer = (onConnection?: (socket: net.Socket) => void) =>
-  Effect.acquireRelease(
-    Effect.sync(() => net.createServer(onConnection)),
-    (server) =>
-      Effect.callback<void>((resume) => {
-        server.close(() => resume(Effect.void));
-      }),
-  );
+  Effect.sync(() => new net.Server(onConnection)).pipe(Effect.acquireDisposable);
 
 const listen = (server: net.Server, socketPath: string) =>
-  Effect.callback<void>((resume) => {
-    server.listen(socketPath, () => resume(Effect.void));
-  });
+  Effect.promise(() => once(server.listen(socketPath), "listening")).pipe(Effect.asVoid);
 
 layer(NodeServices.layer)((it) => {
   it.effect("closes a renderer's socket when the renderer is destroyed", () =>
@@ -62,7 +53,7 @@ layer(NodeServices.layer)((it) => {
 
       registerIpc(deps(socketPath, runtime));
       const connect = ipc.handlers.get(IpcChannel.rpcConnect);
-      if (!connect) throw new Error("RPC connect handler was not registered");
+      assert.isDefined(connect, "RPC connect handler was not registered");
 
       yield* invoke(connect, { sender }, 1);
       const socket = yield* Effect.promise(() => accepted.promise);
@@ -86,7 +77,7 @@ layer(NodeServices.layer)((it) => {
 
       registerIpc(deps(socketPath, runtime));
       const connect = ipc.handlers.get(IpcChannel.rpcConnect);
-      if (!connect) throw new Error("RPC connect handler was not registered");
+      assert.isDefined(connect, "RPC connect handler was not registered");
 
       const resolved = yield* invoke(connect, { sender }, 1);
 
@@ -108,15 +99,14 @@ layer(NodeServices.layer)((it) => {
       registerIpc(deps(socketPath, runtime));
       const connect = ipc.handlers.get(IpcChannel.rpcConnect);
       const send = ipc.listeners.get(IpcChannel.rpcSend);
-      if (!connect || !send) throw new Error("RPC handlers were not registered");
+      assert.isDefined(connect, "RPC connect handler was not registered");
+      assert.isDefined(send, "RPC send listener was not registered");
 
       yield* invoke(connect, { sender }, 1);
       const firstReceived = once(frames, "frame");
       send({ sender }, "first");
       const [firstEvent] = yield* Effect.promise(() => firstReceived);
-      if (!firstEvent || !(firstEvent.socket instanceof net.Socket)) {
-        throw new Error("First frame did not identify its socket");
-      }
+      assert.instanceOf(firstEvent?.socket, net.Socket, "First frame did not identify its socket");
       const firstClosed = once(firstEvent.socket, "close");
       yield* invoke(connect, { sender }, 2);
       yield* Effect.promise(() => firstClosed);
@@ -124,9 +114,7 @@ layer(NodeServices.layer)((it) => {
       send({ sender }, "replacement");
 
       const [replacementEvent] = yield* Effect.promise(() => replacementReceived);
-      if (!replacementEvent || !Buffer.isBuffer(replacementEvent.frame)) {
-        throw new Error("Replacement frame was not received");
-      }
+      assert.isTrue(Buffer.isBuffer(replacementEvent?.frame), "Replacement frame was not received");
       assert.strictEqual(replacementEvent.frame.toString(), "replacement");
       assert.notStrictEqual(replacementEvent.socket, firstEvent.socket);
       assert.isTrue(firstEvent.socket.destroyed);
@@ -145,7 +133,8 @@ layer(NodeServices.layer)((it) => {
       registerIpc(deps(socketPath, runtime));
       const connect = ipc.handlers.get(IpcChannel.rpcConnect);
       const disconnect = ipc.handlers.get(IpcChannel.rpcDisconnect);
-      if (!connect || !disconnect) throw new Error("RPC session handlers were not registered");
+      assert.isDefined(connect, "RPC connect handler was not registered");
+      assert.isDefined(disconnect, "RPC disconnect handler was not registered");
 
       yield* invoke(connect, { sender }, 1);
       const socket = yield* Effect.promise(() => accepted.promise);
@@ -165,7 +154,7 @@ layer(NodeServices.layer)((it) => {
 
       registerIpc(deps(socketPath, runtime));
       const connect = ipc.handlers.get(IpcChannel.rpcConnect);
-      if (!connect) throw new Error("RPC connect handler was not registered");
+      assert.isDefined(connect, "RPC connect handler was not registered");
 
       const pending = connect({ sender }, 1);
       yield* Effect.yieldNow;
@@ -191,7 +180,8 @@ layer(NodeServices.layer)((it) => {
       registerIpc(deps(socketPath, runtime));
       const connect = ipc.handlers.get(IpcChannel.rpcConnect);
       const send = ipc.listeners.get(IpcChannel.rpcSend);
-      if (!connect || !send) throw new Error("RPC handlers were not registered");
+      assert.isDefined(connect, "RPC connect handler was not registered");
+      assert.isDefined(send, "RPC send listener was not registered");
 
       const pending = connect({ sender }, 1);
       send({ sender }, "early");
@@ -210,9 +200,10 @@ layer(NodeServices.layer)((it) => {
       const sender = new FakeSender();
       notifications.sync.mockClear();
 
-      registerIpc({ ...deps("/tmp/test.sock", runtime), isTrustedSender: () => false });
+      const baseDeps = deps("/tmp/test.sock", runtime);
+      registerIpc({ ...baseDeps, isTrustedSender: () => false });
       const sync = ipc.handlers.get(IpcChannel.syncDesktopNotifications);
-      if (!sync) throw new Error("Notification sync handler was not registered");
+      assert.isDefined(sync, "Notification sync handler was not registered");
 
       yield* invoke(sync, { sender }, [
         { id: "issue:acme:818", focus: "issue:acme:818", title: "Needs you", body: "Review" },
@@ -228,9 +219,10 @@ layer(NodeServices.layer)((it) => {
       const sender = new FakeSender();
       chooseFolder.mockClear();
 
-      registerIpc({ ...deps("/tmp/test.sock", runtime), isTrustedSender: () => false });
+      const baseDeps = deps("/tmp/test.sock", runtime);
+      registerIpc({ ...baseDeps, isTrustedSender: () => false });
       const choose = ipc.handlers.get(IpcChannel.chooseFolder);
-      if (!choose) throw new Error("Folder handler was not registered");
+      assert.isDefined(choose, "Folder handler was not registered");
 
       assert.isNull(yield* invoke(choose, { sender }));
       assert.isEmpty(chooseFolder.mock.calls);
@@ -247,7 +239,8 @@ layer(NodeServices.layer)((it) => {
       registerIpc(deps("/tmp/test.sock", runtime));
       const enable = ipc.handlers.get(IpcChannel.enableDesktopNotifications);
       const sync = ipc.handlers.get(IpcChannel.syncDesktopNotifications);
-      if (!enable || !sync) throw new Error("Notification handlers were not registered");
+      assert.isDefined(enable, "Notification enable handler was not registered");
+      assert.isDefined(sync, "Notification sync handler was not registered");
       const request = {
         id: "issue:acme:818",
         focus: "issue:acme:818",

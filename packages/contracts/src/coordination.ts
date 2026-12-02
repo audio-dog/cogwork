@@ -57,7 +57,7 @@ const keyProducers = {
   [Tag in WorkItemRef["_tag"]]: (ref: Extract<WorkItemRef, { readonly _tag: Tag }>) => string;
 };
 
-export const keyOf = (ref: WorkItemRef) => WorkItemKey.make(keyProducers[ref._tag](ref as never));
+export const keyOf = (ref: WorkItemRef) => WorkItemKey.make(WorkItemRef.match(ref, keyProducers));
 
 const RefInput = Data.taggedEnum<typeof WorkItemRef.Encoded>();
 const keyParsers = new Map<
@@ -84,10 +84,13 @@ const decodeRef = Schema.decodeUnknownOption(WorkItemRef);
 
 export const refOfKey = (key: string) => {
   const [kind = "", ...encoded] = key.split(":");
-  const parse = keyParsers.get(kind);
-  if (parse === undefined) return null;
-  return Option.all(encoded.map(decodeKeySegment)).pipe(
-    Option.flatMap(([first = "", second = "", third = ""]) => decodeRef(parse([first, second, third]))),
+  return Option.all([
+    Option.fromUndefinedOr(keyParsers.get(kind)),
+    Option.all(encoded.map(decodeKeySegment)),
+  ]).pipe(
+    Option.flatMap(([parse, [first = "", second = "", third = ""]]) =>
+      decodeRef(parse([first, second, third])),
+    ),
     Option.filter((ref) => keyOf(ref) === key),
     Option.getOrNull,
   );

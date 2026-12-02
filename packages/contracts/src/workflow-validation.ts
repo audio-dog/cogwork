@@ -1,6 +1,7 @@
 import type { WorkflowDocument, WorkflowNodeId, WorkflowOperation } from "./workflow";
 import type { WorkflowCatalog, WorkflowCatalogEntry } from "./workflow-catalog";
 import {
+  type Decoded,
   decodeWorkflowDocumentValue,
   diagnostic,
   location,
@@ -510,7 +511,5 @@ export const validateWorkflow = (document: WorkflowDocument, catalog: WorkflowCa
 
 export const decodeWorkflowDocument = decodeWorkflowDocumentValue;
 
-export const validateWorkflowInput = (input: unknown, catalog: WorkflowCatalog) => {
-  const decoded = decodeWorkflowDocument(input);
-  return decoded._tag === "Refused" ? decoded.diagnostics : validateWorkflow(decoded.value, catalog);
-};
+export const validateDecodedWorkflow = (decoded: Decoded<WorkflowDocument>, catalog: WorkflowCatalog) =>
+  decoded._tag === "Refused" ? decoded.diagnostics : validateWorkflow(decoded.value, catalog);

@@ -2,7 +2,6 @@ import { availabilityOf, WorkflowCatalogEntry } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
-import * as Schema from "effect/Schema";
 
 import {
   labelWorkspaces,
@@ -52,7 +51,7 @@ layer(NodeServices.layer)((it) => {
       const storePath = yield* temporaryStore();
       const options = yield* withWorkflows(storePath, ({ listOptions }) =>
         listOptions({
-          entry: Schema.decodeSync(WorkflowCatalogEntry.fields.key)("schedule.daily"),
+          entry: WorkflowCatalogEntry.fields.key.make("schedule.daily"),
           parameter: "zone",
           workspaces: [],
         }),
@@ -71,7 +70,7 @@ layer(NodeServices.layer)((it) => {
       const [first, second] = labelWorkspaces;
       const options = yield* withWorkflows(storePath, ({ listOptions }) =>
         listOptions({
-          entry: Schema.decodeSync(WorkflowCatalogEntry.fields.key)("github.add-label"),
+          entry: WorkflowCatalogEntry.fields.key.make("github.add-label"),
           parameter: "label",
           workspaces: [first, second, unreachableWorkspace],
         }),
@@ -90,7 +89,7 @@ layer(NodeServices.layer)((it) => {
       const storePath = yield* temporaryStore();
       const options = yield* withWorkflows(storePath, ({ listOptions }) =>
         listOptions({
-          entry: Schema.decodeSync(WorkflowCatalogEntry.fields.key)("schedule.sweep"),
+          entry: WorkflowCatalogEntry.fields.key.make("schedule.sweep"),
           parameter: "idle-days",
           workspaces: [],
         }),

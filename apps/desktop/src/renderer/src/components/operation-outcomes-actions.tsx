@@ -2,6 +2,8 @@ import { type WorkflowAction, type WorkflowCatalogEntry, type WorkflowOperation 
 import { Button } from "@cogwork/ui/components/button";
 import { cn } from "@cogwork/ui/lib/utils";
 import { RiAddLine, RiArrowRightLine, RiCloseLine } from "@remixicon/react";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
 import { Fragment, type ReactNode, type Ref } from "react";
 
 import { answersKey, outcomeEdits } from "../features/workflow-edits";
@@ -17,6 +19,8 @@ import {
   useOutcome,
 } from "./operation-outcomes-context";
 import { CatalogAppIcon, appOf, CatalogMenu, ParameterMenu } from "./workflow-catalog-menu";
+
+const encodeParameters = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
 function AddActionMenu({ children }: { readonly children: ReactNode }) {
   const {
@@ -252,7 +256,7 @@ export function OutcomeActions() {
     <div className="ms-2.5 flex flex-col gap-0.5 border-s ps-2">
       {state.actions.map((action, index) => (
         <ActionLine
-          key={`${action.entry}:${JSON.stringify(action.parameters)}`}
+          key={`${action.entry}:${Option.getOrElse(encodeParameters(action.parameters), () => "")}`}
           action={action}
           index={index}
         />

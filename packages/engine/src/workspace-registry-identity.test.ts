@@ -26,8 +26,6 @@ import {
   registryLayerAt,
 } from "./workspace-registry-fixtures";
 
-const workspaceUpdate = Schema.decodeSync(WorkspaceUpdate);
-
 layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
   it.effect("mints distinct identities for duplicate display names and reloads from the Control store", () =>
     Effect.gen(function* () {
@@ -43,7 +41,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const management = Context.get(registryContext, WorkspaceManagement);
       const liveRegistry = Context.get(registryContext, WorkspaceRegistry);
       const firstChange = yield* management.register(
-        registration({
+        yield* registration({
           displayName: "first clone",
           checkoutPath: firstCheckout,
           issueTracker: { type: "github" },
@@ -60,7 +58,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
         }),
       );
       const secondChange = yield* management.register(
-        registration({
+        yield* registration({
           displayName: "first clone",
           checkoutPath: secondCheckout,
           issueTracker: { type: "github" },
@@ -68,7 +66,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
         }),
       );
       const invalidChange = yield* management.register(
-        registration({
+        yield* registration({
           displayName: "invalid stored settings",
           checkoutPath: invalidCheckout,
           issueTracker: { type: "github" },
@@ -141,7 +139,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
 
       const relativeError = yield* management
         .register(
-          registration({
+          yield* registration({
             displayName: "relative",
             checkoutPath: ".",
             issueTracker: { type: "github" },
@@ -165,7 +163,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const management = Context.get(registryContext, WorkspaceManagement);
       const liveRegistry = Context.get(registryContext, WorkspaceRegistry);
       const registered = yield* management.register(
-        registration({
+        yield* registration({
           displayName: "moving workspace",
           checkoutPath: firstCheckout,
           issueTracker: { type: "github" },
@@ -180,26 +178,29 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       yield* fs.makeDirectory(privateTree, { recursive: true });
       yield* fs.writeFileString(path.join(privateTree, "private.md"), "private");
       yield* Effect.flatMap(SqlClient.SqlClient, (sql) =>
-        Effect.all([
-          sql`INSERT INTO runs (
+        Effect.all(
+          [
+            sql`INSERT INTO runs (
               id, workspace, work_item, operation, harness, status, started_at
             ) VALUES (
               'run-before-deregister', ${workspace}, '#222', 'implement', 'codex', 'succeeded', 1
             )`,
-          sql`INSERT INTO operation_settings (
+            sql`INSERT INTO operation_settings (
               setting, scope, workspace, value
             ) VALUES
               ('model', 'private-workspace-overlay', ${workspace}, '"overlay-model"'),
               ('model', 'private-workspace-overlay', 'other-workspace', '"other-model"')`,
-          sql`INSERT INTO contribution_settings (
+            sql`INSERT INTO contribution_settings (
               contribution, scope, workspace, enabled
             ) VALUES
               ('repo-tools', 'private-workspace-overlay', ${workspace}, 1),
               ('other-tools', 'private-workspace-overlay', 'other-workspace', 1)`,
-        ]),
+          ],
+          { concurrency: 1 },
+        ),
       ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
 
-      const renamedUpdate = workspaceUpdate({
+      const renamedUpdate = yield* Schema.decodeEffect(WorkspaceUpdate)({
         displayName: "renamed workspace",
         issueTracker: { type: "linear", teams: ["ENG"] },
         sourceControl: { type: "github" },
@@ -217,7 +218,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       assert.strictEqual(updated.workspace.workspaceLimit, 4);
       assert.deepStrictEqual(
         updated.workspace.record,
-        registration({
+        yield* registration({
           displayName: "renamed workspace",
           checkoutPath: firstCheckout,
           issueTracker: { type: "linear", connectionId: "unbound", teams: ["ENG"] },

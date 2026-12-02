@@ -134,7 +134,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
             .filter(AgUiEvent.guards.TEXT_MESSAGE_CONTENT)
             .map(({ delta }) => delta ?? "")
             .join("");
-          const observation = decodeObservation(output);
+          const observation = yield* decodeObservation(output);
 
           assert.include(observation.prompt, "Mandatory repository context.");
           assert.include(observation.prompt, "/operating-instructions/triage-agent");
@@ -183,7 +183,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
           const runner = cursorRunner({ name: cursorName, agentBin: `node ${fakeCursorAgent} --observe` });
 
           const events = yield* Stream.runCollect(runner.run(granted));
-          const observation = decodeObservation(
+          const observation = yield* decodeObservation(
             Array.from(events)
               .filter(AgUiEvent.guards.TEXT_MESSAGE_CONTENT)
               .map(({ delta }) => delta ?? "")
@@ -368,7 +368,7 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
           .map(({ delta }) => delta ?? "")
           .join("");
 
-        assert.deepStrictEqual(decodePermissionOutcome(output), {
+        assert.deepStrictEqual(yield* decodePermissionOutcome(output), {
           outcome: "selected",
           optionId: "allow-once",
         });

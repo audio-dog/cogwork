@@ -17,6 +17,7 @@ import {
   WorkItemRef as WorkItemRefSchema,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import { type ReactNode, useState } from "react";
 
@@ -160,12 +161,12 @@ const targetApp = (target: WorkflowActionTarget) =>
   });
 
 const agentInputText = (input: WorkflowAgentInputValue) =>
-  typeof input === "string"
+  Predicate.isString(input)
     ? input
     : input.map(({ path, line, body }) => `${path}:${line} — ${body}`).join("\n");
 
 const agentInputIsMissing = (input: WorkflowAgentInputValue | undefined) =>
-  input === undefined || (typeof input === "string" && input.trim().length === 0);
+  input === undefined || (Predicate.isString(input) && input.trim().length === 0);
 
 const stepStates = {
   pending: "planned",
@@ -229,12 +230,11 @@ const choicesFor = (
     const requiredInputs = catalog.entries
       .filter(({ key }) => entries.has(key))
       .flatMap(({ agentInputs }) => agentInputs);
-    const inputs = [...new Set(requiredInputs)]
-      .filter((id) => agentInputIsMissing(park.plan?.inputs[id]))
-      .map((id) => ({
-        id,
-        label: operation.hints.find(({ field }) => field === id)?.text ?? titleCase(id),
-      }));
+    const inputs = [...new Set(requiredInputs)].flatMap((id) =>
+      agentInputIsMissing(park.plan?.inputs[id])
+        ? [{ id, label: operation.hints.find(({ field }) => field === id)?.text ?? titleCase(id) }]
+        : [],
+    );
     return {
       id: Object.values(answers).join(":"),
       label: labels.join(" · "),
@@ -358,7 +358,7 @@ const skippedRecords = (attention: WorkflowAttention, workflows: ReadonlyArray<W
     ];
   });
 
-const failureMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
+const failureMessage = <E,>(error: E) => (error instanceof Error ? error.message : String(error));
 
 const noteField = (note: string) => (note.trim() ? { note } : {});
 
@@ -388,7 +388,7 @@ export function AttentionClientProvider({
   readonly children: ReactNode;
 }) {
   const [failure, setFailure] = useState<string | null>(null);
-  const execute = (request: () => Promise<unknown>) =>
+  const execute = <A,>(request: () => Promise<A>) =>
     Effect.runPromise(
       Effect.tryPromise({ try: request, catch: failureMessage }).pipe(
         Effect.andThen(

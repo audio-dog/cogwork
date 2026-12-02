@@ -38,6 +38,7 @@ import {
 } from "./run-plan-resolution";
 import { CheckoutRefused, make as makeRunPreparation, selectedWorkspaceIds } from "./run-preparation";
 import { RunRecorder } from "./run-recorder";
+import { ToolGate } from "./tool-gate";
 import { TriggerObservation } from "./trigger-observation";
 import { runWorkItemOf, runWorkspaceOf, type TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
@@ -80,6 +81,7 @@ export const make = Effect.gen(function* () {
   const observationStore = yield* TriggerObservationStore;
   const triggerObservation = yield* TriggerObservation;
   const runControl = yield* RunControl;
+  const toolGate = yield* ToolGate;
   const { executionContext, pullRequestBuildInput } = yield* RunExecutionContext.make();
   const {
     previousRefusals,
@@ -286,23 +288,28 @@ export const make = Effect.gen(function* () {
     const runWorktree = runOwnsWorktree ? { workspace, path: prepared.checkout.path } : null;
     const engineTools = yield* runEngineTools(toolNeeds, toolWorkspaces, runWorktree);
     const harnessStarted = yield* Ref.make(false);
-    const eventsExit = yield* harness
-      .run({
-        plan,
-        session: prepared.session,
-        mcpCredentials: new Map(),
-        access: access.success,
-        engineTools: engineTools.tools,
-      })
-      .pipe(
-        Stream.tap((event) =>
-          recorder.record(run, event).pipe(Effect.andThen(Ref.set(harnessStarted, true))),
-        ),
-        Stream.filter(agUiIsStructuredOutputComplete),
-        Stream.runLast,
-        Effect.timeout(defaultRunBudget(operation.permissionProfile)),
-        Effect.exit,
-      );
+    const eventsExit = yield* toolGate.open(plan.harness.profile, prepared.mcp.gated).pipe(
+      Effect.flatMap((gateTokens) =>
+        harness
+          .run({
+            plan,
+            session: prepared.session,
+            mcpCredentials: gateTokens,
+            access: access.success,
+            engineTools: engineTools.tools,
+          })
+          .pipe(
+            Stream.tap((event) =>
+              recorder.record(run, event).pipe(Effect.andThen(Ref.set(harnessStarted, true))),
+            ),
+            Stream.filter(agUiIsStructuredOutputComplete),
+            Stream.runLast,
+          ),
+      ),
+      Effect.scoped,
+      Effect.timeout(defaultRunBudget(operation.permissionProfile)),
+      Effect.exit,
+    );
     if (Exit.isFailure(eventsExit)) {
       yield* recorder.record(run, failedTerminal);
       const precondition = (yield* Ref.get(harnessStarted)) ? null : retryableLaunchFailure(eventsExit.cause);

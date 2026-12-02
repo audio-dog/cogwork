@@ -2,7 +2,9 @@ import {
   BranchName,
   ControlStoreFailure,
   HarnessName,
+  IssueTrackerType,
   keyOf,
+  LineageId,
   type ParkReason,
   RunId,
   SlackChannelId,
@@ -19,12 +21,13 @@ import {
   WorkflowNodeId,
   WorkItemId,
   WorkspaceConfig,
+  WorkspaceId,
 } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
-import * as Schema from "effect/Schema";
+import * as Struct from "effect/Struct";
 
 import { Coordination, type CoordinationService, fold } from "./coordination";
 import { IssueTracker, IssueTrackerError, makeEmpty } from "./issue-tracker";
@@ -44,36 +47,57 @@ import { memoryLayer as workflowActionPlanStoreLayer } from "./workflow-action-p
 import { WorkflowArtifactStore, memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
 import { WorktreeManager } from "./worktree";
 
-const decodeWorkflow = Schema.decodeSync(WorkflowId);
-export const decodeNode = Schema.decodeSync(WorkflowNodeId);
-export const decodeRun = Schema.decodeSync(RunId);
-export const decodeItem = Schema.decodeSync(WorkItemId);
-export const decodeSlackTarget = Schema.decodeSync(WorkflowActionTarget);
-export const decodeSlackChannel = Schema.decodeSync(SlackChannelId);
-export const decodeSlackTs = Schema.decodeSync(SlackMessageTs);
-export const slackTeam = Schema.decodeSync(SlackTeamId)("T123");
-export const decodeEntry = Schema.decodeSync(WorkflowCatalogKey);
-export const decodeHarness = Schema.decodeSync(HarnessName);
-export const decodeBranch = Schema.decodeSync(BranchName);
-export const workflow = decodeWorkflow("issue-writes");
+export const decodeNode = (id: string) => WorkflowNodeId.make(id);
+export const decodeRun = (id: string) => RunId.make(id);
+export const decodeItem = (id: string) => WorkItemId.make(id);
+export const decodeSlackChannel = (id: string) => SlackChannelId.make(id);
+export const decodeSlackTs = (ts: string) => SlackMessageTs.make(ts);
+export const slackTeam = SlackTeamId.make("T123");
+export const decodeEntry = (key: string) => WorkflowCatalogKey.make(key);
+export const decodeHarness = (name: string) => HarnessName.make(name);
+export const decodeBranch = (name: string) => BranchName.make(name);
+
+type SlackTargetInput =
+  | { readonly _tag: "SlackChannel"; readonly channel: string }
+  | {
+      readonly _tag: "SlackMessage";
+      readonly team: string;
+      readonly channel: string;
+      readonly ts: string;
+      readonly threadTs: string;
+    };
+
+export const decodeSlackTarget = (target: SlackTargetInput): WorkflowActionTarget =>
+  target._tag === "SlackChannel"
+    ? WorkflowActionTarget.cases.SlackChannel.make({ channel: decodeSlackChannel(target.channel) })
+    : WorkflowActionTarget.cases.SlackMessage.make({
+        team: SlackTeamId.make(target.team),
+        channel: decodeSlackChannel(target.channel),
+        ts: decodeSlackTs(target.ts),
+        threadTs: decodeSlackTs(target.threadTs),
+      });
+
+export const workflow = WorkflowId.make("issue-writes");
 export const operation = decodeNode("write");
 const trigger = decodeNode("issue-changed");
 export const workspace: RegisteredWorkspace = {
   source: "control-store:workspace",
   contributions: [],
-  config: Schema.decodeSync(WorkspaceConfig)({
-    id: "repo",
+  config: WorkspaceConfig.make({
+    id: WorkspaceId.make("repo"),
     displayName: "repo",
     checkoutPath: "/repo",
-    issueTracker: { type: "github" },
+    issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
+    linearHistory: false,
   }),
 };
 export const item = decodeItem("#811");
-export const linearConfig = Schema.decodeSync(WorkspaceConfig)({
-  id: "linear",
+export const linearConfig = WorkspaceConfig.make({
+  id: WorkspaceId.make("linear"),
   displayName: "linear",
   checkoutPath: "/linear",
-  issueTracker: { type: "linear", teams: ["CGW"] },
+  issueTracker: { type: IssueTrackerType.make("linear"), connectionId: "unbound", teams: ["CGW"] },
+  linearHistory: false,
 });
 export const ref = { _tag: "Issue", workspace: workspace.config.id, id: item } as const;
 export const admission: TriggerAdmission = {
@@ -96,7 +120,7 @@ export const admission: TriggerAdmission = {
     catchUp: { since: 0 },
   },
   lineage: {
-    root: Schema.decodeSync(Schema.String.pipe(Schema.brand("LineageId")))(keyOf(ref)),
+    root: LineageId.make(keyOf(ref)),
     parent: null,
     hop: 0,
   },
@@ -151,7 +175,7 @@ export const step = (position: number, entry: string, comment = "") =>
   });
 
 export const sourceWorkspace: RegisteredWorkspace = { ...workspace, repository: "owner/repo" };
-const githubSourceControl = Schema.decodeSync(SourceControlType)("github");
+const githubSourceControl = SourceControlType.make("github");
 export const pullRequest = {
   number: 820,
   url: "https://github.com/owner/repo/pull/820",
@@ -159,57 +183,57 @@ export const pullRequest = {
   baseBranch: "main",
 };
 export const sourceStep = (entry: string) =>
-  WorkflowActionPlanStep.make({
-    ...step(0, entry),
-    target: {
-      _tag: "CurrentPullRequest",
+  WorkflowActionPlanStep.make(
+    Struct.assign(step(0, entry), {
+      target: WorkflowActionTarget.cases.CurrentPullRequest.make({
+        workspace: sourceWorkspace.config.id,
+        app: githubSourceControl,
+        issueTracker: sourceWorkspace.config.issueTracker,
+        repository: sourceWorkspace.repository ?? null,
+        item: ref,
+      }),
+    }),
+  );
+
+export const openPullRequestStep = WorkflowActionPlanStep.make(
+  Struct.assign(step(0, "github.open-pull-request"), {
+    inputs: { pr_title: "Open the pull request", pr_body: "Closes #811" },
+    target: WorkflowActionTarget.cases.NewPullRequest.make({
       workspace: sourceWorkspace.config.id,
       app: githubSourceControl,
       issueTracker: sourceWorkspace.config.issueTracker,
       repository: sourceWorkspace.repository ?? null,
-      item: ref,
-    },
-  });
-
-export const openPullRequestStep = WorkflowActionPlanStep.make({
-  ...step(0, "github.open-pull-request"),
-  inputs: { pr_title: "Open the pull request", pr_body: "Closes #811" },
-  target: {
-    _tag: "NewPullRequest",
-    workspace: sourceWorkspace.config.id,
-    app: githubSourceControl,
-    issueTracker: sourceWorkspace.config.issueTracker,
-    repository: sourceWorkspace.repository ?? null,
-    issue: item,
-  },
-});
+      issue: item,
+    }),
+  }),
+);
 
 export const namedPullRequestStep = (
   position: number,
   entry: "github.post-review" | "github.draft-review",
   parameters: ReadonlyArray<{ readonly id: string; readonly value: string }> = [],
 ) =>
-  WorkflowActionPlanStep.make({
-    ...step(position, entry),
-    parameters,
-    inputs: {
-      pull_request: "#826",
-      review_body: "Review body",
-      review_comments: [{ path: "src/review.ts", line: 12, body: "Change this." }],
-    },
-    target: {
-      _tag: "NamedPullRequest",
-      workspace: sourceWorkspace.config.id,
-      app: githubSourceControl,
-      issueTracker: sourceWorkspace.config.issueTracker,
-      repository: sourceWorkspace.repository ?? null,
-      number: 826,
-      url: "https://github.com/owner/repo/pull/826",
-      headBranch: "826-review-actions",
-      baseBranch: "main",
-      headSha: "abc123",
-    },
-  });
+  WorkflowActionPlanStep.make(
+    Struct.assign(step(position, entry), {
+      parameters,
+      inputs: {
+        pull_request: "#826",
+        review_body: "Review body",
+        review_comments: [{ path: "src/review.ts", line: 12, body: "Change this." }],
+      },
+      target: WorkflowActionTarget.cases.NamedPullRequest.make({
+        workspace: sourceWorkspace.config.id,
+        app: githubSourceControl,
+        issueTracker: sourceWorkspace.config.issueTracker,
+        repository: sourceWorkspace.repository ?? null,
+        number: 826,
+        url: "https://github.com/owner/repo/pull/826",
+        headBranch: "826-review-actions",
+        baseBranch: "main",
+        headSha: "abc123",
+      }),
+    }),
+  );
 
 export const slackStep = (
   position: number,
@@ -256,18 +280,21 @@ export class ActionPlanProbe extends Context.Service<
 >()("@cogwork/engine/workflow-action-plan-fixtures/ActionPlanProbe") {
   static readonly layer = Layer.effect(
     ActionPlanProbe,
-    Effect.all({
-      calls: Ref.make<ReadonlyArray<string>>([]),
-      barrier: Ref.make(0),
-      parks: Ref.make<
-        ReadonlyArray<{
-          readonly reason: ParkReason;
-          readonly operation: Parameters<CoordinationService["park"]>[2];
-        }>
-      >([]),
-      pushOrigins: Ref.make<ReadonlyArray<WorkflowActionArtifact["origin"]>>([]),
-      parkFailures: Ref.make(0),
-    }),
+    Effect.all(
+      {
+        calls: Ref.make<ReadonlyArray<string>>([]),
+        barrier: Ref.make(0),
+        parks: Ref.make<
+          ReadonlyArray<{
+            readonly reason: ParkReason;
+            readonly operation: Parameters<CoordinationService["park"]>[2];
+          }>
+        >([]),
+        pushOrigins: Ref.make<ReadonlyArray<WorkflowActionArtifact["origin"]>>([]),
+        parkFailures: Ref.make(0),
+      },
+      { concurrency: 1 },
+    ),
   );
 }
 

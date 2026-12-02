@@ -32,6 +32,7 @@ import * as Tuple from "effect/Tuple";
 import { layer as credentialsLayer } from "./credentials";
 import { granolaLoginLayer } from "./granola-login";
 import { layer as ledgerLayer } from "./ledger";
+import { loopbackServerLayer } from "./node-http";
 import { defaultTelemetryStorePath } from "./paths";
 import { readPerformanceHealthSnapshot } from "./performance-health";
 import { contextFsLayer, gitLayer, worktreeManagerLayer } from "./platform";
@@ -354,6 +355,7 @@ export const serverLayer = (options: DaemonOptions) =>
       const homeDir = path.dirname(options.controlStorePath);
       return Daemon.serverLayer({
         transport: transportLayer(options.socketPath),
+        toolGateServer: loopbackServerLayer({ host: "127.0.0.1", port: 0 }),
         credentials: credentialsLayer(options.credentialsPath),
         granolaLogin: granolaLoginLayer(),
         slackLogin: slackLoginLayer(),
