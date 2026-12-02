@@ -1,0 +1,22 @@
+packages/engine/GLOSSARY-daemon.md
+  s_b3115ce64b2707::t_d45048d2e76905 31
+  s_b3115ce64b2707::t_46cf86e2cdf49e 43
+  s_b3115ce64b2707::t_a6cd83181ab310 10
+  s_b3115ce64b2707::t_e28e1b6ff7667f 39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "590ca3bdbe67ed316d1870bab6417d6a3d4f9079",
+  "prompts": {},
+  "sessions": {
+    "s_b3115ce64b2707": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "aeb65128-6eca-447b-88cb-5edc4f39b6f2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
