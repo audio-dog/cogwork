@@ -1,0 +1,29 @@
+packages/engine/src/resource-references.test.ts
+  s_5477c6e565044a::t_360e22377aaf99 65-67,83-84,86-89
+packages/engine/src/resource-references.ts
+  s_66206645b0d2ad::t_ddc58ab18db170 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "439463741adab2ce3c5c2c37ec7c942cefa5d501",
+  "prompts": {},
+  "sessions": {
+    "s_5477c6e565044a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bac5d3d0-99d2-479f-804e-7339db19d80b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_66206645b0d2ad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1a639e52-0a45-44fc-bc54-e32907e93c0a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
