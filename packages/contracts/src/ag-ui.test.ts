@@ -214,7 +214,6 @@ describe("AgUiEvent", () => {
     const event = agUiFileDiffEvent("src/index.ts", "@@ changed @@");
 
     assert.isTrue(agUiIsFileDiffEvent(event));
-    if (!agUiIsFileDiffEvent(event)) return assert.fail("expected file diff");
     assert.deepStrictEqual(event.value, { path: "src/index.ts", diff: "@@ changed @@" });
     assert.isFalse(agUiIsFileDiffEvent({ type: "CUSTOM", name: "sandbox.file.diff", value: { path: 1 } }));
   });
@@ -223,7 +222,6 @@ describe("AgUiEvent", () => {
     const event = agUiFileDiffUnavailableEvent();
 
     assert.isTrue(agUiIsFileDiffUnavailableEvent(event));
-    if (!agUiIsFileDiffUnavailableEvent(event)) return assert.fail("expected unavailable event");
     assert.strictEqual(event.name, "sandbox.file.diff.unavailable");
     assert.include(event.value.message, "File changes may be incomplete");
     assert.isFalse(
