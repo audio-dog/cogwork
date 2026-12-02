@@ -2,13 +2,10 @@ import * as Schema from "effect/Schema";
 
 import { TrimmedNonEmptyString } from "./base-schemas";
 
-export const ResourceSystem = Schema.Literals(["notion"]);
-export type ResourceSystem = typeof ResourceSystem.Type;
-
 export class ResourceReference extends Schema.Class<ResourceReference, { readonly brand: unique symbol }>(
   "ResourceReference",
 )({
-  system: ResourceSystem,
+  system: Schema.Literal("notion"),
   id: TrimmedNonEmptyString,
   url: TrimmedNonEmptyString,
   anchor: Schema.optionalKey(TrimmedNonEmptyString),
