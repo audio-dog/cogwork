@@ -30,5 +30,5 @@ Each file below holds one group of terms. Find a term in this list, then read it
 Definitions here use these terms, but another context defines each one. Read the term in that
 context's glossary.
 
-- [Engine](../engine/GLOSSARY.md): **Link key**, **Actor identity**, **Credential store**, **Trigger event**, **Sweep**, **Resource reference**, **Refused result**, **Session resume**, **Retry**, **Replacement Run**, **Harness request**, **Harness execution boundary**, **Round summary**
+- [Engine](../engine/GLOSSARY.md): **Link key**, **Stacked on**, **Actor identity**, **Credential store**, **Trigger event**, **Sweep**, **Resource reference**, **Refused result**, **Session resume**, **Retry**, **Replacement Run**, **Harness request**, **Harness execution boundary**, **Round summary**
 - [Desktop](../../apps/desktop/GLOSSARY.md): **Plugins**, **Customize**, **Connections**, **Workspaces**

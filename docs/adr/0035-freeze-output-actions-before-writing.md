@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. Amended by ADR [0044](./0044-a-blocked-work-item-starts-on-the-stack-of-its-blockers.md): a write that an Engine tool makes during a Run is not in an Action plan.
 
 ## Context
 
