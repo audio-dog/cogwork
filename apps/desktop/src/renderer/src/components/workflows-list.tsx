@@ -20,10 +20,12 @@ import {
 } from "@cogwork/ui/components/empty";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import { RiAddLine, RiDownloadLine, RiErrorWarningLine, RiNodeTree, RiUploadLine } from "@remixicon/react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Effect, Result } from "effect";
-import { type ChangeEvent, useRef, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ChangeEvent, useId, useRef } from "react";
 
 import { newWorkflowOperation } from "../features/workflow-defaults";
 import { useWorkflowSession } from "../features/workflow-session";
@@ -230,12 +232,16 @@ export function WorkflowCreation() {
   );
 }
 
+const importFailureAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+const fileOverAtom = Atom.family((_instance: string) => Atom.make(false));
+
 export function WorkflowsList() {
   const { state, actions, meta } = useWorkflowSession();
   const navigate = useNavigate();
   const importInput = useRef<HTMLInputElement>(null);
-  const [importFailure, setImportFailure] = useState<string | null>(null);
-  const [fileOver, setFileOver] = useState(false);
+  const instance = useId();
+  const [importFailure, setImportFailure] = useAtom(importFailureAtom(instance));
+  const [fileOver, setFileOver] = useAtom(fileOverAtom(instance));
   const importFile = (file: File) =>
     Effect.gen(function* () {
       const text = yield* Effect.promise(() => file.text());

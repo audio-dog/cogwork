@@ -17,8 +17,10 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@c
 import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from "@cogwork/ui/components/item";
 import { Spinner } from "@cogwork/ui/components/spinner";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import { RiAlertLine, RiDeleteBinLine, RiGitRepositoryLine } from "@remixicon/react";
-import { useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import { BoardResult, useBoard } from "../features/activity-session";
 import { workspaceConnectionChoices } from "../features/connections-view";
@@ -70,11 +72,16 @@ interface WorkspaceDraftEdits {
   readonly draft: WorkspaceRecordDraft;
 }
 
-const draftError = (pathRefused: boolean, recordRefused: boolean, draft: WorkspaceRecordDraft) => {
-  if (pathRefused) return "Use an absolute path.";
-  if (recordRefused) return workspaceRecordDraftError(draft);
-  return null;
-};
+const draftEditsAtom = Atom.family((_instance: string) => Atom.make<WorkspaceDraftEdits | null>(null));
+const pathRefusedAtom = Atom.family((_instance: string) => Atom.make(false));
+const recordRefusedAtom = Atom.family((_instance: string) => Atom.make(false));
+const submittedAtom = Atom.family((_instance: string) => Atom.make({ update: false, rebind: false }));
+
+const recordDraftError = (recordRefused: boolean, draft: WorkspaceRecordDraft) =>
+  recordRefused ? workspaceRecordDraftError(draft) : null;
+
+const draftError = (pathRefused: boolean, recordRefused: boolean, draft: WorkspaceRecordDraft) =>
+  pathRefused ? "Use an absolute path." : recordDraftError(recordRefused, draft);
 
 /**
  * One workspace's draft: edits over the saved value over the seeded record. Nothing is
@@ -92,10 +99,11 @@ function useWorkspaceSettings(workspaceId: string): WorkspaceSettings {
   const scheduler = picture?.scheduler ?? null;
   const dangling = picture?.connectionNotices ?? [];
 
-  const [edits, setEdits] = useState<WorkspaceDraftEdits | null>(null);
-  const [pathRefused, setPathRefused] = useState(false);
-  const [recordRefused, setRecordRefused] = useState(false);
-  const [submitted, setSubmitted] = useState({ update: false, rebind: false });
+  const instance = useId();
+  const [edits, setEdits] = useAtom(draftEditsAtom(instance));
+  const [pathRefused, setPathRefused] = useAtom(pathRefusedAtom(instance));
+  const [recordRefused, setRecordRefused] = useAtom(recordRefusedAtom(instance));
+  const [submitted, setSubmitted] = useAtom(submittedAtom(instance));
 
   const workspace = workspaces.find((candidate) => workspaceKey(candidate) === workspaceId) ?? null;
   const baseline = workspace ? seededDraft(workspace) : null;
@@ -226,18 +234,20 @@ function PageHeader({ settings }: { readonly settings: WorkspaceSettings }) {
 }
 
 function HealthAlert({ health }: { readonly health: WorkspaceHealth | null }) {
-  if (!health || health.tone === "ok") return null;
-  return (
+  return health && health.tone !== "ok" ? (
     <Alert variant="destructive">
       <RiAlertLine />
       <AlertTitle>{health.label}</AlertTitle>
       <AlertDescription>{health.detail}</AlertDescription>
     </Alert>
-  );
+  ) : null;
 }
 
 function SaveBar({ settings }: { readonly settings: WorkspaceSettings }) {
-  if (settings.changes === 0) return null;
+  return settings.changes > 0 ? <UnsavedChangesBar settings={settings} /> : null;
+}
+
+function UnsavedChangesBar({ settings }: { readonly settings: WorkspaceSettings }) {
   return (
     <div className="sticky bottom-4 z-10 flex items-center gap-3 rounded-lg border border-border bg-background/95 px-4 py-3 shadow-lg backdrop-blur">
       <span className={cn("text-xs", settings.saveError ? "text-destructive" : "text-muted-foreground")}>

@@ -1,10 +1,12 @@
 import { keyOf, type WorkflowPark, type WorkflowRecord } from "@cogwork/contracts";
-import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
+import { useAtom, useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { useUpdateEffect } from "@react-hookz/web";
 import { useRouter } from "@tanstack/react-router";
 import * as Data from "effect/Data";
+import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { useRef, useSyncExternalStore } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useRef } from "react";
 
 import {
   type DesktopNotificationRequest,
@@ -42,68 +44,37 @@ export const notificationChanges = (previous: ReadonlySet<string>, parks: readon
 
 const NotificationStatus = Data.taggedEnum<DesktopNotificationStatus>();
 
-interface NotificationSnapshot {
-  readonly status: DesktopNotificationStatus;
-  readonly navigation: string | null;
-}
-
-interface NotificationStore {
-  snapshot: NotificationSnapshot;
-  listeners: Set<() => void>;
-  unsubscribeStatus: (() => void) | null;
-  unsubscribeNavigation: (() => void) | null;
-}
-
-const notificationStore: NotificationStore = {
-  snapshot: { status: NotificationStatus.inactive(), navigation: null },
-  listeners: new Set(),
-  unsubscribeStatus: null,
-  unsubscribeNavigation: null,
-};
-
-const publishSnapshot = (change: Partial<NotificationSnapshot>) => {
-  notificationStore.snapshot = { ...notificationStore.snapshot, ...change };
-  notificationStore.listeners.forEach((listener) => {
-    listener();
-  });
-};
-
-const takeNavigation = () =>
+const watchNotificationStatus = (get: Atom.AtomContext): DesktopNotificationStatus => {
+  const report = (status: DesktopNotificationStatus) => get.setSelf(status);
   window.cogwork.notifications
-    .takeNavigation()
-    .then((navigation) => {
-      if (navigation) publishSnapshot({ navigation });
-    })
+    .getStatus()
+    .then(report)
     .catch((error) => reportRendererError(error, "desktop notifications"));
-
-const subscribe = (listener: () => void) => {
-  notificationStore.listeners.add(listener);
-  if (notificationStore.listeners.size === 1) {
-    window.cogwork.notifications
-      .getStatus()
-      .then((status) => publishSnapshot({ status }))
-      .catch((error) => reportRendererError(error, "desktop notifications"));
-    notificationStore.unsubscribeStatus = window.cogwork.notifications.onStatus((status) =>
-      publishSnapshot({ status }),
-    );
-    notificationStore.unsubscribeNavigation = window.cogwork.notifications.onNavigation(takeNavigation);
-    void takeNavigation();
-  }
-  return () => {
-    notificationStore.listeners.delete(listener);
-    if (notificationStore.listeners.size > 0) return;
-    notificationStore.unsubscribeStatus?.();
-    notificationStore.unsubscribeNavigation?.();
-    notificationStore.unsubscribeStatus = null;
-    notificationStore.unsubscribeNavigation = null;
-  };
+  get.addFinalizer(window.cogwork.notifications.onStatus(report));
+  return NotificationStatus.inactive();
 };
 
-const getSnapshot = () => notificationStore.snapshot;
+const notificationStatusAtom = Atom.make(watchNotificationStatus);
 
-const useDesktopNotificationSnapshot = () => useSyncExternalStore(subscribe, getSnapshot);
+const watchNotificationNavigation = (get: Atom.AtomContext): Option.Option<string> => {
+  const takeNavigation = () =>
+    window.cogwork.notifications
+      .takeNavigation()
+      .then((navigation) => {
+        if (navigation) get.setSelf(Option.some(navigation));
+      })
+      .catch((error) => reportRendererError(error, "desktop notifications"));
+  get.addFinalizer(window.cogwork.notifications.onNavigation(takeNavigation));
+  void takeNavigation();
+  return Option.none();
+};
 
-export const useDesktopNotificationStatus = () => useDesktopNotificationSnapshot().status;
+const notificationNavigationAtom = Atom.writable(
+  watchNotificationNavigation,
+  (ctx, navigation: Option.Option<string>) => ctx.setSelf(navigation),
+);
+
+export const useDesktopNotificationStatus = () => useAtomValue(notificationStatusAtom);
 
 export function DesktopNotificationCoordinator({
   workflows,
@@ -115,7 +86,7 @@ export function DesktopNotificationCoordinator({
   const router = useRouter();
   const attention = useAtomValue(workflowAttentionAtom);
   const refreshAttention = useAtomRefresh(workflowAttentionAtom);
-  const { navigation } = useDesktopNotificationSnapshot();
+  const [navigation, setNavigation] = useAtom(notificationNavigationAtom);
   const previous = useRef<ReadonlySet<string>>(new Set());
   const hasSynced = useRef(false);
   const notificationSync = useRef(Promise.resolve());
@@ -142,12 +113,13 @@ export function DesktopNotificationCoordinator({
       .catch((error) => reportRendererError(error, "desktop notifications"));
   };
   const openNotifiedItem = () => {
-    if (!navigation || !parks) return;
-    const known = parks.some((park) => keyOf(park.item) === navigation);
-    publishSnapshot({ navigation: null });
+    if (Option.isNone(navigation) || !parks) return;
+    const focus = navigation.value;
+    const known = parks.some((park) => keyOf(park.item) === focus);
+    setNavigation(Option.none());
     if (!known) return;
     router
-      .navigate({ to: "/attention", search: { layout: "board", focus: navigation } })
+      .navigate({ to: "/attention", search: { layout: "board", focus } })
       .catch((error) => reportRendererError(error, "desktop notification navigation"));
   };
 

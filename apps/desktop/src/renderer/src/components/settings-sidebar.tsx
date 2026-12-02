@@ -16,10 +16,12 @@ import {
   SidebarMenuItem,
 } from "@cogwork/ui/components/sidebar";
 import { TooltipProvider } from "@cogwork/ui/components/tooltip";
+import { useAtom } from "@effect/atom-react";
 import { RiArrowLeftLine, RiCloseLine, RiSearchLine } from "@remixicon/react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import * as DateTime from "effect/DateTime";
-import { useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import {
   findSection,
@@ -91,10 +93,12 @@ function SearchResults({ query, onSelect }: { query: string; onSelect: (entry: S
   );
 }
 
+const settingsQueryAtom = Atom.family((_instance: string) => Atom.make(""));
+
 export function SettingsSidebar() {
   const navigate = useNavigate();
   const active = useActiveSection();
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useAtom(settingsQueryAtom(useId()));
   const searching = query.trim() !== "";
 
   const openSetting = (entry: SettingEntry) => {

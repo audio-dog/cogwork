@@ -1,93 +1,55 @@
-import { useSyncExternalStore } from "react";
+import { RegistryContext, useAtomValue } from "@effect/atom-react";
+import * as Atom from "effect/reactivity/Atom";
+import { use } from "react";
 
 import type { EngineStatus } from "../../../shared/ipc";
 import { reportRendererError } from "./report-error";
 
 export type EngineStatusValue = EngineStatus | "unknown";
 
-let currentStatus: EngineStatusValue = "unknown";
-let restarting = false;
-let unsubscribeIpc: (() => void) | null = null;
-const listeners = new Set<() => void>();
+const engineRestartingAtom = Atom.keepAlive(Atom.make(false));
 
-function notifyListeners() {
-  for (const listener of listeners) {
-    listener();
-  }
-}
+const heldWhileRestarting = (status: EngineStatusValue) => status === "stopped" || status === "unknown";
 
-function setStatus(next: EngineStatusValue) {
-  if (restarting && (next === "stopped" || next === "unknown")) {
-    return;
-  }
-  if (next === currentStatus) {
-    return;
-  }
-  currentStatus = next;
-  notifyListeners();
-}
+const watchEngineStatus = (get: Atom.AtomContext): EngineStatusValue => {
+  const report = (next: EngineStatusValue) => get.set(engineStatusAtom, next);
+  void window.cogwork.getEngineStatus().then(report);
+  get.addFinalizer(window.cogwork.onEngineStatus(report));
+  return "unknown";
+};
 
-function setRestarting(next: boolean) {
-  if (next === restarting) {
-    return;
-  }
-  restarting = next;
-  notifyListeners();
-}
+const acceptEngineStatus = (ctx: Atom.WriteContext<EngineStatusValue>, next: EngineStatusValue) => {
+  if (ctx.get(engineRestartingAtom) && heldWhileRestarting(next)) return;
+  ctx.setSelf(next);
+};
 
-function syncStatus() {
-  return window.cogwork.getEngineStatus().then(setStatus);
-}
-
-function recoverStatus(error: unknown) {
-  reportRendererError(error, "engine-toggle");
-  return syncStatus();
-}
-
-function startStatusSubscription() {
-  if (!unsubscribeIpc) {
-    void window.cogwork.getEngineStatus().then(setStatus);
-    unsubscribeIpc = window.cogwork.onEngineStatus(setStatus);
-  }
-}
-
-function stopStatusSubscription() {
-  if (listeners.size === 0 && unsubscribeIpc) {
-    unsubscribeIpc();
-    unsubscribeIpc = null;
-  }
-}
-
-function subscribe(onStoreChange: () => void): () => void {
-  listeners.add(onStoreChange);
-  startStatusSubscription();
-  return () => {
-    listeners.delete(onStoreChange);
-    stopStatusSubscription();
-  };
-}
-
-function getSnapshot(): EngineStatusValue {
-  return currentStatus;
-}
-
-function getRestartingSnapshot(): boolean {
-  return restarting;
-}
+export const engineStatusAtom: Atom.Writable<EngineStatusValue> = Atom.writable(
+  watchEngineStatus,
+  acceptEngineStatus,
+);
 
 export function useEngineStatus() {
-  const status = useSyncExternalStore(subscribe, getSnapshot);
-  const isRestarting = useSyncExternalStore(subscribe, getRestartingSnapshot);
+  const registry = use(RegistryContext);
+  const status = useAtomValue(engineStatusAtom);
+  const isRestarting = useAtomValue(engineRestartingAtom);
 
+  const setStatus = (next: EngineStatusValue) => registry.set(engineStatusAtom, next);
+  const setRestarting = (next: boolean) => registry.set(engineRestartingAtom, next);
+  const restarting = () => registry.get(engineRestartingAtom);
+  const syncStatus = () => window.cogwork.getEngineStatus().then(setStatus);
+  const recoverStatus = (error: unknown) => {
+    reportRendererError(error, "engine-toggle");
+    return syncStatus();
+  };
   const applyStatus = (transition: Promise<EngineStatus>) => transition.then(setStatus).catch(recoverStatus);
 
   const setEnabled = (enabled: boolean) => {
-    if (restarting) return;
+    if (restarting()) return;
     return applyStatus(window.cogwork.setEngineEnabled(enabled));
   };
 
   const restart = () => {
-    if (restarting) return;
+    if (restarting()) return;
     setRestarting(true);
     let failed = false;
     return window.cogwork
