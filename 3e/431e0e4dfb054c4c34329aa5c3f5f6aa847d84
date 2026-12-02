@@ -1,0 +1,163 @@
+packages/contracts/src/workflow-operation-result.test.ts
+  s_1125c12819a8a2::t_b2f5855bdede27 5,17-29,120-123,134-149,152-183,185-187
+packages/engine/src/tool-gate.test.ts
+  s_1125c12819a8a2::t_e5f652ce22fb39 1-68
+packages/engine/src/tool-gate.ts
+  s_1125c12819a8a2::t_05b86adae01e13 1-96
+apps/cli/src/rpc.ts
+  s_cfea8a98210cb1::t_00fa8830800567 35,372
+configs/lint/areas/d-09.ts
+  s_cfea8a98210cb1::t_1a3a8c008032c2 3-4,6-61
+configs/lint/tests/rule-test-harness.mjs
+  s_cfea8a98210cb1::t_9cb419db66d9e0 16
+configs/lint/tests/rules.test.mjs
+  s_cfea8a98210cb1::t_dafd5114bc233b 159-160
+configs/sensor/perf-campaign-context.mjs
+  s_cfea8a98210cb1::t_7e2782fc646f59 1-19
+configs/sensor/perf-campaign-readout.mjs
+  s_cfea8a98210cb1::t_aaf62bfeb50c41 1-312
+configs/sensor/perf-campaign.mjs
+  s_cfea8a98210cb1::t_cd5c0037776b13 9-21,43
+configs/sensor/process-pressure-sampler.mjs
+  s_cfea8a98210cb1::t_8b587dbfe1f8e8 7-8,31
+packages/claude-code/scripts/sync-models.ts
+  s_cfea8a98210cb1::t_4bb4a9f61a8adc 95-102
+packages/claude-code/src/harness-environment.test.ts
+  s_cfea8a98210cb1::t_aeae2743ed2189 85,100,103,106-107,124,229
+packages/claude-code/src/harness-fixtures.ts
+  s_cfea8a98210cb1::t_b567a5b8aae458 35,40,97-116,239,265,324,331,444-447,490-510,512,514
+packages/claude-code/src/harness-native-arguments.ts
+  s_cfea8a98210cb1::t_576b735e9b3b34 32-41,62,70
+packages/claude-code/src/harness.ts
+  s_cfea8a98210cb1::t_068e19ad770573 70-77,96,106,293-294,338,345
+packages/claude-code/src/model.ts
+  s_cfea8a98210cb1::t_a42a7933b58327 4,9,55,73-75,89
+packages/claude-code/src/models.generated.ts
+  s_cfea8a98210cb1::t_5669ac1fa57809 53-60
+packages/codex-cli/src/harness-configuration.test.ts
+  s_cfea8a98210cb1::t_5aad71595ccd2e 8,12,46-50,56-60,63
+packages/codex-cli/src/harness-fixtures.ts
+  s_cfea8a98210cb1::t_4734aef0ff2d37 148,195,346-348
+packages/codex-cli/src/harness.ts
+  s_cfea8a98210cb1::t_de7fe42d62b63d 19,78,179-181,243,325,332-334,372-374,381
+packages/contracts/src/ag-ui.ts
+  s_cfea8a98210cb1::t_fc5542bf5e2d82 1,210,233,238
+packages/contracts/src/board.test.ts
+  s_cfea8a98210cb1::t_e22ff551331932 21-25,175,186
+packages/contracts/src/board.ts
+  s_cfea8a98210cb1::t_aa43ca98fddd83 80-81
+packages/contracts/src/coordination.ts
+  s_cfea8a98210cb1::t_3bb2c33d55400e 60
+packages/contracts/src/harness.ts
+  s_cfea8a98210cb1::t_dc85ec428769e1 3,51,56,85,88,138,152
+packages/contracts/src/rpc.test.ts
+  s_cfea8a98210cb1::t_8542e7b81969fb 5,13-20,32-33,38,42
+packages/contracts/src/workflow-diagnostic.ts
+  s_cfea8a98210cb1::t_1650a10a145c2c 3,94-103
+packages/contracts/src/workflow-validation.test.ts
+  s_cfea8a98210cb1::t_1356d1ef3ff1e7 29,81-83
+packages/contracts/src/workflow-validation.ts
+  s_cfea8a98210cb1::t_cb38d0f7ba8cfb 4,514-515
+packages/cursor-acp/scripts/sync-models.ts
+  s_cfea8a98210cb1::t_08ea3cb0f9ba44 87
+packages/cursor-acp/src/fixtures/fake-cursor-agent.mjs
+  s_cfea8a98210cb1::t_13b77b5fb8069d 145-147
+packages/cursor-acp/src/harness-fixtures.ts
+  s_cfea8a98210cb1::t_c024067e392f96 23-24,29,80-84,126-130,132,135-151,175
+packages/cursor-acp/src/harness-registry.test.ts
+  s_cfea8a98210cb1::t_9deb4adf1c54f6 13,159
+packages/cursor-acp/src/harness.ts
+  s_cfea8a98210cb1::t_b197b74314111c 200,217-220,310
+packages/cursor-acp/src/model.ts
+  s_cfea8a98210cb1::t_b9533dce5776b4 213,217-220,291-296,298-299
+packages/cursor-acp/src/models.generated.ts
+  s_cfea8a98210cb1::t_085b484090ad76 28-33
+packages/engine/src/daemon-composition-fixtures.ts
+  s_cfea8a98210cb1::t_7264a4015135a5 28,247
+packages/engine/src/daemon-composition-slack-review-fixtures.ts
+  s_cfea8a98210cb1::t_82166e897a02a2 34,267
+packages/engine/src/daemon-engine.ts
+  s_cfea8a98210cb1::t_30c3d1cd32b14c 10-11,60,80,151,265
+packages/engine/src/provider-bridge.ts
+  s_cfea8a98210cb1::t_74f112708968a2 23-45
+packages/engine/src/run-plan-mcp.test.ts
+  s_cfea8a98210cb1::t_bcb8efd0c3370f 18,38,42-50,58-63
+packages/engine/src/run-plan-mcp.ts
+  s_cfea8a98210cb1::t_e7005f03fe13e3 19-20,35-43,45-49,56,61-63,66-72,77,80,93-98,112
+packages/engine/src/run-plan-resolution.ts
+  s_cfea8a98210cb1::t_ca99446e381eaf 94
+packages/engine/src/run-preparation.test.ts
+  s_cfea8a98210cb1::t_072565b43df1f9 41,186
+packages/engine/src/run-preparation.ts
+  s_cfea8a98210cb1::t_4648566a1c6843 37,111,149
+packages/engine/src/testing/log-probe.ts
+  s_cfea8a98210cb1::t_ce6529b60c0163 9
+packages/engine/src/tool-gate-fixtures.ts
+  s_03b88cfcc4ba84::t_cc6defcc1fd8f6 1-188
+packages/engine/src/tool-gate-http.ts
+  s_cfea8a98210cb1::t_77ddfef17fbd99 1-165
+packages/engine/src/tools/file-diff-batch.ts
+  s_cfea8a98210cb1::t_d6653e3ec41ee7 343
+packages/engine/src/tools/owned-tools.ts
+  s_cfea8a98210cb1::t_1f6f6385059b84 112,170-171
+packages/engine/src/tools/policy.ts
+  s_cfea8a98210cb1::t_dc0cc5020330c9 7,95-97
+packages/engine/src/tools/sandbox.ts
+  s_cfea8a98210cb1::t_1b9d6934612280 22
+packages/engine/src/workflow-run-fixtures.ts
+  s_cfea8a98210cb1::t_f65a74e2923f24 42,165
+packages/engine/src/workflow-run-run-plan.test.ts
+  s_cfea8a98210cb1::t_7fdb476c10dacf 15,21,27-34,57-64,187,195,202-284
+packages/engine/src/workflow-run.ts
+  s_cfea8a98210cb1::t_1af88aaac8d788 41,84,291-312
+packages/engine/src/workflow.ts
+  s_cfea8a98210cb1::t_44d9526cded2d2 6,11,445-446
+packages/process-diagnostics/src/process-profiler.ts
+  s_cfea8a98210cb1::t_140117876419c6 7-8,35,50,197,199,203,208
+packages/ui/src/components/code-block.tsx
+  s_cfea8a98210cb1::t_3a3d88b65c0047 150
+packages/ui/src/components/input-group.tsx
+  s_cfea8a98210cb1::t_3ed397af3c5d90 57
+packages/ui/src/components/sidebar.tsx
+  s_cfea8a98210cb1::t_2ffd2c9f578c03 67,120-124,176-178,480,507-509
+packages/ui/src/components/toggle-group.tsx
+  s_cfea8a98210cb1::t_446f237337911e 43
+packages/ui/src/lib/utils.ts
+  s_cfea8a98210cb1::t_0f7eeb83c06d6b 2-7
+scripts/format-edited-files.mjs
+  s_cfea8a98210cb1::t_0f5057a12c81ce 8-11,14,20,89
+scripts/refuse-pull-request-creation.mjs
+  s_cfea8a98210cb1::t_c57505d9a375cd 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3e431e0e4dfb054c4c34329aa5c3f5f6aa847d84",
+  "prompts": {},
+  "sessions": {
+    "s_03b88cfcc4ba84": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e56e89e0-0a12-4d99-a6dc-f54b24474b6a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_cfea8a98210cb1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a1ee0c333b980f81b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
