@@ -1,0 +1,29 @@
+apps/cli/src/credentials.test.ts
+  s_5596b616562515::t_d648c0637440f9 290-356
+apps/cli/src/magic-patterns-login.test.ts
+  s_5596b616562515::t_cb8426977948e4 1
+apps/cli/src/magic-patterns-login.ts
+  s_5596b616562515::t_d41ffe5e699648 36
+apps/cli/src/mcp-oauth-login.ts
+  s_5596b616562515::t_6cac9c4978bd8c 152-153
+apps/cli/src/notion-login.test.ts
+  s_5596b616562515::t_5ca1ccf5ee7bfc 1
+apps/cli/src/notion-login.ts
+  s_5596b616562515::t_6b9c4654c6afd6 86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e2c389ffc292f2987384fdc872c6e1902b63280d",
+  "prompts": {},
+  "sessions": {
+    "s_5596b616562515": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "baaddd30-1b74-43ae-a811-0c5d27965a8d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
