@@ -209,6 +209,23 @@ export const coordinationClaimEvents = sqliteTable(
   ],
 );
 
+export const coordinationStackedOn = sqliteTable(
+  "coordination_stacked_on",
+  {
+    workItem: text("work_item")
+      .primaryKey()
+      .references(() => coordinationItems.workItem),
+    pullRequest: integer("pull_request").notNull(),
+    headBranch: text("head_branch").notNull(),
+    stack: integer("stack"),
+  },
+  (table) => [
+    check("coordination_stacked_on_pull_request", sql`${table.pullRequest} > 0`),
+    check("coordination_stacked_on_head_branch", sql`length(trim(${table.headBranch})) > 0`),
+    check("coordination_stacked_on_stack", sql`${table.stack} IS NULL OR ${table.stack} > 0`),
+  ],
+);
+
 export const workflows = sqliteTable(
   "workflows",
   {

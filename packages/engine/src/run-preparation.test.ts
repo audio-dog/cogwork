@@ -6,6 +6,7 @@ import {
   NeedIdentity,
   RunId,
   SessionId,
+  StackedOn,
   WorkflowOperation,
   WorkItemId,
   WorkItemRef,
@@ -41,7 +42,7 @@ import { engineTestLayer } from "./testing/engine-test-layer";
 import { ToolGate } from "./tool-gate";
 import { TriggerAdmission } from "./trigger-observation-admission";
 import { memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
-import { WorktreeManager } from "./worktree";
+import { type EnsureOptions, WorktreeManager } from "./worktree";
 
 const harnessName = HarnessName.make("scripted");
 const signedOutHarness = HarnessName.make("signed-out");
@@ -125,13 +126,17 @@ const scriptedRunner = (name: HarnessName, preflight: HarnessRunner["preflight"]
   run: () => Stream.die("unexpected Harness run"),
 });
 
-class EnsuredCheckouts extends Context.Service<EnsuredCheckouts, Ref.Ref<ReadonlyArray<boolean>>>()(
-  "@cogwork/engine/run-preparation.test/EnsuredCheckouts",
-) {
-  static readonly layer = Layer.effect(EnsuredCheckouts, Ref.make<ReadonlyArray<boolean>>([]));
+class EnsuredCheckouts extends Context.Service<
+  EnsuredCheckouts,
+  Ref.Ref<ReadonlyArray<EnsureOptions | undefined>>
+>()("@cogwork/engine/run-preparation.test/EnsuredCheckouts") {
+  static readonly layer = Layer.effect(
+    EnsuredCheckouts,
+    Ref.make<ReadonlyArray<EnsureOptions | undefined>>([]),
+  );
 }
 
-const testLayer = (handbacks: ReadonlyArray<HandbackRecord>) =>
+const testLayer = (handbacks: ReadonlyArray<HandbackRecord>, stackedOn: StackedOn | null = null) =>
   Layer.mergeAll(
     engineTestLayer(),
     Layer.unwrap(
@@ -139,7 +144,7 @@ const testLayer = (handbacks: ReadonlyArray<HandbackRecord>) =>
         const ensured = yield* EnsuredCheckouts;
         return Layer.mock(WorktreeManager, {
           ensure: (_workspace, _item, options) =>
-            Ref.update(ensured, (calls) => [...calls, options?.resume ?? false]).pipe(
+            Ref.update(ensured, (calls) => [...calls, options]).pipe(
               Effect.map(() => ({
                 branch: BranchName.make("42"),
                 path: "/worktrees/42",
@@ -176,6 +181,7 @@ const testLayer = (handbacks: ReadonlyArray<HandbackRecord>) =>
               handbacks,
               parks: [],
               revision: { observed: "r1", processed: {} },
+              stackedOn,
             },
             "cogwork",
             0,
@@ -260,7 +266,7 @@ describe("Run preparation", () => {
       assert.deepStrictEqual(
         {
           resumedSession: prepared.session === priorSession,
-          ensuredWithResume: yield* Ref.get(yield* EnsuredCheckouts),
+          ensuredWithResume: (yield* Ref.get(yield* EnsuredCheckouts)).map((options) => options?.resume),
           handback: prepared.handback,
         },
         {
@@ -270,6 +276,25 @@ describe("Run preparation", () => {
         },
       );
     }).pipe(Effect.provide(testLayer(handbacks)), Effect.scoped),
+  );
+
+  const stackedOn = StackedOn.make({ pullRequest: 41, headBranch: BranchName.make("41-below"), stack: 7 });
+
+  it.effect.each([
+    { name: "cuts a stacked item from the head branch it is stacked on", stackedOn, startPoint: "41-below" },
+    { name: "passes no start point for an item stacked on nothing", stackedOn: null, startPoint: undefined },
+  ])("$name", ({ stackedOn, startPoint }) =>
+    Effect.gen(function* () {
+      const preparation = yield* makeRunPreparation;
+
+      yield* preparation.prepare(yield* input(null));
+
+      const ensured = yield* Ref.get(yield* EnsuredCheckouts);
+      assert.deepStrictEqual(
+        ensured.map((options) => options?.startPoint),
+        [startPoint],
+      );
+    }).pipe(Effect.provide(testLayer([], stackedOn)), Effect.scoped),
   );
 
   const githubNeed = NeedIdentity.make("connection:github");

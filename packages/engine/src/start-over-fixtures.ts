@@ -58,6 +58,7 @@ export const coordinationTables = [
   "coordination_attempts",
   "coordination_parks",
   "coordination_handbacks",
+  "coordination_stacked_on",
   "coordination_items",
 ];
 const itemTables = [...coordinationTables, "workflow_action_plans"];
@@ -201,7 +202,11 @@ export const seed = Effect.fn("test.seed")(function* (ref: WorkItemRef) {
   const key = keyOf(ref);
   const lineage = lineageOf(ref);
   yield* coordination.observe(ref, "revision-1", { _tag: "Unknown" });
-  const claim = yield* coordination.claim(ref, { operation, lineage });
+  const claim = yield* coordination.claim(ref, {
+    operation,
+    lineage,
+    stackedOn: { pullRequest: 4, headBranch: decodeBranchName("4-below"), stack: null },
+  });
   yield* coordination.recordAttempt(ref, { operation, outcome: "failed", lineage });
   yield* coordination.release(ref, claim);
   yield* coordination.park(ref, { _tag: "Stuck", summary: "blocked" }, operation);
@@ -239,6 +244,7 @@ export const seededCoordinationCounts = {
   coordination_attempts: 1,
   coordination_parks: 1,
   coordination_handbacks: 1,
+  coordination_stacked_on: 1,
   coordination_items: 1,
 };
 export const seededCounts = { ...seededCoordinationCounts, workflow_action_plans: 1 };

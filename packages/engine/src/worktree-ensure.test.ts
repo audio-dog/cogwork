@@ -252,6 +252,24 @@ describe("Worktree.ensure", () => {
     }),
   );
 
+  it.effect.each([
+    { name: "a new branch from the start point", remoteBranches: [], cutFrom: "origin/41-below" },
+    {
+      name: "the item's own remote branch over the start point",
+      remoteBranches: ["13-worktree-lifecycle"],
+      cutFrom: "origin/13-worktree-lifecycle",
+    },
+  ])("cuts $name", ({ remoteBranches, cutFrom }) =>
+    Effect.gen(function* () {
+      const recorder = yield* makeRecorder();
+      const git = fakeGit(recorder, { remoteBranches });
+      const manager = yield* Effect.provide(Worktree.make, provide(git, fakeFs(recorder, {})));
+      yield* manager.ensure(workspaceWith(), item, { startPoint: decodeBranchName("41-below") });
+      const added = yield* Ref.get(recorder.added);
+      assert.strictEqual(added[0]?.startPoint, cutFrom);
+    }),
+  );
+
   it.effect("prepares an explicitly linked branch instead of deriving one from the item", () =>
     Effect.gen(function* () {
       const recorder = yield* makeRecorder();

@@ -3,7 +3,7 @@
 Part of the [engine glossary](./GLOSSARY.md).
 
 **Coordination module**:
-The authority-neutral fold over claims, attempts, parks, handbacks, source revisions, and lineage. Every item's records live in the Control store, issue-backed items included (ADR 0036). A **hand-off** means only a Workflow Transition routing to another Operation; coordination never uses it to mean escalation or explanation.
+The authority-neutral fold over claims, attempts, parks, handbacks, source revisions, lineage, and what an item is **stacked on**. Every item's records live in the Control store, issue-backed items included (ADR 0036). A **hand-off** means only a Workflow Transition routing to another Operation; coordination never uses it to mean escalation or explanation.
 _Avoid_: Coordination tracker, role write, hand-off explanation, follow-up marker
 
 **Refused claim**:
@@ -35,7 +35,7 @@ GitHub's own object: one line of pull requests, each with the branch of the pull
 _Avoid_: Chain (pull requests that line up, but that GitHub does not hold as a stack), train, queue (a merge queue is a different GitHub object)
 
 **Stacked on**:
-The relation between a Work item and the open pull request directly below its own in a **stack**. The Engine cuts the item's branch from the head of that pull request, and the item's pull request has that pull request's branch as its base. The Engine decides it at the live read before the Claim and records it with the Claim, because GitHub does not keep it after it changes a base. The pull request below can belong to a blocker or to a sibling.
+The relation between a Work item and the open pull request directly below its own in a **stack**. The Engine cuts the item's branch from the head of that pull request, and the item's pull request has that pull request's branch as its base. The Engine decides it at the live read before the Claim and records it with the Claim, because GitHub does not keep it after it changes a base. The record holds the pull request number, its head branch, and its stack number, or no stack number for a pull request that is in no stack. The record stays when the Claim is released, and a later Claim does not replace it. Start over removes it. The Coordination view returns it, and the Worktree manager cuts a new branch from its head branch. The pull request below can belong to a blocker or to a sibling.
 _Avoid_: Parent / child (fan-out's lineage), base (the Workspace base branch), blocker base, depends on
 
 **Workspace registry**:
