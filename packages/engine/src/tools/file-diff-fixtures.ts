@@ -44,7 +44,7 @@ const emptyOutput: AsyncIterable<string> = {
   }),
 };
 
-const advanceClockForever = (duration: Duration.Input) => Effect.forever(TestClock.adjust(duration));
+const advanceClockForever = (duration: Duration.Input) => TestClock.adjust(duration).pipe(Effect.forever);
 
 const advanceUntil = (deferred: Deferred.Deferred<void>, duration: Duration.Input) =>
   Deferred.await(deferred).pipe(Effect.raceFirst(advanceClockForever(duration)));
@@ -64,14 +64,10 @@ const coalesceOutput = (output: AsyncIterable<string>) => ({
   },
 });
 
-const recordAfterProcessConsumerResumes = (calls: Queue.Queue<string>, command: string) => {
-  setImmediate(() => setImmediate(() => Queue.offerUnsafe(calls, command)));
-};
-
-const recordingCompletion =
+const recordAfterProcessConsumerResumes =
   (calls: Queue.Queue<string>, command: string) =>
   <A>(result: A) => {
-    recordAfterProcessConsumerResumes(calls, command);
+    setImmediate(() => setImmediate(() => Queue.offerUnsafe(calls, command)));
     return result;
   };
 
@@ -123,12 +119,12 @@ const openSandbox = Effect.fn("file-diff-feed.test.openSandbox")(function* () {
 const withExecProbe = Effect.fn("file-diff-feed.test.withExecProbe")(function* (sandbox: WorktreeSandbox) {
   const calls = yield* ExecCalls;
   const exec: WorktreeSandbox["handle"]["process"]["exec"] = (command, options) =>
-    sandbox.handle.process.exec(command, options).then(recordingCompletion(calls, command));
+    sandbox.handle.process.exec(command, options).then(recordAfterProcessConsumerResumes(calls, command));
   const spawn: WorktreeSandbox["handle"]["process"]["spawn"] = (command, options) =>
     sandbox.handle.process.spawn(command, options).then((process) => ({
       ...process,
       stdout: command.includes("--raw -z --patch") ? coalesceOutput(process.stdout) : process.stdout,
-      wait: () => process.wait().then(recordingCompletion(calls, command)),
+      wait: () => process.wait().then(recordAfterProcessConsumerResumes(calls, command)),
     }));
   return {
     ...sandbox,
