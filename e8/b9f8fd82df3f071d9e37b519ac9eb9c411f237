@@ -1,0 +1,23 @@
+packages/engine/src/github/trigger-source-comments.test.ts
+  s_3b3145d9b74491::t_9b4874cccafbd1 20,28,80,132-135,138-141
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_3b3145d9b74491::t_d8a41edf4dbe66 1,10,16-22,24-25,27-30,68,75-76,78-80,82-83,85-88,122,129-130
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  s_3b3145d9b74491::t_0ebd81d0fb4b2e 2,7,21,31-34,64-67,85-89,91-102,104-110,112-133,139-142,176-187,189-190,192-195,231-252,256-257,260-265,267,270-272,285,290,307,310-323,325-326,328-331,369-370,375-378,403-406
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e8b9f8fd82df3f071d9e37b519ac9eb9c411f237",
+  "prompts": {},
+  "sessions": {
+    "s_3b3145d9b74491": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ae58fd81aa7e8dbb7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
