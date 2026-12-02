@@ -167,13 +167,9 @@ describe("Slack Trigger source", () => {
       });
       yield* TestClock.setTime(1_000_000);
       const source = yield* make;
+      const reactionSubscription = subscription("slack.reaction-added", [{ id: "emoji", value: "eyes" }]);
       const events = yield* source
-        .observe([
-          {
-            ...subscription("slack.reaction-added", [{ id: "emoji", value: "eyes" }]),
-            catchUp: { since: 500_000 },
-          },
-        ])
+        .observe([{ ...reactionSubscription, catchUp: { since: 500_000 } }])
         .pipe(Stream.take(1), Stream.runCollect);
 
       assert.strictEqual(events.length, 1);
