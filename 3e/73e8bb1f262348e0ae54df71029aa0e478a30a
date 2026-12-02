@@ -1,0 +1,31 @@
+apps/cli/src/process-channel.ts
+  s_6a4cef113ae593::t_42c6ea3b99f816 1-46
+apps/cli/src/process-profile-ipc.ts
+  s_6a4cef113ae593::t_c9255a07a8ab0f 19,42-44,52-56,62-77,79-89,132,148,150
+apps/cli/src/replay-commands.ts
+  s_6a4cef113ae593::t_ca46200c08be40 83,86-93,95-112
+apps/cli/src/rpc.test.ts
+  s_6a4cef113ae593::t_9bcd6743e4c131 70,91-93,101,103,118-131,139,141,179,384
+apps/cli/src/rpc.ts
+  s_6a4cef113ae593::t_a52ea7e9ee80b0 77,85,88,103-105,109,180-189,192,217-220,241-254,310,313-314
+apps/cli/src/slack-login.test.ts
+  s_6a4cef113ae593::t_b7ed9f507866f0 67,80-91
+configs/lint/areas/e-05.ts
+  s_6a4cef113ae593::t_d020642b35fc1c 3-4,6-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3e73e8bb1f262348e0ae54df71029aa0e478a30a",
+  "prompts": {},
+  "sessions": {
+    "s_6a4cef113ae593": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c8db5a43-46cc-4136-aac6-eb8a387cafc5",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
