@@ -65,7 +65,9 @@ notes are not in the repository, so this section holds each finding that the dec
 a catalog entry beside *Issue is not blocked*, for each issue tracker. A Workflow author selects
 one of the two on a Trigger. No Workspace setting turns it on, and the first filter does not
 change. The Engine finds a blocker's pull request by its link key. Each open pull request counts,
-including a draft and a pull request that a person opened.
+including a draft and a pull request that a person opened. A pull request from a fork does not
+count: it cannot be in a stack. When the Engine cannot read the blockers or the open pull requests,
+the item waits, with the reason.
 
 **The Work item is stacked on the top of the stack that holds its blockers.** A **stack** is
 GitHub's object: one line of pull requests, each with the branch of the one below as its base. An
@@ -79,27 +81,35 @@ open pull request that is in no stack is a line of one.
 - The Workspace requires linear history: the item waits until no open blocker is left, because the
   update below is a merge commit.
 
-One Run at a time works on a stack, so each Run sees all the code below it. Items that are ready at
-the same time start by priority, then by tracker order. There is no limit on depth: depth grows
-with the author's own tickets (**Bound the resource, not the axis**).
+One Run at a time works on a stack, so each Run sees all the code below it. The Scheduler holds one
+reservation for each pull request that items are stacked on. When the live read before the Claim
+gives a different pull request than the last observed one, the item goes back and is offered again,
+so two Runs are never stacked on one pull request. Items that are ready at the same time start in
+the order that waiting work already has. There is no limit on depth: depth grows with the author's
+own tickets (**Bound the resource, not the axis**).
 
 **One decision has three readers.** The same selection decides the filter verdict, the start point
 of the Run's worktree, and the base of the pull request. The Engine makes it at the live read
 before the Claim and records it with the Claim. The record is the authority for what a branch was
 cut from. GitHub is the authority for the state of each pull request (**Name the authority; derive
 the rest**). The record cannot be derived: when GitHub changes a base after a merge, no level fact
-names the pull request that the branch was cut from.
+names the pull request that the branch was cut from. The record stays when the Claim is released,
+and a later Claim does not replace it. Start over removes it. The record is not a field of the
+Claim that a Run Plan carries.
 
 **The agent publishes the pull request with an Engine tool.** The tool, with the working name
 `publish-pull-request`, runs deterministic code during the Run: a plain push, then the open pull
 request for the branch on the correct base (it opens one if none exists), then the entry in the
 GitHub stack (it creates the stack if the pull request below is in none). It returns its result as a
-value, also on a failure, with the state that it reached. It checks its own input. The Engine still
-cuts the branch, and the Engine still does the push: the tool is Engine code.
+value, also on a failure, with the state that it reached. It checks its own input. When it opens a
+pull request, it records it as a Workflow artifact of the Work item, so that Start over can close a
+pull request from a Run that failed later. The Engine still cuts the branch, and the Engine still
+does the push: the tool is Engine code.
 
 A new action entry brings the tool to an Operation. It performs no write. A Workflow that does not
 name the entry does not change. No approval can come before a tool call, so a Workflow that needs
-an approval before a pull request opens keeps the *Open a pull request* output action.
+an approval before a pull request opens keeps the *Open a pull request* output action. An Operation
+with the entry on a Harness that gives no Tools is a Run Plan rejection, not a failed attempt.
 
 **When the tool fails, the agent can correct GitHub inside a limit.** With `gh`, on its own pull
 request only, it can change the base, open it again, and add it to the top of a stack. It keeps the
@@ -123,14 +133,17 @@ request conditions, so a Workspace turns on one of the two.
 **The follow-up Workflow updates a pull request that GitHub did not.** A new condition on the pull
 request Trigger source, *Pull request is behind a merged pull request*, holds while the pull
 request that an item was stacked on is merged and the item's branch does not hold the base that the
-merge made. The follow-up agent merges the base into the branch, and the tool pushes. A person
-merges each pull request into the base. Cogwork never does.
+merge made. The source tests this with a compare read, because GitHub reports the mergeable state
+`behind` only when a branch rule requires it. The follow-up agent merges the base into the branch,
+and the tool pushes. A person merges each pull request into the base. Cogwork never does.
 
 **A pull request that closes unmerged parks the items that are stacked on it.** The Park notice
 names the two ways to continue: open that pull request again, or Start over the parked item. The
-park clears when the pull request is open again. An item that is not yet claimed waits, with the
-reason. Nothing is unwound: no Run ends, and the Engine closes no pull request (**Decline, don't
-unwind**).
+park clears when the pull request is open again. The park is derived from one stored fact, the
+time that pull request closed, so a hand back cannot clear it while the pull request is closed. It
+holds the issue only: a follow-up Run on the item's own pull request is a different Work item and
+continues. An item that is not yet claimed waits, with the reason. Nothing is unwound: no Run ends,
+and the Engine closes no pull request (**Decline, don't unwind**).
 
 ### What the Engine does for each change
 
