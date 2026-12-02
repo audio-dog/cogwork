@@ -1,6 +1,5 @@
-import { is } from "@electron-toolkit/utils";
 import { Clock, Config, Effect, Option, Path } from "effect";
-import { BrowserWindow, shell } from "electron";
+import { app, BrowserWindow, type BrowserWindowConstructorOptions, shell } from "electron";
 import windowStateKeeper from "electron-window-state";
 
 import icon from "../../resources/icon.png?asset";
@@ -10,6 +9,7 @@ import { type WindowPreferencesStoreService, WindowPreferencesStore } from "./wi
 export interface MainWindowDeps {
   readonly shouldQuit: () => boolean;
   readonly requestQuit: () => void;
+  readonly openWindows: () => readonly BrowserWindow[];
 }
 
 interface MainWindowResources {
@@ -21,7 +21,7 @@ interface MainWindowResources {
 }
 
 const loadRenderer = (window: BrowserWindow, resources: MainWindowResources): void => {
-  if (is.dev && resources.rendererUrl) {
+  if (!app.isPackaged && resources.rendererUrl) {
     void window.loadURL(resources.rendererUrl);
   } else {
     void window.loadFile(resources.rendererFile);
@@ -62,6 +62,16 @@ const installCrashRecovery = (window: BrowserWindow, resources: MainWindowResour
   window.webContents.on("unresponsive", () => reload("unresponsive"));
 };
 
+const hiddenTitleBar = {
+  titleBarStyle: "hidden",
+  titleBarOverlay: { color: "#00000000", symbolColor: "#9ca3af", height: 44 },
+} as const;
+
+const platformWindowOptions = new Map<NodeJS.Platform, BrowserWindowConstructorOptions>([
+  ["darwin", { titleBarStyle: "hiddenInset", trafficLightPosition: { x: 16, y: 14 } }],
+  ["linux", { ...hiddenTitleBar, icon }],
+]);
+
 const createMainWindow = (deps: MainWindowDeps, resources: MainWindowResources): BrowserWindow => {
   const windowState = windowStateKeeper({ defaultWidth: 1100, defaultHeight: 760 });
 
@@ -72,13 +82,7 @@ const createMainWindow = (deps: MainWindowDeps, resources: MainWindowResources):
     height: windowState.height,
     show: false,
     autoHideMenuBar: true,
-    ...(process.platform === "linux" ? { icon } : {}),
-    ...(process.platform === "darwin"
-      ? { titleBarStyle: "hiddenInset" as const, trafficLightPosition: { x: 16, y: 14 } }
-      : {
-          titleBarStyle: "hidden" as const,
-          titleBarOverlay: { color: "#00000000", symbolColor: "#9ca3af", height: 44 },
-        }),
+    ...(platformWindowOptions.get(process.platform) ?? hiddenTitleBar),
     webPreferences: {
       preload: resources.preload,
       sandbox: false,
@@ -124,7 +128,7 @@ const focusMainWindow = (window: BrowserWindow) => {
 
 export const showMainWindow = Effect.fn("MainWindow.show")(function* (deps: MainWindowDeps) {
   if (deps.shouldQuit()) return;
-  const window = BrowserWindow.getAllWindows()[0];
+  const window = deps.openWindows()[0];
   if (window) return focusMainWindow(window);
   const path = yield* Path.Path;
   const rendererUrl = yield* Config.option(Config.String("ELECTRON_RENDERER_URL")).pipe(Effect.orDie);

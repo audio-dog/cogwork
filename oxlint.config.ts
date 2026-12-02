@@ -14,6 +14,7 @@ import c11 from "./configs/lint/areas/c-11.ts";
 import c12 from "./configs/lint/areas/c-12.ts";
 import c13 from "./configs/lint/areas/c-13.ts";
 import d01 from "./configs/lint/areas/d-01.ts";
+import d02 from "./configs/lint/areas/d-02.ts";
 import d04 from "./configs/lint/areas/d-04.ts";
 import d05 from "./configs/lint/areas/d-05.ts";
 import e07 from "./configs/lint/areas/e-07.ts";
@@ -178,5 +179,6 @@ export default defineConfig({
     e40,
     d05,
     d01,
+    d02,
   ],
 });

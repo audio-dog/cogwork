@@ -4,39 +4,20 @@ import * as net from "node:net";
 import { NodeServices } from "@effect/platform-node";
 import { assert, layer } from "@effect/vitest";
 import { Effect, FileSystem, Path } from "effect";
-import { afterEach, vi } from "vitest";
+import { afterEach } from "vitest";
 
 import { IpcChannel } from "../shared/ipc";
+import { registerIpc } from "./ipc";
 import {
   chooseFolder,
   deps,
   FakeSender,
-  type IpcHandler,
   invoke,
+  ipc,
   makeRuntime,
   notifications,
   rejectionMessage,
 } from "./ipc-fixtures";
-import type { mainLogger, rendererLogger } from "./logger";
-
-const ipc = vi.hoisted(() => ({
-  handlers: new Map<string, IpcHandler>(),
-  listeners: new Map<string, IpcHandler>(),
-}));
-
-vi.mock("electron", () => ({
-  ipcMain: {
-    handle: (channel: string, handler: IpcHandler) => ipc.handlers.set(channel, handler),
-    on: (channel: string, listener: IpcHandler) => ipc.listeners.set(channel, listener),
-  },
-}));
-
-vi.mock("./logger", () => ({
-  mainLogger: { warn: vi.fn<typeof mainLogger.warn>() },
-  rendererLogger: { error: vi.fn<typeof rendererLogger.error>() },
-}));
-
-import { registerIpc } from "./ipc";
 
 afterEach(() => {
   ipc.handlers.clear();
@@ -93,7 +74,7 @@ layer(NodeServices.layer)((it) => {
   );
 
   // Real `ipcMain.handle` structured-clones the resolved value to send it to the renderer; the
-  // mocked one above does not, so a non-cloneable value (an Effect port, a function) passes every
+  // fake in `ipc-fixtures` does not, so a non-cloneable value (an Effect port, a function) passes every
   // other test here yet rejects at runtime with "An object could not be cloned".
   it.effect("resolves connect with a value Electron can clone across IPC", () =>
     Effect.gen(function* () {

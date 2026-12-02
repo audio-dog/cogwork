@@ -7,9 +7,21 @@ import { vi } from "vitest";
 import type { EngineStatus } from "../shared/ipc";
 import { type DesktopNotifications, NotificationStatus } from "./desktop-notifications";
 import { EngineSupervisor, type EngineSupervisorService } from "./engine-supervisor";
-import type { IpcDeps } from "./ipc";
+import type { IpcDeps, IpcListener, IpcRegistrar } from "./ipc";
 
-export type IpcHandler = (...args: readonly unknown[]) => unknown;
+export const ipc = {
+  handlers: new Map<string, IpcListener>(),
+  listeners: new Map<string, IpcListener>(),
+};
+
+const ipcMain: IpcRegistrar = {
+  handle: (channel, handler) => {
+    ipc.handlers.set(channel, handler);
+  },
+  on: (channel, listener) => {
+    ipc.listeners.set(channel, listener);
+  },
+};
 
 export class FakeSender extends EventEmitter {
   readonly id = 1;
@@ -61,6 +73,7 @@ export const chooseFolder = vi.fn<IpcDeps["chooseFolder"]>(() =>
 );
 
 export const deps = (socketPath: string, runtime: IpcDeps["runtime"]) => ({
+  ipcMain,
   socketPath,
   supervisor,
   windowPreferences,
@@ -72,7 +85,7 @@ export const deps = (socketPath: string, runtime: IpcDeps["runtime"]) => ({
   chooseFolder,
 });
 
-export const invoke = (handler: IpcHandler, ...args: readonly unknown[]) =>
+export const invoke = (handler: IpcListener, ...args: Parameters<IpcListener>) =>
   Effect.promise(() => Promise.resolve(handler(...args)));
 
 export const rejectionMessage = (pending: unknown) =>
