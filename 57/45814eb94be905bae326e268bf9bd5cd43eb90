@@ -1,0 +1,19 @@
+packages/engine/src/workflow-templates-access.test.ts
+  s_30511ec92f456d::t_14364f778ef6f8 1-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5745814eb94be905bae326e268bf9bd5cd43eb90",
+  "prompts": {},
+  "sessions": {
+    "s_30511ec92f456d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a01b9b15c94166022",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
