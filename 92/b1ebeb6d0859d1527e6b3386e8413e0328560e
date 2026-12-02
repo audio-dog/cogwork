@@ -1,0 +1,23 @@
+apps/desktop/src/main/desktop-environment.ts
+  s_d1083b96409df0::t_787b39fd0107ca 32-39
+apps/desktop/src/main/desktop-notifications.ts
+  s_d1083b96409df0::t_9bcdb7bd09d37f 66-74
+apps/desktop/src/main/engine-supervisor-fixtures.ts
+  s_d1083b96409df0::t_c89364d269c3f2 178
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "92b1ebeb6d0859d1527e6b3386e8413e0328560e",
+  "prompts": {},
+  "sessions": {
+    "s_d1083b96409df0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c0ec864-295a-4670-a660-685c7934acf0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
