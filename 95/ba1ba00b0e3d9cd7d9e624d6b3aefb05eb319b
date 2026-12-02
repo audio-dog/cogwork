@@ -1,0 +1,107 @@
+packages/engine/src/workflow-action-entry.ts
+  s_ac901ded67e6f2::t_2ce5bea1b6df0e 13,102,113
+packages/engine/src/workflow-artifact-store.ts
+  s_27f0b6c2554a19::t_5e5d74ae2a59d9 89,92
+packages/engine/src/workflow-machine-readiness.ts
+  s_27f0b6c2554a19::t_cfebfcafff52aa 134-136
+packages/engine/src/workflow-notification.ts
+  s_27f0b6c2554a19::t_55936ceef3d9a5 2,20-23,28-29,31,36-37,39,56
+packages/engine/src/workflow-run-coding-template.test.ts
+  s_ac901ded67e6f2::t_c5fd5e45c40715 8,217-220
+packages/engine/src/workflow-run-execution-context.ts
+  s_ac901ded67e6f2::t_743b0226f1f110 51-53
+packages/engine/src/workflow-run-pending-plan.ts
+  s_ac901ded67e6f2::t_28b70f5d10483d 11,31,34,143,155
+packages/engine/src/workflow.ts
+  s_27f0b6c2554a19::t_d6eea5bbd3811c 44,140-141,143,146,189,197,231,234,257
+configs/lint/areas/d-06.ts
+  s_b7d232ec38d228::t_f1975b3a995adf 3-4,6-42
+packages/engine/src/replay-harness.ts
+  s_b7d232ec38d228::t_0405556e1ac79b 13,86-87,379
+packages/engine/src/run-ledger.ts
+  s_b7d232ec38d228::t_5e95bf558f26d6 105
+packages/engine/src/run-plan.ts
+  s_b7d232ec38d228::t_237fe6d899c212 12,77
+packages/engine/src/run-preparation.ts
+  s_39f4efd37d0f3b::t_e8ff0b0bdb2a42 129-133
+packages/engine/src/run-recorder.test.ts
+  s_b7d232ec38d228::t_8d42b2faca090d 17,65
+packages/engine/src/run-recorder.ts
+  s_b7d232ec38d228::t_3eec2e7cdcde87 8,33
+packages/engine/src/session-store.test.ts
+  s_b7d232ec38d228::t_15b02958d4476e 16,35
+packages/engine/src/session-store.ts
+  s_b7d232ec38d228::t_4f472ffca14e1b 23,99-101
+packages/engine/src/slack-source.ts
+  s_b7d232ec38d228::t_d8c749bd2358dc 124,222-224
+packages/engine/src/slack-write.test.ts
+  s_b7d232ec38d228::t_b367a7587d7c31 104-106,111
+packages/engine/src/slack-write.ts
+  s_b7d232ec38d228::t_a17cb2185d8c95 13,184-187,190-194,202,211,293,297-303
+packages/engine/src/sqlite-schema.ts
+  s_39f4efd37d0f3b::t_a643ef1135d16a 52-54,57-59,67-69
+packages/engine/src/subagent-file.ts
+  s_39f4efd37d0f3b::t_156e5213519a2e 5,61-63,69,79
+packages/engine/src/workflow-action-plan-store.ts
+  s_b7d232ec38d228::t_01ce3e19d591f7 118,121,131
+packages/engine/src/workflow-action-plan.ts
+  s_b7d232ec38d228::t_b3cd852257109b 142,219
+packages/engine/src/workflow-actions-cogwork.ts
+  s_b7d232ec38d228::t_da80768e240aaa 80,84
+packages/engine/src/workflow-actions-issue.ts
+  s_b7d232ec38d228::t_cc6da242d94c5a 117
+packages/engine/src/workflow-actions-source-control.ts
+  s_14688302c9d63e::t_65c67a23e6d538 42-51,67,160
+packages/engine/src/workflow-run-fixtures.ts
+  s_39f4efd37d0f3b::t_07ff8d1f330710 10-11,18,74,130,152,184-186
+packages/engine/src/workflow-run.ts
+  s_39f4efd37d0f3b::t_864d3ad72f76d8 19,266,280-281,413
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "95ba1ba00b0e3d9cd7d9e624d6b3aefb05eb319b",
+  "prompts": {},
+  "sessions": {
+    "s_14688302c9d63e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-adc3d86d05a53caee",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_27f0b6c2554a19": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "59f0a177-4963-41dd-91d3-efb474880a57",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_39f4efd37d0f3b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fda21cbb-0f7d-47a3-a23b-20960bfd4152",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ac901ded67e6f2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "052126c0-3813-4c6a-8eaa-e4885b760595",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b7d232ec38d228": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "75f91562-b804-4b78-9a25-c88ad3e44ce0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
