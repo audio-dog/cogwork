@@ -1,0 +1,19 @@
+packages/claude-code/src/harness.ts
+  s_fda3aefe6037f2::t_da452889a66e52 307,313-316,335
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e3eb4e669b8b5f9db0839cb9b115aec0a9d7ad9b",
+  "prompts": {},
+  "sessions": {
+    "s_fda3aefe6037f2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a80e30d0-1fd9-45f6-b587-b05320caf73a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
