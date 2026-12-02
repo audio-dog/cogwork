@@ -2,6 +2,7 @@ import {
   ConnectionEstablishment,
   ConnectionFailure,
   type ConnectionId,
+  type ConnectionLoginResult,
   type ConnectionMutationResult,
   Principal,
   type PrincipalId,
@@ -15,9 +16,10 @@ import * as Semaphore from "effect/Semaphore";
 import { publishAfter, publishPluginMutation } from "./commands";
 import { ConnectionStore, type ConnectionStoreService } from "./connection";
 import { ControlStore } from "./control-store";
-import { CredentialStore } from "./credential-store";
+import { CredentialStore, type StoredCredential } from "./credential-store";
 import { DaemonEventPublisher } from "./event-publisher";
 import { GranolaLogin } from "./granola-login";
+import { NotionLogin } from "./notion-login";
 import { PluginManager } from "./plugin";
 import type { RegistryState } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
@@ -132,6 +134,7 @@ export const reconnectConnection = Effect.fn("Daemon.ReconnectConnection")(funct
     linear: ({ account }) => account,
     granola: ({ account }) => account,
     slack: ({ account }) => account,
+    notion: ({ account }) => account,
   });
   if (requestedAccount !== null && existing.account !== requestedAccount) {
     return yield* connectionFailure(
@@ -202,37 +205,42 @@ export const loginGranola = Effect.fn("Daemon.LoginGranola")(function* (payload:
   );
 });
 
-const findSlackConnection = Effect.fn("Daemon.findSlackConnection")(function* (
+const findBrowserLoginConnection = Effect.fn("Daemon.findBrowserLoginConnection")(function* (
   connections: ConnectionStoreService,
+  system: BrowserLoginSystem,
+  operation: string,
   account: string,
 ) {
-  const connection = yield* connections.findSystem("slack");
+  const connection = yield* connections.findSystem(system);
   const accountChanged = connection !== null && connection.account !== account;
   if (!accountChanged) return connection;
   return yield* connectionFailure(
-    "login Slack",
+    operation,
     connection.id,
     `Connection is established for "${connection.account}". Remove it before connecting to "${account}".`,
   );
 });
 
-const slackLoginGate = Semaphore.makeUnsafe(1);
+type BrowserLoginSystem = "slack" | "notion";
 
-const loginSlackUnlocked = Effect.fn("Daemon.LoginSlack.unlocked")(function* () {
+const connectBrowserGrant = Effect.fn("Daemon.connectBrowserGrant")(function* (
+  system: BrowserLoginSystem,
+  operation: string,
+  credential: StoredCredential,
+) {
   const connections = yield* ConnectionStore;
-  const credential = yield* (yield* SlackLogin).login;
-  const existing = yield* findSlackConnection(connections, credential.organization);
+  const existing = yield* findBrowserLoginConnection(connections, system, operation, credential.organization);
   const store = yield* CredentialStore;
   const withStoredCredential = store.withStoredCredential;
   if (!withStoredCredential) {
     return yield* connectionFailure(
-      "login Slack",
+      operation,
       existing?.id ?? null,
       "Credential store cannot stage a browser login",
     );
   }
   const establishment = {
-    system: "slack",
+    system,
     account: credential.organization,
     source: { _tag: "Stored" },
   } as const;
@@ -241,7 +249,7 @@ const loginSlackUnlocked = Effect.fn("Daemon.LoginSlack.unlocked")(function* () 
     Effect.mapError((error) =>
       error._tag === "CredentialError"
         ? new ConnectionFailure({
-            operation: "login Slack",
+            operation,
             connectionId: existing?.id ?? null,
             message: error.message,
           })
@@ -250,8 +258,27 @@ const loginSlackUnlocked = Effect.fn("Daemon.LoginSlack.unlocked")(function* () 
   );
 });
 
+const slackLoginGate = Semaphore.makeUnsafe(1);
+
+const loginSlackUnlocked = Effect.fn("Daemon.LoginSlack.unlocked")(function* () {
+  const credential = yield* (yield* SlackLogin).login;
+  return yield* connectBrowserGrant("slack", "login Slack", credential);
+});
+
 export const loginSlack = Effect.fn("Daemon.LoginSlack")(() =>
   slackLoginGate.withPermit(loginSlackUnlocked()),
+);
+
+const notionLoginGate = Semaphore.makeUnsafe(1);
+
+const loginNotionUnlocked = Effect.fn("Daemon.LoginNotion.unlocked")(function* () {
+  const grant = yield* (yield* NotionLogin).login;
+  const result = yield* connectBrowserGrant("notion", "login Notion", grant.credential);
+  return { ...result, person: grant.person } satisfies ConnectionLoginResult;
+});
+
+export const loginNotion = Effect.fn("Daemon.LoginNotion")(() =>
+  notionLoginGate.withPermit(loginNotionUnlocked()),
 );
 
 const boundWorkspaceId = (workspace: RegistryState["workspaces"][number], connectionId: ConnectionId) => {

@@ -33,6 +33,7 @@ import { layer as credentialsLayer } from "./credentials";
 import { granolaLoginLayer } from "./granola-login";
 import { layer as ledgerLayer } from "./ledger";
 import { loopbackServerLayer } from "./node-http";
+import { notionLoginLayer } from "./notion-login";
 import { defaultTelemetryStorePath } from "./paths";
 import { readPerformanceHealthSnapshot } from "./performance-health";
 import { contextFsLayer, gitLayer, worktreeManagerLayer } from "./platform";
@@ -359,6 +360,7 @@ export const serverLayer = (options: DaemonOptions) =>
         credentials: credentialsLayer(options.credentialsPath),
         granolaLogin: granolaLoginLayer(),
         slackLogin: slackLoginLayer(),
+        notionLogin: notionLoginLayer,
         contextAssembler: ContextAssembler.layer({
           homeDir,
           userAgentsDir,

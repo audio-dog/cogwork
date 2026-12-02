@@ -21,6 +21,7 @@ export { routedLayer as issueTrackerRoutedLayer } from "./issue-tracker-router";
 export * as Linear from "./linear";
 export * as McpSkill from "./mcp-skill";
 export * as ModelCatalog from "./model-catalog";
+export * as Notion from "./notion-login";
 export * as PerformanceHealth from "./performance-health-source";
 export * as PerformanceIssueFiler from "./performance-issue-filer";
 export * as PerformanceMetrics from "./performance-metrics";

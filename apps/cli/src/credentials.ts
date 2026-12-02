@@ -10,6 +10,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
 import { tokenRefresh as granolaTokenRefresh } from "./granola-login";
+import { tokenRefresh as notionTokenRefresh } from "./notion-login";
 import { tokenRefresh as slackTokenRefresh } from "./slack-login";
 
 const fileMode = 0o600;
@@ -204,6 +205,7 @@ export const layer = (filePath: string) =>
         ["linear", Linear.OAuth.makeTokenRefresh(client)],
         ["granola", yield* granolaTokenRefresh],
         ["slack", yield* slackTokenRefresh],
+        ["notion", yield* notionTokenRefresh],
       ]);
       return CredentialStore.make({
         stored,

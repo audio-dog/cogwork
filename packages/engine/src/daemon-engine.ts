@@ -80,6 +80,7 @@ export interface HostAdapters<E = never, R = never> {
   readonly toolGateServer: Layer.Layer<HttpServer.HttpServer, E | HttpServerError.ServeError, R>;
   readonly credentials: Layer.Layer<CredentialStore, E, HttpClient.HttpClient | R>;
   readonly granolaLogin?: Layer.Layer<never, E, R | SecureRandom.SecureRandom>;
+  readonly notionLogin?: Layer.Layer<never, E, R | SecureRandom.SecureRandom>;
   readonly slackLogin?: Layer.Layer<
     never,
     E,
@@ -279,6 +280,7 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
     linearClient,
     ...(adapters.granolaLogin ? [adapters.granolaLogin] : []),
     ...(adapters.slackLogin ? [adapters.slackLogin] : []),
+    ...(adapters.notionLogin ? [adapters.notionLogin] : []),
     daemonInfoLayer,
     issueTracker,
     adapters.performanceHealth,

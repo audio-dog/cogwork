@@ -37,37 +37,38 @@ const responseFailures = [
   {
     matches: (response: HttpClientResponse.HttpClientResponse) =>
       response.status === 401 || response.status === 403,
-    make: (response: HttpClientResponse.HttpClientResponse) =>
-      failure("auth", `Granola returned ${response.status}`),
+    make: (response: HttpClientResponse.HttpClientResponse, label: string) =>
+      failure("auth", `${label} returned ${response.status}`),
   },
   {
     matches: (response: HttpClientResponse.HttpClientResponse) => response.status === 429,
-    make: (response: HttpClientResponse.HttpClientResponse) =>
-      failure("rate-limited", "Granola rate limited the request", retryAfterMillis(response)),
+    make: (response: HttpClientResponse.HttpClientResponse, label: string) =>
+      failure("rate-limited", `${label} rate limited the request`, retryAfterMillis(response)),
   },
   {
     matches: (response: HttpClientResponse.HttpClientResponse) =>
       response.status < 200 || response.status >= 300,
-    make: (response: HttpClientResponse.HttpClientResponse) =>
-      failure("unavailable", `Granola returned ${response.status}`),
+    make: (response: HttpClientResponse.HttpClientResponse, label: string) =>
+      failure("unavailable", `${label} returned ${response.status}`),
   },
 ] satisfies ReadonlyArray<{
   readonly matches: (response: HttpClientResponse.HttpClientResponse) => boolean;
-  readonly make: (response: HttpClientResponse.HttpClientResponse) => GranolaHttpFailure;
+  readonly make: (response: HttpClientResponse.HttpClientResponse, label: string) => GranolaHttpFailure;
 }>;
 
 const readResponse = Effect.fn("GranolaHttp.readResponse")(function* (
   response: HttpClientResponse.HttpClientResponse,
+  label: string,
 ) {
   const responseFailure = responseFailures.find(({ matches }) => matches(response));
-  if (responseFailure) return yield* responseFailure.make(response);
-  return yield* readJsonEventStream(response, "Granola response", responseByteLimit).pipe(
+  if (responseFailure) return yield* responseFailure.make(response, label);
+  return yield* readJsonEventStream(response, `${label} response`, responseByteLimit).pipe(
     Effect.mapError((error) => failure("decode", error.message)),
   );
 });
 
-export const makeGranolaHttp = (client: HttpClient.HttpClient) => ({
-  execute: (credential: Credential, request: HttpClientRequest.HttpClientRequest) =>
+const makeMcpHttp = (client: HttpClient.HttpClient) => ({
+  execute: (credential: Credential, request: HttpClientRequest.HttpClientRequest, label: string) =>
     client
       .execute(
         request.pipe(
@@ -76,17 +77,25 @@ export const makeGranolaHttp = (client: HttpClient.HttpClient) => ({
         ),
       )
       .pipe(
-        Effect.mapError(() => failure("unavailable", "Granola could not be reached")),
-        Effect.flatMap(readResponse),
+        Effect.mapError(() => failure("unavailable", `${label} could not be reached`)),
+        Effect.flatMap((response) => readResponse(response, label)),
         Effect.timeoutOrElse({
           duration: requestDeadline,
-          orElse: () => failure("unavailable", `Granola did not respond within ${requestDeadline}`),
+          orElse: () => failure("unavailable", `${label} did not respond within ${requestDeadline}`),
         }),
       ),
 });
 
-export class GranolaHttp extends Context.Service<GranolaHttp, ReturnType<typeof makeGranolaHttp>>()(
-  "@cogwork/engine/granola-http/GranolaHttp",
+export const makeGranolaHttp = (client: HttpClient.HttpClient) => {
+  const mcp = makeMcpHttp(client);
+  return {
+    execute: (credential: Credential, request: HttpClientRequest.HttpClientRequest) =>
+      mcp.execute(credential, request, "Granola"),
+  };
+};
+
+export class McpHttp extends Context.Service<McpHttp, ReturnType<typeof makeMcpHttp>>()(
+  "@cogwork/engine/granola-http/McpHttp",
 ) {}
 
-export const layer = Layer.effect(GranolaHttp, Effect.map(HttpClient.HttpClient, makeGranolaHttp));
+export const layer = Layer.effect(McpHttp, Effect.map(HttpClient.HttpClient, makeMcpHttp));

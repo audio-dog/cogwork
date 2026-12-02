@@ -1,4 +1,11 @@
-import { type ConnectionEstablishment, ConnectionFailure, ConnectionSource } from "@cogwork/contracts";
+import {
+  type Connection,
+  type ConnectionEstablishment,
+  ConnectionFailure,
+  type ConnectionMutationResult,
+  type ConnectionPerson,
+  ConnectionSource,
+} from "@cogwork/contracts";
 import { Linear } from "@cogwork/engine";
 import * as Command from "effect/cli/Command";
 import * as Flag from "effect/cli/Flag";
@@ -79,26 +86,53 @@ const linearCommand = Command.make("linear", {
   credentials: credentialsFlag,
 }).pipe(Command.withHandler(runLogin));
 
-const runSlackLogin = Effect.fn("login.slack")((options: { readonly socket: string }) =>
-  Effect.gen(function* () {
-    const client = yield* DaemonClient;
-    const result = yield* client.LoginSlack();
-    const connection = result.overview.connections.find((item) => item.system === "slack")?.connection;
-    if (!connection) {
-      return yield* new ConnectionFailure({
-        operation: "login Slack",
-        connectionId: null,
-        message: "Slack login completed without a Connection",
-      });
-    }
-    yield* Console.log(`Logged in to Slack team "${connection.account}"; Connection established.`);
-  }).pipe(
-    Effect.provide(clientLayer(options.socket)),
-    Effect.tapError((error) => Console.error(error instanceof Error ? error.message : String(error))),
+const runDaemonLogin = <R extends ConnectionMutationResult, E>(
+  system: "slack" | "notion",
+  label: string,
+  login: (client: DaemonClient["Service"]) => Effect.Effect<R, E>,
+  report: (connection: Connection, result: R) => string,
+) =>
+  Effect.fn(`login.${system}`)((options: { readonly socket: string }) =>
+    Effect.gen(function* () {
+      const result = yield* login(yield* DaemonClient);
+      const connection = result.overview.connections.find((item) => item.system === system)?.connection;
+      if (!connection) {
+        return yield* new ConnectionFailure({
+          operation: `login ${label}`,
+          connectionId: null,
+          message: `${label} login completed without a Connection`,
+        });
+      }
+      yield* Console.log(report(connection, result));
+    }).pipe(
+      Effect.provide(clientLayer(options.socket)),
+      Effect.tapError((error) => Console.error(error instanceof Error ? error.message : String(error))),
+    ),
+  );
+
+const slackCommand = Command.make("slack", { socket: socketFlag }).pipe(
+  Command.withHandler(
+    runDaemonLogin(
+      "slack",
+      "Slack",
+      (client) => client.LoginSlack(),
+      (connection) => `Logged in to Slack team "${connection.account}"; Connection established.`,
+    ),
   ),
 );
 
-const slackCommand = Command.make("slack", { socket: socketFlag }).pipe(Command.withHandler(runSlackLogin));
+const personOf = ({ name, email }: ConnectionPerson) => (email ? `${name} <${email}>` : name);
+
+const notionCommand = Command.make("notion", { socket: socketFlag }).pipe(
+  Command.withHandler(
+    runDaemonLogin(
+      "notion",
+      "Notion",
+      (client) => client.LoginNotion(),
+      (connection, result) => `Connected ${connection.id} as ${personOf(result.person)}.`,
+    ),
+  ),
+);
 
 const providerFlag = Flag.String("provider").pipe(
   Flag.withDescription("Provider id to store a key for (anthropic, openai, google, openrouter)"),
@@ -128,5 +162,5 @@ const keyCommand = Command.make("key", {
 }).pipe(Command.withHandler(runKeyLogin));
 
 export const loginCommand = Command.make("login").pipe(
-  Command.withSubcommands([linearCommand, slackCommand, keyCommand]),
+  Command.withSubcommands([linearCommand, slackCommand, notionCommand, keyCommand]),
 );

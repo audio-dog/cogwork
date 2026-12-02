@@ -130,23 +130,21 @@ describe("Connection commands", () => {
     }),
   );
 
-  it.effect("routes Slack to browser sign-in", () =>
+  it.effect.each([
+    ["slack", "Slack Connections use browser sign-in; run cogwork login slack"],
+    ["notion", "Notion Connections use browser sign-in; run cogwork login notion"],
+  ] as const)("routes %s to browser sign-in", ([system, message]) =>
     Effect.gen(function* () {
       const result = yield* Effect.result(
         resolveConnectionSource(
           { env: Option.none(), githubCli: false, stored: false },
-          "slack",
+          system,
           Effect.succeed(ConnectionSource.cases.ApiKey.make({ key: Redacted.make("must-not-be-read") })),
         ),
       );
 
       assert.isTrue(Result.isFailure(result));
-      if (Result.isFailure(result)) {
-        assert.strictEqual(
-          result.failure.message,
-          "Slack Connections use browser sign-in; run cogwork login slack",
-        );
-      }
+      if (Result.isFailure(result)) assert.strictEqual(result.failure.message, message);
     }),
   );
 

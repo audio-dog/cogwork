@@ -113,6 +113,26 @@ describe("ConnectionVerifier", () => {
     }),
   );
 
+  it.effect("asks Notion to accept the credential with an MCP initialize", () =>
+    Effect.gen(function* () {
+      const verifier = yield* ConnectionVerifier;
+      const account = yield* verifier.verify("notion", apiKey("notion-access"));
+
+      assert.strictEqual(account, null);
+      assert.deepStrictEqual(yield* Ref.get(yield* FetchedUrls), ["https://mcp.notion.com/mcp"]);
+    }).pipe(Effect.provide(respondingWith(200))),
+  );
+
+  it.effect("reports a credential Notion refuses as an auth failure", () =>
+    Effect.gen(function* () {
+      const verifier = yield* ConnectionVerifier;
+      const error = yield* Effect.flip(verifier.verify("notion", apiKey("notion-revoked")));
+
+      assert.strictEqual(error.reason, "auth");
+      assert.strictEqual(error.message, "Notion returned 401");
+    }).pipe(Effect.provide(respondingWith(401))),
+  );
+
   it.effect("rejects a Granola JSON-RPC error returned with HTTP 200", () =>
     Effect.gen(function* () {
       const verifier = yield* ConnectionVerifier;

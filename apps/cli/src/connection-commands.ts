@@ -57,11 +57,17 @@ const apiKeyInputFailure = (message: string) =>
     message,
   });
 
-const slackBrowserLoginFailure = () =>
+const browserLoginLabels = { slack: "Slack", notion: "Notion" } as const;
+type BrowserLoginSystem = keyof typeof browserLoginLabels;
+
+const isBrowserLoginSystem = (system: ConnectionSystemType): system is BrowserLoginSystem =>
+  system in browserLoginLabels;
+
+const browserLoginFailure = (system: BrowserLoginSystem) =>
   new ConnectionFailure({
     operation: "parse Connection account",
     connectionId: null,
-    message: "Slack Connections use browser sign-in; run cogwork login slack",
+    message: `${browserLoginLabels[system]} Connections use browser sign-in; run cogwork login ${system}`,
   });
 
 export const formatConnectionMutation = (
@@ -80,7 +86,7 @@ export const resolveConnectionSource = Effect.fn("connection.source")(function* 
   system: ConnectionSystemType,
   readApiKey: Effect.Effect<ApiKeySource, ConnectionFailure>,
 ) {
-  if (system === "slack") return yield* slackBrowserLoginFailure();
+  if (isBrowserLoginSystem(system)) return yield* browserLoginFailure(system);
   const selected = [Option.isSome(options.env), options.githubCli, options.stored].filter(Boolean);
   if (selected.length > 1) {
     return yield* new ConnectionFailure({
@@ -146,7 +152,7 @@ export const establishmentOf = Effect.fn("connection.establishment")(function* (
   account: Option.Option<string>,
   source: ConnectionEstablishment["source"],
 ) {
-  if (system === "slack") return yield* slackBrowserLoginFailure();
+  if (isBrowserLoginSystem(system)) return yield* browserLoginFailure(system);
   if (system === "github" && Option.isSome(account)) {
     return yield* new ConnectionFailure({
       operation: "parse Connection account",
