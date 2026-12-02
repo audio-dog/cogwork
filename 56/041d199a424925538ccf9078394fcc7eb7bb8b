@@ -1,0 +1,19 @@
+packages/engine/src/workflow-run-admission.test.ts
+  s_0b201147249f10::t_efebd13bebe707 270,276-297
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "56041d199a424925538ccf9078394fcc7eb7bb8b",
+  "prompts": {},
+  "sessions": {
+    "s_0b201147249f10": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "ed0391eb-86d0-4198-9bec-b9d62c735484",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
