@@ -3,9 +3,11 @@ import * as Option from "effect/Option";
 
 import { type StackPullRequest, type StackSelection, selectStack } from "./stack-selection";
 
-type OpenPullRequest = StackPullRequest & { readonly draft: boolean };
-
-const pull = (number: number, headRef: string, fields: Partial<OpenPullRequest> = {}): OpenPullRequest => ({
+const pull = (
+  number: number,
+  headRef: string,
+  fields: Partial<StackPullRequest & { readonly draft: boolean }> = {},
+) => ({
   number,
   headRef,
   closingIssueNumbers: [],
@@ -20,7 +22,7 @@ const inStack = (number: number, position: number) => ({ stack: { number, positi
 interface StackCase {
   readonly name: string;
   readonly openBlockers: Option.Option<ReadonlyArray<string>>;
-  readonly pullRequests: ReadonlyArray<OpenPullRequest>;
+  readonly pullRequests: ReadonlyArray<StackPullRequest>;
   readonly linearHistory?: boolean;
   readonly expected: StackSelection;
 }

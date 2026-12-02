@@ -24,7 +24,7 @@ export interface StackPullRequest {
   readonly stack: { readonly number: number; readonly position: number } | null;
 }
 
-export interface StackSelectionInput {
+interface StackSelectionInput {
   readonly openBlockers: Option.Option<ReadonlyArray<string>>;
   readonly pullRequests: ReadonlyArray<StackPullRequest>;
   readonly baseBranch: string;
@@ -50,14 +50,14 @@ const pullRequestOf = (blocker: string, pullRequests: ReadonlyArray<StackPullReq
   pullRequests.find((pull) => pullClosesWorkItem(blocker, pull)) ??
   pullRequests.find((pull) => pullMatchesLinkKey(blocker, pull));
 
-const aboveInSameStack = (pull: StackPullRequest, top: StackPullRequest) =>
+const aboveInSameStack = (top: StackPullRequest, pull: StackPullRequest) =>
   pull.stack !== null &&
   top.stack !== null &&
   pull.stack.number === top.stack.number &&
   pull.stack.position > top.stack.position;
 
 const higherInStack = (top: StackPullRequest, pull: StackPullRequest) =>
-  aboveInSameStack(pull, top) ? pull : top;
+  aboveInSameStack(top, pull) ? pull : top;
 
 const topOf = (pull: StackPullRequest, pullRequests: ReadonlyArray<StackPullRequest>) =>
   pullRequests.reduce(higherInStack, pull);
