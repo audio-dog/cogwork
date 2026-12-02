@@ -1,0 +1,33 @@
+packages/engine/src/github/host.test.ts
+  s_7b840e199a6ea2::t_7820cb7a1f27ff 9,60-103,108-109,117,122,128,132-146,150,162-176,180-185,189-190,196,201,206,208,210-211,215-217,221-256
+packages/engine/src/github/markers.ts
+  s_6b6b540716a04d::t_1a62360127c53d 19
+packages/engine/src/github/performance-issue-filer.ts
+  s_6b6b540716a04d::t_51fb62ae287b3b 84-92
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_6b6b540716a04d::t_1e245154bcffb0 344-370,390
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "36b93e3a7dafe499ac4decec0293f4a442d716e1",
+  "prompts": {},
+  "sessions": {
+    "s_6b6b540716a04d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5cea6cd3e1f9dc1d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7b840e199a6ea2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aa9d60d1542b5239a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
