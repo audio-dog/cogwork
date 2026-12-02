@@ -1,0 +1,29 @@
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_2c70700b0bace3::t_86bcf37379b0e5 2,12,28,32-33,35-37,39-40,42,52-53,58,86,147,149-151,170,172,180-187,189-193,217,221-226,228-229,231-235,247-248,251,254,260,266,272,279,295,301,314,324,329-338,341-345,352
+packages/engine/src/github/trigger-source-polling.test.ts
+  s_3b3145d9b74491::t_f34e8c612cfb9b 2,8,13,21,25-26,31,58-70,72-73,76,91,97,110-111,113-124,126-127,130-131,135,143,152,157-165,167-183,187-188,191-196,205,208-210,218,232-235,240,244,250
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a5e93eee57897966460d243de1dabd52cc710aac",
+  "prompts": {},
+  "sessions": {
+    "s_2c70700b0bace3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d8cd19bc-f996-42cf-8d4e-d28731c644fb",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3b3145d9b74491": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ae58fd81aa7e8dbb7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
