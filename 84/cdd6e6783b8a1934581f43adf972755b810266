@@ -1,0 +1,43 @@
+packages/engine/plugins/bundles/notion/mcp/notion.json
+  s_c358c5c52373cc::t_7a250032cc473c 1-15
+packages/engine/src/notion-plugin-install.test.ts
+  s_c358c5c52373cc::t_189fab93e3adfc 1-106
+packages/engine/plugins/bundles/notion/plugin.json
+  s_deea6f0341a8e6::t_b70c356ff3f68c 1-15
+packages/engine/plugins/catalog.json
+  s_deea6f0341a8e6::t_68fcb5a360e955 26-31
+packages/engine/src/plugin.test.ts
+  s_6776463c3bc7c8::t_7b757061144770 266
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "84cdd6e6783b8a1934581f43adf972755b810266",
+  "prompts": {},
+  "sessions": {
+    "s_6776463c3bc7c8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a3999d0ed5591974d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c358c5c52373cc": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d8b89953-198e-4c1e-b78b-a98ea1507993",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_deea6f0341a8e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2237248d-cf03-4323-82cd-700d3eb53412",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
