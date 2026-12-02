@@ -66,10 +66,9 @@ describe("accepted Run Plan", () => {
   });
 
   it.layer(Layer.merge(layerMemory, LogProbe.captureLayer))((it) => {
-    it.effect("logs accepted, appended, and settled Run transitions once", () => {
-      const id = runId("logged-transitions");
-
-      return Effect.gen(function* () {
+    it.effect("logs accepted, appended, and settled Run transitions once", () =>
+      Effect.gen(function* () {
+        const id = runId("logged-transitions");
         const ledger = yield* RunLedger;
         const logs = yield* LogProbe;
         yield* recordLoggedTransitions(ledger, id).pipe(Effect.annotateLogs({ runId: id }));
@@ -99,8 +98,8 @@ describe("accepted Run Plan", () => {
             message: ["settled Run", { status: "interrupted" }],
           },
         ]);
-      });
-    });
+      }),
+    );
   });
 });
 

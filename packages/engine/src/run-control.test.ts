@@ -7,24 +7,27 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
-import * as MutableRef from "effect/MutableRef";
+import * as Ref from "effect/Ref";
 import * as Scope from "effect/Scope";
 
 import * as RunControl from "./run-control";
 
 const runId = (id: string) => RunId.make(id);
 
+const signalThenHold = (started: Deferred.Deferred<void>) =>
+  Effect.flatMap(Deferred.make<void>(), (held) =>
+    Effect.andThen(Deferred.succeed(started, undefined), Deferred.await(held)),
+  );
+
 describe("RunControl", () => {
   it.effect("forgets a registered fiber after ordinary completion without releasing its claim", () =>
     Effect.gen(function* () {
       const control = yield* RunControl.RunControl;
-      const released = MutableRef.make(false);
+      const released = yield* Ref.make(false);
 
-      yield* control.run(runId("run-1"), Effect.void, () =>
-        Effect.sync(() => MutableRef.set(released, true)),
-      );
+      yield* control.run(runId("run-1"), Effect.void, () => Ref.set(released, true));
 
-      assert.isFalse(MutableRef.get(released));
+      assert.isFalse(yield* Ref.get(released));
       assert.strictEqual((yield* control.cancel(runId("run-1")))._tag, "NotFound");
     }).pipe(Effect.provide(RunControl.layer), Effect.scoped),
   );
@@ -35,13 +38,9 @@ describe("RunControl", () => {
       const context = yield* Layer.buildWithScope(RunControl.layer, scope);
       const control = Context.get(context, RunControl.RunControl);
       const started = yield* Deferred.make<void>();
-      const released = MutableRef.make(false);
+      const released = yield* Ref.make(false);
       const fiber = yield* Effect.forkChild(
-        control.run(
-          runId("run-1"),
-          Deferred.succeed(started, undefined).pipe(Effect.andThen(Effect.never)),
-          () => Effect.sync(() => MutableRef.set(released, true)),
-        ),
+        control.run(runId("run-1"), signalThenHold(started), () => Ref.set(released, true)),
       );
       yield* Deferred.await(started);
 
@@ -49,7 +48,7 @@ describe("RunControl", () => {
 
       const exit = yield* Fiber.await(fiber);
       assert.isTrue(Exit.isFailure(exit) && Cause.hasInterrupts(exit.cause));
-      assert.isFalse(MutableRef.get(released));
+      assert.isFalse(yield* Ref.get(released));
     }),
   );
 
@@ -59,10 +58,8 @@ describe("RunControl", () => {
       const started = yield* Deferred.make<void>();
       const released = yield* Deferred.make<RunControl.ManualCancellation>();
       const fiber = yield* Effect.forkChild(
-        control.run(
-          runId("run-1"),
-          Deferred.succeed(started, undefined).pipe(Effect.andThen(Effect.never)),
-          (cancellation) => Deferred.succeed(released, cancellation),
+        control.run(runId("run-1"), signalThenHold(started), (cancellation) =>
+          Deferred.succeed(released, cancellation),
         ),
       );
       yield* Deferred.await(started);
@@ -84,19 +81,15 @@ describe("RunControl", () => {
     Effect.gen(function* () {
       const control = yield* RunControl.RunControl;
       const started = yield* Deferred.make<void>();
-      const released = MutableRef.make(false);
+      const released = yield* Ref.make(false);
       const caller = yield* Effect.forkChild(
-        control.run(
-          runId("run-1"),
-          Deferred.succeed(started, undefined).pipe(Effect.andThen(Effect.never)),
-          () => Effect.sync(() => MutableRef.set(released, true)),
-        ),
+        control.run(runId("run-1"), signalThenHold(started), () => Ref.set(released, true)),
       );
       yield* Deferred.await(started);
 
       yield* Fiber.interrupt(caller);
 
-      assert.isFalse(MutableRef.get(released));
+      assert.isFalse(yield* Ref.get(released));
       assert.strictEqual((yield* control.cancel(runId("run-1")))._tag, "NotFound");
     }).pipe(Effect.provide(RunControl.layer), Effect.scoped),
   );
@@ -110,10 +103,7 @@ describe("RunControl", () => {
       const first = yield* Effect.forkChild(
         control.run(
           runId("run-1"),
-          Deferred.succeed(firstStarted, undefined).pipe(
-            Effect.andThen(Effect.never),
-            Effect.ensuring(Deferred.await(finishFirstTeardown)),
-          ),
+          signalThenHold(firstStarted).pipe(Effect.ensuring(Deferred.await(finishFirstTeardown))),
         ),
       );
       yield* Deferred.await(firstStarted);
@@ -123,10 +113,8 @@ describe("RunControl", () => {
 
       const replacementStarted = yield* Deferred.make<void>();
       const replacement = yield* Effect.forkChild(
-        control.run(
-          runId("run-1"),
-          Deferred.succeed(replacementStarted, undefined).pipe(Effect.andThen(Effect.never)),
-          () => Deferred.succeed(replacementCancelled, undefined),
+        control.run(runId("run-1"), signalThenHold(replacementStarted), () =>
+          Deferred.succeed(replacementCancelled, undefined),
         ),
       );
       yield* Deferred.await(replacementStarted);
