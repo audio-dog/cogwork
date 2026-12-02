@@ -22,13 +22,14 @@ const namespaceOf = (entry: WorkflowCatalogEntry) => entry.key.split(".", 1)[0] 
 export const mergeOptions = (listed: ReadonlyArray<ReadonlyArray<WorkflowOption>>) => [
   ...listed
     .flat()
-    .reduce((byValue, option) => {
-      const current = byValue.get(option.value);
-      return byValue.set(option.value, {
-        ...option,
-        listedIn: [...new Set([...(current?.listedIn ?? []), ...option.listedIn])],
-      });
-    }, new Map<string, WorkflowOption>())
+    .reduce(
+      (byValue, option) =>
+        byValue.set(option.value, {
+          ...option,
+          listedIn: [...new Set([...(byValue.get(option.value)?.listedIn ?? []), ...option.listedIn])],
+        }),
+      new Map<string, WorkflowOption>(),
+    )
     .values(),
 ];
 

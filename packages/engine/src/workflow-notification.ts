@@ -50,15 +50,29 @@ const notificationsIn = (recorder: Effect.Success<typeof RunRecorder>, run: RunR
     Stream.runCollect,
     Effect.map((activities) =>
       activities.reduce<ReadonlyMap<WorkflowNotificationId, WorkflowNotification>>(
-        (notifications, { event }) => {
-          if (event.type !== "CUSTOM") return notifications;
-          const reducer = eventReducers.find(({ name }) => name === event.name);
-          return reducer?.reduce(notifications, event) ?? notifications;
-        },
+        (notifications, { event }) =>
+          event.type === "CUSTOM"
+            ? (eventReducers.find(({ name }) => name === event.name)?.reduce(notifications, event) ??
+              notifications)
+            : notifications,
         new Map(),
       ),
     ),
   );
+
+const ownedNotificationsIn = (recorder: Effect.Success<typeof RunRecorder>, run: RunRecord) =>
+  notificationsIn(recorder, run).pipe(Effect.map((notifications) => ({ run, notifications })));
+
+const recordDismissal = (
+  recorder: Effect.Success<typeof RunRecorder>,
+  owner: { readonly run: RunRecord } | undefined,
+  id: WorkflowNotificationId,
+) =>
+  owner
+    ? recorder
+        .record(owner.run, { type: "CUSTOM", name: dismissedEventName, value: { id } })
+        .pipe(Effect.asVoid)
+    : Effect.void;
 
 export interface WorkflowNotificationsService {
   readonly write: (run: RunRecord, notification: WorkflowNotification) => Effect.Effect<void, RunLedgerError>;
@@ -81,24 +95,15 @@ export const make = Effect.gen(function* () {
     dismiss: (id) =>
       ledger.listRuns(Number.MAX_SAFE_INTEGER).pipe(
         Effect.flatMap((runs) =>
-          Effect.forEach(
-            runs,
-            (run) =>
-              notificationsIn(recorder, run).pipe(Effect.map((notifications) => ({ run, notifications }))),
-            { concurrency: 1 },
+          Effect.forEach(runs, (run) => ownedNotificationsIn(recorder, run), { concurrency: 1 }),
+        ),
+        Effect.flatMap((owned) =>
+          recordDismissal(
+            recorder,
+            owned.find(({ notifications }) => notifications.has(id)),
+            id,
           ),
         ),
-        Effect.flatMap((active) => {
-          const owner = active.find(({ notifications }) => notifications.has(id));
-          if (!owner) return Effect.void;
-          return recorder
-            .record(owner.run, {
-              type: "CUSTOM",
-              name: dismissedEventName,
-              value: { id },
-            })
-            .pipe(Effect.asVoid);
-        }),
       ),
   } satisfies WorkflowNotificationsService;
 });

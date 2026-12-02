@@ -139,16 +139,24 @@ const browserOverlay = (workspace: string): ContributionSettingRow => ({
   enabled: true,
 });
 
+const pictureWith = (settings: ReadonlyArray<ContributionSettingRow>) => ({
+  ...defaultControlStore,
+  contributionSettings: settings,
+});
+
 const readinessLayer = (input: {
   readonly settings: ReadonlyArray<ContributionSettingRow>;
   readonly connections: Ref.Ref<ConnectionOverview>;
   readonly plugins: Ref.Ref<ReadonlyArray<PluginContribution>>;
 }) => {
-  const picture = { ...defaultControlStore, contributionSettings: input.settings };
   return machineReadinessLayer.pipe(
     Layer.provide(
       Layer.mergeAll(
-        Layer.mock(ControlStore, { health: "available", seed: picture, picture: Effect.succeed(picture) }),
+        Layer.mock(ControlStore, {
+          health: "available",
+          seed: pictureWith(input.settings),
+          picture: Effect.succeed(pictureWith(input.settings)),
+        }),
         Layer.mock(ConnectionStore, { overview: Ref.get(input.connections) }),
         Layer.succeed(WorkspaceRegistry, readOnlyRegistry({ workspaces: [workspace], failures: [] })),
         Layer.mock(HarnessReadinessCache, {
@@ -160,14 +168,15 @@ const readinessLayer = (input: {
   );
 };
 
+const readinessSource = (input: Parameters<typeof readinessLayer>[0]) =>
+  MachineReadinessSource.pipe(Effect.provide(readinessLayer(input)));
+
 const readyNeedsWith = Effect.fn("MachineReadinessTest.readyNeedsWith")(function* (
   settings: ReadonlyArray<ContributionSettingRow>,
 ) {
   const connections = yield* Ref.make(yield* connectionsWith("NotReady"));
   const plugins = yield* Ref.make<ReadonlyArray<PluginContribution>>(yield* pluginContributions());
-  const source = yield* MachineReadinessSource.pipe(
-    Effect.provide(readinessLayer({ settings, connections, plugins })),
-  );
+  const source = yield* readinessSource({ settings, connections, plugins });
   return (yield* source.current).readyNeeds;
 });
 
@@ -197,9 +206,7 @@ describe("MachineReadinessSource", () => {
     Effect.gen(function* () {
       const connections = yield* Ref.make(yield* connectionsWith("NotReady"));
       const plugins = yield* Ref.make<ReadonlyArray<PluginContribution>>(yield* pluginContributions());
-      const source = yield* MachineReadinessSource.pipe(
-        Effect.provide(readinessLayer({ settings: [], connections, plugins })),
-      );
+      const source = yield* readinessSource({ settings: [], connections, plugins });
       const before = (yield* source.current).readyNeeds;
       yield* Ref.set(plugins, [yield* linearServer(true)]);
       yield* Ref.set(connections, yield* connectionsWith("Ready"));

@@ -11,6 +11,7 @@ import {
   WorkItemRef,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import { type SlackPostReceipt, SlackWriteError, slackActionRows } from "./slack-write";
@@ -61,9 +62,10 @@ const slackInvalidTarget = (step: WorkflowActionPlanStep) =>
   });
 
 const requireSlackMessage = (step: WorkflowActionPlanStep) =>
-  WorkflowActionTarget.guards.SlackMessage(step.target)
-    ? Effect.succeed(step.target)
-    : Effect.fail(slackInvalidTarget(step));
+  Option.liftPredicate(step.target, WorkflowActionTarget.guards.SlackMessage).pipe(
+    Effect.fromOption,
+    Effect.mapError(() => slackInvalidTarget(step)),
+  );
 
 const requireSlackWriteKey = (step: WorkflowActionPlanStep) =>
   Schema.decodeEffect(SlackWriteKey)(step.writeKey).pipe(Effect.mapError(() => slackInvalidTarget(step)));
@@ -104,14 +106,12 @@ const addReaction = Effect.fn("WorkflowActionPlan.addSlackReaction")(function* (
   const target = yield* requireSlackMessage(context.step);
   const emoji = parameterValues(context.step.parameters, "emoji").at(0);
   if (!emoji) return yield* slackInvalidTarget(context.step);
-  yield* context.slack.addReaction(target, emoji);
-  return null;
+  return yield* context.slack.addReaction(target, emoji).pipe(Effect.as(null));
 });
 
 const draftReply = Effect.fn("WorkflowActionPlan.draftSlackReply")(function* (context: ActionContext) {
   const target = yield* requireSlackMessage(context.step);
-  yield* context.slack.draftReply(target, stringInput(context.step, "reply"));
-  return null;
+  return yield* context.slack.draftReply(target, stringInput(context.step, "reply")).pipe(Effect.as(null));
 });
 
 const slackEntry = (

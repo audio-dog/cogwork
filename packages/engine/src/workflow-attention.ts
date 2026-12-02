@@ -3,16 +3,21 @@ import {
   type Lineage,
   ParkReason,
   RunId,
+  type WorkflowActionPlan,
   WorkflowAttention as WorkflowAttentionSchema,
+  type WorkflowId,
+  type WorkflowList,
   type WorkflowParkCommand,
   WorkflowTouchpointFailure,
 } from "@cogwork/contracts";
+import * as Arr from "effect/Array";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 
-import { Coordination } from "./coordination";
+import { Coordination, type CoordinationView } from "./coordination";
 import { RunLedger } from "./run-ledger";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
@@ -88,6 +93,75 @@ const parkedAdmissions = (admissions: ReadonlyArray<TriggerAdmission>) =>
         ) === index,
     );
 
+interface ParkSources {
+  readonly admissions: ReadonlyArray<TriggerAdmission>;
+  readonly plans: ReadonlyArray<WorkflowActionPlan>;
+  readonly records: ReadonlyMap<string, WorkflowList["workflows"][number]>;
+}
+
+const latestPlanOf = (plans: ReadonlyArray<WorkflowActionPlan>, item: string, workflow: string) =>
+  plans
+    .filter((candidate) => candidate.item === item && candidate.workflow === workflow)
+    .toSorted((left, right) => right.createdAtMillis - left.createdAtMillis)
+    .at(0);
+
+const parkOf = (admission: TriggerAdmission, view: CoordinationView, sources: ParkSources) => {
+  const operation = {
+    workflow: admission.subscription.workflow,
+    operation: admission.subscription.operation,
+  };
+  const gate = view.gate(operation, admission.event.revision);
+  if (!Predicate.isTagged(gate, "Parked")) return Option.none();
+  const item = keyOf(admission.event.key);
+  const plan = latestPlanOf(sources.plans, item, operation.workflow);
+  const changedSinceParked = sources.admissions.some(
+    (candidate) =>
+      keyOf(candidate.event.key) === item && candidate.event.revision !== admission.event.revision,
+  );
+  const record = sources.records.get(operation.workflow);
+  return Option.some({
+    item: admission.event.key,
+    workflow: admission.subscription.workflow,
+    publishedRevision: record?.publishedRevision ?? 0,
+    operation: admission.subscription.operation,
+    lineage: admission.lineage,
+    summary: plan?.summary ?? parkSummary(gate.reason),
+    changedSinceParked,
+    commands: parkCommandsByReason[gate.reason._tag],
+    reason: gate.reason,
+    attempt: plan?.attempt ?? null,
+    parkedAtMillis: view.park?.atMillis ?? plan?.createdAtMillis ?? admission.event.atMillis,
+    plan: plan ?? null,
+  });
+};
+
+const skippedEventsOf = (admission: TriggerAdmission, workflow: string) => {
+  const reason = skipReasonOf(admission.event);
+  return admission.subscription.workflow === workflow && reason !== null
+    ? [{ summary: admission.event.entry, reason, atMillis: admission.event.atMillis }]
+    : [];
+};
+
+const skippedOf = (
+  workflow: WorkflowId,
+  plans: ReadonlyArray<WorkflowActionPlan>,
+  processed: ReadonlyArray<TriggerAdmission>,
+) => ({
+  workflow,
+  steps: plans
+    .filter((plan) => plan.workflow === workflow)
+    .flatMap(({ steps, createdAtMillis }) =>
+      steps
+        .filter(({ target }) => Predicate.isTagged(target, "NoWorkspace"))
+        .map(({ entry }) => ({
+          summary: entry,
+          reason: "No Workspace was recognized",
+          atMillis: createdAtMillis,
+        })),
+    ),
+  events: processed.flatMap((admission) => skippedEventsOf(admission, workflow)),
+});
+
 export const make = Effect.gen(function* () {
   const coordination = yield* Coordination;
   const observationStore = yield* TriggerObservationStore;
@@ -106,87 +180,47 @@ export const make = Effect.gen(function* () {
       );
   };
 
+  const parkedRead = (admission: TriggerAdmission, sources: ParkSources) =>
+    coordination.read(admission.event.key).pipe(Effect.map((view) => parkOf(admission, view, sources)));
+
+  const attentionOf = (
+    admissions: ReadonlyArray<TriggerAdmission>,
+    processed: ReadonlyArray<TriggerAdmission>,
+    plans: ReadonlyArray<WorkflowActionPlan>,
+    listed: WorkflowList,
+  ) => {
+    const sources = {
+      admissions,
+      plans,
+      records: new Map(listed.workflows.map((record) => [record.id, record])),
+    };
+    return Effect.forEach(parkedAdmissions(admissions), (admission) => parkedRead(admission, sources), {
+      concurrency: 1,
+    }).pipe(
+      Effect.flatMap((parked) =>
+        Effect.forEach(
+          Arr.getSomes(parked),
+          (park) => Effect.map(parentRunOf(park.lineage), (parentRun) => ({ ...park, parentRun })),
+          { concurrency: 1 },
+        ),
+      ),
+      Effect.map((parks) =>
+        WorkflowAttentionSchema.make({
+          parks,
+          skipped: listed.workflows.map(({ id }) => skippedOf(id, plans, processed)),
+        }),
+      ),
+    );
+  };
+
   return {
     list: Effect.all(
       [observationStore.admissions, observationStore.processed, actionPlans.list, workflows.list],
       { concurrency: 1 },
     ).pipe(
-      Effect.flatMap(([admissions, processed, plans, listed]) => {
-        const records = new Map(listed.workflows.map((record) => [record.id, record]));
-        return Effect.forEach(
-          parkedAdmissions(admissions),
-          (admission) =>
-            coordination.read(admission.event.key).pipe(
-              Effect.map((view) => {
-                const operation = {
-                  workflow: admission.subscription.workflow,
-                  operation: admission.subscription.operation,
-                };
-                const gate = view.gate(operation, admission.event.revision);
-                if (!Predicate.isTagged(gate, "Parked")) return null;
-                const item = keyOf(admission.event.key);
-                const plan = plans
-                  .filter((candidate) => candidate.item === item && candidate.workflow === operation.workflow)
-                  .toSorted((left, right) => right.createdAtMillis - left.createdAtMillis)
-                  .at(0);
-                const changedSinceParked = admissions.some(
-                  (candidate) =>
-                    keyOf(candidate.event.key) === item &&
-                    candidate.event.revision !== admission.event.revision,
-                );
-                const record = records.get(operation.workflow);
-                return {
-                  item: admission.event.key,
-                  workflow: admission.subscription.workflow,
-                  publishedRevision: record?.publishedRevision ?? 0,
-                  operation: admission.subscription.operation,
-                  lineage: admission.lineage,
-                  summary: plan?.summary ?? parkSummary(gate.reason),
-                  changedSinceParked,
-                  commands: parkCommandsByReason[gate.reason._tag],
-                  reason: gate.reason,
-                  attempt: plan?.attempt ?? null,
-                  parkedAtMillis: view.park?.atMillis ?? plan?.createdAtMillis ?? admission.event.atMillis,
-                  plan: plan ?? null,
-                };
-              }),
-            ),
-          { concurrency: 1 },
-        ).pipe(
-          Effect.flatMap((parks) =>
-            Effect.forEach(
-              parks.filter((park) => park !== null),
-              (park) => Effect.map(parentRunOf(park.lineage), (parentRun) => ({ ...park, parentRun })),
-              { concurrency: 1 },
-            ),
-          ),
-          Effect.map((parks) =>
-            WorkflowAttentionSchema.make({
-              parks,
-              skipped: listed.workflows.map(({ id }) => ({
-                workflow: id,
-                steps: plans
-                  .filter(({ workflow }) => workflow === id)
-                  .flatMap(({ steps, createdAtMillis }) =>
-                    steps
-                      .filter(({ target }) => Predicate.isTagged(target, "NoWorkspace"))
-                      .map(({ entry }) => ({
-                        summary: entry,
-                        reason: "No Workspace was recognized",
-                        atMillis: createdAtMillis,
-                      })),
-                  ),
-                events: processed.flatMap((admission) => {
-                  const reason = skipReasonOf(admission.event);
-                  return admission.subscription.workflow === id && reason !== null
-                    ? [{ summary: admission.event.entry, reason, atMillis: admission.event.atMillis }]
-                    : [];
-                }),
-              })),
-            }),
-          ),
-        );
-      }),
+      Effect.flatMap(([admissions, processed, plans, listed]) =>
+        attentionOf(admissions, processed, plans, listed),
+      ),
       Effect.mapError(
         (error) =>
           new WorkflowTouchpointFailure({
