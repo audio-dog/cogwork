@@ -1,0 +1,41 @@
+configs/lint/areas/e-42.ts
+  s_db5ee622f61915::t_f18e8f6052500e 3-4,6-13
+packages/engine/src/tools/file-diff-fixtures.ts
+  s_f16f0d8468fa38::t_00049144f4f082 47-48,50,54-56,58,71-77,109-110,112,125-126,131,170-177,233,255-258,261-263
+packages/engine/src/tools/owned-tools.test.ts
+  s_60dcd6144c97f7::t_20d15b22155940 17-25,37,39-45,52-61,65,262,295,297,306,309-312,341
+packages/engine/src/tools/sandbox.test.ts
+  s_60dcd6144c97f7::t_d4945dcc761095 14-29,32,62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2180d90bc4b4fc98d6bd51b82e5ea9dc220dcc94",
+  "prompts": {},
+  "sessions": {
+    "s_60dcd6144c97f7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5380c13d149ec4ab",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_db5ee622f61915": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0ee98b74-14a5-487b-bf7c-0d76a3a1a690",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f16f0d8468fa38": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "093f5f84-58e1-46a5-ad7d-52d5bdd7ba76",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
