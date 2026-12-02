@@ -1,0 +1,23 @@
+apps/desktop/src/renderer/src/features/workflow-daemon-provider.test.tsx
+  s_801b92f01f85cc::t_08cd08435cd780 14,136,139-152,154-169
+apps/desktop/src/renderer/src/features/workflow-session.test.tsx
+  s_801b92f01f85cc::t_8917f03eff0bad 4,38,70,94,120,158,173,189,219
+apps/desktop/src/renderer/src/features/workflow-session.tsx
+  s_801b92f01f85cc::t_0c532f265deb7b 136-143,145-157,161,180,182-189,191,194
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2e39b8c3b4b23ebf42cc3be52a168b1bbab02de8",
+  "prompts": {},
+  "sessions": {
+    "s_801b92f01f85cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "761f83b0-ad27-4738-abac-7a5cc049bd57",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
