@@ -75,7 +75,7 @@ export const processHandle = (
     kill: () => Effect.void,
     getInputFd: () => Sink.drain,
     getOutputFd: () => Stream.empty,
-    unref: Effect.sync(() => Effect.void),
+    unref: Effect.as(Effect.void, Effect.void),
   });
 
 const commandText = (command: ChildProcess.Command) => {
@@ -147,9 +147,7 @@ export class GitLogProbe extends Context.Service<GitLogProbe, Ref.Ref<ReadonlyAr
 const recordCommand = (commands: Ref.Ref<ReadonlyArray<string>>, text: string) =>
   Ref.update(commands, (current) => [...current, text]).pipe(Effect.as(text));
 
-export const recordedSpawnerLayer = (
-  handleFor: (command: string) => ChildProcessSpawner.ChildProcessHandle,
-) =>
+const recordedSpawnerLayer = (handleFor: (command: string) => ChildProcessSpawner.ChildProcessHandle) =>
   Layer.effect(
     ChildProcessSpawner.ChildProcessSpawner,
     Effect.map(GitCommands, (commands) =>
@@ -164,12 +162,14 @@ export const recordedGitLayer = (handleFor: (command: string) => ChildProcessSpa
     Layer.provideMerge(Layer.mergeAll(recordedSpawnerLayer(handleFor), FileSystem.layerNoop({}), Path.layer)),
   );
 
-const interruptedExitCode = (text: string) =>
-  text.endsWith(" --abort")
-    ? Effect.succeed(ChildProcessSpawner.ExitCode(0))
-    : Effect.sleep("1 hour").pipe(Effect.as(ChildProcessSpawner.ExitCode(0)));
-
-export const interruptedGitLayer = () => recordedGitLayer((text) => processHandle(interruptedExitCode(text)));
+export const interruptedGitLayer = () =>
+  recordedGitLayer((text) =>
+    processHandle(
+      text.endsWith(" --abort")
+        ? Effect.succeed(ChildProcessSpawner.ExitCode(0))
+        : Effect.sleep("1 hour").pipe(Effect.as(ChildProcessSpawner.ExitCode(0))),
+    ),
+  );
 
 export const hangingWorktreeFsLayer = worktreeFsLayer.pipe(
   Layer.provide(Layer.mergeAll(hangingSpawnerLayer, FileSystem.layerNoop({}), Path.layer)),

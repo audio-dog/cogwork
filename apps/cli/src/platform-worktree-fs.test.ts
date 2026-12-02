@@ -25,43 +25,6 @@ import {
   worktreeFsTestLayer,
 } from "./platform-fixtures";
 
-const statDeniedWorktreeFsLayer: Layer.Layer<WorktreeFs.WorktreeFs> = worktreeFsLayer.pipe(
-  Layer.provide(
-    Layer.mergeAll(
-      hangingSpawnerLayer,
-      FileSystem.layerNoop({ stat: (target) => Effect.fail(denied("stat", target)) }),
-      Path.layer,
-    ),
-  ),
-);
-
-const readDeniedContextFsLayer: Layer.Layer<ContextFs.ContextFs> = contextFsLayer.pipe(
-  Layer.provide(
-    Layer.mergeAll(
-      FileSystem.layerNoop({ readFileString: (target) => Effect.fail(denied("readFileString", target)) }),
-      Path.layer,
-    ),
-  ),
-);
-
-const existsDeniedGitLayer: Layer.Layer<Git.Git> = gitLayer.pipe(
-  Layer.provide(
-    Layer.mergeAll(
-      Layer.succeed(
-        ChildProcessSpawner.ChildProcessSpawner,
-        ChildProcessSpawner.make(() => Effect.succeed(exitedProcess(0, ".git/MERGE_HEAD\n"))),
-      ),
-      FileSystem.layerNoop({ exists: (target) => Effect.fail(denied("exists", target)) }),
-      Path.layer,
-    ),
-  ),
-);
-
-const stalePorcelain = [
-  "worktree /repo\0branch refs/heads/main",
-  "worktree /repo.worktrees/277-stale\0branch refs/heads/277-stale\0prunable stale",
-].join("\0\0");
-
 describe("worktree setup commands", () => {
   it.layer(setupEnvironmentLayer)((it) => {
     it.effect("spawns the command with the host environment unchanged", () =>
@@ -173,6 +136,38 @@ describe("worktree debris removal", () => {
 });
 
 describe("platform read failures", () => {
+  const statDeniedWorktreeFsLayer: Layer.Layer<WorktreeFs.WorktreeFs> = worktreeFsLayer.pipe(
+    Layer.provide(
+      Layer.mergeAll(
+        hangingSpawnerLayer,
+        FileSystem.layerNoop({ stat: (target) => Effect.fail(denied("stat", target)) }),
+        Path.layer,
+      ),
+    ),
+  );
+
+  const readDeniedContextFsLayer: Layer.Layer<ContextFs.ContextFs> = contextFsLayer.pipe(
+    Layer.provide(
+      Layer.mergeAll(
+        FileSystem.layerNoop({ readFileString: (target) => Effect.fail(denied("readFileString", target)) }),
+        Path.layer,
+      ),
+    ),
+  );
+
+  const existsDeniedGitLayer: Layer.Layer<Git.Git> = gitLayer.pipe(
+    Layer.provide(
+      Layer.mergeAll(
+        Layer.succeed(
+          ChildProcessSpawner.ChildProcessSpawner,
+          ChildProcessSpawner.make(() => Effect.succeed(exitedProcess(0, ".git/MERGE_HEAD\n"))),
+        ),
+        FileSystem.layerNoop({ exists: (target) => Effect.fail(denied("exists", target)) }),
+        Path.layer,
+      ),
+    ),
+  );
+
   it.effect("keeps a stat permission failure typed", () =>
     Effect.gen(function* () {
       const fs = yield* WorktreeFs.WorktreeFs;
@@ -205,6 +200,11 @@ describe("platform read failures", () => {
 });
 
 describe("worktree porcelain", () => {
+  const stalePorcelain = [
+    "worktree /repo\0branch refs/heads/main",
+    "worktree /repo.worktrees/277-stale\0branch refs/heads/277-stale\0prunable stale",
+  ].join("\0\0");
+
   it.effect("does not report entries marked prunable", () =>
     Effect.gen(function* () {
       const git = yield* Git.Git;
