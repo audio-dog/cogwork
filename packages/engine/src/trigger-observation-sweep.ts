@@ -1,9 +1,7 @@
 import { keyOf, type WorkflowDocument } from "@cogwork/contracts";
-import * as Arr from "effect/Array";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import * as Option from "effect/Option";
 
 import { sweepKey } from "./clock-source";
 import { Coordination, type CoordinationView } from "./coordination";
@@ -64,21 +62,23 @@ const workflowCandidateOf = (
   view: CoordinationView,
   state: string,
   sweptAt: ReadonlyMap<string, number>,
-): Option.Option<SweepCandidate> =>
+): ReadonlyArray<SweepCandidate> =>
   state === "parked" && view.park !== null
-    ? Option.some({
-        key: admission.event.key,
-        workspace: admission.event.workspace,
-        subject: admission.event.subject,
-        lastTouchedAtMillis: Math.max(
-          admission.event.atMillis,
-          view.park.atMillis,
-          sweptAt.get(keyOf(admission.event.key)) ?? 0,
-        ),
-        loadWorkContext: Effect.sync(() => admission.event.workContext),
-        pullRequest: admission.event.pullRequest,
-      })
-    : Option.none();
+    ? [
+        {
+          key: admission.event.key,
+          workspace: admission.event.workspace,
+          subject: admission.event.subject,
+          lastTouchedAtMillis: Math.max(
+            admission.event.atMillis,
+            view.park.atMillis,
+            sweptAt.get(keyOf(admission.event.key)) ?? 0,
+          ),
+          loadWorkContext: Effect.sync(() => admission.event.workContext),
+          pullRequest: admission.event.pullRequest,
+        },
+      ]
+    : [];
 
 export class SweepReadPort extends Context.Service<SweepReadPort, TriggerReadPort>()(
   "@cogwork/engine/trigger-observation-sweep/SweepReadPort",
@@ -187,7 +187,7 @@ export const make = Effect.gen(function* () {
           workflowCandidateOf(admission, view, state, sweptAt),
         ),
       { concurrency: 1 },
-    ).pipe(Effect.map(Arr.getSomes));
+    ).pipe(Effect.map((candidates) => candidates.flat()));
   });
 
   const sweep = Effect.fn("TriggerObservation.sweep")(function* (

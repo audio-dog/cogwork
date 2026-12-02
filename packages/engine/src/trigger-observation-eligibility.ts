@@ -222,11 +222,10 @@ const waitingItemOf = (admission: TriggerAdmission, reason: string) => {
 const queueOf = (verdicts: ReadonlyArray<Verdict>, rejected: ReadonlyMap<string, string>) => {
   const ready = readyOf(verdicts);
   const reasonOf = (admission: TriggerAdmission) => rejected.get(admissionKey(admission));
-  const heldOf = (admission: TriggerAdmission) =>
-    Option.match(Option.fromUndefinedOr(reasonOf(admission)), {
-      onNone: () => [],
-      onSome: (reason) => [waitingItemOf(admission, reason)],
-    });
+  const heldOf = (admission: TriggerAdmission) => {
+    const reason = reasonOf(admission);
+    return reason === undefined ? [] : [waitingItemOf(admission, reason)];
+  };
   return {
     queued: ready.filter((admission) => reasonOf(admission) === undefined).map(queuedItemOf),
     waiting: [

@@ -176,6 +176,10 @@ export const step = (position: number, entry: string, comment = "") =>
 
 export const sourceWorkspace: RegisteredWorkspace = { ...workspace, repository: "owner/repo" };
 const githubSourceControl = SourceControlType.make("github");
+export const sourceRegistryLayer = Layer.succeed(
+  WorkspaceRegistry,
+  readOnlyRegistry({ ...emptyRegistry, workspaces: [sourceWorkspace] }),
+);
 export const pullRequest = {
   number: 820,
   url: "https://github.com/owner/repo/pull/820",
@@ -462,7 +466,10 @@ interface PullRequestWriteOptions<E> {
   readonly branchAhead?: boolean;
 }
 
-export const pullRequestWrites = <E = never>({ artifacts, branchAhead }: PullRequestWriteOptions<E> = {}) =>
+export const pullRequestWrites = <E = never>({
+  artifacts,
+  branchAhead = true,
+}: PullRequestWriteOptions<E> = {}) =>
   Layer.mergeAll(
     Layer.effect(
       SourceControlProvider,
@@ -477,8 +484,8 @@ export const pullRequestWrites = <E = never>({ artifacts, branchAhead }: PullReq
           Effect.succeed(pullRequestUpdate(resolved, origin)),
       })),
     ),
-    Layer.mock(WorktreeManager, { pushBranchIfAhead: () => Effect.succeed(branchAhead ?? true) }),
-    Layer.succeed(WorkspaceRegistry, readOnlyRegistry({ ...emptyRegistry, workspaces: [sourceWorkspace] })),
+    Layer.mock(WorktreeManager, { pushBranchIfAhead: () => Effect.sync(() => branchAhead) }),
+    sourceRegistryLayer,
   ).pipe(Layer.provideMerge(requirementsWith(artifacts ?? workflowArtifactStoreLayer)));
 
 export const failingArtifacts = Layer.mock(WorkflowArtifactStore, {

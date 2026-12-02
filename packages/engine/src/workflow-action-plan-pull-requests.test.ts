@@ -17,8 +17,6 @@ import * as Struct from "effect/Struct";
 
 import { GitError } from "./git";
 import { githubSourceControlActionEntries } from "./github/provider";
-import { emptyRegistry } from "./projector";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { RunLedger } from "./run-ledger";
 import { emptyService as emptySourceControl, SourceControlProvider } from "./source-control";
 import { temporaryControlStoreLayer } from "./testing/temporary-control-store";
@@ -45,6 +43,7 @@ import {
   pullRequestWrites,
   ref,
   requirements,
+  sourceRegistryLayer,
   sourceStep,
   sourceWorkspace,
   workflow,
@@ -55,11 +54,6 @@ import {
   controlStoreLayer as workflowArtifactControlStoreLayer,
 } from "./workflow-artifact-store";
 import { PullRequestReadiness, WorktreeManager } from "./worktree";
-
-const sourceRegistryLayer = Layer.succeed(
-  WorkspaceRegistry,
-  readOnlyRegistry({ ...emptyRegistry, workspaces: [sourceWorkspace] }),
-);
 
 const reviewedPullRequest = { number: 826, url: "https://github.com/owner/repo/pull/826" };
 const reviewSourceControlLayer = Layer.effect(
