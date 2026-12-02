@@ -1,0 +1,92 @@
+apps/desktop/src/renderer/src/components/register-workspace-dialog.tsx
+  h_46518a29d4dd91 25,31-32,85-90,94-99
+apps/desktop/src/renderer/src/components/settings-sidebar.tsx
+  h_46518a29d4dd91 19,23-24,96-97,101
+apps/desktop/src/renderer/src/components/workflow-catalog-menu.tsx
+  h_46518a29d4dd91 30,41-42,117-119,122,210,457
+apps/desktop/src/renderer/src/components/workflow-editor.tsx
+  h_46518a29d4dd91 31,43-44,495-496,506-508
+apps/desktop/src/renderer/src/components/workflow-problems.tsx
+  h_46518a29d4dd91 10,12-13,106-107,115
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  h_46518a29d4dd91 23,27-28,235-237,242-244
+apps/desktop/src/renderer/src/components/workspace-settings.tsx
+  h_46518a29d4dd91 20,22-25,74,77-92,110-114,123-126,128-132,146,246,252,256-259
+apps/desktop/src/renderer/src/components/workspaces-provider.tsx
+  h_46518a29d4dd91 11-12,74-77,83-86
+apps/desktop/src/renderer/src/features/activity-session.tsx
+  h_46518a29d4dd91 17,21,23,35,427-428,508-532
+apps/desktop/src/renderer/src/features/attention-session.test.tsx
+  h_46518a29d4dd91 17,21,24,245-246,255
+apps/desktop/src/renderer/src/features/attention-session.tsx
+  h_46518a29d4dd91 19,22,24,381-382,408
+apps/desktop/src/renderer/src/features/desktop-notifications.tsx
+  h_46518a29d4dd91 2,6,8-9,47-48,50-51,53-57,59-60,62-65,67-69,72-75,77,89,116-119,122
+apps/desktop/src/renderer/src/features/run-activity.ts
+  h_46518a29d4dd91 12,491-504,506,508-510
+apps/desktop/src/renderer/src/features/use-engine-status.test.tsx
+  h_46518a29d4dd91 1-63
+apps/desktop/src/renderer/src/features/use-engine-status.ts
+  h_46518a29d4dd91 1-3,10,12,14-19,21-24,26-29,32-43,47,52
+configs/lint/areas/e-42.ts
+  h_46518a29d4dd91 3-4,6-13
+configs/lint/areas/h-02.ts
+  h_46518a29d4dd91 4-22
+packages/engine/plugins/bundles/github/mcp/github.json
+  h_46518a29d4dd91 7-34
+packages/engine/plugins/bundles/github/plugin.json
+  h_46518a29d4dd91 3
+packages/engine/plugins/bundles/granola/mcp/granola.json
+  h_46518a29d4dd91 4-15
+packages/engine/plugins/bundles/granola/plugin.json
+  h_46518a29d4dd91 3
+packages/engine/plugins/bundles/slack/mcp/slack.json
+  h_46518a29d4dd91 4-17
+packages/engine/plugins/bundles/slack/plugin.json
+  h_46518a29d4dd91 3
+packages/engine/src/plugin-shipped-catalog.test.ts
+  h_46518a29d4dd91 1-104
+packages/engine/src/tools/file-diff-fixtures.ts
+  h_46518a29d4dd91 47-48,50,54-56,58,67-72,105-106,108,121-122,127,166-173,229,251-254,257-259
+packages/engine/src/tools/owned-tools.test.ts
+  h_46518a29d4dd91 17-25,37,39-45,52-61,65,262,295,297,306,309-312,341
+packages/engine/src/tools/sandbox.test.ts
+  h_46518a29d4dd91 14-29,32,62
+packages/engine/src/trigger-observation-admit.ts
+  h_46518a29d4dd91 11,53,71-75,77-89,91,112-131,152
+packages/engine/src/trigger-observation-condition-state.test.ts
+  h_46518a29d4dd91 1-184
+packages/engine/src/trigger-observation-condition-state.ts
+  h_46518a29d4dd91 1-146
+packages/engine/src/trigger-observation-eligibility.ts
+  h_46518a29d4dd91 1,8,17,47-61,75-79,130,174
+packages/engine/src/trigger-observation-eligible-filters.test.ts
+  h_46518a29d4dd91 15,17-18,33,51,73,81,89-90,120,129,165
+packages/engine/src/trigger-observation-fixtures.ts
+  h_46518a29d4dd91 19,165-189
+packages/engine/src/trigger-observation-store.test.ts
+  h_46518a29d4dd91 12
+packages/engine/src/trigger-observation-waiting.test.ts
+  h_46518a29d4dd91 1,4,6-7,9-13,15,17,22-32,36-41,43-47,49-50,52-58,64
+packages/engine/src/trigger-observation.ts
+  h_46518a29d4dd91 7,19,47-59,61-65
+packages/engine/src/workflow-run-admission.test.ts
+  h_46518a29d4dd91 257-297
+packages/engine/src/workflow-run-attempts.ts
+  h_46518a29d4dd91 171-176
+packages/engine/src/workflow-run-hand-back.test.ts
+  h_46518a29d4dd91 220,249,252-256
+packages/engine/src/workflow-run.ts
+  h_46518a29d4dd91 392-401
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "72a288a4f83a308cc4a35901502c3ab6731c462a",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
