@@ -15,6 +15,7 @@ import type { CoordinationError } from "./coordination";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import * as TriggerAdmit from "./trigger-observation-admit";
 import { layer as assigneeGateLayer } from "./trigger-observation-assignees";
+import * as ConditionState from "./trigger-observation-condition-state";
 import * as TriggerEligibility from "./trigger-observation-eligibility";
 import * as TriggerSourceFibers from "./trigger-observation-source-fibers";
 import type { TriggerObservationStoreError } from "./trigger-observation-store";
@@ -42,9 +43,22 @@ export const make = Effect.gen(function* () {
     ),
   );
   const changes = yield* PubSub.unbounded<TriggerAdmission>();
-  const { admit, recheck } = yield* TriggerAdmit.make(sources, conditionEntries, changes);
+  const conditionState = yield* ConditionState.make;
+  yield* ConditionState.withdrawUnclaimedRows(conditionEntries).pipe(
+    Effect.catchCause((cause) => Effect.logError("unclaimed condition rows were not withdrawn", { cause })),
+  );
+  const { admit, recheck, publishedSubscriptions } = yield* TriggerAdmit.make(
+    sources,
+    conditionEntries,
+    changes,
+    conditionState,
+  );
   const { health, refresh } = yield* TriggerSourceFibers.make(sources, conditionEntries, admit);
-  const { eligible, queue } = yield* TriggerEligibility.make(sources);
+  const { eligible, queue } = yield* TriggerEligibility.make(
+    sources,
+    conditionEntries,
+    Effect.flatMap(publishedSubscriptions(), conditionState.matches),
+  );
 
   return {
     eligible,

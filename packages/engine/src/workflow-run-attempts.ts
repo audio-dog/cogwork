@@ -168,9 +168,12 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
 
   const claimItem = (admission: TriggerAdmission, claimed: Ref.Ref<ClaimState>, work: ClaimedWork) =>
     Effect.acquireRelease(
-      coordination
-        .claim(admission.event.key, { operation: work.key, lineage: admission.lineage })
-        .pipe(Effect.tap(() => Ref.set(claimed, work))),
+      observationStore.putAll([admission]).pipe(
+        Effect.andThen(
+          coordination.claim(admission.event.key, { operation: work.key, lineage: admission.lineage }),
+        ),
+        Effect.tap(() => Ref.set(claimed, work)),
+      ),
       (activeClaim) =>
         coordination
           .release(admission.event.key, activeClaim)

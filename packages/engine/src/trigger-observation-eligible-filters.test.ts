@@ -136,7 +136,7 @@ describe("TriggerObservation filters", () => {
     }).pipe(Effect.scoped),
   );
 
-  it.effect("admits nothing on a redelivery of a revision its Workflow processed", () =>
+  it.effect("offers nothing on a redelivery of a revision its Workflow processed", () =>
     Effect.gen(function* () {
       yield* TestClock.setTime(1_000);
       const trigger = {
@@ -172,7 +172,7 @@ describe("TriggerObservation filters", () => {
 
       yield* scripted.emit(issue).pipe(Effect.andThen(TestClock.adjust("1 second")));
 
-      assert.deepStrictEqual(yield* store.admissions, []);
+      assert.deepStrictEqual(yield* observation.eligible, []);
     }).pipe(Effect.scoped),
   );
 

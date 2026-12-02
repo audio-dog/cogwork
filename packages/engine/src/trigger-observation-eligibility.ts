@@ -1,10 +1,11 @@
-import { keyOf, type WaitingItem, WorkItemRef } from "@cogwork/contracts";
+import { keyOf, type WaitingItem, type WorkflowCatalogKey, WorkItemRef } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 
 import { Coordination, type CoordinationGate, defaultClaimant } from "./coordination";
 import {
   admissionIsOlder,
+  admissionKey,
   oldestRevisionAdmissions,
   queuedItemOf,
   queueEntryOf,
@@ -13,6 +14,7 @@ import {
   type TriggerAdmission,
   queuedAdmissionOrder,
 } from "./trigger-observation-admission";
+import { isConditionMatchRow } from "./trigger-observation-condition-state";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import { failingFilterReasons, passesTriggerFilters } from "./trigger-observation-subscriptions";
 import type { TriggerSource } from "./trigger-source";
@@ -42,7 +44,21 @@ const isOfferable = (state: AdmissionState) => isOpenAndUnprocessed(state) && pa
 
 const isWaiting = (state: AdmissionState) => isOpenAndUnprocessed(state) && !passesFilters(state);
 
-export const make = (sources: ReadonlyArray<TriggerSource>) =>
+const withConditionMatches = (
+  stored: ReadonlyArray<TriggerAdmission>,
+  conditionMatches: ReadonlyArray<TriggerAdmission>,
+  conditionEntries: ReadonlySet<WorkflowCatalogKey>,
+) => {
+  const kept = stored.filter((admission) => !isConditionMatchRow(conditionEntries)(admission));
+  const keptKeys = new Set(kept.map(admissionKey));
+  return [...kept, ...conditionMatches.filter((match) => !keptKeys.has(admissionKey(match)))];
+};
+
+export const make = <E>(
+  sources: ReadonlyArray<TriggerSource>,
+  conditionEntries: ReadonlySet<WorkflowCatalogKey>,
+  conditionMatches: Effect.Effect<ReadonlyArray<TriggerAdmission>, E>,
+) =>
   Effect.gen(function* () {
     const workflows = yield* Workflows;
     const coordination = yield* Coordination;
@@ -55,6 +71,11 @@ export const make = (sources: ReadonlyArray<TriggerSource>) =>
         ...queueEntryOf(admission),
         reason: failingFilterReasons(admission.subscription, admission.event, filterNames).join(", "),
       }) satisfies WaitingItem;
+
+    const pending = Effect.fn("TriggerObservation.pending")(function* () {
+      const [stored, matches] = yield* Effect.all([store.admissions, conditionMatches], { concurrency: 1 });
+      return withConditionMatches(stored, matches, conditionEntries);
+    });
 
     const wakeFollowUp = Effect.fn("TriggerObservation.wakeFollowUp")(function* (
       pending: ReadonlyArray<TriggerAdmission>,
@@ -106,7 +127,7 @@ export const make = (sources: ReadonlyArray<TriggerSource>) =>
       );
 
     const candidates = Effect.fn("TriggerObservation.candidates")(function* () {
-      const [listed, current] = yield* Effect.all([workflows.list, store.admissions], { concurrency: 1 });
+      const [listed, current] = yield* Effect.all([workflows.list, pending()], { concurrency: 1 });
       const enabled = new Set(listed.workflows.filter(({ enabled }) => enabled).map(({ id }) => id));
       const advanced = yield* Effect.forEach(
         oldestRevisionAdmissions(current),
@@ -150,7 +171,7 @@ export const make = (sources: ReadonlyArray<TriggerSource>) =>
       });
 
     return {
-      eligible: Effect.flatMap(store.admissions, wakeFollowUps).pipe(
+      eligible: Effect.flatMap(pending(), wakeFollowUps).pipe(
         Effect.andThen(candidates()),
         Effect.tap(settleStale),
         Effect.flatMap(({ active }) => admissionStates(active)),

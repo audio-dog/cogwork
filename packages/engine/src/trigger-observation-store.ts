@@ -42,9 +42,6 @@ export interface TriggerObservationStoreService {
   readonly putAll: (
     admissions: ReadonlyArray<TriggerAdmission>,
   ) => Effect.Effect<void, TriggerObservationStoreError>;
-  readonly refreshPending: (
-    admissions: ReadonlyArray<TriggerAdmission>,
-  ) => Effect.Effect<void, TriggerObservationStoreError>;
   readonly complete: (
     admission: TriggerAdmission,
     outcome: AdmissionOutcome,
@@ -127,19 +124,10 @@ export const makeMemoryTriggerObservationStore = Effect.gen(function* () {
       );
       return { pending, processed: new Map(current.processed).set(key, admission) };
     });
-  const refreshPending = (batch: ReadonlyArray<TriggerAdmission>) =>
-    Ref.update(admissions, (current) => {
-      const pending = batch.reduce((next, admission) => {
-        const key = admissionKey(admission);
-        return next.has(key) ? new Map(next).set(key, admission) : next;
-      }, current.pending);
-      return { ...current, pending };
-    });
   return {
     admissions: Effect.map(Ref.get(admissions), (current) => [...current.pending.values()]),
     processed: Effect.map(Ref.get(admissions), (current) => [...current.processed.values()]),
     putAll: (batch) => completionGate.withPermit(putAll(batch)),
-    refreshPending: (batch) => completionGate.withPermit(refreshPending(batch)),
     complete: (admission, outcome) => completionGate.withPermit(settle(admission, outcome)),
     fanOut: (admission, children) =>
       completionGate.withPermit(
@@ -239,24 +227,6 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
     admissions: readAdmissions(0),
     processed: readAdmissions(1),
     putAll: (admissions) => completionGate.withPermit(write(putStatements(admissions))),
-    refreshPending: (admissions) =>
-      completionGate.withPermit(
-        write(
-          Effect.forEach(
-            admissions,
-            (admission) =>
-              encodeAdmission(admission).pipe(
-                Effect.flatMap(
-                  (payload) => sql`
-              UPDATE trigger_admissions SET payload = ${payload}
-              WHERE ${admissionRow(admission)} AND processed = 0
-            `,
-                ),
-              ),
-            { concurrency: 1, discard: true },
-          ),
-        ),
-      ),
     complete: (admission, outcome) => completionGate.withPermit(write(settleStatements(admission, outcome))),
     fanOut: (admission, children) =>
       completionGate.withPermit(

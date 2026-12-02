@@ -254,6 +254,26 @@ describe("WorkflowRun", () => {
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
+  it.effect("writes the admission row when it claims a match that no row holds", () =>
+    Effect.gen(function* () {
+      const { runner, observationStore } = yield* testProgram([], {
+        run: () =>
+          Stream.fail(
+            new HarnessError({
+              reason: "turn",
+              retryable: true,
+              message: "Harness failed",
+            }),
+          ),
+      });
+
+      const outcome = yield* runner.execute(admission);
+
+      assert.strictEqual(outcome, "retry");
+      assert.deepStrictEqual(yield* observationStore.admissions, [admission]);
+    }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
   it.effect("declines without a park when Harness preflight fails", () =>
     Effect.gen(function* () {
       const { runner, coordination } = yield* testProgram([], {

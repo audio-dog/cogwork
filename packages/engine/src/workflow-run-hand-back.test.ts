@@ -217,7 +217,7 @@ describe("WorkflowRun", () => {
 
   it.effect("resumes the hand-back's Session over a schema refusal", () =>
     Effect.gen(function* () {
-      const { runner, coordination } = yield* testProgram([
+      const { runner, coordination, observationStore } = yield* testProgram([
         { summary: "Done", stuck: false, answers: { done: "maybe" } },
         { summary: "Done", stuck: false, answers: { done: "yes" }, inputs: { notification: "Done" } },
       ]);
@@ -246,12 +246,14 @@ describe("WorkflowRun", () => {
         startedAtMillis: 1,
         endedAtMillis: 1,
       });
-      yield* coordination.service.handBack(admission.event.key, { by: "Taylor", note: "Use the decision" });
-
-      yield* runner.execute({
+      const parkedAdmission = {
         ...admission,
         lineage: { ...admission.lineage, parent: LineageId.make(parkedAttempt) },
-      });
+      };
+      yield* observationStore.putAll([parkedAdmission]);
+      yield* coordination.service.handBack(admission.event.key, { by: "Taylor", note: "Use the decision" });
+
+      yield* runner.execute(parkedAdmission);
 
       const resumed = (yield* ledger.listRuns(10)).find(
         ({ id }) => id !== refused?.id && id !== parkedAttempt,
