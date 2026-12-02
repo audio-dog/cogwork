@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import { GitHubClient } from "./client";
 import { jsonResponse, repo, withFetchClient } from "./client-fixtures";
 
-const fetch = vi.fn<typeof globalThis.fetch>(() =>
+const connectedAccountFetch = vi.fn<typeof globalThis.fetch>(() =>
   Promise.resolve(jsonResponse({ login: "connected-account" })),
 );
 
@@ -13,10 +13,10 @@ describe("GitHub client", () => {
     Effect.gen(function* () {
       const client = yield* GitHubClient;
       assert.strictEqual(yield* client.authenticatedLogin(repo), "connected-account");
-      const [input, init] = fetch.mock.calls[0] ?? [];
+      const [input, init] = connectedAccountFetch.mock.calls[0] ?? [];
       assert.isDefined(input);
       const request = new Request(input, init);
       assert.strictEqual(request.url, "https://api.github.com/user");
-    }).pipe(withFetchClient(fetch)),
+    }).pipe(withFetchClient(connectedAccountFetch)),
   );
 });

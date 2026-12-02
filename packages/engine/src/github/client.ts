@@ -8,7 +8,6 @@ import * as Exit from "effect/Exit";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
-import * as Option from "effect/Option";
 import type * as Redacted from "effect/Redacted";
 
 import type { IssueTrackerError } from "../issue-tracker";
@@ -33,10 +32,7 @@ export interface GitHubIssueCreateInput {
 
 export const repoRefFromRepository = (repository: string) => {
   const [owner, name, extra] = repository.split("/");
-  const isRepositoryPath = owner && name && !extra;
-  return Option.getOrNull(
-    isRepositoryPath ? Option.some({ owner, name, tokenEnv: "GITHUB_TOKEN" }) : Option.none(),
-  );
+  return owner && name && !extra ? { owner, name, tokenEnv: "GITHUB_TOKEN" } : null;
 };
 
 export type ReviewDecision = "changes-requested" | "approved" | "none";
