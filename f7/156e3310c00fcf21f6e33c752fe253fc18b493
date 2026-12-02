@@ -1,0 +1,117 @@
+apps/cli/src/commands.ts
+  s_bd0267df685d12::t_08b8eae0b86b9d 22,26,36
+apps/cli/src/credentials.ts
+  s_bd0267df685d12::t_5c720c271cfff4 204-208,214
+apps/cli/src/hand-back-command.ts
+  s_bd0267df685d12::t_a8da7b1ebc73d9 42-43,55-56
+apps/cli/src/ledger.test.ts
+  s_bd0267df685d12::t_d5f033f60953ad 228-231,248-250
+apps/cli/src/ledger.ts
+  s_bd0267df685d12::t_c7fcbea1385fcc 102
+apps/cli/src/login.test.ts
+  s_bd0267df685d12::t_499902fd496c1e 45,52
+apps/cli/src/performance-health.ts
+  s_bd0267df685d12::t_4cadc7dfbb3ea5 73-74,80-81
+apps/cli/src/platform.ts
+  s_bd0267df685d12::t_c6f138e29216e6 213-214
+apps/cli/src/process-profile-ipc.ts
+  s_bd0267df685d12::t_d6a2ec4b584315 46-48,55,95,177-179,181,185
+apps/cli/src/rpc.test.ts
+  s_bd0267df685d12::t_75e943416808b3 38
+apps/cli/src/rpc.ts
+  s_bd0267df685d12::t_2d483757f985dd 221-222,244-251
+apps/cli/src/slack-login.test.ts
+  s_bd0267df685d12::t_a656c3571502c0 59
+apps/cli/src/slack-login.ts
+  s_bd0267df685d12::t_7be12d36ad4781 13,136,138-145,148
+apps/cli/src/telemetry-store.ts
+  s_bd0267df685d12::t_624b2c975b59d0 169,182-184,223-224,280,284
+apps/cli/src/watch.test.ts
+  s_bd0267df685d12::t_14887b6a0d0c2f 9-10,214-217,255,265,298
+apps/cli/src/watch.ts
+  s_bd0267df685d12::t_fe024659195aa6 34-35,37-38,206-208
+apps/cli/src/workflow-commands.ts
+  s_bd0267df685d12::t_d3a929f50b6b2c 49-50
+apps/cli/src/workspace-commands.ts
+  s_bd0267df685d12::t_c1df67cb5db226 43-53,70-78,80-90,92-103
+apps/cli/src/worktree-commands.ts
+  s_bd0267df685d12::t_dadf2052f9e1e2 49-51,64
+apps/desktop/src/renderer/src/store/right-panel.ts
+  s_bd0267df685d12::t_e6a60220620e17 1,4,10-11,72-91,137,148-151
+apps/desktop/src/renderer/src/testing/configuration.tsx
+  s_bd0267df685d12::t_a3ba83afcb8f0e 1,16-18
+configs/lint/areas/d-01.ts
+  s_bd0267df685d12::t_20171ca8fda852 1-28
+configs/lint/areas/d-04.ts
+  s_bd0267df685d12::t_0ac63e54cfe79d 1-11
+configs/lint/areas/d-05.ts
+  s_bd0267df685d12::t_f110c0e0f99330 1-33
+configs/lint/areas/e-07.ts
+  s_bd0267df685d12::t_d23027fe6c7007 1-8
+oxlint.config.ts
+  s_76f460ce2aca35::t_54043d252027ff 16,18-20,175,178,180-181
+packages/engine/src/clock-source.ts
+  s_bd0267df685d12::t_a61c8c955dbf33 114,140-165,168,306,317-319
+packages/engine/src/context-assembler.ts
+  s_bd0267df685d12::t_9d7b904dafcf8f 5,87-90,127-131,135,138,302,352
+packages/engine/src/control-store-boot.ts
+  s_bd0267df685d12::t_2f4be27c0d2597 240
+packages/engine/src/control-store.ts
+  s_bd0267df685d12::t_a23fba2b982de6 27,408,428
+packages/engine/src/coordination-control-store.ts
+  s_bd0267df685d12::t_5e7d99f52f5cf8 17,126,128,136,162,192,213,246,262
+packages/engine/src/coordination.ts
+  s_bd0267df685d12::t_1ce2b8e832b439 155-166,237-242,377
+packages/engine/src/event-publisher.test.ts
+  s_bd0267df685d12::t_375893689131f9 108
+packages/engine/src/external-harness-runtime.test.ts
+  s_bd0267df685d12::t_1c9e4c0d1491ce 12,15,291-293,335-338,407
+packages/engine/src/external-harness-runtime.ts
+  s_bd0267df685d12::t_558ac9ab5dfb4f 256,264,266,351
+packages/engine/src/harness-readiness.ts
+  s_bd0267df685d12::t_2fa85df82944b7 32-37
+packages/engine/src/harness.ts
+  s_bd0267df685d12::t_a0cd229f772831 143-147,416-420
+packages/engine/src/interrupt-store.ts
+  s_bd0267df685d12::t_7996029ab9a0f6 25,35,49-51
+packages/engine/src/issue-tracker-router.test.ts
+  s_bd0267df685d12::t_2c2a790c9a3d2f 29
+packages/engine/src/model-catalog.test.ts
+  s_bd0267df685d12::t_70b2c50f6e45b0 8,140
+packages/engine/src/operation-result.ts
+  s_bd0267df685d12::t_4a940c60fe9c85 6,36-38,47-52,58,110-113,116
+packages/engine/src/plugin.test.ts
+  s_bd0267df685d12::t_baec1edc64a607 6,18,376-385
+packages/engine/src/plugin.ts
+  s_bd0267df685d12::t_218c7850935b3e 61,63,212-215
+packages/engine/src/provider-bridge.ts
+  s_bd0267df685d12::t_1b7475fd9153c5 10,15-20,26-27,36
+packages/engine/src/provider-trigger-source.ts
+  s_bd0267df685d12::t_af1852dc18b10c 116,162-164,260-261
+packages/engine/src/read-model.ts
+  s_bd0267df685d12::t_c29ee294284069 51-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f7156e3310c00fcf21f6e33c752fe253fc18b493",
+  "prompts": {},
+  "sessions": {
+    "s_76f460ce2aca35": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "52a94021-3bad-48b2-8431-151049ec3315",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_bd0267df685d12": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c5ebfec4-b381-404d-a6a6-b16c8f57015b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
