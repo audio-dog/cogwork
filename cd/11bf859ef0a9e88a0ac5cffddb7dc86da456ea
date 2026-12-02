@@ -1,0 +1,14 @@
+packages/engine/src/tools/file-diff-fixtures.ts
+  h_46518a29d4dd91 47,67,70,122,127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cd11bf859ef0a9e88a0ac5cffddb7dc86da456ea",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
