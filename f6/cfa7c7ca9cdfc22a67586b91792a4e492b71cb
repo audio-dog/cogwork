@@ -1,0 +1,49 @@
+apps/desktop/src/renderer/src/components/register-workspace-dialog.tsx
+  s_367ba56f028094::t_527779a3b0810f 25,31-32,85-90,94-99
+apps/desktop/src/renderer/src/components/settings-sidebar.tsx
+  s_367ba56f028094::t_abc4a075149123 19,23-24,96-97,101
+apps/desktop/src/renderer/src/components/workflow-problems.tsx
+  s_367ba56f028094::t_5d6439568272ab 10,12-13,106-107,115
+apps/desktop/src/renderer/src/components/workflows-list.tsx
+  s_367ba56f028094::t_1dbe100f0ae3e9 23,27-28,235-237,242-244
+apps/desktop/src/renderer/src/components/workspaces-provider.tsx
+  s_367ba56f028094::t_7d495712d2b8d7 11-12,74-77,83-86
+apps/desktop/src/renderer/src/features/attention-session.test.tsx
+  s_367ba56f028094::t_f2241e0bf97b6f 17,21,24,245-246,255
+apps/desktop/src/renderer/src/features/attention-session.tsx
+  s_b2a7e1944286dd::t_28da8e6c10c519 19,22,24,381-382,408
+configs/lint/areas/h-02.ts
+  s_eb87535d5cd959::t_84cf00d4b725fa 4-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f6cfa7c7ca9cdfc22a67586b91792a4e492b71cb",
+  "prompts": {},
+  "sessions": {
+    "s_367ba56f028094": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "48b34ae4-fb25-467f-87a0-fb8db992f34b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b2a7e1944286dd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b7ee5d6-ce8a-479a-80c1-75bd3c76d609",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_eb87535d5cd959": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3b3aa8f3-42d4-46da-af75-b4336b80fa98",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
