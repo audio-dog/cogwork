@@ -23,6 +23,7 @@ import { matchTriggerEvent } from "../trigger-observation-subscriptions";
 import { Recheck, type TriggerEvent, type TriggerSubscription } from "../trigger-source";
 import { workflowOptionsOf } from "../workflow-options";
 import { LinearClient, type LinearClientService } from "./client";
+import type { ObservedRawIssue } from "./client-issue-mapping";
 import { issueReadsOf } from "./host";
 
 const linearTrackerInstance = (client: LinearClientService, registry: Effect.Effect<RegistryState>) =>
@@ -60,6 +61,12 @@ const subscription = (entry: string, trigger: string, label = "needs-triage"): T
   workspaces: [workspaceId],
   catchUp: { since: 1_000 },
 });
+
+const labelledPage = (issues: ReadonlyArray<ObservedRawIssue>) => () =>
+  Effect.succeed({
+    issues: issues.map((listed) => ({ ...listed, blockerIds: listed.openBlockerIds })),
+    after: null,
+  });
 
 const observeOpenIssuesSince = vi.fn<LinearClientService["observeOpenIssuesSince"]>(() =>
   Effect.succeed([
@@ -155,7 +162,7 @@ it.effect("reads Linear updates and keeps comment revisions distinct by label", 
     Effect.provide(
       Layer.mock(LinearClient, {
         observeOpenIssuesSince,
-        observeLabelledIssues: () => Effect.succeed([]),
+        labelledIssuePage: labelledPage([]),
         readProse,
         readTriggerProse,
         labelAppliedAt: () => Effect.succeed(3_000),
@@ -203,13 +210,12 @@ it.effect("matches open issues only, and a not-blocked filter only unblocked iss
   }).pipe(
     Effect.provide(
       Layer.mock(LinearClient, {
-        observeLabelledIssues: () =>
-          Effect.succeed([
-            { ...issue(3), stateType: "canceled" },
-            { ...issue(4), stateType: "completed" },
-            issue(1),
-            { ...issue(2), openBlockerIds: ["ENG-9"] },
-          ]),
+        labelledIssuePage: labelledPage([
+          { ...issue(3), stateType: "canceled" },
+          { ...issue(4), stateType: "completed" },
+          issue(1),
+          { ...issue(2), openBlockerIds: ["ENG-9"] },
+        ]),
         readTriggerProse: () => Effect.succeed({ body: "Body", comments: [] }),
         labelAppliedAt: (_target, id) => Effect.succeed(id === "ENG-3" || id === "ENG-4" ? 1_000 : 3_000),
       }),
@@ -218,9 +224,7 @@ it.effect("matches open issues only, and a not-blocked filter only unblocked iss
 );
 
 it.effect("reads every open issue with a filtered Trigger's label, so an unblocked issue is seen", () => {
-  const observeLabelledIssues = vi.fn<LinearClientService["observeLabelledIssues"]>(() =>
-    Effect.succeed([issue(1)]),
-  );
+  const labelledIssuePage = vi.fn<LinearClientService["labelledIssuePage"]>(labelledPage([issue(1)]));
   return Effect.gen(function* () {
     const client = yield* LinearClient;
     const source = linearTrackerInstance(client, Effect.succeed(registryState));
@@ -235,12 +239,12 @@ it.effect("reads every open issue with a filtered Trigger's label, so an unblock
       [...events].map(({ key }) => key),
       [WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId })],
     );
-    assert.strictEqual(observeLabelledIssues.mock.calls[0]?.[1], "needs-triage");
+    assert.strictEqual(labelledIssuePage.mock.calls[0]?.[1], "needs-triage");
   }).pipe(
     Effect.provide(
       Layer.mock(LinearClient, {
         observeOpenIssuesSince: () => Effect.succeed([]),
-        observeLabelledIssues,
+        labelledIssuePage,
         readTriggerProse: () => Effect.succeed({ body: "Body", comments: [] }),
         labelAppliedAt: () => Effect.succeed(3_000),
       }),
@@ -323,7 +327,8 @@ it.effect("reads a failed Linear issue again and admits the unchanged issue on t
     Effect.provide(
       Layer.mock(LinearClient, {
         observeOpenIssuesSince: changedOnce,
-        observeLabelledIssues: () => Effect.succeed([issue(1), issue(2)]),
+        labelledIssuePage: labelledPage([issue(1), issue(2)]),
+        issuesChangedSince: () => Effect.succeed([]),
         readTriggerProse: readFailsOnce,
         labelAppliedAt: (_target, id) => Effect.succeed(id === "ENG-1" ? 1_000 : 2_000),
       }),

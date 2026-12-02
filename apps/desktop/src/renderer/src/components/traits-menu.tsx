@@ -81,6 +81,19 @@ export function TraitsMenu({ state, actions, meta }: TraitsMenuProps) {
   const accessibleSummary = summaries
     .map(({ label, source }) => `${label} (${traitSourceLabels[source]})`)
     .join(" · ");
+  const optionChoices = state.options.map((option) => ({
+    option,
+    choices: traitChoices(option.descriptor).map((choice) => ({
+      ...choice,
+      selection: modelOptionChoice(
+        state.catalog,
+        state.model,
+        options,
+        option.descriptor.id,
+        choice.optionValue,
+      ),
+    })),
+  }));
 
   return (
     <DropdownMenu>
@@ -115,46 +128,34 @@ export function TraitsMenu({ state, actions, meta }: TraitsMenuProps) {
         }
       />
       <DropdownMenuContent align="start" className="w-56">
-        {state.options.map((option, index) => {
-          const choices = traitChoices(option.descriptor).map((choice) => ({
-            ...choice,
-            selection: modelOptionChoice(
-              state.catalog,
-              state.model,
-              options,
-              option.descriptor.id,
-              choice.optionValue,
-            ),
-          }));
-          return (
-            <Fragment key={option.descriptor.id}>
-              {index > 0 ? <DropdownMenuSeparator /> : null}
-              <DropdownMenuGroup>
-                <DropdownMenuLabel>{option.descriptor.label}</DropdownMenuLabel>
-                <DropdownMenuRadioGroup
-                  value={option.staleValue === undefined ? String(option.value) : undefined}
-                  onValueChange={(value) => {
-                    const choice = choices.find((candidate) => candidate.radioValue === value);
-                    if (!choice?.selection) return;
-                    actions.select(choice.selection);
-                  }}
-                >
-                  {choices.map((choice) => (
-                    <DropdownMenuRadioItem
-                      key={choice.radioValue}
-                      value={choice.radioValue}
-                      disabled={!choice.selection}
-                      closeOnClick
-                    >
-                      {choice.label}
-                      {choice.isDefault ? <Badge variant="ghost">Default</Badge> : null}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </DropdownMenuGroup>
-            </Fragment>
-          );
-        })}
+        {optionChoices.map(({ option, choices }, index) => (
+          <Fragment key={option.descriptor.id}>
+            {index > 0 ? <DropdownMenuSeparator /> : null}
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>{option.descriptor.label}</DropdownMenuLabel>
+              <DropdownMenuRadioGroup
+                value={option.staleValue === undefined ? String(option.value) : undefined}
+                onValueChange={(value) => {
+                  const choice = choices.find((candidate) => candidate.radioValue === value);
+                  if (!choice?.selection) return;
+                  actions.select(choice.selection);
+                }}
+              >
+                {choices.map((choice) => (
+                  <DropdownMenuRadioItem
+                    key={choice.radioValue}
+                    value={choice.radioValue}
+                    disabled={!choice.selection}
+                    closeOnClick
+                  >
+                    {choice.label}
+                    {choice.isDefault ? <Badge variant="ghost">Default</Badge> : null}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </DropdownMenuGroup>
+          </Fragment>
+        ))}
       </DropdownMenuContent>
     </DropdownMenu>
   );

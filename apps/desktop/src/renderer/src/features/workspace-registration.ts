@@ -29,34 +29,31 @@ const workspaceNameFrom = (checkoutPath: string) => checkoutPath.split(/[\\/]/).
 
 const registrationInputFrom = (draft: WorkspaceRegistrationDraft) => {
   const checkoutPath = absoluteCheckoutPathFrom(draft.checkoutPath);
-  if (!checkoutPath) return null;
+  if (!checkoutPath) return Option.none();
 
   const issueTrackerConnectionId = trimmed(draft.issueTrackerConnectionId);
-  if (!issueTrackerConnectionId) return null;
+  if (!issueTrackerConnectionId) return Option.none();
   const registration = {
     displayName: workspaceNameFrom(checkoutPath),
     checkoutPath,
     linearHistory: false,
   };
   if (draft.tracker === "github") {
-    return {
+    return Option.some({
       ...registration,
       issueTracker: { type: "github", connectionId: issueTrackerConnectionId },
-    };
+    });
   }
 
   const teams = teamsFrom(draft.linearTeams);
-  if (teams.length === 0) return null;
+  if (teams.length === 0) return Option.none();
   const organization = optional(draft.linearOrganization);
   const sourceControl = githubSourceControlFrom(optional(draft.sourceControlConnectionId));
   const linearTracker = { type: "linear", connectionId: issueTrackerConnectionId, teams };
   const issueTracker = organization ? { ...linearTracker, organization } : linearTracker;
   const linearRegistration = { ...registration, issueTracker };
-  return sourceControl ? { ...linearRegistration, sourceControl } : linearRegistration;
+  return Option.some(sourceControl ? { ...linearRegistration, sourceControl } : linearRegistration);
 };
 
-export const workspaceRegistrationFrom = (draft: WorkspaceRegistrationDraft) => {
-  const input = registrationInputFrom(draft);
-  if (!input) return null;
-  return Option.getOrNull(decodeWorkspaceRegistration(input));
-};
+export const workspaceRegistrationFrom = (draft: WorkspaceRegistrationDraft) =>
+  Option.getOrNull(Option.flatMap(registrationInputFrom(draft), decodeWorkspaceRegistration));

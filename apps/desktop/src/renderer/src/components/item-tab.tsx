@@ -7,10 +7,11 @@ import { ScrollArea } from "@cogwork/ui/components/scroll-area";
 import { Spinner } from "@cogwork/ui/components/spinner";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
-import { useAtom, useAtomValue } from "@effect/atom-react";
+import { useAtom, useAtomInitialValues, useAtomValue } from "@effect/atom-react";
 import { RiArrowRightLine, RiFileList2Line, RiPulseLine, RiStopCircleLine } from "@remixicon/react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { createContext, type ReactNode, use, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { createContext, type ReactNode, use, useId } from "react";
 
 import { cancelRunAtom, workflowAttentionAtom } from "../daemon/atoms";
 import { BoardResult, useBoard, useOperationName } from "../features/activity-session";
@@ -93,6 +94,8 @@ const mutationStatus = <A, E>(result: AsyncResult.AsyncResult<A, E>, active = tr
   error: active && AsyncResult.isFailure(result) ? daemonFailureMessage(result.cause) : null,
 });
 
+const subTabAtom = Atom.family((_instance: string) => Atom.make<SubTabKey>("main"));
+
 function ItemTabProvider({
   workspace,
   workspaceLabel,
@@ -112,9 +115,11 @@ function ItemTabProvider({
   initialSubTab?: SubTabKey;
   children: ReactNode;
 }) {
-  const [subTab, setSubTab] = useState<SubTabKey>(
-    initialSubTab ?? (run?.status === "running" ? "run" : "main"),
-  );
+  const instance = useId();
+  useAtomInitialValues([
+    [subTabAtom(instance), initialSubTab ?? (run?.status === "running" ? "run" : "main")],
+  ]);
+  const [subTab, setSubTab] = useAtom(subTabAtom(instance));
   const [cancelResult, cancelRun] = useAtom(cancelRunAtom);
   const now = useNow();
   const operationName = useOperationName();
@@ -255,13 +260,12 @@ function CancelParkButton() {
     actions: { cancel: submitCancel },
     meta: { cancel },
   } = useItemTab();
-  if (!descriptor.running) return null;
-  return (
+  return descriptor.running ? (
     <Button size="sm" variant="outline" disabled={cancel.pending} onClick={submitCancel}>
       {cancel.pending ? <Spinner data-icon="inline-start" /> : <RiStopCircleLine data-icon="inline-start" />}
       Cancel &amp; park
     </Button>
-  );
+  ) : null;
 }
 
 function ActionBar() {
@@ -271,8 +275,7 @@ function ActionBar() {
   } = useItemTab();
   const trackerItem = trackerItemOfKey(item.id);
   const hasActions = descriptor.running || trackerItem !== null;
-  if (!hasActions) return null;
-  return (
+  return hasActions ? (
     <div className="flex flex-col gap-1.5">
       <div className="flex flex-wrap items-center gap-2">
         <CancelParkButton />
@@ -280,7 +283,7 @@ function ActionBar() {
       </div>
       {cancel.error && <span className="text-xs text-destructive">{cancel.error}</span>}
     </div>
-  );
+  ) : null;
 }
 
 function RunningAffordance({ run }: { run: RunSummary }) {
@@ -313,12 +316,11 @@ function QueueState() {
   const {
     state: { queueState },
   } = useItemTab();
-  if (queueState === null) return null;
-  return (
+  return queueState !== null ? (
     <Section title="Queue state">
       <p className="text-xs">{queueState}</p>
     </Section>
-  );
+  ) : null;
 }
 
 function PullRequestSummary({ pr }: { pr: PrSummary }) {
@@ -355,9 +357,9 @@ function PreviousAttempts() {
         </CollapsibleTrigger>
         <CollapsibleContent>
           <ul className="mt-2 flex flex-col gap-2">
-            {attempts.map((attempt) => {
-              const tone = attemptTone[attempt.status];
-              return (
+            {attempts
+              .map((attempt) => ({ attempt, tone: attemptTone[attempt.status] }))
+              .map(({ attempt, tone }) => (
                 <li key={attempt.id} className="flex flex-col gap-0.5 text-xs">
                   <div className="flex items-center gap-2">
                     <span
@@ -389,8 +391,7 @@ function PreviousAttempts() {
                     </CollapsibleContent>
                   </Collapsible>
                 </li>
-              );
-            })}
+              ))}
           </ul>
         </CollapsibleContent>
       </Collapsible>

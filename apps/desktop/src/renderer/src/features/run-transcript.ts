@@ -10,6 +10,7 @@ import {
   RiTerminalBoxLine,
   RiTestTubeLine,
 } from "@remixicon/react";
+import type { NonEmptyArray } from "effect/Array";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -35,7 +36,7 @@ const recovered = <S extends Schema.Top>(schema: S, fallback: S["Type"]) =>
 const defaulted = <S extends Schema.Top>(schema: S, fallback: S["Type"]) =>
   recovered(schema, fallback).pipe(
     Schema.withDecodingDefaultType<Schema.middlewareDecoding<S, S["DecodingServices"]>>(
-      Effect.succeed(fallback),
+      Effect.sync(() => fallback),
     ),
   );
 
@@ -108,27 +109,28 @@ const programOf = (command: string) => {
 
 const maxOutput = 8000;
 
-const clip = (value: string) =>
+const clip = (value: string, failed: boolean) =>
   value.length > maxOutput
-    ? { output: `${value.slice(0, maxOutput)}\n…`, clippedFrom: value.length }
-    : { output: value, clippedFrom: 0 };
+    ? { output: `${value.slice(0, maxOutput)}\n…`, clippedFrom: value.length, failed }
+    : { output: value, clippedFrom: 0, failed };
 
-const shellResult = (content: string | null) => {
-  if (!content) return null;
-  return Option.match(decodeShellResult(content), {
-    onNone: () => ({ ...clip(content), failed: false }),
-    onSome: (result) => ({
-      ...clip(
-        result.aggregated_output ??
-          decodeJson(content).pipe(
-            Option.flatMap(encodePrettyJson),
-            Option.getOrElse(() => content),
-          ),
+const prettyJson = (content: string) =>
+  decodeJson(content).pipe(
+    Option.flatMap(encodePrettyJson),
+    Option.getOrElse(() => content),
+  );
+
+const shellOutput = (content: string) =>
+  Option.match(decodeShellResult(content), {
+    onNone: () => clip(content, false),
+    onSome: (result) =>
+      clip(
+        result.aggregated_output ?? prettyJson(content),
+        result.exit_code !== 0 || result.status === "failed",
       ),
-      failed: result.exit_code !== 0 || result.status === "failed",
-    }),
   });
-};
+
+const shellResult = (content: string | null) => (content ? shellOutput(content) : clip("", false));
 
 const fileChanges = (decoded: DecodedToolArgs) =>
   Option.match(decoded, {
@@ -190,7 +192,7 @@ const changeView = (
   complete: boolean,
 ): StepView => {
   const deleted = changes.every((change) => change.kind === "delete");
-  const failed = shellResult(entry.result)?.failed ?? false;
+  const { failed } = shellResult(entry.result);
   return {
     key: entry.key,
     label: deleted ? "Deleted" : "Edited",
@@ -217,11 +219,11 @@ const commandView = (
   return {
     key: entry.key,
     label: program.label,
-    target: command,
-    detail: result?.output ?? "",
+    target: command || entry.name,
+    detail: result.output,
     icon: program.icon,
-    status: commandStatus(complete, result?.failed ?? false),
-    note: result?.clippedFrom ? `Clipped from ${result.clippedFrom.toLocaleString()} characters` : null,
+    status: commandStatus(complete, result.failed),
+    note: result.clippedFrom ? `Clipped from ${result.clippedFrom.toLocaleString()} characters` : null,
   };
 };
 
@@ -229,9 +231,7 @@ const toolView = (entry: Extract<StepEntry, { kind: "tool" }>, complete: boolean
   const decoded = decodeToolArgs(entry.args);
   const changes = fileChanges(decoded);
   if (changes.length > 0) return changeView(entry, changes, complete);
-  const command = commandFrom(decoded, entry.args);
-  if (command) return commandView(entry, command, complete);
-  return { ...commandView(entry, "", complete), label: "Ran", target: entry.name };
+  return commandView(entry, commandFrom(decoded, entry.args), complete);
 };
 
 const stepView = (entry: StepEntry, runComplete: boolean): StepView => {
@@ -268,38 +268,41 @@ export type TranscriptRowKind = TranscriptRow["kind"];
 
 export type TranscriptRowOf<Kind extends TranscriptRowKind> = Extract<TranscriptRow, { kind: Kind }>;
 
-const groupEntries = (entries: Iterable<TranscriptEntry>) =>
-  Array.from(entries).reduce<TranscriptEntry[][]>((groups, entry) => {
-    const group = groups.at(-1);
-    if (isStep(entry) && group?.every(isStep)) group.push(entry);
-    else groups.push([entry]);
-    return groups;
-  }, []);
+type EntryGroup = NonEmptyArray<TranscriptEntry>;
 
-const noteRow = (entry: Extract<TranscriptEntry, { kind: "text" }>): TranscriptRow | null => {
-  const note = stageNote(entry.text);
-  if (note) return { kind: "note", key: entry.key, text: note };
-  if (entry.text.trimStart().startsWith("{")) return null;
-  return { kind: "note", key: entry.key, text: entry.text };
+const appendEntry = (groups: EntryGroup[], entry: TranscriptEntry) => {
+  const group = groups.at(-1);
+  if (isStep(entry) && group?.every(isStep)) group.push(entry);
+  else groups.push([entry]);
+  return groups;
 };
 
-const toRow = (group: readonly TranscriptEntry[], runComplete: boolean): TranscriptRow | null => {
+const groupEntries = (entries: Iterable<TranscriptEntry>) =>
+  Array.from(entries).reduce<EntryGroup[]>(appendEntry, []);
+
+const noteRow = (entry: Extract<TranscriptEntry, { kind: "text" }>): Option.Option<TranscriptRow> => {
+  const note = stageNote(entry.text);
+  if (note) return Option.some({ kind: "note", key: entry.key, text: note });
+  if (entry.text.trimStart().startsWith("{")) return Option.none();
+  return Option.some({ kind: "note", key: entry.key, text: entry.text });
+};
+
+const toRow = (group: EntryGroup, runComplete: boolean): Option.Option<TranscriptRow> => {
   const [first] = group;
-  if (!first) return null;
-  if (isAlertEntry(first)) return first;
-  if (first.kind === "subagent") return settledCard(first, runComplete);
+  if (isAlertEntry(first)) return Option.some(first);
+  if (first.kind === "subagent") return Option.some(settledCard(first, runComplete));
   if (first.kind === "text") return noteRow(first);
   const steps = group.filter(isStep);
-  return {
+  return Option.some({
     kind: "work",
     key: first.key,
     steps: steps.map((entry) => stepView(entry, runComplete)),
     foldNoun: steps.every((entry) => entry.kind === "tool") ? "tool call" : "step",
-  };
+  });
 };
 
 export const transcriptRows = (entries: Iterable<TranscriptEntry>, runComplete: boolean) =>
-  groupEntries(entries).flatMap((group) => toRow(group, runComplete) ?? []);
+  groupEntries(entries).flatMap((group) => Option.toArray(toRow(group, runComplete)));
 
 const terminalLine: Partial<Record<RunStatus, string>> = {
   succeeded: "Run finished.",
