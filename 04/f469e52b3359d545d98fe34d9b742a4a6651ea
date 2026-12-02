@@ -1,0 +1,121 @@
+apps/desktop/src/renderer/src/features/plugin-configuration.test.ts
+  s_86f890046ba607::t_980d7ef54ce714 54
+apps/desktop/src/renderer/src/features/workflow-session-fixtures.tsx
+  s_86f890046ba607::t_7ec95491550b24 173
+packages/contracts/src/plugin.ts
+  s_035ae7380c63df::t_73caeb1deacb08 7,30
+packages/contracts/src/resource-reference.ts
+  s_035ae7380c63df::t_c4fc372ea2e4bd 5-7,11
+packages/contracts/src/workflow-catalog.ts
+  s_035ae7380c63df::t_f470641b7c4968 4,73
+packages/contracts/src/workflow-fixtures.ts
+  s_86f890046ba607::t_58e9a3d026c40c 107
+packages/contracts/src/workflow-validation.test.ts
+  s_dd78d2774d9e64::t_7f5b7d733d6e96 388-394
+packages/engine/plugins/bundles/notion/mcp/notion.json
+  s_4b644f89ce3856::t_3071412801d624 14-15
+packages/engine/src/notion-plugin-install.test.ts
+  s_dd78d2774d9e64::t_20b05518a695a4 41,43,61,68
+packages/engine/src/plugin-manifest.ts
+  s_4b644f89ce3856::t_ab913568cea53a 9,58
+packages/engine/src/plugin.test.ts
+  s_dd78d2774d9e64::t_038b690f3ac02f 199-200,204-205,207,213,217,219,230-234
+packages/engine/src/plugin.ts
+  s_4b644f89ce3856::t_6fd24df49145f3 159
+packages/engine/src/run-plan-mcp.test.ts
+  s_86f890046ba607::t_1035e0c674c2ce 24
+packages/engine/src/run-plan-resolution.ts
+  s_ae2f6254445bdb::t_e8e6a13b1465bd 8,60,69,74-81,187-195,226
+packages/engine/src/run-plan-resource-needs.test.ts
+  s_dd78d2774d9e64::t_e97ffb374aceb3 1-45
+packages/engine/src/run-plan-resource-needs.ts
+  s_438e603da4a82b::t_d5d57aa9f34a5c 1-12
+packages/engine/src/run-preparation.ts
+  s_dd78d2774d9e64::t_f8e6393aad0e72 31,35-36,156-157,163-164
+packages/engine/src/trigger-observation.ts
+  s_39f4efd37d0f3b::t_b083927256ed12 16,33-34,50,68,75-82,94-95
+packages/engine/src/workflow-attention.test.ts
+  s_86f890046ba607::t_4ae4a62e40e13d 149
+packages/engine/src/workflow-fixtures.ts
+  s_86f890046ba607::t_91bbfd345514a8 48
+packages/engine/src/workflow-machine-readiness.test.ts
+  s_dd78d2774d9e64::t_f08ac1b1347ec0 110,119,197-217
+packages/engine/src/workflow-machine-readiness.ts
+  s_dd78d2774d9e64::t_4ecc48d83cf6fe 69-73,134,137-138,141-142,145,149-152,167
+packages/engine/src/workflow-run-attempts.ts
+  s_dd78d2774d9e64::t_f8c2e15a2a332e 36,38,121,179,223-227,441
+packages/engine/src/workflow-run-coding-template.test.ts
+  s_86f890046ba607::t_9a7ee911677f92 161
+packages/engine/src/workflow-run-documents-fixtures.ts
+  s_86f890046ba607::t_1d9ba210c87f74 153
+packages/engine/src/workflow-run-retry.test.ts
+  s_86f890046ba607::t_17578a869a442f 233
+packages/engine/src/workflow-run.ts
+  s_438e603da4a82b::t_0c47d64cc5d83b 33,90,195,197,251
+packages/engine/src/workflow.ts
+  s_86f890046ba607::t_eac2d42c6e7218 112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "04f469e52b3359d545d98fe34d9b742a4a6651ea",
+  "prompts": {},
+  "sessions": {
+    "s_035ae7380c63df": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aa5757018c1177441",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_39f4efd37d0f3b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fda21cbb-0f7d-47a3-a23b-20960bfd4152",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_438e603da4a82b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-af7f7600f9c41678a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4b644f89ce3856": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-abb5eda5735c6c655",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_86f890046ba607": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "85b5c4f9-dfa4-4e93-af82-6340f099f2ad",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ae2f6254445bdb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-adc09f85db4c6b5c4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_dd78d2774d9e64": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc28517a-565a-4623-8e2c-8a174370e3c6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
