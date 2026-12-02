@@ -11,6 +11,7 @@ import * as Ref from "effect/Ref";
 import type * as Scope from "effect/Scope";
 
 import { ConnectionStore } from "./connection";
+import { McpServerUnready, verifyMcpServer } from "./mcp-server-verify";
 import { type GateRegistration, gateHandler } from "./tool-gate-http";
 
 export interface GatedMcpServer {
@@ -26,6 +27,7 @@ export interface ToolGateService {
     profile: RunPlanPolicyProfile,
     servers: ReadonlyArray<GatedMcpServer>,
   ) => Effect.Effect<ReadonlyMap<string, Redacted.Redacted<string>>, never, Scope.Scope>;
+  readonly verify: (server: GatedMcpServer) => Effect.Effect<void, McpServerUnready>;
 }
 
 export class ToolGate extends Context.Service<ToolGate, ToolGateService>()(
@@ -53,10 +55,10 @@ export const make = Effect.gen(function* () {
   const connections = yield* ConnectionStore;
   const registrations = yield* Ref.make<ReadonlyMap<string, GateRegistration>>(new Map());
 
-  const bearerOf = (connectionId: ConnectionId | null) =>
-    connectionId === null
-      ? Effect.succeed(null)
-      : Effect.map(connections.bearer(connectionId), ({ token }) => token);
+  const bearerOf = Effect.fn("ToolGate.bearerOf")(function* (connectionId: ConnectionId | null) {
+    if (connectionId === null) return null;
+    return (yield* connections.bearer(connectionId)).token;
+  });
 
   const register = (token: string, registration: GateRegistration) =>
     Ref.update(registrations, (current) => new Map([...current, [token, registration]]));
@@ -89,6 +91,15 @@ export const make = Effect.gen(function* () {
     endpoint: yield* loopbackEndpoint(server.address),
     open: Effect.fn("ToolGate.open")(function* (profile, servers) {
       return new Map(yield* Effect.forEach(servers, grant(profile), { concurrency: 1 }));
+    }),
+    verify: Effect.fn("ToolGate.verify")(function* (gated) {
+      const bearer = yield* bearerOf(gated.connectionId).pipe(
+        Effect.mapError(
+          ({ message }) =>
+            new McpServerUnready({ message: `its Connection credential could not be read: ${message}` }),
+        ),
+      );
+      yield* verifyMcpServer(client, gated.endpoint, bearer);
     }),
   });
 });

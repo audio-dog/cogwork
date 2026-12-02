@@ -58,6 +58,7 @@ export type HarnessPreflight = Data.TaggedEnum<{
   Unselected: Record<never, never>;
   NeedMissing: { readonly need: NeedIdentity };
   ResourceUnread: { readonly system: ResourceSystem; readonly readers: ReadonlyArray<NeedIdentity> };
+  McpServerUnready: { readonly need: NeedIdentity; readonly reason: string };
   Failed: { readonly name: HarnessName; readonly message: string };
   Passed: PreparedHarness;
 }>;
@@ -67,6 +68,7 @@ export type RunPlanRejection = Data.TaggedEnum<{
   NoHarness: Record<never, never>;
   MissingNeed: { readonly need: NeedIdentity };
   ResourceUnread: { readonly system: ResourceSystem; readonly readers: ReadonlyArray<NeedIdentity> };
+  McpServerUnready: { readonly need: NeedIdentity; readonly reason: string };
   PreflightFailed: { readonly harness: HarnessName; readonly message: string };
 }>;
 export const RunPlanRejection = Data.taggedEnum<RunPlanRejection>();
@@ -80,6 +82,7 @@ export const rejectionReason = RunPlanRejection.$match({
     const name = resourceSystemNames[system];
     return `The work links ${name}, and no MCP server that reads ${name} is ready. Readers: ${readers.join(", ")}`;
   },
+  McpServerUnready: ({ need, reason }) => `The required MCP server ${need} is not ready: ${reason}`,
   PreflightFailed: ({ harness, message }) => `${harness} failed its preflight: ${message}`,
 });
 
@@ -228,6 +231,7 @@ export const readyHarness = HarnessPreflight.$match({
   Unselected: () => Result.fail(RunPlanRejection.NoHarness()),
   NeedMissing: ({ need }) => Result.fail(RunPlanRejection.MissingNeed({ need })),
   ResourceUnread: (unread) => Result.fail(RunPlanRejection.ResourceUnread(unread)),
+  McpServerUnready: (unready) => Result.fail(RunPlanRejection.McpServerUnready(unready)),
   Failed: ({ name, message }) => Result.fail(RunPlanRejection.PreflightFailed({ harness: name, message })),
   Passed: (harness): Result.Result<PreparedHarness, RunPlanRejection> => Result.succeed(harness),
 });

@@ -9,12 +9,16 @@ import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
 
 import { RunLedger } from "./run-ledger";
+import { noInitializeEndpoint } from "./tool-gate-fixtures";
 import { TriggerObservation } from "./trigger-observation";
 import { admission } from "./workflow-run-admissions-fixtures";
 import { requirements, testProgram } from "./workflow-run-fixtures";
 
 const notionNeed = NeedIdentity.make("plugin:notion/mcp/notion");
-const notionServer = (credentialAvailable: boolean): PluginContribution => ({
+const notionServer = (
+  credentialAvailable: boolean,
+  endpoint = "https://mcp.notion.com/mcp",
+): PluginContribution => ({
   id: notionNeed,
   authority: "plugin:notion",
   kind: "mcp-server",
@@ -23,7 +27,7 @@ const notionServer = (credentialAvailable: boolean): PluginContribution => ({
   file: "/plugins/notion/mcp/notion.json",
   load: PluginContributionLoad.cases.Loaded.make({
     mcpServer: {
-      endpoint: "https://mcp.notion.com/mcp",
+      endpoint,
       secretEnv: null,
       tools: { read: ["notion-fetch"], write: [] },
       reads: ["notion"],
@@ -72,23 +76,29 @@ const notionProgram = Effect.fn("WorkflowRunTest.notionProgram")(function* (
 });
 
 describe("WorkflowRun resource needs", () => {
-  it.effect(
-    "holds a Notion-linked item while its Notion Connection is revoked, then admits it with Notion",
-    () =>
-      Effect.gen(function* () {
-        const { contributions, attempt } = yield* notionProgram(notionLink, [notionServer(false)]);
-        const revoked = yield* attempt();
-        yield* Ref.set(contributions, [notionServer(true)]);
-        const connected = yield* attempt();
+  it.effect.each([
+    { name: "its Notion Connection is revoked", held: notionServer(false), rejection: notionWaiting },
+    {
+      name: "its Notion server fails initialize",
+      held: notionServer(true, noInitializeEndpoint),
+      rejection:
+        "The required MCP server plugin:notion/mcp/notion is not ready: initialize returned HTTP 503",
+    },
+  ])("holds a Notion-linked item while $name, then admits it with Notion", ({ held, rejection }) =>
+    Effect.gen(function* () {
+      const { contributions, attempt } = yield* notionProgram(notionLink, [held]);
+      const waiting = yield* attempt();
+      yield* Ref.set(contributions, [notionServer(true)]);
+      const ready = yield* attempt();
 
-        assert.deepStrictEqual(
-          { revoked, connected },
-          {
-            revoked: { outcome: "waiting", mcp: null, rejection: notionWaiting, attempts: 0, parks: 0 },
-            connected: { outcome: "completed", mcp: [notionNeed], rejection: null, attempts: 1, parks: 0 },
-          },
-        );
-      }).pipe(Effect.provide(requirements), Effect.scoped),
+      assert.deepStrictEqual(
+        { waiting, ready },
+        {
+          waiting: { outcome: "waiting", mcp: null, rejection, attempts: 0, parks: 0 },
+          ready: { outcome: "completed", mcp: [notionNeed], rejection: null, attempts: 1, parks: 0 },
+        },
+      );
+    }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
   it.effect.each([
