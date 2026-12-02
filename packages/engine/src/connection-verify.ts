@@ -63,7 +63,6 @@ const verifyMcpInitialize = Effect.fn("mcp.verifyCredential")(function* (
       mcpFailure("unavailable", `${server.label} returned an invalid initialize response`),
     ),
   );
-  return null;
 });
 
 const granolaServer = { endpoint: "https://mcp.granola.ai/mcp", label: "Granola" };
@@ -77,9 +76,9 @@ export const layer = Layer.effect(
     const verifiers = {
       github: (credential: Credential) => github.verifyCredential(credential.token),
       linear: (credential: Credential) => verifyLinear(credential).pipe(Effect.as(null)),
-      granola: (credential) => verifyMcpInitialize(mcpHttp, granolaServer, credential),
+      granola: (credential) => verifyMcpInitialize(mcpHttp, granolaServer, credential).pipe(Effect.as(null)),
       slack: (_credential) => Effect.succeed(null),
-      notion: (credential) => verifyMcpInitialize(mcpHttp, notionServer, credential),
+      notion: (credential) => verifyMcpInitialize(mcpHttp, notionServer, credential).pipe(Effect.as(null)),
     } satisfies Record<
       ConnectionSystem,
       (credential: Credential) => Effect.Effect<string | null, IssueTrackerError>

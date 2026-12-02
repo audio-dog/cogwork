@@ -1,7 +1,8 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
@@ -23,8 +24,6 @@ class FetchedUrls extends Context.Service<FetchedUrls, Ref.Ref<ReadonlyArray<str
   static readonly layer = Layer.effect(FetchedUrls, Ref.make<ReadonlyArray<string>>([]));
 }
 
-const urlOf = (input: RequestInfo | URL) => (input instanceof Request ? input.url : String(input));
-
 const granolaInitializeResult =
   '{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{},"serverInfo":{"name":"Granola","version":"1.0.0"}}}';
 
@@ -35,19 +34,20 @@ const respondingWith = (
 ) =>
   layer.pipe(
     Layer.provide(githubClientLayer),
-    Layer.provide(FetchHttpClient.layer),
     Layer.provide(
       Layer.effect(
-        FetchHttpClient.Fetch,
-        Effect.gen(function* () {
-          const seen = yield* FetchedUrls;
-          const context = yield* Effect.context();
-          return (input: RequestInfo | URL) =>
-            Ref.update(seen, (current) => [...current, urlOf(input)]).pipe(
-              Effect.map(() => new Response(body, { status, headers: { "content-type": contentType } })),
-              Effect.runPromiseWith(context),
-            );
-        }),
+        HttpClient.HttpClient,
+        Effect.map(FetchedUrls, (seen) =>
+          HttpClient.make((request, url) =>
+            Effect.as(
+              Ref.update(seen, (current) => [...current, url.href]),
+              HttpClientResponse.fromWeb(
+                request,
+                new Response(body, { status, headers: { "content-type": contentType } }),
+              ),
+            ),
+          ),
+        ),
       ),
     ),
     Layer.provideMerge(FetchedUrls.layer),
@@ -99,14 +99,16 @@ describe("ConnectionVerifier", () => {
         },
       });
 
-      const [account, urls] = yield* ConnectionVerifier.pipe(
-        Effect.flatMap((verifier) => verifier.verify("granola", apiKey("grn_real"))),
-        Effect.zip(FetchedUrls.pipe(Effect.flatMap(Ref.get))),
-        Effect.provide(respondingWith(200, body, "text/event-stream")),
+      const [account, fetchedUrls] = yield* Effect.provide(
+        ConnectionVerifier.pipe(
+          Effect.flatMap((verifier) => verifier.verify("granola", apiKey("grn_real"))),
+          Effect.zip(FetchedUrls),
+        ),
+        respondingWith(200, body, "text/event-stream"),
       );
 
       assert.strictEqual(account, null);
-      assert.deepStrictEqual(urls, ["https://mcp.granola.ai/mcp"]);
+      assert.deepStrictEqual(yield* Ref.get(fetchedUrls), ["https://mcp.granola.ai/mcp"]);
       assert.isTrue(cancellation.completed);
     }),
   );
