@@ -1,0 +1,21 @@
+apps/desktop/src/renderer/src/components/customize-list.test.tsx
+  s_6b091a0b67cf9f::t_320789c6f81c00 63-68
+apps/desktop/src/renderer/src/components/provider-picker.tsx
+  s_6b091a0b67cf9f::t_b1332d97225618 290-294
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f629b119d6c71f54601ecf20ba12caf5da819133",
+  "prompts": {},
+  "sessions": {
+    "s_6b091a0b67cf9f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "47ecc754-2100-4881-b119-c7047ccd4e46",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
