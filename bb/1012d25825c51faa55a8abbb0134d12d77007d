@@ -1,0 +1,43 @@
+packages/engine/src/workflow-run-coding-template.test.ts
+  s_9f30caf10d0570::t_decdbfeb6d9f3f 232-241,247,254-255
+packages/engine/src/workflow-run-fan-out.test.ts
+  s_0b283003ee6a67::t_9895e7556035c0 246-256
+packages/engine/src/workflow-run-pending-plan.ts
+  s_0b283003ee6a67::t_6a7d61b7b82550 133,149-151
+packages/engine/src/workflow-run-touchpoints.ts
+  s_cbbd52e2f53d68::t_b82df161918cbd 37-40,43,68-71,237
+packages/engine/src/workflow-run.ts
+  s_0b283003ee6a67::t_2417c2197b59bc 332,335,441-445
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bb1012d25825c51faa55a8abbb0134d12d77007d",
+  "prompts": {},
+  "sessions": {
+    "s_0b283003ee6a67": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "59e27398-d1e8-4b1a-a5e1-49147c38f61f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_9f30caf10d0570": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "948b710e-fb3c-40c5-b0f1-2b58d9911fa7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_cbbd52e2f53d68": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "76465d2b-4514-49b6-b663-5f4bde24c896",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
