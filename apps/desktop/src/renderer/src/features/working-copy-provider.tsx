@@ -202,10 +202,9 @@ export function WorkingCopyProvider({
   readonly children: ReactNode;
 }) {
   const copies = use(WorkingCopiesContext);
-  if (!copies) return null;
-  return (
+  return copies ? (
     <OpenWorkingCopy copies={copies} opened={workflow} onPublished={onPublished}>
       {children}
     </OpenWorkingCopy>
-  );
+  ) : null;
 }
