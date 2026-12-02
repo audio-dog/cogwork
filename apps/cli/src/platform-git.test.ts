@@ -18,7 +18,7 @@ import {
   hangingSpawnerLayer,
   hangingWorktreeFsLayer,
   interruptedGitLayer,
-  recordedSpawnerLayer,
+  recordedGitLayer,
   shell,
   testLayer,
 } from "./platform-fixtures";
@@ -52,7 +52,7 @@ describe("subprocess deadlines", () => {
     it.effect("converts a git deadline into GitError", () =>
       Effect.gen(function* () {
         const git = yield* Git.Git;
-        const fiber = yield* Effect.forkChild(Effect.flip(git.fetch("/repo", "origin")));
+        const fiber = yield* git.fetch("/repo", "origin").pipe(Effect.flip, Effect.forkChild);
 
         yield* TestClock.adjust("5 minutes");
         const error = yield* Fiber.join(fiber);
@@ -68,7 +68,9 @@ describe("subprocess deadlines", () => {
     it.effect("does not treat a remote check timeout as a missing branch", () =>
       Effect.gen(function* () {
         const git = yield* Git.Git;
-        const fiber = yield* Effect.forkChild(Effect.flip(git.remoteBranchExists("/repo", "origin", "main")));
+        const fiber = yield* git
+          .remoteBranchExists("/repo", "origin", "main")
+          .pipe(Effect.flip, Effect.forkChild);
 
         yield* TestClock.adjust("5 minutes");
         const error = yield* Fiber.join(fiber);
@@ -82,7 +84,7 @@ describe("subprocess deadlines", () => {
     it.effect("converts a setup command deadline into WorktreeFsError", () =>
       Effect.gen(function* () {
         const fs = yield* WorktreeFs.WorktreeFs;
-        const fiber = yield* Effect.forkChild(Effect.flip(fs.runCommand("/repo", "pnpm install")));
+        const fiber = yield* fs.runCommand("/repo", "pnpm install").pipe(Effect.flip, Effect.forkChild);
 
         yield* TestClock.adjust("30 minutes");
         const error = yield* Fiber.join(fiber);
@@ -119,24 +121,13 @@ describe("git fetch", () => {
       assert.deepStrictEqual(yield* Ref.get(commands), [
         "git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main +refs/heads/707-fix:refs/remotes/origin/707-fix",
       ]);
-    }).pipe(
-      Effect.provide(
-        gitLayer.pipe(
-          Layer.provideMerge(
-            Layer.mergeAll(
-              recordedSpawnerLayer(() => exitedProcess(0)),
-              FileSystem.layerNoop({}),
-              Path.layer,
-            ),
-          ),
-        ),
-      ),
-    ),
+    }).pipe(Effect.provide(recordedGitLayer(() => exitedProcess(0)))),
   );
 
-  it.effect("reports a missing branch when compare-and-swap cleanup loses a race", () => {
-    const oldObjectId = "1".repeat(40);
-    return Effect.gen(function* () {
+  const oldObjectId = "1".repeat(40);
+
+  it.effect("reports a missing branch when compare-and-swap cleanup loses a race", () =>
+    Effect.gen(function* () {
       const git = yield* Git.Git;
       const commands = yield* GitCommands;
 
@@ -149,20 +140,8 @@ describe("git fetch", () => {
         "git ls-remote --heads origin refs/heads/main refs/heads/707-fix",
         `git update-ref -d refs/remotes/origin/707-fix ${oldObjectId}`,
       ]);
-    }).pipe(
-      Effect.provide(
-        gitLayer.pipe(
-          Layer.provideMerge(
-            Layer.mergeAll(
-              recordedSpawnerLayer((command) => failedTargetedFetchProcess(oldObjectId, command)),
-              FileSystem.layerNoop({}),
-              Path.layer,
-            ),
-          ),
-        ),
-      ),
-    );
-  });
+    }).pipe(Effect.provide(recordedGitLayer((command) => failedTargetedFetchProcess(oldObjectId, command)))),
+  );
 
   it.effect("does not update tracking refs when every selected branch exists", () =>
     Effect.gen(function* () {
@@ -179,21 +158,10 @@ describe("git fetch", () => {
       ]);
     }).pipe(
       Effect.provide(
-        gitLayer.pipe(
-          Layer.provideMerge(
-            Layer.mergeAll(
-              recordedSpawnerLayer((command) =>
-                command.startsWith("git fetch")
-                  ? exitedProcess(1, "", "fetch failed")
-                  : exitedProcess(
-                      0,
-                      `${"1".repeat(40)}\trefs/heads/main\n${"2".repeat(40)}\trefs/heads/707-fix\n`,
-                    ),
-              ),
-              FileSystem.layerNoop({}),
-              Path.layer,
-            ),
-          ),
+        recordedGitLayer((command) =>
+          command.startsWith("git fetch")
+            ? exitedProcess(1, "", "fetch failed")
+            : exitedProcess(0, `${"1".repeat(40)}\trefs/heads/main\n${"2".repeat(40)}\trefs/heads/707-fix\n`),
         ),
       ),
     ),
@@ -209,19 +177,7 @@ describe("git configuration scope", () => {
       assert.deepStrictEqual(yield* Ref.get(yield* GitCommands), [
         "git config --local --get remote.origin.url",
       ]);
-    }).pipe(
-      Effect.provide(
-        gitLayer.pipe(
-          Layer.provideMerge(
-            Layer.mergeAll(
-              recordedSpawnerLayer(() => exitedProcess(0, "git@github.com:acme/repo.git\n")),
-              FileSystem.layerNoop({}),
-              Path.layer,
-            ),
-          ),
-        ),
-      ),
-    ),
+    }).pipe(Effect.provide(recordedGitLayer(() => exitedProcess(0, "git@github.com:acme/repo.git\n")))),
   );
 });
 
@@ -240,18 +196,6 @@ describe("git divergence", () => {
       assert.deepStrictEqual(yield* Ref.get(yield* GitCommands), [
         "git rev-list --left-right --count origin/main...origin/696-fix-the-gate",
       ]);
-    }).pipe(
-      Effect.provide(
-        gitLayer.pipe(
-          Layer.provideMerge(
-            Layer.mergeAll(
-              recordedSpawnerLayer(() => exitedProcess(0, "1\t2\n")),
-              FileSystem.layerNoop({}),
-              Path.layer,
-            ),
-          ),
-        ),
-      ),
-    ),
+    }).pipe(Effect.provide(recordedGitLayer(() => exitedProcess(0, "1\t2\n")))),
   );
 });

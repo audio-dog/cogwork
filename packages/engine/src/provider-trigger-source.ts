@@ -104,24 +104,24 @@ export const labelsReadEveryPoll = (
   subscriptions: ReadonlyArray<TriggerSubscription>,
 ) => [
   ...new Set(
-    subscriptions.flatMap(({ entry, parameters, filters }) => {
-      const label = parameterValue(parameters, "label");
-      const readInFull = conditionEntries.has(entry) || filters.length > 0;
-      return readInFull && label !== undefined ? [label] : [];
-    }),
+    subscriptions
+      .filter(({ entry, filters }) => conditionEntries.has(entry) || filters.length > 0)
+      .flatMap(({ parameters }) => parameterValue(parameters, "label") ?? []),
   ),
 ];
 
 export const passedFilters = <Item>(filters: ReadonlyArray<ItemFilter<Item>>, item: Item) =>
   filters.flatMap(({ entry, holds }) => (holds(item) ? [entry.key] : []));
 
+const failureReasonOf =
+  <Item>(item: Item) =>
+  ({ entry, failureReason }: ItemFilter<Item>) => {
+    const reason = failureReason(item);
+    return reason === undefined ? [] : [{ filter: entry.key, reason }];
+  };
+
 export const filterFailureReasons = <Item>(filters: ReadonlyArray<ItemFilter<Item>>, item: Item) =>
-  filters
-    .filter(({ holds }) => !holds(item))
-    .flatMap(({ entry, failureReason }) => {
-      const reason = failureReason(item);
-      return reason === undefined ? [] : [{ filter: entry.key, reason }];
-    });
+  filters.filter(({ holds }) => !holds(item)).flatMap(failureReasonOf(item));
 
 interface IssueSnapshot<Item> {
   readonly id: string;
@@ -275,24 +275,22 @@ const poll = <Cursor, R>(
   read: (
     checkpoint: ProviderPollCheckpoint<Cursor>,
   ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
-) =>
-  Ref.getAndSet(delivered, 0).pipe(
+) => {
+  const refill = (checkpoint: ProviderPollCheckpoint<Cursor>) =>
+    read(checkpoint).pipe(
+      Effect.map(({ events, cursors }) => ({ cursors, pending: uniqueEvents(events) })),
+      Effect.tap((next) => Ref.set(state, next)),
+    );
+  return Ref.getAndSet(delivered, 0).pipe(
     Effect.flatMap((consumed) =>
       Ref.updateAndGet(state, (current) => ({ ...current, pending: current.pending.slice(consumed) })),
     ),
-    Effect.flatMap((current) =>
-      current.pending.length > 0
-        ? Effect.succeed(current.pending)
-        : read(current).pipe(
-            Effect.map(({ events, cursors }) => ({ cursors, pending: uniqueEvents(events) })),
-            Effect.tap((next) => Ref.set(state, next)),
-            Effect.map(({ pending }) => pending),
-          ),
-    ),
-    Effect.map((pending) => pending.slice(0, batchSize)),
+    Effect.filterOrElse((current) => current.pending.length > 0, refill),
+    Effect.map(({ pending }) => pending.slice(0, batchSize)),
     Effect.tap((emitted) => Ref.set(delivered, emitted.length)),
     Effect.mapError((error) => sourceFailure(source, error)),
   );
+};
 
 // A batch leaves `pending` only when the stream pulls again, so a restart that interrupts admission
 // emits the rest of the batch again rather than losing it behind an advanced cursor.
@@ -304,12 +302,10 @@ export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
     ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
   ) =>
     Stream.unwrap(
-      Ref.make(0).pipe(
-        Effect.map((delivered) =>
-          Stream.fromEffect(poll(source, state, delivered, read)).pipe(
-            Stream.repeat(Schedule.spaced(providerPollInterval)),
-            Stream.flattenIterable,
-          ),
+      Effect.map(Ref.make(0), (delivered) =>
+        Stream.fromEffect(poll(source, state, delivered, read)).pipe(
+          Stream.repeat(Schedule.spaced(providerPollInterval)),
+          Stream.flattenIterable,
         ),
       ),
     );

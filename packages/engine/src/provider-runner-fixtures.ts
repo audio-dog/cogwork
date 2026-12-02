@@ -214,6 +214,7 @@ export const request = (overrides: RequestOverrides): HarnessRequest => {
             }),
           ],
         }),
+        resourceReferences: [],
         facts: RunPlanWorkContextFacts.make({
           assignees: [],
           openBlockers: 0,

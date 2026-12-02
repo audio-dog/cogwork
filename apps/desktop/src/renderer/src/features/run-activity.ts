@@ -77,27 +77,28 @@ const setEntry = (state: RunPreviewState, runId: string, update: (entry: Preview
 const onRunStarted = (state: RunPreviewState, { runId }: RunActivity) =>
   setEntry(state, runId, (entry) => withPreview(entry, "starting", ""));
 
+const appendText = (entry: PreviewEntry, messageId: string | null, delta: string) => {
+  const previous = entry.text;
+  const base = previous?.messageId === messageId ? previous.text : "";
+  const text = base.length >= maxTextLength ? base : base + delta;
+  return withPreview({ ...entry, text: { messageId, text } }, "responding", text);
+};
+
 const onText = (
   state: RunPreviewState,
   { runId, correlation }: RunActivity,
   event: NamedEvent<"TEXT_MESSAGE_CONTENT">,
-) =>
-  setEntry(state, runId, (entry) => {
-    const messageId = event.messageId ?? correlation.messageId ?? null;
-    const previous = entry.text;
-    const base = previous?.messageId === messageId ? previous.text : "";
-    const text = base.length >= maxTextLength ? base : base + agUiTextDelta(event);
-    return { ...withPreview(entry, "responding", text), text: { messageId, text } };
-  });
+) => {
+  const messageId = event.messageId ?? correlation.messageId ?? null;
+  return setEntry(state, runId, (entry) => appendText(entry, messageId, agUiTextDelta(event)));
+};
 
-const onToolStart = (state: RunPreviewState, runId: string, event: NamedEvent<"TOOL_CALL_START">) =>
-  setEntry(state, runId, (entry) => {
-    const name = event.toolCallName ?? "tool";
-    return {
-      ...withPreview(entry, name, ""),
-      tools: new Map(entry.tools).set(toolKey(runId, event), name),
-    };
-  });
+const onToolStart = (state: RunPreviewState, runId: string, event: NamedEvent<"TOOL_CALL_START">) => {
+  const name = event.toolCallName ?? "tool";
+  return setEntry(state, runId, (entry) =>
+    withPreview({ ...entry, tools: new Map(entry.tools).set(toolKey(runId, event), name) }, name, ""),
+  );
+};
 
 const onToolEnd = (
   state: RunPreviewState,
@@ -378,12 +379,14 @@ const foldTranscriptActivity = (state: TranscriptFold, activity: RunActivity) =>
   );
 };
 
+const applyTranscriptActivity = (current: TranscriptFold, activity: RunActivity) => {
+  if (current.lastSeq !== null && activity.seq <= current.lastSeq) return current;
+  const next = foldTranscriptActivity(current, activity);
+  return transcriptFold(next.order, next.byKey, activity.seq);
+};
+
 export const applyTranscriptActivities = (state: TranscriptFold, activities: ReadonlyArray<RunActivity>) =>
-  activities.reduce((current, activity) => {
-    if (current.lastSeq !== null && activity.seq <= current.lastSeq) return current;
-    const next = foldTranscriptActivity(current, activity);
-    return transcriptFold(next.order, next.byKey, activity.seq);
-  }, state);
+  activities.reduce(applyTranscriptActivity, state);
 
 export const foldTranscript = (activities: ReadonlyArray<RunActivity>) => {
   const state = applyTranscriptActivities(makeTranscriptFold(), activities);
@@ -436,13 +439,13 @@ const streamCompleted = (cause: Cause.Cause<ActivityError>) =>
   Option.exists(Cause.findErrorOption(cause), Cause.isNoSuchElementError);
 
 const streamReconnectable = (cause: Cause.Cause<ActivityError>) =>
-  Option.exists(Cause.findErrorOption(cause), (error) => {
-    if (!Schema.is(RpcClientError)(error)) return false;
-    return (
-      Predicate.isTagged(error.reason, "SocketOpenError") ||
-      Predicate.isTagged(error.reason, "SocketCloseError")
-    );
-  });
+  Option.exists(
+    Cause.findErrorOption(cause),
+    (error) =>
+      Schema.is(RpcClientError)(error) &&
+      (Predicate.isTagged(error.reason, "SocketOpenError") ||
+        Predicate.isTagged(error.reason, "SocketCloseError")),
+  );
 
 const completeTranscriptCell = (cell: TranscriptCell) => {
   cell.replaying = false;

@@ -74,6 +74,7 @@ const replayRequest = (speed: ReplaySpeed) =>
     workContext: {
       reference: { workItem: "#690", url: null },
       prose: { body: "", comments: [] },
+      resourceReferences: [],
       facts: {
         assignees: [],
         openBlockers: 0,

@@ -293,6 +293,7 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
       workContext: RunPlanWorkContext.make({
         reference: RunPlanWorkContextReference.make({ workItem: WorkItemId.make("#153"), url: null }),
         prose: RunPlanWorkContextProse.make({ body: "", comments: [] }),
+        resourceReferences: [],
         facts: RunPlanWorkContextFacts.make({
           assignees: [],
           openBlockers: 0,

@@ -8,10 +8,10 @@ import {
   WorkItemId,
   WorkspaceId,
 } from "@cogwork/contracts";
+import { describe, expect, it } from "@effect/vitest";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Schema from "effect/Schema";
-import { describe, expect, it } from "vitest";
 
 import {
   foldTranscript,
@@ -53,7 +53,8 @@ const reviewerCard = {
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 const json = <Value>(value: Value) => Option.getOrElse(encodeJson(value), () => "");
 
-const shell = (command: string, args = json({ command })) => tool({ args });
+const shell = (command: string, overrides: Partial<Extract<TranscriptEntry, { kind: "tool" }>> = {}) =>
+  tool({ args: json({ command }), ...overrides });
 
 const shellOutput = (output: string, exitCode = 0) =>
   json({ aggregated_output: output, exit_code: exitCode, status: "completed" });
@@ -123,7 +124,7 @@ describe("repoRelative", () => {
 describe("transcriptRows", () => {
   it("labels a shell call by its program and unwraps the result envelope", () => {
     const [row] = transcriptRows(
-      [shell("git status --short", undefined), { ...shell("git status --short"), result: shellOutput("ok") }],
+      [shell("git status --short"), shell("git status --short", { result: shellOutput("ok") })],
       true,
     );
 
@@ -133,7 +134,7 @@ describe("transcriptRows", () => {
   });
 
   it("marks a non-zero exit as failed", () => {
-    const [row] = transcriptRows([{ ...shell("git merge main"), result: shellOutput("CONFLICT", 1) }], true);
+    const [row] = transcriptRows([shell("git merge main", { result: shellOutput("CONFLICT", 1) })], true);
 
     if (row?.kind !== "work") throw new Error("expected a work row");
     expect(row.steps[0]).toMatchObject({ status: "failed" });
@@ -172,7 +173,7 @@ describe("transcriptRows", () => {
       [
         text('{"_tag":"implement","outcome":"stuck","summary":"Reading the brief."}'),
         shell("gh issue view 1"),
-        { ...shell("git status"), key: "tool:2" },
+        shell("git status", { key: "tool:2" }),
         text("second note", "text:2"),
       ],
       true,
@@ -186,7 +187,7 @@ describe("transcriptRows", () => {
 
   it("keeps a Subagent card in place between work rows", () => {
     const rows = transcriptRows(
-      [shell("gh issue view 1"), reviewerCard, { ...shell("git status"), key: "tool:2" }],
+      [shell("gh issue view 1"), reviewerCard, shell("git status", { key: "tool:2" })],
       false,
     );
 
@@ -205,7 +206,7 @@ describe("transcriptRows", () => {
   );
 
   it("clips an output too large to draw and says so", () => {
-    const [row] = transcriptRows([{ ...shell("cat big"), result: shellOutput("x".repeat(9000)) }], true);
+    const [row] = transcriptRows([shell("cat big", { result: shellOutput("x".repeat(9000)) })], true);
 
     if (row?.kind !== "work") throw new Error("expected a work row");
     expect(row.steps[0]?.detail).toHaveLength(8002);
@@ -215,7 +216,7 @@ describe("transcriptRows", () => {
 
 describe("stepBody", () => {
   it("gives the whole command back beside its output", () => {
-    const [row] = transcriptRows([{ ...shell("git status --short"), result: shellOutput("M a.ts") }], true);
+    const [row] = transcriptRows([shell("git status --short", { result: shellOutput("M a.ts") })], true);
 
     const step = row?.kind === "work" ? row.steps[0] : undefined;
     if (!step) throw new Error("expected a work row");
@@ -233,7 +234,7 @@ describe("runLine", () => {
   });
 
   it("names the command instead of the tool", () => {
-    const rows = transcriptRows([{ ...shell("gh pr checks"), complete: false }], false);
+    const rows = transcriptRows([shell("gh pr checks", { complete: false })], false);
 
     expect(runLine(rows, "running")).toBe("Running gh pr checks…");
   });
@@ -286,7 +287,7 @@ describe("non-shell tool results", () => {
   });
 
   it("clips a raw string result as well as an enveloped one", () => {
-    const [row] = transcriptRows([{ ...shell("cat big"), result: "y".repeat(9000) }], true);
+    const [row] = transcriptRows([shell("cat big", { result: "y".repeat(9000) })], true);
 
     if (row?.kind !== "work") throw new Error("expected a work row");
     expect(row.steps[0]?.note).toBe("Clipped from 9,000 characters");
@@ -317,7 +318,7 @@ describe("non-tool steps", () => {
   });
 
   it("treats an unfinished tool as complete once the run has ended", () => {
-    const [row] = transcriptRows([{ ...shell("git status"), complete: false }], true);
+    const [row] = transcriptRows([shell("git status", { complete: false })], true);
 
     if (row?.kind !== "work") throw new Error("expected a work row");
     expect(row.steps[0]).toMatchObject({ status: "done" });
@@ -396,17 +397,18 @@ describe("headingLine while history replays", () => {
     pulled([...chunk.map(watched), ...(index === history.length - 1 ? [historyEnd] : [])]),
   );
 
+  type Snapshot = ReturnType<ReturnType<typeof makeTranscriptSource>>;
+
+  const headingOf = (status: RunStatus, snapshot: Snapshot) =>
+    headingLine(
+      transcriptRows(AsyncResult.isSuccess(snapshot) ? snapshot.value.entries : [], status !== "running"),
+      status,
+      transcriptReplaying(snapshot),
+    );
+
   const headings = (status: RunStatus, results: ReadonlyArray<ActivityResult>) => {
     const source = makeTranscriptSource();
-    return results.map((result) => {
-      const snapshot = source(result);
-      const entries = AsyncResult.isSuccess(snapshot) ? snapshot.value.entries : [];
-      return headingLine(
-        transcriptRows(entries, status !== "running"),
-        status,
-        transcriptReplaying(snapshot),
-      );
-    });
+    return results.map((result) => headingOf(status, source(result)));
   };
 
   const distinctInOrder = (values: ReadonlyArray<string>) =>

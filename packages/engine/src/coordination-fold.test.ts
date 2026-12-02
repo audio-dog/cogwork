@@ -40,7 +40,7 @@ describe("coordination fold", () => {
       name: "does not count or reset from another Operation",
       attempts: [
         attempt("failed", 1),
-        { ...attempt("succeeded", 2), operation: operationOf("verify") },
+        { operation: operationOf("verify"), outcome: "succeeded", atMillis: 2, lineage: lineage() },
         attempt("failed", 3),
       ],
       handbacks: [],
@@ -148,7 +148,10 @@ describe("coordination fold", () => {
   it("delays the failed revision after an earlier revision was processed", () => {
     const view = fold(
       {
-        ...ledger([attempt("failed", 1)]),
+        claim: null,
+        attempts: [attempt("failed", 1)],
+        handbacks: [],
+        parks: [],
         revision: { observed: "2", processed: { [operation.workflow]: "1" } },
       },
       "cogwork",
@@ -270,8 +273,11 @@ describe("coordination fold", () => {
     it(`reports the failed attempt behind a failure park: ${name}`, () => {
       const view = fold(
         {
-          ...ledger([attempt("failed", 1), attempt("succeeded", 2), attempt("failed", 3)], handbacks),
+          claim: null,
+          attempts: [attempt("failed", 1), attempt("succeeded", 2), attempt("failed", 3)],
+          handbacks,
           parks: [{ reason, operation, atMillis: 4 }, ...otherParks],
+          revision: null,
         },
         "cogwork",
         0,

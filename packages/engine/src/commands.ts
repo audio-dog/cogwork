@@ -83,10 +83,10 @@ const registeredWorkspace = Effect.fn("Daemon.registeredWorkspace")(function* (i
   });
 });
 
-const orUnavailable = <A>(target: A | null, message: string) =>
-  target === null
-    ? Effect.fail(new IssueTrackerError({ reason: "unavailable", message }))
-    : Effect.succeed(target);
+const orUnavailable = <A>(target: A, message: string) =>
+  Effect.fromNullishOr(target).pipe(
+    Effect.mapError(() => new IssueTrackerError({ reason: "unavailable", message })),
+  );
 
 const githubRepoTarget = (workspace: RegisteredWorkspace, connection: ConnectionBindingId) =>
   orUnavailable(
@@ -142,7 +142,7 @@ export const getIssueTrackerPeople = Effect.fn("Daemon.GetIssueTrackerPeople")(f
     });
   }
   const people = yield* orUnavailable(
-    issueTrackerPeople.get(tracker) ?? null,
+    issueTrackerPeople.get(tracker),
     `Issue tracker ${tracker} has no people list`,
   );
   const listed = yield* people(workspace, payload.connection);
@@ -325,7 +325,7 @@ const requireConfiguredBinding = Effect.fn("Daemon.requireConfiguredConnectionBi
   return yield* requireBinding(connectionId, system);
 });
 
-const contributionSettingRefusal = (update: ContributionSettingUpdate, registry: RegistryState) => {
+const requireRegisteredOverlay = (update: ContributionSettingUpdate, registry: RegistryState) => {
   const cell = ContributionSettingUpdate.match(update, {
     Set: ({ row }) => row,
     Clear: ({ cell }) => cell,
@@ -334,22 +334,22 @@ const contributionSettingRefusal = (update: ContributionSettingUpdate, registry:
     SettingsProfile: () => null,
     PrivateWorkspaceOverlay: ({ workspace }) => workspace,
   });
-  if (overlayWorkspace && !workspaceIsRegistered(registry, overlayWorkspace)) {
-    return ContributionSettingRefused.make({
-      contribution: cell.contribution.id,
-      source: "Workspace registry",
-      reason: `Workspace ${overlayWorkspace} is not registered`,
-    });
-  }
-  return null;
+  return overlayWorkspace && !workspaceIsRegistered(registry, overlayWorkspace)
+    ? Effect.fail(
+        ContributionSettingRefused.make({
+          contribution: cell.contribution.id,
+          source: "Workspace registry",
+          reason: `Workspace ${overlayWorkspace} is not registered`,
+        }),
+      )
+    : Effect.void;
 };
 
 export const setContributionSetting = Effect.fn("Daemon.SetContributionSetting")(function* (payload: {
   readonly update: ContributionSettingUpdate;
 }) {
   const registry = yield* (yield* WorkspaceRegistry).state;
-  const refusal = contributionSettingRefusal(payload.update, registry);
-  if (refusal) return yield* refusal;
+  yield* requireRegisteredOverlay(payload.update, registry);
   const store = yield* ControlStore;
   return yield* publishControlStoreMutation(store, store.updateContributionSetting(payload.update));
 });

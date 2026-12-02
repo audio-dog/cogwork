@@ -3,8 +3,10 @@ import { assert, describe, it } from "@effect/vitest";
 import { EventType } from "@tanstack/ai";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
+import type { MakeCodexAdapter } from "./harness";
 import {
   authenticatedMcp,
   createSandbox,
@@ -16,115 +18,103 @@ import {
   runner,
 } from "./harness-fixtures";
 
+const missingCodexAdapter: MakeCodexAdapter = () => {
+  throw Object.assign(new Error("spawn codex ENOENT"), { code: "ENOENT" });
+};
+
 describe("codexRunner failures", { timeout: 30_000 }, () => {
   it.layer(harnessLayer)((it) => {
     it.effect("classifies emitted Codex authentication errors after preserving the event", () =>
-      Effect.scoped(
-        Effect.gen(function* () {
-          const handle = yield* createSandbox();
-          const checkoutPath = yield* initializeRepository(handle);
-          const fs = yield* FileSystem.FileSystem;
-          const events: Array<Harness.AgUiEvent> = [];
-          const harness = Harness.make([
-            runner({ codexExecutable: fakeCodexExecutable(" --fake-turn-error=not-logged-in") }),
-          ]);
-          const error = yield* harness
-            .run(
-              makeRequest({
-                checkoutPath,
-                session: freshSession,
-                mcpSkills: authenticatedMcp("error-secret"),
-              }),
-            )
-            .pipe(
-              Stream.runForEach((event) => Effect.sync(() => events.push(event))),
-              Effect.flip,
-            );
+      Effect.gen(function* () {
+        const handle = yield* createSandbox();
+        const checkoutPath = yield* initializeRepository(handle);
+        const fs = yield* FileSystem.FileSystem;
+        const events = yield* Ref.make<ReadonlyArray<Harness.AgUiEvent>>([]);
+        const harness = Harness.make([
+          runner({ codexExecutable: fakeCodexExecutable(" --fake-turn-error=not-logged-in") }),
+        ]);
+        const error = yield* harness
+          .run(
+            makeRequest({
+              checkoutPath,
+              session: freshSession,
+              mcpSkills: authenticatedMcp("error-secret"),
+            }),
+          )
+          .pipe(
+            Stream.runForEach((event) => Ref.update(events, (current) => [...current, event])),
+            Effect.flip,
+          );
 
-          assert.isTrue(events.some((event) => event.type === EventType.RUN_ERROR));
-          assert.strictEqual(error.reason, "credential");
-          assert.isFalse(error.retryable);
-          assert.include(error.message, "codex login");
-          assert.isFalse(yield* fs.exists(`${checkoutPath}/.codex/config.toml`));
-        }),
-      ),
+        assert.isTrue((yield* Ref.get(events)).some((event) => event.type === EventType.RUN_ERROR));
+        assert.strictEqual(error.reason, "credential");
+        assert.isFalse(error.retryable);
+        assert.include(error.message, "codex login");
+        assert.isFalse(yield* fs.exists(`${checkoutPath}/.codex/config.toml`));
+      }).pipe(Effect.scoped),
     );
 
     it.effect("keeps emitted provider failures retryable", () =>
-      Effect.scoped(
-        Effect.gen(function* () {
-          const handle = yield* createSandbox();
-          const checkoutPath = yield* initializeRepository(handle);
-          const harness = Harness.make([
-            runner({ codexExecutable: fakeCodexExecutable(" --fake-turn-error=network-reset") }),
-          ]);
-          const error = yield* harness
-            .run(makeRequest({ checkoutPath, session: freshSession }))
-            .pipe(Stream.runDrain, Effect.flip);
+      Effect.gen(function* () {
+        const handle = yield* createSandbox();
+        const checkoutPath = yield* initializeRepository(handle);
+        const harness = Harness.make([
+          runner({ codexExecutable: fakeCodexExecutable(" --fake-turn-error=network-reset") }),
+        ]);
+        const error = yield* harness
+          .run(makeRequest({ checkoutPath, session: freshSession }))
+          .pipe(Stream.runDrain, Effect.flip);
 
-          assert.strictEqual(error.reason, "turn");
-          assert.isTrue(error.retryable);
-        }),
-      ),
+        assert.strictEqual(error.reason, "turn");
+        assert.isTrue(error.retryable);
+      }).pipe(Effect.scoped),
     );
 
     it.effect("keeps executable wording in emitted turn failures retryable", () =>
-      Effect.scoped(
-        Effect.gen(function* () {
-          const handle = yield* createSandbox();
-          const checkoutPath = yield* initializeRepository(handle);
-          const harness = Harness.make([
-            runner({ codexExecutable: fakeCodexExecutable(" --fake-turn-error=spawn-codex-ENOENT") }),
-          ]);
-          const error = yield* harness
-            .run(makeRequest({ checkoutPath, session: freshSession }))
-            .pipe(Stream.runDrain, Effect.flip);
+      Effect.gen(function* () {
+        const handle = yield* createSandbox();
+        const checkoutPath = yield* initializeRepository(handle);
+        const harness = Harness.make([
+          runner({ codexExecutable: fakeCodexExecutable(" --fake-turn-error=spawn-codex-ENOENT") }),
+        ]);
+        const error = yield* harness
+          .run(makeRequest({ checkoutPath, session: freshSession }))
+          .pipe(Stream.runDrain, Effect.flip);
 
-          assert.strictEqual(error.reason, "turn");
-          assert.isTrue(error.retryable);
-        }),
-      ),
+        assert.strictEqual(error.reason, "turn");
+        assert.isTrue(error.retryable);
+      }).pipe(Effect.scoped),
     );
 
     it.effect("keeps incompatible wording in emitted turn failures retryable", () =>
-      Effect.scoped(
-        Effect.gen(function* () {
-          const handle = yield* createSandbox();
-          const checkoutPath = yield* initializeRepository(handle);
-          const harness = Harness.make([
-            runner({ codexExecutable: fakeCodexExecutable(" --fake-turn-error=incompatible-tool-output") }),
-          ]);
-          const error = yield* harness
-            .run(makeRequest({ checkoutPath, session: freshSession }))
-            .pipe(Stream.runDrain, Effect.flip);
+      Effect.gen(function* () {
+        const handle = yield* createSandbox();
+        const checkoutPath = yield* initializeRepository(handle);
+        const harness = Harness.make([
+          runner({ codexExecutable: fakeCodexExecutable(" --fake-turn-error=incompatible-tool-output") }),
+        ]);
+        const error = yield* harness
+          .run(makeRequest({ checkoutPath, session: freshSession }))
+          .pipe(Stream.runDrain, Effect.flip);
 
-          assert.strictEqual(error.reason, "turn");
-          assert.isTrue(error.retryable);
-        }),
-      ),
+        assert.strictEqual(error.reason, "turn");
+        assert.isTrue(error.retryable);
+      }).pipe(Effect.scoped),
     );
 
     it.effect("classifies thrown native launch failures", () =>
-      Effect.scoped(
-        Effect.gen(function* () {
-          const handle = yield* createSandbox();
-          const checkoutPath = yield* initializeRepository(handle);
-          const harness = Harness.make([
-            runner({
-              makeAdapter: () => {
-                throw Object.assign(new Error("spawn codex ENOENT"), { code: "ENOENT" });
-              },
-            }),
-          ]);
-          const error = yield* harness
-            .run(makeRequest({ checkoutPath, session: freshSession }))
-            .pipe(Stream.runDrain, Effect.flip);
+      Effect.gen(function* () {
+        const handle = yield* createSandbox();
+        const checkoutPath = yield* initializeRepository(handle);
+        const harness = Harness.make([runner({ makeAdapter: missingCodexAdapter })]);
+        const error = yield* harness
+          .run(makeRequest({ checkoutPath, session: freshSession }))
+          .pipe(Stream.runDrain, Effect.flip);
 
-          assert.strictEqual(error.reason, "missing-harness");
-          assert.isFalse(error.retryable);
-          assert.include(error.message, "Install Codex CLI");
-        }),
-      ),
+        assert.strictEqual(error.reason, "missing-harness");
+        assert.isFalse(error.retryable);
+        assert.include(error.message, "Install Codex CLI");
+      }).pipe(Effect.scoped),
     );
 
     it.effect("reports missing, incompatible, and logged-out Runtime Hosts", () =>
