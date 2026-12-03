@@ -1,0 +1,119 @@
+packages/engine/src/clock-source.test.ts
+  s_1125c12819a8a2::t_9cb19a5587918e 18,176
+packages/engine/src/clock-source.ts
+  s_1125c12819a8a2::t_01ed4a7a6c3164 407,423
+packages/engine/src/daemon-engine.ts
+  s_1125c12819a8a2::t_15b704eb83b753 19,25,33-34,123,201-204,220
+packages/engine/src/daemon-handlers.ts
+  s_1125c12819a8a2::t_3105ef6aab809b 8,88
+packages/engine/src/granola-source-adapters.ts
+  s_1125c12819a8a2::t_3d21fbaf1a102a 417
+packages/engine/src/granola-source-fixtures.ts
+  s_1125c12819a8a2::t_37a0a994245965 24,181
+packages/engine/src/granola-source.test.ts
+  s_1125c12819a8a2::t_d67e09066851ec 10,30,87,105,124,154,395
+packages/engine/src/granola-source.ts
+  s_1125c12819a8a2::t_eac69bffaf33f3 152
+configs/lint/areas/c-02.ts
+  s_3a29666cf691ed::t_ba5d60ff356cc2 30-47
+configs/lint/areas/d-02.ts
+  s_3a29666cf691ed::t_2a8e01613e6985 18-35
+packages/engine/src/coordination-control-store.ts
+  s_8ccf610a1fe4c7::t_13e0ae03cda72d 16,24-29,410-411
+packages/engine/src/daemon-composition-coding-template.test.ts
+  s_8ccf610a1fe4c7::t_2c1199f3a025a1 1-11,28,38-39,42,45-46,49,66
+packages/engine/src/daemon-composition-crash-recovery.test.ts
+  s_e56300c9632a1d::t_afe720d8ad88c8 1-10,19,22,26
+packages/engine/src/daemon-composition-fixtures.ts
+  s_8ccf610a1fe4c7::t_b91c05434d4439 1-6,48,173-178,188,210-221,225-231
+packages/engine/src/daemon-composition-slack-review-fixtures.ts
+  s_543c20ccd3b201::t_c1b4a759298474 196,202,217-218
+packages/engine/src/daemon-composition-slack-review.test.ts
+  s_8ccf610a1fe4c7::t_b83cb2bae69504 1-9,13,37,40-41,44,48-51,54-58,68,92,105,107,111,113,118,167
+packages/engine/src/daemon-composition-watch-events.test.ts
+  s_e56300c9632a1d::t_9465d27608b600 9,25,28
+packages/engine/src/daemon-composition-worktree-maintenance.test.ts
+  s_8ccf610a1fe4c7::t_8439cf8da0d976 1,22-24,36-37
+packages/engine/src/daemon-watch.ts
+  s_8ccf610a1fe4c7::t_0bbc53e830ad2a 4-5,16,28,30,49,51,58,60-61,102-104,107-108,110,124,128,133,157-160
+packages/engine/src/event-publisher.ts
+  s_8ccf610a1fe4c7::t_a456b216bc7409 112
+packages/engine/src/external-harness-runtime-events.ts
+  s_049c753b495891::t_94a519ffc1dc5d 4,33-36,42-45
+packages/engine/src/external-harness-runtime-fixtures.ts
+  s_4bc6fe1ec2417e::t_f34738440b2cc8 38,129,131,314
+packages/engine/src/external-harness-runtime-launch.test.ts
+  s_4bc6fe1ec2417e::t_325275b0aa270d 1,188
+packages/engine/src/external-harness-runtime-local-process.test.ts
+  s_e56300c9632a1d::t_1b98c007cb4b96 2,4,44
+packages/engine/src/external-harness-runtime-local-process.ts
+  s_8ccf610a1fe4c7::t_adcb4fad8e454f 16-21
+packages/engine/src/external-harness-runtime-mcp.test.ts
+  s_e56300c9632a1d::t_1174c476c6b846 4,7-8,51,121-139
+packages/engine/src/external-harness-runtime-workspace.ts
+  s_3a29666cf691ed::t_9ec583eb53768f 17-18,28,83,86-91,116-121,125-131,137-143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b737deb7210d7a47a3ef0d69e47355c12bd31277",
+  "prompts": {},
+  "sessions": {
+    "s_049c753b495891": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5bbc4c9b15a67bcd",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3a29666cf691ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "972a1c5c-ad8c-4c51-bb73-c88da8cd029f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4bc6fe1ec2417e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a0b5e4b7b36e4f0f9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_543c20ccd3b201": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dfdb74cb-6ada-4d57-9daa-e2d0da6fd25a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8ccf610a1fe4c7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "39c00d39-4d09-4f1c-a271-bd72651bd328",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e56300c9632a1d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0fc58b43-03ff-4d94-b824-744fda6d6d8d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
