@@ -1,0 +1,25 @@
+docs/research/runs-stopped-by-cogwork-restrictions-cases.md
+  s_b41db5acb4ba2a::t_5352694bf3e276 1-154
+  s_b41db5acb4ba2a::t_d36737a4b3f658 155-156
+docs/research/runs-stopped-by-cogwork-restrictions.md
+  s_b41db5acb4ba2a::t_387980774850c0 1-166
+  s_b41db5acb4ba2a::t_d7c01b87c63848 167-170
+docs/research/runs-stopped-by-cogwork-restrictions-method.md
+  s_b41db5acb4ba2a::t_4f4876c29e0fae 1-137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2c5dd8500895090e4c00475e2ac0a5a2bad01a64",
+  "prompts": {},
+  "sessions": {
+    "s_b41db5acb4ba2a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "f570f015-d7a1-4155-9af9-988474ae6587",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
