@@ -1,0 +1,41 @@
+packages/contracts/src/workflow-validation.test.ts
+  s_1125c12819a8a2::t_88baa874a65e31 3,27,94,444-454,459-462
+packages/contracts/src/workflow-edit.test.ts
+  s_4da2b4d06986d2::t_745e46a2733c05 6-7,48,140-143
+packages/contracts/src/workflow-edit.ts
+  s_0e3a97e1ebdd19::t_b01eb8da0140a1 109
+packages/contracts/src/workspace.test.ts
+  s_0e3a97e1ebdd19::t_39ff5047a94f97 2,17-18,132-145,147-150
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1463652d056118ab04864c886ca718c0d04db8f6",
+  "prompts": {},
+  "sessions": {
+    "s_0e3a97e1ebdd19": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69a70792-5b42-4325-9414-1724021bfa5d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4da2b4d06986d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a86fdea01bb829f0b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
