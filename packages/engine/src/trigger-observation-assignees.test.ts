@@ -27,6 +27,7 @@ import {
 import { pullClientLayer } from "./github/trigger-source-fixtures";
 import { IssueTrackerError, type TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
+import { emptyService } from "./source-control";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";
 import { item, label, newCommentKey, tracker } from "./tracker-trigger-source-fixtures";
 import {
@@ -319,6 +320,7 @@ describe("TriggerObservation", () => {
         const trackerSource = trackerTriggerSourceOf(
           "github",
           tracker({ labelled: [ownedItem] }),
+          emptyService.openPullRequests,
           Ref.get(registryState),
           null,
         );
@@ -367,6 +369,7 @@ describe("TriggerObservation", () => {
         const trackerSource = trackerTriggerSourceOf(
           "github",
           tracker({ changed: [ownedItem], labelled: [ownedItem] }),
+          emptyService.openPullRequests,
           Effect.succeed({ workspaces: [selectedWorkspace], failures: [] }),
           null,
         );

@@ -7,6 +7,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { IssueTrackerError, type ListedTrackerItem, type TrackerComment } from "./issue-tracker";
 import type { WorkspaceIssueTrackerBinding } from "./projector";
+import { emptyService } from "./source-control";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";
 import {
   registryState,
@@ -108,7 +109,13 @@ describe("reuses the reads of an issue whose change time did not move", () => {
   });
 
   const sourceOver = (states: ReadonlyArray<PollState>, reads: Array<{ poll: number; read: string }>) =>
-    trackerTriggerSourceOf("github", countingTracker(states, reads), Effect.succeed(registryState), null);
+    trackerTriggerSourceOf(
+      "github",
+      countingTracker(states, reads),
+      emptyService.openPullRequests,
+      Effect.succeed(registryState),
+      null,
+    );
 
   it.effect.each([
     {

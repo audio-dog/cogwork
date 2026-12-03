@@ -18,6 +18,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import type { RegisteredWorkspace } from "../projector";
+import { emptyService } from "../source-control";
 import { trackerTriggerSourceOf } from "../tracker-trigger-source";
 import { triggerEventsOf } from "../tracker-trigger-source-fixtures";
 import { matchTriggerEvent } from "../trigger-observation-subscriptions";
@@ -48,6 +49,7 @@ const linearTrackerInstance = (client: LinearClientService) =>
   trackerTriggerSourceOf(
     "linear",
     issueReadsOf(client),
+    emptyService.openPullRequests,
     Effect.succeed({ workspaces: [workspace], failures: [] }),
     null,
   );

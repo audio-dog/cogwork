@@ -13,6 +13,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import type { RegisteredWorkspace, RegistryState } from "../projector";
+import { emptyService, type SourceControlProviderService } from "../source-control";
 import { trackerTriggerSourceOf } from "../tracker-trigger-source";
 import {
   type ConditionState,
@@ -36,7 +37,8 @@ export const githubTrackerInstance = (
   client: GitHubClientService,
   registry: Effect.Effect<RegistryState>,
   artifacts: WorkflowArtifactStoreService | null = null,
-) => trackerTriggerSourceOf("github", issueReadsOf(client), registry, artifacts);
+  openPullRequests: SourceControlProviderService["openPullRequests"] = emptyService.openPullRequests,
+) => trackerTriggerSourceOf("github", issueReadsOf(client), openPullRequests, registry, artifacts);
 
 export const workspaceId = WorkspaceId.make("github-workspace");
 export const workspace: RegisteredWorkspace = {

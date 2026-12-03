@@ -65,6 +65,7 @@ export const conditionEventsOf = ({
   _tag,
   conditions,
   filters,
+  stackSelection: _stackSelection,
   ...described
 }: ReportedConditionState): ReadonlyArray<TriggerEvent> => {
   const filterResults = filterResultsOf(filters);
