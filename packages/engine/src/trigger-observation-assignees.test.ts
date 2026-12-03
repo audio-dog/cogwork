@@ -416,7 +416,7 @@ describe("TriggerObservation", () => {
         yield* scripted.emit({
           ...conditionStateOf({
             ...selectedEvent,
-            key: { _tag: "PullRequest", workspace: selectedWorkspaceId, number: 10 },
+            key: WorkItemRef.cases.PullRequest.make({ workspace: selectedWorkspaceId, number: 10 }),
             entry: checksFailedKey,
             revision: "checks:head-sha:test:failure",
           }),
