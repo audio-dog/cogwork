@@ -1,0 +1,39 @@
+packages/engine/src/daemon-composition-coding-template.test.ts
+  s_b41db5acb4ba2a::t_237e9748fdb973 1,5,13-14,22
+packages/engine/src/daemon-composition-fixtures.ts
+  s_b39bf2e2fa57ea::t_137b8c980512f2 344
+  s_4e12693449dd7f::t_16277425fbfad4 305-343
+  s_b39bf2e2fa57ea::t_1e594c1b357ca1 2-5,8-9,12,16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bb45b12561050dd292d767cb6b4fe3d02d79eadd",
+  "prompts": {},
+  "sessions": {
+    "s_4e12693449dd7f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b83cbefe-e490-4205-acaa-1044c554cf8f",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b39bf2e2fa57ea": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e5299fe6-d77c-493b-af1f-a1c8effcf1b5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b41db5acb4ba2a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "f570f015-d7a1-4155-9af9-988474ae6587",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
