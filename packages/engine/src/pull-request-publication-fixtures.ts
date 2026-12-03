@@ -1,6 +1,11 @@
 import { BranchName, type StackedOn, WorkItemId, WorkItemRef } from "@cogwork/contracts";
 
-import type { PullRequestState, ResolvedPullRequest } from "./source-control";
+import type {
+  OpenPullRequest,
+  PullRequestStack,
+  PullRequestState,
+  ResolvedPullRequest,
+} from "./source-control";
 import { workspaceWith } from "./worktree-fixtures";
 
 export const workspace = workspaceWith();
@@ -28,3 +33,18 @@ export const mergedBelow: PullRequestState = {
   baseBranch: "1399-lower",
   mergeCommit: "abc123",
 };
+
+export const openPullRequestIn = (
+  number: number,
+  headBranch: string,
+  stack: PullRequestStack | null,
+): OpenPullRequest => ({
+  number,
+  headBranch,
+  baseBranch: "main",
+  draft: false,
+  author: "cogwork",
+  closingIssueNumbers: [],
+  sameRepositoryHead: true,
+  stack,
+});

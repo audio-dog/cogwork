@@ -64,7 +64,7 @@ interface Scenario {
   readonly existing?: ResolvedPullRequest;
   readonly stackedOn?: StackedOn;
   readonly below?: PullRequestState;
-  readonly stackFailures?: number;
+  readonly stackFailsOnce?: boolean;
   readonly pushFailure?: GitError;
   readonly openGate?: {
     readonly opening: Deferred.Deferred<void>;
@@ -123,7 +123,7 @@ const publicationTools = Effect.fn("test.publicationTools")(function* (scenario:
     stackPullRequest: (_selected, below, pullRequest) =>
       Ref.updateAndGet(stacked, (current) => [...current, [below, pullRequest] as const]).pipe(
         Effect.flatMap((calls) =>
-          calls.length <= (scenario.stackFailures ?? 0) ? Effect.fail(stackRefused) : Effect.succeed(7),
+          scenario.stackFailsOnce && calls.length === 1 ? Effect.fail(stackRefused) : Effect.succeed(7),
         ),
       ),
     openWorkflowPullRequest: (selected, input) =>
@@ -272,6 +272,15 @@ describe("publish-pull-request engine tool", () => {
           },
           input: content,
           expected: { step: "push", reason: `head ${runBranch} is not ahead of origin/${belowBranch}` },
+          pushed: [],
+        },
+        {
+          scenario: { stackedOn: stackedOnBelow, below: { ...openBelow, headBranch: "production" } },
+          input: content,
+          expected: {
+            step: "base",
+            reason: `the pull request #1400 that the Work item is stacked on has head production, not the branch ${belowBranch} that the Engine cut from`,
+          },
           pushed: [],
         },
         {
@@ -439,7 +448,7 @@ describe("publish-pull-request engine tool", () => {
     Effect.gen(function* () {
       const { tools, opened, stacked } = yield* publicationTools({
         stackedOn: stackedOnBelow,
-        stackFailures: 1,
+        stackFailsOnce: true,
       });
 
       const first = yield* callPublish(tools, content);

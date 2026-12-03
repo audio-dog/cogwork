@@ -21,12 +21,14 @@ import type { HarnessRequest } from "./harness";
 import { IssueTrackerError } from "./issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import { emptyRegistry, type RegisteredWorkspace } from "./projector";
-import { RunLedger } from "./run-ledger";
 import {
-  emptyService as emptySourceControl,
-  type OpenPullRequest,
-  type ResolvedPullRequest,
-} from "./source-control";
+  belowBranch,
+  openBelow,
+  openPullRequestIn,
+  stackedOnBelow,
+} from "./pull-request-publication-fixtures";
+import { RunLedger } from "./run-ledger";
+import { emptyService as emptySourceControl, type ResolvedPullRequest } from "./source-control";
 import { admission } from "./workflow-run-admissions-fixtures";
 import { decodeWorkItem, document, workflowServiceFor } from "./workflow-run-documents-fixtures";
 import { previousResultIssues, requirements, resultEvent, testProgram } from "./workflow-run-fixtures";
@@ -90,19 +92,6 @@ const retryableReadFailure = new IssueTrackerError({
   message: "GitHub did not answer",
 });
 
-const stackedOnBelow: StackedOn = { pullRequest: 1400, headBranch: BranchName.make("1400-below"), stack: 7 };
-
-const inStack = (number: number, headBranch: string, stacked: boolean): OpenPullRequest => ({
-  number,
-  headBranch,
-  baseBranch: "main",
-  draft: false,
-  author: "cogwork",
-  closingIssueNumbers: [],
-  sameRepositoryHead: true,
-  stack: stacked ? { number: 7, position: 1, size: 2 } : null,
-});
-
 interface PublishingScenario {
   readonly stackedOn?: StackedOn;
   readonly existing?: ResolvedPullRequest;
@@ -129,8 +118,7 @@ const runPublishing = Effect.fn("test.runPublishing")(
             ? Effect.fail(retryableReadFailure)
             : Effect.map(Ref.get(openPullRequests), (current) => current.at(0) ?? null),
         ),
-      pullRequestState: () =>
-        Effect.succeed({ state: "open" as const, headBranch: "1400-below", baseBranch: "main" }),
+      pullRequestState: () => Effect.succeed(openBelow),
       stackPullRequest: (_selected, below, pullRequest) =>
         recordWrite(`stack ${pullRequest} on ${below}`).pipe(
           Effect.andThen(Ref.update(stacked, (current) => [...current, pullRequest])),
@@ -139,9 +127,13 @@ const runPublishing = Effect.fn("test.runPublishing")(
       openPullRequests: () =>
         Effect.all([Ref.get(openPullRequests), Ref.get(stacked)], { concurrency: 1 }).pipe(
           Effect.map(([current, stackedNumbers]) => [
-            inStack(1400, "1400-below", true),
+            openPullRequestIn(1400, belowBranch, { number: 7, position: 1, size: 2 }),
             ...current.map(({ number, headBranch }) =>
-              inStack(number, headBranch, stackedNumbers.includes(number)),
+              openPullRequestIn(
+                number,
+                headBranch,
+                stackedNumbers.includes(number) ? { number: 7, position: 2, size: 2 } : null,
+              ),
             ),
           ]),
         ),
@@ -322,32 +314,6 @@ describe("WorkflowRun", () => {
             writes: [
               `open ${stackedRun.run?.branch} ${keyOf(issue)}:${stackedRun.run?.operation}:${stackedRun.run?.id}:publish-pull-request`,
               "stack 1500 on 1400",
-            ],
-          },
-        );
-      }),
-  );
-
-  it.effect(
-    "fails the attempt of a stacked Work item whose pull request is on the branch below but in no stack",
-    () =>
-      Effect.gen(function* () {
-        const unstacked = yield* runPublishing(publishingDocument, {
-          stackedOn: stackedOnBelow,
-          existing: { ...openPullRequestOn("1400-below"), number: 1490 },
-          agentPublishes: false,
-        });
-
-        assert.deepStrictEqual(
-          { outcomes: unstacked.outcomes, attempts: unstacked.attempts },
-          {
-            outcomes: ["retry"],
-            attempts: [
-              {
-                outcome: "failed",
-                reason:
-                  "The agent did not publish the pull request: the Work item's open pull request #1490 is not in the stack of pull request #1400 below it.",
-              },
             ],
           },
         );

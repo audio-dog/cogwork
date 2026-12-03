@@ -11,6 +11,7 @@ import * as Schema from "effect/Schema";
 import { Coordination } from "./coordination";
 import type { RegisteredWorkspace } from "./projector";
 import {
+  type PullRequestStack,
   type PullRequestState,
   type ResolvedPullRequest,
   SourceControlProvider,
@@ -43,29 +44,30 @@ class PublicationFailed extends Data.TaggedError("PublicationFailed")<{
 const failedAt = (step: PublicationStep) => (error: { readonly message: string }) =>
   new PublicationFailed({ step, reason: error.message });
 
-interface PublishedPullRequest {
-  readonly number: number;
-  readonly url: string;
-  readonly base: string;
-  readonly created: boolean;
-}
-
 interface PublicationTarget {
   readonly base: string;
   readonly below: number | null;
 }
 
+const openBelow = ({ headBranch }: PullRequestState, stackedOn: StackedOn) =>
+  headBranch === stackedOn.headBranch
+    ? Effect.succeed({ base: headBranch, below: stackedOn.pullRequest })
+    : new PublicationFailed({
+        step: "base",
+        reason: `the pull request #${stackedOn.pullRequest} that the Work item is stacked on has head ${headBranch}, not the branch ${stackedOn.headBranch} that the Engine cut from`,
+      });
+
 const targetFromBelow = {
-  open: ({ headBranch }, below) => Effect.succeed({ base: headBranch, below }),
+  open: openBelow,
   merged: ({ baseBranch }) => Effect.succeed({ base: baseBranch, below: null }),
-  closed: (_state, below) =>
+  closed: (_state, { pullRequest }) =>
     new PublicationFailed({
       step: "base",
-      reason: `the pull request #${below} that the Work item is stacked on is closed without a merge`,
+      reason: `the pull request #${pullRequest} that the Work item is stacked on is closed without a merge`,
     }),
 } satisfies Record<
   PullRequestState["state"],
-  (state: PullRequestState, below: number) => Effect.Effect<PublicationTarget, PublicationFailed>
+  (state: PullRequestState, stackedOn: StackedOn) => Effect.Effect<PublicationTarget, PublicationFailed>
 >;
 
 const correctTarget = Effect.fn("PullRequestPublication.correctTarget")(function* (
@@ -74,7 +76,7 @@ const correctTarget = Effect.fn("PullRequestPublication.correctTarget")(function
 ) {
   if (stackedOn === null) return { base: baseBranchOf(workspace.config.worktrees), below: null };
   const below = yield* (yield* SourceControlProvider).pullRequestState(workspace, stackedOn.pullRequest);
-  return yield* targetFromBelow[below.state](below, stackedOn.pullRequest);
+  return yield* targetFromBelow[below.state](below, stackedOn);
 });
 
 const newPullRequestContent = ({ title = "", body }: typeof PublicationInput.Type) =>
@@ -187,7 +189,7 @@ export const publish = Effect.fn("PullRequestPublication.publish")(
     const existing = yield* (yield* SourceControlProvider)
       .resolvePullRequest(request.workspace, request.item)
       .pipe(Effect.mapError(failedAt("find")));
-    const pullRequest: PublishedPullRequest =
+    const pullRequest =
       existing === null
         ? yield* openPullRequest(request, input, target.base)
         : yield* pushToOpenPullRequest(request, existing, target.base);
@@ -214,6 +216,11 @@ const mismatchOf = (request: VerificationRequest, base: string, pullRequest: Res
     { field: "base", found: pullRequest.baseBranch, expected: base },
   ].find(({ found, expected }) => found !== expected);
 
+const isDirectlyAbove = (
+  upper: PullRequestStack | null | undefined,
+  lower: PullRequestStack | null | undefined,
+) => upper != null && lower != null && upper.number === lower.number && upper.position === lower.position + 1;
+
 const missingStackEntry = Effect.fn("PullRequestPublication.missingStackEntry")(function* (
   workspace: RegisteredWorkspace,
   below: number | null,
@@ -221,12 +228,10 @@ const missingStackEntry = Effect.fn("PullRequestPublication.missingStackEntry")(
 ) {
   if (below === null) return null;
   const open = yield* (yield* SourceControlProvider).openPullRequests(workspace);
-  const stackOf = (number: number) => open.find((candidate) => candidate.number === number)?.stack?.number;
-  const stack = stackOf(pullRequest);
-  const inStackOfBelow = stack !== undefined && stack === stackOf(below);
-  return inStackOfBelow
+  const stackOf = (number: number) => open.find((candidate) => candidate.number === number)?.stack;
+  return isDirectlyAbove(stackOf(pullRequest), stackOf(below))
     ? null
-    : `the Work item's open pull request #${pullRequest} is not in the stack of pull request #${below} below it`;
+    : `the Work item's open pull request #${pullRequest} is not directly above pull request #${below} in a stack`;
 });
 
 export const verify = Effect.fn("PullRequestPublication.verify")(

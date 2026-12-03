@@ -29,7 +29,7 @@ const publishedPullRequestTarget = Effect.fn("WorkflowActionPlan.publishedPullRe
     workspace,
     item,
     branch: runBranch,
-    stackedOn: context.stackedOn ?? null,
+    stackedOn: context.stackedOn,
   }).pipe(Effect.provideService(SourceControlProvider, sourceControl), Effect.mapError(planReadFailure));
   if (missing !== null) {
     return yield* WorkflowActionPlanDecodeError.make({

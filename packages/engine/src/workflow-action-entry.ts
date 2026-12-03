@@ -57,7 +57,7 @@ export interface TargetContext {
   readonly sourceControl: SourceControlProviderService | undefined;
   readonly worktrees?: WorktreeManagerService;
   readonly runBranch?: string;
-  readonly stackedOn?: StackedOn | null;
+  readonly stackedOn: StackedOn | null;
   readonly pullRequestSnapshots?: ReadonlyArray<PullRequestSnapshot>;
 }
 

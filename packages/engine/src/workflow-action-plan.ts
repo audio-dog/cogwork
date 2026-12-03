@@ -45,6 +45,7 @@ import {
 } from "./workflow-action-entry";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { actionEntryFor, compareActionPhase } from "./workflow-action-registry";
+import { planReadFailure } from "./workflow-actions-source-control";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorkflowNotifications } from "./workflow-notification";
 import { WorktreeManager, type WorktreeManagerService } from "./worktree";
@@ -153,13 +154,7 @@ const inputsFor = Effect.fn("WorkflowActionPlan.inputsFor")(function* (
 });
 
 const stackedOnOf = Effect.fn("WorkflowActionPlan.stackedOnOf")(function* (admission: TriggerAdmission) {
-  const view = yield* (yield* Coordination)
-    .read(admission.event.key)
-    .pipe(
-      Effect.mapError(({ message }) =>
-        WorkflowActionPlanDecodeError.make({ reason: "unavailable", message }),
-      ),
-    );
+  const view = yield* (yield* Coordination).read(admission.event.key).pipe(Effect.mapError(planReadFailure));
   return view.stackedOn;
 });
 
