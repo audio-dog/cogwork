@@ -28,7 +28,22 @@ layer(NodeServices.layer)((it) => {
         connections: ["github"],
       } as const;
       const stacked = {
-        commands: { allow: [], deny: [...coding.commands.deny, "*git push*"] },
+        commands: {
+          allow: [],
+          deny: [
+            ...coding.commands.deny,
+            "*git push*",
+            "*gh stack*",
+            "*gh api*/merge*",
+            "*gh api*mergePullRequest*",
+            "*gh api*APPROVE*",
+            "*gh api*state=closed*",
+            "*gh api*closePullRequest*",
+            "*gh api*DELETE*",
+            "*gh api*deleteRef*",
+            "*gh api*unstack*",
+          ],
+        },
         connections: ["github"],
       } as const;
 
@@ -84,6 +99,32 @@ layer(NodeServices.layer)((it) => {
         ["cd repo; git push --force-with-lease", "deny"],
         ["git commit -m 'feat: x'", "allow"],
         ["gh pr comment 12 -b 'Fixed.'", "allow"],
+        ["gh pr edit 12 --base 1452-stacked", "allow"],
+        ["gh api -X PATCH repos/audio-dog/cogwork/pulls/12 -f base=1452-stacked", "allow"],
+        ["gh pr reopen 12", "allow"],
+        ["gh api -X PATCH repos/audio-dog/cogwork/pulls/12 -f state=open", "allow"],
+        ["gh api -X POST repos/audio-dog/cogwork/stacks/3/add -F 'pull_requests[]=12'", "allow"],
+        ["gh api 'repos/audio-dog/cogwork/stacks?pull_request=11'", "allow"],
+        ["gh api -X PUT repos/audio-dog/cogwork/pulls/12/merge", "deny"],
+        [
+          "gh api graphql -f query='mutation { mergePullRequest(input: {pullRequestId: $id}) { clientMutationId } }'",
+          "deny",
+        ],
+        ["gh api repos/audio-dog/cogwork/pulls/12/reviews -f event=APPROVE", "deny"],
+        ["gh api -X PATCH repos/audio-dog/cogwork/pulls/12 -f state=closed", "deny"],
+        [
+          "gh api graphql -f query='mutation { closePullRequest(input: {pullRequestId: $id}) { clientMutationId } }'",
+          "deny",
+        ],
+        ["gh api -X DELETE repos/audio-dog/cogwork/git/refs/heads/1452-stacked", "deny"],
+        ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked --method DELETE", "deny"],
+        [
+          "gh api graphql -f query='mutation { deleteRef(input: {refId: $id}) { clientMutationId } }'",
+          "deny",
+        ],
+        ["gh api -X POST repos/audio-dog/cogwork/stacks/3/unstack", "deny"],
+        ["gh stack unstack", "deny"],
+        ["gh stack push", "deny"],
       ] as const;
       assert.deepStrictEqual(
         stackedDecisions.map(([command]) =>

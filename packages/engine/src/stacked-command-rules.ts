@@ -14,5 +14,17 @@ export const codingCommandRules = {
 
 export const stackedCommandRules = {
   allow: [],
-  deny: [...codingCommandRules.deny, "*git push*"],
+  deny: [
+    ...codingCommandRules.deny,
+    "*git push*",
+    "*gh stack*",
+    "*gh api*/merge*",
+    "*gh api*mergePullRequest*",
+    "*gh api*APPROVE*",
+    "*gh api*state=closed*",
+    "*gh api*closePullRequest*",
+    "*gh api*DELETE*",
+    "*gh api*deleteRef*",
+    "*gh api*unstack*",
+  ],
 };
