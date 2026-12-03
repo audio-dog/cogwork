@@ -56,6 +56,7 @@ export interface TargetContext {
   readonly workspace: string | undefined;
   readonly sourceControl: SourceControlProviderService | undefined;
   readonly worktrees?: WorktreeManagerService;
+  readonly coordination?: Effect.Success<typeof Coordination>;
   readonly runBranch?: string;
   readonly stackedOn: StackedOn | null;
   readonly pullRequestSnapshots?: ReadonlyArray<PullRequestSnapshot>;

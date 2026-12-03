@@ -3,6 +3,7 @@ import {
   IssueTrackerType,
   keyOf,
   type StackedOn,
+  type TrackerItem,
   WorkflowActionArtifact,
   WorkflowCatalogKey,
   WorkflowDocument,
@@ -11,6 +12,7 @@ import {
   WorkspaceConfig,
   WorkspaceId,
 } from "@cogwork/contracts";
+import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -30,6 +32,10 @@ import {
 import { RunLedger } from "./run-ledger";
 import { emptyService as emptySourceControl, type ResolvedPullRequest } from "./source-control";
 import { admission } from "./workflow-run-admissions-fixtures";
+import { Coordination, fold } from "./coordination";
+import { actionEntryFor } from "./workflow-action-registry";
+import { WorkflowArtifactStore } from "./workflow-artifact-store";
+import { temporaryStore, withWorkflows } from "./workflow-fixtures";
 import { decodeWorkItem, document, workflowServiceFor } from "./workflow-run-documents-fixtures";
 import { previousResultIssues, requirements, resultEvent, testProgram } from "./workflow-run-fixtures";
 import { PullRequestReadiness, WorktreeManager } from "./worktree";
@@ -53,10 +59,15 @@ const issue = WorkItemRef.cases.Issue.make({
   workspace: githubWorkspace.config.id,
   id: decodeWorkItem("#1445"),
 });
-const issueAdmission = {
+const admissionOf = (item: TrackerItem) => ({
   ...admission,
-  event: { ...admission.event, key: issue, workspace: githubWorkspace.config.id },
-};
+  event: { ...admission.event, key: item, workspace: githubWorkspace.config.id },
+});
+const issueAdmission = admissionOf(issue);
+const pullRequestItem = WorkItemRef.cases.PullRequest.make({
+  workspace: githubWorkspace.config.id,
+  number: 1490,
+});
 
 const publishingDocument = WorkflowDocument.make({
   ...document,
@@ -84,6 +95,8 @@ const worktreeLayer = Layer.mock(WorktreeManager, {
   pullRequestReadiness: (_workspace, _item, branch = "") =>
     Effect.succeed(PullRequestReadiness.Ready({ headBranch: branch, baseBranch: "main" })),
   pushBranch: () => Effect.void,
+  pushBranchIfAhead: () => Effect.succeed(true),
+  itemBranch: () => Effect.succeed(null),
 });
 
 const retryableReadFailure = new IssueTrackerError({
@@ -93,6 +106,7 @@ const retryableReadFailure = new IssueTrackerError({
 });
 
 interface PublishingScenario {
+  readonly item?: TrackerItem;
   readonly stackedOn?: StackedOn;
   readonly existing?: ResolvedPullRequest;
   readonly agentPublishes?: boolean;
@@ -119,6 +133,16 @@ const runPublishing = Effect.fn("test.runPublishing")(
             : Effect.map(Ref.get(openPullRequests), (current) => current.at(0) ?? null),
         ),
       pullRequestState: () => Effect.succeed(openBelow),
+      recordPullRequestPush: (selected, pullRequest, origin) =>
+        Effect.succeed(
+          WorkflowActionArtifact.make({
+            kind: "PullRequestUpdated",
+            workspace: selected.config.id,
+            issue: decodeWorkItem(`#${pullRequest.number}`),
+            url: pullRequest.url,
+            origin,
+          }),
+        ),
       stackPullRequest: (_selected, below, pullRequest) =>
         recordWrite(`stack ${pullRequest} on ${below}`).pipe(
           Effect.andThen(Ref.update(stacked, (current) => [...current, pullRequest])),
@@ -179,6 +203,7 @@ const runPublishing = Effect.fn("test.runPublishing")(
             service
               .read(ref)
               .pipe(Effect.map((view) => ({ ...view, stackedOn: scenario.stackedOn ?? null }))),
+          stackedOnIn: () => Effect.succeed([]),
         }),
         run: (request) =>
           Stream.fromEffect(
@@ -193,7 +218,7 @@ const runPublishing = Effect.fn("test.runPublishing")(
     );
     const outcomes = yield* Effect.forEach(
       Array.from({ length: scenario.executions ?? 1 }),
-      () => runner.execute(issueAdmission),
+      () => runner.execute(admissionOf(scenario.item ?? issue)),
       { concurrency: 1 },
     );
     const ledger = yield* RunLedger;
@@ -207,6 +232,7 @@ const runPublishing = Effect.fn("test.runPublishing")(
       writes: yield* Ref.get(writes),
       attempts: (yield* Ref.get(coordination.attempts)).map(({ outcome, reason }) => ({ outcome, reason })),
       nextRunIssues: yield* previousResultIssues(),
+      artifacts: (yield* (yield* WorkflowArtifactStore).all).map(({ kind }) => kind),
     };
   },
   Effect.provide(Layer.merge(requirements, worktreeLayer)),
@@ -340,5 +366,100 @@ describe("WorkflowRun", () => {
         { outcomes: ["waiting"], attempts: [], toolNames: [] },
       );
     }),
+  );
+
+  it.effect("creates a Workflow with a pull request Trigger and this action with no incomplete diagnostic", () =>
+    Effect.gen(function* () {
+      const storePath = yield* temporaryStore();
+      const templates = yield* withWorkflows(storePath, ({ templates }) => templates);
+      const stacked = templates.find(({ id }) => id === "github-stacked-implement");
+      if (stacked === undefined) return assert.fail("Missing the Stacked implement template");
+      const pullRequestTriggered = WorkflowDocument.make({
+        ...stacked.document,
+        triggers: stacked.document.triggers.map(({ id, start }) => ({
+          id,
+          entry: WorkflowCatalogKey.make("github.pull-request-checks-failed"),
+          parameters: [],
+          start,
+        })),
+      });
+
+      const created = yield* withWorkflows(storePath, ({ create }) =>
+        create({ document: pullRequestTriggered }),
+      );
+
+      assert.deepStrictEqual(
+        created.diagnostics.filter((diagnostic) => diagnostic.class === "incomplete"),
+        [],
+      );
+    }).pipe(Effect.provide(NodeServices.layer)),
+  );
+
+  it.effect("records PullRequestUpdated when the round on a pull request item pushed", () =>
+    Effect.gen(function* () {
+      const pushedRound = yield* runPublishing(publishingDocument, {
+        item: pullRequestItem,
+        existing: { ...openPullRequestOn("main"), number: 1490 },
+      });
+
+      assert.deepStrictEqual(
+        {
+          outcomes: pushedRound.outcomes,
+          attempts: pushedRound.attempts,
+          writes: pushedRound.writes,
+          artifacts: pushedRound.artifacts,
+        },
+        {
+          outcomes: ["completed"],
+          attempts: [{ outcome: "succeeded", reason: undefined }],
+          writes: [],
+          artifacts: ["PullRequestUpdated"],
+        },
+      );
+    }),
+  );
+
+  it.effect("declines a pull request item whose branch has a commit that is not pushed", () =>
+    Effect.gen(function* () {
+      const entry = actionEntryFor(publishEntry);
+      if (entry === undefined) return assert.fail("Missing the publish action entry");
+
+      const failure = yield* Effect.flip(
+        entry.target({
+          entry: entry.row,
+          admission: admissionOf(pullRequestItem),
+          workspaces: [githubWorkspace],
+          inputs: {},
+          parameters: [],
+          workspace: githubWorkspace.config.id,
+          sourceControl: {
+            ...emptySourceControl,
+            openPullRequests: () => Effect.succeed([openPullRequestIn(1490, "1445", null)]),
+          },
+          worktrees: yield* WorktreeManager,
+          coordination: yield* Coordination,
+          runBranch: "1445",
+          stackedOn: null,
+        }),
+      );
+
+      assert.deepStrictEqual(
+        { reason: failure.reason, decline: failure.decline, message: failure.message },
+        {
+          reason: "declined",
+          decline: "unpublished",
+          message: "branch 1445 has a commit that is not pushed to pull request #1490",
+        },
+      );
+    }).pipe(
+      Effect.provide(
+        Layer.merge(
+          Layer.mock(WorktreeManager, {
+            itemBranch: (_workspace, branch) => Effect.succeed({ branch, unpushedCommits: 1 }),
+          }),
+          Layer.mock(Coordination, { fold }),
+        ),
+      ),
+    ),
   );
 });
