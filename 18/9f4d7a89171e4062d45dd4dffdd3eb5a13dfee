@@ -1,0 +1,19 @@
+docs/research/coding-cli-live-turn-tests.md
+  s_da0ea374f1c034::t_f5326701b572e3 1-106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "189f4d7a89171e4062d45dd4dffdd3eb5a13dfee",
+  "prompts": {},
+  "sessions": {
+    "s_da0ea374f1c034": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "dc77dadf-0cc4-44e4-8a07-facc5a7e1988",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
