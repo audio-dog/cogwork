@@ -1,0 +1,39 @@
+packages/engine/src/provider-trigger-source.ts
+  s_440326771a947b::t_bd075e122cafdd 116,122-124,126,128-129,133-135,138-144,329-333,341,354-358
+packages/engine/src/tracker-trigger-source.test.ts
+  s_440326771a947b::t_d1272201b21448 17,33
+packages/engine/src/trigger-observation-admit.ts
+  s_440326771a947b::t_bddc07eafe06d0 18,27,29,52-54,57-58,77-79,183-196,208,211-215
+packages/engine/src/trigger-observation-condition-state.ts
+  s_c7f0ed82081a06::t_b318beda41c17d 122-130,134
+packages/engine/src/trigger-observation.ts
+  s_c7f0ed82081a06::t_b537dc76a32b91 89
+packages/engine/src/trigger-source.ts
+  s_c7f0ed82081a06::t_7801a17933cd77 176,179,182-190,192,237-248
+packages/engine/src/workflow-run.ts
+  s_c7f0ed82081a06::t_6828977d1f599b 63-68,151,153-154,156,160-161,163-164,166
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "293af708200d7ed52da18b83fb6cf1a720fc2379",
+  "prompts": {},
+  "sessions": {
+    "s_440326771a947b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "66f2519e-6cb7-4a1d-9a5e-d2dcf07407f2",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c7f0ed82081a06": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "249b2192-f782-49c5-8bb3-258f40d5628a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
