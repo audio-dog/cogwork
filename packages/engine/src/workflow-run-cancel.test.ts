@@ -1,3 +1,4 @@
+import { ParkReason } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
@@ -54,7 +55,7 @@ describe("WorkflowRun cancellation", () => {
       assert.isEmpty(yield* notifications.list);
       assert.deepStrictEqual(
         (yield* Ref.get(coordination.parks)).map(({ reason }) => reason),
-        [{ _tag: "Cancelled", note: "Wrong approach" }],
+        [ParkReason.cases.Cancelled.make({ note: "Wrong approach" })],
       );
       assert.strictEqual((yield* (yield* RunLedger).getRun(record.id))?.status, "interrupted");
     }).pipe(Effect.provide(requirements), Effect.scoped),
@@ -85,7 +86,7 @@ describe("WorkflowRun cancellation", () => {
 
       assert.deepStrictEqual(
         (yield* Ref.get(coordination.parks)).map(({ reason }) => reason),
-        [{ _tag: "Cancelled", note: "Too late" }],
+        [ParkReason.cases.Cancelled.make({ note: "Too late" })],
       );
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );

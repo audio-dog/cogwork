@@ -1,7 +1,8 @@
 import {
   Connection,
-  type ConnectionReadiness,
+  ConnectionReadiness,
   connectionIdOf,
+  ParkReason,
   type ParkRecord,
   WorkflowCatalogKey,
   WorkflowId,
@@ -12,6 +13,7 @@ import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 
@@ -76,17 +78,16 @@ export const coordinationService = (
   fold,
   stackedOnIn: () => Effect.die("unused"),
   read: (ref) => {
-    const noteId = ref._tag === "GranolaNote" ? ref.noteId : null;
+    const noteId = Predicate.isTagged(ref, "GranolaNote") ? ref.noteId : null;
     const revision = noteId === null ? null : revisionOf(noteId);
     const parks = (
       noteId !== null && planRejected(noteId)
         ? [
             {
-              reason: {
-                _tag: "PlanRejected",
+              reason: ParkReason.cases.PlanRejected.make({
                 reason: "Granola note has no transcript",
                 entry: generated,
-              },
+              }),
               atMillis: 1,
             },
           ]
@@ -98,7 +99,7 @@ export const coordinationService = (
   release: () => Effect.die("unused"),
   recordAttempt: () => Effect.die("unused"),
   park: (ref, reason) => {
-    const noteId = ref._tag === "GranolaNote" ? ref.noteId : null;
+    const noteId = Predicate.isTagged(ref, "GranolaNote") ? ref.noteId : null;
     const revision = noteId === null ? null : revisionOf(noteId);
     if (revision === null) {
       return Effect.fail(
@@ -123,7 +124,7 @@ export const credential = (source: Credential["source"]): Credential => ({
 
 export const connectionStore = (
   selected: Credential,
-  readiness: ConnectionReadiness = { _tag: "Ready" },
+  readiness: ConnectionReadiness = ConnectionReadiness.cases.Ready.make({}),
 ): ConnectionStoreService => ({
   overview: Effect.succeed({ connections: [{ system: "granola", connection, readiness }] }),
   find: () => Effect.succeed(connection),

@@ -415,6 +415,9 @@ const make = (
     openPullRequestBranches,
     openPullRequests,
     stackPullRequest: stackPullRequestOf(client),
+    pullRequestState: Effect.fn("github.pullRequestState")(function* (workspace, number) {
+      return yield* client.getPullState(yield* sourceControlTarget(workspace), number);
+    }),
     resolvePullRequest,
     readPullRequest,
     openWorkflowPullRequest: (workspace, input) =>

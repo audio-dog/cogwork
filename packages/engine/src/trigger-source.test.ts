@@ -1,3 +1,4 @@
+import { WorkflowAvailability } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -13,7 +14,7 @@ const memberSource = (
 ): TriggerSource => ({
   id: "github",
   entries: [triggerEntry(key, key, "github", "issue", "condition", [])],
-  availability: () => Effect.succeed({ _tag: "Available" }),
+  availability: () => Effect.succeed(WorkflowAvailability.cases.Available.make({})),
   observe: (_subscriptions, _readPort, reportHealth) =>
     reportHealth === undefined ? Stream.empty : Stream.fromEffect(script(reportHealth)).pipe(Stream.drain),
 });

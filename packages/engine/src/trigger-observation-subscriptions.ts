@@ -1,4 +1,9 @@
-import type { WorkflowCatalogKey, WorkflowRecord } from "@cogwork/contracts";
+import {
+  type WorkflowCatalogKey,
+  type WorkflowRecord,
+  WorkflowWorkspaceSelection,
+  WorkItemRef,
+} from "@cogwork/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
@@ -30,10 +35,11 @@ const addressesSubscription = (
   observed: ReadonlyMap<string, string>,
 ) => {
   const sameScheduleWorkflow =
-    event.key._tag !== "ScheduleInstant" || event.key.workflow === subscription.workflow;
+    !WorkItemRef.guards.ScheduleInstant(event.key) || event.key.workflow === subscription.workflow;
   const sameWorkspace = event.workspace === null || subscription.workspaces.includes(event.workspace);
   const sameSchedule =
-    event.key._tag !== "ScheduleInstant" || matchesScheduledInstant(subscription, event.key.instantMillis);
+    !WorkItemRef.guards.ScheduleInstant(event.key) ||
+    matchesScheduledInstant(subscription, event.key.instantMillis);
   const sameTarget =
     event.target === undefined ||
     (event.target.workflow === subscription.workflow && event.target.trigger === subscription.trigger);
@@ -64,7 +70,7 @@ export const matchTriggerEvent = (subscriptions: ReadonlyArray<TriggerSubscripti
   const matched = addressedSubscriptions(subscriptions, event).filter((subscription) =>
     passesTriggerFilters(subscription, event),
   );
-  return event.key._tag === "ScheduleInstant" ? matched.slice(0, 1) : matched;
+  return WorkItemRef.guards.ScheduleInstant(event.key) ? matched.slice(0, 1) : matched;
 };
 
 const recordSubscriptions = (
@@ -74,7 +80,9 @@ const recordSubscriptions = (
 ) => {
   const document = record.publishedCopy;
   if (!record.enabled || document === null) return [];
-  const workspaces = document.workspaces._tag === "Listed" ? document.workspaces.workspaces : everyWorkspace;
+  const workspaces = WorkflowWorkspaceSelection.guards.Listed(document.workspaces)
+    ? document.workspaces.workspaces
+    : everyWorkspace;
   return document.triggers.map(
     (trigger) =>
       ({

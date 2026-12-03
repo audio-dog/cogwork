@@ -28,7 +28,8 @@ const notionReferenceOf = (link: string) => {
   const id = notionIdOf(url.searchParams.get("p") ?? "") ?? pathIdOf(url);
   if (id === undefined) return [];
   const anchor = notionIdOf(url.hash.slice(1));
-  return [ResourceReference.make({ system: "notion", id, url: url.href, ...(anchor ? { anchor } : {}) })];
+  const reference = { system: "notion", id, url: url.href } as const;
+  return [ResourceReference.make(anchor ? { ...reference, anchor } : reference)];
 };
 
 // Slack message text escapes `&` as `&amp;`, also inside links.

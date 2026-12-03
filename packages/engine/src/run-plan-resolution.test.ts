@@ -9,6 +9,7 @@ import {
   RunPlanContributionMember,
   RunPlanSubagent,
   WorkflowCatalog,
+  WorkflowCatalogKey,
   WorkflowId,
   WorkflowOperation,
   WorkItemId,
@@ -529,6 +530,34 @@ describe("resolveRunPlan", () => {
       });
       assert.deepStrictEqual(plan.tools, tools);
     }),
+  );
+
+  it.effect(
+    "rejects the Run Plan when the Operation publishes its pull request on a Harness with no Tools",
+    () =>
+      Effect.gen(function* () {
+        const facts = yield* issueFacts();
+        const publishEntry = WorkflowCatalogKey.make("github.agent-publishes-pull-request");
+        const publishing = {
+          ...facts,
+          operation: {
+            ...facts.operation,
+            transitions: [{ when: [], actions: [{ entry: publishEntry, parameters: [] }], handOff: null }],
+          },
+          catalog: {
+            ...facts.catalog,
+            entries: facts.catalog.entries.slice(0, 1).map((entry) => ({ ...entry, key: publishEntry })),
+          },
+          harness: HarnessPreflight.Passed({ ...passedHarness, projectedMembers: [] }),
+        } satisfies RunPlanFacts;
+
+        assert.deepStrictEqual(
+          resolveRunPlan(publishing),
+          RunPlanResolution.Rejected({
+            reason: RunPlanRejection.ToolsUnprojected({ harness: harnessName, tool: "publish-pull-request" }),
+          }),
+        );
+      }),
   );
 
   const githubNeed = NeedIdentity.make("connection:github");

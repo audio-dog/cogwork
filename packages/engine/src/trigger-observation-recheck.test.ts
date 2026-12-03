@@ -1,5 +1,6 @@
 import {
   RunPlanWorkContextProse,
+  WorkflowAvailability,
   WorkflowCatalogKey,
   WorkflowDocument,
   WorkflowNodeId,
@@ -16,7 +17,7 @@ import { DaemonEventBus, make as makeDaemonEventBus } from "./daemon-event-bus";
 import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
-import { makeScriptedSource } from "./scripted-source";
+import { scriptedSource } from "./scripted-source";
 import { trackerTriggerEntries } from "./tracker-trigger-source";
 import { make } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
@@ -75,7 +76,7 @@ describe("TriggerObservation recheck", () => {
     const source: TriggerSource = {
       id: "clock",
       entries: clockEntries,
-      availability: () => Effect.succeed({ _tag: "Available" }),
+      availability: () => Effect.succeed(WorkflowAvailability.cases.Available.make({})),
       observe: () => Stream.empty,
       readItem,
     };
@@ -171,7 +172,7 @@ describe("TriggerObservation recheck", () => {
   it.effect("keeps an item waiting after a read shows it fails a filter, until a poll shows it passes", () =>
     Effect.gen(function* () {
       yield* TestClock.setTime(1_000);
-      const scripted = yield* makeScriptedSource("github", trackerTriggerEntries("github"));
+      const scripted = yield* scriptedSource("github", trackerTriggerEntries("github"));
       const { observation } = yield* makeWorkspaceObservation({
         document: yield* notBlockedLabelDocument(issueHasLabelKey),
         sources: [

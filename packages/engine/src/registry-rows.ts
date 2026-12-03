@@ -10,6 +10,7 @@ import {
   type WorkspaceUpdate,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import type * as SqlClient from "effect/sql/SqlClient";
 
@@ -282,7 +283,7 @@ const persistFailureRepository = (sql: SqlClient.SqlClient, failure: RegisteredW
 
 export const persistRegistrationRepository = Effect.fn("WorkspaceRegistry.persistRegistrationRepository")(
   function* (sql: SqlClient.SqlClient, change: WorkspaceRegistrationChange) {
-    yield* change._tag === "Failed"
+    yield* Predicate.isTagged(change, "Failed")
       ? persistFailureRepository(sql, change.failure)
       : persistWorkspaceRepository(sql, change.workspace);
     return change;

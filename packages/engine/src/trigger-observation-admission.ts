@@ -1,4 +1,5 @@
 import {
+  Cause,
   defaultPriority,
   keyOf,
   Lineage,
@@ -7,6 +8,7 @@ import {
   priorityRank,
   type QueuedItem,
   WorkItemId,
+  WorkItemRef,
   WorkspaceId,
 } from "@cogwork/contracts";
 import * as Schema from "effect/Schema";
@@ -21,8 +23,8 @@ export const TriggerAdmission = Schema.Struct({
 export type TriggerAdmission = typeof TriggerAdmission.Type;
 
 export const admittedLineage = (event: TriggerEvent): Lineage => {
-  const root = event.cause._tag === "Clock" ? `${keyOf(event.key)}:${event.revision}` : keyOf(event.key);
-  if (event.cause._tag !== "Cogwork") return { root: LineageId.make(root), parent: null, hop: 0 };
+  const root = Cause.guards.Clock(event.cause) ? `${keyOf(event.key)}:${event.revision}` : keyOf(event.key);
+  if (!Cause.guards.Cogwork(event.cause)) return { root: LineageId.make(root), parent: null, hop: 0 };
   return {
     root: event.cause.lineage.root,
     parent: LineageId.make(event.cause.origin),
@@ -37,13 +39,16 @@ export const runWorkspaceOf = (admission: TriggerAdmission) =>
   admission.event.workspace ?? WorkspaceId.make(admission.subscription.workflow);
 export const runWorkItemOf = (admission: TriggerAdmission) => WorkItemId.make(keyOf(admission.event.key));
 
-export const queueEntryOf = (admission: TriggerAdmission) => ({
-  workspace: runWorkspaceOf(admission),
-  workItem: runWorkItemOf(admission),
-  ...(admission.event.subject ? { subject: admission.event.subject } : {}),
-  workflow: admission.subscription.workflow,
-  operation: admission.subscription.operation,
-});
+export const queueEntryOf = (admission: TriggerAdmission) => {
+  const entry = {
+    workspace: runWorkspaceOf(admission),
+    workItem: runWorkItemOf(admission),
+    workflow: admission.subscription.workflow,
+    operation: admission.subscription.operation,
+  };
+  const subject = admission.event.subject;
+  return subject ? { ...entry, subject } : entry;
+};
 
 export const queuedItemOf = (admission: TriggerAdmission, index: number) => {
   const entry = queueEntryOf(admission);
@@ -99,6 +104,6 @@ export const sameSubscription = (left: TriggerAdmission, right: TriggerAdmission
   left.subscription.workflow === right.subscription.workflow &&
   left.subscription.trigger === right.subscription.trigger;
 export const checkpointOf = (admission: TriggerAdmission) =>
-  admission.event.key._tag === "ScheduleInstant"
+  WorkItemRef.guards.ScheduleInstant(admission.event.key)
     ? admission.event.key.instantMillis
     : admission.event.atMillis;

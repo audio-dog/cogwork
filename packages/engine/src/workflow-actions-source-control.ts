@@ -77,6 +77,12 @@ const frozenSourceControlTarget = Effect.fn("WorkflowActionPlan.frozenSourceCont
 const sourceControlTarget = (context: TargetContext) =>
   frozenSourceControlTarget(context.entry, context.workspaces, targetWorkspaceOf(context));
 
+export const planReadFailure = (error: { readonly message: string; readonly retryable?: boolean }) =>
+  WorkflowActionPlanDecodeError.make({
+    reason: error.retryable ? "unavailable" : "invalid",
+    message: error.message,
+  });
+
 const newPullRequestTarget = Effect.fn("WorkflowActionPlan.newPullRequestTarget")(function* (
   context: TargetContext,
 ) {
@@ -93,14 +99,7 @@ const newPullRequestTarget = Effect.fn("WorkflowActionPlan.newPullRequestTarget"
   }
   const readiness = yield* context.worktrees
     .pullRequestReadiness(workspace, { id: item.id, title: "" }, context.runBranch)
-    .pipe(
-      Effect.mapError((error) =>
-        WorkflowActionPlanDecodeError.make({
-          reason: error.retryable ? "unavailable" : "invalid",
-          message: error.message,
-        }),
-      ),
-    );
+    .pipe(Effect.mapError(planReadFailure));
   if (PullRequestReadiness.$is("Declined")(readiness)) {
     return yield* WorkflowActionPlanDecodeError.make({ reason: "declined", message: readiness.reason });
   }

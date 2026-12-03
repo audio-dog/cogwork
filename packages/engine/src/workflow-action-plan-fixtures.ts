@@ -1,5 +1,6 @@
 import {
   BranchName,
+  Cause,
   ControlStoreFailure,
   HarnessName,
   IssueTrackerType,
@@ -20,6 +21,7 @@ import {
   WorkflowId,
   WorkflowNodeId,
   WorkItemId,
+  WorkItemRef,
   WorkspaceConfig,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -30,7 +32,7 @@ import * as Ref from "effect/Ref";
 import * as Struct from "effect/Struct";
 
 import { Coordination, type CoordinationService, fold } from "./coordination";
-import { IssueTracker, IssueTrackerError, makeEmpty } from "./issue-tracker";
+import { emptyLayer as emptyIssueTrackerLayer, IssueTracker, IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
@@ -42,7 +44,7 @@ import {
 } from "./source-control";
 import { engineTestLayer } from "./testing/engine-test-layer";
 import type { TriggerAdmission } from "./trigger-observation-admission";
-import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
+import { memoryTriggerObservationStoreLayer } from "./trigger-observation-store";
 import { memoryLayer as workflowActionPlanStoreLayer } from "./workflow-action-plan-store";
 import { WorkflowArtifactStore, memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
 import { WorktreeManager } from "./worktree";
@@ -57,24 +59,14 @@ export const decodeEntry = (key: string) => WorkflowCatalogKey.make(key);
 export const decodeHarness = (name: string) => HarnessName.make(name);
 export const decodeBranch = (name: string) => BranchName.make(name);
 
-type SlackTargetInput =
-  | { readonly _tag: "SlackChannel"; readonly channel: string }
-  | {
-      readonly _tag: "SlackMessage";
-      readonly team: string;
-      readonly channel: string;
-      readonly ts: string;
-      readonly threadTs: string;
-    };
-
-export const decodeSlackTarget = (target: SlackTargetInput): WorkflowActionTarget =>
-  target._tag === "SlackChannel"
-    ? WorkflowActionTarget.cases.SlackChannel.make({ channel: decodeSlackChannel(target.channel) })
+const slackTargetFor = (entry: string) =>
+  entry === "slack.send-message"
+    ? WorkflowActionTarget.cases.SlackChannel.make({ channel: decodeSlackChannel("C456") })
     : WorkflowActionTarget.cases.SlackMessage.make({
-        team: SlackTeamId.make(target.team),
-        channel: decodeSlackChannel(target.channel),
-        ts: decodeSlackTs(target.ts),
-        threadTs: decodeSlackTs(target.threadTs),
+        team: slackTeam,
+        channel: decodeSlackChannel("C123"),
+        ts: decodeSlackTs("900.000"),
+        threadTs: decodeSlackTs("900.000"),
       });
 
 export const workflow = WorkflowId.make("issue-writes");
@@ -99,12 +91,12 @@ export const linearConfig = WorkspaceConfig.make({
   issueTracker: { type: IssueTrackerType.make("linear"), connectionId: "unbound", teams: ["CGW"] },
   linearHistory: false,
 });
-export const ref = { _tag: "Issue", workspace: workspace.config.id, id: item } as const;
+export const ref = WorkItemRef.cases.Issue.make({ workspace: workspace.config.id, id: item });
 export const admission: TriggerAdmission = {
   event: {
     key: ref,
     revision: "1",
-    cause: { _tag: "Unknown" },
+    cause: Cause.cases.Unknown.make({}),
     atMillis: 1,
     entry: decodeEntry("github.issue-changed"),
     workspace: workspace.config.id,
@@ -126,7 +118,7 @@ export const admission: TriggerAdmission = {
   },
 };
 
-export const slackRef = { _tag: "SlackMessage", team: "T123", channel: "C123", ts: "900.000" } as const;
+export const slackRef = WorkItemRef.cases.SlackMessage.make({ team: "T123", channel: "C123", ts: "900.000" });
 export const slackAdmission: TriggerAdmission = {
   ...admission,
   event: {
@@ -160,14 +152,13 @@ export const step = (position: number, entry: string, comment = "") =>
     entry: decodeEntry(entry),
     parameters: [],
     inputs: comment === "" ? {} : { comment },
-    target: {
-      _tag: "CurrentIssue",
+    target: WorkflowActionTarget.cases.CurrentIssue.make({
       workspace: workspace.config.id,
       app: workspace.config.issueTracker.type,
       issueTracker: workspace.config.issueTracker,
       repository: null,
       issue: item,
-    },
+    }),
     writeKey: `write-${position}`,
     status: "pending",
     failures: 0,
@@ -250,17 +241,7 @@ export const slackStep = (
     entry: decodeEntry(entry),
     parameters,
     inputs: input,
-    target: decodeSlackTarget(
-      entry === "slack.send-message"
-        ? { _tag: "SlackChannel", channel: "C456" }
-        : {
-            _tag: "SlackMessage",
-            team: "T123",
-            channel: "C123",
-            ts: "900.000",
-            threadTs: "900.000",
-          },
-    ),
+    target: slackTargetFor(entry),
     writeKey: `write-${position}`,
     status: "pending",
     failures: 0,
@@ -363,7 +344,7 @@ const trackerLayer = Layer.effect(
   IssueTracker,
   Effect.gen(function* () {
     const probe = yield* ActionPlanProbe;
-    const base = yield* makeEmpty;
+    const base = yield* IssueTracker;
     return {
       ...base,
       commentIssue: (_workspace, _item, body, writeKey) =>
@@ -436,15 +417,15 @@ const slackWriteOf = (probe: typeof ActionPlanProbe.Service) => {
 const slackLayer = Layer.effect(SlackWrite, Effect.map(ActionPlanProbe, slackWriteOf));
 
 const adapterLayers = Layer.mergeAll(coordinationLayer, trackerLayer, slackLayer).pipe(
+  Layer.provide(emptyIssueTrackerLayer),
   Layer.provideMerge(ActionPlanProbe.layer),
 );
 
-const triggerObservationStoreLayer = Layer.effect(TriggerObservationStore, makeMemoryTriggerObservationStore);
 const requirementsWith = <E>(artifactStore: Layer.Layer<WorkflowArtifactStore, E>) =>
   Layer.mergeAll(
     engineTestLayer(),
     workflowActionPlanStoreLayer,
-    triggerObservationStoreLayer,
+    memoryTriggerObservationStoreLayer,
     artifactStore,
     adapterLayers,
   );

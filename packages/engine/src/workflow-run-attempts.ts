@@ -105,9 +105,21 @@ export interface AcceptedResult {
   >;
 }
 
+const declineRefusal = {
+  unready: (reason: string) => RefusedResult.PullRequestDeclined({ reason }),
+  unpublished: (reason: string) => RefusedResult.PullRequestUnpublished({ reason }),
+};
+
 const planRefusal = {
-  invalid: { status: "failed", result: (message: string) => RefusedResult.ActionPlanRefused({ message }) },
-  declined: { status: "declined", result: (reason: string) => RefusedResult.PullRequestDeclined({ reason }) },
+  invalid: {
+    status: "failed",
+    result: ({ message }: WorkflowActionPlanDecodeError) => RefusedResult.ActionPlanRefused({ message }),
+  },
+  declined: {
+    status: "declined",
+    result: ({ message, decline = "unready" }: WorkflowActionPlanDecodeError) =>
+      declineRefusal[decline](message),
+  },
 } as const;
 
 const takeRefusal = (current: ReadonlyMap<string, PriorRefusal>, itemKey: string) => {
@@ -305,7 +317,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
           admission,
           claimed,
           work,
-          planRefusal[error.reason].result(error.message),
+          planRefusal[error.reason].result(error),
           planRefusal[error.reason].status,
         );
 

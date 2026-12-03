@@ -361,6 +361,7 @@ const flakyCreateClient = Layer.effect(
       createStack: unexpectedClientCall,
       addToStack: unexpectedClientCall,
       getPull: unexpectedClientCall,
+      getPullState: unexpectedClientCall,
       getPullDiff: unexpectedClientCall,
       listPullFiles: unexpectedClientCall,
       createReview: unexpectedClientCall,

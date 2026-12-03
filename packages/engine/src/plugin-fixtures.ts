@@ -1,4 +1,4 @@
-import { Connection, ConnectionId, WorkspaceId } from "@cogwork/contracts";
+import { Connection, ConnectionId, ConnectionReadiness, WorkspaceId } from "@cogwork/contracts";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -48,7 +48,7 @@ const connectionStoreLayer = Layer.succeed(ConnectionStore, {
   find: (connectionId) => Effect.succeed(connectionId === linearConnection.id ? linearConnection : null),
   findSystem: (system) => Effect.succeed(system === "linear" ? linearConnection : null),
   bearer: () => Effect.die("unexpected credential read"),
-  readiness: () => Effect.succeed({ _tag: "Ready" }),
+  readiness: () => Effect.succeed(ConnectionReadiness.cases.Ready.make({})),
   requireReady: () => Effect.void,
   requireSystemReady: () => Effect.void,
   establish: () => Effect.succeed(linearConnection),
@@ -60,7 +60,7 @@ export const unavailableConnectionStoreLayer = Layer.succeed(ConnectionStore, {
   find: () => Effect.succeed(null),
   findSystem: () => Effect.succeed(null),
   bearer: () => Effect.die("unexpected credential read"),
-  readiness: () => Effect.succeed({ _tag: "NotReady", reason: "Not connected" }),
+  readiness: () => Effect.succeed(ConnectionReadiness.cases.NotReady.make({ reason: "Not connected" })),
   requireReady: () => Effect.die("unexpected Connection requirement"),
   requireSystemReady: () => Effect.die("unexpected Connection requirement"),
   establish: () => Effect.die("unexpected Connection establishment"),
@@ -69,10 +69,9 @@ export const unavailableConnectionStoreLayer = Layer.succeed(ConnectionStore, {
 });
 const configLayer = ConfigProvider.layer(ConfigProvider.fromEnv({ env: { LINEAR_API_KEY: "test-key" } }));
 
-export const manifestDocument = (version: string | null, provenance = `fixture-${version}`) =>
-  encodeJson({
+export const manifestDocument = (version: string | null, provenance = `fixture-${version}`) => {
+  const manifest = {
     pluginId: "linear",
-    ...(version === null ? {} : { version }),
     provenance,
     authRecipe: null,
     requiredConnections: ["linear"],
@@ -90,7 +89,9 @@ export const manifestDocument = (version: string | null, provenance = `fixture-$
         file: "rules/linear-style.md",
       },
     ],
-  });
+  };
+  return encodeJson(version === null ? manifest : { ...manifest, version });
+};
 
 interface PluginFixtureState {
   readonly root: string;

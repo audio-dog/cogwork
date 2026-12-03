@@ -1,4 +1,11 @@
-import { WorkflowCatalogKey, WorkflowId, WorkflowNodeId, WorkItemId, WorkspaceId } from "@cogwork/contracts";
+import {
+  WorkflowCatalogKey,
+  WorkflowId,
+  WorkflowNodeId,
+  WorkItemId,
+  WorkItemRef,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 
 import {
@@ -49,7 +56,7 @@ describe("TriggerObservation", () => {
     const other = { ...selected, parameters: [{ id: "channel", value: "C456" }] };
     const slackEvent = {
       ...event,
-      key: { _tag: "SlackMessage", team: "T123", channel: "C123", ts: "900.000" } as const,
+      key: WorkItemRef.cases.SlackMessage.make({ team: "T123", channel: "C123", ts: "900.000" }),
       entry: selected.entry,
       parameters: selected.parameters,
     };

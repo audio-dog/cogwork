@@ -3,8 +3,9 @@ import {
   type HandbackRecord,
   keyOf,
   LineageId,
+  ParkReason,
   ParkRecord,
-  type WorkItemRef,
+  WorkItemRef,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -36,7 +37,7 @@ import { Workflows, type WorkflowsService } from "./workflow";
 
 const observeWaitingOrder = Effect.fn("TriggerObservationTest.observeWaitingOrder")(function* () {
   const waiting = (revision: string, priority: TriggerEvent["priority"], atMillis: number) => {
-    const key = { _tag: "ScheduleInstant", workflow: workflowId, instantMillis: atMillis } as const;
+    const key = WorkItemRef.cases.ScheduleInstant.make({ workflow: workflowId, instantMillis: atMillis });
     return {
       event: { ...event, key, revision, priority, atMillis },
       subscription,
@@ -152,12 +153,11 @@ describe("TriggerObservation", () => {
       const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>("200.000");
-      const conversation = {
-        _tag: "SlackConversation",
+      const conversation = WorkItemRef.cases.SlackConversation.make({
         team: "T123",
         channel: "C123",
         threadTs: "100.000",
-      } as const;
+      });
       const admission = (revision: string, atMillis: number) => ({
         event: { ...event, key: conversation, revision, atMillis },
         subscription,
@@ -188,12 +188,11 @@ describe("TriggerObservation", () => {
       const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>("200.000");
-      const conversation = {
-        _tag: "SlackConversation",
+      const conversation = WorkItemRef.cases.SlackConversation.make({
         team: "T123",
         channel: "C123",
         threadTs: "100.000",
-      } as const;
+      });
       const operation = { workflow: subscription.workflow, operation: subscription.operation };
       const conversationLineage = {
         ...lineage,
@@ -223,7 +222,7 @@ describe("TriggerObservation", () => {
                 handbacks: [],
                 parks: [
                   ParkRecord.make({
-                    reason: { _tag: "Exhausted", reason: "failure limit" },
+                    reason: ParkReason.cases.Exhausted.make({ reason: "failure limit" }),
                     operation,
                     atMillis: 300_000,
                   }),
@@ -272,7 +271,7 @@ describe("TriggerObservation", () => {
 
   it.effect("wakes one round when a pull request event starts after a stuck attempt", () =>
     Effect.gen(function* () {
-      const pullRequest = { _tag: "PullRequest", workspace: selectedWorkspaceId, number: 7 } as const;
+      const pullRequest = WorkItemRef.cases.PullRequest.make({ workspace: selectedWorkspaceId, number: 7 });
       const operation = { workflow: subscription.workflow, operation: subscription.operation };
       const pullLineage = { ...lineage, root: yield* Schema.decodeEffect(LineageId)(keyOf(pullRequest)) };
       const admission = (revision: string, atMillis: number) => ({
@@ -298,7 +297,7 @@ describe("TriggerObservation", () => {
                 handbacks: recorded,
                 parks: [
                   ParkRecord.make({
-                    reason: { _tag: "Stuck", summary: "needs a person" },
+                    reason: ParkReason.cases.Stuck.make({ summary: "needs a person" }),
                     operation,
                     atMillis: 5_001,
                   }),

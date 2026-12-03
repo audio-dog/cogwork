@@ -21,6 +21,7 @@ export type RefusedResult = Data.TaggedEnum<{
   SchemaMismatch: { readonly issues: ReadonlyArray<ResultIssue> };
   ActionPlanRefused: { readonly message: string };
   PullRequestDeclined: { readonly reason: string };
+  PullRequestUnpublished: { readonly reason: string };
   HarnessStreamFailed: { readonly detail: string };
 }>;
 
@@ -140,6 +141,8 @@ export const refusalForAgent = RefusedResult.$match({
     `The engine could not build an action plan from your previous result: ${message}. Change the result so that the engine can act on it.`,
   PullRequestDeclined: ({ reason }) =>
     `The engine did not open a pull request from your previous result: ${reason}. Correct the branch before you return the result.`,
+  PullRequestUnpublished: ({ reason }) =>
+    `Your previous Run did not publish its pull request: ${reason}. Call the publish-pull-request tool before you return the result.`,
   HarnessStreamFailed: () =>
     "Your previous Run stopped before it returned a result. Return the result before the Run ends.",
 });
@@ -150,6 +153,7 @@ export const refusalResumesSession = RefusedResult.$match({
   SchemaMismatch: () => true,
   ActionPlanRefused: () => false,
   PullRequestDeclined: () => false,
+  PullRequestUnpublished: () => false,
   HarnessStreamFailed: () => false,
 });
 
@@ -161,5 +165,6 @@ export const refusalForPerson = RefusedResult.$match({
     `The agent's result did not match the Operation's result schema (${issues.map(issueText).join("; ")}).`,
   ActionPlanRefused: ({ message }) => `The engine could not act on the agent's result: ${message}.`,
   PullRequestDeclined: ({ reason }) => `The engine did not open the pull request: ${reason}.`,
+  PullRequestUnpublished: ({ reason }) => `The agent did not publish the pull request: ${reason}.`,
   HarnessStreamFailed: ({ detail }) => `The Harness stopped before the agent returned a result: ${detail}.`,
 });

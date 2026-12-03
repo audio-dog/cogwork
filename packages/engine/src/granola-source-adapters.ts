@@ -2,14 +2,16 @@ import type { ConnectionId } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
+import { flow } from "effect/Function";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import type { Credential } from "./credential-store";
-import { type GranolaHttpFailure, makeGranolaHttp } from "./granola-http";
+import { type GranolaHttpFailure, granolaHttpOf } from "./granola-http";
 import { SourceFailure } from "./trigger-source";
 
 export interface GranolaNoteSnapshot {
@@ -153,7 +155,7 @@ const paginationCursor = Effect.fn("GranolaSource.paginationCursor")(function* (
 });
 
 const attendeeText = (value: typeof RestAttendee.Type) => {
-  if (typeof value === "string") return value;
+  if (Predicate.isString(value)) return value;
   return [value.name, value.email].filter((member): member is string => member !== undefined).join(" · ");
 };
 
@@ -181,41 +183,41 @@ const timestampOf = Effect.fn("GranolaSource.timestampOf")(function* (value: str
   return millis;
 });
 
-const restPage = (connection: ConnectionId, input: unknown) =>
-  Schema.decodeUnknownEffect(RestPage)(input).pipe(
-    Effect.mapError((error) =>
-      adapterFailure("decode", `Granola REST response did not decode: ${error.message}`),
-    ),
-    Effect.flatMap((page) =>
-      Clock.currentTimeMillis.pipe(
-        Effect.flatMap((now) => {
-          const notes = "data" in page ? page.data : page.notes;
-          return Effect.forEach(
-            notes,
-            (note) =>
-              timestampOf(note.updated_at, now).pipe(
-                Effect.map((updatedAtMillis) => ({
-                  connection,
-                  noteId: note.id,
-                  updatedAt: note.updated_at,
-                  updatedAtMillis,
-                  title: note.title,
-                  attendees: (note.attendees ?? []).map(attendeeText),
-                  calendarEvent: note.calendar_event ?? "",
-                  summary: [note.summary_markdown, note.summary_text, note.summary].find(hasText) ?? null,
-                  transcript: transcriptText(note.transcript),
-                })),
-              ),
-            { concurrency: 1 },
-          ).pipe(
-            Effect.zipWith(
-              paginationCursor(page.has_more === true, page.next_cursor),
-              (notes, nextCursor) => ({ notes, nextCursor }) satisfies AdapterPage,
-            ),
-          );
-        }),
-      ),
-    ),
+const decodeRestPage = flow(
+  Schema.decodeUnknownEffect(RestPage),
+  Effect.mapError((error) =>
+    adapterFailure("decode", `Granola REST response did not decode: ${error.message}`),
+  ),
+);
+
+const restPage = (connection: ConnectionId, page: typeof RestPage.Type) =>
+  Clock.currentTimeMillis.pipe(
+    Effect.flatMap((now) => {
+      const notes = "data" in page ? page.data : page.notes;
+      return Effect.forEach(
+        notes,
+        (note) =>
+          timestampOf(note.updated_at, now).pipe(
+            Effect.map((updatedAtMillis) => ({
+              connection,
+              noteId: note.id,
+              updatedAt: note.updated_at,
+              updatedAtMillis,
+              title: note.title,
+              attendees: (note.attendees ?? []).map(attendeeText),
+              calendarEvent: note.calendar_event ?? "",
+              summary: [note.summary_markdown, note.summary_text, note.summary].find(hasText) ?? null,
+              transcript: transcriptText(note.transcript),
+            })),
+          ),
+        { concurrency: 1 },
+      ).pipe(
+        Effect.zipWith(
+          paginationCursor(page.has_more === true, page.next_cursor),
+          (notes, nextCursor) => ({ notes, nextCursor }) satisfies AdapterPage,
+        ),
+      );
+    }),
   );
 
 const xmlText = (value: string) =>
@@ -287,15 +289,17 @@ const decodeMcpMeeting = Effect.fn("GranolaSource.decodeMcpMeeting")(function* (
   );
 });
 
+const decodeMcpCallResponse = flow(
+  Schema.decodeUnknownEffect(McpCallResponse),
+  Effect.mapError((error) =>
+    adapterFailure("decode", `Granola MCP response did not decode: ${error.message}`),
+  ),
+);
+
 const mcpPage = Effect.fn("GranolaSource.decodeMcpPage")(function* (
   connection: ConnectionId,
-  input: unknown,
+  response: typeof McpCallResponse.Type,
 ) {
-  const response = yield* Schema.decodeUnknownEffect(McpCallResponse)(input).pipe(
-    Effect.mapError((error) =>
-      adapterFailure("decode", `Granola MCP response did not decode: ${error.message}`),
-    ),
-  );
   if (response.result.isError === true)
     return yield* adapterFailure("unavailable", "Granola MCP rejected list_meetings");
   const text = response.result.content.map(({ text }) => text).join("\n");
@@ -381,11 +385,12 @@ const restAdapter = (client: HttpClient.HttpClient) =>
         const url = new URL(restEndpoint);
         url.searchParams.set("updated_after", isoInstant(updatedAfterMillis));
         if (cursor !== null) url.searchParams.set("cursor", cursor);
-        return makeGranolaHttp(client)
+        return granolaHttpOf(client)
           .execute(credential, HttpClientRequest.get(url.toString()))
           .pipe(
             Effect.mapError(sourceFailure),
-            Effect.flatMap((body) => restPage(connection, body)),
+            Effect.flatMap(decodeRestPage),
+            Effect.flatMap((page) => restPage(connection, page)),
           );
       }),
   }) satisfies GranolaSourceAdapter;
@@ -393,25 +398,24 @@ const restAdapter = (client: HttpClient.HttpClient) =>
 const mcpAdapter = (client: HttpClient.HttpClient) =>
   ({
     read: (credential, connection, updatedAfterMillis) =>
-      readPages((cursor) =>
-        HttpClientRequest.bodyJson(HttpClientRequest.post(mcpEndpoint), {
+      readPages((cursor) => {
+        const updatedAfter = { updated_after: isoInstant(updatedAfterMillis) };
+        return HttpClientRequest.bodyJson(HttpClientRequest.post(mcpEndpoint), {
           jsonrpc: "2.0",
           id: cursor ?? "first",
           method: "tools/call",
           params: {
             name: "list_meetings",
-            arguments: {
-              updated_after: isoInstant(updatedAfterMillis),
-              ...(cursor === null ? {} : { cursor }),
-            },
+            arguments: cursor === null ? updatedAfter : { ...updatedAfter, cursor },
           },
         }).pipe(
           Effect.mapError(() => adapterFailure("unavailable", "Could not build the Granola MCP request")),
-          Effect.flatMap((request) => makeGranolaHttp(client).execute(credential, request)),
-          Effect.mapError((error) => (error._tag === "GranolaHttpFailure" ? sourceFailure(error) : error)),
-          Effect.flatMap((body) => mcpPage(connection, body)),
-        ),
-      ),
+          Effect.flatMap((request) => granolaHttpOf(client).execute(credential, request)),
+          Effect.catchTag("GranolaHttpFailure", (error) => Effect.fail(sourceFailure(error))),
+          Effect.flatMap(decodeMcpCallResponse),
+          Effect.flatMap((response) => mcpPage(connection, response)),
+        );
+      }),
   }) satisfies GranolaSourceAdapter;
 
 export const granolaSourceAdaptersOf = (client: HttpClient.HttpClient) =>

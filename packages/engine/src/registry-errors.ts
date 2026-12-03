@@ -11,14 +11,14 @@ export const workspaceNotFound = (workspace: WorkspaceId) =>
 export const workspaceManagementFailure = (workspace: WorkspaceId, operation: string, message: string) =>
   new WorkspaceRegistryError({ reason: "management-failed", workspace, operation, message });
 
-export const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
+export const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
 
-export const registrationError = (error: unknown) =>
-  new WorkspaceRegistrationError({ message: messageOf(error) });
+export const registrationError = (cause: unknown) =>
+  new WorkspaceRegistrationError({ message: messageOf(cause) });
 
 const isWorkspaceRegistryError = Schema.is(WorkspaceRegistryError);
 
-export const managementError = (workspace: WorkspaceId, operation: string) => (error: unknown) =>
-  isWorkspaceRegistryError(error)
-    ? error
-    : workspaceManagementFailure(workspace, operation, messageOf(error));
+export const managementError = (workspace: WorkspaceId, operation: string) => (cause: unknown) =>
+  isWorkspaceRegistryError(cause)
+    ? cause
+    : workspaceManagementFailure(workspace, operation, messageOf(cause));

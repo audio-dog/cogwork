@@ -1,10 +1,14 @@
 import {
+  Cause,
   keyOf,
   LineageId,
+  ParkReason,
   RunPlanWorkContextProse,
   WorkflowCatalogKey,
   WorkflowDocument,
+  WorkflowWorkspaceSelection,
   WorkItemId,
+  WorkItemRef,
   WorkspaceConfig,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
@@ -80,7 +84,7 @@ const parkedCoordination = Effect.fn("TriggerObservationTest.parkedCoordination"
       unparked.read(ref).pipe(
         Effect.map((view) => ({
           ...view,
-          park: { reason: { _tag: "Stuck", summary: "parked" }, atMillis },
+          park: { reason: ParkReason.cases.Stuck.make({ summary: "parked" }), atMillis },
         })),
       ),
   } satisfies CoordinationService;
@@ -94,7 +98,7 @@ describe("TriggerObservation", () => {
       yield* TestClock.setTime(start);
       const sweepDocument = yield* Schema.decodeEffect(WorkflowDocument)({
         name: "Staleness sweep",
-        workspaces: { _tag: "Every" },
+        workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
         triggers: [
           {
             id: "sweep",
@@ -169,10 +173,9 @@ describe("TriggerObservation", () => {
                   claim: null,
                   attempts: [],
                   handbacks: [],
-                  parks:
-                    ref._tag === "Issue"
-                      ? [{ reason: { _tag: "Stuck", summary: "parked" }, atMillis: 1 }]
-                      : [],
+                  parks: WorkItemRef.guards.Issue(ref)
+                    ? [{ reason: ParkReason.cases.Stuck.make({ summary: "parked" }), atMillis: 1 }]
+                    : [],
                   revision: {
                     observed: revisions.get(keyOf(ref)) ?? "unobserved",
                     processed: {},
@@ -203,7 +206,7 @@ describe("TriggerObservation", () => {
         observe: (subscriptions, readPort) => {
           const subscription = subscriptions[0];
           if (subscription === undefined || readPort === undefined) {
-            return Stream.empty as ReturnType<TriggerSource["observe"]>;
+            return Stream.empty;
           }
           const tick = (instant: number) =>
             Stream.fromEffect(readPort.sweep(subscription, instant)).pipe(
@@ -229,13 +232,13 @@ describe("TriggerObservation", () => {
                       ({
                         key: candidate.key,
                         revision: `${subscription.workflow}:${instant}`,
-                        cause: { _tag: "Clock" as const },
+                        cause: Cause.cases.Clock.make({}),
                         atMillis: instant,
                         entry: subscription.entry,
                         workspace: candidate.workspace,
                         target: { workflow: subscription.workflow, trigger: subscription.trigger },
-                        ...(workContext === undefined ? {} : { workContext }),
-                        ...(candidate.assignees === undefined ? {} : { assignees: candidate.assignees }),
+                        workContext,
+                        assignees: candidate.assignees,
                       }) satisfies TriggerEvent,
                   ),
                 );
@@ -279,10 +282,10 @@ describe("TriggerObservation", () => {
       const admitted = yield* Fiber.join(changed);
 
       assert.deepStrictEqual(
-        admitted.map(({ event }) => (event.key._tag === "Issue" ? event.key.id : "")),
+        admitted.map(({ event }) => (WorkItemRef.guards.Issue(event.key) ? event.key.id : "")),
         Array.from({ length: 60 }, (_, index) => `#${index + 1}`),
       );
-      assert.isTrue(admitted.every(({ event }) => event.cause._tag === "Clock"));
+      assert.isTrue(admitted.every(({ event }) => Cause.guards.Clock(event.cause)));
       assert.strictEqual(new Set(admitted.map(({ event }) => event.revision)).size, 2);
       assert.strictEqual(new Set(admitted.map(({ lineage }) => lineage.root)).size, 60);
       assert.strictEqual(admitted[0]?.event.workContext?.body, "Parked body #1");
@@ -294,7 +297,10 @@ describe("TriggerObservation", () => {
       const start = Date.UTC(2026, 0, 1);
       yield* TestClock.setTime(start);
       const sweepDocument = yield* gatedSweepDocument("workflow");
-      const pullRequestKey = { _tag: "PullRequest", workspace: selectedWorkspaceId, number: 7 } as const;
+      const pullRequestKey = WorkItemRef.cases.PullRequest.make({
+        workspace: selectedWorkspaceId,
+        number: 7,
+      });
       const pullRequest = { author: "owner", headRef: "feature", closingIssueNumbers: [] };
       const store = yield* makeMemoryTriggerObservationStore;
       yield* store.putAll([
@@ -343,7 +349,7 @@ describe("TriggerObservation", () => {
       yield* TestClock.adjust("10 seconds");
       const [swept] = Option.getOrElse(yield* Fiber.join(settled), () => []);
 
-      assert.deepStrictEqual(swept?.event.cause, { _tag: "Clock" });
+      assert.deepStrictEqual(swept?.event.cause, Cause.cases.Clock.make({}));
       assert.deepStrictEqual(swept?.event.key, pullRequestKey);
       assert.deepStrictEqual(swept?.event.pullRequest, pullRequest);
     }).pipe(Effect.scoped),
@@ -395,7 +401,12 @@ describe("TriggerObservation", () => {
 
       assert.deepStrictEqual(
         (yield* observation.eligible).map(({ event }) => ({ key: event.key, assignees: event.assignees })),
-        [{ key: { _tag: "Issue", workspace: selectedWorkspaceId, id: ownedItem.id }, assignees: ["owner"] }],
+        [
+          {
+            key: WorkItemRef.cases.Issue.make({ workspace: selectedWorkspaceId, id: ownedItem.id }),
+            assignees: ["owner"],
+          },
+        ],
       );
     }).pipe(Effect.scoped),
   );

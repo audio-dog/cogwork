@@ -34,7 +34,13 @@ import {
 import { resolveRunAccess } from "./run-access";
 import { isPolicyDenied } from "./tools";
 
-const executeTool = (options: RunChatOptions, name: string, input: unknown) => {
+interface ToolInput {
+  readonly command?: string;
+  readonly path?: string;
+  readonly content?: string;
+}
+
+const executeTool = (options: RunChatOptions, name: string, input: ToolInput) => {
   const execute = options.tools.find((tool) => tool.name === name)?.execute;
   return execute
     ? Promise.resolve(execute(input))
