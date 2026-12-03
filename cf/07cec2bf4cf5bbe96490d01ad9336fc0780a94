@@ -1,0 +1,23 @@
+packages/engine/src/workflow-run-attempts.ts
+  s_b39bf2e2fa57ea::t_12e031a3e7fcae 15
+  s_b39bf2e2fa57ea::t_01cda2437b95b2 341
+  s_b39bf2e2fa57ea::t_0400e5a7f05644 53-56
+packages/engine/src/workflow-run-without-claim.test.ts
+  s_b39bf2e2fa57ea::t_d831dacd625b8b 2,4-5,20-37,45,55,59,62,75,78,80,83-88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cf07cec2bf4cf5bbe96490d01ad9336fc0780a94",
+  "prompts": {},
+  "sessions": {
+    "s_b39bf2e2fa57ea": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e5299fe6-d77c-493b-af1f-a1c8effcf1b5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
