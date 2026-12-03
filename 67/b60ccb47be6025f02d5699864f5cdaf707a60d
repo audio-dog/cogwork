@@ -1,0 +1,40 @@
+packages/engine/src/github/trigger-source-start-over.test.ts
+  s_b39bf2e2fa57ea::t_077b9530b30f5b 1-41,43,45-64
+  s_b39bf2e2fa57ea::t_a2c637e403b42d 42,44
+packages/engine/src/trigger-source.ts
+  s_b39bf2e2fa57ea::t_ef0e6bfd2b48b0 182-184,236-240
+  s_b39bf2e2fa57ea::t_7002c0507a91af 12
+packages/engine/src/trigger-observation.ts
+  s_b39bf2e2fa57ea::t_65bbbfee4c3b38 78-87
+  s_b39bf2e2fa57ea::t_ef0e6bfd2b48b0 3,7,41-43,112
+  s_b39bf2e2fa57ea::t_38324e3627a24a 98
+packages/engine/src/trigger-observation-condition-state.test.ts
+  s_b39bf2e2fa57ea::t_6cf62e2648f49b 220-240,242-248
+  s_b39bf2e2fa57ea::t_0e49bae72185ba 241
+packages/engine/src/tracker-trigger-source.ts
+  s_b39bf2e2fa57ea::t_cb541aa30ce46c 407,409
+packages/engine/src/provider-trigger-source.ts
+  s_b39bf2e2fa57ea::t_cb541aa30ce46c 368-369
+  s_b39bf2e2fa57ea::t_efce8f37f8eaf9 365-367
+  s_b39bf2e2fa57ea::t_de114ff622382d 351,364
+packages/engine/src/trigger-observation-condition-state.ts
+  s_b39bf2e2fa57ea::t_ef0e6bfd2b48b0 36,86-88,99-105,122,137-141
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_b39bf2e2fa57ea::t_cb541aa30ce46c 529,532
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "67b60ccb47be6025f02d5699864f5cdaf707a60d",
+  "prompts": {},
+  "sessions": {
+    "s_b39bf2e2fa57ea": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e5299fe6-d77c-493b-af1f-a1c8effcf1b5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
