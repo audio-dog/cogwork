@@ -1,0 +1,21 @@
+apps/desktop/src/renderer/src/components/operation-outcomes-actions.tsx
+  s_08bc44cf11eed1::t_66450836326309 1,11,116
+apps/desktop/src/renderer/src/components/workflow-editor-operations.tsx
+  s_08bc44cf11eed1::t_de8f83a25f77fc 41,93,256,312,316,340,401
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "aa6a7d2e712bf2db9e705417b349717403bc5a52",
+  "prompts": {},
+  "sessions": {
+    "s_08bc44cf11eed1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7cdc9e08-c75a-45f0-a269-e026bd90dedb",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
