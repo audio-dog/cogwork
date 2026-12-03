@@ -1,0 +1,53 @@
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_440326771a947b::t_e95f5f858d1f88 165-166,174-176
+packages/engine/src/github/trigger-source-pull-request-read.test.ts
+  s_440326771a947b::t_138fd65353b067 1-185
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  s_440326771a947b::t_21650357090288 1,13
+packages/engine/src/scheduler.test.ts
+  s_440326771a947b::t_39893d57100559 86-87,101,108
+packages/engine/src/tracker-trigger-source-read.test.ts
+  s_440326771a947b::t_5583bea4baf0d5 70-88,90-94
+packages/engine/src/trigger-observation-recheck.test.ts
+  s_440326771a947b::t_90437cbc651120 171
+packages/engine/src/workflow-run-admission.test.ts
+  s_440326771a947b::t_d9d776b62ce41f 176-194
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_c7f0ed82081a06::t_67d0da70890b53 99-103,265,336,341-344,365-369
+packages/engine/src/provider-trigger-source.ts
+  s_7b7f49099558e6::t_8dd39d6239056c 138-142,144
+packages/engine/src/workflow-run.ts
+  s_c7f0ed82081a06::t_046f87e55f8592 376-382
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2794c30268bd3a84ceffc83663a61ee6ce4556e2",
+  "prompts": {},
+  "sessions": {
+    "s_440326771a947b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "66f2519e-6cb7-4a1d-9a5e-d2dcf07407f2",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7b7f49099558e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a401099e5f026da26",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c7f0ed82081a06": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "249b2192-f782-49c5-8bb3-258f40d5628a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
