@@ -1,0 +1,25 @@
+packages/engine/src/provider-trigger-source.ts
+  s_b39bf2e2fa57ea::t_8194a7db166750 318-319,321-324,326-330
+packages/engine/src/github/trigger-source-start-over.test.ts
+  s_b39bf2e2fa57ea::t_24fef6a0229d8e 59-94,96
+  s_b39bf2e2fa57ea::t_6c50857b28cea5 5
+  s_b39bf2e2fa57ea::t_d7d46cf762445f 11
+  s_b39bf2e2fa57ea::t_253508be63461d 25-26
+  s_b39bf2e2fa57ea::t_69906eaf0ddfc8 95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e2c8bc720e228c6e4beaf4d3debe65be18983a23",
+  "prompts": {},
+  "sessions": {
+    "s_b39bf2e2fa57ea": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e5299fe6-d77c-493b-af1f-a1c8effcf1b5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
