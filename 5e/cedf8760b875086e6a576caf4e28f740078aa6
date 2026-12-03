@@ -1,0 +1,29 @@
+packages/engine/src/github/client-pulls.test.ts
+  s_6f27008cdf6afe::t_0c5738cb4b2cda 156-157,162,172
+packages/engine/src/github/client-responses.ts
+  s_30ef6eea6f559c::t_46fe0a58780ca3 90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5ecedf8760b875086e6a576caf4e28f740078aa6",
+  "prompts": {},
+  "sessions": {
+    "s_30ef6eea6f559c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "639ef2ff-d514-40d7-845b-935176ae18ec",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6f27008cdf6afe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "754fedc2-5352-49cc-b549-f8f6f18b61af",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
