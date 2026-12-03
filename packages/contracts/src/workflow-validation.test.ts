@@ -10,10 +10,11 @@ import {
   type WorkflowDocument,
   WorkflowDocument as WorkflowDocumentSchema,
   WorkflowNodeId,
+  WorkflowWorkspaceSelection,
 } from "./workflow";
-import { MachineReadiness, WorkflowCatalog } from "./workflow-catalog";
+import { MachineReadiness, WorkflowAvailability, WorkflowCatalog } from "./workflow-catalog";
 import type { WorkflowDiagnosticCode } from "./workflow-diagnostic";
-import { applyWorkflowEdits } from "./workflow-edit";
+import { applyWorkflowEdits, WorkflowEdit } from "./workflow-edit";
 import {
   baseCatalog,
   baseDocument,
@@ -86,9 +87,9 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
     code: "unknown-target",
     produce: () => {
       const result = applyWorkflowEdits(baseDocument, [
-        { _tag: "RemoveOperation", operation: WorkflowNodeId.make("missing") },
+        WorkflowEdit.cases.RemoveOperation.make({ operation: WorkflowNodeId.make("missing") }),
       ]);
-      return result._tag === "Refused" ? result.diagnostics.map(({ code }) => code) : [];
+      return validateDecodedWorkflow(result, baseCatalog).map(({ code }) => code);
     },
   },
   {
@@ -199,7 +200,8 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
   },
   {
     code: "no-workspace",
-    produce: () => codesOf(documentWith({ workspaces: { _tag: "Listed", workspaces: [] } })),
+    produce: () =>
+      codesOf(documentWith({ workspaces: WorkflowWorkspaceSelection.cases.Listed.make({ workspaces: [] }) })),
   },
   {
     code: "item-kind-mismatch",
@@ -243,7 +245,11 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
     code: "workspace-not-registered",
     produce: () =>
       readinessCodesOf(
-        documentWith({ workspaces: { _tag: "Listed", workspaces: [WorkspaceId.make("missing")] } }),
+        documentWith({
+          workspaces: WorkflowWorkspaceSelection.cases.Listed.make({
+            workspaces: [WorkspaceId.make("missing")],
+          }),
+        }),
       ),
   },
   {
@@ -410,7 +416,9 @@ describe("Workflow validator", () => {
   it("reports how many selected Workspaces bind a Trigger app", () => {
     const second = WorkspaceId.make("second");
     const document = documentWith({
-      workspaces: { _tag: "Listed", workspaces: [WorkspaceId.make("cogwork"), second] },
+      workspaces: WorkflowWorkspaceSelection.cases.Listed.make({
+        workspaces: [WorkspaceId.make("cogwork"), second],
+      }),
     });
     const readiness = adviseReadiness(
       document,
@@ -433,10 +441,10 @@ describe("Workflow validator", () => {
 
     assert.strictEqual(availabilityOf(entry, baseMachine)._tag, "Available");
     assert.strictEqual(availabilityOf(entry, machineWith({ connections: [] }))._tag, "ConnectionNeeded");
-    assert.deepStrictEqual(availabilityOf(entry, unavailable), {
-      _tag: "Unavailable",
-      reason: "Token expired",
-    });
+    assert.deepStrictEqual(
+      availabilityOf(entry, unavailable),
+      WorkflowAvailability.cases.Unavailable.make({ reason: "Token expired" }),
+    );
   });
 
   it("requires node ids to be unique across the document", () => {

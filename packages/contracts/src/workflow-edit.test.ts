@@ -1,20 +1,25 @@
 import { assert, describe, it } from "@effect/vitest";
 
 import { WorkflowCatalogKey, WorkflowDocument, WorkflowNodeId } from "./workflow";
-import { applyWorkflowEdits, type WorkflowEditBatch } from "./workflow-edit";
-import { baseDocument, codesOf, operation, transition } from "./workflow-fixtures";
-import { decodeWorkflowDocument } from "./workflow-validation";
+import { Decoded } from "./workflow-diagnostic";
+import { applyWorkflowEdits, WorkflowEdit, type WorkflowEditBatch } from "./workflow-edit";
+import { baseCatalog, baseDocument, codesOf, operation, transition } from "./workflow-fixtures";
+import { decodeWorkflowDocument, validateDecodedWorkflow } from "./workflow-validation";
+
+const appliedDocument = (result: Decoded<WorkflowDocument>) =>
+  Decoded.$match(result, {
+    Ok: ({ value }) => value,
+    Refused: ({ diagnostics }) => assert.fail(`refused: ${diagnostics.map(({ code }) => code).join(", ")}`),
+  });
 
 describe("Workflow edits", () => {
   it("applies a batch in arrival order", () => {
     const result = applyWorkflowEdits(baseDocument, [
-      { _tag: "Rename", name: "First" },
-      { _tag: "Rename", name: "Second" },
+      WorkflowEdit.cases.Rename.make({ name: "First" }),
+      WorkflowEdit.cases.Rename.make({ name: "Second" }),
     ]);
 
-    assert.strictEqual(result._tag, "Ok");
-    if (result._tag !== "Ok") return;
-    assert.strictEqual(result.value.name, "Second");
+    assert.strictEqual(appliedDocument(result).name, "Second");
   });
 
   it("refuses edits that exceed the answer-space bound", () => {
@@ -33,18 +38,15 @@ describe("Workflow edits", () => {
       operations: [{ ...operation, questions }],
     });
     const result = applyWorkflowEdits(document, [
-      {
-        _tag: "AddChoice",
+      WorkflowEdit.cases.AddChoice.make({
         operation: operation.id,
         question: targetQuestion.id,
         choice: { id: WorkflowNodeId.make("maybe"), name: "Maybe" },
-      },
+      }),
     ]);
 
-    assert.strictEqual(result._tag, "Refused");
-    if (result._tag !== "Refused") return;
     assert.deepStrictEqual(
-      result.diagnostics.map(({ code }) => code),
+      validateDecodedWorkflow(result, baseCatalog).map(({ code }) => code),
       ["schema"],
     );
     assert.lengthOf(document.operations[0]?.questions[0]?.choices ?? [], 2);
@@ -60,15 +62,15 @@ describe("Workflow edits", () => {
         { ...operation, id: nextId },
       ],
     });
-    const result = applyWorkflowEdits(withNext, [
-      { _tag: "RemoveOperation", operation: nextId },
-      { _tag: "RemoveTrigger", trigger: WorkflowNodeId.make("issue-opened") },
-    ]);
+    const result = appliedDocument(
+      applyWorkflowEdits(withNext, [
+        WorkflowEdit.cases.RemoveOperation.make({ operation: nextId }),
+        WorkflowEdit.cases.RemoveTrigger.make({ trigger: WorkflowNodeId.make("issue-opened") }),
+      ]),
+    );
 
-    assert.strictEqual(result._tag, "Ok");
-    if (result._tag !== "Ok") return;
-    assert.isNull(result.value.operations[0]?.transitions[0]?.handOff);
-    assert.notInclude(codesOf(result.value), "unknown-reference");
+    assert.isNull(result.operations[0]?.transitions[0]?.handOff);
+    assert.notInclude(codesOf(result), "unknown-reference");
   });
 
   it("drops transitions that name a removed question or choice", () => {
@@ -86,49 +88,53 @@ describe("Workflow edits", () => {
         },
       ],
     });
-    const edits = [
-      [{ _tag: "RemoveQuestion", operation: operation.id, question: WorkflowNodeId.make("decision") }],
+    const edits: ReadonlyArray<WorkflowEditBatch> = [
       [
-        {
-          _tag: "RemoveChoice",
+        WorkflowEdit.cases.RemoveQuestion.make({
+          operation: operation.id,
+          question: WorkflowNodeId.make("decision"),
+        }),
+      ],
+      [
+        WorkflowEdit.cases.RemoveChoice.make({
           operation: operation.id,
           question: WorkflowNodeId.make("decision"),
           choice: WorkflowNodeId.make("yes"),
-        },
+        }),
       ],
-    ] as const;
+    ];
 
     edits.forEach((batch) => {
-      const result = applyWorkflowEdits(document, batch);
-      assert.strictEqual(result._tag, "Ok");
-      if (result._tag !== "Ok") return;
-      assert.isEmpty(result.value.operations[0]?.transitions ?? []);
+      const result = appliedDocument(applyWorkflowEdits(document, batch));
+      assert.isEmpty(result.operations[0]?.transitions ?? []);
     });
   });
 
   it("adds a Trigger filter once, removes it, and clears filters when the entry changes", () => {
     const trigger = WorkflowNodeId.make("issue-opened");
     const filter = { entry: WorkflowCatalogKey.make("github.issue-not-blocked") };
-    const added = applyWorkflowEdits(baseDocument, [
-      { _tag: "AddTriggerFilter", trigger, filter },
-      { _tag: "AddTriggerFilter", trigger, filter },
-    ]);
-    assert.strictEqual(added._tag, "Ok");
-    if (added._tag !== "Ok") return;
-    const filtersAfter = (edit: WorkflowEditBatch[number]) => {
-      const result = applyWorkflowEdits(added.value, [edit]);
-      return result._tag === "Ok" ? result.value.triggers[0]?.filters : null;
-    };
+    const added = appliedDocument(
+      applyWorkflowEdits(baseDocument, [
+        WorkflowEdit.cases.AddTriggerFilter.make({ trigger, filter }),
+        WorkflowEdit.cases.AddTriggerFilter.make({ trigger, filter }),
+      ]),
+    );
+    const filtersAfter = (edit: WorkflowEdit) =>
+      appliedDocument(applyWorkflowEdits(added, [edit])).triggers[0]?.filters;
 
     assert.deepStrictEqual(baseDocument.triggers[0]?.filters, []);
-    assert.deepStrictEqual(added.value.triggers[0]?.filters, [filter]);
-    assert.deepStrictEqual(filtersAfter({ _tag: "RemoveTriggerFilter", trigger, entry: filter.entry }), []);
+    assert.deepStrictEqual(added.triggers[0]?.filters, [filter]);
     assert.deepStrictEqual(
-      filtersAfter({
-        _tag: "SetTriggerEntry",
-        trigger,
-        entry: WorkflowCatalogKey.make("github.issue-closed"),
-      }),
+      filtersAfter(WorkflowEdit.cases.RemoveTriggerFilter.make({ trigger, entry: filter.entry })),
+      [],
+    );
+    assert.deepStrictEqual(
+      filtersAfter(
+        WorkflowEdit.cases.SetTriggerEntry.make({
+          trigger,
+          entry: WorkflowCatalogKey.make("github.issue-closed"),
+        }),
+      ),
       [],
     );
   });

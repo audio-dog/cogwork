@@ -18,7 +18,7 @@ import {
   WorkflowTriggerFilter,
   WorkflowWorkspaceSelection,
 } from "./workflow";
-import { type Decoded, decodeWorkflowDocumentValue, ok, refused, unknownTarget } from "./workflow-diagnostic";
+import { Decoded, decodeWorkflowDocumentValue, ok, refused, unknownTarget } from "./workflow-diagnostic";
 import { transitionKey } from "./workflow-operation-result";
 import {
   duplicateIdDiagnostics,
@@ -105,6 +105,11 @@ export type WorkflowEdit = typeof WorkflowEdit.Type;
 export const WorkflowEditBatch = Schema.NonEmptyArray(WorkflowEdit);
 export type WorkflowEditBatch = typeof WorkflowEditBatch.Type;
 
+const isRefused = Decoded.$is("Refused");
+
+const andThen = <A, B>(decoded: Decoded<A>, next: (value: A) => Decoded<B>): Decoded<B> =>
+  isRefused(decoded) ? decoded : next(decoded.value);
+
 const updateMatching =
   <A extends { readonly id: string }>(id: string, update: (value: A) => A) =>
   (value: A) =>
@@ -124,19 +129,19 @@ const updateOperation = (
   document: WorkflowDocument,
   operation: WorkflowNodeId,
   update: (value: WorkflowOperation) => WorkflowOperation,
-): Decoded<WorkflowDocument> => {
-  const operations = updateById(document.operations, operation, "operation", update);
-  return operations._tag === "Ok" ? ok({ ...document, operations: operations.value }) : operations;
-};
+): Decoded<WorkflowDocument> =>
+  andThen(updateById(document.operations, operation, "operation", update), (operations) =>
+    ok({ ...document, operations }),
+  );
 
 const updateTrigger = (
   document: WorkflowDocument,
   trigger: WorkflowNodeId,
   update: (value: WorkflowTrigger) => WorkflowTrigger,
-): Decoded<WorkflowDocument> => {
-  const triggers = updateById(document.triggers, trigger, "trigger", update);
-  return triggers._tag === "Ok" ? ok({ ...document, triggers: triggers.value }) : triggers;
-};
+): Decoded<WorkflowDocument> =>
+  andThen(updateById(document.triggers, trigger, "trigger", update), (triggers) =>
+    ok({ ...document, triggers }),
+  );
 
 const withQuestion = (
   document: WorkflowDocument,
@@ -146,9 +151,9 @@ const withQuestion = (
 ): Decoded<WorkflowDocument> => {
   const selectedOperation = document.operations.find(({ id }) => id === operation);
   if (!selectedOperation) return refused([unknownTarget(operation, "operation")]);
-  const questions = updateById(selectedOperation.questions, question, "question", update);
-  if (questions._tag === "Refused") return questions;
-  return updateOperation(document, operation, (value) => ({ ...value, questions: questions.value }));
+  return andThen(updateById(selectedOperation.questions, question, "question", update), (questions) =>
+    updateOperation(document, operation, (value) => ({ ...value, questions })),
+  );
 };
 
 const withChoice = (
@@ -162,9 +167,9 @@ const withChoice = (
   if (!selectedOperation) return refused([unknownTarget(operation, "operation")]);
   const selectedQuestion = selectedOperation.questions.find(({ id }) => id === question);
   if (!selectedQuestion) return refused([unknownTarget(question, "question")]);
-  const choices = updateById(selectedQuestion.choices, choice, "choice", update);
-  if (choices._tag === "Refused") return choices;
-  return withQuestion(document, operation, question, (value) => ({ ...value, choices: choices.value }));
+  return andThen(updateById(selectedQuestion.choices, choice, "choice", update), (choices) =>
+    withQuestion(document, operation, question, (value) => ({ ...value, choices })),
+  );
 };
 
 const withTransition = (
@@ -202,30 +207,33 @@ const removeQuestion = (
   document: WorkflowDocument,
   operation: WorkflowNodeId,
   question: WorkflowNodeId,
-): Decoded<WorkflowDocument> => {
-  const selected = withQuestion(document, operation, question, (value) => value);
-  if (selected._tag === "Refused") return selected;
-  return updateOperation(document, operation, (value) => ({
-    ...value,
-    questions: value.questions.filter(({ id }) => id !== question),
-    transitions: value.transitions.filter((transition) =>
-      transition.when.every((answer) => answer.question !== question),
-    ),
-  }));
-};
+): Decoded<WorkflowDocument> =>
+  andThen(
+    withQuestion(document, operation, question, (value) => value),
+    () =>
+      updateOperation(document, operation, (value) => ({
+        ...value,
+        questions: value.questions.filter(({ id }) => id !== question),
+        transitions: value.transitions.filter((transition) =>
+          transition.when.every((answer) => answer.question !== question),
+        ),
+      })),
+  );
 
 const removeTransition = (
   document: WorkflowDocument,
   operation: WorkflowNodeId,
   when: ReadonlyArray<WorkflowTransitionAnswer>,
 ): Decoded<WorkflowDocument> => {
-  const selected = withTransition(document, operation, when, (value) => value);
-  if (selected._tag === "Refused") return selected;
   const key = transitionKey({ when });
-  return updateOperation(document, operation, (value) => ({
-    ...value,
-    transitions: value.transitions.filter((transition) => transitionKey(transition) !== key),
-  }));
+  return andThen(
+    withTransition(document, operation, when, (value) => value),
+    () =>
+      updateOperation(document, operation, (value) => ({
+        ...value,
+        transitions: value.transitions.filter((transition) => transitionKey(transition) !== key),
+      })),
+  );
 };
 
 const applyWorkflowEdit = (document: WorkflowDocument, edit: WorkflowEdit): Decoded<WorkflowDocument> =>
@@ -297,19 +305,22 @@ const applyWorkflowEdit = (document: WorkflowDocument, edit: WorkflowEdit): Deco
         ...value,
         choices: [...value.choices, choice],
       })),
-    RemoveChoice: ({ operation, question, choice }) => {
-      const selected = withChoice(document, operation, question, choice, (value) => value);
-      if (selected._tag === "Refused") return selected;
-      return updateOperation(document, operation, (value) => ({
-        ...value,
-        questions: value.questions.map((item) =>
-          item.id === question ? { ...item, choices: item.choices.filter(({ id }) => id !== choice) } : item,
-        ),
-        transitions: value.transitions.filter((transition) =>
-          transition.when.every((answer) => answer.question !== question || answer.choice !== choice),
-        ),
-      }));
-    },
+    RemoveChoice: ({ operation, question, choice }) =>
+      andThen(
+        withChoice(document, operation, question, choice, (value) => value),
+        () =>
+          updateOperation(document, operation, (value) => ({
+            ...value,
+            questions: value.questions.map((item) =>
+              item.id === question
+                ? { ...item, choices: item.choices.filter(({ id }) => id !== choice) }
+                : item,
+            ),
+            transitions: value.transitions.filter((transition) =>
+              transition.when.every((answer) => answer.question !== question || answer.choice !== choice),
+            ),
+          })),
+      ),
     RenameChoice: ({ operation, question, choice, name }) =>
       withChoice(document, operation, question, choice, (value) => ({ ...value, name })),
     AddTransition: ({ operation, when }) =>
@@ -332,22 +343,21 @@ const applyWorkflowEdit = (document: WorkflowDocument, edit: WorkflowEdit): Deco
       })),
   });
 
-export const applyWorkflowEdits = (
-  document: WorkflowDocument,
-  edits: WorkflowEditBatch,
-): Decoded<WorkflowDocument> => {
-  const result = edits.reduce<Decoded<WorkflowDocument>>(
-    (result, edit) => (result._tag === "Refused" ? result : applyWorkflowEdit(result.value, edit)),
+const refuseStructuralDiagnostics = (document: WorkflowDocument): Decoded<WorkflowDocument> => {
+  const diagnostics = [
+    ...duplicateIdDiagnostics(document),
+    ...duplicateTransitionDiagnostics(document),
+    ...referenceDiagnostics(document),
+    ...selfHandOffDiagnostics(document),
+  ];
+  return diagnostics.length === 0 ? ok(document) : refused(diagnostics);
+};
+
+export const applyWorkflowEdits = (document: WorkflowDocument, edits: WorkflowEditBatch) => {
+  const edited = edits.reduce(
+    (result, edit) => andThen(result, (value) => applyWorkflowEdit(value, edit)),
     ok(document),
   );
-  if (result._tag === "Refused") return result;
-  const decoded = decodeWorkflowDocumentValue(result.value);
-  if (decoded._tag === "Refused") return decoded;
-  const diagnostics = [
-    ...duplicateIdDiagnostics(decoded.value),
-    ...duplicateTransitionDiagnostics(decoded.value),
-    ...referenceDiagnostics(decoded.value),
-    ...selfHandOffDiagnostics(decoded.value),
-  ];
-  return diagnostics.length === 0 ? decoded : refused(diagnostics);
+  const decoded = andThen(edited, decodeWorkflowDocumentValue);
+  return andThen(decoded, refuseStructuralDiagnostics);
 };

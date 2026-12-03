@@ -1,5 +1,11 @@
 import { HarnessName, WorkspaceId } from "./base-schemas";
-import { NeedIdentity, WorkflowCatalogKey, WorkflowDocument, WorkflowNodeId } from "./workflow";
+import {
+  NeedIdentity,
+  WorkflowCatalogKey,
+  WorkflowDocument,
+  WorkflowNodeId,
+  WorkflowWorkspaceSelection,
+} from "./workflow";
 import { MachineReadiness, WorkflowCatalog } from "./workflow-catalog";
 import { validateWorkflow } from "./workflow-validation";
 
@@ -11,7 +17,7 @@ const decisionId = WorkflowNodeId.make("decision");
 
 export const baseDocument = WorkflowDocument.make({
   name: "Issue helper",
-  workspaces: { _tag: "Every" },
+  workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
   triggers: [
     {
       id: WorkflowNodeId.make("issue-opened"),
