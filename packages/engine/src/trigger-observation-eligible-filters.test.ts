@@ -36,7 +36,7 @@ const observeFilteredTrigger = Effect.fn("TriggerObservationTest.observeFiltered
   const { observation, scripted, current } = yield* makeWorkspaceObservation({
     document,
     source: { id: "github", entries: trackerTriggerEntries("github") },
-    ...(coordination === undefined ? {} : { coordination }),
+    coordination,
   });
   const admitted = yield* observation.changes.pipe(
     Stream.take(1),

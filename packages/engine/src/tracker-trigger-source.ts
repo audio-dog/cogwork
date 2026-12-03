@@ -1,5 +1,6 @@
 import {
   Cause,
+  type ControlStoreFailure,
   keyOf,
   type WorkflowActionOrigin,
   WorkflowAvailability,
@@ -87,7 +88,7 @@ const unknownCause = Cause.cases.Unknown.make({});
 const causeOf = (origin: WorkflowActionOrigin | null): Cause =>
   origin === null ? unknownCause : Cause.cases.Cogwork.make({ origin: origin.item, lineage: origin.lineage });
 
-const unknownCauseAfterWarning = (error: unknown) =>
+const unknownCauseAfterWarning = (error: ControlStoreFailure) =>
   Effect.logWarning("Workflow artifact origin read failed", { error }).pipe(Effect.as(unknownCause));
 
 const workContextOf = (prose: TrackerProse) => providerWorkContext(prose.body, prose.comments);

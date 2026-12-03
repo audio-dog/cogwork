@@ -68,7 +68,7 @@ const factsOf = (blockers: ReadonlyArray<string>, input: StackSelectionInput) =>
   const tops = matched.flatMap(({ pull }) => (pull ? [topOf(pull, pullRequests)] : []));
   return {
     blockers,
-    unmatched: matched.filter(({ pull }) => pull === undefined).map(({ blocker }) => blocker),
+    unmatched: matched.flatMap(({ blocker, pull }) => (pull === undefined ? [blocker] : [])),
     tops: [...new Map(tops.map((top) => [top.number, top])).values()],
     baseBranch: input.baseBranch,
     linearHistory: input.linearHistory,

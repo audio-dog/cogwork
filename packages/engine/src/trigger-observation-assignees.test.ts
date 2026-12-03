@@ -4,6 +4,7 @@ import {
   WorkflowCatalogKey,
   WorkflowDocument,
   WorkItemId,
+  WorkItemRef,
   WorkspaceConfig,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
@@ -184,9 +185,9 @@ describe("TriggerObservation", () => {
       );
       yield* scripted.emit({
         ...selectedEvent,
-        key: { _tag: "PullRequest", workspace: selectedWorkspaceId, number: 7 },
+        key: WorkItemRef.cases.PullRequest.make({ workspace: selectedWorkspaceId, number: 7 }),
         revision: "pull-7",
-        ...(pullRequest === undefined ? {} : { pullRequest }),
+        pullRequest,
       });
       yield* TestClock.adjust("1 second");
       const result = yield* Fiber.join(changed);
@@ -415,7 +416,7 @@ describe("TriggerObservation", () => {
         yield* scripted.emit({
           ...conditionStateOf({
             ...selectedEvent,
-            key: { _tag: "PullRequest", workspace: selectedWorkspaceId, number: 10 },
+            key: WorkItemRef.cases.PullRequest.make({ workspace: selectedWorkspaceId, number: 10 }),
             entry: checksFailedKey,
             revision: "checks:head-sha:test:failure",
           }),

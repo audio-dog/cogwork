@@ -3,7 +3,7 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { TestClock } from "effect/testing";
 
-import { makeScriptedSource } from "./scripted-source";
+import { scriptedSource } from "./scripted-source";
 import { trackerTriggerEntries, trackerTriggerFilters } from "./tracker-trigger-source";
 import {
   conditionStateOf,
@@ -19,7 +19,7 @@ import {
 const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssue")(function* (
   reason: string | null = null,
 ) {
-  const scripted = yield* makeScriptedSource("github", trackerTriggerEntries("github"));
+  const scripted = yield* scriptedSource("github", trackerTriggerEntries("github"));
   const { observation, store } = yield* makeWorkspaceObservation({
     document: yield* notBlockedLabelDocument(issueHasLabelKey),
     sources: [{ ...scripted.source, filters: trackerTriggerFilters("github") }],
