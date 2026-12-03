@@ -24,12 +24,12 @@ export interface RunWorktree {
   readonly path: string;
 }
 
-export interface RunPublication {
+export interface RunAndAdmission {
   readonly run: RunRecord;
   readonly admission: TriggerAdmission;
 }
 
-const publicationOrigin = ({ run, admission }: RunPublication) => {
+const publicationOrigin = ({ run, admission }: RunAndAdmission) => {
   const item = keyOf(admission.event.key);
   return WorkflowActionOrigin.make({
     item,
@@ -59,10 +59,10 @@ export const make = Effect.gen(function* () {
 
   const publicationTools = Effect.fn("WorkflowRun.publicationTools")(function* (
     runWorktree: RunWorktree | null,
-    publication: RunPublication,
+    runAndAdmission: RunAndAdmission,
   ) {
-    const branch = publication.run.branch;
-    const item = publication.admission.event.key;
+    const branch = runAndAdmission.run.branch;
+    const item = runAndAdmission.admission.event.key;
     const canPublish =
       sourceControl !== null &&
       worktrees !== null &&
@@ -76,7 +76,7 @@ export const make = Effect.gen(function* () {
       workspace: runWorktree.workspace,
       item,
       branch,
-      origin: publicationOrigin(publication),
+      origin: publicationOrigin(runAndAdmission),
     };
     const publish = (input: unknown) =>
       oneCallAtATime
@@ -93,7 +93,7 @@ export const make = Effect.gen(function* () {
     toolNeeds: ReadonlySet<EngineToolName>,
     toolWorkspaces: ReadonlyArray<RegisteredWorkspace>,
     runWorktree: RunWorktree | null,
-    publication: RunPublication,
+    runAndAdmission: RunAndAdmission,
   ) {
     const pullRequestSnapshots = yield* Ref.make<
       ReadonlyArray<{ readonly workspace: string; readonly pullRequest: PullRequestContext }>
@@ -111,7 +111,7 @@ export const make = Effect.gen(function* () {
           ]
         : []),
       ...(toolNeeds.has("worktree-setup") ? yield* worktreeSetupTools(runWorktree) : []),
-      ...(toolNeeds.has("publish-pull-request") ? yield* publicationTools(runWorktree, publication) : []),
+      ...(toolNeeds.has("publish-pull-request") ? yield* publicationTools(runWorktree, runAndAdmission) : []),
     ];
     return { tools, reviewedPullRequests: Ref.get(pullRequestSnapshots) };
   });

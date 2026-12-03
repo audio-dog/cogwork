@@ -4,10 +4,14 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
 import type { RegisteredWorkspace } from "./projector";
-import { SourceControlProvider } from "./source-control";
+import {
+  type ResolvedPullRequest,
+  SourceControlProvider,
+  type WorkflowPullRequestInput,
+} from "./source-control";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { PullRequestReadiness, WorktreeManager } from "./worktree";
-import { baseBranchOf } from "./worktree-settings";
+import { branchBelongsToTicketSlug, ticketSlug } from "./worktree-naming";
 
 export const PublicationInput = Schema.Struct({
   title: Schema.optional(Schema.String),
@@ -56,12 +60,29 @@ const push = Effect.fn("PullRequestPublication.push")(function* (
   yield* worktrees.pushBranch(workspace, branch).pipe(Effect.mapError(failedAt("push")));
 });
 
+const openAndRecord = Effect.fn("PullRequestPublication.openAndRecord")(function* (
+  workspace: RegisteredWorkspace,
+  input: WorkflowPullRequestInput,
+) {
+  const artifact = yield* (yield* SourceControlProvider)
+    .openWorkflowPullRequest(workspace, input)
+    .pipe(Effect.mapError(failedAt("open")));
+  yield* (yield* WorkflowArtifactStore).record(artifact).pipe(Effect.mapError(failedAt("record")));
+  return artifact;
+}, Effect.uninterruptible);
+
 const openPullRequest = Effect.fn("PullRequestPublication.open")(function* (
   request: PublicationRequest,
   input: typeof PublicationInput.Type,
 ) {
   const { workspace, item, branch, origin } = request;
   const content = yield* newPullRequestContent(input);
+  if (!branchBelongsToTicketSlug(branch, ticketSlug(item.id))) {
+    return yield* new PublicationFailed({
+      step: "push",
+      reason: `branch ${branch} does not belong to ${item.id}, so the tool does not open a pull request from it`,
+    });
+  }
   const readiness = yield* (yield* WorktreeManager)
     .pullRequestReadiness(workspace, { id: item.id, title: "" }, branch)
     .pipe(Effect.mapError(failedAt("push")));
@@ -69,12 +90,28 @@ const openPullRequest = Effect.fn("PullRequestPublication.open")(function* (
     return yield* new PublicationFailed({ step: "push", reason: readiness.reason });
   }
   yield* push(workspace, branch);
-  const base = baseBranchOf(workspace.config.worktrees);
-  const artifact = yield* (yield* SourceControlProvider)
-    .openWorkflowPullRequest(workspace, { headBranch: branch, baseBranch: base, ...content, origin })
-    .pipe(Effect.mapError(failedAt("open")));
-  yield* (yield* WorkflowArtifactStore).record(artifact).pipe(Effect.mapError(failedAt("record")));
+  const base = readiness.baseBranch;
+  const artifact = yield* openAndRecord(workspace, {
+    headBranch: branch,
+    baseBranch: base,
+    ...content,
+    origin,
+  });
   return published({ number: pullRequestNumberOf(artifact), url: artifact.url, base }, true);
+});
+
+const pushToOpenPullRequest = Effect.fn("PullRequestPublication.pushToOpen")(function* (
+  request: PublicationRequest,
+  existing: ResolvedPullRequest,
+) {
+  if (existing.headBranch !== request.branch) {
+    return yield* new PublicationFailed({
+      step: "find",
+      reason: `the open pull request #${existing.number} has head ${existing.headBranch}, not this Run's branch ${request.branch}`,
+    });
+  }
+  yield* push(request.workspace, request.branch);
+  return published({ number: existing.number, url: existing.url, base: existing.baseBranch }, false);
 });
 
 export const publish = Effect.fn("PullRequestPublication.publish")(
@@ -86,8 +123,7 @@ export const publish = Effect.fn("PullRequestPublication.publish")(
       .resolvePullRequest(request.workspace, request.item)
       .pipe(Effect.mapError(failedAt("find")));
     if (existing === null) return yield* openPullRequest(request, input);
-    yield* push(request.workspace, request.branch);
-    return published({ number: existing.number, url: existing.url, base: existing.baseBranch }, false);
+    return yield* pushToOpenPullRequest(request, existing);
   },
   Effect.catchTag("PublicationFailed", ({ step, reason }) =>
     Effect.succeed({ status: "failed" as const, step, reason }),

@@ -1,9 +1,20 @@
-import { BranchName, keyOf, WorkflowActionArtifact, WorkItemId, WorkItemRef } from "@cogwork/contracts";
+import {
+  BranchName,
+  keyOf,
+  WorkflowActionArtifact,
+  WorkItemId,
+  WorkItemRef,
+  type WorkspaceId,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import type { AnyTool } from "@tanstack/ai";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
+import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
+import * as Scope from "effect/Scope";
 
 import { type BranchDivergence, GitError } from "./git";
 import { IssueTracker } from "./issue-tracker";
@@ -27,7 +38,6 @@ const issueAdmission = {
   ...admission,
   event: { ...admission.event, key: issue, workspace: workspace.config.id },
 };
-const run = record("run-1445", 1, { branch: BranchName.make(runBranch), operation: "implement" });
 const writeKey = `${keyOf(issue)}:implement:run-1445:publish-pull-request`;
 const ahead: BranchDivergence = { ahead: 1, behind: 0 };
 const openPullRequest: ResolvedPullRequest = {
@@ -39,33 +49,55 @@ const openPullRequest: ResolvedPullRequest = {
 const rejectedPush = new GitError({ command: "git push", message: "push rejected", retryable: false });
 
 interface Scenario {
+  readonly branch?: string;
   readonly divergence?: BranchDivergence;
   readonly existing?: ResolvedPullRequest;
   readonly pushFailure?: GitError;
+  readonly openGate?: {
+    readonly opening: Deferred.Deferred<void>;
+    readonly release: Deferred.Deferred<void>;
+  };
 }
+
+const openedArtifact = (
+  selected: { readonly config: { readonly id: WorkspaceId } },
+  input: WorkflowPullRequestInput,
+) =>
+  WorkflowActionArtifact.make({
+    kind: "PullRequestOpened",
+    workspace: selected.config.id,
+    issue: WorkItemId.make("#1500"),
+    url: "https://github.com/owner/repo/pull/1500",
+    origin: input.origin,
+  });
+
+const waitAtGate = (gate: Scenario["openGate"]) =>
+  gate
+    ? Deferred.succeed(gate.opening, undefined).pipe(Effect.andThen(Deferred.await(gate.release)))
+    : Effect.void;
 
 const publicationTools = Effect.fn("test.publicationTools")(function* (scenario: Scenario) {
   const recorder = yield* makeRecorder();
   const opened = yield* Ref.make<ReadonlyArray<WorkflowPullRequestInput>>([]);
   const git = fakeGit(recorder, { divergence: scenario.divergence ?? ahead });
   const pushFailure = scenario.pushFailure;
-  const pushBranch = pushFailure ? () => Effect.fail(pushFailure) : git.pushBranch;
+  const pushBranch = (repoPath: string, remoteUrl: string, branch: string) =>
+    git
+      .pushBranch(repoPath, remoteUrl, branch)
+      .pipe(Effect.andThen(pushFailure ? Effect.fail(pushFailure) : Effect.void));
   const sourceControl = {
     ...emptySourceControl,
     resolvePullRequest: () => Effect.succeed(scenario.existing ?? null),
     openWorkflowPullRequest: (selected, input) =>
-      Ref.update(opened, (current) => [...current, input]).pipe(
-        Effect.as(
-          WorkflowActionArtifact.make({
-            kind: "PullRequestOpened",
-            workspace: selected.config.id,
-            issue: WorkItemId.make("#1500"),
-            url: "https://github.com/owner/repo/pull/1500",
-            origin: input.origin,
-          }),
-        ),
+      waitAtGate(scenario.openGate).pipe(
+        Effect.andThen(Ref.update(opened, (current) => [...current, input])),
+        Effect.as(openedArtifact(selected, input)),
       ),
   } satisfies typeof emptySourceControl;
+  const run = record("run-1445", 1, {
+    branch: BranchName.make(scenario.branch ?? runBranch),
+    operation: "implement",
+  });
   const build = yield* EngineTools.make.pipe(
     Effect.provide(
       Layer.mergeAll(
@@ -174,11 +206,32 @@ describe("publish-pull-request engine tool", () => {
           scenario: { pushFailure: rejectedPush },
           input: content,
           expected: { step: "push", reason: "push rejected" },
+          pushed: [runBranch],
         },
         {
           scenario: { divergence: { ahead: 0, behind: 0 } },
           input: content,
           expected: { step: "push", reason: `head ${runBranch} is not ahead of origin/main` },
+          pushed: [],
+        },
+        {
+          scenario: { branch: "my-feature" },
+          input: content,
+          expected: {
+            step: "push",
+            reason:
+              "branch my-feature does not belong to #1445, so the tool does not open a pull request from it",
+          },
+          pushed: [],
+        },
+        {
+          scenario: { existing: { ...openPullRequest, headBranch: "my-feature" } },
+          input: {},
+          expected: {
+            step: "find",
+            reason: `the open pull request #1490 has head my-feature, not this Run's branch ${runBranch}`,
+          },
+          pushed: [],
         },
         {
           scenario: {},
@@ -187,6 +240,7 @@ describe("publish-pull-request engine tool", () => {
             step: "input",
             reason: "a non-blank title and a body are required to open a pull request",
           },
+          pushed: [],
         },
         {
           scenario: {},
@@ -195,6 +249,7 @@ describe("publish-pull-request engine tool", () => {
             step: "input",
             reason: "a non-blank title and a body are required to open a pull request",
           },
+          pushed: [],
         },
       ] as const;
 
@@ -212,7 +267,28 @@ describe("publish-pull-request engine tool", () => {
       );
       assert.deepStrictEqual(
         outcomes.map(({ pushed }) => pushed),
-        [[], [], [], []],
+        cases.map(({ pushed }) => [...pushed]),
+      );
+    }).pipe(Effect.provide(workflowArtifactStoreLayer)),
+  );
+
+  it.effect("records a pull request it opened when the Run stops during the call", () =>
+    Effect.gen(function* () {
+      const openGate = { opening: yield* Deferred.make<void>(), release: yield* Deferred.make<void>() };
+      const runScope = yield* Scope.make();
+      const { tools } = yield* publicationTools({ openGate }).pipe(Scope.provide(runScope));
+
+      const pending = Promise.resolve(publishExecutor(tools)(content));
+      yield* Deferred.await(openGate.opening);
+      const stopping = yield* Effect.forkChild(Scope.close(runScope, Exit.void));
+      yield* Effect.yieldNow;
+      yield* Deferred.succeed(openGate.release, undefined);
+      yield* Fiber.join(stopping);
+      yield* Effect.promise(() => pending.catch(() => undefined));
+
+      assert.deepStrictEqual(
+        (yield* (yield* WorkflowArtifactStore).all).map(({ kind, url }) => ({ kind, url })),
+        [{ kind: "PullRequestOpened", url: "https://github.com/owner/repo/pull/1500" }],
       );
     }).pipe(Effect.provide(workflowArtifactStoreLayer)),
   );
