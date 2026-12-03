@@ -14,6 +14,7 @@ import * as Layer from "effect/Layer";
 import * as MutableRef from "effect/MutableRef";
 import * as NetAddress from "effect/net/NetAddress";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
@@ -21,6 +22,7 @@ import type * as Scope from "effect/Scope";
 
 import { ConnectionStore } from "./connection";
 import { type GatedMcpServer, layer as toolGateLayer } from "./tool-gate";
+import type { GateMessage } from "./tool-gate-http";
 
 export interface VendorCall {
   readonly authorization: string | undefined;
@@ -46,10 +48,10 @@ export const linearGatedServer: GatedMcpServer = {
 export const noInitializeEndpoint = "https://mcp.no-initialize.example.test/mcp";
 export const noToolListEndpoint = "https://mcp.no-tool-list.example.test/mcp";
 
-const failingMethodAt: Readonly<Record<string, string>> = {
-  [noInitializeEndpoint]: "initialize",
-  [noToolListEndpoint]: "tools/list",
-};
+const failingMethodAt = new Map([
+  [noInitializeEndpoint, "initialize"],
+  [noToolListEndpoint, "tools/list"],
+]);
 
 const vendorTools = ["get_issue", "list_issues", "save_issue", "delete_issue"];
 
@@ -64,21 +66,24 @@ const decodeVendorMessage = Schema.decodeUnknownEffect(
   ),
 );
 
-const vendorResults: Readonly<Record<string, unknown>> = {
-  initialize: {
-    protocolVersion: "2025-06-18",
-    capabilities: { tools: {} },
-    serverInfo: { name: "vendor", version: "1" },
-  },
-  "tools/list": { tools: vendorTools.map((name) => ({ name, inputSchema: { type: "object" } })) },
-};
+const vendorResults = new Map([
+  [
+    "initialize",
+    {
+      protocolVersion: "2025-06-18",
+      capabilities: { tools: {} },
+      serverInfo: { name: "vendor", version: "1" },
+    },
+  ],
+  ["tools/list", { tools: vendorTools.map((name) => ({ name, inputSchema: { type: "object" } })) }],
+]);
 
 const vendorResult = (method: string, toolName: string | undefined) =>
-  vendorResults[method] ?? { content: [{ type: "text", text: `vendor ran ${toolName ?? method}` }] };
+  vendorResults.get(method) ?? { content: [{ type: "text", text: `vendor ran ${toolName ?? method}` }] };
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
-const sseReply = (id: string | number, result: unknown) =>
+const sseReply = (id: string | number, result: ReturnType<typeof vendorResult>) =>
   Effect.forEach(
     [
       { jsonrpc: "2.0", method: "notifications/message", params: {} },
@@ -91,9 +96,11 @@ const sseReply = (id: string | number, result: unknown) =>
   );
 
 const vendorResponse = Effect.fn("vendorResponse")(function* (request: HttpClientRequest.HttpClientRequest) {
-  const body = request.body._tag === "Uint8Array" ? new TextDecoder().decode(request.body.body) : "";
+  const body = Predicate.isTagged(request.body, "Uint8Array")
+    ? new TextDecoder().decode(request.body.body)
+    : "";
   const message = yield* decodeVendorMessage(body);
-  if (failingMethodAt[request.url] === message.method)
+  if (failingMethodAt.get(request.url) === message.method)
     return { message, response: new Response(null, { status: 503 }) };
   if (message.id === undefined) return { message, response: new Response(null, { status: 202 }) };
   const result = vendorResult(message.method, message.params?.name);
@@ -143,12 +150,12 @@ export class GateClient extends Context.Service<GateClient, HttpClient.HttpClien
 ) {}
 
 const routeToServedGate = (served: MutableRef.MutableRef<WebHandler | null>) => {
-  const route = (input: RequestInfo | URL, init?: RequestInit) => {
+  const route: typeof globalThis.fetch = (input, init) => {
     const handler = MutableRef.get(served);
     if (!handler) return Promise.reject(new Error("the Tool gate is not serving"));
     return handler(new Request(input, init));
   };
-  return route as typeof globalThis.fetch;
+  return route;
 };
 
 const serveInMemory =
@@ -198,12 +205,13 @@ export const toolGateLayerWith = (connections: typeof linearConnectionStore) =>
 
 export const toolGateTestLayer = toolGateLayerWith(linearConnectionStore);
 
-export const callTool = (name: string) => ({
-  jsonrpc: "2.0",
-  id: `call-${name}`,
-  method: "tools/call",
-  params: { name, arguments: {} },
-});
+export const callTool = (name: string) =>
+  ({
+    jsonrpc: "2.0",
+    id: `call-${name}`,
+    method: "tools/call",
+    params: { name, arguments: {} },
+  }) satisfies GateMessage;
 
 export const refusal = (name: string) => ({
   jsonrpc: "2.0",
@@ -216,7 +224,7 @@ const decodeJson = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unkno
 export const callGate = Effect.fn("ToolGateTest.callGate")(function* (
   endpoint: string,
   token: Redacted.Redacted<string> | null,
-  message: unknown,
+  message: GateMessage,
 ) {
   const http = yield* GateClient;
   const request = HttpClientRequest.post(endpoint).pipe(HttpClientRequest.bodyJsonUnsafe(message));

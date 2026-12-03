@@ -33,6 +33,7 @@ import {
   linearGatedServer,
   VendorCalls,
 } from "./tool-gate-fixtures";
+import type { GateMessage } from "./tool-gate-http";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { make as makeNotifications } from "./workflow-notification";
 import { admission, granolaAdmission } from "./workflow-run-admissions-fixtures";
@@ -220,7 +221,7 @@ describe("WorkflowRun", () => {
     id: 7,
     method: "tools/call",
     params: { name: "get_issue", arguments: { id: "LIN-1" } },
-  };
+  } satisfies GateMessage;
 
   it.effect(
     "a read-only Run calls a Linear read tool through the Tool gate, and the gate refuses its token after the Run",

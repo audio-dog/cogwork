@@ -1,17 +1,17 @@
-import type {
-  OperationKey,
+import {
+  type OperationKey,
   ParkReason,
-  RunId,
-  RunRecord,
-  WorkflowNodeId,
-  WorkflowOperationElement,
+  type RunId,
+  type RunRecord,
+  type WorkflowNodeId,
+  type WorkflowOperationElement,
 } from "@cogwork/contracts";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 
 import type { CoordinationView } from "./coordination";
 import type { TriggerAdmission } from "./trigger-observation-admission";
-import type { WorkflowActionPlanExecution } from "./workflow-action-plan";
+import { WorkflowActionPlanExecution } from "./workflow-action-plan";
 import { fanOutAdmission } from "./workflow-run-admission";
 
 export type RunCompletionRoute = Data.TaggedEnum<{
@@ -60,7 +60,7 @@ const completedRoute = (handOff: WorkflowNodeId | null) =>
   handOff === null ? RunCompletionRoute.Complete() : RunCompletionRoute.HandOff({ node: handOff });
 
 export const actionPlanCompletion = (execution: WorkflowActionPlanExecution): RunCompletion =>
-  execution._tag === "Complete"
+  WorkflowActionPlanExecution.$is("Complete")(execution)
     ? { settle: "succeeded", attempt: succeeded, route: completedRoute(execution.handOff) }
     : unfinishedCompletion[execution._tag];
 
@@ -74,14 +74,18 @@ export const failedAttemptCompletion = (
     ? {
         settle: "exhausted",
         attempt: null,
-        route: RunCompletionRoute.Exhaust({ park: { _tag: "Exhausted", reason } }),
+        route: RunCompletionRoute.Exhaust({
+          park: ParkReason.cases.Exhausted.make({ reason }, { disableChecks: true }),
+        }),
       }
     : { settle: status, attempt: null, route: RunCompletionRoute.Retry() };
 
 export const stuckCompletion = (summary: string): RunCompletion => ({
   settle: "failed",
   attempt: { outcome: "failed", reason: summary },
-  route: RunCompletionRoute.ParkStuck({ park: { _tag: "Stuck", summary } }),
+  route: RunCompletionRoute.ParkStuck({
+    park: ParkReason.cases.Stuck.make({ summary }, { disableChecks: true }),
+  }),
 });
 
 export const fanOutCompletion = (

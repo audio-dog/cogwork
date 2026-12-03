@@ -1,4 +1,11 @@
-import { IssueTrackerType, keyOf, WorkItemId, WorkspaceConfig, WorkspaceId } from "@cogwork/contracts";
+import {
+  IssueTrackerType,
+  keyOf,
+  WorkItemId,
+  WorkItemRef,
+  WorkspaceConfig,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -231,7 +238,7 @@ const admissionAt = (instantMillis: number): TriggerAdmission => ({
   ...admission,
   event: {
     ...admission.event,
-    key: { _tag: "ScheduleInstant", workflow, instantMillis },
+    key: WorkItemRef.cases.ScheduleInstant.make({ workflow, instantMillis }),
     revision: String(instantMillis),
     workspace: workspaceId,
   },
