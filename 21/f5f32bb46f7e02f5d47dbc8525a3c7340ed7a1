@@ -1,0 +1,21 @@
+packages/engine/src/tracker-trigger-source-poll-state.ts
+  s_a441ef69ec85ef::t_19e3ccbad95554 36-37,39-40,45
+packages/engine/src/tracker-trigger-source.ts
+  s_a441ef69ec85ef::t_368e5483fd5c3f 261,263-269,272-275
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "21f5f32bb46f7e02f5d47dbc8525a3c7340ed7a1",
+  "prompts": {},
+  "sessions": {
+    "s_a441ef69ec85ef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2f171a03-0a23-4081-97b2-c5649299edab",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
