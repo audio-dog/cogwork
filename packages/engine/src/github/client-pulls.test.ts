@@ -154,7 +154,11 @@ describe("GitHub pull request reads", () => {
     {
       case: "reads a merged pull request as merged, with its merge commit",
       response: jsonResponse(pullState({ state: "closed", merged: true })),
-      outcome: Result.succeed<PullRequestState>({ ...branches, state: "merged", mergeCommit: "test-merge-sha" }),
+      outcome: Result.succeed<PullRequestState>({
+        ...branches,
+        state: "merged",
+        mergeCommit: "test-merge-sha",
+      }),
     },
     {
       case: "fails a failed read of a pull request state, and does not report closed",
