@@ -12,6 +12,7 @@ import type * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
+import * as Metric from "effect/Metric";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
@@ -48,6 +49,10 @@ import { actedAdmission, handOffAdmission, type operationKeyOf } from "./workflo
 const encodeActionPlan = Schema.encodeEffect(Schema.fromJsonString(WorkflowActionPlan));
 
 const noHarnessWork: TokenUsage = { totalTokens: 0 };
+
+const failuresWithoutClaim = Metric.counter("cogwork_workflow_run_failures_without_claim_total", {
+  description: "Workflow Run jobs that failed while they held no Claim.",
+});
 
 const unexpectedFailureText = (cause: Cause.Cause<unknown>) =>
   failureDetail(cause).trim() || "The Run failed without an error message";
@@ -333,6 +338,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
       "Workflow Run failed while it held no Claim; the item waits for the next try",
       cause,
     ).pipe(
+      Effect.andThen(Metric.update(failuresWithoutClaim, 1)),
       Effect.andThen(
         triggerObservation.recordRejection(admission, `The last try failed: ${unexpectedFailureText(cause)}`),
       ),
