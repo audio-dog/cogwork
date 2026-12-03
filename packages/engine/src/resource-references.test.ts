@@ -1,4 +1,9 @@
-import { ResourceReference, RunPlanWorkContextComment, RunPlanWorkContextProse } from "@cogwork/contracts";
+import {
+  ResourceReference,
+  type ResourceSystem,
+  RunPlanWorkContextComment,
+  RunPlanWorkContextProse,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 
 import { resourceReferencesOf } from "./resource-references";
@@ -21,10 +26,12 @@ const proseOf = (body: string, comments: ReadonlyArray<string> = []) =>
     ),
   });
 
-const notion = (id: string, url: string, anchor?: string) => {
-  const reference = { system: "notion", id, url } as const;
+const referenceTo = (system: ResourceSystem) => (id: string, url: string, anchor?: string) => {
+  const reference = { system, id, url };
   return ResourceReference.make(anchor === undefined ? reference : { ...reference, anchor });
 };
+const notion = referenceTo("notion");
+const magicPatterns = referenceTo("magic-patterns");
 
 describe("resourceReferencesOf", () => {
   const cases: ReadonlyArray<{ readonly name: string; readonly body: string; readonly expected: unknown }> = [
@@ -91,6 +98,70 @@ describe("resourceReferencesOf", () => {
     {
       name: "Notion hosts behind credentials, a port, or plain http",
       body: `https://evil.test@notion.so/${page} https://notion.so:8443/${page} http://notion.so/${page}`,
+      expected: [],
+    },
+    {
+      name: "a Magic Patterns editor design",
+      body: "Design: https://www.magicpatterns.com/c/ab12cd34ef.",
+      expected: [magicPatterns("ab12cd34ef", "https://www.magicpatterns.com/c/ab12cd34ef")],
+    },
+    {
+      name: "a Magic Patterns legacy canvas without www",
+      body: "https://magicpatterns.com/s/canvas42",
+      expected: [magicPatterns("canvas42", "https://magicpatterns.com/s/canvas42")],
+    },
+    {
+      name: "a Magic Patterns inspiration",
+      body: "[idea](https://www.magicpatterns.com/inspiration/xy99)",
+      expected: [magicPatterns("xy99", "https://www.magicpatterns.com/inspiration/xy99")],
+    },
+    {
+      name: "a published or preview Magic Patterns design",
+      body: "https://project-sleek-dashboard-123.magicpatterns.app/settings",
+      expected: [
+        magicPatterns(
+          "sleek-dashboard-123",
+          "https://project-sleek-dashboard-123.magicpatterns.app/settings",
+        ),
+      ],
+    },
+    {
+      name: "a Magic Patterns OS",
+      body: "https://www.magicpatterns.com/os/os77",
+      expected: [magicPatterns("os77", "https://www.magicpatterns.com/os/os77")],
+    },
+    {
+      name: "one file in a Magic Patterns OS",
+      body: "https://magicpatterns.com/os/os77?file=file5",
+      expected: [magicPatterns("os77", "https://magicpatterns.com/os/os77?file=file5", "file5")],
+    },
+    {
+      name: "a blank OS file and a file query outside an OS as no anchor",
+      body: "https://magicpatterns.com/os/os77?file=+ https://magicpatterns.com/c/ab12?file=file5",
+      expected: [
+        magicPatterns("os77", "https://magicpatterns.com/os/os77?file=+"),
+        magicPatterns("ab12", "https://magicpatterns.com/c/ab12?file=file5"),
+      ],
+    },
+    {
+      name: "a Notion page and a Magic Patterns design that share an id",
+      body: `https://www.notion.so/Plan-${page} https://magicpatterns.com/c/${page}`,
+      expected: [
+        notion(page, `https://www.notion.so/Plan-${page}`),
+        magicPatterns(page, `https://magicpatterns.com/c/${page}`),
+      ],
+    },
+    {
+      name: "Magic Patterns design systems, profiles, the dashboard, custom domains, and empty ids",
+      body: [
+        "https://www.magicpatterns.com/design-systems/ds1",
+        "https://www.magicpatterns.com/@person",
+        "https://www.magicpatterns.com/dashboard",
+        "https://designs.acme.com/c/ab12",
+        "https://acme.magicpatterns.app/",
+        "https://magicpatterns.com/c/",
+        "https://magicpatterns.com.evil.test/c/ab12",
+      ].join(" "),
       expected: [],
     },
   ];
