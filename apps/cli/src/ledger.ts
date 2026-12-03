@@ -47,6 +47,7 @@ import {
   decodeSessionId,
   decodeSummary,
   encodeRunPlan,
+  launchedSince,
   type RunEventRow,
   type RunRow,
   type RunSummaryRow,
@@ -541,7 +542,7 @@ const make = Effect.fn("ledger.make")(function* () {
         db
           .select({ count: sql<number>`count(*)` })
           .from(runs)
-          .where(and(gte(runs.startedAt, sinceMillis), ne(runs.status, "declined")))
+          .where(launchedSince(sinceMillis))
           .all(),
       ).pipe(Effect.map((rows) => Number(rows[0]?.count ?? 0))),
 

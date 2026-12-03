@@ -30,6 +30,7 @@ import { DaemonEventBus, type DaemonEventBusService } from "./daemon-event-bus";
 import {
   eventsForRun,
   eventsForSession,
+  launchedSince,
   type MemoryEvents,
   summarize,
   summarizeRunning,
@@ -137,9 +138,6 @@ const unresumableStatuses = new Set<RunRecord["status"]>(["interrupted", "crashe
 
 const forItem = (workspace: WorkspaceId, workItem: WorkItemId) => (run: RunRecord) =>
   run.workspace === workspace && run.workItem === workItem;
-
-const launchedSince = (sinceMillis: number) => (run: RunRecord) =>
-  run.startedAtMillis >= sinceMillis && run.status !== "declined";
 
 const consecutiveCrashesOf = (runs: ReadonlyArray<RunRecord>, sinceMillis: number) => {
   const ordered = runs

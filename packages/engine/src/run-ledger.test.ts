@@ -199,9 +199,12 @@ describe("RunLedger (memory)", () => {
         yield* ledger.insertRun(record("before", 999));
         yield* ledger.insertRun(record("at", 1000));
         yield* ledger.insertRun(record("failed", 1500, { status: "failed", endedAtMillis: 1600 }));
-        yield* ledger.insertRun(record("declined", 2000, { status: "declined", endedAtMillis: 2001 }));
+        yield* ledger.insertRun(record("pull-request-declined", 1800, { status: "declined" }));
+        yield* ledger.insertRun(
+          record("launch-declined", 2000, { status: "declined", usage: { totalTokens: 0 } }),
+        );
 
-        assert.strictEqual(yield* ledger.launchedRunsSince(1000), 2);
+        assert.strictEqual(yield* ledger.launchedRunsSince(1000), 3);
       }),
     );
   });

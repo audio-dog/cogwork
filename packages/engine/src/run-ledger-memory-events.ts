@@ -28,6 +28,11 @@ export const summarizeRunning = (runs: ReadonlyArray<RunRecord>, events: MemoryE
     .sort((a, b) => b.startedAtMillis - a.startedAtMillis)
     .map(summaryOf(events));
 
+const launchDeclined = (run: RunRecord) => run.status === "declined" && run.usage?.totalTokens === 0;
+
+export const launchedSince = (sinceMillis: number) => (run: RunRecord) =>
+  run.startedAtMillis >= sinceMillis && !launchDeclined(run);
+
 export const eventsForRun = (events: MemoryEvents, runId: RunId) => events.get(runId) ?? [];
 
 export const eventsForSession = (

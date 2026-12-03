@@ -279,9 +279,12 @@ describe("sqlite RunLedger", () => {
         yield* ledger.insertRun(record("launched-before", since - 1));
         yield* ledger.insertRun(record("launched-at", since));
         yield* ledger.insertRun(record("launched-failed", since + 500, { status: "failed" }));
-        yield* ledger.insertRun(record("launch-declined", since + 1000, { status: "declined" }));
+        yield* ledger.insertRun(record("pull-request-declined", since + 800, { status: "declined" }));
+        yield* ledger.insertRun(
+          record("launch-declined", since + 1000, { status: "declined", usage: { totalTokens: 0 } }),
+        );
 
-        assert.strictEqual(yield* ledger.launchedRunsSince(since), 2);
+        assert.strictEqual(yield* ledger.launchedRunsSince(since), 3);
       }),
     );
 

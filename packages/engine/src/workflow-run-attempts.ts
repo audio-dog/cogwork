@@ -4,6 +4,7 @@ import {
   ParkReason,
   type RunId,
   type RunRecord,
+  type TokenUsage,
   WorkflowActionPlan,
   type WorkflowOperationElement,
 } from "@cogwork/contracts";
@@ -45,6 +46,8 @@ import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { actedAdmission, handOffAdmission, type operationKeyOf } from "./workflow-run-admission";
 
 const encodeActionPlan = Schema.encodeEffect(Schema.fromJsonString(WorkflowActionPlan));
+
+const noHarnessWork: TokenUsage = { totalTokens: 0 };
 
 const unexpectedFailureText = (cause: Cause.Cause<unknown>) =>
   failureDetail(cause).trim() || "The Run failed without an error message";
@@ -145,16 +148,17 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
   const clearRefusal = (itemKey: string) =>
     Ref.update(previousRefusals, (current) => new Map([...current].filter(([key]) => key !== itemKey)));
 
-  const settleRun = (attempt: RunId | null, status: RunRecord["status"]) =>
+  const settleRun = (attempt: RunId | null, status: RunRecord["status"], usage: TokenUsage | null) =>
     attempt === null
       ? Effect.void
       : Effect.flatMap(Clock.currentTimeMillis, (endedAtMillis) =>
-          ledger.updateRun(attempt, { status, usage: null, endedAtMillis }),
+          ledger.updateRun(attempt, { status, usage, endedAtMillis }),
         );
 
   const settleClaimed = Effect.fn("WorkflowRun.settleClaimed")(function* (
     claimed: Ref.Ref<ClaimState>,
     status: RunRecord["status"],
+    usage: TokenUsage | null = null,
   ) {
     const settlement = ClaimState.$match(yield* Ref.get(claimed), {
       Idle: () => ({ run: null, next: ClaimState.Idle() }),
@@ -167,7 +171,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
       }),
       Attempted: ({ run }) => ({ run, next: ClaimState.Idle() }),
     });
-    yield* settleRun(settlement.run, status);
+    yield* settleRun(settlement.run, status, usage);
     yield* Ref.set(claimed, settlement.next);
   });
 
@@ -298,7 +302,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
   });
 
   const declineLaunch = (claimed: Ref.Ref<ClaimState>, run: RunId, failure: HarnessError) =>
-    settleClaimed(claimed, "declined").pipe(
+    settleClaimed(claimed, "declined", noHarnessWork).pipe(
       Effect.andThen(() =>
         Effect.logWarning("Harness launch precondition failed; the next poll checks again", {
           run,
