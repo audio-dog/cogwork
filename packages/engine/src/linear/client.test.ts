@@ -7,6 +7,7 @@ import * as Schema from "effect/Schema";
 
 import { type CredentialAccount, CredentialStore } from "../credential-store";
 import { LinearClient, layer } from "./client";
+import type { GraphQlVariables } from "./client-transport";
 
 const account: CredentialAccount = {
   key: "ENG",
@@ -27,13 +28,13 @@ const clientLayer = layer.pipe(Layer.provide(credentials));
 
 const decodeGraphqlRequest = Schema.decodeUnknownOption(
   Schema.fromJsonString(
-    Schema.Struct({ query: Schema.String, variables: Schema.Record(Schema.String, Schema.Unknown) }),
+    Schema.Struct({ query: Schema.String, variables: Schema.Record(Schema.String, Schema.Json) }),
   ),
 );
 const graphqlRequestOf = (init: RequestInit | undefined) =>
   Option.getOrThrow(decodeGraphqlRequest(init?.body));
 
-const stubGraphql = (dataFor: (variables: Record<string, unknown>) => unknown) => {
+const stubGraphql = (dataFor: (variables: GraphQlVariables) => Schema.Json) => {
   const fetch = vi.fn<typeof globalThis.fetch>((_input, init) =>
     Promise.resolve(Response.json({ data: dataFor(graphqlRequestOf(init).variables) })),
   );
@@ -41,11 +42,11 @@ const stubGraphql = (dataFor: (variables: Record<string, unknown>) => unknown) =
   return fetch;
 };
 
-const usersPage = (nodes: ReadonlyArray<unknown>, endCursor: string | null) => ({
+const usersPage = (nodes: Schema.JsonArray, endCursor: string | null) => ({
   users: { nodes, pageInfo: { hasNextPage: endCursor !== null, endCursor } },
 });
 
-const teamsPage = (nodes: ReadonlyArray<unknown>, endCursor: string | null) => ({
+const teamsPage = (nodes: Schema.JsonArray, endCursor: string | null) => ({
   teams: { nodes, pageInfo: { hasNextPage: endCursor !== null, hasPreviousPage: false, endCursor } },
 });
 
@@ -54,15 +55,15 @@ const relation = (type: string, identifier: string, state: string) => ({
   issue: { identifier, state: { type: state } },
 });
 
-const relationsPage = (nodes: ReadonlyArray<unknown>, endCursor: string | null) => ({
+const relationsPage = (nodes: Schema.JsonArray, endCursor: string | null) => ({
   nodes,
   pageInfo: { hasNextPage: endCursor !== null, endCursor },
 });
 
-interface HistoryEntry {
+type HistoryEntry = {
   readonly createdAt: string;
   readonly addedLabels: ReadonlyArray<{ readonly name: string }> | null;
-}
+};
 
 const stubHistory = (nodes: ReadonlyArray<HistoryEntry>) =>
   stubGraphql(() => ({ issue: { history: { nodes, pageInfo: { hasNextPage: false, endCursor: null } } } }));

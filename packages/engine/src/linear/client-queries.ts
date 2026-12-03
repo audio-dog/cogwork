@@ -11,6 +11,7 @@ import {
   MetaTeamNode,
   PageInfoNode,
 } from "./client-schemas";
+import type { GraphQlVariables } from "./client-transport";
 
 export const teamIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -76,10 +77,10 @@ export const uncompletedIssuesFilter = { state: { type: { nin: ["completed"] } }
 
 // The allowlist narrows the read only to save Linear complexity. The assignee gate in Trigger
 // observation stays the authority (ADR 0008).
-export const openIssuesFilter = (assigneeIds: ReadonlyArray<string> | undefined) => ({
-  state: { type: { nin: resolvedStateTypes } },
-  ...(assigneeIds === undefined ? {} : { assignee: { id: { in: assigneeIds } } }),
-});
+export const openIssuesFilter = (assigneeIds: ReadonlyArray<string> | undefined) => {
+  const unresolved = { state: { type: { nin: resolvedStateTypes } } };
+  return assigneeIds === undefined ? unresolved : { ...unresolved, assignee: { id: { in: assigneeIds } } };
+};
 
 const metaSelection = `
   id
@@ -238,8 +239,8 @@ query IssueInverseRelations($id: String!, $after: String) {
 
 interface TeamAddressing<A> {
   readonly document: string;
-  readonly variables: (team: string) => Record<string, unknown>;
-  readonly decode: (data: unknown) => Effect.Effect<A | null, IssueTrackerError>;
+  readonly variables: (team: string) => GraphQlVariables;
+  readonly decode: (data: Schema.Json) => Effect.Effect<A | null, IssueTrackerError>;
 }
 
 export interface TeamQuery<A> {

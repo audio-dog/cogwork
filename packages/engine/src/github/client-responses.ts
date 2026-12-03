@@ -3,13 +3,21 @@ import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
+import * as SchemaGetter from "effect/SchemaGetter";
 
 import type { OpenedPullRequest } from "../source-control";
 import type { GitHubRepoRef, RawIssue, RawReviewComment } from "./client";
 import { toUnavailable } from "./client-transport";
 
-const LabelName = Schema.Union([Schema.String, Schema.Struct({ name: Schema.String })]);
-export const labelName = (label: typeof LabelName.Type) => (typeof label === "string" ? label : label.name);
+const LabelName = Schema.Union([
+  Schema.String,
+  Schema.Struct({ name: Schema.String }).pipe(
+    Schema.decodeTo(Schema.String, {
+      decode: SchemaGetter.transform(({ name }) => name),
+      encode: SchemaGetter.transform((name) => ({ name })),
+    }),
+  ),
+]);
 
 // GitHub reports `blocked_by` as open blockers only; `total_blocked_by` counts closed ones too.
 const DependenciesSummarySchema = Schema.Struct({
@@ -137,7 +145,7 @@ const toRawIssueComment = (comment: typeof IssueCommentSchema.Type) => ({
   id: comment.id,
   authorLogin: comment.user?.login ?? null,
   authorAssociation: comment.author_association ?? "NONE",
-  ...(comment.user?.type ? { authorType: comment.user.type } : {}),
+  authorType: comment.user?.type,
   body: comment.body ?? "",
   createdAtMillis: commentMillis(comment.created_at),
 });
@@ -149,7 +157,7 @@ export const toRawReviewComment = ({ user, ...comment }: typeof ReviewCommentSch
           id: comment.id,
           authorLogin: user.login,
           authorAssociation: comment.author_association ?? "NONE",
-          ...(user.type ? { authorType: user.type } : {}),
+          authorType: user.type,
           body: comment.body,
           createdAtMillis: commentMillis(comment.created_at),
           inReplyToId: comment.in_reply_to_id,
@@ -215,7 +223,7 @@ export const toRawIssue = (repo: GitHubRepoRef, issue: typeof IssueSchema.Type):
   number: issue.number,
   title: issue.title,
   url: issue.html_url || `https://github.com/${repo.owner}/${repo.name}/issues/${issue.number}`,
-  labels: issue.labels.map(labelName),
+  labels: issue.labels,
   assignees: (issue.assignees ?? []).map((assignee) => assignee.login),
   isPullRequest: issue.pull_request !== undefined,
   openBlockers: issue.issue_dependencies_summary?.blocked_by ?? 0,
@@ -223,23 +231,26 @@ export const toRawIssue = (repo: GitHubRepoRef, issue: typeof IssueSchema.Type):
   state: issue.state,
   createdAtMillis: millisFromIso(issue.created_at),
   updatedAtMillis: millisFromIso(issue.updated_at ?? issue.created_at),
-  ...(issue.user ? { authorLogin: issue.user.login } : {}),
+  authorLogin: issue.user?.login,
 });
 
 export const openedPull = (created: typeof CreatedPullSchema.Type) =>
   ({ number: created.number, url: created.html_url }) satisfies OpenedPullRequest;
 
-export const parseIssues = Effect.fn("github.parseIssues")(function* (repo: GitHubRepoRef, json: unknown) {
+export const parseIssues = Effect.fn("github.parseIssues")(function* (
+  repo: GitHubRepoRef,
+  json: Schema.Json,
+) {
   const issues = yield* Effect.mapError(decodeIssues(json), toUnavailable);
   return issues.map((issue) => toRawIssue(repo, issue));
 });
 
-export const parseIssueComments = Effect.fn("github.parseIssueComments")(function* (json: unknown) {
+export const parseIssueComments = Effect.fn("github.parseIssueComments")(function* (json: Schema.Json) {
   const comments = yield* Effect.mapError(decodeIssueComments(json), toUnavailable);
   return comments.map(toRawIssueComment);
 });
 
-export const parseReviewComments = Effect.fn("github.parseReviewComments")(function* (json: unknown) {
+export const parseReviewComments = Effect.fn("github.parseReviewComments")(function* (json: Schema.Json) {
   const comments = yield* Effect.mapError(decodeReviewComments(json), toUnavailable);
   return comments.flatMap(toRawReviewComment);
 });

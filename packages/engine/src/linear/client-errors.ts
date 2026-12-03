@@ -72,7 +72,7 @@ const fromSdkError = (cause: unknown, nowMillis: number) =>
   new IssueTrackerError({
     reason: reasonFor(cause),
     message: cause instanceof Error ? cause.message : String(cause),
-    ...(isPermanentCause(cause) ? { retryable: false } : {}),
+    retryable: isPermanentCause(cause) ? false : undefined,
     retryAfterMillis: retryAfterMillisOf(cause, nowMillis),
   });
 

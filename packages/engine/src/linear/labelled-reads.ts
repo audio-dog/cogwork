@@ -100,7 +100,7 @@ export const labelledReadsOf = (client: LinearClientService) => {
 
     const fresh = [...changed, ...reread];
     const holds = holdsLabel(scope);
-    const gone = new Set(fresh.filter((issue) => !holds(issue)).map(({ identifier }) => identifier));
+    const gone = new Set(fresh.flatMap((issue) => (holds(issue) ? [] : [issue.identifier])));
     const held = fresh.filter(holds);
     const items = new Map([
       ...[...level.items, ...keyed(passed)].filter(([identifier]) => !gone.has(identifier)),
