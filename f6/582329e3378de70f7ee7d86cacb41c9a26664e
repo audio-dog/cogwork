@@ -1,0 +1,65 @@
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_7a5310746620b2::t_d526da1c122193 12,23,349-376,431-433,437
+packages/engine/src/github/trigger-source-start-over.test.ts
+  s_7a5310746620b2::t_42f6ac4cf18cee 12,18,22,28-31,108-132
+packages/engine/src/provider-trigger-source.ts
+  s_7a5310746620b2::t_a4d09d19ea3c95 8,11-12,17,196-197,308-324,334,337,342,344-436,463-464,468,471-478,480-486,497
+packages/engine/src/start-over-fixtures.ts
+  s_7a5310746620b2::t_7bb5d2770b4031 144
+packages/engine/src/start-over.ts
+  s_7a5310746620b2::t_5ac13d8bdab772 208
+packages/engine/src/tracker-trigger-source-poll-state.ts
+  s_2f7dbb17330461::t_57e12298a654cf 1-47
+packages/engine/src/tracker-trigger-source.ts
+  s_cc89005ed20d7f::t_ac089c7d92b626 15,33,52-60,409-430,467-470,473
+packages/engine/src/trigger-observation-condition-state.test.ts
+  s_7a5310746620b2::t_239b426498b35e 259,297
+packages/engine/src/trigger-observation-engine-writes.test.ts
+  s_2f7dbb17330461::t_50e0c7442054a3 1-196
+packages/engine/src/trigger-observation.test.ts
+  s_7a5310746620b2::t_ebd128b84d9210 340
+packages/engine/src/trigger-observation.ts
+  s_cc89005ed20d7f::t_23979bb8ed5cb3 3,7,27,43,46,84-86,88,91,94-95,98-99,116,131
+packages/engine/src/trigger-source.ts
+  s_7a5310746620b2::t_30b64a2d33d044 184,212-217,267
+packages/engine/src/workflow-action-plan-written-items.ts
+  s_cc89005ed20d7f::t_1456a55b7a4122 1-69
+packages/engine/src/workflow-run-attempts.ts
+  s_2f7dbb17330461::t_7195469abcc1ac 45,47,470
+packages/engine/src/workflow-run-pending-plan.ts
+  s_7a5310746620b2::t_f564dc642d654c 22,24,197
+packages/engine/src/workflow-run.ts
+  s_2f7dbb17330461::t_118ba6d3e115c4 45,146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f6582329e3378de70f7ee7d86cacb41c9a26664e",
+  "prompts": {},
+  "sessions": {
+    "s_2f7dbb17330461": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "07fe3a2c-833d-4c56-9318-ae34d7574bcd",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7a5310746620b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80b9d96b-3523-4e65-a0d3-59f68dba7803",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_cc89005ed20d7f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a8bda20c6479d398b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
