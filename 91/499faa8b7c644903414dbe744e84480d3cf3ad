@@ -1,0 +1,117 @@
+apps/desktop/src/renderer/src/components/feed.tsx
+  s_bf4575a149ae7f::t_4abda511a6dd64 236,247-249,282-284
+apps/desktop/src/renderer/src/features/feed.test.ts
+  s_bf4575a149ae7f::t_a4367c6b26936b 92
+apps/desktop/src/renderer/src/features/item-tab.test.ts
+  s_bf4575a149ae7f::t_ff869761056d1f 130
+docs/spec/customizable-workflows-workflow-templates.md
+  s_bf4575a149ae7f::t_9655daa5afcf14 10
+packages/contracts/src/daemon-event.ts
+  s_bf4575a149ae7f::t_8e11eff99cd42f 50-54
+packages/contracts/src/resource-reference.ts
+  s_bf4575a149ae7f::t_44fa8c9629cbda 5
+packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md
+  s_bf4575a149ae7f::t_26a730a1d8800a 20,45-54,58,120,122,151,159,177,179-181,184-186
+packages/engine/operating-instructions/shared/stack-rules/STACK-RULES.md
+  s_bf4575a149ae7f::t_656dfec1f4ba80 1-70
+packages/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md
+  s_bf4575a149ae7f::t_ba311d71f1256a 12,18-19,22,29,127-130
+packages/engine/plugins/bundles/magic-patterns/mcp/magic-patterns.json
+  s_bf4575a149ae7f::t_28de60d06f1ba5 25-26
+packages/engine/src/context-assembler-operating-instructions.test.ts
+  s_bf4575a149ae7f::t_cac1a5a7e8d615 200-212,214-216,218-241
+packages/engine/src/context-assembler.ts
+  s_bf4575a149ae7f::t_84a25c42a9275b 90
+packages/engine/src/daemon-engine.ts
+  s_bf4575a149ae7f::t_c495fef35b7efe 120-121
+packages/engine/src/github/client-issues.test.ts
+  s_bf4575a149ae7f::t_6a8ad0218f9223 23-29,34,37,39-42
+packages/engine/src/github/client-issues.ts
+  s_bf4575a149ae7f::t_c60f75c172f36c 339,348-352
+packages/engine/src/github/client-responses.ts
+  s_bf4575a149ae7f::t_7effc240aa30a1 46
+packages/engine/src/github/host.ts
+  s_bf4575a149ae7f::t_4708ce064e775b 284-288
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_bf4575a149ae7f::t_00ef1becd9abc9 331
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_bf4575a149ae7f::t_2fb24cd140ea1e 16,40-41,129
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_bf4575a149ae7f::t_42b153281d5f5c 183,185-188,214,221
+packages/engine/src/hosted-plugin-install.test.ts
+  s_bf4575a149ae7f::t_8e58576ae866f1 51
+packages/engine/src/issue-workflow-catalog.ts
+  s_bf4575a149ae7f::t_7c29d34b5f89d4 307-316,323-339
+packages/engine/src/linear/trigger-source.test.ts
+  s_bf4575a149ae7f::t_70bef4ba04b704 21,52
+packages/engine/src/provider-trigger-source.ts
+  s_bf4575a149ae7f::t_2abed93eb086bc 21,78-94,97,103-109
+packages/engine/src/publish-pull-request-tool-fixtures.ts
+  s_bf4575a149ae7f::t_623132c4ab34eb 1-197
+packages/engine/src/publish-pull-request-tool-pull-request-item.test.ts
+  s_bf4575a149ae7f::t_8c4bdaf42bdad3 1-85
+packages/engine/src/publish-pull-request-tool.ts
+  s_bf4575a149ae7f::t_541bf4a7e5d5cf 18
+packages/engine/src/pull-request-publication.ts
+  s_bf4575a149ae7f::t_c6c3aef431e243 1-7,12,26,35-37,40,45-46,124,153,183,188-258,264-268,279,325-384
+packages/engine/src/resource-references.test.ts
+  s_bf4575a149ae7f::t_7e2b636568c4a1 1-6,29-30,33-34,103-166
+packages/engine/src/run-plan-resolution.ts
+  s_bf4575a149ae7f::t_2ece28edbd9f64 77-80
+packages/engine/src/stack-selection.ts
+  s_bf4575a149ae7f::t_e32c80403e0c1f 1,102-110
+packages/engine/src/stacked-command-rules.ts
+  s_bf4575a149ae7f::t_3e50cc3128c19d 17-32
+packages/engine/src/tracker-trigger-source-fixtures.ts
+  s_bf4575a149ae7f::t_813e0affe481a4 14,131-138
+packages/engine/src/tracker-trigger-source-stack.ts
+  s_bf4575a149ae7f::t_d6e98c9cc59d8f 1-48
+packages/engine/src/tracker-trigger-source.test.ts
+  s_bf4575a149ae7f::t_ac52b8974888b1 43-61
+packages/engine/src/tracker-trigger-source.ts
+  s_bf4575a149ae7f::t_6f49cc9d043429 32,49-51,76,92-95,158,165-170,191-219,241,256,284-287,291,301-302,359,366,461-463
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_bf4575a149ae7f::t_8f613b3e00ae86 29,319,368
+packages/engine/src/trigger-observation-condition-state.ts
+  s_bf4575a149ae7f::t_109c29d55e82e4 68,137,139-146,148
+packages/engine/src/trigger-observation-decide.test.ts
+  s_bf4575a149ae7f::t_bff9ccbcb39e93 23,38
+packages/engine/src/trigger-observation-eligibility.ts
+  s_bf4575a149ae7f::t_fda024f9bc1850 42,257,449-453
+packages/engine/src/trigger-observation-verdict.ts
+  s_bf4575a149ae7f::t_b0f6cdcf415dba 1-63
+packages/engine/src/trigger-observation-waiting.test.ts
+  s_bf4575a149ae7f::t_f34f0c5841d09f 18,28,30,32-34,76-93,104-108,125
+packages/engine/src/trigger-source.ts
+  s_bf4575a149ae7f::t_39a504963c33af 24,114
+packages/engine/src/workflow-action-entry.ts
+  s_bf4575a149ae7f::t_81a5c74028b2e2 59
+packages/engine/src/workflow-action-plan.ts
+  s_bf4575a149ae7f::t_2326ef959ee0fe 117,132,159-162,183-191
+packages/engine/src/workflow-actions-publication.ts
+  s_bf4575a149ae7f::t_d923f44336aebc 1,5-7,16-40,50,53,56-58,71
+packages/engine/src/workflow-run-coding-template.test.ts
+  s_bf4575a149ae7f::t_b56812a0284a84 211-225,265-272,300
+packages/engine/src/workflow-run-engine-tools.ts
+  s_bf4575a149ae7f::t_69f169372838c3 1,72
+packages/engine/src/workflow-templates-access.test.ts
+  s_bf4575a149ae7f::t_cebd4d044056e6 31-49,105-140
+packages/engine/src/workflow-templates.test.ts
+  s_bf4575a149ae7f::t_b8941d39609990 246-254,352-360
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "91499faa8b7c644903414dbe744e84480d3cf3ad",
+  "prompts": {},
+  "sessions": {
+    "s_bf4575a149ae7f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2aa16b0a-1336-4fd3-92e0-f3f82f58adec",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
