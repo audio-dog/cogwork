@@ -1,0 +1,55 @@
+apps/desktop/src/renderer/src/components/configuration-provider.tsx
+  s_65ad7c7e000a45::t_e660c326fc7f85 22,249
+apps/desktop/src/renderer/src/components/providers-settings-provider.tsx
+  s_65ad7c7e000a45::t_6cf8afd095d2bc 15,130
+packages/engine/src/github/client-pulls.ts
+  s_4023f072d5a834::t_75f73d040c2234 57-59,151
+packages/engine/src/trigger-observation-fixtures.ts
+  s_554a3ce5588ab9::t_7563e473034888 234
+packages/engine/src/trigger-observation-recheck.test.ts
+  s_554a3ce5588ab9::t_970efaded30cf1 15-16,18,37,39-40,80-81
+packages/engine/src/trigger-observation-sources.test.ts
+  s_554a3ce5588ab9::t_bf57847696de1a 25,27,32,52,54-55,66-67,192-193,254-255,291-292,328-329
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_554a3ce5588ab9::t_49f92302b68d19 25-27,29,41,43,254,319,366
+packages/engine/src/workspace-registry-fixtures.ts
+  s_554a3ce5588ab9::t_5f5d5268cce369 10,12,101-105
+packages/engine/src/workspace-registry-identity.test.ts
+  s_4023f072d5a834::t_8aa0afe2efc615 27
+packages/engine/src/workspace-registry-registration.test.ts
+  s_4023f072d5a834::t_55430c0549dce5 28
+packages/engine/src/workspace-registry-repository.test.ts
+  s_4023f072d5a834::t_24c3f0d0ed9a53 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "14e14041cef4a310ac64b99a301db2a493cf6ddd",
+  "prompts": {},
+  "sessions": {
+    "s_4023f072d5a834": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "49a06088-5806-4fb2-b410-aeff4a182317",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_554a3ce5588ab9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a3f5ee27346b58df4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_65ad7c7e000a45": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6fd8f439-291f-41ff-b20b-665d2b4a5ecb",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
