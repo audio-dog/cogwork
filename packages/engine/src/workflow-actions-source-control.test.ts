@@ -92,6 +92,7 @@ const targetOf = (action: string, ref: WorkItemRef, overrides: Partial<TargetCon
     parameters: [],
     workspace: workspace.config.id,
     sourceControl: undefined,
+    stackedOn: null,
     ...overrides,
   });
 };

@@ -59,6 +59,7 @@ const targetOf = (action: string, ref: WorkItemRef) => {
     parameters: [],
     workspace: undefined,
     sourceControl: undefined,
+    stackedOn: null,
   });
 };
 
