@@ -7,6 +7,7 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Scope from "effect/Scope";
 
+import { Coordination, fold } from "./coordination";
 import { IssueTracker } from "./issue-tracker";
 import { record } from "./run-ledger-fixtures";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
@@ -47,6 +48,7 @@ const engineTools = Effect.fn("test.engineTools")(function* (
         ),
         Layer.mock(IssueTracker, {}),
         Layer.mock(WorkflowArtifactStore, {}),
+        Layer.mock(Coordination, { fold }),
       ),
     ),
   );

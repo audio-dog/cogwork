@@ -47,6 +47,7 @@ import {
   sourceStep,
   sourceWorkspace,
   workflow,
+  unstackedCoordinationLayer,
 } from "./workflow-action-plan-fixtures";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import {
@@ -217,7 +218,7 @@ describe("Workflow action plan", () => {
       }
       assert.isTrue(Result.isFailure(rejected));
       if (Result.isFailure(rejected)) assert.include(rejected.failure.message, "src/review.ts:99");
-    }).pipe(Effect.provide(NodeCrypto.layerDigest)),
+    }).pipe(Effect.provide(Layer.merge(NodeCrypto.layerDigest, unstackedCoordinationLayer))),
   );
 
   it.effect("posts each review event once and creates one pending review", () =>
@@ -374,7 +375,11 @@ describe("Workflow action plan", () => {
       assert.deepStrictEqual(ready.steps[0]?.target, openPullRequestStep.target);
       assert.deepInclude(declined, { reason: "declined", message: behindReason });
       assert.deepInclude(unavailable, { reason: "unavailable", message: fetchFailure });
-    }).pipe(Effect.provide(Layer.merge(readinessWorktreeLayer, NodeCrypto.layerDigest))),
+    }).pipe(
+      Effect.provide(
+        Layer.mergeAll(readinessWorktreeLayer, NodeCrypto.layerDigest, unstackedCoordinationLayer),
+      ),
+    ),
   );
 
   it.effect("opens the pull request from the Run branch without a second readiness check", () =>

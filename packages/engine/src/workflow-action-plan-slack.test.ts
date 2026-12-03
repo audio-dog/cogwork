@@ -10,6 +10,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
+import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Struct from "effect/Struct";
 
@@ -28,6 +29,7 @@ import {
   slackRef,
   slackStep,
   slackTeam,
+  unstackedCoordinationLayer,
 } from "./workflow-action-plan-fixtures";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 
@@ -100,7 +102,7 @@ describe("Workflow action plan", () => {
         ],
       );
       assert.strictEqual(built.digest, "5308735eeb2aeabf3ea96173c62301c615dc1ac064448605395016ab91a79cfe");
-    }).pipe(Effect.provide(NodeCrypto.layerDigest)),
+    }).pipe(Effect.provide(Layer.merge(NodeCrypto.layerDigest, unstackedCoordinationLayer))),
   );
 
   it.effect("executes Slack writes in plan order", () =>

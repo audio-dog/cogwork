@@ -345,11 +345,11 @@ export const make = Effect.gen(function* () {
     workspace: RegisteredWorkspace,
     item: WorkItemRef,
     selectedHeadBranch?: string,
+    baseBranch = baseBranchOf(workspace.config.worktrees),
   ) {
     const config = workspace.config.worktrees;
     const repoPath = workspace.config.checkoutPath;
     const remote = remoteOf(config);
-    const baseBranch = baseBranchOf(config);
     const headBranch = selectedHeadBranch ?? branchName(item);
 
     const refreshFailure = yield* git
