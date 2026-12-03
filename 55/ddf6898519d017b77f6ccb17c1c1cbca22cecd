@@ -1,0 +1,27 @@
+apps/cli/src/contribution-settings-commands.ts
+  s_b5f731faf1cf3c::t_92655090dfdfdc 2,39,50,52-54,57,59,61-69
+apps/cli/src/ledger-rows.ts
+  s_b5f731faf1cf3c::t_4e92add190bedc 77
+apps/cli/src/mcp-oauth-fixtures.ts
+  s_b5f731faf1cf3c::t_eadbb0cd1b7236 15-16,32
+apps/cli/src/operation-settings-commands.ts
+  s_b5f731faf1cf3c::t_c53dd89904d7dc 6,9,74-76,79,91,93,97-104,107-108,129-133,136,139,141-143
+configs/lint/oxlint-plugin/rules/no-native-button-mismatch.ts
+  s_b5f731faf1cf3c::t_38e16e7615fac9 96-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "55ddf6898519d017b77f6ccb17c1c1cbca22cecd",
+  "prompts": {},
+  "sessions": {
+    "s_b5f731faf1cf3c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d8362c29-97d0-4c6c-93b3-ec8742bf0851",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
