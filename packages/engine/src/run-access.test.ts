@@ -82,6 +82,27 @@ describe("resolveRunAccess", () => {
     }),
   );
 
+  it.effect("denies a push the full profile would miss behind git global options or send-pack", () =>
+    Effect.gen(function* () {
+      const access = yield* resolve({});
+      const decisions = [
+        ["git -c http.extraheader=x push https://github.com/o/r.git HEAD:b", "deny"],
+        ["git -C . push origin b", "deny"],
+        ["git --git-dir=.git push origin b", "deny"],
+        ["git send-pack https://github.com/o/r.git b", "deny"],
+        ["git -C . send-pack https://github.com/o/r.git b", "deny"],
+        ["git log --grep push", "allow"],
+        ["git commit -m 'push the fix'", "allow"],
+        ["git -C . status", "allow"],
+      ] as const;
+
+      assert.deepStrictEqual(
+        decisions.map(([command]) => bash(access, command)),
+        decisions.map(([, decision]) => decision),
+      );
+    }),
+  );
+
   it.effect("never lets an Operation allow rule permit a hard-denied command", () =>
     Effect.gen(function* () {
       const access = yield* resolve({ policy: "read-only", commands: { allow: ["*"], deny: [] } });
