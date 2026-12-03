@@ -4,13 +4,14 @@ import {
   DefaultSettingLevel,
   OperationSettingScope,
   OperationSettingUpdate,
+  ParkReason,
+  WorkItemRef,
   WorkspaceRegistration,
   WorkspaceState,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
-import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as RpcClient from "effect/rpc/RpcClient";
 import * as Schema from "effect/Schema";
@@ -89,7 +90,7 @@ describe("daemon composition", () => {
       assert.lengthOf(admissions, 3);
       assert.deepStrictEqual(
         [...admissions]
-          .map(({ event }) => (Predicate.isTagged(event.key, "SlackMessage") ? event.key.ts : ""))
+          .map(({ event }) => (WorkItemRef.guards.SlackMessage(event.key) ? event.key.ts : ""))
           .toSorted(),
         Object.values(fixture.timestamps).toSorted(),
       );
@@ -102,20 +103,20 @@ describe("daemon composition", () => {
       const attention = yield* rpc.ListWorkflowAttention();
       const awaitingApproval = attention.parks.find(
         ({ item, reason }) =>
-          Predicate.isTagged(item, "SlackMessage") &&
+          WorkItemRef.guards.SlackMessage(item) &&
           item.ts === fixture.timestamps.approve &&
-          Predicate.isTagged(reason, "AwaitingApproval"),
+          ParkReason.guards.AwaitingApproval(reason),
       );
       const handedToYou = attention.parks.find(
         ({ item, reason }) =>
-          Predicate.isTagged(item, "SlackMessage") &&
+          WorkItemRef.guards.SlackMessage(item) &&
           item.ts === fixture.timestamps.cannotReview &&
-          Predicate.isTagged(reason, "HandedToYou"),
+          ParkReason.guards.HandedToYou(reason),
       );
       assert.isDefined(handedToYou);
       assert.isDefined(awaitingApproval);
       assert.notInclude(
-        attention.parks.map(({ item }) => (Predicate.isTagged(item, "SlackMessage") ? item.ts : "")),
+        attention.parks.map(({ item }) => (WorkItemRef.guards.SlackMessage(item) ? item.ts : "")),
         fixture.timestamps.notActionable,
       );
       assert.deepStrictEqual(
@@ -164,7 +165,7 @@ describe("daemon composition", () => {
       const cannotApprove =
         awaitingApproval?.attempt === null ||
         awaitingApproval?.attempt === undefined ||
-        !Predicate.isTagged(awaitingApproval.reason, "AwaitingApproval");
+        !ParkReason.guards.AwaitingApproval(awaitingApproval.reason);
       if (cannotApprove) return;
       yield* rpc.ApproveWorkflowPlan({
         item: awaitingApproval.item,

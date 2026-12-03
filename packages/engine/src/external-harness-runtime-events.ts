@@ -32,15 +32,15 @@ const relativeToRoot = (path: string, root: string) => {
 
 const isFilePathValue = Schema.is(Schema.Struct({ path: Schema.String }));
 
-const checkoutRelativePath = (path: string, checkoutPath: string) =>
-  relativeToRoot(relativeToRoot(path, DEFAULT_WORKSPACE_ROOT), checkoutPath);
-
 export const normalizeFileEvent = (event: AgUiEvent, checkoutPath: string) => {
   if (!AgUiEvent.guards.CUSTOM(event)) return event;
   const name = event.name === "file.changed" ? FILE_DIFF_EVENT : event.name;
   if (name !== FILE_DIFF_EVENT) return event;
   const value = isFilePathValue(event.value)
-    ? { ...event.value, path: checkoutRelativePath(event.value.path, checkoutPath) }
+    ? {
+        ...event.value,
+        path: relativeToRoot(relativeToRoot(event.value.path, DEFAULT_WORKSPACE_ROOT), checkoutPath),
+      }
     : event.value;
   const normalized = { ...event, name, value };
   if (!agUiIsFileDiffEvent(normalized)) return event;

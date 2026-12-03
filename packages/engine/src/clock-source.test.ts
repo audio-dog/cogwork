@@ -15,7 +15,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { clockSource, latestScheduledInstant, clockSourceOf, nextScheduledInstant } from "./clock-source";
+import { clockSource, clockSourceOf, latestScheduledInstant, nextScheduledInstant } from "./clock-source";
 import type { TriggerReadPort, TriggerSource, TriggerSubscription } from "./trigger-source";
 import { workflowOptionsOf } from "./workflow-options";
 
