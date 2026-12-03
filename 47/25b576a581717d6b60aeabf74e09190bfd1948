@@ -1,0 +1,37 @@
+packages/engine/src/github/client-pulls.test.ts
+  s_30ef6eea6f559c::t_7229e30f442c25 3,6,135-177
+packages/engine/src/github/client-pulls.ts
+  s_30ef6eea6f559c::t_1a8561798ea6ee 36,42,343-348,388
+packages/engine/src/github/client-responses.ts
+  s_30ef6eea6f559c::t_51ea17c76141cb 7,80-93,209,247-253
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_d216bfbf651b0a::t_8c160729c1ea1b 364
+packages/engine/src/github/provider.ts
+  s_d216bfbf651b0a::t_580c004c5389bd 418-420
+packages/engine/src/source-control.ts
+  s_d216bfbf651b0a::t_470b42b673d9d0 54-62,118-121,201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4725b576a581717d6b60aeabf74e09190bfd1948",
+  "prompts": {},
+  "sessions": {
+    "s_30ef6eea6f559c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "639ef2ff-d514-40d7-845b-935176ae18ec",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d216bfbf651b0a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "112455d5-57b6-42e1-a63d-269833db474d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
