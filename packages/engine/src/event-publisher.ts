@@ -109,9 +109,7 @@ const removedFromWorkspace = (
   current: ReadonlyArray<ReadyToMergeItem>,
 ) => {
   const kept = new Set(current.map(({ id }) => id));
-  return items
-    .filter(({ id }) => !kept.has(id))
-    .map(({ id }) => DaemonEventInput.ItemRemoved({ workspace, id }));
+  return items.flatMap(({ id }) => (kept.has(id) ? [] : [DaemonEventInput.ItemRemoved({ workspace, id })]));
 };
 
 const removedItems = (previous: ReadyToMergeView, current: ReadyToMergeView) =>

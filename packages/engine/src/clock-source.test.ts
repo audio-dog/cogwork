@@ -15,7 +15,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { clockSource, latestScheduledInstant, makeClockSource, nextScheduledInstant } from "./clock-source";
+import { clockSource, clockSourceOf, latestScheduledInstant, nextScheduledInstant } from "./clock-source";
 import type { TriggerReadPort, TriggerSource, TriggerSubscription } from "./trigger-source";
 import { workflowOptionsOf } from "./workflow-options";
 
@@ -173,7 +173,7 @@ describe("ClockSource", () => {
         ],
         observe: () => Stream.empty,
       };
-      const clock = makeClockSource([labels]);
+      const clock = clockSourceOf([labels]);
       const sweep = clock.entries.find(({ key }) => key === WorkflowCatalogKey.make("schedule.sweep"));
       if (sweep === undefined) return assert.fail("missing sweep entry");
 

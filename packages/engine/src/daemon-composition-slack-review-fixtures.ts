@@ -193,13 +193,13 @@ function makeSlackReviewServerFixture() {
         channel_id: "C-review",
       },
     ];
-    const jsonResponse = (body: unknown, status = 200) => Response.json(body, { status });
+    const jsonResponse = (body: Schema.Json, status = 200) => Response.json(body, { status });
     const fetchStub = vi.fn<typeof globalThis.fetch>((input, init) => {
       const request = new Request(input, init);
       const url = new URL(request.url);
       if (url.hostname === "slack.com") {
         const method = url.pathname.replace("/api/", "");
-        const slackResponses = {
+        const slackResponses: Schema.JsonObject = {
           "search.messages": { ok: true, messages: { matches: messages } },
           "conversations.info": { ok: true, channel: { name: "reviews" } },
           "users.info": { ok: true, user: { name: "Taylor" } },
@@ -214,8 +214,8 @@ function makeSlackReviewServerFixture() {
           },
           "reactions.add": { ok: true },
           "chat.postMessage": { ok: true, channel: "C-review", ts: `${baseSeconds}.900001` },
-        } as const;
-        return Promise.resolve(jsonResponse(slackResponses[method as keyof typeof slackResponses] ?? {}));
+        };
+        return Promise.resolve(jsonResponse(slackResponses[method] ?? {}));
       }
       if (url.pathname === "/user") return Promise.resolve(jsonResponse({ login: "connected-account" }));
       if (url.pathname === "/repos/owner/repo/pulls/827" && request.method === "GET") {

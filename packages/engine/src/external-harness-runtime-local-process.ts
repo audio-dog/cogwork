@@ -13,7 +13,12 @@ interface EnvironmentRule {
 
 const inheritedEnvironmentNames = ({ inherited, allowed = [], denied = [] }: EnvironmentRule) => {
   const deniedNames = new Set(denied.map(environmentName));
-  return new Set([...inherited, ...allowed].map(environmentName).filter((name) => !deniedNames.has(name)));
+  return new Set(
+    [...inherited, ...allowed].flatMap((name) => {
+      const normalized = environmentName(name);
+      return deniedNames.has(normalized) ? [] : [normalized];
+    }),
+  );
 };
 
 export const environmentVariablesToRemove = (

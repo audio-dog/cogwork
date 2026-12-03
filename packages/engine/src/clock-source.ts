@@ -404,7 +404,7 @@ const clockReaders = (sources: ReadonlyArray<TriggerSource>) => {
   };
 };
 
-export const makeClockSource = (
+export const clockSourceOf = (
   sweepStateSources: ReadonlyArray<TriggerSource> = [],
 ): TriggerSource<TriggerEvent> => ({
   id: "clock",
@@ -420,4 +420,4 @@ export const makeClockSource = (
         ),
 });
 
-export const clockSource = makeClockSource();
+export const clockSource = clockSourceOf();
