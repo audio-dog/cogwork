@@ -1,0 +1,29 @@
+packages/engine/src/github/host.test.ts
+  s_7a5310746620b2::t_0a25d2d9b58618 46,53,204-216
+packages/engine/src/github/host.ts
+  s_7a5310746620b2::t_49d57c335e78c7 230-231
+packages/engine/src/github/trigger-source-start-over.test.ts
+  s_7a5310746620b2::t_14b862f5b5c657 109-125,127-130,132-133
+packages/engine/src/pull-request-publication.ts
+  s_7a5310746620b2::t_e1f1a4b88462a8 101-102
+packages/engine/src/tracker-trigger-source.ts
+  s_7a5310746620b2::t_7ef37ba8061e37 33,419-430,432-440
+packages/engine/src/trigger-observation-engine-writes.test.ts
+  s_7a5310746620b2::t_d3d9d382dc54d0 51-52,60-61,90,92,95-101,104-107,180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "26d9623b645d94d614ebfba5ca18ae0dffa23778",
+  "prompts": {},
+  "sessions": {
+    "s_7a5310746620b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80b9d96b-3523-4e65-a0d3-59f68dba7803",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
