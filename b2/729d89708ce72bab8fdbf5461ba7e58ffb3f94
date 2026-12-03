@@ -1,0 +1,91 @@
+packages/engine/src/trigger-observation.ts
+  s_8b1896e71f6ce0::t_e0359d465ac470 36,53-54,66,75-76,99
+packages/engine/src/commands.ts
+  s_35d22e7d65c80a::t_36202c500e9779 419,425
+packages/engine/src/daemon-composition-slack-review.test.ts
+  s_9d1b0edda8b10d::t_d977aece3ff6cd 86-89,93
+packages/engine/src/daemon.ts
+  s_2385c0b0eb7df5::t_1074c98f903004 21,47,50-55,61,90
+packages/engine/src/scheduler.test.ts
+  s_2385c0b0eb7df5::t_052a61f0a86599 1,10-12,15,20,163,210-327
+packages/engine/src/trigger-observation-admit.ts
+  s_585052ce7ea052::t_d484615c2a8337 68,91
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_0d8aee99d0edfc::t_9057cbc05e24e2 284,286-287
+packages/engine/src/trigger-observation-eligibility.ts
+  s_2385c0b0eb7df5::t_07f3e51de088e9 281,432
+packages/engine/src/trigger-observation-eligible-filters.test.ts
+  s_52c47319e678a2::t_50023a451bc1c4 11,155-157,169,172,177
+packages/engine/src/trigger-observation-fixtures.ts
+  s_0d8aee99d0edfc::t_517b347b91f170 283-284
+packages/engine/src/trigger-observation-sources.test.ts
+  s_52c47319e678a2::t_2e0cdb0944fdc0 40,151-152,158-166,171
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_0d8aee99d0edfc::t_2ee8586d328368 275-277,285,341-343,356
+packages/engine/src/trigger-observation.test.ts
+  s_0d8aee99d0edfc::t_86ed935a1b8785 92,105,107,285,304,385
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b2729d89708ce72bab8fdbf5461ba7e58ffb3f94",
+  "prompts": {},
+  "sessions": {
+    "s_0d8aee99d0edfc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a28a001033a240385",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_2385c0b0eb7df5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "228c72b1-ac6f-4fab-8e0d-c1f7eaab1e1f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_35d22e7d65c80a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "56d7b44e-03cf-4780-906b-2a3f05020f03",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_52c47319e678a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ad0d78c8550200132",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_585052ce7ea052": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5b9724076860545c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8b1896e71f6ce0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "176c9b5e-9ba2-417b-abf0-7b3358f5c799",
+        "model": "claude-opus-5-5-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_9d1b0edda8b10d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a4e083db967306cb0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
