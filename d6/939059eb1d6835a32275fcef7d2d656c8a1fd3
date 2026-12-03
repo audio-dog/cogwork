@@ -1,0 +1,27 @@
+docs/research/t3code-feature-inventory-git-and-diffs.md
+  s_c8a8aab90fc0c1::t_7cf603cbdfa905 1-58
+docs/research/t3code-feature-inventory-composer.md
+  s_c8a8aab90fc0c1::t_bb0a69860d440a 1-25,27-63
+  s_c8a8aab90fc0c1::t_247eb55af215a7 26
+  s_c8a8aab90fc0c1::t_75978c492e9ada 64
+docs/research/t3code-feature-inventory-threads.md
+  s_c8a8aab90fc0c1::t_1653ec2bea28bf 1-67
+docs/research/t3code-feature-inventory-agent-control.md
+  s_c8a8aab90fc0c1::t_39b04de08ce470 1-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d6939059eb1d6835a32275fcef7d2d656c8a1fd3",
+  "prompts": {},
+  "sessions": {
+    "s_c8a8aab90fc0c1": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b306a9e3-d3b0-4700-9cc4-86ca92ad56b2",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
