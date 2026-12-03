@@ -101,9 +101,6 @@ const workspaceLoadsOf = (registry: RegistryState, config: SchedulerConfig, stat
   ),
 ];
 
-const budgetChargedToRuns = (state: SchedulerState) =>
-  Math.max(0, state.budgetUsed - (state.global - state.startedRuns.size));
-
 export const schedulerStatsOf = (
   registry: RegistryState,
   config: SchedulerConfig,
@@ -113,7 +110,7 @@ export const schedulerStatsOf = (
   globalInFlight: state.startedRuns.size,
   globalLimit: config.globalLimit,
   perWorkspaceLimit: config.perWorkspaceLimit,
-  dailyBudgetUsed: budgetChargedToRuns(state),
+  dailyBudgetUsed: state.budgetUsed,
   dailyBudgetLimit: config.dailyBudget,
   perWorkspace: workspaceLoadsOf(registry, config, state),
 });
