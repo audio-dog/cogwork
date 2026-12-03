@@ -1,0 +1,25 @@
+packages/engine/src/github/trigger-source-blocker-pull-requests.test.ts
+  s_2f7dbb17330461::t_b8d9ecf765a681 215,228,248-265,267-272,274-277
+packages/engine/src/trigger-observation-recheck.test.ts
+  s_2f7dbb17330461::t_91a2906b0389ae 134,139,144-148,161
+packages/engine/src/workflow-run-fixtures.ts
+  s_2f7dbb17330461::t_f5ad28bf06b9ec 74,117
+packages/engine/src/workflow-run-stacked-on.test.ts
+  s_2f7dbb17330461::t_515a0284ade5f1 14,16-18,21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "47edc2c519a44a43cae1931203e903c09086e9b4",
+  "prompts": {},
+  "sessions": {
+    "s_2f7dbb17330461": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "07fe3a2c-833d-4c56-9318-ae34d7574bcd",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
