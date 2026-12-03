@@ -70,6 +70,7 @@ export type RunPlanRejection = Data.TaggedEnum<{
   ResourceUnread: { readonly system: ResourceSystem; readonly readers: ReadonlyArray<NeedIdentity> };
   McpServerUnready: { readonly need: NeedIdentity; readonly reason: string };
   PreflightFailed: { readonly harness: HarnessName; readonly message: string };
+  ToolsUnprojected: { readonly harness: HarnessName; readonly tool: EngineToolName };
 }>;
 export const RunPlanRejection = Data.taggedEnum<RunPlanRejection>();
 
@@ -84,6 +85,8 @@ export const rejectionReason = RunPlanRejection.$match({
   },
   McpServerUnready: ({ need, reason }) => `The required MCP server ${need} is not ready: ${reason}`,
   PreflightFailed: ({ harness, message }) => `${harness} failed its preflight: ${message}`,
+  ToolsUnprojected: ({ harness, tool }) =>
+    `${harness} gives no Tools, and the Operation needs the ${tool} tool`,
 });
 
 export type RunPlanResolution = Data.TaggedEnum<{
@@ -324,9 +327,20 @@ const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: Readon
   });
 };
 
+const projectsNeededTools = (harness: PreparedHarness, toolNeeds: ReadonlySet<EngineToolName>) => {
+  const unprojected = toolNeeds.has("publish-pull-request") && !harness.projectedMembers.includes("Tools");
+  if (!unprojected) return Result.succeed(harness);
+  return Result.fail(
+    RunPlanRejection.ToolsUnprojected({ harness: harness.name, tool: "publish-pull-request" }),
+  );
+};
+
 export const resolveRunPlan = (facts: RunPlanFacts) => {
   const toolNeeds = engineToolsFor(facts);
-  return Result.match(readyHarness(facts.harness), {
+  const harnessResult = Result.flatMap(readyHarness(facts.harness), (harness) =>
+    projectsNeededTools(harness, toolNeeds),
+  );
+  return Result.match(harnessResult, {
     onFailure: (reason) => RunPlanResolution.Rejected({ reason }),
     onSuccess: (harness) =>
       RunPlanResolution.Accepted({ plan: planOf(facts, harness, toolNeeds), toolNeeds }),

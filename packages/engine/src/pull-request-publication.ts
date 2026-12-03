@@ -131,3 +131,26 @@ export const publish = Effect.fn("PullRequestPublication.publish")(
 );
 
 export type PublicationResult = Effect.Success<ReturnType<typeof publish>>;
+
+export interface VerificationRequest {
+  readonly workspace: RegisteredWorkspace;
+  readonly item: Extract<WorkItemRef, { readonly _tag: "Issue" }>;
+  readonly branch: string;
+  readonly base: string;
+}
+
+const mismatchOf = (request: VerificationRequest, pullRequest: ResolvedPullRequest) =>
+  [
+    { field: "head", found: pullRequest.headBranch, expected: request.branch },
+    { field: "base", found: pullRequest.baseBranch, expected: request.base },
+  ].find(({ found, expected }) => found !== expected);
+
+export const verify = Effect.fn("PullRequestPublication.verify")(function* (request: VerificationRequest) {
+  const existing = yield* (yield* SourceControlProvider).resolvePullRequest(request.workspace, request.item);
+  const missing = `the Work item has no open pull request for branch ${request.branch} on base ${request.base}`;
+  if (existing === null) return missing;
+  const mismatch = mismatchOf(request, existing);
+  return mismatch
+    ? `${missing}: its open pull request #${existing.number} has ${mismatch.field} ${mismatch.found}`
+    : null;
+});
