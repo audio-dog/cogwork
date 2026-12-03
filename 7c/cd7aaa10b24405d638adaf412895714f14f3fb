@@ -1,0 +1,73 @@
+apps/desktop/src/renderer/src/components/attention-rail.test.tsx
+  s_08bc44cf11eed1::t_17d1c4ed881644 3-12,23-25,27-31,34-43,45-62,65-67,71-76
+apps/desktop/src/renderer/src/components/open-item-field.test.tsx
+  s_08bc44cf11eed1::t_da1057ed354ade 3-10,27-29,31-32,34,38,42,46,57-60
+apps/desktop/src/renderer/src/components/operation-outcomes-actions.tsx
+  s_b5f731faf1cf3c::t_7ef6b40b6d82bf 1-6,120-122
+apps/desktop/src/renderer/src/components/operation-outcomes-context.tsx
+  s_b5f731faf1cf3c::t_05d6df29054df3 15,65-75
+apps/desktop/src/renderer/src/components/providers-settings-provider.tsx
+  s_481cb0c6602e8c::t_6b100001c99075 4,78,89,108,110,123
+apps/desktop/src/renderer/src/components/run-transcript.tsx
+  s_2c7f43d7ecd8f6::t_6eeb0657bea7cc 292,294-296
+apps/desktop/src/renderer/src/components/start-over-dialog.tsx
+  s_08bc44cf11eed1::t_1529a5095d3518 78
+apps/desktop/src/renderer/src/components/workflow-editor-operations.tsx
+  s_08bc44cf11eed1::t_f905da298c6920 4,93,256,312,316,340,401-403
+apps/desktop/src/renderer/src/components/workspace-setting-tracker-choices.tsx
+  s_b5f731faf1cf3c::t_0be0421c80eceb 35,119-120,183-185,226-228,328,331
+apps/desktop/src/renderer/src/features/use-engine-status.ts
+  s_b5f731faf1cf3c::t_5a91d8c029e56f 40
+apps/desktop/src/renderer/src/features/workflow-session-fixtures.tsx
+  s_b5f731faf1cf3c::t_30a2ea16ce9d9e 12,46,65,246-248,272
+apps/desktop/src/renderer/src/features/workflow-session-list.test.tsx
+  s_b5f731faf1cf3c::t_235e8d7eeb5223 5,23,43-48,56,88,91,128,155-157
+apps/desktop/src/renderer/src/features/working-copy.ts
+  s_b5f731faf1cf3c::t_763d6d826e226c 146
+apps/desktop/src/renderer/src/testing/settle.ts
+  s_b5f731faf1cf3c::t_3de44bf8619b31 4
+configs/lint/areas/c-08.ts
+  s_b5f731faf1cf3c::t_4131ca1cc3252c 7-21
+configs/lint/areas/d-08.ts
+  s_b5f731faf1cf3c::t_675ec4ad6c22a8 7-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7ccd7aaa10b24405d638adaf412895714f14f3fb",
+  "prompts": {},
+  "sessions": {
+    "s_08bc44cf11eed1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7cdc9e08-c75a-45f0-a269-e026bd90dedb",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_2c7f43d7ecd8f6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a19666986503d1e70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_481cb0c6602e8c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a56862a02897dab96",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b5f731faf1cf3c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d8362c29-97d0-4c6c-93b3-ec8742bf0851",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
