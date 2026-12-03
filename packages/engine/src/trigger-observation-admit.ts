@@ -1,4 +1,11 @@
-import { keyOf, ParkReason, type WorkflowCatalogKey, type WorkItemKey } from "@cogwork/contracts";
+import {
+  BranchName,
+  keyOf,
+  ParkReason,
+  StackedOn,
+  type WorkflowCatalogKey,
+  type WorkItemKey,
+} from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import * as PubSub from "effect/PubSub";
@@ -6,6 +13,7 @@ import * as PubSub from "effect/PubSub";
 import { Coordination } from "./coordination";
 import { sourceFailure } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";
+import type { StackSelection } from "./stack-selection";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
 import { AssigneeGate } from "./trigger-observation-assignees";
 import {
@@ -54,7 +62,16 @@ const waitingAfterFailedRead = (error: SourceFailure) =>
     Effect.as(Recheck.Waiting({ reason: `its source cannot read it: ${error.message}` })),
   );
 
-const notRead = Recheck.Matches({ workContext: undefined });
+const notRead = Recheck.Matches({ workContext: undefined, stackedOn: undefined });
+
+const stackedOnOf = (selection: StackSelection | undefined) =>
+  selection?._tag === "StackedOn"
+    ? StackedOn.make({
+        pullRequest: selection.pullRequest,
+        headBranch: BranchName.make(selection.headBranch),
+        stack: selection.stack,
+      })
+    : undefined;
 
 const samePlanRejection = (left: ParkReason | undefined, right: ParkReason | null) =>
   Predicate.isTagged(left, "PlanRejected") &&
@@ -198,7 +215,7 @@ export const make = (
       const fresh = { ...admission.event, passes, failureReasons };
       const reasons = failingFilterReasons(published, fresh, filterNames);
       if (reasons.length > 0) return Recheck.Waiting({ reason: reasons.join(", ") });
-      return Recheck.Matches({ workContext: read.workContext });
+      return Recheck.Matches({ workContext: read.workContext, stackedOn: stackedOnOf(read.stackSelection) });
     });
 
     const ownershipLapse = (admission: TriggerAdmission) =>

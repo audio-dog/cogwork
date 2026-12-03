@@ -211,15 +211,43 @@ describe("GitHub Trigger source, Blockers have open pull requests", () => {
   );
 
   it.effect.each([
-    { case: "passes", openPullRequests: [pullRequest(20, 5, null)], verdict: { holds: true, reason: null } },
+    {
+      case: "passes",
+      filters: [stackFilterKey],
+      openPullRequests: [pullRequest(20, 5, null)],
+      read: {
+        verdict: { filter: stackFilterKey, holds: true, reason: null },
+        stackSelection: StackSelection.cases.StackedOn.make({
+          pullRequest: 20,
+          headBranch: "5-work",
+          stack: null,
+        }),
+      },
+    },
     {
       case: "waits",
+      filters: [stackFilterKey],
       openPullRequests: [],
-      verdict: { holds: false, reason: "No open pull request for these blockers: #5." },
+      read: {
+        verdict: {
+          filter: stackFilterKey,
+          holds: false,
+          reason: "No open pull request for these blockers: #5.",
+        },
+        stackSelection: StackSelection.cases.Wait.make({
+          reason: "No open pull request for these blockers: #5.",
+        }),
+      },
+    },
+    {
+      case: "gives no selection for a Trigger with only Issue is not blocked",
+      filters: [issueNotBlockedKey],
+      openPullRequests: [pullRequest(20, 5, null)],
+      read: { verdict: undefined, stackSelection: undefined },
     },
   ])(
     "$case at the read of one item, from the blocker ids and a new pull request read",
-    ({ openPullRequests, verdict }) =>
+    ({ filters, openPullRequests, read }) =>
       Effect.gen(function* () {
         const source = githubTrackerInstance(
           yield* GitHubClient,
@@ -227,7 +255,7 @@ describe("GitHub Trigger source, Blockers have open pull requests", () => {
           null,
           () => Effect.succeed(openPullRequests),
         );
-        const trigger = filtered([stackFilterKey]);
+        const trigger = filtered(filters);
         const event = {
           key: { _tag: "Issue" as const, workspace: workspaceId, id: firstIssueId },
           revision: "label:needs-triage:1500",
@@ -241,9 +269,12 @@ describe("GitHub Trigger source, Blockers have open pull requests", () => {
         assert.deepStrictEqual(
           ItemRead.$match(result, {
             Ended: ({ reason }) => ({ reason }),
-            Current: ({ filters }) => filters.find(({ filter }) => filter === stackFilterKey),
+            Current: ({ filters: verdicts, stackSelection }) => ({
+              verdict: verdicts.find(({ filter }) => filter === stackFilterKey),
+              stackSelection,
+            }),
           }),
-          { filter: stackFilterKey, ...verdict },
+          read,
         );
       }).pipe(Effect.provide(blockedBy(local(5)))),
   );
