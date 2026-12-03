@@ -188,6 +188,14 @@ export const trackerTriggerSourceOf = (
       }).pipe(Effect.as(undefined)),
     );
 
+  const blockerIdsOf = Effect.fn("TrackerTriggerSource.blockerIdsOf")(function* (
+    workspace: RegisteredWorkspace,
+    item: ListedTrackerItem,
+    kept: ItemReads | undefined,
+  ) {
+    return knownBlockerIds(item, kept) ?? (yield* readBlockerIds(workspace, item.id));
+  });
+
   const readPullRequests = (workspace: RegisteredWorkspace) =>
     Effect.suspend(() => openPullRequests(workspace)).pipe(
       Effect.tapError((error) =>
@@ -203,7 +211,7 @@ export const trackerTriggerSourceOf = (
     workspace: RegisteredWorkspace,
     item: ListedTrackerItem,
   ) {
-    const openBlockerIds = knownBlockerIds(item, undefined) ?? (yield* readBlockerIds(workspace, item.id));
+    const openBlockerIds = yield* blockerIdsOf(workspace, item, undefined);
     const named = { openBlockers: item.openBlockers, openBlockerIds };
     const stackSelection = yield* stackSelectionOf(workspace, named, readPullRequests(workspace));
     return filtersOf(named, stackSelection);
@@ -230,7 +238,7 @@ export const trackerTriggerSourceOf = (
       return readLabelAppliedAt(label);
     };
     const labelAppliedAt = yield* Effect.forEach(conditionLabels, labelEntry, { concurrency: 1 });
-    const openBlockerIds = knownBlockerIds(item, kept) ?? (yield* readBlockerIds(workspace, item.id));
+    const openBlockerIds = yield* blockerIdsOf(workspace, item, kept);
     return {
       changedAtMillis: item.changedAtMillis,
       prose,

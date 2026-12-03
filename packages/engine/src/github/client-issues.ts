@@ -336,7 +336,7 @@ export const make = (transport: GitHubTransport) => {
       const issue = yield* Effect.mapError(decodeIssue(json.value), toUnavailable);
       return Option.some(toRawIssue(repo, issue));
     }),
-    listOpenBlockerNumbers: Effect.fn("github.listOpenBlockerNumbers")(function* (
+    listOpenBlockers: Effect.fn("github.listOpenBlockers")(function* (
       repo: GitHubRepoRef,
       issueNumber: number,
     ) {
@@ -345,7 +345,11 @@ export const make = (transport: GitHubTransport) => {
         repoPath(repo, `/issues/${issueNumber}/dependencies/blocked_by?per_page=${pageSize}`),
       );
       const blockers = yield* Effect.mapError(decodeBlockingIssues(json), toUnavailable);
-      return blockers.filter(({ state }) => state === "open").map(({ number }) => number);
+      return blockers.flatMap(({ number, state, repository_url }) =>
+        state === "open"
+          ? [{ number, repository: repository_url.split("/repos/").at(-1) ?? repository_url }]
+          : [],
+      );
     }),
     findIssueWithMarker: Effect.fn("github.findIssueWithMarker")(function* (
       repo: GitHubRepoRef,

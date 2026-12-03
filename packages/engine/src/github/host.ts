@@ -281,8 +281,11 @@ export const issueReadsOf = (client: GitHubClientService) => {
       id: WorkItemId,
     ) {
       const { target, number } = yield* issueRef(workspace, id);
-      const numbers = yield* client.listOpenBlockerNumbers(target, number);
-      return numbers.map((blocker) => `#${blocker}`);
+      const blockers = yield* client.listOpenBlockers(target, number);
+      const ownRepository = `${target.owner}/${target.name}`.toLowerCase();
+      return blockers.map(({ number: blocker, repository }) =>
+        repository.toLowerCase() === ownRepository ? `#${blocker}` : `${repository}#${blocker}`,
+      );
     }),
     listLabels: Effect.fn("github.listLabels")(function* (workspace: WorkspaceIssueTrackerBinding) {
       const target = targetFor(workspace);

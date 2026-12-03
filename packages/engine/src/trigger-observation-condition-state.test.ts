@@ -1,4 +1,12 @@
-import { keyOf, ParkReason, RunId, WorkflowDocument, WorkflowNodeId, WorkItemId } from "@cogwork/contracts";
+import {
+  keyOf,
+  ParkReason,
+  RunId,
+  WorkflowCatalogKey,
+  WorkflowDocument,
+  WorkflowNodeId,
+  WorkItemId,
+} from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -15,6 +23,7 @@ import { makeControlStoreCoordination } from "./coordination-control-store";
 import { CoordinationWrites, layer as coordinationWritesLayer } from "./coordination-writes";
 import { trackerTriggerEntries } from "./tracker-trigger-source";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
+import { make as makeConditionState } from "./trigger-observation-condition-state";
 import {
   conditionStateOf,
   coordinationService,
@@ -312,5 +321,25 @@ layer(NodeServices.layer)((it) => {
           Effect.provide(bootControlStoreLayer(path.join(directory, "control.db"))),
         );
       }).pipe(Effect.scoped),
+  );
+
+  it.effect("keeps the verdict of a filter that a read of one item did not decide", () =>
+    Effect.gen(function* () {
+      const stackKey = WorkflowCatalogKey.make("github.blockers-have-open-pull-requests");
+      const held = yield* makeConditionState(() => Effect.void);
+      const event = { ...passingIssue("#1"), passes: [notBlockedKey, stackKey] };
+      yield* held.report(keyOf(event.key), [event]);
+      yield* held.refreshFilters(keyOf(event.key), [
+        { filter: notBlockedKey, holds: false, reason: "blocked by #5" },
+      ]);
+
+      assert.deepStrictEqual(
+        (yield* held.heldOf(keyOf(event.key))).map(({ passes, failureReasons }) => ({
+          passes,
+          failureReasons,
+        })),
+        [{ passes: [stackKey], failureReasons: [{ filter: notBlockedKey, reason: "blocked by #5" }] }],
+      );
+    }),
   );
 });

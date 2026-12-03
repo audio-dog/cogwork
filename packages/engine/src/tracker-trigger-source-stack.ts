@@ -10,7 +10,9 @@ import { baseBranchOf } from "./worktree-settings";
 export type BlockerReads = Pick<TrackerItem, "openBlockers" | "openBlockerIds">;
 
 const openBlockersOf = ({ openBlockers, openBlockerIds }: BlockerReads) =>
-  openBlockers === 0 ? Option.some([]) : Option.fromUndefinedOr(openBlockerIds);
+  openBlockers === 0
+    ? Option.some([])
+    : Option.filter(Option.fromUndefinedOr(openBlockerIds), (ids) => ids.length > 0);
 
 const stackPullRequestOf = (pull: OpenPullRequest): StackPullRequest => ({
   number: pull.number,
@@ -36,7 +38,8 @@ export const stackSelectionOf = (
       baseBranch: baseBranchOf(workspace.config.worktrees),
       linearHistory: workspace.config.linearHistory,
     });
-  const readsPullRequests = Option.exists(openBlockers, (blockers) => blockers.length > 0);
+  const readsPullRequests =
+    !workspace.config.linearHistory && Option.exists(openBlockers, (blockers) => blockers.length > 0);
   if (!readsPullRequests) return Effect.succeed(selection([]));
   return pullRequests.pipe(
     Effect.map(selection),
