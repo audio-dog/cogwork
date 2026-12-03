@@ -1,0 +1,20 @@
+docs/research/t3code-feature-inventory-notes.md
+  s_c8a8aab90fc0c1::t_e8ba595852beb5 1-163
+  s_c8a8aab90fc0c1::t_8a939e37c5b43c 164-168
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "af7b83f01d78e82bf7556273e4dc9416d3735d66",
+  "prompts": {},
+  "sessions": {
+    "s_c8a8aab90fc0c1": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b306a9e3-d3b0-4700-9cc4-86ca92ad56b2",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
