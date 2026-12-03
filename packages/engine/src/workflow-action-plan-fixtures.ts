@@ -292,6 +292,11 @@ const viewAt = (barrierAtMillis: number) => {
   return { ...unclaimed, barrierAtMillis };
 };
 
+export const unstackedCoordinationLayer = Layer.mock(Coordination, {
+  fold,
+  read: () => Effect.succeed(viewAt(0)),
+});
+
 const coordinationLayer = Layer.effect(
   Coordination,
   Effect.map(

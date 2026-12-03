@@ -4,6 +4,7 @@ import {
   matchWorkflowTransitions,
   ParkReason,
   type RunId,
+  type StackedOn,
   WorkflowActionArtifact,
   WorkflowActionPlan,
   type WorkflowActionPlanArtifact,
@@ -112,6 +113,7 @@ const cogworkTarget = Effect.succeed<WorkflowActionTarget>(WorkflowActionTarget.
 const targetFor = (
   entry: WorkflowCatalogEntry,
   input: BuildInput,
+  stackedOn: StackedOn | null,
   workspaces: ReadonlyArray<RegisteredWorkspace>,
   inputs: Readonly<Record<string, WorkflowAgentInputValue>>,
   parameters: ReadonlyArray<WorkflowParameterValue>,
@@ -126,6 +128,7 @@ const targetFor = (
     sourceControl: input.sourceControl,
     worktrees: input.worktrees,
     runBranch: input.runBranch,
+    stackedOn,
     pullRequestSnapshots: input.pullRequestSnapshots,
   };
   return actionEntryFor(entry.key)?.target(context) ?? cogworkTarget;
@@ -149,7 +152,19 @@ const inputsFor = Effect.fn("WorkflowActionPlan.inputsFor")(function* (
   return Object.fromEntries(entries);
 });
 
+const stackedOnOf = Effect.fn("WorkflowActionPlan.stackedOnOf")(function* (admission: TriggerAdmission) {
+  const view = yield* (yield* Coordination)
+    .read(admission.event.key)
+    .pipe(
+      Effect.mapError(({ message }) =>
+        WorkflowActionPlanDecodeError.make({ reason: "unavailable", message }),
+      ),
+    );
+  return view.stackedOn;
+});
+
 export const buildWorkflowActionPlan = Effect.fn("WorkflowActionPlan.build")(function* (input: BuildInput) {
+  const stackedOn = yield* stackedOnOf(input.admission);
   const entries = new Map(input.catalog.entries.map((entry) => [entry.key, entry]));
   const matched = matchWorkflowTransitions(input.operation, input.output.answers);
   const actions = matched
@@ -170,7 +185,7 @@ export const buildWorkflowActionPlan = Effect.fn("WorkflowActionPlan.build")(fun
         }
         const inputs = yield* inputsFor(entry, input.output);
         const workspaces = selectedWorkspaces(input.document, input.workspaces);
-        const target = yield* targetFor(entry, input, workspaces, inputs, action.parameters);
+        const target = yield* targetFor(entry, input, stackedOn, workspaces, inputs, action.parameters);
         return WorkflowActionPlanStep.make({
           position,
           entry: entry.key,

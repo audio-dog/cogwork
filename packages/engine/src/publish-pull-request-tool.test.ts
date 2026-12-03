@@ -1,9 +1,9 @@
 import {
   BranchName,
   keyOf,
+  type StackedOn,
   WorkflowActionArtifact,
   WorkItemId,
-  WorkItemRef,
   type WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
@@ -16,11 +16,23 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Scope from "effect/Scope";
 
+import { Coordination, fold } from "./coordination";
 import { type BranchDivergence, GitError } from "./git";
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker, IssueTrackerError } from "./issue-tracker";
+import {
+  belowBranch,
+  issue,
+  mergedBelow,
+  openBelow,
+  openPullRequest,
+  runBranch,
+  stackedOnBelow,
+  workspace,
+} from "./pull-request-publication-fixtures";
 import { record } from "./run-ledger-fixtures";
 import {
   emptyService as emptySourceControl,
+  type PullRequestState,
   type ResolvedPullRequest,
   SourceControlProvider,
   type WorkflowPullRequestInput,
@@ -29,29 +41,30 @@ import { memoryLayer as workflowArtifactStoreLayer, WorkflowArtifactStore } from
 import { admission } from "./workflow-run-admissions-fixtures";
 import * as EngineTools from "./workflow-run-engine-tools";
 import * as Worktree from "./worktree";
-import { fakeFs, fakeGit, makeRecorder, provide, workspaceWith } from "./worktree-fixtures";
+import { fakeFs, fakeGit, makeRecorder, provide } from "./worktree-fixtures";
 
-const workspace = workspaceWith();
-const runBranch = "1445-publish-pull-request";
-const issue = WorkItemRef.cases.Issue.make({ workspace: workspace.config.id, id: WorkItemId.make("#1445") });
 const issueAdmission = {
   ...admission,
   event: { ...admission.event, key: issue, workspace: workspace.config.id },
 };
 const writeKey = `${keyOf(issue)}:implement:run-1445:publish-pull-request`;
 const ahead: BranchDivergence = { ahead: 1, behind: 0 };
-const openPullRequest: ResolvedPullRequest = {
-  number: 1490,
-  url: "https://github.com/owner/repo/pull/1490",
-  headBranch: runBranch,
-  baseBranch: "main",
-};
 const rejectedPush = new GitError({ command: "git push", message: "push rejected", retryable: false });
+const closedBelow: PullRequestState = { state: "closed", headBranch: belowBranch, baseBranch: "main" };
+const stackRefused = new IssueTrackerError({
+  reason: "unavailable",
+  retryable: false,
+  message: "GitHub refused the stack",
+});
 
 interface Scenario {
   readonly branch?: string;
   readonly divergence?: BranchDivergence;
+  readonly divergenceByBase?: Readonly<Record<string, BranchDivergence>>;
   readonly existing?: ResolvedPullRequest;
+  readonly stackedOn?: StackedOn;
+  readonly below?: PullRequestState;
+  readonly stackFailures?: number;
   readonly pushFailure?: GitError;
   readonly openGate?: {
     readonly opening: Deferred.Deferred<void>;
@@ -76,10 +89,28 @@ const waitAtGate = (gate: Scenario["openGate"]) =>
     ? Deferred.succeed(gate.opening, undefined).pipe(Effect.andThen(Deferred.await(gate.release)))
     : Effect.void;
 
+const coordinationWith = (stackedOn: StackedOn | null) =>
+  Layer.mock(Coordination, {
+    fold,
+    read: () =>
+      Effect.succeed(
+        fold(
+          { claim: null, attempts: [], handbacks: [], parks: [], revision: null, stackedOn },
+          "cogwork",
+          0,
+        ),
+      ),
+  });
+
 const publicationTools = Effect.fn("test.publicationTools")(function* (scenario: Scenario) {
   const recorder = yield* makeRecorder();
   const opened = yield* Ref.make<ReadonlyArray<WorkflowPullRequestInput>>([]);
-  const git = fakeGit(recorder, { divergence: scenario.divergence ?? ahead });
+  const existing = yield* Ref.make(scenario.existing ?? null);
+  const stacked = yield* Ref.make<ReadonlyArray<readonly [number, number]>>([]);
+  const git = fakeGit(recorder, {
+    divergence: scenario.divergence ?? ahead,
+    divergenceByBase: scenario.divergenceByBase,
+  });
   const pushFailure = scenario.pushFailure;
   const pushBranch = (repoPath: string, remoteUrl: string, branch: string) =>
     git
@@ -87,10 +118,25 @@ const publicationTools = Effect.fn("test.publicationTools")(function* (scenario:
       .pipe(Effect.andThen(pushFailure ? Effect.fail(pushFailure) : Effect.void));
   const sourceControl = {
     ...emptySourceControl,
-    resolvePullRequest: () => Effect.succeed(scenario.existing ?? null),
+    resolvePullRequest: () => Ref.get(existing),
+    pullRequestState: () => Effect.succeed(scenario.below ?? openBelow),
+    stackPullRequest: (_selected, below, pullRequest) =>
+      Ref.updateAndGet(stacked, (current) => [...current, [below, pullRequest] as const]).pipe(
+        Effect.flatMap((calls) =>
+          calls.length <= (scenario.stackFailures ?? 0) ? Effect.fail(stackRefused) : Effect.succeed(7),
+        ),
+      ),
     openWorkflowPullRequest: (selected, input) =>
       waitAtGate(scenario.openGate).pipe(
         Effect.andThen(Ref.update(opened, (current) => [...current, input])),
+        Effect.andThen(
+          Ref.set(existing, {
+            number: 1500,
+            url: "https://github.com/owner/repo/pull/1500",
+            headBranch: input.headBranch,
+            baseBranch: input.baseBranch,
+          }),
+        ),
         Effect.as(openedArtifact(selected, input)),
       ),
   } satisfies typeof emptySourceControl;
@@ -106,6 +152,7 @@ const publicationTools = Effect.fn("test.publicationTools")(function* (scenario:
         ),
         Layer.mock(IssueTracker, {}),
         Layer.succeed(SourceControlProvider, sourceControl),
+        coordinationWith(scenario.stackedOn ?? null),
       ),
     ),
   );
@@ -115,7 +162,7 @@ const publicationTools = Effect.fn("test.publicationTools")(function* (scenario:
     { workspace, path: `/repo.worktrees/${runBranch}` },
     { run, admission: issueAdmission },
   );
-  return { tools, recorder, opened };
+  return { tools, recorder, opened, existing, stacked };
 });
 
 const publishExecutor = (tools: ReadonlyArray<AnyTool>) => {
@@ -124,10 +171,12 @@ const publishExecutor = (tools: ReadonlyArray<AnyTool>) => {
   return execute;
 };
 
+const callPublish = (tools: ReadonlyArray<AnyTool>, input: object) =>
+  Effect.promise(() => Promise.resolve(publishExecutor(tools)(input)));
+
 const publishWith = Effect.fn("test.publishWith")(function* (scenario: Scenario, input: object) {
   const { tools, recorder, opened } = yield* publicationTools(scenario);
-  const execute = publishExecutor(tools);
-  const result = yield* Effect.promise(() => Promise.resolve(execute(input)));
+  const result = yield* callPublish(tools, input);
   return {
     result,
     pushed: (yield* Ref.get(recorder.pushedBranches)).map(({ branch }) => branch),
@@ -149,6 +198,7 @@ describe("publish-pull-request engine tool", () => {
         url: "https://github.com/owner/repo/pull/1500",
         base: "main",
         created: true,
+        stack: null,
       });
       assert.deepStrictEqual(published.pushed, [runBranch]);
       assert.deepStrictEqual(
@@ -191,6 +241,7 @@ describe("publish-pull-request engine tool", () => {
           url: "https://github.com/owner/repo/pull/1490",
           base: "main",
           created: false,
+          stack: null,
         },
         pushed: [runBranch],
         opened: [],
@@ -212,6 +263,24 @@ describe("publish-pull-request engine tool", () => {
           scenario: { divergence: { ahead: 0, behind: 0 } },
           input: content,
           expected: { step: "push", reason: `head ${runBranch} is not ahead of origin/main` },
+          pushed: [],
+        },
+        {
+          scenario: {
+            stackedOn: stackedOnBelow,
+            divergenceByBase: { main: ahead, [belowBranch]: { ahead: 0, behind: 0 } },
+          },
+          input: content,
+          expected: { step: "push", reason: `head ${runBranch} is not ahead of origin/${belowBranch}` },
+          pushed: [],
+        },
+        {
+          scenario: { stackedOn: stackedOnBelow, below: closedBelow },
+          input: content,
+          expected: {
+            step: "base",
+            reason: "the pull request #1400 that the Work item is stacked on is closed without a merge",
+          },
           pushed: [],
         },
         {
@@ -268,6 +337,137 @@ describe("publish-pull-request engine tool", () => {
       assert.deepStrictEqual(
         outcomes.map(({ pushed }) => pushed),
         cases.map(({ pushed }) => [...pushed]),
+      );
+    }).pipe(Effect.provide(workflowArtifactStoreLayer)),
+  );
+
+  it.effect("opens a stacked Work item's pull request on the branch below, then stacks it one time", () =>
+    Effect.gen(function* () {
+      const { tools, opened, stacked } = yield* publicationTools({ stackedOn: stackedOnBelow });
+
+      const result = yield* callPublish(tools, content);
+
+      assert.deepStrictEqual(
+        {
+          result,
+          bases: (yield* Ref.get(opened)).map(({ baseBranch }) => baseBranch),
+          stacked: yield* Ref.get(stacked),
+        },
+        {
+          result: {
+            status: "published",
+            number: 1500,
+            url: "https://github.com/owner/repo/pull/1500",
+            base: belowBranch,
+            created: true,
+            stack: 7,
+          },
+          bases: [belowBranch],
+          stacked: [[1400, 1500]],
+        },
+      );
+    }).pipe(Effect.provide(workflowArtifactStoreLayer)),
+  );
+
+  it.effect("opens on the base the pull request below had when that pull request is merged", () =>
+    Effect.gen(function* () {
+      const { tools, opened, stacked } = yield* publicationTools({
+        stackedOn: stackedOnBelow,
+        below: mergedBelow,
+      });
+
+      const result = yield* callPublish(tools, content);
+
+      assert.deepStrictEqual(
+        {
+          result,
+          bases: (yield* Ref.get(opened)).map(({ baseBranch }) => baseBranch),
+          stacked: yield* Ref.get(stacked),
+        },
+        {
+          result: {
+            status: "published",
+            number: 1500,
+            url: "https://github.com/owner/repo/pull/1500",
+            base: "1399-lower",
+            created: true,
+            stack: null,
+          },
+          bases: ["1399-lower"],
+          stacked: [],
+        },
+      );
+    }).pipe(Effect.provide(workflowArtifactStoreLayer)),
+  );
+
+  it.effect("names the base found and the base expected, then publishes after the agent corrects it", () =>
+    Effect.gen(function* () {
+      const { tools, existing, stacked, recorder } = yield* publicationTools({
+        stackedOn: stackedOnBelow,
+        existing: openPullRequest,
+      });
+
+      const wrongBase = yield* callPublish(tools, {});
+      const pushedBeforeCorrection = (yield* Ref.get(recorder.pushedBranches)).length;
+      yield* Ref.set(existing, { ...openPullRequest, baseBranch: belowBranch });
+      const corrected = yield* callPublish(tools, {});
+
+      assert.deepStrictEqual(
+        { wrongBase, pushedBeforeCorrection, corrected, stacked: yield* Ref.get(stacked) },
+        {
+          wrongBase: {
+            status: "failed",
+            step: "base",
+            reason: `the open pull request #1490 has base main, but the expected base is ${belowBranch}`,
+          },
+          pushedBeforeCorrection: 0,
+          corrected: {
+            status: "published",
+            number: 1490,
+            url: "https://github.com/owner/repo/pull/1490",
+            base: belowBranch,
+            created: false,
+            stack: 7,
+          },
+          stacked: [[1400, 1490]],
+        },
+      );
+    }).pipe(Effect.provide(workflowArtifactStoreLayer)),
+  );
+
+  it.effect("fails at the stack step with the pull request open, and a second call opens no second one", () =>
+    Effect.gen(function* () {
+      const { tools, opened, stacked } = yield* publicationTools({
+        stackedOn: stackedOnBelow,
+        stackFailures: 1,
+      });
+
+      const first = yield* callPublish(tools, content);
+      const second = yield* callPublish(tools, content);
+
+      assert.deepStrictEqual(
+        {
+          first,
+          second,
+          opened: (yield* Ref.get(opened)).length,
+          stacked: yield* Ref.get(stacked),
+        },
+        {
+          first: { status: "failed", step: "stack", reason: "GitHub refused the stack" },
+          second: {
+            status: "published",
+            number: 1500,
+            url: "https://github.com/owner/repo/pull/1500",
+            base: belowBranch,
+            created: false,
+            stack: 7,
+          },
+          opened: 1,
+          stacked: [
+            [1400, 1500],
+            [1400, 1500],
+          ],
+        },
       );
     }).pipe(Effect.provide(workflowArtifactStoreLayer)),
   );

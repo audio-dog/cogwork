@@ -2,6 +2,7 @@ import {
   BranchName,
   IssueTrackerType,
   keyOf,
+  type StackedOn,
   WorkflowActionArtifact,
   WorkflowCatalogKey,
   WorkflowDocument,
@@ -21,7 +22,11 @@ import { IssueTrackerError } from "./issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import { emptyRegistry, type RegisteredWorkspace } from "./projector";
 import { RunLedger } from "./run-ledger";
-import { emptyService as emptySourceControl, type ResolvedPullRequest } from "./source-control";
+import {
+  emptyService as emptySourceControl,
+  type OpenPullRequest,
+  type ResolvedPullRequest,
+} from "./source-control";
 import { admission } from "./workflow-run-admissions-fixtures";
 import { decodeWorkItem, document, workflowServiceFor } from "./workflow-run-documents-fixtures";
 import { previousResultIssues, requirements, resultEvent, testProgram } from "./workflow-run-fixtures";
@@ -85,7 +90,21 @@ const retryableReadFailure = new IssueTrackerError({
   message: "GitHub did not answer",
 });
 
+const stackedOnBelow: StackedOn = { pullRequest: 1400, headBranch: BranchName.make("1400-below"), stack: 7 };
+
+const inStack = (number: number, headBranch: string, stacked: boolean): OpenPullRequest => ({
+  number,
+  headBranch,
+  baseBranch: "main",
+  draft: false,
+  author: "cogwork",
+  closingIssueNumbers: [],
+  sameRepositoryHead: true,
+  stack: stacked ? { number: 7, position: 1, size: 2 } : null,
+});
+
 interface PublishingScenario {
+  readonly stackedOn?: StackedOn;
   readonly existing?: ResolvedPullRequest;
   readonly agentPublishes?: boolean;
   readonly readFailsAfterRun?: boolean;
@@ -99,6 +118,7 @@ const runPublishing = Effect.fn("test.runPublishing")(
       scenario.existing ? [scenario.existing] : [],
     );
     const writes = yield* Ref.make<ReadonlyArray<string>>([]);
+    const stacked = yield* Ref.make<ReadonlyArray<number>>([]);
     const runEnded = yield* Ref.make(false);
     const recordWrite = (write: string) => Ref.update(writes, (current) => [...current, write]);
     const sourceControl = {
@@ -108,6 +128,22 @@ const runPublishing = Effect.fn("test.runPublishing")(
           ended && scenario.readFailsAfterRun
             ? Effect.fail(retryableReadFailure)
             : Effect.map(Ref.get(openPullRequests), (current) => current.at(0) ?? null),
+        ),
+      pullRequestState: () =>
+        Effect.succeed({ state: "open" as const, headBranch: "1400-below", baseBranch: "main" }),
+      stackPullRequest: (_selected, below, pullRequest) =>
+        recordWrite(`stack ${pullRequest} on ${below}`).pipe(
+          Effect.andThen(Ref.update(stacked, (current) => [...current, pullRequest])),
+          Effect.as(7),
+        ),
+      openPullRequests: () =>
+        Effect.all([Ref.get(openPullRequests), Ref.get(stacked)], { concurrency: 1 }).pipe(
+          Effect.map(([current, stackedNumbers]) => [
+            inStack(1400, "1400-below", true),
+            ...current.map(({ number, headBranch }) =>
+              inStack(number, headBranch, stackedNumbers.includes(number)),
+            ),
+          ]),
         ),
       openWorkflowPullRequest: (selected, input) =>
         recordWrite(`open ${input.headBranch} ${input.origin.writeKey}`).pipe(
@@ -145,6 +181,13 @@ const runPublishing = Effect.fn("test.runPublishing")(
         registry: { ...emptyRegistry, workspaces: [githubWorkspace] },
         sourceControl,
         projectedMembers: scenario.projectedMembers ?? ["Tools"],
+        coordination: (service) => ({
+          ...service,
+          read: (ref) =>
+            service
+              .read(ref)
+              .pipe(Effect.map((view) => ({ ...view, stackedOn: scenario.stackedOn ?? null }))),
+        }),
         run: (request) =>
           Stream.fromEffect(
             Ref.set(toolNames, request.engineTools?.map(({ name }) => name) ?? []).pipe(
@@ -259,6 +302,52 @@ describe("WorkflowRun", () => {
             writes: [],
             nextRunIssues: [
               `Your previous Run did not publish its pull request: ${missingReason(found)}. Call the publish-pull-request tool before you return the result.`,
+            ],
+          },
+        );
+      }),
+  );
+
+  it.effect(
+    "passes a stacked Work item when the tool opened its pull request on the branch below and stacked it",
+    () =>
+      Effect.gen(function* () {
+        const stackedRun = yield* runPublishing(publishingDocument, { stackedOn: stackedOnBelow });
+
+        assert.deepStrictEqual(
+          { outcomes: stackedRun.outcomes, attempts: stackedRun.attempts, writes: stackedRun.writes },
+          {
+            outcomes: ["completed"],
+            attempts: [{ outcome: "succeeded", reason: undefined }],
+            writes: [
+              `open ${stackedRun.run?.branch} ${keyOf(issue)}:${stackedRun.run?.operation}:${stackedRun.run?.id}:publish-pull-request`,
+              "stack 1500 on 1400",
+            ],
+          },
+        );
+      }),
+  );
+
+  it.effect(
+    "fails the attempt of a stacked Work item whose pull request is on the branch below but in no stack",
+    () =>
+      Effect.gen(function* () {
+        const unstacked = yield* runPublishing(publishingDocument, {
+          stackedOn: stackedOnBelow,
+          existing: { ...openPullRequestOn("1400-below"), number: 1490 },
+          agentPublishes: false,
+        });
+
+        assert.deepStrictEqual(
+          { outcomes: unstacked.outcomes, attempts: unstacked.attempts },
+          {
+            outcomes: ["retry"],
+            attempts: [
+              {
+                outcome: "failed",
+                reason:
+                  "The agent did not publish the pull request: the Work item's open pull request #1490 is not in the stack of pull request #1400 below it.",
+              },
             ],
           },
         );
