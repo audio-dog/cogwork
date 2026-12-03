@@ -420,9 +420,7 @@ const prepareSchemaFallback = Effect.fn("ControlStore.prepareSchemaFallback")(
         Effect.scoped(
           controlStoreSchemaStatements().pipe(
             Effect.as(false),
-            Effect.catchTag("RenameShapedControlStoreDiff", () =>
-              Effect.as(prepareStoreForRenameBackup(), true),
-            ),
+            Effect.catchTag("ControlStoreRenameDiff", () => Effect.as(prepareStoreForRenameBackup(), true)),
             Effect.provide(controlStoreClientLayer(storePath, options)),
           ),
         ).pipe(

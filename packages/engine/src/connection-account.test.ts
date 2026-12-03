@@ -1,4 +1,4 @@
-import { Connection, connectionIdOf, defaultControlStore } from "@cogwork/contracts";
+import { Connection, connectionIdOf, ConnectionSource, defaultControlStore } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -27,7 +27,7 @@ describe("Connection verification", () => {
       const outcome = yield* Effect.flip(
         connections.establish({
           system: "github",
-          source: { _tag: "ApiKey", key: Redacted.make("Hello") },
+          source: ConnectionSource.cases.ApiKey.make({ key: Redacted.make("Hello") }),
         }),
       );
 
@@ -85,7 +85,7 @@ describe("Connection verification", () => {
       const connections = yield* ConnectionStore;
       const connection = yield* connections.establish({
         system: "github",
-        source: { _tag: "GitHubCli" },
+        source: ConnectionSource.cases.GitHubCli.make({}),
       });
 
       assert.strictEqual(connection.id, connectionIdOf("github", "octocat"));
@@ -133,7 +133,7 @@ describe("Connection verification", () => {
     Effect.gen(function* () {
       const connections = yield* ConnectionStore;
       const connection = yield* connections.establish(
-        { system: "github", source: { _tag: "GitHubCli" } },
+        { system: "github", source: ConnectionSource.cases.GitHubCli.make({}) },
         "OctoCat",
       );
 
@@ -165,7 +165,10 @@ describe("Connection verification", () => {
     Effect.gen(function* () {
       const connections = yield* ConnectionStore;
       const failure = yield* Effect.flip(
-        connections.establish({ system: "github", source: { _tag: "GitHubCli" } }, "fixed-account"),
+        connections.establish(
+          { system: "github", source: ConnectionSource.cases.GitHubCli.make({}) },
+          "fixed-account",
+        ),
       );
 
       assert.include(failure.message, 'Connection is established for "fixed-account"');

@@ -96,6 +96,7 @@ const admission = (
 
 const coordinationLayer = Layer.succeed(Coordination, {
   fold,
+  stackedOnIn: () => Effect.die("unused"),
   read: () =>
     Effect.succeed(
       fold(

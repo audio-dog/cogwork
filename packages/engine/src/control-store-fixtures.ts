@@ -44,7 +44,7 @@ export const poke = (storePath: string, statements: string) =>
 export const pokeConvergedStore = (storePath: string, statements: string) =>
   withStore(storePath, () => poke(storePath, statements));
 
-export const pokeRenameShapedStore = (storePath: string) =>
+export const pokeRenameDiffIntoStore = (storePath: string) =>
   pokeConvergedStore(
     storePath,
     `ALTER TABLE workspaces RENAME COLUMN source_control TO source_control_old;

@@ -1,12 +1,12 @@
 import {
   Connection as ConnectionSchema,
   type ContributionSettingCell,
-  type ContributionSettingRow,
   ContributionSettingRow as ContributionSettingRowSchema,
   ContributionSettingScope,
   type ContributionSettingValue,
   ControlStoreFailure,
   type DaemonLimits,
+  DefaultSettingLevel,
   DaemonLimits as DaemonLimitsSchema,
   HarnessEnablement,
   type HarnessName,
@@ -17,7 +17,11 @@ import {
   OperationSettingScope,
   type PluginInstall,
   PluginInstall as PluginInstallSchema,
+  PrivateWorkspaceOverlayScope,
+  RuntimeHostScope,
+  SettingsProfileScope,
   StaleControlStoreWrite,
+  WorkspaceId,
 } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
@@ -25,10 +29,10 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
-export const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
+export const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
 
-export const storeFailure = (operation: string) => (error: unknown) =>
-  ControlStoreFailure.make({ operation, message: messageOf(error), retryable: true });
+export const storeFailure = (operation: string) => (cause: unknown) =>
+  ControlStoreFailure.make({ operation, message: messageOf(cause), retryable: true });
 
 const decodeDaemonLimits = Schema.decodeUnknownEffect(DaemonLimitsSchema);
 const decodeConnection = Schema.decodeUnknownEffect(ConnectionSchema);
@@ -40,8 +44,8 @@ const decodeJson = Schema.decodeUnknownEffect(JsonValue);
 const encodeJson = Schema.encodeUnknownEffect(JsonValue);
 const isStaleControlStoreWrite = Schema.is(StaleControlStoreWrite);
 
-export const setDaemonLimitFailure = (error: unknown) =>
-  isStaleControlStoreWrite(error) ? error : storeFailure("set daemon limit")(error);
+export const setDaemonLimitFailure = (cause: unknown) =>
+  isStaleControlStoreWrite(cause) ? cause : storeFailure("set daemon limit")(cause);
 
 const StoredOperationSettingRow = Schema.Struct({
   setting: Schema.String,
@@ -58,6 +62,26 @@ const StoredContributionSettingRow = Schema.Struct({
   enabled: Schema.Literals([0, 1]),
 });
 type StoredContributionSettingRow = typeof StoredContributionSettingRow.Type;
+
+const StoredSettingsProfileScope = Schema.Struct({ scope: Schema.Literal("settings-profile") });
+const StoredRuntimeHostScope = Schema.Struct({ scope: Schema.Literal("runtime-host") });
+const StoredPrivateWorkspaceOverlayScope = Schema.Struct({
+  scope: Schema.Literal("private-workspace-overlay"),
+  workspace: WorkspaceId,
+});
+
+const StoredOperationSettingScope = Schema.Union([
+  StoredSettingsProfileScope,
+  StoredRuntimeHostScope,
+  StoredPrivateWorkspaceOverlayScope,
+]).pipe(Schema.toTaggedUnion("scope"));
+const decodeStoredOperationSettingScope = Schema.decodeUnknownEffect(StoredOperationSettingScope);
+
+const StoredContributionSettingScope = Schema.Union([
+  StoredSettingsProfileScope,
+  StoredPrivateWorkspaceOverlayScope,
+]).pipe(Schema.toTaggedUnion("scope"));
+const decodeStoredContributionSettingScope = Schema.decodeUnknownEffect(StoredContributionSettingScope);
 
 const decodeStoredContributionSettingRows = Schema.decodeUnknownEffect(
   Schema.Array(StoredContributionSettingRow),
@@ -96,16 +120,21 @@ const StoredPluginInstall = Schema.Struct({
 type StoredPluginInstall = typeof StoredPluginInstall.Type;
 const decodeStoredPluginInstalls = Schema.decodeUnknownEffect(Schema.Array(StoredPluginInstall));
 
-const contributionScopeOf = (row: StoredContributionSettingRow) =>
-  row.scope === "settings-profile"
-    ? ({ _tag: "SettingsProfile" } satisfies { readonly _tag: "SettingsProfile" })
-    : ({
-        _tag: "PrivateWorkspaceOverlay",
-        workspace: row.workspace,
-      } satisfies {
-        readonly _tag: "PrivateWorkspaceOverlay";
-        readonly workspace: string | null;
-      });
+const contributionScopeOf = StoredContributionSettingScope.match({
+  "settings-profile": () => SettingsProfileScope.make({}),
+  "private-workspace-overlay": ({ workspace }) => PrivateWorkspaceOverlayScope.make({ workspace }),
+});
+
+const decodeStoredContributionSettingRow = Effect.fn("ControlStore.decodeStoredContributionSettingRow")(
+  function* (row: StoredContributionSettingRow) {
+    const scope = yield* decodeStoredContributionSettingScope(row);
+    return yield* decodeContributionSettingRow({
+      contribution: { id: row.contribution, kind: "mcp-server" },
+      scope: contributionScopeOf(scope),
+      enabled: row.enabled === 1,
+    });
+  },
+);
 
 const readContributionSettings = (sql: SqlClient.SqlClient) =>
   Effect.gen(function* () {
@@ -115,16 +144,7 @@ const readContributionSettings = (sql: SqlClient.SqlClient) =>
       ORDER BY contribution, scope, workspace
     `;
     const rows = yield* decodeStoredContributionSettingRows(stored);
-    return yield* Effect.forEach(
-      rows,
-      (row) =>
-        decodeContributionSettingRow({
-          contribution: { id: row.contribution, kind: "mcp-server" },
-          scope: contributionScopeOf(row),
-          enabled: row.enabled === 1,
-        }),
-      { concurrency: 1 },
-    );
+    return yield* Effect.forEach(rows, decodeStoredContributionSettingRow, { concurrency: 1 });
   });
 
 const StoredConnection = Schema.Struct({
@@ -146,11 +166,11 @@ const readConnections = Effect.fn("ControlStore.readConnections")(function* (sql
   return yield* Effect.forEach(rows, (row) => decodeConnection(row), { concurrency: 1 });
 });
 
-const scopeOf = (row: StoredOperationSettingRow) => {
-  if (row.scope === "settings-profile") return { _tag: "SettingsProfile" };
-  if (row.scope === "runtime-host") return { _tag: "RuntimeHost" };
-  return { _tag: "PrivateWorkspaceOverlay", workspace: row.workspace };
-};
+const operationScopeOf = StoredOperationSettingScope.match({
+  "settings-profile": () => SettingsProfileScope.make({}),
+  "runtime-host": () => RuntimeHostScope.make({}),
+  "private-workspace-overlay": ({ workspace }) => PrivateWorkspaceOverlayScope.make({ workspace }),
+});
 
 const decodeStoredOperationSettingRow = Effect.fn("ControlStore.decodeStoredOperationSettingRow")(function* (
   row: StoredOperationSettingRow,
@@ -162,10 +182,11 @@ const decodeStoredOperationSettingRow = Effect.fn("ControlStore.decodeStoredOper
     return Option.none();
   }
   const value = yield* decodeJson(row.value);
+  const scope = yield* decodeStoredOperationSettingScope(row);
   const decoded = yield* decodeOperationSettingRow({
     setting: row.setting,
-    level: { _tag: "Default" },
-    scope: scopeOf(row),
+    level: DefaultSettingLevel.make({}),
+    scope: operationScopeOf(scope),
     value,
   });
   return Option.some(decoded);
@@ -327,16 +348,14 @@ export const clearOperationSetting = Effect.fn("ControlStore.clearOperationSetti
   `;
 });
 
-const retainedContributionIds = (settings: ReadonlyArray<ContributionSettingRow>, prefix: string) =>
-  settings
-    .filter((setting) => setting.contribution.id.startsWith(prefix))
-    .map((setting) => setting.contribution.id);
-
 export const deleteDroppedContributionSettings = Effect.fn("ControlStore.deleteDroppedContributionSettings")(
   function* (sql: SqlClient.SqlClient, pluginId: string, contributionIds: ReadonlyArray<string>) {
     const current = yield* readContributionSettings(sql);
     const retained = new Set(contributionIds);
-    const dropped = retainedContributionIds(current, `plugin:${pluginId}/`).filter((id) => !retained.has(id));
+    const prefix = `plugin:${pluginId}/`;
+    const dropped = current.flatMap(({ contribution: { id } }) =>
+      id.startsWith(prefix) && !retained.has(id) ? [id] : [],
+    );
     yield* Effect.forEach(
       dropped,
       (id) => sql`DELETE FROM contribution_settings WHERE contribution = ${id}`,

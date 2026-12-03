@@ -4,6 +4,7 @@ import {
   type ConnectionId,
   type ConnectionLoginResult,
   type ConnectionMutationResult,
+  ConnectionSource,
   Principal,
   type PrincipalId,
   pluginRequiringConnection,
@@ -26,11 +27,11 @@ import type { RegistryState } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
 import { SlackLogin } from "./slack-login";
 
-const connectionFailure = (operation: string, connectionId: ConnectionId | null, error: unknown) =>
+const connectionFailure = (operation: string, connectionId: ConnectionId | null, cause: unknown) =>
   new ConnectionFailure({
     operation,
     connectionId,
-    message: error instanceof Error ? error.message : String(error),
+    message: cause instanceof Error ? cause.message : String(cause),
   });
 
 const isConnectionFailure = Schema.is(ConnectionFailure);
@@ -191,18 +192,18 @@ export const loginGranola = Effect.fn("Daemon.LoginGranola")(function* (payload:
   const establishment = {
     system: "granola",
     account: payload.account,
-    source: { _tag: "Stored" },
+    source: ConnectionSource.cases.Stored.make({}),
   } as const;
   const connect = current ? reconnectConnection({ establishment }) : establishConnection({ establishment });
   return yield* withStoredCredential(credential, connect).pipe(
-    Effect.mapError((error) =>
-      error._tag === "CredentialError"
-        ? new ConnectionFailure({
-            operation: "login Granola",
-            connectionId: current?.id ?? null,
-            message: error.message,
-          })
-        : error,
+    Effect.catchTag("CredentialError", (error) =>
+      Effect.fail(
+        new ConnectionFailure({
+          operation: "login Granola",
+          connectionId: current?.id ?? null,
+          message: error.message,
+        }),
+      ),
     ),
   );
 });
@@ -244,18 +245,18 @@ const connectBrowserGrant = Effect.fn("Daemon.connectBrowserGrant")(function* (
   const establishment = {
     system,
     account: credential.organization,
-    source: { _tag: "Stored" },
+    source: ConnectionSource.cases.Stored.make({}),
   } as const;
   const connect = existing ? reconnectConnection({ establishment }) : establishConnection({ establishment });
   return yield* withStoredCredential(credential, connect).pipe(
-    Effect.mapError((error) =>
-      error._tag === "CredentialError"
-        ? new ConnectionFailure({
-            operation,
-            connectionId: existing?.id ?? null,
-            message: error.message,
-          })
-        : error,
+    Effect.catchTag("CredentialError", (error) =>
+      Effect.fail(
+        new ConnectionFailure({
+          operation,
+          connectionId: existing?.id ?? null,
+          message: error.message,
+        }),
+      ),
     ),
   );
 });

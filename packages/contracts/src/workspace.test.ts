@@ -1,11 +1,20 @@
 import { assert, describe, it } from "@effect/vitest";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 
 import { WorkspaceState } from "./daemon-event";
 import { assertRejected } from "./schema-rejection-fixtures";
-import { IssueTrackerConfig, linearTeams, SourceControlConfig, WorkspaceUpdate } from "./workspace";
+import {
+  IssueTrackerConfig,
+  linearTeams,
+  SourceControlConfig,
+  WorkspaceUpdate,
+  type WorkspaceUpdateInput,
+} from "./workspace";
+
+const WorkspaceStateInput = Data.taggedEnum<typeof WorkspaceState.Encoded>();
 
 const tracker = (over: Partial<typeof IssueTrackerConfig.Encoded>) =>
   Schema.decodeEffect(IssueTrackerConfig)({ type: "linear", ...over });
@@ -98,12 +107,12 @@ describe("GitHub priority source", () => {
 
 describe("assignee allowlist identities", () => {
   const linearUserId = "5f8c1a2e-3b4d-4e6f-8a9b-0c1d2e3f4a5b";
-  const update = (type: string, assigneeAllowlist: ReadonlyArray<string>) => ({
+  const update = (type: string, assigneeAllowlist: ReadonlyArray<string>): WorkspaceUpdateInput => ({
     displayName: "cogwork",
     issueTracker: { type, connectionId: `${type}/acme`, assigneeAllowlist },
   });
-  const refusal = (input: unknown) => {
-    const exit = Schema.decodeUnknownExit(WorkspaceUpdate)(input);
+  const refusal = (input: WorkspaceUpdateInput) => {
+    const exit = Schema.decodeExit(WorkspaceUpdate)(input);
     return Exit.isFailure(exit) ? String(exit.cause) : null;
   };
 
@@ -120,19 +129,20 @@ describe("assignee allowlist identities", () => {
 
   it.effect("still publishes a stored workspace whose allowlist holds a username", () =>
     Effect.gen(function* () {
-      const state = yield* Schema.decodeEffect(WorkspaceState)({
-        _tag: "Registered",
-        id: "cogwork",
-        displayName: "cogwork",
-        checkoutPath: "/repos/cogwork",
-        issueTracker: "linear",
-        record: {
-          ...update("linear", ["taylor.steele"]),
+      const state = yield* Schema.decodeEffect(WorkspaceState)(
+        WorkspaceStateInput.Registered({
+          id: "cogwork",
+          displayName: "cogwork",
           checkoutPath: "/repos/cogwork",
-          linearHistory: false,
-        },
-        contributions: [],
-      });
+          issueTracker: "linear",
+          record: {
+            ...update("linear", ["taylor.steele"]),
+            checkoutPath: "/repos/cogwork",
+            linearHistory: false,
+          },
+          contributions: [],
+        }),
+      );
 
       assert.deepStrictEqual(
         WorkspaceState.guards.Registered(state) ? state.record.issueTracker.assigneeAllowlist : null,

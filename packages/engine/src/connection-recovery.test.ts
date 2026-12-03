@@ -1,4 +1,10 @@
-import { Connection, ControlStoreFailure, connectionIdOf, defaultControlStore } from "@cogwork/contracts";
+import {
+  Connection,
+  ConnectionSource,
+  ControlStoreFailure,
+  connectionIdOf,
+  defaultControlStore,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -58,7 +64,10 @@ describe("Connection verification", () => {
       const connections = yield* ConnectionStore;
       const id = connectionIdOf("github", "octocat");
       const failure = yield* Effect.flip(
-        connections.establish({ system: "github", source: { _tag: "GitHubCli" } }, "octocat"),
+        connections.establish(
+          { system: "github", source: ConnectionSource.cases.GitHubCli.make({}) },
+          "octocat",
+        ),
       );
 
       assert.strictEqual(failure._tag, "ConnectionFailure");
@@ -129,7 +138,7 @@ describe("Connection verification", () => {
       const gate = yield* CredentialConfigurationGate;
       const id = connectionIdOf("github", "octocat");
       const establishing = yield* connections
-        .establish({ system: "github", source: { _tag: "GitHubCli" } })
+        .establish({ system: "github", source: ConnectionSource.cases.GitHubCli.make({}) })
         .pipe(Effect.forkChild({ startImmediately: true }));
 
       yield* Deferred.await(gate.started);

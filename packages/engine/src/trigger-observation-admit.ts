@@ -26,6 +26,7 @@ import {
   isConditionState,
   ownsEntry,
   Recheck,
+  type SourceFailure,
   type TriggerEvent,
   type TriggerSource,
   type TriggerSubscription,
@@ -44,6 +45,11 @@ const planRejectionOf = (event: TriggerEvent) =>
         { disableChecks: true },
       )
     : null;
+
+const matchesAfterFailedRecheck = (error: SourceFailure) =>
+  Effect.logWarning("Trigger recheck failed; the item counts as matching", { error }).pipe(
+    Effect.map(() => Recheck.Matches()),
+  );
 
 const samePlanRejection = (left: ParkReason | undefined, right: ParkReason | null) =>
   Predicate.isTagged(left, "PlanRejected") &&
@@ -187,13 +193,7 @@ export const make = (
       if (published === undefined) return Recheck.Matches();
       return yield* source
         .recheck(admission.event, published)
-        .pipe(
-          Effect.catchTag("SourceFailure", (error) =>
-            Effect.logWarning("Trigger recheck failed; the item counts as matching", { error }).pipe(
-              Effect.map(() => Recheck.Matches()),
-            ),
-          ),
-        );
+        .pipe(Effect.catchTag("SourceFailure", matchesAfterFailedRecheck));
     });
 
     return { admit, recheck, publishedSubscriptions };

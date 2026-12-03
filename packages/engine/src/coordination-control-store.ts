@@ -4,12 +4,16 @@ import {
   type Cause,
   Claim,
   HandbackRecord,
+  isTrackerItem,
   keyOf,
   ParkReason,
   ParkRecord,
+  refOfKey,
   type SourceRevision,
+  StackedOn,
   TrimmedNonEmptyString,
   type WorkItemRef,
+  type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
@@ -26,6 +30,7 @@ import {
   CoordinationError,
   type CoordinationLedger,
   coordinationFromAuthority,
+  type StackedOnRecord,
 } from "./coordination";
 
 const StoredClaimEvent = Schema.Struct({
@@ -74,6 +79,16 @@ const StoredProcessedRevisions = Schema.Array(
   Schema.Struct({ workflow: Schema.String, revision: TrimmedNonEmptyString }),
 );
 const ParkReasonJson = Schema.fromJsonString(ParkReason);
+const StoredStackedOn = Schema.Struct({ workItem: Schema.String, stackedOn: StackedOn });
+
+const stackedOnRecordIn =
+  (workspace: WorkspaceId) =>
+  ({ workItem, stackedOn }: typeof StoredStackedOn.Type) =>
+    Option.fromNullOr(refOfKey(workItem)).pipe(
+      Option.filter(isTrackerItem),
+      Option.filter((item) => item.workspace === workspace),
+      Option.map((item): StackedOnRecord => ({ item, stackedOn })),
+    );
 
 const storedParkInput = (row: typeof StoredPark.Type, reason: ParkReason) =>
   row.workflow === null && row.operation === null
@@ -267,15 +282,40 @@ const makeControlStoreAuthority = () =>
       });
     });
 
+    const readStackedOn = Effect.fn("ControlStoreCoordination.readStackedOn")(function* (workItem: string) {
+      const [unknown] = yield* sql`
+      SELECT pull_request AS pullRequest, head_branch AS headBranch, stack
+      FROM coordination_stacked_on
+      WHERE work_item = ${workItem}
+    `;
+      if (unknown === undefined) return Option.none<StackedOn>();
+      return yield* decoded("Stacked on", Schema.decodeUnknownResult(StackedOn)(unknown));
+    });
+
+    const stackedOnIn = Effect.fn("ControlStoreCoordination.stackedOnIn")(function* (workspace: WorkspaceId) {
+      const rows = yield* sql`
+      SELECT work_item AS workItem, pull_request AS pullRequest, head_branch AS headBranch, stack
+      FROM coordination_stacked_on
+    `;
+      const records = yield* decodedRows(rows, (row) =>
+        decoded(
+          "Stacked on row",
+          Schema.decodeUnknownResult(StoredStackedOn)({ workItem: row.workItem, stackedOn: row }),
+        ),
+      );
+      return Arr.getSomes(records.map(stackedOnRecordIn(workspace)));
+    });
+
     const read = Effect.fn("ControlStoreCoordination.read")(function* (ref: WorkItemRef) {
       const workItem = keyOf(ref);
-      const [claims, attempts, handbacks, parks, revision] = yield* Effect.all(
+      const [claims, attempts, handbacks, parks, revision, stackedOn] = yield* Effect.all(
         [
           claimEvents(workItem),
           readAttempts(workItem),
           readHandbacks(workItem),
           readParks(workItem),
           readRevision(workItem),
+          readStackedOn(workItem),
         ],
         { concurrency: 1 },
       );
@@ -291,10 +331,15 @@ const makeControlStoreAuthority = () =>
         handbacks,
         parks,
         revision: Option.getOrNull(revision),
+        stackedOn: Option.getOrNull(stackedOn),
       } satisfies CoordinationLedger;
     });
 
-    const claim = Effect.fn("ControlStoreCoordination.claim")(function* (ref: WorkItemRef, record: Claim) {
+    const claim = Effect.fn("ControlStoreCoordination.claim")(function* (
+      ref: WorkItemRef,
+      record: Claim,
+      stackedOn?: StackedOn,
+    ) {
       const workItem = keyOf(ref);
       yield* ensureItem(workItem);
       if ((yield* activeClaim(workItem)) !== null) {
@@ -309,6 +354,12 @@ const makeControlStoreAuthority = () =>
         ${record.operation.workflow}, ${record.operation.operation}, ${record.lineage.root},
         ${record.lineage.parent}, ${record.lineage.hop}
       )
+    `;
+      if (stackedOn === undefined) return;
+      yield* sql`
+      INSERT INTO coordination_stacked_on (work_item, pull_request, head_branch, stack)
+      VALUES (${workItem}, ${stackedOn.pullRequest}, ${stackedOn.headBranch}, ${stackedOn.stack})
+      ON CONFLICT (work_item) DO NOTHING
     `;
     });
 
@@ -397,7 +448,9 @@ const makeControlStoreAuthority = () =>
 
     return {
       read: (ref: WorkItemRef) => safeRead(read(ref)),
-      claim: (ref: WorkItemRef, record: Claim) => write(claim(ref, record)),
+      stackedOnIn: (workspace: WorkspaceId) => safeRead(stackedOnIn(workspace)),
+      claim: (ref: WorkItemRef, record: Claim, stackedOn?: StackedOn) =>
+        write(sql.withTransaction(claim(ref, record, stackedOn))),
       release: (ref: WorkItemRef, record: Claim) => write(release(ref, record)),
       recordAttempt: (ref: WorkItemRef, record: AttemptRecord) => write(recordAttempt(ref, record)),
       park: (ref: WorkItemRef, record: ParkRecord) => write(park(ref, record)),
