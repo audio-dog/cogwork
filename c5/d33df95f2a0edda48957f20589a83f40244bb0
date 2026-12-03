@@ -1,0 +1,41 @@
+packages/engine/src/run-access.test.ts
+  s_bf4575a149ae7f::t_146c0e7f567be2 85-105
+packages/engine/src/workflow-templates-access.test.ts
+  s_bf4575a149ae7f::t_e4e27906df576b 6,31,121-137,141
+packages/engine/src/stacked-command-rules.ts
+  s_65ad7c7e000a45::t_d48d0827244d4c 15-21,38-40
+packages/engine/src/tools/policy.ts
+  s_8eee4026bb28a7::t_535af602ad1540 49-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c5d33df95f2a0edda48957f20589a83f40244bb0",
+  "prompts": {},
+  "sessions": {
+    "s_65ad7c7e000a45": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6fd8f439-291f-41ff-b20b-665d2b4a5ecb",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8eee4026bb28a7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ad1edb48e28896ce4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_bf4575a149ae7f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2aa16b0a-1336-4fd3-92e0-f3f82f58adec",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
