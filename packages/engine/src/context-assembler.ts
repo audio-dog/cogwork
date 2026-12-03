@@ -87,7 +87,7 @@ const isSafePathSegment = (segment: string) =>
 const sharedResourceBundles = new Map<string, ReadonlyArray<string>>([
   ["follow-up-agent", ["test-value"]],
   ["implement-agent", ["test-value"]],
-  ["stacked-implement-agent", ["test-value"]],
+  ["stacked-implement-agent", ["test-value", "stack-rules"]],
 ]);
 
 const workflowInstructionFraming = [
