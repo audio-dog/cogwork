@@ -1,0 +1,109 @@
+configs/lint/areas/c-04.ts
+  s_1a408a387dad52::t_ecf03ba098a449 11-32
+configs/lint/areas/d-04.ts
+  s_1a408a387dad52::t_b62b6e59e40f74 9-30
+packages/engine/src/daemon-engine.ts
+  s_f76802289b19b6::t_4f77fb105b6bb7 34,220
+packages/engine/src/granola-http.ts
+  s_f76802289b19b6::t_46857afc34d2e6 89
+packages/engine/src/granola-source-adapters.ts
+  s_6f27008cdf6afe::t_8de9df05c15365 5,9,14,158,186-220,292-298,301,388,392-393,401-403,409,413-418,421
+packages/engine/src/granola-source-fixtures.ts
+  s_30ef6eea6f559c::t_b6abc5b6fc290d 3,5,16,26,81,87,90,102,127,183
+packages/engine/src/hosted-plugin-install.test.ts
+  s_f76802289b19b6::t_2d5b59fd7d9468 4,13,87,129-131
+packages/engine/src/plugin-fixtures.ts
+  s_30ef6eea6f559c::t_719908183c322b 1,51,63,72-73,92-94
+packages/engine/src/plugin-manifest.ts
+  s_3bb6b0f876ad4d::t_1dfd53499f63e4 9,14,65,69-70,72,103,118
+packages/engine/src/provider-runner.test.ts
+  s_f76802289b19b6::t_42f3d58814ba39 37-43
+packages/engine/src/registry-errors.ts
+  s_f76802289b19b6::t_4b829e713662aa 14,16-17,21-24
+packages/engine/src/registry-loading.ts
+  s_f76802289b19b6::t_26609305835f59 11,106-111,116,119-127,184,191,232-235
+packages/engine/src/registry-lookup.ts
+  s_6f27008cdf6afe::t_4f431af5b99ef9 11,13-14
+packages/engine/src/registry-rows.ts
+  s_371fd738776af9::t_97ce460ec4fbc8 13,286
+packages/engine/src/resource-references.test.ts
+  s_371fd738776af9::t_472d04c5179ac4 25-27
+packages/engine/src/resource-references.ts
+  s_371fd738776af9::t_9e23edd6cdb8ed 31-32
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_6f27008cdf6afe::t_82c78136227ca1 3,24,35,47,62-64,66-69,94,99,121,155,161,244,347,420,428
+packages/engine/src/workflow-action-plan-pull-requests.test.ts
+  s_6f27008cdf6afe::t_92cc4620ed868c 81-88,91
+packages/engine/src/workflow-catalog.test.ts
+  s_371fd738776af9::t_81603f874ae276 1,28-29
+packages/engine/src/workflow-fixtures.ts
+  s_371fd738776af9::t_2bdeb7134b9385 11,118
+packages/engine/src/workflow-lifecycle.test.ts
+  s_f76802289b19b6::t_33e89925232105 2,19,74-75,78,102,105,128,131-132,158,168-170,174,178,228
+packages/engine/src/workflow-run-access.ts
+  s_371fd738776af9::t_2d0553585ec671 1,18
+packages/engine/src/workflow-run-cancel.test.ts
+  s_371fd738776af9::t_c4338e7d854bfa 1,58,89
+packages/engine/src/workflow-run-checkout.test.ts
+  s_f76802289b19b6::t_0b867cc97307ee 5,192-193
+packages/engine/src/workflow-run-fan-out.test.ts
+  s_6f27008cdf6afe::t_e95e57804ed143 34,78
+packages/engine/src/workflow-templates.test.ts
+  s_f76802289b19b6::t_38933164a466eb 1,333-336
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "94623aae7365ffc97ce815776a90555caf0066a8",
+  "prompts": {},
+  "sessions": {
+    "s_1a408a387dad52": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "036dd207-1e9e-496e-ac66-aa2c46dfb4d5",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_30ef6eea6f559c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "639ef2ff-d514-40d7-845b-935176ae18ec",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_371fd738776af9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aed0ecd587d7e361b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3bb6b0f876ad4d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aafd24d9fb770758c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6f27008cdf6afe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "754fedc2-5352-49cc-b549-f8f6f18b61af",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f76802289b19b6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d436f5b1-03f9-4680-b8e2-f8ae63b11489",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
