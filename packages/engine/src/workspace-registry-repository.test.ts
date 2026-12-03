@@ -6,6 +6,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
@@ -67,7 +68,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
         }),
       );
 
-      if (github._tag === "Failed" || linear._tag === "Failed") {
+      if (Predicate.isTagged(github, "Failed") || Predicate.isTagged(linear, "Failed")) {
         return assert.fail("expected registrations to succeed");
       }
       assert.strictEqual(github.workspace.repository, "colonylabs/cogwork");
@@ -83,7 +84,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       );
 
       const rebound = yield* management.rebind(github.workspace.config.id, reboundCheckout);
-      if (rebound._tag === "Failed") return assert.fail("expected re-bind to succeed");
+      if (Predicate.isTagged(rebound, "Failed")) return assert.fail("expected re-bind to succeed");
       assert.strictEqual(rebound.workspace.repository, "colonylabs/rebound");
 
       const stored = yield* Effect.flatMap(
@@ -123,7 +124,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const management = Context.get(context, WorkspaceManagement);
       const change = yield* management.register(githubRegistration(name, checkoutPath));
 
-      if (change._tag === "Failed") return assert.fail("expected registration to succeed");
+      if (Predicate.isTagged(change, "Failed")) return assert.fail("expected registration to succeed");
       assert.strictEqual(change.workspace.repository, repository);
     }).pipe(Effect.provide(RemoteUrls.layer)),
   );
@@ -141,7 +142,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const management = Context.get(context, WorkspaceManagement);
       const registry = Context.get(context, WorkspaceRegistry);
       const change = yield* management.register(githubRegistration("refresh", checkoutPath));
-      if (change._tag === "Failed") return assert.fail("expected registration to succeed");
+      if (Predicate.isTagged(change, "Failed")) return assert.fail("expected registration to succeed");
 
       yield* Ref.set(remotes, new Map([[`${checkoutPath}:origin`, "git@gitlab.com:acme/repo.git"]]));
       const state = yield* registry.refresh;
@@ -165,7 +166,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const initialContext = yield* Layer.build(layerAt(storePath).pipe(Layer.provide(remoteUrlsGitLayer)));
       const management = Context.get(initialContext, WorkspaceManagement);
       const change = yield* management.register(githubRegistration("restart", checkoutPath));
-      if (change._tag === "Failed") return assert.fail("expected registration to succeed");
+      if (Predicate.isTagged(change, "Failed")) return assert.fail("expected registration to succeed");
 
       yield* Ref.set(remotes, new Map([[`${checkoutPath}:origin`, "git@gitlab.com:acme/repo.git"]]));
       const restartedContext = yield* Layer.build(layerAt(storePath).pipe(Layer.provide(remoteUrlsGitLayer)));
@@ -209,7 +210,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const initialContext = yield* Layer.build(layerAt(storePath).pipe(Layer.provide(remoteUrlsGitLayer)));
       const management = Context.get(initialContext, WorkspaceManagement);
       const registered = yield* management.register(githubRegistration("failed re-bind", firstCheckout));
-      if (registered._tag === "Failed") return assert.fail("expected registration to succeed");
+      if (Predicate.isTagged(registered, "Failed")) return assert.fail("expected registration to succeed");
       yield* Effect.flatMap(
         SqlClient.SqlClient,
         (sql) => sql`UPDATE workspaces
@@ -218,7 +219,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
 
       const rebound = yield* management.rebind(registered.workspace.config.id, secondCheckout);
-      if (rebound._tag !== "Failed") return assert.fail("expected re-bind to fail");
+      if (!Predicate.isTagged(rebound, "Failed")) return assert.fail("expected re-bind to fail");
       assert.strictEqual(rebound.failure.repository, "acme/new");
 
       yield* Ref.set(remotes, new Map([[`${secondCheckout}:origin`, "git@gitlab.com:acme/new.git"]]));
@@ -244,7 +245,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const initialContext = yield* Layer.build(layerAt(storePath).pipe(Layer.provide(remoteUrlsGitLayer)));
       const management = Context.get(initialContext, WorkspaceManagement);
       const change = yield* management.register(githubRegistration("upgrade", checkoutPath));
-      if (change._tag === "Failed") return assert.fail("expected registration to succeed");
+      if (Predicate.isTagged(change, "Failed")) return assert.fail("expected registration to succeed");
 
       const legacyIssueTracker = yield* encodeJson({
         type: "github",
@@ -297,7 +298,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
 
       const change = yield* management.register(githubRegistration("unsupported", checkoutPath));
 
-      if (change._tag === "Registered") return assert.fail("expected registration to fail");
+      if (Predicate.isTagged(change, "Registered")) return assert.fail("expected registration to fail");
       assert.include(change.failure.message, 'Remote "origin"');
       assert.include(change.failure.message, "not a supported GitHub SSH or HTTPS remote");
     }),
@@ -339,7 +340,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       assert.isTrue(
         changes.every(
           (change) =>
-            change._tag === "Failed" &&
+            Predicate.isTagged(change, "Failed") &&
             change.failure.message.includes("not a supported GitHub SSH or HTTPS remote"),
         ),
       );
@@ -367,7 +368,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
 
       const change = yield* management.register(githubRegistration("missing", checkoutPath));
 
-      if (change._tag === "Registered") return assert.fail("expected registration to fail");
+      if (Predicate.isTagged(change, "Registered")) return assert.fail("expected registration to fail");
       assert.include(change.failure.message, 'Cannot read GitHub repository from remote "origin"');
       assert.include(change.failure.message, "No such remote 'origin'");
     }),

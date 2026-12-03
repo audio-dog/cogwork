@@ -6,6 +6,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import * as Predicate from "effect/Predicate";
 
 import { findWorkspace } from "./registry-lookup";
 import { WorkspaceManagement } from "./registry-management";
@@ -34,7 +35,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const liveRegistry = Context.get(registryContext, WorkspaceRegistry);
       const firstChange = yield* management.register(githubRegistration("first", firstCheckout));
       const secondChange = yield* management.register(githubRegistration("second", secondCheckout));
-      if (firstChange._tag === "Failed" || secondChange._tag === "Failed") {
+      if (Predicate.isTagged(firstChange, "Failed") || Predicate.isTagged(secondChange, "Failed")) {
         return assert.fail("expected valid Workspace inputs to register");
       }
       const privateSkill = path.join(
@@ -80,7 +81,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const registryContext = yield* Layer.build(registryLayerAt(storePath, userAgentsDir));
       const management = Context.get(registryContext, WorkspaceManagement);
       const change = yield* management.register(githubRegistration("user-tree", checkoutPath));
-      if (change._tag === "Failed") return assert.fail("expected registration to succeed");
+      if (Predicate.isTagged(change, "Failed")) return assert.fail("expected registration to succeed");
 
       assert.deepStrictEqual(
         change.workspace.contributions.map((entry) => entry.id),

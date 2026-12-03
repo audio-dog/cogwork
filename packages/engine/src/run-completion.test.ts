@@ -1,9 +1,11 @@
 import {
   LineageId,
+  ParkReason,
   RunId,
   WorkflowNodeId,
   type WorkflowOperationElement,
   WorkItemKey,
+  WorkItemRef,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -17,7 +19,7 @@ import {
   RunCompletionRoute,
   stuckCompletion,
 } from "./run-completion";
-import type { WorkflowActionPlanExecution } from "./workflow-action-plan";
+import { WorkflowActionPlanExecution } from "./workflow-action-plan";
 import { admission } from "./workflow-run-admissions-fixtures";
 
 const review = WorkflowNodeId.make("review");
@@ -25,35 +27,43 @@ const review = WorkflowNodeId.make("review");
 const cases: ReadonlyArray<readonly [string, WorkflowActionPlanExecution, RunCompletion]> = [
   [
     "Complete without a hand-off",
-    { _tag: "Complete", handOff: null },
+    WorkflowActionPlanExecution.Complete({ handOff: null }),
     { settle: "succeeded", attempt: { outcome: "succeeded" }, route: RunCompletionRoute.Complete() },
   ],
   [
     "Complete with a hand-off",
-    { _tag: "Complete", handOff: review },
+    WorkflowActionPlanExecution.Complete({ handOff: review }),
     {
       settle: "succeeded",
       attempt: { outcome: "succeeded" },
       route: RunCompletionRoute.HandOff({ node: review }),
     },
   ],
-  ["Retry", { _tag: "Retry" }, { settle: "failed", attempt: null, route: RunCompletionRoute.Retry() }],
+  [
+    "Retry",
+    WorkflowActionPlanExecution.Retry(),
+    { settle: "failed", attempt: null, route: RunCompletionRoute.Retry() },
+  ],
   [
     "Replan",
-    { _tag: "Replan" },
+    WorkflowActionPlanExecution.Replan(),
     { settle: "interrupted", attempt: null, route: RunCompletionRoute.Replan() },
   ],
   [
     "AwaitingApproval",
-    { _tag: "AwaitingApproval" },
+    WorkflowActionPlanExecution.AwaitingApproval(),
     { settle: "succeeded", attempt: null, route: RunCompletionRoute.Park() },
   ],
   [
     "HandedToYou",
-    { _tag: "HandedToYou" },
+    WorkflowActionPlanExecution.HandedToYou(),
     { settle: "succeeded", attempt: null, route: RunCompletionRoute.Park() },
   ],
-  ["Parked", { _tag: "Parked" }, { settle: "failed", attempt: null, route: RunCompletionRoute.Park() }],
+  [
+    "Parked",
+    WorkflowActionPlanExecution.Parked(),
+    { settle: "failed", attempt: null, route: RunCompletionRoute.Park() },
+  ],
 ];
 
 describe("actionPlanCompletion", () => {
@@ -98,7 +108,9 @@ describe("failedAttemptCompletion", () => {
       {
         settle: "exhausted",
         attempt: null,
-        route: RunCompletionRoute.Exhaust({ park: { _tag: "Exhausted", reason: "Harness exited" } }),
+        route: RunCompletionRoute.Exhaust({
+          park: ParkReason.cases.Exhausted.make({ reason: "Harness exited" }),
+        }),
       },
     ],
   ];
@@ -116,7 +128,9 @@ describe("stuckCompletion", () => {
     assert.deepStrictEqual(stuckCompletion("Needs a product decision"), {
       settle: "failed",
       attempt: { outcome: "failed", reason: "Needs a product decision" },
-      route: RunCompletionRoute.ParkStuck({ park: { _tag: "Stuck", summary: "Needs a product decision" } }),
+      route: RunCompletionRoute.ParkStuck({
+        park: ParkReason.cases.Stuck.make({ summary: "Needs a product decision" }),
+      }),
     });
   });
 });
@@ -136,8 +150,8 @@ describe("fanOutCompletion", () => {
       assert.deepStrictEqual(
         route.children.map((child) => [child.admission.event.key, child.element.summary]),
         [
-          [{ _tag: "FanOutChild", parent, run, position: 0 }, "first"],
-          [{ _tag: "FanOutChild", parent, run, position: 1 }, "second"],
+          [WorkItemRef.cases.FanOutChild.make({ parent, run, position: 0 }), "first"],
+          [WorkItemRef.cases.FanOutChild.make({ parent, run, position: 1 }), "second"],
         ],
       );
     }),

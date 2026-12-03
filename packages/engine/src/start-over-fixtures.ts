@@ -4,10 +4,9 @@ import {
   RunId,
   WorkflowActionArtifact,
   WorkflowActionOrigin,
-  WorkflowActionPlan,
   WorkflowId,
   WorkItemId,
-  type WorkItemRef,
+  WorkItemRef,
   WorkspaceId,
 } from "@cogwork/contracts";
 import * as Context from "effect/Context";
@@ -16,9 +15,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as SqlClient from "effect/sql/SqlClient";
-import * as Struct from "effect/Struct";
 
-import { makeControlStoreCoordination } from "./coordination-control-store";
 import * as DaemonEventBus from "./daemon-event-bus";
 import { IssueTracker, type IssueTrackerError } from "./issue-tracker";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
@@ -27,28 +24,15 @@ import { RunLedger } from "./run-ledger";
 import { layerMemory as runLedgerLayer, record } from "./run-ledger-fixtures";
 import { emptyService, SourceControlProvider } from "./source-control";
 import { temporaryControlStoreLayer } from "./testing/temporary-control-store";
-import { plan } from "./workflow-action-plan-fixtures";
-import {
-  controlStoreLayer as actionPlanStoreLayer,
-  WorkflowActionPlanStore,
-} from "./workflow-action-plan-store";
+import { controlStoreLayer as actionPlanStoreLayer } from "./workflow-action-plan-store";
 import { memoryLayer as artifactStoreLayer } from "./workflow-artifact-store";
 import { decodeBranchName, recordedManagerLayer, workspaceWith, worktreePath } from "./worktree-fixtures";
 
 export const workspace = WorkspaceId.make("workspace");
-export const issue = { _tag: "Issue", workspace, id: WorkItemId.make("#1") } as const satisfies WorkItemRef;
-export const otherIssue = {
-  _tag: "Issue",
-  workspace,
-  id: WorkItemId.make("#2"),
-} as const satisfies WorkItemRef;
-export const pullRequest = { _tag: "PullRequest", workspace, number: 3 } as const satisfies WorkItemRef;
-export const slackMessage = {
-  _tag: "SlackMessage",
-  team: "T1",
-  channel: "C1",
-  ts: "1.2",
-} as const satisfies WorkItemRef;
+export const issue = WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make("#1") });
+export const otherIssue = WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make("#2") });
+export const pullRequest = WorkItemRef.cases.PullRequest.make({ workspace, number: 3 });
+export const slackMessage = WorkItemRef.cases.SlackMessage.make({ team: "T1", channel: "C1", ts: "1.2" });
 export const operation = { workflow: "workflow", operation: "implement" };
 
 export const coordinationTables = [
@@ -193,28 +177,6 @@ export const startActiveRun = Effect.fn("test.startActiveRun")(function* (
 });
 
 export const lineageOf = (ref: WorkItemRef) => ({ root: LineageId.make(keyOf(ref)), parent: null, hop: 0 });
-
-export const seed = Effect.fn("test.seed")(function* (ref: WorkItemRef) {
-  const sql = yield* SqlClient.SqlClient;
-  const coordination = yield* makeControlStoreCoordination;
-  const plans = yield* WorkflowActionPlanStore;
-  const key = keyOf(ref);
-  const lineage = lineageOf(ref);
-  yield* coordination.observe(ref, "revision-1", { _tag: "Unknown" });
-  const claim = yield* coordination.claim(ref, { operation, lineage });
-  yield* coordination.recordAttempt(ref, { operation, outcome: "failed", lineage });
-  yield* coordination.release(ref, claim);
-  yield* coordination.park(ref, { _tag: "Stuck", summary: "blocked" }, operation);
-  yield* coordination.handBack(ref, { by: "person" });
-  yield* sql`
-    INSERT INTO trigger_admissions (work_item, revision, payload)
-    VALUES (${key}, 'revision-1', '{"subscription":{"workflow":"workflow","trigger":"label"}}')
-  `;
-  yield* plans.create(WorkflowActionPlan.make(Struct.assign(plan([]), { item: key })));
-  yield* (yield* RunLedger).insertRun(
-    runOf(ref, `${key}-run`, { branch: itemBranch, status: "failed", endedAtMillis: 2000 }),
-  );
-});
 
 export const rowCounts = Effect.fn("test.rowCounts")(function* (
   ref: WorkItemRef,

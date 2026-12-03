@@ -23,11 +23,7 @@ export class ToolError extends Schema.TaggedError<ToolError, { readonly brand: u
 export const toolError = (reason: ToolError["reason"], message: string, path: string | null = null) =>
   new ToolError({ reason, message, path });
 
-export const readFailure = (path: string, cause: unknown): ToolError => {
-  const message = String(cause);
-  const reason =
-    typeof cause === "object" && cause !== null && "code" in cause && cause.code === "ENOENT"
-      ? "not-found"
-      : "read-failed";
-  return toolError(reason, message, path);
-};
+const isMissingFile = Schema.is(Schema.Struct({ code: Schema.Literal("ENOENT") }));
+
+export const readFailure = (path: string, cause: unknown): ToolError =>
+  toolError(isMissingFile(cause) ? "not-found" : "read-failed", String(cause), path);

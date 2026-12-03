@@ -1,4 +1,12 @@
-import { keyOf, WorkItemId, type WorkItemRef } from "@cogwork/contracts";
+import {
+  Cause,
+  DaemonEvent,
+  keyOf,
+  ParkReason,
+  WorkflowActionPlan,
+  WorkItemId,
+  type WorkItemRef,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -7,6 +15,7 @@ import * as Fiber from "effect/Fiber";
 import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
 import * as SqlClient from "effect/sql/SqlClient";
+import * as Struct from "effect/Struct";
 import { TestClock } from "effect/testing";
 
 import { makeControlStoreCoordination } from "./coordination-control-store";
@@ -32,7 +41,6 @@ import {
   rowCounts,
   runCountOf,
   runOf,
-  seed,
   seededCoordinationCounts,
   seededCounts,
   slackMessage,
@@ -41,8 +49,32 @@ import {
   testLayer,
   workspace,
 } from "./start-over-fixtures";
+import { plan } from "./workflow-action-plan-fixtures";
+import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorktreeRecorder } from "./worktree-fixtures";
+
+const seed = Effect.fn("test.seed")(function* (ref: WorkItemRef) {
+  const sql = yield* SqlClient.SqlClient;
+  const coordination = yield* makeControlStoreCoordination;
+  const plans = yield* WorkflowActionPlanStore;
+  const key = keyOf(ref);
+  const lineage = lineageOf(ref);
+  yield* coordination.observe(ref, "revision-1", Cause.cases.Unknown.make({}));
+  const claim = yield* coordination.claim(ref, { operation, lineage });
+  yield* coordination.recordAttempt(ref, { operation, outcome: "failed", lineage });
+  yield* coordination.release(ref, claim);
+  yield* coordination.park(ref, ParkReason.cases.Stuck.make({ summary: "blocked" }), operation);
+  yield* coordination.handBack(ref, { by: "person" });
+  yield* sql`
+    INSERT INTO trigger_admissions (work_item, revision, payload)
+    VALUES (${key}, 'revision-1', '{"subscription":{"workflow":"workflow","trigger":"label"}}')
+  `;
+  yield* plans.create(WorkflowActionPlan.make(Struct.assign(plan([]), { item: key })));
+  yield* (yield* RunLedger).insertRun(
+    runOf(ref, `${key}-run`, { branch: itemBranch, status: "failed", endedAtMillis: 2000 }),
+  );
+});
 
 const refusalOf = (item: WorkItemRef) =>
   startOver({ item }).pipe(
@@ -69,12 +101,19 @@ describe("startOver", () => {
         assert.strictEqual(yield* runCountOf(item), 0);
         assert.strictEqual(yield* runCountOf(otherIssue), 1);
         assert.deepStrictEqual(yield* PubSub.takeUpTo(events, 10), [
-          { _tag: "ItemStartedOver", workspace, workItem: WorkItemId.make(keyOf(item)), emittedAtMillis: 0 },
+          DaemonEvent.cases.ItemStartedOver.make({
+            workspace,
+            workItem: WorkItemId.make(keyOf(item)),
+            emittedAtMillis: 0,
+          }),
         ]);
         assert.deepStrictEqual(yield* Ref.get((yield* WorktreeRecorder).deletedBranches), deletedBranches);
         assert.deepStrictEqual(yield* Ref.get(yield* ParkNoticeDeletes), parkNoticeDeletes);
         const coordination = yield* makeControlStoreCoordination;
-        assert.strictEqual(yield* coordination.observe(item, "revision-1", { _tag: "Unknown" }), "moved");
+        assert.strictEqual(
+          yield* coordination.observe(item, "revision-1", Cause.cases.Unknown.make({})),
+          "moved",
+        );
         assert.strictEqual((yield* coordination.read(item)).gate(operation)._tag, "Open");
       }).pipe(Effect.provide(testLayer)),
   );

@@ -55,7 +55,15 @@ const setupExecutor = (tools: ReadonlyArray<AnyTool>) => {
   return execute;
 };
 
-const callSetup = Effect.fn("test.callSetup")(function* (tools: ReadonlyArray<AnyTool>, input: object = {}) {
+interface ModelArguments {
+  readonly command?: string;
+  readonly cwd?: string;
+}
+
+const callSetup = Effect.fn("test.callSetup")(function* (
+  tools: ReadonlyArray<AnyTool>,
+  input: ModelArguments = {},
+) {
   const execute = setupExecutor(tools);
   return yield* Effect.promise(() => Promise.resolve(execute(input)));
 });
