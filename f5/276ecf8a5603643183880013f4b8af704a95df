@@ -1,0 +1,43 @@
+packages/engine/src/pull-request-publication-verify.test.ts
+  s_440326771a947b::t_726b41034c1a3b 12,27,30-31,33,40-43,47-49,56-57,59,63-68,75
+packages/engine/src/workflow-actions-issue.test.ts
+  s_440326771a947b::t_3a2ea621b21ba8 220
+packages/engine/src/workflow-actions-slack.test.ts
+  s_440326771a947b::t_913c6564141fbd 62
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  s_440326771a947b::t_aa5695bdaddd25 25-31,121,130,132-136
+packages/engine/src/publish-pull-request-tool.test.ts
+  s_314193dec5cee9::t_05362078d60525 67,126,277-285,451
+packages/engine/src/pull-request-publication-fixtures.ts
+  s_314193dec5cee9::t_2f1554de0017f4 3-8,36-50
+packages/engine/src/workflow-action-entry.ts
+  s_314193dec5cee9::t_b99cfb8eb809cf 60
+packages/engine/src/workflow-actions-publication.ts
+  s_314193dec5cee9::t_ee4f432cb4a63d 32
+packages/engine/src/workflow-actions-source-control.test.ts
+  s_314193dec5cee9::t_349af65b4933e6 95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f5276ecf8a5603643183880013f4b8af704a95df",
+  "prompts": {},
+  "sessions": {
+    "s_314193dec5cee9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ff317d7-9126-4d8d-aba5-37ae28d82a4c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_440326771a947b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "66f2519e-6cb7-4a1d-9a5e-d2dcf07407f2",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
