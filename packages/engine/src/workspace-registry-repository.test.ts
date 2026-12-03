@@ -9,9 +9,7 @@ import * as Path from "effect/Path";
 import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
-import * as SqlClient from "effect/sql/SqlClient";
 
-import { controlStoreClientLayer } from "./control-store";
 import { GitError } from "./git";
 import { layerAt } from "./registry";
 import { findWorkspace, findWorkspaceIssueTrackerBinding } from "./registry-lookup";
@@ -24,12 +22,8 @@ import {
   RemoteUrls,
   registration,
   remoteUrlsGitLayer,
+  withControlStoreSql,
 } from "./workspace-registry-fixtures";
-
-const withControlStoreSql = <A, E, R>(
-  storePath: string,
-  use: (sql: SqlClient.SqlClient) => Effect.Effect<A, E, R>,
-) => Effect.flatMap(SqlClient.SqlClient, use).pipe(Effect.provide(controlStoreClientLayer(storePath)));
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 

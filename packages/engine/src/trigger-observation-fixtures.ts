@@ -231,7 +231,7 @@ interface ObservationServices {
   readonly registry: WorkspaceRegistryService;
 }
 
-const observationWith = (services: ObservationServices) =>
+export const observationWith = (services: ObservationServices) =>
   make.pipe(
     Effect.provide(observationServicesLayer),
     Effect.provideService(Workflows, services.workflows),

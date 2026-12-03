@@ -22,23 +22,16 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import { clockEntries } from "./clock-source";
-import { Coordination, type CoordinationService } from "./coordination";
-import {
-  DaemonEventBus,
-  type DaemonEventBusService,
-  DaemonEventInput,
-  make as makeDaemonEventBus,
-} from "./daemon-event-bus";
+import { DaemonEventInput, make as makeDaemonEventBus } from "./daemon-event-bus";
 import { granolaEntries } from "./granola-source";
-import { IssueTracker, type IssueTrackerService, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
+import { makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
 import { LinearClient } from "./linear/client";
 import type { LinearTeamRef } from "./linear/client-transport";
 import { issueReadsOf } from "./linear/host";
 import { emptyRegistry } from "./projector";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import { readOnlyRegistry } from "./registry-service";
 import { scriptedSource } from "./scripted-source";
 import { trackerTriggerSourceOf, trackerTriggerEntries } from "./tracker-trigger-source";
-import { make } from "./trigger-observation";
 import {
   coordinationService,
   event,
@@ -56,36 +49,10 @@ import {
   triggerId,
   ungatedWorkspace,
   workflowService,
-  observationServicesLayer,
+  observationWith,
 } from "./trigger-observation-fixtures";
-import {
-  makeMemoryTriggerObservationStore,
-  TriggerObservationStore,
-  type TriggerObservationStoreService,
-} from "./trigger-observation-store";
-import { SourceFailure, type TriggerSource, TriggerSources } from "./trigger-source";
-import { Workflows, type WorkflowsService } from "./workflow";
-
-interface ObservationServices {
-  readonly workflows: WorkflowsService;
-  readonly coordination: CoordinationService;
-  readonly sources: ReadonlyArray<TriggerSource>;
-  readonly store: TriggerObservationStoreService;
-  readonly bus: DaemonEventBusService;
-  readonly tracker: IssueTrackerService;
-}
-
-const observationOf = (services: ObservationServices) =>
-  make.pipe(
-    Effect.provide(observationServicesLayer),
-    Effect.provideService(Workflows, services.workflows),
-    Effect.provideService(Coordination, services.coordination),
-    Effect.provideService(TriggerSources, services.sources),
-    Effect.provideService(TriggerObservationStore, services.store),
-    Effect.provideService(DaemonEventBus, services.bus),
-    Effect.provideService(IssueTracker, services.tracker),
-    Effect.provideService(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
-  );
+import { makeMemoryTriggerObservationStore } from "./trigger-observation-store";
+import { SourceFailure } from "./trigger-source";
 
 describe("TriggerObservation", () => {
   it.effect("admits once and stops the source after switch-off", () =>
@@ -96,7 +63,8 @@ describe("TriggerObservation", () => {
       const sourceRevision = yield* Ref.make<string | null>(null);
       const scripted = yield* scriptedSource("clock", clockEntries);
       const bus = yield* makeDaemonEventBus;
-      const observation = yield* observationOf({
+      const observation = yield* observationWith({
+        registry: readOnlyRegistry(emptyRegistry),
         workflows: workflowService(current),
         coordination: coordinationService(store.processed, observed, sourceRevision),
         sources: [scripted.source],
@@ -221,7 +189,8 @@ describe("TriggerObservation", () => {
         starts,
         new SourceFailure({ source: "clock", message: "wait", ...failure }),
       );
-      const observation = yield* observationOf({
+      const observation = yield* observationWith({
+        registry: readOnlyRegistry(emptyRegistry),
         workflows: workflowService(current),
         coordination: coordinationService(store.processed, observed, sourceRevision),
         sources: [failing],
@@ -282,7 +251,8 @@ describe("TriggerObservation", () => {
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
       const bus = yield* makeDaemonEventBus;
-      yield* observationOf({
+      yield* observationWith({
+        registry: readOnlyRegistry(emptyRegistry),
         workflows: workflowService(current),
         coordination: coordinationService(store.processed, observed, sourceRevision),
         sources: [tracker],
@@ -318,7 +288,8 @@ describe("TriggerObservation", () => {
           message: "connect",
         }),
       );
-      yield* observationOf({
+      yield* observationWith({
+        registry: readOnlyRegistry(emptyRegistry),
         workflows: workflowService(current),
         coordination: coordinationService(store.processed, observed, sourceRevision),
         sources: [blocked],
@@ -354,7 +325,8 @@ describe("TriggerObservation", () => {
       const scripted = yield* scriptedSource("granola", granolaEntries);
       const bus = yield* makeDaemonEventBus;
       const tracker = yield* makeEmptyIssueTracker;
-      const observation = yield* observationOf({
+      const observation = yield* observationWith({
+        registry: readOnlyRegistry(emptyRegistry),
         workflows: workflowService(current),
         coordination: coordinationService(store.processed, observed, sourceRevision),
         sources: [scripted.source],

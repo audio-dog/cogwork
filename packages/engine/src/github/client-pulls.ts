@@ -54,6 +54,9 @@ import {
   withTransientRetry,
 } from "./client-transport";
 
+const submittedMillis = (submittedAt: string | null | undefined) =>
+  submittedAt ? commentMillis(submittedAt) : 0;
+
 const openPullsPath = (repo: GitHubRepoRef, headBranch?: string) => {
   if (!headBranch) return "/pulls?state=open&per_page=100&sort=updated&direction=desc";
   const head = encodeURIComponent(`${repo.owner}:${headBranch}`);
@@ -145,7 +148,7 @@ export const make = (transport: GitHubTransport) => {
                 authorType: user.type,
                 state: review.state,
                 body: review.body ?? "",
-                submittedAtMillis: review.submitted_at ? commentMillis(review.submitted_at) : 0,
+                submittedAtMillis: submittedMillis(review.submitted_at),
               },
             ],
       );

@@ -12,14 +12,12 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import { clockEntries } from "./clock-source";
-import { Coordination, type CoordinationService } from "./coordination";
-import { DaemonEventBus, type DaemonEventBusService, make as makeDaemonEventBus } from "./daemon-event-bus";
-import { IssueTracker, type IssueTrackerService, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
+import { make as makeDaemonEventBus } from "./daemon-event-bus";
+import { makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
 import { emptyRegistry } from "./projector";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import { readOnlyRegistry } from "./registry-service";
 import { scriptedSource } from "./scripted-source";
 import { trackerTriggerEntries } from "./tracker-trigger-source";
-import { make } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import {
   conditionStateOf,
@@ -36,36 +34,10 @@ import {
   selectedIssueId,
   subscription,
   workflowService,
-  observationServicesLayer,
+  observationWith,
 } from "./trigger-observation-fixtures";
-import {
-  makeMemoryTriggerObservationStore,
-  TriggerObservationStore,
-  type TriggerObservationStoreService,
-} from "./trigger-observation-store";
-import { ItemRead, Recheck, SourceFailure, type TriggerSource, TriggerSources } from "./trigger-source";
-import { Workflows, type WorkflowsService } from "./workflow";
-
-interface ObservationServices {
-  readonly workflows: WorkflowsService;
-  readonly coordination: CoordinationService;
-  readonly sources: ReadonlyArray<TriggerSource>;
-  readonly store: TriggerObservationStoreService;
-  readonly bus: DaemonEventBusService;
-  readonly tracker: IssueTrackerService;
-}
-
-const observationOf = (services: ObservationServices) =>
-  make.pipe(
-    Effect.provide(observationServicesLayer),
-    Effect.provideService(Workflows, services.workflows),
-    Effect.provideService(Coordination, services.coordination),
-    Effect.provideService(TriggerSources, services.sources),
-    Effect.provideService(TriggerObservationStore, services.store),
-    Effect.provideService(DaemonEventBus, services.bus),
-    Effect.provideService(IssueTracker, services.tracker),
-    Effect.provideService(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
-  );
+import { makeMemoryTriggerObservationStore } from "./trigger-observation-store";
+import { ItemRead, Recheck, SourceFailure, type TriggerSource } from "./trigger-source";
 
 describe("TriggerObservation recheck", () => {
   const notBlocked = WorkflowCatalogKey.make("schedule.not-blocked");
@@ -105,7 +77,8 @@ describe("TriggerObservation recheck", () => {
       observe: () => Stream.empty,
       readItem,
     };
-    const observation = yield* observationOf({
+    const observation = yield* observationWith({
+      registry: readOnlyRegistry(emptyRegistry),
       workflows: workflowService(yield* Ref.make(record(true, published))),
       coordination: coordinationService(
         Effect.succeed([]),

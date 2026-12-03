@@ -19,7 +19,7 @@ import {
   setContributionSettingAtom,
   uninstallPluginAtom,
 } from "../daemon/atoms";
-import { BoardResult, boardResultAtom, useBoard } from "../features/activity-session";
+import { BoardResult, boardResultAtom } from "../features/activity-session";
 import type {
   ConfigurationPicture,
   Contribution,
@@ -246,7 +246,7 @@ const contributionSettingSubmissionAtom = Atom.family((instance: string) =>
 );
 
 export function DaemonConfigurationProvider({ children }: { children: ReactNode }) {
-  const boardResult = useBoard();
+  const boardResult = useAtomValue(boardResultAtom);
   const pluginQuery = useAtomValue(pluginsAtom);
   const [settingResult, setContributionSetting] = useAtom(setContributionSettingAtom);
   const [installResult, install] = useAtom(installPluginAtom);

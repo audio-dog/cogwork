@@ -12,7 +12,7 @@ import {
   harnessReadinessAtom,
   setHarnessEnabledAtom,
 } from "../daemon/atoms";
-import { BoardResult, boardResultAtom, useBoard } from "../features/activity-session";
+import { BoardResult, boardResultAtom } from "../features/activity-session";
 import { daemonFailureMessage } from "../features/daemon-failure";
 import {
   applyHarnessEnablement,
@@ -127,7 +127,7 @@ const mutationSubmissionAtom = Atom.family((_instance: string) =>
 );
 
 export function Providers({ children }: { readonly children: ReactNode }) {
-  const boardResult = useBoard();
+  const boardResult = useAtomValue(boardResultAtom);
   const catalogResult = useAtomValue(harnessCatalogsAtom);
   const readinessResult = useAtomValue(harnessReadinessAtom);
   const instance = useId();

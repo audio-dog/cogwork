@@ -11,9 +11,7 @@ import * as Path from "effect/Path";
 import * as PlatformError from "effect/PlatformError";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
-import * as SqlClient from "effect/sql/SqlClient";
 
-import { controlStoreClientLayer } from "./control-store";
 import {
   findWorkspace,
   findWorkspaceIssueTracker,
@@ -26,17 +24,13 @@ import {
   makeCheckout,
   registration,
   registryLayerAt,
+  withControlStoreSql,
 } from "./workspace-registry-fixtures";
 
 type SystemErrorReason = Data.TaggedEnum<{
   PermissionDenied: Omit<ConstructorParameters<typeof PlatformError.SystemError>[0], "_tag">;
 }>;
 const SystemErrorReason = Data.taggedEnum<SystemErrorReason>();
-
-const withControlStoreSql = <A, E, R>(
-  storePath: string,
-  use: (sql: SqlClient.SqlClient) => Effect.Effect<A, E, R>,
-) => Effect.flatMap(SqlClient.SqlClient, use).pipe(Effect.provide(controlStoreClientLayer(storePath)));
 
 layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
   it.effect("mints distinct identities for duplicate display names and reloads from the Control store", () =>

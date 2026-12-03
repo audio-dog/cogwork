@@ -22,18 +22,11 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import { clockSource } from "./clock-source";
-import { Coordination, type CoordinationService, fold } from "./coordination";
-import { DaemonEventBus, type DaemonEventBusService, make as makeDaemonEventBus } from "./daemon-event-bus";
-import {
-  IssueTracker,
-  IssueTrackerError,
-  type IssueTrackerService,
-  makeEmpty as makeEmptyIssueTracker,
-  type TrackerItem,
-} from "./issue-tracker";
+import { type CoordinationService, fold } from "./coordination";
+import { make as makeDaemonEventBus } from "./daemon-event-bus";
+import { IssueTrackerError, makeEmpty as makeEmptyIssueTracker, type TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
-import { readOnlyRegistry, WorkspaceRegistry, type WorkspaceRegistryService } from "./registry-service";
-import { make } from "./trigger-observation";
+import { readOnlyRegistry } from "./registry-service";
 import {
   coordinationService,
   lineage,
@@ -45,43 +38,15 @@ import {
   selectedWorkspaceId,
   subscription,
   workflowService,
-  observationServicesLayer,
+  observationWith,
 } from "./trigger-observation-fixtures";
-import {
-  makeMemoryTriggerObservationStore,
-  TriggerObservationStore,
-  type TriggerObservationStoreService,
-} from "./trigger-observation-store";
+import { makeMemoryTriggerObservationStore } from "./trigger-observation-store";
 import {
   type SourceFailure,
   type SweepCandidate,
   type TriggerEvent,
   type TriggerSource,
-  TriggerSources,
 } from "./trigger-source";
-import { Workflows, type WorkflowsService } from "./workflow";
-
-interface ObservationServices {
-  readonly workflows: WorkflowsService;
-  readonly coordination: CoordinationService;
-  readonly sources: ReadonlyArray<TriggerSource>;
-  readonly store: TriggerObservationStoreService;
-  readonly bus: DaemonEventBusService;
-  readonly tracker: IssueTrackerService;
-  readonly registry: WorkspaceRegistryService;
-}
-
-const observationOf = (services: ObservationServices) =>
-  make.pipe(
-    Effect.provide(observationServicesLayer),
-    Effect.provideService(Workflows, services.workflows),
-    Effect.provideService(Coordination, services.coordination),
-    Effect.provideService(TriggerSources, services.sources),
-    Effect.provideService(TriggerObservationStore, services.store),
-    Effect.provideService(DaemonEventBus, services.bus),
-    Effect.provideService(IssueTracker, services.tracker),
-    Effect.provideService(WorkspaceRegistry, services.registry),
-  );
 
 const observedOutcome = (revisions: ReadonlyMap<string, string>, item: string, revision: string) =>
   [
@@ -286,7 +251,7 @@ describe("TriggerObservation", () => {
           );
         },
       } satisfies TriggerSource;
-      const observation = yield* observationOf({
+      const observation = yield* observationWith({
         workflows: workflowService(current),
         coordination,
         sources: [sweepSource],
@@ -351,7 +316,7 @@ describe("TriggerObservation", () => {
         },
       ]);
       const parked = yield* parkedCoordination(start - 60 * 86_400_000);
-      const observation = yield* observationOf({
+      const observation = yield* observationWith({
         workflows: workflowService(yield* Ref.make(record(true, sweepDocument))),
         coordination: parked,
         sources: [clockSource],
@@ -398,7 +363,7 @@ describe("TriggerObservation", () => {
       } satisfies TrackerItem;
       const ownedItem = { ...selectedTrackerItem, lastTouchedAtMillis: idleSince } satisfies TrackerItem;
       const parked = yield* parkedCoordination(idleSince);
-      const observation = yield* observationOf({
+      const observation = yield* observationWith({
         workflows: workflowService(yield* Ref.make(record(true, sweepDocument))),
         coordination: parked,
         sources: [clockSource],

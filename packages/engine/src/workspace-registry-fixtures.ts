@@ -7,7 +7,9 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
+import * as SqlClient from "effect/sql/SqlClient";
 
+import { controlStoreClientLayer } from "./control-store";
 import { Git, type GitService } from "./git";
 import { layerAt, readOnlyLayerAt } from "./registry";
 
@@ -96,3 +98,8 @@ export const makeProbedCheckout = Effect.fn("test.makeProbedCheckout")(function*
   );
   return checkoutPath;
 });
+
+export const withControlStoreSql = <A, E, R>(
+  storePath: string,
+  use: (sql: SqlClient.SqlClient) => Effect.Effect<A, E, R>,
+) => Effect.flatMap(SqlClient.SqlClient, use).pipe(Effect.provide(controlStoreClientLayer(storePath)));
