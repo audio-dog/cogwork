@@ -91,14 +91,17 @@ const inFlightLayer = (admissions: ReadonlyArray<TriggerAdmission>, job: Job) =>
   schedulerLayer(config).pipe(
     Layer.provide([
       Layer.succeed(WorkspaceRegistry, readOnlyRegistry(registry)),
-      Layer.mock(TriggerObservation, { eligible: Effect.succeed(admissions), catalog: [] }),
+      Layer.mock(TriggerObservation, {
+        eligible: Effect.succeed(admissions),
+        changes: Stream.never,
+        catalog: [],
+      }),
       Layer.unwrap(
         Effect.gen(function* () {
           const gates = yield* JobGates;
           const ledger = yield* RunLedger;
           return Layer.mock(WorkflowRun, {
             execute: (_admission, runStarted = Effect.void) => job(gates, runStarted, ledger),
-            refreshReviewPlans: () => Effect.void,
           });
         }),
       ),
@@ -308,16 +311,17 @@ describe("Scheduler dispatch on change", () => {
   );
 
   it.effect.each([
-    { job: "returned waiting", finish: Effect.succeed("waiting" as const) },
-    { job: "crashed", finish: Effect.die(new Error("the job crashed")) },
-  ])("offers an item whose job $job again only when its one-minute deferral falls due", ({ finish }) =>
+    { job: "returned waiting", finish: Effect.succeed("waiting" as const), deferral: recheckInterval },
+    { job: "crashed", finish: Effect.die(new Error("the job crashed")), deferral: recheckInterval },
+    { job: "returned retry", finish: Effect.succeed("retry" as const), deferral: Duration.seconds(5) },
+  ])("offers an item whose job $job again only when its deferral falls due", ({ finish, deferral }) =>
     Effect.gen(function* () {
       yield* releaseJobs();
       yield* dispatchOnChange();
       assert.deepStrictEqual(yield* startAfter(Duration.zero), itemOf(first));
 
       assert.deepStrictEqual(
-        yield* startAfter(Duration.subtract(recheckInterval, Duration.seconds(1))),
+        yield* startAfter(Duration.subtract(deferral, Duration.seconds(1))),
         Option.none(),
       );
 

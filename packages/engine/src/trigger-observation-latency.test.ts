@@ -87,6 +87,6 @@ describe("Trigger observation latency", () => {
           Option.some(keyOf(unblocked.key)),
         );
       }).pipe(Effect.scoped),
-    { timeout: 120_000 },
+    { timeout: 60_000 },
   );
 });

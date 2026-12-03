@@ -116,19 +116,20 @@ interface WorkflowCandidate {
 
 interface ReservationDisposition {
   readonly retry: boolean;
-  readonly defer: boolean;
+  readonly deferral: Duration.Duration;
 }
 
+const waitingRecheckInterval = Duration.minutes(1);
+const retryInterval = Duration.seconds(5);
+
 const workflowRunDispositions = {
-  completed: { retry: false, defer: false },
-  retry: { retry: true, defer: false },
-  skipped: { retry: false, defer: false },
-  waiting: { retry: true, defer: true },
+  completed: { retry: false, deferral: Duration.zero },
+  retry: { retry: true, deferral: retryInterval },
+  skipped: { retry: false, deferral: Duration.zero },
+  waiting: { retry: true, deferral: waitingRecheckInterval },
 } satisfies Record<WorkflowRunOutcome, ReservationDisposition>;
 
-const crashedDisposition: ReservationDisposition = { retry: true, defer: true };
-
-const waitingRecheckInterval = Duration.minutes(1);
+const crashedDisposition: ReservationDisposition = { retry: true, deferral: waitingRecheckInterval };
 
 const workflowItemKeyFor = (admission: TriggerAdmission) => `workflow:${keyOf(admission.event.key)}`;
 
@@ -213,13 +214,10 @@ const release = (state: SchedulerState, candidate: WorkflowCandidate, retry: boo
   acted: retry ? new Set([...state.acted].filter((key) => !candidate.keys.includes(key))) : state.acted,
 });
 
-const withDeferral = (state: SchedulerState, candidate: WorkflowCandidate, nowMillis: number) => {
-  const retryAtMillis = nowMillis + Duration.toMillis(waitingRecheckInterval);
-  return {
-    ...state,
-    deferred: new Map([...state.deferred, ...candidate.keys.map((key) => [key, retryAtMillis] as const)]),
-  };
-};
+const withDeferral = (state: SchedulerState, candidate: WorkflowCandidate, retryAtMillis: number) => ({
+  ...state,
+  deferred: new Map([...state.deferred, ...candidate.keys.map((key) => [key, retryAtMillis] as const)]),
+});
 
 const finishReservation = (
   state: SchedulerState,
@@ -228,7 +226,8 @@ const finishReservation = (
   nowMillis: number,
 ) => {
   const released = release(state, candidate, disposition.retry);
-  return disposition.defer ? withDeferral(released, candidate, nowMillis) : released;
+  if (Duration.isZero(disposition.deferral)) return released;
+  return withDeferral(released, candidate, nowMillis + Duration.toMillis(disposition.deferral));
 };
 
 const correlationOf = ({ admission }: WorkflowCandidate) => ({
@@ -240,7 +239,12 @@ const correlationOf = ({ admission }: WorkflowCandidate) => ({
 const utcDayStart = (millis: number) => millis - (millis % Duration.toMillis(day));
 
 const nextDispatchMillis = (state: SchedulerState, nowMillis: number) =>
-  Math.min(...state.deferred.values(), utcDayStart(nowMillis) + Duration.toMillis(day));
+  state.deferred
+    .values()
+    .reduce(
+      (earliest, retryAtMillis) => Math.min(earliest, retryAtMillis),
+      utcDayStart(nowMillis) + Duration.toMillis(day),
+    );
 
 const readySinceOf = (
   state: SchedulerState,

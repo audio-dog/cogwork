@@ -423,19 +423,21 @@ export const make = <E>(options: {
         Effect.annotateLogs({ item }),
       );
 
-    const decideBatch = (batch: ReadonlyMap<WorkItemKey, number | null>) =>
+    const decideBatch = (batch: ReadonlyMap<WorkItemKey, number | null>, decided: Effect.Effect<void>) =>
       readPending().pipe(
         Effect.flatMap((current) =>
           Effect.forEach(batch, (entry) => decideEntry(entry, current), { concurrency: 1, discard: true }),
         ),
         decideLaterOnFailure([...batch.keys()]),
-        Effect.andThen(options.decided),
+        Effect.andThen(decided),
       );
 
-    const decideQueued = (): Effect.Effect<void> =>
+    const decideQueued = (decided: Effect.Effect<void>): Effect.Effect<void> =>
       decisions.take.pipe(
         Effect.flatMap((batch) =>
-          batch.size === 0 ? Effect.void : Effect.andThen(decideBatch(batch), decideQueued),
+          batch.size === 0
+            ? Effect.void
+            : Effect.andThen(decideBatch(batch, decided), () => decideQueued(decided)),
         ),
       );
 
@@ -470,14 +472,14 @@ export const make = <E>(options: {
       Effect.forkScoped,
     );
     yield* decisions.awaitQueued.pipe(
-      Effect.andThen(deciding.withPermit(decideQueued())),
+      Effect.andThen(deciding.withPermit(decideQueued(options.decided))),
       Effect.forever,
       Effect.forkScoped,
     );
 
     const verdictsNow = Effect.fn("TriggerObservation.verdicts")(function* () {
       yield* resync();
-      yield* deciding.withPermit(decideQueued());
+      yield* deciding.withPermit(decideQueued(Effect.void));
       return [...(yield* Ref.get(decided)).verdicts.values()].flat();
     });
 

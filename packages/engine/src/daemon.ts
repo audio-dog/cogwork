@@ -58,7 +58,10 @@ const dispatchOnChange = Effect.fn("Daemon.dispatchOnChange")(function* () {
 const maintenanceTick = Effect.fn("Daemon.maintenanceHeartbeat")(function* () {
   const publisher = yield* DaemonEventPublisher;
   yield* publisher.publishWorkspaces();
-  yield* (yield* WorkflowRun).refreshReviewPlans();
+  yield* continueAfterHeartbeatFailure(
+    (yield* WorkflowRun).refreshReviewPlans(),
+    "review plan refresh failed",
+  );
   yield* maintainWorktrees();
 });
 

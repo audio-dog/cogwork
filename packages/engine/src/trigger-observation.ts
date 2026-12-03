@@ -14,6 +14,7 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
 import type { CoordinationError } from "./coordination";
+import { DaemonEventBus } from "./daemon-event-bus";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import * as TriggerAdmit from "./trigger-observation-admit";
 import { layer as assigneeGateLayer } from "./trigger-observation-assignees";
@@ -45,6 +46,7 @@ export interface TriggerObservationService {
 
 export const make = Effect.gen(function* () {
   const sources = yield* TriggerSources;
+  const bus = yield* DaemonEventBus;
   const conditionEntries = new Set(
     sources.flatMap(({ entries }) =>
       entries.filter(({ triggerKind }) => triggerKind === "condition").map(({ key }) => key),
@@ -96,7 +98,10 @@ export const make = Effect.gen(function* () {
     recheck,
     recordRejection,
     clearRejection,
-    changes: Stream.fromPubSub(decided),
+    changes: Stream.merge(
+      Stream.fromPubSub(decided),
+      bus.events.pipe(Stream.filter(TriggerSourceFibers.subscriptionsChanged), Stream.as(undefined)),
+    ),
     health: Effect.map(Ref.get(health), (current) => [...current.values()]),
     catalog: sources.flatMap(({ entries }) => entries),
     refresh: refresh(),

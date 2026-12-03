@@ -135,7 +135,6 @@ export const make = (
       if (rejection !== null && !isAlreadyParked) yield* coordination.park(event.key, rejection);
       yield* store.putAll(admissions);
       yield* source.acknowledge?.(event, matched) ?? Effect.void;
-      if (redelivered) return;
       yield* publish(admissions);
     });
 
