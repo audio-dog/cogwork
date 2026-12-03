@@ -1,4 +1,4 @@
-import type { WorkflowDocument } from "./workflow";
+import { type WorkflowDocument, WorkflowWorkspaceSelection } from "./workflow";
 import {
   type MachineReadiness,
   WorkflowAvailability,
@@ -33,7 +33,10 @@ const optionReadinessDiagnostics = (document: WorkflowDocument, catalog: Workflo
 };
 
 const workspaceReadinessDiagnostics = (document: WorkflowDocument, machine: MachineReadiness) => {
-  const selected = document.workspaces._tag === "Listed" ? document.workspaces.workspaces : [];
+  const selected = WorkflowWorkspaceSelection.match(document.workspaces, {
+    Every: () => [],
+    Listed: ({ workspaces }) => workspaces,
+  });
   const workspaceIds = machine.workspaces.map(({ id }) => id);
   const registered = selected.flatMap((workspace) =>
     workspaceIds.includes(workspace)
@@ -55,13 +58,14 @@ const bindingReadinessDiagnostics = (
   catalog: WorkflowCatalog,
   machine: MachineReadiness,
 ) => {
-  const selected = document.workspaces._tag === "Listed" ? document.workspaces.workspaces : [];
+  const selection = WorkflowWorkspaceSelection.match(document.workspaces, {
+    Every: () => machine.workspaces.map(({ id }) => id),
+    Listed: ({ workspaces }) => workspaces,
+  });
   return entryUsages(document).flatMap((usage) => {
     const system = catalog.entries.find(({ key }) => key === usage.entry)?.system;
     if (system === null || system === undefined) return [];
     const bound = machine.workspaces.filter(({ binds }) => binds.includes(system)).map(({ id }) => id);
-    const selection =
-      document.workspaces._tag === "Every" ? machine.workspaces.map(({ id }) => id) : selected;
     const observed = selection.filter((workspace) => bound.includes(workspace)).length;
     const messages = [
       { when: observed === 0, value: `No selected Workspace binds ${system}` },
@@ -80,26 +84,26 @@ interface AvailabilityInput {
   readonly connection: MachineReadiness["connections"][number] | undefined;
 }
 
+const available = WorkflowAvailability.cases.Available.make({});
+const connectionNeeded = WorkflowAvailability.cases.ConnectionNeeded.make({});
+
 const availabilityRules = [
   {
     matches: ({ entry }: AvailabilityInput) => entry.connection === null && entry.system === null,
-    make: (_input: AvailabilityInput) => ({ _tag: "Available" }) as const,
+    availability: available,
   },
   {
     matches: ({ connection }: AvailabilityInput) => connection === undefined,
-    make: (_input: AvailabilityInput) => ({ _tag: "ConnectionNeeded" }) as const,
+    availability: connectionNeeded,
   },
-  {
-    matches: ({ connection }: AvailabilityInput) => connection?.ready === true,
-    make: (_input: AvailabilityInput) => ({ _tag: "Available" }) as const,
-  },
+  { matches: ({ connection }: AvailabilityInput) => connection?.ready === true, availability: available },
   {
     matches: ({ connection }: AvailabilityInput) => connection?.reason === null,
-    make: (_input: AvailabilityInput) => ({ _tag: "ConnectionNeeded" }) as const,
+    availability: connectionNeeded,
   },
 ] satisfies ReadonlyArray<{
   readonly matches: (input: AvailabilityInput) => boolean;
-  readonly make: (input: AvailabilityInput) => WorkflowAvailability;
+  readonly availability: WorkflowAvailability;
 }>;
 
 export const availabilityOf = (
@@ -111,10 +115,12 @@ export const availabilityOf = (
     connection: machine.connections.find(({ system }) => system === entry.system),
   };
   return (
-    availabilityRules.find(({ matches }) => matches(input))?.make(input) ?? {
-      _tag: "Unavailable",
-      reason: input.connection?.reason ?? "Connection unavailable",
-    }
+    availabilityRules.find(({ matches }) => matches(input))?.availability ??
+    // The reason can be external error text that is not trimmed; a failed check would turn it into a defect.
+    WorkflowAvailability.cases.Unavailable.make(
+      { reason: input.connection?.reason ?? "Connection unavailable" },
+      { disableChecks: true },
+    )
   );
 };
 

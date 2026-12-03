@@ -1,4 +1,5 @@
 import * as Cause from "effect/Cause";
+import * as Data from "effect/Data";
 import * as Exit from "effect/Exit";
 import { flow } from "effect/Function";
 import * as Schema from "effect/Schema";
@@ -80,16 +81,19 @@ export const diagnostic = (
 export const unknownTarget = (target: string, field: string) =>
   diagnostic("unknown-target", "malformed", `No ${field} has id ${target}`, location(field));
 
-export type Decoded<A> =
-  | { readonly _tag: "Ok"; readonly value: A }
-  | { readonly _tag: "Refused"; readonly diagnostics: ReadonlyArray<WorkflowDiagnostic> };
+export type Decoded<A> = Data.TaggedEnum<{
+  Ok: { readonly value: A };
+  Refused: { readonly diagnostics: ReadonlyArray<WorkflowDiagnostic> };
+}>;
+interface DecodedDefinition extends Data.TaggedEnum.WithGenerics<1> {
+  readonly taggedEnum: Decoded<this["A"]>;
+}
+export const Decoded = Data.taggedEnum<DecodedDefinition>();
 
-export const ok = <A>(value: A): Decoded<A> => ({ _tag: "Ok", value });
+export const ok = <A>(value: A): Decoded<A> => Decoded.Ok({ value });
 
-export const refused = <A>(diagnostics: ReadonlyArray<WorkflowDiagnostic>): Decoded<A> => ({
-  _tag: "Refused",
-  diagnostics,
-});
+export const refused = <A>(diagnostics: ReadonlyArray<WorkflowDiagnostic>): Decoded<A> =>
+  Decoded.Refused({ diagnostics });
 
 export const decodeWorkflowDocumentValue = flow(
   Schema.decodeUnknownExit(WorkflowDocument, { errors: "all", onExcessProperty: "error" }),

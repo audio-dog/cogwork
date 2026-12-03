@@ -34,6 +34,7 @@ const coordinationTables = [
   "coordination_attempts",
   "coordination_parks",
   "coordination_handbacks",
+  "coordination_stacked_on",
   "coordination_items",
 ] as const;
 

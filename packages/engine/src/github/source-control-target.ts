@@ -1,5 +1,7 @@
 import type { ConnectionBindingId, PrBaseDivergence } from "@cogwork/contracts";
+import * as Effect from "effect/Effect";
 
+import { IssueTrackerError } from "../issue-tracker";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import { type GitHubRepoRef, repoRefFromRepository } from "./client";
 
@@ -47,6 +49,16 @@ export const sourceControlTargetFor = (
   if (source.type !== "github" || !workspace.repository) return null;
   return targetFromRepo(workspace.repository, source.connectionId, source.botAllowlist);
 };
+
+const missingSourceControlTarget = () =>
+  new IssueTrackerError({
+    reason: "unavailable",
+    retryable: false,
+    message: "GitHub source control target is not configured",
+  });
+
+export const sourceControlTarget = (workspace: WorkspaceIssueTrackerBinding) =>
+  Effect.fromNullishOr(sourceControlTargetFor(workspace)).pipe(Effect.mapError(missingSourceControlTarget));
 
 export const baseDivergenceOf = (mergeableState: string | null): PrBaseDivergence => {
   if (mergeableState === "dirty") return "conflict";

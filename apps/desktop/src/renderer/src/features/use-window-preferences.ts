@@ -1,39 +1,19 @@
-import { useSyncExternalStore } from "react";
+import { useAtom } from "@effect/atom-react";
+import * as Option from "effect/Option";
+import * as Atom from "effect/reactivity/Atom";
 
 import type { WindowPreferences } from "../../../shared/ipc";
 
-interface PreferencesCache {
-  current: WindowPreferences | null;
-}
-
-const cache: PreferencesCache = { current: null };
 const writes = { current: Promise.resolve() };
-const listeners = new Set<() => void>();
 
-function emit(next: WindowPreferences) {
-  if (cache.current?.closeToHide === next.closeToHide && cache.current.profiling === next.profiling) return;
-  cache.current = next;
-  for (const listener of listeners) listener();
-}
+const loadWindowPreferences = (get: Atom.AtomContext): Option.Option<WindowPreferences> => {
+  void window.cogwork.getWindowPreferences().then((loaded) => get.setSelf(Option.some(loaded)));
+  return Option.none();
+};
 
-function emitSaved(next: WindowPreferences) {
-  emit(next);
-  return next;
-}
-
-function subscribe(onStoreChange: () => void): () => void {
-  listeners.add(onStoreChange);
-  if (cache.current === null) {
-    void window.cogwork.getWindowPreferences().then(emit);
-  }
-  return () => {
-    listeners.delete(onStoreChange);
-  };
-}
-
-function getSnapshot(): WindowPreferences | null {
-  return cache.current;
-}
+const windowPreferencesAtom = Atom.keepAlive(
+  Atom.writable(loadWindowPreferences, (ctx, saved: WindowPreferences) => ctx.setSelf(Option.some(saved))),
+);
 
 const persistPreferences = (next: Partial<WindowPreferences>) => {
   const write = writes.current.then(() => window.cogwork.setWindowPreferences(next));
@@ -41,15 +21,16 @@ const persistPreferences = (next: Partial<WindowPreferences>) => {
     () => undefined,
     () => undefined,
   );
-  return write.then(emitSaved);
+  return write;
 };
 
 export function useWindowPreferences() {
-  const preferences = useSyncExternalStore(subscribe, getSnapshot);
+  const [loaded, savePreferences] = useAtom(windowPreferencesAtom);
+  const preferences = Option.getOrNull(loaded);
 
   const setPreferences = (next: Partial<WindowPreferences>) => {
     if (!preferences) return Promise.reject(new Error("Desktop preferences are not loaded"));
-    return persistPreferences(next);
+    return persistPreferences(next).then(savePreferences);
   };
 
   return {

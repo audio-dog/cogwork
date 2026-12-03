@@ -42,6 +42,7 @@ export const coordinationTables = [
   "coordination_attempts",
   "coordination_parks",
   "coordination_handbacks",
+  "coordination_stacked_on",
   "coordination_items",
 ];
 const itemTables = [...coordinationTables, "workflow_action_plans"];
@@ -201,6 +202,7 @@ export const seededCoordinationCounts = {
   coordination_attempts: 1,
   coordination_parks: 1,
   coordination_handbacks: 1,
+  coordination_stacked_on: 1,
   coordination_items: 1,
 };
 export const seededCounts = { ...seededCoordinationCounts, workflow_action_plans: 1 };

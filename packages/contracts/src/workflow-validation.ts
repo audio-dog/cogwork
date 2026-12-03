@@ -1,7 +1,12 @@
-import type { WorkflowDocument, WorkflowNodeId, WorkflowOperation } from "./workflow";
+import {
+  type WorkflowDocument,
+  type WorkflowNodeId,
+  type WorkflowOperation,
+  WorkflowWorkspaceSelection,
+} from "./workflow";
 import type { WorkflowCatalog, WorkflowCatalogEntry } from "./workflow-catalog";
 import {
-  type Decoded,
+  Decoded,
   decodeWorkflowDocumentValue,
   diagnostic,
   location,
@@ -333,7 +338,10 @@ const operationCapabilityDiagnostics = (document: WorkflowDocument, catalog: Wor
             ),
           ]
         : [];
-    const noWorkspace = document.workspaces._tag === "Listed" && document.workspaces.workspaces.length === 0;
+    const noWorkspace = WorkflowWorkspaceSelection.match(document.workspaces, {
+      Every: () => false,
+      Listed: ({ workspaces }) => workspaces.length === 0,
+    });
     const workspace =
       noWorkspace && entries.some(({ requiresWorkspace }) => requiresWorkspace)
         ? [
@@ -512,4 +520,7 @@ export const validateWorkflow = (document: WorkflowDocument, catalog: WorkflowCa
 export const decodeWorkflowDocument = decodeWorkflowDocumentValue;
 
 export const validateDecodedWorkflow = (decoded: Decoded<WorkflowDocument>, catalog: WorkflowCatalog) =>
-  decoded._tag === "Refused" ? decoded.diagnostics : validateWorkflow(decoded.value, catalog);
+  Decoded.$match(decoded, {
+    Ok: ({ value }) => validateWorkflow(value, catalog),
+    Refused: ({ diagnostics }) => diagnostics,
+  });

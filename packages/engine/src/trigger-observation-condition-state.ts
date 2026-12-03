@@ -64,8 +64,10 @@ export const conditionEventsOf = ({
   conditions,
   filters,
   ...described
-}: ReportedConditionState): ReadonlyArray<TriggerEvent> =>
-  conditions.map((condition) => ({ ...described, ...condition, ...filterResultsOf(filters) }));
+}: ReportedConditionState): ReadonlyArray<TriggerEvent> => {
+  const filterResults = filterResultsOf(filters);
+  return conditions.map((condition) => ({ ...described, ...condition, ...filterResults }));
+};
 
 export const decisionOf = (
   subscriptions: ReadonlyArray<TriggerSubscription>,
@@ -89,6 +91,29 @@ const settleDecision = (current: HeldConditions, { event, addressed, unprocessed
   return { items, settled: new Map(current.settled).set(conditionIdentity(event), event.revision) };
 };
 
+const replacedConditions = (current: HeldConditions, event: TriggerEvent) => {
+  const identity = conditionIdentity(event);
+  const isUnchanged =
+    current.settled.get(identity) === event.revision || Equal.equals(heldEvent(current, event), event);
+  if (isUnchanged) return [false, current] as const;
+  return [
+    true,
+    { items: withEvent(current.items, event), settled: without(current.settled, identity) },
+  ] as const;
+};
+
+const reportedConditions = (
+  current: HeldConditions,
+  item: WorkItemKey,
+  events: ReadonlyArray<TriggerEvent>,
+) => {
+  const next = new Map(events.map((event) => [conditionIdentity(event), event]));
+  const isChanged = !Equal.equals(current.items.get(item) ?? new Map<string, TriggerEvent>(), next);
+  const items = next.size === 0 ? without(current.items, item) : new Map(current.items).set(item, next);
+  const settled = new Map([...current.settled].filter(([identity]) => !next.has(identity)));
+  return [isChanged, { items, settled }] as const;
+};
+
 export const isConditionMatchRow =
   (conditionEntries: ReadonlySet<WorkflowCatalogKey>) => (admission: TriggerAdmission) =>
     conditionEntries.has(admission.event.entry) && !lineageActed(admission);
@@ -109,16 +134,9 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
       );
 
     const replace = (event: TriggerEvent) =>
-      Ref.modify(held, (current) => {
-        const identity = conditionIdentity(event);
-        const isUnchanged =
-          current.settled.get(identity) === event.revision || Equal.equals(heldEvent(current, event), event);
-        if (isUnchanged) return [false, current] as const;
-        return [
-          true,
-          { items: withEvent(current.items, event), settled: without(current.settled, identity) },
-        ] as const;
-      }).pipe(Effect.flatMap(signalWhen(event)));
+      Ref.modify(held, (current) => replacedConditions(current, event)).pipe(
+        Effect.flatMap(signalWhen(event)),
+      );
 
     const forget = (event: TriggerEvent) =>
       Ref.modify(held, (current) => [
@@ -130,13 +148,9 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
       ]).pipe(Effect.flatMap(signalWhen(event)));
 
     const report = (item: WorkItemKey, events: ReadonlyArray<TriggerEvent>) =>
-      Ref.modify(held, (current) => {
-        const next = new Map(events.map((event) => [conditionIdentity(event), event]));
-        const isChanged = !Equal.equals(current.items.get(item) ?? new Map<string, TriggerEvent>(), next);
-        const items = next.size === 0 ? without(current.items, item) : new Map(current.items).set(item, next);
-        const settled = new Map([...current.settled].filter(([identity]) => !next.has(identity)));
-        return [isChanged, { items, settled }] as const;
-      }).pipe(Effect.flatMap((isChanged) => (isChanged ? changed(item) : Effect.void)));
+      Ref.modify(held, (current) => reportedConditions(current, item, events)).pipe(
+        Effect.flatMap((isChanged) => (isChanged ? changed(item) : Effect.void)),
+      );
 
     return {
       holdsRevision,

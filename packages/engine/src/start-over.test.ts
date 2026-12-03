@@ -52,7 +52,7 @@ import {
 import { plan } from "./workflow-action-plan-fixtures";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
-import { WorktreeRecorder } from "./worktree-fixtures";
+import { decodeBranchName, WorktreeRecorder } from "./worktree-fixtures";
 
 const seed = Effect.fn("test.seed")(function* (ref: WorkItemRef) {
   const sql = yield* SqlClient.SqlClient;
@@ -61,7 +61,11 @@ const seed = Effect.fn("test.seed")(function* (ref: WorkItemRef) {
   const key = keyOf(ref);
   const lineage = lineageOf(ref);
   yield* coordination.observe(ref, "revision-1", Cause.cases.Unknown.make({}));
-  const claim = yield* coordination.claim(ref, { operation, lineage });
+  const claim = yield* coordination.claim(ref, {
+    operation,
+    lineage,
+    stackedOn: { pullRequest: 4, headBranch: decodeBranchName("4-below"), stack: null },
+  });
   yield* coordination.recordAttempt(ref, { operation, outcome: "failed", lineage });
   yield* coordination.release(ref, claim);
   yield* coordination.park(ref, ParkReason.cases.Stuck.make({ summary: "blocked" }), operation);

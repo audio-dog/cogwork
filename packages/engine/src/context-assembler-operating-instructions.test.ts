@@ -1,6 +1,7 @@
 import { WorkflowNodeId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 
 import { make } from "./context-assembler";
@@ -27,7 +28,7 @@ const assertInvalidWorkspaceOverride = (files: Record<string, string>, options?:
 
     assert.strictEqual(error._tag, "ContextAssemblerError");
     assert.strictEqual(
-      error._tag === "ContextAssemblerError" ? error.source : null,
+      Predicate.isTagged(error, "ContextAssemblerError") ? error.source : null,
       `${workspaceOverrideDir}/INSTRUCTIONS.md`,
     );
     assert.include(error.message, `${workspaceOverrideDir}/INSTRUCTIONS.md`);
