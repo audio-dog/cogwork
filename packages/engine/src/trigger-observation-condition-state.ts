@@ -5,6 +5,7 @@ import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
+import * as Semaphore from "effect/Semaphore";
 
 import { Coordination, type CoordinationView } from "./coordination";
 import { lineageActed, type TriggerAdmission } from "./trigger-observation-admission";
@@ -45,7 +46,7 @@ interface ConditionDecision {
 export const without = <K, A>(entries: ReadonlyMap<K, A>, key: K) =>
   new Map([...entries].filter(([candidate]) => candidate !== key));
 
-const withNonEmpty = <K, A extends ReadonlyMap<string, unknown>>(
+const setOrDropEmpty = <K, A extends ReadonlyMap<string, unknown>>(
   entries: ReadonlyMap<K, A>,
   key: K,
   held: A,
@@ -57,7 +58,7 @@ const heldEvent = (current: HeldConditions, event: TriggerEvent) =>
 const withoutEvent = (items: HeldConditions["items"], event: TriggerEvent) => {
   const item = keyOf(event.key);
   const remaining = without(items.get(item) ?? new Map<string, TriggerEvent>(), conditionIdentity(event));
-  return remaining.size === 0 ? without(items, item) : new Map(items).set(item, remaining);
+  return setOrDropEmpty(items, item, remaining);
 };
 
 export const conditionEventsOf = ({
@@ -101,11 +102,11 @@ const reportedConditions = (
 ) => {
   const next = new Map(events.map((event) => [conditionIdentity(event), event]));
   const isChanged = !Equal.equals(current.items.get(item) ?? new Map<string, TriggerEvent>(), next);
-  const items = withNonEmpty(current.items, item, next);
+  const items = setOrDropEmpty(current.items, item, next);
   const stillSettled = new Map(
     [...(current.settled.get(item) ?? [])].filter(([identity]) => !next.has(identity)),
   );
-  const settled = withNonEmpty(current.settled, item, stillSettled);
+  const settled = setOrDropEmpty(current.settled, item, stillSettled);
   return [isChanged, { items, settled }] as const;
 };
 
@@ -116,6 +117,7 @@ export const isConditionMatchRow =
 export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
   Effect.gen(function* () {
     const held = yield* Ref.make<HeldConditions>({ items: new Map(), settled: new Map() });
+    const itemGate = Semaphore.makeUnsafe(1);
 
     const holdsRevision = (event: TriggerEvent) =>
       Effect.map(
@@ -137,6 +139,10 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
         Effect.map(Ref.get(held), ({ items }) => [...(items.get(item)?.values() ?? [])]),
       items: Effect.map(Ref.get(held), ({ items }) => [...items.keys()]),
       clearSettled: Ref.update(held, (current) => ({ ...current, settled: new Map() })),
+      // An admission observes a revision and holds or stores it under this gate, and Start over
+      // deletes the records and drops the state under it. Without the gate, an admission in flight
+      // keeps a revision whose record Start over deleted.
+      exclusive: <A, E, R>(effect: Effect.Effect<A, E, R>) => itemGate.withPermit(effect),
       startOver: (item: WorkItemKey) =>
         Ref.update(held, ({ items, settled }) => ({
           items: without(items, item),

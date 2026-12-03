@@ -139,7 +139,10 @@ const memoryHoldersLayer = Layer.unwrap(
     Layer.merge(
       Layer.succeed(TriggerObservation, {
         ...TriggerObservation.defaultValue(),
-        startOver: (ref) => Ref.update(startOvers, (all) => [...all, `Trigger observation ${keyOf(ref)}`]),
+        startOver: (item, deleteRecords) =>
+          deleteRecords.pipe(
+            Effect.andThen(Ref.update(startOvers, (all) => [...all, `Trigger observation ${item}`])),
+          ),
       }),
       Layer.succeed(WorkflowRun, {
         ...WorkflowRun.defaultValue(),

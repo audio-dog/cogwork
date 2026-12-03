@@ -34,13 +34,10 @@ import { branchBelongsToTicketSlug, ticketSlug } from "./worktree-naming";
 const runEndDeadline = "5 seconds";
 const claimReleaseInterval = "25 millis";
 
-const controlStoreFailure = (message: string, retryable: boolean) =>
+const storeFailure = (message: string, retryable: boolean) =>
   ControlStoreFailure.make({ operation: "start over a work item", message, retryable });
 
-const storeFailure = (message: string, retryable: boolean) =>
-  Effect.fail(controlStoreFailure(message, retryable));
-
-const ledgerFailure = (error: RunLedgerError) => storeFailure(error.message, error.retryable);
+const ledgerFailure = (error: RunLedgerError) => Effect.fail(storeFailure(error.message, error.retryable));
 
 const gitRefusal = (message: string) => Effect.fail(new StartOverRefused({ reason: "git-failed", message }));
 
@@ -87,23 +84,13 @@ const runActive = (key: WorkItemKey) =>
     message: `A Run of ${key} is active. Wait for it to end, then start over.`,
   });
 
-const refusedByClaim = (key: WorkItemKey) => (error: CoordinationError) =>
-  Effect.fail(
-    error.reason === "claim-held" ? runActive(key) : controlStoreFailure(error.message, error.retryable),
-  );
+const coordinationFailure = (key: WorkItemKey) => (error: CoordinationError) =>
+  Effect.fail(error.reason === "claim-held" ? runActive(key) : storeFailure(error.message, error.retryable));
 
 const claimHeld = (coordination: CoordinationService, item: TrackerItem) =>
   coordination.read(item).pipe(
     Effect.map(({ claim }) => claim !== null),
-    Effect.catchTag("CoordinationError", refusedByClaim(keyOf(item))),
-  );
-
-const refuseWhileClaimed = (coordination: CoordinationService, item: TrackerItem) =>
-  claimHeld(coordination, item).pipe(
-    Effect.filterOrFail(
-      (held) => !held,
-      () => runActive(keyOf(item)),
-    ),
+    Effect.catchTag("CoordinationError", coordinationFailure(keyOf(item))),
   );
 
 const stopRun = (control: RunControlService) => (run: RunRecord) =>
@@ -205,7 +192,7 @@ export const startOver = Effect.fn("Daemon.StartOver")(
         Effect.timeoutOrElse({ duration: runEndDeadline, orElse: () => Effect.fail(runDidNotEnd(key)) }),
       );
     }
-    yield* refuseWhileClaimed(coordination, item);
+    if (yield* claimHeld(coordination, item)) return yield* runActive(key);
     const pullRequestTarget = yield* cogworkPullRequest(item);
     if (pullRequestTarget !== null) {
       const sourceControl = yield* SourceControlProvider;
@@ -216,26 +203,29 @@ export const startOver = Effect.fn("Daemon.StartOver")(
     if (worktreeTarget !== null) {
       yield* (yield* WorktreeManager).removeItemWorktree(worktreeTarget.workspace, worktreeTarget.branch);
     }
-    yield* coordination
-      .startOver(item)
-      .pipe(
-        Effect.catchTag("CoordinationError", refusedByClaim(key)),
-        Effect.andThen(observationStore.removeItem(key)),
-        Effect.andThen(plans.removeItem(key)),
-        Effect.andThen(ledger.deleteRunsForItem(item.workspace, workItem)),
-        sql.withTransaction,
-        store.withWrite,
-      );
-    yield* (yield* TriggerObservation).startOver(item);
-    yield* (yield* WorkflowRun).startOver(key);
+    yield* (yield* TriggerObservation)
+      .startOver(
+        key,
+        coordination
+          .startOver(item)
+          .pipe(
+            Effect.catchTag("CoordinationError", coordinationFailure(key)),
+            Effect.andThen(observationStore.removeItem(key)),
+            Effect.andThen(plans.removeItem(key)),
+            Effect.andThen(ledger.deleteRunsForItem(item.workspace, workItem)),
+            sql.withTransaction,
+            store.withWrite,
+          ),
+      )
+      .pipe(Effect.andThen((yield* WorkflowRun).startOver(key)), Effect.uninterruptible);
     yield* (yield* DaemonEventBus).publish(
       DaemonEventInput.ItemStartedOver({ workspace: item.workspace, workItem }),
     );
     yield* deleteParkNotices(item);
   },
   Effect.catchTags({
-    SqlError: (error) => storeFailure(error.message, true),
-    TriggerObservationStoreError: (error) => storeFailure(error.message, true),
+    SqlError: (error) => Effect.fail(storeFailure(error.message, true)),
+    TriggerObservationStoreError: (error) => Effect.fail(storeFailure(error.message, true)),
     RunLedgerError: ledgerFailure,
     GitError: (error) =>
       gitRefusal(

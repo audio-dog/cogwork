@@ -1,4 +1,4 @@
-import { keyOf, ParkReason, type WorkflowCatalogKey } from "@cogwork/contracts";
+import { keyOf, ParkReason, type WorkflowCatalogKey, type WorkItemKey } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import * as PubSub from "effect/PubSub";
@@ -91,6 +91,15 @@ export const make = (
       return outcome === "redelivered" ? [] : [event];
     });
 
+    const observeAndHold = Effect.fn("TriggerObservation.observeAndHold")(function* (
+      item: WorkItemKey,
+      addressed: ReadonlyArray<TriggerEvent>,
+    ) {
+      const observed = yield* Effect.forEach(addressed, firstObserved, { concurrency: 1 });
+      yield* conditionState.report(item, addressed);
+      return observed.flat();
+    });
+
     const publishMatches = (
       active: ReadonlyArray<TriggerSubscription>,
       events: ReadonlyArray<TriggerEvent>,
@@ -143,7 +152,7 @@ export const make = (
       if (!passesGate) return;
       const active = yield* activeSubscriptions(source, subscriptions);
       if (active.length === 0) return;
-      yield* admitOccurrence(source, active, event);
+      yield* conditionState.exclusive(admitOccurrence(source, active, event));
     });
 
     const admitConditionState = Effect.fn("TriggerObservation.admitConditionState")(function* (
@@ -158,9 +167,8 @@ export const make = (
       const addressed = conditionEventsOf(state).filter(
         (event) => addressedSubscriptions(active, event).length > 0,
       );
-      const observed = yield* Effect.forEach(addressed, firstObserved, { concurrency: 1 });
-      yield* conditionState.report(keyOf(state.key), addressed);
-      yield* publishMatches(active, observed.flat());
+      const observed = yield* conditionState.exclusive(observeAndHold(keyOf(state.key), addressed));
+      yield* publishMatches(active, observed);
     });
 
     const admit = (

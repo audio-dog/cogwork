@@ -1,10 +1,9 @@
 import {
   type ControlStoreFailure,
-  keyOf,
   type SchedulerQueue,
   type TriggerSourceHealth,
   type WorkflowCatalog,
-  type WorkItemRef,
+  type WorkItemKey,
 } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -38,9 +37,10 @@ export interface TriggerObservationService {
   readonly health: Effect.Effect<ReadonlyArray<TriggerSourceHealth>>;
   readonly catalog: WorkflowCatalog["entries"];
   readonly refresh: Effect.Effect<void>;
-  // Call it after the item's records are deleted and committed. Before that, a read of the item
-  // finds the old source revision and holds it as observed again.
-  readonly startOver: (ref: WorkItemRef) => Effect.Effect<void>;
+  readonly startOver: <E, R>(
+    item: WorkItemKey,
+    deleteRecords: Effect.Effect<void, E, R>,
+  ) => Effect.Effect<void, E, R>;
 }
 
 export const make = Effect.gen(function* () {
@@ -75,12 +75,18 @@ export const make = Effect.gen(function* () {
     publishedSubscriptions: publishedSubscriptions(),
   });
 
-  const startOver = Effect.fn("TriggerObservation.startOver")(function* (ref: WorkItemRef) {
-    const item = keyOf(ref);
-    yield* conditionState.startOver(item);
-    yield* startOverSources(sources, item);
+  const startOver = Effect.fn("TriggerObservation.startOver")(function* <E, R>(
+    item: WorkItemKey,
+    deleteRecords: Effect.Effect<void, E, R>,
+  ) {
+    yield* conditionState.exclusive(
+      deleteRecords.pipe(
+        Effect.andThen(conditionState.startOver(item)),
+        Effect.andThen(startOverSources(sources, item)),
+      ),
+    );
     yield* decisions.enqueue([item]);
-  });
+  }, Effect.uninterruptible);
 
   return {
     eligible,
@@ -106,7 +112,7 @@ const unavailableObservation: TriggerObservationService = {
   health: Effect.succeed([]),
   catalog: [],
   refresh: Effect.void,
-  startOver: () => Effect.void,
+  startOver: (_item, deleteRecords) => deleteRecords,
 };
 
 export const TriggerObservation = Context.Reference<TriggerObservationService>(
