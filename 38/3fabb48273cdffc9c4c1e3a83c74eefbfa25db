@@ -1,0 +1,47 @@
+packages/engine/src/stacked-implement-template.test.ts
+  s_440326771a947b::t_4e02e4a91d1535 1-83
+packages/engine/src/workflow-catalog.test.ts
+  s_440326771a947b::t_28403401ceda1d 44
+packages/engine/src/workflow-templates.test.ts
+  s_440326771a947b::t_21c16c31cf6d82 16
+docs/spec/customizable-workflows-workflow-templates.md
+  s_117759bd4b2f34::t_cc29365ceeb782 6,8,10
+packages/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md
+  s_117759bd4b2f34::t_7c790735645370 1-128
+packages/engine/operating-instructions/stacked-implement-agent/LOCAL-GATE.md
+  s_c7f0ed82081a06::t_7fac4ff381ae6a 1-59
+packages/engine/src/workflow-templates-access.test.ts
+  s_117759bd4b2f34::t_a46b6ca82818c2 9,30-33,50,56,80-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "383fabb48273cdffc9c4c1e3a83c74eefbfa25db",
+  "prompts": {},
+  "sessions": {
+    "s_117759bd4b2f34": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "581d9879-ef48-4e04-8f0b-062a816d11ee",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_440326771a947b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "66f2519e-6cb7-4a1d-9a5e-d2dcf07407f2",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c7f0ed82081a06": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "249b2192-f782-49c5-8bb3-258f40d5628a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
