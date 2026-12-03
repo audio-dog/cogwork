@@ -1,0 +1,19 @@
+configs/lint/oxlint/shekohex.ts
+  s_ebc9a472d260c3::t_b33b522ea85b32 25-26,48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f4fbd911563f534037e5ee1d4adda0fe0740bbaf",
+  "prompts": {},
+  "sessions": {
+    "s_ebc9a472d260c3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6d13d23e-cd2f-4c86-81af-23f9bc1b8e2a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
