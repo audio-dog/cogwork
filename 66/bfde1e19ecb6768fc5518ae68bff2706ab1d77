@@ -1,0 +1,33 @@
+configs/lint/oxlint/anti-slop.ts
+  s_ebc9a472d260c3::t_cb0e40a600bf77 5,26,42
+packages/engine/src/github/client-pulls.test.ts
+  s_ebc9a472d260c3::t_412da0f8a07bdf 135
+packages/engine/src/github/client-stacks.ts
+  s_ebc9a472d260c3::t_872f509efe95e9 11-21,23,43
+packages/engine/src/publish-pull-request-tool.test.ts
+  s_ebc9a472d260c3::t_4560433c20cea2 21,128-131
+packages/engine/src/publish-pull-request-tool.ts
+  s_ebc9a472d260c3::t_cabbfab0178dc6 11-14
+packages/engine/src/pull-request-publication.ts
+  s_ebc9a472d260c3::t_0f9563b654fe2a 118-119
+packages/engine/src/trigger-observation-eligibility.ts
+  s_ebc9a472d260c3::t_fab3e209b79094 232-234
+packages/engine/src/workflow-run-engine-tools.ts
+  s_ebc9a472d260c3::t_cc4cf2cd2ddfb8 81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "66bfde1e19ecb6768fc5518ae68bff2706ab1d77",
+  "prompts": {},
+  "sessions": {
+    "s_ebc9a472d260c3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6d13d23e-cd2f-4c86-81af-23f9bc1b8e2a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
