@@ -274,7 +274,7 @@ const runStarts: Job = (gates, runStarted, ledger) =>
     Effect.map(() => "completed" as const),
   );
 
-const failsBeforeItsRun: Job = () => Effect.die(new Error("the Claim was refused"));
+const crashesBeforeItsRun: Job = () => Effect.die(new Error("the job crashed"));
 
 const inFlightLayer = (admissions: ReadonlyArray<TriggerAdmission>, job: Job) =>
   schedulerLayer(config).pipe(
@@ -353,7 +353,7 @@ const dayMillis = Duration.toMillis(Duration.days(1));
 
 describe("Scheduler daily budget", () => {
   it.effect(
-    "charges no Run for a job that fails before its Run starts, and waits before it tries again",
+    "charges no Run for a job that crashes before its Run starts, and waits before it tries again",
     () =>
       Effect.gen(function* () {
         const scheduler = yield* Scheduler;
@@ -365,7 +365,7 @@ describe("Scheduler daily budget", () => {
 
         yield* TestClock.adjust(recheckInterval);
         assert.strictEqual(yield* scheduler.tick(), 1);
-      }).pipe(Effect.provide(inFlightLayer([admissionAt(1)], failsBeforeItsRun))),
+      }).pipe(Effect.provide(inFlightLayer([admissionAt(1)], crashesBeforeItsRun))),
   );
 
   it.effect(
