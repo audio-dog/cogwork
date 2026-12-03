@@ -1,0 +1,81 @@
+docs/spec/customizable-workflows-workflow-templates.md
+  s_ebc9a472d260c3::t_6354dba594597c 6,8,10
+packages/engine/GLOSSARY-coordination.md
+  s_ebc9a472d260c3::t_7349b7fca823dc 38
+packages/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md
+  s_ebc9a472d260c3::t_42b0998e254efe 1-128
+packages/engine/operating-instructions/stacked-implement-agent/LOCAL-GATE.md
+  s_ebc9a472d260c3::t_334a2546969eea 1-59
+packages/engine/src/context-assembler-operating-instructions.test.ts
+  s_ebc9a472d260c3::t_eeed15ad8fbd79 200
+packages/engine/src/context-assembler.ts
+  s_ebc9a472d260c3::t_d17c74dcae31b2 90
+packages/engine/src/issue-workflow-catalog.ts
+  s_ebc9a472d260c3::t_929991d3e3d771 8-9,360-365
+packages/engine/src/publish-pull-request-tool.test.ts
+  s_ebc9a472d260c3::t_cf8eb5708ad562 4,19,21-31,35,44,53-58,63,65-67,92-104,108-113,121-128,132-139,155,165,174-176,179,201,244,268-294,353-483
+packages/engine/src/publish-pull-request-tool.ts
+  s_ebc9a472d260c3::t_3095c999626600 15
+packages/engine/src/pull-request-publication-fixtures.ts
+  s_ebc9a472d260c3::t_434b5c080888ec 1-50
+packages/engine/src/pull-request-publication-verify.test.ts
+  s_ebc9a472d260c3::t_9d0da770b0e574 1-94
+packages/engine/src/pull-request-publication.ts
+  s_ebc9a472d260c3::t_6c25fa8763032f 1-6,11,14-15,23,37,47-80,116,127,139,145,153-158,160-178,186-188,192-197,210,213,216,219-234,236-252
+packages/engine/src/stacked-command-rules.ts
+  s_ebc9a472d260c3::t_05d21e50c50d70 1-18
+packages/engine/src/stacked-implement-template.test.ts
+  s_ebc9a472d260c3::t_86b1760e9f5bd6 1-85
+packages/engine/src/stacked-implement-template.ts
+  s_ebc9a472d260c3::t_76c0f29cd9574d 1-61
+packages/engine/src/workflow-action-entry.ts
+  s_ebc9a472d260c3::t_ca0d49f84d77a3 2,60
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_ebc9a472d260c3::t_e34beff1eacbc4 295-299
+packages/engine/src/workflow-action-plan-pull-requests.test.ts
+  s_ebc9a472d260c3::t_399d757bcf0ecc 50,221,378-382
+packages/engine/src/workflow-action-plan-slack.test.ts
+  s_ebc9a472d260c3::t_364c9405612836 13,32,105
+packages/engine/src/workflow-action-plan.ts
+  s_ebc9a472d260c3::t_79b244d5db8e70 7,48,117,132,156-160,162,183
+packages/engine/src/workflow-actions-issue.test.ts
+  s_ebc9a472d260c3::t_99cae5aba343b5 220
+packages/engine/src/workflow-actions-publication.ts
+  s_ebc9a472d260c3::t_23620bb5fc6e10 32
+packages/engine/src/workflow-actions-slack.test.ts
+  s_ebc9a472d260c3::t_f3444b2f51d550 62
+packages/engine/src/workflow-actions-source-control.test.ts
+  s_ebc9a472d260c3::t_e1fd202ff2d3f5 95
+packages/engine/src/workflow-catalog.test.ts
+  s_ebc9a472d260c3::t_fe88cfcca569e1 44
+packages/engine/src/workflow-catalog.ts
+  s_ebc9a472d260c3::t_9511b420aff24c 24-29
+packages/engine/src/workflow-run-engine-tools.ts
+  s_ebc9a472d260c3::t_a84de502784a18 9,49,90
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  s_ebc9a472d260c3::t_ff808f5781fb07 5,24-29,96,110,121-139,176-182,303-322
+packages/engine/src/workflow-templates-access.test.ts
+  s_ebc9a472d260c3::t_810d79aa4b165e 9,30-33,50,56,80-93
+packages/engine/src/workflow-templates.test.ts
+  s_ebc9a472d260c3::t_70622dc2d3de2a 16
+packages/engine/src/worktree-setup-tool.test.ts
+  s_ebc9a472d260c3::t_51ae88560f0945 10,51
+packages/engine/src/worktree.ts
+  s_ebc9a472d260c3::t_dde1752df5b63d 348
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "215e7672a8903c13513d2752895633bd74175ca0",
+  "prompts": {},
+  "sessions": {
+    "s_ebc9a472d260c3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6d13d23e-cd2f-4c86-81af-23f9bc1b8e2a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
