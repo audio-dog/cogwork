@@ -1,0 +1,19 @@
+packages/engine/src/github/client-pulls.test.ts
+  s_d9cd31c2b8f245::t_db69b456c9a6e9 157-161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "63e88eda70dcbfd4539321b671731c843ff573e4",
+  "prompts": {},
+  "sessions": {
+    "s_d9cd31c2b8f245": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d3fb03a6-8fc6-4784-b476-b20be4562ddf",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
