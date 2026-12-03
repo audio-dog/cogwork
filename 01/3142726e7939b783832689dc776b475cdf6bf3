@@ -1,0 +1,27 @@
+packages/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md
+  s_117759bd4b2f34::t_8b3a5cf17ab740 29
+packages/engine/operating-instructions/stacked-implement-agent/LOCAL-GATE.md
+  s_117759bd4b2f34::t_8e12fbc526f447 54
+packages/engine/src/context-assembler-operating-instructions.test.ts
+  s_117759bd4b2f34::t_3549ad65820690 200
+packages/engine/src/stacked-implement-template.test.ts
+  s_117759bd4b2f34::t_1b4b4c1fc7461c 8-13,15-38,40-83
+packages/engine/src/stacked-implement-template.ts
+  s_117759bd4b2f34::t_9d8b26d678679f 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "013142726e7939b783832689dc776b475cdf6bf3",
+  "prompts": {},
+  "sessions": {
+    "s_117759bd4b2f34": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "581d9879-ef48-4e04-8f0b-062a816d11ee",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
