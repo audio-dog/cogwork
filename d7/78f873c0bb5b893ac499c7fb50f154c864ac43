@@ -1,0 +1,20 @@
+packages/engine/src/subagent-runner.test.ts
+  h_46518a29d4dd91 5,67,110-113,116-119,126
+packages/engine/src/tool-gate-fixtures.ts
+  h_46518a29d4dd91 86
+packages/engine/src/tool-gate-http.ts
+  h_46518a29d4dd91 49,56
+packages/engine/src/worktree-setup-tool.test.ts
+  h_46518a29d4dd91 60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d778f873c0bb5b893ac499c7fb50f154c864ac43",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
