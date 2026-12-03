@@ -176,6 +176,10 @@ export const step = (position: number, entry: string, comment = "") =>
 
 export const sourceWorkspace: RegisteredWorkspace = { ...workspace, repository: "owner/repo" };
 const githubSourceControl = SourceControlType.make("github");
+export const sourceRegistryLayer = Layer.succeed(
+  WorkspaceRegistry,
+  readOnlyRegistry({ ...emptyRegistry, workspaces: [sourceWorkspace] }),
+);
 export const pullRequest = {
   number: 820,
   url: "https://github.com/owner/repo/pull/820",
@@ -298,10 +302,14 @@ export class ActionPlanProbe extends Context.Service<
   );
 }
 
-const viewAt = (barrierAtMillis: number) => ({
-  ...fold({ claim: null, attempts: [], handbacks: [], parks: [], revision: null }, "cogwork", 0),
-  barrierAtMillis,
-});
+const viewAt = (barrierAtMillis: number) => {
+  const unclaimed = fold(
+    { claim: null, attempts: [], handbacks: [], parks: [], revision: null },
+    "cogwork",
+    0,
+  );
+  return { ...unclaimed, barrierAtMillis };
+};
 
 const coordinationLayer = Layer.effect(
   Coordination,
@@ -369,64 +377,63 @@ const trackerLayer = Layer.effect(
   }),
 );
 
-const slackLayer = Layer.effect(
-  SlackWrite,
-  Effect.map(ActionPlanProbe, (probe) => {
-    const record = (value: string) => Ref.update(probe.calls, (current) => [...current, value]);
-    const receipt = (channel: SlackChannelId, ts: string, threadTs: string | null) => ({
-      team: slackTeam,
-      channel,
-      ts: decodeSlackTs(ts),
-      threadTs: threadTs ? decodeSlackTs(threadTs) : null,
-    });
-    const draftOutcomes = new Map<string, () => Effect.Effect<void, SlackWriteError>>([
-      [
-        "unknown",
-        () =>
-          Effect.fail(
-            new SlackWriteError({
-              reason: "draft-outcome-unknown",
-              retryable: false,
-              message: "Slack draft outcome is unknown",
-            }),
-          ),
-      ],
-      ["crash", () => Effect.die("crashed after draft")],
-    ]);
-    return {
-      sendMessage: (channel, message, writeKey) =>
-        record(`send:${channel}:${message}:${writeKey}`).pipe(
-          Effect.andThen(
-            Ref.get(probe.calls).pipe(
-              Effect.flatMap((calls) => {
-                const firstRateLimit =
-                  message === "rate-limit" &&
-                  calls.filter((call) => call === `send:${channel}:${message}:${writeKey}`).length === 1;
-                return firstRateLimit
-                  ? Effect.fail(
-                      new SlackWriteError({
-                        reason: "rate-limited",
-                        retryable: true,
-                        message: "Slack rate limited the write",
-                      }),
-                    )
-                  : Effect.succeed(receipt(channel, "901.000", null));
-              }),
-            ),
-          ),
+const rateLimited = new SlackWriteError({
+  reason: "rate-limited",
+  retryable: true,
+  message: "Slack rate limited the write",
+});
+
+const draftOutcomes = new Map<string, () => Effect.Effect<void, SlackWriteError>>([
+  [
+    "unknown",
+    () =>
+      Effect.fail(
+        new SlackWriteError({
+          reason: "draft-outcome-unknown",
+          retryable: false,
+          message: "Slack draft outcome is unknown",
+        }),
+      ),
+  ],
+  ["crash", () => Effect.die("crashed after draft")],
+]);
+
+const receipt = (channel: SlackChannelId, ts: string, threadTs: string | null) => ({
+  team: slackTeam,
+  channel,
+  ts: decodeSlackTs(ts),
+  threadTs: threadTs ? decodeSlackTs(threadTs) : null,
+});
+
+const slackWriteOf = (probe: typeof ActionPlanProbe.Service) => {
+  const record = (value: string) => Ref.update(probe.calls, (current) => [...current, value]);
+  return {
+    sendMessage: (channel, message, writeKey) => {
+      const call = `send:${channel}:${message}:${writeKey}`;
+      const isFirstRateLimit = (calls: ReadonlyArray<string>) =>
+        message === "rate-limit" && calls.filter((recorded) => recorded === call).length === 1;
+      return record(call).pipe(
+        Effect.andThen(Ref.get(probe.calls)),
+        Effect.flatMap((calls) =>
+          isFirstRateLimit(calls)
+            ? Effect.fail(rateLimited)
+            : Effect.succeed(receipt(channel, "901.000", null)),
         ),
-      replyInThread: (target, message, writeKey) =>
-        record(`reply:${target.threadTs}:${message}:${writeKey}`).pipe(
-          Effect.map(() => receipt(target.channel, "902.000", target.threadTs)),
-        ),
-      addReaction: (target, emoji) => record(`reaction:${target.ts}:${emoji}`),
-      draftReply: (target, message) =>
-        record(`draft:${target.threadTs}:${message}`).pipe(
-          Effect.andThen(draftOutcomes.get(message)?.() ?? Effect.void),
-        ),
-    };
-  }),
-);
+      );
+    },
+    replyInThread: (target, message, writeKey) =>
+      record(`reply:${target.threadTs}:${message}:${writeKey}`).pipe(
+        Effect.map(() => receipt(target.channel, "902.000", target.threadTs)),
+      ),
+    addReaction: (target, emoji) => record(`reaction:${target.ts}:${emoji}`),
+    draftReply: (target, message) =>
+      record(`draft:${target.threadTs}:${message}`).pipe(
+        Effect.andThen(draftOutcomes.get(message)?.() ?? Effect.void),
+      ),
+  } satisfies typeof SlackWrite.Service;
+};
+
+const slackLayer = Layer.effect(SlackWrite, Effect.map(ActionPlanProbe, slackWriteOf));
 
 const adapterLayers = Layer.mergeAll(coordinationLayer, trackerLayer, slackLayer).pipe(
   Layer.provideMerge(ActionPlanProbe.layer),
@@ -469,7 +476,7 @@ export const pullRequestWrites = <E = never>({
       SourceControlProvider,
       Effect.map(ActionPlanProbe, (probe) => ({
         ...emptySourceControl,
-        resolvePullRequest: () => Effect.succeed(pullRequest),
+        resolvePullRequest: () => Effect.succeed({ ...pullRequest }),
         recordPullRequestPush: (_workspace, resolved, origin) =>
           Ref.update(probe.pushOrigins, (current) => [...current, origin]).pipe(
             Effect.map(() => pullRequestUpdate(resolved, origin)),
@@ -478,8 +485,8 @@ export const pullRequestWrites = <E = never>({
           Effect.succeed(pullRequestUpdate(resolved, origin)),
       })),
     ),
-    Layer.mock(WorktreeManager, { pushBranchIfAhead: () => Effect.succeed(branchAhead) }),
-    Layer.succeed(WorkspaceRegistry, readOnlyRegistry({ ...emptyRegistry, workspaces: [sourceWorkspace] })),
+    Layer.mock(WorktreeManager, { pushBranchIfAhead: () => Effect.sync(() => branchAhead) }),
+    sourceRegistryLayer,
   ).pipe(Layer.provideMerge(requirementsWith(artifacts ?? workflowArtifactStoreLayer)));
 
 export const failingArtifacts = Layer.mock(WorkflowArtifactStore, {

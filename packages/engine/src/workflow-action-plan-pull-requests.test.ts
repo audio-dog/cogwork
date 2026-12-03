@@ -17,8 +17,6 @@ import * as Struct from "effect/Struct";
 
 import { GitError } from "./git";
 import { githubSourceControlActionEntries } from "./github/provider";
-import { emptyRegistry } from "./projector";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { RunLedger } from "./run-ledger";
 import { emptyService as emptySourceControl, SourceControlProvider } from "./source-control";
 import { temporaryControlStoreLayer } from "./testing/temporary-control-store";
@@ -45,6 +43,7 @@ import {
   pullRequestWrites,
   ref,
   requirements,
+  sourceRegistryLayer,
   sourceStep,
   sourceWorkspace,
   workflow,
@@ -55,6 +54,76 @@ import {
   controlStoreLayer as workflowArtifactControlStoreLayer,
 } from "./workflow-artifact-store";
 import { PullRequestReadiness, WorktreeManager } from "./worktree";
+
+const reviewedPullRequest = { number: 826, url: "https://github.com/owner/repo/pull/826" };
+const reviewSourceControlLayer = Layer.effect(
+  SourceControlProvider,
+  Effect.map(ActionPlanProbe, (probe) => ({
+    ...emptySourceControl,
+    postReview: (_workspace, _pullRequest, event, input, origin) =>
+      Ref.update(probe.calls, (calls) => [...calls, `review:${event}:${input.commitId}`]).pipe(
+        Effect.map(() => pullRequestUpdate(reviewedPullRequest, origin)),
+      ),
+    draftReview: (_workspace, _pullRequest, input, origin) =>
+      Ref.update(probe.calls, (calls) => [...calls, `draft:${input.commitId}`]).pipe(
+        Effect.map(() => pullRequestUpdate(reviewedPullRequest, origin)),
+      ),
+  })),
+);
+const reviewWrites = Layer.mergeAll(
+  requirements,
+  reviewSourceControlLayer.pipe(Layer.provideMerge(requirements)),
+  sourceRegistryLayer,
+);
+
+const behindReason = "head 811-behind is not ahead of origin/main";
+const fetchFailure = "could not fetch origin";
+const readinessByHead: Record<string, Effect.Effect<PullRequestReadiness, GitError>> = {
+  "811-ahead": Effect.succeed(PullRequestReadiness.Ready({ headBranch: "811-ahead", baseBranch: "main" })),
+  "811-behind": Effect.succeed(PullRequestReadiness.Declined({ reason: behindReason })),
+  "811-offline": Effect.fail(
+    new GitError({ command: "git fetch origin", message: fetchFailure, retryable: true }),
+  ),
+};
+const readinessWorktreeLayer = Layer.mock(WorktreeManager, {
+  pullRequestReadiness: (_workspace, _item, headBranch = "") =>
+    readinessByHead[headBranch] ?? Effect.die(`unexpected head ${headBranch}`),
+});
+
+const openSourceControlLayer = Layer.effect(
+  SourceControlProvider,
+  Effect.map(ActionPlanProbe, (probe) => ({
+    ...emptySourceControl,
+    openWorkflowPullRequest: (_workspace, input) =>
+      Ref.update(probe.calls, (calls) => [...calls, `open:${input.headBranch}->${input.baseBranch}`]).pipe(
+        Effect.map(() =>
+          WorkflowActionArtifact.make({
+            kind: "PullRequestOpened",
+            workspace: sourceWorkspace.config.id,
+            issue: decodeItem("#830"),
+            url: "https://github.com/owner/repo/pull/830",
+            origin: input.origin,
+          }),
+        ),
+      ),
+  })),
+);
+const recordingWorktreeLayer = Layer.unwrap(
+  Effect.map(ActionPlanProbe, (probe) =>
+    Layer.mock(WorktreeManager, {
+      pullRequestReadiness: (_workspace, _item, headBranch = "") =>
+        Ref.update(probe.calls, (calls) => [...calls, "readiness"]).pipe(
+          Effect.map(() => PullRequestReadiness.Ready({ headBranch, baseBranch: "main" })),
+        ),
+      pushBranch: (_workspace, headBranch) =>
+        Ref.update(probe.calls, (calls) => [...calls, `push:${headBranch}`]),
+    }),
+  ),
+);
+const openPullRequestWrites = Layer.mergeAll(
+  Layer.mergeAll(openSourceControlLayer, recordingWorktreeLayer).pipe(Layer.provideMerge(requirements)),
+  sourceRegistryLayer,
+);
 
 describe("Workflow action plan", () => {
   it.effect("freezes the named pull request head and rejects review comments outside its diff", () =>
@@ -150,16 +219,14 @@ describe("Workflow action plan", () => {
     }).pipe(Effect.provide(NodeCrypto.layerDigest)),
   );
 
-  it.effect("posts each review event once and creates one pending review", () => {
-    const reviewedPullRequest = { number: 826, url: "https://github.com/owner/repo/pull/826" };
-    const initial = plan([
-      namedPullRequestStep(0, "github.post-review", [{ id: "event", value: "approve" }]),
-      namedPullRequestStep(1, "github.post-review", [{ id: "event", value: "comment" }]),
-      namedPullRequestStep(2, "github.post-review", [{ id: "event", value: "request-changes" }]),
-      namedPullRequestStep(3, "github.draft-review"),
-    ]);
-
-    return Effect.gen(function* () {
+  it.effect("posts each review event once and creates one pending review", () =>
+    Effect.gen(function* () {
+      const initial = plan([
+        namedPullRequestStep(0, "github.post-review", [{ id: "event", value: "approve" }]),
+        namedPullRequestStep(1, "github.post-review", [{ id: "event", value: "comment" }]),
+        namedPullRequestStep(2, "github.post-review", [{ id: "event", value: "request-changes" }]),
+        namedPullRequestStep(3, "github.draft-review"),
+      ]);
       const probe = yield* ActionPlanProbe;
       yield* (yield* WorkflowActionPlanStore).create(initial);
       yield* executeWorkflowActionPlan(initial, admission);
@@ -170,50 +237,24 @@ describe("Workflow action plan", () => {
         "review:request-changes:abc123",
         "draft:abc123",
       ]);
-    }).pipe(
-      Effect.provide(
-        Layer.mergeAll(
-          requirements,
-          Layer.effect(
-            SourceControlProvider,
-            Effect.map(ActionPlanProbe, (probe) => ({
-              ...emptySourceControl,
-              postReview: (_workspace, _pullRequest, event, input, origin) =>
-                Ref.update(probe.calls, (calls) => [...calls, `review:${event}:${input.commitId}`]).pipe(
-                  Effect.map(() => pullRequestUpdate(reviewedPullRequest, origin)),
-                ),
-              draftReview: (_workspace, _pullRequest, input, origin) =>
-                Ref.update(probe.calls, (calls) => [...calls, `draft:${input.commitId}`]).pipe(
-                  Effect.map(() => pullRequestUpdate(reviewedPullRequest, origin)),
-                ),
-            })),
-          ).pipe(Layer.provideMerge(requirements)),
-          Layer.succeed(
-            WorkspaceRegistry,
-            readOnlyRegistry({ ...emptyRegistry, workspaces: [sourceWorkspace] }),
-          ),
-        ),
-      ),
-      Effect.scoped,
-    );
-  });
+    }).pipe(Effect.provide(reviewWrites), Effect.scoped),
+  );
 
-  it.effect("completes a pull request push without a write when there are no new commits", () => {
-    const initial = plan([sourceStep("github.push-to-this-pull-request")]);
-    return Effect.gen(function* () {
+  it.effect("completes a pull request push without a write when there are no new commits", () =>
+    Effect.gen(function* () {
+      const initial = plan([sourceStep("github.push-to-this-pull-request")]);
       const probe = yield* ActionPlanProbe;
       yield* (yield* WorkflowActionPlanStore).create(initial);
       const result = yield* executeWorkflowActionPlan(initial, admission);
 
       assert.deepStrictEqual(result, WorkflowActionPlanExecution.Complete({ handOff: null }));
       assert.isEmpty(yield* Ref.get(probe.pushOrigins));
-    }).pipe(Effect.provide(pullRequestWrites({ branchAhead: false })), Effect.scoped);
-  });
+    }).pipe(Effect.provide(pullRequestWrites({ branchAhead: false })), Effect.scoped),
+  );
 
-  it.effect("records the Run origin when it pushes new pull request commits", () => {
-    const initial = plan([sourceStep("github.push-to-this-pull-request")]);
-
-    return Effect.gen(function* () {
+  it.effect("records the Run origin when it pushes new pull request commits", () =>
+    Effect.gen(function* () {
+      const initial = plan([sourceStep("github.push-to-this-pull-request")]);
       const probe = yield* ActionPlanProbe;
       yield* (yield* WorkflowActionPlanStore).create(initial);
       yield* executeWorkflowActionPlan(initial, admission);
@@ -221,37 +262,33 @@ describe("Workflow action plan", () => {
         attempt: initial.attempt,
         writeKey: "write-0",
       });
-    }).pipe(Effect.provide(pullRequestWrites()), Effect.scoped);
-  });
+    }).pipe(Effect.provide(pullRequestWrites()), Effect.scoped),
+  );
 
-  it.effect("completes a push and a comment on a pull request that an earlier lineage opened", () => {
-    const earlierIssue = { ...ref, id: decodeItem("#803") };
-    const earlierOpen = WorkflowActionArtifact.make({
-      kind: "PullRequestOpened",
-      workspace: sourceWorkspace.config.id,
-      issue: decodeItem(`#${pullRequest.number}`),
-      url: pullRequest.url,
-      origin: WorkflowActionOrigin.make({
-        item: keyOf(earlierIssue),
-        workflow,
-        attempt: decodeRun("implement-attempt"),
-        writeKey: "implement-open",
-        lineage: { root: LineageId.make(keyOf(earlierIssue)), parent: null, hop: 0 },
-      }),
-    });
-    const commentStep = WorkflowActionPlanStep.make(
-      Struct.assign(sourceStep("github.comment-on-this-pull-request"), {
-        position: 1,
-        inputs: { comment: "Pushed the review fixes." },
-        writeKey: "write-1",
-      }),
-    );
-    const initial = plan([sourceStep("github.push-to-this-pull-request"), commentStep]);
-    const controlStoreArtifacts = workflowArtifactControlStoreLayer.pipe(
-      Layer.provide(temporaryControlStoreLayer),
-    );
-
-    return Effect.gen(function* () {
+  it.effect("completes a push and a comment on a pull request that an earlier lineage opened", () =>
+    Effect.gen(function* () {
+      const earlierIssue = { ...ref, id: decodeItem("#803") };
+      const earlierOpen = WorkflowActionArtifact.make({
+        kind: "PullRequestOpened",
+        workspace: sourceWorkspace.config.id,
+        issue: decodeItem(`#${pullRequest.number}`),
+        url: pullRequest.url,
+        origin: WorkflowActionOrigin.make({
+          item: keyOf(earlierIssue),
+          workflow,
+          attempt: decodeRun("implement-attempt"),
+          writeKey: "implement-open",
+          lineage: { root: LineageId.make(keyOf(earlierIssue)), parent: null, hop: 0 },
+        }),
+      });
+      const commentStep = WorkflowActionPlanStep.make(
+        Struct.assign(sourceStep("github.comment-on-this-pull-request"), {
+          position: 1,
+          inputs: { comment: "Pushed the review fixes." },
+          writeKey: "write-1",
+        }),
+      );
+      const initial = plan([sourceStep("github.push-to-this-pull-request"), commentStep]);
       const artifacts = yield* WorkflowArtifactStore;
       yield* artifacts.record(earlierOpen);
       yield* (yield* WorkflowActionPlanStore).create(initial);
@@ -269,53 +306,45 @@ describe("Workflow action plan", () => {
           { kind: "PullRequestUpdated", writeKey: "write-1" },
         ],
       );
-    }).pipe(Effect.provide(pullRequestWrites({ artifacts: controlStoreArtifacts })), Effect.scoped);
-  });
+    }).pipe(
+      Effect.provide(
+        pullRequestWrites({
+          artifacts: Layer.provide(workflowArtifactControlStoreLayer, temporaryControlStoreLayer),
+        }),
+      ),
+      Effect.scoped,
+    ),
+  );
 
-  it.effect("freezes a new pull request only when the Run branch is ahead", () => {
-    const openOperation = {
-      id: operation,
-      name: "Implement",
-      instructionPackage: null,
-      instruction: "Implement the Issue.",
-      permissionProfile: "full",
-      commands: { allow: [], deny: [] },
-      connections: [],
-      requires: [],
-      model: { harness: null, model: null, options: [] },
-      forEach: null,
-      questions: [],
-      transitions: [
-        {
-          when: [],
-          actions: [{ entry: decodeEntry("github.open-pull-request"), parameters: [] }],
-          handOff: null,
-        },
-      ],
-      hints: [],
-    } as const;
-    const document = WorkflowDocument.make({
-      name: "Implement",
-      workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
-      triggers: [],
-      operations: [openOperation],
-    });
-    const reason = "head 811-behind is not ahead of origin/main";
-    const offline = "could not fetch origin";
-    const readiness: Record<string, Effect.Effect<PullRequestReadiness, GitError>> = {
-      "811-ahead": Effect.succeed(
-        PullRequestReadiness.Ready({ headBranch: "811-ahead", baseBranch: "main" }),
-      ),
-      "811-behind": Effect.succeed(PullRequestReadiness.Declined({ reason })),
-      "811-offline": Effect.fail(
-        new GitError({ command: "git fetch origin", message: offline, retryable: true }),
-      ),
-    };
-    const worktreeLayer = Layer.mock(WorktreeManager, {
-      pullRequestReadiness: (_workspace, _item, headBranch = "") =>
-        readiness[headBranch] ?? Effect.die(`unexpected head ${headBranch}`),
-    });
-    return Effect.gen(function* () {
+  it.effect("freezes a new pull request only when the Run branch is ahead", () =>
+    Effect.gen(function* () {
+      const openOperation = {
+        id: operation,
+        name: "Implement",
+        instructionPackage: null,
+        instruction: "Implement the Issue.",
+        permissionProfile: "full",
+        commands: { allow: [], deny: [] },
+        connections: [],
+        requires: [],
+        model: { harness: null, model: null, options: [] },
+        forEach: null,
+        questions: [],
+        transitions: [
+          {
+            when: [],
+            actions: [{ entry: decodeEntry("github.open-pull-request"), parameters: [] }],
+            handOff: null,
+          },
+        ],
+        hints: [],
+      } as const;
+      const document = WorkflowDocument.make({
+        name: "Implement",
+        workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
+        triggers: [],
+        operations: [openOperation],
+      });
       const worktrees = yield* WorktreeManager;
       const build = (runBranch: string) =>
         buildWorkflowActionPlan({
@@ -342,52 +371,14 @@ describe("Workflow action plan", () => {
       const unavailable = yield* Effect.flip(build("811-offline"));
 
       assert.deepStrictEqual(ready.steps[0]?.target, openPullRequestStep.target);
-      assert.deepInclude(declined, { reason: "declined", message: reason });
-      assert.deepInclude(unavailable, { reason: "unavailable", message: offline });
-    }).pipe(Effect.provide(Layer.merge(worktreeLayer, NodeCrypto.layerDigest)));
-  });
+      assert.deepInclude(declined, { reason: "declined", message: behindReason });
+      assert.deepInclude(unavailable, { reason: "unavailable", message: fetchFailure });
+    }).pipe(Effect.provide(Layer.merge(readinessWorktreeLayer, NodeCrypto.layerDigest))),
+  );
 
-  it.effect("opens the pull request from the Run branch without a second readiness check", () => {
-    const sourceControlLayer = Layer.effect(
-      SourceControlProvider,
-      Effect.map(ActionPlanProbe, (probe) => ({
-        ...emptySourceControl,
-        openWorkflowPullRequest: (_workspace, input) =>
-          Ref.update(probe.calls, (calls) => [
-            ...calls,
-            `open:${input.headBranch}->${input.baseBranch}`,
-          ]).pipe(
-            Effect.map(() =>
-              WorkflowActionArtifact.make({
-                kind: "PullRequestOpened",
-                workspace: sourceWorkspace.config.id,
-                issue: decodeItem("#830"),
-                url: "https://github.com/owner/repo/pull/830",
-                origin: input.origin,
-              }),
-            ),
-          ),
-      })),
-    );
-    const worktreeLayer = Layer.unwrap(
-      Effect.map(ActionPlanProbe, (probe) =>
-        Layer.mock(WorktreeManager, {
-          pullRequestReadiness: (_workspace, _item, headBranch = "") =>
-            Ref.update(probe.calls, (calls) => [...calls, "readiness"]).pipe(
-              Effect.map(() => PullRequestReadiness.Ready({ headBranch, baseBranch: "main" })),
-            ),
-          pushBranch: (_workspace, headBranch) =>
-            Ref.update(probe.calls, (calls) => [...calls, `push:${headBranch}`]),
-        }),
-      ),
-    );
-    const registryLayer = Layer.succeed(
-      WorkspaceRegistry,
-      readOnlyRegistry({ ...emptyRegistry, workspaces: [sourceWorkspace] }),
-    );
-    const initial = plan([openPullRequestStep]);
-
-    return Effect.gen(function* () {
+  it.effect("opens the pull request from the Run branch without a second readiness check", () =>
+    Effect.gen(function* () {
+      const initial = plan([openPullRequestStep]);
       const ledger = yield* RunLedger;
       yield* ledger.insertRun({
         id: initial.attempt,
@@ -409,14 +400,6 @@ describe("Workflow action plan", () => {
         "push:811-open-the-pull-request",
         "open:811-open-the-pull-request->main",
       ]);
-    }).pipe(
-      Effect.provide(
-        Layer.mergeAll(
-          Layer.mergeAll(sourceControlLayer, worktreeLayer).pipe(Layer.provideMerge(requirements)),
-          registryLayer,
-        ),
-      ),
-      Effect.scoped,
-    );
-  });
+    }).pipe(Effect.provide(openPullRequestWrites), Effect.scoped),
+  );
 });

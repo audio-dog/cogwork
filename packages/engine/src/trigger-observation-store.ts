@@ -65,65 +65,116 @@ const admissionJson = Schema.fromJsonString(TriggerAdmission);
 const encodeAdmission = Schema.encodeEffect(admissionJson);
 const decodeAdmission = Schema.decodeUnknownEffect(admissionJson);
 const storeError = (error: unknown) => new TriggerObservationStoreError({ message: String(error) });
+const decodeStoredAdmission = ({ payload }: StoredAdmission) =>
+  Effect.mapError(decodeAdmission(payload), storeError);
+const checkpointsOf = (rows: ReadonlyArray<StoredCheckpoint>): Checkpoints =>
+  new Map(
+    rows.map(({ workflow, trigger, active, checkpointMillis }) => [
+      `${workflow}:${trigger}`,
+      { active: active === 1, checkpointMillis },
+    ]),
+  );
 const processes = (admission: TriggerAdmission, outcome: AdmissionOutcome) =>
   outcome === "acted" || lineageActed(admission);
 const sameWorkflowRevision = (left: TriggerAdmission, right: TriggerAdmission) =>
   sameRevision(left, right) && left.subscription.workflow === right.subscription.workflow;
 
+type Checkpoints = ReadonlyMap<string, { readonly active: boolean; readonly checkpointMillis: number }>;
+
+interface AdmissionState {
+  readonly pending: ReadonlyMap<string, TriggerAdmission>;
+  readonly processed: ReadonlyMap<string, TriggerAdmission>;
+}
+
+const withCatchUpCheckpoint = (
+  subscription: TriggerSubscription,
+  checkpoints: Checkpoints,
+  atMillis: number,
+) => {
+  if (subscription.catchUp === null) return subscription;
+  const checkpoint = checkpoints.get(subscriptionKey(subscription));
+  const since = checkpoint?.active ? checkpoint.checkpointMillis : atMillis;
+  return { ...subscription, catchUp: { since } };
+};
+
 const activateSubscriptions = (
   subscriptions: ReadonlyArray<TriggerSubscription>,
-  checkpoints: ReadonlyMap<string, { readonly active: boolean; readonly checkpointMillis: number }>,
+  checkpoints: Checkpoints,
   atMillis: number,
-) =>
-  subscriptions.map((subscription) => {
-    if (subscription.catchUp === null) return subscription;
-    const checkpoint = checkpoints.get(subscriptionKey(subscription));
-    const since = checkpoint?.active ? checkpoint.checkpointMillis : atMillis;
-    return { ...subscription, catchUp: { since } };
+) => subscriptions.map((subscription) => withCatchUpCheckpoint(subscription, checkpoints, atMillis));
+
+const withPending = (
+  pending: ReadonlyMap<string, TriggerAdmission>,
+  processed: ReadonlyMap<string, TriggerAdmission>,
+  admission: TriggerAdmission,
+) => {
+  const key = admissionKey(admission);
+  return processed.has(key) ? pending : new Map(pending).set(key, admission);
+};
+
+const withAdvancedCheckpoint = (checkpoints: Checkpoints, admission: TriggerAdmission) => {
+  const key = subscriptionKey(admission.subscription);
+  const checkpoint = checkpoints.get(key);
+  if (!checkpoint) return checkpoints;
+  return new Map(checkpoints).set(key, {
+    ...checkpoint,
+    checkpointMillis: Math.max(checkpoint.checkpointMillis, checkpointOf(admission)),
   });
+};
+
+const settledAdmissions = (
+  current: AdmissionState,
+  admission: TriggerAdmission,
+  outcome: AdmissionOutcome,
+) => {
+  const key = admissionKey(admission);
+  const withdrawn = new Map(current.pending);
+  withdrawn.delete(key);
+  if (!processes(admission, outcome)) return { ...current, pending: withdrawn };
+  const pending = new Map(
+    [...withdrawn].filter(([, candidate]) => !sameWorkflowRevision(candidate, admission)),
+  );
+  return { pending, processed: new Map(current.processed).set(key, admission) };
+};
+
+const activatedCheckpoints = (
+  subscriptions: ReadonlyArray<TriggerSubscription>,
+  current: Checkpoints,
+  atMillis: number,
+) => {
+  const activated = activateSubscriptions(subscriptions, current, atMillis);
+  const activeKeys = new Set(subscriptions.map(subscriptionKey));
+  const inactive = [...current].map(
+    ([key, value]) =>
+      [key, activeKeys.has(key) ? value : { active: false, checkpointMillis: atMillis }] as const,
+  );
+  const next = activated.reduce(
+    (result, subscription) =>
+      result.set(subscriptionKey(subscription), {
+        active: true,
+        checkpointMillis: subscription.catchUp?.since ?? atMillis,
+      }),
+    new Map(inactive),
+  );
+  return [activated, next] as const;
+};
 
 export const makeMemoryTriggerObservationStore = Effect.gen(function* () {
-  const admissions = yield* Ref.make<{
-    readonly pending: ReadonlyMap<string, TriggerAdmission>;
-    readonly processed: ReadonlyMap<string, TriggerAdmission>;
-  }>({ pending: new Map(), processed: new Map() });
-  const checkpoints = yield* Ref.make<
-    ReadonlyMap<string, { readonly active: boolean; readonly checkpointMillis: number }>
-  >(new Map());
+  const admissions = yield* Ref.make<AdmissionState>({ pending: new Map(), processed: new Map() });
+  const checkpoints = yield* Ref.make<Checkpoints>(new Map());
   const completionGate = Semaphore.makeUnsafe(1);
   const putAll = (batch: ReadonlyArray<TriggerAdmission>) =>
-    Ref.update(admissions, (current) => {
-      const pending = batch.reduce((next, admission) => {
-        const key = admissionKey(admission);
-        return current.processed.has(key) ? next : new Map(next).set(key, admission);
-      }, current.pending);
-      return { ...current, pending };
-    }).pipe(
-      Effect.andThen(
-        Ref.update(checkpoints, (current) => {
-          return batch.reduce((next, admission) => {
-            const key = subscriptionKey(admission.subscription);
-            const checkpoint = next.get(key);
-            if (!checkpoint) return next;
-            return new Map(next).set(key, {
-              ...checkpoint,
-              checkpointMillis: Math.max(checkpoint.checkpointMillis, checkpointOf(admission)),
-            });
-          }, current);
-        }),
+    Ref.update(admissions, (current) => ({
+      ...current,
+      pending: batch.reduce(
+        (pending, admission) => withPending(pending, current.processed, admission),
+        current.pending,
       ),
+    })).pipe(
+      Effect.andThen(Ref.update(checkpoints, (current) => batch.reduce(withAdvancedCheckpoint, current))),
     );
   const settle = (admission: TriggerAdmission, outcome: AdmissionOutcome) =>
-    Ref.update(admissions, (current) => {
-      const key = admissionKey(admission);
-      const withdrawn = new Map(current.pending);
-      withdrawn.delete(key);
-      if (!processes(admission, outcome)) return { ...current, pending: withdrawn };
-      const pending = new Map(
-        [...withdrawn].filter(([, candidate]) => !sameWorkflowRevision(candidate, admission)),
-      );
-      return { pending, processed: new Map(current.processed).set(key, admission) };
-    });
+    Ref.update(admissions, (current) => settledAdmissions(current, admission, outcome));
   return {
     admissions: Effect.map(Ref.get(admissions), (current) => [...current.pending.values()]),
     processed: Effect.map(Ref.get(admissions), (current) => [...current.processed.values()]),
@@ -134,23 +185,7 @@ export const makeMemoryTriggerObservationStore = Effect.gen(function* () {
         Effect.uninterruptible(putAll(children).pipe(Effect.andThen(settle(admission, "acted")))),
       ),
     activate: (subscriptions, atMillis) =>
-      Ref.modify(checkpoints, (current) => {
-        const activated = activateSubscriptions(subscriptions, current, atMillis);
-        const activeKeys = new Set(subscriptions.map(subscriptionKey));
-        const inactive = [...current].map(
-          ([key, value]) =>
-            [key, activeKeys.has(key) ? value : { active: false, checkpointMillis: atMillis }] as const,
-        );
-        const next = activated.reduce(
-          (result, subscription) =>
-            result.set(subscriptionKey(subscription), {
-              active: true,
-              checkpointMillis: subscription.catchUp?.since ?? atMillis,
-            }),
-          new Map(inactive),
-        );
-        return [activated, next];
-      }),
+      Ref.modify(checkpoints, (current) => activatedCheckpoints(subscriptions, current, atMillis)),
   } satisfies TriggerObservationStoreService;
 });
 
@@ -217,10 +252,30 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
   const readAdmissions = (processed: 0 | 1) =>
     sql<StoredAdmission>`SELECT payload FROM trigger_admissions WHERE processed = ${processed}`.pipe(
       Effect.mapError(storeError),
-      Effect.flatMap((rows) =>
-        Effect.forEach(rows, ({ payload }) => decodeAdmission(payload).pipe(Effect.mapError(storeError)), {
-          concurrency: 1,
-        }),
+      Effect.flatMap((rows) => Effect.forEach(rows, decodeStoredAdmission, { concurrency: 1 })),
+    );
+  const activateStatements = (subscriptions: ReadonlyArray<TriggerSubscription>, atMillis: number) =>
+    sql<StoredCheckpoint>`
+      SELECT workflow, trigger, active, checkpoint_millis AS checkpointMillis
+      FROM trigger_subscription_checkpoints
+    `.pipe(
+      Effect.map((rows) => activateSubscriptions(subscriptions, checkpointsOf(rows), atMillis)),
+      Effect.tap(
+        () => sql`UPDATE trigger_subscription_checkpoints SET active = 0, checkpoint_millis = ${atMillis}`,
+      ),
+      Effect.tap((activated) =>
+        Effect.forEach(
+          activated,
+          (subscription) => sql`
+            INSERT INTO trigger_subscription_checkpoints
+              (workflow, trigger, active, checkpoint_millis)
+            VALUES (${subscription.workflow}, ${subscription.trigger}, 1, ${subscription.catchUp?.since ?? atMillis})
+            ON CONFLICT (workflow, trigger) DO UPDATE SET
+              active = 1,
+              checkpoint_millis = excluded.checkpoint_millis
+          `,
+          { concurrency: 1, discard: true },
+        ),
       ),
     );
   return {
@@ -234,44 +289,7 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
       ),
     activate: (subscriptions, atMillis) =>
       controlStore
-        .withWrite(
-          sql.withTransaction(
-            sql<StoredCheckpoint>`
-                SELECT workflow, trigger, active, checkpoint_millis AS checkpointMillis
-                FROM trigger_subscription_checkpoints
-              `.pipe(
-              Effect.flatMap((rows) => {
-                const checkpoints = new Map(
-                  rows.map(({ workflow, trigger, active, checkpointMillis }) => [
-                    `${workflow}:${trigger}`,
-                    { active: active === 1, checkpointMillis },
-                  ]),
-                );
-                const activated = activateSubscriptions(subscriptions, checkpoints, atMillis);
-                return sql`
-                  UPDATE trigger_subscription_checkpoints
-                  SET active = 0, checkpoint_millis = ${atMillis}
-                `.pipe(
-                  Effect.andThen(
-                    Effect.forEach(
-                      activated,
-                      (subscription) => sql`
-                  INSERT INTO trigger_subscription_checkpoints
-                    (workflow, trigger, active, checkpoint_millis)
-                  VALUES (${subscription.workflow}, ${subscription.trigger}, 1, ${subscription.catchUp?.since ?? atMillis})
-                  ON CONFLICT (workflow, trigger) DO UPDATE SET
-                    active = 1,
-                    checkpoint_millis = excluded.checkpoint_millis
-                `,
-                      { concurrency: 1, discard: true },
-                    ),
-                  ),
-                  Effect.as(activated),
-                );
-              }),
-            ),
-          ),
-        )
+        .withWrite(sql.withTransaction(activateStatements(subscriptions, atMillis)))
         .pipe(Effect.mapError(storeError)),
   } satisfies TriggerObservationStoreService;
 });
