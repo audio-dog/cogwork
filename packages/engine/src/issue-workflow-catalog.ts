@@ -5,6 +5,8 @@ import {
   WorkflowWorkspaceSelection,
 } from "@cogwork/contracts";
 
+import { codingCommandRules } from "./stacked-command-rules";
+import { stackedImplementTemplate } from "./stacked-implement-template";
 import { registeredActionRowsFor } from "./workflow-action-registry";
 import type { IssueTrackerApp } from "./workflow-actions-issue";
 import type { WorkflowCatalogContribution } from "./workflow-catalog";
@@ -23,20 +25,6 @@ const triageLabels = {
 } as const;
 
 const noCommandRules = { allow: [], deny: [] };
-
-const codingCommandRules = {
-  allow: [],
-  deny: [
-    "*gh pr merge*",
-    "*gh pr review*--approve*",
-    "*gh pr review* -a*",
-    "*gh pr close*",
-    "*gh issue close*",
-    "*gh repo*",
-    "*gh secret*",
-    "*gh auth*",
-  ],
-};
 
 const roleLabel = (system: "github" | "linear", role: string) =>
   system === "github" ? role : `state:${role}`;
@@ -369,5 +357,10 @@ const codingPipelineTemplate = (system: "github" | "linear") => {
 export const issueTrackerWorkflowCatalogContribution = (system: IssueTrackerApp) =>
   ({
     entries: registeredActionRowsFor(system),
-    templates: [granolaIssueTemplate(system), stalenessSweepTemplate(system), codingPipelineTemplate(system)],
+    templates: [
+      granolaIssueTemplate(system),
+      stalenessSweepTemplate(system),
+      codingPipelineTemplate(system),
+      stackedImplementTemplate(system),
+    ],
   }) satisfies WorkflowCatalogContribution;

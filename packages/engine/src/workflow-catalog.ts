@@ -21,7 +21,12 @@ export class WorkflowCatalogContributions extends Context.Service<
   ReadonlyArray<WorkflowCatalogContribution>
 >()("@cogwork/engine/workflow-catalog/WorkflowCatalogContributions") {}
 
-export const firstPartyInstructionPackages = ["triage-agent", "implement-agent", "follow-up-agent"];
+export const firstPartyInstructionPackages = [
+  "triage-agent",
+  "implement-agent",
+  "follow-up-agent",
+  "stacked-implement-agent",
+];
 
 export const cogworkWorkflowCatalogContribution: WorkflowCatalogContribution = {
   entries: registeredActionRowsFor(null),
