@@ -1,0 +1,21 @@
+packages/engine/src/scheduler.test.ts
+  s_b39bf2e2fa57ea::t_28d8f3355a5dc0 277
+  s_b39bf2e2fa57ea::t_0fb46b7b735ec6 356
+  s_b39bf2e2fa57ea::t_f2e756cbb7e106 368
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "815de4d1278045ea7a0e29dae2d6a6789477e513",
+  "prompts": {},
+  "sessions": {
+    "s_b39bf2e2fa57ea": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e5299fe6-d77c-493b-af1f-a1c8effcf1b5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
