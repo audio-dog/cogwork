@@ -9,6 +9,7 @@ import {
   WorkflowNodeId,
   type WorkflowOption,
   type WorkflowRecord,
+  WorkflowWorkspaceSelection,
   WorkspaceId,
 } from "@cogwork/contracts";
 import {
@@ -42,7 +43,7 @@ const yesId = WorkflowNodeId.make("yes");
 
 export const workflowDocument = WorkflowDocument.make({
   name: "Local name",
-  workspaces: { _tag: "Listed", workspaces: [WorkspaceId.make("cogwork")] },
+  workspaces: WorkflowWorkspaceSelection.cases.Listed.make({ workspaces: [WorkspaceId.make("cogwork")] }),
   triggers: [],
   operations: [],
 });
@@ -61,7 +62,7 @@ export const record: WorkflowRecord = {
 
 export const everyDocument = WorkflowDocument.make({
   name: "Every workspace",
-  workspaces: { _tag: "Every" },
+  workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
   triggers: [
     {
       id: WorkflowNodeId.make("started"),
@@ -242,6 +243,9 @@ export const listFrom =
   (...args) =>
     Effect.promise(() => fake(...args));
 
+export const memoryRouter = () =>
+  createRouter({ routeTree: createRootRoute(), history: createMemoryHistory({ initialEntries: ["/"] }) });
+
 export const disposers: Array<() => Promise<void>> = [];
 
 export const mountEditor = (
@@ -265,12 +269,7 @@ export const mountEditor = (
     const root = createRoot(container);
     return act(() => {
       root.render(
-        <RouterContextProvider
-          router={createRouter({
-            routeTree: createRootRoute(),
-            history: createMemoryHistory({ initialEntries: ["/"] }),
-          })}
-        >
+        <RouterContextProvider router={memoryRouter()}>
           <WorkflowProvider value={workflowProviderValue(sessionState([workflow], session), sessionClient)}>
             <WorkingCopiesProvider client={copies.client}>
               <WorkflowEditor workflow={workflow} importReview={importReview} onPublished={onPublished} />

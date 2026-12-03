@@ -96,11 +96,10 @@ export const makeMemory = Effect.gen(function* () {
         ),
       ),
     remove: (item, workflow, attempt) =>
-      Ref.update(plans, (current) => {
-        const next = new Map(current);
-        next.delete(`${item}:${workflow}:${attempt}`);
-        return next;
-      }),
+      Ref.update(
+        plans,
+        (current) => new Map([...current].filter(([key]) => key !== `${item}:${workflow}:${attempt}`)),
+      ),
     removeItem: (item) =>
       Ref.update(plans, (current) => new Map([...current].filter(([, plan]) => plan.item !== item))),
   } satisfies WorkflowActionPlanStoreService;
@@ -122,6 +121,11 @@ const failure = (operation: string) => (error: { readonly message: string }) =>
     retryable: true,
   });
 
+const firstPlan = (rows: ReadonlyArray<StoredPlan>) => {
+  const row = rows.at(0);
+  return row ? decodePlan(row.plan) : Effect.succeed(null);
+};
+
 const encodeStoredPlan = (operation: string, plan: WorkflowActionPlan) =>
   encodePlan(plan).pipe(Effect.mapError(failure(operation)));
 
@@ -130,6 +134,22 @@ export const makeControlStore = Effect.gen(function* () {
   const store = yield* ControlStore;
   const write = <A, E extends { readonly message: string }>(operation: string, effect: Effect.Effect<A, E>) =>
     store.withWrite(effect).pipe(Effect.mapError(failure(operation)));
+  const insertPlan = (stored: WorkflowActionPlan) =>
+    encodeStoredPlan("encode Workflow action plan", stored).pipe(
+      Effect.flatMap((encoded) =>
+        write(
+          "create Workflow action plan",
+          sql`
+            INSERT INTO workflow_action_plans (
+              work_item, workflow, attempt, created_at_millis, plan
+            ) VALUES (
+              ${stored.item}, ${stored.workflow}, ${stored.attempt},
+              ${stored.createdAtMillis}, ${encoded}
+            )
+          `,
+        ),
+      ),
+    );
   return {
     list: sql<StoredPlan>`SELECT plan FROM workflow_action_plans`.pipe(
       Effect.flatMap(decodeStoredPlans),
@@ -144,10 +164,7 @@ export const makeControlStore = Effect.gen(function* () {
         LIMIT 1
       `.pipe(
         Effect.flatMap(decodeStoredPlans),
-        Effect.flatMap((rows) => {
-          const row = rows.at(0);
-          return row ? Effect.map(decodePlan(row.plan), (plan) => plan) : Effect.succeed(null);
-        }),
+        Effect.flatMap(firstPlan),
         Effect.mapError(failure("find Workflow action plan")),
       ),
     pending: (item, workflow) =>
@@ -159,52 +176,32 @@ export const makeControlStore = Effect.gen(function* () {
         LIMIT 1
       `.pipe(
         Effect.flatMap(decodeStoredPlans),
-        Effect.flatMap((rows) => {
-          const row = rows.at(0);
-          return row ? Effect.map(decodePlan(row.plan), (plan) => plan) : Effect.succeed(null);
-        }),
+        Effect.flatMap(firstPlan),
         Effect.mapError(failure("read Workflow action plan")),
       ),
-    create: (plan) =>
-      snapshotPlan(plan).pipe(
-        Effect.tap((stored) =>
-          encodeStoredPlan("encode Workflow action plan", stored).pipe(
-            Effect.flatMap((encoded) =>
-              write(
-                "create Workflow action plan",
-                sql`
-                  INSERT INTO workflow_action_plans (
-                    work_item, workflow, attempt, created_at_millis, plan
-                  ) VALUES (
-                    ${stored.item}, ${stored.workflow}, ${stored.attempt},
-                    ${stored.createdAtMillis}, ${encoded}
-                  )
-                `,
-              ),
-            ),
-          ),
-        ),
-      ),
+    create: (plan) => snapshotPlan(plan).pipe(Effect.tap(insertPlan)),
     createAll: (plans) =>
       Effect.forEach(
         plans,
         (plan) =>
           snapshotPlan(plan).pipe(
             Effect.flatMap((stored) =>
-              encodeStoredPlan("encode Workflow action plan", stored).pipe(
-                Effect.map((encoded) => ({ stored, encoded })),
-              ),
+              Effect.map(encodeStoredPlan("encode Workflow action plan", stored), (encoded) => ({
+                stored,
+                encoded,
+              })),
             ),
           ),
         { concurrency: 1 },
       ).pipe(
         Effect.flatMap((storedPlans) =>
-          write(
-            "create Workflow action plans",
-            sql.withTransaction(
-              Effect.forEach(
-                storedPlans,
-                ({ stored, encoded }) => sql`
+          Effect.map(
+            write(
+              "create Workflow action plans",
+              sql.withTransaction(
+                Effect.forEach(
+                  storedPlans,
+                  ({ stored, encoded }) => sql`
                   INSERT INTO workflow_action_plans (
                     work_item, workflow, attempt, created_at_millis, plan
                   ) VALUES (
@@ -214,10 +211,12 @@ export const makeControlStore = Effect.gen(function* () {
                   ON CONFLICT (work_item, workflow, attempt)
                   DO UPDATE SET plan = excluded.plan
                 `,
-                { concurrency: 1, discard: true },
+                  { concurrency: 1, discard: true },
+                ),
               ),
             ),
-          ).pipe(Effect.map(() => storedPlans.map(({ stored }) => stored))),
+            () => storedPlans.map(({ stored }) => stored),
+          ),
         ),
       ),
     save: (plan) =>

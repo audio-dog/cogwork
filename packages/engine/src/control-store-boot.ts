@@ -18,13 +18,13 @@ import * as SqliteSchema from "./sqlite-schema";
 export class ControlStoreBootError extends Data.TaggedError("ControlStoreBootError")<{
   readonly message: string;
 }> {}
-class RenameShapedControlStoreDiff extends Data.TaggedError("RenameShapedControlStoreDiff")<{
+class ControlStoreRenameDiff extends Data.TaggedError("ControlStoreRenameDiff")<{
   readonly message: string;
 }> {}
 
 type ControlStoreSchemaStatements = Effect.Effect<
   ReadonlyArray<string>,
-  ControlStoreBootError | RenameShapedControlStoreDiff,
+  ControlStoreBootError | ControlStoreRenameDiff,
   SqlClient.SqlClient
 >;
 type ControlStoreSchemaChange = {
@@ -44,9 +44,9 @@ type SqliteJournalMode = {
 
 const PageCount = Schema.Struct({ page_count: Schema.Finite });
 
-const walBackupFailure = (error: unknown) =>
+const walBackupFailure = (cause: unknown) =>
   new ControlStoreBootError({
-    message: `Control store WAL preparation failed: ${messageOf(error)}`,
+    message: `Control store WAL preparation failed: ${messageOf(cause)}`,
   });
 
 const schemaPreflightLockOptions = {
@@ -67,9 +67,9 @@ const additiveSchemaStatementPatterns = [
   /^ALTER\s+TABLE\s+(?:"[^"]+"|`[^`]+`|\[[^\]]+\]|\S+)\s+ADD(?:\s+COLUMN)?\s+/i,
 ];
 
-const databaseFileFailure = (operation: string) => (error: unknown) =>
+const databaseFileFailure = (operation: string) => (cause: unknown) =>
   new ControlStoreBootError({
-    message: `Control store database ${operation} failed: ${messageOf(error)}`,
+    message: `Control store database ${operation} failed: ${messageOf(cause)}`,
   });
 
 const openDatabase = (storePath: string) =>
@@ -120,7 +120,7 @@ export const initializeStoreFile = Effect.fn("ControlStore.initializeStoreFile")
 );
 
 const schemaDiffError = (error: SqliteSchema.SqliteSchemaDiffError) => {
-  if (error.reason === "rename-shaped") return new RenameShapedControlStoreDiff({ message: error.message });
+  if (error.reason === "rename-shaped") return new ControlStoreRenameDiff({ message: error.message });
   return new ControlStoreBootError({ message: `Control store schema diff failed: ${error.message}` });
 };
 
@@ -235,7 +235,7 @@ const ensureWalSidecarsAreAbsent = Effect.fn("ControlStore.ensureWalSidecarsAreA
   });
 });
 
-const backupRenameShapedStore = Effect.fn("ControlStore.backupRenameShapedStore")(function* (
+const backupStoreForRenameDiff = Effect.fn("ControlStore.backupStoreForRenameDiff")(function* (
   storePath: string,
 ) {
   const fs = yield* FileSystem.FileSystem;
@@ -254,7 +254,7 @@ const backupRenameShapedStore = Effect.fn("ControlStore.backupRenameShapedStore"
 
 export const backupStoreForRenameDiffIfRequired = (storePath: string, required: boolean) => {
   if (!required) return Effect.void;
-  return backupRenameShapedStore(storePath);
+  return backupStoreForRenameDiff(storePath);
 };
 
 const acquireSchemaPreflightLock = (storePath: string) =>

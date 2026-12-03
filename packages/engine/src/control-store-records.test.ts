@@ -2,15 +2,21 @@ import {
   Connection,
   ConnectionId,
   type ContributionSettingCell,
+  ContributionSettingUpdate,
+  DefaultSettingLevel,
   HarnessEnablement,
   HarnessName,
+  OperationSettingUpdate,
+  PrivateWorkspaceOverlayScope,
   resolveOperationSetting,
+  SettingsProfileScope,
   WorkspaceId,
 } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as Predicate from "effect/Predicate";
 
 import { readControlStore } from "./control-store";
 import {
@@ -145,33 +151,30 @@ layer(NodeServices.layer)((it) => {
       const { storePath } = yield* temporaryStore();
       yield* withStore(storePath, (store) =>
         store.updateOperationSettings([
-          {
-            _tag: "Set",
+          OperationSettingUpdate.cases.Set.make({
             row: {
               setting: "model",
-              level: { _tag: "Default" },
-              scope: { _tag: "PrivateWorkspaceOverlay", workspace },
+              level: DefaultSettingLevel.make({}),
+              scope: PrivateWorkspaceOverlayScope.make({ workspace }),
               value: "overlay-default",
             },
-          },
-          {
-            _tag: "Set",
+          }),
+          OperationSettingUpdate.cases.Set.make({
             row: {
               setting: "model",
-              level: { _tag: "Default" },
-              scope: { _tag: "SettingsProfile" },
+              level: DefaultSettingLevel.make({}),
+              scope: SettingsProfileScope.make({}),
               value: "profile-operation",
             },
-          },
-          {
-            _tag: "Set",
+          }),
+          OperationSettingUpdate.cases.Set.make({
             row: {
               setting: "model-options",
-              level: { _tag: "Default" },
-              scope: { _tag: "SettingsProfile" },
+              level: DefaultSettingLevel.make({}),
+              scope: SettingsProfileScope.make({}),
               value: { effort: "high", speed: true },
             },
-          },
+          }),
         ]),
       );
 
@@ -188,14 +191,13 @@ layer(NodeServices.layer)((it) => {
 
       const cleared = yield* withStore(storePath, (store) =>
         store.updateOperationSettings([
-          {
-            _tag: "Clear",
+          OperationSettingUpdate.cases.Clear.make({
             cell: {
               setting: "model",
-              level: { _tag: "Default" },
-              scope: { _tag: "SettingsProfile" },
+              level: DefaultSettingLevel.make({}),
+              scope: SettingsProfileScope.make({}),
             },
-          },
+          }),
         ]),
       );
 
@@ -245,16 +247,12 @@ layer(NodeServices.layer)((it) => {
         id: "local:repo/mcp/tools",
         kind: "mcp-server",
       } satisfies ContributionSettingCell["contribution"];
-      const scope = {
-        _tag: "PrivateWorkspaceOverlay",
-        workspace,
-      } satisfies ContributionSettingCell["scope"];
+      const scope = PrivateWorkspaceOverlayScope.make({ workspace });
 
       yield* withStore(storePath, (store) =>
-        store.updateContributionSetting({
-          _tag: "Set",
-          row: { contribution, scope, enabled: true },
-        }),
+        store.updateContributionSetting(
+          ContributionSettingUpdate.cases.Set.make({ row: { contribution, scope, enabled: true } }),
+        ),
       );
 
       const reloaded = yield* reloadedSeed(storePath);
@@ -262,10 +260,9 @@ layer(NodeServices.layer)((it) => {
       assert.deepStrictEqual(reloaded.contributionSettings, [{ contribution, scope, enabled: true }]);
 
       const cleared = yield* withStore(storePath, (store) =>
-        store.updateContributionSetting({
-          _tag: "Clear",
-          cell: { contribution, scope },
-        }),
+        store.updateContributionSetting(
+          ContributionSettingUpdate.cases.Clear.make({ cell: { contribution, scope } }),
+        ),
       );
 
       assert.deepStrictEqual(cleared.contributionSettings, []);
@@ -328,7 +325,7 @@ layer(NodeServices.layer)((it) => {
       );
 
       assert.strictEqual(stale._tag, "StaleControlStoreWrite");
-      if (stale._tag !== "StaleControlStoreWrite") return assert.fail("expected stale write");
+      if (!Predicate.isTagged(stale, "StaleControlStoreWrite")) return assert.fail("expected stale write");
       assert.strictEqual(stale.expectedRevision, 0);
       assert.strictEqual(stale.actualRevision, 1);
       assert.deepStrictEqual(

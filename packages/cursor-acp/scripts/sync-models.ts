@@ -22,7 +22,7 @@ const check = process.argv.includes("--check");
 const commandDeadline = "10 seconds";
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
-const json = (value: unknown) => Option.getOrThrow(encodeJson(value));
+const json = (value: Schema.Json) => Option.getOrThrow(encodeJson(value));
 
 class StaleModelCatalog extends Data.TaggedError("StaleModelCatalog")<{ readonly message: string }> {}
 

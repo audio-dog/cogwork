@@ -65,9 +65,8 @@ it.effect("restores profiling preferences when the engine restart fails", () =>
       start: Effect.die("restart failed"),
     };
     const runtime = yield* runtimeFor(failedSupervisor);
-    const cache: { current: WindowPreferences } = {
-      current: { closeToHide: true, profiling: false },
-    };
+    const savedPreferences: WindowPreferences = { closeToHide: true, profiling: false };
+    const cache = { current: savedPreferences };
     const set = vi.fn<WindowPreferencesStoreService["set"]>((preferences) =>
       Effect.sync(() => {
         cache.current = { ...cache.current, ...preferences };

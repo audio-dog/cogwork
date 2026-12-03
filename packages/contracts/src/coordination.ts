@@ -3,7 +3,7 @@ import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
-import { TrimmedNonEmptyString, WorkItemId, WorkspaceId } from "./base-schemas";
+import { BranchName, TrimmedNonEmptyString, WorkItemId, WorkspaceId } from "./base-schemas";
 import { ConnectionId } from "./connection";
 import { RunId } from "./run";
 
@@ -164,6 +164,13 @@ export const Claim = Schema.Struct({
   lineage: Lineage,
 });
 export type Claim = typeof Claim.Type;
+
+export const StackedOn = Schema.Struct({
+  pullRequest: Schema.Int.check(Schema.isGreaterThan(0)),
+  headBranch: BranchName,
+  stack: Schema.NullOr(Schema.Int.check(Schema.isGreaterThan(0))),
+});
+export type StackedOn = typeof StackedOn.Type;
 
 export const AttemptOutcome = Schema.Literals(["succeeded", "failed", "abandoned"]);
 export type AttemptOutcome = typeof AttemptOutcome.Type;

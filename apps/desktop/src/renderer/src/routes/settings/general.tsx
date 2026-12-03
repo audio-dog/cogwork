@@ -1,8 +1,10 @@
 import { Button } from "@cogwork/ui/components/button";
 import { Switch } from "@cogwork/ui/components/switch";
+import { useAtom } from "@effect/atom-react";
 import { createFileRoute } from "@tanstack/react-router";
 import * as Data from "effect/Data";
-import { useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import type { ProcessProfileCapture } from "../../../../shared/ipc";
 import { SettingRow, SettingsSection, SubSectionCard } from "../../components/settings-parts";
@@ -11,10 +13,15 @@ import { useWindowPreferences } from "../../features/use-window-preferences";
 
 const ProfileCapture = Data.taggedEnum<ProcessProfileCapture>();
 
+const capturePendingAtom = Atom.family((_instance: string) => Atom.make(false));
+const captureMessageAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+const preferenceMessageAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+
 function ProcessCaptureControls() {
   const { preferences } = useWindowPreferences();
-  const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
+  const instance = useId();
+  const [pending, setPending] = useAtom(capturePendingAtom(instance));
+  const [message, setMessage] = useAtom(captureMessageAtom(instance));
   const settleCapture = (next: string) => {
     setPending(false);
     setMessage(next);
@@ -69,7 +76,7 @@ function ProcessCaptureControls() {
 
 function GeneralSettings() {
   const { preferences, setCloseToHide, setProfiling } = useWindowPreferences();
-  const [preferenceMessage, setPreferenceMessage] = useState<string | null>(null);
+  const [preferenceMessage, setPreferenceMessage] = useAtom(preferenceMessageAtom(useId()));
   const changeCloseToHide = (closeToHide: boolean) => {
     setCloseToHide(closeToHide).catch(() => undefined);
   };

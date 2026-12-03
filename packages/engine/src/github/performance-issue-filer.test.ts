@@ -358,6 +358,8 @@ const flakyCreateClient = Layer.effect(
         ),
       createPull: unexpectedClientCall,
       deleteBranch: unexpectedClientCall,
+      createStack: unexpectedClientCall,
+      addToStack: unexpectedClientCall,
       getPull: unexpectedClientCall,
       getPullDiff: unexpectedClientCall,
       listPullFiles: unexpectedClientCall,

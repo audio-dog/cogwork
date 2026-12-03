@@ -1,6 +1,7 @@
 import { afterEach, assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import {
@@ -116,7 +117,7 @@ layer(pushSchemaMockLayer)((it) => {
         storePath,
         "SELECT replace(sql, '`linear_history` integer NOT NULL', '`linear_history` text NOT NULL') AS sql FROM sqlite_master WHERE name = 'workspaces'",
       );
-      if (typeof workspaceSchema?.sql !== "string") return assert.fail("expected workspaces schema");
+      if (!Predicate.isString(workspaceSchema?.sql)) return assert.fail("expected workspaces schema");
       yield* poke(
         storePath,
         `PRAGMA foreign_keys = OFF;

@@ -10,8 +10,11 @@ import {
   ParkReason,
   type ParkRecord,
   type SourceRevision,
+  type StackedOn,
+  type TrackerItem,
   type WorkflowId,
   type WorkItemRef,
+  type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -37,6 +40,7 @@ export interface CoordinationLedger {
   readonly handbacks: ReadonlyArray<HandbackRecordType>;
   readonly parks: ReadonlyArray<ParkRecord>;
   readonly revision: SourceRevision | null;
+  readonly stackedOn?: StackedOn | null;
 }
 
 export interface CoordinationCounters {
@@ -62,6 +66,7 @@ export interface CoordinationView {
   readonly handback: HandbackRecordType | null;
   readonly park: ParkRecord | null;
   readonly revision: SourceRevision | null;
+  readonly stackedOn: StackedOn | null;
   readonly actedOn: (workflow: WorkflowId) => boolean;
   readonly counters: (key: OperationKey) => CoordinationCounters;
   readonly gate: (key: OperationKey, sourceRevision?: string) => CoordinationGate;
@@ -242,6 +247,7 @@ export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: nu
     handback,
     park,
     revision: ledger.revision,
+    stackedOn: ledger.stackedOn ?? null,
     actedOn: (workflow) =>
       ledger.attempts.some(
         (attempt) => attempt.operation.workflow === workflow && attempt.outcome === "succeeded",
@@ -261,9 +267,27 @@ export class CoordinationError extends Schema.TaggedError<
   message: Schema.String,
 }) {}
 
+export interface StackedOnRecord {
+  readonly item: TrackerItem;
+  readonly stackedOn: StackedOn;
+}
+
+interface ClaimInput {
+  readonly operation: OperationKey;
+  readonly lineage: Lineage;
+  readonly stackedOn?: StackedOn;
+}
+
 interface CoordinationAuthority {
   readonly read: (ref: WorkItemRef) => Effect.Effect<CoordinationLedger, CoordinationError>;
-  readonly claim: (ref: WorkItemRef, claim: ClaimType) => Effect.Effect<void, CoordinationError>;
+  readonly stackedOnIn: (
+    workspace: WorkspaceId,
+  ) => Effect.Effect<ReadonlyArray<StackedOnRecord>, CoordinationError>;
+  readonly claim: (
+    ref: WorkItemRef,
+    claim: ClaimType,
+    stackedOn?: StackedOn,
+  ) => Effect.Effect<void, CoordinationError>;
   readonly release: (ref: WorkItemRef, claim: ClaimType) => Effect.Effect<void, CoordinationError>;
   readonly recordAttempt: (
     ref: WorkItemRef,
@@ -282,10 +306,10 @@ interface CoordinationAuthority {
 export interface CoordinationService {
   readonly fold: typeof fold;
   readonly read: (ref: WorkItemRef) => Effect.Effect<CoordinationView, CoordinationError>;
-  readonly claim: (
-    ref: WorkItemRef,
-    input: { readonly operation: OperationKey; readonly lineage: Lineage },
-  ) => Effect.Effect<ClaimType, CoordinationError>;
+  readonly stackedOnIn: (
+    workspace: WorkspaceId,
+  ) => Effect.Effect<ReadonlyArray<StackedOnRecord>, CoordinationError>;
+  readonly claim: (ref: WorkItemRef, input: ClaimInput) => Effect.Effect<ClaimType, CoordinationError>;
   readonly release: (ref: WorkItemRef, claim: ClaimType) => Effect.Effect<void, CoordinationError>;
   readonly recordAttempt: (
     ref: WorkItemRef,
@@ -335,11 +359,11 @@ export const makeCoordination = (
     );
   const claim = Effect.fn("Coordination.claim")(function* (
     ref: WorkItemRef,
-    input: { readonly operation: OperationKey; readonly lineage: Lineage },
+    { stackedOn, ...input }: ClaimInput,
   ) {
     const claimedAtMillis = yield* Clock.currentTimeMillis;
     const record = Claim.make({ ...input, by: claimant, claimedAtMillis });
-    yield* authority(ref).claim(ref, record);
+    yield* authority(ref).claim(ref, record, stackedOn);
     return record;
   });
   const recordAttempt = Effect.fn("Coordination.recordAttempt")(function* (
@@ -387,6 +411,7 @@ export const makeCoordination = (
   return {
     fold,
     read,
+    stackedOnIn: (workspace) => control.stackedOnIn(workspace),
     claim,
     release: (ref, record) => authority(ref).release(ref, record),
     recordAttempt,
@@ -398,6 +423,7 @@ export const makeCoordination = (
 
 const unavailableAuthority = (error: CoordinationError): CoordinationAuthority => ({
   read: () => Effect.fail(error),
+  stackedOnIn: () => Effect.fail(error),
   claim: () => Effect.fail(error),
   release: () => Effect.fail(error),
   recordAttempt: () => Effect.fail(error),

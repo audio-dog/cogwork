@@ -23,7 +23,7 @@ export const connectionId = (id: string) => ConnectionId.make(id);
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
 interface CapturedLog {
-  readonly annotations: Record<string, unknown>;
+  readonly annotations: ReturnType<typeof References.CurrentLogAnnotations.defaultValue>;
   readonly message: unknown;
 }
 

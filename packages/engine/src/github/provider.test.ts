@@ -13,11 +13,12 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
+import * as Result from "effect/Result";
 
 import type { RegisteredWorkspace } from "../projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "../registry-service";
 import { SourceControlProvider } from "../source-control";
-import { GitHubClient, type RawIssueComment } from "./client";
+import { GitHubClient, type RawIssueComment, type RawPull } from "./client";
 import { wireCodec } from "./markers";
 import { layer } from "./provider";
 
@@ -37,6 +38,21 @@ const workspace: RegisteredWorkspace = {
     linearHistory: false,
   }),
 };
+
+const openPull = (number: number, overrides: Partial<RawPull>): RawPull => ({
+  number,
+  url: `https://github.com/colonylabs/cogwork/pull/${number}`,
+  authorLogin: actor,
+  authorAssociation: "OWNER",
+  draft: false,
+  headSha: `sha-${number}`,
+  baseRef: "main",
+  headRef: `${number}-work-item`,
+  headRepository: "colonylabs/cogwork",
+  closingIssueNumbers: [],
+  updatedAtMillis: 0,
+  ...overrides,
+});
 
 const pullRequest = {
   number: 943,
@@ -66,6 +82,7 @@ class GitHubWriteProbe extends Context.Service<
     readonly comments: Ref.Ref<ReadonlyArray<RawIssueComment>>;
     readonly requested: Ref.Ref<Array<string>>;
     readonly closed: Ref.Ref<ReadonlyArray<number>>;
+    readonly stackWrites: Ref.Ref<ReadonlyArray<string>>;
   }
 >()("@cogwork/engine/github/provider.test/GitHubWriteProbe") {
   static readonly layer = Layer.effect(
@@ -75,6 +92,7 @@ class GitHubWriteProbe extends Context.Service<
         comments: Ref.make<ReadonlyArray<RawIssueComment>>([]),
         requested: Ref.make<Array<string>>([]),
         closed: Ref.make<ReadonlyArray<number>>([]),
+        stackWrites: Ref.make<ReadonlyArray<string>>([]),
       },
       { concurrency: 1 },
     ),
@@ -82,9 +100,20 @@ class GitHubWriteProbe extends Context.Service<
 }
 
 const clientLayer = Layer.unwrap(
-  Effect.map(GitHubWriteProbe, ({ comments, requested, closed }) =>
+  Effect.map(GitHubWriteProbe, ({ comments, requested, closed, stackWrites }) =>
     Layer.mock(GitHubClient, {
       authenticatedLogin: () => Effect.succeed("cogwork-bot"),
+      listPulls: () =>
+        Effect.succeed([
+          openPull(1440, { closingIssueNumbers: [1430], stack: { number: 3, position: 1, size: 2 } }),
+          openPull(1441, {
+            baseRef: "1440-work-item",
+            draft: true,
+            stack: { number: 3, position: 2, size: 2 },
+          }),
+          openPull(1442, { authorLogin: "a-person", authorAssociation: "NONE" }),
+          openPull(1443, { headRepository: "a-person/cogwork" }),
+        ]),
       listAllComments: () => Ref.get(comments),
       createComment: (_target, _number, body) =>
         Ref.update(comments, (current) => [
@@ -94,6 +123,14 @@ const clientLayer = Layer.unwrap(
       listRequestedReviewers: () => Ref.get(requested),
       requestReview: (_target, _number, login) => Ref.update(requested, (current) => [...current, login]),
       closeIssue: (_target, number) => Ref.update(closed, (current) => [...current, number]),
+      createStack: (_target, pullRequests) =>
+        Ref.update(stackWrites, (current) => [...current, `create ${pullRequests.join(",")}`]).pipe(
+          Effect.as(7),
+        ),
+      addToStack: (_target, stack, pullRequests) =>
+        Ref.update(stackWrites, (current) => [...current, `add ${stack} ${pullRequests.join(",")}`]).pipe(
+          Effect.as(stack),
+        ),
     }),
   ),
 );
@@ -149,5 +186,106 @@ it.effect("posts a comment on a pull request, then closes it", () =>
       [summary],
     );
     assert.deepStrictEqual(yield* Ref.get(probe.closed), [pullRequest.number]);
+  }).pipe(Effect.provide(providerLayer)),
+);
+
+it.effect("lists each open pull request with its link key facts and its stack, with no trust filter", () =>
+  Effect.gen(function* () {
+    const provider = yield* SourceControlProvider;
+    const noTarget = { ...workspace, repository: undefined };
+
+    assert.deepStrictEqual(yield* provider.openPullRequests(noTarget), []);
+    assert.deepStrictEqual(yield* provider.openPullRequests(workspace), [
+      {
+        number: 1440,
+        headBranch: "1440-work-item",
+        baseBranch: "main",
+        draft: false,
+        author: actor,
+        closingIssueNumbers: [1430],
+        sameRepositoryHead: true,
+        stack: { number: 3, position: 1, size: 2 },
+      },
+      {
+        number: 1441,
+        headBranch: "1441-work-item",
+        baseBranch: "1440-work-item",
+        draft: true,
+        author: actor,
+        closingIssueNumbers: [],
+        sameRepositoryHead: true,
+        stack: { number: 3, position: 2, size: 2 },
+      },
+      {
+        number: 1442,
+        headBranch: "1442-work-item",
+        baseBranch: "main",
+        draft: false,
+        author: "a-person",
+        closingIssueNumbers: [],
+        sameRepositoryHead: true,
+        stack: null,
+      },
+      {
+        number: 1443,
+        headBranch: "1443-work-item",
+        baseBranch: "main",
+        draft: false,
+        author: actor,
+        closingIssueNumbers: [],
+        sameRepositoryHead: false,
+        stack: null,
+      },
+    ]);
+  }).pipe(Effect.provide(providerLayer)),
+);
+
+it.effect.each([
+  {
+    case: "creates a stack when the pull request below is in no stack",
+    below: 1442,
+    writes: ["create 1442,1444"],
+    outcome: Result.succeed(7),
+  },
+  {
+    case: "adds to the stack when the pull request below is its top",
+    below: 1441,
+    writes: ["add 3 1444"],
+    outcome: Result.succeed(3),
+  },
+  {
+    case: "sends no write when the pull request is already directly above",
+    below: 1440,
+    pullRequest: 1441,
+    writes: [],
+    outcome: Result.succeed(3),
+  },
+  {
+    case: "fails with the reason when the pull request is already in a different place in a stack",
+    below: 1442,
+    pullRequest: 1441,
+    writes: [],
+    outcome: Result.fail("Pull request #1441 is already in stack 3"),
+  },
+  {
+    case: "fails with the reason when the pull request below is not the top of its stack",
+    below: 1440,
+    writes: [],
+    outcome: Result.fail(
+      "Pull request #1440 is not the top of its stack, and GitHub adds only above the top",
+    ),
+  },
+])("$case", ({ below, pullRequest = 1444, writes, outcome }) =>
+  Effect.gen(function* () {
+    const provider = yield* SourceControlProvider;
+    const probe = yield* GitHubWriteProbe;
+
+    const result = yield* Effect.result(provider.stackPullRequest(workspace, below, pullRequest));
+
+    assert.deepStrictEqual(yield* Ref.get(probe.stackWrites), writes);
+    assert.deepStrictEqual(
+      Result.mapError(result, ({ message }) => message),
+      outcome,
+    );
   }).pipe(Effect.provide(providerLayer)),
 );

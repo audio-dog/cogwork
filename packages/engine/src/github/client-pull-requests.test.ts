@@ -188,6 +188,30 @@ describe("GitHub client", () => {
     }).pipe(withFetchClient(fetch));
   });
 
+  it.effect("reads the GitHub stack of an open pull request, and no stack when it is null or absent", () => {
+    const fetch = vi.fn<typeof globalThis.fetch>((input) => {
+      const url = new URL(input instanceof Request ? input.url : String(input));
+      if (url.pathname.endsWith("/graphql")) return Promise.resolve(jsonResponse(emptyClosingReferences));
+      return Promise.resolve(
+        jsonResponse([
+          { ...pullResponse(1), stack: { id: 7, number: 3, size: 2, position: 1, base: "main" } },
+          { ...pullResponse(2), stack: null },
+          pullResponse(3),
+        ]),
+      );
+    });
+
+    return Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const pulls = yield* client.listPulls(repo);
+
+      assert.deepStrictEqual(
+        pulls.map(({ stack }) => stack),
+        [{ number: 3, position: 1, size: 2 }, undefined, undefined],
+      );
+    }).pipe(withFetchClient(fetch));
+  });
+
   it.effect("opens a pull request and returns its number and URL", () => {
     const fetch = vi.fn<typeof globalThis.fetch>(() =>
       Promise.resolve(

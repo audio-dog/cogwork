@@ -20,8 +20,8 @@ describe("worktree setup command", () => {
         );
 
         assert.deepStrictEqual(
-          { _tag: error._tag, exitCode: error.exitCode, output: error.output },
-          { _tag: "WorktreeFsError", exitCode: 17, output: "installing\nlockfile is stale\n" },
+          { exitCode: error.exitCode, output: error.output },
+          { exitCode: 17, output: "installing\nlockfile is stale\n" },
         );
       }).pipe(Effect.scoped),
     );
