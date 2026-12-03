@@ -1,0 +1,19 @@
+packages/engine/src/workflow-run-engine-tools.ts
+  s_ebc9a472d260c3::t_c7129d543cbabc 81-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "da44f2d720c915bd21f1aa4fc9073fd6d35c5a3e",
+  "prompts": {},
+  "sessions": {
+    "s_ebc9a472d260c3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6d13d23e-cd2f-4c86-81af-23f9bc1b8e2a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
