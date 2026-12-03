@@ -37,7 +37,7 @@ export function useEngineStatus() {
   const setRestarting = (next: boolean) => registry.set(engineRestartingAtom, next);
   const restarting = () => registry.get(engineRestartingAtom);
   const syncStatus = () => window.cogwork.getEngineStatus().then(setStatus);
-  const recoverStatus = (error: unknown) => {
+  const recoverStatus = <E>(error: E) => {
     reportRendererError(error, "engine-toggle");
     return syncStatus();
   };

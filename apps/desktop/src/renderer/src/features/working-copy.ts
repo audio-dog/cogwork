@@ -143,7 +143,7 @@ const settledEdit = (
     saveStatus: Exit.isSuccess(exit) ? "saved" : "not-saved",
   }));
 
-export const publishRefusalOf = (error: unknown): PublishRefusal | null => {
+export const publishRefusalOf = <E>(error: E): PublishRefusal | null => {
   if (isNotSaved(error)) return "not-saved";
   return (isDaemonError(error) && error.reason) || null;
 };

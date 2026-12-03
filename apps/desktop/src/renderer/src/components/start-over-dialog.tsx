@@ -75,7 +75,7 @@ function PreviewBody({ result }: { readonly result: AsyncResult.AsyncResult<Star
 }
 
 const refusalOf = <A, E>(result: AsyncResult.AsyncResult<A, E>) =>
-  result._tag === "Failure" ? daemonFailureMessage(result.cause) : null;
+  AsyncResult.isFailure(result) ? daemonFailureMessage(result.cause) : null;
 
 export function StartOverDialog({ item }: { readonly item: TrackerItem }) {
   const workItem = WorkItemId.make(keyOf(item));

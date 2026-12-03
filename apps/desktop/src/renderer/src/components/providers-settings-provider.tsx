@@ -1,7 +1,7 @@
 import type { HarnessName } from "@cogwork/contracts";
 import { useAtomSet, useAtomValue } from "@effect/atom-react";
 import * as Exit from "effect/Exit";
-import type * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { createContext, type ReactNode, use, useState } from "react";
 
 import {
@@ -75,7 +75,7 @@ export const harnessCheckState = (
 ) => {
   const published = submission !== null && checkedAtMillis !== submission.baselineCheckedAtMillis;
   const requestFailed =
-    submission !== null && result !== submission.previousResult && result._tag === "Failure";
+    submission !== null && result !== submission.previousResult && AsyncResult.isFailure(result);
   const settled = published || requestFailed;
   const checking = submission === null ? result.waiting : !settled;
   return { checking, settled };
@@ -86,7 +86,7 @@ export const providerMutationFailure = (
   submission: ProviderMutationSubmission | null,
 ): ProviderMutationFailure | null => {
   const hasNoNewFailure =
-    submission === null || result === submission.previousResult || result._tag !== "Failure";
+    submission === null || result === submission.previousResult || !AsyncResult.isFailure(result);
   if (hasNoNewFailure) return null;
   return { title: submission.failureTitle, message: daemonFailureMessage(result.cause) };
 };
@@ -105,9 +105,9 @@ export function Providers({ children }: { readonly children: ReactNode }) {
   const [mutationSubmission, setMutationSubmission] = useState<ProviderMutationSubmission | null>(null);
 
   const board = BoardResult.$is("Success")(boardResult) ? boardResult.board : null;
-  const queriedReadiness = readinessResult._tag === "Success" ? readinessResult.value : null;
+  const queriedReadiness = AsyncResult.isSuccess(readinessResult) ? readinessResult.value : null;
   const readiness = board?.harnesses ?? queriedReadiness;
-  const catalogs = catalogResult._tag === "Success" ? catalogResult.value : null;
+  const catalogs = AsyncResult.isSuccess(catalogResult) ? catalogResult.value : null;
   const boardControlStore = board?.controlStore ?? null;
   const { controlStore, settled } = harnessEnablementView(boardControlStore, enablementOverlay);
   if (settled) setEnablementOverlay(null);
@@ -120,7 +120,7 @@ export function Providers({ children }: { readonly children: ReactNode }) {
       providers,
       selected: providers.find((item) => item.harness === chosen) ?? providers[0],
       checkedAtMillis: readiness?.checkedAtMillis ?? null,
-      load: loadState(catalogs !== null, catalogResult._tag === "Failure"),
+      load: loadState(catalogs !== null, AsyncResult.isFailure(catalogResult)),
       mutationFailure: providerMutationFailure(mutationResult, mutationSubmission),
     },
     actions: {

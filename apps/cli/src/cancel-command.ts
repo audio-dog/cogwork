@@ -28,8 +28,8 @@ const userError = (message: string, cause: unknown) =>
 
 const decodeInput =
   <A, I>(label: string, schema: Schema.Codec<A, I>) =>
-  (input: unknown) =>
-    Schema.decodeUnknownEffect(schema)(input).pipe(
+  (input: I) =>
+    Schema.decodeEffect(schema)(input).pipe(
       Effect.mapError((error) => userError(`Invalid ${label}: ${error.message}`, error)),
     );
 
@@ -39,7 +39,7 @@ const decodeNote = decodeInput("note", TrimmedNonEmptyString);
 export const makeCancelRequest = Effect.fn("cancel.makeRequest")(function* (options: CancelOptions) {
   const runId = yield* decodeRunId(options.run);
   const note = options.note === undefined ? undefined : yield* decodeNote(options.note);
-  return { runId, ...(note ? { note } : {}) };
+  return note ? { runId, note } : { runId };
 });
 
 const cancelRunRefusals = {

@@ -5,6 +5,7 @@ import * as NodePath from "@effect/platform-node/NodePath";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert } from "@effect/vitest";
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Latch from "effect/Latch";
@@ -94,18 +95,18 @@ export const exitedProcess = (exitCode: number, stdout = "", stderr = "") =>
     stderr ? textOutput(stderr) : Stream.empty,
   );
 
-const failedTargetedFetchResponses: Record<
-  string,
-  (oldObjectId: string) => ReturnType<typeof exitedProcess>
-> = {
-  fetch: () => exitedProcess(1, "", "fetch failed"),
-  "for-each-ref": (oldObjectId) => exitedProcess(0, `${oldObjectId}\trefs/remotes/origin/707-fix\n`),
-  "ls-remote": () => exitedProcess(0, `${"2".repeat(40)}\trefs/heads/main\n`),
-  "update-ref": () => exitedProcess(1, "", "ref changed"),
-};
+const failedTargetedFetchResponses = new Map([
+  ["fetch", () => exitedProcess(1, "", "fetch failed")],
+  [
+    "for-each-ref",
+    (oldObjectId: string) => exitedProcess(0, `${oldObjectId}\trefs/remotes/origin/707-fix\n`),
+  ],
+  ["ls-remote", () => exitedProcess(0, `${"2".repeat(40)}\trefs/heads/main\n`)],
+  ["update-ref", () => exitedProcess(1, "", "ref changed")],
+]);
 
 export const failedTargetedFetchProcess = (oldObjectId: string, command: string) =>
-  failedTargetedFetchResponses[command.split(" ")[1] ?? ""]?.(oldObjectId) ??
+  failedTargetedFetchResponses.get(command.split(" ")[1] ?? "")?.(oldObjectId) ??
   exitedProcess(1, "", "unexpected command");
 
 export const hangingSpawnerLayer = Layer.succeed(
@@ -222,21 +223,21 @@ const spawnSetupFailure = (command: ChildProcess.Command) => {
 
 export const setupFailureLayer = worktreeFsLayerWithSpawner(ChildProcessSpawner.make(spawnSetupFailure));
 
+type SystemErrorReason = Data.TaggedEnum<{
+  PermissionDenied: Omit<ConstructorParameters<typeof PlatformError.SystemError>[0], "_tag">;
+  NotFound: Omit<ConstructorParameters<typeof PlatformError.SystemError>[0], "_tag">;
+}>;
+const SystemErrorReason = Data.taggedEnum<SystemErrorReason>();
+
 export const denied = (method: string, target: string) =>
-  PlatformError.systemError({
-    _tag: "PermissionDenied",
-    module: "FileSystem",
-    method,
-    pathOrDescriptor: target,
-  });
+  PlatformError.systemError(
+    SystemErrorReason.PermissionDenied({ module: "FileSystem", method, pathOrDescriptor: target }),
+  );
 
 export const missing = (method: string, target: string) =>
-  PlatformError.systemError({
-    _tag: "NotFound",
-    module: "FileSystem",
-    method,
-    pathOrDescriptor: target,
-  });
+  PlatformError.systemError(
+    SystemErrorReason.NotFound({ module: "FileSystem", method, pathOrDescriptor: target }),
+  );
 
 const debrisStatDeniedFileSystemLayer: Layer.Layer<FileSystem.FileSystem> = Layer.effect(
   FileSystem.FileSystem,

@@ -41,15 +41,15 @@ const decodeProfileChunk = (state: ProfileLineState, text: string) => {
   const segments = text.split("\n");
   const pending = segments.at(-1) ?? "";
   const complete = segments.slice(0, -1);
-  const [next, responses] = complete.reduce(
+  const [next, responses] = complete.reduce<readonly [ProfileLineState, ReadonlyArray<ProfileFrame>]>(
     ([current, output], segment) => {
       const line = appendProfileSegment(current, segment);
       const response = line.dropping
         ? Option.some<ProfileFrame>(oversizedProfileFrame)
         : decodeProfileResponseLine(line.buffer.replace(/\r$/, ""));
-      return [emptyProfileLine, Option.isSome(response) ? [...output, response.value] : output] as const;
+      return [emptyProfileLine, Option.isSome(response) ? [...output, response.value] : output];
     },
-    [state, []] as readonly [ProfileLineState, ReadonlyArray<ProfileFrame>],
+    [state, []],
   );
   return [appendProfileSegment(next, pending), responses] as const;
 };

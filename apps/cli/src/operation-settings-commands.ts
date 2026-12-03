@@ -1,12 +1,18 @@
 import {
   type ControlStore,
+  DefaultSettingLevel,
   ModelOptionSelections,
   type OperationSettingContext,
+  OperationSettingCell,
   OperationSettingName,
   type OperationSettingRefused,
+  OperationSettingRow,
   OperationSettingUpdate,
   operationSettingNames,
+  PrivateWorkspaceOverlayScope,
   resolveOperationSetting,
+  RuntimeHostScope,
+  SettingsProfileScope,
   WorkspaceId,
 } from "@cogwork/contracts";
 import * as Argument from "effect/cli/Argument";
@@ -16,6 +22,7 @@ import * as Flag from "effect/cli/Flag";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { controlStoreFlag, currentControlStore, overSocket, socketFlag } from "./commands";
@@ -43,7 +50,7 @@ const operationSettingFormatRules: ReadonlyArray<{
   { when: (value) => value === null, format: () => "unset" },
   { when: isEmptyArray, format: () => "unset" },
   {
-    when: (value) => typeof value === "object",
+    when: Predicate.isObjectOrArray,
     format: (value) => Option.getOrElse(encodeJson(value), () => "unreadable"),
   },
   { when: () => true, format: String },
@@ -64,10 +71,12 @@ export const formatOperationSettings = (controlStore: ControlStore, context: Ope
     )
     .join("\n");
 
-const decodeOperationSettingUpdateInput = Schema.decodeUnknownEffect(OperationSettingUpdate);
 const decodeModelOptionSelections = Schema.decodeUnknownEffect(Schema.fromJsonString(ModelOptionSelections));
+const decodeOperationSettingCell = Schema.decodeUnknownEffect(OperationSettingCell);
+const decodeOperationSettingRow = Schema.decodeUnknownEffect(OperationSettingRow);
 const operationSettingInputError = (message: string, cause: unknown) =>
   new CliError.UserError({ cause, userMessage: terminalLine(message) });
+const schemaInputError = (error: Schema.SchemaError) => operationSettingInputError(error.message, error);
 
 interface OperationSettingOptions {
   readonly setting: OperationSettingName;
@@ -75,20 +84,15 @@ interface OperationSettingOptions {
   readonly workspace: Option.Option<string>;
 }
 
-const operationSettingScope = (options: OperationSettingOptions) => {
-  if (options.scope === "profile") return { _tag: "SettingsProfile" };
-  if (options.scope === "host") return { _tag: "RuntimeHost" };
-  return {
-    _tag: "PrivateWorkspaceOverlay",
-    workspace: Option.getOrElse(options.workspace, () => ""),
-  };
+const operationSettingScopes = {
+  profile: () => Effect.succeed(SettingsProfileScope.make({})),
+  host: () => Effect.succeed(RuntimeHostScope.make({})),
+  overlay: (workspace: Option.Option<string>) =>
+    Schema.decodeEffect(WorkspaceId)(Option.getOrElse(workspace, () => "")).pipe(
+      Effect.map((id) => PrivateWorkspaceOverlayScope.make({ workspace: id })),
+      Effect.mapError((error) => operationSettingInputError(`Invalid workspace: ${error.message}`, error)),
+    ),
 };
-
-const operationSettingCell = (options: OperationSettingOptions) => ({
-  setting: options.setting,
-  scope: operationSettingScope(options),
-  level: { _tag: "Default" as const },
-});
 
 const operationSettingValueParsers: Record<
   OperationSettingName,
@@ -97,18 +101,11 @@ const operationSettingValueParsers: Record<
   harness: Effect.succeed,
   model: Effect.succeed,
   "model-options": (value: string) =>
-    decodeModelOptionSelections(value).pipe(
-      Effect.mapError((error) => operationSettingInputError(error.message, error)),
-    ),
+    decodeModelOptionSelections(value).pipe(Effect.mapError(schemaInputError)),
 };
 
 const operationSettingValue = (setting: OperationSettingName, value: string) =>
   operationSettingValueParsers[setting](value);
-
-const decodeOperationSettingUpdate = (input: unknown) =>
-  decodeOperationSettingUpdateInput(input).pipe(
-    Effect.mapError((error) => operationSettingInputError(error.message, error)),
-  );
 
 const operationSettingContext = Effect.fn("commands.operationSettingContext")(function* (options: {
   readonly workspace: Option.Option<string>;
@@ -125,21 +122,27 @@ export const formatOperationSettingRefusal = (refusal: OperationSettingRefused) 
 export const operationSettingError = (refusal: OperationSettingRefused) =>
   operationSettingInputError(formatOperationSettingRefusal(refusal), refusal);
 
-export const makeOperationSettingUpdate = (
+export const makeOperationSettingUpdate = Effect.fn("commands.makeOperationSettingUpdate")(function* (
   options: OperationSettingOptions,
   value: Option.Option<string>,
-) => {
-  const cell = operationSettingCell(options);
-  if (Option.isNone(value)) return decodeOperationSettingUpdate({ _tag: "Clear", cell });
-  return operationSettingValue(options.setting, value.value).pipe(
-    Effect.flatMap((settingValue) =>
-      decodeOperationSettingUpdate({
-        _tag: "Set",
-        row: { ...cell, value: settingValue },
-      }),
+) {
+  const cell = {
+    setting: options.setting,
+    scope: yield* operationSettingScopes[options.scope](options.workspace),
+    level: DefaultSettingLevel.make({}),
+  };
+  if (Option.isNone(value)) {
+    return OperationSettingUpdate.cases.Clear.make({
+      cell: yield* decodeOperationSettingCell(cell).pipe(Effect.mapError(schemaInputError)),
+    });
+  }
+  const settingValue = yield* operationSettingValue(options.setting, value.value);
+  return OperationSettingUpdate.cases.Set.make({
+    row: yield* decodeOperationSettingRow({ ...cell, value: settingValue }).pipe(
+      Effect.mapError(schemaInputError),
     ),
-  );
-};
+  });
+});
 
 const showOperationSettings = Effect.fn("commands.showOperationSettings")(function* (options: {
   readonly socketPath: string;
