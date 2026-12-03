@@ -103,17 +103,21 @@ const loadRepository = Effect.fn("WorkspaceRegistry.loadRepository")(function* (
   });
 });
 
-const workspaceFailure = (row: WorkspaceRow, message: string, repository?: string) =>
-  ({
-    id: Option.getOrUndefined(decodeWorkspaceIdOption(row.id)),
-    issueTracker: Option.getOrUndefined(decodeIssueTrackerOption(row.issueTracker)),
-    sourceControl: Option.getOrUndefined(decodeSourceControlOption(row.sourceControl)),
-    repository: repository || undefined,
+const workspaceFailure = (row: WorkspaceRow, message: string, repository?: string) => {
+  const failure: RegisteredWorkspaceFailure = {
     displayName: row.name,
     source: row.checkoutPath,
     message,
     workspaceLimit: present(row.concurrency),
-  }) satisfies RegisteredWorkspaceFailure;
+  };
+  const id = Option.getOrUndefined(decodeWorkspaceIdOption(row.id));
+  const issueTracker = Option.getOrUndefined(decodeIssueTrackerOption(row.issueTracker));
+  const sourceControl = Option.getOrUndefined(decodeSourceControlOption(row.sourceControl));
+  const identified = id ? { ...failure, id } : failure;
+  const tracked = issueTracker ? { ...identified, issueTracker } : identified;
+  const controlled = sourceControl ? { ...tracked, sourceControl } : tracked;
+  return repository ? { ...controlled, repository } : controlled;
+};
 
 const worktreesFrom = (row: WorkspaceRow, binding: typeof WorkspaceBindingColumns.Type) => {
   const settings = Object.entries({
