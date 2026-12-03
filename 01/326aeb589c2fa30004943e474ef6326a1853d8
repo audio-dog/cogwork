@@ -1,0 +1,55 @@
+apps/desktop/src/renderer/src/features/feed.test.ts
+  s_ebc9a472d260c3::t_3c0a4575ecbde6 92
+apps/desktop/src/renderer/src/features/item-tab.test.ts
+  s_ebc9a472d260c3::t_8d5f4cea5040d2 130
+packages/contracts/src/daemon-event.ts
+  s_ebc9a472d260c3::t_488619aba0db45 50-54
+apps/desktop/src/renderer/src/components/feed.tsx
+  s_2385c0b0eb7df5::t_f9e9db04202bb1 236,247-249,283-285
+packages/engine/src/trigger-observation-decide.test.ts
+  s_585052ce7ea052::t_4ed0d02801b731 21,36
+packages/engine/src/trigger-observation-eligibility.ts
+  s_0d8aee99d0edfc::t_2cc66f05b269e0 42,257,449-453
+packages/engine/src/trigger-observation-waiting.test.ts
+  s_585052ce7ea052::t_a237d6b003709b 27,32,37,79-96,107-111,127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "01326aeb589c2fa30004943e474ef6326a1853d8",
+  "prompts": {},
+  "sessions": {
+    "s_0d8aee99d0edfc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a28a001033a240385",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_2385c0b0eb7df5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "228c72b1-ac6f-4fab-8e0d-c1f7eaab1e1f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_585052ce7ea052": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a5b9724076860545c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ebc9a472d260c3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6d13d23e-cd2f-4c86-81af-23f9bc1b8e2a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
