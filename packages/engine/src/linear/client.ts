@@ -23,7 +23,7 @@ import {
   toRawIssue,
   toRawProseComment,
 } from "./client-issue-mapping";
-import { type CoordinationScope, makeIssueReads } from "./client-issue-reads";
+import { type CoordinationScope, make as makeIssueReads } from "./client-issue-reads";
 import {
   actionIssueMarkerQuery,
   actionIssueQuery,
@@ -55,7 +55,12 @@ import {
   decodeTriggerIssue,
   decodeWorkspaceLabels,
 } from "./client-schemas";
-import { type LinearAccountRef, type LinearTeamRef, makeTransport, requireSuccess } from "./client-transport";
+import {
+  type LinearAccountRef,
+  type LinearTeamRef,
+  make as makeTransport,
+  requireSuccess,
+} from "./client-transport";
 
 export interface RawWorkflowState {
   readonly id: string;

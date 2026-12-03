@@ -1,6 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Result from "effect/Result";
+import type * as Schema from "effect/Schema";
 import { vi } from "vitest";
 
 import { GitHubClient, type GitHubClientService } from "./client";
@@ -12,6 +13,9 @@ const create = (client: GitHubClientService) => client.createStack(repo, [1440, 
 const add = (client: GitHubClientService) => client.addToStack(repo, 3, [1442]);
 const createCall = { method: "POST", url: stacksUrl, body: { pull_requests: [1440, 1441] } };
 const addCall = { method: "POST", url: `${stacksUrl}/3/add`, body: { pull_requests: [1442] } };
+const stackBody: Schema.Json = { number: 3 };
+const validationFailedBody: Schema.Json = { message: "Validation Failed" };
+const conflictBody: Schema.Json = { message: "Conflict" };
 
 describe("GitHub stack writes", () => {
   it.effect.each([
@@ -19,7 +23,7 @@ describe("GitHub stack writes", () => {
       case: "creates a stack from the lower and the upper pull request, bottom to top",
       write: create,
       status: 201,
-      body: { number: 3 },
+      body: stackBody,
       call: createCall,
       outcome: Result.succeed(3),
     },
@@ -27,7 +31,7 @@ describe("GitHub stack writes", () => {
       case: "adds the upper pull request to the stack",
       write: add,
       status: 200,
-      body: { number: 3 },
+      body: stackBody,
       call: addCall,
       outcome: Result.succeed(3),
     },
@@ -35,7 +39,7 @@ describe("GitHub stack writes", () => {
       case: "fails a create that GitHub refuses with 422, and does not send it again",
       write: create,
       status: 422,
-      body: { message: "Validation Failed" },
+      body: validationFailedBody,
       call: createCall,
       outcome: Result.fail({
         retryable: false,
@@ -47,7 +51,7 @@ describe("GitHub stack writes", () => {
       case: "fails an add that GitHub refuses with 409, and does not send it again",
       write: add,
       status: 409,
-      body: { message: "Conflict" },
+      body: conflictBody,
       call: addCall,
       outcome: Result.fail({
         retryable: true,

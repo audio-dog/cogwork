@@ -2,6 +2,7 @@ import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
+import type * as Schema from "effect/Schema";
 
 import { layer as clientLayer, type GitHubRepoRef } from "./client";
 
@@ -11,7 +12,7 @@ export const repo: GitHubRepoRef = {
   tokenEnv: "GITHUB_TOKEN",
 };
 
-export const jsonResponse = (body: unknown = {}, status = 200, headers?: HeadersInit) =>
+export const jsonResponse = (body: Schema.Json = {}, status = 200, headers?: HeadersInit) =>
   Response.json(body, { status, headers });
 
 export const issueResponse = (number: number, labels: ReadonlyArray<string> = []) => ({

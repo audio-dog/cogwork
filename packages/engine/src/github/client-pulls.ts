@@ -65,7 +65,7 @@ const MatchingRefsSchema = Schema.Array(Schema.Struct({ ref: Schema.String }));
 const comparePath = (repo: GitHubRepoRef, baseSha: string, headSha: string) =>
   repoPath(repo, `/compare/${encodeURIComponent(baseSha)}...${encodeURIComponent(headSha)}`);
 
-export const makePullClient = (transport: GitHubTransport) => {
+export const make = (transport: GitHubTransport) => {
   const {
     fetchJson,
     fetchJsonResponse,
@@ -139,7 +139,7 @@ export const makePullClient = (transport: GitHubTransport) => {
             id: review.id,
             authorLogin: user.login,
             authorAssociation: review.author_association ?? "NONE",
-            ...(user.type ? { authorType: user.type } : {}),
+            authorType: user.type,
             state: review.state,
             body: review.body ?? "",
             submittedAtMillis: review.submitted_at ? commentMillis(review.submitted_at) : 0,
@@ -295,12 +295,16 @@ export const makePullClient = (transport: GitHubTransport) => {
     pullNumber: number,
     input: CreateReviewInput,
   ) {
-    yield* sendAcceptedOnce(repo, HttpClientRequest.post(repoPath(repo, `/pulls/${pullNumber}/reviews`)), {
+    const review = {
       commit_id: input.commitId,
       body: input.body,
       comments: input.comments.map((comment) => ({ ...comment, side: "RIGHT" })),
-      ...(input.event === null ? {} : { event: input.event }),
-    });
+    };
+    yield* sendAcceptedOnce(
+      repo,
+      HttpClientRequest.post(repoPath(repo, `/pulls/${pullNumber}/reviews`)),
+      input.event === null ? review : { ...review, event: input.event },
+    );
   });
 
   const deleteBranch = Effect.fn("github.deleteBranch")(function* (repo: GitHubRepoRef, branch: string) {
@@ -319,7 +323,7 @@ export const makePullClient = (transport: GitHubTransport) => {
   const getPull = Effect.fn("github.getPull")(function* (repo: GitHubRepoRef, pullNumber: number) {
     const json = yield* fetchJson(repo, repoPath(repo, `/pulls/${pullNumber}`));
     const pull = yield* Effect.mapError(decodePullDetail(json), toUnavailable);
-    return {
+    const detail: RawPullDetail = {
       number: pull.number,
       url: pull.html_url || `https://github.com/${repo.owner}/${repo.name}/pull/${pull.number}`,
       authorLogin: pull.user.login,
@@ -330,12 +334,13 @@ export const makePullClient = (transport: GitHubTransport) => {
       baseRef: pull.base?.ref,
       headRef: pull.head.ref,
       headRepository: pull.head.repo?.full_name ?? null,
-      closingIssueNumbers: [] as ReadonlyArray<number>,
+      closingIssueNumbers: [],
       updatedAtMillis: millisFromIso(pull.updated_at ?? null),
       title: pull.title,
       body: pull.body ?? "",
       mergeableState: pull.mergeable_state ?? null,
-    } satisfies RawPullDetail;
+    };
+    return detail;
   });
 
   const listPullFiles = Effect.fn("github.listPullFiles")(function* (
@@ -370,9 +375,9 @@ export const makePullClient = (transport: GitHubTransport) => {
         baseSha: pull.base?.sha,
         headRef: pull.head.ref,
         headRepository: pull.head.repo?.full_name ?? null,
-        ...(pull.base?.ref ? { baseRef: pull.base.ref } : {}),
+        baseRef: pull.base?.ref || undefined,
         closingIssueNumbers: references.get(pull.number) ?? [],
-        ...(pull.stack ? { stack: pull.stack } : {}),
+        stack: pull.stack ?? undefined,
         updatedAtMillis: millisFromIso(pull.updated_at ?? null),
       }));
     }),

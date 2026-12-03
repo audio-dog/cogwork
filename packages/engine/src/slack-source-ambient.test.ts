@@ -1,3 +1,4 @@
+import { WorkItemRef } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -208,12 +209,10 @@ describe("Slack ambient conversations", () => {
 
       assert.isTrue(Option.isSome(result));
       assert.strictEqual(events[0]?.revision, laterReply.ts);
-      assert.deepStrictEqual(events[0]?.key, {
-        _tag: "SlackConversation",
-        team: "T123",
-        channel: "C123",
-        threadTs: root.ts,
-      });
+      assert.deepStrictEqual(
+        events[0]?.key,
+        WorkItemRef.cases.SlackConversation.make({ team: "T123", channel: "C123", threadTs: root.ts }),
+      );
     }).pipe(Effect.provide(testLayer)),
   );
 
