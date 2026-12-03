@@ -106,28 +106,30 @@ describe("GitHub Trigger source after Start over", () => {
     ),
   );
 
-  it.effect("reports a pull request's unchanged Condition state again at once when Start over reads it now", () =>
-    Effect.gen(function* () {
-      const client = yield* GitHubClient;
-      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
-      const reported = yield* Ref.make<ReadonlyArray<string>>([]);
-      const observing = yield* source
-        .observe([subscription("github.pull-request-checks-failed", "checks")])
-        .pipe(
-          Stream.runForEach(({ key }) => Ref.update(reported, (keys) => [...keys, keyOf(key)])),
-          Effect.forkChild({ startImmediately: true }),
-        );
-      yield* Effect.yieldNow;
-      if (source.startOver === undefined || source.readNow === undefined) {
-        return assert.fail("expected the source to support Start over and a read now");
-      }
+  it.effect(
+    "reports a pull request's unchanged Condition state again at once when Start over reads it now",
+    () =>
+      Effect.gen(function* () {
+        const client = yield* GitHubClient;
+        const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
+        const reported = yield* Ref.make<ReadonlyArray<string>>([]);
+        const observing = yield* source
+          .observe([subscription("github.pull-request-checks-failed", "checks")])
+          .pipe(
+            Stream.runForEach(({ key }) => Ref.update(reported, (keys) => [...keys, keyOf(key)])),
+            Effect.forkChild({ startImmediately: true }),
+          );
+        yield* Effect.yieldNow;
+        if (source.startOver === undefined || source.readNow === undefined) {
+          return assert.fail("expected the source to support Start over and a read now");
+        }
 
-      yield* source.startOver(keyOf(pullRequest));
-      yield* source.readNow(pullRequest);
-      yield* TestClock.adjust("1 second");
-      yield* Fiber.interrupt(observing);
+        yield* source.startOver(keyOf(pullRequest));
+        yield* source.readNow(pullRequest);
+        yield* TestClock.adjust("1 second");
+        yield* Fiber.interrupt(observing);
 
-      assert.deepStrictEqual(yield* Ref.get(reported), [keyOf(pullRequest), keyOf(pullRequest)]);
-    }).pipe(Effect.provide(pullClientLayer({ listPulls: () => Effect.succeed([trustedPull]) }))),
+        assert.deepStrictEqual(yield* Ref.get(reported), [keyOf(pullRequest), keyOf(pullRequest)]);
+      }).pipe(Effect.provide(pullClientLayer({ listPulls: () => Effect.succeed([trustedPull]) }))),
   );
 });

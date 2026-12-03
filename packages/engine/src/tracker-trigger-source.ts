@@ -30,7 +30,7 @@ import {
   conditionEntryKeys,
   filterVerdictsOf,
   isolateProviderItemRead,
-  type ItemReport,
+  itemReportOf,
   blockersHaveOpenPullRequestsFilter,
   issueEndReason,
   issueNotBlockedFilter,
@@ -416,16 +416,28 @@ export const trackerTriggerSourceOf = (
     const selected = workspaceSubscriptions(ref.workspace, subscriptions);
     if (workspace?.config.issueTracker.type !== system || selected.length === 0) return Option.none();
     const item = yield* issueTracker.readItem(workspace, ref.id);
+    if (item === null) return itemReportOf(ref.workspace, []);
+    const appliedAt = yield* Effect.forEach(
+      selected
+        .filter(({ entry }) => entry === issueHasLabelKey)
+        .flatMap(({ parameters }) => parameterValue(parameters, "label") ?? [])
+        .filter((label) => item.labels.includes(label)),
+      (label) => issueTracker.labelAppliedAt(workspace, item.id, label),
+      { concurrency: 1 },
+    );
+    // A label that the read cannot date yet would get the creation time as its revision, and the poll
+    // that dates it later would admit the item a second time.
+    if (appliedAt.includes(null)) return Option.none();
     const now = yield* Clock.currentTimeMillis;
-    const observed =
-      item === null
-        ? []
-        : yield* observeItem(workspace, selected, item, undefined, readPullRequests(workspace), now);
-    return Option.some<ItemReport>({
-      workspace: ref.workspace,
-      states: observed.map(({ state }) => state),
-      events: observed.flatMap(({ events }) => events),
-    });
+    const observed = yield* observeItem(
+      workspace,
+      selected,
+      item,
+      undefined,
+      readPullRequests(workspace),
+      now,
+    );
+    return itemReportOf(ref.workspace, observed);
   });
 
   const unreadable = (message: string) =>

@@ -8,6 +8,7 @@ import {
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 
+import { pullRequestNumberOf } from "./pull-request-publication";
 import { TriggerObservation } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { executeWorkflowActionPlan } from "./workflow-action-plan";
@@ -19,9 +20,6 @@ const issueOf = ({ workspace, issue }: { readonly workspace: WorkspaceId; readon
   WorkItemRef.cases.Issue.make({ workspace, id: issue }),
 ];
 
-const pullRequestOf = (workspace: WorkspaceId, number: number) =>
-  Number.isInteger(number) && number > 0 ? [WorkItemRef.cases.PullRequest.make({ workspace, number })] : [];
-
 const targetItems = WorkflowActionTarget.match({
   Cogwork: none,
   NoWorkspace: none,
@@ -32,11 +30,16 @@ const targetItems = WorkflowActionTarget.match({
   CurrentIssue: issueOf,
   ExistingIssue: issueOf,
   CurrentPullRequest: ({ item }) => [item],
-  NamedPullRequest: ({ workspace, number }) => pullRequestOf(workspace, number),
+  NamedPullRequest: ({ workspace, number }) => [WorkItemRef.cases.PullRequest.make({ workspace, number })],
 });
 
-const openedPullRequestOf = ({ workspace, issue }: WorkflowActionArtifact) =>
-  pullRequestOf(workspace, Number(issue.replace(/^#/, "")));
+const openedPullRequestOf = (artifact: WorkflowActionArtifact) => {
+  const number = pullRequestNumberOf(artifact);
+  const isPullRequestNumber = Number.isInteger(number) && number > 0;
+  return isPullRequestNumber
+    ? [WorkItemRef.cases.PullRequest.make({ workspace: artifact.workspace, number })]
+    : [];
+};
 
 const artifactItems: Record<
   WorkflowActionArtifact["kind"],
@@ -66,4 +69,4 @@ const readWrittenItems = Effect.fn("WorkflowActionPlan.readWrittenItems")(
 );
 
 export const executeAndReadWrittenItems = (plan: WorkflowActionPlan, admission: TriggerAdmission) =>
-  executeWorkflowActionPlan(plan, admission).pipe(Effect.tap(() => readWrittenItems(plan)));
+  executeWorkflowActionPlan(plan, admission).pipe(Effect.ensuring(readWrittenItems(plan)));

@@ -43,14 +43,14 @@ const allowlistedWorkspace: WorkspaceIssueTrackerBinding = {
 };
 const issueId = WorkItemId.make("#7");
 
-const issue = (labels: ReadonlyArray<string>): RawIssue => ({
+const issue = (labels: ReadonlyArray<string>, isPullRequest = false): RawIssue => ({
   nodeId: "issue-7",
   number: 7,
   title: "Fix login",
   url: "https://github.com/acme/example/issues/7",
   labels,
   assignees: [],
-  isPullRequest: false,
+  isPullRequest,
   openBlockers: 0,
   body: "",
   state: "open",
@@ -199,6 +199,19 @@ describe("GitHub issue listing", () => {
         { state: "open", label: "needs-triage" },
       ]);
     }).pipe(Effect.provide(listingLayer([issue([])]))),
+  );
+
+  it.effect.each([
+    { name: "an issue", isPullRequest: false, read: [issueId] },
+    { name: "a pull request", isPullRequest: true, read: [] },
+  ])("reads $name by its number only when the listing would list it", ({ isPullRequest, read }) =>
+    Effect.gen(function* () {
+      const item = yield* issueReadsOf(yield* GitHubClient).readItem(workspace, issueId);
+
+      assert.deepStrictEqual(item === null ? [] : [item.id], read);
+    }).pipe(
+      Effect.provide(clientLayer(() => ({ readIssue: () => Effect.succeed(issue([], isPullRequest)) }))),
+    ),
   );
 
   it.effect("omits the lower bound when it lists issues changed since the epoch", () =>

@@ -98,7 +98,8 @@ const newPullRequestContent = ({ title = "", body }: typeof PublicationInput.Typ
       )
     : Effect.succeed({ title, body });
 
-const pullRequestNumberOf = (artifact: WorkflowActionArtifact) => Number(artifact.issue.replace(/^#/, ""));
+export const pullRequestNumberOf = (artifact: WorkflowActionArtifact) =>
+  Number(artifact.issue.replace(/^#/, ""));
 
 const push = Effect.fn("PullRequestPublication.push")(function* (
   workspace: RegisteredWorkspace,

@@ -20,7 +20,7 @@ import {
   catchUpSince,
   conditionEntryKeys,
   isolateProviderItemRead,
-  type ItemReport,
+  itemReportOf,
   liveParameter,
   type ProviderPollCheckpoint,
   parameterValue,
@@ -355,23 +355,23 @@ const readPullReport = Effect.fn("GitHubPullRequestTriggerSource.readPullReport"
 ) {
   if (!WorkItemRef.guards.PullRequest(ref)) return Option.none();
   const workspace = (yield* registry).workspaces.find(({ config }) => config.id === ref.workspace);
+  const target = workspace === undefined ? null : sourceControlTargetFor(workspace);
   const selected = workspaceSubscriptions(ref.workspace, subscriptions);
-  const target = workspace === undefined || selected.length === 0 ? null : sourceControlTargetFor(workspace);
-  if (workspace === undefined || target === null) return Option.none();
-  const [pull, actorLogin] = yield* Effect.all(
-    [client.getPull(target, ref.number), client.authenticatedLogin(target)],
-    { concurrency: 1 },
+  if (workspace === undefined || target === null || selected.length === 0) return Option.none();
+  const [pulls, actorLogin] = yield* Effect.all(
+    [client.listPulls(target), client.authenticatedLogin(target)],
+    {
+      concurrency: 1,
+    },
   );
   const now = yield* Clock.currentTimeMillis;
-  const isObserved = pull.state === "open" && isTrustedBy(actorLogin)(pull);
-  const observed = isObserved
-    ? yield* readPull(client, target, workspace, selected, pull, now, seenConflicts)
-    : [];
-  return Option.some<ItemReport>({
-    workspace: ref.workspace,
-    states: observed.map(({ state }) => state),
-    events: observed.flatMap(({ events }) => events),
-  });
+  const trusted = pulls.filter(isTrustedBy(actorLogin)).filter(({ number }) => number === ref.number);
+  const observed = yield* Effect.forEach(
+    trusted,
+    (pull) => readPull(client, target, workspace, selected, pull, now, seenConflicts),
+    { concurrency: 1 },
+  );
+  return itemReportOf(ref.workspace, observed.flat());
 });
 
 const unreadable = (message: string) =>

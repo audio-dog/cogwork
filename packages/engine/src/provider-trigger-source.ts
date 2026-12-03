@@ -348,6 +348,19 @@ export interface ItemReport {
   readonly events: ReadonlyArray<TriggerEvent>;
 }
 
+export const itemReportOf = (
+  workspace: WorkspaceId,
+  observed: ReadonlyArray<{
+    readonly state: ConditionState;
+    readonly events: ReadonlyArray<TriggerEvent>;
+  }>,
+) =>
+  Option.some<ItemReport>({
+    workspace,
+    states: observed.map(({ state }) => state),
+    events: observed.flatMap(({ events }) => events),
+  });
+
 export type ItemReportRead<R> = (
   item: WorkItemRef,
 ) => Effect.Effect<Option.Option<ItemReport>, IssueTrackerError, R>;
@@ -411,7 +424,7 @@ interface PollCadence<Cursor, R, RI> {
   readonly source: TriggerSourceId;
   readonly state: Ref.Ref<ProviderPollState<Cursor>>;
   readonly firstRead: Ref.Ref<boolean>;
-  readonly nextPollAt: Ref.Ref<number>;
+  readonly nextPollAt: Ref.Ref<Option.Option<number>>;
   readonly requested: Queue.Queue<WorkItemRef>;
   readonly read: (
     checkpoint: ProviderPollCheckpoint<Cursor>,
@@ -419,20 +432,21 @@ interface PollCadence<Cursor, R, RI> {
   readonly readReport: ItemReportRead<RI>;
 }
 
-// An item read waits for no poll, and it never delays the next poll: the poll interval runs from the
-// last full read.
+// The stream asks for more reports only after it admitted the last ones, so the interval runs from
+// the end of a poll's admission. Item reads between polls do not move it.
 const pollWhenDue = <Cursor, R, RI>(cadence: PollCadence<Cursor, R, RI>) =>
   Effect.gen(function* () {
     const { source, state, firstRead, nextPollAt, requested, read, readReport } = cadence;
-    const wait = (yield* Ref.get(nextPollAt)) - (yield* Clock.currentTimeMillis);
+    const now = yield* Clock.currentTimeMillis;
+    const pollAt = Option.getOrElse(yield* Ref.get(nextPollAt), () => now + pollIntervalMillis);
+    yield* Ref.set(nextPollAt, Option.some(pollAt));
     const items =
-      wait <= 0
+      pollAt <= now
         ? Option.none()
-        : yield* Queue.takeAll(requested).pipe(Effect.timeoutOption(Duration.millis(wait)));
+        : yield* Queue.takeAll(requested).pipe(Effect.timeoutOption(Duration.millis(pollAt - now)));
     if (Option.isSome(items)) return yield* pollItems(source, state, items.value, readReport);
-    const reports = yield* poll(source, state, firstRead, read);
-    yield* Ref.set(nextPollAt, (yield* Clock.currentTimeMillis) + pollIntervalMillis);
-    return reports;
+    yield* Ref.set(nextPollAt, Option.none());
+    return yield* poll(source, state, firstRead, read);
   });
 
 // The stream pulls a report only after Trigger observation has finished the one before it, so an
@@ -470,7 +484,7 @@ export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
     Stream.unwrap(
       Effect.gen(function* () {
         const firstRead = yield* Ref.make(true);
-        const nextPollAt = yield* Ref.make(0);
+        const nextPollAt = yield* Ref.make<Option.Option<number>>(Option.some(0));
         const requested = yield* Queue.unbounded<WorkItemRef>();
         yield* Ref.set(requests, requested);
         return Stream.fromEffectRepeat(

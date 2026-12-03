@@ -48,6 +48,8 @@ const repositoryRead = (items: ReadonlyArray<ListedTrackerItem>) => ({
   failures: [],
 });
 
+const undatedLabel = WorkItemId.make("#4");
+
 const trackerOf = (items: Ref.Ref<ReadonlyArray<ListedTrackerItem>>) => ({
   openItemsChangedSince: () => Effect.succeed(repositoryRead([])),
   openItemsWithLabel: (_workspace: WorkspaceIssueTrackerBinding, label: string) =>
@@ -55,7 +57,8 @@ const trackerOf = (items: Ref.Ref<ReadonlyArray<ListedTrackerItem>>) => ({
   readItem: (_workspace: WorkspaceIssueTrackerBinding, id: WorkItemId) =>
     Effect.map(Ref.get(items), (all) => all.find((item) => item.id === id) ?? null),
   readTriggerProse: () => Effect.succeed({ body: "Body", comments: [] }),
-  labelAppliedAt: () => Effect.succeed(2_000),
+  labelAppliedAt: (_workspace: WorkspaceIssueTrackerBinding, id: WorkItemId) =>
+    Effect.succeed(id === undatedLabel ? null : 2_000),
   openBlockerIds: () => Effect.succeed([]),
   listLabels: () => Effect.succeed([]),
 });
@@ -84,40 +87,24 @@ const offeredItems = (observation: TriggerObservationService) =>
   Effect.map(observation.eligible, (offered) => offered.map(({ event }) => keyOf(event.key)));
 
 describe("Trigger observation after an engine write", () => {
-  const writes = [
-    {
-      name: "a label the Run added",
-      before: [listed("#1", [])],
-      after: [listed("#1", ["ready-for-agent"])],
-      read: issue("#1"),
-      offered: [keyOf(issue("#1"))],
-    },
-    {
-      name: "an issue the Run created",
-      before: [],
-      after: [listed("#2", ["ready-for-agent"])],
-      read: issue("#2"),
-      offered: [keyOf(issue("#2"))],
-    },
-    {
-      name: "a label no Trigger matches",
-      before: [listed("#1", [])],
-      after: [listed("#1", ["needs-triage"])],
-      read: issue("#1"),
-      offered: [],
-    },
-  ];
-
-  it.effect.each(writes)("decides $name from a read now, not on the next poll", (write) =>
+  it.effect("offers the items the write made match and whose label it can date, without a poll", () =>
     Effect.gen(function* () {
-      const { observation, items } = yield* observeTracker(write.before);
+      const { observation, items } = yield* observeTracker([listed("#1", []), listed("#3", [])]);
       assert.deepStrictEqual(yield* offeredItems(observation), []);
 
-      yield* Ref.set(items, write.after);
-      yield* observation.readNow([write.read]);
+      yield* Ref.set(items, [
+        listed("#1", ["ready-for-agent"]),
+        listed("#2", ["ready-for-agent"]),
+        listed("#3", ["needs-triage"]),
+        listed("#4", ["ready-for-agent"]),
+      ]);
+      yield* observation.readNow([issue("#1"), issue("#2"), issue("#3"), issue("#4")]);
       yield* TestClock.adjust("1 second");
 
-      assert.deepStrictEqual(yield* offeredItems(observation), write.offered);
+      assert.deepStrictEqual((yield* offeredItems(observation)).toSorted(), [
+        keyOf(issue("#1")),
+        keyOf(issue("#2")),
+      ]);
     }).pipe(Effect.scoped),
   );
 
@@ -190,7 +177,7 @@ describe("Workflow action plan execution", () => {
         }),
       );
 
-      assert.deepStrictEqual(yield* Ref.get(read), ["issue:repo:%23811", "issue:repo:%23900"]);
+      assert.deepStrictEqual((yield* Ref.get(read)).toSorted(), ["issue:repo:%23811", "issue:repo:%23900"]);
     }).pipe(Effect.provide(requirements)),
   );
 });
