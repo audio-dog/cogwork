@@ -21,6 +21,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
+import { StackSelection } from "./stack-selection";
 import type { SystemOptions } from "./workflow-options";
 
 export const TriggerSourceId = Schema.Literals(["github", "linear", "granola", "slack", "clock"]);
@@ -110,6 +111,7 @@ export const ConditionState = Schema.TaggedStruct("ConditionState", {
   subject: Schema.optional(RunSubject),
   assignees: Schema.Array(Schema.String),
   pullRequest: TriggerEvent.fields.pullRequest,
+  stackSelection: Schema.optionalKey(StackSelection),
 });
 export type ConditionState = typeof ConditionState.Type;
 

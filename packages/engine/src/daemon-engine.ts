@@ -116,8 +116,8 @@ const providerTriggerSourcesLayer = <E, R>(
     }).pipe(
       Effect.map(([tracker, provider, registry, artifacts]) => {
         const sources = [
-          trackerTriggerSourceOf("github", tracker, registry.state, artifacts),
-          trackerTriggerSourceOf("linear", tracker, registry.state, artifacts),
+          trackerTriggerSourceOf("github", tracker, provider.openPullRequests, registry.state, artifacts),
+          trackerTriggerSourceOf("linear", tracker, provider.openPullRequests, registry.state, artifacts),
           ...(provider.triggerSources ?? []),
         ];
         return combineTriggerSources([...sources, clockSourceOf(sources)]);

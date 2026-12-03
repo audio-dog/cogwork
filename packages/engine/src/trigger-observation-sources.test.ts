@@ -32,6 +32,7 @@ import { issueReadsOf } from "./linear/host";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { scriptedSource } from "./scripted-source";
+import { emptyService } from "./source-control";
 import { trackerTriggerSourceOf, trackerTriggerEntries } from "./tracker-trigger-source";
 import { make } from "./trigger-observation";
 import {
@@ -233,6 +234,7 @@ describe("TriggerObservation", () => {
               Effect.map(() => ({ targets: [{ target: "acme/example", items: [] }], failures: [] })),
             ),
         },
+        emptyService.openPullRequests,
         Effect.succeed({ workspaces: [ungatedWorkspace], failures: [] }),
         null,
       );
@@ -426,6 +428,7 @@ describe("TriggerObservation", () => {
         const tracker = trackerTriggerSourceOf(
           "linear",
           issueReadsOf(yield* LinearClient),
+          emptyService.openPullRequests,
           Effect.succeed({ workspaces: [linearWorkspace], failures: [] }),
           null,
         );

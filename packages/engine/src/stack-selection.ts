@@ -1,3 +1,4 @@
+import * as Arr from "effect/Array";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
@@ -98,11 +99,15 @@ const rules: ReadonlyArray<StackRule> = [
   },
 ];
 
-const stackedOnTop = ({ tops: [top] }: StackFacts) =>
-  StackSelection.cases.StackedOn.make({
-    pullRequest: top.number,
-    headBranch: top.headRef,
-    stack: top.stack?.number ?? null,
+const stackedOnTop = ({ blockers, tops }: StackFacts) =>
+  Option.match(Arr.head(tops), {
+    onNone: () => wait(`No open pull request for these blockers: ${blockers.join(", ")}.`),
+    onSome: (top) =>
+      StackSelection.cases.StackedOn.make({
+        pullRequest: top.number,
+        headBranch: top.headRef,
+        stack: top.stack?.number ?? null,
+      }),
   });
 
 export const selectStack = (input: StackSelectionInput) =>
