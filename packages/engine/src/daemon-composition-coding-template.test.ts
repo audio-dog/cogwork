@@ -1,4 +1,14 @@
-import { connectionIdOf, DaemonRpcs, WorkItemId } from "@cogwork/contracts";
+import {
+  ConnectionSource,
+  connectionIdOf,
+  DaemonRpcs,
+  DefaultSettingLevel,
+  OperationSettingScope,
+  OperationSettingUpdate,
+  WorkItemId,
+  WorkItemRef,
+  WorkspaceState,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as RpcClient from "effect/rpc/RpcClient";
@@ -15,7 +25,7 @@ describe("daemon composition", () => {
       const rpc = yield* RpcClient.make(DaemonRpcs);
       assert.deepStrictEqual((yield* rpc.ListWorkflows()).workflows, []);
       yield* rpc.EstablishConnection({
-        establishment: { system: "github", source: { _tag: "Stored" } },
+        establishment: { system: "github", source: ConnectionSource.cases.Stored.make({}) },
       });
       const registration = yield* rpc.RegisterWorkspace({
         registration: {
@@ -25,19 +35,18 @@ describe("daemon composition", () => {
           linearHistory: false,
         },
       });
-      assert.strictEqual(registration._tag, "Registered");
-      if (registration._tag !== "Registered") return;
+      if (!WorkspaceState.guards.Registered(registration))
+        return assert.fail("Workspace registration failed");
       yield* rpc.SetOperationSetting({
         updates: [
-          {
-            _tag: "Set",
+          OperationSettingUpdate.cases.Set.make({
             row: {
               setting: "harness",
-              level: { _tag: "Default" },
-              scope: { _tag: "SettingsProfile" },
+              level: DefaultSettingLevel.make({}),
+              scope: OperationSettingScope.cases.SettingsProfile.make({}),
               value: harnessName,
             },
-          },
+          }),
         ],
       });
       const templates = yield* rpc.GetWorkflowTemplates();
@@ -54,7 +63,7 @@ describe("daemon composition", () => {
       const eligible = yield* (yield* TriggerObservation).eligible;
       assert.deepStrictEqual(
         eligible.map(({ event }) => event.key),
-        [{ _tag: "Issue", workspace: registration.id, id: WorkItemId.make("#1") }],
+        [WorkItemRef.cases.Issue.make({ workspace: registration.id, id: WorkItemId.make("#1") })],
       );
       yield* rpc.SetScheduling({ desired: "running" });
       const scheduler = yield* Scheduler;

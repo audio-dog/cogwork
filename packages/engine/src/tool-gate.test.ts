@@ -13,6 +13,7 @@ import {
   toolGateTestLayer,
   VendorCalls,
 } from "./tool-gate-fixtures";
+import type { GateMessage } from "./tool-gate-http";
 
 const decodeListedNames = Schema.decodeUnknownEffect(
   Schema.Struct({ result: Schema.Struct({ tools: Schema.Array(Schema.Struct({ name: Schema.String })) }) }),
@@ -22,7 +23,7 @@ const openLinear = Effect.fn("ToolGateTest.openLinear")(function* (profile: RunP
   const gate = yield* ToolGate;
   const tokens = yield* gate.open(profile, [linearGatedServer]);
   const token = tokens.get(linearGatedServer.identity) ?? null;
-  return (message: unknown) => callGate(gate.endpoint, token, message);
+  return (message: GateMessage) => callGate(gate.endpoint, token, message);
 });
 
 describe("ToolGate", () => {

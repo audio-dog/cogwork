@@ -8,6 +8,7 @@ import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
@@ -79,7 +80,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const management = Context.get(registryContext, WorkspaceManagement);
       const liveRegistry = Context.get(registryContext, WorkspaceRegistry);
       const first = yield* management.register(githubRegistration("first", checkoutPath));
-      if (first._tag === "Failed") return assert.fail("expected registration to succeed");
+      if (Predicate.isTagged(first, "Failed")) return assert.fail("expected registration to succeed");
       const duplicate = yield* management
         .register(githubRegistration("duplicate", `${checkoutPath}/./`))
         .pipe(Effect.flip);
@@ -105,7 +106,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
           linearHistory: false,
         }),
       );
-      if (change._tag === "Failed") return assert.fail("expected registration to succeed");
+      if (Predicate.isTagged(change, "Failed")) return assert.fail("expected registration to succeed");
       const storedTracker = yield* encodeJson({
         type: "linear",
         teams: ["ENG"],
@@ -134,7 +135,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const writableContext = yield* Layer.build(registryLayerAt(storePath));
       const management = Context.get(writableContext, WorkspaceManagement);
       const change = yield* management.register(githubRegistration("read-only", checkoutPath));
-      if (change._tag === "Failed") return assert.fail("expected registration to succeed");
+      if (Predicate.isTagged(change, "Failed")) return assert.fail("expected registration to succeed");
       yield* Effect.flatMap(
         SqlClient.SqlClient,
         (sql) => sql`CREATE TABLE read_only_probe (id INTEGER PRIMARY KEY)`,
@@ -173,7 +174,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
         }),
       );
 
-      if (change._tag === "Failed") return assert.fail("expected registration to succeed");
+      if (Predicate.isTagged(change, "Failed")) return assert.fail("expected registration to succeed");
       const reloadedContext = yield* Layer.build(registryLayerAt(storePath));
       const [reloaded] = (yield* Context.get(reloadedContext, WorkspaceRegistry).state).workspaces;
 
@@ -232,7 +233,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const refreshing = yield* liveRegistry.refresh.pipe(Effect.forkChild);
       yield* Deferred.await(refreshRead);
       const second = yield* management.register(githubRegistration("second", secondCheckout));
-      if (second._tag === "Failed") return assert.fail("expected registration to succeed");
+      if (Predicate.isTagged(second, "Failed")) return assert.fail("expected registration to succeed");
       yield* Deferred.succeed(releaseRefresh, undefined);
       yield* Fiber.join(refreshing);
 
@@ -278,7 +279,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       yield* Fiber.join(refreshing);
       yield* Deferred.succeed(releaseRegister, undefined);
       const change = yield* Fiber.join(registering);
-      if (change._tag === "Failed") return assert.fail("expected registration to succeed");
+      if (Predicate.isTagged(change, "Failed")) return assert.fail("expected registration to succeed");
 
       assert.strictEqual(
         (yield* liveRegistry.state).workspaces.filter(

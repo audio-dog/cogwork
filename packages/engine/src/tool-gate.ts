@@ -6,6 +6,7 @@ import * as Hex from "effect/encoding/Hex";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpServer from "effect/http/HttpServer";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import type * as Scope from "effect/Scope";
@@ -42,7 +43,7 @@ const allowedTools = (profile: RunPlanPolicyProfile, tools: PluginMcpServerTools
 const loopbackEndpoint = Effect.fn("ToolGate.loopbackEndpoint")(function* (
   address: HttpServer.HttpServer["Service"]["address"],
 ) {
-  if (address._tag === "UnixPathAddress") {
+  if (Predicate.isTagged(address, "UnixPathAddress")) {
     return yield* Effect.die("the Tool gate needs a TCP loopback server, not a Unix socket");
   }
   return `http://127.0.0.1:${address.port}/mcp`;

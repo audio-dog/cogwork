@@ -16,13 +16,13 @@ import type * as RpcSerialization from "effect/rpc/RpcSerialization";
 import type * as RpcServer from "effect/rpc/RpcServer";
 import type { SqlError } from "effect/sql/SqlError";
 
-import { makeClockSource } from "./clock-source";
+import { clockSourceOf } from "./clock-source";
 import { ConnectionStore, layer as connectionStoreLayer } from "./connection";
 import { layer as connectionVerifierLayer } from "./connection-verify";
 import type { ContextAssembler } from "./context-assembler";
 import { bootControlStoreLayer, ControlStore } from "./control-store";
 import { Coordination } from "./coordination";
-import { makeControlStoreCoordination } from "./coordination-control-store";
+import { layer as controlStoreCoordinationLayer } from "./coordination-control-store";
 import { layer as coordinationWritesLayer, withWriteSignals } from "./coordination-writes";
 import type { CredentialStore } from "./credential-store";
 import { layer as daemonEventBusLayer } from "./daemon-event-bus";
@@ -30,7 +30,7 @@ import { daemonInfoLayer } from "./daemon-handlers";
 import { layer as eventPublisherLayer } from "./event-publisher";
 import type { Git } from "./git";
 import * as GitHub from "./github";
-import { makeGranolaSource } from "./granola-source";
+import { granolaSourceOf } from "./granola-source";
 import { granolaSourceAdaptersOf } from "./granola-source-adapters";
 import * as Harness from "./harness";
 import { layer as harnessReadinessLayer } from "./harness-readiness";
@@ -120,7 +120,7 @@ const providerTriggerSourcesLayer = <E, R>(
           trackerTriggerSourceOf("linear", tracker, registry.state, artifacts),
           ...(provider.triggerSources ?? []),
         ];
-        return combineTriggerSources([...sources, makeClockSource(sources)]);
+        return combineTriggerSources([...sources, clockSourceOf(sources)]);
       }),
     ),
   ).pipe(Layer.provide(dependencies));
@@ -198,10 +198,10 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
   const machineReadiness = machineReadinessLayer.pipe(
     Layer.provide(Layer.mergeAll(controlStore, registry, connections, harnessReadiness, plugins)),
   );
-  const coordination = Layer.effect(
-    Coordination,
-    withWriteSignals(withParkNotices(makeControlStoreCoordination)),
-  ).pipe(Layer.provide(Layer.mergeAll(controlStore, issueTracker, registry, coordinationWritesLayer)));
+  const coordination = Layer.effect(Coordination, withWriteSignals(withParkNotices(Coordination))).pipe(
+    Layer.provide(controlStoreCoordinationLayer),
+    Layer.provide(Layer.mergeAll(controlStore, issueTracker, registry, coordinationWritesLayer)),
+  );
   const workflowActionPlans = workflowActionPlanStoreLayer.pipe(Layer.provide(controlStore));
   const triggerSources: Layer.Layer<
     TriggerSources,
@@ -217,7 +217,7 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
       const slackSource = yield* makeSlackSource;
       return combineTriggerSources([
         ...sources,
-        makeGranolaSource(connectionStore, granolaSourceAdaptersOf(http), coordinationService),
+        granolaSourceOf(connectionStore, granolaSourceAdaptersOf(http), coordinationService),
         slackSource,
       ]);
     }),

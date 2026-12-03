@@ -4,10 +4,12 @@ import {
   WorkflowCatalogKey,
   type WorkflowOption,
   type WorkflowParameterValue,
+  type WorkItemKey,
   type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schedule from "effect/Schedule";
@@ -235,21 +237,40 @@ export interface ProviderPollCheckpoint<Cursor> {
   readonly cursors: ReadonlyMap<WorkspaceId, Cursor>;
 }
 
-export interface ProviderPollRead<
-  Cursor,
-  Report extends ConditionState | TriggerEvent,
-> extends ProviderPollCheckpoint<Cursor> {
-  readonly events: ReadonlyArray<Report>;
+type ReportedStates = ReadonlyMap<WorkItemKey, ConditionState>;
+
+export interface WorkspaceConditions {
+  readonly workspace: WorkspaceId;
+  readonly states: ReadonlyArray<ConditionState>;
+  readonly unread: ReadonlySet<WorkItemKey> | "every item";
 }
 
-interface ProviderPollState<
-  Cursor,
-  Report extends ConditionState | TriggerEvent,
-> extends ProviderPollCheckpoint<Cursor> {
-  readonly pending: ReadonlyArray<Report>;
+export interface ProviderPollRead<Cursor> extends ProviderPollCheckpoint<Cursor> {
+  readonly events: ReadonlyArray<TriggerEvent>;
+  readonly conditions: ReadonlyArray<WorkspaceConditions>;
 }
 
-const batchSize = 50;
+interface ProviderPollState<Cursor> extends ProviderPollCheckpoint<Cursor> {
+  readonly reported: ReportedStates;
+  readonly pending: ReadonlyArray<ConditionState | TriggerEvent>;
+  readonly admitted: number;
+}
+
+const changedStates = (reported: ReportedStates, read: WorkspaceConditions, everyState: boolean) => {
+  const current = new Map(read.states.map((state) => [keyOf(state.key), state] as const));
+  const isEnded = (item: WorkItemKey, state: ConditionState) =>
+    state.workspace === read.workspace &&
+    !current.has(item) &&
+    read.unread !== "every item" &&
+    !read.unread.has(item);
+  const ended = [...reported].flatMap(([item, state]) =>
+    isEnded(item, state) ? [{ ...state, conditions: [] }] : [],
+  );
+  const changed = [...current].flatMap(([item, state]) =>
+    everyState || !Equal.equals(reported.get(item), state) ? [state] : [],
+  );
+  return [...changed, ...ended];
+};
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 const jsonText = (value: TriggerEvent["target"] | TriggerEvent["parameters"] | null) =>
@@ -264,51 +285,79 @@ const reportIdentity = (report: ConditionState | TriggerEvent) =>
 const reportOrder = (report: ConditionState | TriggerEvent) =>
   isConditionState(report) ? 0 : report.atMillis;
 
-const uniqueReports = <Report extends ConditionState | TriggerEvent>(reports: ReadonlyArray<Report>) =>
+const uniqueReports = (reports: ReadonlyArray<ConditionState | TriggerEvent>) =>
   [...new Map(reports.map((report) => [reportIdentity(report), report])).values()].sort(
     (left, right) => reportOrder(left) - reportOrder(right),
   );
 
-const poll = <Cursor, Report extends ConditionState | TriggerEvent, R>(
+const stateAfterRead = <Cursor>(
+  previous: ReportedStates,
+  { events, conditions, cursors }: ProviderPollRead<Cursor>,
+  everyState: boolean,
+): ProviderPollState<Cursor> => {
+  const changed = conditions.flatMap((read) => changedStates(previous, read, everyState));
+  const updated = new Map([...previous, ...changed.map((state) => [keyOf(state.key), state] as const)]);
+  return {
+    cursors,
+    reported: new Map([...updated].filter(([, state]) => state.conditions.length > 0)),
+    pending: uniqueReports([...changed, ...events]),
+    admitted: 0,
+  };
+};
+
+// A restarted observation holds none of the states its Trigger observation still holds, so its first
+// read reports every current state; ended states come from what the source reported before.
+const poll = <Cursor, R>(
   source: TriggerSourceId,
-  state: Ref.Ref<ProviderPollState<Cursor, Report>>,
-  delivered: Ref.Ref<number>,
+  state: Ref.Ref<ProviderPollState<Cursor>>,
+  firstRead: Ref.Ref<boolean>,
   read: (
     checkpoint: ProviderPollCheckpoint<Cursor>,
-  ) => Effect.Effect<ProviderPollRead<Cursor, Report>, IssueTrackerError, R>,
+  ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
 ) => {
-  const refill = (checkpoint: ProviderPollCheckpoint<Cursor>) =>
-    read(checkpoint).pipe(
-      Effect.map(({ events, cursors }) => ({ cursors, pending: uniqueReports(events) })),
-      Effect.tap((next) => Ref.set(state, next)),
+  const refill = (current: ProviderPollState<Cursor>) =>
+    Effect.zipWith(read(current), Ref.getAndSet(firstRead, false), (polled, everyState) =>
+      stateAfterRead(current.reported, polled, everyState),
     );
-  return Ref.getAndSet(delivered, 0).pipe(
-    Effect.flatMap((consumed) =>
-      Ref.updateAndGet(state, (current) => ({ ...current, pending: current.pending.slice(consumed) })),
-    ),
+  return Ref.get(state).pipe(
+    Effect.map((current) => ({ ...current, pending: current.pending.slice(current.admitted), admitted: 0 })),
     Effect.filterOrElse((current) => current.pending.length > 0, refill),
-    Effect.map(({ pending }) => pending.slice(0, batchSize)),
-    Effect.tap((emitted) => Ref.set(delivered, emitted.length)),
+    Effect.tap((next) => Ref.set(state, next)),
+    Effect.map(({ pending }) => pending),
     Effect.mapError((error) => sourceFailure(source, error)),
   );
 };
 
-// A batch leaves `pending` only when the stream pulls again, so a restart that interrupts admission
-// emits the rest of the batch again rather than losing it behind an advanced cursor.
-export const providerPollingStream = <Cursor, Report extends ConditionState | TriggerEvent = TriggerEvent>(
-  source: TriggerSourceId,
+// The stream pulls a report only after Trigger observation has finished the one before it, so an
+// interrupt emits again from the report that was in admission, and never from an earlier one.
+const admitInOrder = <Cursor>(
+  state: Ref.Ref<ProviderPollState<Cursor>>,
+  reports: ReadonlyArray<ConditionState | TriggerEvent>,
 ) => {
-  const state = Ref.makeUnsafe<ProviderPollState<Cursor, Report>>({ cursors: new Map(), pending: [] });
+  const setAdmitted = (admitted: number) => Ref.update(state, (current) => ({ ...current, admitted }));
+  return Stream.fromIterable(reports.entries(), { chunkSize: 1 }).pipe(
+    Stream.mapEffect(([admitted, report]) => Effect.as(setAdmitted(admitted), report)),
+    Stream.concat(Stream.drain(Stream.fromEffect(setAdmitted(reports.length)))),
+  );
+};
+
+export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
+  const state = Ref.makeUnsafe<ProviderPollState<Cursor>>({
+    cursors: new Map(),
+    reported: new Map(),
+    pending: [],
+    admitted: 0,
+  });
   return <R>(
     read: (
       checkpoint: ProviderPollCheckpoint<Cursor>,
-    ) => Effect.Effect<ProviderPollRead<Cursor, Report>, IssueTrackerError, R>,
+    ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
   ) =>
     Stream.unwrap(
-      Effect.map(Ref.make(0), (delivered) =>
-        Stream.fromEffect(poll(source, state, delivered, read)).pipe(
+      Effect.map(Ref.make(true), (firstRead) =>
+        Stream.fromEffect(poll(source, state, firstRead, read)).pipe(
           Stream.repeat(Schedule.spaced(providerPollInterval)),
-          Stream.flattenIterable,
+          Stream.flatMap((reports) => admitInOrder(state, reports)),
         ),
       ),
     );

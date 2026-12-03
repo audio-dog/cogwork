@@ -1,4 +1,14 @@
-import { DaemonRpcs, WorkspaceRegistration } from "@cogwork/contracts";
+import {
+  ConnectionSource,
+  DaemonRpcs,
+  DefaultSettingLevel,
+  OperationSettingScope,
+  OperationSettingUpdate,
+  ParkReason,
+  WorkItemRef,
+  WorkspaceRegistration,
+  WorkspaceState,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -25,22 +35,28 @@ describe("daemon composition", () => {
       const probe = yield* SlackReviewProbe;
       yield* rpc.SetOperationSetting({
         updates: [
-          {
-            _tag: "Set",
+          OperationSettingUpdate.cases.Set.make({
             row: {
               setting: "harness",
-              level: { _tag: "Default" },
-              scope: { _tag: "SettingsProfile" },
+              level: DefaultSettingLevel.make({}),
+              scope: OperationSettingScope.cases.SettingsProfile.make({}),
               value: harnessName,
             },
-          },
+          }),
         ],
       });
       yield* rpc.EstablishConnection({
-        establishment: { system: "github", source: { _tag: "Env", name: "GITHUB_TOKEN" } },
+        establishment: {
+          system: "github",
+          source: ConnectionSource.cases.Env.make({ name: "GITHUB_TOKEN" }),
+        },
       });
       yield* rpc.EstablishConnection({
-        establishment: { system: "slack", account: "review-team", source: { _tag: "Stored" } },
+        establishment: {
+          system: "slack",
+          account: "review-team",
+          source: ConnectionSource.cases.Stored.make({}),
+        },
       });
       const registration = yield* Schema.decodeEffect(WorkspaceRegistration)({
         displayName: "github",
@@ -50,8 +66,7 @@ describe("daemon composition", () => {
         linearHistory: false,
       });
       const workspace = yield* rpc.RegisterWorkspace({ registration });
-      assert.strictEqual(workspace._tag, "Registered");
-      if (workspace._tag !== "Registered") return;
+      if (!WorkspaceState.guards.Registered(workspace)) return assert.fail("Workspace registration failed");
       yield* Ref.set(probe.workspace, workspace.id);
       const template = (yield* rpc.GetWorkflowTemplates()).find(({ id }) => id === "slack-to-github-review");
       assert.isDefined(template);
@@ -75,7 +90,7 @@ describe("daemon composition", () => {
       assert.lengthOf(admissions, 3);
       assert.deepStrictEqual(
         [...admissions]
-          .map(({ event }) => (event.key._tag === "SlackMessage" ? event.key.ts : ""))
+          .map(({ event }) => (WorkItemRef.guards.SlackMessage(event.key) ? event.key.ts : ""))
           .toSorted(),
         Object.values(fixture.timestamps).toSorted(),
       );
@@ -88,20 +103,20 @@ describe("daemon composition", () => {
       const attention = yield* rpc.ListWorkflowAttention();
       const awaitingApproval = attention.parks.find(
         ({ item, reason }) =>
-          item._tag === "SlackMessage" &&
+          WorkItemRef.guards.SlackMessage(item) &&
           item.ts === fixture.timestamps.approve &&
-          reason._tag === "AwaitingApproval",
+          ParkReason.guards.AwaitingApproval(reason),
       );
       const handedToYou = attention.parks.find(
         ({ item, reason }) =>
-          item._tag === "SlackMessage" &&
+          WorkItemRef.guards.SlackMessage(item) &&
           item.ts === fixture.timestamps.cannotReview &&
-          reason._tag === "HandedToYou",
+          ParkReason.guards.HandedToYou(reason),
       );
       assert.isDefined(handedToYou);
       assert.isDefined(awaitingApproval);
       assert.notInclude(
-        attention.parks.map(({ item }) => (item._tag === "SlackMessage" ? item.ts : "")),
+        attention.parks.map(({ item }) => (WorkItemRef.guards.SlackMessage(item) ? item.ts : "")),
         fixture.timestamps.notActionable,
       );
       assert.deepStrictEqual(
@@ -150,7 +165,7 @@ describe("daemon composition", () => {
       const cannotApprove =
         awaitingApproval?.attempt === null ||
         awaitingApproval?.attempt === undefined ||
-        awaitingApproval.reason._tag !== "AwaitingApproval";
+        !ParkReason.guards.AwaitingApproval(awaitingApproval.reason);
       if (cannotApprove) return;
       yield* rpc.ApproveWorkflowPlan({
         item: awaitingApproval.item,

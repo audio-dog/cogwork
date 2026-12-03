@@ -31,7 +31,6 @@ import {
   GitHubLabelsSchema,
   GitHubUsersSchema,
   IssueEventSchema,
-  labelName,
   millisFromIso,
   parseIssueComments,
   parseIssues,
@@ -53,18 +52,18 @@ const toAcceptedWriteError = (error: IssueTrackerError) =>
     reason: error.reason,
     message: error.message,
     writeMayHaveCommitted: true,
-    ...(error.retryable === undefined ? {} : { retryable: error.retryable }),
-    ...(error.retryAfterMillis === undefined ? {} : { retryAfterMillis: error.retryAfterMillis }),
-    ...(error.connectionId === undefined ? {} : { connectionId: error.connectionId }),
+    retryable: error.retryable,
+    retryAfterMillis: error.retryAfterMillis,
+    connectionId: error.connectionId,
   });
 
 const priorityFieldReadError = (repo: GitHubRepoRef, error: IssueTrackerError) =>
   new IssueTrackerError({
     reason: error.reason,
     message: `Could not load GitHub issue fields for ${repo.owner}. Grant read:org or Issue Fields read permission. ${error.message}`,
-    ...(error.retryable === undefined ? {} : { retryable: error.retryable }),
-    ...(error.retryAfterMillis === undefined ? {} : { retryAfterMillis: error.retryAfterMillis }),
-    ...(error.connectionId === undefined ? {} : { connectionId: error.connectionId }),
+    retryable: error.retryable,
+    retryAfterMillis: error.retryAfterMillis,
+    connectionId: error.connectionId,
   });
 
 const pageSize = 100;
@@ -78,7 +77,7 @@ const issueCommentBytes = (comment: RawIssueComment) =>
 
 const orgPath = (repo: GitHubRepoRef, suffix: string) => `https://api.github.com/orgs/${repo.owner}${suffix}`;
 
-export const makeIssueClient = (transport: GitHubTransport) => {
+export const make = (transport: GitHubTransport) => {
   const {
     fetchJson,
     fetchJsonIfPresent,
@@ -162,21 +161,18 @@ export const makeIssueClient = (transport: GitHubTransport) => {
     repo: GitHubRepoRef,
     input: GitHubIssueCreateInput,
   ) {
+    const issue = { body: input.body, labels: input.labels };
     const acceptedBody = yield* sendAcceptedJsonOnce(
       repo,
       HttpClientRequest.post(repoPath(repo, "/issues")),
-      {
-        title: input.title,
-        body: input.body,
-        labels: input.labels,
-      },
+      input.title === undefined ? issue : { title: input.title, ...issue },
     );
     if (Option.isNone(acceptedBody)) {
       return yield* unavailable("GitHub accepted issue creation but its response was unavailable", true);
     }
     return yield* Effect.gen(function* () {
       const created = yield* Effect.mapError(decodeIssue(acceptedBody.value), toUnavailable);
-      const applied = new Set(created.labels.map(labelName));
+      const applied = new Set(created.labels);
       yield* Effect.forEach(
         input.labels.filter((label) => !applied.has(label)),
         (label) => addLabel(repo, created.number, label),

@@ -51,8 +51,10 @@ const decodeToolList = Schema.decodeUnknownOption(
   Schema.StructWithRest(Schema.Struct({ tools: Schema.Array(Schema.Unknown) }), [JsonObject]),
 );
 
-const isAllowed = (tools: ReadonlySet<string>) => (value: unknown) =>
-  Option.exists(decodeNamed(value), ({ name }) => tools.has(name));
+const isAllowed =
+  (tools: ReadonlySet<string>) =>
+  ({ name }: { readonly name: string }) =>
+    tools.has(name);
 
 const rpcError = (id: GateMessage["id"], code: number, message: string) =>
   HttpServerResponse.jsonUnsafe({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
@@ -65,7 +67,7 @@ const refusals = [
   },
   {
     refuses: (message: GateMessage, tools: ReadonlySet<string>) =>
-      message.method === "tools/call" && !isAllowed(tools)(message.params),
+      message.method === "tools/call" && !Option.exists(decodeNamed(message.params), isAllowed(tools)),
     code: -32602,
     reason: "The Tool gate does not allow this Tool for the Run",
   },
@@ -74,7 +76,13 @@ const refusals = [
 const listedToolsOnly = (reply: VendorReply, tools: ReadonlySet<string>) => {
   const listed = decodeToolList(reply.result);
   if (Option.isNone(listed)) return reply;
-  return { ...reply, result: { ...listed.value, tools: listed.value.tools.filter(isAllowed(tools)) } };
+  return {
+    ...reply,
+    result: {
+      ...listed.value,
+      tools: listed.value.tools.filter((tool) => Option.exists(decodeNamed(tool), isAllowed(tools))),
+    },
+  };
 };
 
 const passedHeaders = (headers: Headers.Headers) =>

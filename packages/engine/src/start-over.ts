@@ -8,14 +8,14 @@ import {
   type TrackerItem,
   WorkItemId,
   type WorkItemKey,
-  type WorkItemRef,
+  WorkItemRef,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Schedule from "effect/Schedule";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import { ControlStore } from "./control-store";
-import { DaemonEventBus } from "./daemon-event-bus";
+import { DaemonEventBus, DaemonEventInput } from "./daemon-event-bus";
 import { IssueTracker } from "./issue-tracker";
 import { findWorkspace } from "./registry-lookup";
 import { WorkspaceRegistry } from "./registry-service";
@@ -56,7 +56,7 @@ const startOverComment = "Cogwork started this work item over, so it closed this
 const noBranch = { branch: null, unpushedCommits: 0 } as const;
 
 const ownsBranch = (item: TrackerItem, branch: BranchName) =>
-  item._tag === "Issue" && branchBelongsToTicketSlug(branch, ticketSlug(item.id));
+  WorkItemRef.guards.Issue(item) && branchBelongsToTicketSlug(branch, ticketSlug(item.id));
 
 const branchInUse = (item: TrackerItem, branch: BranchName) =>
   new StartOverRefused({
@@ -143,7 +143,7 @@ const cogworkPullRequest = Effect.fn("StartOver.cogworkPullRequest")(function* (
 
 const deleteParkNotices = Effect.fn("StartOver.deleteParkNotices")(
   function* (item: TrackerItem) {
-    if (item._tag !== "Issue") return;
+    if (!WorkItemRef.guards.Issue(item)) return;
     const workspace = findWorkspace(yield* (yield* WorkspaceRegistry).state, item.workspace);
     if (workspace === undefined) return;
     yield* (yield* IssueTracker).deleteParkNotices(workspace, item.id);
@@ -229,7 +229,9 @@ export const startOver = Effect.fn("Daemon.StartOver")(
       sql.withTransaction,
       store.withWrite,
     );
-    yield* (yield* DaemonEventBus).publish({ _tag: "ItemStartedOver", workspace: item.workspace, workItem });
+    yield* (yield* DaemonEventBus).publish(
+      DaemonEventInput.ItemStartedOver({ workspace: item.workspace, workItem }),
+    );
     yield* deleteParkNotices(item);
   },
   Effect.catchTags({

@@ -7,7 +7,7 @@ import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { makeGranolaSource } from "./granola-source";
+import { granolaSourceOf } from "./granola-source";
 import type { GranolaSourceAdapter } from "./granola-source-adapters";
 import {
   adapter,
@@ -27,7 +27,7 @@ it.effect("uses the API-key adapter and freezes a complete Granola note", () =>
   Effect.gen(function* () {
     const restCalls = yield* Ref.make(0);
     const mcpCalls = yield* Ref.make(0);
-    const source = makeGranolaSource(
+    const source = granolaSourceOf(
       connectionStore(credential("stored-key")),
       {
         rest: adapter(restCalls, [
@@ -84,7 +84,7 @@ it.effect("uses the MCP adapter when the Connection has no API key", () =>
   Effect.gen(function* () {
     const restCalls = yield* Ref.make(0);
     const mcpCalls = yield* Ref.make(0);
-    const source = makeGranolaSource(
+    const source = granolaSourceOf(
       connectionStore(credential("stored-oauth")),
       {
         rest: adapter(restCalls, [note]),
@@ -102,7 +102,7 @@ it.effect("uses the MCP adapter when the Connection has no API key", () =>
 it.effect("classifies the first MCP note revision as generated", () =>
   Effect.gen(function* () {
     const calls = yield* Ref.make(0);
-    const source = makeGranolaSource(
+    const source = granolaSourceOf(
       connectionStore(credential("stored-oauth")),
       {
         rest: adapter(calls, []),
@@ -121,7 +121,7 @@ it.effect("classifies the first MCP note revision as generated", () =>
 it.effect("classifies the first complete revision as generated after a plan rejection", () =>
   Effect.gen(function* () {
     const calls = yield* Ref.make(0);
-    const source = makeGranolaSource(
+    const source = granolaSourceOf(
       connectionStore(credential("stored-oauth")),
       {
         rest: adapter(calls, []),
@@ -151,7 +151,7 @@ it.effect("reports an unready Connection without reading either adapter", () =>
     const restCalls = yield* Ref.make(0);
     const mcpCalls = yield* Ref.make(0);
     const readiness = ConnectionReadiness.cases.NotReady.make({ reason: "Granola login expired" });
-    const source = makeGranolaSource(
+    const source = granolaSourceOf(
       connectionStore(credential("stored-oauth"), readiness),
       {
         rest: adapter(restCalls, [note]),
@@ -392,7 +392,7 @@ it.effect("advances the source watermark after a successful poll", () =>
           ),
         ),
     };
-    const source = makeGranolaSource(
+    const source = granolaSourceOf(
       connectionStore(credential("stored-key")),
       {
         rest: progressive,

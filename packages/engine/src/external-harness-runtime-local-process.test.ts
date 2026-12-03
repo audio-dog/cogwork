@@ -1,5 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
+import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import { afterEach, vi } from "vitest";
 
 import { defaultInheritedEnvironment } from "./external-harness-runtime";
@@ -39,7 +41,7 @@ describe("external Harness runtime local process sandbox", { timeout: 30_000 }, 
     const name = "COGWORK_LATE_EXTERNAL_SECRET";
     return withLocalProcessSandbox(process.cwd(), defaultInheritedEnvironment, String, (sandbox) =>
       Effect.acquireUseRelease(
-        Effect.sync(() => Reflect.get(process.env, name)),
+        Config.option(Config.String(name)).pipe(Effect.map(Option.getOrUndefined), Effect.orDie),
         () =>
           Effect.sync(() => Reflect.set(process.env, name, "late-secret")).pipe(
             Effect.andThen(

@@ -13,11 +13,11 @@ import type * as Redacted from "effect/Redacted";
 import type { IssueTrackerError } from "../issue-tracker";
 import type { PullRequestStack } from "../source-control";
 import { actionsJobLogExcerpt } from "./actions-job-log";
-import { makeIssueClient } from "./client-issues";
-import { makePullClient } from "./client-pulls";
+import * as IssueClient from "./client-issues";
+import * as PullClient from "./client-pulls";
 import { decodeAuthenticatedUser } from "./client-responses";
-import { makeStackClient } from "./client-stacks";
-import { makeTransport, repoPath, toUnavailable, withTransientRetry } from "./client-transport";
+import * as StackClient from "./client-stacks";
+import { make as makeTransport, repoPath, toUnavailable, withTransientRetry } from "./client-transport";
 
 export interface GitHubRepoRef {
   readonly owner: string;
@@ -200,9 +200,9 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     );
     return actionsJobLogExcerpt(log);
   });
-  const issues = makeIssueClient(transport);
-  const pulls = makePullClient(transport);
-  const stacks = makeStackClient(transport);
+  const issues = IssueClient.make(transport);
+  const pulls = PullClient.make(transport);
+  const stacks = StackClient.make(transport);
   const actionsJobLogExcerpts = yield* Cache.makeWith(readActionsJobLogExcerpt, {
     capacity: actionsJobLogCapacity,
     timeToLive: actionsJobLogTimeToLive,
