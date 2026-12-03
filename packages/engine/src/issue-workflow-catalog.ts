@@ -304,15 +304,40 @@ const codingPipelineTemplate = (system: "github" | "linear") => {
           requires: [],
           model: { harness: null, model: null, options: [] },
           forEach: null,
-          questions: [],
+          questions: [
+            {
+              id: nodeId("remaining-work"),
+              text: "Does work remain that this pull request does not do?",
+              choices: [
+                { id: nodeId("none"), name: "None" },
+                { id: nodeId("follow-up-ticket"), name: "File a follow-up ticket" },
+              ],
+            },
+          ],
           transitions: [
             {
               when: [],
               actions: [{ entry: catalogKey("github.open-pull-request"), parameters: [] }],
               handOff: null,
             },
+            {
+              when: [{ question: nodeId("remaining-work"), choice: nodeId("follow-up-ticket") }],
+              actions: [
+                {
+                  entry: trackerAction("create-issue"),
+                  parameters: [{ id: "label", value: roleLabel(system, "needs-triage") }],
+                },
+              ],
+              handOff: null,
+            },
           ],
-          hints: [],
+          hints: [
+            { field: "issue_title", text: "Name the remaining work, not this work item." },
+            {
+              field: "issue_body",
+              text: "Link this work item, state the remaining work and why this pull request does not do it.",
+            },
+          ],
         },
         {
           id: nodeId("follow-up"),
