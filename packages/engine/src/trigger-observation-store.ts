@@ -54,8 +54,8 @@ export interface TriggerObservationStoreService {
     subscriptions: ReadonlyArray<TriggerSubscription>,
     atMillis: number,
   ) => Effect.Effect<ReadonlyArray<TriggerSubscription>, TriggerObservationStoreError>;
-  // Deletes every admission of the item, pending and processed. It takes no Control store write
-  // gate: Start over holds the gate and one transaction around this and the item's other deletes.
+  // Takes no Control store write gate: Start over holds the gate, and one transaction, around this
+  // and the item's other deletes. A gate taken here waits for itself.
   readonly removeItem: (item: WorkItemKey) => Effect.Effect<void, TriggerObservationStoreError>;
 }
 

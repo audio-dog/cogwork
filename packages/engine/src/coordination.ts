@@ -335,9 +335,8 @@ export interface CoordinationService {
     revision: string,
     cause: Cause,
   ) => Effect.Effect<"moved" | "redelivered", CoordinationError>;
-  // Deletes every coordination record of the item, and refuses with `claim-held` while a Claim is
-  // active. It takes no Control store write gate: Start over holds the gate and one transaction
-  // around this and the item's other deletes.
+  // Takes no Control store write gate: Start over holds the gate, and one transaction, around this
+  // and the item's other deletes. A gate taken here waits for itself.
   readonly startOver: (ref: WorkItemRef) => Effect.Effect<void, CoordinationError>;
 }
 
