@@ -1,0 +1,93 @@
+apps/cli/src/cancel-command.ts
+  s_1125c12819a8a2::t_0fd9726850ea9e 31-32,42
+apps/cli/src/contribution-settings-commands.ts
+  s_1125c12819a8a2::t_034aab1753b06b 1-9,39-40,50-53,55-61,66-76
+apps/cli/src/platform-fixtures.ts
+  s_1125c12819a8a2::t_285fe49088df85 8,98-106,109,226-231,233-235,238-240
+configs/lint/areas/c-09.ts
+  s_1125c12819a8a2::t_cc19409efbf5cb 7-26,38
+configs/lint/areas/d-09.ts
+  s_1125c12819a8a2::t_57ea4602d23bd6 7-23,30,32,56,77
+apps/cli/src/ledger-fixtures.ts
+  s_b5f731faf1cf3c::t_c1caadaa5121d4 30,40,45
+apps/cli/src/ledger-published-mutations.test.ts
+  s_4da2b4d06986d2::t_c172612532a0c6 1,10,12,19-27,29-30,39-40
+apps/cli/src/ledger-rows.ts
+  s_b5f731faf1cf3c::t_4b5a9ec96c72f7 77-86,133-152,199,201-202
+apps/cli/src/mcp-oauth-fixtures.ts
+  s_4da2b4d06986d2::t_ded108faa969dd 9,15-17,19-21,25,32,36,93-99
+apps/cli/src/mcp-oauth-login.ts
+  s_b5f731faf1cf3c::t_5242210590ef96 36-43,74-78,86,129-134,178-182,187-189,194-200
+apps/cli/src/operation-settings-commands.ts
+  s_b5f731faf1cf3c::t_4b7c55517fd7aa 3,8,11,13-15,25,53,77-87,94-100,103-121,125-137,154,157-167
+apps/cli/src/platform-setup-command.test.ts
+  s_0e3a97e1ebdd19::t_8f5942da1bc85a 23-24
+apps/cli/src/start-over-command.test.ts
+  s_0e3a97e1ebdd19::t_b82f67bdb7ab5c 6,16,19
+apps/desktop/src/main/engine-supervisor-output.test.ts
+  s_b5f731faf1cf3c::t_541f3fe2209392 2-3,8-13,54
+apps/desktop/src/main/engine-supervisor-profile.ts
+  s_b5f731faf1cf3c::t_ead34977f1f36a 44,50,52
+apps/desktop/src/main/ipc-fixtures.ts
+  s_b5f731faf1cf3c::t_0f3e9277f71b07 91
+apps/desktop/src/main/ipc-profiling.test.ts
+  s_b5f731faf1cf3c::t_55aa1bc34188d6 68-69
+configs/lint/oxlint-plugin/rules/no-native-button-mismatch.ts
+  s_08bc44cf11eed1::t_6bf2ff8db51bb9 96-100,102-103
+packages/claude-code/scripts/sync-models.ts
+  s_08bc44cf11eed1::t_e8b450ae220373 40
+packages/claude-code/src/harness-native-arguments.ts
+  s_b5f731faf1cf3c::t_340ff0df086483 6,9-11,18,34,36-37
+packages/cursor-acp/scripts/sync-models.ts
+  s_08bc44cf11eed1::t_9edb896db44585 25
+packages/ui/src/components/theme-provider.tsx
+  s_08bc44cf11eed1::t_fdcd3701eff9c8 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c73f2d9ea0211c00c153f3ad694afbd554ff5cf4",
+  "prompts": {},
+  "sessions": {
+    "s_08bc44cf11eed1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7cdc9e08-c75a-45f0-a269-e026bd90dedb",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_0e3a97e1ebdd19": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69a70792-5b42-4325-9414-1724021bfa5d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4da2b4d06986d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a86fdea01bb829f0b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b5f731faf1cf3c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d8362c29-97d0-4c6c-93b3-ec8742bf0851",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
