@@ -110,6 +110,14 @@ layer(NodeServices.layer)((it) => {
         ["gh api -X PATCH repos/audio-dog/cogwork/pulls/12 -f state=open", "allow"],
         ["gh api -X POST repos/audio-dog/cogwork/stacks/3/add -F 'pull_requests[]=12'", "allow"],
         ["gh api 'repos/audio-dog/cogwork/stacks?pull_request=11'", "allow"],
+        [
+          "gh api repos/audio-dog/cogwork/commits/4f2a9c1/pulls --jq '.[] | select(.merged_at) | .number'",
+          "allow",
+        ],
+        [
+          'gh api graphql -f query=\'query { repository(owner: "audio-dog", name: "cogwork") { pullRequest(number: 12) { timelineItems(last: 1, itemTypes: [HEAD_REF_FORCE_PUSHED_EVENT]) { nodes { ... on HeadRefForcePushedEvent { beforeCommit { oid } } } } } } }\'',
+          "allow",
+        ],
         ["gh api -X PUT repos/audio-dog/cogwork/pulls/12/merge", "deny"],
         [
           "gh api graphql -f query='mutation { mergePullRequest(input: {pullRequestId: $id}) { clientMutationId } }'",

@@ -36,7 +36,7 @@ export const stackedFollowUpTemplate = (system: IssueTrackerApp) => {
     id: WorkflowNodeId.make(`${system}-stacked-follow-up`),
     name: `${tracker} stacked follow-up`,
     description:
-      "Follow up on pull requests in a stack. The agent publishes each push with the publish-pull-request tool.",
+      "Follow up on pull requests in a stack. The agent publishes each push with the publish-pull-request tool. It has the pull request Triggers of the coding pipeline: remove them from your coding pipeline copy, or turn that copy off.",
     document: {
       name: `${tracker} stacked follow-up`,
       workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
