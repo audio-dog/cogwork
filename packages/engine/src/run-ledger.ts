@@ -48,6 +48,7 @@ export const encodeRunEventOperation = "encode run event";
 export const readRunEventsOperation = "read Run events";
 export const readItemRunsOperation = "read item Runs";
 export const deleteItemRunsOperation = "delete item Runs";
+export const countRunsOperation = "count launched Runs";
 export const runEventPageSize = 256;
 export const runEventPageBudgetBytes = 1024 * 1024;
 const RunLedgerErrorOperation = Schema.Literals([
@@ -56,6 +57,7 @@ const RunLedgerErrorOperation = Schema.Literals([
   readRunEventsOperation,
   readItemRunsOperation,
   deleteItemRunsOperation,
+  countRunsOperation,
 ]);
 
 export class RunLedgerError extends Schema.TaggedError<RunLedgerError, { readonly brand: unique symbol }>()(
@@ -135,6 +137,9 @@ const unresumableStatuses = new Set<RunRecord["status"]>(["interrupted", "crashe
 
 const forItem = (workspace: WorkspaceId, workItem: WorkItemId) => (run: RunRecord) =>
   run.workspace === workspace && run.workItem === workItem;
+
+const launchedSince = (sinceMillis: number) => (run: RunRecord) =>
+  run.startedAtMillis >= sinceMillis && run.status !== "declined";
 
 const consecutiveCrashesOf = (runs: ReadonlyArray<RunRecord>, sinceMillis: number) => {
   const ordered = runs
@@ -386,6 +391,8 @@ export const makeMemory = Effect.gen(function* () {
     ): Effect.Effect<ReadonlyArray<RunRecord>, RunLedgerError> =>
       Effect.map(Ref.get(runsRef), (runs) => runs.filter(forItem(workspace, workItem))),
     deleteRunsForItem,
+    launchedRunsSince: (sinceMillis: number): Effect.Effect<number, RunLedgerError> =>
+      Effect.map(Ref.get(runsRef), (runs) => runs.filter(launchedSince(sinceMillis)).length),
     resolveWatchTarget: (workItem: WorkItemId) =>
       Effect.map(Ref.get(runsRef), (runs) => resolveWatchTargetFrom(runs, workItem)),
     listRuns: (limit: number) =>

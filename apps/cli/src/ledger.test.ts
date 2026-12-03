@@ -272,6 +272,19 @@ describe("sqlite RunLedger", () => {
       }),
     );
 
+    it.effect("counts the Runs that launched at or after a time, and no declined launch", () =>
+      Effect.gen(function* () {
+        const ledger = yield* RunLedger.CoreRunLedger;
+        const since = 9_000_000_000_000;
+        yield* ledger.insertRun(record("launched-before", since - 1));
+        yield* ledger.insertRun(record("launched-at", since));
+        yield* ledger.insertRun(record("launched-failed", since + 500, { status: "failed" }));
+        yield* ledger.insertRun(record("launch-declined", since + 1000, { status: "declined" }));
+
+        assert.strictEqual(yield* ledger.launchedRunsSince(since), 2);
+      }),
+    );
+
     it.effect("reports only running runs, newest first, with their event counts", () =>
       Effect.gen(function* () {
         const ledger = yield* RunLedger.CoreRunLedger;
