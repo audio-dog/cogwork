@@ -47,7 +47,11 @@ export const QueuedItem = Schema.Struct({
 });
 export type QueuedItem = typeof QueuedItem.Type;
 
-export const WaitingItem = Schema.Struct({ ...queueEntryFields, reason: TrimmedNonEmptyString });
+export const WaitingItem = Schema.Struct({
+  ...queueEntryFields,
+  reason: TrimmedNonEmptyString,
+  readAtMillis: Schema.Finite,
+});
 export type WaitingItem = typeof WaitingItem.Type;
 
 export const SchedulerQueue = Schema.Struct({

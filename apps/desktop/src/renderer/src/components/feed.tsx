@@ -233,7 +233,7 @@ function QueuedSection() {
 function WaitingRow({ entry }: { entry: FeedWaiting }) {
   const {
     actions: { select },
-    meta: { workspaceName, operationName },
+    meta: { now, workspaceName, operationName },
   } = useFeed();
   const { item, label, title } = entry;
   return (
@@ -244,6 +244,9 @@ function WaitingRow({ entry }: { entry: FeedWaiting }) {
       <TableCell className="truncate font-mono text-xs text-muted-foreground">{label}</TableCell>
       <TableCell className="truncate text-foreground">{title ?? label}</TableCell>
       <TableCell className="truncate text-xs text-muted-foreground">{item.reason}</TableCell>
+      <TableCell className="text-end text-xs text-muted-foreground tabular-nums">
+        {relativeTime(item.readAtMillis, now)}
+      </TableCell>
       <TableCell>
         <Badge variant="secondary">{operationName(item)}</Badge>
       </TableCell>
@@ -277,6 +280,9 @@ function WaitingSection() {
                 <TableHead className="w-20 text-[10px] tracking-wider uppercase">Item</TableHead>
                 <TableHead className="text-[10px] tracking-wider uppercase">Title</TableHead>
                 <TableHead className="w-44 text-[10px] tracking-wider uppercase">Needs</TableHead>
+                <TableHead className="w-24 text-end text-[10px] tracking-wider uppercase">
+                  Last read
+                </TableHead>
                 <TableHead className="w-32 text-[10px] tracking-wider uppercase">Operation</TableHead>
                 <TableHead className="w-36 text-[10px] tracking-wider uppercase">Workspace</TableHead>
               </TableRow>

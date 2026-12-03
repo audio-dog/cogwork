@@ -18,7 +18,7 @@ import { CoordinationGate, type CoordinationService, fold } from "./coordination
 import { layer as coordinationWritesLayer, withWriteSignals } from "./coordination-writes";
 import { trackerTriggerEntries } from "./tracker-trigger-source";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
-import { decideItem, type ItemFacts, Verdict } from "./trigger-observation-eligibility";
+import { decideItem, type ItemFacts } from "./trigger-observation-eligibility";
 import {
   conditionStateOf,
   coordinationService,
@@ -33,6 +33,7 @@ import {
   workflowId,
 } from "./trigger-observation-fixtures";
 import { makeMemoryTriggerObservationStore } from "./trigger-observation-store";
+import { Verdict } from "./trigger-observation-verdict";
 
 const github = { id: "github", entries: trackerTriggerEntries("github") } as const;
 const admission = { event, subscription, lineage };
