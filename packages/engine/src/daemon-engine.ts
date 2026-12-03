@@ -31,7 +31,7 @@ import { layer as eventPublisherLayer } from "./event-publisher";
 import type { Git } from "./git";
 import * as GitHub from "./github";
 import { makeGranolaSource } from "./granola-source";
-import { makeGranolaSourceAdapters } from "./granola-source-adapters";
+import { granolaSourceAdaptersOf } from "./granola-source-adapters";
 import * as Harness from "./harness";
 import { layer as harnessReadinessLayer } from "./harness-readiness";
 import { IssueTracker } from "./issue-tracker";
@@ -217,7 +217,7 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
       const slackSource = yield* makeSlackSource;
       return combineTriggerSources([
         ...sources,
-        makeGranolaSource(connectionStore, makeGranolaSourceAdapters(http), coordinationService),
+        makeGranolaSource(connectionStore, granolaSourceAdaptersOf(http), coordinationService),
         slackSource,
       ]);
     }),

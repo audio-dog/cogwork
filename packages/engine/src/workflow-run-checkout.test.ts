@@ -2,6 +2,7 @@ import {
   BranchName,
   ParkReason,
   type RunPlanGitOperationInProgress,
+  type StructuredOutputCompleteValue,
   WorkflowDocument,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
@@ -188,7 +189,8 @@ const scriptedHarness = Effect.fn("WorkflowRunTest.scriptedHarness")(function* (
   return { run, visits };
 });
 
-const resultTurn = (object: unknown): HarnessTurn => Stream.fromEffect(resultEvent(object));
+const resultTurn = (object: StructuredOutputCompleteValue["object"]): HarnessTurn =>
+  Stream.fromEffect(resultEvent(object));
 
 const failedTurn: HarnessTurn = Stream.fail(
   new HarnessError({ reason: "turn", retryable: true, message: "The model connection closed" }),

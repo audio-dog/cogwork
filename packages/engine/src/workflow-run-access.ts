@@ -1,4 +1,4 @@
-import type { ParkReason, RunPlanSandbox } from "@cogwork/contracts";
+import { ParkReason, type RunPlanSandbox } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 
 import type { WorkspaceIssueTrackerBinding } from "./projector";
@@ -15,11 +15,7 @@ export const admittedRunAccess = (
       message: error.message,
       park: error.retryable
         ? null
-        : ({
-            _tag: "PlanRejected",
-            reason: error.message,
-            entry: admission.event.entry,
-          } satisfies ParkReason),
+        : ParkReason.cases.PlanRejected.make({ reason: error.message, entry: admission.event.entry }),
     })),
     Effect.result,
   );

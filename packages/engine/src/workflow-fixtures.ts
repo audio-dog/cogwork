@@ -8,6 +8,7 @@ import {
   WorkflowCatalogKey,
   WorkflowDocument,
   WorkflowNodeId,
+  WorkflowWorkspaceSelection,
   WorkspaceId,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
@@ -114,7 +115,7 @@ const githubLabelOptions: WorkflowCatalogContribution = {
 
 export const document = WorkflowDocument.make({
   name: "Complete",
-  workspaces: { _tag: "Every" },
+  workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
   triggers: [
     {
       id: WorkflowNodeId.make("start"),

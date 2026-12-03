@@ -8,6 +8,7 @@ import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import type * as Path from "effect/Path";
+import * as Predicate from "effect/Predicate";
 import type * as SqlClient from "effect/sql/SqlClient";
 
 import type { ScanAuthoringTreesRequest, scanAuthoringTrees } from "./authoring-tree";
@@ -102,47 +103,28 @@ const loadRepository = Effect.fn("WorkspaceRegistry.loadRepository")(function* (
   });
 });
 
-const workspaceFailure = (row: WorkspaceRow, message: string, repository?: string) => {
-  const id = Option.getOrUndefined(decodeWorkspaceIdOption(row.id));
-  const issueTracker = Option.getOrUndefined(decodeIssueTrackerOption(row.issueTracker));
-  const sourceControl = Option.getOrUndefined(decodeSourceControlOption(row.sourceControl));
-  return {
-    ...(id ? { id } : {}),
-    ...(issueTracker ? { issueTracker } : {}),
-    ...(sourceControl ? { sourceControl } : {}),
-    ...(repository ? { repository } : {}),
+const workspaceFailure = (row: WorkspaceRow, message: string, repository?: string) =>
+  ({
+    id: Option.getOrUndefined(decodeWorkspaceIdOption(row.id)),
+    issueTracker: Option.getOrUndefined(decodeIssueTrackerOption(row.issueTracker)),
+    sourceControl: Option.getOrUndefined(decodeSourceControlOption(row.sourceControl)),
+    repository: repository || undefined,
     displayName: row.name,
     source: row.checkoutPath,
     message,
     workspaceLimit: present(row.concurrency),
-  } satisfies RegisteredWorkspaceFailure;
-};
+  }) satisfies RegisteredWorkspaceFailure;
 
 const worktreesFrom = (row: WorkspaceRow, binding: typeof WorkspaceBindingColumns.Type) => {
-  const root = present(row.worktreeRoot);
-  const remote = present(row.worktreeRemote);
-  const baseBranch = present(row.worktreeBaseBranch);
-  const reapAfterMillis = present(row.worktreeReapAfterMillis);
-  const linkPaths = present(binding.worktreeLinkPaths);
-  const setup = present(binding.worktreeSetup);
-  if (
-    root === undefined &&
-    remote === undefined &&
-    baseBranch === undefined &&
-    reapAfterMillis === undefined &&
-    linkPaths === undefined &&
-    setup === undefined
-  ) {
-    return undefined;
-  }
-  return {
-    ...(root === undefined ? {} : { root }),
-    ...(remote === undefined ? {} : { remote }),
-    ...(baseBranch === undefined ? {} : { baseBranch }),
-    ...(reapAfterMillis === undefined ? {} : { reapAfterMillis }),
-    ...(linkPaths === undefined ? {} : { linkPaths }),
-    ...(setup === undefined ? {} : { setup }),
-  };
+  const settings = Object.entries({
+    root: row.worktreeRoot,
+    remote: row.worktreeRemote,
+    baseBranch: row.worktreeBaseBranch,
+    reapAfterMillis: row.worktreeReapAfterMillis,
+    linkPaths: binding.worktreeLinkPaths,
+    setup: binding.worktreeSetup,
+  }).filter(([, value]) => value !== null);
+  return settings.length === 0 ? undefined : Object.fromEntries(settings);
 };
 
 const loadWorkspaceInput = Effect.fn("WorkspaceRegistry.loadWorkspaceInput")(function* (
@@ -199,14 +181,14 @@ const loadWorkspace = Effect.fn("WorkspaceRegistry.loadWorkspace")(function* (
       ...authoringRoots,
     })
     .pipe(Effect.mapError(registrationError));
-  return {
+  const workspace = {
     source: `control-store:${row.id}`,
-    ...(input.repository ? { repository: input.repository } : {}),
     config,
     record,
     contributions,
     workspaceLimit: present(row.concurrency),
   } satisfies RegisteredWorkspace;
+  return input.repository ? { ...workspace, repository: input.repository } : workspace;
 });
 
 export const loadRegistrationChange = Effect.fn("WorkspaceRegistry.loadRegistrationChange")(function* (
@@ -247,8 +229,10 @@ export const loadAvailableState = Effect.fn("WorkspaceRegistry.loadAvailableStat
     { concurrency: 1 },
   );
   const workspaces = outcomes.flatMap((outcome) =>
-    outcome._tag === "Registered" ? [outcome.workspace] : [],
+    Predicate.isTagged(outcome, "Registered") ? [outcome.workspace] : [],
   );
-  const failures = outcomes.flatMap((outcome) => (outcome._tag === "Failed" ? [outcome.failure] : []));
+  const failures = outcomes.flatMap((outcome) =>
+    Predicate.isTagged(outcome, "Failed") ? [outcome.failure] : [],
+  );
   return { workspaces, failures } satisfies RegistryState;
 });

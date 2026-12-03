@@ -1,3 +1,4 @@
+import { WorkflowWorkspaceSelection } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -329,7 +330,10 @@ layer(NodeServices.layer)((it) => {
       yield* Effect.forEach(
         templates,
         (template) => {
-          assert.deepStrictEqual(template.document.workspaces, { _tag: "Every" });
+          assert.deepStrictEqual(
+            template.document.workspaces,
+            WorkflowWorkspaceSelection.cases.Every.make({}),
+          );
           assert.isTrue(
             template.document.operations.every(
               ({ model }) => model.harness === null && model.model === null && model.options.length === 0,

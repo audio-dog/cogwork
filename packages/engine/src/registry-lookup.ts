@@ -8,10 +8,10 @@ export const findWorkspaceIssueTrackerBinding = (registry: RegistryState, id: st
   if (workspace !== undefined) return workspace;
   const failure = registry.failures.find((candidate) => candidate.id === id);
   if (failure?.id === undefined || failure.issueTracker === undefined) return undefined;
-  return {
+  const binding: WorkspaceIssueTrackerBinding = {
     config: { id: failure.id, issueTracker: failure.issueTracker },
-    ...(failure.repository ? { repository: failure.repository } : {}),
-  } satisfies WorkspaceIssueTrackerBinding;
+  };
+  return failure.repository ? { ...binding, repository: failure.repository } : binding;
 };
 
 export const findWorkspaceIssueTracker = (registry: RegistryState, id: string) =>

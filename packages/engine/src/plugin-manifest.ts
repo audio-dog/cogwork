@@ -6,10 +6,12 @@ import {
   type PluginContribution,
   type PluginMcpServer,
   pluginContributionId,
+  PluginContributionLoad,
   ResourceSystem,
   TrimmedNonEmptyString,
 } from "@cogwork/contracts";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as SchemaGetter from "effect/SchemaGetter";
 
@@ -60,14 +62,14 @@ const McpServerFile = Schema.Struct({
 
 export const decodeCatalog = Schema.decodeUnknownEffect(Schema.fromJsonString(CatalogDocument));
 export const decodeManifest = Schema.decodeUnknownEffect(Schema.fromJsonString(PluginManifest));
-export const decodeJson = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
+export const decodeJson = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Json));
 export const decodeMcpServer = Schema.decodeUnknownEffect(McpServerFile, { onExcessProperty: "error" });
 const bareEnvironmentInterpolation = /\$\{[A-Za-z_][A-Za-z0-9_]*\}/;
 
-export const hasBareEnvironmentInterpolation = (value: unknown): boolean => {
-  if (typeof value === "string") return bareEnvironmentInterpolation.test(value);
+export const hasBareEnvironmentInterpolation = (value: Schema.Json): boolean => {
+  if (Predicate.isString(value)) return bareEnvironmentInterpolation.test(value);
   if (Array.isArray(value)) return value.some(hasBareEnvironmentInterpolation);
-  if (value === null || typeof value !== "object") return false;
+  if (!Predicate.isObjectKeyword(value)) return false;
   return Object.values(value).some(hasBareEnvironmentInterpolation);
 };
 
@@ -98,7 +100,7 @@ export const loadedContribution = (
   localName: pointer.localName,
   summary: pointer.summary,
   file,
-  load: { _tag: "Loaded", ...(mcpServer ? { mcpServer } : {}) },
+  load: PluginContributionLoad.cases.Loaded.make(mcpServer ? { mcpServer } : {}),
 });
 
 export const failedContribution = (
@@ -113,5 +115,5 @@ export const failedContribution = (
   localName: pointer.localName,
   summary: pointer.summary,
   file,
-  load: { _tag: "Failed", reason },
+  load: PluginContributionLoad.cases.Failed.make({ reason }),
 });
