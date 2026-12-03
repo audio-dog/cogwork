@@ -296,7 +296,7 @@ export const testProgram = (
       Effect.provideService(SourceControlProvider, behavior.sourceControl ?? emptySourceControl),
       Effect.provideService(TriggerObservation, {
         ...observation,
-        recheck: () => Effect.succeed(behavior.recheck ?? Recheck.Matches()),
+        recheck: () => Effect.succeed(behavior.recheck ?? Recheck.Matches({ workContext: undefined })),
       }),
     );
     return { runner, coordination, notifications, observationStore };

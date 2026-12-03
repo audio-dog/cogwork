@@ -261,9 +261,6 @@ const jobOutcome = <A, E>(exit: Exit.Exit<A, E>) => {
 const recordJobOutcome = <A, E>(exit: Exit.Exit<A, E>) =>
   Metric.update(Metric.withAttributes(jobOutcomes, { outcome: jobOutcome(exit) }), 1);
 
-const readyAfterFailedCheck = <E>(cause: Cause.Cause<E>) =>
-  Effect.logWarning("readiness check failed; the candidate counts as ready", cause).pipe(Effect.as(false));
-
 const reservationStep =
   (candidate: WorkflowCandidate, config: SchedulerConfig) =>
   (
@@ -322,12 +319,6 @@ export const make = (config: SchedulerConfig) =>
             ),
       );
 
-    const isWaiting = Effect.fn("Scheduler.isWaiting")((candidate: WorkflowCandidate) =>
-      workflowRun
-        .isWaiting(candidate.admission)
-        .pipe(Effect.catchCauseIf((cause) => !Cause.hasInterruptsOnly(cause), readyAfterFailedCheck)),
-    );
-
     const reserveIfFits = Effect.fn("Scheduler.reserveIfFits")(
       (candidate: WorkflowCandidate, config: SchedulerConfig) =>
         stateMetricsGate.withPermit(
@@ -352,11 +343,6 @@ export const make = (config: SchedulerConfig) =>
       config: SchedulerConfig,
     ) {
       if (!fits(candidate, yield* Ref.get(stateRef), config)) return false;
-      if (yield* isWaiting(candidate)) {
-        const checkedAtMillis = yield* Clock.currentTimeMillis;
-        yield* Ref.update(stateRef, (state) => withDeferral(state, candidate, checkedAtMillis));
-        return false;
-      }
       return yield* start(candidate, config);
     });
 

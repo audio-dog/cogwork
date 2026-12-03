@@ -60,6 +60,12 @@ const failedTerminal: AgUiEvent = { type: "RUN_FINISHED", finishReason: "failed"
 
 export type WorkflowRunOutcome = "completed" | "retry" | "skipped" | "waiting";
 
+const withWorkContext = (
+  admission: TriggerAdmission,
+  workContext: TriggerAdmission["event"]["workContext"],
+): TriggerAdmission =>
+  workContext === undefined ? admission : { ...admission, event: { ...admission.event, workContext } };
+
 interface AdmissionExecutionState {
   readonly current: TriggerAdmission | null;
   readonly outcome: WorkflowRunOutcome;
@@ -142,21 +148,22 @@ export const make = Effect.gen(function* () {
         return yield* followCompletion(admitted, resumed.work, completion, resumed.plan.attempt);
       }
     }
-    const admission = resumed === null ? admitted : replannedAdmission(admitted, resumed.plan);
+    const candidate = resumed === null ? admitted : replannedAdmission(admitted, resumed.plan);
 
-    const record = yield* workflows.get({ id: admission.subscription.workflow });
-    const startable = startableOperation(record, admission, operationId);
+    const record = yield* workflows.get({ id: candidate.subscription.workflow });
+    const startable = startableOperation(record, candidate, operationId);
     if (startable === null) {
-      yield* observationStore.complete(admission, "withdrawn");
+      yield* observationStore.complete(candidate, "withdrawn");
       return "skipped" as const;
     }
     const { document, operation } = startable;
-    if (admission.event.payload?._tag === "GranolaNoteRejected") {
-      return yield* rejectPlan(admission, admission.event.payload.reason);
+    if (candidate.event.payload?._tag === "GranolaNoteRejected") {
+      return yield* rejectPlan(candidate, candidate.event.payload.reason);
     }
-    const current = yield* triggerObservation.recheck(admission);
-    if (Recheck.$is("Ended")(current)) return yield* skipNoLongerMatching(admission, current.reason);
+    const current = yield* triggerObservation.recheck(candidate);
+    if (Recheck.$is("Ended")(current)) return yield* skipNoLongerMatching(candidate, current.reason);
     if (Recheck.$is("Waiting")(current)) return "waiting" as const;
+    const admission = withWorkContext(candidate, current.workContext);
 
     const key = operationKeyOf(admission, operation.id);
     const catalogResult = yield* workflows.catalog;
@@ -324,20 +331,6 @@ export const make = Effect.gen(function* () {
     });
   });
 
-  const isWaiting = Effect.fn("WorkflowRun.isWaiting")(function* (admission: TriggerAdmission) {
-    const pendingPlan = yield* actionPlans.pending(
-      keyOf(admission.event.key),
-      admission.subscription.workflow,
-    );
-    if (pendingPlan?.revision === admission.event.revision) return false;
-    const record = yield* workflows.get({ id: admission.subscription.workflow });
-    const recheckDecides =
-      startableOperation(record, admission, admission.subscription.operation) !== null &&
-      admission.event.payload?._tag !== "GranolaNoteRejected";
-    if (!recheckDecides) return false;
-    return Recheck.$is("Waiting")(yield* triggerObservation.recheck(admission));
-  });
-
   const executeToOutcome = Effect.fn("WorkflowRun.executeToOutcome")(function* (
     admission: TriggerAdmission,
     runStarted: Effect.Effect<void>,
@@ -412,7 +405,6 @@ export const make = Effect.gen(function* () {
 
   return {
     execute: executeAdmission,
-    isWaiting,
     refreshReviewPlans: () => touchpointGate.withPermit(touchpoints.refreshReviewPlans()),
     approve: (payload: Parameters<typeof touchpoints.approve>[0]) =>
       runTouchpoint(touchpoints.approve(payload)),
@@ -429,7 +421,6 @@ export const WorkflowRun = Context.Reference<Effect.Success<typeof make>>(
   {
     defaultValue: () => ({
       execute: () => Effect.succeed("completed" as const),
-      isWaiting: () => Effect.succeed(false),
       refreshReviewPlans: () => Effect.void,
       approve: () =>
         Effect.fail(new WorkflowTouchpointFailure({ reason: "unavailable", message: "unavailable" })),

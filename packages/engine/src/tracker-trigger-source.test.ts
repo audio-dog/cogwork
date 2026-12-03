@@ -3,8 +3,6 @@ import {
   keyOf,
   LineageId,
   RunId,
-  RunPlanWorkContextComment,
-  RunPlanWorkContextProse,
   WorkflowActionOrigin,
   WorkItemRef,
   type WorkspaceId,
@@ -16,11 +14,9 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { IssueTrackerError, type TrackerComment, type TrackerTriggerRead } from "./issue-tracker";
-import { trackerTriggerSourceOf } from "./tracker-trigger-source";
+import { IssueTrackerError, type TrackerTriggerRead } from "./issue-tracker";
 import {
   workspaceId,
-  registryState,
   workflow,
   issueHasLabelKey,
   newCommentKey,
@@ -34,43 +30,14 @@ import {
   item,
   repository,
   repositoryRead,
+  sourceOf,
   tracker,
 } from "./tracker-trigger-source-fixtures";
 import { ConditionState, isConditionState, type TriggerEvent } from "./trigger-source";
 import type { WorkflowArtifactStoreService } from "./workflow-artifact-store";
 
-const workContext = RunPlanWorkContextProse.make({
-  body: "Body",
-  comments: [
-    RunPlanWorkContextComment.make({
-      author: "maintainer",
-      authorAssociation: "MEMBER",
-      body: "1",
-      createdAtMillis: 900,
-    }),
-    RunPlanWorkContextComment.make({
-      author: "maintainer",
-      authorAssociation: "MEMBER",
-      body: "2",
-      createdAtMillis: 2_000,
-    }),
-    RunPlanWorkContextComment.make({
-      author: "outside-user",
-      authorAssociation: "NONE",
-      body: "5",
-      createdAtMillis: 1_600,
-    }),
-  ],
-});
-
 const revisionsOf = (report: ConditionState | TriggerEvent) =>
   isConditionState(report) ? report.conditions.map(({ revision }) => revision) : [report.revision];
-
-const sourceOf = (
-  system: Parameters<typeof trackerTriggerSourceOf>[0],
-  reads: Parameters<typeof trackerTriggerSourceOf>[1],
-  artifacts: WorkflowArtifactStoreService | null = null,
-) => trackerTriggerSourceOf(system, reads, Effect.succeed({ ...registryState }), artifacts);
 
 describe("Tracker Trigger source", () => {
   it.effect(
@@ -93,7 +60,6 @@ describe("Tracker Trigger source", () => {
           workspace: workspaceId,
           priority: "high",
           subject: { title: "Issue 1", url: "https://github.com/acme/example/issues/1" },
-          workContext,
           assignees: [],
         } as const;
 
@@ -158,29 +124,6 @@ describe("Tracker Trigger source", () => {
         states.flatMap(({ conditions }) => conditions.map(({ cause }) => cause)),
         [Cause.cases.Cogwork.make({ origin: originItem, lineage })],
       );
-    }),
-  );
-
-  it.effect("leaves a provider comment that fails the Work Context checks to the Trigger event decode", () =>
-    Effect.gen(function* () {
-      const untrimmed: TrackerComment = {
-        id: "1",
-        author: " maintainer ",
-        authorAssociation: "MEMBER",
-        authoredByPerson: true,
-        body: "1",
-        createdAtMillis: 900,
-      };
-      const labelled = tracker({ labelled: [item(1)] });
-      const source = sourceOf("github", {
-        ...labelled,
-        readTriggerProse: () => Effect.succeed({ body: "Body", comments: [untrimmed] }),
-      });
-      const [event] = yield* source
-        .observe([subscription(issueHasLabelKey, "labelled")])
-        .pipe(Stream.take(1), Stream.runCollect);
-
-      assert.strictEqual(event?.workContext?.comments[0]?.author, " maintainer ");
     }),
   );
 

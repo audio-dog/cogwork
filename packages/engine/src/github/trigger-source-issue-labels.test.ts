@@ -7,7 +7,7 @@ import * as Stream from "effect/Stream";
 import { IssueTrackerError } from "../issue-tracker";
 import { triggerEventsOf } from "../tracker-trigger-source-fixtures";
 import { matchTriggerEvent } from "../trigger-observation-subscriptions";
-import { Recheck, type TriggerSubscription } from "../trigger-source";
+import { ItemRead, type TriggerSubscription } from "../trigger-source";
 import type { WorkflowArtifactStoreService } from "../workflow-artifact-store";
 import { workflowOptionsOf } from "../workflow-options";
 import { GitHubClient, type GitHubClientService, type RawIssue } from "./client";
@@ -251,39 +251,29 @@ describe("GitHub Trigger sources", () => {
   );
 
   it.effect.each([
-    { case: "still matches", read: Effect.succeed(issue(1)), filtered: true, expected: Recheck.Matches() },
+    { case: "still matches", read: Effect.succeed(issue(1)), expected: { tag: "Current", holds: true } },
     {
       case: "is closed",
       read: Effect.succeed(issueWith(1, { state: "closed" })),
-      filtered: false,
-      expected: Recheck.Ended({ reason: "#1 is closed" }),
+      expected: { tag: "Ended", reason: "#1 is closed" },
     },
     {
       case: "lost its label",
       read: Effect.succeed(issueWith(1, { labels: [] })),
-      filtered: false,
-      expected: Recheck.Ended({ reason: "#1 no longer has label needs-triage" }),
+      expected: { tag: "Ended", reason: "#1 no longer has label needs-triage" },
     },
     {
       case: "is blocked",
       read: Effect.succeed(issueWith(1, { openBlockers: 2 })),
-      filtered: true,
-      expected: Recheck.Waiting({ reason: "#1 fails Issue is not blocked" }),
+      expected: { tag: "Current", holds: false },
     },
-    {
-      case: "is blocked, unfiltered",
-      read: Effect.succeed(issueWith(1, { openBlockers: 2 })),
-      filtered: false,
-      expected: Recheck.Matches(),
-    },
-  ])("rechecks an issue that $case", ({ read, filtered, expected }) =>
+  ])("reads an issue that $case", ({ read, expected }) =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
       const source = githubTrackerInstance(client, Effect.succeed({ ...registryState }));
       const labelled = subscription("github.issue-has-label", "label", [
         { id: "label", value: "needs-triage" },
       ]);
-      const selected = filtered ? { ...labelled, filters: [issueNotBlockedKey] } : labelled;
       const event = {
         key: { _tag: "Issue" as const, workspace: workspaceId, id: firstIssueId },
         revision: "label:needs-triage:1",
@@ -292,10 +282,16 @@ describe("GitHub Trigger sources", () => {
         entry: issueHasLabelKey,
         workspace: workspaceId,
       };
-      const result = yield* source.recheck?.(event, selected) ?? Effect.die("missing recheck");
+      const result = yield* source.readItem?.(event, labelled) ?? Effect.die("missing readItem");
 
-      assert.deepStrictEqual(result, expected);
-    }).pipe(Effect.provide(Layer.mock(GitHubClient, { readIssue: () => read }))),
+      assert.deepStrictEqual(
+        ItemRead.$match(result, {
+          Ended: ({ reason }) => ({ tag: "Ended", reason }),
+          Current: ({ filters }) => ({ tag: "Current", holds: filters.every(({ holds }) => holds) }),
+        }),
+        expected,
+      );
+    }).pipe(Effect.provide(Layer.mock(GitHubClient, { ...issueReads, readIssue: () => read }))),
   );
 
   it.effect("carries the trimmed issue title and its link on a label event", () =>

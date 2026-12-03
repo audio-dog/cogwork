@@ -1,4 +1,4 @@
-import { IssueTrackerError, WorkItemRef } from "@cogwork/contracts";
+import { Cause, IssueTrackerError, WorkflowCatalogKey, WorkItemRef } from "@cogwork/contracts";
 import { assert, describe, it, type Mock, vi } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -10,7 +10,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import { triggerEventsOf } from "../tracker-trigger-source-fixtures";
-import type { ConditionState, TriggerEvent } from "../trigger-source";
+import { type ConditionState, ItemRead, type TriggerEvent } from "../trigger-source";
 import { GitHubClient, type GitHubClientService } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {
@@ -26,6 +26,33 @@ import {
 } from "./trigger-source-fixtures";
 
 type ListCheckRuns = GitHubClientService["listCheckRuns"];
+
+const pullRequestEventOf = (entry: string, revision: string): TriggerEvent => ({
+  key: WorkItemRef.cases.PullRequest.make({ workspace: workspaceId, number: 10 }),
+  revision,
+  cause: Cause.cases.Unknown.make({}),
+  atMillis: 3_000,
+  entry: WorkflowCatalogKey.make(entry),
+  workspace: workspaceId,
+});
+const checksFailedEvent = pullRequestEventOf(
+  "github.pull-request-checks-failed",
+  "checks:head-sha:test:failure",
+);
+const conflictsEvent = pullRequestEventOf(
+  "github.pull-request-conflicts-with-base",
+  "conflict:head-sha:base-sha",
+);
+const reviewCommentEvent = pullRequestEventOf("github.new-review-comment-from-person", "review-88");
+
+const readPullRequest = Effect.fn("GitHubPullRequestTest.readPullRequest")(function* (event: TriggerEvent) {
+  const client = yield* GitHubClient;
+  const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
+  const read = source.readItem?.(event, subscription(event.entry, "trigger"));
+  return yield* read ?? Effect.die("the pull request source has no read of one item");
+});
+
+const bodyOf = (read: ItemRead) => (ItemRead.$is("Current")(read) ? read.workContext.body : "");
 
 describe("GitHub Trigger sources", () => {
   it.effect("keys pull conditions by head and base revisions", () =>
@@ -59,12 +86,7 @@ describe("GitHub Trigger sources", () => {
     "freezes the failed check, mergeability, refs and changed files in pull request Work Context",
     () =>
       Effect.gen(function* () {
-        const client = yield* GitHubClient;
-        const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
-        const events = yield* source
-          .observe([subscription("github.pull-request-checks-failed", "checks")])
-          .pipe(Stream.take(1), Stream.runCollect);
-        const body = events[0]?.workContext?.body ?? "";
+        const body = bodyOf(yield* readPullRequest(checksFailedEvent));
 
         assert.include(
           body,
@@ -84,7 +106,7 @@ describe("GitHub Trigger sources", () => {
   );
   const listPullFiles = vi.fn<GitHubClientService["listPullFiles"]>(() => Effect.succeed([]));
 
-  it.effect("reads changed files only for a pull that emits an event and reads each pull once per poll", () =>
+  it.effect("reads no changed files on a poll and reads each pull once per poll", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
       yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }))
@@ -98,10 +120,7 @@ describe("GitHub Trigger sources", () => {
         getPull.mock.calls.map(([, number]) => number).toSorted((left, right) => left - right),
         [10, 12],
       );
-      assert.deepStrictEqual(
-        listPullFiles.mock.calls.map(([, baseSha, headSha]) => [baseSha, headSha]),
-        [["base-sha", "head-sha"]],
-      );
+      assert.deepStrictEqual(listPullFiles.mock.calls, []);
     }).pipe(
       Effect.provide(
         Layer.mock(GitHubClient, {
@@ -126,23 +145,9 @@ describe("GitHub Trigger sources", () => {
     ),
   );
 
-  it.effect("keeps a checks-failed condition when the changed files read fails", () =>
+  it.effect("reads a pull request whose changed files read fails, with its changed files unavailable", () =>
     Effect.gen(function* () {
-      const client = yield* GitHubClient;
-      const observed = yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }))
-        .observe([subscription("github.pull-request-checks-failed", "checks")])
-        .pipe(
-          Stream.take(1),
-          Stream.runCollect,
-          Effect.timeoutOption("1 second"),
-          Effect.forkChild({ startImmediately: true }),
-        );
-      yield* Effect.yieldNow;
-      yield* TestClock.adjust("1 second");
-      const reports = Option.getOrElse(yield* Fiber.join(observed), () => []);
-
-      assert.deepStrictEqual(conditionsOf(reports), [[["checks:head-sha:test:failure", 3_000]]]);
-      assert.include(reports[0]?.workContext?.body ?? "", "## Changed files\nunavailable");
+      assert.include(bodyOf(yield* readPullRequest(checksFailedEvent)), "## Changed files\nunavailable");
     }).pipe(
       Effect.provide(
         Layer.mock(GitHubClient, {
@@ -178,11 +183,7 @@ describe("GitHub Trigger sources", () => {
 
   it.effect("freezes the log excerpt of each failed GitHub Actions job in pull request Work Context", () =>
     Effect.gen(function* () {
-      const client = yield* GitHubClient;
-      const events = yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }))
-        .observe([subscription("github.pull-request-checks-failed", "checks")])
-        .pipe(Stream.take(1), Stream.runCollect);
-      const body = events[0]?.workContext?.body ?? "";
+      const body = bodyOf(yield* readPullRequest(checksFailedEvent));
 
       assert.include(
         body,
@@ -390,12 +391,50 @@ describe("GitHub Trigger sources", () => {
       );
 
       assert.strictEqual(events[0]?.revision, "review-88");
-      assert.strictEqual(events[0]?.workContext?.comments[0]?.body, "Review body");
       assert.deepStrictEqual(events[0]?.target, {
         workflow,
         trigger: reviewTrigger,
       });
     }).pipe(Effect.provide(pullClientLayer())),
+  );
+
+  it.effect("carries review bodies in pull request Work Context", () =>
+    Effect.gen(function* () {
+      const read = yield* readPullRequest(reviewCommentEvent);
+
+      assert.strictEqual(
+        ItemRead.$is("Current")(read) ? read.workContext.comments[0]?.body : undefined,
+        "Review body",
+      );
+    }).pipe(Effect.provide(pullClientLayer())),
+  );
+
+  it.effect.each([
+    { case: "merged", detail: { state: "closed", merged: true }, reason: "#10 is merged" },
+    { case: "closed", detail: { state: "closed", merged: false }, reason: "#10 is closed" },
+  ] as const)(
+    "ends a $case pull request at the read before the Claim, for each Trigger kind",
+    ({ detail, reason }) =>
+      Effect.gen(function* () {
+        const reads = yield* Effect.forEach(
+          [checksFailedEvent, conflictsEvent, reviewCommentEvent],
+          readPullRequest,
+          {
+            concurrency: 1,
+          },
+        );
+
+        assert.deepStrictEqual(
+          reads,
+          Array.from({ length: 3 }, () => ItemRead.Ended({ reason })),
+        );
+      }).pipe(
+        Effect.provide(
+          pullClientLayer({
+            getPull: (_target, number) => Effect.succeed(pullDetail(number, "clean", detail)),
+          }),
+        ),
+      ),
   );
   const commentsLayer = (count: number) =>
     pullClientLayer({

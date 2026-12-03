@@ -84,6 +84,8 @@ const PullDetailSchema = Schema.Struct({
   title: Schema.String,
   body: Schema.NullOr(Schema.String),
   mergeable_state: Schema.optional(Schema.NullOr(Schema.String)),
+  state: Schema.optional(Schema.Literals(["open", "closed"])),
+  merged: Schema.optional(Schema.Boolean),
 });
 export const PullMergeableStateSchema = Schema.Struct({
   mergeable_state: Schema.optional(Schema.NullOr(Schema.String)),

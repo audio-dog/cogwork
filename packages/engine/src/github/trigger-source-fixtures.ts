@@ -21,7 +21,13 @@ import {
   type TriggerSubscription,
 } from "../trigger-source";
 import type { WorkflowArtifactStoreService } from "../workflow-artifact-store";
-import { GitHubClient, type GitHubClientService, type GitHubRepoRef, type RawPull } from "./client";
+import {
+  GitHubClient,
+  type GitHubClientService,
+  type GitHubRepoRef,
+  type RawPull,
+  type RawPullDetail,
+} from "./client";
 import { issueReadsOf } from "./host";
 
 export const issueHasLabelKey = WorkflowCatalogKey.make("github.issue-has-label");
@@ -153,7 +159,11 @@ const pulls: Array<RawPull> = [
   trustedPull,
 ];
 
-export const pullDetail = (number: number, mergeableState: string) => ({
+export const pullDetail = (
+  number: number,
+  mergeableState: string,
+  ending: Pick<RawPullDetail, "state" | "merged"> = { state: "open", merged: false },
+) => ({
   ...trustedPull,
   number,
   baseSha: trustedPull.baseSha,
@@ -161,6 +171,7 @@ export const pullDetail = (number: number, mergeableState: string) => ({
   title: `Pull request ${number}`,
   body: "Pull request description",
   mergeableState,
+  ...ending,
 });
 
 export const pullClientLayer = (overrides: Partial<GitHubClientService> = {}) =>

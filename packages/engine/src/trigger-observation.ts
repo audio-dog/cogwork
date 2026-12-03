@@ -86,7 +86,7 @@ export const make = Effect.gen(function* () {
 const unavailableObservation: TriggerObservationService = {
   eligible: Effect.succeed([]),
   queue: Effect.succeed({ queued: [], waiting: [] }),
-  recheck: () => Effect.succeed(Recheck.Matches()),
+  recheck: () => Effect.succeed(Recheck.Matches({ workContext: undefined })),
   recordRejection: () => Effect.void,
   clearRejection: () => Effect.void,
   changes: Stream.empty,
