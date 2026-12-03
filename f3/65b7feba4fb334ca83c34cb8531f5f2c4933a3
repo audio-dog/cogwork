@@ -1,0 +1,43 @@
+packages/engine/docs/adr/0020-start-over-asks-each-holder-of-a-work-item-to-drop-it.md
+  s_b39bf2e2fa57ea::t_307d1e9a135194 26
+  s_c8a8aab90fc0c1::t_131a56c5d9e802 1-25,27-33,35
+  s_b39bf2e2fa57ea::t_1d6cc7ead19e84 34
+packages/contracts/GLOSSARY-human-touchpoints.md
+  s_b39bf2e2fa57ea::t_ac0940b9f717ae 18
+packages/engine/docs/adr/0018-start-over-deletes-what-cogwork-knows-about-a-work-item.md
+  s_4e12693449dd7f::t_a9689516273815 3-4
+packages/engine/GLOSSARY-triggers.md
+  s_b39bf2e2fa57ea::t_716713d64b7e66 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f365b7feba4fb334ca83c34cb8531f5f2c4933a3",
+  "prompts": {},
+  "sessions": {
+    "s_4e12693449dd7f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b83cbefe-e490-4205-acaa-1044c554cf8f",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b39bf2e2fa57ea": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e5299fe6-d77c-493b-af1f-a1c8effcf1b5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c8a8aab90fc0c1": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b306a9e3-d3b0-4700-9cc4-86ca92ad56b2",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
