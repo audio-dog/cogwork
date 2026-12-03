@@ -1,0 +1,23 @@
+packages/engine/src/publish-pull-request-tool-pull-request-item.test.ts
+  s_b38e9cced762ea::t_735a330836cfcf 1-67
+packages/engine/src/publish-pull-request-tool.test.ts
+  s_b38e9cced762ea::t_ad73d73a703c1e 1,10-19,29
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  s_b38e9cced762ea::t_79b14efc751155 6,15,35-38,62,64-70,98-99,109,136-145,206,221,235,370-464
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bce6b177faba3f3bfb426e5daf3f4135420582ff",
+  "prompts": {},
+  "sessions": {
+    "s_b38e9cced762ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "249fc3ed-5acc-46ac-9d3e-013c00acbde4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
