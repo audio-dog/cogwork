@@ -8,6 +8,9 @@ import * as Ref from "effect/Ref";
 import * as Scope from "effect/Scope";
 
 import { IssueTracker } from "./issue-tracker";
+import { record } from "./run-ledger-fixtures";
+import { WorkflowArtifactStore } from "./workflow-artifact-store";
+import { admission } from "./workflow-run-admissions-fixtures";
 import * as EngineTools from "./workflow-run-engine-tools";
 import * as Worktree from "./worktree";
 import { fakeFs, fakeGit, makeRecorder, provide, workspaceWith } from "./worktree-fixtures";
@@ -32,7 +35,7 @@ const engineTools = Effect.fn("test.engineTools")(function* (
   const fs = fakeFs(recorder, linkedStats);
   const build = yield* EngineTools.make.pipe(
     Effect.provide(
-      Layer.merge(
+      Layer.mergeAll(
         Layer.effect(Worktree.WorktreeManager, Worktree.make).pipe(
           Layer.provide(
             provide(fakeGit(recorder, {}), {
@@ -43,10 +46,16 @@ const engineTools = Effect.fn("test.engineTools")(function* (
           ),
         ),
         Layer.mock(IssueTracker, {}),
+        Layer.mock(WorkflowArtifactStore, {}),
       ),
     ),
   );
-  return yield* build(new Set(["worktree-setup"]), [], { workspace, path: runWorktreePath });
+  return yield* build(
+    new Set(["worktree-setup"]),
+    [],
+    { workspace, path: runWorktreePath },
+    { run: record("setup-run", 0), admission },
+  );
 });
 
 const setupExecutor = (tools: ReadonlyArray<AnyTool>) => {

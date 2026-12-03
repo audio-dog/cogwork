@@ -33,6 +33,14 @@ export interface McpOAuthLoginConfig {
   readonly loginName: string;
 }
 
+interface McpOAuthSession {
+  client?: OAuthClientInformationMixed;
+  tokens?: OAuthTokens;
+  verifier?: string;
+  authorizationUrl?: URL;
+  discovery?: OAuthDiscoveryState;
+}
+
 const failure = (message: string) => new McpOAuthLoginError({ message });
 
 const redirectUri = (port: number) => `http://127.0.0.1:${port}/oauth/callback`;
@@ -63,12 +71,11 @@ const runAuth = (
       }),
     catch: (error) => failure(error instanceof Error ? error.message : String(error)),
   }).pipe(
-    Effect.timeout(oauthRequestDeadline),
-    Effect.mapError((error) =>
-      error._tag === "McpOAuthLoginError"
-        ? error
-        : failure(`${config.loginName} OAuth request timed out after ${oauthRequestDeadline}.`),
-    ),
+    Effect.timeoutOrElse({
+      duration: oauthRequestDeadline,
+      orElse: () =>
+        Effect.fail(failure(`${config.loginName} OAuth request timed out after ${oauthRequestDeadline}.`)),
+    }),
   );
 
 export const login = Effect.fn("mcp-oauth.login")(function* (config: McpOAuthLoginConfig) {
@@ -76,13 +83,7 @@ export const login = Effect.fn("mcp-oauth.login")(function* (config: McpOAuthLog
   const fetchFn = yield* FetchHttpClient.Fetch;
   const state = Base64Url.encode(yield* random.randomBytes(16));
   const callback = redirectUri(config.redirectPort);
-  const session: {
-    client?: OAuthClientInformationMixed;
-    tokens?: OAuthTokens;
-    verifier?: string;
-    authorizationUrl?: URL;
-    discovery?: OAuthDiscoveryState;
-  } = {};
+  const session: McpOAuthSession = {};
   const provider: OAuthClientProvider = {
     redirectUrl: callback,
     clientMetadata: {
@@ -125,12 +126,12 @@ export const login = Effect.fn("mcp-oauth.login")(function* (config: McpOAuthLog
     Effect.mapError((error) => failure(error.message)),
     Effect.provide(loopbackServerLayer({ host: "127.0.0.1", port: config.redirectPort })),
     Effect.scoped,
-    Effect.mapError((error) =>
-      error._tag === "McpOAuthLoginError"
-        ? error
-        : failure(
-            `Could not start the ${config.loginName} callback server on 127.0.0.1:${config.redirectPort}.`,
-          ),
+    Effect.catchTag("ServeError", () =>
+      Effect.fail(
+        failure(
+          `Could not start the ${config.loginName} callback server on 127.0.0.1:${config.redirectPort}.`,
+        ),
+      ),
     ),
   );
   const completed = yield* runAuth(fetchFn, provider, config, code);
@@ -174,26 +175,29 @@ export const makeTokenRefresh = (
     if (!request.tokenEndpoint) {
       return yield* refreshFailure(request.account, "the stored grant has no token endpoint");
     }
+    const refreshParams = {
+      grant_type: "refresh_token",
+      client_id: request.clientId,
+      refresh_token: Redacted.value(request.refreshToken),
+    };
     const response = yield* client
       .execute(
         HttpClientRequest.post(request.tokenEndpoint).pipe(
           HttpClientRequest.setHeader("accept", "application/json"),
-          HttpClientRequest.bodyUrlParams({
-            grant_type: "refresh_token",
-            client_id: request.clientId,
-            refresh_token: Redacted.value(request.refreshToken),
-            ...(request.resource ? { resource: request.resource } : {}),
-          }),
+          HttpClientRequest.bodyUrlParams(
+            request.resource ? { ...refreshParams, resource: request.resource } : refreshParams,
+          ),
         ),
       )
       .pipe(
         Effect.mapError(() => refreshFailure(request.account, "the token endpoint could not be reached")),
-        Effect.timeout(oauthRequestDeadline),
-        Effect.mapError((error) =>
-          error._tag === "CredentialError"
-            ? error
-            : refreshFailure(request.account, `the token endpoint timed out after ${oauthRequestDeadline}`),
-        ),
+        Effect.timeoutOrElse({
+          duration: oauthRequestDeadline,
+          orElse: () =>
+            Effect.fail(
+              refreshFailure(request.account, `the token endpoint timed out after ${oauthRequestDeadline}`),
+            ),
+        }),
       );
     if (response.status !== 200) {
       return yield* refreshFailure(request.account, `the token endpoint returned ${response.status}`);

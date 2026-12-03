@@ -289,9 +289,11 @@ function SubagentRow({ row }: { row: TranscriptRowOf<"subagent"> }) {
   );
 }
 
-const rowViews: {
+type RowViews = {
   readonly [Kind in TranscriptRowKind]: ComponentType<{ row: TranscriptRowOf<Kind> }>;
-} = {
+};
+
+const rowViews: RowViews = {
   work: WorkRow,
   note: NoteRow,
   warning: WarningRow,

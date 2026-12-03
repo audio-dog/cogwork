@@ -1,12 +1,18 @@
 // @vitest-environment happy-dom
 
-import { applyDaemonEvent, DaemonEvent, initialBoard } from "@cogwork/contracts";
+import {
+  applyDaemonEvent,
+  DaemonEvent,
+  initialBoard,
+  IssueTrackerType,
+  WorkspaceId,
+  WorkspaceState,
+} from "@cogwork/contracts";
 import { RegistryContext } from "@effect/atom-react";
 import { afterEach, assert, beforeEach, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
-import * as Schema from "effect/Schema";
 import { createRoot } from "react-dom/client";
 
 import { workflowAttentionAtom } from "../daemon/atoms";
@@ -18,29 +24,26 @@ import { OpenItemField } from "./open-item-field";
 
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
-const cogwork = "01a1a28e-b763-7ccb-9208-2b284d962dae";
-const web = "01a1ebe3-5c4d-7a8b-9c0d-1e2f3a4b5c6d";
+const cogwork = WorkspaceId.make("01a1a28e-b763-7ccb-9208-2b284d962dae");
+const web = WorkspaceId.make("01a1ebe3-5c4d-7a8b-9c0d-1e2f3a4b5c6d");
+const github = IssueTrackerType.make("github");
 
-const decodeDaemonEvent = Schema.decodeEffect(DaemonEvent);
-
-const registered = (id: string, displayName: string) =>
-  decodeDaemonEvent({
-    _tag: "WorkspaceChanged",
+const registered = (id: WorkspaceId, displayName: string) =>
+  DaemonEvent.cases.WorkspaceChanged.make({
     emittedAtMillis: 0,
-    workspace: {
-      _tag: "Registered",
+    workspace: WorkspaceState.cases.Registered.make({
       id,
       displayName,
       checkoutPath: `/repos/${displayName}`,
-      issueTracker: "github",
+      issueTracker: github,
       record: {
         displayName,
         checkoutPath: `/repos/${displayName}`,
-        issueTracker: { type: "github" },
+        issueTracker: { type: github, connectionId: "unbound" },
         linearHistory: false,
       },
       contributions: [],
-    },
+    }),
   });
 
 function ActiveItemTab() {
@@ -51,9 +54,10 @@ function ActiveItemTab() {
 
 const mount = () =>
   Effect.gen(function* () {
-    const board = yield* Effect.all([registered(cogwork, "cogwork"), registered(web, "web")], {
-      concurrency: 1,
-    }).pipe(Effect.map((events) => events.reduce(applyDaemonEvent, initialBoard)));
+    const board = [registered(cogwork, "cogwork"), registered(web, "web")].reduce(
+      applyDaemonEvent,
+      initialBoard,
+    );
     const container = document.createElement("div");
     document.body.append(container);
     const root = createRoot(container);

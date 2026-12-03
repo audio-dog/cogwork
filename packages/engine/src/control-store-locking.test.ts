@@ -15,7 +15,7 @@ import * as Stream from "effect/Stream";
 import { controlStoreClientLayer, controlStoreWriteGateWaitDuration } from "./control-store";
 import {
   controlStoreBackups,
-  pokeRenameShapedStore,
+  pokeRenameDiffIntoStore,
   query,
   schemaDiff,
   storeAt,
@@ -85,7 +85,7 @@ layer(pushSchemaMockLayer)((it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const { dir, storePath } = yield* temporaryStore();
-      yield* pokeRenameShapedStore(storePath);
+      yield* pokeRenameDiffIntoStore(storePath);
 
       const results = yield* Effect.all([storeAt(storePath), storeAt(storePath)], {
         concurrency: "unbounded",

@@ -1,10 +1,11 @@
+import { ConnectionSource } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 
-import { make, type StoredCredential } from "./credential-store";
+import { make, type StoredCredential, StoredConnectionCredential } from "./credential-store";
 import {
   account,
   capturingLogs,
@@ -19,9 +20,7 @@ import {
 describe("CredentialStore (Connections)", () => {
   it.effect("stores only the GitHub CLI marker, forgets its cache, and acquires the fixed account", () =>
     Effect.gen(function* () {
-      const entries = yield* Ref.make<ReadonlyArray<import("./credential-store").StoredConnectionCredential>>(
-        [],
-      );
+      const entries = yield* Ref.make<ReadonlyArray<StoredConnectionCredential>>([]);
       const accounts = yield* Ref.make<ReadonlyArray<string>>([]);
       const forgotten = yield* Ref.make<ReadonlyArray<string>>([]);
       const store = make({
@@ -41,7 +40,7 @@ describe("CredentialStore (Connections)", () => {
         },
       });
       const id = connectionId("github/octocat");
-      yield* store.configureConnection(id, { _tag: "GitHubCli" });
+      yield* store.configureConnection(id, ConnectionSource.cases.GitHubCli.make({}));
       const credential = yield* store.bearerToken({
         ...account,
         key: id,
@@ -50,7 +49,9 @@ describe("CredentialStore (Connections)", () => {
         connectionId: id,
       });
 
-      assert.deepStrictEqual(yield* Ref.get(entries), [{ _tag: "GitHubCli", connectionId: id }]);
+      assert.deepStrictEqual(yield* Ref.get(entries), [
+        StoredConnectionCredential.cases.GitHubCli.make({ connectionId: id }),
+      ]);
       assert.deepStrictEqual(yield* Ref.get(accounts), ["octocat"]);
       assert.deepStrictEqual(yield* Ref.get(forgotten), ["octocat"]);
       assert.strictEqual(credential.source, "github-cli");
@@ -68,7 +69,9 @@ describe("CredentialStore (Connections)", () => {
           forget: () => Effect.void,
         },
       });
-      const failure = yield* Effect.flip(store.resolveSource(account, { _tag: "GitHubCli" }));
+      const failure = yield* Effect.flip(
+        store.resolveSource(account, ConnectionSource.cases.GitHubCli.make({})),
+      );
 
       assert.strictEqual(failure.message, "GitHub CLI credentials are available only for GitHub Connections");
     }),
@@ -76,9 +79,7 @@ describe("CredentialStore (Connections)", () => {
 
   it.effect("stores and resolves a Connection API key", () =>
     Effect.gen(function* () {
-      const entries = yield* Ref.make<ReadonlyArray<import("./credential-store").StoredConnectionCredential>>(
-        [],
-      );
+      const entries = yield* Ref.make<ReadonlyArray<StoredConnectionCredential>>([]);
       const store = make({
         stored: {
           load: Effect.succeed([]),
@@ -91,10 +92,10 @@ describe("CredentialStore (Connections)", () => {
             ]),
         },
       });
-      yield* store.configureConnection(connectionId("linear/acme"), {
-        _tag: "ApiKey",
-        key: Redacted.make("stored-key"),
-      });
+      yield* store.configureConnection(
+        connectionId("linear/acme"),
+        ConnectionSource.cases.ApiKey.make({ key: Redacted.make("stored-key") }),
+      );
       const credential = yield* store.bearerToken({
         ...account,
         connectionId: connectionId("linear/acme"),
@@ -117,8 +118,8 @@ describe("CredentialStore (Connections)", () => {
           load: Effect.succeed([grant]),
           save: () => Effect.void,
           loadConnectionCredentials: Effect.succeed([
-            { _tag: "Stored", connectionId: id },
-            { _tag: "ApiKey", connectionId: id, key: Redacted.make("grn_key") },
+            StoredConnectionCredential.cases.Stored.make({ connectionId: id }),
+            StoredConnectionCredential.cases.ApiKey.make({ connectionId: id, key: Redacted.make("grn_key") }),
           ]),
         },
       });
@@ -142,7 +143,10 @@ describe("CredentialStore (Connections)", () => {
           load: Effect.succeed([]),
           save: () => Effect.void,
           loadConnectionCredentials: Effect.succeed([
-            { _tag: "Env", connectionId: connectionId("github/default"), name: "GH_WORK_TOKEN" },
+            StoredConnectionCredential.cases.Env.make({
+              connectionId: connectionId("github/default"),
+              name: "GH_WORK_TOKEN",
+            }),
           ]),
         },
       });
@@ -162,9 +166,12 @@ describe("CredentialStore (Connections)", () => {
 
   it.effect("uses only the saved browser grant selected for a Connection", () =>
     Effect.gen(function* () {
-      const entries = yield* Ref.make<ReadonlyArray<import("./credential-store").StoredConnectionCredential>>(
-        [{ _tag: "ApiKey", connectionId: connectionId("linear/acme"), key: Redacted.make("old-key") }],
-      );
+      const entries = yield* Ref.make<ReadonlyArray<StoredConnectionCredential>>([
+        StoredConnectionCredential.cases.ApiKey.make({
+          connectionId: connectionId("linear/acme"),
+          key: Redacted.make("old-key"),
+        }),
+      ]);
       const store = make({
         stored: {
           load: Effect.succeed([stored("acme", storedToken(far))]),
@@ -177,7 +184,7 @@ describe("CredentialStore (Connections)", () => {
             ]),
         },
       });
-      yield* store.configureConnection(connectionId("linear/acme"), { _tag: "Stored" });
+      yield* store.configureConnection(connectionId("linear/acme"), ConnectionSource.cases.Stored.make({}));
       const credential = yield* store.bearerToken({
         ...account,
         key: "linear/acme",
@@ -193,9 +200,12 @@ describe("CredentialStore (Connections)", () => {
 
   it.effect("keeps the previous source when replacement browser validation fails", () =>
     Effect.gen(function* () {
-      const entries = yield* Ref.make<ReadonlyArray<import("./credential-store").StoredConnectionCredential>>(
-        [{ _tag: "ApiKey", connectionId: connectionId("linear/acme"), key: Redacted.make("working-key") }],
-      );
+      const entries = yield* Ref.make<ReadonlyArray<StoredConnectionCredential>>([
+        StoredConnectionCredential.cases.ApiKey.make({
+          connectionId: connectionId("linear/acme"),
+          key: Redacted.make("working-key"),
+        }),
+      ]);
       const store = make({
         stored: {
           load: Effect.succeed([]),
@@ -209,7 +219,7 @@ describe("CredentialStore (Connections)", () => {
         },
       });
       const error = yield* Effect.flip(
-        store.configureConnection(connectionId("linear/acme"), { _tag: "Stored" }),
+        store.configureConnection(connectionId("linear/acme"), ConnectionSource.cases.Stored.make({})),
       );
       const credential = yield* store.bearerToken({
         ...account,
@@ -230,7 +240,7 @@ describe("CredentialStore (Connections)", () => {
           load: Effect.succeed([]),
           save: () => Effect.void,
           loadConnectionCredentials: Effect.succeed([
-            { _tag: "Stored", connectionId: connectionId("linear/acme") },
+            StoredConnectionCredential.cases.Stored.make({ connectionId: connectionId("linear/acme") }),
           ]),
         },
       });
@@ -251,9 +261,9 @@ describe("CredentialStore (Connections)", () => {
 
   it.effect("removes both the Connection source and its saved browser grant", () =>
     Effect.gen(function* () {
-      const entries = yield* Ref.make<ReadonlyArray<import("./credential-store").StoredConnectionCredential>>(
-        [{ _tag: "Stored", connectionId: connectionId("linear/acme") }],
-      );
+      const entries = yield* Ref.make<ReadonlyArray<StoredConnectionCredential>>([
+        StoredConnectionCredential.cases.Stored.make({ connectionId: connectionId("linear/acme") }),
+      ]);
       const grants = yield* Ref.make<ReadonlyArray<StoredCredential>>([stored("acme", storedToken(far))]);
       const store = make({
         stored: {
@@ -286,7 +296,9 @@ describe("CredentialStore (Connections)", () => {
             save: () => Effect.void,
           },
         });
-        const logs = yield* capturingLogs(Effect.flip(store.resolveSource(account, { _tag: "Stored" })));
+        const logs = yield* capturingLogs(
+          Effect.flip(store.resolveSource(account, ConnectionSource.cases.Stored.make({}))),
+        );
         const log = logs.find((candidate) =>
           logMessageIncludes(candidate, "multiple stored credentials match"),
         );
@@ -304,7 +316,9 @@ describe("CredentialStore (Connections)", () => {
             save: () => Effect.void,
           },
         });
-        const logs = yield* capturingLogs(Effect.flip(store.configureConnection(id, { _tag: "Stored" })));
+        const logs = yield* capturingLogs(
+          Effect.flip(store.configureConnection(id, ConnectionSource.cases.Stored.make({}))),
+        );
         const log = logs.find(
           (candidate) =>
             candidate.annotations.account === id &&

@@ -37,7 +37,7 @@ const modelSpecs = [
 ] as const;
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
-const json = (value: unknown) => Option.getOrThrow(encodeJson(value));
+const json = (value: string) => Option.getOrThrow(encodeJson(value));
 
 const parseEffortValues = (help: string) =>
   help

@@ -6,29 +6,30 @@ import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { BrowserOpener } from "./login";
 import { loopbackServer } from "./node-http";
 
 const decodeRegistration = Schema.decodeOption(
-  Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)),
+  Schema.fromJsonString(Schema.Record(Schema.String, Schema.Json)),
 );
 
 const portOf = (server: HttpServer.HttpServer["Service"]) => {
   const { address } = server;
-  if (address._tag === "UnixPathAddress") return assert.fail("Expected TCP server address");
+  if (Predicate.isTagged(address, "UnixPathAddress")) return assert.fail("Expected TCP server address");
   return address.port;
 };
 
 export const freePort = () =>
   loopbackServer({ host: "127.0.0.1", port: 0 }).pipe(Effect.map(portOf), Effect.scoped);
 
-const send = (status: number, body: unknown, headers: Record<string, string> = {}) =>
+const send = (status: number, body: Schema.Json, headers: Record<string, string> = {}) =>
   HttpServerResponse.jsonUnsafe(body, { status, headers });
 
 export const fakeMcpServer = Effect.fn("mcp-oauth-fixtures.fakeMcpServer")(function* (name: string) {
-  const registrations: Array<Record<string, unknown>> = [];
+  const registrations: Array<Record<string, Schema.Json>> = [];
   const refreshRequests: Array<URLSearchParams> = [];
   const server = yield* loopbackServer({ host: "127.0.0.1", port: 0 });
   const base = `http://127.0.0.1:${portOf(server)}`;
@@ -85,13 +86,13 @@ export const fakeMcpServer = Effect.fn("mcp-oauth-fixtures.fakeMcpServer")(funct
           const params = new URLSearchParams(body);
           const refreshing = params.get("grant_type") === "refresh_token";
           if (refreshing) refreshRequests.push(params);
-          return send(200, {
-            access_token: refreshing ? `${name}-refreshed` : `${name}-access`,
-            refresh_token: refreshing ? undefined : `${name}-refresh`,
-            token_type: "Bearer",
-            expires_in: 3600,
-            scope: "mcp",
-          });
+          const grant = { token_type: "Bearer", expires_in: 3600, scope: "mcp" };
+          return send(
+            200,
+            refreshing
+              ? { ...grant, access_token: `${name}-refreshed` }
+              : { ...grant, access_token: `${name}-access`, refresh_token: `${name}-refresh` },
+          );
         }),
       ),
     ],

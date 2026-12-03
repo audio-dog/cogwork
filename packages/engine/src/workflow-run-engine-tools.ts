@@ -1,15 +1,21 @@
+import { keyOf, type RunRecord, WorkflowActionOrigin } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as FiberSet from "effect/FiberSet";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Semaphore from "effect/Semaphore";
 
 import * as IssueSearchTool from "./issue-search-tool";
 import { IssueTracker } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
+import * as PublishPullRequestTool from "./publish-pull-request-tool";
+import * as PullRequestPublication from "./pull-request-publication";
 import * as PullRequestTool from "./pull-request-tool";
 import { type PullRequestContext, SourceControlProvider } from "./source-control";
+import type { TriggerAdmission } from "./trigger-observation-admission";
 import type { EngineToolName } from "./workflow-action-entry";
+import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorktreeManager } from "./worktree";
 import * as WorktreeSetupTool from "./worktree-setup-tool";
 
@@ -18,10 +24,27 @@ export interface RunWorktree {
   readonly path: string;
 }
 
+export interface RunAndAdmission {
+  readonly run: RunRecord;
+  readonly admission: TriggerAdmission;
+}
+
+const publicationOrigin = ({ run, admission }: RunAndAdmission) => {
+  const item = keyOf(admission.event.key);
+  return WorkflowActionOrigin.make({
+    item,
+    workflow: admission.subscription.workflow,
+    attempt: run.id,
+    writeKey: `${item}:${run.operation}:${run.id}:publish-pull-request`,
+    lineage: admission.lineage,
+  });
+};
+
 export const make = Effect.gen(function* () {
   const issueTracker = yield* IssueTracker;
   const sourceControl = Option.getOrNull(yield* Effect.serviceOption(SourceControlProvider));
   const worktrees = Option.getOrNull(yield* Effect.serviceOption(WorktreeManager));
+  const artifacts = yield* WorkflowArtifactStore;
 
   const worktreeSetupTools = Effect.fn("WorkflowRun.worktreeSetupTools")(function* (
     runWorktree: RunWorktree | null,
@@ -34,10 +57,43 @@ export const make = Effect.gen(function* () {
     return [WorktreeSetupTool.make(setup, runPromise)];
   });
 
+  const publicationTools = Effect.fn("WorkflowRun.publicationTools")(function* (
+    runWorktree: RunWorktree | null,
+    runAndAdmission: RunAndAdmission,
+  ) {
+    const branch = runAndAdmission.run.branch;
+    const item = runAndAdmission.admission.event.key;
+    const canPublish =
+      sourceControl !== null &&
+      worktrees !== null &&
+      runWorktree !== null &&
+      branch !== null &&
+      Predicate.isTagged(item, "Issue");
+    if (!canPublish) return [];
+    const runPromise = yield* FiberSet.makeRuntimePromise();
+    const oneCallAtATime = yield* Semaphore.make(1);
+    const request = {
+      workspace: runWorktree.workspace,
+      item,
+      branch,
+      origin: publicationOrigin(runAndAdmission),
+    };
+    const publish = (input: unknown) =>
+      oneCallAtATime
+        .withPermit(PullRequestPublication.publish(request, input))
+        .pipe(
+          Effect.provideService(SourceControlProvider, sourceControl),
+          Effect.provideService(WorktreeManager, worktrees),
+          Effect.provideService(WorkflowArtifactStore, artifacts),
+        );
+    return [PublishPullRequestTool.make(publish, runPromise)];
+  });
+
   return Effect.fn("WorkflowRun.engineTools")(function* (
     toolNeeds: ReadonlySet<EngineToolName>,
     toolWorkspaces: ReadonlyArray<RegisteredWorkspace>,
     runWorktree: RunWorktree | null,
+    runAndAdmission: RunAndAdmission,
   ) {
     const pullRequestSnapshots = yield* Ref.make<
       ReadonlyArray<{ readonly workspace: string; readonly pullRequest: PullRequestContext }>
@@ -55,6 +111,7 @@ export const make = Effect.gen(function* () {
           ]
         : []),
       ...(toolNeeds.has("worktree-setup") ? yield* worktreeSetupTools(runWorktree) : []),
+      ...(toolNeeds.has("publish-pull-request") ? yield* publicationTools(runWorktree, runAndAdmission) : []),
     ];
     return { tools, reviewedPullRequests: Ref.get(pullRequestSnapshots) };
   });

@@ -11,10 +11,11 @@ import {
   type WorkflowRecord,
   type WorkflowTemplate,
 } from "@cogwork/contracts";
-import { useAtomRefresh, useAtomSet, useAtomValue } from "@effect/atom-react";
+import { useAtom, useAtomRefresh, useAtomSet, useAtomValue } from "@effect/atom-react";
 import { useUpdateEffect } from "@react-hookz/web";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { createContext, type ReactNode, use, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { createContext, type ReactNode, use, useId } from "react";
 
 import { useConfiguration } from "../components/configuration-provider";
 import {
@@ -156,9 +157,11 @@ const withoutWorkflow = (created: WorkflowRecords, id: WorkflowId) => {
   return pending;
 };
 
+const createdWorkflowsAtom = Atom.family((_instance: string) => Atom.make<WorkflowRecords>(new Map()));
+
 export function DaemonWorkflowProvider({ children }: { readonly children: ReactNode }) {
   const session = useActivitySession();
-  const [createdWorkflows, setCreatedWorkflows] = useState<WorkflowRecords>(new Map());
+  const [createdWorkflows, setCreatedWorkflows] = useAtom(createdWorkflowsAtom(useId()));
   const configuration = useConfiguration();
   const listed = useAtomValue(workflowsAtom);
   const harnessCatalogs = useAtomValue(harnessCatalogsAtom);

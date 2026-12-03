@@ -261,7 +261,7 @@ export const make = Effect.gen(function* () {
 
     const runOwnsWorktree = workspace !== null && prepared.checkout.branch !== null;
     const runWorktree = runOwnsWorktree ? { workspace, path: prepared.checkout.path } : null;
-    const engineTools = yield* runEngineTools(toolNeeds, toolWorkspaces, runWorktree);
+    const engineTools = yield* runEngineTools(toolNeeds, toolWorkspaces, runWorktree, { run, admission });
     const harnessStarted = yield* Ref.make(false);
     const eventsExit = yield* toolGate.open(plan.harness.profile, prepared.mcp.gated).pipe(
       Effect.flatMap((gateTokens) =>

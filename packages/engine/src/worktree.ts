@@ -51,6 +51,7 @@ export interface EnsuredWorktree {
 export interface EnsureOptions {
   readonly resume?: boolean;
   readonly branch?: BranchName;
+  readonly startPoint?: BranchName;
   readonly pushOwner?: "agent" | "engine";
 }
 
@@ -300,7 +301,8 @@ export const make = Effect.gen(function* () {
 
     const hasRemoteBranch = yield* git.remoteBranchExists(repoPath, remote, branch);
     if (!registered) {
-      const startPoint = hasRemoteBranch ? `${remote}/${branch}` : `${remote}/${baseBranchOf(config)}`;
+      const newBranchStart = options?.startPoint ?? baseBranchOf(config);
+      const startPoint = `${remote}/${hasRemoteBranch ? branch : newBranchStart}`;
       yield* Effect.acquireUseRelease(
         git.addWorktree({ repoPath, worktreePath, branch, startPoint }),
         () =>
