@@ -142,6 +142,9 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
   const takePriorRefusal = (itemKey: string) =>
     Ref.modify(previousRefusals, (current) => takeRefusal(current, itemKey));
 
+  const clearRefusal = (itemKey: string) =>
+    Ref.update(previousRefusals, (current) => new Map([...current].filter(([key]) => key !== itemKey)));
+
   const settleRun = (attempt: RunId | null, status: RunRecord["status"]) =>
     attempt === null
       ? Effect.void
@@ -459,8 +462,8 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
   });
 
   return {
-    previousRefusals,
     takePriorRefusal,
+    clearRefusal,
     settleClaimed,
     claimItem,
     complete,
