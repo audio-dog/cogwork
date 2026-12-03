@@ -357,6 +357,7 @@ export const coordinationService = (
         ),
       ),
     ),
+  startOver: () => Ref.set(sourceRevision, null),
 });
 
 const failOnFirstStart = (failure: SourceFailure) => (count: number) =>

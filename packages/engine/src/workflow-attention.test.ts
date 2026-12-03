@@ -117,6 +117,7 @@ const coordinationLayer = Layer.succeed(Coordination, {
   park: () => Effect.die("unused"),
   handBack: () => Effect.die("unused"),
   observe: () => Effect.die("unused"),
+  startOver: () => Effect.die("unused"),
 } satisfies CoordinationService);
 const workflowService = {
   create: () => Effect.die("unused"),

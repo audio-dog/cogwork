@@ -1,4 +1,4 @@
-import { keyOf } from "@cogwork/contracts";
+import { keyOf, type WorkItemKey } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -54,6 +54,9 @@ export interface TriggerObservationStoreService {
     subscriptions: ReadonlyArray<TriggerSubscription>,
     atMillis: number,
   ) => Effect.Effect<ReadonlyArray<TriggerSubscription>, TriggerObservationStoreError>;
+  // Deletes every admission of the item, pending and processed. It takes no Control store write
+  // gate: Start over holds the gate and one transaction around this and the item's other deletes.
+  readonly removeItem: (item: WorkItemKey) => Effect.Effect<void, TriggerObservationStoreError>;
 }
 
 export class TriggerObservationStore extends Context.Service<
@@ -137,6 +140,9 @@ const settledAdmissions = (
   return { pending, processed: new Map(current.processed).set(key, admission) };
 };
 
+const withoutItem = (admissions: ReadonlyMap<string, TriggerAdmission>, item: WorkItemKey) =>
+  new Map([...admissions].filter(([, { event }]) => keyOf(event.key) !== item));
+
 const activatedCheckpoints = (
   subscriptions: ReadonlyArray<TriggerSubscription>,
   current: Checkpoints,
@@ -186,6 +192,11 @@ export const makeMemoryTriggerObservationStore = Effect.gen(function* () {
       ),
     activate: (subscriptions, atMillis) =>
       Ref.modify(checkpoints, (current) => activatedCheckpoints(subscriptions, current, atMillis)),
+    removeItem: (item) =>
+      Ref.update(admissions, ({ pending, processed }) => ({
+        pending: withoutItem(pending, item),
+        processed: withoutItem(processed, item),
+      })),
   } satisfies TriggerObservationStoreService;
 });
 
@@ -291,6 +302,11 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
       controlStore
         .withWrite(sql.withTransaction(activateStatements(subscriptions, atMillis)))
         .pipe(Effect.mapError(storeError)),
+    removeItem: (item) =>
+      sql`DELETE FROM trigger_admissions WHERE work_item = ${item}`.pipe(
+        Effect.asVoid,
+        Effect.mapError(storeError),
+      ),
   } satisfies TriggerObservationStoreService;
 });
 

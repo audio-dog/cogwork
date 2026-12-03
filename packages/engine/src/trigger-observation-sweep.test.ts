@@ -197,6 +197,7 @@ describe("TriggerObservation", () => {
             const outcome = revisions.get(item) === revision ? "redelivered" : "moved";
             return [outcome, new Map(revisions).set(item, revision)] as const;
           }),
+        startOver: () => Effect.die("unused"),
       };
       const store = yield* makeMemoryTriggerObservationStore;
       const emptyTracker = yield* makeEmptyIssueTracker;
