@@ -6,6 +6,7 @@ import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Semaphore from "effect/Semaphore";
 
+import { Coordination } from "./coordination";
 import * as IssueSearchTool from "./issue-search-tool";
 import { IssueTracker } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
@@ -45,6 +46,7 @@ export const make = Effect.gen(function* () {
   const sourceControl = Option.getOrNull(yield* Effect.serviceOption(SourceControlProvider));
   const worktrees = Option.getOrNull(yield* Effect.serviceOption(WorktreeManager));
   const artifacts = yield* WorkflowArtifactStore;
+  const coordination = yield* Coordination;
 
   const worktreeSetupTools = Effect.fn("WorkflowRun.worktreeSetupTools")(function* (
     runWorktree: RunWorktree | null,
@@ -85,6 +87,7 @@ export const make = Effect.gen(function* () {
           Effect.provideService(SourceControlProvider, sourceControl),
           Effect.provideService(WorktreeManager, worktrees),
           Effect.provideService(WorkflowArtifactStore, artifacts),
+          Effect.provideService(Coordination, coordination),
         );
     return [PublishPullRequestTool.make(publish, runPromise)];
   });

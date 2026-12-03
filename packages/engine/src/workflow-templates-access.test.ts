@@ -6,7 +6,7 @@ import * as Effect from "effect/Effect";
 import { temporaryStore, withWorkflows } from "./workflow-fixtures";
 
 layer(NodeServices.layer)((it) => {
-  it.effect("grants coding Implement and Follow-up the GitHub Connection and deny list", () =>
+  it.effect("grants coding and stacked Operations the GitHub Connection and their deny lists", () =>
     Effect.gen(function* () {
       const storePath = yield* temporaryStore();
       const templates = yield* withWorkflows(storePath, ({ templates }) => templates);
@@ -27,6 +27,10 @@ layer(NodeServices.layer)((it) => {
         },
         connections: ["github"],
       } as const;
+      const stacked = {
+        commands: { allow: [], deny: [...coding.commands.deny, "*git push*"] },
+        connections: ["github"],
+      } as const;
 
       assert.deepStrictEqual(
         Object.fromEntries(
@@ -43,11 +47,13 @@ layer(NodeServices.layer)((it) => {
           "github-coding-pipeline/triage": none,
           "github-coding-pipeline/implement": coding,
           "github-coding-pipeline/follow-up": coding,
+          "github-stacked-implement/implement": stacked,
           "granola-to-linear-issue/extract": none,
           "linear-staleness-sweep/judge": none,
           "linear-coding-pipeline/triage": none,
           "linear-coding-pipeline/implement": coding,
           "linear-coding-pipeline/follow-up": coding,
+          "linear-stacked-implement/implement": stacked,
           "slack-to-github-review/classify": none,
           "slack-to-github-review/review": none,
         },
@@ -70,6 +76,20 @@ layer(NodeServices.layer)((it) => {
           evaluateCommand(command, { commands: { deny: [...coding.commands.deny] }, default: "allow" }),
         ),
         decisions.map(([, decision]) => decision),
+      );
+      const stackedDecisions = [
+        ["git push", "deny"],
+        ["git push origin 1452-stacked", "deny"],
+        ["pnpm test && git push", "deny"],
+        ["cd repo; git push --force-with-lease", "deny"],
+        ["git commit -m 'feat: x'", "allow"],
+        ["gh pr comment 12 -b 'Fixed.'", "allow"],
+      ] as const;
+      assert.deepStrictEqual(
+        stackedDecisions.map(([command]) =>
+          evaluateCommand(command, { commands: { deny: [...stacked.commands.deny] }, default: "allow" }),
+        ),
+        stackedDecisions.map(([, decision]) => decision),
       );
     }),
   );

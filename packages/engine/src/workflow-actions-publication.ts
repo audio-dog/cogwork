@@ -10,7 +10,6 @@ import {
   sourceControlActionRow,
   sourceControlEntry,
 } from "./workflow-actions-source-control";
-import { baseBranchOf } from "./worktree-settings";
 
 const publishedPullRequestTarget = Effect.fn("WorkflowActionPlan.publishedPullRequestTarget")(function* (
   context: TargetContext,
@@ -30,7 +29,7 @@ const publishedPullRequestTarget = Effect.fn("WorkflowActionPlan.publishedPullRe
     workspace,
     item,
     branch: runBranch,
-    base: baseBranchOf(workspace.config.worktrees),
+    stackedOn: context.stackedOn,
   }).pipe(Effect.provideService(SourceControlProvider, sourceControl), Effect.mapError(planReadFailure));
   if (missing !== null) {
     return yield* WorkflowActionPlanDecodeError.make({

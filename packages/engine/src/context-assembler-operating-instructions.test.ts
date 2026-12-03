@@ -197,7 +197,7 @@ describe("ContextAssembler.assemble", () => {
     }),
   );
 
-  it.effect.each(["implement-agent", "follow-up-agent"])(
+  it.effect.each(["implement-agent", "follow-up-agent", "stacked-implement-agent"])(
     "provisions the shared test-value resource for %s",
     (operatingInstructions) =>
       Effect.gen(function* () {

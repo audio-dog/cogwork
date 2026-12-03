@@ -35,7 +35,7 @@ GitHub's own object: one line of pull requests, each with the branch of the pull
 _Avoid_: Chain (pull requests that line up, but that GitHub does not hold as a stack), train, queue (a merge queue is a different GitHub object)
 
 **Stacked on**:
-The relation between a Work item and the open pull request directly below its own in a **stack**. The Engine cuts the item's branch from the head of that pull request, and the item's pull request has that pull request's branch as its base. The Engine decides it at the live read before the Claim and records it with the Claim, because GitHub does not keep it after it changes a base. The record stays when the Claim is released, and a later Claim does not replace it. Start over removes it. The pull request below can belong to a blocker or to a sibling.
+The relation between a Work item and the open pull request directly below its own in a **stack**. The Engine cuts the item's branch from the head of that pull request, and the item's pull request has that pull request's branch as its base. When that pull request merges, the item's pull request has the base that it had. The `publish-pull-request` tool opens the pull request on that base and puts it in the stack, and the read after the Run requires both. The Engine decides it at the live read before the Claim and records it with the Claim, because GitHub does not keep it after it changes a base. The record stays when the Claim is released, and a later Claim does not replace it. Start over removes it. The pull request below can belong to a blocker or to a sibling.
 _Avoid_: Parent / child (fan-out's lineage), base (the Workspace base branch), blocker base, depends on
 
 **Workspace registry**:

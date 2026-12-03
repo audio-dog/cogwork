@@ -1,0 +1,50 @@
+import { BranchName, type StackedOn, WorkItemId, WorkItemRef } from "@cogwork/contracts";
+
+import type {
+  OpenPullRequest,
+  PullRequestStack,
+  PullRequestState,
+  ResolvedPullRequest,
+} from "./source-control";
+import { workspaceWith } from "./worktree-fixtures";
+
+export const workspace = workspaceWith();
+export const runBranch = "1445-publish-pull-request";
+export const issue = WorkItemRef.cases.Issue.make({
+  workspace: workspace.config.id,
+  id: WorkItemId.make("#1445"),
+});
+export const openPullRequest: ResolvedPullRequest = {
+  number: 1490,
+  url: "https://github.com/owner/repo/pull/1490",
+  headBranch: runBranch,
+  baseBranch: "main",
+};
+export const belowBranch = "1400-below";
+export const stackedOnBelow: StackedOn = {
+  pullRequest: 1400,
+  headBranch: BranchName.make(belowBranch),
+  stack: null,
+};
+export const openBelow: PullRequestState = { state: "open", headBranch: belowBranch, baseBranch: "main" };
+export const mergedBelow: PullRequestState = {
+  state: "merged",
+  headBranch: belowBranch,
+  baseBranch: "1399-lower",
+  mergeCommit: "abc123",
+};
+
+export const openPullRequestIn = (
+  number: number,
+  headBranch: string,
+  stack: PullRequestStack | null,
+): OpenPullRequest => ({
+  number,
+  headBranch,
+  baseBranch: "main",
+  draft: false,
+  author: "cogwork",
+  closingIssueNumbers: [],
+  sameRepositoryHead: true,
+  stack,
+});
