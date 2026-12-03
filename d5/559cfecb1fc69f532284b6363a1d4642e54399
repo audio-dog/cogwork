@@ -1,0 +1,19 @@
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_4ea532202a486f::t_35363768ac2be5 419
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d5559cfecb1fc69f532284b6363a1d4642e54399",
+  "prompts": {},
+  "sessions": {
+    "s_4ea532202a486f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6c9cd0af-c118-41bb-9362-7dc60291886d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
