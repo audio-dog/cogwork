@@ -101,6 +101,11 @@ export interface SourceControlProviderService {
   readonly openPullRequests: (
     workspace: RegisteredWorkspace,
   ) => Effect.Effect<ReadonlyArray<OpenPullRequest>, IssueTrackerError>;
+  readonly stackPullRequest: (
+    workspace: RegisteredWorkspace,
+    below: number,
+    pullRequest: number,
+  ) => Effect.Effect<number, IssueTrackerError>;
   readonly resolvePullRequest: (
     workspace: RegisteredWorkspace,
     item: WorkItemRef,
@@ -179,6 +184,7 @@ export const emptyService: SourceControlProviderService = {
   readyToMerge: () => Effect.succeed([]),
   openPullRequestBranches: () => Effect.succeed([]),
   openPullRequests: () => Effect.succeed([]),
+  stackPullRequest: unavailable,
   resolvePullRequest: () => Effect.succeed(null),
   readPullRequest: () => Effect.succeed(null),
   openWorkflowPullRequest: unavailable,

@@ -39,9 +39,14 @@ import {
 } from "./client";
 import { wireCodec } from "./markers";
 import { slackReviewTemplate } from "./provider-slack-review-template";
-import { baseBranchOf, openPullRequestsOf, sameRepositoryHead } from "./provider-stacks";
+import { baseBranchOf, openPullRequestsOf, sameRepositoryHead, stackPullRequestOf } from "./provider-stacks";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
-import { baseDivergenceOf, type GitHubTargetConfig, sourceControlTargetFor } from "./source-control-target";
+import {
+  baseDivergenceOf,
+  sourceControlTarget,
+  type GitHubTargetConfig,
+  sourceControlTargetFor,
+} from "./source-control-target";
 
 export { baseDivergenceOf } from "./source-control-target";
 
@@ -50,16 +55,6 @@ export const githubSourceControlActionEntries = sourceControlActionEntries.map((
 interface GitHubTarget extends GitHubTargetConfig {
   readonly actorLogin: string;
 }
-
-const missingSourceControlTarget = () =>
-  new IssueTrackerError({
-    reason: "unavailable",
-    retryable: false,
-    message: "GitHub source control target is not configured",
-  });
-
-const sourceControlTarget = (workspace: RegisteredWorkspace) =>
-  Effect.fromNullishOr(sourceControlTargetFor(workspace)).pipe(Effect.mapError(missingSourceControlTarget));
 
 export const prReview = (pull: RawPull, decision: ReviewDecision): PrReviewStatus => {
   if (pull.draft) return "pending";
@@ -419,6 +414,7 @@ const make = (
     readyToMerge,
     openPullRequestBranches,
     openPullRequests,
+    stackPullRequest: stackPullRequestOf(client),
     resolvePullRequest,
     readPullRequest,
     openWorkflowPullRequest: (workspace, input) =>

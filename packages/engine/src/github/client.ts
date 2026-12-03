@@ -16,6 +16,7 @@ import { actionsJobLogExcerpt } from "./actions-job-log";
 import { makeIssueClient } from "./client-issues";
 import { makePullClient } from "./client-pulls";
 import { decodeAuthenticatedUser } from "./client-responses";
+import { makeStackClient } from "./client-stacks";
 import { makeTransport, repoPath, toUnavailable, withTransientRetry } from "./client-transport";
 
 export interface GitHubRepoRef {
@@ -201,6 +202,7 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
   });
   const issues = makeIssueClient(transport);
   const pulls = makePullClient(transport);
+  const stacks = makeStackClient(transport);
   const actionsJobLogExcerpts = yield* Cache.makeWith(readActionsJobLogExcerpt, {
     capacity: actionsJobLogCapacity,
     timeToLive: actionsJobLogTimeToLive,
@@ -218,6 +220,7 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     }),
     ...issues,
     ...pulls,
+    ...stacks,
     verifyCredential: (token: Redacted.Redacted<string>) =>
       execute(HttpClientRequest.get("https://api.github.com/user"), token, (response) => response.json).pipe(
         Effect.mapError((error) => error.error),
