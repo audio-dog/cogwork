@@ -35,6 +35,7 @@ export class WorkflowActionPlanDecodeError extends Schema.TaggedError<
 >()("WorkflowActionPlanDecodeError", {
   reason: Schema.Literals(["invalid", "declined", "unavailable"]),
   message: Schema.String,
+  decline: Schema.optional(Schema.Literals(["unready", "unpublished"])),
 }) {}
 
 export const decodeFailure = (message: string) =>

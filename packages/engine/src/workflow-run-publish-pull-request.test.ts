@@ -5,6 +5,7 @@ import {
   WorkflowActionArtifact,
   WorkflowCatalogKey,
   WorkflowDocument,
+  WorkflowWorkspaceSelection,
   WorkItemRef,
   WorkspaceConfig,
   WorkspaceId,
@@ -16,13 +17,14 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
 import type { HarnessRequest } from "./harness";
+import { IssueTrackerError } from "./issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import { emptyRegistry, type RegisteredWorkspace } from "./projector";
 import { RunLedger } from "./run-ledger";
-import { emptyService as emptySourceControl, type WorkflowPullRequestInput } from "./source-control";
+import { emptyService as emptySourceControl, type ResolvedPullRequest } from "./source-control";
 import { admission } from "./workflow-run-admissions-fixtures";
 import { decodeWorkItem, document, workflowServiceFor } from "./workflow-run-documents-fixtures";
-import { requirements, resultEvent, testProgram } from "./workflow-run-fixtures";
+import { previousResultIssues, requirements, resultEvent, testProgram } from "./workflow-run-fixtures";
 import { PullRequestReadiness, WorktreeManager } from "./worktree";
 
 const publishEntry = WorkflowCatalogKey.make("github.agent-publishes-pull-request");
@@ -51,6 +53,7 @@ const issueAdmission = {
 
 const publishingDocument = WorkflowDocument.make({
   ...document,
+  workspaces: WorkflowWorkspaceSelection.cases.Listed.make({ workspaces: [githubWorkspace.config.id] }),
   operations: document.operations.map((candidate) => ({
     ...candidate,
     permissionProfile: "full" as const,
@@ -61,7 +64,7 @@ const publishingDocument = WorkflowDocument.make({
   })),
 });
 
-const output = { summary: "Published", stuck: false, answers: { done: "yes" }, inputs: { notification: "" } };
+const output = { summary: "Published", stuck: false, answers: { done: "yes" }, inputs: {} };
 
 const worktreeLayer = Layer.mock(WorktreeManager, {
   ensure: () =>
@@ -76,13 +79,49 @@ const worktreeLayer = Layer.mock(WorktreeManager, {
   pushBranch: () => Effect.void,
 });
 
+const retryableReadFailure = new IssueTrackerError({
+  reason: "unavailable",
+  retryable: true,
+  message: "GitHub did not answer",
+});
+
+interface PublishingScenario {
+  readonly existing?: ResolvedPullRequest;
+  readonly agentPublishes?: boolean;
+  readonly readFailsAfterRun?: boolean;
+  readonly projectedMembers?: ReadonlyArray<"Tools">;
+  readonly executions?: number;
+}
+
 const runPublishing = Effect.fn("test.runPublishing")(
-  function* (publishedCopy: WorkflowDocument) {
-    const opened = yield* Ref.make<ReadonlyArray<WorkflowPullRequestInput>>([]);
+  function* (publishedCopy: WorkflowDocument, scenario: PublishingScenario = {}) {
+    const openPullRequests = yield* Ref.make<ReadonlyArray<ResolvedPullRequest>>(
+      scenario.existing ? [scenario.existing] : [],
+    );
+    const writes = yield* Ref.make<ReadonlyArray<string>>([]);
+    const runEnded = yield* Ref.make(false);
+    const recordWrite = (write: string) => Ref.update(writes, (current) => [...current, write]);
     const sourceControl = {
       ...emptySourceControl,
+      resolvePullRequest: () =>
+        Effect.flatMap(Ref.get(runEnded), (ended) =>
+          ended && scenario.readFailsAfterRun
+            ? Effect.fail(retryableReadFailure)
+            : Effect.map(Ref.get(openPullRequests), (current) => current.at(0) ?? null),
+        ),
       openWorkflowPullRequest: (selected, input) =>
-        Ref.update(opened, (current) => [...current, input]).pipe(
+        recordWrite(`open ${input.headBranch} ${input.origin.writeKey}`).pipe(
+          Effect.andThen(
+            Ref.update(openPullRequests, (current) => [
+              ...current,
+              {
+                number: 1500,
+                url: "https://github.com/owner/repo/pull/1500",
+                headBranch: input.headBranch,
+                baseBranch: input.baseBranch,
+              },
+            ]),
+          ),
           Effect.as(
             WorkflowActionArtifact.make({
               kind: "PullRequestOpened",
@@ -97,41 +136,57 @@ const runPublishing = Effect.fn("test.runPublishing")(
     const toolNames = yield* Ref.make<ReadonlyArray<string>>([]);
     const callPublish = (request: HarnessRequest) => {
       const execute = request.engineTools?.find(({ name }) => name === "publish-pull-request")?.execute;
-      if (!execute) return Effect.void;
+      if (!execute || scenario.agentPublishes === false) return Effect.void;
       return Effect.promise(() => Promise.resolve(execute({ title: "Publish", body: "Closes #1445" })));
     };
-    const { runner } = yield* testProgram(
+    const { runner, coordination } = yield* testProgram(
       [],
       {
         registry: { ...emptyRegistry, workspaces: [githubWorkspace] },
         sourceControl,
+        projectedMembers: scenario.projectedMembers ?? ["Tools"],
         run: (request) =>
           Stream.fromEffect(
             Ref.set(toolNames, request.engineTools?.map(({ name }) => name) ?? []).pipe(
               Effect.andThen(callPublish(request)),
+              Effect.andThen(Ref.set(runEnded, true)),
               Effect.andThen(resultEvent(output)),
             ),
           ),
       },
       workflowServiceFor(publishedCopy, issueTrackerWorkflowCatalogContribution("github").entries),
     );
-    yield* runner.execute(issueAdmission);
+    const outcomes = yield* Effect.forEach(
+      Array.from({ length: scenario.executions ?? 1 }),
+      () => runner.execute(issueAdmission),
+      { concurrency: 1 },
+    );
     const ledger = yield* RunLedger;
     const [run] = yield* ledger.listRuns(1);
     const plan = run ? yield* ledger.getRunPlan(run.id) : null;
     return {
+      outcomes,
       run,
       planTools: plan?.tools,
       toolNames: yield* Ref.get(toolNames),
-      opened: (yield* Ref.get(opened)).map(({ headBranch, origin }) => ({
-        headBranch,
-        writeKey: origin.writeKey,
-      })),
+      writes: yield* Ref.get(writes),
+      attempts: (yield* Ref.get(coordination.attempts)).map(({ outcome, reason }) => ({ outcome, reason })),
+      nextRunIssues: yield* previousResultIssues(),
     };
   },
   Effect.provide(Layer.merge(requirements, worktreeLayer)),
   Effect.scoped,
 );
+
+const missingReason = (found: string) =>
+  `the Work item has no open pull request for branch 1445 on base main${found}`;
+
+const openPullRequestOn = (baseBranch: string): ResolvedPullRequest => ({
+  number: 1400,
+  url: "https://github.com/owner/repo/pull/1400",
+  headBranch: "1445",
+  baseBranch,
+});
 
 describe("WorkflowRun", () => {
   it.effect("gives the publish-pull-request tool only to an Operation whose Transition names its entry", () =>
@@ -140,21 +195,94 @@ describe("WorkflowRun", () => {
       const notifying = yield* runPublishing(document);
 
       assert.deepStrictEqual(
-        { planTools: publishing.planTools, toolNames: publishing.toolNames, opened: publishing.opened },
+        { planTools: publishing.planTools, toolNames: publishing.toolNames, writes: publishing.writes },
         {
           planTools: ["publish-pull-request"],
           toolNames: ["publish-pull-request"],
-          opened: [
-            {
-              headBranch: publishing.run?.branch,
-              writeKey: `${keyOf(issue)}:${publishing.run?.operation}:${publishing.run?.id}:publish-pull-request`,
-            },
+          writes: [
+            `open ${publishing.run?.branch} ${keyOf(issue)}:${publishing.run?.operation}:${publishing.run?.id}:publish-pull-request`,
           ],
         },
       );
       assert.deepStrictEqual(
-        { planTools: notifying.planTools, toolNames: notifying.toolNames, opened: notifying.opened },
-        { planTools: [], toolNames: [], opened: [] },
+        { planTools: notifying.planTools, toolNames: notifying.toolNames, writes: notifying.writes },
+        { planTools: [], toolNames: [], writes: [] },
+      );
+    }),
+  );
+
+  it.effect("completes the step with no write after the Run when the pull request is open", () =>
+    Effect.gen(function* () {
+      const published = yield* runPublishing(publishingDocument, {
+        existing: openPullRequestOn("main"),
+        agentPublishes: false,
+      });
+
+      assert.deepStrictEqual(
+        { outcomes: published.outcomes, attempts: published.attempts, writes: published.writes },
+        { outcomes: ["completed"], attempts: [{ outcome: "succeeded", reason: undefined }], writes: [] },
+      );
+    }),
+  );
+
+  it.effect.each([
+    { name: "no open pull request", existing: undefined, found: "" },
+    {
+      name: "an open pull request on a different base",
+      existing: openPullRequestOn("release"),
+      found: ": its open pull request #1400 has base release",
+    },
+  ])(
+    "fails the attempt and tells the next agent to call the tool when the Run ends with $name",
+    ({ existing, found }) =>
+      Effect.gen(function* () {
+        const unpublished = yield* runPublishing(publishingDocument, {
+          existing,
+          agentPublishes: false,
+          executions: 2,
+        });
+        const personText = `The agent did not publish the pull request: ${missingReason(found)}.`;
+
+        assert.deepStrictEqual(
+          {
+            outcomes: unpublished.outcomes,
+            attempts: unpublished.attempts,
+            writes: unpublished.writes,
+            nextRunIssues: unpublished.nextRunIssues,
+          },
+          {
+            outcomes: ["retry", "retry"],
+            attempts: [
+              { outcome: "failed", reason: personText },
+              { outcome: "failed", reason: personText },
+            ],
+            writes: [],
+            nextRunIssues: [
+              `Your previous Run did not publish its pull request: ${missingReason(found)}. Call the publish-pull-request tool before you return the result.`,
+            ],
+          },
+        );
+      }),
+  );
+
+  it.effect("records no failed attempt when the pull request read fails with a retryable error", () =>
+    Effect.gen(function* () {
+      const unread = yield* runPublishing(publishingDocument, { readFailsAfterRun: true });
+
+      assert.deepStrictEqual(
+        { outcomes: unread.outcomes, attempts: unread.attempts },
+        { outcomes: ["retry"], attempts: [] },
+      );
+    }),
+  );
+
+  it.effect("rejects the Run Plan with no attempt when the Harness gives no Tools", () =>
+    Effect.gen(function* () {
+      const toolless = yield* runPublishing(publishingDocument, { projectedMembers: [] });
+
+      assert.deepStrictEqual(
+        { outcomes: toolless.outcomes, attempts: toolless.attempts, toolNames: toolless.toolNames },
+        { outcomes: ["waiting"], attempts: [], toolNames: [] },
       );
     }),
   );
