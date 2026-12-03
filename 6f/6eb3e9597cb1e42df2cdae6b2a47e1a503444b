@@ -1,0 +1,28 @@
+configs/lint/oxlint/anti-slop.ts
+  h_46518a29d4dd91 5,26,42
+packages/engine/src/github/client-pulls.test.ts
+  h_46518a29d4dd91 135
+packages/engine/src/github/client-stacks.ts
+  h_46518a29d4dd91 11-21,23,43
+packages/engine/src/publish-pull-request-tool.test.ts
+  h_46518a29d4dd91 21,128-131
+packages/engine/src/publish-pull-request-tool.ts
+  h_46518a29d4dd91 11-14
+packages/engine/src/pull-request-publication.ts
+  h_46518a29d4dd91 118-119
+packages/engine/src/trigger-observation-eligibility.ts
+  h_46518a29d4dd91 232-234
+packages/engine/src/workflow-run-engine-tools.ts
+  h_46518a29d4dd91 81-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6f6eb3e9597cb1e42df2cdae6b2a47e1a503444b",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
