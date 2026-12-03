@@ -1,0 +1,26 @@
+packages/engine/docs/adr/0020-start-over-asks-each-holder-of-a-work-item-to-drop-it.md
+  s_b39bf2e2fa57ea::t_745c6f6e6f56fe 15,18,35
+  s_b39bf2e2fa57ea::t_ebb93eb46b6876 20,36
+  s_b39bf2e2fa57ea::t_a873bb8497e5b6 19
+packages/contracts/GLOSSARY-runs.md
+  s_b39bf2e2fa57ea::t_745c6f6e6f56fe 15,19
+packages/engine/docs/adr/0021-the-daily-budget-counts-runs-in-the-run-ledger.md
+  s_b39bf2e2fa57ea::t_ebb93eb46b6876 29
+  s_b39bf2e2fa57ea::t_745c6f6e6f56fe 9,22-23,33-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ec82c2d096012351b205378f224339ece021760a",
+  "prompts": {},
+  "sessions": {
+    "s_b39bf2e2fa57ea": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e5299fe6-d77c-493b-af1f-a1c8effcf1b5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
