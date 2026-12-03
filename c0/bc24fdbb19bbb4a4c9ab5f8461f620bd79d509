@@ -1,0 +1,47 @@
+packages/engine/plugins/bundles/magic-patterns/mcp/magic-patterns.json
+  s_ebc9a472d260c3::t_4b51daf3c9dbbd 25-26
+packages/engine/src/resource-references-magic-patterns.ts
+  s_ebc9a472d260c3::t_9b3887ee0d7c20 1-32
+packages/engine/src/resource-references.ts
+  s_ebc9a472d260c3::t_568e06da308f1c 3-4,12-13,23-24,38-44,52
+packages/contracts/src/resource-reference.ts
+  s_4eb1c2099a2132::t_5362f891f197fb 5
+packages/engine/src/hosted-plugin-install.test.ts
+  s_1016801c0c7de6::t_01c6467d9885fb 51
+packages/engine/src/resource-references-magic-patterns.test.ts
+  s_4eb1c2099a2132::t_507ff6818449e9 1-81
+packages/engine/src/run-plan-resolution.ts
+  s_4eb1c2099a2132::t_e8224cbb03fdb6 77-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c0bc24fdbb19bbb4a4c9ab5f8461f620bd79d509",
+  "prompts": {},
+  "sessions": {
+    "s_1016801c0c7de6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fbcdf7dd-993e-4892-b011-d209938847b3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4eb1c2099a2132": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ddfe6e64-6e34-4279-9516-b9079ab76551",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ebc9a472d260c3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6d13d23e-cd2f-4c86-81af-23f9bc1b8e2a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
