@@ -8,7 +8,10 @@ const inputSchema = Schema.toStandardJSONSchemaV1(Schema.toStandardSchemaV1(Publ
 
 type RunPromise = <A>(effect: Effect.Effect<A>, options?: Effect.RunOptions) => Promise<A>;
 
-export const make = (publish: (input: unknown) => Effect.Effect<PublicationResult>, runPromise: RunPromise) =>
+export const make = (
+  publish: (input: typeof PublicationInput.Encoded) => Effect.Effect<PublicationResult>,
+  runPromise: RunPromise,
+) =>
   toolDefinition({
     name: "publish-pull-request",
     description:

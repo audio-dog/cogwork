@@ -197,41 +197,48 @@ describe("ContextAssembler.assemble", () => {
     }),
   );
 
-  it.effect.each(["implement-agent", "follow-up-agent", "stacked-implement-agent"])(
-    "provisions the shared test-value resource for %s",
-    (operatingInstructions) =>
-      Effect.gen(function* () {
-        const copies = yield* Ref.make<ReadonlyArray<CopyCall>>([]);
-        const assembler = make(
-          config,
-          stubFs(
-            {
-              [`/engine/operating-instructions/${operatingInstructions}/INSTRUCTIONS.md`]: `${operatingInstructions} instructions`,
-              "/engine/operating-instructions/shared/test-value/TEST-VALUE.md": "test-value bar",
-            },
-            copies,
-          ),
-        );
+  const testValue = { bundle: "test-value", file: "TEST-VALUE.md", content: "test-value bar" };
+  const stackRules = { bundle: "stack-rules", file: "STACK-RULES.md", content: "stack rules" };
 
-        const assembled = yield* assembler.assemble({ ...request, operatingInstructions });
+  it.effect.each([
+    { operatingInstructions: "implement-agent", shared: [testValue] },
+    { operatingInstructions: "follow-up-agent", shared: [testValue] },
+    { operatingInstructions: "stacked-implement-agent", shared: [testValue, stackRules] },
+  ])("provisions the shared resources of $operatingInstructions", ({ operatingInstructions, shared }) =>
+    Effect.gen(function* () {
+      const copies = yield* Ref.make<ReadonlyArray<CopyCall>>([]);
+      const assembler = make(
+        config,
+        stubFs(
+          {
+            [`/engine/operating-instructions/${operatingInstructions}/INSTRUCTIONS.md`]: `${operatingInstructions} instructions`,
+            "/engine/operating-instructions/shared/test-value/TEST-VALUE.md": testValue.content,
+            "/engine/operating-instructions/shared/stack-rules/STACK-RULES.md": stackRules.content,
+          },
+          copies,
+        ),
+      );
 
-        assert.deepStrictEqual(yield* Ref.get(copies), [
-          {
-            source: `/engine/operating-instructions/${operatingInstructions}`,
-            dest: assembled.operatingInstructionsPath,
-          },
-          {
-            source: "/engine/operating-instructions/shared/test-value",
-            dest: `${assembled.operatingInstructionsPath}/test-value`,
-          },
-        ]);
-        assert.deepStrictEqual(assembled.operatingInstructionResources, [
-          {
-            source: `${assembled.operatingInstructionsPath}/test-value/TEST-VALUE.md`,
-            content: "test-value bar",
-          },
-        ]);
-      }),
+      const assembled = yield* assembler.assemble({ ...request, operatingInstructions });
+
+      assert.deepStrictEqual(yield* Ref.get(copies), [
+        {
+          source: `/engine/operating-instructions/${operatingInstructions}`,
+          dest: assembled.operatingInstructionsPath,
+        },
+        ...shared.map(({ bundle }) => ({
+          source: `/engine/operating-instructions/shared/${bundle}`,
+          dest: `${assembled.operatingInstructionsPath}/${bundle}`,
+        })),
+      ]);
+      assert.sameDeepMembers(
+        [...assembled.operatingInstructionResources],
+        shared.map(({ bundle, file, content }) => ({
+          source: `${assembled.operatingInstructionsPath}/${bundle}/${file}`,
+          content,
+        })),
+      );
+    }),
   );
 
   it.effect("replaces Operating Instructions with the Workspace override", () =>

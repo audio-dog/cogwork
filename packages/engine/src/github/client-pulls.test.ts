@@ -132,7 +132,7 @@ describe("GitHub pull request reads", () => {
     }).pipe(Effect.provide(fetchLayer(fetch)));
   });
 
-  const pullState = (fields: object) => ({
+  const pullState = (fields: { readonly state: string; readonly merged: boolean }) => ({
     head: { ref: "1451-work-item" },
     base: { ref: "main" },
     merge_commit_sha: "test-merge-sha",

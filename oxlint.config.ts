@@ -1,28 +1,6 @@
 import { defineConfig } from "oxlint";
 
 // Each area file is registered here once; an area ticket edits only its own area file.
-import c01 from "./configs/lint/areas/c-01.ts";
-import c02 from "./configs/lint/areas/c-02.ts";
-import c03 from "./configs/lint/areas/c-03.ts";
-import c04 from "./configs/lint/areas/c-04.ts";
-import c05 from "./configs/lint/areas/c-05.ts";
-import c06 from "./configs/lint/areas/c-06.ts";
-import c07 from "./configs/lint/areas/c-07.ts";
-import c08 from "./configs/lint/areas/c-08.ts";
-import c09 from "./configs/lint/areas/c-09.ts";
-import c10 from "./configs/lint/areas/c-10.ts";
-import c11 from "./configs/lint/areas/c-11.ts";
-import c12 from "./configs/lint/areas/c-12.ts";
-import c13 from "./configs/lint/areas/c-13.ts";
-import d01 from "./configs/lint/areas/d-01.ts";
-import d02 from "./configs/lint/areas/d-02.ts";
-import d03 from "./configs/lint/areas/d-03.ts";
-import d04 from "./configs/lint/areas/d-04.ts";
-import d05 from "./configs/lint/areas/d-05.ts";
-import d06 from "./configs/lint/areas/d-06.ts";
-import d07 from "./configs/lint/areas/d-07.ts";
-import d08 from "./configs/lint/areas/d-08.ts";
-import d09 from "./configs/lint/areas/d-09.ts";
 import e01 from "./configs/lint/areas/e-01.ts";
 import e02 from "./configs/lint/areas/e-02.ts";
 import e03 from "./configs/lint/areas/e-03.ts";
@@ -159,32 +137,10 @@ export default defineConfig({
         "unicorn/filename-case": "off",
       },
     },
-    c01,
-    c02,
-    c03,
-    c04,
-    c05,
-    c06,
-    c07,
-    c08,
-    c10,
-    c09,
-    c11,
-    c12,
-    c13,
     e07,
     e20,
     e34,
-    d04,
     e40,
-    d08,
-    d05,
-    d01,
-    d07,
-    d02,
-    d03,
-    d06,
-    d09,
     e01,
     e02,
     e03,

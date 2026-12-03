@@ -21,7 +21,6 @@ import type { RegisteredWorkspace, RegistryState } from "./projector";
 import {
   type ConditionState,
   isConditionState,
-  Recheck,
   SourceFailure,
   type TriggerEntry,
   type TriggerEvent,
@@ -114,48 +113,35 @@ export const labelsReadEveryPoll = (
   ),
 ];
 
-interface IssueSnapshot<Item> {
+interface IssueSnapshot {
   readonly id: string;
   readonly open: boolean;
   readonly labels: ReadonlyArray<string>;
-  readonly item: Item;
 }
 
-interface IssueFacts extends Omit<IssueSnapshot<unknown>, "item"> {
-  readonly label: string;
-  readonly failed: ReadonlyArray<WorkflowCatalogEntry>;
-}
-
-const issueRecheckRules: ReadonlyArray<{
-  readonly holds: (facts: IssueFacts) => boolean;
-  readonly make: (facts: IssueFacts) => Recheck;
+const issueEndRules: ReadonlyArray<{
+  readonly holds: (issue: IssueSnapshot, label: string) => boolean;
+  readonly reason: (issue: IssueSnapshot, label: string) => string;
 }> = [
-  { holds: ({ open }) => !open, make: ({ id }) => Recheck.Ended({ reason: `${id} is closed` }) },
+  { holds: ({ open }) => !open, reason: ({ id }) => `${id} is closed` },
   {
-    holds: ({ labels, label }) => !labels.includes(label),
-    make: ({ id, label }) => Recheck.Ended({ reason: `${id} no longer has label ${label}` }),
-  },
-  {
-    holds: ({ failed }) => failed.length > 0,
-    make: ({ id, failed }) =>
-      Recheck.Waiting({ reason: `${id} fails ${failed.map(({ name }) => name).join(", ")}` }),
+    holds: ({ labels }, label) => !labels.includes(label),
+    reason: ({ id }, label) => `${id} no longer has label ${label}`,
   },
 ];
 
-export const recheckIssue = <Item>(
-  filters: ReadonlyArray<ItemFilter<Item>>,
-  subscription: TriggerSubscription,
-  { item, ...issue }: IssueSnapshot<Item>,
-) => {
-  const facts: IssueFacts = {
-    ...issue,
-    label: parameterValue(subscription.parameters, "label") ?? "",
-    failed: filters.flatMap(({ entry, holds }) =>
-      subscription.filters.includes(entry.key) && !holds(item) ? [entry] : [],
-    ),
-  };
-  return issueRecheckRules.find(({ holds }) => holds(facts))?.make(facts) ?? Recheck.Matches();
+export const issueEndReason = (subscription: TriggerSubscription, issue: IssueSnapshot) => {
+  const label = parameterValue(subscription.parameters, "label") ?? "";
+  return issueEndRules.find(({ holds }) => holds(issue, label))?.reason(issue, label) ?? null;
 };
+
+const filterVerdictOf = <Item>(item: Item, { entry, holds, failureReason }: ItemFilter<Item>) => {
+  const isHeld = holds(item);
+  return { filter: entry.key, holds: isHeld, reason: isHeld ? null : (failureReason(item) ?? null) };
+};
+
+export const filterVerdictsOf = <Item>(filters: ReadonlyArray<ItemFilter<Item>>, item: Item) =>
+  filters.map((filter) => filterVerdictOf(item, filter));
 
 export const sourceFailure = (source: TriggerSourceId, error: IssueTrackerError) =>
   new SourceFailure({
@@ -347,6 +333,11 @@ const admitInOrder = <Cursor>(
   );
 };
 
+const withFilters = (reported: ReportedStates, item: WorkItemKey, filters: ConditionState["filters"]) => {
+  const state = reported.get(item);
+  return state === undefined ? reported : new Map(reported).set(item, { ...state, filters });
+};
+
 export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
   const state = Ref.makeUnsafe<ProviderPollState<Cursor>>({
     cursors: new Map(),
@@ -367,10 +358,14 @@ export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
         ),
       ),
     );
+  // Trigger observation takes the filters of a read of one item, so the next poll reports the item
+  // whenever its filters differ from that read, not from the poll before it.
+  const refreshFilters = (item: WorkItemKey, filters: ConditionState["filters"]) =>
+    Ref.update(state, (current) => ({ ...current, reported: withFilters(current.reported, item, filters) }));
   const startOver = (item: WorkItemKey) =>
     Ref.update(state, (current) => ({
       ...current,
       reported: new Map([...current.reported].filter(([reported]) => reported !== item)),
     }));
-  return { observe, startOver };
+  return { observe, refreshFilters, startOver };
 };

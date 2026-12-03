@@ -70,7 +70,6 @@ describe("GitHub pull request Condition state", () => {
         assert.deepStrictEqual(conditionsOf(yield* Ref.get(reports)), [
           [checks],
           [checks, ["conflict:head-sha:base-sha", 60_000]],
-          [checks, ["conflict:head-sha:base-sha", 60_000]],
           [checks, ["conflict:head-sha:base-2", 60_000]],
           [checks],
           [checks, ["conflict:head-sha:base-3", 60_000]],

@@ -1,4 +1,4 @@
-import { keyOf, ParkReason, WorkflowActionPlan, WorkflowDocument } from "@cogwork/contracts";
+import { ParkReason, RunPlanWorkContextProse, WorkflowDocument } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
@@ -9,10 +9,8 @@ import { RunLedger } from "./run-ledger";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { Recheck, TriggerEventPayload } from "./trigger-source";
 import type { WorkflowsService } from "./workflow";
-import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { admission, granolaAdmission } from "./workflow-run-admissions-fixtures";
 import {
-  decodeRun,
   document,
   operation,
   siblingWorkflow,
@@ -29,21 +27,6 @@ const completed = {
   answers: { done: "yes" },
   inputs: { notification: "Complete" },
 };
-const pendingPlan = WorkflowActionPlan.make({
-  item: keyOf(admission.event.key),
-  workflow,
-  attempt: decodeRun("pending-plan"),
-  operation,
-  revision: admission.event.revision,
-  createdAtMillis: 1,
-  consumedHandbackAtMillis: 0,
-  digest: "pending-plan",
-  summary: "Pending plan",
-  answers: {},
-  lineage: admission.lineage,
-  handOff: null,
-  steps: [],
-});
 
 describe("WorkflowRun", () => {
   it.effect("processes a rejected revision for its Workflow without a Run", () =>
@@ -174,41 +157,40 @@ describe("WorkflowRun", () => {
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
-  const readinessCases = [
-    {
-      name: "waiting while its item fails a Trigger filter",
-      recheck: waitingRecheck,
-      pendingPlans: [],
-      waiting: true,
-    },
-    {
-      name: "ready when its item matches its Trigger",
-      recheck: Recheck.Matches(),
-      pendingPlans: [],
-      waiting: false,
-    },
-    {
-      name: "ready when it resumes a pending action plan",
-      recheck: waitingRecheck,
-      pendingPlans: [pendingPlan],
-      waiting: false,
-    },
-  ] as const;
+  it.effect("freezes the Run Plan's Work context from the read of the item before the Claim", () =>
+    Effect.gen(function* () {
+      const read = RunPlanWorkContextProse.make({ body: "Body read before the Claim", comments: [] });
+      const { runner } = yield* testProgram([completed], {
+        recheck: Recheck.Matches({ workContext: read }),
+      });
 
-  readinessCases.forEach(({ name, recheck, pendingPlans, waiting }) => {
-    it.effect(`reports an admission as ${name}`, () =>
+      yield* runner.execute(admission);
+      const ledger = yield* RunLedger;
+      const [run] = yield* ledger.listRuns(10);
+      const plan = run ? yield* ledger.getRunPlan(run.id) : null;
+
+      assert.deepStrictEqual(plan?.workContext.prose, read);
+    }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
+  it.effect(
+    "keeps the Work context frozen at the Claim when a later execution of the admission carries none",
+    () =>
       Effect.gen(function* () {
-        const actionPlans = yield* WorkflowActionPlanStore;
-        yield* Effect.forEach(pendingPlans, (plan) => actionPlans.create(plan), {
-          concurrency: 1,
-          discard: true,
-        });
-        const { runner } = yield* testProgram([], { recheck });
+        const frozen = RunPlanWorkContextProse.make({ body: "Frozen at the Claim", comments: [] });
+        const { runner, observationStore } = yield* testProgram([completed]);
+        yield* observationStore.putAll([
+          { ...admission, event: { ...admission.event, workContext: frozen } },
+        ]);
 
-        assert.strictEqual(yield* runner.isWaiting(admission), waiting);
+        yield* runner.execute({ ...admission, event: { ...admission.event, workContext: undefined } });
+        const ledger = yield* RunLedger;
+        const [run] = yield* ledger.listRuns(10);
+        const plan = run ? yield* ledger.getRunPlan(run.id) : null;
+
+        assert.deepStrictEqual(plan?.workContext.prose, frozen);
       }).pipe(Effect.provide(requirements), Effect.scoped),
-    );
-  });
+  );
 
   it.effect("records a revision processed for each Workflow when its own Run settles", () =>
     Effect.gen(function* () {

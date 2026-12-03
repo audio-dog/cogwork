@@ -89,6 +89,8 @@ export interface RawPullDetail extends RawPull {
   readonly title: string;
   readonly body: string;
   readonly mergeableState: string | null;
+  readonly state: "open" | "closed";
+  readonly merged: boolean;
 }
 
 export interface RawPullFile {

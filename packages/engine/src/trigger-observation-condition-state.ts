@@ -132,9 +132,19 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
         Effect.flatMap((isChanged) => (isChanged ? changed(item) : Effect.void)),
       );
 
+    const refreshFilters = (item: WorkItemKey, filters: ReportedConditionState["filters"]) => {
+      const results = filterResultsOf(filters);
+      const refreshed = (current: HeldConditions) =>
+        [...(current.items.get(item)?.values() ?? [])].map((event) => ({ ...event, ...results }));
+      return Ref.modify(held, (current) => reportedConditions(current, item, refreshed(current))).pipe(
+        Effect.flatMap((isChanged) => (isChanged ? changed(item) : Effect.void)),
+      );
+    };
+
     return {
       holdsRevision,
       report,
+      refreshFilters,
       heldOf: (item: WorkItemKey) =>
         Effect.map(Ref.get(held), ({ items }) => [...(items.get(item)?.values() ?? [])]),
       items: Effect.map(Ref.get(held), ({ items }) => [...items.keys()]),

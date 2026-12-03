@@ -229,9 +229,9 @@ const queueOf = (verdicts: ReadonlyArray<Verdict>, rejected: ReadonlyMap<string,
   return {
     queued: ready.filter((admission) => reasonOf(admission) === undefined).map(queuedItemOf),
     waiting: [
-      ...verdicts
-        .filter(Verdict.$is("Waiting"))
-        .map(({ admission, reason }) => waitingItemOf(admission, reason)),
+      ...verdicts.flatMap((verdict) =>
+        Verdict.$is("Waiting")(verdict) ? [waitingItemOf(verdict.admission, verdict.reason)] : [],
+      ),
       ...ready.flatMap(heldOf),
     ],
   };

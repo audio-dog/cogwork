@@ -18,6 +18,7 @@ import * as Ref from "effect/Ref";
 import { Coordination, fold } from "./coordination";
 import type { BranchDivergence, GitError } from "./git";
 import { IssueTracker, IssueTrackerError } from "./issue-tracker";
+import type { PublicationInput } from "./pull-request-publication";
 import { issue, openBelow, openPullRequest, runBranch, workspace } from "./pull-request-publication-fixtures";
 import { record } from "./run-ledger-fixtures";
 import {
@@ -31,7 +32,7 @@ import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { admission } from "./workflow-run-admissions-fixtures";
 import * as EngineTools from "./workflow-run-engine-tools";
 import * as Worktree from "./worktree";
-import { fakeFs, fakeGit, makeRecorder, provide } from "./worktree-fixtures";
+import { fakeFs, fakeGit, provide, WorktreeRecorder } from "./worktree-fixtures";
 
 const admissionOf = (item: TrackerItem) => ({
   ...admission,
@@ -97,7 +98,7 @@ const coordinationWith = (stackedOn: StackedOn | null) =>
   });
 
 export const publicationTools = Effect.fn("test.publicationTools")(function* (scenario: Scenario) {
-  const recorder = yield* makeRecorder();
+  const recorder = yield* WorktreeRecorder.pipe(Effect.provide(WorktreeRecorder.layer));
   const opened = yield* Ref.make<ReadonlyArray<WorkflowPullRequestInput>>([]);
   const existing = yield* Ref.make(scenario.existing ?? null);
   const stacked = yield* Ref.make<ReadonlyArray<readonly [number, number]>>([]);
@@ -176,10 +177,13 @@ export const publishExecutor = (tools: ReadonlyArray<AnyTool>) => {
   return execute;
 };
 
-export const callPublish = (tools: ReadonlyArray<AnyTool>, input: object) =>
+export const callPublish = (tools: ReadonlyArray<AnyTool>, input: typeof PublicationInput.Encoded) =>
   Effect.promise(() => Promise.resolve(publishExecutor(tools)(input)));
 
-export const publishWith = Effect.fn("test.publishWith")(function* (scenario: Scenario, input: object) {
+export const publishWith = Effect.fn("test.publishWith")(function* (
+  scenario: Scenario,
+  input: typeof PublicationInput.Encoded,
+) {
   const { tools, recorder, opened } = yield* publicationTools(scenario);
   const result = yield* callPublish(tools, input);
   return {

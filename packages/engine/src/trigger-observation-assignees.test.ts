@@ -432,7 +432,10 @@ describe("TriggerObservation", () => {
 
         assert.deepStrictEqual(
           [whileOwned, yield* observation.recheck(held)],
-          [Recheck.Matches(), Recheck.Waiting({ reason: "no allowlisted assignee owns it now" })],
+          [
+            Recheck.Matches({ workContext: undefined }),
+            Recheck.Waiting({ reason: "no allowlisted assignee owns it now" }),
+          ],
         );
       }).pipe(Effect.scoped),
   );
