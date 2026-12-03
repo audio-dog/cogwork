@@ -45,6 +45,7 @@ import {
 } from "./trigger-observation-store";
 import { layer as sweepReadPortLayer } from "./trigger-observation-sweep";
 import {
+  ConditionState,
   type SourceFailure,
   type TriggerEvent,
   type TriggerSource,
@@ -189,6 +190,22 @@ export const labelledIssueEvent = (id: WorkItemId, atMillis: number) =>
     atMillis,
     parameters: labelParameters,
   }) satisfies TriggerEvent;
+
+export const notBlockedVerdict = (holds: boolean, reason: string | null = null) => [
+  { filter: notBlockedKey, holds, reason },
+];
+
+export const conditionStateOf = (
+  { key, workspace, assignees, entry, parameters, revision, cause, atMillis }: TriggerEvent,
+  filters: ConditionState["filters"] = [],
+) =>
+  ConditionState.make({
+    key,
+    workspace,
+    assignees: assignees ?? [],
+    conditions: [{ entry, parameters: parameters ?? [], revision, cause, atMillis }],
+    filters,
+  });
 
 interface WorkspaceObservationOptions {
   readonly assignees?: (itemId: WorkItemId) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError>;

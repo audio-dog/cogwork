@@ -1,4 +1,4 @@
-import { keyOf, type SchedulerQueue, type WorkflowCatalogKey } from "@cogwork/contracts";
+import { keyOf, type SchedulerQueue } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { TestClock } from "effect/testing";
@@ -6,30 +6,35 @@ import { TestClock } from "effect/testing";
 import { scriptedSource } from "./scripted-source";
 import { trackerTriggerEntries, trackerTriggerFilters } from "./tracker-trigger-source";
 import {
+  conditionStateOf,
   issueHasLabelKey,
   labelledIssueEvent,
   makeWorkspaceObservation,
-  notBlockedKey,
   notBlockedLabelDocument,
+  notBlockedVerdict,
   selectedEvent,
   selectedIssueId,
 } from "./trigger-observation-fixtures";
-import type { TriggerEvent } from "./trigger-source";
 
 const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssue")(function* (
-  failureReasons?: TriggerEvent["failureReasons"],
+  reason: string | null = null,
 ) {
   const scripted = yield* scriptedSource("github", trackerTriggerEntries("github"));
   const { observation, store } = yield* makeWorkspaceObservation({
     document: yield* notBlockedLabelDocument(issueHasLabelKey),
     sources: [{ ...scripted.source, filters: trackerTriggerFilters("github") }],
   });
-  const read = (passes: ReadonlyArray<WorkflowCatalogKey>) =>
+  const read = (holds: boolean) =>
     scripted
-      .emit({ ...labelledIssueEvent(selectedIssueId, 1_500), passes, failureReasons })
+      .emit(
+        conditionStateOf(
+          labelledIssueEvent(selectedIssueId, 1_500),
+          notBlockedVerdict(holds, holds ? null : reason),
+        ),
+      )
       .pipe(Effect.andThen(TestClock.adjust("1 second")));
-  yield* read([]);
-  return { observation, store, unblock: read([notBlockedKey]) };
+  yield* read(false);
+  return { observation, store, unblock: read(true) };
 });
 
 describe("TriggerObservation queue", () => {
@@ -60,9 +65,7 @@ describe("TriggerObservation queue", () => {
 
   it.effect("gives the reason of a failing filter as the Waiting reason when the source knows it", () =>
     Effect.gen(function* () {
-      const { observation } = yield* observeBlockedIssue([
-        { filter: notBlockedKey, reason: "blocked by #1050, #1051" },
-      ]);
+      const { observation } = yield* observeBlockedIssue("blocked by #1050, #1051");
 
       const { waiting } = yield* observation.queue;
 

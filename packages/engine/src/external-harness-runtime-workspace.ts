@@ -14,6 +14,8 @@ import {
 import { scrubSecrets } from "@tanstack/ai/byok";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
+import { flow } from "effect/Function";
+import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
@@ -23,6 +25,7 @@ import type {
   ExternalHarnessResolvedRequest,
 } from "./external-harness-runtime";
 import { HarnessError } from "./harness";
+import { encodeStoredRunEvent } from "./run-event-codec";
 
 const preparedWorkspace = { source: { type: "none" } } satisfies WorkspaceDefinition;
 
@@ -77,15 +80,15 @@ export const harnessWorkspace = <Adapter extends AnyTextAdapter>(
     ...mcp.secretValues,
     ...accessSecretValues(request),
   };
+  const projectsSkills = descriptor.transport.mcpProjection !== "native" && mcp.skills.length > 0;
   return {
     ...preparedWorkspace,
-    ...(descriptor.transport.instructionProjection === "system-prompt"
-      ? {}
-      : { instructions: workspaceInstructions(request) }),
-    ...(descriptor.transport.mcpProjection !== "native" && mcp.skills.length > 0
-      ? { skills: mcp.skills }
-      : {}),
-    ...(Object.keys(secretValues).length > 0 ? { secrets: createSecrets(secretValues) } : {}),
+    instructions:
+      descriptor.transport.instructionProjection === "system-prompt"
+        ? undefined
+        : workspaceInstructions(request),
+    skills: projectsSkills ? mcp.skills : undefined,
+    secrets: Object.keys(secretValues).length > 0 ? createSecrets(secretValues) : undefined,
   } satisfies WorkspaceDefinition;
 };
 
@@ -110,22 +113,34 @@ const eventMetadataFields = new Set([
   "parentToolCallId",
 ]);
 
-const scrubValue = (value: unknown, secrets: ReadonlyArray<string>): unknown => {
-  if (typeof value === "string") return scrubSecrets(value, secrets);
-  if (Array.isArray(value)) return value.map((entry) => scrubValue(entry, secrets));
-  if (typeof value !== "object" || value === null) return value;
+const isJsonArray = (value: Schema.Json): value is Schema.JsonArray => Array.isArray(value);
+
+const scrubValue = (value: Schema.Json, secrets: ReadonlyArray<string>): Schema.Json => {
+  if (Predicate.isString(value)) return scrubSecrets(value, secrets);
+  if (isJsonArray(value)) return value.map((entry) => scrubValue(entry, secrets));
+  if (value === null || Predicate.isNumber(value) || Predicate.isBoolean(value)) return value;
   return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, scrubValue(entry, secrets)]));
 };
 
-export const scrubEvent = (event: AgUiEvent, secrets: ReadonlyArray<string>) => {
-  if (secrets.length === 0) return Effect.succeed(event);
-  const scrubbed = Object.fromEntries(
+const eventJson = flow(
+  encodeStoredRunEvent,
+  Effect.flatMap(Schema.decodeEffect(Schema.fromJsonString(Schema.JsonObject))),
+);
+
+const scrubEventJson = (event: Schema.JsonObject, secrets: ReadonlyArray<string>) =>
+  Object.fromEntries(
     Object.entries(event).map(([key, value]) => [
       key,
       eventMetadataFields.has(key) ? value : scrubValue(value, secrets),
     ]),
   );
-  return Schema.decodeUnknownEffect(AgUiEvent)(scrubbed).pipe(Effect.orDie);
+
+export const scrubEvent = (event: AgUiEvent, secrets: ReadonlyArray<string>) => {
+  if (secrets.length === 0) return Effect.succeed(event);
+  return eventJson(event).pipe(
+    Effect.flatMap((json) => Schema.decodeUnknownEffect(AgUiEvent)(scrubEventJson(json, secrets))),
+    Effect.orDie,
+  );
 };
 
 export const scrubHarnessError = (error: HarnessError, secrets: ReadonlyArray<string>) =>

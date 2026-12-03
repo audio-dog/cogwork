@@ -2,6 +2,7 @@ import { type AgUiEvent, agUiTextDelta, RunPlanSubagent } from "@cogwork/contrac
 import { assert, describe, it } from "@effect/vitest";
 import { chat, EventType, type StreamChunk, type TextOptions, toolDefinition } from "@tanstack/ai";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 
@@ -63,7 +64,7 @@ const parentRun = (calls: ReadonlyArray<SubagentCall>, runner: SubagentRunner) =
 
 const toolResults = (chunks: ReadonlyArray<StreamChunk>) =>
   chunks.flatMap((chunk) =>
-    chunk.type === EventType.TOOL_CALL_RESULT && typeof chunk.content === "string" ? [chunk.content] : [],
+    chunk.type === EventType.TOOL_CALL_RESULT && Predicate.isString(chunk.content) ? [chunk.content] : [],
   );
 
 describe("subagent runner", () => {
@@ -108,7 +109,7 @@ describe("subagent runner", () => {
     Effect.gen(function* () {
       const child = scriptedAdapter("child", (options) => {
         const task = options.messages.at(-1)?.content;
-        return textTurn(typeof task === "string" ? task : "", 1);
+        return textTurn(Predicate.isString(task) ? task : "", 1);
       });
 
       const { childEvents } = yield* parentRun(

@@ -58,10 +58,10 @@ const isOpenBlocker = (relation: typeof RelationNode.Type) =>
   isBlocker(relation) && !isResolvedState(relation.issue.state.type);
 
 export const blockerIdentifiers = (relations: ReadonlyArray<typeof RelationNode.Type>) =>
-  relations.filter(isBlocker).map(({ issue }) => issue.identifier);
+  relations.flatMap((relation) => (isBlocker(relation) ? [relation.issue.identifier] : []));
 
 export const openBlockerIdentifiers = (relations: ReadonlyArray<typeof RelationNode.Type>) =>
-  relations.filter(isOpenBlocker).map(({ issue }) => issue.identifier);
+  relations.flatMap((relation) => (isOpenBlocker(relation) ? [relation.issue.identifier] : []));
 
 export const continuationCursor = Effect.fn("linear.continuationCursor")(function* (
   pageInfo: typeof PageInfoNode.Type,
@@ -77,9 +77,14 @@ export const continuationCursor = Effect.fn("linear.continuationCursor")(functio
 });
 
 // Linear uses 0 for "No priority"; anything outside 1-4 resolves to the default.
-const linearPriorityNames: Record<number, string> = { 1: "urgent", 2: "high", 3: "medium", 4: "low" };
+const linearPriorityNames = new Map([
+  [1, "urgent"],
+  [2, "high"],
+  [3, "medium"],
+  [4, "low"],
+]);
 export const linearPriority = (value: number | undefined): Priority =>
-  resolvePriority(value === undefined ? null : linearPriorityNames[value]);
+  resolvePriority(value === undefined ? null : linearPriorityNames.get(value));
 
 export const toRawIssue = (issue: typeof IssueNode.Type, openBlockerIds: ReadonlyArray<string>) => ({
   id: issue.id,

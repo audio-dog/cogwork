@@ -19,7 +19,7 @@ const stackRefusals: Record<number, { readonly retryable: boolean; readonly reas
 
 const refusedStatuses = Object.keys(stackRefusals).map(Number);
 
-export const makeStackClient = ({ send }: GitHubTransport) => {
+export const make = ({ send }: GitHubTransport) => {
   const writeStack = Effect.fn("github.writeStack")(function* (
     repo: GitHubRepoRef,
     path: string,

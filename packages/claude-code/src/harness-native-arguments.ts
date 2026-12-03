@@ -3,22 +3,19 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 const mcpServerEntry = (server: ExternalHarnessRuntime.ExternalHarnessMcpServer) => {
+  const entry = { type: "http", url: server.endpoint };
   return [
     server.name,
-    {
-      type: "http",
-      url: server.endpoint,
-      ...(server.bearer === null
-        ? {}
-        : { headers: { Authorization: `Bearer \${${server.bearerEnvironmentName}}` } }),
-    },
+    server.bearer === null
+      ? entry
+      : { ...entry, headers: { Authorization: `Bearer \${${server.bearerEnvironmentName}}` } },
   ] as const;
 };
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
 // The adapter splits `claudeExecutable` on spaces, so an inline JSON argument must hold none.
-const inlineJson = (value: unknown) => Option.getOrThrow(encodeJson(value)).replaceAll(" ", "\\u0020");
+const inlineJson = (value: Schema.Json) => Option.getOrThrow(encodeJson(value)).replaceAll(" ", "\\u0020");
 
 const inlineMcpConfig = (servers: ReadonlyArray<ExternalHarnessRuntime.ExternalHarnessMcpServer>) => {
   if (servers.length === 0) return "";
@@ -34,10 +31,10 @@ const gateHosts = (servers: ReadonlyArray<ExternalHarnessRuntime.ExternalHarness
 ];
 
 const sandboxNetwork = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) => {
-  const allowedDomains = [...request.access.allowedDomains, ...gateHosts(request.mcp)];
+  const network = { allowedDomains: [...request.access.allowedDomains, ...gateHosts(request.mcp)] };
   return request.access.allowedDomains.length === 0
-    ? { allowedDomains }
-    : { allowedDomains, allowMachLookup: goTlsMachServices };
+    ? network
+    : { ...network, allowMachLookup: goTlsMachServices };
 };
 
 const nativeSettings = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) =>

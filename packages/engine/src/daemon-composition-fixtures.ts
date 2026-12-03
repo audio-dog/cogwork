@@ -1,4 +1,9 @@
-import { HarnessName, IssueTrackerType, SourceControlType } from "@cogwork/contracts";
+import {
+  HarnessName,
+  IssueTrackerType,
+  SourceControlType,
+  type StructuredOutputCompleteValue,
+} from "@cogwork/contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Context from "effect/Context";
@@ -40,7 +45,7 @@ const structuredOutput = {
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
-export const resultEvent = (object: unknown) =>
+export const resultEvent = (object: StructuredOutputCompleteValue["object"]) =>
   Effect.map(encodeJson(object).pipe(Effect.orDie), (raw) => ({
     type: "CUSTOM" as const,
     name: "structured-output.complete" as const,
@@ -165,7 +170,12 @@ const issueResponse = (labels: ReadonlyArray<string>) => ({
   created_at: "2026-11-01T12:00:00Z",
 });
 
-const jsonResponse = (body: unknown = {}, status = 200) => Response.json(body, { status });
+const decodeCommentPayload = Schema.decodeUnknownPromise(Schema.Struct({ body: Schema.String }));
+const decodeLabelsPayload = Schema.decodeUnknownPromise(
+  Schema.Struct({ labels: Schema.Array(Schema.String) }),
+);
+
+const jsonResponse = (body: Schema.Json = {}, status = 200) => Response.json(body, { status });
 
 function makeFixture() {
   return Effect.gen(function* () {
@@ -175,7 +185,7 @@ function makeFixture() {
     const checkoutPath = path.join(root, "repo");
     yield* fs.makeDirectory(checkoutPath);
     const labels = ["needs-triage"];
-    const comments: Array<Record<string, unknown>> = [];
+    const comments: Array<Schema.JsonObject> = [];
     const fetchStub = vi.fn<typeof globalThis.fetch>((input, init) => {
       const request = new Request(input, init);
       const url = new URL(request.url);
@@ -197,24 +207,28 @@ function makeFixture() {
         return Promise.resolve(jsonResponse(comments));
       }
       if (request.method === "POST" && url.pathname.endsWith("/issues/1/comments")) {
-        return request.json().then((unknown) => {
-          const payload = unknown as { readonly body: string };
-          comments.push({
-            id: 1,
-            body: payload.body,
-            created_at: "2026-11-01T12:01:00Z",
-            author_association: "MEMBER",
-            user: { login: "cogwork", type: "Bot" },
+        return request
+          .json()
+          .then(decodeCommentPayload)
+          .then((payload) => {
+            comments.push({
+              id: 1,
+              body: payload.body,
+              created_at: "2026-11-01T12:01:00Z",
+              author_association: "MEMBER",
+              user: { login: "cogwork", type: "Bot" },
+            });
+            return jsonResponse({}, 201);
           });
-          return jsonResponse({}, 201);
-        });
       }
       if (request.method === "POST" && url.pathname.endsWith("/issues/1/labels")) {
-        return request.json().then((unknown) => {
-          const payload = unknown as { readonly labels: ReadonlyArray<string> };
-          labels.push(...payload.labels);
-          return jsonResponse(payload.labels.map((name) => ({ name })));
-        });
+        return request
+          .json()
+          .then(decodeLabelsPayload)
+          .then((payload) => {
+            labels.push(...payload.labels);
+            return jsonResponse(payload.labels.map((name) => ({ name })));
+          });
       }
       if (request.method === "GET" && url.pathname.endsWith("/issues/1")) {
         return Promise.resolve(jsonResponse(issueResponse(labels)));

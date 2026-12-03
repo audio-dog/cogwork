@@ -1,5 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
@@ -10,10 +11,11 @@ import {
   type WorkflowDocument,
   WorkflowDocument as WorkflowDocumentSchema,
   WorkflowNodeId,
+  WorkflowWorkspaceSelection,
 } from "./workflow";
-import { MachineReadiness, WorkflowCatalog } from "./workflow-catalog";
+import { MachineReadiness, WorkflowAvailability, WorkflowCatalog } from "./workflow-catalog";
 import type { WorkflowDiagnosticCode } from "./workflow-diagnostic";
-import { applyWorkflowEdits } from "./workflow-edit";
+import { applyWorkflowEdits, WorkflowEdit } from "./workflow-edit";
 import {
   baseCatalog,
   baseDocument,
@@ -22,6 +24,7 @@ import {
   codesOf,
   documentWith,
   operation,
+  refusedCodesOf,
   replaceOperation,
   transition,
 } from "./workflow-fixtures";
@@ -86,9 +89,9 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
     code: "unknown-target",
     produce: () => {
       const result = applyWorkflowEdits(baseDocument, [
-        { _tag: "RemoveOperation", operation: WorkflowNodeId.make("missing") },
+        WorkflowEdit.cases.RemoveOperation.make({ operation: WorkflowNodeId.make("missing") }),
       ]);
-      return result._tag === "Refused" ? result.diagnostics.map(({ code }) => code) : [];
+      return refusedCodesOf(result);
     },
   },
   {
@@ -199,7 +202,8 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
   },
   {
     code: "no-workspace",
-    produce: () => codesOf(documentWith({ workspaces: { _tag: "Listed", workspaces: [] } })),
+    produce: () =>
+      codesOf(documentWith({ workspaces: WorkflowWorkspaceSelection.cases.Listed.make({ workspaces: [] }) })),
   },
   {
     code: "item-kind-mismatch",
@@ -243,7 +247,11 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
     code: "workspace-not-registered",
     produce: () =>
       readinessCodesOf(
-        documentWith({ workspaces: { _tag: "Listed", workspaces: [WorkspaceId.make("missing")] } }),
+        documentWith({
+          workspaces: WorkflowWorkspaceSelection.cases.Listed.make({
+            workspaces: [WorkspaceId.make("missing")],
+          }),
+        }),
       ),
   },
   {
@@ -410,7 +418,9 @@ describe("Workflow validator", () => {
   it("reports how many selected Workspaces bind a Trigger app", () => {
     const second = WorkspaceId.make("second");
     const document = documentWith({
-      workspaces: { _tag: "Listed", workspaces: [WorkspaceId.make("cogwork"), second] },
+      workspaces: WorkflowWorkspaceSelection.cases.Listed.make({
+        workspaces: [WorkspaceId.make("cogwork"), second],
+      }),
     });
     const readiness = adviseReadiness(
       document,
@@ -431,12 +441,25 @@ describe("Workflow validator", () => {
       connections: [{ system: "github", ready: false, reason: "Token expired" }],
     });
 
-    assert.strictEqual(availabilityOf(entry, baseMachine)._tag, "Available");
-    assert.strictEqual(availabilityOf(entry, machineWith({ connections: [] }))._tag, "ConnectionNeeded");
-    assert.deepStrictEqual(availabilityOf(entry, unavailable), {
-      _tag: "Unavailable",
-      reason: "Token expired",
+    const externalReason = "upstream refused\n";
+    const unavailableExternally = availabilityOf(entry, {
+      ...baseMachine,
+      connections: [{ system: "github", ready: false, reason: externalReason }],
     });
+
+    assert.deepStrictEqual(availabilityOf(entry, baseMachine), WorkflowAvailability.cases.Available.make({}));
+    assert.deepStrictEqual(
+      availabilityOf(entry, machineWith({ connections: [] })),
+      WorkflowAvailability.cases.ConnectionNeeded.make({}),
+    );
+    assert.deepStrictEqual(
+      availabilityOf(entry, unavailable),
+      WorkflowAvailability.cases.Unavailable.make({ reason: "Token expired" }),
+    );
+    assert.strictEqual(
+      Predicate.isTagged(unavailableExternally, "Unavailable") ? unavailableExternally.reason : null,
+      externalReason,
+    );
   });
 
   it("requires node ids to be unique across the document", () => {

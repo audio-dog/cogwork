@@ -35,6 +35,7 @@ import { memoryPersistence } from "@tanstack/ai-persistence";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { ContextAssembler } from "./context-assembler";
@@ -125,9 +126,9 @@ const afterInspection = <Value>(inspection: Promise<void>, stream: AsyncIterable
     const iterator = stream[Symbol.asyncIterator]();
     return {
       next: () => inspection.then(() => iterator.next()),
-      return: (value?: unknown): Promise<IteratorResult<Value>> =>
+      return: (): Promise<IteratorResult<Value>> =>
         inspection.then(() =>
-          iterator.return ? iterator.return(value) : Promise.resolve({ done: true, value: undefined }),
+          iterator.return ? iterator.return() : Promise.resolve({ done: true, value: undefined }),
         ),
     };
   },
@@ -310,7 +311,7 @@ export const descriptor = (
   projectOptions: (resolved) => {
     const effort = resolved.selection.options.effort;
     return {
-      effort: typeof effort === "string" ? effort : "high",
+      effort: Predicate.isString(effort) ? effort : "high",
       authentication: resolved.authentication.mode,
       sessionId: resolved.identity.resumeHandle,
     };

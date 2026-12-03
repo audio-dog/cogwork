@@ -106,6 +106,7 @@ describe("GitHub client", () => {
           state: "closed",
           createdAtMillis: Date.UTC(2026, 8, 9, 12),
           updatedAtMillis: Date.UTC(2026, 8, 9, 12),
+          authorLogin: undefined,
         },
       ]);
     }).pipe(withFetchClient(fetch));
@@ -345,7 +346,7 @@ describe("GitHub client", () => {
   ] as const)("lists %s from every page", ([, path, list]) => {
     const firstPage = Array.from({ length: 100 }, (_, index) => ({ login: `user-${index}` }));
     const fetch = vi.fn<typeof globalThis.fetch>((input) => {
-      const url = new URL(typeof input === "string" || input instanceof URL ? String(input) : input.url);
+      const url = new URL(input instanceof Request ? input.url : String(input));
       if (!url.pathname.endsWith(path)) return Promise.resolve(jsonResponse([], 404));
       return Promise.resolve(
         jsonResponse(url.searchParams.get("page") === "1" ? firstPage : [{ login: "user-100" }]),
@@ -366,7 +367,7 @@ describe("GitHub client", () => {
       color: "ededed",
     }));
     const fetch = vi.fn<typeof globalThis.fetch>((input) => {
-      const url = typeof input === "string" || input instanceof URL ? String(input) : input.url;
+      const url = input instanceof Request ? input.url : String(input);
       const page = new URL(url).searchParams.get("page");
       return Promise.resolve(jsonResponse(page === "1" ? firstPage : [{ name: "needs-triage" }]));
     });

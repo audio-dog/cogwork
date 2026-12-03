@@ -34,7 +34,7 @@ import {
   type RelationNode,
   type RelationPaginationState,
 } from "./client-schemas";
-import type { LinearTeamRef, LinearTransport } from "./client-transport";
+import type { GraphQlVariables, LinearTeamRef, LinearTransport } from "./client-transport";
 
 export interface CoordinationScope {
   readonly actorUserId: string;
@@ -46,7 +46,7 @@ const updatedSince = (millis: number) => ({
   updatedAt: { gte: DateTime.formatIso(DateTime.makeUnsafe(millis)) },
 });
 
-export const makeIssueReads = ({ rawData }: LinearTransport) => {
+export const make = ({ rawData }: LinearTransport) => {
   const loadRelationPage = Effect.fn("linear.loadRelationPage")(function* (
     ref: LinearTeamRef,
     issueId: string,
@@ -112,11 +112,7 @@ export const makeIssueReads = ({ rawData }: LinearTransport) => {
   const openBlockersOf = (ref: LinearTeamRef, issue: typeof IssueNode.Type) =>
     Effect.map(blockerRelationsOf(ref, issue), openBlockerIdentifiers);
 
-  const loadTeam = <A>(
-    ref: LinearTeamRef,
-    query: TeamQuery<A>,
-    extraVariables: Record<string, unknown> = {},
-  ) =>
+  const loadTeam = <A>(ref: LinearTeamRef, query: TeamQuery<A>, extraVariables: GraphQlVariables = {}) =>
     Effect.gen(function* () {
       const route = teamIdPattern.test(ref.team) ? query.byId : query.byKey;
       const data = yield* rawData(ref, route.document, {
@@ -150,7 +146,7 @@ export const makeIssueReads = ({ rawData }: LinearTransport) => {
 
   const readIssuePage = Effect.fn("linear.readIssuePage")(function* (
     ref: LinearTeamRef,
-    filter: Record<string, unknown>,
+    filter: GraphQlVariables,
     after: string | null,
   ) {
     const team = yield* loadTeam(ref, teamIssuesQuery, { filter, after });
@@ -167,7 +163,7 @@ export const makeIssueReads = ({ rawData }: LinearTransport) => {
     return { issues, after: Option.getOrNull(next) };
   });
 
-  const readAllIssues = (ref: LinearTeamRef, filter: Record<string, unknown>) =>
+  const readAllIssues = (ref: LinearTeamRef, filter: GraphQlVariables) =>
     Stream.paginate(null, (after: string | null) =>
       Effect.map(
         readIssuePage(ref, filter, after),
@@ -225,10 +221,10 @@ export const makeIssueReads = ({ rawData }: LinearTransport) => {
   const observeMatching = Effect.fn("linear.observeMatching")(function* (
     ref: LinearTeamRef,
     coordination: CoordinationScope | null,
-    filter: Record<string, unknown>,
+    filter: GraphQlVariables,
   ) {
     const query = coordination ? coordinatedTeamIssuesQuery : teamIssuesQuery;
-    const scopeVariables = coordination
+    const scopeVariables: GraphQlVariables = coordination
       ? {
           bot: coordination.actorUserId,
           ledger: coordination.ledgerMarker,

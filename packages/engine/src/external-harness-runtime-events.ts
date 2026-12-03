@@ -1,6 +1,7 @@
 import { AgUiEvent, agUiIsFileDiffEvent, agUiIsSubagentEvent, FILE_DIFF_EVENT } from "@cogwork/contracts";
 import { DEFAULT_WORKSPACE_ROOT } from "@tanstack/ai-sandbox";
 import * as Effect from "effect/Effect";
+import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import type {
@@ -29,18 +30,19 @@ const relativeToRoot = (path: string, root: string) => {
   return normalizedPath.startsWith(prefix) ? normalizedPath.slice(prefix.length) : path;
 };
 
-const normalizeFileDiffValue = (value: unknown, checkoutPath: string) => {
-  if (typeof value !== "object" || value === null || !("path" in value)) return value;
-  if (typeof value.path !== "string") return value;
-  const workspacePath = relativeToRoot(value.path, DEFAULT_WORKSPACE_ROOT);
-  return { ...value, path: relativeToRoot(workspacePath, checkoutPath) };
-};
+const isFilePathValue = Schema.is(Schema.Struct({ path: Schema.String }));
 
 export const normalizeFileEvent = (event: AgUiEvent, checkoutPath: string) => {
   if (!AgUiEvent.guards.CUSTOM(event)) return event;
   const name = event.name === "file.changed" ? FILE_DIFF_EVENT : event.name;
   if (name !== FILE_DIFF_EVENT) return event;
-  const normalized = { ...event, name, value: normalizeFileDiffValue(event.value, checkoutPath) };
+  const value = isFilePathValue(event.value)
+    ? {
+        ...event.value,
+        path: relativeToRoot(relativeToRoot(event.value.path, DEFAULT_WORKSPACE_ROOT), checkoutPath),
+      }
+    : event.value;
+  const normalized = { ...event, name, value };
   if (!agUiIsFileDiffEvent(normalized)) return event;
   // A native whole-worktree diff is unbounded at the source. The owned diff feed
   // holds the same client contract to one bound, so hold this path to it too

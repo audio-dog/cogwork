@@ -2,6 +2,7 @@
 
 import { WorkflowId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import { RouterContextProvider } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
@@ -9,7 +10,6 @@ import { afterEach, vi } from "vitest";
 
 import { WorkflowEditor } from "../components/workflow-editor";
 import { WorkflowsList } from "../components/workflows-list";
-import { navigate } from "../testing/router-links";
 import { settle } from "../testing/settle";
 import { openTestWorkingCopies } from "../testing/working-copies";
 import { importReviewMark } from "./workflow-import-review";
@@ -20,6 +20,7 @@ import {
   disposers,
   everyRecord,
   everyDocument,
+  memoryRouter,
   mountEditor,
   record,
   sessionClient,
@@ -33,21 +34,18 @@ import { exportWorkflow, importWorkflow } from "./workflow-transfer";
 import { WorkingCopiesProvider } from "./working-copy-provider";
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
-vi.mock("@tanstack/react-router", (importOriginal) =>
-  Promise.all([
-    import("../testing/router-links"),
-    importOriginal<typeof import("@tanstack/react-router")>(),
-  ]).then(([{ withRouterLinks }, original]) => withRouterLinks(original)),
-);
-
 afterEach(unmountEditors);
 
 const render = (tree: ReactNode) =>
   Effect.sync(() => {
     const container = document.createElement("div");
     document.body.append(container);
-    return { container, root: createRoot(container) };
-  }).pipe(Effect.tap(({ root }) => settle(() => root.render(tree))));
+    return { container, root: createRoot(container), router: memoryRouter() };
+  }).pipe(
+    Effect.tap(({ root, router }) =>
+      settle(() => root.render(<RouterContextProvider router={router}>{tree}</RouterContextProvider>)),
+    ),
+  );
 
 describe("WorkflowEditor", () => {
   it.effect("keeps the list on/off control disabled until the Workflow is published", () =>
@@ -55,7 +53,7 @@ describe("WorkflowEditor", () => {
       const switchEnabled = vi.fn<WorkflowClient["switchEnabled"]>(() => Promise.resolve(record));
       const copies = yield* Effect.promise(() => openTestWorkingCopies([record]));
       disposers.push(copies.dispose);
-      const { container, root } = yield* render(
+      const { container, root, router } = yield* render(
         <WorkflowProvider
           value={workflowProviderValue(sessionState([record]), { ...sessionClient, switchEnabled })}
         >
@@ -65,7 +63,6 @@ describe("WorkflowEditor", () => {
           <WorkflowsList />
         </WorkflowProvider>,
       );
-      navigate.mockClear();
 
       const card = [...container.querySelectorAll<HTMLElement>("[data-slot=card]")].find((element) =>
         element.textContent?.includes("Local name"),
@@ -88,12 +85,10 @@ describe("WorkflowEditor", () => {
         exportWorkflow.click();
       });
       assert.strictEqual(switchEnabled.mock.calls.length, 0);
-      assert.strictEqual(navigate.mock.calls.length, 0);
+      assert.strictEqual(router.history.location.pathname, "/");
 
       yield* settle(() => opener.dispatchEvent(new MouseEvent("click", { bubbles: true })));
-      assert.deepInclude(navigate.mock.calls, [
-        { to: "/workflows/$workflowId", params: { workflowId: record.id } },
-      ]);
+      yield* until(() => assert.strictEqual(router.history.location.pathname, `/workflows/${record.id}`));
       yield* settle(() => root.unmount());
     }),
   );
@@ -130,12 +125,11 @@ describe("WorkflowEditor", () => {
     Effect.gen(function* () {
       const imported = { ...record, id: WorkflowId.make("workflow-imported") };
       const create = vi.fn<WorkflowClient["create"]>(() => Promise.resolve(imported));
-      const { container, root } = yield* render(
+      const { container, root, router } = yield* render(
         <WorkflowProvider value={workflowProviderValue(sessionState([record]), { ...sessionClient, create })}>
           <WorkflowsList />
         </WorkflowProvider>,
       );
-      navigate.mockClear();
       const view = container.firstElementChild;
       if (!(view instanceof HTMLElement)) throw new Error("Workflow list did not render");
       const transfer = new DataTransfer();
@@ -158,9 +152,9 @@ describe("WorkflowEditor", () => {
       );
 
       assert.deepInclude(create.mock.calls, [workflowDocument]);
-      assert.deepInclude(navigate.mock.calls, [
-        { to: "/workflows/$workflowId/review", params: { workflowId: imported.id } },
-      ]);
+      yield* until(() =>
+        assert.strictEqual(router.history.location.pathname, `/workflows/${imported.id}/review`),
+      );
       yield* settle(() => root.unmount());
     }),
   );

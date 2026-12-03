@@ -1,16 +1,16 @@
 import { assert, describe, it } from "@effect/vitest";
-import { Effect, Fiber, Logger } from "effect";
+import { Effect, Fiber, Logger, Option, Schema } from "effect";
+import { flow } from "effect/Function";
 
 import { EngineSupervisor } from "./engine-supervisor";
 import { collectStatuses, FakeChild, options, supervisorTestLayer } from "./engine-supervisor-fixtures";
 
-const engineOutputLine = (entry: unknown) => {
-  if (!Array.isArray(entry) || entry[0] !== "Engine output") return [];
-  const fields: unknown = entry[1];
-  if (!fields || typeof fields !== "object" || !("line" in fields)) return [];
-  if (typeof fields.line !== "string") return [];
-  return [fields.line];
-};
+const engineOutputLine = flow(
+  Schema.decodeUnknownOption(
+    Schema.Tuple([Schema.Literal("Engine output"), Schema.Struct({ line: Schema.String })]),
+  ),
+  Option.match({ onNone: () => [], onSome: ([, { line }]) => [line] }),
+);
 
 const logsCompleteStdoutLines = () => {
   const child = new FakeChild();
@@ -51,7 +51,7 @@ const boundsStdoutLines = () => {
     child.stdout.write(`${output}\n`);
     yield* Effect.yieldNow;
 
-    const lines = entries.flatMap(engineOutputLine);
+    const lines = entries.flatMap((entry) => engineOutputLine(entry));
     assert.lengthOf(lines, 2);
     assert.isTrue(lines.every((line) => line.length <= 16_384));
     assert.strictEqual(lines.join(""), output);

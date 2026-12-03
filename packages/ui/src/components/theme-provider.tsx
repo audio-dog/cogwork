@@ -25,7 +25,7 @@ function isTheme(value: string | null): value is Theme {
     return false;
   }
 
-  return THEME_VALUES.includes(value as Theme);
+  return THEME_VALUES.some((theme) => theme === value);
 }
 
 function getSystemTheme(): ResolvedTheme {

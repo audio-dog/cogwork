@@ -12,7 +12,7 @@ import { createContext, type ReactNode, use, useState } from "react";
 
 import { type Answers, answersKey, outcomeEdits, transitionAt } from "../features/workflow-edits";
 import { useWorkingCopy } from "../features/working-copy-provider";
-import { type CatalogChoice, type HandOffTarget } from "./workflow-catalog-menu";
+import { CatalogChoice, type HandOffTarget } from "./workflow-catalog-menu";
 
 export interface OperationOutcomesValue {
   readonly state: { readonly operation: WorkflowOperation };
@@ -62,21 +62,17 @@ export function Provider({
   const [justPicked, setJustPicked] = useState<string | null>(null);
   const workingCopy = useWorkingCopy();
   const { operation } = value.state;
-  const pick = (when: Answers, choice: CatalogChoice) => {
-    if (choice._tag === "HandOff") {
-      workingCopy.actions.edit(outcomeEdits.handOff(operation, when, choice.operation));
-      return;
-    }
-    workingCopy.actions.edit(
-      outcomeEdits.addAction(
-        operation,
-        when,
-        { entry: choice.entry.key, parameters: choice.parameters },
-        value.meta.entries,
-      ),
-    );
-    setJustPicked(choice.entry.agentInputs.length > 0 ? pickKey(when, choice.entry.key) : null);
-  };
+  const pick = (when: Answers, choice: CatalogChoice) =>
+    CatalogChoice.$match(choice, {
+      HandOff: (handOff) =>
+        workingCopy.actions.edit(outcomeEdits.handOff(operation, when, handOff.operation)),
+      Entry: ({ entry, parameters }) => {
+        workingCopy.actions.edit(
+          outcomeEdits.addAction(operation, when, { entry: entry.key, parameters }, value.meta.entries),
+        );
+        setJustPicked(entry.agentInputs.length > 0 ? pickKey(when, entry.key) : null);
+      },
+    });
   return (
     <OperationOutcomesContext value={{ ...value, state: { ...value.state, justPicked }, actions: { pick } }}>
       {children}

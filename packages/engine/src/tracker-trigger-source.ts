@@ -6,16 +6,12 @@ import {
   WorkflowAvailability,
   WorkflowCatalogKey,
   type WorkItemId,
-  type WorkItemKey,
   WorkItemRef,
   type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
-import * as Equal from "effect/Equal";
-import * as Ref from "effect/Ref";
-import * as Stream from "effect/Stream";
 
 import {
   emptyTriggerRead,
@@ -44,6 +40,7 @@ import {
   sourceFailure,
   triggerEntry,
   workspaceOptionReader,
+  type WorkspaceConditions,
   workspaceSubscriptions,
 } from "./provider-trigger-source";
 import {
@@ -119,33 +116,6 @@ interface WorkspacePollState {
 
 const emptyPollState: WorkspacePollState = { targets: new Map(), kept: new Map() };
 
-type ReportedStates = ReadonlyMap<WorkItemKey, ConditionState>;
-
-interface WorkspaceConditions {
-  readonly workspace: WorkspaceId;
-  readonly states: ReadonlyArray<ConditionState>;
-  readonly unread: ReadonlySet<WorkItemKey> | "every item";
-}
-
-const changedStates = (reported: ReportedStates, read: WorkspaceConditions) => {
-  const current = new Map(read.states.map((state) => [keyOf(state.key), state] as const));
-  const readAndEnded = (item: WorkItemKey, state: ConditionState) =>
-    state.workspace === read.workspace &&
-    !current.has(item) &&
-    read.unread !== "every item" &&
-    !read.unread.has(item);
-  const ended = [...reported].flatMap(([item, state]) =>
-    readAndEnded(item, state) ? [[item, { ...state, conditions: [] }] as const] : [],
-  );
-  return [...current, ...ended].filter(([item, state]) => !Equal.equals(reported.get(item), state));
-};
-
-const reportedAfter = (
-  reported: ReportedStates,
-  changed: ReadonlyArray<readonly [WorkItemKey, ConditionState]>,
-): ReportedStates =>
-  new Map([...new Map([...reported, ...changed])].filter(([, state]) => state.conditions.length > 0));
-
 const unchangedReads = (kept: ItemReads | undefined, item: ListedTrackerItem) =>
   kept?.changedAtMillis === item.changedAtMillis ? kept : undefined;
 
@@ -182,7 +152,7 @@ export const trackerTriggerSourceOf = (
   const issueFilters = [issueNotBlockedFilter(system)];
   const entries = trackerTriggerEntries(system);
   const conditionEntries = conditionEntryKeys(entries);
-  const pollingStream = providerPollingStream<WorkspacePollState, ConditionState | TriggerEvent>(system);
+  const pollingStream = providerPollingStream<WorkspacePollState>(system);
 
   const originCause = (workspace: WorkspaceId, id: WorkItemId) =>
     (artifacts?.origin(workspace, id) ?? Effect.succeed(null)).pipe(
@@ -383,7 +353,6 @@ export const trackerTriggerSourceOf = (
     subscriptions: ReadonlyArray<TriggerSubscription>,
     checkpoint: ProviderPollCheckpoint<WorkspacePollState>,
     reportHealth: TriggerHealthReport | undefined,
-    reported: Ref.Ref<ReportedStates>,
   ) {
     const now = yield* Clock.currentTimeMillis;
     const state = yield* registry;
@@ -401,11 +370,9 @@ export const trackerTriggerSourceOf = (
     );
     const failures = [...new Set(reads.flatMap(({ failures }) => failures))];
     yield* reportHealth?.(healthMessageOf(failures)) ?? Effect.void;
-    const previous = yield* Ref.get(reported);
-    const changed = reads.flatMap(({ conditions }) => changedStates(previous, conditions));
-    yield* Ref.set(reported, reportedAfter(previous, changed));
     return {
-      events: [...changed.map(([, state]) => state), ...reads.flatMap(({ events }) => events)],
+      events: reads.flatMap(({ events }) => events),
+      conditions: reads.map(({ conditions }) => conditions),
       cursors: new Map([
         ...checkpoint.cursors,
         ...reads.map(({ workspace, state }) => [workspace, state] as const),
@@ -437,11 +404,7 @@ export const trackerTriggerSourceOf = (
       { system, readers: { label: workspaceOptionReader(system, registry, issueTracker.listLabels) } },
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
-      Stream.unwrap(
-        Effect.map(Ref.make<ReportedStates>(new Map()), (reported) =>
-          pollingStream((checkpoint) => read(subscriptions, checkpoint, reportHealth, reported)),
-        ),
-      ),
+      pollingStream((checkpoint) => read(subscriptions, checkpoint, reportHealth)),
     recheck,
   };
 };

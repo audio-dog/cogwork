@@ -1,5 +1,6 @@
 import { IssueTrackerError, WorkItemRef } from "@cogwork/contracts";
 import { assert, describe, it, type Mock, vi } from "@effect/vitest";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
@@ -8,10 +9,12 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import type { TriggerEvent } from "../trigger-source";
+import { triggerEventsOf } from "../tracker-trigger-source-fixtures";
+import type { ConditionState, TriggerEvent } from "../trigger-source";
 import { GitHubClient, type GitHubClientService } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {
+  conditionsOf,
   pullClientLayer,
   pullDetail,
   reviewTrigger,
@@ -29,22 +32,21 @@ describe("GitHub Trigger sources", () => {
     Effect.gen(function* () {
       const client = yield* GitHubClient;
       const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
-      const events = yield* source
+      const reports = yield* source
         .observe([
           subscription("github.pull-request-checks-failed", "checks"),
           subscription("github.pull-request-conflicts-with-base", "conflicts"),
         ])
-        .pipe(Stream.take(2), Stream.runCollect);
+        .pipe(Stream.take(1), Stream.runCollect);
 
-      assert.deepStrictEqual(
-        [...events].map(({ revision, atMillis }) => [revision, atMillis]),
+      assert.deepStrictEqual(conditionsOf(reports), [
         [
           ["checks:head-sha:test:failure", 3_000],
           ["conflict:head-sha:base-sha", 3_000],
         ],
-      );
+      ]);
       assert.deepStrictEqual(
-        events[0]?.key,
+        reports[0]?.key,
         WorkItemRef.cases.PullRequest.make({
           workspace: workspaceId,
           number: 10,
@@ -124,7 +126,7 @@ describe("GitHub Trigger sources", () => {
     ),
   );
 
-  it.effect("keeps a checks-failed event when the changed files read fails", () =>
+  it.effect("keeps a checks-failed condition when the changed files read fails", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
       const observed = yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }))
@@ -137,10 +139,10 @@ describe("GitHub Trigger sources", () => {
         );
       yield* Effect.yieldNow;
       yield* TestClock.adjust("1 second");
-      const events = Option.getOrElse(yield* Fiber.join(observed), () => []);
+      const reports = Option.getOrElse(yield* Fiber.join(observed), () => []);
 
-      assert.strictEqual(events[0]?.revision, "checks:head-sha:test:failure");
-      assert.include(events[0]?.workContext?.body ?? "", "## Changed files\nunavailable");
+      assert.deepStrictEqual(conditionsOf(reports), [[["checks:head-sha:test:failure", 3_000]]]);
+      assert.include(reports[0]?.workContext?.body ?? "", "## Changed files\nunavailable");
     }).pipe(
       Effect.provide(
         Layer.mock(GitHubClient, {
@@ -252,8 +254,11 @@ describe("GitHub Trigger sources", () => {
             Ref.update(health, (messages) => [...messages, message]),
           )
           .pipe(
-            Stream.runForEach(({ key, revision }) =>
-              Ref.update(emitted, (events) => [...events, [key, revision] as const]),
+            Stream.runForEach((report) =>
+              Ref.update(emitted, (events) => [
+                ...events,
+                ...triggerEventsOf([report]).map(({ key, revision }) => [key, revision] as const),
+              ]),
             ),
             Effect.forkChild({ startImmediately: true }),
           );
@@ -323,8 +328,9 @@ describe("GitHub Trigger sources", () => {
       yield* TestClock.adjust("61 seconds");
       const result = yield* Fiber.join(observed);
 
-      assert.isTrue(Option.isSome(result));
-      assert.strictEqual(Option.getOrThrow(result)[0]?.revision, "checks:head-sha:test:failure");
+      assert.deepStrictEqual(conditionsOf(Option.getOrElse(result, () => [])), [
+        [["checks:head-sha:test:failure", 3_000]],
+      ]);
       assert.strictEqual(
         checksFailingFromSecondPoll.mock.calls.filter(([, sha]) => sha === "head-sha").length,
         2,
@@ -354,27 +360,21 @@ describe("GitHub Trigger sources", () => {
     ),
   );
 
-  it.effect("carries the pull request's ownership on condition and occurrence events", () =>
+  it.effect("carries the pull request's ownership on its Condition state and occurrence events", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
       const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
-      const events = yield* source
+      const reports = yield* source
         .observe([
           subscription("github.pull-request-checks-failed", "checks"),
-          subscription("github.pull-request-conflicts-with-base", "conflicts"),
           subscription("github.new-review-comment-from-person", "review"),
         ])
-        .pipe(Stream.take(3), Stream.runCollect);
+        .pipe(Stream.take(2), Stream.runCollect);
 
       const ownership = { author: "maintainer", headRef: "7-work", closingIssueNumbers: [7] };
-      assert.deepStrictEqual([...events].map(({ entry }) => entry).toSorted(), [
-        "github.new-review-comment-from-person",
-        "github.pull-request-checks-failed",
-        "github.pull-request-conflicts-with-base",
-      ]);
       assert.deepStrictEqual(
-        [...events].map(({ pullRequest }) => pullRequest),
-        [ownership, ownership, ownership],
+        [...reports].map(({ pullRequest }) => pullRequest),
+        [ownership, ownership],
       );
     }).pipe(Effect.provide(pullClientLayer())),
   );
@@ -383,9 +383,11 @@ describe("GitHub Trigger sources", () => {
     Effect.gen(function* () {
       const client = yield* GitHubClient;
       const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
-      const events = yield* source
-        .observe([subscription("github.new-review-comment-from-person", "review")])
-        .pipe(Stream.take(1), Stream.runCollect);
+      const events = triggerEventsOf(
+        yield* source
+          .observe([subscription("github.new-review-comment-from-person", "review")])
+          .pipe(Stream.take(1), Stream.runCollect),
+      );
 
       assert.strictEqual(events[0]?.revision, "review-88");
       assert.strictEqual(events[0]?.workContext?.comments[0]?.body, "Review body");
@@ -394,5 +396,70 @@ describe("GitHub Trigger sources", () => {
         trigger: reviewTrigger,
       });
     }).pipe(Effect.provide(pullClientLayer())),
+  );
+  const commentsLayer = (count: number) =>
+    pullClientLayer({
+      listTriggerComments: () =>
+        Effect.succeed(
+          Array.from({ length: count }, (_, index) => ({
+            id: index + 1,
+            authorLogin: "maintainer",
+            authorAssociation: "MEMBER",
+            body: `comment ${index + 1}`,
+            createdAtMillis: 2_000 + index,
+          })),
+        ),
+      listReviews: () => Effect.succeed([]),
+    });
+
+  const revisionsOf = (reports: Iterable<ConditionState | TriggerEvent>) =>
+    triggerEventsOf(reports).map(({ revision }) => revision);
+
+  it.effect("emits every occurrence of one poll before the next poll interval", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const observed = yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }))
+        .observe([subscription("github.new-review-comment-from-person", "review")])
+        .pipe(
+          Stream.take(120),
+          Stream.runCollect,
+          Effect.timeoutOption("1 second"),
+          Effect.forkChild({ startImmediately: true }),
+        );
+      yield* Effect.yieldNow;
+      yield* TestClock.adjust("1 second");
+
+      assert.lengthOf(
+        Option.getOrElse(yield* Fiber.join(observed), () => []),
+        120,
+      );
+    }).pipe(Effect.provide(commentsLayer(120))),
+  );
+
+  it.effect("emits again after an interrupt only the occurrences that observation had not admitted", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
+      const subscriptions = [subscription("github.new-review-comment-from-person", "review")];
+      const admitted = yield* Ref.make<ReadonlyArray<string>>([]);
+      const admitting = yield* Deferred.make<void>();
+      const neverAdmitted = yield* Deferred.make<void>();
+      const admit = (report: ConditionState | TriggerEvent) =>
+        revisionsOf([report])[0] === "issue-2"
+          ? Effect.andThen(Deferred.succeed(admitting, undefined), Deferred.await(neverAdmitted))
+          : Ref.update(admitted, (current) => [...current, ...revisionsOf([report])]);
+      const interrupted = yield* source
+        .observe(subscriptions)
+        .pipe(Stream.runForEach(admit), Effect.forkChild({ startImmediately: true }));
+      yield* Deferred.await(admitting);
+      yield* Fiber.interrupt(interrupted);
+
+      const resumed = yield* source.observe(subscriptions).pipe(Stream.take(2), Stream.runCollect);
+
+      assert.deepStrictEqual(
+        [...(yield* Ref.get(admitted)), ...revisionsOf(resumed)],
+        ["issue-1", "issue-2", "issue-3"],
+      );
+    }).pipe(Effect.provide(commentsLayer(3))),
   );
 });

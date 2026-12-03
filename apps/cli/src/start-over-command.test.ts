@@ -3,7 +3,7 @@ import {
   keyOf,
   type StartOverPreview,
   WorkItemId,
-  type WorkItemRef,
+  WorkItemRef,
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
@@ -13,11 +13,10 @@ import { TestConsole } from "effect/testing";
 
 import { startOver } from "./start-over-command";
 
-const issue: WorkItemRef = {
-  _tag: "Issue",
+const issue = WorkItemRef.cases.Issue.make({
   workspace: WorkspaceId.make("cogwork"),
   id: WorkItemId.make("#1048"),
-};
+});
 
 const noWorktree: StartOverPreview = { runs: 3, branch: null, unpushedCommits: 0, pullRequest: null };
 

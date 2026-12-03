@@ -9,7 +9,7 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { isTriggerEvent, triggerEventsOf } from "../tracker-trigger-source-fixtures";
+import { isTriggerEvent } from "../tracker-trigger-source-fixtures";
 import type { TriggerEvent } from "../trigger-source";
 import { GitHubClient, type GitHubClientService, type RawIssue } from "./client";
 import {
@@ -26,36 +26,6 @@ import {
 const issueWith = (number: number, changes: Partial<RawIssue>) => Object.assign(issue(number), changes);
 
 describe("GitHub Trigger sources", () => {
-  it.effect("holds item 51 for the next poll", () =>
-    Effect.gen(function* () {
-      const client = yield* GitHubClient;
-      const source = githubTrackerInstance(client, Effect.succeed({ ...registryState }));
-      const collected = yield* source
-        .observe([subscription("github.issue-has-label", "label", [{ id: "label", value: "needs-triage" }])])
-        .pipe(Stream.take(51), Stream.runCollect, Effect.forkChild({ startImmediately: true }));
-      yield* Effect.yieldNow;
-
-      assert.isUndefined(collected.pollUnsafe());
-
-      yield* TestClock.adjust("60 seconds");
-      const events = yield* Fiber.join(collected);
-      assert.lengthOf(events, 51);
-      assert.strictEqual(triggerEventsOf(events).at(-1)?.revision, "label:needs-triage:51");
-    }).pipe(
-      Effect.provide(
-        Layer.mock(GitHubClient, {
-          ...issueReads,
-          listIssues: () => Effect.succeed(Array.from({ length: 51 }, (_, index) => issue(index + 1))),
-          listIssueEvents: (_target, number) =>
-            Effect.succeed([
-              { id: number, event: "labeled", labelName: "needs-triage", createdAtMillis: number },
-            ]),
-          listTriggerComments: () => Effect.succeed([]),
-        }),
-      ),
-    ),
-  );
-
   const firstEvent = Deferred.makeUnsafe<void>();
   const secondRead = Deferred.makeUnsafe<void>();
   const longPollIssues: Mock<GitHubClientService["listIssues"]> = vi.fn<GitHubClientService["listIssues"]>(

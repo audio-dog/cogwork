@@ -1,6 +1,13 @@
 import { HarnessName, WorkspaceId } from "./base-schemas";
-import { NeedIdentity, WorkflowCatalogKey, WorkflowDocument, WorkflowNodeId } from "./workflow";
+import {
+  NeedIdentity,
+  WorkflowCatalogKey,
+  WorkflowDocument,
+  WorkflowNodeId,
+  WorkflowWorkspaceSelection,
+} from "./workflow";
 import { MachineReadiness, WorkflowCatalog } from "./workflow-catalog";
+import { Decoded } from "./workflow-diagnostic";
 import { validateWorkflow } from "./workflow-validation";
 
 const codex = HarnessName.make("codex");
@@ -11,7 +18,7 @@ const decisionId = WorkflowNodeId.make("decision");
 
 export const baseDocument = WorkflowDocument.make({
   name: "Issue helper",
-  workspaces: { _tag: "Every" },
+  workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
   triggers: [
     {
       id: WorkflowNodeId.make("issue-opened"),
@@ -121,3 +128,9 @@ export const replaceOperation = (change: Partial<(typeof baseDocument.operations
 
 export const codesOf = (document = baseDocument, catalog = baseCatalog) =>
   validateWorkflow(document, catalog).map(({ code }) => code);
+
+export const refusedCodesOf = <A>(result: Decoded<A>) =>
+  Decoded.$match(result, {
+    Ok: () => [],
+    Refused: ({ diagnostics }) => diagnostics.map(({ code }) => code),
+  });

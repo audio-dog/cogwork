@@ -32,6 +32,7 @@ import {
 import { Skeleton } from "@cogwork/ui/components/skeleton";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import type * as Cause from "effect/Cause";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { ReactNode } from "react";
 
 import { githubPriorityFieldsAtom, issueTrackerPeopleAtom, linearTeamsAtom } from "../daemon/atoms";
@@ -115,8 +116,8 @@ function LivePriorityFieldSelect({
   const atom = githubPriorityFieldsAtom(workspace, connection);
   const result = useAtomValue(atom);
   const refresh = useAtomRefresh(atom);
-  if (result._tag === "Success") return <PriorityFieldSelect fields={result.value} />;
-  if (result._tag !== "Failure") return <Skeleton className="h-9 w-80" />;
+  if (AsyncResult.isSuccess(result)) return <PriorityFieldSelect fields={result.value} />;
+  if (!AsyncResult.isFailure(result)) return <Skeleton className="h-9 w-80" />;
   return (
     <FieldGroup className="w-auto gap-2">
       <PriorityFieldSelect fields={[]} />
@@ -179,8 +180,9 @@ function LiveLinearTeamsSelect({
   const atom = linearTeamsAtom(workspace, connection);
   const result = useAtomValue(atom);
   const refresh = useAtomRefresh(atom);
-  if (result._tag === "Success") return <LinearTeamsSelect items={teamItems(result.value, draft.teams)} />;
-  if (result._tag !== "Failure") return <Skeleton className="h-9 w-80" />;
+  if (AsyncResult.isSuccess(result))
+    return <LinearTeamsSelect items={teamItems(result.value, draft.teams)} />;
+  if (!AsyncResult.isFailure(result)) return <Skeleton className="h-9 w-80" />;
   return (
     <FieldGroup className="w-auto gap-2">
       <LinearTeamsSelect items={unloadedItems(draft.teams)} />
@@ -221,9 +223,9 @@ interface ChipChoice {
 
 const withUnknownChoices = (choices: readonly ChipChoice[], selected: readonly string[]) => {
   const listed = new Set(choices.map(({ value }) => value));
-  const unknown = selected
-    .filter((value) => !listed.has(value))
-    .map((value) => ({ value, label: `Unknown: ${value}` }));
+  const unknown = selected.flatMap((value) =>
+    listed.has(value) ? [] : [{ value, label: `Unknown: ${value}` }],
+  );
   return [...unknown, ...choices];
 };
 
@@ -323,10 +325,10 @@ function LiveAssigneeAllowlistSelect({
   const atom = issueTrackerPeopleAtom(workspace, connection);
   const result = useAtomValue(atom);
   const refresh = useAtomRefresh(atom);
-  if (result._tag === "Success") {
+  if (AsyncResult.isSuccess(result)) {
     return <AssigneeAllowlistSelect items={assigneeItems(result.value, draft.assigneeAllowlist)} />;
   }
-  if (result._tag !== "Failure") return <Skeleton className="h-9 w-80" />;
+  if (!AsyncResult.isFailure(result)) return <Skeleton className="h-9 w-80" />;
   return (
     <FieldGroup className="w-auto gap-2">
       <AssigneeAllowlistSelect items={unloadedItems(draft.assigneeAllowlist)} />

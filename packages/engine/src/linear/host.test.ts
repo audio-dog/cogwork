@@ -104,7 +104,7 @@ const decodeFilterRequest = Schema.decodeUnknownOption(
 
 const recordSentFilters = () => {
   const filters: Array<unknown> = [];
-  const recordFilter = (_input: unknown, init?: RequestInit) => {
+  const recordFilter = (_input: RequestInfo | URL, init?: RequestInit) => {
     filters.push(Option.getOrThrow(decodeFilterRequest(init?.body)).variables.filter);
     return Promise.resolve(Response.json(emptyIssuePage));
   };
@@ -368,9 +368,9 @@ const fakeLinear = (issues: ReadonlyArray<StoredIssue>) => {
       ),
     blockersChangedSince: (_ref, sinceMillis) =>
       readAll(() =>
-        [...store.values()]
-          .filter(({ identifier, updatedAtMillis }) => updatedAtMillis >= sinceMillis && blocking(identifier))
-          .map(({ identifier }) => identifier),
+        [...store.values()].flatMap(({ identifier, updatedAtMillis }) =>
+          updatedAtMillis >= sinceMillis && blocking(identifier) ? [identifier] : [],
+        ),
       ),
   });
   const change = (identifier: string, patch: Partial<StoredIssue>) =>

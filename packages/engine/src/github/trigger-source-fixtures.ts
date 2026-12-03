@@ -14,7 +14,12 @@ import * as Layer from "effect/Layer";
 
 import type { RegisteredWorkspace, RegistryState } from "../projector";
 import { trackerTriggerSourceOf } from "../tracker-trigger-source";
-import type { TriggerSubscription } from "../trigger-source";
+import {
+  type ConditionState,
+  isConditionState,
+  type TriggerEvent,
+  type TriggerSubscription,
+} from "../trigger-source";
 import type { WorkflowArtifactStoreService } from "../workflow-artifact-store";
 import { GitHubClient, type GitHubClientService, type GitHubRepoRef, type RawPull } from "./client";
 import { issueReadsOf } from "./host";
@@ -158,7 +163,7 @@ export const pullDetail = (number: number, mergeableState: string) => ({
   mergeableState,
 });
 
-export const pullClientLayer = () =>
+export const pullClientLayer = (overrides: Partial<GitHubClientService> = {}) =>
   Layer.mock(GitHubClient, {
     authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
     listPulls: () => Effect.succeed(pulls),
@@ -200,4 +205,12 @@ export const pullClientLayer = () =>
           submittedAtMillis: 2_800,
         },
       ]),
+    ...overrides,
   });
+
+export const conditionsOf = (reports: Iterable<ConditionState | TriggerEvent>) =>
+  [...reports].flatMap((report) =>
+    isConditionState(report)
+      ? [report.conditions.map(({ revision, atMillis }) => [revision, atMillis] as const)]
+      : [],
+  );

@@ -1,4 +1,4 @@
-import { RunPlan } from "@cogwork/contracts";
+import { type AgUiEvent, RunPlan } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import { EventType, type StreamChunk } from "@tanstack/ai";
 import { SandboxDurabilityCapability } from "@tanstack/ai-sandbox";
@@ -185,7 +185,7 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
     it.effect("preserves a run error event before failing through the Harness taxonomy", () =>
       Effect.gen(function* () {
         const probe = new ControlledProbe();
-        const seen: Array<{ readonly [key: string]: unknown; readonly type: string }> = [];
+        const seen: Array<AgUiEvent> = [];
         const harness = makeHarness(
           descriptor(
             [
