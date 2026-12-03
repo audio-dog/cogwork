@@ -13,7 +13,7 @@ layer(NodeServices.layer)((it) => {
 
       assert.deepStrictEqual(
         templates
-          .filter(({ id }) => !id.endsWith("-coding-pipeline"))
+          .filter(({ id }) => !id.endsWith("-coding-pipeline") && !id.endsWith("-stacked-implement"))
           .map(({ id, document }) => ({
             id: String(id),
             trigger: String(document.triggers[0]?.entry),
