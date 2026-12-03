@@ -1,0 +1,19 @@
+docs/research/tanstack-ai-live-turn-prototype.md
+  s_da0ea374f1c034::t_b8456502246034 1-171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7922273bd2ea3cc11d5adeca86a4bc61ea583f84",
+  "prompts": {},
+  "sessions": {
+    "s_da0ea374f1c034": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "dc77dadf-0cc4-44e4-8a07-facc5a7e1988",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
