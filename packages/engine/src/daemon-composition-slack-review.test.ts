@@ -12,7 +12,7 @@ import {
 import { assert, describe, it } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
-import * as Fiber from "effect/Fiber";
+import * as Exit from "effect/Exit";
 import * as Ref from "effect/Ref";
 import * as RpcClient from "effect/rpc/RpcClient";
 import * as Schema from "effect/Schema";
@@ -81,17 +81,17 @@ describe("daemon composition", () => {
       );
       yield* rpc.PublishWorkflow({ id: created.id, revision: created.workingRevision });
       const triggerObservation = yield* TriggerObservation;
-      const admitting = yield* triggerObservation.changes.pipe(
-        Stream.take(3),
-        Stream.runCollect,
-        Effect.forkChild({ startImmediately: true }),
-      );
+      const changes = yield* Stream.toPull(triggerObservation.changes);
       const switched = yield* rpc.SwitchWorkflow({ id: created.id, enabled: true });
       assert.isTrue(switched.workflow.enabled);
-      const admissions = yield* Fiber.join(admitting);
-      assert.lengthOf(admissions, 3);
+      const [admissions = []] = yield* Stream.fromPull(Exit.succeed(changes)).pipe(
+        Stream.mapEffect(() => triggerObservation.eligible),
+        Stream.filter((eligible) => eligible.length === 3),
+        Stream.take(1),
+        Stream.runCollect,
+      );
       assert.deepStrictEqual(
-        [...admissions]
+        admissions
           .map(({ event }) => (WorkItemRef.guards.SlackMessage(event.key) ? event.key.ts : ""))
           .toSorted(),
         Object.values(fixture.timestamps).toSorted(),

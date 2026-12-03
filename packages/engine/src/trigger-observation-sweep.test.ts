@@ -269,7 +269,9 @@ describe("TriggerObservation", () => {
         registry: readOnlyRegistry({ workspaces: [selectedWorkspace, linearWorkspace], failures: [] }),
       });
       const changed = yield* observation.changes.pipe(
-        Stream.take(60),
+        Stream.mapEffect(() => store.admissions),
+        Stream.filter((admissions) => admissions.length === 60),
+        Stream.take(1),
         Stream.runCollect,
         Effect.forkChild({ startImmediately: true }),
       );
@@ -277,7 +279,7 @@ describe("TriggerObservation", () => {
       yield* Effect.yieldNow;
       yield* observation.refresh;
       yield* Deferred.succeed(startSweep, undefined);
-      const admitted = yield* Fiber.join(changed);
+      const [admitted = []] = yield* Fiber.join(changed);
 
       assert.deepStrictEqual(
         admitted.map(({ event }) => (WorkItemRef.guards.Issue(event.key) ? event.key.id : "")),
@@ -329,6 +331,9 @@ describe("TriggerObservation", () => {
         registry: readOnlyRegistry({ workspaces: [selectedWorkspace], failures: [] }),
       });
       const changed = yield* observation.changes.pipe(
+        Stream.mapEffect(() => store.admissions),
+        Stream.map((admissions) => admissions.filter(({ event }) => Cause.guards.Clock(event.cause))),
+        Stream.filter((swept) => swept.length > 0),
         Stream.take(1),
         Stream.runCollect,
         Effect.forkChild({ startImmediately: true }),
@@ -341,9 +346,8 @@ describe("TriggerObservation", () => {
         Effect.forkChild({ startImmediately: true }),
       );
       yield* TestClock.adjust("10 seconds");
-      const [swept] = Option.getOrElse(yield* Fiber.join(settled), () => []);
+      const [[swept] = []] = Option.getOrElse(yield* Fiber.join(settled), () => []);
 
-      assert.deepStrictEqual(swept?.event.cause, Cause.cases.Clock.make({}));
       assert.deepStrictEqual(swept?.event.key, pullRequestKey);
       assert.deepStrictEqual(swept?.event.pullRequest, pullRequest);
     }).pipe(Effect.scoped),

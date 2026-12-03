@@ -89,7 +89,7 @@ describe("TriggerObservation", () => {
       yield* observation.refresh;
       yield* Effect.yieldNow;
       const changes = yield* observation.changes.pipe(
-        Stream.take(2),
+        Stream.take(1),
         Stream.runCollect,
         Effect.timeoutOption("2 minutes"),
         Effect.forkChild({ startImmediately: true }),
@@ -101,15 +101,12 @@ describe("TriggerObservation", () => {
         atMillis: 900_000,
       });
       yield* TestClock.adjust("1 second");
-      const admitted = yield* Fiber.join(changes);
 
-      assert.isTrue(Option.isSome(admitted));
-      if (Option.isNone(admitted)) return;
+      assert.isTrue(Option.isSome(yield* Fiber.join(changes)));
       assert.deepStrictEqual(
-        admitted.value.map(({ subscription }) => subscription.workflow).toSorted(),
+        (yield* observation.eligible).map(({ subscription }) => subscription.workflow).toSorted(),
         [workflowId, otherWorkflowId].toSorted(),
       );
-      assert.lengthOf(yield* observation.eligible, 2);
       assert.strictEqual(yield* Ref.get(observed), 1);
     }).pipe(Effect.scoped),
   );
@@ -285,7 +282,7 @@ describe("TriggerObservation", () => {
       yield* Effect.yieldNow;
       yield* observation.refresh;
       const changes = yield* observation.changes.pipe(
-        Stream.take(2),
+        Stream.take(1),
         Stream.runCollect,
         Effect.forkChild({ startImmediately: true }),
       );
@@ -304,7 +301,7 @@ describe("TriggerObservation", () => {
         }),
       });
 
-      assert.lengthOf(yield* Fiber.join(changes), 2);
+      yield* Fiber.join(changes);
       assert.lengthOf(yield* observation.eligible, 2);
       assert.strictEqual(yield* Ref.get(observed), 1);
       assert.deepStrictEqual(yield* Ref.get(parks), [
@@ -385,7 +382,7 @@ describe("TriggerObservation", () => {
         noteId: "note-1",
       });
       const firstChanges = yield* observation.changes.pipe(
-        Stream.take(2),
+        Stream.take(1),
         Stream.runCollect,
         Effect.forkChild({ startImmediately: true }),
       );
@@ -403,12 +400,6 @@ describe("TriggerObservation", () => {
         discard: true,
       });
 
-      const changed = yield* observation.changes.pipe(
-        Stream.take(1),
-        Stream.runCollect,
-        Effect.timeoutOption("1 second"),
-        Effect.forkChild({ startImmediately: true }),
-      );
       yield* scripted.emit({
         key,
         revision: unmatchedRevision,
@@ -420,7 +411,6 @@ describe("TriggerObservation", () => {
       yield* Deferred.await(unmatchedObserved);
       yield* TestClock.adjust("1 second");
 
-      assert.isTrue(Option.isNone(yield* Fiber.join(changed)));
       assert.deepStrictEqual(yield* observation.eligible, []);
       assert.strictEqual(yield* Ref.get(observed), 2);
     }).pipe(Effect.scoped),

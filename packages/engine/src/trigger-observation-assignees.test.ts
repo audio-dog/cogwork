@@ -277,11 +277,11 @@ describe("TriggerObservation", () => {
       yield* scripted.emit({ ...withoutAssignees, revision: "without-assignees" });
       yield* scripted.emit({ ...selectedEvent, revision: "owner" });
       yield* TestClock.adjust("1 second");
-      const result = yield* Fiber.join(changed);
 
+      assert.isTrue(Option.isSome(yield* Fiber.join(changed)));
       assert.deepStrictEqual(
-        Option.map(result, (admissions) => admissions.map(({ event }) => event.revision)),
-        Option.some(["owner"]),
+        (yield* observation.eligible).map(({ event }) => event.revision),
+        ["owner"],
       );
       assert.strictEqual(yield* Ref.get(observed), 1);
       assert.deepStrictEqual(yield* Ref.get(assigneeReads), []);

@@ -6,6 +6,7 @@ import {
 } from "@cogwork/contracts";
 
 import { codingCommandRules } from "./stacked-command-rules";
+import { pullRequestFollowUpTriggers, stackedFollowUpTemplate } from "./stacked-follow-up-template";
 import { stackedImplementTemplate } from "./stacked-implement-template";
 import { registeredActionRowsFor } from "./workflow-action-registry";
 import type { IssueTrackerApp } from "./workflow-actions-issue";
@@ -236,30 +237,7 @@ const codingPipelineTemplate = (system: "github" | "linear") => {
           parameters: [{ id: "label", value: roleLabel(system, "needs-info") }],
           start: nodeId("triage"),
         },
-        {
-          id: nodeId("checks-failed"),
-          entry: catalogKey("github.pull-request-checks-failed"),
-          parameters: [],
-          start: nodeId("follow-up"),
-        },
-        {
-          id: nodeId("base-conflict"),
-          entry: catalogKey("github.pull-request-conflicts-with-base"),
-          parameters: [],
-          start: nodeId("follow-up"),
-        },
-        {
-          id: nodeId("review-comment"),
-          entry: catalogKey("github.new-review-comment-from-person"),
-          parameters: [],
-          start: nodeId("follow-up"),
-        },
-        {
-          id: nodeId("bot-finding"),
-          entry: catalogKey("github.new-finding-from-bot"),
-          parameters: [{ id: "bot", value: "cursor[bot]" }],
-          start: nodeId("follow-up"),
-        },
+        ...pullRequestFollowUpTriggers,
       ],
       operations: [
         {
@@ -387,5 +365,6 @@ export const issueTrackerWorkflowCatalogContribution = (system: IssueTrackerApp)
       stalenessSweepTemplate(system),
       codingPipelineTemplate(system),
       stackedImplementTemplate(system),
+      stackedFollowUpTemplate(system),
     ],
   }) satisfies WorkflowCatalogContribution;

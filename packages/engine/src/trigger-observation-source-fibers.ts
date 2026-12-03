@@ -55,6 +55,12 @@ const withoutFingerprint =
     return next;
   };
 
+const workflowChanged = (event: DaemonEvent) =>
+  DaemonEvent.guards.WorkflowChanged(event) || DaemonEvent.guards.WorkflowDeleted(event);
+
+export const subscriptionsChanged = (event: DaemonEvent) =>
+  workflowChanged(event) || DaemonEvent.guards.ConnectionsChanged(event);
+
 export const make = (
   sources: ReadonlyArray<TriggerSource>,
   conditionEntries: ReadonlySet<WorkflowCatalogKey>,
@@ -172,10 +178,6 @@ export const make = (
         ),
       );
 
-    const workflowChanged = (event: DaemonEvent) =>
-      DaemonEvent.guards.WorkflowChanged(event) || DaemonEvent.guards.WorkflowDeleted(event);
-    const subscriptionsChanged = (event: DaemonEvent) =>
-      workflowChanged(event) || DaemonEvent.guards.ConnectionsChanged(event);
     const resetFailedSources = Effect.fn("TriggerObservation.resetFailedSources")(function* () {
       const failed = [...(yield* Ref.get(health)).values()].filter(({ status }) => status === "failed");
       const failedIds = new Set(failed.map(({ source }) => source));

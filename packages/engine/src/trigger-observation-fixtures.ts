@@ -301,8 +301,8 @@ export const observeLineage = Effect.fn("TriggerObservationTest.observeLineage")
     Effect.forkChild({ startImmediately: true }),
   );
   yield* scripted.emit({ ...selectedEvent, cause });
-  const admitted = yield* Fiber.join(changed);
-  return admitted[0]?.lineage;
+  yield* Fiber.join(changed);
+  return (yield* observation.eligible)[0]?.lineage;
 });
 
 export const granolaEntry = WorkflowCatalogKey.make("granola.note-generated");
