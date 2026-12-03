@@ -193,6 +193,23 @@ describe("RunLedger (memory)", () => {
   });
 
   it.layer(layerMemory)((it) => {
+    it.effect("counts the Runs that launched at or after a time, and no declined launch", () =>
+      Effect.gen(function* () {
+        const ledger = yield* RunLedger;
+        yield* ledger.insertRun(record("before", 999));
+        yield* ledger.insertRun(record("at", 1000));
+        yield* ledger.insertRun(record("failed", 1500, { status: "failed", endedAtMillis: 1600 }));
+        yield* ledger.insertRun(record("pull-request-declined", 1800, { status: "declined" }));
+        yield* ledger.insertRun(
+          record("launch-declined", 2000, { status: "declined", usage: { totalTokens: 0 } }),
+        );
+
+        assert.strictEqual(yield* ledger.launchedRunsSince(1000), 3);
+      }),
+    );
+  });
+
+  it.layer(layerMemory)((it) => {
     it.effect("resolves the latest run for an item by recency, whatever its status", () =>
       Effect.gen(function* () {
         const ledger = yield* RunLedger;

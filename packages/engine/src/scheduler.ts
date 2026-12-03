@@ -14,7 +14,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
 import { WorkspaceRegistry } from "./registry-service";
-import { RunLedger } from "./run-ledger";
+import { RunLedger, type RunLedgerError } from "./run-ledger";
 import { day } from "./time";
 import { TriggerObservation } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
@@ -24,7 +24,7 @@ const runsInFlight = Metric.gauge("cogwork_scheduler_runs_in_flight", {
   description: "Runs currently executing across all workflows.",
 });
 const budgetUsed = Metric.gauge("cogwork_scheduler_budget_used", {
-  description: "Runs charged against the current UTC day's budget.",
+  description: "Runs that the Run ledger holds for the current UTC day.",
 });
 const budgetExhaustedTicks = Metric.counter("cogwork_scheduler_budget_exhausted_ticks_total", {
   description: "Scheduler ticks that found eligible work after the daily budget was exhausted.",
@@ -69,7 +69,6 @@ export interface SchedulerState {
   readonly inflight: ReadonlySet<string>;
   readonly acted: ReadonlySet<string>;
   readonly deferred: ReadonlyMap<string, number>;
-  readonly budgetDay: number;
   readonly budgetUsed: number;
   readonly stopping: boolean;
   readonly paused: boolean;
@@ -82,7 +81,6 @@ export const initialState: SchedulerState = {
   inflight: new Set(),
   acted: new Set(),
   deferred: new Map(),
-  budgetDay: -1,
   budgetUsed: 0,
   stopping: false,
   paused: false,
@@ -110,17 +108,18 @@ interface WorkflowCandidate {
 }
 
 interface ReservationDisposition {
-  readonly refundBudget: boolean;
   readonly retry: boolean;
   readonly defer: boolean;
 }
 
 const workflowRunDispositions = {
-  completed: { refundBudget: false, retry: false, defer: false },
-  retry: { refundBudget: false, retry: true, defer: false },
-  skipped: { refundBudget: true, retry: false, defer: false },
-  waiting: { refundBudget: true, retry: true, defer: true },
+  completed: { retry: false, defer: false },
+  retry: { retry: true, defer: false },
+  skipped: { retry: false, defer: false },
+  waiting: { retry: true, defer: true },
 } satisfies Record<WorkflowRunOutcome, ReservationDisposition>;
+
+const crashedDisposition: ReservationDisposition = { retry: true, defer: true };
 
 const waitingRecheckInterval = Duration.minutes(1);
 
@@ -147,12 +146,14 @@ const workflowCandidateOf = (admission: TriggerAdmission, workspaceLimit: number
   workspaceLimit,
 });
 
+const reservationsWithoutRun = (state: SchedulerState) => state.global - state.startedRuns.size;
+
+const budgetLeft = (state: SchedulerState, config: SchedulerConfig) =>
+  config.dailyBudget - state.budgetUsed - reservationsWithoutRun(state);
+
 const fits = (candidate: WorkflowCandidate, state: SchedulerState, config: SchedulerConfig) => {
   const schedulerAvailable =
-    !state.stopping &&
-    !state.paused &&
-    state.global < config.globalLimit &&
-    state.budgetUsed < config.dailyBudget;
+    !state.stopping && !state.paused && state.global < config.globalLimit && budgetLeft(state, config) > 0;
   const workspaceAvailable =
     candidate.workspace === null ||
     (state.perWorkspace.get(candidate.workspace) ?? 0) < candidate.workspaceLimit;
@@ -181,7 +182,6 @@ const reserve = (state: SchedulerState, candidate: WorkflowCandidate) => ({
   perWorkspace: workspaceLoad(state, candidate, 1),
   inflight: new Set([...state.inflight, ...candidate.reservationKeys]),
   acted: new Set([...state.acted, ...candidate.keys]),
-  budgetUsed: state.budgetUsed + 1,
 });
 
 const startRun = (state: SchedulerState, candidate: WorkflowCandidate) => ({
@@ -190,6 +190,7 @@ const startRun = (state: SchedulerState, candidate: WorkflowCandidate) => ({
     ...state.startedRuns,
     ...candidate.keys.map((key) => [key, candidate.workspace] as const),
   ]),
+  budgetUsed: state.budgetUsed + 1,
 });
 
 const release = (state: SchedulerState, candidate: WorkflowCandidate, retry: boolean) => ({
@@ -216,10 +217,7 @@ const finishReservation = (
   nowMillis: number,
 ) => {
   const released = release(state, candidate, disposition.retry);
-  const refunded = disposition.refundBudget
-    ? { ...released, budgetUsed: Math.max(0, released.budgetUsed - 1) }
-    : released;
-  return disposition.defer ? withDeferral(refunded, candidate, nowMillis) : refunded;
+  return disposition.defer ? withDeferral(released, candidate, nowMillis) : released;
 };
 
 const correlationOf = ({ admission }: WorkflowCandidate) => ({
@@ -228,21 +226,21 @@ const correlationOf = ({ admission }: WorkflowCandidate) => ({
   operation: admission.subscription.operation,
 });
 
-const utcDay = (millis: number) => Math.floor(millis / Duration.toMillis(day));
+const utcDayStart = (millis: number) => millis - (millis % Duration.toMillis(day));
 
 const refreshed = (
   state: SchedulerState,
   nowMillis: number,
   candidates: ReadonlyArray<WorkflowCandidate>,
+  launchedToday: number,
 ) => {
-  const today = utcDay(nowMillis);
-  const rolledOver = state.budgetDay === today ? state : { ...state, budgetDay: today, budgetUsed: 0 };
-  const live = new Set([...candidates.flatMap(({ keys }) => keys), ...rolledOver.inflight]);
+  const live = new Set([...candidates.flatMap(({ keys }) => keys), ...state.inflight]);
   return {
-    ...rolledOver,
-    acted: new Set([...rolledOver.acted].filter((key) => live.has(key))),
+    ...state,
+    budgetUsed: launchedToday,
+    acted: new Set([...state.acted].filter((key) => live.has(key))),
     deferred: new Map(
-      [...rolledOver.deferred].filter(([key, retryAtMillis]) => live.has(key) && retryAtMillis > nowMillis),
+      [...state.deferred].filter(([key, retryAtMillis]) => live.has(key) && retryAtMillis > nowMillis),
     ),
   };
 };
@@ -300,32 +298,44 @@ export const make = (config: SchedulerConfig) =>
       );
 
     const runWorkflow = (candidate: WorkflowCandidate) =>
-      Effect.flatMap(
-        Ref.make<ReservationDisposition>({ refundBudget: false, retry: true, defer: false }),
-        (dispositionRef) =>
-          workflowRun
-            .execute(
-              candidate.admission,
-              updateState((state) => startRun(state, candidate)),
-            )
-            .pipe(
-              Effect.map((outcome) => workflowRunDispositions[outcome]),
-              Effect.tap((disposition) => Ref.set(dispositionRef, disposition)),
-              Effect.asVoid,
-              Effect.onExit(recordJobOutcome),
-              Effect.catchCauseIf(
-                (cause) => !Cause.hasInterruptsOnly(cause),
-                (cause) => Effect.logWarning("scheduled job crashed", cause),
-              ),
-              Effect.ensuring(settleReservation(candidate, dispositionRef)),
-              Effect.annotateLogs(correlationOf(candidate)),
+      Effect.flatMap(Ref.make<ReservationDisposition>(crashedDisposition), (dispositionRef) =>
+        workflowRun
+          .execute(
+            candidate.admission,
+            updateState((state) => startRun(state, candidate)),
+          )
+          .pipe(
+            Effect.map((outcome) => workflowRunDispositions[outcome]),
+            Effect.tap((disposition) => Ref.set(dispositionRef, disposition)),
+            Effect.asVoid,
+            Effect.onExit(recordJobOutcome),
+            Effect.catchCauseIf(
+              (cause) => !Cause.hasInterruptsOnly(cause),
+              (cause) => Effect.logWarning("scheduled job crashed", cause),
             ),
+            Effect.ensuring(settleReservation(candidate, dispositionRef)),
+            Effect.annotateLogs(correlationOf(candidate)),
+          ),
       );
 
     const isWaiting = Effect.fn("Scheduler.isWaiting")((candidate: WorkflowCandidate) =>
       workflowRun
         .isWaiting(candidate.admission)
         .pipe(Effect.catchCauseIf((cause) => !Cause.hasInterruptsOnly(cause), readyAfterFailedCheck)),
+    );
+
+    const lastCountAfterWarning = (error: RunLedgerError) =>
+      Effect.logWarning("the Run ledger did not count the day's Runs; the last count stays", {
+        message: error.message,
+      }).pipe(
+        Effect.andThen(Ref.get(stateRef)),
+        Effect.map(({ budgetUsed }) => budgetUsed),
+      );
+
+    const launchedToday = Effect.fn("Scheduler.launchedToday")((nowMillis: number) =>
+      ledger
+        .launchedRunsSince(utcDayStart(nowMillis))
+        .pipe(Effect.catchTag("RunLedgerError", lastCountAfterWarning)),
     );
 
     const reserveIfFits = Effect.fn("Scheduler.reserveIfFits")(
@@ -380,7 +390,10 @@ export const make = (config: SchedulerConfig) =>
       );
       const nowMillis = yield* Clock.currentTimeMillis;
       yield* stateMetricsGate.withPermit(
-        Ref.updateAndGet(stateRef, (state) => refreshed(state, nowMillis, candidates)).pipe(
+        launchedToday(nowMillis).pipe(
+          Effect.flatMap((launched) =>
+            Ref.updateAndGet(stateRef, (state) => refreshed(state, nowMillis, candidates, launched)),
+          ),
           Effect.flatMap(updateStateMetrics),
         ),
       );
@@ -396,7 +409,7 @@ export const make = (config: SchedulerConfig) =>
         !state.paused &&
         picks === 0 &&
         candidates.length > 0 &&
-        state.budgetUsed >= config.dailyBudget;
+        budgetLeft(state, config) <= 0;
       if (budgetExhausted) yield* Metric.update(budgetExhaustedTicks, 1);
       return picks;
     }, Effect.trackDuration(schedulerTickDuration));

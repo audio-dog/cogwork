@@ -9,10 +9,15 @@ import {
   Session as SessionSchema,
 } from "@cogwork/contracts";
 import { ControlStoreSchema } from "@cogwork/engine";
+import { and, gte, isNull, ne, or } from "drizzle-orm";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
 const { runs } = ControlStoreSchema;
+
+const launched = or(ne(runs.status, "declined"), isNull(runs.totalTokens), ne(runs.totalTokens, 0));
+
+export const launchedSince = (sinceMillis: number) => and(gte(runs.startedAt, sinceMillis), launched);
 
 export const runColumns = (record: {
   readonly usage: TokenUsage | null;

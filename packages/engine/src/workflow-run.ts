@@ -5,6 +5,7 @@ import {
   RunId,
   type RunRecord,
   WorkflowTouchpointFailure,
+  type WorkItemKey,
   workflowOperationResultSchema,
 } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
@@ -78,8 +79,8 @@ export const make = Effect.gen(function* () {
   const toolGate = yield* ToolGate;
   const { executionContext, pullRequestBuildInput } = yield* RunExecutionContext.make();
   const {
-    previousRefusals,
     takePriorRefusal,
+    clearRefusal,
     settleClaimed,
     claimItem,
     complete,
@@ -295,11 +296,7 @@ export const make = Effect.gen(function* () {
     });
     if (Result.isFailure(decoded)) return yield* refuseResult(admission, claimed, accepted, decoded.failure);
 
-    const itemKey = keyOf(admission.event.key);
-    yield* Ref.update(
-      previousRefusals,
-      (current) => new Map(Array.from(current).filter(([key]) => key !== itemKey)),
-    );
+    yield* clearRefusal(keyOf(admission.event.key));
     if (decoded.success.stuck) {
       const completion = stuckCompletion(decoded.success.summary);
       yield* settleCompletion(admission, claimed, accepted, completion);
@@ -421,6 +418,7 @@ export const make = Effect.gen(function* () {
       runTouchpoint(touchpoints.chooseAnswer(payload)),
     handBack: (payload: Parameters<typeof touchpoints.handBack>[0]) =>
       runTouchpoint(touchpoints.handBack(payload)),
+    startOver: (item: WorkItemKey) => clearRefusal(item),
   } as const;
 });
 
@@ -439,6 +437,7 @@ export const WorkflowRun = Context.Reference<Effect.Success<typeof make>>(
         Effect.fail(new WorkflowTouchpointFailure({ reason: "unavailable", message: "unavailable" })),
       handBack: () =>
         Effect.fail(new WorkflowTouchpointFailure({ reason: "unavailable", message: "unavailable" })),
+      startOver: () => Effect.void,
     }),
   },
 );

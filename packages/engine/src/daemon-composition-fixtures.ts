@@ -1,11 +1,19 @@
 import {
+  ConnectionSource,
+  connectionIdOf,
+  DaemonRpcs,
+  DefaultSettingLevel,
   HarnessName,
   IssueTrackerType,
+  OperationSettingScope,
+  OperationSettingUpdate,
   SourceControlType,
   type StructuredOutputCompleteValue,
+  WorkspaceState,
 } from "@cogwork/contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import { assert } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -293,6 +301,46 @@ export const testLayer = () =>
       ),
     ),
   ).pipe(Layer.provideMerge(Fixture.layer), Layer.provide(NodeServices.layer));
+
+export const enableGithubCodingPipeline = Effect.fn("DaemonCompositionTest.enableGithubCodingPipeline")(
+  function* () {
+    const fixture = yield* Fixture;
+    const rpc = yield* RpcClient.make(DaemonRpcs);
+    const workflowsBefore = (yield* rpc.ListWorkflows()).workflows;
+    yield* rpc.EstablishConnection({
+      establishment: { system: "github", source: ConnectionSource.cases.Stored.make({}) },
+    });
+    const registration = yield* rpc.RegisterWorkspace({
+      registration: {
+        displayName: "github",
+        checkoutPath: fixture.checkoutPath,
+        issueTracker: { type: githubType, connectionId: connectionIdOf("github", "owner") },
+        linearHistory: false,
+      },
+    });
+    if (!WorkspaceState.guards.Registered(registration)) return assert.fail("Workspace registration failed");
+    yield* rpc.SetOperationSetting({
+      updates: [
+        OperationSettingUpdate.cases.Set.make({
+          row: {
+            setting: "harness",
+            level: DefaultSettingLevel.make({}),
+            scope: OperationSettingScope.cases.SettingsProfile.make({}),
+            value: harnessName,
+          },
+        }),
+      ],
+    });
+    const templates = yield* rpc.GetWorkflowTemplates();
+    const template = templates.find(({ id }) => id === "github-coding-pipeline");
+    if (!template) return assert.fail("GitHub coding template is missing");
+    const created = yield* rpc.CreateWorkflow({ document: template.document });
+    const published = yield* rpc.PublishWorkflow({ id: created.id, revision: created.workingRevision });
+    yield* rpc.SwitchWorkflow({ id: published.id, enabled: true });
+    yield* TestClock.adjust("1 minute");
+    return { rpc, workflowsBefore, templates, workspace: registration.id };
+  },
+);
 
 export const startHeartbeats = Effect.fn("DaemonCompositionTest.startHeartbeats")(function* () {
   yield* Effect.forkScoped(

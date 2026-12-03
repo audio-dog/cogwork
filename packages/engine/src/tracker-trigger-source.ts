@@ -404,7 +404,8 @@ export const trackerTriggerSourceOf = (
       { system, readers: { label: workspaceOptionReader(system, registry, issueTracker.listLabels) } },
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
-      pollingStream((checkpoint) => read(subscriptions, checkpoint, reportHealth)),
+      pollingStream.observe((checkpoint) => read(subscriptions, checkpoint, reportHealth)),
     recheck,
+    startOver: pollingStream.startOver,
   };
 };

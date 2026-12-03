@@ -7,7 +7,7 @@ One occurrence a Trigger source observes: the Work item it names, that item's ne
 _Avoid_: Webhook, delivery, notification, Daemon event (the client feed)
 
 **Condition state**:
-What a Trigger source last read about one Work item for its condition subscriptions: each condition that holds, with its source revision, and each **Trigger filter** with its verdict and reason. A source reports it only when it differs from the source's last read, and Trigger observation keeps the latest one in memory, so a restart rebuilds it with one read (ADR 0043).
+What a Trigger source last read about one Work item for its condition subscriptions: each condition that holds, with its source revision, and each **Trigger filter** with its verdict and reason. A source reports it only when it differs from the source's last read, and Trigger observation keeps the latest one in memory, so a restart rebuilds it with one read (ADR 0043). Start over drops the Condition state of its item from Trigger observation and from the source, so the next read reports it again (ADR 0020).
 _Avoid_: Snapshot, Trigger event, admission (a condition match is never stored as a pending admission)
 
 **Origin record**:

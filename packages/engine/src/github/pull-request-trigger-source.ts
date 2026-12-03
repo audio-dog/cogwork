@@ -526,8 +526,9 @@ export const githubPullRequestTriggerSourceOf = (
       },
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
-      pollingStream((checkpoint) =>
+      pollingStream.observe((checkpoint) =>
         read(client, registry, subscriptions, checkpoint, seenConflicts, reportHealth),
       ),
+    startOver: pollingStream.startOver,
   };
 };

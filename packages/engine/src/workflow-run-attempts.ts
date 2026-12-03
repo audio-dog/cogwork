@@ -4,6 +4,7 @@ import {
   ParkReason,
   type RunId,
   type RunRecord,
+  type TokenUsage,
   WorkflowActionPlan,
   type WorkflowOperationElement,
 } from "@cogwork/contracts";
@@ -11,6 +12,7 @@ import type * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
+import * as Metric from "effect/Metric";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
@@ -45,6 +47,12 @@ import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { actedAdmission, handOffAdmission, type operationKeyOf } from "./workflow-run-admission";
 
 const encodeActionPlan = Schema.encodeEffect(Schema.fromJsonString(WorkflowActionPlan));
+
+const noHarnessWork: TokenUsage = { totalTokens: 0 };
+
+const failuresWithoutClaim = Metric.counter("cogwork_workflow_run_failures_without_claim_total", {
+  description: "Workflow Run jobs that failed while they held no Claim.",
+});
 
 const unexpectedFailureText = (cause: Cause.Cause<unknown>) =>
   failureDetail(cause).trim() || "The Run failed without an error message";
@@ -142,16 +150,20 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
   const takePriorRefusal = (itemKey: string) =>
     Ref.modify(previousRefusals, (current) => takeRefusal(current, itemKey));
 
-  const settleRun = (attempt: RunId | null, status: RunRecord["status"]) =>
+  const clearRefusal = (itemKey: string) =>
+    Ref.update(previousRefusals, (current) => new Map([...current].filter(([key]) => key !== itemKey)));
+
+  const settleRun = (attempt: RunId | null, status: RunRecord["status"], usage: TokenUsage | null) =>
     attempt === null
       ? Effect.void
       : Effect.flatMap(Clock.currentTimeMillis, (endedAtMillis) =>
-          ledger.updateRun(attempt, { status, usage: null, endedAtMillis }),
+          ledger.updateRun(attempt, { status, usage, endedAtMillis }),
         );
 
   const settleClaimed = Effect.fn("WorkflowRun.settleClaimed")(function* (
     claimed: Ref.Ref<ClaimState>,
     status: RunRecord["status"],
+    usage: TokenUsage | null = null,
   ) {
     const settlement = ClaimState.$match(yield* Ref.get(claimed), {
       Idle: () => ({ run: null, next: ClaimState.Idle() }),
@@ -164,7 +176,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
       }),
       Attempted: ({ run }) => ({ run, next: ClaimState.Idle() }),
     });
-    yield* settleRun(settlement.run, status);
+    yield* settleRun(settlement.run, status, usage);
     yield* Ref.set(claimed, settlement.next);
   });
 
@@ -295,7 +307,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
   });
 
   const declineLaunch = (claimed: Ref.Ref<ClaimState>, run: RunId, failure: HarnessError) =>
-    settleClaimed(claimed, "declined").pipe(
+    settleClaimed(claimed, "declined", noHarnessWork).pipe(
       Effect.andThen(() =>
         Effect.logWarning("Harness launch precondition failed; the next poll checks again", {
           run,
@@ -321,13 +333,25 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
           planRefusal[error.reason].status,
         );
 
+  const waitWithoutClaim = <E>(admission: TriggerAdmission, cause: Cause.Cause<E>) =>
+    Effect.logWarning(
+      "Workflow Run failed while it held no Claim; the item waits for the next try",
+      cause,
+    ).pipe(
+      Effect.andThen(Metric.update(failuresWithoutClaim, 1)),
+      Effect.andThen(
+        triggerObservation.recordRejection(admission, `The last try failed: ${unexpectedFailureText(cause)}`),
+      ),
+      Effect.as("waiting" as const),
+    );
+
   const recoverClaimed = Effect.fn("WorkflowRun.recoverClaimed")(function* <E>(
     admission: TriggerAdmission,
     claimed: Ref.Ref<ClaimState>,
     cause: Cause.Cause<E>,
   ) {
     return yield* ClaimState.$match(yield* Ref.get(claimed), {
-      Idle: () => Effect.failCause(cause),
+      Idle: () => waitWithoutClaim(admission, cause),
       Claimed: (work) => failAttempt(admission, claimed, work, unexpectedFailureText(cause)),
       Attempted: ({ status }) =>
         settleClaimed(claimed, status).pipe(Effect.andThen(() => Effect.failCause(cause))),
@@ -448,8 +472,8 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
   });
 
   return {
-    previousRefusals,
     takePriorRefusal,
+    clearRefusal,
     settleClaimed,
     claimItem,
     complete,

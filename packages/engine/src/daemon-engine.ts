@@ -300,6 +300,7 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
     workflowNotifications,
     workflowActionPlans,
     workflowArtifacts,
+    triggerObservationStore,
     workflowRun,
     workflowAttention,
     McpSkill.layer.pipe(Layer.provide(credentials)),

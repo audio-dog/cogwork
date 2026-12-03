@@ -3,6 +3,7 @@ import {
   type SchedulerQueue,
   type TriggerSourceHealth,
   type WorkflowCatalog,
+  type WorkItemKey,
 } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -21,7 +22,7 @@ import * as TriggerEligibility from "./trigger-observation-eligibility";
 import * as TriggerSourceFibers from "./trigger-observation-source-fibers";
 import type { TriggerObservationStoreError } from "./trigger-observation-store";
 import { layer as sweepReadPortLayer } from "./trigger-observation-sweep";
-import { Recheck, TriggerSources } from "./trigger-source";
+import { Recheck, startOverSources, TriggerSources } from "./trigger-source";
 
 export interface TriggerObservationService {
   readonly eligible: Effect.Effect<ReadonlyArray<TriggerAdmission>>;
@@ -36,6 +37,10 @@ export interface TriggerObservationService {
   readonly health: Effect.Effect<ReadonlyArray<TriggerSourceHealth>>;
   readonly catalog: WorkflowCatalog["entries"];
   readonly refresh: Effect.Effect<void>;
+  readonly startOver: <E, R>(
+    item: WorkItemKey,
+    deleteRecords: Effect.Effect<void, E, R>,
+  ) => Effect.Effect<void, E, R>;
 }
 
 export const make = Effect.gen(function* () {
@@ -70,6 +75,19 @@ export const make = Effect.gen(function* () {
     publishedSubscriptions: publishedSubscriptions(),
   });
 
+  const startOver = Effect.fn("TriggerObservation.startOver")(function* <E, R>(
+    item: WorkItemKey,
+    deleteRecords: Effect.Effect<void, E, R>,
+  ) {
+    yield* conditionState.exclusive(
+      deleteRecords.pipe(
+        Effect.andThen(conditionState.startOver(item)),
+        Effect.andThen(startOverSources(sources, item)),
+      ),
+    );
+    yield* decisions.enqueue([item]);
+  }, Effect.uninterruptible);
+
   return {
     eligible,
     queue,
@@ -80,6 +98,7 @@ export const make = Effect.gen(function* () {
     health: Effect.map(Ref.get(health), (current) => [...current.values()]),
     catalog: sources.flatMap(({ entries }) => entries),
     refresh: refresh(),
+    startOver,
   } satisfies TriggerObservationService;
 });
 
@@ -93,6 +112,7 @@ const unavailableObservation: TriggerObservationService = {
   health: Effect.succeed([]),
   catalog: [],
   refresh: Effect.void,
+  startOver: (_item, deleteRecords) => deleteRecords,
 };
 
 export const TriggerObservation = Context.Reference<TriggerObservationService>(

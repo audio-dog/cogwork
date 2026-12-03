@@ -2,6 +2,8 @@
 
 Amends ADR 0012 and ADR 0015.
 
+Amended by ADR [0021](./0021-the-daily-budget-counts-runs-in-the-run-ledger.md). A job that fails while it holds no Claim waits with its reason, and the daily budget counts the Runs in the Run ledger.
+
 ADR 0012 named the executor's class of failure — one closure, fifteen services, every decision
 reachable only through the whole — and extracted Operation resolution as a module. ADR 0015 deleted
 that module with the fixed pipeline and said the Workflow runner resolves the Run Plan. It did not say

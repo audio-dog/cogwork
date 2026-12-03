@@ -54,6 +54,7 @@ describe("TriggerObservation", () => {
         park: unused,
         handBack: unused,
         observe: unused,
+        startOver: unused,
       };
       const observation = yield* make.pipe(
         Effect.provide(observationServicesLayer),

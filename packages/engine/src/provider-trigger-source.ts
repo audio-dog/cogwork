@@ -315,14 +315,20 @@ const poll = <Cursor, R>(
     checkpoint: ProviderPollCheckpoint<Cursor>,
   ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
 ) => {
+  // The reports are compared with the state at the write, not at the start of the read: a Start over
+  // that arrives during the read drops a report, and the write must not put it back.
   const refill = (current: ProviderPollState<Cursor>) =>
-    Effect.zipWith(read(current), Ref.getAndSet(firstRead, false), (polled, everyState) =>
-      stateAfterRead(current.reported, polled, everyState),
+    Effect.zip(read(current), Ref.getAndSet(firstRead, false)).pipe(
+      Effect.flatMap(([polled, everyState]) =>
+        Ref.updateAndGet(state, (latest) => stateAfterRead(latest.reported, polled, everyState)),
+      ),
     );
-  return Ref.get(state).pipe(
-    Effect.map((current) => ({ ...current, pending: current.pending.slice(current.admitted), admitted: 0 })),
+  return Ref.updateAndGet(state, (current) => ({
+    ...current,
+    pending: current.pending.slice(current.admitted),
+    admitted: 0,
+  })).pipe(
     Effect.filterOrElse((current) => current.pending.length > 0, refill),
-    Effect.tap((next) => Ref.set(state, next)),
     Effect.map(({ pending }) => pending),
     Effect.mapError((error) => sourceFailure(source, error)),
   );
@@ -348,7 +354,7 @@ export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
     pending: [],
     admitted: 0,
   });
-  return <R>(
+  const observe = <R>(
     read: (
       checkpoint: ProviderPollCheckpoint<Cursor>,
     ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
@@ -361,4 +367,10 @@ export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
         ),
       ),
     );
+  const startOver = (item: WorkItemKey) =>
+    Ref.update(state, (current) => ({
+      ...current,
+      reported: new Map([...current.reported].filter(([reported]) => reported !== item)),
+    }));
+  return { observe, startOver };
 };
