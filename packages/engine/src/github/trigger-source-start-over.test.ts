@@ -8,12 +8,13 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { GitHubClient, type GitHubClientService } from "./client";
+import { GitHubClient } from "./client";
 import {
   firstIssueId,
   githubTrackerInstance,
   issue,
   issueReads,
+  labelEvents,
   registryState,
   secondIssueId,
   subscription,
@@ -22,8 +23,6 @@ import {
 
 const firstIssue = WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId });
 const secondIssue = WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId });
-const labelEvents: GitHubClientService["listIssueEvents"] = (_target, number) =>
-  Effect.succeed([{ id: number, event: "labeled", labelName: "needs-triage", createdAtMillis: number }]);
 
 describe("GitHub Trigger source after Start over", () => {
   it.effect("reports the unchanged Condition state of the item again, and of no other item", () =>
