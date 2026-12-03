@@ -46,15 +46,14 @@ type VendorReply = typeof VendorReply.Type;
 
 const decodeGateMessage = Schema.decodeUnknownOption(Schema.fromJsonString(GateMessage));
 const decodeVendorReply = Schema.decodeUnknownOption(Schema.fromJsonString(VendorReply));
-const NamedTool = Schema.Struct({ name: Schema.String });
-const decodeNamed = Schema.decodeUnknownOption(NamedTool);
+const decodeNamed = Schema.decodeUnknownOption(Schema.Struct({ name: Schema.String }));
 const decodeToolList = Schema.decodeUnknownOption(
   Schema.StructWithRest(Schema.Struct({ tools: Schema.Array(Schema.Unknown) }), [JsonObject]),
 );
 
 const isAllowed =
   (tools: ReadonlySet<string>) =>
-  ({ name }: typeof NamedTool.Type) =>
+  ({ name }: { readonly name: string }) =>
     tools.has(name);
 
 const rpcError = (id: GateMessage["id"], code: number, message: string) =>

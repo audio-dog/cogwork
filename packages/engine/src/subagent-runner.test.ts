@@ -2,8 +2,8 @@ import { type AgUiEvent, agUiTextDelta, RunPlanSubagent } from "@cogwork/contrac
 import { assert, describe, it } from "@effect/vitest";
 import { chat, EventType, type StreamChunk, type TextOptions, toolDefinition } from "@tanstack/ai";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Queue from "effect/Queue";
-import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import {
@@ -62,11 +62,9 @@ const parentRun = (calls: ReadonlyArray<SubagentCall>, runner: SubagentRunner) =
     return { chunks, childEvents };
   });
 
-const isText = Schema.is(Schema.String);
-
 const toolResults = (chunks: ReadonlyArray<StreamChunk>) =>
   chunks.flatMap((chunk) =>
-    chunk.type === EventType.TOOL_CALL_RESULT && isText(chunk.content) ? [chunk.content] : [],
+    chunk.type === EventType.TOOL_CALL_RESULT && Predicate.isString(chunk.content) ? [chunk.content] : [],
   );
 
 describe("subagent runner", () => {
@@ -109,20 +107,23 @@ describe("subagent runner", () => {
 
   it.effect("sends the events of parallel children to the feed, each with its own child's id", () =>
     Effect.gen(function* () {
-      const tasks = ["First.", "Second."];
-      const child = scriptedAdapter("child", (options) =>
-        textTurn(tasks.find((task) => options.messages.at(-1)?.content === task) ?? "", 1),
-      );
+      const child = scriptedAdapter("child", (options) => {
+        const task = options.messages.at(-1)?.content;
+        return textTurn(Predicate.isString(task) ? task : "", 1);
+      });
 
       const { childEvents } = yield* parentRun(
-        tasks.map((task, index) => ({ id: `call-${index + 1}`, agent: "reviewer", task })),
+        [
+          { id: "call-1", agent: "reviewer", task: "First." },
+          { id: "call-2", agent: "reviewer", task: "Second." },
+        ],
         () => ({ adapter: child, model: "child" }),
       );
 
       const children = [...Map.groupBy(childEvents, ({ subagentRunId }) => subagentRunId).values()];
       assert.sameMembers(
         children.map((events) => events.map(agUiTextDelta).join("")),
-        tasks,
+        ["First.", "Second."],
       );
       assert.isTrue(
         children.every(

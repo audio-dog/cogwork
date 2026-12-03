@@ -83,9 +83,7 @@ const vendorResult = (method: string, toolName: string | undefined) =>
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
-type VendorResult = ReturnType<typeof vendorResult>;
-
-const sseReply = (id: string | number, result: VendorResult) =>
+const sseReply = (id: string | number, result: ReturnType<typeof vendorResult>) =>
   Effect.forEach(
     [
       { jsonrpc: "2.0", method: "notifications/message", params: {} },
