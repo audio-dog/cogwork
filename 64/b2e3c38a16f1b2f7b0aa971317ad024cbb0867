@@ -1,0 +1,67 @@
+docs/spec/customizable-workflows-workflow-templates.md
+  s_5e1be65826b410::t_43e7cda3d45304 6,8,11
+packages/engine/operating-instructions/stacked-follow-up-agent/INSTRUCTIONS.md
+  s_5e1be65826b410::t_fabcd2f1c87367 1-115
+packages/engine/operating-instructions/stacked-follow-up-agent/INTEGRATE-BASE.md
+  s_a2aee67319a8ff::t_29fca62710c3e4 1-41
+packages/engine/operating-instructions/stacked-follow-up-agent/LOCAL-GATE.md
+  s_5e1be65826b410::t_35ddf845469366 1-42
+packages/engine/src/context-assembler-operating-instructions.test.ts
+  s_a2aee67319a8ff::t_3b0741712cef39 207
+packages/engine/src/context-assembler.ts
+  s_7255120ad1a20d::t_9edd2681d50790 91
+packages/engine/src/issue-workflow-catalog.ts
+  s_5e1be65826b410::t_b3a621e08a5394 9,240,368
+packages/engine/src/stacked-follow-up-template.test.ts
+  s_8c10780ce64247::t_f0d439aa9f6cdf 1-68
+packages/engine/src/stacked-follow-up-template.ts
+  s_7255120ad1a20d::t_ee86d817dfacf4 1-87
+packages/engine/src/workflow-catalog.test.ts
+  s_a2aee67319a8ff::t_c6bcfa978d80bf 45
+packages/engine/src/workflow-catalog.ts
+  s_7255120ad1a20d::t_872753f1c70ef5 29
+packages/engine/src/workflow-templates-access.test.ts
+  s_a2aee67319a8ff::t_9d797b208751bf 69,76
+packages/engine/src/workflow-templates.test.ts
+  s_8c10780ce64247::t_4b4bce78b33e82 16-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "64b2e3c38a16f1b2f7b0aa971317ad024cbb0867",
+  "prompts": {},
+  "sessions": {
+    "s_5e1be65826b410": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "52874aee-c279-4017-a3ea-08c9d54f6efc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7255120ad1a20d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a319a5568fb9ab71a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8c10780ce64247": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aea1499028336edb8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_a2aee67319a8ff": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-af9ba266ff6d57e4b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
