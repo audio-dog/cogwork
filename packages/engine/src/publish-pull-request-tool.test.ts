@@ -18,6 +18,7 @@ import * as Scope from "effect/Scope";
 
 import { type BranchDivergence, GitError } from "./git";
 import { IssueTracker } from "./issue-tracker";
+import type { PublicationInput } from "./pull-request-publication";
 import { record } from "./run-ledger-fixtures";
 import {
   emptyService as emptySourceControl,
@@ -124,7 +125,10 @@ const publishExecutor = (tools: ReadonlyArray<AnyTool>) => {
   return execute;
 };
 
-const publishWith = Effect.fn("test.publishWith")(function* (scenario: Scenario, input: object) {
+const publishWith = Effect.fn("test.publishWith")(function* (
+  scenario: Scenario,
+  input: typeof PublicationInput.Encoded,
+) {
   const { tools, recorder, opened } = yield* publicationTools(scenario);
   const execute = publishExecutor(tools);
   const result = yield* Effect.promise(() => Promise.resolve(execute(input)));

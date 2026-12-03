@@ -115,8 +115,8 @@ const pushToOpenPullRequest = Effect.fn("PullRequestPublication.pushToOpen")(fun
 });
 
 export const publish = Effect.fn("PullRequestPublication.publish")(
-  function* (request: PublicationRequest, rawInput: unknown) {
-    const input = yield* Schema.decodeUnknownEffect(PublicationInput)(rawInput).pipe(
+  function* (request: PublicationRequest, encodedInput: typeof PublicationInput.Encoded) {
+    const input = yield* Schema.decodeEffect(PublicationInput)(encodedInput).pipe(
       Effect.mapError(failedAt("input")),
     );
     const existing = yield* (yield* SourceControlProvider)
