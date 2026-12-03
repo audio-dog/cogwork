@@ -1,0 +1,29 @@
+packages/engine/src/coordination.ts
+  s_4e12693449dd7f::t_aebb951fbf9440 338-339
+packages/engine/src/trigger-observation-store.ts
+  s_b39bf2e2fa57ea::t_22eb5ef2f994dc 57-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "95fd1df6278e37a238ef404e0c5d783711b7e129",
+  "prompts": {},
+  "sessions": {
+    "s_4e12693449dd7f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b83cbefe-e490-4205-acaa-1044c554cf8f",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b39bf2e2fa57ea": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e5299fe6-d77c-493b-af1f-a1c8effcf1b5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
