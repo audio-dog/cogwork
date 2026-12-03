@@ -4,6 +4,14 @@ import { antiSlopGeneralRules } from "../oxlint/anti-slop.ts";
 
 export default {
   files: [
+    "packages/contracts/src/workflow-diagnostic.ts",
+    "packages/contracts/src/workflow-edit.test.ts",
+    "packages/contracts/src/workflow-edit.ts",
+    "packages/contracts/src/workflow-fixtures.ts",
+    "packages/contracts/src/workflow-readiness.ts",
+    "packages/contracts/src/workflow-validation.test.ts",
+    "packages/contracts/src/workflow-validation.ts",
+    "packages/contracts/src/workspace.test.ts",
     "packages/engine/src/github/client.test.ts",
     "packages/engine/src/github/client.ts",
     "packages/engine/src/github/performance-issue-filer.test.ts",
