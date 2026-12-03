@@ -92,7 +92,7 @@ describe("GitHub Trigger source after Start over", () => {
       Effect.provide(
         Layer.mock(GitHubClient, {
           ...issueReads,
-          listIssues: () => readGate.await.pipe(Effect.as([issue(1), issue(2)])),
+          listIssues: () => Effect.as(readGate.await, [issue(1), issue(2)]),
           listIssueEvents: labelEvents,
         }),
       ),

@@ -17,6 +17,7 @@ import {
   WorkspaceId,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
@@ -25,11 +26,12 @@ import * as Stream from "effect/Stream";
 
 import { clockEntries } from "./clock-source";
 import { Coordination, type CoordinationService, fold } from "./coordination";
-import { DaemonEventBus, make as makeDaemonEventBus } from "./daemon-event-bus";
+import { DaemonEventBus, type DaemonEventBusService, make as makeDaemonEventBus } from "./daemon-event-bus";
 import {
   emptyLayer as emptyIssueTrackerLayer,
   IssueTracker,
   type IssueTrackerError,
+  type IssueTrackerService,
   type TrackerItem,
 } from "./issue-tracker";
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
@@ -219,6 +221,28 @@ interface WorkspaceObservationOptions {
   readonly registry?: WorkspaceRegistryService;
 }
 
+interface ObservationServices {
+  readonly workflows: WorkflowsService;
+  readonly coordination: CoordinationService;
+  readonly sources: ReadonlyArray<TriggerSource>;
+  readonly store: TriggerObservationStoreService;
+  readonly bus: DaemonEventBusService;
+  readonly tracker: IssueTrackerService;
+  readonly registry: WorkspaceRegistryService;
+}
+
+const observationWith = (services: ObservationServices) =>
+  make.pipe(
+    Effect.provide(observationServicesLayer),
+    Effect.provideService(Workflows, services.workflows),
+    Effect.provideService(Coordination, services.coordination),
+    Effect.provideService(TriggerSources, services.sources),
+    Effect.provideService(TriggerObservationStore, services.store),
+    Effect.provideService(DaemonEventBus, services.bus),
+    Effect.provideService(IssueTracker, services.tracker),
+    Effect.provideService(WorkspaceRegistry, services.registry),
+  );
+
 const workspaceObservation = Effect.fn("TriggerObservationTest.makeWorkspaceObservation")(function* (
   options: WorkspaceObservationOptions,
 ) {
@@ -239,27 +263,24 @@ const workspaceObservation = Effect.fn("TriggerObservationTest.makeWorkspaceObse
     observe: () =>
       options.observedItems === undefined
         ? Effect.die("the assignee gate read the whole Workspace")
-        : Effect.succeed(options.observedItems),
+        : Exit.succeed(options.observedItems),
     assignees: (_workspace: WorkspaceIssueTrackerBinding, itemId: WorkItemId) =>
       Ref.update(assigneeReads, (reads) => [...reads, itemId]).pipe(Effect.andThen(readAssignees(itemId))),
   };
   const coordination =
     options.coordination ??
     coordinationService(Effect.orDie(memoryStore.processed), observed, sourceRevision);
-  const observation = yield* make.pipe(
-    Effect.provide(observationServicesLayer),
-    Effect.provideService(Workflows, workflowService(current)),
-    Effect.provideService(Coordination, coordination),
-    Effect.provideService(TriggerSources, options.sources ?? [scripted.source]),
-    Effect.provideService(TriggerObservationStore, store),
-    Effect.provideService(DaemonEventBus, bus),
-    Effect.provideService(IssueTracker, tracker),
-    Effect.provideService(
-      WorkspaceRegistry,
+  const observation = yield* observationWith({
+    workflows: workflowService(current),
+    coordination,
+    sources: options.sources ?? [scripted.source],
+    store,
+    bus,
+    tracker,
+    registry:
       options.registry ??
-        readOnlyRegistry({ workspaces: [options.workspace ?? selectedWorkspace], failures: [] }),
-    ),
-  );
+      readOnlyRegistry({ workspaces: [options.workspace ?? selectedWorkspace], failures: [] }),
+  });
   yield* Effect.yieldNow;
   yield* observation.refresh;
   return { observation, scripted, assigneeReads, observed, coordination, store, current };
@@ -325,9 +346,8 @@ export const coordinationService = (
   fold,
   stackedOnIn: () => Effect.die("unused"),
   read: () =>
-    Effect.map(
-      Effect.all([processed, Ref.get(sourceRevision)], { concurrency: 1 }),
-      ([admissions, observedRevision]) =>
+    Effect.all([processed, Ref.get(sourceRevision)], { concurrency: 1 }).pipe(
+      Effect.map(([admissions, observedRevision]) =>
         fold(
           {
             claim: null,
@@ -342,6 +362,7 @@ export const coordinationService = (
           "cogwork",
           0,
         ),
+      ),
     ),
   claim: () => Effect.die("unused"),
   release: () => Effect.die("unused"),

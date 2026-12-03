@@ -123,8 +123,7 @@ const isHarnessError = Schema.is(HarnessError);
 
 export const retryableLaunchFailure = (cause: Cause.Cause<unknown>) => {
   const failure = Option.getOrNull(Cause.findErrorOption(cause));
-  if (!isHarnessError(failure)) return null;
-  return failure.reason === "launch" && failure.retryable ? failure : null;
+  return isHarnessError(failure) && failure.reason === "launch" && failure.retryable ? failure : undefined;
 };
 
 export const refusalForAgent = RefusedResult.$match({

@@ -14,6 +14,7 @@ import {
 import { scrubSecrets } from "@tanstack/ai/byok";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import { flow } from "effect/Function";
 import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
@@ -75,11 +76,9 @@ export const harnessWorkspace = <Adapter extends AnyTextAdapter>(
   request: ExternalHarnessResolvedRequest,
 ) => {
   const mcp = mcpWorkspaceProjection(request);
-  const secretValues = {
-    ...resolvedSecretValues(request.authentication.secrets),
-    ...mcp.secretValues,
-    ...accessSecretValues(request),
-  };
+  const authenticationSecrets = resolvedSecretValues(request.authentication.secrets);
+  const accessSecrets = accessSecretValues(request);
+  const secretValues = { ...authenticationSecrets, ...mcp.secretValues, ...accessSecrets };
   const projectsSkills = descriptor.transport.mcpProjection !== "native" && mcp.skills.length > 0;
   return {
     ...preparedWorkspace,
@@ -136,7 +135,7 @@ const scrubEventJson = (event: Schema.JsonObject, secrets: ReadonlyArray<string>
   );
 
 export const scrubEvent = (event: AgUiEvent, secrets: ReadonlyArray<string>) => {
-  if (secrets.length === 0) return Effect.succeed(event);
+  if (secrets.length === 0) return Exit.succeed(event);
   return eventJson(event).pipe(
     Effect.flatMap((json) => Schema.decodeUnknownEffect(AgUiEvent)(scrubEventJson(json, secrets))),
     Effect.orDie,

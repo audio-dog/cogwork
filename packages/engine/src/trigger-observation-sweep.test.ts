@@ -23,15 +23,16 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { clockSource } from "./clock-source";
 import { Coordination, type CoordinationService, fold } from "./coordination";
-import { DaemonEventBus, make as makeDaemonEventBus } from "./daemon-event-bus";
+import { DaemonEventBus, type DaemonEventBusService, make as makeDaemonEventBus } from "./daemon-event-bus";
 import {
   IssueTracker,
   IssueTrackerError,
+  type IssueTrackerService,
   makeEmpty as makeEmptyIssueTracker,
   type TrackerItem,
 } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import { readOnlyRegistry, WorkspaceRegistry, type WorkspaceRegistryService } from "./registry-service";
 import { make } from "./trigger-observation";
 import {
   coordinationService,
@@ -46,9 +47,52 @@ import {
   workflowService,
   observationServicesLayer,
 } from "./trigger-observation-fixtures";
-import { makeMemoryTriggerObservationStore, TriggerObservationStore } from "./trigger-observation-store";
-import { type SourceFailure, type TriggerEvent, type TriggerSource, TriggerSources } from "./trigger-source";
-import { Workflows } from "./workflow";
+import {
+  makeMemoryTriggerObservationStore,
+  TriggerObservationStore,
+  type TriggerObservationStoreService,
+} from "./trigger-observation-store";
+import {
+  type SourceFailure,
+  type SweepCandidate,
+  type TriggerEvent,
+  type TriggerSource,
+  TriggerSources,
+} from "./trigger-source";
+import { Workflows, type WorkflowsService } from "./workflow";
+
+interface ObservationServices {
+  readonly workflows: WorkflowsService;
+  readonly coordination: CoordinationService;
+  readonly sources: ReadonlyArray<TriggerSource>;
+  readonly store: TriggerObservationStoreService;
+  readonly bus: DaemonEventBusService;
+  readonly tracker: IssueTrackerService;
+  readonly registry: WorkspaceRegistryService;
+}
+
+const observationOf = (services: ObservationServices) =>
+  make.pipe(
+    Effect.provide(observationServicesLayer),
+    Effect.provideService(Workflows, services.workflows),
+    Effect.provideService(Coordination, services.coordination),
+    Effect.provideService(TriggerSources, services.sources),
+    Effect.provideService(TriggerObservationStore, services.store),
+    Effect.provideService(DaemonEventBus, services.bus),
+    Effect.provideService(IssueTracker, services.tracker),
+    Effect.provideService(WorkspaceRegistry, services.registry),
+  );
+
+const observedOutcome = (revisions: ReadonlyMap<string, string>, item: string, revision: string) =>
+  [
+    revisions.get(item) === revision ? "redelivered" : "moved",
+    new Map(revisions).set(item, revision),
+  ] as const;
+
+const workContextOf = (
+  candidate: SweepCandidate,
+): Effect.Effect<RunPlanWorkContextProse | undefined, SourceFailure> =>
+  candidate.loadWorkContext ?? Effect.undefined;
 
 const gatedSweepDocument = (source: string) =>
   Schema.decodeEffect(WorkflowDocument)({
@@ -192,11 +236,7 @@ describe("TriggerObservation", () => {
         park: () => Effect.die("unused"),
         handBack: () => Effect.die("unused"),
         observe: (ref, revision) =>
-          Ref.modify(sourceRevisions, (revisions) => {
-            const item = keyOf(ref);
-            const outcome = revisions.get(item) === revision ? "redelivered" : "moved";
-            return [outcome, new Map(revisions).set(item, revision)] as const;
-          }),
+          Ref.modify(sourceRevisions, (revisions) => observedOutcome(revisions, keyOf(ref), revision)),
         startOver: () => Effect.die("unused"),
       };
       const store = yield* makeMemoryTriggerObservationStore;
@@ -223,41 +263,36 @@ describe("TriggerObservation", () => {
                     .slice(0, 50),
                 ),
               ),
-              Stream.mapEffect((candidate) => {
-                const noWorkContext: RunPlanWorkContextProse | undefined = undefined;
-                const loadWorkContext: Effect.Effect<RunPlanWorkContextProse | undefined, SourceFailure> =
-                  candidate.loadWorkContext ?? Effect.succeed(noWorkContext);
-                return loadWorkContext.pipe(
-                  Effect.map(
-                    (workContext) =>
-                      ({
-                        key: candidate.key,
-                        revision: `${subscription.workflow}:${instant}`,
-                        cause: Cause.cases.Clock.make({}),
-                        atMillis: instant,
-                        entry: subscription.entry,
-                        workspace: candidate.workspace,
-                        target: { workflow: subscription.workflow, trigger: subscription.trigger },
-                        workContext,
-                        assignees: candidate.assignees,
-                      }) satisfies TriggerEvent,
-                  ),
-                );
-              }),
+              Stream.mapEffect((candidate) =>
+                Effect.map(
+                  workContextOf(candidate),
+                  (workContext) =>
+                    ({
+                      key: candidate.key,
+                      revision: `${subscription.workflow}:${instant}`,
+                      cause: Cause.cases.Clock.make({}),
+                      atMillis: instant,
+                      entry: subscription.entry,
+                      workspace: candidate.workspace,
+                      target: { workflow: subscription.workflow, trigger: subscription.trigger },
+                      workContext,
+                      assignees: candidate.assignees,
+                    }) satisfies TriggerEvent,
+                ),
+              ),
             );
           return Stream.fromEffect(Deferred.await(startSweep)).pipe(
             Stream.flatMap(() => Stream.concat(tick(start + 60_000), tick(start + day + 60_000))),
           );
         },
       } satisfies TriggerSource;
-      const observation = yield* make.pipe(
-        Effect.provide(observationServicesLayer),
-        Effect.provideService(Workflows, workflowService(current)),
-        Effect.provideService(Coordination, coordination),
-        Effect.provideService(TriggerSources, [sweepSource]),
-        Effect.provideService(TriggerObservationStore, store),
-        Effect.provideService(DaemonEventBus, yield* makeDaemonEventBus),
-        Effect.provideService(IssueTracker, {
+      const observation = yield* observationOf({
+        workflows: workflowService(current),
+        coordination,
+        sources: [sweepSource],
+        store,
+        bus: yield* makeDaemonEventBus,
+        tracker: {
           ...emptyTracker,
           observe: (workspace) =>
             Effect.succeed(
@@ -265,12 +300,9 @@ describe("TriggerObservation", () => {
             ),
           readProse: (_workspace, id) =>
             Effect.succeed(RunPlanWorkContextProse.make({ body: `Parked body ${id}`, comments: [] })),
-        }),
-        Effect.provideService(
-          WorkspaceRegistry,
-          readOnlyRegistry({ workspaces: [selectedWorkspace, linearWorkspace], failures: [] }),
-        ),
-      );
+        },
+        registry: readOnlyRegistry({ workspaces: [selectedWorkspace, linearWorkspace], failures: [] }),
+      });
       const changed = yield* observation.changes.pipe(
         Stream.take(60),
         Stream.runCollect,
@@ -319,22 +351,18 @@ describe("TriggerObservation", () => {
         },
       ]);
       const parked = yield* parkedCoordination(start - 60 * 86_400_000);
-      const observation = yield* make.pipe(
-        Effect.provide(observationServicesLayer),
-        Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, sweepDocument)))),
-        Effect.provideService(Coordination, parked),
-        Effect.provideService(TriggerSources, [clockSource]),
-        Effect.provideService(TriggerObservationStore, store),
-        Effect.provideService(DaemonEventBus, yield* makeDaemonEventBus),
-        Effect.provideService(IssueTracker, {
+      const observation = yield* observationOf({
+        workflows: workflowService(yield* Ref.make(record(true, sweepDocument))),
+        coordination: parked,
+        sources: [clockSource],
+        store,
+        bus: yield* makeDaemonEventBus,
+        tracker: {
           ...(yield* makeEmptyIssueTracker),
           observe: () => Effect.succeed([selectedTrackerItem]),
-        }),
-        Effect.provideService(
-          WorkspaceRegistry,
-          readOnlyRegistry({ workspaces: [selectedWorkspace], failures: [] }),
-        ),
-      );
+        },
+        registry: readOnlyRegistry({ workspaces: [selectedWorkspace], failures: [] }),
+      });
       const changed = yield* observation.changes.pipe(
         Stream.take(1),
         Stream.runCollect,
@@ -370,14 +398,13 @@ describe("TriggerObservation", () => {
       } satisfies TrackerItem;
       const ownedItem = { ...selectedTrackerItem, lastTouchedAtMillis: idleSince } satisfies TrackerItem;
       const parked = yield* parkedCoordination(idleSince);
-      const observation = yield* make.pipe(
-        Effect.provide(observationServicesLayer),
-        Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true, sweepDocument)))),
-        Effect.provideService(Coordination, parked),
-        Effect.provideService(TriggerSources, [clockSource]),
-        Effect.provideService(TriggerObservationStore, yield* makeMemoryTriggerObservationStore),
-        Effect.provideService(DaemonEventBus, yield* makeDaemonEventBus),
-        Effect.provideService(IssueTracker, {
+      const observation = yield* observationOf({
+        workflows: workflowService(yield* Ref.make(record(true, sweepDocument))),
+        coordination: parked,
+        sources: [clockSource],
+        store: yield* makeMemoryTriggerObservationStore,
+        bus: yield* makeDaemonEventBus,
+        tracker: {
           ...(yield* makeEmptyIssueTracker),
           observe: () => Effect.succeed([teammateItem, ownedItem]),
           readProse: () =>
@@ -390,12 +417,9 @@ describe("TriggerObservation", () => {
                 message: "rate limit exceeded",
               }),
             ),
-        }),
-        Effect.provideService(
-          WorkspaceRegistry,
-          readOnlyRegistry({ workspaces: [selectedWorkspace], failures: [] }),
-        ),
-      );
+        },
+        registry: readOnlyRegistry({ workspaces: [selectedWorkspace], failures: [] }),
+      });
       yield* Effect.yieldNow;
       yield* observation.refresh;
       yield* TestClock.adjust("1 minute");

@@ -37,16 +37,16 @@ export const requireSuccess = (operation: string, payload: { readonly success: b
 
 // A Linear API key authenticates as itself; an OAuth token is a bearer credential and has to reach
 // the SDK as `accessToken` or it is sent without the `Bearer` prefix.
-const sdkAuth = (credential: Credential) =>
+const sdkOptions = (credential: Credential, signal: AbortSignal) =>
   credential.source === "env" || credential.source === "stored-key"
-    ? { apiKey: Redacted.value(credential.token) }
-    : { accessToken: Redacted.value(credential.token) };
+    ? { apiKey: Redacted.value(credential.token), signal }
+    : { accessToken: Redacted.value(credential.token), signal };
 
 export const verifyCredential = Effect.fn("linear.verifyCredential")(function* (credential: Credential) {
   const nowMillis = yield* Clock.currentTimeMillis;
   yield* withTransientAttemptDeadline(
     Effect.tryPromise({
-      try: (signal) => new LinearSdk({ ...sdkAuth(credential), signal }).viewer,
+      try: (signal) => new LinearSdk(sdkOptions(credential, signal)).viewer,
       catch: (cause) => fromSdkFailure(cause, nowMillis),
     }),
   ).pipe(Effect.mapError((failure) => failure.error));
@@ -94,19 +94,17 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
     credential: Credential,
     run: (sdk: LinearSdk) => PromiseLike<A>,
   ) {
-    return yield* Effect.retry(
-      Effect.gen(function* () {
-        const attemptStartedAt = yield* Clock.currentTimeMillis;
-        yield* Effect.mapError(holdOff(ref, attemptStartedAt), nonRetryableFailure);
-        return yield* withTransientAttemptDeadline(
-          Effect.tryPromise({
-            try: (signal) => run(new LinearSdk({ ...sdkAuth(credential), signal })),
-            catch: (cause) => fromSdkFailure(cause, attemptStartedAt),
-          }),
-        );
-      }),
-      { while: isTransient, schedule: transientBackoff, times: 3 },
-    ).pipe(
+    return yield* Effect.gen(function* () {
+      const attemptStartedAt = yield* Clock.currentTimeMillis;
+      yield* Effect.mapError(holdOff(ref, attemptStartedAt), nonRetryableFailure);
+      return yield* withTransientAttemptDeadline(
+        Effect.tryPromise({
+          try: (signal) => run(new LinearSdk(sdkOptions(credential, signal))),
+          catch: (cause) => fromSdkFailure(cause, attemptStartedAt),
+        }),
+      );
+    }).pipe(
+      Effect.retry({ while: isTransient, schedule: transientBackoff, times: 3 }),
       Effect.mapError((failure) => failure.error),
       Effect.tapError((error) =>
         Effect.flatMap(Clock.currentTimeMillis, (nowMillis) => noteFailure(ref, nowMillis, error)),
@@ -131,7 +129,7 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
     yield* holdOff(ref, attemptStartedAt);
     return yield* withTransientAttemptDeadline(
       Effect.tryPromise({
-        try: (signal) => run(new LinearSdk({ ...sdkAuth(credential), signal })),
+        try: (signal) => run(new LinearSdk(sdkOptions(credential, signal))),
         catch: (cause) => fromSdkFailure(cause, attemptStartedAt),
       }),
     ).pipe(

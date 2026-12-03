@@ -47,10 +47,12 @@ export const magicPatternsCredential = (grant: McpOAuth.Grant) =>
     })),
   );
 
-export const tokenRefresh = Effect.map(HttpClient.HttpClient, (client): CredentialStore.TokenRefresh => {
+const tracedTokenRefresh = (client: HttpClient.HttpClient): CredentialStore.TokenRefresh => {
   const refresh = McpOAuth.makeTokenRefresh(client, loginName);
   return (request) => refresh(request).pipe(Effect.withSpan("magicPatterns.oauth.tokenRefresh"));
-});
+};
+
+export const tokenRefresh = Effect.map(HttpClient.HttpClient, tracedTokenRefresh);
 
 export const magicPatternsLoginLayer = Layer.effect(
   MagicPatterns.MagicPatternsLogin,

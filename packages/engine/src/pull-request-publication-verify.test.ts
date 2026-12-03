@@ -30,12 +30,12 @@ interface VerificationScenario {
 const inStackSeven = (position: number | null) =>
   position === null ? null : { number: 7, position, size: 3 };
 
-const verifyWith = ({ stackedOn, below = openBelow, baseBranch, position }: VerificationScenario) =>
+const verifyWith = ({ stackedOn, below, baseBranch, position }: VerificationScenario) =>
   verify({ workspace, item: issue, branch: runBranch, stackedOn }).pipe(
     Effect.provideService(SourceControlProvider, {
       ...emptySourceControl,
       resolvePullRequest: () => Effect.succeed({ ...openPullRequest, baseBranch }),
-      pullRequestState: () => Effect.succeed(below),
+      pullRequestState: () => Effect.succeed(below ?? openBelow),
       openPullRequests: () =>
         Effect.succeed([
           openPullRequestIn(1400, belowBranch, inStackSeven(1)),

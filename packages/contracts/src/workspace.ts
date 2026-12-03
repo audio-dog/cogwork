@@ -109,18 +109,18 @@ const assigneeIdentityFormats = new Map([
   ["linear", { expected: "a Linear user id", matches: Schema.is(Schema.String.check(Schema.isUUID())) }],
 ]);
 
-const assigneeAllowlistFitsTracker = Schema.makeFilter(
-  ({ issueTracker }: { readonly issueTracker: IssueTrackerConfig }) => {
-    const format = assigneeIdentityFormats.get(issueTracker.type);
-    if (!format) return undefined;
-    const invalid = (issueTracker.assigneeAllowlist ?? []).filter((entry) => !format.matches(entry));
-    if (invalid.length === 0) return undefined;
-    return {
-      path: ["issueTracker", "assigneeAllowlist"],
-      issue: `Expected each assignee allowlist entry to be ${format.expected}, got ${invalid.join(", ")}`,
-    };
-  },
-);
+const assigneeAllowlistIssue = ({ issueTracker }: { readonly issueTracker: IssueTrackerConfig }) => {
+  const format = assigneeIdentityFormats.get(issueTracker.type);
+  if (!format) return undefined;
+  const invalid = (issueTracker.assigneeAllowlist ?? []).filter((entry) => !format.matches(entry));
+  if (invalid.length === 0) return undefined;
+  return {
+    path: ["issueTracker", "assigneeAllowlist"],
+    issue: `Expected each assignee allowlist entry to be ${format.expected}, got ${invalid.join(", ")}`,
+  };
+};
+
+const assigneeAllowlistFitsTracker = Schema.makeFilter(assigneeAllowlistIssue);
 
 export const WorkspaceUpdate = Schema.Struct(workspaceUpdateFields).check(assigneeAllowlistFitsTracker);
 export type WorkspaceUpdate = typeof WorkspaceUpdate.Type;

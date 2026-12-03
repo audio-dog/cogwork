@@ -22,6 +22,15 @@ import {
   ungrantedAccess,
 } from "./external-harness-runtime-fixtures";
 
+const throwOnLaunch = (failure: Error) => (): never => {
+  throw failure;
+};
+
+const recordEvent = (seen: Array<AgUiEvent>) => (event: AgUiEvent) =>
+  Effect.sync(() => {
+    seen.push(event);
+  });
+
 describe("external Harness runtime launch", { timeout: 30_000 }, () => {
   it.layer(harnessRunnerLayer)((it) => {
     it.effect("resolves the native session handle before descriptor projection", () =>
@@ -111,11 +120,10 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
       Effect.gen(function* () {
         const probe = new ControlledProbe();
         const nativeFailure = new Error("controlled executable missing");
+        const base = descriptor([], probe);
         const controlledDescriptor: ExternalHarnessDescriptor<ControlledAdapter> = {
-          ...descriptor([], probe),
-          makeAdapter: () => {
-            throw nativeFailure;
-          },
+          ...base,
+          makeAdapter: throwOnLaunch(nativeFailure),
         };
         const harness = makeHarness(controlledDescriptor);
         const error = yield* harness
@@ -202,10 +210,7 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
         );
         const error = yield* harness
           .run({ plan: request, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
-          .pipe(
-            Stream.runForEach((event) => Effect.sync(() => seen.push(event))),
-            Effect.flip,
-          );
+          .pipe(Stream.runForEach(recordEvent(seen)), Effect.flip);
 
         assert.strictEqual(error.reason, "turn");
         assert.strictEqual(error.retryable, true);

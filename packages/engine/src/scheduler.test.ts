@@ -12,6 +12,7 @@ import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
 import * as Ref from "effect/Ref";
@@ -59,8 +60,9 @@ const workflowRunStub = Layer.effect(
   WorkflowRun,
   Effect.gen(function* () {
     const { state } = yield* Probe;
+    const unavailableRun = WorkflowRun.defaultValue();
     return {
-      ...WorkflowRun.defaultValue(),
+      ...unavailableRun,
       execute: (admission: TriggerAdmission) =>
         Ref.modify(state, (current) => [
           current.declined.has(itemOf(admission)) ? ("waiting" as const) : ("completed" as const),
@@ -70,19 +72,19 @@ const workflowRunStub = Layer.effect(
   }),
 );
 
+const unavailableObservation = TriggerObservation.defaultValue();
+
+const schedulerDependencies = (admissions: ReadonlyArray<TriggerAdmission>) =>
+  Layer.mergeAll(
+    workflowRunStub,
+    Layer.succeed(TriggerObservation, { ...unavailableObservation, eligible: Exit.succeed(admissions) }),
+    Layer.succeed(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
+    runLedgerLayer,
+  ).pipe(Layer.provideMerge(Probe.layer));
+
 const testLayer = (admissions: ReadonlyArray<TriggerAdmission>) =>
   schedulerLayer({ globalLimit: 10, perWorkspaceLimit: 4, dailyBudget: 100 }).pipe(
-    Layer.provideMerge(
-      Layer.mergeAll(
-        workflowRunStub,
-        Layer.succeed(TriggerObservation, {
-          ...TriggerObservation.defaultValue(),
-          eligible: Effect.succeed(admissions),
-        }),
-        Layer.succeed(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
-        runLedgerLayer,
-      ).pipe(Layer.provideMerge(Probe.layer)),
-    ),
+    Layer.provideMerge(schedulerDependencies(admissions)),
   );
 
 const setDeclined = Effect.fn("SchedulerTest.setDeclined")(function* (declined: ReadonlySet<string>) {
@@ -184,7 +186,7 @@ const inFlightLayer = (admissions: ReadonlyArray<TriggerAdmission>, job: Job) =>
   schedulerLayer(config).pipe(
     Layer.provide([
       Layer.succeed(WorkspaceRegistry, readOnlyRegistry(registry)),
-      Layer.mock(TriggerObservation, { eligible: Effect.succeed(admissions), catalog: [] }),
+      Layer.mock(TriggerObservation, { eligible: Exit.succeed(admissions), catalog: [] }),
       Layer.unwrap(
         Effect.gen(function* () {
           const gates = yield* JobGates;

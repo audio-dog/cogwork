@@ -107,8 +107,9 @@ describe("TriggerObservation filters", () => {
     Effect.gen(function* () {
       const latest = yield* Ref.make<string | null>(null);
       const seen = yield* Ref.make<ReadonlySet<string>>(new Set());
+      const base = coordinationService(Effect.succeed([]), yield* Ref.make(0), latest);
       const coordination = {
-        ...coordinationService(Effect.succeed([]), yield* Ref.make(0), latest),
+        ...base,
         observe: (_ref: WorkItemRef, revision: string) =>
           Ref.modify(
             seen,

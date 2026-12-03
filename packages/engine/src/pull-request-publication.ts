@@ -6,6 +6,7 @@ import type {
 } from "@cogwork/contracts";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 
 import { Coordination } from "./coordination";
@@ -162,10 +163,9 @@ const pushToOpenPullRequest = Effect.fn("PullRequestPublication.pushToOpen")(fun
 
 const stackAbove = Effect.fn("PullRequestPublication.stackAbove")(function* (
   workspace: RegisteredWorkspace,
-  below: number | null,
+  below: number,
   pullRequest: number,
 ) {
-  if (below === null) return null;
   return yield* (yield* SourceControlProvider)
     .stackPullRequest(workspace, below, pullRequest)
     .pipe(Effect.mapError(failedAt("stack")));
@@ -193,7 +193,8 @@ export const publish = Effect.fn("PullRequestPublication.publish")(
       existing === null
         ? yield* openPullRequest(request, input, target.base)
         : yield* pushToOpenPullRequest(request, existing, target.base);
-    const stack = yield* stackAbove(request.workspace, target.below, pullRequest.number);
+    const stack =
+      target.below === null ? null : yield* stackAbove(request.workspace, target.below, pullRequest.number);
     return { status: "published" as const, ...pullRequest, stack };
   },
   Effect.catchTag("PublicationFailed", ({ step, reason }) =>
@@ -223,10 +224,9 @@ const isDirectlyAbove = (
 
 const missingStackEntry = Effect.fn("PullRequestPublication.missingStackEntry")(function* (
   workspace: RegisteredWorkspace,
-  below: number | null,
+  below: number,
   pullRequest: number,
 ) {
-  if (below === null) return null;
   const open = yield* (yield* SourceControlProvider).openPullRequests(workspace);
   const stackOf = (number: number) => open.find((candidate) => candidate.number === number)?.stack;
   return isDirectlyAbove(stackOf(pullRequest), stackOf(below))
@@ -246,7 +246,9 @@ export const verify = Effect.fn("PullRequestPublication.verify")(
     const mismatch = mismatchOf(request, target.base, existing);
     if (mismatch)
       return `${missing}: its open pull request #${existing.number} has ${mismatch.field} ${mismatch.found}`;
-    return yield* missingStackEntry(request.workspace, target.below, existing.number);
+    return target.below === null
+      ? null
+      : yield* missingStackEntry(request.workspace, target.below, existing.number);
   },
-  Effect.catchTag("PublicationFailed", ({ reason }) => Effect.succeed(reason)),
+  Effect.catchTag("PublicationFailed", ({ reason }) => Exit.succeed(reason)),
 );

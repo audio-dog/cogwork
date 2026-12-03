@@ -83,6 +83,26 @@ const linkedSystems = (admission: TriggerAdmission) => [
   ...new Set(resourceReferencesOf(admissionProse(admission)).map(({ system }) => system)),
 ];
 
+const readRequirements = (
+  switchedOn: ReadonlyArray<PluginContribution>,
+  system: ResourceSystem,
+): ReadonlyArray<McpRequirement> => {
+  const readers = switchedOn.flatMap((contribution) =>
+    readsSystem(contribution, system) ? [contribution.id] : [],
+  );
+  return readers.length === 0
+    ? []
+    : [
+        {
+          candidates: readers,
+          unadmitted: HarnessPreflight.ResourceUnread({
+            system,
+            readers: readers.map((reader) => NeedIdentity.make(reader)),
+          }),
+        },
+      ];
+};
+
 const mcpRequirements = (
   requires: ReadonlyArray<NeedIdentity>,
   systems: ReadonlyArray<ResourceSystem>,
@@ -97,21 +117,7 @@ const mcpRequirements = (
       candidates: [id],
       unadmitted: HarnessPreflight.NeedMissing({ need: NeedIdentity.make(id) }),
     }));
-  const read = systems.flatMap((system) => {
-    const readers = switchedOn
-      .filter((contribution) => readsSystem(contribution, system))
-      .map(({ id }) => id);
-    if (readers.length === 0) return [];
-    return [
-      {
-        candidates: readers,
-        unadmitted: HarnessPreflight.ResourceUnread({
-          system,
-          readers: readers.map((reader) => NeedIdentity.make(reader)),
-        }),
-      },
-    ];
-  });
+  const read = systems.flatMap((system) => readRequirements(switchedOn, system));
   return [...required, ...read];
 };
 
@@ -301,10 +307,9 @@ export const make = Effect.gen(function* () {
     });
 
   const resendResumption = Effect.fn("RunPreparation.resendResumption")(function* (
-    resend: RunPreparationInput["resend"],
+    resend: NonNullable<RunPreparationInput["resend"]>,
     selectedHarness: HarnessName,
   ) {
-    if (resend === null) return null;
     const sessionId = (yield* ledger.getRun(resend.run))?.session ?? null;
     const session = sessionId === null ? null : yield* ledger.getSession(sessionId);
     const resumable = session?.harness === selectedHarness && sessionResumable(session);
@@ -320,7 +325,10 @@ export const make = Effect.gen(function* () {
       handback === null || admission.lineage.parent === null ? null : RunId.make(admission.lineage.parent);
     const resumedAttempt = input.pendingPlanAttempt ?? handedBackAttempt;
     const resumedRun = resumedAttempt === null ? null : yield* ledger.getRun(resumedAttempt);
-    const resent = resumedAttempt === null ? yield* resendResumption(input.resend, input.harness) : null;
+    const resent =
+      resumedAttempt === null && input.resend !== null
+        ? yield* resendResumption(input.resend, input.harness)
+        : null;
     const resumedSession = resumedRun?.session ?? resent?.session ?? null;
     const checkout = yield* ensureCheckout(
       admission,

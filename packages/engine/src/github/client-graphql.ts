@@ -14,33 +14,37 @@ const PageInfo = Schema.Struct({
   endCursor: Schema.NullOr(Schema.String),
 });
 
+const ClosingReferencesPull = Schema.Struct({
+  number: Schema.Finite,
+  closingIssuesReferences: Schema.Struct({
+    nodes: Schema.Array(
+      Schema.NullOr(
+        Schema.Struct({
+          number: Schema.Finite,
+          repository: Schema.NullOr(Schema.Struct({ nameWithOwner: Schema.String })),
+        }),
+      ),
+    ),
+  }),
+});
+
 const ClosingReferencesPayload = Schema.Struct({
   repository: Schema.NullOr(
     Schema.Struct({
       pullRequests: Schema.Struct({
         pageInfo: PageInfo,
-        nodes: Schema.Array(
-          Schema.NullOr(
-            Schema.Struct({
-              number: Schema.Finite,
-              closingIssuesReferences: Schema.Struct({
-                nodes: Schema.Array(
-                  Schema.NullOr(
-                    Schema.Struct({
-                      number: Schema.Finite,
-                      repository: Schema.NullOr(Schema.Struct({ nameWithOwner: Schema.String })),
-                    }),
-                  ),
-                ),
-              }),
-            }),
-          ),
-        ),
+        nodes: Schema.Array(Schema.NullOr(ClosingReferencesPull)),
       }),
     }),
   ),
 });
 export const decodeClosingReferences = Schema.decodeUnknownEffect(ClosingReferencesPayload);
+
+const IssuePullReferenceSource = Schema.Struct({
+  body: Schema.optional(Schema.NullOr(Schema.String)),
+  merged: Schema.optional(Schema.Boolean),
+  repository: Schema.optional(Schema.Struct({ nameWithOwner: Schema.String })),
+});
 
 const IssuePullReferencesPayload = Schema.Struct({
   repository: Schema.NullOr(
@@ -49,17 +53,7 @@ const IssuePullReferencesPayload = Schema.Struct({
         Schema.Struct({
           timelineItems: Schema.Struct({
             pageInfo: PageInfo,
-            nodes: Schema.Array(
-              Schema.NullOr(
-                Schema.Struct({
-                  source: Schema.Struct({
-                    body: Schema.optional(Schema.NullOr(Schema.String)),
-                    merged: Schema.optional(Schema.Boolean),
-                    repository: Schema.optional(Schema.Struct({ nameWithOwner: Schema.String })),
-                  }),
-                }),
-              ),
-            ),
+            nodes: Schema.Array(Schema.NullOr(Schema.Struct({ source: IssuePullReferenceSource }))),
           }),
         }),
       ),
@@ -180,38 +174,35 @@ query IssuePullReferences($owner: String!, $name: String!, $number: Int!, $curso
   }
 }`;
 
+const issuePullReference = (
+  source: typeof IssuePullReferenceSource.Type | undefined,
+): ReadonlyArray<RawIssuePullReference> => {
+  if (source?.body === undefined || source.merged === undefined || source.repository === undefined) {
+    return [];
+  }
+  return [{ body: source.body ?? "", merged: source.merged, repository: source.repository.nameWithOwner }];
+};
+
 export const issuePullReferencesPage = (payload: typeof IssuePullReferencesPayload.Type) => {
   const timeline = payload.repository?.issue?.timelineItems;
-  const references = (timeline?.nodes ?? []).flatMap((event) => {
-    const source = event?.source;
-    if (source?.body === undefined || source.merged === undefined || source.repository === undefined) {
-      return [];
-    }
-    return [
-      {
-        body: source.body ?? "",
-        merged: source.merged,
-        repository: source.repository.nameWithOwner,
-      } satisfies RawIssuePullReference,
-    ];
-  });
+  const references = (timeline?.nodes ?? []).flatMap((event) => issuePullReference(event?.source));
   const nextCursor = timeline?.pageInfo.hasNextPage ? timeline.pageInfo.endCursor : null;
   return { references, nextCursor };
 };
 
 const sameRepository = (left: string, right: string) => left.toLowerCase() === right.toLowerCase();
 
+const closingIssueNumbers = (pull: typeof ClosingReferencesPull.Type, nameWithOwner: string) =>
+  pull.closingIssuesReferences.nodes.flatMap((issue) =>
+    issue?.repository && sameRepository(issue.repository.nameWithOwner, nameWithOwner) ? [issue.number] : [],
+  );
+
 export const closingReferencesFor = (repo: GitHubRepoRef, payload: typeof ClosingReferencesPayload.Type) => {
   const nameWithOwner = `${repo.owner}/${repo.name}`;
   return new Map(
-    (payload.repository?.pullRequests.nodes ?? []).flatMap((pull) => {
-      if (!pull) return [];
-      const references = pull.closingIssuesReferences.nodes.flatMap((issue) => {
-        if (!issue?.repository || !sameRepository(issue.repository.nameWithOwner, nameWithOwner)) return [];
-        return [issue.number];
-      });
-      return [[pull.number, references] as const];
-    }),
+    (payload.repository?.pullRequests.nodes ?? []).flatMap((pull) =>
+      pull ? [[pull.number, closingIssueNumbers(pull, nameWithOwner)] as const] : [],
+    ),
   );
 };
 
@@ -233,22 +224,16 @@ export const graphQlData = (
   };
 };
 
-const issueFieldEntry = (
+const issueFieldEntries = (
   value: typeof IssueFieldValueNode.Type,
-): readonly [GitHubIssueFieldId, string] | null => {
-  if (value.__typename !== "IssueFieldSingleSelectValue" || !value.name) return null;
+): ReadonlyArray<readonly [GitHubIssueFieldId, string]> => {
+  if (value.__typename !== "IssueFieldSingleSelectValue" || !value.name) return [];
   const fieldId = value.field?.fullDatabaseId;
-  return fieldId ? [fieldId, value.name] : null;
+  return fieldId ? [[fieldId, value.name]] : [];
 };
 
 const issueFieldValues = (values: ReadonlyArray<typeof IssueFieldValueNode.Type | null>) =>
-  new Map(
-    values.flatMap((value) => {
-      if (!value) return [];
-      const entry = issueFieldEntry(value);
-      return entry ? [entry] : [];
-    }),
-  );
+  new Map(values.flatMap((value) => (value ? issueFieldEntries(value) : [])));
 
 export interface IssueFieldValueState {
   readonly nodeId: string;

@@ -8,6 +8,7 @@ import {
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Ref from "effect/Ref";
 import { TestConsole } from "effect/testing";
 
@@ -21,7 +22,7 @@ const issue = WorkItemRef.cases.Issue.make({
 const noWorktree: StartOverPreview = { runs: 3, branch: null, unpushedCommits: 0, pullRequest: null };
 
 const daemonOf = (sent: Ref.Ref<ReadonlyArray<WorkItemRef>>, preview = noWorktree) => ({
-  preview: () => Effect.succeed(preview),
+  preview: () => Exit.succeed(preview),
   startOver: (item: WorkItemRef) => Ref.update(sent, (items) => [...items, item]),
 });
 

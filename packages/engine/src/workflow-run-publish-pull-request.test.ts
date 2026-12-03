@@ -118,7 +118,7 @@ const runPublishing = Effect.fn("test.runPublishing")(
             ? Effect.fail(retryableReadFailure)
             : Effect.map(Ref.get(openPullRequests), (current) => current.at(0) ?? null),
         ),
-      pullRequestState: () => Effect.succeed(openBelow),
+      pullRequestState: () => Effect.succeed({ ...openBelow }),
       stackPullRequest: (_selected, below, pullRequest) =>
         recordWrite(`stack ${pullRequest} on ${below}`).pipe(
           Effect.andThen(Ref.update(stacked, (current) => [...current, pullRequest])),

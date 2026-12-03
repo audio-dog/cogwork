@@ -230,7 +230,7 @@ describe("Workflow Operation result", () => {
       ],
     });
     const target = document.operations[0];
-    if (!target) return assert.fail("missing Operation");
+    assert.isDefined(target, "missing Operation");
 
     assert.lengthOf(matchWorkflowTransitions(target, { decision: "yes" }), 2);
     assert.lengthOf(matchWorkflowTransitions(target, { decision: "no" }), 1);

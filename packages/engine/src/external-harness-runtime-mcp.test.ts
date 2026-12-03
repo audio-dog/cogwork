@@ -27,6 +27,26 @@ import {
 import { mcpBearerEnvironmentName } from "./external-harness-runtime-workspace";
 import { make } from "./harness";
 
+const setHostVariable = (name: string, value: string) =>
+  Effect.sync(() => {
+    Reflect.set(process.env, name, value);
+  });
+
+const unsetHostVariable = (name: string) =>
+  Effect.sync(() => {
+    Reflect.deleteProperty(process.env, name);
+  });
+
+const setHostVariables = (names: ReadonlyArray<string>, value: string) =>
+  Effect.forEach(names, (name) => setHostVariable(name, value), { concurrency: 1, discard: true });
+
+const restoreHostVariables = (original: Record<string, string | undefined>) =>
+  Effect.forEach(
+    Object.entries(original),
+    ([name, value]) => (value === undefined ? unsetHostVariable(name) : setHostVariable(name, value)),
+    { concurrency: 1, discard: true },
+  );
+
 describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
   it.layer(harnessRunnerLayer)((it) => {
     it.effect("projects public and authenticated MCP servers with collision-safe live secrets per Run", () =>
@@ -128,24 +148,10 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
           ).pipe(
             Effect.orDie,
             Effect.map((entries) => Object.fromEntries(entries)),
-            Effect.tap(() =>
-              Effect.sync(() =>
-                Object.assign(
-                  process.env,
-                  Object.fromEntries(bearerNames.map((environmentName) => [environmentName, "host-bearer"])),
-                ),
-              ),
-            ),
+            Effect.tap(() => setHostVariables(bearerNames, "host-bearer")),
           ),
           () => Effect.forEach(["first", "rotated"], runWith, { concurrency: 1, discard: true }),
-          (original) =>
-            Effect.sync(() =>
-              Object.entries(original).map(([environmentName, value]) =>
-                value === undefined
-                  ? Reflect.deleteProperty(process.env, environmentName)
-                  : Reflect.set(process.env, environmentName, value),
-              ),
-            ),
+          restoreHostVariables,
         );
         assert.deepStrictEqual(observations, [
           {
@@ -184,6 +190,20 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
           const capabilities = runtimeCapabilities(options);
           const sandbox = getSandbox(capabilities);
           const projection = getWorkspaceProjection(capabilities);
+          const assertProjectionThenMoveMarker = ([
+            markerExists,
+            relativeMarkerExists,
+            traversalEscapeRejected,
+            virtualMarkerExists,
+          ]: ReadonlyArray<boolean>) => {
+            assert.strictEqual(projection.root, "/workspace");
+            assert.strictEqual(projection.skills.length, 0);
+            assert.isTrue(markerExists);
+            assert.isTrue(relativeMarkerExists);
+            assert.isTrue(traversalEscapeRejected);
+            assert.isTrue(virtualMarkerExists);
+            return sandbox.fs.write(projection.markerPath, "gitdir: /elsewhere\n");
+          };
           return Promise.all([
             sandbox.fs.exists(projection.markerPath),
             sandbox.fs.exists(".git"),
@@ -194,15 +214,7 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
                 error.message.includes('path "../outside" resolves outside the sandbox root'),
             ),
             sandbox.fs.exists("/workspace/.git"),
-          ]).then(([markerExists, relativeMarkerExists, traversalEscapeRejected, virtualMarkerExists]) => {
-            assert.strictEqual(projection.root, "/workspace");
-            assert.strictEqual(projection.skills.length, 0);
-            assert.isTrue(markerExists);
-            assert.isTrue(relativeMarkerExists);
-            assert.isTrue(traversalEscapeRejected);
-            assert.isTrue(virtualMarkerExists);
-            return sandbox.fs.write(projection.markerPath, "gitdir: /elsewhere\n");
-          });
+          ]).then(assertProjectionThenMoveMarker);
         };
         const base = descriptor(terminalEvents, probe);
         const nativeDescriptor: ExternalHarnessDescriptor<ControlledAdapter> = {

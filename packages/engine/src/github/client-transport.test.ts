@@ -1,9 +1,8 @@
 import { issueTrackerErrorIsPermanent } from "@cogwork/contracts";
-import { assert, describe, it } from "@effect/vitest";
+import { assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import { TestClock } from "effect/testing";
-import { vi } from "vitest";
 
 import type { IssueTrackerError } from "../issue-tracker";
 import { GitHubClient, type GitHubClientService } from "./client";
@@ -44,21 +43,21 @@ const transientWrite = (
 };
 
 describe("GitHub client", () => {
-  it.effect("retries a read after its response body reaches the attempt deadline", () => {
-    const response = vi
-      .fn<() => Response>()
-      .mockReturnValueOnce(hangingResponse("["))
-      .mockReturnValue(jsonResponse([]));
-    const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(response()));
+  const stalledReadResponse = vi
+    .fn<() => Response>()
+    .mockReturnValueOnce(hangingResponse("["))
+    .mockReturnValue(jsonResponse([]));
+  const stalledReadFetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(stalledReadResponse()));
 
-    return Effect.gen(function* () {
+  it.effect("retries a read after its response body reaches the attempt deadline", () =>
+    Effect.gen(function* () {
       const client = yield* GitHubClient;
       const operation = yield* Effect.forkChild(client.listIssues(repo));
       yield* TestClock.adjust("1 minute");
-      assert.strictEqual(fetch.mock.calls.length, 2);
+      assert.strictEqual(stalledReadFetch.mock.calls.length, 2);
       assert.deepStrictEqual(yield* Fiber.join(operation), []);
-    }).pipe(withFetchClient(fetch));
-  });
+    }).pipe(withFetchClient(stalledReadFetch)),
+  );
 
   it.effect("retries a transient label removal", () =>
     transientWrite(503, (client) => client.removeLabel(repo, 287, "cogwork:claimed")),
@@ -70,63 +69,65 @@ describe("GitHub client", () => {
 
   it.effect("does not retry a rejected write", () => rejectedWrite(401, "auth"));
 
-  it.effect("marks a refused write permanent", () => {
-    const fetch = vi.fn<typeof globalThis.fetch>(() =>
-      Promise.resolve(jsonResponse({ message: "Resource not accessible by integration" }, 403)),
-    );
+  const refusedWriteFetch = vi.fn<typeof globalThis.fetch>(() =>
+    Promise.resolve(jsonResponse({ message: "Resource not accessible by integration" }, 403)),
+  );
 
-    return Effect.gen(function* () {
+  it.effect("marks a refused write permanent", () =>
+    Effect.gen(function* () {
       const client = yield* GitHubClient;
       const error = yield* Effect.flip(client.createComment(repo, 287, "claim"));
       assert.strictEqual(error.reason, "unavailable");
       assert.strictEqual(error.retryable, false);
       assert.isTrue(issueTrackerErrorIsPermanent(error));
-    }).pipe(withFetchClient(fetch));
-  });
+    }).pipe(withFetchClient(refusedWriteFetch)),
+  );
 
-  it.effect("keeps a throttled write non-permanent", () => {
-    const response = jsonResponse(
-      { message: "You have exceeded a secondary rate limit. Please wait before retrying." },
-      403,
-    );
-    const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(response));
+  const throttledResponse = jsonResponse(
+    { message: "You have exceeded a secondary rate limit. Please wait before retrying." },
+    403,
+  );
+  const throttledWriteFetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(throttledResponse));
 
-    return Effect.gen(function* () {
+  it.effect("keeps a throttled write non-permanent", () =>
+    Effect.gen(function* () {
       const client = yield* GitHubClient;
       const error = yield* Effect.flip(client.createComment(repo, 287, "claim"));
       assert.strictEqual(error.reason, "rate-limited");
       assert.isFalse(issueTrackerErrorIsPermanent(error));
-    }).pipe(withFetchClient(fetch));
-  });
+    }).pipe(withFetchClient(throttledWriteFetch)),
+  );
 
-  it.effect("uses the default cooldown for a secondary limit without retry-after", () => {
-    const response = vi
-      .fn<() => Response>()
-      .mockReturnValueOnce(
-        jsonResponse(
-          { message: "You have exceeded a secondary rate limit. Please wait before retrying." },
-          403,
-          { "x-ratelimit-reset": "4102444800" },
-        ),
-      )
-      .mockReturnValue(jsonResponse());
-    const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(response()));
+  const secondaryLimitResponse = vi
+    .fn<() => Response>()
+    .mockReturnValueOnce(
+      jsonResponse(
+        { message: "You have exceeded a secondary rate limit. Please wait before retrying." },
+        403,
+        { "x-ratelimit-reset": "4102444800" },
+      ),
+    )
+    .mockReturnValue(jsonResponse());
+  const secondaryLimitFetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(secondaryLimitResponse()));
 
-    return Effect.gen(function* () {
+  it.effect("uses the default cooldown for a secondary limit without retry-after", () =>
+    Effect.gen(function* () {
       const client = yield* GitHubClient;
       yield* Effect.flip(client.createComment(repo, 287, "claim"));
       yield* TestClock.adjust("1 minute");
       yield* client.createComment(repo, 287, "claim");
-      assert.strictEqual(fetch.mock.calls.length, 2);
-    }).pipe(withFetchClient(fetch));
-  });
+      assert.strictEqual(secondaryLimitFetch.mock.calls.length, 2);
+    }).pipe(withFetchClient(secondaryLimitFetch)),
+  );
 
-  it.effect("waits for a slow secondary-limit response body", () => {
-    const { body, response } = controlledJsonResponse(403);
-    const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(response));
+  const slowSecondaryLimit = controlledJsonResponse(403);
+  const slowSecondaryLimitFetch = vi.fn<typeof globalThis.fetch>(() =>
+    Promise.resolve(slowSecondaryLimit.response),
+  );
 
-    return Effect.gen(function* () {
-      const controller = yield* Effect.promise(() => body);
+  it.effect("waits for a slow secondary-limit response body", () =>
+    Effect.gen(function* () {
+      const controller = yield* Effect.promise(() => slowSecondaryLimit.body);
       const client = yield* GitHubClient;
       const operation = yield* Effect.forkChild(client.createComment(repo, 287, "claim"));
       yield* TestClock.adjust("2 seconds");
@@ -139,23 +140,23 @@ describe("GitHub client", () => {
       const error = yield* Effect.flip(Fiber.join(operation));
       assert.strictEqual(error.reason, "rate-limited");
       assert.isFalse(issueTrackerErrorIsPermanent(error));
-    }).pipe(withFetchClient(fetch));
-  });
+    }).pipe(withFetchClient(slowSecondaryLimitFetch)),
+  );
 
-  it.effect("keeps an unreadable forbidden response non-permanent", () => {
-    const fetch = vi.fn<typeof globalThis.fetch>(() =>
-      Promise.resolve(hangingResponse("{", 403, { "x-accepted-github-permissions": "issues=write" })),
-    );
+  const unreadableForbiddenFetch = vi.fn<typeof globalThis.fetch>(() =>
+    Promise.resolve(hangingResponse("{", 403, { "x-accepted-github-permissions": "issues=write" })),
+  );
 
-    return Effect.gen(function* () {
+  it.effect("keeps an unreadable forbidden response non-permanent", () =>
+    Effect.gen(function* () {
       const client = yield* GitHubClient;
       const operation = yield* Effect.forkChild(client.createComment(repo, 287, "claim"));
       yield* TestClock.adjust("3 minutes");
       const error = yield* Effect.flip(Fiber.join(operation));
       assert.isFalse(issueTrackerErrorIsPermanent(error));
-      assert.strictEqual(fetch.mock.calls.length, 1);
-    }).pipe(withFetchClient(fetch));
-  });
+      assert.strictEqual(unreadableForbiddenFetch.mock.calls.length, 1);
+    }).pipe(withFetchClient(unreadableForbiddenFetch)),
+  );
 
   it.effect("does not retry a permanent write failure", () => rejectedWrite(422, "unavailable"));
 });

@@ -212,17 +212,21 @@ const workContextProse = ({ admission, lineageArtifacts }: RunPlanFacts) => {
   );
 };
 
-const gitOperationFact = (inProgress: GitOperationInProgress | null) => {
-  if (inProgress === null) return {};
-  const { operation, unmergedPaths } = inProgress;
-  return {
-    gitOperationInProgress: {
-      operation,
-      unmergedPaths,
-      instruction: `This ${operation} was in progress in the worktree when the last Run of this work item ended. Finish or abort it before any other work.`,
-    },
-  };
-};
+const gitOperationFact = ({ operation, unmergedPaths }: GitOperationInProgress) => ({
+  operation,
+  unmergedPaths,
+  instruction: `This ${operation} was in progress in the worktree when the last Run of this work item ended. Finish or abort it before any other work.`,
+});
+
+const workContextFacts = (
+  facts: ConstructorParameters<typeof RunPlanWorkContextFacts>[0],
+  inProgress: GitOperationInProgress | null,
+) =>
+  RunPlanWorkContextFacts.make(
+    inProgress === null
+      ? facts
+      : Struct.assign(facts, { gitOperationInProgress: gitOperationFact(inProgress) }),
+  );
 
 const operationMessage = (operation: WorkflowOperation, handback: HandbackRecord | null) => {
   const request = `Run Workflow Operation: ${operation.name}`;
@@ -294,13 +298,15 @@ const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: Readon
         workItem: WorkItemId.make(keyOf(admission.event.key)),
         url: admission.event.subject?.url ?? null,
       }),
-      facts: RunPlanWorkContextFacts.make({
-        assignees: [],
-        openBlockers: 0,
-        claim: facts.claim,
-        priority: admission.event.priority ?? defaultPriority,
-        ...gitOperationFact(facts.gitOperationInProgress),
-      }),
+      facts: workContextFacts(
+        {
+          assignees: [],
+          openBlockers: 0,
+          claim: facts.claim,
+          priority: admission.event.priority ?? defaultPriority,
+        },
+        facts.gitOperationInProgress,
+      ),
       prose,
       resourceReferences: resourceReferencesOf(prose),
       observation,

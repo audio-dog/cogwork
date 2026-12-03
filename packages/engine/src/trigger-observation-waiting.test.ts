@@ -90,8 +90,9 @@ describe("TriggerObservation queue", () => {
         });
 
         yield* observation.recordRejection(admission, "No MCP server that reads notion is ready");
+        const rejectedQueue = queueRow(yield* observation.queue);
         const rejected = {
-          ...queueRow(yield* observation.queue),
+          ...rejectedQueue,
           offered: (yield* observation.eligible).length,
         };
         yield* observation.clearRejection(admission);

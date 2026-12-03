@@ -15,10 +15,7 @@ const parseWorktreeBlock = (block: string) => {
 export const parseWorktrees = (stdout: string) => {
   const parsed = stdout.split("\0\0").filter(Boolean).map(parseWorktreeBlock);
   return {
-    entries: parsed.flatMap(({ entry, prunable }) => {
-      if (!entry || prunable) return [];
-      return [entry];
-    }),
+    entries: parsed.flatMap(({ entry, prunable }) => (!entry || prunable ? [] : [entry])),
     hasPrunable: parsed.some(({ prunable }) => prunable),
   };
 };
@@ -36,12 +33,11 @@ export const parseDivergence = (stdout: string) => {
   return { ahead, behind } satisfies Git.BranchDivergence;
 };
 
-export const parseRefObjects = (output: string) =>
-  new Map(
-    output.split("\n").flatMap((line) => {
-      const [objectId, ref] = line.split("\t");
-      const missingRefPart = !objectId || !ref;
-      if (missingRefPart) return [];
-      return [[ref, objectId] as const];
-    }),
-  );
+const refObjectOf = (line: string) => {
+  const [objectId, ref] = line.split("\t");
+  const missingRefPart = !objectId || !ref;
+  if (missingRefPart) return [];
+  return [[ref, objectId] as const];
+};
+
+export const parseRefObjects = (output: string) => new Map(output.split("\n").flatMap(refObjectOf));

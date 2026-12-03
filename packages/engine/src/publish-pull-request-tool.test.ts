@@ -145,16 +145,16 @@ const publicationTools = Effect.fn("test.publicationTools")(function* (scenario:
     branch: BranchName.make(scenario.branch ?? runBranch),
     operation: "implement",
   });
-  const build = yield* EngineTools.make.pipe(
-    Effect.provide(
-      Layer.mergeAll(
-        Layer.effect(Worktree.WorktreeManager, Worktree.make).pipe(
-          Layer.provide(provide({ ...git, pushBranch }, fakeFs(recorder, {}))),
-        ),
-        Layer.mock(IssueTracker, {}),
-        Layer.succeed(SourceControlProvider, sourceControl),
-        coordinationWith(scenario.stackedOn ?? null),
-      ),
+  const worktreeLayer = Layer.effect(Worktree.WorktreeManager, Worktree.make).pipe(
+    Layer.provide(provide({ ...git, pushBranch }, fakeFs(recorder, {}))),
+  );
+  const build = yield* Effect.provide(
+    EngineTools.make,
+    Layer.mergeAll(
+      worktreeLayer,
+      Layer.mock(IssueTracker, {}),
+      Layer.succeed(SourceControlProvider, sourceControl),
+      coordinationWith(scenario.stackedOn ?? null),
     ),
   );
   const { tools } = yield* build(

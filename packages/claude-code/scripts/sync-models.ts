@@ -121,14 +121,14 @@ const commandOutput = Effect.fn("ClaudeModelSync.commandOutput")(function* (
   label: string,
 ) {
   const spawner = yield* ChildProcessSpawner;
-  const result = yield* Effect.scoped(
-    Effect.flatMap(spawner.spawn(command), (handle) =>
+  const result = yield* spawner.spawn(command).pipe(
+    Effect.flatMap((handle) =>
       Effect.all(
         { stdout: Stream.mkString(Stream.decodeText(handle.stdout)), exitCode: handle.exitCode },
         { concurrency: "unbounded" },
       ),
     ),
-  ).pipe(
+    Effect.scoped,
     Effect.timeoutOrElse({
       duration: commandDeadline,
       orElse: () => Effect.die(`${label} timed out after ${commandDeadline}`),

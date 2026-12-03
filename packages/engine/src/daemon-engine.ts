@@ -111,18 +111,18 @@ const providerTriggerSourcesLayer = <E, R>(
 ) =>
   Layer.effect(
     TriggerSources,
-    Effect.all([IssueTracker, SourceControlProvider, WorkspaceRegistry, WorkflowArtifactStore], {
-      concurrency: 1,
-    }).pipe(
-      Effect.map(([tracker, provider, registry, artifacts]) => {
-        const sources = [
-          trackerTriggerSourceOf("github", tracker, registry.state, artifacts),
-          trackerTriggerSourceOf("linear", tracker, registry.state, artifacts),
-          ...(provider.triggerSources ?? []),
-        ];
-        return combineTriggerSources([...sources, clockSourceOf(sources)]);
-      }),
-    ),
+    Effect.gen(function* () {
+      const tracker = yield* IssueTracker;
+      const provider = yield* SourceControlProvider;
+      const registry = yield* WorkspaceRegistry;
+      const artifacts = yield* WorkflowArtifactStore;
+      const sources = [
+        trackerTriggerSourceOf("github", tracker, registry.state, artifacts),
+        trackerTriggerSourceOf("linear", tracker, registry.state, artifacts),
+        ...(provider.triggerSources ?? []),
+      ];
+      return combineTriggerSources([...sources, clockSourceOf(sources)]);
+    }),
   ).pipe(Layer.provide(dependencies));
 
 export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
@@ -144,7 +144,7 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
   const connections = connectionStoreLayer.pipe(
     Layer.provide(controlStore),
     Layer.provide(credentials),
-    Layer.provide(connectionVerifierLayer.pipe(Layer.provide(githubClient))),
+    Layer.provide(Layer.provide(connectionVerifierLayer, githubClient)),
   );
   const plugins = pluginManagerLayer({
     catalogPath:
@@ -163,20 +163,19 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
     Layer.provide(githubClient),
     Layer.provide(registry),
   );
+  const coreRunLedger = Layer.provide(
+    Layer.unwrap(
+      Effect.map(ControlStore, (store) =>
+        store.health === "available" ? adapters.runLedger : memoryRunLedgerLayer,
+      ),
+    ),
+    controlStore,
+  );
   const runLedger: Layer.Layer<
     RunLedger,
     E | PlatformError | SqlError,
     R | FileSystem.FileSystem | Path.Path
-  > = runLedgerPublishingLayer.pipe(
-    Layer.provide(
-      Layer.unwrap(
-        Effect.map(ControlStore, (store) =>
-          store.health === "available" ? adapters.runLedger : memoryRunLedgerLayer,
-        ),
-      ).pipe(Layer.provide(controlStore)),
-    ),
-    Layer.provide(daemonEventBusLayer),
-  );
+  > = runLedgerPublishingLayer.pipe(Layer.provide(coreRunLedger), Layer.provide(daemonEventBusLayer));
   const runRecorder = runRecorderLayer.pipe(Layer.provide(runLedger), Layer.provide(daemonEventBusLayer));
   const sessionStore = SessionStore.layer.pipe(Layer.provide(runLedger), Layer.provide(runRecorder));
   const runnerRequirements = Layer.mergeAll(
@@ -222,10 +221,12 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
       ]);
     }),
   ).pipe(Layer.provide(Layer.mergeAll(providerTriggerSources, connections, coordination, slackClientLayer)));
+  const workflowCatalogContributions = Layer.provide(
+    workflowCatalogContributionsLayer,
+    Layer.merge(triggerSources, issueTracker),
+  );
   const workflows = workflowsLayer.pipe(
-    Layer.provide(
-      workflowCatalogContributionsLayer.pipe(Layer.provide(Layer.merge(triggerSources, issueTracker))),
-    ),
+    Layer.provide(workflowCatalogContributions),
     Layer.provide(machineReadiness),
     Layer.provide(Layer.mergeAll(controlStore, daemonEventBusLayer, harness)),
   );
@@ -307,22 +308,17 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
     runControlLayer,
     adapters.worktrees,
   );
-  return eventPublisherLayer.pipe(
-    Layer.provideMerge(
-      performanceRegressionSensorLayer({
-        appVersion: adapters.appVersion,
-        evidenceRoot: adapters.performanceEvidenceRoot,
-      }).pipe(
-        Layer.provideMerge(
-          Layer.unwrap(
-            Effect.map(ControlStore, (store) =>
-              schedulerLayer(
-                configFromControlStore(store.health === "available" ? store.seed : defaultControlStore),
-              ),
-            ),
-          ).pipe(Layer.provideMerge(base)),
-        ),
-      ),
+  const scheduler = Layer.unwrap(
+    Effect.map(ControlStore, (store) =>
+      schedulerLayer(configFromControlStore(store.health === "available" ? store.seed : defaultControlStore)),
     ),
   );
+  const performanceRegressionSensor = Layer.provideMerge(
+    performanceRegressionSensorLayer({
+      appVersion: adapters.appVersion,
+      evidenceRoot: adapters.performanceEvidenceRoot,
+    }),
+    Layer.provideMerge(scheduler, base),
+  );
+  return eventPublisherLayer.pipe(Layer.provideMerge(performanceRegressionSensor));
 }

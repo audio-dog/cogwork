@@ -26,4 +26,5 @@ export * from "./workflow-edit";
 export * from "./workflow-operation-result";
 export * from "./workflow-readiness";
 export * from "./workflow-validation";
+export * from "./workflow-validation-catalog";
 export * from "./workspace";

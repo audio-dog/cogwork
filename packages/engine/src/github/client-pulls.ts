@@ -134,20 +134,21 @@ export const make = (transport: GitHubTransport) => {
         repoPath(repo, `/pulls/${pullNumber}/reviews?per_page=100&page=${page}`),
       );
       const reviews = yield* Effect.mapError(decodeReviews(json), toUnavailable);
-      const current = reviews.flatMap(({ user, ...review }): ReadonlyArray<RawReview> => {
-        if (user === null) return [];
-        return [
-          {
-            id: review.id,
-            authorLogin: user.login,
-            authorAssociation: review.author_association ?? "NONE",
-            authorType: user.type,
-            state: review.state,
-            body: review.body ?? "",
-            submittedAtMillis: review.submitted_at ? commentMillis(review.submitted_at) : 0,
-          },
-        ];
-      });
+      const current = reviews.flatMap(({ user, ...review }): ReadonlyArray<RawReview> =>
+        user === null
+          ? []
+          : [
+              {
+                id: review.id,
+                authorLogin: user.login,
+                authorAssociation: review.author_association ?? "NONE",
+                authorType: user.type,
+                state: review.state,
+                body: review.body ?? "",
+                submittedAtMillis: review.submitted_at ? commentMillis(review.submitted_at) : 0,
+              },
+            ],
+      );
       if (reviews.length < 100) return current;
       return [...current, ...(yield* collect(page + 1))];
     });

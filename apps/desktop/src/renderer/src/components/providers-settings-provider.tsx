@@ -1,8 +1,10 @@
-import type { HarnessName } from "@cogwork/contracts";
-import { useAtomSet, useAtomValue } from "@effect/atom-react";
+import type { Board, HarnessName } from "@cogwork/contracts";
+import { useAtom, useAtomSet, useAtomValue } from "@effect/atom-react";
 import * as Exit from "effect/Exit";
+import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { createContext, type ReactNode, use, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { createContext, type ReactNode, use, useId } from "react";
 
 import {
   checkHarnessesAtom,
@@ -10,7 +12,7 @@ import {
   harnessReadinessAtom,
   setHarnessEnabledAtom,
 } from "../daemon/atoms";
-import { BoardResult, useBoard } from "../features/activity-session";
+import { BoardResult, boardResultAtom, useBoard } from "../features/activity-session";
 import { daemonFailureMessage } from "../features/daemon-failure";
 import {
   applyHarnessEnablement,
@@ -84,36 +86,67 @@ export const harnessCheckState = (
 export const providerMutationFailure = (
   result: AsyncResult.AsyncResult<unknown, unknown>,
   submission: ProviderMutationSubmission | null,
-): ProviderMutationFailure | null => {
-  const hasNoNewFailure =
-    submission === null || result === submission.previousResult || !AsyncResult.isFailure(result);
-  if (hasNoNewFailure) return null;
-  return { title: submission.failureTitle, message: daemonFailureMessage(result.cause) };
-};
+): ProviderMutationFailure | null =>
+  submission !== null && result !== submission.previousResult && AsyncResult.isFailure(result)
+    ? { title: submission.failureTitle, message: daemonFailureMessage(result.cause) }
+    : null;
+
+const chosenHarnessAtom = Atom.family((_instance: string) => Atom.make<HarnessName | null>(null));
+
+type Read = <A>(atom: Atom.Atom<A>) => A;
+
+const liveBoardOf = (result: BoardResult) => (BoardResult.$is("Success")(result) ? result.board : null);
+
+const readinessOf = (board: Board | null, readinessResult: Atom.Type<typeof harnessReadinessAtom>) =>
+  board?.harnesses ?? (AsyncResult.isSuccess(readinessResult) ? readinessResult.value : null);
+
+const unsettledOverlay = (read: Read, overlay: HarnessEnablementOverlay | null) =>
+  harnessEnablementView(liveBoardOf(read(boardResultAtom))?.controlStore ?? null, overlay).settled
+    ? null
+    : overlay;
+
+const unsettledCheck = (read: Read, submission: HarnessCheckSubmission | null) =>
+  harnessCheckState(
+    readinessOf(liveBoardOf(read(boardResultAtom)), read(harnessReadinessAtom))?.checkedAtMillis ?? null,
+    read(checkHarnessesAtom),
+    submission,
+  ).settled
+    ? null
+    : submission;
+
+const settlingAtom = <A,>(unsettled: (read: Read, value: A | null) => A | null) =>
+  Atom.writable(
+    (get) => unsettled(get, Option.getOrNull(get.self<A | null>())),
+    (ctx, value: A | null) => ctx.setSelf(unsettled((atom) => ctx.get(atom), value)),
+  );
+
+const enablementOverlayAtom = Atom.family((_instance: string) => settlingAtom(unsettledOverlay));
+const checkSubmissionAtom = Atom.family((_instance: string) => settlingAtom(unsettledCheck));
+const mutationSubmissionAtom = Atom.family((_instance: string) =>
+  Atom.make<ProviderMutationSubmission | null>(null),
+);
 
 export function Providers({ children }: { readonly children: ReactNode }) {
   const boardResult = useBoard();
   const catalogResult = useAtomValue(harnessCatalogsAtom);
   const readinessResult = useAtomValue(harnessReadinessAtom);
-  const [chosen, setChosen] = useState<HarnessName | null>(null);
-  const [enablementOverlay, setEnablementOverlay] = useState<HarnessEnablementOverlay | null>(null);
+  const instance = useId();
+  const [chosen, setChosen] = useAtom(chosenHarnessAtom(instance));
+  const [enablementOverlay, setEnablementOverlay] = useAtom(enablementOverlayAtom(instance));
   const checkHarnesses = useAtomSet(checkHarnessesAtom, { mode: "promiseExit" });
   const checkResult = useAtomValue(checkHarnessesAtom);
   const setEnabled = useAtomSet(setHarnessEnabledAtom, { mode: "promiseExit" });
   const enablement = useAtomValue(setHarnessEnabledAtom);
-  const [checkSubmission, setCheckSubmission] = useState<HarnessCheckSubmission | null>(null);
-  const [mutationSubmission, setMutationSubmission] = useState<ProviderMutationSubmission | null>(null);
+  const [checkSubmission, setCheckSubmission] = useAtom(checkSubmissionAtom(instance));
+  const [mutationSubmission, setMutationSubmission] = useAtom(mutationSubmissionAtom(instance));
 
-  const board = BoardResult.$is("Success")(boardResult) ? boardResult.board : null;
-  const queriedReadiness = AsyncResult.isSuccess(readinessResult) ? readinessResult.value : null;
-  const readiness = board?.harnesses ?? queriedReadiness;
+  const board = liveBoardOf(boardResult);
+  const readiness = readinessOf(board, readinessResult);
   const catalogs = AsyncResult.isSuccess(catalogResult) ? catalogResult.value : null;
   const boardControlStore = board?.controlStore ?? null;
-  const { controlStore, settled } = harnessEnablementView(boardControlStore, enablementOverlay);
-  if (settled) setEnablementOverlay(null);
+  const { controlStore } = harnessEnablementView(boardControlStore, enablementOverlay);
   const providers = applyHarnessEnablement(harnessItems(readiness, catalogs), controlStore);
   const checkState = harnessCheckState(readiness?.checkedAtMillis ?? null, checkResult, checkSubmission);
-  if (checkState.settled) setCheckSubmission(null);
   const mutationResult = mutationSubmission?.kind === "check" ? checkResult : enablement;
   const value: ProvidersValue = {
     state: {
@@ -144,8 +177,7 @@ export function Providers({ children }: { readonly children: ReactNode }) {
           previousResult: enablement,
         });
         void setEnabled({ payload: { harness, enabled } }).then((exit) => {
-          if (!Exit.isSuccess(exit)) return;
-          setEnablementOverlay({ base: boardControlStore, updated: exit.value });
+          if (Exit.isSuccess(exit)) setEnablementOverlay({ base: boardControlStore, updated: exit.value });
         });
       },
     },

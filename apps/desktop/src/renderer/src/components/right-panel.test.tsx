@@ -1,7 +1,7 @@
 import { RegistryContext } from "@effect/atom-react";
+import { describe, expect, it } from "@effect/vitest";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
 
 import { rightPanelAtom } from "../store/right-panel";
 import { RightPanel } from "./right-panel";

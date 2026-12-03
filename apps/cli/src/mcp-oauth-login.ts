@@ -78,6 +78,24 @@ const runAuth = (
     }),
   );
 
+const browserAuthorizationCode = (
+  config: McpOAuthLoginConfig,
+  authorizationUrl: URL,
+  expectedState: string,
+) =>
+  awaitLoopbackAuthorization({ authorizationUrl, expectedState, loginName: config.loginName }).pipe(
+    Effect.mapError((error) => failure(error.message)),
+    Effect.provide(loopbackServerLayer({ host: "127.0.0.1", port: config.redirectPort })),
+    Effect.scoped,
+    Effect.catchTag("ServeError", () =>
+      Effect.fail(
+        failure(
+          `Could not start the ${config.loginName} callback server on 127.0.0.1:${config.redirectPort}.`,
+        ),
+      ),
+    ),
+  );
+
 export const login = Effect.fn("mcp-oauth.login")(function* (config: McpOAuthLoginConfig) {
   const random = yield* SecureRandom.SecureRandom;
   const fetchFn = yield* FetchHttpClient.Fetch;
@@ -118,22 +136,7 @@ export const login = Effect.fn("mcp-oauth.login")(function* (config: McpOAuthLog
   if (first !== "REDIRECT" || !session.authorizationUrl) {
     return yield* failure(`${config.loginName} did not start browser authorization.`);
   }
-  const code = yield* awaitLoopbackAuthorization({
-    authorizationUrl: session.authorizationUrl,
-    expectedState: state,
-    loginName: config.loginName,
-  }).pipe(
-    Effect.mapError((error) => failure(error.message)),
-    Effect.provide(loopbackServerLayer({ host: "127.0.0.1", port: config.redirectPort })),
-    Effect.scoped,
-    Effect.catchTag("ServeError", () =>
-      Effect.fail(
-        failure(
-          `Could not start the ${config.loginName} callback server on 127.0.0.1:${config.redirectPort}.`,
-        ),
-      ),
-    ),
-  );
+  const code = yield* browserAuthorizationCode(config, session.authorizationUrl, state);
   const completed = yield* runAuth(fetchFn, provider, config, code);
   if (completed !== "AUTHORIZED" || !session.tokens || !session.client) {
     return yield* failure(`${config.loginName} did not complete authorization.`);

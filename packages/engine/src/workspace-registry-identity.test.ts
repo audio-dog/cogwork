@@ -33,6 +33,11 @@ type SystemErrorReason = Data.TaggedEnum<{
 }>;
 const SystemErrorReason = Data.taggedEnum<SystemErrorReason>();
 
+const withControlStoreSql = <A, E, R>(
+  storePath: string,
+  use: (sql: SqlClient.SqlClient) => Effect.Effect<A, E, R>,
+) => Effect.flatMap(SqlClient.SqlClient, use).pipe(Effect.provide(controlStoreClientLayer(storePath)));
+
 layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
   it.effect("mints distinct identities for duplicate display names and reloads from the Control store", () =>
     Effect.gen(function* () {
@@ -107,10 +112,10 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
         linkPaths: [".env"],
       });
       const invalidId = invalidChange.workspace.config.id;
-      yield* Effect.flatMap(
-        SqlClient.SqlClient,
+      yield* withControlStoreSql(
+        storePath,
         (sql) => sql`UPDATE workspaces SET mcp_skills = '{ not json' WHERE id = ${invalidId}`,
-      ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
+      );
       yield* liveRegistry.refresh;
       const refreshedState = yield* liveRegistry.state;
       const [failure] = refreshedState.failures;
@@ -184,7 +189,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const privateTree = path.join(root, "workspaces", workspace);
       yield* fs.makeDirectory(privateTree, { recursive: true });
       yield* fs.writeFileString(path.join(privateTree, "private.md"), "private");
-      yield* Effect.flatMap(SqlClient.SqlClient, (sql) =>
+      yield* withControlStoreSql(storePath, (sql) =>
         Effect.all(
           [
             sql`INSERT INTO runs (
@@ -205,7 +210,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
           ],
           { concurrency: 1 },
         ),
-      ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
+      );
 
       const renamedUpdate = yield* Schema.decodeEffect(WorkspaceUpdate)({
         displayName: "renamed workspace",
@@ -239,11 +244,11 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
           concurrency: 4,
         }),
       );
-      const overlaysAfterUpdate = yield* Effect.flatMap(
-        SqlClient.SqlClient,
+      const overlaysAfterUpdate = yield* withControlStoreSql(
+        storePath,
         (sql) =>
           sql<{ readonly workspace: string }>`SELECT workspace FROM operation_settings ORDER BY workspace`,
-      ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
+      );
       assert.deepStrictEqual(overlaysAfterUpdate, [{ workspace }, { workspace: "other-workspace" }]);
 
       const rebound = yield* management.rebind(workspace, secondCheckout);
@@ -253,35 +258,35 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       assert.strictEqual(rebound.workspace.repository, "acme/repo");
       assert.strictEqual(rebound.workspace.workspaceLimit, 4);
       assert.isTrue(yield* fs.exists(privateTree));
-      const overlaysAfterRebind = yield* Effect.flatMap(
-        SqlClient.SqlClient,
+      const overlaysAfterRebind = yield* withControlStoreSql(
+        storePath,
         (sql) =>
           sql<{ readonly workspace: string }>`SELECT workspace FROM operation_settings ORDER BY workspace`,
-      ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
+      );
       assert.deepStrictEqual(overlaysAfterRebind, [{ workspace }, { workspace: "other-workspace" }]);
 
       assert.strictEqual(yield* management.deregister(workspace), workspace);
       assert.isUndefined(findWorkspace(yield* liveRegistry.state, workspace));
       assert.isFalse(yield* fs.exists(privateTree));
-      const runs = yield* Effect.flatMap(
-        SqlClient.SqlClient,
+      const runs = yield* withControlStoreSql(
+        storePath,
         (sql) =>
           sql<{ readonly id: string; readonly workspace: string }>`
           SELECT id, workspace FROM runs WHERE id = 'run-before-deregister'
         `,
-      ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
+      );
       assert.deepStrictEqual(runs, [{ id: "run-before-deregister", workspace }]);
-      const overlaysAfterDeregister = yield* Effect.flatMap(
-        SqlClient.SqlClient,
+      const overlaysAfterDeregister = yield* withControlStoreSql(
+        storePath,
         (sql) =>
           sql<{ readonly workspace: string }>`SELECT workspace FROM operation_settings ORDER BY workspace`,
-      ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
+      );
       assert.deepStrictEqual(overlaysAfterDeregister, [{ workspace: "other-workspace" }]);
-      const contributionOverlaysAfterDeregister = yield* Effect.flatMap(
-        SqlClient.SqlClient,
+      const contributionOverlaysAfterDeregister = yield* withControlStoreSql(
+        storePath,
         (sql) =>
           sql<{ readonly workspace: string }>`SELECT workspace FROM contribution_settings ORDER BY workspace`,
-      ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
+      );
       assert.deepStrictEqual(contributionOverlaysAfterDeregister, [{ workspace: "other-workspace" }]);
 
       const missingUpdate = yield* management.update(workspace, renamedUpdate).pipe(Effect.flip);
@@ -332,10 +337,10 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       assert.strictEqual(deregistration.reason, "management-failed");
       assert.isDefined(findWorkspace(yield* liveRegistry.state, workspace));
       assert.isTrue(yield* fs.exists(privateTree));
-      const rows = yield* Effect.flatMap(
-        SqlClient.SqlClient,
+      const rows = yield* withControlStoreSql(
+        storePath,
         (sql) => sql<{ readonly id: string }>`SELECT id FROM workspaces WHERE id = ${workspace}`,
-      ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
+      );
       assert.deepStrictEqual(rows, [{ id: workspace }]);
     }),
   );

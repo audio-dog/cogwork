@@ -15,6 +15,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert } from "@effect/vitest";
 import * as Context from "effect/Context";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -163,7 +164,8 @@ export const contextAssemblerLayer = Layer.succeed(ContextAssembler.ContextAssem
 export const socketServerLayer = (socket: Socket.Socket) =>
   Layer.succeed(SocketServer.SocketServer, {
     address: NetAddress.unixPathAddress("memory"),
-    run: (handler) => handler(socket).pipe(Effect.ignore, Effect.andThen(Effect.never)),
+    run: (handler) =>
+      handler(socket).pipe(Effect.ignore, Effect.andThen(Deferred.await(Deferred.makeUnsafe<never>()))),
   });
 
 const issueResponse = (labels: ReadonlyArray<string>) => ({
@@ -185,6 +187,59 @@ const decodeLabelsPayload = Schema.decodeUnknownPromise(
 
 const jsonResponse = (body: Schema.Json = {}, status = 200) => Response.json(body, { status });
 
+const recordComment = (comments: Array<Schema.JsonObject>) => (payload: { readonly body: string }) => {
+  comments.push({
+    id: 1,
+    body: payload.body,
+    created_at: "2026-11-01T12:01:00Z",
+    author_association: "MEMBER",
+    user: { login: "cogwork", type: "Bot" },
+  });
+  return jsonResponse({}, 201);
+};
+
+const recordLabels = (labels: Array<string>) => (payload: { readonly labels: ReadonlyArray<string> }) => {
+  labels.push(...payload.labels);
+  return jsonResponse(payload.labels.map((name) => ({ name })));
+};
+
+const githubResponse =
+  (labels: Array<string>, comments: Array<Schema.JsonObject>): typeof globalThis.fetch =>
+  (input, init) => {
+    const request = new Request(input, init);
+    const url = new URL(request.url);
+    if (request.method === "GET" && url.pathname === "/user") {
+      return Promise.resolve(jsonResponse({ login: "owner" }));
+    }
+    if (request.method === "POST" && url.pathname === "/graphql") {
+      return Promise.resolve(
+        jsonResponse({
+          data: {
+            repository: {
+              pullRequests: { pageInfo: { hasNextPage: false, endCursor: null }, nodes: [] },
+            },
+          },
+        }),
+      );
+    }
+    if (request.method === "GET" && url.pathname.endsWith("/issues/1/comments")) {
+      return Promise.resolve(jsonResponse(comments));
+    }
+    if (request.method === "POST" && url.pathname.endsWith("/issues/1/comments")) {
+      return request.json().then(decodeCommentPayload).then(recordComment(comments));
+    }
+    if (request.method === "POST" && url.pathname.endsWith("/issues/1/labels")) {
+      return request.json().then(decodeLabelsPayload).then(recordLabels(labels));
+    }
+    if (request.method === "GET" && url.pathname.endsWith("/issues/1")) {
+      return Promise.resolve(jsonResponse(issueResponse(labels)));
+    }
+    if (request.method === "GET" && url.pathname.endsWith("/issues")) {
+      return Promise.resolve(jsonResponse([issueResponse(labels)]));
+    }
+    return Promise.resolve(jsonResponse([]));
+  };
+
 function makeFixture() {
   return Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
@@ -194,58 +249,7 @@ function makeFixture() {
     yield* fs.makeDirectory(checkoutPath);
     const labels = ["needs-triage"];
     const comments: Array<Schema.JsonObject> = [];
-    const fetchStub = vi.fn<typeof globalThis.fetch>((input, init) => {
-      const request = new Request(input, init);
-      const url = new URL(request.url);
-      if (request.method === "GET" && url.pathname === "/user") {
-        return Promise.resolve(jsonResponse({ login: "owner" }));
-      }
-      if (request.method === "POST" && url.pathname === "/graphql") {
-        return Promise.resolve(
-          jsonResponse({
-            data: {
-              repository: {
-                pullRequests: { pageInfo: { hasNextPage: false, endCursor: null }, nodes: [] },
-              },
-            },
-          }),
-        );
-      }
-      if (request.method === "GET" && url.pathname.endsWith("/issues/1/comments")) {
-        return Promise.resolve(jsonResponse(comments));
-      }
-      if (request.method === "POST" && url.pathname.endsWith("/issues/1/comments")) {
-        return request
-          .json()
-          .then(decodeCommentPayload)
-          .then((payload) => {
-            comments.push({
-              id: 1,
-              body: payload.body,
-              created_at: "2026-11-01T12:01:00Z",
-              author_association: "MEMBER",
-              user: { login: "cogwork", type: "Bot" },
-            });
-            return jsonResponse({}, 201);
-          });
-      }
-      if (request.method === "POST" && url.pathname.endsWith("/issues/1/labels")) {
-        return request
-          .json()
-          .then(decodeLabelsPayload)
-          .then((payload) => {
-            labels.push(...payload.labels);
-            return jsonResponse(payload.labels.map((name) => ({ name })));
-          });
-      }
-      if (request.method === "GET" && url.pathname.endsWith("/issues/1")) {
-        return Promise.resolve(jsonResponse(issueResponse(labels)));
-      }
-      if (request.method === "GET" && url.pathname.endsWith("/issues")) {
-        return Promise.resolve(jsonResponse([issueResponse(labels)]));
-      }
-      return Promise.resolve(jsonResponse([]));
-    });
+    const fetchStub = vi.fn<typeof globalThis.fetch>(githubResponse(labels, comments));
     vi.stubGlobal("fetch", fetchStub);
     const toServer = new TransformStream<Uint8Array, Uint8Array>();
     const toClient = new TransformStream<Uint8Array, Uint8Array>();
@@ -344,7 +348,10 @@ export const enableGithubCodingPipeline = Effect.fn("DaemonCompositionTest.enabl
 
 export const startHeartbeats = Effect.fn("DaemonCompositionTest.startHeartbeats")(function* () {
   yield* Effect.forkScoped(
-    Daemon.heartbeats({ pollIntervalMillis: 60_000, drain: { graceMillis: 0, abort: Effect.never } }),
+    Daemon.heartbeats({
+      pollIntervalMillis: 60_000,
+      drain: { graceMillis: 0, abort: Deferred.await(Deferred.makeUnsafe<void>()) },
+    }),
   );
   yield* TestClock.adjust("1 second");
 });

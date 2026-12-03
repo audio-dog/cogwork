@@ -23,7 +23,7 @@ const withProviderKeys = (keys: ReadonlyArray<StoredProviderKey>, env: Record<st
           stored: {
             load: Effect.succeed([]),
             save: () => Effect.void,
-            loadProviderKeys: Effect.succeed(keys),
+            loadProviderKeys: Effect.succeed([...keys]),
           },
         }),
       ),

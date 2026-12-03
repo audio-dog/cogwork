@@ -13,11 +13,10 @@ const gitFixtureEnvironment = {
   GIT_COMMITTER_EMAIL: "cogwork-test@invalid",
 };
 
+const createLocalSandbox = () => Effect.promise(() => localProcessSandbox({}).create({}));
+
 export const openSandbox = Effect.fn("owned-tools.test.openSandbox")(function* () {
-  const handle = yield* Effect.acquireRelease(
-    Effect.promise(() => localProcessSandbox({}).create({})),
-    (h) => Effect.promise(() => h.destroy()),
-  );
+  const handle = yield* Effect.acquireRelease(createLocalSandbox(), (h) => Effect.promise(() => h.destroy()));
   const sandbox: WorktreeSandbox = { handle, root: handle.id };
   const init = yield* Effect.promise(() =>
     handle.process.exec("git init -q && printf 'seed\\n' > seed.txt && git add -A && git commit -q -m init", {

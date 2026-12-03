@@ -41,16 +41,13 @@ const controlStoreSeedEvents = Effect.fn("Daemon.controlStoreSeedEvents")(functi
     return [];
   }
   return yield* store.picture.pipe(
-    Effect.matchEffect({
-      onFailure: (error) =>
-        Effect.logError("Control store seed failed", { error }).pipe(Effect.map(() => [])),
-      onSuccess: (controlStore) =>
-        Effect.succeed([
-          DaemonEventInput.ControlStoreChanged({
-            controlStore: controlStoreWithDiagnostics(controlStore, registry),
-          }),
-        ]),
-    }),
+    Effect.map((controlStore) => [
+      DaemonEventInput.ControlStoreChanged({
+        controlStore: controlStoreWithDiagnostics(controlStore, registry),
+      }),
+    ]),
+    Effect.tapError((error) => Effect.logError("Control store seed failed", { error })),
+    Effect.orElseSucceed(() => []),
   );
 });
 
@@ -110,10 +107,9 @@ const seedEvents = Effect.fn("Daemon.seedEvents")(function* () {
   });
   const controlStoreEvents = yield* controlStoreSeedEvents(controlStore, registry);
   const pluginEvents = yield* plugins.overview.pipe(
-    Effect.matchEffect({
-      onFailure: (error) => Effect.logError("Plugin seed failed", { error }).pipe(Effect.map(() => [])),
-      onSuccess: (overview) => Effect.succeed([pluginSeedEvent(overview)]),
-    }),
+    Effect.map((overview) => [pluginSeedEvent(overview)]),
+    Effect.tapError((error) => Effect.logError("Plugin seed failed", { error })),
+    Effect.orElseSucceed(() => []),
   );
   const connectionEvents = yield* connections.overview.pipe(
     Effect.match({
@@ -127,11 +123,11 @@ const seedEvents = Effect.fn("Daemon.seedEvents")(function* () {
     ),
   });
   const workflowEvents = yield* workflows.list.pipe(
-    Effect.matchEffect({
-      onFailure: (error) => Effect.logError("Workflow seed failed", { error }).pipe(Effect.map(() => [])),
-      onSuccess: ({ workflows }) =>
-        Effect.succeed(workflows.map((workflow) => DaemonEventInput.WorkflowChanged({ workflow }))),
-    }),
+    Effect.map(({ workflows }) =>
+      workflows.map((workflow) => DaemonEventInput.WorkflowChanged({ workflow })),
+    ),
+    Effect.tapError((error) => Effect.logError("Workflow seed failed", { error })),
+    Effect.orElseSucceed(() => []),
   );
   return [
     ...workspaces,

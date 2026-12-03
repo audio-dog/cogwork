@@ -8,6 +8,7 @@ import {
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
@@ -79,6 +80,48 @@ const trackers = Layer.mergeAll(
   }),
 );
 
+const namedWorkspace = { ...github, config: { ...github.config, displayName: "Acme web" } };
+
+class RemovedWorkspaces extends Context.Service<
+  RemovedWorkspaces,
+  Ref.Ref<ReadonlyArray<readonly [string, string | undefined]>>
+>()("@cogwork/engine/commands.test/RemovedWorkspaces") {
+  static readonly layer = Layer.effect(
+    RemovedWorkspaces,
+    Ref.make<ReadonlyArray<readonly [string, string | undefined]>>([]),
+  );
+}
+
+const deregisterServices = (
+  registry: Ref.Ref<RegistryState>,
+  removed: Ref.Ref<ReadonlyArray<readonly [string, string | undefined]>>,
+) =>
+  Layer.mergeAll(
+    Layer.mock(WorkspaceRegistry, { state: Ref.get(registry) }),
+    Layer.mock(WorkspaceManagement, {
+      deregister: (workspace) => Ref.set(registry, emptyRegistry).pipe(Effect.map(() => workspace)),
+    }),
+    Layer.mock(ControlStore, {
+      health: "available",
+      seed: defaultControlStore,
+      picture: Effect.succeed({ ...defaultControlStore }),
+    }),
+    Layer.mock(DaemonEventPublisher, {
+      publishWorkspaceRemoved: (workspace, displayName) =>
+        Ref.modify(removed, (events) => [true, [...events, [workspace, displayName] as const]]),
+      publishControlStore: Effect.succeed,
+    }),
+  );
+
+const deregisterLayer: Layer.Layer<
+  WorkspaceRegistry | WorkspaceManagement | DaemonEventPublisher | RemovedWorkspaces
+> = Layer.unwrap(
+  Effect.gen(function* () {
+    const registry = yield* Ref.make<RegistryState>({ workspaces: [namedWorkspace], failures: [] });
+    return deregisterServices(registry, yield* RemovedWorkspaces);
+  }),
+).pipe(Layer.provideMerge(RemovedWorkspaces.layer));
+
 describe("getIssueTrackerPeople", () => {
   it.effect("offers a GitHub workspace's assignable logins through the chosen Connection", () =>
     Effect.gen(function* () {
@@ -125,32 +168,10 @@ describe("getIssueTrackerPeople", () => {
 describe("deregisterWorkspace", () => {
   it.effect("names the removed workspace by the display name it had before deregistering", () =>
     Effect.gen(function* () {
-      const named = { ...github, config: { ...github.config, displayName: "Acme web" } };
-      const registry = yield* Ref.make<RegistryState>({ workspaces: [named], failures: [] });
-      const removed = yield* Ref.make<ReadonlyArray<readonly [string, string | undefined]>>([]);
-      yield* deregisterWorkspace({ workspace: named.config.id }).pipe(
-        Effect.provide(
-          Layer.mergeAll(
-            Layer.mock(WorkspaceRegistry, { state: Ref.get(registry) }),
-            Layer.mock(WorkspaceManagement, {
-              deregister: (workspace) => Ref.set(registry, emptyRegistry).pipe(Effect.map(() => workspace)),
-            }),
-            Layer.mock(ControlStore, {
-              health: "available",
-              seed: defaultControlStore,
-              picture: Effect.succeed(defaultControlStore),
-            }),
-            Layer.mock(DaemonEventPublisher, {
-              publishWorkspaceRemoved: (workspace, displayName) =>
-                Ref.modify(removed, (events) => [true, [...events, [workspace, displayName] as const]]),
-              publishControlStore: Effect.succeed,
-            }),
-          ),
-        ),
-      );
+      yield* deregisterWorkspace({ workspace: namedWorkspace.config.id });
 
-      assert.deepStrictEqual(yield* Ref.get(removed), [["web", "Acme web"]]);
-    }),
+      assert.deepStrictEqual(yield* Ref.get(yield* RemovedWorkspaces), [["web", "Acme web"]]);
+    }).pipe(Effect.provide(deregisterLayer)),
   );
 });
 

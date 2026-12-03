@@ -79,6 +79,14 @@ function AdvisoryProblemIcon() {
   return <RiInformationLine data-icon="inline-start" className="text-muted-foreground" />;
 }
 
+const problemIcon = (problem: WorkflowDiagnostic) =>
+  blocksPublish(problem) ? <BlockingProblemIcon /> : <AdvisoryProblemIcon />;
+
+const summaryIcon = (problems: ReadonlyArray<WorkflowDiagnostic>) =>
+  problems.some(blocksPublish) ? <BlockingProblemIcon /> : <AdvisoryProblemIcon />;
+
+const problemCountLabel = (count: number) => (count === 1 ? "1 problem" : `${count} problems`);
+
 export function ProblemMark({
   problems,
   workflowDocument,
@@ -86,13 +94,11 @@ export function ProblemMark({
   readonly problems: ReadonlyArray<WorkflowDiagnostic>;
   readonly workflowDocument: WorkflowDocument;
 }) {
-  if (problems.length === 0) return null;
-  const blocking = problems.some(blocksPublish);
   const label = problems.map((problem) => problemText(problem, workflowDocument)).join(". ");
-  return (
+  return problems.length > 0 ? (
     <Tooltip>
       <TooltipTrigger render={<Button size="icon-xs" variant="ghost" aria-label={label} />}>
-        {blocking ? <BlockingProblemIcon /> : <AdvisoryProblemIcon />}
+        {summaryIcon(problems)}
       </TooltipTrigger>
       <TooltipContent side="top" className="flex flex-col items-start gap-0.5">
         {problems.map((problem, index) => (
@@ -100,7 +106,7 @@ export function ProblemMark({
         ))}
       </TooltipContent>
     </Tooltip>
-  );
+  ) : null;
 }
 
 const problemsOpenAtom = Atom.family((_instance: string) => Atom.make(false));
@@ -113,15 +119,13 @@ export function ProblemsButton({
   readonly workflowDocument: WorkflowDocument;
 }) {
   const [open, setOpen] = useAtom(problemsOpenAtom(useId()));
-  if (problems.length === 0) return null;
-  const blocking = problems.some(blocksPublish);
   const show = (problem: WorkflowDiagnostic) => {
     setOpen(false);
     document
       .getElementById(problemTargetId(problem.location))
       ?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
-  return (
+  return problems.length > 0 ? (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         render={
@@ -129,11 +133,11 @@ export function ProblemsButton({
             size="sm"
             variant="ghost"
             className="font-normal"
-            aria-label={problems.length === 1 ? "1 problem" : `${problems.length} problems`}
+            aria-label={problemCountLabel(problems.length)}
           />
         }
       >
-        {blocking ? <BlockingProblemIcon /> : <AdvisoryProblemIcon />}
+        {summaryIcon(problems)}
         {problems.length}
       </PopoverTrigger>
       <PopoverContent align="end" className="w-96 gap-0.5 p-1">
@@ -144,11 +148,11 @@ export function ProblemsButton({
             className="h-auto items-start justify-start gap-2 px-2 py-1.5 text-start font-normal whitespace-normal"
             onClick={() => show(problem)}
           >
-            {blocksPublish(problem) ? <BlockingProblemIcon /> : <AdvisoryProblemIcon />}
+            {problemIcon(problem)}
             {problemText(problem, workflowDocument)}
           </Button>
         ))}
       </PopoverContent>
     </Popover>
-  );
+  ) : null;
 }
