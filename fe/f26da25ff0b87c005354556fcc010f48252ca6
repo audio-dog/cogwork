@@ -1,0 +1,25 @@
+docs/research/t3code-feature-inventory-settings-and-usage.md
+  s_c8a8aab90fc0c1::t_a0c625bba15506 1-61
+docs/research/t3code-feature-inventory-automation.md
+  s_c8a8aab90fc0c1::t_2f15023a71a468 1-67
+docs/research/t3code-feature-inventory-search-and-remote.md
+  s_c8a8aab90fc0c1::t_3f2684d0e12ae9 1-47
+docs/research/t3code-feature-inventory-browser-and-hosts.md
+  s_c8a8aab90fc0c1::t_657ea5fa4e31a9 1-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fef26da25ff0b87c005354556fcc010f48252ca6",
+  "prompts": {},
+  "sessions": {
+    "s_c8a8aab90fc0c1": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b306a9e3-d3b0-4700-9cc4-86ca92ad56b2",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
