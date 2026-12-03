@@ -12,10 +12,12 @@ On 2026-12-03 a person started #1156 over. The rows went, but Trigger observatio
 - **The Trigger observation store** deletes the item's admissions.
 - **The Workflow action plan store** and **the Run ledger** delete the item's plans and Runs, as before.
 - **Trigger observation** drops the item's Condition state and settled revisions, tells each Trigger source to start the item over, and decides the item again.
-- **A Trigger source** drops its last report of the item. Its next read reports the item's Condition state again, although the state did not change.
+- **A Trigger source** drops its last report of the item. Its next read reports the item's Condition state again, although the state did not change. A read that is in flight keeps the drop, because the source compares a read with the reports that it holds when the read ends.
 - **The Workflow runner** drops the result it refused for the item.
 
-The Control store deletes stay in one transaction, under one hold of the write gate. The operations of Coordination and of the Trigger observation store take no gate of their own for that reason. Start over calls the memory holders after the transaction commits. Before that, a read of the item can find the old rows and hold the revision as observed again.
+The Control store deletes stay in one transaction, under one hold of the write gate. The operations of Coordination and of the Trigger observation store take no gate of their own for that reason.
+
+**Start over gives its delete to Trigger observation, which runs it.** Trigger observation runs the delete and then drops its memory under one gate. An admission holds the same gate while it observes a source revision and then holds it (a Condition state) or stores its admission (a Trigger event). So an admission that is in flight ends before the delete, or starts after the drop. Without the gate, such an admission keeps a revision whose record Start over deleted, and nothing observes it again. The order "delete, then drop" is in one operation, so a caller cannot get it wrong, and the step is not interruptible: a caller that goes away cannot leave the records deleted and the memory in place.
 
 The promise of ADR 0018 stays as written: the item's Triggers admit it again on the next poll, as new work.
 
@@ -30,6 +32,7 @@ The promise of ADR 0018 stays as written: the item's Triggers admit it again on 
 ## Consequences
 
 - A new place that holds knowledge of a Work item in memory needs a Start over operation, and Start over must call it. A test that starts an item over through that module is the guard.
-- Between the commit and the calls to the memory holders, a decision can find the item ready with no item row. Its Claim is refused, and the item waits one minute with the reason (ADR [0021](./0021-the-daily-budget-counts-runs-in-the-run-ledger.md)). No Run starts on it.
+- Between the commit and the drop of the memory, a decision can find the item ready with no item row. Its Claim is refused, and the item waits one minute with the reason (ADR [0021](./0021-the-daily-budget-counts-runs-in-the-run-ledger.md)). No Run starts on it.
+- A decision does not take the gate. A decision of the item that waits on a Control store write while Start over runs, with an admission of the item between the two, can settle the revision from its old read. The item is then not offered until its Condition state changes. This needs three steps in one short window, and no test reproduces it.
 - Start over admits the item again on the source's next read of it, which is one poll interval for a label that the source reads in full on each poll. When #1394 reads an item at once after an engine write, Start over can use that read.
 - ADR 0011's rule stays: only Start over deletes coordination records. The delete is now an operation of Coordination, named for the command.
