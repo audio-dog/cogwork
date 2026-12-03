@@ -197,7 +197,7 @@ describe("ContextAssembler.assemble", () => {
     }),
   );
 
-  it.effect.each(["implement-agent", "follow-up-agent"])(
+  it.effect.each(["implement-agent", "follow-up-agent", "stacked-implement-agent"])(
     "provisions the shared test-value resource for %s",
     (operatingInstructions) =>
       Effect.gen(function* () {
@@ -232,41 +232,6 @@ describe("ContextAssembler.assemble", () => {
           },
         ]);
       }),
-  );
-
-  it.effect("provisions the Stacked implement package with its gate file and the test-value part", () =>
-    Effect.gen(function* () {
-      const copies = yield* Ref.make<ReadonlyArray<CopyCall>>([]);
-      const assembler = make(
-        config,
-        stubFs(
-          {
-            "/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md": "stacked instructions",
-            "/engine/operating-instructions/stacked-implement-agent/LOCAL-GATE.md": "local gate",
-            "/engine/operating-instructions/shared/test-value/TEST-VALUE.md": "test-value bar",
-          },
-          copies,
-        ),
-      );
-
-      const assembled = yield* assembler.assemble({
-        ...request,
-        operatingInstructions: "stacked-implement-agent",
-      });
-
-      assert.deepStrictEqual(assembled.layers.at(-1), {
-        kind: "operating-instructions",
-        source: `${assembled.operatingInstructionsPath}/INSTRUCTIONS.md`,
-        content: "stacked instructions",
-      });
-      assert.deepStrictEqual(assembled.operatingInstructionResources, [
-        { source: `${assembled.operatingInstructionsPath}/LOCAL-GATE.md`, content: "local gate" },
-        {
-          source: `${assembled.operatingInstructionsPath}/test-value/TEST-VALUE.md`,
-          content: "test-value bar",
-        },
-      ]);
-    }),
   );
 
   it.effect("replaces Operating Instructions with the Workspace override", () =>

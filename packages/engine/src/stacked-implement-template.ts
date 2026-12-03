@@ -18,7 +18,7 @@ export const stackedImplementTemplate = (system: IssueTrackerApp) => {
   return WorkflowTemplate.make({
     id: WorkflowNodeId.make(`${system}-stacked-implement`),
     name: `${tracker} stacked implement`,
-    description: `Implement ready ${tracker} issues and publish each pull request on the stack of its blockers.`,
+    description: `Implement ready ${tracker} issues. The agent publishes each pull request with the publish-pull-request tool.`,
     document: {
       name: `${tracker} stacked implement`,
       workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),

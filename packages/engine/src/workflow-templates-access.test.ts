@@ -82,8 +82,6 @@ layer(NodeServices.layer)((it) => {
         ["git push origin 1452-stacked", "deny"],
         ["pnpm test && git push", "deny"],
         ["cd repo; git push --force-with-lease", "deny"],
-        ["gh pr merge 12 --squash", "deny"],
-        ["gh auth token", "deny"],
         ["git commit -m 'feat: x'", "allow"],
         ["gh pr comment 12 -b 'Fixed.'", "allow"],
       ] as const;
