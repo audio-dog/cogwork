@@ -1,4 +1,9 @@
-import { type WorkflowAction, type WorkflowCatalogEntry, type WorkflowOperation } from "@cogwork/contracts";
+import {
+  type WorkflowAction,
+  type WorkflowCatalogEntry,
+  WorkflowEdit,
+  type WorkflowOperation,
+} from "@cogwork/contracts";
 import { Button } from "@cogwork/ui/components/button";
 import { cn } from "@cogwork/ui/lib/utils";
 import { RiAddLine, RiArrowRightLine, RiCloseLine } from "@remixicon/react";
@@ -112,7 +117,9 @@ function HintField({ field, ref }: { readonly field: string; readonly ref?: Ref<
   const hint = actions.field(
     (record) =>
       operationIn(record, operation)?.hints.find((candidate) => candidate.field === field)?.text ?? "",
-    (text) => [{ _tag: "SetHint", operation: operation.id, field, text: text.trim() || null }],
+    (text) => [
+      WorkflowEdit.cases.SetHint.make({ operation: operation.id, field, text: text.trim() || null }),
+    ],
   );
   return (
     <BufferedTextarea

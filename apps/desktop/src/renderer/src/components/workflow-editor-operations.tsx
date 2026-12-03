@@ -1,6 +1,7 @@
 import {
   type NeedIdentity,
   selectedHarnessCatalogModel,
+  WorkflowEdit,
   type WorkflowModelSelection,
   type WorkflowOperation,
   type WorkflowRecord,
@@ -89,7 +90,7 @@ function OperationModelPicker({ operation }: { readonly operation: WorkflowOpera
   const options = model ? modelOptionStates(model, { own, inherited: null, effective: own ?? {} }) : [];
   const setModel = (selection: WorkflowModelSelection) => {
     dismissImportReview(importReviewMark.model(operation.id));
-    actions.edit([{ _tag: "SetModel", operation: operation.id, model: selection }]);
+    actions.edit([WorkflowEdit.cases.SetModel.make({ operation: operation.id, model: selection })]);
   };
   return (
     <>
@@ -252,7 +253,7 @@ function OperationTools({ operation }: { readonly operation: WorkflowOperation }
     needs.find((need) => need.identity === identity)?.name ?? identity;
   const setRequires = (requires: ReadonlyArray<NeedIdentity>) => {
     dismissImportReview(importReviewMark.requires(operation.id));
-    actions.edit([{ _tag: "SetRequires", operation: operation.id, requires }]);
+    actions.edit([WorkflowEdit.cases.SetRequires.make({ operation: operation.id, requires })]);
   };
   const toggle = (need: NeedChoice, checked: boolean) =>
     setRequires(
@@ -308,11 +309,11 @@ function OperationCard({ operation }: { readonly operation: WorkflowOperation })
   } = useWorkflowSession();
   const name = actions.field(
     (current) => operationIn(current, operation)?.name ?? "",
-    (text) => [{ _tag: "RenameOperation", operation: operation.id, name: text }],
+    (text) => [WorkflowEdit.cases.RenameOperation.make({ operation: operation.id, name: text })],
   );
   const instruction = actions.field(
     (current) => operationIn(current, operation)?.instruction ?? "",
-    (text) => [{ _tag: "SetInstruction", operation: operation.id, instruction: text }],
+    (text) => [WorkflowEdit.cases.SetInstruction.make({ operation: operation.id, instruction: text })],
   );
   const problems = problemsOf(workflow);
   const operationProblems = problemsAt(problems, { operation: operation.id, question: null }).filter(
@@ -336,7 +337,7 @@ function OperationCard({ operation }: { readonly operation: WorkflowOperation })
           size="icon-sm"
           variant="ghost"
           aria-label={`Remove ${operation.name}`}
-          onClick={() => actions.edit([{ _tag: "RemoveOperation", operation: operation.id }])}
+          onClick={() => actions.edit([WorkflowEdit.cases.RemoveOperation.make({ operation: operation.id })])}
         >
           <RiCloseLine />
         </Button>
@@ -397,7 +398,9 @@ export function Operations() {
         className="w-full justify-start rounded-xl bg-muted/50 py-3 font-normal text-muted-foreground hover:bg-muted"
         onClick={() =>
           actions.edit([
-            { _tag: "AddOperation", operation: newWorkflowOperation(documentNodeIds(workflow.workingCopy)) },
+            WorkflowEdit.cases.AddOperation.make({
+              operation: newWorkflowOperation(documentNodeIds(workflow.workingCopy)),
+            }),
           ])
         }
       >
