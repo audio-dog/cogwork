@@ -1,7 +1,15 @@
-import { Connection, connectionIdOf, defaultControlStore, IssueTrackerError } from "@cogwork/contracts";
+import {
+  Connection,
+  connectionIdOf,
+  ConnectionReadiness,
+  ConnectionSource,
+  defaultControlStore,
+  IssueTrackerError,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
@@ -35,10 +43,12 @@ describe("Connection verification", () => {
       const connections = yield* ConnectionStore;
       const readiness = yield* connections.readiness(slack.id);
 
-      assert.deepStrictEqual(readiness, {
-        _tag: "NotReady",
-        reason: "Slack token refresh failed: refresh token expired",
-      });
+      assert.deepStrictEqual(
+        readiness,
+        ConnectionReadiness.cases.NotReady.make({
+          reason: "Slack token refresh failed: refresh token expired",
+        }),
+      );
       assert.strictEqual((yield* connections.find(slack.id))?.id, slack.id);
     }).pipe(
       Effect.provide(
@@ -145,7 +155,7 @@ describe("Connection verification", () => {
         connections.establish({
           system: "granola",
           account: "person@example.com",
-          source: { _tag: "Stored" },
+          source: ConnectionSource.cases.Stored.make({}),
         }),
       );
 
@@ -204,7 +214,7 @@ describe("Connection verification", () => {
       const readiness = yield* connections.readiness(granola.id);
 
       assert.strictEqual(readiness._tag, "NotReady");
-      if (readiness._tag === "NotReady") assert.include(readiness.reason, "401");
+      if (Predicate.isTagged(readiness, "NotReady")) assert.include(readiness.reason, "401");
       assert.strictEqual((yield* connections.find(granola.id))?.id, granola.id);
     }).pipe(
       Effect.provide(

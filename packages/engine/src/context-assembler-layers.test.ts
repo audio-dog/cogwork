@@ -1,6 +1,7 @@
 import { type FileContribution, RunPlanInstruction, RunPlanResource } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 
 import { make } from "./context-assembler";
@@ -206,7 +207,10 @@ describe("ContextAssembler.assemble", () => {
 
       const error = yield* Effect.flip(assembler.assemble({ ...request, contributions: [contribution] }));
 
-      assert.strictEqual(error._tag === "ContextAssemblerError" ? error.source : null, contribution.file);
+      assert.strictEqual(
+        Predicate.isTagged(error, "ContextAssemblerError") ? error.source : null,
+        contribution.file,
+      );
       assert.include(error.message, contribution.id);
     }),
   );
