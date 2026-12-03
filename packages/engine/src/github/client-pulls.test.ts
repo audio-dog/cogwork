@@ -1,7 +1,9 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Result from "effect/Result";
 import { vi } from "vitest";
 
+import type { PullRequestState } from "../source-control";
 import { GitHubClient } from "./client";
 import { fetchLayer, jsonResponse, repo } from "./client-fixtures";
 
@@ -126,6 +128,49 @@ describe("GitHub pull request reads", () => {
       assert.deepStrictEqual(
         [pull.mergeableState, pull.body],
         ["dirty", "Please review the implementation."],
+      );
+    }).pipe(Effect.provide(fetchLayer(fetch)));
+  });
+
+  const pullState = (fields: object) => ({
+    head: { ref: "1451-work-item" },
+    base: { ref: "main" },
+    merge_commit_sha: "test-merge-sha",
+    ...fields,
+  });
+  const branches = { headBranch: "1451-work-item", baseBranch: "main" };
+
+  it.effect.each([
+    {
+      case: "reads an open pull request as open",
+      response: jsonResponse(pullState({ state: "open", merged: false })),
+      outcome: Result.succeed<PullRequestState>({ ...branches, state: "open" }),
+    },
+    {
+      case: "reads a pull request closed without a merge as closed",
+      response: jsonResponse(pullState({ state: "closed", merged: false })),
+      outcome: Result.succeed<PullRequestState>({ ...branches, state: "closed" }),
+    },
+    {
+      case: "reads a merged pull request as merged, with its merge commit",
+      response: jsonResponse(pullState({ state: "closed", merged: true, merge_commit_sha: "merge-sha" })),
+      outcome: Result.succeed<PullRequestState>({ ...branches, state: "merged", mergeCommit: "merge-sha" }),
+    },
+    {
+      case: "fails a failed read of a pull request state, and does not report closed",
+      response: jsonResponse({ message: "Not Found" }, 404),
+      outcome: Result.fail("GitHub request failed (404)"),
+    },
+  ])("$case", ({ response, outcome }) => {
+    const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(response));
+
+    return Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const result = yield* Effect.result(client.getPullState(repo, 1451));
+
+      assert.deepStrictEqual(
+        Result.mapError(result, ({ message }) => message),
+        outcome,
       );
     }).pipe(Effect.provide(fetchLayer(fetch)));
   });
