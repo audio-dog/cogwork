@@ -1,0 +1,30 @@
+packages/engine/src/workflow-run-attempts.ts
+  s_b39bf2e2fa57ea::t_911b2cf0ca7986 145-147
+  s_b39bf2e2fa57ea::t_df15f040b04528 466
+packages/engine/src/workflow-run-start-over.test.ts
+  s_b39bf2e2fa57ea::t_3d36d03a2b091c 24
+  s_b39bf2e2fa57ea::t_4ee77ca24993ed 1
+  s_b39bf2e2fa57ea::t_9c16724fc954df 2-23,25-30
+packages/engine/src/workflow-run.ts
+  s_b39bf2e2fa57ea::t_b7c45ebb6e9343 299
+  s_b39bf2e2fa57ea::t_00dba47c77904d 421
+  s_b39bf2e2fa57ea::t_48b3f74d659b59 440
+  s_b39bf2e2fa57ea::t_4fd1b179d24b80 83
+  s_b39bf2e2fa57ea::t_ddd6bb7e963db1 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c5a0a7f744d72cb5fdc34d92e4a8eec837ce1638",
+  "prompts": {},
+  "sessions": {
+    "s_b39bf2e2fa57ea": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e5299fe6-d77c-493b-af1f-a1c8effcf1b5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
