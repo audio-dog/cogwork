@@ -1,0 +1,19 @@
+packages/engine/src/control-store-rows.ts
+  s_ff8c8c446812ca::t_5095901698cbd2 50-55,58-63,66-85,123-137,147,169-173,185,189
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0677b80d012ae0441b59eea0f42d0f770d7099a0",
+  "prompts": {},
+  "sessions": {
+    "s_ff8c8c446812ca": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-abcd0f7f8d14e4f9a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
