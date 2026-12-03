@@ -208,8 +208,15 @@ layer(NodeServices.layer)((it) => {
               {
                 id: "implement",
                 instructionPackage: "implement-agent",
-                choices: [],
-                routes: [{ when: [], actions: ["github.open-pull-request"], handOff: null }],
+                choices: ["none", "follow-up-ticket"],
+                routes: [
+                  { when: [], actions: ["github.open-pull-request"], handOff: null },
+                  {
+                    when: ["remaining-work:follow-up-ticket"],
+                    actions: ["github.create-issue:label:needs-triage"],
+                    handOff: null,
+                  },
+                ],
               },
               {
                 id: "follow-up",
@@ -307,8 +314,15 @@ layer(NodeServices.layer)((it) => {
               {
                 id: "implement",
                 instructionPackage: "implement-agent",
-                choices: [],
-                routes: [{ when: [], actions: ["github.open-pull-request"], handOff: null }],
+                choices: ["none", "follow-up-ticket"],
+                routes: [
+                  { when: [], actions: ["github.open-pull-request"], handOff: null },
+                  {
+                    when: ["remaining-work:follow-up-ticket"],
+                    actions: ["linear.create-issue:label:state:needs-triage"],
+                    handOff: null,
+                  },
+                ],
               },
               {
                 id: "follow-up",
