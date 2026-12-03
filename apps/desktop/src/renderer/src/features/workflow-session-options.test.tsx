@@ -22,13 +22,6 @@ import {
 import type { ListWorkflowOptions } from "./working-copy-provider";
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
-vi.mock("@tanstack/react-router", (importOriginal) =>
-  Promise.all([
-    import("../testing/router-links"),
-    importOriginal<typeof import("@tanstack/react-router")>(),
-  ]).then(([{ withRouterLinks }, original]) => withRouterLinks(original)),
-);
-
 afterEach(unmountEditors);
 
 describe("WorkflowEditor", () => {

@@ -8,6 +8,7 @@ import { Fragment, type ReactNode, type Ref } from "react";
 
 import { answersKey, outcomeEdits } from "../features/workflow-edits";
 import { importReviewMark } from "../features/workflow-import-review";
+import { WorkflowEditInput } from "../features/working-copy";
 import { useWorkingCopy } from "../features/working-copy-provider";
 import { BufferedTextarea } from "./buffered-field";
 import { ImportReview, useDismissImportReview } from "./import-review";
@@ -112,7 +113,7 @@ function HintField({ field, ref }: { readonly field: string; readonly ref?: Ref<
   const hint = actions.field(
     (record) =>
       operationIn(record, operation)?.hints.find((candidate) => candidate.field === field)?.text ?? "",
-    (text) => [{ _tag: "SetHint", operation: operation.id, field, text: text.trim() || null }],
+    (text) => [WorkflowEditInput.SetHint({ operation: operation.id, field, text: text.trim() || null })],
   );
   return (
     <BufferedTextarea
