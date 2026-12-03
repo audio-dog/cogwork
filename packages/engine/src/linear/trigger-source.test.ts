@@ -17,7 +17,7 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { GitHubClient, type GitHubClientService } from "../github/client";
+import { GitHubClient } from "../github/client";
 import { openPullRequestsOf } from "../github/provider-stacks";
 import type { RegisteredWorkspace } from "../projector";
 import { emptyService, type OpenPullRequest, type SourceControlProviderService } from "../source-control";
@@ -386,10 +386,30 @@ const pullRequest = (
 });
 
 const listed =
-  (...pulls: ReadonlyArray<OpenPullRequest>) =>
-  (_github: GitHubClientService): OpenPullRequestsRead =>
+  (...pulls: ReadonlyArray<OpenPullRequest>): OpenPullRequestsRead =>
   () =>
     Effect.succeed([...pulls]);
+
+const blockedByTwo = Layer.mock(LinearClient, {
+  labelledIssuePage: labelledPage([issue(1, { openBlockerIds: ["ENG-5", "ENG-6"] })]),
+  labelAppliedAt: () => Effect.succeed(3_000),
+});
+
+const stackFilterStateOf = Effect.fn("LinearTriggerSourceTest.stackFilterStateOf")(function* (
+  openPullRequests: OpenPullRequestsRead,
+) {
+  const source = linearTrackerInstance(yield* LinearClient, openPullRequests);
+  const filtered = subscription("linear.issue-has-label", "stacked", {
+    catchUp: null,
+    filters: [stackFilterKey],
+  });
+  const reports = yield* source.observe([filtered]).pipe(Stream.take(1), Stream.runCollect);
+  const [state] = [...reports].filter(isConditionState);
+  return {
+    verdict: state?.filters.find(({ filter }) => filter === stackFilterKey),
+    stackSelection: state?.stackSelection,
+  };
+});
 
 it.effect.each([
   {
@@ -406,56 +426,32 @@ it.effect.each([
     }),
   },
   {
-    case: "waits with the reason when a blocker has no open pull request",
-    openPullRequests: listed(pullRequest(20, "eng-5-first", [], null)),
-    verdict: { holds: false, reason: "No open pull request for these blockers: ENG-6." },
-    stackSelection: StackSelection.cases.Wait.make({
-      reason: "No open pull request for these blockers: ENG-6.",
-    }),
-  },
-  {
-    case: "waits when the only pull request for a blocker closes an issue with its number",
+    case: "waits with the reason when a blocker has no open pull request, though one closes an issue with its number",
     openPullRequests: listed(pullRequest(20, "eng-5-first", [], null), pullRequest(22, "6-work", [6], null)),
     verdict: { holds: false, reason: "No open pull request for these blockers: ENG-6." },
     stackSelection: StackSelection.cases.Wait.make({
       reason: "No open pull request for these blockers: ENG-6.",
     }),
   },
-  {
-    case: "waits with the reason when the Workspace has no source control provider",
-    openPullRequests: openPullRequestsOf,
-    verdict: {
-      holds: false,
-      reason: "The open pull requests could not be read: GitHub source control target is not configured",
-    },
-    stackSelection: StackSelection.cases.Wait.make({
-      reason: "The open pull requests could not be read: GitHub source control target is not configured",
-    }),
-  },
 ])("Blockers have open pull requests $case", ({ openPullRequests, verdict, stackSelection }) =>
   Effect.gen(function* () {
-    const source = linearTrackerInstance(yield* LinearClient, openPullRequests(yield* GitHubClient));
-    const filtered = subscription("linear.issue-has-label", "stacked", {
-      catchUp: null,
-      filters: [stackFilterKey],
+    assert.deepStrictEqual(yield* stackFilterStateOf(openPullRequests), {
+      verdict: { filter: stackFilterKey, ...verdict },
+      stackSelection,
     });
-    const reports = yield* source.observe([filtered]).pipe(Stream.take(1), Stream.runCollect);
-    const [state] = [...reports].filter(isConditionState);
+  }).pipe(Effect.provide(blockedByTwo)),
+);
 
-    assert.deepStrictEqual(
-      {
-        verdict: state?.filters.find(({ filter }) => filter === stackFilterKey),
-        stackSelection: state?.stackSelection,
-      },
-      { verdict: { filter: stackFilterKey, ...verdict }, stackSelection },
-    );
-  }).pipe(
-    Effect.provide([
-      Layer.mock(LinearClient, {
-        labelledIssuePage: labelledPage([issue(1, { openBlockerIds: ["ENG-5", "ENG-6"] })]),
-        labelAppliedAt: () => Effect.succeed(3_000),
-      }),
-      Layer.mock(GitHubClient, {}),
-    ]),
-  ),
+it.effect(
+  "Blockers have open pull requests waits with the reason when the Workspace has no source control provider",
+  () =>
+    Effect.gen(function* () {
+      const reason =
+        "The open pull requests could not be read: GitHub source control target is not configured";
+
+      assert.deepStrictEqual(yield* stackFilterStateOf(openPullRequestsOf(yield* GitHubClient)), {
+        verdict: { filter: stackFilterKey, holds: false, reason },
+        stackSelection: StackSelection.cases.Wait.make({ reason }),
+      });
+    }).pipe(Effect.provide([blockedByTwo, Layer.mock(GitHubClient, {})])),
 );

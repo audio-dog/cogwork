@@ -189,17 +189,19 @@ it.effect("posts a comment on a pull request, then closes it", () =>
   }).pipe(Effect.provide(providerLayer)),
 );
 
-it.effect("fails the open pull request read of a Workspace with no source control target", () =>
-  Effect.gen(function* () {
-    const provider = yield* SourceControlProvider;
-    const noTarget = { ...workspace, repository: undefined };
+it.effect(
+  "fails the open pull request read of a Workspace with no source control target, and lists no branch",
+  () =>
+    Effect.gen(function* () {
+      const provider = yield* SourceControlProvider;
+      const noTarget = { ...workspace, repository: undefined };
 
-    assert.strictEqual(
-      (yield* Effect.flip(provider.openPullRequests(noTarget))).message,
-      "GitHub source control target is not configured",
-    );
-    assert.deepStrictEqual(yield* provider.openPullRequestBranches(noTarget), []);
-  }).pipe(Effect.provide(providerLayer)),
+      assert.strictEqual(
+        (yield* Effect.flip(provider.openPullRequests(noTarget))).message,
+        "GitHub source control target is not configured",
+      );
+      assert.deepStrictEqual(yield* provider.openPullRequestBranches(noTarget), []);
+    }).pipe(Effect.provide(providerLayer)),
 );
 
 it.effect("lists each open pull request with its link key facts and its stack, with no trust filter", () =>
