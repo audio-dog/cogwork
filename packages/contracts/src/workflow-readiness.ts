@@ -116,9 +116,11 @@ export const availabilityOf = (
   };
   return (
     availabilityRules.find(({ matches }) => matches(input))?.availability ??
-    WorkflowAvailability.cases.Unavailable.make({
-      reason: input.connection?.reason ?? "Connection unavailable",
-    })
+    // The reason can be external error text that is not trimmed; a failed check would turn it into a defect.
+    WorkflowAvailability.cases.Unavailable.make(
+      { reason: input.connection?.reason ?? "Connection unavailable" },
+      { disableChecks: true },
+    )
   );
 };
 

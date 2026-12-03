@@ -3,8 +3,8 @@ import { assert, describe, it } from "@effect/vitest";
 import { WorkflowCatalogKey, WorkflowDocument, WorkflowNodeId } from "./workflow";
 import { Decoded } from "./workflow-diagnostic";
 import { applyWorkflowEdits, WorkflowEdit, type WorkflowEditBatch } from "./workflow-edit";
-import { baseCatalog, baseDocument, codesOf, operation, transition } from "./workflow-fixtures";
-import { decodeWorkflowDocument, validateDecodedWorkflow } from "./workflow-validation";
+import { baseDocument, codesOf, operation, refusedCodesOf, transition } from "./workflow-fixtures";
+import { decodeWorkflowDocument } from "./workflow-validation";
 
 const appliedDocument = (result: Decoded<WorkflowDocument>) =>
   Decoded.$match(result, {
@@ -45,10 +45,7 @@ describe("Workflow edits", () => {
       }),
     ]);
 
-    assert.deepStrictEqual(
-      validateDecodedWorkflow(result, baseCatalog).map(({ code }) => code),
-      ["schema"],
-    );
+    assert.deepStrictEqual(refusedCodesOf(result), ["schema"]);
     assert.lengthOf(document.operations[0]?.questions[0]?.choices ?? [], 2);
   });
 
@@ -140,7 +137,9 @@ describe("Workflow edits", () => {
   });
 
   it("decodes documents as data", () => {
-    assert.strictEqual(decodeWorkflowDocument(baseDocument)._tag, "Ok");
-    assert.strictEqual(decodeWorkflowDocument({ ...baseDocument, extra: true })._tag, "Refused");
+    assert.deepStrictEqual(refusedCodesOf(decodeWorkflowDocument(baseDocument)), []);
+    assert.deepStrictEqual(refusedCodesOf(decodeWorkflowDocument({ ...baseDocument, extra: true })), [
+      "schema",
+    ]);
   });
 });

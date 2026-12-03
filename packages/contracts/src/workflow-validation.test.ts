@@ -1,5 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
@@ -23,6 +24,7 @@ import {
   codesOf,
   documentWith,
   operation,
+  refusedCodesOf,
   replaceOperation,
   transition,
 } from "./workflow-fixtures";
@@ -89,7 +91,7 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
       const result = applyWorkflowEdits(baseDocument, [
         WorkflowEdit.cases.RemoveOperation.make({ operation: WorkflowNodeId.make("missing") }),
       ]);
-      return validateDecodedWorkflow(result, baseCatalog).map(({ code }) => code);
+      return refusedCodesOf(result);
     },
   },
   {
@@ -439,11 +441,24 @@ describe("Workflow validator", () => {
       connections: [{ system: "github", ready: false, reason: "Token expired" }],
     });
 
-    assert.strictEqual(availabilityOf(entry, baseMachine)._tag, "Available");
-    assert.strictEqual(availabilityOf(entry, machineWith({ connections: [] }))._tag, "ConnectionNeeded");
+    const externalReason = "upstream refused\n";
+    const unavailableExternally = availabilityOf(entry, {
+      ...baseMachine,
+      connections: [{ system: "github", ready: false, reason: externalReason }],
+    });
+
+    assert.deepStrictEqual(availabilityOf(entry, baseMachine), WorkflowAvailability.cases.Available.make({}));
+    assert.deepStrictEqual(
+      availabilityOf(entry, machineWith({ connections: [] })),
+      WorkflowAvailability.cases.ConnectionNeeded.make({}),
+    );
     assert.deepStrictEqual(
       availabilityOf(entry, unavailable),
       WorkflowAvailability.cases.Unavailable.make({ reason: "Token expired" }),
+    );
+    assert.strictEqual(
+      Predicate.isTagged(unavailableExternally, "Unavailable") ? unavailableExternally.reason : null,
+      externalReason,
     );
   });
 

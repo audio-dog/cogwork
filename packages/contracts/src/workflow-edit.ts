@@ -105,10 +105,8 @@ export type WorkflowEdit = typeof WorkflowEdit.Type;
 export const WorkflowEditBatch = Schema.NonEmptyArray(WorkflowEdit);
 export type WorkflowEditBatch = typeof WorkflowEditBatch.Type;
 
-const isRefused = Decoded.$is("Refused");
-
 const andThen = <A, B>(decoded: Decoded<A>, next: (value: A) => Decoded<B>): Decoded<B> =>
-  isRefused(decoded) ? decoded : next(decoded.value);
+  Decoded.$is("Refused")(decoded) ? decoded : next(decoded.value);
 
 const updateMatching =
   <A extends { readonly id: string }>(id: string, update: (value: A) => A) =>

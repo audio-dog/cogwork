@@ -1,19 +1,20 @@
 import { assert, describe, it } from "@effect/vitest";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 
-import { IssueTrackerType, WorkspaceId } from "./base-schemas";
 import { WorkspaceState } from "./daemon-event";
 import { assertRejected } from "./schema-rejection-fixtures";
 import {
   IssueTrackerConfig,
   linearTeams,
   SourceControlConfig,
-  WorkspaceRecord,
   WorkspaceUpdate,
   type WorkspaceUpdateInput,
 } from "./workspace";
+
+const WorkspaceStateInput = Data.taggedEnum<typeof WorkspaceState.Encoded>();
 
 const tracker = (over: Partial<typeof IssueTrackerConfig.Encoded>) =>
   Schema.decodeEffect(IssueTrackerConfig)({ type: "linear", ...over });
@@ -128,21 +129,25 @@ describe("assignee allowlist identities", () => {
 
   it.effect("still publishes a stored workspace whose allowlist holds a username", () =>
     Effect.gen(function* () {
-      const record = yield* Schema.decodeEffect(WorkspaceRecord)({
-        ...update("linear", ["taylor.steele"]),
-        checkoutPath: "/repos/cogwork",
-        linearHistory: false,
-      });
-      const state = WorkspaceState.cases.Registered.make({
-        id: WorkspaceId.make("cogwork"),
-        displayName: "cogwork",
-        checkoutPath: "/repos/cogwork",
-        issueTracker: IssueTrackerType.make("linear"),
-        record,
-        contributions: [],
-      });
+      const state = yield* Schema.decodeEffect(WorkspaceState)(
+        WorkspaceStateInput.Registered({
+          id: "cogwork",
+          displayName: "cogwork",
+          checkoutPath: "/repos/cogwork",
+          issueTracker: "linear",
+          record: {
+            ...update("linear", ["taylor.steele"]),
+            checkoutPath: "/repos/cogwork",
+            linearHistory: false,
+          },
+          contributions: [],
+        }),
+      );
 
-      assert.deepStrictEqual(state.record.issueTracker.assigneeAllowlist, ["taylor.steele"]);
+      assert.deepStrictEqual(
+        WorkspaceState.guards.Registered(state) ? state.record.issueTracker.assigneeAllowlist : null,
+        ["taylor.steele"],
+      );
     }),
   );
 });
