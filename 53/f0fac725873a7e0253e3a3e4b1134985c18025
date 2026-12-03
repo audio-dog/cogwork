@@ -1,0 +1,49 @@
+packages/engine/src/github/trigger-source-blocker-pull-requests.test.ts
+  s_2f7dbb17330461::t_1b08ceb6c18b11 214-226,229,231-246,250,258,272-275,277
+packages/engine/src/tracker-trigger-source.ts
+  s_2f7dbb17330461::t_d9221ce5dc9e66 210,217,461-465
+packages/engine/src/trigger-observation-admit.ts
+  s_2f7dbb17330461::t_9866b5f9169d20 1-8,16,65-74,218
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_2f7dbb17330461::t_a557021c98089a 439
+packages/engine/src/trigger-observation-recheck.test.ts
+  s_2f7dbb17330461::t_cba5e1a3a0d7d9 2,4,23,62,131-156,160-164,167
+packages/engine/src/trigger-observation.ts
+  s_2f7dbb17330461::t_6d00abb8f518e8 115
+packages/engine/src/trigger-source.ts
+  s_7a5310746620b2::t_91267a8ee08d82 6,191,198-201
+packages/engine/src/workflow-run-admission.test.ts
+  s_2f7dbb17330461::t_cebabec13af0a7 135-143,172
+packages/engine/src/workflow-run-attempts.ts
+  s_2f7dbb17330461::t_0c1cb428b601d6 7,199-204,208-212
+packages/engine/src/workflow-run-fixtures.ts
+  s_7a5310746620b2::t_abb75fd9a7b0c1 10,74,117,119,151,304-307
+packages/engine/src/workflow-run-stacked-on.test.ts
+  s_2f7dbb17330461::t_e08f9ae4038ea2 1-33
+packages/engine/src/workflow-run.ts
+  s_2f7dbb17330461::t_c82bbc88c643e8 200
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "53f0fac725873a7e0253e3a3e4b1134985c18025",
+  "prompts": {},
+  "sessions": {
+    "s_2f7dbb17330461": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "07fe3a2c-833d-4c56-9318-ae34d7574bcd",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7a5310746620b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "80b9d96b-3523-4e65-a0d3-59f68dba7803",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
