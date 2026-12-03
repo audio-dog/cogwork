@@ -20,9 +20,7 @@ import {
 describe("CredentialStore (Connections)", () => {
   it.effect("stores only the GitHub CLI marker, forgets its cache, and acquires the fixed account", () =>
     Effect.gen(function* () {
-      const entries = yield* Ref.make<ReadonlyArray<import("./credential-store").StoredConnectionCredential>>(
-        [],
-      );
+      const entries = yield* Ref.make<ReadonlyArray<StoredConnectionCredential>>([]);
       const accounts = yield* Ref.make<ReadonlyArray<string>>([]);
       const forgotten = yield* Ref.make<ReadonlyArray<string>>([]);
       const store = make({
@@ -81,9 +79,7 @@ describe("CredentialStore (Connections)", () => {
 
   it.effect("stores and resolves a Connection API key", () =>
     Effect.gen(function* () {
-      const entries = yield* Ref.make<ReadonlyArray<import("./credential-store").StoredConnectionCredential>>(
-        [],
-      );
+      const entries = yield* Ref.make<ReadonlyArray<StoredConnectionCredential>>([]);
       const store = make({
         stored: {
           load: Effect.succeed([]),
@@ -170,14 +166,12 @@ describe("CredentialStore (Connections)", () => {
 
   it.effect("uses only the saved browser grant selected for a Connection", () =>
     Effect.gen(function* () {
-      const entries = yield* Ref.make<ReadonlyArray<import("./credential-store").StoredConnectionCredential>>(
-        [
-          StoredConnectionCredential.cases.ApiKey.make({
-            connectionId: connectionId("linear/acme"),
-            key: Redacted.make("old-key"),
-          }),
-        ],
-      );
+      const entries = yield* Ref.make<ReadonlyArray<StoredConnectionCredential>>([
+        StoredConnectionCredential.cases.ApiKey.make({
+          connectionId: connectionId("linear/acme"),
+          key: Redacted.make("old-key"),
+        }),
+      ]);
       const store = make({
         stored: {
           load: Effect.succeed([stored("acme", storedToken(far))]),
@@ -206,14 +200,12 @@ describe("CredentialStore (Connections)", () => {
 
   it.effect("keeps the previous source when replacement browser validation fails", () =>
     Effect.gen(function* () {
-      const entries = yield* Ref.make<ReadonlyArray<import("./credential-store").StoredConnectionCredential>>(
-        [
-          StoredConnectionCredential.cases.ApiKey.make({
-            connectionId: connectionId("linear/acme"),
-            key: Redacted.make("working-key"),
-          }),
-        ],
-      );
+      const entries = yield* Ref.make<ReadonlyArray<StoredConnectionCredential>>([
+        StoredConnectionCredential.cases.ApiKey.make({
+          connectionId: connectionId("linear/acme"),
+          key: Redacted.make("working-key"),
+        }),
+      ]);
       const store = make({
         stored: {
           load: Effect.succeed([]),
@@ -269,9 +261,9 @@ describe("CredentialStore (Connections)", () => {
 
   it.effect("removes both the Connection source and its saved browser grant", () =>
     Effect.gen(function* () {
-      const entries = yield* Ref.make<ReadonlyArray<import("./credential-store").StoredConnectionCredential>>(
-        [StoredConnectionCredential.cases.Stored.make({ connectionId: connectionId("linear/acme") })],
-      );
+      const entries = yield* Ref.make<ReadonlyArray<StoredConnectionCredential>>([
+        StoredConnectionCredential.cases.Stored.make({ connectionId: connectionId("linear/acme") }),
+      ]);
       const grants = yield* Ref.make<ReadonlyArray<StoredCredential>>([stored("acme", storedToken(far))]);
       const store = make({
         stored: {

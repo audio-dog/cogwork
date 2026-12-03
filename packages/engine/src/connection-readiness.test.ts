@@ -9,7 +9,6 @@ import {
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
@@ -214,7 +213,7 @@ describe("Connection verification", () => {
       const readiness = yield* connections.readiness(granola.id);
 
       assert.strictEqual(readiness._tag, "NotReady");
-      if (Predicate.isTagged(readiness, "NotReady")) assert.include(readiness.reason, "401");
+      if (ConnectionReadiness.guards.NotReady(readiness)) assert.include(readiness.reason, "401");
       assert.strictEqual((yield* connections.find(granola.id))?.id, granola.id);
     }).pipe(
       Effect.provide(

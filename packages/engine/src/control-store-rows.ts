@@ -25,7 +25,6 @@ import {
 } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
-import * as Match from "effect/Match";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
@@ -48,37 +47,41 @@ const isStaleControlStoreWrite = Schema.is(StaleControlStoreWrite);
 export const setDaemonLimitFailure = (cause: unknown) =>
   isStaleControlStoreWrite(cause) ? cause : storeFailure("set daemon limit")(cause);
 
-const StoredOperationSettingRow = Schema.Union([
-  Schema.Struct({
-    setting: Schema.String,
-    scope: Schema.Literals(["settings-profile", "runtime-host"]),
-    workspace: Schema.String,
-    value: Schema.String,
-  }),
-  Schema.Struct({
-    setting: Schema.String,
-    scope: Schema.Literal("private-workspace-overlay"),
-    workspace: WorkspaceId,
-    value: Schema.String,
-  }),
-]);
+const StoredOperationSettingRow = Schema.Struct({
+  setting: Schema.String,
+  scope: Schema.Literals(["settings-profile", "runtime-host", "private-workspace-overlay"]),
+  workspace: Schema.String,
+  value: Schema.String,
+});
 type StoredOperationSettingRow = typeof StoredOperationSettingRow.Type;
 
-const StoredContributionSettingRow = Schema.Union([
-  Schema.Struct({
-    contribution: Schema.String,
-    scope: Schema.Literal("settings-profile"),
-    workspace: Schema.String,
-    enabled: Schema.Literals([0, 1]),
-  }),
-  Schema.Struct({
-    contribution: Schema.String,
-    scope: Schema.Literal("private-workspace-overlay"),
-    workspace: WorkspaceId,
-    enabled: Schema.Literals([0, 1]),
-  }),
-]);
+const StoredContributionSettingRow = Schema.Struct({
+  contribution: Schema.String,
+  scope: Schema.Literals(["settings-profile", "private-workspace-overlay"]),
+  workspace: Schema.String,
+  enabled: Schema.Literals([0, 1]),
+});
 type StoredContributionSettingRow = typeof StoredContributionSettingRow.Type;
+
+const StoredSettingsProfileScope = Schema.Struct({ scope: Schema.Literal("settings-profile") });
+const StoredRuntimeHostScope = Schema.Struct({ scope: Schema.Literal("runtime-host") });
+const StoredPrivateWorkspaceOverlayScope = Schema.Struct({
+  scope: Schema.Literal("private-workspace-overlay"),
+  workspace: WorkspaceId,
+});
+
+const StoredOperationSettingScope = Schema.Union([
+  StoredSettingsProfileScope,
+  StoredRuntimeHostScope,
+  StoredPrivateWorkspaceOverlayScope,
+]).pipe(Schema.toTaggedUnion("scope"));
+const decodeStoredOperationSettingScope = Schema.decodeUnknownEffect(StoredOperationSettingScope);
+
+const StoredContributionSettingScope = Schema.Union([
+  StoredSettingsProfileScope,
+  StoredPrivateWorkspaceOverlayScope,
+]).pipe(Schema.toTaggedUnion("scope"));
+const decodeStoredContributionSettingScope = Schema.decodeUnknownEffect(StoredContributionSettingScope);
 
 const decodeStoredContributionSettingRows = Schema.decodeUnknownEffect(
   Schema.Array(StoredContributionSettingRow),
@@ -117,10 +120,21 @@ const StoredPluginInstall = Schema.Struct({
 type StoredPluginInstall = typeof StoredPluginInstall.Type;
 const decodeStoredPluginInstalls = Schema.decodeUnknownEffect(Schema.Array(StoredPluginInstall));
 
-const contributionScopeOf = (row: StoredContributionSettingRow) =>
-  row.scope === "settings-profile"
-    ? SettingsProfileScope.make({})
-    : PrivateWorkspaceOverlayScope.make({ workspace: row.workspace });
+const contributionScopeOf = StoredContributionSettingScope.match({
+  "settings-profile": () => SettingsProfileScope.make({}),
+  "private-workspace-overlay": ({ workspace }) => PrivateWorkspaceOverlayScope.make({ workspace }),
+});
+
+const decodeStoredContributionSettingRow = Effect.fn("ControlStore.decodeStoredContributionSettingRow")(
+  function* (row: StoredContributionSettingRow) {
+    const scope = yield* decodeStoredContributionSettingScope(row);
+    return yield* decodeContributionSettingRow({
+      contribution: { id: row.contribution, kind: "mcp-server" },
+      scope: contributionScopeOf(scope),
+      enabled: row.enabled === 1,
+    });
+  },
+);
 
 const readContributionSettings = (sql: SqlClient.SqlClient) =>
   Effect.gen(function* () {
@@ -130,16 +144,7 @@ const readContributionSettings = (sql: SqlClient.SqlClient) =>
       ORDER BY contribution, scope, workspace
     `;
     const rows = yield* decodeStoredContributionSettingRows(stored);
-    return yield* Effect.forEach(
-      rows,
-      (row) =>
-        decodeContributionSettingRow({
-          contribution: { id: row.contribution, kind: "mcp-server" },
-          scope: contributionScopeOf(row),
-          enabled: row.enabled === 1,
-        }),
-      { concurrency: 1 },
-    );
+    return yield* Effect.forEach(rows, decodeStoredContributionSettingRow, { concurrency: 1 });
   });
 
 const StoredConnection = Schema.Struct({
@@ -161,13 +166,11 @@ const readConnections = Effect.fn("ControlStore.readConnections")(function* (sql
   return yield* Effect.forEach(rows, (row) => decodeConnection(row), { concurrency: 1 });
 });
 
-const scopeOf = Match.type<StoredOperationSettingRow>().pipe(
-  Match.discriminatorsExhaustive("scope")({
-    "settings-profile": () => SettingsProfileScope.make({}),
-    "runtime-host": () => RuntimeHostScope.make({}),
-    "private-workspace-overlay": ({ workspace }) => PrivateWorkspaceOverlayScope.make({ workspace }),
-  }),
-);
+const operationScopeOf = StoredOperationSettingScope.match({
+  "settings-profile": () => SettingsProfileScope.make({}),
+  "runtime-host": () => RuntimeHostScope.make({}),
+  "private-workspace-overlay": ({ workspace }) => PrivateWorkspaceOverlayScope.make({ workspace }),
+});
 
 const decodeStoredOperationSettingRow = Effect.fn("ControlStore.decodeStoredOperationSettingRow")(function* (
   row: StoredOperationSettingRow,
@@ -179,10 +182,11 @@ const decodeStoredOperationSettingRow = Effect.fn("ControlStore.decodeStoredOper
     return Option.none();
   }
   const value = yield* decodeJson(row.value);
+  const scope = yield* decodeStoredOperationSettingScope(row);
   const decoded = yield* decodeOperationSettingRow({
     setting: row.setting,
     level: DefaultSettingLevel.make({}),
-    scope: scopeOf(row),
+    scope: operationScopeOf(scope),
     value,
   });
   return Option.some(decoded);
