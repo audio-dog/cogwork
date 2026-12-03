@@ -33,11 +33,13 @@ import {
   decodeCreatedPulls,
   decodePullDetail,
   decodePulls,
+  decodePullState,
   decodeReviewComments,
   decodeReviews,
   millisFromIso,
   openedPull,
   PullMergeableStateSchema,
+  pullRequestStateOf,
   type PullSchema,
   RequestedReviewersSchema,
   toRawReviewComment,
@@ -343,6 +345,12 @@ export const make = (transport: GitHubTransport) => {
     return detail;
   });
 
+  const getPullState = Effect.fn("github.getPullState")(function* (repo: GitHubRepoRef, pullNumber: number) {
+    const json = yield* fetchJson(repo, repoPath(repo, `/pulls/${pullNumber}`));
+    const pull = yield* Effect.mapError(decodePullState(json), toUnavailable);
+    return pullRequestStateOf(pull);
+  });
+
   const listPullFiles = Effect.fn("github.listPullFiles")(function* (
     repo: GitHubRepoRef,
     baseSha: string,
@@ -382,6 +390,7 @@ export const make = (transport: GitHubTransport) => {
       }));
     }),
     getPull,
+    getPullState,
     getPullDiff: Effect.fn("github.getPullDiff")(function* (
       repo: GitHubRepoRef,
       baseSha: string,

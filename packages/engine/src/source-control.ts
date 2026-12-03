@@ -51,6 +51,15 @@ export interface OpenPullRequest {
   readonly stack: PullRequestStack | null;
 }
 
+interface PullRequestBranches {
+  readonly headBranch: string;
+  readonly baseBranch: string;
+}
+
+export type PullRequestState =
+  | (PullRequestBranches & { readonly state: "open" | "closed" })
+  | (PullRequestBranches & { readonly state: "merged"; readonly mergeCommit: string });
+
 export interface PullRequestChangedFile {
   readonly path: string;
   readonly status: string;
@@ -106,6 +115,10 @@ export interface SourceControlProviderService {
     below: number,
     pullRequest: number,
   ) => Effect.Effect<number, IssueTrackerError>;
+  readonly pullRequestState: (
+    workspace: RegisteredWorkspace,
+    number: number,
+  ) => Effect.Effect<PullRequestState, IssueTrackerError>;
   readonly resolvePullRequest: (
     workspace: RegisteredWorkspace,
     item: WorkItemRef,
@@ -185,6 +198,7 @@ export const emptyService: SourceControlProviderService = {
   openPullRequestBranches: () => Effect.succeed([]),
   openPullRequests: () => Effect.succeed([]),
   stackPullRequest: unavailable,
+  pullRequestState: unavailable,
   resolvePullRequest: () => Effect.succeed(null),
   readPullRequest: () => Effect.succeed(null),
   openWorkflowPullRequest: unavailable,
