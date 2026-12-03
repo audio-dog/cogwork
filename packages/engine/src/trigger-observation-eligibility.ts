@@ -278,6 +278,7 @@ export const make = <E>(options: {
   readonly conditionEntries: ReadonlySet<WorkflowCatalogKey>;
   readonly conditionState: ConditionState;
   readonly decisions: DecisionQueue;
+  readonly decided: Effect.Effect<void>;
   readonly admitted: PubSub.PubSub<TriggerAdmission>;
   readonly publishedSubscriptions: Effect.Effect<ReadonlyArray<TriggerSubscription>, E>;
 }) =>
@@ -428,6 +429,7 @@ export const make = <E>(options: {
           Effect.forEach(batch, (entry) => decideEntry(entry, current), { concurrency: 1, discard: true }),
         ),
         decideLaterOnFailure([...batch.keys()]),
+        Effect.andThen(options.decided),
       );
 
     const decideQueued = (): Effect.Effect<void> =>

@@ -18,6 +18,7 @@ import { PerformanceHealthSource } from "./performance-health-source";
 import { reportDaemonProcessHealth } from "./performance-metrics";
 import { PerformanceRegressionSensor } from "./performance-regression-sensor";
 import { type DrainOptions, Scheduler } from "./scheduler";
+import { WorkflowRun } from "./workflow-run";
 import { maintainWorktrees } from "./worktree-maintenance";
 
 export const serializationLayer = RpcSerialization.layerNdjson;
@@ -43,19 +44,21 @@ const continueAfterHeartbeatFailure = <A, E, R>(effect: Effect.Effect<A, E, R>, 
     (cause) => Effect.logError(message, { cause }),
   );
 
-const executeTick = Effect.fn("Daemon.executeHeartbeat")(function* () {
+const dispatchOnChange = Effect.fn("Daemon.dispatchOnChange")(function* () {
   const scheduler = yield* Scheduler;
   const publisher = yield* DaemonEventPublisher;
-  yield* scheduler.tick();
-  yield* publisher.publishScheduler();
-  yield* publisher.publishQueue();
+  return yield* scheduler.dispatchOnChange(
+    continueAfterHeartbeatFailure(
+      publisher.publishScheduler().pipe(Effect.andThen(publisher.publishQueue())),
+      "Scheduler picture publish failed",
+    ),
+  );
 });
-
-const executeHeartbeat = () => executeTick().pipe(Effect.repeat(Schedule.spaced("5 seconds")));
 
 const maintenanceTick = Effect.fn("Daemon.maintenanceHeartbeat")(function* () {
   const publisher = yield* DaemonEventPublisher;
   yield* publisher.publishWorkspaces();
+  yield* (yield* WorkflowRun).refreshReviewPlans();
   yield* maintainWorktrees();
 });
 
@@ -84,7 +87,7 @@ export interface HeartbeatOptions {
 const activeHeartbeats = (options: HeartbeatOptions) =>
   continueAfterHeartbeatFailure(recoverCrashedRuns(), "crashed Run recovery failed").pipe(
     Effect.andThen(() =>
-      Effect.all([maintenanceHeartbeat(options.pollIntervalMillis), executeHeartbeat()], {
+      Effect.all([maintenanceHeartbeat(options.pollIntervalMillis), dispatchOnChange()], {
         concurrency: "unbounded",
       }),
     ),

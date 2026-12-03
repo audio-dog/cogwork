@@ -33,7 +33,7 @@ export interface TriggerObservationService {
   readonly recheck: (admission: TriggerAdmission) => Effect.Effect<Recheck, ControlStoreFailure>;
   readonly recordRejection: (admission: TriggerAdmission, reason: string) => Effect.Effect<void>;
   readonly clearRejection: (admission: TriggerAdmission) => Effect.Effect<void>;
-  readonly changes: Stream.Stream<TriggerAdmission>;
+  readonly changes: Stream.Stream<void>;
   readonly health: Effect.Effect<ReadonlyArray<TriggerSourceHealth>>;
   readonly catalog: WorkflowCatalog["entries"];
   readonly refresh: Effect.Effect<void>;
@@ -50,7 +50,8 @@ export const make = Effect.gen(function* () {
       entries.filter(({ triggerKind }) => triggerKind === "condition").map(({ key }) => key),
     ),
   );
-  const changes = yield* PubSub.unbounded<TriggerAdmission>();
+  const admitted = yield* PubSub.unbounded<TriggerAdmission>();
+  const decided = yield* PubSub.sliding<void>(1);
   const decisions = yield* TriggerEligibility.makeDecisionQueue;
   const conditionState = yield* ConditionState.make(decisions.enqueueChange);
   yield* ConditionState.withdrawUnclaimedRows(conditionEntries).pipe(
@@ -62,7 +63,7 @@ export const make = Effect.gen(function* () {
   const { admit, recheck, publishedSubscriptions } = yield* TriggerAdmit.make(
     sources,
     conditionEntries,
-    changes,
+    admitted,
     conditionState,
   );
   const { health, refresh } = yield* TriggerSourceFibers.make(sources, conditionEntries, admit);
@@ -71,7 +72,8 @@ export const make = Effect.gen(function* () {
     conditionEntries,
     conditionState,
     decisions,
-    admitted: changes,
+    decided: PubSub.publish(decided, undefined).pipe(Effect.asVoid),
+    admitted,
     publishedSubscriptions: publishedSubscriptions(),
   });
 
@@ -94,7 +96,7 @@ export const make = Effect.gen(function* () {
     recheck,
     recordRejection,
     clearRejection,
-    changes: Stream.fromPubSub(changes),
+    changes: Stream.fromPubSub(decided),
     health: Effect.map(Ref.get(health), (current) => [...current.values()]),
     catalog: sources.flatMap(({ entries }) => entries),
     refresh: refresh(),

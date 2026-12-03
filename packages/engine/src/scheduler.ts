@@ -9,9 +9,11 @@ import * as FiberSet from "effect/FiberSet";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
 import * as Option from "effect/Option";
+import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
+import * as Stream from "effect/Stream";
 
 import { WorkspaceRegistry } from "./registry-service";
 import { RunLedger, type RunLedgerError } from "./run-ledger";
@@ -31,6 +33,9 @@ const budgetExhaustedTicks = Metric.counter("cogwork_scheduler_budget_exhausted_
 });
 const jobOutcomes = Metric.counter("cogwork_scheduler_job_outcomes_total", {
   description: "Scheduled jobs completed by outcome.",
+});
+const readyToStartDuration = Metric.timer("cogwork_scheduler_ready_to_start_duration", {
+  description: "Time from a dispatch first offering a ready Work item to the start of its Run.",
 });
 export const schedulerTickDuration = Metric.timer("cogwork_scheduler_tick_duration", {
   description: "Time to plan and dispatch one scheduler tick.",
@@ -69,6 +74,7 @@ export interface SchedulerState {
   readonly inflight: ReadonlySet<string>;
   readonly acted: ReadonlySet<string>;
   readonly deferred: ReadonlyMap<string, number>;
+  readonly readySince: ReadonlyMap<string, number>;
   readonly budgetUsed: number;
   readonly stopping: boolean;
   readonly paused: boolean;
@@ -81,6 +87,7 @@ export const initialState: SchedulerState = {
   inflight: new Set(),
   acted: new Set(),
   deferred: new Map(),
+  readySince: new Map(),
   budgetUsed: 0,
   stopping: false,
   paused: false,
@@ -151,15 +158,19 @@ const reservationsWithoutRun = (state: SchedulerState) => state.global - state.s
 const budgetLeft = (state: SchedulerState, config: SchedulerConfig) =>
   config.dailyBudget - state.budgetUsed - reservationsWithoutRun(state);
 
+const isOfferable = (keys: ReadonlyArray<string>, state: SchedulerState) =>
+  keys.every((key) => !state.acted.has(key) && !state.deferred.has(key));
+
 const fits = (candidate: WorkflowCandidate, state: SchedulerState, config: SchedulerConfig) => {
   const schedulerAvailable =
     !state.stopping && !state.paused && state.global < config.globalLimit && budgetLeft(state, config) > 0;
   const workspaceAvailable =
     candidate.workspace === null ||
     (state.perWorkspace.get(candidate.workspace) ?? 0) < candidate.workspaceLimit;
-  const identityAvailable = candidate.keys.every((key) => !state.acted.has(key) && !state.deferred.has(key));
   const reservationAvailable = candidate.reservationKeys.every((key) => !state.inflight.has(key));
-  return schedulerAvailable && workspaceAvailable && identityAvailable && reservationAvailable;
+  return (
+    schedulerAvailable && workspaceAvailable && isOfferable(candidate.keys, state) && reservationAvailable
+  );
 };
 
 const bumped = (map: ReadonlyMap<WorkspaceId, number>, key: WorkspaceId, delta: number) => {
@@ -228,6 +239,20 @@ const correlationOf = ({ admission }: WorkflowCandidate) => ({
 
 const utcDayStart = (millis: number) => millis - (millis % Duration.toMillis(day));
 
+const nextDispatchMillis = (state: SchedulerState, nowMillis: number) =>
+  Math.min(...state.deferred.values(), utcDayStart(nowMillis) + Duration.toMillis(day));
+
+const readySinceOf = (
+  state: SchedulerState,
+  candidates: ReadonlyArray<WorkflowCandidate>,
+  nowMillis: number,
+) =>
+  new Map(
+    candidates
+      .filter(({ keys }) => isOfferable(keys, state))
+      .flatMap(({ keys }) => keys.map((key) => [key, state.readySince.get(key) ?? nowMillis] as const)),
+  );
+
 const refreshed = (
   state: SchedulerState,
   nowMillis: number,
@@ -235,7 +260,7 @@ const refreshed = (
   launchedToday: number,
 ) => {
   const live = new Set([...candidates.flatMap(({ keys }) => keys), ...state.inflight]);
-  return {
+  const pruned = {
     ...state,
     budgetUsed: launchedToday,
     acted: new Set([...state.acted].filter((key) => live.has(key))),
@@ -243,7 +268,11 @@ const refreshed = (
       [...state.deferred].filter(([key, retryAtMillis]) => live.has(key) && retryAtMillis > nowMillis),
     ),
   };
+  return { ...pruned, readySince: readySinceOf(pruned, candidates, nowMillis) };
 };
+
+const readyAtOf = (state: SchedulerState, candidate: WorkflowCandidate, nowMillis: number) =>
+  Math.min(nowMillis, ...candidate.keys.map((key) => state.readySince.get(key) ?? nowMillis));
 
 const updateStateMetrics = (state: SchedulerState) =>
   Effect.all(
@@ -280,9 +309,21 @@ export const make = (config: SchedulerConfig) =>
     const stateMetricsGate = Semaphore.makeUnsafe(1);
     const configRef = yield* Ref.make(config);
     const startedAtMillis = yield* Clock.currentTimeMillis;
+    const changed = yield* Queue.sliding<void>(1);
+    const wake = Queue.offer(changed, undefined).pipe(Effect.asVoid);
+    yield* Stream.runForEach(triggerObservation.changes, () => wake).pipe(Effect.forkScoped);
 
     const updateState = (next: (state: SchedulerState) => SchedulerState) =>
       stateMetricsGate.withPermit(Ref.updateAndGet(stateRef, next).pipe(Effect.flatMap(updateStateMetrics)));
+
+    const recordRunStart = (candidate: WorkflowCandidate, readyAtMillis: number) =>
+      updateState((state) => startRun(state, candidate)).pipe(
+        Effect.andThen(Clock.currentTimeMillis),
+        Effect.flatMap((nowMillis) =>
+          Metric.update(readyToStartDuration, Duration.millis(nowMillis - readyAtMillis)),
+        ),
+        Effect.andThen(wake),
+      );
 
     const settleReservation = (
       candidate: WorkflowCandidate,
@@ -292,27 +333,23 @@ export const make = (config: SchedulerConfig) =>
         Effect.flatMap(([disposition, nowMillis]) =>
           updateState((state) => finishReservation(state, candidate, disposition, nowMillis)),
         ),
+        Effect.andThen(wake),
       );
 
-    const runWorkflow = (candidate: WorkflowCandidate) =>
+    const runWorkflow = (candidate: WorkflowCandidate, readyAtMillis: number) =>
       Effect.flatMap(Ref.make<ReservationDisposition>(crashedDisposition), (dispositionRef) =>
-        workflowRun
-          .execute(
-            candidate.admission,
-            updateState((state) => startRun(state, candidate)),
-          )
-          .pipe(
-            Effect.map((outcome) => workflowRunDispositions[outcome]),
-            Effect.tap((disposition) => Ref.set(dispositionRef, disposition)),
-            Effect.asVoid,
-            Effect.onExit(recordJobOutcome),
-            Effect.catchCauseIf(
-              (cause) => !Cause.hasInterruptsOnly(cause),
-              (cause) => Effect.logWarning("scheduled job crashed", cause),
-            ),
-            Effect.ensuring(settleReservation(candidate, dispositionRef)),
-            Effect.annotateLogs(correlationOf(candidate)),
+        workflowRun.execute(candidate.admission, recordRunStart(candidate, readyAtMillis)).pipe(
+          Effect.map((outcome) => workflowRunDispositions[outcome]),
+          Effect.tap((disposition) => Ref.set(dispositionRef, disposition)),
+          Effect.asVoid,
+          Effect.onExit(recordJobOutcome),
+          Effect.catchCauseIf(
+            (cause) => !Cause.hasInterruptsOnly(cause),
+            (cause) => Effect.logWarning("scheduled job crashed", cause),
           ),
+          Effect.ensuring(settleReservation(candidate, dispositionRef)),
+          Effect.annotateLogs(correlationOf(candidate)),
+        ),
       );
 
     const lastCountAfterWarning = (error: RunLedgerError) =>
@@ -342,23 +379,25 @@ export const make = (config: SchedulerConfig) =>
     const start = Effect.fn("Scheduler.start")(function* (
       candidate: WorkflowCandidate,
       config: SchedulerConfig,
+      readyAtMillis: number,
     ) {
       if (!(yield* reserveIfFits(candidate, config))) return false;
-      yield* FiberSet.run(jobs, runWorkflow(candidate));
+      yield* FiberSet.run(jobs, runWorkflow(candidate, readyAtMillis));
       return true;
     }, Effect.uninterruptible);
 
     const offer = Effect.fn("Scheduler.offer")(function* (
       candidate: WorkflowCandidate,
       config: SchedulerConfig,
+      nowMillis: number,
     ) {
-      if (!fits(candidate, yield* Ref.get(stateRef), config)) return false;
-      return yield* start(candidate, config);
+      const state = yield* Ref.get(stateRef);
+      if (!fits(candidate, state, config)) return false;
+      return yield* start(candidate, config, readyAtOf(state, candidate, nowMillis));
     });
 
     const tick = Effect.fn("Scheduler.tick")(function* () {
       const config = yield* Ref.get(configRef);
-      yield* workflowRun.refreshReviewPlans();
       const registryState = yield* registry.state;
       const workspaceLimits = new Map(
         registryState.workspaces.map(({ config: workspace, workspaceLimit }) => [
@@ -385,7 +424,8 @@ export const make = (config: SchedulerConfig) =>
       );
       const started = yield* Effect.forEach(
         candidates,
-        (candidate) => offer(candidate, config).pipe(Effect.annotateLogs(correlationOf(candidate))),
+        (candidate) =>
+          offer(candidate, config, nowMillis).pipe(Effect.annotateLogs(correlationOf(candidate))),
         { concurrency: 1 },
       );
       const picks = started.filter(Boolean).length;
@@ -412,15 +452,30 @@ export const make = (config: SchedulerConfig) =>
     });
 
     const setScheduling = Effect.fn("Scheduler.setScheduling")((desired: "running" | "paused") =>
-      Ref.update(stateRef, (state) => ({ ...state, paused: desired === "paused" })),
+      Ref.update(stateRef, (state) => ({ ...state, paused: desired === "paused" })).pipe(
+        Effect.andThen(wake),
+      ),
     );
 
     const setLimit = Effect.fn("Scheduler.setLimit")((update: DaemonLimitUpdate) =>
-      Ref.updateAndGet(configRef, (current) => applyLimit(current, update)),
+      Ref.updateAndGet(configRef, (current) => applyLimit(current, update)).pipe(Effect.tap(wake)),
     );
+
+    const awaitChange = Effect.fn("Scheduler.awaitChange")(function* () {
+      const nowMillis = yield* Clock.currentTimeMillis;
+      const dueMillis = nextDispatchMillis(yield* Ref.get(stateRef), nowMillis);
+      yield* Queue.take(changed).pipe(
+        Effect.timeoutOption(Duration.millis(Math.max(0, dueMillis - nowMillis))),
+      );
+    });
+
+    const dispatchOnChange = <E, R>(afterDispatch: Effect.Effect<void, E, R>) =>
+      tick().pipe(Effect.andThen(afterDispatch), Effect.andThen(awaitChange()), Effect.forever);
 
     return {
       tick,
+      dispatchOnChange,
+      wake,
       awaitIdle: FiberSet.awaitEmpty(jobs),
       drain,
       setScheduling,

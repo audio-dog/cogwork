@@ -416,11 +416,13 @@ export const updateWorkspace = Effect.fn("Daemon.UpdateWorkspace")(function* (pa
   }
   const management = yield* WorkspaceManagement;
   const publisher = yield* DaemonEventPublisher;
+  const scheduler = yield* Scheduler;
   return yield* publishAfter(management.update(payload.workspace, payload.update), (change) =>
     Effect.gen(function* () {
       const state = workspaceStateFromChange(change);
       const published = yield* publisher.publishWorkspaces();
       yield* publisher.publishScheduler();
+      yield* scheduler.wake;
       return published.find((workspace) => workspace.id === payload.workspace) ?? state;
     }),
   ).pipe(Effect.uninterruptible);

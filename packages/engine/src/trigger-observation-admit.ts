@@ -65,7 +65,7 @@ const samePlanRejection = (left: ParkReason | undefined, right: ParkReason | nul
 export const make = (
   sources: ReadonlyArray<TriggerSource>,
   conditionEntries: ReadonlySet<WorkflowCatalogKey>,
-  changes: PubSub.PubSub<TriggerAdmission>,
+  admitted: PubSub.PubSub<TriggerAdmission>,
   conditionState: HeldConditionState,
 ) =>
   Effect.gen(function* () {
@@ -88,7 +88,7 @@ export const make = (
     });
 
     const publish = (admissions: ReadonlyArray<TriggerAdmission>) =>
-      Effect.forEach(admissions, (admission) => PubSub.publish(changes, admission), {
+      Effect.forEach(admissions, (admission) => PubSub.publish(admitted, admission), {
         concurrency: 1,
         discard: true,
       });

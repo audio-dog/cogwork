@@ -37,6 +37,7 @@ import { make } from "./trigger-observation";
 import {
   coordinationService,
   event,
+  conditionStateOf,
   granolaDocument,
   granolaEntry,
   issueHasLabelKey,
@@ -147,23 +148,27 @@ describe("TriggerObservation", () => {
         source: { id: "github", entries: trackerTriggerEntries("github") },
       });
       const changed = yield* observation.changes.pipe(
+        Stream.mapEffect(() => observation.eligible),
+        Stream.filter((eligible) => eligible.length > 0),
         Stream.take(1),
         Stream.runCollect,
         Effect.timeoutOption("1 second"),
         Effect.forkChild({ startImmediately: true }),
       );
-      yield* scripted.emit({
-        ...selectedEvent,
-        entry: issueHasLabelKey,
-        revision: "label:needs-triage:999",
-        atMillis: 999,
-        parameters: labelParameters,
-      });
+      yield* scripted.emit(
+        conditionStateOf({
+          ...selectedEvent,
+          entry: issueHasLabelKey,
+          revision: "label:needs-triage:999",
+          atMillis: 999,
+          parameters: labelParameters,
+        }),
+      );
       yield* TestClock.adjust("1 second");
       const admitted = yield* Fiber.join(changed);
 
       assert.deepStrictEqual(
-        Option.map(admitted, (admissions) => admissions.map(({ event }) => event.revision)),
+        Option.map(admitted, ([eligible = []]) => eligible.map(({ event }) => event.revision)),
         Option.some(["label:needs-triage:999"]),
       );
     }).pipe(Effect.scoped),
