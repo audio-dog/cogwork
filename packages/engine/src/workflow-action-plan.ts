@@ -114,6 +114,7 @@ const cogworkTarget = Effect.succeed<WorkflowActionTarget>(WorkflowActionTarget.
 const targetFor = (
   entry: WorkflowCatalogEntry,
   input: BuildInput,
+  coordination: Effect.Success<typeof Coordination>,
   stackedOn: StackedOn | null,
   workspaces: ReadonlyArray<RegisteredWorkspace>,
   inputs: Readonly<Record<string, WorkflowAgentInputValue>>,
@@ -128,6 +129,7 @@ const targetFor = (
     workspace: input.output.workspace,
     sourceControl: input.sourceControl,
     worktrees: input.worktrees,
+    coordination,
     runBranch: input.runBranch,
     stackedOn,
     pullRequestSnapshots: input.pullRequestSnapshots,
@@ -153,13 +155,11 @@ const inputsFor = Effect.fn("WorkflowActionPlan.inputsFor")(function* (
   return Object.fromEntries(entries);
 });
 
-const stackedOnOf = Effect.fn("WorkflowActionPlan.stackedOnOf")(function* (admission: TriggerAdmission) {
-  const view = yield* (yield* Coordination).read(admission.event.key).pipe(Effect.mapError(planReadFailure));
-  return view.stackedOn;
-});
-
 export const buildWorkflowActionPlan = Effect.fn("WorkflowActionPlan.build")(function* (input: BuildInput) {
-  const stackedOn = yield* stackedOnOf(input.admission);
+  const coordination = yield* Coordination;
+  const { stackedOn } = yield* coordination
+    .read(input.admission.event.key)
+    .pipe(Effect.mapError(planReadFailure));
   const entries = new Map(input.catalog.entries.map((entry) => [entry.key, entry]));
   const matched = matchWorkflowTransitions(input.operation, input.output.answers);
   const actions = matched
@@ -180,7 +180,15 @@ export const buildWorkflowActionPlan = Effect.fn("WorkflowActionPlan.build")(fun
         }
         const inputs = yield* inputsFor(entry, input.output);
         const workspaces = selectedWorkspaces(input.document, input.workspaces);
-        const target = yield* targetFor(entry, input, stackedOn, workspaces, inputs, action.parameters);
+        const target = yield* targetFor(
+          entry,
+          input,
+          coordination,
+          stackedOn,
+          workspaces,
+          inputs,
+          action.parameters,
+        );
         return WorkflowActionPlanStep.make({
           position,
           entry: entry.key,

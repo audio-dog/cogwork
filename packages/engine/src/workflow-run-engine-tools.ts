@@ -1,8 +1,7 @@
-import { keyOf, type RunRecord, WorkflowActionOrigin } from "@cogwork/contracts";
+import { isTrackerItem, keyOf, type RunRecord, WorkflowActionOrigin } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as FiberSet from "effect/FiberSet";
 import * as Option from "effect/Option";
-import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Semaphore from "effect/Semaphore";
 
@@ -70,7 +69,7 @@ export const make = Effect.gen(function* () {
       worktrees !== null &&
       runWorktree !== null &&
       branch !== null &&
-      Predicate.isTagged(item, "Issue");
+      isTrackerItem(item);
     if (!canPublish) return [];
     const runPromise = yield* FiberSet.makeRuntimePromise();
     const oneCallAtATime = yield* Semaphore.make(1);
