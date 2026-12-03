@@ -135,12 +135,13 @@ export const issueEndReason = (subscription: TriggerSubscription, issue: IssueSn
   return issueEndRules.find(({ holds }) => holds(issue, label))?.reason(issue, label) ?? null;
 };
 
+const filterVerdictOf = <Item>(item: Item, { entry, holds, failureReason }: ItemFilter<Item>) => {
+  const isHeld = holds(item);
+  return { filter: entry.key, holds: isHeld, reason: isHeld ? null : (failureReason(item) ?? null) };
+};
+
 export const filterVerdictsOf = <Item>(filters: ReadonlyArray<ItemFilter<Item>>, item: Item) =>
-  filters.map(({ entry, holds, failureReason }) => ({
-    filter: entry.key,
-    holds: holds(item),
-    reason: holds(item) ? null : (failureReason(item) ?? null),
-  }));
+  filters.map((filter) => filterVerdictOf(item, filter));
 
 export const sourceFailure = (source: TriggerSourceId, error: IssueTrackerError) =>
   new SourceFailure({

@@ -67,29 +67,31 @@ const readItemOf = (source: TriggerSource, selected: TriggerSubscription, event 
   source.readItem?.(event, selected) ?? Effect.die("the source has no read of one item");
 
 describe("Tracker Trigger source read of one item", () => {
-  it.effect("leaves a provider comment that fails the Work Context checks to the Trigger event decode", () =>
-    Effect.gen(function* () {
-      const untrimmed: TrackerComment = {
-        id: "1",
-        author: " maintainer ",
-        authorAssociation: "MEMBER",
-        authoredByPerson: true,
-        body: "1",
-        createdAtMillis: 900,
-      };
-      const labelled = tracker({ labelled: [item(1)] });
-      const source = sourceOf("github", {
-        ...labelled,
-        readItem: () => Effect.succeed(item(1)),
-        readTriggerProse: () => Effect.succeed({ body: "Body", comments: [untrimmed] }),
-      });
-      const read = yield* readItemOf(source, subscription(issueHasLabelKey, "labelled"));
+  it.effect(
+    "leaves a provider comment that fails the Work Context checks to the decode of the admitted event",
+    () =>
+      Effect.gen(function* () {
+        const untrimmed: TrackerComment = {
+          id: "1",
+          author: " maintainer ",
+          authorAssociation: "MEMBER",
+          authoredByPerson: true,
+          body: "1",
+          createdAtMillis: 900,
+        };
+        const labelled = tracker({ labelled: [item(1)] });
+        const source = sourceOf("github", {
+          ...labelled,
+          readItem: () => Effect.succeed(item(1)),
+          readTriggerProse: () => Effect.succeed({ body: "Body", comments: [untrimmed] }),
+        });
+        const read = yield* readItemOf(source, subscription(issueHasLabelKey, "labelled"));
 
-      assert.strictEqual(
-        ItemRead.$is("Current")(read) ? read.workContext.comments[0]?.author : undefined,
-        " maintainer ",
-      );
-    }),
+        assert.strictEqual(
+          ItemRead.$is("Current")(read) ? read.workContext.comments[0]?.author : undefined,
+          " maintainer ",
+        );
+      }),
   );
 
   it.effect("reads no prose on a poll that observes only a label condition", () =>

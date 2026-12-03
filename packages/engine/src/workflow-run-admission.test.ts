@@ -173,6 +173,25 @@ describe("WorkflowRun", () => {
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
+  it.effect(
+    "keeps the Work context frozen at the Claim when a later execution of the admission carries none",
+    () =>
+      Effect.gen(function* () {
+        const frozen = RunPlanWorkContextProse.make({ body: "Frozen at the Claim", comments: [] });
+        const { runner, observationStore } = yield* testProgram([completed]);
+        yield* observationStore.putAll([
+          { ...admission, event: { ...admission.event, workContext: frozen } },
+        ]);
+
+        yield* runner.execute({ ...admission, event: { ...admission.event, workContext: undefined } });
+        const ledger = yield* RunLedger;
+        const [run] = yield* ledger.listRuns(10);
+        const plan = run ? yield* ledger.getRunPlan(run.id) : null;
+
+        assert.deepStrictEqual(plan?.workContext.prose, frozen);
+      }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
   it.effect("records a revision processed for each Workflow when its own Run settles", () =>
     Effect.gen(function* () {
       const siblingAdmission = {

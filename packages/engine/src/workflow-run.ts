@@ -373,7 +373,13 @@ export const make = Effect.gen(function* () {
         candidate.subscription.workflow === admission.subscription.workflow &&
         candidate.subscription.trigger === admission.subscription.trigger,
     );
-    const current = stored === undefined ? admission : { ...stored, event: admission.event };
+    const current =
+      stored === undefined
+        ? admission
+        : withWorkContext(
+            { ...stored, event: admission.event },
+            admission.event.workContext ?? stored.event.workContext,
+          );
     const { outcome } = yield* Effect.reduce(
       Array.from({ length: maxLineageHops + 1 }),
       (): AdmissionExecutionState => ({ current, outcome: "completed" }),

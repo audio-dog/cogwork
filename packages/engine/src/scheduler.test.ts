@@ -83,10 +83,8 @@ const testLayer = (admissions: ReadonlyArray<TriggerAdmission>) =>
     ),
   );
 
-const setReadiness = Effect.fn("SchedulerTest.setReadiness")(function* (
-  change: Partial<Pick<ProbeState, "declined">>,
-) {
-  yield* Ref.update((yield* Probe).state, (current) => ({ ...current, ...change }));
+const setDeclined = Effect.fn("SchedulerTest.setDeclined")(function* (declined: ReadonlySet<string>) {
+  yield* Ref.update((yield* Probe).state, (current) => ({ ...current, declined }));
 });
 
 const recorded = Effect.fn("SchedulerTest.recorded")(function* () {
@@ -100,14 +98,14 @@ describe("Scheduler", () => {
   it.effect("defers a candidate whose Run returns waiting after its reservation", () =>
     Effect.gen(function* () {
       const scheduler = yield* Scheduler;
-      yield* setReadiness({ declined: new Set([itemOf(ready)]) });
+      yield* setDeclined(new Set([itemOf(ready)]));
 
       assert.strictEqual(yield* scheduler.tick(), 1);
       yield* scheduler.awaitIdle;
       assert.strictEqual(yield* scheduler.tick(), 0);
       assert.deepInclude(yield* scheduler.stats, { global: 0, budgetUsed: 0 });
 
-      yield* setReadiness({ declined: new Set() });
+      yield* setDeclined(new Set());
       yield* TestClock.adjust(recheckInterval);
       assert.strictEqual(yield* scheduler.tick(), 1);
       yield* scheduler.awaitIdle;

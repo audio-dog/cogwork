@@ -96,6 +96,11 @@ export const githubPullRequestEntries = [
 const personAssociations = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
 const conditionEntries = conditionEntryKeys(githubPullRequestEntries);
 
+const isTrustedBy =
+  (actorLogin: string) =>
+  ({ authorAssociation, authorLogin }: RawPull) =>
+    authorLogin === actorLogin || personAssociations.has(authorAssociation);
+
 const itemRef = (workspace: RegistryState["workspaces"][number], pull: RawPull): WorkItemRef =>
   WorkItemRef.cases.PullRequest.make(
     { workspace: workspace.config.id, number: pull.number },
@@ -257,9 +262,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
   }
   const actorLogin = yield* client.authenticatedLogin(target);
   const since = cursor === undefined ? 0 : Math.max(0, cursor - providerModifiedSinceGraceMillis);
-  const isTrustedPull = ({ authorAssociation, authorLogin }: RawPull) =>
-    authorLogin === actorLogin || personAssociations.has(authorAssociation);
-  const trustedPulls = (yield* client.listPulls(target)).filter(isTrustedPull);
+  const trustedPulls = (yield* client.listPulls(target)).filter(isTrustedBy(actorLogin));
   const observesCondition = selected.some(({ entry }) => conditionEntries.has(entry));
   const pulls =
     cursor === undefined || observesCondition
@@ -330,11 +333,15 @@ const read = Effect.fn("GitHubPullRequestTriggerSource.read")(function* (
 });
 
 const pullEndRules: ReadonlyArray<{
-  readonly holds: (detail: RawPullDetail) => boolean;
+  readonly holds: (detail: RawPullDetail, actorLogin: string) => boolean;
   readonly reason: (detail: RawPullDetail) => string;
 }> = [
   { holds: ({ merged }) => merged, reason: ({ number }) => `#${number} is merged` },
   { holds: ({ state }) => state === "closed", reason: ({ number }) => `#${number} is closed` },
+  {
+    holds: (detail, actorLogin) => !isTrustedBy(actorLogin)(detail),
+    reason: ({ number }) => `#${number} is not from a trusted author`,
+  },
 ];
 
 const unreadable = (message: string) =>
@@ -355,8 +362,11 @@ const readItem = Effect.fn("GitHubPullRequestTriggerSource.readItem")(function* 
   const target = registered === undefined ? null : sourceControlTargetFor(registered);
   if (target === null) return yield* unreadable(`${workspace} has no GitHub source control target`);
   const readFailure = (error: IssueTrackerError) => sourceFailure("github", error);
-  const detail = yield* client.getPull(target, number).pipe(Effect.mapError(readFailure));
-  const ended = pullEndRules.find(({ holds }) => holds(detail));
+  const [detail, actorLogin] = yield* Effect.all(
+    [client.getPull(target, number), client.authenticatedLogin(target)],
+    { concurrency: 1 },
+  ).pipe(Effect.mapError(readFailure));
+  const ended = pullEndRules.find(({ holds }) => holds(detail, actorLogin));
   if (ended !== undefined) return ItemRead.Ended({ reason: ended.reason(detail) });
   const workContext = yield* readPullRequestProse(client, target, detail).pipe(Effect.mapError(readFailure));
   return ItemRead.Current({ filters: [], workContext });

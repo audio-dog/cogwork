@@ -168,7 +168,7 @@ describe("TriggerObservation recheck", () => {
     }).pipe(Effect.scoped),
   );
 
-  it.effect("keeps an item waiting after a read shows it fails a filter, until a read shows it passes", () =>
+  it.effect("keeps an item waiting after a read shows it fails a filter, until a poll shows it passes", () =>
     Effect.gen(function* () {
       yield* TestClock.setTime(1_000);
       const scripted = yield* makeScriptedSource("github", trackerTriggerEntries("github"));

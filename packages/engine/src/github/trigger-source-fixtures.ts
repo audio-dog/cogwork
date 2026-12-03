@@ -162,8 +162,8 @@ const pulls: Array<RawPull> = [
 export const pullDetail = (
   number: number,
   mergeableState: string,
-  ending: Pick<RawPullDetail, "state" | "merged"> = { state: "open", merged: false },
-) => ({
+  overrides: Partial<RawPullDetail> = {},
+): RawPullDetail => ({
   ...trustedPull,
   number,
   baseSha: trustedPull.baseSha,
@@ -171,7 +171,9 @@ export const pullDetail = (
   title: `Pull request ${number}`,
   body: "Pull request description",
   mergeableState,
-  ...ending,
+  state: "open",
+  merged: false,
+  ...overrides,
 });
 
 export const pullClientLayer = (overrides: Partial<GitHubClientService> = {}) =>
