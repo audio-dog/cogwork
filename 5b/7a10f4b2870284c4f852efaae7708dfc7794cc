@@ -1,0 +1,125 @@
+apps/cli/src/ledger-rows.ts
+  s_fc4a32e281769c::t_d609f7a7de4577 12,18-21
+apps/cli/src/ledger.test.ts
+  s_fc4a32e281769c::t_5d5c97c513e337 275-290
+apps/cli/src/ledger.ts
+  s_fc4a32e281769c::t_1d858ff6fa3da4 50,540-548
+packages/contracts/GLOSSARY-human-touchpoints.md
+  s_fc4a32e281769c::t_4329bd180f7b0d 18
+packages/contracts/GLOSSARY-runs.md
+  s_fc4a32e281769c::t_51ae32dc688aa3 15,19
+packages/engine/GLOSSARY-daemon.md
+  s_fc4a32e281769c::t_97bc13d66d1112 31
+packages/engine/GLOSSARY-triggers.md
+  s_fc4a32e281769c::t_fa281859a0a085 10
+packages/engine/docs/adr/0016-run-plan-resolution-and-run-completion-are-modules-of-the-workflow-runner.md
+  s_fc4a32e281769c::t_b4dabb3b2e906e 5-6
+packages/engine/docs/adr/0018-start-over-deletes-what-cogwork-knows-about-a-work-item.md
+  s_fc4a32e281769c::t_e68e4d5f7661e9 3-4
+packages/engine/docs/adr/0020-start-over-asks-each-holder-of-a-work-item-to-drop-it.md
+  s_fc4a32e281769c::t_fc90d1ff10403b 1-38
+packages/engine/docs/adr/0021-the-daily-budget-counts-runs-in-the-run-ledger.md
+  s_fc4a32e281769c::t_204d1a535e1a0d 1-36
+packages/engine/src/coordination-control-store.ts
+  s_fc4a32e281769c::t_f4b472c081a580 98-108,452-463,482
+packages/engine/src/coordination.ts
+  s_fc4a32e281769c::t_237294323e6c9b 304,338-340,425,438
+packages/engine/src/daemon-composition-coding-template.test.ts
+  s_fc4a32e281769c::t_1fe8015968abba 1,5,13-14,22
+packages/engine/src/daemon-composition-fixtures.ts
+  s_fc4a32e281769c::t_1568fa22216250 2-5,8-9,12,16,305-344
+packages/engine/src/daemon-composition-start-over.test.ts
+  s_fc4a32e281769c::t_82ea875867114b 1-38
+packages/engine/src/daemon-engine.ts
+  s_fc4a32e281769c::t_97b334a7c68585 303
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_2f6a199d239c7a::t_de69fe2e7741d0 405
+packages/engine/src/github/trigger-source-start-over.test.ts
+  s_fc4a32e281769c::t_ad97eac6856def 1-101
+packages/engine/src/granola-source-fixtures.ts
+  s_fc4a32e281769c::t_295fe2940d53fa 117
+packages/engine/src/provider-trigger-source.ts
+  s_2f6a199d239c7a::t_2c001974084178 304-305,307-310,312-316,365-370
+packages/engine/src/read-model.ts
+  s_fc4a32e281769c::t_d75702f5fab4a1 113
+packages/engine/src/run-ledger-memory-events.ts
+  s_fc4a32e281769c::t_28e389f8fa88a3 31-35
+packages/engine/src/run-ledger.test.ts
+  s_fc4a32e281769c::t_a04111e53821d2 195-211
+packages/engine/src/run-ledger.ts
+  s_fc4a32e281769c::t_954f42255c2167 33,52,61,392-393
+packages/engine/src/scheduler.test.ts
+  s_2f6a199d239c7a::t_b6a24146c5fed6 10,23-24,83,163-167,171-175,181-182,191,193,199,254-301
+packages/engine/src/scheduler.ts
+  s_2f6a199d239c7a::t_067aaf1833cf1b 17,27,116-119,122-123,149-153,156,193,220,229,235,237,239-241,243,298-311,313-323,326-331,379-382,398
+packages/engine/src/start-over-fixtures.ts
+  s_fc4a32e281769c::t_87e99d0ed2dbc4 19,28-29,32,131-154,161-163,178
+packages/engine/src/start-over.test.ts
+  s_fc4a32e281769c::t_e338511da26f3e 36,153-176
+packages/engine/src/start-over.ts
+  s_fc4a32e281769c::t_1ecfb429ebea05 18,26-27,30,38,40,81-93,180-181,188,195,206-220,227-228
+packages/engine/src/tracker-trigger-source.ts
+  s_2f6a199d239c7a::t_1e70e11b755947 427
+packages/engine/src/trigger-observation-admit.ts
+  s_fc4a32e281769c::t_4dab72cce9b256 1,102-110,163,178-179
+packages/engine/src/trigger-observation-condition-state.test.ts
+  s_fc4a32e281769c::t_5c1e3161a90c6a 5,7,20,89-109,210-212,214,230-302
+packages/engine/src/trigger-observation-condition-state.ts
+  s_fc4a32e281769c::t_37a96c2aa7e136 8,37,49-54,61,93-95,105-109,120,127,152-160
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  s_fc4a32e281769c::t_d2282cda361d74 57
+packages/engine/src/trigger-observation-fixtures.ts
+  s_fc4a32e281769c::t_39268b672e321c 360
+packages/engine/src/trigger-observation-store.ts
+  s_fc4a32e281769c::t_8dcb21c93e551a 1,57-59,143-145,195-199,305-309
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_fc4a32e281769c::t_b1d4a03922bef0 200
+packages/engine/src/trigger-observation.test.ts
+  s_fc4a32e281769c::t_5f4774910d0e6b 6,28,322-352
+packages/engine/src/trigger-observation.ts
+  s_fc4a32e281769c::t_f6f8eba54b4ce4 6,25,40-43,78-90,101,115
+packages/engine/src/trigger-source.ts
+  s_2f6a199d239c7a::t_6c292b252a10be 12,181,203-208,257
+packages/engine/src/workflow-attention.test.ts
+  s_fc4a32e281769c::t_b9d6fbd1ca5800 120
+packages/engine/src/workflow-run-attempts.ts
+  s_fc4a32e281769c::t_3d0b64a291bd58 7,15,51-56,153-156,160,166,179,310,336-347,354,476
+packages/engine/src/workflow-run-fan-out.test.ts
+  s_fc4a32e281769c::t_a643ad909d40fc 140
+packages/engine/src/workflow-run-fixtures.ts
+  s_fc4a32e281769c::t_ee71edfea42a3d 141
+packages/engine/src/workflow-run-retry.test.ts
+  s_fc4a32e281769c::t_33ffcf3865f3fa 346,349-353,361
+packages/engine/src/workflow-run-settlement.test.ts
+  s_fc4a32e281769c::t_991086d2561435 177,182,186
+packages/engine/src/workflow-run-start-over.test.ts
+  s_fc4a32e281769c::t_ac82941efc5dfc 1-30
+packages/engine/src/workflow-run-without-claim.test.ts
+  s_fc4a32e281769c::t_4c7ca43e5899ed 1-90
+packages/engine/src/workflow-run.ts
+  s_fc4a32e281769c::t_967315a4759cc9 8,89,306,419,437
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5b7a10f4b2870284c4f852efaae7708dfc7794cc",
+  "prompts": {},
+  "sessions": {
+    "s_2f6a199d239c7a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "86e04821-3972-4480-8baa-e7be85552c19",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_fc4a32e281769c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "be0e996e-b1cb-4f44-a865-97c16133be81",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
