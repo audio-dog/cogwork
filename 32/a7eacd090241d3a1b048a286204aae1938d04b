@@ -1,0 +1,71 @@
+configs/lint/areas/c-01.ts
+  s_176574296fd328::t_4fa8cf8a1c1c14 33-48
+configs/lint/areas/d-01.ts
+  s_176574296fd328::t_db9626e79dc0dd 26-41
+packages/engine/src/commands-connections.ts
+  s_1125c12819a8a2::t_d6eb67162971b1 7,30,34,195,199-206,248,252-259
+packages/engine/src/connection-account.test.ts
+  s_1125c12819a8a2::t_60229a0bc0cee8 1,30,88,136,168-171
+packages/engine/src/connection-readiness.test.ts
+  s_1125c12819a8a2::t_3b281e26ac917b 1-8,12,46-51,158,217
+packages/engine/src/connection-recovery.test.ts
+  s_1125c12819a8a2::t_315e9e7513ee19 1-7,67-70,141
+packages/engine/src/context-assembler-layers.test.ts
+  s_1125c12819a8a2::t_54d0eed31ff9f6 4,210-213
+packages/engine/src/context-assembler-operating-instructions.test.ts
+  s_1125c12819a8a2::t_fa074e2440400f 4,31
+packages/engine/src/control-store-boot.ts
+  s_1125c12819a8a2::t_cba9cebb8bfc5a 21,27,47,49,70,72,123,238,257
+packages/engine/src/control-store-convergence.test.ts
+  s_1125c12819a8a2::t_524314ad6aac63 4,120
+packages/engine/src/control-store-creation.test.ts
+  s_1125c12819a8a2::t_c78df012bf83fb 6,71,74,77
+packages/engine/src/control-store-fixtures.ts
+  s_1125c12819a8a2::t_15241056f96ddb 47
+packages/engine/src/control-store-locking.test.ts
+  s_1125c12819a8a2::t_e6c15b0c900544 18,88
+packages/engine/src/control-store-records.test.ts
+  s_1125c12819a8a2::t_847fe97a3e79c5 5-6,9-10,12,19,154,157-158,161-162,165-166,169-170,173-174,177,194,197-198,200,250,253-255,263-265,328
+packages/engine/src/control-store-rename-shaped.test.ts
+  s_1125c12819a8a2::t_564f673828bac5 13,25
+packages/engine/src/control-store.ts
+  s_1125c12819a8a2::t_94481110a6fdc9 423
+packages/engine/src/credential-store-connections.test.ts
+  s_1125c12819a8a2::t_a962a448ef7834 1,8,45,54-56,74-76,99-102,125-126,150-153,174-179,193,210-215,230,251,273,307-309,327-329
+packages/engine/src/credential-store-fixtures.ts
+  s_1125c12819a8a2::t_ce005ed09a993c 26
+packages/engine/src/control-store-rows.ts
+  s_8ccf610a1fe4c7::t_37cf338484a036 9,20-22,24,28,33,35-36,48-49,51-64,67-80,122-123,164-170,184,351-354
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "32a7eacd090241d3a1b048a286204aae1938d04b",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_176574296fd328": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "8916040b-cd07-4f20-93dd-ebf32dcf1652",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8ccf610a1fe4c7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "39c00d39-4d09-4f1c-a271-bd72651bd328",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
