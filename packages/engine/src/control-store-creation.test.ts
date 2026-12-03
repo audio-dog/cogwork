@@ -3,6 +3,7 @@ import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
+import * as Predicate from "effect/Predicate";
 
 import { poke, query, storeAt, temporaryStore } from "./control-store-fixtures";
 
@@ -68,13 +69,13 @@ layer(NodeServices.layer)((it) => {
         expectedSchemaObjects,
       );
       const workspaces = schema.find(({ name }) => name === "workspaces");
-      if (typeof workspaces?.sql !== "string") return assert.fail("expected workspaces schema");
+      if (!Predicate.isString(workspaces?.sql)) return assert.fail("expected workspaces schema");
       assert.include(workspaces.sql, "`source_control` text");
       const runsStartedAt = schema.find(({ name }) => name === "runs_started_at");
-      if (typeof runsStartedAt?.sql !== "string") return assert.fail("expected runs_started_at schema");
+      if (!Predicate.isString(runsStartedAt?.sql)) return assert.fail("expected runs_started_at schema");
       assert.include(runsStartedAt.sql, '"started_at" desc');
       const runs = schema.find(({ name }) => name === "runs");
-      if (typeof runs?.sql !== "string") return assert.fail("expected runs schema");
+      if (!Predicate.isString(runs?.sql)) return assert.fail("expected runs schema");
       assert.notInclude(runs.sql, "claim_disposition");
       assert.deepStrictEqual(yield* storeAt(storePath), { health: "available" });
       assert.deepStrictEqual(yield* schemaOf(storePath), schema);

@@ -10,7 +10,7 @@ import {
   openDatabase,
   poke,
   pokeConvergedStore,
-  pokeRenameShapedStore,
+  pokeRenameDiffIntoStore,
   query,
   storeAt,
   temporaryStore,
@@ -22,7 +22,7 @@ layer(NodeServices.layer)((it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const { dir, storePath } = yield* temporaryStore();
-      yield* pokeRenameShapedStore(storePath);
+      yield* pokeRenameDiffIntoStore(storePath);
 
       assert.deepStrictEqual(yield* storeAt(storePath), { health: "available" });
       const backups = controlStoreBackups(yield* fs.readDirectory(dir));
