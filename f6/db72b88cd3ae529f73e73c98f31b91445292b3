@@ -1,0 +1,95 @@
+configs/lint/areas/c-06.ts
+  s_6f27008cdf6afe::t_2d736fa465650b 10-27
+configs/lint/areas/d-06.ts
+  s_6f27008cdf6afe::t_0bd24c75d17dbe 20-21,23-37,40
+packages/engine/src/scripted-source.ts
+  s_0a7442d6eeee62::t_b937e14a7bfeed 25
+packages/engine/src/stack-selection.test.ts
+  s_6f27008cdf6afe::t_f961518d11566a 4,35,41,47,57,63,69,75,81,87,90,97,99,105
+packages/engine/src/stack-selection.ts
+  s_6f27008cdf6afe::t_195bc79938b4f6 71
+packages/engine/src/tracker-trigger-source-reuse.test.ts
+  s_6f27008cdf6afe::t_0269d980015324 181
+packages/engine/src/tracker-trigger-source.ts
+  s_d216bfbf651b0a::t_31503d39d54a2f 3,94,132-139
+packages/engine/src/trigger-observation-admission.ts
+  s_30ef6eea6f559c::t_1fa0442391c924 12,25-29,44-53,109
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_6f27008cdf6afe::t_ad7780518aec19 7,183,185
+packages/engine/src/trigger-observation-decide.test.ts
+  s_30ef6eea6f559c::t_b29b6f2b6bcf5c 1-7,175-180
+packages/engine/src/trigger-observation-eligible-filters.test.ts
+  s_6f27008cdf6afe::t_b5abed62b3bdb6 37
+packages/engine/src/trigger-observation-eligible.test.ts
+  s_6f27008cdf6afe::t_d4c5b9b7775aae 6,8,40,156,160,191,195,225,274,300
+packages/engine/src/trigger-observation-fixtures.ts
+  s_f76802289b19b6::t_79898d0c136331 2,7,13,15,30,37,42,72,97,100,104,149,154,186,211,215-218,223,232-233,279,349
+packages/engine/src/trigger-observation-recheck.test.ts
+  s_30ef6eea6f559c::t_6c12dc822b2ac9 1-6,61
+packages/engine/src/trigger-observation-sources.test.ts
+  s_6f27008cdf6afe::t_d3b2a1c8b074e6 2,11,26,34,67,122,273,312-314,331,353,356,358,444
+packages/engine/src/trigger-observation-store.ts
+  s_6f27008cdf6afe::t_5a4d293bc50dc4 67,222
+packages/engine/src/trigger-observation-subscriptions.test.ts
+  s_6f27008cdf6afe::t_bc9fba04503eaf 1-8,59
+packages/engine/src/trigger-observation-subscriptions.ts
+  s_30ef6eea6f559c::t_adb91596793ee3 3,34,37-38,69,79-81
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_30ef6eea6f559c::t_763c0656e797ce 2,5,9,11,19,88,102,177-179,210,236,241-242,286,289,301-304,353,405-410
+packages/engine/src/trigger-observation-sweep.ts
+  s_6f27008cdf6afe::t_19033325296de6 1,5,37,42,112,181
+packages/engine/src/trigger-observation-waiting.test.ts
+  s_0a7442d6eeee62::t_74852eaaee3425 6,22
+packages/engine/src/trigger-observation.test.ts
+  s_0a7442d6eeee62::t_d7dd1078bd9a7b 19,80,168,210,276,340
+packages/engine/src/trigger-source.test.ts
+  s_6f27008cdf6afe::t_14444be2528614 1,17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f6db72b88cd3ae529f73e73c98f31b91445292b3",
+  "prompts": {},
+  "sessions": {
+    "s_0a7442d6eeee62": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ae11691258a2058ee",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_30ef6eea6f559c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "639ef2ff-d514-40d7-845b-935176ae18ec",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6f27008cdf6afe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "754fedc2-5352-49cc-b549-f8f6f18b61af",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d216bfbf651b0a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "112455d5-57b6-42e1-a63d-269833db474d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f76802289b19b6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d436f5b1-03f9-4680-b8e2-f8ae63b11489",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
