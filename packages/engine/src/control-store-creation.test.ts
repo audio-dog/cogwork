@@ -33,6 +33,7 @@ const expectedSchemaObjects = [
   { type: "table", name: "coordination_items" },
   { type: "table", name: "coordination_parks" },
   { type: "table", name: "coordination_source_revisions" },
+  { type: "table", name: "coordination_stacked_on" },
   { type: "table", name: "daemon_limits" },
   { type: "table", name: "harness_settings" },
   { type: "table", name: "operation_settings" },

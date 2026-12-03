@@ -47,6 +47,7 @@ describe("TriggerObservation", () => {
               processed: { [subscription.workflow]: "earlier-revision" },
             },
           }),
+        stackedOnIn: unused,
         claim: unused,
         release: unused,
         recordAttempt: unused,

@@ -8,6 +8,7 @@ import {
   PluginContributionLoad,
   RunId,
   SessionId,
+  StackedOn,
   WorkflowOperation,
   WorkItemId,
   WorkItemRef,
@@ -48,7 +49,7 @@ import {
 } from "./tool-gate-fixtures";
 import { TriggerAdmission } from "./trigger-observation-admission";
 import { memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
-import { WorktreeManager } from "./worktree";
+import { type EnsureOptions, WorktreeManager } from "./worktree";
 
 const harnessName = HarnessName.make("scripted");
 const signedOutHarness = HarnessName.make("signed-out");
@@ -132,15 +133,25 @@ const scriptedRunner = (name: HarnessName, preflight: HarnessRunner["preflight"]
   run: () => Stream.die("unexpected Harness run"),
 });
 
-class EnsuredCheckouts extends Context.Service<EnsuredCheckouts, Ref.Ref<ReadonlyArray<boolean>>>()(
-  "@cogwork/engine/run-preparation.test/EnsuredCheckouts",
-) {
-  static readonly layer = Layer.effect(EnsuredCheckouts, Ref.make<ReadonlyArray<boolean>>([]));
+class EnsuredCheckouts extends Context.Service<
+  EnsuredCheckouts,
+  Ref.Ref<ReadonlyArray<EnsureOptions | undefined>>
+>()("@cogwork/engine/run-preparation.test/EnsuredCheckouts") {
+  static readonly layer = Layer.effect(
+    EnsuredCheckouts,
+    Ref.make<ReadonlyArray<EnsureOptions | undefined>>([]),
+  );
 }
 
 const testLayer = (
   handbacks: ReadonlyArray<HandbackRecord>,
-  pluginContributions: ReadonlyArray<PluginContribution> = [],
+  {
+    stackedOn = null,
+    pluginContributions = [],
+  }: {
+    readonly stackedOn?: StackedOn | null;
+    readonly pluginContributions?: ReadonlyArray<PluginContribution>;
+  } = {},
 ) =>
   Layer.mergeAll(
     engineTestLayer(),
@@ -149,7 +160,7 @@ const testLayer = (
         const ensured = yield* EnsuredCheckouts;
         return Layer.mock(WorktreeManager, {
           ensure: (_workspace, _item, options) =>
-            Ref.update(ensured, (calls) => [...calls, options?.resume ?? false]).pipe(
+            Ref.update(ensured, (calls) => [...calls, options]).pipe(
               Effect.map(() => ({
                 branch: BranchName.make("42"),
                 path: "/worktrees/42",
@@ -186,6 +197,7 @@ const testLayer = (
               handbacks,
               parks: [],
               revision: { observed: "r1", processed: {} },
+              stackedOn,
             },
             "cogwork",
             0,
@@ -270,16 +282,35 @@ describe("Run preparation", () => {
       assert.deepStrictEqual(
         {
           resumedSession: prepared.session === priorSession,
-          ensuredWithResume: yield* Ref.get(yield* EnsuredCheckouts),
+          ensured: (yield* Ref.get(yield* EnsuredCheckouts)).map((options) => ({
+            resume: options?.resume,
+            startPoint: options?.startPoint,
+          })),
           handback: prepared.handback,
         },
         {
           resumedSession: resumes,
-          ensuredWithResume: [resumes],
+          ensured: [{ resume: resumes, startPoint: undefined }],
           handback: handbacks[0] ?? null,
         },
       );
     }).pipe(Effect.provide(testLayer(handbacks)), Effect.scoped),
+  );
+
+  const stackedOn = StackedOn.make({ pullRequest: 41, headBranch: BranchName.make("41-below"), stack: 7 });
+
+  it.effect("cuts a stacked item from the head branch it is stacked on", () =>
+    Effect.gen(function* () {
+      const preparation = yield* makeRunPreparation;
+
+      yield* preparation.prepare(yield* input(null));
+
+      const ensured = yield* Ref.get(yield* EnsuredCheckouts);
+      assert.deepStrictEqual(
+        ensured.map((options) => options?.startPoint),
+        [stackedOn.headBranch],
+      );
+    }).pipe(Effect.provide(testLayer([], { stackedOn })), Effect.scoped),
   );
 
   const githubNeed = NeedIdentity.make("connection:github");
@@ -379,6 +410,6 @@ describe("Run preparation", () => {
         ),
         preflight,
       );
-    }).pipe(Effect.provide(testLayer([], servers)), Effect.scoped),
+    }).pipe(Effect.provide(testLayer([], { pluginContributions: servers })), Effect.scoped),
   );
 });
