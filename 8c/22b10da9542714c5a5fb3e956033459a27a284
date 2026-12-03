@@ -1,0 +1,117 @@
+configs/lint/oxlint/anti-slop.ts
+  s_0d8aee99d0edfc::t_30e4477f5a494e 5,26,42
+docs/spec/customizable-workflows-workflow-templates.md
+  s_0d8aee99d0edfc::t_39ba2a1951111c 10
+packages/contracts/src/resource-reference.ts
+  s_0d8aee99d0edfc::t_b62d78f65ee889 5
+packages/engine/operating-instructions/shared/stack-rules/STACK-RULES.md
+  s_0d8aee99d0edfc::t_f99f9d543464bc 1-70
+packages/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md
+  s_0d8aee99d0edfc::t_185f45c1695e43 12,18-19,22,29,127-130
+packages/engine/plugins/bundles/magic-patterns/mcp/magic-patterns.json
+  s_0d8aee99d0edfc::t_9e8b5f9733b1bf 25-26
+packages/engine/src/context-assembler-operating-instructions.test.ts
+  s_0d8aee99d0edfc::t_3db6a0e35e305f 200-212,214-216,218-241
+packages/engine/src/context-assembler.ts
+  s_0d8aee99d0edfc::t_1143cfb5205331 90
+packages/engine/src/github/client-pulls.test.ts
+  s_0d8aee99d0edfc::t_ed4eda02cf65e0 135
+packages/engine/src/github/client-pulls.ts
+  s_0d8aee99d0edfc::t_67ed5a80be8196 344-345
+packages/engine/src/github/client-responses.ts
+  s_0d8aee99d0edfc::t_34d8a813a1f870 87-88
+packages/engine/src/github/client-stacks.ts
+  s_0d8aee99d0edfc::t_8dc94c9c651ab4 11-21,23,43
+packages/engine/src/github/client.ts
+  s_0d8aee99d0edfc::t_371ab37719bfaa 92-93
+packages/engine/src/github/pull-request-prose.ts
+  s_0d8aee99d0edfc::t_47b2cad086fad2 1-199
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_0d8aee99d0edfc::t_91a1b51193f54c 14-15,29,38-39,45,48,99-102,245,265,335-374,404
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_0d8aee99d0edfc::t_7071a384679280 24-30,162-166,174-176
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_0d8aee99d0edfc::t_2ede910f4fb77a 10,254,258,263,268,270,285,287-294
+packages/engine/src/github/trigger-source-pull-request-read.test.ts
+  s_0d8aee99d0edfc::t_4e5726af6906aa 1-185
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  s_0d8aee99d0edfc::t_3916ec6a631af2 64,78,281
+packages/engine/src/hosted-plugin-install.test.ts
+  s_0d8aee99d0edfc::t_4e8ee4ede42c4f 51
+packages/engine/src/linear/trigger-source.test.ts
+  s_0d8aee99d0edfc::t_357ee49b476f90 24,274,278,283,288,290,303,305-311,316,329-332
+packages/engine/src/provider-trigger-source.ts
+  s_0d8aee99d0edfc::t_b0368bd332ee4a 116,122-124,126,128-129,133-140,143-145,336-340,361-364,370
+packages/engine/src/publish-pull-request-tool-fixtures.ts
+  s_2385c0b0eb7df5::t_51bc9075b96df0 21,35,101,180,183-186
+packages/engine/src/publish-pull-request-tool.ts
+  s_0d8aee99d0edfc::t_c1e624580ae866 11-14
+packages/engine/src/pull-request-publication.ts
+  s_0d8aee99d0edfc::t_76f339b23c94ba 259-260
+packages/engine/src/resource-references.test.ts
+  s_0d8aee99d0edfc::t_fa2204b81f1cc1 1-6,29-30,33-34,103-166
+packages/engine/src/resource-references.ts
+  s_0d8aee99d0edfc::t_0cb180747c1842 1,7-14,18-19,29-30,32-66,75,83
+packages/engine/src/run-plan-resolution.ts
+  s_0d8aee99d0edfc::t_44a074e46363ee 77-80
+packages/engine/src/scheduler.test.ts
+  s_0d8aee99d0edfc::t_4788f49ea87dd2 49-51,54,61,88-89,103,110
+packages/engine/src/stacked-command-rules.ts
+  s_0d8aee99d0edfc::t_e740695fe32a48 17-32
+packages/engine/src/tracker-trigger-source-fixtures.ts
+  s_0d8aee99d0edfc::t_d8933cdf9283e0 14,22,125-130
+packages/engine/src/tracker-trigger-source-read.test.ts
+  s_0d8aee99d0edfc::t_2e1fb157946008 1-160
+packages/engine/src/tracker-trigger-source.test.ts
+  s_0d8aee99d0edfc::t_b8a0220a196e48 17,33
+packages/engine/src/tracker-trigger-source.ts
+  s_0d8aee99d0edfc::t_740ef042259888 18,30,32,52-53,109,180,183-185,224-231,239,257,391-396,400-401,404-413,426
+packages/engine/src/trigger-observation-admit.ts
+  s_0d8aee99d0edfc::t_0e3c66da259501 18,27,29,52-54,57-58,77-79,191-204,216,219-223
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_0d8aee99d0edfc::t_d0e5c106fd63a2 435-438
+packages/engine/src/trigger-observation-condition-state.ts
+  s_0d8aee99d0edfc::t_308edafa55113b 135-143,147
+packages/engine/src/trigger-observation-eligibility.ts
+  s_0d8aee99d0edfc::t_b7388baaa90cdf 232-234
+packages/engine/src/trigger-observation-recheck.test.ts
+  s_0d8aee99d0edfc::t_a0d3d6c16964c4 2,12,20-21,25,29-30,32-34,36,42,58-61,63,65-68,74,81,106,118,124,128-153,167-203
+packages/engine/src/trigger-observation.ts
+  s_0d8aee99d0edfc::t_318f626183232e 108
+packages/engine/src/trigger-source.ts
+  s_0d8aee99d0edfc::t_4475e564f8b84d 177,180,184-192,194,245-256
+packages/engine/src/workflow-run-admission.test.ts
+  s_0d8aee99d0edfc::t_42d580a6347ba5 1,160-178,180-191,193
+packages/engine/src/workflow-run-engine-tools.ts
+  s_0d8aee99d0edfc::t_436c71568cffd4 82
+packages/engine/src/workflow-run-fixtures.ts
+  s_0d8aee99d0edfc::t_e72b22918f7530 300
+packages/engine/src/workflow-run.ts
+  s_0d8aee99d0edfc::t_6e850609b26455 64-69,152,154-155,157,161-162,164-165,167,373-379
+packages/engine/src/workflow-templates-access.test.ts
+  s_0d8aee99d0edfc::t_a4b4bd2ea35748 31-49,105-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8c22b10da9542714c5a5fb3e956033459a27a284",
+  "prompts": {},
+  "sessions": {
+    "s_0d8aee99d0edfc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a28a001033a240385",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_2385c0b0eb7df5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "228c72b1-ac6f-4fab-8e0d-c1f7eaab1e1f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
