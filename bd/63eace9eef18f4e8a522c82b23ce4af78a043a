@@ -1,0 +1,31 @@
+packages/engine/src/clock-source.test.ts
+  s_1125c12819a8a2::t_3eecd646de47f4 18
+packages/engine/src/daemon-composition-slack-review.test.ts
+  s_1125c12819a8a2::t_a47487cd9097bf 7-8,93,106,108,112,114,119,168
+packages/engine/src/external-harness-runtime-events.ts
+  s_4da2b4d06986d2::t_06e4f13291d608 40-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bd63eace9eef18f4e8a522c82b23ce4af78a043a",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4da2b4d06986d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a86fdea01bb829f0b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
