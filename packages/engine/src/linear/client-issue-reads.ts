@@ -42,15 +42,6 @@ export interface CoordinationScope {
   readonly proposalMarker: string;
 }
 
-const coordinationVariables = (coordination: CoordinationScope | null): GraphQlVariables =>
-  coordination === null
-    ? {}
-    : {
-        bot: coordination.actorUserId,
-        ledger: coordination.ledgerMarker,
-        proposal: coordination.proposalMarker,
-      };
-
 const updatedSince = (millis: number) => ({
   updatedAt: { gte: DateTime.formatIso(DateTime.makeUnsafe(millis)) },
 });
@@ -233,7 +224,13 @@ export const make = ({ rawData }: LinearTransport) => {
     filter: GraphQlVariables,
   ) {
     const query = coordination ? coordinatedTeamIssuesQuery : teamIssuesQuery;
-    const scopeVariables = coordinationVariables(coordination);
+    const scopeVariables: GraphQlVariables = coordination
+      ? {
+          bot: coordination.actorUserId,
+          ledger: coordination.ledgerMarker,
+          proposal: coordination.proposalMarker,
+        }
+      : {};
     const loadPage = (after: string | null) => loadTeam(ref, query, { ...scopeVariables, filter, after });
     const issues = yield* Stream.paginate<string | null, typeof IssueNode.Type, IssueTrackerError>(
       null,

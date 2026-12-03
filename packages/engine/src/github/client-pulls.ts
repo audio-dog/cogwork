@@ -300,11 +300,10 @@ export const make = (transport: GitHubTransport) => {
       body: input.body,
       comments: input.comments.map((comment) => ({ ...comment, side: "RIGHT" })),
     };
-    const body = input.event === null ? review : { ...review, event: input.event };
     yield* sendAcceptedOnce(
       repo,
       HttpClientRequest.post(repoPath(repo, `/pulls/${pullNumber}/reviews`)),
-      body,
+      input.event === null ? review : { ...review, event: input.event },
     );
   });
 
@@ -376,7 +375,7 @@ export const make = (transport: GitHubTransport) => {
         baseSha: pull.base?.sha,
         headRef: pull.head.ref,
         headRepository: pull.head.repo?.full_name ?? null,
-        baseRef: pull.base?.ref,
+        baseRef: pull.base?.ref || undefined,
         closingIssueNumbers: references.get(pull.number) ?? [],
         stack: pull.stack ?? undefined,
         updatedAtMillis: millisFromIso(pull.updated_at ?? null),
