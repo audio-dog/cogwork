@@ -15,6 +15,7 @@ import {
   selectedEvent,
   selectedIssueId,
 } from "./trigger-observation-fixtures";
+import type { ConditionState } from "./trigger-source";
 
 const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssue")(function* (
   reason: string | null = null,
@@ -24,17 +25,13 @@ const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssu
     document: yield* notBlockedLabelDocument(issueHasLabelKey),
     sources: [{ ...scripted.source, filters: trackerTriggerFilters("github") }],
   });
-  const read = (holds: boolean, readReason = reason) =>
+  const read = (filters: ConditionState["filters"]) =>
     scripted
-      .emit(
-        conditionStateOf(
-          labelledIssueEvent(selectedIssueId, 1_500),
-          notBlockedVerdict(holds, holds ? null : readReason),
-        ),
-      )
+      .emit(conditionStateOf(labelledIssueEvent(selectedIssueId, 1_500), filters))
       .pipe(Effect.andThen(TestClock.adjust("1 second")));
-  yield* read(false);
-  return { observation, store, unblock: read(true), blockedBy: (blocker: string) => read(false, blocker) };
+  const blockedBy = (blocker: string | null) => read(notBlockedVerdict(false, blocker));
+  yield* blockedBy(reason);
+  return { observation, store, unblock: read(notBlockedVerdict(true)), blockedBy };
 });
 
 describe("TriggerObservation queue", () => {

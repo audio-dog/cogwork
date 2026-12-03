@@ -32,8 +32,10 @@ export const readyOf = (verdicts: ReadonlyArray<Verdict>) =>
 export const liveRejectionsOf = (current: ReadonlyMap<string, Rejection>, live: ReadonlySet<string>) =>
   new Map([...current].filter(([key]) => live.has(key)));
 
-const waitingItemOf = (admission: TriggerAdmission, { reason, readAtMillis }: Rejection) =>
-  ({ ...queueEntryOf(admission), reason, readAtMillis }) satisfies WaitingItem;
+const waitingItemOf = (
+  admission: TriggerAdmission,
+  { reason, readAtMillis }: Pick<WaitingItem, "reason" | "readAtMillis">,
+) => ({ ...queueEntryOf(admission), reason, readAtMillis }) satisfies WaitingItem;
 
 export const queueOf = (verdicts: ReadonlyArray<Verdict>, rejected: ReadonlyMap<string, Rejection>) => {
   const ready = readyOf(verdicts);
