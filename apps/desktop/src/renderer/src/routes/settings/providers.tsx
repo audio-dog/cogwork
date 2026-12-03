@@ -14,10 +14,12 @@ import { Switch } from "@cogwork/ui/components/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@cogwork/ui/components/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import { useTimeoutEffect } from "@react-hookz/web";
 import { RiAlertLine, RiCheckLine, RiFileCopyLine, RiRefreshLine } from "@remixicon/react";
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import { ProviderGlyphIcon } from "../../components/provider-glyph";
 import { Providers, useProviders } from "../../components/providers-settings-provider";
@@ -43,8 +45,7 @@ const checkLabel = (checking: boolean, checkedAtMillis: number | null, now: numb
 };
 
 function AttentionDot({ attention }: { readonly attention: HarnessSummary["attention"] }) {
-  if (attention === "none") return null;
-  return (
+  return attention === "none" ? null : (
     <span
       aria-hidden
       className={cn(
@@ -59,8 +60,9 @@ function AttentionDot({ attention }: { readonly attention: HarnessSummary["atten
 
 function VersionCode({ version }: { readonly version: string | null }) {
   const label = versionLabel(version);
-  if (!label) return null;
-  return <code className="min-w-0 truncate text-xs font-normal text-muted-foreground">{label}</code>;
+  return label ? (
+    <code className="min-w-0 truncate text-xs font-normal text-muted-foreground">{label}</code>
+  ) : null;
 }
 
 /* ----------------------------------------------------------------------------------- the list */
@@ -140,8 +142,10 @@ function ProviderList() {
 
 /* --------------------------------------------------------------------------------- the detail */
 
+const commandCopiedAtom = Atom.family((_instance: string) => Atom.make(false));
+
 function SignInCommand({ command }: { readonly command: string }) {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useAtom(commandCopiedAtom(useId()));
   useTimeoutEffect(() => setCopied(false), copied ? 2000 : undefined);
   return (
     <div className="px-4">
@@ -240,7 +244,10 @@ function ProviderDetail() {
   const {
     state: { selected },
   } = useProviders();
-  if (!selected) return null;
+  return selected ? <SelectedProviderDetail selected={selected} /> : null;
+}
+
+function SelectedProviderDetail({ selected }: { readonly selected: HarnessItem }) {
   const summary = harnessSummary(selected);
   return (
     <div className="min-w-0 lg:min-h-0">
