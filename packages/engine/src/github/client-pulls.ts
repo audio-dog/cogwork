@@ -341,6 +341,8 @@ export const make = (transport: GitHubTransport) => {
       title: pull.title,
       body: pull.body ?? "",
       mergeableState: pull.mergeable_state ?? null,
+      state: pull.state ?? "open",
+      merged: pull.merged ?? false,
     };
     return detail;
   });

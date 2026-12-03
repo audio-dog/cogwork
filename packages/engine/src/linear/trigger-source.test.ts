@@ -21,7 +21,7 @@ import type { RegisteredWorkspace } from "../projector";
 import { trackerTriggerSourceOf } from "../tracker-trigger-source";
 import { triggerEventsOf } from "../tracker-trigger-source-fixtures";
 import { matchTriggerEvent } from "../trigger-observation-subscriptions";
-import { Recheck, type TriggerEvent, type TriggerSubscription } from "../trigger-source";
+import { ItemRead, type TriggerEvent, type TriggerSubscription } from "../trigger-source";
 import { workflowOptionsOf } from "../workflow-options";
 import { LinearClient, type LinearClientService } from "./client";
 import type { ObservedRawIssue } from "./client-issue-mapping";
@@ -271,23 +271,23 @@ it.effect("reads every open issue with a filtered Trigger's label, so an unblock
 );
 
 it.effect.each([
-  { case: "still matches", read: Effect.succeed(issue(1)), expected: Recheck.Matches() },
+  { case: "still matches", read: Effect.succeed(issue(1)), expected: { tag: "Current", holds: true } },
   {
     case: "is canceled",
     read: Effect.succeed(issue(1, { stateType: "canceled" })),
-    expected: Recheck.Ended({ reason: "ENG-1 is closed" }),
+    expected: { tag: "Ended", reason: "ENG-1 is closed" },
   },
   {
     case: "is blocked",
     read: Effect.succeed(issue(1, { openBlockerIds: ["ENG-9"] })),
-    expected: Recheck.Waiting({ reason: "ENG-1 fails Issue is not blocked" }),
+    expected: { tag: "Current", holds: false },
   },
   {
     case: "no longer exists",
     read: Effect.succeed(null),
-    expected: Recheck.Ended({ reason: "ENG-1 no longer exists" }),
+    expected: { tag: "Ended", reason: "ENG-1 no longer exists" },
   },
-])("rechecks a Linear issue that $case", ({ read, expected }) =>
+])("reads a Linear issue that $case", ({ read, expected }) =>
   Effect.gen(function* () {
     const client = yield* LinearClient;
     const source = linearTrackerInstance(client);
@@ -300,13 +300,20 @@ it.effect.each([
       entry: issueHasLabelKey,
       workspace: workspaceId,
     };
-    const result = yield* source.recheck?.(event, selected) ?? Effect.die("missing recheck");
+    const result = yield* source.readItem?.(event, selected) ?? Effect.die("missing readItem");
 
-    assert.deepStrictEqual(result, expected);
+    assert.deepStrictEqual(
+      ItemRead.$match(result, {
+        Ended: ({ reason }) => ({ tag: "Ended", reason }),
+        Current: ({ filters }) => ({ tag: "Current", holds: filters.every(({ holds }) => holds) }),
+      }),
+      expected,
+    );
   }).pipe(
     Effect.provide(
       Layer.mock(LinearClient, {
         readTriggerIssue: () => read,
+        readTriggerProse: () => Effect.succeed({ body: "Body", comments: [] }),
       }),
     ),
   ),
@@ -319,12 +326,13 @@ const failedReadLayer = () =>
       .mockReturnValueOnce(Effect.succeed([issue(1), issue(2)])),
     labelledIssuePage: labelledPage([issue(1), issue(2)]),
     issuesChangedSince: () => Effect.succeed([]),
-    readTriggerProse: vi
-      .fn<LinearClientService["readTriggerProse"]>(() => Effect.succeed({ body: "Body", comments: [] }))
+    labelAppliedAt: vi
+      .fn<LinearClientService["labelAppliedAt"]>((_target, id) =>
+        Effect.succeed(id === "ENG-1" ? 1_000 : 2_000),
+      )
       .mockReturnValueOnce(
         Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "issue read failed" })),
       ),
-    labelAppliedAt: (_target, id) => Effect.succeed(id === "ENG-1" ? 1_000 : 2_000),
   });
 
 it.effect("reads a failed Linear issue again and admits the unchanged issue on the next poll", () =>

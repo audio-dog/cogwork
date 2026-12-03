@@ -108,7 +108,6 @@ export const ConditionState = Schema.TaggedStruct("ConditionState", {
   ),
   priority: Schema.optional(Priority),
   subject: Schema.optional(RunSubject),
-  workContext: Schema.optional(RunPlanWorkContextProse),
   assignees: Schema.Array(Schema.String),
   pullRequest: TriggerEvent.fields.pullRequest,
 });
@@ -175,15 +174,24 @@ export interface TriggerSource<Report extends ConditionState | TriggerEvent = Co
     event: TriggerEvent,
     subscriptions: ReadonlyArray<TriggerSubscription>,
   ) => Effect.Effect<void>;
-  readonly recheck?: (
+  readonly readItem?: (
     event: TriggerEvent,
     subscription: TriggerSubscription,
-  ) => Effect.Effect<Recheck, SourceFailure>;
+  ) => Effect.Effect<ItemRead, SourceFailure>;
   readonly startOver?: (item: WorkItemKey) => Effect.Effect<void>;
 }
 
+export type ItemRead = Data.TaggedEnum<{
+  Current: {
+    readonly filters: ConditionState["filters"];
+    readonly workContext: RunPlanWorkContextProse;
+  };
+  Ended: { readonly reason: string };
+}>;
+export const ItemRead = Data.taggedEnum<ItemRead>();
+
 export type Recheck = Data.TaggedEnum<{
-  Matches: Record<never, never>;
+  Matches: { readonly workContext: RunPlanWorkContextProse | undefined };
   Ended: { readonly reason: string };
   Waiting: { readonly reason: string };
 }>;
@@ -234,9 +242,18 @@ export const combineTriggerSources = (sources: ReadonlyArray<TriggerSource>) =>
         acknowledge: (event, subscriptions) =>
           grouped.find((source) => ownsEntry(source, event.entry))?.acknowledge?.(event, subscriptions) ??
           Effect.void,
-        recheck: (event, subscription) =>
-          grouped.find((source) => ownsEntry(source, event.entry))?.recheck?.(event, subscription) ??
-          Effect.succeed(Recheck.Matches()),
+        readItem: grouped.some(({ readItem }) => readItem !== undefined)
+          ? (event, subscription) =>
+              grouped.find((source) => ownsEntry(source, event.entry))?.readItem?.(event, subscription) ??
+              Effect.fail(
+                new SourceFailure({
+                  source: id,
+                  reason: "unavailable",
+                  retryAfterMillis: null,
+                  message: `${event.entry} has no read of one item`,
+                }),
+              )
+          : undefined,
         startOver: (item) => startOverSources(grouped, item),
       }) satisfies TriggerSource,
   );

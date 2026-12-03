@@ -15,6 +15,7 @@ import {
 import { TriggerObservationStore } from "./trigger-observation-store";
 import {
   addressedSubscriptions,
+  failingFilterReasons,
   matchTriggerEvent,
   sourceSubscriptions,
   startsSamePublishedTrigger,
@@ -23,7 +24,9 @@ import {
 } from "./trigger-observation-subscriptions";
 import {
   type ConditionState,
+  filterResultsOf,
   isConditionState,
+  ItemRead,
   ownsEntry,
   Recheck,
   type SourceFailure,
@@ -46,10 +49,12 @@ const planRejectionOf = (event: TriggerEvent) =>
       )
     : null;
 
-const matchesAfterFailedRecheck = (error: SourceFailure) =>
-  Effect.logWarning("Trigger recheck failed; the item counts as matching", { error }).pipe(
-    Effect.map(() => Recheck.Matches()),
+const waitingAfterFailedRead = (error: SourceFailure) =>
+  Effect.logWarning("Trigger source did not read the item; it waits", { error }).pipe(
+    Effect.as(Recheck.Waiting({ reason: `its source cannot read it: ${error.message}` })),
   );
+
+const notRead = Recheck.Matches({ workContext: undefined });
 
 const samePlanRejection = (left: ParkReason | undefined, right: ParkReason | null) =>
   Predicate.isTagged(left, "PlanRejected") &&
@@ -69,6 +74,9 @@ export const make = (
     const store = yield* TriggerObservationStore;
     const registry = yield* WorkspaceRegistry;
     const passesAssigneeGate = yield* AssigneeGate;
+    const filterNames = new Map(
+      sources.flatMap(({ filters = [] }) => filters).map(({ key, name }) => [key, name]),
+    );
 
     const publishedSubscriptions = Effect.fn("TriggerObservation.publishedSubscriptions")(function* () {
       const [listed, registryState] = yield* Effect.all([workflows.list, registry.state], { concurrency: 1 });
@@ -180,6 +188,20 @@ export const make = (
         ? admitConditionState(source, subscriptions, report)
         : admitEvent(source, subscriptions, report);
 
+    const recheckRead = Effect.fn("TriggerObservation.recheckRead")(function* (
+      published: TriggerSubscription,
+      admission: TriggerAdmission,
+      read: ItemRead,
+    ) {
+      if (ItemRead.$is("Ended")(read)) return Recheck.Ended({ reason: read.reason });
+      yield* conditionState.refreshFilters(keyOf(admission.event.key), read.filters);
+      const { passes, failureReasons } = filterResultsOf(read.filters);
+      const fresh = { ...admission.event, passes, failureReasons };
+      const reasons = failingFilterReasons(published, fresh, filterNames);
+      if (reasons.length > 0) return Recheck.Waiting({ reason: reasons.join(", ") });
+      return Recheck.Matches({ workContext: read.workContext });
+    });
+
     const ownershipLapse = (admission: TriggerAdmission) =>
       passesAssigneeGate(admission.event).pipe(
         Effect.map((owned) => (owned ? null : "no allowlisted assignee owns it now")),
@@ -191,13 +213,14 @@ export const make = (
       const published = (yield* publishedSubscriptions()).find((candidate) =>
         startsSamePublishedTrigger(candidate, admission),
       );
-      if (source === undefined || published === undefined) return Recheck.Matches();
+      if (source === undefined || published === undefined) return notRead;
       const lapse = yield* ownershipLapse(admission);
       if (lapse !== null) return Recheck.Waiting({ reason: lapse });
-      if (!source.recheck) return Recheck.Matches();
-      return yield* source
-        .recheck(admission.event, published)
-        .pipe(Effect.catchTag("SourceFailure", matchesAfterFailedRecheck));
+      if (!source.readItem) return notRead;
+      return yield* source.readItem(admission.event, published).pipe(
+        Effect.flatMap((read) => recheckRead(published, admission, read)),
+        Effect.catchTag("SourceFailure", waitingAfterFailedRead),
+      );
     });
 
     return { admit, recheck, publishedSubscriptions };

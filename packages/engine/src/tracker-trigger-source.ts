@@ -15,6 +15,7 @@ import * as Effect from "effect/Effect";
 
 import {
   emptyTriggerRead,
+  type IssueTrackerError,
   type IssueTrackerService,
   type ListedTrackerItem,
   providerWorkContext,
@@ -26,7 +27,9 @@ import {
   catchUpParameter,
   catchUpSince,
   conditionEntryKeys,
+  filterVerdictsOf,
   isolateProviderItemRead,
+  issueEndReason,
   issueNotBlockedFilter,
   labelsReadEveryPoll,
   liveParameter,
@@ -36,7 +39,6 @@ import {
   providerModifiedSinceGraceMillis,
   providerPollingStream,
   providerSubject,
-  recheckIssue,
   sourceFailure,
   triggerEntry,
   workspaceOptionReader,
@@ -47,7 +49,8 @@ import {
   ConditionState,
   filterResultsOf,
   healthMessageOf,
-  Recheck,
+  ItemRead,
+  SourceFailure,
   type TriggerEvent,
   type TriggerHealthReport,
   type TriggerSource,
@@ -103,7 +106,7 @@ type TargetCursors = ReadonlyMap<string, number>;
 
 interface ItemReads {
   readonly changedAtMillis: number | undefined;
-  readonly prose: TrackerProse;
+  readonly prose: TrackerProse | null;
   readonly labelAppliedAt: ReadonlyMap<string, number>;
   readonly openBlockers: number;
   readonly openBlockerIds: ReadonlyArray<string> | undefined;
@@ -174,9 +177,12 @@ export const trackerTriggerSourceOf = (
     workspace: RegisteredWorkspace,
     item: ListedTrackerItem,
     conditionLabels: ReadonlySet<string>,
+    readsComments: boolean,
     kept: ItemReads | undefined,
   ) {
-    const prose = kept?.prose ?? (yield* issueTracker.readTriggerProse(workspace, item.id));
+    const prose = readsComments
+      ? (kept?.prose ?? (yield* issueTracker.readTriggerProse(workspace, item.id)))
+      : null;
     const readLabelAppliedAt = (label: string) =>
       Effect.map(
         issueTracker.labelAppliedAt(workspace, item.id, label),
@@ -215,20 +221,22 @@ export const trackerTriggerSourceOf = (
     const conditionLabels = new Set(
       matching.flatMap(({ subscription, label }) => (subscription.entry === issueHasLabelKey ? [label] : [])),
     );
-    const reads = yield* itemReads(workspace, item, conditionLabels, unchangedReads(kept, item));
+    const readsComments = matching.some(({ subscription }) => subscription.entry === newCommentKey);
+    const reads = yield* itemReads(
+      workspace,
+      item,
+      conditionLabels,
+      readsComments,
+      unchangedReads(kept, item),
+    );
     const described = {
       key: issueRef(workspaceId, item.id),
       workspace: workspaceId,
       priority: item.priority,
       subject: providerSubject(item.title, item.url),
-      workContext: workContextOf(reads.prose),
       assignees: item.assignees,
     } as const;
-    const filterVerdictOf = ({ entry, holds, failureReason }: (typeof issueFilters)[number]) => {
-      const isHeld = holds(reads);
-      return { filter: entry.key, holds: isHeld, reason: isHeld ? null : (failureReason(reads) ?? null) };
-    };
-    const filters = issueFilters.map(filterVerdictOf);
+    const filters = filterVerdictsOf(issueFilters, reads);
     const { passes, failureReasons } = filterResultsOf(filters);
     const shared = { ...described, passes, failureReasons } as const;
     const cause = yield* originCause(workspaceId, item.id);
@@ -246,7 +254,7 @@ export const trackerTriggerSourceOf = (
     const commentEventsOf = ({ subscription, label }: (typeof matching)[number]) => {
       if (subscription.entry !== newCommentKey) return [];
       const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);
-      return reads.prose.comments
+      return (reads.prose?.comments ?? [])
         .filter((comment) => comment.authoredByPerson && comment.createdAtMillis > cutoff)
         .map(
           (comment) =>
@@ -380,19 +388,29 @@ export const trackerTriggerSourceOf = (
     };
   });
 
-  const recheck = Effect.fn("TrackerTriggerSource.recheck")(function* (
+  const unreadable = (message: string) =>
+    Effect.fail(
+      new SourceFailure({ source: system, reason: "unavailable", retryAfterMillis: null, message }),
+    );
+
+  const readItem = Effect.fn("TrackerTriggerSource.readItem")(function* (
     event: TriggerEvent,
     subscription: TriggerSubscription,
   ) {
-    if (!WorkItemRef.isAnyOf(["Issue"])(event.key)) return Recheck.Matches();
+    if (!WorkItemRef.isAnyOf(["Issue"])(event.key))
+      return yield* unreadable(`${keyOf(event.key)} is not an issue`);
     const { id, workspace } = event.key;
     const registered = (yield* registry).workspaces.find(({ config }) => config.id === workspace);
-    if (!registered) return Recheck.Matches();
-    const item = yield* issueTracker
-      .readItem(registered, id)
-      .pipe(Effect.mapError((error) => sourceFailure(system, error)));
-    if (item === null) return Recheck.Ended({ reason: `${id} no longer exists` });
-    return recheckIssue(issueFilters, subscription, { id, open: item.open, labels: item.labels, item });
+    if (!registered) return yield* unreadable(`${workspace} is not a registered Workspace`);
+    const readFailure = (error: IssueTrackerError) => sourceFailure(system, error);
+    const item = yield* issueTracker.readItem(registered, id).pipe(Effect.mapError(readFailure));
+    if (item === null) return ItemRead.Ended({ reason: `${id} no longer exists` });
+    const endReason = issueEndReason(subscription, { id, open: item.open, labels: item.labels });
+    if (endReason !== null) return ItemRead.Ended({ reason: endReason });
+    const prose = yield* issueTracker.readTriggerProse(registered, id).pipe(Effect.mapError(readFailure));
+    const filters = filterVerdictsOf(issueFilters, item);
+    yield* pollingStream.refreshFilters(keyOf(event.key), filters);
+    return ItemRead.Current({ filters, workContext: workContextOf(prose) });
   });
 
   return {
@@ -405,7 +423,7 @@ export const trackerTriggerSourceOf = (
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
       pollingStream.observe((checkpoint) => read(subscriptions, checkpoint, reportHealth)),
-    recheck,
+    readItem,
     startOver: pollingStream.startOver,
   };
 };
