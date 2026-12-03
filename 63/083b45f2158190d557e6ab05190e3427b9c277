@@ -1,0 +1,27 @@
+docs/spec/customizable-workflows-workflow-templates.md
+  s_a1983a32053a80::t_2a50c562622f07 10
+packages/engine/operating-instructions/shared/stack-rules/STACK-RULES.md
+  s_a1983a32053a80::t_24fcbfa02f6ea4 13-14,16-17,32-34,43,58
+packages/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md
+  s_a1983a32053a80::t_a14ebd9f566d05 18-19,22
+packages/engine/src/stacked-command-rules.ts
+  s_a1983a32053a80::t_cb38e2fd7aea6d 23-24,28
+packages/engine/src/workflow-templates-access.test.ts
+  s_a1983a32053a80::t_dd69fba2c2fcfe 39-40,44,116-123,130-133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "63083b45f2158190d557e6ab05190e3427b9c277",
+  "prompts": {},
+  "sessions": {
+    "s_a1983a32053a80": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ac8b205c2d4e43890",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
