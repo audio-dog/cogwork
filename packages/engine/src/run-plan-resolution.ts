@@ -74,7 +74,10 @@ export type RunPlanRejection = Data.TaggedEnum<{
 }>;
 export const RunPlanRejection = Data.taggedEnum<RunPlanRejection>();
 
-const resourceSystemNames = { notion: "Notion" } satisfies Record<ResourceSystem, string>;
+const resourceSystemNames = { notion: "Notion", "magic-patterns": "Magic Patterns" } satisfies Record<
+  ResourceSystem,
+  string
+>;
 
 export const rejectionReason = RunPlanRejection.$match({
   NoHarness: () => "No Harness is selected",

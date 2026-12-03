@@ -43,6 +43,7 @@ const IssueSchema = Schema.Struct({
 const BlockingIssueSchema = Schema.Struct({
   number: Schema.Finite,
   state: Schema.Union([Schema.Literal("open"), Schema.Literal("closed")]),
+  repository_url: Schema.String,
 });
 
 const GitHubIssueFieldSchema = Schema.Struct({

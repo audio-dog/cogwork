@@ -20,18 +20,26 @@ describe("GitHub issue reads", () => {
   const blockersFetch = vi.fn<typeof globalThis.fetch>(() =>
     Promise.resolve(
       jsonResponse([
-        { number: 1050, state: "open" },
-        { number: 1049, state: "closed" },
+        { number: 1050, state: "open", repository_url: "https://api.github.com/repos/colonylabs/cogwork" },
+        {
+          number: 1049,
+          state: "closed",
+          repository_url: "https://api.github.com/repos/colonylabs/cogwork",
+        },
+        { number: 5, state: "open", repository_url: "https://api.github.com/repos/other-org/lib" },
       ]),
     ),
   );
 
-  it.effect("reads the numbers of an issue's open blockers", () =>
+  it.effect("reads the number and repository of an issue's open blockers", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const numbers = yield* client.listOpenBlockerNumbers(repo, 287);
+      const blockers = yield* client.listOpenBlockers(repo, 287);
 
-      assert.deepStrictEqual(numbers, [1050]);
+      assert.deepStrictEqual(blockers, [
+        { number: 1050, repository: "colonylabs/cogwork" },
+        { number: 5, repository: "other-org/lib" },
+      ]);
       const [input, init] = blockersFetch.mock.calls[0] ?? [];
       assert.isDefined(input);
       assert.strictEqual(

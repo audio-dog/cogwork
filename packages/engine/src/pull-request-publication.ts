@@ -1,12 +1,15 @@
-import type {
-  StackedOn,
-  WorkflowActionArtifact,
-  WorkflowActionOrigin,
-  WorkItemRef,
+import {
+  BranchName,
+  type StackedOn,
+  type TrackerItem,
+  type WorkflowActionArtifact,
+  type WorkflowActionOrigin,
+  type WorkItemRef,
 } from "@cogwork/contracts";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { Coordination } from "./coordination";
@@ -20,6 +23,7 @@ import {
 } from "./source-control";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { PullRequestReadiness, WorktreeManager } from "./worktree";
+import { pullMatchesLinkKey } from "./worktree-link-key";
 import { branchBelongsToTicketSlug, ticketSlug } from "./worktree-naming";
 import { baseBranchOf } from "./worktree-settings";
 
@@ -28,12 +32,17 @@ export const PublicationInput = Schema.Struct({
   body: Schema.optional(Schema.String),
 });
 
+type IssueItem = Extract<WorkItemRef, { readonly _tag: "Issue" }>;
+type PullRequestItem = Extract<WorkItemRef, { readonly _tag: "PullRequest" }>;
+
 export interface PublicationRequest {
   readonly workspace: RegisteredWorkspace;
-  readonly item: Extract<WorkItemRef, { readonly _tag: "Issue" }>;
+  readonly item: TrackerItem;
   readonly branch: string;
   readonly origin: WorkflowActionOrigin;
 }
+
+type PublicationRequestFor<Item extends TrackerItem> = PublicationRequest & { readonly item: Item };
 
 type PublicationStep = "input" | "base" | "find" | "push" | "open" | "record" | "stack";
 
@@ -112,7 +121,7 @@ const openAndRecord = Effect.fn("PullRequestPublication.openAndRecord")(function
 }, Effect.uninterruptible);
 
 const openPullRequest = Effect.fn("PullRequestPublication.open")(function* (
-  request: PublicationRequest,
+  request: PublicationRequestFor<IssueItem>,
   input: typeof PublicationInput.Type,
   base: string,
 ) {
@@ -141,7 +150,7 @@ const openPullRequest = Effect.fn("PullRequestPublication.open")(function* (
 });
 
 const pushToOpenPullRequest = Effect.fn("PullRequestPublication.pushToOpen")(function* (
-  request: PublicationRequest,
+  request: PublicationRequestFor<IssueItem>,
   existing: ResolvedPullRequest,
   base: string,
 ) {
@@ -171,11 +180,80 @@ const stackAbove = Effect.fn("PullRequestPublication.stackAbove")(function* (
     .pipe(Effect.mapError(failedAt("stack")));
 });
 
-const stackedOnOf = Effect.fn("PullRequestPublication.stackedOnOf")(function* (
-  item: PublicationRequest["item"],
-) {
+const stackedOnOf = Effect.fn("PullRequestPublication.stackedOnOf")(function* (item: IssueItem) {
   const view = yield* (yield* Coordination).read(item).pipe(Effect.mapError(failedAt("base")));
   return view.stackedOn;
+});
+
+const publishIssue = Effect.fn("PullRequestPublication.publishIssue")(function* (
+  request: PublicationRequestFor<IssueItem>,
+  input: typeof PublicationInput.Type,
+) {
+  const target = yield* correctTarget(request.workspace, yield* stackedOnOf(request.item)).pipe(
+    Effect.catchTag("IssueTrackerError", (error) => Effect.fail(failedAt("base")(error))),
+  );
+  const existing = yield* (yield* SourceControlProvider)
+    .resolvePullRequest(request.workspace, request.item)
+    .pipe(Effect.mapError(failedAt("find")));
+  const pullRequest =
+    existing === null
+      ? yield* openPullRequest(request, input, target.base)
+      : yield* pushToOpenPullRequest(request, existing, target.base);
+  const stack =
+    target.below === null ? null : yield* stackAbove(request.workspace, target.below, pullRequest.number);
+  return { ...pullRequest, stack };
+});
+
+const pushAndRecord = Effect.fn("PullRequestPublication.pushAndRecord")(function* (
+  request: PublicationRequestFor<PullRequestItem>,
+  pullRequest: ResolvedPullRequest,
+) {
+  const { workspace, branch, origin } = request;
+  const pushed = yield* (yield* WorktreeManager)
+    .pushBranchIfAhead(workspace, branch)
+    .pipe(Effect.mapError(failedAt("push")));
+  if (!pushed) return;
+  const artifact = yield* (yield* SourceControlProvider)
+    .recordPullRequestPush(workspace, pullRequest, origin)
+    .pipe(Effect.mapError(failedAt("record")));
+  yield* (yield* WorkflowArtifactStore).record(artifact).pipe(Effect.mapError(failedAt("record")));
+}, Effect.uninterruptible);
+
+const pullRequestOnRunBranch = Effect.fn("PullRequestPublication.pullRequestOnRunBranch")(function* (
+  workspace: RegisteredWorkspace,
+  item: PullRequestItem,
+  branch: string,
+) {
+  const found = yield* (yield* SourceControlProvider).resolvePullRequest(workspace, item);
+  if (found === null) {
+    return yield* new PublicationFailed({
+      step: "find",
+      reason: `pull request #${item.number} is closed or not found`,
+    });
+  }
+  if (found.headBranch !== branch) {
+    return yield* new PublicationFailed({
+      step: "find",
+      reason: `pull request #${item.number} has head ${found.headBranch}, not this Run's branch ${branch}`,
+    });
+  }
+  return found;
+});
+
+const publishPullRequestItem = Effect.fn("PullRequestPublication.publishPullRequestItem")(function* (
+  request: PublicationRequestFor<PullRequestItem>,
+) {
+  const existing = yield* pullRequestOnRunBranch(request.workspace, request.item, request.branch).pipe(
+    Effect.catchTag("IssueTrackerError", (error) => Effect.fail(failedAt("find")(error))),
+  );
+  yield* pushAndRecord(request, existing);
+  return {
+    number: existing.number,
+    url: existing.url,
+    base: existing.baseBranch,
+    created: false,
+    stack: null,
+  };
 });
 
 export const publish = Effect.fn("PullRequestPublication.publish")(
@@ -183,19 +261,11 @@ export const publish = Effect.fn("PullRequestPublication.publish")(
     const input = yield* Schema.decodeEffect(PublicationInput)(encodedInput).pipe(
       Effect.mapError(failedAt("input")),
     );
-    const target = yield* correctTarget(request.workspace, yield* stackedOnOf(request.item)).pipe(
-      Effect.catchTag("IssueTrackerError", (error) => Effect.fail(failedAt("base")(error))),
-    );
-    const existing = yield* (yield* SourceControlProvider)
-      .resolvePullRequest(request.workspace, request.item)
-      .pipe(Effect.mapError(failedAt("find")));
-    const pullRequest =
-      existing === null
-        ? yield* openPullRequest(request, input, target.base)
-        : yield* pushToOpenPullRequest(request, existing, target.base);
-    const stack =
-      target.below === null ? null : yield* stackAbove(request.workspace, target.below, pullRequest.number);
-    return { status: "published" as const, ...pullRequest, stack };
+    const { item } = request;
+    const published = Predicate.isTagged(item, "PullRequest")
+      ? yield* publishPullRequestItem({ ...request, item })
+      : yield* publishIssue({ ...request, item }, input);
+    return { status: "published" as const, ...published };
   },
   Effect.catchTag("PublicationFailed", ({ step, reason }) =>
     Effect.succeed({ status: "failed" as const, step, reason }),
@@ -206,7 +276,7 @@ export type PublicationResult = Effect.Success<ReturnType<typeof publish>>;
 
 export interface VerificationRequest {
   readonly workspace: RegisteredWorkspace;
-  readonly item: Extract<WorkItemRef, { readonly _tag: "Issue" }>;
+  readonly item: IssueItem;
   readonly branch: string;
   readonly stackedOn: StackedOn | null;
 }
@@ -249,6 +319,66 @@ export const verify = Effect.fn("PullRequestPublication.verify")(
     return target.below === null
       ? null
       : yield* missingStackEntry(request.workspace, target.below, existing.number);
+  },
+  Effect.catchTag("PublicationFailed", ({ reason }) => Exit.succeed(reason)),
+);
+
+export interface PullRequestVerificationRequest {
+  readonly workspace: RegisteredWorkspace;
+  readonly item: PullRequestItem;
+  readonly branch: string;
+}
+
+const hasUnpushedCommit = Effect.fn("PullRequestPublication.hasUnpushedCommit")(function* (
+  workspace: RegisteredWorkspace,
+  branch: string,
+) {
+  const local = yield* (yield* WorktreeManager).itemBranch(workspace, BranchName.make(branch));
+  return (local?.unpushedCommits ?? 0) > 0;
+});
+
+const stackedOnByLinkKey = Effect.fn("PullRequestPublication.stackedOnByLinkKey")(function* (
+  workspace: RegisteredWorkspace,
+  pullRequest: ResolvedPullRequest,
+) {
+  const open = yield* (yield* SourceControlProvider).openPullRequests(workspace);
+  const closingIssueNumbers =
+    open.find(({ number }) => number === pullRequest.number)?.closingIssueNumbers ?? [];
+  const linkKeyPull = { headRef: pullRequest.headBranch, closingIssueNumbers };
+  const records = yield* (yield* Coordination).stackedOnIn(workspace.config.id);
+  const record = records.find(
+    ({ item }) => Predicate.isTagged(item, "Issue") && pullMatchesLinkKey(item.id, linkKeyPull),
+  );
+  return record?.stackedOn ?? null;
+});
+
+const baseMismatchAgainst = Effect.fn("PullRequestPublication.baseMismatchAgainst")(function* (
+  workspace: RegisteredWorkspace,
+  pullRequest: ResolvedPullRequest,
+  stackedOn: StackedOn,
+) {
+  const { base } = yield* correctTarget(workspace, stackedOn);
+  return pullRequest.baseBranch === base
+    ? null
+    : `pull request #${pullRequest.number} has base ${pullRequest.baseBranch}, but the expected base is ${base}`;
+});
+
+const baseMismatch = Effect.fn("PullRequestPublication.baseMismatch")(function* (
+  workspace: RegisteredWorkspace,
+  pullRequest: ResolvedPullRequest,
+) {
+  const stackedOn = yield* stackedOnByLinkKey(workspace, pullRequest);
+  return stackedOn === null ? null : yield* baseMismatchAgainst(workspace, pullRequest, stackedOn);
+});
+
+export const verifyPullRequest = Effect.fn("PullRequestPublication.verifyPullRequest")(
+  function* (request: PullRequestVerificationRequest) {
+    const { workspace, item, branch } = request;
+    const pullRequest = yield* pullRequestOnRunBranch(workspace, item, branch);
+    if (yield* hasUnpushedCommit(workspace, branch)) {
+      return `branch ${branch} has a commit that is not pushed to pull request #${item.number}`;
+    }
+    return yield* baseMismatch(workspace, pullRequest);
   },
   Effect.catchTag("PublicationFailed", ({ reason }) => Exit.succeed(reason)),
 );

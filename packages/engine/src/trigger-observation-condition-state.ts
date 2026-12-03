@@ -65,6 +65,7 @@ export const conditionEventsOf = ({
   _tag,
   conditions,
   filters,
+  stackSelection: _stackSelection,
   ...described
 }: ReportedConditionState): ReadonlyArray<TriggerEvent> => {
   const filterResults = filterResultsOf(filters);
@@ -133,9 +134,18 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
       );
 
     const refreshFilters = (item: WorkItemKey, filters: ReportedConditionState["filters"]) => {
+      const read = new Set(filters.map(({ filter }) => filter));
       const results = filterResultsOf(filters);
+      const refreshedEvent = (event: TriggerEvent) => ({
+        ...event,
+        passes: [...(event.passes ?? []).filter((filter) => !read.has(filter)), ...results.passes],
+        failureReasons: [
+          ...(event.failureReasons ?? []).filter(({ filter }) => !read.has(filter)),
+          ...results.failureReasons,
+        ],
+      });
       const refreshed = (current: HeldConditions) =>
-        [...(current.items.get(item)?.values() ?? [])].map((event) => ({ ...event, ...results }));
+        [...(current.items.get(item)?.values() ?? [])].map(refreshedEvent);
       return Ref.modify(held, (current) => reportedConditions(current, item, refreshed(current))).pipe(
         Effect.flatMap((isChanged) => (isChanged ? changed(item) : Effect.void)),
       );

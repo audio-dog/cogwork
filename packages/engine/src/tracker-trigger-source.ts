@@ -29,6 +29,7 @@ import {
   conditionEntryKeys,
   filterVerdictsOf,
   isolateProviderItemRead,
+  blockersHaveOpenPullRequestsFilter,
   issueEndReason,
   issueNotBlockedFilter,
   labelsReadEveryPoll,
@@ -45,6 +46,9 @@ import {
   type WorkspaceConditions,
   workspaceSubscriptions,
 } from "./provider-trigger-source";
+import type { OpenPullRequest, SourceControlProviderService } from "./source-control";
+import type { StackSelection } from "./stack-selection";
+import { type BlockerReads, stackSelectionOf } from "./tracker-trigger-source-stack";
 import {
   ConditionState,
   filterResultsOf,
@@ -69,6 +73,7 @@ type TrackerReads = Pick<
   | "openBlockerIds"
   | "listLabels"
 >;
+type OpenPullRequestsRead = SourceControlProviderService["openPullRequests"];
 
 const catalogKey = (key: string) => WorkflowCatalogKey.make(key);
 const issueHasLabelKeyOf = (system: TrackerSystem) => catalogKey(`${system}.issue-has-label`);
@@ -84,7 +89,10 @@ export const trackerTriggerEntries = (system: TrackerSystem) => [
   ]),
 ];
 
-export const trackerTriggerFilters = (system: TrackerSystem) => [issueNotBlockedFilter(system).entry];
+export const trackerTriggerFilters = (system: TrackerSystem) => [
+  issueNotBlockedFilter(system).entry,
+  blockersHaveOpenPullRequestsFilter(system).entry,
+];
 
 const unknownCause = Cause.cases.Unknown.make({});
 
@@ -147,12 +155,19 @@ const modifiedSinceLowerBound = (
 export const trackerTriggerSourceOf = (
   system: TrackerSystem,
   issueTracker: TrackerReads,
+  openPullRequests: OpenPullRequestsRead,
   registry: Effect.Effect<RegistryState>,
   artifacts: WorkflowArtifactStoreService | null,
 ): TriggerSource => {
   const issueHasLabelKey = issueHasLabelKeyOf(system);
   const newCommentKey = newCommentKeyOf(system);
   const issueFilters = [issueNotBlockedFilter(system)];
+  const stackFilter = blockersHaveOpenPullRequestsFilter(system);
+  const namesStackFilter = ({ filters }: TriggerSubscription) => filters.includes(stackFilter.entry.key);
+  const filtersOf = (reads: BlockerReads, stackSelection: StackSelection | undefined) => [
+    ...filterVerdictsOf(issueFilters, reads),
+    ...(stackSelection === undefined ? [] : filterVerdictsOf([stackFilter], stackSelection)),
+  ];
   const entries = trackerTriggerEntries(system);
   const conditionEntries = conditionEntryKeys(entries);
   const pollingStream = providerPollingStream<WorkspacePollState>(system);
@@ -172,6 +187,35 @@ export const trackerTriggerSourceOf = (
         message: error.message,
       }).pipe(Effect.as(undefined)),
     );
+
+  const blockerIdsOf = Effect.fn("TrackerTriggerSource.blockerIdsOf")(function* (
+    workspace: RegisteredWorkspace,
+    item: ListedTrackerItem,
+    kept: ItemReads | undefined,
+  ) {
+    return knownBlockerIds(item, kept) ?? (yield* readBlockerIds(workspace, item.id));
+  });
+
+  const readPullRequests = (workspace: RegisteredWorkspace) =>
+    Effect.suspend(() => openPullRequests(workspace)).pipe(
+      Effect.tapError((error) =>
+        Effect.logWarning("open pull request read failed; blocked items wait", {
+          source: system,
+          workspace: workspace.config.id,
+          message: error.message,
+        }),
+      ),
+    );
+
+  const filtersWithStackOf = Effect.fn("TrackerTriggerSource.filtersWithStackOf")(function* (
+    workspace: RegisteredWorkspace,
+    item: ListedTrackerItem,
+  ) {
+    const openBlockerIds = yield* blockerIdsOf(workspace, item, undefined);
+    const named = { openBlockers: item.openBlockers, openBlockerIds };
+    const stackSelection = yield* stackSelectionOf(workspace, named, readPullRequests(workspace));
+    return filtersOf(named, stackSelection);
+  });
 
   const itemReads = Effect.fn("TrackerTriggerSource.itemReads")(function* (
     workspace: RegisteredWorkspace,
@@ -194,7 +238,7 @@ export const trackerTriggerSourceOf = (
       return readLabelAppliedAt(label);
     };
     const labelAppliedAt = yield* Effect.forEach(conditionLabels, labelEntry, { concurrency: 1 });
-    const openBlockerIds = knownBlockerIds(item, kept) ?? (yield* readBlockerIds(workspace, item.id));
+    const openBlockerIds = yield* blockerIdsOf(workspace, item, kept);
     return {
       changedAtMillis: item.changedAtMillis,
       prose,
@@ -209,6 +253,7 @@ export const trackerTriggerSourceOf = (
     selected: ReadonlyArray<TriggerSubscription>,
     item: ListedTrackerItem,
     kept: ItemReads | undefined,
+    pullRequests: Effect.Effect<ReadonlyArray<OpenPullRequest>, IssueTrackerError>,
     now: number,
   ) {
     const labelMatch = (subscription: TriggerSubscription) => {
@@ -236,11 +281,14 @@ export const trackerTriggerSourceOf = (
       subject: providerSubject(item.title, item.url),
       assignees: item.assignees,
     } as const;
-    const filters = filterVerdictsOf(issueFilters, reads);
+    const stackSelection = matching.some(({ subscription }) => namesStackFilter(subscription))
+      ? yield* stackSelectionOf(workspace, reads, pullRequests)
+      : undefined;
+    const filters = filtersOf(reads, stackSelection);
     const { passes, failureReasons } = filterResultsOf(filters);
     const shared = { ...described, passes, failureReasons } as const;
     const cause = yield* originCause(workspaceId, item.id);
-    const state = ConditionState.make({
+    const fields = {
       ...described,
       conditions: [...reads.labelAppliedAt].map(([label, atMillis]) => ({
         entry: issueHasLabelKey,
@@ -250,7 +298,8 @@ export const trackerTriggerSourceOf = (
         atMillis,
       })),
       filters,
-    });
+    };
+    const state = ConditionState.make(stackSelection === undefined ? fields : { ...fields, stackSelection });
     const commentEventsOf = ({ subscription, label }: (typeof matching)[number]) => {
       if (subscription.entry !== newCommentKey) return [];
       const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);
@@ -307,13 +356,14 @@ export const trackerTriggerSourceOf = (
     const items = uniqueItems(
       triggerReads.flatMap(({ targets }) => targets.flatMap((target) => target.items)),
     );
+    const pullRequests = yield* Effect.cached(readPullRequests(workspace));
     const [observed, itemFailures] = Arr.separate(
       yield* Effect.forEach(
         items,
         (item) =>
           isolateProviderItemRead(
             { source: system, workspace: workspaceId, item: item.id },
-            observeItem(workspace, selected, item, state.kept.get(item.id), now),
+            observeItem(workspace, selected, item, state.kept.get(item.id), pullRequests, now),
           ),
         { concurrency: 1 },
       ),
@@ -408,7 +458,9 @@ export const trackerTriggerSourceOf = (
     const endReason = issueEndReason(subscription, { id, open: item.open, labels: item.labels });
     if (endReason !== null) return ItemRead.Ended({ reason: endReason });
     const prose = yield* issueTracker.readTriggerProse(registered, id).pipe(Effect.mapError(readFailure));
-    const filters = filterVerdictsOf(issueFilters, item);
+    const filters = namesStackFilter(subscription)
+      ? yield* filtersWithStackOf(registered, item)
+      : filtersOf(item, undefined);
     yield* pollingStream.refreshFilters(keyOf(event.key), filters);
     return ItemRead.Current({ filters, workContext: workContextOf(prose) });
   });

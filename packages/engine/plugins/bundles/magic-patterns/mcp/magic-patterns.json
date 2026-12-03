@@ -22,5 +22,6 @@
       "read_magic_patterns_design_files",
       "grep_magic_patterns_design"
     ]
-  }
+  },
+  "reads": ["magic-patterns"]
 }

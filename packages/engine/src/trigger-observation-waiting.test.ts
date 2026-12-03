@@ -15,6 +15,7 @@ import {
   selectedEvent,
   selectedIssueId,
 } from "./trigger-observation-fixtures";
+import type { ConditionState } from "./trigger-source";
 
 const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssue")(function* (
   reason: string | null = null,
@@ -24,17 +25,13 @@ const observeBlockedIssue = Effect.fn("TriggerObservationTest.observeBlockedIssu
     document: yield* notBlockedLabelDocument(issueHasLabelKey),
     sources: [{ ...scripted.source, filters: trackerTriggerFilters("github") }],
   });
-  const read = (holds: boolean) =>
+  const read = (filters: ConditionState["filters"]) =>
     scripted
-      .emit(
-        conditionStateOf(
-          labelledIssueEvent(selectedIssueId, 1_500),
-          notBlockedVerdict(holds, holds ? null : reason),
-        ),
-      )
+      .emit(conditionStateOf(labelledIssueEvent(selectedIssueId, 1_500), filters))
       .pipe(Effect.andThen(TestClock.adjust("1 second")));
-  yield* read(false);
-  return { observation, store, unblock: read(true) };
+  const blockedBy = (blocker: string | null) => read(notBlockedVerdict(false, blocker));
+  yield* blockedBy(reason);
+  return { observation, store, unblock: read(notBlockedVerdict(true)), blockedBy };
 });
 
 describe("TriggerObservation queue", () => {
@@ -76,6 +73,24 @@ describe("TriggerObservation queue", () => {
     }).pipe(Effect.scoped),
   );
 
+  it.effect("gives each Waiting item the time of the last read it was decided from", () =>
+    Effect.gen(function* () {
+      const { observation, blockedBy } = yield* observeBlockedIssue("blocked by #1050");
+      const first = yield* observation.queue;
+      yield* TestClock.adjust("1 minute");
+      yield* blockedBy("blocked by #1051");
+      const second = yield* observation.queue;
+
+      const readMinutes = ({ waiting }: SchedulerQueue) =>
+        waiting.map(({ reason, readAtMillis }) => [reason, Math.floor(readAtMillis / 60_000)]);
+
+      assert.deepStrictEqual([first, second].map(readMinutes), [
+        [["blocked by #1050", 0]],
+        [["blocked by #1051", 1]],
+      ]);
+    }).pipe(Effect.scoped),
+  );
+
   it.effect(
     "shows a Run Plan rejection as the Waiting reason and keeps offering the item to the scheduler",
     () =>
@@ -86,7 +101,11 @@ describe("TriggerObservation queue", () => {
         if (admission === undefined) return assert.fail("the unblocked item is not eligible");
         const queueRow = ({ queued, waiting }: SchedulerQueue) => ({
           queued: queued.map(({ workItem }) => String(workItem)),
-          waiting: waiting.map(({ workItem, reason }) => [String(workItem), reason]),
+          waiting: waiting.map(({ workItem, reason, readAtMillis }) => [
+            String(workItem),
+            reason,
+            readAtMillis,
+          ]),
         });
 
         yield* observation.recordRejection(admission, "No MCP server that reads notion is ready");
@@ -103,7 +122,7 @@ describe("TriggerObservation queue", () => {
           {
             rejected: {
               queued: [],
-              waiting: [[keyOf(selectedEvent.key), "No MCP server that reads notion is ready"]],
+              waiting: [[keyOf(selectedEvent.key), "No MCP server that reads notion is ready", 2_000]],
               offered: 1,
             },
             cleared: { queued: [keyOf(selectedEvent.key)], waiting: [] },

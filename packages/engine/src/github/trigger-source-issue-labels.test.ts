@@ -180,9 +180,12 @@ describe("GitHub Trigger sources", () => {
     ),
   );
 
-  const listOpenBlockerNumbers = vi.fn<GitHubClientService["listOpenBlockerNumbers"]>((_target, number) =>
+  const listOpenBlockers = vi.fn<GitHubClientService["listOpenBlockers"]>((_target, number) =>
     number === 2
-      ? Effect.succeed([1050, 1051])
+      ? Effect.succeed([
+          { number: 1050, repository: "acme/example" },
+          { number: 1051, repository: "acme/example" },
+        ])
       : Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "GitHub request failed (500)" })),
   );
 
@@ -208,14 +211,14 @@ describe("GitHub Trigger sources", () => {
         ],
       );
       assert.deepStrictEqual(
-        listOpenBlockerNumbers.mock.calls.map(([, number]) => number),
+        listOpenBlockers.mock.calls.map(([, number]) => number),
         [2, 3],
       );
     }).pipe(
       Effect.provide(
         Layer.mock(GitHubClient, {
           ...issueReads,
-          listOpenBlockerNumbers,
+          listOpenBlockers,
           listIssues: () =>
             Effect.succeed([issue(1), issueWith(2, { openBlockers: 2 }), issueWith(3, { openBlockers: 1 })]),
           listIssueEvents: () => Effect.succeed([]),

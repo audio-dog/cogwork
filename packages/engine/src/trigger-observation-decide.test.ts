@@ -20,7 +20,7 @@ import { CoordinationGate, type CoordinationService, fold } from "./coordination
 import { layer as coordinationWritesLayer, withWriteSignals } from "./coordination-writes";
 import { trackerTriggerEntries } from "./tracker-trigger-source";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
-import { decideItem, type ItemFacts, Verdict } from "./trigger-observation-eligibility";
+import { decideItem, type ItemFacts } from "./trigger-observation-eligibility";
 import {
   conditionStateOf,
   coordinationService,
@@ -35,6 +35,7 @@ import {
   workflowId,
 } from "./trigger-observation-fixtures";
 import { makeMemoryTriggerObservationStore } from "./trigger-observation-store";
+import { Verdict } from "./trigger-observation-verdict";
 
 class RecordedSpans extends Context.Service<RecordedSpans, Array<Tracer.NativeSpan>>()(
   "@cogwork/engine/trigger-observation-decide.test/RecordedSpans",

@@ -208,6 +208,21 @@ describe("WorkflowRun", () => {
       const baseTracker = yield* makeEmptyIssueTracker;
       const tracker = {
         ...baseTracker,
+        createIssue: (workspace, input) =>
+          Ref.update(calls, (current) => [
+            ...current,
+            `create:${input.title}:${input.labels.join(",")}`,
+          ]).pipe(
+            Effect.as(
+              WorkflowActionArtifact.make({
+                kind: "IssueCreated",
+                workspace: workspace.config.id,
+                issue: decodeWorkItem("#804"),
+                url: "https://example.test/issues/804",
+                origin: input.origin,
+              }),
+            ),
+          ),
         commentIssue: (_workspace, issue, body) =>
           Ref.update(calls, (current) => [...current, `comment:${issue}:${body}`]),
         addLabels: (_workspace, issue, labels) =>
@@ -247,8 +262,14 @@ describe("WorkflowRun", () => {
       yield* runCodingAdmission(codingAdmission(codingDocument, "ready-for-agent", issue("#802")), {
         summary: "Implementation complete",
         stuck: false,
-        answers: {},
-        inputs: { pr_title: "Implement retries", pr_body: "Closes #802" },
+        answers: { "remaining-work": "follow-up-ticket" },
+        inputs: {
+          pr_title: "Implement retries",
+          pr_body: "Closes #802",
+          issue_title: "Retry the webhook delivery",
+          issue_body: "Follows #802.",
+        },
+        workspace: codingWorkspace.config.id,
       });
       yield* runCodingAdmission(
         codingAdmission(
@@ -276,6 +297,7 @@ describe("WorkflowRun", () => {
         "unlabel:#801:needs-triage",
         "push-branch:802",
         "open:Implement retries",
+        "create:Retry the webhook delivery:needs-triage",
         "push-if-ahead:803-follow-up",
         "push:803",
       ]);

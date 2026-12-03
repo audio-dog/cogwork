@@ -11,6 +11,7 @@ import * as Effect from "effect/Effect";
 
 import type { ListedTrackerItem, TrackerComment, TrackerTriggerRead } from "./issue-tracker";
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
+import { emptyService } from "./source-control";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";
 import { conditionEventsOf } from "./trigger-observation-condition-state";
 import {
@@ -127,4 +128,11 @@ export const sourceOf = (
   system: Parameters<typeof trackerTriggerSourceOf>[0],
   reads: Parameters<typeof trackerTriggerSourceOf>[1],
   artifacts: WorkflowArtifactStoreService | null = null,
-) => trackerTriggerSourceOf(system, reads, Effect.succeed({ ...registryState }), artifacts);
+) =>
+  trackerTriggerSourceOf(
+    system,
+    reads,
+    emptyService.openPullRequests,
+    Effect.succeed({ ...registryState }),
+    artifacts,
+  );

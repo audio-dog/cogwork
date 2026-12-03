@@ -18,6 +18,7 @@ import * as Stream from "effect/Stream";
 
 import type { IssueTrackerError, TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "./projector";
+import { StackSelection } from "./stack-selection";
 import {
   type ConditionState,
   isConditionState,
@@ -74,28 +75,37 @@ export interface ItemFilter<Item> {
   readonly failureReason: (item: Item) => string | undefined;
 }
 
+const issueFilterEntry = (system: "github" | "linear", key: string, name: string): WorkflowCatalogEntry => ({
+  key: WorkflowCatalogKey.make(`${system}.${key}`),
+  name,
+  kind: "filter",
+  system,
+  connection: system,
+  requires: [],
+  parameters: [],
+  itemKind: "issue",
+  actsOn: [],
+  requiresWorkspace: true,
+  workspaceSource: null,
+  permissionProfile: "read-only",
+  agentInputs: [],
+  emits: [],
+});
+
 export const issueNotBlockedFilter = (system: "github" | "linear") =>
   ({
-    entry: {
-      key: WorkflowCatalogKey.make(`${system}.issue-not-blocked`),
-      name: "Issue is not blocked",
-      kind: "filter",
-      system,
-      connection: system,
-      requires: [],
-      parameters: [],
-      itemKind: "issue",
-      actsOn: [],
-      requiresWorkspace: true,
-      workspaceSource: null,
-      permissionProfile: "read-only",
-      agentInputs: [],
-      emits: [],
-    },
+    entry: issueFilterEntry(system, "issue-not-blocked", "Issue is not blocked"),
     holds: ({ openBlockers }) => openBlockers === 0,
     failureReason: ({ openBlockerIds }) =>
       openBlockerIds?.length ? `blocked by ${openBlockerIds.join(", ")}` : undefined,
   }) satisfies ItemFilter<Pick<TrackerItem, "openBlockers" | "openBlockerIds">>;
+
+export const blockersHaveOpenPullRequestsFilter = (system: "github" | "linear") =>
+  ({
+    entry: issueFilterEntry(system, "blockers-have-open-pull-requests", "Blockers have open pull requests"),
+    holds: (selection) => !StackSelection.guards.Wait(selection),
+    failureReason: (selection) => (StackSelection.guards.Wait(selection) ? selection.reason : undefined),
+  }) satisfies ItemFilter<StackSelection>;
 
 export const conditionEntryKeys = (entries: ReadonlyArray<TriggerEntry>) =>
   new Set(entries.flatMap(({ key, triggerKind }) => (triggerKind === "condition" ? [key] : [])));

@@ -40,6 +40,25 @@ const revisionsOf = (report: ConditionState | TriggerEvent) =>
   isConditionState(report) ? report.conditions.map(({ revision }) => revision) : [report.revision];
 
 describe("Tracker Trigger source", () => {
+  it("lists Issue is not blocked and Blockers have open pull requests as filters for each issue tracker", () => {
+    const filtersOf = (system: "github" | "linear") =>
+      sourceOf(system, tracker({})).filters?.map(({ key, name }) => [key, name]);
+
+    assert.deepStrictEqual(
+      [filtersOf("github"), filtersOf("linear")],
+      [
+        [
+          ["github.issue-not-blocked", "Issue is not blocked"],
+          ["github.blockers-have-open-pull-requests", "Blockers have open pull requests"],
+        ],
+        [
+          ["linear.issue-not-blocked", "Issue is not blocked"],
+          ["linear.blockers-have-open-pull-requests", "Blockers have open pull requests"],
+        ],
+      ],
+    );
+  });
+
   it.effect(
     "emits a label condition and person comments after the cutoff, reading only its system's workspaces",
     () =>
