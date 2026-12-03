@@ -1,0 +1,55 @@
+packages/engine/src/trigger-observation-fixtures.ts
+  s_b39bf2e2fa57ea::t_455c3f6b596f05 360
+packages/engine/src/trigger-observation-store.ts
+  s_b39bf2e2fa57ea::t_295bc7f0d9f4e8 143-145
+  s_b39bf2e2fa57ea::t_69ffe0fd87c4d8 195-199
+  s_b39bf2e2fa57ea::t_5782eca7b08e44 57-59
+  s_da0ea374f1c034::t_9e52ccf25b9699 305-309
+  s_b39bf2e2fa57ea::t_31fb7a61ce3d62 1
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  s_b39bf2e2fa57ea::t_455c3f6b596f05 57
+packages/engine/src/workflow-run-fixtures.ts
+  s_b39bf2e2fa57ea::t_455c3f6b596f05 141
+packages/engine/src/workflow-attention.test.ts
+  s_b39bf2e2fa57ea::t_455c3f6b596f05 120
+packages/engine/src/granola-source-fixtures.ts
+  s_b39bf2e2fa57ea::t_455c3f6b596f05 117
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_b39bf2e2fa57ea::t_455c3f6b596f05 325
+packages/engine/src/coordination-control-store.ts
+  s_b39bf2e2fa57ea::t_e805e98dd666ba 452-461
+  s_b39bf2e2fa57ea::t_df3710eda02bc2 482
+  s_b39bf2e2fa57ea::t_fe4a0d4aff8f0e 98-108
+  s_b39bf2e2fa57ea::t_6f74ddbd4611a8 462-463
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_b39bf2e2fa57ea::t_455c3f6b596f05 200
+packages/engine/src/coordination.ts
+  s_b39bf2e2fa57ea::t_96595f984e90f6 304
+  s_b39bf2e2fa57ea::t_424f68c836f9e7 338-341
+  s_b39bf2e2fa57ea::t_5e918d1c130916 439
+  s_b39bf2e2fa57ea::t_da9adf55c4afff 426
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "58b1b4ebd3a55ebcbb746b141df0e2c4a18ef3dc",
+  "prompts": {},
+  "sessions": {
+    "s_b39bf2e2fa57ea": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e5299fe6-d77c-493b-af1f-a1c8effcf1b5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_da0ea374f1c034": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "dc77dadf-0cc4-44e4-8a07-facc5a7e1988",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
