@@ -1,0 +1,14 @@
+packages/engine/src/github/trigger-source-blocker-pull-requests.test.ts
+  h_46518a29d4dd91 6,142-149,152-153,155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b0aa7b7c19cc078f35765964e437b6ed758486f0",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
