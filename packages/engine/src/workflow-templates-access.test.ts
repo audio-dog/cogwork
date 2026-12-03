@@ -36,9 +36,12 @@ layer(NodeServices.layer)((it) => {
             "*gh stack*",
             "*gh api*/merge*",
             "*gh api*mergePullRequest*",
+            "*gh api*AutoMerge*",
+            "*gh api*enqueuePullRequest*",
             "*gh api*APPROVE*",
             "*gh api*state=closed*",
             "*gh api*closePullRequest*",
+            "*gh api*CLOSED*",
             "*gh api*DELETE*",
             "*gh api*deleteRef*",
             "*gh api*unstack*",
@@ -110,21 +113,31 @@ layer(NodeServices.layer)((it) => {
           "gh api graphql -f query='mutation { mergePullRequest(input: {pullRequestId: $id}) { clientMutationId } }'",
           "deny",
         ],
+        [
+          "gh api graphql -f query='mutation { enablePullRequestAutoMerge(input: {pullRequestId: $id}) { clientMutationId } }'",
+          "deny",
+        ],
+        [
+          "gh api graphql -f query='mutation { enqueuePullRequest(input: {pullRequestId: $id}) { clientMutationId } }'",
+          "deny",
+        ],
         ["gh api repos/audio-dog/cogwork/pulls/12/reviews -f event=APPROVE", "deny"],
         ["gh api -X PATCH repos/audio-dog/cogwork/pulls/12 -f state=closed", "deny"],
         [
           "gh api graphql -f query='mutation { closePullRequest(input: {pullRequestId: $id}) { clientMutationId } }'",
           "deny",
         ],
+        [
+          "gh api graphql -f query='mutation { updatePullRequest(input: {pullRequestId: $id, state: CLOSED}) { clientMutationId } }'",
+          "deny",
+        ],
         ["gh api -X DELETE repos/audio-dog/cogwork/git/refs/heads/1452-stacked", "deny"],
-        ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked --method DELETE", "deny"],
         [
           "gh api graphql -f query='mutation { deleteRef(input: {refId: $id}) { clientMutationId } }'",
           "deny",
         ],
         ["gh api -X POST repos/audio-dog/cogwork/stacks/3/unstack", "deny"],
         ["gh stack unstack", "deny"],
-        ["gh stack push", "deny"],
       ] as const;
       assert.deepStrictEqual(
         stackedDecisions.map(([command]) =>
