@@ -19,6 +19,7 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
+import { Coordination, fold } from "./coordination";
 import type { HarnessRequest } from "./harness";
 import { IssueTrackerError } from "./issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
@@ -31,11 +32,10 @@ import {
 } from "./pull-request-publication-fixtures";
 import { RunLedger } from "./run-ledger";
 import { emptyService as emptySourceControl, type ResolvedPullRequest } from "./source-control";
-import { admission } from "./workflow-run-admissions-fixtures";
-import { Coordination, fold } from "./coordination";
 import { actionEntryFor } from "./workflow-action-registry";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { temporaryStore, withWorkflows } from "./workflow-fixtures";
+import { admission } from "./workflow-run-admissions-fixtures";
 import { decodeWorkItem, document, workflowServiceFor } from "./workflow-run-documents-fixtures";
 import { previousResultIssues, requirements, resultEvent, testProgram } from "./workflow-run-fixtures";
 import { PullRequestReadiness, WorktreeManager } from "./worktree";
@@ -63,7 +63,6 @@ const admissionOf = (item: TrackerItem) => ({
   ...admission,
   event: { ...admission.event, key: item, workspace: githubWorkspace.config.id },
 });
-const issueAdmission = admissionOf(issue);
 const pullRequestItem = WorkItemRef.cases.PullRequest.make({
   workspace: githubWorkspace.config.id,
   number: 1490,
@@ -368,31 +367,33 @@ describe("WorkflowRun", () => {
     }),
   );
 
-  it.effect("creates a Workflow with a pull request Trigger and this action with no incomplete diagnostic", () =>
-    Effect.gen(function* () {
-      const storePath = yield* temporaryStore();
-      const templates = yield* withWorkflows(storePath, ({ templates }) => templates);
-      const stacked = templates.find(({ id }) => id === "github-stacked-implement");
-      if (stacked === undefined) return assert.fail("Missing the Stacked implement template");
-      const pullRequestTriggered = WorkflowDocument.make({
-        ...stacked.document,
-        triggers: stacked.document.triggers.map(({ id, start }) => ({
-          id,
-          entry: WorkflowCatalogKey.make("github.pull-request-checks-failed"),
-          parameters: [],
-          start,
-        })),
-      });
+  it.effect(
+    "creates a Workflow with a pull request Trigger and this action with no incomplete diagnostic",
+    () =>
+      Effect.gen(function* () {
+        const storePath = yield* temporaryStore();
+        const templates = yield* withWorkflows(storePath, ({ templates }) => templates);
+        const stacked = templates.find(({ id }) => id === "github-stacked-implement");
+        if (stacked === undefined) return assert.fail("Missing the Stacked implement template");
+        const pullRequestTriggered = WorkflowDocument.make({
+          ...stacked.document,
+          triggers: stacked.document.triggers.map(({ id, start }) => ({
+            id,
+            entry: WorkflowCatalogKey.make("github.pull-request-checks-failed"),
+            parameters: [],
+            start,
+          })),
+        });
 
-      const created = yield* withWorkflows(storePath, ({ create }) =>
-        create({ document: pullRequestTriggered }),
-      );
+        const created = yield* withWorkflows(storePath, ({ create }) =>
+          create({ document: pullRequestTriggered }),
+        );
 
-      assert.deepStrictEqual(
-        created.diagnostics.filter((diagnostic) => diagnostic.class === "incomplete"),
-        [],
-      );
-    }).pipe(Effect.provide(NodeServices.layer)),
+        assert.deepStrictEqual(
+          created.diagnostics.filter((diagnostic) => diagnostic.class === "incomplete"),
+          [],
+        );
+      }).pipe(Effect.provide(NodeServices.layer)),
   );
 
   it.effect("records PullRequestUpdated when the round on a pull request item pushed", () =>
@@ -434,7 +435,7 @@ describe("WorkflowRun", () => {
           workspace: githubWorkspace.config.id,
           sourceControl: {
             ...emptySourceControl,
-            openPullRequests: () => Effect.succeed([openPullRequestIn(1490, "1445", null)]),
+            resolvePullRequest: () => Effect.succeed({ ...openPullRequestOn("main"), number: 1490 }),
           },
           worktrees: yield* WorktreeManager,
           coordination: yield* Coordination,

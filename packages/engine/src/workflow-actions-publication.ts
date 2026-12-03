@@ -1,18 +1,43 @@
-import { isTrackerItem } from "@cogwork/contracts";
+import { isTrackerItem, type TrackerItem } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 
 import { Coordination } from "./coordination";
+import type { RegisteredWorkspace } from "./projector";
 import { verify, verifyPullRequest } from "./pull-request-publication";
 import { SourceControlProvider } from "./source-control";
 import { decodeFailure, type TargetContext, WorkflowActionPlanDecodeError } from "./workflow-action-entry";
-import { WorktreeManager } from "./worktree";
 import {
   currentPullRequestTarget,
   planReadFailure,
   sourceControlActionRow,
   sourceControlEntry,
 } from "./workflow-actions-source-control";
+import { WorktreeManager } from "./worktree";
+
+const verifyPublication = Effect.fn("WorkflowActionPlan.verifyPublication")(function* (
+  context: TargetContext,
+  workspace: RegisteredWorkspace,
+  item: TrackerItem,
+  branch: string,
+) {
+  if (Predicate.isTagged(item, "Issue")) {
+    return yield* verify({ workspace, item, branch, stackedOn: context.stackedOn }).pipe(
+      Effect.mapError(planReadFailure),
+    );
+  }
+  const { worktrees, coordination } = context;
+  if (!worktrees || !coordination) {
+    return yield* decodeFailure(
+      "Agent publishes the pull request needs the Worktree manager and Coordination for a pull request",
+    );
+  }
+  return yield* verifyPullRequest({ workspace, item, branch }).pipe(
+    Effect.provideService(WorktreeManager, worktrees),
+    Effect.provideService(Coordination, coordination),
+    Effect.mapError(planReadFailure),
+  );
+});
 
 const publishedPullRequestTarget = Effect.fn("WorkflowActionPlan.publishedPullRequestTarget")(function* (
   context: TargetContext,
@@ -21,22 +46,15 @@ const publishedPullRequestTarget = Effect.fn("WorkflowActionPlan.publishedPullRe
   if (!Predicate.isTagged(target, "CurrentPullRequest")) return target;
   const { item } = target;
   const workspace = context.workspaces.find(({ config }) => config.id === target.workspace);
-  const { sourceControl, worktrees, coordination, runBranch } = context;
-  const verifiable =
-    isTrackerItem(item) && workspace && sourceControl && worktrees && coordination && runBranch;
+  const { sourceControl, runBranch } = context;
+  const verifiable = isTrackerItem(item) && workspace && sourceControl && runBranch;
   if (!verifiable) {
     return yield* decodeFailure(
       "Agent publishes the pull request needs an Issue or a pull request, its Workspace, and the Run's branch",
     );
   }
-  const verification = Predicate.isTagged(item, "PullRequest")
-    ? verifyPullRequest({ workspace, item, branch: runBranch })
-    : verify({ workspace, item, branch: runBranch, stackedOn: context.stackedOn });
-  const missing = yield* verification.pipe(
+  const missing = yield* verifyPublication(context, workspace, item, runBranch).pipe(
     Effect.provideService(SourceControlProvider, sourceControl),
-    Effect.provideService(WorktreeManager, worktrees),
-    Effect.provideService(Coordination, coordination),
-    Effect.mapError(planReadFailure),
   );
   if (missing !== null) {
     return yield* WorkflowActionPlanDecodeError.make({
@@ -50,12 +68,7 @@ const publishedPullRequestTarget = Effect.fn("WorkflowActionPlan.publishedPullRe
 
 export const publicationActionEntries = [
   sourceControlEntry(
-    sourceControlActionRow(
-      "agent-publishes-pull-request",
-      "Agent publishes the pull request",
-      "full",
-      [],
-    ),
+    sourceControlActionRow("agent-publishes-pull-request", "Agent publishes the pull request", "full", []),
     publishedPullRequestTarget,
     () => Effect.succeed(null),
     "item-else-agent",

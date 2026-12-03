@@ -11,7 +11,11 @@ describe("publish-pull-request engine tool on a pull request Work item", () => {
     "pushes to the Work item's pull request only when the branch is ahead, and opens nothing in the two cases",
     () =>
       Effect.gen(function* () {
-        const onPullRequest = { item: pullRequestItem, existing: openPullRequest, remoteBranches: [runBranch] };
+        const onPullRequest = {
+          item: pullRequestItem,
+          existing: openPullRequest,
+          remoteBranches: [runBranch],
+        };
 
         const inSyncRound = yield* publishWith({ ...onPullRequest, divergence: { ahead: 0, behind: 0 } }, {});
         const aheadRound = yield* publishWith(onPullRequest, {});
@@ -25,43 +29,57 @@ describe("publish-pull-request engine tool on a pull request Work item", () => {
           stack: null,
         };
         assert.deepStrictEqual(
-          [aheadRound, inSyncRound].map(({ result, pushed, opened, artifacts }) => ({
+          [inSyncRound, aheadRound].map(({ result, pushed, opened, artifacts }) => ({
             result,
             pushed,
             opened,
-            artifacts: artifacts.length,
+            artifacts: artifacts.map(({ kind, origin }) => ({ kind, writeKey: origin.writeKey })),
           })),
           [
-            { result: samePullRequest, pushed: [runBranch], opened: [], artifacts: 1 },
-            { result: samePullRequest, pushed: [], opened: [], artifacts: 0 },
-          ],
-        );
-        assert.deepStrictEqual(
-          aheadRound.artifacts.map(({ kind, origin }) => ({ kind, writeKey: origin.writeKey })),
-          [
+            { result: samePullRequest, pushed: [], opened: [], artifacts: [] },
             {
-              kind: "PullRequestUpdated",
-              writeKey: `${keyOf(pullRequestItem)}:implement:run-1445:publish-pull-request`,
+              result: samePullRequest,
+              pushed: [runBranch],
+              opened: [],
+              artifacts: [
+                {
+                  kind: "PullRequestUpdated",
+                  writeKey: `${keyOf(pullRequestItem)}:implement:run-1445:publish-pull-request`,
+                },
+              ],
             },
           ],
         );
       }).pipe(Effect.provide(workflowArtifactStoreLayer)),
   );
 
-  it.effect("returns a failure and pushes nothing when the Work item's pull request is closed or not found", () =>
-    Effect.gen(function* () {
-      const published = yield* publishWith({ item: pullRequestItem }, {});
+  it.effect(
+    "returns a failure and pushes nothing when the pull request is closed, not found, or on another branch",
+    () =>
+      Effect.gen(function* () {
+        const cases = [
+          { existing: undefined, reason: "pull request #1490 is closed or not found" },
+          {
+            existing: { ...openPullRequest, headBranch: "my-feature" },
+            reason: `pull request #1490 has head my-feature, not this Run's branch ${runBranch}`,
+          },
+        ];
 
-      assert.deepStrictEqual(published, {
-        result: {
-          status: "failed",
-          step: "find",
-          reason: "pull request #1490 is closed or not found, so the tool pushes nothing",
-        },
-        pushed: [],
-        opened: [],
-        artifacts: [],
-      });
-    }).pipe(Effect.provide(workflowArtifactStoreLayer)),
+        const outcomes = yield* Effect.forEach(
+          cases,
+          ({ existing }) => publishWith({ item: pullRequestItem, existing }, {}),
+          { concurrency: 1 },
+        );
+
+        assert.deepStrictEqual(
+          outcomes,
+          cases.map(({ reason }) => ({
+            result: { status: "failed", step: "find", reason },
+            pushed: [],
+            opened: [],
+            artifacts: [],
+          })),
+        );
+      }).pipe(Effect.provide(workflowArtifactStoreLayer)),
   );
 });

@@ -14,7 +14,6 @@ import * as Schema from "effect/Schema";
 import { Coordination } from "./coordination";
 import type { RegisteredWorkspace } from "./projector";
 import {
-  type OpenPullRequest,
   type PullRequestStack,
   type PullRequestState,
   type ResolvedPullRequest,
@@ -219,27 +218,41 @@ const pushAndRecord = Effect.fn("PullRequestPublication.pushAndRecord")(function
   yield* (yield* WorkflowArtifactStore).record(artifact).pipe(Effect.mapError(failedAt("record")));
 }, Effect.uninterruptible);
 
+const pullRequestOnRunBranch = Effect.fn("PullRequestPublication.pullRequestOnRunBranch")(function* (
+  workspace: RegisteredWorkspace,
+  item: PullRequestItem,
+  branch: string,
+) {
+  const found = yield* (yield* SourceControlProvider).resolvePullRequest(workspace, item);
+  if (found === null) {
+    return yield* new PublicationFailed({
+      step: "find",
+      reason: `pull request #${item.number} is closed or not found`,
+    });
+  }
+  if (found.headBranch !== branch) {
+    return yield* new PublicationFailed({
+      step: "find",
+      reason: `pull request #${item.number} has head ${found.headBranch}, not this Run's branch ${branch}`,
+    });
+  }
+  return found;
+});
+
 const publishPullRequestItem = Effect.fn("PullRequestPublication.publishPullRequestItem")(function* (
   request: PublicationRequestFor<PullRequestItem>,
 ) {
-  const { workspace, item, branch } = request;
-  const existing = yield* (yield* SourceControlProvider)
-    .resolvePullRequest(workspace, item)
-    .pipe(Effect.mapError(failedAt("find")));
-  if (existing === null) {
-    return yield* new PublicationFailed({
-      step: "find",
-      reason: `pull request #${item.number} is closed or not found, so the tool pushes nothing`,
-    });
-  }
-  if (existing.headBranch !== branch) {
-    return yield* new PublicationFailed({
-      step: "find",
-      reason: `pull request #${existing.number} has head ${existing.headBranch}, not this Run's branch ${branch}`,
-    });
-  }
+  const existing = yield* pullRequestOnRunBranch(request.workspace, request.item, request.branch).pipe(
+    Effect.catchTag("IssueTrackerError", (error) => Effect.fail(failedAt("find")(error))),
+  );
   yield* pushAndRecord(request, existing);
-  return { number: existing.number, url: existing.url, base: existing.baseBranch, created: false, stack: null };
+  return {
+    number: existing.number,
+    url: existing.url,
+    base: existing.baseBranch,
+    created: false,
+    stack: null,
+  };
 });
 
 export const publish = Effect.fn("PullRequestPublication.publish")(
@@ -324,10 +337,13 @@ const hasUnpushedCommit = Effect.fn("PullRequestPublication.hasUnpushedCommit")(
 
 const stackedOnByLinkKey = Effect.fn("PullRequestPublication.stackedOnByLinkKey")(function* (
   workspace: RegisteredWorkspace,
-  pullRequest: OpenPullRequest,
+  pullRequest: ResolvedPullRequest,
 ) {
+  const open = yield* (yield* SourceControlProvider).openPullRequests(workspace);
+  const closingIssueNumbers =
+    open.find(({ number }) => number === pullRequest.number)?.closingIssueNumbers ?? [];
+  const linkKeyPull = { headRef: pullRequest.headBranch, closingIssueNumbers };
   const records = yield* (yield* Coordination).stackedOnIn(workspace.config.id);
-  const linkKeyPull = { headRef: pullRequest.headBranch, closingIssueNumbers: pullRequest.closingIssueNumbers };
   const record = records.find(
     ({ item }) => Predicate.isTagged(item, "Issue") && pullMatchesLinkKey(item.id, linkKeyPull),
   );
@@ -336,7 +352,7 @@ const stackedOnByLinkKey = Effect.fn("PullRequestPublication.stackedOnByLinkKey"
 
 const baseMismatch = Effect.fn("PullRequestPublication.baseMismatch")(function* (
   workspace: RegisteredWorkspace,
-  pullRequest: OpenPullRequest,
+  pullRequest: ResolvedPullRequest,
 ) {
   const stackedOn = yield* stackedOnByLinkKey(workspace, pullRequest);
   if (stackedOn === null) return null;
@@ -349,12 +365,7 @@ const baseMismatch = Effect.fn("PullRequestPublication.baseMismatch")(function* 
 export const verifyPullRequest = Effect.fn("PullRequestPublication.verifyPullRequest")(
   function* (request: PullRequestVerificationRequest) {
     const { workspace, item, branch } = request;
-    const open = yield* (yield* SourceControlProvider).openPullRequests(workspace);
-    const pullRequest = open.find(({ number }) => number === item.number);
-    if (pullRequest === undefined) return `pull request #${item.number} is closed or not found`;
-    if (pullRequest.headBranch !== branch) {
-      return `pull request #${item.number} has head ${pullRequest.headBranch}, not this Run's branch ${branch}`;
-    }
+    const pullRequest = yield* pullRequestOnRunBranch(workspace, item, branch);
     if (yield* hasUnpushedCommit(workspace, branch)) {
       return `branch ${branch} has a commit that is not pushed to pull request #${item.number}`;
     }
