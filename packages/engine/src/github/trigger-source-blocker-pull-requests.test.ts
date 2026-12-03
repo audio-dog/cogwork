@@ -3,6 +3,7 @@ import { assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
+import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
@@ -138,17 +139,20 @@ describe("GitHub Trigger source, Blockers have open pull requests", () => {
         null,
         openPullRequests,
       );
-      const observing = yield* source
-        .observe([filtered([stackFilterKey])])
-        .pipe(Stream.take(2), Stream.runCollect, Effect.forkChild({ startImmediately: true }));
+      const selections = yield* Ref.make<ReadonlyArray<string | undefined>>([]);
+      const observing = yield* source.observe([filtered([stackFilterKey])]).pipe(
+        Stream.filter(isConditionState),
+        Stream.runForEach(({ stackSelection }) =>
+          Ref.update(selections, (tags) => [...tags, stackSelection?._tag]),
+        ),
+        Effect.forkChild({ startImmediately: true }),
+      );
       yield* Effect.yieldNow;
       yield* TestClock.adjust("60 seconds");
-      const reports = yield* Fiber.join(observing);
+      yield* Effect.yieldNow;
+      yield* Fiber.interrupt(observing);
 
-      assert.deepStrictEqual(
-        [...reports].flatMap((report) => (isConditionState(report) ? [report.stackSelection?._tag] : [])),
-        ["Wait", "StackedOn"],
-      );
+      assert.deepStrictEqual(yield* Ref.get(selections), ["Wait", "StackedOn"]);
     }).pipe(Effect.provide(blockedBy([5]))),
   );
 
