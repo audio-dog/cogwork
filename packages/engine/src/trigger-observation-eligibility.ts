@@ -1,6 +1,5 @@
 import {
   keyOf,
-  type WaitingItem,
   type WorkflowCatalogKey,
   type WorkflowId,
   type WorkItemKey,
@@ -8,7 +7,6 @@ import {
 } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
-import * as Data from "effect/Data";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FiberMap from "effect/FiberMap";
@@ -29,12 +27,9 @@ import {
   admissionKey,
   admittedLineage,
   oldestRevisionAdmissions,
-  queuedItemOf,
-  queueEntryOf,
   revisionAdvancedParks,
   sameSubscription,
   type TriggerAdmission,
-  queuedAdmissionOrder,
 } from "./trigger-observation-admission";
 import {
   type ConditionState,
@@ -44,6 +39,7 @@ import {
 } from "./trigger-observation-condition-state";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import { failingFilterReasons, fingerprintOf } from "./trigger-observation-subscriptions";
+import { liveRejectionsOf, queueOf, readyOf, type Rejection, Verdict } from "./trigger-observation-verdict";
 import type { TriggerEvent, TriggerSource, TriggerSubscription } from "./trigger-source";
 import { Workflows } from "./workflow";
 import { operationKeyOf } from "./workflow-run-admission";
@@ -51,14 +47,6 @@ import { operationKeyOf } from "./workflow-run-admission";
 const changeToReadyDuration = Metric.timer("cogwork_trigger_observation_change_to_ready_duration", {
   description: "Time from a Condition state change or a Trigger event to its Work item becoming ready.",
 });
-
-export type Verdict = Data.TaggedEnum<{
-  Ready: { readonly admission: TriggerAdmission; readonly actedOn: boolean };
-  Waiting: { readonly admission: TriggerAdmission; readonly reason: string; readonly readAtMillis: number };
-  Done: { readonly admission: TriggerAdmission; readonly gate: CoordinationGate };
-  NotMatching: { readonly admission: TriggerAdmission };
-}>;
-export const Verdict = Data.taggedEnum<Verdict>();
 
 export interface ItemFacts {
   readonly stored: ReadonlyArray<TriggerAdmission>;
@@ -205,38 +193,6 @@ const retryAtOf = (verdicts: ReadonlyArray<Verdict>) =>
     ),
   );
 
-const readyOf = (verdicts: ReadonlyArray<Verdict>) =>
-  verdicts
-    .filter(Verdict.$is("Ready"))
-    .toSorted(queuedAdmissionOrder)
-    .map(({ admission }) => admission);
-
-const liveRejectionsOf = (current: ReadonlyMap<string, string>, live: ReadonlySet<string>) =>
-  new Map([...current].filter(([key]) => live.has(key)));
-
-const waitingItemOf = (admission: TriggerAdmission, reason: string) => {
-  const entry = queueEntryOf(admission);
-  return { ...entry, reason } satisfies WaitingItem;
-};
-
-const queueOf = (verdicts: ReadonlyArray<Verdict>, rejected: ReadonlyMap<string, string>) => {
-  const ready = readyOf(verdicts);
-  const reasonOf = (admission: TriggerAdmission) => rejected.get(admissionKey(admission));
-  const heldOf = (admission: TriggerAdmission) => {
-    const reason = reasonOf(admission);
-    return reason === undefined ? [] : [waitingItemOf(admission, reason)];
-  };
-  return {
-    queued: ready.filter((admission) => reasonOf(admission) === undefined).map(queuedItemOf),
-    waiting: [
-      ...verdicts.flatMap((verdict) =>
-        Verdict.$is("Waiting")(verdict) ? [waitingItemOf(verdict.admission, verdict.reason)] : [],
-      ),
-      ...ready.flatMap(heldOf),
-    ],
-  };
-};
-
 export const makeDecisionQueue = Effect.gen(function* () {
   const queued = yield* Ref.make<ReadonlyMap<WorkItemKey, number | null>>(new Map());
   const wake = yield* Queue.sliding<void>(1);
@@ -298,7 +254,7 @@ export const make = <E>(options: {
       storedFingerprints: new Map(),
       subscriptionsFingerprint: "",
     });
-    const rejections = yield* Ref.make<ReadonlyMap<string, string>>(new Map());
+    const rejections = yield* Ref.make<ReadonlyMap<string, Rejection>>(new Map());
     const timers = yield* FiberMap.make<WorkItemKey>();
     const deciding = Semaphore.makeUnsafe(1);
 
@@ -490,7 +446,11 @@ export const make = <E>(options: {
       ),
       queue: verdictsNow().pipe(Effect.zipWith(Ref.get(rejections), queueOf)),
       recordRejection: (admission: TriggerAdmission, reason: string) =>
-        Ref.update(rejections, (current) => new Map(current).set(admissionKey(admission), reason)),
+        Effect.flatMap(Clock.currentTimeMillis, (readAtMillis) =>
+          Ref.update(rejections, (current) =>
+            new Map(current).set(admissionKey(admission), { reason, readAtMillis }),
+          ),
+        ),
       clearRejection: (admission: TriggerAdmission) =>
         Ref.update(rejections, (current) => without(current, admissionKey(admission))),
     };

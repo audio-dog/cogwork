@@ -89,6 +89,7 @@ describe("waitingItems", () => {
       workflow: WorkflowId.make("coding"),
       operation: "implement",
       reason,
+      readAtMillis: 0,
     });
     const board = applyDaemonEvent(
       initialBoard,

@@ -127,7 +127,7 @@ describe("queue state", () => {
     plan: null,
   });
   const queued = { queued: [{ place: 2, ...entry }] };
-  const waiting = { waiting: [{ ...entry, reason: "blocked by #1050" }] };
+  const waiting = { waiting: [{ ...entry, reason: "blocked by #1050", readAtMillis: 1 }] };
 
   it.each([
     ["a live Run first", withQueue(withRun("running"), queued), [stuck], "Running"],
