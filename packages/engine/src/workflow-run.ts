@@ -41,8 +41,8 @@ import { TriggerObservationStore } from "./trigger-observation-store";
 import { Recheck } from "./trigger-source";
 import { Workflows } from "./workflow";
 import { itemWorkspaceOf } from "./workflow-action-entry";
-import { executeWorkflowActionPlan } from "./workflow-action-plan";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
+import { executeAndReadWrittenItems } from "./workflow-action-plan-written-items";
 import { admittedRunAccess } from "./workflow-run-access";
 import {
   operationKeyOf,
@@ -143,7 +143,7 @@ export const make = Effect.gen(function* () {
     const pendingClaim = resumed === null ? null : yield* claimItem(admitted, claimed, resumed.work);
     if (resumed !== null) {
       if (yield* parkCappedLineage(admitted, resumed.work.key)) return "completed" as const;
-      const completion = actionPlanCompletion(yield* executeWorkflowActionPlan(resumed.plan, admitted));
+      const completion = actionPlanCompletion(yield* executeAndReadWrittenItems(resumed.plan, admitted));
       yield* settleCompletion(admitted, claimed, resumed.work, completion);
       if (!RunCompletionRoute.$is("Replan")(completion.route)) {
         return yield* followCompletion(admitted, resumed.work, completion, resumed.plan.attempt);

@@ -9,19 +9,26 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import { GitHubClient, type GitHubClientService } from "./client";
+import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {
   firstIssueId,
   githubTrackerInstance,
   issue,
   issueReads,
+  pullClientLayer,
   registryState,
   secondIssueId,
   subscription,
+  trustedPull,
   workspaceId,
 } from "./trigger-source-fixtures";
 
 const firstIssue = WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId });
 const secondIssue = WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: secondIssueId });
+const pullRequest = WorkItemRef.cases.PullRequest.make({
+  workspace: workspaceId,
+  number: trustedPull.number,
+});
 const labelEvents: GitHubClientService["listIssueEvents"] = (_target, number) =>
   Effect.succeed([{ id: number, event: "labeled", labelName: "needs-triage", createdAtMillis: number }]);
 
@@ -97,5 +104,30 @@ describe("GitHub Trigger source after Start over", () => {
         }),
       ),
     ),
+  );
+
+  it.effect("reports a pull request's unchanged Condition state again at once when Start over reads it now", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
+      const reported = yield* Ref.make<ReadonlyArray<string>>([]);
+      const observing = yield* source
+        .observe([subscription("github.pull-request-checks-failed", "checks")])
+        .pipe(
+          Stream.runForEach(({ key }) => Ref.update(reported, (keys) => [...keys, keyOf(key)])),
+          Effect.forkChild({ startImmediately: true }),
+        );
+      yield* Effect.yieldNow;
+      if (source.startOver === undefined || source.readNow === undefined) {
+        return assert.fail("expected the source to support Start over and a read now");
+      }
+
+      yield* source.startOver(keyOf(pullRequest));
+      yield* source.readNow(pullRequest);
+      yield* TestClock.adjust("1 second");
+      yield* Fiber.interrupt(observing);
+
+      assert.deepStrictEqual(yield* Ref.get(reported), [keyOf(pullRequest), keyOf(pullRequest)]);
+    }).pipe(Effect.provide(pullClientLayer({ listPulls: () => Effect.succeed([trustedPull]) }))),
   );
 });

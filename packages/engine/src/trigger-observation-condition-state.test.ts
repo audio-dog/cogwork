@@ -256,7 +256,7 @@ layer(NodeServices.layer)((it) => {
       assert.deepStrictEqual(yield* observation.eligible, []);
 
       yield* observation.startOver(
-        keyOf(issue.key),
+        issue.key,
         coordination.startOver(issue.key).pipe(Effect.andThen(store.removeItem(keyOf(issue.key)))),
       );
       yield* read();
@@ -294,7 +294,7 @@ layer(NodeServices.layer)((it) => {
       yield* read(bothLabels);
 
       const startingOver = yield* observation
-        .startOver(keyOf(firstLabel.key), records.startOver(firstLabel.key))
+        .startOver(firstLabel.key, records.startOver(firstLabel.key))
         .pipe(Effect.forkChild({ startImmediately: true }));
       yield* observeGate.open;
       yield* Fiber.join(startingOver);

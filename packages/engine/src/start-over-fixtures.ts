@@ -141,7 +141,7 @@ const memoryHoldersLayer = Layer.unwrap(
         ...TriggerObservation.defaultValue(),
         startOver: (item, deleteRecords) =>
           deleteRecords.pipe(
-            Effect.andThen(Ref.update(startOvers, (all) => [...all, `Trigger observation ${item}`])),
+            Effect.andThen(Ref.update(startOvers, (all) => [...all, `Trigger observation ${keyOf(item)}`])),
           ),
       }),
       Layer.succeed(WorkflowRun, {

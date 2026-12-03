@@ -9,6 +9,7 @@ import {
 import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 
 import { isFailing, latestFailingCheckAtMillis } from "../ci";
@@ -19,6 +20,7 @@ import {
   catchUpSince,
   conditionEntryKeys,
   isolateProviderItemRead,
+  type ItemReport,
   liveParameter,
   type ProviderPollCheckpoint,
   parameterValue,
@@ -344,6 +346,34 @@ const pullEndRules: ReadonlyArray<{
   },
 ];
 
+const readPullReport = Effect.fn("GitHubPullRequestTriggerSource.readPullReport")(function* (
+  client: GitHubClientService,
+  registry: Effect.Effect<RegistryState>,
+  subscriptions: ReadonlyArray<TriggerSubscription>,
+  ref: WorkItemRef,
+  seenConflicts: Ref.Ref<SeenConflicts>,
+) {
+  if (!WorkItemRef.guards.PullRequest(ref)) return Option.none();
+  const workspace = (yield* registry).workspaces.find(({ config }) => config.id === ref.workspace);
+  const selected = workspaceSubscriptions(ref.workspace, subscriptions);
+  const target = workspace === undefined || selected.length === 0 ? null : sourceControlTargetFor(workspace);
+  if (workspace === undefined || target === null) return Option.none();
+  const [pull, actorLogin] = yield* Effect.all(
+    [client.getPull(target, ref.number), client.authenticatedLogin(target)],
+    { concurrency: 1 },
+  );
+  const now = yield* Clock.currentTimeMillis;
+  const isObserved = pull.state === "open" && isTrustedBy(actorLogin)(pull);
+  const observed = isObserved
+    ? yield* readPull(client, target, workspace, selected, pull, now, seenConflicts)
+    : [];
+  return Option.some<ItemReport>({
+    workspace: ref.workspace,
+    states: observed.map(({ state }) => state),
+    events: observed.flatMap(({ events }) => events),
+  });
+});
+
 const unreadable = (message: string) =>
   Effect.fail(
     new SourceFailure({ source: "github", reason: "unavailable", retryAfterMillis: null, message }),
@@ -398,10 +428,12 @@ export const githubPullRequestTriggerSourceOf = (
       },
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
-      pollingStream.observe((checkpoint) =>
-        read(client, registry, subscriptions, checkpoint, seenConflicts, reportHealth),
+      pollingStream.observe(
+        (checkpoint) => read(client, registry, subscriptions, checkpoint, seenConflicts, reportHealth),
+        (item) => readPullReport(client, registry, subscriptions, item, seenConflicts),
       ),
     readItem: (event) => readItem(client, registry, event),
     startOver: pollingStream.startOver,
+    readNow: pollingStream.readNow,
   };
 };
