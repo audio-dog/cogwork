@@ -16,7 +16,6 @@ import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Option from "effect/Option";
-import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
@@ -174,7 +173,7 @@ describe("TriggerObservation", () => {
                   claim: null,
                   attempts: [],
                   handbacks: [],
-                  parks: Predicate.isTagged(ref, "Issue")
+                  parks: WorkItemRef.guards.Issue(ref)
                     ? [{ reason: ParkReason.cases.Stuck.make({ summary: "parked" }), atMillis: 1 }]
                     : [],
                   revision: {
@@ -283,10 +282,10 @@ describe("TriggerObservation", () => {
       const admitted = yield* Fiber.join(changed);
 
       assert.deepStrictEqual(
-        admitted.map(({ event }) => (Predicate.isTagged(event.key, "Issue") ? event.key.id : "")),
+        admitted.map(({ event }) => (WorkItemRef.guards.Issue(event.key) ? event.key.id : "")),
         Array.from({ length: 60 }, (_, index) => `#${index + 1}`),
       );
-      assert.isTrue(admitted.every(({ event }) => Predicate.isTagged(event.cause, "Clock")));
+      assert.isTrue(admitted.every(({ event }) => Cause.guards.Clock(event.cause)));
       assert.strictEqual(new Set(admitted.map(({ event }) => event.revision)).size, 2);
       assert.strictEqual(new Set(admitted.map(({ lineage }) => lineage.root)).size, 60);
       assert.strictEqual(admitted[0]?.event.workContext?.body, "Parked body #1");

@@ -1,4 +1,5 @@
 import {
+  Cause,
   defaultPriority,
   keyOf,
   Lineage,
@@ -7,9 +8,9 @@ import {
   priorityRank,
   type QueuedItem,
   WorkItemId,
+  WorkItemRef,
   WorkspaceId,
 } from "@cogwork/contracts";
-import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { TriggerEvent, TriggerSubscription } from "./trigger-source";
@@ -22,11 +23,8 @@ export const TriggerAdmission = Schema.Struct({
 export type TriggerAdmission = typeof TriggerAdmission.Type;
 
 export const admittedLineage = (event: TriggerEvent): Lineage => {
-  const root = Predicate.isTagged(event.cause, "Clock")
-    ? `${keyOf(event.key)}:${event.revision}`
-    : keyOf(event.key);
-  if (!Predicate.isTagged(event.cause, "Cogwork"))
-    return { root: LineageId.make(root), parent: null, hop: 0 };
+  const root = Cause.guards.Clock(event.cause) ? `${keyOf(event.key)}:${event.revision}` : keyOf(event.key);
+  if (!Cause.guards.Cogwork(event.cause)) return { root: LineageId.make(root), parent: null, hop: 0 };
   return {
     root: event.cause.lineage.root,
     parent: LineageId.make(event.cause.origin),
@@ -106,6 +104,6 @@ export const sameSubscription = (left: TriggerAdmission, right: TriggerAdmission
   left.subscription.workflow === right.subscription.workflow &&
   left.subscription.trigger === right.subscription.trigger;
 export const checkpointOf = (admission: TriggerAdmission) =>
-  Predicate.isTagged(admission.event.key, "ScheduleInstant")
+  WorkItemRef.guards.ScheduleInstant(admission.event.key)
     ? admission.event.key.instantMillis
     : admission.event.atMillis;

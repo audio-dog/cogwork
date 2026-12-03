@@ -178,7 +178,7 @@ export const make = Effect.gen(function* () {
         (admission) =>
           admission.subscription.workflow === subscription.workflow &&
           admission.event.entry !== sweepKey &&
-          !Predicate.isTagged(admission.event.key, "Issue"),
+          !WorkItemRef.guards.Issue(admission.event.key),
       )
       .reduce(withLatestAdmission, new Map<string, TriggerAdmission>());
     return yield* Effect.forEach(

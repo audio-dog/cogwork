@@ -190,66 +190,68 @@ export const labelledIssueEvent = (id: WorkItemId, atMillis: number) =>
     parameters: labelParameters,
   }) satisfies TriggerEvent;
 
-export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWorkspaceObservation")(
-  function* (
-    options: {
-      readonly assignees?: (itemId: WorkItemId) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError>;
-      readonly observedItems?: ReadonlyArray<TrackerItem>;
-      readonly workspace?: RegisteredWorkspace;
-      readonly store?: TriggerObservationStoreService;
-      readonly document?: WorkflowDocument;
-      readonly source?: { readonly id: TriggerSourceId; readonly entries: TriggerSource["entries"] };
-      readonly sources?: ReadonlyArray<TriggerSource>;
-      readonly coordination?: CoordinationService;
-      readonly registry?: WorkspaceRegistryService;
-    } = {},
-  ) {
-    const current = yield* Ref.make(record(true, options.document ?? selectedDocument));
-    const observed = yield* Ref.make(0);
-    const sourceRevision = yield* Ref.make<string | null>(null);
-    const assigneeReads = yield* Ref.make<ReadonlyArray<WorkItemId>>([]);
-    const scripted = yield* scriptedSource(
-      options.source?.id ?? "clock",
-      options.source?.entries ?? clockEntries,
-    );
-    const memoryStore = yield* Effect.provide(
-      Effect.service(TriggerObservationStore),
-      memoryTriggerObservationStoreLayer,
-    );
-    const store = options.store ?? memoryStore;
-    const bus = yield* makeDaemonEventBus;
-    const readAssignees = options.assignees ?? (() => Effect.succeed(["owner"]));
-    const tracker = {
-      ...(yield* Effect.provide(Effect.service(IssueTracker), emptyIssueTrackerLayer)),
-      observe: () =>
-        options.observedItems === undefined
-          ? Effect.die("the assignee gate read the whole Workspace")
-          : Effect.succeed(options.observedItems),
-      assignees: (_workspace: WorkspaceIssueTrackerBinding, itemId: WorkItemId) =>
-        Ref.update(assigneeReads, (reads) => [...reads, itemId]).pipe(Effect.andThen(readAssignees(itemId))),
-    };
-    const coordination =
-      options.coordination ??
-      coordinationService(Effect.orDie(memoryStore.processed), observed, sourceRevision);
-    const observation = yield* make.pipe(
-      Effect.provide(observationServicesLayer),
-      Effect.provideService(Workflows, workflowService(current)),
-      Effect.provideService(Coordination, coordination),
-      Effect.provideService(TriggerSources, options.sources ?? [scripted.source]),
-      Effect.provideService(TriggerObservationStore, store),
-      Effect.provideService(DaemonEventBus, bus),
-      Effect.provideService(IssueTracker, tracker),
-      Effect.provideService(
-        WorkspaceRegistry,
-        options.registry ??
-          readOnlyRegistry({ workspaces: [options.workspace ?? selectedWorkspace], failures: [] }),
-      ),
-    );
-    yield* Effect.yieldNow;
-    yield* observation.refresh;
-    return { observation, scripted, assigneeReads, observed, coordination, store, current };
-  },
-);
+interface WorkspaceObservationOptions {
+  readonly assignees?: (itemId: WorkItemId) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError>;
+  readonly observedItems?: ReadonlyArray<TrackerItem>;
+  readonly workspace?: RegisteredWorkspace;
+  readonly store?: TriggerObservationStoreService;
+  readonly document?: WorkflowDocument;
+  readonly source?: { readonly id: TriggerSourceId; readonly entries: TriggerSource["entries"] };
+  readonly sources?: ReadonlyArray<TriggerSource>;
+  readonly coordination?: CoordinationService;
+  readonly registry?: WorkspaceRegistryService;
+}
+
+const workspaceObservation = Effect.fn("TriggerObservationTest.makeWorkspaceObservation")(function* (
+  options: WorkspaceObservationOptions,
+) {
+  const current = yield* Ref.make(record(true, options.document ?? selectedDocument));
+  const observed = yield* Ref.make(0);
+  const sourceRevision = yield* Ref.make<string | null>(null);
+  const assigneeReads = yield* Ref.make<ReadonlyArray<WorkItemId>>([]);
+  const scripted = yield* scriptedSource(
+    options.source?.id ?? "clock",
+    options.source?.entries ?? clockEntries,
+  );
+  const memoryStore = yield* TriggerObservationStore;
+  const store = options.store ?? memoryStore;
+  const bus = yield* makeDaemonEventBus;
+  const readAssignees = options.assignees ?? (() => Effect.succeed(["owner"]));
+  const tracker = {
+    ...(yield* IssueTracker),
+    observe: () =>
+      options.observedItems === undefined
+        ? Effect.die("the assignee gate read the whole Workspace")
+        : Effect.succeed(options.observedItems),
+    assignees: (_workspace: WorkspaceIssueTrackerBinding, itemId: WorkItemId) =>
+      Ref.update(assigneeReads, (reads) => [...reads, itemId]).pipe(Effect.andThen(readAssignees(itemId))),
+  };
+  const coordination =
+    options.coordination ??
+    coordinationService(Effect.orDie(memoryStore.processed), observed, sourceRevision);
+  const observation = yield* make.pipe(
+    Effect.provide(observationServicesLayer),
+    Effect.provideService(Workflows, workflowService(current)),
+    Effect.provideService(Coordination, coordination),
+    Effect.provideService(TriggerSources, options.sources ?? [scripted.source]),
+    Effect.provideService(TriggerObservationStore, store),
+    Effect.provideService(DaemonEventBus, bus),
+    Effect.provideService(IssueTracker, tracker),
+    Effect.provideService(
+      WorkspaceRegistry,
+      options.registry ??
+        readOnlyRegistry({ workspaces: [options.workspace ?? selectedWorkspace], failures: [] }),
+    ),
+  );
+  yield* Effect.yieldNow;
+  yield* observation.refresh;
+  return { observation, scripted, assigneeReads, observed, coordination, store, current };
+});
+
+export const makeWorkspaceObservation = (options: WorkspaceObservationOptions = {}) =>
+  workspaceObservation(options).pipe(
+    Effect.provide(Layer.merge(memoryTriggerObservationStoreLayer, emptyIssueTrackerLayer)),
+  );
 
 export const observeLineage = Effect.fn("TriggerObservationTest.observeLineage")(function* (
   cause: TriggerEvent["cause"],

@@ -1,6 +1,10 @@
-import type { WorkflowCatalogKey, WorkflowRecord } from "@cogwork/contracts";
+import {
+  type WorkflowCatalogKey,
+  type WorkflowRecord,
+  WorkflowWorkspaceSelection,
+  WorkItemRef,
+} from "@cogwork/contracts";
 import * as Option from "effect/Option";
-import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { matchesScheduledInstant } from "./clock-source";
@@ -31,10 +35,10 @@ const addressesSubscription = (
   observed: ReadonlyMap<string, string>,
 ) => {
   const sameScheduleWorkflow =
-    !Predicate.isTagged(event.key, "ScheduleInstant") || event.key.workflow === subscription.workflow;
+    !WorkItemRef.guards.ScheduleInstant(event.key) || event.key.workflow === subscription.workflow;
   const sameWorkspace = event.workspace === null || subscription.workspaces.includes(event.workspace);
   const sameSchedule =
-    !Predicate.isTagged(event.key, "ScheduleInstant") ||
+    !WorkItemRef.guards.ScheduleInstant(event.key) ||
     matchesScheduledInstant(subscription, event.key.instantMillis);
   const sameTarget =
     event.target === undefined ||
@@ -66,7 +70,7 @@ export const matchTriggerEvent = (subscriptions: ReadonlyArray<TriggerSubscripti
   const matched = addressedSubscriptions(subscriptions, event).filter((subscription) =>
     passesTriggerFilters(subscription, event),
   );
-  return Predicate.isTagged(event.key, "ScheduleInstant") ? matched.slice(0, 1) : matched;
+  return WorkItemRef.guards.ScheduleInstant(event.key) ? matched.slice(0, 1) : matched;
 };
 
 const recordSubscriptions = (
@@ -76,7 +80,7 @@ const recordSubscriptions = (
 ) => {
   const document = record.publishedCopy;
   if (!record.enabled || document === null) return [];
-  const workspaces = Predicate.isTagged(document.workspaces, "Listed")
+  const workspaces = WorkflowWorkspaceSelection.guards.Listed(document.workspaces)
     ? document.workspaces.workspaces
     : everyWorkspace;
   return document.triggers.map(
