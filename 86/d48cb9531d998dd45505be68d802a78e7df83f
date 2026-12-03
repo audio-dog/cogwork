@@ -1,0 +1,33 @@
+docs/research/tanstack-ai-capability-inventory-tools-and-mcp.md
+  s_4e12693449dd7f::t_2969f34f6c605f 1-111
+  s_4e12693449dd7f::t_9dd5c204f535ec 112
+docs/research/tanstack-ai-capability-inventory-storage-and-sandbox.md
+  s_4e12693449dd7f::t_7f059f28a4d6b6 1-79
+docs/research/tanstack-ai-capability-inventory-coding-agent-adapters.md
+  s_4e12693449dd7f::t_895ba4c3ceae35 1-94
+docs/research/tanstack-ai-capability-inventory-ai-harness.md
+  s_4e12693449dd7f::t_a7b1557378a944 1-102
+docs/research/tanstack-ai-capability-inventory.md
+  s_4e12693449dd7f::t_f3f3a1c3e4d9c5 1-156
+  s_4e12693449dd7f::t_2cbb426a4258c7 157-158
+docs/research/tanstack-ai-capability-inventory-chat-and-ui.md
+  s_4e12693449dd7f::t_077fd50681af63 1-73
+docs/research/tanstack-ai-capability-inventory-middleware-and-context.md
+  s_4e12693449dd7f::t_bca661d807167a 1-86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "86d48cb9531d998dd45505be68d802a78e7df83f",
+  "prompts": {},
+  "sessions": {
+    "s_4e12693449dd7f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b83cbefe-e490-4205-acaa-1044c554cf8f",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
