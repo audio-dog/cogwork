@@ -1,0 +1,16 @@
+packages/engine/src/registry-loading.ts
+  h_46518a29d4dd91 106-107,112-120
+packages/engine/src/resource-references.test.ts
+  h_46518a29d4dd91 24-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b8ed46c04bbed4d79b3ad1a1ed9f931a421be57b",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
