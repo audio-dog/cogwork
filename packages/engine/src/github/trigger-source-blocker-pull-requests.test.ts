@@ -212,7 +212,7 @@ describe("GitHub Trigger source, Blockers have open pull requests", () => {
 
   it.effect.each([
     {
-      case: "passes",
+      case: "passes, from the blocker ids and a new pull request read",
       filters: [stackFilterKey],
       openPullRequests: [pullRequest(20, 5, null)],
       read: {
@@ -225,7 +225,7 @@ describe("GitHub Trigger source, Blockers have open pull requests", () => {
       },
     },
     {
-      case: "waits",
+      case: "waits, from the blocker ids and a new pull request read",
       filters: [stackFilterKey],
       openPullRequests: [],
       read: {
@@ -245,37 +245,35 @@ describe("GitHub Trigger source, Blockers have open pull requests", () => {
       openPullRequests: [pullRequest(20, 5, null)],
       read: { verdict: undefined, stackSelection: undefined },
     },
-  ])(
-    "$case at the read of one item, from the blocker ids and a new pull request read",
-    ({ filters, openPullRequests, read }) =>
-      Effect.gen(function* () {
-        const source = githubTrackerInstance(
-          yield* GitHubClient,
-          Effect.succeed({ ...registryState }),
-          null,
-          () => Effect.succeed(openPullRequests),
-        );
-        const trigger = filtered(filters);
-        const event = {
-          key: { _tag: "Issue" as const, workspace: workspaceId, id: firstIssueId },
-          revision: "label:needs-triage:1500",
-          cause: { _tag: "Unknown" as const },
-          atMillis: 1,
-          entry: trigger.entry,
-          workspace: workspaceId,
-        };
-        const result = yield* source.readItem?.(event, trigger) ?? Effect.die("missing readItem");
+  ])("$case at the read of one item", ({ filters, openPullRequests, read }) =>
+    Effect.gen(function* () {
+      const source = githubTrackerInstance(
+        yield* GitHubClient,
+        Effect.succeed({ ...registryState }),
+        null,
+        () => Effect.succeed(openPullRequests),
+      );
+      const trigger = filtered(filters);
+      const event = {
+        key: { _tag: "Issue" as const, workspace: workspaceId, id: firstIssueId },
+        revision: "label:needs-triage:1500",
+        cause: { _tag: "Unknown" as const },
+        atMillis: 1,
+        entry: trigger.entry,
+        workspace: workspaceId,
+      };
+      const result = yield* source.readItem?.(event, trigger) ?? Effect.die("missing readItem");
 
-        assert.deepStrictEqual(
-          ItemRead.$match(result, {
-            Ended: ({ reason }) => ({ reason }),
-            Current: ({ filters: verdicts, stackSelection }) => ({
-              verdict: verdicts.find(({ filter }) => filter === stackFilterKey),
-              stackSelection,
-            }),
+      assert.deepStrictEqual(
+        ItemRead.$match(result, {
+          Ended: ({ reason }) => ({ reason }),
+          Current: ({ filters: verdicts, stackSelection }) => ({
+            verdict: verdicts.find(({ filter }) => filter === stackFilterKey),
+            stackSelection,
           }),
-          read,
-        );
-      }).pipe(Effect.provide(blockedBy(local(5)))),
+        }),
+        read,
+      );
+    }).pipe(Effect.provide(blockedBy(local(5)))),
   );
 });

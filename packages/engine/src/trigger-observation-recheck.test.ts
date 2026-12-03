@@ -131,23 +131,21 @@ describe("TriggerObservation recheck", () => {
   it.effect.each([
     {
       case: "gives the read's Work context to an item that passes its Trigger's filters",
-      stackSelection: {},
+      stackSelection: undefined,
       matches: Recheck.Matches({ workContext, stackedOn: undefined }),
     },
     {
       case: "gives no stackedOn to an item that the read starts from the base branch",
-      stackSelection: { stackSelection: StackSelection.cases.BaseBranch.make({ branch: "main" }) },
+      stackSelection: StackSelection.cases.BaseBranch.make({ branch: "main" }),
       matches: Recheck.Matches({ workContext, stackedOn: undefined }),
     },
     {
       case: "gives the stackedOn of the read's selection to an item that the read stacks",
-      stackSelection: {
-        stackSelection: StackSelection.cases.StackedOn.make({
-          pullRequest: 21,
-          headBranch: "6-work",
-          stack: 3,
-        }),
-      },
+      stackSelection: StackSelection.cases.StackedOn.make({
+        pullRequest: 21,
+        headBranch: "6-work",
+        stack: 3,
+      }),
       matches: Recheck.Matches({
         workContext,
         stackedOn: StackedOn.make({ pullRequest: 21, headBranch: BranchName.make("6-work"), stack: 3 }),
@@ -160,7 +158,7 @@ describe("TriggerObservation recheck", () => {
           ItemRead.Current({
             filters: [{ filter: notBlocked, holds: true, reason: null }],
             workContext,
-            ...stackSelection,
+            stackSelection,
           }),
         );
 

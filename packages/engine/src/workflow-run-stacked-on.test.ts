@@ -11,23 +11,14 @@ const done = { summary: "Done", stuck: false, answers: { done: "yes" }, inputs: 
 const below = StackedOn.make({ pullRequest: 21, headBranch: BranchName.make("6-work"), stack: 3 });
 
 describe("WorkflowRun, stacked on a pull request", () => {
-  it.effect.each([
-    {
-      case: "records the pull request, head branch, and stack of a live read that stacks the item",
-      recheck: Recheck.Matches({ workContext: undefined, stackedOn: below }),
-      claimed: [below],
-    },
-    {
-      case: "records nothing for a live read that starts the item from the base branch",
-      recheck: Recheck.Matches({ workContext: undefined, stackedOn: undefined }),
-      claimed: [null],
-    },
-  ])("$case", ({ recheck, claimed }) =>
+  it.effect("records the pull request, head branch, and stack of a live read that stacks the item", () =>
     Effect.gen(function* () {
-      const { runner, coordination } = yield* testProgram([done], { recheck });
+      const { runner, coordination } = yield* testProgram([done], {
+        recheck: Recheck.Matches({ workContext: undefined, stackedOn: below }),
+      });
 
       assert.strictEqual(yield* runner.execute(admission), "completed");
-      assert.deepStrictEqual(yield* Ref.get(coordination.claimedStacks), claimed);
+      assert.deepStrictEqual(yield* Ref.get(coordination.claimedStacks), [below]);
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 });

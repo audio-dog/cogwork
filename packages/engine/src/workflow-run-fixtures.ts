@@ -71,7 +71,7 @@ const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<Trigg
     const handbacks = yield* Ref.make<ReadonlyArray<HandbackRecord>>([]);
     const observed = yield* Ref.make("1000");
     const claims = yield* Ref.make(0);
-    const claimedStacks = yield* Ref.make<ReadonlyArray<StackedOn | null>>([]);
+    const claimedStacks = yield* Ref.make<ReadonlyArray<StackedOn | undefined>>([]);
     const activeClaim = yield* Ref.make<Claim | null>(null);
     const read = (_ref?: WorkItemRef) =>
       Effect.all(
@@ -114,7 +114,7 @@ const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<Trigg
         fold,
         read,
         stackedOnIn: () => Effect.die("unused"),
-        claim: (_ref, { stackedOn = null, ...input }) =>
+        claim: (_ref, { stackedOn, ...input }) =>
           Ref.update(claims, (current) => current + 1).pipe(
             Effect.andThen(Ref.update(claimedStacks, (current) => [...current, stackedOn])),
             Effect.map(() => Claim.make({ ...input, by: "cogwork", claimedAtMillis: 1 })),
