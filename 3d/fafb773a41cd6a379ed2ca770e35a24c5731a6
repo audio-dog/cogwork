@@ -1,0 +1,29 @@
+packages/engine/src/github/provider.test.ts
+  s_eeef570a4a1bb1::t_5d4308da7971a2 192-197,199-204
+packages/engine/src/linear/trigger-source.test.ts
+  s_65ad7c7e000a45::t_cc42be8203273e 20,389,393-413,429,438-440,442-443,445-456
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3dfafb773a41cd6a379ed2ca770e35a24c5731a6",
+  "prompts": {},
+  "sessions": {
+    "s_65ad7c7e000a45": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6fd8f439-291f-41ff-b20b-665d2b4a5ecb",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_eeef570a4a1bb1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "83527b59-31ad-4a20-8341-1bb6c10bed6f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
