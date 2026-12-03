@@ -11,7 +11,6 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
-import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
@@ -138,7 +137,7 @@ describe("WorkflowRun", () => {
       );
       yield* observationStore.putAll([granolaAdmission]);
 
-      assert.isTrue(Result.isFailure(yield* Effect.result(runner.execute(granolaAdmission))));
+      assert.strictEqual(yield* runner.execute(granolaAdmission), "waiting");
       assert.deepStrictEqual(yield* observationStore.admissions, [granolaAdmission]);
       assert.strictEqual(yield* runner.execute(granolaAdmission), "completed");
       assert.lengthOf(yield* observationStore.admissions, 2);

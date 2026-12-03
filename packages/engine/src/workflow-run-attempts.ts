@@ -321,13 +321,24 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
           planRefusal[error.reason].status,
         );
 
+  const waitWithoutClaim = <E>(admission: TriggerAdmission, cause: Cause.Cause<E>) =>
+    Effect.logWarning(
+      "Workflow Run failed while it held no Claim; the item waits for the next try",
+      cause,
+    ).pipe(
+      Effect.andThen(
+        triggerObservation.recordRejection(admission, `The last try failed: ${unexpectedFailureText(cause)}`),
+      ),
+      Effect.as("waiting" as const),
+    );
+
   const recoverClaimed = Effect.fn("WorkflowRun.recoverClaimed")(function* <E>(
     admission: TriggerAdmission,
     claimed: Ref.Ref<ClaimState>,
     cause: Cause.Cause<E>,
   ) {
     return yield* ClaimState.$match(yield* Ref.get(claimed), {
-      Idle: () => Effect.failCause(cause),
+      Idle: () => waitWithoutClaim(admission, cause),
       Claimed: (work) => failAttempt(admission, claimed, work, unexpectedFailureText(cause)),
       Attempted: ({ status }) =>
         settleClaimed(claimed, status).pipe(Effect.andThen(() => Effect.failCause(cause))),

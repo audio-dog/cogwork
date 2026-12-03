@@ -4,7 +4,6 @@ import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Ref from "effect/Ref";
-import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
@@ -175,16 +174,16 @@ describe("WorkflowRun", () => {
         },
       );
 
-      const result = yield* Effect.result(runner.execute(admission));
+      const outcome = yield* runner.execute(admission);
 
       const runs = yield* (yield* RunLedger).listRuns(10);
-      assert.isTrue(Result.isFailure(result));
       assert.deepStrictEqual(
         {
+          outcome,
           statuses: runs.map(({ status }) => status),
           attempts: (yield* Ref.get(coordination.attempts)).map(({ outcome }) => outcome),
         },
-        { statuses: ["failed"], attempts: ["failed"] },
+        { outcome: "waiting", statuses: ["failed"], attempts: ["failed"] },
       );
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
