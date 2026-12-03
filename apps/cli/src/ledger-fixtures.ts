@@ -27,7 +27,7 @@ export class TestStorePath extends Context.Service<TestStorePath, string>()(
 ) {}
 
 interface LedgerLogProbeService {
-  readonly capture: (entry: unknown) => void;
+  readonly capture: (log: Logger.Options<unknown>) => void;
   readonly entries: Effect.Effect<ReadonlyArray<unknown>>;
 }
 
@@ -37,14 +37,12 @@ export class LedgerLogProbe extends Context.Service<LedgerLogProbe, LedgerLogPro
   static readonly layer = Layer.sync(LedgerLogProbe, () => {
     const entries = MutableRef.make<ReadonlyArray<unknown>>([]);
     return {
-      capture: (entry) => MutableRef.update(entries, (current) => [...current, entry]),
+      capture: ({ message }) => MutableRef.update(entries, (current) => [...current, message]),
       entries: Effect.sync(() => MutableRef.get(entries)),
     };
   });
   static readonly captureLayer = Logger.layer([
-    Effect.map(LedgerLogProbe, (probe) =>
-      Logger.make<unknown, void>(({ message }) => probe.capture(message)),
-    ),
+    Effect.map(LedgerLogProbe, (probe) => Logger.make<unknown, void>(probe.capture)),
   ]).pipe(Layer.provideMerge(LedgerLogProbe.layer));
 }
 
