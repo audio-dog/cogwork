@@ -1,5 +1,7 @@
 import { ResourceReference, type RunPlanWorkContextProse } from "@cogwork/contracts";
 
+import { magicPatternsReferencesOf } from "./resource-references-magic-patterns";
+
 const linkPattern = /https?:\/\/[^\s<>()[\]{}|"'`]+/gi;
 const trailingPunctuation = /(?<![.,;:!?*_~])[.,;:!?*_~]+$/;
 const notionIdPattern = /([0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
@@ -7,12 +9,8 @@ const notionHosts = new Set(["notion.so", "www.notion.so", "notion.com", "www.no
 
 const isNotionHost = (host: string) => notionHosts.has(host) || host.endsWith(".notion.site");
 
-const isNotionLink = (url: URL) =>
-  url.protocol === "https:" &&
-  url.username === "" &&
-  url.password === "" &&
-  url.port === "" &&
-  isNotionHost(url.hostname);
+const isPlainHttps = (url: URL) =>
+  url.protocol === "https:" && url.username === "" && url.password === "" && url.port === "";
 
 const notionIdOf = (text: string) => notionIdPattern.exec(text)?.[1]?.replaceAll("-", "").toLowerCase();
 
@@ -22,9 +20,8 @@ const pathIdOf = (url: URL) =>
     .flatMap((segment) => notionIdOf(segment) ?? [])
     .at(-1);
 
-const notionReferenceOf = (link: string) => {
-  const url = URL.parse(link);
-  if (url === null || !isNotionLink(url)) return [];
+const notionReferencesOf = (url: URL) => {
+  if (!isNotionHost(url.hostname)) return [];
   const id = notionIdOf(url.searchParams.get("p") ?? "") ?? pathIdOf(url);
   if (id === undefined) return [];
   const anchor = notionIdOf(url.hash.slice(1));
@@ -38,7 +35,13 @@ const linksIn = (text: string) =>
     link.replace(trailingPunctuation, "").replaceAll("&amp;", "&"),
   );
 
-const keyOf = ({ id, anchor }: ResourceReference) => `${id}#${anchor ?? ""}`;
+const referencesOf = (link: string) => {
+  const url = URL.parse(link);
+  if (url === null || !isPlainHttps(url)) return [];
+  return [...notionReferencesOf(url), ...magicPatternsReferencesOf(url)];
+};
+
+const keyOf = ({ system, id, anchor }: ResourceReference) => `${system}:${id}#${anchor ?? ""}`;
 
 const firstByKey = (byKey: Map<string, ResourceReference>, reference: ResourceReference) =>
   byKey.has(keyOf(reference)) ? byKey : byKey.set(keyOf(reference), reference);
@@ -46,7 +49,7 @@ const firstByKey = (byKey: Map<string, ResourceReference>, reference: ResourceRe
 export const resourceReferencesOf = (prose: RunPlanWorkContextProse) => [
   ...[prose.body, ...prose.comments.map(({ body }) => body)]
     .flatMap(linksIn)
-    .flatMap(notionReferenceOf)
+    .flatMap(referencesOf)
     .reduce(firstByKey, new Map<string, ResourceReference>())
     .values(),
 ];

@@ -48,7 +48,7 @@ const hostedPlugins: ReadonlyArray<{
   {
     system: "magic-patterns",
     endpoint: "https://mcp.magicpatterns.com/mcp",
-    reads: [],
+    reads: ["magic-patterns"],
     read: [
       "legacy_list_design_systems",
       "legacy_get_editor_id_from_url",
