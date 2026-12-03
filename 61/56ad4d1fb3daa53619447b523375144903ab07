@@ -1,0 +1,29 @@
+packages/engine/src/trigger-observation-verdict.ts
+  s_0d8aee99d0edfc::t_d8da08594532da 35-38
+packages/engine/src/trigger-observation-waiting.test.ts
+  s_b692df6fbe473b::t_d1a70ac60e2923 18,28,30,32-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6156ad4d1fb3daa53619447b523375144903ab07",
+  "prompts": {},
+  "sessions": {
+    "s_0d8aee99d0edfc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a28a001033a240385",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b692df6fbe473b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a8b234a06e9b57ea7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
