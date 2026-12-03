@@ -1,4 +1,10 @@
-import { type ContributionSettingRow, type PluginContribution, WorkspaceId } from "@cogwork/contracts";
+import {
+  type ContributionSettingRow,
+  type PluginContribution,
+  PluginContributionLoad,
+  PrivateWorkspaceOverlayScope,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 
 import { pluginMcpServers } from "./run-plan-mcp";
@@ -15,20 +21,21 @@ const linearServer = (load: PluginContribution["load"]): PluginContribution => (
   load,
 });
 
-const secretWithoutConnection = linearServer({
-  _tag: "Loaded",
-  mcpServer: {
-    endpoint: "https://mcp.linear.app/mcp",
-    secretEnv: "LINEAR_API_KEY",
-    tools: { read: ["list_issues"], write: [] },
-    reads: [],
-    credentialAvailable: true,
-  },
-});
+const secretWithoutConnection = linearServer(
+  PluginContributionLoad.cases.Loaded.make({
+    mcpServer: {
+      endpoint: "https://mcp.linear.app/mcp",
+      secretEnv: "LINEAR_API_KEY",
+      tools: { read: ["list_issues"], write: [] },
+      reads: [],
+      credentialAvailable: true,
+    },
+  }),
+);
 
 const switchedOff: ContributionSettingRow = {
   contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
-  scope: { _tag: "PrivateWorkspaceOverlay", workspace },
+  scope: PrivateWorkspaceOverlayScope.make({ workspace }),
   enabled: false,
 };
 
@@ -51,7 +58,9 @@ describe("pluginMcpServers", () => {
     },
     {
       name: "keeps out a server whose file did not load, with the load reason",
-      contribution: linearServer({ _tag: "Failed", reason: "Missing key at tools" }),
+      contribution: linearServer(
+        PluginContributionLoad.cases.Failed.make({ reason: "Missing key at tools" }),
+      ),
       settings: [],
       expected: { servers: [], dropped: ["Missing key at tools"] },
     },

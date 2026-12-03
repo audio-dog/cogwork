@@ -1,8 +1,11 @@
 import { RunPlan, RunPlanMcpServer } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import { getSandbox, getWorkspaceProjection } from "@tanstack/ai-sandbox";
+import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
 import * as Struct from "effect/Struct";
@@ -45,11 +48,7 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
           const readBearer = (name: string) => {
             const authorization = servers.find((server) => server.name === name)?.config.headers
               ?.Authorization;
-            if (
-              typeof authorization !== "object" ||
-              authorization === null ||
-              !("__bearerRef" in authorization)
-            ) {
+            if (!Predicate.hasProperty(authorization, "__bearerRef")) {
               return Promise.reject(new Error(`authenticated MCP server ${name} has no bearer SecretRef`));
             }
             return sandbox.process
@@ -119,19 +118,25 @@ describe("external Harness runtime MCP", { timeout: 30_000 }, () => {
           concurrency: 1,
         });
         yield* Effect.acquireUseRelease(
-          Effect.sync(() => {
-            const original = Object.fromEntries(
-              bearerNames.map((environmentName) => [
-                environmentName,
-                Reflect.get(process.env, environmentName),
-              ]),
-            );
-            Object.assign(
-              process.env,
-              Object.fromEntries(bearerNames.map((environmentName) => [environmentName, "host-bearer"])),
-            );
-            return original;
-          }),
+          Effect.forEach(
+            bearerNames,
+            (environmentName) =>
+              Config.option(Config.String(environmentName)).pipe(
+                Effect.map((value) => [environmentName, Option.getOrUndefined(value)] as const),
+              ),
+            { concurrency: 1 },
+          ).pipe(
+            Effect.orDie,
+            Effect.map((entries) => Object.fromEntries(entries)),
+            Effect.tap(() =>
+              Effect.sync(() =>
+                Object.assign(
+                  process.env,
+                  Object.fromEntries(bearerNames.map((environmentName) => [environmentName, "host-bearer"])),
+                ),
+              ),
+            ),
+          ),
           () => Effect.forEach(["first", "rotated"], runWith, { concurrency: 1, discard: true }),
           (original) =>
             Effect.sync(() =>

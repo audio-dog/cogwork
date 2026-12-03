@@ -5,6 +5,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
 import * as Stream from "effect/Stream";
+import * as Struct from "effect/Struct";
 
 import {
   cancelRun,
@@ -84,12 +85,7 @@ export const handlersLayer = DaemonRpcs.toLayer({
       workspaces: registry.workspaces.map((workspace) =>
         workspaceInfoOf(workspace, readyToMerge.get(workspace.config.id)),
       ),
-      failures: registry.failures.map(({ id, displayName, source, message }) => ({
-        ...(id === undefined ? {} : { id }),
-        ...(displayName === undefined ? {} : { displayName }),
-        source,
-        message,
-      })),
+      failures: registry.failures.map(Struct.pick(["id", "displayName", "source", "message"])),
     };
   }),
   GetMetrics: Effect.fn("Daemon.GetMetrics")(function* () {

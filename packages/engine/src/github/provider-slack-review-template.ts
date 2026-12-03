@@ -1,4 +1,9 @@
-import { WorkflowCatalogKey, WorkflowNodeId, WorkflowTemplate } from "@cogwork/contracts";
+import {
+  WorkflowCatalogKey,
+  WorkflowNodeId,
+  WorkflowTemplate,
+  WorkflowWorkspaceSelection,
+} from "@cogwork/contracts";
 
 const nodeId = (id: string) => WorkflowNodeId.make(id);
 const catalogKey = (key: string) => WorkflowCatalogKey.make(key);
@@ -9,7 +14,7 @@ export const slackReviewTemplate = WorkflowTemplate.make({
   description: "Review a GitHub pull request when someone asks in Slack.",
   document: {
     name: "Slack → Review",
-    workspaces: { _tag: "Every" },
+    workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
     triggers: [
       {
         id: nodeId("slack-mention"),

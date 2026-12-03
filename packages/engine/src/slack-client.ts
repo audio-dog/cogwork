@@ -3,6 +3,7 @@ import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import { flow } from "effect/Function";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
@@ -199,6 +200,8 @@ const SlackEnvelope = Schema.Struct({
 
 type RawMessageValue = typeof RawMessage.Type;
 
+const decodeWriteKey = Schema.decodeUnknownOption(Schema.String);
+
 const normalizeMessage = (message: RawMessageValue, channel: string): SlackMessage => ({
   channel: message.channel_id ?? message.channel?.id ?? channel,
   ts: message.ts,
@@ -209,10 +212,7 @@ const normalizeMessage = (message: RawMessageValue, channel: string): SlackMessa
   metadata: message.metadata
     ? {
         eventType: message.metadata.event_type,
-        writeKey:
-          typeof message.metadata.event_payload.write_key === "string"
-            ? message.metadata.event_payload.write_key
-            : null,
+        writeKey: Option.getOrNull(decodeWriteKey(message.metadata.event_payload.write_key)),
       }
     : null,
   reactions: (message.reactions ?? []).map((reaction) => ({
@@ -238,12 +238,14 @@ const authSlackErrors = new Set([
   "token_revoked",
 ]);
 
-const decodeSlack =
-  <S extends Schema.Top>(schema: S) =>
-  (input: unknown) =>
-    Schema.decodeUnknownEffect(schema)(input).pipe(
-      Effect.mapError(() => sourceFailure("decode", "Slack returned an unexpected response")),
-    );
+const decodeSlack = <S extends Schema.Top>(schema: S) =>
+  flow(
+    Schema.decodeUnknownEffect(schema),
+    Effect.mapError(() => sourceFailure("decode", "Slack returned an unexpected response")),
+  );
+
+const withCursor = (params: Readonly<Record<string, string>>, cursor: string) =>
+  cursor ? { ...params, cursor } : params;
 
 function callSlack(
   client: HttpClient.HttpClient,
@@ -260,20 +262,21 @@ function callSlack(
     const response = yield* client
       .execute(request)
       .pipe(Effect.mapError((error) => sourceFailure("unavailable", error.message)));
-    const statusFailures = {
-      401: () => sourceFailure("auth", "Slack rejected the Connection token"),
-      403: () => sourceFailure("auth", "Slack rejected the Connection token"),
-      429: () =>
-        sourceFailure(
-          "rate-limited",
-          "Slack rate limited the request",
-          retryAfterMillis(response.headers["retry-after"]),
-        ),
-    } satisfies Readonly<Record<number, () => SourceFailure>>;
+    const statusFailures = new Map([
+      [401, () => sourceFailure("auth", "Slack rejected the Connection token")],
+      [403, () => sourceFailure("auth", "Slack rejected the Connection token")],
+      [
+        429,
+        () =>
+          sourceFailure(
+            "rate-limited",
+            "Slack rate limited the request",
+            retryAfterMillis(response.headers["retry-after"]),
+          ),
+      ],
+    ]);
     if (response.status !== 200) {
-      const statusFailure = (statusFailures as Readonly<Record<number, () => SourceFailure>>)[
-        response.status
-      ];
+      const statusFailure = statusFailures.get(response.status);
       return yield* (
         statusFailure?.() ?? sourceFailure("unavailable", `Slack request failed (${response.status})`)
       );
@@ -284,18 +287,21 @@ function callSlack(
     const envelope = yield* decodeSlack(SlackEnvelope)(body);
     if (envelope.ok) return body;
     const error = envelope.error ?? "unknown";
-    const apiFailures = {
-      ratelimited: () =>
-        sourceFailure(
-          "rate-limited",
-          "Slack rate limited the request",
-          retryAfterMillis(response.headers["retry-after"]),
-        ),
-    } satisfies Readonly<Record<string, () => SourceFailure>>;
+    const apiFailures = new Map([
+      [
+        "ratelimited",
+        () =>
+          sourceFailure(
+            "rate-limited",
+            "Slack rate limited the request",
+            retryAfterMillis(response.headers["retry-after"]),
+          ),
+      ],
+    ]);
     const authFailure = authSlackErrors.has(error)
       ? sourceFailure("auth", `Slack API error: ${error}`)
       : sourceFailure("unavailable", `Slack API error: ${error}`);
-    const apiFailure = (apiFailures as Readonly<Record<string, () => SourceFailure>>)[error];
+    const apiFailure = apiFailures.get(error);
     return yield* apiFailure?.() ?? authFailure;
   }).pipe(
     Effect.timeoutOrElse({
@@ -308,18 +314,19 @@ function callSlack(
 
 export const makeHttpClient = (client: HttpClient.HttpClient): SlackClientService => {
   const writeLookupPageLimit = 10;
-  const cursorPages = <A>(
+  const historyPages = (
     session: SlackSession,
     method: string,
-    params: Readonly<Record<string, string>>,
-    decode: (input: unknown) => Effect.Effect<A, SourceFailure>,
-    pageOf: (value: A) => readonly [ReadonlyArray<SlackMessage>, string],
+    params: Readonly<Record<string, string>> & { readonly channel: string },
   ) =>
     Stream.paginate("", (cursor) =>
-      callSlack(client, session, method, cursor ? { ...params, cursor } : params).pipe(
-        Effect.flatMap(decode),
-        Effect.map(pageOf),
-        Effect.map(([messages, next]) => [messages, next ? Option.some(next) : Option.none()] as const),
+      callSlack(client, session, method, withCursor(params, cursor)).pipe(
+        Effect.flatMap(decodeSlack(HistoryResponse)),
+        Effect.map((response) => {
+          const next = response.response_metadata?.next_cursor ?? "";
+          const messages = response.messages.map((message) => normalizeMessage(message, params.channel));
+          return [messages, next ? Option.some(next) : Option.none()] as const;
+        }),
       ),
     ).pipe(Stream.runCollect);
 
@@ -328,14 +335,10 @@ export const makeHttpClient = (client: HttpClient.HttpClient): SlackClientServic
     lookup: SlackWriteLookup,
   ) {
     const method = lookup.threadTs ? "conversations.replies" : "conversations.history";
-    const params = {
-      channel: lookup.channel,
-      include_all_metadata: "true",
-      limit: "200",
-      ...(lookup.threadTs ? { ts: lookup.threadTs } : {}),
-    };
+    const channelParams = { channel: lookup.channel, include_all_metadata: "true", limit: "200" };
+    const params = lookup.threadTs ? { ...channelParams, ts: lookup.threadTs } : channelParams;
     const pages = yield* Stream.paginate({ cursor: "", page: 0 }, ({ cursor, page }) =>
-      callSlack(client, session, method, cursor ? { ...params, cursor } : params).pipe(
+      callSlack(client, session, method, withCursor(params, cursor)).pipe(
         Effect.flatMap(decodeSlack(HistoryResponse)),
         Effect.map((response) => {
           const messages = response.messages.map((message) => normalizeMessage(message, lookup.channel));
@@ -407,21 +410,12 @@ export const makeHttpClient = (client: HttpClient.HttpClient): SlackClientServic
       },
     ),
     history: Effect.fn("SlackClient.history")((session, channel, oldestMillis) =>
-      cursorPages(
-        session,
-        "conversations.history",
-        {
-          channel,
-          oldest: (oldestMillis / 1_000).toFixed(3),
-          include_all_metadata: "true",
-          limit: "200",
-        },
-        decodeSlack(HistoryResponse),
-        (response) => [
-          response.messages.map((message) => normalizeMessage(message, channel)),
-          response.response_metadata?.next_cursor ?? "",
-        ],
-      ),
+      historyPages(session, "conversations.history", {
+        channel,
+        oldest: (oldestMillis / 1_000).toFixed(3),
+        include_all_metadata: "true",
+        limit: "200",
+      }),
     ),
     reactions: Effect.fn("SlackClient.reactions")((session, oldestMillis) =>
       callSlack(client, session, "reactions.list", {
@@ -441,26 +435,25 @@ export const makeHttpClient = (client: HttpClient.HttpClient): SlackClientServic
       ),
     ),
     replies: Effect.fn("SlackClient.replies")((session, channel, threadTs) =>
-      cursorPages(
-        session,
-        "conversations.replies",
-        { channel, ts: threadTs, include_all_metadata: "true", limit: "200" },
-        decodeSlack(HistoryResponse),
-        (response) => [
-          response.messages.map((message) => normalizeMessage(message, channel)),
-          response.response_metadata?.next_cursor ?? "",
-        ],
-      ),
+      historyPages(session, "conversations.replies", {
+        channel,
+        ts: threadTs,
+        include_all_metadata: "true",
+        limit: "200",
+      }),
     ),
     findWrite,
     channels: Effect.fn("SlackClient.channels")((session) =>
       Stream.paginate("", (cursor) =>
-        callSlack(client, session, "conversations.list", {
-          types: "public_channel,private_channel",
-          exclude_archived: "true",
-          limit: "200",
-          ...(cursor ? { cursor } : {}),
-        }).pipe(
+        callSlack(
+          client,
+          session,
+          "conversations.list",
+          withCursor(
+            { types: "public_channel,private_channel", exclude_archived: "true", limit: "200" },
+            cursor,
+          ),
+        ).pipe(
           Effect.flatMap(decodeSlack(ChannelsResponse)),
           Effect.map((response) => {
             const next = response.response_metadata?.next_cursor ?? "";

@@ -5,6 +5,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
+import type * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
 import { vi } from "vitest";
 
@@ -46,7 +47,7 @@ const withHttpClient =
       Layer.merge(clientLayer.pipe(Layer.provide(Layer.succeed(HttpClient.HttpClient, client))), configLayer),
     );
 
-const delayedJsonClient = (bodyOf: (request: HttpClientRequest.HttpClientRequest) => unknown) => {
+const delayedJsonClient = (bodyOf: (request: HttpClientRequest.HttpClientRequest) => Schema.Json) => {
   const requests = vi.fn<
     (request: HttpClientRequest.HttpClientRequest) => HttpClientResponse.HttpClientResponse
   >((request) => HttpClientResponse.fromWeb(request, jsonResponse(bodyOf(request))));

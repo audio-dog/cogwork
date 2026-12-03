@@ -48,11 +48,6 @@ export const without = <K, A>(entries: ReadonlyMap<K, A>, key: K) =>
 const heldEvent = (current: HeldConditions, event: TriggerEvent) =>
   current.items.get(keyOf(event.key))?.get(conditionIdentity(event));
 
-const withEvent = (items: HeldConditions["items"], event: TriggerEvent) => {
-  const item = keyOf(event.key);
-  return new Map(items).set(item, new Map(items.get(item)).set(conditionIdentity(event), event));
-};
-
 const withoutEvent = (items: HeldConditions["items"], event: TriggerEvent) => {
   const item = keyOf(event.key);
   const remaining = without(items.get(item) ?? new Map<string, TriggerEvent>(), conditionIdentity(event));
@@ -91,17 +86,6 @@ const settleDecision = (current: HeldConditions, { event, addressed, unprocessed
   return { items, settled: new Map(current.settled).set(conditionIdentity(event), event.revision) };
 };
 
-const replacedConditions = (current: HeldConditions, event: TriggerEvent) => {
-  const identity = conditionIdentity(event);
-  const isUnchanged =
-    current.settled.get(identity) === event.revision || Equal.equals(heldEvent(current, event), event);
-  if (isUnchanged) return [false, current] as const;
-  return [
-    true,
-    { items: withEvent(current.items, event), settled: without(current.settled, identity) },
-  ] as const;
-};
-
 const reportedConditions = (
   current: HeldConditions,
   item: WorkItemKey,
@@ -122,9 +106,6 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
   Effect.gen(function* () {
     const held = yield* Ref.make<HeldConditions>({ items: new Map(), settled: new Map() });
 
-    const signalWhen = (event: TriggerEvent) => (isChanged: boolean) =>
-      isChanged ? changed(keyOf(event.key)) : Effect.void;
-
     const holdsRevision = (event: TriggerEvent) =>
       Effect.map(
         Ref.get(held),
@@ -133,20 +114,6 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
           current.settled.get(conditionIdentity(event)) === event.revision,
       );
 
-    const replace = (event: TriggerEvent) =>
-      Ref.modify(held, (current) => replacedConditions(current, event)).pipe(
-        Effect.flatMap(signalWhen(event)),
-      );
-
-    const forget = (event: TriggerEvent) =>
-      Ref.modify(held, (current) => [
-        heldEvent(current, event) !== undefined,
-        {
-          items: withoutEvent(current.items, event),
-          settled: without(current.settled, conditionIdentity(event)),
-        },
-      ]).pipe(Effect.flatMap(signalWhen(event)));
-
     const report = (item: WorkItemKey, events: ReadonlyArray<TriggerEvent>) =>
       Ref.modify(held, (current) => reportedConditions(current, item, events)).pipe(
         Effect.flatMap((isChanged) => (isChanged ? changed(item) : Effect.void)),
@@ -154,8 +121,6 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
 
     return {
       holdsRevision,
-      replace,
-      forget,
       report,
       heldOf: (item: WorkItemKey) =>
         Effect.map(Ref.get(held), ({ items }) => [...(items.get(item)?.values() ?? [])]),

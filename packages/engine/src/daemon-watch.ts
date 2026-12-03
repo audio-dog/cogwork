@@ -1,7 +1,8 @@
 import {
   agUiIsTerminal,
   type ConnectionOverview,
-  type DaemonEvent,
+  DaemonEvent,
+  type PluginOverview,
   type RunActivity,
   type RunId,
   RunWatchItem,
@@ -12,7 +13,7 @@ import * as Stream from "effect/Stream";
 
 import { ConnectionStore } from "./connection";
 import { ControlStore, type ControlStoreService } from "./control-store";
-import { DaemonEventBus, runActivityStream } from "./daemon-event-bus";
+import { DaemonEventBus, DaemonEventInput, runActivityStream } from "./daemon-event-bus";
 import { controlStoreWithDiagnostics, DaemonEventPublisher, readyToMergeEvents } from "./event-publisher";
 import { HarnessReadinessCache } from "./harness-readiness";
 import { PluginManager } from "./plugin";
@@ -24,18 +25,12 @@ import { RunRecorder } from "./run-recorder";
 import { Scheduler } from "./scheduler";
 import { Workflows } from "./workflow";
 
-const watchedActivity = (activity: RunActivity) => ({ _tag: "RunActivity", activity }) satisfies RunWatchItem;
+const watchedActivity = (activity: RunActivity) => RunWatchItem.cases.RunActivity.make({ activity });
 
-const historyEnd = { _tag: "HistoryEnd" } satisfies RunWatchItem;
+const historyEnd = RunWatchItem.cases.HistoryEnd.make({});
 
 const endsRun = (item: RunWatchItem) =>
   RunWatchItem.guards.RunActivity(item) && agUiIsTerminal(item.activity.event);
-
-type ControlStoreSeedEvent = Omit<
-  Extract<DaemonEvent, { readonly _tag: "ControlStoreChanged" }>,
-  "emittedAtMillis"
->;
-type PluginSeedEvent = Omit<Extract<DaemonEvent, { readonly _tag: "PluginsChanged" }>, "emittedAtMillis">;
 
 const controlStoreSeedEvents = Effect.fn("Daemon.controlStoreSeedEvents")(function* (
   store: ControlStoreService,
@@ -51,24 +46,19 @@ const controlStoreSeedEvents = Effect.fn("Daemon.controlStoreSeedEvents")(functi
         Effect.logError("Control store seed failed", { error }).pipe(Effect.map(() => [])),
       onSuccess: (controlStore) =>
         Effect.succeed([
-          {
-            _tag: "ControlStoreChanged",
+          DaemonEventInput.ControlStoreChanged({
             controlStore: controlStoreWithDiagnostics(controlStore, registry),
-          } satisfies ControlStoreSeedEvent,
+          }),
         ]),
     }),
   );
 });
 
 const connectionSeedEvent = (connections: ConnectionOverview) =>
-  ({
-    _tag: "ConnectionsChanged",
-    connections,
-    danglingWorkspaces: [],
-  }) satisfies Omit<Extract<DaemonEvent, { readonly _tag: "ConnectionsChanged" }>, "emittedAtMillis">;
+  DaemonEventInput.ConnectionsChanged({ connections, danglingWorkspaces: [] });
 
-const pluginSeedEvent = (plugins: PluginSeedEvent["plugins"]) =>
-  ({ _tag: "PluginsChanged", plugins, notices: [] }) satisfies PluginSeedEvent;
+const pluginSeedEvent = (plugins: PluginOverview) =>
+  DaemonEventInput.PluginsChanged({ plugins, notices: [] });
 
 export const watchActivity = Effect.fn("Daemon.watchActivity")(function* (id: RunId | undefined) {
   const bus = yield* DaemonEventBus;
@@ -109,16 +99,15 @@ const seedEvents = Effect.fn("Daemon.seedEvents")(function* () {
   const registry = yield* (yield* WorkspaceRegistry).state;
   const publisher = yield* DaemonEventPublisher;
   const readyToMerge = yield* publisher.readyToMerge;
-  const queueEvent = { _tag: "QueueChanged", queue: yield* publisher.queue } as const;
-  const workspaces = workspaceStatesOf(registry, readyToMerge).map(
-    (workspace) => ({ _tag: "WorkspaceChanged", workspace }) as const,
+  const queueEvent = DaemonEventInput.QueueChanged({ queue: yield* publisher.queue });
+  const workspaces = workspaceStatesOf(registry, readyToMerge).map((workspace) =>
+    DaemonEventInput.WorkspaceChanged({ workspace }),
   );
   const items = readyToMergeEvents(readyToMerge);
-  const runs = running.map((run) => ({ _tag: "RunChanged", run }) as const);
-  const scheduling = {
-    _tag: "SchedulerChanged",
+  const runs = running.map((run) => DaemonEventInput.RunChanged({ run }));
+  const scheduling = DaemonEventInput.SchedulerChanged({
     scheduler: schedulerStatsOf(registry, config, stats),
-  } as const;
+  });
   const controlStoreEvents = yield* controlStoreSeedEvents(controlStore, registry);
   const pluginEvents = yield* plugins.overview.pipe(
     Effect.matchEffect({
@@ -132,17 +121,16 @@ const seedEvents = Effect.fn("Daemon.seedEvents")(function* () {
       onSuccess: (overview) => [connectionSeedEvent(overview)],
     }),
   );
-  const harnessEvent = {
-    _tag: "HarnessesChanged" as const,
+  const harnessEvent = DaemonEventInput.HarnessesChanged({
     readiness: yield* harnesses.readiness(
       controlStore.health === "available" ? controlStore.seed.harnessSettings : [],
     ),
-  };
+  });
   const workflowEvents = yield* workflows.list.pipe(
     Effect.matchEffect({
       onFailure: (error) => Effect.logError("Workflow seed failed", { error }).pipe(Effect.map(() => [])),
       onSuccess: ({ workflows }) =>
-        Effect.succeed(workflows.map((workflow) => ({ _tag: "WorkflowChanged", workflow }) as const)),
+        Effect.succeed(workflows.map((workflow) => DaemonEventInput.WorkflowChanged({ workflow }))),
     }),
   );
   return [
@@ -166,7 +154,10 @@ export const watchEvents = Effect.fn("Daemon.watchEvents")(function* () {
   const seed = yield* seedEvents();
   const emittedAtMillis = yield* Clock.currentTimeMillis;
   return Stream.concat(
-    Stream.concat(Stream.fromIterable(seed), Stream.make({ _tag: "SeedEnd", emittedAtMillis })),
+    Stream.concat(
+      Stream.fromIterable(seed),
+      Stream.make(DaemonEvent.cases.SeedEnd.make({ emittedAtMillis })),
+    ),
     Stream.fromSubscription(subscription),
   );
 });

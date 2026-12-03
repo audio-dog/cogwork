@@ -3,11 +3,13 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as PlatformError from "effect/PlatformError";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
@@ -25,6 +27,11 @@ import {
   registration,
   registryLayerAt,
 } from "./workspace-registry-fixtures";
+
+type SystemErrorReason = Data.TaggedEnum<{
+  PermissionDenied: Omit<ConstructorParameters<typeof PlatformError.SystemError>[0], "_tag">;
+}>;
+const SystemErrorReason = Data.taggedEnum<SystemErrorReason>();
 
 layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
   it.effect("mints distinct identities for duplicate display names and reloads from the Control store", () =>
@@ -75,9 +82,9 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
         }),
       );
       if (
-        firstChange._tag === "Failed" ||
-        secondChange._tag === "Failed" ||
-        invalidChange._tag === "Failed"
+        Predicate.isTagged(firstChange, "Failed") ||
+        Predicate.isTagged(secondChange, "Failed") ||
+        Predicate.isTagged(invalidChange, "Failed")
       ) {
         return assert.fail("expected valid workspace registrations");
       }
@@ -172,7 +179,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
           concurrency: 2,
         }),
       );
-      if (registered._tag === "Failed") return assert.fail("expected registration to succeed");
+      if (Predicate.isTagged(registered, "Failed")) return assert.fail("expected registration to succeed");
       const workspace = registered.workspace.config.id;
       const privateTree = path.join(root, "workspaces", workspace);
       yield* fs.makeDirectory(privateTree, { recursive: true });
@@ -210,7 +217,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
         concurrency: 4,
       });
       const updated = yield* management.update(workspace, renamedUpdate);
-      if (updated._tag === "Failed") return assert.fail("expected update to succeed");
+      if (Predicate.isTagged(updated, "Failed")) return assert.fail("expected update to succeed");
       assert.strictEqual(updated.workspace.config.id, workspace);
       assert.strictEqual(updated.workspace.config.checkoutPath, firstCheckout);
       assert.strictEqual(updated.workspace.config.displayName, "renamed workspace");
@@ -240,7 +247,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       assert.deepStrictEqual(overlaysAfterUpdate, [{ workspace }, { workspace: "other-workspace" }]);
 
       const rebound = yield* management.rebind(workspace, secondCheckout);
-      if (rebound._tag === "Failed") return assert.fail("expected re-bind to succeed");
+      if (Predicate.isTagged(rebound, "Failed")) return assert.fail("expected re-bind to succeed");
       assert.strictEqual(rebound.workspace.config.id, workspace);
       assert.strictEqual(rebound.workspace.config.checkoutPath, secondCheckout);
       assert.strictEqual(rebound.workspace.repository, "acme/repo");
@@ -284,7 +291,8 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const registeredAgain = yield* management.register(
         githubRegistration("moving workspace", secondCheckout),
       );
-      if (registeredAgain._tag === "Failed") return assert.fail("expected re-registration to succeed");
+      if (Predicate.isTagged(registeredAgain, "Failed"))
+        return assert.fail("expected re-registration to succeed");
       assert.notStrictEqual(registeredAgain.workspace.config.id, workspace);
     }),
   );
@@ -297,11 +305,9 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const storePath = path.join(root, "control.db");
       const checkoutPath = yield* makeCheckout(root, "rollback");
       const privateRoot = path.join(root, "workspaces");
-      const failure = PlatformError.systemError({
-        _tag: "PermissionDenied",
-        module: "FileSystem",
-        method: "remove",
-      });
+      const failure = PlatformError.systemError(
+        SystemErrorReason.PermissionDenied({ module: "FileSystem", method: "remove" }),
+      );
       const failingFileSystem = FileSystem.FileSystem.of({
         ...fs,
         remove: (file, options) =>
@@ -315,7 +321,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const management = Context.get(registryContext, WorkspaceManagement);
       const liveRegistry = Context.get(registryContext, WorkspaceRegistry);
       const registered = yield* management.register(githubRegistration("rollback", checkoutPath));
-      if (registered._tag === "Failed") return assert.fail("expected registration to succeed");
+      if (Predicate.isTagged(registered, "Failed")) return assert.fail("expected registration to succeed");
       const workspace = registered.workspace.config.id;
       const privateTree = path.join(privateRoot, workspace);
       yield* fs.makeDirectory(privateTree, { recursive: true });

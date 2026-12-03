@@ -62,16 +62,18 @@ export const resolvedWorkContext = Effect.fn("SlackSource.workContext")(function
       "",
       `${authorOf(selected)}: ${resolvedText(selected)}`,
     ].join("\n"),
-    comments: thread
-      .filter((message) => message.ts !== selected.ts)
-      .map((message) =>
-        RunPlanWorkContextComment.make({
-          author: authorOf(message),
-          authorAssociation: null,
-          body: resolvedText(message),
-          createdAtMillis: timestampMillis(message.ts),
-        }),
-      ),
+    comments: thread.flatMap((message) =>
+      message.ts === selected.ts
+        ? []
+        : [
+            RunPlanWorkContextComment.make({
+              author: authorOf(message),
+              authorAssociation: null,
+              body: resolvedText(message),
+              createdAtMillis: timestampMillis(message.ts),
+            }),
+          ],
+    ),
   });
 });
 

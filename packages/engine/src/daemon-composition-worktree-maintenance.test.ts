@@ -1,4 +1,4 @@
-import { connectionIdOf, DaemonRpcs } from "@cogwork/contracts";
+import { ConnectionSource, connectionIdOf, DaemonRpcs, WorkspaceState } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as RpcClient from "effect/rpc/RpcClient";
@@ -19,7 +19,9 @@ describe("daemon composition", () => {
       const fixture = yield* Fixture;
       const rpc = yield* RpcClient.make(DaemonRpcs);
       reconcileWorktrees.mockClear();
-      yield* rpc.EstablishConnection({ establishment: { system: "github", source: { _tag: "Stored" } } });
+      yield* rpc.EstablishConnection({
+        establishment: { system: "github", source: ConnectionSource.cases.Stored.make({}) },
+      });
       const connectionId = connectionIdOf("github", "owner");
       const registration = yield* rpc.RegisterWorkspace({
         registration: {
@@ -31,7 +33,8 @@ describe("daemon composition", () => {
           linearHistory: false,
         },
       });
-      if (registration._tag !== "Registered") return assert.fail("Workspace registration failed");
+      if (!WorkspaceState.guards.Registered(registration))
+        return assert.fail("Workspace registration failed");
       const pullListReads = () =>
         fixture.fetchStub.mock.calls.filter(([input, init]) => {
           const request = new Request(input, init);

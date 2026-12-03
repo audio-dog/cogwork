@@ -146,7 +146,7 @@ export const subagentProjection = (
           systemPrompts: [subagent.prompt],
           tools: [...child.tools],
           middleware: [...child.middleware],
-          ...(child.agentLoopStrategy === undefined ? {} : { agentLoopStrategy: child.agentLoopStrategy }),
+          agentLoopStrategy: child.agentLoopStrategy,
           debug: false,
           stream: true,
         }),

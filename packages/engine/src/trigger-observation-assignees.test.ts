@@ -19,13 +19,17 @@ import { vi } from "vitest";
 import { GitHubClient } from "./github/client";
 import { jsonResponse, withFetchClient } from "./github/client-fixtures";
 import { issueReadsOf } from "./github/host";
-import { githubPullRequestTriggerSourceOf } from "./github/pull-request-trigger-source";
+import {
+  githubPullRequestEntries,
+  githubPullRequestTriggerSourceOf,
+} from "./github/pull-request-trigger-source";
 import { pullClientLayer } from "./github/trigger-source-fixtures";
 import { IssueTrackerError, type TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";
 import { item, label, newCommentKey, tracker } from "./tracker-trigger-source-fixtures";
 import {
+  conditionStateOf,
   issueHasLabelKey,
   makeWorkspaceObservation,
   selectedDocument,
@@ -37,6 +41,7 @@ import {
   triggerId,
   ungatedWorkspace,
 } from "./trigger-observation-fixtures";
+import { Recheck } from "./trigger-source";
 
 const workspaceTrackedBy = (issueTracker: IssueTrackerConfig): RegisteredWorkspace => ({
   ...selectedWorkspace,
@@ -387,6 +392,47 @@ describe("TriggerObservation", () => {
           [revision],
         );
         assert.deepStrictEqual(yield* Ref.get(assigneeReads), []);
+      }).pipe(Effect.scoped),
+  );
+  it.effect(
+    "holds a held pull request at the claim check once its linked issue loses its allowlisted assignee",
+    () =>
+      Effect.gen(function* () {
+        const checksFailedKey = WorkflowCatalogKey.make("github.pull-request-checks-failed");
+        const linkedAssignees = yield* Ref.make<ReadonlyArray<string>>(["owner"]);
+        const document = yield* Schema.decodeEffect(WorkflowDocument)({
+          ...selectedDocument,
+          triggers: [
+            { id: triggerId, entry: checksFailedKey, parameters: [], start: subscription.operation },
+          ],
+        });
+        const { observation, scripted } = yield* makeWorkspaceObservation({
+          document,
+          source: { id: "github", entries: githubPullRequestEntries },
+          observedItems: [],
+          assignees: () => Ref.get(linkedAssignees),
+        });
+        yield* scripted.emit({
+          ...conditionStateOf({
+            ...selectedEvent,
+            key: { _tag: "PullRequest", workspace: selectedWorkspaceId, number: 10 },
+            entry: checksFailedKey,
+            revision: "checks:head-sha:test:failure",
+          }),
+          pullRequest: { author: "teammate", headRef: "feature", closingIssueNumbers: [7] },
+        });
+        yield* TestClock.adjust("1 second");
+        const [held] = yield* observation.eligible;
+        if (held === undefined) return assert.fail("the owned pull request is not eligible");
+        const whileOwned = yield* observation.recheck(held);
+
+        yield* Ref.set(linkedAssignees, ["teammate"]);
+        yield* TestClock.adjust("61 seconds");
+
+        assert.deepStrictEqual(
+          [whileOwned, yield* observation.recheck(held)],
+          [Recheck.Matches(), Recheck.Waiting({ reason: "no allowlisted assignee owns it now" })],
+        );
       }).pipe(Effect.scoped),
   );
 });

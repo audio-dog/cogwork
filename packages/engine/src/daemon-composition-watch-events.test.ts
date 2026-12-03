@@ -6,6 +6,7 @@ import {
   type RunRecord,
   WorkflowActionPlan,
   WorkItemId,
+  WorkItemRef,
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
@@ -21,11 +22,10 @@ import { harnessName, testLayer } from "./daemon-composition-fixtures";
 import * as RunLedger from "./run-ledger";
 import { RunRecorder } from "./run-recorder";
 
-const issue = {
-  _tag: "Issue",
+const issue = WorkItemRef.cases.Issue.make({
   workspace: WorkspaceId.make("github"),
   id: WorkItemId.make("#1"),
-} as const;
+});
 
 const run = {
   id: RunId.make("action-plan"),

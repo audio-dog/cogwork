@@ -4,6 +4,7 @@ import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
+import type * as Schema from "effect/Schema";
 
 import type { Credential, CredentialAccount, CredentialStoreService } from "../credential-store";
 import { defaultTrackerCooldown, IssueTrackerError } from "../issue-tracker";
@@ -51,9 +52,9 @@ export const verifyCredential = Effect.fn("linear.verifyCredential")(function* (
   ).pipe(Effect.mapError((failure) => failure.error));
 });
 
-export const makeTransport = Effect.fn("linear.client.makeTransport")(function* (
-  credentials: CredentialStoreService,
-) {
+export type GraphQlVariables = Readonly<Record<string, Schema.Json>>;
+
+export const make = Effect.fn("linear.client.makeTransport")(function* (credentials: CredentialStoreService) {
   const resumeAt = yield* Ref.make(new Map<string, number>());
 
   const holdOff = Effect.fn("linear.holdOff")(function* (ref: LinearAccountRef, nowMillis: number) {
@@ -154,11 +155,11 @@ export const makeTransport = Effect.fn("linear.client.makeTransport")(function* 
   const rawData = Effect.fn("linear.rawRequest")(function* (
     ref: LinearAccountRef,
     document: string,
-    variables: Record<string, unknown>,
+    variables: GraphQlVariables,
   ) {
     const response = yield* call(ref, (sdk) =>
       sdk.client
-        .rawRequest<unknown, Record<string, unknown>>(document, variables)
+        .rawRequest<Schema.Json, GraphQlVariables>(document, variables)
         .catch((cause) => Promise.reject(parseLinearError(cause))),
     );
     if (response.data === undefined) {
@@ -170,4 +171,4 @@ export const makeTransport = Effect.fn("linear.client.makeTransport")(function* 
   return { credentialFor, callWithCredential, call, callOnce, rawData };
 });
 
-export type LinearTransport = Effect.Success<ReturnType<typeof makeTransport>>;
+export type LinearTransport = Effect.Success<ReturnType<typeof make>>;

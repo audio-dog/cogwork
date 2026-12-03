@@ -10,12 +10,14 @@ import { TestClock } from "effect/testing";
 import type { CoordinationService } from "./coordination";
 import { trackerTriggerEntries } from "./tracker-trigger-source";
 import {
+  conditionStateOf,
   coordinationService,
   issueHasLabelKey,
   labelParameters,
   makeWorkspaceObservation,
   notBlockedKey,
   notBlockedLabelDocument,
+  notBlockedVerdict,
   record,
   selectedDocument,
   selectedEvent,
@@ -48,10 +50,15 @@ const observeFilteredTrigger = Effect.fn("TriggerObservationTest.observeFiltered
     atMillis: 1_500,
     parameters: labelParameters,
   };
-  yield* scripted.emit({ ...first, passes: [notBlockedKey] });
+  const isCondition = entry === issueHasLabelKey;
+  const reportOf = (revision: string, passes: ReadonlyArray<WorkflowCatalogKey>) =>
+    isCondition
+      ? conditionStateOf({ ...first, revision }, notBlockedVerdict(passes.includes(notBlockedKey)))
+      : { ...first, revision, passes };
+  yield* scripted.emit(reportOf(first.revision, [notBlockedKey]));
   yield* Fiber.join(admitted);
   const redeliver = (revision: string, passes: ReadonlyArray<WorkflowCatalogKey>) =>
-    scripted.emit({ ...first, revision, passes }).pipe(Effect.andThen(TestClock.adjust("1 second")));
+    scripted.emit(reportOf(revision, passes)).pipe(Effect.andThen(TestClock.adjust("1 second")));
   return { observation, first, redeliver, current, document };
 });
 
@@ -155,12 +162,12 @@ describe("TriggerObservation filters", () => {
         atMillis: 1_500,
         parameters: labelParameters,
       };
-      yield* scripted.emit(issue);
+      yield* scripted.emit(conditionStateOf(issue));
       const [processed] = yield* Fiber.join(admitted);
       if (processed === undefined) return assert.fail("expected an admission");
       yield* store.complete(processed, "acted");
 
-      yield* scripted.emit(issue).pipe(Effect.andThen(TestClock.adjust("1 second")));
+      yield* scripted.emit(conditionStateOf(issue)).pipe(Effect.andThen(TestClock.adjust("1 second")));
 
       assert.deepStrictEqual(yield* observation.eligible, []);
     }).pipe(Effect.scoped),

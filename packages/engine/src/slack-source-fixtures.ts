@@ -1,5 +1,6 @@
 import {
   Connection,
+  ConnectionReadiness,
   connectionIdOf,
   WorkflowCatalogKey,
   WorkflowId,
@@ -31,7 +32,9 @@ export const session: SlackSession = {
 
 export const connectionStore: ConnectionStoreService = {
   overview: Effect.succeed({
-    connections: [{ system: "slack", connection: slackConnection, readiness: { _tag: "Ready" } }],
+    connections: [
+      { system: "slack", connection: slackConnection, readiness: ConnectionReadiness.cases.Ready.make({}) },
+    ],
   }),
   find: () => Effect.succeed(slackConnection),
   findSystem: () => Effect.succeed(slackConnection),
@@ -41,7 +44,7 @@ export const connectionStore: ConnectionStoreService = {
       token: session.token,
       identity: { organization: session.team, actorUserId: session.user },
     } satisfies Credential),
-  readiness: () => Effect.succeed({ _tag: "Ready" }),
+  readiness: () => Effect.succeed(ConnectionReadiness.cases.Ready.make({})),
   requireReady: () => Effect.void,
   requireSystemReady: () => Effect.void,
   establish: () => Effect.die("unused"),

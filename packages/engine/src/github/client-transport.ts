@@ -27,13 +27,14 @@ const baseHeaders = {
   "User-Agent": "cogwork",
 };
 
-const decodeGitHubError = Schema.decodeUnknownOption(Schema.Struct({ message: Schema.String }));
+const GitHubErrorBody = Schema.Struct({ message: Schema.String });
+const decodeGitHubError = Schema.decodeUnknownOption(GitHubErrorBody);
 
 export const unavailable = (message: string, writeMayHaveCommitted?: boolean) =>
   new IssueTrackerError({
     reason: "unavailable",
     message,
-    ...(writeMayHaveCommitted === undefined ? {} : { writeMayHaveCommitted }),
+    writeMayHaveCommitted,
   });
 export const toUnavailable = (error: { readonly message: string }) => unavailable(error.message);
 
@@ -62,9 +63,7 @@ const rateLimitResumeAt = (headers: Headers.Headers, nowMillis: number) => {
 
 const isTransientStatus = (status: number) => status === 408 || status === 425 || status >= 500;
 
-const classifyGitHubError = (body: unknown) => {
-  const error = Option.getOrNull(decodeGitHubError(body));
-  if (!error) return "unknown";
+const classifyGitHubError = (error: typeof GitHubErrorBody.Type) => {
   const message = error.message.toLowerCase();
   if (message.includes("secondary rate limit")) return "rate-limited";
   if (message.includes("resource not accessible")) return "permission";
@@ -83,7 +82,10 @@ const classifyForbiddenResponse = Effect.fn("github.classifyForbiddenResponse")(
     Effect.timeoutOption(transientAttemptDeadline),
     Effect.catchTag("HttpClientError", () => Effect.succeedNone),
   );
-  return Option.match(body, { onNone: () => "unknown", onSome: classifyGitHubError });
+  return Option.match(Option.flatMap(body, decodeGitHubError), {
+    onNone: () => "unknown",
+    onSome: classifyGitHubError,
+  });
 });
 
 class GitHubAttemptError extends Data.TaggedError("GitHubAttemptError")<{
@@ -126,11 +128,11 @@ export const withPaginationDeadline = <A, R>(operation: Effect.Effect<A, IssueTr
 
 interface EtagEntry {
   readonly etag: string;
-  readonly body: unknown;
+  readonly body: Schema.Json;
   readonly nextLink: string | null;
 }
 
-const responseWithEtag = (body: unknown, etag: string | undefined, nextLink: string | null) => ({
+const responseWithEtag = (body: Schema.Json, etag: string | undefined, nextLink: string | null) => ({
   body,
   etag,
   nextLink,
@@ -158,9 +160,7 @@ export const githubConnectionAccount = (connectionId: ConnectionId, tokenEnv: st
   };
 };
 
-export const makeTransport = Effect.fn("github.client.makeTransport")(function* (
-  client: HttpClient.HttpClient,
-) {
+export const make = Effect.fn("github.client.makeTransport")(function* (client: HttpClient.HttpClient) {
   const credentialStore = Option.getOrNull(yield* Effect.serviceOption(CredentialStore));
   const etags = yield* Ref.make(new Map<string, EtagEntry>());
   const resumeAtRef = yield* Ref.make<number | null>(null);
@@ -180,7 +180,7 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
       client.execute(
         HttpClientRequest.setHeaders(HttpClientRequest.bearerToken(request, token), {
           ...baseHeaders,
-          ...(request.headers.accept ? { accept: request.headers.accept } : {}),
+          Accept: request.headers.accept || baseHeaders.Accept,
         }),
       ),
     );
@@ -329,11 +329,10 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
     if (!link) return null;
     const candidateUrl = /^<([^>]+)>/.exec(link.trim())?.[1];
     const url = candidateUrl && URL.canParse(candidateUrl) ? new URL(candidateUrl) : null;
-    const page = url?.searchParams.get("page");
+    const page = url?.searchParams.get("page") ?? "";
     const validLink =
       url?.origin === "https://api.github.com" &&
       (url.pathname === expectedPath || canonicalPath.test(url.pathname)) &&
-      typeof page === "string" &&
       /^[1-9]\d*$/.test(page);
     if (!validLink) return yield* unavailable(`GitHub ${label} pagination returned an invalid next link`);
     return page;
@@ -342,7 +341,7 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
   const sendJson = Effect.fn("github.sendJson")(function* (
     repo: GitHubRepoRef,
     request: HttpClientRequest.HttpClientRequest,
-    body: unknown,
+    body: Schema.Json,
   ) {
     const withBody = yield* Effect.mapError(HttpClientRequest.bodyJson(request, body), toUnavailable);
     yield* withTransientRetry(send(repo, withBody, acceptResponse));
@@ -351,7 +350,7 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
   const sendAcceptedJsonOnce = Effect.fn("github.sendAcceptedJsonOnce")(function* (
     repo: GitHubRepoRef,
     request: HttpClientRequest.HttpClientRequest,
-    body: unknown,
+    body: Schema.Json,
   ) {
     const withBody = yield* Effect.mapError(HttpClientRequest.bodyJson(request, body), (error) =>
       unavailable(error.message, false),
@@ -369,7 +368,7 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
   const sendAcceptedOnce = Effect.fn("github.sendAcceptedOnce")(function* (
     repo: GitHubRepoRef,
     request: HttpClientRequest.HttpClientRequest,
-    body: unknown,
+    body: Schema.Json,
   ) {
     const withBody = yield* Effect.mapError(HttpClientRequest.bodyJson(request, body), (error) =>
       unavailable(error.message, false),
@@ -380,7 +379,7 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
   const graphql = Effect.fn("github.graphql")(function* (
     repo: GitHubRepoRef,
     query: string,
-    variables: Record<string, unknown>,
+    variables: Schema.JsonObject,
   ) {
     const request = HttpClientRequest.post("https://api.github.com/graphql");
     const withBody = yield* Effect.mapError(
@@ -409,4 +408,4 @@ export const makeTransport = Effect.fn("github.client.makeTransport")(function* 
   };
 });
 
-export type GitHubTransport = Effect.Success<ReturnType<typeof makeTransport>>;
+export type GitHubTransport = Effect.Success<ReturnType<typeof make>>;
