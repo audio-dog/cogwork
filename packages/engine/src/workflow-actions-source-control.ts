@@ -109,7 +109,7 @@ const newPullRequestTarget = Effect.fn("WorkflowActionPlan.newPullRequestTarget"
   );
 });
 
-const currentPullRequestTarget = Effect.fn("WorkflowActionPlan.currentPullRequestTarget")(function* (
+export const currentPullRequestTarget = Effect.fn("WorkflowActionPlan.currentPullRequestTarget")(function* (
   context: TargetContext,
 ) {
   const frozen = yield* sourceControlTarget(context);
@@ -366,7 +366,7 @@ const reviewEventParameter = {
   values: ["approve", "comment", "request-changes"],
 } satisfies WorkflowCatalogEntry["parameters"][number];
 
-const sourceControlActionRow = (
+export const sourceControlActionRow = (
   id: string,
   name: string,
   permissionProfile: WorkflowCatalogEntry["permissionProfile"],
@@ -392,7 +392,7 @@ const sourceControlActionRow = (
 
 type SourceControlActionRow = ReturnType<typeof sourceControlActionRow>;
 
-const sourceControlEntry = (
+export const sourceControlEntry = (
   row: SourceControlActionRow,
   target: TargetProducer,
   execute: ActionExecutor,
