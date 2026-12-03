@@ -402,5 +402,6 @@ export const githubPullRequestTriggerSourceOf = (
         read(client, registry, subscriptions, checkpoint, seenConflicts, reportHealth),
       ),
     readItem: (event) => readItem(client, registry, event),
+    startOver: pollingStream.startOver,
   };
 };

@@ -343,10 +343,14 @@ describe("WorkflowRun", () => {
   it.effect("declines a retryable launch failure before any Harness event without a failed attempt", () =>
     Effect.gen(function* () {
       const retryableBeforeWork = yield* executeRepeatedly({ preflight: launchPreflight(true) }, 4);
-      const statuses = (yield* (yield* RunLedger).listRuns(10)).map(({ status }) => status);
+      const runs = yield* (yield* RunLedger).listRuns(10);
 
       assert.deepStrictEqual(
-        { retryableBeforeWork, statuses },
+        {
+          retryableBeforeWork,
+          statuses: runs.map(({ status }) => status),
+          usages: runs.map(({ usage }) => usage),
+        },
         {
           retryableBeforeWork: {
             outcomes: ["waiting", "waiting", "waiting", "waiting"],
@@ -354,6 +358,7 @@ describe("WorkflowRun", () => {
             parks: [],
           },
           statuses: ["declined", "declined", "declined", "declined"],
+          usages: Array.from({ length: 4 }, () => ({ totalTokens: 0 })),
         },
       );
     }).pipe(Effect.provide(requirements), Effect.scoped),

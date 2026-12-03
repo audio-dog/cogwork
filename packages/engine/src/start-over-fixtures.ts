@@ -16,6 +16,7 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as SqlClient from "effect/sql/SqlClient";
 
+import { layer as coordinationLayer } from "./coordination-control-store";
 import * as DaemonEventBus from "./daemon-event-bus";
 import { IssueTracker, type IssueTrackerError } from "./issue-tracker";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
@@ -24,8 +25,11 @@ import { RunLedger } from "./run-ledger";
 import { layerMemory as runLedgerLayer, record } from "./run-ledger-fixtures";
 import { emptyService, SourceControlProvider } from "./source-control";
 import { temporaryControlStoreLayer } from "./testing/temporary-control-store";
+import { TriggerObservation } from "./trigger-observation";
+import { controlStoreTriggerObservationStoreLayer } from "./trigger-observation-store";
 import { controlStoreLayer as actionPlanStoreLayer } from "./workflow-action-plan-store";
 import { memoryLayer as artifactStoreLayer } from "./workflow-artifact-store";
+import { WorkflowRun } from "./workflow-run";
 import { decodeBranchName, recordedManagerLayer, workspaceWith, worktreePath } from "./worktree-fixtures";
 
 export const workspace = WorkspaceId.make("workspace");
@@ -124,13 +128,39 @@ const issueTrackerLayer = (deleteFailure: IssueTrackerError | null) =>
     ),
   ).pipe(Layer.provideMerge(ParkNoticeDeletes.layer));
 
+export class MemoryStartOvers extends Context.Service<MemoryStartOvers, Ref.Ref<ReadonlyArray<string>>>()(
+  "@cogwork/engine/start-over-fixtures/MemoryStartOvers",
+) {
+  static readonly layer = Layer.effect(MemoryStartOvers, Ref.make<ReadonlyArray<string>>([]));
+}
+
+const memoryHoldersLayer = Layer.unwrap(
+  Effect.map(MemoryStartOvers, (startOvers) =>
+    Layer.merge(
+      Layer.succeed(TriggerObservation, {
+        ...TriggerObservation.defaultValue(),
+        startOver: (item, deleteRecords) =>
+          deleteRecords.pipe(
+            Effect.andThen(Ref.update(startOvers, (all) => [...all, `Trigger observation ${item}`])),
+          ),
+      }),
+      Layer.succeed(WorkflowRun, {
+        ...WorkflowRun.defaultValue(),
+        startOver: (item) => Ref.update(startOvers, (all) => [...all, `Workflow runner ${item}`]),
+      }),
+    ),
+  ),
+);
+
 export const layerWith = (
   git: Parameters<typeof recordedManagerLayer>[0],
   closeFailure: IssueTrackerError | null = null,
   parkNoticeFailure: IssueTrackerError | null = null,
 ) =>
   Layer.mergeAll(
-    actionPlanStoreLayer.pipe(Layer.provideMerge(temporaryControlStoreLayer)),
+    Layer.mergeAll(actionPlanStoreLayer, coordinationLayer, controlStoreTriggerObservationStoreLayer).pipe(
+      Layer.provideMerge(temporaryControlStoreLayer),
+    ),
     runLedgerLayer,
     RunControl.layer,
     Layer.succeed(
@@ -145,6 +175,7 @@ export const layerWith = (
     sourceControlLayer(closeFailure),
     issueTrackerLayer(parkNoticeFailure),
     DaemonEventBus.layer,
+    memoryHoldersLayer.pipe(Layer.provideMerge(MemoryStartOvers.layer)),
   );
 
 export const testLayer = layerWith(itemGit);

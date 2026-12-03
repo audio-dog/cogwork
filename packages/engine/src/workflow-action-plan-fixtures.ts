@@ -322,6 +322,7 @@ const coordinationLayer = Layer.effect(
             Effect.map(viewAt),
           ),
         observe: () => Effect.die("unused"),
+        startOver: () => Effect.die("unused"),
       }) satisfies CoordinationService,
   ),
 );

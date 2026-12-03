@@ -15,7 +15,7 @@ Why a Work item is parked, as a tagged set: `stuck`, `exhausted`, `hop-cap`, `mi
 _Avoid_: Needs-human reason (its two values become labels a Workflow adds), halt reason, error
 
 **Start over**:
-The command a person uses to make Cogwork forget a Work item, as if it had never seen it: it stops any active Run and deletes the item's coordination records, Workflow action plans, Run history, worktree, local branch, the remote branch Cogwork pushed, the open pull request Cogwork opened, and Cogwork's park notices. It keeps the item's labels and Workflow output, so the item's Triggers admit it again as new work. It applies only to tracker items (engine ADR 0018).
+The command a person uses to make Cogwork forget a Work item, as if it had never seen it: it stops any active Run and deletes the item's coordination records, Workflow action plans, Run history, worktree, local branch, the remote branch Cogwork pushed, the open pull request Cogwork opened, and Cogwork's park notices. The engine also drops what it holds in memory about the item. It keeps the item's labels and Workflow output, so the item's Triggers admit it again as new work. It applies only to tracker items (engine ADR 0018).
 _Avoid_: Reset, re-observe, forget, hand back (that keeps the history and moves a barrier)
 
 **Approval**:

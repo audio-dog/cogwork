@@ -95,6 +95,17 @@ const storedParkInput = (row: typeof StoredPark.Type, reason: ParkReason) =>
     ? { reason, atMillis: row.atMillis }
     : { reason, operation: { workflow: row.workflow, operation: row.operation }, atMillis: row.atMillis };
 
+// `coordination_items` is last: the other tables reference its rows.
+const itemRecordTables = [
+  "coordination_source_revisions",
+  "coordination_claim_events",
+  "coordination_attempts",
+  "coordination_parks",
+  "coordination_handbacks",
+  "coordination_stacked_on",
+  "coordination_items",
+] as const;
+
 const coordinationError = (
   reason: CoordinationError["reason"],
   message: string,
@@ -438,6 +449,18 @@ const makeControlStoreAuthority = () =>
       return inserted.length === 0 ? "redelivered" : "moved";
     });
 
+    const startOver = Effect.fn("ControlStoreCoordination.startOver")(function* (ref: WorkItemRef) {
+      const workItem = keyOf(ref);
+      if ((yield* activeClaim(workItem)) !== null) {
+        return yield* coordinationError("claim-held", "item has an active Claim", false);
+      }
+      yield* Effect.forEach(
+        itemRecordTables,
+        (table) => sql`DELETE FROM ${sql(table)} WHERE work_item = ${workItem}`,
+        { concurrency: 1, discard: true },
+      );
+    });
+
     const mapFailure = (cause: unknown) =>
       Schema.is(CoordinationError)(cause)
         ? cause
@@ -456,6 +479,7 @@ const makeControlStoreAuthority = () =>
       park: (ref: WorkItemRef, record: ParkRecord) => write(park(ref, record)),
       handBack: (ref: WorkItemRef, record: HandbackRecord) => write(handBack(ref, record)),
       observe: (ref: WorkItemRef, revision: string, _cause: Cause) => write(observe(ref, revision)),
+      startOver: (ref: WorkItemRef) => startOver(ref).pipe(Effect.mapError(mapFailure)),
     };
   });
 

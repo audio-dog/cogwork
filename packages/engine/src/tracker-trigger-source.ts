@@ -424,5 +424,6 @@ export const trackerTriggerSourceOf = (
     observe: (subscriptions, _readPort, reportHealth) =>
       pollingStream.observe((checkpoint) => read(subscriptions, checkpoint, reportHealth)),
     readItem,
+    startOver: pollingStream.startOver,
   };
 };

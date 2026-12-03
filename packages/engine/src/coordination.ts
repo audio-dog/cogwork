@@ -301,6 +301,7 @@ interface CoordinationAuthority {
     revision: string,
     cause: Cause,
   ) => Effect.Effect<"moved" | "redelivered", CoordinationError>;
+  readonly startOver: (ref: WorkItemRef) => Effect.Effect<void, CoordinationError>;
 }
 
 export interface CoordinationService {
@@ -334,6 +335,9 @@ export interface CoordinationService {
     revision: string,
     cause: Cause,
   ) => Effect.Effect<"moved" | "redelivered", CoordinationError>;
+  // Takes no Control store write gate: Start over holds the gate, and one transaction, around this
+  // and the item's other deletes. A gate taken here waits for itself.
+  readonly startOver: (ref: WorkItemRef) => Effect.Effect<void, CoordinationError>;
 }
 
 type AuthorityByTag = { [Tag in WorkItemRef["_tag"]]: CoordinationAuthority };
@@ -418,6 +422,7 @@ export const makeCoordination = (
     park,
     handBack,
     observe: (ref, revision, cause) => authority(ref).observe(ref, revision, cause),
+    startOver: (ref) => authority(ref).startOver(ref),
   };
 };
 
@@ -430,6 +435,7 @@ const unavailableAuthority = (error: CoordinationError): CoordinationAuthority =
   park: () => Effect.fail(error),
   handBack: () => Effect.fail(error),
   observe: () => Effect.fail(error),
+  startOver: () => Effect.fail(error),
 });
 
 export const coordinationFromAuthority = <R>(

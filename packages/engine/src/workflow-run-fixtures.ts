@@ -138,6 +138,7 @@ const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<Trigg
             HandbackRecord.make({ by: input.by, atMillis: 2_000, note: input.note ?? null }),
           ]).pipe(Effect.andThen(read())),
         observe: () => Effect.succeed("moved"),
+        startOver: () => Effect.die("unused"),
       } satisfies CoordinationService,
       attempts,
       parks,

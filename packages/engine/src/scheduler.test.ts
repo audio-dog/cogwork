@@ -7,6 +7,7 @@ import {
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -19,7 +20,8 @@ import * as TestClock from "effect/testing/TestClock";
 import { emptyRegistry, type RegistryState } from "./projector";
 import { schedulerStatsOf } from "./read-model";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
-import { RunLedger } from "./run-ledger";
+import { RunLedger, type RunLedgerService } from "./run-ledger";
+import { record, layerMemory as runLedgerLayer } from "./run-ledger-fixtures";
 import { Scheduler, layer as schedulerLayer } from "./scheduler";
 import { TriggerObservation } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
@@ -78,7 +80,7 @@ const testLayer = (admissions: ReadonlyArray<TriggerAdmission>) =>
           eligible: Effect.succeed(admissions),
         }),
         Layer.succeed(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
-        Layer.mock(RunLedger, {}),
+        runLedgerLayer,
       ).pipe(Layer.provideMerge(Probe.layer)),
     ),
   );
@@ -158,34 +160,43 @@ class JobGates extends Context.Service<
   );
 }
 
-type Job = (gates: JobGates["Service"], runStarted: Effect.Effect<void>) => Effect.Effect<WorkflowRunOutcome>;
+type Job = (
+  gates: JobGates["Service"],
+  runStarted: Effect.Effect<void>,
+  ledger: RunLedgerService,
+) => Effect.Effect<WorkflowRunOutcome>;
 
 const recheckWaits: Job = (gates) => Deferred.await(gates.release).pipe(Effect.map(() => "waiting" as const));
 
-const runStarts: Job = (gates, runStarted) =>
-  runStarted.pipe(
+const runStarts: Job = (gates, runStarted, ledger) =>
+  Effect.flatMap(Clock.currentTimeMillis, (nowMillis) =>
+    ledger.insertRun(record(`started-at-${nowMillis}`, nowMillis)),
+  ).pipe(
+    Effect.andThen(runStarted),
     Effect.andThen(Deferred.succeed(gates.started, undefined)),
     Effect.andThen(Deferred.await(gates.release)),
     Effect.map(() => "completed" as const),
   );
 
+const crashesBeforeItsRun: Job = () => Effect.die(new Error("the job crashed"));
+
 const inFlightLayer = (admissions: ReadonlyArray<TriggerAdmission>, job: Job) =>
   schedulerLayer(config).pipe(
     Layer.provide([
       Layer.succeed(WorkspaceRegistry, readOnlyRegistry(registry)),
-      Layer.mock(RunLedger, {}),
       Layer.mock(TriggerObservation, { eligible: Effect.succeed(admissions), catalog: [] }),
       Layer.unwrap(
         Effect.gen(function* () {
           const gates = yield* JobGates;
+          const ledger = yield* RunLedger;
           return Layer.mock(WorkflowRun, {
-            execute: (_admission, runStarted = Effect.void) => job(gates, runStarted),
+            execute: (_admission, runStarted = Effect.void) => job(gates, runStarted, ledger),
             refreshReviewPlans: () => Effect.void,
           });
         }),
       ),
     ]),
-    Layer.provideMerge(JobGates.layer),
+    Layer.provideMerge(Layer.merge(JobGates.layer, runLedgerLayer)),
   );
 
 const reportedLoad = Effect.fn("SchedulerTest.reportedLoad")(function* () {
@@ -238,5 +249,53 @@ describe("Scheduler in-flight count", () => {
         runsInFlightMetric: 0,
       });
     }).pipe(Effect.provide(inFlightLayer([admissionAt(1)], runStarts))),
+  );
+});
+
+const dayMillis = Duration.toMillis(Duration.days(1));
+
+describe("Scheduler daily budget", () => {
+  it.effect(
+    "charges no Run for a job that crashes before its Run starts, and waits before it tries again",
+    () =>
+      Effect.gen(function* () {
+        const scheduler = yield* Scheduler;
+
+        assert.strictEqual(yield* scheduler.tick(), 1);
+        yield* scheduler.awaitIdle;
+        assert.strictEqual(yield* scheduler.tick(), 0);
+        assert.strictEqual((yield* reportedLoad()).dailyBudgetUsed, 0);
+
+        yield* TestClock.adjust(recheckInterval);
+        assert.strictEqual(yield* scheduler.tick(), 1);
+      }).pipe(Effect.provide(inFlightLayer([admissionAt(1)], crashesBeforeItsRun))),
+  );
+
+  it.effect(
+    "charges the Runs that the Run ledger holds for the UTC day, and starts no Run at the limit",
+    () =>
+      Effect.gen(function* () {
+        const scheduler = yield* Scheduler;
+        const ledger = yield* RunLedger;
+        const gates = yield* JobGates;
+        yield* TestClock.adjust("36 hours");
+        yield* ledger.insertRun(record("yesterday", dayMillis - 1));
+        yield* Effect.forEach(
+          Array.from({ length: config.dailyBudget - 1 }, (_, index) =>
+            record(`today-${index}`, dayMillis + index),
+          ),
+          ledger.insertRun,
+          { concurrency: 1, discard: true },
+        );
+
+        assert.strictEqual(yield* scheduler.tick(), 1);
+        yield* Deferred.await(gates.started);
+        assert.strictEqual((yield* reportedLoad()).dailyBudgetUsed, config.dailyBudget);
+        assert.strictEqual(yield* scheduler.tick(), 0);
+        assert.strictEqual((yield* reportedLoad()).dailyBudgetUsed, config.dailyBudget);
+
+        yield* Deferred.succeed(gates.release, undefined);
+        yield* scheduler.awaitIdle;
+      }).pipe(Effect.provide(inFlightLayer([admissionAt(1), admissionAt(2)], runStarts))),
   );
 });

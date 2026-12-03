@@ -47,6 +47,7 @@ import {
   decodeSessionId,
   decodeSummary,
   encodeRunPlan,
+  launchedSince,
   type RunEventRow,
   type RunRow,
   type RunSummaryRow,
@@ -535,6 +536,15 @@ const make = Effect.fn("ledger.make")(function* () {
         ),
       );
     },
+
+    launchedRunsSince: (sinceMillis: number) =>
+      hardOperation(RunLedger.countRunsOperation, () =>
+        db
+          .select({ count: sql<number>`count(*)` })
+          .from(runs)
+          .where(launchedSince(sinceMillis))
+          .all(),
+      ).pipe(Effect.map((rows) => Number(rows[0]?.count ?? 0))),
 
     resolveWatchTarget: (workItem: WorkItemId) =>
       readRun("resolveWatchTarget", () =>

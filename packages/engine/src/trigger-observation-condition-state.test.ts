@@ -2,7 +2,9 @@ import { keyOf, ParkReason, RunId, WorkflowDocument, WorkflowNodeId, WorkItemId 
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
+import * as Latch from "effect/Latch";
 import * as Path from "effect/Path";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
@@ -15,6 +17,7 @@ import { trackerTriggerEntries } from "./tracker-trigger-source";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
 import {
   conditionStateOf,
+  coordinationService,
   issueHasLabelKey,
   labelledIssueEvent,
   labelParameters,
@@ -82,6 +85,27 @@ const handOff = handOffAdmission(
   RunId.make("run-1"),
 );
 const parked = matchOf(passingIssue("#4"));
+
+const labelTrigger = (label: string) => ({
+  id: `${triggerId}-${label}`,
+  entry: issueHasLabelKey,
+  parameters: [{ id: "label", value: label }],
+  start: subscription.operation,
+});
+const twoLabelDocument = () =>
+  Schema.decodeEffect(WorkflowDocument)({
+    ...selectedDocument,
+    triggers: [labelTrigger("first"), labelTrigger("second")],
+  });
+const labelled = (label: string, atMillis: number) =>
+  conditionStateOf({
+    ...labelledIssueEvent(selectedIssueId, atMillis),
+    revision: `label:${label}:${atMillis}`,
+    parameters: [{ id: "label", value: label }],
+  });
+const firstLabel = labelled("first", 1_500);
+const secondLabel = labelled("second", 2_500);
+const bothLabels = { ...firstLabel, conditions: [...firstLabel.conditions, ...secondLabel.conditions] };
 
 const startAfterStoredDecisions = Effect.fn("ConditionStateTest.startAfterStoredDecisions")(function* () {
   const store = yield* makeControlStoreTriggerObservationStore;
@@ -183,25 +207,11 @@ layer(NodeServices.layer)((it) => {
 
   it.effect("offers an item's newer condition once its Workflow processed the older one", () =>
     Effect.gen(function* () {
-      const labelTrigger = (label: string) => ({
-        id: `${triggerId}-${label}`,
-        entry: issueHasLabelKey,
-        parameters: [{ id: "label", value: label }],
-        start: subscription.operation,
+      const { observation, scripted, store } = yield* makeWorkspaceObservation({
+        document: yield* twoLabelDocument(),
+        source: github,
       });
-      const document = yield* Schema.decodeEffect(WorkflowDocument)({
-        ...selectedDocument,
-        triggers: [labelTrigger("first"), labelTrigger("second")],
-      });
-      const { observation, scripted, store } = yield* makeWorkspaceObservation({ document, source: github });
-      const labelled = (label: string, atMillis: number) =>
-        conditionStateOf({
-          ...labelledIssueEvent(selectedIssueId, atMillis),
-          revision: `label:${label}:${atMillis}`,
-          parameters: [{ id: "label", value: label }],
-        });
-      const [first, second] = [labelled("first", 1_500), labelled("second", 2_500)];
-      yield* scripted.emit({ ...first, conditions: [...first.conditions, ...second.conditions] });
+      yield* scripted.emit(bothLabels);
       yield* TestClock.adjust("1 second");
       const [older] = yield* observation.eligible;
       if (older === undefined) return assert.fail("expected the older condition to be offered");
@@ -215,6 +225,79 @@ layer(NodeServices.layer)((it) => {
         ["label:second:2500"],
       );
     }).pipe(Effect.provide(coordinationWritesLayer), Effect.scoped),
+  );
+
+  it.effect("observes an item's Source revision again, and offers the item, after Start over", () =>
+    Effect.gen(function* () {
+      const { observation, scripted, observed, store, coordination } = yield* makeWorkspaceObservation({
+        document: yield* notBlockedLabelDocument(issueHasLabelKey),
+        source: github,
+      });
+      const issue = passingIssue("#1");
+      const read = () =>
+        scripted
+          .emit(conditionStateOf(issue, notBlockedVerdict(true)))
+          .pipe(Effect.andThen(TestClock.adjust("1 second")));
+      yield* read();
+      const [match] = yield* observation.eligible;
+      if (match === undefined) return assert.fail("expected the item to be offered");
+      yield* store.complete(match, "acted");
+      yield* (yield* CoordinationWrites).publish(issue.key);
+      yield* TestClock.adjust("1 second");
+      assert.deepStrictEqual(yield* observation.eligible, []);
+
+      yield* observation.startOver(
+        keyOf(issue.key),
+        coordination.startOver(issue.key).pipe(Effect.andThen(store.removeItem(keyOf(issue.key)))),
+      );
+      yield* read();
+
+      assert.strictEqual(yield* Ref.get(observed), 2);
+      assert.deepStrictEqual(itemsOf(yield* observation.eligible), [keyOf(issue.key)]);
+    }).pipe(Effect.provide(coordinationWritesLayer), Effect.scoped),
+  );
+
+  it.effect("starts an item over only after a report of the item that is in admission", () =>
+    Effect.gen(function* () {
+      const observeGate = yield* Latch.make(true);
+      const observedRevisions = yield* Ref.make<ReadonlyArray<string>>([]);
+      const records = coordinationService(
+        Effect.succeed([]),
+        yield* Ref.make(0),
+        yield* Ref.make<string | null>(null),
+      );
+      const { observation, scripted } = yield* makeWorkspaceObservation({
+        document: yield* twoLabelDocument(),
+        source: github,
+        coordination: {
+          ...records,
+          observe: (ref, revision, cause) =>
+            observeGate.await.pipe(
+              Effect.andThen(Ref.update(observedRevisions, (all) => [...all, revision])),
+              Effect.andThen(records.observe(ref, revision, cause)),
+            ),
+        },
+      });
+      const read = (state: ConditionState) =>
+        scripted.emit(state).pipe(Effect.andThen(TestClock.adjust("1 second")));
+      yield* read(firstLabel);
+      yield* observeGate.close;
+      yield* read(bothLabels);
+
+      const startingOver = yield* observation
+        .startOver(keyOf(firstLabel.key), records.startOver(firstLabel.key))
+        .pipe(Effect.forkChild({ startImmediately: true }));
+      yield* observeGate.open;
+      yield* Fiber.join(startingOver);
+      yield* read(bothLabels);
+
+      assert.deepStrictEqual(yield* Ref.get(observedRevisions), [
+        "label:first:1500",
+        "label:second:2500",
+        "label:first:1500",
+        "label:second:2500",
+      ]);
+    }).pipe(Effect.scoped),
   );
 
   it.effect(

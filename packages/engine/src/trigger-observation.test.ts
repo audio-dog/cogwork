@@ -3,6 +3,7 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as Latch from "effect/Latch";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
@@ -24,6 +25,7 @@ import {
   granolaDocument,
   granolaEditedEntry,
   granolaEntry,
+  makeWorkspaceObservation,
   observeLineage,
   otherWorkflowId,
   record,
@@ -314,6 +316,37 @@ describe("TriggerObservation", () => {
           }),
         },
       ]);
+    }).pipe(Effect.scoped),
+  );
+
+  it.effect("starts an item over only after a Trigger event of the item that is in admission", () =>
+    Effect.gen(function* () {
+      const observeGate = yield* Latch.make(true);
+      const records = coordinationService(
+        Effect.succeed([]),
+        yield* Ref.make(0),
+        yield* Ref.make<string | null>(null),
+      );
+      const { observation, scripted, store } = yield* makeWorkspaceObservation({
+        coordination: {
+          ...records,
+          observe: (ref, revision, cause) =>
+            observeGate.await.pipe(Effect.andThen(records.observe(ref, revision, cause))),
+        },
+      });
+      const item = keyOf(selectedEvent.key);
+      yield* observeGate.close;
+      yield* scripted.emit(selectedEvent);
+      yield* TestClock.adjust("1 second");
+
+      const startingOver = yield* observation
+        .startOver(item, store.removeItem(item))
+        .pipe(Effect.forkChild({ startImmediately: true }));
+      yield* observeGate.open;
+      yield* Fiber.join(startingOver);
+      yield* TestClock.adjust("1 second");
+
+      assert.deepStrictEqual(yield* store.admissions, []);
     }).pipe(Effect.scoped),
   );
 

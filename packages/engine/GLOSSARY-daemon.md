@@ -28,7 +28,7 @@ An issue event carries the assignees from the read that made it, and the gate de
 _Avoid_: Assignee filter (it gates every Workflow, not just a view), permission check
 
 **Scheduler**:
-The in-memory concurrency gate. It picks ready work under global, per-workspace, and daily-budget limits, then forks a Workflow Run. It has no fixed tick: it dispatches when ready work changes, a Run ends, a limit or the pause changes, or the earliest retry falls due. Waiting work orders by whether the Workflow already acted on the item, priority, then oldest observed revision.
+The in-memory concurrency gate. It picks ready work under global, per-workspace, and daily-budget limits, then forks a Workflow Run. It has no fixed tick: it dispatches when ready work changes, a Run ends, a limit or the pause changes, or the earliest retry falls due. Waiting work orders by whether the Workflow already acted on the item, priority, then oldest observed revision. The daily budget counts the Runs that the Run ledger holds for the current UTC day, without a Run whose launch was declined, and a reservation with no Run yet holds one unit (ADR 0021).
 _Avoid_: Queue, dispatcher, runner
 
 **Drain**:
