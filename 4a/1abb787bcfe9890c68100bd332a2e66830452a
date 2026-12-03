@@ -1,0 +1,21 @@
+packages/engine/src/github/client-pulls.ts
+  s_1125c12819a8a2::t_d9bf188675175d 306,378
+packages/engine/src/linear/client-issue-reads.ts
+  s_1125c12819a8a2::t_fc1501e7564b41 227-233
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4a1abb787bcfe9890c68100bd332a2e66830452a",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
