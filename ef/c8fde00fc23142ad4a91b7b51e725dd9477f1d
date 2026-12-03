@@ -1,0 +1,70 @@
+docs/spec/customizable-workflows-workflow-templates.md
+  h_46518a29d4dd91 6,8,11
+packages/engine/operating-instructions/stacked-follow-up-agent/INSTRUCTIONS.md
+  h_46518a29d4dd91 1-116
+packages/engine/operating-instructions/stacked-follow-up-agent/INTEGRATE-BASE.md
+  h_46518a29d4dd91 1-53
+packages/engine/operating-instructions/stacked-follow-up-agent/LOCAL-GATE.md
+  h_46518a29d4dd91 1-42
+packages/engine/src/commands.ts
+  h_46518a29d4dd91 419,425
+packages/engine/src/context-assembler-operating-instructions.test.ts
+  h_46518a29d4dd91 207
+packages/engine/src/context-assembler.ts
+  h_46518a29d4dd91 91
+packages/engine/src/daemon-composition-slack-review.test.ts
+  h_46518a29d4dd91 15,84,87-92,94
+packages/engine/src/daemon.ts
+  h_46518a29d4dd91 21,47,50-55,61-64,93
+packages/engine/src/issue-workflow-catalog.ts
+  h_46518a29d4dd91 9,240,368
+packages/engine/src/scheduler.test.ts
+  h_46518a29d4dd91 1,11-13,16,21,95-99,167,214-333
+packages/engine/src/scheduler.ts
+  h_46518a29d4dd91 12,16,37-39,77,90,119,122-124,126-129,132,162-164,172-174,217-220,229-230,241-259,267,275,278-280,316-318,323-331,340,343,345-352,354-356,386,389,396,398-400,431-432,459-461,465,468-478,481-482
+packages/engine/src/stacked-follow-up-template.test.ts
+  h_46518a29d4dd91 1-68
+packages/engine/src/stacked-follow-up-template.ts
+  h_46518a29d4dd91 1-87
+packages/engine/src/trigger-observation-admit.ts
+  h_46518a29d4dd91 68,91
+packages/engine/src/trigger-observation-assignees.test.ts
+  h_46518a29d4dd91 281,283-284
+packages/engine/src/trigger-observation-eligibility.ts
+  h_46518a29d4dd91 237,382,388,391,394-396,431,438
+packages/engine/src/trigger-observation-eligible-filters.test.ts
+  h_46518a29d4dd91 11,156-158,170,173,178
+packages/engine/src/trigger-observation-fixtures.ts
+  h_46518a29d4dd91 304-305
+packages/engine/src/trigger-observation-latency.test.ts
+  h_46518a29d4dd91 1-94
+packages/engine/src/trigger-observation-source-fibers.ts
+  h_46518a29d4dd91 58-63
+packages/engine/src/trigger-observation-sources.test.ts
+  h_46518a29d4dd91 39,148-149,155-163,168
+packages/engine/src/trigger-observation-sweep.test.ts
+  h_46518a29d4dd91 272-274,282,334-336,349
+packages/engine/src/trigger-observation.test.ts
+  h_46518a29d4dd91 92,105,107,285,304,385
+packages/engine/src/trigger-observation.ts
+  h_46518a29d4dd91 17,37,49,55-56,68,77-78,101-104
+packages/engine/src/workflow-catalog.test.ts
+  h_46518a29d4dd91 45
+packages/engine/src/workflow-catalog.ts
+  h_46518a29d4dd91 29
+packages/engine/src/workflow-templates-access.test.ts
+  h_46518a29d4dd91 69,76,113-120
+packages/engine/src/workflow-templates.test.ts
+  h_46518a29d4dd91 51-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "efc8fde00fc23142ad4a91b7b51e725dd9477f1d",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
