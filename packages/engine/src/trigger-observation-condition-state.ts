@@ -45,6 +45,12 @@ interface ConditionDecision {
 export const without = <K, A>(entries: ReadonlyMap<K, A>, key: K) =>
   new Map([...entries].filter(([candidate]) => candidate !== key));
 
+const withNonEmpty = <K, A extends ReadonlyMap<string, unknown>>(
+  entries: ReadonlyMap<K, A>,
+  key: K,
+  held: A,
+) => (held.size === 0 ? without(entries, key) : new Map(entries).set(key, held));
+
 const heldEvent = (current: HeldConditions, event: TriggerEvent) =>
   current.items.get(keyOf(event.key))?.get(conditionIdentity(event));
 
@@ -95,14 +101,11 @@ const reportedConditions = (
 ) => {
   const next = new Map(events.map((event) => [conditionIdentity(event), event]));
   const isChanged = !Equal.equals(current.items.get(item) ?? new Map<string, TriggerEvent>(), next);
-  const items = next.size === 0 ? without(current.items, item) : new Map(current.items).set(item, next);
+  const items = withNonEmpty(current.items, item, next);
   const stillSettled = new Map(
     [...(current.settled.get(item) ?? [])].filter(([identity]) => !next.has(identity)),
   );
-  const settled =
-    stillSettled.size === 0
-      ? without(current.settled, item)
-      : new Map(current.settled).set(item, stillSettled);
+  const settled = withNonEmpty(current.settled, item, stillSettled);
   return [isChanged, { items, settled }] as const;
 };
 

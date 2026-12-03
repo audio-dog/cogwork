@@ -179,8 +179,6 @@ export interface TriggerSource<Report extends ConditionState | TriggerEvent = Co
     event: TriggerEvent,
     subscription: TriggerSubscription,
   ) => Effect.Effect<Recheck, SourceFailure>;
-  // Drops the source's last report of the item, so its next read reports the item's Condition
-  // state again although the state did not change.
   readonly startOver?: (item: WorkItemKey) => Effect.Effect<void>;
 }
 
@@ -193,6 +191,12 @@ export const Recheck = Data.taggedEnum<Recheck>();
 
 export const ownsEntry = (source: TriggerSource, entry: WorkflowCatalogKey) =>
   source.entries.some(({ key }) => key === entry);
+
+export const startOverSources = (sources: ReadonlyArray<TriggerSource>, item: WorkItemKey) =>
+  Effect.forEach(sources, (source) => source.startOver?.(item) ?? Effect.void, {
+    concurrency: 1,
+    discard: true,
+  });
 
 export const combineTriggerSources = (sources: ReadonlyArray<TriggerSource>) =>
   [...Map.groupBy(sources, ({ id }) => id)].map(
@@ -233,11 +237,7 @@ export const combineTriggerSources = (sources: ReadonlyArray<TriggerSource>) =>
         recheck: (event, subscription) =>
           grouped.find((source) => ownsEntry(source, event.entry))?.recheck?.(event, subscription) ??
           Effect.succeed(Recheck.Matches()),
-        startOver: (item) =>
-          Effect.forEach(grouped, (source) => source.startOver?.(item) ?? Effect.void, {
-            concurrency: 1,
-            discard: true,
-          }),
+        startOver: (item) => startOverSources(grouped, item),
       }) satisfies TriggerSource,
   );
 

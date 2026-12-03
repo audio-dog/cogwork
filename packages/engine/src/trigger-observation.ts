@@ -23,7 +23,7 @@ import * as TriggerEligibility from "./trigger-observation-eligibility";
 import * as TriggerSourceFibers from "./trigger-observation-source-fibers";
 import type { TriggerObservationStoreError } from "./trigger-observation-store";
 import { layer as sweepReadPortLayer } from "./trigger-observation-sweep";
-import { Recheck, TriggerSources } from "./trigger-source";
+import { Recheck, startOverSources, TriggerSources } from "./trigger-source";
 
 export interface TriggerObservationService {
   readonly eligible: Effect.Effect<ReadonlyArray<TriggerAdmission>>;
@@ -38,8 +38,8 @@ export interface TriggerObservationService {
   readonly health: Effect.Effect<ReadonlyArray<TriggerSourceHealth>>;
   readonly catalog: WorkflowCatalog["entries"];
   readonly refresh: Effect.Effect<void>;
-  // Drops what Trigger observation and its sources hold in memory about the item, so the next read
-  // of the item reports it as new. Start over calls it after it deletes the item's records.
+  // Call it after the item's records are deleted and committed. Before that, a read of the item
+  // finds the old source revision and holds it as observed again.
   readonly startOver: (ref: WorkItemRef) => Effect.Effect<void>;
 }
 
@@ -78,10 +78,7 @@ export const make = Effect.gen(function* () {
   const startOver = Effect.fn("TriggerObservation.startOver")(function* (ref: WorkItemRef) {
     const item = keyOf(ref);
     yield* conditionState.startOver(item);
-    yield* Effect.forEach(sources, (source) => source.startOver?.(item) ?? Effect.void, {
-      concurrency: 1,
-      discard: true,
-    });
+    yield* startOverSources(sources, item);
     yield* decisions.enqueue([item]);
   });
 
