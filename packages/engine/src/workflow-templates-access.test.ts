@@ -119,7 +119,10 @@ layer(NodeServices.layer)((it) => {
         ["gh api -X POST repos/audio-dog/cogwork/stacks/3/unstack", "deny"],
         ["gh stack unstack", "deny"],
         ["gh api -X PATCH repos/audio-dog/cogwork/git/refs/heads/1452-stacked -F force=true", "deny"],
-        ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked -X PATCH -F sha=abc -F force=true", "deny"],
+        [
+          "gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked -X PATCH -F sha=abc -F force=true",
+          "deny",
+        ],
         ["gh api --method PATCH repos/audio-dog/cogwork/git/refs/heads/1452-stacked", "deny"],
         ["gh api -X PATCH -F force=true repos/audio-dog/cogwork/git/refs/heads/1452-stacked", "deny"],
         ["gh api repos/audio-dog/cogwork/git/refs -f ref=refs/heads/1452-stacked -f sha=abc", "deny"],
@@ -127,11 +130,11 @@ layer(NodeServices.layer)((it) => {
         ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked --field sha=abc", "deny"],
         ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked --raw-field sha=abc", "deny"],
         [
-          "gh api graphql -f query='mutation{updateRef(input:{refId:\"x\",oid:\"y\",force:true}){clientMutationId}}'",
+          'gh api graphql -f query=\'mutation{updateRef(input:{refId:"x",oid:"y",force:true}){clientMutationId}}\'',
           "deny",
         ],
         [
-          "gh api graphql -f query='mutation{createRef(input:{repositoryId:\"x\",name:\"refs/heads/b\",oid:\"y\"}){clientMutationId}}'",
+          'gh api graphql -f query=\'mutation{createRef(input:{repositoryId:"x",name:"refs/heads/b",oid:"y"}){clientMutationId}}\'',
           "deny",
         ],
         ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked", "allow"],
