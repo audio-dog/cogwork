@@ -21,8 +21,10 @@ const proseOf = (body: string, comments: ReadonlyArray<string> = []) =>
     ),
   });
 
-const notion = (id: string, url: string, anchor?: string) =>
-  ResourceReference.make({ system: "notion", id, url, ...(anchor === undefined ? {} : { anchor }) });
+const notion = (id: string, url: string, anchor?: string) => {
+  const reference = { system: "notion", id, url } as const;
+  return ResourceReference.make(anchor === undefined ? reference : { ...reference, anchor });
+};
 
 describe("resourceReferencesOf", () => {
   const cases: ReadonlyArray<{ readonly name: string; readonly body: string; readonly expected: unknown }> = [

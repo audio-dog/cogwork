@@ -1,6 +1,7 @@
 import {
   Connection,
   ConnectionId,
+  ConnectionReadiness,
   type ConnectionSystem,
   localOwnerId,
   pluginRequiringConnection,
@@ -9,6 +10,7 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 
 import { ConnectionStore } from "./connection";
@@ -82,7 +84,7 @@ const testLayerFor = (system: ConnectionSystem) => {
   });
   const connections = Layer.mock(ConnectionStore, {
     findSystem: (candidate) => Effect.succeed(candidate === system ? connection : null),
-    readiness: () => Effect.succeed({ _tag: "Ready" }),
+    readiness: () => Effect.succeed(ConnectionReadiness.cases.Ready.make({})),
     bearer: () =>
       Effect.succeed({ source: "stored-oauth", token: Redacted.make(`${system}-token`), identity: null }),
   });
@@ -124,7 +126,9 @@ it.effect.each(hostedPlugins)(
         {
           requiredBy: pluginRequiringConnection(overview, system)?.pluginId,
           servers: admitted.servers.map(({ name }) => name),
-          reads: contributions.map(({ load }) => (load._tag === "Loaded" ? load.mcpServer?.reads : null)),
+          reads: contributions.map(({ load }) =>
+            Predicate.isTagged(load, "Loaded") ? load.mcpServer?.reads : null,
+          ),
           gated: admitted.gated.map(({ endpoint, tools }) => ({ endpoint, tools })),
           replies: replies.map(({ body }) => body),
         },

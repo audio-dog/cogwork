@@ -31,7 +31,7 @@ import {
 } from "./workflow-run-documents-fixtures";
 import { requirements, testProgram } from "./workflow-run-fixtures";
 
-const fanOutChildShape = ({ event, lineage }: TriggerAdmission) => {
+const fanOutChildLineage = ({ event, lineage }: TriggerAdmission) => {
   const child = Predicate.isTagged(event.key, "FanOutChild") ? event.key : null;
   return {
     tag: event.key._tag,
@@ -75,7 +75,7 @@ const exerciseFanOut = Effect.fn("WorkflowRunTest.exerciseFanOut")(function* (
   const firstKey = children[0]?.event.key;
   const childRun = Predicate.isTagged(firstKey, "FanOutChild") ? firstKey.run : null;
   assert.deepStrictEqual(
-    children.map(fanOutChildShape),
+    children.map(fanOutChildLineage),
     summaries.map((_, position) => ({
       tag: "FanOutChild" as const,
       parent: keyOf(granolaAdmission.event.key),

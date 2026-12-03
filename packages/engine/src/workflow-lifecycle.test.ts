@@ -1,4 +1,5 @@
 import {
+  WorkflowEdit,
   WorkflowEditRefused,
   WorkflowNodeId,
   WorkflowNotFound,
@@ -15,6 +16,7 @@ import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
@@ -69,12 +71,11 @@ layer(NodeServices.layer)((it) => {
           edit({
             id: created.id,
             edits: [
-              { _tag: "Rename", name: "Changed" },
-              {
-                _tag: "SetTriggerStart",
+              WorkflowEdit.cases.Rename.make({ name: "Changed" }),
+              WorkflowEdit.cases.SetTriggerStart.make({
                 trigger: trigger.id,
                 start: WorkflowNodeId.make("missing"),
-              },
+              }),
             ],
           }),
         ),
@@ -98,11 +99,10 @@ layer(NodeServices.layer)((it) => {
           edit({
             id: created.id,
             edits: [
-              {
-                _tag: "SetInstructionPackage",
+              WorkflowEdit.cases.SetInstructionPackage.make({
                 operation: operation.id,
                 package: "missing-agent",
-              },
+              }),
             ],
           }),
         ),
@@ -125,12 +125,11 @@ layer(NodeServices.layer)((it) => {
         edit({
           id: created.id,
           edits: [
-            {
-              _tag: "SetInstructionPackage",
+            WorkflowEdit.cases.SetInstructionPackage.make({
               operation: operation.id,
               package: "implement-agent",
-            },
-            { _tag: "SetInstruction", operation: operation.id, instruction: "" },
+            }),
+            WorkflowEdit.cases.SetInstruction.make({ operation: operation.id, instruction: "" }),
           ],
         }),
       );
@@ -156,7 +155,7 @@ layer(NodeServices.layer)((it) => {
         const created = yield* workflows.create({ document });
         const edited = yield* workflows.edit({
           id: created.id,
-          edits: [{ _tag: "Rename", name: "Edited" }],
+          edits: [WorkflowEdit.cases.Rename.make({ name: "Edited" })],
         });
         const published = yield* workflows.publish({ id: created.id, revision: edited.workingRevision });
         const switched = yield* workflows.switch({ id: created.id, enabled: true });
@@ -166,15 +165,17 @@ layer(NodeServices.layer)((it) => {
         assert.strictEqual(published.publishedRevision, edited.workingRevision);
         assert.isTrue(switched.workflow.enabled);
         assert.deepStrictEqual(
-          received.slice(0, 3).map((event) => (event._tag === "WorkflowChanged" ? event.workflow : null)),
+          received
+            .slice(0, 3)
+            .map((event) => (Predicate.isTagged(event, "WorkflowChanged") ? event.workflow : null)),
           [created, edited, published],
         );
         assert.deepStrictEqual(
-          received[3]?._tag === "WorkflowChanged" ? received[3].workflow : null,
+          Predicate.isTagged(received[3], "WorkflowChanged") ? received[3].workflow : null,
           switched.workflow,
         );
         assert.strictEqual(received[4]?._tag, "WorkflowDeleted");
-        if (received[4]?._tag === "WorkflowDeleted") {
+        if (Predicate.isTagged(received[4], "WorkflowDeleted")) {
           assert.strictEqual(received[4].id, created.id);
         }
       }).pipe(Effect.provide(testLayer(storePath))),
@@ -224,7 +225,7 @@ layer(NodeServices.layer)((it) => {
       const storePath = yield* temporaryStore();
       const created = yield* withWorkflows(storePath, ({ create }) => create({ document }));
       const edited = yield* withWorkflows(storePath, ({ edit }) =>
-        edit({ id: created.id, edits: [{ _tag: "Rename", name: "Edited" }] }),
+        edit({ id: created.id, edits: [WorkflowEdit.cases.Rename.make({ name: "Edited" })] }),
       );
       const stale = yield* Effect.flip(
         withWorkflows(storePath, ({ publish }) => publish({ id: created.id, revision: 1 })),

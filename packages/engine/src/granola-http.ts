@@ -86,7 +86,7 @@ const makeMcpHttp = (client: HttpClient.HttpClient) => ({
       ),
 });
 
-export const makeGranolaHttp = (client: HttpClient.HttpClient) => {
+export const granolaHttpOf = (client: HttpClient.HttpClient) => {
   const mcp = makeMcpHttp(client);
   return {
     execute: (credential: Credential, request: HttpClientRequest.HttpClientRequest) =>

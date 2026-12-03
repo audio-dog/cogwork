@@ -78,16 +78,17 @@ const reviewWrites = Layer.mergeAll(
 
 const behindReason = "head 811-behind is not ahead of origin/main";
 const fetchFailure = "could not fetch origin";
-const readinessByHead: Record<string, Effect.Effect<PullRequestReadiness, GitError>> = {
-  "811-ahead": Effect.succeed(PullRequestReadiness.Ready({ headBranch: "811-ahead", baseBranch: "main" })),
-  "811-behind": Effect.succeed(PullRequestReadiness.Declined({ reason: behindReason })),
-  "811-offline": Effect.fail(
-    new GitError({ command: "git fetch origin", message: fetchFailure, retryable: true }),
-  ),
-};
+const readinessByHead = new Map<string, Effect.Effect<PullRequestReadiness, GitError>>([
+  ["811-ahead", Effect.succeed(PullRequestReadiness.Ready({ headBranch: "811-ahead", baseBranch: "main" }))],
+  ["811-behind", Effect.succeed(PullRequestReadiness.Declined({ reason: behindReason }))],
+  [
+    "811-offline",
+    Effect.fail(new GitError({ command: "git fetch origin", message: fetchFailure, retryable: true })),
+  ],
+]);
 const readinessWorktreeLayer = Layer.mock(WorktreeManager, {
   pullRequestReadiness: (_workspace, _item, headBranch = "") =>
-    readinessByHead[headBranch] ?? Effect.die(`unexpected head ${headBranch}`),
+    readinessByHead.get(headBranch) ?? Effect.die(`unexpected head ${headBranch}`),
 });
 
 const openSourceControlLayer = Layer.effect(

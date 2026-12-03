@@ -1,4 +1,4 @@
-import { availabilityOf, WorkflowCatalogEntry } from "@cogwork/contracts";
+import { availabilityOf, WorkflowAvailability, WorkflowCatalogEntry } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -25,8 +25,8 @@ layer(NodeServices.layer)((it) => {
       assert.deepStrictEqual(
         entries.map((entry) => availabilityOf(entry, result.machine)),
         [
-          { _tag: "Unavailable", reason: "Granola login expired" },
-          { _tag: "Unavailable", reason: "Granola login expired" },
+          WorkflowAvailability.cases.Unavailable.make({ reason: "Granola login expired" }),
+          WorkflowAvailability.cases.Unavailable.make({ reason: "Granola login expired" }),
         ],
       );
     }),
