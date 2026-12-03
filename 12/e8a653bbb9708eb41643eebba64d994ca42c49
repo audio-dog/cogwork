@@ -1,0 +1,19 @@
+docs/research/tanstack-ai-harness-for-chat-and-workflows.md
+  s_da0ea374f1c034::t_cbe9d23b50bb66 1-219
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "12e8a653bbb9708eb41643eebba64d994ca42c49",
+  "prompts": {},
+  "sessions": {
+    "s_da0ea374f1c034": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "dc77dadf-0cc4-44e4-8a07-facc5a7e1988",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
