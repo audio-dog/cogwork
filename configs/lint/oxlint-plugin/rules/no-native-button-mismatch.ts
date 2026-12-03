@@ -93,15 +93,11 @@ const findAttribute = (element: ESTree.JSXOpeningElement, name: string) =>
       attribute.type === "JSXAttribute" && attribute.name.name === name,
   );
 
-const booleanLiterals = new Map<ESTree.Literal["value"], boolean>([
-  [true, true],
-  [false, false],
-]);
-
-const literalBoolean = (value: ESTree.JSXAttributeValue) =>
-  value.type === "JSXExpressionContainer" && value.expression.type === "Literal"
-    ? booleanLiterals.get(value.expression.value)
-    : undefined;
+const literalBoolean = (value: ESTree.JSXAttributeValue) => {
+  if (value.type !== "JSXExpressionContainer" || value.expression.type !== "Literal") return undefined;
+  const literal = value.expression.value;
+  return literal === true || literal === false ? literal : undefined;
+};
 
 const declaredNativeButton = (element: ESTree.JSXOpeningElement, fallback: boolean) => {
   const declared = findAttribute(element, "nativeButton");

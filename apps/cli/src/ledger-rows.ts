@@ -74,7 +74,7 @@ const usageOf = (row: {
   readonly outputTokens: number | null;
   readonly totalTokens: number | null;
   readonly estimated: boolean | null;
-}) => {
+}): TokenUsage | null => {
   const counts = [
     ["inputTokens", row.inputTokens],
     ["outputTokens", row.outputTokens],

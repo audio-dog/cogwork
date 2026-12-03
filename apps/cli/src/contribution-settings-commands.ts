@@ -1,10 +1,10 @@
 import {
+  ContributionSettingCell,
   ContributionSettingScope,
   ContributionSettingUpdate,
   type ControlStore,
   PrivateWorkspaceOverlayScope,
   SettingsProfileScope,
-  TrimmedNonEmptyString,
   WorkspaceId,
 } from "@cogwork/contracts";
 import * as Argument from "effect/cli/Argument";
@@ -36,8 +36,7 @@ class ContributionSettingInputError extends Data.TaggedError("ContributionSettin
   readonly message: string;
 }> {}
 
-const decodeContributionId = Schema.decodeEffect(TrimmedNonEmptyString);
-const decodeWorkspaceId = Schema.decodeEffect(WorkspaceId);
+const decodeContributionSettingCell = Schema.decodeEffect(ContributionSettingCell);
 
 interface ContributionSettingOptions {
   readonly contribution: string;
@@ -48,32 +47,27 @@ interface ContributionSettingOptions {
 const contributionSettingScope = (options: ContributionSettingOptions) =>
   options.scope === "profile"
     ? Effect.succeed(SettingsProfileScope.make({}))
-    : decodeWorkspaceId(Option.getOrElse(options.workspace, () => "")).pipe(
+    : Schema.decodeEffect(WorkspaceId)(Option.getOrElse(options.workspace, () => "")).pipe(
         Effect.map((workspace) => PrivateWorkspaceOverlayScope.make({ workspace })),
+        Effect.mapError(
+          (error) => new ContributionSettingInputError({ message: `Invalid workspace: ${error.message}` }),
+        ),
       );
 
-const contributionSettingCell = Effect.fn("commands.contributionSettingCell")(function* (
-  options: ContributionSettingOptions,
-) {
-  const id = yield* decodeContributionId(options.contribution);
-  const scope = yield* contributionSettingScope(options);
-  return { contribution: { id, kind: "mcp-server" as const }, scope };
-});
-
-export const makeContributionSettingUpdate = (
+export const makeContributionSettingUpdate = Effect.fn("commands.makeContributionSettingUpdate")(function* (
   options: ContributionSettingOptions,
   value: Option.Option<"on" | "off">,
-) =>
-  contributionSettingCell(options).pipe(
-    Effect.map((cell) =>
-      Option.match(value, {
-        onNone: () => ContributionSettingUpdate.cases.Clear.make({ cell }),
-        onSome: (enabled) =>
-          ContributionSettingUpdate.cases.Set.make({ row: { ...cell, enabled: enabled === "on" } }),
-      }),
-    ),
-    Effect.mapError((error) => new ContributionSettingInputError({ message: error.message })),
-  );
+) {
+  const cell = yield* decodeContributionSettingCell({
+    contribution: { id: options.contribution, kind: "mcp-server" },
+    scope: yield* contributionSettingScope(options),
+  }).pipe(Effect.mapError((error) => new ContributionSettingInputError({ message: error.message })));
+  return Option.match(value, {
+    onNone: () => ContributionSettingUpdate.cases.Clear.make({ cell }),
+    onSome: (enabled) =>
+      ContributionSettingUpdate.cases.Set.make({ row: { ...cell, enabled: enabled === "on" } }),
+  });
+});
 
 export const formatContributionSettings = (controlStore: ControlStore) => {
   if (controlStore.contributionSettings.length === 0) return "(no contribution settings)";

@@ -12,13 +12,9 @@ import * as Schema from "effect/Schema";
 import { BrowserOpener } from "./login";
 import { loopbackServer } from "./node-http";
 
-const ClientRegistration = Schema.StructWithRest(
-  Schema.Struct({ client_name: Schema.String, scope: Schema.optionalKey(Schema.String) }),
-  [Schema.Record(Schema.String, Schema.Json)],
+const decodeRegistration = Schema.decodeOption(
+  Schema.fromJsonString(Schema.Record(Schema.String, Schema.Json)),
 );
-type ClientRegistration = typeof ClientRegistration.Type;
-
-const decodeRegistration = Schema.decodeOption(Schema.fromJsonString(ClientRegistration));
 
 const portOf = (server: HttpServer.HttpServer["Service"]) => {
   const { address } = server;
@@ -33,7 +29,7 @@ const send = (status: number, body: Schema.Json, headers: Record<string, string>
   HttpServerResponse.jsonUnsafe(body, { status, headers });
 
 export const fakeMcpServer = Effect.fn("mcp-oauth-fixtures.fakeMcpServer")(function* (name: string) {
-  const registrations: Array<ClientRegistration> = [];
+  const registrations: Array<Record<string, Schema.Json>> = [];
   const refreshRequests: Array<URLSearchParams> = [];
   const server = yield* loopbackServer({ host: "127.0.0.1", port: 0 });
   const base = `http://127.0.0.1:${portOf(server)}`;
