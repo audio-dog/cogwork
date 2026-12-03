@@ -258,23 +258,21 @@ export const trackerTriggerSourceOf = (
     const { passes, failureReasons } = filterResultsOf(filters);
     const shared = { ...described, passes, failureReasons } as const;
     const cause = yield* originCause(workspaceId, item.id);
-    const conditionOf = ([label, atMillis]: readonly [string, number]) => ({
-      entry: issueHasLabelKey,
-      parameters: [{ id: "label", value: label }],
-      revision: `label:${label}:${atMillis}`,
-      cause,
-      atMillis,
-    });
-    const stateOf = (conditions: ReadonlyArray<ReturnType<typeof conditionOf>>) => {
-      const fields = { ...described, conditions, filters };
-      return ConditionState.make(stackSelection === undefined ? fields : { ...fields, stackSelection });
-    };
-    const datedLabels = Option.all(
+    const conditions = Option.all(
       [...reads.labelAppliedAt].map(([label, appliedAt]) =>
-        Option.map(appliedAt, (at) => [label, at] as const),
+        Option.map(appliedAt, (atMillis) => ({
+          entry: issueHasLabelKey,
+          parameters: [{ id: "label", value: label }],
+          revision: `label:${label}:${atMillis}`,
+          cause,
+          atMillis,
+        })),
       ),
     );
-    const state = Option.map(datedLabels, (dated) => stateOf(dated.map(conditionOf)));
+    const stackFields = stackSelection === undefined ? {} : { stackSelection };
+    const state = Option.map(conditions, (dated) =>
+      ConditionState.make({ ...described, conditions: dated, filters, ...stackFields }),
+    );
     const commentEventsOf = ({ subscription, label }: (typeof matching)[number]) => {
       if (subscription.entry !== newCommentKey) return [];
       const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);
