@@ -26,6 +26,7 @@ export const firstPartyInstructionPackages = [
   "implement-agent",
   "follow-up-agent",
   "stacked-implement-agent",
+  "stacked-follow-up-agent",
 ];
 
 export const cogworkWorkflowCatalogContribution: WorkflowCatalogContribution = {

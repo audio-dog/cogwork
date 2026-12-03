@@ -204,6 +204,7 @@ describe("ContextAssembler.assemble", () => {
     { operatingInstructions: "implement-agent", shared: [testValue] },
     { operatingInstructions: "follow-up-agent", shared: [testValue] },
     { operatingInstructions: "stacked-implement-agent", shared: [testValue, stackRules] },
+    { operatingInstructions: "stacked-follow-up-agent", shared: [testValue, stackRules] },
   ])("provisions the shared resources of $operatingInstructions", ({ operatingInstructions, shared }) =>
     Effect.gen(function* () {
       const copies = yield* Ref.make<ReadonlyArray<CopyCall>>([]);

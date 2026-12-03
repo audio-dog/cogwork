@@ -42,6 +42,7 @@ layer(NodeServices.layer)((it) => {
         "implement-agent",
         "follow-up-agent",
         "stacked-implement-agent",
+        "stacked-follow-up-agent",
       ]);
       assert.deepStrictEqual(result.machine, machine);
     }),
