@@ -1,0 +1,29 @@
+packages/engine/operating-instructions/shared/stack-rules/STACK-RULES.md
+  s_ebc9a472d260c3::t_47212475c2e218 1-69
+packages/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md
+  s_1016801c0c7de6::t_d1652f47a0c5c1 12,19,29,127-132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d6725cbb693bf2ed44fb42d100d6a63126e45327",
+  "prompts": {},
+  "sessions": {
+    "s_1016801c0c7de6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fbcdf7dd-993e-4892-b011-d209938847b3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ebc9a472d260c3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6d13d23e-cd2f-4c86-81af-23f9bc1b8e2a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
