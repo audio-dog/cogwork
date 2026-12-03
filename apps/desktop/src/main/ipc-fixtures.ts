@@ -88,7 +88,7 @@ export const deps = (socketPath: string, runtime: IpcDeps["runtime"]) => ({
 export const invoke = (handler: IpcListener, ...args: Parameters<IpcListener>) =>
   Effect.promise(() => Promise.resolve(handler(...args)));
 
-export const rejectionMessage = (pending: unknown) =>
+export const rejectionMessage = (pending: ReturnType<IpcListener>) =>
   Effect.promise(() => Promise.resolve(pending)).pipe(
     Effect.matchCause({
       onFailure: (cause) => String(Cause.squash(cause)),

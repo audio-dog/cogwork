@@ -74,14 +74,16 @@ const usageOf = (row: {
   readonly outputTokens: number | null;
   readonly totalTokens: number | null;
   readonly estimated: boolean | null;
-}): TokenUsage | null => {
-  if (row.inputTokens === null && row.outputTokens === null && row.totalTokens === null) return null;
-  return {
-    ...(row.inputTokens === null ? {} : { inputTokens: row.inputTokens }),
-    ...(row.outputTokens === null ? {} : { outputTokens: row.outputTokens }),
-    ...(row.totalTokens === null ? {} : { totalTokens: row.totalTokens }),
-    ...(row.estimated ? { estimated: true } : {}),
-  };
+}) => {
+  const counts = [
+    ["inputTokens", row.inputTokens],
+    ["outputTokens", row.outputTokens],
+    ["totalTokens", row.totalTokens],
+  ] as const;
+  const present = counts.flatMap(([field, count]) => (count === null ? [] : [[field, count] as const]));
+  if (present.length === 0) return null;
+  const usage = Object.fromEntries(present);
+  return row.estimated ? { ...usage, estimated: true } : usage;
 };
 
 export const runRecordSelection = {
@@ -128,21 +130,26 @@ export const runRecordFromRow = (row: {
   readonly status: string;
   readonly startedAt: number;
   readonly endedAt: number | null;
-}) => ({
-  id: row.id,
-  workspace: row.workspace,
-  workItem: row.workItem,
-  ...(row.subjectTitle === null ? {} : { subject: { title: row.subjectTitle, url: row.subjectUrl } }),
-  ...(row.workflow === null ? {} : { workflow: row.workflow }),
-  operation: row.operation,
-  harness: row.harness,
-  branch: row.branch,
-  session: row.session,
-  usage: usageOf(row),
-  status: row.status,
-  startedAtMillis: row.startedAt,
-  endedAtMillis: row.endedAt,
-});
+}) => {
+  const record = {
+    id: row.id,
+    workspace: row.workspace,
+    workItem: row.workItem,
+    operation: row.operation,
+    harness: row.harness,
+    branch: row.branch,
+    session: row.session,
+    usage: usageOf(row),
+    status: row.status,
+    startedAtMillis: row.startedAt,
+    endedAtMillis: row.endedAt,
+  };
+  const withSubject =
+    row.subjectTitle === null
+      ? record
+      : { ...record, subject: { title: row.subjectTitle, url: row.subjectUrl } };
+  return row.workflow === null ? withSubject : { ...withSubject, workflow: row.workflow };
+};
 
 export const runSummaryFromRow = (
   row: Parameters<typeof runRecordFromRow>[0] & {
@@ -189,10 +196,10 @@ export const decodeOrElse = <A, E, R, B>(
     ),
   );
 
-export const decodeAll = <A, E, R>(
+export const decodeAll = <I, A, E, R>(
   operation: string,
-  decode: (u: unknown) => Effect.Effect<A, E, R>,
-  rows: ReadonlyArray<{ readonly rowId: string; readonly value: unknown }>,
+  decode: (value: I) => Effect.Effect<A, E, R>,
+  rows: ReadonlyArray<{ readonly rowId: string; readonly value: I }>,
 ) =>
   Effect.forEach(
     rows,

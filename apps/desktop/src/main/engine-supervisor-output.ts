@@ -25,13 +25,13 @@ const boundOutputSegment = (lineLength: number, segment: string) => {
 };
 
 const boundOutputChunk = (lineLength: number, text: string) =>
-  text.split(/(\r\n|\r|\n)/).reduce(
+  text.split(/(\r\n|\r|\n)/).reduce<readonly [number, ReadonlyArray<string>]>(
     ([currentLength, output], token) => {
-      if (/^(\r\n|\r|\n)$/.test(token)) return [0, [...output, token]] as const;
+      if (/^(\r\n|\r|\n)$/.test(token)) return [0, [...output, token]];
       const [nextLength, chunks] = boundOutputSegment(currentLength, token);
-      return [nextLength, [...output, ...chunks]] as const;
+      return [nextLength, [...output, ...chunks]];
     },
-    [lineLength, []] as readonly [number, ReadonlyArray<string>],
+    [lineLength, []],
   );
 
 export const pipeOutput = (output: Stream.Stream<Uint8Array, unknown>, stream: "stdout" | "stderr") =>
