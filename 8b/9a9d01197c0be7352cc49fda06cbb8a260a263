@@ -1,0 +1,95 @@
+configs/lint/areas/c-03.ts
+  s_1125c12819a8a2::t_fdefd1a4a114e6 38-59
+configs/lint/areas/d-03.ts
+  s_1125c12819a8a2::t_f34753375a8f67 48-69
+packages/engine/src/github/client-fixtures.ts
+  s_1125c12819a8a2::t_dc54363af35307 5,15
+packages/engine/src/github/client-issues.test.ts
+  s_1125c12819a8a2::t_f51d1e9c684f4c 109,349,370
+packages/engine/src/github/client-issues.ts
+  s_1125c12819a8a2::t_13c87a77751698 55-57,64-66,80,164,168,175
+packages/engine/src/github/client-pull-requests.test.ts
+  s_1125c12819a8a2::t_b9d5bb9e85d854 8,50
+packages/engine/src/github/client.ts
+  s_1125c12819a8a2::t_a93dfd40474c6b 16-17,19,202-203
+packages/engine/src/github/client-pulls.ts
+  s_543c20ccd3b201::t_2e8e6505bba7b8 68,142,298,302-308,327,338,343-344,379,381
+packages/engine/src/github/client-transport.ts
+  s_543c20ccd3b201::t_9bb64e86325692 30-31,37,66,85-88,131,135,163,183,332,344,353,371,382,411
+packages/engine/src/github/provider-slack-review-template.ts
+  s_543c20ccd3b201::t_5798276cb414f2 1-6,17
+packages/engine/src/linear/client-errors.ts
+  s_8ccf610a1fe4c7::t_b6245df7cc415e 75
+packages/engine/src/linear/client-issue-mapping.ts
+  s_8ccf610a1fe4c7::t_77eb32e4efefac 61,64,80-85,87
+packages/engine/src/linear/client-issue-reads.ts
+  s_543c20ccd3b201::t_bac826ca482afd 37,45-53,58,124,158,175,233,236
+packages/engine/src/linear/client-queries.ts
+  s_543c20ccd3b201::t_28cec6850ce3eb 14,80-83,242-243
+packages/engine/src/linear/client-transport.ts
+  s_543c20ccd3b201::t_6a8aae309b1d9d 7,55-57,158,162,174
+packages/engine/src/linear/client.test.ts
+  s_e56300c9632a1d::t_bea392cf0d07dc 10,31,37,45,49,58,63,66
+packages/engine/src/linear/client.ts
+  s_543c20ccd3b201::t_da792e46c0e6e8 26,58-63
+packages/engine/src/linear/host.test.ts
+  s_543c20ccd3b201::t_8b8d9b8460a774 107,371-373
+packages/engine/src/linear/labelled-reads.ts
+  s_543c20ccd3b201::t_a8b3f55d89cb09 103
+packages/engine/src/slack-client.ts
+  s_543c20ccd3b201::t_5af24f2c0cb095 6,203-204,215,241-248,265-277,279,290-300,304,317,320,323-329,338-339,341,413-418,438-443,448-456
+packages/engine/src/slack-source-ambient.test.ts
+  s_4bc6fe1ec2417e::t_a0673c2f40693e 1,212-215
+packages/engine/src/slack-source-fixtures.ts
+  s_543c20ccd3b201::t_34b17291710498 3,35-37,47
+packages/engine/src/slack-work-context.ts
+  s_e56300c9632a1d::t_1f43850806e24d 65-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8b9a9d01197c0be7352cc49fda06cbb8a260a263",
+  "prompts": {},
+  "sessions": {
+    "s_1125c12819a8a2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "35ee9ddd-6e7f-4c09-b454-851837e006db",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4bc6fe1ec2417e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a0b5e4b7b36e4f0f9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_543c20ccd3b201": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dfdb74cb-6ada-4d57-9daa-e2d0da6fd25a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8ccf610a1fe4c7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "39c00d39-4d09-4f1c-a271-bd72651bd328",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e56300c9632a1d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0fc58b43-03ff-4d94-b824-744fda6d6d8d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
