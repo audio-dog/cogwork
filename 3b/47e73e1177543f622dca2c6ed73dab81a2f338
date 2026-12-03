@@ -1,0 +1,35 @@
+packages/engine/src/workflow-run-retry.test.ts
+  s_b39bf2e2fa57ea::t_8e3bcfa1462b71 346,349-353,361
+apps/cli/src/ledger.ts
+  s_b39bf2e2fa57ea::t_ee390a00d328ff 50,545
+packages/engine/src/workflow-run-attempts.ts
+  s_b39bf2e2fa57ea::t_ee390a00d328ff 7,50-51,151,155,161,174,305
+apps/cli/src/ledger-rows.ts
+  s_b39bf2e2fa57ea::t_a8b44bd1f04bee 12,18,20
+  s_b39bf2e2fa57ea::t_ee390a00d328ff 19
+  s_b39bf2e2fa57ea::t_4b082d88ed284b 21
+packages/engine/src/run-ledger.ts
+  s_b39bf2e2fa57ea::t_ee390a00d328ff 33
+apps/cli/src/ledger.test.ts
+  s_b39bf2e2fa57ea::t_8e3bcfa1462b71 282-285,287
+packages/engine/src/run-ledger-memory-events.ts
+  s_b39bf2e2fa57ea::t_ee390a00d328ff 31-35
+packages/engine/src/run-ledger.test.ts
+  s_b39bf2e2fa57ea::t_8e3bcfa1462b71 202-205,207
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3b47e73e1177543f622dca2c6ed73dab81a2f338",
+  "prompts": {},
+  "sessions": {
+    "s_b39bf2e2fa57ea": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e5299fe6-d77c-493b-af1f-a1c8effcf1b5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
