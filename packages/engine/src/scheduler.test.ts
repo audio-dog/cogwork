@@ -1,11 +1,4 @@
-import {
-  IssueTrackerType,
-  keyOf,
-  WorkItemId,
-  WorkItemRef,
-  WorkspaceConfig,
-  WorkspaceId,
-} from "@cogwork/contracts";
+import { IssueTrackerType, keyOf, WorkItemRef, WorkspaceConfig, WorkspaceId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -14,108 +7,22 @@ import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
-import * as Ref from "effect/Ref";
+import * as Option from "effect/Option";
+import * as Queue from "effect/Queue";
+import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { emptyRegistry, type RegistryState } from "./projector";
+import type { RegistryState } from "./projector";
 import { schedulerStatsOf } from "./read-model";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { RunLedger, type RunLedgerService } from "./run-ledger";
 import { record, layerMemory as runLedgerLayer } from "./run-ledger-fixtures";
-import { Scheduler, layer as schedulerLayer } from "./scheduler";
+import { Scheduler, type SchedulerConfig, layer as schedulerLayer } from "./scheduler";
 import { TriggerObservation } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
-import { lineage, selectedEvent, subscription } from "./trigger-observation-fixtures";
 import { WorkflowRun, type WorkflowRunOutcome } from "./workflow-run";
 import { admission } from "./workflow-run-admissions-fixtures";
 import { workflow } from "./workflow-run-documents-fixtures";
-
-const admissionOf = (id: string): TriggerAdmission => ({
-  event: {
-    ...selectedEvent,
-    key: { ...selectedEvent.key, id: WorkItemId.make(id) },
-    revision: `issue-${id}`,
-  },
-  subscription,
-  lineage,
-});
-const itemOf = (admission: TriggerAdmission) => keyOf(admission.event.key);
-
-interface ProbeState {
-  readonly declined: ReadonlySet<string>;
-  readonly executions: ReadonlyArray<string>;
-}
-
-class Probe extends Context.Service<Probe, { readonly state: Ref.Ref<ProbeState> }>()(
-  "@cogwork/engine/scheduler.test/Probe",
-) {
-  static readonly layer = Layer.effect(
-    Probe,
-    Effect.map(Ref.make<ProbeState>({ declined: new Set(), executions: [] }), (state) => ({ state })),
-  );
-}
-
-const workflowRunStub = Layer.effect(
-  WorkflowRun,
-  Effect.gen(function* () {
-    const { state } = yield* Probe;
-    return {
-      ...WorkflowRun.defaultValue(),
-      execute: (admission: TriggerAdmission) =>
-        Ref.modify(state, (current) => [
-          current.declined.has(itemOf(admission)) ? ("waiting" as const) : ("completed" as const),
-          { ...current, executions: [...current.executions, itemOf(admission)] },
-        ]),
-    };
-  }),
-);
-
-const testLayer = (admissions: ReadonlyArray<TriggerAdmission>) =>
-  schedulerLayer({ globalLimit: 10, perWorkspaceLimit: 4, dailyBudget: 100 }).pipe(
-    Layer.provideMerge(
-      Layer.mergeAll(
-        workflowRunStub,
-        Layer.succeed(TriggerObservation, {
-          ...TriggerObservation.defaultValue(),
-          eligible: Effect.succeed(admissions),
-        }),
-        Layer.succeed(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),
-        runLedgerLayer,
-      ).pipe(Layer.provideMerge(Probe.layer)),
-    ),
-  );
-
-const setDeclined = Effect.fn("SchedulerTest.setDeclined")(function* (declined: ReadonlySet<string>) {
-  yield* Ref.update((yield* Probe).state, (current) => ({ ...current, declined }));
-});
-
-const recorded = Effect.fn("SchedulerTest.recorded")(function* () {
-  return yield* Ref.get((yield* Probe).state);
-});
-
-const recheckInterval = Duration.minutes(1);
-const ready = admissionOf("#5");
-
-describe("Scheduler", () => {
-  it.effect("defers a candidate whose Run returns waiting after its reservation", () =>
-    Effect.gen(function* () {
-      const scheduler = yield* Scheduler;
-      yield* setDeclined(new Set([itemOf(ready)]));
-
-      assert.strictEqual(yield* scheduler.tick(), 1);
-      yield* scheduler.awaitIdle;
-      assert.strictEqual(yield* scheduler.tick(), 0);
-      assert.deepInclude(yield* scheduler.stats, { global: 0, budgetUsed: 0 });
-
-      yield* setDeclined(new Set());
-      yield* TestClock.adjust(recheckInterval);
-      assert.strictEqual(yield* scheduler.tick(), 1);
-      yield* scheduler.awaitIdle;
-
-      assert.deepStrictEqual((yield* recorded()).executions, [itemOf(ready), itemOf(ready)]);
-    }).pipe(Effect.provide(testLayer([ready]))),
-  );
-});
 
 const runsInFlight = Metric.gauge("cogwork_scheduler_runs_in_flight", {
   description: "Runs currently executing across all workflows.",
@@ -184,14 +91,17 @@ const inFlightLayer = (admissions: ReadonlyArray<TriggerAdmission>, job: Job) =>
   schedulerLayer(config).pipe(
     Layer.provide([
       Layer.succeed(WorkspaceRegistry, readOnlyRegistry(registry)),
-      Layer.mock(TriggerObservation, { eligible: Effect.succeed(admissions), catalog: [] }),
+      Layer.mock(TriggerObservation, {
+        eligible: Effect.succeed(admissions),
+        changes: Stream.never,
+        catalog: [],
+      }),
       Layer.unwrap(
         Effect.gen(function* () {
           const gates = yield* JobGates;
           const ledger = yield* RunLedger;
           return Layer.mock(WorkflowRun, {
             execute: (_admission, runStarted = Effect.void) => job(gates, runStarted, ledger),
-            refreshReviewPlans: () => Effect.void,
           });
         }),
       ),
@@ -253,6 +163,7 @@ describe("Scheduler in-flight count", () => {
 });
 
 const dayMillis = Duration.toMillis(Duration.days(1));
+const recheckInterval = Duration.minutes(1);
 
 describe("Scheduler daily budget", () => {
   it.effect(
@@ -297,5 +208,124 @@ describe("Scheduler daily budget", () => {
         yield* Deferred.succeed(gates.release, undefined);
         yield* scheduler.awaitIdle;
       }).pipe(Effect.provide(inFlightLayer([admissionAt(1), admissionAt(2)], runStarts))),
+  );
+});
+
+class Dispatches extends Context.Service<
+  Dispatches,
+  { readonly starts: Queue.Queue<string>; readonly release: Deferred.Deferred<void> }
+>()("@cogwork/engine/scheduler.test/Dispatches") {
+  static readonly layer = Layer.effect(
+    Dispatches,
+    Effect.all({ starts: Queue.unbounded<string>(), release: Deferred.make<void>() }, { concurrency: 1 }),
+  );
+}
+
+const dispatchLayer = (
+  limits: SchedulerConfig,
+  admissions: ReadonlyArray<TriggerAdmission>,
+  finish: Effect.Effect<WorkflowRunOutcome>,
+) =>
+  schedulerLayer(limits).pipe(
+    Layer.provide([
+      Layer.succeed(WorkspaceRegistry, readOnlyRegistry(registry)),
+      Layer.mock(TriggerObservation, {
+        eligible: Effect.succeed(admissions),
+        changes: Stream.never,
+        catalog: [],
+      }),
+      Layer.unwrap(
+        Effect.gen(function* () {
+          const { starts, release } = yield* Dispatches;
+          return Layer.mock(WorkflowRun, {
+            execute: (admission, runStarted = Effect.void) =>
+              Queue.offer(starts, keyOf(admission.event.key)).pipe(
+                Effect.andThen(runStarted),
+                Effect.andThen(Deferred.await(release)),
+                Effect.andThen(finish),
+              ),
+          });
+        }),
+      ),
+    ]),
+    Layer.provideMerge(Layer.merge(Dispatches.layer, runLedgerLayer)),
+  );
+
+const dispatchOnChange = Effect.fn("SchedulerTest.dispatchOnChange")(function* () {
+  yield* (yield* Scheduler).dispatchOnChange(Effect.void).pipe(Effect.forkScoped);
+});
+
+const startAfter = Effect.fn("SchedulerTest.startAfter")(function* (elapsed: Duration.Input) {
+  const { starts } = yield* Dispatches;
+  yield* TestClock.adjust(elapsed);
+  return yield* Queue.take(starts).pipe(Effect.timeoutOption("500 millis"), TestClock.withLive);
+});
+
+const releaseJobs = Effect.fn("SchedulerTest.releaseJobs")(function* () {
+  yield* Deferred.succeed((yield* Dispatches).release, undefined);
+});
+
+const first = admissionAt(1);
+const second = admissionAt(2);
+const itemOf = (admission: TriggerAdmission) => Option.some(keyOf(admission.event.key));
+
+describe("Scheduler dispatch on change", () => {
+  it.effect("starts the next ready item when a Run ends, without waiting for a tick", () =>
+    Effect.gen(function* () {
+      yield* dispatchOnChange();
+      assert.deepStrictEqual(yield* startAfter(Duration.zero), itemOf(first));
+      assert.deepStrictEqual(yield* startAfter(Duration.zero), Option.none());
+
+      yield* releaseJobs();
+
+      assert.deepStrictEqual(yield* startAfter(Duration.zero), itemOf(second));
+    }).pipe(
+      Effect.provide(
+        dispatchLayer({ ...config, globalLimit: 1 }, [first, second], Effect.succeed("completed")),
+      ),
+    ),
+  );
+
+  it.effect.each([
+    {
+      change: "the pause ends",
+      limits: { ...config, startPaused: true },
+      act: Effect.flatMap(Scheduler, (scheduler) => scheduler.setScheduling("running")),
+    },
+    {
+      change: "the global limit rises",
+      limits: { ...config, globalLimit: 0 },
+      act: Effect.flatMap(Scheduler, (scheduler) =>
+        scheduler.setLimit({ key: "global-concurrency", value: 1, expectedRevision: 0 }),
+      ),
+    },
+  ])("starts ready work at once when $change", ({ limits, act }) =>
+    Effect.gen(function* () {
+      yield* dispatchOnChange();
+      assert.deepStrictEqual(yield* startAfter(Duration.zero), Option.none());
+
+      yield* act;
+
+      assert.deepStrictEqual(yield* startAfter(Duration.zero), itemOf(first));
+    }).pipe(Effect.provide(dispatchLayer(limits, [first], Effect.succeed("completed")))),
+  );
+
+  it.effect.each([
+    { job: "returned waiting", finish: Effect.succeed("waiting" as const), deferral: recheckInterval },
+    { job: "crashed", finish: Effect.die(new Error("the job crashed")), deferral: recheckInterval },
+    { job: "returned retry", finish: Effect.succeed("retry" as const), deferral: Duration.seconds(5) },
+  ])("offers an item whose job $job again only when its deferral falls due", ({ finish, deferral }) =>
+    Effect.gen(function* () {
+      yield* releaseJobs();
+      yield* dispatchOnChange();
+      assert.deepStrictEqual(yield* startAfter(Duration.zero), itemOf(first));
+
+      assert.deepStrictEqual(
+        yield* startAfter(Duration.subtract(deferral, Duration.seconds(1))),
+        Option.none(),
+      );
+
+      assert.deepStrictEqual(yield* startAfter("1 second"), itemOf(first));
+    }).pipe(Effect.provide(dispatchLayer(config, [first], finish))),
   );
 });

@@ -8,6 +8,7 @@ import * as Stream from "effect/Stream";
 import { TestClock } from "effect/testing";
 
 import type { CoordinationService } from "./coordination";
+import { CoordinationWrites, layer as coordinationWritesLayer } from "./coordination-writes";
 import { trackerTriggerEntries } from "./tracker-trigger-source";
 import {
   conditionStateOf,
@@ -151,7 +152,9 @@ describe("TriggerObservation filters", () => {
         source: { id: "github", entries: trackerTriggerEntries("github") },
       });
       const admitted = yield* observation.changes.pipe(
-        Stream.take(2),
+        Stream.mapEffect(() => observation.eligible),
+        Stream.filter((eligible) => eligible.length > 0),
+        Stream.take(1),
         Stream.runCollect,
         Effect.forkChild({ startImmediately: true }),
       );
@@ -163,14 +166,15 @@ describe("TriggerObservation filters", () => {
         parameters: labelParameters,
       };
       yield* scripted.emit(conditionStateOf(issue));
-      const [processed] = yield* Fiber.join(admitted);
+      const [[processed] = []] = yield* Fiber.join(admitted);
       if (processed === undefined) return assert.fail("expected an admission");
       yield* store.complete(processed, "acted");
+      yield* (yield* CoordinationWrites).publish(processed.event.key);
 
       yield* scripted.emit(conditionStateOf(issue)).pipe(Effect.andThen(TestClock.adjust("1 second")));
 
       assert.deepStrictEqual(yield* observation.eligible, []);
-    }).pipe(Effect.scoped),
+    }).pipe(Effect.provide(coordinationWritesLayer), Effect.scoped),
   );
 
   it.effect("keeps a catch-up Trigger's admission offered when a redelivery fails its filters", () =>

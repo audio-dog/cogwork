@@ -83,13 +83,14 @@ describe("daemon composition", () => {
       const changes = yield* Stream.toPull(triggerObservation.changes);
       const switched = yield* rpc.SwitchWorkflow({ id: created.id, enabled: true });
       assert.isTrue(switched.workflow.enabled);
-      const admissions = yield* Stream.fromPull(Effect.succeed(changes)).pipe(
-        Stream.take(3),
+      const [admissions = []] = yield* Stream.fromPull(Effect.succeed(changes)).pipe(
+        Stream.mapEffect(() => triggerObservation.eligible),
+        Stream.filter((eligible) => eligible.length === 3),
+        Stream.take(1),
         Stream.runCollect,
       );
-      assert.lengthOf(admissions, 3);
       assert.deepStrictEqual(
-        [...admissions]
+        admissions
           .map(({ event }) => (WorkItemRef.guards.SlackMessage(event.key) ? event.key.ts : ""))
           .toSorted(),
         Object.values(fixture.timestamps).toSorted(),
