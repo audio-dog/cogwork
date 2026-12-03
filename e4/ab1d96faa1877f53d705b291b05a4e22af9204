@@ -1,0 +1,19 @@
+packages/engine/src/stack-selection.ts
+  s_62e782267193a7::t_b87ac92f5f47ca 1,102-110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e4ab1d96faa1877f53d705b291b05a4e22af9204",
+  "prompts": {},
+  "sessions": {
+    "s_62e782267193a7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3fa84031-e4eb-4c4d-bda1-8a2172470f9b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
