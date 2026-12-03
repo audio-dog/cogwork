@@ -153,13 +153,13 @@ describe("GitHub pull request reads", () => {
     },
     {
       case: "reads a merged pull request as merged, with its merge commit",
-      response: jsonResponse(pullState({ state: "closed", merged: true, merge_commit_sha: "merge-sha" })),
-      outcome: Result.succeed<PullRequestState>({ ...branches, state: "merged", mergeCommit: "merge-sha" }),
+      response: jsonResponse(pullState({ state: "closed", merged: true })),
+      outcome: Result.succeed<PullRequestState>({ ...branches, state: "merged", mergeCommit: "test-merge-sha" }),
     },
     {
       case: "fails a failed read of a pull request state, and does not report closed",
       response: jsonResponse({ message: "Not Found" }, 404),
-      outcome: Result.fail("GitHub request failed (404)"),
+      outcome: Result.fail("unavailable: GitHub request failed (404)"),
     },
   ])("$case", ({ response, outcome }) => {
     const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(response));
@@ -169,7 +169,7 @@ describe("GitHub pull request reads", () => {
       const result = yield* Effect.result(client.getPullState(repo, 1451));
 
       assert.deepStrictEqual(
-        Result.mapError(result, ({ message }) => message),
+        Result.mapError(result, ({ reason, message }) => `${reason}: ${message}`),
         outcome,
       );
     }).pipe(Effect.provide(fetchLayer(fetch)));

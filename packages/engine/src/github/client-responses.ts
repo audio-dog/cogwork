@@ -87,7 +87,7 @@ const PullStateSchema = Schema.Union([
   Schema.Struct({
     ...PullBranchesFields,
     merged: Schema.Literal(false),
-    state: Schema.Union([Schema.Literal("open"), Schema.Literal("closed")]),
+    state: Schema.Literals(["open", "closed"]),
   }),
 ]);
 
