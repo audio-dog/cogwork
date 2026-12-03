@@ -1,8 +1,10 @@
-import type { StackedOn } from "@cogwork/contracts";
+import { type StackedOn, WorkItemId, WorkItemRef } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
 
-import { verify } from "./pull-request-publication";
+import { Coordination, fold, type StackedOnRecord } from "./coordination";
+import { verify, verifyPullRequest } from "./pull-request-publication";
 import {
   belowBranch,
   issue,
@@ -19,6 +21,7 @@ import {
   type PullRequestState,
   SourceControlProvider,
 } from "./source-control";
+import { WorktreeManager } from "./worktree";
 
 interface VerificationScenario {
   readonly stackedOn: StackedOn | null;
@@ -90,5 +93,55 @@ describe("PullRequestPublication.verify", () => {
           cases.map(({ expected }) => expected),
         );
       }),
+  );
+});
+
+const otherIssue = WorkItemRef.cases.Issue.make({ workspace: workspace.config.id, id: WorkItemId.make("#999") });
+
+const verifyPullRequestItemWith = (records: ReadonlyArray<StackedOnRecord>, baseBranch: string) =>
+  verifyPullRequest({
+    workspace,
+    item: WorkItemRef.cases.PullRequest.make({ workspace: workspace.config.id, number: 1490 }),
+    branch: runBranch,
+  }).pipe(
+    Effect.provideService(SourceControlProvider, {
+      ...emptySourceControl,
+      pullRequestState: () => Effect.succeed(openBelow),
+      openPullRequests: () => Effect.succeed([{ ...openPullRequestIn(1490, runBranch, null), baseBranch }]),
+    }),
+    Effect.provide(
+      Layer.merge(
+        Layer.mock(WorktreeManager, { itemBranch: () => Effect.succeed(null) }),
+        Layer.mock(Coordination, { fold, stackedOnIn: () => Effect.succeed(records) }),
+      ),
+    ),
+  );
+
+describe("PullRequestPublication.verifyPullRequest", () => {
+  it.effect("checks the base only against the stackedOn record that matches the pull request by link key", () =>
+    Effect.gen(function* () {
+      const stackedIssue = { item: issue, stackedOn: stackedOnBelow };
+      const cases = [
+        {
+          records: [stackedIssue],
+          baseBranch: "main",
+          expected: `pull request #1490 has base main, but the expected base is ${belowBranch}`,
+        },
+        { records: [stackedIssue], baseBranch: belowBranch, expected: null },
+        { records: [], baseBranch: "release", expected: null },
+        { records: [{ item: otherIssue, stackedOn: stackedOnBelow }], baseBranch: "main", expected: null },
+      ];
+
+      const outcomes = yield* Effect.forEach(
+        cases,
+        ({ records, baseBranch }) => verifyPullRequestItemWith(records, baseBranch),
+        { concurrency: 1 },
+      );
+
+      assert.deepStrictEqual(
+        outcomes,
+        cases.map(({ expected }) => expected),
+      );
+    }),
   );
 });
