@@ -8,16 +8,19 @@ import { type GitHubTransport, repoPath, unavailable } from "./client-transport"
 
 const decodeStack = Schema.decodeUnknownEffect(Schema.Struct({ number: Schema.Finite }));
 
-const stackRefusals: Record<number, { readonly retryable: boolean; readonly reason: string }> = {
-  409: { retryable: true, reason: "a different request is changing the stack" },
-  422: {
-    retryable: false,
-    reason:
-      "the pull requests cannot form a stack, for example because the base of the upper one is not the head branch of the lower one",
-  },
-};
+const stackRefusals = new Map([
+  [409, { retryable: true, reason: "a different request is changing the stack" }],
+  [
+    422,
+    {
+      retryable: false,
+      reason:
+        "the pull requests cannot form a stack, for example because the base of the upper one is not the head branch of the lower one",
+    },
+  ],
+]);
 
-const refusedStatuses = Object.keys(stackRefusals).map(Number);
+const refusedStatuses = [...stackRefusals.keys()];
 
 export const make = ({ send }: GitHubTransport) => {
   const writeStack = Effect.fn("github.writeStack")(function* (
@@ -37,7 +40,7 @@ export const make = ({ send }: GitHubTransport) => {
       (response) => Effect.map(response.json, (body) => ({ status: response.status, body })),
       refusedStatuses,
     ).pipe(Effect.mapError((error) => error.error));
-    const refusal = stackRefusals[response.status];
+    const refusal = stackRefusals.get(response.status);
     if (refusal) {
       return yield* new IssueTrackerError({
         reason: "unavailable",

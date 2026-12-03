@@ -19,6 +19,7 @@ import * as Scope from "effect/Scope";
 import { Coordination, fold } from "./coordination";
 import { type BranchDivergence, GitError } from "./git";
 import { IssueTracker, IssueTrackerError } from "./issue-tracker";
+import type { PublicationInput } from "./pull-request-publication";
 import {
   belowBranch,
   issue,
@@ -171,10 +172,13 @@ const publishExecutor = (tools: ReadonlyArray<AnyTool>) => {
   return execute;
 };
 
-const callPublish = (tools: ReadonlyArray<AnyTool>, input: object) =>
+const callPublish = (tools: ReadonlyArray<AnyTool>, input: typeof PublicationInput.Encoded) =>
   Effect.promise(() => Promise.resolve(publishExecutor(tools)(input)));
 
-const publishWith = Effect.fn("test.publishWith")(function* (scenario: Scenario, input: object) {
+const publishWith = Effect.fn("test.publishWith")(function* (
+  scenario: Scenario,
+  input: typeof PublicationInput.Encoded,
+) {
   const { tools, recorder, opened } = yield* publicationTools(scenario);
   const result = yield* callPublish(tools, input);
   return {

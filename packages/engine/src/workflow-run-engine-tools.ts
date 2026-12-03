@@ -80,7 +80,7 @@ export const make = Effect.gen(function* () {
       branch,
       origin: publicationOrigin(runAndAdmission),
     };
-    const publish = (input: unknown) =>
+    const publish = (input: typeof PullRequestPublication.PublicationInput.Encoded) =>
       oneCallAtATime
         .withPermit(PullRequestPublication.publish(request, input))
         .pipe(
