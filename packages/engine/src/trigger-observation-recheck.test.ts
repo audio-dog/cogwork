@@ -1,4 +1,9 @@
-import { WorkflowCatalogKey, WorkflowDocument, WorkflowNodeId } from "@cogwork/contracts";
+import {
+  WorkflowAvailability,
+  WorkflowCatalogKey,
+  WorkflowDocument,
+  WorkflowNodeId,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
@@ -53,7 +58,7 @@ describe("TriggerObservation recheck", () => {
     const source: TriggerSource = {
       id: "clock",
       entries: clockEntries,
-      availability: () => Effect.succeed({ _tag: "Available" }),
+      availability: () => Effect.succeed(WorkflowAvailability.cases.Available.make({})),
       observe: () => Stream.empty,
       recheck: sourceRecheck,
     };

@@ -1,5 +1,6 @@
 import type { WorkflowCatalogKey, WorkflowRecord } from "@cogwork/contracts";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { matchesScheduledInstant } from "./clock-source";
@@ -30,10 +31,11 @@ const addressesSubscription = (
   observed: ReadonlyMap<string, string>,
 ) => {
   const sameScheduleWorkflow =
-    event.key._tag !== "ScheduleInstant" || event.key.workflow === subscription.workflow;
+    !Predicate.isTagged(event.key, "ScheduleInstant") || event.key.workflow === subscription.workflow;
   const sameWorkspace = event.workspace === null || subscription.workspaces.includes(event.workspace);
   const sameSchedule =
-    event.key._tag !== "ScheduleInstant" || matchesScheduledInstant(subscription, event.key.instantMillis);
+    !Predicate.isTagged(event.key, "ScheduleInstant") ||
+    matchesScheduledInstant(subscription, event.key.instantMillis);
   const sameTarget =
     event.target === undefined ||
     (event.target.workflow === subscription.workflow && event.target.trigger === subscription.trigger);
@@ -64,7 +66,7 @@ export const matchTriggerEvent = (subscriptions: ReadonlyArray<TriggerSubscripti
   const matched = addressedSubscriptions(subscriptions, event).filter((subscription) =>
     passesTriggerFilters(subscription, event),
   );
-  return event.key._tag === "ScheduleInstant" ? matched.slice(0, 1) : matched;
+  return Predicate.isTagged(event.key, "ScheduleInstant") ? matched.slice(0, 1) : matched;
 };
 
 const recordSubscriptions = (
@@ -74,7 +76,9 @@ const recordSubscriptions = (
 ) => {
   const document = record.publishedCopy;
   if (!record.enabled || document === null) return [];
-  const workspaces = document.workspaces._tag === "Listed" ? document.workspaces.workspaces : everyWorkspace;
+  const workspaces = Predicate.isTagged(document.workspaces, "Listed")
+    ? document.workspaces.workspaces
+    : everyWorkspace;
   return document.triggers.map(
     (trigger) =>
       ({

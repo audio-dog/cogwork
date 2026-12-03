@@ -178,7 +178,7 @@ describe("reuses the reads of an issue whose change time did not move", () => {
       const fresh = yield* observePolls(sourceOver(states.slice(-1), []), 1);
 
       assert.deepStrictEqual(
-        reads.filter(({ poll }) => poll === states.length).map(({ read }) => read),
+        reads.flatMap(({ poll, read }) => (poll === states.length ? [read] : [])),
         lastPollReads,
       );
       assert.deepStrictEqual(reused, fresh);

@@ -1,4 +1,10 @@
-import { type HandbackRecord, ParkRecord, WorkflowCatalogKey, WorkItemId } from "@cogwork/contracts";
+import {
+  type HandbackRecord,
+  ParkReason,
+  ParkRecord,
+  WorkflowCatalogKey,
+  WorkItemId,
+} from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
@@ -166,7 +172,12 @@ layer(NodeServices.layer)((it) => {
               claim: null,
               attempts: [],
               handbacks: recorded,
-              parks: [ParkRecord.make({ reason: { _tag: "Stuck", summary: "needs a person" }, atMillis: 1 })],
+              parks: [
+                ParkRecord.make({
+                  reason: ParkReason.cases.Stuck.make({ summary: "needs a person" }),
+                  atMillis: 1,
+                }),
+              ],
               revision: { observed: event.revision, processed: {} },
             },
             "cogwork",

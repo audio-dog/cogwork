@@ -1,14 +1,18 @@
 import {
+  Cause,
   IssueTrackerType,
   keyOf,
   LineageId,
   localOwnerId,
+  WorkflowAvailability,
   WorkflowCatalogKey,
   WorkflowDocument,
   WorkflowId,
   WorkflowNodeId,
   type WorkflowRecord,
+  WorkflowWorkspaceSelection,
   WorkItemId,
+  WorkItemRef,
   WorkspaceConfig,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -23,19 +27,19 @@ import { clockEntries } from "./clock-source";
 import { Coordination, type CoordinationService, fold } from "./coordination";
 import { DaemonEventBus, make as makeDaemonEventBus } from "./daemon-event-bus";
 import {
+  emptyLayer as emptyIssueTrackerLayer,
   IssueTracker,
   type IssueTrackerError,
-  makeEmpty as makeEmptyIssueTracker,
   type TrackerItem,
 } from "./issue-tracker";
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry, type WorkspaceRegistryService } from "./registry-service";
-import { makeScriptedSource } from "./scripted-source";
+import { scriptedSource } from "./scripted-source";
 import { make } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { layer as assigneeGateLayer } from "./trigger-observation-assignees";
 import {
-  makeMemoryTriggerObservationStore,
+  memoryTriggerObservationStoreLayer,
   TriggerObservationStore,
   type TriggerObservationStoreService,
 } from "./trigger-observation-store";
@@ -65,7 +69,7 @@ export const scheduleParameters = [
 export const scheduledInstant = Date.UTC(2025, 0, 1);
 export const document = WorkflowDocument.make({
   name: "Daily summary",
-  workspaces: { _tag: "Listed", workspaces: [] },
+  workspaces: WorkflowWorkspaceSelection.cases.Listed.make({ workspaces: [] }),
   triggers: [
     {
       id: triggerId,
@@ -90,15 +94,14 @@ export const record = (enabled: boolean, publishedCopy = document): WorkflowReco
   readiness: [],
 });
 
-export const workItem = {
-  _tag: "ScheduleInstant",
+export const workItem = WorkItemRef.cases.ScheduleInstant.make({
   workflow: workflowId,
   instantMillis: scheduledInstant,
-} as const;
+});
 export const event = {
   key: workItem,
   revision: String(scheduledInstant),
-  cause: { _tag: "Unknown" },
+  cause: Cause.cases.Unknown.make({}),
   atMillis: scheduledInstant,
   entry,
   workspace: null,
@@ -143,12 +146,12 @@ export const ungatedWorkspace: RegisteredWorkspace = {
 };
 export const selectedDocument = WorkflowDocument.make({
   ...document,
-  workspaces: { _tag: "Listed", workspaces: [selectedWorkspaceId] },
+  workspaces: WorkflowWorkspaceSelection.cases.Listed.make({ workspaces: [selectedWorkspaceId] }),
 });
 export const selectedIssueId = WorkItemId.make("#1");
 export const selectedEvent = {
   ...event,
-  key: { _tag: "Issue", workspace: selectedWorkspaceId, id: selectedIssueId },
+  key: WorkItemRef.cases.Issue.make({ workspace: selectedWorkspaceId, id: selectedIssueId }),
   workspace: selectedWorkspaceId,
   revision: "issue-1",
   assignees: ["owner"],
@@ -180,7 +183,7 @@ export const notBlockedLabelDocument = (triggerEntry: WorkflowCatalogKey) =>
 export const labelledIssueEvent = (id: WorkItemId, atMillis: number) =>
   ({
     ...selectedEvent,
-    key: { _tag: "Issue", workspace: selectedWorkspaceId, id },
+    key: WorkItemRef.cases.Issue.make({ workspace: selectedWorkspaceId, id }),
     entry: issueHasLabelKey,
     revision: `label:ready-for-agent:${atMillis}`,
     atMillis,
@@ -205,16 +208,19 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
     const observed = yield* Ref.make(0);
     const sourceRevision = yield* Ref.make<string | null>(null);
     const assigneeReads = yield* Ref.make<ReadonlyArray<WorkItemId>>([]);
-    const scripted = yield* makeScriptedSource(
+    const scripted = yield* scriptedSource(
       options.source?.id ?? "clock",
       options.source?.entries ?? clockEntries,
     );
-    const memoryStore = yield* makeMemoryTriggerObservationStore;
+    const memoryStore = yield* Effect.provide(
+      Effect.service(TriggerObservationStore),
+      memoryTriggerObservationStoreLayer,
+    );
     const store = options.store ?? memoryStore;
     const bus = yield* makeDaemonEventBus;
     const readAssignees = options.assignees ?? (() => Effect.succeed(["owner"]));
     const tracker = {
-      ...(yield* makeEmptyIssueTracker),
+      ...(yield* Effect.provide(Effect.service(IssueTracker), emptyIssueTrackerLayer)),
       observe: () =>
         options.observedItems === undefined
           ? Effect.die("the assignee gate read the whole Workspace")
@@ -223,7 +229,8 @@ export const makeWorkspaceObservation = Effect.fn("TriggerObservationTest.makeWo
         Ref.update(assigneeReads, (reads) => [...reads, itemId]).pipe(Effect.andThen(readAssignees(itemId))),
     };
     const coordination =
-      options.coordination ?? coordinationService(memoryStore.processed, observed, sourceRevision);
+      options.coordination ??
+      coordinationService(Effect.orDie(memoryStore.processed), observed, sourceRevision);
     const observation = yield* make.pipe(
       Effect.provide(observationServicesLayer),
       Effect.provideService(Workflows, workflowService(current)),
@@ -269,7 +276,7 @@ export const granolaTriggers = ["first", "second"].map((id) => ({
 }));
 export const granolaDocument = WorkflowDocument.make({
   name: "Granola",
-  workspaces: { _tag: "Listed", workspaces: [] },
+  workspaces: WorkflowWorkspaceSelection.cases.Listed.make({ workspaces: [] }),
   triggers: granolaTriggers,
   operations: [],
 });
@@ -339,7 +346,7 @@ const failOnFirstStart = (failure: SourceFailure) => (count: number) =>
 export const sourceFailingOnce = (starts: Ref.Ref<number>, failure: SourceFailure): TriggerSource => ({
   id: "clock",
   entries: clockEntries,
-  availability: () => Effect.succeed({ _tag: "Available" }),
+  availability: () => Effect.succeed(WorkflowAvailability.cases.Available.make({})),
   observe: (subscriptions) =>
     subscriptions.length === 0
       ? Stream.empty

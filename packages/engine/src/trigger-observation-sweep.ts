@@ -1,7 +1,8 @@
-import { keyOf, type WorkflowDocument } from "@cogwork/contracts";
+import { keyOf, type WorkflowDocument, WorkItemRef } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 
 import { sweepKey } from "./clock-source";
 import { Coordination, type CoordinationView } from "./coordination";
@@ -33,12 +34,12 @@ const trackerSystemsOf = (document: WorkflowDocument | null) =>
 const subscriptionParameter = (subscription: TriggerSubscription, id: string) =>
   subscription.parameters.find((parameter) => parameter.id === id)?.value;
 
-const sweepFailure = (error: unknown) =>
+const sweepFailure = (error: Error | string) =>
   new SourceFailure({
     source: "clock",
     reason: "unavailable",
     retryAfterMillis: null,
-    message: error instanceof Error ? error.message : String(error),
+    message: Predicate.isString(error) ? error : error.message,
   });
 
 const servesSystems = (systems: ReadonlySet<string>, trackerType: string) =>
@@ -108,7 +109,7 @@ export const make = Effect.gen(function* () {
   });
 
   const readItemView = (workspace: RegisteredWorkspace) => (item: TrackerItem) => {
-    const key = { _tag: "Issue", workspace: workspace.config.id, id: item.id } as const;
+    const key = WorkItemRef.cases.Issue.make({ workspace: workspace.config.id, id: item.id });
     return Effect.map(coordination.read(key), (view) => ({ item, key, view, workspace }));
   };
 
@@ -177,7 +178,7 @@ export const make = Effect.gen(function* () {
         (admission) =>
           admission.subscription.workflow === subscription.workflow &&
           admission.event.entry !== sweepKey &&
-          admission.event.key._tag !== "Issue",
+          !Predicate.isTagged(admission.event.key, "Issue"),
       )
       .reduce(withLatestAdmission, new Map<string, TriggerAdmission>());
     return yield* Effect.forEach(

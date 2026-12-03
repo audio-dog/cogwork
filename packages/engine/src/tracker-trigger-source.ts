@@ -1,5 +1,6 @@
 import {
   Cause,
+  type ControlStoreFailure,
   keyOf,
   type WorkflowActionOrigin,
   WorkflowAvailability,
@@ -90,7 +91,7 @@ const unknownCause = Cause.cases.Unknown.make({});
 const causeOf = (origin: WorkflowActionOrigin | null): Cause =>
   origin === null ? unknownCause : Cause.cases.Cogwork.make({ origin: origin.item, lineage: origin.lineage });
 
-const unknownCauseAfterWarning = (error: unknown) =>
+const unknownCauseAfterWarning = (error: ControlStoreFailure) =>
   Effect.logWarning("Workflow artifact origin read failed", { error }).pipe(Effect.as(unknownCause));
 
 const workContextOf = (prose: TrackerProse) => providerWorkContext(prose.body, prose.comments);
@@ -128,10 +129,14 @@ interface WorkspaceConditions {
 
 const changedStates = (reported: ReportedStates, read: WorkspaceConditions) => {
   const current = new Map(read.states.map((state) => [keyOf(state.key), state] as const));
-  const ended = [...reported]
-    .filter(([item, state]) => state.workspace === read.workspace && !current.has(item))
-    .filter(([item]) => read.unread !== "every item" && !read.unread.has(item))
-    .map(([item, state]) => [item, { ...state, conditions: [] }] as const);
+  const readAndEnded = (item: WorkItemKey, state: ConditionState) =>
+    state.workspace === read.workspace &&
+    !current.has(item) &&
+    read.unread !== "every item" &&
+    !read.unread.has(item);
+  const ended = [...reported].flatMap(([item, state]) =>
+    readAndEnded(item, state) ? [[item, { ...state, conditions: [] }] as const] : [],
+  );
   return [...current, ...ended].filter(([item, state]) => !Equal.equals(reported.get(item), state));
 };
 

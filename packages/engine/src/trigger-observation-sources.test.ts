@@ -1,4 +1,5 @@
 import {
+  Cause,
   connectionIdOf,
   IssueTrackerError,
   IssueTrackerType,
@@ -7,6 +8,7 @@ import {
   WorkflowNodeId,
   type WorkflowRecord,
   WorkItemId,
+  WorkItemRef,
   WorkspaceConfig,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
@@ -21,7 +23,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { clockEntries } from "./clock-source";
 import { Coordination } from "./coordination";
-import { DaemonEventBus, make as makeDaemonEventBus } from "./daemon-event-bus";
+import { DaemonEventBus, DaemonEventInput, make as makeDaemonEventBus } from "./daemon-event-bus";
 import { granolaEntries } from "./granola-source";
 import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
 import { LinearClient } from "./linear/client";
@@ -29,7 +31,7 @@ import type { LinearTeamRef } from "./linear/client-transport";
 import { issueReadsOf } from "./linear/host";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
-import { makeScriptedSource } from "./scripted-source";
+import { scriptedSource } from "./scripted-source";
 import { trackerTriggerSourceOf, trackerTriggerEntries } from "./tracker-trigger-source";
 import { make } from "./trigger-observation";
 import {
@@ -62,7 +64,7 @@ describe("TriggerObservation", () => {
       const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
-      const scripted = yield* makeScriptedSource("clock", clockEntries);
+      const scripted = yield* scriptedSource("clock", clockEntries);
       const bus = yield* makeDaemonEventBus;
       const observation = yield* make.pipe(
         Effect.provide(observationServicesLayer),
@@ -117,7 +119,7 @@ describe("TriggerObservation", () => {
       assert.isTrue(Option.isNone(yield* Fiber.join(declined)));
       assert.strictEqual(yield* Ref.get(observed), 2);
 
-      yield* bus.publish({ _tag: "WorkflowChanged", workflow: record(false) });
+      yield* bus.publish(DaemonEventInput.WorkflowChanged({ workflow: record(false) }));
       yield* Effect.yieldNow;
 
       assert.deepStrictEqual(yield* observation.eligible, []);
@@ -268,7 +270,7 @@ describe("TriggerObservation", () => {
       yield* TestClock.adjust("60 seconds");
       const changed = commentRecord(["first", "second"]);
       yield* Ref.set(current, changed);
-      yield* bus.publish({ _tag: "WorkflowChanged", workflow: changed });
+      yield* bus.publish(DaemonEventInput.WorkflowChanged({ workflow: changed }));
       yield* Effect.yieldNow;
 
       assert.deepStrictEqual(yield* Ref.get(changedReads), [863_970_000, 863_970_000, 864_030_000]);
@@ -307,11 +309,9 @@ describe("TriggerObservation", () => {
       yield* TestClock.adjust("10 seconds");
       assert.strictEqual(yield* Ref.get(starts), 1);
 
-      yield* bus.publish({
-        _tag: "ConnectionsChanged",
-        connections: { connections: [] },
-        danglingWorkspaces: [],
-      });
+      yield* bus.publish(
+        DaemonEventInput.ConnectionsChanged({ connections: { connections: [] }, danglingWorkspaces: [] }),
+      );
       yield* Effect.yieldNow;
       assert.strictEqual(yield* Ref.get(starts), 2);
     }).pipe(Effect.scoped),
@@ -328,7 +328,7 @@ describe("TriggerObservation", () => {
       const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
-      const scripted = yield* makeScriptedSource("granola", granolaEntries);
+      const scripted = yield* scriptedSource("granola", granolaEntries);
       const bus = yield* makeDaemonEventBus;
       const tracker = yield* makeEmptyIssueTracker;
       const observation = yield* make.pipe(
@@ -350,13 +350,12 @@ describe("TriggerObservation", () => {
         Effect.forkChild({ startImmediately: true }),
       );
       yield* scripted.emit({
-        key: {
-          _tag: "GranolaNote",
+        key: WorkItemRef.cases.GranolaNote.make({
           connection: connectionIdOf("granola", "person@example.com"),
           noteId: "note-before-switch-on",
-        },
+        }),
         revision: "2026-10-29T15:00:00.000Z",
-        cause: { _tag: "Unknown" },
+        cause: Cause.cases.Unknown.make({}),
         atMillis: 999,
         entry: granolaEntry,
         workspace: null,
@@ -442,7 +441,7 @@ describe("TriggerObservation", () => {
 
         assert.deepStrictEqual(
           admitted.map(({ event }) => event.key),
-          [{ _tag: "Issue", workspace: selectedWorkspaceId, id: auditIssueId }],
+          [WorkItemRef.cases.Issue.make({ workspace: selectedWorkspaceId, id: auditIssueId })],
         );
         assert.deepStrictEqual(failingHealth, [
           {

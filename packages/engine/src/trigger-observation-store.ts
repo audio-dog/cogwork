@@ -64,7 +64,7 @@ export class TriggerObservationStore extends Context.Service<
 const admissionJson = Schema.fromJsonString(TriggerAdmission);
 const encodeAdmission = Schema.encodeEffect(admissionJson);
 const decodeAdmission = Schema.decodeUnknownEffect(admissionJson);
-const storeError = (error: unknown) => new TriggerObservationStoreError({ message: String(error) });
+const storeError = (error: Error) => new TriggerObservationStoreError({ message: String(error) });
 const decodeStoredAdmission = ({ payload }: StoredAdmission) =>
   Effect.mapError(decodeAdmission(payload), storeError);
 const checkpointsOf = (rows: ReadonlyArray<StoredCheckpoint>): Checkpoints =>
@@ -219,7 +219,7 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
         ),
       { concurrency: 1, discard: true },
     );
-  const write = <A, E, R>(statements: Effect.Effect<A, E, R>) =>
+  const write = <A, E extends Error, R>(statements: Effect.Effect<A, E, R>) =>
     controlStore.withWrite(sql.withTransaction(statements)).pipe(Effect.asVoid, Effect.mapError(storeError));
   const admissionRow = (admission: TriggerAdmission) =>
     sql.and([

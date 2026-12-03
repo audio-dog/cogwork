@@ -22,7 +22,7 @@ export interface ScriptedSource {
   readonly subscriptions: Effect.Effect<ReadonlyArray<TriggerSubscription>>;
 }
 
-export const makeScriptedSource = (id: TriggerSourceId, entries: TriggerSource["entries"]) =>
+export const scriptedSource = (id: TriggerSourceId, entries: TriggerSource["entries"]) =>
   Effect.gen(function* () {
     const signals = yield* PubSub.unbounded<Take.Take<ConditionState | TriggerEvent, SourceFailure>>();
     const subscriptions = yield* Ref.make<ReadonlyArray<TriggerSubscription>>([]);

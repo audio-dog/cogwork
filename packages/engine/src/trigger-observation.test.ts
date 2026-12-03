@@ -16,7 +16,7 @@ import { granolaEntries } from "./granola-source";
 import { IssueTracker, makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
-import { makeScriptedSource } from "./scripted-source";
+import { scriptedSource } from "./scripted-source";
 import { make } from "./trigger-observation";
 import {
   coordinationService,
@@ -77,7 +77,7 @@ describe("TriggerObservation", () => {
       const store = yield* makeMemoryTriggerObservationStore;
       const observed = yield* Ref.make(0);
       const sourceRevision = yield* Ref.make<string | null>(null);
-      const scripted = yield* makeScriptedSource("clock", clockEntries);
+      const scripted = yield* scriptedSource("clock", clockEntries);
       const observation = yield* observationOf({
         workflows: listingBoth(workflowService(current)),
         coordination: coordinationService(store.processed, observed, sourceRevision),
@@ -165,7 +165,7 @@ describe("TriggerObservation", () => {
       const sourceRevision = yield* Ref.make<string | null>(null);
       const secondWrite = yield* Deferred.make<void>();
       const releaseWrite = yield* Deferred.make<void>();
-      const scripted = yield* makeScriptedSource("clock", clockEntries);
+      const scripted = yield* scriptedSource("clock", clockEntries);
       const blockedStore: TriggerObservationStoreService = {
         ...store,
         putAll: (admissions) =>
@@ -207,7 +207,7 @@ describe("TriggerObservation", () => {
       const putCount = yield* Ref.make(0);
       const failedPut = yield* Deferred.make<void>();
       const repairedPut = yield* Deferred.make<void>();
-      const scripted = yield* makeScriptedSource("clock", clockEntries);
+      const scripted = yield* scriptedSource("clock", clockEntries);
       const flakyStore: TriggerObservationStoreService = {
         ...store,
         putAll: (admissions) =>
@@ -273,7 +273,7 @@ describe("TriggerObservation", () => {
             Effect.andThen(baseCoordination.read(ref)),
           ),
       };
-      const scripted = yield* makeScriptedSource("granola", granolaEntries);
+      const scripted = yield* scriptedSource("granola", granolaEntries);
       const observation = yield* observationOf({
         workflows: workflowService(current),
         coordination,
@@ -337,7 +337,7 @@ describe("TriggerObservation", () => {
               ),
             ),
       };
-      const scripted = yield* makeScriptedSource("granola", granolaEntries);
+      const scripted = yield* scriptedSource("granola", granolaEntries);
       const observation = yield* observationOf({
         workflows: workflowService(current),
         coordination,
