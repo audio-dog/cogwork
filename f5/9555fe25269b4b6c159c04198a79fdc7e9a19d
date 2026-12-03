@@ -1,0 +1,50 @@
+packages/engine/src/start-over-fixtures.ts
+  s_b39bf2e2fa57ea::t_d983f2c626ad03 131-137,140-141,143-145,147,151
+  s_b39bf2e2fa57ea::t_e76aecf9a2eccc 32
+  s_b39bf2e2fa57ea::t_5e890b78c0c892 175
+  s_b39bf2e2fa57ea::t_c31a71d78d819f 138-139,142,146,148-149
+  s_b39bf2e2fa57ea::t_c5eb2f4856fc5d 19,29,158-160
+  s_b39bf2e2fa57ea::t_3acce9a02c5579 150
+  s_b39bf2e2fa57ea::t_62f0f4e391061e 28
+packages/engine/src/start-over.ts
+  s_b39bf2e2fa57ea::t_3c79ddd94a891a 102,105,219-228
+  s_b39bf2e2fa57ea::t_6d00f6738866a7 230
+  s_b39bf2e2fa57ea::t_6e0355b118b560 229
+  s_b39bf2e2fa57ea::t_c5eb2f4856fc5d 18,26-27,30,84-90,95-101,193-194,201,208,238
+  s_b39bf2e2fa57ea::t_455c3f6b596f05 37-39,41,91-93
+packages/engine/src/daemon-engine.ts
+  s_b39bf2e2fa57ea::t_455c3f6b596f05 303
+packages/engine/src/daemon-composition-start-over.test.ts
+  s_b39bf2e2fa57ea::t_d756c12def271f 11,32,34-35
+  s_b39bf2e2fa57ea::t_cdca15a48e703d 23
+  s_b41db5acb4ba2a::t_0834f9fbb51f5b 17-19,24,27,33
+  s_b39bf2e2fa57ea::t_738c47ea3fa92b 1-10,12-16,20-22,25-26,28-31,36-38
+packages/engine/src/start-over.test.ts
+  s_b39bf2e2fa57ea::t_87a69bf91b5997 36
+  s_b39bf2e2fa57ea::t_ca53685eb0c5c5 153-174
+  s_b39bf2e2fa57ea::t_b6dd823e784981 175-176
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f59555fe25269b4b6c159c04198a79fdc7e9a19d",
+  "prompts": {},
+  "sessions": {
+    "s_b39bf2e2fa57ea": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e5299fe6-d77c-493b-af1f-a1c8effcf1b5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b41db5acb4ba2a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "f570f015-d7a1-4155-9af9-988474ae6587",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
