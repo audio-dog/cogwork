@@ -15,6 +15,7 @@ import * as Schedule from "effect/Schedule";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import { ControlStore } from "./control-store";
+import { Coordination, type CoordinationError, type CoordinationService } from "./coordination";
 import { DaemonEventBus, DaemonEventInput } from "./daemon-event-bus";
 import { IssueTracker } from "./issue-tracker";
 import { findWorkspace } from "./registry-lookup";
@@ -22,27 +23,22 @@ import { WorkspaceRegistry } from "./registry-service";
 import { RunCancellation, RunControl, type RunControlService } from "./run-control";
 import { latestRunWhere, RunLedger, type RunLedgerError } from "./run-ledger";
 import { SourceControlProvider } from "./source-control";
+import { TriggerObservation } from "./trigger-observation";
+import { TriggerObservationStore } from "./trigger-observation-store";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
+import { WorkflowRun } from "./workflow-run";
 import { WorktreeManager } from "./worktree";
 import { branchBelongsToTicketSlug, ticketSlug } from "./worktree-naming";
-
-const coordinationTables = [
-  "trigger_admissions",
-  "coordination_source_revisions",
-  "coordination_claim_events",
-  "coordination_attempts",
-  "coordination_parks",
-  "coordination_handbacks",
-  "coordination_stacked_on",
-  "coordination_items",
-] as const;
 
 const runEndDeadline = "5 seconds";
 const claimReleaseInterval = "25 millis";
 
+const controlStoreFailure = (message: string, retryable: boolean) =>
+  ControlStoreFailure.make({ operation: "start over a work item", message, retryable });
+
 const storeFailure = (message: string, retryable: boolean) =>
-  Effect.fail(ControlStoreFailure.make({ operation: "start over a work item", message, retryable }));
+  Effect.fail(controlStoreFailure(message, retryable));
 
 const ledgerFailure = (error: RunLedgerError) => storeFailure(error.message, error.retryable);
 
@@ -85,23 +81,28 @@ const runDidNotEnd = (key: WorkItemKey) =>
     message: `A Run of ${key} did not stop in ${runEndDeadline}. Cogwork deleted nothing. Try again.`,
   });
 
-const claimHeld = (sql: SqlClient.SqlClient, key: WorkItemKey) =>
-  sql<{ readonly action: string }>`
-    SELECT action FROM coordination_claim_events
-    WHERE work_item = ${key}
-    ORDER BY sequence DESC
-    LIMIT 1
-  `.pipe(Effect.map((latest) => latest[0]?.action === "claim"));
+const runActive = (key: WorkItemKey) =>
+  new StartOverRefused({
+    reason: "run-active",
+    message: `A Run of ${key} is active. Wait for it to end, then start over.`,
+  });
 
-const refuseWhileClaimed = (sql: SqlClient.SqlClient, key: WorkItemKey) =>
-  claimHeld(sql, key).pipe(
+const refusedByClaim = (key: WorkItemKey) => (error: CoordinationError) =>
+  Effect.fail(
+    error.reason === "claim-held" ? runActive(key) : controlStoreFailure(error.message, error.retryable),
+  );
+
+const claimHeld = (coordination: CoordinationService, item: TrackerItem) =>
+  coordination.read(item).pipe(
+    Effect.map(({ claim }) => claim !== null),
+    Effect.catchTag("CoordinationError", refusedByClaim(keyOf(item))),
+  );
+
+const refuseWhileClaimed = (coordination: CoordinationService, item: TrackerItem) =>
+  claimHeld(coordination, item).pipe(
     Effect.filterOrFail(
       (held) => !held,
-      () =>
-        new StartOverRefused({
-          reason: "run-active",
-          message: `A Run of ${key} is active. Wait for it to end, then start over.`,
-        }),
+      () => runActive(keyOf(item)),
     ),
   );
 
@@ -189,20 +190,22 @@ export const startOver = Effect.fn("Daemon.StartOver")(
     const store = yield* ControlStore;
     const plans = yield* WorkflowActionPlanStore;
     const ledger = yield* RunLedger;
+    const coordination = yield* Coordination;
+    const observationStore = yield* TriggerObservationStore;
     const runs = yield* ledger.runsForItem(item.workspace, workItem);
     const activeRuns = runs.filter((run) => run.status === "running");
     const worktreeTarget = yield* itemWorktreeTarget(item, runs);
     if (activeRuns.length > 0) {
       yield* Effect.forEach(activeRuns, stopRun(yield* RunControl), { concurrency: 1, discard: true }).pipe(
         Effect.andThen(
-          claimHeld(sql, key).pipe(
+          claimHeld(coordination, item).pipe(
             Effect.repeat({ until: (held) => !held, schedule: Schedule.spaced(claimReleaseInterval) }),
           ),
         ),
         Effect.timeoutOrElse({ duration: runEndDeadline, orElse: () => Effect.fail(runDidNotEnd(key)) }),
       );
     }
-    yield* refuseWhileClaimed(sql, key);
+    yield* refuseWhileClaimed(coordination, item);
     const pullRequestTarget = yield* cogworkPullRequest(item);
     if (pullRequestTarget !== null) {
       const sourceControl = yield* SourceControlProvider;
@@ -213,22 +216,18 @@ export const startOver = Effect.fn("Daemon.StartOver")(
     if (worktreeTarget !== null) {
       yield* (yield* WorktreeManager).removeItemWorktree(worktreeTarget.workspace, worktreeTarget.branch);
     }
-    yield* refuseWhileClaimed(sql, key).pipe(
-      Effect.andThen(
-        Effect.forEach(
-          coordinationTables,
-          (table) => sql`DELETE FROM ${sql(table)} WHERE work_item = ${key}`,
-          {
-            concurrency: 1,
-            discard: true,
-          },
-        ),
-      ),
-      Effect.andThen(plans.removeItem(key)),
-      Effect.andThen(ledger.deleteRunsForItem(item.workspace, workItem)),
-      sql.withTransaction,
-      store.withWrite,
-    );
+    yield* coordination
+      .startOver(item)
+      .pipe(
+        Effect.catchTag("CoordinationError", refusedByClaim(key)),
+        Effect.andThen(observationStore.removeItem(key)),
+        Effect.andThen(plans.removeItem(key)),
+        Effect.andThen(ledger.deleteRunsForItem(item.workspace, workItem)),
+        sql.withTransaction,
+        store.withWrite,
+      );
+    yield* (yield* TriggerObservation).startOver(item);
+    yield* (yield* WorkflowRun).startOver(key);
     yield* (yield* DaemonEventBus).publish(
       DaemonEventInput.ItemStartedOver({ workspace: item.workspace, workItem }),
     );
@@ -236,6 +235,7 @@ export const startOver = Effect.fn("Daemon.StartOver")(
   },
   Effect.catchTags({
     SqlError: (error) => storeFailure(error.message, true),
+    TriggerObservationStoreError: (error) => storeFailure(error.message, true),
     RunLedgerError: ledgerFailure,
     GitError: (error) =>
       gitRefusal(

@@ -33,6 +33,7 @@ import {
   itemGit,
   layerWith,
   lineageOf,
+  MemoryStartOvers,
   operation,
   otherIssue,
   ParkNoticeDeletes,
@@ -147,6 +148,30 @@ describe("startOver", () => {
       assert.deepStrictEqual(yield* rowCounts(issue), { ...seededCounts, coordination_claim_events: 3 });
       assert.deepStrictEqual(yield* Ref.get((yield* WorktreeRecorder).deletedBranches), []);
     }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.effect(
+    "starts the item over in Trigger observation and in the Workflow runner, and in neither when it refuses",
+    () =>
+      Effect.gen(function* () {
+        yield* seed(issue);
+        const coordination = yield* makeControlStoreCoordination;
+        const claim = yield* coordination.claim(issue, { operation, lineage: lineageOf(issue) });
+        const startOvers = yield* MemoryStartOvers;
+
+        yield* refusalOf(issue);
+        const afterRefusal = yield* Ref.get(startOvers);
+        yield* coordination.release(issue, claim);
+        yield* startOver({ item: issue });
+
+        assert.deepStrictEqual(
+          { afterRefusal, afterStartOver: yield* Ref.get(startOvers) },
+          {
+            afterRefusal: [],
+            afterStartOver: [`Trigger observation ${keyOf(issue)}`, `Workflow runner ${keyOf(issue)}`],
+          },
+        );
+      }).pipe(Effect.provide(testLayer)),
   );
 
   it.effect("deletes no coordination record when the action plans cannot be deleted", () =>
