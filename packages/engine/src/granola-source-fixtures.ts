@@ -21,7 +21,7 @@ import type { Credential } from "./credential-store";
 import {
   type GranolaNoteSnapshot,
   type GranolaSourceAdapter,
-  makeGranolaSourceAdapters,
+  granolaSourceAdaptersOf,
 } from "./granola-source-adapters";
 import type { TriggerSubscription } from "./trigger-source";
 
@@ -178,5 +178,5 @@ export const httpAdapters = (
     const clientContext = yield* Layer.build(
       FetchHttpClient.layer.pipe(Layer.provide(Layer.succeed(FetchHttpClient.Fetch, fetch))),
     );
-    return makeGranolaSourceAdapters(Context.get(clientContext, HttpClient.HttpClient));
+    return granolaSourceAdaptersOf(Context.get(clientContext, HttpClient.HttpClient));
   });

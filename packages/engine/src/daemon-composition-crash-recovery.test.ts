@@ -1,4 +1,13 @@
-import { keyOf, LineageId, RunId, type RunRecord, WorkItemId, WorkspaceId } from "@cogwork/contracts";
+import {
+  Cause,
+  keyOf,
+  LineageId,
+  RunId,
+  type RunRecord,
+  WorkItemId,
+  WorkItemRef,
+  WorkspaceId,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as TestClock from "effect/testing/TestClock";
@@ -7,15 +16,14 @@ import { Coordination } from "./coordination";
 import { harnessName, startHeartbeats, testLayer } from "./daemon-composition-fixtures";
 import * as RunLedger from "./run-ledger";
 
-const crashedIssue = {
-  _tag: "Issue",
+const crashedIssue = WorkItemRef.cases.Issue.make({
   workspace: WorkspaceId.make("github"),
   id: WorkItemId.make("#1"),
-} as const;
+});
 
 const claimCrashedIssue = Effect.fn("DaemonCompositionTest.claimCrashedIssue")(function* () {
   const coordination = yield* Coordination;
-  yield* coordination.observe(crashedIssue, "label:needs-triage:1", { _tag: "Unknown" });
+  yield* coordination.observe(crashedIssue, "label:needs-triage:1", Cause.cases.Unknown.make({}));
   yield* coordination.claim(crashedIssue, {
     operation: { workflow: "coding", operation: "triage" },
     lineage: { root: LineageId.make(keyOf(crashedIssue)), parent: null, hop: 0 },

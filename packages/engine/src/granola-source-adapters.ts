@@ -414,7 +414,7 @@ const mcpAdapter = (client: HttpClient.HttpClient) =>
       ),
   }) satisfies GranolaSourceAdapter;
 
-export const makeGranolaSourceAdapters = (client: HttpClient.HttpClient) =>
+export const granolaSourceAdaptersOf = (client: HttpClient.HttpClient) =>
   ({
     rest: restAdapter(client),
     mcp: mcpAdapter(client),

@@ -149,7 +149,7 @@ function pollGranola(
   });
 }
 
-export const makeGranolaSource = (
+export const granolaSourceOf = (
   connections: ConnectionStoreService,
   adapters: GranolaSourceAdapters,
   coordination: CoordinationService,

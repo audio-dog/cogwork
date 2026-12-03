@@ -13,6 +13,7 @@ import {
 } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
@@ -20,7 +21,12 @@ import * as SqlClient from "effect/sql/SqlClient";
 import type * as SqlConnection from "effect/sql/SqlConnection";
 
 import { ControlStore } from "./control-store";
-import { CoordinationError, type CoordinationLedger, coordinationFromAuthority } from "./coordination";
+import {
+  Coordination,
+  CoordinationError,
+  type CoordinationLedger,
+  coordinationFromAuthority,
+} from "./coordination";
 
 const StoredClaimEvent = Schema.Struct({
   sequence: Schema.Finite,
@@ -401,3 +407,5 @@ const makeControlStoreAuthority = () =>
   });
 
 export const makeControlStoreCoordination = coordinationFromAuthority(makeControlStoreAuthority());
+
+export const layer = Layer.effect(Coordination, makeControlStoreCoordination);
