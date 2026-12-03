@@ -217,6 +217,35 @@ layer(NodeServices.layer)((it) => {
     }).pipe(Effect.provide(coordinationWritesLayer), Effect.scoped),
   );
 
+  it.effect("observes an item's Source revision again, and offers the item, after Start over", () =>
+    Effect.gen(function* () {
+      const { observation, scripted, observed, store, coordination } = yield* makeWorkspaceObservation({
+        document: yield* notBlockedLabelDocument(issueHasLabelKey),
+        source: github,
+      });
+      const issue = passingIssue("#1");
+      const read = () =>
+        scripted
+          .emit(conditionStateOf(issue, notBlockedVerdict(true)))
+          .pipe(Effect.andThen(TestClock.adjust("1 second")));
+      yield* read();
+      const [match] = yield* observation.eligible;
+      if (match === undefined) return assert.fail("expected the item to be offered");
+      yield* store.complete(match, "acted");
+      yield* (yield* CoordinationWrites).publish(issue.key);
+      yield* TestClock.adjust("1 second");
+      assert.deepStrictEqual(yield* observation.eligible, []);
+
+      yield* coordination.startOver(issue.key);
+      yield* store.removeItem(keyOf(issue.key));
+      yield* observation.startOver(issue.key);
+      yield* read();
+
+      assert.strictEqual(yield* Ref.get(observed), 2);
+      assert.deepStrictEqual(itemsOf(yield* observation.eligible), [keyOf(issue.key)]);
+    }).pipe(Effect.provide(coordinationWritesLayer), Effect.scoped),
+  );
+
   it.effect(
     "rebuilds unprocessed matches from the first read after a start, and withdraws their open rows",
     () =>

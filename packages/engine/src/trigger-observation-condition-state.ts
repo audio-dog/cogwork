@@ -33,7 +33,7 @@ const conditionIdentity = (event: TriggerEvent) =>
 
 interface HeldConditions {
   readonly items: ReadonlyMap<WorkItemKey, ReadonlyMap<string, TriggerEvent>>;
-  readonly settled: ReadonlyMap<string, string>;
+  readonly settled: ReadonlyMap<WorkItemKey, ReadonlyMap<string, string>>;
 }
 
 interface ConditionDecision {
@@ -83,7 +83,9 @@ const settleDecision = (current: HeldConditions, { event, addressed, unprocessed
   if (!isStillHeld || unprocessed.length > 0) return current;
   const items = withoutEvent(current.items, event);
   if (addressed.length === 0) return { ...current, items };
-  return { items, settled: new Map(current.settled).set(conditionIdentity(event), event.revision) };
+  const item = keyOf(event.key);
+  const settledOfItem = new Map(current.settled.get(item)).set(conditionIdentity(event), event.revision);
+  return { items, settled: new Map(current.settled).set(item, settledOfItem) };
 };
 
 const reportedConditions = (
@@ -94,7 +96,13 @@ const reportedConditions = (
   const next = new Map(events.map((event) => [conditionIdentity(event), event]));
   const isChanged = !Equal.equals(current.items.get(item) ?? new Map<string, TriggerEvent>(), next);
   const items = next.size === 0 ? without(current.items, item) : new Map(current.items).set(item, next);
-  const settled = new Map([...current.settled].filter(([identity]) => !next.has(identity)));
+  const stillSettled = new Map(
+    [...(current.settled.get(item) ?? [])].filter(([identity]) => !next.has(identity)),
+  );
+  const settled =
+    stillSettled.size === 0
+      ? without(current.settled, item)
+      : new Map(current.settled).set(item, stillSettled);
   return [isChanged, { items, settled }] as const;
 };
 
@@ -111,7 +119,7 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
         Ref.get(held),
         (current) =>
           heldEvent(current, event)?.revision === event.revision ||
-          current.settled.get(conditionIdentity(event)) === event.revision,
+          current.settled.get(keyOf(event.key))?.get(conditionIdentity(event)) === event.revision,
       );
 
     const report = (item: WorkItemKey, events: ReadonlyArray<TriggerEvent>) =>
@@ -126,6 +134,11 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
         Effect.map(Ref.get(held), ({ items }) => [...(items.get(item)?.values() ?? [])]),
       items: Effect.map(Ref.get(held), ({ items }) => [...items.keys()]),
       clearSettled: Ref.update(held, (current) => ({ ...current, settled: new Map() })),
+      startOver: (item: WorkItemKey) =>
+        Ref.update(held, ({ items, settled }) => ({
+          items: without(items, item),
+          settled: without(settled, item),
+        })),
       settle: (decisions: ReadonlyArray<ConditionDecision>) =>
         Ref.update(held, (current) => decisions.reduce(settleDecision, current)),
     };

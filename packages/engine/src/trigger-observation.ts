@@ -1,8 +1,10 @@
 import {
   type ControlStoreFailure,
+  keyOf,
   type SchedulerQueue,
   type TriggerSourceHealth,
   type WorkflowCatalog,
+  type WorkItemRef,
 } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -36,6 +38,9 @@ export interface TriggerObservationService {
   readonly health: Effect.Effect<ReadonlyArray<TriggerSourceHealth>>;
   readonly catalog: WorkflowCatalog["entries"];
   readonly refresh: Effect.Effect<void>;
+  // Drops what Trigger observation and its sources hold in memory about the item, so the next read
+  // of the item reports it as new. Start over calls it after it deletes the item's records.
+  readonly startOver: (ref: WorkItemRef) => Effect.Effect<void>;
 }
 
 export const make = Effect.gen(function* () {
@@ -70,6 +75,16 @@ export const make = Effect.gen(function* () {
     publishedSubscriptions: publishedSubscriptions(),
   });
 
+  const startOver = Effect.fn("TriggerObservation.startOver")(function* (ref: WorkItemRef) {
+    const item = keyOf(ref);
+    yield* conditionState.startOver(item);
+    yield* Effect.forEach(sources, (source) => source.startOver?.(item) ?? Effect.void, {
+      concurrency: 1,
+      discard: true,
+    });
+    yield* decisions.enqueue([item]);
+  });
+
   return {
     eligible,
     queue,
@@ -80,6 +95,7 @@ export const make = Effect.gen(function* () {
     health: Effect.map(Ref.get(health), (current) => [...current.values()]),
     catalog: sources.flatMap(({ entries }) => entries),
     refresh: refresh(),
+    startOver,
   } satisfies TriggerObservationService;
 });
 
@@ -93,6 +109,7 @@ const unavailableObservation: TriggerObservationService = {
   health: Effect.succeed([]),
   catalog: [],
   refresh: Effect.void,
+  startOver: () => Effect.void,
 };
 
 export const TriggerObservation = Context.Reference<TriggerObservationService>(

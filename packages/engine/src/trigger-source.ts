@@ -9,6 +9,7 @@ import {
   WorkflowId,
   WorkflowNodeId,
   WorkflowParameterValue,
+  type WorkItemKey,
   WorkItemRef,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -178,6 +179,9 @@ export interface TriggerSource<Report extends ConditionState | TriggerEvent = Co
     event: TriggerEvent,
     subscription: TriggerSubscription,
   ) => Effect.Effect<Recheck, SourceFailure>;
+  // Drops the source's last report of the item, so its next read reports the item's Condition
+  // state again although the state did not change.
+  readonly startOver?: (item: WorkItemKey) => Effect.Effect<void>;
 }
 
 export type Recheck = Data.TaggedEnum<{
@@ -229,6 +233,11 @@ export const combineTriggerSources = (sources: ReadonlyArray<TriggerSource>) =>
         recheck: (event, subscription) =>
           grouped.find((source) => ownsEntry(source, event.entry))?.recheck?.(event, subscription) ??
           Effect.succeed(Recheck.Matches()),
+        startOver: (item) =>
+          Effect.forEach(grouped, (source) => source.startOver?.(item) ?? Effect.void, {
+            concurrency: 1,
+            discard: true,
+          }),
       }) satisfies TriggerSource,
   );
 

@@ -348,7 +348,7 @@ export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
     pending: [],
     admitted: 0,
   });
-  return <R>(
+  const observe = <R>(
     read: (
       checkpoint: ProviderPollCheckpoint<Cursor>,
     ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
@@ -361,4 +361,10 @@ export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
         ),
       ),
     );
+  const startOver = (item: WorkItemKey) =>
+    Ref.update(state, (current) => ({
+      ...current,
+      reported: new Map([...current.reported].filter(([reported]) => reported !== item)),
+    }));
+  return { observe, startOver };
 };
