@@ -511,11 +511,18 @@ describe("resolveRunPlan", () => {
       profile: "read-only" as const,
       tools: ["issue-search", "pull-request"],
     },
-  ])("lists $tools for $name", ({ profile, tools }) =>
+    {
+      name: "a writable Run with no Workspace checkout",
+      profile: "full" as const,
+      workspaceCheckout: null,
+      tools: ["issue-search", "pull-request"],
+    },
+  ])("lists $tools for $name", ({ profile, tools, ...checkout }) =>
     Effect.gen(function* () {
       const facts = yield* issueFacts();
       const plan = resolvedPlan({
         ...facts,
+        ...checkout,
         operation: { ...facts.operation, permissionProfile: profile },
       });
       assert.deepStrictEqual(plan.tools, tools);

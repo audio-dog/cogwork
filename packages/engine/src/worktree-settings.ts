@@ -12,3 +12,6 @@ export const remoteOf = (config?: WorktreeSettings) => config?.remote ?? "origin
 export const baseBranchOf = (config?: WorktreeSettings) => config?.baseBranch ?? "main";
 
 export const linkPathsFor = (config?: WorktreeSettings) => [...new Set(config?.linkPaths ?? [])];
+
+export const declaresSetup = (config?: WorktreeSettings) =>
+  Boolean(config?.setup?.length || config?.linkPaths?.length);

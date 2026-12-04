@@ -128,8 +128,10 @@ const actionToolsFor = (operation: WorkflowOperation, catalog: WorkflowCatalog) 
     .flatMap(({ entry }) => actionEntryFor(entry)?.tools ?? []);
 };
 
-const worktreeToolsFor = ({ operation }: RunPlanFacts): ReadonlyArray<EngineToolName> =>
-  operation.permissionProfile === "read-only" ? [] : ["worktree-setup"];
+const worktreeToolsFor = ({ operation, workspaceCheckout }: RunPlanFacts): ReadonlyArray<EngineToolName> => {
+  const writableRunWithCheckout = operation.permissionProfile !== "read-only" && workspaceCheckout !== null;
+  return writableRunWithCheckout ? ["worktree-setup"] : [];
+};
 
 const engineToolsFor = (facts: RunPlanFacts) =>
   new Set([...actionToolsFor(facts.operation, facts.catalog), ...worktreeToolsFor(facts)]);

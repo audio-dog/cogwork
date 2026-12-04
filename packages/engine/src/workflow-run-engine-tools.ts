@@ -17,7 +17,7 @@ import type { TriggerAdmission } from "./trigger-observation-admission";
 import type { EngineToolName } from "./workflow-action-entry";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorktreeManager } from "./worktree";
-import type { WorktreeSettings } from "./worktree-settings";
+import { declaresSetup } from "./worktree-settings";
 import * as WorktreeSetupTool from "./worktree-setup-tool";
 
 export interface RunWorktree {
@@ -40,9 +40,6 @@ const publicationOrigin = ({ run, admission }: RunAndAdmission) => {
     lineage: admission.lineage,
   });
 };
-
-const declaresSetup = (settings?: WorktreeSettings) =>
-  (settings?.setup?.length ?? 0) + (settings?.linkPaths?.length ?? 0) > 0;
 
 export const make = Effect.gen(function* () {
   const issueTracker = yield* IssueTracker;
