@@ -132,7 +132,15 @@ describe("WorkflowRun", () => {
         ),
         "waiting",
       );
-      assert.strictEqual(yield* Ref.get(starts), 0);
+      assert.deepStrictEqual(
+        {
+          starts: yield* Ref.get(starts),
+          claims: yield* Ref.get(coordination.claims),
+          attempts: yield* Ref.get(coordination.attempts),
+          parks: yield* Ref.get(coordination.parks),
+        },
+        { starts: 0, claims: 0, attempts: [], parks: [] },
+      );
       assert.deepStrictEqual(yield* (yield* RunLedger).listRuns(10), []);
       assert.isNull(yield* coordination.processed);
       assert.lengthOf(yield* observationStore.admissions, 1);
@@ -161,7 +169,7 @@ describe("WorkflowRun", () => {
     Effect.gen(function* () {
       const read = RunPlanWorkContextProse.make({ body: "Body read before the Claim", comments: [] });
       const { runner } = yield* testProgram([completed], {
-        recheck: Recheck.Matches({ workContext: read }),
+        recheck: Recheck.Matches({ workContext: read, stackedOn: undefined }),
       });
 
       yield* runner.execute(admission);

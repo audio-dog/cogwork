@@ -207,14 +207,14 @@ export const trackerTriggerSourceOf = (
       ),
     );
 
-  const filtersWithStackOf = Effect.fn("TrackerTriggerSource.filtersWithStackOf")(function* (
+  const readWithStackOf = Effect.fn("TrackerTriggerSource.readWithStackOf")(function* (
     workspace: RegisteredWorkspace,
     item: ListedTrackerItem,
   ) {
     const openBlockerIds = yield* blockerIdsOf(workspace, item, undefined);
     const named = { openBlockers: item.openBlockers, openBlockerIds };
     const stackSelection = yield* stackSelectionOf(workspace, named, readPullRequests(workspace));
-    return filtersOf(named, stackSelection);
+    return { filters: filtersOf(named, stackSelection), stackSelection };
   });
 
   const itemReads = Effect.fn("TrackerTriggerSource.itemReads")(function* (
@@ -458,11 +458,11 @@ export const trackerTriggerSourceOf = (
     const endReason = issueEndReason(subscription, { id, open: item.open, labels: item.labels });
     if (endReason !== null) return ItemRead.Ended({ reason: endReason });
     const prose = yield* issueTracker.readTriggerProse(registered, id).pipe(Effect.mapError(readFailure));
-    const filters = namesStackFilter(subscription)
-      ? yield* filtersWithStackOf(registered, item)
-      : filtersOf(item, undefined);
-    yield* pollingStream.refreshFilters(keyOf(event.key), filters);
-    return ItemRead.Current({ filters, workContext: workContextOf(prose) });
+    const read = namesStackFilter(subscription)
+      ? yield* readWithStackOf(registered, item)
+      : { filters: filtersOf(item, undefined) };
+    yield* pollingStream.refreshFilters(keyOf(event.key), read.filters);
+    return ItemRead.Current({ ...read, workContext: workContextOf(prose) });
   });
 
   return {

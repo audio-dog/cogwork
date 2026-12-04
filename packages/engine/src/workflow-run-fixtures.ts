@@ -7,6 +7,7 @@ import {
   ParkRecord,
   type PluginContribution,
   Principal,
+  type StackedOn,
   type StructuredOutputCompleteValue,
   type WorkItemRef,
 } from "@cogwork/contracts";
@@ -70,6 +71,7 @@ const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<Trigg
     const handbacks = yield* Ref.make<ReadonlyArray<HandbackRecord>>([]);
     const observed = yield* Ref.make("1000");
     const claims = yield* Ref.make(0);
+    const claimedStacks = yield* Ref.make<ReadonlyArray<StackedOn | undefined>>([]);
     const activeClaim = yield* Ref.make<Claim | null>(null);
     const read = (_ref?: WorkItemRef) =>
       Effect.all(
@@ -112,8 +114,9 @@ const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<Trigg
         fold,
         read,
         stackedOnIn: () => Effect.die("unused"),
-        claim: (_ref, input) =>
+        claim: (_ref, { stackedOn, ...input }) =>
           Ref.update(claims, (current) => current + 1).pipe(
+            Effect.andThen(Ref.update(claimedStacks, (current) => [...current, stackedOn])),
             Effect.map(() => Claim.make({ ...input, by: "cogwork", claimedAtMillis: 1 })),
             Effect.tap((claim) => Ref.set(activeClaim, claim)),
           ),
@@ -145,6 +148,7 @@ const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<Trigg
       processed: Effect.map(processedAdmissions, (admissions) => admissions.at(-1)?.event.revision ?? null),
       observed,
       claims,
+      claimedStacks,
       handbacks,
     };
   });
@@ -297,7 +301,10 @@ export const testProgram = (
       Effect.provideService(SourceControlProvider, behavior.sourceControl ?? emptySourceControl),
       Effect.provideService(TriggerObservation, {
         ...observation,
-        recheck: () => Effect.succeed(behavior.recheck ?? Recheck.Matches({ workContext: undefined })),
+        recheck: () =>
+          Effect.succeed(
+            behavior.recheck ?? Recheck.Matches({ workContext: undefined, stackedOn: undefined }),
+          ),
       }),
     );
     return { runner, coordination, notifications, observationStore };

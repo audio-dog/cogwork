@@ -1,5 +1,7 @@
 import {
+  BranchName,
   RunPlanWorkContextProse,
+  StackedOn,
   WorkflowAvailability,
   WorkflowCatalogKey,
   WorkflowDocument,
@@ -17,6 +19,7 @@ import { makeEmpty as makeEmptyIssueTracker } from "./issue-tracker";
 import { emptyRegistry } from "./projector";
 import { readOnlyRegistry } from "./registry-service";
 import { scriptedSource } from "./scripted-source";
+import { StackSelection } from "./stack-selection";
 import { trackerTriggerEntries } from "./tracker-trigger-source";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import {
@@ -53,7 +56,7 @@ describe("TriggerObservation recheck", () => {
   });
   const storedBeforeTheFilter: TriggerAdmission = { event, subscription, lineage };
   const workContext = RunPlanWorkContextProse.make({ body: "Read before the Claim", comments: [] });
-  const notRead = Recheck.Matches({ workContext: undefined });
+  const notRead = Recheck.Matches({ workContext: undefined, stackedOn: undefined });
   const revisionsOf = (admissions: ReadonlyArray<TriggerAdmission>) =>
     admissions.map(({ event: admitted }) => admitted.revision);
 
@@ -122,17 +125,41 @@ describe("TriggerObservation recheck", () => {
     }).pipe(Effect.scoped),
   );
 
-  it.effect("gives the read's Work context to an item that passes its Trigger's filters", () =>
+  it.effect.each([
+    {
+      case: "gives the read's Work context to an item that passes its Trigger's filters",
+      stackSelection: undefined,
+      matches: Recheck.Matches({ workContext, stackedOn: undefined }),
+    },
+    {
+      case: "gives no stackedOn to an item that the read starts from the base branch",
+      stackSelection: StackSelection.cases.BaseBranch.make({ branch: "main" }),
+      matches: Recheck.Matches({ workContext, stackedOn: undefined }),
+    },
+    {
+      case: "gives the stackedOn of the read's selection to an item that the read stacks",
+      stackSelection: StackSelection.cases.StackedOn.make({
+        pullRequest: 21,
+        headBranch: "6-work",
+        stack: 3,
+      }),
+      matches: Recheck.Matches({
+        workContext,
+        stackedOn: StackedOn.make({ pullRequest: 21, headBranch: BranchName.make("6-work"), stack: 3 }),
+      }),
+    },
+  ])("$case", ({ stackSelection, matches }) =>
     Effect.gen(function* () {
       const unblocked = () =>
         Effect.succeed(
-          ItemRead.Current({ filters: [{ filter: notBlocked, holds: true, reason: null }], workContext }),
+          ItemRead.Current({
+            filters: [{ filter: notBlocked, holds: true, reason: null }],
+            workContext,
+            stackSelection,
+          }),
         );
 
-      assert.deepStrictEqual(
-        yield* recheckWith(filtered, storedBeforeTheFilter, unblocked),
-        Recheck.Matches({ workContext }),
-      );
+      assert.deepStrictEqual(yield* recheckWith(filtered, storedBeforeTheFilter, unblocked), matches);
     }).pipe(Effect.scoped),
   );
 

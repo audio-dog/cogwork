@@ -4,6 +4,7 @@ import {
   ParkReason,
   type RunId,
   type RunRecord,
+  type StackedOn,
   type TokenUsage,
   WorkflowActionPlan,
   type WorkflowOperationElement,
@@ -195,11 +196,20 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     return view;
   });
 
-  const claimItem = (admission: TriggerAdmission, claimed: Ref.Ref<ClaimState>, work: ClaimedWork) =>
+  const claimItem = (
+    admission: TriggerAdmission,
+    claimed: Ref.Ref<ClaimState>,
+    work: ClaimedWork,
+    stackedOn?: StackedOn,
+  ) =>
     Effect.acquireRelease(
       observationStore.putAll([admission]).pipe(
         Effect.andThen(
-          coordination.claim(admission.event.key, { operation: work.key, lineage: admission.lineage }),
+          coordination.claim(admission.event.key, {
+            operation: work.key,
+            lineage: admission.lineage,
+            stackedOn,
+          }),
         ),
         Effect.tap(() => Ref.set(claimed, work)),
         Effect.tap(() => triggerObservation.clearRejection(admission)),

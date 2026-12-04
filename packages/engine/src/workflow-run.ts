@@ -197,7 +197,7 @@ export const make = Effect.gen(function* () {
     }
 
     const preparing = RunAttempts.ClaimState.Claimed({ key, run: null, lineageParent: null });
-    const claim = pendingClaim ?? (yield* claimItem(admission, claimed, preparing));
+    const claim = pendingClaim ?? (yield* claimItem(admission, claimed, preparing, current.stackedOn));
     if (yield* parkCappedLineage(admission, key)) return "completed" as const;
     const startedAtMillis = yield* Clock.currentTimeMillis;
     const runWorkspace = runWorkspaceOf(admission);
