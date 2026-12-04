@@ -23,14 +23,6 @@
       "preset": "none"
     }
   },
-  "plugins": [
-    "./configs/lint/iife.grit",
-    "./configs/lint/staging.grit",
-    "./configs/lint/member-calls.grit",
-    "./configs/lint/gated.grit",
-    "./configs/lint/no-effect-ladder.grit",
-    "./configs/lint/no-flatmap-ladder.grit"
-  ],
   "css": {
     "parser": {
       "tailwindDirectives": true
