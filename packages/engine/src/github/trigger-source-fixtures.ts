@@ -126,6 +126,9 @@ export const issue = (number: number, isPullRequest = false) => ({
 export const collaboratorPermission = (_target: GitHubRepoRef, login: string) =>
   Effect.succeed(login === "maintainer" ? "write" : "read");
 
+export const labelEvents: GitHubClientService["listIssueEvents"] = (_target, number) =>
+  Effect.succeed([{ id: number, event: "labeled", labelName: "needs-triage", createdAtMillis: number }]);
+
 export const issueReads = {
   authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
   collaboratorPermission,

@@ -53,6 +53,7 @@ import {
   emptyPollState,
   type ItemReads,
   knownBlockerIds,
+  labelTimeOf,
   modifiedSinceLowerBound,
   settled,
   unchangedReads,
@@ -191,6 +192,7 @@ export const trackerTriggerSourceOf = (
     conditionLabels: ReadonlySet<string>,
     readsComments: boolean,
     kept: ItemReads | undefined,
+    now: number,
   ) {
     const prose = readsComments
       ? (kept?.prose ?? (yield* issueTracker.readTriggerProse(workspace, item.id)))
@@ -198,7 +200,7 @@ export const trackerTriggerSourceOf = (
     const readLabelAppliedAt = (label: string) =>
       Effect.map(
         issueTracker.labelAppliedAt(workspace, item.id, label),
-        (appliedAt) => [label, appliedAt ?? item.createdAtMillis] as const,
+        (appliedAt) => [label, labelTimeOf(item, appliedAt, now)] as const,
       );
     const labelEntry = (label: string) => {
       const keptAt = kept?.labelAppliedAt.get(label);
@@ -241,6 +243,7 @@ export const trackerTriggerSourceOf = (
       conditionLabels,
       readsComments,
       unchangedReads(kept, item),
+      now,
     );
     const described = {
       key: issueRef(workspaceId, item.id),
@@ -256,18 +259,21 @@ export const trackerTriggerSourceOf = (
     const { passes, failureReasons } = filterResultsOf(filters);
     const shared = { ...described, passes, failureReasons } as const;
     const cause = yield* originCause(workspaceId, item.id);
-    const fields = {
-      ...described,
-      conditions: [...reads.labelAppliedAt].map(([label, atMillis]) => ({
-        entry: issueHasLabelKey,
-        parameters: [{ id: "label", value: label }],
-        revision: `label:${label}:${atMillis}`,
-        cause,
-        atMillis,
-      })),
-      filters,
-    };
-    const state = ConditionState.make(stackSelection === undefined ? fields : { ...fields, stackSelection });
+    const conditions = Option.all(
+      [...reads.labelAppliedAt].map(([label, appliedAt]) =>
+        Option.map(appliedAt, (atMillis) => ({
+          entry: issueHasLabelKey,
+          parameters: [{ id: "label", value: label }],
+          revision: `label:${label}:${atMillis}`,
+          cause,
+          atMillis,
+        })),
+      ),
+    );
+    const stackFields = stackSelection === undefined ? {} : { stackSelection };
+    const state = Option.map(conditions, (dated) =>
+      ConditionState.make({ ...described, conditions: dated, filters, ...stackFields }),
+    );
     const commentEventsOf = ({ subscription, label }: (typeof matching)[number]) => {
       if (subscription.entry !== newCommentKey) return [];
       const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);
@@ -352,14 +358,16 @@ export const trackerTriggerSourceOf = (
       ),
     };
     const isLabelledReadIncomplete = labelled.some(({ failures }) => failures.length > 0);
+    const undatedItems = new Set(observations.flatMap(({ id, state }) => (Option.isNone(state) ? [id] : [])));
+    const isUnread = ({ id }: ListedTrackerItem) => failedItems.has(id) || undatedItems.has(id);
     const conditions: WorkspaceConditions = {
       workspace: workspaceId,
-      states: observations.flatMap(({ state }) => (state.conditions.length > 0 ? [state] : [])),
+      states: observations.flatMap(({ state }) =>
+        Option.toArray(Option.filter(state, ({ conditions }) => conditions.length > 0)),
+      ),
       unread: isLabelledReadIncomplete
         ? "every item"
-        : new Set(
-            items.filter(({ id }) => failedItems.has(id)).map(({ id }) => keyOf(issueRef(workspaceId, id))),
-          ),
+        : new Set(items.filter(isUnread).map(({ id }) => keyOf(issueRef(workspaceId, id)))),
     };
     return {
       events: observations.flatMap(({ events }) => events),
@@ -417,17 +425,6 @@ export const trackerTriggerSourceOf = (
     if (workspace?.config.issueTracker.type !== system || selected.length === 0) return Option.none();
     const item = yield* issueTracker.readItem(workspace, ref.id);
     if (item === null) return itemReportOf(ref.workspace, []);
-    const appliedAt = yield* Effect.forEach(
-      selected
-        .filter(({ entry }) => entry === issueHasLabelKey)
-        .flatMap(({ parameters }) => parameterValue(parameters, "label") ?? [])
-        .filter((label) => item.labels.includes(label)),
-      (label) => issueTracker.labelAppliedAt(workspace, item.id, label),
-      { concurrency: 1 },
-    );
-    // A label that the read cannot date yet would get the creation time as its revision, and the poll
-    // that dates it later would admit the item a second time.
-    if (appliedAt.includes(null)) return Option.none();
     const now = yield* Clock.currentTimeMillis;
     const observed = yield* observeItem(
       workspace,
@@ -437,7 +434,10 @@ export const trackerTriggerSourceOf = (
       readPullRequests(workspace),
       now,
     );
-    return itemReportOf(ref.workspace, observed);
+    const dated = Option.all(
+      observed.map(({ state, events }) => Option.map(state, (dated) => ({ state: dated, events }))),
+    );
+    return Option.flatMap(dated, (reports) => itemReportOf(ref.workspace, reports));
   });
 
   const unreadable = (message: string) =>

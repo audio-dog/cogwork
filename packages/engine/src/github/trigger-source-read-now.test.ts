@@ -1,0 +1,55 @@
+import { keyOf, WorkItemRef } from "@cogwork/contracts";
+import { assert, describe, it } from "@effect/vitest";
+import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
+import * as Layer from "effect/Layer";
+import * as Ref from "effect/Ref";
+import * as Stream from "effect/Stream";
+import * as TestClock from "effect/testing/TestClock";
+
+import { GitHubClient } from "./client";
+import {
+  firstIssueId,
+  githubTrackerInstance,
+  issueReads,
+  registryState,
+  subscription,
+  workspaceId,
+} from "./trigger-source-fixtures";
+
+const firstIssue = WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId });
+
+describe("GitHub Trigger source, read of one item after an engine write", () => {
+  it.effect.each([
+    { case: "reports nothing while the issue changed within the grace", now: 0, reported: [] },
+    { case: "reports the issue once it has settled", now: 100_000, reported: [keyOf(firstIssue)] },
+  ])("$case and no event dates its label", ({ now, reported: expected }) =>
+    Effect.gen(function* () {
+      yield* TestClock.setTime(now);
+      const source = githubTrackerInstance(yield* GitHubClient, Effect.succeed({ ...registryState }));
+      const reported = yield* Ref.make<ReadonlyArray<string>>([]);
+      const observing = yield* source
+        .observe([subscription("github.issue-has-label", "label", [{ id: "label", value: "needs-triage" }])])
+        .pipe(
+          Stream.runForEach(({ key }) => Ref.update(reported, (keys) => [...keys, keyOf(key)])),
+          Effect.forkChild({ startImmediately: true }),
+        );
+      yield* Effect.yieldNow;
+      if (source.readNow === undefined) return assert.fail("expected the source to support a read now");
+
+      yield* source.readNow(firstIssue);
+      yield* TestClock.adjust("1 second");
+      yield* Fiber.interrupt(observing);
+
+      assert.deepStrictEqual(yield* Ref.get(reported), expected);
+    }).pipe(
+      Effect.provide(
+        Layer.mock(GitHubClient, {
+          ...issueReads,
+          listIssues: () => Effect.succeed([]),
+          listIssueEvents: () => Effect.succeed([]),
+        }),
+      ),
+    ),
+  );
+});

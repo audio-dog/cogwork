@@ -96,7 +96,7 @@ describe("Trigger observation after an engine write", () => {
         listed("#1", ["ready-for-agent"]),
         listed("#2", ["ready-for-agent"]),
         listed("#3", ["needs-triage"]),
-        listed("#4", ["ready-for-agent"]),
+        Struct.assign(listed("#4", ["ready-for-agent"]), { changedAtMillis: 1_000 }),
       ]);
       yield* observation.readNow([issue("#1"), issue("#2"), issue("#3"), issue("#4")]);
       yield* TestClock.adjust("1 second");

@@ -1,4 +1,5 @@
 import type { WorkItemId } from "@cogwork/contracts";
+import * as Option from "effect/Option";
 
 import type { ListedTrackerItem, TrackerProse } from "./issue-tracker";
 import { catchUpSince, providerModifiedSinceGraceMillis } from "./provider-trigger-source";
@@ -9,7 +10,7 @@ type TargetCursors = ReadonlyMap<string, number>;
 export interface ItemReads {
   readonly changedAtMillis: number | undefined;
   readonly prose: TrackerProse | null;
-  readonly labelAppliedAt: ReadonlyMap<string, number>;
+  readonly labelAppliedAt: ReadonlyMap<string, Option.Option<number>>;
   readonly openBlockers: number;
   readonly openBlockerIds: ReadonlyArray<string> | undefined;
 }
@@ -32,8 +33,18 @@ export const knownBlockerIds = (item: ListedTrackerItem, kept: ItemReads | undef
 
 // A provider change time has coarse precision and its reads can lag, so an edit close to it may not
 // move it or may be missing from the reads; only reads of an item that stood still that long are kept.
-export const settled = (reads: ItemReads, now: number) =>
-  reads.changedAtMillis !== undefined && reads.changedAtMillis <= now - providerModifiedSinceGraceMillis;
+export const settled = ({ changedAtMillis }: Pick<ListedTrackerItem, "changedAtMillis">, now: number) =>
+  changedAtMillis !== undefined && changedAtMillis <= now - providerModifiedSinceGraceMillis;
+
+const changedWithinGrace = (item: ListedTrackerItem, now: number) =>
+  item.changedAtMillis !== undefined && !settled(item, now);
+
+// A label stays undated while a later read can still date it: a creation-time fallback now and the
+// real time later would be two revisions for one application of the label.
+export const labelTimeOf = (item: ListedTrackerItem, appliedAt: number | null, now: number) =>
+  appliedAt === null && changedWithinGrace(item, now)
+    ? Option.none()
+    : Option.some(appliedAt ?? item.createdAtMillis);
 
 export const modifiedSinceLowerBound = (
   cursor: number | undefined,

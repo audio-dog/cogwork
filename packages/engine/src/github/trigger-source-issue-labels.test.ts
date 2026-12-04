@@ -18,6 +18,7 @@ import {
   issueHasLabelKey,
   issueNotBlockedKey,
   issueReads,
+  labelEvents,
   newIssueCommentKey,
   prioritizedWorkspace,
   priorityFieldId,
@@ -174,7 +175,7 @@ describe("GitHub Trigger sources", () => {
               issue(1),
               issueWith(2, { openBlockers: 1 }),
             ]),
-          listIssueEvents: () => Effect.succeed([]),
+          listIssueEvents: labelEvents,
         }),
       ),
     ),
@@ -221,7 +222,7 @@ describe("GitHub Trigger sources", () => {
           listOpenBlockers,
           listIssues: () =>
             Effect.succeed([issue(1), issueWith(2, { openBlockers: 2 }), issueWith(3, { openBlockers: 1 })]),
-          listIssueEvents: () => Effect.succeed([]),
+          listIssueEvents: labelEvents,
         }),
       ),
     ),
@@ -247,9 +248,7 @@ describe("GitHub Trigger sources", () => {
       );
       assert.deepStrictEqual(listIssues.mock.calls.at(-1)?.[1], { state: "open", label: "needs-triage" });
     }).pipe(
-      Effect.provide(
-        Layer.mock(GitHubClient, { ...issueReads, listIssues, listIssueEvents: () => Effect.succeed([]) }),
-      ),
+      Effect.provide(Layer.mock(GitHubClient, { ...issueReads, listIssues, listIssueEvents: labelEvents })),
     ),
   );
 
@@ -314,7 +313,7 @@ describe("GitHub Trigger sources", () => {
         Layer.mock(GitHubClient, {
           ...issueReads,
           listIssues: () => Effect.succeed([issueWith(1, { title: "  Fix login " })]),
-          listIssueEvents: () => Effect.succeed([]),
+          listIssueEvents: labelEvents,
         }),
       ),
     ),
@@ -390,7 +389,7 @@ describe("GitHub Trigger sources", () => {
         Layer.mock(GitHubClient, {
           ...issueReads,
           listIssues: () => Effect.succeed([issue(1), issue(2)]),
-          listIssueEvents: () => Effect.succeed([]),
+          listIssueEvents: labelEvents,
           listTriggerComments: () => Effect.succeed([]),
           listPriorityFields: () => Effect.succeed([{ id: priorityFieldId, name: "Priority" }]),
           listIssueFieldValues: () => Effect.succeed(new Map([[1, new Map([[42, "Urgent"]])]])),
