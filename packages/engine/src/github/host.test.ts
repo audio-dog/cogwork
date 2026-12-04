@@ -164,7 +164,7 @@ const permissionReadingClient = clientLayer(({ permissionReads }) => ({
     Effect.succeed([
       comment(1, "maintainer", "MEMBER", "User"),
       comment(2, "administrator", "OWNER", "User"),
-      comment(3, "connected-account", "NONE", "User"),
+      comment(3, "connected-account", "MEMBER", "User"),
       comment(4, "org-reader", "MEMBER", "User"),
       comment(5, "triager", "COLLABORATOR", "User"),
       comment(6, "dependabot[bot]", "MEMBER", "Bot"),

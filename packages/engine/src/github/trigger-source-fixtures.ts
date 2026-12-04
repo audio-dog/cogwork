@@ -123,10 +123,8 @@ export const issue = (number: number, isPullRequest = false) => ({
   updatedAtMillis: number + 3_000,
 });
 
-const collaboratorPermissions = new Map([["maintainer", "write"]]);
-
 export const collaboratorPermission = (_target: GitHubRepoRef, login: string) =>
-  Effect.succeed(collaboratorPermissions.get(login) ?? "read");
+  Effect.succeed(login === "maintainer" ? "write" : "read");
 
 export const issueReads = {
   authenticatedLogin: () => Effect.succeed("cogwork[bot]"),

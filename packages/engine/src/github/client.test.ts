@@ -11,19 +11,12 @@ const connectedAccountFetch = vi.fn<typeof globalThis.fetch>(() =>
 
 const permissionPath = (login: string) => `/repos/colonylabs/cogwork/collaborators/${login}/permission`;
 
-const readsOf = (path: string): number =>
-  permissionFetch.mock.calls.filter(([input]) => requestUrl(input).pathname === path).length;
-
-const isFlaky = (path: string) => path === permissionPath("flaky");
-
-const permissionResponse = (path: string) =>
-  isFlaky(path) && readsOf(path) === 1
-    ? jsonResponse({}, 404)
-    : jsonResponse({ permission: isFlaky(path) ? "admin" : "write" });
-
-const permissionFetch = vi.fn<typeof globalThis.fetch>((input) =>
-  Promise.resolve(permissionResponse(requestUrl(input).pathname)),
-);
+const permissionFetch = vi
+  .fn<typeof globalThis.fetch>()
+  .mockResolvedValueOnce(jsonResponse({ permission: "write" }))
+  .mockResolvedValueOnce(jsonResponse({}, 404))
+  .mockResolvedValueOnce(jsonResponse({ permission: "admin" }))
+  .mockResolvedValueOnce(jsonResponse({ permission: "write" }));
 
 describe("GitHub client", () => {
   it.effect("reads the authenticated account login", () =>
@@ -49,7 +42,7 @@ describe("GitHub client", () => {
       const expired = yield* client.collaboratorPermission(repo, "maintainer");
 
       assert.deepStrictEqual([first, cached, retried, expired], ["write", "write", "admin", "write"]);
-      assert.strictEqual(failed.message, "GitHub request failed (404)");
+      assert.deepStrictEqual([failed.reason, failed.message], ["unavailable", "GitHub request failed (404)"]);
       assert.deepStrictEqual(
         permissionFetch.mock.calls.map(([input]) => requestUrl(input).pathname),
         [

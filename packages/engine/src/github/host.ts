@@ -33,7 +33,8 @@ import {
   repoRefFromRepository,
   trustedAuthor,
 } from "./client";
-import { hasCogworkMarker, wireCodec } from "./markers";
+import { machineAuthored } from "./feedback";
+import { wireCodec } from "./markers";
 import { type BotAllowlist, sourceControlTargetFor } from "./source-control-target";
 
 export interface GitHubTarget extends GitHubRepoRef {
@@ -65,12 +66,8 @@ const decodeItemId = Schema.decodeUnknownEffect(WorkItemId);
 
 const authoredByPerson = (trust: AuthorTrust, botAllowlist: BotAllowlist) => (comment: RawIssueComment) => {
   const { authorLogin, authorAssociation } = comment;
-  const machineAuthored =
-    authorLogin === null ||
-    comment.authorType === "Bot" ||
-    botAllowlist.has(authorLogin) ||
-    hasCogworkMarker(comment.body);
-  if (machineAuthored) return Effect.succeed(false);
+  const notPerson = authorLogin === null || machineAuthored(botAllowlist)({ ...comment, authorLogin });
+  if (notPerson) return Effect.succeed(false);
   return trust({ authorLogin, authorAssociation });
 };
 const itemId = (issueNumber: number) => decodeItemId(`#${issueNumber}`).pipe(Effect.orDie);

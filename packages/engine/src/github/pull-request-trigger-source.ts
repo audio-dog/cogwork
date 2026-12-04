@@ -10,6 +10,7 @@ import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 
 import { isFailing, latestFailingCheckAtMillis } from "../ci";
@@ -51,8 +52,7 @@ import {
   type RawPullDetail,
   trustedAuthor,
 } from "./client";
-import { trustedBotFeedback } from "./feedback";
-import { hasCogworkMarker } from "./markers";
+import { machineAuthored, trustedBotFeedback } from "./feedback";
 import { feedbackOf, readPullRequestProse } from "./pull-request-prose";
 import {
   baseDivergenceOf,
@@ -160,15 +160,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   );
   const feedback = feedbackOf(issueComments, reviewComments, reviews);
   const personFeedback = selected.some(({ entry }) => entry === reviewCommentKey)
-    ? yield* Effect.filter(
-        feedback.filter(
-          (comment) =>
-            comment.authorType !== "Bot" &&
-            !target.botAllowlist.has(comment.authorLogin) &&
-            !hasCogworkMarker(comment.body),
-        ),
-        trust,
-      )
+    ? yield* Effect.filter(feedback.filter(Predicate.not(machineAuthored(target.botAllowlist))), trust)
     : [];
   const ref = itemRef(workspace, pull);
   const subject = providerSubject(pull.title, pull.url);

@@ -148,7 +148,7 @@ const reviewDecisionOf = (reviews: ReadonlyArray<RawReview>): ReviewDecision => 
   return "none";
 };
 
-export interface GitHubAuthor {
+interface GitHubAuthor {
   readonly authorLogin: string;
   readonly authorAssociation: string;
 }

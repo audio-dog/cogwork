@@ -228,14 +228,11 @@ describe("GitHub Trigger sources", () => {
       ),
   );
 
-  const permissionReads = { count: 0 };
-  const permissionFailingOnce: GitHubClientService["collaboratorPermission"] = (target, login) => {
-    permissionReads.count += 1;
-    if (permissionReads.count === 1) {
-      return Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "permission read failed" }));
-    }
-    return collaboratorPermission(target, login);
-  };
+  const permissionFailingOnce = vi
+    .fn<GitHubClientService["collaboratorPermission"]>(collaboratorPermission)
+    .mockReturnValueOnce(
+      Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "permission read failed" })),
+    );
 
   it.effect("reports a failed permission read in health and emits the trusted comment on the next poll", () =>
     Effect.gen(function* () {
