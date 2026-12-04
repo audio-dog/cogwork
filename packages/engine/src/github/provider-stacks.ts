@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import { IssueTrackerError } from "../issue-tracker";
 import type { RegisteredWorkspace } from "../projector";
 import type { OpenPullRequest } from "../source-control";
-import type { GitHubClientService, GitHubRepoRef, RawPull } from "./client";
+import { type GitHubClientService, type GitHubRepoRef, type RawPull, trustedPullAuthor } from "./client";
 import { sourceControlTarget } from "./source-control-target";
 
 export const sameRepositoryHead = (target: GitHubRepoRef, pull: RawPull) =>
@@ -15,13 +15,20 @@ export const baseBranchOf = (workspace: RegisteredWorkspace, pull: RawPull) =>
 export const openPullRequestsOf = (client: GitHubClientService) =>
   Effect.fn("github.openPullRequests")(function* (workspace: RegisteredWorkspace) {
     const target = yield* sourceControlTarget(workspace);
-    const pulls = yield* client.listPulls(target);
+    const [pulls, actorLogin] = yield* Effect.all(
+      [client.listPulls(target), client.authenticatedLogin(target)],
+      {
+        concurrency: 1,
+      },
+    );
+    const trusted = trustedPullAuthor(actorLogin);
     return pulls.map((pull): OpenPullRequest => ({
       number: pull.number,
       headBranch: pull.headRef,
       baseBranch: baseBranchOf(workspace, pull),
       draft: pull.draft,
       author: pull.authorLogin,
+      trustedAuthor: trusted(pull),
       closingIssueNumbers: pull.closingIssueNumbers,
       sameRepositoryHead: sameRepositoryHead(target, pull),
       stack: pull.stack ?? null,

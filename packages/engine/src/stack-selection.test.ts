@@ -12,6 +12,7 @@ const pull = (
   headRef,
   closingIssueNumbers: [],
   sameRepository: true,
+  trustedAuthor: true,
   draft: false,
   stack: null,
   ...fields,
@@ -79,6 +80,30 @@ const cases: ReadonlyArray<StackCase> = [
     openBlockers: Option.some(["#12"]),
     pullRequests: [pull(101, "12-first", { sameRepository: false, closingIssueNumbers: [12] })],
     expected: StackSelection.cases.Wait.make({ reason: "No open pull request for these blockers: #12." }),
+  },
+  {
+    name: "a pull request from an untrusted author does not count",
+    openBlockers: Option.some(["#12"]),
+    pullRequests: [pull(101, "12-first", { trustedAuthor: false, closingIssueNumbers: [12] })],
+    expected: StackSelection.cases.Wait.make({ reason: "No open pull request for these blockers: #12." }),
+  },
+  {
+    name: "a trusted pull request wins over an untrusted one listed before it",
+    openBlockers: Option.some(["#12"]),
+    pullRequests: [
+      pull(102, "stale-experiment", { trustedAuthor: false, closingIssueNumbers: [12] }),
+      pull(101, "12-first", { closingIssueNumbers: [12] }),
+    ],
+    expected: StackSelection.cases.StackedOn.make({ pullRequest: 101, headBranch: "12-first", stack: null }),
+  },
+  {
+    name: "an untrusted pull request above the blocker in its stack is not the top",
+    openBlockers: Option.some(["#12"]),
+    pullRequests: [
+      pull(101, "12-first", inStack(7, 1)),
+      pull(102, "stale-experiment", { trustedAuthor: false, stack: { number: 7, position: 2 } }),
+    ],
+    expected: StackSelection.cases.StackedOn.make({ pullRequest: 101, headBranch: "12-first", stack: 7 }),
   },
   {
     name: "blockers in two stacks wait",

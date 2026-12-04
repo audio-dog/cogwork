@@ -34,7 +34,7 @@ import {
   type GitHubRepoRef,
   type RawPull,
   type ReviewDecision,
-  writeAccess,
+  trustedPullAuthor,
   writeAccessReviewDecision,
 } from "./client";
 import { wireCodec } from "./markers";
@@ -111,9 +111,6 @@ const make = (
     } satisfies PrSignals;
   });
 
-  const daemonPull = (target: GitHubTarget, pull: RawPull) =>
-    pull.authorLogin === target.actorLogin || writeAccess.has(pull.authorAssociation);
-
   // The final key is the PR number: the higher number is the newer PR, since GitHub numbers them in
   // creation order.
   const rank = (target: GitHubTarget, item: WorkItem, branch: string, pull: RawPull) =>
@@ -150,7 +147,7 @@ const make = (
   // The pulls the daemon trusts to act on: those it authored or that a write-access account opened.
   const trustedPulls = Effect.fn("github.trustedPulls")(function* (target: GitHubTarget) {
     const pulls = yield* client.listPulls(target);
-    return pulls.filter((pull) => daemonPull(target, pull));
+    return pulls.filter(trustedPullAuthor(target.actorLogin));
   });
 
   const writeMarker = (writeKey: string) =>

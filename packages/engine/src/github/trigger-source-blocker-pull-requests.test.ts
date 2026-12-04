@@ -36,6 +36,7 @@ const pullRequest = (number: number, closes: number, stack: OpenPullRequest["sta
   baseBranch: "main",
   draft: false,
   author: "maintainer",
+  trustedAuthor: true,
   closingIssueNumbers: [closes],
   sameRepositoryHead: true,
   stack,

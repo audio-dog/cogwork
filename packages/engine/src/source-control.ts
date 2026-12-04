@@ -46,6 +46,7 @@ export interface OpenPullRequest {
   readonly baseBranch: string;
   readonly draft: boolean;
   readonly author: string;
+  readonly trustedAuthor: boolean;
   readonly closingIssueNumbers: ReadonlyArray<number>;
   readonly sameRepositoryHead: boolean;
   readonly stack: PullRequestStack | null;
