@@ -11,7 +11,7 @@ Before editing files for a substantial task:
 
 ## Coding standards
 
-`CODING_STANDARDS.md` holds the code rules that `biome check` cannot test: suppressions, comments,
+`CODING_STANDARDS.md` holds the code rules that Oxlint and Oxfmt cannot test: suppressions, comments,
 control flow, TypeScript, time, and React composition. Read it before you write code. Each rule in it
 blocks a change.
 
