@@ -1,0 +1,23 @@
+oxlint.config.ts
+  s_ff4c05ee1a1599::t_4f02a07abee96b 20
+configs/lint/oxlint/effect.ts
+  s_ff4c05ee1a1599::t_1322ece0a878ef 36
+  s_ff4c05ee1a1599::t_4faa71a77ddec8 4,10,18,25,27,32-35,37-38,64
+  s_ff4c05ee1a1599::t_247ccc7fad9871 62,71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b538b5ad425fbd0ed60b699275059e4e6d31674a",
+  "prompts": {},
+  "sessions": {
+    "s_ff4c05ee1a1599": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b01e3648-8d87-43da-8405-ae59ce806e2f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
