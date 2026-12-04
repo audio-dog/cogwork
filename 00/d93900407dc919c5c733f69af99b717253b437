@@ -1,0 +1,19 @@
+CODING_STANDARDS.md
+  s_2d7d02f5d84add::t_a5723ef32a40d4 51-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "00d93900407dc919c5c733f69af99b717253b437",
+  "prompts": {},
+  "sessions": {
+    "s_2d7d02f5d84add": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d461f053-c8ce-424a-8419-a25fc42ad68d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
