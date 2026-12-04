@@ -46,6 +46,14 @@ const updatedSince = (millis: number) => ({
   updatedAt: { gte: DateTime.formatIso(DateTime.makeUnsafe(millis)) },
 });
 
+const labelledIssueOf = (
+  issue: typeof IssueNode.Type,
+  relations: ReadonlyArray<typeof RelationNode.Type>,
+): LabelledIssue => {
+  const { body: _description, ...raw } = toRawIssue(issue, openBlockerIdentifiers(relations));
+  return { ...raw, blockerIds: blockerIdentifiers(relations) };
+};
+
 export const make = ({ rawData }: LinearTransport) => {
   const loadRelationPage = Effect.fn("linear.loadRelationPage")(function* (
     ref: LinearTeamRef,
@@ -115,10 +123,8 @@ export const make = ({ rawData }: LinearTransport) => {
   const loadTeam = <A>(ref: LinearTeamRef, query: TeamQuery<A>, extraVariables: GraphQlVariables = {}) =>
     Effect.gen(function* () {
       const route = teamIdPattern.test(ref.team) ? query.byId : query.byKey;
-      const data = yield* rawData(ref, route.document, {
-        ...route.variables(ref.team),
-        ...extraVariables,
-      });
+      const teamVariables = route.variables(ref.team);
+      const data = yield* rawData(ref, route.document, { ...teamVariables, ...extraVariables });
       const team = yield* route.decode(data);
       if (!team) {
         return yield* unavailable(`Linear team not found: ${ref.team}`);
@@ -138,10 +144,9 @@ export const make = ({ rawData }: LinearTransport) => {
     sinceMillis: number,
     assigneeIds: ReadonlyArray<string> | undefined,
   ) {
-    return yield* observeMatching(ref, null, {
-      ...openIssuesFilter(assigneeIds),
-      ...updatedSince(sinceMillis),
-    });
+    const openFilter = openIssuesFilter(assigneeIds);
+    const changedFilter = updatedSince(sinceMillis);
+    return yield* observeMatching(ref, null, { ...openFilter, ...changedFilter });
   });
 
   const readIssuePage = Effect.fn("linear.readIssuePage")(function* (
@@ -152,11 +157,7 @@ export const make = ({ rawData }: LinearTransport) => {
     const team = yield* loadTeam(ref, teamIssuesQuery, { filter, after });
     const issues = yield* Effect.forEach(
       team.issues.nodes,
-      (issue) =>
-        Effect.map(blockerRelationsOf(ref, issue), (relations): LabelledIssue => {
-          const { body: _description, ...raw } = toRawIssue(issue, openBlockerIdentifiers(relations));
-          return { ...raw, blockerIds: blockerIdentifiers(relations) };
-        }),
+      (issue) => Effect.map(blockerRelationsOf(ref, issue), (relations) => labelledIssueOf(issue, relations)),
       { concurrency: 1 },
     );
     const next = yield* continuationCursor(team.issues.pageInfo, ref.team, "issue");
@@ -177,7 +178,8 @@ export const make = ({ rawData }: LinearTransport) => {
     assigneeIds: ReadonlyArray<string> | undefined,
     after: string | null,
   ) {
-    const filter = { ...openIssuesFilter(assigneeIds), labels: { name: { eq: label } } };
+    const openFilter = openIssuesFilter(assigneeIds);
+    const filter = { ...openFilter, labels: { name: { eq: label } } };
     return yield* readIssuePage(ref, filter, after);
   });
 
@@ -200,8 +202,9 @@ export const make = ({ rawData }: LinearTransport) => {
     sinceMillis: number,
     after: string | null,
   ) {
+    const changedFilter = updatedSince(sinceMillis);
     const data = yield* rawData(ref, changedBlockersQuery, {
-      filter: { ...updatedSince(sinceMillis), hasBlockingRelations: { eq: true } },
+      filter: { ...changedFilter, hasBlockingRelations: { eq: true } },
       after,
     });
     const { issues } = yield* Effect.mapError(decodeChangedBlockers(data), toUnavailable);

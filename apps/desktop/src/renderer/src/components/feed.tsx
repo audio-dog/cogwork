@@ -1,4 +1,4 @@
-import type { WorkspaceId } from "@cogwork/contracts";
+import type { Board, WorkspaceId } from "@cogwork/contracts";
 import { Badge } from "@cogwork/ui/components/badge";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@cogwork/ui/components/collapsible";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@cogwork/ui/components/empty";
@@ -261,8 +261,7 @@ function WaitingSection() {
   const {
     state: { waiting },
   } = useFeed();
-  if (waiting.length === 0) return null;
-  return (
+  return waiting.length > 0 ? (
     <Collapsible className="flex flex-col gap-2">
       <CollapsibleTrigger className="group/trigger flex w-fit cursor-pointer items-center gap-2">
         <RiArrowRightSLine
@@ -299,7 +298,7 @@ function WaitingSection() {
         </div>
       </CollapsibleContent>
     </Collapsible>
-  );
+  ) : null;
 }
 
 const runStateBadge: Record<
@@ -448,13 +447,14 @@ export function FeedSkeleton() {
   );
 }
 
-export function Feed() {
-  const result = useBoard();
+function BoardFeed({
+  board,
+  previews,
+}: {
+  readonly board: Board;
+  readonly previews: ReadonlyMap<string, RunActivityPreview>;
+}) {
   const filter = useAtomValue(workspaceFilterAtom);
-
-  if (!BoardResult.$is("Success")(result)) return null;
-
-  const { board, previews } = result;
   const running = runningRuns(board, filter);
   const queued = queuedItems(board, filter);
   const waiting = waitingItems(board, filter);
@@ -488,4 +488,11 @@ export function Feed() {
       workspaceName={(workspace) => workspaceLabelById(board, workspace)}
     />
   );
+}
+
+export function Feed() {
+  const result = useBoard();
+  return BoardResult.$is("Success")(result) ? (
+    <BoardFeed board={result.board} previews={result.previews} />
+  ) : null;
 }

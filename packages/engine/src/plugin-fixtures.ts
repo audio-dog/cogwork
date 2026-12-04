@@ -3,6 +3,7 @@ import * as ConfigProvider from "effect/ConfigProvider";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Latch from "effect/Latch";
 import * as Layer from "effect/Layer";
@@ -51,7 +52,7 @@ const connectionStoreLayer = Layer.succeed(ConnectionStore, {
   readiness: () => Effect.succeed(ConnectionReadiness.cases.Ready.make({})),
   requireReady: () => Effect.void,
   requireSystemReady: () => Effect.void,
-  establish: () => Effect.succeed(linearConnection),
+  establish: () => Exit.succeed(linearConnection),
   revoke: () => Effect.void,
   remove: () => Effect.void,
 });
@@ -184,18 +185,18 @@ const interruptedStoreLayer = Layer.unwrap(
     const removalStarted = yield* RemovalStarted;
     return Layer.effect(
       ControlStore,
-      Effect.map(ControlStore, (store) => {
-        if (store.health === "unavailable") return store;
-        return {
-          ...store,
-          uninstallPlugin: () =>
-            Deferred.succeed(removalStarted, undefined).pipe(
-              Effect.andThen(
-                interruptionGate.await.pipe(Effect.flatMap(() => Effect.die("interruption gate opened"))),
-              ),
-            ),
-        };
-      }),
+      Effect.map(ControlStore, (store) =>
+        store.health === "unavailable"
+          ? store
+          : {
+              ...store,
+              uninstallPlugin: () =>
+                Deferred.succeed(removalStarted, undefined).pipe(
+                  Effect.andThen(interruptionGate.await),
+                  Effect.flatMap(() => Effect.die("interruption gate opened")),
+                ),
+            },
+      ),
     ).pipe(Layer.provide(storeLayerAt(fixture.storePath)));
   }),
 );

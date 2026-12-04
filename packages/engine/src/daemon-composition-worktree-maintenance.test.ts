@@ -13,6 +13,9 @@ import {
   testLayer,
 } from "./daemon-composition-fixtures";
 
+const isPullListRead = (request: Request) =>
+  request.method === "GET" && new URL(request.url).pathname.endsWith("/pulls");
+
 describe("daemon composition", () => {
   it.effect("maintains worktrees and reads pull requests once per poll interval", () =>
     Effect.gen(function* () {
@@ -36,10 +39,8 @@ describe("daemon composition", () => {
       if (!WorkspaceState.guards.Registered(registration))
         return assert.fail("Workspace registration failed");
       const pullListReads = () =>
-        fixture.fetchStub.mock.calls.filter(([input, init]) => {
-          const request = new Request(input, init);
-          return request.method === "GET" && new URL(request.url).pathname.endsWith("/pulls");
-        }).length;
+        fixture.fetchStub.mock.calls.filter(([input, init]) => isPullListRead(new Request(input, init)))
+          .length;
       const readsBeforeHeartbeats = pullListReads();
 
       yield* startHeartbeats();

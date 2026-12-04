@@ -35,6 +35,12 @@ const throughFailedStep = (lines: ReadonlyArray<string>) => {
   return end === -1 ? lines : lines.slice(0, end + 1);
 };
 
+const keptLineWithGap =
+  (lines: ReadonlyArray<string>, kept: ReadonlyArray<number>) => (index: number, position: number) => {
+    const line = clipped(lines[index] ?? "");
+    return index === (kept[position - 1] ?? -1) + 1 ? [line] : [gap, line];
+  };
+
 export const actionsJobLogExcerpt = (log: string) => {
   const lines = throughFailedStep(log.split("\n").map(cleanLine));
   const markerWindows = lines.flatMap((line, index) =>
@@ -43,10 +49,5 @@ export const actionsJobLogExcerpt = (log: string) => {
   const markers = [...new Set(markerWindows)].slice(0, markerLineBudget);
   const tail = indexRange(Math.max(0, lines.length - tailLines), lines.length);
   const kept = [...new Set([...markers, ...tail])].toSorted((left, right) => left - right);
-  return kept
-    .flatMap((index, position) => {
-      const line = clipped(lines[index] ?? "");
-      return index === (kept[position - 1] ?? -1) + 1 ? [line] : [gap, line];
-    })
-    .join("\n");
+  return kept.flatMap(keptLineWithGap(lines, kept)).join("\n");
 };

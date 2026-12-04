@@ -6,6 +6,9 @@ import { enableGithubCodingPipeline, Fixture, testLayer } from "./daemon-composi
 import { Scheduler } from "./scheduler";
 import { TriggerObservation } from "./trigger-observation";
 
+const isLabelWrite = (request: Request) =>
+  request.method === "POST" && request.url.endsWith("/issues/1/labels");
+
 describe("daemon composition", () => {
   it.effect("creates, publishes, and enables the coding template before triaging through the daemon", () =>
     Effect.gen(function* () {
@@ -26,10 +29,9 @@ describe("daemon composition", () => {
       assert.strictEqual(yield* scheduler.tick(), 1);
       yield* scheduler.awaitIdle;
 
-      const labelWrite = fixture.fetchStub.mock.calls.some(([input, init]) => {
-        const request = new Request(input, init);
-        return request.method === "POST" && request.url.endsWith("/issues/1/labels");
-      });
+      const labelWrite = fixture.fetchStub.mock.calls.some(([input, init]) =>
+        isLabelWrite(new Request(input, init)),
+      );
       assert.isTrue(labelWrite);
     }).pipe(Effect.provide(testLayer()), Effect.scoped),
   );

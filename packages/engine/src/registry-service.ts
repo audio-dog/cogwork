@@ -1,6 +1,7 @@
 import type { WorkspaceRegistrationError } from "@cogwork/contracts";
 import * as Context from "effect/Context";
-import * as Effect from "effect/Effect";
+import type * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 
 import type { RegistryState } from "./projector";
 
@@ -14,6 +15,6 @@ export class WorkspaceRegistry extends Context.Service<WorkspaceRegistry, Worksp
 ) {}
 
 export const readOnlyRegistry = (state: RegistryState): WorkspaceRegistryService => ({
-  state: Effect.succeed(state),
-  refresh: Effect.succeed(state),
+  state: Exit.succeed(state),
+  refresh: Exit.succeed(state),
 });

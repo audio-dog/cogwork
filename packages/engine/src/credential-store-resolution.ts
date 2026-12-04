@@ -2,6 +2,7 @@ import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Redacted from "effect/Redacted";
 
 import type {
@@ -50,6 +51,16 @@ interface StoredMatch {
   readonly live: boolean;
 }
 
+const storedMatchOf = (credential: StoredCredential) =>
+  Effect.map(
+    Clock.currentTimeMillis,
+    (now) =>
+      ({
+        credential,
+        live: credential.token.expiresAtMillis > now + Duration.toMillis(expiryMargin),
+      }) satisfies StoredMatch,
+  );
+
 export const matchStored = Effect.fn("CredentialStore.matchStored")(function* (
   stored: StoredCredentials,
   account: CredentialAccount,
@@ -59,13 +70,9 @@ export const matchStored = Effect.fn("CredentialStore.matchStored")(function* (
     yield* Effect.logWarning("multiple stored credentials match; set issueTracker.organization", {
       matches: candidates.length,
     });
-    return null;
   }
-  const credential = candidates[0];
-  if (!credential) return null;
-  const now = yield* Clock.currentTimeMillis;
-  const live = credential.token.expiresAtMillis > now + Duration.toMillis(expiryMargin);
-  return { credential, live } satisfies StoredMatch;
+  const credential = candidates.length === 1 ? candidates[0] : undefined;
+  return credential ? yield* storedMatchOf(credential) : null;
 });
 
 export const storedCredential = (credential: StoredCredential) =>
@@ -127,8 +134,7 @@ export const grantedCredential = Effect.fn("CredentialStore.clientCredentials")(
   account: CredentialAccount,
 ) {
   const token = grant ? yield* grant.token(account) : null;
-  if (!token) return null;
-  return { source: "client-credentials", token, identity: null } satisfies Credential;
+  return token ? ({ source: "client-credentials", token, identity: null } satisfies Credential) : null;
 });
 
 export const firstEnvKey = (envVars: ReadonlyArray<string>) =>
@@ -137,6 +143,6 @@ export const firstEnvKey = (envVars: ReadonlyArray<string>) =>
     () => "",
     (found, name) =>
       found !== ""
-        ? Effect.succeed(found)
+        ? Exit.succeed(found)
         : Effect.map(redactedEnv(name), (value) => Redacted.value(value).trim()),
   );

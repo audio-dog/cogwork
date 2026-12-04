@@ -19,8 +19,8 @@ import {
   RouterContextProvider,
 } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
-import { act } from "react";
-import { createRoot } from "react-dom/client";
+import { act, type ReactNode } from "react";
+import { createRoot, type Root } from "react-dom/client";
 import { vi } from "vitest";
 
 import { WorkflowEditor } from "../components/workflow-editor";
@@ -248,6 +248,11 @@ export const memoryRouter = () =>
 
 export const disposers: Array<() => Promise<void>> = [];
 
+const renderResolving = <A,>(root: Root, tree: ReactNode, value: A) => {
+  root.render(tree);
+  return Promise.resolve(value);
+};
+
 export const mountEditor = (
   workflow: WorkflowRecord,
   {
@@ -261,14 +266,15 @@ export const mountEditor = (
     readonly importReview?: ReadonlyArray<string>;
     readonly onPublished?: () => void;
   } = {},
-) =>
-  openTestWorkingCopies([workflow], listOptions).then((copies) => {
+) => {
+  const mount = (copies: Awaited<ReturnType<typeof openTestWorkingCopies>>) => {
     disposers.push(copies.dispose);
     const container = document.createElement("div");
     document.body.append(container);
     const root = createRoot(container);
-    return act(() => {
-      root.render(
+    return act(() =>
+      renderResolving(
+        root,
         <RouterContextProvider router={memoryRouter()}>
           <WorkflowProvider value={workflowProviderValue(sessionState([workflow], session), sessionClient)}>
             <WorkingCopiesProvider client={copies.client}>
@@ -276,20 +282,23 @@ export const mountEditor = (
             </WorkingCopiesProvider>
           </WorkflowProvider>
         </RouterContextProvider>,
-      );
-      return Promise.resolve({ container, root, daemon: copies.daemon });
-    });
-  });
+        { container, root, daemon: copies.daemon },
+      ),
+    );
+  };
+  return openTestWorkingCopies([workflow], listOptions).then(mount);
+};
 
 export const eventually = (assertion: () => void | Promise<void>) =>
   vi.waitFor(() => Promise.resolve(act(() => Effect.runPromise(Effect.yieldNow))).then(() => assertion()));
 
-export const typeInto = (input: HTMLInputElement, text: string) =>
-  act(() => {
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, text);
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    return Promise.resolve();
-  });
+const enterText = (input: HTMLInputElement, text: string) => {
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, text);
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  return Promise.resolve();
+};
+
+export const typeInto = (input: HTMLInputElement, text: string) => act(() => enterText(input, text));
 
 export const buttonNamed = (container: HTMLElement, text: string) =>
   [...container.querySelectorAll("button")].find(({ textContent }) => textContent === text);

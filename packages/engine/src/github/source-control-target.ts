@@ -1,5 +1,6 @@
 import type { ConnectionBindingId, PrBaseDivergence } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 
 import { IssueTrackerError } from "../issue-tracker";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
@@ -27,27 +28,22 @@ const targetFromRepo = (
   repo: string,
   connectionId: ConnectionBindingId,
   botAllowlist: ReadonlyArray<string> | undefined,
-): GitHubTargetConfig | null => {
-  const repository = repoRefFromRepository(repo);
-  if (!repository) return null;
-  return {
-    ...repository,
-    connectionId: connectionId === "unbound" ? undefined : connectionId,
-    botAllowlist: botAllowlistFrom(botAllowlist ?? []),
-  };
-};
+) =>
+  Option.fromNullishOr(repoRefFromRepository(repo)).pipe(
+    Option.map((repository): GitHubTargetConfig => ({
+      ...repository,
+      connectionId: connectionId === "unbound" ? undefined : connectionId,
+      botAllowlist: botAllowlistFrom(botAllowlist ?? []),
+    })),
+  );
 
 export const sourceControlTargetFor = (
   workspace: WorkspaceIssueTrackerBinding,
 ): GitHubTargetConfig | null => {
-  const explicit = workspace.config.sourceControl;
-  if (explicit) {
-    if (explicit.type !== "github" || !workspace.repository) return null;
-    return targetFromRepo(workspace.repository, explicit.connectionId, explicit.botAllowlist);
-  }
-  const source = workspace.config.issueTracker;
-  if (source.type !== "github" || !workspace.repository) return null;
-  return targetFromRepo(workspace.repository, source.connectionId, source.botAllowlist);
+  const binding = workspace.config.sourceControl ?? workspace.config.issueTracker;
+  return binding.type === "github" && workspace.repository
+    ? Option.getOrNull(targetFromRepo(workspace.repository, binding.connectionId, binding.botAllowlist))
+    : null;
 };
 
 const missingSourceControlTarget = () =>

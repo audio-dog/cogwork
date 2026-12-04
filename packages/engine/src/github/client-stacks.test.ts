@@ -1,8 +1,7 @@
-import { assert, describe, it } from "@effect/vitest";
+import { assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Result from "effect/Result";
 import type * as Schema from "effect/Schema";
-import { vi } from "vitest";
 
 import { GitHubClient, type GitHubClientService } from "./client";
 import { fetchLayer, jsonResponse, repo } from "./client-fixtures";
@@ -17,29 +16,34 @@ const stackBody: Schema.Json = { number: 3 };
 const validationFailedBody: Schema.Json = { message: "Validation Failed" };
 const conflictBody: Schema.Json = { message: "Conflict" };
 
+const sentRequest = (request: Request) =>
+  Effect.promise(() => request.json()).pipe(
+    Effect.map((body) => ({ method: request.method, url: request.url, body })),
+  );
+
+const respondingWith = (body: Schema.Json, status: number) =>
+  vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse(body, status)));
+
 describe("GitHub stack writes", () => {
   it.effect.each([
     {
       case: "creates a stack from the lower and the upper pull request, bottom to top",
       write: create,
-      status: 201,
-      body: stackBody,
+      fetch: respondingWith(stackBody, 201),
       call: createCall,
       outcome: Result.succeed(3),
     },
     {
       case: "adds the upper pull request to the stack",
       write: add,
-      status: 200,
-      body: stackBody,
+      fetch: respondingWith(stackBody, 200),
       call: addCall,
       outcome: Result.succeed(3),
     },
     {
       case: "fails a create that GitHub refuses with 422, and does not send it again",
       write: create,
-      status: 422,
-      body: validationFailedBody,
+      fetch: respondingWith(validationFailedBody, 422),
       call: createCall,
       outcome: Result.fail({
         retryable: false,
@@ -50,28 +54,20 @@ describe("GitHub stack writes", () => {
     {
       case: "fails an add that GitHub refuses with 409, and does not send it again",
       write: add,
-      status: 409,
-      body: conflictBody,
+      fetch: respondingWith(conflictBody, 409),
       call: addCall,
       outcome: Result.fail({
         retryable: true,
         message: "GitHub refused the stack write (409): a different request is changing the stack",
       }),
     },
-  ])("$case", ({ write, status, body, call, outcome }) => {
-    const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse(body, status)));
-
-    return Effect.gen(function* () {
+  ])("$case", ({ write, fetch, call, outcome }) =>
+    Effect.gen(function* () {
       const result = yield* Effect.result(write(yield* GitHubClient));
 
       const requests = yield* Effect.forEach(
         fetch.mock.calls,
-        ([input, init]) => {
-          const request = new Request(input, init);
-          return Effect.promise(() => request.json()).pipe(
-            Effect.map((body) => ({ method: request.method, url: request.url, body })),
-          );
-        },
+        ([input, init]) => sentRequest(new Request(input, init)),
         { concurrency: 1 },
       );
       assert.deepStrictEqual(requests, [call]);
@@ -79,6 +75,6 @@ describe("GitHub stack writes", () => {
         Result.mapError(result, ({ retryable, message }) => ({ retryable, message })),
         outcome,
       );
-    }).pipe(Effect.provide(fetchLayer(fetch)));
-  });
+    }).pipe(Effect.provide(fetchLayer(fetch))),
+  );
 });

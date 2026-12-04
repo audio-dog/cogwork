@@ -1,6 +1,7 @@
 import { IssueTrackerError, WorkflowCatalogKey } from "@cogwork/contracts";
 import { assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
@@ -26,10 +27,8 @@ type OpenPullRequestsRead = SourceControlProviderService["openPullRequests"];
 
 const stackFilterKey = WorkflowCatalogKey.make("github.blockers-have-open-pull-requests");
 const label = [{ id: "label", value: "needs-triage" }];
-const filtered = (filters: ReadonlyArray<WorkflowCatalogKey>) => ({
-  ...subscription("github.issue-has-label", "labelled", label),
-  filters,
-});
+const labelled = subscription("github.issue-has-label", "labelled", label);
+const filtered = (filters: ReadonlyArray<WorkflowCatalogKey>) => ({ ...labelled, filters });
 
 const pullRequest = (number: number, closes: number, stack: OpenPullRequest["stack"]): OpenPullRequest => ({
   number,
@@ -50,11 +49,16 @@ interface Blocker {
 const local = (...numbers: ReadonlyArray<number>): ReadonlyArray<Blocker> =>
   numbers.map((number) => ({ number, repository: "acme/example" }));
 
+const blockedIssue = (number: number, openBlockers: number) => {
+  const read = issue(number);
+  return { ...read, openBlockers };
+};
+
 const blockedBy = (blockers: ReadonlyArray<Blocker>, openBlockers = blockers.length) =>
   Layer.mock(GitHubClient, {
     ...issueReads,
-    readIssue: (_target, number) => Effect.succeed({ ...issue(number), openBlockers }),
-    listIssues: () => Effect.succeed([{ ...issue(1), openBlockers }]),
+    readIssue: (_target, number) => Effect.succeed(blockedIssue(number, openBlockers)),
+    listIssues: () => Effect.succeed([blockedIssue(1, openBlockers)]),
     listIssueEvents: () =>
       Effect.succeed([{ id: 1, event: "labeled", labelName: "needs-triage", createdAtMillis: 1_500 }]),
     listOpenBlockers: () => Effect.succeed([...blockers]),
@@ -211,40 +215,69 @@ describe("GitHub Trigger source, Blockers have open pull requests", () => {
   );
 
   it.effect.each([
-    { case: "passes", openPullRequests: [pullRequest(20, 5, null)], verdict: { holds: true, reason: null } },
     {
-      case: "waits",
-      openPullRequests: [],
-      verdict: { holds: false, reason: "No open pull request for these blockers: #5." },
+      case: "passes, from the blocker ids and a new pull request read",
+      filters: [stackFilterKey],
+      openPullRequests: [pullRequest(20, 5, null)],
+      read: {
+        verdict: { filter: stackFilterKey, holds: true, reason: null },
+        stackSelection: StackSelection.cases.StackedOn.make({
+          pullRequest: 20,
+          headBranch: "5-work",
+          stack: null,
+        }),
+      },
     },
-  ])(
-    "$case at the read of one item, from the blocker ids and a new pull request read",
-    ({ openPullRequests, verdict }) =>
-      Effect.gen(function* () {
-        const source = githubTrackerInstance(
-          yield* GitHubClient,
-          Effect.succeed({ ...registryState }),
-          null,
-          () => Effect.succeed(openPullRequests),
-        );
-        const trigger = filtered([stackFilterKey]);
-        const event = {
-          key: { _tag: "Issue" as const, workspace: workspaceId, id: firstIssueId },
-          revision: "label:needs-triage:1500",
-          cause: { _tag: "Unknown" as const },
-          atMillis: 1,
-          entry: trigger.entry,
-          workspace: workspaceId,
-        };
-        const result = yield* source.readItem?.(event, trigger) ?? Effect.die("missing readItem");
+    {
+      case: "waits, from the blocker ids and a new pull request read",
+      filters: [stackFilterKey],
+      openPullRequests: [],
+      read: {
+        verdict: {
+          filter: stackFilterKey,
+          holds: false,
+          reason: "No open pull request for these blockers: #5.",
+        },
+        stackSelection: StackSelection.cases.Wait.make({
+          reason: "No open pull request for these blockers: #5.",
+        }),
+      },
+    },
+    {
+      case: "gives no selection for a Trigger with only Issue is not blocked",
+      filters: [issueNotBlockedKey],
+      openPullRequests: [pullRequest(20, 5, null)],
+      read: { verdict: undefined, stackSelection: undefined },
+    },
+  ])("$case at the read of one item", ({ filters, openPullRequests, read }) =>
+    Effect.gen(function* () {
+      const source = githubTrackerInstance(
+        yield* GitHubClient,
+        Effect.succeed({ ...registryState }),
+        null,
+        () => Exit.succeed(openPullRequests),
+      );
+      const trigger = filtered(filters);
+      const event = {
+        key: { _tag: "Issue" as const, workspace: workspaceId, id: firstIssueId },
+        revision: "label:needs-triage:1500",
+        cause: { _tag: "Unknown" as const },
+        atMillis: 1,
+        entry: trigger.entry,
+        workspace: workspaceId,
+      };
+      const result = yield* source.readItem?.(event, trigger) ?? Effect.die("missing readItem");
 
-        assert.deepStrictEqual(
-          ItemRead.$match(result, {
-            Ended: ({ reason }) => ({ reason }),
-            Current: ({ filters }) => filters.find(({ filter }) => filter === stackFilterKey),
+      assert.deepStrictEqual(
+        ItemRead.$match(result, {
+          Ended: ({ reason }) => ({ reason }),
+          Current: ({ filters: verdicts, stackSelection }) => ({
+            verdict: verdicts.find(({ filter }) => filter === stackFilterKey),
+            stackSelection,
           }),
-          { filter: stackFilterKey, ...verdict },
-        );
-      }).pipe(Effect.provide(blockedBy(local(5)))),
+        }),
+        read,
+      );
+    }).pipe(Effect.provide(blockedBy(local(5)))),
   );
 });

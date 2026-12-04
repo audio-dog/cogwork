@@ -1,10 +1,9 @@
 // @vitest-environment happy-dom
 
 import type { WorkflowOption, WorkflowRecord } from "@cogwork/contracts";
-import { assert, describe, it } from "@effect/vitest";
+import { afterEach, assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { act } from "react";
-import { afterEach, vi } from "vitest";
 
 import { settle } from "../testing/settle";
 import {
@@ -56,7 +55,7 @@ describe("WorkflowEditor", () => {
       const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
       const { container, root } = yield* mount(workflow);
       const problems = container.querySelector<HTMLButtonElement>('[aria-label="2 problems"]');
-      if (!problems) throw new Error("Problems button did not render");
+      assert.isNotNull(problems, "Problems button did not render");
       yield* settle(() => problems.click());
 
       assert.include(document.body.textContent, "Add a trigger");
@@ -130,10 +129,10 @@ describe("WorkflowEditor", () => {
         listOptions: listFrom(() => listings.shift() ?? refresh.promise),
       });
       const parameter = container.querySelector<HTMLButtonElement>('[aria-label="Started target"]');
-      if (!parameter) throw new Error("Trigger parameter did not render");
+      assert.isNotNull(parameter, "Trigger parameter did not render");
       const menuText = () => {
         const menu = document.querySelector('[role="menu"]');
-        if (!menu) throw new Error("Menu did not open");
+        assert.isNotNull(menu, "Menu did not open");
         return menu.textContent;
       };
       const optionTexts = () =>
@@ -163,7 +162,7 @@ describe("WorkflowEditor", () => {
         listOptions: listFrom(() => listings.shift() ?? refresh.promise),
       });
       const addAction = buttonNamed(container, "Add Action");
-      if (!addAction) throw new Error("Add Action did not render");
+      assert.isDefined(addAction, "Add Action did not render");
       const menuItem = (text: string) =>
         [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
           ({ textContent }) => textContent === text,
@@ -195,7 +194,7 @@ describe("WorkflowEditor", () => {
         listOptions: listFrom(() => listings.shift() ?? newer.promise),
       });
       const parameter = container.querySelector<HTMLButtonElement>('[aria-label="Started target"]');
-      if (!parameter) throw new Error("Trigger parameter did not render");
+      assert.isNotNull(parameter, "Trigger parameter did not render");
       const optionTexts = () =>
         [...document.querySelectorAll('[role="menuitemradio"]')].map(({ textContent }) => textContent);
 
@@ -218,7 +217,7 @@ describe("WorkflowEditor", () => {
       >(() => Promise.resolve([]));
       const { container, root } = yield* mount(everyRecord, { listOptions: listFrom(listOptions) });
       const trigger = container.querySelector<HTMLButtonElement>('[aria-label="Started target"]');
-      if (!trigger) throw new Error("Trigger parameter menu did not render");
+      assert.isNotNull(trigger, "Trigger parameter menu did not render");
 
       yield* settle(() => trigger.click());
 
@@ -238,7 +237,7 @@ describe("WorkflowEditor", () => {
       const { container, root } = yield* mount(record, { session: {} });
 
       const trigger = container.querySelector<HTMLButtonElement>('[aria-label="Workspaces"]');
-      if (!trigger) throw new Error("Workspace menu did not render");
+      assert.isNotNull(trigger, "Workspace menu did not render");
       yield* settle(() => trigger.click());
 
       assert.isTrue(
@@ -260,7 +259,7 @@ describe("WorkflowEditor", () => {
       const { container, root } = yield* mount(record, { session: { machine, workspaceLabels } });
 
       const trigger = container.querySelector<HTMLButtonElement>('[aria-label="Workspaces"]');
-      if (!trigger) throw new Error("Workspace menu did not render");
+      assert.isNotNull(trigger, "Workspace menu did not render");
       assert.include(trigger.textContent, "Cogwork");
       yield* settle(() => trigger.click());
 

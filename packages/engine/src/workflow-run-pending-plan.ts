@@ -19,12 +19,9 @@ import { RunRecorder } from "./run-recorder";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import { Workflows } from "./workflow";
-import {
-  buildWorkflowActionPlan,
-  executeWorkflowActionPlan,
-  type WorkflowActionPlanExecution,
-} from "./workflow-action-plan";
+import { buildWorkflowActionPlan, type WorkflowActionPlanExecution } from "./workflow-action-plan";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
+import { executeAndReadWrittenItems } from "./workflow-action-plan-written-items";
 import { handOffAdmission, operationKeyOf } from "./workflow-run-admission";
 import type { PullRequestBuildInput, WorkflowRunAttempts } from "./workflow-run-attempts";
 
@@ -197,7 +194,7 @@ export const make = Effect.fn("WorkflowRun.makePendingPlans")(function* <E, R>({
           operation: operationKeyOf(admission, plan.operation),
           lineage: admission.lineage,
         }),
-        () => executeWorkflowActionPlan(plan, admission),
+        () => executeAndReadWrittenItems(plan, admission),
         (claim) => coordination.release(admission.event.key, claim).pipe(Effect.ignore),
       ),
   );

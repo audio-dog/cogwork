@@ -3,6 +3,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import type * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -194,7 +195,7 @@ function makeSlackReviewServerFixture() {
       },
     ];
     const jsonResponse = (body: Schema.Json, status = 200) => Response.json(body, { status });
-    const fetchStub = vi.fn<typeof globalThis.fetch>((input, init) => {
+    const respond: typeof globalThis.fetch = (input, init) => {
       const request = new Request(input, init);
       const url = new URL(request.url);
       if (url.hostname === "slack.com") {
@@ -242,7 +243,8 @@ function makeSlackReviewServerFixture() {
         return Promise.resolve(jsonResponse({ id: 91 }, 201));
       }
       return Promise.resolve(jsonResponse([]));
-    });
+    };
+    const fetchStub = vi.fn<typeof globalThis.fetch>(respond);
     vi.stubGlobal("fetch", fetchStub);
     const toServer = new TransformStream<Uint8Array, Uint8Array>();
     const toClient = new TransformStream<Uint8Array, Uint8Array>();
@@ -320,6 +322,6 @@ export const advancingClock = () => {
     currentTimeNanos: Effect.sync(nextNanos),
     monotonicTimeNanosUnsafe: nextNanos,
     monotonicTimeNanos: Effect.sync(nextNanos),
-    sleep: () => Effect.never,
+    sleep: () => Deferred.await(Deferred.makeUnsafe<void>()),
   } satisfies Clock.Clock;
 };

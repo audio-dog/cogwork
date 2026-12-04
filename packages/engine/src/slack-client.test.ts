@@ -2,11 +2,21 @@ import { SlackChannelId, SlackMessageTs, SlackWriteKey } from "@cogwork/contract
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
+import type * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Ref from "effect/Ref";
 
 import { makeHttpClient } from "./slack-client";
 import { session } from "./slack-source-fixtures";
+
+type SlackResponseBody = Parameters<typeof Response.json>[0];
+
+const respondJsonAfter =
+  (inspect: (url: URL) => void, body: SlackResponseBody) =>
+  (request: HttpClientRequest.HttpClientRequest, url: URL) => {
+    inspect(url);
+    return Effect.succeed(HttpClientResponse.fromWeb(request, Response.json(body)));
+  };
 
 describe("Slack HTTP client", () => {
   it.effect("reports Slack HTTP 429 Retry-After as milliseconds", () =>
@@ -64,18 +74,15 @@ describe("Slack HTTP client", () => {
 
   it.effect("bounds mention search to the catch-up date", () =>
     Effect.gen(function* () {
-      const http = HttpClient.make((request, url) => {
-        assert.strictEqual(url.searchParams.get("query"), "<@U123> after:2026-10-28");
-        return Effect.succeed(
-          HttpClientResponse.fromWeb(
-            request,
-            Response.json({
-              ok: true,
-              messages: { matches: [], paging: { page: 1, pages: 1 } },
-            }),
-          ),
-        );
-      });
+      const http = HttpClient.make(
+        respondJsonAfter(
+          (url) => assert.strictEqual(url.searchParams.get("query"), "<@U123> after:2026-10-28"),
+          {
+            ok: true,
+            messages: { matches: [], paging: { page: 1, pages: 1 } },
+          },
+        ),
+      );
 
       yield* makeHttpClient(http).searchMessages(session, 1_793_275_200_000);
     }),
@@ -95,10 +102,11 @@ describe("Slack HTTP client", () => {
           paging: { page: 1, pages: 1 },
         },
       };
-      const http = HttpClient.make((request, url) => {
-        const response = HttpClientResponse.fromWeb(request, Response.json(body));
-        return Ref.update(requests, (current) => [...current, url]).pipe(Effect.as(response));
-      });
+      const http = HttpClient.make((request, url) =>
+        Ref.update(requests, (current) => [...current, url]).pipe(
+          Effect.map(() => HttpClientResponse.fromWeb(request, Response.json(body))),
+        ),
+      );
 
       const messages = yield* makeHttpClient(http).searchChannelMessages(session, "C123", 1_793_275_200_000);
       const [channelRequest, searchRequest] = yield* Ref.get(requests);
@@ -116,15 +124,13 @@ describe("Slack HTTP client", () => {
 
   it.effect("bounds channel history to the catch-up instant", () =>
     Effect.gen(function* () {
-      const http = HttpClient.make((request, url) => {
-        assert.strictEqual(url.searchParams.get("oldest"), "1793275200.000");
-        return Effect.succeed(
-          HttpClientResponse.fromWeb(
-            request,
-            Response.json({ ok: true, messages: [], response_metadata: { next_cursor: "" } }),
-          ),
-        );
-      });
+      const http = HttpClient.make(
+        respondJsonAfter((url) => assert.strictEqual(url.searchParams.get("oldest"), "1793275200.000"), {
+          ok: true,
+          messages: [],
+          response_metadata: { next_cursor: "" },
+        }),
+      );
 
       yield* makeHttpClient(http).history(session, "C123", 1_793_275_200_000);
     }),
@@ -133,7 +139,7 @@ describe("Slack HTTP client", () => {
   it.effect("finds write metadata through conversation history and replies", () =>
     Effect.gen(function* () {
       const methods = yield* Ref.make<ReadonlyArray<string>>([]);
-      const http = HttpClient.make((request, url) => {
+      const respond = (request: HttpClientRequest.HttpClientRequest, url: URL) => {
         const method = url.pathname.slice("/api/".length);
         assert.strictEqual(url.searchParams.get("include_all_metadata"), "true");
         const body = {
@@ -153,8 +159,8 @@ describe("Slack HTTP client", () => {
         return Ref.update(methods, (current) => [...current, method]).pipe(
           Effect.map(() => HttpClientResponse.fromWeb(request, Response.json(body))),
         );
-      });
-      const client = makeHttpClient(http);
+      };
+      const client = makeHttpClient(HttpClient.make(respond));
 
       const sent = yield* client.findWrite(session, {
         channel: SlackChannelId.make("C123"),
@@ -206,20 +212,19 @@ describe("Slack HTTP client", () => {
 
   it.effect("lists Slack conversations for live channel options", () =>
     Effect.gen(function* () {
-      const http = HttpClient.make((request, url) => {
-        assert.strictEqual(url.pathname, "/api/conversations.list");
-        assert.strictEqual(url.searchParams.get("types"), "public_channel,private_channel");
-        return Effect.succeed(
-          HttpClientResponse.fromWeb(
-            request,
-            Response.json({
-              ok: true,
-              channels: [{ id: "C123", name: "reviews" }],
-              response_metadata: { next_cursor: "" },
-            }),
-          ),
-        );
-      });
+      const http = HttpClient.make(
+        respondJsonAfter(
+          (url) => {
+            assert.strictEqual(url.pathname, "/api/conversations.list");
+            assert.strictEqual(url.searchParams.get("types"), "public_channel,private_channel");
+          },
+          {
+            ok: true,
+            channels: [{ id: "C123", name: "reviews" }],
+            response_metadata: { next_cursor: "" },
+          },
+        ),
+      );
 
       const channels = yield* makeHttpClient(http).channels(session);
 
@@ -229,19 +234,13 @@ describe("Slack HTTP client", () => {
 
   it.effect("lists standard and custom Slack emoji", () =>
     Effect.gen(function* () {
-      const http = HttpClient.make((request, url) => {
-        assert.strictEqual(url.searchParams.get("include_categories"), "true");
-        return Effect.succeed(
-          HttpClientResponse.fromWeb(
-            request,
-            Response.json({
-              ok: true,
-              emoji: { party_parrot: "https://example.slack.com/party-parrot.png" },
-              categories: [{ name: "Smileys", emoji_names: ["eyes", "wave"] }],
-            }),
-          ),
-        );
-      });
+      const http = HttpClient.make(
+        respondJsonAfter((url) => assert.strictEqual(url.searchParams.get("include_categories"), "true"), {
+          ok: true,
+          emoji: { party_parrot: "https://example.slack.com/party-parrot.png" },
+          categories: [{ name: "Smileys", emoji_names: ["eyes", "wave"] }],
+        }),
+      );
 
       const emojis = yield* makeHttpClient(http).emojis(session);
 
@@ -252,7 +251,7 @@ describe("Slack HTTP client", () => {
   it.effect("bounds reaction polling to one Slack page", () =>
     Effect.gen(function* () {
       const requests = yield* Ref.make(0);
-      const http = HttpClient.make((request, url) => {
+      const respond = (request: HttpClientRequest.HttpClientRequest, url: URL) => {
         assert.strictEqual(url.searchParams.get("limit"), "1000");
         const cursor = url.searchParams.get("cursor");
         const response = cursor
@@ -281,9 +280,9 @@ describe("Slack HTTP client", () => {
         return Ref.update(requests, (count) => count + 1).pipe(
           Effect.map(() => HttpClientResponse.fromWeb(request, Response.json(response))),
         );
-      });
+      };
 
-      const messages = yield* makeHttpClient(http).reactions(session, 0);
+      const messages = yield* makeHttpClient(HttpClient.make(respond)).reactions(session, 0);
 
       assert.deepStrictEqual(
         messages.map(({ ts }) => ts),

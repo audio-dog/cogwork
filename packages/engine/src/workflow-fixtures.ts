@@ -199,10 +199,21 @@ export const withWorkflows = <A, E, R>(
   use: (workflows: typeof Workflows.Service) => Effect.Effect<A, E, R>,
 ) => Effect.flatMap(Workflows, use).pipe(Effect.provide(testLayer(storePath)));
 
+const openDatabase = (storePath: string) => Effect.sync(() => new DatabaseSync(storePath));
+
+const markWorkflowEnabledCorrupt = (database: DatabaseSync, id: string) =>
+  Effect.sync(() => {
+    database.prepare("UPDATE workflows SET enabled = 2 WHERE id = ?").run(id);
+  });
+
+const closeDatabase = (database: DatabaseSync) =>
+  Effect.sync(() => {
+    database.close();
+  });
+
 export const corruptStoredRow = (storePath: string, id: string) =>
   Effect.acquireUseRelease(
-    Effect.sync(() => new DatabaseSync(storePath)),
-    (database) =>
-      Effect.sync(() => database.prepare("UPDATE workflows SET enabled = 2 WHERE id = ?").run(id)),
-    (database) => Effect.sync(() => database.close()),
+    openDatabase(storePath),
+    (database) => markWorkflowEnabledCorrupt(database, id),
+    closeDatabase,
   );

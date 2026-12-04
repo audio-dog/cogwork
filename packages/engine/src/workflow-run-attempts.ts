@@ -4,6 +4,7 @@ import {
   ParkReason,
   type RunId,
   type RunRecord,
+  type StackedOn,
   type TokenUsage,
   WorkflowActionPlan,
   type WorkflowOperationElement,
@@ -42,8 +43,9 @@ import type { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import { TriggerEventPayload } from "./trigger-source";
 import type { WorkflowActionPlanDecodeError } from "./workflow-action-entry";
-import { buildWorkflowActionPlan, executeWorkflowActionPlan } from "./workflow-action-plan";
+import { buildWorkflowActionPlan } from "./workflow-action-plan";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
+import { executeAndReadWrittenItems } from "./workflow-action-plan-written-items";
 import { actedAdmission, handOffAdmission, type operationKeyOf } from "./workflow-run-admission";
 
 const encodeActionPlan = Schema.encodeEffect(Schema.fromJsonString(WorkflowActionPlan));
@@ -195,11 +197,20 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     return view;
   });
 
-  const claimItem = (admission: TriggerAdmission, claimed: Ref.Ref<ClaimState>, work: ClaimedWork) =>
+  const claimItem = (
+    admission: TriggerAdmission,
+    claimed: Ref.Ref<ClaimState>,
+    work: ClaimedWork,
+    stackedOn?: StackedOn,
+  ) =>
     Effect.acquireRelease(
       observationStore.putAll([admission]).pipe(
         Effect.andThen(
-          coordination.claim(admission.event.key, { operation: work.key, lineage: admission.lineage }),
+          coordination.claim(admission.event.key, {
+            operation: work.key,
+            lineage: admission.lineage,
+            stackedOn,
+          }),
         ),
         Effect.tap(() => Ref.set(claimed, work)),
         Effect.tap(() => triggerObservation.clearRejection(admission)),
@@ -466,7 +477,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
       value: { object: actionPlan, raw: yield* encodeActionPlan(actionPlan).pipe(Effect.orDie) },
     };
     yield* recorder.record(run, actionPlanEvent);
-    const completion = actionPlanCompletion(yield* executeWorkflowActionPlan(actionPlan, admission));
+    const completion = actionPlanCompletion(yield* executeAndReadWrittenItems(actionPlan, admission));
     yield* settleCompletion(admission, claimed, accepted, completion);
     return yield* followCompletion(admission, accepted, completion, run.id);
   });

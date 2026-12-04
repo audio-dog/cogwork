@@ -1,4 +1,10 @@
-import { type WorkflowDocument, WorkflowWorkspaceSelection } from "./workflow";
+import type { WorkspaceId } from "./base-schemas";
+import {
+  type WorkflowDocument,
+  type WorkflowOperation,
+  type WorkflowParameterValue,
+  WorkflowWorkspaceSelection,
+} from "./workflow";
 import {
   type MachineReadiness,
   WorkflowAvailability,
@@ -6,30 +12,39 @@ import {
   type WorkflowCatalogEntry,
 } from "./workflow-catalog";
 import { diagnostic, location } from "./workflow-diagnostic";
-import { entryUsages } from "./workflow-validation";
+import { entryUsages } from "./workflow-validation-catalog";
+
+type EntryUsage = ReturnType<typeof entryUsages>[number];
+
+const unlistedLiveValueDiagnostics =
+  (entry: WorkflowCatalogEntry, usage: EntryUsage) =>
+  ({ id, value }: WorkflowParameterValue) => {
+    const parameter = entry.parameters.find((candidate) => candidate.id === id);
+    // A source lists most live values only on request, so an empty catalog list says nothing.
+    const missingLiveValue =
+      parameter?.source === "live" && parameter.values.length > 0 && !parameter.values.includes(value);
+    return missingLiveValue
+      ? [
+          diagnostic(
+            "option-not-listed",
+            "advisory",
+            `Parameter ${id} does not list ${value}`,
+            usage.location,
+          ),
+        ]
+      : [];
+  };
+
+const usageOptionDiagnostics =
+  (entries: ReadonlyMap<string, WorkflowCatalogEntry>) => (usage: EntryUsage) => {
+    const entry = entries.get(usage.entry);
+    if (!entry) return [];
+    return usage.parameters.flatMap(unlistedLiveValueDiagnostics(entry, usage));
+  };
 
 const optionReadinessDiagnostics = (document: WorkflowDocument, catalog: WorkflowCatalog) => {
   const entries = new Map(catalog.entries.map((entry) => [entry.key, entry]));
-  return entryUsages(document).flatMap((usage) => {
-    const entry = entries.get(usage.entry);
-    if (!entry) return [];
-    return usage.parameters.flatMap(({ id, value }) => {
-      const parameter = entry.parameters.find((candidate) => candidate.id === id);
-      // A source lists most live values only on request, so an empty catalog list says nothing.
-      const missingLiveValue =
-        parameter?.source === "live" && parameter.values.length > 0 && !parameter.values.includes(value);
-      return missingLiveValue
-        ? [
-            diagnostic(
-              "option-not-listed",
-              "advisory",
-              `Parameter ${id} does not list ${value}`,
-              usage.location,
-            ),
-          ]
-        : [];
-    });
-  });
+  return entryUsages(document).flatMap(usageOptionDiagnostics(entries));
 };
 
 const workspaceReadinessDiagnostics = (document: WorkflowDocument, machine: MachineReadiness) => {
@@ -53,16 +68,9 @@ const workspaceReadinessDiagnostics = (document: WorkflowDocument, machine: Mach
   return registered;
 };
 
-const bindingReadinessDiagnostics = (
-  document: WorkflowDocument,
-  catalog: WorkflowCatalog,
-  machine: MachineReadiness,
-) => {
-  const selection = WorkflowWorkspaceSelection.match(document.workspaces, {
-    Every: () => machine.workspaces.map(({ id }) => id),
-    Listed: ({ workspaces }) => workspaces,
-  });
-  return entryUsages(document).flatMap((usage) => {
+const usageBindingDiagnostics =
+  (catalog: WorkflowCatalog, machine: MachineReadiness, selection: ReadonlyArray<WorkspaceId>) =>
+  (usage: EntryUsage) => {
     const system = catalog.entries.find(({ key }) => key === usage.entry)?.system;
     if (system === null || system === undefined) return [];
     const bound = machine.workspaces.filter(({ binds }) => binds.includes(system)).map(({ id }) => id);
@@ -76,7 +84,18 @@ const bindingReadinessDiagnostics = (
     ];
     const message = messages.find(({ when }) => when)?.value;
     return message === undefined ? [] : [diagnostic("system-unbound", "advisory", message, usage.location)];
+  };
+
+const bindingReadinessDiagnostics = (
+  document: WorkflowDocument,
+  catalog: WorkflowCatalog,
+  machine: MachineReadiness,
+) => {
+  const selection = WorkflowWorkspaceSelection.match(document.workspaces, {
+    Every: () => machine.workspaces.map(({ id }) => id),
+    Listed: ({ workspaces }) => workspaces,
   });
+  return entryUsages(document).flatMap(usageBindingDiagnostics(catalog, machine, selection));
 };
 
 interface AvailabilityInput {
@@ -124,13 +143,8 @@ export const availabilityOf = (
   );
 };
 
-const connectionReadinessDiagnostics = (
-  document: WorkflowDocument,
-  catalog: WorkflowCatalog,
-  machine: MachineReadiness,
-) => {
-  const entries = new Map(catalog.entries.map((entry) => [entry.key, entry]));
-  return entryUsages(document).flatMap((usage) => {
+const usageConnectionDiagnostics =
+  (entries: ReadonlyMap<string, WorkflowCatalogEntry>, machine: MachineReadiness) => (usage: EntryUsage) => {
     const entry = entries.get(usage.entry);
     if (!entry) return [];
     return WorkflowAvailability.match(availabilityOf(entry, machine), {
@@ -145,7 +159,15 @@ const connectionReadinessDiagnostics = (
       ],
       Unavailable: ({ reason }) => [diagnostic("connection-not-ready", "advisory", reason, usage.location)],
     });
-  });
+  };
+
+const connectionReadinessDiagnostics = (
+  document: WorkflowDocument,
+  catalog: WorkflowCatalog,
+  machine: MachineReadiness,
+) => {
+  const entries = new Map(catalog.entries.map((entry) => [entry.key, entry]));
+  return entryUsages(document).flatMap(usageConnectionDiagnostics(entries, machine));
 };
 
 const needReadinessDiagnostics = (document: WorkflowDocument, machine: MachineReadiness) =>
@@ -164,31 +186,33 @@ const needReadinessDiagnostics = (document: WorkflowDocument, machine: MachineRe
     ),
   );
 
-const harnessReadinessDiagnostics = (document: WorkflowDocument, machine: MachineReadiness) =>
-  document.operations.flatMap((operation) => {
-    const harness = operation.model.harness ?? machine.defaultHarness;
-    if (harness === null) {
-      return [
+const operationHarnessDiagnostics = (machine: MachineReadiness) => (operation: WorkflowOperation) => {
+  const harness = operation.model.harness ?? machine.defaultHarness;
+  if (harness === null) {
+    return [
+      diagnostic(
+        "no-harness",
+        "advisory",
+        `Operation ${operation.id} has no Harness`,
+        location("model", { operation: operation.id }),
+      ),
+    ];
+  }
+  const available = machine.harnesses.find(({ name }) => name === harness)?.available ?? false;
+  return available
+    ? []
+    : [
         diagnostic(
-          "no-harness",
+          "harness-unavailable",
           "advisory",
-          `Operation ${operation.id} has no Harness`,
+          `Harness ${harness} is unavailable`,
           location("model", { operation: operation.id }),
         ),
       ];
-    }
-    const available = machine.harnesses.find(({ name }) => name === harness)?.available ?? false;
-    return available
-      ? []
-      : [
-          diagnostic(
-            "harness-unavailable",
-            "advisory",
-            `Harness ${harness} is unavailable`,
-            location("model", { operation: operation.id }),
-          ),
-        ];
-  });
+};
+
+const harnessReadinessDiagnostics = (document: WorkflowDocument, machine: MachineReadiness) =>
+  document.operations.flatMap(operationHarnessDiagnostics(machine));
 
 export const adviseReadiness = (
   document: WorkflowDocument,

@@ -57,8 +57,7 @@ export const make = Effect.gen(function* () {
   const registrations = yield* Ref.make<ReadonlyMap<string, GateRegistration>>(new Map());
 
   const bearerOf = Effect.fn("ToolGate.bearerOf")(function* (connectionId: ConnectionId | null) {
-    if (connectionId === null) return null;
-    return (yield* connections.bearer(connectionId)).token;
+    return connectionId === null ? null : (yield* connections.bearer(connectionId)).token;
   });
 
   const register = (token: string, registration: GateRegistration) =>

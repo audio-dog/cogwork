@@ -5,6 +5,7 @@ import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
 import * as Option from "effect/Option";
@@ -92,7 +93,7 @@ const inFlightLayer = (admissions: ReadonlyArray<TriggerAdmission>, job: Job) =>
     Layer.provide([
       Layer.succeed(WorkspaceRegistry, readOnlyRegistry(registry)),
       Layer.mock(TriggerObservation, {
-        eligible: Effect.succeed(admissions),
+        eligible: Exit.succeed(admissions),
         changes: Stream.never,
         catalog: [],
       }),
@@ -221,6 +222,15 @@ class Dispatches extends Context.Service<
   );
 }
 
+const holdUntilRelease =
+  ({ starts, release }: Dispatches["Service"], finish: Effect.Effect<WorkflowRunOutcome>) =>
+  (admission: TriggerAdmission, runStarted: Effect.Effect<void> = Effect.void) =>
+    Queue.offer(starts, keyOf(admission.event.key)).pipe(
+      Effect.andThen(runStarted),
+      Effect.andThen(Deferred.await(release)),
+      Effect.andThen(finish),
+    );
+
 const dispatchLayer = (
   limits: SchedulerConfig,
   admissions: ReadonlyArray<TriggerAdmission>,
@@ -230,21 +240,13 @@ const dispatchLayer = (
     Layer.provide([
       Layer.succeed(WorkspaceRegistry, readOnlyRegistry(registry)),
       Layer.mock(TriggerObservation, {
-        eligible: Effect.succeed(admissions),
+        eligible: Exit.succeed(admissions),
         changes: Stream.never,
         catalog: [],
       }),
       Layer.unwrap(
         Effect.gen(function* () {
-          const { starts, release } = yield* Dispatches;
-          return Layer.mock(WorkflowRun, {
-            execute: (admission, runStarted = Effect.void) =>
-              Queue.offer(starts, keyOf(admission.event.key)).pipe(
-                Effect.andThen(runStarted),
-                Effect.andThen(Deferred.await(release)),
-                Effect.andThen(finish),
-              ),
-          });
+          return Layer.mock(WorkflowRun, { execute: holdUntilRelease(yield* Dispatches, finish) });
         }),
       ),
     ]),

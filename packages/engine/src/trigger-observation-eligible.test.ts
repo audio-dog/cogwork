@@ -54,8 +54,13 @@ const observeWaitingOrder = Effect.fn("TriggerObservationTest.observeWaitingOrde
   const revisions = new Map(
     admissions.map(({ event: candidate }) => [keyOf(candidate.key), candidate.revision]),
   );
+  const base = coordinationService(
+    Effect.succeed([]),
+    yield* Ref.make(0),
+    yield* Ref.make<string | null>(null),
+  );
   const coordination = {
-    ...coordinationService(Effect.succeed([]), yield* Ref.make(0), yield* Ref.make<string | null>(null)),
+    ...base,
     read: (ref: WorkItemRef) => {
       const actedOn = keyOf(ref) === keyOf(actedAdmission.event.key);
       const attempts = actedOn
@@ -85,8 +90,7 @@ const observeWaitingOrder = Effect.fn("TriggerObservationTest.observeWaitingOrde
   } satisfies CoordinationService;
   const store = yield* makeMemoryTriggerObservationStore;
   yield* store.putAll(admissions);
-  const observation = yield* make.pipe(
-    Effect.provide(observationServicesLayer),
+  const observation = yield* Effect.provide(make, observationServicesLayer).pipe(
     Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true)))),
     Effect.provideService(Coordination, coordination),
     Effect.provideService(TriggerSources, []),
@@ -109,15 +113,16 @@ const observeDisabledSibling = Effect.fn("TriggerObservationTest.observeDisabled
     subscription: { ...subscription, workflow: otherWorkflowId },
   };
   yield* store.putAll([enabledAdmission, disabledAdmission]);
+  const base = workflowService(current);
+  const disabledRecord = record(false);
   const workflows = {
-    ...workflowService(current),
+    ...base,
     list: Effect.succeed({
-      workflows: [record(true), { ...record(false), id: otherWorkflowId }],
+      workflows: [record(true), { ...disabledRecord, id: otherWorkflowId }],
       unreadable: [],
     }),
   } satisfies WorkflowsService;
-  const observation = yield* make.pipe(
-    Effect.provide(observationServicesLayer),
+  const observation = yield* Effect.provide(make, observationServicesLayer).pipe(
     Effect.provideService(Workflows, workflows),
     Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
     Effect.provideService(TriggerSources, []),
@@ -164,8 +169,7 @@ describe("TriggerObservation", () => {
         lineage: { ...lineage, root: LineageId.make(keyOf(conversation)) },
       });
       yield* store.putAll([admission("200.000", 200_000), admission("100.000", 100_000)]);
-      const observation = yield* make.pipe(
-        Effect.provide(observationServicesLayer),
+      const observation = yield* Effect.provide(make, observationServicesLayer).pipe(
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, coordinationService(store.processed, observed, sourceRevision)),
         Effect.provideService(TriggerSources, []),
@@ -204,8 +208,9 @@ describe("TriggerObservation", () => {
         lineage: conversationLineage,
       };
       yield* store.putAll([laterAdmission]);
+      const base = coordinationService(store.processed, observed, sourceRevision);
       const parkedCoordination = {
-        ...coordinationService(store.processed, observed, sourceRevision),
+        ...base,
         read: () =>
           Effect.succeed(
             fold(
@@ -234,8 +239,7 @@ describe("TriggerObservation", () => {
             ),
           ),
       } satisfies CoordinationService;
-      const observation = yield* make.pipe(
-        Effect.provide(observationServicesLayer),
+      const observation = yield* Effect.provide(make, observationServicesLayer).pipe(
         Effect.provideService(Workflows, workflowService(current)),
         Effect.provideService(Coordination, parkedCoordination),
         Effect.provideService(TriggerSources, []),
@@ -309,8 +313,13 @@ describe("TriggerObservation", () => {
             ),
           ),
         );
+      const base = coordinationService(
+        Effect.succeed([]),
+        yield* Ref.make(0),
+        yield* Ref.make<string | null>(null),
+      );
       const coordination = {
-        ...coordinationService(Effect.succeed([]), yield* Ref.make(0), yield* Ref.make<string | null>(null)),
+        ...base,
         read,
         handBack: (_ref: WorkItemRef, input: { readonly by: string }) =>
           Ref.update(handbacks, (current) => [
@@ -324,8 +333,7 @@ describe("TriggerObservation", () => {
         admission("conflict:head:base-1", 4_000),
         admission("conflict:head:base-2", 4_000),
       ]);
-      const observation = yield* make.pipe(
-        Effect.provide(observationServicesLayer),
+      const observation = yield* Effect.provide(make, observationServicesLayer).pipe(
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true)))),
         Effect.provideService(Coordination, coordination),
         Effect.provideService(TriggerSources, []),

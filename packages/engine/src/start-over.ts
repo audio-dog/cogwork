@@ -11,6 +11,8 @@ import {
   WorkItemRef,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
+import * as Option from "effect/Option";
 import * as Schedule from "effect/Schedule";
 import * as SqlClient from "effect/sql/SqlClient";
 
@@ -59,7 +61,7 @@ const branchInUse = (item: TrackerItem, branch: BranchName) =>
 
 const trackerItemOf = (item: WorkItemRef) =>
   isTrackerItem(item)
-    ? Effect.succeed(item)
+    ? Exit.succeed(item)
     : Effect.fail(
         new StartOverRefused({
           reason: "not-a-tracker-item",
@@ -93,6 +95,11 @@ const claimHeld = (coordination: CoordinationService, item: TrackerItem) =>
     Effect.catchTag("CoordinationError", coordinationFailure(keyOf(item))),
   );
 
+const awaitClaimRelease = (coordination: CoordinationService, item: TrackerItem) =>
+  claimHeld(coordination, item).pipe(
+    Effect.repeat({ until: (held) => !held, schedule: Schedule.spaced(claimReleaseInterval) }),
+  );
+
 const stopRun = (control: RunControlService) => (run: RunRecord) =>
   control.cancel(run.id).pipe(
     Effect.flatMap(
@@ -108,13 +115,13 @@ const itemWorktreeTarget = Effect.fn("StartOver.itemWorktreeTarget")(function* (
   runs: ReadonlyArray<RunRecord>,
 ) {
   const branch = latestRunWhere(runs, (run) => run.branch !== null)?.branch ?? null;
-  if (branch === null || !ownsBranch(item, branch)) return null;
+  if (branch === null || !ownsBranch(item, branch)) return Option.none();
   const workspace = findWorkspace(yield* (yield* WorkspaceRegistry).state, item.workspace);
-  if (workspace === undefined) return null;
+  if (workspace === undefined) return Option.none();
   const isOtherItemRun = (run: RunRecord) =>
     run.workspace === item.workspace && run.branch === branch && !runs.some(({ id }) => id === run.id);
   if ((yield* (yield* RunLedger).runningRuns).some(isOtherItemRun)) return yield* branchInUse(item, branch);
-  return { workspace, branch };
+  return Option.some({ workspace, branch });
 });
 
 const cogworkPullRequest = Effect.fn("StartOver.cogworkPullRequest")(function* (item: TrackerItem) {
@@ -123,10 +130,10 @@ const cogworkPullRequest = Effect.fn("StartOver.cogworkPullRequest")(function* (
     .filter((artifact) => artifact.kind === "PullRequestOpened" && artifact.origin.item === keyOf(item))
     .map(({ url }) => url);
   const cogworkOpenedNothing = workspace === undefined || openedUrls.length === 0;
-  if (cogworkOpenedNothing) return null;
+  if (cogworkOpenedNothing) return Option.none();
   const pullRequest = yield* (yield* SourceControlProvider).resolvePullRequest(workspace, item);
   const openedByCogwork = pullRequest !== null && openedUrls.includes(pullRequest.url);
-  return openedByCogwork ? { workspace, pullRequest } : null;
+  return openedByCogwork ? Option.some({ workspace, pullRequest }) : Option.none();
 });
 
 const deleteParkNotices = Effect.fn("StartOver.deleteParkNotices")(
@@ -146,15 +153,17 @@ const previewBranch = Effect.fn("StartOver.previewBranch")(function* (
   runs: ReadonlyArray<RunRecord>,
 ) {
   const target = yield* itemWorktreeTarget(item, runs);
-  if (target === null) return noBranch;
-  return (yield* (yield* WorktreeManager).itemBranch(target.workspace, target.branch)) ?? noBranch;
+  if (Option.isNone(target)) return noBranch;
+  return (
+    (yield* (yield* WorktreeManager).itemBranch(target.value.workspace, target.value.branch)) ?? noBranch
+  );
 });
 
 export const previewStartOver = Effect.fn("Daemon.PreviewStartOver")(
   function* (payload: { readonly item: WorkItemRef }) {
     const item = yield* trackerItemOf(payload.item);
     const runs = yield* (yield* RunLedger).runsForItem(item.workspace, runIdentityOf(item).workItem);
-    const pullRequest = (yield* cogworkPullRequest(item))?.pullRequest;
+    const pullRequest = Option.getOrUndefined(yield* cogworkPullRequest(item))?.pullRequest;
     return {
       runs: runs.length,
       ...(yield* previewBranch(item, runs)),
@@ -184,28 +193,27 @@ export const startOver = Effect.fn("Daemon.StartOver")(
     const worktreeTarget = yield* itemWorktreeTarget(item, runs);
     if (activeRuns.length > 0) {
       yield* Effect.forEach(activeRuns, stopRun(yield* RunControl), { concurrency: 1, discard: true }).pipe(
-        Effect.andThen(
-          claimHeld(coordination, item).pipe(
-            Effect.repeat({ until: (held) => !held, schedule: Schedule.spaced(claimReleaseInterval) }),
-          ),
-        ),
+        Effect.andThen(awaitClaimRelease(coordination, item)),
         Effect.timeoutOrElse({ duration: runEndDeadline, orElse: () => Effect.fail(runDidNotEnd(key)) }),
       );
     }
     if (yield* claimHeld(coordination, item)) return yield* runActive(key);
     const pullRequestTarget = yield* cogworkPullRequest(item);
-    if (pullRequestTarget !== null) {
+    if (Option.isSome(pullRequestTarget)) {
       const sourceControl = yield* SourceControlProvider;
-      const { workspace, pullRequest } = pullRequestTarget;
+      const { workspace, pullRequest } = pullRequestTarget.value;
       yield* sourceControl.closePullRequest(workspace, pullRequest, startOverComment);
       yield* sourceControl.deleteRemoteBranch(workspace, pullRequest.headBranch);
     }
-    if (worktreeTarget !== null) {
-      yield* (yield* WorktreeManager).removeItemWorktree(worktreeTarget.workspace, worktreeTarget.branch);
+    if (Option.isSome(worktreeTarget)) {
+      yield* (yield* WorktreeManager).removeItemWorktree(
+        worktreeTarget.value.workspace,
+        worktreeTarget.value.branch,
+      );
     }
     yield* (yield* TriggerObservation)
       .startOver(
-        key,
+        item,
         coordination
           .startOver(item)
           .pipe(

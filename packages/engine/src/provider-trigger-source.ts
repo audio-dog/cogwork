@@ -5,14 +5,17 @@ import {
   type WorkflowOption,
   type WorkflowParameterValue,
   type WorkItemKey,
+  type WorkItemRef,
   type WorkspaceId,
 } from "@cogwork/contracts";
+import * as Arr from "effect/Array";
+import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
+import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
-import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
@@ -190,7 +193,8 @@ export const providerSubject = (title: string | undefined, url: string | null) =
 
 export const providerModifiedSinceGraceMillis = 30_000;
 export const providerPollInterval = Duration.seconds(60);
-const zeroCatchUpGraceMillis = Duration.toMillis(providerPollInterval) + providerModifiedSinceGraceMillis;
+const pollIntervalMillis = Duration.toMillis(providerPollInterval);
+const zeroCatchUpGraceMillis = pollIntervalMillis + providerModifiedSinceGraceMillis;
 
 export const providerCursorAfterRead = (cursor: number | undefined, startedAtMillis: number) =>
   Math.max(cursor ?? 0, startedAtMillis);
@@ -301,6 +305,23 @@ const stateAfterRead = <Cursor>(
   };
 };
 
+const pendingAfter = <Cursor, R>(
+  source: TriggerSourceId,
+  state: Ref.Ref<ProviderPollState<Cursor>>,
+  refill: (
+    current: ProviderPollState<Cursor>,
+  ) => Effect.Effect<ProviderPollState<Cursor>, IssueTrackerError, R>,
+) =>
+  Ref.updateAndGet(state, (current) => ({
+    ...current,
+    pending: current.pending.slice(current.admitted),
+    admitted: 0,
+  })).pipe(
+    Effect.filterOrElse((current) => current.pending.length > 0, refill),
+    Effect.map(({ pending }) => pending),
+    Effect.mapError((error) => sourceFailure(source, error)),
+  );
+
 // A restarted observation holds none of the states its Trigger observation still holds, so its first
 // read reports every current state; ended states come from what the source reported before.
 const poll = <Cursor, R>(
@@ -310,25 +331,123 @@ const poll = <Cursor, R>(
   read: (
     checkpoint: ProviderPollCheckpoint<Cursor>,
   ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
-) => {
+) =>
   // The reports are compared with the state at the write, not at the start of the read: a Start over
   // that arrives during the read drops a report, and the write must not put it back.
-  const refill = (current: ProviderPollState<Cursor>) =>
+  pendingAfter(source, state, (current) =>
     Effect.zip(read(current), Ref.getAndSet(firstRead, false)).pipe(
       Effect.flatMap(([polled, everyState]) =>
         Ref.updateAndGet(state, (latest) => stateAfterRead(latest.reported, polled, everyState)),
       ),
-    );
-  return Ref.updateAndGet(state, (current) => ({
-    ...current,
-    pending: current.pending.slice(current.admitted),
-    admitted: 0,
-  })).pipe(
-    Effect.filterOrElse((current) => current.pending.length > 0, refill),
-    Effect.map(({ pending }) => pending),
-    Effect.mapError((error) => sourceFailure(source, error)),
+    ),
   );
-};
+
+export interface ItemReport {
+  readonly workspace: WorkspaceId;
+  readonly states: ReadonlyArray<ConditionState>;
+  readonly events: ReadonlyArray<TriggerEvent>;
+}
+
+export const itemReportOf = (
+  workspace: WorkspaceId,
+  observed: ReadonlyArray<{
+    readonly state: ConditionState;
+    readonly events: ReadonlyArray<TriggerEvent>;
+  }>,
+) =>
+  Option.some<ItemReport>({
+    workspace,
+    states: observed.map(({ state }) => state),
+    events: observed.flatMap(({ events }) => events),
+  });
+
+export type ItemReportRead<R> = (
+  item: WorkItemRef,
+) => Effect.Effect<Option.Option<ItemReport>, IssueTrackerError, R>;
+
+interface ReadItem {
+  readonly item: WorkItemKey;
+  readonly report: ItemReport;
+}
+
+const itemConditions = (reported: ReportedStates, { item, report }: ReadItem): WorkspaceConditions => ({
+  workspace: report.workspace,
+  states: report.states.filter(({ conditions }) => conditions.length > 0),
+  unread: new Set([...reported.keys()].filter((key) => key !== item)),
+});
+
+const skipUnreadItem = (source: TriggerSourceId, item: WorkItemRef) => (error: IssueTrackerError) =>
+  Effect.logWarning("provider item read failed; reading it again next poll", {
+    source,
+    item: keyOf(item),
+    message: error.message,
+  }).pipe(Effect.as(Option.none<ItemReport>()));
+
+const readItemReports = <R>(
+  source: TriggerSourceId,
+  items: ReadonlyArray<WorkItemRef>,
+  readReport: ItemReportRead<R>,
+) =>
+  Effect.forEach(
+    [...new Map(items.map((item) => [keyOf(item), item])).values()],
+    (item) =>
+      readReport(item).pipe(
+        Effect.catch(skipUnreadItem(source, item)),
+        Effect.map(Option.map((report): ReadItem => ({ item: keyOf(item), report }))),
+      ),
+    { concurrency: 1 },
+  ).pipe(Effect.map(Arr.getSomes));
+
+const pollItems = <Cursor, R>(
+  source: TriggerSourceId,
+  state: Ref.Ref<ProviderPollState<Cursor>>,
+  items: ReadonlyArray<WorkItemRef>,
+  readReport: ItemReportRead<R>,
+) =>
+  pendingAfter(source, state, () =>
+    Effect.flatMap(readItemReports(source, items, readReport), (reads) =>
+      Ref.updateAndGet(state, (latest) =>
+        stateAfterRead(
+          latest.reported,
+          {
+            cursors: latest.cursors,
+            events: reads.flatMap(({ report }) => report.events),
+            conditions: reads.map((read) => itemConditions(latest.reported, read)),
+          },
+          false,
+        ),
+      ),
+    ),
+  );
+
+interface PollCadence<Cursor, R, RI> {
+  readonly source: TriggerSourceId;
+  readonly state: Ref.Ref<ProviderPollState<Cursor>>;
+  readonly firstRead: Ref.Ref<boolean>;
+  readonly nextPollAt: Ref.Ref<Option.Option<number>>;
+  readonly requested: Queue.Queue<WorkItemRef>;
+  readonly read: (
+    checkpoint: ProviderPollCheckpoint<Cursor>,
+  ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>;
+  readonly readReport: ItemReportRead<RI>;
+}
+
+// The stream asks for more reports only after it admitted the last ones, so the interval runs from
+// the end of a poll's admission. Item reads between polls do not move it.
+const pollWhenDue = <Cursor, R, RI>(cadence: PollCadence<Cursor, R, RI>) =>
+  Effect.gen(function* () {
+    const { source, state, firstRead, nextPollAt, requested, read, readReport } = cadence;
+    const now = yield* Clock.currentTimeMillis;
+    const pollAt = Option.getOrElse(yield* Ref.get(nextPollAt), () => now + pollIntervalMillis);
+    yield* Ref.set(nextPollAt, Option.some(pollAt));
+    const items =
+      pollAt <= now
+        ? Option.none()
+        : yield* Queue.takeAll(requested).pipe(Effect.timeoutOption(Duration.millis(pollAt - now)));
+    if (Option.isSome(items)) return yield* pollItems(source, state, items.value, readReport);
+    yield* Ref.set(nextPollAt, Option.none());
+    return yield* poll(source, state, firstRead, read);
+  });
 
 // The stream pulls a report only after Trigger observation has finished the one before it, so an
 // interrupt emits again from the report that was in admission, and never from an earlier one.
@@ -355,18 +474,30 @@ export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
     pending: [],
     admitted: 0,
   });
-  const observe = <R>(
+  const requests = Ref.makeUnsafe<Queue.Queue<WorkItemRef> | null>(null);
+  const observe = <R, RI>(
     read: (
       checkpoint: ProviderPollCheckpoint<Cursor>,
     ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
+    readReport: ItemReportRead<RI>,
   ) =>
     Stream.unwrap(
-      Effect.map(Ref.make(true), (firstRead) =>
-        Stream.fromEffect(poll(source, state, firstRead, read)).pipe(
-          Stream.repeat(Schedule.spaced(providerPollInterval)),
+      Effect.gen(function* () {
+        const firstRead = yield* Ref.make(true);
+        const nextPollAt = yield* Ref.make<Option.Option<number>>(Option.some(0));
+        const requested = yield* Queue.unbounded<WorkItemRef>();
+        yield* Ref.set(requests, requested);
+        return Stream.fromEffectRepeat(
+          pollWhenDue({ source, state, firstRead, nextPollAt, requested, read, readReport }),
+        ).pipe(
           Stream.flatMap((reports) => admitInOrder(state, reports)),
-        ),
-      ),
+          Stream.ensuring(Ref.update(requests, (current) => (current === requested ? null : current))),
+        );
+      }),
+    );
+  const readNow = (item: WorkItemRef) =>
+    Effect.flatMap(Ref.get(requests), (requested) =>
+      requested === null ? Effect.void : Effect.asVoid(Queue.offer(requested, item)),
     );
   // Trigger observation takes the filters of a read of one item, so the next poll reports the item
   // whenever its filters differ from that read, not from the poll before it.
@@ -377,5 +508,5 @@ export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
       ...current,
       reported: new Map([...current.reported].filter(([reported]) => reported !== item)),
     }));
-  return { observe, refreshFilters, startOver };
+  return { observe, readNow, refreshFilters, startOver };
 };

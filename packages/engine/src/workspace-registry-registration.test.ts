@@ -11,7 +11,6 @@ import * as Path from "effect/Path";
 import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
-import * as SqlClient from "effect/sql/SqlClient";
 
 import { controlStoreClientLayer } from "./control-store";
 import { layer as registryLayer } from "./registry";
@@ -26,6 +25,7 @@ import {
   registration,
   registryLayerAt,
   testGitLayer,
+  withControlStoreSql,
 } from "./workspace-registry-fixtures";
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
@@ -43,6 +43,30 @@ const orderedRead = (
   if (count === 0) return signalRead(registerRead, releaseRegister);
   return signalRead(refreshRead, releaseRefresh);
 };
+
+interface StatGate {
+  readonly gated: Ref.Ref<boolean>;
+  readonly gatedReads: Ref.Ref<number>;
+  readonly refreshRead: Deferred.Deferred<void>;
+  readonly releaseRefresh: Deferred.Deferred<void>;
+}
+
+const heldStat = (gate: StatGate, fs: FileSystem.FileSystem, target: string) =>
+  Deferred.succeed(gate.refreshRead, undefined).pipe(
+    Effect.andThen(Deferred.await(gate.releaseRefresh)),
+    Effect.andThen(fs.stat(target)),
+  );
+
+const firstReadHeldStat = (gate: StatGate, fs: FileSystem.FileSystem, target: string) =>
+  Effect.flatMap(
+    Ref.getAndUpdate(gate.gatedReads, (count) => count + 1),
+    (count) => (count > 0 ? fs.stat(target) : heldStat(gate, fs, target)),
+  );
+
+const gatedStat = (gate: StatGate, fs: FileSystem.FileSystem, target: string) =>
+  Effect.flatMap(Ref.get(gate.gated), (enabled) =>
+    enabled ? firstReadHeldStat(gate, fs, target) : fs.stat(target),
+  );
 
 layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
   it.effect("refuses registration when the Control store is unavailable", () =>
@@ -112,10 +136,10 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
         teams: ["ENG"],
         assigneeAllowlist: ["taylor.steele"],
       });
-      yield* Effect.flatMap(
-        SqlClient.SqlClient,
+      yield* withControlStoreSql(
+        storePath,
         (sql) => sql`UPDATE workspaces SET issue_tracker = ${storedTracker}`,
-      ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
+      );
 
       const reloadedContext = yield* Layer.build(registryLayerAt(storePath));
       const state = yield* Context.get(reloadedContext, WorkspaceRegistry).state;
@@ -136,10 +160,10 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const management = Context.get(writableContext, WorkspaceManagement);
       const change = yield* management.register(githubRegistration("read-only", checkoutPath));
       if (Predicate.isTagged(change, "Failed")) return assert.fail("expected registration to succeed");
-      yield* Effect.flatMap(
-        SqlClient.SqlClient,
+      yield* withControlStoreSql(
+        storePath,
         (sql) => sql`CREATE TABLE read_only_probe (id INTEGER PRIMARY KEY)`,
-      ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
+      );
 
       const readOnlyContext = yield* Layer.build(readOnlyRegistryLayerAt(storePath));
       const reloaded = Context.get(readOnlyContext, WorkspaceRegistry);
@@ -204,23 +228,10 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const gatedReads = yield* Ref.make(0);
       const refreshRead = yield* Deferred.make<void>();
       const releaseRefresh = yield* Deferred.make<void>();
+      const gate = { gated, gatedReads, refreshRead, releaseRefresh };
       const gatedFileSystem = FileSystem.FileSystem.of({
         ...fs,
-        stat: (target) =>
-          Ref.get(gated).pipe(
-            Effect.flatMap((enabled) => {
-              if (!enabled) return fs.stat(target);
-              return Ref.getAndUpdate(gatedReads, (count) => count + 1).pipe(
-                Effect.flatMap((count) => {
-                  if (count > 0) return fs.stat(target);
-                  return Deferred.succeed(refreshRead, undefined).pipe(
-                    Effect.andThen(Deferred.await(releaseRefresh)),
-                    Effect.andThen(fs.stat(target)),
-                  );
-                }),
-              );
-            }),
-          ),
+        stat: (target) => gatedStat(gate, fs, target),
       });
       const fileSystemLayer = Layer.succeed(FileSystem.FileSystem, gatedFileSystem);
       const registryContext = yield* Layer.build(

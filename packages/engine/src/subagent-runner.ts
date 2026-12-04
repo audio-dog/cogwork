@@ -132,7 +132,15 @@ export const subagentProjection = (
   feed: Queue.Enqueue<AgUiEvent, Cause.Done>,
 ) => {
   const budget = SubagentBudget.root(subagentLimits);
-  const running = new Set<object>();
+  const running = new Set<symbol>();
+  const trackRunning = (call: symbol) =>
+    Effect.sync(() => {
+      running.add(call);
+    });
+  const untrackRunning = (call: symbol) =>
+    Effect.sync(() => {
+      running.delete(call);
+    });
   const sink = createSubagentSink();
   const agentFor = (subagent: AvailableSubagent) =>
     defineAgent({
@@ -187,12 +195,9 @@ export const subagentProjection = (
   ) {
     const refusal = budget.reserve(running.size);
     if (refusal !== undefined) return yield* new SubagentFailure({ message: refusal });
+    const call = Symbol(agent.name);
     const chunks = yield* Effect.acquireUseRelease(
-      Effect.sync(() => {
-        const call = {};
-        running.add(call);
-        return call;
-      }),
+      trackRunning(call),
       () =>
         Effect.tryPromise({
           try: (signal) => childChunks(agent, task, toolCallId, signal),
@@ -208,7 +213,7 @@ export const subagentProjection = (
               ),
           }),
         ),
-      (call) => Effect.sync(() => running.delete(call)),
+      () => untrackRunning(call),
     );
     const error = childError(chunks);
     if (error !== undefined) return yield* new SubagentFailure({ message: `${agent.name} failed: ${error}` });

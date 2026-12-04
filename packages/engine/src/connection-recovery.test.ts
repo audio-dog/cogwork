@@ -1,5 +1,6 @@
 import {
   Connection,
+  type ConnectionId,
   ConnectionSource,
   ControlStoreFailure,
   connectionIdOf,
@@ -40,10 +41,11 @@ class CredentialConfigurationGate extends Context.Service<
   );
 }
 
-class FailingConnectionWrite extends Context.Service<
-  FailingConnectionWrite,
-  Ref.Ref<{ readonly attempts: number; readonly connection: Connection }>
->()("@cogwork/engine/connection-recovery.test/FailingConnectionWrite") {
+type FailingWriteState = { readonly attempts: number; readonly connection: Connection };
+
+class FailingConnectionWrite extends Context.Service<FailingConnectionWrite, Ref.Ref<FailingWriteState>>()(
+  "@cogwork/engine/connection-recovery.test/FailingConnectionWrite",
+) {
   static readonly layer = Layer.effect(
     FailingConnectionWrite,
     Ref.make({
@@ -57,6 +59,110 @@ class FailingConnectionWrite extends Context.Service<
     }),
   );
 }
+
+const octocatVerifier = Layer.succeed(ConnectionVerifier, { verify: () => Effect.succeed("octocat") });
+
+const resolveGitHubCli: CredentialStoreService["resolveSource"] = () =>
+  Effect.succeed({
+    source: "github-cli" as const,
+    token: Redacted.make("secret"),
+    identity: null,
+  });
+
+const establishAfterFirstAttempt =
+  (state: Ref.Ref<FailingWriteState>, connection: Connection) => (current: FailingWriteState) => {
+    if (current.attempts === 1) {
+      return Effect.fail(
+        ControlStoreFailure.make({
+          operation: "establish Connection",
+          message: "busy",
+          retryable: true,
+        }),
+      );
+    }
+    const established = Connection.make(Struct.assign(connection, { status: "established" as const }));
+    return Ref.set(state, { ...current, connection: established }).pipe(
+      Effect.map(() => ({ ...defaultControlStore, connections: [established] })),
+    );
+  };
+
+const failingWriteControlStore: Layer.Layer<never> = Layer.effect(
+  ControlStore,
+  Effect.map(FailingConnectionWrite, (state): ControlStoreService => ({
+    ...controlStoreService,
+    picture: Ref.get(state).pipe(
+      Effect.map(({ connection }) => ({ ...defaultControlStore, connections: [connection] })),
+    ),
+    establishConnection: (connection: Connection) =>
+      Ref.updateAndGet(state, (current) => ({
+        ...current,
+        attempts: current.attempts + 1,
+      })).pipe(Effect.flatMap(establishAfterFirstAttempt(state, connection))),
+  })),
+).pipe(Layer.provide(FailingConnectionWrite.layer));
+
+const recordingCredentialStore: Layer.Layer<CredentialStore | ConfiguredCredentials> = Layer.effect(
+  CredentialStore,
+  Effect.map(ConfiguredCredentials, (configured): CredentialStoreService => ({
+    ...unusedCredentialStore,
+    resolveSource: resolveGitHubCli,
+    configureConnection: (connectionId: ConnectionId) =>
+      Ref.update(configured, (current) => [...current, connectionId]),
+  })),
+).pipe(Layer.provideMerge(ConfiguredCredentials.layer));
+
+const gatedCredentialStore: Layer.Layer<
+  CredentialStore | ConfiguredCredentials | CredentialConfigurationGate
+> = Layer.effect(
+  CredentialStore,
+  Effect.gen(function* () {
+    const configured = yield* ConfiguredCredentials;
+    const gate = yield* CredentialConfigurationGate;
+    return {
+      ...unusedCredentialStore,
+      resolveSource: resolveGitHubCli,
+      configureConnection: (connectionId) =>
+        Deferred.succeed(gate.started, undefined).pipe(
+          Effect.andThen(Deferred.await(gate.release)),
+          Effect.andThen(Ref.update(configured, (current) => [...current, connectionId])),
+        ),
+    } satisfies CredentialStoreService;
+  }),
+).pipe(
+  Layer.provideMerge(ConfiguredCredentials.layer),
+  Layer.provideMerge(CredentialConfigurationGate.layer),
+);
+
+const recordingControlStore: Layer.Layer<EstablishedConnections | RemovedConnections> = Layer.effect(
+  ControlStore,
+  Effect.gen(function* () {
+    const established = yield* EstablishedConnections;
+    const removed = yield* RemovedConnections;
+    return {
+      ...controlStoreService,
+      establishConnection: (connection) =>
+        Ref.update(established, (current) => [...current, connection.id]).pipe(
+          Effect.map(() => defaultControlStore),
+        ),
+      removeConnection: (connectionId) =>
+        Ref.update(removed, (current) => [...current, connectionId]).pipe(
+          Effect.map(() => defaultControlStore),
+        ),
+    } satisfies ControlStoreService;
+  }),
+).pipe(Layer.provideMerge(EstablishedConnections.layer), Layer.provideMerge(RemovedConnections.layer));
+
+const failingWriteLayer = layer.pipe(
+  Layer.provide(octocatVerifier),
+  Layer.provide(failingWriteControlStore),
+  Layer.provideMerge(recordingCredentialStore),
+);
+
+const interruptedConfigurationLayer = layer.pipe(
+  Layer.provide(octocatVerifier),
+  Layer.provideMerge(gatedCredentialStore),
+  Layer.provideMerge(recordingControlStore),
+);
 
 describe("Connection verification", () => {
   it.effect("keeps a revoked Connection revoked when the Control store write fails", () =>
@@ -73,63 +179,7 @@ describe("Connection verification", () => {
       assert.strictEqual(failure._tag, "ConnectionFailure");
       assert.strictEqual((yield* connections.find(id))?.status, "revoked");
       assert.deepStrictEqual(yield* Ref.get(yield* ConfiguredCredentials), []);
-    }).pipe(
-      Effect.provide(
-        layer.pipe(
-          Layer.provide(Layer.succeed(ConnectionVerifier, { verify: () => Effect.succeed("octocat") })),
-          Layer.provide(
-            Layer.effect(
-              ControlStore,
-              Effect.map(FailingConnectionWrite, (state) => ({
-                ...controlStoreService,
-                picture: Ref.get(state).pipe(
-                  Effect.map(({ connection }) => ({ ...defaultControlStore, connections: [connection] })),
-                ),
-                establishConnection: (connection) =>
-                  Ref.updateAndGet(state, (current) => ({
-                    ...current,
-                    attempts: current.attempts + 1,
-                  })).pipe(
-                    Effect.flatMap((current) => {
-                      if (current.attempts === 1) {
-                        return Effect.fail(
-                          ControlStoreFailure.make({
-                            operation: "establish Connection",
-                            message: "busy",
-                            retryable: true,
-                          }),
-                        );
-                      }
-                      const established = Connection.make(
-                        Struct.assign(connection, { status: "established" as const }),
-                      );
-                      return Ref.set(state, { ...current, connection: established }).pipe(
-                        Effect.map(() => ({ ...defaultControlStore, connections: [established] })),
-                      );
-                    }),
-                  ),
-              })),
-            ).pipe(Layer.provide(FailingConnectionWrite.layer)),
-          ),
-          Layer.provideMerge(
-            Layer.effect(
-              CredentialStore,
-              Effect.map(ConfiguredCredentials, (configured) => ({
-                ...unusedCredentialStore,
-                resolveSource: () =>
-                  Effect.succeed({
-                    source: "github-cli" as const,
-                    token: Redacted.make("secret"),
-                    identity: null,
-                  }),
-                configureConnection: (connectionId) =>
-                  Ref.update(configured, (current) => [...current, connectionId]),
-              })),
-            ).pipe(Layer.provideMerge(ConfiguredCredentials.layer)),
-          ),
-        ),
-      ),
-    ),
+    }).pipe(Effect.provide(failingWriteLayer)),
   );
 
   it.effect("finishes credential configuration when interrupted after the Control write", () =>
@@ -151,61 +201,6 @@ describe("Connection verification", () => {
       assert.deepStrictEqual(yield* Ref.get(yield* EstablishedConnections), [id]);
       assert.deepStrictEqual(yield* Ref.get(yield* ConfiguredCredentials), [id]);
       assert.deepStrictEqual(yield* Ref.get(yield* RemovedConnections), []);
-    }).pipe(
-      Effect.provide(
-        layer.pipe(
-          Layer.provide(Layer.succeed(ConnectionVerifier, { verify: () => Effect.succeed("octocat") })),
-          Layer.provideMerge(
-            Layer.effect(
-              CredentialStore,
-              Effect.gen(function* () {
-                const configured = yield* ConfiguredCredentials;
-                const gate = yield* CredentialConfigurationGate;
-                return {
-                  ...unusedCredentialStore,
-                  resolveSource: () =>
-                    Effect.succeed({
-                      source: "github-cli" as const,
-                      token: Redacted.make("secret"),
-                      identity: null,
-                    }),
-                  configureConnection: (connectionId) =>
-                    Deferred.succeed(gate.started, undefined).pipe(
-                      Effect.andThen(Deferred.await(gate.release)),
-                      Effect.andThen(Ref.update(configured, (current) => [...current, connectionId])),
-                    ),
-                } satisfies CredentialStoreService;
-              }),
-            ).pipe(
-              Layer.provideMerge(ConfiguredCredentials.layer),
-              Layer.provideMerge(CredentialConfigurationGate.layer),
-            ),
-          ),
-          Layer.provideMerge(
-            Layer.effect(
-              ControlStore,
-              Effect.gen(function* () {
-                const established = yield* EstablishedConnections;
-                const removed = yield* RemovedConnections;
-                return {
-                  ...controlStoreService,
-                  establishConnection: (connection) =>
-                    Ref.update(established, (current) => [...current, connection.id]).pipe(
-                      Effect.map(() => defaultControlStore),
-                    ),
-                  removeConnection: (connectionId) =>
-                    Ref.update(removed, (current) => [...current, connectionId]).pipe(
-                      Effect.map(() => defaultControlStore),
-                    ),
-                } satisfies ControlStoreService;
-              }),
-            ).pipe(
-              Layer.provideMerge(EstablishedConnections.layer),
-              Layer.provideMerge(RemovedConnections.layer),
-            ),
-          ),
-        ),
-      ),
-    ),
+    }).pipe(Effect.provide(interruptedConfigurationLayer)),
   );
 });

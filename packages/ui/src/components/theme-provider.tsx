@@ -72,6 +72,46 @@ function isEditableTarget(target: EventTarget | null) {
   return false;
 }
 
+function storedThemeOr(storageKey: string, defaultTheme: Theme) {
+  const storedTheme = localStorage.getItem(storageKey);
+  return isTheme(storedTheme) ? storedTheme : defaultTheme;
+}
+
+function isThemeShortcut(event: KeyboardEvent) {
+  const modified = event.metaKey || event.ctrlKey || event.altKey;
+  return !event.repeat && !modified && !isEditableTarget(event.target) && event.key.toLowerCase() === "d";
+}
+
+function listenToWindow<Type extends keyof WindowEventMap>(
+  type: Type,
+  listener: (event: WindowEventMap[Type]) => void,
+) {
+  window.addEventListener(type, listener);
+
+  return () => {
+    window.removeEventListener(type, listener);
+  };
+}
+
+function followTheme(theme: Theme, applyTheme: (theme: Theme) => void) {
+  applyTheme(theme);
+
+  if (theme !== "system") {
+    return undefined;
+  }
+
+  const mediaQuery = window.matchMedia(COLOR_SCHEME_QUERY);
+  const handleChange = () => {
+    applyTheme("system");
+  };
+
+  mediaQuery.addEventListener("change", handleChange);
+
+  return () => {
+    mediaQuery.removeEventListener("change", handleChange);
+  };
+}
+
 export function ThemeProvider({
   children,
   defaultTheme = "system",
@@ -79,14 +119,7 @@ export function ThemeProvider({
   disableTransitionOnChange = true,
   ...props
 }: ThemeProviderProps) {
-  const [theme, setThemeState] = React.useState<Theme>(() => {
-    const storedTheme = localStorage.getItem(storageKey);
-    if (isTheme(storedTheme)) {
-      return storedTheme;
-    }
-
-    return defaultTheme;
-  });
+  const [theme, setThemeState] = React.useState<Theme>(() => storedThemeOr(storageKey, defaultTheme));
 
   const setTheme = React.useCallback(
     (nextTheme: Theme) => {
@@ -113,24 +146,7 @@ export function ThemeProvider({
   );
 
   // oxlint-disable-next-line no-restricted-properties -- syncs theme to the DOM and OS color-scheme changes
-  React.useEffect(() => {
-    applyTheme(theme);
-
-    if (theme !== "system") {
-      return undefined;
-    }
-
-    const mediaQuery = window.matchMedia(COLOR_SCHEME_QUERY);
-    const handleChange = () => {
-      applyTheme("system");
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleChange);
-    };
-  }, [theme, applyTheme]);
+  React.useEffect(() => followTheme(theme, applyTheme), [theme, applyTheme]);
 
   const toggleTheme = React.useEffectEvent(() => {
     const resolvedTheme = theme === "system" ? getSystemTheme() : theme;
@@ -138,59 +154,26 @@ export function ThemeProvider({
   });
 
   // oxlint-disable-next-line no-restricted-properties -- registers a global keyboard shortcut listener
-  React.useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.repeat) {
-        return;
-      }
-
-      if (event.metaKey || event.ctrlKey || event.altKey) {
-        return;
-      }
-
-      if (isEditableTarget(event.target)) {
-        return;
-      }
-
-      if (event.key.toLowerCase() !== "d") {
-        return;
-      }
-
-      toggleTheme();
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
+  React.useEffect(
+    () =>
+      listenToWindow("keydown", (event) => {
+        if (isThemeShortcut(event)) {
+          toggleTheme();
+        }
+      }),
+    [],
+  );
 
   // oxlint-disable-next-line no-restricted-properties -- syncs theme across tabs via the storage event
-  React.useEffect(() => {
-    const handleStorageChange = (event: StorageEvent) => {
-      if (event.storageArea !== localStorage) {
-        return;
-      }
-
-      if (event.key !== storageKey) {
-        return;
-      }
-
-      if (isTheme(event.newValue)) {
-        setThemeState(event.newValue);
-        return;
-      }
-
-      setThemeState(defaultTheme);
-    };
-
-    window.addEventListener("storage", handleStorageChange);
-
-    return () => {
-      window.removeEventListener("storage", handleStorageChange);
-    };
-  }, [defaultTheme, storageKey]);
+  React.useEffect(
+    () =>
+      listenToWindow("storage", (event) => {
+        if (event.storageArea === localStorage && event.key === storageKey) {
+          setThemeState(isTheme(event.newValue) ? event.newValue : defaultTheme);
+        }
+      }),
+    [defaultTheme, storageKey],
+  );
 
   const value = React.useMemo(
     () => ({

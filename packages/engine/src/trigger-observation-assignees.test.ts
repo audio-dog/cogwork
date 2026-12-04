@@ -7,7 +7,7 @@ import {
   WorkItemRef,
   WorkspaceConfig,
 } from "@cogwork/contracts";
-import { assert, describe, it } from "@effect/vitest";
+import { assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Option from "effect/Option";
@@ -15,7 +15,6 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
-import { vi } from "vitest";
 
 import { GitHubClient } from "./github/client";
 import { jsonResponse, withFetchClient } from "./github/client-fixtures";
@@ -91,7 +90,7 @@ const reviewCommentDocument = WorkflowDocument.make({
 const observeReviewComments = Effect.fn("TriggerObservationTest.observeReviewComments")(function* (
   assignees: (itemId: WorkItemId) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError>,
 ) {
-  const client = yield* GitHubClient.pipe(Effect.provide(pullClientLayer()));
+  const client = yield* Effect.provide(GitHubClient, pullClientLayer());
   const source = githubPullRequestTriggerSourceOf(
     client,
     Effect.succeed({ workspaces: [repositoryWorkspace], failures: [] }),
@@ -106,6 +105,8 @@ const observeReviewComments = Effect.fn("TriggerObservationTest.observeReviewCom
   yield* Effect.yieldNow;
   return observation;
 });
+const linkedIssueAnswering = (status: number) =>
+  vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse({ message: "Not Found" }, status)));
 const pullRequestGateCases = [
   {
     case: "admits a pull request whose closing reference names an allowlisted item outside the snapshot",
@@ -241,14 +242,10 @@ describe("TriggerObservation", () => {
       }).pipe(Effect.scoped),
   );
 
-  it.effect.each([404, 410])(
-    "declines a pull request whose linked issue answers %d and keeps observing",
-    (status) => {
-      const fetch = vi.fn<typeof globalThis.fetch>(() =>
-        Promise.resolve(jsonResponse({ message: "Not Found" }, status)),
-      );
-
-      return Effect.gen(function* () {
+  it.effect.each([404, 410].map((status) => ({ status, fetch: linkedIssueAnswering(status) })))(
+    "declines a pull request whose linked issue answers $status and keeps observing",
+    ({ fetch }) =>
+      Effect.gen(function* () {
         const tracker = issueReadsOf(yield* GitHubClient);
         const { observation, assigneeReads, observed } = yield* observeReviewComments((itemId) =>
           tracker.assignees(repositoryWorkspace, itemId),
@@ -262,8 +259,7 @@ describe("TriggerObservation", () => {
         ]);
         assert.deepStrictEqual(yield* observation.eligible, []);
         assert.strictEqual(yield* Ref.get(observed), 0);
-      }).pipe(withFetchClient(fetch), Effect.scoped);
-    },
+      }).pipe(withFetchClient(fetch), Effect.scoped),
   );
 
   it.effect("admits an Issue only when the assignees on its event name an allowlisted identity", () =>
@@ -416,13 +412,14 @@ describe("TriggerObservation", () => {
           observedItems: [],
           assignees: () => Ref.get(linkedAssignees),
         });
+        const checksFailed = conditionStateOf({
+          ...selectedEvent,
+          key: WorkItemRef.cases.PullRequest.make({ workspace: selectedWorkspaceId, number: 10 }),
+          entry: checksFailedKey,
+          revision: "checks:head-sha:test:failure",
+        });
         yield* scripted.emit({
-          ...conditionStateOf({
-            ...selectedEvent,
-            key: WorkItemRef.cases.PullRequest.make({ workspace: selectedWorkspaceId, number: 10 }),
-            entry: checksFailedKey,
-            revision: "checks:head-sha:test:failure",
-          }),
+          ...checksFailed,
           pullRequest: { author: "teammate", headRef: "feature", closingIssueNumbers: [7] },
         });
         yield* TestClock.adjust("1 second");
@@ -436,7 +433,7 @@ describe("TriggerObservation", () => {
         assert.deepStrictEqual(
           [whileOwned, yield* observation.recheck(held)],
           [
-            Recheck.Matches({ workContext: undefined }),
+            Recheck.Matches({ workContext: undefined, stackedOn: undefined }),
             Recheck.Waiting({ reason: "no allowlisted assignee owns it now" }),
           ],
         );

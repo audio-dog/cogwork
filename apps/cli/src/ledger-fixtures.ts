@@ -31,16 +31,17 @@ interface LedgerLogProbeService {
   readonly entries: Effect.Effect<ReadonlyArray<unknown>>;
 }
 
+const ledgerLogProbeOf = (entries: MutableRef.MutableRef<ReadonlyArray<unknown>>): LedgerLogProbeService => ({
+  capture: ({ message }) => MutableRef.update(entries, (current) => [...current, message]),
+  entries: Effect.sync(() => entries.current),
+});
+
 export class LedgerLogProbe extends Context.Service<LedgerLogProbe, LedgerLogProbeService>()(
   "@cogwork/cli/ledger-fixtures/LedgerLogProbe",
 ) {
-  static readonly layer = Layer.sync(LedgerLogProbe, () => {
-    const entries = MutableRef.make<ReadonlyArray<unknown>>([]);
-    return {
-      capture: ({ message }) => MutableRef.update(entries, (current) => [...current, message]),
-      entries: Effect.sync(() => MutableRef.get(entries)),
-    };
-  });
+  static readonly layer = Layer.sync(LedgerLogProbe, () =>
+    ledgerLogProbeOf(MutableRef.make<ReadonlyArray<unknown>>([])),
+  );
   static readonly captureLayer = Logger.layer([
     Effect.map(LedgerLogProbe, (probe) => Logger.make<unknown, void>(probe.capture)),
   ]).pipe(Layer.provideMerge(LedgerLogProbe.layer));
@@ -66,24 +67,31 @@ const runRow = (run: RunRecord) =>
     run.endedAtMillis,
   ] as const;
 
+const openTestStore = (storePath: string) => Effect.sync(() => new DatabaseSync(storePath));
+
+const closeTestStore = (sqlite: DatabaseSync) =>
+  Effect.sync(() => {
+    sqlite.close();
+  });
+
+export const withTestStore = <A>(storePath: string, use: (sqlite: DatabaseSync) => Effect.Effect<A>) =>
+  Effect.acquireUseRelease(openTestStore(storePath), use, closeTestStore);
+
 export const insertRunsBulk = (storePath: string, records: ReadonlyArray<RunRecord>) =>
-  Effect.acquireUseRelease(
-    Effect.sync(() => new DatabaseSync(storePath)),
-    (sqlite) =>
-      Effect.sync(() => {
-        sqlite.exec("BEGIN");
-        const insert = sqlite.prepare(`
+  withTestStore(storePath, (sqlite) =>
+    Effect.sync(() => {
+      sqlite.exec("BEGIN");
+      const insert = sqlite.prepare(`
           INSERT INTO runs (
             id, workspace, work_item, operation, harness, branch, session,
             input_tokens, output_tokens, total_tokens, status, started_at, ended_at
           ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         `);
-        for (const run of records) {
-          insert.run(...runRow(run));
-        }
-        sqlite.exec("COMMIT");
-      }),
-    (sqlite) => Effect.sync(() => sqlite.close()),
+      for (const run of records) {
+        insert.run(...runRow(run));
+      }
+      sqlite.exec("COMMIT");
+    }),
   );
 
 export const runId = (id: string) => RunId.make(id);

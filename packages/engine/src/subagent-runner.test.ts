@@ -31,6 +31,15 @@ const reviewer = RunPlanSubagent.cases.Available.make({
   prompt: "You review changes.",
 });
 
+const echoLastMessage = (options: TextOptions) => {
+  const task = options.messages.at(-1)?.content;
+  return textTurn(Predicate.isString(task) ? task : "", 1);
+};
+
+const failOverloaded = (): never => {
+  throw new Error("model overloaded");
+};
+
 const parentRun = (calls: ReadonlyArray<SubagentCall>, runner: SubagentRunner) =>
   Effect.gen(function* () {
     const parent = scriptedAdapter("parent", (options) =>
@@ -107,10 +116,7 @@ describe("subagent runner", () => {
 
   it.effect("sends the events of parallel children to the feed, each with its own child's id", () =>
     Effect.gen(function* () {
-      const child = scriptedAdapter("child", (options) => {
-        const task = options.messages.at(-1)?.content;
-        return textTurn(Predicate.isString(task) ? task : "", 1);
-      });
+      const child = scriptedAdapter("child", echoLastMessage);
 
       const { childEvents } = yield* parentRun(
         [
@@ -156,9 +162,7 @@ describe("subagent runner", () => {
 
   it.effect("gives a failed child to the parent as a tool error, and the parent Run still finishes", () =>
     Effect.gen(function* () {
-      const child = scriptedAdapter("child", () => {
-        throw new Error("model overloaded");
-      });
+      const child = scriptedAdapter("child", failOverloaded);
 
       const { chunks, childEvents } = yield* parentRun(
         [{ id: "call-1", agent: "reviewer", task: "Check the diff." }],

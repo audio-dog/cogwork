@@ -1,5 +1,3 @@
-import { DatabaseSync } from "node:sqlite";
-
 import { DaemonEventBus, RunLedger } from "@cogwork/engine";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, layer } from "@effect/vitest";
@@ -17,6 +15,7 @@ import {
   runId,
   session,
   TestStorePath,
+  withTestStore,
   workItem,
   workspace,
 } from "./ledger-fixtures";
@@ -25,15 +24,12 @@ const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 describe("sqlite RunLedger against a broken store", () => {
   const dropTables = (storePath: string) =>
-    Effect.acquireUseRelease(
-      Effect.sync(() => new DatabaseSync(storePath)),
-      (sqlite) =>
-        Effect.sync(() =>
-          sqlite.exec(
-            "DROP TABLE IF EXISTS run_events; DROP TABLE IF EXISTS runs; DROP TABLE IF EXISTS sessions",
-          ),
-        ),
-      (sqlite) => Effect.sync(() => sqlite.close()),
+    withTestStore(storePath, (sqlite) =>
+      Effect.sync(() => {
+        sqlite.exec(
+          "DROP TABLE IF EXISTS run_events; DROP TABLE IF EXISTS runs; DROP TABLE IF EXISTS sessions",
+        );
+      }),
     );
 
   layer(

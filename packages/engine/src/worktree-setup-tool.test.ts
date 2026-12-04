@@ -29,29 +29,37 @@ const installFailure = new WorktreeFsError({
   retryable: true,
 });
 
-const engineTools = Effect.fn("test.engineTools")(function* (
-  recorder: Effect.Success<ReturnType<typeof makeRecorder>>,
-  commandOutcome: (command: string) => Effect.Effect<void, WorktreeFsError> = () => Effect.void,
-) {
+type Recorder = Effect.Success<ReturnType<typeof makeRecorder>>;
+type CommandOutcome = (command: string) => Effect.Effect<void, WorktreeFsError>;
+
+const outcomeFs = (recorder: Recorder, commandOutcome: CommandOutcome) => {
   const fs = fakeFs(recorder, linkedStats);
-  const build = yield* EngineTools.make.pipe(
-    Effect.provide(
-      Layer.mergeAll(
-        Layer.effect(Worktree.WorktreeManager, Worktree.make).pipe(
-          Layer.provide(
-            provide(fakeGit(recorder, {}), {
-              ...fs,
-              runCommand: (cwd, command) =>
-                fs.runCommand(cwd, command).pipe(Effect.andThen(commandOutcome(command))),
-            }),
-          ),
-        ),
-        Layer.mock(IssueTracker, {}),
-        Layer.mock(WorkflowArtifactStore, {}),
-        Layer.mock(Coordination, { fold }),
-      ),
+  return {
+    ...fs,
+    runCommand: (cwd: string, command: string) =>
+      fs.runCommand(cwd, command).pipe(Effect.andThen(commandOutcome(command))),
+  };
+};
+
+const engineToolsLayer = (recorder: Recorder, commandOutcome: CommandOutcome) =>
+  Layer.mergeAll(
+    Layer.provide(
+      Layer.effect(Worktree.WorktreeManager, Worktree.make),
+      provide(fakeGit(recorder, {}), outcomeFs(recorder, commandOutcome)),
     ),
+    Layer.mock(IssueTracker, {}),
+    Layer.mock(WorkflowArtifactStore, {}),
+    Layer.mock(Coordination, { fold }),
   );
+
+const makeEngineTools = (recorder: Recorder, commandOutcome: CommandOutcome) =>
+  EngineTools.make.pipe(Effect.provide(engineToolsLayer(recorder, commandOutcome)));
+
+const engineTools = Effect.fn("test.engineTools")(function* (
+  recorder: Recorder,
+  commandOutcome: CommandOutcome = () => Effect.void,
+) {
+  const build = yield* makeEngineTools(recorder, commandOutcome);
   return yield* build(
     new Set(["worktree-setup"]),
     [],
@@ -125,10 +133,11 @@ describe("worktree-setup engine tool", () => {
       const recorder = yield* makeRecorder();
       const started = yield* Deferred.make<void>();
       const stopped = yield* Deferred.make<void>();
+      const held = yield* Deferred.make<void>();
       const runScope = yield* Scope.make();
       const { tools } = yield* engineTools(recorder, () =>
         Deferred.succeed(started, undefined).pipe(
-          Effect.andThen(Effect.never),
+          Effect.andThen(Deferred.await(held)),
           Effect.onInterrupt(() => Deferred.succeed(stopped, undefined)),
         ),
       ).pipe(Scope.provide(runScope));

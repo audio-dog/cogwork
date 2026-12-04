@@ -7,6 +7,7 @@ import {
 } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 
@@ -45,16 +46,16 @@ export class EstablishedConnections extends Context.Service<
 export const controlStoreService = {
   health: "available",
   seed: defaultControlStore,
-  picture: Effect.succeed(defaultControlStore),
-  setDaemonLimit: () => Effect.succeed(defaultControlStore),
-  establishConnection: () => Effect.succeed(defaultControlStore),
-  revokeConnection: () => Effect.succeed(defaultControlStore),
-  removeConnection: () => Effect.succeed(defaultControlStore),
-  setHarnessEnabled: () => Effect.succeed(defaultControlStore),
-  updateOperationSettings: () => Effect.succeed(defaultControlStore),
-  installPlugin: () => Effect.succeed(defaultControlStore),
-  uninstallPlugin: () => Effect.succeed(defaultControlStore),
-  updateContributionSetting: () => Effect.succeed(defaultControlStore),
+  picture: Exit.succeed(defaultControlStore),
+  setDaemonLimit: () => Exit.succeed(defaultControlStore),
+  establishConnection: () => Exit.succeed(defaultControlStore),
+  revokeConnection: () => Exit.succeed(defaultControlStore),
+  removeConnection: () => Exit.succeed(defaultControlStore),
+  setHarnessEnabled: () => Exit.succeed(defaultControlStore),
+  updateOperationSettings: () => Exit.succeed(defaultControlStore),
+  installPlugin: () => Exit.succeed(defaultControlStore),
+  uninstallPlugin: () => Exit.succeed(defaultControlStore),
+  updateContributionSetting: () => Exit.succeed(defaultControlStore),
   withWrite: (effect) => effect,
 } satisfies ControlStoreService;
 
