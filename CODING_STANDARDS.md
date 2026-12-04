@@ -48,8 +48,8 @@ Other documents hold the other rules:
   getter and an empty result together.
 - If the same branch occurs twice, move it into one function. Call that function from both places.
 - Reduce nested branches when you find them. Do not wait for a request.
-- Effect pipelines have more rules. `no-effect-ladder.grit`, `no-flatmap-ladder.grit`, and the Effect
-  rule packs in `configs/lint/oxlint/` test them.
+- Effect pipelines have more rules. The GritQL rules in `configs/lint/` and the Effect rule packs in
+  `configs/lint/oxlint/` test them.
 
 ## TypeScript
 
