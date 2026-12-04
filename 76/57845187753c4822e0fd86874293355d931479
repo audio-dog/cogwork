@@ -1,0 +1,21 @@
+docs/spec/customizable-workflows-workflow-templates.md
+  s_7b6ac1ac4e8296::t_d8c20aa7b55f1d 10
+packages/engine/src/daemon-composition-stacked-implement.test.ts
+  s_7b6ac1ac4e8296::t_64429482f832dd 29,36,45,76,181,189,222-225,231
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7657845187753c4822e0fd86874293355d931479",
+  "prompts": {},
+  "sessions": {
+    "s_7b6ac1ac4e8296": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d2235d38-bbea-4b80-8d59-524a28b78883",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
