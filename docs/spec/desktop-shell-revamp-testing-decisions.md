@@ -8,4 +8,4 @@
   - the side-panel tab store (per-item tab identity, dedupe/focus, persistence, close behavior);
   - the settings search match (title + keyword matching, result grouping).
 - Prior art: the existing renderer feature tests (the run-activity fold, the side-panel store, daemon-error mapping) and the contracts board-fold tests — all plain vitest on pure functions. Follow their shape.
-- UI composition itself is validated by typecheck, biome, build, and the desktop test suite — the gate every ticket on this map used: desktop typecheck + biome clean, build green, desktop tests green.
+- UI composition itself is validated by typecheck, Oxlint and Oxfmt, build, and the desktop test suite — the gate every ticket on this map used: desktop typecheck + `pnpm format-and-lint` clean, build green, desktop tests green.
