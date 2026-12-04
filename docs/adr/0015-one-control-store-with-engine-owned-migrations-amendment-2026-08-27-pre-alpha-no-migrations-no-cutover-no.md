@@ -8,7 +8,7 @@ population of zero, and the decisions below are withdrawn.
 **There is no migration loop, and no migration history.** "The engine owns the migration loop" is
 withdrawn, along with the choice of what drives it — a migration is no longer a TypeScript module of
 statements, `drizzle-kit generate` no longer runs, and Effect's `Migrator` is not adopted after all.
-A store is *created* from the schema and *replaced* when the schema moves. Boot opens the store,
+A store is _created_ from the schema and _replaced_ when the schema moves. Boot opens the store,
 creates the schema if the file is empty, and otherwise compares the schema it found against the one
 this build would create; a mismatch reports unavailable and names the file to delete. The comparison
 is exact because both sides run the same statements.
@@ -17,7 +17,7 @@ This is what this ADR's previous amendment already argued, one inference short. 
 correct against a development database and wrong "on a user's laptop… there is no CLI and no person
 there". There is a person there. `drizzle-kit export` produces the create statements that ship.
 
-`push` is *not* adopted, for a reason that is about this ADR's own schema check rather than about
+`push` is _not_ adopted, for a reason that is about this ADR's own schema check rather than about
 push: it reaches a schema by `ALTER TABLE`, so the DDL text and column order it leaves differ from
 what the create statements produce, and an exact comparison refuses the result. Keeping a local
 store across a schema change and checking the schema exactly cannot both be had; the check is worth
@@ -27,7 +27,7 @@ more here, because the store is disposable and the wrong-schema diagnosis is not
 against a failed migration, and there are no migrations and no users, while every copy it took stayed
 on disk forever with no command to restore one. The compatibility check on applied migration ids, and
 its mirror for shipped ids a store's history would skip. The `authoritative_records` table,
-`writeAuthoritative`, and the expected-revision write: no caller, and *authoritative record* is a noun
+`writeAuthoritative`, and the expected-revision write: no caller, and _authoritative record_ is a noun
 no `CONTEXT.md` glossary carries. The revision-and-stale-write pattern lands with
 [#219](https://github.com/taylorfsteele/cogwork/issues/219)'s typed table, which wants three named
 columns rather than an opaque blob.

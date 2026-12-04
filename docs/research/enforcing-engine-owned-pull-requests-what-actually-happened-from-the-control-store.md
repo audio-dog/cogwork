@@ -19,11 +19,14 @@ Three facts from the event log matter more than the narrative:
 created:
 
 ```json
-{"_tag":"implement","outcome":"stuck",
- "summary":"Simplifier overstepped and opened PR #467. Continuing required reviews; no duplicate PR will be created."}
+{
+  "_tag": "implement",
+  "outcome": "stuck",
+  "summary": "Simplifier overstepped and opened PR #467. Continuing required reviews; no duplicate PR will be created."
+}
 ```
 
-Event 619, at 13:59:18, is a *second* `stuck` result. Two structured results reached the engine, which is
+Event 619, at 13:59:18, is a _second_ `stuck` result. Two structured results reached the engine, which is
 already a decode failure under `expectSingleStructuredResult` (`packages/engine/src/executor.ts:972`).
 
 **The command that created the PR is not in cogwork's run ledger.** Sequence numbers 616–624 are
@@ -37,7 +40,7 @@ or must remove the capability — not downstream of the events cogwork happens t
 
 **Codex has no subagent tool here.** The "delegated `code-simplifier` pass" is a fiction the Operating
 Instructions invited: `packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md:79` says
-"run the code-simplifier agent in a subagent", and lines 79–87 sit *before* step 4 ("Commit and open the
+"run the code-simplifier agent in a subagent", and lines 79–87 sit _before_ step 4 ("Commit and open the
 PR") at `:89`. Under Codex there is no Task tool, so the same process did the work and narrated a
 delegate. The parent then blamed the delegate. Treat "a subagent did it" as a report about the model's
 story, not about process topology.

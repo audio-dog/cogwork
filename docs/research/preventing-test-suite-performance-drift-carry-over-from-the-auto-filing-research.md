@@ -23,6 +23,6 @@ Two corrections to that document, both verified at this worktree's HEAD:
   risk of the "real work is hidden from the engine" kind** — that specific failure mode is closed.
   What remains is a real but different cost: every extra open issue is another page fetched against
   the 5-minute pagination deadline on every one-minute poll, plus scheduler budget and human
-  attention. Rate limits stay mandatory; the *reason* is now cost and clutter, not blindness.
+  attention. Rate limits stay mandatory; the _reason_ is now cost and clutter, not blindness.
 
 Nothing else about the loop is re-researched here.

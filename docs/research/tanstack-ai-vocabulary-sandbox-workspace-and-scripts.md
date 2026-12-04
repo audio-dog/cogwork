@@ -24,9 +24,9 @@ portable root every provisioned path is built from (§5).
 
 ```ts
 defineWorkspace({
-  source: githubRepo({ repo: 'owner/app' }),
-  scripts: { test: 'pnpm test', build: 'pnpm build', typecheck: 'pnpm test:types' },
-})
+  source: githubRepo({ repo: "owner/app" }),
+  scripts: { test: "pnpm test", build: "pnpm build", typecheck: "pnpm test:types" },
+});
 ```
 
 and, closing the page:
@@ -40,7 +40,7 @@ Policy reinforces it from the other side: "Prefer the named workspace scripts (`
 freeform shell."
 
 **Undocumented mechanics** (read from `@tanstack/ai-sandbox@0.3.4`, because the docs never say
-*how* a script is "surfaced"):
+_how_ a script is "surfaced"):
 
 - The type is bare: `scripts?: Record<string, string>` — "Named commands the agent/user can
   invoke (e.g. `{ test: 'pnpm test' }`)" (`dist/esm/workspace.d.ts`).
@@ -69,6 +69,7 @@ freeform shell."
   `instructions` body with a blank line, and returns `undefined` when there is nothing to write —
   so a workspace with `scripts` but no `instructions` still gets an `AGENTS.md` containing only
   the scripts section (`dist/esm/agents-file.js`).
+
 - **Scripts also ride along to harness projectors.** `WorkspaceProjection` carries an optional
   `scripts?: Record<string, string>` alongside `skills`, `plugins`, `resolveSecret`, `markerPath`,
   and `root`, so a per-harness projector can render them into a native format too
@@ -78,7 +79,7 @@ freeform shell."
   script name resolves the same as one on the expanded command
   (`dist/esm/middleware.js`, `dist/esm/approvals.js` L29).
 
-**Inference — what a Script *is*.** A Script in TanStack AI is a **named alias for a command
+**Inference — what a Script _is_.** A Script in TanStack AI is a **named alias for a command
 line**. It has no executor and no wire representation. It exists for exactly two purposes:
 
 1. **Advertisement.** The names and their expansions are written into `AGENTS.md` as prose, which
@@ -88,8 +89,8 @@ line**. It has no executor and no wire representation. It exists for exactly two
 2. **A stable identity for policy.** `allow: ['test']` and `allow: ['pnpm test']` mean the same
    thing because `commandAliases` expands both directions.
 
-A Script is deliberately *not* a tool, *not* a skill, and *not* a capability: it adds no execution
-path the agent did not already have. It narrows the *description* of an existing path and gives
+A Script is deliberately _not_ a tool, _not_ a skill, and _not_ a capability: it adds no execution
+path the agent did not already have. It narrows the _description_ of an existing path and gives
 the guardrail layer a name to bind to.
 
 **Inference — keep or drop a "Script" concept.** Worth keeping only if it earns both of those two

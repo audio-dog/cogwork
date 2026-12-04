@@ -90,7 +90,7 @@ either**, so a tool's contract can change shape between extension releases with 
 all, and the canonical example does not pin its `npx` package
 ([MCP servers](https://code.visualstudio.com/docs/copilot/customization/mcp-servers)).
 
-**The near-exception:** the *runtime* API type `McpServerDefinition` carries an optional version. From the
+**The near-exception:** the _runtime_ API type `McpServerDefinition` carries an optional version. From the
 [VS Code API reference](https://code.visualstudio.com/api/references/vscode-api):
 
 > `McpHttpServerDefinition.version?: string` — Optional version identification for the server. **If this

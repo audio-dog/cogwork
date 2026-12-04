@@ -1,6 +1,7 @@
 ## Run behaviour
 
 **Session resume.**
+
 - ACP: `session/load` through `modelOptions.sessionId`. It works across processes (spikes #9 and #99).
   On a load failure `@tanstack/ai-acp` starts a new session. The only signal is a changed
   `<name>.session-id` event, which the engine can compare with the requested handle.
@@ -9,10 +10,12 @@
   lets the caller own the agent store.
 
 **Structured output.**
+
 - Neither transport has a native schema option. Both keep prompt-and-parse. t3code parses JSON from
   text.
 
 **Usage and cost.**
+
 - ACP: none. The prompt response is `{ stopReason }`.
 - SDK: `turn-ended` and the `usage` message carry input, output, cache-read, cache-write, and reasoning
   tokens. `RunResult.usage` is cumulative. `agent.getUsage()` adds `rawCostCents` and `chargedCents`.
@@ -22,6 +25,7 @@
   data is per account, not per Run.
 
 **File-change events.**
+
 - ACP: none (`fileEventFidelity: "absent"`).
 - SDK: `edit` results carry `diffString`. Shell writes report nothing.
 - Both: the runtime File-diff feed (`transport.runtimeFileDiffFeed: true`) works on either transport,
@@ -29,17 +33,20 @@
   ACP Cursor can set it today, without this change.
 
 **Cancellation.**
+
 - ACP: `session/cancel`, then kill the `agent` process.
 - SDK: `run.cancel()`. t3code waits 10 seconds, then finalizes the turn itself. Killing the child
   process is the backstop.
 
 **Authentication.**
+
 - ACP: host login (`agent login` or `CURSOR_API_KEY`). Readiness cannot see login state.
 - SDK: an explicit `apiKey`, then `CURSOR_API_KEY`, then `~/.cursor/sdk/auth.json`. It does not read
   the `agent login` credential. `Cursor.auth.login()` opens a browser and mints a 90-day API key.
   `Cursor.auth.status()` gives readiness a real login state.
 
 **Readiness and catalog.**
+
 - ACP: `agent --version` and `agent --list-models`. `model.ts` decomposes composite model ids.
 - SDK: no CLI to install. `Cursor.models.list()` returns `{ id, parameters, variants }`, which matches
   Cogwork's option axes without composite ids. t3code calls the public `/v1/me` and `/v1/models`

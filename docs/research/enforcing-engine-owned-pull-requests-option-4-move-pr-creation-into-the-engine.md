@@ -2,17 +2,17 @@
 
 ### What exists
 
-| Piece | Status | Evidence |
-|---|---|---|
-| Exactly-one structured result per Run | exists | `packages/engine/src/executor.ts:972` |
-| `ImplementStageResult` tagged class, `opened-pr` / `stuck` | exists | `packages/contracts/src/triage.ts:30-36` |
-| Decode + branch on outcome | exists | `packages/engine/src/executor.ts:1041`, `:1050` |
-| Success path → `issueTracker.implemented` | exists | `packages/engine/src/executor.ts:1026` |
-| Failure path → attempt record + hand-off | exists | `packages/engine/src/executor.ts:896`, `:937` |
+| Piece                                                             | Status | Evidence                                                           |
+| ----------------------------------------------------------------- | ------ | ------------------------------------------------------------------ |
+| Exactly-one structured result per Run                             | exists | `packages/engine/src/executor.ts:972`                              |
+| `ImplementStageResult` tagged class, `opened-pr` / `stuck`        | exists | `packages/contracts/src/triage.ts:30-36`                           |
+| Decode + branch on outcome                                        | exists | `packages/engine/src/executor.ts:1041`, `:1050`                    |
+| Success path → `issueTracker.implemented`                         | exists | `packages/engine/src/executor.ts:1026`                             |
+| Failure path → attempt record + hand-off                          | exists | `packages/engine/src/executor.ts:896`, `:937`                      |
 | Authenticated GitHub `POST` with retry, rate limits, 401 handling | exists | `packages/engine/src/github/client.ts:436`, `:509`, `:518`, `:540` |
-| List open PRs, resolve head branch, closing references | exists | `packages/engine/src/github/client.ts:658`, `:634` |
-| Engine owns the branch name and the base | exists | ADR 0004; `INSTRUCTIONS.md:12` |
-| Token resolution per workspace (connection or `GITHUB_TOKEN`) | exists | `packages/engine/src/github/client.ts:436-464` |
+| List open PRs, resolve head branch, closing references            | exists | `packages/engine/src/github/client.ts:658`, `:634`                 |
+| Engine owns the branch name and the base                          | exists | ADR 0004; `INSTRUCTIONS.md:12`                                     |
+| Token resolution per workspace (connection or `GITHUB_TOKEN`)     | exists | `packages/engine/src/github/client.ts:436-464`                     |
 
 ### What must be built
 
@@ -22,12 +22,12 @@
 2. **A write on the source control provider.** This is the only genuinely contentious part.
    `SourceControlProviderService` today has `observe` and `comment` and nothing else
    (`packages/engine/src/source-control.ts:14`, `:22`), and ADR 0004 states the position outright:
-   *"The provider is read-only: coordination stays on the tracker, and PR writes (open, push, rebase) stay
-   with the agent in the worktree, where they already were."* `packages/engine/CONTEXT.md:159` repeats it:
+   _"The provider is read-only: coordination stays on the tracker, and PR writes (open, push, rebase) stay
+   with the agent in the worktree, where they already were."_ `packages/engine/CONTEXT.md:159` repeats it:
    "it writes nothing." **Adding `openPullRequest` needs an ADR that supersedes that sentence and says why:
    because "the agent opens the PR" turned out to be unenforceable, and an unenforceable rule is not a
    boundary.** Note the `comment` method already writes, so the port is not literally read-only today;
-   the honest framing is that it does not write *pull requests*.
+   the honest framing is that it does not write _pull requests_.
 3. **The contract change.** `ready-for-pr` with `title` and `body` on `ImplementStageResult`. Both are
    `TrimmedNonEmptyString`. The engine supplies `head` (its own branch) and `base` — the agent never names
    either, which also closes the "agent picks the wrong base" class of error.
@@ -40,7 +40,7 @@
    `packages/engine/src/classify.ts:170` before it ever reaches `observedStage`'s PR branch at `:143`, so
    an open PR behind a hand-off is invisible to the daemon.
 6. **Prompt surgery.** `packages/engine/src/playbook.ts:24` and `:123-127`, plus
-   `INSTRUCTIONS.md:18-21`, `:76`, `:89-124`. The Operating Instructions still author the PR *body* —
+   `INSTRUCTIONS.md:18-21`, `:76`, `:89-124`. The Operating Instructions still author the PR _body_ —
    that content moves into the structured result instead of into `gh`.
 
 ### Why this is the one that does the most work

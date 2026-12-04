@@ -5,13 +5,13 @@
 It is **an even split, and "required" turns out to be the wrong axis to judge these systems on.** Of the
 four agent-capability bundle formats surveyed, two require a version and two do not:
 
-| Bundle format | `version` required? | Anything enforce/resolve it? |
-|---|---|---|
-| Claude Code `plugin.json` | **No** — `name` is the only required field | **Yes, extensively** — resolution chain, semver dependency ranges, cache key, pinning |
-| MCP Registry `server.json` | **Yes** | **Yes** — uniqueness enforced, immutable once published, drives `isLatest` |
-| OpenAI `.codex-plugin/plugin.json` | **Yes**, semver | **Yes** — six validation error codes, install path segment |
-| Cursor `plugin.json` | **No** — `name` only | **No** — nothing documented consumes it |
-| *(baseline)* VS Code `package.json` | **Yes**, semver | **Yes** — marketplace-enforced, plus `engines.vscode` compat range |
+| Bundle format                       | `version` required?                        | Anything enforce/resolve it?                                                          |
+| ----------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------- |
+| Claude Code `plugin.json`           | **No** — `name` is the only required field | **Yes, extensively** — resolution chain, semver dependency ranges, cache key, pinning |
+| MCP Registry `server.json`          | **Yes**                                    | **Yes** — uniqueness enforced, immutable once published, drives `isLatest`            |
+| OpenAI `.codex-plugin/plugin.json`  | **Yes**, semver                            | **Yes** — six validation error codes, install path segment                            |
+| Cursor `plugin.json`                | **No** — `name` only                       | **No** — nothing documented consumes it                                               |
+| _(baseline)_ VS Code `package.json` | **Yes**, semver                            | **Yes** — marketplace-enforced, plus `engines.vscode` compat range                    |
 
 The split does not track capability. **Claude Code has the most sophisticated version machinery of any
 system here — including the only semver dependency ranges between bundles — while making the field
@@ -22,14 +22,14 @@ Three findings matter more than the required/optional count:
 
 1. **The real gap is host compatibility, not bundle identity.** VS Code's `engines.vscode` is required,
    cannot be `*`, and gates which extension version each client is offered. **No agent-capability system
-   surveyed has an equivalent.** Claude Code expresses host requirements as *prose plus a runtime error
-   string* ("Requires Claude Code v2.1.224 or later"), never as a manifest field. This is the single
+   surveyed has an equivalent.** Claude Code expresses host requirements as _prose plus a runtime error
+   string_ ("Requires Claude Code v2.1.224 or later"), never as a manifest field. This is the single
    clearest thing agent platforms have not yet copied from the mature baseline.
 
 2. **Where the version field is optional, an identity is still mandatory — it is just derived.** Claude
    Code falls back to the resolved git commit SHA, then a SHA-256 archive digest, then a content hash of
    command output. An unversioned Claude Code plugin is not unidentified; it is content-addressed. This is
-   arguably a *better* default than an author-supplied string, because it cannot go stale.
+   arguably a _better_ default than an author-supplied string, because it cannot go stale.
 
 3. **MCP's wire-level server version is required by schema and simultaneously forbidden from mattering.**
    `Implementation.version` is non-optional in the schema, and the spec says the value "is not verified by
@@ -46,11 +46,11 @@ solely by its parent.
 The three things that look like exceptions are not:
 
 - **OpenAI widget resource URIs** (`ui://project-board/v1.html`) version independently, but that is a
-  *naming convention in a string*, not a schema field. OpenAI's own examples mostly do not follow it.
+  _naming convention in a string_, not a schema field. OpenAI's own examples mostly do not follow it.
 - **VS Code's runtime `McpServerDefinition.version`** is optional, opaque, never range-matched, and exists
   only to prompt "tools changed, refresh?" — a cache-invalidation token, not a contract.
 - **Config-schema discriminators** — Cursor's `hooks.json` `"version": 1`, VS Code's `tasks.json`
-  `"version": "2.0.0"`, MCPB's `manifest_version` — version the *file format*, not the capability.
+  `"version": "2.0.0"`, MCPB's `manifest_version` — version the _file format_, not the capability.
 
 That a 10-year-old, 38-contribution-point ecosystem still versions exactly one level deep is worth
 weighing before adding version fields to inner capabilities: the mature baseline deliberately did not.

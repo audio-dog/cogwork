@@ -21,7 +21,7 @@ al. directly: where self-correction gains came from a more informative feedback 
 integrating the feedback into the initial instruction can yield better results, and
 self-correction again decreases performance." Ponytail's benchmark is the coding-agent version of
 the same result — the knowledge moved upfront (a detailed ruleset) outperformed both no
-instruction and post-hoc anything, at *negative* marginal cost (Question 1).
+instruction and post-hoc anything, at _negative_ marginal cost (Question 1).
 
 **External trained critics genuinely find bugs.**
 [CriticGPT](https://arxiv.org/abs/2407.00215): critics trained with RLHF "catch more bugs than

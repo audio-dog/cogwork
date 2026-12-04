@@ -6,20 +6,20 @@ handled refusal (never a hang under the real adapter). Two gaps to design around
 engine layer — no token usage over ACP, and the human `--resume` id doesn't resolve
 ACP sessions — neither fatal, neither a reason to fall back to `@cursor/sdk`.
 
-Q1 here covers resume across two *completed* turns. For resume after a turn that was killed
+Q1 here covers resume across two _completed_ turns. For resume after a turn that was killed
 mid-flight, see [FINDINGS-RESUME.md](./FINDINGS-RESUME.md) (spike #99).
 
 ## Environment
 
-| Piece | Version |
-|---|---|
-| Cursor CLI (`agent`) | `2026.07.23-e383d2b` |
-| `@tanstack/ai` | 0.42.0 |
-| `@tanstack/ai-acp` | 0.2.3 |
-| `@tanstack/ai-sandbox` | 0.2.4 |
-| `@tanstack/ai-sandbox-local-process` | 0.2.0 |
+| Piece                                   | Version                  |
+| --------------------------------------- | ------------------------ |
+| Cursor CLI (`agent`)                    | `2026.07.23-e383d2b`     |
+| `@tanstack/ai`                          | 0.42.0                   |
+| `@tanstack/ai-acp`                      | 0.2.3                    |
+| `@tanstack/ai-sandbox`                  | 0.2.4                    |
+| `@tanstack/ai-sandbox-local-process`    | 0.2.0                    |
 | `@agentclientprotocol/sdk` (transitive) | 0.25.1 (ACP protocol v1) |
-| Model | `auto` · Auth | `CURSOR_API_KEY` env |
+| Model                                   | `auto` · Auth            | `CURSOR_API_KEY` env |
 
 Launch command the adapter builds: `agent --model <model> acp` (stdio JSON-RPC).
 `initialize` negotiates protocol v1 and advertises
@@ -28,7 +28,7 @@ Launch command the adapter builds: `agent --model <model> acp` (stdio JSON-RPC).
 
 ## Q1 — Session resume across two runs (`session/load` via `modelOptions.sessionId`): **YES**
 
-The retired adapter probe drove two *separate* `agent acp` processes (each a fresh `chat()` under
+The retired adapter probe drove two _separate_ `agent acp` processes (each a fresh `chat()` under
 `localProcessSandbox`). Run 1 emitted `cursor.session-id = 927cfff4…` and planted a
 codeword; Run 2 passed `modelOptions: { sessionId: "927cfff4…" }`, re-emitted the
 **same** id, and correctly recalled the planted context. Cross-process resume works.
@@ -45,7 +45,7 @@ did **not** reproduce on build `2026.07.23`; `session/load` succeeded both in-pr
 (raw probe) and cross-process (sandbox).
 
 **Hidden risk to harden against:** `@tanstack/ai-acp`'s `session/load` failure handling
-is a *silent* `try/catch {}` that falls back to `session/new`
+is a _silent_ `try/catch {}` that falls back to `session/new`
 (`session/acp-client.js`). If resume ever breaks, the adapter emits a **new** session id
 and continues as a fresh session — there is no "resume failed" event. Detection = compare
 the echoed `.session-id` to the one you requested. Because on fallback the adapter rebuilds
@@ -84,25 +84,25 @@ ACP prompt response, the real counts flow through unchanged and the estimate ste
 
 Two things to keep separate:
 
-- **Billed usage** (what `agent --print` reports) is *not* a yardstick for the estimate. A trivial
+- **Billed usage** (what `agent --print` reports) is _not_ a yardstick for the estimate. A trivial
   30-char prompt reports `inputTokens: 15473` — almost all of it Cursor's hidden system prompt, tool
   schemas, and cached workspace context that never cross the ACP wire (`outputTokens` is likewise
   inflated by hidden reasoning). The estimate deliberately does not model any of that; it is a floor
-  on the *conversation-visible* text.
+  on the _conversation-visible_ text.
 - **Heuristic quality** — does `chars/4` track a real tokenizer on the text the estimator actually
   sees? — is what we validate, offline and deterministically, in `estimate-accuracy.test.ts` against
   gpt-4o's o200k tokenizer (a stable proxy; token density is close across modern BPE tokenizers).
 
 Measured `est/real` over a representative corpus (2026-08-18, o200k):
 
-| sample          | est/real |
-|-----------------|----------|
-| issue prose     | 1.22     |
-| markdown issue  | 0.99     |
-| typescript code | 0.94     |
-| json payload    | 0.87     |
-| agent output    | 1.12     |
-| **corpus total**| **1.03** |
+| sample           | est/real |
+| ---------------- | -------- |
+| issue prose      | 1.22     |
+| markdown issue   | 0.99     |
+| typescript code  | 0.94     |
+| json payload     | 0.87     |
+| agent output     | 1.12     |
+| **corpus total** | **1.03** |
 
 Prose runs slightly hot, code and JSON slightly cold, and they roughly cancel — the whole-corpus
 estimate lands within 3% of the tokenizer. The test guards this with generous bands (each sample
@@ -111,10 +111,10 @@ being brittle to tokenizer-version drift.
 
 ## Q3 — Blocking extension methods to a non-answering client: **clean refusal, gracefully handled**
 
-Cursor **does** send `cursor/create_plan` as a *blocking* JSON-RPC request (observed in
+Cursor **does** send `cursor/create_plan` as a _blocking_ JSON-RPC request (observed in
 plan mode with the full plan payload). `@tanstack/ai-acp` registers no `extMethod` handler,
 so the ACP SDK's dispatcher default branch replies `-32601 "Method not found:
-cursor/create_plan"` (verified in source *and* live).
+cursor/create_plan"` (verified in source _and_ live).
 
 Cursor's reaction to the `-32601`: **graceful degradation** — it fell back to writing the
 plan to a file (`~/.cursor/plans/…plan.md`) via a normal `tool_call` and finished the turn
@@ -207,11 +207,11 @@ Things that cost time here and will bite again — the seam-level knowledge wort
    clone (`bootstrapWorkspace` reads `workspace.source.type` unconditionally, so an omitted
    `source` throws `Cannot read properties of undefined (reading 'type')`).
 2. **Bind the checkout with `localProcessSandbox({ dir })`.** A fixed `dir` is used as-is for
-   every create/resume and is *not* removed on destroy (`removeOnDestroy` defaults false when
+   every create/resume and is _not_ removed on destroy (`removeOnDestroy` defaults false when
    `dir` is set). The adapter's default virtual cwd `/workspace` maps onto that real dir via
    `resolveHarnessCwd` → `handle.resolve` (leading `/workspace` or `/` is stripped and joined
    under the root, with an escape-the-root guard).
-3. **Launch command is `agent --model <m> acp`** — global flags come *before* the `acp`
+3. **Launch command is `agent --model <m> acp`** — global flags come _before_ the `acp`
    subcommand; there is no `--acp` flag. Mode selection is `agent --mode plan|ask acp`
    (or `--plan`). Plan mode is what makes Cursor emit `cursor/create_plan`.
 4. **Headless auth = `CURSOR_API_KEY` in the child env.** `localProcessSandbox` inherits
@@ -220,7 +220,7 @@ Things that cost time here and will bite again — the seam-level knowledge wort
    (or a prior `agent login`) instead.
 5. **Resume wiring:** the session id rides on a CUSTOM event named `"<name>.session-id"`
    (here `cursor.session-id`). Thread it back via `chat({ modelOptions: { sessionId } })`.
-   On resume the adapter sends only the trailing user message; on a *silent* load-failure
+   On resume the adapter sends only the trailing user message; on a _silent_ load-failure
    fallback it rebuilds the prompt from full `messages` — so keep full turn history in the
    ledger and verify the echoed id.
 6. **Headless `agent --resume` blocks on a workspace-trust prompt** unless you pass

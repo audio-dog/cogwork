@@ -15,7 +15,7 @@ bindings, because "repository contents must not turn an ordinary key into a perm
 (`config/src/loader/mod.rs:1126-1145`). Stripped keys produce a startup warning telling the user to
 set them at user level instead (`config/src/loader/mod.rs:1147-1163`).
 
-Note what is *not* on the list: `mcp_servers`. A trusted repository can add MCP servers.
+Note what is _not_ on the list: `mcp_servers`. A trusted repository can add MCP servers.
 
 Trust is the other project-layer gate. Untrusted directories still produce layers, but with a
 `disabled_reason`, and disabled layers are excluded from `effective_config()` and `origins()` while

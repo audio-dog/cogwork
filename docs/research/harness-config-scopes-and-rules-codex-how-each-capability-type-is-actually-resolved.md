@@ -2,7 +2,7 @@
 
 This is where the hypothesis breaks. Six capability types, six different answers.
 
-### 3.1 MCP servers — merged by name, *and* by field
+### 3.1 MCP servers — merged by name, _and_ by field
 
 `mcp_servers` is `HashMap<String, McpServerConfig>` in the TOML schema
 (`config/src/config_toml.rs:269-270`), i.e. an ordinary TOML table. It therefore rides the default
@@ -10,7 +10,7 @@ merge: **servers merge by id across layers, and fields within a server also merg
 That second half is a real difference from Claude Code (§7), and **(inference)** it means a project
 `.codex/config.toml` can mutate one field of a user-defined server without redeclaring it.
 
-Codex then applies two post-merge passes that are *not* part of layering:
+Codex then applies two post-merge passes that are _not_ part of layering:
 
 - **Requirements filtering.** If an admin `requirements.toml` supplies an `mcp_servers` allowlist,
   every configured server is checked against a requirement matcher (exact command, arg-wise
@@ -19,7 +19,7 @@ Codex then applies two post-merge passes that are *not* part of layering:
   `config/src/mcp_requirements.rs:49-88`). An empty allowlist disables everything
   (`core/src/config/mod.rs:1640-1643`).
 - **Catalog collision resolution.** Config-declared servers and plugin-declared servers are merged
-  into one catalog by a *separate* precedence enum, `Plugin < SelectedPlugin < Config <
+  into one catalog by a _separate_ precedence enum, `Plugin < SelectedPlugin < Config <
   Compatibility < Extension` (`codex-mcp/src/catalog.rs:98-117`), with same-tier name collisions
   reported as `McpServerConflict` (`codex-mcp/src/catalog.rs:251-257`).
 
@@ -59,13 +59,13 @@ Approval and sandbox policy spans several keys, and they do not behave alike:
   plain override.
 - `permissions` is a flattened map of **named permission profiles**
   (`config/src/permissions_toml.rs:23-26`) → merges by profile name across layers, and by field
-  within a profile. On top of that, profiles have their own `extends` chain resolved *within* the
+  within a profile. On top of that, profiles have their own `extends` chain resolved _within_ the
   merged document: "Parent profiles are merged before their children, so child keys override
   matching parent keys" (`config/src/permissions_toml.rs:33-39`). That is a **third composition
   axis** — layer precedence, then name-keyed merge, then declaration-graph inheritance.
 - `permissions.*.network.domains` keys are host-normalized before merging (§2.4), so
   `Example.COM` and `example.com` are one entry rather than two.
-- Admin `requirements.toml` then *constrains* the result: `Constrained<T>` wraps a value with a
+- Admin `requirements.toml` then _constrains_ the result: `Constrained<T>` wraps a value with a
   validator and an optional normalizer, and an out-of-range value produces
   `ConstraintError::InvalidValue` naming the requirement source rather than being silently
   overridden (`config/src/constraint.rs:9-17`, `:57-66`).
@@ -90,7 +90,7 @@ Separately, `hooks.state.<key>.enabled` — the toggle that turns an individual 
 is read **only from `User` and `SessionFlags` layers** and accumulated in layer order
 (`hooks/src/config_rules.rs:23-29`). A project or system layer cannot disable a hook.
 
-Admins get a kill switch that is deliberately *not* a config key: top-level
+Admins get a kill switch that is deliberately _not_ a config key: top-level
 `allow_managed_hooks_only = true` in `requirements.toml` drops user, project, and session hooks
 while keeping managed ones, and "this setting is only supported in `requirements.toml`; putting it
 in `config.toml` does not enable managed-hooks-only mode" (`.repos/codex/docs/config.md:9-15`,
@@ -106,20 +106,20 @@ project rule files wholesale (`core/src/exec_policy.rs:649-655`).
 
 ### 3.6 Skills — discovery scoped by layer kind, enablement scoped to user/session
 
-Skill *roots* are derived from the layer stack, but each layer kind maps to a different scope tag
+Skill _roots_ are derived from the layer stack, but each layer kind maps to a different scope tag
 and a different directory, and four layer kinds contribute nothing at all
 (`ext/skills/src/host_roots.rs:73-129`):
 
-| Layer | Roots contributed | Scope tag |
-|---|---|---|
-| `Project` | `<.codex>/skills` | `Repo` |
-| `User` | `$CODEX_HOME/skills` (deprecated), `~/.agents/skills`, system cache root | `User` / `System` |
-| `System` | `/etc/codex/skills` | `Admin` |
-| Packaged, MDM, EnterpriseManaged, SessionFlags, both legacy managed | *(nothing)* | — |
+| Layer                                                               | Roots contributed                                                        | Scope tag         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------- |
+| `Project`                                                           | `<.codex>/skills`                                                        | `Repo`            |
+| `User`                                                              | `$CODEX_HOME/skills` (deprecated), `~/.agents/skills`, system cache root | `User` / `System` |
+| `System`                                                            | `/etc/codex/skills`                                                      | `Admin`           |
+| Packaged, MDM, EnterpriseManaged, SessionFlags, both legacy managed | _(nothing)_                                                              | —                 |
 
-Skill *enablement* (`skills.config`, a list of `{path|name, enabled}` selectors) is read **only from
+Skill _enablement_ (`skills.config`, a list of `{path|name, enabled}` selectors) is read **only from
 `User` and `SessionFlags` layers**, accumulated in layer order with same-selector replacement, then
 applied in order so later rules win (`config/src/skills_config.rs:150-185`, `:94-125`). Project,
 system, and managed layers cannot enable or disable a skill. Meanwhile `skills.bundled.enabled` — a
-different key in the same table — *is* read from the fully merged effective config
+different key in the same table — _is_ read from the fully merged effective config
 (`config/src/skills_config.rs:129-146`). Two keys, one table, two different scope sets.

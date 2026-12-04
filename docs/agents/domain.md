@@ -53,7 +53,7 @@ They resolve differently, so a new doc added here has to land on the right side.
   how its maintainer decides. These are committed, reviewed in pull requests like code, and read
   by humans joining the project as much as by agents. They have exactly one version: the one in
   the repo.
-- **Agent config** — `issue-tracker.md`, `triage-labels.md`. How to operate agents *against* this
+- **Agent config** — `issue-tracker.md`, `triage-labels.md`. How to operate agents _against_ this
   repo. These describe a role whose value differs per repo and per machine, and a machine-local
   copy under `~/.agents/repo-config/<slug>/` resolves ahead of the committed one.
 
@@ -69,7 +69,7 @@ If the concept you need isn't in the glossary yet, that's a signal — either yo
 
 ## Write the ADR, don't offer it
 
-The `/domain-modeling` skill tells you to *offer* an ADR when it is hard to reverse, surprising
+The `/domain-modeling` skill tells you to _offer_ an ADR when it is hard to reverse, surprising
 without context, and the result of a real trade-off. In this repo, apply the three tests and then
 **write it** — don't stop to ask. Recording decisions is the point of the docs pass, and the
 question costs a round trip to reach an answer that is always yes. If the three tests don't all

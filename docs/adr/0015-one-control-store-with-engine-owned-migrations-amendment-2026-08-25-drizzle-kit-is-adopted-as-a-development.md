@@ -12,7 +12,7 @@ prototyping in local development" and explicitly not for production deployments,
 split this ADR draws: a development database is disposable, so push is correct against it. It is
 wrong on a user's laptop for reasons that are not about Drizzle at all — there is no CLI and no
 person there, the diff would be computed at run time and so could never be reviewed in a pull
-request, and the Control store is the authority for *this Plugin is installed* rather than something
+request, and the Control store is the authority for _this Plugin is installed_ rather than something
 a person can delete and recreate. Push also keeps no history, so there would be nothing for the
 compatibility check to read, and an automatic desktop update is exactly the case that check exists
 for.

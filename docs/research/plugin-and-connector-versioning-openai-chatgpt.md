@@ -14,14 +14,14 @@ identify the plugin."
 Validation is explicit, per the
 [submission errors reference](https://developers.openai.com/plugins/deploy/submission-errors):
 
-| Error code | Rule |
-|---|---|
-| `plugin_version_missing` | "`version` is required." |
-| `plugin_version_wrong_type` | "`version` must be a string." |
-| `plugin_version_empty` | "`version` must be a non-empty semantic-version string, such as `1.0.0`." |
-| `plugin_version_not_semver` | "`version` must use semantic versioning, such as `1.0.0`." |
-| `plugin_version_too_long` | "`version` must be 64 characters or fewer." |
-| `plugin_version_unchanged` | "A new release must use a different manifest `version`; reusing the published version requires confirmation." |
+| Error code                  | Rule                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `plugin_version_missing`    | "`version` is required."                                                                                      |
+| `plugin_version_wrong_type` | "`version` must be a string."                                                                                 |
+| `plugin_version_empty`      | "`version` must be a non-empty semantic-version string, such as `1.0.0`."                                     |
+| `plugin_version_not_semver` | "`version` must use semantic versioning, such as `1.0.0`."                                                    |
+| `plugin_version_too_long`   | "`version` must be 64 characters or fewer."                                                                   |
+| `plugin_version_unchanged`  | "A new release must use a different manifest `version`; reusing the published version requires confirmation." |
 
 The version is also **resolved as an install path segment** — plugins install to
 `~/.codex/plugins/cache/$MARKETPLACE_NAME/$PLUGIN_NAME/$VERSION/`, with `$VERSION` = `local` for local
@@ -39,7 +39,7 @@ registered MCP server mappings" — it is not a version range.
 
 ### 4.2 Apps SDK (MCP-backed path) — versioning by review snapshot, not by number
 
-There is no separate app manifest; the app *is* the MCP server. The only version in code is MCP's
+There is no separate app manifest; the app _is_ the MCP server. The only version in code is MCP's
 `serverInfo.version` ([build/mcp-server](https://developers.openai.com/plugins/build/mcp-server)), and
 nothing in OpenAI's docs reads, compares, or displays it. The **Scan Tools** step enumerates exactly what
 it captures — tool names/titles/descriptions, schemas, security schemes, `_meta`, annotations, linked UI
@@ -58,7 +58,7 @@ What OpenAI versions instead is the **reviewed metadata snapshot**:
 > review.
 
 Constraints: one published version and one in-review version per MCP server integration. Rollback exists in
-a limited form — you can swap the published pointer among *approved* versions — but not for your live
+a limited form — you can swap the published pointer among _approved_ versions — but not for your live
 server: "If a deployment breaks the published version, roll back the server change rather than waiting for
 a new version to complete review." Breaking changes to a published contract "aren't currently supported."
 The MCP server origin cannot change between versions.
@@ -86,7 +86,7 @@ No version field in the connector config (endpoint URL, name, description, auth)
 snapshot plus manual refresh: after first approval "ChatGPT uses a 'frozen' snapshot of its available tools
 and inputs. Changes made later by the app's developer are not applied until an admin reviews and publishes
 an update." Enterprise/Edu admins get per-action enable/disable and a diff view on refresh — per-capability
-*enablement*, not per-capability versioning. Drift handling is documented as weak: errors carry no
+_enablement_, not per-capability versioning. Drift handling is documented as weak: errors carry no
 auto-prompt to update and admins are not proactively notified.
 
 ### 4.4 Legacy GPT Actions and plugins
@@ -95,12 +95,12 @@ auto-prompt to update and admins are not proactively notified.
 Recovered from OpenAI's own now-archived
 [plugins-quickstart repo](https://github.com/openai/plugins-quickstart/blob/main/.well-known/ai-plugin.json),
 the manifest is `schema_version`, `name_for_human`, `name_for_model`, `description_for_*`, `auth`, `api`,
-`logo_url`, `contact_email`, `legal_info_url`. `schema_version` described the *manifest format* and the
+`logo_url`, `contact_email`, `legal_info_url`. `schema_version` described the _manifest format_ and the
 only value ever observed is `"v1"`. Whether it was formally required, and its full valid-value set, lived
 on a page that now 404s — **not recoverable from primary sources**, so I do not assert it.
 
 **GPT Actions today:** the OpenAPI schema carries `info.version`, but that is OpenAPI's own field
-describing your API. OpenAI's docs say ChatGPT uses the `info` block's *description* to judge relevance and
+describing your API. OpenAI's docs say ChatGPT uses the `info` block's _description_ to judge relevance and
 never mention consuming the version. Actions are addressed by operation ID, not version. **OpenAI-specific
 enforcement of `info.version`: silent.**
 

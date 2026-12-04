@@ -5,24 +5,24 @@
 Only `name` and `description` are required.
 Source: [supported frontmatter fields](https://code.claude.com/docs/en/sub-agents#supported-frontmatter-fields).
 
-| Field | Notes |
-| --- | --- |
-| `name` | Required. Lowercase + hyphens. Cannot contain `:` (reserved for plugin identifiers); such files are skipped with a debug-log error as of v2.1.218. Filename need not match |
-| `description` | Required. When Claude should delegate |
-| `tools` | Allowlist. Inherits all subagent-available tools if omitted |
-| `disallowedTools` | Denylist, applied *before* `tools`. Accepts `mcp__<server>`, `mcp__<server>__*`, `mcp__*` |
-| `model` | `sonnet`, `opus`, `haiku`, `fable`, full ID, or `inherit`. Defaults to `inherit` |
-| `permissionMode` | `default`, `acceptEdits`, `auto`, `dontAsk`, `bypassPermissions`, `plan`, or `manual` (alias for `default`, v2.1.200+) |
-| `maxTurns` | Max agentic turns before the subagent stops |
-| `skills` | Skills preloaded in full at startup |
-| `mcpServers` | Named or inline MCP servers |
-| `hooks` | Lifecycle hooks scoped to this subagent |
-| `memory` | `user`, `project`, or `local` — persistent cross-session directory |
-| `background` | `true` keeps it in the background even when Claude asks for the foreground |
-| `effort` | `low`/`medium`/`high`/`xhigh`/`max` |
-| `isolation` | `worktree` runs it in a temporary git worktree, branched from the default branch |
-| `color` | Task-list display color |
-| `initialPrompt` | Auto-submitted first user turn when the agent runs as the *main* session agent |
+| Field             | Notes                                                                                                                                                                      |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`            | Required. Lowercase + hyphens. Cannot contain `:` (reserved for plugin identifiers); such files are skipped with a debug-log error as of v2.1.218. Filename need not match |
+| `description`     | Required. When Claude should delegate                                                                                                                                      |
+| `tools`           | Allowlist. Inherits all subagent-available tools if omitted                                                                                                                |
+| `disallowedTools` | Denylist, applied _before_ `tools`. Accepts `mcp__<server>`, `mcp__<server>__*`, `mcp__*`                                                                                  |
+| `model`           | `sonnet`, `opus`, `haiku`, `fable`, full ID, or `inherit`. Defaults to `inherit`                                                                                           |
+| `permissionMode`  | `default`, `acceptEdits`, `auto`, `dontAsk`, `bypassPermissions`, `plan`, or `manual` (alias for `default`, v2.1.200+)                                                     |
+| `maxTurns`        | Max agentic turns before the subagent stops                                                                                                                                |
+| `skills`          | Skills preloaded in full at startup                                                                                                                                        |
+| `mcpServers`      | Named or inline MCP servers                                                                                                                                                |
+| `hooks`           | Lifecycle hooks scoped to this subagent                                                                                                                                    |
+| `memory`          | `user`, `project`, or `local` — persistent cross-session directory                                                                                                         |
+| `background`      | `true` keeps it in the background even when Claude asks for the foreground                                                                                                 |
+| `effort`          | `low`/`medium`/`high`/`xhigh`/`max`                                                                                                                                        |
+| `isolation`       | `worktree` runs it in a temporary git worktree, branched from the default branch                                                                                           |
+| `color`           | Task-list display color                                                                                                                                                    |
+| `initialPrompt`   | Auto-submitted first user turn when the agent runs as the _main_ session agent                                                                                             |
 
 Plugin subagents ignore `hooks`, `mcpServers`, and `permissionMode` for security reasons.
 The SDK's `AgentDefinition` mirrors this set with a required `prompt` field replacing the markdown body
@@ -78,7 +78,7 @@ outright: "**Subagents**: `AskUserQuestion` is not currently available in subage
 `EndConversation`, `EnterPlanMode`, `ExitPlanMode` (unless `permissionMode: plan`), `ScheduleWakeup`,
 `TaskOutput`, `WaitForMcpServers`, `Workflow`, and `Agent` at the depth limit.
 
-A subagent *can* message `main` with `SendMessage`, and it can end its turn with a report containing questions.
+A subagent _can_ message `main` with `SendMessage`, and it can end its turn with a report containing questions.
 Both are documented. Blocking-until-answered is not.
 
 ### Background is the default, and it narrows the toolset

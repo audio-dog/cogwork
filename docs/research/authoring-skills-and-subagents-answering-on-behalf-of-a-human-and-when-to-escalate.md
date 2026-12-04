@@ -2,8 +2,8 @@
 
 ### Persona / principles corpus — no first-party guidance for the specific case
 
-**Documentation gap.** There is no Anthropic first-party guidance on prompting a model to answer *as a specific
-named human* from a written persona or principles corpus. Nothing in the Claude Code, Agent SDK, or prompt
+**Documentation gap.** There is no Anthropic first-party guidance on prompting a model to answer _as a specific
+named human_ from a written persona or principles corpus. Nothing in the Claude Code, Agent SDK, or prompt
 engineering docs addresses proxying an individual. Treat any such design as unsupported by documentation.
 
 The adjacent, genuinely first-party material is generic role/character prompting:
@@ -46,7 +46,7 @@ The adjacent, genuinely first-party material is generic role/character prompting
   you'd already selected and tells Claude you may be away from your keyboard"
   ([AskUserQuestion behavior](https://code.claude.com/docs/en/tools-reference#askuserquestion-tool-behavior)).
   Clarifying questions are "especially common in plan mode."
-- Delegation damping, if the skill should *not* fan out: the documented prompt is "Delegate to a subagent only
+- Delegation damping, if the skill should _not_ fan out: the documented prompt is "Delegate to a subagent only
   for large tasks that are genuinely independent and parallelizable... Do not delegate work you can finish
   yourself in a handful of tool calls, and do not use subagents to verify or double-check your own work."
   Deterministic caps are `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` (default 3), `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`

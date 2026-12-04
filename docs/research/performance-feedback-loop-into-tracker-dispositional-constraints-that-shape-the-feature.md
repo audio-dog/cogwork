@@ -1,6 +1,6 @@
 ## 5. Dispositional constraints that shape the feature
 
-- **This *is* the proactive layer's shape.** "The general loop is sense → classify → schedule →
+- **This _is_ the proactive layer's shape.** "The general loop is sense → classify → schedule →
   act → record" and nothing may assume sense means polling a tracker
   (`docs/agents/product.md:28-30`); the north star is minting a ticket from real-world context
   and carrying it to a PR unattended (`docs/agents/product.md:32-34`). A performance sensor is
@@ -14,7 +14,7 @@
 - **Enforce at the mechanism.** Dedup, rate caps, and the one-ticket-per-fingerprint invariant
   are filer code, not prompt instructions (`docs/agents/technical-disposition.md:249-254`).
 - **Bound the resource, not the axis** (`docs/agents/technical-disposition.md:297-300`): cap
-  filings per day and open machine tickets per fingerprint; do not cap how many *signals* the
+  filings per day and open machine tickets per fingerprint; do not cap how many _signals_ the
   detector may watch.
 - **Autonomous with override.** The loop's posture is inform-and-offer-override, and quality
   problems are solved by better self-halt judgment, not new human gates

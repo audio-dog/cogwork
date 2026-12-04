@@ -18,5 +18,5 @@ Three things follow directly from that sentence:
   `packageManager`, `setup`, `scripts`) is [Workspace](https://tanstack.com/ai/latest/docs/sandbox/workspace);
   everything else you hand the agent is Provisioning. Both are keys on the same
   `defineWorkspace()` object — the split is editorial, not structural.
-- **The mechanism is *projection*.** "each harness adapter **projects** it into its own native
+- **The mechanism is _projection_.** "each harness adapter **projects** it into its own native
   format at bootstrap." Projection is the operative verb; provisioning is the umbrella activity.

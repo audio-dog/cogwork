@@ -94,4 +94,3 @@
 72. As an authoring agent, I want to read the catalog, the templates as examples, and the validator's diagnostics as data, so that I can write and correct a Workflow without a person reading errors to me.
 73. As an authoring agent, I want to edit the same working copy the person edits and to see their edits since my last turn, so that we work on one document.
 74. As an authoring agent, I want publish and switch-on to be a person's acts, so that nothing I write runs until the person decides.
-

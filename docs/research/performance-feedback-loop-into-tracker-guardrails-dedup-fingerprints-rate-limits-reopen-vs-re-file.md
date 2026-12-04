@@ -6,7 +6,7 @@ Sentry's grouping is the canonical precedent. "A fingerprint is a way to uniquel
 event, and all events have one. Events with the same fingerprint are grouped together into an
 issue" ([Issue Grouping](https://docs.sentry.io/concepts/data-management/event-grouping/)).
 Default grouping hashes normalized stack frames (app frames only, revision hashes stripped),
-falling back to exception type+value, falling back to the *parameterized* message — variable
+falling back to exception type+value, falling back to the _parameterized_ message — variable
 values are normalized out precisely so ten occurrences with different numbers make one issue,
 not ten. Custom [fingerprint rules](https://docs.sentry.io/concepts/data-management/event-grouping/fingerprint-rules/)
 override this: `matcher -> fingerprint` with variables like `{{ default }}` and
@@ -26,7 +26,7 @@ issue comes back in a newer release than the one you resolved it in, its status 
 automatically change to Regressed"
 ([issue states](https://docs.sentry.io/product/issues/states-triage/)). Archived issues
 resurface automatically as Escalating on a significant spike. Release-awareness is what makes
-"reopen" sound there: recurrence *after the fix shipped* is a regression; recurrence before it
+"reopen" sound there: recurrence _after the fix shipped_ is a regression; recurrence before it
 shipped is the same issue still happening.
 
 ### The crash-reporter model: throttle at the client, dedup at the server
@@ -37,7 +37,7 @@ uploads to one upload per hour, and failed uploads are aborted"
 ([Crashpad overview design](https://chromium.googlesource.com/crashpad/crashpad/+/master/doc/overview_design.md)).
 Electron exposes the same knob: `rateLimit` — "If true, limit the number of crashes uploaded to
 1/hour" ([Electron crashReporter](https://www.electronjs.org/docs/latest/api/crash-reporter)).
-The lesson: the emitting client's only job is *bounded emission*; identity and grouping live
+The lesson: the emitting client's only job is _bounded emission_; identity and grouping live
 where the aggregate view is. In cogwork's single-tracker world both jobs land on the filer, so
 it needs both mechanisms explicitly.
 
@@ -50,7 +50,7 @@ DLQ for failed deliveries (`~/sites/audiodog/docs/agents/alarm-to-issue-pipe-spe
 Its guardrails, all in one spec (`~/sites/audiodog/docs/agents/agent-dev-loop-spec.md`):
 
 - **The detector is a state machine.** The rule filters `state.value = ALARM`, so an issue files
-  on the *transition into* alarm, never per datapoint
+  on the _transition into_ alarm, never per datapoint
   (`alarm-to-issue-pipe-spec.md:63`). CloudWatch's alarm hysteresis is the dedup's first line.
 - **Signature = alarm identity** (name/ARN). Triage's dedup phase: "Exact match to an OPEN
   same-origin issue → auto-close the new one as duplicate + append a 'fired again' note to the
@@ -89,13 +89,13 @@ Its guardrails, all in one spec (`~/sites/audiodog/docs/agents/agent-dev-loop-sp
 - **Rate limits, both layers.** A hard cap on filings (audiodog: bounded by alarm count +
   1 req/s; Crashpad/Electron: 1 upload/hour; Sentry: per-issue action interval). The scheduler's
   daily run budget (`packages/engine/src/scheduler.ts:53,118`) already bounds what filed tickets
-  can *cost*, but not tracker noise — and the 100-open-issue observation window
+  can _cost_, but not tracker noise — and the 100-open-issue observation window
   (`packages/engine/src/github/client.ts:589`) makes tracker noise a correctness bug, not just
   clutter: enough machine tickets push real work out of the engine's sight.
 - **Re-file, don't reopen.** The triage agent may never close (`triage-agent/INSTRUCTIONS.md:16`),
   and reopening a human-closed ticket is the same class of authority violation. Sentry can
   auto-regress because it owns its issue lifecycle end to end; cogwork's tracker is shared with
   humans. audiodog's "flag, don't reopen" is the right borrow — a convergence with Sentry's
-  *release-aware* regression logic: recurrence with the fix commit an ancestor of HEAD → new
+  _release-aware_ regression logic: recurrence with the fix commit an ancestor of HEAD → new
   issue titled as a regression, cross-linked to the closed one; recurrence with the fix not yet
   merged → comment on the open/closed original, file nothing.

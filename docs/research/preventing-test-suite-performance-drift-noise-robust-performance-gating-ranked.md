@@ -75,14 +75,14 @@ above 300% (and catches nothing) or fires constantly.
 ### Datadog Test Optimization
 
 - **It does track per-test duration against a baseline, with named statistics.** From the Datadog
-  glossary: *baseline mean* is "the mean duration of the same test in the default branch, calculated
-  over the last week of test runs"; *absolute change* is "the absolute difference between the test
-  duration and the baseline mean"; *relative change* is the relative form; *standard deviation
-  change* is "the number of standard deviation above the baseline mean"
+  glossary: _baseline mean_ is "the mean duration of the same test in the default branch, calculated
+  over the last week of test runs"; _absolute change_ is "the absolute difference between the test
+  duration and the baseline mean"; _relative change_ is the relative form; _standard deviation
+  change_ is "the number of standard deviation above the baseline mean"
   ([Datadog glossary](https://docs.datadoghq.com/glossary/?product=ci-cd)). Duration is a queryable
   facet in the Test Optimization Explorer
   ([explorer](https://docs.datadoghq.com/tests/explorer/)). Its own regression rule is extremely
-  loose: a run is flagged only when duration exceeds **five times** the mean *and* the maximum
+  loose: a run is flagged only when duration exceeds **five times** the mean _and_ the maximum
   recorded on the default branch, with a 500 ms floor.
 - **It cannot gate a PR on duration.** Datadog PR Gates supports exactly six rule types — SAST, SCA,
   code coverage, IaC scanning, secret scanning, and new flaky tests
@@ -124,14 +124,14 @@ above 300% (and catches nothing) or fires constantly.
 ### Ranking for this repo
 
 1. **A committed base-vs-head paired comparison with a confidence interval, run in one job.** This is
-   the only mechanism whose robustness comes from its *statistics* rather than from special hardware,
+   the only mechanism whose robustness comes from its _statistics_ rather than from special hardware,
    and the repo's own vendored dependency already implements it (§5). Both refs are measured on the
    same runner in the same minute, so ambient load is largely common-mode; the decision is made on
    the distribution of paired ratios, not on a single duration.
 2. **`timeout-minutes` on the `test` job.** Crude, free, one line, and immune to nothing — but it
    converts unbounded drift into a hard failure and is what every repo surveyed actually commits.
 3. **`github-action-benchmark` with `customSmallerIsBetter`,** fed from `--reporter=json`, for
-   *trend recording* with `fail-on-alert: false` and a very high `fail-threshold`. Useful as a chart;
+   _trend recording_ with `fail-on-alert: false` and a very high `fail-threshold`. Useful as a chart;
    not a gate at this noise level.
 4. **Datadog Test Optimization** — worth it only if per-test history and flake tracking are wanted
    for their own sake. It cannot gate, and its own mitigation advice points at the rejected setting.

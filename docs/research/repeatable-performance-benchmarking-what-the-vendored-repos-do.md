@@ -16,7 +16,7 @@
   processes, not tinybench samples, are the observations, base/head checked out as git
   worktrees with alternating execution order, and seeded-bootstrap classification
   (`runtimeperf/stats.mts`) with `--fail-on-regression` opt-in.
-- **`typeperf`** (`.repos/effect/packages/effect/typeperf/`): gates *type-level* cost on
+- **`typeperf`** (`.repos/effect/packages/effect/typeperf/`): gates _type-level_ cost on
   committed exact thresholds (`suites/schema/thresholds.json`) — a machine-independent metric,
   which is why it can gate at all.
 - **Perf CI: none for runtime timing.** The only gated perf-adjacent check is bundle size
@@ -76,7 +76,7 @@
   `TRANSFER_BUDGET` with ~30% headroom over a deterministic 9 MB fixture), enforced by a plain
   assertion in the test suite (`apps/server/src/server.test.ts:8182`) and diffed against a
   main-branch baseline artifact into a PR comment (`.github/workflows/ci.yml:86-107`,
-  `thread-transfer-report.yml`). It can gate in CI *because the metric is machine-independent*.
+  `thread-transfer-report.yml`). It can gate in CI _because the metric is machine-independent_.
 - **A replay provider adapter**: `TestProviderAdapter.integration.ts` feeds a scripted
   `ReadonlyArray<FixtureProviderRuntimeEvent>` per turn through a Queue/Stream as if it were a
   live provider — the budget scenario refuses to run without it ("Transfer budget history

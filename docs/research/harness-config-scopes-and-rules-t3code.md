@@ -25,5 +25,5 @@ things it does have are each resolved by hand:
    (`apps/server/src/provider/Layers/ClaudeAdapter.ts:1171-1175`, `:4106`).
 
 **(inference)** Point 3 is the practical lesson for anyone embedding a harness: the merge semantics
-of `mcp_servers` are *load-bearing API surface* for embedders. t3code's injection works precisely
+of `mcp_servers` are _load-bearing API surface_ for embedders. t3code's injection works precisely
 because both harnesses key MCP servers by name and let the top scope introduce a new one.

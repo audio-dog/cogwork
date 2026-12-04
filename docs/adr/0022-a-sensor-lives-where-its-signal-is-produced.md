@@ -21,8 +21,8 @@ Three measured facts shape the mechanism.
 
 **Wall clock here is not a number you can compare.** Repeated identical full runs on one machine
 ranged 14s to 56s purely on ambient load. Any threshold on a raw duration is a coin toss, and
-ADR 0021 already commits us to the opposite: *"a wrong ticket costs more trust than a missed
-one."*
+ADR 0021 already commits us to the opposite: _"a wrong ticket costs more trust than a missed
+one."_
 
 **Nobody gates on it.** Across the four vendored repos, every one that measures timing keeps
 timing out of its CI gates; the two that do gate, gate machine-independent counts. Effect built
@@ -40,9 +40,9 @@ are in `docs/research/performance-feedback-loop-into-tracker.md`.
 ## Decision
 
 **A sensor lives where its signal is produced.** ADR 0021 put the sensor in the engine because
-that is where its signal was — *"cogwork's daemon is already resident on the machine where the
+that is where its signal was — _"cogwork's daemon is already resident on the machine where the
 signals live. A second process would duplicate auth, config, and scheduling the daemon already
-has."* That reasoning is sound and it does not transfer: this signal is produced on a GitHub
+has."_ That reasoning is sound and it does not transfer: this signal is produced on a GitHub
 runner, and GitHub Actions supplies auth (`GITHUB_TOKEN`) and scheduling (`on: schedule`)
 natively, so nothing of cogwork's credential store or scheduler is duplicated. The out-of-band
 filer ADR 0021 rejected is the right shape once the signal is out of band. **The test-suite

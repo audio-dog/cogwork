@@ -15,8 +15,8 @@ position is meaningful; `availableModels` is replaced outright by the top manage
 rules then resolve **by rule kind, not by scope** — "an `allow` rule there doesn't outrank an `ask`
 rule from a project or managed file".
 
-But MCP servers use a *different* scope set (local / project / user, in
-`~/.claude.json` and `.mcp.json`) and a *different* rule
+But MCP servers use a _different_ scope set (local / project / user, in
+`~/.claude.json` and `.mcp.json`) and a _different_ rule
 (<https://code.claude.com/docs/en/mcp>):
 
 > When the same server is defined in more than one place, Claude Code connects to it once, using the

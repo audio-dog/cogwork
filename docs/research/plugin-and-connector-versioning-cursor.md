@@ -3,18 +3,18 @@
 Cursor versions exactly two kinds of thing: **plugin bundles** (optional semver) and **config file schemas**
 (integer discriminators). Nothing else.
 
-| Surface | Version field? | Required? | Enforced/resolved? | Inner versions? |
-|---|---|---|---|---|
-| Plugins `plugin.json` | **Yes, semver** | **Optional** (`name` only required) | **No** — nothing documented consumes it | No |
-| `marketplace.json` | Yes (entry + `metadata.version`) | Optional | Not documented | No |
-| MCP `mcp.json` | **No field documented** | — | Allowlist by command/URL pattern, never version | No |
-| MCP install deeplink | **No** (`name` + base64 `config` only) | — | — | No |
-| Rules `.mdc` | **No** (`description`, `globs`, `alwaysApply`) | — | Relevance truth table | No |
-| Skills `SKILL.md` | **No** (`name`, `description`, `paths`, …) | — | Filesystem/GitHub discovery | No |
-| Subagents | **No** | — | Git only | No |
-| Extensions | Not Cursor's — docs silent on `package.json`/`engines.vscode` | — | Open VSX via `marketplace.cursorapi.com` proxy; no pinning | n/a |
-| Hooks `hooks.json` | **Yes, integer** (`1`) | Default `1` | Config *schema* version | No |
-| CLI `cli-config.json` | **Yes, integer** | **Listed as required** | Config *schema* version | No |
+| Surface               | Version field?                                                | Required?                           | Enforced/resolved?                                         | Inner versions? |
+| --------------------- | ------------------------------------------------------------- | ----------------------------------- | ---------------------------------------------------------- | --------------- |
+| Plugins `plugin.json` | **Yes, semver**                                               | **Optional** (`name` only required) | **No** — nothing documented consumes it                    | No              |
+| `marketplace.json`    | Yes (entry + `metadata.version`)                              | Optional                            | Not documented                                             | No              |
+| MCP `mcp.json`        | **No field documented**                                       | —                                   | Allowlist by command/URL pattern, never version            | No              |
+| MCP install deeplink  | **No** (`name` + base64 `config` only)                        | —                                   | —                                                          | No              |
+| Rules `.mdc`          | **No** (`description`, `globs`, `alwaysApply`)                | —                                   | Relevance truth table                                      | No              |
+| Skills `SKILL.md`     | **No** (`name`, `description`, `paths`, …)                    | —                                   | Filesystem/GitHub discovery                                | No              |
+| Subagents             | **No**                                                        | —                                   | Git only                                                   | No              |
+| Extensions            | Not Cursor's — docs silent on `package.json`/`engines.vscode` | —                                   | Open VSX via `marketplace.cursorapi.com` proxy; no pinning | n/a             |
+| Hooks `hooks.json`    | **Yes, integer** (`1`)                                        | Default `1`                         | Config _schema_ version                                    | No              |
+| CLI `cli-config.json` | **Yes, integer**                                              | **Listed as required**              | Config _schema_ version                                    | No              |
 
 Key details, all from [cursor.com/docs](https://cursor.com/docs):
 
@@ -28,7 +28,7 @@ Key details, all from [cursor.com/docs](https://cursor.com/docs):
   The documented merge algorithm ("manifest values take precedence") never compares versions. The
   submission checklist requires a unique `name` and never mentions `version`.
 - **MCP server updates are version-unaware.** The documented upgrade procedure is remove, `npm cache clean
-  --force`, re-add ([cursor.com/docs/mcp](https://cursor.com/docs/mcp)). Cursor documents MCP *capability*
+  --force`, re-add ([cursor.com/docs/mcp](https://cursor.com/docs/mcp)). Cursor documents MCP _capability_
   support (Tools, Prompts, Resources, Roots, Elicitation, Apps) but no protocol revision string — **silent**
   on `2026-07-28`-style versions.
 - **The VS Code engine is pinned per Cursor release**, deliberately behind upstream: "To ensure stability,

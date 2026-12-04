@@ -68,7 +68,7 @@ features such as rewrites, suppressions, and multi-file matches. Prefer simple c
 `contains` checks when variadic or nested bindings fail"
 (`.repos/biome-effect-linting-rules/docs/rule-guidance.md:22`).
 
-### What Biome *can* enforce natively, and does not today
+### What Biome _can_ enforce natively, and does not today
 
 All verified with `biome explain <rule>` against the local 2.5.11 binary. None of these appear in
 `biome.json`, whose linter block sets only `preset: "recommended"`, one `style` rule and one
@@ -76,10 +76,10 @@ All verified with `biome explain <rule>` against the local 2.5.11 binary. None o
 
 Bounding size and complexity:
 
-| Rule | Group | Default severity | Note |
-| --- | --- | --- | --- |
-| `noExcessiveLinesPerFunction` | `complexity` | `info` | "Restrict the number of lines of code in a function." `maxLines` default 50. Counts the function **body** only. |
-| `noExcessiveCognitiveComplexity` | `complexity` | `info` | Cognitive-complexity score per function, threshold default 15. |
+| Rule                             | Group        | Default severity | Note                                                                                                            |
+| -------------------------------- | ------------ | ---------------- | --------------------------------------------------------------------------------------------------------------- |
+| `noExcessiveLinesPerFunction`    | `complexity` | `info`           | "Restrict the number of lines of code in a function." `maxLines` default 50. Counts the function **body** only. |
+| `noExcessiveCognitiveComplexity` | `complexity` | `info`           | Cognitive-complexity score per function, threshold default 15.                                                  |
 
 There is **no built-in rule bounding whole-file line count**, and no `nursery` rule specific to test
 files.
@@ -87,19 +87,19 @@ files.
 Test hygiene — Biome ships a whole `test` **domain**, and each of these rules "is enabled when one
 of these dependencies are detected: … `vitest@>=1.0.0`", which this repo satisfies in every package:
 
-| Rule | Group | Default severity | Recommended for the domain |
-| --- | --- | --- | --- |
-| `noExcessiveNestedTestSuites` | `complexity` | `info` | no |
-| `noFocusedTests` | `suspicious` | `warn` (unsafe fix) | yes |
-| `noSkippedTests` | `suspicious` | `warn` (unsafe fix) | no |
-| `noDuplicateTestHooks` | `suspicious` | `error` | yes |
-| `noExportsInTest` | `suspicious` | `error` | yes |
-| `noMisplacedAssertion` | `suspicious` | `warn` | no |
-| `noDoneCallback` | `style` | `info` | no |
+| Rule                          | Group        | Default severity    | Recommended for the domain |
+| ----------------------------- | ------------ | ------------------- | -------------------------- |
+| `noExcessiveNestedTestSuites` | `complexity` | `info`              | no                         |
+| `noFocusedTests`              | `suspicious` | `warn` (unsafe fix) | yes                        |
+| `noSkippedTests`              | `suspicious` | `warn` (unsafe fix) | no                         |
+| `noDuplicateTestHooks`        | `suspicious` | `error`             | yes                        |
+| `noExportsInTest`             | `suspicious` | `error`             | yes                        |
+| `noMisplacedAssertion`        | `suspicious` | `warn`              | no                         |
+| `noDoneCallback`              | `style`      | `info`              | no                         |
 
-None of these bound *speed*. `noExcessiveNestedTestSuites` is the closest structural proxy, and
+None of these bound _speed_. `noExcessiveNestedTestSuites` is the closest structural proxy, and
 `noFocusedTests` is the one that protects correctness rather than time. The relevant conclusion for
 the drift question: the 27 committed Grit plugins and their fixture tests
 (`biome.json:32-60`, `configs/lint/tests/rules.test.mjs`) prove custom static rules are cheap
-*here* — but static analysis cannot express the property in question, and Biome's own size rules
+_here_ — but static analysis cannot express the property in question, and Biome's own size rules
 bound functions, not test files or suite duration.

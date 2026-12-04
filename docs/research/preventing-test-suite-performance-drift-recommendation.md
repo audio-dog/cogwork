@@ -50,7 +50,7 @@
 11. **CodSpeed Walltime on Macro Runners.** Measures the right thing, but needs `bench()` wrappers
     around subprocess flows, warns against parallel benchmark processes, and bills metered minutes.
     Revisit only if a small named set of end-to-end flows becomes the thing worth guarding.
-12. **`--shard` via Turborepo passthrough args.** Documented to bust the cache for *every* task
+12. **`--shard` via Turborepo passthrough args.** Documented to bust the cache for _every_ task
     (`turbo build -- --arg=value` misses cache on all tasks). If sharding is ever wanted, it has to
     come with a root `//#test` task, which trades away per-package caching deliberately rather than
     by accident.

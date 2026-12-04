@@ -31,7 +31,7 @@
 11. As an engineer, I want the Plugins surface to show what ships with cogwork but is not
     installed, so that discovery is a list I read, not a storefront I browse.
 12. As an engineer, I want a Plugin whose required Connection is missing to install anyway and
-    read *Connection needed*, so that being offline or abandoning a login never rolls back an
+    read _Connection needed_, so that being offline or abandoning a login never rolls back an
     install.
 
 ### Connections

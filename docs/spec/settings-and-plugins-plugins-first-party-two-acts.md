@@ -3,13 +3,13 @@
 **Every Plugin ships with cogwork.** Nothing is fetched; nothing third-party can be added. The
 **Plugin catalog** is a first-party document on disk listing what ships. The Plugin acts are
 **install** and **uninstall** — the whole lifecycle. The **install record** is the authority for
-*installed*, in the Settings profile, keyed by `pluginId` alone; an install is machine-local, and
+_installed_, in the Settings profile, keyed by `pluginId` alone; an install is machine-local, and
 no design may assume synchronization. Provision is atomic (write elsewhere, swap in), keyed by
 resolved identity, so a half-written bundle is unrepresentable and an update never mutates a key a
 running Run reads.
 
 **There is no Plugin-level on / off** — a deliberate divergence from Codex, whose plugin is an
-application needing a second word for *off*; cogwork follows Cursor's collection-of-files model,
+application needing a second word for _off_; cogwork follows Cursor's collection-of-files model,
 where a file not on disk is already off. One rule covers the product: presence is enablement, in a
 tree and in the provision root alike. **After install a Plugin's MCP server is on** — installing is
 the trust act — and its file kinds are on disk and therefore active. The default follows the
@@ -26,8 +26,8 @@ Plan guarantees it). A contribution an app update drops has its setting deleted,
 uninstall deletes it — no dead rows are retained for a rollback nobody performs. **Partial install
 is per-contribution**: an unparseable manifest installs nothing (the manifest carries the
 identity), while a malformed pointed-at file yields no contribution — it is simply not a member of
-the union, any setting written for it is *dangling*, and Customize shows the row honestly: *this
-Plugin ships this Hook; it failed to load; here is the file*. Uninstall removes the record now; the
+the union, any setting written for it is _dangling_, and Customize shows the row honestly: _this
+Plugin ships this Hook; it failed to load; here is the file_. Uninstall removes the record now; the
 bytes become the reclaimer's — **uninstall does not free disk immediately**.
 
 Surviving trust decisions from #135, independent of where bytes come from: the **Engine ceiling**
@@ -43,5 +43,5 @@ extensions exist in this destination: ADR 0006's data-not-code line governs cogw
 not what an installed Plugin runs in a child process. **A bundle names an env key; the engine
 supplies the value; a bare `${NAME}` with no reference behind it is inadmissible** — a
 shell-sourced secret is unrepresentable rather than forbidden. Uninstall deletes every setting at every principal-owned
-Scope; committed Workspace input values survive as *dangling*. `localName` is a stable contract —
+Scope; committed Workspace input values survive as _dangling_. `localName` is a stable contract —
 a rename is a drop plus an add.

@@ -19,7 +19,7 @@ Every relevant primary source lands on clean context; none recommends sharing:
 
 One caveat the clean-context camp doesn't address: a diff-only reviewer lacks the brief. Claude
 Code's own recommended prompt shape compensates by passing the plan explicitly ("review the rate
-limiter diff against PLAN.md") — clean context does not mean context-free; it means *curated*
+limiter diff against PLAN.md") — clean context does not mean context-free; it means _curated_
 inputs (diff + brief + criteria) rather than inherited history.
 
 ---
@@ -27,7 +27,7 @@ inputs (diff + brief + criteria) rather than inherited history.
 # Question 6 — Risk-based review selection
 
 The precedent from production static-analysis platforms is **always-run but diff-scoped and
-noise-budgeted**, with *which analyzers* selected by what the change touches — not skipping
+noise-budgeted**, with _which analyzers_ selected by what the change touches — not skipping
 review categories on a risk heuristic:
 
 - **Google Tricorder** ([ICSE 2015](https://research.google/pubs/tricorder-building-a-program-analysis-ecosystem/),
@@ -36,7 +36,7 @@ review categories on a risk heuristic:
   effective false positive rate here (< 10%). Additionally, we only display results for most
   analyses on changed lines by default; this keeps analysis results relevant." An "effective
   false positive" is defined from the developer's side: "any report that they did not want to
-  see," even if technically correct. Analyzer *dispatch* is driven by the change: FILES analyzers
+  see," even if technically correct. Analyzer _dispatch_ is driven by the change: FILES analyzers
   fire on the snapshot's file list, DEPS analyzers on the computed set of affected build targets,
   COMPILATION analyzers per compiled unit — selection by change content is built into the
   architecture. The platform has a "contract with analyzer writers about when we may remove"
@@ -51,7 +51,7 @@ review categories on a risk heuristic:
   runs on every PR, but is "Diff-Aware … only analyzes changed files," and ships a dedicated
   false-positive filtering stage that categorically drops FP-prone finding classes (DoS, rate
   limiting, resource exhaustion, "generic input validation without proven impact") — noise
-  management by *finding-class exclusion*, tunable per project.
+  management by _finding-class exclusion_, tunable per project.
 - **Effort scaling by task complexity is vendor-documented for agents generally.**
   [Anthropic's multi-agent post](https://www.anthropic.com/engineering/multi-agent-research-system):
   "Agents struggle to judge appropriate effort for different tasks, so we embedded scaling rules
@@ -66,7 +66,7 @@ review categories on a risk heuristic:
   ([`skills/ponytail-review/SKILL.md`](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md)).
 
 **Where the evidence is thin:** I found no vendor agent guide, Google/Meta publication, or SAST
-doc that recommends *skipping* the security pass when a diff doesn't touch trust boundaries. The
+doc that recommends _skipping_ the security pass when a diff doesn't touch trust boundaries. The
 documented practice everywhere is: run on every change, but scope the work to the diff, dispatch
 analyzers by what the change contains (language/targets), and spend the real engineering effort
 on false-positive budgets. A risk classifier that selects reviewers would be a composition of
@@ -86,7 +86,7 @@ the evidence onto the four options:
 **(a) Keep all focused reviewers, one bounded fix round.** The bounded round is the
 best-supported single change in this list — every documented evaluator loop has a cap and/or a
 "do not go for perfection" bar (Question 4), and the deterministic gate is the only re-check the
-evidence requires after fixes. But keeping *all* reviewers keeps the duplication (simplifier and
+evidence requires after fixes. But keeping _all_ reviewers keeps the duplication (simplifier and
 complexity-skeptic share a charter; rule-reviewer overlaps the two-axis standards review) and
 keeps paying ~N× tokens for findings whose precision falls as their count rises (CriticGPT's
 comprehensiveness/nitpick curve). Capping rounds fixes the wall-time multiplier, not the fan-out
@@ -95,11 +95,11 @@ multiplier.
 **(b) Consolidate to two reviewers.** Directly supported by Anthropic's production judge result
 (one call, five rubric criteria, "most consistent and aligned with human judgements") and OpenAI's
 "maximize a single agent's capabilities first," while still honoring the one decomposition the
-literature insists on: criteria must be *named and distinct* in the prompt (G-Eval, BSM), and if
+literature insists on: criteria must be _named and distinct_ in the prompt (G-Eval, BSM), and if
 multiple agents run, their personas must differ (ChatEval). A natural two-way split the sources
 suggest: one mechanical/rules reviewer (classification-shaped, cheap-model eligible per the
 cascade guidance) and one judgment reviewer (spec fit + security + design, strong model, clean
-context with diff + brief). Risk: BSM's +26% agreement came from *more* decomposition, not less —
+context with diff + brief). Risk: BSM's +26% agreement came from _more_ decomposition, not less —
 consolidation trades some per-criterion focus for consistency and cost; no source measures the
 exact midpoint.
 
@@ -108,8 +108,8 @@ dispatching by change content (Tricorder's FILES/DEPS/COMPILATION model; cogwork
 "composition review only when the diff touches `.tsx`" rule is already this) is solidly
 precedented. Skipping the security pass entirely on low-risk diffs is not: the SAST precedent
 runs security on every change and manages cost by scoping and FP budgets instead. A cheap
-classifier that *scales* review effort (Anthropic's embedded scaling rules) is the defensible
-version; a classifier that *zeroes* a concern is the undocumented one — and the classifier itself
+classifier that _scales_ review effort (Anthropic's embedded scaling rules) is the defensible
+version; a classifier that _zeroes_ a concern is the undocumented one — and the classifier itself
 becomes a new failure surface **(inference)**.
 
 **(d) Merge simplifier + complexity-skeptic into one report-only minimalist reviewer.** The
@@ -119,7 +119,7 @@ apply the fixes"), with an early exit ("Lean already. Ship.") and a single net-l
 also honors the counter-evidence: report-only avoids an editing pass whose upstream (generation
 under a minimalist ruleset) is where ponytail's measured wins actually come from, and merging
 kills the one clear charter overlap. The evidence adds two riders: move the minimalist ruleset
-*into the implementer's upfront instructions* (ponytail's benchmark, Huang et al.'s
+_into the implementer's upfront instructions_ (ponytail's benchmark, Huang et al.'s
 fold-feedback-upfront result) so the reviewer catches residue rather than doing the work, and
 keep the trust-boundary/minimum-test exemptions in both places, since judgment-free minimization
 measurably cuts guards.

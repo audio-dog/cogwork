@@ -16,7 +16,7 @@ ADR 0010 adds the Codex CLI runner and changes the provider-only boundary above.
 
 ## Amendment: Rules are a fourth instruction layer, beneath Operating Instructions
 
-The contribution-kinds resolution adds **Rules** — advisory guidance contributed at any scope, authored as markdown with frontmatter. The ambient-instructions-are-`AGENTS.md`-only rule above is narrowed accordingly: `AGENTS.md` remains the only *ambient discovery*, and Rules are a fourth, *declared* layer.
+The contribution-kinds resolution adds **Rules** — advisory guidance contributed at any scope, authored as markdown with frontmatter. The ambient-instructions-are-`AGENTS.md`-only rule above is narrowed accordingly: `AGENTS.md` remains the only _ambient discovery_, and Rules are a fourth, _declared_ layer.
 
 Precedence, general to specific: global Rules → repo `AGENTS.md` → repo Rules → private-overlay Rules → **Operating Instructions, last and highest**. Rules are advisory and can never satisfy a required need — ADR 0010's guarantee that a mandatory AFK operation never depends on ambient installation or discovery holds unchanged.
 
@@ -30,7 +30,7 @@ The inversion is right, because the two systems drive different things: TanStack
 
 ## Correction: the Engine does not police what a Rule says
 
-The amendment above also claimed a Rule can never "weaken Operating Instructions". That half is struck by ADR [0018](../../../../docs/adr/0018-contribution-files-live-in-three-authoring-trees.md). The Engine collects Rules and does not read them: it decides on / off, whether the globs match, and where in the ladder they sit. Whether a model then follows a Rule over an Operating Instruction is the author's business, and no Engine gate can enforce otherwise. "Can never satisfy a required need" survives, because that one *is* an Engine gate.
+The amendment above also claimed a Rule can never "weaken Operating Instructions". That half is struck by ADR [0018](../../../../docs/adr/0018-contribution-files-live-in-three-authoring-trees.md). The Engine collects Rules and does not read them: it decides on / off, whether the globs match, and where in the ladder they sit. Whether a model then follows a Rule over an Operating Instruction is the author's business, and no Engine gate can enforce otherwise. "Can never satisfy a required need" survives, because that one _is_ an Engine gate.
 
 The same ADR narrows this ADR's ambient-instruction rule in the other direction. `AGENTS.md` is no longer the only thing read from a repository: `<repo>/.agents/` is the Workspace input's **Authoring tree**, scanned on registration, and `register` is the trust act that admits it.
 

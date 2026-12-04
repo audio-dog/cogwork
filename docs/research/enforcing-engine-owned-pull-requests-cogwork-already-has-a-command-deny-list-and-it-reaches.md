@@ -21,7 +21,7 @@ function mapPolicyToCodexFlags(policy) {
 
 `policy.commands.deny` is never read.
 
-**Claude Code.** The adapter forwards a deny pattern only when the pattern is *exactly* a built-in tool
+**Claude Code.** The adapter forwards a deny pattern only when the pattern is _exactly_ a built-in tool
 name (`@tanstack/ai-claude-code/dist/esm/adapters/policy-map.js`):
 
 ```js
@@ -34,7 +34,7 @@ for (const pattern of policy.commands?.deny ?? [])
 This is what `policyFidelity: "profile-only"` means in practice (`packages/engine/src/harness.ts:108`,
 declared at `packages/codex-cli/src/harness.ts:324` and `packages/claude-code/src/harness.ts:425`). The
 `SandboxPolicy` handed to `defineSandbox` (`packages/engine/src/external-harness-runtime.ts:598`) governs
-the sandbox's *own* `process.exec` calls. The Harness CLI is one child process; every command it runs
+the sandbox's _own_ `process.exec` calls. The Harness CLI is one child process; every command it runs
 internally is invisible to that policy. Only the owned provider runner enforces the deny list, through
 `decideTool` / `gateDecision` (`packages/engine/src/tools/policy.ts:67-79`,
 `packages/engine/src/provider-runner.ts:219`).

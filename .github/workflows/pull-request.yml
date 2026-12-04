@@ -2,10 +2,10 @@ name: Pull Request Checks
 
 on:
   pull_request:
-    branches: ['main']
+    branches: ["main"]
     types: [opened, synchronize]
   merge_group:
-    branches: ['main']
+    branches: ["main"]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}

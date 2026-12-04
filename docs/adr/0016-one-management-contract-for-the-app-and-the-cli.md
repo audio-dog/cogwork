@@ -5,7 +5,7 @@
 
 ## Context
 
-ADR [0015](./0015-one-control-store-with-engine-owned-migrations.md) put every durable thing Cogwork has been told on this machine in one Control store the engine owns, and deliberately stopped short of the verbs: install, uninstall and update are the port's transaction boundaries, and *everything else a person can do is one row* whose verbs "live in the service above". This is that service.
+ADR [0015](./0015-one-control-store-with-engine-owned-migrations.md) put every durable thing Cogwork has been told on this machine in one Control store the engine owns, and deliberately stopped short of the verbs: install, uninstall and update are the port's transaction boundaries, and _everything else a person can do is one row_ whose verbs "live in the service above". This is that service.
 
 Three other decisions handed work here by name. [#130](https://github.com/taylorfsteele/cogwork/issues/130) left the queued-Run question open — "whether one is introduced, and what an edit does to the surfaces, is #133's". [#135](https://github.com/taylorfsteele/cogwork/issues/135) left "how an update path expresses an attributable accept". ADR 0015 left snapshot restore as "a command a person invokes, which puts its surface with #133".
 
@@ -15,26 +15,26 @@ Meanwhile the shipped surface has no contract at all. Three authorities claim th
 
 ### Nine acts, five subjects, and the list is closed
 
-| Subject | Acts |
-|---|---|
-| A Plugin, keyed by `pluginId` | install · uninstall |
-| `(contribution identity, Scope)` | set or clear a contribution's on / off |
-| `(Operation setting, level, Scope)` | set or clear an Operation setting |
-| A workspace | register · deregister · re-bind the checkout path |
-| The daemon's runtime limits | set a limit |
-| The Control store | restore the pre-migration copy |
+| Subject                             | Acts                                              |
+| ----------------------------------- | ------------------------------------------------- |
+| A Plugin, keyed by `pluginId`       | install · uninstall                               |
+| `(contribution identity, Scope)`    | set or clear a contribution's on / off            |
+| `(Operation setting, level, Scope)` | set or clear an Operation setting                 |
+| A workspace                         | register · deregister · re-bind the checkout path |
+| The daemon's runtime limits         | set a limit                                       |
+| The Control store                   | restore the pre-migration copy                    |
 
-Three things are deliberately absent. **`pin`** has a verb and a field and no semantics — [#203](https://github.com/taylorfsteele/cogwork/issues/203) owns it, and giving it a command here would design a surface for a concept nobody has defined. **Connection** is marked provisional in the glossary with an *Avoid* line naming scoping, binding, granting and resolving; this contract specifies no Connection act. **Minting a Scope identity** is not an act: `PrincipalId` is a constant, `HostId` is minted at the store's first open, `WorkspaceId` is minted by register, and the overlay key is a pair of two identities that already exist. Four candidate commands, zero survivors.
+Three things are deliberately absent. **`pin`** has a verb and a field and no semantics — [#203](https://github.com/taylorfsteele/cogwork/issues/203) owns it, and giving it a command here would design a surface for a concept nobody has defined. **Connection** is marked provisional in the glossary with an _Avoid_ line naming scoping, binding, granting and resolving; this contract specifies no Connection act. **Minting a Scope identity** is not an act: `PrincipalId` is a constant, `HostId` is minted at the store's first open, `WorkspaceId` is minted by register, and the overlay key is a pair of two identities that already exist. Four candidate commands, zero survivors.
 
-`CancelRun`, `Reclassify` and `SetScheduling` are neighbours in the same RPC group, not members of this contract. All three change what the daemon is *doing now* rather than what it is *configured to be*, and none survives a restart by design. `DaemonCommands` is a CQS split — a guard boundary for authorization — not a subject boundary.
+`CancelRun`, `Reclassify` and `SetScheduling` are neighbours in the same RPC group, not members of this contract. All three change what the daemon is _doing now_ rather than what it is _configured to be_, and none survives a restart by design. `DaemonCommands` is a CQS split — a guard boundary for authorization — not a subject boundary.
 
 ### The settings picture is one whole value, carried on two members
 
-Everything the Control store owns rides one new `DaemonEvent` member — `ControlStoreChanged`, named by the domain-modeling act of 2026-08-26 (the family is `<Noun>Changed` carrying the new whole value, and the glossary noun for what it carries is **Control store**; `SettingsChanged` and `ConfigChanged` are both refuted by that entry's own *Avoid* line) — published whole: the install records, their loaded contributions and load failures, and every settings row at both Principal-owned Scopes. The committed Workspace input's decoded offers and its diagnostics ride `WorkspaceState.Registered`, because they are the repository's and are recomputed on the reconcile tick.
+Everything the Control store owns rides one new `DaemonEvent` member — `ControlStoreChanged`, named by the domain-modeling act of 2026-08-26 (the family is `<Noun>Changed` carrying the new whole value, and the glossary noun for what it carries is **Control store**; `SettingsChanged` and `ConfigChanged` are both refuted by that entry's own _Avoid_ line) — published whole: the install records, their loaded contributions and load failures, and every settings row at both Principal-owned Scopes. The committed Workspace input's decoded offers and its diagnostics ride `WorkspaceState.Registered`, because they are the repository's and are recomputed on the reconcile tick.
 
 The carrier split follows the authority split. ADR 0015 inherited the storage research's rule that a committed file is canonical and SQLite "may cache an index or never a competing value"; putting the file's values on the store's member would manufacture exactly the competing copy that rule forbids.
 
-*Rejected:* engine-computed effective values per workspace, and a per-workspace query opened per surface. Both make the daemon own a display concern, and the second multiplies subscriptions the self-seeding stream already covers.
+_Rejected:_ engine-computed effective values per workspace, and a per-workspace query opened per surface. Both make the daemon own a display concern, and the second multiplies subscriptions the self-seeding stream already covers.
 
 ### Rows, not effective values
 
@@ -48,7 +48,7 @@ One axis decides every validation question. A command **refuses** when the fault
 
 The Scope case never reaches validation: ADR 0013's empty cells are made unrepresentable in the payload schema, so a Hook cannot be enabled at the Workspace input because there is no way to say it.
 
-*Rejected:* refuse everything, which makes the daemon stat the filesystem inside a write transaction; and accept everything, which turns a typo into a diagnostic the person has to go and find.
+_Rejected:_ refuse everything, which makes the daemon stat the filesystem inside a write transaction; and accept everything, which turns a typo into a diagnostic the person has to go and find.
 
 ### Deregister cascades all three, and re-bind never touches identity
 
@@ -56,19 +56,19 @@ Deregister deletes the workspace record, its Runtime host binding, and every Pri
 
 Re-bind writes the checkout-path record alone. Identity survives a move, which is why ADR 0013 keeps checkout path as a re-binding hint rather than as identity.
 
-*Rejected:* a soft-delete tombstone (nothing reads it — an install is machine-local and a re-register is cheap), and deregister-as-two-acts (leaves a workspace no Run can use between them).
+_Rejected:_ a soft-delete tombstone (nothing reads it — an install is machine-local and a re-register is cheap), and deregister-as-two-acts (leaves a workspace no Run can use between them).
 
 ### There is no queued Run
 
 Nothing is admitted or resolved and left waiting. "Queued" stays the Feed's word for an `Eligible` item the scheduler has not picked. A settings edit therefore needs no invalidation, because nothing was resolved to invalidate: the next tick simply resolves differently.
 
-This is a decision that *prevents* machinery. A durable queue is the substrate of steer/queue, which `docs/agents/product.md` places after mission control and the owned runtime.
+This is a decision that _prevents_ machinery. A durable queue is the substrate of steer/queue, which `docs/agents/product.md` places after mission control and the owned runtime.
 
-*Rejected:* a queued Run an edit invalidates (needs a rule for what the person sees when their own edit un-queues work), and a queued Run frozen at admission (extends #130's immutability a step earlier for a state nobody asked for).
+_Rejected:_ a queued Run an edit invalidates (needs a rule for what the person sees when their own edit un-queues work), and a queued Run frozen at admission (extends #130's immutability a step earlier for a state nobody asked for).
 
 ### The daemon's runtime limits are not on the Scope axis
 
-A Scope exists to answer *which of several rival values wins*. A daily budget has one value on one machine and no rival, so putting it at a Scope enrols it in a resolution with one candidate — a ladder, a resolver arm and a surface section serving a set of one. The per-workspace form is a different **key**, not a competing Scope.
+A Scope exists to answer _which of several rival values wins_. A daily budget has one value on one machine and no rival, so putting it at a Scope enrols it in a resolution with one candidate — a ladder, a resolver arm and a surface section serving a set of one. The per-workspace form is a different **key**, not a competing Scope.
 
 So: **no ADR 0013 amendment.** These are one durable row per limit, one authority, and ADR 0015 gains the record kind — see its amendment.
 
@@ -76,15 +76,15 @@ So: **no ADR 0013 amendment.** These are one durable row per limit, one authorit
 
 - The `DaemonCommands` group grows from four RPCs to seventeen. Its CQS split, and ADR [0005](./0005-trust-boundary-is-authentication-not-payload-redaction.md)'s amendment scoping future guarding to commands-versus-queries, absorb that without change.
 - Every act has a CLI form. Choosing a database over a file is what creates that obligation: Codex ships no `config` subcommand because a person edits `~/.codex/config.toml` by hand, and nobody hand-edits a SQLite store. The CLI groups by subject, not by client surface.
-- **Plugins** and **Customize** own their write split as a *client-surface* rule. The daemon sees one `Principal` and cannot tell which panel called; what enforces the split is that membership and settings are different commands, so a surface calling only settings commands has no branch that could change membership.
-- Last write wins between the app and the CLI, deliberately. Every command returns the new picture and publishes the same value, so a stale panel is corrected within one event. The stated harm in the storage research was *silently* overwriting a newer value; the publication removes the silence, and there is no colleague to surprise — cogwork runs single-user and local.
+- **Plugins** and **Customize** own their write split as a _client-surface_ rule. The daemon sees one `Principal` and cannot tell which panel called; what enforces the split is that membership and settings are different commands, so a surface calling only settings commands has no branch that could change membership.
+- Last write wins between the app and the CLI, deliberately. Every command returns the new picture and publishes the same value, so a stale panel is corrected within one event. The stated harm in the storage research was _silently_ overwriting a newer value; the publication removes the silence, and there is no colleague to surprise — cogwork runs single-user and local.
 - `SchedulerStats.perWorkspace` must carry each workspace's **effective** limit beside its in-flight count. Until [#127](https://github.com/taylorfsteele/cogwork/issues/127) retires `WorkspaceConfig.concurrency`, the file wins, and the row's honesty depends on that read model rather than on the cutover.
-- The surface that owns workspace registration, the daemon limits and restore is named **Workspaces** (domain-modeling act, 2026-08-26; this line originally recorded only the boundary — neither Plugins nor Customize, and `Settings` sits on Customize's *Avoid* line). Named for its dominant subject; the limits and restore belong beside registration because none of the five acts touches a Scope-held setting. **Engine** was the runner-up — the desktop's placeholder label for the limits section — rejected because it names the machinery being managed, not a pane, and collides with the engine context and the desktop's *Engine supervisor* / *Engine toggle*.
+- The surface that owns workspace registration, the daemon limits and restore is named **Workspaces** (domain-modeling act, 2026-08-26; this line originally recorded only the boundary — neither Plugins nor Customize, and `Settings` sits on Customize's _Avoid_ line). Named for its dominant subject; the limits and restore belong beside registration because none of the five acts touches a Scope-held setting. **Engine** was the runner-up — the desktop's placeholder label for the limits section — rejected because it names the machinery being managed, not a pane, and collides with the engine context and the desktop's _Engine supervisor_ / _Engine toggle_.
 
 ## Amendment (2026-08-25) — Connection acts exist, so the count is three survivors, not zero
 
 This ADR listed four candidate commands and kept none, and its reason for dropping **Connection** was
-that the term was provisional with an *Avoid* line naming scoping, binding, granting and resolving.
+that the term was provisional with an _Avoid_ line naming scoping, binding, granting and resolving.
 
 ADR [0017](./0017-connections-are-engine-owned-and-pair-with-one-plugin.md) settles the term the same
 day. A Connection is now engine-owned, keyed by system and account, with a record in the Control store
@@ -94,7 +94,7 @@ survivors" tally reads only against the state of the glossary at the time.
 
 Nothing else here changes. Minting a Scope identity is still not an act, and the CLI-and-app
 parity rule this ADR fixes applies to the three Connection commands unchanged —
-including that **remove** carries the *dangling* warning naming the affected workspaces, because a
+including that **remove** carries the _dangling_ warning naming the affected workspaces, because a
 warning a person cannot see is not parity.
 
 ## Amendment (2026-08-26) — `pin`'s absence is permanent, not pending
@@ -112,7 +112,6 @@ a control for declining updates to a separately-installed bundle has nothing to 
 
 The act list is unchanged — the absence was already correct, and it stops being provisional. The
 "four candidates, zero survivors" tally is unaffected: `pin` was never a survivor.
-
 
 ## Amendment (2026-08-26) — the four update acts are struck, leaving install and uninstall
 

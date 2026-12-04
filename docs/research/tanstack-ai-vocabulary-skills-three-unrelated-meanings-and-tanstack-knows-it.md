@@ -8,12 +8,12 @@ each cross-linking to disclaim the others.
 Four builders from `@tanstack/ai-sandbox`
 ([sandbox/provisioning](https://tanstack.com/ai/latest/docs/sandbox/provisioning)):
 
-| Builder | What it provisions (docs' own table) |
-| --- | --- |
-| `agentSkill(name)` | "A named public skill (portable placeholder; Claude Code warns and skips it, so use `gitSkill` instead)." |
-| `gitSkill({ repo, secret?, into? })` | "A skill repo cloned into the workspace, with optional auth and clone path." |
-| `mcpSkill(name, config)` | "A third-party MCP server, with URL and headers." |
-| `fileSkill({ path, content })` | "An arbitrary file written into the workspace." |
+| Builder                              | What it provisions (docs' own table)                                                                      |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `agentSkill(name)`                   | "A named public skill (portable placeholder; Claude Code warns and skips it, so use `gitSkill` instead)." |
+| `gitSkill({ repo, secret?, into? })` | "A skill repo cloned into the workspace, with optional auth and clone path."                              |
+| `mcpSkill(name, config)`             | "A third-party MCP server, with URL and headers."                                                         |
+| `fileSkill({ path, content })`       | "An arbitrary file written into the workspace."                                                           |
 
 Union type `WorkspaceSkill` with `kind: 'file' | 'agent-skill' | 'mcp' | 'git'`
 (`@tanstack/ai-sandbox@0.3.4` `dist/esm/workspace.d.ts`).
@@ -26,7 +26,7 @@ natively** via `newSession`'s `mcpServers` … No config file — that's the ACP
 file-based harnesses"
 ([adapters/acp-compatible](https://tanstack.com/ai/latest/docs/adapters/acp-compatible)). Header
 values may be `SecretRef`s or `bearer(ref)`, resolved at projection time. Crucially, `mcpSkill` is
-*not* the same mechanism as `chat({ mcp: { clients } })` (§10) — the docs draw the line explicitly:
+_not_ the same mechanism as `chat({ mcp: { clients } })` (§10) — the docs draw the line explicitly:
 "These MCP servers are third-party services you point the agent at. Bridging your **own app's host
 tools** into the agent … is a different mechanism."
 
@@ -66,6 +66,6 @@ Installed with `npx @tanstack/intent@latest install`, which writes an `intent-sk
 `node_modules/<package>/skills/<skill-name>/SKILL.md` and "route to each other." Shipped skills:
 `ai-core`, `ai-persistence`, `tanstack-ai-memory`, `ai-mcp`, `ai-sandbox`, `ai-code-mode`.
 
-### 3d. What "skill" is *not* any more
+### 3d. What "skill" is _not_ any more
 
 Code Mode's runtime code library used to be called skills and was renamed. See §12.

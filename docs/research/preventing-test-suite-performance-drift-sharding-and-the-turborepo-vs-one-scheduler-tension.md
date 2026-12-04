@@ -51,7 +51,7 @@ Four options, each documented, with what each actually costs:
    --filter="!@turbo/repository" --color --env-mode=strict`
    (`vercel/turborepo`, `.github/workflows/test-js-packages.yml`). It preserves caching and shrinks
    the fleet — but it still spawns one Vitest per selected package. **Pair it with
-   `--concurrency=1` or `--concurrency=2`** to stop the oversubscription: serialising the *pools*
+   `--concurrency=1` or `--concurrency=2`** to stop the oversubscription: serialising the _pools_
    while each pool keeps its own internal parallelism is the cheapest structural fix available, and
    it requires no config change to Vitest at all.
 2. **Sharding through Turborepo passthrough args — documented, and it destroys caching.** Turborepo's
@@ -74,9 +74,9 @@ Four options, each documented, with what each actually costs:
    only against changed files. If no value is provided, it will run tests against uncommitted
    changes"; `--project <name>` selects projects by name, repeatable, and supports wildcards
    (`--project=packages*`) and negation (`--project=!pattern`). Under a root `projects` config this
-   gives one scheduler *and* change-based narrowing — but the narrowing is Vitest's module-graph
-   reachability, not Turborepo's content-hash caching, so unchanged work is *re-run-but-narrowed*
-   rather than *skipped-because-cached*.
+   gives one scheduler _and_ change-based narrowing — but the narrowing is Vitest's module-graph
+   reachability, not Turborepo's content-hash caching, so unchanged work is _re-run-but-narrowed_
+   rather than _skipped-because-cached_.
 
 Plainly: **there is no documented mechanism that keeps Turborepo's per-package content-hash caching
 and gives Vitest a single scheduler at the same time.** The two designs disagree about what the unit

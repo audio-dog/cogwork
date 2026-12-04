@@ -61,5 +61,5 @@ run. One user-visible turn, two run lifecycles." And: "No database is required."
 maxLength?, style?, modelOptions? })` returns a `SummarizationResult`; the adapter is a distinct
 one (`openaiSummarize`), the hook is `useSummarize()`, types are `SummarizationOptions` /
 `SummarizationResult` ([api/ai](https://tanstack.com/ai/latest/docs/api/ai)). Nothing in the docs
-wires it into the agent loop as context compaction. Conversation memory is a *different* thing
+wires it into the agent loop as context compaction. Conversation memory is a _different_ thing
 again: `@tanstack/ai-memory` and `memoryMiddleware` with "the recall/save adapter contract."

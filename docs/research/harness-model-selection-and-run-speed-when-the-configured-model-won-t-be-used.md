@@ -17,11 +17,11 @@ the run — the fallback is silent apart from "unexpected model behavior".
 **No.** Each harness expresses model tiers in its own vocabulary, and none of them accepts
 another's:
 
-| Intent | Claude Code | Codex CLI | Cursor |
-| --- | --- | --- | --- |
-| Small / cheap | `model: haiku` (alias) | `model = "gpt-6-luna"` (exact slug; docs recommend Luna for "fast, narrowly scoped agents") | `model: composer-2.5` or another cheap exact ID |
-| Default / same as parent | `model: inherit`, or omit the field | Omit `model` ("the subagent inherits the parent agent's model and reasoning effort") | `model: inherit`, or omit the field (default is `inherit`) |
-| Deep reasoning | `model: opus` / `model: fable`, plus per-agent `effort: high…max` frontmatter | `model = "gpt-6-sol"` or `"gpt-6-astra"` with `model_reasoning_effort = "high"`/`"xhigh"`/`"max"` | `model: claude-opus-5[effort=high]`-style bracket params |
+| Intent                   | Claude Code                                                                   | Codex CLI                                                                                         | Cursor                                                     |
+| ------------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Small / cheap            | `model: haiku` (alias)                                                        | `model = "gpt-6-luna"` (exact slug; docs recommend Luna for "fast, narrowly scoped agents")       | `model: composer-2.5` or another cheap exact ID            |
+| Default / same as parent | `model: inherit`, or omit the field                                           | Omit `model` ("the subagent inherits the parent agent's model and reasoning effort")              | `model: inherit`, or omit the field (default is `inherit`) |
+| Deep reasoning           | `model: opus` / `model: fable`, plus per-agent `effort: high…max` frontmatter | `model = "gpt-6-sol"` or `"gpt-6-astra"` with `model_reasoning_effort = "high"`/`"xhigh"`/`"max"` | `model: claude-opus-5[effort=high]`-style bracket params   |
 
 Sources: [Claude Code frontmatter](https://code.claude.com/docs/en/sub-agents#supported-frontmatter-fields),
 [Codex Subagents](https://developers.openai.com/codex/multi-agent),

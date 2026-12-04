@@ -30,7 +30,7 @@ Both mechanisms are used, and the choice is deliberate and stated.
 
 The parenthetical is the reasoning: the smell baseline lives in the parent's `SKILL.md`, which the
 subagent will not load, so it must travel in the prompt. By contrast the standards-source files are
-handed over as *a list of paths*, because the subagent can open those itself.
+handed over as _a list of paths_, because the subagent can open those itself.
 
 **Name what to read, when it is on disk.** `DESIGN-IT-TWICE.md`:
 

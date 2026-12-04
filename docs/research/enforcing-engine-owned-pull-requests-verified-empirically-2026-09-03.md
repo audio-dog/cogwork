@@ -8,12 +8,12 @@ clean after the Codex test.
 
 This was the load-bearing unknown in the earlier draft. It is settled: **yes.**
 
-| Test | Result |
-|---|---|
-| Control — no hooks, `--setting-sources ""` | Bash ran, no denials |
-| `hooks` inside inline `--settings`, `--setting-sources ""`, `--permission-mode bypassPermissions` | Hook fired, tool denied |
-| Same, Bash call made **inside a spawned subagent** | Hook fired, subagent blocked |
-| Helpful agent told to open a PR, realistic deny matcher | 22 commands attempted, 6 denied — every PR route blocked |
+| Test                                                                                              | Result                                                   |
+| ------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Control — no hooks, `--setting-sources ""`                                                        | Bash ran, no denials                                     |
+| `hooks` inside inline `--settings`, `--setting-sources ""`, `--permission-mode bypassPermissions` | Hook fired, tool denied                                  |
+| Same, Bash call made **inside a spawned subagent**                                                | Hook fired, subagent blocked                             |
+| Helpful agent told to open a PR, realistic deny matcher                                           | 22 commands attempted, 6 denied — every PR route blocked |
 
 cogwork already passes inline `--settings` (`packages/claude-code/src/harness.ts:366-377`), so the seam
 exists. No `settingSources` change is needed, and no managed-settings file.
@@ -55,14 +55,20 @@ Harness that opened PR #467.
 Codex's `PreToolUse` contract is byte-identical to Claude Code's:
 
 ```json
-{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"..."}}
+{
+  "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
+    "permissionDecision": "deny",
+    "permissionDecisionReason": "..."
+  }
+}
 ```
 
-| Test | Result |
-|---|---|
+| Test                                                                | Result                                                   |
+| ------------------------------------------------------------------- | -------------------------------------------------------- |
 | New `PreToolUse` hook in `.codex/hooks.json`, trusted repo, no flag | **Silently skipped.** Command ran. No warning, no error. |
-| Same hook + `--dangerously-bypass-hook-trust` | Fired and denied |
-| Same, command delegated to a Codex **subagent** | Fired and denied inside the subagent |
+| Same hook + `--dangerously-bypass-hook-trust`                       | Fired and denied                                         |
+| Same, command delegated to a Codex **subagent**                     | Fired and denied inside the subagent                     |
 
 **There are two trust gates, not one.**
 
@@ -79,7 +85,7 @@ flag, and nothing in the output distinguished the two runs except the absence of
 trusted the new text.
 
 `--dangerously-bypass-hook-trust` is not a usable signal either: its warning fires even when no hooks
-exist anywhere, and it bypasses *hook* trust only — not *project* trust.
+exist anywhere, and it bypasses _hook_ trust only — not _project_ trust.
 
 Blast radius is at least bounded: **trust is keyed per hook entry, not per file.** Adding a `PreToolUse`
 handler left the existing formatter's `post_tool_use:0:0` trust untouched, and it survived the revert.
@@ -94,7 +100,7 @@ subagent: [agent_id, agent_type, cwd, hook_event_name, ...]
 ```
 
 So a hook can deny PR creation from delegates while leaving the parent's path alone. That matters for
-coherence: the Operating Instructions tell the *parent* to open a PR, so a blanket deny puts the agent in
+coherence: the Operating Instructions tell the _parent_ to open a PR, so a blanket deny puts the agent in
 conflict with its own brief, while a delegate-only deny does not.
 
 Two further observations:
@@ -113,7 +119,7 @@ Two further observations:
 - `GH_TOKEN` takes precedence: setting it demoted the keyring account to `Active account: false`.
 - `GH_CONFIG_DIR` pointed at an empty directory severs auth completely — "You are not logged into any
   GitHub hosts." So a per-Run config dir removes the fallback, and an agent that unsets `GH_TOKEN`
-  degrades to *no* access rather than to the human's credential. That is the right failure direction.
+  degrades to _no_ access rather than to the human's credential. That is the right failure direction.
 - Residual gap: with `HOME` inherited and the whole filesystem readable under `workspace-write`, an agent
   could point `GH_CONFIG_DIR` back at `~/.config/gh`. A wall for a helpful agent, not a determined one.
 
@@ -123,11 +129,11 @@ Installation access tokens "expire one hour from the time you create them"
 ([create an installation access token](https://docs.github.com/en/rest/apps/apps#create-an-installation-access-token-for-an-app)).
 Implement Runs routinely exceed that. From `~/.cogwork/control.db`:
 
-| Measure | Value |
-|---|---|
-| Incident Run `run-cfed8706…` | 92.6 min |
-| Succeeded implement Runs (n=40) | 47.4 min mean, 106.3 min max |
-| Implement stage budget (`provider-runner.ts:79`) | 2 hours |
+| Measure                                          | Value                        |
+| ------------------------------------------------ | ---------------------------- |
+| Incident Run `run-cfed8706…`                     | 92.6 min                     |
+| Succeeded implement Runs (n=40)                  | 47.4 min mean, 106.3 min max |
+| Implement stage budget (`provider-runner.ts:79`) | 2 hours                      |
 
 A statically injected `GH_TOKEN` therefore dies mid-Run on a large share of real Runs, and `git push`
 starts failing around the one-hour mark. It would present as flaky auth, not as a design flaw.

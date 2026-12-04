@@ -40,7 +40,7 @@ the field is non-optional in both the current and prior revisions:
 
 ```ts
 export interface Implementation extends BaseMetadata, Icons {
-  version: string;          // no `?` — required
+  version: string; // no `?` — required
   description?: string;
   websiteUrl?: string;
 }
@@ -102,7 +102,7 @@ an optional `statusMessage` — a soft-delete, the closest thing to a yank. Regi
 
 **`isLatest` is registry-computed, not publisher-set**, and the ordering rules have documented traps: a
 non-semver version published after semver ones is still marked latest, and a prerelease published after
-its regular release will *not* be.
+its regular release will _not_ be.
 
 **Package versions are separate and verified.** `Package.version` must be exact; the schema hard-bans one
 literal via `"not": {"const": "latest"}`. The registry validates the package version exists upstream at

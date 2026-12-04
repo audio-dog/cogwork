@@ -25,7 +25,7 @@ idioms and patterns employed by most modern frameworks", and Octane-derived heur
 performance degradations in modern frameworks such as Ember"
 (<https://v8.dev/blog/retiring-octane>). What replaced it is measurement against real web pages
 and real workloads. Applied here: a hand-written synthetic event generator (uniform event sizes,
-uniform pacing) is the Octane trap; replaying *recorded* streams keeps the workload shaped like
+uniform pacing) is the Octane trap; replaying _recorded_ streams keeps the workload shaped like
 the defect actually encountered — token-sized text deltas, monotonically growing diffs, bursts.
 
 ### k6: recorded sessions as the source of realistic load
@@ -44,7 +44,7 @@ as a side effect of every run and re-recording is free.
 
 None of the sources above measures in production traffic to attribute a delta to a change; all
 of them move the workload into a controlled, repeatable lab first. Real-user measurement exists
-in the industry (RUM, field data) but as *detection and validation* — finding regressions and
+in the industry (RUM, field data) but as _detection and validation_ — finding regressions and
 confirming that lab wins reached users — not as the before/after instrument, because the
 workload is different on every sample and the environment is uncontrolled. For cogwork the
 noise floor is worse than a web page's: each live run's event stream depends on an LLM's output,

@@ -22,12 +22,12 @@ read at this worktree's HEAD (file:line cites). Companion docs:
 `docs/research/effect-observability-for-performance.md` (how to instrument what the replay
 exercises).
 
-**TL;DR.** The standard is a *combination*, not one option. Industry practice (Chromium
+**TL;DR.** The standard is a _combination_, not one option. Industry practice (Chromium
 Telemetry over Web Page Replay, k6's recorded sessions, codex's replay test culture, t3code's
 replay provider adapter) is: **record real traffic once, replay it deterministically through the
 real system** — replay removes the two things that make live runs unusable as a lab (the LLM's
 nondeterminism and its cost) while keeping the workload representative, which is exactly the
-property V8 says synthetic benchmarks lose. Microbenchmarks stay useful *after* the macro replay
+property V8 says synthetic benchmarks lose. Microbenchmarks stay useful _after_ the macro replay
 has named a guilty stage — every vendored repo that benches (effect with tinybench, codex with
 divan) uses them that way, and none gates CI on their timings. In-situ measurement is the
 validation layer, not the measurement layer: no primary source treats uncontrolled daily use as

@@ -6,7 +6,7 @@
 ## Context
 
 The product's general loop is sense → classify → schedule → act → record, and nothing may assume
-*sense* means polling a tracker (`docs/agents/product.md:28-30`). The issue tracker has been the
+_sense_ means polling a tracker (`docs/agents/product.md:28-30`). The issue tracker has been the
 only sensor so far. Meanwhile the app has a performance problem it can now measure about itself
 (ADR [0020](./0020-telemetry-is-local-first-in-its-own-store.md)), and the maintainer already
 built the target shape once: audiodog pipes CloudWatch alarms into GitHub issues labeled
@@ -30,7 +30,7 @@ it is engine code, not a model — "models are for intelligence; the engine is f
 **The sensor watches an enumerated signal set with fixed thresholds, and fires on transitions.**
 First slice: the daemon's event-loop delay and the daemon's heap used against its limit, with the
 renderer's equivalents joining once its gauges report. A signal must breach its threshold for N
-consecutive windows to enter alarm; the ticket files on the *transition into* alarm, never per
+consecutive windows to enter alarm; the ticket files on the _transition into_ alarm, never per
 sample; recovery re-arms it. Thresholds are set from the measured baselines of the measurement
 campaign — the sensor is built last in the milestone, after real numbers exist, because a guessing
 sensor files wrong tickets and "a wrong ticket costs more trust than a missed one"

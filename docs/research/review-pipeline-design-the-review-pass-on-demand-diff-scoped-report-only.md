@@ -2,7 +2,7 @@
 
 `/ponytail-review`
 ([`skills/ponytail-review/SKILL.md`](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md))
-is a *complement* to the always-on ruleset, invoked on demand, and its design is tightly bounded:
+is a _complement_ to the always-on ruleset, invoked on demand, and its design is tightly bounded:
 
 - **Scope:** the current diff, "over-engineering and complexity only. Correctness bugs, security
   holes, and performance are explicitly out of scope. Route them to a normal review pass."

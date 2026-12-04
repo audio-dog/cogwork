@@ -24,7 +24,7 @@
   the fastest "what is running right now" view during development.
 
 For "which fiber hogs the event loop" specifically, the practical v4 recipe is:
-`enableRuntimeMetricsLayer` + an event-loop-lag gauge to see *that* it happens, and span
-durations (SQLite tracer or OTLP) to see *where* — there is no built-in per-fiber CPU profiler,
+`enableRuntimeMetricsLayer` + an event-loop-lag gauge to see _that_ it happens, and span
+durations (SQLite tracer or OTLP) to see _where_ — there is no built-in per-fiber CPU profiler,
 and long-running synchronous work between yields shows up as lag correlated with whichever spans
 are open.

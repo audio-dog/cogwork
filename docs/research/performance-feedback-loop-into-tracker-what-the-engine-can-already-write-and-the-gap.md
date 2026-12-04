@@ -7,7 +7,7 @@ reclassify (`packages/engine/src/issue-tracker.ts:123-150`). The GitHub client's
 (`packages/engine/src/github/client.ts:641-658`), driven through the coordination host's
 `addRole`/`addClaim`/comment operations (`packages/engine/src/github/host.ts:139-150`). Nothing
 in the engine, the plugins, or the apps creates a GitHub issue today (repo-wide grep for
-`createIssue`/`issues.create`/`gh issue create` finds only Linear's *label* creation,
+`createIssue`/`issues.create`/`gh issue create` finds only Linear's _label_ creation,
 `packages/engine/src/linear/client.ts:612`).
 
 **The auth path is already there.** Every GitHub call goes through one `send`: when the
@@ -22,7 +22,7 @@ and tracker errors feed an exponential cooldown capped at 15 minutes
 
 So filing a ticket from the engine is: one new `createIssue(repo, title, body, labels)` on the
 GitHub client, surfaced through a port. The alternative path — an agent session running `gh issue
-create` per `docs/agents/issue-tracker.md:7` — is the convention for *skills* ("When a skill says
+create` per `docs/agents/issue-tracker.md:7` — is the convention for _skills_ ("When a skill says
 'publish to the issue tracker': create a GitHub issue,"
 `docs/agents/issue-tracker.md:28-30`), not for the daemon; a deterministic detector should not
 spend a model run to make one HTTP POST ("Models are for intelligence; the engine is for

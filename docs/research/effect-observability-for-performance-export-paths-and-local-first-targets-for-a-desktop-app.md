@@ -36,14 +36,14 @@ loop only.
 
 **Local-first targets — no network collector, fits a desktop app:**
 
-| Target | Mechanism | Effort |
-| --- | --- | --- |
-| Structured log file | `Logger.formatJson` piped through `Logger.toFile` (`Logger.ts:1004`), batched | Trivial |
-| Metrics on demand | IPC/CLI command returning `Metric.dump` or `Metric.snapshot` JSON | Trivial |
-| Metrics history in SQLite | timer fiber: `Metric.snapshot` → insert rows (drizzle + `@effect/sql-sqlite-node` already in the workspace) | Small |
-| Spans in SQLite | custom `Tracer.make` (`Tracer.ts:455`): `span()` returns a `Span` whose `end(endTime, exit)` queues a row insert; batch like `Logger.batched` | Medium |
-| Live dev inspection | `DevTools.layer()` gated behind a dev flag | Trivial |
-| Full OTLP to a local collector | Path A or B pointed at a localhost collector the app ships or the user runs | Existing |
+| Target                         | Mechanism                                                                                                                                     | Effort   |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| Structured log file            | `Logger.formatJson` piped through `Logger.toFile` (`Logger.ts:1004`), batched                                                                 | Trivial  |
+| Metrics on demand              | IPC/CLI command returning `Metric.dump` or `Metric.snapshot` JSON                                                                             | Trivial  |
+| Metrics history in SQLite      | timer fiber: `Metric.snapshot` → insert rows (drizzle + `@effect/sql-sqlite-node` already in the workspace)                                   | Small    |
+| Spans in SQLite                | custom `Tracer.make` (`Tracer.ts:455`): `span()` returns a `Span` whose `end(endTime, exit)` queues a row insert; batch like `Logger.batched` | Medium   |
+| Live dev inspection            | `DevTools.layer()` gated behind a dev flag                                                                                                    | Trivial  |
+| Full OTLP to a local collector | Path A or B pointed at a localhost collector the app ships or the user runs                                                                   | Existing |
 
 The span-to-SQLite tracer is the highest-leverage piece for "find slow spots": every
 `Effect.fn("Service.method")` span cogwork already creates becomes a queryable row

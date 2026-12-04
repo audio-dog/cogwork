@@ -15,7 +15,7 @@ one-to-one first-party pairing; removal cascades Connection → Plugin, never th
 ### Relation to `next-phase.md`
 
 That spec (map [#159](https://github.com/taylorfsteele/cogwork/issues/159)) listed
-"settings-as-data migration" under *Explicitly later*. This document is that item arriving. Its
+"settings-as-data migration" under _Explicitly later_. This document is that item arriving. Its
 three-role tracker seam is held exactly as written — ADR 0017 only fixes that a Plugin lands on the
 contributions side of it. Its per-workspace policy override ("waits for settings-as-data") now has
 its substrate: the permission profile is an Operation setting.
@@ -35,23 +35,23 @@ would resurrect old run rows and orphaned overlay rows. Minting orders before de
 
 The full reasoning per area, in resolution order on the map:
 
-| Area | Ticket / ADR |
-|---|---|
-| Workflow / Operation / Run vocabulary | [#128](https://github.com/taylorfsteele/cogwork/issues/128) |
-| Storage research (prior art) | [#129](https://github.com/taylorfsteele/cogwork/issues/129) · `docs/research/desktop-settings-storage-updates.md` |
-| Harness Plugin-model research | [#136](https://github.com/taylorfsteele/cogwork/issues/136) · `docs/research/agent-capability-product-models.md` |
-| Contribution kinds and the Plugin contract | [#132](https://github.com/taylorfsteele/cogwork/issues/132) · ADR [0011](../adr/0011-contribution-kinds-are-flat-and-have-no-umbrella-noun.md) |
-| Scopes, precedence, conflicts | [#134](https://github.com/taylorfsteele/cogwork/issues/134) · ADR [0013](../adr/0013-two-settings-families-with-different-scope-sets.md) |
-| Plugin lifecycle | [#125](https://github.com/taylorfsteele/cogwork/issues/125) · ADR [0014](../adr/0014-plugin-install-is-machine-local-and-the-only-plugin-level-state.md) |
-| Run Plan resolution | [#130](https://github.com/taylorfsteele/cogwork/issues/130) (resolution comment is the record) |
-| Plugin trust, permissions, secrets | [#135](https://github.com/taylorfsteele/cogwork/issues/135) (folded into ADR 0014) |
-| Control store and migrations | [#126](https://github.com/taylorfsteele/cogwork/issues/126) · ADR [0015](../adr/0015-one-control-store-with-engine-owned-migrations.md) |
-| Connections | [#172](https://github.com/taylorfsteele/cogwork/issues/172) · ADR [0017](../adr/0017-connections-are-engine-owned-and-pair-with-one-plugin.md) |
-| App and CLI management contract | [#133](https://github.com/taylorfsteele/cogwork/issues/133) · ADR [0016](../adr/0016-one-management-contract-for-the-app-and-the-cli.md) |
-| Migration from today's sources | [#127](https://github.com/taylorfsteele/cogwork/issues/127) · ADR [0018](../adr/0018-contribution-files-live-in-three-authoring-trees.md) |
-| The `local` Authority split | [#204](https://github.com/taylorfsteele/cogwork/issues/204) · ADR 0011 amendment |
-| No Plugin-level on / off; fetch machinery struck | [#205](https://github.com/taylorfsteele/cogwork/issues/205) · ADR 0014/0016/0017 amendments |
-| Plugins & Customize UI | [#131](https://github.com/taylorfsteele/cogwork/issues/131) · PR [#215](https://github.com/taylorfsteele/cogwork/pull/215) |
-| `pin` | [#203](https://github.com/taylorfsteele/cogwork/issues/203) (closed unresolved; term deleted) |
-| Surface and event names (Workspaces, `ControlStoreChanged`) | domain-modeling act 2026-08-26, recorded on [#133](https://github.com/taylorfsteele/cogwork/issues/133) and in ADR 0016 |
-| Wayfinder map | [#124](https://github.com/taylorfsteele/cogwork/issues/124) |
+| Area                                                        | Ticket / ADR                                                                                                                                             |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Workflow / Operation / Run vocabulary                       | [#128](https://github.com/taylorfsteele/cogwork/issues/128)                                                                                              |
+| Storage research (prior art)                                | [#129](https://github.com/taylorfsteele/cogwork/issues/129) · `docs/research/desktop-settings-storage-updates.md`                                        |
+| Harness Plugin-model research                               | [#136](https://github.com/taylorfsteele/cogwork/issues/136) · `docs/research/agent-capability-product-models.md`                                         |
+| Contribution kinds and the Plugin contract                  | [#132](https://github.com/taylorfsteele/cogwork/issues/132) · ADR [0011](../adr/0011-contribution-kinds-are-flat-and-have-no-umbrella-noun.md)           |
+| Scopes, precedence, conflicts                               | [#134](https://github.com/taylorfsteele/cogwork/issues/134) · ADR [0013](../adr/0013-two-settings-families-with-different-scope-sets.md)                 |
+| Plugin lifecycle                                            | [#125](https://github.com/taylorfsteele/cogwork/issues/125) · ADR [0014](../adr/0014-plugin-install-is-machine-local-and-the-only-plugin-level-state.md) |
+| Run Plan resolution                                         | [#130](https://github.com/taylorfsteele/cogwork/issues/130) (resolution comment is the record)                                                           |
+| Plugin trust, permissions, secrets                          | [#135](https://github.com/taylorfsteele/cogwork/issues/135) (folded into ADR 0014)                                                                       |
+| Control store and migrations                                | [#126](https://github.com/taylorfsteele/cogwork/issues/126) · ADR [0015](../adr/0015-one-control-store-with-engine-owned-migrations.md)                  |
+| Connections                                                 | [#172](https://github.com/taylorfsteele/cogwork/issues/172) · ADR [0017](../adr/0017-connections-are-engine-owned-and-pair-with-one-plugin.md)           |
+| App and CLI management contract                             | [#133](https://github.com/taylorfsteele/cogwork/issues/133) · ADR [0016](../adr/0016-one-management-contract-for-the-app-and-the-cli.md)                 |
+| Migration from today's sources                              | [#127](https://github.com/taylorfsteele/cogwork/issues/127) · ADR [0018](../adr/0018-contribution-files-live-in-three-authoring-trees.md)                |
+| The `local` Authority split                                 | [#204](https://github.com/taylorfsteele/cogwork/issues/204) · ADR 0011 amendment                                                                         |
+| No Plugin-level on / off; fetch machinery struck            | [#205](https://github.com/taylorfsteele/cogwork/issues/205) · ADR 0014/0016/0017 amendments                                                              |
+| Plugins & Customize UI                                      | [#131](https://github.com/taylorfsteele/cogwork/issues/131) · PR [#215](https://github.com/taylorfsteele/cogwork/pull/215)                               |
+| `pin`                                                       | [#203](https://github.com/taylorfsteele/cogwork/issues/203) (closed unresolved; term deleted)                                                            |
+| Surface and event names (Workspaces, `ControlStoreChanged`) | domain-modeling act 2026-08-26, recorded on [#133](https://github.com/taylorfsteele/cogwork/issues/133) and in ADR 0016                                  |
+| Wayfinder map                                               | [#124](https://github.com/taylorfsteele/cogwork/issues/124)                                                                                              |

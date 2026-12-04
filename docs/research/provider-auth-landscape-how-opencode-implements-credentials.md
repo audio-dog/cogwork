@@ -20,7 +20,7 @@ instructions + a `callback` effect that resolves to a `Credential.OAuth`) and an
 
 **Auto-generated key/env methods.** `packages/core/src/plugin/models-dev.ts` walks the models.dev
 catalog and registers a `key` method plus an `env` method (with the provider's documented env-var
-names) for *every* provider — so "paste an API key" support for ~150 providers costs zero
+names) for _every_ provider — so "paste an API key" support for ~150 providers costs zero
 provider-specific code. OAuth is opt-in per provider plugin.
 
 **Shipped OAuth implementations** (this snapshot ships exactly two in core):

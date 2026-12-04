@@ -4,12 +4,12 @@
 
 Across all 37 `SKILL.md` files, exactly four keys appear:
 
-| Field | Used by | Notes |
-| --- | --- | --- |
-| `name` | all | matches the folder name |
-| `description` | all | see below; quoted only when it contains a `:` (there is a changeset, `fix-yaml-frontmatter-colons.md`, for exactly that bug) |
-| `disable-model-invocation: true` | all user-invoked skills (22 of 37) | never set to `false`; omitted for model-invoked |
-| `argument-hint` | `handoff`, `claude-handoff`, `teach`, `loop-me` | e.g. `argument-hint: "What would you like to learn about?"` |
+| Field                            | Used by                                         | Notes                                                                                                                        |
+| -------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `name`                           | all                                             | matches the folder name                                                                                                      |
+| `description`                    | all                                             | see below; quoted only when it contains a `:` (there is a changeset, `fix-yaml-frontmatter-colons.md`, for exactly that bug) |
+| `disable-model-invocation: true` | all user-invoked skills (22 of 37)              | never set to `false`; omitted for model-invoked                                                                              |
+| `argument-hint`                  | `handoff`, `claude-handoff`, `teach`, `loop-me` | e.g. `argument-hint: "What would you like to learn about?"`                                                                  |
 
 **No `tools:`, no `allowed-tools:`, no `skills:`, no `model:`, no `license`, no `version`.**
 Dependencies are prose, not frontmatter. The collection is silent on tool restriction entirely.

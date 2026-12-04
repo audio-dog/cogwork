@@ -2,10 +2,10 @@
 
 All from the [Subagents docs](https://cursor.com/docs/agent/subagents):
 
-| Scope | Locations |
-| --- | --- |
+| Scope   | Locations                                                                                                         |
+| ------- | ----------------------------------------------------------------------------------------------------------------- |
 | Project | `.cursor/agents/`, plus `.claude/agents/` and `.codex/agents/` "(Claude compatibility)" / "(Codex compatibility)" |
-| User | `~/.cursor/agents/`, plus `~/.claude/agents/` and `~/.codex/agents/` |
+| User    | `~/.cursor/agents/`, plus `~/.claude/agents/` and `~/.codex/agents/`                                              |
 
 "Project subagents take precedence when names conflict. When multiple locations contain
 subagents with the same name, `.cursor/` takes precedence over `.claude/` or `.codex/`."

@@ -4,7 +4,7 @@ The prescriptions are consistent across every runner and guide read:
 
 - **Node.js core benchmarking guide**
   (<https://github.com/nodejs/node/blob/main/doc/contributing/writing-and-running-benchmarks.md>):
-  before/after comparisons run each benchmark on *both* builds many times (`compare.js`,
+  before/after comparisons run each benchmark on _both_ builds many times (`compare.js`,
   default 30 samples) and apply an unpaired two-group **Welch's t-test** with the null
   hypothesis that the two builds perform identically. Significance is starred (one star:
   p < 0.05; two: p < 0.01; three: p < 0.001) and the guide is blunt: "if there are no stars,

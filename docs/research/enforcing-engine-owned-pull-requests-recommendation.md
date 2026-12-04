@@ -24,7 +24,7 @@ Concretely:
    `issueTracker.implemented`.
 4. Reconcile `stuck` against reality. Today `applyFailure` (`packages/engine/src/executor.ts:937`) parks
    the item without ever asking whether a PR exists, and `classifyOne` checks the `ready-for-human` role
-   at `packages/engine/src/classify.ts:170` *before* it looks at the PR at `:143`. That is exactly the
+   at `packages/engine/src/classify.ts:170` _before_ it looks at the PR at `:143`. That is exactly the
    failure mode the incident produced. On a `stuck` result, look for a PR on the branch first.
 5. Delete the advisory footer at `packages/engine/src/playbook.ts:123-127` and the "open a pull request"
    sentence at `:24`. This is the part that makes the whole thing hold: once the agent has no legitimate

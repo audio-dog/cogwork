@@ -17,11 +17,11 @@ Stated explicitly rather than inferred:
   documents them). Silent on MCP protocol revision numbers. Silent on plugin version pinning, ranges, and
   conflict resolution. Silent on what happens when `hooks.json` `version` is omitted or unknown.
   `.cursorrules` is absent from current docs entirely.
-- **VS Code**: the *prose docs* never state a blanket policy on republishing an identical version — the
-  documented uniqueness rule is on extension *name*. The duplicate-version rejection is only visible in
-  `vscode-vsce` source, not in the published docs. Likewise, the docs describe the *outcome* of an older
+- **VS Code**: the _prose docs_ never state a blanket policy on republishing an identical version — the
+  documented uniqueness rule is on extension _name_. The duplicate-version rejection is only visible in
+  `vscode-vsce` source, not in the published docs. Likewise, the docs describe the _outcome_ of an older
   client being held at the last compatible extension version, but **never document the Marketplace-side
   resolution algorithm** as a named feature, and never state what a user sees when no compatible version
-  exists. Whether `engines.vscode` is re-checked at *activation* time (as opposed to install/update) is
+  exists. Whether `engines.vscode` is re-checked at _activation_ time (as opposed to install/update) is
   also not stated. Devcontainer `customizations.vscode.extensions` and Profiles are silent on `@version`
   pinning.

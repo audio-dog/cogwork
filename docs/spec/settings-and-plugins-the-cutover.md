@@ -10,16 +10,16 @@ end), **no rollback** (fix forward). Exactly one ordered pair: the personal rule
 `~/.agents/rules/` and reaching Runs **before** the hard-coded path is struck from the engine's
 implement skill. Everything else lands in any order.
 
-| Source | Disposition |
-|---|---|
+| Source                            | Disposition                                                                                                                                                                                                                                                         |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `*.workspace.ts` and their loader | **Retired.** `issueTracker`, `sourceControl`, `linearHistory`, `mcpSkills`, and all of `worktrees` become columns on the workspace record, off the Scope axis. Credentials become Connection references — an env-var token is already a valid establishment source. |
-| Engine Operating Instructions | **Kept as is** — engine Authority, ships with the binary, in no tree. |
-| `~/.agents/skills` | **Becomes the Settings profile tree.** Referenced where it lies, never copied. |
-| Repository `.agents` inputs | **Becomes the Workspace input tree.** |
-| Cursor Plugin caches | **Dropped from cogwork's view** — ambient to the harness only. |
-| Hard-coded personal rules | **Retired**; the files become `local:user` Rules. |
-| Provisioned `~/.cogwork` copies | **Kept, narrowed** to fetched bundles, identity-keyed. |
-| External `sync` tool | **Out of scope** — it serves interactive sessions. `sync` stays the only writer to `~/.agents/`; cogwork reads and never writes. |
+| Engine Operating Instructions     | **Kept as is** — engine Authority, ships with the binary, in no tree.                                                                                                                                                                                               |
+| `~/.agents/skills`                | **Becomes the Settings profile tree.** Referenced where it lies, never copied.                                                                                                                                                                                      |
+| Repository `.agents` inputs       | **Becomes the Workspace input tree.**                                                                                                                                                                                                                               |
+| Cursor Plugin caches              | **Dropped from cogwork's view** — ambient to the harness only.                                                                                                                                                                                                      |
+| Hard-coded personal rules         | **Retired**; the files become `local:user` Rules.                                                                                                                                                                                                                   |
+| Provisioned `~/.cogwork` copies   | **Kept, narrowed** to fetched bundles, identity-keyed.                                                                                                                                                                                                              |
+| External `sync` tool              | **Out of scope** — it serves interactive sessions. `sync` stays the only writer to `~/.agents/`; cogwork reads and never writes.                                                                                                                                    |
 
 The Run Plan becomes sole authority over **required** needs, never over what a harness can see:
 external CLI Harnesses keep reading their own stores, and nothing ambient can satisfy a required

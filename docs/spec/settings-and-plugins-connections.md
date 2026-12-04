@@ -22,12 +22,12 @@ without a data migration.
 Lifecycle: **establishing a Connection installs the Plugin that requires it** (a one-time act, not
 an invariant — "Linear as the tracker without the Linear tools" stays reachable). **Install is
 never blocked on a Connection**; an abandoned login leaves the install standing and the row reading
-*Connection needed*. **Removal cascades down the dependency arrow, never up**: removing a
-Connection removes each Plugin requiring it and leaves bound workspaces *dangling* with a warning
+_Connection needed_. **Removal cascades down the dependency arrow, never up**: removing a
+Connection removes each Plugin requiring it and leaves bound workspaces _dangling_ with a warning
 naming them; uninstalling a Plugin leaves the Connection standing, with a notice, and never offers
 to remove it. **Revocation is a state, not an act**: a grant revoked outside cogwork flips
 **Connection readiness**, reconcile skips and reports, a requiring Run Plan rejects, and the card
-reads *re-connect* — install records and settings untouched. Connection readiness is its own term:
+reads _re-connect_ — install records and settings untouched. Connection readiness is its own term:
 an input to MCP server readiness for a contributed server, standing alone for an Engine port; no
 `Readiness` umbrella exists. A provider key is not a Connection — it buys inference, not access to
 the work.

@@ -2,9 +2,9 @@
 
 Date: 2026-09-01.
 
-> **Two facts below were overtaken the same day this was written.** The engine *can* create issues:
+> **Two facts below were overtaken the same day this was written.** The engine _can_ create issues:
 > `createIssue` landed in `82129aff` and sits on the port at
-> `packages/engine/src/issue-tracker.ts:132`. And open-issue observation *does* paginate:
+> `packages/engine/src/issue-tracker.ts:132`. And open-issue observation _does_ paginate:
 > `collectIssuePages` walks pages until a short one
 > (`packages/engine/src/github/client.ts:638`), landed in `fd2b9b2e`, so the "one unpaginated page
 > of 100" figure cited at four points below no longer holds and auto-filed ticket noise is not the
@@ -31,7 +31,7 @@ open blockers. Everything else — verification, brief-writing, disposition — 
 stage exists to do, so the detector should file thin evidence tickets and let triage do the
 thinking. The engine cannot create issues today: the `IssueTracker` port has no create operation,
 so a new port method (or the audiodog-style out-of-band filer) is the first build step. The
-guardrails are all precedented: fingerprint the *regression*, not the occurrence (Sentry
+guardrails are all precedented: fingerprint the _regression_, not the occurrence (Sentry
 fingerprints, Crashpad leaves dedup to the server); make the detector stateful so it fires on
 transitions, not on every sample (CloudWatch alarm semantics in audiodog); enforce one open
 ticket per fingerprint in the engine, never in a prompt; re-file with a cross-link instead of

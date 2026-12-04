@@ -5,7 +5,7 @@
 "We experimented with multiple judges to evaluate each component, but found that a single LLM
 call with a single prompt outputting scores from 0.0-1.0 and a pass-fail grade was the most
 consistent and aligned with human judgements" — a five-criterion rubric (factual accuracy,
-citation accuracy, completeness, source quality, tool efficiency) in *one* call. This is the most
+citation accuracy, completeness, source quality, tool efficiency) in _one_ call. This is the most
 directly comparable production data point and it contradicts the fan-out default.
 
 **Fan-out cost is measured.** The same post: agents use ~4× more tokens than chat, and
@@ -33,5 +33,5 @@ critique makes … models which hallucinate bugs more often are also more likely
 human-inserted and previously detected bugs." Recall and false positives rise together; a persona
 prompted to always attack sits at the noisy end of that curve. OpenAI's own
 [LLM-as-judge example](https://github.com/openai/openai-agents-python/blob/main/examples/agent_patterns/llm_as_a_judge.py)
-even *instructs* the judge to "Never give it a pass on the first try" — forced findings are a
+even _instructs_ the judge to "Never give it a pass on the first try" — forced findings are a
 prompt choice, and an avoidable one.

@@ -9,4 +9,3 @@ Settled in [Prototype: Workflow authoring UI](https://github.com/taylorfsteele/c
 - The coding example drops the triage → implement and implement → follow-up hand-offs and adds the `ready-for-agent` and follow-up Triggers; "Notify me" gives way to "Hand to me" where the pipeline hands an item to the person.
 - Diagnostics render at their node by class; `hand-off-and-trigger` reads "X will run two times".
 - The Workflows page shows the templates when the person has no Workflows.
-

@@ -36,15 +36,15 @@ the upgrade path users eventually depend on is the path developers run every day
 mechanism first exercised in the field.
 
 **Why the prior rejections dissolve.** Push was rejected here twice, for three reasons, and each was
-about something other than push. *The exact comparison refuses ALTER'd DDL* — true, and withdrawn
+about something other than push. _The exact comparison refuses ALTER'd DDL_ — true, and withdrawn
 with the comparison itself; the empty re-diff accepts any store the differ has nothing left to say
-about. *Push keeps no history, so the compatibility check has nothing to read* — convergence needs no
+about. _Push keeps no history, so the compatibility check has nothing to read_ — convergence needs no
 history; a store three releases behind is one diff away from current, which is the property ordered
 migration chains go to great lengths to approximate. On a desktop product the chain is the burden:
 every migration ever shipped must keep replaying correctly against every store shape that ever
 existed, on machines nobody can see. Stateless convergence replaces that with one invariant — any
-store, one diff, current schema. *The diff is computed at run time and can never be reviewed in a
-pull request* — the reviewed artifact is the schema change itself, which is the source of truth the
+store, one diff, current schema. _The diff is computed at run time and can never be reviewed in a
+pull request_ — the reviewed artifact is the schema change itself, which is the source of truth the
 diff is a pure function of; what runs on another machine was never going to be the SQL text in a PR,
 under any mechanism, because the store it runs against is not knowable from the repository.
 

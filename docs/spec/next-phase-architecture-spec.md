@@ -10,14 +10,15 @@
 - **Commands** are unary and return the updated classified work-item read model — the same shape the
   `ItemChanged` event carries, so client and stream stay consistent:
 
-  | Command | Payload | Typed errors |
-  |---|---|---|
-  | `CancelRun` | `{ runId, note? }` | `RunNotFound`, `RunAlreadyFinished` |
-  | `Reclassify` | `{ workspace, workItem, role, note? }` | `WorkItemNotFound`; tracker failures reuse `IssueTrackerError` |
-  | `SetScheduling` | `{ desired: "paused" \| "running" }` | none — idempotent |
+  | Command         | Payload                                | Typed errors                                                   |
+  | --------------- | -------------------------------------- | -------------------------------------------------------------- |
+  | `CancelRun`     | `{ runId, note? }`                     | `RunNotFound`, `RunAlreadyFinished`                            |
+  | `Reclassify`    | `{ workspace, workItem, role, note? }` | `WorkItemNotFound`; tracker failures reuse `IssueTrackerError` |
+  | `SetScheduling` | `{ desired: "paused" \| "running" }`   | none — idempotent                                              |
 
   Typed errors are `Schema.TaggedErrorClass` in contracts, unioned per RPC; unexpected exceptions
   stay defects (generic message out, detail logged).
+
 - **Two subscription streams, one-per-client** (the client fans out its own views, buffers bounded):
   `WatchEvents` carries the new `DaemonEvent` union
   (`RunActivity | ItemChanged | RunChanged | SchedulerChanged`) and moves the board off polling;

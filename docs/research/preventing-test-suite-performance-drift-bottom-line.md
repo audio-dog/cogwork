@@ -2,7 +2,7 @@
 
 The machinery that catches this is not a lint rule and not an instruction-counting service. Counting
 is measurably not expressible in Biome's GritQL, and CodSpeed's default instrument excludes by
-design the syscall wait that *is* this suite's cost. What is available is three things at three
+design the syscall wait that _is_ this suite's cost. What is available is three things at three
 different price points: `timeout-minutes` as a free hard ceiling that every surveyed repo commits and
 this one does not; `--concurrency` plus `--affected` on `turbo run test` as the structural fix for
 eight Vitest schedulers contending over 4 vCPU, keeping the per-package cache fully intact; and a

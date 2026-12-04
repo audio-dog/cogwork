@@ -13,6 +13,7 @@ Before review, run all four from a clean run:
    - **Mutation** — make a small, named break in the new production code for new behavior, run the test, then restore the code.
 
    An import, compile, or type error is not a red: it proves only that a symbol is new. One proof covers one contract, not every case in its table. A moved test, or a characterization test that passes on the base by design, records that fact instead.
+
 4. Targeted lint and formatting — every file the diff touches.
 
 Record each proof in the pull request draft's **Test proof** section: test, red source, and failing assertion.
@@ -35,7 +36,7 @@ Give every reviewer the proposal's Review requirements as mandatory focus. They 
 
 Reviewers cite the specific hunk and the specific rule, risk, smell, or spec line. They do not go for perfection. There is no second round.
 
-**One fix round.** Fix every blocking finding. A React composition violation is a blocking finding. Fix nits at your judgment. Every finding left unfixed gets a recorded disposition in the draft's Open questions section: *won't-fix* with a concrete reason, or *escalated* as a question for the reviewer. Key it to the finding's id when `/code-review` supplied one. Then re-run the checks above on what the fixes touched. Findings a reviewer would raise against the fixes wait for human review.
+**One fix round.** Fix every blocking finding. A React composition violation is a blocking finding. Fix nits at your judgment. Every finding left unfixed gets a recorded disposition in the draft's Open questions section: _won't-fix_ with a concrete reason, or _escalated_ as a question for the reviewer. Key it to the finding's id when `/code-review` supplied one. Then re-run the checks above on what the fixes touched. Findings a reviewer would raise against the fixes wait for human review.
 
 Completion: every finding from `/code-review`, minimalist, and security-auditor is fixed in the diff or has a disposition in the PR-body draft, and the checks are green on the fixed diff.
 

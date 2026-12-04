@@ -15,9 +15,9 @@ per turn in message history," unlike Vercel's per-call `generateObject()`.
 **Events** (both stay `CUSTOM`, and the docs say so explicitly — "They are not fields on
 `RUN_FINISHED`"):
 
-| Interface | `name` | `value` |
-| --- | --- | --- |
-| `StructuredOutputStartEvent` | `structured-output.start` | `{ messageId }` |
+| Interface                          | `name`                       | `value`                                  |
+| ---------------------------------- | ---------------------------- | ---------------------------------------- |
+| `StructuredOutputStartEvent`       | `structured-output.start`    | `{ messageId }`                          |
 | `StructuredOutputCompleteEvent<T>` | `structured-output.complete` | `{ object: T; raw: string; reasoning? }` |
 
 Two execution paths, and the naming matters: **"native combined"** adapters wire `outputSchema`

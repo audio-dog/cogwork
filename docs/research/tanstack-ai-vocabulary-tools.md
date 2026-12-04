@@ -2,15 +2,15 @@
 
 **Umbrella noun: `tool`. There is no broader one.** The vocabulary:
 
-| Term | What it is |
-| --- | --- |
-| `toolDefinition(config)` | the isomorphic definition step; config keys `name`, `description`, `inputSchema`, `outputSchema?`, `needsApproval?`, `lazy?`, `metadata?` |
-| `.server(fn)` / `.client(fn)` | the implementation step, producing a `ServerTool` / `ClientTool` |
-| `ToolDefinition`, `ToolDefinitionConfig`, `ToolDefinitionInstance`, `Tool`, `ToolConfig` | exported interfaces ([reference/interfaces](https://tanstack.com/ai/latest/docs/reference/interfaces/ToolDefinition)) |
-| `ToolExecutionContext` | second arg to `.server()`: `{ context, toolCallId, emitCustomEvent }` |
-| `ToolCall`, `ToolCallPart`, `ToolResultPart` | message parts |
-| `ToolCallState` / `ToolResultState` | two separate state sets, see below |
-| `InferToolInput` / `InferToolOutput` / `InferToolName` | type helpers |
+| Term                                                                                     | What it is                                                                                                                                |
+| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `toolDefinition(config)`                                                                 | the isomorphic definition step; config keys `name`, `description`, `inputSchema`, `outputSchema?`, `needsApproval?`, `lazy?`, `metadata?` |
+| `.server(fn)` / `.client(fn)`                                                            | the implementation step, producing a `ServerTool` / `ClientTool`                                                                          |
+| `ToolDefinition`, `ToolDefinitionConfig`, `ToolDefinitionInstance`, `Tool`, `ToolConfig` | exported interfaces ([reference/interfaces](https://tanstack.com/ai/latest/docs/reference/interfaces/ToolDefinition))                     |
+| `ToolExecutionContext`                                                                   | second arg to `.server()`: `{ context, toolCallId, emitCustomEvent }`                                                                     |
+| `ToolCall`, `ToolCallPart`, `ToolResultPart`                                             | message parts                                                                                                                             |
+| `ToolCallState` / `ToolResultState`                                                      | two separate state sets, see below                                                                                                        |
+| `InferToolInput` / `InferToolOutput` / `InferToolName`                                   | type helpers                                                                                                                              |
 
 **"Isomorphic tool system"** is the term of art for define-once/implement-per-environment
 ([tools/tools](https://tanstack.com/ai/latest/docs/tools/tools)). Categories the docs name

@@ -9,7 +9,7 @@ Present:
 - **Global concurrency on by default**: `sequence: { concurrent: true }` in the shared config
   (`vitest.config.ts:76-78`). This is notable because Vitest's own default is the opposite —
   `sequence.concurrent` is documented `@default false` in the installed types. Effect opts the whole
-  monorepo into concurrent tests and opts *out* per project.
+  monorepo into concurrent tests and opts _out_ per project.
 - **Per-project opt-outs for contended suites.** `cluster-integration` sets
   `sequence: { concurrent: false }`, `retry: 0` and `testTimeout: 60_000`
   (`vitest.config.ts:141-150`); `@effect/sql-mysql2` sets `fileParallelism: false` and
@@ -56,7 +56,7 @@ Conspicuously absent:
 
 Present: `timeout-minutes: 10` on lint and **30 on test**; a `changed` job using
 `tj-actions/changed-files` whose `should_skip` output short-circuits the whole test matrix when only
-docs/markdown changed; a matrix that splits by *suite* rather than by shard —
+docs/markdown changed; a matrix that splits by _suite_ rather than by shard —
 `suite: [unit, e2e, coverage]` — with a committed rationale: "Split the heavy e2e and coverage suites
 onto their own runners so they run in parallel with the unit suite instead of sequentially on a
 single machine"; `fail-fast: false`; a `changed`→`test` gate; and a `PNPM_CONFIG_TRUST_LOCKFILE: true`
@@ -91,7 +91,7 @@ suite. No sharding, no timing budget, no speed lint rule.
 ### Turborepo (`vercel/turborepo`)
 
 Present: `timeout-minutes` on **every** job (15 for JS packages and validation, 25 for the Rust
-matrix, with an additional `timeout-minutes: 20` on the test *step* inside it); a
+matrix, with an additional `timeout-minutes: 20` on the test _step_ inside it); a
 `shard: [1, 2]` × 3-OS matrix for Rust tests; sharding delivered as a **passthrough arg**
 (`turbo run test --filter=turborepo-crates … -- --partition hash:${{ matrix.shard }}/2`) with a
 committed comment noting "The nextest invocation (and its excludes) lives in turbo.json"; and
@@ -100,8 +100,8 @@ from §4 in production use. Absent: no perf CI job, no timing budget for the tes
 rule — and no acknowledgement in the workflows that the passthrough-arg sharding busts the cache
 their own docs warn about.
 
-**The pattern across all five:** every repo bounds test time with `timeout-minutes` and narrows *what
-runs* (changed-files gates, path filters, `--affected`, per-suite matrices). Not one commits a timing
+**The pattern across all five:** every repo bounds test time with `timeout-minutes` and narrows _what
+runs_ (changed-files gates, path filters, `--affected`, per-suite matrices). Not one commits a timing
 budget for its own test suite, and not one has a lint rule or test that guards test-suite speed. The
 only rigorous regression statistics in the set (Effect's) are applied to product code and run
 manually.

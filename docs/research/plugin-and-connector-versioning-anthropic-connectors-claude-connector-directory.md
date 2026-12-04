@@ -15,7 +15,7 @@ acknowledgments — no version string among them.
 Post-publication edits are editorial (tagline, description, categories, icon, support contact) and go back
 through review; the URL slug is permanent. **There is no version history, no changelog, and no rollback.**
 A developer shipping a breaking change to their server changes what directory users get, with no
-directory-side gate. Notably this is the *opposite* design choice from OpenAI's frozen snapshot (§4.2).
+directory-side gate. Notably this is the _opposite_ design choice from OpenAI's frozen snapshot (§4.2).
 
 The general [custom connectors article](https://support.claude.com/en/articles/11175166-about-custom-connectors-and-remote-mcp)
 does not mention versioning at all; its only acknowledgement of drift is the security warning that "Server

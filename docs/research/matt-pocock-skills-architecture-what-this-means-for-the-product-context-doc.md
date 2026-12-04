@@ -25,7 +25,7 @@ Concretely, in the collection's idiom:
    earns its place when it is (a) durable rather than a deferral (`.out-of-scope/`'s test), (b) not
    derivable by reading the code (`writing-for-agents`'s cache test), and (c) load-bearing on a
    technical call the understudy would otherwise have to escalate. Add the non-qualifying list too:
-   the learning-record format shows how much work an explicit "what does *not* qualify" section does.
+   the learning-record format shows how much work an explicit "what does _not_ qualify" section does.
 
 6. **Keep the boundary with `CONTEXT.md` and ADRs sharp.** `CONTEXT.md` is a glossary and nothing
    else; ADRs are settled reversals-that-would-hurt. Product context is the third thing: **trajectory
@@ -44,7 +44,7 @@ Concretely, in the collection's idiom:
 
 **Where the collection is silent, and we must decide ourselves:** it has no product/roadmap document
 type, no schema or drift check for `docs/agents/*.md`, no mechanism for a skill to discover a config
-doc it was not told about, and no convention for a document read by a subagent that answers *as* a
+doc it was not told about, and no convention for a document read by a subagent that answers _as_ a
 human. Those four are ours to invent, not to copy.
 
 ---

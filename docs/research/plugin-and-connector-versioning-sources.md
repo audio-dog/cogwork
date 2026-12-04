@@ -1,6 +1,7 @@
 ## Sources
 
 **Claude Code plugins**
+
 - Plugins reference (manifest schema, version management) — https://code.claude.com/docs/en/plugins-reference
 - Plugin marketplaces (marketplace.json, sources, version resolution, channels) — https://code.claude.com/docs/en/plugin-marketplaces
 - Constrain plugin dependency versions (semver ranges, `--v` tags, conflicts) — https://code.claude.com/docs/en/plugin-dependencies
@@ -11,6 +12,7 @@
 - Agent Skills spec — https://agentskills.io
 
 **MCP specification**
+
 - Versioning and compatibility (2026-07-28, per-request version, `UnsupportedProtocolVersionError`) — https://modelcontextprotocol.io/specification/latest/basic/lifecycle
 - Lifecycle (2025-06-18 handshake model) — https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle
 - Spec versioning policy — https://modelcontextprotocol.io/specification/versioning
@@ -19,6 +21,7 @@
 - Schema revision list — https://github.com/modelcontextprotocol/modelcontextprotocol/tree/main/schema
 
 **MCP Registry**
+
 - `server.schema.json` (required `name`/`description`/`version`, range rejection, `latest` ban) — https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/server-json/draft/server.schema.json
 - Registry versioning (uniqueness, immutability, `isLatest` ordering) — https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/versioning.mdx
 - Registry OpenAPI (version endpoints, status lifecycle, optional PUT/DELETE) — https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/api/openapi.yaml
@@ -26,6 +29,7 @@
 - Generic server.json — https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/server-json/generic-server-json.md
 
 **Anthropic connectors**
+
 - Connectors Directory submission — https://claude.com/docs/connectors/building/submission
 - Managing your listing — https://claude.com/docs/connectors/building/managing-your-listing
 - About custom connectors and remote MCP — https://support.claude.com/en/articles/11175166-about-custom-connectors-and-remote-mcp
@@ -33,6 +37,7 @@
 - MCPB bundle format — https://github.com/modelcontextprotocol/mcpb
 
 **OpenAI**
+
 - Consolidated plugins docs corpus — https://developers.openai.com/plugins/llms-full.txt
 - Build plugins (`.codex-plugin/plugin.json`, install cache path, npm ranges) — https://developers.openai.com/plugins/build/plugins
 - Submission errors (`plugin_version_*` codes) — https://developers.openai.com/plugins/deploy/submission-errors
@@ -49,6 +54,7 @@
 - Developer mode and MCP apps in ChatGPT (frozen snapshot) — https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt
 
 **Cursor**
+
 - Plugins — https://cursor.com/docs/plugins
 - Plugins reference (manifest fields, required vs optional) — https://cursor.com/docs/reference/plugins
 - MCP (`mcp.json` schema, capability matrix, update procedure) — https://cursor.com/docs/mcp
@@ -64,6 +70,7 @@
 - Agent Plugins standard — https://agent-plugins.org
 
 **VS Code**
+
 - Extension manifest reference (required fields, `engines.vscode`, dependencies) — https://code.visualstudio.com/api/references/extension-manifest
 - Publishing extensions (auto-increment, pre-release rules, compatibility gating, unpublish) — https://code.visualstudio.com/api/working-with-extensions/publishing-extension
 - Extension Marketplace (Install Another Version, auto-update, `--show-versions`) — https://code.visualstudio.com/docs/configure/extensions/extension-marketplace

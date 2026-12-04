@@ -11,7 +11,7 @@ What is not answerable in code is the precedent. Codex runs **four** SQLite data
 (`goals_1`, `logs_2`, `memories_1`, `queue_1`), each with its own migration history and a generation
 number in its filename. Once two databases are normal the fourth is free, and the split cannot be
 un-split later: a second store means a second remote seam when hosting arrives, and any question
-spanning both — *which Runs used this Plugin version* — becomes app-level correlation forever rather
+spanning both — _which Runs used this Plugin version_ — becomes app-level correlation forever rather
 than a join. A structural cost that compounds outweighs a failure policy that can be enforced at the
 port.
 
@@ -19,11 +19,11 @@ The cost accepted: "delete `runs.db`" retires as recovery advice, replaced by a 
 and recreates the run tables only.
 
 **Drizzle's migrator.** Rejected on the installed code, not on taste. In `drizzle-orm@1.0.0-rc.2`,
-`SQLiteSyncDialect.migrate` reads the applied history with a plain `SELECT` *outside* the transaction
+`SQLiteSyncDialect.migrate` reads the applied history with a plain `SELECT` _outside_ the transaction
 and then opens a deferred `` sql`BEGIN` ``, so two racing daemon starts can both migrate.
 `getMigrationsToRun` matches on **name only** while writing a `hash` column that is never compared.
 `readMigrationFiles` does a runtime `readdirSync`, which does not survive packaging. Every check the
-research asks for has to be written anyway; owning the loop is cheaper than owning the loop *and*
+research asks for has to be written anyway; owning the loop is cheaper than owning the loop _and_
 working around a migrator.
 
 **Effect's `unstable/sql/Migrator`.** Not adopted. It ships in `effect@4.0.0-rc.110` and does model

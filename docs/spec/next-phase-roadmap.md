@@ -59,8 +59,8 @@ The structural prefactor (slices 1–3) is behavior-preserving — cursor-acp ke
    playbook), skill inlining + provision under `~/.cogwork/`, per engine ADR 0007. CLI
    harness path untouched.
 4. **Provider credentials and model catalog.** Extend `credential-store.ts`: API keys per provider
-   + OpenRouter PKCE OAuth; models.dev `api.json` as the picker catalog. **Human-paired** (real
-   accounts to verify against).
+   - OpenRouter PKCE OAuth; models.dev `api.json` as the picker catalog. **Human-paired** (real
+     accounts to verify against).
 5. **The owned tool set over ai-sandbox.** The seven tools as `toolDefinition`s with Effect
    handlers, run through `localProcessSandbox` at the worktree; `sandbox.file.diff` wired toward
    the run-view diff feed.

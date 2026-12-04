@@ -11,12 +11,12 @@ for the store. Today they have three rival authorities — a CLI flag at boot, `
 writing an in-memory `Ref` that dies with the process, and `WorkspaceConfig.concurrency` — and the
 desktop's Settings → Engine rows silently revert on every restart.
 
-They are **not** on the Scope axis. A Scope answers *which of several rival values wins*, and one
+They are **not** on the Scope axis. A Scope answers _which of several rival values wins_, and one
 machine holds one value; the per-workspace form is a different key, not a competing Scope. ADR 0013
 is unchanged.
 
 **The `Ref` becomes a cache with one writer.** It is seeded from the store on the boot path and moved
-only by the *set a limit* act. The write order is forced and getting it backwards fails silently:
+only by the _set a limit_ act. The write order is forced and getting it backwards fails silently:
 write the row and raise on failure, then update the `Ref`, then publish. Moving the `Ref` first
 leaves a running daemon obeying a number that vanishes on restart — the same class of wrongness as
 the defect this fixes. Because re-seeding is part of the boot path, a snapshot restore reaches it for

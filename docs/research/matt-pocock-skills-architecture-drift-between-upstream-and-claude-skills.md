@@ -10,13 +10,13 @@ lines are only this. Cosmetic.
 **(b) The Skill tool invocation convention. This one is behavioural.** The local copies still use
 bare slash prose, which upstream explicitly identifies as unreliable:
 
-| Local (`~/.claude/skills/`) | Upstream |
-| --- | --- |
-| `grill-with-docs`: "Run a `/grilling` session, using the `/domain-modeling` skill." | "Call the Skill tool twice, for \"grilling\" and \"domain-modeling\"." |
-| `grill-me`: "Run a `/grilling` session." | "Call the Skill tool with \"grilling\"." |
-| `wayfinder`: "Always invoke the /grilling and /domain-modeling skills." | "Always call the Skill tool twice, for \"grilling\" and \"domain-modeling\"." |
-| `triage`: "run the `/grilling` and `/domain-modeling` skills together" | "call the Skill tool twice, for \"grilling\" and \"domain-modeling\"" |
-| `improve-codebase-architecture`: "run the `/grilling` skill" | "call the Skill tool with \"grilling\"" |
+| Local (`~/.claude/skills/`)                                                         | Upstream                                                                      |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `grill-with-docs`: "Run a `/grilling` session, using the `/domain-modeling` skill." | "Call the Skill tool twice, for \"grilling\" and \"domain-modeling\"."        |
+| `grill-me`: "Run a `/grilling` session."                                            | "Call the Skill tool with \"grilling\"."                                      |
+| `wayfinder`: "Always invoke the /grilling and /domain-modeling skills."             | "Always call the Skill tool twice, for \"grilling\" and \"domain-modeling\"." |
+| `triage`: "run the `/grilling` and `/domain-modeling` skills together"              | "call the Skill tool twice, for \"grilling\" and \"domain-modeling\""         |
+| `improve-codebase-architecture`: "run the `/grilling` skill"                        | "call the Skill tool with \"grilling\""                                       |
 
 Upstream's own changeset says why this matters:
 

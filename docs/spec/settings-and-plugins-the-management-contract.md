@@ -2,15 +2,15 @@
 
 **Twelve acts across six subjects, and the list is closed:**
 
-| Subject | Acts |
-|---|---|
-| A Plugin, keyed by `pluginId` | install · uninstall |
-| A Connection, keyed by system and account | establish · re-connect · remove |
-| `(contribution identity, Scope)` | set or clear a contribution's on / off |
-| `(Operation setting, level, Scope)` | set or clear an Operation setting |
-| A workspace | register · deregister · re-bind the checkout path |
-| The daemon's runtime limits | set a limit |
-| The Control store | restore the pre-migration copy |
+| Subject                                   | Acts                                              |
+| ----------------------------------------- | ------------------------------------------------- |
+| A Plugin, keyed by `pluginId`             | install · uninstall                               |
+| A Connection, keyed by system and account | establish · re-connect · remove                   |
+| `(contribution identity, Scope)`          | set or clear a contribution's on / off            |
+| `(Operation setting, level, Scope)`       | set or clear an Operation setting                 |
+| A workspace                               | register · deregister · re-bind the checkout path |
+| The daemon's runtime limits               | set a limit                                       |
+| The Control store                         | restore the pre-migration copy                    |
 
 Absent by decision: `pin` (struck permanently — no harness exposes version pinning to a person, and
 there is no separately-installed bundle to decline updates to), minting a Scope identity (each is
@@ -41,6 +41,6 @@ that do not exist. **Last write wins**, without
 exception — every command returns the new picture and publishes the same value, so a stale panel
 corrects within one event. **Every act has a CLI form**, grouped by subject; a database created the
 obligation, since nobody hand-edits SQLite. Without a daemon the CLI opens the store read-only and
-reports derived sections as *needs a daemon* — never omitted, never guessed; auto-starting a daemon
-is rejected. Connection remove carries the *dangling* warning naming affected workspaces, in both
+reports derived sections as _needs a daemon_ — never omitted, never guessed; auto-starting a daemon
+is rejected. Connection remove carries the _dangling_ warning naming affected workspaces, in both
 clients.

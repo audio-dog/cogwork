@@ -14,16 +14,16 @@ A union you branch on is schema-backed and discriminated, and the schema generat
 
 ## Choose the smallest operator
 
-| Need | Prefer |
-| --- | --- |
-| Define a union discriminated by `_tag` | `Schema.TaggedUnion({ ... })` |
-| Add `match`/`guards` to a union with another discriminant | `Schema.toTaggedUnion("type")` |
-| Fold over every variant | the generated `Union.match` |
-| Fold over some variants with one shared fallback | the generated `Union.matchOrElse` |
-| Test for one variant or a subset | the generated `guards.X` / `isAnyOf` |
-| In-process union with constructors, never encoded | `Data.taggedEnum` with `$match` |
-| Brand a scalar identifier | `makeBrand` in `packages/contracts/src/base-schemas.ts` |
-| Decode external data | a module-scope `Schema.decodeUnknownEffect(X)` (or `...Option` for best-effort) |
+| Need                                                      | Prefer                                                                          |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Define a union discriminated by `_tag`                    | `Schema.TaggedUnion({ ... })`                                                   |
+| Add `match`/`guards` to a union with another discriminant | `Schema.toTaggedUnion("type")`                                                  |
+| Fold over every variant                                   | the generated `Union.match`                                                     |
+| Fold over some variants with one shared fallback          | the generated `Union.matchOrElse`                                               |
+| Test for one variant or a subset                          | the generated `guards.X` / `isAnyOf`                                            |
+| In-process union with constructors, never encoded         | `Data.taggedEnum` with `$match`                                                 |
+| Brand a scalar identifier                                 | `makeBrand` in `packages/contracts/src/base-schemas.ts`                         |
+| Decode external data                                      | a module-scope `Schema.decodeUnknownEffect(X)` (or `...Option` for best-effort) |
 
 ## A union you branch on generates its own fold
 

@@ -2,15 +2,15 @@
 
 **The vocabulary is literally AG-UI.** `StreamChunk = AGUIEvent`, built on `@ag-ui/core` event types (`types.d.ts` L6, L1405–1410). Full set:
 
-| Family | Events | Payload highlights |
-| --- | --- | --- |
-| Run lifecycle | `RUN_STARTED`, `RUN_FINISHED`, `RUN_ERROR` | `threadId`, `runId`, `finishReason`, `usage` (with cost breakdown), `message`/`code` |
-| Text | `TEXT_MESSAGE_START/CONTENT/END` | `messageId`, `delta` |
-| Tools | `TOOL_CALL_START/ARGS/END`, `TOOL_CALL_RESULT` | `toolCallId`, `toolCallName`, streamed `delta` args, parsed `input`, `result`, output state |
-| Reasoning | `REASONING_START/END`, `REASONING_MESSAGE_START/CONTENT/END`, `REASONING_ENCRYPTED_VALUE` | reasoning deltas per message |
-| Steps | `STEP_STARTED/FINISHED` | legacy thinking events, still emitted |
-| State | `MESSAGES_SNAPSHOT`, `STATE_SNAPSHOT`, `STATE_DELTA` | full transcript / JSON-Patch app state |
-| `CUSTOM` | typed `KnownCustomEvent` union (`types.d.ts` L1300–1305) | `approval-requested`, `tool-input-available`, `sandbox.file`, `sandbox.file.diff`, `file.changed`, `*.session-id`, `structured-output.start/complete`, `code_mode:*`, `skill:registered`, `ui-resource` |
+| Family        | Events                                                                                    | Payload highlights                                                                                                                                                                                      |
+| ------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Run lifecycle | `RUN_STARTED`, `RUN_FINISHED`, `RUN_ERROR`                                                | `threadId`, `runId`, `finishReason`, `usage` (with cost breakdown), `message`/`code`                                                                                                                    |
+| Text          | `TEXT_MESSAGE_START/CONTENT/END`                                                          | `messageId`, `delta`                                                                                                                                                                                    |
+| Tools         | `TOOL_CALL_START/ARGS/END`, `TOOL_CALL_RESULT`                                            | `toolCallId`, `toolCallName`, streamed `delta` args, parsed `input`, `result`, output state                                                                                                             |
+| Reasoning     | `REASONING_START/END`, `REASONING_MESSAGE_START/CONTENT/END`, `REASONING_ENCRYPTED_VALUE` | reasoning deltas per message                                                                                                                                                                            |
+| Steps         | `STEP_STARTED/FINISHED`                                                                   | legacy thinking events, still emitted                                                                                                                                                                   |
+| State         | `MESSAGES_SNAPSHOT`, `STATE_SNAPSHOT`, `STATE_DELTA`                                      | full transcript / JSON-Patch app state                                                                                                                                                                  |
+| `CUSTOM`      | typed `KnownCustomEvent` union (`types.d.ts` L1300–1305)                                  | `approval-requested`, `tool-input-available`, `sandbox.file`, `sandbox.file.diff`, `file.changed`, `*.session-id`, `structured-output.start/complete`, `code_mode:*`, `skill:registered`, `ui-resource` |
 
 Our `HarnessEvent` (`packages/contracts/src/run.ts` L37–45) flattens each chunk to `{ type, name, text, sessionId, usage, finishReason }`, and `cursor-acp`'s `toEvent` (`packages/cursor-acp/src/harness.ts` L54–61) fills `text` only from `TEXT_MESSAGE_CONTENT` and `name` only from `CUSTOM`/`TOOL_CALL_START`. **What we currently drop that a UI would want:**
 

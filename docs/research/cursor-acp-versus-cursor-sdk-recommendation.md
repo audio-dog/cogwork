@@ -3,11 +3,11 @@
 **Move to the SDK behind the same Harness runner seam, and retire ACP, if the probes allow it.** The
 follow-up ticket starts with three live probes in a scratch directory. One rule decides:
 
-| Probe 1: `--plugin-dir` under `agent acp` | Probe 3: SDK Read only holds | Decision |
-|---|---|---|
-| passes | fails | Stay on ACP. Close the follow-up ticket. |
-| passes | passes | Move to the SDK. |
-| fails | either | Move to the SDK. |
+| Probe 1: `--plugin-dir` under `agent acp` | Probe 3: SDK Read only holds | Decision                                 |
+| ----------------------------------------- | ---------------------------- | ---------------------------------------- |
+| passes                                    | fails                        | Stay on ACP. Close the follow-up ticket. |
+| passes                                    | passes                       | Move to the SDK.                         |
+| fails                                     | either                       | Move to the SDK.                         |
 
 Probe 2 (Skills through SDK `local.dirs`) does not change the decision. It decides only whether the
 Skills criterion stays in the ticket. If it fails, Skills stay an open gap on both transports.

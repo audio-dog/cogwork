@@ -15,8 +15,8 @@ through `VACUUM INTO` when and only when a migration is pending, migrates, valid
 starts dispatch.
 
 **A migration is a TypeScript module** exporting an integer id and its statements — not an unpacked
-`.sql` tree, and `drizzle-kit` is not adopted as a generator. *(Amended — `drizzle-kit` is adopted,
-as a development tool that never runs on a user's machine; the module stays the shipped artifact.)*
+`.sql` tree, and `drizzle-kit` is not adopted as a generator. _(Amended — `drizzle-kit` is adopted,
+as a development tool that never runs on a user's machine; the module stays the shipped artifact.)_
 
 **Failure is closed.** On any failure in that sequence the daemon starts, serves RPC, reports the
 store unavailable through `DaemonHealth`, and dispatches nothing. The failed database is preserved as
@@ -30,5 +30,5 @@ for stale-write detection.
 so unbounded run history becomes a startup cost.
 
 **No `SecretStore` and no Connection record.** The Credential store already names the first and
-already carries the seam the research proposed. *Connection* is marked *provisional, do not design
-against*; [#172](https://github.com/taylorfsteele/cogwork/issues/172) owns it.
+already carries the seam the research proposed. _Connection_ is marked _provisional, do not design
+against_; [#172](https://github.com/taylorfsteele/cogwork/issues/172) owns it.

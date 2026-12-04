@@ -8,4 +8,3 @@
 - **Switch-off and delete decline; they never unwind.** Runs in flight finish, the next admission declines, items wait in view, coordination records stay. Occurrences while off are skipped and never replayed. (#784 item 20; [Grill: Trigger observation](https://github.com/taylorfsteele/cogwork/issues/787))
 - **Each admission reads the current published revision.** A hand-off to an Operation the current revision lacks parks the item with `missing-operation`. (#784 item 19)
 - **Sharing stays out of scope, but gets no harder:** export is get-the-published-copy; import is `create`; machine-bound references (Workspace ids, Connection identities, Harness) stay in named fields so a later import can ask the person to bind them again. (#784 item 18)
-

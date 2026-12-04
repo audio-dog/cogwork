@@ -30,7 +30,7 @@ The composition graph is not "core versus composite". It is **invocation**, from
 > the human can fire it: no other skill can. A user-invoked skill may invoke model-invoked skills,
 > but it can never reach another user-invoked skill.
 
-That invariant *is* the dependency graph's type system. Leaves must be model-invoked to be
+That invariant _is_ the dependency graph's type system. Leaves must be model-invoked to be
 reachable; orchestrators are user-invoked because a human starts them.
 
 The stated test for staying model-invoked:
@@ -77,23 +77,23 @@ Within a skill folder, the second mechanism is a plain relative **file include**
 
 Every edge in the shipped set, from `grep -rn "Skill tool" skills`:
 
-| Caller | Callee | Mechanism |
-| --- | --- | --- |
-| `grill-with-docs` | `grilling`, `domain-modeling` | Skill tool ×2 (its entire body) |
-| `grill-me` | `grilling` | Skill tool |
-| `triage` | `grilling`, `domain-modeling` | Skill tool ×2, step 4 |
-| `wayfinder` | `grilling`, `domain-modeling` | Skill tool ×2, at destination-naming and as default resolution |
-| `wayfinder` | `research` | Skill tool, inside a spawned subagent |
-| `wayfinder` | `prototype` | Skill tool, for `wayfinder:prototype` tickets |
-| `improve-codebase-architecture` | `codebase-design`, `grilling`, `domain-modeling` | Skill tool, three separate steps |
-| `tdd` | `codebase-design` | Skill tool, when interface shape is in question |
-| `retro` (in-progress) | `writing-for-agents` | Skill tool, step 1 |
-| `setup-ts-deep-modules` (in-progress) | `codebase-design` | Skill tool |
-| `implement` | `tdd`, `code-review` | **bare `/tdd`, `/code-review` prose** (not yet migrated) |
-| `code-review` | Standards + Spec reviewers | subagent spawn, prompts built inline |
-| `codebase-design` → `DESIGN-IT-TWICE.md` | 3+ interface designers | subagent spawn, briefs built inline |
-| `improve-codebase-architecture` | codebase walker | subagent spawn |
-| `grilling` | fact-finder | subagent spawn, ad hoc per question |
+| Caller                                   | Callee                                           | Mechanism                                                      |
+| ---------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------- |
+| `grill-with-docs`                        | `grilling`, `domain-modeling`                    | Skill tool ×2 (its entire body)                                |
+| `grill-me`                               | `grilling`                                       | Skill tool                                                     |
+| `triage`                                 | `grilling`, `domain-modeling`                    | Skill tool ×2, step 4                                          |
+| `wayfinder`                              | `grilling`, `domain-modeling`                    | Skill tool ×2, at destination-naming and as default resolution |
+| `wayfinder`                              | `research`                                       | Skill tool, inside a spawned subagent                          |
+| `wayfinder`                              | `prototype`                                      | Skill tool, for `wayfinder:prototype` tickets                  |
+| `improve-codebase-architecture`          | `codebase-design`, `grilling`, `domain-modeling` | Skill tool, three separate steps                               |
+| `tdd`                                    | `codebase-design`                                | Skill tool, when interface shape is in question                |
+| `retro` (in-progress)                    | `writing-for-agents`                             | Skill tool, step 1                                             |
+| `setup-ts-deep-modules` (in-progress)    | `codebase-design`                                | Skill tool                                                     |
+| `implement`                              | `tdd`, `code-review`                             | **bare `/tdd`, `/code-review` prose** (not yet migrated)       |
+| `code-review`                            | Standards + Spec reviewers                       | subagent spawn, prompts built inline                           |
+| `codebase-design` → `DESIGN-IT-TWICE.md` | 3+ interface designers                           | subagent spawn, briefs built inline                            |
+| `improve-codebase-architecture`          | codebase walker                                  | subagent spawn                                                 |
+| `grilling`                               | fact-finder                                      | subagent spawn, ad hoc per question                            |
 
 **Leaves (model-invoked primitives, called by others, call nobody):**
 `grilling`, `domain-modeling`, `codebase-design`, `research`, `prototype`, `writing-for-agents`,
@@ -112,7 +112,7 @@ Every edge in the shipped set, from `grep -rn "Skill tool" skills`:
 `grill-with-docs → to-spec → to-tickets → implement → code-review`, with `triage`,
 `diagnosing-bugs`, and `wayfinder` merging on, and:
 
-> Two model-invoked references that run *beneath* the other skills, each the single source of truth
+> Two model-invoked references that run _beneath_ the other skills, each the single source of truth
 > for its vocabulary.
 
 `CLAUDE.md` makes keeping the router honest a maintenance obligation:

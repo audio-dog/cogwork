@@ -16,7 +16,7 @@ disagree, and would that disagreement be a bug?" (`docs/agents/technical-disposi
 The raw signals largely exist: the engine already meters runs in flight, budget used,
 budget-exhausted ticks, and job outcomes (`packages/engine/src/scheduler.ts:30-41`), and the CLI
 wires Effect metrics/traces/logs to OTLP when `OTEL_EXPORTER_OTLP_ENDPOINT` is set
-(`apps/cli/src/telemetry.ts:22-48`). What is missing is any *local consumer* of these metrics —
+(`apps/cli/src/telemetry.ts:22-48`). What is missing is any _local consumer_ of these metrics —
 today they only leave the process.
 
 ### The ticket body
@@ -28,7 +28,7 @@ claim is only verifiable if the ticket pins down what was measured. Emit:
   subsystem, and direction.
 - **The numbers**: observed value, threshold or baseline it broke, window, unit, and how many
   consecutive windows fired. Sentry's parameterization lesson inverted: values leave the
-  *fingerprint* but must be *in the body*.
+  _fingerprint_ but must be _in the body_.
 - **Reproduction context**: runs in flight and budget used at detection time (the scheduler
   gauges), workspace count, app version / commit sha, machine load (CPU count, load average,
   free memory). audiodog's equivalent is the alarm ARN + state reason
@@ -39,7 +39,7 @@ claim is only verifiable if the ticket pins down what was measured. Emit:
   (e.g. `perf/<fingerprint>/<timestamp>.cpuprofile`) is directly readable by the agent, no
   upload store needed. The body carries the path; the file carries the weight. (This is the one
   part that breaks if the daemon ever goes remote — an accepted cost under "take the shape that
-  survives the turn you can see coming," since the *ticket contract* survives even when the
+  survives the turn you can see coming," since the _ticket contract_ survives even when the
   attachment mechanism must change.)
 - **What it should NOT contain**: a diagnosis, file paths into the source, or a prescribed fix —
   brief durability rules (`AGENT-BRIEF.md:9-17`), and diagnosis is triage's job.

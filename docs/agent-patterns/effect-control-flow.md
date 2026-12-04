@@ -12,13 +12,13 @@ Use this reference when an Effect workflow branches on successful values or expe
 
 ## Choose the smallest operator
 
-| Need | Prefer |
-| --- | --- |
-| Recover from one known tagged error and keep success unchanged | `Effect.catchTag` |
-| Produce effects for both expected failure and success | `Effect.matchEffect` |
-| Produce plain values for both expected failure and success | `Effect.match` |
-| Treat expected failure as data for later, non-terminal decisions | `Effect.result` |
-| Inspect typed failures, defects, and interruption | `Effect.matchCauseEffect` or `Effect.exit` |
+| Need                                                             | Prefer                                     |
+| ---------------------------------------------------------------- | ------------------------------------------ |
+| Recover from one known tagged error and keep success unchanged   | `Effect.catchTag`                          |
+| Produce effects for both expected failure and success            | `Effect.matchEffect`                       |
+| Produce plain values for both expected failure and success       | `Effect.match`                             |
+| Treat expected failure as data for later, non-terminal decisions | `Effect.result`                            |
+| Inspect typed failures, defects, and interruption                | `Effect.matchCauseEffect` or `Effect.exit` |
 
 `Effect.result` is not a default replacement for error handling. It removes `E` by turning it into `Result<A, E>`; use it only when the result must survive as data beyond the immediate branch.
 
@@ -72,15 +72,17 @@ Use `matchEffect` only when the branch is on an expected failure or success. A n
 When both paths immediately return effects, dispatch with `matchEffect` instead of yielding `Effect.result` and branching on `Result`.
 
 ```ts
-return yield* decodeImplementResult(acc).pipe(
-  Effect.matchEffect({
-    onFailure: (error) =>
-      applyFailure(workspace, item, runId, error.retryable, error.message, acc.handle),
-    onSuccess: (result) =>
-      result.outcome === "opened-pr"
-        ? applyImplementSuccess(workspace, item, runId, acc)
-        : applyFailure(workspace, item, runId, false, result.summary, acc.handle),
-  }),
+return (
+  yield *
+  decodeImplementResult(acc).pipe(
+    Effect.matchEffect({
+      onFailure: (error) => applyFailure(workspace, item, runId, error.retryable, error.message, acc.handle),
+      onSuccess: (result) =>
+        result.outcome === "opened-pr"
+          ? applyImplementSuccess(workspace, item, runId, acc)
+          : applyFailure(workspace, item, runId, false, result.summary, acc.handle),
+    }),
+  )
 );
 ```
 
@@ -93,11 +95,11 @@ Use this shape when the branch settles a run, writes coordination, logs a termin
 Use `catchTag` when one expected error has a local recovery and every other error must remain visible to the caller.
 
 ```ts
-const response = yield* client.execute(request).pipe(
-  Effect.catchTag("HttpClientError", (error) =>
-    Effect.fail(unavailable(error.message)),
-  ),
-);
+const response =
+  yield *
+  client
+    .execute(request)
+    .pipe(Effect.catchTag("HttpClientError", (error) => Effect.fail(unavailable(error.message))));
 ```
 
 This preserves the successful response and narrows only `HttpClientError`. Do not catch every error when only one case is recoverable.
@@ -109,12 +111,13 @@ Schema decoding returns a typed `SchemaError`. Convert it to the domain error ex
 ```ts
 const decodeImplementResult = (value: unknown) =>
   Schema.decodeUnknownEffect(ImplementStageResult)(value).pipe(
-    Effect.mapError((error) =>
-      new HarnessError({
-        reason: "turn",
-        retryable: true,
-        message: `invalid structured implement result: ${error.message}`,
-      }),
+    Effect.mapError(
+      (error) =>
+        new HarnessError({
+          reason: "turn",
+          retryable: true,
+          message: `invalid structured implement result: ${error.message}`,
+        }),
     ),
   );
 ```
@@ -126,11 +129,9 @@ After this conversion, downstream code should reason about `HarnessError`, not s
 Use `Effect.result` when success and failure both need to become ordinary data before a later decision, such as accumulating independent outcomes or delaying settlement.
 
 ```ts
-const outcome = yield* Effect.result(attempt);
+const outcome = yield * Effect.result(attempt);
 
-return Result.isSuccess(outcome)
-  ? summarize(outcome.success)
-  : recordDiagnostic(outcome.failure);
+return Result.isSuccess(outcome) ? summarize(outcome.success) : recordDiagnostic(outcome.failure);
 ```
 
 If either branch immediately runs another Effect, prefer `matchEffect` instead.

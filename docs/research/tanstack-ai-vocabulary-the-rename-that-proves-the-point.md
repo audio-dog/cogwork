@@ -33,7 +33,7 @@ uses of the retired sense, not yet updated. Do not treat those as current.
 
 **Inference — the lesson for cogwork.** TanStack AI paid a breaking package rename to stop
 overloading "skill" across two layers, and still ended up with three live senses (§3). Its answer
-was not to invent an umbrella term that covers all of them; it was to *narrow each name* and add
+was not to invent an umbrella term that covers all of them; it was to _narrow each name_ and add
 cross-links. If cogwork reaches for a collective noun over tools/skills/scripts, it will be
 coining something TanStack AI does not have and has actively declined to coin. Reserve "skill" for
 the provisioned-into-the-agent sense, keep "tool" for the `chat()` function-calling sense, keep

@@ -63,7 +63,7 @@ Two labeling strategies, and the safer one:
   and only promotes to `ready-for-agent` at high confidence
   (`triage-agent/INSTRUCTIONS.md:52,67-72,79`). A detector's job is evidence, not judgment —
   this matches "self-halt over gates" and costs one extra pipeline stage.
-- **File straight at `ready-for-agent`.** Then the *detector* must write a complete Agent Brief:
+- **File straight at `ready-for-agent`.** Then the _detector_ must write a complete Agent Brief:
   behavioral desired state, testable acceptance criteria, explicit out-of-scope, no file paths
   or line numbers (`packages/engine/operating-instructions/triage-agent/AGENT-BRIEF.md:9-37`).
   A deterministic detector cannot honestly rate "high confidence an AFK agent can build this

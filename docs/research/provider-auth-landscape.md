@@ -7,7 +7,7 @@ support subscription OAuth login vs API-key-only vs neither, what does the ToS a
 third-party app reusing subscription tokens, how does opencode implement credentials, and what
 should feed the model picker?
 
-**TL;DR:** Only OpenRouter offers an OAuth flow *designed* for third-party apps. OpenAI's ChatGPT
+**TL;DR:** Only OpenRouter offers an OAuth flow _designed_ for third-party apps. OpenAI's ChatGPT
 login is technically open and tolerated in practice but has no published third-party program.
 Anthropic explicitly prohibits third parties from routing requests through subscription
 credentials and has enforced that prohibition twice in 2026. Google killed consumer OAuth for

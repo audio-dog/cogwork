@@ -34,7 +34,7 @@ read model is shaped richly enough to host an in-app review panel later.
    doesn't restart it.
 2. **Reclassify / respond** — set an item's triage role and/or post a comment (drives the existing
    `setRoles` / `note` adapter methods). This powers answering self-halts and overriding decisions
-   *in place* — the single biggest driver of daily pull.
+   _in place_ — the single biggest driver of daily pull.
 3. **Pause / resume scheduling** — global; drain semantics minus process exit. Surfaced next to the
    scheduler gauges (in-flight/limit, daily budget, per-workspace load — all already in
    `DaemonStatus`).
@@ -75,8 +75,8 @@ kind — **mint a work item** — and the existing pipeline carries it the rest 
   doesn't recognize — unknown work surfaces as a question.
 - **Mint gate: hybrid by confidence, tuned approval-first.** High-confidence → auto-mint into
   `needs-triage`; medium → go/no-go; unrecognized → question; chatter → withheld. Start with the
-  auto-mint bar very high and loosen as extraction earns trust. The go/no-go governs *admission of
-  new work*, not a running agent, so the autonomous-with-override principle holds.
+  auto-mint bar very high and loosen as extraction earns trust. The go/no-go governs _admission of
+  new work_, not a running agent, so the autonomous-with-override principle holds.
 - **Dedup is engine-driven**: a per-source watermark plus minted-keys gate the expensive model call.
   No agent is ever asked whether a meeting was already handled.
 - **Surfacing** (direction only; UI goes through a prototype like #167): one surface holding

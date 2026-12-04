@@ -16,7 +16,7 @@ Two wrinkles, both documented on the same page:
   belongs to that family (including any `[1m]` suffix), so the subagent keeps the extended
   context window. An alias in `CLAUDE_CODE_SUBAGENT_MODEL` always resolves to the version
   the alias points to.
-- The environment variable is only a *default*. To force one model onto every subagent, set
+- The environment variable is only a _default_. To force one model onto every subagent, set
   **`CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`** as well (v2.1.257+;
   [Run every subagent on one model](https://code.claude.com/docs/en/sub-agents)). Before
   v2.1.251 the variable overrode everything including `model: inherit` — the

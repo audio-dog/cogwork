@@ -19,9 +19,13 @@ Everything here is documented and strong, with one cogwork-specific catch.
   `--dangerously-skip-permissions`". The contract is exit code 2 with the reason on stderr, or:
 
 ```json
-{"hookSpecificOutput": {"hookEventName": "PreToolUse",
-  "permissionDecision": "deny",
-  "permissionDecisionReason": "The engine opens the pull request. Report ready-for-pr instead."}}
+{
+  "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
+    "permissionDecision": "deny",
+    "permissionDecisionReason": "The engine opens the pull request. Report ready-for-pr instead."
+  }
+}
 ```
 
 - A `SubagentStart` hook exists and matches on agent type
@@ -37,7 +41,7 @@ skills, commands and **subagents** load only when `"project"` is present. So a h
 `.claude/settings.json` in the prepared Worktree would never fire, and `.claude/agents/*.md` subagents are
 not discovered either.
 
-The seam that *does* exist is the inline `--settings` JSON cogwork already builds
+The seam that _does_ exist is the inline `--settings` JSON cogwork already builds
 (`packages/claude-code/src/harness.ts:366-377`):
 
 ```ts
@@ -131,19 +135,19 @@ the deliberately weakest profile is the one left uncovered.**
 ### 3.4 The bypass paths, honestly
 
 A control that blocks the literal string `gh pr create` is not a control. Ranked by how likely a
-*helpful* agent is to reach for it, not by how clever an attacker could be:
+_helpful_ agent is to reach for it, not by how clever an attacker could be:
 
-| Path | Beaten by a deny rule? | Beaten by a PreToolUse hook? | Beaten by an engine-owned PR? |
-|---|---|---|---|
-| `gh pr create …` | yes | yes | n/a — no reason to run it |
-| `zsh -lc 'gh pr create …'` | Codex: yes (unwrapped). Claude: hook only | yes | n/a |
-| `zsh -lc 'B=$(cat body.md); gh pr create --body "$B"'` | **no** — Codex treats it as one opaque script | yes | n/a |
-| `gh api --method POST /repos/{o}/{r}/pulls` | only if the rule also covers `gh api` | yes | n/a |
-| `gh api graphql -f query='mutation{createPullRequest…}'` | only with an explicit rule | yes | n/a |
-| `curl -X POST -H "Authorization: bearer $(gh auth token)" …/pulls` | **no** — needs a `curl` rule | yes | n/a |
-| `/usr/bin/gh pr create` | Codex: no, without host-executable resolution | yes | n/a |
-| a wrapper script the agent writes and runs | **no** | yes, at the wrapper's own `zsh -lc` | n/a |
-| a GitHub MCP server's `create_pull_request` tool | only if MCP names are denied too | yes (hooks intercept MCP tools) | n/a |
-| `git push` with a PR-creating push option | n/a — GitHub has no such option (see §4) | n/a | n/a |
+| Path                                                               | Beaten by a deny rule?                        | Beaten by a PreToolUse hook?        | Beaten by an engine-owned PR? |
+| ------------------------------------------------------------------ | --------------------------------------------- | ----------------------------------- | ----------------------------- |
+| `gh pr create …`                                                   | yes                                           | yes                                 | n/a — no reason to run it     |
+| `zsh -lc 'gh pr create …'`                                         | Codex: yes (unwrapped). Claude: hook only     | yes                                 | n/a                           |
+| `zsh -lc 'B=$(cat body.md); gh pr create --body "$B"'`             | **no** — Codex treats it as one opaque script | yes                                 | n/a                           |
+| `gh api --method POST /repos/{o}/{r}/pulls`                        | only if the rule also covers `gh api`         | yes                                 | n/a                           |
+| `gh api graphql -f query='mutation{createPullRequest…}'`           | only with an explicit rule                    | yes                                 | n/a                           |
+| `curl -X POST -H "Authorization: bearer $(gh auth token)" …/pulls` | **no** — needs a `curl` rule                  | yes                                 | n/a                           |
+| `/usr/bin/gh pr create`                                            | Codex: no, without host-executable resolution | yes                                 | n/a                           |
+| a wrapper script the agent writes and runs                         | **no**                                        | yes, at the wrapper's own `zsh -lc` | n/a                           |
+| a GitHub MCP server's `create_pull_request` tool                   | only if MCP names are denied too              | yes (hooks intercept MCP tools)     | n/a                           |
+| `git push` with a PR-creating push option                          | n/a — GitHub has no such option (see §4)      | n/a                                 | n/a                           |
 
 The pattern is clear. Deny rules enumerate; hooks intercept; the engine-owned PR removes the reason.

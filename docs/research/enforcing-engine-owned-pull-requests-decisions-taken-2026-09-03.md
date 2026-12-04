@@ -12,8 +12,8 @@ Settled by the maintainer in the session that produced §8. These are rulings, n
    needs judgement to decide whether an error is ignorable. A gate that demands review evidence would
    therefore be wrong on at least one target repo. This closes open question 1 as **ordering, not
    diligence**.
-3. **ADR 0004 is amended, not superseded.** The change reverses one word — *open* — and leaves *push* and
-   *rebase* with the agent in the worktree.
+3. **ADR 0004 is amended, not superseded.** The change reverses one word — _open_ — and leaves _push_ and
+   _rebase_ with the agent in the worktree.
 4. **Codex hook trust: cogwork manages the `trusted_hash`.** cogwork computes the hash, writes the
    `hooks.state` entry during setup, and checks the entry before each Run, failing loudly when it is
    absent. `--dangerously-bypass-hook-trust` is rejected: it would trade away a working review mechanism

@@ -22,10 +22,10 @@ again"
 
 [Run skills in a subagent](https://code.claude.com/docs/en/skills#run-skills-in-a-subagent) documents the pair:
 
-| Approach | System prompt | Task | Also loads |
-| --- | --- | --- | --- |
-| Skill with `context: fork` | From agent type | SKILL.md content | CLAUDE.md, except when the agent is Explore or Plan |
-| Subagent with `skills` field | Subagent's markdown body | Claude's delegation message | Preloaded skills + CLAUDE.md |
+| Approach                     | System prompt            | Task                        | Also loads                                          |
+| ---------------------------- | ------------------------ | --------------------------- | --------------------------------------------------- |
+| Skill with `context: fork`   | From agent type          | SKILL.md content            | CLAUDE.md, except when the agent is Explore or Plan |
+| Subagent with `skills` field | Subagent's markdown body | Claude's delegation message | Preloaded skills + CLAUDE.md                        |
 
 `context: fork` details:
 

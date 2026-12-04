@@ -1,7 +1,7 @@
 ## Context
 
 ADR 0013 enumerated the settings a person can write. ADR 0014 made the install record the authority
-for *this Plugin is installed* and machine-local. Neither said where those records physically live,
+for _this Plugin is installed_ and machine-local. Neither said where those records physically live,
 how they migrate across an automatic desktop update, or what happens when a migration fails.
 
 [#126](https://github.com/taylorfsteele/cogwork/issues/126) asked for that. Its research artifact

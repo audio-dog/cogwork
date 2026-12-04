@@ -8,5 +8,11 @@ export default defineConfig({
     functions: ["cn"],
   },
   sortPackageJson: true,
-  ignorePatterns: ["**/*.gen.ts", "**/*.md", "**/*.yaml", "**/*.yml", "configs/lint/anti-slop/**"],
+  ignorePatterns: [
+    "**/*.gen.ts",
+    "configs/lint/anti-slop/**",
+    ".agents/skills/react-composition-patterns/**",
+    ".agents/skills/shadcn/**",
+    ".agents/skills/tanstack-ai/**",
+  ],
 });

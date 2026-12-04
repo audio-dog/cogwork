@@ -36,7 +36,7 @@ The file-selection rule is stated as a hard invariant:
 ships inside the setup skill folder (`issue-tracker-github.md`, `issue-tracker-gitlab.md`,
 `issue-tracker-local.md`, `triage-labels.md`, `domain.md`).
 
-**Hop 3: skills refer to the *role*, never the value.** Skills speak canonical vocabulary and let the
+**Hop 3: skills refer to the _role_, never the value.** Skills speak canonical vocabulary and let the
 config doc resolve it. `triage`:
 
 > These are canonical role names. The actual label strings used in the issue tracker may differ. The
@@ -54,7 +54,7 @@ The same trick handles operations, not just names. `wayfinder` never says `gh`:
 > _this_ repo expresses them. If no tracker has been provided, default to the local-markdown tracker.
 
 `issue-tracker-github.md` then carries the concrete `gh api` incantations under headings that are
-*named after the abstract phrase the skill uses*:
+_named after the abstract phrase the skill uses_:
 
 > ## When a skill says "publish to the issue tracker"
 >
@@ -132,7 +132,7 @@ same four config files **outside the target repo**:
 > repo, and never to the repo's `AGENTS.md`/`CLAUDE.md`.
 
 That is a two-tier resolution order layered on the upstream convention without touching any consumer
-skill, which is only possible because consumers reference the doc by *role*. Note the cost it pays:
+skill, which is only possible because consumers reference the doc by _role_. Note the cost it pays:
 with no in-repo `AGENTS.md` pointer, discovery depends entirely on the skill knowing the resolution
 order. It also adds a write-location decision to its Section C, recommending the external home "when
 exploration found conflicting committed doc conventions, or when the user can't commit
@@ -142,7 +142,7 @@ skill-generated files to this repo."
 
 - **No schema, no validation, no version field** on `docs/agents/*.md`. Drift between a seed template
   and a written file is handled by re-running the setup skill conversationally, and by nothing else.
-- **No mechanism for a skill to *discover* an unknown config doc.** The set of four filenames is
+- **No mechanism for a skill to _discover_ an unknown config doc.** The set of four filenames is
   hard-coded in both the setup skill and each consumer. Adding a fifth doc type means editing both
   sides. There is no "read everything under `docs/agents/`" instruction anywhere.
 - **No product/roadmap document type at all.** The closest artifacts are the wayfinder map's

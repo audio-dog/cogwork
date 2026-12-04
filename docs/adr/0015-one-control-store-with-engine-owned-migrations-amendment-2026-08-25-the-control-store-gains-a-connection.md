@@ -1,7 +1,7 @@
 ## Amendment (2026-08-25) — the Control store gains a Connection record
 
-This ADR decided "no `SecretStore` and no Connection record", noting that *Connection* was marked
-*provisional, do not design against* and that [#172](https://github.com/taylorfsteele/cogwork/issues/172)
+This ADR decided "no `SecretStore` and no Connection record", noting that _Connection_ was marked
+_provisional, do not design against_ and that [#172](https://github.com/taylorfsteele/cogwork/issues/172)
 owned it.
 
 That ticket defines the term, and the record is now needed. **The Control store holds a Connection

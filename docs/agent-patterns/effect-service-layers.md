@@ -59,11 +59,11 @@ Naming rules:
 
 ## Choose the make shape
 
-| Construction | Prefer |
-| --- | --- |
-| Pure, from already-resolved dependencies | Plain function `make(config, dep)`; the layer resolves deps and calls it |
-| Effectful, pulls many services from context | `Effect.gen` as the top-level `make` effect |
-| Effectful, takes arguments, wants a named span | `Effect.fn("X.make")` |
+| Construction                                   | Prefer                                                                   |
+| ---------------------------------------------- | ------------------------------------------------------------------------ |
+| Pure, from already-resolved dependencies       | Plain function `make(config, dep)`; the layer resolves deps and calls it |
+| Effectful, pulls many services from context    | `Effect.gen` as the top-level `make` effect                              |
+| Effectful, takes arguments, wants a named span | `Effect.fn("X.make")`                                                    |
 
 The `Effect.gen` variant pulls every dependency with `yield*` and infers the shape:
 
@@ -99,12 +99,12 @@ All three variants are current in the repo. Pick by how effectful the constructi
 
 ## Layer wiring
 
-| The service needs | Prefer |
-| --- | --- |
-| No config, effectful construction | `export const layer = Layer.effect(X, make)` |
-| Config resolved by the caller | `export const layer = (config) => Layer.effect(X, make(config))` |
-| Nothing effectful at all | `Layer.succeed(X, make(runners))` |
-| A local dependency satisfied at definition | `Layer.effect(X, make).pipe(Layer.provide(dep))` |
+| The service needs                          | Prefer                                                           |
+| ------------------------------------------ | ---------------------------------------------------------------- |
+| No config, effectful construction          | `export const layer = Layer.effect(X, make)`                     |
+| Config resolved by the caller              | `export const layer = (config) => Layer.effect(X, make(config))` |
+| Nothing effectful at all                   | `Layer.succeed(X, make(runners))`                                |
+| A local dependency satisfied at definition | `Layer.effect(X, make).pipe(Layer.provide(dep))`                 |
 
 `Layer.succeed` is not test-only: `packages/engine/src/harness.ts` uses it for the primary layer,
 because constructing the runner registry is pure. Alternate implementations (`layerEnv` in
@@ -113,12 +113,12 @@ suffixed name.
 
 ## Compose the graph
 
-| Need | Prefer |
-| --- | --- |
-| Independent siblings side by side | `Layer.mergeAll(a, b, ...)` |
-| Feed dependencies into a target and hide them | `Layer.provide` |
-| Feed dependencies and keep them visible downstream | `Layer.provideMerge` |
-| Pick a layer at runtime from context | `Layer.unwrap` |
+| Need                                               | Prefer                      |
+| -------------------------------------------------- | --------------------------- |
+| Independent siblings side by side                  | `Layer.mergeAll(a, b, ...)` |
+| Feed dependencies into a target and hide them      | `Layer.provide`             |
+| Feed dependencies and keep them visible downstream | `Layer.provideMerge`        |
+| Pick a layer at runtime from context               | `Layer.unwrap`              |
 
 `engineLayer` in `packages/engine/src/daemon.ts` is the reference graph. A representative slice:
 
@@ -158,7 +158,7 @@ until the stricter lint tier of ADR 0038 decision 10:
 
 ```ts
 // Avoid: hides dependency assembly inside a local helper
-const value = yield* SomeRuntime.pipe(Effect.provide(SomeRuntimeLive));
+const value = yield * SomeRuntime.pipe(Effect.provide(SomeRuntimeLive));
 ```
 
 Declare the live dependency on the owning service's layer, or provide once at the exported boundary,

@@ -24,7 +24,7 @@ if-then-else branches), and prompt templates get difficult to scale," or when to
 [Branch-Solve-Merge (arXiv:2310.15123)](https://arxiv.org/abs/2310.15123) decomposes LLM response
 evaluation into per-criterion branches solved independently and merged; it "improves LLM-human
 agreement … by up to absolute 26%" over zero-shot and self-consistency baselines and reduces
-position bias by up to 50% — but note the branches are parallel *calls of one model program*, not
+position bias by up to 50% — but note the branches are parallel _calls of one model program_, not
 independent persona agents. [ChatEval (arXiv:2308.07201)](https://arxiv.org/abs/2308.07201) is
 the closest to cogwork's persona fan-out: a "multi-agent referee team" where each agent gets a
 distinct persona, which "aligns better with human preferences compared with single-agent-based

@@ -9,6 +9,7 @@ The local gate of the [Stacked follow-up agent](INSTRUCTIONS.md). Before you com
    - **Mutation** — make a small, named break in the new production code for new behavior, run the test, then restore the code.
 
    An import, compile, or type error is not a red: it proves only that a symbol is new. One proof covers one contract, not every case in its table. A moved test, or a characterization test that passes on the base by design, records that fact instead.
+
 4. Targeted lint and formatting — every file the diff touches.
 5. Full production build (`pnpm build`).
 

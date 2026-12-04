@@ -8,7 +8,7 @@ Part of [Technical disposition](./technical-disposition.md). Cite these heuristi
 principles — that is the primary tool. Then research how the reference implementations solve the
 same thing, compare, and let the evidence check and strengthen your reasoning rather than replace it.
 
-**Prior art is a fact, not a decision — go and find out.** When the question *is* the prior art,
+**Prior art is a fact, not a decision — go and find out.** When the question _is_ the prior art,
 reasoning is the wrong tool entirely. Dispatch a `/research` subagent and keep working: a
 recommendation delivered before the evidence arrives tends to survive by anchoring rather than by
 being right, and costs a correction later. Two of
@@ -33,7 +33,7 @@ site as the weakest evidence there is.
 **standard** (a published spec others conform to), a **convergence** (independent implementations
 arriving at the same shape, with no spec between them), or a **borrow** (one vendor's private choice
 you liked). Convergence is strong evidence and no guarantee; a borrow is taste — and taste runs both
-ways, so a borrow can be evidence *against* the shape it carries. The test: **could you link the
+ways, so a borrow can be evidence _against_ the shape it carries. The test: **could you link the
 spec?** If not, it is not a standard. A future reader decides whether they may deviate from this
 label, and an overstated one reads as settled when it is merely copied.
 
@@ -46,13 +46,13 @@ directly. Run `pnpm vendor` to hydrate them.
   Electron-supervised server.
 - `.repos/codex` — external-harness config: layered settings, profiles, approval policy.
 
-The *product* reference for the proactive layer is a different list and lives in
+The _product_ reference for the proactive layer is a different list and lives in
 [`product.md`](./product.md).
 
 ## Speculation and scope
 
 **Enumerate before you model.** Before reasoning about how a set of things composes — precedence,
-merging, conflicts, scopes — *list the set*. Design built over an uncounted set defends itself well
+merging, conflicts, scopes — _list the set_. Design built over an uncounted set defends itself well
 and is expensive to unwind, and the list usually collapses it: the members turn out to be few, or
 identical, or to have one setting rather than many. Corollary: **one adapter means a hypothetical
 seam, two means a real one** — do not introduce a seam until something actually varies across it.
@@ -84,16 +84,16 @@ Compatibility owed to nobody has no beneficiary.
 **Fix the class, not the instance.** When a bug's cause is structural, the correct fix changes the
 structure. A guard clause that catches one instance of a systemic bug is a rejected fix, not a
 smaller one. The test: **would this fix still be needed if the system were shaped right?** If yes,
-you are patching a symptom. The same question runs at design time — *what would this look like in a
-production system* — before a shape is proposed, not only after one breaks.
+you are patching a symptom. The same question runs at design time — _what would this look like in a
+production system_ — before a shape is proposed, not only after one breaks.
 
 **Complexity is earned by depth.** Complexity belongs in one place callers never see. A change earns
-its complexity when the *caller* gets simpler, even where the implementation gets harder, and it
+its complexity when the _caller_ gets simpler, even where the implementation gets harder, and it
 earns the most when it makes a bug class unrepresentable rather than merely handled — then the caller
 pays nothing, because the branch it would have written no longer exists. The test: **the deletion
 test** — imagine deleting the module; if complexity vanishes it was a pass-through, and if complexity
 reappears across N callers it was earning its keep. The vocabulary for this is the `codebase-design`
-skill's: *deep*, *shallow*, *seam*, *interface*.
+skill's: _deep_, _shallow_, _seam_, _interface_.
 
 **The structural fix is the ticket.** When a ticket's problem is caused by the structure, changing
 the structure is the correct scope and the one-line fix is the out-of-scope one. Where the

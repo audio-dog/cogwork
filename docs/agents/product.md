@@ -26,8 +26,8 @@ is a peer workflow over the same runtime, never another stage bolted onto the pi
 ([#168](https://github.com/taylorfsteele/cogwork/issues/168))
 
 **The general loop is sense → classify → schedule → act → record.** Issue-tracker-plus-coding-
-harness is its first instance. Nothing may assume that *sense* means polling a tracker or that
-*act* means running a harness — those are today's implementations of two general steps.
+harness is its first instance. Nothing may assume that _sense_ means polling a tracker or that
+_act_ means running a harness — those are today's implementations of two general steps.
 
 **The north star is a meeting to a pull request with no human in the middle.** A meeting
 mentions a bug; cogwork mints the ticket, triages it, implements it, and opens the PR. It is a
@@ -74,7 +74,7 @@ disposition's line is for.
 
 ## Where it is going
 
-Three capabilities. They are deliberately unnumbered — the *order* they arrive in is the
+Three capabilities. They are deliberately unnumbered — the _order_ they arrive in is the
 tracker's business, and phase numbers are the part that goes stale.
 
 **Mission control** — a desktop control tower over the AFK agents. Ambient confidence that
@@ -82,7 +82,7 @@ everything is moving, live runs watchable as they happen, and the ability to act
 few decisions the pipeline cannot self-resolve. It informs and offers override; it does not gate.
 
 **The owned runtime** — cogwork owns the model loop rather than renting it. A first-party runner
-registered *behind* the existing harness seam, beside the external CLI harnesses rather than
+registered _behind_ the existing harness seam, beside the external CLI harnesses rather than
 replacing them, with bring-your-own-provider credentials. Harnesses exist to run coding sessions;
 everything else runs on the owned layer.
 
@@ -130,7 +130,7 @@ layer is another. Nothing may assume that acting means running a harness.
 
 **Feldspar** (`~/sites/feldspar`) is the product model for the proactive layer — prepared next
 steps over briefings, precision over recall, human-approved plans. Take its product lessons, not
-its code. Reference *implementations* for technical questions are a different list and live in
+its code. Reference _implementations_ for technical questions are a different list and live in
 the technical disposition.
 
 ## Where the reasoning lives

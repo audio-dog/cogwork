@@ -20,7 +20,7 @@ the code, non-obvious rejected alternatives) and the note that "The explicit no-
 the yes-s."
 
 **ADR format bar: one paragraph is enough.** "That's it. An ADR can be a single paragraph. The value
-is in recording *that* a decision was made and *why*, not in filling out sections."
+is in recording _that_ a decision was made and _why_, not in filling out sections."
 
 **`CONTEXT.md`: a project-specificity test**
 ([`CONTEXT-FORMAT.md`](https://github.com/mattpocock/skills/blob/6654f6b/skills/engineering/domain-modeling/CONTEXT-FORMAT.md)):

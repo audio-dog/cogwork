@@ -18,7 +18,7 @@ The consequences are worth stating precisely:
   "Legacy arrays already replace wholesale" (`config/src/merge.rs:133`).
 - **Scalars replace.** Same branch.
 
-So the base rule *is* uniform: "tables merge, leaves replace". Where per-key behaviour appears, it
+So the base rule _is_ uniform: "tables merge, leaves replace". Where per-key behaviour appears, it
 appears as four special cases inside the merge function itself:
 
 1. **Key aliasing.** Legacy key names are normalized to canonical ones on both sides before merging,
@@ -28,7 +28,7 @@ appears as four special cases inside the merge function itself:
    promotes/folds between the two representations rather than clobbering
    (`config/src/merge.rs:78-92`).
 3. **`shell_environment_policy`** has two mutually exclusive filter representations (`filters` map
-   vs legacy `exclude`/`include_only` arrays). An overlay that picks one representation *deletes*
+   vs legacy `exclude`/`include_only` arrays). An overlay that picks one representation _deletes_
    the other's fields from the base rather than reconciling them (`config/src/merge.rs:135-155`).
 4. **Key normalization before comparison** for two specific paths: `permissions.*.network.domains`
    keys are host-normalized, and `shell_environment_policy.filters` keys are lower-cased, so that

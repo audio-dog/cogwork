@@ -10,7 +10,7 @@ for opencode) served as JSON:
 - `https://models.dev/catalog.json` — both combined (~150 providers, ~5,300 provider-model rows).
 
 **TanStack AI** ([tanstack.com/ai/latest](https://tanstack.com/ai/latest)) provides the
-*compile-time* half: each adapter (`@tanstack/ai-openai`, `-anthropic`, `-gemini`, `-openrouter`,
+_compile-time_ half: each adapter (`@tanstack/ai-openai`, `-anthropic`, `-gemini`, `-openrouter`,
 …) type-gates model IDs, per-model `modelOptions`, content modalities, and provider-tool pairings
 — invalid model names or incompatible tools are TypeScript errors
 ([per-model type safety](https://tanstack.com/ai/latest/docs/advanced/per-model-type-safety),

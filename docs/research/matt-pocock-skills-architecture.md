@@ -4,7 +4,7 @@ Date: 2026-08-24. Primary source: [mattpocock/skills](https://github.com/mattpoc
 commit [`6654f6b`](https://github.com/mattpocock/skills/commit/6654f6b60cd9d5be8b54c6fafe44346dabeb3b76)
 (cloned and read on disk), plus the older copies installed at `~/.claude/skills/`.
 
-**Question:** We are designing a durable *product context* document for this repo, consumed by the
+**Question:** We are designing a durable _product context_ document for this repo, consumed by the
 AFK grilling workflow (a `griller` subagent interviews an `understudy` subagent that answers in the
 maintainer's place from the repo's written record). How is Matt Pocock's collection architected, so
 we can wire the new doc in the same idiom and keep the workflow repo-agnostic?

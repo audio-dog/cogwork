@@ -7,7 +7,7 @@
 
 > If you include a manifest, `name` is the only required field.
 
-`version` is optional, and the docs describe it as a *pin*, not a label:
+`version` is optional, and the docs describe it as a _pin_, not a label:
 
 > Optional. Semantic version. Setting this pins the plugin to that version string, so users only receive
 > updates when you bump it, except for a `command` source. If also set in the marketplace entry,
@@ -69,14 +69,14 @@ Code version does not support.`"
 
 Verified against the frontmatter/config field tables for each component type:
 
-| Component | Version field? | Source |
-|---|---|---|
-| Skills (`SKILL.md`) | **No.** Allowed properties are `allowed-tools, compatibility, description, license, metadata, name` | [skills](https://code.claude.com/docs/en/skills) |
-| Subagents | **No** — `name`, `description`, `tools`, `model`, `effort`, `maxTurns`, `memory`, `isolation`, … | [sub-agents](https://code.claude.com/docs/en/sub-agents) |
-| Slash commands | **No** | [plugins-reference](https://code.claude.com/docs/en/plugins-reference) |
-| Hooks (`hooks.json`) | **No** | [hooks](https://code.claude.com/docs/en/hooks) |
-| MCP servers (`.mcp.json`) | **No** | [mcp](https://code.claude.com/docs/en/mcp) |
-| LSP servers (`.lsp.json`) | **No** | [plugins-reference](https://code.claude.com/docs/en/plugins-reference) |
+| Component                 | Version field?                                                                                      | Source                                                                 |
+| ------------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Skills (`SKILL.md`)       | **No.** Allowed properties are `allowed-tools, compatibility, description, license, metadata, name` | [skills](https://code.claude.com/docs/en/skills)                       |
+| Subagents                 | **No** — `name`, `description`, `tools`, `model`, `effort`, `maxTurns`, `memory`, `isolation`, …    | [sub-agents](https://code.claude.com/docs/en/sub-agents)               |
+| Slash commands            | **No**                                                                                              | [plugins-reference](https://code.claude.com/docs/en/plugins-reference) |
+| Hooks (`hooks.json`)      | **No**                                                                                              | [hooks](https://code.claude.com/docs/en/hooks)                         |
+| MCP servers (`.mcp.json`) | **No**                                                                                              | [mcp](https://code.claude.com/docs/en/mcp)                             |
+| LSP servers (`.lsp.json`) | **No**                                                                                              | [plugins-reference](https://code.claude.com/docs/en/plugins-reference) |
 
 Worth noting: `SKILL.md` accepts a `compatibility` field — "Environment requirements for the skill, such
 as intended products or system prerequisites… Accepts a string of up to 500 characters." But the docs are

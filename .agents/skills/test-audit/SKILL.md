@@ -34,13 +34,13 @@ it exercises, and screens every test: name, in one sentence, the behavior a call
 test went away. A test with no such sentence is a suspect. These cull shapes are the usual reasons;
 each is a local name for a hunt-list shape, and the rulebook's definition governs:
 
-| Cull shape | Looks like | Hunt-list shape |
-| --- | --- | --- |
-| Existence | "the command is registered", "the export is defined", "the component renders", `isDefined` | Assertion-free |
-| Compiler-owned | type-level `Expect<Equal<…>>`, a schema decoding its own literal | Declared, not exercised |
-| Vendor freeze | replays a mocked vendor payload and reads the mock back; pins the vendor's field names | The double does the work |
-| Feature, not contract | "user can open settings" with no input, output, permission, error, or data written | Oversold name |
-| Chrome | copy, help text, class names, icon presence, labels | Implementation-coupled |
+| Cull shape            | Looks like                                                                                 | Hunt-list shape          |
+| --------------------- | ------------------------------------------------------------------------------------------ | ------------------------ |
+| Existence             | "the command is registered", "the export is defined", "the component renders", `isDefined` | Assertion-free           |
+| Compiler-owned        | type-level `Expect<Equal<…>>`, a schema decoding its own literal                           | Declared, not exercised  |
+| Vendor freeze         | replays a mocked vendor payload and reads the mock back; pins the vendor's field names     | The double does the work |
+| Feature, not contract | "user can open settings" with no input, output, permission, error, or data written         | Oversold name            |
+| Chrome                | copy, help text, class names, icon presence, labels                                        | Implementation-coupled   |
 
 An adapter test about _our_ interface is no vendor freeze: the request we send, how a vendor response
 maps to our domain type, which vendor errors we classify how. Most suspects in a mature suite are
@@ -67,11 +67,11 @@ For each suspect:
 2. Run the package's tests: `pnpm --filter <package> test`.
 3. Record every test that went red, then restore the file.
 
-| Mutation result | Verdict |
-| --- | --- |
-| The suspect stays green | It guards nothing it names: **delete**, or **rename** it to what it does guard |
+| Mutation result                  | Verdict                                                                               |
+| -------------------------------- | ------------------------------------------------------------------------------------- |
+| The suspect stays green          | It guards nothing it names: **delete**, or **rename** it to what it does guard        |
 | The suspect goes red with others | Duplicate guard: keep the one at the strongest seam; **merge** or **delete** the rest |
-| Only the suspect goes red | Sole guard: **keep**, or **move** it to the seam when its shape is on the hunt list |
+| Only the suspect goes red        | Sole guard: **keep**, or **move** it to the seam when its shape is on the hunt list   |
 
 A compiler-owned suspect takes a type mutation: break the type it pins, swap two branded arguments
 at a production caller, and run the package's `typecheck`. A red typecheck is the guard, and the

@@ -25,7 +25,7 @@ The engine's seam is already the right shape:
   "A settled run reads back through the same seam it was written through"
   (`packages/engine/src/run-recorder.ts:96-106`) — and the daemon uses it to serve history to
   every watch (`packages/engine/src/daemon.ts:159`). A replay runner is that same decode,
-  pointed at the *front* of the pipeline instead of the back: emit the decoded events as its
+  pointed at the _front_ of the pipeline instead of the back: emit the decoded events as its
   `run` stream, and everything downstream — executor fold (`Stream.runFoldEffect`,
   `packages/engine/src/executor.ts:781`), recorder, ledger insert, event bus, NDJSON socket,
   Electron IPC, renderer fold — is the real code under real load.

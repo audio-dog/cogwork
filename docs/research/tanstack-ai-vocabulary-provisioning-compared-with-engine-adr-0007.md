@@ -9,12 +9,12 @@ without using `defineWorkspace` projection on the first-party `chat()` path."
 **Verdict: overlapping in intent, materially different in three respects — and directly opposed on
 the one that ADR 0007 treats as its rationale.**
 
-*Where they agree.* Both take "a skill is a directory containing `SKILL.md` plus sibling files,"
+_Where they agree._ Both take "a skill is a directory containing `SKILL.md` plus sibling files,"
 both make it reachable to the agent by putting it on a filesystem the agent can read, and both
 accept that the `SKILL.md` body may separately be injected into the prompt. ADR 0007's citation of
 "skills are files on disk" is a fair reading of `gitSkill` + `fileSkill` + `discoverSkillDirs`.
 
-*Where they differ.*
+_Where they differ._
 
 1. **Destination — this is the real conflict.** ADR 0007's defining constraint is "**not** into the
    driven worktree… without dirtying git," and its rejected option list contains "**Copy skills
@@ -35,16 +35,16 @@ accept that the `SKILL.md` body may separately be injected into the prompt. ADR 
 
 3. **Mechanism and timing.** TanStack provisioning is two-phase (harness-agnostic
    `bootstrapWorkspace`, then per-harness `projectWorkspace` gated by an on-disk marker), keyed to
-   a sandbox's creation, and *portable* — the same `defineWorkspace` is re-rendered per harness.
+   a sandbox's creation, and _portable_ — the same `defineWorkspace` is re-rendered per harness.
    ADR 0007's skill-provision is a single host-side copy on the first-party `chat()` path, with no
    sandbox, no projection step, and no marker; the ADR says so directly ("without using
    `defineWorkspace` projection on the first-party `chat()` path"). The ADR 0010 amendment then
    extends the provisioned path to every harness runner, which is a projection-shaped move made
    without projection machinery.
 
-*Naming implication.* Using "provision" for both is defensible — TanStack's own use is loose enough
+_Naming implication._ Using "provision" for both is defensible — TanStack's own use is loose enough
 to cover "put the agent's environment in place" — but the sentence in ADR 0007 claiming to mirror
 TanStack should not be read as claiming placement parity. If cogwork wants to keep the word
-"provision" *and* be precise, the honest framing is: same verb, same noun (`skill`), **opposite
+"provision" _and_ be precise, the honest framing is: same verb, same noun (`skill`), **opposite
 destination**, and a narrower scope. If a distinguishing term is wanted, "host-side skill
 provision" states the difference in two extra words and needs no new vocabulary.

@@ -23,5 +23,5 @@ An occurrence entry's parameter that bounds how far back its Trigger source read
 _Avoid_: Replay window, backfill
 
 **Quiet period**:
-An ambient Slack Trigger's parameter: how long a conversation must stay silent before the Trigger fires, so one Run reads a finished exchange. Beside it, *at most every* bounds how often one conversation fires.
-_Avoid_: Debounce, delay, cooldown (that is *at most every*)
+An ambient Slack Trigger's parameter: how long a conversation must stay silent before the Trigger fires, so one Run reads a finished exchange. Beside it, _at most every_ bounds how often one conversation fires.
+_Avoid_: Debounce, delay, cooldown (that is _at most every_)

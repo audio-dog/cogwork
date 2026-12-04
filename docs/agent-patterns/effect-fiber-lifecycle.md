@@ -13,14 +13,14 @@ Every fiber has an owner, and its failure must land somewhere.
 
 ## Choose the smallest operator
 
-| Need | Prefer |
-| --- | --- |
-| Background work tied to the current workflow | `Effect.forkChild` |
-| Background work tied to a service's lifetime | `Effect.forkScoped` inside the owning layer |
-| A registry of running fibers keyed by domain id | `FiberMap` |
-| A dynamic set of fibers with await and clear | `FiberSet` |
-| Hand a result to a waiting caller across fibers | `Deferred`, completed on every exit path |
-| Run effects from a Promise-shaped callback | `FiberSet.makeRuntimePromise` |
+| Need                                            | Prefer                                      |
+| ----------------------------------------------- | ------------------------------------------- |
+| Background work tied to the current workflow    | `Effect.forkChild`                          |
+| Background work tied to a service's lifetime    | `Effect.forkScoped` inside the owning layer |
+| A registry of running fibers keyed by domain id | `FiberMap`                                  |
+| A dynamic set of fibers with await and clear    | `FiberSet`                                  |
+| Hand a result to a waiting caller across fibers | `Deferred`, completed on every exit path    |
+| Run effects from a Promise-shaped callback      | `FiberSet.makeRuntimePromise`               |
 
 ## Supervise the worker loop
 
@@ -39,7 +39,7 @@ const drain = Queue.take(queue).pipe(
   ),
   Effect.forever,
 );
-yield* Effect.forkScoped(drain);
+yield * Effect.forkScoped(drain);
 ```
 
 `Deferred.failCause` type-checks here because the loop body's typed errors are already handled, so the handler receives a `Cause<never>`. When the body keeps a typed error channel, make the receipt a `Deferred<A, E>` so failures fit.
@@ -54,10 +54,10 @@ Two rules make the seam safe:
 A `Ref<Map<Id, Fiber>>` with `register`, `unregister`, and `cancel` reimplements `FiberMap` with two bugs: the read-then-interrupt in `cancel` is not atomic, and every caller must remember `Effect.ensuring(unregister)` or leak an entry.
 
 ```ts
-const fibers = yield* FiberMap.make<RunId>();
+const fibers = yield * FiberMap.make<RunId>();
 
 // registration: run the work through the map, keyed by run id
-const fiber = yield* FiberMap.run(fibers, runId, claimedRun);
+const fiber = yield * FiberMap.run(fibers, runId, claimedRun);
 
 // cancellation: interrupts the fiber if present, no-op otherwise
 const cancel = (runId: RunId) => FiberMap.remove(fibers, runId);
@@ -86,7 +86,7 @@ Acquire a runner once, in the scope where the callback set is constructed, and c
 
 ```ts
 // in the scoped constructor that builds the tool set
-const runPromise = yield* FiberSet.makeRuntimePromise<HttpClient.HttpClient>();
+const runPromise = yield * FiberSet.makeRuntimePromise<HttpClient.HttpClient>();
 
 // each Promise-shaped handler becomes a thin adapter
 (args: unknown): Promise<Result> =>
