@@ -1,0 +1,33 @@
+apps/cli/src/platform-failure.ts
+  s_6cc9c742b595db::t_78ab718c620419 1-10
+apps/cli/src/platform-fixtures.ts
+  s_6cc9c742b595db::t_aa2fbb92592026 24-25
+apps/cli/src/platform-setup-command.test.ts
+  s_6cc9c742b595db::t_78119461b988ac 8
+apps/cli/src/platform-subprocess.ts
+  s_6cc9c742b595db::t_03fe215da1c6bc 1-21
+apps/cli/src/platform-worktree-fs.test.ts
+  s_6cc9c742b595db::t_c45341a62fe00c 11,27,137-217
+apps/cli/src/platform-worktree-fs.ts
+  s_6cc9c742b595db::t_0d7e2e3f4d9f49 1-147
+apps/cli/src/platform.ts
+  s_6cc9c742b595db::t_4a21a9439e44d4 1,18-20
+configs/sensor/count-worktree-git-invocations.ts
+  s_6cc9c742b595db::t_4ddbc42f85a80a 15-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7864b41731087fd2713eb8dc5a43f8a30aeb0599",
+  "prompts": {},
+  "sessions": {
+    "s_6cc9c742b595db": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ee610146-d52d-46fa-8e87-17b7bf66474a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
