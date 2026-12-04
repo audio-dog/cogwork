@@ -1,0 +1,19 @@
+apps/cli/src/platform-worktree-fs.test.ts
+  s_6cc9c742b595db::t_27ad6a83c1adae 137,175,215
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f0e2d9fd862c77dbb4807a208bb2e8bc9fd5fcc7",
+  "prompts": {},
+  "sessions": {
+    "s_6cc9c742b595db": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ee610146-d52d-46fa-8e87-17b7bf66474a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
