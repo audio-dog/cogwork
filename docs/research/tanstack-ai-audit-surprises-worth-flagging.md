@@ -1,0 +1,6 @@
+## Surprises worth flagging
+
+1. **TanStack ships much more of the presumed "we own" list than the ticket assumed.** A permission policy engine, a persistence package with pending-interrupt storage, resumable streams, queue/interrupt send semantics, long-term memory, and durable sandbox runs (journal/takeover/reaper) all exist — most of it landing in the weeks around our installed version. The genuinely-ours list shrank to: durable inbox/steering, approval UX/transport, provider login flows, engine-side assembly, the Effect seam, and the `HarnessEvent` widening.
+2. **Between-turns steering is possible today** via the per-iteration `onConfig` messages splice — not documented as a steering API, but a deliberate, typed hook the engine honors before every model turn.
+3. **The approval/interrupt model is stateless by design** — a paused run is just a message list with an unanswered tool-call part. For an AFK daemon this is ideal: persistence of the transcript *is* persistence of the pause.
+4. **Version drift is the top operational risk.** Docs (`main`) and installed 0.42.0 disagree on real API surface (interrupts, `onShouldContinue`, `maxToolCalls`). Everything here needs re-verification against the pinned version at build time.
