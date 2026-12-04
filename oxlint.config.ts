@@ -17,22 +17,7 @@ export default defineConfig({
   options: {
     reportUnusedDisableDirectives: "error",
   },
-  ignorePatterns: [
-    "**/*.gen.ts",
-    "configs/lint/tests/fixtures/**",
-    ".agent/**",
-    ".agents/**",
-    ".claude/**",
-    ".codex/**",
-    ".continue/**",
-    ".cursor/**",
-    ".gemini/**",
-    ".opencode/**",
-    ".pi/**",
-    ".roo/**",
-    ".windsurf/**",
-    "configs/lint/anti-slop/**",
-  ],
+  ignorePatterns: ["**/*.gen.ts", "configs/lint/anti-slop/**", "configs/lint/tests/fixtures/**"],
   rules: {
     "cogwork/no-bare-exit-failure": "error",
     "cogwork/no-effect-step-const-staging": "error",
