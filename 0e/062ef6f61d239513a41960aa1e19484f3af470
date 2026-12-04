@@ -1,0 +1,26 @@
+.agents/skills/test-audit/SKILL.md
+  s_eaeacddc201726::t_319bb2dff133ea 18-22
+  s_eaeacddc201726::t_10f92e3ed33421 76-79
+  s_eaeacddc201726::t_ab2853b9374c14 91-100
+  s_eaeacddc201726::t_06cd56565c6711 31-49,51-52
+  s_eaeacddc201726::t_1dbc3cc301d497 3
+  s_eaeacddc201726::t_e768587453d262 126-129
+docs/agent-patterns/test-value.md
+  s_eaeacddc201726::t_4dfbbee11197b2 48-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0e062ef6f61d239513a41960aa1e19484f3af470",
+  "prompts": {},
+  "sessions": {
+    "s_eaeacddc201726": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "efe9ac84-e067-48c2-b977-19d76b067504",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
