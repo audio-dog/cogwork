@@ -163,35 +163,25 @@ describe("file-backed credential store", () => {
     ),
   );
 
-  it.effect("falls back to the env key when the file is absent", () =>
-    onDisk(({ filePath }) =>
+  it.effect.each([
+    { case: "is absent", arrange: () => Effect.void },
+    {
+      case: "is malformed",
+      arrange: (fs: FileSystem.FileSystem, filePath: string) => seed(fs, filePath, "{ not json"),
+    },
+    {
+      case: "has the wrong shape",
+      arrange: (fs: FileSystem.FileSystem, filePath: string) =>
+        seed(fs, filePath, `{"version":1,"credentials":[{"issueTracker":"linear"}]}`),
+    },
+  ])("falls back to the env key when the file $case", ({ arrange }) =>
+    onDisk(({ filePath, fs }) =>
       Effect.gen(function* () {
+        yield* arrange(fs, filePath);
         const store = CredentialStore.make({ stored: yield* makeFileStore(filePath) });
         const credential = yield* store.bearerToken(account);
         assert.strictEqual(credential.source, "env");
         assert.strictEqual(Redacted.value(credential.token), "env-key");
-      }),
-    ),
-  );
-
-  it.effect("falls back to the env key when the file is malformed", () =>
-    onDisk(({ filePath, fs }) =>
-      Effect.gen(function* () {
-        yield* seed(fs, filePath, "{ not json");
-        const store = CredentialStore.make({ stored: yield* makeFileStore(filePath) });
-        const credential = yield* store.bearerToken(account);
-        assert.strictEqual(credential.source, "env");
-      }),
-    ),
-  );
-
-  it.effect("falls back to the env key when the file has the wrong shape", () =>
-    onDisk(({ filePath, fs }) =>
-      Effect.gen(function* () {
-        yield* seed(fs, filePath, `{"version":1,"credentials":[{"issueTracker":"linear"}]}`);
-        const store = CredentialStore.make({ stored: yield* makeFileStore(filePath) });
-        const credential = yield* store.bearerToken(account);
-        assert.strictEqual(credential.source, "env");
       }),
     ),
   );

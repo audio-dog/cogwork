@@ -26,20 +26,23 @@ layer(NodeServices.layer)((it) => {
     }),
   );
 
-  it.effect("lists live schedule zones through the Workflow catalog", () =>
+  it.effect.each([
+    { options: "schedule zones", entry: "schedule.daily", parameter: "zone", listed: "America/New_York" },
+    { options: "sweep idle days", entry: "schedule.sweep", parameter: "idle-days", listed: "30" },
+  ])("lists live $options through the Workflow catalog", ({ entry, parameter, listed }) =>
     Effect.gen(function* () {
       const storePath = yield* temporaryStore();
       const options = yield* withWorkflows(storePath, ({ listOptions }) =>
         listOptions({
-          entry: WorkflowCatalogEntry.fields.key.make("schedule.daily"),
-          parameter: "zone",
+          entry: WorkflowCatalogEntry.fields.key.make(entry),
+          parameter,
           workspaces: [],
         }),
       );
 
       assert.include(
         options.map(({ value }) => value),
-        "America/New_York",
+        listed,
       );
     }),
   );
@@ -61,24 +64,6 @@ layer(NodeServices.layer)((it) => {
         { value: "first", name: "first", listedIn: [first] },
         { value: "second", name: "second", listedIn: [second] },
       ]);
-    }),
-  );
-
-  it.effect("lists live sweep idle days through the Workflow catalog", () =>
-    Effect.gen(function* () {
-      const storePath = yield* temporaryStore();
-      const options = yield* withWorkflows(storePath, ({ listOptions }) =>
-        listOptions({
-          entry: WorkflowCatalogEntry.fields.key.make("schedule.sweep"),
-          parameter: "idle-days",
-          workspaces: [],
-        }),
-      );
-
-      assert.include(
-        options.map(({ value }) => value),
-        "30",
-      );
     }),
   );
 });

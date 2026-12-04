@@ -285,65 +285,27 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
     }).pipe(Effect.provide(RemoteUrls.layer)),
   );
 
-  it.effect("reports a required remote that is not GitHub", () =>
+  it.effect.each([
+    { name: "gitlab-ssh", remoteUrl: "git@gitlab.com:colonylabs/cogwork.git" },
+    { name: "http", remoteUrl: "http://github.com/colonylabs/cogwork.git" },
+    { name: "https-query", remoteUrl: "https://github.com/colonylabs/cogwork.git?token=secret" },
+    { name: "https-fragment", remoteUrl: "https://github.com/colonylabs/cogwork.git#readme" },
+  ])("rejects the unsupported $name remote form", ({ name, remoteUrl }) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-workspace-registry-remote-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: `cogwork-workspace-registry-${name}-` });
       const storePath = path.join(root, "control.db");
-      const checkoutPath = yield* makeCheckout(root, "unsupported");
-      const unsupportedGit = gitLayerFor(() => Effect.succeed("git@gitlab.com:colonylabs/cogwork.git"));
-      const context = yield* Layer.build(layerAt(storePath).pipe(Layer.provide(unsupportedGit)));
+      const checkoutPath = yield* makeCheckout(root, name);
+      const remotes = yield* RemoteUrls;
+      yield* Ref.set(remotes, new Map([[`${checkoutPath}:origin`, remoteUrl]]));
+      const context = yield* Layer.build(layerAt(storePath).pipe(Layer.provide(remoteUrlsGitLayer)));
       const management = Context.get(context, WorkspaceManagement);
-
-      const change = yield* management.register(githubRegistration("unsupported", checkoutPath));
+      const change = yield* management.register(githubRegistration(name, checkoutPath));
 
       if (Predicate.isTagged(change, "Registered")) return assert.fail("expected registration to fail");
       assert.include(change.failure.message, 'Remote "origin"');
       assert.include(change.failure.message, "not a supported GitHub SSH or HTTPS remote");
-    }),
-  );
-
-  it.effect("rejects insecure or malformed GitHub remotes", () =>
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({
-        prefix: "cogwork-workspace-registry-invalid-remote-",
-      });
-      const storePath = path.join(root, "control.db");
-      const cases = [
-        { name: "http", remoteUrl: "http://github.com/colonylabs/cogwork.git" },
-        { name: "query", remoteUrl: "https://github.com/colonylabs/cogwork.git?token=secret" },
-        { name: "fragment", remoteUrl: "https://github.com/colonylabs/cogwork.git#readme" },
-      ] as const;
-      const remotes = yield* RemoteUrls;
-      const checkouts = yield* Effect.forEach(cases, ({ name }) => makeCheckout(root, name), {
-        concurrency: 1,
-      });
-      yield* Ref.set(
-        remotes,
-        new Map(cases.map(({ remoteUrl }, index) => [`${checkouts[index]}:origin`, remoteUrl])),
-      );
-      const context = yield* Layer.build(layerAt(storePath).pipe(Layer.provide(remoteUrlsGitLayer)));
-      const management = Context.get(context, WorkspaceManagement);
-      const changes = yield* Effect.forEach(
-        cases,
-        ({ name }, index) => management.register(githubRegistration(name, checkouts[index] ?? "")),
-        { concurrency: 1 },
-      );
-
-      assert.deepStrictEqual(
-        changes.map((change) => change._tag),
-        ["Failed", "Failed", "Failed"],
-      );
-      assert.isTrue(
-        changes.every(
-          (change) =>
-            Predicate.isTagged(change, "Failed") &&
-            change.failure.message.includes("not a supported GitHub SSH or HTTPS remote"),
-        ),
-      );
     }).pipe(Effect.provide(RemoteUrls.layer)),
   );
 

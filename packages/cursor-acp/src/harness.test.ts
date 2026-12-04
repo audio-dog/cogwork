@@ -463,21 +463,20 @@ layer(harnessRunnerLayer)("cursorRunner", (it) => {
 });
 
 describe("estimatedUsage", () => {
-  it("counts tokens as ceil(chars / 4) and marks the result estimated", () => {
-    assert.deepStrictEqual(estimatedUsage(40, 20), {
-      promptTokens: 10,
-      completionTokens: 5,
-      totalTokens: 15,
-      estimated: true,
-    });
-  });
-
-  it("rounds partial tokens up so any output still shows a count", () => {
-    assert.deepStrictEqual(estimatedUsage(3, 1), {
-      promptTokens: 1,
-      completionTokens: 1,
-      totalTokens: 2,
-      estimated: true,
-    });
+  it.each([
+    {
+      name: "counts tokens as ceil(chars / 4) and marks the result estimated",
+      promptChars: 40,
+      outputTextChars: 20,
+      usage: { promptTokens: 10, completionTokens: 5, totalTokens: 15, estimated: true },
+    },
+    {
+      name: "rounds partial tokens up so any output still shows a count",
+      promptChars: 3,
+      outputTextChars: 1,
+      usage: { promptTokens: 1, completionTokens: 1, totalTokens: 2, estimated: true },
+    },
+  ])("$name", ({ promptChars, outputTextChars, usage }) => {
+    assert.deepStrictEqual(estimatedUsage(promptChars, outputTextChars), usage);
   });
 });

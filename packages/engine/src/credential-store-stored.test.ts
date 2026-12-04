@@ -162,13 +162,6 @@ describe("CredentialStore (stored)", () => {
       const credential = yield* store.bearerToken(account);
       assert.strictEqual(credential.source, "stored-oauth");
       assert.strictEqual(Redacted.value(credential.token), "oauth-token");
-    }).pipe(withStored([stored("acme", storedToken(far))])),
-  );
-
-  it.effect("reports the identity discovered alongside the stored token", () =>
-    Effect.gen(function* () {
-      const store = yield* CredentialStore;
-      const credential = yield* store.bearerToken(account);
       assert.deepStrictEqual(credential.identity, { organization: "acme", actorUserId: "bot-acme" });
     }).pipe(withStored([stored("acme", storedToken(far))])),
   );

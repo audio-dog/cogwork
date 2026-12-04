@@ -54,44 +54,16 @@ describe("codexRunner failures", { timeout: 30_000 }, () => {
       }).pipe(Effect.scoped),
     );
 
-    it.effect("keeps emitted provider failures retryable", () =>
+    it.effect.each([
+      { name: "emitted provider failures", turnError: "network-reset" },
+      { name: "executable wording in emitted turn failures", turnError: "spawn-codex-ENOENT" },
+      { name: "incompatible wording in emitted turn failures", turnError: "incompatible-tool-output" },
+    ])("keeps $name retryable", ({ turnError }) =>
       Effect.gen(function* () {
         const handle = yield* createSandbox();
         const checkoutPath = yield* initializeRepository(handle);
         const harness = Harness.make([
-          runner({ codexExecutable: fakeCodexExecutable(" --fake-turn-error=network-reset") }),
-        ]);
-        const error = yield* harness
-          .run(makeRequest({ checkoutPath, session: freshSession }))
-          .pipe(Stream.runDrain, Effect.flip);
-
-        assert.strictEqual(error.reason, "turn");
-        assert.isTrue(error.retryable);
-      }).pipe(Effect.scoped),
-    );
-
-    it.effect("keeps executable wording in emitted turn failures retryable", () =>
-      Effect.gen(function* () {
-        const handle = yield* createSandbox();
-        const checkoutPath = yield* initializeRepository(handle);
-        const harness = Harness.make([
-          runner({ codexExecutable: fakeCodexExecutable(" --fake-turn-error=spawn-codex-ENOENT") }),
-        ]);
-        const error = yield* harness
-          .run(makeRequest({ checkoutPath, session: freshSession }))
-          .pipe(Stream.runDrain, Effect.flip);
-
-        assert.strictEqual(error.reason, "turn");
-        assert.isTrue(error.retryable);
-      }).pipe(Effect.scoped),
-    );
-
-    it.effect("keeps incompatible wording in emitted turn failures retryable", () =>
-      Effect.gen(function* () {
-        const handle = yield* createSandbox();
-        const checkoutPath = yield* initializeRepository(handle);
-        const harness = Harness.make([
-          runner({ codexExecutable: fakeCodexExecutable(" --fake-turn-error=incompatible-tool-output") }),
+          runner({ codexExecutable: fakeCodexExecutable(` --fake-turn-error=${turnError}`) }),
         ]);
         const error = yield* harness
           .run(makeRequest({ checkoutPath, session: freshSession }))

@@ -28,22 +28,17 @@ describe("CredentialStore (env)", () => {
     }).pipe(withEnv({ LINEAR_API_KEY: "test-key", OTHER_LINEAR_KEY: "other-key" })),
   );
 
-  it.effect("fails when the env var is unset", () =>
+  it.effect.each<{ readonly state: string; readonly env: Record<string, string> }>([
+    { state: "is unset", env: {} },
+    { state: "holds only whitespace", env: { LINEAR_API_KEY: "  " } },
+  ])("fails when the env var $state", ({ env }) =>
     Effect.gen(function* () {
       const store = yield* CredentialStore;
       const error = yield* Effect.flip(store.bearerToken(account));
       assert.strictEqual(error.account, "AUD");
       assert.include(error.message, "LINEAR_API_KEY");
       assert.isFalse(error.retryable);
-    }).pipe(withEnv({})),
-  );
-
-  it.effect("fails when the env var holds only whitespace", () =>
-    Effect.gen(function* () {
-      const store = yield* CredentialStore;
-      const error = yield* Effect.flip(store.bearerToken(account));
-      assert.include(error.message, "LINEAR_API_KEY");
-    }).pipe(withEnv({ LINEAR_API_KEY: "  " })),
+    }).pipe(withEnv(env)),
   );
 
   it.layer(CredentialLogProbe.captureLayer)("logging", (it) => {
