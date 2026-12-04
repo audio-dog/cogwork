@@ -1,0 +1,39 @@
+apps/cli/src/commands.test.ts
+  s_eaeacddc201726::t_7c4590803f1aae 27
+packages/engine/src/github/index.ts
+  s_eaeacddc201726::t_ea4718258556bc 10
+apps/desktop/src/renderer/src/features/customize-facets.test.ts
+  s_eaeacddc201726::t_476acffb159c1f 3
+packages/contracts/src/plugin.test.ts
+  s_eaeacddc201726::t_3fa6ae0a86fc0e 5
+packages/engine/src/worktree-naming.test.ts
+  s_eaeacddc201726::t_d69317e7d91afb 3
+packages/engine/src/workflow-catalog.test.ts
+  s_eaeacddc201726::t_834af0c60a82dd 6
+apps/cli/src/workspace-commands.test.ts
+  s_eaeacddc201726::t_fe9a52d5f1b2b7 7
+packages/cursor-acp/src/model.test.ts
+  s_eaeacddc201726::t_4d2a862e9bea94 12
+packages/engine/src/run-ledger.test.ts
+  s_eaeacddc201726::t_cb07a8e69777f9 6
+packages/engine/src/control-store-locking.test.ts
+  s_eaeacddc201726::t_cef7cfc90ca4a2 14
+packages/engine/src/workflow-fixtures.ts
+  s_eaeacddc201726::t_779dc99b7a2adf 40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fc74f584c2806c0415174064a4d0e4f7622c876b",
+  "prompts": {},
+  "sessions": {
+    "s_eaeacddc201726": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "efe9ac84-e067-48c2-b977-19d76b067504",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
