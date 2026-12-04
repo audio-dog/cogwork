@@ -240,7 +240,7 @@ describe("WorkingCopies", () => {
       const refusal = Option.getOrNull(Exit.findErrorOption(yield* Effect.exit(Fiber.join(publish))));
 
       assert.strictEqual(
-        refusal?._tag === "WorkingCopyDaemonError" ? refusal.reason : refusal?._tag,
+        Predicate.isTagged(refusal, "WorkingCopyDaemonError") ? refusal.reason : refusal?._tag,
         "stale-revision",
       );
       const refused = yield* snapshotWhere(({ publishRefusal }) => publishRefusal !== null);
@@ -284,7 +284,7 @@ describe("WorkingCopies", () => {
       const refusal = Option.getOrNull(Exit.findErrorOption(yield* Effect.exit(Fiber.join(switched))));
 
       assert.strictEqual(
-        refusal?._tag === "WorkingCopyDaemonError" ? refusal.reason : refusal?._tag,
+        Predicate.isTagged(refusal, "WorkingCopyDaemonError") ? refusal.reason : refusal?._tag,
         "stale-revision",
       );
       assert.deepStrictEqual(

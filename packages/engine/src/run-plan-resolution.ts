@@ -35,6 +35,7 @@ import {
 } from "@cogwork/contracts";
 import * as Data from "effect/Data";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
@@ -177,7 +178,7 @@ export const harnessOptions = (operation: WorkflowOperation) =>
 
 const workContextBody = (admission: TriggerAdmission, workflow: string) => {
   const payload = admission.event.payload;
-  if (payload?._tag !== "GranolaNote") {
+  if (!Predicate.isTagged(payload, "GranolaNote")) {
     return `Scheduled instant ${admission.event.revision} for Workflow ${workflow}.`;
   }
   return [

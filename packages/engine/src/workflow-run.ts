@@ -158,7 +158,7 @@ export const make = Effect.gen(function* () {
       return "skipped" as const;
     }
     const { document, operation } = startable;
-    if (candidate.event.payload?._tag === "GranolaNoteRejected") {
+    if (Predicate.isTagged(candidate.event.payload, "GranolaNoteRejected")) {
       return yield* rejectPlan(candidate, candidate.event.payload.reason);
     }
     const current = yield* triggerObservation.recheck(candidate);

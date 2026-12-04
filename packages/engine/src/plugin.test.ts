@@ -14,6 +14,7 @@ import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
+import * as Predicate from "effect/Predicate";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
@@ -57,7 +58,7 @@ layer(NodeServices.layer)((it) => {
       const load = first.overview.plugins[0]?.contributions.find(
         (contribution) => contribution.kind === "mcp-server",
       )?.load;
-      if (load?._tag !== "Loaded") return assert.fail("expected loaded MCP server");
+      if (!Predicate.isTagged(load, "Loaded")) return assert.fail("expected loaded MCP server");
       const mcpServer = load.mcpServer;
       assert.strictEqual(mcpServer?.connectionId, linearConnection.id);
       assert.isTrue(mcpServer?.credentialAvailable);
@@ -189,7 +190,10 @@ layer(NodeServices.layer)((it) => {
 
       assert.strictEqual(failed?.load._tag, "Failed");
       assert.include(failed?.file ?? "", "linear.json");
-      assert.include(failed?.load._tag === "Failed" ? failed.load.reason : "", "bare environment");
+      assert.include(
+        Predicate.isTagged(failed?.load, "Failed") ? failed.load.reason : "",
+        "bare environment",
+      );
     }).pipe(Effect.provide(fixtureLayer())),
   );
 
@@ -215,7 +219,7 @@ layer(NodeServices.layer)((it) => {
       const overview = (yield* (yield* PluginManager).install("linear", localOwnerId)).overview;
       const load = overview.plugins[0]?.contributions[0]?.load;
 
-      assert.deepStrictEqual(load?._tag === "Loaded" ? load.mcpServer?.tools : load, expected);
+      assert.deepStrictEqual(Predicate.isTagged(load, "Loaded") ? load.mcpServer?.tools : load, expected);
     }).pipe(Effect.provide(fixtureLayer())),
   );
 
@@ -245,7 +249,7 @@ layer(NodeServices.layer)((it) => {
       const load = overview.plugins[0]?.contributions[0]?.load;
 
       assert.strictEqual(load?._tag, "Failed");
-      assert.include(load?._tag === "Failed" ? load.reason : "", reason);
+      assert.include(Predicate.isTagged(load, "Failed") ? load.reason : "", reason);
     }).pipe(Effect.provide(fixtureLayer())),
   );
 

@@ -65,7 +65,7 @@ const waitingAfterFailedRead = (error: SourceFailure) =>
 const notRead = Recheck.Matches({ workContext: undefined, stackedOn: undefined });
 
 const stackedOnOf = (selection: StackSelection | undefined) =>
-  selection?._tag === "StackedOn"
+  Predicate.isTagged(selection, "StackedOn")
     ? StackedOn.make({
         pullRequest: selection.pullRequest,
         headBranch: BranchName.make(selection.headBranch),

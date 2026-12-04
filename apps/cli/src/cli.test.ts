@@ -68,7 +68,7 @@ layer(
       if (!Predicate.isTagged(failure, "ShowHelp")) return assert.fail("expected command help");
       const error = failure.errors[0];
       assert.strictEqual(error?._tag, "InvalidValue");
-      if (error?._tag !== "InvalidValue") return assert.fail("expected invalid setting value");
+      if (!Predicate.isTagged(error, "InvalidValue")) return assert.fail("expected invalid setting value");
       assert.strictEqual(error.value, "effort");
       assert.include(error.expected, "model-options");
     }),
