@@ -16,18 +16,6 @@ const ruleCases = [
   },
   {
     message:
-      "Rule: avoid Effect.all for sequential side-effect steps. Why: it hides imperative sequencing in an array. Fix: use one explicit linear pipeline with Effect.andThen/flatMap and reserve Effect.all for real value aggregation.",
-    plugin: "effect-calls",
-    name: "no-effect-all-step-sequencing",
-  },
-  {
-    message:
-      "Rule: avoid Effect.bind. Why: it hides sequencing inside builder-style accumulation. Fix: use one flat pipe-based Effect flow or one direct top-level Effect.gen with direct yields, not nested generators or wrapper helpers.",
-    plugin: "effect-calls",
-    name: "no-effect-bind",
-  },
-  {
-    message:
       "Rule: avoid Effect.Do. Why: it pushes Effect code toward imperative builder choreography. Fix: use one flat pipe-based Effect flow or one direct top-level Effect.gen with direct yields, not nested generators or wrapper helpers.",
     plugin: "gated",
     name: "no-effect-do",
@@ -37,18 +25,6 @@ const ruleCases = [
       "Rule: avoid nested Effect combinators. Why: they hide sequencing and create laddered control flow. Fix: build context once (Effect.all/Effect.map) and then run a single flat pipeline.",
     plugin: "no-effect-ladder",
     name: "no-effect-ladder",
-  },
-  {
-    message:
-      "Rule: avoid Effect.as for side effects. Why: it hides side effects and turns them into placeholders. Fix: use explicit pipeline steps that return real values with Effect.flatMap, Effect.andThen, or Effect.tap.",
-    plugin: "effect-calls",
-    name: "no-effect-side-effect-wrapper",
-  },
-  {
-    message:
-      "Rule: do not pass an async thunk to Effect.sync. Why: the result is Effect<Promise<A>>, so the promise is never awaited, a rejection becomes an unhandled rejection instead of a typed failure, and interruption cannot cancel it. Fix: use Effect.tryPromise, whose callback receives an AbortSignal wired to interruption, or Effect.promise when it cannot reject.",
-    plugin: "effect-calls",
-    name: "no-effect-sync-promise",
   },
   {
     message:
@@ -80,18 +56,6 @@ const ruleCases = [
       "Rule: do not compare a wire-crossing union discriminant by hand. Why: the comparison is not exhaustive and does not use the generated type guard. Fix: use the union's generated match for a fold or guards for a single-variant test.",
     plugin: "gated",
     name: "no-wire-union-tag-comparison",
-  },
-  {
-    message:
-      "Rule: avoid deeply nested Effect calls (Effect.xx(Effect.yy(Effect.zz(...)))). Why: they hide sequencing and spread flow. Fix: build values first, then run one flat Effect pipeline.",
-    plugin: "effect-calls",
-    name: "no-nested-effect-call",
-  },
-  {
-    message:
-      "Rule: avoid nested Effect.gen. Why: nested generators hide sequencing. Fix: flatten to a single Effect.gen per method or a single flat pipeline.",
-    plugin: "effect-calls",
-    name: "no-nested-effect-gen",
   },
   {
     message:

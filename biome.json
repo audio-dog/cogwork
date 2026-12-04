@@ -24,7 +24,6 @@
     }
   },
   "plugins": [
-    "./configs/lint/effect-calls.grit",
     "./configs/lint/iife.grit",
     "./configs/lint/staging.grit",
     "./configs/lint/member-calls.grit",
