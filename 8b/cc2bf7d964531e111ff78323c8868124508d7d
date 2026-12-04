@@ -1,0 +1,37 @@
+docs/adr/0044-a-blocked-work-item-starts-on-the-stack-of-its-blockers.md
+  s_dcca8c20d296bf::t_0f5cbf0eb10a2c 65-76
+packages/engine/GLOSSARY-adapters.md
+  s_dcca8c20d296bf::t_dfb9a0c70766c2 14
+packages/engine/src/github/client.test.ts
+  s_dcca8c20d296bf::t_65e44546072623 14-19,45
+packages/engine/src/github/client.ts
+  s_dcca8c20d296bf::t_1a35a01373572f 151
+packages/engine/src/github/feedback.ts
+  s_dcca8c20d296bf::t_174630aa279fd3 11-21
+packages/engine/src/github/host.test.ts
+  s_dcca8c20d296bf::t_222feec65189bd 167
+packages/engine/src/github/host.ts
+  s_dcca8c20d296bf::t_ec19cbfffeea3b 36-37,69-70
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_dcca8c20d296bf::t_12a450e735b013 13,55,163
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_dcca8c20d296bf::t_a0efb8168aa027 127
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  s_dcca8c20d296bf::t_051985c98f7671 231-235
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8bcc2bf7d964531e111ff78323c8868124508d7d",
+  "prompts": {},
+  "sessions": {
+    "s_dcca8c20d296bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "06bba23a-2434-41f7-bf46-05fe63dc4248",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
