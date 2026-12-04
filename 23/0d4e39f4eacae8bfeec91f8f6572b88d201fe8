@@ -1,0 +1,119 @@
+apps/desktop/src/renderer/src/features/harnesses-view.test.ts
+  s_89bff5c8897608::t_5d9b04865f1138 146-176
+packages/engine/src/run-ledger-resume.test.ts
+  s_ac3fb3a9504723::t_87c6fa3b37cd78 80,82
+  s_eaeacddc201726::t_4b56bed4e79922 81
+  s_ac3fb3a9504723::t_5eb874eb3f195a 79,83-91,93-97
+packages/engine/src/workspace-registry-repository.test.ts
+  s_89bff5c8897608::t_218005c2052bba 288-293,297,299-302,304
+apps/cli/src/connection-commands.test.ts
+  s_18ee138f3290d2::t_f4222784021cc1 63-82,85,88
+apps/cli/src/credentials.test.ts
+  s_18ee138f3290d2::t_afb1a61e13894d 166-177,180,184
+apps/desktop/src/renderer/src/features/engine-gate.test.ts
+  s_89bff5c8897608::t_7af3bd01761463 14-31,36-41
+  s_89bff5c8897608::t_8c200076e4dc3e 5
+  s_89bff5c8897608::t_baf86b1d89aa28 13
+  s_89bff5c8897608::t_b7773dd80d4537 35
+apps/desktop/src/renderer/src/components/history-nav.test.ts
+  s_89bff5c8897608::t_cbb1413a4ca2ac 6-12
+packages/contracts/src/workflow-validation.test.ts
+  s_89bff5c8897608::t_73ef025177a9e4 482
+  s_89bff5c8897608::t_d88968617869e4 476-481,483
+packages/engine/src/worktree-ensure-reuse.test.ts
+  s_9691634acd633a::t_95b75622cb17c8 19,27,34-35
+packages/engine/src/tools/confinement.test.ts
+  s_3354fdf398fe06::t_88cc5635c56123 23-26,28
+packages/codex-cli/src/harness-failures.test.ts
+  s_3354fdf398fe06::t_bd5db464eb9444 57-61,66
+packages/engine/src/workflow-templates.test.ts
+  s_9691634acd633a::t_02406222ad1f16 93
+  s_9691634acd633a::t_6f7917106b9d67 29-31
+  s_9691634acd633a::t_06b1b0f1ad1860 41-43,52,54-55,57,66-68,77,79-80,82,95-96
+packages/engine/src/github/client-transport.test.ts
+  s_ac3fb3a9504723::t_4ced16a0324fea 63-76
+  s_3354fdf398fe06::t_a5e56fa2144061 77-79
+packages/engine/src/connection-verify.test.ts
+  s_ac3fb3a9504723::t_92046239ec9a0d 119-130,133,136
+packages/engine/src/workflow-catalog.test.ts
+  s_ac3fb3a9504723::t_a66dd0d9f9718e 29-32,37-38,45
+apps/cli/src/hand-back-command.test.ts
+  s_18ee138f3290d2::t_7dc661c9d977ae 43-54,56,59,63-71,75-78,80-81
+packages/engine/src/workflow-run-admission.test.ts
+  s_ac3fb3a9504723::t_f8f0ca50a38e4e 46
+packages/engine/src/plugin.test.ts
+  s_9691634acd633a::t_a8c789d74d278d 119-141,147,155
+packages/engine/src/ci.test.ts
+  s_ac3fb3a9504723::t_fd51bf9ba19402 38-52
+packages/engine/src/context-assembler-unsafe-names.test.ts
+  s_ac3fb3a9504723::t_0571e992888445 10-20,22,24-27
+  s_ac3fb3a9504723::t_70fd4db92cb5d6 9
+apps/cli/src/commands.test.ts
+  s_18ee138f3290d2::t_8c4839d93af51b 424-427,430
+packages/cursor-acp/src/harness.test.ts
+  s_3354fdf398fe06::t_835722647c010a 466-480
+packages/contracts/src/workspace.test.ts
+  s_89bff5c8897608::t_03f8359c278e33 23-33,35
+packages/engine/src/credential-store-env.test.ts
+  s_9691634acd633a::t_ba8c2e7fe45bfc 31
+  s_ac3fb3a9504723::t_0643499e61dbe0 32-34,41
+packages/engine/src/replay-harness.test.ts
+  s_3354fdf398fe06::t_18d0cb15f82eb4 221-224,227
+  s_3354fdf398fe06::t_c16f1acf73490a 276-291,294-295,297-298
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "230d4e39f4eacae8bfeec91f8f6572b88d201fe8",
+  "prompts": {},
+  "sessions": {
+    "s_18ee138f3290d2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "a921decc-7820-4a6b-82cf-4fd89aa23fbc",
+        "model": "claude-opus-5-5-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3354fdf398fe06": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "349060f1-697d-4c4b-87cb-586854816a9f",
+        "model": "claude-opus-5-5-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_89bff5c8897608": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "9bcef186-b52a-423e-92fd-c4d5ec4aba91",
+        "model": "claude-opus-5-5-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_9691634acd633a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "51094ca3-0a0e-488c-8030-b76f68414cc6",
+        "model": "claude-opus-5-5-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_ac3fb3a9504723": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "a8fdae90-7c2a-4827-80c0-fafd3bc66443",
+        "model": "claude-opus-5-5-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_eaeacddc201726": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "efe9ac84-e067-48c2-b977-19d76b067504",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
