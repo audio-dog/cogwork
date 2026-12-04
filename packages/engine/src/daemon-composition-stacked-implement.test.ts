@@ -26,14 +26,14 @@ const issue = (number: number) => ({
   labels: ["ready-for-agent"],
   assignees: [],
   issue_dependencies_summary: { blocked_by: 1 },
-  body: `Blocked by #${blockerOf.get(number)}.`,
+  body: "Build on the blocker.",
   state: "open",
   created_at: "2026-11-01T12:00:00Z",
 });
 
 const issues = [...blockerOf.keys()].map(issue);
 
-interface OpenPullRequest {
+interface PullRow {
   readonly number: number;
   readonly head: string;
   readonly base: string;
@@ -42,7 +42,7 @@ interface OpenPullRequest {
   stack: { readonly number: number; readonly position: number; readonly size: number } | null;
 }
 
-const pullJson = ({ number, head, base, author, stack }: OpenPullRequest) => ({
+const pullJson = ({ number, head, base, author, stack }: PullRow) => ({
   number,
   title: `Pull request ${number}`,
   html_url: `https://github.com/owner/repo/pull/${number}`,
@@ -73,7 +73,7 @@ interface Route {
 }
 
 const githubRepository = () => {
-  const pullRequests: Array<OpenPullRequest> = [
+  const pullRequests: Array<PullRow> = [
     { ...blockerPullRequest, base: "main", author: "maintainer", stack: null },
   ];
   const created: Array<{ readonly head: string; readonly base: string }> = [];
@@ -172,14 +172,13 @@ const publishingRunner: HarnessRunner = {
 const stackedScenario = () => {
   const github = githubRepository();
   const ensured: Array<EnsureOptions | undefined> = [];
-  const pushed: Array<string> = [];
   const worktrees = Layer.mock(WorktreeManager, {
     withRunOwnershipLock: (effect) => effect,
     tryWithMaintenanceLock: Effect.asSome,
     ensure: (_workspace, _item, options) => {
       ensured.push(options);
       return Effect.succeed({
-        branch: options?.branch ?? BranchName.make("2"),
+        branch: options?.branch ?? BranchName.make("unnamed"),
         path: "/worktrees/2",
         created: true,
         operationInProgress: null,
@@ -187,7 +186,7 @@ const stackedScenario = () => {
     },
     pullRequestReadiness: (_workspace, _item, branch = "", base = "") =>
       Effect.succeed(PullRequestReadiness.Ready({ headBranch: branch, baseBranch: base })),
-    pushBranch: (_workspace, branch) => Effect.sync(() => void pushed.push(branch)),
+    pushBranch: () => Effect.void,
     itemBranch: () => Effect.succeed(null),
     list: () => Effect.succeed([]),
     remove: () => Effect.void,
@@ -197,7 +196,6 @@ const stackedScenario = () => {
   return {
     github,
     ensured,
-    pushed,
     layer: testLayer({ github: github.fetch, harnessRunner: publishingRunner, worktrees }),
   };
 };
@@ -221,15 +219,16 @@ const startStackedImplement = (scenario: ReturnType<typeof stackedScenario>) =>
           blockedOnPullRequest: yield* runsOf(workspace, "#2"),
           blockedWithout: yield* runsOf(workspace, "#3"),
         },
-        startPoints: scenario.ensured.map((options) => options?.startPoint),
-        pushed: scenario.pushed,
+        ensured: scenario.ensured.map((options) => ({
+          branch: options?.branch,
+          startPoint: options?.startPoint,
+        })),
         created: scenario.github.created,
         stacks: scenario.github.stacks,
       },
       {
         runs: { blockedOnPullRequest: 1, blockedWithout: 0 },
-        startPoints: [blockerPullRequest.head],
-        pushed: ["2"],
+        ensured: [{ branch: "2", startPoint: blockerPullRequest.head }],
         created: [{ head: "2", base: blockerPullRequest.head }],
         stacks: [[blockerPullRequest.number, 11]],
       },
