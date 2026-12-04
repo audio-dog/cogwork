@@ -1,0 +1,22 @@
+packages/claude-code/GLOSSARY.md
+  h_46518a29d4dd91 44
+packages/claude-code/src/fixtures/fake-claude.mjs
+  h_46518a29d4dd91 94
+packages/claude-code/src/harness-fixtures.ts
+  h_46518a29d4dd91 405
+packages/claude-code/src/harness-host.test.ts
+  h_46518a29d4dd91 88,105-111,113-114
+packages/claude-code/src/harness.ts
+  h_46518a29d4dd91 315
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c1e9e9b530cc85a86968b577565c1ebaa01c57b6",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
