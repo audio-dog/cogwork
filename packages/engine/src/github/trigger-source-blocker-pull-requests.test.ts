@@ -30,13 +30,18 @@ const label = [{ id: "label", value: "needs-triage" }];
 const labelled = subscription("github.issue-has-label", "labelled", label);
 const filtered = (filters: ReadonlyArray<WorkflowCatalogKey>) => ({ ...labelled, filters });
 
-const pullRequest = (number: number, closes: number, stack: OpenPullRequest["stack"]): OpenPullRequest => ({
+const pullRequest = (
+  number: number,
+  closes: number,
+  stack: OpenPullRequest["stack"],
+  trustedAuthor = true,
+): OpenPullRequest => ({
   number,
   headBranch: `${closes}-work`,
   baseBranch: "main",
   draft: false,
   author: "maintainer",
-  trustedAuthor: true,
+  trustedAuthor,
   closingIssueNumbers: [closes],
   sameRepositoryHead: true,
   stack,
@@ -107,6 +112,15 @@ describe("GitHub Trigger source, Blockers have open pull requests", () => {
       verdict: { holds: false, reason: "No open pull request for these blockers: #6." },
       stackSelection: StackSelection.cases.Wait.make({
         reason: "No open pull request for these blockers: #6.",
+      }),
+    },
+    {
+      case: "waits when the blocker's only open pull request is from an untrusted author",
+      blockers: local(5),
+      openPullRequests: () => Effect.succeed([pullRequest(20, 5, null, false)]),
+      verdict: { holds: false, reason: "No open pull request for these blockers: #5." },
+      stackSelection: StackSelection.cases.Wait.make({
+        reason: "No open pull request for these blockers: #5.",
       }),
     },
     {
