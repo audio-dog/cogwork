@@ -1,0 +1,19 @@
+configs/lint/oxlint/effect.ts
+  s_399f18bd0be6ca::t_f9eade530346d9 63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f24537e94a0579f4924d6684e3965503f5783377",
+  "prompts": {},
+  "sessions": {
+    "s_399f18bd0be6ca": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32c0ab95-d12e-4f08-9a68-094babf4cbac",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
