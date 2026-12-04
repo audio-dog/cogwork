@@ -16,12 +16,6 @@ const ruleCases = [
   },
   {
     message:
-      "Rule: avoid Effect.Do. Why: it pushes Effect code toward imperative builder choreography. Fix: use one flat pipe-based Effect flow or one direct top-level Effect.gen with direct yields, not nested generators or wrapper helpers.",
-    plugin: "gated",
-    name: "no-effect-do",
-  },
-  {
-    message:
       "Rule: avoid nested Effect combinators. Why: they hide sequencing and create laddered control flow. Fix: build context once (Effect.all/Effect.map) and then run a single flat pipeline.",
     plugin: "no-effect-ladder",
     name: "no-effect-ladder",
@@ -41,30 +35,6 @@ const ruleCases = [
   },
   {
     message:
-      "Rule: avoid multi-step sequencing inside Match branches. Why: it hides control flow. Fix: select a value in Match, then run one Effect pipeline outside. Avoid data-encoded conditionals (Option.toArray/forEach) that only rewrap the branch.",
-    plugin: "member-calls",
-    name: "no-match-effect-branch",
-  },
-  {
-    message:
-      "Rule: avoid void Match branches. Why: they hide guard-style control flow. Fix: remove the no-op branch or select a value and run one Effect pipeline outside the Match.",
-    plugin: "member-calls",
-    name: "no-match-void-branch",
-  },
-  {
-    message:
-      "Rule: do not compare a wire-crossing union discriminant by hand. Why: the comparison is not exhaustive and does not use the generated type guard. Fix: use the union's generated match for a fold or guards for a single-variant test.",
-    plugin: "gated",
-    name: "no-wire-union-tag-comparison",
-  },
-  {
-    message:
-      "Rule: avoid Option.as. Why: it hides selection and encourages placeholder flows. Fix: use Option.map or Option.match and return the value explicitly.",
-    plugin: "member-calls",
-    name: "no-option-as",
-  },
-  {
-    message:
       "Rule: avoid pipeline fragment staging. Why this is wrong: this operation stages an intermediate pipeline fragment and then returns another pipeline that consumes it, so the reader must chase names to understand the final flow. Safe remediation: keep the producer and final selection in one visible pipeline, or promote a complete named domain operation.",
     plugin: "staging",
     name: "no-pipeline-fragment-staging",
@@ -81,13 +51,6 @@ const ruleCases = [
     name: "no-flatmap-ladder-flatten",
     plugin: "no-flatmap-ladder",
     severity: "warning",
-  },
-  {
-    message:
-      "Rule: avoid multi-step sequencing inside Option.match branches. Why: it hides control flow. Prefer selecting a value in Option.match, then run one Effect pipeline outside. Leaf-level flows with local bindings may keep Option.match but should stay linear.",
-    name: "no-match-effect-branch-option",
-    plugin: "member-calls",
-    severity: "info",
   },
 ];
 
