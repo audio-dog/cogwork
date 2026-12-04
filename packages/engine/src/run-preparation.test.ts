@@ -147,7 +147,7 @@ const testLayer = (
   handbacks: ReadonlyArray<HandbackRecord>,
   {
     stackedOn = null,
-    pluginContributions = [],
+    pluginContributions,
   }: {
     readonly stackedOn?: StackedOn | null;
     readonly pluginContributions?: ReadonlyArray<PluginContribution>;
@@ -204,7 +204,7 @@ const testLayer = (
           ),
         ),
     }),
-    Layer.mock(PluginManager, { contributions: () => Effect.succeed(pluginContributions) }),
+    Layer.mock(PluginManager, { contributions: () => Effect.succeed(pluginContributions ?? []) }),
     toolGateTestLayer,
     Layer.mock(ContextAssembler, {
       assemble: () =>

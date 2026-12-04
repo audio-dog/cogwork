@@ -36,12 +36,14 @@ const watchWorkItemArg = Argument.String("work-item").pipe(
   Argument.optional,
 );
 
+const seenAfter = (activity: RunActivity) => (map: ReadonlyMap<string, number>) => {
+  const last = map.get(activity.runId) ?? -1;
+  if (activity.seq <= last) return [false, map] as const;
+  return [true, new Map(map).set(activity.runId, activity.seq)] as const;
+};
+
 const markSeen = (seen: Ref.Ref<ReadonlyMap<string, number>>) => (activity: RunActivity) =>
-  Ref.modify(seen, (map) => {
-    const last = map.get(activity.runId) ?? -1;
-    if (activity.seq <= last) return [false, map] as const;
-    return [true, new Map(map).set(activity.runId, activity.seq)] as const;
-  });
+  Ref.modify(seen, seenAfter(activity));
 
 type WatchRpcError = DaemonRpcTimeout | RpcClientError;
 

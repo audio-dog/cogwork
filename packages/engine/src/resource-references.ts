@@ -57,13 +57,13 @@ const referenceOf = (system: ResourceSystem, url: URL, { id, anchor }: Resource)
   return ResourceReference.make(anchor ? { ...reference, anchor } : reference);
 };
 
+const referencesAt = (system: ResourceSystem, url: URL, resource: Resource | undefined) =>
+  resource ? [referenceOf(system, url, resource)] : [];
+
 const referencesOf = (link: string) => {
   const url = URL.parse(link);
   if (url === null || !isPlainHttps(url)) return [];
-  return resourceReaders.flatMap(([system, read]) => {
-    const resource = read(url);
-    return resource ? [referenceOf(system, url, resource)] : [];
-  });
+  return resourceReaders.flatMap(([system, read]) => referencesAt(system, url, read(url)));
 };
 
 // Slack message text escapes `&` as `&amp;`, also inside links.

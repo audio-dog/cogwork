@@ -68,10 +68,10 @@ const repositoryFromRemoteUrl = (remoteUrl: string) => {
     /^(?:https:\/\/(?:[^/?#@\s]+@)?github\.com\/|ssh:\/\/(?:git@)?(?:github\.com(?::\d+)?|ssh\.github\.com:443)\/|git@github\.com:)([^/?#\s]+)\/([^/?#\s]+)\/?$/i.exec(
       remoteUrl.trim(),
     );
-  if (!match) return null;
+  if (!match) return undefined;
   const owner = match[1];
   const name = match[2]?.replace(/\.git$/i, "");
-  if (!owner || !name) return null;
+  if (!owner || !name) return undefined;
   return `${owner}/${name}`;
 };
 
@@ -195,28 +195,31 @@ const loadWorkspace = Effect.fn("WorkspaceRegistry.loadWorkspace")(function* (
   return input.repository ? { ...workspace, repository: input.repository } : workspace;
 });
 
+const failedRegistration = (row: WorkspaceRow, message: string, repository: string | undefined) =>
+  Effect.succeed({ _tag: "Failed" as const, failure: workspaceFailure(row, message, repository) });
+
+const registeredWorkspace = (
+  services: WorkspaceLoadingServices,
+  row: WorkspaceRow,
+  authoringRoots: AuthoringRoots,
+  input: LoadedWorkspaceInput,
+) =>
+  loadWorkspace(services, row, authoringRoots, input).pipe(
+    Effect.map((workspace) => ({ _tag: "Registered" as const, workspace })),
+    Effect.catchTag("WorkspaceRegistrationError", (error) =>
+      failedRegistration(row, error.message, input.repository),
+    ),
+  );
+
 export const loadRegistrationChange = Effect.fn("WorkspaceRegistry.loadRegistrationChange")(function* (
   services: WorkspaceLoadingServices,
   row: WorkspaceRow,
   authoringRoots: AuthoringRoots,
 ) {
   return yield* loadWorkspaceInput(services, row).pipe(
-    Effect.flatMap((input) =>
-      loadWorkspace(services, row, authoringRoots, input).pipe(
-        Effect.map((workspace) => ({ _tag: "Registered" as const, workspace })),
-        Effect.catchTag("WorkspaceRegistrationError", (error) =>
-          Effect.succeed({
-            _tag: "Failed" as const,
-            failure: workspaceFailure(row, error.message, input.repository),
-          }),
-        ),
-      ),
-    ),
+    Effect.flatMap((input) => registeredWorkspace(services, row, authoringRoots, input)),
     Effect.catchTag("WorkspaceRegistrationError", (error) =>
-      Effect.succeed({
-        _tag: "Failed" as const,
-        failure: workspaceFailure(row, error.message, present(row.lastRepository) ?? legacyRepository(row)),
-      }),
+      failedRegistration(row, error.message, present(row.lastRepository) ?? legacyRepository(row)),
     ),
   );
 });

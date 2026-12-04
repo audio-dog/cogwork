@@ -7,6 +7,7 @@ import * as Cause from "effect/Cause";
 import * as Data from "effect/Data";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Queue from "effect/Queue";
@@ -37,18 +38,23 @@ const appendProfileSegment = (state: ProfileLineState, segment: string): Profile
   return { buffer: `${state.buffer}${segment}`, dropping: false };
 };
 
+const completeProfileLine = (
+  [current, output]: readonly [ProfileLineState, ReadonlyArray<ProfileFrame>],
+  segment: string,
+): readonly [ProfileLineState, ReadonlyArray<ProfileFrame>] => {
+  const line = appendProfileSegment(current, segment);
+  const response = line.dropping
+    ? Option.some<ProfileFrame>(oversizedProfileFrame)
+    : decodeProfileResponseLine(line.buffer.replace(/\r$/, ""));
+  return [emptyProfileLine, Option.isSome(response) ? [...output, response.value] : output];
+};
+
 const decodeProfileChunk = (state: ProfileLineState, text: string) => {
   const segments = text.split("\n");
   const pending = segments.at(-1) ?? "";
   const complete = segments.slice(0, -1);
   const [next, responses] = complete.reduce<readonly [ProfileLineState, ReadonlyArray<ProfileFrame>]>(
-    ([current, output], segment) => {
-      const line = appendProfileSegment(current, segment);
-      const response = line.dropping
-        ? Option.some<ProfileFrame>(oversizedProfileFrame)
-        : decodeProfileResponseLine(line.buffer.replace(/\r$/, ""));
-      return [emptyProfileLine, Option.isSome(response) ? [...output, response.value] : output];
-    },
+    completeProfileLine,
     [state, []],
   );
   return [appendProfileSegment(next, pending), responses] as const;
@@ -58,7 +64,7 @@ export const profileResponseEffect = (
   response: ProcessProfileResponse,
 ): Effect.Effect<string, ProcessProfileError> =>
   ProcessProfileResponse.match(response, {
-    ProcessProfileCompleted: ({ path }): Effect.Effect<string, ProcessProfileError> => Effect.succeed(path),
+    ProcessProfileCompleted: ({ path }): Effect.Effect<string, ProcessProfileError> => Exit.succeed(path),
     ProcessProfileFailed: ({ message }): Effect.Effect<string, ProcessProfileError> =>
       Effect.fail(ProcessProfileError.make({ operation: "capture daemon profile", cause: message })),
   });
@@ -71,10 +77,11 @@ export const collectProfileResponses = (
   output.pipe(
     Stream.decodeText(),
     Stream.mapAccum(() => emptyProfileLine, decodeProfileChunk),
-    Stream.runForEach((frame) => {
-      if (Predicate.isTagged(frame, "OversizedProfileFrame")) return Deferred.succeed(closed, undefined);
-      return Queue.offer(responses, frame);
-    }),
+    Stream.runForEach((frame) =>
+      Predicate.isTagged(frame, "OversizedProfileFrame")
+        ? Deferred.succeed(closed, undefined)
+        : Queue.offer(responses, frame),
+    ),
     Effect.catch((error) => Effect.logWarning("Engine profile response stream failed", { error })),
     Effect.catchCauseIf(
       (cause) => !Cause.hasInterruptsOnly(cause),

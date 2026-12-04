@@ -1,10 +1,9 @@
 // @vitest-environment happy-dom
 
-import { assert, describe, it } from "@effect/vitest";
+import { afterEach, assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { afterEach, vi } from "vitest";
 
 import { settle } from "../testing/settle";
 import { BufferedInput } from "./buffered-field";
@@ -30,7 +29,7 @@ describe("BufferedInput", () => {
       const root = createRoot(container);
       yield* settle(() => root.render(<BufferedInput value="Old" label="Name" save={save} />));
       const input = container.querySelector<HTMLInputElement>('input[aria-label="Name"]');
-      if (!input) throw new Error("Name input did not render");
+      assert.isNotNull(input, "Name input did not render");
 
       input.focus();
       yield* settle(() => {

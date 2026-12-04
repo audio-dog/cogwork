@@ -32,6 +32,20 @@ import {
   toAsyncIterable,
 } from "./provider-runner-fixtures";
 import { hasToolResults, scriptedAdapter, subagentCallTurn, textTurn } from "./testing/scripted-adapter";
+import type { webFetch } from "./tools/owned-tools";
+
+const callerHttpClient = HttpClient.make((request) =>
+  Effect.succeed(HttpClientResponse.fromWeb(request, new Response("from caller", { status: 200 }))),
+);
+
+const scriptedChunksAfterCallerFetch = (result: Effect.Success<ReturnType<typeof webFetch>>) => {
+  assert.deepStrictEqual(result, {
+    url: "https://example.invalid",
+    status: 200,
+    content: "from caller",
+  });
+  return toAsyncIterable(scriptedChunks)[Symbol.asyncIterator]();
+};
 
 describe("providerRunner stream", { timeout: 30_000 }, () => {
   it.live("refuses to open a chat without a Session", () =>
@@ -39,15 +53,11 @@ describe("providerRunner stream", { timeout: 30_000 }, () => {
       const checkoutPath = yield* scratchCheckout();
       const runner = providerRunner({ name: harnessName, runChat: () => toAsyncIterable(scriptedChunks) });
 
-      const error = yield* Effect.flip(
-        Stream.runDrain(runner.run(request({ checkoutPath, session: null }))).pipe(
-          Effect.provide(providerRunnerLayer()),
-        ),
-      );
+      const error = yield* Effect.flip(Stream.runDrain(runner.run(request({ checkoutPath, session: null }))));
 
       assert.strictEqual(error.reason, "launch");
       assert.include(error.message, "Session");
-    }),
+    }).pipe(Effect.provide(providerRunnerLayer())),
   );
 
   it.live("aborts the chat request when the provider stream is interrupted", () =>
@@ -63,16 +73,13 @@ describe("providerRunner stream", { timeout: 30_000 }, () => {
         };
       };
       const runner = providerRunner({ name: harnessName, runChat });
-      const fiber = yield* Stream.runDrain(runner.run(request({ checkoutPath }))).pipe(
-        Effect.provide(providerRunnerLayer()),
-        Effect.forkChild,
-      );
+      const fiber = yield* Stream.runDrain(runner.run(request({ checkoutPath }))).pipe(Effect.forkChild);
       const chatOptions = yield* Effect.promise(() => captured.promise);
 
       yield* Fiber.interrupt(fiber);
 
       assert.isTrue(chatOptions.abortController.signal.aborted);
-    }),
+    }).pipe(Effect.provide(providerRunnerLayer())),
   );
 
   it.effect("keeps the provider Run alive and reports a dead diff feed", () =>
@@ -111,33 +118,27 @@ describe("providerRunner stream", { timeout: 30_000 }, () => {
   it.live("runs owned tools with the caller's HTTP client", () =>
     Effect.gen(function* () {
       const checkoutPath = yield* scratchCheckout();
-      const httpClient = HttpClient.make((request) =>
-        Effect.succeed(HttpClientResponse.fromWeb(request, new Response("from caller", { status: 200 }))),
-      );
       const runChat: RunChat = (options) => {
         const execute = options.tools.find((tool) => tool.name === "webfetch")?.execute;
-        if (!execute) throw new Error("webfetch tool was not provided");
-        const iterator = Promise.resolve(execute({ url: "https://example.invalid" })).then((result) => {
-          assert.deepStrictEqual(result, {
-            url: "https://example.invalid",
-            status: 200,
-            content: "from caller",
-          });
-          return toAsyncIterable(scriptedChunks)[Symbol.asyncIterator]();
-        });
+        assert.isDefined(execute, "webfetch tool was not provided");
+        const iterator = Promise.resolve(execute({ url: "https://example.invalid" })).then(
+          scriptedChunksAfterCallerFetch,
+        );
         return {
           [Symbol.asyncIterator]: () => ({ next: () => iterator.then((current) => current.next()) }),
         };
       };
       const runner = providerRunner({ name: harnessName, runChat });
 
-      yield* Stream.runDrain(runner.run(request({ checkoutPath }))).pipe(
-        Effect.provide(
-          providerRunnerLayer(credentialLayer(keyProvider), Layer.succeed(HttpClient.HttpClient, httpClient)),
+      yield* Stream.runDrain(runner.run(request({ checkoutPath }))).pipe(Effect.timeout("5 seconds"));
+    }).pipe(
+      Effect.provide(
+        providerRunnerLayer(
+          credentialLayer(keyProvider),
+          Layer.succeed(HttpClient.HttpClient, callerHttpClient),
         ),
-        Effect.timeout("5 seconds"),
-      );
-    }),
+      ),
+    ),
   );
 
   it.live("streams one structured triage result through TanStack's provider path", () =>
@@ -148,9 +149,7 @@ describe("providerRunner stream", { timeout: 30_000 }, () => {
         makeAdapter: () => nativeStructuredAdapter,
       });
 
-      const events = yield* Stream.runCollect(
-        runner.run(request({ operation: "triage", checkoutPath })),
-      ).pipe(Effect.provide(providerRunnerLayer()));
+      const events = yield* Stream.runCollect(runner.run(request({ operation: "triage", checkoutPath })));
 
       assert.strictEqual(
         events.filter((event) => event.type === "CUSTOM" && event.name === "structured-output.complete")
@@ -159,7 +158,7 @@ describe("providerRunner stream", { timeout: 30_000 }, () => {
       );
       assert.isTrue(events.some((event) => event.type === "TEXT_MESSAGE_CONTENT"));
       assert.strictEqual(events.at(-1)?.type, "RUN_FINISHED");
-    }),
+    }).pipe(Effect.provide(providerRunnerLayer())),
   );
 
   it.live("runs a light Subagent on the provider's light model and a standard one on the parent model", () =>
@@ -201,7 +200,7 @@ describe("providerRunner stream", { timeout: 30_000 }, () => {
             subagents: [subagent("reviewer", "light"), subagent("scout", "standard")],
           }),
         ),
-      ).pipe(Effect.provide(providerRunnerLayer()));
+      );
 
       assert.deepStrictEqual(
         lightCalls.map(({ messages }) => messages.at(-1)?.content),
@@ -213,7 +212,7 @@ describe("providerRunner stream", { timeout: 30_000 }, () => {
       assert.strictEqual(events.at(-1)?.type, "RUN_FINISHED");
       const finished = events.findLast((event) => event.type === "RUN_FINISHED");
       assert.strictEqual(finished ? agUiUsage(finished)?.totalTokens : null, 22);
-    }),
+    }).pipe(Effect.provide(providerRunnerLayer())),
   );
 
   it.effect("fails with a launch error when the model has no wired provider", () =>
@@ -223,13 +222,11 @@ describe("providerRunner stream", { timeout: 30_000 }, () => {
         runChat: () => toAsyncIterable(scriptedChunks),
       });
       const error = yield* Effect.flip(
-        Stream.runDrain(runner.run(request({ model: "unknown-provider/whatever" }))).pipe(
-          Effect.provide(providerRunnerLayer()),
-        ),
+        Stream.runDrain(runner.run(request({ model: "unknown-provider/whatever" }))),
       );
       assert.strictEqual(error._tag, "HarnessError");
       assert.strictEqual(error.reason, "launch");
-    }),
+    }).pipe(Effect.provide(providerRunnerLayer())),
   );
 
   it.effect("fails with a launch error when no api key is configured", () =>
@@ -238,13 +235,9 @@ describe("providerRunner stream", { timeout: 30_000 }, () => {
         name: harnessName,
         runChat: () => toAsyncIterable(scriptedChunks),
       });
-      const error = yield* Effect.flip(
-        Stream.runDrain(runner.run(request({}))).pipe(
-          Effect.provide(providerRunnerLayer(credentialLayer(missingKeyProvider))),
-        ),
-      );
+      const error = yield* Effect.flip(Stream.runDrain(runner.run(request({}))));
       assert.strictEqual(error._tag, "HarnessError");
       assert.strictEqual(error.reason, "launch");
-    }),
+    }).pipe(Effect.provide(providerRunnerLayer(credentialLayer(missingKeyProvider)))),
   );
 });

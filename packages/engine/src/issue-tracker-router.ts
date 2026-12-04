@@ -1,3 +1,4 @@
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
@@ -34,8 +35,8 @@ export const route = (github: IssueTrackerService, linear: IssueTrackerService):
 export const routedLayer = Layer.effect(
   IssueTracker,
   Effect.gen(function* () {
-    const github = yield* IssueTracker.pipe(Effect.provide(githubAdapterLayer));
-    const linear = yield* IssueTracker.pipe(Effect.provide(linearAdapterLayer));
+    const github = Context.get(yield* Layer.build(githubAdapterLayer), IssueTracker);
+    const linear = Context.get(yield* Layer.build(linearAdapterLayer), IssueTracker);
     return route(github, linear);
   }),
 );

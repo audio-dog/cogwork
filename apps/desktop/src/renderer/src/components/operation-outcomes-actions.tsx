@@ -31,8 +31,7 @@ function AddActionMenu({ children }: { readonly children: ReactNode }) {
     meta: { listValues },
   } = useWorkingCopy();
   const { actions } = useOutcome();
-  if (!machine) return null;
-  return (
+  return machine ? (
     <CatalogMenu.Provider
       entries={entries}
       machine={machine}
@@ -43,7 +42,7 @@ function AddActionMenu({ children }: { readonly children: ReactNode }) {
       {children}
       <CatalogMenu.Content />
     </CatalogMenu.Provider>
-  );
+  ) : null;
 }
 
 function AddActionTrigger({ className }: { readonly className: string }) {

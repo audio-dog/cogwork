@@ -8,6 +8,7 @@ import {
 } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
@@ -36,8 +37,8 @@ export const connectionStore: ConnectionStoreService = {
       { system: "slack", connection: slackConnection, readiness: ConnectionReadiness.cases.Ready.make({}) },
     ],
   }),
-  find: () => Effect.succeed(slackConnection),
-  findSystem: () => Effect.succeed(slackConnection),
+  find: () => Exit.succeed(slackConnection),
+  findSystem: () => Exit.succeed(slackConnection),
   bearer: () =>
     Effect.succeed({
       source: "stored-oauth",
@@ -101,7 +102,8 @@ export class SlackClientStateRef extends Context.Service<SlackClientStateRef, Re
 
 export const clientLayer: Layer.Layer<SlackClient | SlackClientStateRef> = Layer.effect(
   SlackClient,
-  Effect.map(SlackClientStateRef, (stateRef) => {
+  Effect.gen(function* () {
+    const stateRef = yield* SlackClientStateRef;
     const read = (select: (state: SlackClientState) => ReadonlyArray<SlackMessage>) =>
       Ref.get(stateRef).pipe(
         Effect.flatMap((state) => (state.failure ? state.failure : Effect.succeed(select(state)))),
@@ -119,10 +121,12 @@ export const clientLayer: Layer.Layer<SlackClient | SlackClientStateRef> = Layer
       reactions: () => read((state) => state.reactions),
       replies: () => readContext((state) => state.replies),
       findWrite: (_session, lookup) =>
-        readContext((state) => {
-          const messages = lookup.threadTs ? state.replies : state.history;
-          return messages.find(({ metadata }) => metadata?.writeKey === lookup.writeKey) ?? null;
-        }),
+        readContext(
+          (state) =>
+            (lookup.threadTs ? state.replies : state.history).find(
+              ({ metadata }) => metadata?.writeKey === lookup.writeKey,
+            ) ?? null,
+        ),
       channels: () => Effect.succeed([{ id: "C123", name: "reviews" }]),
       emojis: () => Effect.succeed(["eyes"]),
       channelName: () => readContext(() => "reviews"),

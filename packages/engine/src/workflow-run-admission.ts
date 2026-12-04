@@ -49,6 +49,33 @@ export const replannedAdmission = (admission: TriggerAdmission, plan: WorkflowAc
 
 const encodeElement = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown, { space: 2 }));
 
+const fanOutChildAdmission = (
+  admission: TriggerAdmission,
+  attempt: RunId,
+  position: number,
+  body: string,
+) => {
+  const parent = keyOf(admission.event.key);
+  return {
+    event: {
+      key: WorkItemRef.cases.FanOutChild.make({ parent, run: attempt, position }),
+      revision: `${admission.event.revision}:${attempt}:${position}`,
+      cause: Cause.cases.Cogwork.make({ origin: parent, lineage: admission.lineage }),
+      atMillis: admission.event.atMillis,
+      entry: admission.event.entry,
+      workspace: admission.event.workspace,
+      subject: admission.event.subject,
+      workContext: RunPlanWorkContextProse.make({ body, comments: [] }),
+    },
+    subscription: admission.subscription,
+    lineage: {
+      root: admission.lineage.root,
+      parent: LineageId.make(attempt),
+      hop: admission.lineage.hop + 1,
+    },
+  } satisfies TriggerAdmission;
+};
+
 export const fanOutAdmission = (
   admission: TriggerAdmission,
   attempt: RunId,
@@ -57,27 +84,7 @@ export const fanOutAdmission = (
 ) =>
   encodeElement(element).pipe(
     Effect.orDie,
-    Effect.map((body) => {
-      const parent = keyOf(admission.event.key);
-      return {
-        event: {
-          key: WorkItemRef.cases.FanOutChild.make({ parent, run: attempt, position }),
-          revision: `${admission.event.revision}:${attempt}:${position}`,
-          cause: Cause.cases.Cogwork.make({ origin: parent, lineage: admission.lineage }),
-          atMillis: admission.event.atMillis,
-          entry: admission.event.entry,
-          workspace: admission.event.workspace,
-          subject: admission.event.subject,
-          workContext: RunPlanWorkContextProse.make({ body, comments: [] }),
-        },
-        subscription: admission.subscription,
-        lineage: {
-          root: admission.lineage.root,
-          parent: LineageId.make(attempt),
-          hop: admission.lineage.hop + 1,
-        },
-      } satisfies TriggerAdmission;
-    }),
+    Effect.map((body) => fanOutChildAdmission(admission, attempt, position, body)),
   );
 
 export const startableOperation = (
@@ -88,6 +95,7 @@ export const startableOperation = (
   const document = record.publishedCopy;
   const hasTrigger = document?.triggers.some(({ id }) => id === admission.subscription.trigger);
   const operation = document?.operations.find(({ id }) => id === operationId);
-  if (!record.enabled || document === null || !hasTrigger || operation === undefined) return null;
-  return { document, operation };
+  return record.enabled && document !== null && hasTrigger && operation !== undefined
+    ? { document, operation }
+    : null;
 };

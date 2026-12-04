@@ -68,7 +68,9 @@ function otlpTelemetryLayer() {
 }
 
 const storePathOrDefault = (storePath: string | undefined) =>
-  storePath === undefined ? defaultTelemetryStorePath : Effect.succeed(storePath);
+  Option.fromUndefinedOr(storePath).pipe(
+    Option.match({ onNone: () => defaultTelemetryStorePath, onSome: Effect.succeed }),
+  );
 
 export const telemetryLayer = (options: TelemetryOptions = {}) => {
   if (options.enabled === false) return NodeSdk.layerEmpty;

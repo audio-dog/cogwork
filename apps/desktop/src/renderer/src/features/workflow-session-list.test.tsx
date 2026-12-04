@@ -1,12 +1,11 @@
 // @vitest-environment happy-dom
 
 import { WorkflowId } from "@cogwork/contracts";
-import { assert, describe, it } from "@effect/vitest";
+import { afterEach, assert, describe, it, vi } from "@effect/vitest";
 import { RouterContextProvider } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { afterEach, vi } from "vitest";
 
 import { WorkflowEditor } from "../components/workflow-editor";
 import { WorkflowsList } from "../components/workflows-list";
@@ -37,15 +36,19 @@ Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 afterEach(unmountEditors);
 
 const render = (tree: ReactNode) =>
-  Effect.sync(() => {
+  Effect.gen(function* () {
     const container = document.createElement("div");
     document.body.append(container);
-    return { container, root: createRoot(container), router: memoryRouter() };
-  }).pipe(
-    Effect.tap(({ root, router }) =>
-      settle(() => root.render(<RouterContextProvider router={router}>{tree}</RouterContextProvider>)),
-    ),
-  );
+    const root = createRoot(container);
+    const router = memoryRouter();
+    yield* settle(() => root.render(<RouterContextProvider router={router}>{tree}</RouterContextProvider>));
+    return { container, root, router };
+  });
+
+const dispatchAndFlush = (target: EventTarget, event: Event) => {
+  target.dispatchEvent(event);
+  return Promise.resolve();
+};
 
 describe("WorkflowEditor", () => {
   it.effect("keeps the list on/off control disabled until the Workflow is published", () =>
@@ -67,13 +70,13 @@ describe("WorkflowEditor", () => {
       const card = [...container.querySelectorAll<HTMLElement>("[data-slot=card]")].find((element) =>
         element.textContent?.includes("Local name"),
       );
-      if (!card) throw new Error("Workflow card did not render");
+      assert.isDefined(card, "Workflow card did not render");
       const toggle = [...card.querySelectorAll("button")].find((button) => button.textContent === "Off");
       const exportWorkflow = card.querySelector<HTMLButtonElement>('button[aria-label="Export Local name"]');
       const opener = card.querySelector<HTMLAnchorElement>("a");
-      if (!toggle) throw new Error("On/Off control did not render");
-      if (!exportWorkflow) throw new Error("Export control did not render");
-      if (!opener) throw new Error("Workflow card did not open");
+      assert.isDefined(toggle, "On/Off control did not render");
+      assert.isNotNull(exportWorkflow, "Export control did not render");
+      assert.isNotNull(opener, "Workflow card did not open");
 
       assert.isNull(card.querySelector('[role="switch"]'));
       assert.isNull(opener.querySelector("button"));
@@ -102,16 +105,13 @@ describe("WorkflowEditor", () => {
         </WorkflowProvider>,
       );
       const input = container.querySelector<HTMLInputElement>('input[type="file"]');
-      if (!input) throw new Error("Import input did not render");
+      assert.isNotNull(input, "Import input did not render");
       const transfer = new DataTransfer();
       transfer.items.add(new File(["{"], "broken.json", { type: "application/json" }));
       input.files = transfer.files;
 
       yield* Effect.promise(() =>
-        act(() => {
-          input.dispatchEvent(new Event("change", { bubbles: true }));
-          return Promise.resolve().then(() => undefined);
-        }),
+        act(() => dispatchAndFlush(input, new Event("change", { bubbles: true })).then(() => undefined)),
       );
 
       assert.strictEqual(create.mock.calls.length, 0);
@@ -131,7 +131,7 @@ describe("WorkflowEditor", () => {
         </WorkflowProvider>,
       );
       const view = container.firstElementChild;
-      if (!(view instanceof HTMLElement)) throw new Error("Workflow list did not render");
+      assert.instanceOf(view, HTMLElement, "Workflow list did not render");
       const transfer = new DataTransfer();
       transfer.items.add(
         new File([yield* exportWorkflow(workflowDocument)], "local-name.json", {
@@ -142,13 +142,12 @@ describe("WorkflowEditor", () => {
       Object.defineProperty(drop, "dataTransfer", { value: transfer });
 
       yield* Effect.promise(() =>
-        act(() => {
-          view.dispatchEvent(drop);
-          return Promise.resolve()
+        act(() =>
+          dispatchAndFlush(view, drop)
             .then(() => undefined)
             .then(() => undefined)
-            .then(() => undefined);
-        }),
+            .then(() => undefined),
+        ),
       );
 
       assert.deepInclude(create.mock.calls, [workflowDocument]);
@@ -162,7 +161,7 @@ describe("WorkflowEditor", () => {
   it.effect("highlights imported fields until they are saved and then leaves the review", () =>
     Effect.gen(function* () {
       const operation = everyDocument.operations[0];
-      if (!operation) throw new Error("expected an operation");
+      assert.isDefined(operation, "expected an operation");
       const draft = { ...everyRecord, publishedCopy: null, publishedRevision: null };
       const onPublished = vi.fn<() => void>();
       const { container, root } = yield* Effect.promise(() =>
@@ -180,12 +179,12 @@ describe("WorkflowEditor", () => {
       );
 
       const workspaces = container.querySelector<HTMLButtonElement>('[aria-label="Workspaces"]');
-      if (!workspaces) throw new Error("Workspace menu did not render");
+      assert.isNotNull(workspaces, "Workspace menu did not render");
       yield* settle(() => workspaces.click());
       const noWorkspace = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find((option) =>
         option.textContent?.includes("No workspace"),
       );
-      if (!noWorkspace) throw new Error("No workspace was not offered");
+      assert.isDefined(noWorkspace, "No workspace was not offered");
       yield* settle(() => noWorkspace.click());
 
       assert.isNull(container.querySelector(`[data-import-review="${importReviewMark.workspaces}"]`));

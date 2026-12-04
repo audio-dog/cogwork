@@ -64,10 +64,11 @@ describe("WorkflowRun cancellation", () => {
   it.effect("CancelRun after the attempt is recorded parks the item as Cancelled instead of Stuck", () =>
     Effect.gen(function* () {
       const settling = yield* Deferred.make<void>();
+      const held = yield* Deferred.make<never>();
       const ledger = yield* RunLedger;
       const holdFirstFailure: typeof ledger.updateRun = (runId, update) =>
         Effect.flatMap(Deferred.succeed(settling, undefined), (first) =>
-          first ? Effect.never : ledger.updateRun(runId, update),
+          first ? Deferred.await(held) : ledger.updateRun(runId, update),
         );
       const { runner, coordination } = yield* testProgram([{ ...allClear, stuck: true }]).pipe(
         Effect.provideService(RunLedger, {
@@ -94,13 +95,14 @@ describe("WorkflowRun cancellation", () => {
   it.effect("CancelRun while the engine records a failed Run still parks the item", () =>
     Effect.gen(function* () {
       const recordingFailure = yield* Deferred.make<void>();
+      const held = yield* Deferred.make<never>();
       const { runner, coordination } = yield* testProgram([allClear], {
         coordination: (service) => ({
           ...service,
           recordAttempt: (_ref, input) =>
             input.outcome === "succeeded"
               ? Effect.die("the attempt store is down")
-              : Deferred.succeed(recordingFailure, undefined).pipe(Effect.andThen(Effect.never)),
+              : Deferred.succeed(recordingFailure, undefined).pipe(Effect.andThen(Deferred.await(held))),
         }),
       });
       yield* Effect.forkChild(runner.execute(admission), { startImmediately: true });

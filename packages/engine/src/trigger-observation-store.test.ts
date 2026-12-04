@@ -35,6 +35,11 @@ const temporaryStorePath = Effect.fn("TriggerObservationStoreTest.temporaryStore
   return path.join(directory, "control.db");
 });
 
+const withStoreAt =
+  (storePath: string) =>
+  <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+    effect.pipe(Effect.provide(bootControlStoreLayer(storePath)));
+
 const settleTwoWorkflows = Effect.fn("TriggerObservationStoreTest.settleTwoWorkflows")(function* (
   actingFirst: boolean,
 ) {
@@ -113,9 +118,7 @@ layer(NodeServices.layer)((it) => {
     it.effect(`processes a revision only for the Workflow that acted when ${name}`, () =>
       Effect.gen(function* () {
         const storePath = yield* temporaryStorePath();
-        const result = yield* settleTwoWorkflows(actingFirst).pipe(
-          Effect.provide(bootControlStoreLayer(storePath)),
-        );
+        const result = yield* settleTwoWorkflows(actingFirst).pipe(withStoreAt(storePath));
 
         assert.deepStrictEqual(result.processed, { [workflowId]: event.revision });
         assert.deepStrictEqual(result.pending, [otherWorkflowAdmission]);
@@ -135,7 +138,7 @@ layer(NodeServices.layer)((it) => {
             Effect.flatMap((store) =>
               Effect.all({ pending: store.admissions, processed: store.processed }, { concurrency: 1 }),
             ),
-            Effect.provide(bootControlStoreLayer(storePath)),
+            withStoreAt(storePath),
           );
 
           assert.deepStrictEqual(result.pending, []);
@@ -155,7 +158,7 @@ layer(NodeServices.layer)((it) => {
             ),
             Effect.tap((store) => store.complete(startAdmission, "acted")),
             Effect.flatMap((store) => store.admissions),
-            Effect.provide(bootControlStoreLayer(storePath)),
+            withStoreAt(storePath),
           );
 
           assert.deepStrictEqual(pending, [otherWorkflowAdmission]);
@@ -178,9 +181,7 @@ layer(NodeServices.layer)((it) => {
           revision: String(event.key.instantMillis + 1),
         },
       };
-      const result = yield* exerciseFailedFanOutFinish(parent, child).pipe(
-        Effect.provide(bootControlStoreLayer(storePath)),
-      );
+      const result = yield* exerciseFailedFanOutFinish(parent, child).pipe(withStoreAt(storePath));
 
       assert.strictEqual(result.failure._tag, "TriggerObservationStoreError");
       assert.deepStrictEqual(result.pending, [parent]);
@@ -202,29 +203,15 @@ layer(NodeServices.layer)((it) => {
         use: (
           store: Effect.Success<typeof makeControlStoreTriggerObservationStore>,
         ) => Effect.Effect<A, E, R>,
-      ) =>
-        Effect.flatMap(makeControlStoreTriggerObservationStore, use).pipe(
-          Effect.provide(bootControlStoreLayer(storePath)),
-        );
+      ) => Effect.flatMap(makeControlStoreTriggerObservationStore, use).pipe(withStoreAt(storePath));
 
-      yield* useStore((store) =>
-        store
-          .activate([subscription], 1_000)
-          .pipe(
-            Effect.tap((active) => Effect.sync(() => assert.strictEqual(active[0]?.catchUp?.since, 1_000))),
-          ),
-      );
-      yield* useStore((store) =>
-        store
-          .activate([subscription], 2_000)
-          .pipe(
-            Effect.tap((active) => Effect.sync(() => assert.strictEqual(active[0]?.catchUp?.since, 1_000))),
-          ),
-      );
-      yield* useStore((store) =>
+      const first = yield* useStore((store) => store.activate([subscription], 1_000));
+      assert.strictEqual(first[0]?.catchUp?.since, 1_000);
+      const second = yield* useStore((store) => store.activate([subscription], 2_000));
+      assert.strictEqual(second[0]?.catchUp?.since, 1_000);
+      const third = yield* useStore((store) =>
         store.activate([subscription], 3_000).pipe(
-          Effect.tap((active) => Effect.sync(() => assert.strictEqual(active[0]?.catchUp?.since, 1_000))),
-          Effect.andThen(
+          Effect.tap(
             store.putAll([
               {
                 ...admission,
@@ -239,24 +226,16 @@ layer(NodeServices.layer)((it) => {
           ),
         ),
       );
-      yield* useStore((store) =>
+      assert.strictEqual(third[0]?.catchUp?.since, 1_000);
+      const [admissions, active] = yield* useStore((store) =>
         Effect.all([store.admissions, store.activate([subscription], 4_000)], { concurrency: 1 }).pipe(
-          Effect.tap(([admissions, active]) =>
-            Effect.sync(() => {
-              assert.strictEqual(admissions[0]?.event.revision, "1500");
-              assert.strictEqual(active[0]?.catchUp?.since, 1_500);
-            }),
-          ),
-          Effect.andThen(store.activate([], 5_000)),
+          Effect.tap(store.activate([], 5_000)),
         ),
       );
-      yield* useStore((store) =>
-        store
-          .activate([subscription], 6_000)
-          .pipe(
-            Effect.tap((active) => Effect.sync(() => assert.strictEqual(active[0]?.catchUp?.since, 6_000))),
-          ),
-      );
+      assert.strictEqual(admissions[0]?.event.revision, "1500");
+      assert.strictEqual(active[0]?.catchUp?.since, 1_500);
+      const reactivated = yield* useStore((store) => store.activate([subscription], 6_000));
+      assert.strictEqual(reactivated[0]?.catchUp?.since, 6_000);
     }),
   );
 });

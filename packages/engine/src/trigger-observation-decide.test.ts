@@ -7,8 +7,10 @@ import {
 } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
+import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
 import * as Ref from "effect/Ref";
 import { TestClock } from "effect/testing";
@@ -34,6 +36,25 @@ import {
 } from "./trigger-observation-fixtures";
 import { makeMemoryTriggerObservationStore } from "./trigger-observation-store";
 import { Verdict } from "./trigger-observation-verdict";
+
+class RecordedSpans extends Context.Service<RecordedSpans, Array<Tracer.NativeSpan>>()(
+  "@cogwork/engine/trigger-observation-decide.test/RecordedSpans",
+) {
+  static readonly layer = Layer.sync(RecordedSpans, (): Array<Tracer.NativeSpan> => []);
+
+  static readonly tracerLayer = Layer.effect(
+    Tracer.Tracer,
+    Effect.map(RecordedSpans, (spans) =>
+      Tracer.make({
+        span: (options) => {
+          const span = new Tracer.NativeSpan(options);
+          spans.push(span);
+          return span;
+        },
+      }),
+    ),
+  ).pipe(Layer.provideMerge(RecordedSpans.layer));
+}
 
 const github = { id: "github", entries: trackerTriggerEntries("github") } as const;
 const admission = { event, subscription, lineage };
@@ -242,16 +263,9 @@ layer(NodeServices.layer)((it) => {
     }).pipe(Effect.scoped),
   );
 
-  it.effect("records a span for each decision and the time from a change to ready", () => {
-    const spans: Array<Tracer.NativeSpan> = [];
-    const tracer = Tracer.make({
-      span: (options) => {
-        const span = new Tracer.NativeSpan(options);
-        spans.push(span);
-        return span;
-      },
-    });
-    return Effect.gen(function* () {
+  it.effect("records a span for each decision and the time from a change to ready", () =>
+    Effect.gen(function* () {
+      const spans = yield* RecordedSpans;
       const before = changeToReadyCount(yield* Metric.snapshot);
       const { scripted } = yield* makeWorkspaceObservation({
         document: yield* notBlockedLabelDocument(issueHasLabelKey),
@@ -269,6 +283,6 @@ layer(NodeServices.layer)((it) => {
 
       assert.strictEqual(spans.filter(({ name }) => name === "TriggerObservation.decide").length, 2);
       assert.strictEqual(changeToReadyCount(yield* Metric.snapshot) - before, 1);
-    }).pipe(Effect.withTracer(tracer), Effect.scoped);
-  });
+    }).pipe(Effect.provide(RecordedSpans.tracerLayer), Effect.scoped),
+  );
 });

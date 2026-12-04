@@ -1,7 +1,9 @@
-import type { SpawnHandle } from "@tanstack/ai-sandbox";
+import type { SandboxFsStat, SpawnHandle } from "@tanstack/ai-sandbox";
 import { rgPath } from "@vscode/ripgrep";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import createIgnore, { type Ignore } from "ignore";
@@ -49,10 +51,10 @@ const relativeSearchPath = (path: string) => (path.startsWith("./") ? path.slice
 
 const pathWithinBase = (base: string, path: string) => {
   const relative = relativeSearchPath(path);
-  if (base === "") return relative;
-  if (relative === base) return relative.slice(relative.lastIndexOf("/") + 1);
-  if (!relative.startsWith(`${base}/`)) return null;
-  return relative.slice(base.length + 1);
+  if (base === "") return Option.some(relative);
+  if (relative === base) return Option.some(relative.slice(relative.lastIndexOf("/") + 1));
+  if (!relative.startsWith(`${base}/`)) return Option.none<string>();
+  return Option.some(relative.slice(base.length + 1));
 };
 
 const searchTarget = (base: string) => (base === "" ? "." : base);
@@ -79,6 +81,16 @@ const processCommand = <A>(run: () => Promise<A>) =>
 const pathPrefixes = (path: string) =>
   path.split("/").map((_segment, index, segments) => segments.slice(0, index + 1).join("/"));
 
+const rejectUnsafeSearchPath = (base: string, path: string) => (stat: SandboxFsStat | undefined) => {
+  if (stat === undefined) {
+    return Effect.fail(toolError("not-found", `search path not found: ${base}`, base));
+  }
+  if (stat.type === "symlink") {
+    return Effect.fail(toolError("out-of-bounds", `search path contains a symbolic link: ${path}`, path));
+  }
+  return Effect.void;
+};
+
 const validateSearchBase = Effect.fn("Tools.search.validateBase")(function* (
   sandbox: WorktreeSandbox,
   base: string,
@@ -103,19 +115,7 @@ const validateSearchBase = Effect.fn("Tools.search.validateBase")(function* (
       Effect.tryPromise({
         try: () => lstat(path),
         catch: (cause) => readFailure(path, cause),
-      }).pipe(
-        Effect.flatMap((stat) => {
-          if (stat === undefined) {
-            return Effect.fail(toolError("not-found", `search path not found: ${base}`, base));
-          }
-          if (stat.type === "symlink") {
-            return Effect.fail(
-              toolError("out-of-bounds", `search path contains a symbolic link: ${path}`, path),
-            );
-          }
-          return Effect.void;
-        }),
-      ),
+      }).pipe(Effect.flatMap(rejectUnsafeSearchPath(base, path))),
     { concurrency: 1 },
   );
 });
@@ -147,17 +147,21 @@ const loadSearchIgnore = Effect.fn("Tools.search.loadIgnore")(function* (
   return { base, matcher: createIgnore().add(contents) };
 });
 
-const searchIgnoreDecision = (
-  scopes: ReadonlyArray<{ readonly base: string; readonly matcher: Ignore }>,
-  path: string,
-) =>
-  scopes.reduce<boolean | null>((decision, scope) => {
-    const relative = scope.base === "" ? path : path.slice(scope.base.length + 1);
-    const result = scope.matcher.test(`${relative}/`);
-    if (result.ignored) return true;
-    if (result.unignored) return false;
-    return decision;
-  }, null);
+interface SearchIgnoreScope {
+  readonly base: string;
+  readonly matcher: Ignore;
+}
+
+const scopeIgnoreDecision = (path: string) => (decision: boolean | null, scope: SearchIgnoreScope) => {
+  const relative = scope.base === "" ? path : path.slice(scope.base.length + 1);
+  const result = scope.matcher.test(`${relative}/`);
+  if (result.ignored) return true;
+  if (result.unignored) return false;
+  return decision;
+};
+
+const searchIgnoreDecision = (scopes: ReadonlyArray<SearchIgnoreScope>, path: string) =>
+  scopes.reduce<boolean | null>(scopeIgnoreDecision(path), null);
 
 const isGitIgnored = Effect.fn("Tools.search.isGitIgnored")(function* (
   sandbox: WorktreeSandbox,
@@ -220,18 +224,22 @@ interface SearchProcess {
   readonly exit: Promise<number>;
 }
 
+const awaitSearchExit = (running: SearchProcess) => Effect.interruptible(processCommand(() => running.exit));
+
 const signalSearchProcess = (running: SearchProcess, signal: NodeJS.Signals) =>
   processCommand(() => running.process.kill(signal)).pipe(
     Effect.ignore,
-    Effect.andThen(processCommand(() => running.exit).pipe(Effect.interruptible)),
+    Effect.andThen(awaitSearchExit(running)),
   );
+
+const killSearchProcess = (running: SearchProcess) =>
+  signalSearchProcess(running, "SIGKILL").pipe(Effect.timeout(processReleaseDeadline), Effect.ignore);
 
 const terminateSearchProcess = (running: SearchProcess) =>
   signalSearchProcess(running, "SIGTERM").pipe(
     Effect.timeoutOrElse({
       duration: processReleaseDeadline,
-      orElse: () =>
-        signalSearchProcess(running, "SIGKILL").pipe(Effect.timeout(processReleaseDeadline), Effect.ignore),
+      orElse: () => killSearchProcess(running),
     }),
     Effect.ignore,
   );
@@ -281,11 +289,11 @@ const splitRecords = (buffered: string, next: IteratorResult<string>, separator:
 
 const collectRecords = <A>(
   records: ReadonlyArray<string>,
-  parse: (record: string) => Effect.Effect<A | null, ToolError>,
+  parse: (record: string) => Effect.Effect<Option.Option<A>, ToolError>,
   matches: ReadonlyArray<A>,
   index = 0,
 ): Effect.Effect<ReadonlyArray<A>, ToolError> => {
-  if (matches.length === MAX_MATCHES || index === records.length) return Effect.succeed(matches);
+  if (matches.length === MAX_MATCHES || index === records.length) return Exit.succeed(matches);
   const record = records[index];
   if (record === undefined || record === "") return collectRecords(records, parse, matches, index + 1);
   if (Buffer.byteLength(record) > outputRecordMaxBytes) {
@@ -293,7 +301,7 @@ const collectRecords = <A>(
   }
   return parse(record).pipe(
     Effect.flatMap((match) =>
-      collectRecords(records, parse, match === null ? matches : matches.concat(match), index + 1),
+      collectRecords(records, parse, matches.concat(Option.toArray(match)), index + 1),
     ),
   );
 };
@@ -301,24 +309,20 @@ const collectRecords = <A>(
 const collectDelimitedOutput = <A>(
   chunks: AsyncIterator<string>,
   separator: string,
-  parse: (record: string) => Effect.Effect<A | null, ToolError>,
+  parse: (record: string) => Effect.Effect<Option.Option<A>, ToolError>,
   output: CollectedOutput<A> = { matches: [], buffered: "" },
 ): Effect.Effect<CollectedOutput<A>, ToolError> =>
-  processCommand(() => chunks.next()).pipe(
-    Effect.flatMap((next) => {
-      const { buffered, records } = splitRecords(output.buffered, next, separator);
-      if (Buffer.byteLength(buffered) > outputRecordMaxBytes) {
-        return Effect.fail(toolError("exec-failed", "ripgrep output record exceeded the parsing limit"));
-      }
-      return collectRecords(records, parse, output.matches).pipe(
-        Effect.flatMap((matches) => {
-          const collected = { buffered, matches };
-          if (next.done || matches.length === MAX_MATCHES) return Effect.succeed(collected);
-          return collectDelimitedOutput(chunks, separator, parse, collected);
-        }),
-      );
-    }),
-  );
+  Effect.gen(function* () {
+    const next = yield* processCommand(() => chunks.next());
+    const { buffered, records } = splitRecords(output.buffered, next, separator);
+    if (Buffer.byteLength(buffered) > outputRecordMaxBytes) {
+      return yield* toolError("exec-failed", "ripgrep output record exceeded the parsing limit");
+    }
+    const matches = yield* collectRecords(records, parse, output.matches);
+    const collected = { buffered, matches };
+    if (next.done || matches.length === MAX_MATCHES) return collected;
+    return yield* collectDelimitedOutput(chunks, separator, parse, collected);
+  });
 
 const parseGrepMatch = (base: string, include: RegExp | null, matcher: RegExp, record: string) =>
   Effect.gen(function* () {
@@ -332,33 +336,39 @@ const parseGrepMatch = (base: string, include: RegExp | null, matcher: RegExp, r
       return yield* toolError("exec-failed", "invalid ripgrep line number");
     }
     const text = record.slice(lineSeparator + 1);
-    if (text === omittedLongMatchingLine) return null;
+    if (text === omittedLongMatchingLine) return Option.none<GrepMatch>();
     const path = relativeSearchPath(record.slice(0, pathSeparator));
-    const relative = pathWithinBase(base, path);
-    if (relative === null || (include !== null && !include.test(relative))) return null;
-    if (!matcher.test(text)) return null;
-    return {
+    const included = Option.exists(
+      pathWithinBase(base, path),
+      (relative) => include === null || include.test(relative),
+    );
+    if (!included) return Option.none<GrepMatch>();
+    if (!matcher.test(text)) return Option.none<GrepMatch>();
+    return Option.some({
       path,
       line,
       text,
-    } satisfies GrepMatch;
+    } satisfies GrepMatch);
   });
 
-const stopAtMatchLimit = <A>(process: SpawnHandle, matches: ReadonlyArray<A>) => {
-  if (matches.length < MAX_MATCHES) return Effect.succeed(matches);
-  return processCommand(() => process.kill("SIGTERM")).pipe(
-    Effect.ignore,
-    Effect.map(() => matches),
+const stopProcessAtMatchLimit = (process: SpawnHandle, matchCount: number) =>
+  matchCount < MAX_MATCHES ? Effect.void : Effect.ignore(processCommand(() => process.kill("SIGTERM")));
+
+const stopAtMatchLimit = <A>(process: SpawnHandle, matches: ReadonlyArray<A>) =>
+  Effect.as(stopProcessAtMatchLimit(process, matches.length), matches);
+
+const globMatch = (base: string, matcher: RegExp, record: string) => {
+  const path = relativeSearchPath(record);
+  return pathWithinBase(base, path).pipe(
+    Option.filter((relative) => matcher.test(relative)),
+    Option.map(() => path),
   );
 };
 
 const collectGlobMatches = (process: SpawnHandle, base: string, matcher: RegExp) =>
-  collectDelimitedOutput(process.stdout[Symbol.asyncIterator](), "\0", (record) => {
-    const path = relativeSearchPath(record);
-    const relative = pathWithinBase(base, path);
-    if (relative === null || !matcher.test(relative)) return Effect.succeed(null);
-    return Effect.succeed(path);
-  }).pipe(Effect.flatMap((output) => stopAtMatchLimit(process, output.matches)));
+  collectDelimitedOutput(process.stdout[Symbol.asyncIterator](), "\0", (record) =>
+    Effect.succeed(globMatch(base, matcher, record)),
+  ).pipe(Effect.flatMap((output) => stopAtMatchLimit(process, output.matches)));
 
 const collectGrepOutput = (process: SpawnHandle, base: string, include: RegExp | null, matcher: RegExp) =>
   collectDelimitedOutput(process.stdout[Symbol.asyncIterator](), "\n", (record) =>
@@ -371,21 +381,20 @@ const runSearch = <A>(
   base: string,
   collect: (process: SpawnHandle) => Effect.Effect<ReadonlyArray<A>, ToolError>,
 ) =>
-  Effect.scoped(
-    Effect.gen(function* () {
-      const running = yield* acquireSearchProcess(sandbox, command);
-      const result = yield* Effect.all(
-        {
-          matches: collect(running.process),
-          stderr: collectStderr(running.process.stderr),
-          exitCode: processCommand(() => running.exit),
-        },
-        { concurrency: "unbounded" },
-      );
-      yield* Deferred.succeed(running.completed, undefined);
-      return { ...result, limitReached: result.matches.length === MAX_MATCHES };
-    }),
-  ).pipe(
+  Effect.gen(function* () {
+    const running = yield* acquireSearchProcess(sandbox, command);
+    const result = yield* Effect.all(
+      {
+        matches: collect(running.process),
+        stderr: collectStderr(running.process.stderr),
+        exitCode: processCommand(() => running.exit),
+      },
+      { concurrency: "unbounded" },
+    );
+    yield* Deferred.succeed(running.completed, undefined);
+    return { ...result, limitReached: result.matches.length === MAX_MATCHES };
+  }).pipe(
+    Effect.scoped,
     Effect.timeoutOrElse({
       duration: searchDeadline,
       orElse: () => Effect.fail(toolError("timeout", `search timed out after ${searchDeadline}`, base)),
@@ -472,15 +481,18 @@ export const runGrep = Effect.fn("Tools.grep")(function* (sandbox: WorktreeSandb
 
 const javascriptEscapeLetters = "bBcdDfknrsStuvwWx";
 
-const translateJavascriptPattern = (pattern: string) =>
-  pattern.replace(/\\\\|\\([A-Za-z])/g, (sequence, escaped: string | undefined, offset: number) => {
+const translateJavascriptEscape =
+  (pattern: string) => (sequence: string, escaped: string | undefined, offset: number) => {
     if (escaped === undefined) return sequence;
     if (escaped === "v") return "\\x0B";
     if (escaped === "u" && pattern[offset + 2] === "{") return "u";
     if (escaped === "k" && pattern[offset + 2] !== "<") return "k";
     if (!javascriptEscapeLetters.includes(escaped)) return escaped;
     return sequence;
-  });
+  };
+
+const translateJavascriptPattern = (pattern: string) =>
+  pattern.replace(/\\\\|\\([A-Za-z])/g, translateJavascriptEscape(pattern));
 
 const requiresJavascriptFiltering = (pattern: string) =>
   /(?:^|[^\\])(?:\\\\)*(?:\.|\[|\\[1-9bBdDkKsSuWw])/.test(pattern);

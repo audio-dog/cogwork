@@ -262,15 +262,18 @@ const teamQuery = <S extends Schema.Top & { readonly DecodingServices: never }>(
       document: `query TeamById($id: String!${extraArgs}) {\n  team(id: $id) {${selection}\n  }\n}`,
       variables: (team) => ({ id: team }),
       decode: (data) =>
-        Effect.map(Effect.mapError(decodeById(data), toUnavailable), (payload) => payload.team),
+        decodeById(data).pipe(
+          Effect.mapError(toUnavailable),
+          Effect.map((payload) => payload.team),
+        ),
     },
     byKey: {
       document: `query TeamsByKey($key: String!${extraArgs}) {\n  teams(filter: { key: { eq: $key } }, first: 1) {\n    nodes {${selection}\n    }\n  }\n}`,
       variables: (team) => ({ key: team }),
       decode: (data) =>
-        Effect.map(
-          Effect.mapError(decodeByKey(data), toUnavailable),
-          (payload) => payload.teams.nodes[0] ?? null,
+        decodeByKey(data).pipe(
+          Effect.mapError(toUnavailable),
+          Effect.map((payload) => payload.teams.nodes[0] ?? null),
         ),
     },
   };
