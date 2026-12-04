@@ -1,0 +1,35 @@
+packages/engine/GLOSSARY-coordination.md
+  s_dae31b841d9ca4::t_5a83c2320b3eaa 22
+packages/engine/operating-instructions/follow-up-agent/INSTRUCTIONS.md
+  s_dae31b841d9ca4::t_388f10eb82c8d5 97
+packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md
+  s_dae31b841d9ca4::t_61308b8a2f6be5 142
+packages/engine/operating-instructions/stacked-follow-up-agent/LOCAL-GATE.md
+  s_dae31b841d9ca4::t_861b80de02af30 28
+packages/engine/operating-instructions/stacked-implement-agent/LOCAL-GATE.md
+  s_dae31b841d9ca4::t_ff1c4fd62b8892 55
+packages/engine/src/run-plan-resolution.test.ts
+  s_dae31b841d9ca4::t_bfec0c3a38ce16 514-520,525
+packages/engine/src/run-plan-resolution.ts
+  s_dae31b841d9ca4::t_f9f5425dc375f1 131-134
+packages/engine/src/workflow-run-engine-tools.ts
+  s_dae31b841d9ca4::t_1656a3b30ba1e5 20
+packages/engine/src/worktree-settings.ts
+  s_dae31b841d9ca4::t_996e1e75e6993d 15-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5a80ad166f325dc14c21a1b812074b03b66cced3",
+  "prompts": {},
+  "sessions": {
+    "s_dae31b841d9ca4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "124972f6-4ae7-4270-ad78-1e09d0d957fe",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
