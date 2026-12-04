@@ -19,12 +19,12 @@ Numbers come from the daemon's own gauges and histograms, read back with window 
 
 ## What the two windows actually were
 
-| | Window 1 | Window 2 |
-| --- | --- | --- |
-| Configured limit | 6 | 8 |
-| Realized concurrency, mean | **5.88** | **6.25** |
+|                                 | Window 1   | Window 2      |
+| ------------------------------- | ---------- | ------------- |
+| Configured limit                | 6          | 8             |
+| Realized concurrency, mean      | **5.88**   | **6.25**      |
 | Samples at the configured limit | 116 of 120 | **29 of 119** |
-| Peak | 6 | 8 |
+| Peak                            | 6          | 8             |
 
 Window 1 is a clean, sustained six-agent load. Window 2 is not an eight-agent load.
 
@@ -32,32 +32,32 @@ Window 1 is a clean, sustained six-agent load. Window 2 is not an eight-agent lo
 
 Window 1, the sustained one. These are the numbers #416 should calibrate against.
 
-| Signal | Value |
-| --- | --- |
-| Daemon loop delay p99 | median 22.6 ms, p90 24.8 ms, peak 44.6 ms |
-| Main loop delay p99 | median 22.2 ms, p90 25.1 ms, peak 31.3 ms |
-| Daemon heap | 237 → 242 MB, peak 261 MB — **6.1 % of a 4288 MB limit** |
-| Renderer heap | 39 → 45 MB, peak 51 MB — **1.2 % of a 4192 MB limit** |
-| Main heap | 27 → 31 MB, peak 31 MB — 0.7 % of limit |
-| Run ledger append | 1981 appends, mean 0.47 ms, running max 14.0 ms |
-| Harness event fold | 1981 folds, mean 0.67 ms, running max 14.6 ms |
-| Control-store write gate wait | 132 waits, mean 0.00 ms, running max 0.01 ms |
-| Scheduler tick | 238 ticks, mean 0.13 ms, running max 2.29 ms |
-| File-diff `git diff` exec | 592 calls, mean 51.2 ms, running max 196.9 ms |
-| Worktree ensure | 6 ensures, mean 8.1 s, running max 30.6 s |
-| Events recorded | 2025 over 12 Runs — 1.7/second total, 0.29 per realized agent |
-| `sandbox.file.diff` share | 13.9 % |
-| Processes that died | none |
+| Signal                        | Value                                                         |
+| ----------------------------- | ------------------------------------------------------------- |
+| Daemon loop delay p99         | median 22.6 ms, p90 24.8 ms, peak 44.6 ms                     |
+| Main loop delay p99           | median 22.2 ms, p90 25.1 ms, peak 31.3 ms                     |
+| Daemon heap                   | 237 → 242 MB, peak 261 MB — **6.1 % of a 4288 MB limit**      |
+| Renderer heap                 | 39 → 45 MB, peak 51 MB — **1.2 % of a 4192 MB limit**         |
+| Main heap                     | 27 → 31 MB, peak 31 MB — 0.7 % of limit                       |
+| Run ledger append             | 1981 appends, mean 0.47 ms, running max 14.0 ms               |
+| Harness event fold            | 1981 folds, mean 0.67 ms, running max 14.6 ms                 |
+| Control-store write gate wait | 132 waits, mean 0.00 ms, running max 0.01 ms                  |
+| Scheduler tick                | 238 ticks, mean 0.13 ms, running max 2.29 ms                  |
+| File-diff `git diff` exec     | 592 calls, mean 51.2 ms, running max 196.9 ms                 |
+| Worktree ensure               | 6 ensures, mean 8.1 s, running max 30.6 s                     |
+| Events recorded               | 2025 over 12 Runs — 1.7/second total, 0.29 per realized agent |
+| `sandbox.file.diff` share     | 13.9 %                                                        |
+| Processes that died           | none                                                          |
 
 ## Thresholds for the performance sensor (#416)
 
 Snapshots arrive every 10 seconds, so "3 consecutive windows" is 30 seconds sustained.
 
-| Signal | Six-agent baseline | Proposed threshold |
-| --- | --- | --- |
-| Daemon event-loop delay p99 | median 22.6, p90 24.8, peak 44.6 ms | **> 100 ms for 3 consecutive windows** |
-| Daemon heap headroom | 4027 MB free of 4288 | **< 25 % of limit for 3 consecutive windows** |
-| Renderer heap headroom | 4141 MB free of 4192 | **< 25 % of limit for 3 consecutive windows** |
+| Signal                      | Six-agent baseline                  | Proposed threshold                            |
+| --------------------------- | ----------------------------------- | --------------------------------------------- |
+| Daemon event-loop delay p99 | median 22.6, p90 24.8, peak 44.6 ms | **> 100 ms for 3 consecutive windows**        |
+| Daemon heap headroom        | 4027 MB free of 4288                | **< 25 % of limit for 3 consecutive windows** |
+| Renderer heap headroom      | 4141 MB free of 4192                | **< 25 % of limit for 3 consecutive windows** |
 
 **These rest on one 20-minute window on one machine.** 100 ms sits well above everything the
 sustained six-agent state produced, so it will not fire on a healthy load; it is a first cut to be
@@ -73,15 +73,15 @@ them — a counter that never increments may never snapshot. Settle it before tr
 
 Window 2 added 6 % more realized load and the daemon's tail degraded sharply:
 
-| | Window 1 (5.88) | Window 2 (6.25) |
-| --- | --- | --- |
-| Daemon loop delay p99, p90 | 24.8 ms | **126.4 ms** |
-| Daemon loop delay p99, peak | 44.6 ms | **449.1 ms** |
-| Run ledger append, mean | 0.47 ms | **2.43 ms** |
-| Harness event fold, mean | 0.67 ms | **4.11 ms** |
-| Scheduler tick, mean | 0.13 ms | **4.02 ms** |
-| `git diff` exec, mean | 51.2 ms | **94.7 ms**, running max **2426 ms** |
-| Worktree ensure, mean | 8.1 s | **15.2 s**, running max **68.1 s** |
+|                             | Window 1 (5.88) | Window 2 (6.25)                      |
+| --------------------------- | --------------- | ------------------------------------ |
+| Daemon loop delay p99, p90  | 24.8 ms         | **126.4 ms**                         |
+| Daemon loop delay p99, peak | 44.6 ms         | **449.1 ms**                         |
+| Run ledger append, mean     | 0.47 ms         | **2.43 ms**                          |
+| Harness event fold, mean    | 0.67 ms         | **4.11 ms**                          |
+| Scheduler tick, mean        | 0.13 ms         | **4.02 ms**                          |
+| `git diff` exec, mean       | 51.2 ms         | **94.7 ms**, running max **2426 ms** |
+| Worktree ensure, mean       | 8.1 s           | **15.2 s**, running max **68.1 s**   |
 
 A 6 % load increase does not explain a fivefold p90. Something else about window 2 differs, and
 this campaign did not isolate it. Two observations that constrain the search:

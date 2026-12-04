@@ -8,23 +8,40 @@ export const isStringLiteral = (
 ): node is ESTree.StringLiteral =>
 	node?.type === "Literal" && typeof node.value === "string";
 
-export const isTagMember = (
-	node: ESTree.Node | null | undefined,
-): node is ESTree.MemberExpression =>
-	node?.type === "MemberExpression" &&
-	((!node.computed &&
-		node.property.type === "Identifier" &&
-		node.property.name === "_tag") ||
-		(node.computed &&
-			isStringLiteral(node.property) &&
-			node.property.value === "_tag"));
+const unwrapExpression = (node: ESTree.Node): ESTree.Node => {
+	while (
+		node.type === "ParenthesizedExpression" ||
+		node.type === "ChainExpression" ||
+		node.type === "TSAsExpression" ||
+		node.type === "TSTypeAssertion" ||
+		node.type === "TSNonNullExpression" ||
+		node.type === "TSSatisfiesExpression"
+	) {
+		node = node.expression;
+	}
+	return node;
+};
+
+const tagMemberOf = (
+	node: ESTree.Node,
+): ESTree.MemberExpression | undefined => {
+	const member = unwrapExpression(node);
+	if (member.type !== "MemberExpression") return undefined;
+	const isTag = member.computed
+		? isStringLiteral(member.property) && member.property.value === "_tag"
+		: member.property.type === "Identifier" && member.property.name === "_tag";
+	return isTag ? member : undefined;
+};
+
+export const isTagMember = (node: ESTree.Node): boolean =>
+	tagMemberOf(node) !== undefined;
 
 export const tagMemberFromComparison = (
 	node: ESTree.BinaryExpression,
 ): ESTree.MemberExpression | undefined => {
 	if (!equalityOperators.has(node.operator)) return undefined;
-	if (isTagMember(node.left) && isStringLiteral(node.right)) return node.left;
-	if (isTagMember(node.right) && isStringLiteral(node.left)) return node.right;
+	if (isStringLiteral(node.right)) return tagMemberOf(node.left);
+	if (isStringLiteral(node.left)) return tagMemberOf(node.right);
 	return undefined;
 };
 
@@ -56,14 +73,18 @@ export const isInsideBroadEffectHandler = (node: ESTree.Node): boolean => {
 	return false;
 };
 
-export const isReasonTagMember = (node: ESTree.MemberExpression): boolean =>
-	node.object.type === "MemberExpression" &&
-	((!node.object.computed &&
-		node.object.property.type === "Identifier" &&
-		node.object.property.name === "reason") ||
-		(node.object.computed &&
-			isStringLiteral(node.object.property) &&
-			node.object.property.value === "reason"));
+export const isReasonTagMember = (node: ESTree.Node): boolean => {
+	const object = tagMemberOf(node)?.object;
+	return (
+		object?.type === "MemberExpression" &&
+		((!object.computed &&
+			object.property.type === "Identifier" &&
+			object.property.name === "reason") ||
+			(object.computed &&
+				isStringLiteral(object.property) &&
+				object.property.value === "reason"))
+	);
+};
 
 export const propertyName = (
 	property: ESTree.ObjectProperty,

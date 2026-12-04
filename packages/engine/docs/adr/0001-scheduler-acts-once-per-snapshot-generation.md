@@ -15,4 +15,4 @@ The execute heartbeat ticks far faster than the reconcile worker refreshes its s
 
 The scheduler now depends on the snapshot carrying a generation, and holds a small per-generation record of the work items it has acted on (pruned to items still present or in-flight, so it stays bounded).
 
-Known limitation: if a work source ever reports a completed item as still `eligible` in a genuinely *newer* snapshot — a label write lagging a read — the per-generation record resets and the item could run again. Effectively nil for read-your-writes trackers; left documented rather than guarded, to avoid a redundant compensating layer.
+Known limitation: if a work source ever reports a completed item as still `eligible` in a genuinely _newer_ snapshot — a label write lagging a read — the per-generation record resets and the item could run again. Effectively nil for read-your-writes trackers; left documented rather than guarded, to avoid a redundant compensating layer.

@@ -32,6 +32,7 @@ Evaluate test structure in changed files against these principles:
 **Write fewer, longer tests.** A test should cover a complete scenario — arrange once, then act and assert as many times as needed to verify the workflow. Think like a QA tester: the steps you'd perform in a single manual check belong in a single test. Multiple assertions in one test are fine and expected.
 
 Flag these anti-patterns:
+
 - **Gratuitous splitting**: a natural workflow broken into many tiny tests (e.g., "renders form", "fills name", "clicks submit", "shows success" as 4 separate tests — this should be one test)
 - **Same-render repetition**: multiple tests that call the same render with the same props just to check one attribute each (e.g., separate tests for "has data-slot", "merges className", "forwards props" — merge into one test)
 - **Per-sub-component describe blocks**: compound components (Card, Alert, Breadcrumb) should render the full composition once and check all sub-component data-slots together, not have a separate `describe` per sub-component
@@ -44,6 +45,7 @@ Do NOT flag long tests as needing to be split. A 20-line test with multiple asse
 **Use `it.each` for parameterized inputs.** When the same assertion is tested with many independent inputs (e.g., validating a schema against a list of valid/invalid values), `it.each` gives each input its own named test case. This applies to data-driven tests — not workflows.
 
 Flag:
+
 ```ts
 it("accepts valid names", () => {
   expect(validate("foo").success).toBe(true);
@@ -52,6 +54,7 @@ it("accepts valid names", () => {
 ```
 
 Recommended:
+
 ```ts
 it.each(["foo", "bar"])("accepts valid name: %s", (input) => {
   expect(validate(input).success).toBe(true);
@@ -115,7 +118,8 @@ Once you are attached:
 **Type Check**: PASS/FAIL — any errors
 **Lint**: PASS/FAIL — any errors
 **UI Verification**: PASS/FAIL/NOT RUN per page tested (NOT RUN when no dev server was already up)
-  - Pages visited, elements verified, console errors, screenshots
-**Functional**: PASS/FAIL — what was tested, what worked, what didn't
+
+- Pages visited, elements verified, console errors, screenshots
+  **Functional**: PASS/FAIL — what was tested, what worked, what didn't
 
 End with an overall verdict: ALL CLEAR or ISSUES FOUND (with details).

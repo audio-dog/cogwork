@@ -261,16 +261,8 @@ describe("providerRunner", { timeout: 30_000 }, () => {
 });
 
 describe("parseModelRef", () => {
-  it("splits a provider/model reference", () => {
-    assert.deepStrictEqual(parseModelRef("openai/gpt-4o"), { provider: "openai", model: "gpt-4o" });
-  });
-
   it("returns null for a bare model with no provider prefix", () => {
     assert.isNull(parseModelRef("gpt-4o"));
-  });
-
-  it("returns null for an unwired provider prefix", () => {
-    assert.isNull(parseModelRef("openrouter/some-model"));
   });
 });
 

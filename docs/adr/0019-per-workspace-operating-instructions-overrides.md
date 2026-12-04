@@ -22,7 +22,7 @@ Two prior positions bound the shape. ADR
 [0013](./0013-two-settings-families-with-different-scope-sets.md) rejected a per-repository override
 ladder because a cloned repository must not select behavior on a machine belonging to someone who
 merely cloned it — that reasoning stands untouched here, because the override below is
-operator-authored machine config, not repository content. And the *policy profile* per-workspace
+operator-authored machine config, not repository content. And the _policy profile_ per-workspace
 override stays deferred to settings-as-data (`docs/spec/next-phase.md`); that is a different noun,
 and this decision does not reach it.
 

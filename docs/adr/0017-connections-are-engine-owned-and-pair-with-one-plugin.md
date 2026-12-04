@@ -5,23 +5,23 @@
 
 ## Context
 
-ADR 0011 gave a Plugin a manifest with a Connection-*requirements* field and left one question open:
+ADR 0011 gave a Plugin a manifest with a Connection-_requirements_ field and left one question open:
 whether a Plugin may introduce an external system the Engine has never seen. ADR 0013 declined to
 scope a Connection. ADR 0014 excluded Connection behaviour and struck four answers it had produced
 anyway. ADR 0015 declined a Connection record. Each deferral named [#172](https://github.com/taylorfsteele/cogwork/issues/172),
-and the glossary carried *Connection* as *provisional, do not design against*.
+and the glossary carried _Connection_ as _provisional, do not design against_.
 
 Underneath sat a product question. Setting up cogwork today means editing an executable
 `*.workspace.ts` file to name an issue tracker and point it at a credential. The wanted experience is
 a page with a card for Linear, a card for GitHub, a card for Granola: click, log in through the
-browser, done. Every harness in the field has gone there, and calls the result a *connector*.
+browser, done. Every harness in the field has gone there, and calls the result a _connector_.
 
 `docs/spec/next-phase.md` also holds a seam open: the issue tracker plays **three roles** — sensor,
 work-item identity, coordination store — and the roles must separate eventually. Making the tracker
 installable is that seam arriving early through the Plugins door.
 
-The first framing was wrong. "Install the Linear connector" was read as *a Plugin supplies the port
-implementation*, and the discussion ran at whether a Plugin may ship an adapter. It may not: ADR 0006
+The first framing was wrong. "Install the Linear connector" was read as _a Plugin supplies the port
+implementation_, and the discussion ran at whether a Plugin may ship an adapter. It may not: ADR 0006
 puts executable code behind an explicit opt-in layer, ADR 0011's manifest points at files, and every
 "connector" in the reference implementations is an out-of-process MCP server, never in-process code.
 What a person actually wants to install and authenticate is the **Connection**.
@@ -35,7 +35,7 @@ ports authenticate through.**
 The cut is fixed by two cases, and neither set contains the other:
 
 - **A Plugin with no Connection.** A first-party Plugin of Rules and Skills authenticates nothing.
-- **A Connection with no Plugin.** GitHub today is the issue tracker *and* the source control
+- **A Connection with no Plugin.** GitHub today is the issue tracker _and_ the source control
   provider, and contributes no files at all.
 
 One term cannot name both sets. Collapsing them makes a Rules Plugin a login to nothing, or makes
@@ -44,13 +44,13 @@ GitHub a bundle with an empty manifest whose provision path runs for zero files.
 ### What a Connection is
 
 - **Engine-owned and independently addressable.** Its record lives in the **Control store** — id,
-  system, account, status — and its secret stays in the **Credential store**. This *amends ADR 0015*,
+  system, account, status — and its secret stays in the **Credential store**. This _amends ADR 0015_,
   which declined a Connection record while the concept was undefined: a workspace references a
   Connection **by id**, so that id must exist outside a secret store whose backing becomes a keychain.
 - **Keyed by system and account.** `linear/acme`, not `linear`. The Credential store already keys by
   account. The product surfaces **one account per system** for now, so a second account is a later
   surface change and never a data migration.
-- **No Scope, and reference is not scoping.** This *pays ADR 0013's debt*. The reason is ADR 0013's
+- **No Scope, and reference is not scoping.** This _pays ADR 0013's debt_. The reason is ADR 0013's
   own: a cloned repository must not be able to authenticate as you. A workspace references a
   Connection; it never holds or overrides one.
 - **Established by any source the Credential store accepts.** A browser login is preferred where a
@@ -61,9 +61,9 @@ GitHub a bundle with an empty manifest whose provision path runs for zero files.
   control provider, so one Connection carries the union of the scopes both need. The cost, accepted:
   the read-only provider holds a token that can write. ADR 0005 already puts the trust boundary at
   authentication rather than payload redaction.
-- **Connection readiness** is its own term. **No `Readiness` umbrella is minted** — this *settles the
-  generalization ADR 0014 deferred*, and settles it the other way. The relation is composition, not
-  two peers: *MCP server readiness* already includes "authenticated", so Connection readiness is an
+- **Connection readiness** is its own term. **No `Readiness` umbrella is minted** — this _settles the
+  generalization ADR 0014 deferred_, and settles it the other way. The relation is composition, not
+  two peers: _MCP server readiness_ already includes "authenticated", so Connection readiness is an
   **input** to it for a Plugin's MCP server, and stands alone for an Engine port, where it gates the
   reconcile heartbeat. ADR 0011 retired one umbrella noun already; name the kind.
 - **Revocation is a state, not an act.** A grant revoked outside cogwork makes the Connection not
@@ -72,18 +72,18 @@ GitHub a bundle with an empty manifest whose provision path runs for zero files.
   because a re-connect must never require a re-install.
 - **A provider key is not a Connection.** A Connection binds a system that supplies or receives the
   **work**; a provider key buys inference. Both live in the Credential store. The existing vocabulary
-  — *provider key*, *supported providers*, *configured provider* — is unchanged. Establishment method
+  — _provider key_, _supported providers_, _configured provider_ — is unchanged. Establishment method
   does not distinguish them: Anthropic sells no login either.
 
 ### What a Plugin may and may not do
 
 - **A Plugin may require a Connection by id from the Engine's known set. It may never define one.**
-  This *answers ADR 0011's open question*. The auth-recipe field stays present and unused, on ADR
+  This _answers ADR 0011's open question_. The auth-recipe field stays present and unused, on ADR
   0011's own reasoning. The rule is what is decided, and it holds whether or not the field is ever
   filled.
 - The door it would open is already open, and narrower than it looks: a Plugin's MCP server
-  authenticates unknown systems today with an env-var *name*. The recipe field's only distinct
-  capability is *the Engine performing an OAuth exchange against endpoints a bundle named*, which is
+  authenticates unknown systems today with an env-var _name_. The recipe field's only distinct
+  capability is _the Engine performing an OAuth exchange against endpoints a bundle named_, which is
   a materially different act and has no caller while every Plugin is first-party.
 - **No issue tracker role is Plugin-supplied.** Not sensor, not work-item identity, not coordination
   store. Every external system the **Engine** reads is an Engine port over a Connection, including a
@@ -93,13 +93,13 @@ GitHub a bundle with an empty manifest whose provision path runs for zero files.
 
 ### Surfaces and lifecycle
 
-- **A Connections surface exists.** This *amends ADR 0014*, which rejected "a third surface for
+- **A Connections surface exists.** This _amends ADR 0014_, which rejected "a third surface for
   Connections" while the Connection set is closed and first-party. That condition turns out to be the
   reason **for** the surface, not against it: an Engine port's Connection has no Plugin over it, so
   Plugin setup can never be its home. ADR 0014 could not weigh this, having excluded Connection
   behaviour.
 - **No new noun.** The page lists Connections. A card is a view of one Connection with the Plugin
-  that requires it under it. No *Integration* container is minted — a container invites versioning, scoping, and
+  that requires it under it. No _Integration_ container is minted — a container invites versioning, scoping, and
   uninstall questions that a view does not have.
 - **Establishing is app-level; binding stays per-workspace.** The page makes Linear available to the
   machine. A workspace still names its issue tracker and references the Connection by id, because one
@@ -108,18 +108,18 @@ GitHub a bundle with an empty manifest whose provision path runs for zero files.
   that requires it; uninstalling a Plugin leaves the Connection and the issue tracker working. The
   rejected inverse — uninstalling the Linear Plugin killing the tracker — takes a person's whole
   pipeline down because they removed a tools bundle.
-- **A removal with a live binding is allowed and leaves the binding *dangling***, with a warning
+- **A removal with a live binding is allowed and leaves the binding _dangling_**, with a warning
   naming the workspaces. Reconcile reports the workspace and dispatches nothing for it. This is ADR
   0014's existing shape for committed Workspace input values.
 - **Install is never blocked on a Connection.** Installing a Plugin that requires a Connection proceeds and
   offers the login in the same flow. If the person abandons the browser, **the install stands** and
-  the row reads *Connection needed*. A rollback would need a pending state and a timeout — a rule a
+  the row reads _Connection needed_. A rollback would need a pending state and a timeout — a rule a
   person must learn and cannot see — and would delete a bundle ADR 0014 already provisioned
   atomically. Codex does exactly this: a declared-but-unestablished connector is `is_accessible:
   false` with an `install_url`, and the plugin install is not blocked.
 - **Establishing a Connection installs the Plugin that requires it.** A person who connects Linear and
   then has to find and flip an MCP server has been handed a setup step disguised as a settings screen.
-  Both entry paths converge on the same state. This once *amended ADR 0014*'s "after install every
+  Both entry paths converge on the same state. This once _amended ADR 0014_'s "after install every
   contribution is off"; [#205](https://github.com/taylorfsteele/cogwork/issues/205) has since deleted that
   sentence outright, so the two paths converge with no exception to state — see the 2026-08-26
   amendment below.
@@ -132,8 +132,8 @@ GitHub a bundle with an empty manifest whose provision path runs for zero files.
 **Which Plugin a Connection brings with it is derived from the Plugin's existing
 Connection-requirements field, and one Connection is required by at most one first-party Plugin.** No new field, no manifest flag, no engine lookup table.
 
-The one-to-one rule is what makes derivation exact. Without it, *requires* (a hard dependency) and
-*pairs with* (a recommendation) are two relations sharing one field, the auto-install set is open to
+The one-to-one rule is what makes derivation exact. Without it, _requires_ (a hard dependency) and
+_pairs with_ (a recommendation) are two relations sharing one field, the auto-install set is open to
 every future Plugin naming `linear`, and three Plugins requiring it have no primary. With it, "the Plugin
 that requires Linear" and "the Linear Plugin" are the same thing.
 
@@ -142,7 +142,7 @@ Two first-party Plugins requiring one Connection is knowable with the manifests 
 
 **Reopen trigger, recorded so it is not re-argued:** the day a second first-party Plugin requires one
 Connection — or a marketplace admits third-party Plugins — the rule narrows to "at most one
-*first-party* Plugin" and a third-party one becomes a candidate the page *offers* rather than
+_first-party_ Plugin" and a third-party one becomes a candidate the page _offers_ rather than
 installs. That is a rule change with no data migration, precisely because no field was added.
 
 ## Considered Options
@@ -161,25 +161,25 @@ installs. That is a rule change with no data migration, precisely because no fie
   its MCP server costs too much context would lose their issue tracker.
 - **Mint `Readiness` with MCP server readiness and Connection readiness as instances**, as ADR 0014
   expected. Rejected: they are not peers, and the umbrella hides that one feeds the other.
-- **Mint a container noun (*Integration*).** Rejected: ADR 0011 retired one umbrella noun and ADR 0014
+- **Mint a container noun (_Integration_).** Rejected: ADR 0011 retired one umbrella noun and ADR 0014
   minted none. A card is a view.
 - **Give a Connection a Scope ladder.** Rejected as ADR 0013 already implied, and rejected again on
   the same trust reason.
 - **A field on the Connection naming its Plugin.** Rejected: two statements of one relation can
   disagree, the field is engine-authored so a new one needs a release rather than a catalog
   update, and it is exactly the table that rots if Plugins ever come from outside.
-- **A manifest opt-in flag separating *requires* from *pairs with*.** Rejected *for now*: under
+- **A manifest opt-in flag separating _requires_ from _pairs with_.** Rejected _for now_: under
   one-to-one the flag has one possible value and no caller, and this project refuses machinery with no
   caller — ADR 0014 rejected a rename map, version ranges, and a completeness marker on that test. The
   reopen trigger above is the flag's cue.
 - **Block install until the Connection exists.** Rejected: without the Connection the Plugin does
-  nothing *and* the Engine does nothing, so a block repairs nothing and only moves the wall. It also
+  nothing _and_ the Engine does nothing, so a block repairs nothing and only moves the wall. It also
   makes install order a rule, and stops an offline person installing anything that requires a
   Connection.
 
 ## Consequences
 
-- The glossary's **Connection** entry stops being provisional and loses its *Avoid* line about
+- The glossary's **Connection** entry stops being provisional and loses its _Avoid_ line about
   scoping. **Connection readiness** joins it as a term.
 - **Connections joins Plugins as a surface that may write membership**, by installing the Plugin
   that requires the Connection.
@@ -201,7 +201,6 @@ installs. That is a rule change with no data migration, precisely because no fie
   one-to-one so the Plugin can be derived.
 
 Full reasoning: [#172](https://github.com/taylorfsteele/cogwork/issues/172).
-
 
 ## Amendment (2026-08-26) — "paired install" is struck as a term, and the arrow is confirmed
 

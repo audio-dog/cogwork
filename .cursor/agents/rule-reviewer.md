@@ -22,6 +22,7 @@ Run `git diff` (or examine the specified files/branch) to get the full set of ch
 For each changed file, go through the full rule set and check compliance rule by rule. This is exhaustive: never skip a rule because it seems unlikely to apply, and never stop early once you have found a few violations. A rule that is not violated needs no output; a rule that is violated must always be reported.
 
 For each violation, capture:
+
 - the exact rule it breaks (quote or cite it)
 - the file path and line number(s)
 - the offending code
@@ -38,6 +39,7 @@ Group violations by file. For each file with violations, list each one as:
 If a file has no violations, do not list it.
 
 End with a verdict:
+
 - **PASS** — no rule violations found.
 - **VIOLATIONS FOUND** — followed by the total count.
 

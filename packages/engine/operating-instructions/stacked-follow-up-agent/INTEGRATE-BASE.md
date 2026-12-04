@@ -20,6 +20,7 @@ After a pull request below merges, GitHub can rewrite this branch with a force p
    Continue only when `afterCommit` is `origin/<branch>` and `beforeCommit` is in `HEAD` (`git merge-base --is-ancestor <before> HEAD`). Then make sure `git status --porcelain` is empty: commit what you need to keep first, because the next command discards uncommitted changes.
    - When `HEAD` is `<before>`, each local commit is pushed. Run `git reset --hard origin/<branch>`.
    - When `HEAD` has commits after `<before>`, keep only those commits: `git rebase --onto origin/<branch> <before>`.
+
 5. When the event is missing or does not match, or the rebase conflicts in a way you cannot resolve, abort and escalate per the [authority boundary](INSTRUCTIONS.md#authority-boundary). Never discard a commit that you cannot place.
 
 The stack rules forbid a change to a branch on GitHub in a way other than the tool. This sync changes only your local branch, and the tool pushes the result.
@@ -28,7 +29,7 @@ GitHub rewrote the branch onto the new base, so after the sync the branch usuall
 
 ## Correct a base that GitHub did not change
 
-When a pull request below merges, GitHub changes the base of the pull request above it. If it did not, the engine finds the wrong base after the Run and fails the attempt. When `<base>` is not the Workspace base branch, run `gh pr list --state merged --head <base> --json number,baseRefName`. When it names a pull request, that pull request merged, and its `baseRefName` is the correct base. Read your pull request with `gh pr view <n> --json baseRefName` first, then make the *Change the base* write of the stack rules: `gh pr edit <n> --base '<baseRefName>'`. List the write in your summary. From then on, `<base>` is the corrected base. Make this write one time; when it fails, report `stuck`.
+When a pull request below merges, GitHub changes the base of the pull request above it. If it did not, the engine finds the wrong base after the Run and fails the attempt. When `<base>` is not the Workspace base branch, run `gh pr list --state merged --head <base> --json number,baseRefName`. When it names a pull request, that pull request merged, and its `baseRefName` is the correct base. Read your pull request with `gh pr view <n> --json baseRefName` first, then make the _Change the base_ write of the stack rules: `gh pr edit <n> --base '<baseRefName>'`. List the write in your summary. From then on, `<base>` is the corrected base. Make this write one time; when it fails, report `stuck`.
 
 ## Integrate the base
 

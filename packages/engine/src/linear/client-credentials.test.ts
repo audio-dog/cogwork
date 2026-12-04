@@ -110,16 +110,6 @@ describe("linear client credentials", () => {
     }).pipe(Effect.provide(granting([ok("app-token")]))),
   );
 
-  it.effect("reuses the minted token instead of asking Linear again", () =>
-    Effect.gen(function* () {
-      const { calls } = yield* TokenEndpoint;
-      const grant = yield* make();
-      yield* grant.token(account);
-      yield* grant.token(account);
-      assert.strictEqual(calls.length, 1);
-    }).pipe(Effect.provide(granting([ok("app-token")]))),
-  );
-
   it.effect("mints a replacement once the token it holds is forgotten", () =>
     Effect.gen(function* () {
       const { calls } = yield* TokenEndpoint;

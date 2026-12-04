@@ -3,7 +3,7 @@
 Part of the [desktop glossary](./GLOSSARY.md).
 
 The renderer's UI vocabulary, settled while charting the shell-revamp map (orchestration issue #7).
-These name the *meaning* of each surface; the visual layout of several is still being prototyped.
+These name the _meaning_ of each surface; the visual layout of several is still being prototyped.
 
 **Side panel**:
 The contextual right-hand panel of the shell — tabbed, resizable, and expandable to full window. You
@@ -113,15 +113,15 @@ _Avoid_: Raw activity (that's the Activity tab), firehose, chat log.
 **Step**:
 One unit of agent work inside a **run transcript** — a shell command, a file edit, or a recorded
 thought — drawn as a single row of verb, target and outcome. Consecutive steps fold into one group so
-a long tool chain never buries the notes either side of it. A step is what the agent *did*; a **note**
-is what it *said* (the Operation result's summary, which this harness emits in place of prose).
+a long tool chain never buries the notes either side of it. A step is what the agent _did_; a **note**
+is what it _said_ (the Operation result's summary, which this harness emits in place of prose).
 _Avoid_: Tool call (only some steps are tool calls), activity (that's the daemon event stream), event.
 
 **Provider** (settings section):
 Anything cogwork can send work to. Today every Provider is a **Harness**, so the section lists
 harnesses and nothing else; the word is the wider one because the set is expected to widen. That is
-why the glossary's `_Avoid_: provider` on **Harness** still holds: a Harness is not *called* a
-provider, it *is* one kind of Provider. The section reports **Harness state** and machine-local
+why the glossary's `_Avoid_: provider` on **Harness** still holds: a Harness is not _called_ a
+provider, it _is_ one kind of Provider. The section reports **Harness state** and machine-local
 enablement per Harness. Disabled Harnesses stay visible first with muted treatment, disappear from
 new Operation choices, and remain visible when an existing Operation still selects one.
 _Avoid_: Harnesses (as the section's name — only as what it currently lists), Models (that is one of
@@ -142,4 +142,3 @@ option descriptors: one radio group per select axis, On/Off per boolean. It hard
 axes; a model with no descriptors shows no Traits control. What it saves is the contracts term
 **model options**.
 _Avoid_: Effort dropdown (one axis of it, the old UI), parameters, model settings
-

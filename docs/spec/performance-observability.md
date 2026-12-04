@@ -3,7 +3,7 @@
 Executes [ADR 0020](../adr/0020-telemetry-is-local-first-in-its-own-store.md) (local telemetry
 store) and [ADR 0021](../adr/0021-the-performance-sensor-files-its-own-tickets.md) (the
 performance regression sensor), plus the defect fixes and measurement campaign around them. The ADRs are the
-*what and why*; this plan is the *how*, and where they disagree the ADRs win.
+_what and why_; this plan is the _how_, and where they disagree the ADRs win.
 
 The evidence base is four research documents, each cited to primary sources or `file:line`:
 

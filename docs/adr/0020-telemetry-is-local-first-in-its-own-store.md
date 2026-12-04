@@ -8,7 +8,7 @@
 Running 6–8 concurrent agents makes the whole machine chug, and at 8 the app appears to crash.
 The bottleneck survey (`docs/research/cogwork-performance-bottleneck-survey.md`) ranked the
 suspects from code shape alone — no profiling was run, and the survey marks each unconfirmed
-point *hypothesis to measure* — and today the measurements cannot exist. The engine names a span on every service method
+point _hypothesis to measure_ — and today the measurements cannot exist. The engine names a span on every service method
 (`Effect.fn("Service.method")`), yet all three telemetry signals are dropped unless
 `OTEL_EXPORTER_OTLP_ENDPOINT` is set (`apps/cli/src/telemetry.ts`); no duration metric exists
 anywhere in the workspace; the desktop main process has no tracer at all; and nothing measures
@@ -66,15 +66,15 @@ thing it measures distorts every number it reports. Second, the lifecycle: the C
 authoritative, exactly schema-checked at boot, and converged by ADR 0015's own machinery; telemetry
 is high-volume, disposable, and pruned — binding them means a telemetry schema tweak can refuse a
 boot, and a store reset erases diagnostics history for no reason. Third, 0015's own membership
-test: the store holds "durable, authoritative records" cogwork is authoritative *for*; telemetry
-rows are observations *about* the process, authoritative for nothing, and no product feature may
+test: the store holds "durable, authoritative records" cogwork is authoritative _for_; telemetry
+rows are observations _about_ the process, authoritative for nothing, and no product feature may
 ever join against them — the moment one wants to, that feature's data belongs in the Control store
 and this ADR is the thing to revisit. The 149 MB run ledger that made retention mandatory in 0015
 is the cautionary tale for adding an even higher-volume family to the same file and boot path.
 
 **Log files only (`Logger.toFile`, JSON lines).** Cheapest, zero lock contention — but analysis
 needs an import step, and the two consumers this store exists for (the slow-spot query and the
-performance sensor of ADR 0021) both want to *query*, not scan. `GROUP BY name ORDER BY p95 DESC`
+performance sensor of ADR 0021) both want to _query_, not scan. `GROUP BY name ORDER BY p95 DESC`
 over span rows is the product of this decision. A structured log file may still ride along for
 crash-adjacent logging; it is not the sink.
 

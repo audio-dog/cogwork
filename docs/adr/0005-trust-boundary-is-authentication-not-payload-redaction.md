@@ -23,7 +23,7 @@ at the boundary starves the UI of exactly the detail it needs.
 
 The reference implementations confirm the alternative. opencode keeps payloads rich and
 puts security at the channel: typed errors reach the client with specific messages, only
-*unexpected* internal errors are held back (generic message + a `ref` + a server-side
+_unexpected_ internal errors are held back (generic message + a `ref` + a server-side
 log), and access is gated by an optional server password plus a CORS/origin allowlist
 that trusts localhost and the desktop renderer. t3code does not expose a raw port at all
 — it reaches the daemon over SSH / Tailscale, an authenticated encrypted layer, and
@@ -33,14 +33,14 @@ keeps the payload full-fidelity.
 
 Keep RPC payloads rich. Full failure messages, absolute `checkoutPath`, and the full
 `WatchActivity` stream stay as-is — the client UI needs them. The trust boundary is the
-*channel*, not the payload:
+_channel_, not the payload:
 
 - **Now (local / desktop):** an owner-only (`0600`) socket under a per-user directory
   (`~/.cogwork/`). Same trust as the user's shell.
 - **Later (web / remote):** real authentication and TLS, added when the daemon goes
   remote — not payload scrubbing.
 
-The one thing withheld is *raw, unexpected* exceptions: model expected failures as typed
+The one thing withheld is _raw, unexpected_ exceptions: model expected failures as typed
 domain errors with clean, client-appropriate messages (which may name the config file —
 that is useful, not a leak), and for genuine surprises return a generic message and log
 the detail server-side. This is a robustness and UX practice, not secrecy.
@@ -56,8 +56,8 @@ the detail server-side. This is a robustness and UX practice, not secrecy.
 
 ## Amendment (2026-08-06) — the auth seam
 
-The original decision named *where* the trust boundary sits (the channel) but not *the
-seam* auth drops into. [Client contract and transport (#148)](https://github.com/taylorfsteele/cogwork/issues/161)
+The original decision named _where_ the trust boundary sits (the channel) but not _the
+seam_ auth drops into. [Client contract and transport (#148)](https://github.com/taylorfsteele/cogwork/issues/161)
 resolved that seam. This amendment records it, so "add auth when remote" has a concrete
 insertion point rather than a reopened design.
 

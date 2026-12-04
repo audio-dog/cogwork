@@ -69,12 +69,7 @@ const runTool = (checkout, tool, args) => {
 
 const tidyFiles = (checkout, files) => {
   const lintStatus = runTool(checkout, "oxlint", ["--fix", "--no-error-on-unmatched-pattern", ...files]);
-  const formatStatus = runTool(checkout, "oxfmt", [
-    "--write",
-    "--disable-nested-config",
-    "--no-error-on-unmatched-pattern",
-    ...files,
-  ]);
+  const formatStatus = runTool(checkout, "oxfmt", ["--write", "--no-error-on-unmatched-pattern", ...files]);
   return lintStatus || formatStatus;
 };
 

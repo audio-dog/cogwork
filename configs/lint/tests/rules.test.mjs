@@ -1,123 +1,12 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
 import oxlintConfig from "../../../oxlint.config.ts";
 import cogworkPlugin from "../oxlint-plugin/index.ts";
-import { fixtureRoot, lintFixturesWithOxlint, lintWithRule, repoRoot } from "./rule-test-harness.mjs";
-
-const ruleCases = [
-  {
-    message:
-      "Rule: avoid nested IIFEs. Why: they hide sequencing and push wrapper hacks. Fix: bind a named context with const and keep one flat pipeline with a single Match/Option decision.",
-    plugin: "iife",
-    name: "no-arrow-ladder",
-  },
-  {
-    message:
-      "Rule: avoid nested Effect combinators. Why: they hide sequencing and create laddered control flow. Fix: build context once (Effect.all/Effect.map) and then run a single flat pipeline.",
-    plugin: "no-effect-ladder",
-    name: "no-effect-ladder",
-  },
-  {
-    message:
-      "Rule: avoid nested Effect.flatMap. Why: it hides sequencing and pushes laddered control flow. Fix: build context once (Effect.all/Effect.map) and run a single flatMap.",
-    plugin: "no-flatmap-ladder",
-    name: "no-flatmap-ladder",
-    severity: "warning",
-  },
-  {
-    message:
-      "Rule: avoid immediate invocation of inline functions. Why: it hides decisions and sequencing. Fix: bind a named context with const and keep one Match/Option decision in a flat pipeline.",
-    plugin: "iife",
-    name: "no-iife-wrapper",
-  },
-  {
-    message:
-      "Rule: avoid pipeline fragment staging. Why this is wrong: this operation stages an intermediate pipeline fragment and then returns another pipeline that consumes it, so the reader must chase names to understand the final flow. Safe remediation: keep the producer and final selection in one visible pipeline, or promote a complete named domain operation.",
-    plugin: "staging",
-    name: "no-pipeline-fragment-staging",
-  },
-  {
-    message:
-      "Rule: no switch statements. Why: they read as a control-flow ladder, and a default case silently swallows new cases instead of failing the build. Fix: use a mapped-type object map keyed by the discriminant, a keyed dictionary of functions, a cond/rule table, or a tuple spec table projected into a Map — see https://github.com/taylorfsteele/cogwork/issues/102.",
-    plugin: "staging",
-    name: "no-switch",
-  },
-  {
-    message:
-      "Rule: avoid map+flatten ladders. Why: they hide sequencing. Fix: build context once (Effect.all/Effect.map) and run a single flatMap.",
-    name: "no-flatmap-ladder-flatten",
-    plugin: "no-flatmap-ladder",
-    severity: "warning",
-  },
-];
-
-// Rules are grouped into plugin files: Biome runs one pass over every source file
-// per plugin file, so rules that share a root pattern share a file. See issue #433.
-const biomeConfig = JSON.parse(readFileSync(path.join(repoRoot, "biome.json"), "utf8"));
-const configuredPluginPaths = new Map(
-  biomeConfig.plugins.map((plugin) => [path.basename(plugin, ".grit"), path.resolve(repoRoot, plugin)]),
-);
-
-test("every rule names a configured plugin file", () => {
-  const missing = ruleCases.filter(({ plugin }) => !configuredPluginPaths.has(plugin));
-
-  assert.deepEqual(missing, []);
-});
-
-test("every configured plugin file has rules with fixtures", () => {
-  const claimed = new Set(ruleCases.map(({ plugin }) => plugin));
-  const unclaimed = [...configuredPluginPaths.keys()].filter((name) => !claimed.has(name)).sort();
-
-  assert.deepEqual(unclaimed, []);
-});
-
-// Grouping removed the one-file-per-rule relation that used to force every rule to
-// have a fixture. Compare each plugin file's registered messages against the rules
-// claiming it instead, so a rule added inside an existing file cannot ship untested.
-test("every message a plugin file registers belongs to a tested rule", () => {
-  const untested = [...configuredPluginPaths].flatMap(([name, pluginPath]) => {
-    const source = readFileSync(pluginPath, "utf8");
-    const registered = [...source.matchAll(/message\s*=\s*"((?:[^"\\]|\\.)*)"/g)].map(([, message]) =>
-      message.replace(/\\"/g, '"').replace(/\\\\/g, "\\"),
-    );
-    const tested = new Set(ruleCases.flatMap((rule) => (rule.plugin === name ? [rule.message] : [])));
-    return [...new Set(registered)].flatMap((message) => (tested.has(message) ? [] : [{ name, message }]));
-  });
-
-  assert.deepEqual(untested, []);
-});
-
-for (const ruleCase of ruleCases) {
-  const fixtures = path.join(fixtureRoot, ruleCase.name);
-  const rulePath = configuredPluginPaths.get(ruleCase.plugin);
-  // A fixture can also trip a sibling rule in the same plugin file, so a count
-  // assertion would break for reasons unrelated to the rule under test.
-  const ownDiagnostics = (result) =>
-    result.diagnostics.filter(
-      (diagnostic) => diagnostic.category === "plugin" && diagnostic.message === ruleCase.message,
-    );
-
-  test(`${ruleCase.name} catches its prohibited pattern`, () => {
-    const result = lintWithRule(rulePath, path.join(fixtures, "invalid-example.ts"));
-    const reported = ownDiagnostics(result);
-
-    assert.equal(reported.length, 1, result.output);
-    assert.equal(reported[0].severity, ruleCase.severity ?? "error");
-  });
-
-  test(`${ruleCase.name} allows its supported alternative`, () => {
-    const result = lintWithRule(rulePath, path.join(fixtures, "valid-example.ts"));
-
-    assert.deepEqual(
-      result.diagnostics.filter((diagnostic) => diagnostic.category === "plugin"),
-      [],
-      result.output,
-    );
-  });
-}
+import antiSlopConfig from "../oxlint/anti-slop.ts";
+import { fixtureRoot, lintFixturesWithOxlint, repoRoot } from "./rule-test-harness.mjs";
 
 const oxlintRuleCases = [
   {
@@ -230,6 +119,14 @@ const oxlintRuleCases = [
     },
   },
   {
+    count: 4,
+    extension: "ts",
+    name: "no-manual-tag-comparison",
+    reports: {
+      code: "anti-slop-effect(no-manual-tag-comparison)",
+    },
+  },
+  {
     extension: "ts",
     name: "no-env-file-load",
     reports: {
@@ -263,9 +160,18 @@ const restrictedRules = Object.fromEntries(
   Object.entries(oxlintConfig.rules).filter(([rule]) => rule.startsWith("no-restricted-")),
 );
 const useEffectScope = oxlintConfig.overrides.find((override) => "no-restricted-imports" in override.rules);
+const tagComparisonRule = "anti-slop-effect/no-manual-tag-comparison";
 const oxlintRun = lintFixturesWithOxlint({
-  jsPlugins: oxlintConfig.jsPlugins.map((plugin) => path.resolve(repoRoot, plugin)),
-  rules: { ...enabledRules, ...restrictedRules, ...useEffectScope.rules },
+  jsPlugins: [
+    ...oxlintConfig.jsPlugins.map((plugin) => path.resolve(repoRoot, plugin)),
+    antiSlopConfig.jsPlugins.find((plugin) => plugin.name === "anti-slop-effect"),
+  ],
+  rules: {
+    ...enabledRules,
+    ...restrictedRules,
+    ...useEffectScope.rules,
+    [tagComparisonRule]: antiSlopConfig.rules[tagComparisonRule],
+  },
 });
 const testedCodes = new Set(oxlintRuleCases.map((ruleCase) => ruleCase.reports.code));
 const matchesReport = (reports) => (diagnostic) =>

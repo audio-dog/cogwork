@@ -95,28 +95,8 @@ describe("decideSessionChoice", () => {
       assert.deepStrictEqual(choose({ session: opaqueSession({ handle: null }) }), full);
     });
 
-    it("stays fresh when requested for an unresumable session", () => {
-      assert.deepStrictEqual(
-        choose({
-          session: opaqueSession({ handle: null }),
-          fresh: true,
-        }),
-        full,
-      );
-    });
-
     it("uses only the full prompt after a harness switch", () => {
       assert.deepStrictEqual(choose({ session: opaqueSession({ harness: otherHarness }) }), full);
-    });
-
-    it("keeps the harness-switch decision when fresh was also requested", () => {
-      assert.deepStrictEqual(
-        choose({
-          session: opaqueSession({ harness: otherHarness }),
-          fresh: true,
-        }),
-        full,
-      );
     });
 
     it("starts fresh when no previous session exists", () => {

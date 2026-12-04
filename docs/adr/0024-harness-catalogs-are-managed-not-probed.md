@@ -20,7 +20,7 @@ Catalogs are checked-in data, not runtime observations.
   descriptors** (select or boolean). A sync script produces it — using the CLI where it helps
   (Cursor's `--list-models`), static data where it does not (Codex).
 - Descriptors use **canonical option ids** for concepts more than one Harness has — `effort`,
-  `speed`, `context` — while the *values* stay Harness-native. Harness-specific axes keep their own
+  `speed`, `context` — while the _values_ stay Harness-native. Harness-specific axes keep their own
   ids.
 - The sync script decomposes composite native ids into base model + option values. The raw native id
   list stays in the generated file as the **validity oracle**: descriptors are per-axis and cannot

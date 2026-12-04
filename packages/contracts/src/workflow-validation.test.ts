@@ -473,17 +473,14 @@ describe("Workflow validator", () => {
     });
   });
 
-  it("accepts a filter from the Trigger's app and item kind", () => {
-    assert.isEmpty(codesOf(filteredDocument("github.issue-not-blocked"), filterCatalog));
-  });
-
-  it.each([
-    { case: "another app", entry: "linear.issue-not-blocked", code: "filter-not-applicable" },
-    { case: "another item kind", entry: "github.pull-request-not-blocked", code: "filter-not-applicable" },
-    { case: "no catalog entry", entry: "github.issue-missing", code: "unknown-catalog-entry" },
-    { case: "a Trigger entry", entry: "github.issue-opened", code: "unknown-catalog-entry" },
-  ])("reports a Trigger filter from $case", ({ entry, code }) => {
-    assert.deepStrictEqual(codesOf(filteredDocument(entry), filterCatalog), [code]);
+  it.each<{ case: string; entry: string; codes: ReadonlyArray<WorkflowDiagnosticCode> }>([
+    { case: "the Trigger's app and item kind", entry: "github.issue-not-blocked", codes: [] },
+    { case: "another app", entry: "linear.issue-not-blocked", codes: ["filter-not-applicable"] },
+    { case: "another item kind", entry: "github.pull-request-not-blocked", codes: ["filter-not-applicable"] },
+    { case: "no catalog entry", entry: "github.issue-missing", codes: ["unknown-catalog-entry"] },
+    { case: "a Trigger entry", entry: "github.issue-opened", codes: ["unknown-catalog-entry"] },
+  ])("checks a Trigger filter from $case", ({ entry, codes }) => {
+    assert.deepStrictEqual(codesOf(filteredDocument(entry), filterCatalog), codes);
   });
 
   const [issueTrigger, issueAction] = baseCatalog.entries;

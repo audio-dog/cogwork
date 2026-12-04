@@ -40,41 +40,44 @@ describe("hand-back command", () => {
     }),
   );
 
-  it.effect("rejects an empty workspace as a clear CLI error", () =>
+  it.effect.each([
+    {
+      case: "an empty workspace",
+      options: { workspace: "", item: "#284" },
+      label: "Invalid hand-back input",
+    },
+    {
+      case: "text that is not a work item reference",
+      options: { workspace: "cogwork", item: "284" },
+      label: '"284" is not a work item reference',
+    },
+  ])("rejects $case as a clear CLI error", ({ options, label }) =>
     Effect.gen(function* () {
-      const error = yield* Effect.flip(makeHandBackRequest({ workspace: "", item: "#284" }));
+      const error = yield* Effect.flip(makeHandBackRequest(options));
 
       assert.strictEqual(error._tag, "UserError");
-      assert.include(error.message, "Invalid hand-back input");
+      assert.include(error.message, label);
     }),
   );
 
-  it.effect("rejects text that is not a work item reference as a clear CLI error", () =>
-    Effect.gen(function* () {
-      const error = yield* Effect.flip(makeHandBackRequest({ workspace: "cogwork", item: "284" }));
-
-      assert.strictEqual(error._tag, "UserError");
-      assert.include(error.message, '"284" is not a work item reference');
-    }),
-  );
-
-  it("turns a touchpoint failure into a clear CLI error", () => {
-    const error = handBackError(
-      new WorkflowTouchpointFailure({ reason: "not-found", message: "No pending Workflow item" }),
-    );
-
-    assert.strictEqual(error._tag, "UserError");
-    assert.strictEqual(error.message, "Could not hand back the work item: No pending Workflow item");
-  });
-
-  it("removes terminal controls from daemon errors", () => {
-    const error = handBackError(
-      new WorkflowTouchpointFailure({
+  it.each([
+    {
+      case: "a touchpoint failure",
+      error: new WorkflowTouchpointFailure({ reason: "not-found", message: "No pending Workflow item" }),
+      message: "Could not hand back the work item: No pending Workflow item",
+    },
+    {
+      case: "a daemon error with terminal controls",
+      error: new WorkflowTouchpointFailure({
         reason: "unavailable",
         message: "safe\u001b[2Jmessage\nINJECTED",
       }),
-    );
+      message: "Could not hand back the work item: safe[2Jmessage INJECTED",
+    },
+  ])("turns $case into a clear CLI error", ({ error, message }) => {
+    const failure = handBackError(error);
 
-    assert.strictEqual(error.message, "Could not hand back the work item: safe[2Jmessage INJECTED");
+    assert.strictEqual(failure._tag, "UserError");
+    assert.strictEqual(failure.message, message);
   });
 });

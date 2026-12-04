@@ -219,7 +219,7 @@ function Provider({
   const takeFinalFocus = () => {
     const pick = lastPick.current;
     lastPick.current = null;
-    return pick?._tag !== "Entry" || pick.entry.agentInputs.length === 0;
+    return !CatalogChoice.$is("Entry")(pick) || pick.entry.agentInputs.length === 0;
   };
   return (
     <CatalogMenuContext

@@ -28,7 +28,7 @@ entirely. A stale mapping fails silently on every run; nothing checked it agains
 surveyed the three Harnesses: Claude Code takes family aliases or full ids with a documented
 resolution order; Codex takes exact account-valid slugs plus a native reasoning-effort field in TOML
 agent files; Cursor takes `inherit` or exact ids with bracket parameters. No cross-harness model
-vocabulary exists. The one portable convention is *omission*: a role with no model field runs on the
+vocabulary exists. The one portable convention is _omission_: a role with no model field runs on the
 parent Run's model in all three. This is the same shape ADR 0024 already resolved for option axes: a
 canonical id for the shared concept, Harness-native values underneath.
 

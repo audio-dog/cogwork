@@ -13,15 +13,15 @@ Every service method already runs inside a named span (`Effect.fn("Service.metho
 
 ## Choose the smallest operator
 
-| Need | Prefer |
-| --- | --- |
-| Attach fields to every log line and span in a region | `Effect.annotateLogs` + `Effect.annotateSpans` at the region's root |
-| Attach computed fields to the span you are already in | `Effect.annotateCurrentSpan` |
-| Static attributes on a service method's span | the options argument: `Effect.fn(name, { attributes })` |
-| Count events or observe durations | module-scope `Metric.counter` / `Metric.timer`, updated with `Metric.update` |
-| Per-call metric dimensions | `Metric.withAttributes` around the update |
-| Silence tracing on a noisy periodic path | `Effect.provideService(References.TracerEnabled, false)` |
-| Causally link separate root spans (retry attempts) | `Effect.withSpan(name, { root: true })` + `Effect.linkSpans` |
+| Need                                                  | Prefer                                                                       |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Attach fields to every log line and span in a region  | `Effect.annotateLogs` + `Effect.annotateSpans` at the region's root          |
+| Attach computed fields to the span you are already in | `Effect.annotateCurrentSpan`                                                 |
+| Static attributes on a service method's span          | the options argument: `Effect.fn(name, { attributes })`                      |
+| Count events or observe durations                     | module-scope `Metric.counter` / `Metric.timer`, updated with `Metric.update` |
+| Per-call metric dimensions                            | `Metric.withAttributes` around the update                                    |
+| Silence tracing on a noisy periodic path              | `Effect.provideService(References.TracerEnabled, false)`                     |
+| Causally link separate root spans (retry attempts)    | `Effect.withSpan(name, { root: true })` + `Effect.linkSpans`                 |
 
 ## Annotate the workflow root, not each log call
 
@@ -34,19 +34,23 @@ const correlation = {
   stage: item.stage,
   runId,
 };
-return yield* Effect.gen(function* () {
-  // ... the entire run body ...
-}).pipe(Effect.annotateLogs(correlation), Effect.annotateSpans(correlation));
+return (
+  yield *
+  Effect.gen(function* () {
+    // ... the entire run body ...
+  }).pipe(Effect.annotateLogs(correlation), Effect.annotateSpans(correlation))
+);
 ```
 
 The scheduler (`runJob`), the reconcile tick, and the recovery pass annotate their roots the same way. The shape to avoid is each log call rebuilding the same fields by hand:
 
 ```ts
 // Avoid: the enclosing workflow already knows workspace and item
-yield* Effect.logInfo("recovered stale claim", {
-  workspace: workspace.config.id,
-  item: item.id,
-});
+yield *
+  Effect.logInfo("recovered stale claim", {
+    workspace: workspace.config.id,
+    item: item.id,
+  });
 ```
 
 Hand-passing loses correlation wherever one call forgets a field, and the field names drift (`item` vs `workItem`). Instead, annotate once where the workflow acquires its identity — the recovery pass per item, the reconcile tick per workspace, the scheduler's `runJob` per candidate — and let body logs carry only what is new at that call site (`reason`, `attempts`, `exhausted`).
@@ -71,7 +75,7 @@ const runsInFlight = Metric.gauge("cogwork_scheduler_runs_in_flight", {
 Update them unconditionally, next to the state change, with bounded attribute sets:
 
 ```ts
-yield* Metric.update(Metric.withAttributes(rateLimitHits, [["scope", scope ?? "global"]]), 1);
+yield * Metric.update(Metric.withAttributes(rateLimitHits, [["scope", scope ?? "global"]]), 1);
 ```
 
 `Metric.withAttributes` returns a new metric, so per-call dimensions compose with the module constant. Keep attribute values to short, low-cardinality strings — never an item id or a message.
@@ -95,9 +99,7 @@ The interruption-is-not-a-crash rule belongs to the fiber-lifecycle pattern; thi
 The reconcile worker runs on a timer. Tracing every quiet tick buries the traces that matter. Do not solve this by deleting spans or sampling; disable the tracer for the subtree and keep its metrics and logs:
 
 ```ts
-pollWorkspace(workspace).pipe(
-  Effect.provideService(References.TracerEnabled, false),
-);
+pollWorkspace(workspace).pipe(Effect.provideService(References.TracerEnabled, false));
 ```
 
 `References.MinimumLogLevel` is the same shape for log volume: provide it in a layer (`Layer.succeed(References.MinimumLogLevel, "Warn")`) rather than deleting log calls.

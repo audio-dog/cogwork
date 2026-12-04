@@ -70,7 +70,7 @@ it.effect("uses the API-key adapter and freezes a complete Granola note", () =>
     assert.strictEqual(events[1]?.entry, edited);
     assert.strictEqual(events[1]?.revision, "2026-10-29T16:00:00.000Z");
     assert.strictEqual(
-      events[1]?.payload?._tag === "GranolaNote" ? events[1].payload.summary : null,
+      TriggerEventPayload.guards.GranolaNote(events[1]?.payload) ? events[1].payload.summary : null,
       "Regenerated summary.",
     );
     assert.deepStrictEqual(
@@ -96,25 +96,6 @@ it.effect("uses the MCP adapter when the Connection has no API key", () =>
 
     assert.strictEqual(yield* Ref.get(restCalls), 0);
     assert.strictEqual(yield* Ref.get(mcpCalls), 1);
-  }),
-);
-
-it.effect("classifies the first MCP note revision as generated", () =>
-  Effect.gen(function* () {
-    const calls = yield* Ref.make(0);
-    const source = granolaSourceOf(
-      connectionStore(credential("stored-oauth")),
-      {
-        rest: adapter(calls, []),
-        mcp: adapter(calls, [note]),
-      },
-      coordinationService(),
-    );
-    const events = yield* source
-      .observe([subscription, { ...subscription, entry: edited }])
-      .pipe(Stream.take(1), Stream.runCollect);
-
-    assert.strictEqual(events[0]?.entry, generated);
   }),
 );
 

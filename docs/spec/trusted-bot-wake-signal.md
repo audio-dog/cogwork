@@ -4,8 +4,8 @@ Narrows what a bot on the **Bot allowlist** may use to wake a Follow-up. Today a
 allowlisted bot writes on a pull request wakes one. That takes Bugbot's `PR Summary` comment — posted
 minutes before Bugbot has reviewed anything — as a reason to spend a Run.
 
-This plan is the *how*. The **Bot allowlist** entry in
-[`packages/contracts/GLOSSARY.md`](../../packages/contracts/GLOSSARY.md) is the *what*, and where the
+This plan is the _how_. The **Bot allowlist** entry in
+[`packages/contracts/GLOSSARY.md`](../../packages/contracts/GLOSSARY.md) is the _what_, and where the
 two disagree the glossary wins.
 
 Before writing code: read `node_modules/effect/AGENTS.md`, `docs/agent-patterns/effect-schema-unions.md`
@@ -16,13 +16,13 @@ Before writing code: read `node_modules/effect/AGENTS.md`, `docs/agent-patterns/
 
 `cursor[bot]` writes five different things on a cogwork pull request. Only one of them is a finding.
 
-| What it writes | Where GitHub keeps it | Its marker | A finding? |
-| --- | --- | --- | --- |
-| `## PR Summary` and a risk rating | PR-level issue comment | `<!-- CURSOR_SUMMARY -->` | No |
-| "Bugbot reviewed your changes and found N potential issues" | review body | `<!-- BUGBOT_REVIEW -->` | No — a header |
-| "Stale Bugbot comment from a previous run." | review body, edited in place | `<!-- BUGBOT_REVIEW_STALE -->` | No |
-| "Left a non-blocking comment and did not approve…" | review body | `<!-- CURSOR_AUTOMATION_ID -->` | No |
-| A title, a severity and a description | **inline comment on a line of the diff** | `<!-- DESCRIPTION START -->` | **Yes** |
+| What it writes                                              | Where GitHub keeps it                    | Its marker                      | A finding?    |
+| ----------------------------------------------------------- | ---------------------------------------- | ------------------------------- | ------------- |
+| `## PR Summary` and a risk rating                           | PR-level issue comment                   | `<!-- CURSOR_SUMMARY -->`       | No            |
+| "Bugbot reviewed your changes and found N potential issues" | review body                              | `<!-- BUGBOT_REVIEW -->`        | No — a header |
+| "Stale Bugbot comment from a previous run."                 | review body, edited in place             | `<!-- BUGBOT_REVIEW_STALE -->`  | No            |
+| "Left a non-blocking comment and did not approve…"          | review body                              | `<!-- CURSOR_AUTOMATION_ID -->` | No            |
+| A title, a severity and a description                       | **inline comment on a line of the diff** | `<!-- DESCRIPTION START -->`    | **Yes**       |
 
 `sourceControlSignals` in `packages/engine/src/github/provider.ts` reads all three GitHub streams and
 joins them into one flat `Feedback` list. The kind is lost at that join, so `botTriggerSignal` cannot
@@ -30,7 +30,7 @@ tell a finding from narration.
 
 The cost is larger than the noise. The woken Run finds nothing to fix and pushes nothing, so
 `noProgressAfterRound` keeps the count. Three of these hand the pull request to a human with no work
-done. A false wake spends tokens *and* a third of the safety net.
+done. A false wake spends tokens _and_ a third of the safety net.
 
 ## The rule
 

@@ -119,7 +119,7 @@ The body also carries the Work item, Steering honored, Verification, Test proof,
 - <anything else a reviewer should weigh in on; "none" if none>
 ```
 
-**Work item linking:** link the PR to the work item with the Issue tracker's convention (`Closes #n` / `Refs #n` on GitHub and GitLab; the equivalent linked-work item reference elsewhere). Use the *closing* form (`Closes #n`) when merging the PR should close the work item — the common case for human-filed work. Use the *reference* form (`Refs #n`) when something downstream (e.g. a post-deploy verify step) is responsible for closing it — never close those. When in doubt, close.
+**Work item linking:** link the PR to the work item with the Issue tracker's convention (`Closes #n` / `Refs #n` on GitHub and GitLab; the equivalent linked-work item reference elsewhere). Use the _closing_ form (`Closes #n`) when merging the PR should close the work item — the common case for human-filed work. Use the _reference_ form (`Refs #n`) when something downstream (e.g. a post-deploy verify step) is responsible for closing it — never close those. When in doubt, close.
 
 Then publish. Call the `publish-pull-request` tool with that `title` and `body`. The tool pushes the branch, then opens the pull request for it, or pushes to the pull request that is already open. It returns a value, also on a failure:
 

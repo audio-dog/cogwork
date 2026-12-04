@@ -13,14 +13,14 @@ Work that leaves the process can stall forever. Effect makes the deadline and th
 
 ## Choose the smallest operator
 
-| Need | Prefer |
-| --- | --- |
-| Fail with a typed `TimeoutError` after a deadline | `Effect.timeout` |
-| Substitute a fallback effect when the deadline wins | `Effect.timeoutOrElse` |
-| Deadline where absence is an ordinary outcome | `Effect.timeoutOption` |
-| Fixed retry count, timing irrelevant | `Effect.retry({ times })` |
-| Retry only transient failures, with backoff | `Effect.retry({ while, schedule, times })` |
-| Retry against alternative provided layers | `ExecutionPlan.make` |
+| Need                                                | Prefer                                     |
+| --------------------------------------------------- | ------------------------------------------ |
+| Fail with a typed `TimeoutError` after a deadline   | `Effect.timeout`                           |
+| Substitute a fallback effect when the deadline wins | `Effect.timeoutOrElse`                     |
+| Deadline where absence is an ordinary outcome       | `Effect.timeoutOption`                     |
+| Fixed retry count, timing irrelevant                | `Effect.retry({ times })`                  |
+| Retry only transient failures, with backoff         | `Effect.retry({ while, schedule, times })` |
+| Retry against alternative provided layers           | `ExecutionPlan.make`                       |
 
 `ExecutionPlan` changes the provided environment between attempts. Do not reach for it when a `Schedule` on one provider is enough; see `node_modules/effect/src/ExecutionPlan.ts`.
 
@@ -32,11 +32,13 @@ The Linear client is the house pattern. The predicate reads a tagged error field
 const isTransient = (error: IssueTrackerError) => error.reason === "unavailable";
 const transientBackoff = Schedule.exponential("500 millis", 2).pipe(Schedule.jittered);
 
-const response = yield* Effect.retry(send(repo, request), {
-  while: isTransient,
-  schedule: transientBackoff,
-  times: 3,
-});
+const response =
+  yield *
+  Effect.retry(send(repo, request), {
+    while: isTransient,
+    schedule: transientBackoff,
+    times: 3,
+  });
 ```
 
 Do not retry indiscriminately. An `auth` or `invalid` failure returns the same answer every attempt; retrying it hides a real defect behind latency.
@@ -92,10 +94,13 @@ Where the cost is volume rather than latency — a recursive walk that reads eve
 A timeout interrupts the fiber, but interruption only helps when the boundary listens. `Effect.tryPromise` passes its callback an `AbortSignal` already wired to interruption; do not build the controller by hand.
 
 ```ts
-return yield* Effect.tryPromise({
-  try: (signal) => sandbox.handle.process.exec(args.command, { cwd, signal }),
-  catch: (cause) => toolError("exec-failed", String(cause), cwd ?? null),
-});
+return (
+  yield *
+  Effect.tryPromise({
+    try: (signal) => sandbox.handle.process.exec(args.command, { cwd, signal }),
+    catch: (cause) => toolError("exec-failed", String(cause), cwd ?? null),
+  })
+);
 ```
 
 This replaces a manual `new AbortController()` plus `Effect.onInterrupt` pair.

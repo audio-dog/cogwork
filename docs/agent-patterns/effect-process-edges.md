@@ -15,27 +15,25 @@ The in-repo exemplar is the desktop app, on both sides of the IPC boundary: the 
 
 ## Choose the smallest operator
 
-| Need | Prefer |
-| --- | --- |
-| The process is the layer graph (CLI, daemon) | `NodeRuntime.runMain`, with `Layer.launch` when the app is all layers |
-| A non-Effect host calls in | one `ManagedRuntime.make` per process, `dispose()` at shutdown |
-| Runtimes that must share service instances | a shared `Layer.MemoMap` (`Layer.makeMemoMapUnsafe`) passed to each `make` |
-| One-shot callback API as an effect | `Effect.callback` |
-| Event emitter as a stream | `Stream.callback` with `Effect.acquireRelease` inside |
-| Node `Readable` (child stdout, socket data) as a stream | `NodeStream.fromReadable` (+ `Stream.decodeText`, `Stream.splitLines`) |
-| Unix or TCP socket | `NodeSocket.makeNet` / `NodeSocket.layerNet` |
-| Spawn and own a subprocess | `ChildProcess.make` run through `ChildProcessSpawner` |
-| Status other code watches | a `SubscriptionRef` on the service interface |
-| Bounded restarts, spaced polls | `Schedule.recurs`, `Effect.repeat(Schedule.spaced(...))` |
+| Need                                                    | Prefer                                                                     |
+| ------------------------------------------------------- | -------------------------------------------------------------------------- |
+| The process is the layer graph (CLI, daemon)            | `NodeRuntime.runMain`, with `Layer.launch` when the app is all layers      |
+| A non-Effect host calls in                              | one `ManagedRuntime.make` per process, `dispose()` at shutdown             |
+| Runtimes that must share service instances              | a shared `Layer.MemoMap` (`Layer.makeMemoMapUnsafe`) passed to each `make` |
+| One-shot callback API as an effect                      | `Effect.callback`                                                          |
+| Event emitter as a stream                               | `Stream.callback` with `Effect.acquireRelease` inside                      |
+| Node `Readable` (child stdout, socket data) as a stream | `NodeStream.fromReadable` (+ `Stream.decodeText`, `Stream.splitLines`)     |
+| Unix or TCP socket                                      | `NodeSocket.makeNet` / `NodeSocket.layerNet`                               |
+| Spawn and own a subprocess                              | `ChildProcess.make` run through `ChildProcessSpawner`                      |
+| Status other code watches                               | a `SubscriptionRef` on the service interface                               |
+| Bounded restarts, spaced polls                          | `Schedule.recurs`, `Effect.repeat(Schedule.spaced(...))`                   |
 
 ## Two entrypoint shapes
 
 The CLI is the first shape: the process is Effect from `main` down, and `runMain` owns SIGINT/SIGTERM and interrupts fibers for graceful shutdown.
 
 ```ts
-NodeRuntime.runMain(
-  program.pipe(Effect.provide(Layer.mergeAll(FetchHttpClient.layer, NodeServices.layer))),
-);
+NodeRuntime.runMain(program.pipe(Effect.provide(Layer.mergeAll(FetchHttpClient.layer, NodeServices.layer))));
 ```
 
 `Layer.launch` turns an all-layers app into the `Effect<never>` that `runMain` runs. It never returns, so it is wrong for a host that must keep its own event loop.
@@ -71,7 +69,10 @@ const isDaemonListening = (socketPath: string) =>
       resume(Effect.succeed(false));
     });
     return Effect.sync(() => socket.destroy());
-  }).pipe(Effect.timeout("500 millis"), Effect.orElseSucceed(() => false));
+  }).pipe(
+    Effect.timeout("500 millis"),
+    Effect.orElseSucceed(() => false),
+  );
 ```
 
 Each resume path closes its own socket; the returned cleanup covers only interruption — here, the path where `Effect.timeout` wins. This is the shape `socket-probe.ts` ships. The poll around it (`wait-for-socket.ts`) is a schedule, not recursion with `signal.aborted` checks:
@@ -115,13 +116,15 @@ This does not move any protocol logic. The GLOSSARY.md rule that `main` is a dum
 A `stop()` that awaits an exit that may never come hangs quit forever when the child ignores SIGTERM. The idiomatic shape — shipped by `engine-supervisor.ts` — acquires the process and gives the release a bounded escalation:
 
 ```ts
-const child = yield* Effect.acquireRelease(spawnEngine(command), (proc) => {
-  const attempt = sendSignal(proc, "SIGTERM").pipe(Effect.andThen(Deferred.await(proc.exit)));
-  return Effect.timeoutOrElse(attempt, {
-    duration: "5 seconds",
-    orElse: () => sendSignal(proc, "SIGKILL").pipe(Effect.andThen(Deferred.await(proc.exit))),
-  }).pipe(Effect.ignore);
-});
+const child =
+  yield *
+  Effect.acquireRelease(spawnEngine(command), (proc) => {
+    const attempt = sendSignal(proc, "SIGTERM").pipe(Effect.andThen(Deferred.await(proc.exit)));
+    return Effect.timeoutOrElse(attempt, {
+      duration: "5 seconds",
+      orElse: () => sendSignal(proc, "SIGKILL").pipe(Effect.andThen(Deferred.await(proc.exit))),
+    }).pipe(Effect.ignore);
+  });
 ```
 
 The exit event becomes awaitable by completing a `Deferred` from `child.once("exit", ...)` at spawn time. Release never fails and never hangs; closing the owning scope (the `ManagedRuntime`'s, on `will-quit`) is the whole shutdown story.

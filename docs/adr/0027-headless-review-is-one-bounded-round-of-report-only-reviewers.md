@@ -13,11 +13,11 @@ code-simplifier that edits the diff, then a fan-out of rule, security, complexit
 code reviews, then "implement any findings" — consumed 45–90% of total wall time. The instructions
 put no bound on the loop, so runs cycled fix → re-review → re-gate three and four times, with the
 late rounds surfacing style nits and filename complaints at ~8–10 minutes per cycle. The simplifier
-editing code *after* the local gate forced a full re-gate by construction.
+editing code _after_ the local gate forced a full re-gate by construction.
 
 Two research notes ground the redesign.
 [`review-pipeline-design.md`](../research/review-pipeline-design.md): ponytail — the inspiration for
-the simplifier — is actually an always-on *upfront* ruleset whose on-demand review pass is
+the simplifier — is actually an always-on _upfront_ ruleset whose on-demand review pass is
 diff-scoped and report-only; CriticGPT found model critics nitpick and hallucinate more than human
 reviewers, with recall and spurious claims rising together; both vendors cap evaluator loops and
 OpenAI's judge example instructs the judge "do not go for perfection"; intrinsic self-correction
@@ -41,7 +41,7 @@ The shipped `implement-agent` and `follow-up-agent` packages restructure their r
   single-source-of-truth with the skill pack.
 - **One fix round, then stop.** Blocking findings are always fixed. Nits are fixed at the
   implementer's judgment. Every finding left unfixed gets a recorded disposition in the PR body —
-  *won't-fix* with a concrete reason, or *escalated* — never a silent pass; `/code-review`'s
+  _won't-fix_ with a concrete reason, or _escalated_ — never a silent pass; `/code-review`'s
   numbered findings (`S1`, `SP1`, …) give the completion criterion something checkable to bind to.
   After the fix round the Run re-gates what the fixes touched and does **not** re-review.
 - **The perfection guard sits on the reviewer.** A finding must cite the specific hunk and the
