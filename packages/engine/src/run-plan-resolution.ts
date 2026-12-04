@@ -44,6 +44,7 @@ import type { GitOperationInProgress } from "./git";
 import { resourceReferencesOf } from "./resource-references";
 import type { PluginMcpServers } from "./run-plan-mcp";
 import type { TriggerAdmission } from "./trigger-observation-admission";
+import { TriggerEventPayload } from "./trigger-source";
 import { type EngineToolName, engineToolNames, itemWorkspaceOf } from "./workflow-action-entry";
 import { actionEntryFor } from "./workflow-action-registry";
 
@@ -177,7 +178,7 @@ export const harnessOptions = (operation: WorkflowOperation) =>
 
 const workContextBody = (admission: TriggerAdmission, workflow: string) => {
   const payload = admission.event.payload;
-  if (payload?._tag !== "GranolaNote") {
+  if (!TriggerEventPayload.guards.GranolaNote(payload)) {
     return `Scheduled instant ${admission.event.revision} for Workflow ${workflow}.`;
   }
   return [

@@ -70,7 +70,7 @@ it.effect("uses the API-key adapter and freezes a complete Granola note", () =>
     assert.strictEqual(events[1]?.entry, edited);
     assert.strictEqual(events[1]?.revision, "2026-10-29T16:00:00.000Z");
     assert.strictEqual(
-      events[1]?.payload?._tag === "GranolaNote" ? events[1].payload.summary : null,
+      TriggerEventPayload.guards.GranolaNote(events[1]?.payload) ? events[1].payload.summary : null,
       "Regenerated summary.",
     );
     assert.deepStrictEqual(

@@ -5,6 +5,7 @@ import test from "node:test";
 
 import oxlintConfig from "../../../oxlint.config.ts";
 import cogworkPlugin from "../oxlint-plugin/index.ts";
+import antiSlopConfig from "../oxlint/anti-slop.ts";
 import { fixtureRoot, lintFixturesWithOxlint, repoRoot } from "./rule-test-harness.mjs";
 
 const oxlintRuleCases = [
@@ -118,6 +119,14 @@ const oxlintRuleCases = [
     },
   },
   {
+    count: 4,
+    extension: "ts",
+    name: "no-manual-tag-comparison",
+    reports: {
+      code: "anti-slop-effect(no-manual-tag-comparison)",
+    },
+  },
+  {
     extension: "ts",
     name: "no-env-file-load",
     reports: {
@@ -151,9 +160,18 @@ const restrictedRules = Object.fromEntries(
   Object.entries(oxlintConfig.rules).filter(([rule]) => rule.startsWith("no-restricted-")),
 );
 const useEffectScope = oxlintConfig.overrides.find((override) => "no-restricted-imports" in override.rules);
+const tagComparisonRule = "anti-slop-effect/no-manual-tag-comparison";
 const oxlintRun = lintFixturesWithOxlint({
-  jsPlugins: oxlintConfig.jsPlugins.map((plugin) => path.resolve(repoRoot, plugin)),
-  rules: { ...enabledRules, ...restrictedRules, ...useEffectScope.rules },
+  jsPlugins: [
+    ...oxlintConfig.jsPlugins.map((plugin) => path.resolve(repoRoot, plugin)),
+    antiSlopConfig.jsPlugins.find((plugin) => plugin.name === "anti-slop-effect"),
+  ],
+  rules: {
+    ...enabledRules,
+    ...restrictedRules,
+    ...useEffectScope.rules,
+    [tagComparisonRule]: antiSlopConfig.rules[tagComparisonRule],
+  },
 });
 const testedCodes = new Set(oxlintRuleCases.map((ruleCase) => ruleCase.reports.code));
 const matchesReport = (reports) => (diagnostic) =>
