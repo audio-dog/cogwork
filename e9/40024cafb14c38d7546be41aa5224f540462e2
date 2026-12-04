@@ -1,0 +1,43 @@
+packages/engine/src/daemon-composition-fixtures.ts
+  s_e90210be38f007::t_d4c9bea5accbba 183-189,241-243
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_2f3cea9f45dd73::t_bd19513e3c3980 129-131
+packages/engine/src/github/trigger-source-issue-labels.test.ts
+  s_e90210be38f007::t_acb38d70ef4ed2 21,178,225,251,316,392
+packages/engine/src/github/trigger-source-read-now.test.ts
+  s_e90210be38f007::t_d1016993bd7dbf 1-55
+packages/engine/src/github/trigger-source-start-over.test.ts
+  s_e90210be38f007::t_a28c4b8564009b 11,18
+packages/engine/src/tracker-trigger-source-poll-state.ts
+  s_e90210be38f007::t_186b6de1e330c8 2,13,36-47
+packages/engine/src/tracker-trigger-source.test.ts
+  s_e90210be38f007::t_49a68b2e206d99 346,354-355,418-455
+packages/engine/src/tracker-trigger-source.ts
+  s_e90210be38f007::t_d1cf14683100e9 56,195,203,246,262-276,361-362,365-367,370,437-440
+packages/engine/src/trigger-observation-engine-writes.test.ts
+  s_e90210be38f007::t_8f0ff5136196ed 99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e940024cafb14c38d7546be41aa5224f540462e2",
+  "prompts": {},
+  "sessions": {
+    "s_2f3cea9f45dd73": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5afbb04a-f0bd-4cc8-8d12-23449d37149c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e90210be38f007": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5a06e2d8-4f97-43ac-8370-b251ec3cf5e0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
