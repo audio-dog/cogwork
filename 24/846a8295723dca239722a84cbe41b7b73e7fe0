@@ -1,0 +1,45 @@
+packages/engine/GLOSSARY-coordination.md
+  s_dae31b841d9ca4::t_bf9532c4b4b488 22
+packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md
+  s_dae31b841d9ca4::t_4d0c75f7aeb1f5 70-75
+packages/engine/operating-instructions/stacked-follow-up-agent/INTEGRATE-BASE.md
+  s_dae31b841d9ca4::t_00ea913f8329af 48,50-56
+packages/engine/operating-instructions/stacked-follow-up-agent/LOCAL-GATE.md
+  s_dae31b841d9ca4::t_2ce4a70b38e54f 28
+packages/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md
+  s_dae31b841d9ca4::t_f5dd02756a7679 63-68
+packages/engine/operating-instructions/stacked-implement-agent/LOCAL-GATE.md
+  s_dae31b841d9ca4::t_f4a8cb142a3e77 55
+packages/engine/src/run-plan-resolution.test.ts
+  s_dae31b841d9ca4::t_e5a41fedcca091 259,505,514
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  s_dae31b841d9ca4::t_b0f3025bd73ea7 264-265
+packages/engine/src/worktree-setup-tool.test.ts
+  s_1c6d77e8a70a1e::t_8d93887374119a 61,67,132-146
+packages/engine/src/worktree-setup-tool.ts
+  s_1c6d77e8a70a1e::t_5c2d76e80c228d 17-32,35,39,41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "24846a8295723dca239722a84cbe41b7b73e7fe0",
+  "prompts": {},
+  "sessions": {
+    "s_1c6d77e8a70a1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f5d3c722-3c36-4c1c-b1a5-0219153fc3dc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_dae31b841d9ca4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "124972f6-4ae7-4270-ad78-1e09d0d957fe",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
