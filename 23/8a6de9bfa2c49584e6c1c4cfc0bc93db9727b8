@@ -1,0 +1,21 @@
+packages/cursor-acp/scripts/sync-models.ts
+  s_ff4c05ee1a1599::t_d04d9bd0d1190d 114
+scripts/format-edited-files.mjs
+  s_ff4c05ee1a1599::t_9a20ccb7d94072 72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "238a6de9bfa2c49584e6c1c4cfc0bc93db9727b8",
+  "prompts": {},
+  "sessions": {
+    "s_ff4c05ee1a1599": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b01e3648-8d87-43da-8405-ae59ce806e2f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
