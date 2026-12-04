@@ -1,0 +1,55 @@
+packages/engine/src/granola-source.test.ts
+  s_eaeacddc201726::t_0a34c390592357 5,74
+packages/engine/src/plugin.test.ts
+  s_eaeacddc201726::t_e3f79d56461968 17,61,193-196,222,252
+packages/engine/src/run-plan-resolution.ts
+  s_eaeacddc201726::t_998fd3b2449250 38,181
+packages/engine/src/start-over.test.ts
+  s_eaeacddc201726::t_5521ae32f75e1c 6,18,86-87,136,150,312,344,356
+packages/engine/src/workflow-action-plan-parking.test.ts
+  s_eaeacddc201726::t_bafae4e38fa07c 10,214
+apps/cli/src/cli.test.ts
+  s_8b576f8ffe222d::t_339f6f7b5d4f6d 71
+apps/cli/src/rpc.test.ts
+  s_dcca8c20d296bf::t_1f2325f148f812 14,54,235
+apps/desktop/src/renderer/src/components/workflow-catalog-menu.tsx
+  s_8b576f8ffe222d::t_f7e82e2c75a987 222
+apps/desktop/src/renderer/src/features/working-copy.test.ts
+  s_8b576f8ffe222d::t_f5bf6918348103 243,287
+packages/engine/src/trigger-observation-admit.ts
+  s_8b576f8ffe222d::t_1bbcc9435b6488 68
+packages/engine/src/workflow-run.ts
+  s_8b576f8ffe222d::t_0b33335c50e290 161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d240865122ead6ab2c6d454197aac3311236e160",
+  "prompts": {},
+  "sessions": {
+    "s_8b576f8ffe222d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7d4c09ed-f17d-4b94-b4a0-e3942f531652",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_dcca8c20d296bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "06bba23a-2434-41f7-bf46-05fe63dc4248",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_eaeacddc201726": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "efe9ac84-e067-48c2-b977-19d76b067504",
+        "model": "auto-smart"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
