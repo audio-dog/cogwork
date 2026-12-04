@@ -219,7 +219,7 @@ function Provider({
   const takeFinalFocus = () => {
     const pick = lastPick.current;
     lastPick.current = null;
-    return !Predicate.isTagged(pick, "Entry") || pick.entry.agentInputs.length === 0;
+    return !CatalogChoice.$is("Entry")(pick) || pick.entry.agentInputs.length === 0;
   };
   return (
     <CatalogMenuContext

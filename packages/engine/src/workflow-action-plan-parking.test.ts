@@ -7,7 +7,6 @@ import {
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
-import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
@@ -211,7 +210,7 @@ describe("Workflow action plan", () => {
       assert.strictEqual(result._tag, "Parked");
       assert.isEmpty(yield* Ref.get(probe.calls));
       assert.strictEqual(parked?._tag, "NoWorkspaceRecognized");
-      if (!Predicate.isTagged(parked, "NoWorkspaceRecognized")) return;
+      if (!ParkReason.guards.NoWorkspaceRecognized(parked)) return;
       const parkedPlan = yield* Schema.decodeEffect(
         Schema.fromJsonString(
           Schema.Struct({

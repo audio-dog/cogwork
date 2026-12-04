@@ -38,7 +38,7 @@ import { ToolGate } from "./tool-gate";
 import { TriggerObservation } from "./trigger-observation";
 import { runWorkItemOf, runWorkspaceOf, type TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
-import { Recheck } from "./trigger-source";
+import { Recheck, TriggerEventPayload } from "./trigger-source";
 import { Workflows } from "./workflow";
 import { itemWorkspaceOf } from "./workflow-action-entry";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
@@ -158,7 +158,7 @@ export const make = Effect.gen(function* () {
       return "skipped" as const;
     }
     const { document, operation } = startable;
-    if (Predicate.isTagged(candidate.event.payload, "GranolaNoteRejected")) {
+    if (TriggerEventPayload.guards.GranolaNoteRejected(candidate.event.payload)) {
       return yield* rejectPlan(candidate, candidate.event.payload.reason);
     }
     const current = yield* triggerObservation.recheck(candidate);

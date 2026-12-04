@@ -2,7 +2,6 @@ import { Cause, ConnectionReadiness, WorkflowAvailability, WorkItemRef } from "@
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
@@ -71,7 +70,7 @@ it.effect("uses the API-key adapter and freezes a complete Granola note", () =>
     assert.strictEqual(events[1]?.entry, edited);
     assert.strictEqual(events[1]?.revision, "2026-10-29T16:00:00.000Z");
     assert.strictEqual(
-      Predicate.isTagged(events[1]?.payload, "GranolaNote") ? events[1].payload.summary : null,
+      TriggerEventPayload.guards.GranolaNote(events[1]?.payload) ? events[1].payload.summary : null,
       "Regenerated summary.",
     );
     assert.deepStrictEqual(

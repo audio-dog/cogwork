@@ -13,7 +13,7 @@ import * as PubSub from "effect/PubSub";
 import { Coordination } from "./coordination";
 import { sourceFailure } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";
-import type { StackSelection } from "./stack-selection";
+import { StackSelection } from "./stack-selection";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
 import { AssigneeGate } from "./trigger-observation-assignees";
 import {
@@ -65,7 +65,7 @@ const waitingAfterFailedRead = (error: SourceFailure) =>
 const notRead = Recheck.Matches({ workContext: undefined, stackedOn: undefined });
 
 const stackedOnOf = (selection: StackSelection | undefined) =>
-  Predicate.isTagged(selection, "StackedOn")
+  StackSelection.guards.StackedOn(selection)
     ? StackedOn.make({
         pullRequest: selection.pullRequest,
         headBranch: BranchName.make(selection.headBranch),
