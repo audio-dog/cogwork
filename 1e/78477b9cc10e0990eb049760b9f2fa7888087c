@@ -1,0 +1,37 @@
+apps/cli/src/platform-failure.ts
+  s_eed67f5a725a8e::t_875c508c6b9d45 1-10
+apps/cli/src/platform-fixtures.ts
+  s_eed67f5a725a8e::t_9bf936873634f1 24-25
+apps/cli/src/platform-setup-command.test.ts
+  s_eed67f5a725a8e::t_74a237febdf19e 8
+apps/cli/src/platform-subprocess.ts
+  s_eed67f5a725a8e::t_addcda117808d1 1-21
+apps/cli/src/platform-worktree-fs.test.ts
+  s_eed67f5a725a8e::t_6e8b48fef0cee2 11,27,139-204
+apps/cli/src/platform-worktree-fs.ts
+  s_eed67f5a725a8e::t_b250a0a2c3844c 1-158
+apps/cli/src/platform.ts
+  s_eed67f5a725a8e::t_df1d5cb273cca8 1,18-20
+packages/engine/src/worktree-fixtures.ts
+  s_eed67f5a725a8e::t_95605f5f69f290 185
+packages/engine/src/worktree-fs.ts
+  s_eed67f5a725a8e::t_cd54fd077599da 21
+packages/engine/src/worktree.ts
+  s_eed67f5a725a8e::t_df2c75349ea891 123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1e78477b9cc10e0990eb049760b9f2fa7888087c",
+  "prompts": {},
+  "sessions": {
+    "s_eed67f5a725a8e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b12716a-5136-42a3-8d11-b9880c73bf53",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
