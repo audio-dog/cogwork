@@ -153,8 +153,8 @@ layer to build — the shape for runtime-conditional wiring such as store-health
 ## Provide at the edge
 
 Dependency assembly happens in layer definitions and at exported boundaries — never inline inside a
-helper. The vendored lint rule `no-inline-runtime-provide` documents the avoid-shape (it is not yet
-wired into `biome.json`):
+helper. The `@effect/tsgo` rule `effecttsgo/strict-effect-provide` reports this shape. It is off
+until the stricter lint tier of ADR 0038 decision 10:
 
 ```ts
 // Avoid: hides dependency assembly inside a local helper
@@ -188,8 +188,8 @@ then `yield*` the service directly.
 - `node_modules/effect/ai-docs/src/01_effect/03_services/20_layer-unwrap.ts` and
   `20_layer-composition.ts`: `Layer.unwrap` selection and narrow-vs-wide layer exposure. Version
   drift: ai-docs examples use `static readonly layer` on the class; this repo does not.
-- `.repos/biome-effect-linting-rules/rules/no-inline-runtime-provide.grit`: the provide-at-edges
-  rule (vendored; not wired into this repo's `biome.json`).
+- [`strict-effect-provide`](https://github.com/Effect-TS/tsgo/blob/main/docs/rules/strict-effect-provide.md):
+  the provide-at-edges rule (`configs/lint/oxlint/effect.ts`).
 - `packages/engine/src/context-assembler.ts`, `packages/engine/src/workflow-run.ts`,
   `packages/engine/src/model-catalog.ts`: the three `make` variants.
 - `packages/engine/src/daemon.ts`: the `engineLayer`/`serverLayer` composition graph.
