@@ -1,0 +1,19 @@
+CODING_STANDARDS.md
+  s_eaeacddc201726::t_d6f295a9d20edf 51-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "de697a211477102ed2ee879278ca6b5ef1184ae3",
+  "prompts": {},
+  "sessions": {
+    "s_eaeacddc201726": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "efe9ac84-e067-48c2-b977-19d76b067504",
+        "model": "auto-smart"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
