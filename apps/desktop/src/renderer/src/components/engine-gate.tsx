@@ -164,50 +164,42 @@ function BrokenCompact({ reason }: { reason: BrokenReason }) {
 
 function EngineGateLive({ children }: { children: ReactNode }) {
   const { treatment } = useEngineGate();
-  if (treatment !== "live") return null;
-  return children;
+  return treatment === "live" ? children : null;
 }
 
 function EngineGateConnecting({ children }: { children: ReactNode }) {
   const { treatment } = useEngineGate();
-  if (treatment !== "connecting") return null;
-  return <ConnectingFull>{children}</ConnectingFull>;
+  return treatment === "connecting" ? <ConnectingFull>{children}</ConnectingFull> : null;
 }
 
 function EngineGateOff() {
   const { treatment } = useEngineGate();
-  if (treatment !== "off") return null;
-  return <OffFull />;
+  return treatment === "off" ? <OffFull /> : null;
 }
 
 function EngineGateBroken() {
   const { treatment, phase } = useEngineGate();
-  if (treatment !== "broken") return null;
-  return <BrokenFull reason={brokenReason(phase)} />;
+  return treatment === "broken" ? <BrokenFull reason={brokenReason(phase)} /> : null;
 }
 
 function CompactEngineGateLive({ children }: { children: ReactNode }) {
   const { treatment } = useEngineGate();
-  if (treatment !== "live") return null;
-  return children;
+  return treatment === "live" ? children : null;
 }
 
 function CompactEngineGateConnecting({ children }: { children: ReactNode }) {
   const { treatment } = useEngineGate();
-  if (treatment !== "connecting") return null;
-  return children;
+  return treatment === "connecting" ? children : null;
 }
 
 function CompactEngineGateOff() {
   const { treatment } = useEngineGate();
-  if (treatment !== "off") return null;
-  return <OffCompact />;
+  return treatment === "off" ? <OffCompact /> : null;
 }
 
 function CompactEngineGateBroken() {
   const { treatment, phase } = useEngineGate();
-  if (treatment !== "broken") return null;
-  return <BrokenCompact reason={brokenReason(phase)} />;
+  return treatment === "broken" ? <BrokenCompact reason={brokenReason(phase)} /> : null;
 }
 
 export const EngineGate = {

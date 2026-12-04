@@ -15,17 +15,26 @@ export const repo: GitHubRepoRef = {
 export const jsonResponse = (body: Schema.Json = {}, status = 200, headers?: HeadersInit) =>
   Response.json(body, { status, headers });
 
-export const issueResponse = (number: number, labels: ReadonlyArray<string> = []) => ({
+export const issueResponse = (
+  number: number,
+  labels: ReadonlyArray<string> = [],
+  body = "Signal: event-loop-delay",
+) => ({
   node_id: `I_issue_${number}`,
   number,
   title: "Daemon event loop delay is high",
   html_url: `https://github.com/colonylabs/cogwork/issues/${number}`,
   labels,
   assignees: [],
-  body: "Signal: event-loop-delay",
+  body,
   state: "open",
   created_at: "2026-09-09T12:00:00Z",
 });
+
+export const requestUrl = (input: RequestInfo | URL) =>
+  new URL(input instanceof Request ? input.url : String(input));
+
+export const pageOf = (input: RequestInfo | URL) => requestUrl(input).searchParams.get("page");
 
 export const hangingResponse = (prefix: string, status = 200, headers?: HeadersInit) =>
   new Response(
@@ -39,13 +48,11 @@ export const configLayer = ConfigProvider.layer(
   ConfigProvider.fromEnv({ env: { GITHUB_TOKEN: "test-token" } }),
 );
 
+const fetchHttpClientLayer = (fetch: typeof globalThis.fetch) =>
+  Layer.provide(FetchHttpClient.layer, Layer.succeed(FetchHttpClient.Fetch, fetch));
+
 export const fetchLayer = (fetch: typeof globalThis.fetch) =>
-  Layer.merge(
-    clientLayer.pipe(
-      Layer.provide(FetchHttpClient.layer.pipe(Layer.provide(Layer.succeed(FetchHttpClient.Fetch, fetch)))),
-    ),
-    configLayer,
-  );
+  Layer.merge(clientLayer.pipe(Layer.provide(fetchHttpClientLayer(fetch))), configLayer);
 
 export const withFetchClient =
   (fetch: typeof globalThis.fetch) =>

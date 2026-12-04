@@ -2,6 +2,7 @@ import { WorkflowAvailability } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
 import { subscription } from "./github/trigger-source-fixtures";
@@ -38,7 +39,7 @@ describe("combineTriggerSources", () => {
         ),
       );
       const [combined] = combineTriggerSources([tracker, pulls]);
-      const health: Array<string | null> = [];
+      const health = yield* Ref.make<ReadonlyArray<string | null>>([]);
 
       yield* Stream.runDrain(
         combined?.observe(
@@ -47,11 +48,15 @@ describe("combineTriggerSources", () => {
             subscription("github.pull-request-checks-failed", "checks"),
           ],
           undefined,
-          (message) => Effect.sync(() => health.push(message)),
+          (message) => Ref.update(health, (messages) => [...messages, message]),
         ) ?? Stream.empty,
       );
 
-      assert.deepStrictEqual(health, ["needs-triage: list failed", "needs-triage: list failed", null]);
+      assert.deepStrictEqual(yield* Ref.get(health), [
+        "needs-triage: list failed",
+        "needs-triage: list failed",
+        null,
+      ]);
     }),
   );
 });

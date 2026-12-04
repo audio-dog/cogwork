@@ -1,4 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
+import type { ExecResult } from "@tanstack/ai-sandbox";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -25,10 +26,16 @@ import {
 import { writeFile } from "./owned-tools";
 import { resolveBaseSha, type WorktreeSandbox } from "./sandbox";
 
+const releaseGate = (gate: PromiseWithResolvers<void>) =>
+  Effect.sync(() => {
+    gate.resolve();
+  });
+
 describe("file diff polling", { timeout: 30_000 }, () => {
-  it.effect("keeps an older polling diff valid while its path stays dirty", () => {
-    const releaseDiff = Promise.withResolvers<void>();
-    return Effect.gen(function* () {
+  it.effect("keeps an older polling diff valid while its path stays dirty", () =>
+    Effect.gen(function* () {
+      const releaseDiff = Promise.withResolvers<void>();
+      yield* Effect.addFinalizer(() => releaseGate(releaseDiff));
       const original = yield* openSandbox();
       const baseSha = yield* resolveBaseSha(original);
       yield* writeFile(original, { path: "seed.txt", content: "slow polling diff\n" });
@@ -36,16 +43,17 @@ describe("file diff polling", { timeout: 30_000 }, () => {
       const diffCount = MutableRef.make(0);
       const secondPollCompleted = yield* Deferred.make<void>();
       const blockedPoll = Promise.withResolvers<never>();
+      const noteSecondPoll = (current: number) => (result: ExecResult) => {
+        if (current === 2) Deferred.doneUnsafe(secondPollCompleted, Effect.void);
+        return result;
+      };
       const exec: WorktreeSandbox["handle"]["process"]["exec"] = (command, options) => {
         if (!command.startsWith("git diff --name-only")) {
           return original.handle.process.exec(command, options);
         }
         const current = MutableRef.updateAndGet(pollCount, (count) => count + 1);
         if (current >= 3) return blockedPoll.promise;
-        return original.handle.process.exec(command, options).then((result) => {
-          if (current === 2) Deferred.doneUnsafe(secondPollCompleted, Effect.void);
-          return result;
-        });
+        return original.handle.process.exec(command, options).then(noteSecondPoll(current));
       };
       const spawn: WorktreeSandbox["handle"]["process"]["spawn"] = (command, options) => {
         if (!isGitDiffCommand(command)) return original.handle.process.spawn(command, options);
@@ -76,8 +84,8 @@ describe("file diff polling", { timeout: 30_000 }, () => {
       const value = yield* decodeDiffValue(head.value.value);
       assert.strictEqual(value.path, "seed.txt");
       assert.include(value.diff, "+slow polling diff");
-    }).pipe(Effect.ensuring(Effect.sync(() => releaseDiff.resolve())), Effect.provide(deniedWatcherLayer));
-  });
+    }).pipe(Effect.provide(deniedWatcherLayer)),
+  );
 
   it.effect("keeps polling after a transient fallback diff failure", () =>
     Effect.gen(function* () {

@@ -1,6 +1,7 @@
 import { type StackedOn, WorkItemId, WorkItemRef } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 
 import { Coordination, fold, type StackedOnRecord } from "./coordination";
@@ -33,12 +34,12 @@ interface VerificationScenario {
 const inStackSeven = (position: number | null) =>
   position === null ? null : { number: 7, position, size: 3 };
 
-const verifyWith = ({ stackedOn, below = openBelow, baseBranch, position }: VerificationScenario) =>
+const verifyWith = ({ stackedOn, below, baseBranch, position }: VerificationScenario) =>
   verify({ workspace, item: issue, branch: runBranch, stackedOn }).pipe(
     Effect.provideService(SourceControlProvider, {
       ...emptySourceControl,
       resolvePullRequest: () => Effect.succeed({ ...openPullRequest, baseBranch }),
-      pullRequestState: () => Effect.succeed(below),
+      pullRequestState: () => Effect.succeed(below ?? openBelow),
       openPullRequests: () =>
         Effect.succeed([
           openPullRequestIn(1400, belowBranch, inStackSeven(1)),
@@ -110,13 +111,13 @@ const verifyPullRequestItemWith = (records: ReadonlyArray<StackedOnRecord>, base
     Effect.provideService(SourceControlProvider, {
       ...emptySourceControl,
       resolvePullRequest: () => Effect.succeed({ ...openPullRequest, baseBranch }),
-      pullRequestState: () => Effect.succeed(openBelow),
+      pullRequestState: () => Exit.succeed(openBelow),
       openPullRequests: () => Effect.succeed([openPullRequestIn(1490, runBranch, null)]),
     }),
     Effect.provide(
       Layer.merge(
         Layer.mock(WorktreeManager, { itemBranch: () => Effect.succeed(null) }),
-        Layer.mock(Coordination, { fold, stackedOnIn: () => Effect.succeed(records) }),
+        Layer.mock(Coordination, { fold, stackedOnIn: () => Exit.succeed(records) }),
       ),
     ),
   );

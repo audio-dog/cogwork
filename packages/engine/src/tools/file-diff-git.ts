@@ -1,9 +1,16 @@
 import { sha256 } from "@noble/hashes/sha2.js";
-import { DEFAULT_WORKSPACE_ROOT, type ExecResult, type SandboxFileEvent } from "@tanstack/ai-sandbox";
+import {
+  DEFAULT_WORKSPACE_ROOT,
+  type ExecResult,
+  type SandboxFileEvent,
+  type SpawnHandle,
+} from "@tanstack/ai-sandbox";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Metric from "effect/Metric";
 import * as Option from "effect/Option";
+import * as Result from "effect/Result";
 
 import { type ToolError, toolError } from "./errors";
 import type { WorktreeSandbox } from "./sandbox";
@@ -47,14 +54,15 @@ const synthesizeAddPatch = (rel: string, content: string) => {
   return `${header}--- /dev/null\n+++ b/${rel}\n@@ -0,0 +1,${lines.length} @@\n${body}${tail}`;
 };
 
+const execProcess = (sandbox: WorktreeSandbox, command: string) =>
+  Effect.tryPromise({
+    try: (signal) => sandbox.handle.process.exec(command, { signal }),
+    catch: (cause) => toolError("exec-failed", `diff command failed: ${String(cause)}`),
+  });
+
 export const exec = (sandbox: WorktreeSandbox, command: string): Effect.Effect<ExecResult, ToolError> =>
   Metric.update(fileDiffGitChildren, 1).pipe(
-    Effect.andThen(
-      Effect.tryPromise({
-        try: (signal) => sandbox.handle.process.exec(command, { signal }),
-        catch: (cause) => toolError("exec-failed", `diff command failed: ${String(cause)}`),
-      }),
-    ),
+    Effect.andThen(execProcess(sandbox, command)),
     Effect.timeoutOrElse({
       duration: diffCommandDeadline,
       orElse: () => Effect.fail(toolError("timeout", `diff command timed out after ${diffCommandDeadline}`)),
@@ -124,13 +132,11 @@ export const computeDiff = Effect.fn("Tools.computeDiff")(function* (
     : yield* addPatchFromCurrent(sandbox, rel, event.path);
 });
 
-const decodeUtf8Prefix = (bytes: Uint8Array): string => {
-  try {
-    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-  } catch {
-    return decodeUtf8Prefix(bytes.subarray(0, bytes.length - 1));
-  }
-};
+const decodeUtf8Prefix = (bytes: Uint8Array): string =>
+  Result.getOrElse(
+    Result.try(() => new TextDecoder("utf-8", { fatal: true }).decode(bytes)),
+    () => decodeUtf8Prefix(bytes.subarray(0, bytes.length - 1)),
+  );
 
 export const boundedDiff = (diff: string) => {
   const bytes = Buffer.from(diff);
@@ -189,10 +195,11 @@ const readDiffOutput = (
   output: PendingDiffOutput = pendingDiffOutput(),
 ): Effect.Effect<DiffOutput, ToolError> =>
   nextChunk(chunks).pipe(
-    Effect.flatMap((next) => {
-      if (next.done) return Effect.succeed(completeDiffOutput(output));
-      return readDiffOutput(chunks, appendDiffOutput(output, next.value));
-    }),
+    Effect.flatMap((next) =>
+      next.done
+        ? Effect.succeed(completeDiffOutput(output))
+        : readDiffOutput(chunks, appendDiffOutput(output, next.value)),
+    ),
   );
 
 const readStderr = (
@@ -209,7 +216,7 @@ const readStderr = (
 
 export const readText = (chunks: AsyncIterator<string>, text = ""): Effect.Effect<string, ToolError> =>
   nextChunk(chunks).pipe(
-    Effect.flatMap((next) => (next.done ? Effect.succeed(text) : readText(chunks, `${text}${next.value}`))),
+    Effect.flatMap((next) => (next.done ? Exit.succeed(text) : readText(chunks, `${text}${next.value}`))),
   );
 
 export const diffFromOutput = (output: DiffOutput) => {
@@ -224,15 +231,37 @@ const processCommand = <A>(run: () => Promise<A>) =>
     catch: (cause) => toolError("exec-failed", `process command failed: ${String(cause)}`),
   });
 
+const spawnProcess = (sandbox: WorktreeSandbox, command: string) =>
+  Effect.tryPromise({
+    try: (signal) => sandbox.handle.process.spawn(command, { signal }),
+    catch: (cause) => toolError("exec-failed", `process command failed: ${String(cause)}`),
+  });
+
+const awaitExit = (exit: Promise<number>) => Effect.interruptible(processCommand(() => exit));
+
+const killProcess = (process: SpawnHandle, exit: Promise<number>) =>
+  processCommand(() => process.kill("SIGKILL")).pipe(
+    Effect.ignore,
+    Effect.andThen(awaitExit(exit)),
+    Effect.timeout(processReleaseDeadline),
+    Effect.ignore,
+  );
+
+const stopProcess = (process: SpawnHandle, exit: Promise<number>) =>
+  processCommand(() => process.kill("SIGTERM")).pipe(
+    Effect.ignore,
+    Effect.andThen(awaitExit(exit)),
+    Effect.timeoutOrElse({
+      duration: processReleaseDeadline,
+      orElse: () => killProcess(process, exit),
+    }),
+    Effect.ignore,
+  );
+
 const acquireProcess = (sandbox: WorktreeSandbox, command: string) =>
   Effect.acquireRelease(
     Metric.update(fileDiffGitChildren, 1).pipe(
-      Effect.andThen(
-        Effect.tryPromise({
-          try: (signal) => sandbox.handle.process.spawn(command, { signal }),
-          catch: (cause) => toolError("exec-failed", `process command failed: ${String(cause)}`),
-        }),
-      ),
+      Effect.andThen(spawnProcess(sandbox, command)),
       Effect.zipWith(Deferred.make<void>(), (process, completed) => ({
         process,
         completed,
@@ -243,22 +272,7 @@ const acquireProcess = (sandbox: WorktreeSandbox, command: string) =>
       Deferred.poll(completed).pipe(
         Effect.flatMap(
           Option.match({
-            onNone: () =>
-              processCommand(() => process.kill("SIGTERM")).pipe(
-                Effect.ignore,
-                Effect.andThen(processCommand(() => exit).pipe(Effect.interruptible)),
-                Effect.timeoutOrElse({
-                  duration: processReleaseDeadline,
-                  orElse: () =>
-                    processCommand(() => process.kill("SIGKILL")).pipe(
-                      Effect.ignore,
-                      Effect.andThen(processCommand(() => exit).pipe(Effect.interruptible)),
-                      Effect.timeout(processReleaseDeadline),
-                      Effect.ignore,
-                    ),
-                }),
-                Effect.ignore,
-              ),
+            onNone: () => stopProcess(process, exit),
             onSome: () => Effect.void,
           }),
         ),
@@ -272,28 +286,27 @@ export const collectProcessOutput = <A>(
   readStdout: (chunks: AsyncIterator<string>) => Effect.Effect<A, ToolError>,
   stdin?: string,
 ) =>
-  Effect.scoped(
-    Effect.gen(function* () {
-      const { process, completed, exit } = yield* acquireProcess(sandbox, command);
-      const input =
-        stdin === undefined
-          ? Effect.void
-          : processCommand(() => process.stdin.write(stdin)).pipe(
-              Effect.andThen(processCommand(() => process.stdin.end())),
-            );
-      const result = yield* Effect.all(
-        {
-          stdout: readStdout(process.stdout[Symbol.asyncIterator]()),
-          stderr: readStderr(process.stderr[Symbol.asyncIterator]()),
-          exitCode: processCommand(() => exit),
-          input,
-        },
-        { concurrency: "unbounded" },
-      );
-      yield* Deferred.succeed(completed, undefined);
-      return { stdout: result.stdout, stderr: result.stderr, exitCode: result.exitCode };
-    }),
-  ).pipe(
+  Effect.gen(function* () {
+    const { process, completed, exit } = yield* acquireProcess(sandbox, command);
+    const input =
+      stdin === undefined
+        ? Effect.void
+        : processCommand(() => process.stdin.write(stdin)).pipe(
+            Effect.andThen(processCommand(() => process.stdin.end())),
+          );
+    const result = yield* Effect.all(
+      {
+        stdout: readStdout(process.stdout[Symbol.asyncIterator]()),
+        stderr: readStderr(process.stderr[Symbol.asyncIterator]()),
+        exitCode: processCommand(() => exit),
+        input,
+      },
+      { concurrency: "unbounded" },
+    );
+    yield* Deferred.succeed(completed, undefined);
+    return { stdout: result.stdout, stderr: result.stderr, exitCode: result.exitCode };
+  }).pipe(
+    Effect.scoped,
     Effect.timeoutOrElse({
       duration: diffCommandDeadline,
       orElse: () =>

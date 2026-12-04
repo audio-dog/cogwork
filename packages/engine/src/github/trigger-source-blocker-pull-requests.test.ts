@@ -1,6 +1,7 @@
 import { IssueTrackerError, WorkflowCatalogKey } from "@cogwork/contracts";
 import { assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
@@ -26,10 +27,8 @@ type OpenPullRequestsRead = SourceControlProviderService["openPullRequests"];
 
 const stackFilterKey = WorkflowCatalogKey.make("github.blockers-have-open-pull-requests");
 const label = [{ id: "label", value: "needs-triage" }];
-const filtered = (filters: ReadonlyArray<WorkflowCatalogKey>) => ({
-  ...subscription("github.issue-has-label", "labelled", label),
-  filters,
-});
+const labelled = subscription("github.issue-has-label", "labelled", label);
+const filtered = (filters: ReadonlyArray<WorkflowCatalogKey>) => ({ ...labelled, filters });
 
 const pullRequest = (number: number, closes: number, stack: OpenPullRequest["stack"]): OpenPullRequest => ({
   number,
@@ -50,11 +49,16 @@ interface Blocker {
 const local = (...numbers: ReadonlyArray<number>): ReadonlyArray<Blocker> =>
   numbers.map((number) => ({ number, repository: "acme/example" }));
 
+const blockedIssue = (number: number, openBlockers: number) => {
+  const read = issue(number);
+  return { ...read, openBlockers };
+};
+
 const blockedBy = (blockers: ReadonlyArray<Blocker>, openBlockers = blockers.length) =>
   Layer.mock(GitHubClient, {
     ...issueReads,
-    readIssue: (_target, number) => Effect.succeed({ ...issue(number), openBlockers }),
-    listIssues: () => Effect.succeed([{ ...issue(1), openBlockers }]),
+    readIssue: (_target, number) => Effect.succeed(blockedIssue(number, openBlockers)),
+    listIssues: () => Effect.succeed([blockedIssue(1, openBlockers)]),
     listIssueEvents: () =>
       Effect.succeed([{ id: 1, event: "labeled", labelName: "needs-triage", createdAtMillis: 1_500 }]),
     listOpenBlockers: () => Effect.succeed([...blockers]),
@@ -251,7 +255,7 @@ describe("GitHub Trigger source, Blockers have open pull requests", () => {
         yield* GitHubClient,
         Effect.succeed({ ...registryState }),
         null,
-        () => Effect.succeed(openPullRequests),
+        () => Exit.succeed(openPullRequests),
       );
       const trigger = filtered(filters);
       const event = {

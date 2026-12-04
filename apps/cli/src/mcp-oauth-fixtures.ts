@@ -1,6 +1,6 @@
 import { assert } from "@effect/vitest";
 import * as Effect from "effect/Effect";
-import type * as HttpClient from "effect/http/HttpClient";
+import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpServer from "effect/http/HttpServer";
 import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
@@ -33,6 +33,18 @@ export const fakeMcpServer = Effect.fn("mcp-oauth-fixtures.fakeMcpServer")(funct
   const refreshRequests: Array<URLSearchParams> = [];
   const server = yield* loopbackServer({ host: "127.0.0.1", port: 0 });
   const base = `http://127.0.0.1:${portOf(server)}`;
+  const tokenResponse = (body: string) => {
+    const params = new URLSearchParams(body);
+    const refreshing = params.get("grant_type") === "refresh_token";
+    if (refreshing) refreshRequests.push(params);
+    const grant = { token_type: "Bearer", expires_in: 3600, scope: "mcp" };
+    return send(
+      200,
+      refreshing
+        ? { ...grant, access_token: `${name}-refreshed` }
+        : { ...grant, access_token: `${name}-access`, refresh_token: `${name}-refresh` },
+    );
+  };
   const routes = new Map([
     [
       "GET /mcp",
@@ -82,18 +94,7 @@ export const fakeMcpServer = Effect.fn("mcp-oauth-fixtures.fakeMcpServer")(funct
       "POST /token",
       HttpServerRequest.HttpServerRequest.pipe(
         Effect.flatMap((request) => request.text),
-        Effect.map((body) => {
-          const params = new URLSearchParams(body);
-          const refreshing = params.get("grant_type") === "refresh_token";
-          if (refreshing) refreshRequests.push(params);
-          const grant = { token_type: "Bearer", expires_in: 3600, scope: "mcp" };
-          return send(
-            200,
-            refreshing
-              ? { ...grant, access_token: `${name}-refreshed` }
-              : { ...grant, access_token: `${name}-access`, refresh_token: `${name}-refresh` },
-          );
-        }),
+        Effect.map(tokenResponse),
       ),
     ],
   ]);
@@ -109,16 +110,16 @@ export const fakeMcpServer = Effect.fn("mcp-oauth-fixtures.fakeMcpServer")(funct
 
 export const approvingBrowser = (http: HttpClient.HttpClient) => {
   const request = (url: string) => http.get(url).pipe(Effect.flatMap((response) => response.text));
-  return Layer.succeed(BrowserOpener, {
-    open: (url: string) =>
-      Effect.suspend(() => {
-        const authorize = new URL(url);
-        const redirect = authorize.searchParams.get("redirect_uri") ?? "";
-        const state = authorize.searchParams.get("state") ?? "";
-        return request(`${redirect}?error=access_denied&state=wrong-state`).pipe(
-          Effect.andThen(request(`${redirect}?code=stub-code&state=${encodeURIComponent(state)}`)),
-          Effect.orDie,
-        );
-      }),
-  });
+  const approve = (url: string) => {
+    const authorize = new URL(url);
+    const redirect = authorize.searchParams.get("redirect_uri") ?? "";
+    const state = authorize.searchParams.get("state") ?? "";
+    return request(`${redirect}?error=access_denied&state=wrong-state`).pipe(
+      Effect.andThen(request(`${redirect}?code=stub-code&state=${encodeURIComponent(state)}`)),
+      Effect.orDie,
+    );
+  };
+  return Layer.succeed(BrowserOpener, { open: (url: string) => Effect.suspend(() => approve(url)) });
 };
+
+export const approvingBrowserLayer = Layer.unwrap(Effect.map(HttpClient.HttpClient, approvingBrowser));

@@ -16,16 +16,19 @@ export const daemonStatusPicture = Effect.fn("commands.daemonStatusPicture")(fun
   return formatStatusWithStore(status, yield* controlStore);
 });
 
+const daemonStatusOver = (socketPath: string) =>
+  Effect.gen(function* () {
+    const client = yield* DaemonClient;
+    const status = yield* client.GetStatus();
+    return yield* daemonStatusPicture(status, client.GetControlStore());
+  }).pipe(Effect.provide(clientLayer(socketPath)));
+
 const runStatus = Effect.fn("commands.runStatus")(function* (options: {
   readonly socketPath: string;
   readonly controlStorePath: string;
 }) {
   yield* daemonOrStore(
-    Effect.gen(function* () {
-      const client = yield* DaemonClient;
-      const status = yield* client.GetStatus();
-      return yield* daemonStatusPicture(status, client.GetControlStore());
-    }).pipe(Effect.provide(clientLayer(options.socketPath))),
+    daemonStatusOver(options.socketPath),
     readControlStore(options.controlStorePath).pipe(Effect.map(formatOfflineStatus)),
   ).pipe(Effect.flatMap(Console.log));
 });

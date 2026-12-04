@@ -100,10 +100,8 @@ export const vendorRequest = (
 ) => {
   const request = HttpClientRequest.post(endpoint).pipe(
     HttpClientRequest.bodyJsonUnsafe(message),
-    HttpClientRequest.setHeaders({
-      accept: "application/json, text/event-stream",
-      ...passedHeaders(headers),
-    }),
+    HttpClientRequest.setHeaders({ accept: "application/json, text/event-stream" }),
+    HttpClientRequest.setHeaders(passedHeaders(headers)),
   );
   return bearer === null ? request : HttpClientRequest.bearerToken(request, bearer);
 };
@@ -165,9 +163,8 @@ export const gateHandler = (
       Effect.timeout(vendorCallDeadline),
     );
   }).pipe(
-    Effect.catch((error) =>
-      Effect.logWarning("The Tool gate could not forward a request", error).pipe(
-        Effect.as(HttpServerResponse.text("The Tool gate could not reach the MCP server", { status: 502 })),
-      ),
+    Effect.tapError((error) => Effect.logWarning("The Tool gate could not forward a request", error)),
+    Effect.orElseSucceed(() =>
+      HttpServerResponse.text("The Tool gate could not reach the MCP server", { status: 502 }),
     ),
   );

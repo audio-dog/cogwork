@@ -70,6 +70,24 @@ const gatedServerOf = (contribution: PluginContribution, server: PluginMcpServer
   connectionId: server.connectionId ?? null,
 });
 
+const admissionOf = (workspace: WorkspaceId, gateEndpoint: string) => (contribution: PluginContribution) => {
+  const candidate = RunPlanResolutionCandidate.make({
+    scope: workspace,
+    level: contribution.authority,
+    source: contribution.file,
+    value: contribution.id,
+  });
+  return Result.match(readinessOf(contribution.load), {
+    onSuccess: (server) =>
+      Result.succeed({
+        candidate,
+        member: memberOf(contribution, gateEndpoint),
+        gated: gatedServerOf(contribution, server),
+      }),
+    onFailure: (reason) => Result.fail(RunPlanDroppedCandidate.make({ candidate, reason })),
+  });
+};
+
 export interface PluginMcpInput {
   readonly contributions: ReadonlyArray<PluginContribution>;
   readonly settings: ReadonlyArray<ContributionSettingRow>;
@@ -82,23 +100,7 @@ export const pluginMcpServers = ({ contributions, settings, workspace, gateEndpo
     (contribution) =>
       contribution.kind === "mcp-server" && mcpServerSwitchedOn({ contribution, settings, workspace }),
   );
-  const [admitted, dropped] = Arr.partition(candidates, (contribution) => {
-    const candidate = RunPlanResolutionCandidate.make({
-      scope: workspace,
-      level: contribution.authority,
-      source: contribution.file,
-      value: contribution.id,
-    });
-    return Result.match(readinessOf(contribution.load), {
-      onSuccess: (server) =>
-        Result.succeed({
-          candidate,
-          member: memberOf(contribution, gateEndpoint),
-          gated: gatedServerOf(contribution, server),
-        }),
-      onFailure: (reason) => Result.fail(RunPlanDroppedCandidate.make({ candidate, reason })),
-    });
-  });
+  const [admitted, dropped] = Arr.partition(candidates, admissionOf(workspace, gateEndpoint));
   const trace = RunPlanResolutionTrace.make({
     key: "mcp",
     operator: "union-values",

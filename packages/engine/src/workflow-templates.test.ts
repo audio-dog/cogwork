@@ -1,9 +1,44 @@
-import { WorkflowWorkspaceSelection } from "@cogwork/contracts";
+import { type WorkflowRecord, type WorkflowTemplate, WorkflowWorkspaceSelection } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 
+import type { WorkflowsService } from "./workflow";
 import { temporaryStore, withWorkflows } from "./workflow-fixtures";
+
+const assertCreatedCleanly = (template: WorkflowTemplate, created: WorkflowRecord) => {
+  assert.isFalse(
+    created.diagnostics.some(
+      ({ class: diagnosticClass }) => diagnosticClass === "malformed" || diagnosticClass === "incomplete",
+    ),
+  );
+  const codes = template.id.endsWith("-coding-pipeline") ? created.diagnostics.map(({ code }) => code) : [];
+  ["hand-off-and-trigger", "unreachable-operation"].forEach((code) => {
+    assert.notInclude(codes, code);
+  });
+};
+
+const createAndPublish = Effect.fn("WorkflowTemplatesTest.createAndPublish")(function* (
+  workflows: WorkflowsService,
+  template: WorkflowTemplate,
+) {
+  const created = yield* workflows.create({ document: template.document });
+  assertCreatedCleanly(template, created);
+  return yield* workflows.publish({ id: created.id, revision: created.workingRevision });
+});
+
+const publishTemplate = Effect.fn("WorkflowTemplatesTest.publishTemplate")(function* (
+  storePath: string,
+  template: WorkflowTemplate,
+) {
+  assert.deepStrictEqual(template.document.workspaces, WorkflowWorkspaceSelection.cases.Every.make({}));
+  assert.isTrue(
+    template.document.operations.every(
+      ({ model }) => model.harness === null && model.model === null && model.options.length === 0,
+    ),
+  );
+  return yield* withWorkflows(storePath, (workflows) => createAndPublish(workflows, template));
+});
 
 layer(NodeServices.layer)((it) => {
   it.effect("creates and publishes every shipped Workflow template", () =>
@@ -346,41 +381,9 @@ layer(NodeServices.layer)((it) => {
           },
         ],
       );
-      yield* Effect.forEach(
-        templates,
-        (template) => {
-          assert.deepStrictEqual(
-            template.document.workspaces,
-            WorkflowWorkspaceSelection.cases.Every.make({}),
-          );
-          assert.isTrue(
-            template.document.operations.every(
-              ({ model }) => model.harness === null && model.model === null && model.options.length === 0,
-            ),
-          );
-          return withWorkflows(storePath, ({ create, publish }) =>
-            create({ document: template.document }).pipe(
-              Effect.tap((created) =>
-                Effect.sync(() => {
-                  assert.isFalse(
-                    created.diagnostics.some(
-                      ({ class: diagnosticClass }) =>
-                        diagnosticClass === "malformed" || diagnosticClass === "incomplete",
-                    ),
-                  );
-                  if (!template.id.endsWith("-coding-pipeline")) return;
-                  const codes = created.diagnostics.map(({ code }) => code);
-                  ["hand-off-and-trigger", "unreachable-operation"].forEach((code) => {
-                    assert.notInclude(codes, code);
-                  });
-                }),
-              ),
-              Effect.flatMap((created) => publish({ id: created.id, revision: created.workingRevision })),
-            ),
-          );
-        },
-        { concurrency: 1 },
-      );
+      yield* Effect.forEach(templates, (template) => publishTemplate(storePath, template), {
+        concurrency: 1,
+      });
     }),
   );
 

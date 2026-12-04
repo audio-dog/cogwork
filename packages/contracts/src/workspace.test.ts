@@ -117,18 +117,22 @@ describe("assignee allowlist identities", () => {
   };
 
   it.each([
-    ["linear", [linearUserId], null],
+    ["linear", [linearUserId]],
+    ["github", ["taylorfsteele", "cogwork-bot"]],
+  ] as const)("decodes a %s update with %j without a refusal", (type, entries) => {
+    assert.isNull(refusal(update(type, entries)));
+  });
+
+  it.each([
     ["linear", ["taylor.steele"], "a Linear user id, got taylor.steele"],
-    ["github", ["taylorfsteele", "cogwork-bot"], null],
     ["github", ["a b"], "a GitHub login, got a b"],
   ] as const)("decodes a %s update with %j to refusal %s", (type, entries, expected) => {
-    const outcome = refusal(update(type, entries));
-    if (expected === null) return assert.isNull(outcome);
-    assert.include(outcome ?? "accepted", expected);
+    assert.include(refusal(update(type, entries)) ?? "accepted", expected);
   });
 
   it.effect("still publishes a stored workspace whose allowlist holds a username", () =>
     Effect.gen(function* () {
+      const usernameUpdate = update("linear", ["taylor.steele"]);
       const state = yield* Schema.decodeEffect(WorkspaceState)(
         WorkspaceStateInput.Registered({
           id: "cogwork",
@@ -136,7 +140,7 @@ describe("assignee allowlist identities", () => {
           checkoutPath: "/repos/cogwork",
           issueTracker: "linear",
           record: {
-            ...update("linear", ["taylor.steele"]),
+            ...usernameUpdate,
             checkoutPath: "/repos/cogwork",
             linearHistory: false,
           },

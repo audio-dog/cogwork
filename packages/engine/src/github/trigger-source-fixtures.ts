@@ -181,7 +181,7 @@ export const pullDetail = (
 export const pullClientLayer = (overrides: Partial<GitHubClientService> = {}) =>
   Layer.mock(GitHubClient, {
     authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
-    listPulls: () => Effect.succeed(pulls),
+    listPulls: () => Effect.succeed([...pulls]),
     listCheckRuns: () =>
       Effect.succeed([
         {

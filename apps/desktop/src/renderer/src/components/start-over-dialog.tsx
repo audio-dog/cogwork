@@ -17,7 +17,7 @@ import { useAtom } from "@effect/atom-react";
 import { RiAlertLine, RiRestartLine } from "@remixicon/react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
-import { useState } from "react";
+import { useId } from "react";
 
 import { previewStartOverAtom, startOverAtom } from "../daemon/atoms";
 import { daemonFailureMessage } from "../features/daemon-failure";
@@ -77,11 +77,13 @@ function PreviewBody({ result }: { readonly result: AsyncResult.AsyncResult<Star
 const refusalOf = <A, E>(result: AsyncResult.AsyncResult<A, E>) =>
   AsyncResult.isFailure(result) ? daemonFailureMessage(result.cause) : null;
 
+const startOverRequestedAtom = Atom.family((_instance: string) => Atom.make(false));
+
 export function StartOverDialog({ item }: { readonly item: TrackerItem }) {
   const workItem = WorkItemId.make(keyOf(item));
   const [preview, readPreview] = useAtom(previewStartOverAtom(workItem));
   const [result, startOver] = useAtom(startOverAtom(workItem));
-  const [requested, setRequested] = useState(false);
+  const [requested, setRequested] = useAtom(startOverRequestedAtom(useId()));
   const startedOver = AsyncResult.isSuccess(result) && !result.waiting;
   const previewReady = AsyncResult.isSuccess(preview) && !preview.waiting;
   const refusal = refusalOf(result);

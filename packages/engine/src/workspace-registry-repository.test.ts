@@ -9,9 +9,7 @@ import * as Path from "effect/Path";
 import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
-import * as SqlClient from "effect/sql/SqlClient";
 
-import { controlStoreClientLayer } from "./control-store";
 import { GitError } from "./git";
 import { layerAt } from "./registry";
 import { findWorkspace, findWorkspaceIssueTrackerBinding } from "./registry-lookup";
@@ -24,6 +22,7 @@ import {
   RemoteUrls,
   registration,
   remoteUrlsGitLayer,
+  withControlStoreSql,
 } from "./workspace-registry-fixtures";
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
@@ -87,14 +86,14 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       if (Predicate.isTagged(rebound, "Failed")) return assert.fail("expected re-bind to succeed");
       assert.strictEqual(rebound.workspace.repository, "colonylabs/rebound");
 
-      const stored = yield* Effect.flatMap(
-        SqlClient.SqlClient,
+      const stored = yield* withControlStoreSql(
+        storePath,
         (sql) => sql<{ readonly issueTracker: string; readonly sourceControl: string | null }>`
           SELECT issue_tracker AS issueTracker, source_control AS sourceControl
           FROM workspaces
           ORDER BY name
         `,
-      ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
+      );
       assert.isFalse(stored.some((row) => row.issueTracker.includes('"repo"')));
       assert.isFalse(stored.some((row) => row.sourceControl?.includes('"repo"') ?? false));
     }).pipe(Effect.provide(RemoteUrls.layer)),
@@ -211,12 +210,12 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const management = Context.get(initialContext, WorkspaceManagement);
       const registered = yield* management.register(githubRegistration("failed re-bind", firstCheckout));
       if (Predicate.isTagged(registered, "Failed")) return assert.fail("expected registration to succeed");
-      yield* Effect.flatMap(
-        SqlClient.SqlClient,
+      yield* withControlStoreSql(
+        storePath,
         (sql) => sql`UPDATE workspaces
           SET mcp_skills = '{ not json'
           WHERE id = ${registered.workspace.config.id}`,
-      ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
+      );
 
       const rebound = yield* management.rebind(registered.workspace.config.id, secondCheckout);
       if (!Predicate.isTagged(rebound, "Failed")) return assert.fail("expected re-bind to fail");
@@ -252,13 +251,13 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
         connectionId: "unbound",
         repo: "acme/legacy",
       });
-      yield* Effect.flatMap(
-        SqlClient.SqlClient,
+      yield* withControlStoreSql(
+        storePath,
         (sql) => sql`UPDATE workspaces
           SET last_repository = NULL,
               issue_tracker = ${legacyIssueTracker}
           WHERE id = ${change.workspace.config.id}`,
-      ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
+      );
       yield* Ref.set(remotes, new Map([[`${checkoutPath}:origin`, "git@gitlab.com:acme/current.git"]]));
       const upgradedContext = yield* Layer.build(layerAt(storePath).pipe(Layer.provide(remoteUrlsGitLayer)));
       const upgradedState = yield* Context.get(upgradedContext, WorkspaceRegistry).state;
@@ -269,12 +268,12 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       );
 
       const unboundIssueTracker = yield* encodeJson({ type: "github", connectionId: "unbound" });
-      yield* Effect.flatMap(
-        SqlClient.SqlClient,
+      yield* withControlStoreSql(
+        storePath,
         (sql) => sql`UPDATE workspaces
           SET issue_tracker = ${unboundIssueTracker}
           WHERE id = ${change.workspace.config.id}`,
-      ).pipe(Effect.provide(controlStoreClientLayer(storePath)));
+      );
       const reloadedContext = yield* Layer.build(layerAt(storePath).pipe(Layer.provide(remoteUrlsGitLayer)));
       const reloadedState = yield* Context.get(reloadedContext, WorkspaceRegistry).state;
 

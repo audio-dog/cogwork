@@ -39,19 +39,20 @@ const GetSelfResult = Schema.Struct({
 
 const decodeGetSelfResult = Schema.decodeUnknownEffect(GetSelfResult);
 
-const mcpSession = (
+const openMcpSession = (
   server: string,
   accessToken: Redacted.Redacted<string>,
   fetchFn: typeof globalThis.fetch,
-) => ({
-  client: new Client({ name: "cogwork", version: "0.0.1" }),
-  transport: new StreamableHTTPClientTransport(new URL(server), {
-    requestInit: { headers: { authorization: `Bearer ${Redacted.value(accessToken)}` } },
-    fetch: fetchFn,
-  }),
-});
+) =>
+  Effect.sync(() => ({
+    client: new Client({ name: "cogwork", version: "0.0.1" }),
+    transport: new StreamableHTTPClientTransport(new URL(server), {
+      requestInit: { headers: { authorization: `Bearer ${Redacted.value(accessToken)}` } },
+      fetch: fetchFn,
+    }),
+  }));
 
-const closeSession = ({ client, transport }: ReturnType<typeof mcpSession>) =>
+const closeSession = ({ client, transport }: Effect.Success<ReturnType<typeof openMcpSession>>) =>
   Effect.tryPromise({
     try: () => transport.terminateSession().then(() => client.close()),
     catch: () => failure("Notion session did not close"),
@@ -63,7 +64,7 @@ const getSelf = Effect.fn("notion.getSelf")(function* (
 ) {
   const fetchFn = yield* FetchHttpClient.Fetch;
   const result = yield* Effect.acquireUseRelease(
-    Effect.sync(() => mcpSession(server, accessToken, fetchFn)),
+    openMcpSession(server, accessToken, fetchFn),
     ({ client, transport }) =>
       Effect.tryPromise({
         try: () =>
@@ -99,10 +100,12 @@ export const notionGrant = Effect.fn("notion.grant")(function* (server: string, 
   } satisfies Notion.NotionGrant;
 });
 
-export const tokenRefresh = Effect.map(HttpClient.HttpClient, (client): CredentialStore.TokenRefresh => {
+const tracedTokenRefresh = (client: HttpClient.HttpClient): CredentialStore.TokenRefresh => {
   const refresh = McpOAuth.makeTokenRefresh(client, loginName);
   return (request) => refresh(request).pipe(Effect.withSpan("notion.oauth.tokenRefresh"));
-});
+};
+
+export const tokenRefresh = Effect.map(HttpClient.HttpClient, tracedTokenRefresh);
 
 export const notionLoginLayer = Layer.effect(
   Notion.NotionLogin,

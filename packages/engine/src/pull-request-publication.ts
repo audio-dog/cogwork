@@ -8,6 +8,7 @@ import {
 } from "@cogwork/contracts";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
@@ -171,10 +172,9 @@ const pushToOpenPullRequest = Effect.fn("PullRequestPublication.pushToOpen")(fun
 
 const stackAbove = Effect.fn("PullRequestPublication.stackAbove")(function* (
   workspace: RegisteredWorkspace,
-  below: number | null,
+  below: number,
   pullRequest: number,
 ) {
-  if (below === null) return null;
   return yield* (yield* SourceControlProvider)
     .stackPullRequest(workspace, below, pullRequest)
     .pipe(Effect.mapError(failedAt("stack")));
@@ -199,7 +199,8 @@ const publishIssue = Effect.fn("PullRequestPublication.publishIssue")(function* 
     existing === null
       ? yield* openPullRequest(request, input, target.base)
       : yield* pushToOpenPullRequest(request, existing, target.base);
-  const stack = yield* stackAbove(request.workspace, target.below, pullRequest.number);
+  const stack =
+    target.below === null ? null : yield* stackAbove(request.workspace, target.below, pullRequest.number);
   return { ...pullRequest, stack };
 });
 
@@ -293,10 +294,9 @@ const isDirectlyAbove = (
 
 const missingStackEntry = Effect.fn("PullRequestPublication.missingStackEntry")(function* (
   workspace: RegisteredWorkspace,
-  below: number | null,
+  below: number,
   pullRequest: number,
 ) {
-  if (below === null) return null;
   const open = yield* (yield* SourceControlProvider).openPullRequests(workspace);
   const stackOf = (number: number) => open.find((candidate) => candidate.number === number)?.stack;
   return isDirectlyAbove(stackOf(pullRequest), stackOf(below))
@@ -316,9 +316,11 @@ export const verify = Effect.fn("PullRequestPublication.verify")(
     const mismatch = mismatchOf(request, target.base, existing);
     if (mismatch)
       return `${missing}: its open pull request #${existing.number} has ${mismatch.field} ${mismatch.found}`;
-    return yield* missingStackEntry(request.workspace, target.below, existing.number);
+    return target.below === null
+      ? null
+      : yield* missingStackEntry(request.workspace, target.below, existing.number);
   },
-  Effect.catchTag("PublicationFailed", ({ reason }) => Effect.succeed(reason)),
+  Effect.catchTag("PublicationFailed", ({ reason }) => Exit.succeed(reason)),
 );
 
 export interface PullRequestVerificationRequest {
@@ -350,16 +352,23 @@ const stackedOnByLinkKey = Effect.fn("PullRequestPublication.stackedOnByLinkKey"
   return record?.stackedOn ?? null;
 });
 
+const baseMismatchAgainst = Effect.fn("PullRequestPublication.baseMismatchAgainst")(function* (
+  workspace: RegisteredWorkspace,
+  pullRequest: ResolvedPullRequest,
+  stackedOn: StackedOn,
+) {
+  const { base } = yield* correctTarget(workspace, stackedOn);
+  return pullRequest.baseBranch === base
+    ? null
+    : `pull request #${pullRequest.number} has base ${pullRequest.baseBranch}, but the expected base is ${base}`;
+});
+
 const baseMismatch = Effect.fn("PullRequestPublication.baseMismatch")(function* (
   workspace: RegisteredWorkspace,
   pullRequest: ResolvedPullRequest,
 ) {
   const stackedOn = yield* stackedOnByLinkKey(workspace, pullRequest);
-  if (stackedOn === null) return null;
-  const { base } = yield* correctTarget(workspace, stackedOn);
-  return pullRequest.baseBranch === base
-    ? null
-    : `pull request #${pullRequest.number} has base ${pullRequest.baseBranch}, but the expected base is ${base}`;
+  return stackedOn === null ? null : yield* baseMismatchAgainst(workspace, pullRequest, stackedOn);
 });
 
 export const verifyPullRequest = Effect.fn("PullRequestPublication.verifyPullRequest")(
@@ -371,5 +380,5 @@ export const verifyPullRequest = Effect.fn("PullRequestPublication.verifyPullReq
     }
     return yield* baseMismatch(workspace, pullRequest);
   },
-  Effect.catchTag("PublicationFailed", ({ reason }) => Effect.succeed(reason)),
+  Effect.catchTag("PublicationFailed", ({ reason }) => Exit.succeed(reason)),
 );

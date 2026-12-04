@@ -221,6 +221,28 @@ const normalizeMessage = (message: RawMessageValue, channel: string): SlackMessa
   })),
 });
 
+const nextCursorOf = (metadata: typeof ResponseMetadata.Type | undefined): Option.Option<string> =>
+  metadata?.next_cursor ? Option.some(metadata.next_cursor) : Option.none();
+
+const historyPage = (channel: string) => (response: typeof HistoryResponse.Type) =>
+  [
+    response.messages.map((message) => normalizeMessage(message, channel)),
+    nextCursorOf(response.response_metadata),
+  ] as const;
+
+const searchPage = (page: number) => (response: typeof SearchResponse.Type) =>
+  [
+    response.messages.matches.map((message) => normalizeMessage(message, message.channel_id ?? "")),
+    response.messages.paging && response.messages.paging.page < response.messages.paging.pages
+      ? Option.some(page + 1)
+      : Option.none(),
+  ] as const;
+
+const reactedMessage = (item: (typeof ReactionsResponse.Type)["items"][number]) =>
+  item.type === "message" && item.channel !== undefined && item.message !== undefined
+    ? [normalizeMessage(item.message, item.channel)]
+    : [];
+
 const slackApi = "https://slack.com/api";
 const slackRequestDeadline = "30 seconds";
 const slackResponseByteLimit = 16 * 1024 * 1024;
@@ -322,13 +344,23 @@ export const makeHttpClient = (client: HttpClient.HttpClient): SlackClientServic
     Stream.paginate("", (cursor) =>
       callSlack(client, session, method, withCursor(params, cursor)).pipe(
         Effect.flatMap(decodeSlack(HistoryResponse)),
-        Effect.map((response) => {
-          const next = response.response_metadata?.next_cursor ?? "";
-          const messages = response.messages.map((message) => normalizeMessage(message, params.channel));
-          return [messages, next ? Option.some(next) : Option.none()] as const;
-        }),
+        Effect.map(historyPage(params.channel)),
       ),
     ).pipe(Stream.runCollect);
+
+  const writeLookupPage =
+    (lookup: SlackWriteLookup, page: number) => (response: typeof HistoryResponse.Type) => {
+      const messages = response.messages.map((message) => normalizeMessage(message, lookup.channel));
+      const message = messages.find(
+        ({ metadata }) => metadata?.eventType === "cogwork_write" && metadata.writeKey === lookup.writeKey,
+      );
+      const nextCursor = response.response_metadata?.next_cursor ?? "";
+      const shouldContinue = !message && nextCursor !== "" && page + 1 < writeLookupPageLimit;
+      return [
+        [{ message: message ?? null, nextCursor }],
+        shouldContinue ? Option.some({ cursor: nextCursor, page: page + 1 }) : Option.none(),
+      ] as const;
+    };
 
   const findWrite = Effect.fn("SlackClient.findWrite")(function* (
     session: SlackSession,
@@ -340,19 +372,7 @@ export const makeHttpClient = (client: HttpClient.HttpClient): SlackClientServic
     const pages = yield* Stream.paginate({ cursor: "", page: 0 }, ({ cursor, page }) =>
       callSlack(client, session, method, withCursor(params, cursor)).pipe(
         Effect.flatMap(decodeSlack(HistoryResponse)),
-        Effect.map((response) => {
-          const messages = response.messages.map((message) => normalizeMessage(message, lookup.channel));
-          const message = messages.find(
-            ({ metadata }) =>
-              metadata?.eventType === "cogwork_write" && metadata.writeKey === lookup.writeKey,
-          );
-          const nextCursor = response.response_metadata?.next_cursor ?? "";
-          const shouldContinue = !message && nextCursor !== "" && page + 1 < writeLookupPageLimit;
-          return [
-            [{ message: message ?? null, nextCursor }],
-            shouldContinue ? Option.some({ cursor: nextCursor, page: page + 1 }) : Option.none(),
-          ] as const;
-        }),
+        Effect.map(writeLookupPage(lookup, page)),
       ),
     ).pipe(Stream.runCollect);
     const message = pages.find((page) => page.message)?.message ?? null;
@@ -372,16 +392,7 @@ export const makeHttpClient = (client: HttpClient.HttpClient): SlackClientServic
         highlight: "false",
         count: "100",
         page: String(page),
-      }).pipe(
-        Effect.flatMap(decodeSlack(SearchResponse)),
-        Effect.map((response) => {
-          const paging = response.messages.paging;
-          return [
-            response.messages.matches.map((message) => normalizeMessage(message, message.channel_id ?? "")),
-            paging && paging.page < paging.pages ? Option.some(page + 1) : Option.none(),
-          ] as const;
-        }),
-      ),
+      }).pipe(Effect.flatMap(decodeSlack(SearchResponse)), Effect.map(searchPage(page))),
     ).pipe(
       Stream.filter((message) => timestampMillis(message.ts) > oldestMillis),
       Stream.runCollect,
@@ -424,13 +435,7 @@ export const makeHttpClient = (client: HttpClient.HttpClient): SlackClientServic
         limit: "1000",
       }).pipe(
         Effect.flatMap(decodeSlack(ReactionsResponse)),
-        Effect.map((response) =>
-          response.items.flatMap((item) => {
-            const isMessageItem =
-              item.type === "message" && item.channel !== undefined && item.message !== undefined;
-            return isMessageItem ? [normalizeMessage(item.message, item.channel)] : [];
-          }),
-        ),
+        Effect.map((response) => response.items.flatMap(reactedMessage)),
         Effect.map((messages) => messages.filter((item) => timestampMillis(item.ts) > oldestMillis)),
       ),
     ),
@@ -455,10 +460,7 @@ export const makeHttpClient = (client: HttpClient.HttpClient): SlackClientServic
           ),
         ).pipe(
           Effect.flatMap(decodeSlack(ChannelsResponse)),
-          Effect.map((response) => {
-            const next = response.response_metadata?.next_cursor ?? "";
-            return [response.channels, next ? Option.some(next) : Option.none()] as const;
-          }),
+          Effect.map((response) => [response.channels, nextCursorOf(response.response_metadata)] as const),
         ),
       ).pipe(Stream.runCollect),
     ),
@@ -503,15 +505,13 @@ export const slackSession = Effect.fn("SlackSource.session")(function* (connecti
   const found = yield* connections
     .findSystem("slack")
     .pipe(Effect.mapError((error) => sourceFailure("connection-not-ready", error.message)));
-  const connection = yield* found
-    ? Effect.succeed(found)
-    : sourceFailure("connection-not-ready", "Slack Connection is not established");
+  if (!found) return yield* sourceFailure("connection-not-ready", "Slack Connection is not established");
   const credential = yield* connections
-    .bearer(connection.id)
+    .bearer(found.id)
     .pipe(Effect.mapError((error) => sourceFailure("connection-not-ready", error.message)));
-  const identity = yield* credential.identity
-    ? Effect.succeed(credential.identity)
-    : sourceFailure("connection-not-ready", "Slack Connection identity is unavailable");
+  const identity = credential.identity;
+  if (!identity)
+    return yield* sourceFailure("connection-not-ready", "Slack Connection identity is unavailable");
   return {
     team: identity.organization,
     user: identity.actorUserId,

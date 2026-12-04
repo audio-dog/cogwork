@@ -56,8 +56,7 @@ const headerSeconds = (value: string | undefined) => {
 const rateLimitResumeAt = (headers: Headers.Headers, nowMillis: number) => {
   const retryAfter = headerSeconds(headers["retry-after"]);
   if (retryAfter !== null) return nowMillis + retryAfter * 1000;
-  if (headers["x-ratelimit-remaining"] !== "0") return null;
-  const reset = headerSeconds(headers["x-ratelimit-reset"]);
+  const reset = headers["x-ratelimit-remaining"] === "0" ? headerSeconds(headers["x-ratelimit-reset"]) : null;
   return reset === null ? null : reset * 1000;
 };
 
@@ -269,14 +268,13 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     const base = HttpClientRequest.get(path);
     const request = cached ? HttpClientRequest.setHeader(base, "if-none-match", cached.etag) : base;
     const response = yield* withTransientRetry(
-      send(repo, request, (response) => {
-        if (response.status === 304 && cached) {
-          return Effect.succeed(responseWithEtag(cached.body, undefined, cached.nextLink));
-        }
-        return Effect.map(response.json, (body) =>
-          responseWithEtag(body, response.headers.etag, response.headers.link ?? null),
-        );
-      }),
+      send(repo, request, (response) =>
+        response.status === 304 && cached
+          ? Effect.succeed(responseWithEtag(cached.body, undefined, cached.nextLink))
+          : Effect.map(response.json, (body) =>
+              responseWithEtag(body, response.headers.etag, response.headers.link ?? null),
+            ),
+      ),
     );
     const etag = response.etag;
     if (etag !== undefined) {
@@ -319,14 +317,12 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     );
   });
 
-  const linkedPageNumber = Effect.fn("github.linkedPageNumber")(function* (
-    header: string | undefined,
+  const nextLinkPage = Effect.fn("github.nextLinkPage")(function* (
+    link: string,
     expectedPath: string,
     canonicalPath: RegExp,
     label: string,
   ) {
-    const link = header?.split(",").find((part) => part.includes('rel="next"'));
-    if (!link) return null;
     const candidateUrl = /^<([^>]+)>/.exec(link.trim())?.[1];
     const url = candidateUrl && URL.canParse(candidateUrl) ? new URL(candidateUrl) : null;
     const page = url?.searchParams.get("page") ?? "";
@@ -336,6 +332,16 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
       /^[1-9]\d*$/.test(page);
     if (!validLink) return yield* unavailable(`GitHub ${label} pagination returned an invalid next link`);
     return page;
+  });
+
+  const linkedPageNumber = Effect.fn("github.linkedPageNumber")(function* (
+    header: string | undefined,
+    expectedPath: string,
+    canonicalPath: RegExp,
+    label: string,
+  ) {
+    const link = header?.split(",").find((part) => part.includes('rel="next"'));
+    return link ? yield* nextLinkPage(link, expectedPath, canonicalPath, label) : null;
   });
 
   const sendJson = Effect.fn("github.sendJson")(function* (

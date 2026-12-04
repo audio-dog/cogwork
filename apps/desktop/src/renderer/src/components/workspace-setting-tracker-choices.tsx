@@ -128,12 +128,11 @@ function LivePriorityFieldSelect({
   );
 }
 
-export function PriorityFieldRow() {
+function GitHubPriorityFieldRow() {
   const {
     state: { draft, connections },
     meta: { disabled, workspace },
   } = useWorkspaceRecord();
-  if (draft.issueTrackerType !== "github") return null;
   const connection = trackerConnection(draft, connections);
   return (
     <Field orientation="responsive" data-disabled={disabled}>
@@ -153,6 +152,13 @@ export function PriorityFieldRow() {
       )}
     </Field>
   );
+}
+
+export function PriorityFieldRow() {
+  const {
+    state: { draft },
+  } = useWorkspaceRecord();
+  return draft.issueTrackerType === "github" ? <GitHubPriorityFieldRow /> : null;
 }
 
 function LinearTeamsSelect({ items }: { readonly items: readonly ChipChoice[] }) {

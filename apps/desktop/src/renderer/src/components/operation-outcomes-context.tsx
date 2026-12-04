@@ -8,7 +8,9 @@ import {
   type WorkflowQuestion,
   type WorkflowRecord,
 } from "@cogwork/contracts";
-import { createContext, type ReactNode, use, useState } from "react";
+import { useAtom } from "@effect/atom-react";
+import * as Atom from "effect/reactivity/Atom";
+import { createContext, type ReactNode, use, useId } from "react";
 
 import { type Answers, answersKey, outcomeEdits, transitionAt } from "../features/workflow-edits";
 import { useWorkingCopy } from "../features/working-copy-provider";
@@ -52,6 +54,8 @@ export const questionIn = (
   question: WorkflowQuestion,
 ) => operationIn(record, operation)?.questions.find(({ id }) => id === question.id);
 
+const justPickedAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+
 export function Provider({
   value,
   children,
@@ -59,7 +63,7 @@ export function Provider({
   readonly value: OperationOutcomesValue;
   readonly children: ReactNode;
 }) {
-  const [justPicked, setJustPicked] = useState<string | null>(null);
+  const [justPicked, setJustPicked] = useAtom(justPickedAtom(useId()));
   const workingCopy = useWorkingCopy();
   const { operation } = value.state;
   const pick = (when: Answers, choice: CatalogChoice) =>

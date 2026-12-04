@@ -33,8 +33,8 @@ export const itemBranch = Effect.fn("Worktree.itemBranch")(function* (
   git: GitService,
   location: ItemWorktreeLocation,
 ) {
-  if (!(yield* git.localBranchExists(location.repoPath, location.branch))) return null;
-  return { branch: location.branch, unpushedCommits: yield* unpushedCommits(git, location) };
+  const exists = yield* git.localBranchExists(location.repoPath, location.branch);
+  return exists ? { branch: location.branch, unpushedCommits: yield* unpushedCommits(git, location) } : null;
 });
 
 export const removeItemWorktree = Effect.fn("Worktree.removeItemWorktree")(function* (

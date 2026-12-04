@@ -3,6 +3,7 @@ import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
 import { providerModifiedSinceGraceMillis, providerPollInterval } from "../provider-trigger-source";
@@ -35,17 +36,27 @@ const holdsLabel = (scope: LabelScope) => (issue: LabelledIssue) => {
 const keyed = (issues: ReadonlyArray<LabelledIssue>) =>
   issues.map((issue) => [issue.identifier, issue] as const);
 
+const passStep =
+  (pageLimit: number, cursor: { readonly read: number }) =>
+  <P extends { readonly after: string | null }>(page: P) => {
+    const read = cursor.read + 1;
+    const morePages = page.after !== null && read < pageLimit;
+    const next = morePages ? Option.some({ after: page.after, read }) : Option.none();
+    return [[page], next] as const;
+  };
+
+const withLevel = (key: string, level: LabelledLevel) => (levels: ReadonlyMap<string, LabelledLevel>) =>
+  new Map(levels).set(key, level);
+
 export const labelledReadsOf = (client: LinearClientService) => {
-  const levels = new Map<string, LabelledLevel>();
+  const levels = Ref.makeUnsafe<ReadonlyMap<string, LabelledLevel>>(new Map());
 
   const readPass = (target: LinearTeamRef, scope: LabelScope, after: string | null, pageLimit: number) =>
     Stream.paginate({ after, read: 0 }, (cursor) =>
-      Effect.map(client.labelledIssuePage(target, scope.label, scope.assigneeIds, cursor.after), (page) => {
-        const read = cursor.read + 1;
-        const morePages = page.after !== null && read < pageLimit;
-        const next = morePages ? Option.some({ after: page.after, read }) : Option.none();
-        return [[page], next] as const;
-      }),
+      Effect.map(
+        client.labelledIssuePage(target, scope.label, scope.assigneeIds, cursor.after),
+        passStep(pageLimit, cursor),
+      ),
     ).pipe(Stream.runCollect);
 
   const seed = Effect.fn("linear.seedLabelled")(function* (
@@ -120,7 +131,7 @@ export const labelledReadsOf = (client: LinearClientService) => {
   });
 
   const restartPass = (key: string, level: LabelledLevel) =>
-    Effect.sync(() => levels.set(key, { ...level, passAfter: null, passSeen: new Set() }));
+    Ref.update(levels, withLevel(key, { ...level, passAfter: null, passSeen: new Set() }));
 
   return Effect.fn("linear.readLabelled")(function* (
     workspace: WorkspaceId,
@@ -130,14 +141,14 @@ export const labelledReadsOf = (client: LinearClientService) => {
     const assignees = scope.assigneeIds?.join("\n") ?? "any";
     const key = [workspace, target.account.key, target.team, scope.label, assignees].join("\u0000");
     const startedAtMillis = yield* Clock.currentTimeMillis;
-    const known = levels.get(key);
+    const known = (yield* Ref.get(levels)).get(key);
     const level =
       known === undefined
         ? yield* seed(target, scope, startedAtMillis)
         : yield* advance(target, scope, known, startedAtMillis).pipe(
             Effect.tapError(() => restartPass(key, known)),
           );
-    levels.set(key, level);
+    yield* Ref.update(levels, withLevel(key, level));
     return [...level.items.values()];
   });
 };

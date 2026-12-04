@@ -12,6 +12,13 @@ export const codingCommandRules = {
   ],
 };
 
+const gitRefWriteFlags = ["-X", "--method", "-f", "-F", "--field", "--raw-field", "--input"];
+
+const gitRefWriteRules = gitRefWriteFlags.flatMap((flag) => [
+  `*gh api*git/refs* ${flag}*`,
+  `*gh api* ${flag}*git/refs*`,
+]);
+
 export const stackedCommandRules = {
   allow: [],
   deny: [
@@ -28,6 +35,9 @@ export const stackedCommandRules = {
     "*gh api*CLOSED*",
     "*gh api*DELETE*",
     "*gh api*deleteRef*",
+    "*gh api*createRef*",
+    "*gh api*updateRef*",
+    ...gitRefWriteRules,
     "*gh api*unstack*",
   ],
 };

@@ -98,7 +98,7 @@ const coordinationWith = (stackedOn: StackedOn | null) =>
   });
 
 export const publicationTools = Effect.fn("test.publicationTools")(function* (scenario: Scenario) {
-  const recorder = yield* WorktreeRecorder.pipe(Effect.provide(WorktreeRecorder.layer));
+  const recorder = yield* WorktreeRecorder;
   const opened = yield* Ref.make<ReadonlyArray<WorkflowPullRequestInput>>([]);
   const existing = yield* Ref.make(scenario.existing ?? null);
   const stacked = yield* Ref.make<ReadonlyArray<readonly [number, number]>>([]);
@@ -150,16 +150,16 @@ export const publicationTools = Effect.fn("test.publicationTools")(function* (sc
     branch: BranchName.make(scenario.branch ?? runBranch),
     operation: "implement",
   });
-  const build = yield* EngineTools.make.pipe(
-    Effect.provide(
-      Layer.mergeAll(
-        Layer.effect(Worktree.WorktreeManager, Worktree.make).pipe(
-          Layer.provide(provide({ ...git, pushBranch }, fakeFs(recorder, {}))),
-        ),
-        Layer.mock(IssueTracker, {}),
-        Layer.succeed(SourceControlProvider, sourceControl),
-        coordinationWith(scenario.stackedOn ?? null),
-      ),
+  const worktreeLayer = Layer.effect(Worktree.WorktreeManager, Worktree.make).pipe(
+    Layer.provide(provide({ ...git, pushBranch }, fakeFs(recorder, {}))),
+  );
+  const build = yield* Effect.provide(
+    EngineTools.make,
+    Layer.mergeAll(
+      worktreeLayer,
+      Layer.mock(IssueTracker, {}),
+      Layer.succeed(SourceControlProvider, sourceControl),
+      coordinationWith(scenario.stackedOn ?? null),
     ),
   );
   const { tools } = yield* build(
@@ -169,7 +169,7 @@ export const publicationTools = Effect.fn("test.publicationTools")(function* (sc
     { run, admission: admissionOf(scenario.item ?? issue) },
   );
   return { tools, recorder, opened, existing, stacked };
-});
+}, Effect.provide(WorktreeRecorder.layer));
 
 export const publishExecutor = (tools: ReadonlyArray<AnyTool>) => {
   const execute = tools.find(({ name }) => name === "publish-pull-request")?.execute;
