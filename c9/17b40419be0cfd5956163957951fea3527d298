@@ -1,0 +1,25 @@
+apps/desktop/tsconfig.node.json
+  s_ff4c05ee1a1599::t_dfc235097c8725 12
+packages/ui/tsconfig.json
+  s_ff4c05ee1a1599::t_dfc235097c8725 4
+configs/types/tsconfig.base.json
+  s_ff4c05ee1a1599::t_0c82435cb13559 18
+apps/desktop/tsconfig.web.json
+  s_ff4c05ee1a1599::t_dfc235097c8725 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c917b40419be0cfd5956163957951fea3527d298",
+  "prompts": {},
+  "sessions": {
+    "s_ff4c05ee1a1599": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b01e3648-8d87-43da-8405-ae59ce806e2f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
