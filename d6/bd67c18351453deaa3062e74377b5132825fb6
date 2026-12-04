@@ -1,0 +1,19 @@
+packages/engine/src/stacked-implement-template.test.ts
+  s_399f18bd0be6ca::t_cb93275d612475 9,47,67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d6bd67c18351453deaa3062e74377b5132825fb6",
+  "prompts": {},
+  "sessions": {
+    "s_399f18bd0be6ca": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32c0ab95-d12e-4f08-9a68-094babf4cbac",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
