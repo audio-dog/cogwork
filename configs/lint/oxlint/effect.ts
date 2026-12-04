@@ -60,6 +60,7 @@ const beyondStrict = {
   "effecttsgo/effect-try-without-catch": "error",
   "effecttsgo/global-json": "error",
   "effecttsgo/missing-concurrency-option": "error",
+  "effecttsgo/nested-effect-gen-yield": "error",
   "effecttsgo/schema-sync": "error",
 } as const;
 
