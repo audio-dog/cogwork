@@ -46,7 +46,9 @@ const profiles: Record<OperationPolicyProfile, SandboxPolicy> = {
   "read-only": readOnlyProfile,
   full: defineSandboxPolicy({
     ...fullProfile,
-    commands: { deny: [...hardDenyCommands, "git push*"] },
+    commands: {
+      deny: [...hardDenyCommands, "git push*", "*git -* push*", "*git send-pack*", "*git -* send-pack*"],
+    },
   }),
 };
 
