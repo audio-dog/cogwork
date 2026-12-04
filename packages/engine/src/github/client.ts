@@ -156,6 +156,11 @@ const reviewDecisionOf = (
 
 export const writeAccess = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
 
+export const trustedPullAuthor =
+  (actorLogin: string) =>
+  ({ authorLogin, authorAssociation }: Pick<RawPull, "authorLogin" | "authorAssociation">) =>
+    authorLogin === actorLogin || writeAccess.has(authorAssociation);
+
 export const writeAccessReviewDecision = (reviews: ReadonlyArray<RawReview>) =>
   reviewDecisionOf(
     reviews.flatMap((review) =>
