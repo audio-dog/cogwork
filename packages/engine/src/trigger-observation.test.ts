@@ -337,7 +337,7 @@ describe("TriggerObservation", () => {
       yield* TestClock.adjust("1 second");
 
       const startingOver = yield* observation
-        .startOver(item, store.removeItem(item))
+        .startOver(selectedEvent.key, store.removeItem(item))
         .pipe(Effect.forkChild({ startImmediately: true }));
       yield* observeGate.open;
       yield* Fiber.join(startingOver);

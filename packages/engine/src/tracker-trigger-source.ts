@@ -30,6 +30,7 @@ import {
   conditionEntryKeys,
   filterVerdictsOf,
   isolateProviderItemRead,
+  itemReportOf,
   blockersHaveOpenPullRequestsFilter,
   issueEndReason,
   issueNotBlockedFilter,
@@ -175,14 +176,14 @@ export const trackerTriggerSourceOf = (
       ),
     );
 
-  const filtersWithStackOf = Effect.fn("TrackerTriggerSource.filtersWithStackOf")(function* (
+  const readWithStackOf = Effect.fn("TrackerTriggerSource.readWithStackOf")(function* (
     workspace: RegisteredWorkspace,
     item: ListedTrackerItem,
   ) {
     const openBlockerIds = yield* blockerIdsOf(workspace, item, undefined);
     const named = { openBlockers: item.openBlockers, openBlockerIds };
     const stackSelection = yield* stackSelectionOf(workspace, named, readPullRequests(workspace));
-    return filtersOf(named, stackSelection);
+    return { filters: filtersOf(named, stackSelection), stackSelection };
   });
 
   const itemReads = Effect.fn("TrackerTriggerSource.itemReads")(function* (
@@ -413,6 +414,32 @@ export const trackerTriggerSourceOf = (
     };
   });
 
+  const readItemReport = Effect.fn("TrackerTriggerSource.readItemReport")(function* (
+    subscriptions: ReadonlyArray<TriggerSubscription>,
+    ref: WorkItemRef,
+  ) {
+    if (!WorkItemRef.guards.Issue(ref)) return Option.none();
+    const workspaces = (yield* registry).workspaces;
+    const workspace = workspaces.find(({ config }) => config.id === ref.workspace);
+    const selected = workspaceSubscriptions(ref.workspace, subscriptions);
+    if (workspace?.config.issueTracker.type !== system || selected.length === 0) return Option.none();
+    const item = yield* issueTracker.readItem(workspace, ref.id);
+    if (item === null) return itemReportOf(ref.workspace, []);
+    const now = yield* Clock.currentTimeMillis;
+    const observed = yield* observeItem(
+      workspace,
+      selected,
+      item,
+      undefined,
+      readPullRequests(workspace),
+      now,
+    );
+    const dated = Option.all(
+      observed.map(({ state, events }) => Option.map(state, (dated) => ({ state: dated, events }))),
+    );
+    return Option.flatMap(dated, (reports) => itemReportOf(ref.workspace, reports));
+  });
+
   const unreadable = (message: string) =>
     Effect.fail(
       new SourceFailure({ source: system, reason: "unavailable", retryAfterMillis: null, message }),
@@ -433,11 +460,11 @@ export const trackerTriggerSourceOf = (
     const endReason = issueEndReason(subscription, { id, open: item.open, labels: item.labels });
     if (endReason !== null) return ItemRead.Ended({ reason: endReason });
     const prose = yield* issueTracker.readTriggerProse(registered, id).pipe(Effect.mapError(readFailure));
-    const filters = namesStackFilter(subscription)
-      ? yield* filtersWithStackOf(registered, item)
-      : filtersOf(item, undefined);
-    yield* pollingStream.refreshFilters(keyOf(event.key), filters);
-    return ItemRead.Current({ filters, workContext: workContextOf(prose) });
+    const read = namesStackFilter(subscription)
+      ? yield* readWithStackOf(registered, item)
+      : { filters: filtersOf(item, undefined) };
+    yield* pollingStream.refreshFilters(keyOf(event.key), read.filters);
+    return ItemRead.Current({ ...read, workContext: workContextOf(prose) });
   });
 
   return {
@@ -449,8 +476,12 @@ export const trackerTriggerSourceOf = (
       { system, readers: { label: workspaceOptionReader(system, registry, issueTracker.listLabels) } },
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
-      pollingStream.observe((checkpoint) => read(subscriptions, checkpoint, reportHealth)),
+      pollingStream.observe(
+        (checkpoint) => read(subscriptions, checkpoint, reportHealth),
+        (item) => readItemReport(subscriptions, item),
+      ),
     readItem,
     startOver: pollingStream.startOver,
+    readNow: pollingStream.readNow,
   };
 };

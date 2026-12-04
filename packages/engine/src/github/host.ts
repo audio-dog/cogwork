@@ -227,7 +227,8 @@ export const issueReadsOf = (client: GitHubClientService) => {
       id: WorkItemId,
     ) {
       const { target, number } = yield* issueRef(workspace, id);
-      const [item] = yield* listedItems(target, [yield* client.readIssue(target, number)]);
+      const issue = yield* client.readIssue(target, number);
+      const [item] = yield* listedItems(target, issue.isPullRequest ? [] : [issue]);
       return item ?? null;
     }),
     readProse: Effect.fn("github.readProse")(function* (
