@@ -1,0 +1,61 @@
+packages/engine/src/github/client-responses.ts
+  s_eaeacddc201726::t_33c8c657233e2b 64-65,219
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_eaeacddc201726::t_e4a19d9eac04a4 380
+packages/engine/src/github/pull-request-prose.ts
+  s_eaeacddc201726::t_df23cf99a0808f 6,14,119,123,140,183,194-199,203
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_eaeacddc201726::t_0c27d28d57cdbd 126-130,132-133,191
+packages/engine/src/issue-tracker-router.test.ts
+  s_eaeacddc201726::t_2f24a57f519f5d 56-57
+docs/adr/0044-a-blocked-work-item-starts-on-the-stack-of-its-blockers.md
+  s_dcca8c20d296bf::t_a4eaf2ac64c6ce 69-74
+packages/engine/GLOSSARY-adapters.md
+  s_dcca8c20d296bf::t_07355a806e1eec 14
+packages/engine/src/github/client.test.ts
+  s_dcca8c20d296bf::t_2751c3db11de8c 3,6,12-27,39-63
+packages/engine/src/github/client.ts
+  s_dcca8c20d296bf::t_ddb545da9ecb69 18,144-145,151-204,206,208-209,250-262,270-273,278-279
+packages/engine/src/github/host.test.ts
+  s_dcca8c20d296bf::t_1febde38ef2cd9 67,85,149-177,179,182,188-191,195,199-205
+packages/engine/src/github/host.ts
+  s_dcca8c20d296bf::t_2bc3759612714b 28,34,66-75,258-263,267,270-282
+packages/engine/src/github/provider-stacks.ts
+  s_dcca8c20d296bf::t_57f3c5c3e13f70 6,24-40
+packages/engine/src/github/provider.test.ts
+  s_dcca8c20d296bf::t_ad16683ca50244 121,123,263-273
+packages/engine/src/github/provider.ts
+  s_dcca8c20d296bf::t_df742a39c2f35d 37,102-105,153
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_dcca8c20d296bf::t_2ffe8c4033a114 48,52,148,150,162-172,201-202,273-274,278-279,286,345,351,375,377-378,406-408,410-412
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_dcca8c20d296bf::t_d6a989537fdb45 14,84,138,192
+packages/engine/src/github/trigger-source-pull-request-read.test.ts
+  s_dcca8c20d296bf::t_1b8146378dfb8d 10,76,126,156-176,185-189
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  s_dcca8c20d296bf::t_04c1e8771c0f25 17,84,125-169,174-176,181,187,195-259,302
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "405e50f2840ad59005fd42830eba025d4f784a6e",
+  "prompts": {},
+  "sessions": {
+    "s_dcca8c20d296bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "06bba23a-2434-41f7-bf46-05fe63dc4248",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_eaeacddc201726": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "efe9ac84-e067-48c2-b977-19d76b067504",
+        "model": "auto-smart"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
