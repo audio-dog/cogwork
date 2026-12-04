@@ -91,6 +91,7 @@ const capture = {
   claudeAiMcpServers: process.env.ENABLE_CLAUDEAI_MCP_SERVERS ?? null,
   mcpToolTimeout: process.env.MCP_TOOL_TIMEOUT ?? null,
   mcpToolIdleTimeout: process.env.CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT ?? null,
+  disableBackgroundTasks: process.env.CLAUDE_CODE_DISABLE_BACKGROUND_TASKS ?? null,
   windowsEnvironment: {
     USERPROFILE: process.env.USERPROFILE ?? null,
     HOMEDRIVE: process.env.HOMEDRIVE ?? null,

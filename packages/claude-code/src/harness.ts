@@ -312,6 +312,7 @@ const claudeChildEnvironment = (request: ExternalHarnessRuntime.ExternalHarnessR
   ]);
   return Object.fromEntries([
     ["ENABLE_CLAUDEAI_MCP_SERVERS", "false"],
+    ["CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "1"],
     ...(request.tools.length === 0 ? [] : timeouts),
   ]);
 };

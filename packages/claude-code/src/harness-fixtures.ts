@@ -402,6 +402,7 @@ const Capture = Schema.Struct({
   claudeAiMcpServers: Schema.NullOr(Schema.String),
   mcpToolTimeout: Schema.NullOr(Schema.String),
   mcpToolIdleTimeout: Schema.NullOr(Schema.String),
+  disableBackgroundTasks: Schema.NullOr(Schema.String),
   windowsEnvironment: Schema.Struct({
     USERPROFILE: Schema.NullOr(Schema.String),
     HOMEDRIVE: Schema.NullOr(Schema.String),

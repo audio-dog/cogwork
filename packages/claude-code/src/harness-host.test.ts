@@ -85,7 +85,7 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
       }),
     );
 
-    it.effect("gives the engine tool bridge the Run budget as Claude's MCP tool timeouts", () =>
+    it.effect("gives Claude the Run budget for engine tools and always turns off background tasks", () =>
       Effect.gen(function* () {
         const engineTool = toolDefinition({ name: "worktree-setup", description: "Run setup" }).server(() =>
           Promise.resolve({}),
@@ -102,13 +102,16 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
         );
 
         assert.deepStrictEqual(
-          [toolCapture, plainCapture].map(({ mcpToolTimeout, mcpToolIdleTimeout }) => ({
-            mcpToolTimeout,
-            mcpToolIdleTimeout,
-          })),
+          [toolCapture, plainCapture].map(
+            ({ mcpToolTimeout, mcpToolIdleTimeout, disableBackgroundTasks }) => ({
+              mcpToolTimeout,
+              mcpToolIdleTimeout,
+              disableBackgroundTasks,
+            }),
+          ),
           [
-            { mcpToolTimeout: "7200000", mcpToolIdleTimeout: "7200000" },
-            { mcpToolTimeout: null, mcpToolIdleTimeout: null },
+            { mcpToolTimeout: "7200000", mcpToolIdleTimeout: "7200000", disableBackgroundTasks: "1" },
+            { mcpToolTimeout: null, mcpToolIdleTimeout: null, disableBackgroundTasks: "1" },
           ],
         );
       }),

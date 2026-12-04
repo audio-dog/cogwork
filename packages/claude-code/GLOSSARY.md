@@ -41,7 +41,7 @@ Readiness checks installation, supported CLI version, and the runner's explicit 
 _Avoid_: Daemon startup check, provider fallback
 
 **Stage-result interface**:
-The runner passes the engine-owned root JSON Schema to Claude Code and returns one terminal `structured-output.complete` event. The executor, not this package, decodes the result before coordination changes.
+The runner passes the engine-owned root JSON Schema to Claude Code and returns one terminal `structured-output.complete` event. The executor, not this package, decodes the result before coordination changes. Claude enforces the result as soon as a headless session ends its turn, so every Run sets `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1`: subagents and Bash commands run in the foreground, and the turn waits until each one finishes.
 _Avoid_: Text-result parser, result footer
 
 **Terminal file diff**:
