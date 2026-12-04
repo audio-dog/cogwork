@@ -1,6 +1,6 @@
 ---
 name: test-audit
-description: Sweep a scope of tests against the test-value bar, prove each suspect with a mutation, and publish disjoint cleanup tickets.
+description: Cull tests that fail the test-value bar. Sweep a scope, prove each suspect with a mutation, and publish disjoint cleanup tickets.
 disable-model-invocation: true
 ---
 
@@ -15,6 +15,11 @@ its proof, and the human approves the breakdown first.
 Argument: the scope, a package, directory, or list of test files. No scope given: ask for one. A few
 proven candidates beat a long list of suspects.
 
+The **rebuild bar** sits over the whole sweep: hand only the surviving tests to an agent and say
+"rebuild this". Every user-facing behaviour it would drop needs a test that goes red. A test that
+adds nothing to that rebuild is a cull candidate; a test the rebuild depends on stays, however it
+looks.
+
 ## Resolve the ground
 
 Read `test-value.md`, `effect-test-layers.md`, the Testing heuristics in
@@ -23,10 +28,28 @@ that names an invariant puts the tests guarding it on the retention bar.
 
 ## Phase 1 — Discover
 
-Fan out read-only background subagents, one per package or directory in scope. Each reads every test
-file in its lane in full, beside the production module it exercises, and returns two lists:
+Fan out read-only background subagents, one per package or directory in scope; split a lane past
+about 7,000 test lines. Each reads every test file in its lane in full, beside the production module
+it exercises, and screens every test: name, in one sentence, the behavior a caller would lose if the
+test went away. A test with no such sentence is a suspect. These cull shapes are the usual reasons;
+each is a local name for a hunt-list shape, and the rulebook's definition governs:
 
-- **Suspects**: test name, file:line, the hunt-list shape it matches, and the behavior its name claims.
+| Cull shape | Looks like | Hunt-list shape |
+| --- | --- | --- |
+| Existence | "the command is registered", "the export is defined", "the component renders", `isDefined` | Assertion-free |
+| Compiler-owned | type-level `Expect<Equal<…>>`, a schema decoding its own literal | Declared, not exercised |
+| Vendor freeze | replays a mocked vendor payload and reads the mock back; pins the vendor's field names | The double does the work |
+| Feature, not contract | "user can open settings" with no input, output, permission, error, or data written | Oversold name |
+| Chrome | copy, help text, class names, icon presence, labels | Implementation-coupled |
+
+An adapter test about _our_ interface is no vendor freeze: the request we send, how a vendor response
+maps to our domain type, which vendor errors we classify how. Most suspects in a mature suite are
+duplicate guards; a lane names the surviving test, file:line, for each one.
+
+Each lane returns two lists:
+
+- **Suspects**: test name, file:line, the shape it matches, the behavior its name claims, and the
+  surviving test for a duplicate.
 - **Clean**: every other test file in the lane.
 
 Done when every test file in scope sits in exactly one list.
@@ -50,6 +73,10 @@ For each suspect:
 | The suspect goes red with others | Duplicate guard: keep the one at the strongest seam; **merge** or **delete** the rest |
 | Only the suspect goes red | Sole guard: **keep**, or **move** it to the seam when its shape is on the hunt list |
 
+A compiler-owned suspect takes a type mutation: break the type it pins, swap two branded arguments
+at a production caller, and run the package's `typecheck`. A red typecheck is the guard, and the
+suspect is a **delete**.
+
 Then fill the suspect's **evidence card**:
 
 - test name and file:line;
@@ -61,7 +88,16 @@ Then fill the suspect's **evidence card**:
 - what else the verdict deletes: a test-only export, a helper, a dead production path.
 
 Done when every suspect has a complete card and `git status` in the worktree is clean. A card with an
-empty field becomes **keep, unproven**.
+empty field becomes **keep, unproven**, and the question it leaves open goes in the handoff, not in
+a code comment.
+
+Hold the verdicts to the bar while you fill cards:
+
+- A deleted test's behavior with no other guard gets a replacement at the seam, one that asserts the
+  contract. An existence test in its place is the same cull candidate again.
+- A drop in coverage is no reason to keep a test. The rebuild bar is.
+- A test that asserts a call on a double of the code under test guards the double; its card names
+  the production outcome it should assert instead.
 
 ## Phase 3 — Cut and publish tickets
 
@@ -87,4 +123,7 @@ Report:
 - every keep card that matched a hunt-list shape, with the line that keeps it, so the next audit skips
   these false positives;
 - the clean list, so the next audit starts past it;
-- the test-count delta the tickets cause.
+- production code that only tests read, such as a result field no production caller branches on, as
+  a cleanup lead outside the tickets;
+- the test-count delta the tickets cause;
+- one sentence on what an agent could rebuild from the suite the tickets leave.

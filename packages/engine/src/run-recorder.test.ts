@@ -252,18 +252,6 @@ describe("RunRecorder", () => {
       }),
     );
 
-    it.effect("replays a settled run as the very activities its live watchers saw", () =>
-      Effect.gen(function* () {
-        const record = run("run-replay", { status: "succeeded", endedAtMillis: 2000 });
-        const { activities: live } = yield* recordAll(record, [runStarted, text("done"), finished]);
-
-        const recorder = yield* RunRecorder;
-        const replayed = yield* recorder.replay(record).pipe(Stream.runCollect);
-
-        assert.deepStrictEqual(replayed, live);
-      }),
-    );
-
     it.effect("replays more than 256 events in multiple chunks", () =>
       Effect.gen(function* () {
         const record = run("run-replay-pages");

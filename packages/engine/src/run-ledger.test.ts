@@ -1,10 +1,9 @@
-import type { BranchName, WorkItemId, WorkspaceId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 
-import { RunLedger, type RunLedgerService } from "./run-ledger";
+import { RunLedger } from "./run-ledger";
 import {
   laterSession,
   layerMemory,
@@ -19,28 +18,6 @@ import {
   workspace,
 } from "./run-ledger-fixtures";
 import { LogProbe } from "./testing/log-probe";
-
-type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
-type Expect<T extends true> = T;
-
-type _CrashRunningArgs = Expect<
-  Equal<Parameters<RunLedgerService["crashRunning"]>, [WorkspaceId, WorkItemId, number]>
->;
-type _CloseRunningArgs = Expect<
-  Equal<Parameters<RunLedgerService["closeRunning"]>, [WorkspaceId, WorkItemId, number]>
->;
-type _LatestRunForItemArgs = Expect<
-  Equal<Parameters<RunLedgerService["latestRunForItem"]>, [WorkspaceId, WorkItemId]>
->;
-type _LatestRunByBranchArgs = Expect<
-  Equal<Parameters<RunLedgerService["latestRunByBranch"]>, [WorkspaceId, BranchName]>
->;
-type _SessionForBranchArgs = Expect<
-  Equal<Parameters<RunLedgerService["sessionForBranch"]>, [WorkspaceId, BranchName]>
->;
-type _ResolveWatchTargetArgs = Expect<
-  Equal<Parameters<RunLedgerService["resolveWatchTarget"]>, [WorkItemId]>
->;
 
 describe("accepted Run Plan", () => {
   it.layer(layerMemory)((it) => {

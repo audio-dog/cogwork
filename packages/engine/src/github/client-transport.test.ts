@@ -59,15 +59,23 @@ describe("GitHub client", () => {
     }).pipe(withFetchClient(stalledReadFetch)),
   );
 
-  it.effect("retries a transient label removal", () =>
-    transientWrite(503, (client) => client.removeLabel(repo, 287, "cogwork:claimed")),
-  );
+  it.effect.each([
+    {
+      name: "a transient label removal",
+      status: 503,
+      write: (client: GitHubClientService) => client.removeLabel(repo, 287, "cogwork:claimed"),
+    },
+    {
+      name: "an idempotent write rejected with a transient HTTP status",
+      status: 408,
+      write: (client: GitHubClientService) => client.editComment(repo, 287, "claim"),
+    },
+  ])("retries $name", ({ status, write }) => transientWrite(status, write));
 
-  it.effect("retries an idempotent write rejected with a transient HTTP status", () =>
-    transientWrite(408, (client) => client.editComment(repo, 287, "claim")),
-  );
-
-  it.effect("does not retry a rejected write", () => rejectedWrite(401, "auth"));
+  it.effect.each([
+    { name: "a rejected write", status: 401, reason: "auth" },
+    { name: "a permanent write failure", status: 422, reason: "unavailable" },
+  ] as const)("does not retry $name", ({ status, reason }) => rejectedWrite(status, reason));
 
   const refusedWriteFetch = vi.fn<typeof globalThis.fetch>(() =>
     Promise.resolve(jsonResponse({ message: "Resource not accessible by integration" }, 403)),
@@ -157,6 +165,4 @@ describe("GitHub client", () => {
       assert.strictEqual(unreadableForbiddenFetch.mock.calls.length, 1);
     }).pipe(withFetchClient(unreadableForbiddenFetch)),
   );
-
-  it.effect("does not retry a permanent write failure", () => rejectedWrite(422, "unavailable"));
 });

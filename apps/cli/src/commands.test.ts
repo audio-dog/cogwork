@@ -24,13 +24,11 @@ import * as Stream from "effect/Stream";
 import { TestClock } from "effect/testing";
 
 import { daemonOrStore } from "./commands";
-import { contributionSettingsCommand, makeContributionSettingUpdate } from "./contribution-settings-commands";
-import { limitsCommand } from "./limits-commands";
+import { makeContributionSettingUpdate } from "./contribution-settings-commands";
 import {
   formatOperationSettingRefusal,
   formatOperationSettings,
   makeOperationSettingUpdate,
-  operationSettingsCommand,
 } from "./operation-settings-commands";
 import { formatRunEvents } from "./run-commands";
 import { formatDaemonLimits } from "./status";
@@ -172,7 +170,6 @@ describe("limits", () => {
       }),
       "global-concurrency: 8\nper-workspace-concurrency: 3\ndaily-budget: 20",
     );
-    assert.isDefined(limitsCommand);
   });
 });
 
@@ -238,7 +235,6 @@ describe("operation settings", () => {
       ),
       "harness: unset\nmodel: operation-model\nmodel-options: unset",
     );
-    assert.isDefined(operationSettingsCommand);
   });
 
   it("renders an empty model options override", () => {
@@ -367,7 +363,6 @@ describe("contribution settings", () => {
           },
         }),
       );
-      assert.isDefined(contributionSettingsCommand);
     }),
   );
 
@@ -426,19 +421,13 @@ describe("daemon fallback", () => {
     }),
   );
 
-  it.effect("reads the store when the daemon transport is unavailable", () =>
+  it.effect.each([
+    { case: "the daemon transport is unavailable", transportError: unavailableDaemon },
+    { case: "the socket layer cannot open", transportError: unavailableSocket },
+  ])("reads the store when $case", ({ transportError }) =>
     Effect.gen(function* () {
       assert.strictEqual(
-        yield* daemonOrStore(Effect.fail(unavailableDaemon), Effect.succeed("stored")),
-        "stored",
-      );
-    }),
-  );
-
-  it.effect("reads the store when the socket layer cannot open", () =>
-    Effect.gen(function* () {
-      assert.strictEqual(
-        yield* daemonOrStore(Effect.fail(unavailableSocket), Effect.succeed("stored")),
+        yield* daemonOrStore(Effect.fail(transportError), Effect.succeed("stored")),
         "stored",
       );
     }),

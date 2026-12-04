@@ -64,18 +64,6 @@ describe("ConnectionVerifier", () => {
     }).pipe(Effect.provide(respondingWith(200, '{"login":"octocat"}'))),
   );
 
-  // The bug this covers: GITHUB_TOKEN=Hello resolves to a non-empty string, so every local check
-  // passed and the card went green. Only GitHub can answer this, and it answers 401.
-  it.effect("reports a rejected token as an auth failure", () =>
-    Effect.gen(function* () {
-      const verifier = yield* ConnectionVerifier;
-      const error = yield* Effect.flip(verifier.verify("github", apiKey("Hello")));
-
-      assert.strictEqual(error.reason, "auth");
-      assert.include(error.message, "401");
-    }).pipe(Effect.provide(respondingWith(401))),
-  );
-
   // A dead network must not read as a bad credential: telling someone to re-issue a working token
   // because their wifi dropped is worse than not checking at all.
   it.effect("separates an unreachable GitHub from a rejected token", () =>
@@ -128,13 +116,24 @@ describe("ConnectionVerifier", () => {
     }).pipe(Effect.provide(respondingWith(200))),
   );
 
-  it.effect.each(mcpLoginServers)("reports a credential $label refuses as an auth failure", (server) =>
+  it.effect.each([
+    // The bug this covers: GITHUB_TOKEN=Hello resolves to a non-empty string, so every local check
+    // passed and the card went green. Only GitHub can answer this, and it answers 401.
+    { system: "github", label: "GitHub", token: "Hello", message: "GitHub authentication failed (401)" },
+    ...mcpLoginServers.map(({ system, label }) => ({
+      system,
+      label,
+      token: "mcp-revoked",
+      message: `${label} returned 401`,
+    })),
+    { system: "granola", label: "Granola", token: "grn_revoked", message: "Granola returned 401" },
+  ] as const)("reports a credential $label refuses as an auth failure", ({ system, token, message }) =>
     Effect.gen(function* () {
       const verifier = yield* ConnectionVerifier;
-      const error = yield* Effect.flip(verifier.verify(server.system, apiKey("mcp-revoked")));
+      const error = yield* Effect.flip(verifier.verify(system, apiKey(token)));
 
       assert.strictEqual(error.reason, "auth");
-      assert.strictEqual(error.message, `${server.label} returned 401`);
+      assert.strictEqual(error.message, message);
     }).pipe(Effect.provide(respondingWith(401))),
   );
 
@@ -148,15 +147,5 @@ describe("ConnectionVerifier", () => {
     }).pipe(
       Effect.provide(respondingWith(200, '{"jsonrpc":"2.0","id":1,"error":{"code":-32000,"message":"bad"}}')),
     ),
-  );
-
-  it.effect("reports a revoked Granola credential as an auth failure", () =>
-    Effect.gen(function* () {
-      const verifier = yield* ConnectionVerifier;
-      const error = yield* Effect.flip(verifier.verify("granola", apiKey("grn_revoked")));
-
-      assert.strictEqual(error.reason, "auth");
-      assert.include(error.message, "401");
-    }).pipe(Effect.provide(respondingWith(401))),
   );
 });

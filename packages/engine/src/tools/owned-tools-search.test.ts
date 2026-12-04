@@ -93,17 +93,6 @@ const stalledSearchSandbox = Effect.fn("owned-tools.test.stalledSearchSandbox")(
 const ripgrepMatchRecord = (path: string) => `${path}\u00001:target`;
 
 describe("owned search tools", { timeout: 30_000 }, () => {
-  it.effect("globs files across the worktree", () =>
-    Effect.gen(function* () {
-      const sandbox = yield* openSandbox();
-      yield* writeFile(sandbox, { path: "a.ts", content: "" });
-      yield* writeFile(sandbox, { path: "sub/c.ts", content: "" });
-      yield* writeFile(sandbox, { path: "readme.md", content: "" });
-      const globbed = yield* runGlob(sandbox, { pattern: "**/*.ts" });
-      assert.deepStrictEqual([...globbed.matches].sort(), ["a.ts", "sub/c.ts"]);
-    }),
-  );
-
   it.effect("treats no glob matches as success", () =>
     Effect.gen(function* () {
       const sandbox = yield* openSandbox();
@@ -433,17 +422,6 @@ describe("owned search tools", { timeout: 30_000 }, () => {
       assert.strictEqual(launchError.reason, "exec-failed");
       assert.strictEqual(parseError.reason, "exec-failed");
       assert.strictEqual(sizeError.reason, "exec-failed");
-    }),
-  );
-
-  it.effect("greps file contents with line numbers", () =>
-    Effect.gen(function* () {
-      const sandbox = yield* openSandbox();
-      yield* writeFile(sandbox, { path: "code.ts", content: "const a = 1;\nconst target = 2;\n" });
-      const grepped = yield* runGrep(sandbox, { pattern: "target", include: "**/*.ts" });
-      assert.strictEqual(grepped.matches.length, 1);
-      assert.strictEqual(grepped.matches[0]?.path, "code.ts");
-      assert.strictEqual(grepped.matches[0]?.line, 2);
     }),
   );
 });

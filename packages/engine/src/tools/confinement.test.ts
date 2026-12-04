@@ -20,17 +20,13 @@ describe("confine", () => {
     }),
   );
 
-  it.effect("rejects a path that climbs past the worktree root", () =>
+  it.effect.each([
+    { name: "a path that climbs past the worktree root", path: "../secrets.txt" },
+    { name: "a climb hidden inside the path", path: "src/../../etc/passwd" },
+  ])("rejects $name", ({ path }) =>
     Effect.gen(function* () {
-      const error = yield* Effect.flip(confine("../secrets.txt"));
+      const error = yield* Effect.flip(confine(path));
       assert.strictEqual(error._tag, "ToolError");
-      assert.strictEqual(error.reason, "out-of-bounds");
-    }),
-  );
-
-  it.effect("rejects a climb hidden inside the path", () =>
-    Effect.gen(function* () {
-      const error = yield* Effect.flip(confine("src/../../etc/passwd"));
       assert.strictEqual(error.reason, "out-of-bounds");
     }),
   );

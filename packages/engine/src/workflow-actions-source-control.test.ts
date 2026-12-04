@@ -17,7 +17,6 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import type { RegisteredWorkspace } from "./projector";
 import { emptyService as emptySourceControl, type PullRequestContext } from "./source-control";
 import type { TriggerAdmission } from "./trigger-observation-admission";
@@ -32,8 +31,6 @@ const currentPullRequestActions = [
   "request-review",
 ];
 const namedPullRequestActions = ["comment-on-named-pull-request", "post-review", "draft-review"];
-const sourceControlActions = ["open-pull-request", ...currentPullRequestActions, ...namedPullRequestActions];
-
 const workspace: RegisteredWorkspace = {
   source: "control-store:workspace",
   contributions: [],
@@ -128,12 +125,6 @@ const frozen = {
 };
 
 describe("Source control Action entries", () => {
-  it("publishes each row in the GitHub tracker catalog", () => {
-    const keys = sourceControlActions.map((action) => `github.${action}`);
-    const trackerKeys = issueTrackerWorkflowCatalogContribution("github").entries.map(({ key }) => key);
-    assert.includeMembers(trackerKeys, keys);
-  });
-
   it.effect("freezes a new pull request for the current Issue only", () =>
     Effect.gen(function* () {
       const worktrees = yield* WorktreeManager;

@@ -186,19 +186,6 @@ describe("ModelCatalog httpSource", () => {
     }).pipe(withFetch(fetchStub)),
   );
 
-  it.effect("decodes a 200 api.json into the catalog shape", () =>
-    Effect.gen(function* () {
-      const client = yield* HttpClient.HttpClient;
-      const source = httpSource(client, "https://models.dev/api.json");
-      const catalog = yield* makeService(source);
-      const models = yield* catalog.models(["anthropic"]);
-      assert.deepStrictEqual(
-        models.map((model) => model.id),
-        ["claude-haiku", "claude-opus-4"],
-      );
-    }).pipe(withFetch(() => Promise.resolve(jsonResponse(api)))),
-  );
-
   it.effect("reports a CatalogError on a non-200 response", () =>
     Effect.gen(function* () {
       const client = yield* HttpClient.HttpClient;

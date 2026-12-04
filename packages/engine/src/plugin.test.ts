@@ -116,20 +116,35 @@ layer(NodeServices.layer)((it) => {
     }).pipe(Effect.provide(fixtureLayer())),
   );
 
-  it.effect("keeps a Plugin MCP server active after its setting is cleared", () =>
+  it.effect.each([
+    {
+      name: "its MCP server setting is cleared",
+      update: ContributionSettingUpdate.cases.Clear.make({
+        cell: {
+          contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
+          scope: SettingsProfileScope.make({}),
+        },
+      }),
+      connections: undefined,
+    },
+    {
+      name: "its MCP server is disabled with no Connection",
+      update: ContributionSettingUpdate.cases.Set.make({
+        row: {
+          contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
+          scope: SettingsProfileScope.make({}),
+          enabled: false,
+        },
+      }),
+      connections: unavailableConnectionStoreLayer,
+    },
+  ])("keeps Plugin contributions available for Run Plan admission when $name", ({ update, connections }) =>
     Effect.gen(function* () {
       const plugins = yield* PluginManager;
       yield* plugins.install("linear", localOwnerId);
       const store = yield* ControlStore;
       if (store.health === "unavailable") return assert.fail(store.message);
-      yield* store.updateContributionSetting(
-        ContributionSettingUpdate.cases.Clear.make({
-          cell: {
-            contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
-            scope: SettingsProfileScope.make({}),
-          },
-        }),
-      );
+      yield* store.updateContributionSetting(update);
 
       const contributions = yield* plugins.contributions(workspaceId);
 
@@ -137,7 +152,7 @@ layer(NodeServices.layer)((it) => {
         contributions.map((contribution) => contribution.kind),
         ["mcp-server", "rules"],
       );
-    }).pipe(Effect.provide(fixtureLayer())),
+    }).pipe(Effect.provide(fixtureLayer(connections))),
   );
 
   it.effect("adopts a catalog version when a new Plugin manager loads", () =>
@@ -331,30 +346,6 @@ layer(NodeServices.layer)((it) => {
       const contributions = yield* (yield* PluginManager).contributions(workspaceId);
 
       assert.deepStrictEqual(contributions, []);
-    }).pipe(Effect.provide(fixtureLayer(unavailableConnectionStoreLayer))),
-  );
-
-  it.effect("keeps disconnected Plugin contributions available for Run Plan admission", () =>
-    Effect.gen(function* () {
-      const plugins = yield* PluginManager;
-      yield* plugins.install("linear", localOwnerId);
-      const store = yield* ControlStore;
-      if (store.health === "unavailable") return yield* Effect.die(new Error(store.message));
-      yield* store.updateContributionSetting(
-        ContributionSettingUpdate.cases.Set.make({
-          row: {
-            contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
-            scope: SettingsProfileScope.make({}),
-            enabled: false,
-          },
-        }),
-      );
-      const contributions = yield* plugins.contributions(workspaceId);
-
-      assert.deepStrictEqual(
-        contributions.map((contribution) => contribution.kind),
-        ["mcp-server", "rules"],
-      );
     }).pipe(Effect.provide(fixtureLayer(unavailableConnectionStoreLayer))),
   );
 

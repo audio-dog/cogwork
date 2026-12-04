@@ -7,8 +7,5 @@ export {
   layer as clientLayer,
   repoRefFromRepository,
 } from "./client";
-export {
-  layer as performanceIssueFilerLayer,
-  makeTarget as makePerformanceIssueFilerTarget,
-} from "./performance-issue-filer";
+export { layer as performanceIssueFilerLayer } from "./performance-issue-filer";
 export { layer as providerLayer, makeProvider } from "./provider";
