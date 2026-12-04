@@ -134,6 +134,7 @@ describe("worktree debris removal", () => {
       assert.isTrue(yield* fs.exists(path.join(target, "keep")));
     }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
   );
+
   it.effect("removes debris under a worktree folder whose name starts with two dots", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -171,7 +172,7 @@ describe("worktree debris removal", () => {
 });
 
 describe("worktree setup links", () => {
-  it.effect("links a file under a worktree folder whose name starts with two dots", () =>
+  it.effect("links a file under a folder whose name starts with two dots", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
@@ -211,6 +212,7 @@ describe("worktree setup links", () => {
 
       const error = yield* Effect.flip(worktreeFs.linkFile(path.join(root, "source.env"), linkPath));
 
+      assert.strictEqual(error._tag, "WorktreeFsError");
       assert.strictEqual(error.operation, `link ${linkPath}`);
       assert.isFalse(error.retryable);
     }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
