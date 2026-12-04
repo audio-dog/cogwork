@@ -12,6 +12,7 @@ import {
 import { assert, describe, it } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Ref from "effect/Ref";
 import * as RpcClient from "effect/rpc/RpcClient";
 import * as Schema from "effect/Schema";
@@ -83,7 +84,7 @@ describe("daemon composition", () => {
       const changes = yield* Stream.toPull(triggerObservation.changes);
       const switched = yield* rpc.SwitchWorkflow({ id: created.id, enabled: true });
       assert.isTrue(switched.workflow.enabled);
-      const [admissions = []] = yield* Stream.fromPull(Effect.succeed(changes)).pipe(
+      const [admissions = []] = yield* Stream.fromPull(Exit.succeed(changes)).pipe(
         Stream.mapEffect(() => triggerObservation.eligible),
         Stream.filter((eligible) => eligible.length === 3),
         Stream.take(1),

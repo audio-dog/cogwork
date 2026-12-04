@@ -1,28 +1,22 @@
-import { Effect, Exit, Layer, Path } from "effect";
-import { expect, it, vi } from "vitest";
+import { assert, it, vi } from "@effect/vitest";
+import { Effect, Layer, Path } from "effect";
 
 import { type MainWindowDeps, showMainWindow } from "./window";
 import { WindowPreferencesStore } from "./window-preferences";
 
-it("does not show or create a window after quit starts", () => {
-  const openWindows = vi.fn<MainWindowDeps["openWindows"]>(() => []);
-  expect(
-    Exit.isSuccess(
-      Effect.runSyncExit(
-        showMainWindow({
-          shouldQuit: () => true,
-          requestQuit: vi.fn<MainWindowDeps["requestQuit"]>(),
-          openWindows,
-        }).pipe(
-          Effect.provide(
-            Layer.merge(
-              Path.layer,
-              Layer.mock(WindowPreferencesStore)({ get: () => ({ closeToHide: false, profiling: false }) }),
-            ),
-          ),
-        ),
-      ),
-    ),
-  ).toBe(true);
-  expect(openWindows).not.toHaveBeenCalled();
-});
+const windowLayer = Layer.merge(
+  Path.layer,
+  Layer.mock(WindowPreferencesStore)({ get: () => ({ closeToHide: false, profiling: false }) }),
+);
+
+it.effect("does not show or create a window after quit starts", () =>
+  Effect.gen(function* () {
+    const openWindows = vi.fn<MainWindowDeps["openWindows"]>(() => []);
+    yield* showMainWindow({
+      shouldQuit: () => true,
+      requestQuit: vi.fn<MainWindowDeps["requestQuit"]>(),
+      openWindows,
+    });
+    assert.isEmpty(openWindows.mock.calls);
+  }).pipe(Effect.provide(windowLayer)),
+);

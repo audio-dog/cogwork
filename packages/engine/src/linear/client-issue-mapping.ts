@@ -147,9 +147,12 @@ export const rawCommentBytes = (comment: RawComment) =>
 export const toObservedIssue = (
   issue: typeof IssueNode.Type,
   openBlockerIds: ReadonlyArray<string>,
-): ObservedRawIssue => ({
-  ...toRawIssue(issue, openBlockerIds),
-  coordinationComments: [...(issue.comments?.nodes ?? []), ...(issue.proposalComments?.nodes ?? [])].map(
-    toRawComment,
-  ),
-});
+): ObservedRawIssue => {
+  const raw = toRawIssue(issue, openBlockerIds);
+  return {
+    ...raw,
+    coordinationComments: [...(issue.comments?.nodes ?? []), ...(issue.proposalComments?.nodes ?? [])].map(
+      toRawComment,
+    ),
+  };
+};

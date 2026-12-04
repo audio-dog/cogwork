@@ -7,7 +7,7 @@ import * as Ref from "effect/Ref";
 
 import { CoordinationError } from "./coordination";
 import { RunLedger } from "./run-ledger";
-import { TriggerObservation } from "./trigger-observation";
+import { TriggerObservation, type TriggerObservationService } from "./trigger-observation";
 import { admission } from "./workflow-run-admissions-fixtures";
 import { requirements, testProgram } from "./workflow-run-fixtures";
 
@@ -27,13 +27,20 @@ class WaitingReason extends Context.Service<WaitingReason, Ref.Ref<string | null
   static readonly layer = Layer.effect(WaitingReason, Ref.make<string | null>(null));
 }
 
-const observationLayer = Layer.effect(
-  TriggerObservation,
-  Effect.map(WaitingReason, (reason) => ({
-    ...TriggerObservation.defaultValue(),
+const waitingObservation = (reason: Ref.Ref<string | null>): TriggerObservationService => {
+  const unavailable = TriggerObservation.defaultValue();
+  return {
+    ...unavailable,
     recordRejection: (_admission, recorded) => Ref.set(reason, recorded),
     clearRejection: () => Ref.set(reason, null),
-  })),
+  };
+};
+
+const observationLayer = Layer.effect(TriggerObservation, Effect.map(WaitingReason, waitingObservation));
+
+const testLayer = observationLayer.pipe(
+  Layer.provideMerge(WaitingReason.layer),
+  Layer.provideMerge(requirements),
 );
 
 describe("WorkflowRun without a Claim", () => {
@@ -80,11 +87,6 @@ describe("WorkflowRun without a Claim", () => {
             claimed: { outcome: "completed", reason: null, runs: 1, attempts: 1, failuresWithoutClaim: 1 },
           },
         );
-      }).pipe(
-        Effect.provide(
-          observationLayer.pipe(Layer.provideMerge(WaitingReason.layer), Layer.provideMerge(requirements)),
-        ),
-        Effect.scoped,
-      ),
+      }).pipe(Effect.provide(testLayer), Effect.scoped),
   );
 });

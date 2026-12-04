@@ -1,5 +1,6 @@
 import { RunPlanWorkContextComment, RunPlanWorkContextProse } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 
 import {
   type SlackClientService,
@@ -15,7 +16,7 @@ const isContextLookupFailure = (failure: SourceFailure) =>
   failure.reason === "unavailable" || failure.reason === "decode";
 
 const withContextFallback = <A>(lookup: Effect.Effect<A, SourceFailure>, fallback: A) =>
-  lookup.pipe(Effect.catchIf(isContextLookupFailure, () => Effect.succeed(fallback)));
+  lookup.pipe(Effect.catchIf(isContextLookupFailure, () => Exit.succeed(fallback)));
 
 export const mentionedUserIds = (text: string) =>
   [...text.matchAll(/<@([^>|]+)(?:\|[^>]+)?>/g)].flatMap((match) => (match[1] ? [match[1]] : []));

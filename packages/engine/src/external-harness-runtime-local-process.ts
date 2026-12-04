@@ -11,14 +11,14 @@ interface EnvironmentRule {
   readonly assigned?: Readonly<Record<string, string>>;
 }
 
+const keptEnvironmentName = (deniedNames: ReadonlySet<string>) => (name: string) => {
+  const normalized = environmentName(name);
+  return deniedNames.has(normalized) ? [] : [normalized];
+};
+
 const inheritedEnvironmentNames = ({ inherited, allowed = [], denied = [] }: EnvironmentRule) => {
   const deniedNames = new Set(denied.map(environmentName));
-  return new Set(
-    [...inherited, ...allowed].flatMap((name) => {
-      const normalized = environmentName(name);
-      return deniedNames.has(normalized) ? [] : [normalized];
-    }),
-  );
+  return new Set([...inherited, ...allowed].flatMap(keptEnvironmentName(deniedNames)));
 };
 
 export const environmentVariablesToRemove = (
@@ -83,12 +83,12 @@ export const localProcessSandboxProvider = (directory: string, rule: Environment
     passEnv: [...inheritedEnvironmentNames(rule)],
     scrubEnv,
   });
-  const register = (sandbox: SandboxHandle) =>
-    sandbox.env.set(assigned).then(() => {
-      const current = sandboxWithCurrentEnvironment(sandbox, refreshEnvironment);
-      handles.set(current.id, current);
-      return current;
-    });
+  const tracked = (sandbox: SandboxHandle) => {
+    const current = sandboxWithCurrentEnvironment(sandbox, refreshEnvironment);
+    handles.set(current.id, current);
+    return current;
+  };
+  const register = (sandbox: SandboxHandle) => sandbox.env.set(assigned).then(() => tracked(sandbox));
   return {
     name: provider.name,
     capabilities: () => provider.capabilities(),
@@ -109,18 +109,26 @@ export const localProcessSandboxProvider = (directory: string, rule: Environment
   } satisfies SandboxProvider;
 };
 
+const destroySandbox = (sandbox: SandboxHandle) =>
+  Effect.tryPromise({ try: () => sandbox.destroy(), catch: () => null }).pipe(Effect.ignore);
+
+const createSandbox = <Error>(
+  directory: string,
+  inheritedEnvironment: ReadonlyArray<string>,
+  onCreateError: (cause: unknown) => Error,
+) =>
+  Effect.tryPromise({
+    try: () => localProcessSandboxProvider(directory, { inherited: inheritedEnvironment }).create({}),
+    catch: onCreateError,
+  });
+
 export const withLocalProcessSandbox = <Value, Error, Requirements>(
   directory: string,
   inheritedEnvironment: ReadonlyArray<string>,
   onCreateError: (cause: unknown) => Error,
   use: (sandbox: SandboxHandle) => Effect.Effect<Value, Error, Requirements>,
 ) =>
-  Effect.scoped(
-    Effect.acquireRelease(
-      Effect.tryPromise({
-        try: () => localProcessSandboxProvider(directory, { inherited: inheritedEnvironment }).create({}),
-        catch: onCreateError,
-      }),
-      (sandbox) => Effect.tryPromise({ try: () => sandbox.destroy(), catch: () => null }).pipe(Effect.ignore),
-    ).pipe(Effect.flatMap(use)),
+  Effect.acquireRelease(createSandbox(directory, inheritedEnvironment, onCreateError), destroySandbox).pipe(
+    Effect.flatMap(use),
+    Effect.scoped,
   );

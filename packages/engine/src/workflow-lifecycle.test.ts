@@ -39,6 +39,42 @@ if (!trigger) throw new Error("missing test Trigger");
 const operation = document.operations[0];
 if (!operation) throw new Error("missing test Operation");
 
+interface DisconnectedPublish {
+  readonly storePath: string;
+  readonly started: Deferred.Deferred<void>;
+  readonly release: Deferred.Deferred<void>;
+  readonly published: Ref.Ref<number>;
+}
+
+const heldPublish = ({ started, release, published }: DisconnectedPublish) =>
+  Deferred.succeed(started, undefined).pipe(
+    Effect.andThen(Deferred.await(release)),
+    Effect.andThen(Ref.update(published, (count) => count + 1)),
+    Effect.as(true),
+  );
+
+const heldPublishBusLayer = (input: DisconnectedPublish) =>
+  Layer.effect(
+    DaemonEventBus.DaemonEventBus,
+    Effect.map(DaemonEventBus.make, (bus) => ({
+      ...bus,
+      publish: () => heldPublish(input),
+    })),
+  );
+
+const publishesAfterDisconnect = (input: DisconnectedPublish) =>
+  Effect.gen(function* () {
+    const workflows = yield* Workflows;
+    const creating = yield* Effect.forkChild(workflows.create({ document }));
+    yield* Deferred.await(input.started);
+    const interrupting = yield* Effect.forkChild(Fiber.interrupt(creating));
+    yield* Effect.yieldNow;
+    yield* Deferred.succeed(input.release, undefined);
+    yield* Fiber.join(interrupting);
+
+    assert.strictEqual(yield* Ref.get(input.published), 1);
+  }).pipe(Effect.provide(testLayer(input.storePath, heldPublishBusLayer(input))));
+
 layer(NodeServices.layer)((it) => {
   it.effect("keeps an incomplete working copy and refuses to publish it", () =>
     Effect.gen(function* () {
@@ -191,33 +227,7 @@ layer(NodeServices.layer)((it) => {
         published: Ref.make(0),
       },
       { concurrency: 1 },
-    ).pipe(
-      Effect.flatMap(({ storePath, started, release, published }) => {
-        const busLayer = Layer.effect(
-          DaemonEventBus.DaemonEventBus,
-          Effect.map(DaemonEventBus.make, (bus) => ({
-            ...bus,
-            publish: () =>
-              Deferred.succeed(started, undefined).pipe(
-                Effect.andThen(Deferred.await(release)),
-                Effect.andThen(Ref.update(published, (count) => count + 1)),
-                Effect.as(true),
-              ),
-          })),
-        );
-        return Effect.gen(function* () {
-          const workflows = yield* Workflows;
-          const creating = yield* Effect.forkChild(workflows.create({ document }));
-          yield* Deferred.await(started);
-          const interrupting = yield* Effect.forkChild(Fiber.interrupt(creating));
-          yield* Effect.yieldNow;
-          yield* Deferred.succeed(release, undefined);
-          yield* Fiber.join(interrupting);
-
-          assert.strictEqual(yield* Ref.get(published), 1);
-        }).pipe(Effect.provide(testLayer(storePath, busLayer)));
-      }),
-    ),
+    ).pipe(Effect.flatMap(publishesAfterDisconnect)),
   );
 
   it.effect("refuses stale publish and switch-on before publish", () =>

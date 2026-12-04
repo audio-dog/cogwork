@@ -3,6 +3,7 @@ import { assert, layer } from "@effect/vitest";
 import { evaluateCommand } from "@tanstack/ai-sandbox";
 import * as Effect from "effect/Effect";
 
+import { stackedCommandRules } from "./stacked-command-rules";
 import { temporaryStore, withWorkflows } from "./workflow-fixtures";
 
 layer(NodeServices.layer)((it) => {
@@ -27,28 +28,7 @@ layer(NodeServices.layer)((it) => {
         },
         connections: ["github"],
       } as const;
-      const stacked = {
-        commands: {
-          allow: [],
-          deny: [
-            ...coding.commands.deny,
-            "*git push*",
-            "*gh stack*",
-            "*gh api*/merge*",
-            "*gh api*mergePullRequest*",
-            "*gh api*AutoMerge*",
-            "*gh api*enqueuePullRequest*",
-            "*gh api*APPROVE*",
-            "*gh api*state=closed*",
-            "*gh api*closePullRequest*",
-            "*gh api*CLOSED*",
-            "*gh api*DELETE*",
-            "*gh api*deleteRef*",
-            "*gh api*unstack*",
-          ],
-        },
-        connections: ["github"],
-      } as const;
+      const stacked = { commands: stackedCommandRules, connections: ["github"] } as const;
 
       assert.deepStrictEqual(
         Object.fromEntries(
@@ -148,10 +128,31 @@ layer(NodeServices.layer)((it) => {
         ],
         ["gh api -X POST repos/audio-dog/cogwork/stacks/3/unstack", "deny"],
         ["gh stack unstack", "deny"],
+        ["gh api -X PATCH repos/audio-dog/cogwork/git/refs/heads/1452-stacked -F force=true", "deny"],
+        [
+          "gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked -X PATCH -F sha=abc -F force=true",
+          "deny",
+        ],
+        ["gh api --method PATCH repos/audio-dog/cogwork/git/refs/heads/1452-stacked", "deny"],
+        ["gh api -X PATCH -F force=true repos/audio-dog/cogwork/git/refs/heads/1452-stacked", "deny"],
+        ["gh api repos/audio-dog/cogwork/git/refs -f ref=refs/heads/1452-stacked -f sha=abc", "deny"],
+        ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked --input body.json", "deny"],
+        ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked --field sha=abc", "deny"],
+        ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked --raw-field sha=abc", "deny"],
+        [
+          'gh api graphql -f query=\'mutation{updateRef(input:{refId:"x",oid:"y",force:true}){clientMutationId}}\'',
+          "deny",
+        ],
+        [
+          'gh api graphql -f query=\'mutation{createRef(input:{repositoryId:"x",name:"refs/heads/b",oid:"y"}){clientMutationId}}\'',
+          "deny",
+        ],
+        ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked", "allow"],
+        ["gh api repos/audio-dog/cogwork/git/refs/heads/my-feature-fix --jq .object.sha", "allow"],
       ] as const;
       assert.deepStrictEqual(
         stackedDecisions.map(([command]) =>
-          evaluateCommand(command, { commands: { deny: [...stacked.commands.deny] }, default: "allow" }),
+          evaluateCommand(command, { commands: { deny: [...stackedCommandRules.deny] }, default: "allow" }),
         ),
         stackedDecisions.map(([, decision]) => decision),
       );

@@ -80,6 +80,12 @@ const ensureRequiredPlugin = Effect.fn("Daemon.ensureRequiredPlugin")(function* 
   yield* publishPluginMutation(plugins.install(plugin.pluginId, principalId));
 });
 
+const rollbackConnection = (connections: ConnectionStoreService, connectionId: ConnectionId) =>
+  connections.remove(connectionId).pipe(
+    Effect.ignore,
+    Effect.andThen(() => Effect.ignore(publishConnectionMutation([]))),
+  );
+
 export const establishConnection = Effect.fn("Daemon.EstablishConnection")(function* (payload: {
   readonly establishment: ConnectionEstablishment;
 }) {
@@ -95,27 +101,20 @@ export const establishConnection = Effect.fn("Daemon.EstablishConnection")(funct
     );
   }
   return yield* Effect.uninterruptibleMask((restore) =>
-    restore(
-      connections.establish(establishment).pipe(mapConnectionFailure("establish Connection", null)),
-    ).pipe(
-      Effect.flatMap((connection) =>
-        restore(ensureRequiredPlugin(establishment.system, principal.id)).pipe(
-          Effect.onError(() =>
-            connections
-              .remove(connection.id)
-              .pipe(Effect.ignore, Effect.andThen(publishConnectionMutation([]).pipe(Effect.ignore))),
-          ),
-          Effect.andThen(
-            Effect.logInfo("Connection established", {
-              connectionId: connection.id,
-              system: connection.system,
-              account: connection.account,
-            }),
-          ),
-          Effect.andThen(publishConnectionMutation([])),
-        ),
-      ),
-    ),
+    Effect.gen(function* () {
+      const connection = yield* restore(
+        connections.establish(establishment).pipe(mapConnectionFailure("establish Connection", null)),
+      );
+      yield* restore(ensureRequiredPlugin(establishment.system, principal.id)).pipe(
+        Effect.onError(() => rollbackConnection(connections, connection.id)),
+      );
+      yield* Effect.logInfo("Connection established", {
+        connectionId: connection.id,
+        system: connection.system,
+        account: connection.account,
+      });
+      return yield* publishConnectionMutation([]);
+    }),
   );
 });
 
@@ -295,28 +294,23 @@ export const loginMagicPatterns = Effect.fn("Daemon.LoginMagicPatterns")(() =>
   magicPatternsLoginGate.withPermit(loginMagicPatternsUnlocked()),
 );
 
-const boundWorkspaceId = (workspace: RegistryState["workspaces"][number], connectionId: ConnectionId) => {
-  if (workspace.config.issueTracker.connectionId === connectionId) return workspace.config.id;
-  if (workspace.config.sourceControl?.connectionId === connectionId) return workspace.config.id;
-  return null;
-};
+const boundWorkspaceIdsOf = (workspace: RegistryState["workspaces"][number], connectionId: ConnectionId) =>
+  workspace.config.issueTracker.connectionId === connectionId ||
+  workspace.config.sourceControl?.connectionId === connectionId
+    ? [workspace.config.id]
+    : [];
 
-const boundFailureId = (failure: RegistryState["failures"][number], connectionId: ConnectionId) => {
-  if (failure.id === undefined) return null;
-  if (failure.issueTracker?.connectionId === connectionId) return failure.id;
-  return failure.sourceControl?.connectionId === connectionId ? failure.id : null;
-};
+const boundFailureIdsOf = (failure: RegistryState["failures"][number], connectionId: ConnectionId) =>
+  failure.id !== undefined &&
+  (failure.issueTracker?.connectionId === connectionId ||
+    failure.sourceControl?.connectionId === connectionId)
+    ? [failure.id]
+    : [];
 
 const boundWorkspaceIds = (registry: RegistryState, connectionId: ConnectionId) => [
   ...new Set([
-    ...registry.workspaces.flatMap((workspace) => {
-      const id = boundWorkspaceId(workspace, connectionId);
-      return id ? [id] : [];
-    }),
-    ...registry.failures.flatMap((failure) => {
-      const id = boundFailureId(failure, connectionId);
-      return id ? [id] : [];
-    }),
+    ...registry.workspaces.flatMap((workspace) => boundWorkspaceIdsOf(workspace, connectionId)),
+    ...registry.failures.flatMap((failure) => boundFailureIdsOf(failure, connectionId)),
   ]),
 ];
 

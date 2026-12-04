@@ -13,6 +13,7 @@ import { layerMemory as runLedgerLayer } from "./run-ledger-fixtures";
 import { make as makeScheduler } from "./scheduler";
 import { trackerTriggerEntries } from "./tracker-trigger-source";
 import { TriggerObservation } from "./trigger-observation";
+import type { TriggerAdmission } from "./trigger-observation-admission";
 import {
   conditionStateOf,
   issueHasLabelKey,
@@ -26,6 +27,14 @@ import { WorkflowRun } from "./workflow-run";
 
 const openItems = 10_000;
 const startTarget = Duration.seconds(5);
+
+const recordStart =
+  (starts: Queue.Queue<string>) =>
+  (admission: TriggerAdmission, runStarted: Effect.Effect<void> = Effect.void) =>
+    Queue.offer(starts, keyOf(admission.event.key)).pipe(
+      Effect.andThen(runStarted),
+      Effect.as("completed" as const),
+    );
 
 const issueEvent = (index: number) => labelledIssueEvent(WorkItemId.make(`#${index}`), 1_000 + index);
 
@@ -54,6 +63,7 @@ describe("Trigger observation latency", () => {
         yield* Fiber.join(allWaiting);
 
         const starts = yield* Queue.unbounded<string>();
+        const unavailableRun = WorkflowRun.defaultValue();
         const scheduler = yield* makeScheduler({
           globalLimit: 1,
           perWorkspaceLimit: 1,
@@ -64,15 +74,7 @@ describe("Trigger observation latency", () => {
             WorkspaceRegistry,
             readOnlyRegistry({ workspaces: [selectedWorkspace], failures: [] }),
           ),
-          Effect.provideService(WorkflowRun, {
-            ...WorkflowRun.defaultValue(),
-            execute: (admission, runStarted = Effect.void) =>
-              Queue.offer(starts, keyOf(admission.event.key)).pipe(
-                Effect.andThen(runStarted),
-                Effect.as("completed" as const),
-              ),
-          }),
-          Effect.provide(runLedgerLayer),
+          Effect.provideService(WorkflowRun, { ...unavailableRun, execute: recordStart(starts) }),
         );
         const dispatched = yield* Queue.unbounded<void>();
         yield* scheduler.dispatchOnChange(Queue.offer(dispatched, undefined)).pipe(Effect.forkScoped);
@@ -86,7 +88,7 @@ describe("Trigger observation latency", () => {
           yield* Queue.take(starts).pipe(Effect.timeoutOption("10 seconds"), TestClock.withLive),
           Option.some(keyOf(unblocked.key)),
         );
-      }).pipe(Effect.scoped),
+      }).pipe(Effect.scoped, Effect.provide(runLedgerLayer)),
     { timeout: 60_000 },
   );
 });

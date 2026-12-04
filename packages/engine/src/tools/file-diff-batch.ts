@@ -43,27 +43,29 @@ const rawPatchSeparator = "\0\0";
 
 const batchDiffPaths = (raw: string) => raw.split("\0").filter((_field, index) => index % 2 === 1);
 
+const continueBatchDiffHeader =
+  (chunks: AsyncIterator<string>, buffered: string) =>
+  (next: IteratorResult<string>): Effect.Effect<BatchDiffHeader, ToolError> => {
+    if (next.done && buffered === "") return Effect.succeed({ paths: [], patch: "" });
+    if (next.done) {
+      return Effect.fail(toolError("exec-failed", "git diff returned an incomplete raw header"));
+    }
+    const output = `${buffered}${next.value}`;
+    const separator = output.indexOf(rawPatchSeparator);
+    if (separator !== -1) {
+      return Effect.succeed({
+        paths: batchDiffPaths(output.slice(0, separator)),
+        patch: output.slice(separator + rawPatchSeparator.length),
+      });
+    }
+    return readBatchDiffHeader(chunks, output);
+  };
+
 const readBatchDiffHeader = (
   chunks: AsyncIterator<string>,
   buffered = "",
 ): Effect.Effect<BatchDiffHeader, ToolError> =>
-  nextChunk(chunks).pipe(
-    Effect.flatMap((next) => {
-      if (next.done && buffered === "") return Effect.succeed({ paths: [], patch: "" });
-      if (next.done) {
-        return Effect.fail(toolError("exec-failed", "git diff returned an incomplete raw header"));
-      }
-      const output = `${buffered}${next.value}`;
-      const separator = output.indexOf(rawPatchSeparator);
-      if (separator !== -1) {
-        return Effect.succeed({
-          paths: batchDiffPaths(output.slice(0, separator)),
-          patch: output.slice(separator + rawPatchSeparator.length),
-        });
-      }
-      return readBatchDiffHeader(chunks, output);
-    }),
-  );
+  nextChunk(chunks).pipe(Effect.flatMap(continueBatchDiffHeader(chunks, buffered)));
 
 interface BatchPatchState {
   readonly currentPath: string | undefined;
@@ -102,29 +104,25 @@ const couldStartPatchBoundary = (value: string) => {
   return partialAnsiPrefix.test(withoutAnsi) || diffHeader.startsWith(withoutAnsi);
 };
 
-const findPatchBoundary = (value: string) => {
-  const match = patchBoundary.exec(value);
-  if (match === null) return null;
-  return {
+const findPatchBoundary = (value: string) =>
+  Option.map(Option.fromNullOr(patchBoundary.exec(value)), (match) => ({
     start: match.index + (match[0].startsWith("\n") ? 1 : 0),
     end: match.index + match[0].length,
-  };
-};
+  }));
 
-const nextPatchStart = (state: BatchPatchState, output: string) => {
-  const first = findPatchBoundary(output);
-  if (first === null) return null;
-  if (first.start > 0 || state.current.byteLength > 0) return first.start;
-  const following = findPatchBoundary(output.slice(first.end));
-  return following === null ? null : first.end + following.start;
-};
+const nextPatchStart = (state: BatchPatchState, output: string) =>
+  Option.flatMap(findPatchBoundary(output), (first) =>
+    first.start > 0 || state.current.byteLength > 0
+      ? Option.some(first.start)
+      : Option.map(findPatchBoundary(output.slice(first.end)), (following) => first.end + following.start),
+  );
 
 const consumeBatchPatch = (state: BatchPatchState, value: string): BatchPatchState => {
   const output = `${state.tail}${value}`;
   const boundary = nextPatchStart(state, output);
-  if (boundary !== null) {
-    const completed = completeBatchPatch(state, output.slice(0, boundary));
-    return consumeBatchPatch(completed, output.slice(boundary));
+  if (Option.isSome(boundary)) {
+    const completed = completeBatchPatch(state, output.slice(0, boundary.value));
+    return consumeBatchPatch(completed, output.slice(boundary.value));
   }
   const lastLineStart = output.lastIndexOf("\n") + 1;
   const consumedLength = couldStartPatchBoundary(output.slice(lastLineStart)) ? lastLineStart : output.length;
@@ -219,6 +217,11 @@ const allPathsExternalDiff = "all-paths-external-diff";
 
 export type ExternalDiffScope = typeof allPathsExternalDiff | ReadonlySet<string>;
 
+const configEntry = (entry: string) => {
+  const separator = entry.indexOf("\n");
+  return [entry.slice(0, separator), entry.slice(separator + 1)] satisfies [string, string];
+};
+
 export const externalDiffScope = Effect.fn("Tools.externalDiffScope")(function* (sandbox: WorktreeSandbox) {
   const hasEnvironmentExternalDiff = yield* Config.String("GIT_EXTERNAL_DIFF").pipe(
     Config.option,
@@ -237,10 +240,7 @@ export const externalDiffScope = Effect.fn("Tools.externalDiffScope")(function* 
     config.stdout
       .split("\0")
       .filter((entry) => entry !== "")
-      .map((entry) => {
-        const separator = entry.indexOf("\n");
-        return [entry.slice(0, separator), entry.slice(separator + 1)] satisfies [string, string];
-      }),
+      .map(configEntry),
   );
   if (settings.has("diff.external")) return allPathsExternalDiff;
   return new Set([...settings.keys()].flatMap((key) => /^diff\.(.+)\.command$/.exec(key)?.[1] ?? []));
@@ -261,6 +261,12 @@ const externalDiffConfigured = Effect.fn("Tools.externalDiffConfigured")(functio
   return attributes.stdout.split("\0").some((value, index) => index % 3 === 2 && scope.has(value));
 });
 
+const baseEntryOf = (entry: string) => {
+  const separator = entry.indexOf("\t");
+  const metadata = entry.slice(0, separator).split(" ");
+  return [entry.slice(separator + 1), { directory: metadata[1] === "tree" }] satisfies [string, BaseEntry];
+};
+
 const baseEntries = Effect.fn("Tools.baseEntries")(function* (
   sandbox: WorktreeSandbox,
   baseSha: string,
@@ -273,20 +279,15 @@ const baseEntries = Effect.fn("Tools.baseEntries")(function* (
     result.stdout
       .split("\0")
       .filter((entry) => entry !== "")
-      .map((entry) => {
-        const separator = entry.indexOf("\t");
-        const metadata = entry.slice(0, separator).split(" ");
-        return [entry.slice(separator + 1), { directory: metadata[1] === "tree" }] satisfies [
-          string,
-          BaseEntry,
-        ];
-      }),
+      .map(baseEntryOf),
   );
 });
 
 const emptyDiffFingerprint = "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=";
 
 const emptyDiff = () => ({ diff: "", fingerprint: emptyDiffFingerprint });
+
+const emptyFileDiff = (path: string) => ({ path, diff: "", fingerprint: emptyDiffFingerprint });
 
 const streamAddPatch = (sandbox: WorktreeSandbox, rel: string) =>
   streamDiff(sandbox, `${gitDiffCommand} --no-index -- /dev/null ${quote(rel)}`, rel, new Set([0, 1]));
@@ -300,9 +301,9 @@ const resolveFileDiff = Effect.fn("Tools.resolveFileDiff")(function* (
   knownTracked?: boolean,
 ) {
   if (trackedDiff.diff !== "") return { path, ...trackedDiff };
-  if (event.type === "delete") return { path, ...emptyDiff() };
+  if (event.type === "delete") return emptyFileDiff(path);
   const tracked = knownTracked ?? (yield* trackedAtBase(sandbox, baseSha, path));
-  if (tracked) return { path, ...emptyDiff() };
+  if (tracked) return emptyFileDiff(path);
   return { path, ...(yield* streamAddPatch(sandbox, path)) };
 });
 
@@ -312,15 +313,39 @@ const computeFileDiff = Effect.fn("Tools.computeFileDiff")(function* (
   event: SandboxFileEvent,
 ) {
   const path = relTo(event.path);
-  if (event.type === "delete" && baseSha === "") return { path, ...emptyDiff() };
+  if (event.type === "delete" && baseSha === "") return emptyFileDiff(path);
   if (baseSha === "") return { path, ...(yield* streamAddPatch(sandbox, path)) };
   if (event.type === "delete" && (yield* directoryAtBase(sandbox, baseSha, path))) {
-    return { path, ...emptyDiff() };
+    return emptyFileDiff(path);
   }
   const command = `${gitDiffCommand} ${quote(baseSha)} -- ${quote(path)}`;
   const trackedDiff = yield* streamDiff(sandbox, command, path, new Set([0]));
   return yield* resolveFileDiff(sandbox, baseSha, event, path, trackedDiff);
 });
+
+const batchedFileDiff =
+  (
+    sandbox: WorktreeSandbox,
+    baseSha: string,
+    entries: ReadonlyMap<string, BaseEntry>,
+    trackedDiffs: ReadonlyMap<string, { readonly diff: string; readonly fingerprint: string }>,
+  ) =>
+  ({ event, path }: { readonly event: SandboxFileEvent; readonly path: string }) => {
+    const baseEntry = entries.get(path);
+    if (!baseEntry?.directory) {
+      const trackedDiff = trackedDiffs.get(path);
+      return resolveFileDiff(
+        sandbox,
+        baseSha,
+        event,
+        path,
+        trackedDiff ?? emptyDiff(),
+        baseEntry !== undefined,
+      );
+    }
+    if (event.type === "delete") return Effect.succeed(emptyFileDiff(path));
+    return computeFileDiff(sandbox, baseSha, event);
+  };
 
 export const computeFileDiffBatch = Effect.fn("Tools.computeFileDiffBatch")(function* (
   sandbox: WorktreeSandbox,
@@ -343,24 +368,7 @@ export const computeFileDiffBatch = Effect.fn("Tools.computeFileDiffBatch")(func
   const diffablePaths = paths.filter((path) => !entries.get(path)?.directory);
   const trackedDiffs = yield* streamBatchDiff(sandbox, baseSha, diffablePaths);
   if (Option.isNone(trackedDiffs)) return yield* computeIndividually();
-  return yield* Effect.forEach(
-    files,
-    ({ event, path }) => {
-      const baseEntry = entries.get(path);
-      if (!baseEntry?.directory) {
-        const trackedDiff = trackedDiffs.value.get(path);
-        return resolveFileDiff(
-          sandbox,
-          baseSha,
-          event,
-          path,
-          trackedDiff ?? emptyDiff(),
-          baseEntry !== undefined,
-        );
-      }
-      if (event.type === "delete") return Effect.succeed({ path, ...emptyDiff() });
-      return computeFileDiff(sandbox, baseSha, event);
-    },
-    { concurrency: 1 },
-  );
+  return yield* Effect.forEach(files, batchedFileDiff(sandbox, baseSha, entries, trackedDiffs.value), {
+    concurrency: 1,
+  });
 });

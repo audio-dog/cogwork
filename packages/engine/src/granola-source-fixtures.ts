@@ -10,6 +10,7 @@ import {
 } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
@@ -128,10 +129,10 @@ export const connectionStore = (
   readiness: ConnectionReadiness = ConnectionReadiness.cases.Ready.make({}),
 ): ConnectionStoreService => ({
   overview: Effect.succeed({ connections: [{ system: "granola", connection, readiness }] }),
-  find: () => Effect.succeed(connection),
-  findSystem: () => Effect.succeed(connection),
-  bearer: () => Effect.succeed(selected),
-  readiness: () => Effect.succeed(readiness),
+  find: () => Exit.succeed(connection),
+  findSystem: () => Exit.succeed(connection),
+  bearer: () => Exit.succeed(selected),
+  readiness: () => Exit.succeed(readiness),
   requireReady: () => Effect.void,
   requireSystemReady: () => Effect.void,
   establish: () => Effect.die("unused"),

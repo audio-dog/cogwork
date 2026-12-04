@@ -15,6 +15,7 @@ import {
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
@@ -131,7 +132,7 @@ const runPublishing = Effect.fn("test.runPublishing")(
             ? Effect.fail(retryableReadFailure)
             : Effect.map(Ref.get(openPullRequests), (current) => current.at(0) ?? null),
         ),
-      pullRequestState: () => Effect.succeed(openBelow),
+      pullRequestState: () => Effect.succeed({ ...openBelow }),
       recordPullRequestPush: (selected, pullRequest, origin) =>
         Effect.succeed(
           WorkflowActionArtifact.make({
@@ -247,6 +248,9 @@ const openPullRequestOn = (baseBranch: string): ResolvedPullRequest => ({
   headBranch: "1445",
   baseBranch,
 });
+
+const openOnMain = openPullRequestOn("main");
+const openPullRequest1490 = { ...openOnMain, number: 1490 };
 
 describe("WorkflowRun", () => {
   it.effect("gives the publish-pull-request tool only to an Operation whose Transition names its entry", () =>
@@ -400,7 +404,7 @@ describe("WorkflowRun", () => {
     Effect.gen(function* () {
       const pushedRound = yield* runPublishing(publishingDocument, {
         item: pullRequestItem,
-        existing: { ...openPullRequestOn("main"), number: 1490 },
+        existing: openPullRequest1490,
       });
 
       assert.deepStrictEqual(
@@ -435,7 +439,7 @@ describe("WorkflowRun", () => {
           workspace: githubWorkspace.config.id,
           sourceControl: {
             ...emptySourceControl,
-            resolvePullRequest: () => Effect.succeed({ ...openPullRequestOn("main"), number: 1490 }),
+            resolvePullRequest: () => Exit.succeed(openPullRequest1490),
           },
           worktrees: yield* WorktreeManager,
           coordination: yield* Coordination,

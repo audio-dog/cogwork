@@ -3,6 +3,7 @@ import { Harness } from "@cogwork/engine";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Stream from "effect/Stream";
@@ -37,8 +38,7 @@ describe("Cursor Harness registry", { timeout: 30_000 }, () => {
     const runner = cursorRunner({ name: cursorName, agentBin: `node ${fakeCursorAgent}` });
     const catalog = Harness.make([runner]).catalogs.get(cursorName);
 
-    assert.isNotNull(catalog);
-    if (!catalog) return;
+    assert.isDefined(catalog);
     assert.deepStrictEqual(
       catalog.models,
       cursorCatalog.models.map((model) => HarnessCatalogChoice.make(model)),
@@ -156,7 +156,7 @@ describe("Cursor Harness registry", { timeout: 30_000 }, () => {
       const invalid = request("/unreadable-cursor-checkout");
       const runner = cursorRunner({ name: cursorName });
       const unreadable = FileSystem.makeNoop({
-        stat: () => Effect.succeed(directoryInfo),
+        stat: () => Exit.succeed(directoryInfo),
       });
 
       const error = yield* Harness.make([runner])

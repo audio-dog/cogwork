@@ -70,7 +70,7 @@ const withGrant = (
         CredentialStore,
         Effect.map(ClientCredentialsGrantCalls, (calls) =>
           make({
-            stored: { load: Effect.succeed(credentials), save: () => Effect.void },
+            stored: { load: Effect.succeed([...credentials]), save: () => Effect.void },
             clientCredentials: recordingGrant(secret, calls),
           }),
         ),

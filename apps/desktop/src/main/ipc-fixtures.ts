@@ -50,11 +50,11 @@ export const windowPreferences = {
 
 const captureMainProfile = () => Effect.succeed("/diagnostics/main.heapsnapshot");
 
-export const runtimeFor = (service: EngineSupervisorService) =>
-  Effect.acquireRelease(
-    Effect.sync(() => ManagedRuntime.make(Layer.succeed(EngineSupervisor, service))),
-    (runtime) => runtime.disposeEffect,
-  );
+export const runtimeFor = Effect.fn("IpcFixtures.runtimeFor")(function* (service: EngineSupervisorService) {
+  const runtime = ManagedRuntime.make(Layer.succeed(EngineSupervisor, service));
+  yield* Effect.addFinalizer(() => runtime.disposeEffect);
+  return runtime;
+});
 
 export const makeRuntime = () => runtimeFor(supervisor);
 

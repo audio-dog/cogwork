@@ -12,6 +12,12 @@ class FileDiffDrainTimeout extends Data.TaggedError("FileDiffDrainTimeout")<{
   readonly deadline: string;
 }> {}
 
+const failAfterDrainDeadline = (stop: Effect.Effect<void>) =>
+  stop.pipe(
+    Effect.andThen(() => Effect.sleep(feedDrainDeadline)),
+    Effect.andThen(() => Effect.fail(new FileDiffDrainTimeout({ deadline: feedDrainDeadline }))),
+  );
+
 export const mergeFileDiffFeed = <E, R>(
   harnessEvents: Stream.Stream<AgUiEvent, E>,
   fileDiffs: (stop: Effect.Effect<void>) => Stream.Stream<AgUiEvent, unknown, R>,
@@ -19,11 +25,7 @@ export const mergeFileDiffFeed = <E, R>(
 ) =>
   mergeBeforeRunFinished(harnessEvents, (stop) =>
     fileDiffs(stop).pipe(
-      Stream.interruptWhen(
-        Effect.andThen(stop, Effect.sleep(feedDrainDeadline)).pipe(
-          Effect.andThen(Effect.fail(new FileDiffDrainTimeout({ deadline: feedDrainDeadline }))),
-        ),
-      ),
+      Stream.interruptWhen(failAfterDrainDeadline(stop)),
       tolerateFeedDeath(failureMessage),
     ),
   );

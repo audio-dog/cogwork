@@ -48,8 +48,7 @@ const registered = (id: WorkspaceId, displayName: string) =>
 
 function ActiveItemTab() {
   const surface = useRightPanelStore((state) => state.surfaces.find(({ id }) => id === state.active));
-  if (surface?.kind !== "item") return null;
-  return <ItemTab selection={surface} />;
+  return surface?.kind === "item" ? <ItemTab selection={surface} /> : null;
 }
 
 const mount = () =>
@@ -82,7 +81,7 @@ const mount = () =>
 const submitReference = (container: HTMLElement, reference: string) =>
   Effect.gen(function* () {
     const input = container.querySelector<HTMLInputElement>("#open-item-reference");
-    if (!input) throw new Error("Open item input did not render");
+    assert.isNotNull(input, "Open item input did not render");
     yield* settle(() => {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, reference);
       input.dispatchEvent(new Event("input", { bubbles: true }));

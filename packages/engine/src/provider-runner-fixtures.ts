@@ -244,10 +244,11 @@ export const request = (overrides: RequestOverrides): HarnessRequest => {
   };
 };
 
+const openScratchSandbox = () => Effect.promise(() => localProcessSandbox({}).create({}));
+
 export const scratchCheckout = Effect.fn("runner.test.scratchCheckout")(function* () {
-  const handle = yield* Effect.acquireRelease(
-    Effect.promise(() => localProcessSandbox({}).create({})),
-    (open) => Effect.promise(() => open.destroy()),
+  const handle = yield* Effect.acquireRelease(openScratchSandbox(), (open) =>
+    Effect.promise(() => open.destroy()),
   );
   return handle.id;
 });

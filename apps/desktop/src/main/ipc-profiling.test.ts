@@ -1,7 +1,6 @@
 import { ProcessProfileCapture } from "@cogwork/process-diagnostics";
-import { assert, it } from "@effect/vitest";
-import { Effect, SubscriptionRef } from "effect";
-import { afterEach, vi } from "vitest";
+import { afterEach, assert, it, vi } from "@effect/vitest";
+import { Effect, Ref, SubscriptionRef } from "effect";
 
 import { type EngineStatus, IpcChannel, type WindowPreferences } from "../shared/ipc";
 import { registerIpc } from "./ipc";
@@ -38,8 +37,9 @@ it.effect("persists profiling through the shared desktop preferences", () =>
     );
     const sender = new FakeSender();
 
+    const testDeps = deps("/tmp/test.sock", runtime);
     registerIpc({
-      ...deps("/tmp/test.sock", runtime),
+      ...testDeps,
       supervisor: ownedSupervisor,
       windowPreferences: {
         get: () => ({ closeToHide: true, profiling: false }),
@@ -47,7 +47,7 @@ it.effect("persists profiling through the shared desktop preferences", () =>
       },
     });
     const update = ipc.handlers.get(IpcChannel.setWindowPreferences);
-    if (!update) throw new Error("Window preferences handler was not registered");
+    assert.isDefined(update);
 
     assert.deepStrictEqual(yield* invoke(update, { sender }, { profiling: true }), {
       closeToHide: true,
@@ -65,26 +65,23 @@ it.effect("restores profiling preferences when the engine restart fails", () =>
       start: Effect.die("restart failed"),
     };
     const runtime = yield* runtimeFor(failedSupervisor);
-    const savedPreferences: WindowPreferences = { closeToHide: true, profiling: false };
-    const cache = { current: savedPreferences };
+    const cache = yield* Ref.make<WindowPreferences>({ closeToHide: true, profiling: false });
     const set = vi.fn<WindowPreferencesStoreService["set"]>((preferences) =>
-      Effect.sync(() => {
-        cache.current = { ...cache.current, ...preferences };
-        return cache.current;
-      }),
+      Ref.updateAndGet(cache, (current) => ({ ...current, ...preferences })),
     );
     const sender = new FakeSender();
 
+    const testDeps = deps("/tmp/test.sock", runtime);
     registerIpc({
-      ...deps("/tmp/test.sock", runtime),
+      ...testDeps,
       supervisor: failedSupervisor,
-      windowPreferences: { get: () => cache.current, set },
+      windowPreferences: { get: () => Ref.getUnsafe(cache), set },
     });
     const update = ipc.handlers.get(IpcChannel.setWindowPreferences);
-    if (!update) throw new Error("Window preferences handler was not registered");
+    assert.isDefined(update);
 
     assert.include(yield* rejectionMessage(update({ sender }, { profiling: true })), "restart failed");
-    assert.deepStrictEqual(cache.current, { closeToHide: true, profiling: false });
+    assert.deepStrictEqual(yield* Ref.get(cache), { closeToHide: true, profiling: false });
     assert.deepStrictEqual(set.mock.lastCall, [{ closeToHide: true, profiling: false }]);
   }),
 );
@@ -96,7 +93,7 @@ it.effect("rejects profiling for an adopted standalone daemon", () =>
 
     registerIpc(deps("/tmp/test.sock", runtime));
     const update = ipc.handlers.get(IpcChannel.setWindowPreferences);
-    if (!update) throw new Error("Window preferences handler was not registered");
+    assert.isDefined(update);
 
     assert.include(
       yield* rejectionMessage(update({ sender }, { profiling: true })),
@@ -118,8 +115,9 @@ it.effect("leaves an adopted standalone daemon alone when profiling is disabled"
     const runtime = yield* runtimeFor(adoptedSupervisor);
     const sender = new FakeSender();
 
+    const testDeps = deps("/tmp/test.sock", runtime);
     registerIpc({
-      ...deps("/tmp/test.sock", runtime),
+      ...testDeps,
       supervisor: adoptedSupervisor,
       windowPreferences: {
         get: () => ({ closeToHide: true, profiling: true }),
@@ -131,7 +129,7 @@ it.effect("leaves an adopted standalone daemon alone when profiling is disabled"
       },
     });
     const update = ipc.handlers.get(IpcChannel.setWindowPreferences);
-    if (!update) throw new Error("Window preferences handler was not registered");
+    assert.isDefined(update);
 
     assert.deepStrictEqual(yield* invoke(update, { sender }, { profiling: false }), {
       closeToHide: true,
@@ -151,12 +149,13 @@ it.effect("captures profiles from the main process and owned daemon", () =>
       get: () => ({ closeToHide: true, profiling: true }),
     };
 
+    const testDeps = deps("/tmp/test.sock", runtime);
     registerIpc({
-      ...deps("/tmp/test.sock", runtime),
+      ...testDeps,
       windowPreferences: profilingPreferences,
     });
     const captureMain = ipc.handlers.get(IpcChannel.captureProcessProfile);
-    if (!captureMain) throw new Error("Process profile handler was not registered");
+    assert.isDefined(captureMain);
 
     assert.strictEqual(
       yield* invoke(captureMain, { sender }, ProcessProfileCapture.cases.MainHeapSnapshot.make({})),
@@ -164,11 +163,11 @@ it.effect("captures profiles from the main process and owned daemon", () =>
     );
 
     registerIpc({
-      ...deps("/tmp/test.sock", runtime),
+      ...testDeps,
       windowPreferences: profilingPreferences,
     });
     const captureEngine = ipc.handlers.get(IpcChannel.captureProcessProfile);
-    if (!captureEngine) throw new Error("Process profile handler was not registered");
+    assert.isDefined(captureEngine);
     assert.strictEqual(
       yield* invoke(captureEngine, { sender }, ProcessProfileCapture.cases.DaemonHeapSnapshot.make({})),
       "/diagnostics/engine.heapsnapshot",
@@ -181,15 +180,16 @@ it.effect("rejects rapid repeated profile captures", () =>
     const runtime = yield* makeRuntime();
     const sender = new FakeSender();
 
+    const testDeps = deps("/tmp/test.sock", runtime);
     registerIpc({
-      ...deps("/tmp/test.sock", runtime),
+      ...testDeps,
       windowPreferences: {
         ...windowPreferences,
         get: () => ({ closeToHide: true, profiling: true }),
       },
     });
     const capture = ipc.handlers.get(IpcChannel.captureProcessProfile);
-    if (!capture) throw new Error("Process profile handler was not registered");
+    assert.isDefined(capture);
 
     yield* invoke(capture, { sender }, ProcessProfileCapture.cases.MainHeapSnapshot.make({}));
     assert.include(
@@ -208,12 +208,13 @@ it.effect("allows an immediate retry after a rejected profile capture", () =>
       .mockReturnValueOnce({ closeToHide: true, profiling: false })
       .mockReturnValue({ closeToHide: true, profiling: true });
 
+    const testDeps = deps("/tmp/test.sock", runtime);
     registerIpc({
-      ...deps("/tmp/test.sock", runtime),
+      ...testDeps,
       windowPreferences: { ...windowPreferences, get: getPreferences },
     });
     const capture = ipc.handlers.get(IpcChannel.captureProcessProfile);
-    if (!capture) throw new Error("Process profile handler was not registered");
+    assert.isDefined(capture);
 
     assert.include(
       yield* rejectionMessage(capture({ sender }, ProcessProfileCapture.cases.MainHeapSnapshot.make({}))),
@@ -231,8 +232,9 @@ it.effect("rejects diagnostics from an untrusted renderer", () =>
     const runtime = yield* makeRuntime();
     const sender = new FakeSender();
 
+    const testDeps = deps("/tmp/test.sock", runtime);
     registerIpc({
-      ...deps("/tmp/test.sock", runtime),
+      ...testDeps,
       isTrustedSender: () => false,
       windowPreferences: {
         ...windowPreferences,
@@ -240,7 +242,7 @@ it.effect("rejects diagnostics from an untrusted renderer", () =>
       },
     });
     const capture = ipc.handlers.get(IpcChannel.captureProcessProfile);
-    if (!capture) throw new Error("Process profile handler was not registered");
+    assert.isDefined(capture);
 
     assert.include(
       yield* rejectionMessage(capture({ sender }, ProcessProfileCapture.cases.MainHeapSnapshot.make({}))),

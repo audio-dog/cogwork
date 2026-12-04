@@ -60,10 +60,10 @@ const conditionSubscription: TriggerSubscription = {
   catchUp: null,
 };
 
-const passingIssue = (id: string) => ({
-  ...labelledIssueEvent(WorkItemId.make(id), 1_500),
-  passes: [notBlockedKey],
-});
+const passingIssue = (id: string) => {
+  const event = labelledIssueEvent(WorkItemId.make(id), 1_500);
+  return { ...event, passes: [notBlockedKey] };
+};
 
 const matchOf = (event: TriggerEvent): TriggerAdmission => ({
   event,
@@ -106,12 +106,14 @@ const twoLabelDocument = () =>
     ...selectedDocument,
     triggers: [labelTrigger("first"), labelTrigger("second")],
   });
-const labelled = (label: string, atMillis: number) =>
-  conditionStateOf({
-    ...labelledIssueEvent(selectedIssueId, atMillis),
+const labelled = (label: string, atMillis: number) => {
+  const event = labelledIssueEvent(selectedIssueId, atMillis);
+  return conditionStateOf({
+    ...event,
     revision: `label:${label}:${atMillis}`,
     parameters: [{ id: "label", value: label }],
   });
+};
 const firstLabel = labelled("first", 1_500);
 const secondLabel = labelled("second", 2_500);
 const bothLabels = { ...firstLabel, conditions: [...firstLabel.conditions, ...secondLabel.conditions] };
@@ -317,8 +319,9 @@ layer(NodeServices.layer)((it) => {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-condition-state-" });
-        yield* startAfterStoredDecisions().pipe(
-          Effect.provide(bootControlStoreLayer(path.join(directory, "control.db"))),
+        yield* Effect.provide(
+          startAfterStoredDecisions(),
+          bootControlStoreLayer(path.join(directory, "control.db")),
         );
       }).pipe(Effect.scoped),
   );
@@ -327,7 +330,8 @@ layer(NodeServices.layer)((it) => {
     Effect.gen(function* () {
       const stackKey = WorkflowCatalogKey.make("github.blockers-have-open-pull-requests");
       const held = yield* makeConditionState(() => Effect.void);
-      const event = { ...passingIssue("#1"), passes: [notBlockedKey, stackKey] };
+      const passing = passingIssue("#1");
+      const event = { ...passing, passes: [notBlockedKey, stackKey] };
       yield* held.report(keyOf(event.key), [event]);
       yield* held.refreshFilters(keyOf(event.key), [
         { filter: notBlockedKey, holds: false, reason: "blocked by #5" },
