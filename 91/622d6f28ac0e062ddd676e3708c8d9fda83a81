@@ -1,0 +1,21 @@
+.vscode/settings.json
+  s_ff4c05ee1a1599::t_9a4380e7b983bb 9,11,26
+.vscode/extensions.json
+  s_ff4c05ee1a1599::t_acaf1a3220de22 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "91622d6f28ac0e062ddd676e3708c8d9fda83a81",
+  "prompts": {},
+  "sessions": {
+    "s_ff4c05ee1a1599": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b01e3648-8d87-43da-8405-ae59ce806e2f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
