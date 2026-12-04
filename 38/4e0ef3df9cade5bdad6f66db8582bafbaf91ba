@@ -1,0 +1,75 @@
+packages/engine/src/github/provider.ts
+  s_eaeacddc201726::t_15b024f6490600 37,150
+packages/engine/src/source-control.ts
+  s_eaeacddc201726::t_1dc5be38fdf912 49
+packages/engine/src/tracker-trigger-source-stack.ts
+  s_eaeacddc201726::t_7926b2dad66c72 22
+docs/adr/0044-a-blocked-work-item-starts-on-the-stack-of-its-blockers.md
+  s_e4ed39ded6b9e9::t_581179981ce163 68-72,229-230
+packages/engine/src/github/client.ts
+  s_4e365398ec3d95::t_6a742ad733d917 159-163
+packages/engine/src/github/provider-stacks.ts
+  s_67c8ca50cae72a::t_6cafc968134c57 6,18-24,31
+packages/engine/src/github/provider.test.ts
+  s_4e365398ec3d95::t_78cb9c5c518c3c 111,116-120,212,223,234,245,255-256
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_67c8ca50cae72a::t_bd897dd4ae0aae 47-53,194,267,344,368
+packages/engine/src/github/trigger-source-blocker-pull-requests.test.ts
+  s_e4ed39ded6b9e9::t_ac1154b1a7c4b3 39
+packages/engine/src/linear/trigger-source.test.ts
+  s_e4ed39ded6b9e9::t_58020eab842878 383
+packages/engine/src/pull-request-publication-fixtures.ts
+  s_e4ed39ded6b9e9::t_0d540fa106bf55 47
+packages/engine/src/stack-selection.test.ts
+  s_7fe7ec82299fe2::t_692b21dcabbbbe 15,84-107
+packages/engine/src/stack-selection.ts
+  s_4e365398ec3d95::t_bfe43e8ddb2ced 25,68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "384e0ef3df9cade5bdad6f66db8582bafbaf91ba",
+  "prompts": {},
+  "sessions": {
+    "s_4e365398ec3d95": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6dfccd7e-8e71-459f-b6f8-bef5d8f22bcb",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_67c8ca50cae72a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccca281-737d-4f5b-9b3b-5ab8bb922481",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7fe7ec82299fe2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ac6f93e63b29c5dc7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e4ed39ded6b9e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ae9ae1cc3ad0bd8b4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_eaeacddc201726": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "efe9ac84-e067-48c2-b977-19d76b067504",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
