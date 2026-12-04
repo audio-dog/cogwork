@@ -1,0 +1,22 @@
+package.json
+  s_ff4c05ee1a1599::t_337c832fdf969d 8,10
+  s_ff4c05ee1a1599::t_8a7316d6998060 9
+.github/workflows/lint-rule-fixtures.yml
+  s_ff4c05ee1a1599::t_7f3f4f518decd2 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9de8e243487306b8fac0358e75f15cd91c8722fc",
+  "prompts": {},
+  "sessions": {
+    "s_ff4c05ee1a1599": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b01e3648-8d87-43da-8405-ae59ce806e2f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
