@@ -1,0 +1,19 @@
+configs/sensor/count-worktree-git-invocations.ts
+  s_6cc9c742b595db::t_fb7f25c1013dc5 15-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b2f45caf61356a64a60405ed8fc6c7b67707d9e3",
+  "prompts": {},
+  "sessions": {
+    "s_6cc9c742b595db": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ee610146-d52d-46fa-8e87-17b7bf66474a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
