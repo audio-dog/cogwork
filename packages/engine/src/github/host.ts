@@ -25,11 +25,13 @@ import {
 } from "../issue-tracker";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
 import {
+  type AuthorTrust,
   type GitHubClientService,
   type GitHubRepoRef,
   type RawIssue,
   type RawIssueComment,
   repoRefFromRepository,
+  trustedAuthor,
 } from "./client";
 import { hasCogworkMarker, wireCodec } from "./markers";
 import { type BotAllowlist, sourceControlTargetFor } from "./source-control-target";
@@ -60,14 +62,17 @@ export const targetFor = (workspace: WorkspaceIssueTrackerBinding) => {
 const sinceQuery = (since: number) => (since > 0 ? { since } : {});
 
 const decodeItemId = Schema.decodeUnknownEffect(WorkItemId);
-const personAssociations = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
 
-const authoredByPerson = (comment: RawIssueComment, botAllowlist: BotAllowlist) =>
-  comment.authorLogin !== null &&
-  comment.authorType !== "Bot" &&
-  !botAllowlist.has(comment.authorLogin) &&
-  personAssociations.has(comment.authorAssociation) &&
-  !hasCogworkMarker(comment.body);
+const authoredByPerson = (trust: AuthorTrust, botAllowlist: BotAllowlist) => (comment: RawIssueComment) => {
+  const { authorLogin, authorAssociation } = comment;
+  const machineAuthored =
+    authorLogin === null ||
+    comment.authorType === "Bot" ||
+    botAllowlist.has(authorLogin) ||
+    hasCogworkMarker(comment.body);
+  if (machineAuthored) return Effect.succeed(false);
+  return trust({ authorLogin, authorAssociation });
+};
 const itemId = (issueNumber: number) => decodeItemId(`#${issueNumber}`).pipe(Effect.orDie);
 
 const issueNumberOf = Effect.fn("github.issueNumberOf")(function* (id: string) {
@@ -250,21 +255,31 @@ export const issueReadsOf = (client: GitHubClientService) => {
       id: WorkItemId,
     ) {
       const { target, number } = yield* issueRef(workspace, id);
-      const [issue, comments] = yield* Effect.all(
-        [client.readIssue(target, number), client.listTriggerComments(target, number)],
+      const [issue, comments, actorLogin] = yield* Effect.all(
+        [
+          client.readIssue(target, number),
+          client.listTriggerComments(target, number),
+          client.authenticatedLogin(target),
+        ],
         { concurrency: 1 },
       );
       const botAllowlist = sourceControlTargetFor(workspace)?.botAllowlist ?? new Map();
+      const personAuthored = authoredByPerson(trustedAuthor(client, target, actorLogin), botAllowlist);
       return {
         body: issue.body,
-        comments: comments.map((comment): TrackerComment => ({
-          id: String(comment.id),
-          author: comment.authorLogin,
-          authorAssociation: comment.authorAssociation,
-          authoredByPerson: authoredByPerson(comment, botAllowlist),
-          body: comment.body,
-          createdAtMillis: comment.createdAtMillis,
-        })),
+        comments: yield* Effect.forEach(
+          comments,
+          (comment) =>
+            Effect.map(personAuthored(comment), (authored): TrackerComment => ({
+              id: String(comment.id),
+              author: comment.authorLogin,
+              authorAssociation: comment.authorAssociation,
+              authoredByPerson: authored,
+              body: comment.body,
+              createdAtMillis: comment.createdAtMillis,
+            })),
+          { concurrency: 1 },
+        ),
       };
     }),
     labelAppliedAt: Effect.fn("github.labelAppliedAt")(function* (

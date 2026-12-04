@@ -377,6 +377,7 @@ const flakyCreateClient = Layer.effect(
       deleteComment: unexpectedClientCall,
       verifyCredential: unexpectedClientCall,
       getActionsJobLogExcerpt: unexpectedClientCall,
+      collaboratorPermission: unexpectedClientCall,
     } satisfies GitHubClientService;
   }),
 );

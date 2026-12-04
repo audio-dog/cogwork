@@ -64,6 +64,7 @@ class GitHubCalls extends Context.Service<
     readonly comments: Ref.Ref<ReadonlyArray<string>>;
     readonly issueQueries: Ref.Ref<ReadonlyArray<unknown>>;
     readonly deletedComments: Ref.Ref<ReadonlyArray<number>>;
+    readonly permissionReads: Ref.Ref<ReadonlyArray<string>>;
   }
 >()("@cogwork/engine/github/host.test/GitHubCalls") {}
 
@@ -81,6 +82,7 @@ const clientLayer = (
             comments: Ref.make<ReadonlyArray<string>>([]),
             issueQueries: Ref.make<ReadonlyArray<unknown>>([]),
             deletedComments: Ref.make<ReadonlyArray<number>>([]),
+            permissionReads: Ref.make<ReadonlyArray<string>>([]),
           },
           { concurrency: 1 },
         ),
@@ -144,36 +146,63 @@ const comment = (
   createdAtMillis: id,
 });
 
+const collaboratorPermissions = new Map([
+  ["maintainer", "write"],
+  ["administrator", "admin"],
+  ["org-reader", "read"],
+  ["triager", "read"],
+]);
+
+const permissionReadingClient = clientLayer(({ permissionReads }) => ({
+  authenticatedLogin: () => Effect.succeed("connected-account"),
+  collaboratorPermission: (_repo, login) =>
+    Ref.update(permissionReads, (current) => [...current, login]).pipe(
+      Effect.as(collaboratorPermissions.get(login) ?? "none"),
+    ),
+  readIssue: () => Effect.succeed(issue([])),
+  listTriggerComments: () =>
+    Effect.succeed([
+      comment(1, "maintainer", "MEMBER", "User"),
+      comment(2, "administrator", "OWNER", "User"),
+      comment(3, "connected-account", "NONE", "User"),
+      comment(4, "org-reader", "MEMBER", "User"),
+      comment(5, "triager", "COLLABORATOR", "User"),
+      comment(6, "dependabot[bot]", "MEMBER", "Bot"),
+      comment(7, "release-bot", "MEMBER", "User"),
+      comment(8, "stranger", "NONE", "User"),
+      comment(9, "contributor", "CONTRIBUTOR", "User"),
+      comment(10, "maintainer", "MEMBER", "User", wireCodec.encode({ name: "agent-note", pairs: "" })),
+    ]),
+}));
+
 describe("GitHub trigger prose", () => {
-  it.effect("marks only a member's own comment as a person's", () =>
+  it.effect("marks a comment as a person's only when GitHub gives its author write access", () =>
     Effect.gen(function* () {
       const prose = yield* issueReadsOf(yield* GitHubClient).readTriggerProse(allowlistedWorkspace, issueId);
+      const { permissionReads } = yield* GitHubCalls;
 
       assert.deepStrictEqual(
         prose.comments.map(({ author, authoredByPerson }) => ({ author, authoredByPerson })),
         [
           { author: "maintainer", authoredByPerson: true },
+          { author: "administrator", authoredByPerson: true },
+          { author: "connected-account", authoredByPerson: true },
+          { author: "org-reader", authoredByPerson: false },
+          { author: "triager", authoredByPerson: false },
           { author: "dependabot[bot]", authoredByPerson: false },
           { author: "release-bot", authoredByPerson: false },
           { author: "stranger", authoredByPerson: false },
+          { author: "contributor", authoredByPerson: false },
           { author: "maintainer", authoredByPerson: false },
         ],
       );
-    }).pipe(
-      Effect.provide(
-        Layer.mock(GitHubClient, {
-          readIssue: () => Effect.succeed(issue([])),
-          listTriggerComments: () =>
-            Effect.succeed([
-              comment(1, "maintainer", "MEMBER", "User"),
-              comment(2, "dependabot[bot]", "MEMBER", "Bot"),
-              comment(3, "release-bot", "MEMBER", "User"),
-              comment(4, "stranger", "NONE", "User"),
-              comment(5, "maintainer", "MEMBER", "User", wireCodec.encode({ name: "agent-note", pairs: "" })),
-            ]),
-        }),
-      ),
-    ),
+      assert.deepStrictEqual(yield* Ref.get(permissionReads), [
+        "maintainer",
+        "administrator",
+        "org-reader",
+        "triager",
+      ]);
+    }).pipe(Effect.provide(permissionReadingClient)),
   );
 });
 

@@ -66,9 +66,12 @@ a catalog entry beside *Issue is not blocked*, for each issue tracker. A Workflo
 one of the two on a Trigger. No Workspace setting turns it on, and the first filter does not
 change. The Engine finds a blocker's pull request by its link key. Each open pull request counts,
 including a draft. The pull request must come from the connected account or from an author with
-`OWNER`, `MEMBER`, or `COLLABORATOR` association, the same rule as the pull request Trigger source.
-An outsider can open a pull request from a same-repository branch, so an outsider's pull request
-does not count. A pull request from a fork does not count: it cannot be in a stack. When the Engine
+write access to the repository, the same rule as the pull request Trigger source. Write access is
+the `admin` or `write` permission that GitHub's collaborator permission read gives. The author
+association is not enough: `MEMBER` includes an organization member who cannot push, and
+`COLLABORATOR` includes a collaborator with read or triage access. A person without write access can
+open a pull request from a same-repository branch, so that pull request does not count. When the
+Engine cannot read the permission, the item waits, with the reason. A pull request from a fork does not count: it cannot be in a stack. When the Engine
 cannot read the blockers or the open pull requests, the item waits, with the reason.
 
 **The Work item is stacked on the top of the stack that holds its blockers.** A **stack** is

@@ -123,7 +123,14 @@ export const issue = (number: number, isPullRequest = false) => ({
   updatedAtMillis: number + 3_000,
 });
 
+const collaboratorPermissions = new Map([["maintainer", "write"]]);
+
+export const collaboratorPermission = (_target: GitHubRepoRef, login: string) =>
+  Effect.succeed(collaboratorPermissions.get(login) ?? "read");
+
 export const issueReads = {
+  authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
+  collaboratorPermission,
   readIssue: (_target: GitHubRepoRef, number: number) => Effect.succeed(issue(number)),
   listTriggerComments: () => Effect.succeed([]),
   listOpenBlockers: () => Effect.succeed([]),
@@ -181,6 +188,7 @@ export const pullDetail = (
 export const pullClientLayer = (overrides: Partial<GitHubClientService> = {}) =>
   Layer.mock(GitHubClient, {
     authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
+    collaboratorPermission,
     listPulls: () => Effect.succeed([...pulls]),
     listCheckRuns: () =>
       Effect.succeed([

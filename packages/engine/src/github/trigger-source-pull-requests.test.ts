@@ -14,6 +14,7 @@ import type { ConditionState, TriggerEvent } from "../trigger-source";
 import { GitHubClient, type GitHubClientService } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {
+  collaboratorPermission,
   conditionsOf,
   pullClientLayer,
   pullDetail,
@@ -80,6 +81,7 @@ describe("GitHub Trigger sources", () => {
       Effect.provide(
         Layer.mock(GitHubClient, {
           authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
+          collaboratorPermission,
           listPulls: () => Effect.succeed([quietPull, trustedPull]),
           listCheckRuns: (_target, sha) =>
             Effect.succeed([
@@ -120,63 +122,139 @@ describe("GitHub Trigger sources", () => {
     ]);
   };
 
+  const pullRequest = (number: number) => ({
+    _tag: "PullRequest" as const,
+    workspace: workspaceId,
+    number,
+  });
+
+  const reviewCommentsOverTwoPolls = Effect.fn("GitHubPullRequestTest.reviewCommentsOverTwoPolls")(
+    function* () {
+      yield* TestClock.setTime(100_000);
+      const client = yield* GitHubClient;
+      const emitted = yield* Ref.make<ReadonlyArray<readonly [TriggerEvent["key"], string]>>([]);
+      const health = yield* Ref.make<ReadonlyArray<string | null>>([]);
+      const observing = yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }))
+        .observe([subscription("github.new-review-comment-from-person", "review")], undefined, (message) =>
+          Ref.update(health, (messages) => [...messages, message]),
+        )
+        .pipe(
+          Stream.runForEach((report) =>
+            Ref.update(emitted, (events) => [
+              ...events,
+              ...triggerEventsOf([report]).map(({ key, revision }) => [key, revision] as const),
+            ]),
+          ),
+          Effect.forkChild({ startImmediately: true }),
+        );
+      yield* Effect.yieldNow;
+      yield* TestClock.adjust("60 seconds");
+      yield* Effect.yieldNow;
+      yield* Fiber.interrupt(observing);
+      return { emitted: yield* Ref.get(emitted), health: yield* Ref.get(health) };
+    },
+  );
+
+  const reviewCommentClient = (overrides: Partial<GitHubClientService>) =>
+    Layer.mock(GitHubClient, {
+      authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
+      collaboratorPermission,
+      listCheckRuns: () => Effect.succeed([]),
+      getPull: (_target, number) => Effect.succeed(pullDetail(number, "clean")),
+      listPullFiles: () => Effect.succeed([]),
+      listReviewComments: () => Effect.succeed([]),
+      listReviews: () => Effect.succeed([]),
+      ...overrides,
+    });
+
   it.effect(
     "reports a failed pull request read in health and emits its review comment on the next poll though the pull did not change",
     () =>
       Effect.gen(function* () {
-        yield* TestClock.setTime(100_000);
-        const client = yield* GitHubClient;
-        const emitted = yield* Ref.make<ReadonlyArray<readonly [TriggerEvent["key"], string]>>([]);
-        const health = yield* Ref.make<ReadonlyArray<string | null>>([]);
-        const observing = yield* githubPullRequestTriggerSourceOf(
-          client,
-          Effect.succeed({ ...registryState }),
-        )
-          .observe([subscription("github.new-review-comment-from-person", "review")], undefined, (message) =>
-            Ref.update(health, (messages) => [...messages, message]),
-          )
-          .pipe(
-            Stream.runForEach((report) =>
-              Ref.update(emitted, (events) => [
-                ...events,
-                ...triggerEventsOf([report]).map(({ key, revision }) => [key, revision] as const),
-              ]),
-            ),
-            Effect.forkChild({ startImmediately: true }),
-          );
-        yield* Effect.yieldNow;
-        yield* TestClock.adjust("60 seconds");
-        yield* Effect.yieldNow;
-        yield* Fiber.interrupt(observing);
+        const { emitted, health } = yield* reviewCommentsOverTwoPolls();
 
-        const pullRequest = (number: number) => ({
-          _tag: "PullRequest" as const,
-          workspace: workspaceId,
-          number,
-        });
-        assert.deepStrictEqual(yield* Ref.get(emitted), [
+        assert.deepStrictEqual(emitted, [
           [pullRequest(13), "issue-13"],
           [pullRequest(12), "issue-12"],
           [pullRequest(13), "issue-13"],
         ]);
-        assert.deepStrictEqual(yield* Ref.get(health), [
+        assert.deepStrictEqual(health, [
           "pull request #12: pull read failed (workspace github-workspace)",
           null,
         ]);
       }).pipe(
         Effect.provide(
-          Layer.mock(GitHubClient, {
-            authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
+          reviewCommentClient({
             listPulls: () => Effect.succeed([failedPull, healthyPull]),
-            listCheckRuns: () => Effect.succeed([]),
-            getPull: (_target, number) => Effect.succeed(pullDetail(number, "clean")),
-            listPullFiles: () => Effect.succeed([]),
             listTriggerComments: pullCommentsFailingOnce,
-            listReviewComments: () => Effect.succeed([]),
-            listReviews: () => Effect.succeed([]),
           }),
         ),
       ),
+  );
+
+  const readerPull = { ...trustedPull, number: 14, authorLogin: "org-reader", headSha: "reader-sha" };
+  const commentsFromMaintainerAndTriager: GitHubClientService["listTriggerComments"] = (_target, number) =>
+    Effect.succeed([
+      {
+        id: number * 10 + 1,
+        authorLogin: "maintainer",
+        authorAssociation: "MEMBER",
+        body: "please fix",
+        createdAtMillis: 40_000,
+      },
+      {
+        id: number * 10 + 2,
+        authorLogin: "triager",
+        authorAssociation: "COLLABORATOR",
+        body: "please fix this too",
+        createdAtMillis: 40_001,
+      },
+    ]);
+
+  it.effect(
+    "starts review comment Triggers only from a pull request and a comment whose author has write access",
+    () =>
+      Effect.gen(function* () {
+        const { emitted } = yield* reviewCommentsOverTwoPolls();
+
+        assert.deepStrictEqual(emitted, [[pullRequest(10), "issue-101"]]);
+      }).pipe(
+        Effect.provide(
+          reviewCommentClient({
+            listPulls: () => Effect.succeed([readerPull, trustedPull]),
+            listTriggerComments: commentsFromMaintainerAndTriager,
+          }),
+        ),
+      ),
+  );
+
+  const permissionReads = { count: 0 };
+  const permissionFailingOnce: GitHubClientService["collaboratorPermission"] = (target, login) => {
+    permissionReads.count += 1;
+    if (permissionReads.count === 1) {
+      return Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "permission read failed" }));
+    }
+    return collaboratorPermission(target, login);
+  };
+
+  it.effect("reports a failed permission read in health and emits the trusted comment on the next poll", () =>
+    Effect.gen(function* () {
+      const { emitted, health } = yield* reviewCommentsOverTwoPolls();
+
+      assert.deepStrictEqual(emitted, [[pullRequest(10), "issue-101"]]);
+      assert.deepStrictEqual(health, [
+        "pull request #10: permission read failed (workspace github-workspace)",
+        null,
+      ]);
+    }).pipe(
+      Effect.provide(
+        reviewCommentClient({
+          collaboratorPermission: permissionFailingOnce,
+          listPulls: () => Effect.succeed([trustedPull]),
+          listTriggerComments: commentsFromMaintainerAndTriager,
+        }),
+      ),
+    ),
   );
 
   const checksFailingFromSecondPoll: Mock<ListCheckRuns> = vi.fn<ListCheckRuns>((_target, sha) =>
@@ -221,6 +299,7 @@ describe("GitHub Trigger sources", () => {
       Effect.provide(
         Layer.mock(GitHubClient, {
           authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
+          collaboratorPermission,
           listPulls: () =>
             Effect.succeed([
               trustedPull,
