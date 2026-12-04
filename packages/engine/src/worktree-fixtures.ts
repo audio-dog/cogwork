@@ -182,7 +182,7 @@ export const fakeFs = (
   } = {},
 ) =>
   ({
-    linkFile: (target: string, linkPath: string) =>
+    linkFile: (_root: string, target: string, linkPath: string) =>
       Ref.update(recorder.linked, (log) => [...log, { target, linkPath }]),
     removeDebris: (_root: string, target: string) => {
       const registersWorktree = registerOnRemove?.path === target;

@@ -1,15 +1,12 @@
-import { ContextFs, Git, Worktree, WorktreeFs } from "@cogwork/engine";
-import * as SecureRandom from "effect/crypto/SecureRandom";
+import { ContextFs, Git, Worktree } from "@cogwork/engine";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import type * as PlatformError from "effect/PlatformError";
-import * as Predicate from "effect/Predicate";
 import * as ChildProcess from "effect/process/ChildProcess";
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
-import * as Stream from "effect/Stream";
 
 import {
   decodeOperationRecord,
@@ -18,34 +15,14 @@ import {
   operationRecordKey,
 } from "./git-operation-record";
 import { parseDivergence, parseRefObjects, parseWorktrees } from "./git-output";
-
-const describe = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
-const timeoutMessage = (command: string, deadline: string) => `${command} timed out after ${deadline}`;
-
-const recoverNotFound =
-  <A, E>(recovered: Effect.Effect<A>, fail: (error: PlatformError.PlatformError) => E) =>
-  (error: PlatformError.PlatformError) =>
-    Predicate.isTagged(error.reason, "NotFound") ? recovered : Effect.fail(fail(error));
+import { describe, recoverNotFound } from "./platform-failure";
+import { captureWith, timeoutMessage } from "./platform-subprocess";
+import { worktreeFsLayer } from "./platform-worktree-fs";
 
 const refWithObject = (objects: ReadonlyMap<string, string>, ref: string) => {
   const objectId = objects.get(ref);
   return objectId ? [[ref, objectId] as const] : [];
 };
-
-const captureWith = (spawner: ChildProcessSpawner["Service"]) => (command: ChildProcess.Command) =>
-  spawner.spawn(command).pipe(
-    Effect.flatMap((handle) =>
-      Effect.all(
-        {
-          stdout: Stream.mkString(Stream.decodeText(handle.stdout)),
-          stderr: Stream.mkString(Stream.decodeText(handle.stderr)),
-          exitCode: handle.exitCode,
-        },
-        { concurrency: "unbounded" },
-      ),
-    ),
-    Effect.scoped,
-  );
 
 const gitCommandDeadline = "5 minutes";
 
@@ -304,119 +281,6 @@ export const gitLayer = Layer.effect(
           Effect.asVoid,
         ),
     } satisfies Git.GitService);
-  }),
-);
-
-const setupCommandDeadline = "30 minutes";
-
-export const worktreeFsLayer = Layer.effect(
-  WorktreeFs.WorktreeFs,
-  Effect.gen(function* () {
-    const fs = yield* FileSystem.FileSystem;
-    const path = yield* Path.Path;
-    const capture = captureWith(yield* ChildProcessSpawner);
-
-    const fail = (operation: string) => (cause: unknown) =>
-      new WorktreeFs.WorktreeFsError({ operation, message: describe(cause), retryable: true });
-
-    const isWithinRoot = (root: string, target: string) => {
-      const relative = path.relative(root, target);
-      return relative === "" || (!relative.startsWith("..") && !path.isAbsolute(relative));
-    };
-
-    const holdsGitEntry = (gitEntry: string) =>
-      Effect.matchEffect(fs.stat(gitEntry), {
-        onFailure: recoverNotFound(Effect.succeed(false), fail(`stat ${gitEntry}`)),
-        onSuccess: () => Effect.succeed(true),
-      });
-
-    const inspectOrRestore = (quarantine: string, resolvedTarget: string) =>
-      fs.stat(quarantine).pipe(
-        Effect.flatMap((info) =>
-          info.type === "Directory" ? holdsGitEntry(path.join(quarantine, ".git")) : Effect.succeed(false),
-        ),
-        Effect.onError(() => Effect.ignore(fs.rename(quarantine, resolvedTarget))),
-      );
-
-    const quarantineDebris = (realParent: string, target: string) => {
-      const resolvedTarget = path.join(realParent, path.basename(target));
-      const quarantine = `${resolvedTarget}.cogwork-debris-${SecureRandom.uuidV4Unsafe()}`;
-      return fs.rename(resolvedTarget, quarantine).pipe(
-        Effect.andThen(inspectOrRestore(quarantine, resolvedTarget)),
-        Effect.flatMap((holdsRepository) =>
-          holdsRepository
-            ? Effect.as(fs.rename(quarantine, resolvedTarget), false)
-            : Effect.as(fs.remove(quarantine, { recursive: true }), true),
-        ),
-        Effect.mapError(fail(`remove debris ${target}`)),
-        Effect.uninterruptible,
-      );
-    };
-
-    return {
-      linkFile: (target, linkPath) =>
-        fs
-          .makeDirectory(path.dirname(linkPath), { recursive: true })
-          .pipe(
-            Effect.andThen(fs.remove(linkPath, { force: true })),
-            Effect.andThen(fs.symlink(target, linkPath)),
-            Effect.mapError(fail(`link ${linkPath}`)),
-          ),
-      removeDebris: (root, target) =>
-        Effect.all([fs.realPath(root), fs.realPath(path.dirname(target))], { concurrency: 1 }).pipe(
-          Effect.mapError(fail(`resolve ${target}`)),
-          Effect.filterOrFail(
-            ([realRoot, realParent]) => isWithinRoot(realRoot, realParent),
-            () =>
-              new WorktreeFs.WorktreeFsError({
-                operation: `remove debris ${target}`,
-                message: `${target} resolves outside worktree root ${root}`,
-                retryable: false,
-              }),
-          ),
-          Effect.flatMap(([, realParent]) => quarantineDebris(realParent, target)),
-        ),
-      runCommand: (cwd, command) =>
-        capture(
-          ChildProcess.make(command, {
-            cwd,
-            shell: true,
-          }),
-        ).pipe(
-          Effect.mapError(fail(command)),
-          Effect.timeoutOrElse({
-            duration: setupCommandDeadline,
-            orElse: () =>
-              new WorktreeFs.WorktreeFsError({
-                operation: command,
-                message: timeoutMessage(command, setupCommandDeadline),
-                retryable: true,
-              }),
-          }),
-          Effect.flatMap((result) =>
-            result.exitCode === 0
-              ? Effect.void
-              : new WorktreeFs.WorktreeFsError({
-                  operation: command,
-                  message:
-                    result.stderr.trim() || result.stdout.trim() || `exited with code ${result.exitCode}`,
-                  exitCode: result.exitCode,
-                  output: `${result.stdout}${result.stderr}`,
-                  retryable: true,
-                }),
-          ),
-        ),
-      stat: (target) =>
-        fs.stat(target).pipe(
-          Effect.map((info) =>
-            Option.match(info.mtime, {
-              onNone: () => null,
-              onSome: (mtime) => ({ mtimeMillis: mtime.getTime() }),
-            }),
-          ),
-          Effect.catch(recoverNotFound(Effect.succeed(null), fail(`stat ${target}`))),
-        ),
-    } satisfies WorktreeFs.WorktreeFsService;
   }),
 );
 

@@ -8,7 +8,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
-import { contextFsLayer, gitLayer, worktreeFsLayer } from "./platform";
+import { contextFsLayer, gitLayer } from "./platform";
 import {
   GitCommands,
   GitLogProbe,
@@ -24,6 +24,7 @@ import {
   setupFailureLayer,
   worktreeFsTestLayer,
 } from "./platform-fixtures";
+import { worktreeFsLayer } from "./platform-worktree-fs";
 
 describe("worktree setup commands", () => {
   it.layer(setupEnvironmentLayer)((it) => {
@@ -131,6 +132,72 @@ describe("worktree debris removal", () => {
 
       assert.isFalse(error.retryable);
       assert.isTrue(yield* fs.exists(path.join(target, "keep")));
+    }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
+  );
+});
+
+describe("worktree link", () => {
+  it.effect("refuses a link whose parent is a symlink outside the worktree root", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const worktreeFs = yield* WorktreeFs.WorktreeFs;
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-root-" });
+      const outside = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-outside-" });
+      const repo = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-repo-" });
+      const target = path.join(repo, ".env.local");
+      yield* fs.writeFileString(target, "repo secrets");
+      const victim = path.join(outside, ".env.local");
+      yield* fs.writeFileString(victim, "user secrets");
+      yield* fs.makeDirectory(path.join(root, "apps"));
+      yield* fs.symlink(outside, path.join(root, "apps", "web"));
+
+      const error = yield* Effect.flip(
+        worktreeFs.linkFile(root, target, path.join(root, "apps", "web", ".env.local")),
+      );
+
+      assert.isFalse(error.retryable);
+      assert.strictEqual(yield* fs.readFileString(victim), "user secrets");
+    }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
+  );
+
+  it.effect("creates no directory through an ancestor symlinked outside the worktree root", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const worktreeFs = yield* WorktreeFs.WorktreeFs;
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-root-" });
+      const outside = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-outside-" });
+      yield* fs.symlink(outside, path.join(root, "apps"));
+
+      const error = yield* Effect.flip(
+        worktreeFs.linkFile(root, "/repo/apps/web/.env.local", path.join(root, "apps", "web", ".env.local")),
+      );
+
+      assert.isFalse(error.retryable);
+      assert.deepStrictEqual(yield* fs.readDirectory(outside), []);
+    }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
+  );
+
+  it.effect("links a nested path inside the worktree and replaces the file there", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const worktreeFs = yield* WorktreeFs.WorktreeFs;
+      const repo = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-repo-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-root-" });
+      const target = path.join(repo, ".env.local");
+      yield* fs.writeFileString(target, "repo secrets");
+      const appsLink = path.join(root, "apps", "web", ".env.local");
+      const docsLink = path.join(root, "docs", ".env.local");
+      yield* fs.makeDirectory(path.dirname(docsLink));
+      yield* fs.writeFileString(docsLink, "stale copy");
+
+      yield* worktreeFs.linkFile(root, target, appsLink);
+      yield* worktreeFs.linkFile(root, target, docsLink);
+
+      assert.strictEqual(yield* fs.readLink(appsLink), target);
+      assert.strictEqual(yield* fs.readLink(docsLink), target);
     }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
   );
 });
