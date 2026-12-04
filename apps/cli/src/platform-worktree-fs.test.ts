@@ -152,11 +152,12 @@ describe("worktree link", () => {
       yield* fs.makeDirectory(path.join(root, "apps"));
       yield* fs.symlink(outside, path.join(root, "apps", "web"));
 
-      const error = yield* Effect.flip(
-        worktreeFs.linkFile(root, target, path.join(root, "apps", "web", ".env.local")),
-      );
+      const linkPath = path.join(root, "apps", "web", ".env.local");
+
+      const error = yield* Effect.flip(worktreeFs.linkFile(root, target, linkPath));
 
       assert.isFalse(error.retryable);
+      assert.strictEqual(error.message, `${linkPath} resolves outside worktree root ${root}`);
       assert.strictEqual(yield* fs.readFileString(victim), "user secrets");
     }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
   );
@@ -170,12 +171,30 @@ describe("worktree link", () => {
       const outside = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-outside-" });
       yield* fs.symlink(outside, path.join(root, "apps"));
 
-      const error = yield* Effect.flip(
-        worktreeFs.linkFile(root, "/repo/apps/web/.env.local", path.join(root, "apps", "web", ".env.local")),
-      );
+      const linkPath = path.join(root, "apps", "web", ".env.local");
+
+      const error = yield* Effect.flip(worktreeFs.linkFile(root, "/repo/apps/web/.env.local", linkPath));
 
       assert.isFalse(error.retryable);
+      assert.strictEqual(error.message, `${linkPath} resolves outside worktree root ${root}`);
       assert.deepStrictEqual(yield* fs.readDirectory(outside), []);
+    }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
+  );
+
+  it.effect("creates no directory outside the worktree root through a parent segment after a symlink", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const worktreeFs = yield* WorktreeFs.WorktreeFs;
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-root-" });
+      const outside = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-outside-" });
+      yield* fs.makeDirectory(path.join(outside, "inner"));
+      yield* fs.makeDirectory(path.join(root, "apps"));
+      yield* fs.symlink(path.join(outside, "inner"), path.join(root, "apps", "web"));
+
+      yield* Effect.ignore(worktreeFs.linkFile(root, "/repo/.env", `${root}/apps/web/../shared/.env`));
+
+      assert.deepStrictEqual(yield* fs.readDirectory(outside), ["inner"]);
     }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
   );
 

@@ -99,7 +99,7 @@ export const worktreeFsLayer = Layer.effect(
 
     return {
       linkFile: (root, target, linkPath) => {
-        const parent = path.dirname(linkPath);
+        const parent = path.dirname(path.resolve(linkPath));
         const operation = `link ${linkPath}`;
         return resolveWithinRoot(root, linkPath, operation, realPathOfDeepestExisting(parent)).pipe(
           Effect.andThen(makeParentDirectories(parent, operation)),
