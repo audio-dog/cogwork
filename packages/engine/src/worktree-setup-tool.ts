@@ -14,22 +14,28 @@ const failedSetup = (error: WorktreeFsError) => ({
   outputTail: (error.output ?? error.message).slice(-maxOutputTailLength),
 });
 
+export const unconfigured = Effect.succeed({
+  status: "unconfigured" as const,
+  message:
+    "The Workspace declares no worktree setup: no setup commands and no linked paths. Nothing ran. A person must add them in the Workspace's worktree settings.",
+});
+
+export const outcomeOf = (setup: Effect.Effect<void, WorktreeFsError>) =>
+  setup.pipe(
+    Effect.match({
+      onFailure: failedSetup,
+      onSuccess: () => ({ status: "completed" as const }),
+    }),
+  );
+
+type Outcome = Effect.Success<typeof unconfigured> | Effect.Success<ReturnType<typeof outcomeOf>>;
+
 type RunPromise = <A>(effect: Effect.Effect<A>, options?: Effect.RunOptions) => Promise<A>;
 
-export const make = (setup: Effect.Effect<void, WorktreeFsError>, runPromise: RunPromise) =>
+export const make = (outcome: Effect.Effect<Outcome>, runPromise: RunPromise) =>
   toolDefinition({
     name: "worktree-setup",
     description:
-      "Run the Workspace's configured worktree setup (linked paths, then each setup command, such as a dependency install) in this Run's worktree, outside the sandbox. Call it after a change to a dependency manifest or lockfile. It takes no input.",
+      "Run the Workspace's configured worktree setup (linked paths, then each setup command, such as a dependency install) in this Run's worktree, outside the sandbox. Call it when dependencies are missing or after a change to a dependency manifest or lockfile. It takes no input. It returns `completed`, `failed` with the failed command and its output tail, or `unconfigured` when the Workspace declares no worktree setup and nothing ran.",
     inputSchema,
-  }).server((_input, context) =>
-    runPromise(
-      setup.pipe(
-        Effect.match({
-          onFailure: failedSetup,
-          onSuccess: () => ({ status: "completed" as const }),
-        }),
-      ),
-      { signal: context?.abortSignal },
-    ),
-  );
+  }).server((_input, context) => runPromise(outcome, { signal: context?.abortSignal }));

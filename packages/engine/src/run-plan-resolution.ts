@@ -108,7 +108,6 @@ export interface RunPlanFacts {
   readonly catalog: WorkflowCatalog;
   readonly outputWorkspaces: ReadonlyArray<WorkspaceId>;
   readonly workspaceCheckout: string | null;
-  readonly worktreeSetup: ReadonlyArray<string>;
   readonly instructions: AssembledContext;
   readonly previousResultIssues: string | null;
   readonly resendRequest: string | null;
@@ -129,10 +128,8 @@ const actionToolsFor = (operation: WorkflowOperation, catalog: WorkflowCatalog) 
     .flatMap(({ entry }) => actionEntryFor(entry)?.tools ?? []);
 };
 
-const worktreeToolsFor = ({ operation, worktreeSetup }: RunPlanFacts): ReadonlyArray<EngineToolName> => {
-  const writableRunWithSetup = operation.permissionProfile !== "read-only" && worktreeSetup.length > 0;
-  return writableRunWithSetup ? ["worktree-setup"] : [];
-};
+const worktreeToolsFor = ({ operation }: RunPlanFacts): ReadonlyArray<EngineToolName> =>
+  operation.permissionProfile === "read-only" ? [] : ["worktree-setup"];
 
 const engineToolsFor = (facts: RunPlanFacts) =>
   new Set([...actionToolsFor(facts.operation, facts.catalog), ...worktreeToolsFor(facts)]);

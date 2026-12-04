@@ -17,6 +17,7 @@ import type { TriggerAdmission } from "./trigger-observation-admission";
 import type { EngineToolName } from "./workflow-action-entry";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorktreeManager } from "./worktree";
+import type { WorktreeSettings } from "./worktree-settings";
 import * as WorktreeSetupTool from "./worktree-setup-tool";
 
 export interface RunWorktree {
@@ -40,6 +41,9 @@ const publicationOrigin = ({ run, admission }: RunAndAdmission) => {
   });
 };
 
+const declaresSetup = (settings?: WorktreeSettings) =>
+  (settings?.setup?.length ?? 0) + (settings?.linkPaths?.length ?? 0) > 0;
+
 export const make = Effect.gen(function* () {
   const issueTracker = yield* IssueTracker;
   const sourceControl = Option.getOrNull(yield* Effect.serviceOption(SourceControlProvider));
@@ -54,8 +58,12 @@ export const make = Effect.gen(function* () {
     if (!canRunSetup) return [];
     const runPromise = yield* FiberSet.makeRuntimePromise();
     const oneSetupAtATime = yield* Semaphore.make(1);
-    const setup = oneSetupAtATime.withPermit(worktrees.setup(runWorktree.workspace, runWorktree.path));
-    return [WorktreeSetupTool.make(setup, runPromise)];
+    const outcome = declaresSetup(runWorktree.workspace.config.worktrees)
+      ? WorktreeSetupTool.outcomeOf(
+          oneSetupAtATime.withPermit(worktrees.setup(runWorktree.workspace, runWorktree.path)),
+        )
+      : WorktreeSetupTool.unconfigured;
+    return [WorktreeSetupTool.make(outcome, runPromise)];
   });
 
   const publicationTools = Effect.fn("WorkflowRun.publicationTools")(function* (
