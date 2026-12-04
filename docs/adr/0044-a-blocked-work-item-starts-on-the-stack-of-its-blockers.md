@@ -65,9 +65,11 @@ notes are not in the repository, so this section holds each finding that the dec
 a catalog entry beside _Issue is not blocked_, for each issue tracker. A Workflow author selects
 one of the two on a Trigger. No Workspace setting turns it on, and the first filter does not
 change. The Engine finds a blocker's pull request by its link key. Each open pull request counts,
-including a draft and a pull request that a person opened. A pull request from a fork does not
-count: it cannot be in a stack. When the Engine cannot read the blockers or the open pull requests,
-the item waits, with the reason.
+including a draft. The pull request must come from the connected account or from an author with
+`OWNER`, `MEMBER`, or `COLLABORATOR` association, the same rule as the pull request Trigger source.
+An outsider can open a pull request from a same-repository branch, so an outsider's pull request
+does not count. A pull request from a fork does not count: it cannot be in a stack. When the Engine
+cannot read the blockers or the open pull requests, the item waits, with the reason.
 
 **The Work item is stacked on the top of the stack that holds its blockers.** A **stack** is
 GitHub's object: one line of pull requests, each with the branch of the one below as its base. An
@@ -224,6 +226,8 @@ Each row is a level that the Engine reads, not an event that it receives.
 - The Engine can create a stack that holds a person's pull request. To unstack reverses it.
 - A blocker whose branch does not match its link key has no pull request that the Engine can find.
   Its dependents wait, as before.
+- A blocker whose only open pull request is from an untrusted author has no pull request that the
+  Engine can find. Its dependents wait.
 - The tool is proved on Claude Code first. Cursor has no test that passes an Engine tool.
 - The strength of each borrow: a child cut from the head of the pull request below is a
   **convergence** (Graphite, Git Town, GitHub stacks, `spr`, Gerrit). One tool that makes the remote

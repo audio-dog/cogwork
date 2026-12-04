@@ -44,7 +44,13 @@ import {
   type TriggerSource,
   type TriggerSubscription,
 } from "../trigger-source";
-import type { GitHubClientService, RawPull, RawPullDetail } from "./client";
+import {
+  type GitHubClientService,
+  type RawPull,
+  type RawPullDetail,
+  trustedPullAuthor,
+  writeAccess,
+} from "./client";
 import { trustedBotFeedback } from "./feedback";
 import { hasCogworkMarker } from "./markers";
 import { feedbackOf, readPullRequestProse } from "./pull-request-prose";
@@ -95,13 +101,7 @@ export const githubPullRequestEntries = [
   ),
 ];
 
-const personAssociations = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
 const conditionEntries = conditionEntryKeys(githubPullRequestEntries);
-
-const isTrustedBy =
-  (actorLogin: string) =>
-  ({ authorAssociation, authorLogin }: RawPull) =>
-    authorLogin === actorLogin || personAssociations.has(authorAssociation);
 
 const itemRef = (workspace: RegistryState["workspaces"][number], pull: RawPull): WorkItemRef =>
   WorkItemRef.cases.PullRequest.make(
@@ -191,7 +191,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
             comment.atMillis > cutoff &&
             comment.authorType !== "Bot" &&
             !target.botAllowlist.has(comment.authorLogin) &&
-            personAssociations.has(comment.authorAssociation) &&
+            writeAccess.has(comment.authorAssociation) &&
             !hasCogworkMarker(comment.body),
         )
         .map(
@@ -264,7 +264,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
   }
   const actorLogin = yield* client.authenticatedLogin(target);
   const since = cursor === undefined ? 0 : Math.max(0, cursor - providerModifiedSinceGraceMillis);
-  const trustedPulls = (yield* client.listPulls(target)).filter(isTrustedBy(actorLogin));
+  const trustedPulls = (yield* client.listPulls(target)).filter(trustedPullAuthor(actorLogin));
   const observesCondition = selected.some(({ entry }) => conditionEntries.has(entry));
   const pulls =
     cursor === undefined || observesCondition
@@ -341,7 +341,7 @@ const pullEndRules: ReadonlyArray<{
   { holds: ({ merged }) => merged, reason: ({ number }) => `#${number} is merged` },
   { holds: ({ state }) => state === "closed", reason: ({ number }) => `#${number} is closed` },
   {
-    holds: (detail, actorLogin) => !isTrustedBy(actorLogin)(detail),
+    holds: (detail, actorLogin) => !trustedPullAuthor(actorLogin)(detail),
     reason: ({ number }) => `#${number} is not from a trusted author`,
   },
 ];
@@ -365,7 +365,7 @@ const readPullReport = Effect.fn("GitHubPullRequestTriggerSource.readPullReport"
     },
   );
   const now = yield* Clock.currentTimeMillis;
-  const trusted = pulls.filter(isTrustedBy(actorLogin)).filter(({ number }) => number === ref.number);
+  const trusted = pulls.filter(trustedPullAuthor(actorLogin)).filter(({ number }) => number === ref.number);
   const observed = yield* Effect.forEach(
     trusted,
     (pull) => readPull(client, target, workspace, selected, pull, now, seenConflicts),

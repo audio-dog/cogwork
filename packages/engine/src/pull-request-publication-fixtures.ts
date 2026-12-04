@@ -44,6 +44,7 @@ export const openPullRequestIn = (
   baseBranch: "main",
   draft: false,
   author: "cogwork",
+  trustedAuthor: true,
   closingIssueNumbers: [],
   sameRepositoryHead: true,
   stack,
