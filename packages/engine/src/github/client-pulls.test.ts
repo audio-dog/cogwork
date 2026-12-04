@@ -1,33 +1,62 @@
-import { assert, describe, it } from "@effect/vitest";
+import { assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Result from "effect/Result";
-import { vi } from "vitest";
 
 import type { PullRequestState } from "../source-control";
 import { GitHubClient } from "./client";
 import { fetchLayer, jsonResponse, repo } from "./client-fixtures";
 
-describe("GitHub pull request reads", () => {
-  it.effect("reads the details URL, title, and summary of a check run", () => {
-    const fetch = vi.fn<typeof globalThis.fetch>(() =>
-      Promise.resolve(
-        jsonResponse({
-          check_runs: [
-            {
-              name: "format-and-lint",
-              status: "completed",
-              conclusion: "failure",
-              started_at: "2026-11-18T12:00:00Z",
-              completed_at: "2026-11-18T12:01:00Z",
-              details_url: "https://github.com/colonylabs/cogwork/actions/runs/1",
-              output: { title: "1 lint error", summary: "noUnusedImports in src/index.ts" },
-            },
-          ],
-        }),
-      ),
-    );
+const readRefs = "GET https://api.github.com/repos/colonylabs/cogwork/git/matching-refs/heads/480-work-item";
+const deleteRef = "DELETE https://api.github.com/repos/colonylabs/cogwork/git/refs/heads/480-work-item";
+const requestLine = (request: Request) => `${request.method} ${request.url}`;
 
-    return Effect.gen(function* () {
+const deletesOnlyTheExactBranch = ({
+  refs,
+  requests,
+}: {
+  readonly refs: ReadonlyArray<string>;
+  readonly requests: ReadonlyArray<string>;
+}) => {
+  const fetch = vi.fn<typeof globalThis.fetch>((input, init) =>
+    Promise.resolve(
+      new Request(input, init).method === "DELETE"
+        ? new Response(null, { status: 204 })
+        : jsonResponse(refs.map((ref) => ({ ref }))),
+    ),
+  );
+
+  return Effect.gen(function* () {
+    const client = yield* GitHubClient;
+    yield* client.deleteBranch(repo, "480-work-item");
+
+    assert.deepStrictEqual(
+      fetch.mock.calls.map(([input, init]) => requestLine(new Request(input, init))),
+      requests,
+    );
+  }).pipe(Effect.provide(fetchLayer(fetch)));
+};
+
+describe("GitHub pull request reads", () => {
+  const checkRunFetch = vi.fn<typeof globalThis.fetch>(() =>
+    Promise.resolve(
+      jsonResponse({
+        check_runs: [
+          {
+            name: "format-and-lint",
+            status: "completed",
+            conclusion: "failure",
+            started_at: "2026-11-18T12:00:00Z",
+            completed_at: "2026-11-18T12:01:00Z",
+            details_url: "https://github.com/colonylabs/cogwork/actions/runs/1",
+            output: { title: "1 lint error", summary: "noUnusedImports in src/index.ts" },
+          },
+        ],
+      }),
+    ),
+  );
+
+  it.effect("reads the details URL, title, and summary of a check run", () =>
+    Effect.gen(function* () {
       const client = yield* GitHubClient;
       const [check] = yield* client.listCheckRuns(repo, "head-sha");
 
@@ -39,28 +68,28 @@ describe("GitHub pull request reads", () => {
           "noUnusedImports in src/index.ts",
         ],
       );
-    }).pipe(Effect.provide(fetchLayer(fetch)));
-  });
+    }).pipe(Effect.provide(fetchLayer(checkRunFetch))),
+  );
 
-  it.effect("identifies a check run from GitHub Actions by its job id", () => {
-    const run = {
-      status: "completed",
-      conclusion: "failure",
-      started_at: "2026-11-18T12:00:00Z",
-      completed_at: "2026-11-18T12:01:00Z",
-    };
-    const fetch = vi.fn<typeof globalThis.fetch>(() =>
-      Promise.resolve(
-        jsonResponse({
-          check_runs: [
-            { ...run, id: 136510915743, name: "test", app: { slug: "github-actions" } },
-            { ...run, id: 42, name: "external-ci", app: { slug: "circleci-checks" } },
-          ],
-        }),
-      ),
-    );
+  const completedRun = {
+    status: "completed",
+    conclusion: "failure",
+    started_at: "2026-11-18T12:00:00Z",
+    completed_at: "2026-11-18T12:01:00Z",
+  };
+  const actionsCheckRunFetch = vi.fn<typeof globalThis.fetch>(() =>
+    Promise.resolve(
+      jsonResponse({
+        check_runs: [
+          { ...completedRun, id: 136510915743, name: "test", app: { slug: "github-actions" } },
+          { ...completedRun, id: 42, name: "external-ci", app: { slug: "circleci-checks" } },
+        ],
+      }),
+    ),
+  );
 
-    return Effect.gen(function* () {
+  it.effect("identifies a check run from GitHub Actions by its job id", () =>
+    Effect.gen(function* () {
       const client = yield* GitHubClient;
       const checks = yield* client.listCheckRuns(repo, "head-sha");
 
@@ -71,25 +100,25 @@ describe("GitHub pull request reads", () => {
           ["external-ci", null],
         ],
       );
-    }).pipe(Effect.provide(fetchLayer(fetch)));
-  });
+    }).pipe(Effect.provide(fetchLayer(actionsCheckRunFetch))),
+  );
 
-  it.effect("reads a GitHub Actions job log once and returns its failure excerpt", () => {
-    const fetch = vi.fn<typeof globalThis.fetch>(() =>
-      Promise.resolve(
-        new Response(
-          [
-            "2026-11-20T19:17:20.7817347Z  FAIL  src/index.test.ts > adds",
-            "2026-11-20T19:17:20.7819334Z AssertionError: expected 3 to equal 4",
-            "2026-11-20T19:17:21.2746667Z ##[error]Process completed with exit code 1.",
-            "2026-11-20T19:17:22.2697674Z Cleaning up orphan processes",
-          ].join("\n"),
-          { status: 200, headers: { "content-type": "text/plain" } },
-        ),
+  const jobLogFetch = vi.fn<typeof globalThis.fetch>(() =>
+    Promise.resolve(
+      new Response(
+        [
+          "2026-11-20T19:17:20.7817347Z  FAIL  src/index.test.ts > adds",
+          "2026-11-20T19:17:20.7819334Z AssertionError: expected 3 to equal 4",
+          "2026-11-20T19:17:21.2746667Z ##[error]Process completed with exit code 1.",
+          "2026-11-20T19:17:22.2697674Z Cleaning up orphan processes",
+        ].join("\n"),
+        { status: 200, headers: { "content-type": "text/plain" } },
       ),
-    );
+    ),
+  );
 
-    return Effect.gen(function* () {
+  it.effect("reads a GitHub Actions job log once and returns its failure excerpt", () =>
+    Effect.gen(function* () {
       const client = yield* GitHubClient;
       const first = yield* client.getActionsJobLogExcerpt(repo, 136510915743);
       const second = yield* client.getActionsJobLogExcerpt(repo, 136510915743);
@@ -100,28 +129,28 @@ describe("GitHub pull request reads", () => {
       );
       assert.strictEqual(second, first);
       assert.deepStrictEqual(
-        fetch.mock.calls.map(([input]) => new Request(input).url),
+        jobLogFetch.mock.calls.map(([input]) => new Request(input).url),
         ["https://api.github.com/repos/colonylabs/cogwork/actions/jobs/136510915743/logs"],
       );
-    }).pipe(Effect.provide(fetchLayer(fetch)));
-  });
+    }).pipe(Effect.provide(fetchLayer(jobLogFetch))),
+  );
 
-  it.effect("reads the mergeable state and description of a pull request", () => {
-    const fetch = vi.fn<typeof globalThis.fetch>(() =>
-      Promise.resolve(
-        jsonResponse({
-          number: 480,
-          title: "Review this change",
-          body: "Please review the implementation.",
-          user: { login: "cogwork[bot]" },
-          head: { sha: "head-sha", ref: "480-work-item" },
-          base: { sha: "base-sha", ref: "main" },
-          mergeable_state: "dirty",
-        }),
-      ),
-    );
+  const pullDetailFetch = vi.fn<typeof globalThis.fetch>(() =>
+    Promise.resolve(
+      jsonResponse({
+        number: 480,
+        title: "Review this change",
+        body: "Please review the implementation.",
+        user: { login: "cogwork[bot]" },
+        head: { sha: "head-sha", ref: "480-work-item" },
+        base: { sha: "base-sha", ref: "main" },
+        mergeable_state: "dirty",
+      }),
+    ),
+  );
 
-    return Effect.gen(function* () {
+  it.effect("reads the mergeable state and description of a pull request", () =>
+    Effect.gen(function* () {
       const client = yield* GitHubClient;
       const pull = yield* client.getPull(repo, 480);
 
@@ -129,8 +158,11 @@ describe("GitHub pull request reads", () => {
         [pull.mergeableState, pull.body],
         ["dirty", "Please review the implementation."],
       );
-    }).pipe(Effect.provide(fetchLayer(fetch)));
-  });
+    }).pipe(Effect.provide(fetchLayer(pullDetailFetch))),
+  );
+
+  const respondingWith = (response: Response) =>
+    vi.fn<typeof globalThis.fetch>(() => Promise.resolve(response));
 
   const pullState = (fields: { readonly state: string; readonly merged: boolean }) => ({
     head: { ref: "1451-work-item" },
@@ -165,10 +197,8 @@ describe("GitHub pull request reads", () => {
       response: jsonResponse({ message: "Not Found" }, 404),
       outcome: Result.fail("unavailable: GitHub request failed (404)"),
     },
-  ])("$case", ({ response, outcome }) => {
-    const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(response));
-
-    return Effect.gen(function* () {
+  ])("$case", ({ response, outcome }) =>
+    Effect.gen(function* () {
       const client = yield* GitHubClient;
       const result = yield* Effect.result(client.getPullState(repo, 1451));
 
@@ -176,12 +206,8 @@ describe("GitHub pull request reads", () => {
         Result.mapError(result, ({ reason, message }) => `${reason}: ${message}`),
         outcome,
       );
-    }).pipe(Effect.provide(fetchLayer(fetch)));
-  });
-
-  const readRefs =
-    "GET https://api.github.com/repos/colonylabs/cogwork/git/matching-refs/heads/480-work-item";
-  const deleteRef = "DELETE https://api.github.com/repos/colonylabs/cogwork/git/refs/heads/480-work-item";
+    }).pipe(Effect.provide(fetchLayer(respondingWith(response)))),
+  );
 
   it.effect.each([
     {
@@ -195,26 +221,5 @@ describe("GitHub pull request reads", () => {
       refs: ["refs/heads/480-work-item-2"],
       requests: [readRefs],
     },
-  ])("$case", ({ refs, requests }) => {
-    const fetch = vi.fn<typeof globalThis.fetch>((input, init) =>
-      Promise.resolve(
-        new Request(input, init).method === "DELETE"
-          ? new Response(null, { status: 204 })
-          : jsonResponse(refs.map((ref) => ({ ref }))),
-      ),
-    );
-
-    return Effect.gen(function* () {
-      const client = yield* GitHubClient;
-      yield* client.deleteBranch(repo, "480-work-item");
-
-      assert.deepStrictEqual(
-        fetch.mock.calls.map(([input, init]) => {
-          const request = new Request(input, init);
-          return `${request.method} ${request.url}`;
-        }),
-        requests,
-      );
-    }).pipe(Effect.provide(fetchLayer(fetch)));
-  });
+  ])("$case", deletesOnlyTheExactBranch);
 });

@@ -56,8 +56,7 @@ describe("TriggerObservation", () => {
         observe: unused,
         startOver: unused,
       };
-      const observation = yield* make.pipe(
-        Effect.provide(observationServicesLayer),
+      const observation = yield* Effect.provide(make, observationServicesLayer).pipe(
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true)))),
         Effect.provideService(Coordination, makeCoordination(authority, authority)),
         Effect.provideService(TriggerSources, []),

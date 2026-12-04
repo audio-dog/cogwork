@@ -69,18 +69,18 @@ export const makeContributionSettingUpdate = Effect.fn("commands.makeContributio
   });
 });
 
+const contributionSettingLine = (row: ControlStore["contributionSettings"][number]) => {
+  const scope = ContributionSettingScope.match(row.scope, {
+    SettingsProfile: () => "profile",
+    PrivateWorkspaceOverlay: ({ workspace }) => `overlay:${workspace}`,
+  });
+  const diagnostic = row.diagnostic ? ` (${row.diagnostic._tag.toLowerCase()})` : "";
+  return `${row.contribution.id} [${scope}]: ${row.enabled ? "on" : "off"}${diagnostic}`;
+};
+
 export const formatContributionSettings = (controlStore: ControlStore) => {
   if (controlStore.contributionSettings.length === 0) return "(no contribution settings)";
-  return controlStore.contributionSettings
-    .map((row) => {
-      const scope = ContributionSettingScope.match(row.scope, {
-        SettingsProfile: () => "profile",
-        PrivateWorkspaceOverlay: ({ workspace }) => `overlay:${workspace}`,
-      });
-      const diagnostic = row.diagnostic ? ` (${row.diagnostic._tag.toLowerCase()})` : "";
-      return `${row.contribution.id} [${scope}]: ${row.enabled ? "on" : "off"}${diagnostic}`;
-    })
-    .join("\n");
+  return controlStore.contributionSettings.map(contributionSettingLine).join("\n");
 };
 
 const showContributionSettings = Effect.fn("commands.showContributionSettings")(function* (

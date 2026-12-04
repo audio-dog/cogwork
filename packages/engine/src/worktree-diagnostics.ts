@@ -7,8 +7,7 @@ export const logRemovalFailure = Effect.fn("Worktree.logRemovalFailure")(functio
   message: string,
 ) {
   yield* Effect.logWarning("worktree removal failed", { path, message });
-  return null;
-});
+}, Effect.as(null));
 
 export const logMissingRemote = Effect.fn("Worktree.logMissingRemote")(function* (
   remote: string,

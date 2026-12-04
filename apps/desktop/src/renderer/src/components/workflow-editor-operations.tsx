@@ -22,8 +22,10 @@ import {
 } from "@cogwork/ui/components/dropdown-menu";
 import { ScrollArea } from "@cogwork/ui/components/scroll-area";
 import { Separator } from "@cogwork/ui/components/separator";
+import { useAtom } from "@effect/atom-react";
 import { RiAddLine, RiCloseLine, RiPlugLine, RiRobot2Line, RiToolsLine } from "@remixicon/react";
-import { type ComponentType, createContext, type ReactNode, use, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentType, createContext, type ReactNode, use, useId } from "react";
 
 import { kindIcons } from "../features/configuration-icons";
 import { kindLabelsPlural } from "../features/configuration-model";
@@ -190,31 +192,34 @@ function ToolItem({ need, children }: { readonly need: NeedChoice; readonly chil
   );
 }
 
-function ToolsCascade() {
+function NeedKindSubmenu({ kind, label, Icon }: (typeof needGroups)[number]) {
   const {
     state: { needs },
   } = useWorkflowSession();
+  const inGroup = needs.filter((need) => need.kind === kind);
+  return inGroup.length > 0 ? (
+    <DropdownMenuSub>
+      <DropdownMenuSubTrigger label={label}>
+        <Icon className="text-muted-foreground" />
+        <span className="flex-1 truncate">{label}</span>
+      </DropdownMenuSubTrigger>
+      <DropdownMenuSubContent className="max-h-72 min-w-56">
+        <DropdownMenuGroup>
+          {inGroup.map((need) => (
+            <ToolItem key={need.identity} need={need} />
+          ))}
+        </DropdownMenuGroup>
+      </DropdownMenuSubContent>
+    </DropdownMenuSub>
+  ) : null;
+}
+
+function ToolsCascade() {
   return (
     <DropdownMenuGroup>
-      {needGroups.map(({ kind, label, Icon }) => {
-        const inGroup = needs.filter((need) => need.kind === kind);
-        if (inGroup.length === 0) return null;
-        return (
-          <DropdownMenuSub key={kind}>
-            <DropdownMenuSubTrigger label={label}>
-              <Icon className="text-muted-foreground" />
-              <span className="flex-1 truncate">{label}</span>
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent className="max-h-72 min-w-56">
-              <DropdownMenuGroup>
-                {inGroup.map((need) => (
-                  <ToolItem key={need.identity} need={need} />
-                ))}
-              </DropdownMenuGroup>
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-        );
-      })}
+      {needGroups.map((group) => (
+        <NeedKindSubmenu key={group.kind} kind={group.kind} label={group.label} Icon={group.Icon} />
+      ))}
     </DropdownMenuGroup>
   );
 }
@@ -242,13 +247,15 @@ function ToolsSearch() {
   );
 }
 
+const toolsQueryAtom = Atom.family((_instance: string) => Atom.make(""));
+
 function OperationTools({ operation }: { readonly operation: WorkflowOperation }) {
   const { actions } = useWorkingCopy();
   const {
     state: { needs },
   } = useWorkflowSession();
   const dismissImportReview = useDismissImportReview();
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useAtom(toolsQueryAtom(useId()));
   const nameOf = (identity: NeedIdentity) =>
     needs.find((need) => need.identity === identity)?.name ?? identity;
   const setRequires = (requires: ReadonlyArray<NeedIdentity>) => {

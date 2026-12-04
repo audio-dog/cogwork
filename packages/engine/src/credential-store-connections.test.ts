@@ -109,9 +109,11 @@ describe("CredentialStore (Connections)", () => {
   it.effect("prefers a Granola API key when the Connection also has a browser grant", () =>
     Effect.gen(function* () {
       const id = connectionId("granola/person@example.com");
-      const grant = {
-        ...stored("person@example.com", storedToken(far, "oauth-token")),
+      const grant: StoredCredential = {
         issueTracker: "granola",
+        organization: "person@example.com",
+        actorUserId: "bot-person@example.com",
+        token: storedToken(far, "oauth-token"),
       };
       const store = make({
         stored: {

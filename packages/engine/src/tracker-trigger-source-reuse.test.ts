@@ -49,8 +49,9 @@ describe("reuses the reads of an issue whose change time did not move", () => {
     const listed: Array<PollState> = [];
     const current = () => listed.at(-1) ?? { items: [] };
     const record = (read: string) => reads.push({ poll: listed.length, read });
+    const base = tracker({});
     return {
-      ...tracker({}),
+      ...base,
       openItemsWithLabel: () => {
         const state = states[listed.length] ?? { items: [] };
         listed.push(state);
@@ -76,8 +77,9 @@ describe("reuses the reads of an issue whose change time did not move", () => {
     };
   };
 
+  const labelled = subscription(issueHasLabelKey, "labelled");
   const subscriptions = [
-    { ...subscription(issueHasLabelKey, "labelled"), filters: [issueNotBlockedKey] },
+    { ...labelled, filters: [issueNotBlockedKey] },
     subscription(newCommentKey, "commented"),
   ];
 
@@ -86,10 +88,13 @@ describe("reuses the reads of an issue whose change time did not move", () => {
     polls: number,
   ) {
     const emitted: Array<ConditionState | TriggerEvent> = [];
-    const observing = yield* source.observe(subscriptions).pipe(
-      Stream.runForEach((event) => Effect.sync(() => emitted.push(event))),
-      Effect.forkChild({ startImmediately: true }),
-    );
+    const emit = (event: ConditionState | TriggerEvent) =>
+      Effect.sync(() => {
+        emitted.push(event);
+      });
+    const observing = yield* source
+      .observe(subscriptions)
+      .pipe(Stream.runForEach(emit), Effect.forkChild({ startImmediately: true }));
     const perPoll = yield* Effect.forEach(
       Array.from({ length: polls }, (_, poll) => poll),
       (poll) =>
@@ -113,7 +118,7 @@ describe("reuses the reads of an issue whose change time did not move", () => {
       "github",
       countingTracker(states, reads),
       emptyService.openPullRequests,
-      Effect.succeed(registryState),
+      Effect.succeed({ ...registryState }),
       null,
     );
 

@@ -555,9 +555,14 @@ export type BoardResult = Data.TaggedEnum<{
 
 export const BoardResult = Data.taggedEnum<BoardResult>();
 
-export function useBoard(): BoardResult {
-  const session = useActivitySession();
+const boardResultOf = (session: ActivitySession): BoardResult => {
   if (session.connection === "lost") return BoardResult.Failure();
   if (session.connection === "connecting") return BoardResult.Initial();
   return BoardResult.Success({ board: session.board, previews: previewMap(session.previews) });
+};
+
+export const boardResultAtom = Atom.map(activitySessionAtom, boardResultOf);
+
+export function useBoard(): BoardResult {
+  return boardResultOf(useActivitySession());
 }

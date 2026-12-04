@@ -150,8 +150,7 @@ const paginationCursor = Effect.fn("GranolaSource.paginationCursor")(function* (
   hasMore: boolean,
   cursor: string | null | undefined,
 ) {
-  if (!hasMore) return null;
-  return yield* requiredPaginationCursor(cursor);
+  return hasMore ? yield* requiredPaginationCursor(cursor) : null;
 });
 
 const attendeeText = (value: typeof RestAttendee.Type) => {
@@ -164,11 +163,19 @@ const hasText = (value: string | null | undefined) => Boolean(value?.trim());
 const transcriptSegments = (value: (typeof RestNote.Type)["transcript"]) =>
   Array.isArray(value) ? value : [{ speaker: undefined, text: value ?? "" }];
 
+const speakerLine = (speaker: string | undefined, text: string) =>
+  hasText(speaker) ? `${speaker}: ${text}` : text;
+
+const transcriptLines = ({
+  speaker,
+  text,
+}: {
+  readonly speaker?: string | undefined;
+  readonly text: string;
+}) => (hasText(text) ? [speakerLine(speaker, text)] : []);
+
 const transcriptText = (value: (typeof RestNote.Type)["transcript"]) => {
-  const lines = transcriptSegments(value).flatMap(({ speaker, text }) => {
-    if (!hasText(text)) return [];
-    return [hasText(speaker) ? `${speaker}: ${text}` : text];
-  });
+  const lines = transcriptSegments(value).flatMap(transcriptLines);
   return lines.length === 0 ? null : lines.join("\n");
 };
 
@@ -190,34 +197,31 @@ const decodeRestPage = flow(
   ),
 );
 
+const restNoteSnapshot = (connection: ConnectionId, now: number) => (note: typeof RestNote.Type) =>
+  Effect.map(timestampOf(note.updated_at, now), (updatedAtMillis) => ({
+    connection,
+    noteId: note.id,
+    updatedAt: note.updated_at,
+    updatedAtMillis,
+    title: note.title,
+    attendees: (note.attendees ?? []).map(attendeeText),
+    calendarEvent: note.calendar_event ?? "",
+    summary: [note.summary_markdown, note.summary_text, note.summary].find(hasText) ?? null,
+    transcript: transcriptText(note.transcript),
+  }));
+
+const restNoteSnapshots = (connection: ConnectionId, page: typeof RestPage.Type, now: number) =>
+  Effect.forEach("data" in page ? page.data : page.notes, restNoteSnapshot(connection, now), {
+    concurrency: 1,
+  });
+
 const restPage = (connection: ConnectionId, page: typeof RestPage.Type) =>
   Clock.currentTimeMillis.pipe(
-    Effect.flatMap((now) => {
-      const notes = "data" in page ? page.data : page.notes;
-      return Effect.forEach(
-        notes,
-        (note) =>
-          timestampOf(note.updated_at, now).pipe(
-            Effect.map((updatedAtMillis) => ({
-              connection,
-              noteId: note.id,
-              updatedAt: note.updated_at,
-              updatedAtMillis,
-              title: note.title,
-              attendees: (note.attendees ?? []).map(attendeeText),
-              calendarEvent: note.calendar_event ?? "",
-              summary: [note.summary_markdown, note.summary_text, note.summary].find(hasText) ?? null,
-              transcript: transcriptText(note.transcript),
-            })),
-          ),
-        { concurrency: 1 },
-      ).pipe(
-        Effect.zipWith(
-          paginationCursor(page.has_more === true, page.next_cursor),
-          (notes, nextCursor) => ({ notes, nextCursor }) satisfies AdapterPage,
-        ),
-      );
-    }),
+    Effect.flatMap((now) => restNoteSnapshots(connection, page, now)),
+    Effect.zipWith(
+      paginationCursor(page.has_more === true, page.next_cursor),
+      (notes, nextCursor) => ({ notes, nextCursor }) satisfies AdapterPage,
+    ),
   );
 
 const xmlText = (value: string) =>
@@ -243,17 +247,19 @@ const childText = (text: string, tags: ReadonlyArray<string>) =>
     .flatMap((match) => (match?.[1] === undefined ? [] : [xmlText(match[1])]))
     .find(hasText) ?? null;
 
+const participantText = (match: RegExpMatchArray) => {
+  const attributes = attributesOf(match[1] ?? "");
+  const value = [attributes.name, attributes.email]
+    .filter((member): member is string => member !== undefined)
+    .join(" · ");
+  return value === "" ? [] : [value];
+};
+
 const attendeeTextFrom = (body: string) => {
   const container = body.match(/<known_participants(?:\s[^>]*)?>([\s\S]*?)<\/known_participants>/i)?.[1];
   if (!container) return [];
   const listed = [...container.matchAll(/<(?:participant|attendee)\s+([^>]*?)(?:\/?>)/gi)].flatMap(
-    (match) => {
-      const attributes = attributesOf(match[1] ?? "");
-      const value = [attributes.name, attributes.email]
-        .filter((member): member is string => member !== undefined)
-        .join(" · ");
-      return value === "" ? [] : [value];
-    },
+    participantText,
   );
   if (listed.length > 0) return listed;
   const text = xmlText(container.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "));
@@ -378,44 +384,52 @@ const readPages = (read: (cursor: string | null) => Effect.Effect<AdapterPage, S
 const sourceFailure = (error: GranolaHttpFailure) =>
   adapterFailure(error.reason, error.message, error.retryAfterMillis);
 
+const restNotesUrl = (updatedAfterMillis: number, cursor: string | null) => {
+  const url = new URL(restEndpoint);
+  url.searchParams.set("updated_after", isoInstant(updatedAfterMillis));
+  if (cursor !== null) url.searchParams.set("cursor", cursor);
+  return url.toString();
+};
+
 const restAdapter = (client: HttpClient.HttpClient) =>
   ({
     read: (credential, connection, updatedAfterMillis) =>
-      readPages((cursor) => {
-        const url = new URL(restEndpoint);
-        url.searchParams.set("updated_after", isoInstant(updatedAfterMillis));
-        if (cursor !== null) url.searchParams.set("cursor", cursor);
-        return granolaHttpOf(client)
-          .execute(credential, HttpClientRequest.get(url.toString()))
+      readPages((cursor) =>
+        granolaHttpOf(client)
+          .execute(credential, HttpClientRequest.get(restNotesUrl(updatedAfterMillis, cursor)))
           .pipe(
             Effect.mapError(sourceFailure),
             Effect.flatMap(decodeRestPage),
             Effect.flatMap((page) => restPage(connection, page)),
-          );
-      }),
+          ),
+      ),
   }) satisfies GranolaSourceAdapter;
+
+const listMeetingsRequest = (updatedAfterMillis: number, cursor: string | null) => {
+  const updatedAfter = { updated_after: isoInstant(updatedAfterMillis) };
+  return HttpClientRequest.bodyJson(HttpClientRequest.post(mcpEndpoint), {
+    jsonrpc: "2.0",
+    id: cursor ?? "first",
+    method: "tools/call",
+    params: {
+      name: "list_meetings",
+      arguments: cursor === null ? updatedAfter : { ...updatedAfter, cursor },
+    },
+  });
+};
 
 const mcpAdapter = (client: HttpClient.HttpClient) =>
   ({
     read: (credential, connection, updatedAfterMillis) =>
-      readPages((cursor) => {
-        const updatedAfter = { updated_after: isoInstant(updatedAfterMillis) };
-        return HttpClientRequest.bodyJson(HttpClientRequest.post(mcpEndpoint), {
-          jsonrpc: "2.0",
-          id: cursor ?? "first",
-          method: "tools/call",
-          params: {
-            name: "list_meetings",
-            arguments: cursor === null ? updatedAfter : { ...updatedAfter, cursor },
-          },
-        }).pipe(
+      readPages((cursor) =>
+        listMeetingsRequest(updatedAfterMillis, cursor).pipe(
           Effect.mapError(() => adapterFailure("unavailable", "Could not build the Granola MCP request")),
           Effect.flatMap((request) => granolaHttpOf(client).execute(credential, request)),
           Effect.catchTag("GranolaHttpFailure", (error) => Effect.fail(sourceFailure(error))),
           Effect.flatMap(decodeMcpCallResponse),
           Effect.flatMap((response) => mcpPage(connection, response)),
-        );
-      }),
+        ),
+      ),
   }) satisfies GranolaSourceAdapter;
 
 export const granolaSourceAdaptersOf = (client: HttpClient.HttpClient) =>

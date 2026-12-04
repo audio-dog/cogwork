@@ -211,6 +211,8 @@ const mergedResult = {
   answers: { done: "yes" },
   inputs: { notification: "Merged" },
 };
+const mergedTurnWithSummary = (summary: string) =>
+  resultTurn({ ...mergedResult, summary, inputs: { notification: summary } });
 
 type WorkflowRunner = Effect.Success<ReturnType<typeof testProgram>>["runner"];
 
@@ -332,10 +334,9 @@ describe("WorkflowRun", () => {
     Effect.gen(function* () {
       const git = yield* WorktreeGit;
       const recordDuringRun = Stream.unwrap(
-        Effect.map(Ref.get(git), ({ record }) => {
-          const summary = `record: ${record?.operation ?? "none"}`;
-          return resultTurn({ ...mergedResult, summary, inputs: { notification: summary } });
-        }),
+        Effect.map(Ref.get(git), ({ record }) =>
+          mergedTurnWithSummary(`record: ${record?.operation ?? "none"}`),
+        ),
       );
       const harness = yield* scriptedHarness([afterMerge(git, resultTurn(stuckResult)), recordDuringRun]);
       const { runner, notifications } = yield* checkoutProgram([], { run: harness.run });

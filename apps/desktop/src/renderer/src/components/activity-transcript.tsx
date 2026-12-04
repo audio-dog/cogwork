@@ -276,9 +276,8 @@ function Toolbar() {
 function EventEntityAction({ row }: { row: ActivityRow }) {
   const { actions } = useActivityView();
   const entity = row.entity;
-  if (!entity) return null;
-  const label = entity.type === "run" ? "Open run" : "Open item";
-  return (
+  const label = entity?.type === "run" ? "Open run" : "Open item";
+  return entity ? (
     <button
       type="button"
       title={`${label} ${entity.id}`}
@@ -289,7 +288,7 @@ function EventEntityAction({ row }: { row: ActivityRow }) {
       <span className="max-w-24 truncate">{entity.id}</span>
       <RiArrowRightUpLine className="size-3 shrink-0" />
     </button>
-  );
+  ) : null;
 }
 
 function RawPayload({ raw }: { raw: string }) {
@@ -422,8 +421,7 @@ function InlineDisclosure({ newest, previous }: { newest: ActivityRow; previous:
 
 function TranscriptGroup({ rows }: { rows: readonly ActivityRow[] }) {
   const [newest, ...previous] = rows;
-  if (!newest) return null;
-  return <InlineDisclosure newest={newest} previous={previous} />;
+  return newest ? <InlineDisclosure newest={newest} previous={previous} /> : null;
 }
 
 export function ActivityTranscript() {

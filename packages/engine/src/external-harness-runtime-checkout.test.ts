@@ -40,9 +40,7 @@ describe("external Harness runtime checkout", { timeout: 30_000 }, () => {
         const checkout = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-harness-feed-" });
         const base = descriptor(terminalEvents, new ControlledProbe());
         const harness = makeHarness({ ...base, transport: { runtimeFileDiffFeed: true } });
-        const seen: Array<AgUiEvent> = [];
-
-        yield* harness
+        const seen = yield* harness
           .run({
             plan: RunPlan.make(
               Struct.assign(request, { sandbox: Struct.assign(request.sandbox, { workspace: checkout }) }),
@@ -51,7 +49,7 @@ describe("external Harness runtime checkout", { timeout: 30_000 }, () => {
             access: ungrantedAccess,
             mcpCredentials: new Map(),
           })
-          .pipe(Stream.runForEach((event) => Effect.sync(() => seen.push(event))));
+          .pipe(Stream.runCollect);
 
         assert.isFalse(
           seen.some((event) => event.type === EventType.CUSTOM && event.name === "sandbox.file"),

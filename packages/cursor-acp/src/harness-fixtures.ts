@@ -23,6 +23,7 @@ import { memoryPersistence } from "@tanstack/ai-persistence";
 import * as ByteSize from "effect/ByteSize";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
@@ -119,6 +120,16 @@ export const cursorNetworkEnvironmentProbe = {
   NODE_EXTRA_CA_CERTS: cursorEnvironmentProbe.NODE_EXTRA_CA_CERTS,
 };
 
+const applyCursorEnvironment = () =>
+  Effect.sync(() => {
+    Object.assign(process.env, cursorEnvironmentProbe);
+  });
+
+const restoreCursorEnvironment = (original: ReadonlyArray<readonly [string, Option.Option<string>]>) =>
+  Effect.sync(() => {
+    original.forEach(([name, value]) => restoreEnvironment(name, value));
+  });
+
 export const withCursorEnvironment = <Value, Error, Requirements>(
   effect: Effect.Effect<Value, Error, Requirements>,
 ) =>
@@ -128,8 +139,8 @@ export const withCursorEnvironment = <Value, Error, Requirements>(
       (name) => Config.option(Config.String(name)).pipe(Effect.map((value) => [name, value] as const)),
       { concurrency: 1 },
     ).pipe(Effect.orDie),
-    () => Effect.sync(() => Object.assign(process.env, cursorEnvironmentProbe)).pipe(Effect.andThen(effect)),
-    (original) => Effect.sync(() => original.map(([name, value]) => restoreEnvironment(name, value))),
+    () => applyCursorEnvironment().pipe(Effect.andThen(effect)),
+    restoreCursorEnvironment,
   );
 
 export const directoryInfo = {
@@ -172,7 +183,7 @@ const harnessServices = {
   },
   fileSystem: FileSystem.makeNoop({
     access: () => Effect.void,
-    stat: () => Effect.succeed(directoryInfo),
+    stat: () => Exit.succeed(directoryInfo),
     makeTempDirectory: () => Effect.succeed("/cursor-run-cache"),
     realPath: Effect.succeed,
     remove: () => Effect.void,

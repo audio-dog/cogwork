@@ -6,6 +6,7 @@ import {
   WorkflowActionOrigin,
   WorkflowId,
   WorkItemId,
+  type WorkItemKey,
   WorkItemRef,
   WorkspaceId,
 } from "@cogwork/contracts";
@@ -15,6 +16,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as SqlClient from "effect/sql/SqlClient";
+import * as Struct from "effect/Struct";
 
 import { layer as coordinationLayer } from "./coordination-control-store";
 import * as DaemonEventBus from "./daemon-event-bus";
@@ -137,17 +139,22 @@ export class MemoryStartOvers extends Context.Service<MemoryStartOvers, Ref.Ref<
 const memoryHoldersLayer = Layer.unwrap(
   Effect.map(MemoryStartOvers, (startOvers) =>
     Layer.merge(
-      Layer.succeed(TriggerObservation, {
-        ...TriggerObservation.defaultValue(),
-        startOver: (item, deleteRecords) =>
-          deleteRecords.pipe(
-            Effect.andThen(Ref.update(startOvers, (all) => [...all, `Trigger observation ${keyOf(item)}`])),
-          ),
-      }),
-      Layer.succeed(WorkflowRun, {
-        ...WorkflowRun.defaultValue(),
-        startOver: (item) => Ref.update(startOvers, (all) => [...all, `Workflow runner ${item}`]),
-      }),
+      Layer.succeed(
+        TriggerObservation,
+        Struct.assign(TriggerObservation.defaultValue(), {
+          startOver: <E, R>(item: WorkItemRef, deleteRecords: Effect.Effect<void, E, R>) =>
+            deleteRecords.pipe(
+              Effect.andThen(Ref.update(startOvers, (all) => [...all, `Trigger observation ${keyOf(item)}`])),
+            ),
+        }),
+      ),
+      Layer.succeed(
+        WorkflowRun,
+        Struct.assign(WorkflowRun.defaultValue(), {
+          startOver: (item: WorkItemKey) =>
+            Ref.update(startOvers, (all) => [...all, `Workflow runner ${item}`]),
+        }),
+      ),
     ),
   ),
 );
@@ -194,12 +201,13 @@ export const startActiveRun = Effect.fn("test.startActiveRun")(function* (
 ) {
   const run = runOf(ref, `${keyOf(ref)}-active`);
   const started = yield* Deferred.make<void>();
+  const held = yield* Deferred.make<void>();
   yield* (yield* RunLedger).insertRun(run);
   const fiber = yield* (yield* RunControl.RunControl)
     .run(
       run.id,
       Deferred.succeed(started, undefined).pipe(
-        Effect.andThen(Effect.never),
+        Effect.andThen(Deferred.await(held)),
         Effect.onInterrupt(() => onInterrupt),
       ),
     )

@@ -406,7 +406,9 @@ const make = (
   const openPullRequests = openPullRequestsOf(client);
 
   const openPullRequestBranches = (workspace: RegisteredWorkspace) =>
-    openPullRequests(workspace).pipe(Effect.map((pulls) => pulls.map(({ headBranch }) => headBranch)));
+    sourceControlTargetFor(workspace) === null
+      ? Effect.succeed([])
+      : openPullRequests(workspace).pipe(Effect.map((pulls) => pulls.map(({ headBranch }) => headBranch)));
 
   return {
     triggerSources: [githubPullRequestTriggerSourceOf(client, registry)],

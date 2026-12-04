@@ -1,12 +1,15 @@
 import { IssueTrackerType, WorkspaceRegistration } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
+import * as SqlClient from "effect/sql/SqlClient";
 
+import { controlStoreClientLayer } from "./control-store";
 import { Git, type GitService } from "./git";
 import { layerAt, readOnlyLayerAt } from "./registry";
 
@@ -51,18 +54,16 @@ export class RemoteUrls extends Context.Service<RemoteUrls, Ref.Ref<Map<string, 
   static readonly layer = Layer.effect(RemoteUrls, Ref.make(new Map<string, string>()));
 }
 
+const knownRemoteUrl = (remoteUrl: string | undefined, checkoutPath: string, remote: string) =>
+  remoteUrl ? Exit.succeed(remoteUrl) : Effect.die(`unexpected remote ${remote} at ${checkoutPath}`);
+
 export const remoteUrlsGitLayer = Layer.effect(
   Git,
   Effect.gen(function* () {
     const remotes = yield* RemoteUrls;
     return gitService((checkoutPath, remote) =>
-      Ref.get(remotes).pipe(
-        Effect.flatMap((values) => {
-          const remoteUrl = values.get(`${checkoutPath}:${remote}`);
-          return remoteUrl
-            ? Effect.succeed(remoteUrl)
-            : Effect.die(`unexpected remote ${remote} at ${checkoutPath}`);
-        }),
+      Effect.flatMap(Ref.get(remotes), (values) =>
+        knownRemoteUrl(values.get(`${checkoutPath}:${remote}`), checkoutPath, remote),
       ),
     );
   }),
@@ -97,3 +98,8 @@ export const makeProbedCheckout = Effect.fn("test.makeProbedCheckout")(function*
   );
   return checkoutPath;
 });
+
+export const withControlStoreSql = <A, E, R>(
+  storePath: string,
+  use: (sql: SqlClient.SqlClient) => Effect.Effect<A, E, R>,
+) => Effect.flatMap(SqlClient.SqlClient, use).pipe(Effect.provide(controlStoreClientLayer(storePath)));

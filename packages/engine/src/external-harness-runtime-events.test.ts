@@ -1,11 +1,10 @@
 import { agUiIsFileDiffEvent, FILE_DIFF_EVENT, type RunRecord } from "@cogwork/contracts";
-import { assert, describe, it } from "@effect/vitest";
+import { afterEach, assert, describe, it, vi } from "@effect/vitest";
 import { EventType, type StreamChunk } from "@tanstack/ai";
 import { createSecrets, getSandboxPolicy, getWorkspaceProjection } from "@tanstack/ai-sandbox";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
-import { afterEach, vi } from "vitest";
 
 import {
   ControlledProbe,

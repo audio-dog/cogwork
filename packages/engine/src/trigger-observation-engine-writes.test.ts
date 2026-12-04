@@ -171,10 +171,13 @@ describe("Workflow action plan execution", () => {
               }),
             ),
         }),
-        Effect.provideService(TriggerObservation, {
-          ...TriggerObservation.defaultValue(),
-          readNow: (items) => Ref.update(read, (current) => [...current, ...items.map(keyOf)]),
-        }),
+        Effect.provideService(
+          TriggerObservation,
+          Struct.assign(TriggerObservation.defaultValue(), {
+            readNow: (items: ReadonlyArray<WorkItemRef>) =>
+              Ref.update(read, (current) => [...current, ...items.map(keyOf)]),
+          }),
+        ),
       );
 
       assert.deepStrictEqual((yield* Ref.get(read)).toSorted(), ["issue:repo:%23811", "issue:repo:%23900"]);

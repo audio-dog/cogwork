@@ -10,7 +10,9 @@ import {
 } from "@cogwork/contracts";
 import { ControlStoreSchema } from "@cogwork/engine";
 import { and, gte, isNull, ne, or } from "drizzle-orm";
+import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 const { runs } = ControlStoreSchema;
@@ -32,20 +34,23 @@ export const runColumns = (record: {
   endedAt: record.endedAtMillis,
 });
 
-export const runValues = (record: RunRecord) => ({
-  id: record.id,
-  workspace: record.workspace,
-  workItem: record.workItem,
-  subjectTitle: record.subject?.title ?? null,
-  subjectUrl: record.subject?.url ?? null,
-  workflow: record.workflow ?? null,
-  operation: record.operation,
-  harness: record.harness,
-  branch: record.branch,
-  session: record.session,
-  startedAt: record.startedAtMillis,
-  ...runColumns(record),
-});
+export const runValues = (record: RunRecord) => {
+  const columns = runColumns(record);
+  return {
+    id: record.id,
+    workspace: record.workspace,
+    workItem: record.workItem,
+    subjectTitle: record.subject?.title ?? null,
+    subjectUrl: record.subject?.url ?? null,
+    workflow: record.workflow ?? null,
+    operation: record.operation,
+    harness: record.harness,
+    branch: record.branch,
+    session: record.session,
+    startedAt: record.startedAtMillis,
+    ...columns,
+  };
+};
 
 export const sessionValues = (session: Session) => ({
   id: session.id,
@@ -86,9 +91,11 @@ const usageOf = (row: {
     ["totalTokens", row.totalTokens],
   ] as const;
   const present = counts.flatMap(([field, count]) => (count === null ? [] : [[field, count] as const]));
-  if (present.length === 0) return null;
-  const usage = Object.fromEntries(present);
-  return row.estimated ? { ...usage, estimated: true } : usage;
+  return Option.liftPredicate(present, Arr.isReadonlyArrayNonEmpty).pipe(
+    Option.map((entries) => Object.fromEntries(entries)),
+    Option.map((usage) => (row.estimated ? { ...usage, estimated: true } : usage)),
+    Option.getOrNull,
+  );
 };
 
 export const runRecordSelection = {
@@ -161,11 +168,10 @@ export const runSummaryFromRow = (
     readonly eventCount: number;
     readonly eventsPrunedAt: number | null;
   },
-) => ({
-  ...runRecordFromRow(row),
-  eventCount: row.eventCount,
-  eventsPrunedAtMillis: row.eventsPrunedAt,
-});
+) => {
+  const record = runRecordFromRow(row);
+  return { ...record, eventCount: row.eventCount, eventsPrunedAtMillis: row.eventsPrunedAt };
+};
 
 export type RunRow = Parameters<typeof runRecordFromRow>[0];
 export type RunSummaryRow = Parameters<typeof runSummaryFromRow>[0];
@@ -186,20 +192,19 @@ export const decodeSession = Schema.decodeUnknownEffect(SessionSchema);
 export const decodeSessionId = Schema.decodeUnknownEffect(SessionId);
 export const decodeRunPlan = Schema.decodeUnknownEffect(Schema.fromJsonString(RunPlanSchema));
 export const encodeRunPlan = Schema.encodeEffect(Schema.fromJsonString(RunPlanSchema));
+const fallbackAfterDecodeFailure = <B>(operation: string, rowId: string, fallback: B, cause: string) =>
+  Effect.logWarning("run ledger stored row decode failed", { cause }).pipe(
+    Effect.annotateLogs({ operation, rowId }),
+    Effect.map(() => fallback),
+  );
+
 export const decodeOrElse = <A, E, R, B>(
   operation: string,
   rowId: string,
   decode: Effect.Effect<A, E, R>,
   fallback: B,
 ) =>
-  decode.pipe(
-    Effect.catch((error) =>
-      Effect.logWarning("run ledger stored row decode failed", { cause: String(error) }).pipe(
-        Effect.annotateLogs({ operation, rowId }),
-        Effect.map(() => fallback),
-      ),
-    ),
-  );
+  decode.pipe(Effect.catch((error) => fallbackAfterDecodeFailure(operation, rowId, fallback, String(error))));
 
 export const decodeAll = <I, A, E, R>(
   operation: string,

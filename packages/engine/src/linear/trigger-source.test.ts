@@ -17,12 +17,15 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
+import { GitHubClient } from "../github/client";
+import { openPullRequestsOf } from "../github/provider-stacks";
 import type { RegisteredWorkspace } from "../projector";
-import { emptyService } from "../source-control";
+import { emptyService, type OpenPullRequest, type SourceControlProviderService } from "../source-control";
+import { StackSelection } from "../stack-selection";
 import { trackerTriggerSourceOf } from "../tracker-trigger-source";
 import { triggerEventsOf } from "../tracker-trigger-source-fixtures";
 import { matchTriggerEvent } from "../trigger-observation-subscriptions";
-import { ItemRead, type TriggerEvent, type TriggerSubscription } from "../trigger-source";
+import { isConditionState, ItemRead, type TriggerEvent, type TriggerSubscription } from "../trigger-source";
 import { workflowOptionsOf } from "../workflow-options";
 import { LinearClient, type LinearClientService } from "./client";
 import type { ObservedRawIssue } from "./client-issue-mapping";
@@ -45,16 +48,22 @@ const workspace: RegisteredWorkspace = {
     linearHistory: false,
   }),
 };
-const linearTrackerInstance = (client: LinearClientService) =>
+type OpenPullRequestsRead = SourceControlProviderService["openPullRequests"];
+
+const linearTrackerInstance = (
+  client: LinearClientService,
+  openPullRequests: OpenPullRequestsRead = emptyService.openPullRequests,
+) =>
   trackerTriggerSourceOf(
     "linear",
     issueReadsOf(client),
-    emptyService.openPullRequests,
+    openPullRequests,
     Effect.succeed({ workspaces: [workspace], failures: [] }),
     null,
   );
 const issueHasLabelKey = WorkflowCatalogKey.make("linear.issue-has-label");
 const issueNotBlockedKey = WorkflowCatalogKey.make("linear.issue-not-blocked");
+const stackFilterKey = WorkflowCatalogKey.make("linear.blockers-have-open-pull-requests");
 const firstIssueId = WorkItemId.make("ENG-1");
 const secondIssueId = WorkItemId.make("ENG-2");
 const subscription = (
@@ -358,4 +367,91 @@ it.effect("reads a failed Linear issue again and admits the unchanged issue on t
       WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId }),
     ]);
   }).pipe(Effect.provide(failedReadLayer())),
+);
+
+const pullRequest = (
+  number: number,
+  headBranch: string,
+  closingIssueNumbers: ReadonlyArray<number>,
+  stack: OpenPullRequest["stack"],
+): OpenPullRequest => ({
+  number,
+  headBranch,
+  baseBranch: "main",
+  draft: false,
+  author: "maintainer",
+  closingIssueNumbers,
+  sameRepositoryHead: true,
+  stack,
+});
+
+const listed =
+  (...pulls: ReadonlyArray<OpenPullRequest>): OpenPullRequestsRead =>
+  () =>
+    Effect.succeed([...pulls]);
+
+const blockedByTwo = Layer.mock(LinearClient, {
+  labelledIssuePage: labelledPage([issue(1, { openBlockerIds: ["ENG-5", "ENG-6"] })]),
+  labelAppliedAt: () => Effect.succeed(3_000),
+});
+
+const stackFilterStateOf = Effect.fn("LinearTriggerSourceTest.stackFilterStateOf")(function* (
+  openPullRequests: OpenPullRequestsRead,
+) {
+  const source = linearTrackerInstance(yield* LinearClient, openPullRequests);
+  const filtered = subscription("linear.issue-has-label", "stacked", {
+    catchUp: null,
+    filters: [stackFilterKey],
+  });
+  const reports = yield* source.observe([filtered]).pipe(Stream.take(1), Stream.runCollect);
+  const [state] = [...reports].filter(isConditionState);
+  return {
+    verdict: state?.filters.find(({ filter }) => filter === stackFilterKey),
+    stackSelection: state?.stackSelection,
+  };
+});
+
+it.effect.each([
+  {
+    case: "passes on the top of the one stack that holds each blocker's pull request by branch slug",
+    openPullRequests: listed(
+      pullRequest(20, "eng-5-first", [], { number: 3, position: 1, size: 2 }),
+      pullRequest(21, "eng-6-second", [], { number: 3, position: 2, size: 2 }),
+    ),
+    verdict: { holds: true, reason: null },
+    stackSelection: StackSelection.cases.StackedOn.make({
+      pullRequest: 21,
+      headBranch: "eng-6-second",
+      stack: 3,
+    }),
+  },
+  {
+    case: "waits with the reason when a blocker has no open pull request, though one closes an issue with its number",
+    openPullRequests: listed(pullRequest(20, "eng-5-first", [], null), pullRequest(22, "6-work", [6], null)),
+    verdict: { holds: false, reason: "No open pull request for these blockers: ENG-6." },
+    stackSelection: StackSelection.cases.Wait.make({
+      reason: "No open pull request for these blockers: ENG-6.",
+    }),
+  },
+])("Blockers have open pull requests $case", ({ openPullRequests, verdict, stackSelection }) =>
+  Effect.gen(function* () {
+    assert.deepStrictEqual(yield* stackFilterStateOf(openPullRequests), {
+      verdict: { filter: stackFilterKey, ...verdict },
+      stackSelection,
+    });
+  }).pipe(Effect.provide(blockedByTwo)),
+);
+
+it.effect(
+  "Blockers have open pull requests waits with the reason when the Workspace has no source control provider",
+  () =>
+    Effect.gen(function* () {
+      const reason =
+        "The open pull requests could not be read: GitHub source control target is not configured";
+
+      assert.deepStrictEqual(yield* stackFilterStateOf(openPullRequestsOf(yield* GitHubClient)), {
+        verdict: { filter: stackFilterKey, holds: false, reason },
+        stackSelection: StackSelection.cases.Wait.make({ reason }),
+      });
+    }).pipe(Effect.provide([blockedByTwo, Layer.mock(GitHubClient, {})])),
 );

@@ -56,10 +56,9 @@ export const harnessEnablementView = (
   return { controlStore: overlay.updated, settled: false };
 };
 
-export const versionLabel = (version: string | null) => {
-  if (!version) return null;
-  return /^\d/.test(version) ? `v${version}` : version;
-};
+const prefixedVersion = (version: string) => (/^\d/.test(version) ? `v${version}` : version);
+
+export const versionLabel = (version: string | null) => (version ? prefixedVersion(version) : null);
 
 export interface HarnessSummary {
   readonly headline: string;

@@ -28,10 +28,15 @@ const withStored = (
     Layer.mergeAll(
       Layer.succeed(
         CredentialStore,
-        make({ stored: { load: Effect.succeed(credentials), save: () => Effect.void } }),
+        make({ stored: { load: Effect.succeed([...credentials]), save: () => Effect.void } }),
       ),
       ConfigProvider.layer(ConfigProvider.fromEnv({ env })),
     ),
+  );
+
+const signalThenHold = (started: Deferred.Deferred<void>) =>
+  Effect.flatMap(Deferred.make<void>(), (held) =>
+    Effect.andThen(Deferred.succeed(started, undefined), Deferred.await(held)),
   );
 
 describe("CredentialStore (stored)", () => {
@@ -72,10 +77,9 @@ describe("CredentialStore (stored)", () => {
       });
       const withStoredCredential = store.withStoredCredential;
       if (!withStoredCredential) return assert.fail("Expected staged credential support");
-      const reconnecting = yield* withStoredCredential(
-        replacement,
-        Deferred.succeed(started, undefined).pipe(Effect.andThen(Effect.never)),
-      ).pipe(Effect.forkChild({ startImmediately: true }));
+      const reconnecting = yield* withStoredCredential(replacement, signalThenHold(started)).pipe(
+        Effect.forkChild({ startImmediately: true }),
+      );
 
       yield* Deferred.await(started);
       yield* Fiber.interrupt(reconnecting);

@@ -27,6 +27,14 @@ interface CapturedLog {
   readonly message: unknown;
 }
 
+const capturedLog = (
+  message: CapturedLog["message"],
+  annotations: CapturedLog["annotations"],
+): CapturedLog => ({
+  message,
+  annotations: { ...annotations },
+});
+
 export class CredentialLogProbe extends Context.Service<
   CredentialLogProbe,
   MutableRef.MutableRef<ReadonlyArray<CapturedLog>>
@@ -39,7 +47,7 @@ export class CredentialLogProbe extends Context.Service<
       Logger.make<unknown, void>(({ fiber, message }) =>
         MutableRef.update(logs, (current) => [
           ...current,
-          { message, annotations: { ...fiber.getRef(References.CurrentLogAnnotations) } },
+          capturedLog(message, fiber.getRef(References.CurrentLogAnnotations)),
         ]),
       ),
     ),
@@ -78,8 +86,10 @@ export const far = 4_000_000_000_000;
 export const oauthAccount = { ...account, oauthClientId: "client-1" };
 
 export const expiredWithRefresh = (refreshToken = "refresh-1"): StoredToken => ({
-  ...storedToken(0),
+  accessToken: Redacted.make("oauth-token"),
   refreshToken: Redacted.make(refreshToken),
+  expiresAtMillis: 0,
+  scopes: ["read", "write"],
 });
 
 export const rotatedToken = (refreshToken: string | null = "refresh-2"): StoredToken => ({

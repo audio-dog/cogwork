@@ -108,12 +108,10 @@ export function RegisterWorkspaceDialog() {
     setRefusal(null);
   };
   const chooseFolder = () =>
-    Effect.runPromise(
-      Effect.gen(function* () {
-        const folder = yield* Effect.promise(() => window.cogwork.chooseFolder());
-        if (folder) setCheckoutPath(folder);
-      }),
-    );
+    Effect.gen(function* () {
+      const folder = yield* Effect.promise(() => window.cogwork.chooseFolder());
+      if (folder) setCheckoutPath(folder);
+    }).pipe(Effect.runPromise);
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting || !checkoutPath || !connection) return;
@@ -126,24 +124,22 @@ export function RegisterWorkspaceDialog() {
     }
     setSubmitting(true);
     const opening = openings.current;
-    return Effect.runPromise(
-      Effect.gen(function* () {
-        const exit = yield* Effect.promise(() => register({ payload: { registration } }));
-        setSubmitting(false);
-        if (opening !== openings.current) return;
-        if (Exit.isFailure(exit)) {
-          setRefusal(daemonFailureMessage(exit.cause));
-          return;
-        }
-        const workspace = workspaceIdentity(exit.value);
-        if (!workspace) {
-          setRefusal(WorkspaceState.guards.Failed(exit.value) ? exit.value.message : null);
-          return;
-        }
-        setOpen(false);
-        void navigate({ to: "/workspaces/$workspaceId", params: { workspaceId: workspace } });
-      }),
-    );
+    return Effect.gen(function* () {
+      const exit = yield* Effect.promise(() => register({ payload: { registration } }));
+      setSubmitting(false);
+      if (opening !== openings.current) return;
+      if (Exit.isFailure(exit)) {
+        setRefusal(daemonFailureMessage(exit.cause));
+        return;
+      }
+      const workspace = workspaceIdentity(exit.value);
+      if (!workspace) {
+        setRefusal(WorkspaceState.guards.Failed(exit.value) ? exit.value.message : null);
+        return;
+      }
+      setOpen(false);
+      void navigate({ to: "/workspaces/$workspaceId", params: { workspaceId: workspace } });
+    }).pipe(Effect.runPromise);
   };
 
   return (

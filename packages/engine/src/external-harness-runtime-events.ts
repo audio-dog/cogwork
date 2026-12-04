@@ -65,19 +65,18 @@ export const publicFileEvent = (event: AgUiEvent) => {
 
 export const preserveUsage: ExternalHarnessUsageEstimator = (_request, event) => event;
 
+const estimateUsage =
+  (request: ExternalHarnessResolvedRequest, estimate: ExternalHarnessUsageEstimator) =>
+  (characters: number, event: AgUiEvent): readonly [number, ReadonlyArray<AgUiEvent>] => {
+    const next = characters + outputCharacters(event);
+    return [next, [estimate(request, event, next)]];
+  };
+
 export const withUsage = (
   request: ExternalHarnessResolvedRequest,
   estimate: ExternalHarnessUsageEstimator,
   stream: Stream.Stream<AgUiEvent, HarnessError>,
-) =>
-  Stream.mapAccum(
-    stream,
-    () => 0,
-    (characters, event): readonly [number, ReadonlyArray<AgUiEvent>] => {
-      const next = characters + outputCharacters(event);
-      return [next, [estimate(request, event, next)]];
-    },
-  );
+) => Stream.mapAccum(stream, () => 0, estimateUsage(request, estimate));
 
 export const checkoutFileDiffs = (
   checkoutPath: string,

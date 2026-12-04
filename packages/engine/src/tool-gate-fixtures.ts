@@ -167,7 +167,9 @@ const serveInMemory =
       HttpServerRequest.HttpServerRequest | Scope.Scope
     >,
   ) =>
-    Effect.sync(() => MutableRef.set(served, HttpEffect.toWebHandler(app)));
+    Effect.sync(() => {
+      MutableRef.set(served, HttpEffect.toWebHandler(app));
+    });
 
 const inMemoryServer = Layer.effect(
   HttpServer.HttpServer,
@@ -185,14 +187,7 @@ export const inMemoryGateServer = Layer.mergeAll(
     Layer.provide(FetchHttpClient.layer),
     Layer.provide(Layer.effect(FetchHttpClient.Fetch, Effect.map(ServedGate, routeToServedGate))),
   ),
-).pipe(
-  Layer.provide(
-    Layer.effect(
-      ServedGate,
-      Effect.sync(() => MutableRef.make<WebHandler | null>(null)),
-    ),
-  ),
-);
+).pipe(Layer.provide(Layer.sync(ServedGate, () => MutableRef.make<WebHandler | null>(null))));
 
 export const toolGateLayerWith = (connections: typeof linearConnectionStore) =>
   toolGateLayer.pipe(

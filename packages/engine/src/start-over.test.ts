@@ -194,8 +194,7 @@ describe("startOver", () => {
       const claim = yield* coordination.claim(issue, { operation, lineage: lineageOf(issue) });
       const run = yield* startActiveRun(issue);
       yield* Fiber.await(run).pipe(
-        Effect.andThen(Effect.sleep("100 millis")),
-        Effect.andThen(coordination.release(issue, claim)),
+        Effect.andThen(() => Effect.delay(coordination.release(issue, claim), "100 millis")),
         Effect.forkChild({ startImmediately: true }),
       );
 

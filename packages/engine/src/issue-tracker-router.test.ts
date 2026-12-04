@@ -1,7 +1,9 @@
 import { GitHubIssueFieldId, WorkItemId, WorkspaceConfig } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
 import { GitHubClient, type RawIssue } from "./github/client";
@@ -295,57 +297,73 @@ describe("routed issue tracker reads", () => {
   );
 });
 
+class DeletedComments extends Context.Service<DeletedComments, Ref.Ref<ReadonlyArray<string>>>()(
+  "@cogwork/engine/issue-tracker-router.test/DeletedComments",
+) {
+  static readonly layer = Layer.effect(DeletedComments, Ref.make<ReadonlyArray<string>>([]));
+}
+
+const parkNotice = (marker: string) => `Cogwork stopped work.\n\n${marker}`;
+
+const parkNoticeGitHubClient = Layer.unwrap(
+  Effect.map(DeletedComments, (deleted) =>
+    Layer.mock(GitHubClient, {
+      authenticatedLogin: () => Effect.succeed("cogwork-bot"),
+      listTriggerComments: () =>
+        Effect.succeed([
+          {
+            id: 11,
+            authorLogin: "cogwork-bot",
+            authorAssociation: "MEMBER",
+            body: parkNotice("<!-- cogwork:write key=park%3Aissue%3Agh%3A%25231%3A1 -->"),
+            createdAtMillis: 1,
+          },
+        ]),
+      deleteComment: (_repo, commentId) =>
+        Ref.update(deleted, (comments) => [...comments, `github ${commentId}`]),
+    }),
+  ),
+);
+
+const parkNoticeLinearClient = Layer.unwrap(
+  Effect.map(DeletedComments, (deleted) =>
+    Layer.mock(LinearClient, {
+      authenticatedUserId: () => Effect.succeed("cogwork-app"),
+      readTriggerProse: () =>
+        Effect.succeed({
+          body: "",
+          comments: [
+            {
+              id: "lin-12",
+              authorId: "cogwork-app",
+              authorAssociation: "NONE" as const,
+              body: parkNotice("cogwork:write key=park%3Aissue%3Alin%3AAUD-7%3A1"),
+              createdAtMillis: 1,
+            },
+          ],
+        }),
+      deleteComment: (_ref, commentId) =>
+        Ref.update(deleted, (comments) => [...comments, `linear ${commentId}`]),
+    }),
+  ),
+);
+
+const parkNoticeTrackerLayer = routedLayer.pipe(
+  Layer.provide([parkNoticeGitHubClient, parkNoticeLinearClient]),
+  Layer.provideMerge(DeletedComments.layer),
+);
+
 describe("routed park notice deletes", () => {
   it.effect("deletes the park notices through the tracker of each workspace", () =>
     Effect.gen(function* () {
       const githubWorkspace = yield* githubWorkspaceOf();
       const linearWorkspace = yield* linearWorkspaceOf();
-      const deleted: Array<string> = [];
-      const parkNotice = (marker: string) => `Cogwork stopped work.\n\n${marker}`;
-      const tracker = yield* IssueTracker.pipe(
-        Effect.provide(
-          routedLayer.pipe(
-            Layer.provide([
-              Layer.mock(GitHubClient, {
-                authenticatedLogin: () => Effect.succeed("cogwork-bot"),
-                listTriggerComments: () =>
-                  Effect.succeed([
-                    {
-                      id: 11,
-                      authorLogin: "cogwork-bot",
-                      authorAssociation: "MEMBER",
-                      body: parkNotice("<!-- cogwork:write key=park%3Aissue%3Agh%3A%25231%3A1 -->"),
-                      createdAtMillis: 1,
-                    },
-                  ]),
-                deleteComment: (_repo, commentId) => Effect.sync(() => deleted.push(`github ${commentId}`)),
-              }),
-              Layer.mock(LinearClient, {
-                authenticatedUserId: () => Effect.succeed("cogwork-app"),
-                readTriggerProse: () =>
-                  Effect.succeed({
-                    body: "",
-                    comments: [
-                      {
-                        id: "lin-12",
-                        authorId: "cogwork-app",
-                        authorAssociation: "NONE" as const,
-                        body: parkNotice("cogwork:write key=park%3Aissue%3Alin%3AAUD-7%3A1"),
-                        createdAtMillis: 1,
-                      },
-                    ],
-                  }),
-                deleteComment: (_ref, commentId) => Effect.sync(() => deleted.push(`linear ${commentId}`)),
-              }),
-            ]),
-          ),
-        ),
-      );
+      const tracker = yield* IssueTracker;
 
       yield* tracker.deleteParkNotices(githubWorkspace, id("#1"));
       yield* tracker.deleteParkNotices(linearWorkspace, id("AUD-7"));
 
-      assert.deepStrictEqual(deleted, ["github 11", "linear lin-12"]);
-    }),
+      assert.deepStrictEqual(yield* Ref.get(yield* DeletedComments), ["github 11", "linear lin-12"]);
+    }).pipe(Effect.provide(parkNoticeTrackerLayer)),
   );
 });

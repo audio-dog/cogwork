@@ -1,5 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
 import type { AcpJsonRpcStream } from "@tanstack/ai-acp";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
@@ -22,10 +23,11 @@ describe("interceptCursorTelemetry", () => {
       const runPending = yield* FiberSet.makeRuntimePromise().pipe(
         Effect.provideService(Scope.Scope, pendingScope),
       );
+      const acknowledgment = yield* Deferred.make<void>();
       const base = {
         readable: new ReadableStream<AcpMessage>(),
         writable: new WritableStream<AcpMessage>({
-          write: () => runPending(Effect.never),
+          write: () => runPending(Deferred.await(acknowledgment)),
         }),
       } satisfies AcpJsonRpcStream;
       const writer = interceptCursorTelemetry(base, runPromise).writable.getWriter();
@@ -57,6 +59,7 @@ describe("interceptCursorTelemetry", () => {
       const runPending = yield* FiberSet.makeRuntimePromise().pipe(
         Effect.provideService(Scope.Scope, pendingScope),
       );
+      const acknowledgment = yield* Deferred.make<void>();
       const base = {
         readable: new ReadableStream<AcpMessage>({
           start: (controller) => {
@@ -65,7 +68,7 @@ describe("interceptCursorTelemetry", () => {
           },
         }),
         writable: new WritableStream<AcpMessage>({
-          write: () => runPending(Effect.never),
+          write: () => runPending(Deferred.await(acknowledgment)),
         }),
       } satisfies AcpJsonRpcStream;
       const readResult = interceptCursorTelemetry(base, runPromise)

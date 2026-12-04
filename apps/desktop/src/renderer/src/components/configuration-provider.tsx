@@ -8,8 +8,10 @@ import {
 import { useAtom, useAtomValue } from "@effect/atom-react";
 import type * as Cause from "effect/Cause";
 import * as Data from "effect/Data";
+import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { createContext, type ReactNode, use, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { createContext, type ReactNode, use, useId } from "react";
 
 import {
   installPluginAtom,
@@ -17,7 +19,7 @@ import {
   setContributionSettingAtom,
   uninstallPluginAtom,
 } from "../daemon/atoms";
-import { BoardResult, useBoard } from "../features/activity-session";
+import { BoardResult, boardResultAtom } from "../features/activity-session";
 import type {
   ConfigurationPicture,
   Contribution,
@@ -211,21 +213,49 @@ function ConfigurationProvider({
   return <ConfigurationContext value={value}>{children}</ConfigurationContext>;
 }
 
+const pluginOperationAtom = Atom.family((_instance: string) =>
+  Atom.make<"install" | "uninstall" | null>(null),
+);
+
+const configurationBoardAtom = Atom.family((_instance: string) =>
+  Atom.make((get) =>
+    retainConfigurationBoard(Option.getOrNull(get.self<Board | null>()), get(boardResultAtom)),
+  ),
+);
+
+const unsettledSubmission = (
+  read: <A>(atom: Atom.Atom<A>) => A,
+  instance: string,
+  submission: ContributionSettingSubmission | null,
+) =>
+  contributionSettingState(
+    read(configurationBoardAtom(instance))?.controlStore ?? null,
+    read(setContributionSettingAtom),
+    submission,
+  ).settled
+    ? null
+    : submission;
+
+const contributionSettingSubmissionAtom = Atom.family((instance: string) =>
+  Atom.writable(
+    (get) =>
+      unsettledSubmission(get, instance, Option.getOrNull(get.self<ContributionSettingSubmission | null>())),
+    (ctx, submission: ContributionSettingSubmission | null) =>
+      ctx.setSelf(unsettledSubmission((atom) => ctx.get(atom), instance, submission)),
+  ),
+);
+
 export function DaemonConfigurationProvider({ children }: { children: ReactNode }) {
-  const boardResult = useBoard();
+  const boardResult = useAtomValue(boardResultAtom);
   const pluginQuery = useAtomValue(pluginsAtom);
   const [settingResult, setContributionSetting] = useAtom(setContributionSettingAtom);
   const [installResult, install] = useAtom(installPluginAtom);
   const [uninstallResult, uninstall] = useAtom(uninstallPluginAtom);
-  const [submission, setSubmission] = useState<ContributionSettingSubmission | null>(null);
-  const [operation, setOperation] = useState<"install" | "uninstall" | null>(null);
-  const [retainedBoard, setRetainedBoard] = useState<Board | null>(() =>
-    retainConfigurationBoard(null, boardResult),
-  );
-  const board = retainConfigurationBoard(retainedBoard, boardResult);
-  if (board !== retainedBoard) setRetainedBoard(board);
+  const instance = useId();
+  const [submission, setSubmission] = useAtom(contributionSettingSubmissionAtom(instance));
+  const [operation, setOperation] = useAtom(pluginOperationAtom(instance));
+  const board = useAtomValue(configurationBoardAtom(instance));
   const settingState = contributionSettingState(board?.controlStore ?? null, settingResult, submission);
-  if (settingState.settled) setSubmission(null);
   const activeResult = operation === "install" ? installResult : uninstallResult;
   const { loadState, notices, overview } = pluginSurfaceOf(board, pluginQuery);
   const queryFailure = pluginQueryFailure(pluginQuery);
