@@ -1,0 +1,21 @@
+configs/lint/tests/fixtures/no-manual-tag-comparison/invalid-example.ts
+  s_bd24ee33ae2608::t_69ad33d37c7104 1-16
+configs/lint/tests/fixtures/no-manual-tag-comparison/valid-example.ts
+  s_bd24ee33ae2608::t_3cfd16ef5d1f47 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d5bbeb803f4cfd739c7035122a0b1009d00d0b92",
+  "prompts": {},
+  "sessions": {
+    "s_bd24ee33ae2608": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ffe99f7-4a61-4c93-b82e-3a727ecaf5a2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
