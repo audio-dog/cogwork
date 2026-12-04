@@ -303,15 +303,6 @@ const targetForRepository = (
   } satisfies PerformanceIssueFilerTarget;
 };
 
-export const makeTarget = Effect.fn("github.makePerformanceIssueTarget")(function* (
-  client: PerformanceIssueGitHubClient,
-  repo: GitHubRepoRef,
-  markerTrust: MarkerTrust = "authenticated-author",
-) {
-  const pendingCreations = yield* Ref.make<PendingCreations>(new Map());
-  return targetForRepository(client, repo, pendingCreations, markerTrust);
-});
-
 const issueNumber = Effect.fn("github.performanceIssueNumber")(function* (id: WorkItemId) {
   const parsed = Number.parseInt(id.replace(/^#/, ""), 10);
   if (!Number.isNaN(parsed)) return parsed;

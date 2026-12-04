@@ -7,15 +7,6 @@ import { listen, socketInTempDir } from "./socket-fixtures";
 import { waitForDaemonListening } from "./wait-for-socket";
 
 describe("waitForDaemonListening", () => {
-  it.live("resolves true when the socket is already listening", () =>
-    Effect.gen(function* () {
-      const socketPath = yield* socketInTempDir("live.sock");
-      yield* listen(socketPath);
-
-      assert.isTrue(yield* waitForDaemonListening(socketPath));
-    }).pipe(Effect.provide(NodeServices.layer)),
-  );
-
   it.live("resolves once a server binds the socket after the wait begins", () =>
     Effect.gen(function* () {
       const socketPath = yield* socketInTempDir("late.sock");

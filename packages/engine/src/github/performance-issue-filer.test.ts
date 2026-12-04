@@ -14,7 +14,6 @@ import {
 import type { RegisteredWorkspace } from "../projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "../registry-service";
 import { GitHubClient, type GitHubClientService, type GitHubRepoRef } from "./client";
-import { makePerformanceIssueFilerTarget } from "./index";
 import { wireCodec } from "./markers";
 import { confirmPerformanceIssue, layer, performanceIssueHistory } from "./performance-issue-filer";
 
@@ -288,34 +287,6 @@ it.effect("confirms the accepted occurrence after it closes", () =>
 
     assert.deepStrictEqual(yield* Ref.get(labeledNumbers), [2_000, 2_000]);
   }),
-);
-
-it.effect("builds a target from a GitHub client and repository reference", () =>
-  Effect.gen(function* () {
-    const created = yield* CreateIssueCalls;
-    const target = yield* makePerformanceIssueFilerTarget(
-      {
-        addLabel: () => Effect.void,
-        authenticatedLogin: () => Effect.succeed("cogwork-bot"),
-        createIssue: () =>
-          Ref.updateAndGet(created, (count) => count + 1).pipe(Effect.map((number) => issue(number, marker))),
-        createPerformanceComment: unexpectedClientCall,
-        issuePullReferences: noPullReferences,
-        listIssues: () =>
-          Ref.get(created).pipe(Effect.map((count) => (count === 0 ? [] : [issue(2, marker)]))),
-      },
-      { owner: "colonylabs", name: "cogwork", tokenEnv: "GITHUB_TOKEN" },
-    );
-
-    yield* target.create({
-      fingerprint: performanceFingerprint,
-      title: "Daemon event-loop delay p99 exceeded 100 ms",
-      body: marker,
-      labels: ["needs-triage", "origin:selfperf"],
-    });
-
-    assert.strictEqual(yield* Ref.get(created), 1);
-  }).pipe(Effect.provide(CreateIssueCalls.layer)),
 );
 
 const flakyCreateClient = Layer.effect(

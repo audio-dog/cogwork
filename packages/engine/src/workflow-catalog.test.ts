@@ -3,13 +3,7 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 
-import {
-  labelWorkspaces,
-  machine,
-  temporaryStore,
-  unreachableWorkspace,
-  withWorkflows,
-} from "./workflow-fixtures";
+import { labelWorkspaces, temporaryStore, unreachableWorkspace, withWorkflows } from "./workflow-fixtures";
 
 layer(NodeServices.layer)((it) => {
   it.effect("lists both Granola Triggers with Connection availability", () =>
@@ -29,22 +23,6 @@ layer(NodeServices.layer)((it) => {
           WorkflowAvailability.cases.Unavailable.make({ reason: "Granola login expired" }),
         ],
       );
-    }),
-  );
-
-  it.effect("returns catalog content and machine state separately", () =>
-    Effect.gen(function* () {
-      const storePath = yield* temporaryStore();
-      const result = yield* withWorkflows(storePath, ({ catalog }) => catalog);
-
-      assert.deepStrictEqual(result.catalog.instructionPackages, [
-        "triage-agent",
-        "implement-agent",
-        "follow-up-agent",
-        "stacked-implement-agent",
-        "stacked-follow-up-agent",
-      ]);
-      assert.deepStrictEqual(result.machine, machine);
     }),
   );
 

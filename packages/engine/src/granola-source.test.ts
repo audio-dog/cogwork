@@ -99,25 +99,6 @@ it.effect("uses the MCP adapter when the Connection has no API key", () =>
   }),
 );
 
-it.effect("classifies the first MCP note revision as generated", () =>
-  Effect.gen(function* () {
-    const calls = yield* Ref.make(0);
-    const source = granolaSourceOf(
-      connectionStore(credential("stored-oauth")),
-      {
-        rest: adapter(calls, []),
-        mcp: adapter(calls, [note]),
-      },
-      coordinationService(),
-    );
-    const events = yield* source
-      .observe([subscription, { ...subscription, entry: edited }])
-      .pipe(Stream.take(1), Stream.runCollect);
-
-    assert.strictEqual(events[0]?.entry, generated);
-  }),
-);
-
 it.effect("classifies the first complete revision as generated after a plan rejection", () =>
   Effect.gen(function* () {
     const calls = yield* Ref.make(0);

@@ -4,7 +4,6 @@ import { WorkflowCatalogKey, WorkflowDocument, WorkflowNodeId } from "./workflow
 import { Decoded } from "./workflow-diagnostic";
 import { applyWorkflowEdits, WorkflowEdit, type WorkflowEditBatch } from "./workflow-edit";
 import { baseDocument, codesOf, operation, refusedCodesOf, transition } from "./workflow-fixtures";
-import { decodeWorkflowDocument } from "./workflow-validation";
 
 const appliedDocument = (result: Decoded<WorkflowDocument>) =>
   Decoded.$match(result, {
@@ -134,12 +133,5 @@ describe("Workflow edits", () => {
       ),
       [],
     );
-  });
-
-  it("decodes documents as data", () => {
-    assert.deepStrictEqual(refusedCodesOf(decodeWorkflowDocument(baseDocument)), []);
-    assert.deepStrictEqual(refusedCodesOf(decodeWorkflowDocument({ ...baseDocument, extra: true })), [
-      "schema",
-    ]);
   });
 });

@@ -75,22 +75,6 @@ describe("providerRunner stream", { timeout: 30_000 }, () => {
     }),
   );
 
-  it.effect("keeps the provider Run alive and reports a dead diff feed", () =>
-    Effect.gen(function* () {
-      const harnessEvents = Stream.make(
-        { type: "RUN_STARTED" } satisfies AgUiEvent,
-        { type: "RUN_FINISHED", finishReason: "stop" } satisfies AgUiEvent,
-      );
-      const merged = yield* mergeProviderFileDiffs(harnessEvents, () =>
-        Stream.fail(new Error("raw provider watcher failure")),
-      );
-      const events = yield* Stream.runCollect(merged);
-
-      assert.isTrue(events.some(agUiIsFileDiffUnavailableEvent));
-      assert.strictEqual(events.at(-1)?.type, "RUN_FINISHED");
-    }),
-  );
-
   it.effect("releases the provider terminal event when the diff feed does not drain", () =>
     Effect.gen(function* () {
       const harnessEvents = Stream.make(

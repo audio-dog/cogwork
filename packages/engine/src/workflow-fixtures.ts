@@ -37,7 +37,7 @@ import {
 } from "./workflow-catalog";
 import * as MachineReadinessSource from "./workflow-machine-readiness";
 
-export const machine = MachineReadiness.make({
+const machine = MachineReadiness.make({
   workspaces: [{ id: WorkspaceId.make("cogwork"), binds: ["github"] }],
   connections: [
     { system: "github", ready: true, reason: null },

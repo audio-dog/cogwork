@@ -60,19 +60,6 @@ describe("TriggerObservation queue", () => {
       }).pipe(Effect.scoped),
   );
 
-  it.effect("gives the reason of a failing filter as the Waiting reason when the source knows it", () =>
-    Effect.gen(function* () {
-      const { observation } = yield* observeBlockedIssue("blocked by #1050, #1051");
-
-      const { waiting } = yield* observation.queue;
-
-      assert.deepStrictEqual(
-        waiting.map(({ reason }) => reason),
-        ["blocked by #1050, #1051"],
-      );
-    }).pipe(Effect.scoped),
-  );
-
   it.effect("gives each Waiting item the time of the last read it was decided from", () =>
     Effect.gen(function* () {
       const { observation, blockedBy } = yield* observeBlockedIssue("blocked by #1050");

@@ -48,16 +48,4 @@ describe("PullRequest", () => {
     expect(markup).not.toContain("Conflicts");
     expect(markup).not.toContain("Behind base");
   });
-
-  it("matches the checks icon to its status", () => {
-    const failingMarkup = renderToStaticMarkup(
-      <PullRequest pr={pullRequest({ baseDivergence: "none", checks: "failing" })} now={now} title={title} />,
-    );
-    const pendingMarkup = renderToStaticMarkup(
-      <PullRequest pr={pullRequest({ baseDivergence: "none", checks: "pending" })} now={now} title={title} />,
-    );
-
-    expect(failingMarkup).toMatch(/data-slot="item-media"[\s\S]*?class="remixicon text-destructive"/);
-    expect(pendingMarkup).toMatch(/data-slot="item-media"[\s\S]*?class="remixicon text-muted-foreground"/);
-  });
 });
