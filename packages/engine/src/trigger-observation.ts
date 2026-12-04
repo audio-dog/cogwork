@@ -1,9 +1,10 @@
 import {
   type ControlStoreFailure,
+  keyOf,
   type SchedulerQueue,
   type TriggerSourceHealth,
   type WorkflowCatalog,
-  type WorkItemKey,
+  type WorkItemRef,
 } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -23,7 +24,7 @@ import * as TriggerEligibility from "./trigger-observation-eligibility";
 import * as TriggerSourceFibers from "./trigger-observation-source-fibers";
 import type { TriggerObservationStoreError } from "./trigger-observation-store";
 import { layer as sweepReadPortLayer } from "./trigger-observation-sweep";
-import { Recheck, startOverSources, TriggerSources } from "./trigger-source";
+import { readSourcesNow, Recheck, startOverSources, TriggerSources } from "./trigger-source";
 
 export interface TriggerObservationService {
   readonly eligible: Effect.Effect<ReadonlyArray<TriggerAdmission>>;
@@ -39,9 +40,10 @@ export interface TriggerObservationService {
   readonly catalog: WorkflowCatalog["entries"];
   readonly refresh: Effect.Effect<void>;
   readonly startOver: <E, R>(
-    item: WorkItemKey,
+    item: WorkItemRef,
     deleteRecords: Effect.Effect<void, E, R>,
   ) => Effect.Effect<void, E, R>;
+  readonly readNow: (items: ReadonlyArray<WorkItemRef>) => Effect.Effect<void>;
 }
 
 export const make = Effect.gen(function* () {
@@ -79,17 +81,22 @@ export const make = Effect.gen(function* () {
     publishedSubscriptions: publishedSubscriptions(),
   });
 
+  const readNow = (items: ReadonlyArray<WorkItemRef>) =>
+    Effect.forEach(items, (item) => readSourcesNow(sources, item), { concurrency: 1, discard: true });
+
   const startOver = Effect.fn("TriggerObservation.startOver")(function* <E, R>(
-    item: WorkItemKey,
+    item: WorkItemRef,
     deleteRecords: Effect.Effect<void, E, R>,
   ) {
+    const key = keyOf(item);
     yield* conditionState.exclusive(
       deleteRecords.pipe(
-        Effect.andThen(conditionState.startOver(item)),
-        Effect.andThen(startOverSources(sources, item)),
+        Effect.andThen(conditionState.startOver(key)),
+        Effect.andThen(startOverSources(sources, key)),
       ),
     );
-    yield* decisions.enqueue([item]);
+    yield* decisions.enqueue([key]);
+    yield* readNow([item]);
   }, Effect.uninterruptible);
 
   return {
@@ -106,6 +113,7 @@ export const make = Effect.gen(function* () {
     catalog: sources.flatMap(({ entries }) => entries),
     refresh: refresh(),
     startOver,
+    readNow,
   } satisfies TriggerObservationService;
 });
 
@@ -120,6 +128,7 @@ const unavailableObservation: TriggerObservationService = {
   catalog: [],
   refresh: Effect.void,
   startOver: (_item, deleteRecords) => deleteRecords,
+  readNow: () => Effect.void,
 };
 
 export const TriggerObservation = Context.Reference<TriggerObservationService>(

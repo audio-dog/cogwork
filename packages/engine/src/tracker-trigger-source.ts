@@ -12,6 +12,7 @@ import {
 import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 
 import {
   emptyTriggerRead,
@@ -29,6 +30,7 @@ import {
   conditionEntryKeys,
   filterVerdictsOf,
   isolateProviderItemRead,
+  itemReportOf,
   blockersHaveOpenPullRequestsFilter,
   issueEndReason,
   issueNotBlockedFilter,
@@ -37,7 +39,6 @@ import {
   type ProviderPollCheckpoint,
   parameterValue,
   providerCursorAfterRead,
-  providerModifiedSinceGraceMillis,
   providerPollingStream,
   providerSubject,
   sourceFailure,
@@ -48,6 +49,15 @@ import {
 } from "./provider-trigger-source";
 import type { OpenPullRequest, SourceControlProviderService } from "./source-control";
 import type { StackSelection } from "./stack-selection";
+import {
+  emptyPollState,
+  type ItemReads,
+  knownBlockerIds,
+  modifiedSinceLowerBound,
+  settled,
+  unchangedReads,
+  type WorkspacePollState,
+} from "./tracker-trigger-source-poll-state";
 import { type BlockerReads, stackSelectionOf } from "./tracker-trigger-source-stack";
 import {
   ConditionState,
@@ -109,48 +119,6 @@ const issueRef = (workspace: WorkspaceId, id: WorkItemId) => WorkItemRef.cases.I
 const uniqueItems = (items: ReadonlyArray<ListedTrackerItem>) => [
   ...new Map(items.map((item) => [item.id, item])).values(),
 ];
-
-type TargetCursors = ReadonlyMap<string, number>;
-
-interface ItemReads {
-  readonly changedAtMillis: number | undefined;
-  readonly prose: TrackerProse | null;
-  readonly labelAppliedAt: ReadonlyMap<string, number>;
-  readonly openBlockers: number;
-  readonly openBlockerIds: ReadonlyArray<string> | undefined;
-}
-
-interface WorkspacePollState {
-  readonly targets: TargetCursors;
-  readonly kept: ReadonlyMap<WorkItemId, ItemReads>;
-}
-
-const emptyPollState: WorkspacePollState = { targets: new Map(), kept: new Map() };
-
-const unchangedReads = (kept: ItemReads | undefined, item: ListedTrackerItem) =>
-  kept?.changedAtMillis === item.changedAtMillis ? kept : undefined;
-
-const knownBlockerIds = (item: ListedTrackerItem, kept: ItemReads | undefined) => {
-  if (item.openBlockers === 0) return [];
-  const keptIds = kept?.openBlockers === item.openBlockers ? kept.openBlockerIds : undefined;
-  return item.openBlockerIds ?? keptIds;
-};
-
-// A provider change time has coarse precision and its reads can lag, so an edit close to it may not
-// move it or may be missing from the reads; only reads of an item that stood still that long are kept.
-const settled = (reads: ItemReads, now: number) =>
-  reads.changedAtMillis !== undefined && reads.changedAtMillis <= now - providerModifiedSinceGraceMillis;
-
-const modifiedSinceLowerBound = (
-  cursor: number | undefined,
-  occurrences: ReadonlyArray<TriggerSubscription>,
-  now: number,
-) => {
-  const earliestCatchUp = Math.min(
-    ...occurrences.map(({ parameters, catchUp }) => catchUpSince(parameters, catchUp?.since ?? now, now)),
-  );
-  return Math.max(cursor ?? 0, earliestCatchUp) - providerModifiedSinceGraceMillis;
-};
 
 export const trackerTriggerSourceOf = (
   system: TrackerSystem,
@@ -438,6 +406,40 @@ export const trackerTriggerSourceOf = (
     };
   });
 
+  const readItemReport = Effect.fn("TrackerTriggerSource.readItemReport")(function* (
+    subscriptions: ReadonlyArray<TriggerSubscription>,
+    ref: WorkItemRef,
+  ) {
+    if (!WorkItemRef.guards.Issue(ref)) return Option.none();
+    const workspaces = (yield* registry).workspaces;
+    const workspace = workspaces.find(({ config }) => config.id === ref.workspace);
+    const selected = workspaceSubscriptions(ref.workspace, subscriptions);
+    if (workspace?.config.issueTracker.type !== system || selected.length === 0) return Option.none();
+    const item = yield* issueTracker.readItem(workspace, ref.id);
+    if (item === null) return itemReportOf(ref.workspace, []);
+    const appliedAt = yield* Effect.forEach(
+      selected
+        .filter(({ entry }) => entry === issueHasLabelKey)
+        .flatMap(({ parameters }) => parameterValue(parameters, "label") ?? [])
+        .filter((label) => item.labels.includes(label)),
+      (label) => issueTracker.labelAppliedAt(workspace, item.id, label),
+      { concurrency: 1 },
+    );
+    // A label that the read cannot date yet would get the creation time as its revision, and the poll
+    // that dates it later would admit the item a second time.
+    if (appliedAt.includes(null)) return Option.none();
+    const now = yield* Clock.currentTimeMillis;
+    const observed = yield* observeItem(
+      workspace,
+      selected,
+      item,
+      undefined,
+      readPullRequests(workspace),
+      now,
+    );
+    return itemReportOf(ref.workspace, observed);
+  });
+
   const unreadable = (message: string) =>
     Effect.fail(
       new SourceFailure({ source: system, reason: "unavailable", retryAfterMillis: null, message }),
@@ -474,8 +476,12 @@ export const trackerTriggerSourceOf = (
       { system, readers: { label: workspaceOptionReader(system, registry, issueTracker.listLabels) } },
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
-      pollingStream.observe((checkpoint) => read(subscriptions, checkpoint, reportHealth)),
+      pollingStream.observe(
+        (checkpoint) => read(subscriptions, checkpoint, reportHealth),
+        (item) => readItemReport(subscriptions, item),
+      ),
     readItem,
     startOver: pollingStream.startOver,
+    readNow: pollingStream.readNow,
   };
 };

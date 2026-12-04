@@ -182,6 +182,7 @@ export interface TriggerSource<Report extends ConditionState | TriggerEvent = Co
     subscription: TriggerSubscription,
   ) => Effect.Effect<ItemRead, SourceFailure>;
   readonly startOver?: (item: WorkItemKey) => Effect.Effect<void>;
+  readonly readNow?: (item: WorkItemRef) => Effect.Effect<void>;
 }
 
 export type ItemRead = Data.TaggedEnum<{
@@ -209,6 +210,12 @@ export const ownsEntry = (source: TriggerSource, entry: WorkflowCatalogKey) =>
 
 export const startOverSources = (sources: ReadonlyArray<TriggerSource>, item: WorkItemKey) =>
   Effect.forEach(sources, (source) => source.startOver?.(item) ?? Effect.void, {
+    concurrency: 1,
+    discard: true,
+  });
+
+export const readSourcesNow = (sources: ReadonlyArray<TriggerSource>, item: WorkItemRef) =>
+  Effect.forEach(sources, (source) => source.readNow?.(item) ?? Effect.void, {
     concurrency: 1,
     discard: true,
   });
@@ -262,6 +269,7 @@ export const combineTriggerSources = (sources: ReadonlyArray<TriggerSource>) =>
               )
           : undefined,
         startOver: (item) => startOverSources(grouped, item),
+        readNow: (item) => readSourcesNow(grouped, item),
       }) satisfies TriggerSource,
   );
 
