@@ -31,6 +31,7 @@ now ships an official rule set, `@effect/tsgo`, that runs inside Oxlint.
    - `unicorn/filename-case` as kebab-case, off under `**/routes/**`.
 
    The `import` plugin stays off. CSS and JSON are not linted.
+
 4. **Type-aware linting is on.** We use the setup that both Effect's Oxlint guide and the oxc docs
    give:
    - `effect-tsgo patch --oxlint` in `prepare`, with the `oxlint-tsgolint` backend;
@@ -40,6 +41,7 @@ now ships an official rule set, `@effect/tsgo`, that runs inside Oxlint.
    - the patched `tsc` still runs in `typecheck`, for type errors.
 
    `tsrs` is not installed until it is stable and `@effect/tsgo` supports it.
+
 5. **Official rules win.** When two rules cover the same problem, the one with the higher priority
    stays on and the other goes off. The order is:
    1. `@effect/tsgo` (`effecttsgo/*`);
@@ -51,6 +53,7 @@ now ships an official rule set, `@effect/tsgo`, that runs inside Oxlint.
    lower-priority rule stays on. A pack rule that conflicts with an official rule goes off; for
    example, shekohex `no-effect-as` conflicts with tsgo `mapConstToAs`. Our plugin keeps only the
    rules that no pack has.
+
 6. **Versions are the latest, pinned exactly.** Oxlint JS plugins are alpha and outside semver, so
    an upgrade is a deliberate bump that runs the rule fixtures again. `oxlint` and
    `oxlint-tsgolint` move only to versions that the installed `@effect/tsgo` lists, so these three
@@ -80,6 +83,7 @@ now ships an official rule set, `@effect/tsgo`, that runs inside Oxlint.
     In every tier we exclude a rule only when it is a false positive on a TypeScript or Effect
     idiom (for example `no-underscore-dangle` on `_tag`), when it repeats or contradicts an official
     rule, when it conflicts with Oxfmt, or when it is the direct opposite of a rule we turn on.
+
 11. **Rules turn on area by area.** Oxlint has no baseline file. A ticket fixes one rule group in one
     package or directory and turns the group on for that area through an `overrides` glob, so CI is
     green after each ticket. When the last area is clean, the glob becomes a global rule.

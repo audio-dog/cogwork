@@ -1,0 +1,9 @@
+## 5. MCP
+
+**Free.** Three tiers, all usable from the first-party runner:
+
+- **Managed:** `chat({ mcp: { clients, connection, lazyTools, onDiscoveryError } })` — discovery and lifecycle owned by the run; `'close'` (default) vs `'keep-alive'` pooling; parallel discovery; auto-prefixed pools (`createMCPClients`) and `MCPDuplicateToolNameError` on collisions; fail-fast or skip-per-source error handling (`dist/esm/activities/chat/mcp/types.d.ts`; [mcp-managed](https://tanstack.com/ai/latest/docs/tools/mcp-managed)). Core takes any structural `MCPToolSource` — it does not depend on `@tanstack/ai-mcp`.
+- **Manual/typed:** `client.tools([toolDefinition(...)])` for Zod-typed MCP tools, resources, prompts ([mcp-manual](https://tanstack.com/ai/latest/docs/tools/mcp-manual)).
+- **Lazy loading:** `lazy: true` per tool (or `lazyTools: true` for a whole MCP source) keeps schemas out of the prompt until the model discovers them via a synthetic discovery tool; `LazyToolsConfig.includeDescription` tunes the pre-discovery catalog (`types.d.ts` L541–560; [lazy-tool-discovery](https://tanstack.com/ai/latest/docs/tools/lazy-tool-discovery)). `createToolRegistry` gives a mutable registry re-read every iteration for dynamic tool sets (`dist/esm/tool-registry.d.ts`).
+
+**Relation to ADR 0005** (`packages/engine/docs/adr/0005-mcp-skills-engine-assembles-harness-runner-renders.md`): today the engine assembles `McpSkill`s and `cursorRunner` renders them via `ai-sandbox`'s `mcpSkill()` → ACP `mcpServers` projection (`packages/cursor-acp/src/harness.ts` L31–32, L172–179). For the first-party runner the projection layer disappears: the engine hands the same skill config to `chat({ mcp })` directly, and ADR 0005's prediction lands — lazy loading and the tool registry "become our lever" exactly when we own the model loop. The engine-side assembly (config → skills → credentials) stays ours by design.

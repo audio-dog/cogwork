@@ -6,4 +6,3 @@
 - **Events:** `WorkflowChanged` carries one Workflow's whole new record; `WorkflowDeleted { id }` beside it; `list` seeds a new client. Not `ControlStoreChanged`: an agent edits at typing speed. (#784 item 28)
 - **Responsiveness.** An edit is a local socket call, one SQLite write, and the pure validator. A click waits for the daemon's answer. A focused text field keeps its own text while the person types and sends one edit on pause or blur, then takes the daemon's value — field text, not a Workflow draft. The build sets a latency budget for the edit round trip (ADR 0023). (#784 item 29)
 - **Acceptance test for the seam:** a client that has only the RPC can author every Workflow the editor can. (#783 item 10)
-

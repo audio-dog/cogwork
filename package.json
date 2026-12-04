@@ -5,9 +5,9 @@
   "description": "Orchestration control plane for AI coding agents: discover work, schedule runs, and drive harnesses.",
   "type": "module",
   "scripts": {
-    "format-and-lint:fix": "oxfmt --disable-nested-config && oxlint --fix && biome lint . --write",
-    "format-and-lint:unsafe": "oxfmt --disable-nested-config && oxlint --fix --fix-suggestions && biome lint . --write --unsafe",
-    "format-and-lint": "oxfmt --check --disable-nested-config && oxlint && biome lint .",
+    "format-and-lint:fix": "oxfmt && oxlint --fix",
+    "format-and-lint:unsafe": "oxfmt && oxlint --fix --fix-suggestions --fix-dangerously",
+    "format-and-lint": "oxfmt --check && oxlint",
     "prepare": "effect-tsgo patch --oxlint && node scripts/install-commit-hook.mjs",
     "dev": "turbo dev",
     "build": "turbo build",
@@ -17,7 +17,6 @@
     "setup-worktree": "node scripts/setup-worktree.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.11",
     "@cogwork/contracts": "workspace:*",
     "@effect/platform-node": "catalog:effect",
     "@effect/tsgo": "catalog:",

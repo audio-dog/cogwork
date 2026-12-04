@@ -29,4 +29,4 @@ now take any node and return a boolean, so the rules that call them do not chang
 candidate to send upstream.
 
 The other files are byte-identical to upstream, except `effect/shared/tagged-values.ts`. Oxfmt and
-Biome ignore this directory, so they stay that way.
+Oxlint ignore this directory, so they stay that way.

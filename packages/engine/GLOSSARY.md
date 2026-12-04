@@ -1,7 +1,7 @@
 # Engine (orchestration runtime)
 
 The work control plane packaged as an embeddable library — the machinery that discovers, schedules,
-and runs work. It owns the *verbs*, and the nouns that only it speaks; the shared nouns live in the
+and runs work. It owns the _verbs_, and the nouns that only it speaks; the shared nouns live in the
 shared kernel ([contracts](../contracts/GLOSSARY.md)). It has no process identity of its own; the
 daemon hosts it.
 

@@ -29,7 +29,7 @@ Definition (`.repos/effect/packages/effect/src/Effect.ts:1238-1254`):
 Implementation (`.repos/effect/packages/effect/src/internal/effect.ts:1172`):
 
 ```ts
-export const never: Effect.Effect<never> = callback<never>(constVoid)
+export const never: Effect.Effect<never> = callback<never>(constVoid);
 ```
 
 It is a `callback` effect that never resumes. Two properties follow from this:
@@ -39,18 +39,18 @@ It is a `callback` effect that never resumes. Two properties follow from this:
   docstring example at `Effect.ts:1247` shows `Effect.timeoutOption(Effect.never, 0)`
   resolving to `Option.none()` — the timeout interrupts it.
 - **It holds no resources.** It acquires nothing. It burns no CPU. A resource leak needs
-  a fiber that no scope owns. That is a property of *how a fiber is forked*, not of the
+  a fiber that no scope owns. That is a property of _how a fiber is forked_, not of the
   effect the fiber runs.
 
 ## 2. How the Effect maintainers use it (strongest evidence)
 
 Grep of `Effect.never` across `.repos/effect/packages` (`*.ts`): **189 uses**.
 
-| Category | Count | What it shows |
-| --- | --- | --- |
-| Test code | 129 | The canonical fixture for "a task that does not complete": interruption tests, timeout tests, race tests, `FiberMap`/`FiberSet`/`FiberHandle` tests. |
-| Docstring examples | 43 | Public, teaching-grade examples. `forkIn` and `forkScoped` (`Effect.ts:8551`, `Effect.ts:8594`) show `Effect.never` as the model background task that a closing scope interrupts. `Fiber.ts:433-435, 480-481` and the `FiberMap`/`FiberSet`/`FiberHandle` docs do the same. |
-| Implementation code | 17 | Real library machinery, listed below. |
+| Category            | Count | What it shows                                                                                                                                                                                                                                                               |
+| ------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Test code           | 129   | The canonical fixture for "a task that does not complete": interruption tests, timeout tests, race tests, `FiberMap`/`FiberSet`/`FiberHandle` tests.                                                                                                                        |
+| Docstring examples  | 43    | Public, teaching-grade examples. `forkIn` and `forkScoped` (`Effect.ts:8551`, `Effect.ts:8594`) show `Effect.never` as the model background task that a closing scope interrupts. `Fiber.ts:433-435, 480-481` and the `FiberMap`/`FiberSet`/`FiberHandle` docs do the same. |
+| Implementation code | 17    | Real library machinery, listed below.                                                                                                                                                                                                                                       |
 
 Implementation uses in Effect's own source:
 
@@ -58,11 +58,12 @@ Implementation uses in Effect's own source:
 
   ```ts
   export const launch = <RIn, E, ROut>(self: Layer<ROut, E, RIn>): Effect<never, E, RIn> =>
-    internalEffect.scoped(internalEffect.andThen(build(self), internalEffect.never))
+    internalEffect.scoped(internalEffect.andThen(build(self), internalEffect.never));
   ```
 
   The sanctioned "run my app until interrupted" pattern is literally `build the layer,
   then Effect.never, inside a scope`. The scope releases every resource on interruption.
+
 - **Combinator primitives built on it**: `Channel.never` (`Channel.ts:940`),
   `Sink.never` (`Sink.ts:695`), `RequestResolver.never` (`RequestResolver.ts:733`).
 - **Keep-open / park patterns**: `Stream.ts:8502`, `Channel.ts:6197`,
@@ -85,7 +86,7 @@ Implementation uses in Effect's own source:
   pattern the rule bans.
 - The v3→v4 migration guide (`.repos/effect/migration/v3-to-v4.md:10411`) tells users to
   **write** `Effect.runFork(Effect.never)` as the replacement for the removed
-  `Fiber.never`. The maintainers point people *toward* `Effect.never`, not away from it.
+  `Fiber.never`. The maintainers point people _toward_ `Effect.never`, not away from it.
 
 ## 4. Does anyone in the ecosystem ban it?
 
@@ -113,7 +114,7 @@ No source found.
   "Never use `Effect.forkDetach` in the engine"
   (`docs/agent-patterns/effect-fiber-lifecycle.md`, "Cogwork conventions").
 - **"Fix: use Stream or acquire/release."** The fix does not match the uses. A test that
-  needs "a task that never completes" cannot use a `Stream`. `Layer.launch` *is* the
+  needs "a task that never completes" cannot use a `Stream`. `Layer.launch` _is_ the
   acquire/release lifecycle — with `Effect.never` in the middle.
 
 When is `Effect.never` a genuine smell? Only as a lazy park outside any scope: a

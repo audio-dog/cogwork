@@ -77,8 +77,8 @@ Counts remain the rule for everything that is not this aggregated shape.
 **The paired-commit comparison is re-scoped from schedule to bisection tool.** 0022's
 fortnightly measurement loses its job to the seed runs, which produce more samples at better
 cadence for free. The comparison workflow stays exactly as built — dispatch-only — and becomes the
-instrument an agent points at two commits when the budget fires and someone has to say *which
-merge did it*. Its materiality threshold is recorded now, from the null runs: **a comparison
+instrument an agent points at two commits when the budget fires and someone has to say _which
+merge did it_. Its materiality threshold is recorded now, from the null runs: **a comparison
 verdict counts as a regression at median ratio ≥ 1.15** — the measured noise ceiling (1.056) plus
 margin, rounded to a decision. This resolves #500's blocker; #500 is re-scoped to this ADR's
 sensor.

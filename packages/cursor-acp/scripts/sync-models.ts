@@ -111,7 +111,7 @@ const render = (agentBin: string, catalog: ReturnType<typeof createCursorModelCa
     "",
   ].join("\n");
   return commandOutput(
-    ChildProcess.make(oxfmtBin, ["--disable-nested-config", `--stdin-filepath=${target}`], {
+    ChildProcess.make(oxfmtBin, [`--stdin-filepath=${target}`], {
       stdin: Stream.encodeText(Stream.make(source)),
       stderr: "inherit",
     }),

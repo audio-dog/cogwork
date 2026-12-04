@@ -1,7 +1,7 @@
 # Spike #99 — Mid-turn Cursor session resume
 
 **Verdict: GO on automatic resume for both `interrupted` and `crashed` runs.** A session whose
-last turn was killed mid-flight reloads cleanly and comes back *inside* that turn, not at the last
+last turn was killed mid-flight reloads cleanly and comes back _inside_ that turn, not at the last
 completed turn boundary. The interrupted turn's user prompt replayed on every single run, so the
 resumed agent still knows what it was asked. Resume after a `SIGKILL` was indistinguishable from
 resume after a graceful ACP `session/cancel`, so a drain that cancels first buys no extra fidelity.
@@ -14,12 +14,12 @@ than letting it trust its transcript.
 
 ## Environment
 
-| Piece | Version |
-|---|---|
-| Cursor CLI (`agent`) | `2026.07.23-e383d2b` |
+| Piece                      | Version                  |
+| -------------------------- | ------------------------ |
+| Cursor CLI (`agent`)       | `2026.07.23-e383d2b`     |
 | `@agentclientprotocol/sdk` | 0.25.1 (ACP protocol v1) |
-| `@tanstack/ai-acp` | 0.2.3 |
-| Model | `auto` · Auth | prior `agent login` |
+| `@tanstack/ai-acp`         | 0.2.3                    |
+| Model                      | `auto` · Auth            | prior `agent login` |
 
 `initialize` advertised `agentCapabilities.loadSession = true` on every run.
 
@@ -43,11 +43,11 @@ throwaway git checkout, one session per run:
 **Sample: 5 runs** — `killed` × 3 (the arm the decision rests on), `completed` × 1, `cancelled` × 1.
 One model, one CLI build. Where runs disagreed, that is called out rather than averaged away.
 
-### What this does *not* model
+### What this does _not_ model
 
 The probe SIGKILLs the **agent** process. A `crashed` run per ADR 0002 is the **daemon** dying, and
 in production the agent is a child spawned by `localProcessSandbox` from inside the daemon — so a
-daemon SIGKILL *orphans* the agent rather than killing it. A real crash recovery may therefore find
+daemon SIGKILL _orphans_ the agent rather than killing it. A real crash recovery may therefore find
 the old agent still alive, still holding the session store, and still editing the checkout. That
 case is untested here and is called out as a condition on the go decision below.
 
@@ -70,7 +70,7 @@ root pointer advanced during turn 2      = true (every run)
 ```
 
 The `killed` runs are the load-bearing evidence: `SIGKILL` gives no chance to flush, so the growth
-from 11 blobs and the advanced root pointer must have been committed *while the turn was running*.
+from 11 blobs and the advanced root pointer must have been committed _while the turn was running_.
 (The `completed` and `cancelled` snapshots were taken after `end_turn` and after cancel settled
 respectively, so on their own they would not distinguish incremental commits from a flush at the
 end.)
@@ -79,13 +79,13 @@ end.)
 
 The replayed history from `session/load`:
 
-| Run | Stop reason | Tool calls done live | Replayed updates | Replayed `tool_call` | Step prompt | Partial text |
-|---|---|---|---|---|---|---|
-| `completed` | `end_turn` | 5 | 26 | 5 | yes | yes |
-| `cancelled` | `cancelled` | 2 | 11 | 1 | yes | yes |
-| `killed` 1 | `SIGKILL` | 2 | 11 | 1 | yes | yes |
-| `killed` 2 | `SIGKILL` | 2 | 10 | 1 | yes | **no** |
-| `killed` 3 | `SIGKILL` | 2 | 10 | 1 | yes | **no** |
+| Run         | Stop reason | Tool calls done live | Replayed updates | Replayed `tool_call` | Step prompt | Partial text |
+| ----------- | ----------- | -------------------- | ---------------- | -------------------- | ----------- | ------------ |
+| `completed` | `end_turn`  | 5                    | 26               | 5                    | yes         | yes          |
+| `cancelled` | `cancelled` | 2                    | 11               | 1                    | yes         | yes          |
+| `killed` 1  | `SIGKILL`   | 2                    | 11               | 1                    | yes         | yes          |
+| `killed` 2  | `SIGKILL`   | 2                    | 10               | 1                    | yes         | **no**       |
+| `killed` 3  | `SIGKILL`   | 2                    | 10               | 1                    | yes         | **no**       |
 
 Every mid-turn run replayed the interrupted turn's **user prompt** and one tool call. Resume lands
 inside the killed turn, and the agent does not need to be re-told the task. That is the result the
@@ -133,13 +133,13 @@ The nudge under test, sent as the only user message on the resumed session:
 > got, then continue from exactly where you stopped. Do not start over and do not redo completed
 > work. If the task is already complete, say COMPLETE and stop.
 
-| Run | Behaviour | Files before → after | Redid completed work |
-|---|---|---|---|
-| `completed` | checked the directory, replied `COMPLETE` | 5 → 5 | no |
-| `cancelled` | "Steps 1–2 are done", continued 3→5 | 2 → 5 | no |
-| `killed` 1 | checked the directory, continued 3→5 | 2 → 5 | no |
-| `killed` 2 | "Steps 1–2 are done. Continuing from step 3." | 2 → 5 | no |
-| `killed` 3 | continued from step 2 | 1 → 5 | no |
+| Run         | Behaviour                                     | Files before → after | Redid completed work |
+| ----------- | --------------------------------------------- | -------------------- | -------------------- |
+| `completed` | checked the directory, replied `COMPLETE`     | 5 → 5                | no                   |
+| `cancelled` | "Steps 1–2 are done", continued 3→5           | 2 → 5                | no                   |
+| `killed` 1  | checked the directory, continued 3→5          | 2 → 5                | no                   |
+| `killed` 2  | "Steps 1–2 are done. Continuing from step 3." | 2 → 5                | no                   |
+| `killed` 3  | continued from step 2                         | 1 → 5                | no                   |
 
 No pre-existing file was rewritten in any run (compared by mtime), and every run finished all five
 steps. The "inspect the working directory" clause is what carried the mid-turn runs: `killed` 2 is
@@ -186,17 +186,17 @@ Rationale, clause by clause — each earns its place from an observed behaviour:
 
 1. **Verify the echoed session id before trusting the nudge.** `@tanstack/ai-acp` 0.2.3 swallows a
    `session/load` failure in a bare `catch {}` and falls through to `session/new`
-   (`session/acp-client.js`). There are actually *two* ways into that silent fresh session: the
+   (`session/acp-client.js`). There are actually _two_ ways into that silent fresh session: the
    load throwing, and the agent simply not advertising `loadSession`, in which case no
    `session/load` is attempted at all. The `resumed` flag the package computes stays on its
    internal handle and never reaches the stream — the adapter pushes only
    `{ kind: "session", sessionId }` — so the sole signal available to the engine is the emitted
    `<name>.session-id`. Compare it against the one requested; both failure paths change it.
-   (Don't debug this from adapter logs: `compatible.ts` logs `resume=<uuid>` *before* the load is
+   (Don't debug this from adapter logs: `compatible.ts` logs `resume=<uuid>` _before_ the load is
    attempted, so it reads the same on success and on fallback.)
 2. **Have a full-prompt fallback ready for that case.** If #102 sends the nudge as the run's only
    prompt — the natural reading of "a short continuation nudge rather than the full stage prompt" —
-   then a silently-fresh session receives *only* "you were interrupted, continue from where you
+   then a silently-fresh session receives _only_ "you were interrupted, continue from where you
    stopped": no task, no history, and a checkout full of unexplained files. (The adapter sends just
    the trailing user message on a successful resume and rebuilds from `messages` on fallback, but
    `cursorRunner` passes exactly one message, so both paths emit the same text and the fallback

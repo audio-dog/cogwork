@@ -18,11 +18,11 @@ Errors are contracts. Choose the base class by who consumes the error, not by wh
 
 ## Choose the base class
 
-| The error | Prefer |
-| --- | --- |
+| The error                                                                                                                       | Prefer               |
+| ------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
 | Is part of a port's contract: appears in an exported service signature, crosses RPC/IPC, or reports a decoded external response | `Schema.TaggedError` |
-| Is a private classification wrapper, unwrapped before it escapes the module | `Data.TaggedError` |
-| Is boot-only with an unstructured message, never serialized | `Data.TaggedError` |
+| Is a private classification wrapper, unwrapped before it escapes the module                                                     | `Data.TaggedError`   |
+| Is boot-only with an unstructured message, never serialized                                                                     | `Data.TaggedError`   |
 
 The port contract, schema-backed:
 
@@ -91,9 +91,9 @@ consumer and turns each new failure kind into a signature change across the code
 
 ```ts
 // Avoid: one port, many classes
-Effect.Effect<Session, HarnessLaunchError | HarnessTurnError | HarnessPolicyError>
+Effect.Effect<Session, HarnessLaunchError | HarnessTurnError | HarnessPolicyError>;
 // Prefer: one class, reason literals
-Effect.Effect<Session, HarnessError>
+Effect.Effect<Session, HarnessError>;
 ```
 
 Consumers preserve a port's producer-owned retry decision. The Issue tracker refines its optional

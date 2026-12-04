@@ -19,7 +19,7 @@ The stable key tying a work item to its pull request across systems. GitHub nume
 _Avoid_: PR reference, branch name (the full branch also carries a title slug that can drift)
 
 **Actor identity**:
-Who the daemon acts *as* on a tracker — the authenticated account discovered from the bound **Connection**. It authors the daemon's tracker writes and marks which comments and pull requests are the daemon's own. A workspace stores only the Connection binding; it has no separate actor selector.
+Who the daemon acts _as_ on a tracker — the authenticated account discovered from the bound **Connection**. It authors the daemon's tracker writes and marks which comments and pull requests are the daemon's own. A workspace stores only the Connection binding; it has no separate actor selector.
 Because that account is the person's own, it cannot tell Cogwork's writes from the person's. In a Workflow the **origin record** decides which writes are Cogwork's, never the account.
 _Avoid_: Bot id, owner (that's the allowlist), principal (that's an RPC caller)
 

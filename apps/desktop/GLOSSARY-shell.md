@@ -74,4 +74,3 @@ components that need only the Board. There is exactly one live instance; a test 
 by rendering the same context with a literal session.
 _Avoid_: Board (the contracts view this contains), activity feed (the Activity tab renders this,
 it is not this), session (the harness's conversation — unrelated)
-

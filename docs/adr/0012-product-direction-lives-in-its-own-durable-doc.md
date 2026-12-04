@@ -27,11 +27,11 @@ carried a tense.
 
 **`docs/agents/product.md` holds what the product is, who it is for, where it is, and where it is
 going.** It is committed, sibling to the technical disposition, and neither doc restates the other:
-this one says what the product *is*, the disposition says how the maintainer *decides*.
+this one says what the product _is_, the disposition says how the maintainer _decides_.
 
 - **Membership is bounded by two tests, stated in the document's own first lines.** The
-  *roadmap-turn test* — if the next three tickets all landed, would this sentence need editing? —
-  and the *cache test*, from the `writing-for-agents` rule that a document restating the
+  _roadmap-turn test_ — if the next three tickets all landed, would this sentence need editing? —
+  and the _cache test_, from the `writing-for-agents` rule that a document restating the
   environment is a cache earning its load only when the lookup is expensive. Slices, sequencing,
   and slice-level status are barred; the document explicitly redirects "is X built yet" to the
   issue tracker.
@@ -40,20 +40,20 @@ this one says what the product *is*, the disposition says how the maintainer *de
   and no ticket landing changes them. The epoch describes the project's situation, never its
   audience — who cogwork is for is a separate, longer-lived claim.
 - **Capabilities are named, never numbered.** Mission control, the owned runtime, the proactive
-  layer. The phase numbering *was* the sequencing claim, and sequencing is what rotted.
+  layer. The phase numbering _was_ the sequencing claim, and sequencing is what rotted.
 - **Claims are cited by a bolded lead-in phrase, not a number**, so an insert never breaks a
   citation already sitting in a closed ticket.
 - **The standing constraints stay in the disposition.** Principles 9, 10, and 11 are decision
   heuristics — "when you face this choice, take that branch" — which is the disposition's kind. No
-  cross-links in either direction. The one migrant is *session contracts are interactive-ready*,
+  cross-links in either direction. The one migrant is _session contracts are interactive-ready_,
   which is a claim about where the product is going, not a heuristic.
 - **The escalation test and the harvest destination are now the same document.** The disposition's
   line reads against `product.md`, and an answered fork about product direction is written back
   into `product.md`. They were the same file by accident of layout before; they are the same file
   by construction now, which is what stops a question escalating twice.
-- **`docs/agents/` holds two kinds of doc.** *Project substance* (`product.md`,
+- **`docs/agents/` holds two kinds of doc.** _Project substance_ (`product.md`,
   `technical-disposition.md`) is committed, reviewed like code, and read by humans joining the
-  project. *Agent config* (`issue-tracker.md`, `triage-labels.md`) describes a role whose value
+  project. _Agent config_ (`issue-tracker.md`, `triage-labels.md`) describes a role whose value
   differs per machine, and a copy under `~/.agents/repo-config/<slug>/` resolves ahead of it. Only
   the second kind may be shadowed by a local override.
 - **`product.md` is a soft dependency of `/grill-afk`, with a spoken degradation.** Absent it, the
@@ -79,7 +79,7 @@ from an area to the ticket holding the reasoning, and is linked rather than copi
   `/domain-modeling` earned skill-hood by owning two document types across many callers, with
   judgment needed at the moment of writing. This is one document, one bar of three lines, and two
   write-triggers already attached to steps that exist. Build it when a second caller needs to
-  *write* to `product.md`.
+  _write_ to `product.md`.
 - **Seed `product.md` from a setup template.** Rejected. A placeholder-sectioned file is worse than
   no file: a soft dependency that exists but says nothing reads as a covered question and produces
   confident citations resolving to an empty heading. It is created lazily, by the first harvested
@@ -93,5 +93,5 @@ from an area to the ticket holding the reasoning, and is linked rather than copi
 - The disposition shrinks and gains a hop. An agent answering a direction-anchored question now
   reads two files instead of one — the price of each having a single source of truth.
 - Withholding the disposition from the griller while asking it to verify ⚡ citations is a defect
-  this ADR does not fix but does make visible: `product.md` is deliberately given to *both* agents
+  this ADR does not fix but does make visible: `product.md` is deliberately given to _both_ agents
   so the citation-checking instruction is at least possible against it.

@@ -1,6 +1,6 @@
 # Coding standards
 
-These are the code rules that `biome check` cannot test. Check each rule against each changed file. A
+These are the code rules that `pnpm format-and-lint` cannot test. Check each rule against each changed file. A
 change that breaks one rule is not ready for review.
 
 Other documents hold the other rules:

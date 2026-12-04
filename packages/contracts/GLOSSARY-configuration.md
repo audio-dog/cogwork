@@ -31,7 +31,7 @@ _Avoid_: Provision root (the other one), config home, skill store, install cache
 
 **Authority**:
 Where a contribution's bytes came from — `plugin:<pluginId>`, `engine`, or `local:<tree>`, the tree being `user`, `repo`, or `private`. Part of a contribution's identity and immutable, carried into the Run Plan as provenance. Every contribution is identified as `<authority>/<kind>/<localName>`.
-**`local` carries a qualifier for the same reason `plugin` does.** Unqualified, the MCP server you wrote and the one a cloned repository shipped share an identity — and an on / off is per identity, so one switch would govern both, which is the act ADR 0013's scope set exists to refuse. Each value names one **Authoring tree**, and `local:` stays a prefix test for *a file a person put here*. Codex reaches the same two words for the same two trees, `SkillScope::User` and `SkillScope::Repo`; `private` is named here because Codex has no such place. See ADR 0011.
+**`local` carries a qualifier for the same reason `plugin` does.** Unqualified, the MCP server you wrote and the one a cloned repository shipped share an identity — and an on / off is per identity, so one switch would govern both, which is the act ADR 0013's scope set exists to refuse. Each value names one **Authoring tree**, and `local:` stays a prefix test for _a file a person put here_. Codex reaches the same two words for the same two trees, `SkillScope::User` and `SkillScope::Repo`; `private` is named here because Codex has no such place. See ADR 0011.
 **Authority and Scope stay orthogonal.** Authority is where the bytes came from; Scope is where the setting configuring it lives. An id never changes when a setting moves — a repo-tree MCP server is `local:repo` whether its switch sits at the Settings profile or the Private workspace overlay, and the four kinds with no setting have nothing that could move. The qualifiers deliberately do not repeat the Scope names. In Customize, the kind is the view and the authority is a badge on the row.
 _Avoid_: Scope, source, owner, namespace, bare `local` (say which tree), `local:workspace` (collides with **Workspace input**, whose own _Avoid_ line already guards that confusion)
 
@@ -39,19 +39,19 @@ _Avoid_: Scope, source, owner, namespace, bare `local` (say which tree), `local:
 Where a setting lives, and — for the three that hold contributions — where the contribution files live. Four of them: **Settings profile** (principal), **Runtime host** (machine), **Workspace input** (repo, committed), **Private workspace overlay** (principal-owned, per-workspace, uncommitted). Mutable, and never part of a contribution's identity.
 **Not every Scope may hold every setting**, and the two settings families take different sets:
 
-| Setting | Scopes that may hold it |
-|---|---|
-| A **contribution**'s on / off — MCP server | Settings profile · Private workspace overlay |
-| An **Operation setting** | Settings profile · Private workspace overlay — plus Runtime host for `harness` only |
+| Setting                                    | Scopes that may hold it                                                             |
+| ------------------------------------------ | ----------------------------------------------------------------------------------- |
+| A **contribution**'s on / off — MCP server | Settings profile · Private workspace overlay                                        |
+| An **Operation setting**                   | Settings profile · Private workspace overlay — plus Runtime host for `harness` only |
 
-**Skill, Rules and Subagent have no setting**: their Authoring tree is their enablement — see *Authoring tree*, and ADR 0018. Hook's row is deferred with the kind itself. A **Connection** is not on this axis at all: it has no Scope (ADR 0017).
-The Runtime host holds machine facts — checkout paths, installed harnesses, credential storage location — not contributions, so it is the one Scope with no Authoring tree. The Workspace input is excluded from Operation settings because a repository you cloned must not choose the model you pay for, and from switching an MCP server on because it must not start a process on your machine — it may still *ship* the file, and `register` is the trust act that admits it. The excluded cells are empty by decision, not by omission.
+**Skill, Rules and Subagent have no setting**: their Authoring tree is their enablement — see _Authoring tree_, and ADR 0018. Hook's row is deferred with the kind itself. A **Connection** is not on this axis at all: it has no Scope (ADR 0017).
+The Runtime host holds machine facts — checkout paths, installed harnesses, credential storage location — not contributions, so it is the one Scope with no Authoring tree. The Workspace input is excluded from Operation settings because a repository you cloned must not choose the model you pay for, and from switching an MCP server on because it must not start a process on your machine — it may still _ship_ the file, and `register` is the trust act that admits it. The excluded cells are empty by decision, not by omission.
 There is **no collective noun** over either family; say `contribution` or `Operation setting`. Every candidate umbrella collided with a term already in this glossary.
 _Avoid_: Authority, level, tier, target (an invented axis name — say default / Workflow / Operation)
 
 **Resolution**:
-How settings combine across Scopes, declared as a triple of **(scope set, operator, direction)** — both which Scopes may contribute *and* how they combine. Operators: `override-scalar`, `append-sources`, `union-values`, `constrain`.
-Composing the **set** of contributions across Scopes is a `union-values`, never a merge. Identity carries Authority, so two contributions sharing a local name are two different things and Cogwork never reconciles them — true for `local` as well, since ADR 0011 put the Authoring tree in the Authority. Only a *single* identity with settings at more than one Scope resolves, by `override-scalar` down the direction below.
+How settings combine across Scopes, declared as a triple of **(scope set, operator, direction)** — both which Scopes may contribute _and_ how they combine. Operators: `override-scalar`, `append-sources`, `union-values`, `constrain`.
+Composing the **set** of contributions across Scopes is a `union-values`, never a merge. Identity carries Authority, so two contributions sharing a local name are two different things and Cogwork never reconciles them — true for `local` as well, since ADR 0011 put the Authoring tree in the Authority. Only a _single_ identity with settings at more than one Scope resolves, by `override-scalar` down the direction below.
 Direction, low to high: **Settings profile → Runtime host → Workspace input → Private workspace overlay**. No kind inverts it; trust is carried by the scope set instead, which is why a repository may hold a Hook file but may never turn one on.
 _Avoid_: Merge (only one of the operators), precedence (only one axis of three), override, `merge-by-key` (retired — nothing field-merges across Scopes)
 
@@ -62,12 +62,12 @@ A Plugin is **a collection of contributions and nothing more**: it contributes n
 _Avoid_: Capability (retired — there is no umbrella noun), component, marketplace listing, Plugin enablement
 
 **Install record**:
-The authority for *this Plugin is installed*, held in the Settings profile. Keyed by `pluginId` alone, so **one resolved identity is installed at a time** — a second would give two contributions the same `<authority>/<kind>/<localName>`, which is the *ambiguous* class. It carries the resolved identity and the owning `Principal`. Reverting is an install at a named resolved identity, not a distinct operation, so no install history is kept.
+The authority for _this Plugin is installed_, held in the Settings profile. Keyed by `pluginId` alone, so **one resolved identity is installed at a time** — a second would give two contributions the same `<authority>/<kind>/<localName>`, which is the _ambiguous_ class. It carries the resolved identity and the owning `Principal`. Reverting is an install at a named resolved identity, not a distinct operation, so no install history is kept.
 An app update may change the resolved identity; nothing changes the `pluginId`. The `Plugin source` field and the `revision` field are **deleted** — every Plugin ships with Cogwork so the source had one value, and the revision guarded a two-command staged update that no longer exists. See ADR 0014's 2026-08-26 amendment.
 _Avoid_: Plugin (the bundle, not the record), install cache, provisioned path, Plugin state, `pinned` (retired — see **Plugins**), `Plugin source` and `revision` (both retired — see ADR 0014)
 
 **Plugin catalog**:
 The one first-party document listing the Plugins on offer. It **ships with Cogwork**, as do the bundles it lists, so it is read from disk and never fetched. Each entry carries a name and a pointer to the bundle. It is also the name of the **Plugins** section holding the Plugins a person has not installed.
 **Struck 2026-08-26, and not to be restored:** the computed digest, the `active` / `deprecated` / `deleted` status set, the network fetch and its cache, the stale and never-fetched arms, and the explicit refresh act. All of it served fetching bytes from elsewhere, which Cogwork does not do. Do not re-derive it from prior art or from a future in which third-party install exists; that future gets its own decision. See ADR 0014.
-Qualified because bare *catalog* is spent three times — the desktop's **Surface catalog**, the engine's **Model catalog**, and the **Trigger and action catalog**.
+Qualified because bare _catalog_ is spent three times — the desktop's **Surface catalog**, the engine's **Model catalog**, and the **Trigger and action catalog**.
 _Avoid_: Marketplace, registry, Surface catalog, Model catalog, Trigger and action catalog, index

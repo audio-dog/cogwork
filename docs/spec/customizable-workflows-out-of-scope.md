@@ -16,4 +16,3 @@ From the map, and confirmed by the grills:
 - **Merge a pull request, delete anything, Monday digest, PR Merged → Verify as a template** — absent because nobody asked, not banned.
 - **Agent-managed self-repair of Workflows** (Zapier's pattern) — a later Workflow, never engine behaviour.
 - **Not borrowed:** TypeScript as the document, live-on-save, silent key dropping, a startup trust dialog, Feldspar's fail-soft deterministic fallback on judgement failure, a tracker issue per Trigger event, an event log as the Trigger authority.
-

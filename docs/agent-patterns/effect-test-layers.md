@@ -12,13 +12,13 @@ Tests provide layers the same way production code does: at the boundary, once.
 
 ## Choose the provisioning shape
 
-| Need | Prefer |
-| --- | --- |
-| A group of tests shares one setup | top-level `layer(TestLayer)((it) => ...)` |
-| One nested group needs extra services | `it.layer(ExtraLayer)("name", (it) => ...)` |
+| Need                                      | Prefer                                             |
+| ----------------------------------------- | -------------------------------------------------- |
+| A group of tests shares one setup         | top-level `layer(TestLayer)((it) => ...)`          |
+| One nested group needs extra services     | `it.layer(ExtraLayer)("name", (it) => ...)`        |
 | Each test needs isolated stateful doubles | one flat `Effect.provide(testLayer(...))` per test |
-| Assert on calls made to a double | a probe service exposing a `Ref` |
-| Deterministic time | `TestClock.adjust` from `effect/testing` |
+| Assert on calls made to a double          | a probe service exposing a `Ref`                   |
+| Deterministic time                        | `TestClock.adjust` from `effect/testing`           |
 
 `layer(...)` builds the layer once for the group and closes it in `afterAll`; state persists across tests in the block. Use it for setup that is immutable or reset per test, and fall back to per-test provisioning when every test needs a fresh ledger.
 

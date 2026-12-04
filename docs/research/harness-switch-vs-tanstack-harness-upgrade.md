@@ -45,11 +45,11 @@ existing `HarnessRunner` seam rather than replace it:
 
 That makes structured results and session compatibility independent axes:
 
-| Concern | Owner | Decision input |
-| --- | --- | --- |
-| Conversation continuity | executor + session store | latest session owner, selected harness, resume policy |
-| Stage result contract | harness service + executor fold | lifecycle stage |
-| Native resume mechanism | individual runner | selected engine session's owned transcript or opaque handle |
+| Concern                 | Owner                           | Decision input                                              |
+| ----------------------- | ------------------------------- | ----------------------------------------------------------- |
+| Conversation continuity | executor + session store        | latest session owner, selected harness, resume policy       |
+| Stage result contract   | harness service + executor fold | lifecycle stage                                             |
+| Native resume mechanism | individual runner               | selected engine session's owned transcript or opaque handle |
 
 `HarnessRequest` already carries both `stage` and `session`, so #109 can derive the result contract
 from `stage` while the session plan supplies a compatible `session`; no extra public selector is

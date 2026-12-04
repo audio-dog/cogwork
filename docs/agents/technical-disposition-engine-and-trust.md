@@ -64,7 +64,7 @@ cannot be.
 **Secure the channel, not the payload.** The client is the user's own UI and needs rich detail to
 render a good experience — full error messages, file paths, live agent output. Keep RPC payloads
 rich and secure the channel instead: owner-only socket now, real auth and TLS when it goes remote.
-The one thing withheld is a *raw, unexpected* exception — return a generic message, log the detail —
+The one thing withheld is a _raw, unexpected_ exception — return a generic message, log the detail —
 and that is robustness, not secrecy.
 (ADR [0005](../adr/0005-trust-boundary-is-authentication-not-payload-redaction.md))
 
@@ -85,7 +85,7 @@ never carries one, so the engine owns every credential and hands it in at dispat
 keeps a bundle publishable — a bundle that held a token would itself be a secret file — and it is
 the only arrangement where an update that widens access is visible to compare and consent to before
 it runs. Settled by reading what the shipped harnesses write to disk: every plugin bundle under
-`~/.codex/plugins/`, `~/.cursor/plugins/`, and `~/.claude/plugins/` carries env-var *names*
+`~/.codex/plugins/`, `~/.cursor/plugins/`, and `~/.claude/plugins/` carries env-var _names_
 (`${DD_API_KEY}`) and public OAuth client ids, never values, while the tokens sit in one file per
 harness outside every bundle (`~/.codex/auth.json`, `~/.cursor/cli-config.json`). Three independent
 implementations, no spec between them — a **convergence**.

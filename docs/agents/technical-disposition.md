@@ -10,7 +10,7 @@ shape of a fix is set where it is first written down, and every stage after it i
 from where the product is going and from how mature tools solve the same problem. Resolve them
 yourself instead of blocking.
 
-This document teaches *how to decide*. It does not hold the architecture — `GLOSSARY-MAP.md` and the
+This document teaches _how to decide_. It does not hold the architecture — `GLOSSARY-MAP.md` and the
 ADRs do, and they stay current in a way a gist here would not.
 
 ## What earns a heuristic
@@ -42,7 +42,7 @@ direction, or prior art. Research, compare, recommend, and let your confidence r
 **Escalate it** — via `ready-for-human`, with the question stated — only when the answer would
 establish **new product direction** not yet covered in [`product.md`](./product.md) or an ADR. The
 signs of a real fork: it trades off the product's identity, it moves the roadmap, or principled
-people would genuinely disagree and the choice *defines* the product. A question that **grows while
+people would genuinely disagree and the choice _defines_ the product. A question that **grows while
 you answer it** is the shape of a fork — [#132](https://github.com/taylorfsteele/cogwork/issues/132)'s
 first-party-integrations question arrived as a consequence of a resolvable one rather than as its
 own ticket, and went to [#172](https://github.com/taylorfsteele/cogwork/issues/172).
@@ -67,7 +67,7 @@ expressed is the caller's business.
 
 ## The research formula
 
-1. **Anchor.** Where is the product going, and what does this decision need to support *there*,
+1. **Anchor.** Where is the product going, and what does this decision need to support _there_,
    not just today?
 2. **Compare.** How do the reference implementations handle it? See **Evidence** below.
 3. **Recommend.** Lay out the options, pick one, and justify it. A recommendation with a rationale

@@ -8,4 +8,3 @@ The map required the design to express these. Each is checked against the docume
 - **Staleness sweep** — the template above; Feldspar's "the world moved on while parked", with the agent breaking ties and the engine doing the selection.
 - **Scheduled digest** (Feldspar E) — expressible with a schedule Trigger, a `worth: publish | withhold` question, and Send a message, but not shipped: no ticket or validation case asks for it.
 - **Feldspar shapes that do not fit** and are not in the design: frontmost-app triggers, screen capture as context, autonomous graph curation, the living knowledge layer. ([Research: Feldspar workflow ideas](https://github.com/taylorfsteele/cogwork/issues/657))
-
