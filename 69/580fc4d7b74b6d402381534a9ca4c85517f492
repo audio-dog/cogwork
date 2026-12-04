@@ -1,0 +1,19 @@
+packages/engine/src/github/trigger-source-blocker-pull-requests.test.ts
+  s_bd24ee33ae2608::t_73232c834543a5 33-38,44,117-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "69580fc4d7b74b6d402381534a9ca4c85517f492",
+  "prompts": {},
+  "sessions": {
+    "s_bd24ee33ae2608": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ffe99f7-4a61-4c93-b82e-3a727ecaf5a2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
