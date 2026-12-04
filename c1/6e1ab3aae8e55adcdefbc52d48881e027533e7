@@ -1,0 +1,23 @@
+CODING_STANDARDS.md
+  s_eaeacddc201726::t_50f66f9f62277a 51
+configs/lint/AGENTS.md
+  s_eaeacddc201726::t_017b1c740e9d78 3-4
+configs/lint/tests/rules.test.mjs
+  s_eaeacddc201726::t_b4a66cce18f463 2,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c16e1ab3aae8e55adcdefbc52d48881e027533e7",
+  "prompts": {},
+  "sessions": {
+    "s_eaeacddc201726": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "efe9ac84-e067-48c2-b977-19d76b067504",
+        "model": "auto-smart"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
