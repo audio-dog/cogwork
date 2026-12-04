@@ -1,0 +1,471 @@
+docs/research/authoring-skills-and-subagents-sources.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-25
+docs/research/electron-node-performance-practices-measuring-the-electron-main-process.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-51
+docs/research/harness-model-selection-and-run-speed-definition-files.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-14
+docs/research/tanstack-ai-vocabulary-where-the-docs-are-silent.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-25
+docs/research/plugin-and-connector-versioning-claude-code-plugins.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-86
+docs/spec/desktop-shell-revamp-ui-primitives.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-4
+docs/research/harness-model-selection-and-run-speed-when-the-model-is-unavailable.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-18
+docs/research/effect-observability-for-performance.md
+  s_ff4c05ee1a1599::t_828d6111bde212 31-37
+docs/spec/settings-and-plugins-surfaces.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-32
+docs/research/harness-config-scopes-and-rules-codex-the-project-layer-denylist.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-23
+docs/spec/desktop-shell-revamp-empty-states.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-3
+docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-08-25-the-control-store-gains-a-connection.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-15
+docs/research/provider-auth-landscape-the-tos-reality-per-provider.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-102
+docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-08-27-pre-alpha-no-migrations-no-cutover-no.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-63
+docs/research/harness-config-scopes-and-rules-verdict-on-the-hypothesis.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-40
+docs/research/tanstack-ai-audit-streaming-event-vocabulary-vs-harnessevent.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-23
+docs/research/cursor-acp-versus-cursor-sdk-proposed-follow-up-ticket.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-38
+docs/research/plugin-and-connector-versioning.md
+  s_ff4c05ee1a1599::t_828d6111bde212 14-24
+docs/spec/desktop-shell-revamp-settings.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-16
+docs/research/tanstack-ai-vocabulary-vocabulary-quick-reference.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-28
+docs/research/provider-auth-landscape-model-catalog-sources-for-a-picker.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-27
+docs/research/matt-pocock-skills-architecture-sources.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-37
+docs/spec/settings-and-plugins-the-control-store.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-23
+docs/research/enforcing-engine-owned-pull-requests-what-actually-happened-from-the-control-store.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-43
+docs/spec/desktop-shell-revamp-attention-tab.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-14
+docs/spec/desktop-shell-revamp-degraded-engine-gate.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-15
+docs/spec/next-phase-roadmap.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-102
+docs/research/cursor-acp-versus-cursor-sdk-cost.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-9
+docs/research/harness-model-selection-and-run-speed-when-the-configured-model-won-t-be-used.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-95
+docs/research/matt-pocock-skills-architecture.md
+  s_ff4c05ee1a1599::t_828d6111bde212 31-39
+docs/research/tanstack-ai-audit-agent-loop-control.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-15
+docs/research/enforcing-engine-owned-pull-requests-verified-empirically-2026-09-03.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-139
+docs/research/tanstack-ai-audit.md
+  s_ff4c05ee1a1599::t_828d6111bde212 11-20
+docs/spec/settings-and-plugins-the-cutover.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-27
+docs/research/effect-observability-for-performance-sources.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-29
+docs/spec/next-phase-product-spec.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-96
+docs/spec/settings-and-plugins-out-of-scope.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-37
+docs/research/performance-feedback-loop-into-tracker-guardrails-dedup-fingerprints-rate-limits-reopen-vs-re-file.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-101
+docs/research/tanstack-ai-vocabulary-synthesis-the-umbrella-nouns.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-80
+docs/adr/0015-one-control-store-with-engine-owned-migrations-decision.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-34
+docs/research/harness-model-selection-and-run-speed-resolution-order-and-overrides.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-31
+docs/research/matt-pocock-skills-architecture-composition-topology.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-129
+docs/research/tanstack-ai-vocabulary-policy-permissions.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-33
+docs/spec/desktop-shell-revamp-further-notes.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-7
+docs/research/tanstack-ai-vocabulary-core-loop.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-46
+docs/research/cursor-acp-versus-cursor-sdk-security-controls.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-17
+docs/research/repeatable-performance-benchmarking.md
+  s_ff4c05ee1a1599::t_828d6111bde212 47-52
+docs/research/harness-config-scopes-and-rules-claude-code-for-contrast.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-27
+docs/adr/0015-one-control-store-with-engine-owned-migrations.md
+  s_ff4c05ee1a1599::t_828d6111bde212 5-21
+docs/adr/0015-one-control-store-with-engine-owned-migrations-considered-options.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-34
+docs/research/review-pipeline-design-the-three-reviewer-placements.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-69
+docs/spec/next-phase-decision-log.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-17
+docs/research/tanstack-ai-vocabulary.md
+  s_ff4c05ee1a1599::t_828d6111bde212 25-38
+docs/research/harness-model-selection-and-run-speed-anthropic-building-effective-agents.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-19
+docs/spec/desktop-shell-revamp-out-of-scope.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-14
+docs/spec/next-phase.md
+  s_ff4c05ee1a1599::t_828d6111bde212 17-21
+docs/spec/next-phase-architecture-spec.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-127
+docs/research/matt-pocock-skills-architecture-subagent-conventions.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-82
+docs/research/harness-model-selection-and-run-speed-tl-dr.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-36
+docs/research/tanstack-ai-audit-summary-free-from-tanstack-vs-we-own.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-15
+docs/research/electron-node-performance-practices-cogwork-s-process-map-and-which-tools-apply-where.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-32
+docs/research/plugin-and-connector-versioning-anthropic-connectors-claude-connector-directory.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-32
+docs/spec/settings-and-plugins-problem-statement.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-16
+docs/research/enforcing-engine-owned-pull-requests-defense-in-depth-and-what-each-layer-is-actually-for.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-24
+docs/research/plugin-and-connector-versioning-sources.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-79
+docs/research/review-pipeline-design-evidence-against-and-the-costs.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-37
+docs/research/harness-config-scopes-and-rules-applicability-controls-side-by-side.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-18
+docs/research/tanstack-ai-vocabulary-tools.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-37
+docs/research/tanstack-ai-audit-persistence-and-the-event-sourced-run-ledger.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-9
+docs/research/electron-node-performance-practices-suggested-measurement-order-for-cogwork-s-symptom.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-14
+docs/research/harness-config-scopes-and-rules-codex-the-second-stack.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-26
+docs/research/plugin-and-connector-versioning-mcp-three-independent-version-axes.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-113
+docs/spec/next-phase-what-cogwork-is-becoming.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-39
+docs/research/plugin-and-connector-versioning-cross-platform-matrix.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-16
+docs/research/cursor-acp-versus-cursor-sdk-live-probes.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-19
+docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-09-10-run-event-retention-is-bounded-without.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-21
+docs/research/tanstack-ai-vocabulary-provisioning-what-tanstack-ai-means-by-the-word.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-224
+docs/research/harness-config-scopes-and-rules-opencode.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-94
+docs/spec/desktop-shell-revamp-activity-tab.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-17
+docs/research/harness-config-scopes-and-rules-tl-dr.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-51
+docs/research/preventing-test-suite-performance-drift-reducing-import-cost-without-isolate-false.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-34
+docs/research/tanstack-ai-audit-sandboxing.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-7
+docs/research/repeatable-performance-benchmarking-what-the-vendored-repos-do.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-100
+docs/spec/settings-and-plugins-authoring-trees-and-presence-as-enablement.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-26
+docs/research/matt-pocock-skills-architecture-drift-between-upstream-and-claude-skills.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-49
+docs/research/performance-feedback-loop-into-tracker-what-the-engine-can-already-write-and-the-gap.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-29
+docs/research/preventing-test-suite-performance-drift-carry-over-from-the-auto-filing-research.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-28
+docs/research/enforcing-engine-owned-pull-requests-sources.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-46
+docs/research/harness-config-scopes-and-rules-sources.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-36
+docs/spec/settings-and-plugins-run-plan-resolution.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-60
+docs/research/authoring-skills-and-subagents-applying-this-to-a-q-a-orchestrating-skill.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-27
+docs/research/harness-model-selection-and-run-speed-model-values.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-17
+docs/research/provider-auth-landscape-provider-auth-method-matrix.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-13
+docs/research/harness-model-selection-and-run-speed-the-feature-exists-and-is-stable.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-17
+docs/research/tanstack-ai-audit-tool-approval-flow-end-to-end.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-13
+docs/research/cursor-acp-versus-cursor-sdk-run-behaviour.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-60
+docs/research/matt-pocock-skills-architecture-frontmatter-and-description-conventions.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-79
+docs/research/authoring-skills-and-subagents.md
+  s_ff4c05ee1a1599::t_828d6111bde212 9-17
+docs/research/cursor-acp-versus-cursor-sdk-where-the-sdk-adapter-sits.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-53
+docs/spec/desktop-shell-revamp-side-panel-per-item-tabs.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-5
+docs/research/effect-observability-for-performance-metrics-types-snapshots-runtime-health.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-43
+docs/spec/settings-and-plugins-two-settings-families-four-scopes.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-36
+docs/research/authoring-skills-and-subagents-skill-format.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-92
+docs/research/authoring-skills-and-subagents-skill-vs-subagent-and-scoping-a-skill-to-a-subagent.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-51
+docs/research/plugin-and-connector-versioning-synthesis.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-58
+docs/research/repeatable-performance-benchmarking-statistical-hygiene-what-the-methodology-docs-actually.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-36
+docs/research/tanstack-ai-vocabulary-middleware-persistence-interrupts.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-65
+docs/research/tanstack-ai-vocabulary-events.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-31
+docs/research/preventing-test-suite-performance-drift-sharding-and-the-turborepo-vs-one-scheduler-tension.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-84
+docs/research/performance-feedback-loop-into-tracker-dispositional-constraints-that-shape-the-feature.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-31
+docs/spec/desktop-shell-revamp-solution.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-11
+docs/research/plugin-and-connector-versioning-vs-code-extensions-the-mature-baseline.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-104
+docs/research/electron-node-performance-practices-architectural-remedies-with-their-official-backing.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-42
+docs/research/preventing-test-suite-performance-drift-prior-art-what-is-actually-committed.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-107
+docs/research/harness-model-selection-and-run-speed.md
+  s_ff4c05ee1a1599::t_828d6111bde212 17-29
+docs/research/matt-pocock-skills-architecture-the-doc-writing-convention.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-107
+docs/research/authoring-skills-and-subagents-answering-on-behalf-of-a-human-and-when-to-escalate.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-57
+docs/research/matt-pocock-skills-architecture-repo-agnosticism-mechanics.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-153
+docs/research/enforcing-engine-owned-pull-requests-decisions-taken-2026-09-03.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-27
+docs/research/repeatable-performance-benchmarking-what-established-practice-says-and-why.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-51
+docs/research/authoring-skills-and-subagents-multi-turn-subagent-messaging-documented-and-it-is-not-one.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-78
+docs/spec/settings-and-plugins-testing-decisions.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-30
+docs/research/repeatable-performance-benchmarking-renderer-side-capture-under-replay.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-23
+docs/research/effect-observability-for-performance-tracing-modules-and-signatures.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-45
+docs/research/review-pipeline-design-b-shared-implementer-context-vs-clean-context-with-the-diff.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-131
+docs/research/enforcing-engine-owned-pull-requests-option-1-deny-at-the-tool-permission-layer.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-149
+docs/research/tanstack-ai-audit-mcp.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-9
+docs/research/effect-observability-for-performance-what-cogwork-already-does-and-the-gaps.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-39
+docs/research/tanstack-ai-vocabulary-sandbox-workspace-and-scripts.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-102
+docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-10-30-a-table-that-gains-a-required-column-is.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-16
+docs/research/electron-node-performance-practices-crash-forensics.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-22
+docs/research/preventing-test-suite-performance-drift-bottom-line.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-14
+docs/research/enforcing-engine-owned-pull-requests-cogwork-already-has-a-command-deny-list-and-it-reaches.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-43
+docs/adr/0015-one-control-store-with-engine-owned-migrations-context.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-13
+docs/spec/settings-and-plugins-connections.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-33
+docs/spec/settings-and-plugins-the-management-contract.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-46
+docs/research/harness-config-scopes-and-rules-codex-how-each-capability-type-is-actually-resolved.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-125
+docs/research/harness-model-selection-and-run-speed-openai-agents-sdk-docs-and-examples.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-29
+docs/spec/settings-and-plugins-further-notes.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-57
+docs/research/harness-model-selection-and-run-speed-valid-values.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-15
+docs/research/preventing-test-suite-performance-drift-recommendation.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-73
+docs/spec/desktop-shell-revamp-item-tab.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-20
+docs/spec/settings-and-plugins-solution.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-24
+docs/spec/desktop-shell-revamp-build-order-dependencies.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-9
+docs/research/plugin-and-connector-versioning-cursor.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-45
+docs/research/matt-pocock-skills-architecture-how-a-document-earns-the-right-to-exist.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-88
+docs/research/tanstack-ai-vocabulary-structured-output.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-30
+docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-08-25-drizzle-kit-is-adopted-as-a-development.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-42
+docs/research/enforcing-engine-owned-pull-requests-option-4-move-pr-creation-into-the-engine.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-68
+docs/research/repeatable-performance-benchmarking-recommendation.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-28
+docs/research/authoring-skills-and-subagents-recommendation.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-14
+docs/research/preventing-test-suite-performance-drift-gritql-and-biome-counting-is-not-available.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-105
+docs/research/review-pipeline-design-what-ponytail-actually-is.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-22
+docs/spec/desktop-shell-revamp.md
+  s_ff4c05ee1a1599::t_828d6111bde212 7-23
+docs/research/tanstack-ai-audit-provider-adapter-coverage-and-quirks.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-14
+docs/research/cursor-acp-versus-cursor-sdk-members.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-48
+docs/research/performance-feedback-loop-into-tracker.md
+  s_ff4c05ee1a1599::t_828d6111bde212 43-48
+docs/research/authoring-skills-and-subagents-where-the-documentation-is-silent-or-contradictory.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-10
+docs/research/electron-node-performance-practices.md
+  s_ff4c05ee1a1599::t_828d6111bde212 34-42
+docs/research/electron-node-performance-practices-version-caveats.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-11
+docs/research/review-pipeline-design-the-review-pass-on-demand-diff-scoped-report-only.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-17
+docs/research/tanstack-ai-audit-effect-integration-seam.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-3
+docs/spec/settings-and-plugins-two-lists-no-umbrella.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-22
+docs/research/harness-config-scopes-and-rules-if-you-wanted-to-adopt-an-existing-standard-rather-than.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-47
+docs/research/provider-auth-landscape-how-opencode-implements-credentials.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-48
+docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-09-01-migrations-return-as-declarative.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-94
+docs/research/plugin-and-connector-versioning-inference-clearly-separated-from-the-above.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-30
+docs/research/harness-config-scopes-and-rules-codex-the-scope-ladder.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-52
+docs/research/enforcing-engine-owned-pull-requests-what-i-could-not-verify-and-the-open-questions.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-48
+docs/research/cursor-acp-versus-cursor-sdk-what-was-compared.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-12
+docs/research/review-pipeline-design-tl-dr.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-44
+docs/research/effect-observability-for-performance-export-paths-and-local-first-targets-for-a-desktop-app.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-52
+docs/research/review-pipeline-design-what-the-papers-establish.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-30
+docs/research/harness-model-selection-and-run-speed-the-4-agent-limit.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-16
+docs/research/performance-feedback-loop-into-tracker-the-pipeline-today-what-a-machine-filed-ticket-needs.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-82
+docs/research/harness-model-selection-and-run-speed-how-per-role-models-are-configured.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-36
+docs/spec/settings-and-plugins.md
+  s_ff4c05ee1a1599::t_828d6111bde212 13-32
+docs/research/matt-pocock-skills-architecture-what-this-means-for-the-product-context-doc.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-50
+docs/spec/settings-and-plugins-implementation-decisions.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-4
+docs/research/enforcing-engine-owned-pull-requests-recommendation.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-47
+docs/adr/0015-one-control-store-with-engine-owned-migrations-consequences.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-12
+docs/research/preventing-test-suite-performance-drift.md
+  s_ff4c05ee1a1599::t_828d6111bde212 53-60
+docs/spec/desktop-shell-revamp-testing-decisions.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-11
+docs/research/plugin-and-connector-versioning-where-documentation-is-silent.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-27
+docs/research/electron-node-performance-practices-measuring-the-engine-daemon.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-50
+docs/spec/desktop-shell-revamp-user-stories.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-54
+docs/research/plugin-and-connector-versioning-openai-chatgpt.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-113
+docs/research/review-pipeline-design-a-cheap-model-for-mechanical-checks-strong-model-for.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-25
+docs/research/enforcing-engine-owned-pull-requests-option-2-deny-at-the-credential-layer.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-62
+docs/research/effect-observability-for-performance-fiber-level-introspection.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-30
+docs/research/tanstack-ai-vocabulary-providers-and-adapters.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-38
+docs/spec/settings-and-plugins-the-execution-vocabulary.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-10
+docs/research/harness-model-selection-and-run-speed-models-and-what-happens-when-one-is-not-available-to-the.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-27
+docs/spec/settings-and-plugins-user-stories.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-107
+docs/research/preventing-test-suite-performance-drift-noise-robust-performance-gating-ranked.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-143
+docs/research/provider-auth-landscape.md
+  s_ff4c05ee1a1599::t_828d6111bde212 20-25
+docs/research/review-pipeline-design-verdict.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-12
+docs/spec/desktop-shell-revamp-implementation-decisions.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-3
+docs/research/harness-config-scopes-and-rules.md
+  s_ff4c05ee1a1599::t_828d6111bde212 19-33
+docs/spec/desktop-shell-revamp-launch-default-flip.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-5
+docs/research/authoring-skills-and-subagents-subagent-format.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-98
+docs/research/electron-node-performance-practices-multi-process-resource-behavior-under-6-8-harnesses.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-35
+docs/research/enforcing-engine-owned-pull-requests-option-3-deny-at-the-network-layer.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-25
+docs/research/tanstack-ai-vocabulary-the-rename-that-proves-the-point.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-40
+docs/research/review-pipeline-design-source-list.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-33
+docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-08-25-the-daemon-s-runtime-limits-are-a.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-29
+docs/research/provider-auth-landscape-recommended-credential-architecture-for-cogwork.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-35
+docs/research/tanstack-ai-vocabulary-skills-three-unrelated-meanings-and-tanstack-knows-it.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-71
+docs/research/harness-config-scopes-and-rules-what-agents-md-actually-is.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-29
+docs/research/harness-config-scopes-and-rules-inventory-what-each-tool-reads-and-from-where.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-15
+docs/spec/desktop-shell-revamp-problem-statement.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-9
+docs/research/harness-config-scopes-and-rules-t3code.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-29
+docs/research/performance-feedback-loop-into-tracker-what-the-detector-must-emit-for-an-actionable-ticket.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-51
+docs/spec/settings-and-plugins-plugins-first-party-two-acts.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-47
+docs/research/cursor-acp-versus-cursor-sdk-recommendation.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-36
+docs/research/harness-config-scopes-and-rules-codex-the-default-merge-rule.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-39
+docs/research/performance-feedback-loop-into-tracker-bottom-line.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-10
+docs/research/tanstack-ai-audit-surprises-worth-flagging.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-6
+docs/research/provider-auth-landscape-sources.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-18
+docs/research/repeatable-performance-benchmarking-how-a-replay-runner-slots-into-cogwork.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-61
+docs/research/review-pipeline-design-what-ponytail-claims-and-does-not-claim.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-45
+docs/research/cursor-acp-versus-cursor-sdk.md
+  s_ff4c05ee1a1599::t_828d6111bde212 9-17
+docs/research/review-pipeline-design-evidence-for-decomposition.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-34
+docs/research/enforcing-engine-owned-pull-requests.md
+  s_ff4c05ee1a1599::t_828d6111bde212 13-24
+docs/research/review-pipeline-design.md
+  s_ff4c05ee1a1599::t_828d6111bde212 22-33
+docs/research/electron-node-performance-practices-electron-s-official-performance-guidance.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-27
+docs/research/effect-observability-for-performance-logging-levels-annotations-custom-loggers-spans.md
+  s_ff4c05ee1a1599::t_828d6111bde212 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7b8953932315b02a9e7e645aa57c05d25cd6ad67",
+  "prompts": {},
+  "sessions": {
+    "s_ff4c05ee1a1599": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b01e3648-8d87-43da-8405-ae59ce806e2f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
