@@ -1,0 +1,25 @@
+CODING_STANDARDS.md
+  s_ff4c05ee1a1599::t_f4b889276fe71c 3
+apps/desktop/README.md
+  s_ff4c05ee1a1599::t_1db7077218a971 7
+configs/lint/anti-slop/UPSTREAM.md
+  s_ff4c05ee1a1599::t_8eb52173a03a9c 32
+AGENTS.md
+  s_ff4c05ee1a1599::t_8b841f1a041127 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2e5d85a02d2e8c7839067b19f69366d96854cdca",
+  "prompts": {},
+  "sessions": {
+    "s_ff4c05ee1a1599": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b01e3648-8d87-43da-8405-ae59ce806e2f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
