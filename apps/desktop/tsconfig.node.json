@@ -9,7 +9,6 @@
   ],
   "compilerOptions": {
     "resolvePackageJsonImports": true,
-    "types": ["electron-vite/node"],
-    "plugins": [{ "name": "@effect/language-service", "diagnostics": false }]
+    "types": ["electron-vite/node"]
   }
 }

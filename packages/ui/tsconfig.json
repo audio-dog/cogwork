@@ -1,8 +1,7 @@
 {
   "extends": "@cogwork/types-config/tsconfig.base.json",
   "compilerOptions": {
-    "jsx": "react-jsx",
-    "plugins": [{ "name": "@effect/language-service", "diagnostics": false }]
+    "jsx": "react-jsx"
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]
