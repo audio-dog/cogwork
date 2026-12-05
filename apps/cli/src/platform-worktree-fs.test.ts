@@ -8,7 +8,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
-import { contextFsLayer, gitLayer, worktreeFsLayer } from "./platform";
+import { contextFsLayer, gitLayer } from "./platform";
 import {
   GitCommands,
   GitLogProbe,
@@ -24,6 +24,7 @@ import {
   setupFailureLayer,
   worktreeFsTestLayer,
 } from "./platform-fixtures";
+import { worktreeFsLayer } from "./platform-worktree-fs";
 
 describe("worktree setup commands", () => {
   it.layer(setupEnvironmentLayer)((it) => {
@@ -131,6 +132,89 @@ describe("worktree debris removal", () => {
 
       assert.isFalse(error.retryable);
       assert.isTrue(yield* fs.exists(path.join(target, "keep")));
+    }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
+  );
+
+  it.effect("removes debris under a worktree folder whose name starts with two dots", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const worktreeFs = yield* WorktreeFs.WorktreeFs;
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-dotted-debris-" });
+      const target = path.join(root, "..cache", "worktree");
+      yield* fs.makeDirectory(target, { recursive: true });
+      yield* fs.writeFileString(path.join(target, "cache"), "residue");
+
+      assert.isTrue(yield* worktreeFs.removeDebris(root, target));
+      assert.isFalse(yield* fs.exists(target));
+    }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
+  );
+
+  it.effect("refuses debris that resolves to the root's parent", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const worktreeFs = yield* WorktreeFs.WorktreeFs;
+      const container = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-escape-" });
+      const root = path.join(container, "root");
+      yield* fs.makeDirectory(root);
+      const victim = path.join(container, "victim");
+      yield* fs.makeDirectory(victim);
+      yield* fs.writeFileString(path.join(victim, "keep"), "user data");
+
+      const error = yield* Effect.flip(worktreeFs.removeDebris(root, victim));
+
+      assert.strictEqual(error.message, `${victim} resolves outside worktree root ${root}`);
+      assert.isFalse(error.retryable);
+      assert.isTrue(yield* fs.exists(path.join(victim, "keep")));
+    }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
+  );
+});
+
+describe("worktree setup links", () => {
+  it.effect("links a file under a folder whose name starts with two dots", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const worktreeFs = yield* WorktreeFs.WorktreeFs;
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-dotted-link-" });
+      const target = path.join(root, "source.env");
+      const linkPath = path.join(root, "..cache", ".env");
+      yield* fs.writeFileString(target, "TOKEN=1");
+
+      yield* worktreeFs.linkFile(target, linkPath);
+
+      assert.strictEqual(yield* fs.readLink(linkPath), target);
+    }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
+  );
+
+  const blockedParents = [
+    { obstacle: "a symlink loop", plant: (fs: FileSystem.FileSystem, at: string) => fs.symlink(at, at) },
+    {
+      obstacle: "a regular file",
+      plant: (fs: FileSystem.FileSystem, at: string) => fs.writeFileString(at, "not a directory"),
+    },
+    {
+      obstacle: "a dangling symlink",
+      plant: (fs: FileSystem.FileSystem, at: string) => fs.symlink(`${at}-missing`, at),
+    },
+  ];
+
+  it.effect.each(blockedParents)("stops without retry when the link parent crosses $obstacle", ({ plant }) =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const worktreeFs = yield* WorktreeFs.WorktreeFs;
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-blocked-link-" });
+      const obstacle = path.join(root, "planted");
+      yield* plant(fs, obstacle);
+      const linkPath = path.join(obstacle, "nested", ".env");
+
+      const error = yield* Effect.flip(worktreeFs.linkFile(path.join(root, "source.env"), linkPath));
+
+      assert.strictEqual(error._tag, "WorktreeFsError");
+      assert.strictEqual(error.operation, `link ${linkPath}`);
+      assert.isFalse(error.retryable);
     }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
   );
 });
