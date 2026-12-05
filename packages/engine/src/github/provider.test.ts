@@ -118,7 +118,9 @@ const clientLayer = Layer.unwrap(
             authorAssociation: "MEMBER",
             headRepository: "a-person/cogwork",
           }),
+          openPull(1445, { authorLogin: "an-org-reader", authorAssociation: "MEMBER" }),
         ]),
+      collaboratorPermission: (_target, login) => Effect.succeed(login === "a-member" ? "write" : "read"),
       listAllComments: () => Ref.get(comments),
       createComment: (_target, _number, body) =>
         Ref.update(comments, (current) => [
@@ -256,6 +258,17 @@ it.effect("lists each open pull request with its link key facts, author trust, a
         trustedAuthor: true,
         closingIssueNumbers: [],
         sameRepositoryHead: false,
+        stack: null,
+      },
+      {
+        number: 1445,
+        headBranch: "1445-work-item",
+        baseBranch: "main",
+        draft: false,
+        author: "an-org-reader",
+        trustedAuthor: false,
+        closingIssueNumbers: [],
+        sameRepositoryHead: true,
         stack: null,
       },
     ]);

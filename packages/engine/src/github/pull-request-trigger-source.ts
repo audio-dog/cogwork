@@ -10,6 +10,7 @@ import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 
 import { isFailing, latestFailingCheckAtMillis } from "../ci";
@@ -45,14 +46,13 @@ import {
   type TriggerSubscription,
 } from "../trigger-source";
 import {
+  type AuthorTrust,
   type GitHubClientService,
   type RawPull,
   type RawPullDetail,
-  trustedPullAuthor,
-  writeAccess,
+  trustedAuthor,
 } from "./client";
-import { trustedBotFeedback } from "./feedback";
-import { hasCogworkMarker } from "./markers";
+import { machineAuthored, trustedBotFeedback } from "./feedback";
 import { feedbackOf, readPullRequestProse } from "./pull-request-prose";
 import {
   baseDivergenceOf,
@@ -145,7 +145,9 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   pull: RawPull,
   now: number,
   seenConflicts: Ref.Ref<SeenConflicts>,
+  trust: AuthorTrust,
 ) {
+  if (!(yield* trust(pull))) return [];
   const [checks, detail, issueComments, reviewComments, reviews] = yield* Effect.all(
     [
       client.listCheckRuns(target, pull.headSha),
@@ -157,6 +159,9 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
     { concurrency: 1 },
   );
   const feedback = feedbackOf(issueComments, reviewComments, reviews);
+  const personFeedback = selected.some(({ entry }) => entry === reviewCommentKey)
+    ? yield* Effect.filter(feedback.filter(Predicate.not(machineAuthored(target.botAllowlist))), trust)
+    : [];
   const ref = itemRef(workspace, pull);
   const subject = providerSubject(pull.title, pull.url);
   const failed = checks
@@ -185,15 +190,8 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   const occurrenceEventsOf = (subscription: TriggerSubscription): ReadonlyArray<TriggerEvent> => {
     const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);
     if (subscription.entry === reviewCommentKey) {
-      return feedback
-        .filter(
-          (comment) =>
-            comment.atMillis > cutoff &&
-            comment.authorType !== "Bot" &&
-            !target.botAllowlist.has(comment.authorLogin) &&
-            writeAccess.has(comment.authorAssociation) &&
-            !hasCogworkMarker(comment.body),
-        )
+      return personFeedback
+        .filter((comment) => comment.atMillis > cutoff)
         .map(
           (comment) =>
             ({
@@ -264,19 +262,20 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
   }
   const actorLogin = yield* client.authenticatedLogin(target);
   const since = cursor === undefined ? 0 : Math.max(0, cursor - providerModifiedSinceGraceMillis);
-  const trustedPulls = (yield* client.listPulls(target)).filter(trustedPullAuthor(actorLogin));
+  const trust = trustedAuthor(client, target, actorLogin);
+  const openPulls = yield* client.listPulls(target);
   const observesCondition = selected.some(({ entry }) => conditionEntries.has(entry));
   const pulls =
     cursor === undefined || observesCondition
-      ? trustedPulls
-      : trustedPulls.filter(({ updatedAtMillis }) => updatedAtMillis >= since);
+      ? openPulls
+      : openPulls.filter(({ updatedAtMillis }) => updatedAtMillis >= since);
   const [observed, failures] = Arr.separate(
     yield* Effect.forEach(
       pulls,
       (pull) =>
         isolateProviderItemRead(
           { source: "github", workspace: workspaceId, item: pullLabel(pull) },
-          readPull(client, target, workspace, selected, pull, now, seenConflicts),
+          readPull(client, target, workspace, selected, pull, now, seenConflicts, trust),
         ),
       { concurrency: 1 },
     ),
@@ -335,13 +334,13 @@ const read = Effect.fn("GitHubPullRequestTriggerSource.read")(function* (
 });
 
 const pullEndRules: ReadonlyArray<{
-  readonly holds: (detail: RawPullDetail, actorLogin: string) => boolean;
+  readonly holds: (detail: RawPullDetail, trusted: boolean) => boolean;
   readonly reason: (detail: RawPullDetail) => string;
 }> = [
   { holds: ({ merged }) => merged, reason: ({ number }) => `#${number} is merged` },
   { holds: ({ state }) => state === "closed", reason: ({ number }) => `#${number} is closed` },
   {
-    holds: (detail, actorLogin) => !trustedPullAuthor(actorLogin)(detail),
+    holds: (_detail, trusted) => !trusted,
     reason: ({ number }) => `#${number} is not from a trusted author`,
   },
 ];
@@ -365,10 +364,10 @@ const readPullReport = Effect.fn("GitHubPullRequestTriggerSource.readPullReport"
     },
   );
   const now = yield* Clock.currentTimeMillis;
-  const trusted = pulls.filter(trustedPullAuthor(actorLogin)).filter(({ number }) => number === ref.number);
+  const trust = trustedAuthor(client, target, actorLogin);
   const observed = yield* Effect.forEach(
-    trusted,
-    (pull) => readPull(client, target, workspace, selected, pull, now, seenConflicts),
+    pulls.filter(({ number }) => number === ref.number),
+    (pull) => readPull(client, target, workspace, selected, pull, now, seenConflicts, trust),
     { concurrency: 1 },
   );
   return itemReportOf(ref.workspace, observed.flat());
@@ -396,9 +395,13 @@ const readItem = Effect.fn("GitHubPullRequestTriggerSource.readItem")(function* 
     [client.getPull(target, number), client.authenticatedLogin(target)],
     { concurrency: 1 },
   ).pipe(Effect.mapError(readFailure));
-  const ended = pullEndRules.find(({ holds }) => holds(detail, actorLogin));
+  const trust = trustedAuthor(client, target, actorLogin);
+  const trusted = yield* trust(detail).pipe(Effect.mapError(readFailure));
+  const ended = pullEndRules.find(({ holds }) => holds(detail, trusted));
   if (ended !== undefined) return ItemRead.Ended({ reason: ended.reason(detail) });
-  const workContext = yield* readPullRequestProse(client, target, detail).pipe(Effect.mapError(readFailure));
+  const workContext = yield* readPullRequestProse(client, target, detail, trust).pipe(
+    Effect.mapError(readFailure),
+  );
   return ItemRead.Current({ filters: [], workContext });
 });
 

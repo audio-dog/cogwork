@@ -3,6 +3,7 @@ import * as Effect from "effect/Effect";
 import { type CheckRun, isFailing } from "../ci";
 import { providerWorkContext } from "../issue-tracker";
 import {
+  type AuthorTrust,
   type GitHubClientService,
   type RawIssueComment,
   type RawPull,
@@ -10,6 +11,7 @@ import {
   type RawPullFile,
   type RawReview,
   type RawReviewComment,
+  type ReviewDecision,
   writeAccessReviewDecision,
 } from "./client";
 import { baseDivergenceOf, type GitHubTargetConfig } from "./source-control-target";
@@ -114,11 +116,11 @@ interface PullRequestFacts {
   readonly detail: RawPullDetail;
   readonly checks: ReadonlyArray<CheckRun>;
   readonly logs: JobLogExcerpts;
-  readonly reviews: ReadonlyArray<RawReview>;
+  readonly reviewDecision: ReviewDecision;
   readonly files: ReadonlyArray<RawPullFile> | null;
 }
 
-const pullRequestBody = ({ detail, checks, logs, reviews, files }: PullRequestFacts) =>
+const pullRequestBody = ({ detail, checks, logs, reviewDecision, files }: PullRequestFacts) =>
   [
     `# ${singleLine(detail.title)}`,
     "",
@@ -135,7 +137,7 @@ const pullRequestBody = ({ detail, checks, logs, reviews, files }: PullRequestFa
     mergeabilityOf(detail.mergeableState),
     "",
     "## Review state",
-    writeAccessReviewDecision(reviews),
+    reviewDecision,
     "",
     "## Checks",
     listOrNone(checks.flatMap((check) => checkLines(check, logs))),
@@ -178,6 +180,7 @@ export const readPullRequestProse = Effect.fn("GitHubPullRequestProse.read")(fun
   client: GitHubClientService,
   target: GitHubTargetConfig,
   detail: RawPullDetail,
+  trust: AuthorTrust,
 ) {
   const [checks, issueComments, reviewComments, reviews] = yield* Effect.all(
     [
@@ -188,12 +191,16 @@ export const readPullRequestProse = Effect.fn("GitHubPullRequestProse.read")(fun
     ],
     { concurrency: 1 },
   );
-  const [files, logs] = yield* Effect.all(
-    [changedFilesOf(client, target, detail), failedJobLogsOf(client, target, checks)],
+  const [files, logs, reviewDecision] = yield* Effect.all(
+    [
+      changedFilesOf(client, target, detail),
+      failedJobLogsOf(client, target, checks),
+      writeAccessReviewDecision(trust, reviews),
+    ],
     { concurrency: 1 },
   );
   return proseOf(
-    { detail, checks, logs, reviews, files },
+    { detail, checks, logs, reviewDecision, files },
     feedbackOf(issueComments, reviewComments, reviews),
   );
 });

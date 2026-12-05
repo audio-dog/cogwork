@@ -53,6 +53,8 @@ const githubIssue = (number: number, isPullRequest = false): RawIssue => ({
 });
 
 const githubClient = Layer.mock(GitHubClient, {
+  authenticatedLogin: () => Effect.succeed("cogwork-bot"),
+  collaboratorPermission: () => Effect.succeed("write"),
   listIssues: (_repo, query) =>
     Effect.succeed(query?.since === 5_000 ? [githubIssue(3)] : [githubIssue(1), githubIssue(2, true)]),
   listIssueEvents: () =>

@@ -34,7 +34,7 @@ import {
   type GitHubRepoRef,
   type RawPull,
   type ReviewDecision,
-  trustedPullAuthor,
+  trustedAuthor,
   writeAccessReviewDecision,
 } from "./client";
 import { wireCodec } from "./markers";
@@ -99,7 +99,10 @@ const make = (
       ],
       { concurrency: 1 },
     );
-    const decision = writeAccessReviewDecision(reviews);
+    const decision = yield* writeAccessReviewDecision(
+      trustedAuthor(client, target, target.actorLogin),
+      reviews,
+    );
     return {
       number: pull.number,
       url: pull.url,
@@ -147,7 +150,7 @@ const make = (
   // The pulls the daemon trusts to act on: those it authored or that a write-access account opened.
   const trustedPulls = Effect.fn("github.trustedPulls")(function* (target: GitHubTarget) {
     const pulls = yield* client.listPulls(target);
-    return pulls.filter(trustedPullAuthor(target.actorLogin));
+    return yield* Effect.filter(pulls, trustedAuthor(client, target, target.actorLogin));
   });
 
   const writeMarker = (writeKey: string) =>

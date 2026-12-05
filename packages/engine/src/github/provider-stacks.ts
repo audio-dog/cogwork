@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import { IssueTrackerError } from "../issue-tracker";
 import type { RegisteredWorkspace } from "../projector";
 import type { OpenPullRequest } from "../source-control";
-import { type GitHubClientService, type GitHubRepoRef, type RawPull, trustedPullAuthor } from "./client";
+import { type GitHubClientService, type GitHubRepoRef, type RawPull, trustedAuthor } from "./client";
 import { sourceControlTarget } from "./source-control-target";
 
 export const sameRepositoryHead = (target: GitHubRepoRef, pull: RawPull) =>
@@ -21,18 +21,23 @@ export const openPullRequestsOf = (client: GitHubClientService) =>
         concurrency: 1,
       },
     );
-    const trusted = trustedPullAuthor(actorLogin);
-    return pulls.map((pull): OpenPullRequest => ({
-      number: pull.number,
-      headBranch: pull.headRef,
-      baseBranch: baseBranchOf(workspace, pull),
-      draft: pull.draft,
-      author: pull.authorLogin,
-      trustedAuthor: trusted(pull),
-      closingIssueNumbers: pull.closingIssueNumbers,
-      sameRepositoryHead: sameRepositoryHead(target, pull),
-      stack: pull.stack ?? null,
-    }));
+    const trust = trustedAuthor(client, target, actorLogin);
+    return yield* Effect.forEach(
+      pulls,
+      (pull) =>
+        Effect.map(trust(pull), (trusted): OpenPullRequest => ({
+          number: pull.number,
+          headBranch: pull.headRef,
+          baseBranch: baseBranchOf(workspace, pull),
+          draft: pull.draft,
+          author: pull.authorLogin,
+          trustedAuthor: trusted,
+          closingIssueNumbers: pull.closingIssueNumbers,
+          sameRepositoryHead: sameRepositoryHead(target, pull),
+          stack: pull.stack ?? null,
+        })),
+      { concurrency: 1 },
+    );
   });
 
 const stackRefusal = (message: string) =>

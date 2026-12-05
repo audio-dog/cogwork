@@ -7,6 +7,7 @@ import { combineTriggerSources, ItemRead, type TriggerEvent } from "../trigger-s
 import { GitHubClient, type GitHubClientService } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {
+  collaboratorPermission,
   githubTrackerInstance,
   pullClientLayer,
   pullDetail,
@@ -72,6 +73,7 @@ describe("GitHub pull request read of one item", () => {
       Effect.provide(
         Layer.mock(GitHubClient, {
           authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
+          collaboratorPermission,
           listPulls: () => Effect.succeed([trustedPull]),
           listCheckRuns: () =>
             Effect.succeed([
@@ -121,6 +123,7 @@ describe("GitHub pull request read of one item", () => {
       Effect.provide(
         Layer.mock(GitHubClient, {
           authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
+          collaboratorPermission,
           listPulls: () => Effect.succeed([trustedPull]),
           listCheckRuns: () =>
             Effect.succeed([
@@ -150,12 +153,38 @@ describe("GitHub pull request read of one item", () => {
     }).pipe(Effect.provide(pullClientLayer())),
   );
 
+  const approval = (authorLogin: string, authorAssociation: string) => ({
+    id: 89,
+    authorLogin,
+    authorAssociation,
+    authorType: "User",
+    state: "APPROVED",
+    body: "",
+    submittedAtMillis: 2_900,
+  });
+
+  it.effect.each([
+    { case: "a triage collaborator", review: approval("triager", "COLLABORATOR"), state: "none" },
+    { case: "a write-access member", review: approval("maintainer", "MEMBER"), state: "approved" },
+  ])("counts an approval from $case in the review state of pull request Work Context", ({ review, state }) =>
+    Effect.gen(function* () {
+      const body = bodyOf(yield* readPullRequest(checksFailedEvent));
+
+      assert.include(body, `## Review state\n${state}\n`);
+    }).pipe(Effect.provide(pullClientLayer({ listReviews: () => Effect.succeed([review]) }))),
+  );
+
   it.effect.each([
     { case: "merged", detail: { state: "closed", merged: true }, reason: "#10 is merged" },
     { case: "closed", detail: { state: "closed", merged: false }, reason: "#10 is closed" },
     {
       case: "untrusted",
       detail: { authorLogin: "outsider", authorAssociation: "NONE" },
+      reason: "#10 is not from a trusted author",
+    },
+    {
+      case: "read-access member's",
+      detail: { authorLogin: "org-reader", authorAssociation: "MEMBER" },
       reason: "#10 is not from a trusted author",
     },
   ] as const)(

@@ -11,6 +11,7 @@ import type { ConditionState, TriggerEvent } from "../trigger-source";
 import { GitHubClient, type GitHubClientService } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {
+  collaboratorPermission,
   conditionsOf,
   pullDetail,
   registryState,
@@ -80,6 +81,7 @@ describe("GitHub pull request Condition state", () => {
         Effect.provide(
           Layer.mock(GitHubClient, {
             authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
+            collaboratorPermission,
             listPulls,
             listCheckRuns: () =>
               Effect.succeed([
@@ -133,6 +135,7 @@ describe("GitHub pull request Condition state", () => {
       Effect.provide(
         Layer.mock(GitHubClient, {
           authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
+          collaboratorPermission,
           listPulls: () => Effect.succeed([trustedPull]),
           listCheckRuns: () =>
             Effect.succeed([
@@ -186,6 +189,7 @@ describe("GitHub pull request Condition state", () => {
       Effect.provide(
         Layer.mock(GitHubClient, {
           authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
+          collaboratorPermission,
           listPulls: () => Effect.succeed([trustedPull]),
           listCheckRuns: checksPassingAfterFirstRead,
           getPull: (_target, number) => Effect.succeed(pullDetail(number, "clean")),
