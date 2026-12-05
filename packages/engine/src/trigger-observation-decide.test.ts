@@ -7,6 +7,7 @@ import {
 } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
+import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -133,11 +134,18 @@ const decisionCases: ReadonlyArray<{
 const revisionsOf = (ready: ReadonlyArray<TriggerAdmission>) =>
   ready.map(({ event: { revision } }) => revision);
 
-const changeToReady = "cogwork_trigger_observation_change_to_ready_duration";
-const changeToReadyCount = (snapshots: ReadonlyArray<Metric.Metric.Snapshot>) =>
+const histogramOf = (snapshots: ReadonlyArray<Metric.Metric.Snapshot>, id: string) =>
   snapshots
-    .flatMap((snapshot) => (snapshot.id === changeToReady && snapshot.type === "Histogram" ? [snapshot] : []))
-    .reduce((count, { state }) => count + state.count, 0);
+    .flatMap((snapshot) => (snapshot.id === id && snapshot.type === "Histogram" ? [snapshot.state] : []))
+    .reduce((total, { count, sum }) => ({ count: total.count + count, sum: total.sum + sum }), {
+      count: 0,
+      sum: 0,
+    });
+
+const readyDurationsOf = (snapshots: ReadonlyArray<Metric.Metric.Snapshot>) => ({
+  change: histogramOf(snapshots, "cogwork_trigger_observation_change_to_ready_duration"),
+  revision: histogramOf(snapshots, "cogwork_trigger_observation_revision_to_ready_duration"),
+});
 
 const countingReads = (base: CoordinationService, reads: Ref.Ref<number>, firstRead = Effect.void) =>
   ({
@@ -266,7 +274,7 @@ layer(NodeServices.layer)((it) => {
   it.effect("records a span for each decision and the time from a change to ready", () =>
     Effect.gen(function* () {
       const spans = yield* RecordedSpans;
-      const before = changeToReadyCount(yield* Metric.snapshot);
+      const before = readyDurationsOf(yield* Metric.snapshot);
       const { scripted } = yield* makeWorkspaceObservation({
         document: yield* notBlockedLabelDocument(issueHasLabelKey),
         source: github,
@@ -282,7 +290,32 @@ layer(NodeServices.layer)((it) => {
       yield* TestClock.adjust("1 second");
 
       assert.strictEqual(spans.filter(({ name }) => name === "TriggerObservation.decide").length, 2);
-      assert.strictEqual(changeToReadyCount(yield* Metric.snapshot) - before, 1);
+      assert.strictEqual(readyDurationsOf(yield* Metric.snapshot).change.count - before.change.count, 1);
     }).pipe(Effect.provide(RecordedSpans.tracerLayer), Effect.scoped),
+  );
+
+  it.effect("records nothing while an item waits, then the time from its source revision to ready", () =>
+    Effect.gen(function* () {
+      const before = readyDurationsOf(yield* Metric.snapshot);
+      const { scripted } = yield* makeWorkspaceObservation({
+        document: yield* notBlockedLabelDocument(issueHasLabelKey),
+        source: github,
+      });
+      const issue = labelledIssueEvent(WorkItemId.make("#1"), yield* Clock.currentTimeMillis);
+      yield* TestClock.adjust("27 minutes");
+
+      yield* scripted.emit(conditionStateOf(issue, notBlockedVerdict(false, "Blocked by #7")));
+      yield* TestClock.adjust("1 second");
+      const waiting = readyDurationsOf(yield* Metric.snapshot);
+      assert.strictEqual(waiting.revision.count - before.revision.count, 0);
+
+      yield* scripted.emit(conditionStateOf(issue, notBlockedVerdict(true)));
+      yield* TestClock.adjust("1 second");
+      const ready = readyDurationsOf(yield* Metric.snapshot);
+      assert.strictEqual(ready.revision.count - waiting.revision.count, 1);
+      assert.strictEqual(ready.revision.sum - waiting.revision.sum, 27 * 60_000 + 1_000);
+      assert.strictEqual(ready.change.count - waiting.change.count, 1);
+      assert.strictEqual(ready.change.sum - waiting.change.sum, 0);
+    }).pipe(Effect.scoped),
   );
 });
