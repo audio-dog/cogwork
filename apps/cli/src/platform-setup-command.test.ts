@@ -5,7 +5,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 
-import { worktreeFsLayer } from "./platform";
+import { worktreeFsLayer } from "./platform-worktree-fs";
 
 describe("worktree setup command", () => {
   layer(worktreeFsLayer.pipe(Layer.provideMerge(NodeServices.layer)))((it) => {

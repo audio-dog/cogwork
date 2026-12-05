@@ -21,7 +21,8 @@ import * as Ref from "effect/Ref";
 import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 
-import { gitLayer, worktreeFsLayer } from "./platform";
+import { gitLayer } from "./platform";
+import { worktreeFsLayer } from "./platform-worktree-fs";
 
 const interruptionGate = Latch.makeUnsafe();
 
