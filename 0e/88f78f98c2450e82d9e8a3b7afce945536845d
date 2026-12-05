@@ -1,0 +1,99 @@
+apps/desktop/src/renderer/src/features/workspace-record.test.ts
+  s_4de39008dfcf30::t_49817b4401eee8 121-151
+apps/desktop/src/renderer/src/features/workspace-record.ts
+  s_c28e1ce8a76257::t_818e6172bbc24e 1-8,34,59,66,96-97,129-130,169
+packages/contracts/src/workspace.ts
+  s_c28e1ce8a76257::t_c058b990be8322 73-78,84
+packages/engine/GLOSSARY-coordination.md
+  s_21581de5b664d7::t_bdeb085d430fad 22
+packages/engine/src/daemon-composition-fixtures.ts
+  s_185863c1149008::t_175c2e117b83de 338
+packages/engine/src/registry-rows.ts
+  s_c28e1ce8a76257::t_78d53413c8874c 11,53,73,89
+packages/engine/src/run-plan-resolution.ts
+  s_c28e1ce8a76257::t_dd4149e43755a4 44,51,77,97-98,255-266
+packages/engine/src/workflow-run-coding-template.test.ts
+  s_185863c1149008::t_1c38bb7555f812 137
+packages/engine/src/workflow-run-documents-fixtures.ts
+  s_185863c1149008::t_45a7156512d535 186
+packages/engine/src/workflow-run-fixtures.ts
+  s_c28e1ce8a76257::t_6ec4c29f0b7844 35,214,243
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  s_185863c1149008::t_cbdec126712278 56
+packages/engine/src/workflow-run-retry.test.ts
+  s_185863c1149008::t_977fdea302af6a 121
+packages/engine/src/workflow-run-worktree-setup.test.ts
+  s_8d62be10c1631c::t_53930ab28a681f 1-152
+packages/engine/src/workflow-run.ts
+  s_3a33785ab07fcb::t_4dc829d5d2c4fc 34,59,185-186,231
+packages/engine/src/workspace-registry-registration.test.ts
+  s_c28e1ce8a76257::t_671ce22122ca58 175-178,193,208
+packages/engine/src/worktree-settings.ts
+  s_c28e1ce8a76257::t_b2ae8f12f48730 1-2,8,17-22
+packages/engine/src/worktree.ts
+  s_eddc07326e0c52::t_602ac51bf9845e 32-38,141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0e88f78f98c2450e82d9e8a3b7afce945536845d",
+  "prompts": {},
+  "sessions": {
+    "s_185863c1149008": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a55c9d5a462f54792",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_21581de5b664d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8120e06d-f031-4d54-9504-782dbca98306",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3a33785ab07fcb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a929a287b502767d2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4de39008dfcf30": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1e2d11d-bbf9-4127-9dd7-78a353450fbc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8d62be10c1631c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "86a9d371-8a21-4257-b4c3-03611f3efc42",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c28e1ce8a76257": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2974ee45-317a-462f-a73e-8b4f1b5eed55",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_eddc07326e0c52": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bb462db3-0d8a-403f-85b4-d8d69b3b2091",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
