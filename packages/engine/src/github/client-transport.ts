@@ -129,13 +129,26 @@ interface EtagEntry {
   readonly etag: string;
   readonly body: Schema.Json;
   readonly nextLink: string | null;
+  readonly bytes: number;
 }
 
-const responseWithEtag = (body: Schema.Json, etag: string | undefined, nextLink: string | null) => ({
-  body,
-  etag,
-  nextLink,
-});
+const etagCacheBudgetBytes = 32 * 1024 * 1024;
+
+const evictOldestOverBudget = (entries: Map<string, EtagEntry>) => {
+  let bytes = entries.values().reduce((total, entry) => total + entry.bytes, 0);
+  for (const [path, entry] of entries) {
+    if (bytes <= etagCacheBudgetBytes) break;
+    entries.delete(path);
+    bytes -= entry.bytes;
+  }
+  return entries;
+};
+
+const storeEtagEntry = (entries: ReadonlyMap<string, EtagEntry>, path: string, entry: EtagEntry) => {
+  const next = new Map(entries);
+  next.delete(path);
+  return entry.bytes > etagCacheBudgetBytes ? next : evictOldestOverBudget(next.set(path, entry));
+};
 
 type ConsumeResponse<A> = (
   response: HttpClientResponse.HttpClientResponse,
@@ -269,20 +282,23 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     const request = cached ? HttpClientRequest.setHeader(base, "if-none-match", cached.etag) : base;
     const response = yield* withTransientRetry(
       send(repo, request, (response) =>
-        response.status === 304 && cached
-          ? Effect.succeed(responseWithEtag(cached.body, undefined, cached.nextLink))
-          : Effect.map(response.json, (body) =>
-              responseWithEtag(body, response.headers.etag, response.headers.link ?? null),
-            ),
+        Effect.gen(function* () {
+          if (response.status === 304 && cached) return cached;
+          const [buffer, body] = yield* Effect.zip(response.arrayBuffer, response.json);
+          return {
+            etag: response.headers.etag,
+            body,
+            nextLink: response.headers.link ?? null,
+            bytes: buffer.byteLength,
+          };
+        }),
       ),
     );
     const etag = response.etag;
     if (etag !== undefined) {
-      yield* Ref.update(etags, (entries) =>
-        new Map(entries).set(path, { etag, body: response.body, nextLink: response.nextLink }),
-      );
+      yield* Ref.update(etags, (entries) => storeEtagEntry(entries, path, { ...response, etag }));
     }
-    return response;
+    return { body: response.body, nextLink: response.nextLink };
   });
 
   const fetchJson = Effect.fn("github.fetchJson")(function* (repo: GitHubRepoRef, path: string) {
