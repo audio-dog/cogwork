@@ -7,6 +7,7 @@ import {
   WorkflowTouchpointFailure,
   type WorkItemKey,
   workflowOperationResultSchema,
+  worktreeSetupCommands,
 } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -56,7 +57,6 @@ import { make as makeRunEngineTools } from "./workflow-run-engine-tools";
 import * as RunExecutionContext from "./workflow-run-execution-context";
 import { touchpointFailure } from "./workflow-run-pending-plan";
 import * as RunTouchpoints from "./workflow-run-touchpoints";
-import { setupCommandsOf } from "./worktree-settings";
 
 const failedTerminal: AgUiEvent = { type: "RUN_FINISHED", finishReason: "failed" };
 
@@ -228,7 +228,7 @@ export const make = Effect.gen(function* () {
       catalog: catalogResult.catalog,
       outputWorkspaces,
       workspaceCheckout: workspace === null ? null : prepared.checkout.path,
-      worktreeSetup: setupCommandsOf(workspace?.config.worktrees),
+      worktreeSetup: worktreeSetupCommands(workspace?.config.worktrees?.setup),
       instructions: prepared.instructions,
       previousResultIssues: priorRefusal?.agentText ?? null,
       resendRequest: prepared.resendRequest,

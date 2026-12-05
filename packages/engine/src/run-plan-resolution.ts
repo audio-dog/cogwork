@@ -95,7 +95,7 @@ export const rejectionReason = RunPlanRejection.$match({
   ToolsUnprojected: ({ harness, tool }) =>
     `${harness} gives no Tools, and the Operation needs the ${tool} tool`,
   WorktreeSetupUndeclared: ({ workspace }) =>
-    `The Workspace ${workspace} does not declare its Worktree setup. A person must declare it in the Workspace's worktree settings: setup commands, linked paths, or "not-needed"`,
+    `The Workspace ${workspace} does not declare its Worktree setup. A person must declare setup commands or linked paths in its worktree settings, or declare "setup": "not-needed" with the CLI's Workspace update`,
 });
 
 export type RunPlanResolution = Data.TaggedEnum<{

@@ -1,4 +1,4 @@
-import type { BranchName } from "@cogwork/contracts";
+import { type BranchName, worktreeSetupCommands } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
@@ -29,13 +29,7 @@ import {
   worktreePathFor,
   worktreeRoot,
 } from "./worktree-naming";
-import {
-  baseBranchOf,
-  linkPathsFor,
-  remoteOf,
-  setupCommandsOf,
-  type WorktreeSettings,
-} from "./worktree-settings";
+import { baseBranchOf, linkPathsFor, remoteOf, type WorktreeSettings } from "./worktree-settings";
 
 export const worktreeEnsureDuration = Metric.timer("cogwork_worktree_ensure_duration", {
   description: "Time to ensure a worktree is ready for a Run.",
@@ -138,10 +132,14 @@ export const make = Effect.gen(function* () {
       discard: true,
       concurrency: 1,
     });
-    yield* Effect.forEach(setupCommandsOf(config), (command) => fs.runCommand(worktreePath, command), {
-      discard: true,
-      concurrency: 1,
-    });
+    yield* Effect.forEach(
+      worktreeSetupCommands(config?.setup),
+      (command) => fs.runCommand(worktreePath, command),
+      {
+        discard: true,
+        concurrency: 1,
+      },
+    );
   });
 
   const setup = Effect.fn("Worktree.setup")(function* (workspace: RegisteredWorkspace, worktreePath: string) {

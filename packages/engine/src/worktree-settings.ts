@@ -1,4 +1,4 @@
-import type { WorktreeSetup } from "@cogwork/contracts";
+import { type WorktreeSetup, worktreeSetupCommands } from "@cogwork/contracts";
 
 export interface WorktreeSettings {
   readonly root?: string;
@@ -15,8 +15,7 @@ export const baseBranchOf = (config?: WorktreeSettings) => config?.baseBranch ??
 
 export const linkPathsFor = (config?: WorktreeSettings) => [...new Set(config?.linkPaths ?? [])];
 
-export const setupCommandsOf = (config?: WorktreeSettings) =>
-  config?.setup === "not-needed" ? [] : (config?.setup ?? []);
-
 export const worktreeSetupDeclared = (config?: WorktreeSettings) =>
-  config?.setup === "not-needed" || setupCommandsOf(config).length > 0 || linkPathsFor(config).length > 0;
+  config?.setup === "not-needed" ||
+  worktreeSetupCommands(config?.setup).length > 0 ||
+  linkPathsFor(config).length > 0;

@@ -4,7 +4,7 @@ import {
   type WorkspaceId,
   WorkspaceState,
   WorkspaceUpdate,
-  type WorktreeSetup,
+  worktreeSetupCommands,
 } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
 import * as Equal from "effect/Equal";
@@ -63,7 +63,6 @@ export const emptyDraft: WorkspaceRecordDraft = {
 };
 
 const joined = (values: readonly string[] | undefined, separator = ", ") => values?.join(separator) ?? "";
-const setupCommands = (setup: WorktreeSetup | undefined) => (setup === "not-needed" ? [] : setup);
 const encodeMcpSkills = Schema.encodeOption(Schema.fromJsonString(Schema.Array(McpSkill)));
 const decodeMcpSkills = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Array(McpSkill)));
 const decodeWorkspaceUpdate = Schema.decodeUnknownOption(WorkspaceUpdate);
@@ -93,7 +92,7 @@ const draftFromRecord = (record: WorkspaceUpdate & { readonly checkoutPath: stri
     worktreeRemote: worktrees?.remote ?? "",
     worktreeBaseBranch: worktrees?.baseBranch ?? "",
     worktreeLinkPaths: joined(worktrees?.linkPaths, "\n"),
-    worktreeSetup: joined(setupCommands(worktrees?.setup), "\n"),
+    worktreeSetup: joined(worktreeSetupCommands(worktrees?.setup), "\n"),
     worktreeSetupNotNeeded: worktrees?.setup === "not-needed",
     worktreeReapAfterMillis: worktrees?.reapAfterMillis?.toString() ?? "",
     concurrency: record.concurrency?.toString() ?? "",

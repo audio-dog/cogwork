@@ -76,6 +76,9 @@ export const WorktreeSetup = Schema.Union([
 ]);
 export type WorktreeSetup = typeof WorktreeSetup.Type;
 
+export const worktreeSetupCommands = (setup: WorktreeSetup | undefined) =>
+  setup === "not-needed" ? [] : (setup ?? []);
+
 export const WorktreeConfig = Schema.Struct({
   root: Schema.optional(TrimmedNonEmptyString),
   remote: Schema.optional(TrimmedNonEmptyString),
