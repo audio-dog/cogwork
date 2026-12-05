@@ -144,3 +144,64 @@ the target.
 - Some provider behaviour is not documented. GitHub does not document `issue_dependencies_summary`,
   and Linear does not say whether a relation change moves `updatedAt`. Dependent reads cover the
   documented changes within one poll. The rolling full read bounds the rest.
+
+## Amendment (2026-12-05) — the read of a poll is inside the latency target
+
+On 2026-12-05, the `test` check on pull request #1561 failed at 18:16:59 UTC. Its follow-up Run
+started at 18:44:35, about 27.5 minutes later, and a concurrency slot was free all that time.
+Trigger observation and the Scheduler acted within seconds of the report. The delay was in the pull
+request Trigger source. One poll read every open pull request of every Workspace, one at a time,
+with up to five requests each, and it reported only when the whole read ended. The colonylabs/colony
+Workspace had 466 open pull requests, so one poll took about 14 minutes, and the next poll started
+60 seconds after that.
+
+The decision above bounded the budget of a poll but not its duration. A `304` costs no rate limit,
+but it still costs a round trip. The latency metric and the 10,000-item test also start when a
+Condition state reaches Trigger observation, so the read was outside every measurement.
+
+**The target runs from the provider to the Run.** A change that the provider shows reaches Trigger
+observation within one poll interval plus the read of its own Workspace. The Run then starts within
+about 5 seconds if a concurrency slot is free. For a Workspace of about 500 open items, that is about
+75 seconds from the change to the Run.
+
+**A Workspace's read waits for no other Workspace.** The provider poll stream polls each Workspace on
+its own, and it reports the Condition states of a Workspace when that Workspace's read ends. The
+60-second interval runs for each Workspace from the end of its own admission.
+
+**The time a read takes grows with changes, not with open items.** A source reads the details of an
+item only when the list read shows that the item changed, or when an earlier read left a fact
+unsettled, such as a check that still runs or a mergeability that GitHub has not computed. The list
+read is the only part that grows with open items, at one page for each 100 items, and a conditional
+request makes an unchanged page cheap. Some changes do not show in the list. For those, the source
+watches what it can read cheaply and keeps the rolling full read as the safety net:
+
+- A move of the base branch does not change the pull request. The source reads the tip of each base
+  branch once on each poll, and it reads mergeability again for the pull requests on a base that
+  moved. Observed: the list's `base.sha` does not follow the base branch (#1579 showed `54efd1f6`
+  while `main` was at `9475a7b5`).
+- A check run that changes on an unchanged head does not change the pull request. The source reads
+  the checks of a head again until each of them has completed. After that, only the rolling full read
+  sees a check that runs again.
+
+**An item that no Trigger can admit costs no detail read.** Before it reads the details of an item,
+the source asks Trigger observation's assignee rule through its read port. The rule stays in one
+module, and admission still applies it.
+
+**The latency is measured from the provider's own time.** A metric gives the time from the time of a
+source revision, such as a failed check's completion, to ready. The scale test drives the source as
+well: a change in one Workspace reaches Trigger observation within one poll interval while another
+Workspace holds 10,000 open items. Every fiber that the engine forks records spans. On 2026-12-05, the
+Trigger source fibers and the decision loop recorded none, because the daemon built the engine layer
+beside the telemetry layer, not on top of it.
+
+Considered options:
+
+- **One batched GraphQL read of the open pull requests with their checks.** Rejected. Observed on
+  colonylabs/colony (465 open pull requests) on 2026-12-05: a page of 25 pull requests with their
+  check runs took 7 seconds, a page of 50 timed out after about 10 seconds, and a page of 100 with
+  only the check rollup took 9 seconds. Each query costs 1 point, but the time still grows with open
+  items.
+- **Concurrent reads of each pull request.** Rejected. The time and the budget still grow with open
+  items, and every request draws on one rate limit.
+- **A shorter poll interval.** Rejected. The read caused the delay, not the interval, and the
+  maintainer keeps the 60-second interval to protect the rate limit.
