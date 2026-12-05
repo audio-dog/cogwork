@@ -32,6 +32,7 @@ export const mergedBelow: PullRequestState = {
   headBranch: belowBranch,
   baseBranch: "1399-lower",
   mergeCommit: "abc123",
+  mergedAtMillis: 1_000,
 };
 
 export const openPullRequestIn = (

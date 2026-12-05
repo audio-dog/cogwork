@@ -35,6 +35,7 @@ import {
   workspaceOptionReader,
   workspaceSubscriptions,
 } from "../provider-trigger-source";
+import type { StackedOnRead } from "../source-control";
 import {
   ConditionState,
   healthMessageOf,
@@ -53,6 +54,7 @@ import {
   trustedAuthor,
 } from "./client";
 import { machineAuthored, trustedBotFeedback } from "./feedback";
+import { behindMergedConditions, behindMergedKey, stackedOnRecordsFor } from "./pull-request-behind-merged";
 import { feedbackOf, readPullRequestProse } from "./pull-request-prose";
 import {
   baseDivergenceOf,
@@ -78,6 +80,14 @@ export const githubPullRequestEntries = [
   triggerEntry(
     "github.pull-request-conflicts-with-base",
     "Pull request conflicts with its base",
+    "github",
+    "pull-request",
+    "condition",
+    [],
+  ),
+  triggerEntry(
+    behindMergedKey,
+    "Pull request is behind a merged pull request",
     "github",
     "pull-request",
     "condition",
@@ -146,6 +156,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   now: number,
   seenConflicts: Ref.Ref<SeenConflicts>,
   trust: AuthorTrust,
+  stackedOn: Effect.Success<ReturnType<StackedOnRead>>,
 ) {
   if (!(yield* trust(pull))) return [];
   const [checks, detail, issueComments, reviewComments, reviews] = yield* Effect.all(
@@ -186,6 +197,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
     ...(conflict === null
       ? []
       : [{ entry: conflictsKey, parameters: [], cause: Cause.cases.Unknown.make({}), ...conflict }]),
+    ...(yield* behindMergedConditions(client, target, stackedOn, pull)),
   ];
   const occurrenceEventsOf = (subscription: TriggerSubscription): ReadonlyArray<TriggerEvent> => {
     const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);
@@ -247,6 +259,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
 
 const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(function* (
   client: GitHubClientService,
+  stackedOnIn: StackedOnRead,
   cursor: number | undefined,
   subscriptions: ReadonlyArray<TriggerSubscription>,
   workspace: RegistryState["workspaces"][number],
@@ -264,6 +277,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
   const since = cursor === undefined ? 0 : Math.max(0, cursor - providerModifiedSinceGraceMillis);
   const trust = trustedAuthor(client, target, actorLogin);
   const openPulls = yield* client.listPulls(target);
+  const stackedOn = yield* stackedOnRecordsFor(stackedOnIn, workspaceId, selected);
   const observesCondition = selected.some(({ entry }) => conditionEntries.has(entry));
   const pulls =
     cursor === undefined || observesCondition
@@ -275,7 +289,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
       (pull) =>
         isolateProviderItemRead(
           { source: "github", workspace: workspaceId, item: pullLabel(pull) },
-          readPull(client, target, workspace, selected, pull, now, seenConflicts, trust),
+          readPull(client, target, workspace, selected, pull, now, seenConflicts, trust, stackedOn),
         ),
       { concurrency: 1 },
     ),
@@ -300,6 +314,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
 
 const read = Effect.fn("GitHubPullRequestTriggerSource.read")(function* (
   client: GitHubClientService,
+  stackedOnIn: StackedOnRead,
   registry: Effect.Effect<RegistryState>,
   subscriptions: ReadonlyArray<TriggerSubscription>,
   checkpoint: ProviderPollCheckpoint<number>,
@@ -313,6 +328,7 @@ const read = Effect.fn("GitHubPullRequestTriggerSource.read")(function* (
     (workspace) =>
       readWorkspace(
         client,
+        stackedOnIn,
         checkpoint.cursors.get(workspace.config.id),
         subscriptions,
         workspace,
@@ -347,6 +363,7 @@ const pullEndRules: ReadonlyArray<{
 
 const readPullReport = Effect.fn("GitHubPullRequestTriggerSource.readPullReport")(function* (
   client: GitHubClientService,
+  stackedOnIn: StackedOnRead,
   registry: Effect.Effect<RegistryState>,
   subscriptions: ReadonlyArray<TriggerSubscription>,
   ref: WorkItemRef,
@@ -365,9 +382,10 @@ const readPullReport = Effect.fn("GitHubPullRequestTriggerSource.readPullReport"
   );
   const now = yield* Clock.currentTimeMillis;
   const trust = trustedAuthor(client, target, actorLogin);
+  const stackedOn = yield* stackedOnRecordsFor(stackedOnIn, ref.workspace, selected);
   const observed = yield* Effect.forEach(
     pulls.filter(({ number }) => number === ref.number),
-    (pull) => readPull(client, target, workspace, selected, pull, now, seenConflicts, trust),
+    (pull) => readPull(client, target, workspace, selected, pull, now, seenConflicts, trust, stackedOn),
     { concurrency: 1 },
   );
   return itemReportOf(ref.workspace, observed.flat());
@@ -413,6 +431,7 @@ const configuredBots = ({ config }: RegisteredWorkspace) =>
 export const githubPullRequestTriggerSourceOf = (
   client: GitHubClientService,
   registry: Effect.Effect<RegistryState>,
+  stackedOnIn: StackedOnRead,
 ): TriggerSource => {
   const pollingStream = providerPollingStream<number>("github");
   const seenConflicts = Ref.makeUnsafe<SeenConflicts>(new Map());
@@ -432,8 +451,9 @@ export const githubPullRequestTriggerSourceOf = (
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
       pollingStream.observe(
-        (checkpoint) => read(client, registry, subscriptions, checkpoint, seenConflicts, reportHealth),
-        (item) => readPullReport(client, registry, subscriptions, item, seenConflicts),
+        (checkpoint) =>
+          read(client, stackedOnIn, registry, subscriptions, checkpoint, seenConflicts, reportHealth),
+        (item) => readPullReport(client, stackedOnIn, registry, subscriptions, item, seenConflicts),
       ),
     readItem: (event) => readItem(client, registry, event),
     startOver: pollingStream.startOver,

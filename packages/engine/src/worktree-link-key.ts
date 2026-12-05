@@ -1,3 +1,6 @@
+import type { TrackerItem } from "@cogwork/contracts";
+import * as Predicate from "effect/Predicate";
+
 import { branchBelongsToTicketSlug, ticketSlug } from "./worktree-naming";
 
 interface LinkKeyPull {
@@ -14,3 +17,8 @@ export const pullClosesWorkItem = (id: string, pull: LinkKeyPull) => {
 
 export const pullMatchesLinkKey = (id: string, pull: LinkKeyPull) =>
   pullClosesWorkItem(id, pull) || branchBelongsToTicketSlug(pull.headRef, ticketSlug(id));
+
+export const recordForPull = <Record extends { readonly item: TrackerItem }>(
+  records: ReadonlyArray<Record>,
+  pull: LinkKeyPull,
+) => records.find(({ item }) => Predicate.isTagged(item, "Issue") && pullMatchesLinkKey(item.id, pull));

@@ -1,3 +1,4 @@
+import { BranchName, WorkItemId, WorkItemRef } from "@cogwork/contracts";
 import { assert, describe, it, type Mock, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -7,8 +8,9 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
+import type { PullRequestState, StackedOnRead } from "../source-control";
 import type { ConditionState, TriggerEvent } from "../trigger-source";
-import { GitHubClient, type GitHubClientService } from "./client";
+import { GitHubClient, type GitHubClientService, type RawPull } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {
   collaboratorPermission,
@@ -17,6 +19,8 @@ import {
   registryState,
   subscription,
   trustedPull,
+  noStackedOn,
+  workspaceId,
 } from "./trigger-source-fixtures";
 
 type ListPulls = GitHubClientService["listPulls"];
@@ -54,6 +58,7 @@ describe("GitHub pull request Condition state", () => {
         const observing = yield* githubPullRequestTriggerSourceOf(
           client,
           Effect.succeed({ ...registryState }),
+          noStackedOn,
         )
           .observe(conditionSubscriptions)
           .pipe(
@@ -110,7 +115,11 @@ describe("GitHub pull request Condition state", () => {
   it.effect("remembers a clean pull across a restarted observation", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
+      const source = githubPullRequestTriggerSourceOf(
+        client,
+        Effect.succeed({ ...registryState }),
+        noStackedOn,
+      );
       yield* source.observe(conditionSubscriptions).pipe(Stream.take(1), Stream.runDrain);
       yield* TestClock.adjust("10 seconds");
       const restarted = yield* source
@@ -166,7 +175,11 @@ describe("GitHub pull request Condition state", () => {
   it.effect("ends, in a restarted observation, a condition that stopped holding before it", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
+      const source = githubPullRequestTriggerSourceOf(
+        client,
+        Effect.succeed({ ...registryState }),
+        noStackedOn,
+      );
       const checks = [subscription("github.pull-request-checks-failed", "checks")];
       const first = yield* source.observe(checks).pipe(Stream.take(1), Stream.runCollect);
       const restarted = yield* source
@@ -200,5 +213,143 @@ describe("GitHub pull request Condition state", () => {
         }),
       ),
     ),
+  );
+
+  const behindMerged = [subscription("github.pull-request-behind-merged-pull-request", "behind-merged")];
+  const stackedOnIssue =
+    (id: string): StackedOnRead =>
+    () =>
+      Effect.succeed([
+        {
+          item: WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: WorkItemId.make(id) }),
+          stackedOn: { pullRequest: 6, headBranch: BranchName.make("6-work"), stack: null },
+        },
+      ]);
+  const below = (state: "open" | "closed" | "merged") =>
+    Effect.succeed<PullRequestState>(
+      state === "merged"
+        ? { headBranch: "6-work", baseBranch: "main", state, mergeCommit: "merge-sha", mergedAtMillis: 2_000 }
+        : { headBranch: "6-work", baseBranch: "main", state },
+    );
+  const behindMergedClient = (
+    pulls: () => Array<RawPull>,
+    belowRead: Effect.Effect<PullRequestState>,
+    containedCommits: ReadonlyArray<string>,
+  ) =>
+    Layer.mock(GitHubClient, {
+      authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
+      collaboratorPermission,
+      listPulls: () => Effect.succeed(pulls()),
+      listCheckRuns: () => Effect.succeed([]),
+      getPull: (_target, number) => Effect.succeed(pullDetail(number, "clean")),
+      getPullState: (_target, number) =>
+        number === 6 ? belowRead : Effect.die(`read of pull request #${number}`),
+      containsCommit: (_target, headSha, commit) =>
+        Effect.succeed(containedCommits.includes(`${commit}...${headSha}`)),
+      listTriggerComments: () => Effect.succeed([]),
+      listReviewComments: () => Effect.succeed([]),
+      listReviews: () => Effect.succeed([]),
+    });
+
+  it.effect.each([
+    {
+      case: "reports a pull request whose stacked-on pull request merged and whose head lacks the merge commit",
+      stackedOn: stackedOnIssue("#7"),
+      below: below("merged"),
+      contained: [],
+      conditions: [[["behind-merged:head-sha:base-sha", 2_000] as const]],
+    },
+    {
+      case: "reports nothing when GitHub rewrote the branch onto the merge commit",
+      stackedOn: stackedOnIssue("#7"),
+      below: below("merged"),
+      contained: ["merge-sha...head-sha"],
+      conditions: [],
+    },
+    {
+      case: "reports nothing while the stacked-on pull request is open",
+      stackedOn: stackedOnIssue("#7"),
+      below: below("open"),
+      contained: [],
+      conditions: [],
+    },
+    {
+      case: "reports nothing when the stacked-on pull request closed unmerged",
+      stackedOn: stackedOnIssue("#7"),
+      below: below("closed"),
+      contained: [],
+      conditions: [],
+    },
+    {
+      case: "reports nothing when the pull request's Work item has no stacked-on record",
+      stackedOn: stackedOnIssue("#8"),
+      below: below("merged"),
+      contained: [],
+      conditions: [],
+    },
+  ])("$case", ({ stackedOn, below: belowRead, contained, conditions }) =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const firstPoll = yield* githubPullRequestTriggerSourceOf(
+        client,
+        Effect.succeed({ ...registryState }),
+        stackedOn,
+      )
+        .observe(behindMerged)
+        .pipe(
+          Stream.take(1),
+          Stream.runCollect,
+          Effect.timeoutOption("30 seconds"),
+          Effect.forkChild({ startImmediately: true }),
+        );
+      yield* Effect.yieldNow;
+      yield* TestClock.adjust("30 seconds");
+
+      assert.deepStrictEqual(
+        conditionsOf(Option.getOrElse(yield* Fiber.join(firstPoll), () => [])),
+        conditions,
+      );
+    }).pipe(Effect.provide(behindMergedClient(() => [trustedPull], belowRead, contained))),
+  );
+
+  const movingPolls = [
+    { headSha: "head-sha", baseSha: "base-sha" },
+    { headSha: "head-sha", baseSha: "base-sha" },
+    { headSha: "head-2", baseSha: "base-sha" },
+    { headSha: "head-2", baseSha: "base-2" },
+  ];
+  const listMovingPulls: Mock<() => Array<RawPull>> = vi.fn<() => Array<RawPull>>(() => [
+    { ...trustedPull, ...(movingPolls[listMovingPulls.mock.calls.length - 1] ?? movingPolls[0]) },
+  ]);
+
+  it.effect(
+    "gives a pull request behind a merged pull request a new revision for each new head or base",
+    () =>
+      Effect.gen(function* () {
+        const client = yield* GitHubClient;
+        const reports = yield* Ref.make<ReadonlyArray<ConditionState | TriggerEvent>>([]);
+        const observing = yield* githubPullRequestTriggerSourceOf(
+          client,
+          Effect.succeed({ ...registryState }),
+          stackedOnIssue("#7"),
+        )
+          .observe(behindMerged)
+          .pipe(
+            Stream.runForEach((report) => Ref.update(reports, (current) => [...current, report])),
+            Effect.forkChild({ startImmediately: true }),
+          );
+        yield* Effect.yieldNow;
+        yield* Effect.forEach(movingPolls.slice(1), () => TestClock.adjust("60 seconds"), {
+          concurrency: 1,
+          discard: true,
+        });
+        yield* Fiber.interrupt(observing);
+
+        assert.deepStrictEqual(conditionsOf(yield* Ref.get(reports)), [
+          [["behind-merged:head-sha:base-sha", 2_000]],
+          [["behind-merged:head-2:base-sha", 2_000]],
+          [["behind-merged:head-2:base-2", 2_000]],
+        ]);
+      }).pipe(Effect.provide(behindMergedClient(listMovingPulls, below("merged"), []))),
   );
 });
