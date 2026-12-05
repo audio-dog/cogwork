@@ -7,6 +7,7 @@ import {
   WorkflowTouchpointFailure,
   type WorkItemKey,
   workflowOperationResultSchema,
+  worktreeSetupCommands,
 } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -31,7 +32,7 @@ import { WorkspaceRegistry } from "./registry-service";
 import { actionPlanCompletion, RunCompletionRoute, stuckCompletion } from "./run-completion";
 import { RunControl } from "./run-control";
 import { RunLedger } from "./run-ledger";
-import { RunPlanResolution, readyHarness, resolveRunPlan } from "./run-plan-resolution";
+import { RunPlanResolution, readyHarness, readyWorktreeSetup, resolveRunPlan } from "./run-plan-resolution";
 import { CheckoutRefused, make as makeRunPreparation, selectedWorkspaceIds } from "./run-preparation";
 import { RunRecorder } from "./run-recorder";
 import { ToolGate } from "./tool-gate";
@@ -181,6 +182,8 @@ export const make = Effect.gen(function* () {
     const toolWorkspaces = registryState.workspaces.filter(({ config }) =>
       outputWorkspaces.includes(config.id),
     );
+    const worktreeSetup = readyWorktreeSetup(operation, workspace);
+    if (Result.isFailure(worktreeSetup)) return yield* declineRun(admission, worktreeSetup.failure);
     const preflight = yield* preparation.preflight(operation, catalogResult.machine, admission);
     const ready = readyHarness(preflight);
     if (Result.isFailure(ready)) return yield* declineRun(admission, ready.failure);
@@ -225,7 +228,7 @@ export const make = Effect.gen(function* () {
       catalog: catalogResult.catalog,
       outputWorkspaces,
       workspaceCheckout: workspace === null ? null : prepared.checkout.path,
-      worktreeSetup: workspace?.config.worktrees?.setup ?? [],
+      worktreeSetup: worktreeSetupCommands(workspace?.config.worktrees?.setup),
       instructions: prepared.instructions,
       previousResultIssues: priorRefusal?.agentText ?? null,
       resendRequest: prepared.resendRequest,
