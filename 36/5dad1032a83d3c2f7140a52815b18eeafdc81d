@@ -1,0 +1,55 @@
+packages/engine/src/scheduler.test.ts
+  s_4d0eefb1ca182b::t_e8553225998c41 3,23,336-396
+packages/engine/src/trigger-observation-admit.ts
+  s_4d0eefb1ca182b::t_cf14a8a6ecc5bd 213
+packages/engine/src/trigger-source.ts
+  s_4d0eefb1ca182b::t_a6cd22a8f330b5 89,116
+packages/engine/src/workflow-run.ts
+  s_4d0eefb1ca182b::t_bf9723939c2549 7,27,38,64-67,91,116-126,184
+packages/engine/src/daemon-composition-stacked-implement.test.ts
+  s_8d62be10c1631c::t_153c2f3381a481 3,9,21,103-104,110,113-114,159-163,182,189-193,196,200,226-235,249-250,252,258,267,270-280,287
+packages/engine/src/scheduler.ts
+  s_4de39008dfcf30::t_17713a77098b96 20,128,151-155,159
+packages/engine/src/trigger-observation-condition-state.test.ts
+  s_8d62be10c1631c::t_5f964138eea8b1 24,330-352,360-362
+packages/engine/src/trigger-observation-condition-state.ts
+  s_4de39008dfcf30::t_4ba6d35ba4e0ed 135-138,141,144,161
+packages/engine/src/trigger-observation-decide.test.ts
+  s_4de39008dfcf30::t_19f256d641d953 2,6,23,66-68,76,97-104,137-142
+packages/engine/src/trigger-observation-eligibility.ts
+  s_4de39008dfcf30::t_a1380fc23dc412 25,142-149,163-166
+packages/engine/src/workflow-run-stacked-on.test.ts
+  s_8d62be10c1631c::t_c48bbf278945f0 6-7,14-22,26-43,46-50,53-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "365dad1032a83d3c2f7140a52815b18eeafdc81d",
+  "prompts": {},
+  "sessions": {
+    "s_4d0eefb1ca182b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6279b509-d907-4425-86e6-f68fdf2ac24d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_4de39008dfcf30": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1e2d11d-bbf9-4127-9dd7-78a353450fbc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8d62be10c1631c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "86a9d371-8a21-4257-b4c3-03611f3efc42",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
