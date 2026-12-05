@@ -1,0 +1,21 @@
+packages/engine/src/trigger-observation-decide.test.ts
+  s_d9eefdf159ee25::t_83a6465072cb0a 10,137,139-148,277,293,296-320
+packages/engine/src/trigger-observation-eligibility.ts
+  s_d9eefdf159ee25::t_55b6a880d832b5 51-54,191-197,358-361
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b9f505f9a7c89e34aa5dcda38ba27dc25a57de9d",
+  "prompts": {},
+  "sessions": {
+    "s_d9eefdf159ee25": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a72d2ff81431c6a50",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
