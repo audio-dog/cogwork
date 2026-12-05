@@ -9,6 +9,7 @@ import * as ConfigProvider from "effect/ConfigProvider";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
+import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import { HttpRouter, HttpServer, HttpServerRequest, HttpServerResponse } from "effect/http";
 import * as Layer from "effect/Layer";
@@ -20,6 +21,7 @@ import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as Tracer from "effect/Tracer";
 
+import { daemonLayer } from "./daemon-commands";
 import { telemetryLayer } from "./telemetry";
 
 const requests = Metric.counter("cogwork_telemetry_test_requests_total", {
@@ -132,6 +134,32 @@ describe("telemetryLayer", () => {
 });
 
 describe("local telemetry", () => {
+  it.live("records spans from fibers the engine layer forks while it builds", () =>
+    Effect.gen(function* () {
+      const storePath = yield* temporaryStore();
+      const forkingEngine = Layer.effectDiscard(
+        Effect.void.pipe(
+          Effect.withSpan("Telemetry.engineFork"),
+          Effect.forkScoped,
+          Effect.flatMap(Fiber.join),
+        ),
+      );
+
+      yield* Effect.provide(
+        Effect.void.pipe(Effect.withSpan("Telemetry.commandBody")),
+        daemonLayer(forkingEngine, localLayer(storePath)),
+      );
+
+      assert.deepEqual(
+        yield* query(
+          storePath,
+          "SELECT name FROM spans WHERE name IN ('Telemetry.engineFork', 'Telemetry.commandBody') ORDER BY name",
+        ),
+        [{ name: "Telemetry.commandBody" }, { name: "Telemetry.engineFork" }],
+      );
+    }).pipe(Effect.provide(NodeServices.layer), Effect.scoped),
+  );
+
   it.live("persists ended spans and metric snapshots in its own SQLite store", () =>
     Effect.gen(function* () {
       const storePath = yield* temporaryStore();
