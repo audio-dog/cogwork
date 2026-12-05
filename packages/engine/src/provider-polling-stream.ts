@@ -19,8 +19,6 @@ import {
   type TriggerSourceId,
 } from "./trigger-source";
 
-const pollIntervalMillis = Duration.toMillis(providerPollInterval);
-
 export interface ProviderPollCheckpoint<Cursor> {
   readonly cursors: ReadonlyMap<WorkspaceId, Cursor>;
 }
@@ -33,7 +31,7 @@ export interface WorkspaceConditions {
   readonly unread: ReadonlySet<WorkItemKey> | "every item";
 }
 
-export interface ProviderPollRead<Cursor> extends ProviderPollCheckpoint<Cursor> {
+interface ProviderPollRead<Cursor> extends ProviderPollCheckpoint<Cursor> {
   readonly events: ReadonlyArray<TriggerEvent>;
   readonly conditions: ReadonlyArray<WorkspaceConditions>;
 }
@@ -110,8 +108,6 @@ const pendingAfter = <Cursor, R>(
     Effect.mapError((error) => sourceFailure(source, error)),
   );
 
-// A restarted observation holds none of the states its Trigger observation still holds, so its first
-// read reports every current state; ended states come from what the source reported before.
 const poll = <Cursor, R>(
   source: TriggerSourceId,
   state: Ref.Ref<ProviderPollState<Cursor>>,
@@ -120,17 +116,15 @@ const poll = <Cursor, R>(
     checkpoint: ProviderPollCheckpoint<Cursor>,
   ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
 ) =>
-  // The reports are compared with the state at the write, not at the start of the read: a Start over
-  // that arrives during the read drops a report, and the write must not put it back.
   pendingAfter(source, state, (current) =>
     Effect.zip(read(current), Ref.getAndSet(firstRead, false)).pipe(
       Effect.flatMap(([polled, everyState]) =>
-        Ref.updateAndGet(state, (latest) => stateAfterRead(latest.reported, polled, everyState)),
+        Ref.updateAndGet(state, (atWrite) => stateAfterRead(atWrite.reported, polled, everyState)),
       ),
     ),
   );
 
-export interface ItemReport {
+interface ItemReport {
   readonly workspace: WorkspaceId;
   readonly states: ReadonlyArray<ConditionState>;
   readonly events: ReadonlyArray<TriggerEvent>;
@@ -149,7 +143,7 @@ export const itemReportOf = (
     events: observed.flatMap(({ events }) => events),
   });
 
-export type ItemReportRead<R> = (
+type ItemReportRead<R> = (
   item: WorkItemRef,
 ) => Effect.Effect<Option.Option<ItemReport>, IssueTrackerError, R>;
 
@@ -220,13 +214,14 @@ interface PollCadence<Cursor, R, RI> {
   readonly readReport: ItemReportRead<RI>;
 }
 
-// The stream asks for more reports only after it admitted the last ones, so the interval runs from
-// the end of a poll's admission. Item reads between polls do not move it.
 const pollWhenDue = <Cursor, R, RI>(cadence: PollCadence<Cursor, R, RI>) =>
   Effect.gen(function* () {
     const { source, state, firstRead, nextPollAt, requested, read, readReport } = cadence;
     const now = yield* Clock.currentTimeMillis;
-    const pollAt = Option.getOrElse(yield* Ref.get(nextPollAt), () => now + pollIntervalMillis);
+    const pollAt = Option.getOrElse(
+      yield* Ref.get(nextPollAt),
+      () => now + Duration.toMillis(providerPollInterval),
+    );
     yield* Ref.set(nextPollAt, Option.some(pollAt));
     const items =
       pollAt <= now
@@ -237,8 +232,6 @@ const pollWhenDue = <Cursor, R, RI>(cadence: PollCadence<Cursor, R, RI>) =>
     return yield* poll(source, state, firstRead, read);
   });
 
-// The stream pulls a report only after Trigger observation has finished the one before it, so an
-// interrupt emits again from the report that was in admission, and never from an earlier one.
 const admitInOrder = <Cursor>(
   state: Ref.Ref<ProviderPollState<Cursor>>,
   reports: ReadonlyArray<ConditionState | TriggerEvent>,
@@ -287,8 +280,6 @@ export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
     Effect.flatMap(Ref.get(requests), (requested) =>
       requested === null ? Effect.void : Effect.asVoid(Queue.offer(requested, item)),
     );
-  // Trigger observation takes the filters of a read of one item, so the next poll reports the item
-  // whenever its filters differ from that read, not from the poll before it.
   const refreshFilters = (item: WorkItemKey, filters: ConditionState["filters"]) =>
     Ref.update(state, (current) => ({ ...current, reported: withFilters(current.reported, item, filters) }));
   const startOver = (item: WorkItemKey) =>
