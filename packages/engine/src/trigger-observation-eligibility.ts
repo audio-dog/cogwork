@@ -48,6 +48,10 @@ const changeToReadyDuration = Metric.timer("cogwork_trigger_observation_change_t
   description: "Time from a Condition state change or a Trigger event to its Work item becoming ready.",
 });
 
+const revisionToReadyDuration = Metric.timer("cogwork_trigger_observation_revision_to_ready_duration", {
+  description: "Time from the time a source gives a revision to its Work item becoming ready.",
+});
+
 export interface ItemFacts {
   readonly stored: ReadonlyArray<TriggerAdmission>;
   readonly conditions: ReadonlyArray<TriggerEvent>;
@@ -183,6 +187,13 @@ const rowsFingerprint = (rows: ReadonlyArray<TriggerAdmission>) => Option.getOrT
 const noRows = rowsFingerprint([]);
 
 const hasReady = (verdicts: ReadonlyArray<Verdict>) => verdicts.some(Verdict.$is("Ready"));
+
+const revisedAtOf = (verdicts: ReadonlyArray<Verdict>) =>
+  Math.min(
+    ...verdicts.flatMap((verdict) =>
+      Verdict.$is("Ready")(verdict) ? [verdict.admission.event.atMillis] : [],
+    ),
+  );
 
 const retryAtOf = (verdicts: ReadonlyArray<Verdict>) =>
   earliestOf(
@@ -344,6 +355,10 @@ export const make = <E>(options: {
       const becameReady = hasReady(decision.verdicts) && !hasReady(previous.verdicts.get(item) ?? []);
       if (becameReady && changedAtMillis !== null) {
         yield* Metric.update(changeToReadyDuration, Duration.millis(nowMillis - changedAtMillis));
+        yield* Metric.update(
+          revisionToReadyDuration,
+          Duration.millis(nowMillis - revisedAtOf(decision.verdicts)),
+        );
       }
       const retryAtMillis = retryAtOf(decision.verdicts);
       if (retryAtMillis !== null) yield* decideAfter(item, Duration.millis(retryAtMillis - nowMillis));
