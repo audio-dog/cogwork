@@ -1,0 +1,43 @@
+packages/engine/src/daemon-composition-stacked-implement.test.ts
+  s_8d62be10c1631c::t_97b8828e00f359 23,232-234
+packages/engine/src/scheduler.test.ts
+  s_8d62be10c1631c::t_6e8dd3db82ada8 387
+packages/engine/src/trigger-observation-admit.ts
+  s_8d62be10c1631c::t_552502e3fa8646 122,125,195-197
+packages/engine/src/trigger-observation-condition-state.test.ts
+  s_8d62be10c1631c::t_0877cc2998bc71 330,332-335,337,341-342
+packages/engine/src/trigger-observation-condition-state.ts
+  s_0aa303ec29c176::t_7e0c2c7a8e5ba4 11,69,122,133-155,173-179,186,199
+packages/engine/src/trigger-observation-decide.test.ts
+  s_8d62be10c1631c::t_fe45715e0bd32f 137-142,145-149
+packages/engine/src/trigger-observation-eligibility.ts
+  s_0aa303ec29c176::t_51570785f4ded5 59,143-146,148-149,165,341
+packages/engine/src/workflow-run-stacked-on.test.ts
+  s_8d62be10c1631c::t_7f613806733ba5 34-45,48
+packages/engine/src/workflow-run.ts
+  s_0aa303ec29c176::t_4fb73ce5bdb9ff 118-119,181-183
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9700c296e5601ec21421bee0e466f548b3745268",
+  "prompts": {},
+  "sessions": {
+    "s_0aa303ec29c176": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4bfba538-3f71-43ed-83e2-e9685d2ebd36",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8d62be10c1631c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "86a9d371-8a21-4257-b4c3-03611f3efc42",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
