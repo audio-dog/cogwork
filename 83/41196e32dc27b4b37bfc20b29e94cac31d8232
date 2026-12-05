@@ -1,0 +1,29 @@
+packages/engine/src/github/client-transport.test.ts
+  s_0aa303ec29c176::t_b46685af4453b6 173-175,189,201,208,213,229,233-234,236-239
+packages/engine/src/github/client-transport.ts
+  s_c28e1ce8a76257::t_7f9c8505e09859 103,136-139,141-154,160-161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8341196e32dc27b4b37bfc20b29e94cac31d8232",
+  "prompts": {},
+  "sessions": {
+    "s_0aa303ec29c176": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4bfba538-3f71-43ed-83e2-e9685d2ebd36",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c28e1ce8a76257": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2974ee45-317a-462f-a73e-8b4f1b5eed55",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
