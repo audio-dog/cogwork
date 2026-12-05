@@ -1,7 +1,9 @@
 import {
+  BranchName,
   type HandbackRecord,
   ParkReason,
   ParkRecord,
+  StackedOn,
   WorkflowCatalogKey,
   WorkItemId,
 } from "@cogwork/contracts";
@@ -18,6 +20,7 @@ import * as Tracer from "effect/Tracer";
 
 import { CoordinationGate, type CoordinationService, fold } from "./coordination";
 import { layer as coordinationWritesLayer, withWriteSignals } from "./coordination-writes";
+import { StackSelection } from "./stack-selection";
 import { trackerTriggerEntries } from "./tracker-trigger-source";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
 import { decideItem, type ItemFacts } from "./trigger-observation-eligibility";
@@ -60,7 +63,9 @@ const github = { id: "github", entries: trackerTriggerEntries("github") } as con
 const admission = { event, subscription, lineage };
 const blocked = WorkflowCatalogKey.make("github.issue-not-blocked");
 
-const viewOf = (processed: Record<string, string>) =>
+const recorded = StackedOn.make({ pullRequest: 11, headBranch: BranchName.make("2"), stack: 4 });
+
+const viewOf = (processed: Record<string, string>, stackedOn: StackedOn | null = null) =>
   fold(
     {
       claim: null,
@@ -68,6 +73,7 @@ const viewOf = (processed: Record<string, string>) =>
       handbacks: [],
       parks: [],
       revision: { observed: event.revision, processed },
+      stackedOn,
     },
     "cogwork",
     0,
@@ -87,6 +93,14 @@ const waitingAdmission = {
   subscription: { ...subscription, filters: [blocked] },
   lineage,
 };
+
+const stackedOnAdmission = (pullRequest: number, headBranch: string) => ({
+  ...admission,
+  event: {
+    ...event,
+    stackSelection: StackSelection.cases.StackedOn.make({ pullRequest, headBranch, stack: 4 }),
+  },
+});
 
 const decisionCases: ReadonlyArray<{
   readonly name: string;
@@ -119,6 +133,12 @@ const decisionCases: ReadonlyArray<{
     facts: { ...facts, enabled: new Set() },
     conditionEntries: [],
     verdicts: [Verdict.NotMatching({ admission })],
+  },
+  {
+    name: "ready on its recorded pull request when a live read stacks it on a different one",
+    facts: { ...facts, stored: [stackedOnAdmission(12, "5")], view: viewOf({}, recorded) },
+    conditionEntries: [],
+    verdicts: [Verdict.Ready({ admission: stackedOnAdmission(11, "2"), actedOn: false })],
   },
   {
     name: "ready from a held Condition state that a subscription addresses",

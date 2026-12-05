@@ -17,6 +17,7 @@ import * as Stream from "effect/Stream";
 
 import { WorkspaceRegistry } from "./registry-service";
 import { RunLedger, type RunLedgerError } from "./run-ledger";
+import { StackSelection } from "./stack-selection";
 import { day } from "./time";
 import { TriggerObservation } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
@@ -124,6 +125,7 @@ const retryInterval = Duration.seconds(5);
 
 const workflowRunDispositions = {
   completed: { retry: false, deferral: Duration.zero },
+  restacked: { retry: true, deferral: Duration.zero },
   retry: { retry: true, deferral: retryInterval },
   skipped: { retry: false, deferral: Duration.zero },
   waiting: { retry: true, deferral: waitingRecheckInterval },
@@ -146,10 +148,15 @@ const workflowKeyFor = (admission: TriggerAdmission) =>
     () => "",
   );
 
+const stackedOnKeysFor = ({ event }: TriggerAdmission) =>
+  StackSelection.guards.StackedOn(event.stackSelection)
+    ? [`stacked-on:${event.workspace}:${event.stackSelection.pullRequest}`]
+    : [];
+
 const workflowCandidateOf = (admission: TriggerAdmission, workspaceLimit: number): WorkflowCandidate => ({
   admission,
   keys: [workflowKeyFor(admission)],
-  reservationKeys: [workflowItemKeyFor(admission)],
+  reservationKeys: [workflowItemKeyFor(admission), ...stackedOnKeysFor(admission)],
   workspace: admission.event.workspace,
   workspaceLimit,
 });

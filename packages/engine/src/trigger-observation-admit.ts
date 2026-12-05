@@ -210,7 +210,7 @@ export const make = (
       read: ItemRead,
     ) {
       if (ItemRead.$is("Ended")(read)) return Recheck.Ended({ reason: read.reason });
-      yield* conditionState.refreshFilters(keyOf(admission.event.key), read.filters);
+      yield* conditionState.refreshRead(keyOf(admission.event.key), read);
       const { passes, failureReasons } = filterResultsOf(read.filters);
       const fresh = { ...admission.event, passes, failureReasons };
       const reasons = failingFilterReasons(published, fresh, filterNames);

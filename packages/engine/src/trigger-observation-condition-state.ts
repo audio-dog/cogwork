@@ -65,7 +65,6 @@ export const conditionEventsOf = ({
   _tag,
   conditions,
   filters,
-  stackSelection: _stackSelection,
   ...described
 }: ReportedConditionState): ReadonlyArray<TriggerEvent> => {
   const filterResults = filterResultsOf(filters);
@@ -133,11 +132,16 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
         Effect.flatMap((isChanged) => (isChanged ? changed(item) : Effect.void)),
       );
 
-    const refreshFilters = (item: WorkItemKey, filters: ReportedConditionState["filters"]) => {
+    const refreshRead = (
+      item: WorkItemKey,
+      { filters, stackSelection }: Pick<ReportedConditionState, "filters" | "stackSelection">,
+    ) => {
       const read = new Set(filters.map(({ filter }) => filter));
       const results = filterResultsOf(filters);
+      const stackFields = stackSelection === undefined ? {} : { stackSelection };
       const refreshedEvent = (event: TriggerEvent) => ({
         ...event,
+        ...stackFields,
         passes: [...(event.passes ?? []).filter((filter) => !read.has(filter)), ...results.passes],
         failureReasons: [
           ...(event.failureReasons ?? []).filter(({ filter }) => !read.has(filter)),
@@ -154,7 +158,7 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
     return {
       holdsRevision,
       report,
-      refreshFilters,
+      refreshRead,
       heldOf: (item: WorkItemKey) =>
         Effect.map(Ref.get(held), ({ items }) => [...(items.get(item)?.values() ?? [])]),
       items: Effect.map(Ref.get(held), ({ items }) => [...items.keys()]),
