@@ -368,7 +368,7 @@ function WorktreeSetupRows() {
           <FieldDescription>New worktrees need no setup commands.</FieldDescription>
         </FieldContent>
         <Switch
-          aria-label="No Worktree setup needed"
+          aria-label="No setup needed"
           checked={draft.worktreeSetupNotNeeded}
           disabled={disabled}
           onCheckedChange={(worktreeSetupNotNeeded) => patch({ worktreeSetupNotNeeded })}
