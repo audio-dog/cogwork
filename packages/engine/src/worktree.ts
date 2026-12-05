@@ -29,7 +29,13 @@ import {
   worktreePathFor,
   worktreeRoot,
 } from "./worktree-naming";
-import { baseBranchOf, linkPathsFor, remoteOf, type WorktreeSettings } from "./worktree-settings";
+import {
+  baseBranchOf,
+  linkPathsFor,
+  remoteOf,
+  setupCommandsOf,
+  type WorktreeSettings,
+} from "./worktree-settings";
 
 export const worktreeEnsureDuration = Metric.timer("cogwork_worktree_ensure_duration", {
   description: "Time to ensure a worktree is ready for a Run.",
@@ -132,7 +138,7 @@ export const make = Effect.gen(function* () {
       discard: true,
       concurrency: 1,
     });
-    yield* Effect.forEach(config?.setup ?? [], (command) => fs.runCommand(worktreePath, command), {
+    yield* Effect.forEach(setupCommandsOf(config), (command) => fs.runCommand(worktreePath, command), {
       discard: true,
       concurrency: 1,
     });

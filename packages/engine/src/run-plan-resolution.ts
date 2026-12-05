@@ -41,12 +41,14 @@ import * as Struct from "effect/Struct";
 
 import type { AssembledContext } from "./context-assembler";
 import type { GitOperationInProgress } from "./git";
+import type { RegisteredWorkspace } from "./projector";
 import { resourceReferencesOf } from "./resource-references";
 import type { PluginMcpServers } from "./run-plan-mcp";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerEventPayload } from "./trigger-source";
 import { type EngineToolName, engineToolNames, itemWorkspaceOf } from "./workflow-action-entry";
 import { actionEntryFor } from "./workflow-action-registry";
+import { worktreeSetupDeclared } from "./worktree-settings";
 
 export interface PreparedHarness {
   readonly name: HarnessName;
@@ -72,6 +74,7 @@ export type RunPlanRejection = Data.TaggedEnum<{
   McpServerUnready: { readonly need: NeedIdentity; readonly reason: string };
   PreflightFailed: { readonly harness: HarnessName; readonly message: string };
   ToolsUnprojected: { readonly harness: HarnessName; readonly tool: EngineToolName };
+  WorktreeSetupUndeclared: { readonly workspace: string };
 }>;
 export const RunPlanRejection = Data.taggedEnum<RunPlanRejection>();
 
@@ -91,6 +94,8 @@ export const rejectionReason = RunPlanRejection.$match({
   PreflightFailed: ({ harness, message }) => `${harness} failed its preflight: ${message}`,
   ToolsUnprojected: ({ harness, tool }) =>
     `${harness} gives no Tools, and the Operation needs the ${tool} tool`,
+  WorktreeSetupUndeclared: ({ workspace }) =>
+    `The Workspace ${workspace} does not declare its Worktree setup. A person must declare it in the Workspace's worktree settings: setup commands, linked paths, or "not-needed"`,
 });
 
 export type RunPlanResolution = Data.TaggedEnum<{
@@ -246,6 +251,18 @@ export const readyHarness = HarnessPreflight.$match({
   Failed: ({ name, message }) => Result.fail(RunPlanRejection.PreflightFailed({ harness: name, message })),
   Passed: (harness): Result.Result<PreparedHarness, RunPlanRejection> => Result.succeed(harness),
 });
+
+export const readyWorktreeSetup = (
+  operation: Pick<WorkflowOperation, "permissionProfile">,
+  workspace: RegisteredWorkspace | null,
+): Result.Result<void, RunPlanRejection> => {
+  const undeclared =
+    workspace !== null &&
+    operation.permissionProfile !== "read-only" &&
+    !worktreeSetupDeclared(workspace.config.worktrees);
+  if (!undeclared) return Result.void;
+  return Result.fail(RunPlanRejection.WorktreeSetupUndeclared({ workspace: workspace.config.displayName }));
+};
 
 const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: ReadonlySet<EngineToolName>) => {
   const { admission, operation, instructions } = facts;

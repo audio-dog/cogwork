@@ -32,7 +32,7 @@ import {
 } from "./issue-tracker";
 import { PluginManager } from "./plugin";
 import { emptyRegistry, type RegistryState } from "./projector";
-import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import { readOnlyRegistry, WorkspaceRegistry, type WorkspaceRegistryService } from "./registry-service";
 import { layer as runControlLayer } from "./run-control";
 import { RunLedger } from "./run-ledger";
 import { SlackWrite } from "./slack-write";
@@ -211,6 +211,7 @@ export interface HarnessBehavior {
   readonly actionPlans?: (service: WorkflowActionPlanStoreService) => WorkflowActionPlanStoreService;
   readonly issueTracker?: IssueTrackerService;
   readonly registry?: RegistryState;
+  readonly workspaceRegistry?: WorkspaceRegistryService;
   readonly pluginContributions?: Effect.Effect<ReadonlyArray<PluginContribution>>;
   readonly sourceControl?: SourceControlProviderService;
   readonly recheck?: Recheck;
@@ -239,7 +240,7 @@ export const testProgram = (
     const notifications = yield* makeNotifications;
     const observation = yield* TriggerObservation;
     const issueTracker = behavior.issueTracker ?? (yield* IssueTracker);
-    const registry = readOnlyRegistry(behavior.registry ?? emptyRegistry);
+    const registry = behavior.workspaceRegistry ?? readOnlyRegistry(behavior.registry ?? emptyRegistry);
     const harness = makeHarness([
       {
         name: harnessName,

@@ -31,7 +31,7 @@ import { WorkspaceRegistry } from "./registry-service";
 import { actionPlanCompletion, RunCompletionRoute, stuckCompletion } from "./run-completion";
 import { RunControl } from "./run-control";
 import { RunLedger } from "./run-ledger";
-import { RunPlanResolution, readyHarness, resolveRunPlan } from "./run-plan-resolution";
+import { RunPlanResolution, readyHarness, readyWorktreeSetup, resolveRunPlan } from "./run-plan-resolution";
 import { CheckoutRefused, make as makeRunPreparation, selectedWorkspaceIds } from "./run-preparation";
 import { RunRecorder } from "./run-recorder";
 import { ToolGate } from "./tool-gate";
@@ -56,6 +56,7 @@ import { make as makeRunEngineTools } from "./workflow-run-engine-tools";
 import * as RunExecutionContext from "./workflow-run-execution-context";
 import { touchpointFailure } from "./workflow-run-pending-plan";
 import * as RunTouchpoints from "./workflow-run-touchpoints";
+import { setupCommandsOf } from "./worktree-settings";
 
 const failedTerminal: AgUiEvent = { type: "RUN_FINISHED", finishReason: "failed" };
 
@@ -181,6 +182,8 @@ export const make = Effect.gen(function* () {
     const toolWorkspaces = registryState.workspaces.filter(({ config }) =>
       outputWorkspaces.includes(config.id),
     );
+    const worktreeSetup = readyWorktreeSetup(operation, workspace);
+    if (Result.isFailure(worktreeSetup)) return yield* declineRun(admission, worktreeSetup.failure);
     const preflight = yield* preparation.preflight(operation, catalogResult.machine, admission);
     const ready = readyHarness(preflight);
     if (Result.isFailure(ready)) return yield* declineRun(admission, ready.failure);
@@ -225,7 +228,7 @@ export const make = Effect.gen(function* () {
       catalog: catalogResult.catalog,
       outputWorkspaces,
       workspaceCheckout: workspace === null ? null : prepared.checkout.path,
-      worktreeSetup: workspace?.config.worktrees?.setup ?? [],
+      worktreeSetup: setupCommandsOf(workspace?.config.worktrees),
       instructions: prepared.instructions,
       previousResultIssues: priorRefusal?.agentText ?? null,
       resendRequest: prepared.resendRequest,
