@@ -1,0 +1,75 @@
+apps/desktop/src/renderer/src/components/workspace-setting-rows-render.test.tsx
+  s_b220bebf4ba737::t_1b5ff4fc07870a 103-121
+apps/desktop/src/renderer/src/components/workspace-setting-rows.tsx
+  s_6a3a5eec4149d4::t_f0aef596c7976c 357-393,425
+apps/desktop/src/renderer/src/features/workflow-session-fixtures.tsx
+  s_b220bebf4ba737::t_b3b2c9900c0e30 167-168
+apps/desktop/src/renderer/src/features/workspace-record.test.ts
+  s_b220bebf4ba737::t_a993986eb6629e 121-128,131-137,139-156,159-163
+apps/desktop/src/renderer/src/features/workspace-record.ts
+  s_6a3a5eec4149d4::t_20bd00ec8609cc 128-129,168
+docs/spec/customizable-workflows-validation-and-diagnostics.md
+  s_b220bebf4ba737::t_be5e4d56c57bd6 3,29
+packages/contracts/src/workflow-catalog.ts
+  s_b220bebf4ba737::t_1cc83fbf2c4637 61-67
+packages/contracts/src/workflow-diagnostic.ts
+  s_b220bebf4ba737::t_8cc014e1c9a7e5 34
+packages/contracts/src/workflow-fixtures.ts
+  s_6a3a5eec4149d4::t_d9ddc2daf35aed 11,110,127-135,139-141
+packages/contracts/src/workflow-readiness.test.ts
+  s_6a3a5eec4149d4::t_fce874fb7a6d85 1-49
+packages/contracts/src/workflow-readiness.ts
+  s_b220bebf4ba737::t_c4564f9b0dea24 7,102-121,247
+packages/contracts/src/workflow-validation.test.ts
+  s_6a3a5eec4149d4::t_cf0a98a4825b25 16,26-27,29,254-257,429-431
+packages/contracts/src/workflow.ts
+  s_b220bebf4ba737::t_9314872b832e60 341-343
+packages/engine/GLOSSARY-coordination.md
+  s_1fe1afd40dcacd::t_4f34a4c390b6fa 22
+packages/engine/src/run-plan-resolution.ts
+  s_b220bebf4ba737::t_29663b3de06f44 35,99,139,261
+packages/engine/src/workflow-fixtures.ts
+  s_b220bebf4ba737::t_00590fff4fd82a 41
+packages/engine/src/workflow-machine-readiness.test.ts
+  s_b220bebf4ba737::t_b160e155f5eb4d 177,184,191-192,223-243
+packages/engine/src/workflow-machine-readiness.ts
+  s_b220bebf4ba737::t_4b6a94acf84ec3 31,149
+packages/engine/src/workflow-run-coding-template.test.ts
+  s_b220bebf4ba737::t_5faa5eeb578be2 154
+packages/engine/src/workflow-run-retry.test.ts
+  s_b220bebf4ba737::t_26ac198cdd8a9f 227
+packages/engine/src/workflow-run-worktree-setup.test.ts
+  s_b220bebf4ba737::t_eb8dabfbaff20d 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b0f879335ef845ecb1edad2d03028de3e76aab97",
+  "prompts": {},
+  "sessions": {
+    "s_1fe1afd40dcacd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-af1354e4f24a13fb0",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6a3a5eec4149d4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a422528132147e5c3",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b220bebf4ba737": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "292bf40c-4b4a-4b1d-9e6d-940af2ada3fb",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
