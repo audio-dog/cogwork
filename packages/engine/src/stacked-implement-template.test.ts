@@ -6,7 +6,7 @@ import { temporaryStore, withWorkflows } from "./workflow-fixtures";
 
 layer(NodeServices.layer)((it) => {
   it.effect(
-    "ships Stacked implement with the ready-for-agent Trigger, the not-blocked filter, and only the publish Transition",
+    "ships Stacked implement with the ready-for-agent Trigger, the blockers-have-open-pull-requests filter, and only the publish Transition",
     () =>
       Effect.gen(function* () {
         const storePath = yield* temporaryStore();
@@ -44,7 +44,7 @@ layer(NodeServices.layer)((it) => {
                 {
                   entry: "github.issue-has-label",
                   parameters: ["label:ready-for-agent"],
-                  filters: ["github.issue-not-blocked"],
+                  filters: ["github.blockers-have-open-pull-requests"],
                   start: "implement",
                 },
               ],
@@ -64,7 +64,7 @@ layer(NodeServices.layer)((it) => {
                 {
                   entry: "linear.issue-has-label",
                   parameters: ["label:state:ready-for-agent"],
-                  filters: ["linear.issue-not-blocked"],
+                  filters: ["linear.blockers-have-open-pull-requests"],
                   start: "implement",
                 },
               ],
