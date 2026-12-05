@@ -9,21 +9,21 @@
 
 [#127](https://github.com/taylorfsteele/cogwork/issues/127) asked how to migrate off today's agent input
 sources. Eight were named. Giving each one a disposition was meant to be bookkeeping. It was not:
-deciding *where the files land* turned up two structural answers the map had not reached, and each
+deciding _where the files land_ turned up two structural answers the map had not reached, and each
 one reverses an earlier decision.
 
 The eight, as found on disk:
 
-| Source | What it is today |
-|---|---|
-| `*.workspace.ts` | Three files, all committed. Only `apps/cli/config/` is the config home, so `feldspar.workspace.ts` never loads. All hold absolute personal paths. |
-| Engine Operating Instructions | `packages/engine/skills/{triage,implement,follow-up}-agent`, shipped beside engine source |
-| `~/.agents/skills` | 37 skills written by the external `sync` tool |
-| Repository `.agents` inputs | `<repo>/.agents/skills/`, committed |
-| Cursor Plugin caches | `~/.cursor/plugins/{cache,local}`, plus the repo's gitignored `.cursor/` |
-| Hard-coded personal rules | One line — `implement-agent/SKILL.md:69` names an absolute path in one person's checkout |
-| Provisioned `~/.cogwork` copies | `context-assembler.ts` copies a skill directory per Run into a name-keyed live path |
-| External `sync` tool | `taylorfsteele/sync`, renders one asset set into Claude Code, Cursor, and Codex |
+| Source                          | What it is today                                                                                                                                  |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `*.workspace.ts`                | Three files, all committed. Only `apps/cli/config/` is the config home, so `feldspar.workspace.ts` never loads. All hold absolute personal paths. |
+| Engine Operating Instructions   | `packages/engine/skills/{triage,implement,follow-up}-agent`, shipped beside engine source                                                         |
+| `~/.agents/skills`              | 37 skills written by the external `sync` tool                                                                                                     |
+| Repository `.agents` inputs     | `<repo>/.agents/skills/`, committed                                                                                                               |
+| Cursor Plugin caches            | `~/.cursor/plugins/{cache,local}`, plus the repo's gitignored `.cursor/`                                                                          |
+| Hard-coded personal rules       | One line — `implement-agent/SKILL.md:69` names an absolute path in one person's checkout                                                          |
+| Provisioned `~/.cogwork` copies | `context-assembler.ts` copies a skill directory per Run into a name-keyed live path                                                               |
+| External `sync` tool            | `taylorfsteele/sync`, renders one asset set into Claude Code, Cursor, and Codex                                                                   |
 
 ADR 0013 enumerated one setting per contribution kind — six kinds, one on / off each. Nobody had
 asked whether that setting carries information the file's own location does not. ADR 0014 made the
@@ -36,10 +36,10 @@ person wrote themselves, and the answer was that ADR 0016's closed act list has 
 
 A person authors contribution files in three trees, one per Scope that can hold them:
 
-| Scope | Tree |
-|---|---|
-| Settings profile | `~/.agents/` |
-| Workspace input | `<repo>/.agents/` |
+| Scope                     | Tree                                   |
+| ------------------------- | -------------------------------------- |
+| Settings profile          | `~/.agents/`                           |
+| Workspace input           | `<repo>/.agents/`                      |
 | Private workspace overlay | `~/.cogwork/workspaces/<WorkspaceId>/` |
 
 The Runtime host gets no tree; it holds machine facts, not contributions. Cogwork **scans** these
@@ -61,7 +61,7 @@ every save of a rule file into a pending update. An authored tree is read live a
 stage.
 
 ADR 0016's act list is untouched. Scanning a tree is not an act; it is what makes the contribution
-exist, and *set or clear a contribution's on / off* remains the only act over it.
+exist, and _set or clear a contribution's on / off_ remains the only act over it.
 
 ### Presence is enablement for the four non-executing kinds
 
@@ -69,11 +69,11 @@ exist, and *set or clear a contribution's on / off* remains the only act over it
 sits in already says everything its on / off could say, so the setting carried no information. ADR
 0013's first row collapses; its second row stands unchanged.
 
-The line is *does it execute or connect*, not *is it a file*. **MCP server keeps its setting** and
+The line is _does it execute or connect_, not _is it a file_. **MCP server keeps its setting** and
 keeps ADR 0013's scope set — Settings profile and Private workspace overlay — so a repository may
 ship an MCP server file and only the principal may switch it on or off. That is what both reference
-harnesses do: Codex leaves `mcp_servers` off its project-layer strip list and gates on *directory
-trust* rather than a per-server switch, and Claude Code takes a project `.mcp.json` entry whole from
+harnesses do: Codex leaves `mcp_servers` off its project-layer strip list and gates on _directory
+trust_ rather than a per-server switch, and Claude Code takes a project `.mcp.json` entry whole from
 the highest-precedence source. Cogwork's trust act already exists and is `register`.
 
 **Hook is deferred.** Every harness spells a hook differently, and no projection has been designed.
@@ -98,7 +98,7 @@ ADR [0011](./0011-contribution-kinds-are-flat-and-have-no-umbrella-noun.md)'s 20
 
 ### The Engine collects Rules and does not read them
 
-The Engine decides *on or off*, *does the glob match*, and *where in the ladder*. It does not read the
+The Engine decides _on or off_, _does the glob match_, and _where in the ladder_. It does not read the
 text. Severity, contradictions, and which Subagent consults which file are the person's, not the
 Engine's. So the glossary's "Rules … can never satisfy a required need or weaken Operating
 Instructions" keeps its first half — a real Engine gate — and loses its second, which is a claim
@@ -123,16 +123,16 @@ three files — lands in any order.
 
 Dispositions:
 
-| Source | Disposition |
-|---|---|
+| Source                            | Disposition                                                                                                                                                                                                                                                                                                                      |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `*.workspace.ts` and their loader | **Retired.** Fields route per ADR 0016's acts; `issueTracker`, `sourceControl`, `linearHistory`, `mcpSkills`, and all of `worktrees` become columns on the workspace record, off the Scope axis. The Workspace input has no settings file; [#332](https://github.com/taylorfsteele/cogwork/issues/332) amends the earlier split. |
-| Engine Operating Instructions | **Kept as is.** Engine Authority, shipped with the binary, not a contribution and not in any tree. |
-| `~/.agents/skills` | **Becomes the Settings profile tree.** Referenced where it lies, never copied. |
-| Repository `.agents` inputs | **Becomes the Workspace input tree.** |
-| Cursor Plugin caches | **Dropped from Cogwork's view.** Ambient to the harness only. |
-| Hard-coded personal rules | **Retired.** The line is struck; the two files become `local:user` Rules in `~/.agents/rules/`. |
-| Provisioned `~/.cogwork` copies | **Kept, narrowed.** Fetched bundles only, identity-keyed per ADR 0014. |
-| External `sync` tool | **Out of scope.** It serves interactive sessions, which this map excludes. |
+| Engine Operating Instructions     | **Kept as is.** Engine Authority, shipped with the binary, not a contribution and not in any tree.                                                                                                                                                                                                                               |
+| `~/.agents/skills`                | **Becomes the Settings profile tree.** Referenced where it lies, never copied.                                                                                                                                                                                                                                                   |
+| Repository `.agents` inputs       | **Becomes the Workspace input tree.**                                                                                                                                                                                                                                                                                            |
+| Cursor Plugin caches              | **Dropped from Cogwork's view.** Ambient to the harness only.                                                                                                                                                                                                                                                                    |
+| Hard-coded personal rules         | **Retired.** The line is struck; the two files become `local:user` Rules in `~/.agents/rules/`.                                                                                                                                                                                                                                  |
+| Provisioned `~/.cogwork` copies   | **Kept, narrowed.** Fetched bundles only, identity-keyed per ADR 0014.                                                                                                                                                                                                                                                           |
+| External `sync` tool              | **Out of scope.** It serves interactive sessions, which this map excludes.                                                                                                                                                                                                                                                       |
 
 The Run Plan becomes the sole authority over **required** needs, and never over what a harness can
 see. An external CLI Harness keeps reading its own stores; nothing ambient can satisfy a required

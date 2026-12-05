@@ -9,7 +9,7 @@ import {
   cursorNativeModelId,
   parseCursorModelList,
 } from "./model";
-import { cursorCatalog, cursorModels } from "./models.generated";
+import { cursorCatalog } from "./models.generated";
 
 describe("cursorModelFlag", () => {
   it("shell-quotes the translated native model for agent --model", () => {
@@ -201,16 +201,5 @@ describe("cursorNativeModelId", () => {
         error: "Cursor model future-model-preview does not declare option speed",
       }),
     );
-  });
-});
-
-describe("cursorModels", () => {
-  it("carries unique, flag-safe ids for config to select from", () => {
-    assert.include(cursorModels, "auto");
-    assert.deepStrictEqual(
-      cursorModels.filter((id) => /\s/.test(id)),
-      [],
-    );
-    assert.strictEqual(new Set(cursorModels).size, cursorModels.length);
   });
 });

@@ -95,6 +95,7 @@ Before review, run all four from a clean run:
    - **Mutation** — make a small, named break in the new production code for new behavior, run the test, then restore the code.
 
    An import, compile, or type error is not a red: it proves only that a symbol is new. One proof covers one contract, not every case in its table. A moved test, or a characterization test that passes on the base by design, records that fact instead.
+
 4. Targeted lint and formatting — every file the diff touches.
 
 Record each proof in the pull request draft's **Test proof** section: test, red source, and failing assertion.
@@ -117,7 +118,7 @@ Give every reviewer the proposal's Review requirements as mandatory focus. They 
 
 Reviewers cite the specific hunk and the specific rule, risk, smell, or spec line. They do not go for perfection. There is no second round.
 
-**One fix round.** Fix every blocking finding. A React composition violation is a blocking finding. A finding against an acceptance criterion — a spec-fidelity gap — is blocking too. Fix nits at your judgment. [Decide](#decide-dont-defer) every finding you leave unfixed: *won't-fix* with the reason and the source it follows from, or *follow-up* when it names work outside this item, which goes into the follow-up ticket. Record each in the draft's Decisions section, keyed to the finding's id when `/code-review` supplied one. Then re-run the checks above on what the fixes touched. Findings a reviewer would raise against the fixes wait for human review.
+**One fix round.** Fix every blocking finding. A React composition violation is a blocking finding. A finding against an acceptance criterion — a spec-fidelity gap — is blocking too. Fix nits at your judgment. [Decide](#decide-dont-defer) every finding you leave unfixed: _won't-fix_ with the reason and the source it follows from, or _follow-up_ when it names work outside this item, which goes into the follow-up ticket. Record each in the draft's Decisions section, keyed to the finding's id when `/code-review` supplied one. Then re-run the checks above on what the fixes touched. Findings a reviewer would raise against the fixes wait for human review.
 
 Completion: every finding from `/code-review`, minimalist, and security-auditor is fixed in the diff, or is won't-fix or follow-up in the PR-body draft's Decisions section, and the checks are green on the fixed diff.
 

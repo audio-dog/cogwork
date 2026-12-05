@@ -213,7 +213,7 @@ export const startOver = Effect.fn("Daemon.StartOver")(
     }
     yield* (yield* TriggerObservation)
       .startOver(
-        key,
+        item,
         coordination
           .startOver(item)
           .pipe(

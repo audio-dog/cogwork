@@ -19,6 +19,7 @@ const stackPullRequestOf = (pull: OpenPullRequest): StackPullRequest => ({
   headRef: pull.headBranch,
   closingIssueNumbers: pull.closingIssueNumbers,
   sameRepository: pull.sameRepositoryHead,
+  trustedAuthor: pull.trustedAuthor,
   stack: pull.stack,
 });
 

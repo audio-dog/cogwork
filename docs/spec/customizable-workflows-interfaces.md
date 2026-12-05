@@ -56,20 +56,40 @@ type WorkflowEdit =
 ```ts
 // engine — the one deep module behind the RPCs
 interface Workflows {
-  create(document):                 Effect<WorkflowRecord, WorkflowRefused | ControlStoreFailure>
-  edit(id, edits):                  Effect<WorkflowRecord, WorkflowNotFound | WorkflowRefused | ControlStoreFailure>
-  publish(id, revision):            Effect<WorkflowRecord, WorkflowNotFound | WorkflowPublishRefused /* stale-revision | incomplete */ | ControlStoreFailure>
-  switch(id, enabled):              Effect<WorkflowSwitchResult, WorkflowNotFound | WorkflowSwitchRefused /* no-published-revision */ | ControlStoreFailure>
-  delete(id):                       Effect<WorkflowId, WorkflowNotFound | ControlStoreFailure>
-  list:                             Effect<{ workflows: WorkflowRecord[]; unreadable: { id; message }[] }, ControlStoreFailure>
-  get(id):                          Effect<WorkflowRecord, WorkflowNotFound | WorkflowUnreadable | ControlStoreFailure>
-  catalog:                          Effect<{ catalog: WorkflowCatalog; machine: MachineReadiness }>
-  templates:                        Effect<WorkflowTemplate[]>
-  listOptions(entry, parameter, workspaces): Effect<{ value; name; listedIn: WorkspaceId[] }[], never>   // source failures as data
+  create(document): Effect<WorkflowRecord, WorkflowRefused | ControlStoreFailure>;
+  edit(id, edits): Effect<WorkflowRecord, WorkflowNotFound | WorkflowRefused | ControlStoreFailure>;
+  publish(
+    id,
+    revision,
+  ): Effect<
+    WorkflowRecord,
+    WorkflowNotFound | WorkflowPublishRefused /* stale-revision | incomplete */ | ControlStoreFailure
+  >;
+  switch(
+    id,
+    enabled,
+  ): Effect<
+    WorkflowSwitchResult,
+    WorkflowNotFound | WorkflowSwitchRefused /* no-published-revision */ | ControlStoreFailure
+  >;
+  delete(id): Effect<WorkflowId, WorkflowNotFound | ControlStoreFailure>;
+  list: Effect<{ workflows: WorkflowRecord[]; unreadable: { id; message }[] }, ControlStoreFailure>;
+  get(id): Effect<WorkflowRecord, WorkflowNotFound | WorkflowUnreadable | ControlStoreFailure>;
+  catalog: Effect<{ catalog: WorkflowCatalog; machine: MachineReadiness }>;
+  templates: Effect<WorkflowTemplate[]>;
+  listOptions(entry, parameter, workspaces): Effect<{ value; name; listedIn: WorkspaceId[] }[], never>; // source failures as data
 }
-type WorkflowRecord = { id; principal; workingCopy; workingRevision; publishedCopy; publishedRevision; enabled;
-  diagnostics: Diagnostic[]      // validateWorkflow(workingCopy); deterministic for a revision
-  readiness:   Diagnostic[] }    // adviseReadiness as of this read; never blocks
+type WorkflowRecord = {
+  id;
+  principal;
+  workingCopy;
+  workingRevision;
+  publishedCopy;
+  publishedRevision;
+  enabled;
+  diagnostics: Diagnostic[]; // validateWorkflow(workingCopy); deterministic for a revision
+  readiness: Diagnostic[];
+}; // adviseReadiness as of this read; never blocks
 ```
 
 - Invariants: every command runs inside the Control store write gate, so batches apply in arrival order and `workingRevision` rises by one per applied batch; `WorkflowChanged` is published inside the gate after the commit, so event order is commit order; a refused command changes no row and emits no event; `delete` also switches off; reads take no gate. A row that does not decode appears in `list.unreadable` and makes `get` fail `WorkflowUnreadable`; the others load.
@@ -157,4 +177,3 @@ type Admission = { item: WorkItemRef; trigger: { workflow: WorkflowId; triggerId
 - Behind the seam: fan-in of the source streams; one supervised fiber per source in a `FiberMap`; subscription derivation from published, switched-on Workflows; the pure matcher (parameters AND, Triggers OR); admission through `Coordination.observe` and item minting; lineage seeding from cause; the single poll interval and per-source cooldown; catalog assembly; health projection.
 - Dependencies: the five sources (`TriggerSources` is a `Context.Service<ReadonlyArray<TriggerSource>>`; five production values plus a `ScriptedSource` probe with `emit`, `fail`, and `subscriptions` — a real seam); each source's port or client is injected into that source's own Layer (true external; mocked in the source's own tests); the clock (in-process; `ClockSource` runs for real under `TestClock`); the Control store through `Coordination`; `DaemonEventBus`.
 - Tests: the engine suite swaps one Layer (`ScriptedSource`) and asserts over `DaemonRpcs` — a redelivered event starts no Run, a source runs only while subscribed, an unready Connection pauses one source and `health` says so; `ClockSource` is tested under `TestClock` with no script; pagination, `since`, and decode are each source module's own tests at its internal seam.
-

@@ -20,5 +20,13 @@ The `require-readable-spacing` rule is removed: `rules/require-readable-spacing.
 registration in `index.ts`, and `vendor/eslint-stylistic/`, which only that rule uses. The rule adds
 a blank-line policy, and spacing stays with the Oxfmt defaults.
 
-The other files are byte-identical to upstream. Oxfmt and Biome ignore this directory, so they stay
-that way.
+`effect/shared/tagged-values.ts` unwraps syntax-only wrappers before it looks for a `_tag` member:
+parentheses, optional chains (`ChainExpression`), and the TypeScript `as`, `<T>`, `!`, and `satisfies`
+forms. The list is the same as `unwrapArrayExpression` in `shared/array-method.ts`. Upstream reads
+only a bare `MemberExpression`, so `x?._tag === "A"`, `"A" !== x?._tag`, and `switch (x?._tag)` pass
+`no-manual-tag-comparison` and `no-manual-effect-error-tag`. `isTagMember` and `isReasonTagMember`
+now take any node and return a boolean, so the rules that call them do not change. This change is a
+candidate to send upstream.
+
+The other files are byte-identical to upstream, except `effect/shared/tagged-values.ts`. Oxfmt and
+Oxlint ignore this directory, so they stay that way.

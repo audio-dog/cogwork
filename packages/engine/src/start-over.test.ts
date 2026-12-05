@@ -3,6 +3,7 @@ import {
   DaemonEvent,
   keyOf,
   ParkReason,
+  StartOverRefused,
   WorkflowActionPlan,
   WorkItemId,
   type WorkItemRef,
@@ -14,6 +15,7 @@ import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
+import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as Struct from "effect/Struct";
 import { TestClock } from "effect/testing";
@@ -81,6 +83,8 @@ const seed = Effect.fn("test.seed")(function* (ref: WorkItemRef) {
   );
 });
 
+const isStartOverRefused = Schema.is(StartOverRefused);
+
 const refusalOf = (item: WorkItemRef) =>
   startOver({ item }).pipe(
     Effect.flip,
@@ -129,7 +133,7 @@ describe("startOver", () => {
 
       const error = yield* refusalOf(slackMessage);
 
-      assert.strictEqual(error?._tag === "StartOverRefused" && error.reason, "not-a-tracker-item");
+      assert.strictEqual(isStartOverRefused(error) && error.reason, "not-a-tracker-item");
       assert.deepStrictEqual(yield* rowCounts(slackMessage), seededCounts);
     }).pipe(Effect.provide(testLayer)),
   );
@@ -143,7 +147,7 @@ describe("startOver", () => {
 
       const error = yield* refusalOf(issue);
 
-      assert.strictEqual(error?._tag === "StartOverRefused" && error.reason, "run-active");
+      assert.strictEqual(isStartOverRefused(error) && error.reason, "run-active");
       assert.deepStrictEqual(yield* PubSub.takeUpTo(events, 10), []);
       assert.deepStrictEqual(yield* rowCounts(issue), { ...seededCounts, coordination_claim_events: 3 });
       assert.deepStrictEqual(yield* Ref.get((yield* WorktreeRecorder).deletedBranches), []);
@@ -305,7 +309,7 @@ describe("startOver", () => {
 
       const error = yield* refusalOf(issue);
 
-      assert.strictEqual(error?._tag === "StartOverRefused" && error.reason, "source-control-failed");
+      assert.strictEqual(isStartOverRefused(error) && error.reason, "source-control-failed");
       assert.deepStrictEqual(yield* rowCounts(issue), seededCounts);
       assert.deepStrictEqual(yield* Ref.get((yield* WorktreeRecorder).deletedBranches), []);
     }).pipe(
@@ -337,7 +341,7 @@ describe("startOver", () => {
 
       const error = yield* refusalOf(issue);
 
-      assert.strictEqual(error?._tag === "StartOverRefused" && error.reason, "run-active");
+      assert.strictEqual(isStartOverRefused(error) && error.reason, "run-active");
       assert.deepStrictEqual(yield* Ref.get((yield* WorktreeRecorder).deletedBranches), []);
       assert.deepStrictEqual(yield* rowCounts(issue), seededCounts);
     }).pipe(Effect.provide(testLayer)),
@@ -349,7 +353,7 @@ describe("startOver", () => {
 
       const error = yield* refusalOf(issue);
 
-      assert.strictEqual(error?._tag === "StartOverRefused" && error.reason, "git-failed");
+      assert.strictEqual(isStartOverRefused(error) && error.reason, "git-failed");
       assert.deepStrictEqual(yield* rowCounts(issue), seededCounts);
       assert.strictEqual(yield* runCountOf(issue), 1);
     }).pipe(

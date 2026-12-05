@@ -11,8 +11,8 @@ The background service that keeps the latest **Condition state** of every subscr
 _Avoid_: Reconcile worker, snapshot, classifier
 
 **Rate-limit scope**:
-The key the Linear client backs off on to say *whose* request budget a call spends. Linear's budget is per user and shared across every key that user owns, so its scope is the token env var — all workspaces reading through one token back off together. The GitHub client fails fast inside its own cooldown instead.
-_Avoid_: Credential id (the credential store's business), workspace key (the point is that it is *not* per workspace)
+The key the Linear client backs off on to say _whose_ request budget a call spends. Linear's budget is per user and shared across every key that user owns, so its scope is the token env var — all workspaces reading through one token back off together. The GitHub client fails fast inside its own cooldown instead.
+_Avoid_: Credential id (the credential store's business), workspace key (the point is that it is _not_ per workspace)
 
 **Cooldown window**:
 The span a rate-limit scope is held out of polling for, opened when a source reports `rate-limited`. Length comes from the source's own retry timing when it has any (Linear's `retryAfter` / `requestsResetAt`), and from exponential backoff when it doesn't. Entering a window warns once; the skipped ticks in between are quiet, and a successful poll closes it.

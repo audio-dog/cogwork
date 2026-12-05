@@ -4,7 +4,7 @@ Executes the 2026-09-01 amendment to
 [ADR 0015](../adr/0015-one-control-store-with-engine-owned-migrations.md): boot converges
 `~/.cogwork/control.db` to `packages/engine/src/control-store-schema.ts` using drizzle-kit's differ
 statements-only, replacing the exact-fingerprint compare-and-refuse. Read the amendment first; this
-plan is the *how*, the ADR is the *what and why*, and where they disagree the ADR wins.
+plan is the _how_, the ADR is the _what and why_, and where they disagree the ADR wins.
 
 Before writing code: read `node_modules/effect/AGENTS.md`, read `docs/agent-patterns/effect-control-flow.md` and
 `docs/agent-patterns/effect-test-layers.md`, and load the drizzle agent skills
@@ -91,7 +91,7 @@ IMMEDIATE`).
 ## Step 6 — review passes
 
 `reviewer`, `rule-reviewer`, and `complexity-skeptic` before the PR — the skeptic specifically on
-step 2 (the converge step should be *smaller* than the fingerprint machinery it replaces, not
+step 2 (the converge step should be _smaller_ than the fingerprint machinery it replaces, not
 larger).
 
 ## Out of scope

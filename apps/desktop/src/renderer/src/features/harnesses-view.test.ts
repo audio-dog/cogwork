@@ -143,59 +143,37 @@ describe("harnessItems", () => {
 });
 
 describe("harnessEnablementView", () => {
-  it("uses the mutation result until the Board publishes a new Control store", () => {
-    const board = defaultControlStore;
-    const harness = HarnessName.make("codex");
-    const updated = {
-      ...board,
-      harnessSettings: [HarnessEnablement.make({ harness, enabled: false })],
-    };
+  const base = defaultControlStore;
+  const updated = {
+    ...base,
+    harnessSettings: [HarnessEnablement.make({ harness: HarnessName.make("codex"), enabled: false })],
+  };
+  const overwritten = { ...base };
+  const published = { ...updated };
 
-    expect(harnessEnablementView(board, { base: board, updated })).toEqual({
-      controlStore: updated,
-      settled: false,
-    });
-  });
-
-  it("keeps the mutation result while the Board is unavailable", () => {
-    const base = defaultControlStore;
-    const harness = HarnessName.make("codex");
-    const updated = {
-      ...base,
-      harnessSettings: [HarnessEnablement.make({ harness, enabled: false })],
-    };
-
-    expect(harnessEnablementView(null, { base, updated })).toEqual({
-      controlStore: updated,
-      settled: false,
-    });
-  });
-
-  it("accepts the next Control store when another client overwrote the setting", () => {
-    const base = defaultControlStore;
-    const board = { ...base };
-    const harness = HarnessName.make("codex");
-    const updated = {
-      ...base,
-      harnessSettings: [HarnessEnablement.make({ harness, enabled: false })],
-    };
-
-    expect(harnessEnablementView(board, { base, updated })).toEqual({
-      controlStore: board,
-      settled: true,
-    });
-  });
-
-  it("uses the Board after it publishes the submitted enablement", () => {
-    const base = defaultControlStore;
-    const harness = HarnessName.make("codex");
-    const updated = { ...base, harnessSettings: [HarnessEnablement.make({ harness, enabled: false })] };
-    const board = { ...updated };
-
-    expect(harnessEnablementView(board, { base, updated })).toEqual({
-      controlStore: board,
-      settled: true,
-    });
+  it.each([
+    {
+      case: "uses the mutation result until the Board publishes a new Control store",
+      board: base,
+      expected: { controlStore: updated, settled: false },
+    },
+    {
+      case: "keeps the mutation result while the Board is unavailable",
+      board: null,
+      expected: { controlStore: updated, settled: false },
+    },
+    {
+      case: "accepts the next Control store when another client overwrote the setting",
+      board: overwritten,
+      expected: { controlStore: overwritten, settled: true },
+    },
+    {
+      case: "uses the Board after it publishes the submitted enablement",
+      board: published,
+      expected: { controlStore: published, settled: true },
+    },
+  ])("$case", ({ board, expected }) => {
+    expect(harnessEnablementView(board, { base, updated })).toEqual(expected);
   });
 });
 

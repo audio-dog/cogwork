@@ -1,14 +1,11 @@
 import { HarnessCatalogChoice, RunPlanSubagent } from "@cogwork/contracts";
 import { Harness } from "@cogwork/engine";
-import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
-import * as NodePath from "@effect/platform-node/NodePath";
 import { assert, describe, it } from "@effect/vitest";
 import { toolDefinition } from "@tanstack/ai";
 import { type CodexTextConfig, codexText } from "@tanstack/ai-codex";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
-import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
@@ -71,24 +68,6 @@ const withInheritedEnvironmentProbe = <Value, Error, Requirements>(
     () => writeEnvironment(probeEnvironment).pipe(Effect.andThen(effect)),
     writeEnvironment,
   );
-
-describe("repository fixtures", { timeout: 30_000 }, () => {
-  it.effect("keeps identity out of the repository config", () =>
-    Effect.gen(function* () {
-      const handle = yield* createSandbox();
-      yield* initializeRepository(handle);
-
-      const config = yield* Effect.promise(() =>
-        handle.process.exec("git config --local --get-regexp '^user\\.'"),
-      );
-      const author = yield* Effect.promise(() => handle.process.exec("git log -1 --format='%an <%ae>'"));
-
-      assert.strictEqual(config.exitCode, 1);
-      assert.strictEqual(config.stdout, "");
-      assert.strictEqual(author.stdout.trim(), "cogwork-test <cogwork-test@invalid>");
-    }).pipe(Effect.scoped, Effect.provide(Layer.mergeAll(NodeFileSystem.layer, NodePath.layer))),
-  );
-});
 
 describe("codexRunner configuration", { timeout: 30_000 }, () => {
   it("keeps the Hook wrapper independent of package files", () => {

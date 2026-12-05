@@ -343,6 +343,7 @@ describe("reports an issue's Condition state only when it changes", () => {
 
   const reportsPerPoll = Effect.fn("TrackerTriggerSourceTest.reportsPerPoll")(function* (
     polls: ReadonlyArray<TrackerTriggerRead>,
+    labelAppliedAtPerPoll: ReadonlyArray<number | null> = [],
   ) {
     const pollIndex = yield* Ref.make(0);
     const unlisted = tracker({});
@@ -350,6 +351,8 @@ describe("reports an issue's Condition state only when it changes", () => {
       ...unlisted,
       openItemsWithLabel: () =>
         Ref.modify(pollIndex, (index) => [polls[index] ?? repositoryRead([]), index + 1]),
+      labelAppliedAt: () =>
+        Effect.map(Ref.get(pollIndex), (index) => labelAppliedAtPerPoll[index - 1] ?? null),
     });
     const unblockedLabel = subscription(issueHasLabelKey, "labelled");
     const emitted = yield* Ref.make<ReadonlyArray<ConditionState | TriggerEvent>>([]);
@@ -412,4 +415,42 @@ describe("reports an issue's Condition state only when it changes", () => {
       assert.deepStrictEqual(perPoll, [[labelled], []]);
     }),
   );
+
+  describe("dates a label condition once for each application of the label", () => {
+    const pollStart = 100_000;
+    const changing = repositoryRead([item(3, { changedAtMillis: pollStart })]);
+    const relabelled = repositoryRead([item(3, { changedAtMillis: pollStart + 60_000 })]);
+    const datedAt = (atMillis: number) => ({
+      revisions: [`label:needs-triage:${atMillis}`],
+      unblocked: true,
+    });
+
+    it.effect.each([
+      {
+        case: "waits for the labeled event of an issue that changed within the grace",
+        polls: [changing, changing],
+        appliedAt: [null, pollStart],
+        expected: [[], [datedAt(pollStart)]],
+      },
+      {
+        case: "dates a label that no event dates with the creation time once the issue settles",
+        polls: [changing, changing, changing],
+        appliedAt: [null, null, null],
+        expected: [[], [labelled], []],
+      },
+      {
+        case: "keeps the reported condition while a new application of the label is undated",
+        polls: [changing, relabelled, relabelled],
+        appliedAt: [pollStart, null, pollStart + 60_000],
+        expected: [[datedAt(pollStart)], [], [datedAt(pollStart + 60_000)]],
+      },
+    ])("$case", ({ polls, appliedAt, expected }) =>
+      Effect.gen(function* () {
+        yield* TestClock.setTime(pollStart);
+        const perPoll = yield* reportsPerPoll(polls, appliedAt);
+
+        assert.deepStrictEqual(perPoll, expected);
+      }),
+    );
+  });
 });

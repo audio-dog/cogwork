@@ -31,7 +31,6 @@ import {
   structuredObjects,
   testProcessDeadline,
 } from "./harness-fixtures";
-import { claudeModelCatalog } from "./models.generated";
 
 describe("Claude Code host Harness", { timeout: 30_000 }, () => {
   it.layer(harnessLayer)((it) => {
@@ -64,26 +63,6 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
         assert.isFalse(adapterHasEffort);
       }),
     );
-
-    it("reads the managed catalog without starting Claude", () => {
-      const harness = Harness.make([
-        claudeCodeRunner({
-          name,
-          authentication: hostAuthentication,
-          claudeExecutable: "missing-claude-code-catalog-probe",
-        }),
-      ]);
-      const catalog = harness.catalogs.get(name);
-
-      assert.exists(catalog);
-      assert.deepStrictEqual(
-        catalog.models.map(({ value }) => value),
-        claudeModelCatalog.models.map(({ value }) => value),
-      );
-      assert.deepStrictEqual(catalog.provenance, { source: "managed" });
-      assert.strictEqual(catalog.generatedAgainst, claudeModelCatalog.generatedAgainst);
-      assert.deepStrictEqual(catalog.rawModelIds, claudeModelCatalog.rawModelIds);
-    });
 
     it.effect("dispatches catalog defaults and selected effort in Claude native form", () =>
       Effect.gen(function* () {

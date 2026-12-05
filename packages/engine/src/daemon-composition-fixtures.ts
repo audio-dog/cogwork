@@ -180,6 +180,13 @@ const issueResponse = (labels: ReadonlyArray<string>) => ({
   created_at: "2026-11-01T12:00:00Z",
 });
 
+const labeledEvent = (name: string, index: number) => ({
+  id: index + 1,
+  event: "labeled",
+  label: { name },
+  created_at: "2026-11-01T12:00:00Z",
+});
+
 const decodeCommentPayload = Schema.decodeUnknownPromise(Schema.Struct({ body: Schema.String }));
 const decodeLabelsPayload = Schema.decodeUnknownPromise(
   Schema.Struct({ labels: Schema.Array(Schema.String) }),
@@ -230,6 +237,9 @@ const githubResponse =
     }
     if (request.method === "POST" && url.pathname.endsWith("/issues/1/labels")) {
       return request.json().then(decodeLabelsPayload).then(recordLabels(labels));
+    }
+    if (request.method === "GET" && url.pathname.endsWith("/issues/1/events")) {
+      return Promise.resolve(jsonResponse(labels.map(labeledEvent)));
     }
     if (request.method === "GET" && url.pathname.endsWith("/issues/1")) {
       return Promise.resolve(jsonResponse(issueResponse(labels)));

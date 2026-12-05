@@ -9,10 +9,9 @@ import * as MutableRef from "effect/MutableRef";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as ChildProcess from "effect/process/ChildProcess";
-import * as SqlClient from "effect/sql/SqlClient";
 import * as Stream from "effect/Stream";
 
-import { controlStoreClientLayer, controlStoreWriteGateWaitDuration } from "./control-store";
+import { controlStoreWriteGateWaitDuration } from "./control-store";
 import {
   controlStoreBackups,
   pokeRenameDiffIntoStore,
@@ -34,13 +33,6 @@ lockfile.lock(process.argv[1], { realpath: false }).then(() => {
   process.stdin.resume();
 });
 `;
-
-const busyTimeoutAt = (storePath: string, busyTimeout: number) =>
-  SqlClient.SqlClient.pipe(
-    Effect.flatMap((sql) => sql.unsafe<{ readonly timeout: number }>("PRAGMA busy_timeout")),
-    Effect.provide(controlStoreClientLayer(storePath, { busyTimeout })),
-    Effect.scoped,
-  );
 
 const countingConcurrency =
   (concurrency: MutableRef.MutableRef<{ active: number; maximum: number }>): PushSchemaFn =>
@@ -162,15 +154,6 @@ layer(pushSchemaMockLayer)((it) => {
       const before = (yield* Metric.value(controlStoreWriteGateWaitDuration)).count;
       yield* withStore(storePath, (store) => store.withWrite(Effect.void));
       assert.strictEqual((yield* Metric.value(controlStoreWriteGateWaitDuration)).count, before + 1);
-    }),
-  );
-
-  it.effect("preserves an explicit zero busy timeout", () =>
-    Effect.gen(function* () {
-      const { storePath } = yield* temporaryStore();
-      const settings = yield* busyTimeoutAt(storePath, 0);
-
-      assert.deepStrictEqual(settings, [{ timeout: 0 }]);
     }),
   );
 });

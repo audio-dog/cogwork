@@ -42,8 +42,8 @@ describe("WorkflowRun", () => {
       };
       const { runner, coordination, observationStore } = yield* testProgram([]);
       yield* observationStore.putAll([rejected]);
-      yield* runner.execute(rejected);
 
+      assert.strictEqual(yield* runner.execute(rejected), "skipped");
       assert.deepStrictEqual(yield* (yield* RunLedger).listRuns(10), []);
       assert.deepStrictEqual(
         (yield* Ref.get(coordination.parks)).at(-1)?.reason,
@@ -53,24 +53,6 @@ describe("WorkflowRun", () => {
         }),
       );
       assert.strictEqual(yield* coordination.processed, rejected.event.revision);
-    }).pipe(Effect.provide(requirements), Effect.scoped),
-  );
-
-  it.effect("reports a rejected Granola note as skipped", () =>
-    Effect.gen(function* () {
-      const rejected: TriggerAdmission = {
-        ...granolaAdmission,
-        event: {
-          ...granolaAdmission.event,
-          payload: TriggerEventPayload.cases.GranolaNoteRejected.make({
-            reason: "Granola note has no transcript",
-          }),
-        },
-      };
-      const { runner } = yield* testProgram([]);
-
-      assert.strictEqual(yield* runner.execute(rejected), "skipped");
-      assert.deepStrictEqual(yield* (yield* RunLedger).listRuns(10), []);
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 

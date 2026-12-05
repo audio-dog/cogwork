@@ -12,6 +12,7 @@ import {
 import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 
 import {
   emptyTriggerRead,
@@ -29,6 +30,7 @@ import {
   conditionEntryKeys,
   filterVerdictsOf,
   isolateProviderItemRead,
+  itemReportOf,
   blockersHaveOpenPullRequestsFilter,
   issueEndReason,
   issueNotBlockedFilter,
@@ -37,7 +39,6 @@ import {
   type ProviderPollCheckpoint,
   parameterValue,
   providerCursorAfterRead,
-  providerModifiedSinceGraceMillis,
   providerPollingStream,
   providerSubject,
   sourceFailure,
@@ -48,6 +49,16 @@ import {
 } from "./provider-trigger-source";
 import type { OpenPullRequest, SourceControlProviderService } from "./source-control";
 import type { StackSelection } from "./stack-selection";
+import {
+  emptyPollState,
+  type ItemReads,
+  knownBlockerIds,
+  labelTimeOf,
+  modifiedSinceLowerBound,
+  settled,
+  unchangedReads,
+  type WorkspacePollState,
+} from "./tracker-trigger-source-poll-state";
 import { type BlockerReads, stackSelectionOf } from "./tracker-trigger-source-stack";
 import {
   ConditionState,
@@ -109,48 +120,6 @@ const issueRef = (workspace: WorkspaceId, id: WorkItemId) => WorkItemRef.cases.I
 const uniqueItems = (items: ReadonlyArray<ListedTrackerItem>) => [
   ...new Map(items.map((item) => [item.id, item])).values(),
 ];
-
-type TargetCursors = ReadonlyMap<string, number>;
-
-interface ItemReads {
-  readonly changedAtMillis: number | undefined;
-  readonly prose: TrackerProse | null;
-  readonly labelAppliedAt: ReadonlyMap<string, number>;
-  readonly openBlockers: number;
-  readonly openBlockerIds: ReadonlyArray<string> | undefined;
-}
-
-interface WorkspacePollState {
-  readonly targets: TargetCursors;
-  readonly kept: ReadonlyMap<WorkItemId, ItemReads>;
-}
-
-const emptyPollState: WorkspacePollState = { targets: new Map(), kept: new Map() };
-
-const unchangedReads = (kept: ItemReads | undefined, item: ListedTrackerItem) =>
-  kept?.changedAtMillis === item.changedAtMillis ? kept : undefined;
-
-const knownBlockerIds = (item: ListedTrackerItem, kept: ItemReads | undefined) => {
-  if (item.openBlockers === 0) return [];
-  const keptIds = kept?.openBlockers === item.openBlockers ? kept.openBlockerIds : undefined;
-  return item.openBlockerIds ?? keptIds;
-};
-
-// A provider change time has coarse precision and its reads can lag, so an edit close to it may not
-// move it or may be missing from the reads; only reads of an item that stood still that long are kept.
-const settled = (reads: ItemReads, now: number) =>
-  reads.changedAtMillis !== undefined && reads.changedAtMillis <= now - providerModifiedSinceGraceMillis;
-
-const modifiedSinceLowerBound = (
-  cursor: number | undefined,
-  occurrences: ReadonlyArray<TriggerSubscription>,
-  now: number,
-) => {
-  const earliestCatchUp = Math.min(
-    ...occurrences.map(({ parameters, catchUp }) => catchUpSince(parameters, catchUp?.since ?? now, now)),
-  );
-  return Math.max(cursor ?? 0, earliestCatchUp) - providerModifiedSinceGraceMillis;
-};
 
 export const trackerTriggerSourceOf = (
   system: TrackerSystem,
@@ -223,6 +192,7 @@ export const trackerTriggerSourceOf = (
     conditionLabels: ReadonlySet<string>,
     readsComments: boolean,
     kept: ItemReads | undefined,
+    now: number,
   ) {
     const prose = readsComments
       ? (kept?.prose ?? (yield* issueTracker.readTriggerProse(workspace, item.id)))
@@ -230,7 +200,7 @@ export const trackerTriggerSourceOf = (
     const readLabelAppliedAt = (label: string) =>
       Effect.map(
         issueTracker.labelAppliedAt(workspace, item.id, label),
-        (appliedAt) => [label, appliedAt ?? item.createdAtMillis] as const,
+        (appliedAt) => [label, labelTimeOf(item, appliedAt, now)] as const,
       );
     const labelEntry = (label: string) => {
       const keptAt = kept?.labelAppliedAt.get(label);
@@ -273,6 +243,7 @@ export const trackerTriggerSourceOf = (
       conditionLabels,
       readsComments,
       unchangedReads(kept, item),
+      now,
     );
     const described = {
       key: issueRef(workspaceId, item.id),
@@ -288,18 +259,21 @@ export const trackerTriggerSourceOf = (
     const { passes, failureReasons } = filterResultsOf(filters);
     const shared = { ...described, passes, failureReasons } as const;
     const cause = yield* originCause(workspaceId, item.id);
-    const fields = {
-      ...described,
-      conditions: [...reads.labelAppliedAt].map(([label, atMillis]) => ({
-        entry: issueHasLabelKey,
-        parameters: [{ id: "label", value: label }],
-        revision: `label:${label}:${atMillis}`,
-        cause,
-        atMillis,
-      })),
-      filters,
-    };
-    const state = ConditionState.make(stackSelection === undefined ? fields : { ...fields, stackSelection });
+    const conditions = Option.all(
+      [...reads.labelAppliedAt].map(([label, appliedAt]) =>
+        Option.map(appliedAt, (atMillis) => ({
+          entry: issueHasLabelKey,
+          parameters: [{ id: "label", value: label }],
+          revision: `label:${label}:${atMillis}`,
+          cause,
+          atMillis,
+        })),
+      ),
+    );
+    const stackFields = stackSelection === undefined ? {} : { stackSelection };
+    const state = Option.map(conditions, (dated) =>
+      ConditionState.make({ ...described, conditions: dated, filters, ...stackFields }),
+    );
     const commentEventsOf = ({ subscription, label }: (typeof matching)[number]) => {
       if (subscription.entry !== newCommentKey) return [];
       const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);
@@ -384,14 +358,16 @@ export const trackerTriggerSourceOf = (
       ),
     };
     const isLabelledReadIncomplete = labelled.some(({ failures }) => failures.length > 0);
+    const undatedItems = new Set(observations.flatMap(({ id, state }) => (Option.isNone(state) ? [id] : [])));
+    const isUnread = ({ id }: ListedTrackerItem) => failedItems.has(id) || undatedItems.has(id);
     const conditions: WorkspaceConditions = {
       workspace: workspaceId,
-      states: observations.flatMap(({ state }) => (state.conditions.length > 0 ? [state] : [])),
+      states: observations.flatMap(({ state }) =>
+        Option.toArray(Option.filter(state, ({ conditions }) => conditions.length > 0)),
+      ),
       unread: isLabelledReadIncomplete
         ? "every item"
-        : new Set(
-            items.filter(({ id }) => failedItems.has(id)).map(({ id }) => keyOf(issueRef(workspaceId, id))),
-          ),
+        : new Set(items.filter(isUnread).map(({ id }) => keyOf(issueRef(workspaceId, id)))),
     };
     return {
       events: observations.flatMap(({ events }) => events),
@@ -438,6 +414,32 @@ export const trackerTriggerSourceOf = (
     };
   });
 
+  const readItemReport = Effect.fn("TrackerTriggerSource.readItemReport")(function* (
+    subscriptions: ReadonlyArray<TriggerSubscription>,
+    ref: WorkItemRef,
+  ) {
+    if (!WorkItemRef.guards.Issue(ref)) return Option.none();
+    const workspaces = (yield* registry).workspaces;
+    const workspace = workspaces.find(({ config }) => config.id === ref.workspace);
+    const selected = workspaceSubscriptions(ref.workspace, subscriptions);
+    if (workspace?.config.issueTracker.type !== system || selected.length === 0) return Option.none();
+    const item = yield* issueTracker.readItem(workspace, ref.id);
+    if (item === null) return itemReportOf(ref.workspace, []);
+    const now = yield* Clock.currentTimeMillis;
+    const observed = yield* observeItem(
+      workspace,
+      selected,
+      item,
+      undefined,
+      readPullRequests(workspace),
+      now,
+    );
+    const dated = Option.all(
+      observed.map(({ state, events }) => Option.map(state, (dated) => ({ state: dated, events }))),
+    );
+    return Option.flatMap(dated, (reports) => itemReportOf(ref.workspace, reports));
+  });
+
   const unreadable = (message: string) =>
     Effect.fail(
       new SourceFailure({ source: system, reason: "unavailable", retryAfterMillis: null, message }),
@@ -474,8 +476,12 @@ export const trackerTriggerSourceOf = (
       { system, readers: { label: workspaceOptionReader(system, registry, issueTracker.listLabels) } },
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
-      pollingStream.observe((checkpoint) => read(subscriptions, checkpoint, reportHealth)),
+      pollingStream.observe(
+        (checkpoint) => read(subscriptions, checkpoint, reportHealth),
+        (item) => readItemReport(subscriptions, item),
+      ),
     readItem,
     startOver: pollingStream.startOver,
+    readNow: pollingStream.readNow,
   };
 };

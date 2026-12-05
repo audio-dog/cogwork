@@ -45,3 +45,5 @@ guard of a contract: prove it is not before you remove it.
   suites are never cut by category.
 - OpenClaw's `test-audit` skill (`.agents/skills/test-audit/SKILL.md` in `openclaw/openclaw`): the
   four questions, the hunt list, and the retention bar are adapted from it. A **borrow**.
+- The `cull-tests` skill, from [Howaboua's cull list](https://x.com/Howaboua/status/2088998833954972031):
+  `/test-audit`'s cull shapes and rebuild bar are adapted from it. A **borrow**.

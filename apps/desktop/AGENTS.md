@@ -28,6 +28,7 @@ When you create or change any UI element:
   belong in `packages/ui`; only app-specific composites belong in `apps/desktop`. Confirm the
   registry before adding (never guess it), then read the generated file and fix any imports or icon
   usage to match this repo (`@remixicon/react`, alias `@cogwork/ui`).
+
 - **Use semantic tokens** (`bg-background`, `text-muted-foreground`, `bg-primary`) — never raw
   colors. `className` is for layout, not for restyling primitives.
 - **Compose variant styles with `cn()`, not lookup maps.** When an element's classes change by

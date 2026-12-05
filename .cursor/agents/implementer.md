@@ -19,10 +19,10 @@ You are implementing features in an existing codebase.
 - Write tests alongside implementation — they are not a separate step. Match the project's testing patterns (framework, file naming, co-location)
 - Meet the project's coverage requirements. Do not use coverage ignore comments without exhausting all options first — if a line is hard to test, that is a reason to test it, not skip it. If a line is truly impossible to cover, refactor the source to make it testable.
 
-
 ## Before marking complete
 
 Run the project's verification commands (check base-level context files for exact commands):
+
 - Tests (for the relevant package/scope)
 - Type checking
 - Linting/formatting

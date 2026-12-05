@@ -9,6 +9,8 @@ import {
 import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 
 import { isFailing, latestFailingCheckAtMillis } from "../ci";
@@ -19,6 +21,7 @@ import {
   catchUpSince,
   conditionEntryKeys,
   isolateProviderItemRead,
+  itemReportOf,
   liveParameter,
   type ProviderPollCheckpoint,
   parameterValue,
@@ -42,9 +45,14 @@ import {
   type TriggerSource,
   type TriggerSubscription,
 } from "../trigger-source";
-import type { GitHubClientService, RawPull, RawPullDetail } from "./client";
-import { trustedBotFeedback } from "./feedback";
-import { hasCogworkMarker } from "./markers";
+import {
+  type AuthorTrust,
+  type GitHubClientService,
+  type RawPull,
+  type RawPullDetail,
+  trustedAuthor,
+} from "./client";
+import { machineAuthored, trustedBotFeedback } from "./feedback";
 import { feedbackOf, readPullRequestProse } from "./pull-request-prose";
 import {
   baseDivergenceOf,
@@ -93,13 +101,7 @@ export const githubPullRequestEntries = [
   ),
 ];
 
-const personAssociations = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
 const conditionEntries = conditionEntryKeys(githubPullRequestEntries);
-
-const isTrustedBy =
-  (actorLogin: string) =>
-  ({ authorAssociation, authorLogin }: RawPull) =>
-    authorLogin === actorLogin || personAssociations.has(authorAssociation);
 
 const itemRef = (workspace: RegistryState["workspaces"][number], pull: RawPull): WorkItemRef =>
   WorkItemRef.cases.PullRequest.make(
@@ -143,7 +145,9 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   pull: RawPull,
   now: number,
   seenConflicts: Ref.Ref<SeenConflicts>,
+  trust: AuthorTrust,
 ) {
+  if (!(yield* trust(pull))) return [];
   const [checks, detail, issueComments, reviewComments, reviews] = yield* Effect.all(
     [
       client.listCheckRuns(target, pull.headSha),
@@ -155,6 +159,9 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
     { concurrency: 1 },
   );
   const feedback = feedbackOf(issueComments, reviewComments, reviews);
+  const personFeedback = selected.some(({ entry }) => entry === reviewCommentKey)
+    ? yield* Effect.filter(feedback.filter(Predicate.not(machineAuthored(target.botAllowlist))), trust)
+    : [];
   const ref = itemRef(workspace, pull);
   const subject = providerSubject(pull.title, pull.url);
   const failed = checks
@@ -183,15 +190,8 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   const occurrenceEventsOf = (subscription: TriggerSubscription): ReadonlyArray<TriggerEvent> => {
     const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);
     if (subscription.entry === reviewCommentKey) {
-      return feedback
-        .filter(
-          (comment) =>
-            comment.atMillis > cutoff &&
-            comment.authorType !== "Bot" &&
-            !target.botAllowlist.has(comment.authorLogin) &&
-            personAssociations.has(comment.authorAssociation) &&
-            !hasCogworkMarker(comment.body),
-        )
+      return personFeedback
+        .filter((comment) => comment.atMillis > cutoff)
         .map(
           (comment) =>
             ({
@@ -262,19 +262,20 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
   }
   const actorLogin = yield* client.authenticatedLogin(target);
   const since = cursor === undefined ? 0 : Math.max(0, cursor - providerModifiedSinceGraceMillis);
-  const trustedPulls = (yield* client.listPulls(target)).filter(isTrustedBy(actorLogin));
+  const trust = trustedAuthor(client, target, actorLogin);
+  const openPulls = yield* client.listPulls(target);
   const observesCondition = selected.some(({ entry }) => conditionEntries.has(entry));
   const pulls =
     cursor === undefined || observesCondition
-      ? trustedPulls
-      : trustedPulls.filter(({ updatedAtMillis }) => updatedAtMillis >= since);
+      ? openPulls
+      : openPulls.filter(({ updatedAtMillis }) => updatedAtMillis >= since);
   const [observed, failures] = Arr.separate(
     yield* Effect.forEach(
       pulls,
       (pull) =>
         isolateProviderItemRead(
           { source: "github", workspace: workspaceId, item: pullLabel(pull) },
-          readPull(client, target, workspace, selected, pull, now, seenConflicts),
+          readPull(client, target, workspace, selected, pull, now, seenConflicts, trust),
         ),
       { concurrency: 1 },
     ),
@@ -333,16 +334,44 @@ const read = Effect.fn("GitHubPullRequestTriggerSource.read")(function* (
 });
 
 const pullEndRules: ReadonlyArray<{
-  readonly holds: (detail: RawPullDetail, actorLogin: string) => boolean;
+  readonly holds: (detail: RawPullDetail, trusted: boolean) => boolean;
   readonly reason: (detail: RawPullDetail) => string;
 }> = [
   { holds: ({ merged }) => merged, reason: ({ number }) => `#${number} is merged` },
   { holds: ({ state }) => state === "closed", reason: ({ number }) => `#${number} is closed` },
   {
-    holds: (detail, actorLogin) => !isTrustedBy(actorLogin)(detail),
+    holds: (_detail, trusted) => !trusted,
     reason: ({ number }) => `#${number} is not from a trusted author`,
   },
 ];
+
+const readPullReport = Effect.fn("GitHubPullRequestTriggerSource.readPullReport")(function* (
+  client: GitHubClientService,
+  registry: Effect.Effect<RegistryState>,
+  subscriptions: ReadonlyArray<TriggerSubscription>,
+  ref: WorkItemRef,
+  seenConflicts: Ref.Ref<SeenConflicts>,
+) {
+  if (!WorkItemRef.guards.PullRequest(ref)) return Option.none();
+  const workspace = (yield* registry).workspaces.find(({ config }) => config.id === ref.workspace);
+  const target = workspace === undefined ? null : sourceControlTargetFor(workspace);
+  const selected = workspaceSubscriptions(ref.workspace, subscriptions);
+  if (workspace === undefined || target === null || selected.length === 0) return Option.none();
+  const [pulls, actorLogin] = yield* Effect.all(
+    [client.listPulls(target), client.authenticatedLogin(target)],
+    {
+      concurrency: 1,
+    },
+  );
+  const now = yield* Clock.currentTimeMillis;
+  const trust = trustedAuthor(client, target, actorLogin);
+  const observed = yield* Effect.forEach(
+    pulls.filter(({ number }) => number === ref.number),
+    (pull) => readPull(client, target, workspace, selected, pull, now, seenConflicts, trust),
+    { concurrency: 1 },
+  );
+  return itemReportOf(ref.workspace, observed.flat());
+});
 
 const unreadable = (message: string) =>
   Effect.fail(
@@ -366,9 +395,13 @@ const readItem = Effect.fn("GitHubPullRequestTriggerSource.readItem")(function* 
     [client.getPull(target, number), client.authenticatedLogin(target)],
     { concurrency: 1 },
   ).pipe(Effect.mapError(readFailure));
-  const ended = pullEndRules.find(({ holds }) => holds(detail, actorLogin));
+  const trust = trustedAuthor(client, target, actorLogin);
+  const trusted = yield* trust(detail).pipe(Effect.mapError(readFailure));
+  const ended = pullEndRules.find(({ holds }) => holds(detail, trusted));
   if (ended !== undefined) return ItemRead.Ended({ reason: ended.reason(detail) });
-  const workContext = yield* readPullRequestProse(client, target, detail).pipe(Effect.mapError(readFailure));
+  const workContext = yield* readPullRequestProse(client, target, detail, trust).pipe(
+    Effect.mapError(readFailure),
+  );
   return ItemRead.Current({ filters: [], workContext });
 });
 
@@ -398,10 +431,12 @@ export const githubPullRequestTriggerSourceOf = (
       },
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
-      pollingStream.observe((checkpoint) =>
-        read(client, registry, subscriptions, checkpoint, seenConflicts, reportHealth),
+      pollingStream.observe(
+        (checkpoint) => read(client, registry, subscriptions, checkpoint, seenConflicts, reportHealth),
+        (item) => readPullReport(client, registry, subscriptions, item, seenConflicts),
       ),
     readItem: (event) => readItem(client, registry, event),
     startOver: pollingStream.startOver,
+    readNow: pollingStream.readNow,
   };
 };

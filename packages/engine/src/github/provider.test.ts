@@ -108,12 +108,19 @@ const clientLayer = Layer.unwrap(
           openPull(1440, { closingIssueNumbers: [1430], stack: { number: 3, position: 1, size: 2 } }),
           openPull(1441, {
             baseRef: "1440-work-item",
+            authorAssociation: "NONE",
             draft: true,
             stack: { number: 3, position: 2, size: 2 },
           }),
           openPull(1442, { authorLogin: "a-person", authorAssociation: "NONE" }),
-          openPull(1443, { headRepository: "a-person/cogwork" }),
+          openPull(1443, {
+            authorLogin: "a-member",
+            authorAssociation: "MEMBER",
+            headRepository: "a-person/cogwork",
+          }),
+          openPull(1445, { authorLogin: "an-org-reader", authorAssociation: "MEMBER" }),
         ]),
+      collaboratorPermission: (_target, login) => Effect.succeed(login === "a-member" ? "write" : "read"),
       listAllComments: () => Ref.get(comments),
       createComment: (_target, _number, body) =>
         Ref.update(comments, (current) => [
@@ -204,7 +211,7 @@ it.effect(
     }).pipe(Effect.provide(providerLayer)),
 );
 
-it.effect("lists each open pull request with its link key facts and its stack, with no trust filter", () =>
+it.effect("lists each open pull request with its link key facts, author trust, and stack, no filter", () =>
   Effect.gen(function* () {
     const provider = yield* SourceControlProvider;
 
@@ -215,6 +222,7 @@ it.effect("lists each open pull request with its link key facts and its stack, w
         baseBranch: "main",
         draft: false,
         author: actor,
+        trustedAuthor: true,
         closingIssueNumbers: [1430],
         sameRepositoryHead: true,
         stack: { number: 3, position: 1, size: 2 },
@@ -225,6 +233,7 @@ it.effect("lists each open pull request with its link key facts and its stack, w
         baseBranch: "1440-work-item",
         draft: true,
         author: actor,
+        trustedAuthor: true,
         closingIssueNumbers: [],
         sameRepositoryHead: true,
         stack: { number: 3, position: 2, size: 2 },
@@ -235,6 +244,7 @@ it.effect("lists each open pull request with its link key facts and its stack, w
         baseBranch: "main",
         draft: false,
         author: "a-person",
+        trustedAuthor: false,
         closingIssueNumbers: [],
         sameRepositoryHead: true,
         stack: null,
@@ -244,9 +254,21 @@ it.effect("lists each open pull request with its link key facts and its stack, w
         headBranch: "1443-work-item",
         baseBranch: "main",
         draft: false,
-        author: actor,
+        author: "a-member",
+        trustedAuthor: true,
         closingIssueNumbers: [],
         sameRepositoryHead: false,
+        stack: null,
+      },
+      {
+        number: 1445,
+        headBranch: "1445-work-item",
+        baseBranch: "main",
+        draft: false,
+        author: "an-org-reader",
+        trustedAuthor: false,
+        closingIssueNumbers: [],
+        sameRepositoryHead: true,
         stack: null,
       },
     ]);

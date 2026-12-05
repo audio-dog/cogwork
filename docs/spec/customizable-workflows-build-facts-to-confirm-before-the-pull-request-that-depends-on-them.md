@@ -7,4 +7,3 @@
 - GitHub pending reviews (no `event`) through the API, for "Draft a review".
 - OS notifications: a cold-start click opens the item on macOS 26; a clean quit removes delivered notifications; Windows behaviour; test on a signed `build:unpack`, not the dev `Electron.app`.
 - The edit round-trip latency budget (ADR 0023).
-

@@ -61,6 +61,8 @@ const CreatedPullSchema = Schema.Struct({
 
 const AuthenticatedUserSchema = Schema.Struct({ login: TrimmedNonEmptyString });
 
+const CollaboratorPermissionSchema = Schema.Struct({ permission: Schema.String });
+
 export const PullSchema = Schema.Struct({
   number: Schema.Finite,
   title: Schema.String,
@@ -214,6 +216,7 @@ export const decodeBlockingIssues = Schema.decodeUnknownEffect(Schema.Array(Bloc
 export const decodeSearchIssues = Schema.decodeUnknownEffect(SearchIssuesSchema);
 export const decodeIssueFields = Schema.decodeUnknownEffect(Schema.Array(GitHubIssueFieldSchema));
 export const decodeAuthenticatedUser = Schema.decodeUnknownEffect(AuthenticatedUserSchema);
+export const decodeCollaboratorPermission = Schema.decodeUnknownEffect(CollaboratorPermissionSchema);
 export const decodeCreatedPull = Schema.decodeUnknownEffect(CreatedPullSchema);
 export const decodeCreatedPulls = Schema.decodeUnknownEffect(Schema.Array(CreatedPullSchema));
 export const decodePulls = Schema.decodeUnknownEffect(Schema.Array(PullSchema));

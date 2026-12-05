@@ -20,36 +20,19 @@ const tracker = (over: Partial<typeof IssueTrackerConfig.Encoded>) =>
   Schema.decodeEffect(IssueTrackerConfig)({ type: "linear", ...over });
 
 describe("linearTeams", () => {
-  it.effect("reads a single configured team", () =>
+  it.effect.each<{ case: string; config: Partial<typeof IssueTrackerConfig.Encoded>; teams: Array<string> }>([
+    { case: "reads a single configured team", config: { teams: ["GRO"] }, teams: ["GRO"] },
+    { case: "reads the multi-team list in order", config: { teams: ["GRO", "BIL"] }, teams: ["GRO", "BIL"] },
+    {
+      case: "drops duplicate teams, keeping first-seen order",
+      config: { teams: ["GRO", "BIL", "GRO"] },
+      teams: ["GRO", "BIL"],
+    },
+    { case: "is empty when a Linear tracker names no team", config: {}, teams: [] },
+    { case: "is empty for a non-Linear tracker", config: { type: "github", teams: ["GRO"] }, teams: [] },
+  ])("$case", ({ config, teams }) =>
     Effect.gen(function* () {
-      assert.deepStrictEqual([...linearTeams(yield* tracker({ teams: ["GRO"] }))], ["GRO"]);
-    }),
-  );
-
-  it.effect("reads the multi-team list in order", () =>
-    Effect.gen(function* () {
-      assert.deepStrictEqual([...linearTeams(yield* tracker({ teams: ["GRO", "BIL"] }))], ["GRO", "BIL"]);
-    }),
-  );
-
-  it.effect("drops duplicate teams, keeping first-seen order", () =>
-    Effect.gen(function* () {
-      assert.deepStrictEqual(
-        [...linearTeams(yield* tracker({ teams: ["GRO", "BIL", "GRO"] }))],
-        ["GRO", "BIL"],
-      );
-    }),
-  );
-
-  it.effect("is empty when a Linear tracker names no team", () =>
-    Effect.gen(function* () {
-      assert.deepStrictEqual([...linearTeams(yield* tracker({}))], []);
-    }),
-  );
-
-  it.effect("is empty for a non-Linear tracker", () =>
-    Effect.gen(function* () {
-      assert.deepStrictEqual([...linearTeams(yield* tracker({ type: "github", teams: ["GRO"] }))], []);
+      assert.deepStrictEqual([...linearTeams(yield* tracker(config))], teams);
     }),
   );
 });

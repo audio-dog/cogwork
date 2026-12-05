@@ -11,6 +11,7 @@ import * as Latch from "effect/Latch";
 import * as Layer from "effect/Layer";
 import * as Logger from "effect/Logger";
 import * as Path from "effect/Path";
+import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as RpcClient from "effect/rpc/RpcClient";
 import type { ExitEncoded, FromClientEncoded, FromServerEncoded } from "effect/rpc/RpcMessage";
@@ -50,7 +51,7 @@ const assertTimedOutMessages = (messages: ReadonlyArray<FromClientEncoded>) => {
   );
   assert.strictEqual(messages[0]?._tag, "Request");
   assert.strictEqual(messages[1]?._tag, "Interrupt");
-  if (messages[0]?._tag !== "Request" || messages[1]?._tag !== "Interrupt") return;
+  if (!Predicate.isTagged(messages[0], "Request") || !Predicate.isTagged(messages[1], "Interrupt")) return;
   assert.strictEqual(messages[1].requestId, messages[0].id);
 };
 
@@ -231,7 +232,7 @@ describe("daemon socket", () => {
         ["Interrupt"],
       );
       assert.strictEqual(deadlineMessages[0]?._tag, "Interrupt");
-      if (deadlineMessages[0]?._tag !== "Interrupt") return;
+      if (!Predicate.isTagged(deadlineMessages[0], "Interrupt")) return;
       assert.strictEqual(deadlineMessages[0].requestId, requestIds[1]);
 
       yield* Scope.close(secondClientScope, Exit.void);

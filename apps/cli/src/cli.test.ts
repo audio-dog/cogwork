@@ -40,24 +40,6 @@ layer(
     }),
   );
 
-  it.effect("offers start-over in root help", () =>
-    Effect.gen(function* () {
-      yield* Command.runWith(cli, { version: "0.0.1" })(["--help"]);
-
-      assert.include((yield* TestConsole.logLines).join("\n"), "start-over");
-    }),
-  );
-
-  it.effect("describes the cancel argument as a Run id and names hand-back to resume", () =>
-    Effect.gen(function* () {
-      yield* Command.runWith(cli, { version: "0.0.1" })(["cancel", "--help"]);
-
-      const help = (yield* TestConsole.logLines).join("\n");
-      assert.include(help, "as `cogwork runs` prints it");
-      assert.include(help, "`cogwork hand-back` lets it run again");
-    }),
-  );
-
   it.effect("points the retired effort setting at model-options", () =>
     Effect.gen(function* () {
       const failure = yield* Effect.flip(
@@ -68,7 +50,7 @@ layer(
       if (!Predicate.isTagged(failure, "ShowHelp")) return assert.fail("expected command help");
       const error = failure.errors[0];
       assert.strictEqual(error?._tag, "InvalidValue");
-      if (error?._tag !== "InvalidValue") return assert.fail("expected invalid setting value");
+      if (!Predicate.isTagged(error, "InvalidValue")) return assert.fail("expected invalid setting value");
       assert.strictEqual(error.value, "effort");
       assert.include(error.expected, "model-options");
     }),

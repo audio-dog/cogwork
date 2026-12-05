@@ -16,13 +16,13 @@ TanStack now supports `outputSchema` on the same `chat()` turn that runs a codin
 
 Implementation differs behind that common contract:
 
-| Adapter | Mechanism | Consequence |
-| --- | --- | --- |
-| Codex | Writes the JSON Schema into the sandbox, passes the path through native `--output-schema`, and translates the last Codex message into structured-output events. [source](https://github.com/TanStack/ai/blob/main/packages/ai-codex/src/adapters/text.ts#L233-L234), [source](https://github.com/TanStack/ai/blob/main/packages/ai-codex/src/adapters/text.ts#L327-L341), [test](https://github.com/TanStack/ai/blob/main/packages/ai-codex/tests/text-adapter.test.ts#L205-L250) | Strongest Cogwork harness path: native constraint on the same coding turn. |
-| Claude Code | Uses native `--json-schema` on the same turn. [official guide](https://tanstack.com/ai/latest/docs/structured-outputs/harnesses#how-each-harness-applies-the-schema) | Also native. |
-| ACP-compatible / Cursor | Appends the JSON Schema to the prompt, accumulates the last assistant text, parses JSON from it, then emits structured-output events. [source](https://github.com/TanStack/ai/blob/main/packages/ai-acp/src/adapters/compatible.ts#L549-L553), [source](https://github.com/TanStack/ai/blob/main/packages/ai-acp/src/adapters/compatible.ts#L568-L628), [source](https://github.com/TanStack/ai/blob/main/packages/ai-acp/src/adapters/compatible.ts#L713-L751) | Common API, weaker enforcement. Contract-test Cursor behavior and retain a safe decode/default policy. |
-| OpenCode / Grok Build | Prompt-and-parse, like ACP. [official guide](https://tanstack.com/ai/latest/docs/structured-outputs/harnesses#how-each-harness-applies-the-schema) | Treat as capability-compatible, not reliability-identical. |
-| Full model providers | `outputSchema` is converted to the provider's native mechanism and the non-streaming path returns a typed, validated object. [structured-output overview](https://tanstack.com/ai/latest/docs/structured-outputs/overview) | Same domain contract can serve cheap utility calls and the owned coding runner. |
+| Adapter                 | Mechanism                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Consequence                                                                                            |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Codex                   | Writes the JSON Schema into the sandbox, passes the path through native `--output-schema`, and translates the last Codex message into structured-output events. [source](https://github.com/TanStack/ai/blob/main/packages/ai-codex/src/adapters/text.ts#L233-L234), [source](https://github.com/TanStack/ai/blob/main/packages/ai-codex/src/adapters/text.ts#L327-L341), [test](https://github.com/TanStack/ai/blob/main/packages/ai-codex/tests/text-adapter.test.ts#L205-L250) | Strongest Cogwork harness path: native constraint on the same coding turn.                             |
+| Claude Code             | Uses native `--json-schema` on the same turn. [official guide](https://tanstack.com/ai/latest/docs/structured-outputs/harnesses#how-each-harness-applies-the-schema)                                                                                                                                                                                                                                                                                                              | Also native.                                                                                           |
+| ACP-compatible / Cursor | Appends the JSON Schema to the prompt, accumulates the last assistant text, parses JSON from it, then emits structured-output events. [source](https://github.com/TanStack/ai/blob/main/packages/ai-acp/src/adapters/compatible.ts#L549-L553), [source](https://github.com/TanStack/ai/blob/main/packages/ai-acp/src/adapters/compatible.ts#L568-L628), [source](https://github.com/TanStack/ai/blob/main/packages/ai-acp/src/adapters/compatible.ts#L713-L751)                   | Common API, weaker enforcement. Contract-test Cursor behavior and retain a safe decode/default policy. |
+| OpenCode / Grok Build   | Prompt-and-parse, like ACP. [official guide](https://tanstack.com/ai/latest/docs/structured-outputs/harnesses#how-each-harness-applies-the-schema)                                                                                                                                                                                                                                                                                                                                | Treat as capability-compatible, not reliability-identical.                                             |
+| Full model providers    | `outputSchema` is converted to the provider's native mechanism and the non-streaming path returns a typed, validated object. [structured-output overview](https://tanstack.com/ai/latest/docs/structured-outputs/overview)                                                                                                                                                                                                                                                        | Same domain contract can serve cheap utility calls and the owned coding runner.                        |
 
 Harness output is terminal rather than field-by-field: `partial` stays empty while tools run, then `final` arrives. Older turns retain their own structured-output parts. [Official harness guide](https://tanstack.com/ai/latest/docs/structured-outputs/harnesses#client-read-parts-and-final)
 
@@ -32,12 +32,12 @@ Important trust boundary: TanStack documents Standard Schema validation on the n
 
 Cogwork's installed versions do not contain this feature:
 
-| Package | Cogwork pin | Current release checked 2026-08-20 |
-| --- | ---: | ---: |
-| `@tanstack/ai` | 0.44.0 | 0.46.0 ([npm metadata](https://registry.npmjs.org/@tanstack%2Fai/latest)) |
-| `@tanstack/ai-codex` | 0.3.2 | 0.4.1 ([npm metadata](https://registry.npmjs.org/@tanstack%2Fai-codex/latest)) |
-| `@tanstack/ai-acp` | 0.2.6 | 0.3.1 ([npm metadata](https://registry.npmjs.org/@tanstack%2Fai-acp/latest)) |
-| `@tanstack/ai-sandbox` | 0.3.2 | 0.3.4 ([npm metadata](https://registry.npmjs.org/@tanstack%2Fai-sandbox/latest)) |
+| Package                | Cogwork pin |                                               Current release checked 2026-08-20 |
+| ---------------------- | ----------: | -------------------------------------------------------------------------------: |
+| `@tanstack/ai`         |      0.44.0 |        0.46.0 ([npm metadata](https://registry.npmjs.org/@tanstack%2Fai/latest)) |
+| `@tanstack/ai-codex`   |       0.3.2 |   0.4.1 ([npm metadata](https://registry.npmjs.org/@tanstack%2Fai-codex/latest)) |
+| `@tanstack/ai-acp`     |       0.2.6 |     0.3.1 ([npm metadata](https://registry.npmjs.org/@tanstack%2Fai-acp/latest)) |
+| `@tanstack/ai-sandbox` |       0.3.2 | 0.3.4 ([npm metadata](https://registry.npmjs.org/@tanstack%2Fai-sandbox/latest)) |
 
 The pinned Codex and ACP sources explicitly reject `structuredOutput()`. The current releases instead honor `outputSchema` inside `chatStream`; current Codex and ACP declare peer requirements on `@tanstack/ai ^0.46.0` and `@tanstack/ai-sandbox ^0.3.4`. [Codex package metadata](https://registry.npmjs.org/@tanstack%2Fai-codex/0.4.1), [ACP package metadata](https://registry.npmjs.org/@tanstack%2Fai-acp/0.3.1)
 
@@ -66,9 +66,7 @@ The ACP fallback requires the last assistant message to be JSON. Human prose the
 At the TanStack boundary, convert the existing Effect Schema to both Standard Schema and Standard JSON Schema:
 
 ```ts
-const outputSchema = Schema.toStandardJSONSchemaV1(
-  Schema.toStandardSchemaV1(StageResult),
-)
+const outputSchema = Schema.toStandardJSONSchemaV1(Schema.toStandardSchemaV1(StageResult));
 ```
 
 Effect v4 implements both adapters on the schema's `~standard` surface, preserving type inference, JSON Schema conversion, and validation without introducing a second schema library. See vendored Effect source at `.repos/effect/packages/effect/src/Schema.ts` (`toStandardSchemaV1`, `toStandardJSONSchemaV1`). TanStack accepts any Standard JSON Schema implementation and infers types through that contract. [Official schema-library contract](https://tanstack.com/ai/latest/docs/structured-outputs/overview#schema-libraries)

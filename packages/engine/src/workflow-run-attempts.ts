@@ -43,8 +43,9 @@ import type { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import { TriggerEventPayload } from "./trigger-source";
 import type { WorkflowActionPlanDecodeError } from "./workflow-action-entry";
-import { buildWorkflowActionPlan, executeWorkflowActionPlan } from "./workflow-action-plan";
+import { buildWorkflowActionPlan } from "./workflow-action-plan";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
+import { executeAndReadWrittenItems } from "./workflow-action-plan-written-items";
 import { actedAdmission, handOffAdmission, type operationKeyOf } from "./workflow-run-admission";
 
 const encodeActionPlan = Schema.encodeEffect(Schema.fromJsonString(WorkflowActionPlan));
@@ -476,7 +477,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
       value: { object: actionPlan, raw: yield* encodeActionPlan(actionPlan).pipe(Effect.orDie) },
     };
     yield* recorder.record(run, actionPlanEvent);
-    const completion = actionPlanCompletion(yield* executeWorkflowActionPlan(actionPlan, admission));
+    const completion = actionPlanCompletion(yield* executeAndReadWrittenItems(actionPlan, admission));
     yield* settleCompletion(admission, claimed, accepted, completion);
     return yield* followCompletion(admission, accepted, completion, run.id);
   });

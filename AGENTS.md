@@ -1,17 +1,20 @@
 <!-- intent-skills:start -->
+
 ## Skill Loading
 
 Before editing files for a substantial task:
+
 - Run `pnpm dlx @tanstack/intent@latest list` from the workspace root to see available local skills.
 - If a listed skill matches the task, run `pnpm dlx @tanstack/intent@latest load <package>#<skill>` before changing files.
 - Use the loaded `SKILL.md` guidance while making the change.
 - Monorepos: when working across packages, run the skill check from the workspace root and prefer the local skill for the package being changed.
 - Multiple matches: prefer the most specific local skill for the package or concern you are changing; load additional skills only when the task spans multiple packages or concerns.
+
 <!-- intent-skills:end -->
 
 ## Coding standards
 
-`CODING_STANDARDS.md` holds the code rules that `biome check` cannot test: suppressions, comments,
+`CODING_STANDARDS.md` holds the code rules that Oxlint and Oxfmt cannot test: suppressions, comments,
 control flow, TypeScript, time, and React composition. Read it before you write code. Each rule in it
 blocks a change.
 

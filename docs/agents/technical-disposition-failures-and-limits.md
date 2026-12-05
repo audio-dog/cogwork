@@ -18,7 +18,7 @@ up. Honouring a changed condition by declining is cheap and safe; unwinding is n
 gate. The shipped coding template ends with a person reviewing and merging the pull request, as does
 the process used to build Cogwork. Cogwork does not enforce that gate; branch protection can enforce
 it when wanted. Triage exercises judgment — it drives well-defined work straight to a PR and
-*self-halts*, parking as `needs-info` or `ready-for-human` **with its reasoning**, when requirements
+_self-halts_, parking as `needs-info` or `ready-for-human` **with its reasoning**, when requirements
 are unclear, conflict with the code, or the work is too big for one session. A new surface's default
 posture is to inform and offer override; when autonomy quality is the question, invest in the agent's
 self-halt judgment rather than building a gate.
@@ -86,7 +86,7 @@ prevent. The test: **if this broke, would anything tell us?** When the answer is
 does the wrong thing", it needs a test. A bug fix starts with the failing test that reproduces it.
 
 **Coverage is a structural diagnostic, not a target.** Use-case coverage is what you are actually
-after: a function at 100% code coverage can still miss every case that matters. But code you *cannot*
+after: a function at 100% code coverage can still miss every case that matters. But code you _cannot_
 cover is usually code shaped wrong — a dependency created instead of accepted, a side effect where a
 return value belonged, a seam in the wrong place. Chase the number to find the shape problem, then
 stop. Write it at 100% where 100% comes naturally; this project does not require it.
@@ -98,7 +98,7 @@ they are not one thing — reach for the specific name rather than an invented u
 list of typed, separately-named concepts, and let two lists differ where they genuinely differ. Align
 vocabulary with **TanStack AI**, the standing naming reference: it has no collective noun for what
 you give an agent (`tools`, `skills`, `plugins`, `instructions`, `secrets` are siblings, never rolled
-up) and has spent a breaking change to *stop* overloading one of its words. The test: **a grouping
+up) and has spent a breaking change to _stop_ overloading one of its words. The test: **a grouping
 noun earns its place when the group has a rule its members lack, and no existing glossary term
 already names the group.** Check a candidate against TanStack AI before coining it — "capability"
 was already spent there three times over.

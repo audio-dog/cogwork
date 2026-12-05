@@ -22,6 +22,7 @@ export interface StackPullRequest {
   readonly headRef: string;
   readonly closingIssueNumbers: ReadonlyArray<number>;
   readonly sameRepository: boolean;
+  readonly trustedAuthor: boolean;
   readonly stack: { readonly number: number; readonly position: number } | null;
 }
 
@@ -64,7 +65,7 @@ const topOf = (pull: StackPullRequest, pullRequests: ReadonlyArray<StackPullRequ
   pullRequests.reduce(higherInStack, pull);
 
 const factsOf = (blockers: ReadonlyArray<string>, input: StackSelectionInput) => {
-  const pullRequests = input.pullRequests.filter((pull) => pull.sameRepository);
+  const pullRequests = input.pullRequests.filter((pull) => pull.sameRepository && pull.trustedAuthor);
   const matched = blockers.map((blocker) => ({ blocker, pull: pullRequestOf(blocker, pullRequests) }));
   const tops = matched.flatMap(({ pull }) => (pull ? [topOf(pull, pullRequests)] : []));
   return {

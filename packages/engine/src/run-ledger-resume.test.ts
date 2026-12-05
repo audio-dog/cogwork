@@ -76,47 +76,25 @@ describe("RunLedger (memory)", () => {
     );
   });
 
-  it.layer(layerMemory)((it) => {
-    it.effect("does not offer an interrupted run's session for resume", () =>
-      Effect.gen(function* () {
-        const ledger = yield* RunLedger;
-        const sessionByBranch = (branch: BranchName) =>
-          Effect.map(ledger.latestRunByBranch(workspace, branch), (run) => run?.session ?? null);
-        yield* ledger.insertSession(sessionRecord());
-        yield* ledger.insertRun(
-          record("interrupted", 5000, {
-            branch: branchName("7-fix-export"),
-            session,
-            status: "interrupted",
-          }),
-        );
-        assert.isNull(yield* sessionByBranch(branchName("7-fix-export")));
+  it.layer(layerMemory, { buildPerTest: true })((it) => {
+    it.effect.each([{ status: "interrupted" }, { status: "crashed" }] as const)(
+      "does not offer the session of a run that ended $status for resume",
+      ({ status }) =>
+        Effect.gen(function* () {
+          const ledger = yield* RunLedger;
+          const sessionByBranch = (branch: BranchName) =>
+            Effect.map(ledger.latestRunByBranch(workspace, branch), (run) => run?.session ?? null);
+          yield* ledger.insertSession(sessionRecord());
+          yield* ledger.insertRun(
+            record(status, 5000, { branch: branchName("7-fix-export"), session, status }),
+          );
+          assert.isNull(yield* sessionByBranch(branchName("7-fix-export")));
 
-        yield* ledger.insertRun(
-          record("earlier", 1000, { branch: branchName("7-fix-export"), session, status: "failed" }),
-        );
-        assert.strictEqual(yield* sessionByBranch(branchName("7-fix-export")), "sess-abc");
-      }),
-    );
-  });
-
-  it.layer(layerMemory)((it) => {
-    it.effect("does not offer a crashed run's session for resume", () =>
-      Effect.gen(function* () {
-        const ledger = yield* RunLedger;
-        const sessionByBranch = (branch: BranchName) =>
-          Effect.map(ledger.latestRunByBranch(workspace, branch), (run) => run?.session ?? null);
-        yield* ledger.insertSession(sessionRecord());
-        yield* ledger.insertRun(
-          record("crashed", 5000, { branch: branchName("7-fix-export"), session, status: "crashed" }),
-        );
-        assert.isNull(yield* sessionByBranch(branchName("7-fix-export")));
-
-        yield* ledger.insertRun(
-          record("earlier", 1000, { branch: branchName("7-fix-export"), session, status: "failed" }),
-        );
-        assert.strictEqual(yield* sessionByBranch(branchName("7-fix-export")), "sess-abc");
-      }),
+          yield* ledger.insertRun(
+            record("earlier", 1000, { branch: branchName("7-fix-export"), session, status: "failed" }),
+          );
+          assert.strictEqual(yield* sessionByBranch(branchName("7-fix-export")), "sess-abc");
+        }),
     );
   });
   it.layer(layerMemory)((it) => {

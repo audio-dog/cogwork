@@ -1,7 +1,7 @@
 # Per-workspace Operating Instructions overrides — spec
 
 Executes [ADR 0019](../adr/0019-per-workspace-operating-instructions-overrides.md). The ADR is the
-*what and why*; this spec is the *how* and the ticket source. Where they disagree, the ADR wins.
+_what and why_; this spec is the _how_ and the ticket source. Where they disagree, the ADR wins.
 The ADR's amendments to [ADR 0018](../adr/0018-contribution-files-live-in-three-authoring-trees.md)
 and engine ADR 0007 carry the same authority.
 

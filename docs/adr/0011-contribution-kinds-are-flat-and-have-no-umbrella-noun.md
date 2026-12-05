@@ -13,7 +13,7 @@ Cogwork needed one model for the things a user installs and tunes: Skills, rule 
 
 Writing that list kept failing, and always the same way. Rules belong in what a Plugin ships, but a Run never receives "Rules" — it receives Instructions that Rules resolved into. Tools are in every Run Plan, but nobody authors one; they arrive engine-owned, provider-native, or exposed by an MCP server. Forcing both into one list produced an umbrella term that existed only to make the list possible.
 
-Prior art said the umbrella was the mistake. TanStack AI — the standing naming reference — has no collective noun: `tools`, `skills`, `plugins`, `scripts`, `instructions`, and `secrets` are sibling keys, never rolled up, and its docs repeatedly split rather than merge. It has also already paid a breaking change to *stop* overloading one of these words, renaming Code Mode's "skills" to "snippets" to disambiguate from the agent and provider skill systems. And "capability" was not even available: TanStack AI spends it three times over, on `createCapability()` middleware injection and on `policy.capabilities`.
+Prior art said the umbrella was the mistake. TanStack AI — the standing naming reference — has no collective noun: `tools`, `skills`, `plugins`, `scripts`, `instructions`, and `secrets` are sibling keys, never rolled up, and its docs repeatedly split rather than merge. It has also already paid a breaking change to _stop_ overloading one of these words, renaming Code Mode's "skills" to "snippets" to disambiguate from the agent and provider skill systems. And "capability" was not even available: TanStack AI spends it three times over, on `createCapability()` middleware injection and on `policy.capabilities`.
 
 Research across Claude Code, the MCP Registry, OpenAI, Cursor, and VS Code also found that **no platform versions the capabilities inside a bundle** — the field does not exist anywhere — and that where a bundle version is optional, identity is still mandatory and derived by content addressing.
 
@@ -21,7 +21,7 @@ Research across Claude Code, the MCP Registry, OpenAI, Cursor, and VS Code also 
 
 **There are two lists, and no umbrella noun over either.**
 
-**Contribution kinds** — what a Plugin bundles and Customize shows: **MCP server, Skill, Subagent, Rules, Command, Hook**. The test: *a contribution kind is authored by a human as a file, and renders as a row in Customize.*
+**Contribution kinds** — what a Plugin bundles and Customize shows: **MCP server, Skill, Subagent, Rules, Command, Hook**. The test: _a contribution kind is authored by a human as a file, and renders as a row in Customize._
 
 **Run Plan members** — what the Engine resolves and hands a Harness: Harness Adapter, Instructions, Tools, Skills, MCP, Subagents, Commands, Hooks, Middleware, Sandbox (Workspace and Policy), Structured Output, Persistence, Connections, Provenance. Named after TanStack AI.
 
@@ -29,8 +29,8 @@ The lists differ, deliberately. Rules is a kind that resolves into Instructions.
 
 Supporting decisions:
 
-- **Identity** is `<authority>/<kind>/<localName>`, authority being `plugin:<pluginId>`, `engine`, or `local`. **Authority and Scope are orthogonal** — authority is who authored it and is immutable; scope is where its configuration lives and is not part of the identity. *(Amended — `local` takes a qualifier per Authoring tree: `local:user`, `local:repo`, `local:private`.)*
-- **Resolution** is declared as a triple of *(scope set, operator, direction)*. The scope set narrows for a trust reason: a cloned repository must not be able to enable executable behavior on your machine. *(Amended — the scope set is per settings family, not per kind.)*
+- **Identity** is `<authority>/<kind>/<localName>`, authority being `plugin:<pluginId>`, `engine`, or `local`. **Authority and Scope are orthogonal** — authority is who authored it and is immutable; scope is where its configuration lives and is not part of the identity. _(Amended — `local` takes a qualifier per Authoring tree: `local:user`, `local:repo`, `local:private`.)_
+- **Resolution** is declared as a triple of _(scope set, operator, direction)_. The scope set narrows for a trust reason: a cloned repository must not be able to enable executable behavior on your machine. _(Amended — the scope set is per settings family, not per kind.)_
 - **Schemas are layered.** The Engine owns a per-kind envelope and validates it always; the Plugin supplies a JSON Schema for its own settings blob.
 - **`version` is optional; a provenance stamp is mandatory** — declared version, or content revision. No contribution carries its own version.
 - **The manifest points at files.** Nothing is inlined.
@@ -41,7 +41,7 @@ Supporting decisions:
 
 - **One list with an umbrella noun ("capability").** Rejected: it only worked by pretending Rules and Tools are the same kind of thing, and the word collides three ways inside TanStack AI.
 - **Nest MCP under Skills, matching TanStack AI exactly.** Rejected — but only at the domain layer. The Run Plan is the Engine-validated resolution; TanStack's `skills` bag is one Harness's projection surface, so the nesting is real and belongs to the renderer, per ADR 0005's assemble/render split. Rendering maps our MCP servers onto `mcpSkill` and our Skills onto `agentSkill`. Nesting in the domain too would undo the independent typing that different config schemas and different readiness rules require, for a match we get anyway at the seam. The retired term "MCP skill" is not revived.
-- **Keep Middleware and Connection setup as contribution kinds** (as the manifest list originally had them). Rejected by the file-and-a-row test: neither has an authoring format or a Customize row. Middleware is engine-owned by its own definition — a Plugin-shipped one would run code inside the model loop, crossing ADR 0006's data-not-code line. Connections are engine-owned because Cogwork authenticates systems that are not MCP servers; what a Plugin declares is a *requirement*, a manifest field.
+- **Keep Middleware and Connection setup as contribution kinds** (as the manifest list originally had them). Rejected by the file-and-a-row test: neither has an authoring format or a Customize row. Middleware is engine-owned by its own definition — a Plugin-shipped one would run code inside the model loop, crossing ADR 0006's data-not-code line. Connections are engine-owned because Cogwork authenticates systems that are not MCP servers; what a Plugin declares is a _requirement_, a manifest field.
 - **Per-contribution versioning.** Rejected: no platform in the field does it, and an unused version field rots.
 - **Inline definitions in the manifest.** Rejected: every tool in the ecosystem points at files, and ADR 0006's concern was executable-versus-data, which a markdown or JSON file already satisfies. Inlining would have cost a second provenance path for nothing.
 - **Uniform resolution across kinds.** Rejected on evidence: Codex reads skill and hook enablement only from user-level layers and strips twelve security-sensitive keys from project layers. There is also no convention to inherit — Codex replaces lists but merges MCP servers field-by-field, while Claude Code unions lists but replaces an MCP server entry whole.
@@ -58,7 +58,7 @@ Full reasoning: [#132](https://github.com/taylorfsteele/cogwork/issues/132). Res
 
 ## Amendment (2026-08-24) — resolution is per settings family, and `merge-by-key` is retired
 
-This ADR declared resolution *per contribution kind* and listed five operators. [#134](https://github.com/taylorfsteele/cogwork/issues/134) enumerated the settings that actually exist and narrowed both claims. See ADR [0013](./0013-two-settings-families-with-different-scope-sets.md).
+This ADR declared resolution _per contribution kind_ and listed five operators. [#134](https://github.com/taylorfsteele/cogwork/issues/134) enumerated the settings that actually exist and narrowed both claims. See ADR [0013](./0013-two-settings-families-with-different-scope-sets.md).
 
 **The scope set is per settings family, not per kind.** There are two families — a contribution's on / off, and an Operation setting — and they take different Scopes. Within the first family the set narrows once more, for Hooks and MCP servers only: a repository may ship the file but may never enable it. Nothing else varies by kind.
 
@@ -81,8 +81,8 @@ The field stays, unused, on the same reasoning that keeps the Connection-require
 unused optional field leaves a door unbolted at no cost. Two things change if it ever fills.
 
 **Validation moves to install and update.** ADR
-[0013](./0013-two-settings-families-with-different-scope-sets.md) assigns a conflict class by *when
-the failure is knowable*, and notes that only *unsatisfiable* depends on the selected Operation. A
+[0013](./0013-two-settings-families-with-different-scope-sets.md) assigns a conflict class by _when
+the failure is knowable_, and notes that only _unsatisfiable_ depends on the selected Operation. A
 settings blob failing its schema is knowable with the manifest in hand, so it is a load-time
 diagnostic — not a Run Plan rejection, where this ADR originally put it.
 
@@ -103,7 +103,7 @@ Connection by id from the Engine's known set, and may never define one.** The au
 permits has no caller while every Plugin is first-party, and the capability it would add — the Engine
 performing an OAuth exchange against endpoints a bundle named — is a materially different act from
 the env-var name a Plugin's MCP server uses today. The field stays present and unused on this ADR's
-own reasoning; the *rule* is what is decided, and it holds either way.
+own reasoning; the _rule_ is what is decided, and it holds either way.
 
 The same ticket confirms that Connections are engine-owned, as this ADR's rejected-options section
 already claimed, and derives which Plugin requires a given Connection from this very field rather
@@ -125,14 +125,14 @@ a cloned repository shipped. That is the precise act ADR
 
 **`local` takes a qualifier, exactly as `plugin` already does.** Three values, one per Authoring tree:
 
-| Authority | Authoring tree |
-|---|---|
-| `local:user` | `~/.agents/` |
-| `local:repo` | `<repo>/.agents/` |
+| Authority       | Authoring tree                         |
+| --------------- | -------------------------------------- |
+| `local:user`    | `~/.agents/`                           |
+| `local:repo`    | `<repo>/.agents/`                      |
 | `local:private` | `~/.cogwork/workspaces/<WorkspaceId>/` |
 
 `engine` stays bare and `plugin:<pluginId>` is untouched. The id scheme grows no new shape, and
-anything asking *is this a file a person put here* stays a `local:` prefix test rather than a
+anything asking _is this a file a person put here_ stays a `local:` prefix test rather than a
 three-way match.
 
 **Orthogonality is narrowed, not dropped.** Authority names where the bytes came from; Scope names
@@ -145,7 +145,7 @@ move. The qualifiers deliberately do **not** repeat the Scope names, which is wh
 **Prior art, with its strength recorded.** Codex answers this same question twice, and its dividing
 line is ours.
 
-- For **Skills**, which carry no switch, the origin *is* part of the identity. Every skill holds its
+- For **Skills**, which carry no switch, the origin _is_ part of the identity. Every skill holds its
   `scope` beside its `plugin_id` (`app-server-protocol/src/protocol/v2/plugin.rs:413`, enum
   `SkillScope { User, Repo, System, Admin }`); dedup keys on `{scope}:{path}:{name}` and never the
   name alone (`core/src/skills.rs:104-113`); roots dedup by path only
@@ -154,7 +154,7 @@ line is ours.
   is literally `~/.agents/skills` and `Repo` is `<dir>/.agents/skills`, the same two trees under the
   same two words. This is a **convergence**, and it is where `user` and `repo` come from.
 - For **MCP servers**, which do carry a per-server `enabled` (`config/src/mcp_types.rs:193`), the
-  origin is *not* in the key: they sit in a `BTreeMap` keyed by bare name, and a project layer sits
+  origin is _not_ in the key: they sit in a `BTreeMap` keyed by bare name, and a project layer sits
   above user config, filtered only by the twelve-key `PROJECT_LOCAL_CONFIG_DENYLIST`
   (`config/src/loader/mod.rs:71-84`) that `mcp_servers` is not on — so a project's
   `mcp_servers.github` overrides yours whole, `enabled` included.
@@ -172,9 +172,9 @@ and an admin config file. `private` is named here, not borrowed.
 
 - **Two values — `local` and `local:repo`.** Rejected. It fixes the dangerous clash (your file versus
   the repository's) and leaves the quiet one (your global file versus your private per-workspace
-  file), which is the same defect at lower cost. It also needs the rule *the id says whether the
-  repository put it there* — a grouping over trees somebody must keep correct — where three values
-  need only *the id names the tree*. **Name the authority; derive the rest** prefers the key derived
+  file), which is the same defect at lower cost. It also needs the rule _the id says whether the
+  repository put it there_ — a grouping over trees somebody must keep correct — where three values
+  need only _the id names the tree_. **Name the authority; derive the rest** prefers the key derived
   from the immutable location.
 - **Leave `local` alone and let the Authoring tree carry it outside the identity.** Rejected: the tree
   is already a load-time observation and already rendered on the Customize row, and that is exactly
@@ -194,7 +194,7 @@ and an admin config file. `private` is named here, not borrowed.
 
 - **ADR 0013's offer-versus-enable promise becomes mechanical rather than stated.** A repo-shipped
   MCP server is `local:repo` and gets its own switch, at the Settings profile Scope. The row it owes
-  Customize — *this repository offers this. It is off. You can turn it on* — is now produced by the
+  Customize — _this repository offers this. It is off. You can turn it on_ — is now produced by the
   identity and the Authoring tree together.
 - **The `ambiguous` conflict class stops fighting ADR 0018.** Two trees holding one local name were
   both "the same `<authority>/<kind>/<localName>`" (ambiguous, a load-time diagnostic) and permitted

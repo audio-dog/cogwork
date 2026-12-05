@@ -60,34 +60,32 @@ describe("Connection commands", () => {
     }),
   );
 
-  it.effect("rejects saved login outside browser-login systems", () =>
+  it.effect.each([
+    {
+      case: "saved login outside browser-login systems",
+      flags: { env: Option.none(), githubCli: false, stored: true },
+      system: "github",
+      message: "--stored is available only for browser-login Connections",
+    },
+    {
+      case: "conflicting source flags with the valid choices",
+      flags: { env: Option.some("GITHUB_TOKEN"), githubCli: false, stored: true },
+      system: "github",
+      message: "Choose only one credential source: --env, --github-cli, or --stored",
+    },
+    {
+      case: "the GitHub CLI source outside GitHub",
+      flags: { env: Option.none(), githubCli: true, stored: false },
+      system: "linear",
+      message: "--github-cli is available only for GitHub Connections",
+    },
+  ] as const)("rejects $case", ({ flags, system, message }) =>
     Effect.gen(function* () {
       const failure = yield* Effect.flip(
-        resolveConnectionSource(
-          { env: Option.none(), githubCli: false, stored: true },
-          "github",
-          Effect.die(new Error("API key input must not be read")),
-        ),
+        resolveConnectionSource(flags, system, Effect.die(new Error("API key input must not be read"))),
       );
 
-      assert.strictEqual(failure.message, "--stored is available only for browser-login Connections");
-    }),
-  );
-
-  it.effect("rejects conflicting source flags with the valid choices", () =>
-    Effect.gen(function* () {
-      const failure = yield* Effect.flip(
-        resolveConnectionSource(
-          { env: Option.some("GITHUB_TOKEN"), githubCli: false, stored: true },
-          "github",
-          Effect.die(new Error("API key input must not be read")),
-        ),
-      );
-
-      assert.strictEqual(
-        failure.message,
-        "Choose only one credential source: --env, --github-cli, or --stored",
-      );
+      assert.strictEqual(failure.message, message);
     }),
   );
 
@@ -100,20 +98,6 @@ describe("Connection commands", () => {
       );
 
       assert.deepStrictEqual(source, ConnectionSource.cases.GitHubCli.make({}));
-    }),
-  );
-
-  it.effect("rejects the GitHub CLI source outside GitHub", () =>
-    Effect.gen(function* () {
-      const failure = yield* Effect.flip(
-        resolveConnectionSource(
-          { env: Option.none(), githubCli: true, stored: false },
-          "linear",
-          Effect.die(new Error("API key input must not be read")),
-        ),
-      );
-
-      assert.strictEqual(failure.message, "--github-cli is available only for GitHub Connections");
     }),
   );
 

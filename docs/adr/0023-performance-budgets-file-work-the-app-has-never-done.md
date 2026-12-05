@@ -30,8 +30,8 @@ getting slower.
 ## Decision
 
 **A performance budget is a target the app has never met, and missing it files work.** This
-inverts 0021's premise. 0021 fires on a *transition* and re-arms on recovery; a budget fires on a
-*standing condition* and goes quiet only when the condition ends. Nothing has to change for a
+inverts 0021's premise. 0021 fires on a _transition_ and re-arms on recovery; a budget fires on a
+_standing condition_ and goes quiet only when the condition ends. Nothing has to change for a
 budget to file. That is the point.
 
 **A budget is a count, never a duration.** ADR 0022 measured the same machine's identical test
@@ -40,7 +40,7 @@ vendored repos, every one that measures timing keeps timing out of its gates whi
 gate, gate machine-independent counts. Established practice agrees and explains why: Lighthouse
 rates client hardware variability, resource contention and network as high-impact noise, and all
 three land on timings while none touch counts. One finding decides it for a desktop app — resource
-contention is *worse* on a working laptop than on a CI runner, because the developer's own
+contention is _worse_ on a working laptop than on a CI runner, because the developer's own
 activity shares the silicon with the measurement. Durations remain worth reading; they are how a
 budget is chosen, never what it asserts.
 

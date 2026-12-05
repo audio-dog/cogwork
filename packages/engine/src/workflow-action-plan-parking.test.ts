@@ -210,7 +210,7 @@ describe("Workflow action plan", () => {
       assert.strictEqual(result._tag, "Parked");
       assert.isEmpty(yield* Ref.get(probe.calls));
       assert.strictEqual(parked?._tag, "NoWorkspaceRecognized");
-      if (parked?._tag !== "NoWorkspaceRecognized") return;
+      if (!ParkReason.guards.NoWorkspaceRecognized(parked)) return;
       const parkedPlan = yield* Schema.decodeEffect(
         Schema.fromJsonString(
           Schema.Struct({

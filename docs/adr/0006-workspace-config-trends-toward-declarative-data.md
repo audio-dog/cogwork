@@ -6,7 +6,7 @@
 ## Context
 
 The daemon loads workspace config by `import()`-ing `*.workspace.{ts,mts,cts}` files from
-the config home — it *executes* them as TypeScript, not parses them as data. Full code
+the config home — it _executes_ them as TypeScript, not parses them as data. Full code
 execution by design. #10 narrowed the surface to that suffix; the trust assumption
 ("the config home is owner-controlled") was never written down.
 
@@ -14,7 +14,7 @@ The open question was whether to just document that assumption, or to add sandbo
 allowlisting before config could ever come from a less-trusted source (a sync service, a
 shared folder, a GUI download).
 
-The reference implementations all separate *settings* from *extensibility*. opencode,
+The reference implementations all separate _settings_ from _extensibility_. opencode,
 t3code, Cursor, and Codex keep config as declarative, schema-validated JSON (opencode even
 offers a `$schema` and remote JSON config). The only place opencode runs code is an
 explicit plugin system — loaded by `import()` from a plugin dir or an npm package,

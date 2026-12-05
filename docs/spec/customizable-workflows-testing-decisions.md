@@ -18,4 +18,3 @@ A good test checks external behaviour through a production seam and would fail l
 - **Desktop.** The editor and Attention page are tested at their provider seam with a scripted RPC client (the pattern #777 and #795 set with mock data): an edit sends one command and the field shows the daemon's value; Approve sends the digest the card shows. The UI is otherwise verified in the running app by a human; an autonomous Run reports it as unverified and never starts a dev server.
 
 What is not tested: the real Granola, Slack, and GitHub APIs (the build facts in §18 are checked by hand once, and recorded), and OS notification delivery (verified on a signed build by a human).
-

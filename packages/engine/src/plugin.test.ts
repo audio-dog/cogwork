@@ -3,6 +3,7 @@ import {
   ContributionSettingUpdate,
   DeclaredVersion,
   localOwnerId,
+  PluginContributionLoad,
   PluginOverview,
   PrivateWorkspaceOverlayScope,
   SettingsProfileScope,
@@ -57,7 +58,7 @@ layer(NodeServices.layer)((it) => {
       const load = first.overview.plugins[0]?.contributions.find(
         (contribution) => contribution.kind === "mcp-server",
       )?.load;
-      if (load?._tag !== "Loaded") return assert.fail("expected loaded MCP server");
+      if (!PluginContributionLoad.guards.Loaded(load)) return assert.fail("expected loaded MCP server");
       const mcpServer = load.mcpServer;
       assert.strictEqual(mcpServer?.connectionId, linearConnection.id);
       assert.isTrue(mcpServer?.credentialAvailable);
@@ -116,20 +117,35 @@ layer(NodeServices.layer)((it) => {
     }).pipe(Effect.provide(fixtureLayer())),
   );
 
-  it.effect("keeps a Plugin MCP server active after its setting is cleared", () =>
+  it.effect.each([
+    {
+      name: "its MCP server setting is cleared",
+      update: ContributionSettingUpdate.cases.Clear.make({
+        cell: {
+          contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
+          scope: SettingsProfileScope.make({}),
+        },
+      }),
+      connections: undefined,
+    },
+    {
+      name: "its MCP server is disabled with no Connection",
+      update: ContributionSettingUpdate.cases.Set.make({
+        row: {
+          contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
+          scope: SettingsProfileScope.make({}),
+          enabled: false,
+        },
+      }),
+      connections: unavailableConnectionStoreLayer,
+    },
+  ])("keeps Plugin contributions available for Run Plan admission when $name", ({ update, connections }) =>
     Effect.gen(function* () {
       const plugins = yield* PluginManager;
       yield* plugins.install("linear", localOwnerId);
       const store = yield* ControlStore;
       if (store.health === "unavailable") return assert.fail(store.message);
-      yield* store.updateContributionSetting(
-        ContributionSettingUpdate.cases.Clear.make({
-          cell: {
-            contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
-            scope: SettingsProfileScope.make({}),
-          },
-        }),
-      );
+      yield* store.updateContributionSetting(update);
 
       const contributions = yield* plugins.contributions(workspaceId);
 
@@ -137,7 +153,7 @@ layer(NodeServices.layer)((it) => {
         contributions.map((contribution) => contribution.kind),
         ["mcp-server", "rules"],
       );
-    }).pipe(Effect.provide(fixtureLayer())),
+    }).pipe(Effect.provide(fixtureLayer(connections))),
   );
 
   it.effect("adopts a catalog version when a new Plugin manager loads", () =>
@@ -189,7 +205,10 @@ layer(NodeServices.layer)((it) => {
 
       assert.strictEqual(failed?.load._tag, "Failed");
       assert.include(failed?.file ?? "", "linear.json");
-      assert.include(failed?.load._tag === "Failed" ? failed.load.reason : "", "bare environment");
+      assert.include(
+        PluginContributionLoad.guards.Failed(failed?.load) ? failed.load.reason : "",
+        "bare environment",
+      );
     }).pipe(Effect.provide(fixtureLayer())),
   );
 
@@ -215,7 +234,10 @@ layer(NodeServices.layer)((it) => {
       const overview = (yield* (yield* PluginManager).install("linear", localOwnerId)).overview;
       const load = overview.plugins[0]?.contributions[0]?.load;
 
-      assert.deepStrictEqual(load?._tag === "Loaded" ? load.mcpServer?.tools : load, expected);
+      assert.deepStrictEqual(
+        PluginContributionLoad.guards.Loaded(load) ? load.mcpServer?.tools : load,
+        expected,
+      );
     }).pipe(Effect.provide(fixtureLayer())),
   );
 
@@ -245,7 +267,7 @@ layer(NodeServices.layer)((it) => {
       const load = overview.plugins[0]?.contributions[0]?.load;
 
       assert.strictEqual(load?._tag, "Failed");
-      assert.include(load?._tag === "Failed" ? load.reason : "", reason);
+      assert.include(PluginContributionLoad.guards.Failed(load) ? load.reason : "", reason);
     }).pipe(Effect.provide(fixtureLayer())),
   );
 
@@ -331,30 +353,6 @@ layer(NodeServices.layer)((it) => {
       const contributions = yield* (yield* PluginManager).contributions(workspaceId);
 
       assert.deepStrictEqual(contributions, []);
-    }).pipe(Effect.provide(fixtureLayer(unavailableConnectionStoreLayer))),
-  );
-
-  it.effect("keeps disconnected Plugin contributions available for Run Plan admission", () =>
-    Effect.gen(function* () {
-      const plugins = yield* PluginManager;
-      yield* plugins.install("linear", localOwnerId);
-      const store = yield* ControlStore;
-      if (store.health === "unavailable") return yield* Effect.die(new Error(store.message));
-      yield* store.updateContributionSetting(
-        ContributionSettingUpdate.cases.Set.make({
-          row: {
-            contribution: { id: "plugin:linear/mcp/linear", kind: "mcp-server" },
-            scope: SettingsProfileScope.make({}),
-            enabled: false,
-          },
-        }),
-      );
-      const contributions = yield* plugins.contributions(workspaceId);
-
-      assert.deepStrictEqual(
-        contributions.map((contribution) => contribution.kind),
-        ["mcp-server", "rules"],
-      );
     }).pipe(Effect.provide(fixtureLayer(unavailableConnectionStoreLayer))),
   );
 

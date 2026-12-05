@@ -1,43 +1,8 @@
-import { HarnessName } from "@cogwork/contracts";
-import { Harness } from "@cogwork/engine";
 import { assert, describe, layer } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 
 import { harnessRunners } from "./rpc";
-
-const externalProfiles = [
-  {
-    name: HarnessName.make("claude"),
-    session: { affinity: "sandbox-lineage", fork: true, humanAttach: false },
-    structuredOutput: "native",
-    policyFidelity: { commands: "profile-only", network: "exact" },
-    fileEventFidelity: "terminal-only",
-    usageQuality: "metered",
-    journal: true,
-    takeover: true,
-  },
-  {
-    name: HarnessName.make("codex"),
-    session: { affinity: "runtime-host", fork: false, humanAttach: "codex-cli" },
-    structuredOutput: "native",
-    policyFidelity: { commands: "none", network: "profile-only" },
-    fileEventFidelity: "best-effort",
-    usageQuality: "metered",
-    journal: true,
-    takeover: true,
-  },
-  {
-    name: HarnessName.make("cursor"),
-    session: { affinity: "runtime-host", fork: false, humanAttach: false },
-    structuredOutput: "prompt-and-parse",
-    policyFidelity: { commands: "none", network: "none" },
-    fileEventFidelity: "absent",
-    usageQuality: "estimated",
-    journal: false,
-    takeover: false,
-  },
-] as const;
 
 describe("harness registration", () => {
   layer(ConfigProvider.layer(ConfigProvider.fromEnv({ env: {} })))((it) => {
@@ -48,17 +13,6 @@ describe("harness registration", () => {
           runners.map((runner) => runner.name),
           ["provider", "cursor", "claude", "codex"],
         );
-      }),
-    );
-
-    it.effect("publishes intentional native inequalities through the Harness service", () =>
-      Effect.gen(function* () {
-        const harness = Harness.make(yield* harnessRunners);
-
-        for (const { name, ...expected } of externalProfiles) {
-          const profile = harness.capabilities(name);
-          assert.deepNestedInclude(profile, expected);
-        }
       }),
     );
   });

@@ -35,25 +35,21 @@ describe("checkState", () => {
     );
   });
 
-  it("uses the latest run per name so a re-run success clears an earlier failure", () => {
-    assert.strictEqual(
-      checkState([
-        run({ name: "ci", conclusion: "failure", startedAtMillis: 1 }),
-        run({ name: "ci", conclusion: "success", startedAtMillis: 2 }),
-      ]),
-      "passing",
-    );
-  });
-
-  it("reports failing when the latest run for a name failed", () => {
-    assert.strictEqual(
-      checkState([
-        run({ name: "ci", conclusion: "success", startedAtMillis: 1 }),
-        run({ name: "ci", conclusion: "failure", startedAtMillis: 2 }),
-      ]),
-      "failing",
-    );
-  });
+  it.each([
+    { earlier: "failure", latest: "success", state: "passing" },
+    { earlier: "success", latest: "failure", state: "failing" },
+  ] as const)(
+    "reports $state when the latest run for a name ends in $latest after $earlier",
+    ({ earlier, latest, state }) => {
+      assert.strictEqual(
+        checkState([
+          run({ name: "ci", conclusion: earlier, startedAtMillis: 1 }),
+          run({ name: "ci", conclusion: latest, startedAtMillis: 2 }),
+        ]),
+        state,
+      );
+    },
+  );
 
   it("keeps a failing check completion when the daemon clock is behind", () => {
     assert.strictEqual(

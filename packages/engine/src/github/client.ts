@@ -15,7 +15,7 @@ import type { PullRequestStack } from "../source-control";
 import { actionsJobLogExcerpt } from "./actions-job-log";
 import * as IssueClient from "./client-issues";
 import * as PullClient from "./client-pulls";
-import { decodeAuthenticatedUser } from "./client-responses";
+import { decodeAuthenticatedUser, decodeCollaboratorPermission } from "./client-responses";
 import * as StackClient from "./client-stacks";
 import { make as makeTransport, repoPath, toUnavailable, withTransientRetry } from "./client-transport";
 
@@ -141,27 +141,72 @@ export interface RawReview {
 
 const standingStates = new Set(["APPROVED", "CHANGES_REQUESTED", "DISMISSED"]);
 
-const reviewDecisionOf = (
-  states: ReadonlyArray<{ readonly login: string; readonly state: string }>,
-): ReviewDecision => {
-  const latest = states.reduce(
-    (acc, review) => (standingStates.has(review.state) ? acc.set(review.login, review.state) : acc),
-    new Map<string, string>(),
-  );
-  const decisions = [...latest.values()];
+const reviewDecisionOf = (reviews: ReadonlyArray<RawReview>): ReviewDecision => {
+  const decisions = [...new Map(reviews.map((review) => [review.authorLogin, review.state])).values()];
   if (decisions.includes("CHANGES_REQUESTED")) return "changes-requested";
   if (decisions.includes("APPROVED")) return "approved";
   return "none";
 };
 
-export const writeAccess = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
+interface GitHubAuthor {
+  readonly authorLogin: string;
+  readonly authorAssociation: string;
+}
 
-export const writeAccessReviewDecision = (reviews: ReadonlyArray<RawReview>) =>
-  reviewDecisionOf(
-    reviews.flatMap((review) =>
-      writeAccess.has(review.authorAssociation) ? [{ login: review.authorLogin, state: review.state }] : [],
-    ),
-  );
+// GitHub gives no other association to an account that can push, so only these need the permission read.
+const writeAccessAssociations = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
+
+// GitHub reports `maintain` as `write`, and `triage` as `read`.
+const writePermissions = new Set(["admin", "write"]);
+
+const settledTrust: ReadonlyArray<{
+  readonly holds: (author: GitHubAuthor, actorLogin: string) => boolean;
+  readonly trusted: Effect.Effect<boolean>;
+}> = [
+  { holds: ({ authorLogin }, actorLogin) => authorLogin === actorLogin, trusted: Effect.succeed(true) },
+  {
+    holds: ({ authorAssociation }) => !writeAccessAssociations.has(authorAssociation),
+    trusted: Effect.succeed(false),
+  },
+];
+
+export const trustedAuthor =
+  (client: Pick<GitHubClientService, "collaboratorPermission">, repo: GitHubRepoRef, actorLogin: string) =>
+  (author: GitHubAuthor) =>
+    settledTrust.find(({ holds }) => holds(author, actorLogin))?.trusted ??
+    client
+      .collaboratorPermission(repo, author.authorLogin)
+      .pipe(Effect.map((permission) => writePermissions.has(permission)));
+
+export type AuthorTrust = ReturnType<typeof trustedAuthor>;
+
+export const writeAccessReviewDecision = (trust: AuthorTrust, reviews: ReadonlyArray<RawReview>) =>
+  Effect.filter(
+    reviews.filter(({ state }) => standingStates.has(state)),
+    trust,
+  ).pipe(Effect.map(reviewDecisionOf));
+
+class CollaboratorKey extends Data.Class<{
+  readonly owner: string;
+  readonly name: string;
+  readonly tokenEnv: string;
+  readonly connectionId?: ConnectionId;
+  readonly login: string;
+}> {}
+
+const collaboratorKeyOf = (repo: GitHubRepoRef, login: string) =>
+  new CollaboratorKey({
+    owner: repo.owner,
+    name: repo.name,
+    tokenEnv: repo.tokenEnv,
+    connectionId: repo.connectionId,
+    login,
+  });
+
+const collaboratorPermissionCapacity = 500;
+
+const collaboratorPermissionTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
+  Exit.isSuccess(exit) ? Duration.minutes(5) : Duration.zero;
 
 class ActionsJobKey extends Data.Class<{
   readonly owner: string;
@@ -202,6 +247,19 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     );
     return actionsJobLogExcerpt(log);
   });
+  const readCollaboratorPermission = Effect.fn("github.readCollaboratorPermission")(function* (
+    key: CollaboratorKey,
+  ) {
+    const json = yield* withTransientRetry(
+      send(
+        key,
+        HttpClientRequest.get(repoPath(key, `/collaborators/${encodeURIComponent(key.login)}/permission`)),
+        (response) => response.json,
+      ),
+    );
+    const { permission } = yield* Effect.mapError(decodeCollaboratorPermission(json), toUnavailable);
+    return permission;
+  });
   const issues = IssueClient.make(transport);
   const pulls = PullClient.make(transport);
   const stacks = StackClient.make(transport);
@@ -209,10 +267,16 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     capacity: actionsJobLogCapacity,
     timeToLive: actionsJobLogTimeToLive,
   });
+  const collaboratorPermissions = yield* Cache.makeWith(readCollaboratorPermission, {
+    capacity: collaboratorPermissionCapacity,
+    timeToLive: collaboratorPermissionTimeToLive,
+  });
 
   return {
     getActionsJobLogExcerpt: (repo: GitHubRepoRef, jobId: number) =>
       Cache.get(actionsJobLogExcerpts, actionsJobKeyOf(repo, jobId)),
+    collaboratorPermission: (repo: GitHubRepoRef, login: string) =>
+      Cache.get(collaboratorPermissions, collaboratorKeyOf(repo, login)),
     authenticatedLogin: Effect.fn("github.authenticatedLogin")(function* (repo: GitHubRepoRef) {
       const json = yield* withTransientRetry(
         send(repo, HttpClientRequest.get("https://api.github.com/user"), (response) => response.json),

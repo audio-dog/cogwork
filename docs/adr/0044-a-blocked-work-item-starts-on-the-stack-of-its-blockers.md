@@ -9,7 +9,7 @@
 
 ## Context
 
-The *Issue is not blocked* filter holds a Work item until each of its blockers closes. A blocker
+The _Issue is not blocked_ filter holds a Work item until each of its blockers closes. A blocker
 closes when its pull request merges, so a chain of blocked items moves at the speed of review.
 
 **The cost is chain depth, not slow review.** Measured on one Workspace (Linear, squash merges only,
@@ -18,11 +18,11 @@ percentile is 117 hours. One project there has 28 Work items, 80 blocking relati
 chain of 10. A simulation of that graph with the measured latency, and reviews in parallel, gives
 these medians:
 
-| Start rule | All code written | Last merge |
-| --- | --- | --- |
-| Blocker merged (before this decision) | 26 days | 27 days |
-| A join waits for all blockers but one to merge | 11 days | 15 days |
-| One stack (this decision) | less than 1 day | 12 days |
+| Start rule                                     | All code written | Last merge |
+| ---------------------------------------------- | ---------------- | ---------- |
+| Blocker merged (before this decision)          | 26 days          | 27 days    |
+| A join waits for all blockers but one to merge | 11 days          | 15 days    |
+| One stack (this decision)                      | less than 1 day  | 12 days    |
 
 When reviewers take one pull request at a time, the last merge date is the same for each rule.
 
@@ -61,13 +61,19 @@ notes are not in the repository, so this section holds each finding that the dec
 
 ## Decision
 
-**A second Trigger filter starts a blocked Work item early.** *Blockers have open pull requests* is
-a catalog entry beside *Issue is not blocked*, for each issue tracker. A Workflow author selects
-one of the two on a Trigger. No Workspace setting turns it on, and the first filter does not
-change. The Engine finds a blocker's pull request by its link key. Each open pull request counts,
-including a draft and a pull request that a person opened. A pull request from a fork does not
-count: it cannot be in a stack. When the Engine cannot read the blockers or the open pull requests,
-the item waits, with the reason.
+**A second Trigger filter starts a blocked Work item early.** _Blockers have open pull requests_ is
+a catalog entry beside _Issue is not blocked_, for each issue tracker. A Workflow author selects one
+of the two on a Trigger. No Workspace setting turns it on, and the first filter does not change. The
+Engine finds a blocker's pull request by its link key. Each open pull request counts, including a
+draft. The pull request must come from the connected account or from an author with write access to
+the repository, the same rule as the pull request Trigger source. Write access is the `admin` or
+`write` permission that GitHub's collaborator permission read gives. The author association is not
+enough: `MEMBER` includes an organization member who cannot push, and `COLLABORATOR` includes a
+collaborator with read or triage access. A person without write access can open a pull request from
+a same-repository branch, so that pull request does not count. When the Engine cannot read the
+permission, the item waits, with the reason. A pull request from a fork does not count: it cannot be
+in a stack. When the Engine cannot read the blockers or the open pull requests, the item waits, with
+the reason.
 
 **The Work item is stacked on the top of the stack that holds its blockers.** A **stack** is
 GitHub's object: one line of pull requests, each with the branch of the one below as its base. An
@@ -108,7 +114,7 @@ does the push: the tool is Engine code.
 
 A new action entry brings the tool to an Operation. It performs no write. A Workflow that does not
 name the entry does not change. No approval can come before a tool call, so a Workflow that needs
-an approval before a pull request opens keeps the *Open a pull request* output action. An Operation
+an approval before a pull request opens keeps the _Open a pull request_ output action. An Operation
 with the entry on a Harness that gives no Tools is a Run Plan rejection, not a failed attempt.
 
 **When the tool fails, the agent can correct GitHub inside a limit.** With `gh`, on its own pull
@@ -131,7 +137,7 @@ The follow-up template replaces the baseline follow-up in a Workspace: both have
 request conditions, so a Workspace turns on one of the two.
 
 **The follow-up Workflow updates a pull request that GitHub did not.** A new condition on the pull
-request Trigger source, *Pull request is behind a merged pull request*, holds while the pull
+request Trigger source, _Pull request is behind a merged pull request_, holds while the pull
 request that an item was stacked on is merged and the item's branch does not hold the base that the
 merge made. The source tests this with a compare read, because GitHub reports the mergeable state
 `behind` only when a branch rule requires it. The follow-up agent merges the base into the branch,
@@ -149,24 +155,24 @@ and the Engine closes no pull request (**Decline, don't unwind**).
 
 Each row is a level that the Engine reads, not an event that it receives.
 
-| Change to the pull request below | Item not yet claimed | Item with a branch or a pull request |
-| --- | --- | --- |
-| It gets new commits | Nothing. The Run starts from the head at the Claim. | Nothing. The item gets them when that pull request merges. |
-| It closes unmerged | The filter fails. The item waits, with the reason. | The item parks, with a Park notice. |
-| Its branch is deleted after that | The same. | GitHub closes the item's pull request. The park stays. |
-| It merges, by any merge method | The blocker is closed. The filter is decided again. | GitHub changes the base and, in most cases, rewrites the branch. The Engine syncs the worktree before the next Run (engine ADR 0002). If GitHub did not rewrite it, the new condition holds. |
-| A blocking relation is added or removed | The filter is decided again. | Nothing. The record stands. |
+| Change to the pull request below        | Item not yet claimed                                | Item with a branch or a pull request                                                                                                                                                         |
+| --------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| It gets new commits                     | Nothing. The Run starts from the head at the Claim. | Nothing. The item gets them when that pull request merges.                                                                                                                                   |
+| It closes unmerged                      | The filter fails. The item waits, with the reason.  | The item parks, with a Park notice.                                                                                                                                                          |
+| Its branch is deleted after that        | The same.                                           | GitHub closes the item's pull request. The park stays.                                                                                                                                       |
+| It merges, by any merge method          | The blocker is closed. The filter is decided again. | GitHub changes the base and, in most cases, rewrites the branch. The Engine syncs the worktree before the next Run (engine ADR 0002). If GitHub did not rewrite it, the new condition holds. |
+| A blocking relation is added or removed | The filter is decided again.                        | Nothing. The record stands.                                                                                                                                                                  |
 
 ### Where each Workspace fact comes from
 
-| Fact | Source |
-| --- | --- |
-| Base branch, and whether linear history is required | Workspace config, as engine ADR 0003 decided |
-| Open blockers of an item | Issue tracker adapter |
-| A blocker's open pull request: head, base, draft, stack | Source control provider, by link key |
-| The pull request below merged | Source control provider |
-| Merge method | Not read. Each rule tests the result, so it is correct for each method. |
-| Head branches are deleted on merge | Not read. |
+| Fact                                                    | Source                                                                  |
+| ------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Base branch, and whether linear history is required     | Workspace config, as engine ADR 0003 decided                            |
+| Open blockers of an item                                | Issue tracker adapter                                                   |
+| A blocker's open pull request: head, base, draft, stack | Source control provider, by link key                                    |
+| The pull request below merged                           | Source control provider                                                 |
+| Merge method                                            | Not read. Each rule tests the result, so it is correct for each method. |
+| Head branches are deleted on merge                      | Not read.                                                               |
 
 ## Considered Options
 
@@ -224,6 +230,8 @@ Each row is a level that the Engine reads, not an event that it receives.
 - The Engine can create a stack that holds a person's pull request. To unstack reverses it.
 - A blocker whose branch does not match its link key has no pull request that the Engine can find.
   Its dependents wait, as before.
+- A blocker whose only open pull request is from an untrusted author has no pull request that the
+  Engine can find. Its dependents wait.
 - The tool is proved on Claude Code first. Cursor has no test that passes an Engine tool.
 - The strength of each borrow: a child cut from the head of the pull request below is a
   **convergence** (Graphite, Git Town, GitHub stacks, `spr`, Gerrit). One tool that makes the remote

@@ -16,7 +16,7 @@ import {
 } from "./worktree-fixtures";
 
 describe("Worktree.ensure", () => {
-  it.effect("fast-forwards an existing worktree instead of recreating it", () =>
+  it.effect("fast-forwards an existing worktree and re-runs setup instead of recreating it", () =>
     Effect.gen(function* () {
       const recorder = yield* makeRecorder();
       const git = fakeGit(recorder, {
@@ -24,13 +24,15 @@ describe("Worktree.ensure", () => {
         remoteBranches: ["13-worktree-lifecycle"],
       });
       const manager = yield* Effect.provide(Worktree.make, provide(git, fakeFs(recorder, {})));
-      const result = yield* manager.ensure(workspaceWith(), item);
+      const result = yield* manager.ensure(workspaceWith({ setup: ["pnpm install"] }), item);
       assert.strictEqual(result.created, false);
       const fastForwarded = yield* Ref.get(recorder.fastForwarded);
       assert.deepStrictEqual(fastForwarded, [worktreePath()]);
       const added = yield* Ref.get(recorder.added);
       assert.strictEqual(added.length, 0);
       assert.deepStrictEqual(yield* Ref.get(recorder.removedPaths), []);
+      const commands = yield* Ref.get(recorder.commands);
+      assert.deepStrictEqual(commands, [{ cwd: worktreePath(), command: "pnpm install" }]);
     }),
   );
 
@@ -163,21 +165,6 @@ describe("Worktree.ensure", () => {
       assert.deepStrictEqual(yield* Ref.get(recorder.commands), [
         { cwd: worktreePath(), command: "pnpm install" },
       ]);
-    }),
-  );
-
-  it.effect("re-runs setup when reusing an existing worktree", () =>
-    Effect.gen(function* () {
-      const recorder = yield* makeRecorder();
-      const git = fakeGit(recorder, {
-        worktrees: [{ path: worktreePath(), branch: "13-worktree-lifecycle" }],
-        remoteBranches: ["13-worktree-lifecycle"],
-      });
-      const manager = yield* Effect.provide(Worktree.make, provide(git, fakeFs(recorder, {})));
-      const result = yield* manager.ensure(workspaceWith({ setup: ["pnpm install"] }), item);
-      assert.strictEqual(result.created, false);
-      const commands = yield* Ref.get(recorder.commands);
-      assert.deepStrictEqual(commands, [{ cwd: worktreePath(), command: "pnpm install" }]);
     }),
   );
 

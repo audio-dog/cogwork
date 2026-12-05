@@ -24,10 +24,10 @@ targets the Workspace base branch. The tool knows the correct base and names it 
 On a failure the tool returns `status: "failed"`, the `step` that failed, and the `reason`. Two
 failures are stack failures:
 
-| Failure | `step` | `reason` |
-| --- | --- | --- |
-| Wrong base | `base` | `the open pull request #<n> has base <found>, but the expected base is <expected>` |
-| Refused stack entry | `stack` | `GitHub refused the stack write (<status>): <cause>` |
+| Failure             | `step`  | `reason`                                                                           |
+| ------------------- | ------- | ---------------------------------------------------------------------------------- |
+| Wrong base          | `base`  | `the open pull request #<n> has base <found>, but the expected base is <expected>` |
+| Refused stack entry | `stack` | `GitHub refused the stack write (<status>): <cause>`                               |
 
 A different `base` or `stack` reason is not a failure that you can correct. For example, the pull
 request below has a different head branch, it closed without a merge, it is not the top of its stack,
@@ -38,10 +38,10 @@ or your pull request is already in a different stack. Report it.
 Before a write, read the state with `gh pr view` and `gh api` (a `GET` call). Make a write only on
 your pull request, and only when the read shows that it corrects the failure:
 
-| Write | Command | Use it when |
-| --- | --- | --- |
-| Change the base | `gh pr edit <n> --base '<expected>'` | The tool reports a wrong base. |
-| Open it again | `gh pr reopen <n>` | Your pull request is closed without a merge. |
+| Write                        | Command                                                                           | Use it when                                                                                                                               |
+| ---------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Change the base              | `gh pr edit <n> --base '<expected>'`                                              | The tool reports a wrong base.                                                                                                            |
+| Open it again                | `gh pr reopen <n>`                                                                | Your pull request is closed without a merge.                                                                                              |
 | Add it to the top of a stack | `gh api -X POST repos/<owner>/<repo>/stacks/<stack>/add -F 'pull_requests[]=<n>'` | The tool reports a refused stack entry, your pull request has the correct base, and the pull request below is the top of stack `<stack>`. |
 
 A refused stack entry with status `409` means that a different request is changing the stack. Make

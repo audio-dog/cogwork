@@ -218,10 +218,13 @@ describe("replay fixture", () => {
 });
 
 describe("replay scoring", () => {
-  it.effect("rejects reports with more than one thousand measured runs", () =>
+  it.effect.each([
+    { name: "more than one thousand", runs: 1_001 },
+    { name: "fewer than ten", runs: 9 },
+  ])("rejects reports with $name measured runs", ({ runs }) =>
     Effect.gen(function* () {
       const encoded = yield* Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown))(
-        rawReport(Array.from({ length: 1_001 }, () => 100)),
+        rawReport(Array.from({ length: runs }, () => 100)),
       );
       const error = yield* Effect.flip(decodeReplayReport(encoded));
 
@@ -260,17 +263,6 @@ describe("replay scoring", () => {
     }),
   );
 
-  it.effect("rejects reports with fewer than ten measured runs", () =>
-    Effect.gen(function* () {
-      const encoded = yield* Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown))(
-        rawReport(Array.from({ length: 9 }, () => 100)),
-      );
-      const error = yield* Effect.flip(decodeReplayReport(encoded));
-
-      assert.match(error.message, /between 10 and 1000/);
-    }),
-  );
-
   it.effect("rejects reports from different replay conditions", () =>
     Effect.gen(function* () {
       const base = report(Array.from({ length: 10 }, () => 100));
@@ -281,25 +273,29 @@ describe("replay scoring", () => {
     }),
   );
 
-  it.effect("keeps changes inside the runtimeperf bands inconclusive", () =>
+  it.effect.each([
+    {
+      name: "keeps changes inside the runtimeperf bands inconclusive",
+      faster: 98,
+      slower: 105,
+      improvementStatus: "inconclusive",
+      regressionStatus: "inconclusive",
+    },
+    {
+      name: "classifies changes outside the runtimeperf bands",
+      faster: 80,
+      slower: 120,
+      improvementStatus: "improvement",
+      regressionStatus: "regression",
+    },
+  ])("$name", ({ faster, slower, improvementStatus, regressionStatus }) =>
     Effect.gen(function* () {
       const base = report(Array.from({ length: 10 }, () => 100));
-      const improvement = yield* compareReplayReports(base, report(Array.from({ length: 10 }, () => 98)));
-      const regression = yield* compareReplayReports(base, report(Array.from({ length: 10 }, () => 105)));
+      const improvement = yield* compareReplayReports(base, report(Array.from({ length: 10 }, () => faster)));
+      const regression = yield* compareReplayReports(base, report(Array.from({ length: 10 }, () => slower)));
 
-      assert.strictEqual(improvement.timings.status, "inconclusive");
-      assert.strictEqual(regression.timings.status, "inconclusive");
-    }),
-  );
-
-  it.effect("classifies changes outside the runtimeperf bands", () =>
-    Effect.gen(function* () {
-      const base = report(Array.from({ length: 10 }, () => 100));
-      const improvement = yield* compareReplayReports(base, report(Array.from({ length: 10 }, () => 80)));
-      const regression = yield* compareReplayReports(base, report(Array.from({ length: 10 }, () => 120)));
-
-      assert.strictEqual(improvement.timings.status, "improvement");
-      assert.strictEqual(regression.timings.status, "regression");
+      assert.strictEqual(improvement.timings.status, improvementStatus);
+      assert.strictEqual(regression.timings.status, regressionStatus);
     }),
   );
 

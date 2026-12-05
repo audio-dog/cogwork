@@ -13,10 +13,10 @@
 The mission-control v1 spec ([#160](https://github.com/taylorfsteele/cogwork/issues/160),
 under wayfinder map [#159](https://github.com/taylorfsteele/cogwork/issues/159)) had to
 settle how much the human sits in the loop. One candidate surface was "triage approve/veto" — a
-queue where triage *proposes* a classification and waits for the maintainer to approve before the
+queue where triage _proposes_ a classification and waits for the maintainer to approve before the
 work proceeds.
 
-That would have *introduced* a gate that does not exist today. Triage is already autonomous: the
+That would have _introduced_ a gate that does not exist today. Triage is already autonomous: the
 triage agent decides a role (`ready-for-agent` / `needs-info` / `ready-for-human` / `wontfix`),
 applies it itself, and the pipeline runs end-to-end to an open pull request with no human in the
 loop. The only hard human gate is PR review + merge, which lives on GitHub and which the follow-up
@@ -24,7 +24,7 @@ agent is explicitly forbidden to touch.
 
 The tension is real and identity-defining. A gated model is safer per-item but turns the daily
 driver into a babysitting queue and contradicts the whole "it runs itself" pitch. An ungated model
-is only as good as the agent's judgment about when *not* to proceed.
+is only as good as the agent's judgment about when _not_ to proceed.
 
 ## Decision
 
@@ -37,7 +37,7 @@ The pipeline is **autonomous-with-override**. No blocking approval gate is intro
   conflicts with how the code works, or the task is too big for one session. Self-halt is not a new
   mechanism; it is triage emitting a needs-human role instead of `ready-for-agent`.
 - Human involvement is **override, not approval**: reclassify an item, answer a self-halt, cancel a
-  run — plus the PR gate. A surface's default posture is to *inform and offer override*, never to
+  run — plus the PR gate. A surface's default posture is to _inform and offer override_, never to
   block the agent behind a human's click.
 - Mission control's job is to make the self-halt **legible and actionable** (show the agent's
   question inline, let you answer or override in place) — not to gate the agent.
@@ -53,5 +53,5 @@ The pipeline is **autonomous-with-override**. No blocking approval gate is intro
   later without contradicting it; it is explicitly not built now.
 - Swapping to a gated-by-default model later would reshape the whole mission-control surface, so
   this is recorded rather than left implicit. As the audience trends toward casual non-coders, a
-  lightweight confirmation step may re-enter for *them* — this decision is about the maintainer-
+  lightweight confirmation step may re-enter for _them_ — this decision is about the maintainer-
   dogfooding phase and the product's default posture.
