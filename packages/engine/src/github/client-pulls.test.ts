@@ -37,7 +37,7 @@ const deletesOnlyTheExactBranch = ({
 };
 
 const readsContainment = ({ status, contains }: { readonly status: string; readonly contains: boolean }) => {
-  const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse({ status, files: [] })));
+  const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse({ status })));
   return Effect.gen(function* () {
     const client = yield* GitHubClient;
 

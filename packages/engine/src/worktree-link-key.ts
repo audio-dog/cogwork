@@ -1,6 +1,6 @@
-import type { TrackerItem } from "@cogwork/contracts";
 import * as Predicate from "effect/Predicate";
 
+import type { StackedOnRecord } from "./source-control";
 import { branchBelongsToTicketSlug, ticketSlug } from "./worktree-naming";
 
 interface LinkKeyPull {
@@ -18,7 +18,5 @@ export const pullClosesWorkItem = (id: string, pull: LinkKeyPull) => {
 export const pullMatchesLinkKey = (id: string, pull: LinkKeyPull) =>
   pullClosesWorkItem(id, pull) || branchBelongsToTicketSlug(pull.headRef, ticketSlug(id));
 
-export const recordForPull = <Record extends { readonly item: TrackerItem }>(
-  records: ReadonlyArray<Record>,
-  pull: LinkKeyPull,
-) => records.find(({ item }) => Predicate.isTagged(item, "Issue") && pullMatchesLinkKey(item.id, pull));
+export const recordForPull = (records: ReadonlyArray<StackedOnRecord>, pull: LinkKeyPull) =>
+  records.find(({ item }) => Predicate.isTagged(item, "Issue") && pullMatchesLinkKey(item.id, pull));

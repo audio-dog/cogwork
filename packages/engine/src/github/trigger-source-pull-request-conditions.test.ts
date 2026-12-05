@@ -20,6 +20,7 @@ import {
   subscription,
   trustedPull,
   noStackedOn,
+  pullClientLayer,
   workspaceId,
 } from "./trigger-source-fixtures";
 
@@ -236,19 +237,12 @@ describe("GitHub pull request Condition state", () => {
     belowRead: Effect.Effect<PullRequestState>,
     containedCommits: ReadonlyArray<string>,
   ) =>
-    Layer.mock(GitHubClient, {
-      authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
-      collaboratorPermission,
+    pullClientLayer({
       listPulls: () => Effect.succeed(pulls()),
-      listCheckRuns: () => Effect.succeed([]),
-      getPull: (_target, number) => Effect.succeed(pullDetail(number, "clean")),
       getPullState: (_target, number) =>
         number === 6 ? belowRead : Effect.die(`read of pull request #${number}`),
       containsCommit: (_target, headSha, commit) =>
         Effect.succeed(containedCommits.includes(`${commit}...${headSha}`)),
-      listTriggerComments: () => Effect.succeed([]),
-      listReviewComments: () => Effect.succeed([]),
-      listReviews: () => Effect.succeed([]),
     });
 
   it.effect.each([

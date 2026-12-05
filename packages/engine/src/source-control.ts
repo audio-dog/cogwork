@@ -105,12 +105,14 @@ export interface WorkflowPullRequestInput extends OpenPullRequestInput {
   readonly origin: WorkflowActionOrigin;
 }
 
+export interface StackedOnRecord {
+  readonly item: TrackerItem;
+  readonly stackedOn: StackedOn;
+}
+
 export type StackedOnRead = (
   workspace: WorkspaceId,
-) => Effect.Effect<
-  ReadonlyArray<{ readonly item: TrackerItem; readonly stackedOn: StackedOn }>,
-  IssueTrackerError
->;
+) => Effect.Effect<ReadonlyArray<StackedOnRecord>, IssueTrackerError>;
 
 export interface SourceControlProviderService {
   readonly triggerSourcesOf?: (stackedOnIn: StackedOnRead) => ReadonlyArray<TriggerSource>;

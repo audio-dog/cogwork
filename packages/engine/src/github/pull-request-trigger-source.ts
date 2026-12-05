@@ -35,7 +35,7 @@ import {
   workspaceOptionReader,
   workspaceSubscriptions,
 } from "../provider-trigger-source";
-import type { StackedOnRead } from "../source-control";
+import type { StackedOnRead, StackedOnRecord } from "../source-control";
 import {
   ConditionState,
   healthMessageOf,
@@ -59,6 +59,7 @@ import { feedbackOf, readPullRequestProse } from "./pull-request-prose";
 import {
   baseDivergenceOf,
   botAllowlistFrom,
+  headAndBaseRevision,
   type GitHubTargetConfig,
   sourceControlTargetFor,
 } from "./source-control-target";
@@ -136,7 +137,7 @@ const conflictStartOf = (seen: SeenConflicts, item: WorkItemKey, firstSeenAtMill
 
 const conflictObservation =
   (item: WorkItemKey, pull: RawPull, mergeableState: string | null, now: number) => (seen: SeenConflicts) => {
-    const revision = `conflict:${pull.headSha}:${pull.baseSha ?? "unknown"}`;
+    const revision = headAndBaseRevision("conflict", pull);
     const known = seen.get(item) ?? null;
     const recomputing = mergeableState === null || mergeableState === "unknown";
     if (recomputing) return [known?.revision === revision ? known : null, seen] as const;
@@ -156,7 +157,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   now: number,
   seenConflicts: Ref.Ref<SeenConflicts>,
   trust: AuthorTrust,
-  stackedOn: Effect.Success<ReturnType<StackedOnRead>>,
+  stackedOn: ReadonlyArray<StackedOnRecord>,
 ) {
   if (!(yield* trust(pull))) return [];
   const [checks, detail, issueComments, reviewComments, reviews] = yield* Effect.all(
