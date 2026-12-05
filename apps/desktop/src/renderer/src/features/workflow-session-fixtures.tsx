@@ -164,8 +164,8 @@ export const filterCatalog = WorkflowCatalog.make({
 
 export const machine = MachineReadiness.make({
   workspaces: [
-    { id: WorkspaceId.make("first"), binds: [] },
-    { id: WorkspaceId.make("second"), binds: [] },
+    { id: WorkspaceId.make("first"), binds: [], worktreeSetupDeclared: true },
+    { id: WorkspaceId.make("second"), binds: [], worktreeSetupDeclared: true },
   ],
   connections: [],
   harnesses: [{ name: codex, available: true }],

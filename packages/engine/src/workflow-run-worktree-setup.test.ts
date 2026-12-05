@@ -21,7 +21,7 @@ const workspaceWith = (worktrees: WorktreeConfig | undefined): RegisteredWorkspa
 
 const undeclared = workspaceWith(undefined);
 const undeclaredReason =
-  'The Workspace repo does not declare its Worktree setup. A person must declare setup commands or linked paths in its worktree settings, or declare "setup": "not-needed" with the CLI\'s Workspace update';
+  "The Workspace repo does not declare its Worktree setup. A person must declare setup commands, linked paths, or No setup needed in its Worktree settings";
 
 const workspaceAdmission: TriggerAdmission = {
   ...admission,

@@ -174,22 +174,22 @@ const inputDoubles = Layer.unwrap(
   ),
 );
 
-const readinessDoubles = (settings: ReadonlyArray<ContributionSettingRow>) =>
+const readinessDoubles = (settings: ReadonlyArray<ContributionSettingRow>, registered: RegisteredWorkspace) =>
   Layer.mergeAll(
     Layer.mock(ControlStore, {
       health: "available",
       seed: pictureWith(settings),
       picture: Effect.succeed(pictureWith(settings)),
     }),
-    Layer.succeed(WorkspaceRegistry, readOnlyRegistry({ workspaces: [workspace], failures: [] })),
+    Layer.succeed(WorkspaceRegistry, readOnlyRegistry({ workspaces: [registered], failures: [] })),
     Layer.mock(HarnessReadinessCache, {
       readiness: () => Effect.succeed(HarnessReadiness.make({ harnesses: [], checkedAtMillis: 0 })),
     }),
     inputDoubles,
   ).pipe(Layer.provideMerge(ReadinessInputs.layer));
 
-const readinessLayer = (settings: ReadonlyArray<ContributionSettingRow>) =>
-  machineReadinessLayer.pipe(Layer.provideMerge(readinessDoubles(settings)));
+const readinessLayer = (settings: ReadonlyArray<ContributionSettingRow>, registered = workspace) =>
+  machineReadinessLayer.pipe(Layer.provideMerge(readinessDoubles(settings, registered)));
 
 const readyNeedsWith = (settings: ReadonlyArray<ContributionSettingRow>) =>
   MachineReadinessSource.pipe(
@@ -218,6 +218,27 @@ describe("MachineReadinessSource", () => {
 
       assert.strictEqual(readyNeeds.includes(NeedIdentity.make("local:repo/mcp/browser")), ready);
     }),
+  );
+
+  it.effect.each([
+    { case: "undeclared", worktrees: undefined, declared: false },
+    { case: "declared as not needed", worktrees: { setup: "not-needed" as const }, declared: true },
+  ])("reports a Workspace's Worktree setup as $case", ({ worktrees, declared }) =>
+    Effect.gen(function* () {
+      const { workspaces } = yield* (yield* MachineReadinessSource).current;
+
+      assert.deepStrictEqual(
+        workspaces.map(({ worktreeSetupDeclared }) => worktreeSetupDeclared),
+        [declared],
+      );
+    }).pipe(
+      Effect.provide(
+        readinessLayer([], {
+          ...workspace,
+          config: WorkspaceConfig.make({ ...workspace.config, worktrees }),
+        }),
+      ),
+    ),
   );
 
   it.effect("reads Plugin contributions again when a Connection's readiness changes", () =>

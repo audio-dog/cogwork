@@ -125,8 +125,8 @@ const lines = (value: string) => {
     .filter(Boolean);
   return values.length > 0 ? values : undefined;
 };
-const notNeededSetup = (draft: WorkspaceRecordDraft) =>
-  draft.worktreeSetupNotNeeded ? ("not-needed" as const) : undefined;
+const worktreeSetupOf = (draft: WorkspaceRecordDraft) =>
+  draft.worktreeSetupNotNeeded ? ("not-needed" as const) : lines(draft.worktreeSetup);
 const positiveNumber = (value: string) => {
   if (!value.trim()) return undefined;
   const number = Number(value);
@@ -165,7 +165,7 @@ const workspaceUpdateInput = (draft: WorkspaceRecordDraft, mcpSkills: ReadonlyAr
     remote: optional(draft.worktreeRemote),
     baseBranch: optional(draft.worktreeBaseBranch),
     linkPaths: lines(draft.worktreeLinkPaths),
-    setup: lines(draft.worktreeSetup) ?? notNeededSetup(draft),
+    setup: worktreeSetupOf(draft),
     reapAfterMillis: positiveNumber(draft.worktreeReapAfterMillis),
   };
   const hasWorktrees = Object.values(worktrees).some((value) => value !== undefined);
