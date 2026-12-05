@@ -135,8 +135,18 @@ const decisionCases: ReadonlyArray<{
     verdicts: [Verdict.NotMatching({ admission })],
   },
   {
+    name: "ready on the pull request of the latest stack selection of the item",
+    facts: { ...facts, stackSelection: stackedOnAdmission(12, "5").event.stackSelection },
+    conditionEntries: [],
+    verdicts: [Verdict.Ready({ admission: stackedOnAdmission(12, "5"), actedOn: false })],
+  },
+  {
     name: "ready on its recorded pull request when a live read stacks it on a different one",
-    facts: { ...facts, stored: [stackedOnAdmission(12, "5")], view: viewOf({}, recorded) },
+    facts: {
+      ...facts,
+      stackSelection: stackedOnAdmission(12, "5").event.stackSelection,
+      view: viewOf({}, recorded),
+    },
     conditionEntries: [],
     verdicts: [Verdict.Ready({ admission: stackedOnAdmission(11, "2"), actedOn: false })],
   },

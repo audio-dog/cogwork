@@ -20,6 +20,7 @@ const blockerOf = new Map([
   [3, 4],
   [5, blockerPullRequest.closes],
 ]);
+const stackedOnBlocker = [...blockerOf.values()].filter((blocker) => blocker === blockerPullRequest.closes);
 
 const issue = (number: number) => ({
   node_id: `I_issue_${number}`,
@@ -228,7 +229,9 @@ const stackedScenario = () => {
       github: github.fetch,
       harnessRunner: publishingRunner(
         Effect.suspend(() =>
-          github.created.length === 2 ? Deferred.succeed(published, undefined) : Effect.void,
+          github.created.length === stackedOnBlocker.length
+            ? Deferred.succeed(published, undefined)
+            : Effect.void,
         ),
       ),
       worktrees,

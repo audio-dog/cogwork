@@ -56,6 +56,7 @@ export interface ItemFacts {
   readonly enabled: ReadonlySet<WorkflowId>;
   readonly view: CoordinationView;
   readonly readAtMillis: number;
+  readonly stackSelection?: StackSelection;
 }
 
 interface DecisionContext {
@@ -139,13 +140,13 @@ const verdictRules: ReadonlyArray<(input: VerdictInput) => Verdict | null> = [
       : Verdict.Waiting({ admission, reason: reasons.join(", "), readAtMillis: facts.readAtMillis }),
 ];
 
-const stackedOnRecordOf = (admission: TriggerAdmission, { stackedOn }: CoordinationView) =>
-  stackedOn === null
+const offeredStackOf = (admission: TriggerAdmission, { view, stackSelection }: ItemFacts) => {
+  const offered =
+    view.stackedOn === null ? stackSelection : StackSelection.cases.StackedOn.make(view.stackedOn);
+  return offered === undefined
     ? admission
-    : {
-        ...admission,
-        event: { ...admission.event, stackSelection: StackSelection.cases.StackedOn.make(stackedOn) },
-      };
+    : { ...admission, event: { ...admission.event, stackSelection: offered } };
+};
 
 const verdictOf =
   (facts: ItemFacts, filterNames: DecisionContext["filterNames"]) => (admission: TriggerAdmission) => {
@@ -161,7 +162,7 @@ const verdictOf =
         .map((rule) => rule(input))
         .find(Predicate.isNotNull) ??
       Verdict.Ready({
-        admission: stackedOnRecordOf(admission, facts.view),
+        admission: offeredStackOf(admission, facts),
         actedOn: facts.view.actedOn(admission.subscription.workflow),
       })
     );
@@ -337,6 +338,7 @@ export const make = <E>(options: {
         enabled: current.enabled,
         view,
         readAtMillis: nowMillis,
+        stackSelection: yield* conditionState.stackOf(item),
       });
       yield* withdraw(decision.withdrawn);
       yield* conditionState.settle(decision.conditions);

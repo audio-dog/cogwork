@@ -327,25 +327,19 @@ layer(NodeServices.layer)((it) => {
       }).pipe(Effect.scoped),
   );
 
-  it.effect("holds the stack selection of a read of one item", () =>
+  it.effect("holds the stack selection of the latest read of an item, and decides the item again", () =>
     Effect.gen(function* () {
-      const held = yield* makeConditionState(() => Effect.void);
-      const passing = passingIssue("#1");
-      const event = {
-        ...passing,
-        stackSelection: StackSelection.cases.StackedOn.make({
-          pullRequest: 10,
-          headBranch: "1",
-          stack: null,
-        }),
-      };
+      const decided = yield* Ref.make<ReadonlyArray<string>>([]);
+      const held = yield* makeConditionState((item) => Ref.update(decided, (current) => [...current, item]));
+      const event = passingIssue("#1");
+      const observed = StackSelection.cases.StackedOn.make({ pullRequest: 10, headBranch: "1", stack: null });
       const live = StackSelection.cases.StackedOn.make({ pullRequest: 11, headBranch: "2", stack: 4 });
-      yield* held.report(keyOf(event.key), [event]);
+      yield* held.report(keyOf(event.key), [event], observed);
       yield* held.refreshRead(keyOf(event.key), { filters: [], stackSelection: live });
 
       assert.deepStrictEqual(
-        (yield* held.heldOf(keyOf(event.key))).map(({ stackSelection }) => stackSelection),
-        [live],
+        { stack: yield* held.stackOf(keyOf(event.key)), decided: yield* Ref.get(decided) },
+        { stack: live, decided: [keyOf(event.key), keyOf(event.key)] },
       );
     }),
   );

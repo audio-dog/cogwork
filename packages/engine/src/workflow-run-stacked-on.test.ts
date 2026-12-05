@@ -31,16 +31,21 @@ describe("WorkflowRun, stacked on a pull request", () => {
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
-  it.effect("returns an item without a Claim when its live read stacks it on a different pull request", () =>
-    Effect.gen(function* () {
-      const { runner, coordination } = yield* testProgram([done], { recheck: liveReadOn(above) });
+  it.effect.each([
+    { offered: "a different pull request", offer: offeredOn(below) },
+    { offered: "no pull request", offer: admission },
+  ])(
+    "returns an item without a Claim when its live read stacks it, and it was offered on $offered",
+    ({ offer }) =>
+      Effect.gen(function* () {
+        const { runner, coordination } = yield* testProgram([done], { recheck: liveReadOn(above) });
 
-      assert.strictEqual(yield* runner.execute(offeredOn(below)), "restacked");
-      assert.strictEqual(yield* Ref.get(coordination.claims), 0);
-    }).pipe(Effect.provide(requirements), Effect.scoped),
+        assert.strictEqual(yield* runner.execute(offer), "restacked");
+        assert.strictEqual(yield* Ref.get(coordination.claims), 0);
+      }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 
-  it.effect("starts a retry on its recorded pull request when the live read gives a different one", () =>
+  it.effect("claims a retry with a stackedOn record instead of sending it back", () =>
     Effect.gen(function* () {
       const { runner, coordination } = yield* testProgram([done], {
         recheck: liveReadOn(above),

@@ -63,9 +63,6 @@ const failedTerminal: AgUiEvent = { type: "RUN_FINISHED", finishReason: "failed"
 
 export type WorkflowRunOutcome = "completed" | "restacked" | "retry" | "skipped" | "waiting";
 
-const offeredPullRequestOf = (selection: StackSelection) =>
-  StackSelection.guards.StackedOn(selection) ? selection.pullRequest : null;
-
 const withWorkContext = (
   admission: TriggerAdmission,
   workContext: TriggerAdmission["event"]["workContext"],
@@ -118,8 +115,8 @@ export const make = Effect.gen(function* () {
     live: StackedOn | undefined,
   ) {
     const offered = admission.event.stackSelection;
-    const isMoved =
-      offered !== undefined && live !== undefined && live.pullRequest !== offeredPullRequestOf(offered);
+    const offeredPullRequest = StackSelection.guards.StackedOn(offered) ? offered.pullRequest : null;
+    const isMoved = live !== undefined && live.pullRequest !== offeredPullRequest;
     if (!isMoved) return false;
     return (yield* coordination.read(admission.event.key)).stackedOn === null;
   });
@@ -181,7 +178,9 @@ export const make = Effect.gen(function* () {
     const current = yield* triggerObservation.recheck(candidate);
     if (Recheck.$is("Ended")(current)) return yield* skipNoLongerMatching(candidate, current.reason);
     if (Recheck.$is("Waiting")(current)) return "waiting" as const;
-    if (yield* restackedSinceOffer(candidate, current.stackedOn)) return "restacked" as const;
+    if (pendingClaim === null && (yield* restackedSinceOffer(candidate, current.stackedOn))) {
+      return "restacked" as const;
+    }
     const admission = withWorkContext(candidate, current.workContext);
 
     const key = operationKeyOf(admission, operation.id);

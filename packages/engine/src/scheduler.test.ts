@@ -384,7 +384,7 @@ describe("Scheduler, items stacked on a pull request", () => {
     ),
   );
 
-  it.effect("offers an item whose live read stacked it on a different pull request again at once", () =>
+  it.effect("offers a restacked item again at once", () =>
     Effect.gen(function* () {
       yield* releaseJobs();
       yield* dispatchOnChange();

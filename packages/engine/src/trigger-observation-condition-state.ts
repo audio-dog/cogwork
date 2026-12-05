@@ -8,6 +8,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
 import { Coordination, type CoordinationView } from "./coordination";
+import type { StackSelection } from "./stack-selection";
 import { lineageActed, type TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import { addressedSubscriptions } from "./trigger-observation-subscriptions";
@@ -65,6 +66,7 @@ export const conditionEventsOf = ({
   _tag,
   conditions,
   filters,
+  stackSelection: _stackSelection,
   ...described
 }: ReportedConditionState): ReadonlyArray<TriggerEvent> => {
   const filterResults = filterResultsOf(filters);
@@ -117,6 +119,7 @@ export const isConditionMatchRow =
 export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
   Effect.gen(function* () {
     const held = yield* Ref.make<HeldConditions>({ items: new Map(), settled: new Map() });
+    const stacks = yield* Ref.make<ReadonlyMap<WorkItemKey, StackSelection>>(new Map());
     const itemGate = Semaphore.makeUnsafe(1);
 
     const holdsRevision = (event: TriggerEvent) =>
@@ -127,10 +130,29 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
           current.settled.get(keyOf(event.key))?.get(conditionIdentity(event)) === event.revision,
       );
 
-    const report = (item: WorkItemKey, events: ReadonlyArray<TriggerEvent>) =>
-      Ref.modify(held, (current) => reportedConditions(current, item, events)).pipe(
-        Effect.flatMap((isChanged) => (isChanged ? changed(item) : Effect.void)),
-      );
+    const holdStack = (item: WorkItemKey, stackSelection: StackSelection | undefined) =>
+      stackSelection === undefined
+        ? Effect.succeed(false)
+        : Ref.modify(stacks, (current) => [
+            !Equal.equals(current.get(item), stackSelection),
+            new Map(current).set(item, stackSelection),
+          ]);
+
+    const changedIfEither = (item: WorkItemKey) => (changes: ReadonlyArray<boolean>) =>
+      changes.some(Boolean) ? changed(item) : Effect.void;
+
+    const report = (
+      item: WorkItemKey,
+      events: ReadonlyArray<TriggerEvent>,
+      stackSelection?: StackSelection,
+    ) =>
+      Effect.all(
+        [
+          Ref.modify(held, (current) => reportedConditions(current, item, events)),
+          holdStack(item, stackSelection),
+        ],
+        { concurrency: 1 },
+      ).pipe(Effect.flatMap(changedIfEither(item)));
 
     const refreshRead = (
       item: WorkItemKey,
@@ -138,10 +160,8 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
     ) => {
       const read = new Set(filters.map(({ filter }) => filter));
       const results = filterResultsOf(filters);
-      const stackFields = stackSelection === undefined ? {} : { stackSelection };
       const refreshedEvent = (event: TriggerEvent) => ({
         ...event,
-        ...stackFields,
         passes: [...(event.passes ?? []).filter((filter) => !read.has(filter)), ...results.passes],
         failureReasons: [
           ...(event.failureReasons ?? []).filter(({ filter }) => !read.has(filter)),
@@ -150,15 +170,20 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
       });
       const refreshed = (current: HeldConditions) =>
         [...(current.items.get(item)?.values() ?? [])].map(refreshedEvent);
-      return Ref.modify(held, (current) => reportedConditions(current, item, refreshed(current))).pipe(
-        Effect.flatMap((isChanged) => (isChanged ? changed(item) : Effect.void)),
-      );
+      return Effect.all(
+        [
+          Ref.modify(held, (current) => reportedConditions(current, item, refreshed(current))),
+          holdStack(item, stackSelection),
+        ],
+        { concurrency: 1 },
+      ).pipe(Effect.flatMap(changedIfEither(item)));
     };
 
     return {
       holdsRevision,
       report,
       refreshRead,
+      stackOf: (item: WorkItemKey) => Effect.map(Ref.get(stacks), (current) => current.get(item)),
       heldOf: (item: WorkItemKey) =>
         Effect.map(Ref.get(held), ({ items }) => [...(items.get(item)?.values() ?? [])]),
       items: Effect.map(Ref.get(held), ({ items }) => [...items.keys()]),
@@ -171,7 +196,7 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
         Ref.update(held, ({ items, settled }) => ({
           items: without(items, item),
           settled: without(settled, item),
-        })),
+        })).pipe(Effect.andThen(Ref.update(stacks, (current) => without(current, item)))),
       settle: (decisions: ReadonlyArray<ConditionDecision>) =>
         Ref.update(held, (current) => decisions.reduce(settleDecision, current)),
     };
