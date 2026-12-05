@@ -1,0 +1,41 @@
+packages/engine/src/coordination-control-store.ts
+  s_c28e1ce8a76257::t_6caf2367e620d8 34
+packages/engine/src/coordination.ts
+  s_21581de5b664d7::t_d49dc53c34abbc 28-29
+packages/engine/src/github/client-pulls.test.ts
+  s_c28e1ce8a76257::t_23641f7bae5e90 40
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_c28e1ce8a76257::t_f74e037e85bc4f 38,62,140,160
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_c28e1ce8a76257::t_96494668f21f4d 23,240
+packages/engine/src/pull-request-publication-verify.test.ts
+  s_21581de5b664d7::t_c503fd22563e04 7,20
+packages/engine/src/source-control.ts
+  s_21581de5b664d7::t_6d1a8035f504ec 108-112,115
+packages/engine/src/worktree-link-key.ts
+  s_21581de5b664d7::t_726286ed653d4c 3,21-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7fb11d4c293cfe3c37fd53381e0808502e01a521",
+  "prompts": {},
+  "sessions": {
+    "s_21581de5b664d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8120e06d-f031-4d54-9504-782dbca98306",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c28e1ce8a76257": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2974ee45-317a-462f-a73e-8b4f1b5eed55",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
