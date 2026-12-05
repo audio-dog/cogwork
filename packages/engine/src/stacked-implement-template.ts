@@ -27,7 +27,7 @@ export const stackedImplementTemplate = (system: IssueTrackerApp) => {
           id: WorkflowNodeId.make("ready-for-agent"),
           entry: WorkflowCatalogKey.make(`${system}.issue-has-label`),
           parameters: [{ id: "label", value: label }],
-          filters: [{ entry: WorkflowCatalogKey.make(`${system}.issue-not-blocked`) }],
+          filters: [{ entry: WorkflowCatalogKey.make(`${system}.blockers-have-open-pull-requests`) }],
           start: WorkflowNodeId.make("implement"),
         },
       ],
