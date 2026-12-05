@@ -1,0 +1,19 @@
+packages/engine/src/github/client-transport.test.ts
+  s_8d62be10c1631c::t_88074f8f7d33ab 9,169-239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "499cb371cdb6845990e784d6e023a1846a39e990",
+  "prompts": {},
+  "sessions": {
+    "s_8d62be10c1631c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "86a9d371-8a21-4257-b4c3-03611f3efc42",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
