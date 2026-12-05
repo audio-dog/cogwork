@@ -1,0 +1,19 @@
+packages/engine/src/provider-polling-stream.ts
+  s_4de39008dfcf30::t_ed2985ebe0700e 34,122,127,146,221-224
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "92ae1235d14bc5fb88dfc329b1b172af838278a1",
+  "prompts": {},
+  "sessions": {
+    "s_4de39008dfcf30": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e1e2d11d-bbf9-4127-9dd7-78a353450fbc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
