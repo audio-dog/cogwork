@@ -1,0 +1,19 @@
+packages/engine/src/daemon-composition-stacked-implement.test.ts
+  s_e9655f0008e967::t_c93fd3e3e88681 121-125,133-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d5dfa910894690d010e97419bfe014d585fa9866",
+  "prompts": {},
+  "sessions": {
+    "s_e9655f0008e967": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7a4f7e71-8424-412d-86a9-3c036a1db245",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
