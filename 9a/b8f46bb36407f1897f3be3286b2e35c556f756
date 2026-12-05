@@ -1,0 +1,21 @@
+apps/cli/src/daemon-commands.ts
+  s_5667f6c0f9d3bf::t_1e9d933d7effc4 45-49,80
+apps/cli/src/telemetry.test.ts
+  s_5667f6c0f9d3bf::t_92616a06167aab 12,24,137-162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9ab8f46bb36407f1897f3be3286b2e35c556f756",
+  "prompts": {},
+  "sessions": {
+    "s_5667f6c0f9d3bf": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "acab9aa1-dcb3-4c8e-9e36-203a18da7f2a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
