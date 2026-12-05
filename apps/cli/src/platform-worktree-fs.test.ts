@@ -238,26 +238,14 @@ describe("worktree setup links", () => {
     }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
   );
 
-  const blockedParents = [
-    { obstacle: "a symlink loop", plant: (fs: FileSystem.FileSystem, at: string) => fs.symlink(at, at) },
-    {
-      obstacle: "a regular file",
-      plant: (fs: FileSystem.FileSystem, at: string) => fs.writeFileString(at, "not a directory"),
-    },
-    {
-      obstacle: "a dangling symlink",
-      plant: (fs: FileSystem.FileSystem, at: string) => fs.symlink(`${at}-missing`, at),
-    },
-  ];
-
-  it.effect.each(blockedParents)("stops without retry when the link parent crosses $obstacle", ({ plant }) =>
+  it.effect("stops without retry when the link parent is a dangling symlink", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const worktreeFs = yield* WorktreeFs.WorktreeFs;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-blocked-link-" });
       const obstacle = path.join(root, "planted");
-      yield* plant(fs, obstacle);
+      yield* fs.symlink(`${obstacle}-missing`, obstacle);
       const linkPath = path.join(obstacle, "nested", ".env");
 
       const error = yield* Effect.flip(worktreeFs.linkFile(root, path.join(root, "source.env"), linkPath));

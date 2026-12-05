@@ -38,22 +38,26 @@ const seatbeltWorktreeFsLayer = (fileSystem: Partial<FileSystem.FileSystem>) =>
   );
 
 describe("worktree setup sandbox", () => {
-  it("allows writes only to the worktree but its .git entry, the temporary directories, pnpm's directories, and terminal devices", () => {
-    assert.deepStrictEqual(seatbeltArguments("/private/wt", "/Users/me", "/private/var/folders/T"), [
+  it("allows writes only to the worktree but its .git entry, the temporary directories, and terminal devices", () => {
+    assert.deepStrictEqual(seatbeltArguments("/private/wt", "/private/var/folders/T"), [
       "-p",
       [
         "(version 1)",
         "(allow default)",
         "(deny file-write*)",
-        '(allow file-write* (literal "/dev/null") (literal "/dev/tty") (literal "/dev/stdout") (literal "/dev/stderr") (literal "/dev/dtracehelper") (literal "/dev/ptmx") (regex #"^/dev/fd/[0-9]+$") (regex #"^/dev/ttys[0-9]+$") (subpath (param "WORKTREE")) (subpath (param "TEMPORARY")) (subpath (param "USER_TEMPORARY")) (subpath (param "PNPM_HOME")) (subpath (param "PNPM_CACHE")) (subpath (param "PNPM_STATE")))',
+        '(allow file-write* (literal "/dev/null") (literal "/dev/tty") (literal "/dev/stdout") (literal "/dev/stderr") (regex #"^/dev/fd/[0-9]+$") (subpath (param "WORKTREE")) (subpath (param "TEMPORARY")) (subpath (param "USER_TEMPORARY")))',
         '(deny file-write* (subpath (param "WORKTREE_GIT")))',
+        "(deny file-link)",
+        "(deny job-creation)",
+        "(deny lsopen)",
+        "(deny appleevent-send)",
+        "(deny user-preference-write)",
+        "(deny system-fcntl (fcntl-command 80 110))",
+        "(deny file-ioctl (ioctl-command 2147578994))",
       ].join("\n"),
       "-DWORKTREE=/private/wt",
       "-DTEMPORARY=/private/tmp",
       "-DUSER_TEMPORARY=/private/var/folders/T",
-      "-DPNPM_HOME=/Users/me/Library/pnpm",
-      "-DPNPM_CACHE=/Users/me/Library/Caches/pnpm",
-      "-DPNPM_STATE=/Users/me/.local/state/pnpm",
       "-DWORKTREE_GIT=/private/wt/.git",
     ]);
   });
@@ -90,6 +94,7 @@ describe("worktree setup sandbox", () => {
         error.message,
         "Worktree setup runs only in the macOS sandbox /usr/bin/sandbox-exec, and this host does not have it",
       );
+      assert.strictEqual(error._tag, "WorktreeFsError");
       assert.strictEqual(error.operation, "pnpm install");
       assert.isFalse(error.retryable);
       assert.deepStrictEqual(yield* Ref.get(yield* SpawnedCommands), []);

@@ -225,7 +225,7 @@ export const setupCommandFailures: ReadonlyArray<{
 
 const spawnSetupFailure = (command: ChildProcess.Command) => {
   if (!ChildProcess.isStandardCommand(command)) return Effect.die("unsupported command");
-  const script = command.args[1];
+  const [, script] = command.args;
   const failure = setupCommandFailures.find(({ command: expected }) => script === expected);
   if (!failure) return Effect.die(`unexpected command: ${commandText(command)}`);
   return Effect.succeed(exitedProcess(failure.exitCode, failure.stdout, failure.stderr));
