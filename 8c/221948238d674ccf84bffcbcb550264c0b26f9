@@ -1,0 +1,23 @@
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_2387a0ff3a4b16::t_7296dcd2b37b51 19-24
+packages/engine/src/provider-polling-stream.ts
+  s_2387a0ff3a4b16::t_ee91b6a69a47b5 1-300
+packages/engine/src/tracker-trigger-source.ts
+  s_2387a0ff3a4b16::t_68d33161db1c5b 27-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8c221948238d674ccf84bffcbcb550264c0b26f9",
+  "prompts": {},
+  "sessions": {
+    "s_2387a0ff3a4b16": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "296554e2-59b2-407b-9970-b78846183071",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
