@@ -1,0 +1,19 @@
+docs/adr/0043-trigger-observation-holds-condition-state-and-writes-only-decisions.md
+  s_5667f6c0f9d3bf::t_2ee0d79cbd25ff 147-207
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4c066a23bbe72f873e6a9245f5b482cc405554dc",
+  "prompts": {},
+  "sessions": {
+    "s_5667f6c0f9d3bf": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "acab9aa1-dcb3-4c8e-9e36-203a18da7f2a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
