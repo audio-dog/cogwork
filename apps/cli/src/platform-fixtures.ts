@@ -239,6 +239,14 @@ export const setupCommandFailures: ReadonlyArray<{
     expectedOutput: "service unavailable\n",
     stderr: "service unavailable\n",
   },
+  {
+    command: "fail-with-output-and-sandbox-apply-text",
+    exitCode: 71,
+    expectedMessage: "sandbox-exec: sandbox_apply: Operation not permitted",
+    expectedOutput: "installing\nsandbox-exec: sandbox_apply: Operation not permitted\n",
+    stderr: "sandbox-exec: sandbox_apply: Operation not permitted\n",
+    stdout: "installing\n",
+  },
 ];
 
 const spawnSetupFailure = (command: ChildProcess.Command) => {

@@ -16,6 +16,12 @@ import { captureWith, timeoutMessage } from "./platform-subprocess";
 
 const setupCommandDeadline = "30 minutes";
 
+interface CaptureResult {
+  readonly exitCode: number;
+  readonly stdout: string;
+  readonly stderr: string;
+}
+
 const linkScript = 'mkdir -p -- "$1" && rm -f -- "$2" && ln -s -- "$3" "$2"';
 
 const retryableByReason = {
@@ -83,27 +89,21 @@ export const worktreeFsLayer = Layer.effect(
       );
     };
 
-    const exitFailure = (
-      operation: string,
-      result: { readonly exitCode: number; readonly stdout: string; readonly stderr: string },
-    ) => {
-      const output = `${result.stdout}${result.stderr}`;
-      if (isNestedSandboxRefusal({ exitCode: result.exitCode, output })) {
-        return new WorktreeFs.WorktreeFsError({
-          operation,
-          message: nestedSandboxMessage,
-          exitCode: result.exitCode,
-          retryable: false,
-        });
-      }
-      return new WorktreeFs.WorktreeFsError({
-        operation,
-        message: result.stderr.trim() || result.stdout.trim() || `exited with code ${result.exitCode}`,
-        exitCode: result.exitCode,
-        output,
-        retryable: false,
-      });
-    };
+    const exitFailure = (operation: string, result: CaptureResult) =>
+      isNestedSandboxRefusal(result)
+        ? new WorktreeFs.WorktreeFsError({
+            operation,
+            message: nestedSandboxMessage,
+            exitCode: result.exitCode,
+            retryable: false,
+          })
+        : new WorktreeFs.WorktreeFsError({
+            operation,
+            message: result.stderr.trim() || result.stdout.trim() || `exited with code ${result.exitCode}`,
+            exitCode: result.exitCode,
+            output: `${result.stdout}${result.stderr}`,
+            retryable: false,
+          });
 
     const captureAs = (operation: string) => (command: ChildProcess.Command) =>
       capture(command).pipe(Effect.mapError(fail(operation)));

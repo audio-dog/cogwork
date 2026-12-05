@@ -17,131 +17,139 @@ import { seatbeltSetupSandboxLayer } from "./platform-setup-sandbox";
 import { captureWith } from "./platform-subprocess";
 import { worktreeFsLayer } from "./platform-worktree-fs";
 
-interface SpawnedCommand {
-  readonly command: ChildProcess.StandardCommand;
-  readonly temporaryDirectoryExisted: boolean;
-}
+class SpawnedCommands extends Context.Service<
+  SpawnedCommands,
+  Ref.Ref<ReadonlyArray<ChildProcess.StandardCommand>>
+>()("@cogwork/cli/platform-setup-sandbox.test/SpawnedCommands") {
+  static readonly layer = Layer.effect(
+    SpawnedCommands,
+    Ref.make<ReadonlyArray<ChildProcess.StandardCommand>>([]),
+  );
 
-const temporaryParameter = "-DTEMPORARY=";
-
-const temporaryDirectoryOf = (command: ChildProcess.StandardCommand) =>
-  command.args
-    .filter(Predicate.isString)
-    .find((arg) => arg.startsWith(temporaryParameter))
-    ?.slice(temporaryParameter.length) ?? "";
-
-class SpawnedCommands extends Context.Service<SpawnedCommands, Ref.Ref<ReadonlyArray<SpawnedCommand>>>()(
-  "@cogwork/cli/platform-setup-sandbox.test/SpawnedCommands",
-) {
-  static readonly layer = Layer.effect(SpawnedCommands, Ref.make<ReadonlyArray<SpawnedCommand>>([]));
-
-  static readonly spawnerLayer = (exitCode: number) =>
-    Layer.effect(
-      ChildProcessSpawner.ChildProcessSpawner,
-      Effect.gen(function* () {
-        const spawned = yield* SpawnedCommands;
-        const fs = yield* FileSystem.FileSystem;
-        const record = (command: ChildProcess.StandardCommand) =>
-          fs.exists(temporaryDirectoryOf(command)).pipe(
-            Effect.flatMap((temporaryDirectoryExisted) =>
-              Ref.update(spawned, (commands) => [...commands, { command, temporaryDirectoryExisted }]),
-            ),
-            Effect.as(exitedProcess(exitCode)),
-          );
-        return ChildProcessSpawner.make((command) =>
-          ChildProcess.isStandardCommand(command) ? record(command) : Effect.die("unsupported command"),
-        );
-      }),
-    ).pipe(Layer.provideMerge(SpawnedCommands.layer));
+  static readonly spawnerLayer = Layer.effect(
+    ChildProcessSpawner.ChildProcessSpawner,
+    Effect.map(SpawnedCommands, (spawned) =>
+      ChildProcessSpawner.make((command) =>
+        ChildProcess.isStandardCommand(command)
+          ? Ref.update(spawned, (commands) => [...commands, command]).pipe(Effect.as(exitedProcess(0)))
+          : Effect.die("unsupported command"),
+      ),
+    ),
+  ).pipe(Layer.provideMerge(SpawnedCommands.layer));
 }
 
 const sandboxExecutable = "/usr/bin/sandbox-exec";
 
-const seatbeltWorktreeFsLayer = (
-  fileSystem: Layer.Layer<FileSystem.FileSystem>,
-  options: { readonly daemonSocketPath: string; readonly exitCode: number },
-) =>
+const withoutSandboxExec = (command: ChildProcess.StandardCommand) => {
+  const args = command.args.filter(Predicate.isString);
+  const [executable = "", ...rest] = args.slice(args.indexOf("--") + 1);
+  return ChildProcess.make(executable, rest, command.options);
+};
+
+const recordedWorktreeFsLayer = (fileSystem: Partial<FileSystem.FileSystem>) =>
   worktreeFsLayer.pipe(
-    Layer.provide(seatbeltSetupSandboxLayer(options.daemonSocketPath)),
-    Layer.provideMerge(SpawnedCommands.spawnerLayer(options.exitCode)),
-    Layer.provideMerge(Layer.mergeAll(fileSystem, Path.layer)),
+    Layer.provide(seatbeltSetupSandboxLayer("/home/.cogwork/cogwork.sock")),
+    Layer.provideMerge(
+      Layer.mergeAll(SpawnedCommands.spawnerLayer, FileSystem.layerNoop(fileSystem), Path.layer),
+    ),
   );
 
-const hostFileSystemWithSandboxExecutable = () =>
-  Layer.effect(
-    FileSystem.FileSystem,
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      return FileSystem.FileSystem.of({
-        ...fs,
-        exists: (target) => (target === sandboxExecutable ? Effect.succeed(true) : fs.exists(target)),
-      });
-    }),
-  ).pipe(Layer.provide(NodeServices.layer));
+const unconfinedHostWorktreeFsLayer = (daemonSocketPath: string) =>
+  worktreeFsLayer.pipe(
+    Layer.provide(seatbeltSetupSandboxLayer(daemonSocketPath)),
+    Layer.provideMerge(
+      Layer.mergeAll(
+        Layer.effect(
+          ChildProcessSpawner.ChildProcessSpawner,
+          Effect.map(ChildProcessSpawner.ChildProcessSpawner, (host) =>
+            ChildProcessSpawner.make((command) =>
+              ChildProcess.isStandardCommand(command)
+                ? host.spawn(withoutSandboxExec(command))
+                : Effect.die("unsupported command"),
+            ),
+          ),
+        ),
+        Layer.effect(
+          FileSystem.FileSystem,
+          Effect.map(FileSystem.FileSystem, (fs) =>
+            FileSystem.FileSystem.of({
+              ...fs,
+              exists: (target) => (target === sandboxExecutable ? Effect.succeed(true) : fs.exists(target)),
+            }),
+          ),
+        ),
+        Path.layer,
+      ),
+    ),
+    Layer.provide(NodeServices.layer),
+  );
+
+const sandboxPrefix = [
+  "-p",
+  [
+    "(version 1)",
+    "(allow default)",
+    "(deny file-write*)",
+    '(allow file-write* (literal "/dev/null") (literal "/dev/tty") (literal "/dev/stdout") (literal "/dev/stderr") (regex #"^/dev/fd/[0-9]+$") (subpath (param "WORKTREE")) (subpath (param "TEMPORARY")))',
+    '(deny file-write* (subpath (param "WORKTREE_GIT")))',
+    "(deny file-link)",
+    "(deny job-creation)",
+    "(deny lsopen)",
+    "(deny appleevent-send)",
+    "(deny user-preference-write)",
+    "(deny system-fcntl (fcntl-command 80 110))",
+    "(deny file-ioctl (ioctl-command 2147578994))",
+    '(deny network-outbound (remote unix-socket (subpath (param "DAEMON_SOCKETS"))))',
+  ].join("\n"),
+  "-DWORKTREE=/private/wt",
+  "-DTEMPORARY=/private/var/T/cogwork-setup-1",
+  "-DWORKTREE_GIT=/private/wt/.git",
+  "-DDAEMON_SOCKETS=/private/home/.cogwork",
+  "--",
+];
 
 describe("worktree setup sandbox", () => {
   it.effect(
-    "runs a setup step under sandbox-exec, writable only in the worktree and its own TMPDIR, with the daemon socket directory denied",
+    "confines a setup step to the worktree and its own TMPDIR with the daemon sockets denied, then removes the TMPDIR under the same profile",
     () =>
       Effect.gen(function* () {
         const worktreeFs = yield* WorktreeFs.WorktreeFs;
 
         yield* worktreeFs.runCommand("/wt", "pnpm install");
 
-        const [spawned] = yield* Ref.get(yield* SpawnedCommands);
-        assert(spawned !== undefined);
+        const spawned = yield* Ref.get(yield* SpawnedCommands);
         assert.deepStrictEqual(
-          {
-            command: spawned.command.command,
-            args: spawned.command.args,
-            cwd: spawned.command.options.cwd,
-            env: spawned.command.options.env,
-            extendEnv: spawned.command.options.extendEnv,
-          },
-          {
-            command: "/usr/bin/sandbox-exec",
-            args: [
-              "-p",
-              [
-                "(version 1)",
-                "(allow default)",
-                "(deny file-write*)",
-                '(allow file-write* (literal "/dev/null") (literal "/dev/tty") (literal "/dev/stdout") (literal "/dev/stderr") (regex #"^/dev/fd/[0-9]+$") (subpath (param "WORKTREE")) (subpath (param "TEMPORARY")))',
-                '(deny file-write* (subpath (param "WORKTREE_GIT")))',
-                "(deny file-link)",
-                "(deny job-creation)",
-                "(deny lsopen)",
-                "(deny appleevent-send)",
-                "(deny user-preference-write)",
-                "(deny system-fcntl (fcntl-command 80 110))",
-                "(deny file-ioctl (ioctl-command 2147578994))",
-                '(deny network-outbound (remote unix-socket (subpath (param "DAEMON_SOCKETS"))))',
-              ].join("\n"),
-              "-DWORKTREE=/private/wt",
-              "-DTEMPORARY=/private/var/T/cogwork-setup-1",
-              "-DWORKTREE_GIT=/private/wt/.git",
-              "-DDAEMON_SOCKETS=/private/home/.cogwork",
-              "--",
-              "/bin/sh",
-              "-c",
-              "pnpm install",
-            ],
-            cwd: "/wt",
-            env: { TMPDIR: "/private/var/T/cogwork-setup-1" },
-            extendEnv: true,
-          },
+          spawned.map(({ command, args, options }) => ({
+            command,
+            args,
+            cwd: options.cwd,
+            env: options.env,
+            extendEnv: options.extendEnv,
+          })),
+          [
+            {
+              command: "/usr/bin/sandbox-exec",
+              args: [...sandboxPrefix, "/bin/sh", "-c", "pnpm install"],
+              cwd: "/wt",
+              env: { TMPDIR: "/private/var/T/cogwork-setup-1" },
+              extendEnv: true,
+            },
+            {
+              command: "/usr/bin/sandbox-exec",
+              args: [...sandboxPrefix, "/bin/rm", "-rf", "--", "/private/var/T/cogwork-setup-1"],
+              cwd: undefined,
+              env: undefined,
+              extendEnv: undefined,
+            },
+          ],
         );
       }).pipe(
         Effect.provide(
-          seatbeltWorktreeFsLayer(
-            FileSystem.layerNoop({
-              exists: () => Effect.succeed(true),
-              makeTempDirectory: () => Effect.succeed("/var/T/cogwork-setup-1"),
-              remove: () => Effect.void,
-              realPath: (target) => Effect.succeed(`/private${target}`),
-            }),
-            { daemonSocketPath: "/home/.cogwork/cogwork.sock", exitCode: 0 },
-          ),
+          recordedWorktreeFsLayer({
+            exists: () => Effect.succeed(true),
+            makeTempDirectory: () => Effect.succeed("/var/T/cogwork-setup-1"),
+            realPath: (target) => Effect.succeed(`/private${target}`),
+          }),
         ),
       ),
   );
@@ -152,23 +160,23 @@ describe("worktree setup sandbox", () => {
   ])("removes the setup step's TMPDIR after the step $outcome", ({ exitCode }) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
       const worktreeFs = yield* WorktreeFs.WorktreeFs;
       const worktree = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-setup-worktree-" });
 
-      yield* Effect.exit(worktreeFs.runCommand(worktree, "pnpm install"));
+      yield* Effect.exit(
+        worktreeFs.runCommand(
+          worktree,
+          `test -d "$TMPDIR" || exit 9; touch "$TMPDIR/residue"; printf %s "$TMPDIR" > tmpdir-path; exit ${exitCode}`,
+        ),
+      );
 
-      const [spawned] = yield* Ref.get(yield* SpawnedCommands);
-      assert(spawned !== undefined);
-      assert.isTrue(spawned.temporaryDirectoryExisted);
-      assert.isFalse(yield* fs.exists(temporaryDirectoryOf(spawned.command)));
+      const temporaryDirectory = yield* fs.readFileString(path.join(worktree, "tmpdir-path"));
+      assert.notStrictEqual(temporaryDirectory, "");
+      assert.isFalse(yield* fs.exists(temporaryDirectory));
     }).pipe(
       Effect.scoped,
-      Effect.provide(
-        seatbeltWorktreeFsLayer(hostFileSystemWithSandboxExecutable(), {
-          daemonSocketPath: "/nonexistent/.cogwork/cogwork.sock",
-          exitCode,
-        }),
-      ),
+      Effect.provide(unconfinedHostWorktreeFsLayer("/nonexistent/.cogwork/cogwork.sock")),
     ),
   );
 
@@ -186,14 +194,7 @@ describe("worktree setup sandbox", () => {
       assert.strictEqual(error.operation, "pnpm install");
       assert.isFalse(error.retryable);
       assert.deepStrictEqual(yield* Ref.get(yield* SpawnedCommands), []);
-    }).pipe(
-      Effect.provide(
-        seatbeltWorktreeFsLayer(FileSystem.layerNoop({ exists: () => Effect.succeed(false) }), {
-          daemonSocketPath: "/home/.cogwork/cogwork.sock",
-          exitCode: 0,
-        }),
-      ),
-    ),
+    }).pipe(Effect.provide(recordedWorktreeFsLayer({ exists: () => Effect.succeed(false) }))),
   );
 });
 
@@ -230,7 +231,7 @@ const connectCommand = (socketPath: string) => `node -e '${connectScript}' '${so
 
 describe("worktree setup sandbox on a host that applies it", () => {
   it.effect(
-    "refuses a connection to a socket in the daemon socket directory and allows one elsewhere",
+    "refuses a connection to the daemon socket, directly or through a symlink, and allows a socket elsewhere",
     ({ skip }) =>
       Effect.gen(function* () {
         yield* skipUnlessHostAppliesSandbox(skip);
@@ -240,24 +241,35 @@ describe("worktree setup sandbox on a host that applies it", () => {
         const elsewhere = yield* fs.makeTempDirectoryScoped({ prefix: "cw-other-" });
         const worktree = yield* fs.makeTempDirectoryScoped({ prefix: "cw-worktree-" });
         const daemonSocket = path.join(daemonHome, "cogwork.sock");
+        const alias = path.join(worktree, "alias.sock");
         const otherSocket = path.join(elsewhere, "other.sock");
         yield* NodeSocketServer.make({ path: daemonSocket });
         yield* NodeSocketServer.make({ path: otherSocket });
+        yield* fs.symlink(daemonSocket, alias);
+        const connect = (socketPath: string) =>
+          confinedRunCommand(daemonSocket, worktree, connectCommand(socketPath));
 
-        const refused = yield* Effect.flip(
-          confinedRunCommand(daemonSocket, worktree, connectCommand(daemonSocket)),
+        const refusals = yield* Effect.forEach(
+          [daemonSocket, alias],
+          (socketPath) => Effect.flip(connect(socketPath)),
+          {
+            concurrency: 1,
+          },
         );
-        yield* confinedRunCommand(daemonSocket, worktree, connectCommand(otherSocket));
+        yield* connect(otherSocket);
 
         assert.deepStrictEqual(
-          { exitCode: refused.exitCode, output: refused.output },
-          { exitCode: 3, output: "EPERM\n" },
+          refusals.map(({ exitCode, output }) => ({ exitCode, output })),
+          [
+            { exitCode: 3, output: "EPERM\n" },
+            { exitCode: 3, output: "EPERM\n" },
+          ],
         );
       }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
   );
 
   it.effect(
-    "allows writes to the step's TMPDIR and refuses /private/tmp and the engine's TMPDIR",
+    "allows writes to the step's TMPDIR, refuses /private/tmp and the engine's TMPDIR, and removes the step's TMPDIR",
     ({ skip }) =>
       Effect.gen(function* () {
         yield* skipUnlessHostAppliesSandbox(skip);
@@ -269,12 +281,14 @@ describe("worktree setup sandbox on a host that applies it", () => {
         const daemonSocket = path.join(daemonHome, "cogwork.sock");
         const run = (command: string) => confinedRunCommand(daemonSocket, worktree, command);
 
-        yield* run('touch "$TMPDIR/written"');
+        yield* run('touch "$TMPDIR/written" && printf %s "$TMPDIR" > tmpdir-path');
         const sharedTemporary = yield* Effect.flip(run(`touch /private/tmp/${path.basename(worktree)}`));
         const engineTemporary = yield* Effect.flip(run(`touch '${engineSibling}/written'`));
+        const stepTemporary = yield* fs.readFileString(path.join(worktree, "tmpdir-path"));
 
         assert.include(sharedTemporary.message, "Operation not permitted");
         assert.include(engineTemporary.message, "Operation not permitted");
+        assert.isFalse(yield* fs.exists(stepTemporary));
       }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
   );
 });

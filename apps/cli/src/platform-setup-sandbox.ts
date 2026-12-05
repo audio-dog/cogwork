@@ -4,10 +4,13 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import type * as PlatformError from "effect/PlatformError";
 import * as ChildProcess from "effect/process/ChildProcess";
+import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
 import type * as Scope from "effect/Scope";
 
 import { describe } from "./platform-failure";
+import { captureWith } from "./platform-subprocess";
 
 export interface SetupSandboxService {
   readonly confine: (
@@ -50,11 +53,13 @@ const refusedEscapes = [
   '(deny network-outbound (remote unix-socket (subpath (param "DAEMON_SOCKETS"))))',
 ];
 
-const seatbeltArguments = (paths: {
+interface SandboxPaths {
   readonly worktree: string;
   readonly temporaryDirectory: string;
   readonly daemonSocketDirectory: string;
-}) => {
+}
+
+const seatbeltArguments = (paths: SandboxPaths) => {
   const writable = { WORKTREE: paths.worktree, TEMPORARY: paths.temporaryDirectory };
   const writableSubpaths = Object.keys(writable).map((name) => `(subpath (param "${name}"))`);
   const profile = [
@@ -73,13 +78,19 @@ const seatbeltArguments = (paths: {
 };
 
 const nestedSandboxExitCode = 71;
-const nestedSandboxOutput = "sandbox_apply: Operation not permitted";
+const nestedSandboxRefusal = "sandbox-exec: sandbox_apply: Operation not permitted";
 
 export const nestedSandboxMessage =
   "The cogwork daemon runs inside another sandbox (for example one that a Claude Code or Codex session started), so it cannot sandbox Worktree setup. Restart the daemon outside that sandbox.";
 
-export const isNestedSandboxRefusal = (result: { readonly exitCode: number; readonly output: string }) =>
-  result.exitCode === nestedSandboxExitCode && result.output.includes(nestedSandboxOutput);
+export const isNestedSandboxRefusal = (result: {
+  readonly exitCode: number;
+  readonly stdout: string;
+  readonly stderr: string;
+}) =>
+  result.exitCode === nestedSandboxExitCode &&
+  result.stdout === "" &&
+  result.stderr.trim() === nestedSandboxRefusal;
 
 export const seatbeltSetupSandboxLayer = (daemonSocketPath: string) =>
   Layer.effect(
@@ -87,7 +98,45 @@ export const seatbeltSetupSandboxLayer = (daemonSocketPath: string) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const daemonSocketDirectory = path.dirname(daemonSocketPath);
+      const capture = captureWith(yield* ChildProcessSpawner);
+
+      const resolveExisting = (target: string): Effect.Effect<string, PlatformError.PlatformError> =>
+        fs
+          .realPath(target)
+          .pipe(Effect.catchReason("PlatformError", "NotFound", () => resolveMissing(target)));
+
+      const resolveMissing = (target: string) =>
+        resolveExisting(path.dirname(target)).pipe(
+          Effect.map((parent) => path.join(parent, path.basename(target))),
+        );
+
+      const confined = (paths: SandboxPaths, argv: ReadonlyArray<string>) => [
+        ...seatbeltArguments(paths),
+        "--",
+        ...argv,
+      ];
+
+      // The step can still be running detached and swapping symlinks into its TMPDIR, so the
+      // removal runs under the same profile: an unconfined recursive delete would follow them.
+      const removeConfined = (paths: SandboxPaths) =>
+        capture(
+          ChildProcess.make(
+            sandboxExecutable,
+            confined(paths, ["/bin/rm", "-rf", "--", paths.temporaryDirectory]),
+          ),
+        ).pipe(
+          Effect.filterOrFail(
+            (result) => result.exitCode === 0,
+            (result) => `rm exited with code ${result.exitCode}: ${result.stderr.trim()}`,
+          ),
+          Effect.catch((error) =>
+            Effect.logWarning(
+              "Worktree setup temporary directory was not removed",
+              paths.temporaryDirectory,
+              error,
+            ),
+          ),
+        );
 
       const confine = Effect.fn("SetupSandbox.confine")(function* (
         operation: string,
@@ -103,38 +152,27 @@ export const seatbeltSetupSandboxLayer = (daemonSocketPath: string) =>
             `Worktree setup runs only in the macOS sandbox ${sandboxExecutable}, and this host does not have it`,
           );
         }
-        const createdTemporaryDirectory = yield* Effect.acquireRelease(
-          fs.makeTempDirectory({ prefix: "cogwork-setup-" }).pipe(Effect.mapError(refuseCause)),
-          (created) =>
-            fs
-              .remove(created, { recursive: true, force: true })
-              .pipe(
-                Effect.catch((error) =>
-                  Effect.logWarning("Worktree setup temporary directory was not removed", created, error),
-                ),
-              ),
-        );
-        const [realWorktree, temporaryDirectory, realSocketDirectory] = yield* Effect.all(
-          [
-            fs.realPath(worktree),
-            fs.realPath(createdTemporaryDirectory),
-            fs.realPath(daemonSocketDirectory).pipe(Effect.orElseSucceed(() => daemonSocketDirectory)),
-          ],
+        const [realWorktree, daemonSocketDirectory] = yield* Effect.all(
+          [fs.realPath(worktree), resolveExisting(path.dirname(daemonSocketPath))],
           { concurrency: 1 },
         ).pipe(Effect.mapError(refuseCause));
-        return ChildProcess.make(
-          sandboxExecutable,
-          [
-            ...seatbeltArguments({
+        const paths = yield* Effect.acquireRelease(
+          fs.makeTempDirectory({ prefix: "cogwork-setup-" }).pipe(
+            Effect.flatMap((created) => fs.realPath(created)),
+            Effect.mapError(refuseCause),
+            Effect.map((temporaryDirectory) => ({
               worktree: realWorktree,
               temporaryDirectory,
-              daemonSocketDirectory: realSocketDirectory,
-            }),
-            "--",
-            ...argv,
-          ],
-          { cwd: worktree, env: { TMPDIR: temporaryDirectory }, extendEnv: true },
+              daemonSocketDirectory,
+            })),
+          ),
+          removeConfined,
         );
+        return ChildProcess.make(sandboxExecutable, confined(paths, argv), {
+          cwd: worktree,
+          env: { TMPDIR: paths.temporaryDirectory },
+          extendEnv: true,
+        });
       });
 
       return SetupSandbox.of({ confine });
