@@ -19,7 +19,7 @@ The git worktree lifecycle for the repos cogwork _drives_: ensure a branch's che
 _Avoid_: Checkout, clone, worktree setup (that is one step the manager runs, not the manager)
 
 **Worktree setup**:
-The linked paths (`linkPaths`) and setup commands (`setup`) a driven workspace's config declares. The Worktree manager runs them in a Run's worktree, outside the sandbox: when it prepares the worktree, and again when a writable Run's agent calls the `worktree-setup` engine tool after it changes a dependency manifest or lockfile. The agent cannot choose the commands or the directory.
+The linked paths (`linkPaths`) and setup commands (`setup`) a driven workspace's config declares. The Worktree manager runs them in a Run's worktree, outside the sandbox: when it prepares the worktree, and again when the agent calls the `worktree-setup` engine tool. Every writable Run with a worktree gets that tool. When the Workspace declares no setup, the tool runs nothing and reports `unconfigured`. The agent cannot choose the commands or the directory.
 _Avoid_: Install step, bootstrap
 
 **Branch divergence**:

@@ -225,7 +225,6 @@ export const make = Effect.gen(function* () {
       catalog: catalogResult.catalog,
       outputWorkspaces,
       workspaceCheckout: workspace === null ? null : prepared.checkout.path,
-      worktreeSetup: workspace?.config.worktrees?.setup ?? [],
       instructions: prepared.instructions,
       previousResultIssues: priorRefusal?.agentText ?? null,
       resendRequest: prepared.resendRequest,

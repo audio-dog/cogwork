@@ -261,8 +261,8 @@ describe("WorkflowRun", () => {
       assert.deepStrictEqual(
         { planTools: publishing.planTools, toolNames: publishing.toolNames, writes: publishing.writes },
         {
-          planTools: ["publish-pull-request"],
-          toolNames: ["publish-pull-request"],
+          planTools: ["worktree-setup", "publish-pull-request"],
+          toolNames: ["worktree-setup", "publish-pull-request"],
           writes: [
             `open ${publishing.run?.branch} ${keyOf(issue)}:${publishing.run?.operation}:${publishing.run?.id}:publish-pull-request`,
           ],

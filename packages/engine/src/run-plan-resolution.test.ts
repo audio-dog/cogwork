@@ -170,7 +170,6 @@ const issueFacts = Effect.fn("RunPlanResolutionTest.issueFacts")(function* () {
     outputWorkspaces: [WorkspaceId.make("cogwork"), WorkspaceId.make("other")],
     harness: HarnessPreflight.Passed(passedHarness),
     workspaceCheckout: "/worktrees/42",
-    worktreeSetup: [],
     instructions: {
       layers: [{ kind: "rules", source: "rules/house.md", content: "House rules." }],
       operatingInstructionsName: "implement-agent",
@@ -257,7 +256,7 @@ describe("resolveRunPlan", () => {
           ],
         },
         messages: [{ role: "user", content: requestOnly }],
-        tools: ["issue-search", "pull-request"],
+        tools: ["issue-search", "pull-request", "worktree-setup"],
         skills: [{ identity: "skill:tdd", name: "tdd", source: "/skills/tdd/SKILL.md" }],
         mcp: [],
         subagents: [
@@ -503,30 +502,28 @@ describe("resolveRunPlan", () => {
 
   it.effect.each([
     {
-      name: "a writable Run in a Workspace with worktree setup",
+      name: "a writable Run",
       profile: "full" as const,
-      worktreeSetup: ["pnpm install"],
       tools: ["issue-search", "pull-request", "worktree-setup"],
     },
     {
       name: "a read-only Run",
       profile: "read-only" as const,
-      worktreeSetup: ["pnpm install"],
       tools: ["issue-search", "pull-request"],
     },
     {
-      name: "a Workspace with no worktree setup",
+      name: "a writable Run with no Workspace checkout",
       profile: "full" as const,
-      worktreeSetup: [],
+      workspaceCheckout: null,
       tools: ["issue-search", "pull-request"],
     },
-  ])("lists $tools for $name", ({ profile, worktreeSetup, tools }) =>
+  ])("lists $tools for $name", ({ profile, tools, ...checkout }) =>
     Effect.gen(function* () {
       const facts = yield* issueFacts();
       const plan = resolvedPlan({
         ...facts,
+        ...checkout,
         operation: { ...facts.operation, permissionProfile: profile },
-        worktreeSetup,
       });
       assert.deepStrictEqual(plan.tools, tools);
     }),

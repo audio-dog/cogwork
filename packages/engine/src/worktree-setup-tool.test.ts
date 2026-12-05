@@ -58,12 +58,13 @@ const makeEngineTools = (recorder: Recorder, commandOutcome: CommandOutcome) =>
 const engineTools = Effect.fn("test.engineTools")(function* (
   recorder: Recorder,
   commandOutcome: CommandOutcome = () => Effect.void,
+  runWorkspace = workspace,
 ) {
   const build = yield* makeEngineTools(recorder, commandOutcome);
   return yield* build(
     new Set(["worktree-setup"]),
     [],
-    { workspace, path: runWorktreePath },
+    { workspace: runWorkspace, path: runWorktreePath },
     { run: record("setup-run", 0), admission },
   );
 });
@@ -125,6 +126,21 @@ describe("worktree-setup engine tool", () => {
         exitCode: 1,
         outputTail: "y".repeat(4_000),
       });
+    }),
+  );
+
+  it.effect("reports a Workspace with no declared setup as unconfigured and runs nothing", () =>
+    Effect.gen(function* () {
+      const recorder = yield* makeRecorder();
+      const { tools } = yield* engineTools(recorder, undefined, workspaceWith({ setup: [], linkPaths: [] }));
+
+      const result = yield* callSetup(tools);
+
+      assert.include(result, { status: "unconfigured" });
+      assert.deepStrictEqual(
+        { linked: yield* Ref.get(recorder.linked), commands: yield* Ref.get(recorder.commands) },
+        { linked: [], commands: [] },
+      );
     }),
   );
 

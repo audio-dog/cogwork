@@ -25,7 +25,7 @@ Take each failure the gate reports and:
 
 1. Commit your work first, so the base run cannot lose it.
 2. Find the base commit: `git merge-base HEAD origin/<base>`.
-3. Check that commit out detached in this same worktree. Call the `worktree-setup` tool when the diff touched a manifest or a lockfile, then run the same command and capture the output. Then return to the engine's branch, and call the `worktree-setup` tool again if you called it at the base — a detached base checkout is a measurement, and the branch rule in [`INSTRUCTIONS.md`](INSTRUCTIONS.md) still holds.
+3. Check that commit out detached in this same worktree. Call the `worktree-setup` tool when the diff touched a manifest or a lockfile. When it returns `unconfigured` and the command cannot run without an install, escalate and say that the Workspace declares no worktree setup. Never install dependencies by hand, and never get around the sandbox — for example by downloading a package manager or moving its store. Then run the same command and capture the output. Then return to the engine's branch, and call the `worktree-setup` tool again if you called it at the base — a detached base checkout is a measurement, and the branch rule in [`INSTRUCTIONS.md`](INSTRUCTIONS.md) still holds.
 4. Compare by **identity**, not by color: the same test and assertion, the same file and lint rule, the same type error at the same symbol. A suite red before and red now is not a match, and a failure whose message moved is a new failure.
 
 Before you check out the base, run the failing check's exact command at the head with `<base>` integrated. If it passes, see [A CI-only failure](#a-ci-only-failure) instead: a base run cannot prove anything about a failure the head does not produce.
