@@ -1,0 +1,31 @@
+apps/desktop/src/renderer/src/features/workspace-record.ts
+  s_e2ee3803420c3d::t_a209cde1ff80bc 7,95
+packages/contracts/src/workspace.ts
+  s_e2ee3803420c3d::t_afb95c329fbea7 79-81
+packages/engine/src/run-plan-resolution.ts
+  s_e2ee3803420c3d::t_6d112da5363690 98
+packages/engine/src/workflow-run-worktree-setup.test.ts
+  s_e2ee3803420c3d::t_ff673a9933d73d 24
+packages/engine/src/workflow-run.ts
+  s_e2ee3803420c3d::t_592042ec8c4beb 10,231
+packages/engine/src/worktree-settings.ts
+  s_e2ee3803420c3d::t_9244671afde033 1,19-21
+packages/engine/src/worktree.ts
+  s_e2ee3803420c3d::t_7a0e1ee64a89b3 1,32,135-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d9d4fa8f6c95d2e9033d5b6a5446431f7127627f",
+  "prompts": {},
+  "sessions": {
+    "s_e2ee3803420c3d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d91f36b2-82a2-4330-a9e6-0e501169b3c6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
