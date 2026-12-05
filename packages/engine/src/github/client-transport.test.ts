@@ -170,7 +170,9 @@ describe("GitHub client", () => {
 describe("GitHub response cache", () => {
   const mebibytes = 1024 * 1024;
 
-  const compareFetch = (patchBytes: number) =>
+  const headOf = (input: RequestInfo | URL) => requestUrl(input).pathname.split("...").at(-1) ?? "";
+
+  const compareFetch = (patchBytes: (head: string) => number) =>
     vi.fn<typeof globalThis.fetch>((input, init) =>
       Promise.resolve(
         new Request(input, init).headers.has("if-none-match")
@@ -184,7 +186,7 @@ describe("GitHub response cache", () => {
                     additions: 1,
                     deletions: 0,
                     changes: 1,
-                    patch: "x".repeat(patchBytes),
+                    patch: "x".repeat(patchBytes(headOf(input))),
                   },
                 ],
               },
@@ -196,20 +198,19 @@ describe("GitHub response cache", () => {
 
   const conditionalReads = (fetch: ReturnType<typeof compareFetch>) =>
     fetch.mock.calls.map(([input, init]) => [
-      requestUrl(input).pathname.split("...").at(-1),
+      headOf(input),
       new Request(input, init).headers.has("if-none-match"),
     ]);
 
   const readHeads = (heads: ReadonlyArray<string>) =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      yield* Effect.forEach(heads, (head) => client.listPullFiles(repo, "base", head), {
+      return yield* Effect.forEach(heads, (head) => client.listPullFiles(repo, "base", head), {
         concurrency: 1,
-        discard: true,
       });
     });
 
-  const overBudgetTogetherFetch = compareFetch(12 * mebibytes);
+  const overBudgetTogetherFetch = compareFetch(() => 12 * mebibytes);
 
   it.effect("evicts the least recently used response when the cache exceeds its byte budget", () =>
     Effect.gen(function* () {
@@ -225,14 +226,17 @@ describe("GitHub response cache", () => {
     }).pipe(withFetchClient(overBudgetTogetherFetch)),
   );
 
-  const overBudgetAloneFetch = compareFetch(33 * mebibytes);
+  const overBudgetAloneFetch = compareFetch((head) => (head === "large" ? 33 * mebibytes : 1));
 
   it.effect("returns a response larger than the byte budget without caching it", () =>
     Effect.gen(function* () {
-      yield* readHeads(["a", "a"]);
+      const reads = yield* readHeads(["small", "large", "large", "small"]);
+      assert.strictEqual(reads[2]?.[0]?.patch?.length, 33 * mebibytes);
       assert.deepStrictEqual(conditionalReads(overBudgetAloneFetch), [
-        ["a", false],
-        ["a", false],
+        ["small", false],
+        ["large", false],
+        ["large", false],
+        ["small", true],
       ]);
     }).pipe(withFetchClient(overBudgetAloneFetch)),
   );

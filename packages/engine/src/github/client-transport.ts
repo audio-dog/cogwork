@@ -100,6 +100,7 @@ const permanentAttemptError = (error: IssueTrackerError) =>
 
 const transientBackoff = Schedule.exponential("500 millis", 2).pipe(Schedule.jittered);
 const paginationDeadline = "5 minutes";
+const etagCacheBudgetBytes = 32 * 1024 * 1024;
 
 const withTransientAttemptDeadline = <A, R>(attempt: Effect.Effect<A, HttpClientError.HttpClientError, R>) =>
   attempt.pipe(
@@ -132,22 +133,32 @@ interface EtagEntry {
   readonly bytes: number;
 }
 
-const etagCacheBudgetBytes = 32 * 1024 * 1024;
+interface BudgetScan {
+  readonly bytes: number;
+  readonly kept: Map<string, EtagEntry>;
+}
 
-const evictOldestOverBudget = (entries: Map<string, EtagEntry>) => {
-  let bytes = entries.values().reduce((total, entry) => total + entry.bytes, 0);
-  for (const [path, entry] of entries) {
-    if (bytes <= etagCacheBudgetBytes) break;
-    entries.delete(path);
-    bytes -= entry.bytes;
-  }
-  return entries;
+const keepIfWithinBudget = (
+  { bytes, kept }: BudgetScan,
+  [path, entry]: readonly [string, EtagEntry],
+): BudgetScan => ({
+  bytes: bytes + entry.bytes,
+  kept: bytes + entry.bytes > etagCacheBudgetBytes ? kept : kept.set(path, entry),
+});
+
+const newestWithinBudget = (entries: ReadonlyMap<string, EtagEntry>) => {
+  const { kept } = [...entries].reduceRight(keepIfWithinBudget, {
+    bytes: 0,
+    kept: new Map<string, EtagEntry>(),
+  });
+  return new Map([...kept].toReversed());
 };
 
 const storeEtagEntry = (entries: ReadonlyMap<string, EtagEntry>, path: string, entry: EtagEntry) => {
   const next = new Map(entries);
   next.delete(path);
-  return entry.bytes > etagCacheBudgetBytes ? next : evictOldestOverBudget(next.set(path, entry));
+  if (entry.bytes > etagCacheBudgetBytes) return next;
+  return newestWithinBudget(next.set(path, entry));
 };
 
 type ConsumeResponse<A> = (
