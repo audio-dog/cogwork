@@ -1,0 +1,25 @@
+apps/cli/src/platform-fixtures.ts
+  s_c0a85bc6745d6e::t_d92429758306a4 242-249
+apps/cli/src/platform-setup-sandbox.test.ts
+  s_c0a85bc6745d6e::t_ccdbab16031c5b 20-27,29-38,43-49,51-54,57-109,113,120,122-144,148-152,163,167-172,174-176,179,197,234,244,248-250,252-257,259,262-266,272,284,287,291
+apps/cli/src/platform-setup-sandbox.ts
+  s_c0a85bc6745d6e::t_37643cfe9f785a 7,9,13,56,60-62,81,86-93,101-139,155-156,159-163,166-169,171-175
+apps/cli/src/platform-worktree-fs.ts
+  s_c0a85bc6745d6e::t_561bccd2335682 19-24,92-106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "52bdb478439b3d4283666108423b8727fc617696",
+  "prompts": {},
+  "sessions": {
+    "s_c0a85bc6745d6e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4a0cca04-1c24-48c7-b74f-3592306017b8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
