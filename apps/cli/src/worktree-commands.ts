@@ -13,6 +13,7 @@ import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
+import { socketFlag } from "./commands";
 import { defaultControlStorePath } from "./paths";
 import { gitLayer, worktreeManagerLayer } from "./platform";
 
@@ -46,11 +47,20 @@ const findWorkspace = Effect.fn("worktree.findWorkspace")(function* (id: string)
   return workspace;
 });
 
-const worktreeCommandLayer = (controlStore: string) =>
-  Layer.mergeAll(worktreeManagerLayer, Registry.readOnlyLayerAt(controlStore).pipe(Layer.provide(gitLayer)));
+interface WorktreeCommandOptions {
+  readonly controlStore: string;
+  readonly socket: string;
+  readonly workspace: string;
+}
+
+const worktreeCommandLayer = (options: WorktreeCommandOptions) =>
+  Layer.mergeAll(
+    worktreeManagerLayer(options.socket),
+    Registry.readOnlyLayerAt(options.controlStore).pipe(Layer.provide(gitLayer)),
+  );
 
 const runWorktree = <E>(
-  options: { readonly controlStore: string; readonly workspace: string },
+  options: WorktreeCommandOptions,
   use: (
     workspace: Projector.RegisteredWorkspace,
     manager: Worktree.WorktreeManagerService,
@@ -61,7 +71,7 @@ const runWorktree = <E>(
     const manager = yield* Worktree.WorktreeManager;
     yield* use(workspace, manager);
   }).pipe(
-    Effect.provide(worktreeCommandLayer(options.controlStore)),
+    Effect.provide(worktreeCommandLayer(options)),
     Effect.tapError((error) => Console.error(error instanceof Error ? error.message : String(error))),
   );
 
@@ -70,17 +80,12 @@ const formatWorktrees = (entries: ReadonlyArray<Git.WorktreeEntry>) =>
     ? "  (no worktrees)"
     : entries.map((entry) => `  ${entry.branch ?? "(detached)"}  ${entry.path}`).join("\n");
 
-const runList = (options: { readonly controlStore: string; readonly workspace: string }) =>
+const runList = (options: WorktreeCommandOptions) =>
   runWorktree(options, (workspace, manager) =>
     manager.list(workspace).pipe(Effect.flatMap((entries) => Console.log(formatWorktrees(entries)))),
   );
 
-const runEnsure = (options: {
-  readonly controlStore: string;
-  readonly workspace: string;
-  readonly item: string;
-  readonly title: string;
-}) =>
+const runEnsure = (options: WorktreeCommandOptions & { readonly item: string; readonly title: string }) =>
   runWorktree(options, (workspace, manager) =>
     manager.ensure(workspace, { id: options.item, title: options.title }).pipe(
       Effect.flatMap((result) =>
@@ -90,22 +95,20 @@ const runEnsure = (options: {
     ),
   );
 
-const runRemove = (options: {
-  readonly controlStore: string;
-  readonly workspace: string;
-  readonly branch: string;
-}) =>
+const runRemove = (options: WorktreeCommandOptions & { readonly branch: string }) =>
   runWorktree(options, (workspace, manager) =>
     manager.remove(workspace, options.branch).pipe(Effect.andThen(Console.log(`removed ${options.branch}`))),
   );
 
 const listCommand = Command.make("list", {
   controlStore: controlStoreFlag,
+  socket: socketFlag,
   workspace: workspaceFlag,
 }).pipe(Command.withHandler(runList));
 
 const ensureCommand = Command.make("ensure", {
   controlStore: controlStoreFlag,
+  socket: socketFlag,
   workspace: workspaceFlag,
   item: itemFlag,
   title: titleFlag,
@@ -113,6 +116,7 @@ const ensureCommand = Command.make("ensure", {
 
 const removeCommand = Command.make("remove", {
   controlStore: controlStoreFlag,
+  socket: socketFlag,
   workspace: workspaceFlag,
   branch: branchFlag,
 }).pipe(Command.withHandler(runRemove));
