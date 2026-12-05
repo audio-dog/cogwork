@@ -42,6 +42,11 @@ const performanceWorkspaceFlag = Flag.String("performance-workspace").pipe(
   Flag.optional,
 );
 
+export const daemonLayer = <A, E, R, TA, TE, TR>(
+  engine: Layer.Layer<A, E, R>,
+  telemetry: Layer.Layer<TA, TE, TR>,
+) => engine.pipe(Layer.provideMerge(Layer.mergeAll(telemetry, Metric.enableRuntimeMetricsLayer)));
+
 const runDaemon = Effect.fn("commands.runDaemon")(
   function* (options: DaemonOptions) {
     const registry = yield* (yield* RegistryService.WorkspaceRegistry).state;
@@ -72,13 +77,12 @@ const runDaemon = Effect.fn("commands.runDaemon")(
     effect.pipe(
       Effect.scoped,
       Effect.provide(
-        Layer.mergeAll(
+        daemonLayer(
           serverLayer(options),
           telemetryLayer({
             enabled: options.telemetryEnabled,
             maintenanceInterval: options.pollIntervalMillis,
           }),
-          Metric.enableRuntimeMetricsLayer,
         ),
       ),
     ),

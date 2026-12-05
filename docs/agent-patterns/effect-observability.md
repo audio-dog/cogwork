@@ -114,7 +114,7 @@ wiring a second pipeline.
 
 The alternative route is Effect's own exporters (`effect/observability`: `OtlpTracer`, `OtlpMetrics`, `OtlpLogger` plus `OtlpSerialization` and an `HttpClient`), which drops the `@opentelemetry/*` dependencies entirely. Moving is a deliberate decision, not a side effect of adding a metric; until then, everything goes through the NodeSdk layer.
 
-Either way the rule from the ai-docs holds: provide the observability layer at the very end of composition, so every span the app creates is exported. And there is exactly one logging pipeline — a host process that cannot run Effect (see the process-edges pattern) forwards into it instead of growing a parallel logger whose lines never carry annotations.
+Either way the rule from the ai-docs holds: provide the observability layer at the very end of composition, so every span the app creates is exported. "Last" means beneath the app layer, not beside it: `daemonLayer` in `apps/cli/src/daemon-commands.ts` builds the engine layer on top of telemetry with `Layer.provideMerge`. A `Layer.mergeAll` of the two leaves each fiber that the engine layer forks while it builds without a tracer. And there is exactly one logging pipeline — a host process that cannot run Effect (see the process-edges pattern) forwards into it instead of growing a parallel logger whose lines never carry annotations.
 
 ## Cogwork conventions
 
