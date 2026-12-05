@@ -17,21 +17,23 @@ import { isFailing, latestFailingCheckAtMillis } from "../ci";
 import type { IssueTrackerError } from "../issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "../projector";
 import {
+  itemReportOf,
+  type ProviderPollCheckpoint,
+  providerPollingStream,
+  type WorkspaceConditions,
+} from "../provider-polling-stream";
+import {
   catchUpParameter,
   catchUpSince,
   conditionEntryKeys,
   isolateProviderItemRead,
-  itemReportOf,
   liveParameter,
-  type ProviderPollCheckpoint,
   parameterValue,
   providerCursorAfterRead,
   providerModifiedSinceGraceMillis,
-  providerPollingStream,
   providerSubject,
   sourceFailure,
   triggerEntry,
-  type WorkspaceConditions,
   workspaceOptionReader,
   workspaceSubscriptions,
 } from "../provider-trigger-source";
