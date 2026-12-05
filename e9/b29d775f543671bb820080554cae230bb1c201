@@ -1,0 +1,21 @@
+apps/desktop/src/renderer/src/components/workspace-setting-rows.tsx
+  s_b220bebf4ba737::t_c30fa43ce081d3 371
+packages/engine/GLOSSARY-coordination.md
+  s_b220bebf4ba737::t_f43e7bd0db9a6e 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e9b29d775f543671bb820080554cae230bb1c201",
+  "prompts": {},
+  "sessions": {
+    "s_b220bebf4ba737": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "292bf40c-4b4a-4b1d-9e6d-940af2ada3fb",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
