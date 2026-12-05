@@ -1,0 +1,29 @@
+apps/cli/src/platform-fixtures.ts
+  s_c0a85bc6745d6e::t_ee9350eabdc9d9 207,215,223,226-241
+apps/cli/src/platform-worktree-fs.test.ts
+  s_c0a85bc6745d6e::t_ff07dc422c5425 47,52-55
+apps/cli/src/platform-worktree-fs.ts
+  s_c0a85bc6745d6e::t_dddb3871d72a2f 14,86-107,114,124
+apps/cli/src/platform.ts
+  s_c0a85bc6745d6e::t_c305867a168b7f 344-345,347-350
+apps/cli/src/rpc.ts
+  s_c0a85bc6745d6e::t_2dd0aad62af52b 374
+apps/cli/src/worktree-commands.ts
+  s_c0a85bc6745d6e::t_f087524bf6ccd9 16,50-60,63,74,83,88,98,105,111,119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "90174cb790b28de89112a2c331bcfaaf50a1dfdf",
+  "prompts": {},
+  "sessions": {
+    "s_c0a85bc6745d6e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4a0cca04-1c24-48c7-b74f-3592306017b8",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
