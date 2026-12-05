@@ -307,15 +307,15 @@ layer(NodeServices.layer)((it) => {
       yield* scripted.emit(conditionStateOf(issue, notBlockedVerdict(false, "Blocked by #7")));
       yield* TestClock.adjust("1 second");
       const waiting = readyDurationsOf(yield* Metric.snapshot);
-      assert.strictEqual(waiting.change.count - before.change.count, 0);
       assert.strictEqual(waiting.revision.count - before.revision.count, 0);
 
       yield* scripted.emit(conditionStateOf(issue, notBlockedVerdict(true)));
       yield* TestClock.adjust("1 second");
       const ready = readyDurationsOf(yield* Metric.snapshot);
       assert.strictEqual(ready.revision.count - waiting.revision.count, 1);
-      assert.closeTo(ready.revision.sum - waiting.revision.sum, 27 * 60_000, 5_000);
-      assert.closeTo(ready.change.sum - waiting.change.sum, 0, 5_000);
+      assert.strictEqual(ready.revision.sum - waiting.revision.sum, 27 * 60_000 + 1_000);
+      assert.strictEqual(ready.change.count - waiting.change.count, 1);
+      assert.strictEqual(ready.change.sum - waiting.change.sum, 0);
     }).pipe(Effect.scoped),
   );
 });

@@ -189,10 +189,8 @@ const noRows = rowsFingerprint([]);
 const hasReady = (verdicts: ReadonlyArray<Verdict>) => verdicts.some(Verdict.$is("Ready"));
 
 const revisedAtOf = (verdicts: ReadonlyArray<Verdict>) =>
-  Math.min(
-    ...verdicts.flatMap((verdict) =>
-      Verdict.$is("Ready")(verdict) ? [verdict.admission.event.atMillis] : [],
-    ),
+  earliestOf(
+    verdicts.flatMap((verdict) => (Verdict.$is("Ready")(verdict) ? [verdict.admission.event.atMillis] : [])),
   );
 
 const retryAtOf = (verdicts: ReadonlyArray<Verdict>) =>
@@ -353,12 +351,10 @@ export const make = <E>(options: {
       }));
       yield* Effect.annotateCurrentSpan({ verdicts: decision.verdicts.map(({ _tag }) => _tag).join(",") });
       const becameReady = hasReady(decision.verdicts) && !hasReady(previous.verdicts.get(item) ?? []);
-      if (becameReady && changedAtMillis !== null) {
+      const revisedAtMillis = revisedAtOf(decision.verdicts);
+      if (becameReady && changedAtMillis !== null && revisedAtMillis !== null) {
         yield* Metric.update(changeToReadyDuration, Duration.millis(nowMillis - changedAtMillis));
-        yield* Metric.update(
-          revisionToReadyDuration,
-          Duration.millis(nowMillis - revisedAtOf(decision.verdicts)),
-        );
+        yield* Metric.update(revisionToReadyDuration, Duration.millis(nowMillis - revisedAtMillis));
       }
       const retryAtMillis = retryAtOf(decision.verdicts);
       if (retryAtMillis !== null) yield* decideAfter(item, Duration.millis(retryAtMillis - nowMillis));
