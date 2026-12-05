@@ -1,0 +1,29 @@
+apps/cli/src/platform-setup-command.test.ts
+  s_e2ee3803420c3d::t_e9fdfd5c1378af 8,11-12,23-24
+packages/engine/GLOSSARY-coordination.md
+  s_e2ee3803420c3d::t_76f54b1e31484f 22
+packages/engine/src/worktree-ensure.test.ts
+  s_e2ee3803420c3d::t_e59656431cd38d 296-300
+packages/engine/src/worktree-fixtures.ts
+  s_e2ee3803420c3d::t_d94c08fbecad57 67-69,187-188
+packages/engine/src/worktree-fs.ts
+  s_e2ee3803420c3d::t_02f14d3db3fed4 21
+packages/engine/src/worktree-setup-tool.ts
+  s_e2ee3803420c3d::t_4a635e51d98961 23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a0ef7a7d8c75ce838aecc2f594acd803f442b3f3",
+  "prompts": {},
+  "sessions": {
+    "s_e2ee3803420c3d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d91f36b2-82a2-4330-a9e6-0e501169b3c6",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
