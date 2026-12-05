@@ -16,6 +16,7 @@ import {
 } from "./git-operation-record";
 import { parseDivergence, parseRefObjects, parseWorktrees } from "./git-output";
 import { describe, recoverNotFound } from "./platform-failure";
+import { seatbeltSetupSandboxLayer } from "./platform-setup-sandbox";
 import { captureWith, timeoutMessage } from "./platform-subprocess";
 import { worktreeFsLayer } from "./platform-worktree-fs";
 
@@ -340,6 +341,8 @@ export const contextFsLayer = Layer.effect(
   }),
 );
 
+const confinedWorktreeFsLayer = worktreeFsLayer.pipe(Layer.provide(seatbeltSetupSandboxLayer));
+
 export const worktreeManagerLayer = Worktree.managerLayer.pipe(
-  Layer.provide(Layer.mergeAll(gitLayer, worktreeFsLayer)),
+  Layer.provide(Layer.mergeAll(gitLayer, confinedWorktreeFsLayer)),
 );
