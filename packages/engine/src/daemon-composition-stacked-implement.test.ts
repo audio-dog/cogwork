@@ -118,12 +118,25 @@ const githubRepository = () => {
 
   const routes: ReadonlyArray<Route> = [
     { method: "GET", path: /^\/user$/, respond: () => json({ login: "owner" }) },
+    {
+      method: "GET",
+      path: /\/collaborators\/maintainer\/permission$/,
+      respond: () => json({ permission: "write" }),
+    },
     { method: "POST", path: /^\/graphql$/, respond: () => json(closingReferences()) },
     {
       method: "GET",
       path: /\/issues\/(\d+)\/dependencies\/blocked_by$/,
       respond: (_request, number) =>
         json([{ number: blockerOf.get(number) ?? 0, state: "open", repository_url: repository }]),
+    },
+    {
+      method: "GET",
+      path: /\/issues\/(\d+)\/events$/,
+      respond: () =>
+        json([
+          { id: 1, event: "labeled", label: { name: "ready-for-agent" }, created_at: "2026-11-01T12:00:00Z" },
+        ]),
     },
     {
       method: "GET",
