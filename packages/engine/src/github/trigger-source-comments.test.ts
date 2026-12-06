@@ -19,6 +19,7 @@ import {
   registryState,
   subscription,
   trustedPull,
+  noStackedOn,
 } from "./trigger-source-fixtures";
 
 describe("GitHub Trigger sources", () => {
@@ -136,9 +137,11 @@ describe("GitHub Trigger sources", () => {
         githubTrackerInstance(client, Effect.succeed({ ...botRegistryState })).observe([
           subscription("github.new-comment-from-person", "comment", [{ id: "label", value: "needs-triage" }]),
         ]),
-        githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...botRegistryState })).observe([
-          subscription("github.new-review-comment-from-person", "review"),
-        ]),
+        githubPullRequestTriggerSourceOf(
+          client,
+          Effect.succeed({ ...botRegistryState }),
+          noStackedOn,
+        ).observe([subscription("github.new-review-comment-from-person", "review")]),
       ];
       const observed = yield* Effect.forEach(
         sources,

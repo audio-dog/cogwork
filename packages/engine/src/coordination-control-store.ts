@@ -30,8 +30,8 @@ import {
   CoordinationError,
   type CoordinationLedger,
   coordinationFromAuthority,
-  type StackedOnRecord,
 } from "./coordination";
+import type { StackedOnRecord } from "./source-control";
 
 const StoredClaimEvent = Schema.Struct({
   sequence: Schema.Finite,

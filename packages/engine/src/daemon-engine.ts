@@ -34,7 +34,7 @@ import { granolaSourceOf } from "./granola-source";
 import { granolaSourceAdaptersOf } from "./granola-source-adapters";
 import * as Harness from "./harness";
 import { layer as harnessReadinessLayer } from "./harness-readiness";
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker, IssueTrackerError } from "./issue-tracker";
 import { routedLayer as issueTrackerRoutedLayer } from "./issue-tracker-router";
 import * as Linear from "./linear";
 import * as McpSkill from "./mcp-skill";
@@ -57,7 +57,7 @@ import * as SessionStore from "./session-store";
 import { httpClientLayer as slackClientLayer } from "./slack-client";
 import { make as makeSlackSource } from "./slack-source";
 import { layer as slackWriteLayer } from "./slack-write";
-import { SourceControlProvider } from "./source-control";
+import { SourceControlProvider, type StackedOnRead } from "./source-control";
 import { layer as toolGateLayer } from "./tool-gate";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";
 import { layer as triggerObservationLayer } from "./trigger-observation";
@@ -104,7 +104,7 @@ export interface HostAdapters<E = never, R = never> {
 
 const providerTriggerSourcesLayer = <E, R>(
   dependencies: Layer.Layer<
-    IssueTracker | SourceControlProvider | WorkspaceRegistry | WorkflowArtifactStore,
+    Coordination | IssueTracker | SourceControlProvider | WorkspaceRegistry | WorkflowArtifactStore,
     E,
     R
   >,
@@ -116,10 +116,20 @@ const providerTriggerSourcesLayer = <E, R>(
       const provider = yield* SourceControlProvider;
       const registry = yield* WorkspaceRegistry;
       const artifacts = yield* WorkflowArtifactStore;
+      const coordination = yield* Coordination;
+      const stackedOnIn: StackedOnRead = (workspace) =>
+        coordination
+          .stackedOnIn(workspace)
+          .pipe(
+            Effect.mapError(
+              ({ message, retryable }) =>
+                new IssueTrackerError({ reason: "unavailable", retryable, message }),
+            ),
+          );
       const sources = [
         trackerTriggerSourceOf("github", tracker, provider.openPullRequests, registry.state, artifacts),
         trackerTriggerSourceOf("linear", tracker, provider.openPullRequests, registry.state, artifacts),
-        ...(provider.triggerSources ?? []),
+        ...(provider.triggerSourcesOf?.(stackedOnIn) ?? []),
       ];
       return combineTriggerSources([...sources, clockSourceOf(sources)]);
     }),
@@ -156,9 +166,6 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
     Layer.provideMerge(controlStore),
   );
   const issueTracker = issueTrackerAdapters.pipe(Layer.provide(registry));
-  const providerTriggerSources = providerTriggerSourcesLayer(
-    Layer.mergeAll(issueTracker, registry, workflowArtifacts),
-  );
   const performanceIssueFiler = GitHub.performanceIssueFilerLayer(adapters.performanceIssueWorkspace).pipe(
     Layer.provide(githubClient),
     Layer.provide(registry),
@@ -200,6 +207,9 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
   const coordination = Layer.effect(Coordination, withWriteSignals(withParkNotices(Coordination))).pipe(
     Layer.provide(controlStoreCoordinationLayer),
     Layer.provide(Layer.mergeAll(controlStore, issueTracker, registry, coordinationWritesLayer)),
+  );
+  const providerTriggerSources = providerTriggerSourcesLayer(
+    Layer.mergeAll(coordination, issueTracker, registry, workflowArtifacts),
   );
   const workflowActionPlans = workflowActionPlanStoreLayer.pipe(Layer.provide(controlStore));
   const triggerSources: Layer.Layer<

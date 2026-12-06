@@ -1,10 +1,13 @@
 import type {
   PrSummary,
   ReadyToMergeItem,
+  StackedOn,
+  TrackerItem,
   WorkflowActionArtifact,
   WorkflowActionOrigin,
   WorkflowReviewComment,
   WorkItemRef,
+  WorkspaceId,
 } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -59,7 +62,11 @@ interface PullRequestBranches {
 
 export type PullRequestState =
   | (PullRequestBranches & { readonly state: "open" | "closed" })
-  | (PullRequestBranches & { readonly state: "merged"; readonly mergeCommit: string });
+  | (PullRequestBranches & {
+      readonly state: "merged";
+      readonly mergeCommit: string;
+      readonly mergedAtMillis: number;
+    });
 
 export interface PullRequestChangedFile {
   readonly path: string;
@@ -98,8 +105,17 @@ export interface WorkflowPullRequestInput extends OpenPullRequestInput {
   readonly origin: WorkflowActionOrigin;
 }
 
+export interface StackedOnRecord {
+  readonly item: TrackerItem;
+  readonly stackedOn: StackedOn;
+}
+
+export type StackedOnRead = (
+  workspace: WorkspaceId,
+) => Effect.Effect<ReadonlyArray<StackedOnRecord>, IssueTrackerError>;
+
 export interface SourceControlProviderService {
-  readonly triggerSources?: ReadonlyArray<TriggerSource>;
+  readonly triggerSourcesOf?: (stackedOnIn: StackedOnRead) => ReadonlyArray<TriggerSource>;
   readonly workflowCatalogContribution: WorkflowCatalogContribution;
   readonly readyToMerge: (
     workspace: RegisteredWorkspace,
