@@ -207,35 +207,41 @@ describe("Tracker Trigger source", () => {
     }),
   );
 
-  it.effect("restarts after a failed read from the cursor of the last successful read", () =>
-    Effect.gen(function* () {
-      const changedReads: Array<number> = [];
-      const reads = tracker({});
-      const source = sourceOf("github", {
-        ...reads,
-        openItemsChangedSince: (_workspace, sinceMillisFor) => {
-          changedReads.push(sinceMillisFor(repository));
-          return changedReads.length === 2
-            ? Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "GitHub returned 502" }))
-            : Effect.succeed(repositoryRead([]));
-        },
-      });
-      const commented = [subscription(newCommentKey, "commented")];
-      yield* TestClock.setTime(864_000_000);
-      const failing = yield* source
-        .observe(commented)
-        .pipe(Stream.runDrain, Effect.forkChild({ startImmediately: true }));
-      yield* Effect.yieldNow;
-      yield* TestClock.adjust("60 seconds");
-      yield* Fiber.await(failing);
-      const restarted = yield* source
-        .observe(commented)
-        .pipe(Stream.runDrain, Effect.forkChild({ startImmediately: true }));
-      yield* Effect.yieldNow;
-      yield* Fiber.interrupt(restarted);
+  it.effect(
+    "reads a Workspace again after a failed read from the cursor of its last successful read, naming it in health",
+    () =>
+      Effect.gen(function* () {
+        const changedReads: Array<number> = [];
 
-      assert.deepStrictEqual(changedReads, [259_170_000, 863_970_000, 863_970_000]);
-    }),
+        const reads = tracker({});
+        const source = sourceOf("github", {
+          ...reads,
+          openItemsChangedSince: (_workspace, sinceMillisFor) => {
+            changedReads.push(sinceMillisFor(repository));
+            return changedReads.length === 2
+              ? Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "GitHub returned 502" }))
+              : Effect.succeed(repositoryRead([]));
+          },
+        });
+        const health = yield* Ref.make<ReadonlyArray<string | null>>([]);
+        yield* TestClock.setTime(864_000_000);
+        const observing = yield* source
+          .observe([subscription(newCommentKey, "commented")], undefined, (message) =>
+            Ref.update(health, (messages) => [...messages, message]),
+          )
+          .pipe(Stream.runDrain, Effect.forkChild({ startImmediately: true }));
+        yield* Effect.yieldNow;
+        yield* TestClock.adjust("60 seconds");
+        yield* TestClock.adjust("60 seconds");
+        yield* Fiber.interrupt(observing);
+
+        assert.deepStrictEqual(changedReads, [259_170_000, 863_970_000, 863_970_000]);
+        assert.deepStrictEqual(yield* Ref.get(health), [
+          null,
+          "GitHub returned 502 (workspace github-workspace)",
+          null,
+        ]);
+      }),
   );
 
   it.effect("bounds the first read of a Workspace that a restart gives its first subscription", () =>

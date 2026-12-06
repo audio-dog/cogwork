@@ -91,6 +91,7 @@ describe("GitHub Trigger source after Start over", () => {
       yield* source.startOver(keyOf(firstIssue));
       yield* readGate.open;
       yield* Effect.yieldNow;
+      yield* Effect.yieldNow;
       yield* Fiber.interrupt(observing);
 
       assert.deepStrictEqual((yield* Ref.get(reported)).slice(beforeStartOver.length), [keyOf(firstIssue)]);

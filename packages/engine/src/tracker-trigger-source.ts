@@ -24,12 +24,7 @@ import {
   type TrackerTargetRead,
 } from "./issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "./projector";
-import {
-  itemReportOf,
-  type ProviderPollCheckpoint,
-  providerPollingStream,
-  type WorkspaceConditions,
-} from "./provider-polling-stream";
+import { itemReportOf, providerPollingStream, type WorkspaceConditions } from "./provider-polling-stream";
 import {
   catchUpParameter,
   catchUpSince,
@@ -65,11 +60,9 @@ import { type BlockerReads, stackSelectionOf } from "./tracker-trigger-source-st
 import {
   ConditionState,
   filterResultsOf,
-  healthMessageOf,
   ItemRead,
   SourceFailure,
   type TriggerEvent,
-  type TriggerHealthReport,
   type TriggerSource,
   type TriggerSubscription,
 } from "./trigger-source";
@@ -302,16 +295,11 @@ export const trackerTriggerSourceOf = (
     state: WorkspacePollState,
     subscriptions: ReadonlyArray<TriggerSubscription>,
     workspace: RegisteredWorkspace,
-    now: number,
   ) {
+    const now = yield* Clock.currentTimeMillis;
     const workspaceId = workspace.config.id;
     const cursors = state.targets;
     const selected = workspaceSubscriptions(workspaceId, subscriptions);
-    if (selected.length === 0) {
-      const unread: WorkspacePollState = { ...state, kept: new Map() };
-      const conditions: WorkspaceConditions = { workspace: workspaceId, states: [], unread: new Set() };
-      return { events: [], conditions, state: unread, failures: [], workspace: workspaceId };
-    }
     const occurrences = selected.filter(({ entry }) => !conditionEntries.has(entry));
     const [changed, labelled] = yield* Effect.all(
       [
@@ -348,7 +336,7 @@ export const trackerTriggerSourceOf = (
     const failedItems = new Set(itemFailures.map(({ item }) => item));
     const readEveryItem = ({ items: listed }: TrackerTargetRead) =>
       !listed.some(({ id }) => failedItems.has(id));
-    const next: WorkspacePollState = {
+    const cursor: WorkspacePollState = {
       targets: new Map([
         ...cursors,
         ...changed.targets
@@ -363,7 +351,6 @@ export const trackerTriggerSourceOf = (
     const undatedItems = new Set(observations.flatMap(({ id, state }) => (Option.isNone(state) ? [id] : [])));
     const isUnread = ({ id }: ListedTrackerItem) => failedItems.has(id) || undatedItems.has(id);
     const conditions: WorkspaceConditions = {
-      workspace: workspaceId,
       states: observations.flatMap(({ state }) =>
         Option.toArray(Option.filter(state, ({ conditions }) => conditions.length > 0)),
       ),
@@ -374,45 +361,15 @@ export const trackerTriggerSourceOf = (
     return {
       events: observations.flatMap(({ events }) => events),
       conditions,
-      state: next,
+      cursor,
       failures: [
-        ...triggerReads.flatMap(({ failures }) =>
-          failures.map(({ target, error }) => `${target}: ${error.message} (workspace ${workspaceId})`),
-        ),
-        ...itemFailures.map(({ message }) => message),
+        ...new Set([
+          ...triggerReads.flatMap(({ failures }) =>
+            failures.map(({ target, error }) => `${target}: ${error.message} (workspace ${workspaceId})`),
+          ),
+          ...itemFailures.map(({ message }) => message),
+        ]),
       ],
-      workspace: workspaceId,
-    };
-  });
-
-  const read = Effect.fn("TrackerTriggerSource.read")(function* (
-    subscriptions: ReadonlyArray<TriggerSubscription>,
-    checkpoint: ProviderPollCheckpoint<WorkspacePollState>,
-    reportHealth: TriggerHealthReport | undefined,
-  ) {
-    const now = yield* Clock.currentTimeMillis;
-    const state = yield* registry;
-    const workspaces = state.workspaces.filter(({ config }) => config.issueTracker.type === system);
-    const reads = yield* Effect.forEach(
-      workspaces,
-      (workspace) =>
-        readWorkspace(
-          checkpoint.cursors.get(workspace.config.id) ?? emptyPollState,
-          subscriptions,
-          workspace,
-          now,
-        ),
-      { concurrency: 1 },
-    );
-    const failures = [...new Set(reads.flatMap(({ failures }) => failures))];
-    yield* reportHealth?.(healthMessageOf(failures)) ?? Effect.void;
-    return {
-      events: reads.flatMap(({ events }) => events),
-      conditions: reads.map(({ conditions }) => conditions),
-      cursors: new Map([
-        ...checkpoint.cursors,
-        ...reads.map(({ workspace, state }) => [workspace, state] as const),
-      ]),
     };
   });
 
@@ -426,7 +383,7 @@ export const trackerTriggerSourceOf = (
     const selected = workspaceSubscriptions(ref.workspace, subscriptions);
     if (workspace?.config.issueTracker.type !== system || selected.length === 0) return Option.none();
     const item = yield* issueTracker.readItem(workspace, ref.id);
-    if (item === null) return itemReportOf(ref.workspace, []);
+    if (item === null) return itemReportOf([]);
     const now = yield* Clock.currentTimeMillis;
     const observed = yield* observeItem(
       workspace,
@@ -439,7 +396,7 @@ export const trackerTriggerSourceOf = (
     const dated = Option.all(
       observed.map(({ state, events }) => Option.map(state, (dated) => ({ state: dated, events }))),
     );
-    return Option.flatMap(dated, (reports) => itemReportOf(ref.workspace, reports));
+    return Option.flatMap(dated, itemReportOf);
   });
 
   const unreadable = (message: string) =>
@@ -478,10 +435,18 @@ export const trackerTriggerSourceOf = (
       { system, readers: { label: workspaceOptionReader(system, registry, issueTracker.listLabels) } },
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
-      pollingStream.observe(
-        (checkpoint) => read(subscriptions, checkpoint, reportHealth),
-        (item) => readItemReport(subscriptions, item),
-      ),
+      pollingStream.observe({
+        workspaces: Effect.map(registry, ({ workspaces }) =>
+          workspaces.filter(
+            ({ config }) =>
+              config.issueTracker.type === system &&
+              workspaceSubscriptions(config.id, subscriptions).length > 0,
+          ),
+        ),
+        read: (workspace, cursor) => readWorkspace(cursor ?? emptyPollState, subscriptions, workspace),
+        readReport: (item) => readItemReport(subscriptions, item),
+        reportHealth,
+      }),
     readItem,
     startOver: pollingStream.startOver,
     readNow: pollingStream.readNow,
