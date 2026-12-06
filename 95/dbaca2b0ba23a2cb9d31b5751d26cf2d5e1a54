@@ -1,0 +1,29 @@
+docs/spec/customizable-workflows-workflow-templates.md
+  s_14ee27999ea8a3::t_bb884986488609 11
+packages/engine/operating-instructions/stacked-follow-up-agent/INSTRUCTIONS.md
+  s_14ee27999ea8a3::t_3bb86c7144aefa 12
+packages/engine/operating-instructions/stacked-follow-up-agent/INTEGRATE-BASE.md
+  s_14ee27999ea8a3::t_dce26b3f5d9654 38
+packages/engine/src/daemon-composition-behind-merged.test.ts
+  s_14ee27999ea8a3::t_7443461b9cb5c9 63,76,106
+packages/engine/src/github/pull-request-behind-merged.ts
+  s_14ee27999ea8a3::t_b63bf05d1c1525 53,57
+packages/engine/src/github/pull-request-prose.ts
+  s_14ee27999ea8a3::t_d61a1598d678f0 1,120-121,124-126,128-133,158
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "95dbaca2b0ba23a2cb9d31b5751d26cf2d5e1a54",
+  "prompts": {},
+  "sessions": {
+    "s_14ee27999ea8a3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bde3507d-ced1-42ec-925e-f662707e5d9f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
