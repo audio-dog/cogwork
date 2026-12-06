@@ -8,6 +8,7 @@ import {
   WorkspaceRecord,
   type WorkspaceRegistration,
   type WorkspaceUpdate,
+  WorktreeSetup,
 } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
@@ -49,7 +50,7 @@ const LegacyGitHubRepository = Schema.Struct({
 export const WorkspaceBindingColumns = Schema.Struct({
   mcpSkills: Schema.NullOr(Schema.fromJsonString(McpSkills)),
   worktreeLinkPaths: Schema.NullOr(Schema.fromJsonString(WorktreeValues)),
-  worktreeSetup: Schema.NullOr(Schema.fromJsonString(WorktreeValues)),
+  worktreeSetup: Schema.NullOr(Schema.fromJsonString(WorktreeSetup)),
 });
 export const decodeWorkspaceId = Schema.decodeUnknownEffect(WorkspaceId);
 export const decodeWorkspaceIdOption = Schema.decodeUnknownOption(WorkspaceId);
@@ -69,6 +70,7 @@ const encodeIssueTracker = Schema.encodeEffect(Schema.fromJsonString(IssueTracke
 const encodeSourceControl = Schema.encodeEffect(Schema.fromJsonString(SourceControlConfig));
 const encodeMcpSkills = Schema.encodeEffect(Schema.fromJsonString(McpSkills));
 const encodeWorktreeValues = Schema.encodeEffect(Schema.fromJsonString(WorktreeValues));
+const encodeWorktreeSetup = Schema.encodeEffect(Schema.fromJsonString(WorktreeSetup));
 
 const encodePresent = <A>(
   encode: (value: A) => Effect.Effect<string, Schema.SchemaError>,
@@ -84,7 +86,7 @@ const encodeJsonColumns = (
       sourceControl: encodePresent(encodeSourceControl, config.sourceControl),
       mcpSkills: encodePresent(encodeMcpSkills, config.mcpSkills),
       linkPaths: encodePresent(encodeWorktreeValues, config.worktrees?.linkPaths),
-      setup: encodePresent(encodeWorktreeValues, config.worktrees?.setup),
+      setup: encodePresent(encodeWorktreeSetup, config.worktrees?.setup),
     },
     { concurrency: 1 },
   ).pipe(Effect.orDie);

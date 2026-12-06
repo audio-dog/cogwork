@@ -25,26 +25,28 @@ import {
 } from "./issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "./projector";
 import {
+  itemReportOf,
+  type ProviderPollCheckpoint,
+  providerPollingStream,
+  type WorkspaceConditions,
+} from "./provider-polling-stream";
+import {
   catchUpParameter,
   catchUpSince,
   conditionEntryKeys,
   filterVerdictsOf,
   isolateProviderItemRead,
-  itemReportOf,
   blockersHaveOpenPullRequestsFilter,
   issueEndReason,
   issueNotBlockedFilter,
   labelsReadEveryPoll,
   liveParameter,
-  type ProviderPollCheckpoint,
   parameterValue,
   providerCursorAfterRead,
-  providerPollingStream,
   providerSubject,
   sourceFailure,
   triggerEntry,
   workspaceOptionReader,
-  type WorkspaceConditions,
   workspaceSubscriptions,
 } from "./provider-trigger-source";
 import type { OpenPullRequest, SourceControlProviderService } from "./source-control";

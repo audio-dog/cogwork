@@ -22,6 +22,7 @@ import * as Semaphore from "effect/Semaphore";
 import { Coordination, type CoordinationGate, type CoordinationView, defaultClaimant } from "./coordination";
 import { CoordinationWrites } from "./coordination-writes";
 import { providerPollInterval } from "./provider-trigger-source";
+import { StackSelection } from "./stack-selection";
 import {
   admissionIsOlder,
   admissionKey,
@@ -59,6 +60,7 @@ export interface ItemFacts {
   readonly enabled: ReadonlySet<WorkflowId>;
   readonly view: CoordinationView;
   readonly readAtMillis: number;
+  readonly stackSelection?: StackSelection;
 }
 
 interface DecisionContext {
@@ -142,6 +144,14 @@ const verdictRules: ReadonlyArray<(input: VerdictInput) => Verdict | null> = [
       : Verdict.Waiting({ admission, reason: reasons.join(", "), readAtMillis: facts.readAtMillis }),
 ];
 
+const offeredStackOf = (admission: TriggerAdmission, { view, stackSelection }: ItemFacts) => {
+  const offered =
+    view.stackedOn === null ? stackSelection : StackSelection.cases.StackedOn.make(view.stackedOn);
+  return offered === undefined
+    ? admission
+    : { ...admission, event: { ...admission.event, stackSelection: offered } };
+};
+
 const verdictOf =
   (facts: ItemFacts, filterNames: DecisionContext["filterNames"]) => (admission: TriggerAdmission) => {
     const input = {
@@ -155,7 +165,10 @@ const verdictOf =
         .values()
         .map((rule) => rule(input))
         .find(Predicate.isNotNull) ??
-      Verdict.Ready({ admission, actedOn: facts.view.actedOn(admission.subscription.workflow) })
+      Verdict.Ready({
+        admission: offeredStackOf(admission, facts),
+        actedOn: facts.view.actedOn(admission.subscription.workflow),
+      })
     );
   };
 
@@ -334,6 +347,7 @@ export const make = <E>(options: {
         enabled: current.enabled,
         view,
         readAtMillis: nowMillis,
+        stackSelection: yield* conditionState.stackOf(item),
       });
       yield* withdraw(decision.withdrawn);
       yield* conditionState.settle(decision.conditions);

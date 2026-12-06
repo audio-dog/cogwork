@@ -6,7 +6,7 @@ import { TestClock } from "effect/testing";
 
 import type { IssueTrackerError } from "../issue-tracker";
 import { GitHubClient, type GitHubClientService } from "./client";
-import { hangingResponse, jsonResponse, repo, withFetchClient } from "./client-fixtures";
+import { hangingResponse, jsonResponse, repo, requestUrl, withFetchClient } from "./client-fixtures";
 
 const controlledJsonResponse = (status: number) => {
   const body = Promise.withResolvers<ReadableStreamDefaultController<Uint8Array>>();
@@ -164,5 +164,80 @@ describe("GitHub client", () => {
       assert.isFalse(issueTrackerErrorIsPermanent(error));
       assert.strictEqual(unreadableForbiddenFetch.mock.calls.length, 1);
     }).pipe(withFetchClient(unreadableForbiddenFetch)),
+  );
+});
+
+describe("GitHub response cache", () => {
+  const mebibytes = 1024 * 1024;
+
+  const headOf = (input: RequestInfo | URL) => requestUrl(input).pathname.split("...").at(-1) ?? "";
+
+  const compareFetch = (patchBytes: (head: string) => number) =>
+    vi.fn<typeof globalThis.fetch>((input, init) =>
+      Promise.resolve(
+        new Request(input, init).headers.has("if-none-match")
+          ? new Response(null, { status: 304 })
+          : jsonResponse(
+              {
+                files: [
+                  {
+                    filename: "src/index.ts",
+                    status: "modified",
+                    additions: 1,
+                    deletions: 0,
+                    changes: 1,
+                    patch: "x".repeat(patchBytes(headOf(input))),
+                  },
+                ],
+              },
+              200,
+              { etag: `"${requestUrl(input).pathname}"` },
+            ),
+      ),
+    );
+
+  const conditionalReads = (fetch: ReturnType<typeof compareFetch>) =>
+    fetch.mock.calls.map(([input, init]) => [
+      headOf(input),
+      new Request(input, init).headers.has("if-none-match"),
+    ]);
+
+  const readHeads = (heads: ReadonlyArray<string>) =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      return yield* Effect.forEach(heads, (head) => client.listPullFiles(repo, "base", head), {
+        concurrency: 1,
+      });
+    });
+
+  const overBudgetTogetherFetch = compareFetch(() => 12 * mebibytes);
+
+  it.effect("evicts the least recently used response when the cache exceeds its byte budget", () =>
+    Effect.gen(function* () {
+      yield* readHeads(["a", "b", "a", "c", "a", "b"]);
+      assert.deepStrictEqual(conditionalReads(overBudgetTogetherFetch), [
+        ["a", false],
+        ["b", false],
+        ["a", true],
+        ["c", false],
+        ["a", true],
+        ["b", false],
+      ]);
+    }).pipe(withFetchClient(overBudgetTogetherFetch)),
+  );
+
+  const overBudgetAloneFetch = compareFetch((head) => (head === "large" ? 33 * mebibytes : 1));
+
+  it.effect("returns a response larger than the byte budget without caching it", () =>
+    Effect.gen(function* () {
+      const reads = yield* readHeads(["small", "large", "large", "small"]);
+      assert.strictEqual(reads[2]?.[0]?.patch?.length, 33 * mebibytes);
+      assert.deepStrictEqual(conditionalReads(overBudgetAloneFetch), [
+        ["small", false],
+        ["large", false],
+        ["large", false],
+        ["small", true],
+      ]);
+    }).pipe(withFetchClient(overBudgetAloneFetch)),
   );
 });
