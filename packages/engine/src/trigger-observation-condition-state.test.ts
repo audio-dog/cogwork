@@ -21,6 +21,7 @@ import { TestClock } from "effect/testing";
 import { bootControlStoreLayer } from "./control-store";
 import { makeControlStoreCoordination } from "./coordination-control-store";
 import { CoordinationWrites, layer as coordinationWritesLayer } from "./coordination-writes";
+import { StackSelection } from "./stack-selection";
 import { trackerTriggerEntries } from "./tracker-trigger-source";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
 import { make as makeConditionState } from "./trigger-observation-condition-state";
@@ -326,6 +327,23 @@ layer(NodeServices.layer)((it) => {
       }).pipe(Effect.scoped),
   );
 
+  it.effect("holds the stack selection of the latest read of an item, and decides the item again", () =>
+    Effect.gen(function* () {
+      const decided = yield* Ref.make<ReadonlyArray<string>>([]);
+      const held = yield* makeConditionState((item) => Ref.update(decided, (current) => [...current, item]));
+      const event = passingIssue("#1");
+      const observed = StackSelection.cases.StackedOn.make({ pullRequest: 10, headBranch: "1", stack: null });
+      const live = StackSelection.cases.StackedOn.make({ pullRequest: 11, headBranch: "2", stack: 4 });
+      yield* held.report(keyOf(event.key), [event], observed);
+      yield* held.refreshRead(keyOf(event.key), { filters: [], stackSelection: live });
+
+      assert.deepStrictEqual(
+        { stack: yield* held.stackOf(keyOf(event.key)), decided: yield* Ref.get(decided) },
+        { stack: live, decided: [keyOf(event.key), keyOf(event.key)] },
+      );
+    }),
+  );
+
   it.effect("keeps the verdict of a filter that a read of one item did not decide", () =>
     Effect.gen(function* () {
       const stackKey = WorkflowCatalogKey.make("github.blockers-have-open-pull-requests");
@@ -333,9 +351,9 @@ layer(NodeServices.layer)((it) => {
       const passing = passingIssue("#1");
       const event = { ...passing, passes: [notBlockedKey, stackKey] };
       yield* held.report(keyOf(event.key), [event]);
-      yield* held.refreshFilters(keyOf(event.key), [
-        { filter: notBlockedKey, holds: false, reason: "blocked by #5" },
-      ]);
+      yield* held.refreshRead(keyOf(event.key), {
+        filters: [{ filter: notBlockedKey, holds: false, reason: "blocked by #5" }],
+      });
 
       assert.deepStrictEqual(
         (yield* held.heldOf(keyOf(event.key))).map(({ passes, failureReasons }) => ({

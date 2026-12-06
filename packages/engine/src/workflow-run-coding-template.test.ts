@@ -134,6 +134,7 @@ const codingWorkspace = {
       connectionId: ConnectionId.make("github/owner"),
     },
     linearHistory: false,
+    worktrees: { setup: "not-needed" },
   }),
 } satisfies RegisteredWorkspace;
 

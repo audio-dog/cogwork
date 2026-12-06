@@ -172,7 +172,10 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
     }),
   );
 
-  it.effect("round-trips worktree and MCP settings through the Control store", () =>
+  it.effect.each([
+    { name: "setup commands and linked paths", worktrees: { setup: ["pnpm install"], linkPaths: [".env"] } },
+    { name: "a not-needed setup", worktrees: { setup: "not-needed" as const } },
+  ])("round-trips worktrees with $name and MCP settings through the Control store", ({ worktrees }) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
@@ -187,7 +190,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
           displayName: "settings",
           checkoutPath,
           issueTracker: { type: "linear", teams: ["ENG"] },
-          worktrees: { setup: ["pnpm install"], linkPaths: [".env"] },
+          worktrees,
           mcpSkills: [
             {
               name: "linear",
@@ -202,10 +205,7 @@ layer(Layer.merge(NodeServices.layer, NodeCrypto.layerSecureRandom))((it) => {
       const reloadedContext = yield* Layer.build(registryLayerAt(storePath));
       const [reloaded] = (yield* Context.get(reloadedContext, WorkspaceRegistry).state).workspaces;
 
-      assert.deepStrictEqual(reloaded?.config.worktrees, {
-        setup: ["pnpm install"],
-        linkPaths: [".env"],
-      });
+      assert.deepStrictEqual(reloaded?.config.worktrees, worktrees);
       assert.deepStrictEqual(reloaded?.config.mcpSkills, [
         {
           name: "linear",

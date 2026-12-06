@@ -4,7 +4,7 @@ import * as Option from "effect/Option";
 
 import { IssueTrackerError } from "../issue-tracker";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
-import { type GitHubRepoRef, repoRefFromRepository } from "./client";
+import { type GitHubRepoRef, type RawPull, repoRefFromRepository } from "./client";
 
 export interface BotWakeMode {
   readonly acceptsAnyComment: boolean;
@@ -55,6 +55,9 @@ const missingSourceControlTarget = () =>
 
 export const sourceControlTarget = (workspace: WorkspaceIssueTrackerBinding) =>
   Effect.fromNullishOr(sourceControlTargetFor(workspace)).pipe(Effect.mapError(missingSourceControlTarget));
+
+export const headAndBaseRevision = (condition: string, pull: RawPull) =>
+  `${condition}:${pull.headSha}:${pull.baseSha ?? "unknown"}`;
 
 export const baseDivergenceOf = (mergeableState: string | null): PrBaseDivergence => {
   if (mergeableState === "dirty") return "conflict";

@@ -36,6 +36,21 @@ const deletesOnlyTheExactBranch = ({
   }).pipe(Effect.provide(fetchLayer(fetch)));
 };
 
+const readsContainment = ({ status, contains }: { readonly status: string; readonly contains: boolean }) => {
+  const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse({ status })));
+  return Effect.gen(function* () {
+    const client = yield* GitHubClient;
+
+    assert.deepStrictEqual(
+      [
+        yield* client.containsCommit(repo, "head-sha", "merge-sha"),
+        fetch.mock.calls.map(([input, init]) => requestLine(new Request(input, init))),
+      ],
+      [contains, ["GET https://api.github.com/repos/colonylabs/cogwork/compare/merge-sha...head-sha"]],
+    );
+  }).pipe(Effect.provide(fetchLayer(fetch)));
+};
+
 describe("GitHub pull request reads", () => {
   const checkRunFetch = vi.fn<typeof globalThis.fetch>(() =>
     Promise.resolve(
@@ -168,6 +183,7 @@ describe("GitHub pull request reads", () => {
     head: { ref: "1451-work-item" },
     base: { ref: "main" },
     merge_commit_sha: "test-merge-sha",
+    merged_at: "2026-12-02T10:00:00Z",
     ...fields,
   });
   const branches = { headBranch: "1451-work-item", baseBranch: "main" };
@@ -190,6 +206,7 @@ describe("GitHub pull request reads", () => {
         ...branches,
         state: "merged",
         mergeCommit: "test-merge-sha",
+        mergedAtMillis: Date.parse("2026-12-02T10:00:00Z"),
       }),
     },
     {
@@ -208,6 +225,13 @@ describe("GitHub pull request reads", () => {
       );
     }).pipe(Effect.provide(fetchLayer(respondingWith(response)))),
   );
+
+  it.effect.each([
+    { status: "ahead", contains: true },
+    { status: "identical", contains: true },
+    { status: "behind", contains: false },
+    { status: "diverged", contains: false },
+  ])("reads a head whose compare with a commit is $status as containing it: $contains", readsContainment);
 
   it.effect.each([
     {

@@ -335,6 +335,7 @@ export const enableGithubWorkflow = Effect.fn("DaemonCompositionTest.enableGithu
       checkoutPath: fixture.checkoutPath,
       issueTracker: { type: githubType, connectionId: connectionIdOf("github", "owner") },
       linearHistory: false,
+      worktrees: { setup: "not-needed" },
     },
   });
   if (!WorkspaceState.guards.Registered(registration)) return assert.fail("Workspace registration failed");
