@@ -1,0 +1,120 @@
+apps/desktop/src/renderer/src/features/workspace-record.test.ts
+  h_46518a29d4dd91 121-151
+apps/desktop/src/renderer/src/features/workspace-record.ts
+  h_46518a29d4dd91 1-8,34,59,95-96,128-129,168
+packages/contracts/src/workspace.ts
+  h_46518a29d4dd91 73-81,87
+packages/engine/GLOSSARY-coordination.md
+  h_46518a29d4dd91 22
+packages/engine/src/coordination-control-store.ts
+  h_46518a29d4dd91 34
+packages/engine/src/coordination.ts
+  h_46518a29d4dd91 28-29
+packages/engine/src/daemon-composition-fixtures.ts
+  h_46518a29d4dd91 338
+packages/engine/src/daemon-composition-stacked-implement.test.ts
+  h_46518a29d4dd91 3,9,21,23,104-105,111,114-115,160-164,183,190-194,197,201,227-238,252-253,255,261,270,273-283,290
+packages/engine/src/daemon-engine.ts
+  h_46518a29d4dd91 37,60,107,119-128,132,211-213
+packages/engine/src/github/client-pulls.test.ts
+  h_46518a29d4dd91 39-53,186,209,229-235
+packages/engine/src/github/client-pulls.ts
+  h_46518a29d4dd91 32,361-370,411
+packages/engine/src/github/client-responses.ts
+  h_46518a29d4dd91 99-104,125-127,234,273-278
+packages/engine/src/github/client-transport.test.ts
+  h_46518a29d4dd91 9,169-243
+packages/engine/src/github/client-transport.ts
+  h_46518a29d4dd91 103,133,136-146,149-163,296-305,310,312
+packages/engine/src/github/performance-issue-filer.test.ts
+  h_46518a29d4dd91 336
+packages/engine/src/github/provider.ts
+  h_46518a29d4dd91 414
+packages/engine/src/github/pull-request-behind-merged.ts
+  h_46518a29d4dd91 1-40
+packages/engine/src/github/pull-request-trigger-source.ts
+  h_46518a29d4dd91 19-24,40,59,64,91-98,142,162,203,265,283,295,320,334,369,388,391,437,457-459
+packages/engine/src/github/source-control-target.ts
+  h_46518a29d4dd91 7,59-61
+packages/engine/src/github/trigger-source-comments.test.ts
+  h_46518a29d4dd91 22,140-144
+packages/engine/src/github/trigger-source-fixtures.ts
+  h_46518a29d4dd91 16,235-236
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  h_46518a29d4dd91 1,11,13,22-24,62,119-123,179-183,218-348
+packages/engine/src/github/trigger-source-pull-request-read.test.ts
+  h_46518a29d4dd91 18,43
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  h_46518a29d4dd91 27,36-40,73,142-146,284-288,337-341,360-364,400-404,425-429
+packages/engine/src/github/trigger-source-start-over.test.ts
+  h_46518a29d4dd91 25,114-118
+packages/engine/src/provider-polling-stream.ts
+  h_46518a29d4dd91 1-291
+packages/engine/src/pull-request-publication-fixtures.ts
+  h_46518a29d4dd91 35
+packages/engine/src/pull-request-publication-verify.test.ts
+  h_46518a29d4dd91 7,20
+packages/engine/src/pull-request-publication.ts
+  h_46518a29d4dd91 26,350
+packages/engine/src/registry-rows.ts
+  h_46518a29d4dd91 11,53,73,89
+packages/engine/src/run-plan-resolution.ts
+  h_46518a29d4dd91 44,51,77,97-98,255-266
+packages/engine/src/scheduler.test.ts
+  h_46518a29d4dd91 3,23,336-396
+packages/engine/src/scheduler.ts
+  h_46518a29d4dd91 20,128,151-155,159
+packages/engine/src/source-control.ts
+  h_46518a29d4dd91 4-5,10,65-69,108-116,118
+packages/engine/src/tracker-trigger-source.ts
+  h_46518a29d4dd91 27-32
+packages/engine/src/trigger-observation-admit.ts
+  h_46518a29d4dd91 122,125,195-197,216
+packages/engine/src/trigger-observation-assignees.test.ts
+  h_46518a29d4dd91 26,97
+packages/engine/src/trigger-observation-condition-state.test.ts
+  h_46518a29d4dd91 24,330-346,354-356
+packages/engine/src/trigger-observation-condition-state.ts
+  h_46518a29d4dd91 11,122,133-155,157-160,173-179,185-186,199
+packages/engine/src/trigger-observation-decide.test.ts
+  h_46518a29d4dd91 2,6,24,67-69,77,98-105,138-153
+packages/engine/src/trigger-observation-eligibility.ts
+  h_46518a29d4dd91 25,63,147-154,168-171,350
+packages/engine/src/trigger-source.ts
+  h_46518a29d4dd91 89,116
+packages/engine/src/workflow-run-coding-template.test.ts
+  h_46518a29d4dd91 137
+packages/engine/src/workflow-run-documents-fixtures.ts
+  h_46518a29d4dd91 186
+packages/engine/src/workflow-run-fixtures.ts
+  h_46518a29d4dd91 35,214,243
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  h_46518a29d4dd91 56
+packages/engine/src/workflow-run-retry.test.ts
+  h_46518a29d4dd91 121
+packages/engine/src/workflow-run-stacked-on.test.ts
+  h_46518a29d4dd91 6-7,14-22,26-48,51-55,58-59
+packages/engine/src/workflow-run-worktree-setup.test.ts
+  h_46518a29d4dd91 1-152
+packages/engine/src/workflow-run.ts
+  h_46518a29d4dd91 7,11,28,36,39,65,89,114-124,182-184,202-203,248
+packages/engine/src/workspace-registry-registration.test.ts
+  h_46518a29d4dd91 175-178,193,208
+packages/engine/src/worktree-link-key.ts
+  h_46518a29d4dd91 1-3,20-22
+packages/engine/src/worktree-settings.ts
+  h_46518a29d4dd91 1-2,8,17-21
+packages/engine/src/worktree.ts
+  h_46518a29d4dd91 1,135-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7ec76b57685bf9b2819ce8261211d83a2a66bd6f",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
