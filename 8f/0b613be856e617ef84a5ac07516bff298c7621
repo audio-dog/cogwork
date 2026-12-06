@@ -1,0 +1,35 @@
+docs/spec/customizable-workflows-trigger-observation.md
+  s_9893df40796540::t_7baa306e191c65 5-6
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_9893df40796540::t_7a08dbe5162211 19,247,252,254-255,257,331,392-399
+packages/engine/src/github/trigger-source-start-over.test.ts
+  s_9893df40796540::t_9fb7f5ec590053 94
+packages/engine/src/provider-polling-stream.test.ts
+  s_9893df40796540::t_3cf1f777d64b6c 1-194
+packages/engine/src/provider-polling-stream.ts
+  s_9893df40796540::t_d78e76bb5b6c41 1-7,9,11,15,19,24-25,28,31,36,43,45-47,50-51,53,59-60,62,77,80,82,89,92,95,142-148,172-196,199,205,207,217,228,230,233-242,244-245,254-299,301-322,325-400,402,405,407-408,411,413
+packages/engine/src/tracker-trigger-source-fixtures.ts
+  s_9893df40796540::t_0d563f3b372e62 33-36
+packages/engine/src/tracker-trigger-source.test.ts
+  s_9893df40796540::t_5f8dacd41cc157 210-236,238-244
+packages/engine/src/tracker-trigger-source.ts
+  s_9893df40796540::t_3103d02da7e828 27,299,339,364,366-371,386,399,438-449
+packages/engine/src/trigger-observation-engine-writes.test.ts
+  s_9893df40796540::t_1c51fd99246d56 103,127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8f0b613be856e617ef84a5ac07516bff298c7621",
+  "prompts": {},
+  "sessions": {
+    "s_9893df40796540": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ffbc74e-d560-4f12-8e21-87bf98839b79",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
