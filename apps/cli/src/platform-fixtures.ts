@@ -22,6 +22,7 @@ import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 
 import { gitLayer } from "./platform";
+import { SetupSandbox } from "./platform-setup-sandbox";
 import { worktreeFsLayer } from "./platform-worktree-fs";
 
 const interruptionGate = Latch.makeUnsafe();
@@ -173,14 +174,21 @@ export const interruptedGitLayer = () =>
     ),
   );
 
-export const hangingWorktreeFsLayer = worktreeFsLayer.pipe(
+const unconfinedSetupSandboxLayer = Layer.succeed(SetupSandbox, {
+  confine: (_operation, worktree, [command, ...args]) =>
+    Effect.succeed(ChildProcess.make(command, args, { cwd: worktree })),
+});
+
+export const unconfinedWorktreeFsLayer = worktreeFsLayer.pipe(Layer.provide(unconfinedSetupSandboxLayer));
+
+export const hangingWorktreeFsLayer = unconfinedWorktreeFsLayer.pipe(
   Layer.provide(Layer.mergeAll(hangingSpawnerLayer, FileSystem.layerNoop({}), Path.layer)),
 );
 
 const worktreeFsLayerWithSpawner = (spawner: ChildProcessSpawner.ChildProcessSpawner["Service"]) =>
-  worktreeFsLayer.pipe(Layer.provide(platformDependenciesWithSpawner(spawner)));
+  unconfinedWorktreeFsLayer.pipe(Layer.provide(platformDependenciesWithSpawner(spawner)));
 
-export const worktreeFsTestLayer = worktreeFsLayer.pipe(Layer.provideMerge(NodeServices.layer));
+export const worktreeFsTestLayer = unconfinedWorktreeFsLayer.pipe(Layer.provideMerge(NodeServices.layer));
 
 const spawnWithHostEnvironment = (command: ChildProcess.Command) => {
   if (!ChildProcess.isStandardCommand(command)) return Effect.die("unsupported command");
@@ -196,6 +204,7 @@ export const setupCommandFailures: ReadonlyArray<{
   readonly command: string;
   readonly exitCode: number;
   readonly expectedMessage: string;
+  readonly expectedOutput: string | undefined;
   readonly stderr?: string;
   readonly stdout?: string;
 }> = [
@@ -203,6 +212,7 @@ export const setupCommandFailures: ReadonlyArray<{
     command: "fail-with-stderr",
     exitCode: 1,
     expectedMessage: "stderr diagnostic",
+    expectedOutput: "stdout diagnostic\n  stderr diagnostic  \n",
     stderr: "  stderr diagnostic  \n",
     stdout: "stdout diagnostic\n",
   },
@@ -210,15 +220,40 @@ export const setupCommandFailures: ReadonlyArray<{
     command: "fail-with-stdout",
     exitCode: 1,
     expectedMessage: "stdout diagnostic",
+    expectedOutput: "  stdout diagnostic  \n",
     stdout: "  stdout diagnostic  \n",
   },
-  { command: "fail-silently", exitCode: 17, expectedMessage: "exited with code 17" },
+  { command: "fail-silently", exitCode: 17, expectedMessage: "exited with code 17", expectedOutput: "" },
+  {
+    command: "fail-to-apply-nested-sandbox",
+    exitCode: 71,
+    expectedMessage:
+      "The cogwork daemon runs inside another sandbox (for example one that a Claude Code or Codex session started), so it cannot sandbox Worktree setup. Restart the daemon outside that sandbox.",
+    expectedOutput: undefined,
+    stderr: "sandbox-exec: sandbox_apply: Operation not permitted\n",
+  },
+  {
+    command: "fail-with-exit-71",
+    exitCode: 71,
+    expectedMessage: "service unavailable",
+    expectedOutput: "service unavailable\n",
+    stderr: "service unavailable\n",
+  },
+  {
+    command: "fail-with-output-and-sandbox-apply-text",
+    exitCode: 71,
+    expectedMessage: "sandbox-exec: sandbox_apply: Operation not permitted",
+    expectedOutput: "installing\nsandbox-exec: sandbox_apply: Operation not permitted\n",
+    stderr: "sandbox-exec: sandbox_apply: Operation not permitted\n",
+    stdout: "installing\n",
+  },
 ];
 
 const spawnSetupFailure = (command: ChildProcess.Command) => {
   if (!ChildProcess.isStandardCommand(command)) return Effect.die("unsupported command");
-  const failure = setupCommandFailures.find(({ command: expected }) => command.command === expected);
-  if (!failure) return Effect.die(`unexpected command: ${command.command}`);
+  const [, script] = command.args;
+  const failure = setupCommandFailures.find(({ command: expected }) => script === expected);
+  if (!failure) return Effect.die(`unexpected command: ${commandText(command)}`);
   return Effect.succeed(exitedProcess(failure.exitCode, failure.stdout, failure.stderr));
 };
 
@@ -255,7 +290,7 @@ const debrisStatDeniedFileSystemLayer: Layer.Layer<FileSystem.FileSystem> = Laye
 
 export const debrisInspectionFailureLayer: Layer.Layer<
   WorktreeFs.WorktreeFs | FileSystem.FileSystem | Path.Path | ChildProcessSpawner.ChildProcessSpawner
-> = worktreeFsLayer.pipe(
+> = unconfinedWorktreeFsLayer.pipe(
   Layer.provideMerge(Layer.mergeAll(debrisStatDeniedFileSystemLayer, NodePath.layer, hangingSpawnerLayer)),
 );
 

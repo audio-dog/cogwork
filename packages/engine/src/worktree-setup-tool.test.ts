@@ -100,7 +100,7 @@ describe("worktree-setup engine tool", () => {
         {
           inputSchema: { type: "object", properties: {}, additionalProperties: false },
           result: { status: "completed" },
-          linked: [{ target: "/repo/.env", linkPath: `${runWorktreePath}/.env` }],
+          linked: [{ root: runWorktreePath, target: "/repo/.env", linkPath: `${runWorktreePath}/.env` }],
           commands: [
             { cwd: runWorktreePath, command: "pnpm install" },
             { cwd: runWorktreePath, command: "pnpm setup-worktree" },
