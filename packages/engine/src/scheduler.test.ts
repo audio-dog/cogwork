@@ -1,5 +1,6 @@
 import { IssueTrackerType, keyOf, WorkItemRef, WorkspaceConfig, WorkspaceId } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -19,6 +20,7 @@ import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { RunLedger, type RunLedgerService } from "./run-ledger";
 import { record, layerMemory as runLedgerLayer } from "./run-ledger-fixtures";
 import { Scheduler, type SchedulerConfig, layer as schedulerLayer } from "./scheduler";
+import { StackSelection } from "./stack-selection";
 import { TriggerObservation } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { WorkflowRun, type WorkflowRunOutcome } from "./workflow-run";
@@ -329,5 +331,66 @@ describe("Scheduler dispatch on change", () => {
 
       assert.deepStrictEqual(yield* startAfter("1 second"), itemOf(first));
     }).pipe(Effect.provide(dispatchLayer(config, [first], finish))),
+  );
+});
+
+const stackedOn = (admission: TriggerAdmission, pullRequest: number): TriggerAdmission => ({
+  ...admission,
+  event: {
+    ...admission.event,
+    stackSelection: StackSelection.cases.StackedOn.make({ pullRequest, headBranch: "1-below", stack: null }),
+  },
+});
+const onBaseBranch = (admission: TriggerAdmission): TriggerAdmission => ({
+  ...admission,
+  event: { ...admission.event, stackSelection: StackSelection.cases.BaseBranch.make({ branch: "main" }) },
+});
+const startsNow = (expected: number) =>
+  Effect.forEach(Array.from({ length: expected + 1 }), () => startAfter(Duration.zero), {
+    concurrency: 1,
+  }).pipe(Effect.map(Arr.getSomes));
+
+describe("Scheduler, items stacked on a pull request", () => {
+  it.effect("starts one Run for each pull request, and the next item on it when that Run ends", () =>
+    Effect.gen(function* () {
+      yield* dispatchOnChange();
+      assert.deepStrictEqual(yield* startsNow(1), [keyOf(first.event.key)]);
+
+      yield* releaseJobs();
+
+      assert.deepStrictEqual(yield* startsNow(1), [keyOf(second.event.key)]);
+    }).pipe(
+      Effect.provide(
+        dispatchLayer(config, [stackedOn(first, 10), stackedOn(second, 10)], Effect.succeed("completed")),
+      ),
+    ),
+  );
+
+  it.effect("starts items stacked on different pull requests and items on the base branch together", () =>
+    Effect.gen(function* () {
+      yield* dispatchOnChange();
+      assert.deepStrictEqual(
+        yield* startsNow(3),
+        [1, 2, 3].map((at) => keyOf(admissionAt(at).event.key)),
+      );
+    }).pipe(
+      Effect.provide(
+        dispatchLayer(
+          config,
+          [stackedOn(first, 10), stackedOn(second, 11), onBaseBranch(admissionAt(3))],
+          Effect.succeed("completed"),
+        ),
+      ),
+    ),
+  );
+
+  it.effect("offers a restacked item again at once", () =>
+    Effect.gen(function* () {
+      yield* releaseJobs();
+      yield* dispatchOnChange();
+
+      assert.deepStrictEqual(yield* startAfter(Duration.zero), itemOf(first));
+      assert.deepStrictEqual(yield* startAfter(Duration.zero), itemOf(first));
+    }).pipe(Effect.provide(dispatchLayer(config, [stackedOn(first, 10)], Effect.succeed("restacked")))),
   );
 });

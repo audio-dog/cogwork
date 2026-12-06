@@ -86,6 +86,7 @@ export const TriggerEvent = Schema.Struct({
     }),
   ),
   assignees: Schema.optional(Schema.Array(Schema.String)),
+  stackSelection: Schema.optionalKey(StackSelection),
 });
 export type TriggerEvent = typeof TriggerEvent.Type;
 
@@ -112,7 +113,7 @@ export const ConditionState = Schema.TaggedStruct("ConditionState", {
   subject: Schema.optional(RunSubject),
   assignees: Schema.Array(Schema.String),
   pullRequest: TriggerEvent.fields.pullRequest,
-  stackSelection: Schema.optionalKey(StackSelection),
+  stackSelection: TriggerEvent.fields.stackSelection,
 });
 export type ConditionState = typeof ConditionState.Type;
 

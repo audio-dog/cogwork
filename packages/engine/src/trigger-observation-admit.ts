@@ -119,9 +119,10 @@ export const make = (
     const observeAndHold = Effect.fn("TriggerObservation.observeAndHold")(function* (
       item: WorkItemKey,
       addressed: ReadonlyArray<TriggerEvent>,
+      stackSelection: StackSelection | undefined,
     ) {
       const observed = yield* Effect.forEach(addressed, firstObserved, { concurrency: 1 });
-      yield* conditionState.report(item, addressed);
+      yield* conditionState.report(item, addressed, stackSelection);
       return observed.flat();
     });
 
@@ -191,7 +192,9 @@ export const make = (
       const addressed = conditionEventsOf(state).filter(
         (event) => addressedSubscriptions(active, event).length > 0,
       );
-      const observed = yield* conditionState.exclusive(observeAndHold(keyOf(state.key), addressed));
+      const observed = yield* conditionState.exclusive(
+        observeAndHold(keyOf(state.key), addressed, state.stackSelection),
+      );
       yield* publishMatches(active, observed);
     });
 
@@ -210,7 +213,7 @@ export const make = (
       read: ItemRead,
     ) {
       if (ItemRead.$is("Ended")(read)) return Recheck.Ended({ reason: read.reason });
-      yield* conditionState.refreshFilters(keyOf(admission.event.key), read.filters);
+      yield* conditionState.refreshRead(keyOf(admission.event.key), read);
       const { passes, failureReasons } = filterResultsOf(read.filters);
       const fresh = { ...admission.event, passes, failureReasons };
       const reasons = failingFilterReasons(published, fresh, filterNames);
