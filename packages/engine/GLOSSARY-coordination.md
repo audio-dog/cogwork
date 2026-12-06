@@ -19,7 +19,7 @@ The git worktree lifecycle for the repos cogwork _drives_: ensure a branch's che
 _Avoid_: Checkout, clone, worktree setup (that is one step the manager runs, not the manager)
 
 **Worktree setup**:
-The linked paths (`linkPaths`) and setup commands (`setup`) a driven workspace's config declares. The Worktree manager runs them in a Run's worktree, outside the sandbox: when it prepares the worktree, and again when a writable Run's agent calls the `worktree-setup` engine tool after it changes a dependency manifest or lockfile. The agent cannot choose the commands or the directory.
+The linked paths (`linkPaths`) and setup commands (`setup`) a driven workspace's config declares. The Worktree manager runs them in a Run's worktree, outside the sandbox: when it prepares the worktree, and again when a writable Run's agent calls the `worktree-setup` engine tool after it changes a dependency manifest or lockfile. The agent cannot choose the commands or the directory. A workspace's Worktree setup is in one of three states: **undeclared** (no setup commands, no linked paths, and no "not needed" declaration), **declared as not needed** (`setup: "not-needed"`), or **declared with steps** (setup commands, linked paths, or both). The engine never reads an empty or missing list as "not needed". Readiness rule: the engine declines a writable Run on a workspace whose Worktree setup is undeclared, before the claim and before it creates a worktree. The item waits with a reason that names the workspace, and it is admitted when a person declares the Worktree setup. Read-only Runs are not affected.
 _Avoid_: Install step, bootstrap
 
 **Branch divergence**:

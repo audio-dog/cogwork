@@ -118,6 +118,37 @@ describe("workspace record draft", () => {
     }),
   );
 
+  it.effect.each([
+    { name: "an undeclared Worktree setup undeclared", worktrees: undefined },
+    { name: "a not-needed Worktree setup declared", worktrees: { setup: "not-needed" as const } },
+  ])("saves an empty setup field and keeps $name", ({ worktrees }) =>
+    Effect.gen(function* () {
+      const state = yield* decodeWorkspaceState(
+        WorkspaceStateInput.Registered({
+          id: "01a05d92-f135-7e4a-b80b-40484b5d9775",
+          displayName: "cogwork",
+          checkoutPath: "/repos/cogwork",
+          issueTracker: "github",
+          record: {
+            displayName: "cogwork",
+            checkoutPath: "/repos/cogwork",
+            issueTracker: { type: "github", connectionId: "github/acme" },
+            linearHistory: false,
+            worktrees,
+          },
+          contributions: [],
+        }),
+      );
+
+      const draft = seededDraft(state);
+
+      assert.deepStrictEqual(
+        { field: draft.worktreeSetup, saved: workspaceUpdateFromDraft(draft)?.worktrees?.setup },
+        { field: "", saved: worktrees?.setup },
+      );
+    }),
+  );
+
   it.effect("keeps failed workspace records read-only while preserving their checkout path", () =>
     Effect.gen(function* () {
       const state = yield* decodeWorkspaceState(
