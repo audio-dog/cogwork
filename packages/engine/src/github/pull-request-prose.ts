@@ -1,3 +1,4 @@
+import type { BranchName } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
@@ -116,14 +117,20 @@ const changedFilesSection = (files: ReadonlyArray<RawPullFile> | null) =>
 
 export interface StackedOnPull {
   readonly pullRequest: number;
-  readonly headBranch: string;
-  readonly state: PullRequestState["state"];
+  readonly headBranch: BranchName;
+  readonly below: PullRequestState;
 }
 
+const stateOf = (below: PullRequestState) =>
+  below.state === "merged" ? `merged, merge commit ${below.mergeCommit}` : below.state;
+
 const stackedOnSection = Option.match({
-  onNone: () => "none",
-  onSome: ({ pullRequest, headBranch, state }: StackedOnPull) =>
-    `- Pull request #${pullRequest}, head branch ${headBranch}: ${state}`,
+  onNone: () => [],
+  onSome: ({ pullRequest, headBranch, below }: StackedOnPull) => [
+    "## Stacked on",
+    `- Pull request #${pullRequest}, head branch ${headBranch}: ${stateOf(below)}`,
+    "",
+  ],
 });
 
 interface PullRequestFacts {
@@ -148,9 +155,7 @@ const pullRequestBody = ({ detail, stackedOn, checks, logs, reviewDecision, file
     `- Head: ${detail.headRef}@${detail.headSha}`,
     `- Base: ${detail.baseRef ?? "unknown"}@${detail.baseSha ?? "unknown"}`,
     "",
-    "## Stacked on",
-    stackedOnSection(stackedOn),
-    "",
+    ...stackedOnSection(stackedOn),
     "## Mergeability",
     mergeabilityOf(detail.mergeableState),
     "",

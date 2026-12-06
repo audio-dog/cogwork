@@ -50,10 +50,10 @@ export const stackedOnPullOf = Effect.fn("GitHubPullRequestTriggerSource.stacked
 ) {
   const stackedOn = recordForPull(yield* stackedOnIn(workspace), pull)?.stackedOn;
   if (stackedOn === undefined) return Option.none();
-  const { state } = yield* client.getPullState(target, stackedOn.pullRequest);
+  const below = yield* client.getPullState(target, stackedOn.pullRequest);
   return Option.some<StackedOnPull>({
     pullRequest: stackedOn.pullRequest,
     headBranch: stackedOn.headBranch,
-    state,
+    below,
   });
 });

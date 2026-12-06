@@ -60,7 +60,7 @@ const routes: ReadonlyArray<{ readonly path: RegExp; readonly body: Schema.Json 
       merged_at: "2026-11-01T12:00:00Z",
     },
   },
-  { path: new RegExp(`/pulls/${above.number}$`), body: { ...pullJson, mergeable_state: "behind" } },
+  { path: new RegExp(`/pulls/${above.number}$`), body: pullJson },
   { path: /\/pulls$/, body: [pullJson] },
   { path: /\/check-runs$/, body: { check_runs: [] } },
   { path: /\/compare\/sha-merge\.\.\.sha-above$/, body: { status: "diverged" } },
@@ -73,7 +73,7 @@ const github: typeof globalThis.fetch = (input, init) => {
 
 describe("daemon composition, Stacked follow-up", () => {
   it.effect(
-    "starts the follow-up for a pull request whose stacked-on pull request merged, and names that pull request in Work Context",
+    "admits the pull request above with the behind-merged condition and names the merged pull request in its Work Context",
     () =>
       Effect.gen(function* () {
         const { workspace } = yield* enableGithubWorkflow("github-stacked-follow-up");
@@ -103,7 +103,7 @@ describe("daemon composition, Stacked follow-up", () => {
         );
         assert.include(
           workContext,
-          `## Stacked on\n- Pull request #${below.number}, head branch ${below.head}: merged`,
+          `## Stacked on\n- Pull request #${below.number}, head branch ${below.head}: merged, merge commit sha-merge`,
         );
       }).pipe(Effect.provide(testLayer({ github })), Effect.scoped),
   );
