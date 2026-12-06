@@ -175,9 +175,7 @@ interface PollCadence<Cursor, R, RI> {
   readonly firstRead: Ref.Ref<boolean>;
   readonly nextPollAt: Ref.Ref<Option.Option<number>>;
   readonly requested: Queue.Queue<WorkItemRef>;
-  readonly read: (
-    cursor: Cursor | undefined,
-  ) => Effect.Effect<WorkspaceRead<Cursor | undefined>, IssueTrackerError, R>;
+  readonly read: (cursor: Cursor | undefined) => Effect.Effect<WorkspaceRead<Cursor>, IssueTrackerError, R>;
   readonly readReport: ItemReportRead<RI>;
   readonly report: (message: string | null) => Effect.Effect<void>;
 }
@@ -230,13 +228,13 @@ const pollWhenDue = <Cursor, R, RI>(cadence: PollCadence<Cursor, R, RI>) =>
     return yield* poll(cadence);
   });
 
-interface Batch<Cursor> {
+interface WorkspaceReports<Cursor> {
   readonly state: Ref.Ref<ProviderPollState<Cursor>>;
   readonly reports: ReadonlyArray<Report>;
   readonly admitted: Deferred.Deferred<void>;
 }
 
-const admitInOrder = <Cursor>({ state, reports, admitted }: Batch<Cursor>) => {
+const admitInOrder = <Cursor>({ state, reports, admitted }: WorkspaceReports<Cursor>) => {
   const setAdmitted = (count: number) => Ref.update(state, (current) => ({ ...current, admitted: count }));
   const admitAll = (count: number) =>
     Effect.andThen(setAdmitted(count), Deferred.succeed(admitted, undefined));
@@ -263,31 +261,24 @@ const withMessage = (
 const workspaceReadFailure = (workspace: WorkspaceId, error: IssueTrackerError) =>
   `${error.message} (workspace ${workspace})`;
 
-const unregisteredRead = <Cursor>(cursor: Cursor | undefined): WorkspaceRead<Cursor | undefined> => ({
-  events: [],
-  conditions: { states: [], unread: "every item" },
-  cursor,
-  failures: [],
-});
-
-const emptyPollState = <Cursor>(): ProviderPollState<Cursor> => ({
-  cursor: undefined,
-  reported: new Map(),
-  pending: [],
-  admitted: 0,
-});
-
 type PollStates<Cursor> = ReadonlyMap<WorkspaceId, Ref.Ref<ProviderPollState<Cursor>>>;
 
 const withPollState = <Cursor>(current: PollStates<Cursor>, workspace: WorkspaceId) => {
-  const state = current.get(workspace) ?? Ref.makeUnsafe(emptyPollState<Cursor>());
+  const state =
+    current.get(workspace) ??
+    Ref.makeUnsafe<ProviderPollState<Cursor>>({
+      cursor: undefined,
+      reported: new Map(),
+      pending: [],
+      admitted: 0,
+    });
   return [state, new Map(current).set(workspace, state)] as const;
 };
 
 const offerTo = (requested: Queue.Queue<WorkItemRef> | undefined, item: WorkItemRef) =>
   requested === undefined ? Effect.void : Effect.asVoid(Queue.offer(requested, item));
 
-export interface ProviderObservation<Cursor, R, RI> {
+interface ProviderObservation<Cursor, R, RI> {
   readonly workspaces: Effect.Effect<ReadonlyArray<RegisteredWorkspace>>;
   readonly read: (
     workspace: RegisteredWorkspace,
@@ -323,7 +314,7 @@ export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
     Stream.unwrap(
       Effect.gen(function* () {
         const { workspaces, read, readReport, reportHealth } = observation;
-        const ready = yield* Queue.unbounded<Batch<Cursor>>();
+        const ready = yield* Queue.unbounded<WorkspaceReports<Cursor>>();
         const polls = yield* FiberMap.make<WorkspaceId>();
         const messages = yield* Ref.make<ReadonlyMap<WorkspaceId, string>>(new Map());
 
@@ -334,23 +325,40 @@ export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
             ),
           );
 
-        const readIfRegistered = (registered: RegisteredWorkspace | undefined, cursor: Cursor | undefined) =>
-          registered === undefined ? Effect.succeed(unregisteredRead(cursor)) : read(registered, cursor);
+        const readIfRegistered = (
+          workspace: WorkspaceId,
+          registered: RegisteredWorkspace | undefined,
+          cursor: Cursor | undefined,
+        ) =>
+          registered === undefined
+            ? Effect.andThen(report(workspace)(null), Effect.interrupt)
+            : read(registered, cursor);
 
         const readRegistered = (workspace: WorkspaceId) => (cursor: Cursor | undefined) =>
           Effect.flatMap(workspaces, (listed) =>
             readIfRegistered(
+              workspace,
               listed.find(({ config }) => config.id === workspace),
               cursor,
             ),
           );
 
-        const admitBatch = (state: Ref.Ref<ProviderPollState<Cursor>>) => (reports: ReadonlyArray<Report>) =>
-          reports.length === 0
-            ? Effect.void
-            : Effect.flatMap(Deferred.make<void>(), (admitted) =>
-                Effect.andThen(Queue.offer(ready, { state, reports, admitted }), Deferred.await(admitted)),
-              );
+        const crashed = (workspace: WorkspaceId, cause: Cause.Cause<unknown>) =>
+          Effect.logError("provider Workspace poll crashed", { source, workspace, cause }).pipe(
+            Effect.andThen(
+              report(workspace)(
+                `the poll stopped on a defect and starts again within one poll interval (workspace ${workspace})`,
+              ),
+            ),
+          );
+
+        const admitReports =
+          (state: Ref.Ref<ProviderPollState<Cursor>>) => (reports: ReadonlyArray<Report>) =>
+            reports.length === 0
+              ? Effect.void
+              : Effect.flatMap(Deferred.make<void>(), (admitted) =>
+                  Effect.andThen(Queue.offer(ready, { state, reports, admitted }), Deferred.await(admitted)),
+                );
 
         const pollWorkspace = Effect.fn("ProviderPollingStream.pollWorkspace")(function* (
           workspace: WorkspaceId,
@@ -370,32 +378,26 @@ export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
           return yield* pollWhenDue(cadence).pipe(
             Effect.matchEffect({
               onFailure: (error) => cadence.report(workspaceReadFailure(workspace, error)),
-              onSuccess: admitBatch(cadence.state),
+              onSuccess: admitReports(cadence.state),
             }),
             Effect.forever,
             Effect.onError((cause) =>
-              Cause.hasInterruptsOnly(cause)
-                ? Effect.void
-                : Effect.logError("provider Workspace poll crashed", { source, workspace, cause }),
+              Cause.hasInterruptsOnly(cause) ? Effect.void : crashed(workspace, cause),
             ),
             Effect.ensuring(withoutRequests(workspace, requested)),
           );
         });
 
-        yield* Effect.gen(function* () {
-          const registered = new Set((yield* workspaces).map(({ config }) => config.id));
-          const removed = [...polls].flatMap(([workspace]) => (registered.has(workspace) ? [] : [workspace]));
-          yield* Effect.forEach(
-            removed,
-            (workspace) => Effect.andThen(FiberMap.remove(polls, workspace), report(workspace)(null)),
+        yield* Effect.flatMap(workspaces, (listed) =>
+          Effect.forEach(
+            listed,
+            ({ config }) => FiberMap.run(polls, config.id, pollWorkspace(config.id), { onlyIfMissing: true }),
             { concurrency: 1, discard: true },
-          );
-          yield* Effect.forEach(
-            registered,
-            (workspace) => FiberMap.run(polls, workspace, pollWorkspace(workspace), { onlyIfMissing: true }),
-            { concurrency: 1, discard: true },
-          );
-        }).pipe(
+          ),
+        ).pipe(
+          Effect.catchCause((cause) =>
+            Effect.logError("provider Workspace registry read crashed", { source, cause }),
+          ),
           Effect.repeat(Schedule.spaced(providerPollInterval)),
           Effect.forkScoped({ startImmediately: true }),
         );

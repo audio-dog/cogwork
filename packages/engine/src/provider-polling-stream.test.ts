@@ -90,16 +90,15 @@ const observeWorkspaces = Effect.fn("ProviderPollingStreamTest.observeWorkspaces
 });
 
 describe("Provider poll stream", () => {
-  const slowRead = Latch.makeUnsafe(false);
-
   it.effect(
     "reports each change in one Workspace within one poll interval while another Workspace's read stays open for 15 minutes",
     () =>
       Effect.gen(function* () {
+        const slowReadEnds = yield* Latch.make(false);
         const { reportedSince, observing } = yield* observeWorkspaces(
           [slow, quick],
           new Map([
-            [slowId, () => Effect.as(slowRead.await, readOf([labelled(slowId, "slow-1")]))],
+            [slowId, () => Effect.as(slowReadEnds.await, readOf([]))],
             [quickId, (poll: number) => Effect.succeed(readOf([labelled(quickId, `quick-${poll}`)]))],
           ]),
         );
@@ -130,7 +129,7 @@ describe("Provider poll stream", () => {
   );
 
   it.effect(
-    "keeps reporting the other Workspaces when one Workspace's read fails, and names it in health",
+    "keeps reporting the other Workspaces while one Workspace's read fails, and names it in health until it reads",
     () =>
       Effect.gen(function* () {
         const { reportedSince, health, observing } = yield* observeWorkspaces(
@@ -138,27 +137,34 @@ describe("Provider poll stream", () => {
           new Map<WorkspaceId, PollRead>([
             [
               slowId,
-              () =>
-                Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "GitHub returned 502" })),
+              (poll) =>
+                poll === 1
+                  ? Effect.fail(
+                      new IssueTrackerError({ reason: "unavailable", message: "GitHub returned 502" }),
+                    )
+                  : Effect.succeed(readOf([])),
             ],
-            [quickId, () => Effect.succeed(readOf([labelled(quickId, "quick-1")]))],
+            [quickId, (poll) => Effect.succeed(readOf([labelled(quickId, `quick-${poll}`)]))],
           ]),
         );
-        const reported = yield* reportedSince;
-        const message = yield* Ref.get(health);
+        const firstPoll = yield* reportedSince;
+        const failedHealth = yield* Ref.get(health);
+        yield* TestClock.adjust("60 seconds");
+        yield* Effect.yieldNow;
+        const secondPoll = yield* reportedSince;
+        const recoveredHealth = yield* Ref.get(health);
         yield* Fiber.interrupt(observing);
 
         assert.deepStrictEqual(
-          [reported, message],
-          [["quick:quick-1"], "GitHub returned 502 (workspace slow)"],
+          [firstPoll, failedHealth, secondPoll, recoveredHealth],
+          [["quick:quick-1"], "GitHub returned 502 (workspace slow)", ["quick:quick-2"], null],
         );
       }),
   );
 
-  const secondSlowRead = Latch.makeUnsafe(false);
-
   it.effect("ends a Condition state only on a read of its own Workspace", () =>
     Effect.gen(function* () {
+      const secondSlowRead = yield* Latch.make(false);
       const { reportedSince, observing } = yield* observeWorkspaces(
         [slow, quick],
         new Map([

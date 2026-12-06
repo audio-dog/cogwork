@@ -296,10 +296,14 @@ export const trackerTriggerSourceOf = (
     subscriptions: ReadonlyArray<TriggerSubscription>,
     workspace: RegisteredWorkspace,
   ) {
-    const now = yield* Clock.currentTimeMillis;
     const workspaceId = workspace.config.id;
     const cursors = state.targets;
     const selected = workspaceSubscriptions(workspaceId, subscriptions);
+    if (selected.length === 0) {
+      const conditions: WorkspaceConditions = { states: [], unread: new Set() };
+      return { events: [], conditions, cursor: { ...state, kept: new Map() }, failures: [] };
+    }
+    const now = yield* Clock.currentTimeMillis;
     const occurrences = selected.filter(({ entry }) => !conditionEntries.has(entry));
     const [changed, labelled] = yield* Effect.all(
       [
@@ -437,11 +441,7 @@ export const trackerTriggerSourceOf = (
     observe: (subscriptions, _readPort, reportHealth) =>
       pollingStream.observe({
         workspaces: Effect.map(registry, ({ workspaces }) =>
-          workspaces.filter(
-            ({ config }) =>
-              config.issueTracker.type === system &&
-              workspaceSubscriptions(config.id, subscriptions).length > 0,
-          ),
+          workspaces.filter(({ config }) => config.issueTracker.type === system),
         ),
         read: (workspace, cursor) => readWorkspace(cursor ?? emptyPollState, subscriptions, workspace),
         readReport: (item) => readItemReport(subscriptions, item),

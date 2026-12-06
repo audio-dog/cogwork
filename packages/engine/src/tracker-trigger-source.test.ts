@@ -33,7 +33,12 @@ import {
   sourceOf,
   tracker,
 } from "./tracker-trigger-source-fixtures";
-import { ConditionState, isConditionState, type TriggerEvent } from "./trigger-source";
+import {
+  ConditionState,
+  isConditionState,
+  type TriggerEvent,
+  type TriggerSubscription,
+} from "./trigger-source";
 import type { WorkflowArtifactStoreService } from "./workflow-artifact-store";
 
 const revisionsOf = (report: ConditionState | TriggerEvent) =>
@@ -207,40 +212,58 @@ describe("Tracker Trigger source", () => {
     }),
   );
 
+  it.effect("reads a Workspace again after a failed read from the cursor of its last successful read", () =>
+    Effect.gen(function* () {
+      const changedReads: Array<number> = [];
+
+      const reads = tracker({});
+      const source = sourceOf("github", {
+        ...reads,
+        openItemsChangedSince: (_workspace, sinceMillisFor) => {
+          changedReads.push(sinceMillisFor(repository));
+          return changedReads.length === 2
+            ? Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "GitHub returned 502" }))
+            : Effect.succeed(repositoryRead([]));
+        },
+      });
+      yield* TestClock.setTime(864_000_000);
+      const observing = yield* source
+        .observe([subscription(newCommentKey, "commented")])
+        .pipe(Stream.runDrain, Effect.forkChild({ startImmediately: true }));
+      yield* Effect.yieldNow;
+      yield* TestClock.adjust("60 seconds");
+      yield* TestClock.adjust("60 seconds");
+      yield* Fiber.interrupt(observing);
+
+      assert.deepStrictEqual(changedReads, [259_170_000, 863_970_000, 863_970_000]);
+    }),
+  );
+
   it.effect(
-    "reads a Workspace again after a failed read from the cursor of its last successful read, naming it in health",
+    "ends the reported Condition state of a Workspace that a restart leaves with no subscription",
     () =>
       Effect.gen(function* () {
-        const changedReads: Array<number> = [];
-
-        const reads = tracker({});
-        const source = sourceOf("github", {
-          ...reads,
-          openItemsChangedSince: (_workspace, sinceMillisFor) => {
-            changedReads.push(sinceMillisFor(repository));
-            return changedReads.length === 2
-              ? Effect.fail(new IssueTrackerError({ reason: "unavailable", message: "GitHub returned 502" }))
-              : Effect.succeed(repositoryRead([]));
+        const source = sourceOf("github", tracker({ labelled: [item(1)] }));
+        const labelled = subscription(issueHasLabelKey, "labelled");
+        const revisionsAfterObserving = Effect.fn("TrackerTriggerSourceTest.revisionsAfterObserving")(
+          function* (subscriptions: ReadonlyArray<TriggerSubscription>) {
+            const emitted = yield* Ref.make<ReadonlyArray<ReadonlyArray<string>>>([]);
+            const observing = yield* source.observe(subscriptions).pipe(
+              Stream.runForEach((report) =>
+                Ref.update(emitted, (reports) => [...reports, revisionsOf(report)]),
+              ),
+              Effect.forkChild({ startImmediately: true }),
+            );
+            yield* Effect.yieldNow;
+            yield* Fiber.interrupt(observing);
+            return yield* Ref.get(emitted);
           },
-        });
-        const health = yield* Ref.make<ReadonlyArray<string | null>>([]);
-        yield* TestClock.setTime(864_000_000);
-        const observing = yield* source
-          .observe([subscription(newCommentKey, "commented")], undefined, (message) =>
-            Ref.update(health, (messages) => [...messages, message]),
-          )
-          .pipe(Stream.runDrain, Effect.forkChild({ startImmediately: true }));
-        yield* Effect.yieldNow;
-        yield* TestClock.adjust("60 seconds");
-        yield* TestClock.adjust("60 seconds");
-        yield* Fiber.interrupt(observing);
+        );
 
-        assert.deepStrictEqual(changedReads, [259_170_000, 863_970_000, 863_970_000]);
-        assert.deepStrictEqual(yield* Ref.get(health), [
-          null,
-          "GitHub returned 502 (workspace github-workspace)",
-          null,
-        ]);
+        const subscribed = yield* revisionsAfterObserving([labelled]);
+        const unsubscribed = yield* revisionsAfterObserving([{ ...labelled, workspaces: [] }]);
+
+        assert.deepStrictEqual([subscribed, unsubscribed], [[["label:needs-triage:1500"]], [[]]]);
       }),
   );
 

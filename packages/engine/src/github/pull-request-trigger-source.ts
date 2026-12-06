@@ -249,7 +249,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
 ) {
   const workspaceId = workspace.config.id;
   const selected = workspaceSubscriptions(workspaceId, subscriptions);
-  const target = sourceControlTargetFor(workspace);
+  const target = selected.length > 0 ? sourceControlTargetFor(workspace) : null;
   if (!target) {
     const conditions: WorkspaceConditions = { states: [], unread: new Set() };
     return { events: [], conditions, cursor: cursor ?? 0, failures: [] };
@@ -390,9 +390,7 @@ export const githubPullRequestTriggerSourceOf = (
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
       pollingStream.observe({
-        workspaces: Effect.map(registry, ({ workspaces }) =>
-          workspaces.filter(({ config }) => workspaceSubscriptions(config.id, subscriptions).length > 0),
-        ),
+        workspaces: Effect.map(registry, ({ workspaces }) => workspaces),
         read: (workspace, cursor) => readWorkspace(client, cursor, subscriptions, workspace, seenConflicts),
         readReport: (item) => readPullReport(client, registry, subscriptions, item, seenConflicts),
         reportHealth,
