@@ -96,7 +96,12 @@ const PullBranchesFields = {
 };
 
 const PullStateSchema = Schema.Union([
-  Schema.Struct({ ...PullBranchesFields, merged: Schema.Literal(true), merge_commit_sha: Schema.String }),
+  Schema.Struct({
+    ...PullBranchesFields,
+    merged: Schema.Literal(true),
+    merge_commit_sha: Schema.String,
+    merged_at: Schema.String,
+  }),
   Schema.Struct({
     ...PullBranchesFields,
     merged: Schema.Literal(false),
@@ -117,6 +122,9 @@ const PullFileSchema = Schema.Struct({
   patch: Schema.optional(Schema.NullOr(Schema.String)),
 });
 const CompareSchema = Schema.Struct({ files: Schema.Array(PullFileSchema) });
+const CompareStatusSchema = Schema.Struct({
+  status: Schema.Literals(["ahead", "behind", "diverged", "identical"]),
+});
 
 const GitHubUserSchema = Schema.Struct({ login: Schema.String, type: Schema.optional(Schema.String) });
 export const GitHubUsersSchema = Schema.Array(GitHubUserSchema);
@@ -223,6 +231,7 @@ export const decodePulls = Schema.decodeUnknownEffect(Schema.Array(PullSchema));
 export const decodePullState = Schema.decodeUnknownEffect(PullStateSchema);
 export const decodePullDetail = Schema.decodeUnknownEffect(PullDetailSchema);
 export const decodeCompare = Schema.decodeUnknownEffect(CompareSchema);
+export const decodeCompareStatus = Schema.decodeUnknownEffect(CompareStatusSchema);
 export const decodeReviews = Schema.decodeUnknownEffect(Schema.Array(ReviewSchema));
 const decodeIssueComments = Schema.decodeUnknownEffect(Schema.Array(IssueCommentSchema));
 export const decodeReviewComments = Schema.decodeUnknownEffect(Schema.Array(ReviewCommentSchema));
@@ -261,7 +270,12 @@ export const openedPull = (created: typeof CreatedPullSchema.Type) =>
 export const pullRequestStateOf = (pull: typeof PullStateSchema.Type): PullRequestState => {
   const branches = { headBranch: pull.head.ref, baseBranch: pull.base.ref };
   return pull.merged
-    ? { ...branches, state: "merged", mergeCommit: pull.merge_commit_sha }
+    ? {
+        ...branches,
+        state: "merged",
+        mergeCommit: pull.merge_commit_sha,
+        mergedAtMillis: millisFromIso(pull.merged_at),
+      }
     : { ...branches, state: pull.state };
 };
 

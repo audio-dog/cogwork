@@ -29,6 +29,7 @@ import {
   commentMillis,
   decodeCheckRuns,
   decodeCompare,
+  decodeCompareStatus,
   decodeCreatedPull,
   decodeCreatedPulls,
   decodePullDetail,
@@ -357,6 +358,16 @@ export const make = (transport: GitHubTransport) => {
     return pullRequestStateOf(pull);
   });
 
+  const containsCommit = Effect.fn("github.containsCommit")(function* (
+    repo: GitHubRepoRef,
+    headSha: string,
+    commit: string,
+  ) {
+    const json = yield* fetchJson(repo, comparePath(repo, commit, headSha));
+    const { status } = yield* Effect.mapError(decodeCompareStatus(json), toUnavailable);
+    return status === "ahead" || status === "identical";
+  });
+
   const listPullFiles = Effect.fn("github.listPullFiles")(function* (
     repo: GitHubRepoRef,
     baseSha: string,
@@ -397,6 +408,7 @@ export const make = (transport: GitHubTransport) => {
     }),
     getPull,
     getPullState,
+    containsCommit,
     getPullDiff: Effect.fn("github.getPullDiff")(function* (
       repo: GitHubRepoRef,
       baseSha: string,

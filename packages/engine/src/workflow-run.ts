@@ -4,6 +4,7 @@ import {
   keyOf,
   RunId,
   type RunRecord,
+  type StackedOn,
   WorkflowTouchpointFailure,
   type WorkItemKey,
   workflowOperationResultSchema,
@@ -24,7 +25,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import { maxLineageHops } from "./coordination";
+import { Coordination, maxLineageHops } from "./coordination";
 import { Harness, type HarnessRequest } from "./harness";
 import { acceptOperationResult, harnessStreamFailed, retryableLaunchFailure } from "./operation-result";
 import { defaultRunBudget } from "./provider-runner";
@@ -35,6 +36,7 @@ import { RunLedger } from "./run-ledger";
 import { RunPlanResolution, readyHarness, readyWorktreeSetup, resolveRunPlan } from "./run-plan-resolution";
 import { CheckoutRefused, make as makeRunPreparation, selectedWorkspaceIds } from "./run-preparation";
 import { RunRecorder } from "./run-recorder";
+import { StackSelection } from "./stack-selection";
 import { ToolGate } from "./tool-gate";
 import { TriggerObservation } from "./trigger-observation";
 import { runWorkItemOf, runWorkspaceOf, type TriggerAdmission } from "./trigger-observation-admission";
@@ -60,7 +62,7 @@ import * as RunTouchpoints from "./workflow-run-touchpoints";
 
 const failedTerminal: AgUiEvent = { type: "RUN_FINISHED", finishReason: "failed" };
 
-export type WorkflowRunOutcome = "completed" | "retry" | "skipped" | "waiting";
+export type WorkflowRunOutcome = "completed" | "restacked" | "retry" | "skipped" | "waiting";
 
 const withWorkContext = (
   admission: TriggerAdmission,
@@ -84,6 +86,7 @@ export const make = Effect.gen(function* () {
   const triggerObservation = yield* TriggerObservation;
   const runControl = yield* RunControl;
   const toolGate = yield* ToolGate;
+  const coordination = yield* Coordination;
   const { executionContext, pullRequestBuildInput } = yield* RunExecutionContext.make();
   const {
     takePriorRefusal,
@@ -107,6 +110,17 @@ export const make = Effect.gen(function* () {
   const runEngineTools = yield* makeRunEngineTools;
   const { settleInterrupted, parkCancelled } = yield* RunCancel.make(settleClaimed);
   const touchpointGate = Semaphore.makeUnsafe(1);
+
+  const restackedSinceOffer = Effect.fn("WorkflowRun.restackedSinceOffer")(function* (
+    admission: TriggerAdmission,
+    live: StackedOn | undefined,
+  ) {
+    const offered = admission.event.stackSelection;
+    const offeredPullRequest = StackSelection.guards.StackedOn(offered) ? offered.pullRequest : null;
+    const isMoved = live !== undefined && live.pullRequest !== offeredPullRequest;
+    if (!isMoved) return false;
+    return (yield* coordination.read(admission.event.key)).stackedOn === null;
+  });
 
   const runHarnessToResult = (request: HarnessRequest, run: RunRecord, harnessStarted: Ref.Ref<boolean>) =>
     harness.run(request).pipe(
@@ -165,6 +179,9 @@ export const make = Effect.gen(function* () {
     const current = yield* triggerObservation.recheck(candidate);
     if (Recheck.$is("Ended")(current)) return yield* skipNoLongerMatching(candidate, current.reason);
     if (Recheck.$is("Waiting")(current)) return "waiting" as const;
+    if (pendingClaim === null && (yield* restackedSinceOffer(candidate, current.stackedOn))) {
+      return "restacked" as const;
+    }
     const admission = withWorkContext(candidate, current.workContext);
 
     const key = operationKeyOf(admission, operation.id);
