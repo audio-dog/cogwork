@@ -20,7 +20,7 @@ export const make = (setup: Effect.Effect<void, WorktreeFsError>, runPromise: Ru
   toolDefinition({
     name: "worktree-setup",
     description:
-      "Run the Workspace's configured worktree setup (linked paths, then each setup command, such as a dependency install) in this Run's worktree, outside the sandbox. Call it after a change to a dependency manifest or lockfile. It takes no input.",
+      "Run the Workspace's configured worktree setup (linked paths, then each setup command, such as a dependency install) in this Run's worktree, outside the Run's sandbox. It runs in the engine's setup sandbox, and a write that the sandbox refuses fails it. Call it after a change to a dependency manifest or lockfile. It takes no input.",
     inputSchema,
   }).server((_input, context) =>
     runPromise(

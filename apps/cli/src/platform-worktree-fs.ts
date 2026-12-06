@@ -7,13 +7,16 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import type * as PlatformError from "effect/PlatformError";
-import * as ChildProcess from "effect/process/ChildProcess";
+import type * as ChildProcess from "effect/process/ChildProcess";
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
 
 import { describe, recoverNotFound } from "./platform-failure";
+import { SetupSandbox } from "./platform-setup-sandbox";
 import { captureWith, timeoutMessage } from "./platform-subprocess";
 
 const setupCommandDeadline = "30 minutes";
+
+const linkScript = 'mkdir -p -- "$1" && rm -f -- "$2" && ln -s -- "$3" "$2"';
 
 const retryableByReason = {
   AlreadyExists: false,
@@ -36,6 +39,7 @@ export const worktreeFsLayer = Layer.effect(
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const capture = captureWith(yield* ChildProcessSpawner);
+    const sandbox = yield* SetupSandbox;
 
     const fail = (operation: string) => (cause: PlatformError.PlatformError) =>
       new WorktreeFs.WorktreeFsError({
@@ -79,15 +83,46 @@ export const worktreeFsLayer = Layer.effect(
       );
     };
 
+    const captureAs = (operation: string) => (command: ChildProcess.Command) =>
+      capture(command).pipe(Effect.mapError(fail(operation)));
+
+    const runConfined = (operation: string, worktree: string, argv: readonly [string, ...Array<string>]) =>
+      sandbox.confine(operation, worktree, argv).pipe(
+        Effect.flatMap(captureAs(operation)),
+        Effect.timeoutOrElse({
+          duration: setupCommandDeadline,
+          orElse: () =>
+            new WorktreeFs.WorktreeFsError({
+              operation,
+              message: timeoutMessage(operation, setupCommandDeadline),
+              retryable: true,
+            }),
+        }),
+        Effect.flatMap((result) =>
+          result.exitCode === 0
+            ? Effect.void
+            : new WorktreeFs.WorktreeFsError({
+                operation,
+                message:
+                  result.stderr.trim() || result.stdout.trim() || `exited with code ${result.exitCode}`,
+                exitCode: result.exitCode,
+                output: `${result.stdout}${result.stderr}`,
+                retryable: false,
+              }),
+        ),
+      );
+
     return {
-      linkFile: (target, linkPath) =>
-        fs
-          .makeDirectory(path.dirname(linkPath), { recursive: true })
-          .pipe(
-            Effect.andThen(fs.remove(linkPath, { force: true })),
-            Effect.andThen(fs.symlink(target, linkPath)),
-            Effect.mapError(fail(`link ${linkPath}`)),
-          ),
+      linkFile: (root, target, linkPath) =>
+        runConfined(`link ${linkPath}`, root, [
+          "/bin/sh",
+          "-c",
+          linkScript,
+          "sh",
+          path.dirname(linkPath),
+          linkPath,
+          target,
+        ]),
       removeDebris: (root, target) =>
         Effect.all([fs.realPath(root), fs.realPath(path.dirname(target))], { concurrency: 1 }).pipe(
           Effect.mapError(fail(`resolve ${target}`)),
@@ -102,36 +137,7 @@ export const worktreeFsLayer = Layer.effect(
           ),
           Effect.flatMap(([, realParent]) => quarantineDebris(realParent, target)),
         ),
-      runCommand: (cwd, command) =>
-        capture(
-          ChildProcess.make(command, {
-            cwd,
-            shell: true,
-          }),
-        ).pipe(
-          Effect.mapError(fail(command)),
-          Effect.timeoutOrElse({
-            duration: setupCommandDeadline,
-            orElse: () =>
-              new WorktreeFs.WorktreeFsError({
-                operation: command,
-                message: timeoutMessage(command, setupCommandDeadline),
-                retryable: true,
-              }),
-          }),
-          Effect.flatMap((result) =>
-            result.exitCode === 0
-              ? Effect.void
-              : new WorktreeFs.WorktreeFsError({
-                  operation: command,
-                  message:
-                    result.stderr.trim() || result.stdout.trim() || `exited with code ${result.exitCode}`,
-                  exitCode: result.exitCode,
-                  output: `${result.stdout}${result.stderr}`,
-                  retryable: true,
-                }),
-          ),
-        ),
+      runCommand: (cwd, command) => runConfined(command, cwd, ["/bin/sh", "-c", command]),
       stat: (target) =>
         fs.stat(target).pipe(
           Effect.map((info) =>
