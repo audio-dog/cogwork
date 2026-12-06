@@ -183,6 +183,7 @@ export const reviewWorkspace: RegisteredWorkspace = {
     checkoutPath: "/repo",
     issueTracker: { type: IssueTrackerType.make("github"), connectionId: "unbound" },
     linearHistory: false,
+    worktrees: { setup: "not-needed" },
   }),
 };
 

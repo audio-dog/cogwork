@@ -1,4 +1,4 @@
-import type { BranchName } from "@cogwork/contracts";
+import { type BranchName, worktreeSetupCommands } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
@@ -132,10 +132,14 @@ export const make = Effect.gen(function* () {
       discard: true,
       concurrency: 1,
     });
-    yield* Effect.forEach(config?.setup ?? [], (command) => fs.runCommand(worktreePath, command), {
-      discard: true,
-      concurrency: 1,
-    });
+    yield* Effect.forEach(
+      worktreeSetupCommands(config?.setup),
+      (command) => fs.runCommand(worktreePath, command),
+      {
+        discard: true,
+        concurrency: 1,
+      },
+    );
   });
 
   const setup = Effect.fn("Worktree.setup")(function* (workspace: RegisteredWorkspace, worktreePath: string) {

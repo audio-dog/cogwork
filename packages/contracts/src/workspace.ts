@@ -70,12 +70,21 @@ export const OperationNeed = Schema.Struct({
 });
 export type OperationNeed = typeof OperationNeed.Type;
 
+export const WorktreeSetup = Schema.Union([
+  Schema.Literal("not-needed"),
+  Schema.Array(TrimmedNonEmptyString),
+]);
+export type WorktreeSetup = typeof WorktreeSetup.Type;
+
+export const worktreeSetupCommands = (setup: WorktreeSetup | undefined) =>
+  setup === "not-needed" ? [] : (setup ?? []);
+
 export const WorktreeConfig = Schema.Struct({
   root: Schema.optional(TrimmedNonEmptyString),
   remote: Schema.optional(TrimmedNonEmptyString),
   baseBranch: Schema.optional(TrimmedNonEmptyString),
   linkPaths: Schema.optional(Schema.Array(TrimmedNonEmptyString)),
-  setup: Schema.optional(Schema.Array(TrimmedNonEmptyString)),
+  setup: Schema.optional(WorktreeSetup),
   reapAfterMillis: Schema.optional(Schema.Finite.check(Schema.isGreaterThan(0))),
 });
 export type WorktreeConfig = typeof WorktreeConfig.Type;
