@@ -30,7 +30,10 @@ export const triggerEventsOf = (reports: Iterable<ConditionState | TriggerEvent>
 
 export const workspaceId = WorkspaceId.make("github-workspace");
 const linearWorkspaceId = WorkspaceId.make("linear-workspace");
-const registered = (id: WorkspaceId, issueTracker: WorkspaceConfig["issueTracker"]): RegisteredWorkspace => ({
+export const registered = (
+  id: WorkspaceId,
+  issueTracker: WorkspaceConfig["issueTracker"],
+): RegisteredWorkspace => ({
   source: "test",
   contributions: [],
   config: WorkspaceConfig.make({
