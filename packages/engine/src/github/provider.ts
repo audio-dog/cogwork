@@ -411,7 +411,7 @@ const make = (
       : openPullRequests(workspace).pipe(Effect.map((pulls) => pulls.map(({ headBranch }) => headBranch)));
 
   return {
-    triggerSources: [githubPullRequestTriggerSourceOf(client, registry)],
+    triggerSourcesOf: (stackedOnIn) => [githubPullRequestTriggerSourceOf(client, registry, stackedOnIn)],
     workflowCatalogContribution: contribution,
     readyToMerge,
     openPullRequestBranches,

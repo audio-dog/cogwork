@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 
-import { Coordination, fold, type StackedOnRecord } from "./coordination";
+import { Coordination, fold } from "./coordination";
 import { verify, verifyPullRequest } from "./pull-request-publication";
 import {
   belowBranch,
@@ -17,6 +17,7 @@ import {
   stackedOnBelow,
   workspace,
 } from "./pull-request-publication-fixtures";
+import type { StackedOnRecord } from "./source-control";
 import {
   emptyService as emptySourceControl,
   type PullRequestState,

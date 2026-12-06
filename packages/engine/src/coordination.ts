@@ -11,7 +11,6 @@ import {
   type ParkRecord,
   type SourceRevision,
   type StackedOn,
-  type TrackerItem,
   type WorkflowId,
   type WorkItemRef,
   type WorkspaceId,
@@ -25,6 +24,8 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
+
+import type { StackedOnRecord } from "./source-control";
 
 export const defaultClaimant = "cogwork";
 export const maxLineageHops = 25;
@@ -266,11 +267,6 @@ export class CoordinationError extends Schema.TaggedError<
   retryable: Schema.Boolean,
   message: Schema.String,
 }) {}
-
-export interface StackedOnRecord {
-  readonly item: TrackerItem;
-  readonly stackedOn: StackedOn;
-}
 
 interface ClaimInput {
   readonly operation: OperationKey;

@@ -23,7 +23,7 @@ import {
 } from "./source-control";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { PullRequestReadiness, WorktreeManager } from "./worktree";
-import { pullMatchesLinkKey } from "./worktree-link-key";
+import { recordForPull } from "./worktree-link-key";
 import { branchBelongsToTicketSlug, ticketSlug } from "./worktree-naming";
 import { baseBranchOf } from "./worktree-settings";
 
@@ -347,10 +347,7 @@ const stackedOnByLinkKey = Effect.fn("PullRequestPublication.stackedOnByLinkKey"
     open.find(({ number }) => number === pullRequest.number)?.closingIssueNumbers ?? [];
   const linkKeyPull = { headRef: pullRequest.headBranch, closingIssueNumbers };
   const records = yield* (yield* Coordination).stackedOnIn(workspace.config.id);
-  const record = records.find(
-    ({ item }) => Predicate.isTagged(item, "Issue") && pullMatchesLinkKey(item.id, linkKeyPull),
-  );
-  return record?.stackedOn ?? null;
+  return recordForPull(records, linkKeyPull)?.stackedOn ?? null;
 });
 
 const baseMismatchAgainst = Effect.fn("PullRequestPublication.baseMismatchAgainst")(function* (
