@@ -100,3 +100,22 @@ describe("WorkspaceRecord.IssueTrackerRows", () => {
     ]);
   });
 });
+
+describe("WorkspaceRecord.WorktreeRows", () => {
+  it("locks the setup commands while No setup needed is on", () => {
+    const markup = renderToStaticMarkup(
+      <WorkspaceRecord.Provider
+        value={{
+          state: { draft: { ...emptyDraft, worktreeSetupNotNeeded: true }, connections: [] },
+          actions: { patch: vi.fn<PatchDraft>() },
+          meta: { disabled: false, workspace: null },
+        }}
+      >
+        <WorkspaceRecord.WorktreeRows />
+      </WorkspaceRecord.Provider>,
+    );
+
+    expect(markup).toMatch(/<textarea[^>]*aria-label="Worktree setup commands"[^>]*disabled=""/);
+    expect(markup).toMatch(/<textarea[^>]*aria-label="Worktree linked paths"(?![^>]*disabled)[^>]*>/);
+  });
+});

@@ -118,6 +118,53 @@ describe("workspace record draft", () => {
     }),
   );
 
+  const registeredWith = (worktrees: { readonly setup?: "not-needed" | ReadonlyArray<string> } | undefined) =>
+    decodeWorkspaceState(
+      WorkspaceStateInput.Registered({
+        id: "01a05d92-f135-7e4a-b80b-40484b5d9775",
+        displayName: "cogwork",
+        checkoutPath: "/repos/cogwork",
+        issueTracker: "github",
+        record: {
+          displayName: "cogwork",
+          checkoutPath: "/repos/cogwork",
+          issueTracker: { type: "github", connectionId: "github/acme" },
+          linearHistory: false,
+          worktrees,
+        },
+        contributions: [],
+      }),
+    );
+
+  it.effect.each([
+    { name: "an undeclared Worktree setup", worktrees: undefined },
+    { name: "a not-needed Worktree setup", worktrees: { setup: "not-needed" as const } },
+    { name: "Worktree setup commands", worktrees: { setup: ["pnpm install"] } },
+  ])("round-trips $name through the draft", ({ worktrees }) =>
+    Effect.gen(function* () {
+      const draft = seededDraft(yield* registeredWith(worktrees));
+      const update = workspaceUpdateFromDraft(draft);
+
+      assert.deepStrictEqual(update?.worktrees?.setup, worktrees?.setup);
+      assert.deepStrictEqual(draftAfterSubmission(draft, "/repos/cogwork", update ?? null), draft);
+    }),
+  );
+
+  it.effect("saves the No setup needed switch over typed setup commands", () =>
+    Effect.gen(function* () {
+      const seeded = seededDraft(yield* registeredWith({ setup: ["pnpm install"] }));
+      const draft = { ...seeded, worktreeSetupNotNeeded: true };
+
+      assert.deepStrictEqual(
+        {
+          saved: workspaceUpdateFromDraft(draft)?.worktrees?.setup,
+          changed: changedFieldCount(draft, seeded),
+        },
+        { saved: "not-needed", changed: 1 },
+      );
+    }),
+  );
+
   it.effect("keeps failed workspace records read-only while preserving their checkout path", () =>
     Effect.gen(function* () {
       const state = yield* decodeWorkspaceState(

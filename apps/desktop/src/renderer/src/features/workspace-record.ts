@@ -1,4 +1,11 @@
-import { type Board, McpSkill, type WorkspaceId, WorkspaceState, WorkspaceUpdate } from "@cogwork/contracts";
+import {
+  type Board,
+  McpSkill,
+  type WorkspaceId,
+  WorkspaceState,
+  WorkspaceUpdate,
+  worktreeSetupCommands,
+} from "@cogwork/contracts";
 import * as Arr from "effect/Array";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
@@ -24,6 +31,7 @@ export interface WorkspaceRecordDraft {
   readonly worktreeBaseBranch: string;
   readonly worktreeLinkPaths: string;
   readonly worktreeSetup: string;
+  readonly worktreeSetupNotNeeded: boolean;
   readonly worktreeReapAfterMillis: string;
   readonly concurrency: string;
   readonly mcpSkills: string;
@@ -48,6 +56,7 @@ export const emptyDraft: WorkspaceRecordDraft = {
   worktreeBaseBranch: "",
   worktreeLinkPaths: "",
   worktreeSetup: "",
+  worktreeSetupNotNeeded: false,
   worktreeReapAfterMillis: "",
   concurrency: "",
   mcpSkills: "[]",
@@ -83,7 +92,8 @@ const draftFromRecord = (record: WorkspaceUpdate & { readonly checkoutPath: stri
     worktreeRemote: worktrees?.remote ?? "",
     worktreeBaseBranch: worktrees?.baseBranch ?? "",
     worktreeLinkPaths: joined(worktrees?.linkPaths, "\n"),
-    worktreeSetup: joined(worktrees?.setup, "\n"),
+    worktreeSetup: joined(worktreeSetupCommands(worktrees?.setup), "\n"),
+    worktreeSetupNotNeeded: worktrees?.setup === "not-needed",
     worktreeReapAfterMillis: worktrees?.reapAfterMillis?.toString() ?? "",
     concurrency: record.concurrency?.toString() ?? "",
     mcpSkills: Option.getOrThrow(encodeMcpSkills(record.mcpSkills ?? [])),
@@ -115,6 +125,8 @@ const lines = (value: string) => {
     .filter(Boolean);
   return values.length > 0 ? values : undefined;
 };
+const worktreeSetupOf = (draft: WorkspaceRecordDraft) =>
+  draft.worktreeSetupNotNeeded ? ("not-needed" as const) : lines(draft.worktreeSetup);
 const positiveNumber = (value: string) => {
   if (!value.trim()) return undefined;
   const number = Number(value);
@@ -153,7 +165,7 @@ const workspaceUpdateInput = (draft: WorkspaceRecordDraft, mcpSkills: ReadonlyAr
     remote: optional(draft.worktreeRemote),
     baseBranch: optional(draft.worktreeBaseBranch),
     linkPaths: lines(draft.worktreeLinkPaths),
-    setup: lines(draft.worktreeSetup),
+    setup: worktreeSetupOf(draft),
     reapAfterMillis: positiveNumber(draft.worktreeReapAfterMillis),
   };
   const hasWorktrees = Object.values(worktrees).some((value) => value !== undefined);

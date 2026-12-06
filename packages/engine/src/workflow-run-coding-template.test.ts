@@ -134,6 +134,7 @@ const codingWorkspace = {
       connectionId: ConnectionId.make("github/owner"),
     },
     linearHistory: false,
+    worktrees: { setup: "not-needed" },
   }),
 } satisfies RegisteredWorkspace;
 
@@ -150,7 +151,7 @@ const codingCatalog: WorkflowsService["catalog"] = Effect.succeed({
     harnesses: [],
   },
   machine: {
-    workspaces: [{ id: codingWorkspace.config.id, binds: ["github"] }],
+    workspaces: [{ id: codingWorkspace.config.id, binds: ["github"], worktreeSetupDeclared: true }],
     connections: [],
     harnesses: [{ name: harnessName, available: true }],
     defaultHarness: harnessName,
