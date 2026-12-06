@@ -1,0 +1,129 @@
+apps/desktop/src/renderer/src/features/workspace-record.test.ts
+  s_4980ab41865308::t_a017a2ff9bfa05 121-151
+apps/desktop/src/renderer/src/features/workspace-record.ts
+  s_4980ab41865308::t_be8f569b5799ca 1-8,34,59,95-96,128-129,168
+packages/contracts/src/workspace.ts
+  s_4980ab41865308::t_bc7ccdcd25731c 73-81,87
+packages/engine/GLOSSARY-coordination.md
+  s_4980ab41865308::t_ff0fdd1b89a247 22
+packages/engine/src/coordination-control-store.ts
+  s_4980ab41865308::t_cdde9835069162 34
+packages/engine/src/coordination.ts
+  s_4980ab41865308::t_06a67498fec96d 28-29
+packages/engine/src/daemon-composition-fixtures.ts
+  s_4980ab41865308::t_03e20761b2ba57 338
+packages/engine/src/daemon-composition-stacked-implement.test.ts
+  s_4980ab41865308::t_f73cd7f596b858 3,9,21,23,104-105,111,114-115,160-164,183,190-194,197,201,227-238,252-253,255,261,270,273-283,290
+packages/engine/src/daemon-engine.ts
+  s_4980ab41865308::t_305a849af6f018 37,60,107,119-128,132,211-213
+packages/engine/src/github/client-pulls.test.ts
+  s_4980ab41865308::t_a37fdb5519f225 39-53,186,209,229-235
+packages/engine/src/github/client-pulls.ts
+  s_4980ab41865308::t_58c566f8e1888c 32,361-370,411
+packages/engine/src/github/client-responses.ts
+  s_4980ab41865308::t_81f296b9a5c4e0 99-104,125-127,234,273-278
+packages/engine/src/github/client-transport.test.ts
+  s_4980ab41865308::t_af95a3e165847e 9,169-243
+packages/engine/src/github/client-transport.ts
+  s_4980ab41865308::t_1b90e2a77439dd 103,133,136-146,149-163,296-305,310,312
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_4980ab41865308::t_6579fa1fb50e56 336
+packages/engine/src/github/provider.ts
+  s_4980ab41865308::t_a52c20248247eb 414
+packages/engine/src/github/pull-request-behind-merged.ts
+  s_4980ab41865308::t_8d24fd853e3a15 1-40
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_a2369c0a2876c1::t_76c4875183642e 35,52,57,84-91,135,155,196,258,276,288,323,342,345,391,412-415
+packages/engine/src/github/source-control-target.ts
+  s_4980ab41865308::t_8472666b12e9ff 7,59-61
+packages/engine/src/github/trigger-source-comments.test.ts
+  s_4980ab41865308::t_63fe65766a9bef 22,140-144
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_4980ab41865308::t_0b4903eb3b122b 16,235-236
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_4980ab41865308::t_d1c97f808d6a1c 1,11,13,22-24,62,119-123,179-183,218-348
+packages/engine/src/github/trigger-source-pull-request-read.test.ts
+  s_4980ab41865308::t_4ecc2023a6a6c7 18,43
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  s_4980ab41865308::t_a22722fccbbc64 27,36-40,73,142-146,284-288,337-341,360-364,400-404,425-429
+packages/engine/src/github/trigger-source-start-over.test.ts
+  s_4980ab41865308::t_936e9ed9fca850 25,115-119
+packages/engine/src/pull-request-publication-fixtures.ts
+  s_4980ab41865308::t_ffd8a76a7b0328 35
+packages/engine/src/pull-request-publication-verify.test.ts
+  s_4980ab41865308::t_fa0e7b79808e7e 7,20
+packages/engine/src/pull-request-publication.ts
+  s_4980ab41865308::t_03bcf45261bab9 26,350
+packages/engine/src/registry-rows.ts
+  s_4980ab41865308::t_020148fbdaf123 11,53,73,89
+packages/engine/src/run-plan-resolution.ts
+  s_4980ab41865308::t_47985bcaa575af 44,51,77,97-98,255-266
+packages/engine/src/scheduler.test.ts
+  s_4980ab41865308::t_751f081ed2754c 3,23,336-396
+packages/engine/src/scheduler.ts
+  s_4980ab41865308::t_33d2a75330d7f1 20,128,151-155,159
+packages/engine/src/source-control.ts
+  s_4980ab41865308::t_6dbd7405572dd5 4-5,10,65-69,108-116,118
+packages/engine/src/trigger-observation-admit.ts
+  s_4980ab41865308::t_425a9e11fa4a17 122,125,195-197,216
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_4980ab41865308::t_8db5d50f4bf52f 26,97
+packages/engine/src/trigger-observation-condition-state.test.ts
+  s_4980ab41865308::t_8ba11137133270 24,330-346,354-356
+packages/engine/src/trigger-observation-condition-state.ts
+  s_4980ab41865308::t_ba5a4e6336294e 11,122,133-155,157-160,173-179,185-186,199
+packages/engine/src/trigger-observation-decide.test.ts
+  s_4980ab41865308::t_79e99a03763f29 2,6,24,67-69,77,98-105,138-153
+packages/engine/src/trigger-observation-eligibility.ts
+  s_4980ab41865308::t_a6f015903bd766 25,63,147-154,168-171,350
+packages/engine/src/trigger-source.ts
+  s_4980ab41865308::t_13feba08cf6579 89,116
+packages/engine/src/workflow-run-coding-template.test.ts
+  s_4980ab41865308::t_eea83f72e939f9 137
+packages/engine/src/workflow-run-documents-fixtures.ts
+  s_4980ab41865308::t_355fec5178a038 186
+packages/engine/src/workflow-run-fixtures.ts
+  s_4980ab41865308::t_83f3d563f0e6b5 35,214,243
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  s_4980ab41865308::t_c450289e3d7c4b 56
+packages/engine/src/workflow-run-retry.test.ts
+  s_4980ab41865308::t_3df543c82d618b 121
+packages/engine/src/workflow-run-stacked-on.test.ts
+  s_4980ab41865308::t_b443e89ce3a29d 6-7,14-22,26-48,51-55,58-59
+packages/engine/src/workflow-run-worktree-setup.test.ts
+  s_4980ab41865308::t_0c47516a6cb857 1-152
+packages/engine/src/workflow-run.ts
+  s_4980ab41865308::t_468d54da991fbc 7,11,28,36,39,65,89,114-124,182-184,202-203,248
+packages/engine/src/workspace-registry-registration.test.ts
+  s_4980ab41865308::t_4f2830b00e1f28 175-178,193,208
+packages/engine/src/worktree-link-key.ts
+  s_4980ab41865308::t_074e5ba9ed4191 1-3,20-22
+packages/engine/src/worktree-settings.ts
+  s_4980ab41865308::t_7e95f1e4405972 1-2,8,17-21
+packages/engine/src/worktree.ts
+  s_4980ab41865308::t_ceea22f6ef7766 1,135-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b481b885e89f5a4b2120b8f2185a61b2a82662ec",
+  "prompts": {},
+  "sessions": {
+    "s_4980ab41865308": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8654933f-78d7-460e-a6fd-214824974de7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_a2369c0a2876c1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ae7ad36-0ddd-4d8d-b82f-3ebdff1c2d1e",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
