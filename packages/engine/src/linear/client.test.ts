@@ -25,6 +25,7 @@ const ref = { team: "ENG", account };
 
 const credentials = Layer.mock(CredentialStore, {
   bearerToken: () => Effect.succeed({ source: "env", token: Redacted.make("lin_api_key"), identity: null }),
+  invalidate: () => Effect.void,
 });
 
 const clientLayer = layer.pipe(
@@ -192,13 +193,16 @@ interface StubbedResponse {
   readonly query: string;
   readonly data: Schema.Json;
   readonly headers?: Record<string, string>;
+  readonly status?: number;
 }
+
+const anyRequest = "";
 
 const stubResponses = (responses: ReadonlyArray<StubbedResponse>) => {
   const stubbedFor = (query: string) =>
     responses.find((response) => query.includes(response.query)) ?? { data: null, headers: {} };
-  const toResponse = ({ data, headers }: Omit<StubbedResponse, "query">) =>
-    Response.json({ data }, { headers });
+  const toResponse = ({ data, headers, status }: Omit<StubbedResponse, "query">) =>
+    Response.json({ data }, { headers, status });
   const fetch = vi.fn<typeof globalThis.fetch>((_input, init) =>
     Promise.resolve(toResponse(stubbedFor(graphqlRequestOf(init).query))),
   );
@@ -222,7 +226,7 @@ const createdIssue = {
 describe("Linear request budget", () => {
   it.effect("holds a Trigger poll read below the reserve that a Linear response reports", () =>
     Effect.gen(function* () {
-      const fetch = stubResponses([{ query: "", data: { issue: null }, headers: lowBudgetHeaders }]);
+      const fetch = stubResponses([{ query: anyRequest, data: { issue: null }, headers: lowBudgetHeaders }]);
       const client = yield* LinearClient;
 
       yield* client.issueAssignees(ref, "ENG-1");
@@ -238,7 +242,7 @@ describe("Linear request budget", () => {
     Effect.gen(function* () {
       stubResponses([
         {
-          query: "",
+          query: anyRequest,
           data: teamsPage([{ key: "ENG", name: "Engineering" }], null),
           headers: lowBudgetHeaders,
         },
@@ -267,6 +271,20 @@ describe("Linear request budget", () => {
 
       assert.strictEqual(created.identifier, "ENG-9");
       assert.deepStrictEqual(yield* triggerPollRefusal(client), ["rate-limited", 600_000]);
+    }).pipe(Effect.provide(clientLayer)),
+  );
+
+  it.effect.each([
+    { status: 429, reason: "rate-limited" },
+    { status: 401, reason: "auth" },
+  ])("reports a typed SDK read that Linear answers with $status as $reason", ({ status, reason }) =>
+    Effect.gen(function* () {
+      stubResponses([{ query: anyRequest, data: null, status }]);
+      const client = yield* LinearClient;
+
+      const failure = yield* Effect.flip(client.listTeams(ref));
+
+      assert.strictEqual(failure.reason, reason);
     }).pipe(Effect.provide(clientLayer)),
   );
 });

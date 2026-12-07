@@ -88,7 +88,7 @@ const observingSdk = (credential: Credential, signal: AbortSignal, responses: Ar
   return Object.assign(new LinearSdk(graphql), { graphql });
 };
 
-export type LinearApi = ReturnType<typeof observingSdk>;
+type LinearApi = ReturnType<typeof observingSdk>;
 
 export const make = Effect.fn("linear.client.makeTransport")(function* (credentials: CredentialStoreService) {
   const budget = yield* RequestBudget;
@@ -191,8 +191,13 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
   });
 
   // The SDK fetches nested models lazily, so typed reads cost two extra requests per issue.
-  const rawData = (ref: LinearAccountRef, document: string, variables: GraphQlVariables) =>
-    call(ref, (sdk) => sdk.graphql<Schema.Json, GraphQlVariables>(document, variables));
+  const rawData = Effect.fn("linear.rawRequest")(function* (
+    ref: LinearAccountRef,
+    document: string,
+    variables: GraphQlVariables,
+  ) {
+    return yield* call(ref, (sdk) => sdk.graphql<Schema.Json, GraphQlVariables>(document, variables));
+  });
 
   return { credentialFor, callWithCredential, call, callOnce, rawData };
 });
