@@ -1,0 +1,29 @@
+packages/engine/src/github/trigger-source-pull-request-reads.test.ts
+  s_671c1e68846590::t_44870a50320a37 1-200
+packages/engine/src/provider-trigger-source.ts
+  s_0793d73a3ff2f5::t_6b3dd1af2c5a61 206
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a411ce16e61726c3763f83ad3d3d70af0268d8cc",
+  "prompts": {},
+  "sessions": {
+    "s_0793d73a3ff2f5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "485c1213-251a-4fe0-be6f-47839455c554",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_671c1e68846590": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "3da36cf9-def4-4529-b618-a1444ff1bfc4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
