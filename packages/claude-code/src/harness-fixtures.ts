@@ -386,6 +386,9 @@ const NativeSettings = Schema.fromJsonString(
         allowedDomains: Schema.Array(Schema.String),
         allowMachLookup: Schema.optionalKey(Schema.Array(Schema.String)),
       }),
+      credentials: Schema.Struct({
+        envVars: Schema.Array(Schema.Struct({ name: Schema.String, mode: Schema.String })),
+      }),
     }),
   }),
 );
