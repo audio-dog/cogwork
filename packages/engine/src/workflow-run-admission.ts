@@ -34,6 +34,12 @@ export const handOffAdmission = (
   },
 });
 
+export const withWorkContext = (
+  admission: TriggerAdmission,
+  workContext: TriggerAdmission["event"]["workContext"],
+): TriggerAdmission =>
+  workContext === undefined ? admission : { ...admission, event: { ...admission.event, workContext } };
+
 export const actedAdmission = (admission: TriggerAdmission, attempt: RunId): TriggerAdmission => ({
   ...admission,
   lineage: { ...admission.lineage, parent: LineageId.make(attempt) },

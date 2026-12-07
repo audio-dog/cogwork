@@ -341,8 +341,10 @@ export const contextFsLayer = Layer.effect(
   }),
 );
 
-const confinedWorktreeFsLayer = worktreeFsLayer.pipe(Layer.provide(seatbeltSetupSandboxLayer));
+const confinedWorktreeFsLayer = (daemonSocketPath: string) =>
+  worktreeFsLayer.pipe(Layer.provide(seatbeltSetupSandboxLayer(daemonSocketPath)));
 
-export const worktreeManagerLayer = Worktree.managerLayer.pipe(
-  Layer.provide(Layer.mergeAll(gitLayer, confinedWorktreeFsLayer)),
-);
+export const worktreeManagerLayer = (daemonSocketPath: string) =>
+  Worktree.managerLayer.pipe(
+    Layer.provide(Layer.mergeAll(gitLayer, confinedWorktreeFsLayer(daemonSocketPath))),
+  );
