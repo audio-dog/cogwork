@@ -40,7 +40,10 @@ export const stackedFollowUpTemplate = (system: IssueTrackerApp) => {
     document: {
       name: `${tracker} stacked follow-up`,
       workspaces: WorkflowWorkspaceSelection.cases.Every.make({}),
-      triggers: pullRequestFollowUpTriggers,
+      triggers: [
+        ...pullRequestFollowUpTriggers,
+        pullRequestTrigger("behind-merged", "github.pull-request-behind-merged-pull-request", []),
+      ],
       operations: [
         {
           id: followUp,

@@ -6,7 +6,7 @@ import { temporaryStore, withWorkflows } from "./workflow-fixtures";
 
 layer(NodeServices.layer)((it) => {
   it.effect(
-    "ships Stacked follow-up with the four pull request Triggers and the publish Transition in place of the push",
+    "ships Stacked follow-up with the pull request Triggers, behind a merged pull request among them, and the publish Transition in place of the push",
     () =>
       Effect.gen(function* () {
         const storePath = yield* temporaryStore();
@@ -17,6 +17,7 @@ layer(NodeServices.layer)((it) => {
             { entry: "github.pull-request-conflicts-with-base", parameters: [], start: "follow-up" },
             { entry: "github.new-review-comment-from-person", parameters: [], start: "follow-up" },
             { entry: "github.new-finding-from-bot", parameters: ["bot:cursor[bot]"], start: "follow-up" },
+            { entry: "github.pull-request-behind-merged-pull-request", parameters: [], start: "follow-up" },
           ],
           operations: [
             {

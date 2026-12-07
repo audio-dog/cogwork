@@ -49,7 +49,12 @@ import {
   trustedAuthor,
 } from "./client";
 import { machineAuthored, trustedBotFeedback } from "./feedback";
-import { behindMergedConditions, behindMergedKey, stackedOnRecordsFor } from "./pull-request-behind-merged";
+import {
+  behindMergedConditions,
+  behindMergedKey,
+  stackedOnPullOf,
+  stackedOnRecordsFor,
+} from "./pull-request-behind-merged";
 import { feedbackOf, readPullRequestProse } from "./pull-request-prose";
 import {
   baseDivergenceOf,
@@ -355,6 +360,7 @@ const unreadable = (message: string) =>
 
 const readItem = Effect.fn("GitHubPullRequestTriggerSource.readItem")(function* (
   client: GitHubClientService,
+  stackedOnIn: StackedOnRead,
   registry: Effect.Effect<RegistryState>,
   event: TriggerEvent,
 ) {
@@ -374,7 +380,10 @@ const readItem = Effect.fn("GitHubPullRequestTriggerSource.readItem")(function* 
   const trusted = yield* trust(detail).pipe(Effect.mapError(readFailure));
   const ended = pullEndRules.find(({ holds }) => holds(detail, trusted));
   if (ended !== undefined) return ItemRead.Ended({ reason: ended.reason(detail) });
-  const workContext = yield* readPullRequestProse(client, target, detail, trust).pipe(
+  const stackedOn = yield* stackedOnPullOf(client, target, stackedOnIn, workspace, detail).pipe(
+    Effect.mapError(readFailure),
+  );
+  const workContext = yield* readPullRequestProse(client, target, detail, stackedOn, trust).pipe(
     Effect.mapError(readFailure),
   );
   return ItemRead.Current({ filters: [], workContext });
@@ -415,7 +424,7 @@ export const githubPullRequestTriggerSourceOf = (
           readPullReport(client, stackedOnIn, registry, subscriptions, item, seenConflicts),
         reportHealth,
       }),
-    readItem: (event) => readItem(client, registry, event),
+    readItem: (event) => readItem(client, stackedOnIn, registry, event),
     startOver: pollingStream.startOver,
     readNow: pollingStream.readNow,
   };
