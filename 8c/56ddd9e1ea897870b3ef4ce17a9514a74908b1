@@ -1,0 +1,36 @@
+packages/engine/GLOSSARY-adapters.md
+  s_50628e448e1480::t_8b9f7def9ce691 37
+packages/claude-code/src/harness-byok.test.ts
+  s_50628e448e1480::t_c2f19fad895d60 11,22
+  s_50628e448e1480::t_d175928e5583d3 109-123,125-138
+  s_50628e448e1480::t_95d3892722af6b 139-142
+packages/claude-code/src/harness-ramp-router.test.ts
+  s_50628e448e1480::t_8c5839adefedd8 5
+packages/claude-code/src/harness-credential-fixtures.ts
+  s_50628e448e1480::t_03cd3bb60d30f9 41
+  s_50628e448e1480::t_3a99a3ead9f76c 76
+  s_50628e448e1480::t_3dd4aea7b414c3 42
+apps/cli/src/login-commands.ts
+  s_50628e448e1480::t_c1c19989b25639 9
+  s_50628e448e1480::t_82079f3efac23b 149-151
+packages/claude-code/src/harness.ts
+  s_50628e448e1480::t_657241a87af157 293-295
+  s_50628e448e1480::t_2d5a9d5f434d8a 424
+  s_50628e448e1480::t_dd5bae43d3f518 281,288,296,351,361,367,382,407,425,435,454
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8c56ddd9e1ea897870b3ef4ce17a9514a74908b1",
+  "prompts": {},
+  "sessions": {
+    "s_50628e448e1480": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4f86bc00-c178-4b1b-9d26-b726c9258a79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
