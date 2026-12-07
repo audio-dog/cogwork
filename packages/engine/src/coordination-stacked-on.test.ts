@@ -2,6 +2,7 @@ import {
   BranchName,
   Cause,
   LineageId,
+  keyOf,
   ParkReason,
   WorkItemId,
   WorkItemRef,
@@ -13,6 +14,7 @@ import { assert, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as PubSub from "effect/PubSub";
 import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
@@ -20,7 +22,12 @@ import { TestClock } from "effect/testing";
 
 import { Coordination, CoordinationGate } from "./coordination";
 import { makeControlStoreCoordination } from "./coordination-control-store";
-import { parkItemsStackedOnClosed } from "./coordination-stacked-on";
+import { checkStackedOnPullRequests } from "./coordination-stacked-on";
+import {
+  CoordinationWrites,
+  layer as coordinationWritesLayer,
+  withWriteSignals,
+} from "./coordination-writes";
 import { IssueTracker, IssueTrackerError, makeEmpty } from "./issue-tracker";
 import { withParkNotices } from "./park-notice";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
@@ -33,6 +40,7 @@ class Probe extends Context.Service<
   {
     readonly notices: Queue.Queue<string>;
     readonly closeCalls: Ref.Ref<number>;
+    readonly below: Ref.Ref<Effect.Effect<PullRequestState, IssueTrackerError>>;
   }
 >()("@cogwork/engine/coordination-stacked-on.test/Probe") {}
 
@@ -73,31 +81,42 @@ const tracker = Layer.effect(
   }),
 );
 
-const sourceControl = (state: Effect.Effect<PullRequestState, IssueTrackerError>) =>
-  Layer.effect(
-    SourceControlProvider,
-    Effect.map(Probe, ({ closeCalls }) => ({
-      ...emptyService,
-      pullRequestState: () => state,
-      closePullRequest: () => Ref.update(closeCalls, (calls) => calls + 1),
-    })),
-  );
-
-const probe = Layer.effect(
-  Probe,
-  Effect.all({ notices: Queue.unbounded<string>(), closeCalls: Ref.make(0) }, { concurrency: 1 }),
+const sourceControl = Layer.effect(
+  SourceControlProvider,
+  Effect.map(Probe, ({ closeCalls, below }) => ({
+    ...emptyService,
+    pullRequestState: () => Effect.flatten(Ref.get(below)),
+    closePullRequest: () => Ref.update(closeCalls, (calls) => calls + 1),
+  })),
 );
 
-const environment = (state: Effect.Effect<PullRequestState, IssueTrackerError>) =>
-  Layer.effect(Coordination, withParkNotices(makeControlStoreCoordination)).pipe(
-    Layer.provideMerge(
-      Layer.mergeAll(tracker, sourceControl(state), registry, temporaryControlStoreLayer, runCriticalCaller),
+const probe = (state: Effect.Effect<PullRequestState, IssueTrackerError>) =>
+  Layer.effect(
+    Probe,
+    Effect.all(
+      { notices: Queue.unbounded<string>(), closeCalls: Ref.make(0), below: Ref.make(state) },
+      { concurrency: 1 },
     ),
-    Layer.provideMerge(probe),
+  );
+
+const environment = (state: Effect.Effect<PullRequestState, IssueTrackerError>) =>
+  Layer.effect(Coordination, withWriteSignals(withParkNotices(makeControlStoreCoordination))).pipe(
+    Layer.provideMerge(
+      Layer.mergeAll(
+        tracker,
+        sourceControl,
+        registry,
+        temporaryControlStoreLayer,
+        coordinationWritesLayer,
+        runCriticalCaller,
+      ),
+    ),
+    Layer.provideMerge(probe(state)),
     Layer.provideMerge(NodeServices.layer),
   );
 
 const closed = Effect.succeed<PullRequestState>({ ...branches, state: "closed" });
+const open = Effect.succeed<PullRequestState>({ ...branches, state: "open" });
 
 const claimStackedItem = () =>
   Effect.gen(function* () {
@@ -121,7 +140,7 @@ it.effect(
       const claim = yield* claimStackedItem();
       yield* TestClock.setTime(2);
 
-      yield* parkItemsStackedOnClosed();
+      yield* checkStackedOnPullRequests();
 
       assert.deepStrictEqual((yield* coordination.read(issue)).claim, claim);
       assert.strictEqual(yield* Ref.get((yield* Probe).closeCalls), 0);
@@ -135,7 +154,7 @@ it.effect("keeps the park after a hand back and a later Claim while the pull req
     const coordination = yield* Coordination;
     yield* releasedStackedItem();
     yield* TestClock.setTime(2);
-    yield* parkItemsStackedOnClosed();
+    yield* checkStackedOnPullRequests();
 
     yield* TestClock.setTime(3);
     yield* coordination.handBack(issue, { by: "person" });
@@ -151,9 +170,9 @@ it.effect("posts one Park notice with the closed pull request and the two ways t
     const { notices } = yield* Probe;
     yield* releasedStackedItem();
 
-    yield* parkItemsStackedOnClosed();
+    yield* checkStackedOnPullRequests();
     const notice = yield* Queue.take(notices);
-    yield* parkItemsStackedOnClosed();
+    yield* checkStackedOnPullRequests();
     yield* Effect.yieldNow;
 
     assert.include(notice, "Pull request #1450, which this item is stacked on, closed without a merge");
@@ -175,7 +194,7 @@ const noParkCases = [
       mergedAtMillis: 1,
     }),
   },
-  { name: "an open pull request", state: Effect.succeed<PullRequestState>({ ...branches, state: "open" }) },
+  { name: "an open pull request", state: open },
   {
     name: "a failed read",
     state: Effect.fail(new IssueTrackerError({ reason: "unavailable", retryable: true, message: "offline" })),
@@ -186,10 +205,96 @@ it.effect.each(noParkCases)("does not park the item for $name", ({ state }) =>
   Effect.gen(function* () {
     yield* releasedStackedItem();
 
-    yield* parkItemsStackedOnClosed();
+    yield* checkStackedOnPullRequests();
     yield* Effect.yieldNow;
 
     assert.strictEqual((yield* (yield* Coordination).read(issue)).gate(operation)._tag, "Open");
     assert.strictEqual(yield* Queue.size((yield* Probe).notices), 0);
   }).pipe(Effect.provide(environment(state))),
+);
+
+const setBelow = (state: Effect.Effect<PullRequestState, IssueTrackerError>) =>
+  Effect.flatMap(Probe, ({ below }) => Ref.set(below, state));
+
+it.effect(
+  "clears the park when the pull request below is open again, with no hand back record and the same counters",
+  () =>
+    Effect.gen(function* () {
+      const coordination = yield* Coordination;
+      const claim = yield* claimStackedItem();
+      yield* coordination.recordAttempt(issue, { operation, outcome: "failed", lineage });
+      yield* coordination.release(issue, claim);
+      yield* checkStackedOnPullRequests();
+      const parked = yield* coordination.read(issue);
+      const written = yield* (yield* CoordinationWrites).subscribe;
+
+      yield* setBelow(open);
+      yield* checkStackedOnPullRequests();
+
+      const cleared = yield* coordination.read(issue);
+      assert.deepStrictEqual(yield* PubSub.takeUpTo(written, 2), [keyOf(issue)]);
+      assert.strictEqual(cleared.stackedOnPark, null);
+      assert.strictEqual(cleared.handback, null);
+      assert.deepStrictEqual(cleared.counters(operation), parked.counters(operation));
+      assert.strictEqual(cleared.gate(operation)._tag, "AwaitingRetry");
+    }).pipe(Effect.provide(environment(closed))),
+);
+
+const checkWritingNothing = () =>
+  Effect.gen(function* () {
+    const coordination = yield* Coordination;
+    const rewrite = () => Effect.die("wrote a closed fact that was already stored");
+    yield* checkStackedOnPullRequests().pipe(
+      Effect.provideService(Coordination, {
+        ...coordination,
+        recordStackedOnClosed: rewrite,
+        clearStackedOnClosed: rewrite,
+      }),
+    );
+  });
+
+it.effect("writes no closed fact when the stored fact already matches the pull request below", () =>
+  Effect.gen(function* () {
+    yield* releasedStackedItem();
+    yield* checkWritingNothing();
+
+    yield* setBelow(closed);
+    yield* checkStackedOnPullRequests();
+    yield* checkWritingNothing();
+  }).pipe(Effect.provide(environment(open))),
+);
+
+it.effect("parks the item again, with a new Park notice, when the reopened pull request closes again", () =>
+  Effect.gen(function* () {
+    const { notices } = yield* Probe;
+    yield* releasedStackedItem();
+    yield* checkStackedOnPullRequests();
+    yield* Queue.take(notices);
+
+    yield* setBelow(open);
+    yield* checkStackedOnPullRequests();
+    yield* setBelow(closed);
+    yield* TestClock.setTime(5);
+    yield* checkStackedOnPullRequests();
+    yield* Effect.yieldNow;
+
+    assert.lengthOf(yield* Queue.clear(notices), 1);
+    assert.deepStrictEqual((yield* (yield* Coordination).read(issue)).gate(operation), stackedOnClosed);
+  }).pipe(Effect.provide(environment(closed))),
+);
+
+it.effect("keeps the park state across a daemon restart", () =>
+  Effect.gen(function* () {
+    yield* releasedStackedItem();
+    yield* checkStackedOnPullRequests();
+    const restarted = yield* makeControlStoreCoordination;
+    assert.deepStrictEqual((yield* restarted.read(issue)).gate(operation), stackedOnClosed);
+
+    yield* setBelow(open);
+    yield* checkStackedOnPullRequests();
+    assert.strictEqual(
+      (yield* (yield* makeControlStoreCoordination).read(issue)).gate(operation)._tag,
+      "Open",
+    );
+  }).pipe(Effect.provide(environment(closed))),
 );

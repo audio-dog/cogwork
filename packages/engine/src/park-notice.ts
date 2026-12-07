@@ -92,7 +92,7 @@ export const withParkNotices = Effect.fn("ParkNotice.withParkNotices")(function*
         .recordStackedOnClosed(ref, pullRequest)
         .pipe(
           Effect.tap((outcome) =>
-            outcome === "recorded"
+            outcome === "changed"
               ? FiberSet.run(notices, post(ref, ParkReason.cases.StackedOnClosed.make({ pullRequest })))
               : Effect.void,
           ),

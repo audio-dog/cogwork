@@ -5,7 +5,7 @@ import * as Layer from "effect/Layer";
 import * as PubSub from "effect/PubSub";
 import type * as Scope from "effect/Scope";
 
-import type { CoordinationService } from "./coordination";
+import type { CoordinationService, StackedOnClosedOutcome } from "./coordination";
 
 export interface CoordinationWritesService {
   readonly publish: (ref: WorkItemRef) => Effect.Effect<void>;
@@ -39,6 +39,10 @@ export const withWriteSignals = Effect.fn("CoordinationWrites.withWriteSignals")
     (ref: WorkItemRef) =>
     <A, E2>(write: Effect.Effect<A, E2>) =>
       write.pipe(Effect.tap(() => writes.publish(ref)));
+  const signalledOnChange =
+    (ref: WorkItemRef) =>
+    <E2>(write: Effect.Effect<StackedOnClosedOutcome, E2>) =>
+      write.pipe(Effect.tap((outcome) => (outcome === "changed" ? writes.publish(ref) : Effect.void)));
   return {
     ...coordination,
     claim: (ref, input) => coordination.claim(ref, input).pipe(signalled(ref)),
@@ -47,8 +51,8 @@ export const withWriteSignals = Effect.fn("CoordinationWrites.withWriteSignals")
     park: (ref, reason, operation) => coordination.park(ref, reason, operation).pipe(signalled(ref)),
     handBack: (ref, input) => coordination.handBack(ref, input).pipe(signalled(ref)),
     recordStackedOnClosed: (ref, pullRequest) =>
-      coordination
-        .recordStackedOnClosed(ref, pullRequest)
-        .pipe(Effect.tap((outcome) => (outcome === "recorded" ? writes.publish(ref) : Effect.void))),
+      coordination.recordStackedOnClosed(ref, pullRequest).pipe(signalledOnChange(ref)),
+    clearStackedOnClosed: (ref, pullRequest) =>
+      coordination.clearStackedOnClosed(ref, pullRequest).pipe(signalledOnChange(ref)),
   } satisfies CoordinationService;
 });
