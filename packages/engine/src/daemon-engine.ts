@@ -286,7 +286,14 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
   );
   const workflowAttention = workflowAttentionLayer.pipe(
     Layer.provide(
-      Layer.mergeAll(workflows, coordination, triggerObservationStore, workflowActionPlans, runLedger),
+      Layer.mergeAll(
+        workflows,
+        coordination,
+        triggerObservationStore,
+        triggerObservation,
+        workflowActionPlans,
+        runLedger,
+      ),
     ),
   );
   const base = Layer.mergeAll(

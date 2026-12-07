@@ -120,6 +120,7 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
   Effect.gen(function* () {
     const held = yield* Ref.make<HeldConditions>({ items: new Map(), settled: new Map() });
     const stacks = yield* Ref.make<ReadonlyMap<WorkItemKey, StackSelection>>(new Map());
+    const reads = yield* Ref.make<ReadonlyMap<WorkItemKey, ReadonlySet<string>>>(new Map());
     const itemGate = Semaphore.makeUnsafe(1);
 
     const holdsRevision = (event: TriggerEvent) =>
@@ -187,6 +188,13 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
       heldOf: (item: WorkItemKey) =>
         Effect.map(Ref.get(held), ({ items }) => [...(items.get(item)?.values() ?? [])]),
       items: Effect.map(Ref.get(held), ({ items }) => [...items.keys()]),
+      recordRead: (item: WorkItemKey, events: ReadonlyArray<TriggerEvent>) =>
+        Ref.update(reads, (current) => new Map(current).set(item, new Set(events.map(conditionIdentity)))),
+      ended: (event: TriggerEvent) =>
+        Effect.map(
+          Ref.get(reads),
+          (current) => current.get(keyOf(event.key))?.has(conditionIdentity(event)) === false,
+        ),
       clearSettled: Ref.update(held, (current) => ({ ...current, settled: new Map() })),
       // An admission observes a revision and holds or stores it under this gate, and Start over
       // deletes the records and drops the state under it. Without the gate, an admission in flight
@@ -196,7 +204,10 @@ export const make = (changed: (item: WorkItemKey) => Effect.Effect<void>) =>
         Ref.update(held, ({ items, settled }) => ({
           items: without(items, item),
           settled: without(settled, item),
-        })).pipe(Effect.andThen(Ref.update(stacks, (current) => without(current, item)))),
+        })).pipe(
+          Effect.andThen(Ref.update(stacks, (current) => without(current, item))),
+          Effect.andThen(Ref.update(reads, (current) => without(current, item))),
+        ),
       settle: (decisions: ReadonlyArray<ConditionDecision>) =>
         Ref.update(held, (current) => decisions.reduce(settleDecision, current)),
     };

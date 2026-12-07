@@ -23,7 +23,13 @@ import * as TriggerEligibility from "./trigger-observation-eligibility";
 import * as TriggerSourceFibers from "./trigger-observation-source-fibers";
 import type { TriggerObservationStoreError } from "./trigger-observation-store";
 import { layer as sweepReadPortLayer } from "./trigger-observation-sweep";
-import { readSourcesNow, Recheck, startOverSources, TriggerSources } from "./trigger-source";
+import {
+  readSourcesNow,
+  Recheck,
+  startOverSources,
+  type TriggerEvent,
+  TriggerSources,
+} from "./trigger-source";
 
 export interface TriggerObservationService {
   readonly eligible: Effect.Effect<ReadonlyArray<TriggerAdmission>>;
@@ -43,6 +49,7 @@ export interface TriggerObservationService {
     deleteRecords: Effect.Effect<void, E, R>,
   ) => Effect.Effect<void, E, R>;
   readonly readNow: (items: ReadonlyArray<WorkItemRef>) => Effect.Effect<void>;
+  readonly ended: (event: TriggerEvent) => Effect.Effect<boolean>;
 }
 
 export const make = Effect.gen(function* () {
@@ -113,6 +120,8 @@ export const make = Effect.gen(function* () {
     refresh: refresh(),
     startOver,
     readNow,
+    ended: (event) =>
+      conditionEntries.has(event.entry) ? conditionState.ended(event) : Effect.succeed(false),
   } satisfies TriggerObservationService;
 });
 
@@ -128,6 +137,7 @@ const unavailableObservation: TriggerObservationService = {
   refresh: Effect.void,
   startOver: (_item, deleteRecords) => deleteRecords,
   readNow: () => Effect.void,
+  ended: () => Effect.succeed(false),
 };
 
 export const TriggerObservation = Context.Reference<TriggerObservationService>(

@@ -25,6 +25,7 @@ import * as Struct from "effect/Struct";
 import { Coordination, type CoordinationService, fold } from "./coordination";
 import { layer as daemonEventBusLayer } from "./daemon-event-bus";
 import { RunLedger, layerMemory as runLedgerLayer } from "./run-ledger";
+import { TriggerObservation } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { memoryTriggerObservationStoreLayer, TriggerObservationStore } from "./trigger-observation-store";
 import { TriggerEventPayload } from "./trigger-source";
@@ -273,6 +274,24 @@ it.effect(
     }).pipe(Effect.provide(requirements)),
 );
 
+it.effect("leaves out a park whose item Trigger observation reports ended", () =>
+  Effect.gen(function* () {
+    yield* (yield* TriggerObservationStore).putAll([admission("1", 1), admission("1", 2, forgottenRef)]);
+    const observation = yield* TriggerObservation;
+    const attention = yield* Effect.provideService(make, TriggerObservation, {
+      ...observation,
+      ended: (event) => Effect.succeed(keyOf(event.key) === keyOf(ref)),
+    });
+
+    const result = yield* attention.list;
+
+    assert.deepStrictEqual(
+      result.parks.map((park) => keyOf(park.item)),
+      [keyOf(forgottenRef)],
+    );
+  }).pipe(Effect.provide(requirements)),
+);
+
 const triage = WorkflowId.make("triage");
 const stackedOn = { pullRequest: 1450, headBranch: BranchName.make("1450"), stack: null };
 const stackedOnClosedCoordination = Layer.succeed(Coordination, {
@@ -377,4 +396,20 @@ it.effect(
         ],
       );
     }).pipe(Effect.provide(Layer.merge(requirements, stackedOnClosedCoordination))),
+);
+
+it.effect("leaves out a stacked-on-closed park whose item Trigger observation reports ended", () =>
+  Effect.gen(function* () {
+    const observationStore = yield* TriggerObservationStore;
+    const processed = admission("1", 1);
+    yield* observationStore.putAll([processed]);
+    yield* observationStore.complete(processed, "acted");
+    const observation = yield* TriggerObservation;
+    const attention = yield* Effect.provideService(make, TriggerObservation, {
+      ...observation,
+      ended: () => Effect.succeed(true),
+    });
+
+    assert.deepStrictEqual((yield* attention.list).parks, []);
+  }).pipe(Effect.provide(Layer.merge(requirements, stackedOnClosedCoordination))),
 );

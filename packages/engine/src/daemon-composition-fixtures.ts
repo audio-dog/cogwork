@@ -210,7 +210,7 @@ const recordLabels = (labels: Array<string>) => (payload: { readonly labels: Rea
   return jsonResponse(payload.labels.map((name) => ({ name })));
 };
 
-const githubResponse =
+export const githubResponse =
   (labels: Array<string>, comments: Array<Schema.JsonObject>): typeof globalThis.fetch =>
   (input, init) => {
     const request = new Request(input, init);
