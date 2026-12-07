@@ -7,17 +7,16 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { claudeCodeRunner } from "./harness";
+import { byokHarnessLayer, harnessLayer } from "./harness-credential-fixtures";
 import {
   assertSingleOccurrence,
   authenticationByMode,
   byokAuthentication,
-  byokHarnessLayer,
   capturedDisallowedTools,
   captureFrom,
   containsString,
   fakeClaudeExecutable,
   freshSession,
-  harnessLayer,
   hostAuthentication,
   makeLiveHarness,
   makeRequest,
@@ -91,6 +90,7 @@ describe("Claude Code inherited environment", { timeout: 30_000 }, () => {
         assert.strictEqual(capture.permissionMode, "bypassPermissions");
         assert.isNull(capture.apiKey);
         assert.isNull(capture.authToken);
+        assert.isNull(capture.anthropicBaseUrl);
         assert.strictEqual(capture.claudeConfigDir, "/tmp/cogwork-claude-config");
         assert.deepStrictEqual(capture.windowsEnvironment, windowsEnvironmentProbe);
         assert.deepStrictEqual(capture.networkEnvironment, networkEnvironmentProbe);

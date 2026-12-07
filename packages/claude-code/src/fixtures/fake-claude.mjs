@@ -85,6 +85,8 @@ const capture = {
   apiKeyPresent: apiKey !== null,
   apiKeyVersion: apiKey?.match(/-(one|two)$/)?.[1] ?? null,
   authToken: process.env.ANTHROPIC_AUTH_TOKEN ?? null,
+  anthropicBaseUrl: process.env.ANTHROPIC_BASE_URL ?? null,
+  anthropicCustomHeaders: process.env.ANTHROPIC_CUSTOM_HEADERS ?? null,
   githubToken: process.env.GITHUB_TOKEN ?? null,
   ghToken: process.env.GH_TOKEN ?? null,
   claudeConfigDir: process.env.CLAUDE_CONFIG_DIR ?? null,

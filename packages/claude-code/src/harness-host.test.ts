@@ -8,6 +8,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { claudeCodeRunner } from "./harness";
+import { harnessLayer } from "./harness-credential-fixtures";
 import {
   adapterHasEffort,
   byokAuthentication,
@@ -19,7 +20,6 @@ import {
   companionRunner,
   createTestSandbox,
   destroyTestSandbox,
-  harnessLayer,
   hostAuthentication,
   makeLiveHarness,
   makeRequest,

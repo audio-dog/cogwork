@@ -6,17 +6,19 @@ import * as Stream from "effect/Stream";
 
 import { claudeCodeRunner } from "./harness";
 import {
-  byokAuthentication,
   byokHarnessLayer,
   CredentialVersion,
+  missingByokHarnessLayer,
+  rotatingByokHarnessLayer,
+} from "./harness-credential-fixtures";
+import {
+  byokAuthentication,
   captureFrom,
   containsString,
   fakeClaudeExecutable,
   makeLiveHarness,
   makeRequest,
-  missingByokHarnessLayer,
   name,
-  rotatingByokHarnessLayer,
 } from "./harness-fixtures";
 
 describe("Claude Code BYOK Harness", { timeout: 30_000 }, () => {
