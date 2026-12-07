@@ -250,12 +250,7 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     return yield* withTransientAttemptDeadline(consume(response));
   });
 
-  const send = Effect.fn("github.send")(function* <A>(
-    repo: Pick<GitHubRepoRef, "tokenEnv" | "connectionId">,
-    request: HttpClientRequest.HttpClientRequest,
-    consume: ConsumeResponse<A>,
-    missingStatuses: ReadonlyArray<number> = [],
-  ) {
+  const tokenFor = Effect.fn("github.tokenFor")(function* (repo: GitHubRepoRef) {
     if (repo.connectionId && credentialStore) {
       const credential = yield* credentialStore
         .bearerToken(githubConnectionAccount(repo.connectionId, repo.tokenEnv))
@@ -270,9 +265,9 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
             ),
           ),
         );
-      return yield* execute(request, credential.token, consume, missingStatuses);
+      return credential.token;
     }
-    const token = yield* Effect.mapError(Config.Redacted(repo.tokenEnv), () =>
+    return yield* Effect.mapError(Config.Redacted(repo.tokenEnv), () =>
       permanentAttemptError(
         new IssueTrackerError({
           reason: "auth",
@@ -281,7 +276,15 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
         }),
       ),
     );
-    return yield* execute(request, token, consume, missingStatuses);
+  });
+
+  const send = Effect.fn("github.send")(function* <A>(
+    repo: GitHubRepoRef,
+    request: HttpClientRequest.HttpClientRequest,
+    consume: ConsumeResponse<A>,
+    missingStatuses: ReadonlyArray<number> = [],
+  ) {
+    return yield* execute(request, yield* tokenFor(repo), consume, missingStatuses);
   });
 
   const fetchJsonResponse = Effect.fn("github.fetchJsonResponse")(function* (
@@ -428,6 +431,7 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
 
   return {
     execute,
+    tokenFor,
     send,
     fetchJsonResponse,
     fetchJson,

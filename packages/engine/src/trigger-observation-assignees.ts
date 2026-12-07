@@ -39,11 +39,16 @@ export const make = Effect.gen(function* () {
   const refreshPermit = Semaphore.makeUnsafe(1);
   const assigneeSnapshots = yield* Ref.make<ReadonlyMap<WorkspaceId, AssigneeSnapshot>>(new Map());
 
+  const cachedAssignees = (workspace: RegisteredWorkspace, now: number) =>
+    Effect.map(Ref.get(assigneeSnapshots), (snapshots) =>
+      freshAssignees(snapshots.get(workspace.config.id), now),
+    );
+
   const refreshWorkspaceAssignees = Effect.fn("TriggerObservation.refreshWorkspaceAssignees")(function* (
     workspace: RegisteredWorkspace,
     now: number,
   ) {
-    const current = freshAssignees((yield* Ref.get(assigneeSnapshots)).get(workspace.config.id), now);
+    const current = yield* cachedAssignees(workspace, now);
     if (current) return current;
     const items = yield* tracker.observe(workspace);
     const assignees = new Map(items.map(({ id, assignees }) => [id, assignees] as const));
@@ -75,7 +80,7 @@ export const make = Effect.gen(function* () {
     itemId: WorkItemId,
   ) {
     const now = yield* Clock.currentTimeMillis;
-    const cached = freshAssignees((yield* Ref.get(assigneeSnapshots)).get(workspace.config.id), now);
+    const cached = yield* cachedAssignees(workspace, now);
     if (cached?.has(itemId)) return cached.get(itemId) ?? [];
     return yield* refreshPermit.withPermit(refreshItemAssignees(workspace, itemId, now));
   });
@@ -90,7 +95,7 @@ export const make = Effect.gen(function* () {
     "TriggerObservation.linkedItemCanHaveAllowlistedAssignee",
   )(function* (workspace: RegisteredWorkspace, allowlist: ReadonlyArray<string>, itemId: WorkItemId) {
     const now = yield* Clock.currentTimeMillis;
-    const cached = freshAssignees((yield* Ref.get(assigneeSnapshots)).get(workspace.config.id), now);
+    const cached = yield* cachedAssignees(workspace, now);
     const assignees = cached?.get(itemId);
     return assignees === undefined || namesAllowlisted(allowlist, assignees);
   });

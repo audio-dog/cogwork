@@ -208,14 +208,6 @@ const collaboratorPermissionCapacity = 500;
 const collaboratorPermissionTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
   Exit.isSuccess(exit) ? Duration.minutes(5) : Duration.zero;
 
-class CredentialKey extends Data.Class<{
-  readonly tokenEnv: string;
-  readonly connectionId?: ConnectionId;
-}> {}
-
-const credentialKeyOf = ({ tokenEnv, connectionId }: GitHubRepoRef) =>
-  new CredentialKey({ tokenEnv, connectionId });
-
 const authenticatedLoginCapacity = 100;
 
 const authenticatedLoginTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
@@ -273,9 +265,11 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     const { permission } = yield* Effect.mapError(decodeCollaboratorPermission(json), toUnavailable);
     return permission;
   });
-  const readAuthenticatedLogin = Effect.fn("github.readAuthenticatedLogin")(function* (key: CredentialKey) {
+  const readAuthenticatedLogin = Effect.fn("github.readAuthenticatedLogin")(function* (
+    token: Redacted.Redacted<string>,
+  ) {
     const json = yield* withTransientRetry(
-      send(key, HttpClientRequest.get("https://api.github.com/user"), (response) => response.json),
+      execute(HttpClientRequest.get("https://api.github.com/user"), token, (response) => response.json),
     );
     const user = yield* Effect.mapError(decodeAuthenticatedUser(json), toUnavailable);
     return user.login;
@@ -301,7 +295,10 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
       Cache.get(actionsJobLogExcerpts, actionsJobKeyOf(repo, jobId)),
     collaboratorPermission: (repo: GitHubRepoRef, login: string) =>
       Cache.get(collaboratorPermissions, collaboratorKeyOf(repo, login)),
-    authenticatedLogin: (repo: GitHubRepoRef) => Cache.get(authenticatedLogins, credentialKeyOf(repo)),
+    authenticatedLogin: (repo: GitHubRepoRef) =>
+      withTransientRetry(transport.tokenFor(repo)).pipe(
+        Effect.flatMap((token) => Cache.get(authenticatedLogins, token)),
+      ),
     ...issues,
     ...pulls,
     ...stacks,

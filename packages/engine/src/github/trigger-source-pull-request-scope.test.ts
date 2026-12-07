@@ -56,20 +56,22 @@ const observePulls = Effect.fn("PullRequestScopeTest.observePulls")(function* (o
   readonly pulls: ReadonlyArray<number>;
   readonly listed: Effect.Effect<ReadonlyArray<TrackerItem>, IssueTrackerError>;
   readonly assignees?: (itemId: WorkItemId) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError>;
-  readonly checks?: GitHubClientService["listCheckRuns"];
+  readonly client?: Partial<GitHubClientService>;
 }) {
   const detailReads = yield* Ref.make<ReadonlyArray<number>>([]);
   const permissionReads = yield* Ref.make<ReadonlyArray<string>>([]);
-  const reads: Partial<GitHubClientService> = {
-    listPulls: () => Effect.succeed([...openPulls(options.pulls)]),
-    collaboratorPermission: (_target, login) =>
-      Ref.update(permissionReads, (logins) => [...logins, login]).pipe(Effect.as("write")),
-    getPull: (_target, number) =>
-      Ref.update(detailReads, (numbers) => [...numbers, number]).pipe(Effect.as(pullDetail(number, "clean"))),
-  };
   const client = yield* Effect.provide(
     GitHubClient,
-    pullClientLayer(options.checks === undefined ? reads : { ...reads, listCheckRuns: options.checks }),
+    pullClientLayer({
+      listPulls: () => Effect.succeed([...openPulls(options.pulls)]),
+      collaboratorPermission: (_target, login) =>
+        Ref.update(permissionReads, (logins) => [...logins, login]).pipe(Effect.as("write")),
+      getPull: (_target, number) =>
+        Ref.update(detailReads, (numbers) => [...numbers, number]).pipe(
+          Effect.as(pullDetail(number, "clean")),
+        ),
+      ...options.client,
+    }),
   );
   const document = yield* Schema.decodeEffect(WorkflowDocument)({
     ...selectedDocument,
@@ -173,30 +175,32 @@ describe("pull request detail reads", () => {
     }).pipe(Effect.scoped),
   );
 
-  it.effect("reads every pull request while the tracker fails, and asks the tracker once per poll", () =>
-    Effect.gen(function* () {
-      const trackerAnswers = yield* Deferred.make<void>();
-      const trackerReads = yield* Ref.make(0);
-      const trackerDown = new IssueTrackerError({
-        reason: "unavailable",
-        retryable: false,
-        message: "tracker down",
-      });
-      const { detailReads } = yield* observePulls({
-        workspace: gatedWorkspace,
-        pulls: [7, 8, 9],
-        checks: () => Effect.succeed([]),
-        listed: Ref.update(trackerReads, (reads) => reads + 1).pipe(
-          Effect.andThen(Deferred.await(trackerAnswers)),
-          Effect.flatMap(() => Effect.fail(trackerDown)),
-        ),
-      });
-      yield* TestClock.adjust("90 seconds");
-      yield* Deferred.succeed(trackerAnswers, undefined);
-      yield* eventually(Effect.map(Ref.get(detailReads), (reads) => reads.length === 3));
+  it.effect(
+    "reads every pull request while the tracker fails, and the source asks the tracker once per poll",
+    () =>
+      Effect.gen(function* () {
+        const trackerAnswers = yield* Deferred.make<void>();
+        const trackerReads = yield* Ref.make(0);
+        const trackerDown = new IssueTrackerError({
+          reason: "unavailable",
+          retryable: false,
+          message: "tracker down",
+        });
+        const { detailReads } = yield* observePulls({
+          workspace: gatedWorkspace,
+          pulls: [7, 8, 9],
+          client: { listCheckRuns: () => Effect.succeed([]) },
+          listed: Ref.update(trackerReads, (reads) => reads + 1).pipe(
+            Effect.andThen(Deferred.await(trackerAnswers)),
+            Effect.flatMap(() => Effect.fail(trackerDown)),
+          ),
+        });
+        yield* TestClock.adjust("90 seconds");
+        yield* Deferred.succeed(trackerAnswers, undefined);
+        yield* eventually(Effect.map(Ref.get(detailReads), (reads) => reads.length === 3));
 
-      assert.deepStrictEqual(yield* Ref.get(detailReads), [7, 8, 9]);
-      assert.strictEqual(yield* Ref.get(trackerReads), 1);
-    }).pipe(Effect.scoped),
+        assert.deepStrictEqual(yield* Ref.get(detailReads), [7, 8, 9]);
+        assert.strictEqual(yield* Ref.get(trackerReads), 1);
+      }).pipe(Effect.scoped),
   );
 });
