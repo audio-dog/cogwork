@@ -13,6 +13,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
 
 import { gitLayer } from "../../apps/cli/src/platform";
+import { seatbeltSetupSandboxLayer } from "../../apps/cli/src/platform-setup-sandbox";
 import { worktreeFsLayer } from "../../apps/cli/src/platform-worktree-fs";
 import type { RegisteredWorkspace } from "../../packages/engine/src/projector";
 import {
@@ -48,10 +49,11 @@ const platformLayer = Layer.mergeAll(
   ).pipe(Layer.provide(NodeChildProcessSpawner.layer), Layer.provide(nodeDependencies)),
   nodeDependencies,
 );
+const confinedWorktreeFsLayer = worktreeFsLayer.pipe(Layer.provide(seatbeltSetupSandboxLayer));
 const countedGitLayer = countingLayer.pipe(Layer.provide(gitLayer));
 const measurementLayer = managerLayer.pipe(
   Layer.provideMerge(countedGitLayer),
-  Layer.provide(worktreeFsLayer),
+  Layer.provide(confinedWorktreeFsLayer),
   Layer.provideMerge(platformLayer),
 );
 

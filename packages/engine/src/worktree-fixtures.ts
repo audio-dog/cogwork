@@ -64,7 +64,9 @@ export const makeRecorder = Effect.fn("test.makeRecorder")(function* () {
         readonly head: DivergenceHead | undefined;
       }>
     >([]),
-    linked: yield* Ref.make<ReadonlyArray<{ readonly target: string; readonly linkPath: string }>>([]),
+    linked: yield* Ref.make<
+      ReadonlyArray<{ readonly root: string; readonly target: string; readonly linkPath: string }>
+    >([]),
     removedPaths: yield* Ref.make<ReadonlyArray<string>>([]),
     registeredWorktrees: yield* Ref.make<ReadonlyArray<WorktreeEntry>>([]),
     commands: yield* Ref.make<ReadonlyArray<{ readonly cwd: string; readonly command: string }>>([]),
@@ -182,8 +184,8 @@ export const fakeFs = (
   } = {},
 ) =>
   ({
-    linkFile: (target: string, linkPath: string) =>
-      Ref.update(recorder.linked, (log) => [...log, { target, linkPath }]),
+    linkFile: (root: string, target: string, linkPath: string) =>
+      Ref.update(recorder.linked, (log) => [...log, { root, target, linkPath }]),
     removeDebris: (_root: string, target: string) => {
       const registersWorktree = registerOnRemove?.path === target;
       const preservesTarget = registersWorktree || stats[`${target}/.git`] !== undefined;
