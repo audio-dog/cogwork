@@ -1,0 +1,19 @@
+packages/engine/src/daemon-composition-behind-merged.test.ts
+  s_dac9466b6e3c61::t_e6d0e4291ae775 66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "da4bbd4a960daaf25d4bc0baba7bdd087461d8b6",
+  "prompts": {},
+  "sessions": {
+    "s_dac9466b6e3c61": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "8aa6cf2d-7ad6-4e60-aadf-183f335fa2a7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
