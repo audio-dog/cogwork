@@ -263,7 +263,7 @@ layer(NodeServices.layer)((it) => {
           Effect.andThen(coordination.stackedOnIn(WorkspaceId.make("workspace"))),
         ),
       );
-      assert.deepStrictEqual(records, [{ item: issue, stackedOn: stackedOn(4) }]);
+      assert.deepStrictEqual(records, [{ item: issue, stackedOn: stackedOn(4), closedAtMillis: null }]);
     }),
   );
 
