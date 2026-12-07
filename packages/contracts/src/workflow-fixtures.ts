@@ -8,6 +8,7 @@ import {
 } from "./workflow";
 import { MachineReadiness, WorkflowCatalog } from "./workflow-catalog";
 import { Decoded } from "./workflow-diagnostic";
+import { adviseReadiness } from "./workflow-readiness";
 import { validateWorkflow } from "./workflow-validation";
 
 const codex = HarnessName.make("codex");
@@ -106,7 +107,7 @@ export const baseCatalog = WorkflowCatalog.make({
 });
 
 export const baseMachine = MachineReadiness.make({
-  workspaces: [{ id: WorkspaceId.make("cogwork"), binds: ["github"] }],
+  workspaces: [{ id: WorkspaceId.make("cogwork"), binds: ["github"], worktreeSetupDeclared: true }],
   connections: [{ system: "github", ready: true, reason: null }],
   harnesses: [{ name: codex, available: true }],
   defaultHarness: codex,
@@ -123,8 +124,20 @@ export const documentWith = (change: Partial<WorkflowDocument>) =>
 export const catalogWith = (change: Partial<WorkflowCatalog>) =>
   WorkflowCatalog.make({ ...baseCatalog, ...change });
 
+export const machineWith = (change: Partial<MachineReadiness>) =>
+  MachineReadiness.make({ ...baseMachine, ...change });
+export const undeclaredWorkspace = {
+  id: WorkspaceId.make("cogwork"),
+  binds: ["github"],
+  worktreeSetupDeclared: false,
+};
+export const machineWithUndeclaredSetup = machineWith({ workspaces: [undeclaredWorkspace] });
+
 export const replaceOperation = (change: Partial<(typeof baseDocument.operations)[number]>) =>
   documentWith({ operations: [{ ...operation, ...change }] });
+
+export const readinessCodesOf = (document = baseDocument, catalog = baseCatalog, machine = baseMachine) =>
+  adviseReadiness(document, catalog, machine).map(({ code }) => code);
 
 export const codesOf = (document = baseDocument, catalog = baseCatalog) =>
   validateWorkflow(document, catalog).map(({ code }) => code);

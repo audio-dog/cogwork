@@ -338,6 +338,9 @@ export const WorkflowOperation = Schema.Struct({
 });
 export type WorkflowOperation = typeof WorkflowOperation.Type;
 
+export const writableOperation = (operation: Pick<WorkflowOperation, "permissionProfile">) =>
+  operation.permissionProfile !== "read-only";
+
 export const WorkflowNotification = Schema.Struct({
   id: WorkflowNotificationId,
   item: WorkItemRef,

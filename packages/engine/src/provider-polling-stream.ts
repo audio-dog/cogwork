@@ -1,56 +1,65 @@
-import { keyOf, type WorkItemKey, type WorkItemRef, type WorkspaceId } from "@cogwork/contracts";
+import {
+  isTrackerItem,
+  keyOf,
+  type WorkItemKey,
+  type WorkItemRef,
+  type WorkspaceId,
+} from "@cogwork/contracts";
 import * as Arr from "effect/Array";
+import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
+import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
+import * as FiberMap from "effect/FiberMap";
 import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
+import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import type { IssueTrackerError } from "./issue-tracker";
-import { providerPollInterval, sourceFailure } from "./provider-trigger-source";
+import type { RegisteredWorkspace } from "./projector";
+import { providerPollInterval } from "./provider-trigger-source";
 import {
   type ConditionState,
+  healthMessageOf,
   isConditionState,
   type TriggerEvent,
+  type TriggerHealthReport,
   type TriggerSourceId,
 } from "./trigger-source";
 
-export interface ProviderPollCheckpoint<Cursor> {
-  readonly cursors: ReadonlyMap<WorkspaceId, Cursor>;
-}
-
 type ReportedStates = ReadonlyMap<WorkItemKey, ConditionState>;
+type Report = ConditionState | TriggerEvent;
 
 export interface WorkspaceConditions {
-  readonly workspace: WorkspaceId;
   readonly states: ReadonlyArray<ConditionState>;
   readonly unread: ReadonlySet<WorkItemKey> | "every item";
 }
 
-interface ProviderPollRead<Cursor> extends ProviderPollCheckpoint<Cursor> {
+export interface WorkspaceRead<Cursor> {
   readonly events: ReadonlyArray<TriggerEvent>;
-  readonly conditions: ReadonlyArray<WorkspaceConditions>;
+  readonly conditions: WorkspaceConditions;
+  readonly cursor: Cursor;
+  readonly failures: ReadonlyArray<string>;
 }
 
-interface ProviderPollState<Cursor> extends ProviderPollCheckpoint<Cursor> {
+interface ProviderPollState<Cursor> {
+  readonly cursor: Cursor | undefined;
   readonly reported: ReportedStates;
-  readonly pending: ReadonlyArray<ConditionState | TriggerEvent>;
+  readonly pending: ReadonlyArray<Report>;
   readonly admitted: number;
 }
 
 const changedStates = (reported: ReportedStates, read: WorkspaceConditions, everyState: boolean) => {
   const current = new Map(read.states.map((state) => [keyOf(state.key), state] as const));
-  const isEnded = (item: WorkItemKey, state: ConditionState) =>
-    state.workspace === read.workspace &&
-    !current.has(item) &&
-    read.unread !== "every item" &&
-    !read.unread.has(item);
+  const isEnded = (item: WorkItemKey) =>
+    !current.has(item) && read.unread !== "every item" && !read.unread.has(item);
   const ended = [...reported].flatMap(([item, state]) =>
-    isEnded(item, state) ? [{ ...state, conditions: [] }] : [],
+    isEnded(item) ? [{ ...state, conditions: [] }] : [],
   );
   const changed = [...current].flatMap(([item, state]) =>
     everyState || !Equal.equals(reported.get(item), state) ? [state] : [],
@@ -65,26 +74,25 @@ const jsonText = (value: TriggerEvent["target"] | TriggerEvent["parameters"] | n
 const eventIdentity = (event: TriggerEvent) =>
   `${keyOf(event.key)}:${event.entry}:${event.workspace}:${event.revision}:${jsonText(event.target ?? null)}:${jsonText(event.parameters ?? [])}`;
 
-const reportIdentity = (report: ConditionState | TriggerEvent) =>
+const reportIdentity = (report: Report) =>
   isConditionState(report) ? `condition-state:${keyOf(report.key)}` : eventIdentity(report);
 
-const reportOrder = (report: ConditionState | TriggerEvent) =>
-  isConditionState(report) ? 0 : report.atMillis;
+const reportOrder = (report: Report) => (isConditionState(report) ? 0 : report.atMillis);
 
-const uniqueReports = (reports: ReadonlyArray<ConditionState | TriggerEvent>) =>
+const uniqueReports = (reports: ReadonlyArray<Report>) =>
   [...new Map(reports.map((report) => [reportIdentity(report), report])).values()].sort(
     (left, right) => reportOrder(left) - reportOrder(right),
   );
 
 const stateAfterRead = <Cursor>(
   previous: ReportedStates,
-  { events, conditions, cursors }: ProviderPollRead<Cursor>,
+  { events, conditions, cursor }: Omit<WorkspaceRead<Cursor | undefined>, "failures">,
   everyState: boolean,
 ): ProviderPollState<Cursor> => {
-  const changed = conditions.flatMap((read) => changedStates(previous, read, everyState));
+  const changed = changedStates(previous, conditions, everyState);
   const updated = new Map([...previous, ...changed.map((state) => [keyOf(state.key), state] as const)]);
   return {
-    cursors,
+    cursor,
     reported: new Map([...updated].filter(([, state]) => state.conditions.length > 0)),
     pending: uniqueReports([...changed, ...events]),
     admitted: 0,
@@ -92,7 +100,6 @@ const stateAfterRead = <Cursor>(
 };
 
 const pendingAfter = <Cursor, R>(
-  source: TriggerSourceId,
   state: Ref.Ref<ProviderPollState<Cursor>>,
   refill: (
     current: ProviderPollState<Cursor>,
@@ -105,40 +112,20 @@ const pendingAfter = <Cursor, R>(
   })).pipe(
     Effect.filterOrElse((current) => current.pending.length > 0, refill),
     Effect.map(({ pending }) => pending),
-    Effect.mapError((error) => sourceFailure(source, error)),
-  );
-
-const poll = <Cursor, R>(
-  source: TriggerSourceId,
-  state: Ref.Ref<ProviderPollState<Cursor>>,
-  firstRead: Ref.Ref<boolean>,
-  read: (
-    checkpoint: ProviderPollCheckpoint<Cursor>,
-  ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
-) =>
-  pendingAfter(source, state, (current) =>
-    Effect.zip(read(current), Ref.getAndSet(firstRead, false)).pipe(
-      Effect.flatMap(([polled, everyState]) =>
-        Ref.updateAndGet(state, (atWrite) => stateAfterRead(atWrite.reported, polled, everyState)),
-      ),
-    ),
   );
 
 interface ItemReport {
-  readonly workspace: WorkspaceId;
   readonly states: ReadonlyArray<ConditionState>;
   readonly events: ReadonlyArray<TriggerEvent>;
 }
 
 export const itemReportOf = (
-  workspace: WorkspaceId,
   observed: ReadonlyArray<{
     readonly state: ConditionState;
     readonly events: ReadonlyArray<TriggerEvent>;
   }>,
 ) =>
   Option.some<ItemReport>({
-    workspace,
     states: observed.map(({ state }) => state),
     events: observed.flatMap(({ events }) => events),
   });
@@ -152,11 +139,13 @@ interface ReadItem {
   readonly report: ItemReport;
 }
 
-const itemConditions = (reported: ReportedStates, { item, report }: ReadItem): WorkspaceConditions => ({
-  workspace: report.workspace,
-  states: report.states.filter(({ conditions }) => conditions.length > 0),
-  unread: new Set([...reported.keys()].filter((key) => key !== item)),
-});
+const itemConditions = (reported: ReportedStates, reads: ReadonlyArray<ReadItem>): WorkspaceConditions => {
+  const readItems = new Set(reads.map(({ item }) => item));
+  return {
+    states: reads.flatMap(({ report }) => report.states.filter(({ conditions }) => conditions.length > 0)),
+    unread: new Set([...reported.keys()].filter((key) => !readItems.has(key))),
+  };
+};
 
 const skipUnreadItem = (source: TriggerSourceId, item: WorkItemRef) => (error: IssueTrackerError) =>
   Effect.logWarning("provider item read failed; reading it again next poll", {
@@ -180,21 +169,40 @@ const readItemReports = <R>(
     { concurrency: 1 },
   ).pipe(Effect.map(Arr.getSomes));
 
-const pollItems = <Cursor, R>(
-  source: TriggerSourceId,
-  state: Ref.Ref<ProviderPollState<Cursor>>,
+interface PollCadence<Cursor, R, RI> {
+  readonly source: TriggerSourceId;
+  readonly state: Ref.Ref<ProviderPollState<Cursor>>;
+  readonly firstRead: Ref.Ref<boolean>;
+  readonly nextPollAt: Ref.Ref<Option.Option<number>>;
+  readonly requested: Queue.Queue<WorkItemRef>;
+  readonly read: (cursor: Cursor | undefined) => Effect.Effect<WorkspaceRead<Cursor>, IssueTrackerError, R>;
+  readonly readReport: ItemReportRead<RI>;
+  readonly report: (message: string | null) => Effect.Effect<void>;
+}
+
+const poll = <Cursor, R, RI>({ state, firstRead, read, report }: PollCadence<Cursor, R, RI>) =>
+  pendingAfter(state, (current) =>
+    Effect.zip(read(current.cursor), Ref.getAndSet(firstRead, false)).pipe(
+      Effect.tap(([polled]) => report(healthMessageOf(polled.failures))),
+      Effect.flatMap(([polled, everyState]) =>
+        Ref.updateAndGet(state, (atWrite) => stateAfterRead(atWrite.reported, polled, everyState)),
+      ),
+    ),
+  );
+
+const pollItems = <Cursor, R, RI>(
+  { source, state, readReport }: PollCadence<Cursor, R, RI>,
   items: ReadonlyArray<WorkItemRef>,
-  readReport: ItemReportRead<R>,
 ) =>
-  pendingAfter(source, state, () =>
+  pendingAfter(state, () =>
     Effect.flatMap(readItemReports(source, items, readReport), (reads) =>
       Ref.updateAndGet(state, (latest) =>
         stateAfterRead(
           latest.reported,
           {
-            cursors: latest.cursors,
+            cursor: latest.cursor,
             events: reads.flatMap(({ report }) => report.events),
-            conditions: reads.map((read) => itemConditions(latest.reported, read)),
+            conditions: itemConditions(latest.reported, reads),
           },
           false,
         ),
@@ -202,21 +210,9 @@ const pollItems = <Cursor, R>(
     ),
   );
 
-interface PollCadence<Cursor, R, RI> {
-  readonly source: TriggerSourceId;
-  readonly state: Ref.Ref<ProviderPollState<Cursor>>;
-  readonly firstRead: Ref.Ref<boolean>;
-  readonly nextPollAt: Ref.Ref<Option.Option<number>>;
-  readonly requested: Queue.Queue<WorkItemRef>;
-  readonly read: (
-    checkpoint: ProviderPollCheckpoint<Cursor>,
-  ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>;
-  readonly readReport: ItemReportRead<RI>;
-}
-
 const pollWhenDue = <Cursor, R, RI>(cadence: PollCadence<Cursor, R, RI>) =>
   Effect.gen(function* () {
-    const { source, state, firstRead, nextPollAt, requested, read, readReport } = cadence;
+    const { nextPollAt, requested } = cadence;
     const now = yield* Clock.currentTimeMillis;
     const pollAt = Option.getOrElse(
       yield* Ref.get(nextPollAt),
@@ -227,19 +223,24 @@ const pollWhenDue = <Cursor, R, RI>(cadence: PollCadence<Cursor, R, RI>) =>
       pollAt <= now
         ? Option.none()
         : yield* Queue.takeAll(requested).pipe(Effect.timeoutOption(Duration.millis(pollAt - now)));
-    if (Option.isSome(items)) return yield* pollItems(source, state, items.value, readReport);
+    if (Option.isSome(items)) return yield* pollItems(cadence, items.value);
     yield* Ref.set(nextPollAt, Option.none());
-    return yield* poll(source, state, firstRead, read);
+    return yield* poll(cadence);
   });
 
-const admitInOrder = <Cursor>(
-  state: Ref.Ref<ProviderPollState<Cursor>>,
-  reports: ReadonlyArray<ConditionState | TriggerEvent>,
-) => {
-  const setAdmitted = (admitted: number) => Ref.update(state, (current) => ({ ...current, admitted }));
+interface WorkspaceReports<Cursor> {
+  readonly state: Ref.Ref<ProviderPollState<Cursor>>;
+  readonly reports: ReadonlyArray<Report>;
+  readonly admitted: Deferred.Deferred<void>;
+}
+
+const admitInOrder = <Cursor>({ state, reports, admitted }: WorkspaceReports<Cursor>) => {
+  const setAdmitted = (count: number) => Ref.update(state, (current) => ({ ...current, admitted: count }));
+  const admitAll = (count: number) =>
+    Effect.andThen(setAdmitted(count), Deferred.succeed(admitted, undefined));
   return Stream.fromIterable(reports.entries(), { chunkSize: 1 }).pipe(
-    Stream.mapEffect(([admitted, report]) => Effect.as(setAdmitted(admitted), report)),
-    Stream.concat(Stream.drain(Stream.fromEffect(setAdmitted(reports.length)))),
+    Stream.mapEffect(([count, report]) => Effect.as(setAdmitted(count), report)),
+    Stream.concat(Stream.drain(Stream.fromEffect(admitAll(reports.length)))),
   );
 };
 
@@ -248,42 +249,170 @@ const withFilters = (reported: ReportedStates, item: WorkItemKey, filters: Condi
   return state === undefined ? reported : new Map(reported).set(item, { ...state, filters });
 };
 
+const withMessage = (
+  messages: ReadonlyMap<WorkspaceId, string>,
+  workspace: WorkspaceId,
+  message: string | null,
+) =>
+  message === null
+    ? new Map([...messages].filter(([failed]) => failed !== workspace))
+    : new Map(messages).set(workspace, message);
+
+const workspaceReadFailure = (workspace: WorkspaceId, error: IssueTrackerError) =>
+  `${error.message} (workspace ${workspace})`;
+
+type PollStates<Cursor> = ReadonlyMap<WorkspaceId, Ref.Ref<ProviderPollState<Cursor>>>;
+
+const withPollState = <Cursor>(current: PollStates<Cursor>, workspace: WorkspaceId) => {
+  const state =
+    current.get(workspace) ??
+    Ref.makeUnsafe<ProviderPollState<Cursor>>({
+      cursor: undefined,
+      reported: new Map(),
+      pending: [],
+      admitted: 0,
+    });
+  return [state, new Map(current).set(workspace, state)] as const;
+};
+
+const offerTo = (requested: Queue.Queue<WorkItemRef> | undefined, item: WorkItemRef) =>
+  requested === undefined ? Effect.void : Effect.asVoid(Queue.offer(requested, item));
+
+interface ProviderObservation<Cursor, R, RI> {
+  readonly workspaces: Effect.Effect<ReadonlyArray<RegisteredWorkspace>>;
+  readonly read: (
+    workspace: RegisteredWorkspace,
+    cursor: Cursor | undefined,
+  ) => Effect.Effect<WorkspaceRead<Cursor>, IssueTrackerError, R>;
+  readonly readReport: ItemReportRead<RI>;
+  readonly reportHealth: TriggerHealthReport | undefined;
+}
+
 export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
-  const state = Ref.makeUnsafe<ProviderPollState<Cursor>>({
-    cursors: new Map(),
-    reported: new Map(),
-    pending: [],
-    admitted: 0,
-  });
-  const requests = Ref.makeUnsafe<Queue.Queue<WorkItemRef> | null>(null);
-  const observe = <R, RI>(
-    read: (
-      checkpoint: ProviderPollCheckpoint<Cursor>,
-    ) => Effect.Effect<ProviderPollRead<Cursor>, IssueTrackerError, R>,
-    readReport: ItemReportRead<RI>,
-  ) =>
-    Stream.unwrap(
-      Effect.gen(function* () {
-        const firstRead = yield* Ref.make(true);
-        const nextPollAt = yield* Ref.make<Option.Option<number>>(Option.some(0));
-        const requested = yield* Queue.unbounded<WorkItemRef>();
-        yield* Ref.set(requests, requested);
-        return Stream.fromEffectRepeat(
-          pollWhenDue({ source, state, firstRead, nextPollAt, requested, read, readReport }),
-        ).pipe(
-          Stream.flatMap((reports) => admitInOrder(state, reports)),
-          Stream.ensuring(Ref.update(requests, (current) => (current === requested ? null : current))),
-        );
+  const states = Ref.makeUnsafe<PollStates<Cursor>>(new Map());
+  const requests = Ref.makeUnsafe<ReadonlyMap<WorkspaceId, Queue.Queue<WorkItemRef>>>(new Map());
+
+  const stateOf = (workspace: WorkspaceId) =>
+    Ref.modify(states, (current) => withPollState(current, workspace));
+
+  const updateStates = (update: (state: ProviderPollState<Cursor>) => ProviderPollState<Cursor>) =>
+    Effect.flatMap(Ref.get(states), (current) =>
+      Effect.forEach(current.values(), (state) => Ref.update(state, update), {
+        concurrency: 1,
+        discard: true,
       }),
     );
+
+  const withoutRequests = (workspace: WorkspaceId, requested: Queue.Queue<WorkItemRef>) =>
+    Ref.update(requests, (current) =>
+      current.get(workspace) === requested
+        ? new Map([...current].filter(([polled]) => polled !== workspace))
+        : current,
+    );
+
+  const observe = <R, RI>(observation: ProviderObservation<Cursor, R, RI>) =>
+    Stream.unwrap(
+      Effect.gen(function* () {
+        const { workspaces, read, readReport, reportHealth } = observation;
+        const ready = yield* Queue.unbounded<WorkspaceReports<Cursor>>();
+        const polls = yield* FiberMap.make<WorkspaceId>();
+        const messages = yield* Ref.make<ReadonlyMap<WorkspaceId, string>>(new Map());
+
+        const report = (workspace: WorkspaceId) => (message: string | null) =>
+          Ref.updateAndGet(messages, (current) => withMessage(current, workspace, message)).pipe(
+            Effect.flatMap(
+              (current) => reportHealth?.(healthMessageOf([...current.values()])) ?? Effect.void,
+            ),
+          );
+
+        const readIfRegistered = (
+          workspace: WorkspaceId,
+          registered: RegisteredWorkspace | undefined,
+          cursor: Cursor | undefined,
+        ) =>
+          registered === undefined
+            ? Effect.andThen(report(workspace)(null), Effect.interrupt)
+            : read(registered, cursor);
+
+        const readRegistered = (workspace: WorkspaceId) => (cursor: Cursor | undefined) =>
+          Effect.flatMap(workspaces, (listed) =>
+            readIfRegistered(
+              workspace,
+              listed.find(({ config }) => config.id === workspace),
+              cursor,
+            ),
+          );
+
+        const crashed = (workspace: WorkspaceId, cause: Cause.Cause<unknown>) =>
+          Effect.logError("provider Workspace poll crashed", { source, workspace, cause }).pipe(
+            Effect.andThen(
+              report(workspace)(
+                `the poll stopped on a defect and starts again within one poll interval (workspace ${workspace})`,
+              ),
+            ),
+          );
+
+        const admitReports =
+          (state: Ref.Ref<ProviderPollState<Cursor>>) => (reports: ReadonlyArray<Report>) =>
+            reports.length === 0
+              ? Effect.void
+              : Effect.flatMap(Deferred.make<void>(), (admitted) =>
+                  Effect.andThen(Queue.offer(ready, { state, reports, admitted }), Deferred.await(admitted)),
+                );
+
+        const pollWorkspace = Effect.fn("ProviderPollingStream.pollWorkspace")(function* (
+          workspace: WorkspaceId,
+        ) {
+          const requested = yield* Queue.unbounded<WorkItemRef>();
+          yield* Ref.update(requests, (current) => new Map(current).set(workspace, requested));
+          const cadence: PollCadence<Cursor, R, RI> = {
+            source,
+            state: yield* stateOf(workspace),
+            firstRead: yield* Ref.make(true),
+            nextPollAt: yield* Ref.make<Option.Option<number>>(Option.some(0)),
+            requested,
+            read: readRegistered(workspace),
+            readReport,
+            report: report(workspace),
+          };
+          return yield* pollWhenDue(cadence).pipe(
+            Effect.matchEffect({
+              onFailure: (error) => cadence.report(workspaceReadFailure(workspace, error)),
+              onSuccess: admitReports(cadence.state),
+            }),
+            Effect.forever,
+            Effect.onError((cause) =>
+              Cause.hasInterruptsOnly(cause) ? Effect.void : crashed(workspace, cause),
+            ),
+            Effect.ensuring(withoutRequests(workspace, requested)),
+          );
+        });
+
+        yield* Effect.flatMap(workspaces, (listed) =>
+          Effect.forEach(
+            listed,
+            ({ config }) => FiberMap.run(polls, config.id, pollWorkspace(config.id), { onlyIfMissing: true }),
+            { concurrency: 1, discard: true },
+          ),
+        ).pipe(
+          Effect.catchCause((cause) =>
+            Effect.logError("provider Workspace registry read crashed", { source, cause }),
+          ),
+          Effect.repeat(Schedule.spaced(providerPollInterval)),
+          Effect.forkScoped({ startImmediately: true }),
+        );
+        return Stream.fromQueue(ready).pipe(Stream.flatMap(admitInOrder));
+      }),
+    );
+
   const readNow = (item: WorkItemRef) =>
-    Effect.flatMap(Ref.get(requests), (requested) =>
-      requested === null ? Effect.void : Effect.asVoid(Queue.offer(requested, item)),
+    Effect.flatMap(Ref.get(requests), (current) =>
+      offerTo(isTrackerItem(item) ? current.get(item.workspace) : undefined, item),
     );
   const refreshFilters = (item: WorkItemKey, filters: ConditionState["filters"]) =>
-    Ref.update(state, (current) => ({ ...current, reported: withFilters(current.reported, item, filters) }));
+    updateStates((current) => ({ ...current, reported: withFilters(current.reported, item, filters) }));
   const startOver = (item: WorkItemKey) =>
-    Ref.update(state, (current) => ({
+    updateStates((current) => ({
       ...current,
       reported: new Map([...current.reported].filter(([reported]) => reported !== item)),
     }));

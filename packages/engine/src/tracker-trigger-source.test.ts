@@ -33,7 +33,12 @@ import {
   sourceOf,
   tracker,
 } from "./tracker-trigger-source-fixtures";
-import { ConditionState, isConditionState, type TriggerEvent } from "./trigger-source";
+import {
+  ConditionState,
+  isConditionState,
+  type TriggerEvent,
+  type TriggerSubscription,
+} from "./trigger-source";
 import type { WorkflowArtifactStoreService } from "./workflow-artifact-store";
 
 const revisionsOf = (report: ConditionState | TriggerEvent) =>
@@ -207,9 +212,10 @@ describe("Tracker Trigger source", () => {
     }),
   );
 
-  it.effect("restarts after a failed read from the cursor of the last successful read", () =>
+  it.effect("reads a Workspace again after a failed read from the cursor of its last successful read", () =>
     Effect.gen(function* () {
       const changedReads: Array<number> = [];
+
       const reads = tracker({});
       const source = sourceOf("github", {
         ...reads,
@@ -220,22 +226,45 @@ describe("Tracker Trigger source", () => {
             : Effect.succeed(repositoryRead([]));
         },
       });
-      const commented = [subscription(newCommentKey, "commented")];
       yield* TestClock.setTime(864_000_000);
-      const failing = yield* source
-        .observe(commented)
+      const observing = yield* source
+        .observe([subscription(newCommentKey, "commented")])
         .pipe(Stream.runDrain, Effect.forkChild({ startImmediately: true }));
       yield* Effect.yieldNow;
       yield* TestClock.adjust("60 seconds");
-      yield* Fiber.await(failing);
-      const restarted = yield* source
-        .observe(commented)
-        .pipe(Stream.runDrain, Effect.forkChild({ startImmediately: true }));
-      yield* Effect.yieldNow;
-      yield* Fiber.interrupt(restarted);
+      yield* TestClock.adjust("60 seconds");
+      yield* Fiber.interrupt(observing);
 
       assert.deepStrictEqual(changedReads, [259_170_000, 863_970_000, 863_970_000]);
     }),
+  );
+
+  it.effect(
+    "ends the reported Condition state of a Workspace that a restart leaves with no subscription",
+    () =>
+      Effect.gen(function* () {
+        const source = sourceOf("github", tracker({ labelled: [item(1)] }));
+        const labelled = subscription(issueHasLabelKey, "labelled");
+        const revisionsAfterObserving = Effect.fn("TrackerTriggerSourceTest.revisionsAfterObserving")(
+          function* (subscriptions: ReadonlyArray<TriggerSubscription>) {
+            const emitted = yield* Ref.make<ReadonlyArray<ReadonlyArray<string>>>([]);
+            const observing = yield* source.observe(subscriptions).pipe(
+              Stream.runForEach((report) =>
+                Ref.update(emitted, (reports) => [...reports, revisionsOf(report)]),
+              ),
+              Effect.forkChild({ startImmediately: true }),
+            );
+            yield* Effect.yieldNow;
+            yield* Fiber.interrupt(observing);
+            return yield* Ref.get(emitted);
+          },
+        );
+
+        const subscribed = yield* revisionsAfterObserving([labelled]);
+        const unsubscribed = yield* revisionsAfterObserving([{ ...labelled, workspaces: [] }]);
+
+        assert.deepStrictEqual([subscribed, unsubscribed], [[["label:needs-triage:1500"]], [[]]]);
+      }),
   );
 
   it.effect("bounds the first read of a Workspace that a restart gives its first subscription", () =>
