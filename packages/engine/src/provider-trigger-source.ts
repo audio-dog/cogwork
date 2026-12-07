@@ -203,7 +203,7 @@ export const workspaceSubscriptions = <A extends { readonly workspaces: Readonly
 
 export const isolateProviderItemRead = <A, R>(
   details: { readonly source: TriggerSourceId; readonly workspace: WorkspaceId; readonly item: string },
-  read: Effect.Effect<ReadonlyArray<A>, IssueTrackerError, R>,
+  read: Effect.Effect<A, IssueTrackerError, R>,
 ) =>
   read.pipe(
     Effect.tapError((error) =>
