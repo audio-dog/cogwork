@@ -1,0 +1,73 @@
+packages/engine/GLOSSARY-coordination.md
+  s_73e749a0da82fe::t_bef8e33cd45aaf 42
+packages/engine/src/coordination-control-store-rows.ts
+  s_73e749a0da82fe::t_617d2caaa6517b 62-66,74,78
+packages/engine/src/coordination-control-store.test.ts
+  s_73e749a0da82fe::t_5b3441b5926b30 266
+packages/engine/src/coordination-control-store.ts
+  s_73e749a0da82fe::t_e6b1a17099d43a 260-261,267-271,432-445,469-470
+packages/engine/src/coordination-stacked-on.test.ts
+  s_7a84358a98bedb::t_40ee110cbf88f4 5,17,25-30,43,84-93,95-99,103,105-112,114,119,143,157,173,175,197,208,215-300
+packages/engine/src/coordination-stacked-on.ts
+  s_73e749a0da82fe::t_d35c6ba340505e 12,16-19,31,37,44,47
+packages/engine/src/coordination-writes.ts
+  s_73e749a0da82fe::t_47a9b2cacc231c 8,42-45,54-56
+packages/engine/src/coordination.ts
+  s_73e749a0da82fe::t_2e003619c7936d 326-329,332,372-375,465,480
+packages/engine/src/daemon.ts
+  s_7a84358a98bedb::t_bc5ac3d84d36b8 13,69-72
+packages/engine/src/github/client-pulls.test.ts
+  s_73e749a0da82fe::t_b1acff1ed9e5ef 49-52
+packages/engine/src/github/client-pulls.ts
+  s_73e749a0da82fe::t_0248998e8752dc 75-77,374
+packages/engine/src/github/client-transport.test.ts
+  s_73e749a0da82fe::t_51d75213739a49 247-259
+packages/engine/src/github/client-transport.ts
+  s_73e749a0da82fe::t_a43090d06d4186 142,172,175-177,186-189,202,352
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_73e749a0da82fe::t_ee1650af04bf47 227
+packages/engine/src/granola-source-fixtures.ts
+  s_73e749a0da82fe::t_bf7d6ab6204df9 120
+packages/engine/src/park-notice.ts
+  s_73e749a0da82fe::t_e8758acd5640a1 95
+packages/engine/src/pull-request-publication-verify.test.ts
+  s_73e749a0da82fe::t_3b4217444271ba 132,141
+packages/engine/src/source-control.ts
+  s_73e749a0da82fe::t_e92665c8ecfe09 112
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  s_73e749a0da82fe::t_316bb2b6c37e7a 59
+packages/engine/src/trigger-observation-fixtures.ts
+  s_73e749a0da82fe::t_d428bb6b8d8ad7 382
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_73e749a0da82fe::t_2143f65d0e232f 207
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_73e749a0da82fe::t_8c2d9e36334d98 332
+packages/engine/src/workflow-attention.test.ts
+  s_73e749a0da82fe::t_75bb225b8fcde2 123,280,354-380
+packages/engine/src/workflow-run-fixtures.ts
+  s_73e749a0da82fe::t_5c785671e72940 147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ee053c5cb3361917ab97e4e2be58e842f7996b2b",
+  "prompts": {},
+  "sessions": {
+    "s_73e749a0da82fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69f6387d-16ad-4f93-a7b5-e26b665c5200",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7a84358a98bedb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "90b04ed2-6fb1-4e68-afe5-e865701d806f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
