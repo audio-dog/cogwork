@@ -1,0 +1,19 @@
+packages/engine/src/workflow-attention.ts
+  s_a45a408d4f039b::t_5b27df975bee3e 218
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1834b6ef59c3de2be181c96b0912ef327be27f60",
+  "prompts": {},
+  "sessions": {
+    "s_a45a408d4f039b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1e697f9a-fe26-4524-a2c7-88cbf704dd13",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
