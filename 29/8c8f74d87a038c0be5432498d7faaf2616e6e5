@@ -1,0 +1,23 @@
+docs/adr/0042-an-mcp-server-reaches-a-run-only-through-its-read-tools.md
+  s_74059aa79b39cf::t_b95ed015613433 5-7
+docs/adr/0047-an-agent-reads-and-writes-work-item-relations-with-a-tool.md
+  s_74059aa79b39cf::t_33e2ee1c321d70 1-125
+packages/engine/docs/adr/0019-full-runs-act-on-github-with-the-connection-token.md
+  s_74059aa79b39cf::t_e999d4a95aee2d 7-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "298c8f74d87a038c0be5432498d7faaf2616e6e5",
+  "prompts": {},
+  "sessions": {
+    "s_74059aa79b39cf": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c83ccf1a-4682-4014-bf96-6bcbf2225f37",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
