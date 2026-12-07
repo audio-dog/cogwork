@@ -323,9 +323,13 @@ interface CoordinationAuthority {
     pullRequest: number,
     atMillis: number,
   ) => Effect.Effect<StackedOnClosedOutcome, CoordinationError>;
+  readonly clearStackedOnClosed: (
+    ref: WorkItemRef,
+    pullRequest: number,
+  ) => Effect.Effect<StackedOnClosedOutcome, CoordinationError>;
 }
 
-export type StackedOnClosedOutcome = "recorded" | "unchanged";
+export type StackedOnClosedOutcome = "changed" | "unchanged";
 
 export interface CoordinationService {
   readonly fold: typeof fold;
@@ -362,6 +366,10 @@ export interface CoordinationService {
   // and the item's other deletes. A gate taken here waits for itself.
   readonly startOver: (ref: WorkItemRef) => Effect.Effect<void, CoordinationError>;
   readonly recordStackedOnClosed: (
+    ref: WorkItemRef,
+    pullRequest: number,
+  ) => Effect.Effect<StackedOnClosedOutcome, CoordinationError>;
+  readonly clearStackedOnClosed: (
     ref: WorkItemRef,
     pullRequest: number,
   ) => Effect.Effect<StackedOnClosedOutcome, CoordinationError>;
@@ -454,6 +462,7 @@ export const makeCoordination = (
       Effect.flatMap(Clock.currentTimeMillis, (atMillis) =>
         authority(ref).recordStackedOnClosed(ref, pullRequest, atMillis),
       ),
+    clearStackedOnClosed: (ref, pullRequest) => authority(ref).clearStackedOnClosed(ref, pullRequest),
   };
 };
 
@@ -468,6 +477,7 @@ const unavailableAuthority = (error: CoordinationError): CoordinationAuthority =
   observe: () => Effect.fail(error),
   startOver: () => Effect.fail(error),
   recordStackedOnClosed: () => Effect.fail(error),
+  clearStackedOnClosed: () => Effect.fail(error),
 });
 
 export const coordinationFromAuthority = <R>(

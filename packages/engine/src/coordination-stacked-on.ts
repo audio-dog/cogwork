@@ -9,12 +9,13 @@ import { SourceControlProvider, type StackedOnRecord } from "./source-control";
 const logUnchanged = (error: IssueTrackerError | CoordinationError) =>
   Effect.logWarning("stacked-on pull request not checked", { message: error.message });
 
-const parkWhenClosed = Effect.fn("CoordinationStackedOn.parkWhenClosed")(
+const checkPullRequest = Effect.fn("CoordinationStackedOn.checkPullRequest")(
   function* (workspace: RegisteredWorkspace, pullRequest: number, records: ReadonlyArray<StackedOnRecord>) {
     const coordination = yield* Coordination;
     const below = yield* (yield* SourceControlProvider).pullRequestState(workspace, pullRequest);
-    if (below.state !== "closed") return;
-    yield* Effect.forEach(records, ({ item }) => coordination.recordStackedOnClosed(item, pullRequest), {
+    const follow =
+      below.state === "closed" ? coordination.recordStackedOnClosed : coordination.clearStackedOnClosed;
+    yield* Effect.forEach(records, ({ item }) => follow(item, pullRequest), {
       concurrency: 1,
       discard: true,
     });
@@ -26,22 +27,22 @@ const parkWhenClosed = Effect.fn("CoordinationStackedOn.parkWhenClosed")(
     ),
 );
 
-const parkWorkspaceItems = Effect.fn("CoordinationStackedOn.parkWorkspaceItems")(
+const checkWorkspaceItems = Effect.fn("CoordinationStackedOn.checkWorkspaceItems")(
   function* (workspace: RegisteredWorkspace) {
     const records = yield* (yield* Coordination).stackedOnIn(workspace.config.id);
     const byPullRequest = Map.groupBy(records, ({ stackedOn }) => stackedOn.pullRequest);
     yield* Effect.forEach(
       byPullRequest,
-      ([pullRequest, stacked]) => parkWhenClosed(workspace, pullRequest, stacked),
+      ([pullRequest, stacked]) => checkPullRequest(workspace, pullRequest, stacked),
       { concurrency: 1, discard: true },
     );
   },
   (effect, workspace) => Effect.annotateLogs(effect, "workspace", workspace.config.id),
 );
 
-export const parkItemsStackedOnClosed = Effect.fn("CoordinationStackedOn.parkItemsStackedOnClosed")(
+export const checkStackedOnPullRequests = Effect.fn("CoordinationStackedOn.checkStackedOnPullRequests")(
   function* () {
     const registry = yield* (yield* WorkspaceRegistry).state;
-    yield* Effect.forEach(registry.workspaces, parkWorkspaceItems, { concurrency: 1, discard: true });
+    yield* Effect.forEach(registry.workspaces, checkWorkspaceItems, { concurrency: 1, discard: true });
   },
 );

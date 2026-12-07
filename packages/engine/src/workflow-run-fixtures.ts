@@ -143,6 +143,7 @@ const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<Trigg
         observe: () => Effect.succeed("moved"),
         startOver: () => Effect.die("unused"),
         recordStackedOnClosed: () => Effect.die("unused"),
+        clearStackedOnClosed: () => Effect.die("unused"),
       } satisfies CoordinationService,
       attempts,
       parks,

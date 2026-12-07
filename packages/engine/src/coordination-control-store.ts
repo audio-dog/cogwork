@@ -424,7 +424,20 @@ const makeControlStoreAuthority = () =>
       WHERE work_item = ${keyOf(ref)} AND pull_request = ${pullRequest} AND closed_at_millis IS NULL
       RETURNING work_item
     `;
-      return updated.length === 0 ? "unchanged" : "recorded";
+      return updated.length === 0 ? "unchanged" : "changed";
+    });
+
+    const clearStackedOnClosed = Effect.fn("ControlStoreCoordination.clearStackedOnClosed")(function* (
+      ref: WorkItemRef,
+      pullRequest: number,
+    ) {
+      const updated = yield* sql`
+      UPDATE coordination_stacked_on
+      SET closed_at_millis = NULL
+      WHERE work_item = ${keyOf(ref)} AND pull_request = ${pullRequest} AND closed_at_millis IS NOT NULL
+      RETURNING work_item
+    `;
+      return updated.length === 0 ? "unchanged" : "changed";
     });
 
     const mapFailure = (cause: unknown) =>
@@ -448,6 +461,8 @@ const makeControlStoreAuthority = () =>
       startOver: (ref: WorkItemRef) => startOver(ref).pipe(Effect.mapError(mapFailure)),
       recordStackedOnClosed: (ref: WorkItemRef, pullRequest: number, atMillis: number) =>
         write(recordStackedOnClosed(ref, pullRequest, atMillis)),
+      clearStackedOnClosed: (ref: WorkItemRef, pullRequest: number) =>
+        write(clearStackedOnClosed(ref, pullRequest)),
     };
   });
 

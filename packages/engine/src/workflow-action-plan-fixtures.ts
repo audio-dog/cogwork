@@ -329,6 +329,7 @@ const coordinationLayer = Layer.effect(
         observe: () => Effect.die("unused"),
         startOver: () => Effect.die("unused"),
         recordStackedOnClosed: () => Effect.die("unused"),
+        clearStackedOnClosed: () => Effect.die("unused"),
       }) satisfies CoordinationService,
   ),
 );

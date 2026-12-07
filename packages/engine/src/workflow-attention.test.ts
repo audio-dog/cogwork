@@ -120,6 +120,7 @@ const coordinationService = {
   observe: () => Effect.die("unused"),
   startOver: () => Effect.die("unused"),
   recordStackedOnClosed: () => Effect.die("unused"),
+  clearStackedOnClosed: () => Effect.die("unused"),
 } satisfies CoordinationService;
 const coordinationLayer = Layer.succeed(Coordination, coordinationService);
 const workflowService = {
