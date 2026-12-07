@@ -1,0 +1,19 @@
+docs/spec/customizable-workflows-trigger-observation.md
+  s_5fab8e336834dd::t_e6504338699c16 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "44632f82957fde1bbf51196860d6cd9a42007aaa",
+  "prompts": {},
+  "sessions": {
+    "s_5fab8e336834dd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "576ddaa4-6796-44fe-8e10-28492856c5f4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
