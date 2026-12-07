@@ -120,7 +120,7 @@ export const make = Effect.gen(function* () {
     const target = joinPath(repoPath, relative);
     const stat = yield* fs.stat(target);
     if (!stat) return;
-    yield* fs.linkFile(target, joinPath(worktreePath, relative));
+    yield* fs.linkFile(worktreePath, target, joinPath(worktreePath, relative));
   });
 
   const runSetup = Effect.fn("Worktree.runSetup")(function* (

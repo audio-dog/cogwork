@@ -22,6 +22,7 @@ import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 
 import { gitLayer } from "./platform";
+import { SetupSandbox } from "./platform-setup-sandbox";
 import { worktreeFsLayer } from "./platform-worktree-fs";
 
 const interruptionGate = Latch.makeUnsafe();
@@ -173,14 +174,21 @@ export const interruptedGitLayer = () =>
     ),
   );
 
-export const hangingWorktreeFsLayer = worktreeFsLayer.pipe(
+const unconfinedSetupSandboxLayer = Layer.succeed(SetupSandbox, {
+  confine: (_operation, worktree, [command, ...args]) =>
+    Effect.succeed(ChildProcess.make(command, args, { cwd: worktree })),
+});
+
+export const unconfinedWorktreeFsLayer = worktreeFsLayer.pipe(Layer.provide(unconfinedSetupSandboxLayer));
+
+export const hangingWorktreeFsLayer = unconfinedWorktreeFsLayer.pipe(
   Layer.provide(Layer.mergeAll(hangingSpawnerLayer, FileSystem.layerNoop({}), Path.layer)),
 );
 
 const worktreeFsLayerWithSpawner = (spawner: ChildProcessSpawner.ChildProcessSpawner["Service"]) =>
-  worktreeFsLayer.pipe(Layer.provide(platformDependenciesWithSpawner(spawner)));
+  unconfinedWorktreeFsLayer.pipe(Layer.provide(platformDependenciesWithSpawner(spawner)));
 
-export const worktreeFsTestLayer = worktreeFsLayer.pipe(Layer.provideMerge(NodeServices.layer));
+export const worktreeFsTestLayer = unconfinedWorktreeFsLayer.pipe(Layer.provideMerge(NodeServices.layer));
 
 const spawnWithHostEnvironment = (command: ChildProcess.Command) => {
   if (!ChildProcess.isStandardCommand(command)) return Effect.die("unsupported command");
@@ -217,8 +225,9 @@ export const setupCommandFailures: ReadonlyArray<{
 
 const spawnSetupFailure = (command: ChildProcess.Command) => {
   if (!ChildProcess.isStandardCommand(command)) return Effect.die("unsupported command");
-  const failure = setupCommandFailures.find(({ command: expected }) => command.command === expected);
-  if (!failure) return Effect.die(`unexpected command: ${command.command}`);
+  const [, script] = command.args;
+  const failure = setupCommandFailures.find(({ command: expected }) => script === expected);
+  if (!failure) return Effect.die(`unexpected command: ${commandText(command)}`);
   return Effect.succeed(exitedProcess(failure.exitCode, failure.stdout, failure.stderr));
 };
 
@@ -255,7 +264,7 @@ const debrisStatDeniedFileSystemLayer: Layer.Layer<FileSystem.FileSystem> = Laye
 
 export const debrisInspectionFailureLayer: Layer.Layer<
   WorktreeFs.WorktreeFs | FileSystem.FileSystem | Path.Path | ChildProcessSpawner.ChildProcessSpawner
-> = worktreeFsLayer.pipe(
+> = unconfinedWorktreeFsLayer.pipe(
   Layer.provideMerge(Layer.mergeAll(debrisStatDeniedFileSystemLayer, NodePath.layer, hangingSpawnerLayer)),
 );
 

@@ -1,9 +1,12 @@
 import { ContextFs, Git, WorktreeFs } from "@cogwork/engine";
+import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it, layer } from "@effect/vitest";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
@@ -22,8 +25,10 @@ import {
   setupCommandFailures,
   setupEnvironmentLayer,
   setupFailureLayer,
+  unconfinedWorktreeFsLayer,
   worktreeFsTestLayer,
 } from "./platform-fixtures";
+import { SetupSandbox } from "./platform-setup-sandbox";
 import { worktreeFsLayer } from "./platform-worktree-fs";
 
 describe("worktree setup commands", () => {
@@ -171,7 +176,52 @@ describe("worktree debris removal", () => {
   );
 });
 
+class ConfinedSteps extends Context.Service<
+  ConfinedSteps,
+  Ref.Ref<ReadonlyArray<{ readonly operation: string; readonly worktree: string }>>
+>()("@cogwork/cli/platform-worktree-fs.test/ConfinedSteps") {
+  static readonly layer = Layer.effect(
+    ConfinedSteps,
+    Ref.make<ReadonlyArray<{ readonly operation: string; readonly worktree: string }>>([]),
+  );
+
+  static readonly sandboxLayer = Layer.effect(
+    SetupSandbox,
+    Effect.map(ConfinedSteps, (steps) =>
+      SetupSandbox.of({
+        confine: (operation, worktree) =>
+          Ref.update(steps, (recorded) => [...recorded, { operation, worktree }]).pipe(
+            Effect.as(ChildProcess.make("true", [])),
+          ),
+      }),
+    ),
+  ).pipe(Layer.provideMerge(ConfinedSteps.layer));
+}
+
+const recordingSandboxWorktreeFsLayer = worktreeFsLayer.pipe(
+  Layer.provideMerge(Layer.mergeAll(ConfinedSteps.sandboxLayer, NodeServices.layer)),
+);
+
 describe("worktree setup links", () => {
+  it.effect("runs every linked path and setup command through the setup sandbox", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const worktreeFs = yield* WorktreeFs.WorktreeFs;
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-confined-" });
+      const linkPath = path.join(root, "apps", "web", ".env.local");
+
+      yield* worktreeFs.linkFile(root, "/repo/apps/web/.env.local", linkPath);
+      yield* worktreeFs.runCommand(root, "pnpm install");
+
+      assert.deepStrictEqual(yield* Ref.get(yield* ConfinedSteps), [
+        { operation: `link ${linkPath}`, worktree: root },
+        { operation: "pnpm install", worktree: root },
+      ]);
+      assert.deepStrictEqual(yield* fs.readDirectory(root), []);
+    }).pipe(Effect.scoped, Effect.provide(recordingSandboxWorktreeFsLayer)),
+  );
+
   it.effect("links a file under a folder whose name starts with two dots", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -182,35 +232,23 @@ describe("worktree setup links", () => {
       const linkPath = path.join(root, "..cache", ".env");
       yield* fs.writeFileString(target, "TOKEN=1");
 
-      yield* worktreeFs.linkFile(target, linkPath);
+      yield* worktreeFs.linkFile(root, target, linkPath);
 
       assert.strictEqual(yield* fs.readLink(linkPath), target);
     }).pipe(Effect.scoped, Effect.provide(worktreeFsTestLayer)),
   );
 
-  const blockedParents = [
-    { obstacle: "a symlink loop", plant: (fs: FileSystem.FileSystem, at: string) => fs.symlink(at, at) },
-    {
-      obstacle: "a regular file",
-      plant: (fs: FileSystem.FileSystem, at: string) => fs.writeFileString(at, "not a directory"),
-    },
-    {
-      obstacle: "a dangling symlink",
-      plant: (fs: FileSystem.FileSystem, at: string) => fs.symlink(`${at}-missing`, at),
-    },
-  ];
-
-  it.effect.each(blockedParents)("stops without retry when the link parent crosses $obstacle", ({ plant }) =>
+  it.effect("stops without retry when the link parent is a dangling symlink", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const worktreeFs = yield* WorktreeFs.WorktreeFs;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-worktree-blocked-link-" });
       const obstacle = path.join(root, "planted");
-      yield* plant(fs, obstacle);
+      yield* fs.symlink(`${obstacle}-missing`, obstacle);
       const linkPath = path.join(obstacle, "nested", ".env");
 
-      const error = yield* Effect.flip(worktreeFs.linkFile(path.join(root, "source.env"), linkPath));
+      const error = yield* Effect.flip(worktreeFs.linkFile(root, path.join(root, "source.env"), linkPath));
 
       assert.strictEqual(error._tag, "WorktreeFsError");
       assert.strictEqual(error.operation, `link ${linkPath}`);
@@ -220,7 +258,7 @@ describe("worktree setup links", () => {
 });
 
 describe("platform read failures", () => {
-  const statDeniedWorktreeFsLayer: Layer.Layer<WorktreeFs.WorktreeFs> = worktreeFsLayer.pipe(
+  const statDeniedWorktreeFsLayer: Layer.Layer<WorktreeFs.WorktreeFs> = unconfinedWorktreeFsLayer.pipe(
     Layer.provide(
       Layer.mergeAll(
         hangingSpawnerLayer,

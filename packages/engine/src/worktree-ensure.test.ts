@@ -293,7 +293,11 @@ describe("Worktree.ensure", () => {
       yield* manager.ensure(workspaceWith({ linkPaths: [".env", ".env.missing"] }), item);
       const linked = yield* Ref.get(recorder.linked);
       assert.deepStrictEqual(linked, [
-        { target: "/repo/.env", linkPath: "/repo.worktrees/13-worktree-lifecycle/.env" },
+        {
+          root: "/repo.worktrees/13-worktree-lifecycle",
+          target: "/repo/.env",
+          linkPath: "/repo.worktrees/13-worktree-lifecycle/.env",
+        },
       ]);
     }),
   );
