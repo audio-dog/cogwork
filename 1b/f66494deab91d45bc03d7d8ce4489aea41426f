@@ -1,0 +1,28 @@
+packages/engine/src/coordination-control-store-rows.ts
+  h_46518a29d4dd91 63-66
+packages/engine/src/coordination-control-store.ts
+  h_46518a29d4dd91 40,45-46,251-255
+packages/engine/src/coordination-fold.test.ts
+  h_46518a29d4dd91 1
+packages/engine/src/coordination-stacked-on.test.ts
+  h_46518a29d4dd91 113-119,121,123-127,182-184,186-187,189-191
+packages/engine/src/coordination-stacked-on.ts
+  h_46518a29d4dd91 39
+packages/engine/src/coordination.ts
+  h_46518a29d4dd91 70,181,268-269
+packages/engine/src/workflow-attention.test.ts
+  h_46518a29d4dd91 275,288,299,304-307,309
+packages/engine/src/workflow-attention.ts
+  h_46518a29d4dd91 2,13,116-128,165-166,218-223,242,259
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1bf66494deab91d45bc03d7d8ce4489aea41426f",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
