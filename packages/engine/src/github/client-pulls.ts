@@ -16,6 +16,7 @@ import type {
   RawReview,
   RawReviewComment,
 } from "./client";
+import { branchRefPath } from "./client-branches";
 import {
   closingReferencesCursor,
   closingReferencesFor,
@@ -64,8 +65,6 @@ const openPullsPath = (repo: GitHubRepoRef, headBranch?: string) => {
   const head = encodeURIComponent(`${repo.owner}:${headBranch}`);
   return `/pulls?state=open&head=${head}&per_page=100`;
 };
-
-const branchRefPath = (branch: string) => `heads/${branch.split("/").map(encodeURIComponent).join("/")}`;
 
 const MatchingRefsSchema = Schema.Array(Schema.Struct({ ref: Schema.String }));
 
