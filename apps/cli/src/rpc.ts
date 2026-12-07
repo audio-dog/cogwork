@@ -93,6 +93,7 @@ export const transportLayer = (socketPath: string) =>
 const providerName = HarnessName.make("provider");
 const cursorName = HarnessName.make("cursor");
 const claudeName = HarnessName.make("claude");
+const claudeRampRouterName = HarnessName.make("claude-ramp-router");
 const codexName = HarnessName.make("codex");
 const replayName = HarnessName.make("replay");
 
@@ -100,6 +101,7 @@ const standardHarnessRunners = [
   Provider.providerRunner({ name: providerName }),
   cursorRunner({ name: cursorName }),
   claudeCodeRunner({ name: claudeName, authentication: { mode: "host" } }),
+  claudeCodeRunner({ name: claudeRampRouterName, authentication: { mode: "ramp-router" } }),
   codexRunner({ name: codexName }),
 ];
 

@@ -8,6 +8,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { claudeCodeRunner } from "./harness";
+import { harnessLayer } from "./harness-credential-fixtures";
 import {
   adapterHasEffort,
   byokAuthentication,
@@ -19,7 +20,6 @@ import {
   companionRunner,
   createTestSandbox,
   destroyTestSandbox,
-  harnessLayer,
   hostAuthentication,
   makeLiveHarness,
   makeRequest,
@@ -192,6 +192,12 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
                       allowUnsandboxedCommands: false,
                       autoAllowBashIfSandboxed: !readOnly,
                       network: { allowedDomains: [] },
+                      credentials: {
+                        envVars: [
+                          { name: "ANTHROPIC_API_KEY", mode: "deny" },
+                          { name: "ANTHROPIC_AUTH_TOKEN", mode: "deny" },
+                        ],
+                      },
                     });
                     assert.include(settings.permissions.deny, "Bash(*rm*-rf /*)");
                     assert.deepStrictEqual(settings.permissions.allow, []);

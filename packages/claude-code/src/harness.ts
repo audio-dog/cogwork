@@ -28,7 +28,10 @@ import { claudeModelCatalog } from "./models.generated";
 
 export interface ClaudeCodeRunnerOptions {
   readonly name: HarnessName;
-  readonly authentication: { readonly mode: "host" } | { readonly mode: "byok" };
+  readonly authentication:
+    | { readonly mode: "host" }
+    | { readonly mode: "byok" }
+    | { readonly mode: "ramp-router" };
   readonly claudeExecutable?: string;
 }
 
@@ -52,7 +55,10 @@ const inheritedEnvironment = [
   "https_proxy",
 ];
 type ClaudeAuthenticationMode = ClaudeCodeRunnerOptions["authentication"]["mode"];
-const claudeAuthenticationModes = ["host", "byok"] as const satisfies ReadonlyArray<ClaudeAuthenticationMode>;
+const claudeAuthenticationModes = [
+  "host",
+  "byok",
+] as const satisfies ReadonlyArray<Harness.HarnessAuthenticationMode>;
 const requiredEnvironmentName = (names: ReadonlyArray<string> | undefined) => {
   const name = names?.[0];
   if (name) return name;
@@ -63,13 +69,30 @@ const anthropicProviderAccount = {
   provider: "anthropic",
   envVars: [anthropicApiKeyEnvironment],
 } as const;
+const rampRouterProviderAccount = {
+  provider: "ramp-router",
+  envVars: ["RAMP_ROUTER_API_KEY"],
+} as const;
+const rampRouterEnvironment = {
+  // Claude Code appends `/v1` itself.
+  ANTHROPIC_BASE_URL: "https://api.router.com",
+  ANTHROPIC_CUSTOM_HEADERS: "X-Gateway-Client: claude-code",
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
+};
 const nativeAuthenticationMode = "host" as const;
 const missingExecutableExitCodes = new Set([126, 127]);
 const missingLoginPattern = /not (?:logged|signed) in|claude (?:auth )?login/i;
 const rejectedApiKeyPattern =
   /\bauthentication_error\b|\binvalid x-api-key\b|(?:claude|anthropic).{0,80}(?:api[- ]?key|x-api-key|invalid (?:credential|key))|(?:api[- ]?key|x-api-key|invalid (?:credential|key)).{0,80}(?:claude|anthropic)/i;
+const rejectedRampRouterKeyPattern = /\bFailed to authenticate\. API Error: 401\b/i;
+interface ProviderKeyBinding {
+  readonly account: CredentialStore.ProviderAccount;
+  readonly environmentName: string;
+}
 interface ClaudeAuthenticationProfile {
-  readonly binding: { readonly mode: ClaudeAuthenticationMode; readonly reference: string };
+  readonly binding: { readonly mode: Harness.HarnessAuthenticationMode; readonly reference: string };
+  readonly providerKey: ProviderKeyBinding | null;
+  readonly environment: Readonly<Record<string, string>>;
   readonly signIn: string;
   readonly availableDiagnostic: string;
   readonly installNextStep: string;
@@ -79,6 +102,8 @@ interface ClaudeAuthenticationProfile {
 const authenticationProfiles = {
   host: {
     binding: { mode: "host", reference: "Claude Code host login on this Runtime Host" },
+    providerKey: null,
+    environment: {},
     signIn: "claude auth login",
     availableDiagnostic: "Claude Code host login is available",
     installNextStep: "Install Claude Code, then run `claude auth login`.",
@@ -87,12 +112,25 @@ const authenticationProfiles = {
   },
   byok: {
     binding: { mode: "byok", reference: "Anthropic provider key in the Credential store" },
+    providerKey: { account: anthropicProviderAccount, environmentName: anthropicApiKeyEnvironment },
+    environment: {},
     signIn: "cogwork login key --provider anthropic",
     availableDiagnostic: "Anthropic provider key is available",
     installNextStep: "Install Claude Code.",
     credentialGuidance:
       "Claude Code API-key authentication is unavailable. Store an Anthropic key with `cogwork login key --provider anthropic`, then retry.",
     failurePattern: rejectedApiKeyPattern,
+  },
+  "ramp-router": {
+    binding: { mode: "byok", reference: "Ramp Router key in the Credential store" },
+    providerKey: { account: rampRouterProviderAccount, environmentName: "ANTHROPIC_AUTH_TOKEN" },
+    environment: rampRouterEnvironment,
+    signIn: "cogwork login key --provider ramp-router",
+    availableDiagnostic: "Ramp Router key is available",
+    installNextStep: "Install Claude Code.",
+    credentialGuidance:
+      "Claude Code through Ramp Router is unavailable. Store a Ramp Router key with `cogwork login key --provider ramp-router`, then retry.",
+    failurePattern: rejectedRampRouterKeyPattern,
   },
 } as const satisfies Record<ClaudeAuthenticationMode, ClaudeAuthenticationProfile>;
 
@@ -188,7 +226,7 @@ const readinessFromFailure = (mode: ClaudeAuthenticationMode, error: Harness.Har
     installation: { status: installationStatus, version: null },
     compatibility: { status: "unknown", requirement: versionRequirement },
     authentication: {
-      mode,
+      mode: authenticationProfiles[mode].binding.mode,
       status: authenticationStatus,
       diagnostic: error.message,
     },
@@ -225,7 +263,7 @@ const readinessFromVersion = (
       requirement: versionRequirement,
     },
     authentication: {
-      mode,
+      mode: authenticationProfiles[mode].binding.mode,
       status: authenticated ? "available" : "unavailable",
       diagnostic: authenticationError?.message ?? authenticationProfiles[mode].availableDiagnostic,
     },
@@ -241,18 +279,23 @@ const probeHostAuthentication = (sandbox: SandboxHandle, executable: string) =>
     Effect.match({ onSuccess: () => null, onFailure: (error) => setupGuidance("host", error) }),
   );
 
-const byokCredentialError = (error: CredentialStore.CredentialError) =>
-  setupGuidance("byok", harnessError("credential", false, error.message));
-
-const probeByokAuthentication = Effect.fn("ClaudeCode.probeByokAuthentication")(function* () {
+const providerKeyCredential = Effect.fn("ClaudeCode.providerKeyCredential")(function* (
+  mode: ClaudeAuthenticationMode,
+  binding: ProviderKeyBinding,
+) {
   const credentials = yield* CredentialStore.CredentialStore;
   return yield* credentials
-    .providerKey(anthropicProviderAccount)
-    .pipe(Effect.match({ onSuccess: () => null, onFailure: byokCredentialError }));
+    .providerKey(binding.account)
+    .pipe(Effect.mapError((error) => setupGuidance(mode, harnessError("credential", false, error.message))));
 });
 
-const probeAuthentication = (mode: ClaudeAuthenticationMode, sandbox: SandboxHandle, executable: string) =>
-  mode === "host" ? probeHostAuthentication(sandbox, executable) : probeByokAuthentication();
+const probeAuthentication = (mode: ClaudeAuthenticationMode, sandbox: SandboxHandle, executable: string) => {
+  const binding = authenticationProfiles[mode].providerKey;
+  if (binding === null) return probeHostAuthentication(sandbox, executable);
+  return providerKeyCredential(mode, binding).pipe(
+    Effect.match({ onSuccess: () => null, onFailure: (error) => error }),
+  );
+};
 
 const probeReadiness = Effect.fn("ClaudeCode.readiness")(
   (executable: string, mode: ClaudeAuthenticationMode) =>
@@ -304,7 +347,10 @@ const disallowedToolsFor = (policy: Harness.OperationPolicyProfile) => [
 // Claude Code cuts an HTTP MCP tool call at `MCP_TOOL_TIMEOUT` (60 seconds when unset) and after
 // `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT` without output (5 minutes when unset). An engine tool such as
 // `worktree-setup` can run a cold dependency install, so the bridge gets the Run's own budget.
-const claudeChildEnvironment = (request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest) => {
+const claudeChildEnvironment = (
+  request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest,
+  authenticationEnvironment: Readonly<Record<string, string>>,
+) => {
   const milliseconds = String(Duration.toMillis(Provider.defaultRunBudget(request.policy)));
   const timeouts = ["MCP_TOOL_TIMEOUT", "CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT"].map((name) => [
     name,
@@ -313,11 +359,13 @@ const claudeChildEnvironment = (request: ExternalHarnessRuntime.ExternalHarnessR
   return Object.fromEntries([
     ["ENABLE_CLAUDEAI_MCP_SERVERS", "false"],
     ...(request.tools.length === 0 ? [] : timeouts),
+    ...Object.entries(authenticationEnvironment),
   ]);
 };
 
 const adapterConfig = (
   executable: string,
+  authenticationEnvironment: Readonly<Record<string, string>>,
   request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest,
   effort: string | undefined,
 ) => {
@@ -332,7 +380,7 @@ const adapterConfig = (
     cwd: ".",
     claudeExecutable: claudeExecutableFor(executable, request, effort),
     disallowedTools: disallowedToolsFor(request.policy),
-    env: claudeChildEnvironment(request),
+    env: claudeChildEnvironment(request, authenticationEnvironment),
     addDirs: [...request.writablePaths],
   } satisfies ClaudeCodeTextConfig;
 };
@@ -357,6 +405,7 @@ const descriptor = (
   options: ClaudeCodeRunnerOptions,
 ): ExternalHarnessRuntime.ExternalHarnessDescriptor<ClaudeCodeTextAdapter<ClaudeCodeModel>> => {
   const executable = options.claudeExecutable ?? "claude";
+  const profile = authenticationProfiles[options.authentication.mode];
   return {
     name: options.name,
     capabilities: {
@@ -373,8 +422,8 @@ const descriptor = (
         takeover: true,
       },
     },
-    authentication: authenticationProfiles[options.authentication.mode].binding,
-    signIn: authenticationProfiles[options.authentication.mode].signIn,
+    authentication: profile.binding,
+    signIn: profile.signIn,
     catalog: managedCatalogOptions,
     readiness: () => claudeReadiness(executable, options.authentication.mode),
     sharedGit: "required",
@@ -382,7 +431,10 @@ const descriptor = (
     modelLevels: claudeModelLevels,
     inheritedEnvironment,
     makeAdapter: ({ model, request }) =>
-      claudeCodeText(model, adapterConfig(executable, request, nativeSelection(request).effort)),
+      claudeCodeText(
+        model,
+        adapterConfig(executable, profile.environment, request, nativeSelection(request).effort),
+      ),
     projectModel: (request) => nativeSelection(request).model,
     projectOptions: providerOptions,
     transport: { instructionProjection: "system-prompt", mcpProjection: "native" },
@@ -393,19 +445,17 @@ const descriptor = (
 const resolvedAuthentication = Effect.fn("ClaudeCode.resolveAuthentication")(function* (
   mode: ClaudeAuthenticationMode,
 ) {
-  if (mode === "host") {
+  const profile = authenticationProfiles[mode];
+  if (profile.providerKey === null) {
     return {
-      mode,
+      mode: profile.binding.mode,
       secrets: createSecrets({}),
     } satisfies ExternalHarnessRuntime.ExternalHarnessAuthentication;
   }
-  const credentials = yield* CredentialStore.CredentialStore;
-  const credential = yield* credentials
-    .providerKey(anthropicProviderAccount)
-    .pipe(Effect.mapError(byokCredentialError));
+  const credential = yield* providerKeyCredential(mode, profile.providerKey);
   return {
-    mode,
-    secrets: createSecrets({ [anthropicApiKeyEnvironment]: Redacted.value(credential.key) }),
+    mode: profile.binding.mode,
+    secrets: createSecrets({ [profile.providerKey.environmentName]: Redacted.value(credential.key) }),
   } satisfies ExternalHarnessRuntime.ExternalHarnessAuthentication;
 });
 

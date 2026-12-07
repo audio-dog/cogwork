@@ -34,7 +34,7 @@ An AI provider's API key, resolved through the credential store beside Connectio
 _Avoid_: Bearer token (that's the issue-tracker credential with an identity and expiry), secret manager
 
 **Supported providers**:
-The in-engine registry of the AI providers cogwork has a runner for — Anthropic, OpenAI, OpenRouter, Google — each with its display name and the env vars its key resolves from. It is the deterministic, offline source of truth for "which providers, which env vars," so key resolution never depends on a network fetch; the models.dev catalog only feeds the model list. A provider is **configured** when a key resolves for it (stored or env); unconfigured providers drop out of the picker silently rather than erroring.
+The in-engine registry of the AI providers whose keys cogwork resolves — Anthropic, OpenAI, OpenRouter, Google, Ramp Router — each with its display name and the env vars its key resolves from. The provider runner has an adapter for the first four. Only the Claude Code harness uses the Ramp Router key (see the Claude Code glossary). It is the deterministic, offline source of truth for "which providers, which env vars," so key resolution never depends on a network fetch; the models.dev catalog only feeds the model list. A provider is **configured** when a key resolves for it (stored or env); unconfigured providers drop out of the picker silently rather than erroring.
 _Avoid_: Model catalog (that's the network list of models; this is the local capability set), provider adapter
 
 **Model catalog**:

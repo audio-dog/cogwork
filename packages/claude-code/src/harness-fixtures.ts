@@ -22,7 +22,7 @@ import {
   SessionId,
   WorkItemId,
 } from "@cogwork/contracts";
-import { ContextAssembler, CredentialStore, Harness, SessionStore, Tools } from "@cogwork/engine";
+import { ContextAssembler, Harness, SessionStore, Tools } from "@cogwork/engine";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
@@ -33,7 +33,6 @@ import { memoryPersistence } from "@tanstack/ai-persistence";
 import type { SandboxHandle } from "@tanstack/ai-sandbox";
 import { localProcessSandbox } from "@tanstack/ai-sandbox-local-process";
 import * as Config from "effect/Config";
-import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
@@ -49,9 +48,11 @@ const name = HarnessName.make("claude");
 const companionName = HarnessName.make("companion");
 const hostAuthentication = { mode: "host" } as const;
 const byokAuthentication = { mode: "byok" } as const;
+const rampRouterAuthentication = { mode: "ramp-router" } as const;
 const authenticationByMode = {
   host: hostAuthentication,
   byok: byokAuthentication,
+  "ramp-router": rampRouterAuthentication,
 } satisfies Record<
   ClaudeCodeRunnerOptions["authentication"]["mode"],
   ClaudeCodeRunnerOptions["authentication"]
@@ -141,19 +142,6 @@ const sessionStore: SessionStore.SessionStoreService = {
   mint: () => Effect.die("unexpected Session mint"),
 };
 
-const credentialStore = (
-  providerKey: CredentialStore.CredentialStoreService["providerKey"],
-): CredentialStore.CredentialStoreService => ({
-  bearerToken: () => Effect.die("unexpected bearer lookup"),
-  resolveSource: () => Effect.die("unexpected credential source resolution"),
-  persist: () => Effect.die("unexpected credential persistence"),
-  invalidate: () => Effect.die("unexpected credential invalidation"),
-  providerKey,
-  persistProviderKey: () => Effect.die("unexpected provider key persistence"),
-  configureConnection: () => Effect.die("unexpected Connection configuration"),
-  removeConnection: () => Effect.die("unexpected Connection removal"),
-});
-
 const runtimeLayer = Layer.mergeAll(
   Layer.succeed(SessionStore.SessionStore, sessionStore),
   Layer.succeed(ContextAssembler.ContextAssembler, {
@@ -164,48 +152,6 @@ const runtimeLayer = Layer.mergeAll(
   NodePath.layer,
   NodeCrypto.layerDigest,
   FetchHttpClient.layer,
-);
-
-const harnessLayerWith = (providerKey: CredentialStore.CredentialStoreService["providerKey"]) =>
-  Layer.merge(runtimeLayer, Layer.succeed(CredentialStore.CredentialStore, credentialStore(providerKey)));
-
-const harnessLayer = harnessLayerWith(() => Effect.die("unexpected provider key lookup"));
-
-const byokHarnessLayer = harnessLayerWith(() =>
-  Effect.succeed({ source: "stored-key", key: Redacted.make("anthropic-test-key-one") }),
-);
-
-const missingByokHarnessLayer = harnessLayerWith(() =>
-  Effect.fail(
-    new CredentialStore.CredentialError({
-      account: "anthropic",
-      message: "no api key for anthropic: ANTHROPIC_API_KEY is unset or empty",
-      retryable: false,
-    }),
-  ),
-);
-
-class CredentialVersion extends Context.Service<CredentialVersion, Ref.Ref<"one" | "two">>()(
-  "@cogwork/claude-code/harness-fixtures/CredentialVersion",
-) {
-  static readonly layer = Layer.effect(CredentialVersion, Ref.make<"one" | "two">("one"));
-}
-
-const rotatingByokHarnessLayer = Layer.merge(
-  runtimeLayer,
-  Layer.effect(
-    CredentialStore.CredentialStore,
-    CredentialVersion.pipe(
-      Effect.map((version) =>
-        credentialStore(() =>
-          Effect.map(Ref.get(version), (current) => ({
-            source: "stored-key" as const,
-            key: Redacted.make(`anthropic-test-key-${current}`),
-          })),
-        ),
-      ),
-    ),
-  ).pipe(Layer.provideMerge(CredentialVersion.layer)),
 );
 
 const fakeClaudeExecutable = (args = "") =>
@@ -396,6 +342,8 @@ const Capture = Schema.Struct({
   apiKeyPresent: Schema.Boolean,
   apiKeyVersion: Schema.NullOr(Schema.String),
   authToken: Schema.NullOr(Schema.String),
+  anthropicBaseUrl: Schema.NullOr(Schema.String),
+  anthropicCustomHeaders: Schema.NullOr(Schema.String),
   githubToken: Schema.NullOr(Schema.String),
   ghToken: Schema.NullOr(Schema.String),
   claudeConfigDir: Schema.NullOr(Schema.String),
@@ -437,6 +385,9 @@ const NativeSettings = Schema.fromJsonString(
       network: Schema.Struct({
         allowedDomains: Schema.Array(Schema.String),
         allowMachLookup: Schema.optionalKey(Schema.Array(Schema.String)),
+      }),
+      credentials: Schema.Struct({
+        envVars: Schema.Array(Schema.Struct({ name: Schema.String, mode: Schema.String })),
       }),
     }),
   }),
@@ -530,9 +481,7 @@ export {
   assertSingleOccurrence,
   authenticationByMode,
   byokAuthentication,
-  byokHarnessLayer,
   Capture,
-  CredentialVersion,
   capturedDisallowedTools,
   captureFrom,
   captureOperation,
@@ -541,26 +490,22 @@ export {
   companionRunner,
   containsString,
   createTestSandbox,
-  credentialStore,
   destroyTestSandbox,
   fakeClaudeExecutable,
   freshSession,
-  harnessLayer,
-  harnessLayerWith,
   hostAuthentication,
   makeLiveHarness,
   makeRequest,
   mcpSelection,
-  missingByokHarnessLayer,
   NativeSettings,
   name,
   networkEnvironmentProbe,
   occurrences,
   outputSchema,
   persistence,
+  rampRouterAuthentication,
   restoreEnvironment,
   resumedSession,
-  rotatingByokHarnessLayer,
   runtimeLayer,
   sessionHandles,
   sessionStore,

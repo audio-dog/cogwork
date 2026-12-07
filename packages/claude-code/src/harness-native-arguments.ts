@@ -52,6 +52,12 @@ const nativeSettings = (request: ExternalHarnessRuntime.ExternalHarnessResolvedR
       allowUnsandboxedCommands: false,
       autoAllowBashIfSandboxed: request.policy === "full",
       network: sandboxNetwork(request),
+      credentials: {
+        envVars: [
+          { name: "ANTHROPIC_API_KEY", mode: "deny" },
+          { name: "ANTHROPIC_AUTH_TOKEN", mode: "deny" },
+        ],
+      },
     },
   });
 

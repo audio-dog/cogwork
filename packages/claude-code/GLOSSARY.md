@@ -16,6 +16,10 @@ _Avoid_: Anthropic BYOK, inferred authentication
 Authentication owned by the principal through the Credential store. The runner resolves a fresh Anthropic provider key for each Run and projects it as an `ANTHROPIC_API_KEY` `SecretRef` into only the live Sandbox. The Claude adapter stays in host mode so it cannot copy ambient daemon credentials; the Sandbox receives only the explicit Run secret and removes inherited `ANTHROPIC_AUTH_TOKEN` values. A missing key fails before launch with the operator command that stores one. It never falls back to Host login.
 _Avoid_: Claude Code API-key mode, ambient environment authentication, Host login fallback
 
+**Ramp Router**:
+Authentication through Ramp's LLM gateway, owned by the principal through the Credential store. The daemon registers it as a second Claude Code runner, `claude-ramp-router`, beside the host-login runner `claude`, so each Operation selects it by its Harness. The runner resolves a fresh Ramp Router provider key for each Run and projects it as an `ANTHROPIC_AUTH_TOKEN` `SecretRef`. The child environment points Claude Code at `https://api.router.com`, Router's Anthropic Messages endpoint. The engine sees a `byok` binding. The person's own Router setup in `~/.claude/settings.json` has no effect, because the runner loads no settings files. A missing key fails before launch with `cogwork login key --provider ramp-router`, and a key that Router rejects (`Failed to authenticate. API Error: 401`) fails the Run as a credential failure with the same command. It never falls back to Host login.
+_Avoid_: Router mode in the `claude` runner, OpenRouter (a different provider), gateway fallback
+
 **Sandbox lineage**:
 The ownership boundary for an opaque Claude session handle. Resume is allowed only on the Runtime Host and in the Sandbox lineage that created the Session. The runner declares journal, takeover, and fork support for later orchestration work, but the shared runtime enables none of them.
 _Avoid_: Transcript replay, cross-worktree resume
@@ -25,7 +29,7 @@ The Run's MCP servers travel through Claude's inline `--mcp-config` argument. Th
 _Avoid_: `.mcp.json` (that name belongs to the repository), credential file, adapter patch
 
 **Native Sandbox policy**:
-Every Run starts Claude with the native Sandbox enabled and required. Native startup fails if isolation is unavailable, and commands cannot retry outside it. User, project, and local settings are excluded so merged settings cannot widen the boundary. The full profile allows sandboxed Bash; the read-only profile removes Bash and every native file-edit tool. A linked Worktree widens the boundary only to the Git paths its own commits need — its Worktree entry plus the common directory's `objects`, `refs`, `logs`, and its packed-ref files — and neither a read-only Run nor a checkout that owns its Git directory widens it at all, so a Run cannot write the shared `config`, install a hook, or disturb a sibling Worktree. Required instructions still arrive through the Harness Workspace.
+Every Run starts Claude with the native Sandbox enabled and required. Native startup fails if isolation is unavailable, and commands cannot retry outside it. User, project, and local settings are excluded so merged settings cannot widen the boundary. The full profile allows sandboxed Bash; the read-only profile removes Bash and every native file-edit tool. The settings deny `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` to sandboxed commands, so a command that the agent runs cannot read the Run's model key. A linked Worktree widens the boundary only to the Git paths its own commits need — its Worktree entry plus the common directory's `objects`, `refs`, `logs`, and its packed-ref files — and neither a read-only Run nor a checkout that owns its Git directory widens it at all, so a Run cannot write the shared `config`, install a hook, or disturb a sibling Worktree. Required instructions still arrive through the Harness Workspace.
 _Avoid_: Ambient permission, optional Sandbox, unsandboxed retry
 
 **Native Run access**:
@@ -37,7 +41,7 @@ On macOS, `gh` and other Go CLIs verify a TLS certificate through the `com.apple
 _Avoid_: `excludedCommands` (it runs `gh` outside the Sandbox), `enableWeakerNetworkIsolation`
 
 **Setup handoff**:
-Readiness checks installation, supported CLI version, and the runner's explicit authentication binding independently. Host login checks `claude auth status` and gives the operator a `claude auth login` path. Anthropic BYOK checks the Credential store and gives the operator a `cogwork login key --provider anthropic` path. A failed binding never tries the other mode. An unavailable Claude Code runner does not block other registered Harnesses.
+Readiness checks installation, supported CLI version, and the runner's explicit authentication binding independently. Host login checks `claude auth status` and gives the operator a `claude auth login` path. Anthropic BYOK checks the Credential store and gives the operator a `cogwork login key --provider anthropic` path. Ramp Router checks the Credential store and gives the operator a `cogwork login key --provider ramp-router` path. A failed binding never tries the other mode. An unavailable Claude Code runner does not block other registered Harnesses.
 _Avoid_: Daemon startup check, provider fallback
 
 **Stage-result interface**:
