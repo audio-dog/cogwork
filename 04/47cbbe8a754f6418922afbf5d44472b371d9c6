@@ -1,0 +1,29 @@
+packages/engine/src/github/trigger-source-pull-request-scope.test.ts
+  s_f480d3dd88873c::t_b287a1c3ef67fc 1,63,79,138,140,142,152-153
+packages/engine/src/trigger-observation-sweep.ts
+  s_692f704538a75a::t_8a50d7c8c78c5f 1-2,4,8,14,99,221-235,239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0447cbbe8a754f6418922afbf5d44472b371d9c6",
+  "prompts": {},
+  "sessions": {
+    "s_692f704538a75a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9267725d-84ea-45a9-9c0d-da2f0207eb7d",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f480d3dd88873c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0925f3f8-4a4f-4194-b137-f3f2bdb78528",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
