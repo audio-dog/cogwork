@@ -1,0 +1,22 @@
+packages/engine/src/providers.ts
+  s_50628e448e1480::t_cea82b0b6baaf1 16
+packages/claude-code/src/harness.ts
+  s_50628e448e1480::t_6d62e348caec42 72-75,77
+  s_50628e448e1480::t_3ec39f1e1e64ec 125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "019904c459c0c2fc80ae2c6aeceaccdf8d65a74a",
+  "prompts": {},
+  "sessions": {
+    "s_50628e448e1480": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4f86bc00-c178-4b1b-9d26-b726c9258a79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
