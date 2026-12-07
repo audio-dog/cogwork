@@ -1,0 +1,23 @@
+packages/engine/src/providers.ts
+  s_50628e448e1480::t_128c8158870388 11-16,22
+packages/engine/GLOSSARY-adapters.md
+  s_50628e448e1480::t_60853527b70f27 37
+apps/cli/src/login-commands.ts
+  s_50628e448e1480::t_56924259fab8bb 149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "72ef2a7f4cffe4b1179f7ff4f488be5f471b0ba3",
+  "prompts": {},
+  "sessions": {
+    "s_50628e448e1480": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4f86bc00-c178-4b1b-9d26-b726c9258a79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
