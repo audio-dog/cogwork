@@ -120,6 +120,7 @@ const coordinationService = {
   observe: () => Effect.die("unused"),
   startOver: () => Effect.die("unused"),
   recordStackedOnClosed: () => Effect.die("unused"),
+  clearStackedOnClosed: () => Effect.die("unused"),
 } satisfies CoordinationService;
 const coordinationLayer = Layer.succeed(Coordination, coordinationService);
 const workflowService = {
@@ -276,7 +277,7 @@ const triage = WorkflowId.make("triage");
 const stackedOn = { pullRequest: 1450, headBranch: BranchName.make("1450"), stack: null };
 const stackedOnClosedCoordination = Layer.succeed(Coordination, {
   ...coordinationService,
-  stackedOnIn: () => Effect.succeed([{ item: ref, stackedOn }]),
+  stackedOnIn: () => Effect.succeed([{ item: ref, stackedOn, closedAtMillis: 1 }]),
   read: () =>
     Effect.succeed(
       fold(
@@ -345,6 +346,33 @@ it.effect(
             plan: null,
             commands: [],
             parkedAtMillis: 5,
+          },
+        ],
+      );
+    }).pipe(Effect.provide(Layer.merge(requirements, stackedOnClosedCoordination))),
+);
+
+it.effect(
+  "lists one stacked-on-closed park for an item with a pending admission in one Workflow and a processed one in another",
+  () =>
+    Effect.gen(function* () {
+      const observationStore = yield* TriggerObservationStore;
+      const processed = admission("1", 1);
+      const pending = Struct.evolve(admission("2", 2), {
+        subscription: (subscription) => ({ ...subscription, workflow: triage }),
+      });
+      yield* observationStore.putAll([processed, pending]);
+      yield* observationStore.complete(processed, "acted");
+
+      const result = yield* (yield* make).list;
+
+      assert.deepStrictEqual(
+        result.parks.map(({ item, workflow, reason }) => ({ item, workflow, reason })),
+        [
+          {
+            item: ref,
+            workflow: triage,
+            reason: ParkReason.cases.StackedOnClosed.make({ pullRequest: 1450 }),
           },
         ],
       );

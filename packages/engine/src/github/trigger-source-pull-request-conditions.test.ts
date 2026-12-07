@@ -224,6 +224,7 @@ describe("GitHub pull request Condition state", () => {
         {
           item: WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: WorkItemId.make(id) }),
           stackedOn: { pullRequest: 6, headBranch: BranchName.make("6-work"), stack: null },
+          closedAtMillis: null,
         },
       ]);
   const below = (state: "open" | "closed" | "merged") =>
