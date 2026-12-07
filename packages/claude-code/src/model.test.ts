@@ -54,6 +54,22 @@ describe("Claude model catalog", () => {
       ClaudeNativeSelectionResult.Success({ model: "sonnet[1m]", effort: "low" }),
     );
     assert.deepStrictEqual(
+      claudeNativeSelection(claudeModelCatalog, "claude-opus-5-5", { effort: "high", context: true }),
+      ClaudeNativeSelectionResult.Success({ model: "claude-opus-5-5[1m]", effort: "high" }),
+    );
+    assert.deepStrictEqual(
+      claudeNativeSelection(claudeModelCatalog, "claude-haiku-5-5", { effort: "xhigh" }),
+      ClaudeNativeSelectionResult.Success({ model: "claude-haiku-5-5", effort: "xhigh" }),
+    );
+    assert.deepStrictEqual(
+      claudeNativeSelection(claudeModelCatalog, "opus", {}),
+      ClaudeNativeSelectionResult.Success({ model: "opus", effort: "high" }),
+    );
+    assert.deepStrictEqual(
+      claudeNativeSelection(claudeModelCatalog, "claude-opus-5", {}),
+      ClaudeNativeSelectionResult.Success({ model: "claude-opus-5", effort: "high" }),
+    );
+    assert.deepStrictEqual(
       claudeNativeSelection(claudeModelCatalog, "haiku", {}),
       ClaudeNativeSelectionResult.Success({ model: "haiku" }),
     );

@@ -20,19 +20,23 @@ const commandDeadline = "5 seconds";
 class StaleModelCatalog extends Data.TaggedError("StaleModelCatalog")<{ readonly message: string }> {}
 const effortValues = ["low", "medium", "high", "xhigh", "max"] as const;
 const modelSpecs = [
-  ["sonnet", "Sonnet", true, "full"],
-  ["opus", "Opus", false, "full"],
-  ["haiku", "Haiku", false, "none"],
-  ["fable", "Fable", false, "full"],
-  ["best", "Best", false, "full"],
+  ["sonnet", "Sonnet (latest)", true, "full"],
+  ["opus", "Opus (latest)", false, "full"],
+  ["haiku", "Haiku (latest)", false, "none"],
+  ["fable", "Fable (latest)", false, "full"],
+  ["best", "Best (latest)", false, "full"],
+  ["claude-fable-5-2", "Claude Fable 5.2", false, "full"],
   ["claude-fable-5-1", "Claude Fable 5.1", false, "full"],
   ["claude-fable-5", "Claude Fable 5", false, "full"],
+  ["claude-opus-5-5", "Claude Opus 5.5", false, "full"],
   ["claude-opus-5", "Claude Opus 5", false, "full"],
   ["claude-opus-4-8", "Claude Opus 4.8", false, "full"],
   ["claude-opus-4-7", "Claude Opus 4.7", false, "opus47"],
   ["claude-opus-4-6", "Claude Opus 4.6", false, "limited"],
+  ["claude-sonnet-5-5", "Claude Sonnet 5.5", false, "full"],
   ["claude-sonnet-5", "Claude Sonnet 5", false, "full"],
   ["claude-sonnet-4-6", "Claude Sonnet 4.6", false, "limited"],
+  ["claude-haiku-5-5", "Claude Haiku 5.5", false, "full"],
   ["claude-haiku-4-5", "Claude Haiku 4.5", false, "none"],
 ] as const;
 
