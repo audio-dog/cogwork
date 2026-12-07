@@ -278,22 +278,22 @@ const probeHostAuthentication = (sandbox: SandboxHandle, executable: string) =>
     Effect.match({ onSuccess: () => null, onFailure: (error) => setupGuidance("host", error) }),
   );
 
-const providerKeyError = (mode: ClaudeAuthenticationMode) => (error: CredentialStore.CredentialError) =>
-  setupGuidance(mode, harnessError("credential", false, error.message));
-
-const probeProviderKey = Effect.fn("ClaudeCode.probeProviderKey")(function* (
+const providerKeyCredential = Effect.fn("ClaudeCode.providerKeyCredential")(function* (
   mode: ClaudeAuthenticationMode,
   binding: ProviderKeyBinding,
 ) {
   const credentials = yield* CredentialStore.CredentialStore;
   return yield* credentials
     .providerKey(binding.account)
-    .pipe(Effect.match({ onSuccess: () => null, onFailure: providerKeyError(mode) }));
+    .pipe(Effect.mapError((error) => setupGuidance(mode, harnessError("credential", false, error.message))));
 });
 
 const probeAuthentication = (mode: ClaudeAuthenticationMode, sandbox: SandboxHandle, executable: string) => {
   const binding = authenticationProfiles[mode].providerKey;
-  return binding === null ? probeHostAuthentication(sandbox, executable) : probeProviderKey(mode, binding);
+  if (binding === null) return probeHostAuthentication(sandbox, executable);
+  return providerKeyCredential(mode, binding).pipe(
+    Effect.match({ onSuccess: () => null, onFailure: (error) => error }),
+  );
 };
 
 const probeReadiness = Effect.fn("ClaudeCode.readiness")(
@@ -348,7 +348,7 @@ const disallowedToolsFor = (policy: Harness.OperationPolicyProfile) => [
 // `worktree-setup` can run a cold dependency install, so the bridge gets the Run's own budget.
 const claudeChildEnvironment = (
   request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest,
-  mode: ClaudeAuthenticationMode,
+  authenticationEnvironment: Readonly<Record<string, string>>,
 ) => {
   const milliseconds = String(Duration.toMillis(Provider.defaultRunBudget(request.policy)));
   const timeouts = ["MCP_TOOL_TIMEOUT", "CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT"].map((name) => [
@@ -358,13 +358,13 @@ const claudeChildEnvironment = (
   return Object.fromEntries([
     ["ENABLE_CLAUDEAI_MCP_SERVERS", "false"],
     ...(request.tools.length === 0 ? [] : timeouts),
-    ...Object.entries(authenticationProfiles[mode].environment),
+    ...Object.entries(authenticationEnvironment),
   ]);
 };
 
 const adapterConfig = (
   executable: string,
-  mode: ClaudeAuthenticationMode,
+  authenticationEnvironment: Readonly<Record<string, string>>,
   request: ExternalHarnessRuntime.ExternalHarnessResolvedRequest,
   effort: string | undefined,
 ) => {
@@ -379,7 +379,7 @@ const adapterConfig = (
     cwd: ".",
     claudeExecutable: claudeExecutableFor(executable, request, effort),
     disallowedTools: disallowedToolsFor(request.policy),
-    env: claudeChildEnvironment(request, mode),
+    env: claudeChildEnvironment(request, authenticationEnvironment),
     addDirs: [...request.writablePaths],
   } satisfies ClaudeCodeTextConfig;
 };
@@ -404,6 +404,7 @@ const descriptor = (
   options: ClaudeCodeRunnerOptions,
 ): ExternalHarnessRuntime.ExternalHarnessDescriptor<ClaudeCodeTextAdapter<ClaudeCodeModel>> => {
   const executable = options.claudeExecutable ?? "claude";
+  const profile = authenticationProfiles[options.authentication.mode];
   return {
     name: options.name,
     capabilities: {
@@ -420,8 +421,8 @@ const descriptor = (
         takeover: true,
       },
     },
-    authentication: authenticationProfiles[options.authentication.mode].binding,
-    signIn: authenticationProfiles[options.authentication.mode].signIn,
+    authentication: profile.binding,
+    signIn: profile.signIn,
     catalog: managedCatalogOptions,
     readiness: () => claudeReadiness(executable, options.authentication.mode),
     sharedGit: "required",
@@ -431,7 +432,7 @@ const descriptor = (
     makeAdapter: ({ model, request }) =>
       claudeCodeText(
         model,
-        adapterConfig(executable, options.authentication.mode, request, nativeSelection(request).effort),
+        adapterConfig(executable, profile.environment, request, nativeSelection(request).effort),
       ),
     projectModel: (request) => nativeSelection(request).model,
     projectOptions: providerOptions,
@@ -450,10 +451,7 @@ const resolvedAuthentication = Effect.fn("ClaudeCode.resolveAuthentication")(fun
       secrets: createSecrets({}),
     } satisfies ExternalHarnessRuntime.ExternalHarnessAuthentication;
   }
-  const credentials = yield* CredentialStore.CredentialStore;
-  const credential = yield* credentials
-    .providerKey(profile.providerKey.account)
-    .pipe(Effect.mapError(providerKeyError(mode)));
+  const credential = yield* providerKeyCredential(mode, profile.providerKey);
   return {
     mode: profile.binding.mode,
     secrets: createSecrets({ [profile.providerKey.environmentName]: Redacted.value(credential.key) }),

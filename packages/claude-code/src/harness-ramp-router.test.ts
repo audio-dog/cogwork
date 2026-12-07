@@ -1,17 +1,13 @@
-import { Harness } from "@cogwork/engine";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { claudeCodeRunner } from "./harness";
-import { missingRampRouterHarnessLayer, rampRouterHarnessLayer } from "./harness-credential-fixtures";
+import { rampRouterHarnessLayer } from "./harness-credential-fixtures";
 import {
   captureFrom,
   containsString,
-  fakeClaudeExecutable,
   makeLiveHarness,
   makeRequest,
-  name,
   rampRouterAuthentication,
   withInheritedCredentialEnvironment,
 } from "./harness-fixtures";
@@ -36,27 +32,6 @@ describe("Claude Code through Ramp Router", { timeout: 30_000 }, () => {
         assert.notInclude(capture.args.join(" "), "ramp-router-test-key");
       }),
     );
-  });
 
-  it.layer(missingRampRouterHarnessLayer)((it) => {
-    it.effect(
-      "reports a missing Router key with the command that stores one, and never uses host login",
-      () =>
-        Effect.gen(function* () {
-          const runner = claudeCodeRunner({
-            name,
-            authentication: rampRouterAuthentication,
-            claudeExecutable: fakeClaudeExecutable(),
-          });
-          const readiness = yield* runner.readiness();
-          const error = yield* Harness.make([runner]).preflight(name, "full", "sonnet").pipe(Effect.flip);
-
-          assert.strictEqual(readiness.operational.status, "unavailable");
-          assert.deepInclude(readiness.authentication, { mode: "byok", status: "unavailable" });
-          assert.include(readiness.authentication.diagnostic, "cogwork login key --provider ramp-router");
-          assert.strictEqual(error.reason, "credential");
-          assert.include(error.message, "cogwork login key --provider ramp-router");
-        }),
-    );
   });
 });

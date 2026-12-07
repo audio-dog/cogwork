@@ -29,16 +29,6 @@ const byokHarnessLayer = harnessLayerWith(() =>
   Effect.succeed({ source: "stored-key", key: Redacted.make("anthropic-test-key-one") }),
 );
 
-const missingByokHarnessLayer = harnessLayerWith(() =>
-  Effect.fail(
-    new CredentialStore.CredentialError({
-      account: "anthropic",
-      message: "no api key for anthropic: ANTHROPIC_API_KEY is unset or empty",
-      retryable: false,
-    }),
-  ),
-);
-
 const missingProviderKey = (account: CredentialStore.ProviderAccount) =>
   Effect.fail(
     new CredentialStore.CredentialError({
@@ -48,13 +38,13 @@ const missingProviderKey = (account: CredentialStore.ProviderAccount) =>
     }),
   );
 
+const missingProviderKeyHarnessLayer = harnessLayerWith(missingProviderKey);
+
 const rampRouterHarnessLayer = harnessLayerWith((account) =>
   account.provider === "ramp-router"
     ? Effect.succeed({ source: "stored-key", key: Redacted.make("ramp-router-test-key") })
     : missingProviderKey(account),
 );
-
-const missingRampRouterHarnessLayer = harnessLayerWith(missingProviderKey);
 
 class CredentialVersion extends Context.Service<CredentialVersion, Ref.Ref<"one" | "two">>()(
   "@cogwork/claude-code/harness-credential-fixtures/CredentialVersion",
@@ -81,12 +71,9 @@ const rotatingByokHarnessLayer = Layer.merge(
 
 export {
   byokHarnessLayer,
-  credentialStore,
   CredentialVersion,
   harnessLayer,
-  harnessLayerWith,
-  missingByokHarnessLayer,
-  missingRampRouterHarnessLayer,
+  missingProviderKeyHarnessLayer,
   rampRouterHarnessLayer,
   rotatingByokHarnessLayer,
 };
