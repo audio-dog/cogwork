@@ -1,0 +1,173 @@
+apps/cli/src/external-harness.test.ts
+  s_66ff5bc65adb28::t_0ec9f18a598c4b 14-18,34
+apps/cli/src/login-commands.ts
+  s_66ff5bc65adb28::t_337d59789dc235 9,149-151
+apps/cli/src/rpc.ts
+  s_66ff5bc65adb28::t_46f7bb154ac7f6 96,104
+apps/desktop/src/renderer/src/components/attention-board-parked.tsx
+  s_66ff5bc65adb28::t_87c4ea61a2fbb6 29,90
+apps/desktop/src/renderer/src/features/attention-session.tsx
+  s_66ff5bc65adb28::t_d7a2544802010d 282
+apps/desktop/src/renderer/src/features/item-tab.test.ts
+  s_66ff5bc65adb28::t_bb80e3e7c3658f 137-142
+apps/desktop/src/renderer/src/features/provider-presentation.ts
+  s_66ff5bc65adb28::t_1331e259fdfb7f 6
+apps/desktop/src/renderer/src/features/workflow-parks.ts
+  s_66ff5bc65adb28::t_5b82c745dcd456 35-36,205-209,225
+configs/sensor/count-worktree-git-invocations.ts
+  s_c2dee5d2543a35::t_0f0c795aa25204 15,17,53,57-58
+docs/adr/0043-trigger-observation-holds-condition-state-and-writes-only-decisions.md
+  s_66ff5bc65adb28::t_e1253958e37370 6-8
+docs/adr/0044-a-blocked-work-item-starts-on-the-stack-of-its-blockers.md
+  s_66ff5bc65adb28::t_97edbe0edbb5a4 9-11
+docs/adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md
+  s_66ff5bc65adb28::t_d81939b171f259 1-174
+docs/adr/0046-each-provider-credential-has-one-request-budget.md
+  s_66ff5bc65adb28::t_e28b71e44e8e4c 1-118
+docs/spec/customizable-workflows-workflow-templates.md
+  s_66ff5bc65adb28::t_9d402893070c97 10-11
+packages/claude-code/GLOSSARY.md
+  s_66ff5bc65adb28::t_a5e0dd85713a2e 19-22,32,44
+packages/claude-code/scripts/sync-models.ts
+  s_66ff5bc65adb28::t_30e0a45333e269 23-28,31,36,39
+packages/claude-code/src/fixtures/fake-claude.mjs
+  s_66ff5bc65adb28::t_e14e5ce1fc0371 88-89,141
+packages/claude-code/src/harness-byok.test.ts
+  s_66ff5bc65adb28::t_bf8d42e818e97b 11-15,22,109-123,125-142
+packages/claude-code/src/harness-credential-fixtures.ts
+  s_66ff5bc65adb28::t_3eb42a291c3358 1-79
+packages/claude-code/src/harness-environment.test.ts
+  s_66ff5bc65adb28::t_1985bc829f9fc4 10,93
+packages/claude-code/src/harness-fixtures.ts
+  s_66ff5bc65adb28::t_96bf977cee1021 25,51,55,345-346,389-391,506
+packages/claude-code/src/harness-host.test.ts
+  s_66ff5bc65adb28::t_a334b83a613fb5 11,195-200
+packages/claude-code/src/harness-native-arguments.ts
+  s_66ff5bc65adb28::t_4e4c0d422b245c 55-60
+packages/claude-code/src/harness-ramp-router.test.ts
+  s_66ff5bc65adb28::t_cc7fb981642301 1-52
+packages/claude-code/src/harness.ts
+  s_66ff5bc65adb28::t_51f25a84278e52 31-34,58-61,72-81,87-91,93-95,105-106,115-116,124-134,229,266,282-285,288-289,292-298,350-353,362,368,383,408,425-426,434-437,448-449,451,455,457-458
+packages/claude-code/src/model.test.ts
+  s_66ff5bc65adb28::t_27804c6abd873b 56-67
+packages/claude-code/src/models.generated.ts
+  s_66ff5bc65adb28::t_b0267fab109df7 38-43,46,51,54,70
+packages/contracts/GLOSSARY-human-touchpoints.md
+  s_66ff5bc65adb28::t_8937138be05c22 10,14
+packages/contracts/src/coordination.ts
+  s_66ff5bc65adb28::t_6c125009f2efa9 218
+packages/engine/GLOSSARY-adapters.md
+  s_66ff5bc65adb28::t_b5aae0fc9b315c 37
+packages/engine/GLOSSARY-coordination.md
+  s_9c5c3fdce4cc44::t_8e6e89e0030e84 14,18,22,25-28,38,42
+packages/engine/GLOSSARY-daemon.md
+  s_66ff5bc65adb28::t_e438e21429f900 14,17-24
+packages/engine/GLOSSARY.md
+  s_66ff5bc65adb28::t_1b5bbcf3b026c6 15,22
+packages/engine/docs/adr/0019-full-runs-act-on-github-with-the-connection-token.md
+  s_66ff5bc65adb28::t_06152ebb7a6624 5-6
+packages/engine/operating-instructions/stacked-follow-up-agent/INSTRUCTIONS.md
+  s_66ff5bc65adb28::t_25012136eb0474 12,14
+packages/engine/operating-instructions/stacked-follow-up-agent/INTEGRATE-BASE.md
+  s_66ff5bc65adb28::t_605d9cb190b6ae 38
+packages/engine/src/clock-source.test.ts
+  s_66ff5bc65adb28::t_457670e14b25e7 112
+packages/engine/src/control-store-schema.ts
+  s_66ff5bc65adb28::t_f14c34b0ddaaa0 221
+packages/engine/src/coordination-control-store-rows.ts
+  s_66ff5bc65adb28::t_fb79847bfb56f1 1-80
+packages/engine/src/coordination-control-store.ts
+  s_66ff5bc65adb28::t_d0a6c5ec7ee7e6 30-45,247,251-255,274,297,416-429,449-450
+packages/engine/src/coordination-stacked-on.test.ts
+  s_66ff5bc65adb28::t_5865a6692a2457 1-192
+packages/engine/src/coordination-stacked-on.ts
+  s_66ff5bc65adb28::t_cc26f233e5e2e2 1-47
+packages/engine/src/coordination-writes.ts
+  s_66ff5bc65adb28::t_d8961d711789e8 49-52
+packages/engine/src/coordination.ts
+  s_66ff5bc65adb28::t_4d50978baf21de 45,70,145,163-164,176-187,189,247,269,321-325,328-329,364-367,453-456,470
+packages/engine/src/daemon-composition-behind-merged.test.ts
+  s_66ff5bc65adb28::t_e8731b2f130b05 1-110
+packages/engine/src/daemon.ts
+  s_66ff5bc65adb28::t_6de78331e31ece 13,66
+packages/engine/src/github/pull-request-behind-merged.ts
+  s_8eb817a0b725dc::t_d7c4ea09875568 3,9,43-59
+packages/engine/src/github/pull-request-prose.ts
+  s_8eb817a0b725dc::t_563cddfa257639 1,3,7,118-135,138,145,158,206,227
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_8eb817a0b725dc::t_1dcfaecccdd466 41,53-58,162,165-175,275,301,341,359-360,373,393-396,428,432,434,437
+packages/engine/src/github/trigger-source-pull-request-scope.test.ts
+  s_8eb817a0b725dc::t_e3548d0789c023 1-160
+packages/engine/src/granola-source-fixtures.ts
+  s_8eb817a0b725dc::t_5b53c23e14b163 119
+packages/engine/src/park-notice.ts
+  s_8eb817a0b725dc::t_1abbc2b8014266 1,34-43,48,88-97
+packages/engine/src/providers.ts
+  s_8eb817a0b725dc::t_2321aa18668f0e 16
+packages/engine/src/stacked-follow-up-template.test.ts
+  s_8eb817a0b725dc::t_15d2e00f499e33 9,20
+packages/engine/src/stacked-follow-up-template.ts
+  s_8eb817a0b725dc::t_96fff66186fa01 43-46
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_8eb817a0b725dc::t_fefebc737d4ca9 231
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  s_8eb817a0b725dc::t_7ee8560d643437 58
+packages/engine/src/trigger-observation-fixtures.ts
+  s_8eb817a0b725dc::t_f4ae447fc1f824 59,381
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_8eb817a0b725dc::t_c204b50c9e2db0 206
+packages/engine/src/trigger-observation-sweep.ts
+  s_8eb817a0b725dc::t_6904dd8bdd7fcd 1-2,4,8,14,17,98-99,221-239,243,248
+packages/engine/src/trigger-observation.ts
+  s_8eb817a0b725dc::t_f753a95c55b4ed 138
+packages/engine/src/trigger-source.ts
+  s_8eb817a0b725dc::t_4c0154a159d8ba 145-147
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_8eb817a0b725dc::t_21a435609bf21b 331
+packages/engine/src/workflow-attention.test.ts
+  s_8eb817a0b725dc::t_a6c7dcc8651840 2,98,100,122-124,274-352
+packages/engine/src/workflow-attention.ts
+  s_8eb817a0b725dc::t_2350fa93b1c58e 2,13,51,81-82,89-94,96-127,143-148,165-166,216-240,245,251-256,258-262
+packages/engine/src/workflow-run-fixtures.ts
+  s_8eb817a0b725dc::t_36dbad8ff3b59f 145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "efcff35c00d57f1db8047c239f369ace5f706f24",
+  "prompts": {},
+  "sessions": {
+    "s_66ff5bc65adb28": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e9f1206c-2f03-4173-acf1-335bc5b9994c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8eb817a0b725dc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a54cdb65715b0fe62",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_9c5c3fdce4cc44": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d46550b-df37-4851-9f1e-107d8e4c72c7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c2dee5d2543a35": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9849b655-73c8-48ca-9a45-40f0f842bba2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
