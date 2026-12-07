@@ -109,6 +109,7 @@ const unavailableStoreStatus: DaemonStatus = {
     perWorkspace: [],
   },
   sources: [],
+  requestBudgets: [],
   workspaces: [],
   failures: [],
 };

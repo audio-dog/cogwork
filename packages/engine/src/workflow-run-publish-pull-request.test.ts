@@ -31,6 +31,7 @@ import {
   openPullRequestIn,
   stackedOnBelow,
 } from "./pull-request-publication-fixtures";
+import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { emptyService as emptySourceControl, type ResolvedPullRequest } from "./source-control";
 import { actionEntryFor } from "./workflow-action-registry";
@@ -460,6 +461,7 @@ describe("WorkflowRun", () => {
         },
       );
     }).pipe(
+      Effect.provideService(RequestCaller, "run-critical"),
       Effect.provide(
         Layer.merge(
           Layer.mock(WorktreeManager, {

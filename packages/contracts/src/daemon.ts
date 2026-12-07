@@ -200,6 +200,25 @@ export const TriggerSourceHealth = Schema.Struct({
 });
 export type TriggerSourceHealth = typeof TriggerSourceHealth.Type;
 
+export const CallerClass = Schema.Literals(["run-critical", "live-recheck", "trigger-poll", "maintenance"]);
+export type CallerClass = typeof CallerClass.Type;
+
+export const RequestBudgetLimit = Schema.Struct({
+  resource: Schema.String,
+  limit: Schema.Natural,
+  remaining: Schema.Natural,
+  resetAtMillis: Schema.Natural,
+});
+export type RequestBudgetLimit = typeof RequestBudgetLimit.Type;
+
+export const RequestBudgetStatus = Schema.Struct({
+  credential: Schema.String,
+  limits: Schema.Array(RequestBudgetLimit),
+  heldUntilMillis: Schema.NullOr(Schema.Natural),
+  lastHour: Schema.Array(Schema.Struct({ caller: CallerClass, requests: Schema.Natural })),
+});
+export type RequestBudgetStatus = typeof RequestBudgetStatus.Type;
+
 export const DaemonStatus = Schema.Struct({
   health: DaemonHealth,
   startedAtMillis: Schema.Natural,
@@ -207,6 +226,10 @@ export const DaemonStatus = Schema.Struct({
   eventBusDroppedEvents: Schema.Natural,
   scheduler: SchedulerStats,
   sources: Schema.Array(TriggerSourceHealth).pipe(
+    Schema.withConstructorDefault(Effect.succeed([])),
+    Schema.withDecodingDefaultKey(Effect.succeed([])),
+  ),
+  requestBudgets: Schema.Array(RequestBudgetStatus).pipe(
     Schema.withConstructorDefault(Effect.succeed([])),
     Schema.withDecodingDefaultKey(Effect.succeed([])),
   ),

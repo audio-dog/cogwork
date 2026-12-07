@@ -12,6 +12,7 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 
 import type { WorkspaceIssueTrackerBinding } from "../projector";
+import { runCriticalCaller } from "../testing/request-caller";
 import { GitHubClient, type GitHubClientService, type RawIssue, type RawIssueComment } from "./client";
 import { issueActionsOf, issueReadsOf } from "./host";
 import { wireCodec } from "./markers";
@@ -88,6 +89,7 @@ const clientLayer = (
         ),
       ),
     ),
+    Layer.merge(runCriticalCaller),
   );
 
 const trackerLayer = (initial: ReadonlyArray<string>, options: { readonly dropLabelWrites?: boolean } = {}) =>

@@ -61,6 +61,7 @@ interface Scenario {
   readonly below?: PullRequestState;
   readonly stackFailsOnce?: boolean;
   readonly pushFailure?: GitError;
+  readonly findFailure?: IssueTrackerError;
   readonly openGate?: {
     readonly opening: Deferred.Deferred<void>;
     readonly release: Deferred.Deferred<void>;
@@ -114,7 +115,7 @@ export const publicationTools = Effect.fn("test.publicationTools")(function* (sc
       .pipe(Effect.andThen(pushFailure ? Effect.fail(pushFailure) : Effect.void));
   const sourceControl = {
     ...emptySourceControl,
-    resolvePullRequest: () => Ref.get(existing),
+    resolvePullRequest: () => (scenario.findFailure ? Effect.fail(scenario.findFailure) : Ref.get(existing)),
     recordPullRequestPush: (selected, pullRequest, origin) =>
       Effect.succeed(
         WorkflowActionArtifact.make({

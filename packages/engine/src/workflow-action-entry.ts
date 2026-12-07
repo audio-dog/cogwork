@@ -17,6 +17,7 @@ import * as Schema from "effect/Schema";
 import type { Coordination } from "./coordination";
 import { type IssueTrackerActionService, IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
+import type { RequestCaller } from "./request-budget";
 import type { RunLedger } from "./run-ledger";
 import type { SlackWrite, SlackWriteError } from "./slack-write";
 import type {
@@ -64,7 +65,7 @@ export interface TargetContext {
 
 export type TargetProducer = (
   context: TargetContext,
-) => Effect.Effect<WorkflowActionTarget, WorkflowActionPlanDecodeError>;
+) => Effect.Effect<WorkflowActionTarget, WorkflowActionPlanDecodeError, RequestCaller>;
 
 export interface ActionContext {
   readonly item: TriggerAdmission["event"]["key"];
@@ -85,7 +86,7 @@ export interface ActionContext {
 
 export type ActionExecutor = (
   context: ActionContext,
-) => Effect.Effect<WorkflowActionPlanArtifact | null, IssueTrackerError | SlackWriteError>;
+) => Effect.Effect<WorkflowActionPlanArtifact | null, IssueTrackerError | SlackWriteError, RequestCaller>;
 
 export const actionPhases = ["approval", "write", "notify", "terminal"] as const;
 export type ActionPhase = (typeof actionPhases)[number];

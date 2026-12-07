@@ -12,6 +12,7 @@ import type { RegisteredWorkspace } from "./projector";
 import * as PublishPullRequestTool from "./publish-pull-request-tool";
 import * as PullRequestPublication from "./pull-request-publication";
 import * as PullRequestTool from "./pull-request-tool";
+import { RequestCaller } from "./request-budget";
 import { type PullRequestContext, SourceControlProvider } from "./source-control";
 import * as StackStateTool from "./stack-state-tool";
 import type { TriggerAdmission } from "./trigger-observation-admission";
@@ -77,6 +78,7 @@ export const make = Effect.gen(function* () {
         Effect.provideService(WorkflowArtifactStore, artifacts),
         Effect.provideService(Coordination, coordination),
         Effect.provideService(IssueTracker, issueTracker),
+        Effect.provideService(RequestCaller, "run-critical"),
       );
     return Option.some({ request, provide });
   };

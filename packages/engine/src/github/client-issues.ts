@@ -5,6 +5,8 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import { IssueTrackerError } from "../issue-tracker";
+import type { RequestCaller } from "../request-budget";
+import { isoMillis } from "../time";
 import type {
   GitHubIssueCreateInput,
   GitHubRepoRef,
@@ -39,7 +41,6 @@ import {
 import {
   acceptResponse,
   type GitHubTransport,
-  isoMillis,
   repoPath,
   toUnavailable,
   unavailable,
@@ -129,7 +130,7 @@ export const make = (transport: GitHubTransport) => {
     path: string,
     enforceAdmissionLimit: boolean,
     state?: IssueCommentPages,
-  ) => Effect.Effect<ReadonlyArray<RawIssueComment>, IssueTrackerError> = Effect.fn(
+  ) => Effect.Effect<ReadonlyArray<RawIssueComment>, IssueTrackerError, RequestCaller> = Effect.fn(
     "github.collectIssueCommentPages",
   )(function* (
     repo,
@@ -210,18 +211,17 @@ export const make = (transport: GitHubTransport) => {
   });
 
   const listUserLogins = (repo: GitHubRepoRef, pathFor: (page: number) => string) => {
-    const collect: (page?: number) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError> = Effect.fn(
-      "github.collectUserPages",
-    )(function* (page = 1) {
-      const json = yield* fetchJson(repo, repoPath(repo, pathFor(page)));
-      const users = yield* Effect.mapError(
-        Schema.decodeUnknownEffect(GitHubUsersSchema)(json),
-        toUnavailable,
-      );
-      const current = users.map(({ login }) => login);
-      if (current.length < 100) return current;
-      return [...current, ...(yield* collect(page + 1))];
-    });
+    const collect: (page?: number) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError, RequestCaller> =
+      Effect.fn("github.collectUserPages")(function* (page = 1) {
+        const json = yield* fetchJson(repo, repoPath(repo, pathFor(page)));
+        const users = yield* Effect.mapError(
+          Schema.decodeUnknownEffect(GitHubUsersSchema)(json),
+          toUnavailable,
+        );
+        const current = users.map(({ login }) => login);
+        if (current.length < 100) return current;
+        return [...current, ...(yield* collect(page + 1))];
+      });
     return withPaginationDeadline(collect());
   };
 
@@ -234,18 +234,17 @@ export const make = (transport: GitHubTransport) => {
   });
 
   const listLabels = Effect.fn("github.listLabels")(function* (repo: GitHubRepoRef) {
-    const collect: (page?: number) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError> = Effect.fn(
-      "github.collectLabelPages",
-    )(function* (page = 1) {
-      const json = yield* fetchJson(repo, repoPath(repo, `/labels?per_page=100&page=${page}`));
-      const labels = yield* Effect.mapError(
-        Schema.decodeUnknownEffect(GitHubLabelsSchema)(json),
-        toUnavailable,
-      );
-      const current = labels.map(({ name }) => name);
-      if (current.length < 100) return current;
-      return [...current, ...(yield* collect(page + 1))];
-    });
+    const collect: (page?: number) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError, RequestCaller> =
+      Effect.fn("github.collectLabelPages")(function* (page = 1) {
+        const json = yield* fetchJson(repo, repoPath(repo, `/labels?per_page=100&page=${page}`));
+        const labels = yield* Effect.mapError(
+          Schema.decodeUnknownEffect(GitHubLabelsSchema)(json),
+          toUnavailable,
+        );
+        const current = labels.map(({ name }) => name);
+        if (current.length < 100) return current;
+        return [...current, ...(yield* collect(page + 1))];
+      });
     return yield* withPaginationDeadline(collect());
   });
 
@@ -286,7 +285,7 @@ export const make = (transport: GitHubTransport) => {
   const collectIssueFieldValuePages: (
     repo: GitHubRepoRef,
     states: ReadonlyArray<IssueFieldValueState>,
-  ) => Effect.Effect<ReadonlyArray<IssueFieldValueState>, IssueTrackerError> = Effect.fn(
+  ) => Effect.Effect<ReadonlyArray<IssueFieldValueState>, IssueTrackerError, RequestCaller> = Effect.fn(
     "github.collectIssueFieldValuePages",
   )(function* (repo, states) {
     const pending = states.filter((state) => state.cursor !== null);
@@ -322,15 +321,15 @@ export const make = (transport: GitHubTransport) => {
     repo: GitHubRepoRef,
     query: IssueQuery,
     page?: number,
-  ) => Effect.Effect<ReadonlyArray<RawIssue>, IssueTrackerError> = Effect.fn("github.collectIssuePages")(
-    function* (repo, query, page = 1) {
-      const json = yield* fetchJson(repo, repoPath(repo, issuePagePath(query, page)));
-      const current = yield* parseIssues(repo, json);
-      if (current.length < pageSize) return current;
-      const remaining = yield* collectIssuePages(repo, query, page + 1);
-      return [...current, ...remaining];
-    },
-  );
+  ) => Effect.Effect<ReadonlyArray<RawIssue>, IssueTrackerError, RequestCaller> = Effect.fn(
+    "github.collectIssuePages",
+  )(function* (repo, query, page = 1) {
+    const json = yield* fetchJson(repo, repoPath(repo, issuePagePath(query, page)));
+    const current = yield* parseIssues(repo, json);
+    if (current.length < pageSize) return current;
+    const remaining = yield* collectIssuePages(repo, query, page + 1);
+    return [...current, ...remaining];
+  });
 
   return {
     listIssues: Effect.fn("github.listIssues")(function* (
@@ -408,25 +407,28 @@ export const make = (transport: GitHubTransport) => {
       repo: GitHubRepoRef,
       issueNumber: number,
     ) {
-      const collect: (page?: number) => Effect.Effect<ReadonlyArray<RawIssueEvent>, IssueTrackerError> =
-        Effect.fn("github.collectIssueEventPages")(function* (page = 1) {
-          const json = yield* fetchJson(
-            repo,
-            repoPath(repo, `/issues/${issueNumber}/events?per_page=100&page=${page}`),
-          );
-          const decoded = yield* Effect.mapError(
-            Schema.decodeUnknownEffect(Schema.Array(IssueEventSchema))(json),
-            toUnavailable,
-          );
-          const current = decoded.map((event) => ({
-            id: event.id,
-            event: event.event,
-            labelName: event.label?.name ?? null,
-            createdAtMillis: millisFromIso(event.created_at),
-          }));
-          if (current.length < 100) return current;
-          return [...current, ...(yield* collect(page + 1))];
-        });
+      const collect: (
+        page?: number,
+      ) => Effect.Effect<ReadonlyArray<RawIssueEvent>, IssueTrackerError, RequestCaller> = Effect.fn(
+        "github.collectIssueEventPages",
+      )(function* (page = 1) {
+        const json = yield* fetchJson(
+          repo,
+          repoPath(repo, `/issues/${issueNumber}/events?per_page=100&page=${page}`),
+        );
+        const decoded = yield* Effect.mapError(
+          Schema.decodeUnknownEffect(Schema.Array(IssueEventSchema))(json),
+          toUnavailable,
+        );
+        const current = decoded.map((event) => ({
+          id: event.id,
+          event: event.event,
+          labelName: event.label?.name ?? null,
+          createdAtMillis: millisFromIso(event.created_at),
+        }));
+        if (current.length < 100) return current;
+        return [...current, ...(yield* collect(page + 1))];
+      });
       return yield* withPaginationDeadline(collect());
     }),
     listAllComments: Effect.fn("github.listAllComments")(function* (

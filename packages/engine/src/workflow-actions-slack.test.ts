@@ -16,6 +16,7 @@ import {
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 
+import { RequestCaller } from "./request-budget";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { actionEntryFor } from "./workflow-action-registry";
 
@@ -91,7 +92,7 @@ describe("Slack Action entries", () => {
     Effect.gen(function* () {
       assert.deepStrictEqual(yield* targetOf("reply-in-thread", threadReply), threadTarget("901.000"));
       assert.deepStrictEqual(yield* targetOf("draft-reply-in-slack", conversation), threadTarget("900.000"));
-    }),
+    }).pipe(Effect.provideService(RequestCaller, "run-critical")),
   );
 
   it.effect("refuses a Slack item action on a non-Slack item", () =>
@@ -101,6 +102,6 @@ describe("Slack Action entries", () => {
         { reason: failure.reason, message: failure.message },
         { reason: "invalid", message: "The Slack action needs a Slack item" },
       );
-    }),
+    }).pipe(Effect.provideService(RequestCaller, "run-critical")),
   );
 });

@@ -13,6 +13,7 @@ import {
 } from "../performance-issue-filer";
 import type { RegisteredWorkspace } from "../projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "../registry-service";
+import { RequestCaller } from "../request-budget";
 import { GitHubClient, type GitHubClientService, type GitHubRepoRef } from "./client";
 import { wireCodec } from "./markers";
 import { confirmPerformanceIssue, layer, performanceIssueHistory } from "./performance-issue-filer";
@@ -150,7 +151,7 @@ it.effect("decodes fingerprints once and keeps labeled markerless issues for cap
         { id: "#7", state: "open", fingerprint: undefined, hasMergedFix: false },
       ],
     );
-  }),
+  }).pipe(Effect.provideService(RequestCaller, "run-critical")),
 );
 
 it.effect("does not require an authenticated login for origin-labeled history", () =>
@@ -172,7 +173,7 @@ it.effect("does not require an authenticated login for origin-labeled history", 
       history.map(({ id }) => id),
       ["#2"],
     );
-  }),
+  }).pipe(Effect.provideService(RequestCaller, "run-critical")),
 );
 
 it.effect("keeps marker-only login failures visible for authenticated targets", () =>
@@ -197,7 +198,7 @@ it.effect("keeps marker-only login failures visible for authenticated targets", 
     );
 
     assert.strictEqual(error, failure);
-  }),
+  }).pipe(Effect.provideService(RequestCaller, "run-critical")),
 );
 
 it.effect("uses origin labels without actor lookup for installation-token targets", () =>
@@ -215,7 +216,7 @@ it.effect("uses origin labels without actor lookup for installation-token target
     );
 
     assert.deepStrictEqual(history, []);
-  }),
+  }).pipe(Effect.provideService(RequestCaller, "run-critical")),
 );
 
 it.effect("recognizes merged pull requests with GitHub closing keywords", () =>
@@ -243,7 +244,7 @@ it.effect("recognizes merged pull requests with GitHub closing keywords", () =>
       history.map(({ hasMergedFix }) => hasMergedFix),
       [true, true, true],
     );
-  }),
+  }).pipe(Effect.provideService(RequestCaller, "run-critical")),
 );
 
 it.effect("repairs labels before confirming a created performance issue", () =>
@@ -264,7 +265,7 @@ it.effect("repairs labels before confirming a created performance issue", () =>
     );
 
     assert.deepStrictEqual(yield* Ref.get(labels), ["needs-triage", "origin:selfperf"]);
-  }),
+  }).pipe(Effect.provideService(RequestCaller, "run-critical")),
 );
 
 it.effect("confirms the accepted occurrence after it closes", () =>
@@ -286,7 +287,7 @@ it.effect("confirms the accepted occurrence after it closes", () =>
     );
 
     assert.deepStrictEqual(yield* Ref.get(labeledNumbers), [2_000, 2_000]);
-  }),
+  }).pipe(Effect.provideService(RequestCaller, "run-critical")),
 );
 
 const flakyCreateClient = Layer.effect(

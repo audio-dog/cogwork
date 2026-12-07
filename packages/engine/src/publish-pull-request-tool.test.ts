@@ -8,6 +8,7 @@ import * as Ref from "effect/Ref";
 import * as Scope from "effect/Scope";
 
 import { GitError } from "./git";
+import { IssueTrackerError } from "./issue-tracker";
 import {
   ahead,
   callPublish,
@@ -31,6 +32,14 @@ import { memoryLayer as workflowArtifactStoreLayer, WorkflowArtifactStore } from
 
 const rejectedPush = new GitError({ command: "git push", message: "push rejected", retryable: false });
 const closedBelow: PullRequestState = { state: "closed", headBranch: belowBranch, baseBranch: "main" };
+
+const budgetStopped = new IssueTrackerError({
+  reason: "rate-limited",
+  message:
+    "rate-limited: the request budget of github/owner stops run-critical requests until 1970-01-01T00:10:00.000Z",
+  retryAfterMillis: 600_000,
+  writeMayHaveCommitted: false,
+});
 
 describe("publish-pull-request engine tool", () => {
   it.effect("pushes the Run's branch and opens one pull request against the Workspace base branch", () =>
@@ -154,6 +163,12 @@ describe("publish-pull-request engine tool", () => {
             step: "find",
             reason: `the open pull request #1490 has head my-feature, not this Run's branch ${runBranch}`,
           },
+          pushed: [],
+        },
+        {
+          scenario: { findFailure: budgetStopped },
+          input: content,
+          expected: { step: "find", reason: budgetStopped.message },
           pushed: [],
         },
         {

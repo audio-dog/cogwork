@@ -13,6 +13,7 @@ import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Stream from "effect/Stream";
 
 import {
   emptyTriggerRead,
@@ -44,6 +45,7 @@ import {
   workspaceOptionReader,
   workspaceSubscriptions,
 } from "./provider-trigger-source";
+import { RequestCaller } from "./request-budget";
 import type { OpenPullRequest, SourceControlProviderService } from "./source-control";
 import type { StackSelection } from "./stack-selection";
 import {
@@ -218,7 +220,7 @@ export const trackerTriggerSourceOf = (
     selected: ReadonlyArray<TriggerSubscription>,
     item: ListedTrackerItem,
     kept: ItemReads | undefined,
-    pullRequests: Effect.Effect<ReadonlyArray<OpenPullRequest>, IssueTrackerError>,
+    pullRequests: Effect.Effect<ReadonlyArray<OpenPullRequest>, IssueTrackerError, RequestCaller>,
     now: number,
   ) {
     const labelMatch = (subscription: TriggerSubscription) => {
@@ -439,15 +441,18 @@ export const trackerTriggerSourceOf = (
       { system, readers: { label: workspaceOptionReader(system, registry, issueTracker.listLabels) } },
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
-      pollingStream.observe({
-        workspaces: Effect.map(registry, ({ workspaces }) =>
-          workspaces.filter(({ config }) => config.issueTracker.type === system),
-        ),
-        read: (workspace, cursor) => readWorkspace(cursor ?? emptyPollState, subscriptions, workspace),
-        readReport: (item) => readItemReport(subscriptions, item),
-        reportHealth,
-      }),
-    readItem,
+      pollingStream
+        .observe({
+          workspaces: Effect.map(registry, ({ workspaces }) =>
+            workspaces.filter(({ config }) => config.issueTracker.type === system),
+          ),
+          read: (workspace, cursor) => readWorkspace(cursor ?? emptyPollState, subscriptions, workspace),
+          readReport: (item) => readItemReport(subscriptions, item),
+          reportHealth,
+        })
+        .pipe(Stream.provideService(RequestCaller, "trigger-poll")),
+    readItem: (event: TriggerEvent, subscription: TriggerSubscription) =>
+      readItem(event, subscription).pipe(Effect.provideService(RequestCaller, "live-recheck")),
     startOver: pollingStream.startOver,
     readNow: pollingStream.readNow,
   };

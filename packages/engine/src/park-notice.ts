@@ -9,6 +9,7 @@ import type { CoordinationService } from "./coordination";
 import { IssueTracker, parkNoticeKeyPrefix } from "./issue-tracker";
 import { findWorkspace } from "./registry-lookup";
 import { WorkspaceRegistry } from "./registry-service";
+import { RequestCaller } from "./request-budget";
 import { parkCommandsByReason, parkSummary } from "./workflow-attention";
 
 const commandPhrases = {
@@ -77,6 +78,7 @@ export const withParkNotices = Effect.fn("ParkNotice.withParkNotices")(function*
         ),
       ),
     (effect, ref) => effect.pipe(Effect.annotateLogs({ item: keyOf(ref) })),
+    Effect.provideService(RequestCaller, "run-critical"),
   );
 
   return {

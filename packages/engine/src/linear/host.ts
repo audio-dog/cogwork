@@ -21,6 +21,7 @@ import {
   type TrackerTriggerRead,
 } from "../issue-tracker";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
+import type { RequestCaller } from "../request-budget";
 import { credentialAccountFor } from "./account";
 import type { LinearClientService } from "./client";
 import type { RawIssue } from "./client-issue-mapping";
@@ -142,7 +143,7 @@ const listedItem = (issue: RawIssue) =>
     lastTouchedAtMillis: issue.updatedAtMillis,
   }));
 
-type ReadTeam<A> = (target: LinearTarget) => Effect.Effect<A, IssueTrackerError>;
+type ReadTeam<A> = (target: LinearTarget) => Effect.Effect<A, IssueTrackerError, RequestCaller>;
 
 const listItems = Effect.fn("linear.listItems")(function* (
   workspace: WorkspaceIssueTrackerBinding,

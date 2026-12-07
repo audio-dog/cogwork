@@ -17,6 +17,7 @@ import * as Stream from "effect/Stream";
 import { IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { emptyRegistry } from "./projector";
+import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { RunRecorder } from "./run-recorder";
 import { emptyService as emptySourceControl, type SourceControlProviderService } from "./source-control";
@@ -390,7 +391,11 @@ describe("WorkflowRun", () => {
         endedAtMillis: 2,
       });
       assert.isEmpty(yield* refusedRunUpdates());
-    }).pipe(Effect.provide(probedRequirements), Effect.scoped),
+    }).pipe(
+      Effect.provide(probedRequirements),
+      Effect.provideService(RequestCaller, "run-critical"),
+      Effect.scoped,
+    ),
   );
 
   it.effect("rejects an approval plan as Stop and records the person's note", () =>

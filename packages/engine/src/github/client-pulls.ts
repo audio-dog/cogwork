@@ -5,6 +5,7 @@ import * as Schema from "effect/Schema";
 
 import type { CheckRun } from "../ci";
 import type { IssueTrackerError } from "../issue-tracker";
+import type { RequestCaller } from "../request-budget";
 import type { OpenPullRequestInput } from "../source-control";
 import type {
   CreateReviewInput,
@@ -106,7 +107,7 @@ export const make = (transport: GitHubTransport) => {
     repo: GitHubRepoRef,
     path: string,
     visited?: ReadonlySet<string>,
-  ) => Effect.Effect<ReadonlyArray<typeof PullSchema.Type>, IssueTrackerError> = Effect.fn(
+  ) => Effect.Effect<ReadonlyArray<typeof PullSchema.Type>, IssueTrackerError, RequestCaller> = Effect.fn(
     "github.collectPullPages",
   )(function* (repo, path, visited = new Set()) {
     if (visited.has(path)) {
@@ -133,7 +134,9 @@ export const make = (transport: GitHubTransport) => {
   });
 
   const listReviews = Effect.fn("github.listReviews")(function* (repo: GitHubRepoRef, pullNumber: number) {
-    const collect: (page?: number) => Effect.Effect<ReadonlyArray<RawReview>, IssueTrackerError> = Effect.fn(
+    const collect: (
+      page?: number,
+    ) => Effect.Effect<ReadonlyArray<RawReview>, IssueTrackerError, RequestCaller> = Effect.fn(
       "github.collectReviewPages",
     )(function* (page = 1) {
       const json = yield* fetchJson(
@@ -166,20 +169,20 @@ export const make = (transport: GitHubTransport) => {
     repo: GitHubRepoRef,
     pullNumber: number,
   ) {
-    const collect: (page?: number) => Effect.Effect<ReadonlyArray<RawReviewComment>, IssueTrackerError> =
-      Effect.fn("github.collectReviewCommentPages")(function* (page = 1) {
-        const json = yield* fetchJson(
-          repo,
-          repoPath(
-            repo,
-            `/pulls/${pullNumber}/comments?per_page=100&sort=created&direction=desc&page=${page}`,
-          ),
-        );
-        const comments = yield* Effect.mapError(decodeReviewComments(json), toUnavailable);
-        const current = comments.flatMap(toRawReviewComment);
-        if (comments.length < 100) return current;
-        return [...current, ...(yield* collect(page + 1))];
-      });
+    const collect: (
+      page?: number,
+    ) => Effect.Effect<ReadonlyArray<RawReviewComment>, IssueTrackerError, RequestCaller> = Effect.fn(
+      "github.collectReviewCommentPages",
+    )(function* (page = 1) {
+      const json = yield* fetchJson(
+        repo,
+        repoPath(repo, `/pulls/${pullNumber}/comments?per_page=100&sort=created&direction=desc&page=${page}`),
+      );
+      const comments = yield* Effect.mapError(decodeReviewComments(json), toUnavailable);
+      const current = comments.flatMap(toRawReviewComment);
+      if (comments.length < 100) return current;
+      return [...current, ...(yield* collect(page + 1))];
+    });
     return yield* withPaginationDeadline(collect());
   });
 
@@ -223,21 +226,23 @@ export const make = (transport: GitHubTransport) => {
   const collectClosingReferencePages: (
     repo: GitHubRepoRef,
     cursor?: string | null,
-  ) => Effect.Effect<ReadonlyMap<number, ReadonlyArray<number>>, IssueTrackerError> = Effect.fn(
-    "github.collectClosingReferencePages",
-  )(function* (repo: GitHubRepoRef, cursor: string | null = null) {
-    const data = yield* graphql(repo, closingReferencesQuery, {
-      owner: repo.owner,
-      name: repo.name,
-      cursor,
+  ) => Effect.Effect<ReadonlyMap<number, ReadonlyArray<number>>, IssueTrackerError, RequestCaller> =
+    Effect.fn("github.collectClosingReferencePages")(function* (
+      repo: GitHubRepoRef,
+      cursor: string | null = null,
+    ) {
+      const data = yield* graphql(repo, closingReferencesQuery, {
+        owner: repo.owner,
+        name: repo.name,
+        cursor,
+      });
+      const payload = yield* Effect.mapError(decodeClosingReferences(data), toUnavailable);
+      const nextCursor = closingReferencesCursor(payload);
+      const current = closingReferencesFor(repo, payload);
+      if (nextCursor === null) return current;
+      const remaining = yield* collectClosingReferencePages(repo, nextCursor);
+      return new Map([...current, ...remaining]);
     });
-    const payload = yield* Effect.mapError(decodeClosingReferences(data), toUnavailable);
-    const nextCursor = closingReferencesCursor(payload);
-    const current = closingReferencesFor(repo, payload);
-    if (nextCursor === null) return current;
-    const remaining = yield* collectClosingReferencePages(repo, nextCursor);
-    return new Map([...current, ...remaining]);
-  });
 
   const pullClosingReferences = Effect.fn("github.pullClosingReferences")(function* (repo: GitHubRepoRef) {
     return yield* withPaginationDeadline(collectClosingReferencePages(repo));
@@ -247,7 +252,7 @@ export const make = (transport: GitHubTransport) => {
     repo: GitHubRepoRef,
     issueNumber: number,
     cursor?: string | null,
-  ) => Effect.Effect<ReadonlyArray<RawIssuePullReference>, IssueTrackerError> = Effect.fn(
+  ) => Effect.Effect<ReadonlyArray<RawIssuePullReference>, IssueTrackerError, RequestCaller> = Effect.fn(
     "github.collectIssuePullReferencePages",
   )(function* (repo, issueNumber, cursor = null) {
     const data = yield* graphql(repo, issuePullReferencesQuery, {
@@ -441,7 +446,9 @@ export const make = (transport: GitHubTransport) => {
     listReviewComments,
     listReviews,
     listCheckRuns: (repo: GitHubRepoRef, sha: string) => {
-      const collect: (page?: number) => Effect.Effect<ReadonlyArray<CheckRun>, IssueTrackerError> = Effect.fn(
+      const collect: (
+        page?: number,
+      ) => Effect.Effect<ReadonlyArray<CheckRun>, IssueTrackerError, RequestCaller> = Effect.fn(
         "github.collectCheckRunPages",
       )(function* (page = 1) {
         const json = yield* fetchJson(

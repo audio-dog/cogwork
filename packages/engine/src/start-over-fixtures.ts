@@ -26,6 +26,7 @@ import * as RunControl from "./run-control";
 import { RunLedger } from "./run-ledger";
 import { layerMemory as runLedgerLayer, record } from "./run-ledger-fixtures";
 import { emptyService, SourceControlProvider } from "./source-control";
+import { runCriticalCaller } from "./testing/request-caller";
 import { temporaryControlStoreLayer } from "./testing/temporary-control-store";
 import { TriggerObservation } from "./trigger-observation";
 import { controlStoreTriggerObservationStoreLayer } from "./trigger-observation-store";
@@ -179,6 +180,7 @@ export const layerWith = (
     ),
     recordedManagerLayer(git),
     artifactStoreLayer,
+    runCriticalCaller,
     sourceControlLayer(closeFailure),
     issueTrackerLayer(parkNoticeFailure),
     DaemonEventBus.layer,

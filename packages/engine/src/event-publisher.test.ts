@@ -21,6 +21,7 @@ import { DaemonEventPublisher, layer as eventPublisherLayer } from "./event-publ
 import { IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import { RequestCaller } from "./request-budget";
 import { Scheduler } from "./scheduler";
 import { emptyService, SourceControlProvider } from "./source-control";
 import { TriggerObservation } from "./trigger-observation";
@@ -106,7 +107,11 @@ const publishTwice = (reads: ReadonlyArray<ReadyToMergeRead>) =>
     yield* publisher.publishWorkspaces();
     yield* publisher.publishWorkspaces();
     return yield* PubSub.takeAll(subscription);
-  }).pipe(Effect.provide(publisherWithReads(Ref.makeUnsafe(reads))), Effect.scoped);
+  }).pipe(
+    Effect.provide(publisherWithReads(Ref.makeUnsafe(reads))),
+    Effect.provideService(RequestCaller, "run-critical"),
+    Effect.scoped,
+  );
 
 const itemTags = (events: ReadonlyArray<DaemonEvent>) =>
   events.flatMap(({ _tag }) => (_tag === "ItemChanged" || _tag === "ItemRemoved" ? [_tag] : []));

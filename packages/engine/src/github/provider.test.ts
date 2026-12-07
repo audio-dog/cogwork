@@ -18,6 +18,7 @@ import * as Result from "effect/Result";
 import type { RegisteredWorkspace } from "../projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "../registry-service";
 import { SourceControlProvider } from "../source-control";
+import { runCriticalCaller } from "../testing/request-caller";
 import { GitHubClient, type RawIssueComment, type RawPull } from "./client";
 import { wireCodec } from "./markers";
 import { layer } from "./provider";
@@ -147,6 +148,7 @@ const providerLayer = layer.pipe(
     Layer.mergeAll(
       clientLayer,
       Layer.succeed(WorkspaceRegistry, readOnlyRegistry({ workspaces: [workspace], failures: [] })),
+      runCriticalCaller,
     ),
   ),
   Layer.provideMerge(GitHubWriteProbe.layer),

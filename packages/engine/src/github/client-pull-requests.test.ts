@@ -8,6 +8,8 @@ import * as Layer from "effect/Layer";
 import type * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
 
+import * as RequestBudget from "../request-budget";
+import { runCriticalCaller } from "../testing/request-caller";
 import { layer as clientLayer, GitHubClient } from "./client";
 import {
   configLayer,
@@ -51,7 +53,14 @@ const withHttpClient =
   <A, E, R>(effect: Effect.Effect<A, E, R>) =>
     Effect.provide(
       effect,
-      Layer.merge(clientLayer.pipe(Layer.provide(Layer.succeed(HttpClient.HttpClient, client))), configLayer),
+      Layer.mergeAll(
+        clientLayer.pipe(
+          Layer.provide(Layer.succeed(HttpClient.HttpClient, client)),
+          Layer.provide(RequestBudget.layer),
+        ),
+        configLayer,
+        runCriticalCaller,
+      ),
     );
 
 const delayedJsonClient = (bodyOf: (request: HttpClientRequest.HttpClientRequest) => Schema.Json) => {

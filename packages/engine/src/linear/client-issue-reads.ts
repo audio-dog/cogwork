@@ -4,6 +4,7 @@ import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 
 import type { IssueTrackerError } from "../issue-tracker";
+import type { RequestCaller } from "../request-budget";
 import { toUnavailable, unavailable, withPaginationDeadline } from "./client-errors";
 import {
   blockerIdentifiers,
@@ -106,10 +107,12 @@ export const make = ({ rawData }: LinearTransport) => {
       "relation",
       Stream.fromIterable(Option.toArray(initialCursor)).pipe(
         Stream.flatMap((cursor) =>
-          Stream.paginate<RelationPaginationState, typeof RelationNode.Type, IssueTrackerError>(
-            cursor,
-            (current) => continueRelations(ref, issue, current),
-          ),
+          Stream.paginate<
+            RelationPaginationState,
+            typeof RelationNode.Type,
+            IssueTrackerError,
+            RequestCaller
+          >(cursor, (current) => continueRelations(ref, issue, current)),
         ),
         Stream.runCollect,
       ),
@@ -235,20 +238,23 @@ export const make = ({ rawData }: LinearTransport) => {
         }
       : {};
     const loadPage = (after: string | null) => loadTeam(ref, query, { ...scopeVariables, filter, after });
-    const issues = yield* Stream.paginate<string | null, typeof IssueNode.Type, IssueTrackerError>(
-      null,
-      (after) =>
-        Effect.gen(function* () {
-          const team: typeof IssuesTeamNode.Type = yield* loadPage(after);
-          const page = team.issues.pageInfo;
-          const next: Option.Option<string> = page.hasNextPage
-            ? Option.fromNullOr(page.endCursor)
-            : Option.none();
-          return [team.issues.nodes, next] satisfies readonly [
-            ReadonlyArray<typeof IssueNode.Type>,
-            Option.Option<string>,
-          ];
-        }),
+    const issues = yield* Stream.paginate<
+      string | null,
+      typeof IssueNode.Type,
+      IssueTrackerError,
+      RequestCaller
+    >(null, (after) =>
+      Effect.gen(function* () {
+        const team: typeof IssuesTeamNode.Type = yield* loadPage(after);
+        const page = team.issues.pageInfo;
+        const next: Option.Option<string> = page.hasNextPage
+          ? Option.fromNullOr(page.endCursor)
+          : Option.none();
+        return [team.issues.nodes, next] satisfies readonly [
+          ReadonlyArray<typeof IssueNode.Type>,
+          Option.Option<string>,
+        ];
+      }),
     ).pipe(Stream.runCollect);
     return yield* Effect.forEach(
       issues,
@@ -263,21 +269,23 @@ export const make = ({ rawData }: LinearTransport) => {
     issueId: string,
     label: string,
   ) {
-    const collect: (after?: string | null) => Effect.Effect<ReadonlyArray<number>, IssueTrackerError> =
-      Effect.fn("linear.collectLabelHistory")(function* (after = null) {
-        const data = yield* rawData(ref, issueHistoryQuery, { id: issueId, after });
-        const payload = yield* Effect.mapError(decodeHistory(data), toUnavailable);
-        const history = payload.issue?.history;
-        if (!history) return [];
-        const current = history.nodes.flatMap((entry) =>
-          entry.addedLabels?.some(({ name }) => name === label) ? [millisFromIso(entry.createdAt)] : [],
-        );
-        if (!history.pageInfo.hasNextPage) return current;
-        const cursor = history.pageInfo.endCursor;
-        if (cursor === null)
-          return yield* unavailable(`Linear label history page missing cursor: ${issueId}`);
-        return [...current, ...(yield* collect(cursor))];
-      });
+    const collect: (
+      after?: string | null,
+    ) => Effect.Effect<ReadonlyArray<number>, IssueTrackerError, RequestCaller> = Effect.fn(
+      "linear.collectLabelHistory",
+    )(function* (after = null) {
+      const data = yield* rawData(ref, issueHistoryQuery, { id: issueId, after });
+      const payload = yield* Effect.mapError(decodeHistory(data), toUnavailable);
+      const history = payload.issue?.history;
+      if (!history) return [];
+      const current = history.nodes.flatMap((entry) =>
+        entry.addedLabels?.some(({ name }) => name === label) ? [millisFromIso(entry.createdAt)] : [],
+      );
+      if (!history.pageInfo.hasNextPage) return current;
+      const cursor = history.pageInfo.endCursor;
+      if (cursor === null) return yield* unavailable(`Linear label history page missing cursor: ${issueId}`);
+      return [...current, ...(yield* collect(cursor))];
+    });
     const applied = yield* withPaginationDeadline("label history", collect());
     return applied.at(-1) ?? null;
   });

@@ -210,6 +210,19 @@ const pollItems = <Cursor, R, RI>(
     ),
   );
 
+const pollAfterRetry = <Cursor, R, RI>(
+  { nextPollAt }: PollCadence<Cursor, R, RI>,
+  { retryAfterMillis }: IssueTrackerError,
+) =>
+  retryAfterMillis === undefined
+    ? Effect.void
+    : Effect.flatMap(Clock.currentTimeMillis, (now) =>
+        Ref.set(
+          nextPollAt,
+          Option.some(now + Math.max(retryAfterMillis, Duration.toMillis(providerPollInterval))),
+        ),
+      );
+
 const pollWhenDue = <Cursor, R, RI>(cadence: PollCadence<Cursor, R, RI>) =>
   Effect.gen(function* () {
     const { nextPollAt, requested } = cadence;
@@ -377,7 +390,11 @@ export const providerPollingStream = <Cursor>(source: TriggerSourceId) => {
           };
           return yield* pollWhenDue(cadence).pipe(
             Effect.matchEffect({
-              onFailure: (error) => cadence.report(workspaceReadFailure(workspace, error)),
+              onFailure: (error) =>
+                Effect.andThen(
+                  pollAfterRetry(cadence, error),
+                  cadence.report(workspaceReadFailure(workspace, error)),
+                ),
               onSuccess: admitReports(cadence.state),
             }),
             Effect.forever,

@@ -15,6 +15,7 @@ import {
 } from "../credential-store";
 import { connectionId } from "../credential-store-fixtures";
 import type { IssueTrackerError } from "../issue-tracker";
+import type { RequestCaller } from "../request-budget";
 import { GitHubClient, type GitHubClientService } from "./client";
 import {
   fetchLayer,
@@ -46,7 +47,7 @@ const rejectedWrite = (status: number, reason: "auth" | "unavailable") => {
 
 const transientWrite = (
   firstStatus: number,
-  write: (client: GitHubClientService) => Effect.Effect<void, IssueTrackerError>,
+  write: (client: GitHubClientService) => Effect.Effect<void, IssueTrackerError, RequestCaller>,
 ) => {
   const status = vi.fn<() => number>().mockReturnValueOnce(firstStatus).mockReturnValue(201);
   const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse({}, status())));

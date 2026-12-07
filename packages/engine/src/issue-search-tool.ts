@@ -5,6 +5,7 @@ import * as Schema from "effect/Schema";
 
 import type { IssueTrackerService, TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
+import { RequestCaller } from "./request-budget";
 
 export const IssueSearchInput = Schema.Struct({
   query: TrimmedNonEmptyString.check(Schema.isMaxLength(200)),
@@ -55,5 +56,7 @@ export const make = (tracker: IssueTrackerService, workspaces: ReadonlyArray<Reg
     name: "issue-search",
     description: "Search issues in the Workflow's selected Workspaces. This tool is read-only.",
     inputSchema,
-  }).server((input) => Effect.runPromise(search(input)));
+  }).server((input) =>
+    Effect.runPromise(search(input).pipe(Effect.provideService(RequestCaller, "run-critical"))),
+  );
 };

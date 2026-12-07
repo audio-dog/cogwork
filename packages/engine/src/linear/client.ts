@@ -7,6 +7,7 @@ import * as Stream from "effect/Stream";
 
 import { CredentialStore, type CredentialStoreService } from "../credential-store";
 import { IssueTrackerError } from "../issue-tracker";
+import type { RequestCaller } from "../request-budget";
 import {
   classifyCreateFailure,
   markWriteMayHaveCommitted,
@@ -136,32 +137,38 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
   });
 
   const listActiveUsers = Effect.fn("linear.listActiveUsers")(function* (ref: LinearTeamRef) {
-    const collect: (after?: string | null) => Effect.Effect<ReadonlyArray<LinearUser>, IssueTrackerError> =
-      Effect.fn("linear.collectActiveUserPages")(function* (after = null) {
-        const data = yield* rawData(ref, activeUsersQuery, { after });
-        const { users } = yield* Effect.mapError(decodeActiveUsers(data), toUnavailable);
-        if (!users.pageInfo.hasNextPage) return users.nodes;
-        const cursor = users.pageInfo.endCursor;
-        if (cursor === null) return yield* unavailable("Linear user page missing cursor");
-        return [...users.nodes, ...(yield* collect(cursor))];
-      });
+    const collect: (
+      after?: string | null,
+    ) => Effect.Effect<ReadonlyArray<LinearUser>, IssueTrackerError, RequestCaller> = Effect.fn(
+      "linear.collectActiveUserPages",
+    )(function* (after = null) {
+      const data = yield* rawData(ref, activeUsersQuery, { after });
+      const { users } = yield* Effect.mapError(decodeActiveUsers(data), toUnavailable);
+      if (!users.pageInfo.hasNextPage) return users.nodes;
+      const cursor = users.pageInfo.endCursor;
+      if (cursor === null) return yield* unavailable("Linear user page missing cursor");
+      return [...users.nodes, ...(yield* collect(cursor))];
+    });
     return yield* withPaginationDeadline("user", collect());
   });
 
   const listTeams = Effect.fn("linear.listTeams")(function* (ref: LinearAccountRef) {
-    const collect: (after?: string | null) => Effect.Effect<ReadonlyArray<RawTeam>, IssueTrackerError> =
-      Effect.fn("linear.collectTeamPages")(function* (after = null) {
-        const page = yield* call(ref, (sdk) =>
-          sdk.teams({ first: 250, after }).then((teams) => ({
-            nodes: teams.nodes.map(({ key, name }) => ({ key, name })),
-            hasNextPage: teams.pageInfo.hasNextPage,
-            endCursor: teams.pageInfo.endCursor ?? null,
-          })),
-        );
-        if (!page.hasNextPage) return page.nodes;
-        if (page.endCursor === null) return yield* unavailable("Linear team page missing cursor");
-        return [...page.nodes, ...(yield* collect(page.endCursor))];
-      });
+    const collect: (
+      after?: string | null,
+    ) => Effect.Effect<ReadonlyArray<RawTeam>, IssueTrackerError, RequestCaller> = Effect.fn(
+      "linear.collectTeamPages",
+    )(function* (after = null) {
+      const page = yield* call(ref, (sdk) =>
+        sdk.teams({ first: 250, after }).then((teams) => ({
+          nodes: teams.nodes.map(({ key, name }) => ({ key, name })),
+          hasNextPage: teams.pageInfo.hasNextPage,
+          endCursor: teams.pageInfo.endCursor ?? null,
+        })),
+      );
+      if (!page.hasNextPage) return page.nodes;
+      if (page.endCursor === null) return yield* unavailable("Linear team page missing cursor");
+      return [...page.nodes, ...(yield* collect(page.endCursor))];
+    });
     return yield* withPaginationDeadline("team", collect());
   });
 
@@ -280,7 +287,7 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
     });
     return withPaginationDeadline(
       "comment",
-      Stream.paginate<CommentPaginationState, CommentPage, IssueTrackerError>(
+      Stream.paginate<CommentPaginationState, CommentPage, IssueTrackerError, RequestCaller>(
         { after: null, seen: new Set(), commentCount: 0, proseBytes: 0 },
         loadPage,
       ).pipe(

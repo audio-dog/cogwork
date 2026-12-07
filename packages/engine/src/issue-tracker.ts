@@ -14,6 +14,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import type { WorkspaceIssueTrackerBinding } from "./projector";
+import type { RequestCaller } from "./request-budget";
 
 export { IssueTrackerError };
 
@@ -112,31 +113,31 @@ export interface IssueTrackerActionService {
   readonly createIssue: (
     workspace: WorkspaceIssueTrackerBinding,
     input: CreateIssueInput,
-  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError>;
+  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError, RequestCaller>;
   readonly commentIssue: (
     workspace: WorkspaceIssueTrackerBinding,
     itemId: WorkItemId,
     body: string,
     writeKey: string,
-  ) => Effect.Effect<void, IssueTrackerError>;
+  ) => Effect.Effect<void, IssueTrackerError, RequestCaller>;
   readonly addLabels: (
     workspace: WorkspaceIssueTrackerBinding,
     itemId: WorkItemId,
     labels: ReadonlyArray<string>,
-  ) => Effect.Effect<void, IssueTrackerError>;
+  ) => Effect.Effect<void, IssueTrackerError, RequestCaller>;
   readonly removeLabel: (
     workspace: WorkspaceIssueTrackerBinding,
     itemId: WorkItemId,
     label: string,
-  ) => Effect.Effect<void, IssueTrackerError>;
+  ) => Effect.Effect<void, IssueTrackerError, RequestCaller>;
   readonly closeIssue: (
     workspace: WorkspaceIssueTrackerBinding,
     itemId: WorkItemId,
-  ) => Effect.Effect<void, IssueTrackerError>;
+  ) => Effect.Effect<void, IssueTrackerError, RequestCaller>;
   readonly deleteParkNotices: (
     workspace: WorkspaceIssueTrackerBinding,
     itemId: WorkItemId,
-  ) => Effect.Effect<void, IssueTrackerError>;
+  ) => Effect.Effect<void, IssueTrackerError, RequestCaller>;
 }
 
 export const parkNoticeKeyPrefix = "park:";
@@ -147,8 +148,8 @@ export const isParkNoticeMarker = ({ name, pairs }: { readonly name: string; rea
 /** Label and close writes carry no marker, so a repeated step reads the state instead. */
 export const convergeTrackerState = Effect.fn("IssueTracker.convergeState")(function* (
   change: string,
-  applied: Effect.Effect<boolean, IssueTrackerError>,
-  write: Effect.Effect<unknown, IssueTrackerError>,
+  applied: Effect.Effect<boolean, IssueTrackerError, RequestCaller>,
+  write: Effect.Effect<unknown, IssueTrackerError, RequestCaller>,
 ) {
   if (yield* applied) return;
   yield* write;
@@ -159,7 +160,7 @@ export const convergeTrackerState = Effect.fn("IssueTracker.convergeState")(func
   });
 });
 
-const unavailableAction = () =>
+const unavailableAction = (): Effect.Effect<never, IssueTrackerError, RequestCaller> =>
   Effect.fail(
     new IssueTrackerError({
       reason: "unavailable",
@@ -188,7 +189,9 @@ const hasRemoteSource = (workspace: WorkspaceIssueTrackerBinding) => {
 };
 
 const emptyRead = <A>(value: A) =>
-  Effect.fn("IssueTracker.emptyRead")(function* (workspace: WorkspaceIssueTrackerBinding) {
+  Effect.fn("IssueTracker.emptyRead")(function* (
+    workspace: WorkspaceIssueTrackerBinding,
+  ): Effect.fn.Return<A, IssueTrackerError, RequestCaller> {
     if (hasRemoteSource(workspace)) return yield* noAdapter(workspace);
     return value;
   });

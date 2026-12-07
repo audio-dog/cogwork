@@ -22,6 +22,7 @@ import { LinearClient } from "./linear/client";
 import { emptyRegistry, type RegisteredWorkspace, type RegistryState } from "./projector";
 import { WorkspaceManagement } from "./registry-management";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import { runCriticalCaller } from "./testing/request-caller";
 
 const workspaceOf = (name: string, issueTracker: IssueTrackerConfig): RegisteredWorkspace => ({
   source: "test",
@@ -45,6 +46,7 @@ const linear = workspaceOf("app", {
 const teamless = workspaceOf("ops", { type: IssueTrackerType.make("linear"), connectionId: "unbound" });
 
 const trackers = Layer.mergeAll(
+  runCriticalCaller,
   Layer.succeed(
     WorkspaceRegistry,
     readOnlyRegistry({ workspaces: [github, linear, teamless], failures: [] }),

@@ -13,6 +13,7 @@ import { IssueTracker, type TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { providerPollInterval, providerSubject } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";
+import { RequestCaller } from "./request-budget";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { AssigneeGate, layer as assigneeGateLayer } from "./trigger-observation-assignees";
 import { TriggerObservationStore } from "./trigger-observation-store";
@@ -137,7 +138,9 @@ export const make = Effect.gen(function* () {
           workspace: workspace.config.id,
           subject: providerSubject(item.title, item.url),
           lastTouchedAtMillis,
-          loadWorkContext: tracker.readProse(workspace, item.id).pipe(Effect.mapError(sweepFailure)),
+          loadWorkContext: tracker
+            .readProse(workspace, item.id)
+            .pipe(Effect.mapError(sweepFailure), Effect.provideService(RequestCaller, "maintenance")),
           assignees: item.assignees,
         },
       ];
@@ -235,11 +238,15 @@ export const make = Effect.gen(function* () {
     return yield* assigneeGate.canPassAssigneeGate(item).pipe(
       Effect.tapError(() => leaveAssigneeGateUnanswered(item.workspace)),
       Effect.orElseSucceed(() => true),
+      Effect.provideService(RequestCaller, "trigger-poll"),
     );
   });
   const sweepReadPort: TriggerReadPort = {
     sweep: (subscription, tickInstant) =>
-      sweep(subscription, tickInstant).pipe(Effect.mapError(sweepFailure)),
+      sweep(subscription, tickInstant).pipe(
+        Effect.mapError(sweepFailure),
+        Effect.provideService(RequestCaller, "maintenance"),
+      ),
     canPassAssigneeGate,
   };
   return sweepReadPort;

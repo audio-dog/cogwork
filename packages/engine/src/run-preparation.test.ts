@@ -38,6 +38,7 @@ import {
 } from "./harness";
 import { PluginManager } from "./plugin";
 import type { RegisteredWorkspace } from "./projector";
+import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { HarnessPreflight } from "./run-plan-resolution";
 import { make as makeRunPreparation, type RunPreparationInput } from "./run-preparation";
@@ -297,7 +298,11 @@ describe("Run preparation", () => {
           handback: handbacks[0] ?? null,
         },
       );
-    }).pipe(Effect.provide(testLayer(handbacks)), Effect.scoped),
+    }).pipe(
+      Effect.provideService(RequestCaller, "run-critical"),
+      Effect.provide(testLayer(handbacks)),
+      Effect.scoped,
+    ),
   );
 
   const stackedOn = StackedOn.make({ pullRequest: 41, headBranch: BranchName.make("41-below"), stack: 7 });
@@ -313,7 +318,11 @@ describe("Run preparation", () => {
         ensured.map((options) => options?.startPoint),
         [stackedOn.headBranch],
       );
-    }).pipe(Effect.provide(testLayer([], { stackedOn })), Effect.scoped),
+    }).pipe(
+      Effect.provideService(RequestCaller, "run-critical"),
+      Effect.provide(testLayer([], { stackedOn })),
+      Effect.scoped,
+    ),
   );
 
   const githubNeed = NeedIdentity.make("connection:github");

@@ -26,6 +26,7 @@ import {
 import { noStackedOn, pullClientLayer } from "./github/trigger-source-fixtures";
 import { IssueTrackerError, type TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
+import { RequestCaller } from "./request-budget";
 import { emptyService } from "./source-control";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";
 import { item, label, newCommentKey, tracker } from "./tracker-trigger-source-fixtures";
@@ -249,7 +250,9 @@ describe("TriggerObservation", () => {
       Effect.gen(function* () {
         const tracker = issueReadsOf(yield* GitHubClient);
         const { observation, assigneeReads, observed } = yield* observeReviewComments((itemId) =>
-          tracker.assignees(repositoryWorkspace, itemId),
+          tracker
+            .assignees(repositoryWorkspace, itemId)
+            .pipe(Effect.provideService(RequestCaller, "run-critical")),
         );
         yield* Effect.promise(() => fetch.mock.results[0]?.value);
         yield* Effect.yieldNow;

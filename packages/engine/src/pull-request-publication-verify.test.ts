@@ -17,6 +17,7 @@ import {
   stackedOnBelow,
   workspace,
 } from "./pull-request-publication-fixtures";
+import { RequestCaller } from "./request-budget";
 import type { StackedOnRecord } from "./source-control";
 import {
   emptyService as emptySourceControl,
@@ -94,7 +95,7 @@ describe("PullRequestPublication.verify", () => {
           outcomes,
           cases.map(({ expected }) => expected),
         );
-      }),
+      }).pipe(Effect.provideService(RequestCaller, "run-critical")),
   );
 });
 
@@ -150,6 +151,6 @@ describe("PullRequestPublication.verifyPullRequest", () => {
           outcomes,
           cases.map(({ expected }) => expected),
         );
-      }),
+      }).pipe(Effect.provideService(RequestCaller, "run-critical")),
   );
 });

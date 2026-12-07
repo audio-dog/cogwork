@@ -11,6 +11,7 @@ import { IssueTracker } from "./issue-tracker";
 import { routedLayer } from "./issue-tracker-router";
 import { LinearClient } from "./linear/client";
 import type { RegisteredWorkspace } from "./projector";
+import { runCriticalCaller } from "./testing/request-caller";
 
 const id = (value: string) => WorkItemId.make(value);
 
@@ -130,7 +131,10 @@ const linearClient = Layer.mock(LinearClient, {
   listLabels: () => Effect.succeed(["needs-triage"]),
 });
 
-const trackerLayer = routedLayer.pipe(Layer.provide([githubClient, linearClient]));
+const trackerLayer = routedLayer.pipe(
+  Layer.provide([githubClient, linearClient]),
+  Layer.merge(runCriticalCaller),
+);
 
 describe("routed issue tracker reads", () => {
   it.effect("observes open GitHub issues with the configured priority field", () =>
@@ -353,6 +357,7 @@ const parkNoticeLinearClient = Layer.unwrap(
 const parkNoticeTrackerLayer = routedLayer.pipe(
   Layer.provide([parkNoticeGitHubClient, parkNoticeLinearClient]),
   Layer.provideMerge(DeletedComments.layer),
+  Layer.merge(runCriticalCaller),
 );
 
 describe("routed park notice deletes", () => {

@@ -5,6 +5,7 @@ import * as Schema from "effect/Schema";
 
 import { IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
+import { RequestCaller } from "./request-budget";
 import type { PullRequestContext, SourceControlProviderService } from "./source-control";
 
 export const PullRequestToolInput = Schema.Struct({
@@ -37,6 +38,11 @@ export const make = (
       "Read a named pull request's description, diff, changed files, and comments in a selected Workspace. This tool is read-only.",
     inputSchema,
   }).server((input) =>
-    Effect.runPromise(Schema.decodeEffect(PullRequestToolInput)(input).pipe(Effect.flatMap(read))),
+    Effect.runPromise(
+      Schema.decodeEffect(PullRequestToolInput)(input).pipe(
+        Effect.flatMap(read),
+        Effect.provideService(RequestCaller, "run-critical"),
+      ),
+    ),
   );
 };

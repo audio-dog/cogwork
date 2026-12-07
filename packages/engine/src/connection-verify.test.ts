@@ -11,6 +11,7 @@ import * as Result from "effect/Result";
 import { ConnectionVerifier, layer } from "./connection-verify";
 import type { Credential } from "./credential-store";
 import { layer as githubClientLayer } from "./github/client";
+import * as RequestBudget from "./request-budget";
 
 const apiKey = (token: string): Credential => ({
   source: "stored-key",
@@ -34,6 +35,7 @@ const respondingWith = (
 ) =>
   layer.pipe(
     Layer.provide(githubClientLayer),
+    Layer.provide(RequestBudget.layer),
     Layer.provide(
       Layer.effect(
         HttpClient.HttpClient,

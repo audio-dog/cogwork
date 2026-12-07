@@ -1,8 +1,6 @@
 import { LinearError, LinearErrorType, RatelimitedLinearError } from "@linear/sdk";
 import * as Data from "effect/Data";
-import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
-import * as Option from "effect/Option";
 import * as Schedule from "effect/Schedule";
 
 import { IssueTrackerError } from "../issue-tracker";
@@ -86,9 +84,6 @@ export const fromSdkFailure = (cause: unknown, nowMillis: number) =>
 
 export const nonRetryableFailure = (error: IssueTrackerError) =>
   new LinearRequestFailure({ error, retryable: false });
-
-export const isoMillis = (millis: number) =>
-  Option.match(DateTime.make(millis), { onNone: () => String(millis), onSome: DateTime.formatIso });
 
 export const isTransient = (failure: LinearRequestFailure) => failure.retryable;
 export const transientBackoff = Schedule.exponential("500 millis", 2).pipe(Schedule.jittered);

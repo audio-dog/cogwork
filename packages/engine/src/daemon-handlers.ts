@@ -45,6 +45,7 @@ import { recordProcessHealth } from "./performance-metrics";
 import { PluginManager } from "./plugin";
 import { schedulerStatsOf, workspaceInfoOf } from "./read-model";
 import { WorkspaceRegistry } from "./registry-service";
+import { RequestBudget } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { Scheduler } from "./scheduler";
 import { previewStartOver, startOver } from "./start-over";
@@ -82,6 +83,7 @@ export const handlersLayer = DaemonRpcs.toLayer({
       eventBusDroppedEvents: yield* bus.droppedEvents,
       scheduler: schedulerStatsOf(registry, config, stats),
       sources: yield* triggerObservation.health,
+      requestBudgets: yield* (yield* RequestBudget).overview,
       workspaces: registry.workspaces.map((workspace) =>
         workspaceInfoOf(workspace, readyToMerge.get(workspace.config.id)),
       ),

@@ -10,6 +10,7 @@ import * as Semaphore from "effect/Semaphore";
 import { IssueTracker, type IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
+import type { RequestCaller } from "./request-budget";
 import type { TriggerEvent } from "./trigger-source";
 import { pullMatchesLinkKey } from "./worktree-link-key";
 
@@ -24,7 +25,7 @@ type LinkedItemOwnership = (
   workspace: RegisteredWorkspace,
   allowlist: ReadonlyArray<string>,
   itemId: WorkItemId,
-) => Effect.Effect<boolean, IssueTrackerError>;
+) => Effect.Effect<boolean, IssueTrackerError, RequestCaller>;
 
 const assigneeSnapshotTtl = 60_000;
 const ungated = () => Effect.succeed(true);

@@ -25,6 +25,7 @@ import { Coordination, fold } from "./coordination";
 import { IssueTracker, makeEmpty } from "./issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import type { RegisteredWorkspace } from "./projector";
+import { RequestCaller } from "./request-budget";
 import { SlackWrite } from "./slack-write";
 import { engineTestLayer } from "./testing/engine-test-layer";
 import { trackerTriggerEntries } from "./tracker-trigger-source";
@@ -243,7 +244,7 @@ describe("Issue Action entries", () => {
           targetOf("comment-issue", workspaceId, { issue: `other-repo:${existingIssue}` }),
         );
         assert.isTrue(Result.isFailure(otherWorkspace));
-      }),
+      }).pipe(Effect.provideService(RequestCaller, "run-critical")),
     );
 
     it.effect(`freezes the current ${system} issue and writes through the issue tracker port`, () =>

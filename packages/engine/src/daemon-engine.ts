@@ -45,6 +45,7 @@ import { layer as performanceRegressionSensorLayer } from "./performance-regress
 import { pluginManagerLayer } from "./plugin";
 import { layer as workspaceRegistryLayer } from "./registry";
 import { WorkspaceRegistry } from "./registry-service";
+import { layer as requestBudgetLayer } from "./request-budget";
 import { layer as runControlLayer } from "./run-control";
 import {
   type CoreRunLedger,
@@ -145,8 +146,8 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
   const workflowArtifacts = workflowArtifactStoreLayer.pipe(Layer.provide(controlStore));
   // One GitHub client, built once: the issue tracker and the establish-time credential check must
   // share it, or the second instance resolves its own credentials and drifts from the first.
-  const githubClient = GitHub.clientLayer.pipe(Layer.provide(credentials));
-  const linearClient = Linear.clientLayer.pipe(Layer.provide(credentials));
+  const githubClient = GitHub.clientLayer.pipe(Layer.provide(credentials), Layer.provide(requestBudgetLayer));
+  const linearClient = Linear.clientLayer.pipe(Layer.provide(credentials), Layer.provide(requestBudgetLayer));
   const issueTrackerAdapters = Layer.mergeAll(issueTrackerRoutedLayer, GitHub.providerLayer).pipe(
     Layer.provide(githubClient),
     Layer.provide(linearClient),
@@ -302,6 +303,7 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
     connections,
     githubClient,
     linearClient,
+    requestBudgetLayer,
     ...(adapters.granolaLogin ? [adapters.granolaLogin] : []),
     ...(adapters.slackLogin ? [adapters.slackLogin] : []),
     ...(adapters.notionLogin ? [adapters.notionLogin] : []),

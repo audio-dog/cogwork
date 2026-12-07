@@ -1,8 +1,7 @@
-import { type ConnectionId, connectionAccountOf } from "@cogwork/contracts";
+import { type ConnectionId, connectionAccountOf, type RequestBudgetLimit } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Data from "effect/Data";
-import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import type * as Headers from "effect/http/Headers";
@@ -18,6 +17,8 @@ import * as Schema from "effect/Schema";
 
 import { CredentialStore } from "../credential-store";
 import { defaultTrackerCooldown, IssueTrackerError } from "../issue-tracker";
+import { RequestBudget, type RequestBudgetService } from "../request-budget";
+import { isoMillis } from "../time";
 import type { GitHubRepoRef } from "./client";
 import { decodeGraphQl, graphQlData } from "./client-graphql";
 
@@ -38,19 +39,17 @@ export const unavailable = (message: string, writeMayHaveCommitted?: boolean) =>
   });
 export const toUnavailable = (error: { readonly message: string }) => unavailable(error.message);
 
-export const isoMillis = (millis: number) =>
-  Option.match(DateTime.make(millis), { onNone: () => String(millis), onSome: DateTime.formatIso });
-
-const rateLimited = (resumeAtMillis: number) =>
+const rateLimited = (resumeAtMillis: number, nowMillis: number) =>
   new IssueTrackerError({
     reason: "rate-limited",
     message: `GitHub rate limit exceeded; resuming after ${isoMillis(resumeAtMillis)}`,
+    retryAfterMillis: resumeAtMillis - nowMillis,
     writeMayHaveCommitted: false,
   });
 
 const headerSeconds = (value: string | undefined) => {
   const parsed = value === undefined ? Number.NaN : Number(value);
-  return Number.isFinite(parsed) ? parsed : null;
+  return Number.isSafeInteger(parsed) && parsed >= 0 ? parsed : null;
 };
 
 const rateLimitResumeAt = (headers: Headers.Headers, nowMillis: number) => {
@@ -59,6 +58,46 @@ const rateLimitResumeAt = (headers: Headers.Headers, nowMillis: number) => {
   const reset = headers["x-ratelimit-remaining"] === "0" ? headerSeconds(headers["x-ratelimit-reset"]) : null;
   return reset === null ? null : reset * 1000;
 };
+
+const resourcePaths = [
+  { path: "/graphql", resource: "graphql" },
+  { path: "/search/", resource: "search" },
+];
+
+const resourceOf = (url: string) => {
+  const pathname = URL.canParse(url) ? new URL(url).pathname : url;
+  return resourcePaths.find(({ path }) => pathname.startsWith(path))?.resource ?? "core";
+};
+
+const providerLimitOf = (headers: Headers.Headers, resource: string) =>
+  Option.all({
+    remaining: Option.fromNullishOr(headerSeconds(headers["x-ratelimit-remaining"])),
+    used: Option.fromNullishOr(headerSeconds(headers["x-ratelimit-used"])),
+    reset: Option.fromNullishOr(headerSeconds(headers["x-ratelimit-reset"])),
+  }).pipe(
+    Option.map(({ remaining, used, reset }) => ({
+      resource,
+      limit: remaining + used,
+      remaining,
+      resetAtMillis: reset * 1000,
+    })),
+  );
+
+interface ResponseLimits {
+  readonly observe: (limit: RequestBudgetLimit) => Effect.Effect<void>;
+  readonly hold: (untilMillis: number) => Effect.Effect<void>;
+}
+
+const unbudgeted: ResponseLimits = { observe: () => Effect.void, hold: () => Effect.void };
+
+const budgetLimits = (budget: RequestBudgetService, credential: string): ResponseLimits => ({
+  observe: (limit) => budget.observe(credential, limit),
+  hold: (untilMillis) => budget.hold(credential, untilMillis),
+});
+
+export type GitHubCredentialRef = Pick<GitHubRepoRef, "connectionId" | "tokenEnv">;
+
+const githubCredentialOf = (repo: GitHubCredentialRef) => repo.connectionId ?? `github:${repo.tokenEnv}`;
 
 const isTransientStatus = (status: number) => status === 408 || status === 425 || status >= 500;
 
@@ -189,20 +228,17 @@ export const githubConnectionAccount = (connectionId: ConnectionId, tokenEnv: st
 
 export const make = Effect.fn("github.client.makeTransport")(function* (client: HttpClient.HttpClient) {
   const credentialStore = Option.getOrNull(yield* Effect.serviceOption(CredentialStore));
+  const budget = yield* RequestBudget;
   const etags = yield* Ref.make(new Map<string, EtagEntry>());
-  const resumeAtRef = yield* Ref.make<number | null>(null);
 
   const execute = Effect.fn("github.execute")(function* <A>(
     request: HttpClientRequest.HttpClientRequest,
     token: Redacted.Redacted<string>,
     consume: ConsumeResponse<A>,
     missingStatuses: ReadonlyArray<number> = [],
+    limits: ResponseLimits = unbudgeted,
   ) {
     const now = yield* Clock.currentTimeMillis;
-    const cooldownUntil = yield* Ref.get(resumeAtRef);
-    if (cooldownUntil !== null && now < cooldownUntil) {
-      return yield* permanentAttemptError(rateLimited(cooldownUntil));
-    }
     const response = yield* withTransientAttemptDeadline(
       client.execute(
         HttpClientRequest.setHeaders(HttpClientRequest.bearerToken(request, token), {
@@ -213,9 +249,8 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     );
     const remaining = response.headers["x-ratelimit-remaining"];
     const resumeAt = rateLimitResumeAt(response.headers, now);
-    if (remaining === "0" && resumeAt !== null) {
-      yield* Ref.set(resumeAtRef, resumeAt);
-    }
+    const reading = providerLimitOf(response.headers, resourceOf(request.url));
+    yield* Option.match(reading, { onNone: () => Effect.void, onSome: limits.observe });
     if (response.status === 401) {
       return yield* permanentAttemptError(
         new IssueTrackerError({
@@ -230,8 +265,11 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     const throttled = response.status === 429 || forbidden === "rate-limited";
     if (throttled) {
       const until = resumeAt ?? now + Duration.toMillis(defaultTrackerCooldown);
-      yield* Ref.set(resumeAtRef, until);
-      return yield* permanentAttemptError(rateLimited(until));
+      const onlyThisResourceExhausted =
+        Option.exists(reading, (limit) => limit.remaining === 0) &&
+        response.headers["retry-after"] === undefined;
+      if (!onlyThisResourceExhausted) yield* limits.hold(until);
+      return yield* permanentAttemptError(rateLimited(until, now));
     }
     if (isTransientStatus(response.status)) {
       return yield* transientAttemptError(`GitHub request failed (${response.status})`);
@@ -286,6 +324,18 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     return { token, forgetRefusedCliToken: () => Effect.void };
   });
 
+  const sendWithToken = Effect.fn("github.sendWithToken")(function* <A>(
+    repo: GitHubCredentialRef,
+    token: Redacted.Redacted<string>,
+    request: HttpClientRequest.HttpClientRequest,
+    consume: ConsumeResponse<A>,
+    missingStatuses: ReadonlyArray<number> = [],
+  ) {
+    const budgetKey = githubCredentialOf(repo);
+    yield* Effect.mapError(budget.admit(budgetKey, resourceOf(request.url)), permanentAttemptError);
+    return yield* execute(request, token, consume, missingStatuses, budgetLimits(budget, budgetKey));
+  });
+
   const send = Effect.fn("github.send")(function* <A>(
     repo: GitHubRepoRef,
     request: HttpClientRequest.HttpClientRequest,
@@ -293,7 +343,7 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     missingStatuses: ReadonlyArray<number> = [],
   ) {
     const { token, forgetRefusedCliToken } = yield* credentialFor(repo);
-    return yield* execute(request, token, consume, missingStatuses).pipe(
+    return yield* sendWithToken(repo, token, request, consume, missingStatuses).pipe(
       Effect.tapError((error) => forgetRefusedCliToken(error.error)),
     );
   });
@@ -444,6 +494,7 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     execute,
     credentialFor,
     send,
+    sendWithToken,
     fetchJsonResponse,
     fetchJson,
     fetchUncachedJsonResponse,

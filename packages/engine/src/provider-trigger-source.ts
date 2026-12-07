@@ -10,6 +10,7 @@ import * as Effect from "effect/Effect";
 
 import type { IssueTrackerError, TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "./projector";
+import { RequestCaller } from "./request-budget";
 import { StackSelection } from "./stack-selection";
 import {
   SourceFailure,
@@ -154,7 +155,9 @@ export const workspaceOptionReader =
   (
     source: TriggerSourceId,
     registry: Effect.Effect<RegistryState>,
-    names: (workspace: RegisteredWorkspace) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError>,
+    names: (
+      workspace: RegisteredWorkspace,
+    ) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError, RequestCaller>,
   ): OptionReader =>
   (workspace) =>
     Effect.gen(function* () {
@@ -166,7 +169,10 @@ export const workspaceOptionReader =
       return [...new Set(listed)].map(
         (name) => ({ value: name, name, listedIn: [workspace] }) satisfies WorkflowOption,
       );
-    }).pipe(Effect.mapError((error) => sourceFailure(source, error)));
+    }).pipe(
+      Effect.mapError((error) => sourceFailure(source, error)),
+      Effect.provideService(RequestCaller, "run-critical"),
+    );
 
 export const parameterValue = (parameters: ReadonlyArray<WorkflowParameterValue>, id: string) =>
   parameters.find((parameter) => parameter.id === id)?.value;

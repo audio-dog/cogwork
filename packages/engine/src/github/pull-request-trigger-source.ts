@@ -13,6 +13,7 @@ import * as HashMap from "effect/HashMap";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
+import * as Stream from "effect/Stream";
 
 import type { IssueTrackerError } from "../issue-tracker";
 import type { RegisteredWorkspace, RegistryState } from "../projector";
@@ -32,6 +33,7 @@ import {
   workspaceOptionReader,
   workspaceSubscriptions,
 } from "../provider-trigger-source";
+import { RequestCaller } from "../request-budget";
 import type { StackedOnRead, StackedOnRecord } from "../source-control";
 import {
   ConditionState,
@@ -474,25 +476,30 @@ export const githubPullRequestTriggerSourceOf = (
     ],
     observe: (subscriptions, readPort, reportHealth) => {
       const reads = Ref.makeUnsafe<ObservationReads>(new Map());
-      return pollingStream.observe({
-        workspaces: Effect.map(registry, ({ workspaces }) => workspaces),
-        read: (workspace, cursor) =>
-          readWorkspace(
-            client,
-            stackedOnIn,
-            cursor,
-            subscriptions,
-            workspace,
-            seenConflicts,
-            readPort,
-            reads,
-          ),
-        readReport: (item) =>
-          readPullReport(client, stackedOnIn, registry, subscriptions, item, seenConflicts, readPort),
-        reportHealth,
-      });
+      return pollingStream
+        .observe({
+          workspaces: Effect.map(registry, ({ workspaces }) => workspaces),
+          read: (workspace, cursor) =>
+            readWorkspace(
+              client,
+              stackedOnIn,
+              cursor,
+              subscriptions,
+              workspace,
+              seenConflicts,
+              readPort,
+              reads,
+            ),
+          readReport: (item) =>
+            readPullReport(client, stackedOnIn, registry, subscriptions, item, seenConflicts, readPort),
+          reportHealth,
+        })
+        .pipe(Stream.provideService(RequestCaller, "trigger-poll"));
     },
-    readItem: (event) => readItem(client, stackedOnIn, registry, event),
+    readItem: (event) =>
+      readItem(client, stackedOnIn, registry, event).pipe(
+        Effect.provideService(RequestCaller, "live-recheck"),
+      ),
     startOver: pollingStream.startOver,
     readNow: pollingStream.readNow,
   };
