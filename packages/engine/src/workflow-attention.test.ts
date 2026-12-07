@@ -351,21 +351,29 @@ it.effect(
     }).pipe(Effect.provide(Layer.merge(requirements, stackedOnClosedCoordination))),
 );
 
-it.effect("lists one stacked-on-closed park for an item with a pending admission and a processed one", () =>
-  Effect.gen(function* () {
-    const observationStore = yield* TriggerObservationStore;
-    const processed = admission("1", 1);
-    const pending = Struct.evolve(admission("2", 2), {
-      subscription: (subscription) => ({ ...subscription, workflow: triage }),
-    });
-    yield* observationStore.putAll([processed, pending]);
-    yield* observationStore.complete(processed, "acted");
+it.effect(
+  "lists one stacked-on-closed park for an item with a pending admission in one Workflow and a processed one in another",
+  () =>
+    Effect.gen(function* () {
+      const observationStore = yield* TriggerObservationStore;
+      const processed = admission("1", 1);
+      const pending = Struct.evolve(admission("2", 2), {
+        subscription: (subscription) => ({ ...subscription, workflow: triage }),
+      });
+      yield* observationStore.putAll([processed, pending]);
+      yield* observationStore.complete(processed, "acted");
 
-    const result = yield* (yield* make).list;
+      const result = yield* (yield* make).list;
 
-    assert.deepStrictEqual(
-      result.parks.map(({ item, workflow, reason }) => ({ item, workflow, reason })),
-      [{ item: ref, workflow: triage, reason: ParkReason.cases.StackedOnClosed.make({ pullRequest: 1450 }) }],
-    );
-  }).pipe(Effect.provide(Layer.merge(requirements, stackedOnClosedCoordination))),
+      assert.deepStrictEqual(
+        result.parks.map(({ item, workflow, reason }) => ({ item, workflow, reason })),
+        [
+          {
+            item: ref,
+            workflow: triage,
+            reason: ParkReason.cases.StackedOnClosed.make({ pullRequest: 1450 }),
+          },
+        ],
+      );
+    }).pipe(Effect.provide(Layer.merge(requirements, stackedOnClosedCoordination))),
 );
