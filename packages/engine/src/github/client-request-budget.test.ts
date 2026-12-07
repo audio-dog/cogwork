@@ -126,4 +126,49 @@ describe("GitHub request budget", () => {
       ]);
     }).pipe(withFetchClient(countedFetch)),
   );
+
+  const farResetFetch = vi.fn<typeof globalThis.fetch>(() =>
+    Promise.resolve(
+      jsonResponse(issueResponse(1), 200, {
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-used": "5000",
+        "x-ratelimit-reset": String(Number.MAX_SAFE_INTEGER),
+      }),
+    ),
+  );
+
+  it.effect("stops requests for no more than one hour after a far reset", () =>
+    Effect.gen(function* () {
+      yield* readIssueAs("run-critical");
+      yield* TestClock.adjust("3599999 millis");
+      const refused = yield* Effect.flip(readIssueAs("run-critical"));
+      assert.deepStrictEqual([refused.reason, refused.retryAfterMillis], ["rate-limited", 1]);
+      yield* TestClock.adjust("1 milli");
+      yield* readIssueAs("run-critical");
+    }).pipe(withFetchClient(farResetFetch)),
+  );
+
+  const farRetryAfterFetch = vi.fn<typeof globalThis.fetch>(() =>
+    Promise.resolve(
+      jsonResponse({ message: "You have exceeded a secondary rate limit" }, 403, {
+        "retry-after": String(Number.MAX_SAFE_INTEGER),
+      }),
+    ),
+  );
+
+  it.effect("holds the credential for no more than one hour after a far retry-after", () =>
+    Effect.gen(function* () {
+      yield* Effect.flip(readIssueAs("run-critical"));
+      yield* TestClock.adjust("3599999 millis");
+      const refused = yield* Effect.flip(readIssueAs("run-critical"));
+      const sentBeforeHour = farRetryAfterFetch.mock.calls.length;
+      yield* TestClock.adjust("1 milli");
+      yield* Effect.flip(readIssueAs("run-critical"));
+
+      assert.deepStrictEqual(
+        [refused.message.includes("request budget"), sentBeforeHour, farRetryAfterFetch.mock.calls.length],
+        [true, 1, 2],
+      );
+    }).pipe(withFetchClient(farRetryAfterFetch)),
+  );
 });

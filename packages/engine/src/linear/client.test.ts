@@ -1,9 +1,11 @@
+import { CallerClass } from "@cogwork/contracts";
 import { afterEach, assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
+import { TestClock } from "effect/testing";
 
 import { type CredentialAccount, CredentialStore } from "../credential-store";
 import * as RequestBudget from "../request-budget";
@@ -285,6 +287,53 @@ describe("Linear request budget", () => {
       const failure = yield* Effect.flip(client.listTeams(ref));
 
       assert.strictEqual(failure.reason, reason);
+    }).pipe(Effect.provide(clientLayer)),
+  );
+
+  it.effect.each(CallerClass.literals)(
+    "stops %s reads for no more than one hour after a far reset",
+    (caller) =>
+      Effect.gen(function* () {
+        stubResponses([
+          {
+            query: anyRequest,
+            data: { issue: null },
+            headers: {
+              "x-ratelimit-requests-limit": "5000",
+              "x-ratelimit-requests-remaining": "0",
+              "x-ratelimit-requests-reset": String(Number.MAX_SAFE_INTEGER),
+            },
+          },
+        ]);
+        const client = yield* LinearClient;
+
+        yield* client.issueAssignees(ref, "ENG-1");
+        yield* TestClock.adjust("3599999 millis");
+        const refused = yield* Effect.flip(
+          client.issueAssignees(ref, "ENG-1").pipe(Effect.provideService(RequestCaller, caller)),
+        );
+        assert.deepStrictEqual([refused.reason, refused.retryAfterMillis], ["rate-limited", 1]);
+        yield* TestClock.adjust("1 milli");
+        yield* client.issueAssignees(ref, "ENG-1").pipe(Effect.provideService(RequestCaller, caller));
+      }).pipe(Effect.provide(clientLayer)),
+  );
+
+  it.effect("keeps the budget when a Linear response reports more remaining than its limit", () =>
+    Effect.gen(function* () {
+      const respond = (headers: Record<string, string>) =>
+        Response.json({ data: { issue: null } }, { headers });
+      const fetch = vi
+        .fn<typeof globalThis.fetch>(() => Promise.resolve(respond({})))
+        .mockResolvedValueOnce(respond(lowBudgetHeaders))
+        .mockResolvedValueOnce(respond({ ...lowBudgetHeaders, "x-ratelimit-requests-remaining": "5001" }));
+      vi.stubGlobal("fetch", fetch);
+      const client = yield* LinearClient;
+
+      yield* client.issueAssignees(ref, "ENG-1");
+      yield* client.issueAssignees(ref, "ENG-1");
+      yield* Effect.ignore(triggerPollRefusal(client));
+
+      assert.strictEqual(fetch.mock.calls.length, 2);
     }).pipe(Effect.provide(clientLayer)),
   );
 });
