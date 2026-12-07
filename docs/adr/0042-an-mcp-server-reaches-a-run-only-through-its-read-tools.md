@@ -2,6 +2,9 @@
 
 - **Status:** accepted
 - **Date:** 2026-12-01
+- **Amended by:** ADR [0047](./0047-an-agent-reads-and-writes-work-item-relations-with-a-tool.md). A
+  `read-only` Run also gets the write tools that its Operation names. The server's file still lists
+  each write tool that a Run may use.
 
 ## Context
 
