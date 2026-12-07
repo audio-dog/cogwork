@@ -33,5 +33,20 @@ describe("Claude Code through Ramp Router", { timeout: 30_000 }, () => {
       }),
     );
 
+    it.effect(
+      "reports Router's rejection of the key as a credential failure with the command that stores one",
+      () =>
+        Effect.gen(function* () {
+          const { handle, harness } = yield* makeLiveHarness(
+            " --ramp-router-key-run-error",
+            rampRouterAuthentication,
+          );
+          const error = yield* harness.run(makeRequest(handle.id)).pipe(Stream.runDrain, Effect.flip);
+
+          assert.strictEqual(error.reason, "credential");
+          assert.isFalse(error.retryable);
+          assert.include(error.message, "cogwork login key --provider ramp-router");
+        }),
+    );
   });
 });

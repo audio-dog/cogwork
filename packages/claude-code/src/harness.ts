@@ -84,6 +84,7 @@ const missingExecutableExitCodes = new Set([126, 127]);
 const missingLoginPattern = /not (?:logged|signed) in|claude (?:auth )?login/i;
 const rejectedApiKeyPattern =
   /\bauthentication_error\b|\binvalid x-api-key\b|(?:claude|anthropic).{0,80}(?:api[- ]?key|x-api-key|invalid (?:credential|key))|(?:api[- ]?key|x-api-key|invalid (?:credential|key)).{0,80}(?:claude|anthropic)/i;
+const rejectedRampRouterKeyPattern = /\bFailed to authenticate\. API Error: 401\b/i;
 interface ProviderKeyBinding {
   readonly account: CredentialStore.ProviderAccount;
   readonly environmentName: string;
@@ -129,7 +130,7 @@ const authenticationProfiles = {
     installNextStep: "Install Claude Code.",
     credentialGuidance:
       "Claude Code through Ramp Router is unavailable. Store a Ramp Router key with `cogwork login key --provider ramp-router`, then retry.",
-    failurePattern: rejectedApiKeyPattern,
+    failurePattern: rejectedRampRouterKeyPattern,
   },
 } as const satisfies Record<ClaudeAuthenticationMode, ClaudeAuthenticationProfile>;
 

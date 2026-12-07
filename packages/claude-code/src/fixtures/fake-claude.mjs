@@ -138,6 +138,7 @@ const runErrorMessage = [
   ["--mcp-api-key-run-error", "MCP server invalid API key"],
   ["--api-key-run-error", `Claude API key rejected: ${apiKey}`],
   ["--unqualified-api-key-run-error", "authentication_error: invalid x-api-key"],
+  ["--ramp-router-key-run-error", "Failed to authenticate. API Error: 401 Invalid API key."],
 ].find(([flag]) => process.argv.includes(flag))?.[1];
 
 if (runErrorMessage) {
