@@ -14,6 +14,7 @@ const baseGit = {
   deleteBranch: () => Effect.void,
   fastForward: () => Effect.void,
   divergence: () => Effect.succeed({ ahead: 0, behind: 0 }),
+  mergeBase: () => Effect.die("unused"),
   operationInProgress: () => Effect.succeed(null),
   recordedOperation: () => Effect.succeed(null),
   recordOperation: () => Effect.void,

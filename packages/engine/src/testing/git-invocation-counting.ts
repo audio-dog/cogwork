@@ -27,6 +27,7 @@ const makeEmptyCounts = () =>
     deleteBranch: 0,
     fastForward: 0,
     divergence: 0,
+    mergeBase: 0,
     operationInProgress: 0,
     recordedOperation: 0,
     recordOperation: 0,
@@ -79,6 +80,8 @@ export const countingLayer = Layer.effect(
         counter.track("fastForward", git.fastForward(worktreePath, remote, branch)),
       divergence: (worktreePath, remote, branch) =>
         counter.track("divergence", git.divergence(worktreePath, remote, branch)),
+      mergeBase: (repoPath, remote, baseBranch, branch) =>
+        counter.track("mergeBase", git.mergeBase(repoPath, remote, baseBranch, branch)),
       operationInProgress: (worktreePath) =>
         counter.track("operationInProgress", git.operationInProgress(worktreePath)),
       recordedOperation: (worktreePath) =>
