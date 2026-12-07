@@ -1,0 +1,59 @@
+docs/adr/0042-an-mcp-server-reaches-a-run-only-through-its-read-tools.md
+  s_b4fed766385d04::t_321674ee4b6b7b 5-7
+docs/adr/0047-an-agent-reads-and-writes-work-item-relations-with-a-tool.md
+  s_b4fed766385d04::t_4df47703684d8b 1-125
+docs/spec/customizable-workflows-trigger-observation.md
+  s_b4fed766385d04::t_316ed9bfb29246 7,9
+packages/contracts/GLOSSARY-operations.md
+  s_b4fed766385d04::t_f78e095a081b66 106,108-111
+packages/contracts/GLOSSARY-work.md
+  s_b4fed766385d04::t_1b676c0a0b7eb3 18-21
+packages/contracts/GLOSSARY.md
+  s_b4fed766385d04::t_a8ac66d86453bd 15,20
+packages/engine/docs/adr/0019-full-runs-act-on-github-with-the-connection-token.md
+  s_b4fed766385d04::t_f33dd614f698f5 7-8
+packages/engine/src/daemon-composition-behind-merged.test.ts
+  s_b4fed766385d04::t_34a20a32f55016 66
+packages/engine/src/github/client-branches.test.ts
+  s_b4fed766385d04::t_1743dafccdce18 1-38
+packages/engine/src/github/client-branches.ts
+  s_b4fed766385d04::t_aaa3a896f98535 1-20
+packages/engine/src/github/client-pulls.ts
+  s_b4fed766385d04::t_dc42fe25a22f30 19
+packages/engine/src/github/client-request-budget.test.ts
+  s_b4fed766385d04::t_3011d8eda68bd1 49-65
+packages/engine/src/github/client-transport.ts
+  s_b4fed766385d04::t_7b75935c529702 98,100,327-328,330,334,346,497
+packages/engine/src/github/client.ts
+  s_b4fed766385d04::t_962b97a7d2a984 17,213-218,280,283,293,306-311,335
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_b4fed766385d04::t_11a3da0eecf262 335
+packages/engine/src/github/pull-request-read-plan.ts
+  s_b4fed766385d04::t_9aa83048a867e7 17,42-46,49
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_b4fed766385d04::t_d522cb3337a70b 63,177,192,212,328-334,353
+packages/engine/src/github/trigger-source-fixtures.ts
+  s_b4fed766385d04::t_3d8a9e4e8d90fc 189-190,196
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_b4fed766385d04::t_866f9e44330e98 24,92,151,210
+packages/engine/src/github/trigger-source-pull-request-reads.test.ts
+  s_b4fed766385d04::t_996ad0fcf05dc3 70,116,129-132,144,198-204,206
+packages/engine/src/github/trigger-source-pull-requests.test.ts
+  s_b4fed766385d04::t_dd7070b038c5bc 20,91,173,316
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ae50daca0a8b275d1fc39641c529187619b70cc9",
+  "prompts": {},
+  "sessions": {
+    "s_b4fed766385d04": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e31a875-a1b5-49ea-8b06-ab6d9cbb3356",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
