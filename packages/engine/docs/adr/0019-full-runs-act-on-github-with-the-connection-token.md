@@ -2,6 +2,8 @@
 
 Amended by ADR [0044](../../../../docs/adr/0044-a-blocked-work-item-starts-on-the-stack-of-its-blockers.md). A Run that has the `publish-pull-request` Engine tool can also change the base of its own pull request, open it again, and add it to the top of a GitHub stack. The engine still owns push. GitHub can rewrite an engine-owned branch that is in a stack.
 
+Amended by ADR [0045](../../../../docs/adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md). A Run that has the stack Tools pushes through `publish-pull-request`, and it can push from the shell when the Tool cannot do what is necessary. It can force push with a lease, but only to its own branches and to the connected account's branches that a join changes. It never writes to a pull request that another person opened.
+
 The follow-up Operating Instructions said that a Run can have no network and no host login, so the agent must not read the pull request, its checks, its feedback, or its check logs over the network. Work Context carries a frozen excerpt of that state, and an excerpt is not always enough: a failed check can need the full log, and a review thread can need a reply. The coding Workflows already grant `github` in an Operation's `connections`: the engine puts the Workspace's GitHub Connection token in `GH_TOKEN` and allows the hosts that `gh` needs. So a `full` Run with a `github` grant acts on GitHub with the Connection's token. This amends the rule that a Run can have no network and no host login.
 
 - **Reads.** The agent may read anything with `gh`: the pull request, its checks, `gh run view --log-failed`, and issues.
