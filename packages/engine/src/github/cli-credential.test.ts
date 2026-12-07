@@ -8,6 +8,7 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Redacted from "effect/Redacted";
 import * as Ref from "effect/Ref";
+import * as Result from "effect/Result";
 import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 import { TestClock } from "effect/testing";
@@ -35,6 +36,16 @@ const handle = (exitCode: number, stdout = "", stderr = "") =>
     getOutputFd: () => Stream.empty,
     unref: Effect.sync(() => Effect.void),
   });
+
+const authEntry = (state: string, error: string) =>
+  `[{"login":"octocat","state":"${state}","error":"${error.replaceAll('"', '\\"')}"}]`;
+const loggedIn = '[{"login":"octocat","state":"success","error":null}]';
+
+const respond = (command: string, status: string, token: string) =>
+  command.includes("auth status") ? handle(0, status) : handle(0, `${token}\n`);
+
+const signedOutOnce = (command: string, attempt: number) =>
+  attempt === 1 ? handle(0, "[]") : respond(command, loggedIn, "fresh-token");
 
 const commandText = (command: ChildProcess.Command) => {
   if (!ChildProcess.isStandardCommand(command)) throw new Error("expected a standard command");
@@ -77,13 +88,13 @@ describe("GitHub CLI credential source", () => {
 
       assert.strictEqual(Redacted.value(token), "gho_secret");
       assert.deepStrictEqual(yield* Ref.get(commands), [
-        'gh auth status --hostname github.com --active --json hosts --jq .hosts["github.com"][] | select(.active == true and .state == "success") | .login',
+        'gh auth status --hostname github.com --active --json hosts --jq [(.hosts["github.com"] // [])[] | select(.active == true) | {login, state, error}]',
         "gh auth token --hostname github.com --user octocat",
       ]);
     }).pipe(
       Effect.provide(
         spawnerLayer((command) =>
-          command.includes("auth status") ? handle(0, "octocat\n") : handle(0, "gho_secret\n"),
+          command.includes("auth status") ? handle(0, loggedIn) : handle(0, "gho_secret\n"),
         ),
       ),
     ),
@@ -98,13 +109,13 @@ describe("GitHub CLI credential source", () => {
 
       assert.strictEqual(Redacted.value(token), "fixed-token");
       assert.deepStrictEqual(yield* Ref.get(commands), [
-        'gh auth status --hostname github.com --json hosts --jq .hosts["github.com"][] | select((.login | ascii_downcase) == "octocat" and .state == "success") | .login',
+        'gh auth status --hostname github.com --json hosts --jq [(.hosts["github.com"] // [])[] | select((.login | ascii_downcase) == "octocat") | {login, state, error}]',
         "gh auth token --hostname github.com --user octocat",
       ]);
     }).pipe(
       Effect.provide(
         spawnerLayer((command) =>
-          command.includes("auth status") ? handle(0, "octocat\n") : handle(0, "fixed-token\n"),
+          command.includes("auth status") ? handle(0, loggedIn) : handle(0, "fixed-token\n"),
         ),
       ),
     ),
@@ -123,7 +134,7 @@ describe("GitHub CLI credential source", () => {
     }).pipe(
       Effect.provide(
         spawnerLayer((command, attempt) =>
-          command.includes("auth status") ? handle(0, "octocat\n") : handle(0, `token-${attempt}\n`),
+          command.includes("auth status") ? handle(0, loggedIn) : handle(0, `token-${attempt}\n`),
         ),
       ),
     ),
@@ -147,7 +158,13 @@ describe("GitHub CLI credential source", () => {
         "token-2",
         "token-4",
       ]);
-    }).pipe(Effect.provide(spawnerLayer((_command, attempt) => handle(0, `token-${attempt}\n`)))),
+    }).pipe(
+      Effect.provide(
+        spawnerLayer((command, attempt) =>
+          command.includes("auth status") ? handle(0, loggedIn) : handle(0, `token-${attempt}\n`),
+        ),
+      ),
+    ),
   );
 
   it.effect("forgets a held token after a verified re-connect", () =>
@@ -167,7 +184,7 @@ describe("GitHub CLI credential source", () => {
     }).pipe(
       Effect.provide(
         spawnerLayer((command, attempt) =>
-          command.includes("auth status") ? handle(0, "octocat\n") : handle(0, `token-${attempt}\n`),
+          command.includes("auth status") ? handle(0, loggedIn) : handle(0, `token-${attempt}\n`),
         ),
       ),
     ),
@@ -181,15 +198,10 @@ describe("GitHub CLI credential source", () => {
       const failure = yield* Effect.flip(source.acquire("octocat"));
       const token = yield* source.acquire("octocat");
 
-      assert.include(failure.message, "Run `gh auth login` and retry");
+      assert.strictEqual(failure.message, "Run `gh auth login` and retry");
+      assert.isFalse(failure.retryable);
       assert.strictEqual(Redacted.value(token), "fresh-token");
-    }).pipe(
-      Effect.provide(
-        spawnerLayer((_command, attempt) =>
-          attempt === 1 ? handle(1, "", "signed out") : handle(0, "fresh-token\n"),
-        ),
-      ),
-    ),
+    }).pipe(Effect.provide(spawnerLayer(signedOutOnce))),
   );
 
   it.effect("reports an absent GitHub CLI without exposing the process failure", () =>
@@ -226,7 +238,81 @@ describe("GitHub CLI credential source", () => {
       const failure = yield* Effect.flip(source.discover);
 
       assert.strictEqual(failure.message, "Run `gh auth login` and retry");
-    }).pipe(Effect.provide(spawnerLayer(() => handle(0)))),
+    }).pipe(Effect.provide(spawnerLayer(() => handle(0, "[]")))),
+  );
+
+  it.effect.each([
+    {
+      name: "a rate limit",
+      entry: authEntry("error", "HTTP 403: API rate limit exceeded for user ID 1. (https://api.github.com/)"),
+      message:
+        "GitHub CLI (`gh`) is rate-limited by GitHub: HTTP 403: API rate limit exceeded for user ID 1. (https://api.github.com/)",
+      retryable: true,
+    },
+    {
+      name: "a failed connection",
+      entry: authEntry(
+        "error",
+        'Get "https://api.github.com/": dial tcp: lookup api.github.com: no such host',
+      ),
+      message:
+        'GitHub CLI (`gh`) could not reach GitHub: Get "https://api.github.com/": dial tcp: lookup api.github.com: no such host',
+      retryable: true,
+    },
+    {
+      name: "a timed-out check",
+      entry: authEntry("timeout", "context deadline exceeded"),
+      message: "GitHub CLI (`gh`) could not reach GitHub: context deadline exceeded",
+      retryable: true,
+    },
+    {
+      name: "a rejected token",
+      entry: authEntry("error", "HTTP 401: Bad credentials (https://api.github.com/)"),
+      message:
+        "GitHub CLI (`gh`) could not check the account: HTTP 401: Bad credentials (https://api.github.com/)",
+      retryable: false,
+    },
+    {
+      name: "a removed refresh token",
+      entry: authEntry("refresh_expired", "refresh token for github.com was rejected"),
+      message: "Run `gh auth login` and retry",
+      retryable: false,
+    },
+  ])("reports $name as its cause", ({ entry, message, retryable }) =>
+    Effect.gen(function* () {
+      const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
+      const source = yield* makeCliCredentialSource(spawner);
+      const failure = yield* Effect.flip(source.acquire("octocat"));
+
+      assert.strictEqual(failure._tag, "CredentialError");
+      assert.strictEqual(failure.message, message);
+      assert.strictEqual(failure.retryable, retryable);
+    }).pipe(Effect.provide(spawnerLayer(() => handle(0, entry)))),
+  );
+
+  const rateLimited = authEntry("error", "HTTP 403: API rate limit exceeded for user ID 1.");
+
+  it.effect("keeps the last working token through a rate-limited status read until it is forgotten", () =>
+    Effect.gen(function* () {
+      const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
+      const commands = yield* SpawnedCommands;
+      const source = yield* makeCliCredentialSource(spawner);
+      const working = yield* source.acquire("octocat");
+      yield* TestClock.adjust("10 minutes");
+      const kept = yield* source.acquire("octocat");
+      yield* source.forget("octocat");
+      const afterForget = yield* Effect.result(source.acquire("octocat"));
+
+      assert.deepStrictEqual([working, kept].map(Redacted.value), ["token-2", "token-2"]);
+      assert.isTrue(Result.isFailure(afterForget) && afterForget.failure.retryable);
+      assert.strictEqual((yield* Ref.get(commands)).length, 4);
+    }).pipe(
+      Effect.provide(
+        spawnerLayer((command, attempt) =>
+          respond(command, attempt === 1 ? loggedIn : rateLimited, `token-${attempt}`),
+        ),
+      ),
+    ),
   );
 
   it.effect("bounds GitHub CLI output", () =>

@@ -1,5 +1,5 @@
 import { connectionIdOf } from "@cogwork/contracts";
-import { CredentialStore } from "@cogwork/engine";
+import { CredentialStore, CredentialStoreFile } from "@cogwork/engine";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
@@ -21,7 +21,7 @@ describe("file-backed Connection credentials", () => {
         assert.deepStrictEqual(yield* file.loadConnectionCredentials, [
           ConnectionCredential.GitHubCli.make({ connectionId }),
         ]);
-        const decoded = yield* Schema.decodeEffect(Schema.fromJsonString(CredentialStore.CredentialFile))(
+        const decoded = yield* Schema.decodeEffect(Schema.fromJsonString(CredentialStoreFile.CredentialFile))(
           yield* fs.readFileString(filePath),
         );
         assert.deepStrictEqual(decoded, {

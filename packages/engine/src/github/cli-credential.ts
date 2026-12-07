@@ -7,6 +7,7 @@ import * as Predicate from "effect/Predicate";
 import * as ChildProcess from "effect/process/ChildProcess";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Redacted from "effect/Redacted";
+import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
@@ -16,19 +17,57 @@ const commandDeadline = "10 seconds";
 const successLifetime = Duration.minutes(10);
 const capacity = 1;
 const outputLimit = 65_536;
-const statusQuery = '.hosts["github.com"][] | select(.active == true and .state == "success") | .login';
+const loginRequired = "Run `gh auth login` and retry";
+const entryFields = "{login, state, error}";
+const activeStatusQuery = `[(.hosts["github.com"] // [])[] | select(.active == true) | ${entryFields}]`;
 const encodeJqString = Schema.encodeEffect(Schema.fromJsonString(Schema.String));
 const accountStatusQuery = (account: string) =>
   encodeJqString(account.toLowerCase()).pipe(
     Effect.orDie,
     Effect.map(
       (login) =>
-        `.hosts["github.com"][] | select((.login | ascii_downcase) == ${login} and .state == "success") | .login`,
+        `[(.hosts["github.com"] // [])[] | select((.login | ascii_downcase) == ${login}) | ${entryFields}]`,
     ),
   );
 
-const failure = (account: string, message: string) =>
-  new CredentialError({ account, message, retryable: false });
+const AuthEntry = Schema.Struct({
+  login: Schema.String,
+  state: Schema.String,
+  error: Schema.NullOr(Schema.String),
+});
+type AuthEntry = typeof AuthEntry.Type;
+const decodeAuthEntries = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Array(AuthEntry)));
+
+const failure = (account: string, message: string, retryable = false) =>
+  new CredentialError({ account, message, retryable });
+
+// `gh auth status` reports a failed check in the entry's `error` text, not in its exit code: an HTTP
+// refusal reads `HTTP <status>: <message>`, and a request that never got a response reads
+// `Get "<url>": <cause>` (Go's url.Error).
+const statusFailures: ReadonlyArray<{
+  readonly matches: (entry: AuthEntry) => boolean;
+  readonly message: (detail: string) => string;
+  readonly retryable: boolean;
+}> = [
+  { matches: (entry) => entry.state === "refresh_expired", message: () => loginRequired, retryable: false },
+  {
+    matches: (entry) => /rate limit|^HTTP 429/i.test(entry.error ?? ""),
+    message: (detail) => `GitHub CLI (\`gh\`) is rate-limited by GitHub: ${detail}`,
+    retryable: true,
+  },
+  {
+    matches: (entry) => entry.state === "timeout" || /^[A-Z][a-z]+ "https?:\/\//.test(entry.error ?? ""),
+    message: (detail) => `GitHub CLI (\`gh\`) could not reach GitHub: ${detail}`,
+    retryable: true,
+  },
+];
+
+const statusFailure = (account: string, entry: AuthEntry) => {
+  const detail = entry.error ?? entry.state;
+  const known = statusFailures.find((candidate) => candidate.matches(entry));
+  if (!known) return failure(account, `GitHub CLI (\`gh\`) could not check the account: ${detail}`);
+  return failure(account, known.message(detail), known.retryable);
+};
 
 const processFailure = (account: string, error: PlatformError.PlatformError | CredentialError) => {
   if (Predicate.isTagged(error, "CredentialError")) return error;
@@ -36,7 +75,7 @@ const processFailure = (account: string, error: PlatformError.PlatformError | Cr
     account,
     Predicate.isTagged(error.reason, "NotFound")
       ? "GitHub CLI (`gh`) not found"
-      : "GitHub CLI (`gh`) could not run. Run `gh auth login` and retry",
+      : "GitHub CLI (`gh`) could not run",
   );
 };
 
@@ -51,7 +90,7 @@ const collectOutput = (account: string, stream: Stream.Stream<Uint8Array, Platfo
           () => failure(account, "GitHub CLI (`gh`) output exceeds 64 KiB"),
         ),
       ),
-  ).pipe(Effect.map((output) => output.toString("utf8")));
+  ).pipe(Effect.map((output) => output.toString("utf8").trim()));
 
 const capture = (
   spawner: ChildProcessSpawner.ChildProcessSpawner["Service"],
@@ -63,7 +102,7 @@ const capture = (
       Effect.all(
         {
           stdout: collectOutput(account, handle.stdout),
-          stderr: Stream.runDrain(handle.stderr),
+          stderr: collectOutput(account, handle.stderr),
           exitCode: handle.exitCode,
         },
         { concurrency: "unbounded" },
@@ -73,20 +112,38 @@ const capture = (
     Effect.mapError((error) => processFailure(account, error)),
     Effect.timeoutOrElse({
       duration: commandDeadline,
-      orElse: () => failure(account, `GitHub CLI (\`gh\`) timed out after ${commandDeadline}`),
+      orElse: () => failure(account, `GitHub CLI (\`gh\`) timed out after ${commandDeadline}`, true),
     }),
   );
 
-const requireOutput = (
+type Captured = Effect.Success<ReturnType<typeof capture>>;
+
+const requireOutput = Effect.fn("github.cliCredential.requireOutput")(function* (
   account: string,
-  result: { readonly stdout: string; readonly exitCode: ChildProcessSpawner.ExitCode },
-) =>
-  Effect.succeed(result.stdout.trim()).pipe(
-    Effect.filterOrFail(
-      (output) => result.exitCode === 0 && output !== "",
-      () => failure(account, "Run `gh auth login` and retry"),
-    ),
+  result: Captured,
+) {
+  if (result.exitCode !== 0 || result.stdout === "") return yield* failure(account, loginRequired);
+  return result.stdout;
+});
+
+const authenticatedLogin = Effect.fn("github.cliCredential.authenticatedLogin")(function* (
+  account: string,
+  result: Captured,
+) {
+  if (result.exitCode !== 0) {
+    return yield* failure(
+      account,
+      `GitHub CLI (\`gh\`) exited with code ${result.exitCode}: ${result.stderr || "no output"}`,
+    );
+  }
+  const entries = yield* decodeAuthEntries(result.stdout).pipe(
+    Effect.mapError(() => failure(account, "GitHub CLI (`gh`) printed an unreadable auth status")),
   );
+  const entry = entries.find((candidate) => candidate.state === "success") ?? entries[0];
+  if (!entry) return yield* failure(account, loginRequired);
+  if (entry.state !== "success") return yield* statusFailure(account, entry);
+  return entry.login;
+});
 
 const acquisitionLifetime = (exit: Exit.Exit<Redacted.Redacted<string>, CredentialError>) =>
   Exit.isSuccess(exit) ? successLifetime : Duration.zero;
@@ -94,6 +151,7 @@ const acquisitionLifetime = (exit: Exit.Exit<Redacted.Redacted<string>, Credenti
 export const makeCliCredentialSource = Effect.fn("github.cliCredential.make")(function* (
   spawner: ChildProcessSpawner.ChildProcessSpawner["Service"],
 ) {
+  const lastWorkingTokens = yield* Ref.make<ReadonlyMap<string, Redacted.Redacted<string>>>(new Map());
   const loadToken = Effect.fn("github.cliCredential.loadToken")(function* (account: string) {
     const result = yield* capture(spawner, account, [
       "auth",
@@ -103,41 +161,54 @@ export const makeCliCredentialSource = Effect.fn("github.cliCredential.make")(fu
       "--user",
       account,
     ]);
-    const token = yield* requireOutput(account, result);
-    return Redacted.make(token);
+    return Redacted.make(yield* requireOutput(account, result));
+  });
+  const readToken = (account: string, scope: ReadonlyArray<string>, query: string) =>
+    capture(spawner, account, [
+      "auth",
+      "status",
+      "--hostname",
+      "github.com",
+      ...scope,
+      "--json",
+      "hosts",
+      "--jq",
+      query,
+    ]).pipe(
+      Effect.flatMap((result) => authenticatedLogin(account, result)),
+      Effect.flatMap(loadToken),
+    );
+  const rememberToken = (account: string, token: Redacted.Redacted<string>) =>
+    Ref.update(lastWorkingTokens, (tokens) => new Map(tokens).set(account, token));
+  const lastWorkingToken = Effect.fn("github.cliCredential.lastWorkingToken")(function* (
+    account: string,
+    error: CredentialError,
+  ) {
+    const token = (yield* Ref.get(lastWorkingTokens)).get(account);
+    if (!token) return yield* error;
+    yield* Effect.logWarning("GitHub CLI status read failed; the last working token stays in use", {
+      cause: error.message,
+    });
+    return token;
   });
   const load = Effect.fn("github.cliCredential.acquire")(function* (account: string) {
-    const result = yield* capture(spawner, account, [
-      "auth",
-      "status",
-      "--hostname",
-      "github.com",
-      "--json",
-      "hosts",
-      "--jq",
-      yield* accountStatusQuery(account),
-    ]);
-    const authenticatedAccount = yield* requireOutput(account, result);
-    return yield* loadToken(authenticatedAccount);
+    return yield* readToken(account, [], yield* accountStatusQuery(account)).pipe(
+      Effect.tap((token) => rememberToken(account, token)),
+      Effect.catchIf(
+        (error) => error.retryable,
+        (error) => lastWorkingToken(account, error),
+      ),
+    );
   });
   const cache = yield* Cache.makeWith(load, { capacity, timeToLive: acquisitionLifetime });
-  const acquire = (account: string) => Cache.get(cache, account);
   return {
-    acquire,
-    forget: (account: string) => Cache.invalidate(cache, account),
-    discover: capture(spawner, "github.com", [
-      "auth",
-      "status",
-      "--hostname",
-      "github.com",
-      "--active",
-      "--json",
-      "hosts",
-      "--jq",
-      statusQuery,
-    ]).pipe(
-      Effect.flatMap((result) => requireOutput("github.com", result)),
-      Effect.flatMap(loadToken),
-    ),
+    acquire: (account: string) => Cache.get(cache, account),
+    forget: (account: string) =>
+      Cache.invalidate(cache, account).pipe(
+        Effect.andThen(
+          Ref.update(lastWorkingTokens, (tokens) => new Map([...tokens].filter(([key]) => key !== account))),
+        ),
+      ),
+    discover: readToken("github.com", ["--active"], activeStatusQuery),
   };
 });
