@@ -1,0 +1,52 @@
+packages/claude-code/src/harness-ramp-router.test.ts
+  s_50628e448e1480::t_e5ed1251f9654a 1-60
+  s_50628e448e1480::t_f181aad4815f90 61-62
+packages/claude-code/GLOSSARY.md
+  s_50628e448e1480::t_87b7bb11ef8423 44
+  s_50628e448e1480::t_05e6e956497cf8 19-22
+packages/claude-code/src/harness-fixtures.ts
+  s_50628e448e1480::t_3c43d7279e4836 25
+  s_50628e448e1480::t_56496ccfe7b48f 503
+  s_50628e448e1480::t_88e3040a3424a7 345-346
+  s_50628e448e1480::t_e02cf6352f9989 51,55
+packages/claude-code/src/fixtures/fake-claude.mjs
+  s_50628e448e1480::t_6e0938c49cab57 88-89
+packages/claude-code/src/harness-environment.test.ts
+  s_50628e448e1480::t_c7c5fa02db416e 93
+  s_50628e448e1480::t_a63ec9e407a2b1 10
+packages/claude-code/src/harness.ts
+  s_50628e448e1480::t_7b051bd5aab238 384
+  s_50628e448e1480::t_d29d7ad10258ab 267
+  s_50628e448e1480::t_b6a6d4ee0d4ff7 369
+  s_50628e448e1480::t_61a2b88c7e8d5f 230
+  s_50628e448e1480::t_032a450c5512c8 32-35
+  s_50628e448e1480::t_5796732aeaf12e 434-437
+  s_50628e448e1480::t_bae0d8b7fd62ca 59-62,73-80,86-89,91-93,103-104,113-114,122-133
+  s_50628e448e1480::t_b6e2f3df521701 351-354,363
+  s_50628e448e1480::t_50069588e7e65a 448-449,451,457-458,460-461
+  s_50628e448e1480::t_3d1848d3a203a6 9
+  s_50628e448e1480::t_4ed3844ab10f30 283-284,286-289,292-293,296-299
+  s_50628e448e1480::t_4a3724aa8ba6f0 134-135
+packages/claude-code/src/harness-byok.test.ts
+  s_50628e448e1480::t_e6be1d729d062e 11-15
+packages/claude-code/src/harness-credential-fixtures.ts
+  s_50628e448e1480::t_e9cf2680d22123 1-92
+packages/claude-code/src/harness-host.test.ts
+  s_50628e448e1480::t_c1c960df9ca6f5 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "edaaf8d98659481bd54ff301c47b921532fa6b08",
+  "prompts": {},
+  "sessions": {
+    "s_50628e448e1480": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4f86bc00-c178-4b1b-9d26-b726c9258a79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
