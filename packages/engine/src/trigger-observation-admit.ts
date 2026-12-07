@@ -91,7 +91,7 @@ export const make = (
     const coordination = yield* Coordination;
     const store = yield* TriggerObservationStore;
     const registry = yield* WorkspaceRegistry;
-    const passesAssigneeGate = yield* AssigneeGate;
+    const { passesAssigneeGate } = yield* AssigneeGate;
     const filterNames = new Map(
       sources.flatMap(({ filters = [] }) => filters).map(({ key, name }) => [key, name]),
     );

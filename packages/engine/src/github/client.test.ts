@@ -1,12 +1,18 @@
 import { assert, describe, it, vi } from "@effect/vitest";
+import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
 import * as TestClock from "effect/testing/TestClock";
 
 import { GitHubClient } from "./client";
-import { jsonResponse, repo, requestUrl, withFetchClient } from "./client-fixtures";
+import { fetchLayer, jsonResponse, repo, requestUrl, withFetchClient } from "./client-fixtures";
 
-const connectedAccountFetch = vi.fn<typeof globalThis.fetch>(() =>
-  Promise.resolve(jsonResponse({ login: "connected-account" })),
+const connectedAccountFetch = vi.fn<typeof globalThis.fetch>((input, init) =>
+  Promise.resolve(
+    jsonResponse({
+      login: `${new Request(input, init).headers.get("authorization")?.split(" ").at(-1)}-account`,
+    }),
+  ),
 );
 
 const permissionPath = (login: string) => `/repos/colonylabs/cogwork/collaborators/${login}/permission`;
@@ -19,15 +25,30 @@ const permissionFetch = vi
   .mockResolvedValueOnce(jsonResponse({ permission: "write" }));
 
 describe("GitHub client", () => {
-  it.effect("reads the authenticated account login", () =>
+  const tokenEnv = { GITHUB_TOKEN: "test-token" };
+
+  it.effect("reads the authenticated account login once for each token", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      assert.strictEqual(yield* client.authenticatedLogin(repo), "connected-account");
-      const [input, init] = connectedAccountFetch.mock.calls[0] ?? [];
-      assert.isDefined(input);
-      const request = new Request(input, init);
-      assert.strictEqual(request.url, "https://api.github.com/user");
-    }).pipe(withFetchClient(connectedAccountFetch)),
+      const first = yield* client.authenticatedLogin(repo);
+      yield* TestClock.adjust("1 day");
+      const later = yield* client.authenticatedLogin({ ...repo, name: "other-repository" });
+      tokenEnv.GITHUB_TOKEN = "switched-token";
+      const switched = yield* client.authenticatedLogin(repo);
+
+      assert.deepStrictEqual(
+        [first, later, switched],
+        ["test-token-account", "test-token-account", "switched-token-account"],
+      );
+      assert.strictEqual(connectedAccountFetch.mock.calls.length, 2);
+    }).pipe(
+      Effect.provide(
+        Layer.merge(
+          fetchLayer(connectedAccountFetch),
+          ConfigProvider.layer(ConfigProvider.fromEnv({ env: tokenEnv })),
+        ),
+      ),
+    ),
   );
 
   it.effect("reads a collaborator's permission once for some minutes, and again after a failed read", () =>
