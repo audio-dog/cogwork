@@ -1,5 +1,5 @@
 import { type ConnectionId, connectionAccountOf, connectionSystemOf } from "@cogwork/contracts";
-import { CredentialStore, GitHub, Linear } from "@cogwork/engine";
+import { CredentialStore, CredentialStoreFile, GitHub, Linear } from "@cogwork/engine";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as HttpClient from "effect/http/HttpClient";
@@ -19,10 +19,10 @@ const directoryMode = 0o700;
 
 // Schema issues and platform errors quote the input that failed, which here is a secret (an access
 // token or an api key), so nothing below may put a cause message into a log line or a CredentialError.
-const decodeFile = Schema.decodeUnknownEffect(Schema.fromJsonString(CredentialStore.CredentialFileWire));
-const encodeFile = Schema.encodeEffect(Schema.fromJsonString(CredentialStore.CredentialFile));
+const decodeFile = Schema.decodeUnknownEffect(Schema.fromJsonString(CredentialStoreFile.CredentialFileWire));
+const encodeFile = Schema.encodeEffect(Schema.fromJsonString(CredentialStoreFile.CredentialFile));
 
-const emptyContents: CredentialStore.CredentialFileContents = {
+const emptyContents: CredentialStoreFile.CredentialFileContents = {
   credentials: [],
   providerKeys: [],
   connectionCredentials: [],
@@ -40,7 +40,7 @@ export const makeFileStore = Effect.fn("credentials.file")(function* (filePath: 
     if (!present) return emptyContents;
     return yield* fs.readFileString(filePath).pipe(
       Effect.flatMap(decodeFile),
-      Effect.map(CredentialStore.contentsOf),
+      Effect.map(CredentialStoreFile.contentsOf),
       Effect.tapError(() => Effect.logWarning("ignoring unreadable credential file", { path: filePath })),
       Effect.orElseSucceed(() => null),
     );
@@ -51,7 +51,7 @@ export const makeFileStore = Effect.fn("credentials.file")(function* (filePath: 
   // would truncate every other stored credential.
   const write = Effect.fn("credentials.write")(function* (
     account: string,
-    contents: CredentialStore.CredentialFileContents,
+    contents: CredentialStoreFile.CredentialFileContents,
   ) {
     const encoded = yield* encodeFile({
       version: 3,
@@ -97,7 +97,9 @@ export const makeFileStore = Effect.fn("credentials.file")(function* (filePath: 
 
   const update = Effect.fn("credentials.update")(function* (
     account: string,
-    change: (contents: CredentialStore.CredentialFileContents) => CredentialStore.CredentialFileContents,
+    change: (
+      contents: CredentialStoreFile.CredentialFileContents,
+    ) => CredentialStoreFile.CredentialFileContents,
   ) {
     return yield* writeGate.withPermit(
       Effect.gen(function* () {

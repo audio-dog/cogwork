@@ -373,7 +373,7 @@ export const serverLayer = (options: DaemonOptions) =>
         runLedger: ledgerLayer,
         controlStorePath: options.controlStorePath,
         userAgentsDir,
-        worktrees: worktreeManagerLayer,
+        worktrees: worktreeManagerLayer(options.socketPath),
         harnessRunners: runners,
         appVersion: "0.0.1",
         performanceEvidenceRoot: path.join(homeDir, "perf"),

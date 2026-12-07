@@ -250,24 +250,27 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     return yield* withTransientAttemptDeadline(consume(response));
   });
 
-  const tokenFor = Effect.fn("github.tokenFor")(function* (repo: GitHubRepoRef) {
+  const credentialFor = Effect.fn("github.credentialFor")(function* (repo: GitHubRepoRef) {
     if (repo.connectionId && credentialStore) {
-      const credential = yield* credentialStore
-        .bearerToken(githubConnectionAccount(repo.connectionId, repo.tokenEnv))
-        .pipe(
-          Effect.mapError((error) =>
-            permanentAttemptError(
-              new IssueTrackerError({
-                reason: "auth",
-                message: error.message,
-                writeMayHaveCommitted: false,
-              }),
-            ),
+      const account = githubConnectionAccount(repo.connectionId, repo.tokenEnv);
+      const credential = yield* credentialStore.bearerToken(account).pipe(
+        Effect.mapError((error) =>
+          permanentAttemptError(
+            new IssueTrackerError({
+              reason: error.retryable ? "unavailable" : "auth",
+              message: error.message,
+              writeMayHaveCommitted: false,
+            }),
           ),
-        );
-      return credential.token;
+        ),
+      );
+      const forgetRefusedCliToken = (error: IssueTrackerError) => {
+        const refusedCliToken = error.reason === "auth" && credential.source === "github-cli";
+        return refusedCliToken ? credentialStore.invalidate(account) : Effect.void;
+      };
+      return { token: credential.token, forgetRefusedCliToken };
     }
-    return yield* Effect.mapError(Config.Redacted(repo.tokenEnv), () =>
+    const token = yield* Effect.mapError(Config.Redacted(repo.tokenEnv), () =>
       permanentAttemptError(
         new IssueTrackerError({
           reason: "auth",
@@ -276,6 +279,7 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
         }),
       ),
     );
+    return { token, forgetRefusedCliToken: () => Effect.void };
   });
 
   const send = Effect.fn("github.send")(function* <A>(
@@ -284,7 +288,10 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     consume: ConsumeResponse<A>,
     missingStatuses: ReadonlyArray<number> = [],
   ) {
-    return yield* execute(request, yield* tokenFor(repo), consume, missingStatuses);
+    const { token, forgetRefusedCliToken } = yield* credentialFor(repo);
+    return yield* execute(request, token, consume, missingStatuses).pipe(
+      Effect.tapError((error) => forgetRefusedCliToken(error.error)),
+    );
   });
 
   const fetchJsonResponse = Effect.fn("github.fetchJsonResponse")(function* (
@@ -431,7 +438,7 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
 
   return {
     execute,
-    tokenFor,
+    credentialFor,
     send,
     fetchJsonResponse,
     fetchJson,

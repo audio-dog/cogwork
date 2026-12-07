@@ -96,40 +96,6 @@ export const StoredConnectionCredential = Schema.TaggedUnion({
 });
 export type StoredConnectionCredential = typeof StoredConnectionCredential.Type;
 
-const CredentialFileV1 = Schema.Struct({
-  version: Schema.Literal(1),
-  credentials: Schema.Array(StoredCredential),
-});
-
-const CredentialFileV2 = Schema.Struct({
-  version: Schema.Literal(2),
-  credentials: Schema.Array(StoredCredential),
-  providerKeys: Schema.Array(StoredProviderKey),
-});
-
-export const CredentialFile = Schema.Struct({
-  version: Schema.Literal(3),
-  credentials: Schema.Array(StoredCredential),
-  providerKeys: Schema.Array(StoredProviderKey),
-  connectionCredentials: Schema.Array(StoredConnectionCredential),
-});
-export type CredentialFile = typeof CredentialFile.Type;
-
-export const CredentialFileWire = Schema.Union([CredentialFile, CredentialFileV2, CredentialFileV1]);
-export type CredentialFileWire = typeof CredentialFileWire.Type;
-
-export interface CredentialFileContents {
-  readonly credentials: ReadonlyArray<StoredCredential>;
-  readonly providerKeys: ReadonlyArray<StoredProviderKey>;
-  readonly connectionCredentials: ReadonlyArray<StoredConnectionCredential>;
-}
-
-export const contentsOf = (file: CredentialFileWire): CredentialFileContents => ({
-  credentials: file.credentials,
-  providerKeys: file.version === 1 ? [] : file.providerKeys,
-  connectionCredentials: file.version === 3 ? file.connectionCredentials : [],
-});
-
 export interface CredentialIdentity {
   readonly organization: string;
   readonly actorUserId: string;
@@ -376,9 +342,14 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
 
   const loadProviderKeys = sources.stored.loadProviderKeys ?? Effect.succeed([]);
 
+  const forgetGitHubCliAccount = (account: string | null) => {
+    if (account === null) return Effect.void;
+    return sources.githubCli?.forget(account) ?? Effect.void;
+  };
+
   const forgetGitHubCliToken = (connectionId: ConnectionId, source: ConnectionSource) => {
     if (!Predicate.isTagged(source, "GitHubCli")) return Effect.void;
-    return sources.githubCli?.forget(connectionAccountOf(connectionId)) ?? Effect.void;
+    return forgetGitHubCliAccount(connectionAccountOf(connectionId));
   };
 
   const configureConnection = Effect.fn("CredentialStore.configureConnection")(function* (
@@ -471,7 +442,11 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
     resolveSource: (account, source) => resolveSource(account, source).pipe(annotateAccount(account.key)),
     persist: sources.stored.save,
     withStoredCredential,
-    invalidate: (account) => sources.clientCredentials?.forget(account) ?? Effect.void,
+    invalidate: (account) =>
+      Effect.andThen(
+        sources.clientCredentials?.forget(account) ?? Effect.void,
+        forgetGitHubCliAccount(account.issueTracker === "github" ? account.organization : null),
+      ),
     providerKey,
     persistProviderKey: (key) =>
       sources.stored.saveProviderKey?.(key) ??

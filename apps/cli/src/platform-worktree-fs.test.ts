@@ -44,12 +44,15 @@ describe("worktree setup commands", () => {
   layer(setupFailureLayer)((it) => {
     it.effect.each(setupCommandFailures)(
       "reports $expectedMessage when $command fails",
-      ({ command, expectedMessage }) =>
+      ({ command, expectedMessage, expectedOutput }) =>
         Effect.gen(function* () {
           const fs = yield* WorktreeFs.WorktreeFs;
           const error = yield* Effect.flip(fs.runCommand("/repo", command));
 
-          assert.strictEqual(error.message, expectedMessage);
+          assert.deepStrictEqual(
+            { message: error.message, output: error.output },
+            { message: expectedMessage, output: expectedOutput },
+          );
         }),
     );
   });

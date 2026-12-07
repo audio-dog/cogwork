@@ -285,6 +285,10 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     capacity: authenticatedLoginCapacity,
     timeToLive: authenticatedLoginTimeToLive,
   });
+  const authenticatedLogin = Effect.fn("github.authenticatedLogin")(function* (repo: GitHubRepoRef) {
+    const { token, forgetRefusedCliToken } = yield* withTransientRetry(transport.credentialFor(repo));
+    return yield* Cache.get(authenticatedLogins, token).pipe(Effect.tapError(forgetRefusedCliToken));
+  });
   const collaboratorPermissions = yield* Cache.makeWith(readCollaboratorPermission, {
     capacity: collaboratorPermissionCapacity,
     timeToLive: collaboratorPermissionTimeToLive,
@@ -295,10 +299,7 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
       Cache.get(actionsJobLogExcerpts, actionsJobKeyOf(repo, jobId)),
     collaboratorPermission: (repo: GitHubRepoRef, login: string) =>
       Cache.get(collaboratorPermissions, collaboratorKeyOf(repo, login)),
-    authenticatedLogin: (repo: GitHubRepoRef) =>
-      withTransientRetry(transport.tokenFor(repo)).pipe(
-        Effect.flatMap((token) => Cache.get(authenticatedLogins, token)),
-      ),
+    authenticatedLogin,
     ...issues,
     ...pulls,
     ...stacks,

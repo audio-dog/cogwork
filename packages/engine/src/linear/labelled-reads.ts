@@ -1,12 +1,11 @@
 import type { WorkspaceId } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
-import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
-import { providerModifiedSinceGraceMillis, providerPollInterval } from "../provider-trigger-source";
+import { fullPassPolls, providerModifiedSinceGraceMillis } from "../provider-trigger-source";
 import type { LinearClientService } from "./client";
 import type { LabelledIssue } from "./client-issue-mapping";
 import { isResolvedState, issuePageSize } from "./client-queries";
@@ -25,7 +24,6 @@ interface LabelledLevel {
 }
 
 const designTargetIssues = 10_000;
-const fullPassPolls = Duration.toMillis(Duration.minutes(15)) / Duration.toMillis(providerPollInterval);
 const rollingPagesPerPoll = Math.ceil(designTargetIssues / issuePageSize / fullPassPolls);
 
 const holdsLabel = (scope: LabelScope) => (issue: LabelledIssue) => {
