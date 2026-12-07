@@ -5,6 +5,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import { IssueTrackerError } from "../issue-tracker";
+import type { RequestCaller } from "../request-budget";
 import type {
   GitHubIssueCreateInput,
   GitHubRepoRef,
@@ -36,10 +37,10 @@ import {
   parseIssues,
   toRawIssue,
 } from "./client-responses";
+import { isoMillis } from "../time";
 import {
   acceptResponse,
   type GitHubTransport,
-  isoMillis,
   repoPath,
   toUnavailable,
   unavailable,
@@ -114,7 +115,7 @@ export const make = (transport: GitHubTransport) => {
     path: string,
     enforceAdmissionLimit: boolean,
     state?: IssueCommentPages,
-  ) => Effect.Effect<ReadonlyArray<RawIssueComment>, IssueTrackerError> = Effect.fn(
+  ) => Effect.Effect<ReadonlyArray<RawIssueComment>, IssueTrackerError, RequestCaller> = Effect.fn(
     "github.collectIssueCommentPages",
   )(function* (
     repo,
@@ -193,7 +194,7 @@ export const make = (transport: GitHubTransport) => {
   });
 
   const listUserLogins = (repo: GitHubRepoRef, pathFor: (page: number) => string) => {
-    const collect: (page?: number) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError> = Effect.fn(
+    const collect: (page?: number) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError, RequestCaller> = Effect.fn(
       "github.collectUserPages",
     )(function* (page = 1) {
       const json = yield* fetchJson(repo, repoPath(repo, pathFor(page)));
@@ -217,7 +218,7 @@ export const make = (transport: GitHubTransport) => {
   });
 
   const listLabels = Effect.fn("github.listLabels")(function* (repo: GitHubRepoRef) {
-    const collect: (page?: number) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError> = Effect.fn(
+    const collect: (page?: number) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError, RequestCaller> = Effect.fn(
       "github.collectLabelPages",
     )(function* (page = 1) {
       const json = yield* fetchJson(repo, repoPath(repo, `/labels?per_page=100&page=${page}`));
@@ -269,7 +270,7 @@ export const make = (transport: GitHubTransport) => {
   const collectIssueFieldValuePages: (
     repo: GitHubRepoRef,
     states: ReadonlyArray<IssueFieldValueState>,
-  ) => Effect.Effect<ReadonlyArray<IssueFieldValueState>, IssueTrackerError> = Effect.fn(
+  ) => Effect.Effect<ReadonlyArray<IssueFieldValueState>, IssueTrackerError, RequestCaller> = Effect.fn(
     "github.collectIssueFieldValuePages",
   )(function* (repo, states) {
     const pending = states.filter((state) => state.cursor !== null);
@@ -305,7 +306,7 @@ export const make = (transport: GitHubTransport) => {
     repo: GitHubRepoRef,
     query: IssueQuery,
     page?: number,
-  ) => Effect.Effect<ReadonlyArray<RawIssue>, IssueTrackerError> = Effect.fn("github.collectIssuePages")(
+  ) => Effect.Effect<ReadonlyArray<RawIssue>, IssueTrackerError, RequestCaller> = Effect.fn("github.collectIssuePages")(
     function* (repo, query, page = 1) {
       const json = yield* fetchJson(repo, repoPath(repo, issuePagePath(query, page)));
       const current = yield* parseIssues(repo, json);
@@ -391,7 +392,7 @@ export const make = (transport: GitHubTransport) => {
       repo: GitHubRepoRef,
       issueNumber: number,
     ) {
-      const collect: (page?: number) => Effect.Effect<ReadonlyArray<RawIssueEvent>, IssueTrackerError> =
+      const collect: (page?: number) => Effect.Effect<ReadonlyArray<RawIssueEvent>, IssueTrackerError, RequestCaller> =
         Effect.fn("github.collectIssueEventPages")(function* (page = 1) {
           const json = yield* fetchJson(
             repo,

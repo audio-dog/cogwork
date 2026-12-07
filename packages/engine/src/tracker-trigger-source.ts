@@ -13,6 +13,7 @@ import * as Arr from "effect/Array";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Stream from "effect/Stream";
 
 import {
   emptyTriggerRead,
@@ -23,6 +24,7 @@ import {
   type TrackerProse,
   type TrackerTargetRead,
 } from "./issue-tracker";
+import { RequestCaller } from "./request-budget";
 import type { RegisteredWorkspace, RegistryState } from "./projector";
 import { itemReportOf, providerPollingStream, type WorkspaceConditions } from "./provider-polling-stream";
 import {
@@ -218,7 +220,7 @@ export const trackerTriggerSourceOf = (
     selected: ReadonlyArray<TriggerSubscription>,
     item: ListedTrackerItem,
     kept: ItemReads | undefined,
-    pullRequests: Effect.Effect<ReadonlyArray<OpenPullRequest>, IssueTrackerError>,
+    pullRequests: Effect.Effect<ReadonlyArray<OpenPullRequest>, IssueTrackerError, RequestCaller>,
     now: number,
   ) {
     const labelMatch = (subscription: TriggerSubscription) => {
@@ -446,8 +448,9 @@ export const trackerTriggerSourceOf = (
         read: (workspace, cursor) => readWorkspace(cursor ?? emptyPollState, subscriptions, workspace),
         readReport: (item) => readItemReport(subscriptions, item),
         reportHealth,
-      }),
-    readItem,
+      }).pipe(Stream.provideService(RequestCaller, "trigger-poll")),
+    readItem: (event: TriggerEvent, subscription: TriggerSubscription) =>
+      readItem(event, subscription).pipe(Effect.provideService(RequestCaller, "live-recheck")),
     startOver: pollingStream.startOver,
     readNow: pollingStream.readNow,
   };

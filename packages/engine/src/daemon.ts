@@ -18,6 +18,7 @@ import { DaemonEventPublisher } from "./event-publisher";
 import { PerformanceHealthSource } from "./performance-health-source";
 import { reportDaemonProcessHealth } from "./performance-metrics";
 import { PerformanceRegressionSensor } from "./performance-regression-sensor";
+import { RequestCaller } from "./request-budget";
 import { type DrainOptions, Scheduler } from "./scheduler";
 import { WorkflowRun } from "./workflow-run";
 import { maintainWorktrees } from "./worktree-maintenance";
@@ -31,6 +32,7 @@ export const principalMiddlewareLayer = Layer.succeed(PrincipalMiddleware)(
 export const serverLayer = <E, R>(adapters: HostAdapters<E, R>) =>
   RpcServer.layer(DaemonRpcs).pipe(
     Layer.provide(handlersLayer),
+    Layer.provide(Layer.succeed(RequestCaller, "run-critical")),
     Layer.provide(principalMiddlewareLayer),
     Layer.provide(adapters.transport),
     Layer.provide(serializationLayer),
@@ -65,7 +67,7 @@ const maintenanceTick = Effect.fn("Daemon.maintenanceHeartbeat")(function* () {
   );
   yield* continueAfterHeartbeatFailure(parkItemsStackedOnClosed(), "stacked-on pull request check failed");
   yield* maintainWorktrees();
-});
+}, Effect.provideService(RequestCaller, "maintenance"));
 
 const maintenanceHeartbeat = (pollIntervalMillis: number) =>
   continueAfterHeartbeatFailure(maintenanceTick(), "maintenance heartbeat failed").pipe(

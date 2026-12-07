@@ -23,6 +23,7 @@ import type { TriggerAdmission } from "./trigger-observation-admission";
 import type { TargetContext } from "./workflow-action-entry";
 import { actionEntryFor } from "./workflow-action-registry";
 import { PullRequestReadiness, WorktreeManager } from "./worktree";
+import { RequestCaller } from "./request-budget";
 
 const item = WorkItemId.make("#901");
 const currentPullRequestActions = [
@@ -142,6 +143,7 @@ describe("Source control Action entries", () => {
       );
       assert.strictEqual(elsewhere.message, "Workspace other does not bind github");
     }).pipe(
+      Effect.provideService(RequestCaller, "run-critical"),
       Effect.provide(
         Layer.mock(WorktreeManager, {
           pullRequestReadiness: (_workspace, _item, headBranch = "") =>
@@ -170,7 +172,7 @@ describe("Source control Action entries", () => {
           "The action cannot target this pull request in the selected Workspace",
         );
       }
-    }),
+    }).pipe(Effect.provideService(RequestCaller, "run-critical")),
   );
 
   it.effect("refuses a named pull request that was not read, or whose head moved after the read", () =>
@@ -183,6 +185,6 @@ describe("Source control Action entries", () => {
         assert.strictEqual(moved._tag, "WorkflowActionPlanDecodeError");
         assert.strictEqual(moved.message, "Pull request #826 received a new commit after it was read");
       }
-    }),
+    }).pipe(Effect.provideService(RequestCaller, "run-critical")),
   );
 });

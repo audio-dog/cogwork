@@ -6,6 +6,7 @@ import { Coordination } from "./coordination";
 import type { HarnessRunnerEnv } from "./harness";
 import { IssueTracker } from "./issue-tracker";
 import { WorkspaceRegistry } from "./registry-service";
+import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { SlackWrite } from "./slack-write";
 import { SourceControlProvider } from "./source-control";
@@ -38,6 +39,7 @@ export const make = Effect.fn("WorkflowRun.makeExecutionContext")(function* () {
     Context.add(WorkspaceRegistry, registry),
     Context.add(SlackWrite, slack),
     Context.add(TriggerObservationStore, observationStore),
+    Context.add(RequestCaller, "run-critical"),
   );
   const sourceControlExecutionContext =
     sourceControl === null

@@ -17,6 +17,7 @@ import type { TriggerAdmission } from "./trigger-observation-admission";
 import type { EngineToolName } from "./workflow-action-entry";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorktreeManager } from "./worktree";
+import { RequestCaller } from "./request-budget";
 import * as WorktreeSetupTool from "./worktree-setup-tool";
 
 export interface RunWorktree {
@@ -87,6 +88,7 @@ export const make = Effect.gen(function* () {
           Effect.provideService(WorktreeManager, worktrees),
           Effect.provideService(WorkflowArtifactStore, artifacts),
           Effect.provideService(Coordination, coordination),
+          Effect.provideService(RequestCaller, "run-critical"),
         );
     return [PublishPullRequestTool.make(publish, runPromise)];
   });

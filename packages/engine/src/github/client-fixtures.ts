@@ -4,6 +4,8 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 import type * as Schema from "effect/Schema";
 
+import * as RequestBudget from "../request-budget";
+import { runCriticalCaller } from "../testing/request-caller";
 import { layer as clientLayer, type GitHubRepoRef } from "./client";
 
 export const repo: GitHubRepoRef = {
@@ -52,7 +54,11 @@ const fetchHttpClientLayer = (fetch: typeof globalThis.fetch) =>
   Layer.provide(FetchHttpClient.layer, Layer.succeed(FetchHttpClient.Fetch, fetch));
 
 export const fetchLayer = (fetch: typeof globalThis.fetch) =>
-  Layer.merge(clientLayer.pipe(Layer.provide(fetchHttpClientLayer(fetch))), configLayer);
+  Layer.mergeAll(
+    clientLayer.pipe(Layer.provide(fetchHttpClientLayer(fetch)), Layer.provideMerge(RequestBudget.layer)),
+    configLayer,
+    runCriticalCaller,
+  );
 
 export const withFetchClient =
   (fetch: typeof globalThis.fetch) =>

@@ -1,4 +1,4 @@
-import type { ConnectionId } from "@cogwork/contracts";
+import type { CallerClass, ConnectionId } from "@cogwork/contracts";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
@@ -11,6 +11,7 @@ import * as Layer from "effect/Layer";
 import type * as Redacted from "effect/Redacted";
 
 import type { IssueTrackerError } from "../issue-tracker";
+import { RequestCaller } from "../request-budget";
 import type { PullRequestStack } from "../source-control";
 import { actionsJobLogExcerpt } from "./actions-job-log";
 import * as IssueClient from "./client-issues";
@@ -192,15 +193,17 @@ class CollaboratorKey extends Data.Class<{
   readonly tokenEnv: string;
   readonly connectionId?: ConnectionId;
   readonly login: string;
+  readonly caller: CallerClass;
 }> {}
 
-const collaboratorKeyOf = (repo: GitHubRepoRef, login: string) =>
+const collaboratorKeyOf = (repo: GitHubRepoRef, login: string, caller: CallerClass) =>
   new CollaboratorKey({
     owner: repo.owner,
     name: repo.name,
     tokenEnv: repo.tokenEnv,
     connectionId: repo.connectionId,
     login,
+    caller,
   });
 
 const collaboratorPermissionCapacity = 500;
@@ -214,15 +217,17 @@ class ActionsJobKey extends Data.Class<{
   readonly tokenEnv: string;
   readonly connectionId?: ConnectionId;
   readonly jobId: number;
+  readonly caller: CallerClass;
 }> {}
 
-const actionsJobKeyOf = (repo: GitHubRepoRef, jobId: number) =>
+const actionsJobKeyOf = (repo: GitHubRepoRef, jobId: number, caller: CallerClass) =>
   new ActionsJobKey({
     owner: repo.owner,
     name: repo.name,
     tokenEnv: repo.tokenEnv,
     connectionId: repo.connectionId,
     jobId,
+    caller,
   });
 
 const actionsJobLogCapacity = 200;
@@ -246,7 +251,7 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
       ),
     );
     return actionsJobLogExcerpt(log);
-  });
+  }, (effect, key) => Effect.provideService(effect, RequestCaller, key.caller));
   const readCollaboratorPermission = Effect.fn("github.readCollaboratorPermission")(function* (
     key: CollaboratorKey,
   ) {
@@ -259,7 +264,7 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     );
     const { permission } = yield* Effect.mapError(decodeCollaboratorPermission(json), toUnavailable);
     return permission;
-  });
+  }, (effect, key) => Effect.provideService(effect, RequestCaller, key.caller));
   const issues = IssueClient.make(transport);
   const pulls = PullClient.make(transport);
   const stacks = StackClient.make(transport);
@@ -273,10 +278,15 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
   });
 
   return {
-    getActionsJobLogExcerpt: (repo: GitHubRepoRef, jobId: number) =>
-      Cache.get(actionsJobLogExcerpts, actionsJobKeyOf(repo, jobId)),
-    collaboratorPermission: (repo: GitHubRepoRef, login: string) =>
-      Cache.get(collaboratorPermissions, collaboratorKeyOf(repo, login)),
+    getActionsJobLogExcerpt: Effect.fn("github.getActionsJobLogExcerpt")(function* (
+      repo: GitHubRepoRef,
+      jobId: number,
+    ) {
+      return yield* Cache.get(actionsJobLogExcerpts, actionsJobKeyOf(repo, jobId, yield* RequestCaller));
+    }),
+    collaboratorPermission: Effect.fn("github.collaboratorPermission")(function* (repo: GitHubRepoRef, login: string) {
+      return yield* Cache.get(collaboratorPermissions, collaboratorKeyOf(repo, login, yield* RequestCaller));
+    }),
     authenticatedLogin: Effect.fn("github.authenticatedLogin")(function* (repo: GitHubRepoRef) {
       const json = yield* withTransientRetry(
         send(repo, HttpClientRequest.get("https://api.github.com/user"), (response) => response.json),

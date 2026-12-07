@@ -7,6 +7,7 @@ import * as Stream from "effect/Stream";
 
 import { CredentialStore, type CredentialStoreService } from "../credential-store";
 import { IssueTrackerError } from "../issue-tracker";
+import type { RequestCaller } from "../request-budget";
 import {
   classifyCreateFailure,
   markWriteMayHaveCommitted,
@@ -136,7 +137,7 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
   });
 
   const listActiveUsers = Effect.fn("linear.listActiveUsers")(function* (ref: LinearTeamRef) {
-    const collect: (after?: string | null) => Effect.Effect<ReadonlyArray<LinearUser>, IssueTrackerError> =
+    const collect: (after?: string | null) => Effect.Effect<ReadonlyArray<LinearUser>, IssueTrackerError, RequestCaller> =
       Effect.fn("linear.collectActiveUserPages")(function* (after = null) {
         const data = yield* rawData(ref, activeUsersQuery, { after });
         const { users } = yield* Effect.mapError(decodeActiveUsers(data), toUnavailable);
@@ -149,7 +150,7 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
   });
 
   const listTeams = Effect.fn("linear.listTeams")(function* (ref: LinearAccountRef) {
-    const collect: (after?: string | null) => Effect.Effect<ReadonlyArray<RawTeam>, IssueTrackerError> =
+    const collect: (after?: string | null) => Effect.Effect<ReadonlyArray<RawTeam>, IssueTrackerError, RequestCaller> =
       Effect.fn("linear.collectTeamPages")(function* (after = null) {
         const page = yield* call(ref, (sdk) =>
           sdk.teams({ first: 250, after }).then((teams) => ({
@@ -280,7 +281,7 @@ const make = Effect.fn("linear.client.make")(function* (credentials: CredentialS
     });
     return withPaginationDeadline(
       "comment",
-      Stream.paginate<CommentPaginationState, CommentPage, IssueTrackerError>(
+      Stream.paginate<CommentPaginationState, CommentPage, IssueTrackerError, RequestCaller>(
         { after: null, seen: new Set(), commentCount: 0, proseBytes: 0 },
         loadPage,
       ).pipe(

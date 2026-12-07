@@ -1,11 +1,14 @@
 import {
   type ControlStore,
   type DaemonStatus,
+  type RequestBudgetStatus,
   type SchedulerStats,
   type WorkspaceId,
   type WorkspaceInfo,
   workspaceLabel,
 } from "@cogwork/contracts";
+
+import * as DateTime from "effect/DateTime";
 
 import { readyToMergeText } from "./read-model-item";
 import { terminalLine } from "./terminal-text";
@@ -47,6 +50,21 @@ export const formatScheduler = (scheduler: SchedulerStats) => {
   return `scheduler: ${scheduler.globalInFlight}/${scheduler.globalLimit} in-flight · budget ${scheduler.dailyBudgetUsed}/${scheduler.dailyBudgetLimit}${paused}${suffix}`;
 };
 
+const isoOf = (millis: number) => DateTime.formatIso(DateTime.makeUnsafe(millis));
+
+const requestBudgetLines = (budget: RequestBudgetStatus) => [
+  `  - ${terminalLine(budget.credential)}`,
+  ...budget.limits.map(
+    ({ resource, limit, remaining, resetAtMillis }) =>
+      `      ${resource}: ${remaining}/${limit} left · resets ${isoOf(resetAtMillis)}`,
+  ),
+  ...(budget.heldUntilMillis === null ? [] : [`      held until ${isoOf(budget.heldUntilMillis)}`]),
+  `      last hour: ${budget.lastHour.map(({ caller, requests }) => `${caller} ${requests}`).join(" · ")}`,
+];
+
+export const formatRequestBudgets = (budgets: ReadonlyArray<RequestBudgetStatus>) =>
+  budgets.length === 0 ? [] : ["request budgets:", ...budgets.flatMap(requestBudgetLines)];
+
 const daemonLimitLines = (controlStore: ControlStore) => [
   `global-concurrency: ${controlStore.daemonLimits.globalConcurrency}`,
   `per-workspace-concurrency: ${controlStore.daemonLimits.perWorkspaceConcurrency}`,
@@ -70,6 +88,7 @@ export const formatStatus = (status: DaemonStatus) => {
   return [
     header,
     formatScheduler(status.scheduler),
+    ...formatRequestBudgets(status.requestBudgets),
     ...(status.eventBusDroppedEvents === 0
       ? []
       : [`event bus: ${status.eventBusDroppedEvents} dropped events`]),

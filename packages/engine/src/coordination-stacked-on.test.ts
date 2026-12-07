@@ -26,6 +26,7 @@ import { withParkNotices } from "./park-notice";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { emptyService, type PullRequestState, SourceControlProvider } from "./source-control";
 import { temporaryControlStoreLayer } from "./testing/temporary-control-store";
+import { runCriticalCaller } from "./testing/request-caller";
 
 class Probe extends Context.Service<
   Probe,
@@ -89,7 +90,7 @@ const probe = Layer.effect(
 
 const environment = (state: Effect.Effect<PullRequestState, IssueTrackerError>) =>
   Layer.effect(Coordination, withParkNotices(makeControlStoreCoordination)).pipe(
-    Layer.provideMerge(Layer.mergeAll(tracker, sourceControl(state), registry, temporaryControlStoreLayer)),
+    Layer.provideMerge(Layer.mergeAll(tracker, sourceControl(state), registry, temporaryControlStoreLayer, runCriticalCaller)),
     Layer.provideMerge(probe),
     Layer.provideMerge(NodeServices.layer),
   );

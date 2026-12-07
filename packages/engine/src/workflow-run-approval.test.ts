@@ -41,6 +41,7 @@ import {
   workflowServiceFor,
 } from "./workflow-run-documents-fixtures";
 import { probedRequirements, refusedRunUpdates, requirements, testProgram } from "./workflow-run-fixtures";
+import { RequestCaller } from "./request-budget";
 
 describe("WorkflowRun", () => {
   it.effect("refuses approval when the displayed plan digest is stale", () =>
@@ -390,7 +391,7 @@ describe("WorkflowRun", () => {
         endedAtMillis: 2,
       });
       assert.isEmpty(yield* refusedRunUpdates());
-    }).pipe(Effect.provide(probedRequirements), Effect.scoped),
+    }).pipe(Effect.provide(probedRequirements), Effect.provideService(RequestCaller, "run-critical"), Effect.scoped),
   );
 
   it.effect("rejects an approval plan as Stop and records the person's note", () =>

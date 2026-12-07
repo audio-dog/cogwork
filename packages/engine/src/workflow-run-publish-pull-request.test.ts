@@ -40,6 +40,7 @@ import { admission } from "./workflow-run-admissions-fixtures";
 import { decodeWorkItem, document, workflowServiceFor } from "./workflow-run-documents-fixtures";
 import { previousResultIssues, requirements, resultEvent, testProgram } from "./workflow-run-fixtures";
 import { PullRequestReadiness, WorktreeManager } from "./worktree";
+import { RequestCaller } from "./request-budget";
 
 const publishEntry = WorkflowCatalogKey.make("github.agent-publishes-pull-request");
 
@@ -458,6 +459,7 @@ describe("WorkflowRun", () => {
         },
       );
     }).pipe(
+      Effect.provideService(RequestCaller, "run-critical"),
       Effect.provide(
         Layer.merge(
           Layer.mock(WorktreeManager, {

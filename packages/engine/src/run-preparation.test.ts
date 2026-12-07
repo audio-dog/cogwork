@@ -50,6 +50,7 @@ import {
 import { TriggerAdmission } from "./trigger-observation-admission";
 import { memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
 import { type EnsureOptions, WorktreeManager } from "./worktree";
+import { RequestCaller } from "./request-budget";
 
 const harnessName = HarnessName.make("scripted");
 const signedOutHarness = HarnessName.make("signed-out");
@@ -294,7 +295,7 @@ describe("Run preparation", () => {
           handback: handbacks[0] ?? null,
         },
       );
-    }).pipe(Effect.provide(testLayer(handbacks)), Effect.scoped),
+    }).pipe(Effect.provideService(RequestCaller, "run-critical"), Effect.provide(testLayer(handbacks)), Effect.scoped),
   );
 
   const stackedOn = StackedOn.make({ pullRequest: 41, headBranch: BranchName.make("41-below"), stack: 7 });
@@ -310,7 +311,7 @@ describe("Run preparation", () => {
         ensured.map((options) => options?.startPoint),
         [stackedOn.headBranch],
       );
-    }).pipe(Effect.provide(testLayer([], { stackedOn })), Effect.scoped),
+    }).pipe(Effect.provideService(RequestCaller, "run-critical"), Effect.provide(testLayer([], { stackedOn })), Effect.scoped),
   );
 
   const githubNeed = NeedIdentity.make("connection:github");

@@ -162,6 +162,37 @@ describe("Provider poll stream", () => {
       }),
   );
 
+  it.effect("starts the next poll of a Workspace after the reset that its rate-limited read names", () =>
+    Effect.gen(function* () {
+      const { polled, observing } = yield* observeWorkspaces(
+        [slow],
+        new Map<WorkspaceId, PollRead>([
+          [
+            slowId,
+            (poll) =>
+              poll === 1
+                ? Effect.fail(
+                    new IssueTrackerError({
+                      reason: "rate-limited",
+                      message: "the request budget stops trigger-poll requests",
+                      retryAfterMillis: 600_000,
+                    }),
+                  )
+                : Effect.succeed(readOf([])),
+          ],
+        ]),
+      );
+      yield* TestClock.adjust("9 minutes");
+      const beforeReset = (yield* Ref.get(polled)).length;
+      yield* TestClock.adjust("1 minute");
+      yield* Effect.yieldNow;
+      const afterReset = (yield* Ref.get(polled)).length;
+      yield* Fiber.interrupt(observing);
+
+      assert.deepStrictEqual([beforeReset, afterReset], [1, 2]);
+    }),
+  );
+
   it.effect("ends a Condition state only on a read of its own Workspace", () =>
     Effect.gen(function* () {
       const secondSlowRead = yield* Latch.make(false);

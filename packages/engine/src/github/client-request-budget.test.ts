@@ -1,0 +1,103 @@
+import { ConnectionId } from "@cogwork/contracts";
+import { assert, describe, it, vi } from "@effect/vitest";
+import * as Effect from "effect/Effect";
+import { TestClock } from "effect/testing";
+
+import { RequestBudget, RequestCaller } from "../request-budget";
+import { GitHubClient } from "./client";
+import { issueResponse, jsonResponse, repo, withFetchClient } from "./client-fixtures";
+
+const resetSeconds = 600;
+
+const respondingWithRemaining = (remaining: number) =>
+  vi.fn<typeof globalThis.fetch>(() =>
+    Promise.resolve(
+      jsonResponse(issueResponse(1), 200, {
+        "x-ratelimit-remaining": String(remaining),
+        "x-ratelimit-used": String(5000 - remaining),
+        "x-ratelimit-reset": String(resetSeconds),
+        "x-ratelimit-resource": "core",
+      }),
+    ),
+  );
+
+const readIssueAs = (caller: RequestCaller["Service"], target = repo) =>
+  Effect.gen(function* () {
+    const client = yield* GitHubClient;
+    return yield* client.readIssue(target, 1);
+  }).pipe(Effect.provideService(RequestCaller, caller));
+
+describe("GitHub request budget", () => {
+  const belowReserveFetch = respondingWithRemaining(400);
+
+  it.effect("holds Trigger poll requests below the reserve until the reset and sends Run-critical ones", () =>
+    Effect.gen(function* () {
+      yield* readIssueAs("run-critical");
+      const refused = yield* Effect.flip(readIssueAs("trigger-poll"));
+      yield* readIssueAs("run-critical");
+      const sentBeforeReset = belowReserveFetch.mock.calls.length;
+      yield* TestClock.adjust(`${resetSeconds} seconds`);
+      yield* readIssueAs("trigger-poll");
+
+      assert.deepStrictEqual(
+        [refused.reason, refused.retryAfterMillis, sentBeforeReset, belowReserveFetch.mock.calls.length],
+        ["rate-limited", resetSeconds * 1000, 2, 3],
+      );
+    }).pipe(withFetchClient(belowReserveFetch)),
+  );
+
+  const usedUpFetch = respondingWithRemaining(0);
+
+  it.effect("sends no request of any class before the reset once nothing remains", () =>
+    Effect.gen(function* () {
+      yield* readIssueAs("run-critical");
+      const refused = yield* Effect.flip(readIssueAs("run-critical"));
+      const sentBeforeReset = usedUpFetch.mock.calls.length;
+      yield* TestClock.adjust(`${resetSeconds} seconds`);
+      yield* readIssueAs("run-critical");
+
+      assert.deepStrictEqual(
+        [refused.reason, refused.message.includes("1970-01-01T00:10:00.000Z"), sentBeforeReset],
+        ["rate-limited", true, 1],
+      );
+      assert.strictEqual(usedUpFetch.mock.calls.length, 2);
+    }).pipe(withFetchClient(usedUpFetch)),
+  );
+
+  const sharedTokenFetch = respondingWithRemaining(0);
+  const connected = (connection: string, owner: string) => ({
+    ...repo,
+    owner,
+    connectionId: ConnectionId.make(connection),
+  });
+
+  it.effect("shares one budget between Workspaces on one token and keeps a second token apart", () =>
+    Effect.gen(function* () {
+      yield* readIssueAs("run-critical", connected("github/one", "first"));
+      const sameToken = yield* Effect.flip(readIssueAs("run-critical", connected("github/one", "second")));
+      yield* readIssueAs("run-critical", connected("github/two", "third"));
+
+      assert.strictEqual(sameToken.reason, "rate-limited");
+      assert.strictEqual(sharedTokenFetch.mock.calls.length, 2);
+    }).pipe(withFetchClient(sharedTokenFetch)),
+  );
+
+  const countedFetch = respondingWithRemaining(4000);
+
+  it.effect("counts the sent requests of each caller class in the last hour", () =>
+    Effect.gen(function* () {
+      yield* readIssueAs("trigger-poll");
+      yield* TestClock.adjust("61 minutes");
+      yield* readIssueAs("run-critical");
+      yield* readIssueAs("maintenance");
+      const [status] = yield* (yield* RequestBudget).overview;
+
+      assert.deepStrictEqual(status?.lastHour, [
+        { caller: "run-critical", requests: 1 },
+        { caller: "live-recheck", requests: 0 },
+        { caller: "trigger-poll", requests: 0 },
+        { caller: "maintenance", requests: 1 },
+      ]);
+    }).pipe(withFetchClient(countedFetch)),
+  );
+});

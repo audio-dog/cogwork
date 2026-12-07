@@ -12,9 +12,11 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
+import * as Stream from "effect/Stream";
 
 import { isFailing, latestFailingCheckAtMillis } from "../ci";
 import type { IssueTrackerError } from "../issue-tracker";
+import { RequestCaller } from "../request-budget";
 import type { RegisteredWorkspace, RegistryState } from "../projector";
 import { itemReportOf, providerPollingStream, type WorkspaceConditions } from "../provider-polling-stream";
 import {
@@ -433,8 +435,9 @@ export const githubPullRequestTriggerSourceOf = (
         readReport: (item) =>
           readPullReport(client, stackedOnIn, registry, subscriptions, item, seenConflicts, readPort),
         reportHealth,
-      }),
-    readItem: (event) => readItem(client, stackedOnIn, registry, event),
+      }).pipe(Stream.provideService(RequestCaller, "trigger-poll")),
+    readItem: (event) =>
+      readItem(client, stackedOnIn, registry, event).pipe(Effect.provideService(RequestCaller, "live-recheck")),
     startOver: pollingStream.startOver,
     readNow: pollingStream.readNow,
   };

@@ -43,6 +43,7 @@ import {
   ungatedWorkspace,
 } from "./trigger-observation-fixtures";
 import { Recheck } from "./trigger-source";
+import { RequestCaller } from "./request-budget";
 
 const workspaceTrackedBy = (issueTracker: IssueTrackerConfig): RegisteredWorkspace => ({
   ...selectedWorkspace,
@@ -249,7 +250,7 @@ describe("TriggerObservation", () => {
       Effect.gen(function* () {
         const tracker = issueReadsOf(yield* GitHubClient);
         const { observation, assigneeReads, observed } = yield* observeReviewComments((itemId) =>
-          tracker.assignees(repositoryWorkspace, itemId),
+          tracker.assignees(repositoryWorkspace, itemId).pipe(Effect.provideService(RequestCaller, "run-critical")),
         );
         yield* Effect.promise(() => fetch.mock.results[0]?.value);
         yield* Effect.yieldNow;

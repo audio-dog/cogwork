@@ -8,6 +8,9 @@ import * as Schema from "effect/Schema";
 import { type CredentialAccount, CredentialStore } from "../credential-store";
 import { LinearClient, layer } from "./client";
 import type { GraphQlVariables } from "./client-transport";
+import * as RequestBudget from "../request-budget";
+import { RequestCaller } from "../request-budget";
+import { runCriticalCaller } from "../testing/request-caller";
 
 const account: CredentialAccount = {
   key: "ENG",
@@ -24,7 +27,11 @@ const credentials = Layer.mock(CredentialStore, {
   bearerToken: () => Effect.succeed({ source: "env", token: Redacted.make("lin_api_key"), identity: null }),
 });
 
-const clientLayer = layer.pipe(Layer.provide(credentials));
+const clientLayer = layer.pipe(
+  Layer.provide(credentials),
+  Layer.provide(RequestBudget.layer),
+  Layer.merge(runCriticalCaller),
+);
 
 const decodeGraphqlRequest = Schema.decodeUnknownOption(
   Schema.fromJsonString(
@@ -171,6 +178,38 @@ describe("Linear label history", () => {
       const appliedAt = yield* client.labelAppliedAt(ref, "ENG-7", "needs-triage");
 
       assert.strictEqual(appliedAt, Date.parse("2026-11-17T23:52:51.256Z"));
+    }).pipe(Effect.provide(clientLayer)),
+  );
+});
+
+describe("Linear request budget", () => {
+  it.effect("holds a Trigger poll read below the reserve that a Linear response reports", () =>
+    Effect.gen(function* () {
+      const fetch = vi.fn<typeof globalThis.fetch>(() =>
+        Promise.resolve(
+          Response.json(
+            { data: { issue: null } },
+            {
+              headers: {
+                "x-ratelimit-requests-limit": "5000",
+                "x-ratelimit-requests-remaining": "100",
+                "x-ratelimit-requests-reset": "600000",
+              },
+            },
+          ),
+        ),
+      );
+      vi.stubGlobal("fetch", fetch);
+      const client = yield* LinearClient;
+
+      yield* client.issueAssignees(ref, "ENG-1");
+      const refused = yield* Effect.flip(
+        client.issueAssignees(ref, "ENG-1").pipe(Effect.provideService(RequestCaller, "trigger-poll")),
+      );
+      yield* client.issueAssignees(ref, "ENG-1");
+
+      assert.deepStrictEqual([refused.reason, refused.retryAfterMillis], ["rate-limited", 600_000]);
+      assert.strictEqual(fetch.mock.calls.length, 2);
     }).pipe(Effect.provide(clientLayer)),
   );
 });

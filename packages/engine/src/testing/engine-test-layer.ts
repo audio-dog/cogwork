@@ -8,6 +8,7 @@ import * as Path from "effect/Path";
 import * as DaemonEventBus from "../daemon-event-bus";
 import { layer as githubClientLayer } from "../github/client";
 import { HarnessReadinessCache } from "../harness-readiness";
+import * as RequestBudget from "../request-budget";
 import * as RunLedger from "../run-ledger";
 import { layer as runRecorderLayer } from "../run-recorder";
 import * as SessionStore from "../session-store";
@@ -48,6 +49,7 @@ export const engineTestLayer = ({
           HttpClient.make(() => Effect.die("Unexpected GitHub request")),
         ),
       ),
+      Layer.provide(RequestBudget.layer),
     ),
     Path.layer,
     NodeCrypto.layerDigest,

@@ -24,6 +24,7 @@ import {
   SourceControlProvider,
 } from "./source-control";
 import { WorktreeManager } from "./worktree";
+import { RequestCaller } from "./request-budget";
 
 interface VerificationScenario {
   readonly stackedOn: StackedOn | null;
@@ -94,7 +95,7 @@ describe("PullRequestPublication.verify", () => {
           outcomes,
           cases.map(({ expected }) => expected),
         );
-      }),
+      }).pipe(Effect.provideService(RequestCaller, "run-critical")),
   );
 });
 
@@ -150,6 +151,6 @@ describe("PullRequestPublication.verifyPullRequest", () => {
           outcomes,
           cases.map(({ expected }) => expected),
         );
-      }),
+      }).pipe(Effect.provideService(RequestCaller, "run-critical")),
   );
 });

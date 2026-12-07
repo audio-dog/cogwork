@@ -27,6 +27,8 @@ import type { LabelledIssue } from "./client-issue-mapping";
 import type { LinearTeamRef } from "./client-transport";
 import { issueActionsOf, issueReadsOf } from "./host";
 import { wireCodec } from "./markers";
+import * as RequestBudget from "../request-budget";
+import { RequestCaller } from "../request-budget";
 
 const workspace: WorkspaceIssueTrackerBinding = {
   config: WorkspaceConfig.make({
@@ -55,6 +57,7 @@ describe("Linear trigger prose", () => {
         ],
       );
     }).pipe(
+      Effect.provideService(RequestCaller, "run-critical"),
       Effect.provide(
         Layer.mock(LinearClient, {
           readTriggerProse: () =>
@@ -112,9 +115,12 @@ const recordSentFilters = () => {
   return filters;
 };
 
-const envCredentials = Layer.mock(CredentialStore, {
-  bearerToken: () => Effect.succeed({ source: "env", token: Redacted.make("token"), identity: null }),
-});
+const envCredentials = Layer.merge(
+  Layer.mock(CredentialStore, {
+    bearerToken: () => Effect.succeed({ source: "env", token: Redacted.make("token"), identity: null }),
+  }),
+  RequestBudget.layer,
+);
 
 describe("Linear issue listing", () => {
   afterEach(() => {
@@ -144,7 +150,7 @@ describe("Linear issue listing", () => {
         },
         { state: { type: { nin: ["completed"] } } },
       ]);
-    }).pipe(Effect.provide(Layer.provide(layer, envCredentials))),
+    }).pipe(Effect.provideService(RequestCaller, "run-critical"), Effect.provide(Layer.provide(layer, envCredentials))),
   );
 });
 
@@ -173,6 +179,7 @@ describe("Linear reads over several teams", () => {
 
       assert.deepStrictEqual(yield* reads.listLabels(twoTeamWorkspace), ["needs-triage"]);
     }).pipe(
+      Effect.provideService(RequestCaller, "run-critical"),
       Effect.provide(
         Layer.mock(LinearClient, { listLabels: failForTeam("PLAT", Effect.succeed(["needs-triage"])) }),
       ),
@@ -187,6 +194,7 @@ describe("Linear reads over several teams", () => {
 
       assert.strictEqual(error.message, "Linear team not found: PLAT");
     }).pipe(
+      Effect.provideService(RequestCaller, "run-critical"),
       Effect.provide(Layer.mock(LinearClient, { observeIssues: failForTeam("PLAT", Effect.succeed([])) })),
     ),
   );
@@ -199,6 +207,7 @@ describe("Linear reads over several teams", () => {
 
       assert.strictEqual(error.message, "Linear team not found: AUD");
     }).pipe(
+      Effect.provideService(RequestCaller, "run-critical"),
       Effect.provide(
         Layer.mock(LinearClient, { labelledIssuePage: (ref) => Effect.fail(teamNotFound(ref.team)) }),
       ),
@@ -224,6 +233,7 @@ describe("Linear workflow issue creation", () => {
 
       assert.strictEqual(artifact.issue, "PLAT-9");
     }).pipe(
+      Effect.provideService(RequestCaller, "run-critical"),
       Effect.provide(
         Layer.mock(LinearClient, {
           findActionIssue: (ref) =>
@@ -413,7 +423,7 @@ describe("Linear labelled reads", () => {
     () =>
       Effect.all([quietPollRequests(100), quietPollRequests(1_000), quietPollRequests(10_000)], {
         concurrency: 1,
-      }).pipe(Effect.map((counts) => assert.deepStrictEqual(counts, [1, 9, 9]))),
+      }).pipe(Effect.provideService(RequestCaller, "run-critical"), Effect.map((counts) => assert.deepStrictEqual(counts, [1, 9, 9]))),
   );
 
   it.effect("shows an issue in the next poll after its label is added", () =>
@@ -427,7 +437,7 @@ describe("Linear labelled reads", () => {
       const items = yield* pollOnce(reads);
 
       assert.isTrue(items.some(({ id }) => id === "AUD-1"));
-    }).pipe(Effect.provide(fakeLinear([...fillerIssues(1_000), storedIssue("AUD-1", [])]))),
+    }).pipe(Effect.provideService(RequestCaller, "run-critical"), Effect.provide(fakeLinear([...fillerIssues(1_000), storedIssue("AUD-1", [])]))),
   );
 
   it.effect(
@@ -444,6 +454,7 @@ describe("Linear labelled reads", () => {
 
         assert.deepStrictEqual(items.find(({ id }) => id === "AUD-1")?.openBlockerIds, []);
       }).pipe(
+        Effect.provideService(RequestCaller, "run-critical"),
         Effect.provide(
           fakeLinear([
             ...fillerIssues(1_000),
@@ -468,7 +479,7 @@ describe("Linear labelled reads", () => {
       );
 
       assert.isFalse(polls.at(-1)?.some(({ id }) => id === "AUD-1"));
-    }).pipe(Effect.provide(fakeLinear([...fillerIssues(9_999), storedIssue("AUD-1")]))),
+    }).pipe(Effect.provideService(RequestCaller, "run-critical"), Effect.provide(fakeLinear([...fillerIssues(9_999), storedIssue("AUD-1")]))),
   );
 });
 
@@ -478,6 +489,6 @@ describe("Linear park notices", () => {
       yield* issueActionsOf(yield* LinearClient).deleteParkNotices(workspace, issueId);
 
       assert.deepStrictEqual(yield* Ref.get(yield* DeletedComments), ["a", "e"]);
-    }).pipe(Effect.provide(parkNoticeClient)),
+    }).pipe(Effect.provideService(RequestCaller, "run-critical"), Effect.provide(parkNoticeClient)),
   );
 });

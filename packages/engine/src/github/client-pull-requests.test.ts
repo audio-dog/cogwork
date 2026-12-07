@@ -18,6 +18,8 @@ import {
   requestUrl,
   withFetchClient,
 } from "./client-fixtures";
+import * as RequestBudget from "../request-budget";
+import { runCriticalCaller } from "../testing/request-caller";
 
 const pullResponse = (number: number) => ({
   number,
@@ -51,7 +53,14 @@ const withHttpClient =
   <A, E, R>(effect: Effect.Effect<A, E, R>) =>
     Effect.provide(
       effect,
-      Layer.merge(clientLayer.pipe(Layer.provide(Layer.succeed(HttpClient.HttpClient, client))), configLayer),
+      Layer.mergeAll(
+        clientLayer.pipe(
+          Layer.provide(Layer.succeed(HttpClient.HttpClient, client)),
+          Layer.provide(RequestBudget.layer),
+        ),
+        configLayer,
+        runCriticalCaller,
+      ),
     );
 
 const delayedJsonClient = (bodyOf: (request: HttpClientRequest.HttpClientRequest) => Schema.Json) => {

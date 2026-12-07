@@ -33,6 +33,7 @@ import { admission } from "./workflow-run-admissions-fixtures";
 import * as EngineTools from "./workflow-run-engine-tools";
 import * as Worktree from "./worktree";
 import { fakeFs, fakeGit, provide, WorktreeRecorder } from "./worktree-fixtures";
+import type { RequestBudgetService } from "./request-budget";
 
 const admissionOf = (item: TrackerItem) => ({
   ...admission,
@@ -43,6 +44,8 @@ export const pullRequestItem = WorkItemRef.cases.PullRequest.make({
   workspace: workspace.config.id,
   number: openPullRequest.number,
 });
+export const budgetCredential = "github/owner";
+
 export const ahead: BranchDivergence = { ahead: 1, behind: 0 };
 const stackRefused = new IssueTrackerError({
   reason: "unavailable",
@@ -61,6 +64,7 @@ interface Scenario {
   readonly below?: PullRequestState;
   readonly stackFailsOnce?: boolean;
   readonly pushFailure?: GitError;
+  readonly findBudget?: RequestBudgetService;
   readonly openGate?: {
     readonly opening: Deferred.Deferred<void>;
     readonly release: Deferred.Deferred<void>;
@@ -114,7 +118,8 @@ export const publicationTools = Effect.fn("test.publicationTools")(function* (sc
       .pipe(Effect.andThen(pushFailure ? Effect.fail(pushFailure) : Effect.void));
   const sourceControl = {
     ...emptySourceControl,
-    resolvePullRequest: () => Ref.get(existing),
+    resolvePullRequest: () =>
+      Effect.andThen(scenario.findBudget?.admit(budgetCredential, "core") ?? Effect.void, Ref.get(existing)),
     recordPullRequestPush: (selected, pullRequest, origin) =>
       Effect.succeed(
         WorkflowActionArtifact.make({

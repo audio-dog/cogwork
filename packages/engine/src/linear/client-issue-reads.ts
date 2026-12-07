@@ -4,6 +4,7 @@ import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 
 import type { IssueTrackerError } from "../issue-tracker";
+import type { RequestCaller } from "../request-budget";
 import { toUnavailable, unavailable, withPaginationDeadline } from "./client-errors";
 import {
   blockerIdentifiers,
@@ -106,7 +107,7 @@ export const make = ({ rawData }: LinearTransport) => {
       "relation",
       Stream.fromIterable(Option.toArray(initialCursor)).pipe(
         Stream.flatMap((cursor) =>
-          Stream.paginate<RelationPaginationState, typeof RelationNode.Type, IssueTrackerError>(
+          Stream.paginate<RelationPaginationState, typeof RelationNode.Type, IssueTrackerError, RequestCaller>(
             cursor,
             (current) => continueRelations(ref, issue, current),
           ),
@@ -235,7 +236,7 @@ export const make = ({ rawData }: LinearTransport) => {
         }
       : {};
     const loadPage = (after: string | null) => loadTeam(ref, query, { ...scopeVariables, filter, after });
-    const issues = yield* Stream.paginate<string | null, typeof IssueNode.Type, IssueTrackerError>(
+    const issues = yield* Stream.paginate<string | null, typeof IssueNode.Type, IssueTrackerError, RequestCaller>(
       null,
       (after) =>
         Effect.gen(function* () {
@@ -263,7 +264,7 @@ export const make = ({ rawData }: LinearTransport) => {
     issueId: string,
     label: string,
   ) {
-    const collect: (after?: string | null) => Effect.Effect<ReadonlyArray<number>, IssueTrackerError> =
+    const collect: (after?: string | null) => Effect.Effect<ReadonlyArray<number>, IssueTrackerError, RequestCaller> =
       Effect.fn("linear.collectLabelHistory")(function* (after = null) {
         const data = yield* rawData(ref, issueHistoryQuery, { id: issueId, after });
         const payload = yield* Effect.mapError(decodeHistory(data), toUnavailable);

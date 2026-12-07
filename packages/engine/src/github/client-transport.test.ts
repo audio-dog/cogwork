@@ -5,6 +5,7 @@ import * as Fiber from "effect/Fiber";
 import { TestClock } from "effect/testing";
 
 import type { IssueTrackerError } from "../issue-tracker";
+import type { RequestCaller } from "../request-budget";
 import { GitHubClient, type GitHubClientService } from "./client";
 import { hangingResponse, jsonResponse, repo, requestUrl, withFetchClient } from "./client-fixtures";
 
@@ -29,7 +30,7 @@ const rejectedWrite = (status: number, reason: "auth" | "unavailable") => {
 
 const transientWrite = (
   firstStatus: number,
-  write: (client: GitHubClientService) => Effect.Effect<void, IssueTrackerError>,
+  write: (client: GitHubClientService) => Effect.Effect<void, IssueTrackerError, RequestCaller>,
 ) => {
   const status = vi.fn<() => number>().mockReturnValueOnce(firstStatus).mockReturnValue(201);
   const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse({}, status())));

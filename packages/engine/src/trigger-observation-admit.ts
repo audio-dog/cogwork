@@ -15,6 +15,7 @@ import { sourceFailure } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";
 import { StackSelection } from "./stack-selection";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
+import { RequestCaller } from "./request-budget";
 import { AssigneeGate } from "./trigger-observation-assignees";
 import {
   type ConditionState as HeldConditionState,
@@ -203,9 +204,10 @@ export const make = (
       subscriptions: ReadonlyArray<TriggerSubscription>,
       report: ConditionState | TriggerEvent,
     ) =>
-      isConditionState(report)
+      (isConditionState(report)
         ? admitConditionState(source, subscriptions, report)
-        : admitEvent(source, subscriptions, report);
+        : admitEvent(source, subscriptions, report)
+      ).pipe(Effect.provideService(RequestCaller, "trigger-poll"));
 
     const recheckRead = Effect.fn("TriggerObservation.recheckRead")(function* (
       published: TriggerSubscription,
@@ -240,7 +242,7 @@ export const make = (
         Effect.flatMap((read) => recheckRead(published, admission, read)),
         Effect.catchTag("SourceFailure", waitingAfterFailedRead),
       );
-    });
+    }, Effect.provideService(RequestCaller, "live-recheck"));
 
     return { admit, recheck, publishedSubscriptions };
   });

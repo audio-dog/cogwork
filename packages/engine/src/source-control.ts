@@ -15,6 +15,7 @@ import * as Layer from "effect/Layer";
 
 import { IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
+import type { RequestCaller } from "./request-budget";
 import type { TriggerSource } from "./trigger-source";
 import type { WorkflowCatalogContribution } from "./workflow-catalog";
 
@@ -120,79 +121,79 @@ export interface SourceControlProviderService {
   readonly readyToMerge: (
     workspace: RegisteredWorkspace,
     artifacts: ReadonlyArray<WorkflowActionArtifact>,
-  ) => Effect.Effect<ReadonlyArray<ReadyToMergeItem>, IssueTrackerError>;
+  ) => Effect.Effect<ReadonlyArray<ReadyToMergeItem>, IssueTrackerError, RequestCaller>;
   readonly openPullRequestBranches: (
     workspace: RegisteredWorkspace,
-  ) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError>;
+  ) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError, RequestCaller>;
   readonly openPullRequests: (
     workspace: RegisteredWorkspace,
-  ) => Effect.Effect<ReadonlyArray<OpenPullRequest>, IssueTrackerError>;
+  ) => Effect.Effect<ReadonlyArray<OpenPullRequest>, IssueTrackerError, RequestCaller>;
   readonly stackPullRequest: (
     workspace: RegisteredWorkspace,
     below: number,
     pullRequest: number,
-  ) => Effect.Effect<number, IssueTrackerError>;
+  ) => Effect.Effect<number, IssueTrackerError, RequestCaller>;
   readonly pullRequestState: (
     workspace: RegisteredWorkspace,
     number: number,
-  ) => Effect.Effect<PullRequestState, IssueTrackerError>;
+  ) => Effect.Effect<PullRequestState, IssueTrackerError, RequestCaller>;
   readonly resolvePullRequest: (
     workspace: RegisteredWorkspace,
     item: WorkItemRef,
-  ) => Effect.Effect<ResolvedPullRequest | null, IssueTrackerError>;
+  ) => Effect.Effect<ResolvedPullRequest | null, IssueTrackerError, RequestCaller>;
   readonly readPullRequest: (
     workspace: RegisteredWorkspace,
     reference: string,
-  ) => Effect.Effect<PullRequestContext | null, IssueTrackerError>;
+  ) => Effect.Effect<PullRequestContext | null, IssueTrackerError, RequestCaller>;
   readonly openWorkflowPullRequest: (
     workspace: RegisteredWorkspace,
     input: WorkflowPullRequestInput,
-  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError>;
+  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError, RequestCaller>;
   readonly recordPullRequestPush: (
     workspace: RegisteredWorkspace,
     pullRequest: ResolvedPullRequest,
     origin: WorkflowActionOrigin,
-  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError>;
+  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError, RequestCaller>;
   readonly commentPullRequest: (
     workspace: RegisteredWorkspace,
     pullRequest: ResolvedPullRequest,
     body: string,
     origin: WorkflowActionOrigin,
-  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError>;
+  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError, RequestCaller>;
   readonly requestReview: (
     workspace: RegisteredWorkspace,
     pullRequest: ResolvedPullRequest,
     reviewer: string,
     origin: WorkflowActionOrigin,
-  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError>;
+  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError, RequestCaller>;
   readonly commentNamedPullRequest: (
     workspace: RegisteredWorkspace,
     pullRequest: ResolvedPullRequest,
     body: string,
     origin: WorkflowActionOrigin,
-  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError>;
+  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError, RequestCaller>;
   readonly postReview: (
     workspace: RegisteredWorkspace,
     pullRequest: ResolvedPullRequest,
     event: PullRequestReviewEvent,
     input: PullRequestReviewInput,
     origin: WorkflowActionOrigin,
-  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError>;
+  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError, RequestCaller>;
   readonly draftReview: (
     workspace: RegisteredWorkspace,
     pullRequest: ResolvedPullRequest,
     input: PullRequestReviewInput,
     origin: WorkflowActionOrigin,
-  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError>;
+  ) => Effect.Effect<WorkflowActionArtifact, IssueTrackerError, RequestCaller>;
   readonly closePullRequest: (
     workspace: RegisteredWorkspace,
     pullRequest: ResolvedPullRequest,
     comment: string,
-  ) => Effect.Effect<void, IssueTrackerError>;
+  ) => Effect.Effect<void, IssueTrackerError, RequestCaller>;
   readonly deleteRemoteBranch: (
     workspace: RegisteredWorkspace,
     branch: string,
-  ) => Effect.Effect<void, IssueTrackerError>;
+  ) => Effect.Effect<void, IssueTrackerError, RequestCaller>;
 }
 
 export class SourceControlProvider extends Context.Service<
@@ -200,7 +201,7 @@ export class SourceControlProvider extends Context.Service<
   SourceControlProviderService
 >()("@cogwork/engine/source-control/SourceControlProvider") {}
 
-const unavailable = () =>
+const unavailable = (): Effect.Effect<never, IssueTrackerError, RequestCaller> =>
   Effect.fail(
     new IssueTrackerError({
       reason: "unavailable",

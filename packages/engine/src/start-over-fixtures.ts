@@ -33,6 +33,7 @@ import { controlStoreLayer as actionPlanStoreLayer } from "./workflow-action-pla
 import { memoryLayer as artifactStoreLayer } from "./workflow-artifact-store";
 import { WorkflowRun } from "./workflow-run";
 import { decodeBranchName, recordedManagerLayer, workspaceWith, worktreePath } from "./worktree-fixtures";
+import { runCriticalCaller } from "./testing/request-caller";
 
 export const workspace = WorkspaceId.make("workspace");
 export const issue = WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make("#1") });
@@ -179,6 +180,7 @@ export const layerWith = (
     ),
     recordedManagerLayer(git),
     artifactStoreLayer,
+    runCriticalCaller,
     sourceControlLayer(closeFailure),
     issueTrackerLayer(parkNoticeFailure),
     DaemonEventBus.layer,

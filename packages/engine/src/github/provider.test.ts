@@ -21,6 +21,7 @@ import { SourceControlProvider } from "../source-control";
 import { GitHubClient, type RawIssueComment, type RawPull } from "./client";
 import { wireCodec } from "./markers";
 import { layer } from "./provider";
+import { runCriticalCaller } from "../testing/request-caller";
 
 const actor = "cogwork-bot";
 const reviewer = "maintainer";
@@ -147,6 +148,7 @@ const providerLayer = layer.pipe(
     Layer.mergeAll(
       clientLayer,
       Layer.succeed(WorkspaceRegistry, readOnlyRegistry({ workspaces: [workspace], failures: [] })),
+      runCriticalCaller,
     ),
   ),
   Layer.provideMerge(GitHubWriteProbe.layer),

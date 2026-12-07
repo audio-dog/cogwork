@@ -5,6 +5,7 @@ import * as Schema from "effect/Schema";
 
 import type { CheckRun } from "../ci";
 import type { IssueTrackerError } from "../issue-tracker";
+import type { RequestCaller } from "../request-budget";
 import type { OpenPullRequestInput } from "../source-control";
 import type {
   CreateReviewInput,
@@ -103,7 +104,7 @@ export const make = (transport: GitHubTransport) => {
     repo: GitHubRepoRef,
     path: string,
     visited?: ReadonlySet<string>,
-  ) => Effect.Effect<ReadonlyArray<typeof PullSchema.Type>, IssueTrackerError> = Effect.fn(
+  ) => Effect.Effect<ReadonlyArray<typeof PullSchema.Type>, IssueTrackerError, RequestCaller> = Effect.fn(
     "github.collectPullPages",
   )(function* (repo, path, visited = new Set()) {
     if (visited.has(path)) {
@@ -130,7 +131,7 @@ export const make = (transport: GitHubTransport) => {
   });
 
   const listReviews = Effect.fn("github.listReviews")(function* (repo: GitHubRepoRef, pullNumber: number) {
-    const collect: (page?: number) => Effect.Effect<ReadonlyArray<RawReview>, IssueTrackerError> = Effect.fn(
+    const collect: (page?: number) => Effect.Effect<ReadonlyArray<RawReview>, IssueTrackerError, RequestCaller> = Effect.fn(
       "github.collectReviewPages",
     )(function* (page = 1) {
       const json = yield* fetchJson(
@@ -163,7 +164,7 @@ export const make = (transport: GitHubTransport) => {
     repo: GitHubRepoRef,
     pullNumber: number,
   ) {
-    const collect: (page?: number) => Effect.Effect<ReadonlyArray<RawReviewComment>, IssueTrackerError> =
+    const collect: (page?: number) => Effect.Effect<ReadonlyArray<RawReviewComment>, IssueTrackerError, RequestCaller> =
       Effect.fn("github.collectReviewCommentPages")(function* (page = 1) {
         const json = yield* fetchJson(
           repo,
@@ -220,7 +221,7 @@ export const make = (transport: GitHubTransport) => {
   const collectClosingReferencePages: (
     repo: GitHubRepoRef,
     cursor?: string | null,
-  ) => Effect.Effect<ReadonlyMap<number, ReadonlyArray<number>>, IssueTrackerError> = Effect.fn(
+  ) => Effect.Effect<ReadonlyMap<number, ReadonlyArray<number>>, IssueTrackerError, RequestCaller> = Effect.fn(
     "github.collectClosingReferencePages",
   )(function* (repo: GitHubRepoRef, cursor: string | null = null) {
     const data = yield* graphql(repo, closingReferencesQuery, {
@@ -244,7 +245,7 @@ export const make = (transport: GitHubTransport) => {
     repo: GitHubRepoRef,
     issueNumber: number,
     cursor?: string | null,
-  ) => Effect.Effect<ReadonlyArray<RawIssuePullReference>, IssueTrackerError> = Effect.fn(
+  ) => Effect.Effect<ReadonlyArray<RawIssuePullReference>, IssueTrackerError, RequestCaller> = Effect.fn(
     "github.collectIssuePullReferencePages",
   )(function* (repo, issueNumber, cursor = null) {
     const data = yield* graphql(repo, issuePullReferencesQuery, {
@@ -438,7 +439,7 @@ export const make = (transport: GitHubTransport) => {
     listReviewComments,
     listReviews,
     listCheckRuns: (repo: GitHubRepoRef, sha: string) => {
-      const collect: (page?: number) => Effect.Effect<ReadonlyArray<CheckRun>, IssueTrackerError> = Effect.fn(
+      const collect: (page?: number) => Effect.Effect<ReadonlyArray<CheckRun>, IssueTrackerError, RequestCaller> = Effect.fn(
         "github.collectCheckRunPages",
       )(function* (page = 1) {
         const json = yield* fetchJson(

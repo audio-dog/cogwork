@@ -3,6 +3,7 @@ import * as Option from "effect/Option";
 
 import type { IssueTrackerError, TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
+import type { RequestCaller } from "./request-budget";
 import type { OpenPullRequest } from "./source-control";
 import { type StackPullRequest, StackSelection, selectStack } from "./stack-selection";
 import { baseBranchOf } from "./worktree-settings";
@@ -29,7 +30,7 @@ const unreadPullRequests = (error: IssueTrackerError) =>
 export const stackSelectionOf = (
   workspace: RegisteredWorkspace,
   reads: BlockerReads,
-  pullRequests: Effect.Effect<ReadonlyArray<OpenPullRequest>, IssueTrackerError>,
+  pullRequests: Effect.Effect<ReadonlyArray<OpenPullRequest>, IssueTrackerError, RequestCaller>,
 ) => {
   const openBlockers = openBlockersOf(reads);
   const selection = (pulls: ReadonlyArray<OpenPullRequest>) =>

@@ -2,15 +2,15 @@ import { LinearClient as LinearSdk, parseLinearError } from "@linear/sdk";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import * as Ref from "effect/Ref";
 import type * as Schema from "effect/Schema";
 
 import type { Credential, CredentialAccount, CredentialStoreService } from "../credential-store";
 import { defaultTrackerCooldown, IssueTrackerError } from "../issue-tracker";
+import { RequestBudget } from "../request-budget";
 import {
   fromSdkFailure,
-  isoMillis,
   isTransient,
   nonRetryableFailure,
   transientBackoff,
@@ -54,26 +54,38 @@ export const verifyCredential = Effect.fn("linear.verifyCredential")(function* (
 
 export type GraphQlVariables = Readonly<Record<string, Schema.Json>>;
 
-export const make = Effect.fn("linear.client.makeTransport")(function* (credentials: CredentialStoreService) {
-  const resumeAt = yield* Ref.make(new Map<string, number>());
+const requestsResource = "requests";
 
-  const holdOff = Effect.fn("linear.holdOff")(function* (ref: LinearAccountRef, nowMillis: number) {
-    const until = (yield* Ref.get(resumeAt)).get(rateLimitScopeOf(ref.account.tokenEnv));
-    if (until === undefined || until <= nowMillis) return;
-    return yield* new IssueTrackerError({
-      reason: "rate-limited",
-      message: `Linear rate limit active; resuming after ${isoMillis(until)}`,
-      retryAfterMillis: until - nowMillis,
-    });
-  });
+const headerNumber = (headers: Headers | undefined, name: string) => {
+  const value = Number(headers?.get(name) ?? Number.NaN);
+  return Number.isFinite(value) ? value : null;
+};
+
+const requestLimitOf = (headers: Headers | undefined) =>
+  Option.all({
+    limit: Option.fromNullishOr(headerNumber(headers, "x-ratelimit-requests-limit")),
+    remaining: Option.fromNullishOr(headerNumber(headers, "x-ratelimit-requests-remaining")),
+    resetAtMillis: Option.fromNullishOr(headerNumber(headers, "x-ratelimit-requests-reset")),
+  }).pipe(Option.map((limit) => ({ resource: requestsResource, ...limit })));
+
+export const make = Effect.fn("linear.client.makeTransport")(function* (credentials: CredentialStoreService) {
+  const budget = yield* RequestBudget;
+
+  const budgetKeyOf = (ref: LinearAccountRef) => rateLimitScopeOf(ref.account.tokenEnv);
+
+  const admit = (ref: LinearAccountRef) => budget.admit(budgetKeyOf(ref), requestsResource);
 
   const noteRateLimit = (ref: LinearAccountRef, nowMillis: number, error: IssueTrackerError) =>
-    Ref.update(resumeAt, (entries) =>
-      new Map(entries).set(
-        rateLimitScopeOf(ref.account.tokenEnv),
-        nowMillis + (error.retryAfterMillis ?? Duration.toMillis(defaultTrackerCooldown)),
-      ),
+    budget.hold(
+      budgetKeyOf(ref),
+      nowMillis + (error.retryAfterMillis ?? Duration.toMillis(defaultTrackerCooldown)),
     );
+
+  const observeLimit = (ref: LinearAccountRef, headers: Headers | undefined) =>
+    Option.match(requestLimitOf(headers), {
+      onNone: () => Effect.void,
+      onSome: (limit) => budget.observe(budgetKeyOf(ref), limit),
+    });
 
   // Client credentials have no refresh token, so local invalidation mints a replacement. Reconcile
   // also revokes the connection so operators can see and repair the rejected credential.
@@ -95,20 +107,21 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
     run: (sdk: LinearSdk) => PromiseLike<A>,
   ) {
     return yield* Effect.gen(function* () {
+      yield* Effect.mapError(admit(ref), nonRetryableFailure);
       const attemptStartedAt = yield* Clock.currentTimeMillis;
-      yield* Effect.mapError(holdOff(ref, attemptStartedAt), nonRetryableFailure);
       return yield* withTransientAttemptDeadline(
         Effect.tryPromise({
           try: (signal) => run(new LinearSdk(sdkOptions(credential, signal))),
           catch: (cause) => fromSdkFailure(cause, attemptStartedAt),
         }),
+      ).pipe(
+        Effect.tapError((failure) =>
+          Effect.flatMap(Clock.currentTimeMillis, (nowMillis) => noteFailure(ref, nowMillis, failure.error)),
+        ),
       );
     }).pipe(
       Effect.retry({ while: isTransient, schedule: transientBackoff, times: 3 }),
       Effect.mapError((failure) => failure.error),
-      Effect.tapError((error) =>
-        Effect.flatMap(Clock.currentTimeMillis, (nowMillis) => noteFailure(ref, nowMillis, error)),
-      ),
     );
   });
 
@@ -125,8 +138,8 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
     credential: Credential,
     run: (sdk: LinearSdk) => PromiseLike<A>,
   ) {
+    yield* admit(ref);
     const attemptStartedAt = yield* Clock.currentTimeMillis;
-    yield* holdOff(ref, attemptStartedAt);
     return yield* withTransientAttemptDeadline(
       Effect.tryPromise({
         try: (signal) => run(new LinearSdk(sdkOptions(credential, signal))),
@@ -160,6 +173,7 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
         .rawRequest<Schema.Json, GraphQlVariables>(document, variables)
         .catch((cause) => Promise.reject(parseLinearError(cause))),
     );
+    yield* observeLimit(ref, response.headers);
     if (response.data === undefined) {
       return yield* unavailable("Linear response missing data");
     }

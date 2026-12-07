@@ -31,6 +31,7 @@ import * as Struct from "effect/Struct";
 import { Coordination } from "./coordination";
 import { IssueTracker } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
+import { RequestCaller } from "./request-budget";
 import { WorkspaceRegistry } from "./registry-service";
 import { RunLedger } from "./run-ledger";
 import { SlackWrite } from "./slack-write";
@@ -134,7 +135,9 @@ const targetFor = (
     stackedOn,
     pullRequestSnapshots: input.pullRequestSnapshots,
   };
-  return actionEntryFor(entry.key)?.target(context) ?? cogworkTarget;
+  return (actionEntryFor(entry.key)?.target(context) ?? cogworkTarget).pipe(
+    Effect.provideService(RequestCaller, "run-critical"),
+  );
 };
 
 const inputsFor = Effect.fn("WorkflowActionPlan.inputsFor")(function* (
@@ -425,7 +428,10 @@ export const executeWorkflowActionPlan = Effect.fn("WorkflowActionPlan.execute")
           coordination,
           observationStore,
         };
-        const result = yield* Effect.result(executor(context).pipe(Effect.tap(recordArtifact)));
+        const result = yield* Effect.result(executor(context).pipe(
+            Effect.provideService(RequestCaller, "run-critical"),
+            Effect.tap(recordArtifact),
+          ));
         if (Result.isSuccess(result)) {
           const plan = replaceStep(executingPlan, executingStep, {
             status: "completed",

@@ -38,6 +38,7 @@ import {
 import { actionEntryFor } from "./workflow-action-registry";
 import { type IssueTrackerApp, issueTrackerApps } from "./workflow-actions-issue";
 import { memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
+import { RequestCaller } from "./request-budget";
 
 const attempt = RunId.make("issue-plan");
 const operation = WorkflowNodeId.make("write");
@@ -243,7 +244,7 @@ describe("Issue Action entries", () => {
           targetOf("comment-issue", workspaceId, { issue: `other-repo:${existingIssue}` }),
         );
         assert.isTrue(Result.isFailure(otherWorkspace));
-      }),
+      }).pipe(Effect.provideService(RequestCaller, "run-critical")),
     );
 
     it.effect(`freezes the current ${system} issue and writes through the issue tracker port`, () =>
