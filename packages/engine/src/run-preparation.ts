@@ -24,6 +24,7 @@ import * as Match from "effect/Match";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 
+import { BranchLease, BranchLeaseBusy, type BranchLeaseHolder } from "./branch-lease";
 import { ContextAssembler } from "./context-assembler";
 import { ControlStore } from "./control-store";
 import { Coordination } from "./coordination";
@@ -39,7 +40,7 @@ import { admissionProse, HarnessPreflight, harnessOptions } from "./run-plan-res
 import { SessionStore } from "./session-store";
 import { SourceControlProvider } from "./source-control";
 import { type GatedMcpServer, ToolGate } from "./tool-gate";
-import { runWorkspaceOf, type TriggerAdmission } from "./trigger-observation-admission";
+import { runWorkItemOf, runWorkspaceOf, type TriggerAdmission } from "./trigger-observation-admission";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorktreeManager } from "./worktree";
 import type { WorktreeError } from "./worktree-error";
@@ -144,6 +145,7 @@ export const selectedWorkspaceIds = (
 export interface RunPreparationInput {
   readonly admission: TriggerAdmission;
   readonly workspace: RegisteredWorkspace | null;
+  readonly branch: BranchName | null;
   readonly operation: WorkflowOperation;
   readonly harness: HarnessName;
   readonly run: { readonly id: RunId; readonly workspace: WorkspaceId; readonly startedAtMillis: number };
@@ -164,6 +166,7 @@ export const make = Effect.gen(function* () {
   const plugins = yield* PluginManager;
   const store = yield* ControlStore;
   const toolGate = yield* ToolGate;
+  const branchLeases = yield* BranchLease;
 
   const admittedSkills = Effect.fn("RunPreparation.admittedSkills")(function* (
     workspace: RegisteredWorkspace | null,
@@ -262,7 +265,7 @@ export const make = Effect.gen(function* () {
   const ensureCheckout = Effect.fn("RunPreparation.ensureCheckout")(function* (
     admission: TriggerAdmission,
     workspace: RegisteredWorkspace | null,
-    permissionProfile: WorkflowOperation["permissionProfile"],
+    branch: BranchName | null,
     resume: boolean,
     startPoint: BranchName | undefined,
   ) {
@@ -270,12 +273,9 @@ export const make = Effect.gen(function* () {
       const path = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-workflow-" });
       return { path, branch: null, operationInProgress: null } as const;
     }
-    if (permissionProfile === "read-only") {
+    if (branch === null) {
       return { path: workspace.config.checkoutPath, branch: null, operationInProgress: null } as const;
     }
-    const pullRequest =
-      sourceControl === null ? null : yield* sourceControl.resolvePullRequest(workspace, admission.event.key);
-    const branch = BranchName.make(pullRequest?.headBranch ?? fallbackBranch(admission.event.key));
     const item = { id: runItemId(admission.event.key), title: "" };
     if (worktrees === null) {
       return yield* new IssueTrackerError({
@@ -306,6 +306,42 @@ export const make = Effect.gen(function* () {
       PlatformError: () => null,
     });
 
+  const refusedCheckout = (error: Effect.Error<ReturnType<typeof ensureCheckout>>) =>
+    new CheckoutRefused({ message: error.message, park: checkoutPark(error) });
+
+  const leaseBranch = Effect.fn("RunPreparation.leaseBranch")(function* (
+    admission: TriggerAdmission,
+    workspace: RegisteredWorkspace,
+    holder: BranchLeaseHolder,
+  ) {
+    const pullRequest =
+      sourceControl === null
+        ? null
+        : yield* sourceControl
+            .resolvePullRequest(workspace, admission.event.key)
+            .pipe(Effect.mapError(refusedCheckout));
+    const branch = BranchName.make(pullRequest?.headBranch ?? fallbackBranch(admission.event.key));
+    yield* branchLeases.take({ workspace: workspace.config.id, branch }, holder);
+    return branch;
+  });
+
+  const leaseWorktreeBranch = Effect.fn("RunPreparation.leaseWorktreeBranch")(
+    function* (
+      admission: TriggerAdmission,
+      workspace: RegisteredWorkspace | null,
+      permissionProfile: WorkflowOperation["permissionProfile"],
+      run: RunId,
+    ) {
+      const runsInCheckout = workspace === null || permissionProfile === "read-only";
+      const holder = { run, workItem: runWorkItemOf(admission) };
+      return runsInCheckout ? null : yield* leaseBranch(admission, workspace, holder);
+    },
+    Effect.catchTags({
+      CheckoutRefused: Effect.succeed<CheckoutRefused>,
+      BranchLeaseBusy: Effect.succeed<BranchLeaseBusy>,
+    }),
+  );
+
   const resendResumption = Effect.fn("RunPreparation.resendResumption")(function* (
     resend: NonNullable<RunPreparationInput["resend"]>,
     selectedHarness: HarnessName,
@@ -333,12 +369,10 @@ export const make = Effect.gen(function* () {
     const checkout = yield* ensureCheckout(
       admission,
       workspace,
-      operation.permissionProfile,
+      input.branch,
       resumedSession !== null,
       view.stackedOn?.headBranch,
-    ).pipe(
-      Effect.mapError((error) => new CheckoutRefused({ message: error.message, park: checkoutPark(error) })),
-    );
+    ).pipe(Effect.mapError(refusedCheckout));
     const session =
       resumedSession ??
       (yield* sessions.mint(
@@ -366,5 +400,5 @@ export const make = Effect.gen(function* () {
     };
   });
 
-  return { preflight, admittedSkills, prepare } as const;
+  return { preflight, admittedSkills, leaseWorktreeBranch, prepare } as const;
 });
