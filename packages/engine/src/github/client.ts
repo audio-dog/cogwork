@@ -12,10 +12,11 @@ import type * as Redacted from "effect/Redacted";
 
 import type { IssueTrackerError } from "../issue-tracker";
 import type { PullRequestStack } from "../source-control";
+import { isoMillis } from "../time";
 import { actionsJobLogExcerpt } from "./actions-job-log";
 import * as IssueClient from "./client-issues";
 import * as PullClient from "./client-pulls";
-import { decodeAuthenticatedUser, decodeCollaboratorPermission } from "./client-responses";
+import { decodeAuthenticatedUser, decodeCollaboratorPermission, decodeRateLimit } from "./client-responses";
 import * as StackClient from "./client-stacks";
 import { make as makeTransport, repoPath, toUnavailable, withTransientRetry } from "./client-transport";
 
@@ -208,6 +209,17 @@ const collaboratorPermissionCapacity = 500;
 const collaboratorPermissionTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
   Exit.isSuccess(exit) ? Duration.minutes(5) : Duration.zero;
 
+class AuthenticatedLoginKey extends Data.Class<{
+  readonly tokenEnv: string;
+  readonly connectionId?: ConnectionId;
+  readonly token: Redacted.Redacted<string>;
+}> {}
+
+const authenticatedLoginCapacity = 100;
+
+const authenticatedLoginTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
+  Exit.isSuccess(exit) ? Duration.infinity : Duration.zero;
+
 class ActionsJobKey extends Data.Class<{
   readonly owner: string;
   readonly name: string;
@@ -260,6 +272,20 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     const { permission } = yield* Effect.mapError(decodeCollaboratorPermission(json), toUnavailable);
     return permission;
   });
+  const readAuthenticatedLogin = Effect.fn("github.readAuthenticatedLogin")(function* (
+    key: AuthenticatedLoginKey,
+  ) {
+    const json = yield* withTransientRetry(
+      transport.sendWithToken(
+        key,
+        key.token,
+        HttpClientRequest.get("https://api.github.com/user"),
+        (response) => response.json,
+      ),
+    );
+    const user = yield* Effect.mapError(decodeAuthenticatedUser(json), toUnavailable);
+    return user.login;
+  });
   const issues = IssueClient.make(transport);
   const pulls = PullClient.make(transport);
   const stacks = StackClient.make(transport);
@@ -267,6 +293,20 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     capacity: actionsJobLogCapacity,
     timeToLive: actionsJobLogTimeToLive,
     requireServicesAt: "lookup",
+  });
+  const authenticatedLogins = yield* Cache.makeWith(readAuthenticatedLogin, {
+    capacity: authenticatedLoginCapacity,
+    timeToLive: authenticatedLoginTimeToLive,
+    requireServicesAt: "lookup",
+  });
+  const authenticatedLogin = Effect.fn("github.authenticatedLogin")(function* (repo: GitHubRepoRef) {
+    const { token, forgetRefusedCliToken } = yield* withTransientRetry(transport.credentialFor(repo));
+    const key = new AuthenticatedLoginKey({
+      connectionId: repo.connectionId,
+      tokenEnv: repo.tokenEnv,
+      token,
+    });
+    return yield* Cache.get(authenticatedLogins, key).pipe(Effect.tapError(forgetRefusedCliToken));
   });
   const collaboratorPermissions = yield* Cache.makeWith(readCollaboratorPermission, {
     capacity: collaboratorPermissionCapacity,
@@ -279,12 +319,13 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
       Cache.get(actionsJobLogExcerpts, actionsJobKeyOf(repo, jobId)),
     collaboratorPermission: (repo: GitHubRepoRef, login: string) =>
       Cache.get(collaboratorPermissions, collaboratorKeyOf(repo, login)),
-    authenticatedLogin: Effect.fn("github.authenticatedLogin")(function* (repo: GitHubRepoRef) {
+    authenticatedLogin,
+    requestBudget: Effect.fn("github.requestBudget")(function* (repo: GitHubRepoRef) {
       const json = yield* withTransientRetry(
-        send(repo, HttpClientRequest.get("https://api.github.com/user"), (response) => response.json),
+        send(repo, HttpClientRequest.get("https://api.github.com/rate_limit"), (response) => response.json),
       );
-      const user = yield* Effect.mapError(decodeAuthenticatedUser(json), toUnavailable);
-      return user.login;
+      const { core } = (yield* Effect.mapError(decodeRateLimit(json), toUnavailable)).resources;
+      return { remaining: core.remaining, resetAt: isoMillis(core.reset * 1000) };
     }),
     ...issues,
     ...pulls,

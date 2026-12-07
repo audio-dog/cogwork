@@ -71,6 +71,9 @@ const pageSize = 100;
 const workContextCommentLimit = 10_000;
 const workContextCommentByteLimit = 16 * 1024 * 1024;
 
+const issueCommentPageAt = (repo: GitHubRepoRef, issueNumber: number, page: string | number) =>
+  repoPath(repo, `/issues/${issueNumber}/comments?per_page=${pageSize}&page=${page}`);
+
 const issueCommentBytes = (comment: RawIssueComment) =>
   Buffer.byteLength(comment.body) +
   Buffer.byteLength(comment.authorLogin ?? "") +
@@ -82,6 +85,7 @@ export const make = (transport: GitHubTransport) => {
   const {
     fetchJson,
     fetchJsonIfPresent,
+    fetchJsonResponse,
     fetchUncachedJsonResponse,
     graphql,
     linkedPageNumber,
@@ -99,8 +103,19 @@ export const make = (transport: GitHubTransport) => {
     const expectedPath = `/repos/${repo.owner}/${repo.name}/issues/${issueNumber}/comments`;
     const canonicalPath = new RegExp(`^/repositories/[1-9]\\d*/issues/${issueNumber}/comments$`);
     const page = yield* linkedPageNumber(header, expectedPath, canonicalPath, "issue comment");
-    return page === null ? null : repoPath(repo, `/issues/${issueNumber}/comments?per_page=100&page=${page}`);
+    return page === null ? null : issueCommentPageAt(repo, issueNumber, page);
   });
+
+  // A 304 replays the Link header cached with the page, so a full last page can hide a page added since.
+  const pageAfterFullPage = (
+    repo: GitHubRepoRef,
+    issueNumber: number,
+    path: string,
+    comments: ReadonlyArray<RawIssueComment>,
+  ) =>
+    comments.length < pageSize
+      ? null
+      : issueCommentPageAt(repo, issueNumber, Number(new URL(path).searchParams.get("page") ?? 1) + 1);
 
   interface IssueCommentPages {
     readonly pages: ReadonlyArray<ReadonlyArray<RawIssueComment>>;
@@ -127,9 +142,11 @@ export const make = (transport: GitHubTransport) => {
     if (state.visited.has(path)) {
       return yield* unavailable("GitHub issue comment pagination returned a repeated next link");
     }
-    const response = yield* fetchUncachedJsonResponse(repo, path);
-    const nextPath = yield* issueCommentPagePath(repo, issueNumber, response.nextLink ?? undefined);
+    const response = yield* fetchJsonResponse(repo, path);
     const comments = yield* parseIssueComments(response.body);
+    const nextPath =
+      (yield* issueCommentPagePath(repo, issueNumber, response.nextLink ?? undefined)) ??
+      pageAfterFullPage(repo, issueNumber, path, comments);
     const commentCount = state.commentCount + comments.length;
     const commentBytes =
       state.commentBytes + comments.reduce((total, comment) => total + issueCommentBytes(comment), 0);

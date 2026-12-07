@@ -72,6 +72,6 @@ export const publicationActionEntries = [
     publishedPullRequestTarget,
     () => Effect.succeed(null),
     "item-else-agent",
-    ["publish-pull-request"],
+    ["publish-pull-request", "stack-state"],
   ),
 ];

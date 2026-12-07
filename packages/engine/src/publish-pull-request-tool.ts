@@ -3,10 +3,9 @@ import type * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
 import { PublicationInput, type PublicationResult } from "./pull-request-publication";
+import type { RunPromise } from "./worktree-setup-tool";
 
 const inputSchema = Schema.toStandardJSONSchemaV1(Schema.toStandardSchemaV1(PublicationInput));
-
-type RunPromise = <A>(effect: Effect.Effect<A>, options?: Effect.RunOptions) => Promise<A>;
 
 export const make = (
   publish: (input: typeof PublicationInput.Encoded) => Effect.Effect<PublicationResult>,

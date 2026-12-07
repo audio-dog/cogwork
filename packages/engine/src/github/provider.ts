@@ -416,6 +416,9 @@ const make = (
     readyToMerge,
     openPullRequestBranches,
     openPullRequests,
+    requestBudget: Effect.fn("github.requestBudget")(function* (workspace) {
+      return yield* client.requestBudget(yield* sourceControlTarget(workspace));
+    }),
     stackPullRequest: stackPullRequestOf(client),
     pullRequestState: Effect.fn("github.pullRequestState")(function* (workspace, number) {
       return yield* client.getPullState(yield* sourceControlTarget(workspace), number);

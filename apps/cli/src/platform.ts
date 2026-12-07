@@ -246,6 +246,10 @@ export const gitLayer = Layer.effect(
           ),
         );
       },
+      mergeBase: (repoPath, remote, baseBranch, branch) =>
+        runGit(repoPath, ["merge-base", `${remote}/${baseBranch}`, `refs/heads/${branch}`]).pipe(
+          Effect.map((stdout) => stdout.trim()),
+        ),
       operationInProgress,
       recordedOperation,
       recordOperation,

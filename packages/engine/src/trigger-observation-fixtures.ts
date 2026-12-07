@@ -210,7 +210,9 @@ export const conditionStateOf = (
 
 interface WorkspaceObservationOptions {
   readonly assignees?: (itemId: WorkItemId) => Effect.Effect<ReadonlyArray<string>, IssueTrackerError>;
-  readonly observedItems?: ReadonlyArray<TrackerItem>;
+  readonly observedItems?:
+    | ReadonlyArray<TrackerItem>
+    | Effect.Effect<ReadonlyArray<TrackerItem>, IssueTrackerError>;
   readonly workspace?: RegisteredWorkspace;
   readonly store?: TriggerObservationStoreService;
   readonly document?: WorkflowDocument;
@@ -242,6 +244,11 @@ export const observationWith = (services: ObservationServices) =>
     Effect.provideService(WorkspaceRegistry, services.registry),
   );
 
+const observedItemsOf = (observedItems: WorkspaceObservationOptions["observedItems"]) => {
+  if (observedItems === undefined) return Effect.die("the assignee gate read the whole Workspace");
+  return Effect.isEffect(observedItems) ? observedItems : Exit.succeed(observedItems);
+};
+
 const workspaceObservation = Effect.fn("TriggerObservationTest.makeWorkspaceObservation")(function* (
   options: WorkspaceObservationOptions,
 ) {
@@ -259,10 +266,7 @@ const workspaceObservation = Effect.fn("TriggerObservationTest.makeWorkspaceObse
   const readAssignees = options.assignees ?? (() => Effect.succeed(["owner"]));
   const tracker = {
     ...(yield* IssueTracker),
-    observe: () =>
-      options.observedItems === undefined
-        ? Effect.die("the assignee gate read the whole Workspace")
-        : Exit.succeed(options.observedItems),
+    observe: () => observedItemsOf(options.observedItems),
     assignees: (_workspace: WorkspaceIssueTrackerBinding, itemId: WorkItemId) =>
       Ref.update(assigneeReads, (reads) => [...reads, itemId]).pipe(Effect.andThen(readAssignees(itemId))),
   };

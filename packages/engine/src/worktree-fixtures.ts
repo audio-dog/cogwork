@@ -95,6 +95,7 @@ export const fakeGit = (
     readonly localBranches?: ReadonlyArray<string>;
     readonly divergence?: BranchDivergence;
     readonly divergenceByBase?: Readonly<Record<string, BranchDivergence>>;
+    readonly mergeBaseByBase?: Readonly<Record<string, string>>;
     readonly operation?: GitOperationInProgress;
     readonly addFailure?: GitError;
     readonly addAfterRemoval?: string;
@@ -152,6 +153,8 @@ export const fakeGit = (
       Ref.update(recorder.divergenceChecks, (log) => [...log, { path, remote, branch, head }]).pipe(
         Effect.map(() => options.divergenceByBase?.[branch] ?? options.divergence ?? inSync),
       ),
+    mergeBase: (_repoPath: string, remote: string, baseBranch: string) =>
+      Effect.succeed(options.mergeBaseByBase?.[baseBranch] ?? `${remote}/${baseBranch}`),
     operationInProgress: (worktreePath: string) =>
       Ref.update(recorder.operationProbes, (log) => [...log, worktreePath]).pipe(
         Effect.map(() => options.operation ?? null),

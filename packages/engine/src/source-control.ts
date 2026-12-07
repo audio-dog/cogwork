@@ -44,12 +44,18 @@ export interface PullRequestStack {
   readonly size: number;
 }
 
+export interface RequestBudget {
+  readonly remaining: number;
+  readonly resetAt: string;
+}
+
 export interface OpenPullRequest {
   readonly number: number;
   readonly headBranch: string;
   readonly baseBranch: string;
   readonly draft: boolean;
   readonly author: string;
+  readonly byConnectedAccount: boolean;
   readonly trustedAuthor: boolean;
   readonly closingIssueNumbers: ReadonlyArray<number>;
   readonly sameRepositoryHead: boolean;
@@ -129,6 +135,9 @@ export interface SourceControlProviderService {
   readonly openPullRequests: (
     workspace: RegisteredWorkspace,
   ) => Effect.Effect<ReadonlyArray<OpenPullRequest>, IssueTrackerError, RequestCaller>;
+  readonly requestBudget: (
+    workspace: RegisteredWorkspace,
+  ) => Effect.Effect<RequestBudget, IssueTrackerError, RequestCaller>;
   readonly stackPullRequest: (
     workspace: RegisteredWorkspace,
     below: number,
@@ -216,6 +225,7 @@ export const emptyService: SourceControlProviderService = {
   readyToMerge: () => Effect.succeed([]),
   openPullRequestBranches: () => Effect.succeed([]),
   openPullRequests: () => Effect.succeed([]),
+  requestBudget: unavailable,
   stackPullRequest: unavailable,
   pullRequestState: unavailable,
   resolvePullRequest: () => Effect.succeed(null),

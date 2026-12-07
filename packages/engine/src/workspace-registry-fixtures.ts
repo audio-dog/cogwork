@@ -34,6 +34,7 @@ const gitService = (remoteUrl: GitService["remoteUrl"]) =>
     deleteBranch: () => Effect.die("unused"),
     fastForward: () => Effect.die("unused"),
     divergence: () => Effect.die("unused"),
+    mergeBase: () => Effect.die("unused"),
     operationInProgress: () => Effect.die("unused"),
     recordedOperation: () => Effect.die("unused"),
     recordOperation: () => Effect.die("unused"),

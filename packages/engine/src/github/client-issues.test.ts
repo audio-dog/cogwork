@@ -391,4 +391,75 @@ describe("GitHub client", () => {
       assert.strictEqual(labelPagesFetch.mock.calls.length, 2);
     }).pipe(withFetchClient(labelPagesFetch)),
   );
+
+  const issueComment = (id: number) => ({
+    id,
+    body: `comment ${id}`,
+    created_at: "2026-09-09T12:00:00Z",
+    author_association: "MEMBER",
+    user: { login: "maintainer", type: "User" },
+  });
+  const commentPage = (thread: ReadonlyArray<number>, page: number) =>
+    thread.slice((page - 1) * 100, page * 100);
+  const commentPageEtag = (comments: ReadonlyArray<number>) => `"comments-${comments.join(",")}"`;
+  const commentPageHeaders = (thread: ReadonlyArray<number>, page: number) => {
+    const headers = new Headers({ etag: commentPageEtag(commentPage(thread, page)) });
+    if (thread.length <= page * 100) return headers;
+    headers.set(
+      "link",
+      `<https://api.github.com/repos/colonylabs/cogwork/issues/850/comments?per_page=100&page=${page + 1}>; rel="next"`,
+    );
+    return headers;
+  };
+  const conditionalResponse = (request: Request, thread: ReadonlyArray<number>, page: number) =>
+    request.headers.get("if-none-match") === commentPageHeaders(thread, page).get("etag")
+      ? new Response(null, { status: 304 })
+      : jsonResponse(commentPage(thread, page).map(issueComment), 200, commentPageHeaders(thread, page));
+  const conditionalCommentFetch = (thread: ReadonlyArray<number>) =>
+    vi.fn<typeof globalThis.fetch>((input, init) =>
+      Promise.resolve(conditionalResponse(new Request(input, init), thread, Number(pageOf(input) ?? 1))),
+    );
+  const conditionalReads = (fetch: ReturnType<typeof conditionalCommentFetch>) =>
+    fetch.mock.calls.map(([input, init]) => [
+      pageOf(input) ?? "1",
+      new Request(input, init).headers.has("if-none-match"),
+    ]);
+
+  const unchangedThread = [1];
+  const unchangedThreadFetch = conditionalCommentFetch(unchangedThread);
+
+  it.effect("reads an unchanged trigger comment page again as a 304 with its known comments", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const first = yield* client.listTriggerComments(repo, 850);
+      const second = yield* client.listTriggerComments(repo, 850);
+
+      assert.deepStrictEqual(
+        [first, second].map((comments) => comments.map(({ body }) => body)),
+        [["comment 1"], ["comment 1"]],
+      );
+      assert.deepStrictEqual(conditionalReads(unchangedThreadFetch), [
+        ["1", false],
+        ["1", true],
+      ]);
+    }).pipe(withFetchClient(unchangedThreadFetch)),
+  );
+
+  const growingThread = Array.from({ length: 100 }, (_, index) => index + 1);
+  const growingThreadFetch = conditionalCommentFetch(growingThread);
+
+  it.effect("reads a comment added after an unchanged full comment page", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      yield* client.listTriggerComments(repo, 850);
+      growingThread.push(101);
+      const comments = yield* client.listTriggerComments(repo, 850);
+
+      assert.strictEqual(comments.at(-1)?.body, "comment 101");
+      assert.deepStrictEqual(conditionalReads(growingThreadFetch).slice(2), [
+        ["1", true],
+        ["2", true],
+      ]);
+    }).pipe(withFetchClient(growingThreadFetch)),
+  );
 });
