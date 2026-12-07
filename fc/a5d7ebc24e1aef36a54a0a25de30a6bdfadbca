@@ -1,0 +1,41 @@
+apps/cli/src/platform-git-repository.test.ts
+  s_3d34334a384fe5::t_b49ad4e028cb6f 347
+apps/cli/src/platform.ts
+  s_3d34334a384fe5::t_69dee5295ed572 233-234,249-250
+packages/engine/src/git.ts
+  s_3d34334a384fe5::t_e67e49b9e4a6e5 82
+packages/engine/src/publish-pull-request-tool.ts
+  s_3d34334a384fe5::t_dd7393414f7c55 6
+packages/engine/src/pull-request-publication.ts
+  s_3d34334a384fe5::t_bb0d1219577aad 26,347
+packages/engine/src/stack-state-tool.test.ts
+  s_3d34334a384fe5::t_e0e1c0c238daf1 8,36-37,72-73,77,80,137,173,195,203,211,275,293-312
+packages/engine/src/stack-state-tool.ts
+  s_3d34334a384fe5::t_e03fb95904a18a 11,15,17,27,31-35,37,46,72,75-77,81,107
+packages/engine/src/testing/git-invocation-counting.test.ts
+  s_3d34334a384fe5::t_921bc09558dd3d 50
+packages/engine/src/testing/git-invocation-counting.ts
+  s_3d34334a384fe5::t_66307909b5987f 83-84
+packages/engine/src/worktree-link-key.ts
+  s_3d34334a384fe5::t_1e5d6c1967a4b8 3,23-32
+packages/engine/src/worktree-setup-tool.ts
+  s_3d34334a384fe5::t_20f61e751971de 17
+packages/engine/src/worktree.ts
+  s_3d34334a384fe5::t_7cf6c7aaf55c53 2,397-411,414-415
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fca5d7ebc24e1aef36a54a0a25de30a6bdfadbca",
+  "prompts": {},
+  "sessions": {
+    "s_3d34334a384fe5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7e46aaaa-6efe-496e-9735-f6cce846fd0f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
