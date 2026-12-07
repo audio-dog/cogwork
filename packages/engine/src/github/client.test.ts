@@ -15,6 +15,17 @@ const connectedAccountFetch = vi.fn<typeof globalThis.fetch>((input, init) =>
   ),
 );
 
+const rateLimitFetch = vi.fn<typeof globalThis.fetch>(() =>
+  Promise.resolve(
+    jsonResponse({
+      resources: {
+        core: { limit: 5_000, used: 800, remaining: 4_200, reset: 1_796_637_960 },
+        graphql: { limit: 5_000, used: 4_999, remaining: 1, reset: 1_796_636_000 },
+      },
+    }),
+  ),
+);
+
 const permissionPath = (login: string) => `/repos/colonylabs/cogwork/collaborators/${login}/permission`;
 
 const permissionFetch = vi
@@ -49,6 +60,20 @@ describe("GitHub client", () => {
         ),
       ),
     ),
+  );
+
+  it.effect("reads the request budget that remains on the core limit, and its reset time", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      assert.deepStrictEqual(yield* client.requestBudget(repo), {
+        remaining: 4_200,
+        resetAt: "2026-12-07T10:06:00.000Z",
+      });
+      assert.deepStrictEqual(
+        rateLimitFetch.mock.calls.map(([input]) => requestUrl(input).pathname),
+        ["/rate_limit"],
+      );
+    }).pipe(withFetchClient(rateLimitFetch)),
   );
 
   it.effect("reads a collaborator's permission once for some minutes, and again after a failed read", () =>

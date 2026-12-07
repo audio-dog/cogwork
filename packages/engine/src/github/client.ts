@@ -12,10 +12,11 @@ import type * as Redacted from "effect/Redacted";
 
 import type { IssueTrackerError } from "../issue-tracker";
 import type { PullRequestStack } from "../source-control";
+import { isoMillis } from "../time";
 import { actionsJobLogExcerpt } from "./actions-job-log";
 import * as IssueClient from "./client-issues";
 import * as PullClient from "./client-pulls";
-import { decodeAuthenticatedUser, decodeCollaboratorPermission } from "./client-responses";
+import { decodeAuthenticatedUser, decodeCollaboratorPermission, decodeRateLimit } from "./client-responses";
 import * as StackClient from "./client-stacks";
 import { make as makeTransport, repoPath, toUnavailable, withTransientRetry } from "./client-transport";
 
@@ -302,6 +303,13 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     collaboratorPermission: (repo: GitHubRepoRef, login: string) =>
       Cache.get(collaboratorPermissions, collaboratorKeyOf(repo, login)),
     authenticatedLogin,
+    requestBudget: Effect.fn("github.requestBudget")(function* (repo: GitHubRepoRef) {
+      const json = yield* withTransientRetry(
+        send(repo, HttpClientRequest.get("https://api.github.com/rate_limit"), (response) => response.json),
+      );
+      const { core } = (yield* Effect.mapError(decodeRateLimit(json), toUnavailable)).resources;
+      return { remaining: core.remaining, resetAt: isoMillis(core.reset * 1000) };
+    }),
     ...issues,
     ...pulls,
     ...stacks,

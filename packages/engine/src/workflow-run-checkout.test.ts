@@ -126,6 +126,7 @@ const statefulGit = (state: Ref.Ref<WorktreeGitState>) =>
     deleteBranch: () => Effect.die("unused"),
     fastForward: () => Effect.void,
     divergence: () => Effect.succeed({ ahead: 0, behind: 0 }),
+    mergeBase: () => Effect.die("unused"),
     operationInProgress: () => Ref.get(state).pipe(Effect.map(({ operation }) => operation)),
     recordedOperation: () => Ref.get(state).pipe(Effect.map(({ record }) => record)),
     recordOperation: (_worktreePath, record) => Ref.update(state, (current) => ({ ...current, record })),
