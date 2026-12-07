@@ -1,0 +1,19 @@
+packages/engine/src/github/client-request-budget.test.ts
+  s_b3b404aeae31a2::t_10f59b5b43b53b 93-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cdead75249e2162d0137cff52549f03133241d99",
+  "prompts": {},
+  "sessions": {
+    "s_b3b404aeae31a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3adb70a9-e4c0-433c-aa80-35ec228d1017",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
