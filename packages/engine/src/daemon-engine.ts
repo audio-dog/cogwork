@@ -16,6 +16,7 @@ import type * as RpcSerialization from "effect/rpc/RpcSerialization";
 import type * as RpcServer from "effect/rpc/RpcServer";
 import type { SqlError } from "effect/sql/SqlError";
 
+import * as BranchLease from "./branch-lease";
 import { clockSourceOf } from "./clock-source";
 import { ConnectionStore, layer as connectionStoreLayer } from "./connection";
 import { layer as connectionVerifierLayer } from "./connection-verify";
@@ -280,6 +281,7 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
         adapters.worktrees,
         runControlLayer,
         toolGate,
+        BranchLease.layer,
       ),
     ),
   );

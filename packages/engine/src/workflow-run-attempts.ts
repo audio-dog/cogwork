@@ -18,6 +18,7 @@ import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
+import { type BranchLeaseBusy, busyReason } from "./branch-lease";
 import { Coordination } from "./coordination";
 import type { HarnessError } from "./harness";
 import {
@@ -262,6 +263,9 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
       .recordRejection(admission, rejectionReason(rejection))
       .pipe(Effect.as("waiting" as const));
 
+  const waitForBranch = (admission: TriggerAdmission, busy: BranchLeaseBusy) =>
+    triggerObservation.recordRejection(admission, busyReason(busy)).pipe(Effect.as("waiting" as const));
+
   const parkClaimed = Effect.fn("WorkflowRun.parkClaimed")(function* (
     admission: TriggerAdmission,
     work: ClaimedWork,
@@ -492,6 +496,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     skipNoLongerMatching,
     rejectPlan,
     declineRun,
+    waitForBranch,
     refuseResult,
     declineLaunch,
     refusePreparation,

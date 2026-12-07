@@ -7,6 +7,7 @@ export * as ControlStoreSchema from "./control-store-schema";
 export * as Coordination from "./coordination";
 export * as ControlStoreCoordination from "./coordination-control-store";
 export * as CredentialStore from "./credential-store";
+export * as CredentialStoreFile from "./credential-store-file";
 export * as Daemon from "./daemon";
 export * as DaemonEventBus from "./daemon-event-bus";
 export * as EventPublisher from "./event-publisher";

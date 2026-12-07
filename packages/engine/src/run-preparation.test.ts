@@ -25,6 +25,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
+import * as BranchLease from "./branch-lease";
 import { ContextAssembler } from "./context-assembler";
 import { Coordination, fold } from "./coordination";
 import * as CredentialStore from "./credential-store";
@@ -156,6 +157,7 @@ const testLayer = (
 ) =>
   Layer.mergeAll(
     engineTestLayer(),
+    BranchLease.layer,
     Layer.unwrap(
       Effect.gen(function* () {
         const ensured = yield* EnsuredCheckouts;
@@ -253,6 +255,7 @@ const input = Effect.fn("RunPreparationTest.input")(function* (pendingPlanAttemp
       contributions: [],
       config: yield* workspaceConfig,
     } satisfies RegisteredWorkspace,
+    branch: BranchName.make("42"),
     operation: yield* operation,
     harness: harnessName,
     run: { id: RunId.make("run-next"), workspace: runWorkspace, startedAtMillis: 6_000 },
