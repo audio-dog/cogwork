@@ -203,6 +203,7 @@ describe("TriggerObservation", () => {
         observe: (ref, revision) =>
           Ref.modify(sourceRevisions, (revisions) => observedOutcome(revisions, keyOf(ref), revision)),
         startOver: () => Effect.die("unused"),
+        recordStackedOnClosed: () => Effect.die("unused"),
       };
       const store = yield* makeMemoryTriggerObservationStore;
       const emptyTracker = yield* makeEmptyIssueTracker;

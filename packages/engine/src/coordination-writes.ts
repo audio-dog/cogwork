@@ -46,5 +46,9 @@ export const withWriteSignals = Effect.fn("CoordinationWrites.withWriteSignals")
     recordAttempt: (ref, input) => coordination.recordAttempt(ref, input).pipe(signalled(ref)),
     park: (ref, reason, operation) => coordination.park(ref, reason, operation).pipe(signalled(ref)),
     handBack: (ref, input) => coordination.handBack(ref, input).pipe(signalled(ref)),
+    recordStackedOnClosed: (ref, pullRequest) =>
+      coordination
+        .recordStackedOnClosed(ref, pullRequest)
+        .pipe(Effect.tap((outcome) => (outcome === "recorded" ? writes.publish(ref) : Effect.void))),
   } satisfies CoordinationService;
 });

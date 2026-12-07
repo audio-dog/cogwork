@@ -46,6 +46,7 @@ export const parkCommandsByReason = {
   AwaitingApproval: ["approve", "reject", "hand-back"],
   HandedToYou: ["choose-answer", "hand-back"],
   Cancelled: ["hand-back"],
+  StackedOnClosed: [],
 } satisfies Record<ParkReason["_tag"], ReadonlyArray<WorkflowParkCommand>>;
 
 type WorktreeBlocked = Extract<ParkReason, { readonly _tag: "WorktreeBlocked" }>;
@@ -75,23 +76,40 @@ const summaryByReason = {
   HandedToYou: () => "The Operation handed this item to you",
   Cancelled: ({ note }: Extract<ParkReason, { readonly _tag: "Cancelled" }>) =>
     note === undefined ? "A person cancelled the Run" : `A person cancelled the Run: ${note}`,
+  StackedOnClosed: ({ pullRequest }: Extract<ParkReason, { readonly _tag: "StackedOnClosed" }>) =>
+    `Pull request #${pullRequest}, which this item is stacked on, closed without a merge`,
 } satisfies {
   [Tag in ParkReason["_tag"]]: (reason: Extract<ParkReason, { readonly _tag: Tag }>) => string;
 };
 
 export const parkSummary = (reason: ParkReason) => ParkReason.match(reason, summaryByReason);
 
+const itemWorkflowOf = (admission: TriggerAdmission) =>
+  `${keyOf(admission.event.key)}:${admission.subscription.workflow}`;
+
+const byArrival = (admissions: ReadonlyArray<TriggerAdmission>) =>
+  admissions.toSorted((left, right) => left.event.atMillis - right.event.atMillis);
+
 const parkedAdmissions = (admissions: ReadonlyArray<TriggerAdmission>) =>
-  admissions
-    .toSorted((left, right) => left.event.atMillis - right.event.atMillis)
-    .filter(
-      (admission, index, ordered) =>
-        ordered.findIndex(
-          (candidate) =>
-            keyOf(candidate.event.key) === keyOf(admission.event.key) &&
-            candidate.subscription.workflow === admission.subscription.workflow,
-        ) === index,
-    );
+  byArrival(admissions).filter(
+    (admission, index, ordered) =>
+      ordered.findIndex((candidate) => itemWorkflowOf(candidate) === itemWorkflowOf(admission)) === index,
+  );
+
+const latestProcessedOf = (
+  processed: ReadonlyArray<TriggerAdmission>,
+  pending: ReadonlyArray<TriggerAdmission>,
+  stackedItems: ReadonlySet<string>,
+) => {
+  const pendingKeys = new Set(pending.map(itemWorkflowOf));
+  const unpending = processed.filter(
+    (admission) =>
+      stackedItems.has(keyOf(admission.event.key)) && !pendingKeys.has(itemWorkflowOf(admission)),
+  );
+  return [
+    ...new Map(byArrival(unpending).map((admission) => [itemWorkflowOf(admission), admission])).values(),
+  ];
+};
 
 interface ParkSources {
   readonly admissions: ReadonlyArray<TriggerAdmission>;
@@ -107,10 +125,12 @@ const parkOf = (admission: TriggerAdmission, view: CoordinationView, sources: Pa
   const gate = view.gate(operation, admission.event.revision);
   if (!Predicate.isTagged(gate, "Parked")) return Option.none();
   const item = keyOf(admission.event.key);
-  const plan = sources.plans
-    .filter((candidate) => candidate.item === item && candidate.workflow === operation.workflow)
-    .toSorted((left, right) => right.createdAtMillis - left.createdAtMillis)
-    .at(0);
+  const plan = Predicate.isTagged(gate.reason, "StackedOnClosed")
+    ? undefined
+    : sources.plans
+        .filter((candidate) => candidate.item === item && candidate.workflow === operation.workflow)
+        .toSorted((left, right) => right.createdAtMillis - left.createdAtMillis)
+        .at(0);
   const changedSinceParked = sources.admissions.some(
     (candidate) =>
       keyOf(candidate.event.key) === item && candidate.event.revision !== admission.event.revision,
@@ -177,40 +197,53 @@ export const make = Effect.gen(function* () {
       );
   };
 
-  const attentionOf = (
+  const stackedItemsOf = (processed: ReadonlyArray<TriggerAdmission>) =>
+    Effect.forEach(
+      new Set(processed.flatMap(({ event }) => event.workspace ?? [])),
+      (workspace) => coordination.stackedOnIn(workspace),
+      { concurrency: 1 },
+    ).pipe(Effect.map((records) => new Set(records.flat().map(({ item }) => keyOf(item)))));
+
+  const parksOf = (candidates: ReadonlyArray<TriggerAdmission>, sources: ParkSources) =>
+    Effect.forEach(
+      candidates,
+      (admission) =>
+        coordination.read(admission.event.key).pipe(Effect.map((view) => parkOf(admission, view, sources))),
+      { concurrency: 1 },
+    );
+
+  const stackedOnClosedParksOf = Effect.fn("WorkflowAttention.stackedOnClosedParksOf")(function* (
+    processed: ReadonlyArray<TriggerAdmission>,
+    sources: ParkSources,
+  ) {
+    const stackedItems = yield* stackedItemsOf(processed);
+    const parked = yield* parksOf(latestProcessedOf(processed, sources.admissions, stackedItems), sources);
+    return parked.filter(Option.exists((park) => Predicate.isTagged(park.reason, "StackedOnClosed")));
+  });
+
+  const attentionOf = Effect.fn("WorkflowAttention.attentionOf")(function* (
     admissions: ReadonlyArray<TriggerAdmission>,
     processed: ReadonlyArray<TriggerAdmission>,
     plans: ReadonlyArray<WorkflowActionPlan>,
     listed: WorkflowList,
-  ) => {
+  ) {
     const sources = {
       admissions,
       plans,
       records: new Map(listed.workflows.map((record) => [record.id, record])),
     };
-    return Effect.forEach(
-      parkedAdmissions(admissions),
-      (admission) =>
-        coordination.read(admission.event.key).pipe(Effect.map((view) => parkOf(admission, view, sources))),
-      {
-        concurrency: 1,
-      },
-    ).pipe(
-      Effect.flatMap((parked) =>
-        Effect.forEach(
-          Arr.getSomes(parked),
-          (park) => Effect.map(parentRunOf(park.lineage), (parentRun) => ({ ...park, parentRun })),
-          { concurrency: 1 },
-        ),
-      ),
-      Effect.map((parks) =>
-        WorkflowAttentionSchema.make({
-          parks,
-          skipped: listed.workflows.map(({ id }) => skippedOf(id, plans, processed)),
-        }),
-      ),
+    const pending = yield* parksOf(parkedAdmissions(admissions), sources);
+    const stackedOnClosed = yield* stackedOnClosedParksOf(processed, sources);
+    const parks = yield* Effect.forEach(
+      Arr.getSomes([...pending, ...stackedOnClosed]),
+      (park) => Effect.map(parentRunOf(park.lineage), (parentRun) => ({ ...park, parentRun })),
+      { concurrency: 1 },
     );
-  };
+    return WorkflowAttentionSchema.make({
+      parks,
+      skipped: listed.workflows.map(({ id }) => skippedOf(id, plans, processed)),
+    });
+  });
 
   return {
     list: Effect.all(

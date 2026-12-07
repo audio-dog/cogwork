@@ -42,6 +42,7 @@ export interface CoordinationLedger {
   readonly parks: ReadonlyArray<ParkRecord>;
   readonly revision: SourceRevision | null;
   readonly stackedOn?: StackedOn | null;
+  readonly stackedOnClosedAtMillis?: number | null;
 }
 
 export interface CoordinationCounters {
@@ -140,6 +141,7 @@ const claimStampsOf = (ledger: CoordinationLedger) => {
 
 interface GateInput {
   readonly ledger: CoordinationLedger;
+  readonly stackedOnPark: ParkRecord | null;
   readonly processedRevision: string | null;
   readonly park: ParkRecord | null;
   readonly counters: CoordinationCounters;
@@ -157,6 +159,8 @@ const failureParks = new Set<ParkReason["_tag"]>(["Stuck", "Exhausted"]);
 
 const gateRules: ReadonlyArray<(input: GateInput) => CoordinationGate | null> = [
   ({ ledger }) => (ledger.claim === null ? null : CoordinationGate.Claimed({ claim: ledger.claim })),
+  ({ stackedOnPark }) =>
+    stackedOnPark === null ? null : CoordinationGate.Parked({ reason: stackedOnPark.reason }),
   ({ ledger, processedRevision }) =>
     ledger.revision?.observed === processedRevision ? CoordinationGate.Quiet() : null,
   ({ park }) => (park === null ? null : CoordinationGate.Parked({ reason: park.reason })),
@@ -168,7 +172,20 @@ const gateRules: ReadonlyArray<(input: GateInput) => CoordinationGate | null> = 
       : null,
 ];
 
+const stackedOnParkOf = (ledger: CoordinationLedger) =>
+  Option.all({
+    stackedOn: Option.fromNullishOr(ledger.stackedOn),
+    atMillis: Option.fromNullishOr(ledger.stackedOnClosedAtMillis),
+  }).pipe(
+    Option.map(({ stackedOn, atMillis }): ParkRecord => ({
+      reason: ParkReason.cases.StackedOnClosed.make({ pullRequest: stackedOn.pullRequest }),
+      atMillis,
+    })),
+    Option.getOrNull,
+  );
+
 export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: number): CoordinationView => {
+  const stackedOnPark = stackedOnParkOf(ledger);
   const handback = newestByTime(ledger.handbacks);
   const barrierAtMillis = handback?.atMillis ?? 0;
   const activeParks = ledger.parks.filter((park) => park.atMillis > barrierAtMillis);
@@ -226,6 +243,7 @@ export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: nu
       (hasProcessedRevision ? sourceRevision !== processedRevision : activeParks.some(revisionMovedPast));
     const input = {
       ledger,
+      stackedOnPark,
       processedRevision,
       park: holdingPark(key, revisionMovedPast),
       counters: isNewSourceRevision
@@ -246,7 +264,7 @@ export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: nu
     claimedByUs: ledger.claim?.by === claimant,
     barrierAtMillis,
     handback,
-    park,
+    park: stackedOnPark ?? park,
     revision: ledger.revision,
     stackedOn: ledger.stackedOn ?? null,
     actedOn: (workflow) =>
@@ -298,7 +316,14 @@ interface CoordinationAuthority {
     cause: Cause,
   ) => Effect.Effect<"moved" | "redelivered", CoordinationError>;
   readonly startOver: (ref: WorkItemRef) => Effect.Effect<void, CoordinationError>;
+  readonly recordStackedOnClosed: (
+    ref: WorkItemRef,
+    pullRequest: number,
+    atMillis: number,
+  ) => Effect.Effect<StackedOnClosedOutcome, CoordinationError>;
 }
+
+export type StackedOnClosedOutcome = "recorded" | "unchanged";
 
 export interface CoordinationService {
   readonly fold: typeof fold;
@@ -334,6 +359,10 @@ export interface CoordinationService {
   // Takes no Control store write gate: Start over holds the gate, and one transaction, around this
   // and the item's other deletes. A gate taken here waits for itself.
   readonly startOver: (ref: WorkItemRef) => Effect.Effect<void, CoordinationError>;
+  readonly recordStackedOnClosed: (
+    ref: WorkItemRef,
+    pullRequest: number,
+  ) => Effect.Effect<StackedOnClosedOutcome, CoordinationError>;
 }
 
 type AuthorityByTag = { [Tag in WorkItemRef["_tag"]]: CoordinationAuthority };
@@ -419,6 +448,10 @@ export const makeCoordination = (
     handBack,
     observe: (ref, revision, cause) => authority(ref).observe(ref, revision, cause),
     startOver: (ref) => authority(ref).startOver(ref),
+    recordStackedOnClosed: (ref, pullRequest) =>
+      Effect.flatMap(Clock.currentTimeMillis, (atMillis) =>
+        authority(ref).recordStackedOnClosed(ref, pullRequest, atMillis),
+      ),
   };
 };
 
@@ -432,6 +465,7 @@ const unavailableAuthority = (error: CoordinationError): CoordinationAuthority =
   handBack: () => Effect.fail(error),
   observe: () => Effect.fail(error),
   startOver: () => Effect.fail(error),
+  recordStackedOnClosed: () => Effect.fail(error),
 });
 
 export const coordinationFromAuthority = <R>(

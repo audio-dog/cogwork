@@ -1,14 +1,10 @@
 import {
-  AttemptOutcome,
   AttemptRecord,
   type Cause,
   Claim,
   HandbackRecord,
-  isTrackerItem,
   keyOf,
-  ParkReason,
   ParkRecord,
-  refOfKey,
   type SourceRevision,
   StackedOn,
   TrimmedNonEmptyString,
@@ -31,69 +27,20 @@ import {
   type CoordinationLedger,
   coordinationFromAuthority,
 } from "./coordination";
-import type { StackedOnRecord } from "./source-control";
-
-const StoredClaimEvent = Schema.Struct({
-  sequence: Schema.Finite,
-  action: Schema.Literals(["claim", "release"]),
-  by: Schema.NullOr(Schema.String),
-  claimedAtMillis: Schema.NullOr(Schema.Finite),
-  workflow: Schema.NullOr(Schema.String),
-  operation: Schema.NullOr(Schema.String),
-  lineageRoot: Schema.NullOr(Schema.String),
-  lineageParent: Schema.NullOr(Schema.String),
-  lineageHop: Schema.NullOr(Schema.Finite),
-});
-type StoredClaimEvent = typeof StoredClaimEvent.Type;
-
-interface DecodedClaimEvent {
-  readonly event: StoredClaimEvent;
-  readonly claim: Claim | null;
-}
-
-const StoredAttempt = Schema.Struct({
-  workflow: Schema.String,
-  operation: Schema.String,
-  outcome: AttemptOutcome,
-  atMillis: Schema.Finite,
-  lineageRoot: Schema.String,
-  lineageParent: Schema.NullOr(Schema.String),
-  lineageHop: Schema.Finite,
-});
-
-const StoredHandback = Schema.Struct({
-  by: Schema.String,
-  atMillis: Schema.Finite,
-  note: Schema.NullOr(Schema.String),
-});
-
-const StoredPark = Schema.Struct({
-  reason: Schema.String,
-  workflow: Schema.NullOr(Schema.String),
-  operation: Schema.NullOr(Schema.String),
-  atMillis: Schema.Finite,
-});
-
-const StoredObservedRevision = Schema.Struct({ observed: TrimmedNonEmptyString });
-const StoredProcessedRevisions = Schema.Array(
-  Schema.Struct({ workflow: Schema.String, revision: TrimmedNonEmptyString }),
-);
-const ParkReasonJson = Schema.fromJsonString(ParkReason);
-const StoredStackedOn = Schema.Struct({ workItem: Schema.String, stackedOn: StackedOn });
-
-const stackedOnRecordIn =
-  (workspace: WorkspaceId) =>
-  ({ workItem, stackedOn }: typeof StoredStackedOn.Type) =>
-    Option.fromNullOr(refOfKey(workItem)).pipe(
-      Option.filter(isTrackerItem),
-      Option.filter((item) => item.workspace === workspace),
-      Option.map((item): StackedOnRecord => ({ item, stackedOn })),
-    );
-
-const storedParkInput = (row: typeof StoredPark.Type, reason: ParkReason) =>
-  row.workflow === null && row.operation === null
-    ? { reason, atMillis: row.atMillis }
-    : { reason, operation: { workflow: row.workflow, operation: row.operation }, atMillis: row.atMillis };
+import {
+  type DecodedClaimEvent,
+  ParkReasonJson,
+  StoredAttempt,
+  StoredClaimEvent,
+  StoredHandback,
+  StoredObservedRevision,
+  StoredPark,
+  StoredProcessedRevisions,
+  StoredStackedOn,
+  StoredStackedOnClosedAt,
+  stackedOnRecordIn,
+  storedParkInput,
+} from "./coordination-control-store-rows";
 
 // `coordination_items` is last: the other tables reference its rows.
 const itemRecordTables = [
@@ -295,12 +242,22 @@ const makeControlStoreAuthority = () =>
 
     const readStackedOn = Effect.fn("ControlStoreCoordination.readStackedOn")(function* (workItem: string) {
       const [unknown] = yield* sql`
-      SELECT pull_request AS pullRequest, head_branch AS headBranch, stack
+      SELECT pull_request AS pullRequest, head_branch AS headBranch, stack, closed_at_millis AS closedAtMillis
       FROM coordination_stacked_on
       WHERE work_item = ${workItem}
     `;
-      if (unknown === undefined) return Option.none<StackedOn>();
-      return yield* decoded("Stacked on", Schema.decodeUnknownResult(StackedOn)(unknown));
+      if (unknown === undefined) return { stackedOn: null, stackedOnClosedAtMillis: null };
+      const [stackedOn, closedAt] = yield* Effect.all(
+        [
+          decoded("Stacked on", Schema.decodeUnknownResult(StackedOn)(unknown)),
+          decoded("Stacked on closed at", Schema.decodeUnknownResult(StoredStackedOnClosedAt)(unknown)),
+        ],
+        { concurrency: 1 },
+      );
+      return {
+        stackedOn: Option.getOrNull(stackedOn),
+        stackedOnClosedAtMillis: Option.getOrNull(closedAt)?.closedAtMillis ?? null,
+      };
     });
 
     const stackedOnIn = Effect.fn("ControlStoreCoordination.stackedOnIn")(function* (workspace: WorkspaceId) {
@@ -319,7 +276,7 @@ const makeControlStoreAuthority = () =>
 
     const read = Effect.fn("ControlStoreCoordination.read")(function* (ref: WorkItemRef) {
       const workItem = keyOf(ref);
-      const [claims, attempts, handbacks, parks, revision, stackedOn] = yield* Effect.all(
+      const [claims, attempts, handbacks, parks, revision, stacked] = yield* Effect.all(
         [
           claimEvents(workItem),
           readAttempts(workItem),
@@ -342,7 +299,7 @@ const makeControlStoreAuthority = () =>
         handbacks,
         parks,
         revision: Option.getOrNull(revision),
-        stackedOn: Option.getOrNull(stackedOn),
+        ...stacked,
       } satisfies CoordinationLedger;
     });
 
@@ -461,6 +418,20 @@ const makeControlStoreAuthority = () =>
       );
     });
 
+    const recordStackedOnClosed = Effect.fn("ControlStoreCoordination.recordStackedOnClosed")(function* (
+      ref: WorkItemRef,
+      pullRequest: number,
+      atMillis: number,
+    ) {
+      const updated = yield* sql`
+      UPDATE coordination_stacked_on
+      SET closed_at_millis = ${atMillis}
+      WHERE work_item = ${keyOf(ref)} AND pull_request = ${pullRequest} AND closed_at_millis IS NULL
+      RETURNING work_item
+    `;
+      return updated.length === 0 ? "unchanged" : "recorded";
+    });
+
     const mapFailure = (cause: unknown) =>
       Schema.is(CoordinationError)(cause)
         ? cause
@@ -480,6 +451,8 @@ const makeControlStoreAuthority = () =>
       handBack: (ref: WorkItemRef, record: HandbackRecord) => write(handBack(ref, record)),
       observe: (ref: WorkItemRef, revision: string, _cause: Cause) => write(observe(ref, revision)),
       startOver: (ref: WorkItemRef) => startOver(ref).pipe(Effect.mapError(mapFailure)),
+      recordStackedOnClosed: (ref: WorkItemRef, pullRequest: number, atMillis: number) =>
+        write(recordStackedOnClosed(ref, pullRequest, atMillis)),
     };
   });
 

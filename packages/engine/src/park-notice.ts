@@ -1,4 +1,4 @@
-import { keyOf, type ParkReason, type WorkflowParkCommand, type WorkItemRef } from "@cogwork/contracts";
+import { keyOf, ParkReason, type WorkflowParkCommand, type WorkItemRef } from "@cogwork/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -31,13 +31,21 @@ const heldSummaries: Partial<Record<ParkReason["_tag"], string>> = {
 
 const trackerSummary = (reason: ParkReason) => heldSummaries[reason._tag] ?? parkSummary(reason);
 
+const attentionCommands = (reason: ParkReason) =>
+  `Open **Attention** in Cogwork, find this item, and ${orList.format(
+    parkCommandsByReason[reason._tag].map((command) => commandPhrases[command]),
+  )}.`;
+
+const nextSteps = (reason: ParkReason) =>
+  Predicate.isTagged(reason, "StackedOnClosed")
+    ? `Open pull request #${reason.pullRequest} again, or select **Start over** on this item in Cogwork.`
+    : attentionCommands(reason);
+
 const parkNoticeBody = (reason: ParkReason) =>
   [
     "Cogwork stopped work on this item. A person must act before it runs again.",
     `**Reason:** ${trackerSummary(reason)}`,
-    `**What to do:** Open **Attention** in Cogwork, find this item, and ${orList.format(
-      parkCommandsByReason[reason._tag].map((command) => commandPhrases[command]),
-    )}.`,
+    `**What to do:** ${nextSteps(reason)}`,
   ].join("\n\n");
 
 export const withParkNotices = Effect.fn("ParkNotice.withParkNotices")(function* <E, R>(
@@ -77,5 +85,15 @@ export const withParkNotices = Effect.fn("ParkNotice.withParkNotices")(function*
       coordination
         .park(ref, reason, operation)
         .pipe(Effect.tap(() => FiberSet.run(notices, post(ref, reason)))),
+    recordStackedOnClosed: (ref, pullRequest) =>
+      coordination
+        .recordStackedOnClosed(ref, pullRequest)
+        .pipe(
+          Effect.tap((outcome) =>
+            outcome === "recorded"
+              ? FiberSet.run(notices, post(ref, ParkReason.cases.StackedOnClosed.make({ pullRequest })))
+              : Effect.void,
+          ),
+        ),
   } satisfies CoordinationService;
 });
