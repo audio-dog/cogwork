@@ -47,7 +47,7 @@ layer(countingLayer.pipe(Layer.provide(baseGitLayer)))((it) => {
       yield* git.deleteBranch("/repo", "branch");
       yield* git.fastForward("/worktree", "origin", "branch");
       yield* git.divergence("/worktree", "origin", "branch");
-      yield* git.mergeBase("/repo", "origin", "main", { branch: "branch" });
+      yield* git.mergeBase("/repo", "origin", "main", "branch");
       yield* git.operationInProgress("/worktree");
       yield* git.recordedOperation("/worktree");
       yield* git.recordOperation("/worktree", null);

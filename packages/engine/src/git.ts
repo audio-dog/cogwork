@@ -79,7 +79,7 @@ export interface GitService {
     repoPath: string,
     remote: string,
     baseBranch: string,
-    head: DivergenceHead,
+    branch: string,
   ) => Effect.Effect<string, GitError>;
   readonly operationInProgress: (
     worktreePath: string,

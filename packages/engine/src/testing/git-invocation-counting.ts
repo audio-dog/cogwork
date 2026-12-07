@@ -80,8 +80,8 @@ export const countingLayer = Layer.effect(
         counter.track("fastForward", git.fastForward(worktreePath, remote, branch)),
       divergence: (worktreePath, remote, branch) =>
         counter.track("divergence", git.divergence(worktreePath, remote, branch)),
-      mergeBase: (repoPath, remote, baseBranch, head) =>
-        counter.track("mergeBase", git.mergeBase(repoPath, remote, baseBranch, head)),
+      mergeBase: (repoPath, remote, baseBranch, branch) =>
+        counter.track("mergeBase", git.mergeBase(repoPath, remote, baseBranch, branch)),
       operationInProgress: (worktreePath) =>
         counter.track("operationInProgress", git.operationInProgress(worktreePath)),
       recordedOperation: (worktreePath) =>

@@ -5,7 +5,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import { Coordination, fold } from "./coordination";
-import type { BranchDivergence } from "./git";
+import { type BranchDivergence, GitError } from "./git";
 import { IssueTracker, IssueTrackerError } from "./issue-tracker";
 import { issue, runBranch, workspace } from "./pull-request-publication-fixtures";
 import { record } from "./run-ledger-fixtures";
@@ -33,6 +33,8 @@ interface Scenario {
   readonly own?: ResolvedPullRequest;
   readonly stackedOn?: StackedOn;
   readonly records?: ReadonlyArray<StackedOnRecord>;
+  readonly remoteBranches?: ReadonlyArray<string>;
+  readonly fetchFailure?: GitError;
   readonly divergenceByBase?: Readonly<Record<string, BranchDivergence>>;
   readonly mergeBaseByBase?: Readonly<Record<string, string>>;
   readonly requestBudget?: Effect.Effect<RequestBudget, IssueTrackerError>;
@@ -67,12 +69,15 @@ const readStackState = Effect.fn("test.readStackState")(function* (scenario: Sce
   const recorder = yield* WorktreeRecorder;
   const item = scenario.item ?? issue;
   const git = fakeGit(recorder, {
+    remoteBranches: scenario.remoteBranches,
+    fetchFailure: scenario.fetchFailure,
     divergenceByBase: scenario.divergenceByBase,
     mergeBaseByBase: scenario.mergeBaseByBase,
   });
+  const pushBranch = () => Effect.die("stack-state pushed a branch");
   const readOnlyServices = Layer.mergeAll(
     Layer.effect(Worktree.WorktreeManager, Worktree.make).pipe(
-      Layer.provide(provide(git, fakeFs(recorder, {}))),
+      Layer.provide(provide({ ...git, pushBranch }, fakeFs(recorder, {}))),
     ),
     Layer.mock(IssueTracker, {
       openBlockerIds: (_workspace, id) => Effect.succeed(scenario.openBlockers?.[id] ?? []),
@@ -129,6 +134,7 @@ describe("stack-state engine tool", () => {
     Effect.gen(function* () {
       const state = yield* readStackState({
         open: [pullRequest(1500, "1500-other", "main")],
+        remoteBranches: ["main"],
         mergeBaseByBase: { main: "c0ffee" },
       });
 
@@ -164,6 +170,7 @@ describe("stack-state engine tool", () => {
             pullRequest(1500, "1500-other", "main"),
           ],
           stackedOn: stackedOnTop("1403-third", 1420),
+          remoteBranches: ["1403-third"],
           divergenceByBase: { "1403-third": { ahead: 2, behind: 3 } },
           mergeBaseByBase: { "1403-third": "cut1420" },
         });
@@ -185,6 +192,7 @@ describe("stack-state engine tool", () => {
                   baseBranch: "main",
                   author: "cogwork",
                   byConnectedAccount: true,
+                  sameRepository: true,
                 },
                 {
                   number: 1410,
@@ -192,6 +200,7 @@ describe("stack-state engine tool", () => {
                   baseBranch: "1401-first",
                   author: "a-member",
                   byConnectedAccount: false,
+                  sameRepository: true,
                 },
                 {
                   number: 1420,
@@ -199,6 +208,7 @@ describe("stack-state engine tool", () => {
                   baseBranch: "1402-second",
                   author: "cogwork",
                   byConnectedAccount: true,
+                  sameRepository: true,
                 },
               ],
               top: 1420,
@@ -262,6 +272,7 @@ describe("stack-state engine tool", () => {
         own,
         openBlockers: { "#1445": ["#1401"] },
         records: [{ item: issue, stackedOn: stackedOnTop("1401-first", 1400) }],
+        remoteBranches: ["1401-first"],
         open: [
           pullRequest(1400, "1401-first", "main", { closingIssueNumbers: [1401] }),
           pullRequest(own.number, runBranch, "1401-first"),
@@ -276,6 +287,26 @@ describe("stack-state engine tool", () => {
           branch: { name: runBranch, cutFrom: { branch: "1401-first", commit: "cut1400" } },
         },
       );
+    }),
+  );
+
+  it.effect("reports no cut commit when the branch that the Run was cut from is gone from the remote", () =>
+    Effect.gen(function* () {
+      const state = yield* readStackState({
+        stackedOn: stackedOnTop("1401-first", 1400),
+        fetchFailure: new GitError({
+          command: "git fetch",
+          message: "couldn't find remote ref refs/heads/1401-first",
+          retryable: false,
+        }),
+        remoteBranches: ["main"],
+        mergeBaseByBase: { main: "c0ffee", "1401-first": "cut1400" },
+      });
+
+      assert.deepStrictEqual(state.status === "read" ? state.branch : state, {
+        name: runBranch,
+        cutFrom: { branch: "1401-first", commit: null },
+      });
     }),
   );
 

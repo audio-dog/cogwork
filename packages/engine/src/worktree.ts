@@ -1,4 +1,5 @@
 import { type BranchName, worktreeSetupCommands } from "@cogwork/contracts";
+import * as Arr from "effect/Array";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
@@ -393,12 +394,25 @@ export const make = Effect.gen(function* () {
   ) {
     const repoPath = workspace.config.checkoutPath;
     const remote = remoteOf(workspace.config.worktrees);
-    const head = { branch };
-    yield* git.fetch(repoPath, remote, { branches: [startBranch, ...tops] });
-    const cutFrom = yield* git.mergeBase(repoPath, remote, startBranch, head);
+    const refresh = (branches: Arr.NonEmptyReadonlyArray<string>) =>
+      git.fetch(repoPath, remote, { branches }).pipe(
+        Effect.catch((error) =>
+          Effect.logWarning("failed to refresh stack refs; reading cached refs", {
+            command: error.command,
+            message: error.message,
+          }),
+        ),
+      );
+    yield* Effect.forEach([[startBranch], tops].filter(Arr.isReadonlyArrayNonEmpty), refresh, {
+      discard: true,
+      concurrency: 1,
+    });
+    const startOnRemote = yield* git.remoteBranchExists(repoPath, remote, startBranch);
+    const cutFrom = startOnRemote ? yield* git.mergeBase(repoPath, remote, startBranch, branch) : null;
     const behind = yield* Effect.forEach(
       tops,
-      (top) => Effect.map(git.divergence(repoPath, remote, top, head), (divergence) => divergence.behind),
+      (top) =>
+        Effect.map(git.divergence(repoPath, remote, top, { branch }), (divergence) => divergence.behind),
       { concurrency: 1 },
     );
     return { cutFrom, behind };

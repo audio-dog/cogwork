@@ -344,7 +344,7 @@ describe.concurrent("gitLayer against a real repository", { timeout: 30_000 }, (
       yield* git.fetch(checkout, "origin", { branches: ["main"] });
 
       assert.notStrictEqual(yield* revision(checkout, "origin/main"), cutFrom);
-      assert.strictEqual(yield* git.mergeBase(checkout, "origin", "main", { branch }), cutFrom);
+      assert.strictEqual(yield* git.mergeBase(checkout, "origin", "main", branch), cutFrom);
     }).pipe(Effect.scoped, Effect.provide(testLayer)),
   );
 

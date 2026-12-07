@@ -8,16 +8,15 @@ import * as Schema from "effect/Schema";
 import { Coordination } from "./coordination";
 import { IssueTracker } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
-import { type OpenPullRequest, type ResolvedPullRequest, SourceControlProvider } from "./source-control";
+import { type OpenPullRequest, SourceControlProvider } from "./source-control";
 import { blockerPullRequests, type StackPullRequest } from "./stack-selection";
 import { stackPullRequestOf } from "./tracker-trigger-source-stack";
 import { WorktreeManager } from "./worktree";
-import { recordForPull } from "./worktree-link-key";
+import { recordForPullRequest } from "./worktree-link-key";
 import { baseBranchOf } from "./worktree-settings";
+import type { RunPromise } from "./worktree-setup-tool";
 
 const inputSchema = Schema.toStandardJSONSchemaV1(Schema.toStandardSchemaV1(Schema.Struct({})));
-
-type RunPromise = <A>(effect: Effect.Effect<A>, options?: Effect.RunOptions) => Promise<A>;
 
 export interface StackStateRequest {
   readonly workspace: RegisteredWorkspace;
@@ -25,15 +24,17 @@ export interface StackStateRequest {
   readonly branch: string;
 }
 
-const blockerOwnerOf = Effect.fn("StackState.blockerOwnerOf")(function* (
+const linkedRecordOf = Effect.fn("StackState.linkedRecordOf")(function* (
   { workspace, item }: StackStateRequest,
-  own: ResolvedPullRequest | null,
   open: ReadonlyArray<OpenPullRequest>,
 ) {
-  if (Predicate.isTagged(item, "Issue") || own === null) return item;
-  const closingIssueNumbers = open.find(({ number }) => number === own.number)?.closingIssueNumbers ?? [];
+  const unstacked = { item, stackedOn: null };
+  if (Predicate.isTagged(item, "Issue"))
+    return { item, stackedOn: (yield* (yield* Coordination).read(item)).stackedOn };
+  const own = yield* (yield* SourceControlProvider).resolvePullRequest(workspace, item);
+  if (own === null) return unstacked;
   const records = yield* (yield* Coordination).stackedOnIn(workspace.config.id);
-  return recordForPull(records, { headRef: own.headBranch, closingIssueNumbers })?.item ?? item;
+  return recordForPullRequest(records, open, own) ?? unstacked;
 });
 
 const pullRequestFacts = (pull: OpenPullRequest) => ({
@@ -42,6 +43,7 @@ const pullRequestFacts = (pull: OpenPullRequest) => ({
   baseBranch: pull.baseBranch,
   author: pull.author,
   byConnectedAccount: pull.byConnectedAccount,
+  sameRepository: pull.sameRepositoryHead,
 });
 
 const stackPosition = (pull: OpenPullRequest) => pull.stack?.position ?? 0;
@@ -67,19 +69,16 @@ const stackFacts = (top: StackPullRequest, open: ReadonlyArray<OpenPullRequest>,
 
 export const read = Effect.fn("StackState.read")(
   function* (request: StackStateRequest) {
-    const { workspace, item, branch } = request;
+    const { workspace, branch } = request;
     const sourceControl = yield* SourceControlProvider;
     const open = yield* sourceControl.openPullRequests(workspace);
-    const own = yield* sourceControl.resolvePullRequest(workspace, item);
-    const owner = yield* blockerOwnerOf(request, own, open);
-    const blockers = Predicate.isTagged(owner, "Issue")
-      ? yield* (yield* IssueTracker).openBlockerIds(workspace, owner.id)
+    const linked = yield* linkedRecordOf(request, open);
+    const blockers = Predicate.isTagged(linked.item, "Issue")
+      ? yield* (yield* IssueTracker).openBlockerIds(workspace, linked.item.id)
       : [];
     const { matched, tops } = blockerPullRequests(blockers, open.map(stackPullRequestOf));
     const workspaceBaseBranch = baseBranchOf(workspace.config.worktrees);
-    const { stackedOn } = yield* (yield* Coordination).read(item);
-    const openStackedOnHead = open.find(({ headBranch }) => headBranch === stackedOn?.headBranch)?.headBranch;
-    const startBranch = own?.baseBranch ?? openStackedOnHead ?? workspaceBaseBranch;
+    const startBranch = linked.stackedOn?.headBranch ?? workspaceBaseBranch;
     const position = yield* (yield* WorktreeManager).branchPosition(
       workspace,
       branch,
@@ -105,6 +104,6 @@ export const make = (readState: Effect.Effect<StackStateResult>, runPromise: Run
   toolDefinition({
     name: "stack-state",
     description:
-      "Read the stack facts for this Run. It returns the open blockers of the Work item and the open pull request of each blocker; each stack that holds one of them, with its pull requests in order, its top, its base, and how many commits this Run's branch is behind the head of its top; the author of each pull request, and if it is the connected account; the Workspace base branch; this Run's branch and the commit that it was cut from; and the GitHub request budget that remains, with its reset time. It writes nothing and decides nothing. On a failure it returns the reason.",
+      "Read the facts of the stack for this Run: the open blockers of the Work item and their open pull requests, each stack that holds them, the author of each pull request, this Run's branch and the commit that it was cut from, how far the branch is behind each top, and the GitHub request budget. It takes no input, writes nothing, and decides nothing. On a failure it returns the reason.",
     inputSchema,
   }).server((_input, context) => runPromise(readState, { signal: context?.abortSignal }));
