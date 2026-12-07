@@ -1,0 +1,19 @@
+apps/desktop/src/renderer/src/features/provider-presentation.ts
+  s_50628e448e1480::t_6868d6c935fe6d 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b50371bd2352319d3ef94cb8c7d216f02c43ab43",
+  "prompts": {},
+  "sessions": {
+    "s_50628e448e1480": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4f86bc00-c178-4b1b-9d26-b726c9258a79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
