@@ -380,6 +380,7 @@ const pullRequest = (
   baseBranch: "main",
   draft: false,
   author: "maintainer",
+  byConnectedAccount: true,
   trustedAuthor: true,
   closingIssueNumbers,
   sameRepositoryHead: true,

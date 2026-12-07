@@ -20,6 +20,9 @@ import { seatbeltSetupSandboxLayer } from "./platform-setup-sandbox";
 import { captureWith, timeoutMessage } from "./platform-subprocess";
 import { worktreeFsLayer } from "./platform-worktree-fs";
 
+const headRefOf = (head: Git.DivergenceHead) =>
+  head.remote ? `${head.remote}/${head.branch}` : `refs/heads/${head.branch}`;
+
 const refWithObject = (objects: ReadonlyMap<string, string>, ref: string) => {
   const objectId = objects.get(ref);
   return objectId ? [[ref, objectId] as const] : [];
@@ -230,8 +233,7 @@ export const gitLayer = Layer.effect(
       fastForward: (worktreePath, remote, branch) =>
         runGit(worktreePath, ["merge", "--ff-only", `${remote}/${branch}`]).pipe(Effect.asVoid),
       divergence: (worktreePath, remote, baseBranch, head = { branch: baseBranch }) => {
-        const headRef = head.remote ? `${head.remote}/${head.branch}` : `refs/heads/${head.branch}`;
-        const range = `${remote}/${baseBranch}...${headRef}`;
+        const range = `${remote}/${baseBranch}...${headRefOf(head)}`;
         return runGit(worktreePath, ["rev-list", "--left-right", "--count", range]).pipe(
           Effect.flatMap((stdout) =>
             Option.match(Option.fromNullishOr(parseDivergence(stdout)), {
@@ -246,6 +248,10 @@ export const gitLayer = Layer.effect(
           ),
         );
       },
+      mergeBase: (repoPath, remote, baseBranch, head) =>
+        runGit(repoPath, ["merge-base", `${remote}/${baseBranch}`, headRefOf(head)]).pipe(
+          Effect.map((stdout) => stdout.trim()),
+        ),
       operationInProgress,
       recordedOperation,
       recordOperation,

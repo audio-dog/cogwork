@@ -64,14 +64,22 @@ const higherInStack = (top: StackPullRequest, pull: StackPullRequest) =>
 const topOf = (pull: StackPullRequest, pullRequests: ReadonlyArray<StackPullRequest>) =>
   pullRequests.reduce(higherInStack, pull);
 
-const factsOf = (blockers: ReadonlyArray<string>, input: StackSelectionInput) => {
-  const pullRequests = input.pullRequests.filter((pull) => pull.sameRepository && pull.trustedAuthor);
+export const blockerPullRequests = (
+  blockers: ReadonlyArray<string>,
+  openPullRequests: ReadonlyArray<StackPullRequest>,
+) => {
+  const pullRequests = openPullRequests.filter((pull) => pull.sameRepository && pull.trustedAuthor);
   const matched = blockers.map((blocker) => ({ blocker, pull: pullRequestOf(blocker, pullRequests) }));
   const tops = matched.flatMap(({ pull }) => (pull ? [topOf(pull, pullRequests)] : []));
+  return { matched, tops: [...new Map(tops.map((top) => [top.number, top])).values()] };
+};
+
+const factsOf = (blockers: ReadonlyArray<string>, input: StackSelectionInput) => {
+  const { matched, tops } = blockerPullRequests(blockers, input.pullRequests);
   return {
     blockers,
     unmatched: matched.flatMap(({ blocker, pull }) => (pull === undefined ? [blocker] : [])),
-    tops: [...new Map(tops.map((top) => [top.number, top])).values()],
+    tops,
     baseBranch: input.baseBranch,
     linearHistory: input.linearHistory,
   };

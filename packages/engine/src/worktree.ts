@@ -385,6 +385,25 @@ export const make = Effect.gen(function* () {
     return PullRequestReadiness.Ready({ headBranch, baseBranch });
   });
 
+  const branchPosition = Effect.fn("Worktree.branchPosition")(function* (
+    workspace: RegisteredWorkspace,
+    branch: string,
+    startBranch: string,
+    tops: ReadonlyArray<string>,
+  ) {
+    const repoPath = workspace.config.checkoutPath;
+    const remote = remoteOf(workspace.config.worktrees);
+    const head = { branch };
+    yield* git.fetch(repoPath, remote, { branches: [startBranch, ...tops] });
+    const cutFrom = yield* git.mergeBase(repoPath, remote, startBranch, head);
+    const behind = yield* Effect.forEach(
+      tops,
+      (top) => Effect.map(git.divergence(repoPath, remote, top, head), (divergence) => divergence.behind),
+      { concurrency: 1 },
+    );
+    return { cutFrom, behind };
+  });
+
   const pushBranch = Effect.fn("Worktree.pushBranch")(function* (
     workspace: RegisteredWorkspace,
     headBranch: string,
@@ -492,6 +511,7 @@ export const make = Effect.gen(function* () {
     setup,
     operationInProgress: git.operationInProgress,
     pullRequestReadiness,
+    branchPosition,
     pushBranch,
     pushBranchIfAhead,
     list,

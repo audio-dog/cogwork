@@ -27,8 +27,11 @@ import {
   RunPlanResolution,
   resolveRunPlan,
 } from "./run-plan-resolution";
+import { stackedFollowUpTemplate } from "./stacked-follow-up-template";
+import { stackedImplementTemplate } from "./stacked-implement-template";
 import { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerEventPayload } from "./trigger-source";
+import { publicationActionEntries } from "./workflow-actions-publication";
 
 const encodePlan = Schema.encodeEffect(RunPlan);
 const decodeAdmission = Schema.decodeEffect(TriggerAdmission);
@@ -529,6 +532,23 @@ describe("resolveRunPlan", () => {
         worktreeSetup,
       });
       assert.deepStrictEqual(plan.tools, tools);
+    }),
+  );
+
+  it.effect.each([
+    { name: "stacked implement", template: stackedImplementTemplate("github") },
+    { name: "stacked follow-up", template: stackedFollowUpTemplate("github") },
+  ])("lists the stack Tools in a Run Plan of the $name template", ({ template }) =>
+    Effect.gen(function* () {
+      const facts = yield* issueFacts();
+      const [stackedOperation] = template.document.operations;
+      if (stackedOperation === undefined) return assert.fail("the template has no Operation");
+      const plan = resolvedPlan({
+        ...facts,
+        operation: stackedOperation,
+        catalog: { ...facts.catalog, entries: publicationActionEntries.map(({ row }) => row) },
+      });
+      assert.deepStrictEqual(plan.tools, ["publish-pull-request", "stack-state"]);
     }),
   );
 

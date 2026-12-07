@@ -15,6 +15,7 @@ const baseGitLayer = Layer.succeed(Git, {
   deleteBranch: () => Effect.void,
   fastForward: () => Effect.void,
   divergence: () => Effect.succeed({ ahead: 0, behind: 0 }),
+  mergeBase: () => Effect.succeed("abc123"),
   operationInProgress: () => Effect.succeed(null),
   recordedOperation: () => Effect.succeed(null),
   recordOperation: () => Effect.void,
@@ -46,6 +47,7 @@ layer(countingLayer.pipe(Layer.provide(baseGitLayer)))((it) => {
       yield* git.deleteBranch("/repo", "branch");
       yield* git.fastForward("/worktree", "origin", "branch");
       yield* git.divergence("/worktree", "origin", "branch");
+      yield* git.mergeBase("/repo", "origin", "main", { branch: "branch" });
       yield* git.operationInProgress("/worktree");
       yield* git.recordedOperation("/worktree");
       yield* git.recordOperation("/worktree", null);
@@ -65,6 +67,7 @@ layer(countingLayer.pipe(Layer.provide(baseGitLayer)))((it) => {
         deleteBranch: 1,
         fastForward: 1,
         divergence: 1,
+        mergeBase: 1,
         operationInProgress: 1,
         recordedOperation: 1,
         recordOperation: 1,
@@ -87,6 +90,7 @@ layer(countingLayer.pipe(Layer.provide(baseGitLayer)))((it) => {
         deleteBranch: 0,
         fastForward: 0,
         divergence: 0,
+        mergeBase: 0,
         operationInProgress: 0,
         recordedOperation: 0,
         recordOperation: 0,

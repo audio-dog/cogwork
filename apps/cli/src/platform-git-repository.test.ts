@@ -330,6 +330,24 @@ describe.concurrent("gitLayer against a real repository", { timeout: 30_000 }, (
     }).pipe(Effect.scoped, Effect.provide(testLayer)),
   );
 
+  it.effect("finds the commit of the base that a branch was cut from after the base moves on", () =>
+    Effect.gen(function* () {
+      const git = yield* Git.Git;
+      const { root, checkout, branch } = yield* fixture("1623-stack-state");
+      const cutFrom = yield* revision(checkout, "origin/main");
+
+      yield* shell(
+        root,
+        checkout,
+        "echo later >> base.txt && git commit -qam later && git push -q origin main",
+      );
+      yield* git.fetch(checkout, "origin", { branches: ["main"] });
+
+      assert.notStrictEqual(yield* revision(checkout, "origin/main"), cutFrom);
+      assert.strictEqual(yield* git.mergeBase(checkout, "origin", "main", { branch }), cutFrom);
+    }).pipe(Effect.scoped, Effect.provide(testLayer)),
+  );
+
   it.effect("leaves the branch where it was when a rebase conflicts", () =>
     Effect.gen(function* () {
       const git = yield* Git.Git;

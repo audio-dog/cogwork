@@ -19,6 +19,23 @@ stack, directly above that pull request. When that pull request merged, your pul
 the base that it merged into. When the Work item is stacked on no pull request, your pull request
 targets the Workspace base branch. The tool knows the correct base and names it in each failure.
 
+## Read the stack with `stack-state`
+
+Call the `stack-state` tool when you need the facts of the stack, for example before you publish. The
+tool writes nothing and decides nothing. It returns:
+
+- `blockers`: each open blocker of the Work item, and the number of its open pull request, or `null`.
+- `stacks`: each stack that holds one of those pull requests. Each stack has its pull requests in
+  order from the bottom, its `top`, its `base`, and `branchBehindTop`: the number of commits that
+  this Run's branch is behind the head branch of the top. Each pull request has its `author`.
+  `byConnectedAccount` is `true` when the connected account opened it.
+- `workspaceBaseBranch`: the Workspace base branch. A Work item with no open blockers has no stacks.
+- `branch`: this Run's branch, and `cutFrom`: the branch and the commit that this branch was cut
+  from.
+- `requestBudget`: the number of GitHub requests that remain, and the time of the reset.
+
+On a failure the tool returns `status: "failed"` and the `reason`.
+
 ## How the tool reports a stack failure
 
 On a failure the tool returns `status: "failed"`, the `step` that failed, and the `reason`. Two

@@ -75,6 +75,12 @@ export interface GitService {
     baseBranch: string,
     head?: DivergenceHead,
   ) => Effect.Effect<BranchDivergence, GitError>;
+  readonly mergeBase: (
+    repoPath: string,
+    remote: string,
+    baseBranch: string,
+    head: DivergenceHead,
+  ) => Effect.Effect<string, GitError>;
   readonly operationInProgress: (
     worktreePath: string,
   ) => Effect.Effect<GitOperationInProgress | null, GitError>;

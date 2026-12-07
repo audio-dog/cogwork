@@ -95,6 +95,7 @@ export const engineToolNames = [
   "pull-request",
   "worktree-setup",
   "publish-pull-request",
+  "stack-state",
 ] as const;
 export type EngineToolName = (typeof engineToolNames)[number];
 
