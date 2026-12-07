@@ -402,15 +402,22 @@ describe("GitHub client", () => {
   const commentPage = (thread: ReadonlyArray<number>, page: number) =>
     thread.slice((page - 1) * 100, page * 100);
   const commentPageEtag = (comments: ReadonlyArray<number>) => `"comments-${comments.join(",")}"`;
-  const conditionalResponse = (request: Request, comments: ReadonlyArray<number>) =>
-    request.headers.get("if-none-match") === commentPageEtag(comments)
+  const commentPageHeaders = (thread: ReadonlyArray<number>, page: number) => {
+    const headers = new Headers({ etag: commentPageEtag(commentPage(thread, page)) });
+    if (thread.length <= page * 100) return headers;
+    headers.set(
+      "link",
+      `<https://api.github.com/repos/colonylabs/cogwork/issues/850/comments?per_page=100&page=${page + 1}>; rel="next"`,
+    );
+    return headers;
+  };
+  const conditionalResponse = (request: Request, thread: ReadonlyArray<number>, page: number) =>
+    request.headers.get("if-none-match") === commentPageHeaders(thread, page).get("etag")
       ? new Response(null, { status: 304 })
-      : jsonResponse(comments.map(issueComment), 200, { etag: commentPageEtag(comments) });
+      : jsonResponse(commentPage(thread, page).map(issueComment), 200, commentPageHeaders(thread, page));
   const conditionalCommentFetch = (thread: ReadonlyArray<number>) =>
     vi.fn<typeof globalThis.fetch>((input, init) =>
-      Promise.resolve(
-        conditionalResponse(new Request(input, init), commentPage(thread, Number(pageOf(input) ?? 1))),
-      ),
+      Promise.resolve(conditionalResponse(new Request(input, init), thread, Number(pageOf(input) ?? 1))),
     );
   const conditionalReads = (fetch: ReturnType<typeof conditionalCommentFetch>) =>
     fetch.mock.calls.map(([input, init]) => [
