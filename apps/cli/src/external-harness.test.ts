@@ -11,7 +11,11 @@ describe("harness registration", () => {
         const runners = yield* harnessRunners;
         assert.deepStrictEqual(
           runners.map((runner) => runner.name),
-          ["provider", "cursor", "claude", "codex"],
+          ["provider", "cursor", "claude", "claude-ramp-router", "codex"],
+        );
+        assert.deepStrictEqual(
+          runners.find((runner) => runner.name === "claude-ramp-router")?.authentication,
+          { mode: "byok", reference: "Ramp Router key in the Credential store" },
         );
       }),
     );
@@ -27,7 +31,7 @@ describe("harness registration", () => {
         const runners = yield* harnessRunners;
         assert.deepStrictEqual(
           runners.map((runner) => runner.name),
-          ["provider", "cursor", "claude", "codex", "replay"],
+          ["provider", "cursor", "claude", "claude-ramp-router", "codex", "replay"],
         );
       }),
     );
