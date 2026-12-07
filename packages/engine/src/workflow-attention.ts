@@ -215,12 +215,7 @@ export const make = Effect.gen(function* () {
 
   const stackedItemsOf = (processed: ReadonlyArray<TriggerAdmission>) =>
     Effect.forEach(
-      new Set(
-        processed
-          .map(({ event }) => event.key)
-          .filter(isTrackerItem)
-          .map(({ workspace }) => workspace),
-      ),
+      new Set(processed.flatMap(({ event: { key } }) => (isTrackerItem(key) ? [key.workspace] : []))),
       (workspace) => coordination.stackedOnIn(workspace),
       { concurrency: 1 },
     ).pipe(Effect.map((records) => new Set(records.flat().map(({ item }) => keyOf(item)))));
