@@ -227,7 +227,10 @@ describe("GitHub response cache", () => {
   );
 
   const tinyHeads = Array.from({ length: 10 }, (_, index) => `tiny-${index}`);
-  const overheadFetch = compareFetch((head) => (head === "large" ? 32 * mebibytes - 4096 : 1));
+  const headroomForTinyBodiesNotTinyEntries = 4096;
+  const overheadFetch = compareFetch((head) =>
+    head === "large" ? 32 * mebibytes - headroomForTinyBodiesNotTinyEntries : 1,
+  );
 
   it.effect("counts each entry's overhead, not only its body, against the byte budget", () =>
     Effect.gen(function* () {
