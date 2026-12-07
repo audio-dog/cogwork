@@ -29,19 +29,18 @@ type Leases = ReadonlyMap<string, BranchLeaseHolder>;
 
 const leaseKey = ({ workspace, branch }: LeasedBranch) => `branch:${workspace}:${branch}`;
 
-const without = (leases: Leases, key: string) => new Map([...leases].filter(([leased]) => leased !== key));
-
-interface TakeAttempt {
-  readonly held: BranchLeaseHolder;
-  readonly taken: boolean;
-}
+const without = (leases: Leases, key: string) => {
+  const next = new Map(leases);
+  next.delete(key);
+  return next;
+};
 
 const takeIfFree =
   (lease: LeasedBranch, holder: BranchLeaseHolder) =>
-  (current: Leases): readonly [TakeAttempt, Leases] => {
+  (current: Leases): readonly [BranchLeaseHolder | undefined, Leases] => {
     const held = current.get(leaseKey(lease));
-    if (held !== undefined) return [{ held, taken: false }, current];
-    return [{ held: holder, taken: true }, new Map(current).set(leaseKey(lease), holder)];
+    if (held !== undefined) return [held, current];
+    return [undefined, new Map(current).set(leaseKey(lease), holder)];
   };
 
 export const make = Effect.gen(function* () {
@@ -50,14 +49,12 @@ export const make = Effect.gen(function* () {
   const take = (lease: LeasedBranch, holder: BranchLeaseHolder) =>
     Effect.acquireRelease(
       Ref.modify(leases, takeIfFree(lease, holder)).pipe(
-        Effect.filterOrFail(
-          ({ held }) => held.run === holder.run,
-          ({ held }) => new BranchLeaseBusy({ ...lease, holder: held }),
+        Effect.flatMap((held) =>
+          held === undefined ? Effect.void : Effect.fail(new BranchLeaseBusy({ ...lease, holder: held })),
         ),
       ),
-      ({ taken }) =>
-        taken ? Ref.update(leases, (current) => without(current, leaseKey(lease))) : Effect.void,
-    ).pipe(Effect.asVoid);
+      () => Ref.update(leases, (current) => without(current, leaseKey(lease))),
+    );
 
   return { take } as const;
 });

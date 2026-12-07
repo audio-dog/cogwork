@@ -24,7 +24,7 @@ import * as Match from "effect/Match";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 
-import { BranchLease, BranchLeaseBusy, type BranchLeaseHolder } from "./branch-lease";
+import { BranchLease, BranchLeaseBusy } from "./branch-lease";
 import { ContextAssembler } from "./context-assembler";
 import { ControlStore } from "./control-store";
 import { Coordination } from "./coordination";
@@ -312,7 +312,7 @@ export const make = Effect.gen(function* () {
   const leaseBranch = Effect.fn("RunPreparation.leaseBranch")(function* (
     admission: TriggerAdmission,
     workspace: RegisteredWorkspace,
-    holder: BranchLeaseHolder,
+    run: RunId,
   ) {
     const pullRequest =
       sourceControl === null
@@ -321,7 +321,10 @@ export const make = Effect.gen(function* () {
             .resolvePullRequest(workspace, admission.event.key)
             .pipe(Effect.mapError(refusedCheckout));
     const branch = BranchName.make(pullRequest?.headBranch ?? fallbackBranch(admission.event.key));
-    yield* branchLeases.take({ workspace: workspace.config.id, branch }, holder);
+    yield* branchLeases.take(
+      { workspace: workspace.config.id, branch },
+      { run, workItem: runWorkItemOf(admission) },
+    );
     return branch;
   });
 
@@ -333,8 +336,7 @@ export const make = Effect.gen(function* () {
       run: RunId,
     ) {
       const runsInCheckout = workspace === null || permissionProfile === "read-only";
-      const holder = { run, workItem: runWorkItemOf(admission) };
-      return runsInCheckout ? null : yield* leaseBranch(admission, workspace, holder);
+      return runsInCheckout ? null : yield* leaseBranch(admission, workspace, run);
     },
     Effect.catchTags({
       CheckoutRefused: Effect.succeed<CheckoutRefused>,
