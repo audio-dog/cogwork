@@ -6,7 +6,6 @@ import {
   Harness,
   HarnessBridge,
   Provider,
-  Providers,
 } from "@cogwork/engine";
 import {
   type ClaudeCodeModel,
@@ -70,10 +69,12 @@ const anthropicProviderAccount = {
   provider: "anthropic",
   envVars: [anthropicApiKeyEnvironment],
 } as const;
-// Router's Claude Code setup: an Anthropic Messages endpoint with a bearer token. Claude Code appends
-// `/v1` to the base URL itself. The header makes Router answer in the form Claude Code expects, and
-// the traffic switch stops background calls to Anthropic from a host that is also signed in there.
+const rampRouterProviderAccount = {
+  provider: "ramp-router",
+  envVars: ["RAMP_ROUTER_API_KEY"],
+} as const;
 const rampRouterEnvironment = {
+  // Claude Code appends `/v1` itself.
   ANTHROPIC_BASE_URL: "https://api.router.com",
   ANTHROPIC_CUSTOM_HEADERS: "X-Gateway-Client: claude-code",
   CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
@@ -121,10 +122,7 @@ const authenticationProfiles = {
   },
   "ramp-router": {
     binding: { mode: "byok", reference: "Ramp Router key in the Credential store" },
-    providerKey: {
-      account: Providers.accountFor(Providers.rampRouter),
-      environmentName: "ANTHROPIC_AUTH_TOKEN",
-    },
+    providerKey: { account: rampRouterProviderAccount, environmentName: "ANTHROPIC_AUTH_TOKEN" },
     environment: rampRouterEnvironment,
     signIn: "cogwork login key --provider ramp-router",
     availableDiagnostic: "Ramp Router key is available",
