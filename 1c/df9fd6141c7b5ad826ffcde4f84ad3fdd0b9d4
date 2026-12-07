@@ -1,0 +1,77 @@
+apps/desktop/src/renderer/src/components/workspace-setting-rows-render.test.tsx
+  s_012555deb6a05c::t_c9b861bbf0be35 103-121
+apps/desktop/src/renderer/src/components/workspace-setting-rows.tsx
+  s_012555deb6a05c::t_7bc4bbc8ff1614 357-393,425
+apps/desktop/src/renderer/src/features/workflow-session-fixtures.tsx
+  s_012555deb6a05c::t_e9cde7727277e0 167-168
+apps/desktop/src/renderer/src/features/workspace-record.test.ts
+  s_012555deb6a05c::t_a86423e2ca9d28 121-128,131-137,139-156,159-163
+apps/desktop/src/renderer/src/features/workspace-record.ts
+  s_012555deb6a05c::t_609598f81ab5bb 128-129,168
+docs/spec/customizable-workflows-trigger-observation.md
+  s_012555deb6a05c::t_b100fb97f3cafc 5-6
+docs/spec/customizable-workflows-validation-and-diagnostics.md
+  s_012555deb6a05c::t_62aafd2ade3b40 3,29
+packages/contracts/src/workflow-catalog.ts
+  s_012555deb6a05c::t_4dfae758d87707 61-67
+packages/contracts/src/workflow-diagnostic.ts
+  s_012555deb6a05c::t_58c87a51468ce6 34
+packages/contracts/src/workflow-fixtures.ts
+  s_012555deb6a05c::t_bae4f386069873 11,110,127-135,139-141
+packages/contracts/src/workflow-readiness.test.ts
+  s_012555deb6a05c::t_c880c964e459cc 1-49
+packages/contracts/src/workflow-readiness.ts
+  s_012555deb6a05c::t_dc0a2c2e1288e3 7,102-121,247
+packages/contracts/src/workflow-validation.test.ts
+  s_012555deb6a05c::t_c11ffee89811e6 16,26-27,29,254-257,429-431
+packages/contracts/src/workflow.ts
+  s_012555deb6a05c::t_6e07764267f676 341-343
+packages/engine/GLOSSARY-coordination.md
+  s_012555deb6a05c::t_f61b168162147a 22
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_012555deb6a05c::t_43c0cf1127c4a1 19,261,268-269,271,348,410-417
+packages/engine/src/github/trigger-source-start-over.test.ts
+  s_012555deb6a05c::t_d9e9af33b003f3 95
+packages/engine/src/provider-polling-stream.test.ts
+  s_012555deb6a05c::t_ab0ebadbf0d75e 1-200
+packages/engine/src/provider-polling-stream.ts
+  s_012555deb6a05c::t_c05161f3e3fe38 1-7,9,11,15,19,24-25,28,31,36,43,45-47,50-51,53,59-60,62,77,80,82,89,92,95,142-148,172-194,197,203,205,215,226,228,231-240,242-243,252-290,292-313,316-396,398-402,404,407,409-410,413,415
+packages/engine/src/run-plan-resolution.ts
+  s_012555deb6a05c::t_bd4dcea7d7414b 35,99,139,261
+packages/engine/src/tracker-trigger-source-fixtures.ts
+  s_012555deb6a05c::t_b7e0b57d60ae32 33-36
+packages/engine/src/tracker-trigger-source.test.ts
+  s_012555deb6a05c::t_c48b5d8e16fc69 36-41,215,218,230-231,235-236,242-269
+packages/engine/src/tracker-trigger-source.ts
+  s_012555deb6a05c::t_53794d366384af 27,303-304,306,343,368,370-375,390,403,442-449
+packages/engine/src/trigger-observation-engine-writes.test.ts
+  s_012555deb6a05c::t_ff98699014fa14 103,127
+packages/engine/src/workflow-fixtures.ts
+  s_012555deb6a05c::t_117139f4f3819f 41
+packages/engine/src/workflow-machine-readiness.test.ts
+  s_012555deb6a05c::t_5cef0343a2a1e4 177,184,191-192,223-243
+packages/engine/src/workflow-machine-readiness.ts
+  s_012555deb6a05c::t_8cdd514860fd74 31,149
+packages/engine/src/workflow-run-coding-template.test.ts
+  s_012555deb6a05c::t_be6dd70791b34e 154
+packages/engine/src/workflow-run-retry.test.ts
+  s_012555deb6a05c::t_ba7e7f147f2c27 227
+packages/engine/src/workflow-run-worktree-setup.test.ts
+  s_012555deb6a05c::t_b777147c997a94 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1cdf9fd6141c7b5ad826ffcde4f84ad3fdd0b9d4",
+  "prompts": {},
+  "sessions": {
+    "s_012555deb6a05c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "abb22fd9-9e62-484c-ba0c-b0cd87c78fdd",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
