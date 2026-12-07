@@ -1,0 +1,19 @@
+packages/engine/GLOSSARY-coordination.md
+  s_50628e448e1480::t_d0b91e53624adf 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "11d8a5825700ba0d71f9f7c105dbee6916545fe8",
+  "prompts": {},
+  "sessions": {
+    "s_50628e448e1480": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4f86bc00-c178-4b1b-9d26-b726c9258a79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
