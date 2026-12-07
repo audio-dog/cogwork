@@ -1,0 +1,23 @@
+packages/engine/src/linear/client-transport.ts
+  s_63874e26619793::t_c6cc22a2abec1d 1,49,71-92,112-114,129,132-134,136,139,142-152,165,174,177,187,193-195
+packages/engine/src/linear/client.test.ts
+  s_63874e26619793::t_74d2bc921e2f97 185-221,225,229,232,236-271
+packages/engine/src/linear/client.ts
+  s_63874e26619793::t_bf6781673a68f5 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6192433ac9baead05e63053147b33e0486d65417",
+  "prompts": {},
+  "sessions": {
+    "s_63874e26619793": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dee69444-c7a8-45f0-8792-13051b753e3f",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
