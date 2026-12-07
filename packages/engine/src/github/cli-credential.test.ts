@@ -44,9 +44,6 @@ const loggedIn = '[{"login":"octocat","state":"success","error":null}]';
 const respond = (command: string, status: string, token: string) =>
   command.includes("auth status") ? handle(0, status) : handle(0, `${token}\n`);
 
-const signedOutOnce = (command: string, attempt: number) =>
-  attempt === 1 ? handle(0, "[]") : respond(command, loggedIn, "fresh-token");
-
 const commandText = (command: ChildProcess.Command) => {
   if (!ChildProcess.isStandardCommand(command)) throw new Error("expected a standard command");
   return [
@@ -201,7 +198,13 @@ describe("GitHub CLI credential source", () => {
       assert.strictEqual(failure.message, "Run `gh auth login` and retry");
       assert.isFalse(failure.retryable);
       assert.strictEqual(Redacted.value(token), "fresh-token");
-    }).pipe(Effect.provide(spawnerLayer(signedOutOnce))),
+    }).pipe(
+      Effect.provide(
+        spawnerLayer((command, attempt) =>
+          attempt === 1 ? handle(0, "[]") : respond(command, loggedIn, "fresh-token"),
+        ),
+      ),
+    ),
   );
 
   it.effect("reports an absent GitHub CLI without exposing the process failure", () =>
@@ -291,6 +294,10 @@ describe("GitHub CLI credential source", () => {
   );
 
   const rateLimited = authEntry("error", "HTTP 403: API rate limit exceeded for user ID 1.");
+  const rateLimitedMessage =
+    "GitHub CLI (`gh`) is rate-limited by GitHub: HTTP 403: API rate limit exceeded for user ID 1.";
+  const failureMessage = (result: Result.Result<unknown, { readonly message: string }>) =>
+    Result.isFailure(result) ? result.failure.message : "succeeded";
 
   it.effect("keeps the last working token through a rate-limited status read until it is forgotten", () =>
     Effect.gen(function* () {
@@ -304,12 +311,49 @@ describe("GitHub CLI credential source", () => {
       const afterForget = yield* Effect.result(source.acquire("octocat"));
 
       assert.deepStrictEqual([working, kept].map(Redacted.value), ["token-2", "token-2"]);
-      assert.isTrue(Result.isFailure(afterForget) && afterForget.failure.retryable);
+      assert.strictEqual(failureMessage(afterForget), rateLimitedMessage);
       assert.strictEqual((yield* Ref.get(commands)).length, 4);
     }).pipe(
       Effect.provide(
         spawnerLayer((command, attempt) =>
           respond(command, attempt === 1 ? loggedIn : rateLimited, `token-${attempt}`),
+        ),
+      ),
+    ),
+  );
+
+  it.effect("drops the last working token once gh reports the account logged out", () =>
+    Effect.gen(function* () {
+      const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
+      const source = yield* makeCliCredentialSource(spawner);
+      yield* source.acquire("octocat");
+      yield* TestClock.adjust("10 minutes");
+      const loggedOut = yield* Effect.result(source.acquire("octocat"));
+      const afterLogout = yield* Effect.result(source.acquire("octocat"));
+
+      assert.strictEqual(failureMessage(loggedOut), "Run `gh auth login` and retry");
+      assert.strictEqual(failureMessage(afterLogout), rateLimitedMessage);
+    }).pipe(
+      Effect.provide(
+        spawnerLayer((command, attempt) =>
+          respond(command, [loggedIn, "", "[]", rateLimited][attempt - 1] ?? rateLimited, `token-${attempt}`),
+        ),
+      ),
+    ),
+  );
+
+  it.effect("reports a failed token read with the first line of its output", () =>
+    Effect.gen(function* () {
+      const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
+      const source = yield* makeCliCredentialSource(spawner);
+      const failure = yield* Effect.flip(source.acquire("octocat"));
+
+      assert.strictEqual(failure._tag, "CredentialError");
+      assert.strictEqual(failure.message, "GitHub CLI (`gh`) exited with code 1: keyring is locked");
+    }).pipe(
+      Effect.provide(
+        spawnerLayer((command) =>
+          command.includes("auth status") ? handle(0, loggedIn) : handle(1, "", "keyring is locked\ntrace"),
         ),
       ),
     ),

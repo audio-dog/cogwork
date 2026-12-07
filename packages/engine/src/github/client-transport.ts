@@ -269,10 +269,12 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
           ),
         ),
       );
+      const forgetRefusedCliToken = (error: GitHubAttemptError) => {
+        const refusedCliToken = error.error.reason === "auth" && credential.source === "github-cli";
+        return refusedCliToken ? credentialStore.invalidate(account) : Effect.void;
+      };
       return yield* execute(request, credential.token, consume, missingStatuses).pipe(
-        Effect.tapError((error) =>
-          error.error.reason === "auth" ? credentialStore.invalidate(account) : Effect.void,
-        ),
+        Effect.tapError(forgetRefusedCliToken),
       );
     }
     const token = yield* Effect.mapError(Config.Redacted(repo.tokenEnv), () =>

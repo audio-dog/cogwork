@@ -342,14 +342,14 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
 
   const loadProviderKeys = sources.stored.loadProviderKeys ?? Effect.succeed([]);
 
-  const forgetGitHubCliToken = (connectionId: ConnectionId, source: ConnectionSource) => {
-    if (!Predicate.isTagged(source, "GitHubCli")) return Effect.void;
-    return sources.githubCli?.forget(connectionAccountOf(connectionId)) ?? Effect.void;
+  const forgetGitHubCliAccount = (account: string | null) => {
+    if (account === null) return Effect.void;
+    return sources.githubCli?.forget(account) ?? Effect.void;
   };
 
-  const forgetGitHubCliAccount = (account: CredentialAccount) => {
-    if (account.issueTracker !== "github" || account.organization === null) return Effect.void;
-    return sources.githubCli?.forget(account.organization) ?? Effect.void;
+  const forgetGitHubCliToken = (connectionId: ConnectionId, source: ConnectionSource) => {
+    if (!Predicate.isTagged(source, "GitHubCli")) return Effect.void;
+    return forgetGitHubCliAccount(connectionAccountOf(connectionId));
   };
 
   const configureConnection = Effect.fn("CredentialStore.configureConnection")(function* (
@@ -445,7 +445,7 @@ export const make = (sources: CredentialSources): CredentialStoreService => {
     invalidate: (account) =>
       Effect.andThen(
         sources.clientCredentials?.forget(account) ?? Effect.void,
-        forgetGitHubCliAccount(account),
+        forgetGitHubCliAccount(account.issueTracker === "github" ? account.organization : null),
       ),
     providerKey,
     persistProviderKey: (key) =>

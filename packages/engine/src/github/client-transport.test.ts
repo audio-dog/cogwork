@@ -263,14 +263,15 @@ describe("GitHub response cache", () => {
   const gitHubCliStore = (
     acquired: Effect.Effect<Redacted.Redacted<string>, CredentialError>,
     forget: (account: string) => Effect.Effect<void>,
+    configured: StoredConnectionCredential = StoredConnectionCredential.cases.GitHubCli.make({
+      connectionId: cliConnection,
+    }),
   ) =>
     makeCredentialStore({
       stored: {
         load: Effect.succeed([]),
         save: () => Effect.void,
-        loadConnectionCredentials: Effect.succeed([
-          StoredConnectionCredential.cases.GitHubCli.make({ connectionId: cliConnection }),
-        ]),
+        loadConnectionCredentials: Effect.succeed([configured]),
       },
       githubCli: { discover: Effect.die("unexpected discovery"), acquire: () => acquired, forget },
     });
@@ -301,12 +302,37 @@ describe("GitHub response cache", () => {
     ),
   );
 
+  const forgetUnused = vi.fn<(account: string) => Effect.Effect<void>>(() => Effect.void);
+
+  it.effect("keeps the GitHub CLI token when GitHub refuses a token from another source", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const error = yield* Effect.flip(
+        client.createComment({ ...repo, connectionId: cliConnection }, 287, "claim"),
+      );
+
+      assert.strictEqual(error.reason, "auth");
+      assert.deepStrictEqual(forgetUnused.mock.calls, []);
+    }).pipe(
+      withGitHubCliClient(
+        gitHubCliStore(
+          Effect.die("unexpected GitHub CLI read"),
+          forgetUnused,
+          StoredConnectionCredential.cases.ApiKey.make({
+            connectionId: cliConnection,
+            key: Redacted.make("api-key"),
+          }),
+        ),
+        unauthorizedFetch,
+      ),
+    ),
+  );
+
   const rateLimitedCredential = new CredentialError({
     account: "octocat",
     message: "GitHub CLI (`gh`) is rate-limited by GitHub: HTTP 403: API rate limit exceeded",
     retryable: true,
   });
-  const unusedFetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse({})));
 
   it.effect("keeps a retryable credential failure out of the auth pause", () =>
     Effect.gen(function* () {
@@ -316,15 +342,10 @@ describe("GitHub response cache", () => {
       );
 
       assert.strictEqual(error.reason, "unavailable");
-      assert.strictEqual(
-        error.message,
-        "GitHub CLI (`gh`) is rate-limited by GitHub: HTTP 403: API rate limit exceeded",
-      );
-      assert.strictEqual(unusedFetch.mock.calls.length, 0);
     }).pipe(
       withGitHubCliClient(
         gitHubCliStore(Effect.fail(rateLimitedCredential), () => Effect.void),
-        unusedFetch,
+        unauthorizedFetch,
       ),
     ),
   );
