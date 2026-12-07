@@ -1,0 +1,27 @@
+packages/engine/src/credential-store.ts
+  s_31d79d2567bc1f::t_b14f1957523f1e 345-347,350-352,448
+packages/engine/src/github/cli-credential.test.ts
+  s_31d79d2567bc1f::t_606843e3408a2a 201-207,297-300,314,325-361
+packages/engine/src/github/cli-credential.ts
+  s_31d79d2567bc1f::t_4c60e6e7ea99b0 41-51,78,124,134-135,143,171,177,188-189,204,214
+packages/engine/src/github/client-transport.test.ts
+  s_31d79d2567bc1f::t_b0077eeedd5f64 266-268,274,305-330,348
+packages/engine/src/github/client-transport.ts
+  s_31d79d2567bc1f::t_3dc313090cc81f 272-275,277
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "366a6808153e25303c4c1aa403f982160747bef9",
+  "prompts": {},
+  "sessions": {
+    "s_31d79d2567bc1f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a216e9c8df3d64dcc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
