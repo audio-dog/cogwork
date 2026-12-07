@@ -14,6 +14,7 @@ import type { IssueTrackerError } from "../issue-tracker";
 import type { PullRequestStack } from "../source-control";
 import { isoMillis } from "../time";
 import { actionsJobLogExcerpt } from "./actions-job-log";
+import * as BranchClient from "./client-branches";
 import * as IssueClient from "./client-issues";
 import * as PullClient from "./client-pulls";
 import { decodeAuthenticatedUser, decodeCollaboratorPermission, decodeRateLimit } from "./client-responses";
@@ -209,6 +210,12 @@ const collaboratorPermissionCapacity = 500;
 const collaboratorPermissionTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
   Exit.isSuccess(exit) ? Duration.minutes(5) : Duration.zero;
 
+class AuthenticatedLoginKey extends Data.Class<{
+  readonly tokenEnv: string;
+  readonly connectionId?: ConnectionId;
+  readonly token: Redacted.Redacted<string>;
+}> {}
+
 const authenticatedLoginCapacity = 100;
 
 const authenticatedLoginTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
@@ -220,12 +227,6 @@ class ActionsJobKey extends Data.Class<{
   readonly tokenEnv: string;
   readonly connectionId?: ConnectionId;
   readonly jobId: number;
-}> {}
-
-class AuthenticatedLoginKey extends Data.Class<{
-  readonly tokenEnv: string;
-  readonly connectionId: ConnectionId | undefined;
-  readonly token: Redacted.Redacted<string>;
 }> {}
 
 const actionsJobKeyOf = (repo: GitHubRepoRef, jobId: number) =>
@@ -276,10 +277,10 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     key: AuthenticatedLoginKey,
   ) {
     const json = yield* withTransientRetry(
-      transport.executeBudgeted(
+      transport.sendWithToken(
         key,
-        HttpClientRequest.get("https://api.github.com/user"),
         key.token,
+        HttpClientRequest.get("https://api.github.com/user"),
         (response) => response.json,
       ),
     );
@@ -289,6 +290,7 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
   const issues = IssueClient.make(transport);
   const pulls = PullClient.make(transport);
   const stacks = StackClient.make(transport);
+  const branches = BranchClient.make(transport);
   const actionsJobLogExcerpts = yield* Cache.makeWith(readActionsJobLogExcerpt, {
     capacity: actionsJobLogCapacity,
     timeToLive: actionsJobLogTimeToLive,
@@ -301,10 +303,12 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
   });
   const authenticatedLogin = Effect.fn("github.authenticatedLogin")(function* (repo: GitHubRepoRef) {
     const { token, forgetRefusedCliToken } = yield* withTransientRetry(transport.credentialFor(repo));
-    return yield* Cache.get(
-      authenticatedLogins,
-      new AuthenticatedLoginKey({ tokenEnv: repo.tokenEnv, connectionId: repo.connectionId, token }),
-    ).pipe(Effect.tapError(forgetRefusedCliToken));
+    const key = new AuthenticatedLoginKey({
+      connectionId: repo.connectionId,
+      tokenEnv: repo.tokenEnv,
+      token,
+    });
+    return yield* Cache.get(authenticatedLogins, key).pipe(Effect.tapError(forgetRefusedCliToken));
   });
   const collaboratorPermissions = yield* Cache.makeWith(readCollaboratorPermission, {
     capacity: collaboratorPermissionCapacity,
@@ -328,6 +332,7 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     ...issues,
     ...pulls,
     ...stacks,
+    ...branches,
     verifyCredential: (token: Redacted.Redacted<string>) =>
       execute(HttpClientRequest.get("https://api.github.com/user"), token, (response) => response.json).pipe(
         Effect.mapError((error) => error.error),

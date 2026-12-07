@@ -186,11 +186,14 @@ export const pullDetail = (
   ...overrides,
 });
 
+export const steadyBranchTip = () => Effect.succeed("base-tip");
+
 export const pullClientLayer = (overrides: Partial<GitHubClientService> = {}) =>
   Layer.mock(GitHubClient, {
     authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
     collaboratorPermission,
     listPulls: () => Effect.succeed([...pulls]),
+    branchTip: steadyBranchTip,
     listCheckRuns: () =>
       Effect.succeed([
         {

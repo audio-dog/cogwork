@@ -17,6 +17,7 @@ import {
   collaboratorPermission,
   conditionsOf,
   pullClientLayer,
+  steadyBranchTip,
   pullDetail,
   reviewTrigger,
   registryState,
@@ -87,6 +88,7 @@ describe("GitHub Trigger sources", () => {
         Layer.mock(GitHubClient, {
           authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
           collaboratorPermission,
+          branchTip: steadyBranchTip,
           listPulls: () => Effect.succeed([quietPull, trustedPull]),
           listCheckRuns: (_target, sha) =>
             Effect.succeed([
@@ -168,6 +170,7 @@ describe("GitHub Trigger sources", () => {
     Layer.mock(GitHubClient, {
       authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
       collaboratorPermission,
+      branchTip: steadyBranchTip,
       listCheckRuns: () => Effect.succeed([]),
       getPull: (_target, number) => Effect.succeed(pullDetail(number, "clean")),
       listPullFiles: () => Effect.succeed([]),
@@ -310,6 +313,7 @@ describe("GitHub Trigger sources", () => {
         Layer.mock(GitHubClient, {
           authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
           collaboratorPermission,
+          branchTip: steadyBranchTip,
           listPulls: () =>
             Effect.succeed([
               trustedPull,

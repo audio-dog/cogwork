@@ -63,6 +63,7 @@ const routes: ReadonlyArray<{ readonly path: RegExp; readonly body: Schema.Json 
   { path: new RegExp(`/pulls/${above.number}$`), body: pullJson },
   { path: /\/pulls$/, body: [pullJson] },
   { path: /\/check-runs$/, body: { check_runs: [] } },
+  { path: /\/git\/ref\/heads\/main$/, body: { object: { sha: "sha-base" } } },
   { path: /\/compare\/sha-merge\.\.\.sha-above$/, body: { status: "diverged" } },
 ];
 

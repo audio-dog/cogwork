@@ -46,6 +46,23 @@ describe("GitHub request budget", () => {
     }).pipe(withFetchClient(belowReserveFetch)),
   );
 
+  const loginBelowReserveFetch = respondingWithRemaining(400);
+
+  it.effect("holds a Trigger poll's read of the connected account login below the reserve", () =>
+    Effect.gen(function* () {
+      yield* readIssueAs("run-critical");
+      const client = yield* GitHubClient;
+      const refused = yield* Effect.flip(
+        client.authenticatedLogin(repo).pipe(Effect.provideService(RequestCaller, "trigger-poll")),
+      );
+
+      assert.deepStrictEqual(
+        [refused.reason, loginBelowReserveFetch.mock.calls.map(([input]) => requestUrl(input).pathname)],
+        ["rate-limited", ["/repos/colonylabs/cogwork/issues/1"]],
+      );
+    }).pipe(withFetchClient(loginBelowReserveFetch)),
+  );
+
   const usedUpFetch = respondingWithRemaining(0);
 
   it.effect("sends no Run-critical request, the highest class, before the reset once nothing remains", () =>

@@ -14,6 +14,7 @@ export interface KeptRead {
   readonly number: number;
   readonly headSha: string;
   readonly baseSha: string | undefined;
+  readonly baseTip: string | undefined;
   readonly updatedAtMillis: number;
   readonly checks: CheckFacts;
   readonly mergeableState: string | null;
@@ -38,10 +39,14 @@ export const checkFactsOf = (checks: ReadonlyArray<CheckRun>): CheckFacts => ({
 export const mergeabilityComputed = (mergeableState: string | null) =>
   mergeableState !== null && mergeableState !== "unknown";
 
-export const reusableReadsOf = (kept: KeptRead | undefined, pull: RawPull) => {
+export const baseTipReadsOf = (pulls: ReadonlyArray<RawPull>) => [
+  ...new Set(pulls.flatMap(({ baseRef }) => (baseRef === undefined ? [] : [baseRef]))),
+];
+
+export const reusableReadsOf = (kept: KeptRead | undefined, pull: RawPull, baseTip: string | undefined) => {
   if (kept === undefined) return {};
   const sameHead = kept.headSha === pull.headSha;
-  const sameHeadAndBase = sameHead && kept.baseSha === pull.baseSha;
+  const sameHeadAndBase = sameHead && kept.baseSha === pull.baseSha && kept.baseTip === baseTip;
   return {
     checks: sameHead && kept.checks.settled ? kept.checks : undefined,
     mergeableState:
