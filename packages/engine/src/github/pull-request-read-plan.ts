@@ -1,8 +1,7 @@
 import type { WorkspaceId } from "@cogwork/contracts";
-import * as Duration from "effect/Duration";
 
 import { type CheckRun, isFailing, latestFailingCheckAtMillis } from "../ci";
-import { providerPollInterval } from "../provider-trigger-source";
+import { fullPassPolls } from "../provider-trigger-source";
 import type { RawPull } from "./client";
 
 interface CheckFacts {
@@ -14,12 +13,13 @@ interface CheckFacts {
 export interface KeptRead {
   readonly number: number;
   readonly headSha: string;
+  readonly baseSha: string | undefined;
   readonly updatedAtMillis: number;
   readonly checks: CheckFacts;
   readonly mergeableState: string | null;
 }
 
-interface WorkspaceReads {
+export interface WorkspaceReads {
   readonly kept: ReadonlyMap<number, KeptRead>;
   readonly rollingAfter: number | null;
 }
@@ -27,7 +27,6 @@ interface WorkspaceReads {
 export type ObservationReads = ReadonlyMap<WorkspaceId, WorkspaceReads>;
 
 const designTargetOpenItemsPerWorkspace = 10_000 / 50;
-const fullPassPolls = Duration.toMillis(Duration.minutes(15)) / Duration.toMillis(providerPollInterval);
 const pullsPerRollingRead = Math.ceil(designTargetOpenItemsPerWorkspace / fullPassPolls);
 
 export const checkFactsOf = (checks: ReadonlyArray<CheckRun>): CheckFacts => ({
@@ -36,15 +35,17 @@ export const checkFactsOf = (checks: ReadonlyArray<CheckRun>): CheckFacts => ({
   settled: checks.length > 0 && checks.every(({ status }) => status === "completed"),
 });
 
-const mergeabilityComputed = (mergeableState: string | null) =>
+export const mergeabilityComputed = (mergeableState: string | null) =>
   mergeableState !== null && mergeableState !== "unknown";
 
 export const reusableReadsOf = (kept: KeptRead | undefined, pull: RawPull) => {
   if (kept === undefined) return {};
   const sameHead = kept.headSha === pull.headSha;
+  const sameHeadAndBase = sameHead && kept.baseSha === pull.baseSha;
   return {
     checks: sameHead && kept.checks.settled ? kept.checks : undefined,
-    mergeableState: sameHead && mergeabilityComputed(kept.mergeableState) ? kept.mergeableState : undefined,
+    mergeableState:
+      sameHeadAndBase && mergeabilityComputed(kept.mergeableState) ? kept.mergeableState : undefined,
     feedback: kept.updatedAtMillis === pull.updatedAtMillis ? [] : undefined,
   };
 };
@@ -58,9 +59,6 @@ export const rollingFullReadOf = (pulls: ReadonlyArray<RawPull>, after: number |
   const chosen = [...numbers.slice(start), ...numbers.slice(0, start)].slice(0, pullsPerRollingRead);
   return { numbers: new Set(chosen), after: chosen.at(-1) ?? null };
 };
-
-export const workspaceReadsOf = (reads: ObservationReads, workspace: WorkspaceId) =>
-  reads.get(workspace) ?? { kept: new Map<number, KeptRead>(), rollingAfter: null };
 
 export const keptAfterRead = (
   kept: ReadonlyMap<number, KeptRead>,

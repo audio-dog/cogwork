@@ -61,10 +61,11 @@ import {
   checkFactsOf,
   type KeptRead,
   keptAfterRead,
+  mergeabilityComputed,
   type ObservationReads,
   reusableReadsOf,
   rollingFullReadOf,
-  workspaceReadsOf,
+  type WorkspaceReads,
 } from "./pull-request-read-plan";
 import {
   baseDivergenceOf,
@@ -149,8 +150,8 @@ const conflictObservation =
   (item: WorkItemKey, pull: RawPull, mergeableState: string | null, now: number) => (seen: SeenConflicts) => {
     const revision = headAndBaseRevision("conflict", pull);
     const known = Option.getOrNull(HashMap.get(seen, item));
-    const recomputing = mergeableState === null || mergeableState === "unknown";
-    if (recomputing) return [known?.revision === revision ? known : null, seen] as const;
+    if (!mergeabilityComputed(mergeableState))
+      return [known?.revision === revision ? known : null, seen] as const;
     const conflict =
       baseDivergenceOf(mergeableState) === "conflict"
         ? { revision, atMillis: conflictStartOf(seen, item, pull.updatedAtMillis, now) }
@@ -169,9 +170,9 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   trust: AuthorTrust,
   stackedOn: ReadonlyArray<StackedOnRecord>,
   readPort: TriggerReadPort | undefined,
-  kept: KeptRead | undefined,
+  kept?: KeptRead,
 ) {
-  const unobserved = { observed: [], read: undefined };
+  const unobserved = { reports: [], read: undefined };
   if (!(yield* trust(pull))) return unobserved;
   const ref = itemRef(workspace, pull);
   const pullRequest = {
@@ -203,6 +204,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   const read: KeptRead = {
     number: pull.number,
     headSha: pull.headSha,
+    baseSha: pull.baseSha,
     updatedAtMillis: pull.updatedAtMillis,
     checks,
     mergeableState,
@@ -271,7 +273,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
       );
   };
   const occurrenceEvents = selected.flatMap(occurrenceEventsOf);
-  if (conditions.length === 0 && occurrenceEvents.length === 0) return { observed: [], read };
+  if (conditions.length === 0 && occurrenceEvents.length === 0) return { reports: [], read };
   const state = ConditionState.make({
     key: ref,
     workspace: workspace.config.id,
@@ -282,7 +284,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
     pullRequest,
   });
   return {
-    observed: [{ state, events: occurrenceEvents.map((event) => ({ ...event, pullRequest })) }],
+    reports: [{ state, events: occurrenceEvents.map((event) => ({ ...event, pullRequest })) }],
     read,
   };
 });
@@ -315,7 +317,8 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
     cursor === undefined || observesCondition
       ? openPulls
       : openPulls.filter(({ updatedAtMillis }) => updatedAtMillis >= since);
-  const { kept, rollingAfter } = workspaceReadsOf(yield* Ref.get(reads), workspaceId);
+  const emptyReads: WorkspaceReads = { kept: new Map(), rollingAfter: null };
+  const { kept, rollingAfter } = (yield* Ref.get(reads)).get(workspaceId) ?? emptyReads;
   const rolling = rollingFullReadOf(pulls, rollingAfter);
   const [observed, failures] = Arr.separate(
     yield* Effect.forEach(
@@ -347,7 +350,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
       rollingAfter: rolling.after,
     }),
   );
-  const observations = observed.flatMap(({ observed: pullObservations }) => pullObservations);
+  const observations = observed.flatMap(({ reports }) => reports);
   const failedItems = new Set(failures.map(({ item }) => item));
   const conditions: WorkspaceConditions = {
     states: observations.flatMap(({ state }) => (state.conditions.length > 0 ? [state] : [])),
@@ -401,22 +404,10 @@ const readPullReport = Effect.fn("GitHubPullRequestTriggerSource.readPullReport"
   const observed = yield* Effect.forEach(
     pulls.filter(({ number }) => number === ref.number),
     (pull) =>
-      readPull(
-        client,
-        target,
-        workspace,
-        selected,
-        pull,
-        now,
-        seenConflicts,
-        trust,
-        stackedOn,
-        readPort,
-        undefined,
-      ),
+      readPull(client, target, workspace, selected, pull, now, seenConflicts, trust, stackedOn, readPort),
     { concurrency: 1 },
   );
-  return itemReportOf(observed.flatMap(({ observed: pullObservations }) => pullObservations));
+  return itemReportOf(observed.flatMap(({ reports }) => reports));
 });
 
 const unreadable = (message: string) =>

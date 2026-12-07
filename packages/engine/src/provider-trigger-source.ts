@@ -179,6 +179,8 @@ export const providerSubject = (title: string | undefined, url: string | null) =
 
 export const providerModifiedSinceGraceMillis = 30_000;
 export const providerPollInterval = Duration.seconds(60);
+export const fullPassPolls =
+  Duration.toMillis(Duration.minutes(15)) / Duration.toMillis(providerPollInterval);
 const pollIntervalMillis = Duration.toMillis(providerPollInterval);
 const zeroCatchUpGraceMillis = pollIntervalMillis + providerModifiedSinceGraceMillis;
 

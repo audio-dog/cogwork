@@ -2,7 +2,6 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
@@ -11,7 +10,7 @@ import { type ConditionState, isConditionState, type TriggerEvent } from "../tri
 import { GitHubClient, type GitHubClientService, type RawPull } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {
-  collaboratorPermission,
+  pullClientLayer,
   noStackedOn,
   pullDetail,
   registryState,
@@ -26,6 +25,7 @@ interface PullScript {
   readonly pull: (poll: number, listed: RawPull) => RawPull;
   readonly checks: (poll: number) => CheckRuns;
   readonly comments: (poll: number) => Comments;
+  readonly mergeability: (poll: number) => string;
 }
 
 const checkRun = (status: string, conclusion: string | null) => [
@@ -33,7 +33,12 @@ const checkRun = (status: string, conclusion: string | null) => [
 ];
 const passing = checkRun("completed", "success");
 const failing = checkRun("completed", "failure");
-const unchanged: PullScript = { pull: (_poll, listed) => listed, checks: () => passing, comments: () => [] };
+const unchanged: PullScript = {
+  pull: (_poll, listed) => listed,
+  checks: () => passing,
+  comments: () => [],
+  mergeability: () => "clean",
+};
 const standingFailure: PullScript = { ...unchanged, checks: () => failing };
 const personComment = {
   id: 501,
@@ -57,9 +62,14 @@ interface Report {
 const revisionsOf = (report: ConditionState | TriggerEvent) =>
   isConditionState(report) ? report.conditions.map(({ revision }) => revision).join(",") : report.revision;
 
+type RequestCounts = ReadonlyMap<number, ReadonlyMap<string, number>>;
+
+const countedAt = (counts: RequestCounts, poll: number, read: string) =>
+  new Map(counts).set(poll, new Map(counts.get(poll)).set(read, (counts.get(poll)?.get(read) ?? 0) + 1));
+
 const scenarioOf = (openPulls: number, target: PullScript) => {
   const poll = Ref.makeUnsafe(0);
-  const requests = Ref.makeUnsafe<Readonly<Record<string, number>>>({});
+  const requests = Ref.makeUnsafe<RequestCounts>(new Map());
   const reports = Ref.makeUnsafe<ReadonlyArray<Report>>([]);
   const firstPollReported = Deferred.makeUnsafe<void>();
   const scripts = new Map([
@@ -69,12 +79,7 @@ const scenarioOf = (openPulls: number, target: PullScript) => {
   const scriptOf = (number: number) => scripts.get(number) ?? unchanged;
   const request = <A>(read: string, response: (poll: number) => A) =>
     Ref.get(poll).pipe(
-      Effect.tap((current) =>
-        Ref.update(requests, (counts) => ({
-          ...counts,
-          [`${current}:${read}`]: (counts[`${current}:${read}`] ?? 0) + 1,
-        })),
-      ),
+      Effect.tap((current) => Ref.update(requests, (counts) => countedAt(counts, current, read))),
       Effect.map(response),
     );
   const pullsAt = (current: number) =>
@@ -106,13 +111,12 @@ const scenarioOf = (openPulls: number, target: PullScript) => {
       reports: (yield* Ref.get(reports)).filter((report) => report.poll > 1),
     };
   });
-  const client = Layer.mock(GitHubClient, {
-    authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
-    collaboratorPermission,
+  const client = pullClientLayer({
     listPulls: () => Ref.updateAndGet(poll, (current) => current + 1).pipe(Effect.map(pullsAt)),
     listCheckRuns: (_target, headSha) =>
       request("checks", (current) => scriptOf(Number(headSha.split("-")[1])).checks(current)),
-    getPull: (_target, number) => request("detail", () => pullDetail(number, "clean")),
+    getPull: (_target, number) =>
+      request("detail", (current) => pullDetail(number, scriptOf(number).mergeability(current))),
     listTriggerComments: (_target, number) =>
       request("comments", (current) => scriptOf(number).comments(current)),
     listReviewComments: () => request("review comments", () => []),
@@ -126,13 +130,6 @@ const observePolls = (openPulls: number, target: PullScript, polls: number) => {
   return scenario.observePolls(polls).pipe(Effect.provide(scenario.client));
 };
 
-const countsAt = (requests: Readonly<Record<string, number>>, poll: number) =>
-  Object.fromEntries(
-    Object.entries(requests).flatMap(([key, count]) =>
-      key.startsWith(`${poll}:`) ? [[key.slice(`${poll}:`.length), count]] : [],
-    ),
-  );
-
 describe("GitHub pull request reads", () => {
   it.effect(
     "requests only the list and a rolling full read of 14 pull requests when 10,000 open pull requests do not change",
@@ -140,7 +137,7 @@ describe("GitHub pull request reads", () => {
       Effect.gen(function* () {
         const { requests } = yield* observePolls(10_000, unchanged, 2);
 
-        assert.deepStrictEqual(countsAt(requests, 2), {
+        assert.deepStrictEqual(Object.fromEntries(requests.get(2) ?? []), {
           checks: 14,
           detail: 14,
           comments: 14,
@@ -178,6 +175,21 @@ describe("GitHub pull request reads", () => {
         comments: (poll: number) => (poll === 1 ? [] : [personComment]),
       },
       reported: "issue-501",
+    },
+    {
+      case: "a conflict that GitHub computed after it had not",
+      target: { ...unchanged, mergeability: (poll: number) => (poll === 1 ? "unknown" : "dirty") },
+      reported: "conflict:head-42:base-sha",
+    },
+    {
+      case: "a conflict with a new base on an unchanged head",
+      target: {
+        ...unchanged,
+        pull: (poll: number, listed: RawPull) =>
+          poll === 1 ? listed : { ...listed, baseSha: "base-2", updatedAtMillis: 61_000 },
+        mergeability: (poll: number) => (poll === 1 ? "clean" : "dirty"),
+      },
+      reported: "conflict:head-42:base-2",
     },
   ])("reports $case in the next poll, outside the rolling full read", ({ target, reported }) =>
     Effect.gen(function* () {
