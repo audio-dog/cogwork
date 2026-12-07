@@ -243,6 +243,19 @@ describe("GitHub response cache", () => {
     }).pipe(withFetchClient(overBudgetTogetherFetch)),
   );
 
+  const tinyHeads = Array.from({ length: 10 }, (_, index) => `tiny-${index}`);
+  const headroomForTinyBodiesNotTinyEntries = 4096;
+  const overheadFetch = compareFetch((head) =>
+    head === "large" ? 32 * mebibytes - headroomForTinyBodiesNotTinyEntries : 1,
+  );
+
+  it.effect("counts each entry's overhead, not only its body, against the byte budget", () =>
+    Effect.gen(function* () {
+      yield* readHeads(["large", ...tinyHeads, "large"]);
+      assert.deepStrictEqual(conditionalReads(overheadFetch).at(-1), ["large", false]);
+    }).pipe(withFetchClient(overheadFetch)),
+  );
+
   const overBudgetAloneFetch = compareFetch((head) => (head === "large" ? 33 * mebibytes : 1));
 
   it.effect("returns a response larger than the byte budget without caching it", () =>

@@ -101,6 +101,7 @@ const permanentAttemptError = (error: IssueTrackerError) =>
 const transientBackoff = Schedule.exponential("500 millis", 2).pipe(Schedule.jittered);
 const paginationDeadline = "5 minutes";
 const etagCacheBudgetBytes = 32 * 1024 * 1024;
+const etagEntryOverheadBytes = 512;
 
 const withTransientAttemptDeadline = <A, R>(attempt: Effect.Effect<A, HttpClientError.HttpClientError, R>) =>
   attempt.pipe(
@@ -130,8 +131,11 @@ interface EtagEntry {
   readonly etag: string;
   readonly body: Schema.Json;
   readonly nextLink: string | null;
-  readonly bytes: number;
+  readonly bodyBytes: number;
 }
+
+const etagEntryBytes = (path: string, entry: EtagEntry) =>
+  etagEntryOverheadBytes + path.length + entry.etag.length + (entry.nextLink?.length ?? 0) + entry.bodyBytes;
 
 interface BudgetScan {
   readonly bytes: number;
@@ -141,10 +145,10 @@ interface BudgetScan {
 const keepIfWithinBudget = (
   { bytes, kept }: BudgetScan,
   [path, entry]: readonly [string, EtagEntry],
-): BudgetScan => ({
-  bytes: bytes + entry.bytes,
-  kept: bytes + entry.bytes > etagCacheBudgetBytes ? kept : kept.set(path, entry),
-});
+): BudgetScan => {
+  const total = bytes + etagEntryBytes(path, entry);
+  return { bytes: total, kept: total > etagCacheBudgetBytes ? kept : kept.set(path, entry) };
+};
 
 const newestWithinBudget = (entries: ReadonlyMap<string, EtagEntry>) => {
   const { kept } = [...entries].reduceRight(keepIfWithinBudget, {
@@ -157,7 +161,7 @@ const newestWithinBudget = (entries: ReadonlyMap<string, EtagEntry>) => {
 const storeEtagEntry = (entries: ReadonlyMap<string, EtagEntry>, path: string, entry: EtagEntry) => {
   const next = new Map(entries);
   next.delete(path);
-  if (entry.bytes > etagCacheBudgetBytes) return next;
+  if (etagEntryBytes(path, entry) > etagCacheBudgetBytes) return next;
   return newestWithinBudget(next.set(path, entry));
 };
 
@@ -305,7 +309,7 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
             etag: response.headers.etag,
             body,
             nextLink: response.headers.link ?? null,
-            bytes: buffer.byteLength,
+            bodyBytes: buffer.byteLength,
           };
         }),
       ),
