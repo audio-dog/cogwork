@@ -37,10 +37,12 @@ import {
   StoredPark,
   StoredProcessedRevisions,
   StoredStackedOn,
-  StoredStackedOnClosedAt,
+  StoredStackedOnRow,
   stackedOnRecordIn,
   storedParkInput,
 } from "./coordination-control-store-rows";
+
+const noStackedOn = { stackedOn: null, stackedOnClosedAtMillis: null };
 
 // `coordination_items` is last: the other tables reference its rows.
 const itemRecordTables = [
@@ -246,18 +248,11 @@ const makeControlStoreAuthority = () =>
       FROM coordination_stacked_on
       WHERE work_item = ${workItem}
     `;
-      if (unknown === undefined) return { stackedOn: null, stackedOnClosedAtMillis: null };
-      const [stackedOn, closedAt] = yield* Effect.all(
-        [
-          decoded("Stacked on", Schema.decodeUnknownResult(StackedOn)(unknown)),
-          decoded("Stacked on closed at", Schema.decodeUnknownResult(StoredStackedOnClosedAt)(unknown)),
-        ],
-        { concurrency: 1 },
-      );
-      return {
-        stackedOn: Option.getOrNull(stackedOn),
-        stackedOnClosedAtMillis: Option.getOrNull(closedAt)?.closedAtMillis ?? null,
-      };
+      if (unknown === undefined) return noStackedOn;
+      const row = yield* decoded("Stacked on", Schema.decodeUnknownResult(StoredStackedOnRow)(unknown));
+      if (Option.isNone(row)) return noStackedOn;
+      const { closedAtMillis, ...stackedOn } = row.value;
+      return { stackedOn, stackedOnClosedAtMillis: closedAtMillis };
     });
 
     const stackedOnIn = Effect.fn("ControlStoreCoordination.stackedOnIn")(function* (workspace: WorkspaceId) {

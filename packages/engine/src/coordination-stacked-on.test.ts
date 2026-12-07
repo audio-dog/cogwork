@@ -110,19 +110,21 @@ const releasedStackedItem = () =>
     yield* (yield* Coordination).release(issue, claim);
   });
 
-it.effect("parks the item when the pull request below closes unmerged, and unwinds nothing", () =>
-  Effect.gen(function* () {
-    const coordination = yield* Coordination;
-    const claim = yield* claimStackedItem();
-    yield* TestClock.setTime(2);
+it.effect(
+  "parks the item when the pull request below closes unmerged, keeps the Claim, and closes no pull request",
+  () =>
+    Effect.gen(function* () {
+      const coordination = yield* Coordination;
+      const claim = yield* claimStackedItem();
+      yield* TestClock.setTime(2);
 
-    yield* parkItemsStackedOnClosed();
+      yield* parkItemsStackedOnClosed();
 
-    assert.deepStrictEqual((yield* coordination.read(issue)).claim, claim);
-    assert.strictEqual(yield* Ref.get((yield* Probe).closeCalls), 0);
-    yield* coordination.release(issue, claim);
-    assert.deepStrictEqual((yield* coordination.read(issue)).gate(operation), stackedOnClosed);
-  }).pipe(Effect.provide(environment(closed))),
+      assert.deepStrictEqual((yield* coordination.read(issue)).claim, claim);
+      assert.strictEqual(yield* Ref.get((yield* Probe).closeCalls), 0);
+      yield* coordination.release(issue, claim);
+      assert.deepStrictEqual((yield* coordination.read(issue)).gate(operation), stackedOnClosed);
+    }).pipe(Effect.provide(environment(closed))),
 );
 
 it.effect("keeps the park after a hand back and a later Claim while the pull request is closed", () =>
@@ -177,16 +179,14 @@ const noParkCases = [
   },
 ];
 
-noParkCases.map(({ name, state }) =>
-  it.effect(`does not park the item for ${name}`, () =>
-    Effect.gen(function* () {
-      yield* releasedStackedItem();
+it.effect.each(noParkCases)("does not park the item for $name", ({ state }) =>
+  Effect.gen(function* () {
+    yield* releasedStackedItem();
 
-      yield* parkItemsStackedOnClosed();
-      yield* Effect.yieldNow;
+    yield* parkItemsStackedOnClosed();
+    yield* Effect.yieldNow;
 
-      assert.strictEqual((yield* (yield* Coordination).read(issue)).gate(operation)._tag, "Open");
-      assert.strictEqual(yield* Queue.size((yield* Probe).notices), 0);
-    }).pipe(Effect.provide(environment(state))),
-  ),
+    assert.strictEqual((yield* (yield* Coordination).read(issue)).gate(operation)._tag, "Open");
+    assert.strictEqual(yield* Queue.size((yield* Probe).notices), 0);
+  }).pipe(Effect.provide(environment(state))),
 );

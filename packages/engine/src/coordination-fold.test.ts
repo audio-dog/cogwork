@@ -1,4 +1,4 @@
-import { BranchName, LineageId, ParkReason } from "@cogwork/contracts";
+import { LineageId, ParkReason } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 
 import { CoordinationGate, fold, maxLineageHops } from "./coordination";
@@ -103,23 +103,6 @@ describe("coordination fold", () => {
       "Open",
     );
     assert.strictEqual(fold(ledger([]), "cogwork", 0).gate(operation)._tag, "Open");
-  });
-
-  it("parks an item whose stacked-on pull request closed, even when its revision is processed", () => {
-    const quiet = {
-      claim: null,
-      attempts: [],
-      handbacks: [],
-      parks: [],
-      revision: { observed: "2", processed: { [operation.workflow]: "2" } },
-      stackedOn: { pullRequest: 1450, headBranch: BranchName.make("1450"), stack: null },
-    };
-
-    assert.strictEqual(fold(quiet, "cogwork", 0).gate(operation)._tag, "Quiet");
-    assert.deepStrictEqual(
-      fold({ ...quiet, stackedOnClosedAtMillis: 5 }, "cogwork", 0).gate(operation),
-      CoordinationGate.Parked({ reason: ParkReason.cases.StackedOnClosed.make({ pullRequest: 1450 }) }),
-    );
   });
 
   const retryDelayCases = [

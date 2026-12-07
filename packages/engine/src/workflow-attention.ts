@@ -1,4 +1,5 @@
 import {
+  isTrackerItem,
   keyOf,
   type Lineage,
   ParkReason,
@@ -9,6 +10,7 @@ import {
   type WorkflowList,
   type WorkflowParkCommand,
   WorkflowTouchpointFailure,
+  type WorkItemRef,
 } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
 import * as Context from "effect/Context";
@@ -111,6 +113,19 @@ const latestProcessedOf = (
   ];
 };
 
+const isStackedOnClosed = (park: { readonly reason: ParkReason }) =>
+  Predicate.isTagged(park.reason, "StackedOnClosed");
+
+const oneStackedOnClosedPerItem = <Park extends { readonly item: WorkItemRef; readonly reason: ParkReason }>(
+  parks: ReadonlyArray<Park>,
+) =>
+  parks.filter(
+    (park, index) =>
+      !isStackedOnClosed(park) ||
+      parks.findIndex((other) => isStackedOnClosed(other) && keyOf(other.item) === keyOf(park.item)) ===
+        index,
+  );
+
 interface ParkSources {
   readonly admissions: ReadonlyArray<TriggerAdmission>;
   readonly plans: ReadonlyArray<WorkflowActionPlan>;
@@ -147,7 +162,8 @@ const parkOf = (admission: TriggerAdmission, view: CoordinationView, sources: Pa
     commands: parkCommandsByReason[gate.reason._tag],
     reason: gate.reason,
     attempt: plan?.attempt ?? null,
-    parkedAtMillis: view.park?.atMillis ?? plan?.createdAtMillis ?? admission.event.atMillis,
+    parkedAtMillis:
+      (view.stackedOnPark ?? view.park)?.atMillis ?? plan?.createdAtMillis ?? admission.event.atMillis,
     plan: plan ?? null,
   });
 };
@@ -199,7 +215,12 @@ export const make = Effect.gen(function* () {
 
   const stackedItemsOf = (processed: ReadonlyArray<TriggerAdmission>) =>
     Effect.forEach(
-      new Set(processed.flatMap(({ event }) => event.workspace ?? [])),
+      new Set(
+        processed
+          .map(({ event }) => event.key)
+          .filter(isTrackerItem)
+          .map(({ workspace }) => workspace),
+      ),
       (workspace) => coordination.stackedOnIn(workspace),
       { concurrency: 1 },
     ).pipe(Effect.map((records) => new Set(records.flat().map(({ item }) => keyOf(item)))));
@@ -218,7 +239,7 @@ export const make = Effect.gen(function* () {
   ) {
     const stackedItems = yield* stackedItemsOf(processed);
     const parked = yield* parksOf(latestProcessedOf(processed, sources.admissions, stackedItems), sources);
-    return parked.filter(Option.exists((park) => Predicate.isTagged(park.reason, "StackedOnClosed")));
+    return parked.filter(Option.exists(isStackedOnClosed));
   });
 
   const attentionOf = Effect.fn("WorkflowAttention.attentionOf")(function* (
@@ -235,7 +256,7 @@ export const make = Effect.gen(function* () {
     const pending = yield* parksOf(parkedAdmissions(admissions), sources);
     const stackedOnClosed = yield* stackedOnClosedParksOf(processed, sources);
     const parks = yield* Effect.forEach(
-      Arr.getSomes([...pending, ...stackedOnClosed]),
+      oneStackedOnClosedPerItem(Arr.getSomes([...pending, ...stackedOnClosed])),
       (park) => Effect.map(parentRunOf(park.lineage), (parentRun) => ({ ...park, parentRun })),
       { concurrency: 1 },
     );

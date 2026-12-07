@@ -272,6 +272,7 @@ it.effect(
     }).pipe(Effect.provide(requirements)),
 );
 
+const triage = WorkflowId.make("triage");
 const stackedOn = { pullRequest: 1450, headBranch: BranchName.make("1450"), stack: null };
 const stackedOnClosedCoordination = Layer.succeed(Coordination, {
   ...coordinationService,
@@ -284,7 +285,7 @@ const stackedOnClosedCoordination = Layer.succeed(Coordination, {
           attempts: [],
           handbacks: [],
           parks: [],
-          revision: { observed: "1", processed: { [workflow]: "1" } },
+          revision: { observed: "1", processed: { [workflow]: "1", [triage]: "1" } },
           stackedOn,
           stackedOnClosedAtMillis: 5,
         },
@@ -295,13 +296,17 @@ const stackedOnClosedCoordination = Layer.succeed(Coordination, {
 });
 
 it.effect(
-  "lists a stacked-on-closed park on an item whose admission is processed, without its Run plan",
+  "lists one stacked-on-closed park for an item whose admissions are processed, without its Run plan",
   () =>
     Effect.gen(function* () {
       const observationStore = yield* TriggerObservationStore;
       const processed = admission("1", 1);
-      yield* observationStore.putAll([processed]);
+      const otherWorkflow = Struct.evolve(admission("1", 2), {
+        subscription: (subscription) => ({ ...subscription, workflow: triage }),
+      });
+      yield* observationStore.putAll([processed, otherWorkflow]);
       yield* observationStore.complete(processed, "acted");
+      yield* observationStore.complete(otherWorkflow, "acted");
       yield* (yield* WorkflowActionPlanStore).create(
         WorkflowActionPlan.make({
           item: keyOf(ref),

@@ -36,11 +36,7 @@ const parkWorkspaceItems = Effect.fn("CoordinationStackedOn.parkWorkspaceItems")
       { concurrency: 1, discard: true },
     );
   },
-  (effect, workspace) =>
-    effect.pipe(
-      Effect.catchTag("CoordinationError", logUnchanged),
-      Effect.annotateLogs("workspace", workspace.config.id),
-    ),
+  (effect, workspace) => Effect.annotateLogs(effect, "workspace", workspace.config.id),
 );
 
 export const parkItemsStackedOnClosed = Effect.fn("CoordinationStackedOn.parkItemsStackedOnClosed")(

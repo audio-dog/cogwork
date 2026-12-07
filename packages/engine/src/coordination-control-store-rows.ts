@@ -60,7 +60,10 @@ export const StoredProcessedRevisions = Schema.Array(
 );
 export const ParkReasonJson = Schema.fromJsonString(ParkReason);
 export const StoredStackedOn = Schema.Struct({ workItem: Schema.String, stackedOn: StackedOn });
-export const StoredStackedOnClosedAt = Schema.Struct({ closedAtMillis: Schema.NullOr(Schema.Finite) });
+export const StoredStackedOnRow = Schema.Struct({
+  ...StackedOn.fields,
+  closedAtMillis: Schema.NullOr(Schema.Finite),
+});
 
 export const stackedOnRecordIn =
   (workspace: WorkspaceId) =>

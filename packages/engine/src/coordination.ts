@@ -67,6 +67,7 @@ export interface CoordinationView {
   readonly barrierAtMillis: number;
   readonly handback: HandbackRecordType | null;
   readonly park: ParkRecord | null;
+  readonly stackedOnPark: ParkRecord | null;
   readonly revision: SourceRevision | null;
   readonly stackedOn: StackedOn | null;
   readonly actedOn: (workflow: WorkflowId) => boolean;
@@ -177,7 +178,7 @@ const stackedOnParkOf = (ledger: CoordinationLedger) =>
     stackedOn: Option.fromNullishOr(ledger.stackedOn),
     atMillis: Option.fromNullishOr(ledger.stackedOnClosedAtMillis),
   }).pipe(
-    Option.map(({ stackedOn, atMillis }): ParkRecord => ({
+    Option.map(({ stackedOn, atMillis }) => ({
       reason: ParkReason.cases.StackedOnClosed.make({ pullRequest: stackedOn.pullRequest }),
       atMillis,
     })),
@@ -264,7 +265,8 @@ export const fold = (ledger: CoordinationLedger, claimant: string, nowMillis: nu
     claimedByUs: ledger.claim?.by === claimant,
     barrierAtMillis,
     handback,
-    park: stackedOnPark ?? park,
+    park,
+    stackedOnPark,
     revision: ledger.revision,
     stackedOn: ledger.stackedOn ?? null,
     actedOn: (workflow) =>
