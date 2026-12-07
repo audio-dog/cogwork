@@ -38,7 +38,7 @@ import {
 import * as MachineReadinessSource from "./workflow-machine-readiness";
 
 const machine = MachineReadiness.make({
-  workspaces: [{ id: WorkspaceId.make("cogwork"), binds: ["github"] }],
+  workspaces: [{ id: WorkspaceId.make("cogwork"), binds: ["github"], worktreeSetupDeclared: true }],
   connections: [
     { system: "github", ready: true, reason: null },
     { system: "granola", ready: false, reason: "Granola login expired" },

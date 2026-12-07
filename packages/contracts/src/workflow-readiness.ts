@@ -4,6 +4,7 @@ import {
   type WorkflowOperation,
   type WorkflowParameterValue,
   WorkflowWorkspaceSelection,
+  writableOperation,
 } from "./workflow";
 import {
   type MachineReadiness,
@@ -96,6 +97,26 @@ const bindingReadinessDiagnostics = (
     Listed: ({ workspaces }) => workspaces,
   });
   return entryUsages(document).flatMap(usageBindingDiagnostics(catalog, machine, selection));
+};
+
+const worktreeSetupReadinessDiagnostics = (document: WorkflowDocument, machine: MachineReadiness) => {
+  const selected = WorkflowWorkspaceSelection.match(document.workspaces, {
+    Every: () => machine.workspaces,
+    Listed: ({ workspaces }) => machine.workspaces.filter(({ id }) => workspaces.includes(id)),
+  });
+  const undeclared = selected.filter(({ worktreeSetupDeclared }) => !worktreeSetupDeclared);
+  return document.operations
+    .filter(writableOperation)
+    .flatMap((operation) =>
+      undeclared.map(({ id }) =>
+        diagnostic(
+          "worktree-setup-undeclared",
+          "advisory",
+          `Workspace ${id} does not declare its Worktree setup. A writable Run on it waits until a person declares it`,
+          location("permissionProfile", { operation: operation.id }),
+        ),
+      ),
+    );
 };
 
 interface AvailabilityInput {
@@ -223,6 +244,7 @@ export const adviseReadiness = (
   ...needReadinessDiagnostics(document, machine),
   ...harnessReadinessDiagnostics(document, machine),
   ...workspaceReadinessDiagnostics(document, machine),
+  ...worktreeSetupReadinessDiagnostics(document, machine),
   ...bindingReadinessDiagnostics(document, catalog, machine),
   ...optionReadinessDiagnostics(document, catalog),
 ];

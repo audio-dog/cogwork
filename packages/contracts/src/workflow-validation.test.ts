@@ -13,7 +13,7 @@ import {
   WorkflowNodeId,
   WorkflowWorkspaceSelection,
 } from "./workflow";
-import { MachineReadiness, WorkflowAvailability, WorkflowCatalog } from "./workflow-catalog";
+import { WorkflowAvailability, WorkflowCatalog } from "./workflow-catalog";
 import type { WorkflowDiagnosticCode } from "./workflow-diagnostic";
 import { applyWorkflowEdits, WorkflowEdit } from "./workflow-edit";
 import {
@@ -23,7 +23,10 @@ import {
   catalogWith,
   codesOf,
   documentWith,
+  machineWith,
+  machineWithUndeclaredSetup,
   operation,
+  readinessCodesOf,
   refusedCodesOf,
   replaceOperation,
   transition,
@@ -65,12 +68,6 @@ const filteredDocument = (entry: string) =>
   documentWith({
     triggers: [{ ...baseDocument.triggers[0], filters: [{ entry: WorkflowCatalogKey.make(entry) }] }],
   });
-
-const machineWith = (change: Partial<typeof baseMachine>) =>
-  MachineReadiness.make({ ...baseMachine, ...change });
-
-const readinessCodesOf = (document = baseDocument, catalog = baseCatalog, machine = baseMachine) =>
-  adviseReadiness(document, catalog, machine).map(({ code }) => code);
 
 interface DiagnosticCase {
   readonly code: WorkflowDiagnosticCode;
@@ -255,6 +252,10 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
       ),
   },
   {
+    code: "worktree-setup-undeclared",
+    produce: () => readinessCodesOf(baseDocument, baseCatalog, machineWithUndeclaredSetup),
+  },
+  {
     code: "system-unbound",
     produce: () => readinessCodesOf(baseDocument, baseCatalog, machineWith({ workspaces: [] })),
   },
@@ -425,7 +426,9 @@ describe("Workflow validator", () => {
     const readiness = adviseReadiness(
       document,
       baseCatalog,
-      machineWith({ workspaces: [...baseMachine.workspaces, { id: second, binds: [] }] }),
+      machineWith({
+        workspaces: [...baseMachine.workspaces, { id: second, binds: [], worktreeSetupDeclared: true }],
+      }),
     );
 
     assert.include(

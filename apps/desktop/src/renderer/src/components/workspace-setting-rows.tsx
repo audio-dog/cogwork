@@ -354,6 +354,43 @@ function SourceControlRows() {
   );
 }
 
+function WorktreeSetupRows() {
+  const {
+    state: { draft },
+    actions: { patch },
+    meta: { disabled },
+  } = useWorkspaceRecord();
+  return (
+    <>
+      <Field orientation="responsive">
+        <FieldContent>
+          <FieldTitle>No setup needed</FieldTitle>
+          <FieldDescription>New worktrees need no setup commands.</FieldDescription>
+        </FieldContent>
+        <Switch
+          aria-label="No setup needed"
+          checked={draft.worktreeSetupNotNeeded}
+          disabled={disabled}
+          onCheckedChange={(worktreeSetupNotNeeded) => patch({ worktreeSetupNotNeeded })}
+        />
+      </Field>
+      <Field orientation="responsive">
+        <FieldContent>
+          <FieldTitle>Setup commands</FieldTitle>
+          <FieldDescription>One command per line, run in order.</FieldDescription>
+        </FieldContent>
+        <Textarea
+          aria-label="Worktree setup commands"
+          value={draft.worktreeSetup}
+          className="w-80"
+          disabled={disabled || draft.worktreeSetupNotNeeded}
+          onChange={(event) => patch({ worktreeSetup: event.target.value })}
+        />
+      </Field>
+    </>
+  );
+}
+
 function WorktreeRows() {
   return (
     <FieldGroup>
@@ -385,13 +422,7 @@ function WorktreeRows() {
         </FieldContent>
         <DraftTextarea field="worktreeLinkPaths" label="Worktree linked paths" />
       </Field>
-      <Field orientation="responsive">
-        <FieldContent>
-          <FieldTitle>Setup commands</FieldTitle>
-          <FieldDescription>One command per line, run in order.</FieldDescription>
-        </FieldContent>
-        <DraftTextarea field="worktreeSetup" label="Worktree setup commands" />
-      </Field>
+      <WorktreeSetupRows />
       <Field orientation="responsive">
         <FieldContent>
           <FieldTitle>Delete after</FieldTitle>
