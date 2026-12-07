@@ -257,13 +257,18 @@ const makeControlStoreAuthority = () =>
 
     const stackedOnIn = Effect.fn("ControlStoreCoordination.stackedOnIn")(function* (workspace: WorkspaceId) {
       const rows = yield* sql`
-      SELECT work_item AS workItem, pull_request AS pullRequest, head_branch AS headBranch, stack
+      SELECT work_item AS workItem, pull_request AS pullRequest, head_branch AS headBranch, stack,
+        closed_at_millis AS closedAtMillis
       FROM coordination_stacked_on
     `;
       const records = yield* decodedRows(rows, (row) =>
         decoded(
           "Stacked on row",
-          Schema.decodeUnknownResult(StoredStackedOn)({ workItem: row.workItem, stackedOn: row }),
+          Schema.decodeUnknownResult(StoredStackedOn)({
+            workItem: row.workItem,
+            stackedOn: row,
+            closedAtMillis: row.closedAtMillis,
+          }),
         ),
       );
       return Arr.getSomes(records.map(stackedOnRecordIn(workspace)));

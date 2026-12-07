@@ -108,6 +108,7 @@ export interface WorkflowPullRequestInput extends OpenPullRequestInput {
 export interface StackedOnRecord {
   readonly item: TrackerItem;
   readonly stackedOn: StackedOn;
+  readonly closedAtMillis: number | null;
 }
 
 export type StackedOnRead = (

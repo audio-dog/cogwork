@@ -13,9 +13,10 @@ const checkPullRequest = Effect.fn("CoordinationStackedOn.checkPullRequest")(
   function* (workspace: RegisteredWorkspace, pullRequest: number, records: ReadonlyArray<StackedOnRecord>) {
     const coordination = yield* Coordination;
     const below = yield* (yield* SourceControlProvider).pullRequestState(workspace, pullRequest);
-    const follow =
-      below.state === "closed" ? coordination.recordStackedOnClosed : coordination.clearStackedOnClosed;
-    yield* Effect.forEach(records, ({ item }) => follow(item, pullRequest), {
+    const isClosed = below.state === "closed";
+    const writeClosedFact = isClosed ? coordination.recordStackedOnClosed : coordination.clearStackedOnClosed;
+    const behind = records.filter(({ closedAtMillis }) => (closedAtMillis !== null) !== isClosed);
+    yield* Effect.forEach(behind, ({ item }) => writeClosedFact(item, pullRequest), {
       concurrency: 1,
       discard: true,
     });

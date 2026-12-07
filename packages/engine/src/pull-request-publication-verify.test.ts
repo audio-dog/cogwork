@@ -128,7 +128,7 @@ describe("PullRequestPublication.verifyPullRequest", () => {
     "checks the base only against the stackedOn record that matches the pull request by link key",
     () =>
       Effect.gen(function* () {
-        const stackedIssue = { item: issue, stackedOn: stackedOnBelow };
+        const stackedIssue = { item: issue, stackedOn: stackedOnBelow, closedAtMillis: null };
         const cases = [
           {
             records: [stackedIssue],
@@ -137,7 +137,7 @@ describe("PullRequestPublication.verifyPullRequest", () => {
           },
           { records: [stackedIssue], baseBranch: belowBranch, expected: null },
           { records: [], baseBranch: "release", expected: null },
-          { records: [{ item: otherIssue, stackedOn: stackedOnBelow }], baseBranch: "main", expected: null },
+          { records: [{ ...stackedIssue, item: otherIssue }], baseBranch: "main", expected: null },
         ];
 
         const outcomes = yield* Effect.forEach(

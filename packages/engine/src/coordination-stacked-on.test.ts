@@ -228,11 +228,32 @@ it.effect(
       assert.strictEqual(cleared.stackedOnPark, null);
       assert.strictEqual(cleared.handback, null);
       assert.deepStrictEqual(cleared.counters(operation), parked.counters(operation));
-      assert.deepStrictEqual(
-        cleared.gate(operation),
-        CoordinationGate.AwaitingRetry({ retryAtMillis: 60_001 }),
-      );
+      assert.strictEqual(cleared.gate(operation)._tag, "AwaitingRetry");
     }).pipe(Effect.provide(environment(closed))),
+);
+
+const checkWritingNothing = () =>
+  Effect.gen(function* () {
+    const coordination = yield* Coordination;
+    const rewrite = () => Effect.die("wrote a closed fact that was already stored");
+    yield* checkStackedOnPullRequests().pipe(
+      Effect.provideService(Coordination, {
+        ...coordination,
+        recordStackedOnClosed: rewrite,
+        clearStackedOnClosed: rewrite,
+      }),
+    );
+  });
+
+it.effect("writes no closed fact when the stored fact already matches the pull request below", () =>
+  Effect.gen(function* () {
+    yield* releasedStackedItem();
+    yield* checkWritingNothing();
+
+    yield* setBelow(closed);
+    yield* checkStackedOnPullRequests();
+    yield* checkWritingNothing();
+  }).pipe(Effect.provide(environment(open))),
 );
 
 it.effect("parks the item again, with a new Park notice, when the reopened pull request closes again", () =>

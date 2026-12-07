@@ -277,7 +277,7 @@ const triage = WorkflowId.make("triage");
 const stackedOn = { pullRequest: 1450, headBranch: BranchName.make("1450"), stack: null };
 const stackedOnClosedCoordination = Layer.succeed(Coordination, {
   ...coordinationService,
-  stackedOnIn: () => Effect.succeed([{ item: ref, stackedOn }]),
+  stackedOnIn: () => Effect.succeed([{ item: ref, stackedOn, closedAtMillis: 1 }]),
   read: () =>
     Effect.succeed(
       fold(
