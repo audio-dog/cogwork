@@ -31,6 +31,7 @@ export const WorkflowDiagnosticCode = Schema.Literals([
   "harness-unavailable",
   "no-harness",
   "workspace-not-registered",
+  "worktree-setup-undeclared",
   "system-unbound",
   "unreachable-operation",
   "option-not-listed",

@@ -32,6 +32,7 @@ import {
   WorkItemId,
   WorkspaceId,
   workflowOperationResultJsonSchema,
+  writableOperation,
 } from "@cogwork/contracts";
 import * as Data from "effect/Data";
 import * as Option from "effect/Option";
@@ -95,7 +96,7 @@ export const rejectionReason = RunPlanRejection.$match({
   ToolsUnprojected: ({ harness, tool }) =>
     `${harness} gives no Tools, and the Operation needs the ${tool} tool`,
   WorktreeSetupUndeclared: ({ workspace }) =>
-    `The Workspace ${workspace} does not declare its Worktree setup. A person must declare setup commands or linked paths in its worktree settings, or declare "setup": "not-needed" with the CLI's Workspace update`,
+    `The Workspace ${workspace} does not declare its Worktree setup. A person must declare setup commands, linked paths, or No setup needed in its Worktree settings`,
 });
 
 export type RunPlanResolution = Data.TaggedEnum<{
@@ -135,7 +136,7 @@ const actionToolsFor = (operation: WorkflowOperation, catalog: WorkflowCatalog) 
 };
 
 const worktreeToolsFor = ({ operation, worktreeSetup }: RunPlanFacts): ReadonlyArray<EngineToolName> => {
-  const writableRunWithSetup = operation.permissionProfile !== "read-only" && worktreeSetup.length > 0;
+  const writableRunWithSetup = writableOperation(operation) && worktreeSetup.length > 0;
   return writableRunWithSetup ? ["worktree-setup"] : [];
 };
 
@@ -257,9 +258,7 @@ export const readyWorktreeSetup = (
   workspace: RegisteredWorkspace | null,
 ): Result.Result<void, RunPlanRejection> => {
   const undeclared =
-    workspace !== null &&
-    operation.permissionProfile !== "read-only" &&
-    !worktreeSetupDeclared(workspace.config.worktrees);
+    workspace !== null && writableOperation(operation) && !worktreeSetupDeclared(workspace.config.worktrees);
   if (!undeclared) return Result.void;
   return Result.fail(RunPlanRejection.WorktreeSetupUndeclared({ workspace: workspace.config.displayName }));
 };
