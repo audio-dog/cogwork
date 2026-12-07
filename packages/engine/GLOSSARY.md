@@ -12,7 +12,7 @@ Role in the flow: **observe → schedule → run → dispatch to a harness**. Se
 
 Each file below holds one group of terms. Find a term in this list, then read its file.
 
-- [Daemon and scheduling](./GLOSSARY-daemon.md): **Daemon**, **Trigger observation**, **Rate-limit scope**, **Cooldown window**, **Ready-to-merge view**, **Assignee ownership gate**, **Scheduler**, **Drain**, **Crash recovery**, **Candidate**
+- [Daemon and scheduling](./GLOSSARY-daemon.md): **Daemon**, **Trigger observation**, **Rate-limit scope**, **Request budget**, **Caller class**, **Cooldown window**, **Ready-to-merge view**, **Assignee ownership gate**, **Scheduler**, **Drain**, **Crash recovery**, **Candidate**
 - [Triggers](./GLOSSARY-triggers.md): **Trigger event**, **Condition state**, **Origin record**, **Sweep**, **Catch-up window**, **Quiet period**
 - [Runs](./GLOSSARY-runs.md): **Workflow runner**, **Run preparation**, **Run completion**, **Refused result**, **Run recorder**, **Session store**, **Session resume**, **Retry**, **Replacement Run**, **Run takeover**, **Harness switch**, **Run Plan resolution**, **Resource reference**, **Action entry**
 - [Coding Workflow template](./GLOSSARY-coding-workflow.md): **Triage role**, **Requirements digest**, **Review requirements**, **Round summary**
