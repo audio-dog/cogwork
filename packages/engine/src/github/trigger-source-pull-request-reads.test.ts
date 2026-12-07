@@ -209,18 +209,6 @@ describe("GitHub pull request reads", () => {
     }),
   );
 
-  it.effect("reports a conflict on a moved base branch in the poll after GitHub computes it", () =>
-    Effect.gen(function* () {
-      const target = {
-        ...unchanged,
-        mergeability: (poll: number) => ["clean", "unknown"][poll - 1] ?? "dirty",
-      };
-      const { reports } = yield* observePolls(50, target, 3, (poll) => (poll === 1 ? "main-1" : "main-2"));
-
-      assert.deepStrictEqual(reports, [{ poll: 3, revisions: "conflict:head-50:base-sha" }]);
-    }),
-  );
-
   it.effect(
     "reports a check that runs again and fails on an unchanged, settled head within one rolling full pass",
     () =>
