@@ -175,18 +175,18 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   kept?: KeptRead,
 ) {
   const unobserved = { reports: [], read: undefined };
-  if (!(yield* trust(pull))) return unobserved;
   const ref = itemRef(workspace, pull);
   const pullRequest = {
     author: pull.authorLogin,
     headRef: pull.headRef,
     closingIssueNumbers: pull.closingIssueNumbers,
   };
-  const admitted = yield* (
-    readPort?.passesAssigneeGate({ key: ref, workspace: workspace.config.id, pullRequest }) ??
+  const canPass = yield* (
+    readPort?.canPassAssigneeGate({ key: ref, workspace: workspace.config.id, pullRequest }) ??
     Effect.succeed(true)
   );
-  if (!admitted) return unobserved;
+  if (!canPass) return unobserved;
+  if (!(yield* trust(pull))) return unobserved;
   const reusable = reusableReadsOf(kept, pull);
   const checks = reusable.checks ?? checkFactsOf(yield* client.listCheckRuns(target, pull.headSha));
   const mergeableState =

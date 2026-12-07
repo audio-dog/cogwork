@@ -95,8 +95,10 @@ const budgetLimits = (budget: RequestBudgetService, credential: string): Respons
   hold: (untilMillis) => budget.hold(credential, untilMillis),
 });
 
-const githubCredentialOf = (repo: Pick<GitHubRepoRef, "connectionId" | "tokenEnv">) =>
-  repo.connectionId ?? `github:${repo.tokenEnv}`;
+export type GitHubCredentialSource = Pick<GitHubRepoRef, "connectionId" | "tokenEnv">;
+
+const githubCredentialOf = (source: GitHubCredentialSource) =>
+  source.connectionId ?? `github:${source.tokenEnv}`;
 
 const isTransientStatus = (status: number) => status === 408 || status === 425 || status >= 500;
 
@@ -291,15 +293,7 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     return yield* withTransientAttemptDeadline(consume(response));
   });
 
-  const send = Effect.fn("github.send")(function* <A>(
-    repo: GitHubRepoRef,
-    request: HttpClientRequest.HttpClientRequest,
-    consume: ConsumeResponse<A>,
-    missingStatuses: ReadonlyArray<number> = [],
-  ) {
-    const budgetKey = githubCredentialOf(repo);
-    yield* Effect.mapError(budget.admit(budgetKey, resourceOf(request.url)), permanentAttemptError);
-    const limits = budgetLimits(budget, budgetKey);
+  const credentialFor = Effect.fn("github.credentialFor")(function* (repo: GitHubRepoRef) {
     if (repo.connectionId && credentialStore) {
       const account = githubConnectionAccount(repo.connectionId, repo.tokenEnv);
       const credential = yield* credentialStore.bearerToken(account).pipe(
@@ -313,13 +307,11 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
           ),
         ),
       );
-      const forgetRefusedCliToken = (error: GitHubAttemptError) => {
-        const refusedCliToken = error.error.reason === "auth" && credential.source === "github-cli";
+      const forgetRefusedCliToken = (error: IssueTrackerError) => {
+        const refusedCliToken = error.reason === "auth" && credential.source === "github-cli";
         return refusedCliToken ? credentialStore.invalidate(account) : Effect.void;
       };
-      return yield* execute(request, credential.token, consume, missingStatuses, limits).pipe(
-        Effect.tapError(forgetRefusedCliToken),
-      );
+      return { token: credential.token, forgetRefusedCliToken };
     }
     const token = yield* Effect.mapError(Config.Redacted(repo.tokenEnv), () =>
       permanentAttemptError(
@@ -330,7 +322,31 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
         }),
       ),
     );
-    return yield* execute(request, token, consume, missingStatuses, limits);
+    return { token, forgetRefusedCliToken: () => Effect.void };
+  });
+
+  const executeBudgeted = Effect.fn("github.executeBudgeted")(function* <A>(
+    source: GitHubCredentialSource,
+    request: HttpClientRequest.HttpClientRequest,
+    token: Redacted.Redacted<string>,
+    consume: ConsumeResponse<A>,
+    missingStatuses: ReadonlyArray<number> = [],
+  ) {
+    const budgetKey = githubCredentialOf(source);
+    yield* Effect.mapError(budget.admit(budgetKey, resourceOf(request.url)), permanentAttemptError);
+    return yield* execute(request, token, consume, missingStatuses, budgetLimits(budget, budgetKey));
+  });
+
+  const send = Effect.fn("github.send")(function* <A>(
+    repo: GitHubRepoRef,
+    request: HttpClientRequest.HttpClientRequest,
+    consume: ConsumeResponse<A>,
+    missingStatuses: ReadonlyArray<number> = [],
+  ) {
+    const { token, forgetRefusedCliToken } = yield* credentialFor(repo);
+    return yield* executeBudgeted(repo, request, token, consume, missingStatuses).pipe(
+      Effect.tapError((error) => forgetRefusedCliToken(error.error)),
+    );
   });
 
   const fetchJsonResponse = Effect.fn("github.fetchJsonResponse")(function* (
@@ -477,6 +493,8 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
 
   return {
     execute,
+    credentialFor,
+    executeBudgeted,
     send,
     fetchJsonResponse,
     fetchJson,

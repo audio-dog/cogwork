@@ -229,13 +229,13 @@ export const make = Effect.gen(function* () {
       new Map(until).set(workspace, failedAt + Duration.toMillis(providerPollInterval)),
     );
   });
-  const passesAssigneeGate = Effect.fn("TriggerObservation.passesAssigneeGate")(function* (
-    item: Parameters<TriggerReadPort["passesAssigneeGate"]>[0],
+  const canPassAssigneeGate = Effect.fn("TriggerObservation.canPassAssigneeGate")(function* (
+    item: Parameters<TriggerReadPort["canPassAssigneeGate"]>[0],
   ) {
     const now = yield* Clock.currentTimeMillis;
     const unansweredUntil = (yield* Ref.get(assigneeGateUnansweredUntil)).get(item.workspace) ?? 0;
     if (now < unansweredUntil) return true;
-    return yield* assigneeGate(item).pipe(
+    return yield* assigneeGate.canPassAssigneeGate(item).pipe(
       Effect.tapError(() => leaveAssigneeGateUnanswered(item.workspace)),
       Effect.orElseSucceed(() => true),
       Effect.provideService(RequestCaller, "trigger-poll"),
@@ -247,7 +247,7 @@ export const make = Effect.gen(function* () {
         Effect.mapError(sweepFailure),
         Effect.provideService(RequestCaller, "maintenance"),
       ),
-    passesAssigneeGate,
+    canPassAssigneeGate,
   };
   return sweepReadPort;
 });

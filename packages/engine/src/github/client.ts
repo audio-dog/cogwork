@@ -208,12 +208,23 @@ const collaboratorPermissionCapacity = 500;
 const collaboratorPermissionTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
   Exit.isSuccess(exit) ? Duration.minutes(5) : Duration.zero;
 
+const authenticatedLoginCapacity = 100;
+
+const authenticatedLoginTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
+  Exit.isSuccess(exit) ? Duration.infinity : Duration.zero;
+
 class ActionsJobKey extends Data.Class<{
   readonly owner: string;
   readonly name: string;
   readonly tokenEnv: string;
   readonly connectionId?: ConnectionId;
   readonly jobId: number;
+}> {}
+
+class AuthenticatedLoginKey extends Data.Class<{
+  readonly tokenEnv: string;
+  readonly connectionId: ConnectionId | undefined;
+  readonly token: Redacted.Redacted<string>;
 }> {}
 
 const actionsJobKeyOf = (repo: GitHubRepoRef, jobId: number) =>
@@ -260,6 +271,20 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     const { permission } = yield* Effect.mapError(decodeCollaboratorPermission(json), toUnavailable);
     return permission;
   });
+  const readAuthenticatedLogin = Effect.fn("github.readAuthenticatedLogin")(function* (
+    key: AuthenticatedLoginKey,
+  ) {
+    const json = yield* withTransientRetry(
+      transport.executeBudgeted(
+        key,
+        HttpClientRequest.get("https://api.github.com/user"),
+        key.token,
+        (response) => response.json,
+      ),
+    );
+    const user = yield* Effect.mapError(decodeAuthenticatedUser(json), toUnavailable);
+    return user.login;
+  });
   const issues = IssueClient.make(transport);
   const pulls = PullClient.make(transport);
   const stacks = StackClient.make(transport);
@@ -267,6 +292,18 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     capacity: actionsJobLogCapacity,
     timeToLive: actionsJobLogTimeToLive,
     requireServicesAt: "lookup",
+  });
+  const authenticatedLogins = yield* Cache.makeWith(readAuthenticatedLogin, {
+    capacity: authenticatedLoginCapacity,
+    timeToLive: authenticatedLoginTimeToLive,
+    requireServicesAt: "lookup",
+  });
+  const authenticatedLogin = Effect.fn("github.authenticatedLogin")(function* (repo: GitHubRepoRef) {
+    const { token, forgetRefusedCliToken } = yield* withTransientRetry(transport.credentialFor(repo));
+    return yield* Cache.get(
+      authenticatedLogins,
+      new AuthenticatedLoginKey({ tokenEnv: repo.tokenEnv, connectionId: repo.connectionId, token }),
+    ).pipe(Effect.tapError(forgetRefusedCliToken));
   });
   const collaboratorPermissions = yield* Cache.makeWith(readCollaboratorPermission, {
     capacity: collaboratorPermissionCapacity,
@@ -279,13 +316,7 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
       Cache.get(actionsJobLogExcerpts, actionsJobKeyOf(repo, jobId)),
     collaboratorPermission: (repo: GitHubRepoRef, login: string) =>
       Cache.get(collaboratorPermissions, collaboratorKeyOf(repo, login)),
-    authenticatedLogin: Effect.fn("github.authenticatedLogin")(function* (repo: GitHubRepoRef) {
-      const json = yield* withTransientRetry(
-        send(repo, HttpClientRequest.get("https://api.github.com/user"), (response) => response.json),
-      );
-      const user = yield* Effect.mapError(decodeAuthenticatedUser(json), toUnavailable);
-      return user.login;
-    }),
+    authenticatedLogin,
     ...issues,
     ...pulls,
     ...stacks,
