@@ -135,6 +135,12 @@ describe("queue state", () => {
     ["why it waits", withQueue(initialBoard, waiting), [stuck], "Waiting · blocked by #1050"],
     ["its park reason", initialBoard, [stuck], "Parked · Stuck"],
     [
+      "a closed pull request below with a plain label",
+      initialBoard,
+      [{ ...stuck, commands: [], reason: ParkReason.cases.StackedOnClosed.make({ pullRequest: 1450 }) }],
+      "Parked · Pull request below closed",
+    ],
+    [
       "not admitted when no Run, queue entry, or park holds it",
       withQueue(withRun("succeeded"), { queued: [{ place: 1, ...otherEntry }] }),
       [],

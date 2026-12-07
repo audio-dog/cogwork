@@ -26,6 +26,7 @@ import {
   RiCloseCircleLine,
   RiErrorWarningLine,
   RiGitBranchLine,
+  RiGitClosePullRequestLine,
   RiLoopLeftLine,
   RiMapPinLine,
   RiMoreLine,
@@ -86,6 +87,7 @@ const reasonPresentations: Record<
   "no-workspace-recognized": { icon: RiMapPinLine, tone: "setup" },
   "worktree-blocked": { icon: RiGitBranchLine, tone: "failure" },
   cancelled: { icon: RiStopCircleLine, tone: "decision" },
+  "stacked-on-closed": { icon: RiGitClosePullRequestLine, tone: "decision" },
 };
 
 function ReasonIcon({ reason }: { reason: ParkReason }) {

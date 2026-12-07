@@ -10,6 +10,7 @@ import * as RpcServer from "effect/rpc/RpcServer";
 import * as Schedule from "effect/Schedule";
 
 import { ControlStore } from "./control-store";
+import { parkItemsStackedOnClosed } from "./coordination-stacked-on";
 import { recoverCrashedRuns } from "./crash-recovery";
 import { engineLayer, type HostAdapters } from "./daemon-engine";
 import { handlersLayer } from "./daemon-handlers";
@@ -62,6 +63,7 @@ const maintenanceTick = Effect.fn("Daemon.maintenanceHeartbeat")(function* () {
     (yield* WorkflowRun).refreshReviewPlans(),
     "review plan refresh failed",
   );
+  yield* continueAfterHeartbeatFailure(parkItemsStackedOnClosed(), "stacked-on pull request check failed");
   yield* maintainWorktrees();
 });
 

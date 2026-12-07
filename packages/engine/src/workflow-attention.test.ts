@@ -1,4 +1,5 @@
 import {
+  BranchName,
   Cause,
   HarnessName,
   keyOf,
@@ -94,9 +95,9 @@ const admission = (
   },
 });
 
-const coordinationLayer = Layer.succeed(Coordination, {
+const coordinationService = {
   fold,
-  stackedOnIn: () => Effect.die("unused"),
+  stackedOnIn: () => Effect.succeed([]),
   read: () =>
     Effect.succeed(
       fold(
@@ -118,7 +119,9 @@ const coordinationLayer = Layer.succeed(Coordination, {
   handBack: () => Effect.die("unused"),
   observe: () => Effect.die("unused"),
   startOver: () => Effect.die("unused"),
-} satisfies CoordinationService);
+  recordStackedOnClosed: () => Effect.die("unused"),
+} satisfies CoordinationService;
+const coordinationLayer = Layer.succeed(Coordination, coordinationService);
 const workflowService = {
   create: () => Effect.die("unused"),
   edit: () => Effect.die("unused"),
@@ -267,4 +270,83 @@ it.effect(
         ],
       );
     }).pipe(Effect.provide(requirements)),
+);
+
+const triage = WorkflowId.make("triage");
+const stackedOn = { pullRequest: 1450, headBranch: BranchName.make("1450"), stack: null };
+const stackedOnClosedCoordination = Layer.succeed(Coordination, {
+  ...coordinationService,
+  stackedOnIn: () => Effect.succeed([{ item: ref, stackedOn }]),
+  read: () =>
+    Effect.succeed(
+      fold(
+        {
+          claim: null,
+          attempts: [],
+          handbacks: [],
+          parks: [],
+          revision: { observed: "1", processed: { [workflow]: "1", [triage]: "1" } },
+          stackedOn,
+          stackedOnClosedAtMillis: 5,
+        },
+        "cogwork",
+        0,
+      ),
+    ),
+});
+
+it.effect(
+  "lists one stacked-on-closed park for an item whose admissions are processed, without its Run plan",
+  () =>
+    Effect.gen(function* () {
+      const observationStore = yield* TriggerObservationStore;
+      const processed = admission("1", 1);
+      const otherWorkflow = Struct.evolve(admission("1", 2), {
+        subscription: (subscription) => ({ ...subscription, workflow: triage }),
+      });
+      yield* observationStore.putAll([processed, otherWorkflow]);
+      yield* observationStore.complete(processed, "acted");
+      yield* observationStore.complete(otherWorkflow, "acted");
+      yield* (yield* WorkflowActionPlanStore).create(
+        WorkflowActionPlan.make({
+          item: keyOf(ref),
+          workflow,
+          attempt,
+          operation,
+          revision: "1",
+          createdAtMillis: 1,
+          consumedHandbackAtMillis: 0,
+          digest: "plan-digest",
+          workflowRevision: 3,
+          summary: "Opened the pull request",
+          answers: {},
+          inputs: {},
+          workspace,
+          lineage: processed.lineage,
+          handOff: null,
+          steps: [],
+        }),
+      );
+
+      const result = yield* (yield* make).list;
+
+      assert.deepStrictEqual(
+        result.parks.map(({ reason, summary, plan, commands, parkedAtMillis }) => ({
+          reason,
+          summary,
+          plan,
+          commands,
+          parkedAtMillis,
+        })),
+        [
+          {
+            reason: ParkReason.cases.StackedOnClosed.make({ pullRequest: 1450 }),
+            summary: "Pull request #1450, which this item is stacked on, closed without a merge",
+            plan: null,
+            commands: [],
+            parkedAtMillis: 5,
+          },
+        ],
+      );
+    }).pipe(Effect.provide(Layer.merge(requirements, stackedOnClosedCoordination))),
 );
