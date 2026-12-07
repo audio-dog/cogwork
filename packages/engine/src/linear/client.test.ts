@@ -182,34 +182,91 @@ describe("Linear label history", () => {
   );
 });
 
+const lowBudgetHeaders = {
+  "x-ratelimit-requests-limit": "5000",
+  "x-ratelimit-requests-remaining": "100",
+  "x-ratelimit-requests-reset": "600000",
+};
+
+interface StubbedResponse {
+  readonly query: string;
+  readonly data: Schema.Json;
+  readonly headers?: Record<string, string>;
+}
+
+const stubResponses = (responses: ReadonlyArray<StubbedResponse>) => {
+  const stubbedFor = (query: string) =>
+    responses.find((response) => query.includes(response.query)) ?? { data: null, headers: {} };
+  const toResponse = ({ data, headers }: Omit<StubbedResponse, "query">) =>
+    Response.json({ data }, { headers });
+  const fetch = vi.fn<typeof globalThis.fetch>((_input, init) =>
+    Promise.resolve(toResponse(stubbedFor(graphqlRequestOf(init).query))),
+  );
+  vi.stubGlobal("fetch", fetch);
+  return fetch;
+};
+
+const triggerPollRefusal = (client: LinearClient["Service"]) =>
+  Effect.flip(
+    client.issueAssignees(ref, "ENG-1").pipe(Effect.provideService(RequestCaller, "trigger-poll")),
+  ).pipe(Effect.map((refused) => [refused.reason, refused.retryAfterMillis]));
+
+const createdIssue = {
+  id: "issue-1",
+  identifier: "ENG-9",
+  url: "https://linear.app/acme/issue/ENG-9",
+  sharedAccess: { sharedWithUsers: [] },
+  reactions: [],
+};
+
 describe("Linear request budget", () => {
   it.effect("holds a Trigger poll read below the reserve that a Linear response reports", () =>
     Effect.gen(function* () {
-      const fetch = vi.fn<typeof globalThis.fetch>(() =>
-        Promise.resolve(
-          Response.json(
-            { data: { issue: null } },
-            {
-              headers: {
-                "x-ratelimit-requests-limit": "5000",
-                "x-ratelimit-requests-remaining": "100",
-                "x-ratelimit-requests-reset": "600000",
-              },
-            },
-          ),
-        ),
-      );
-      vi.stubGlobal("fetch", fetch);
+      const fetch = stubResponses([{ query: "", data: { issue: null }, headers: lowBudgetHeaders }]);
       const client = yield* LinearClient;
 
       yield* client.issueAssignees(ref, "ENG-1");
-      const refused = yield* Effect.flip(
-        client.issueAssignees(ref, "ENG-1").pipe(Effect.provideService(RequestCaller, "trigger-poll")),
-      );
+      const refused = yield* triggerPollRefusal(client);
       yield* client.issueAssignees(ref, "ENG-1");
 
-      assert.deepStrictEqual([refused.reason, refused.retryAfterMillis], ["rate-limited", 600_000]);
+      assert.deepStrictEqual(refused, ["rate-limited", 600_000]);
       assert.strictEqual(fetch.mock.calls.length, 2);
+    }).pipe(Effect.provide(clientLayer)),
+  );
+
+  it.effect("reads the budget from the response of a typed SDK read", () =>
+    Effect.gen(function* () {
+      stubResponses([
+        {
+          query: "",
+          data: teamsPage([{ key: "ENG", name: "Engineering" }], null),
+          headers: lowBudgetHeaders,
+        },
+      ]);
+      const client = yield* LinearClient;
+
+      yield* client.listTeams(ref);
+
+      assert.deepStrictEqual(yield* triggerPollRefusal(client), ["rate-limited", 600_000]);
+    }).pipe(Effect.provide(clientLayer)),
+  );
+
+  it.effect("reads the budget from the lazy fetch that follows a typed SDK write", () =>
+    Effect.gen(function* () {
+      stubResponses([
+        { query: "TeamsByKey", data: { teams: { nodes: [{ id: "team-1", states: { nodes: [] } }] } } },
+        {
+          query: "issueCreate(",
+          data: { issueCreate: { success: true, lastSyncId: 1, issue: { id: "issue-1" } } },
+        },
+        { query: "issue(id:", data: { issue: createdIssue }, headers: lowBudgetHeaders },
+      ]);
+      const client = yield* LinearClient;
+
+      const created = yield* client.createIssue(ref, { title: "Follow-up", body: "", labels: [] });
+
+      assert.strictEqual(created.identifier, "ENG-9");
+      assert.deepStrictEqual(yield* triggerPollRefusal(client), ["rate-limited", 600_000]);
     }).pipe(Effect.provide(clientLayer)),
   );
 });

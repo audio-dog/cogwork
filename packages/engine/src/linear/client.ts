@@ -1,4 +1,4 @@
-import type { IssuePayload, LinearClient as LinearSdk } from "@linear/sdk";
+import type { IssuePayload, LinearSdk } from "@linear/sdk";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
