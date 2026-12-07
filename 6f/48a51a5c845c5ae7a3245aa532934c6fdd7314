@@ -1,0 +1,43 @@
+packages/engine/src/workflow-run-fixtures.ts
+  s_671c1e68846590::t_9e07bc90e2d4cb 24,169
+packages/engine/src/branch-lease.test.ts
+  s_9c5c3fdce4cc44::t_1ab9f7a36892bb 1-88
+packages/engine/src/daemon-engine.ts
+  s_9c5c3fdce4cc44::t_8c9fdce83210df 19,283
+packages/engine/src/run-preparation.test.ts
+  s_9c5c3fdce4cc44::t_78b00784f6c1b7 28,159,257
+packages/engine/src/workflow-run-worktree-setup.test.ts
+  s_8c845558195e95::t_b201b87fda4064 1-8,12,15,17,163-198
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6f48a51a5c845c5ae7a3245aa532934c6fdd7314",
+  "prompts": {},
+  "sessions": {
+    "s_671c1e68846590": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "3da36cf9-def4-4529-b618-a1444ff1bfc4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8c845558195e95": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc37f120-3eb0-41a4-89ba-e4425c41ec47",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_9c5c3fdce4cc44": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d46550b-df37-4851-9f1e-107d8e4c72c7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
