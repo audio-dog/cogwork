@@ -228,7 +228,7 @@ describe("TriggerObservation", () => {
         yield* Ref.set(rateLimited, false);
         yield* TestClock.adjust(11_999);
         yield* observation.refresh;
-        assert.deepStrictEqual(yield* Ref.get(assigneeReads), [linkedIssueId, linkedIssueId]);
+        assert.deepStrictEqual(yield* Ref.get(assigneeReads), [linkedIssueId]);
         yield* TestClock.adjust(1);
         yield* observation.refresh;
         yield* Effect.yieldNow;
