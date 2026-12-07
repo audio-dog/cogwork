@@ -209,6 +209,12 @@ const collaboratorPermissionCapacity = 500;
 const collaboratorPermissionTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
   Exit.isSuccess(exit) ? Duration.minutes(5) : Duration.zero;
 
+class AuthenticatedLoginKey extends Data.Class<{
+  readonly tokenEnv: string;
+  readonly connectionId?: ConnectionId;
+  readonly token: Redacted.Redacted<string>;
+}> {}
+
 const authenticatedLoginCapacity = 100;
 
 const authenticatedLoginTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
@@ -267,10 +273,15 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     return permission;
   });
   const readAuthenticatedLogin = Effect.fn("github.readAuthenticatedLogin")(function* (
-    token: Redacted.Redacted<string>,
+    key: AuthenticatedLoginKey,
   ) {
     const json = yield* withTransientRetry(
-      execute(HttpClientRequest.get("https://api.github.com/user"), token, (response) => response.json),
+      transport.sendWithToken(
+        key,
+        key.token,
+        HttpClientRequest.get("https://api.github.com/user"),
+        (response) => response.json,
+      ),
     );
     const user = yield* Effect.mapError(decodeAuthenticatedUser(json), toUnavailable);
     return user.login;
@@ -286,10 +297,16 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
   const authenticatedLogins = yield* Cache.makeWith(readAuthenticatedLogin, {
     capacity: authenticatedLoginCapacity,
     timeToLive: authenticatedLoginTimeToLive,
+    requireServicesAt: "lookup",
   });
   const authenticatedLogin = Effect.fn("github.authenticatedLogin")(function* (repo: GitHubRepoRef) {
     const { token, forgetRefusedCliToken } = yield* withTransientRetry(transport.credentialFor(repo));
-    return yield* Cache.get(authenticatedLogins, token).pipe(Effect.tapError(forgetRefusedCliToken));
+    const key = new AuthenticatedLoginKey({
+      connectionId: repo.connectionId,
+      tokenEnv: repo.tokenEnv,
+      token,
+    });
+    return yield* Cache.get(authenticatedLogins, key).pipe(Effect.tapError(forgetRefusedCliToken));
   });
   const collaboratorPermissions = yield* Cache.makeWith(readCollaboratorPermission, {
     capacity: collaboratorPermissionCapacity,
