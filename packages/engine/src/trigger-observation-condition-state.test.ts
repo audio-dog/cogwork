@@ -56,6 +56,12 @@ import { handOffAdmission } from "./workflow-run-admission";
 const github = { id: "github", entries: trackerTriggerEntries("github") } as const;
 const noConditionStateOf = ({ key, workspace }: TriggerEvent) =>
   ConditionState.make({ key, workspace, assignees: [], conditions: [], filters: [] });
+const checksFailedKey = WorkflowCatalogKey.make("github.pull-request-checks-failed");
+const checksFailedDocument = () =>
+  Schema.decodeEffect(WorkflowDocument)({
+    ...selectedDocument,
+    triggers: [{ id: triggerId, entry: checksFailedKey, parameters: [], start: subscription.operation }],
+  });
 const githubWithPullRequests = {
   id: "github",
   entries: [...trackerTriggerEntries("github"), ...githubPullRequestEntries],
@@ -382,58 +388,79 @@ layer(NodeServices.layer)((it) => {
       });
       const parkedAt = passingIssue("#1");
       const labelledAgain = labelledIssueEvent(WorkItemId.make("#1"), 2_500);
-      const endedAfter = (state: ConditionState) =>
-        scripted
-          .emit(state)
-          .pipe(Effect.andThen(TestClock.adjust("1 second")), Effect.andThen(observation.ended(parkedAt)));
+      const endedAfter = Effect.fn("ConditionStateTest.endedAfter")(function* (state: ConditionState) {
+        yield* scripted.emit(state);
+        yield* TestClock.adjust("1 second");
+        return yield* observation.ended(parkedAt);
+      });
 
       assert.deepStrictEqual(
         [
           yield* observation.ended(parkedAt),
           yield* endedAfter(conditionStateOf(labelledAgain, notBlockedVerdict(false, "blocked by #9"))),
           yield* endedAfter(noConditionStateOf(labelledAgain)),
-          yield* endedAfter(conditionStateOf(labelledAgain)),
         ],
-        [false, false, true, false],
+        [false, false, true],
       );
     }).pipe(Effect.scoped),
   );
 
-  it.effect("reports the condition of a merged pull request ended, and never an occurrence", () =>
+  it.effect(
+    "reports a pull request condition ended once a read no longer holds it, and never an occurrence",
+    () =>
+      Effect.gen(function* () {
+        const { observation, scripted } = yield* makeWorkspaceObservation({
+          document: yield* checksFailedDocument(),
+          source: githubWithPullRequests,
+        });
+        const checksFailed: TriggerEvent = {
+          key: WorkItemRef.cases.PullRequest.make({ workspace: selectedWorkspaceId, number: 7 }),
+          workspace: selectedWorkspaceId,
+          entry: checksFailedKey,
+          revision: "checks:sha-7",
+          cause: Cause.cases.Unknown.make({}),
+          atMillis: 1_500,
+          assignees: ["owner"],
+        };
+        const comment = {
+          ...checksFailed,
+          entry: WorkflowCatalogKey.make("github.new-review-comment-from-person"),
+        };
+        const endedAfter = Effect.fn("ConditionStateTest.endedAfter")(function* (state: ConditionState) {
+          yield* scripted.emit(state);
+          yield* TestClock.adjust("1 second");
+          return [yield* observation.ended(checksFailed), yield* observation.ended(comment)];
+        });
+
+        assert.deepStrictEqual(
+          [
+            yield* endedAfter(conditionStateOf(checksFailed)),
+            yield* endedAfter(noConditionStateOf(checksFailed)),
+          ],
+          [
+            [false, false],
+            [true, false],
+          ],
+        );
+      }).pipe(Effect.scoped),
+  );
+
+  it.effect("reports a condition ended only when the read that left it out looked for it", () =>
     Effect.gen(function* () {
-      const { observation, scripted } = yield* makeWorkspaceObservation({
-        document: yield* notBlockedLabelDocument(issueHasLabelKey),
-        source: githubWithPullRequests,
-      });
-      const checksFailed: TriggerEvent = {
-        key: WorkItemRef.cases.PullRequest.make({ workspace: selectedWorkspaceId, number: 7 }),
-        workspace: selectedWorkspaceId,
-        entry: WorkflowCatalogKey.make("github.pull-request-checks-failed"),
-        revision: "checks:sha-7",
-        cause: Cause.cases.Unknown.make({}),
-        atMillis: 1_500,
-        assignees: ["owner"],
-      };
-      const comment = {
-        ...checksFailed,
-        entry: WorkflowCatalogKey.make("github.new-review-comment-from-person"),
-      };
-      const endedAfter = Effect.fn("ConditionStateTest.endedAfter")(function* (state: ConditionState) {
-        yield* scripted.emit(state);
-        yield* TestClock.adjust("1 second");
-        return [yield* observation.ended(checksFailed), yield* observation.ended(comment)];
+      const held = yield* makeConditionState(() => Effect.void);
+      const parkedAt = passingIssue("#1");
+      const otherLabel = { ...conditionSubscription, parameters: [{ id: "label", value: "bug" }] };
+      const endedAfterRead = Effect.fn("ConditionStateTest.endedAfterRead")(function* (
+        subscriptions: ReadonlyArray<TriggerSubscription>,
+      ) {
+        yield* held.recordRead(keyOf(parkedAt.key), [], subscriptions);
+        return yield* held.ended(parkedAt);
       });
 
       assert.deepStrictEqual(
-        [
-          yield* endedAfter(conditionStateOf(checksFailed)),
-          yield* endedAfter(noConditionStateOf(checksFailed)),
-        ],
-        [
-          [false, false],
-          [true, false],
-        ],
+        [yield* endedAfterRead([otherLabel]), yield* endedAfterRead([conditionSubscription])],
+        [false, true],
       );
-    }).pipe(Effect.scoped),
+    }),
   );
 });

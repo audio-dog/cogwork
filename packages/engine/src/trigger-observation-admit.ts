@@ -194,7 +194,7 @@ export const make = (
       const addressed = events.filter((event) => addressedSubscriptions(active, event).length > 0);
       const observed = yield* conditionState.exclusive(
         conditionState
-          .recordRead(item, events)
+          .recordRead(item, events, subscriptions)
           .pipe(Effect.andThen(observeAndHold(item, addressed, state.stackSelection))),
       );
       yield* publishMatches(active, observed);
