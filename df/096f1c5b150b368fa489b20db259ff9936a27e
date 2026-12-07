@@ -1,0 +1,96 @@
+apps/cli/src/status.ts
+  h_46518a29d4dd91 11,53-54,60
+packages/engine/GLOSSARY-daemon.md
+  h_46518a29d4dd91 18
+packages/engine/src/coordination-stacked-on.test.ts
+  h_46518a29d4dd91 29,93-95
+packages/engine/src/daemon.ts
+  h_46518a29d4dd91 61-73
+packages/engine/src/event-publisher.test.ts
+  h_46518a29d4dd91 24
+packages/engine/src/github/client-issues.ts
+  h_46518a29d4dd91 9,197-207,220-230,307-315,393-414
+packages/engine/src/github/client-pull-requests.test.ts
+  h_46518a29d4dd91 11-12
+packages/engine/src/github/client-pulls.ts
+  h_46518a29d4dd91 134-136,169-182,226-241,446-448
+packages/engine/src/github/client-request-budget.test.ts
+  h_46518a29d4dd91 8,51,67-92
+packages/engine/src/github/client-transport.ts
+  h_46518a29d4dd91 52,79,98,247-248,263-266
+packages/engine/src/github/client.ts
+  h_46518a29d4dd91 1,197,219,249,262,269,274,278-281
+packages/engine/src/github/host.test.ts
+  h_46518a29d4dd91 15
+packages/engine/src/github/performance-issue-filer.test.ts
+  h_46518a29d4dd91 16
+packages/engine/src/github/provider.test.ts
+  h_46518a29d4dd91 21
+packages/engine/src/github/pull-request-trigger-source.ts
+  h_46518a29d4dd91 36,431-440,442-444
+packages/engine/src/linear/client-issue-reads.ts
+  h_46518a29d4dd91 110-115,241-257,272-288
+packages/engine/src/linear/client-transport.ts
+  h_46518a29d4dd91 61
+packages/engine/src/linear/client.test.ts
+  h_46518a29d4dd91 12-13
+packages/engine/src/linear/client.ts
+  h_46518a29d4dd91 140-151,156-171
+packages/engine/src/linear/host.test.ts
+  h_46518a29d4dd91 25-26,153-156,429-432,446-449,491-494
+packages/engine/src/linear/host.ts
+  h_46518a29d4dd91 24
+packages/engine/src/park-notice.ts
+  h_46518a29d4dd91 12
+packages/engine/src/performance-issue-filer.ts
+  h_46518a29d4dd91 40-47,50-52,254-256
+packages/engine/src/provider-polling-stream.ts
+  h_46518a29d4dd91 220-223
+packages/engine/src/provider-trigger-source.ts
+  h_46518a29d4dd91 13
+packages/engine/src/publish-pull-request-tool-fixtures.ts
+  h_46518a29d4dd91 64,118
+packages/engine/src/publish-pull-request-tool.test.ts
+  h_46518a29d4dd91 11,36-43,168-173
+packages/engine/src/pull-request-publication-verify.test.ts
+  h_46518a29d4dd91 20
+packages/engine/src/run-preparation.test.ts
+  h_46518a29d4dd91 40,298-302,318-322
+packages/engine/src/source-control.ts
+  h_46518a29d4dd91 204
+packages/engine/src/start-over-fixtures.ts
+  h_46518a29d4dd91 29
+packages/engine/src/tracker-trigger-source.ts
+  h_46518a29d4dd91 48,444-453
+packages/engine/src/trigger-observation-admit.ts
+  h_46518a29d4dd91 16,232-248
+packages/engine/src/trigger-observation-assignees.test.ts
+  h_46518a29d4dd91 29,253-255
+packages/engine/src/trigger-observation-sweep.ts
+  h_46518a29d4dd91 141-143
+packages/engine/src/workflow-action-plan.ts
+  h_46518a29d4dd91 35,431-432,435-436
+packages/engine/src/workflow-actions-issue.test.ts
+  h_46518a29d4dd91 28
+packages/engine/src/workflow-actions-slack.test.ts
+  h_46518a29d4dd91 19
+packages/engine/src/workflow-actions-source-control.test.ts
+  h_46518a29d4dd91 21
+packages/engine/src/workflow-run-approval.test.ts
+  h_46518a29d4dd91 20,394-398
+packages/engine/src/workflow-run-engine-tools.ts
+  h_46518a29d4dd91 15
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  h_46518a29d4dd91 34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "df096f1c5b150b368fa489b20db259ff9936a27e",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
