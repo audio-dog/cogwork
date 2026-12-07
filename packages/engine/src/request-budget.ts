@@ -16,6 +16,7 @@ export class RequestCaller extends Context.Service<RequestCaller, CallerClass>()
 const reserveShare = 0.1;
 const minuteMillis = 60_000;
 const lastHourMinutes = 60;
+const providerWindowMillis = 60 * minuteMillis;
 
 const drawsOnReserve: Readonly<Record<CallerClass, boolean>> = {
   "run-critical": true,
@@ -37,6 +38,9 @@ interface CredentialBudget {
 const emptyBudget: CredentialBudget = { limits: new Map(), heldUntilMillis: 0, sentByMinute: new Map() };
 
 const minuteOf = (millis: number) => Math.floor(millis / minuteMillis);
+
+const withinProviderWindow = (untilMillis: number, nowMillis: number) =>
+  Math.min(untilMillis, nowMillis + providerWindowMillis);
 
 const isWithinLastHour = (minute: number, nowMillis: number) =>
   minute > minuteOf(nowMillis) - lastHourMinutes;
@@ -123,17 +127,26 @@ export const make = Effect.gen(function* () {
     return yield* budgetStopped(credential, caller, until, nowMillis);
   });
 
-  const observe = (credential: string, limit: RequestBudgetLimit) =>
-    update(credential, (budget) => ({
+  const observe = Effect.fn("RequestBudget.observe")(function* (
+    credential: string,
+    limit: RequestBudgetLimit,
+  ) {
+    if (limit.remaining > limit.limit) return;
+    const nowMillis = yield* Clock.currentTimeMillis;
+    const resetAtMillis = withinProviderWindow(limit.resetAtMillis, nowMillis);
+    yield* update(credential, (budget) => ({
       ...budget,
-      limits: new Map(budget.limits).set(limit.resource, limit),
+      limits: new Map(budget.limits).set(limit.resource, { ...limit, resetAtMillis }),
     }));
+  });
 
-  const hold = (credential: string, untilMillis: number) =>
-    update(credential, (budget) => ({
+  const hold = Effect.fn("RequestBudget.hold")(function* (credential: string, untilMillis: number) {
+    const nowMillis = yield* Clock.currentTimeMillis;
+    yield* update(credential, (budget) => ({
       ...budget,
-      heldUntilMillis: Math.max(budget.heldUntilMillis, untilMillis),
+      heldUntilMillis: Math.max(budget.heldUntilMillis, withinProviderWindow(untilMillis, nowMillis)),
     }));
+  });
 
   return {
     admit,
