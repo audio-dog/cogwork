@@ -1,0 +1,23 @@
+packages/claude-code/scripts/sync-models.ts
+  s_a9a8c1d3395b4d::t_95e5cb64a032dd 23-28,31,36,39
+packages/claude-code/src/model.test.ts
+  s_a9a8c1d3395b4d::t_a90bc96182e817 56-71
+packages/claude-code/src/models.generated.ts
+  s_a9a8c1d3395b4d::t_a40e4ba629f000 38-43,46,51,54,70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "949ccb7387af783988823ea92809f42bc0d42b32",
+  "prompts": {},
+  "sessions": {
+    "s_a9a8c1d3395b4d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "117f4cd7-2138-467a-befb-5c7cb041ab63",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
