@@ -1,10 +1,4 @@
-import {
-  keyOf,
-  WorkflowCatalogKey,
-  WorkflowDocument,
-  type WorkItemId,
-  WorkItemRef,
-} from "@cogwork/contracts";
+import { keyOf, WorkflowCatalogKey, WorkflowDocument, WorkItemId, WorkItemRef } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
@@ -66,7 +60,7 @@ const observePulls = Effect.fn("PullRequestScopeTest.observePulls")(function* (o
       },
     ],
   });
-  const { observation } = yield* makeWorkspaceObservation({
+  const { observation, assigneeReads } = yield* makeWorkspaceObservation({
     document,
     sources: [
       githubPullRequestTriggerSourceOf(
@@ -82,6 +76,7 @@ const observePulls = Effect.fn("PullRequestScopeTest.observePulls")(function* (o
   return {
     observation,
     detailReads,
+    assigneeReads,
     eligiblePulls: Effect.map(observation.eligible, (admissions) =>
       admissions.map(({ event }) => keyOf(event.key)),
     ),
@@ -140,11 +135,11 @@ describe("pull request detail reads", () => {
     }).pipe(Effect.scoped),
   );
 
-  it.effect("reads a pull request whose assignees cannot be read, and admission still declines it", () =>
+  it.effect("reads pull requests whose assignees cannot be read, and admission still declines them", () =>
     Effect.gen(function* () {
-      const { observation, detailReads, eligiblePulls } = yield* observePulls({
+      const { observation, detailReads, assigneeReads, eligiblePulls } = yield* observePulls({
         workspace: gatedWorkspace,
-        pulls: [7],
+        pulls: [7, 8, 9],
         assignees: () =>
           Effect.fail(
             new IssueTrackerError({ reason: "unavailable", retryable: false, message: "tracker down" }),
@@ -154,7 +149,8 @@ describe("pull request detail reads", () => {
         Effect.map(observation.health, (health) => health.some(({ status }) => status === "failed")),
       );
 
-      assert.deepStrictEqual(yield* Ref.get(detailReads), [7]);
+      assert.deepStrictEqual(yield* Ref.get(detailReads), [7, 8, 9]);
+      assert.deepStrictEqual(yield* Ref.get(assigneeReads), [WorkItemId.make("#7"), WorkItemId.make("#7")]);
       assert.deepStrictEqual(yield* eligiblePulls, []);
       assert.deepStrictEqual(yield* observation.health, [
         { source: "github", status: "failed", message: "tracker down" },

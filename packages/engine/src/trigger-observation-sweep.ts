@@ -1,14 +1,17 @@
-import { keyOf, type WorkflowDocument, WorkItemRef } from "@cogwork/contracts";
+import { keyOf, type WorkflowDocument, WorkItemRef, type WorkspaceId } from "@cogwork/contracts";
+import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Predicate from "effect/Predicate";
+import * as Ref from "effect/Ref";
 
 import { sweepKey } from "./clock-source";
 import { Coordination, type CoordinationView } from "./coordination";
 import { IssueTracker, type TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
-import { providerSubject } from "./provider-trigger-source";
+import { providerPollInterval, providerSubject } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { AssigneeGate, layer as assigneeGateLayer } from "./trigger-observation-assignees";
@@ -93,6 +96,7 @@ export const make = Effect.gen(function* () {
   const tracker = yield* IssueTracker;
   const registry = yield* WorkspaceRegistry;
   const passesAssigneeGate = yield* AssigneeGate;
+  const assigneeGateUnansweredUntil = yield* Ref.make<ReadonlyMap<WorkspaceId | null, number>>(new Map());
 
   const lastSweepTimes = Effect.fn("TriggerObservation.lastSweepTimes")(function* (
     subscription: TriggerSubscription,
@@ -214,10 +218,25 @@ export const make = Effect.gen(function* () {
     if (reader === undefined) return yield* sweepFailure("Sweep source is invalid");
     return yield* reader.read();
   });
+  const admitsAssignees = Effect.fn("TriggerObservation.admitsAssignees")(function* (
+    report: Parameters<TriggerReadPort["admitsAssignees"]>[0],
+  ) {
+    const now = yield* Clock.currentTimeMillis;
+    const unansweredUntil = (yield* Ref.get(assigneeGateUnansweredUntil)).get(report.workspace) ?? 0;
+    if (now < unansweredUntil) return true;
+    return yield* passesAssigneeGate(report).pipe(
+      Effect.tapError(() =>
+        Ref.update(assigneeGateUnansweredUntil, (until) =>
+          new Map(until).set(report.workspace, now + Duration.toMillis(providerPollInterval)),
+        ),
+      ),
+      Effect.orElseSucceed(() => true),
+    );
+  });
   const sweepReadPort: TriggerReadPort = {
     sweep: (subscription, tickInstant) =>
       sweep(subscription, tickInstant).pipe(Effect.mapError(sweepFailure)),
-    admitsAssignees: (report) => passesAssigneeGate(report).pipe(Effect.orElseSucceed(() => true)),
+    admitsAssignees,
   };
   return sweepReadPort;
 });
