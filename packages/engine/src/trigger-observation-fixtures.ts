@@ -39,7 +39,6 @@ import { readOnlyRegistry, WorkspaceRegistry, type WorkspaceRegistryService } fr
 import { scriptedSource } from "./scripted-source";
 import { make } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
-import { layer as assigneeGateLayer } from "./trigger-observation-assignees";
 import {
   memoryTriggerObservationStoreLayer,
   TriggerObservationStore,
@@ -57,7 +56,7 @@ import {
 } from "./trigger-source";
 import { Workflows, type WorkflowsService } from "./workflow";
 
-export const observationServicesLayer = Layer.mergeAll(assigneeGateLayer, sweepReadPortLayer);
+export const observationServicesLayer = sweepReadPortLayer;
 
 export const workflowId = WorkflowId.make("daily-summary");
 export const otherWorkflowId = WorkflowId.make("other-workflow");
@@ -379,6 +378,7 @@ export const coordinationService = (
       ),
     ),
   startOver: () => Ref.set(sourceRevision, null),
+  recordStackedOnClosed: () => Effect.die("unused"),
 });
 
 const failOnFirstStart = (failure: SourceFailure) => (count: number) =>

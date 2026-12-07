@@ -6,7 +6,7 @@ import {
   type ConnectionPerson,
   ConnectionSource,
 } from "@cogwork/contracts";
-import { Linear } from "@cogwork/engine";
+import { Linear, Providers } from "@cogwork/engine";
 import * as Command from "effect/cli/Command";
 import * as Flag from "effect/cli/Flag";
 import * as Console from "effect/Console";
@@ -146,7 +146,9 @@ const magicPatternsCommand = Command.make("magic-patterns", { socket: socketFlag
 );
 
 const providerFlag = Flag.String("provider").pipe(
-  Flag.withDescription("Provider id to store a key for (anthropic, openai, google, openrouter)"),
+  Flag.withDescription(
+    `Provider id to store a key for (${Providers.supportedProviders.map(({ id }) => id).join(", ")})`,
+  ),
 );
 
 const runKeyLogin = (options: { readonly provider: string; readonly credentials: string }) =>

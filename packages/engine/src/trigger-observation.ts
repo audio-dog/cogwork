@@ -18,7 +18,6 @@ import type { CoordinationError } from "./coordination";
 import { DaemonEventBus } from "./daemon-event-bus";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import * as TriggerAdmit from "./trigger-observation-admit";
-import { layer as assigneeGateLayer } from "./trigger-observation-assignees";
 import * as ConditionState from "./trigger-observation-condition-state";
 import * as TriggerEligibility from "./trigger-observation-eligibility";
 import * as TriggerSourceFibers from "./trigger-observation-source-fibers";
@@ -136,6 +135,4 @@ export const TriggerObservation = Context.Reference<TriggerObservationService>(
   { defaultValue: () => unavailableObservation },
 );
 
-export const layer = Layer.effect(TriggerObservation, make).pipe(
-  Layer.provide(Layer.mergeAll(assigneeGateLayer, sweepReadPortLayer)),
-);
+export const layer = Layer.effect(TriggerObservation, make).pipe(Layer.provide(sweepReadPortLayer));

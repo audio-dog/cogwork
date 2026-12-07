@@ -35,7 +35,7 @@ When a pull request below merges, GitHub changes the base of the pull request ab
 
 Integrate `<base>` when [step 1](INSTRUCTIONS.md#1-read-the-state) found one of these cases:
 
-- The branch is behind a merged pull request. Find it: take the oldest commit of `git rev-list --reverse origin/<base>..HEAD`, and run `gh api repos/<owner>/<repo>/commits/<sha>/pulls --jq '.[] | select(.merged_at) | .number'`. A number in the result is a pull request that merged with that commit, so the branch is behind it. Merge the base also when the round has nothing else to commit: the merge removes the lines of that pull request from the diff of this one.
+- The branch is behind a merged pull request. The _Stacked on_ section of Work Context names the pull request that the work item was stacked on: its number, its head branch, and its state. When that pull request merged, the section also gives its merge commit. When `git merge-base --is-ancestor <merge commit> HEAD` fails, the branch is behind it. The trigger _Pull request is behind a merged pull request_ starts a round for this case. Merge the base also when the round has nothing else to commit: the merge removes the lines of that pull request from the diff of this one. Then run the gate ([step 4](INSTRUCTIONS.md#4-local-gate-hard)), commit, and call the `publish-pull-request` tool ([step 5](INSTRUCTIONS.md#5-commit-publish-and-summarize)), which pushes the merge.
 - The base diverged (Mergeability `dirty`).
 - The branch is behind its base on a round with a failing check or a commit.
 

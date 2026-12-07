@@ -6,17 +6,20 @@ import * as Stream from "effect/Stream";
 
 import { claudeCodeRunner } from "./harness";
 import {
-  byokAuthentication,
   byokHarnessLayer,
   CredentialVersion,
+  missingProviderKeyHarnessLayer,
+  rotatingByokHarnessLayer,
+} from "./harness-credential-fixtures";
+import {
+  byokAuthentication,
   captureFrom,
   containsString,
   fakeClaudeExecutable,
   makeLiveHarness,
   makeRequest,
-  missingByokHarnessLayer,
   name,
-  rotatingByokHarnessLayer,
+  rampRouterAuthentication,
 } from "./harness-fixtures";
 
 describe("Claude Code BYOK Harness", { timeout: 30_000 }, () => {
@@ -103,35 +106,40 @@ describe("Claude Code BYOK Harness", { timeout: 30_000 }, () => {
     );
   });
 
-  it.layer(missingByokHarnessLayer)((it) => {
-    it.effect("reports a missing selected BYOK credential as actionable setup failure", () =>
-      Effect.gen(function* () {
-        const runner = claudeCodeRunner({
-          name,
-          authentication: byokAuthentication,
-          claudeExecutable: fakeClaudeExecutable(),
-        });
-        const readiness = yield* runner.readiness();
-        const error = yield* Harness.make([runner]).preflight(name, "full", "sonnet").pipe(Effect.flip);
+  it.layer(missingProviderKeyHarnessLayer)((it) => {
+    it.effect.each([
+      { authentication: byokAuthentication, signIn: "cogwork login key --provider anthropic" },
+      { authentication: rampRouterAuthentication, signIn: "cogwork login key --provider ramp-router" },
+    ])(
+      "reports a missing $authentication.mode key with $signIn, never host login",
+      ({ authentication, signIn }) =>
+        Effect.gen(function* () {
+          const runner = claudeCodeRunner({
+            name,
+            authentication,
+            claudeExecutable: fakeClaudeExecutable(),
+          });
+          const readiness = yield* runner.readiness();
+          const error = yield* Harness.make([runner]).preflight(name, "full", "sonnet").pipe(Effect.flip);
 
-        assert.strictEqual(readiness.operational.status, "unavailable");
-        assert.isFalse(readiness.operational.retryable);
-        assert.strictEqual(readiness.authentication.mode, "byok");
-        assert.strictEqual(readiness.authentication.status, "unavailable");
-        assert.include(readiness.authentication.diagnostic, "cogwork login key --provider anthropic");
-        assert.strictEqual(error.reason, "credential");
-        assert.isFalse(error.retryable);
-        assert.include(error.message, "cogwork login key --provider anthropic");
-        const launchError = yield* runner
-          .preflight(
-            Harness.HarnessPreflightInput.Launch({
-              request: makeRequest(process.cwd()),
-            }),
-          )
-          .pipe(Effect.flip);
-        assert.strictEqual(launchError.reason, "credential");
-        assert.include(launchError.message, "cogwork login key --provider anthropic");
-      }),
+          assert.strictEqual(readiness.operational.status, "unavailable");
+          assert.isFalse(readiness.operational.retryable);
+          assert.strictEqual(readiness.authentication.mode, "byok");
+          assert.strictEqual(readiness.authentication.status, "unavailable");
+          assert.include(readiness.authentication.diagnostic, signIn);
+          assert.strictEqual(error.reason, "credential");
+          assert.isFalse(error.retryable);
+          assert.include(error.message, signIn);
+          const launchError = yield* runner
+            .preflight(
+              Harness.HarnessPreflightInput.Launch({
+                request: makeRequest(process.cwd()),
+              }),
+            )
+            .pipe(Effect.flip);
+          assert.strictEqual(launchError.reason, "credential");
+          assert.include(launchError.message, signIn);
+        }),
     );
   });
 });

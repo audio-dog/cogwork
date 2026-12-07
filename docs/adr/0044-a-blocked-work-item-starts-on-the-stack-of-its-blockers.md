@@ -6,6 +6,9 @@
   [0003](../../packages/engine/docs/adr/0003-base-divergence-resolved-in-follow-up-by-merging-the-base.md),
   engine ADR [0019](../../packages/engine/docs/adr/0019-full-runs-act-on-github-with-the-connection-token.md)
 - **Builds on:** ADR [0043](./0043-trigger-observation-holds-condition-state-and-writes-only-decisions.md)
+- **Amended by:** ADR [0045](./0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md).
+  The agent places its pull request in a stack with Engine tools, GitHub is the authority for its
+  position, and the record holds what the Tools did.
 
 ## Context
 

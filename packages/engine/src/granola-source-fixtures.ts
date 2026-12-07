@@ -116,6 +116,7 @@ export const coordinationService = (
   handBack: () => Effect.die("unused"),
   observe: () => Effect.die("unused"),
   startOver: () => Effect.die("unused"),
+  recordStackedOnClosed: () => Effect.die("unused"),
 });
 
 export const credential = (source: Credential["source"]): Credential => ({

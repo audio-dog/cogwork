@@ -109,6 +109,7 @@ describe("ClockSource", () => {
               lastTouchedAtMillis: start - (120 - index) * day,
             })),
           ),
+        passesAssigneeGate: () => Effect.die("the clock source does not ask the assignee rule"),
       };
       yield* TestClock.setTime(start);
       const events = yield* clockSource

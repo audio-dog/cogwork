@@ -55,6 +55,7 @@ describe("TriggerObservation", () => {
         handBack: unused,
         observe: unused,
         startOver: unused,
+        recordStackedOnClosed: unused,
       };
       const observation = yield* Effect.provide(make, observationServicesLayer).pipe(
         Effect.provideService(Workflows, workflowService(yield* Ref.make(record(true)))),

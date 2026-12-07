@@ -12,8 +12,9 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
 
+import { defaultSocketPath } from "../../apps/cli/src/paths";
 import { gitLayer } from "../../apps/cli/src/platform";
-import { SetupSandbox } from "../../apps/cli/src/platform-setup-sandbox";
+import { seatbeltSetupSandboxLayer } from "../../apps/cli/src/platform-setup-sandbox";
 import { worktreeFsLayer } from "../../apps/cli/src/platform-worktree-fs";
 import type { RegisteredWorkspace } from "../../packages/engine/src/projector";
 import {
@@ -49,15 +50,12 @@ const platformLayer = Layer.mergeAll(
   ).pipe(Layer.provide(NodeChildProcessSpawner.layer), Layer.provide(nodeDependencies)),
   nodeDependencies,
 );
-const unconfinedSetupSandboxLayer = Layer.succeed(SetupSandbox, {
-  confine: (_operation, worktree, [command, ...args]) =>
-    Effect.succeed(ChildProcess.make(command, args, { cwd: worktree })),
-});
-const measuredWorktreeFsLayer = worktreeFsLayer.pipe(Layer.provide(unconfinedSetupSandboxLayer));
+const setupSandboxLayer = Layer.unwrap(Effect.map(defaultSocketPath, seatbeltSetupSandboxLayer));
 const countedGitLayer = countingLayer.pipe(Layer.provide(gitLayer));
 const measurementLayer = managerLayer.pipe(
   Layer.provideMerge(countedGitLayer),
-  Layer.provide(measuredWorktreeFsLayer),
+  Layer.provide(worktreeFsLayer),
+  Layer.provide(setupSandboxLayer),
   Layer.provideMerge(platformLayer),
 );
 

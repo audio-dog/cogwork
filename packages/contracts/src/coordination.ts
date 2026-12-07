@@ -215,6 +215,7 @@ export const ParkReason = Schema.TaggedUnion({
   },
   HandedToYou: {},
   Cancelled: { note: Schema.optional(TrimmedNonEmptyString) },
+  StackedOnClosed: { pullRequest: Schema.Int.check(Schema.isGreaterThan(0)) },
 });
 export type ParkReason = typeof ParkReason.Type;
 

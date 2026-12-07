@@ -32,7 +32,8 @@ export type ParkReason =
       readonly path: string | null;
       readonly unmergedPaths: readonly string[];
     }
-  | { readonly tag: "cancelled" };
+  | { readonly tag: "cancelled" }
+  | { readonly tag: "stacked-on-closed"; readonly pullRequest: number };
 
 export type ParkTag = ParkReason["tag"];
 
@@ -201,6 +202,11 @@ const reasonSpecs: ReasonSpecs = {
     urgency: 2,
     detail: () => null,
   },
+  "stacked-on-closed": {
+    label: "Pull request below closed",
+    urgency: 1,
+    detail: (reason) => `Pull request #${reason.pullRequest} closed without a merge`,
+  },
 };
 
 const parkTags = {
@@ -216,6 +222,7 @@ const parkTags = {
   AwaitingApproval: "awaiting-approval",
   HandedToYou: "handed-to-you",
   Cancelled: "cancelled",
+  StackedOnClosed: "stacked-on-closed",
 } satisfies Record<WorkflowPark["reason"]["_tag"], ParkTag>;
 
 export const parkReasonLabel = (reason: WorkflowPark["reason"]) => reasonSpecs[parkTags[reason._tag]].label;

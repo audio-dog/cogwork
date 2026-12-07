@@ -3,6 +3,9 @@
 - **Status:** accepted
 - **Date:** 2026-12-02
 - **Amends:** ADR [0034](./0034-trigger-observation-is-level-triggered.md)
+- **Amended by:** ADR [0046](./0046-each-provider-credential-has-one-request-budget.md). Each
+  provider credential has one request budget, and a request-count test holds the rule that the
+  budget of a poll grows with changes.
 
 ## Context
 

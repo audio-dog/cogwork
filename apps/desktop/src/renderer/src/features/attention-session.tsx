@@ -279,6 +279,7 @@ const reasonOf = (
     AwaitingApproval: ({ digest, revision }) =>
       ({ tag: "awaiting-approval", digest, builtOn: revision }) as const,
     Cancelled: () => ({ tag: "cancelled" }) as const,
+    StackedOnClosed: ({ pullRequest }) => ({ tag: "stacked-on-closed", pullRequest }) as const,
     HandedToYou: () =>
       ({
         tag: "handed-to-you",

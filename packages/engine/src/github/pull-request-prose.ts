@@ -1,7 +1,10 @@
+import type { BranchName } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 
 import { type CheckRun, isFailing } from "../ci";
 import { providerWorkContext } from "../issue-tracker";
+import type { PullRequestState } from "../source-control";
 import {
   type AuthorTrust,
   type GitHubClientService,
@@ -112,15 +115,34 @@ const mergeabilityOf = (mergeableState: string | null) =>
 const changedFilesSection = (files: ReadonlyArray<RawPullFile> | null) =>
   files === null ? "unavailable" : listOrNone(files.map(fileLine));
 
+export interface StackedOnPull {
+  readonly pullRequest: number;
+  readonly headBranch: BranchName;
+  readonly below: PullRequestState;
+}
+
+const stateOf = (below: PullRequestState) =>
+  below.state === "merged" ? `merged, merge commit ${below.mergeCommit}` : below.state;
+
+const stackedOnSection = Option.match({
+  onNone: () => [],
+  onSome: ({ pullRequest, headBranch, below }: StackedOnPull) => [
+    "## Stacked on",
+    `- Pull request #${pullRequest}, head branch ${headBranch}: ${stateOf(below)}`,
+    "",
+  ],
+});
+
 interface PullRequestFacts {
   readonly detail: RawPullDetail;
+  readonly stackedOn: Option.Option<StackedOnPull>;
   readonly checks: ReadonlyArray<CheckRun>;
   readonly logs: JobLogExcerpts;
   readonly reviewDecision: ReviewDecision;
   readonly files: ReadonlyArray<RawPullFile> | null;
 }
 
-const pullRequestBody = ({ detail, checks, logs, reviewDecision, files }: PullRequestFacts) =>
+const pullRequestBody = ({ detail, stackedOn, checks, logs, reviewDecision, files }: PullRequestFacts) =>
   [
     `# ${singleLine(detail.title)}`,
     "",
@@ -133,6 +155,7 @@ const pullRequestBody = ({ detail, checks, logs, reviewDecision, files }: PullRe
     `- Head: ${detail.headRef}@${detail.headSha}`,
     `- Base: ${detail.baseRef ?? "unknown"}@${detail.baseSha ?? "unknown"}`,
     "",
+    ...stackedOnSection(stackedOn),
     "## Mergeability",
     mergeabilityOf(detail.mergeableState),
     "",
@@ -180,6 +203,7 @@ export const readPullRequestProse = Effect.fn("GitHubPullRequestProse.read")(fun
   client: GitHubClientService,
   target: GitHubTargetConfig,
   detail: RawPullDetail,
+  stackedOn: Option.Option<StackedOnPull>,
   trust: AuthorTrust,
 ) {
   const [checks, issueComments, reviewComments, reviews] = yield* Effect.all(
@@ -200,7 +224,7 @@ export const readPullRequestProse = Effect.fn("GitHubPullRequestProse.read")(fun
     { concurrency: 1 },
   );
   return proseOf(
-    { detail, checks, logs, reviewDecision, files },
+    { detail, stackedOn, checks, logs, reviewDecision, files },
     feedbackOf(issueComments, reviewComments, reviews),
   );
 });

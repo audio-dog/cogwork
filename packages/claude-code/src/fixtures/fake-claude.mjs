@@ -85,6 +85,8 @@ const capture = {
   apiKeyPresent: apiKey !== null,
   apiKeyVersion: apiKey?.match(/-(one|two)$/)?.[1] ?? null,
   authToken: process.env.ANTHROPIC_AUTH_TOKEN ?? null,
+  anthropicBaseUrl: process.env.ANTHROPIC_BASE_URL ?? null,
+  anthropicCustomHeaders: process.env.ANTHROPIC_CUSTOM_HEADERS ?? null,
   githubToken: process.env.GITHUB_TOKEN ?? null,
   ghToken: process.env.GH_TOKEN ?? null,
   claudeConfigDir: process.env.CLAUDE_CONFIG_DIR ?? null,
@@ -136,6 +138,7 @@ const runErrorMessage = [
   ["--mcp-api-key-run-error", "MCP server invalid API key"],
   ["--api-key-run-error", `Claude API key rejected: ${apiKey}`],
   ["--unqualified-api-key-run-error", "authentication_error: invalid x-api-key"],
+  ["--ramp-router-key-run-error", "Failed to authenticate. API Error: 401 Invalid API key."],
 ].find(([flag]) => process.argv.includes(flag))?.[1];
 
 if (runErrorMessage) {
