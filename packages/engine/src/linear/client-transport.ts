@@ -1,4 +1,4 @@
-import { LinearClient as LinearSdk, parseLinearError } from "@linear/sdk";
+import { LinearClient, type LinearRawResponse, LinearSdk, parseLinearError } from "@linear/sdk";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -46,7 +46,7 @@ export const verifyCredential = Effect.fn("linear.verifyCredential")(function* (
   const nowMillis = yield* Clock.currentTimeMillis;
   yield* withTransientAttemptDeadline(
     Effect.tryPromise({
-      try: (signal) => new LinearSdk(sdkOptions(credential, signal)).viewer,
+      try: (signal) => new LinearClient(sdkOptions(credential, signal)).viewer,
       catch: (cause) => fromSdkFailure(cause, nowMillis),
     }),
   ).pipe(Effect.mapError((failure) => failure.error));
@@ -68,6 +68,28 @@ const requestLimitOf = (headers: Headers | undefined) =>
     resetAtMillis: Option.fromNullishOr(headerNumber(headers, "x-ratelimit-requests-reset")),
   }).pipe(Option.map((limit) => ({ resource: requestsResource, ...limit })));
 
+const recordedData = <Data>(responses: Array<Headers | undefined>, response: LinearRawResponse<Data>) => {
+  responses.push(response.headers);
+  return response.data === undefined
+    ? Promise.reject(new Error("Linear response missing data"))
+    : Promise.resolve(response.data);
+};
+
+const observingSdk = (credential: Credential, signal: AbortSignal, responses: Array<Headers | undefined>) => {
+  const { client } = new LinearClient(sdkOptions(credential, signal));
+  const graphql = <Data, Variables extends Record<string, unknown>>(
+    document: string,
+    variables?: Variables,
+  ) =>
+    client
+      .rawRequest<Data, Variables>(document, variables)
+      .catch((cause) => Promise.reject(parseLinearError(cause)))
+      .then((response) => recordedData(responses, response));
+  return Object.assign(new LinearSdk(graphql), { graphql });
+};
+
+type LinearApi = ReturnType<typeof observingSdk>;
+
 export const make = Effect.fn("linear.client.makeTransport")(function* (credentials: CredentialStoreService) {
   const budget = yield* RequestBudget;
 
@@ -87,6 +109,9 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
       onSome: (limit) => budget.observe(budgetKeyOf(ref), limit),
     });
 
+  const observeResponses = (ref: LinearAccountRef, responses: ReadonlyArray<Headers | undefined>) =>
+    Effect.forEach(responses, (headers) => observeLimit(ref, headers), { concurrency: 1, discard: true });
+
   // Client credentials have no refresh token, so local invalidation mints a replacement. Reconcile
   // also revokes the connection so operators can see and repair the rejected credential.
   const noteFailure = (ref: LinearAccountRef, nowMillis: number, error: IssueTrackerError) => {
@@ -101,20 +126,30 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
       (error) => new IssueTrackerError({ reason: "auth", message: error.message }),
     );
 
+  const attempt = <A>(
+    ref: LinearAccountRef,
+    credential: Credential,
+    run: (sdk: LinearApi) => PromiseLike<A>,
+  ) =>
+    Effect.gen(function* () {
+      const attemptStartedAt = yield* Clock.currentTimeMillis;
+      const responses: Array<Headers | undefined> = [];
+      return yield* withTransientAttemptDeadline(
+        Effect.tryPromise({
+          try: (signal) => run(observingSdk(credential, signal, responses)),
+          catch: (cause) => fromSdkFailure(cause, attemptStartedAt),
+        }),
+      ).pipe(Effect.ensuring(observeResponses(ref, responses)));
+    });
+
   const callWithCredential = Effect.fn("linear.callWithCredential")(function* <A>(
     ref: LinearAccountRef,
     credential: Credential,
-    run: (sdk: LinearSdk) => PromiseLike<A>,
+    run: (sdk: LinearApi) => PromiseLike<A>,
   ) {
     return yield* Effect.gen(function* () {
       yield* Effect.mapError(admit(ref), nonRetryableFailure);
-      const attemptStartedAt = yield* Clock.currentTimeMillis;
-      return yield* withTransientAttemptDeadline(
-        Effect.tryPromise({
-          try: (signal) => run(new LinearSdk(sdkOptions(credential, signal))),
-          catch: (cause) => fromSdkFailure(cause, attemptStartedAt),
-        }),
-      ).pipe(
+      return yield* attempt(ref, credential, run).pipe(
         Effect.tapError((failure) =>
           Effect.flatMap(Clock.currentTimeMillis, (nowMillis) => noteFailure(ref, nowMillis, failure.error)),
         ),
@@ -127,7 +162,7 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
 
   const call = Effect.fn("linear.call")(function* <A>(
     ref: LinearAccountRef,
-    run: (sdk: LinearSdk) => PromiseLike<A>,
+    run: (sdk: LinearApi) => PromiseLike<A>,
   ) {
     const credential = yield* credentialFor(ref);
     return yield* callWithCredential(ref, credential, run);
@@ -136,16 +171,10 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
   const callOnceWithCredential = Effect.fn("linear.callOnceWithCredential")(function* <A>(
     ref: LinearAccountRef,
     credential: Credential,
-    run: (sdk: LinearSdk) => PromiseLike<A>,
+    run: (sdk: LinearApi) => PromiseLike<A>,
   ) {
     yield* admit(ref);
-    const attemptStartedAt = yield* Clock.currentTimeMillis;
-    return yield* withTransientAttemptDeadline(
-      Effect.tryPromise({
-        try: (signal) => run(new LinearSdk(sdkOptions(credential, signal))),
-        catch: (cause) => fromSdkFailure(cause, attemptStartedAt),
-      }),
-    ).pipe(
+    return yield* attempt(ref, credential, run).pipe(
       Effect.mapError((failure) => failure.error),
       Effect.tapError((error) =>
         Effect.flatMap(Clock.currentTimeMillis, (nowMillis) => noteFailure(ref, nowMillis, error)),
@@ -155,29 +184,19 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
 
   const callOnce = Effect.fn("linear.callOnce")(function* <A>(
     ref: LinearAccountRef,
-    run: (sdk: LinearSdk) => PromiseLike<A>,
+    run: (sdk: LinearApi) => PromiseLike<A>,
   ) {
     const credential = yield* credentialFor(ref);
     return yield* callOnceWithCredential(ref, credential, run);
   });
 
-  // The SDK fetches nested models lazily, so typed reads cost two extra requests per issue; observe
-  // only stays inside Linear's rate limit while these reads stay single documents.
+  // The SDK fetches nested models lazily, so typed reads cost two extra requests per issue.
   const rawData = Effect.fn("linear.rawRequest")(function* (
     ref: LinearAccountRef,
     document: string,
     variables: GraphQlVariables,
   ) {
-    const response = yield* call(ref, (sdk) =>
-      sdk.client
-        .rawRequest<Schema.Json, GraphQlVariables>(document, variables)
-        .catch((cause) => Promise.reject(parseLinearError(cause))),
-    );
-    yield* observeLimit(ref, response.headers);
-    if (response.data === undefined) {
-      return yield* unavailable("Linear response missing data");
-    }
-    return response.data;
+    return yield* call(ref, (sdk) => sdk.graphql<Schema.Json, GraphQlVariables>(document, variables));
   });
 
   return { credentialFor, callWithCredential, call, callOnce, rawData };
