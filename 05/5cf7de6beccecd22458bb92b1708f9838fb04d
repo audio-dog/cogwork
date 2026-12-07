@@ -1,0 +1,33 @@
+packages/engine/GLOSSARY-daemon.md
+  s_c1ef866da59862::t_2c0721b9c4acc4 18
+packages/engine/src/github/client-request-budget.test.ts
+  s_c1ef866da59862::t_d122494ee32716 169-175
+packages/engine/src/linear/client.test.ts
+  s_5fab8e336834dd::t_1817afe2a231e7 335-338
+packages/engine/src/request-budget.ts
+  s_5fab8e336834dd::t_6f5c29a34b27ee 19,42-43,136,147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "055cf7de6beccecd22458bb92b1708f9838fb04d",
+  "prompts": {},
+  "sessions": {
+    "s_5fab8e336834dd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "576ddaa4-6796-44fe-8e10-28492856c5f4",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c1ef866da59862": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "86f0d818-96e8-4144-b22f-31fd35917831",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
