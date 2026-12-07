@@ -11,6 +11,7 @@ import type { RegisteredWorkspace } from "./projector";
 import { providerSubject } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";
 import type { TriggerAdmission } from "./trigger-observation-admission";
+import { AssigneeGate, layer as assigneeGateLayer } from "./trigger-observation-assignees";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import {
   SourceFailure,
@@ -91,6 +92,7 @@ export const make = Effect.gen(function* () {
   const store = yield* TriggerObservationStore;
   const tracker = yield* IssueTracker;
   const registry = yield* WorkspaceRegistry;
+  const passesAssigneeGate = yield* AssigneeGate;
 
   const lastSweepTimes = Effect.fn("TriggerObservation.lastSweepTimes")(function* (
     subscription: TriggerSubscription,
@@ -215,8 +217,9 @@ export const make = Effect.gen(function* () {
   const sweepReadPort: TriggerReadPort = {
     sweep: (subscription, tickInstant) =>
       sweep(subscription, tickInstant).pipe(Effect.mapError(sweepFailure)),
+    admitsAssignees: (report) => passesAssigneeGate(report).pipe(Effect.orElseSucceed(() => true)),
   };
   return sweepReadPort;
 });
 
-export const layer = Layer.effect(SweepReadPort, make);
+export const layer = Layer.effect(SweepReadPort, make).pipe(Layer.provideMerge(assigneeGateLayer));

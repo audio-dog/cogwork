@@ -38,6 +38,7 @@ import {
   ItemRead,
   SourceFailure,
   type TriggerEvent,
+  type TriggerReadPort,
   type TriggerSource,
   type TriggerSubscription,
 } from "../trigger-source";
@@ -153,8 +154,20 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   seenConflicts: Ref.Ref<SeenConflicts>,
   trust: AuthorTrust,
   stackedOn: ReadonlyArray<StackedOnRecord>,
+  readPort: TriggerReadPort | undefined,
 ) {
   if (!(yield* trust(pull))) return [];
+  const ref = itemRef(workspace, pull);
+  const pullRequest = {
+    author: pull.authorLogin,
+    headRef: pull.headRef,
+    closingIssueNumbers: pull.closingIssueNumbers,
+  };
+  const admitted = yield* (
+    readPort?.admitsAssignees({ key: ref, workspace: workspace.config.id, pullRequest }) ??
+    Effect.succeed(true)
+  );
+  if (!admitted) return [];
   const [checks, detail, issueComments, reviewComments, reviews] = yield* Effect.all(
     [
       client.listCheckRuns(target, pull.headSha),
@@ -169,7 +182,6 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   const personFeedback = selected.some(({ entry }) => entry === reviewCommentKey)
     ? yield* Effect.filter(feedback.filter(Predicate.not(machineAuthored(target.botAllowlist))), trust)
     : [];
-  const ref = itemRef(workspace, pull);
   const subject = providerSubject(pull.title, pull.url);
   const failed = checks
     .filter(isFailing)
@@ -236,11 +248,6 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   };
   const occurrenceEvents = selected.flatMap(occurrenceEventsOf);
   if (conditions.length === 0 && occurrenceEvents.length === 0) return [];
-  const pullRequest = {
-    author: pull.authorLogin,
-    headRef: pull.headRef,
-    closingIssueNumbers: pull.closingIssueNumbers,
-  };
   const state = ConditionState.make({
     key: ref,
     workspace: workspace.config.id,
@@ -260,6 +267,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
   subscriptions: ReadonlyArray<TriggerSubscription>,
   workspace: RegisteredWorkspace,
   seenConflicts: Ref.Ref<SeenConflicts>,
+  readPort: TriggerReadPort | undefined,
 ) {
   const workspaceId = workspace.config.id;
   const selected = workspaceSubscriptions(workspaceId, subscriptions);
@@ -285,7 +293,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
       (pull) =>
         isolateProviderItemRead(
           { source: "github", workspace: workspaceId, item: pullLabel(pull) },
-          readPull(client, target, workspace, selected, pull, now, seenConflicts, trust, stackedOn),
+          readPull(client, target, workspace, selected, pull, now, seenConflicts, trust, stackedOn, readPort),
         ),
       { concurrency: 1 },
     ),
@@ -325,6 +333,7 @@ const readPullReport = Effect.fn("GitHubPullRequestTriggerSource.readPullReport"
   subscriptions: ReadonlyArray<TriggerSubscription>,
   ref: WorkItemRef,
   seenConflicts: Ref.Ref<SeenConflicts>,
+  readPort: TriggerReadPort | undefined,
 ) {
   if (!WorkItemRef.guards.PullRequest(ref)) return Option.none();
   const workspace = (yield* registry).workspaces.find(({ config }) => config.id === ref.workspace);
@@ -342,7 +351,8 @@ const readPullReport = Effect.fn("GitHubPullRequestTriggerSource.readPullReport"
   const stackedOn = yield* stackedOnRecordsFor(stackedOnIn, ref.workspace, selected);
   const observed = yield* Effect.forEach(
     pulls.filter(({ number }) => number === ref.number),
-    (pull) => readPull(client, target, workspace, selected, pull, now, seenConflicts, trust, stackedOn),
+    (pull) =>
+      readPull(client, target, workspace, selected, pull, now, seenConflicts, trust, stackedOn, readPort),
     { concurrency: 1 },
   );
   return itemReportOf(observed.flat());
@@ -406,13 +416,13 @@ export const githubPullRequestTriggerSourceOf = (
         },
       },
     ],
-    observe: (subscriptions, _readPort, reportHealth) =>
+    observe: (subscriptions, readPort, reportHealth) =>
       pollingStream.observe({
         workspaces: Effect.map(registry, ({ workspaces }) => workspaces),
         read: (workspace, cursor) =>
-          readWorkspace(client, stackedOnIn, cursor, subscriptions, workspace, seenConflicts),
+          readWorkspace(client, stackedOnIn, cursor, subscriptions, workspace, seenConflicts, readPort),
         readReport: (item) =>
-          readPullReport(client, stackedOnIn, registry, subscriptions, item, seenConflicts),
+          readPullReport(client, stackedOnIn, registry, subscriptions, item, seenConflicts, readPort),
         reportHealth,
       }),
     readItem: (event) => readItem(client, registry, event),
