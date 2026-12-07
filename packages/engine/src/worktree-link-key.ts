@@ -1,6 +1,6 @@
 import * as Predicate from "effect/Predicate";
 
-import type { StackedOnRecord } from "./source-control";
+import type { OpenPullRequest, StackedOnRecord } from "./source-control";
 import { branchBelongsToTicketSlug, ticketSlug } from "./worktree-naming";
 
 interface LinkKeyPull {
@@ -20,3 +20,13 @@ export const pullMatchesLinkKey = (id: string, pull: LinkKeyPull) =>
 
 export const recordForPull = (records: ReadonlyArray<StackedOnRecord>, pull: LinkKeyPull) =>
   records.find(({ item }) => Predicate.isTagged(item, "Issue") && pullMatchesLinkKey(item.id, pull));
+
+export const recordForPullRequest = (
+  records: ReadonlyArray<StackedOnRecord>,
+  open: ReadonlyArray<OpenPullRequest>,
+  pullRequest: { readonly number: number; readonly headBranch: string },
+) =>
+  recordForPull(records, {
+    headRef: pullRequest.headBranch,
+    closingIssueNumbers: open.find(({ number }) => number === pullRequest.number)?.closingIssueNumbers ?? [],
+  });

@@ -90,7 +90,7 @@ export const make = (
     const coordination = yield* Coordination;
     const store = yield* TriggerObservationStore;
     const registry = yield* WorkspaceRegistry;
-    const passesAssigneeGate = yield* AssigneeGate;
+    const { passesAssigneeGate } = yield* AssigneeGate;
     const filterNames = new Map(
       sources.flatMap(({ filters = [] }) => filters).map(({ key, name }) => [key, name]),
     );
@@ -189,11 +189,13 @@ export const make = (
         Effect.mapError((error) => sourceFailure(source.id, error)),
       );
       const active = passesGate ? yield* activeSubscriptions(source, subscriptions) : [];
-      const addressed = conditionEventsOf(state).filter(
-        (event) => addressedSubscriptions(active, event).length > 0,
-      );
+      const item = keyOf(state.key);
+      const events = conditionEventsOf(state);
+      const addressed = events.filter((event) => addressedSubscriptions(active, event).length > 0);
       const observed = yield* conditionState.exclusive(
-        observeAndHold(keyOf(state.key), addressed, state.stackSelection),
+        conditionState
+          .recordRead(item, events, subscriptions)
+          .pipe(Effect.andThen(observeAndHold(item, addressed, state.stackSelection))),
       );
       yield* publishMatches(active, observed);
     });

@@ -211,68 +211,75 @@ it.effect(
     }).pipe(Effect.provide(providerLayer)),
 );
 
-it.effect("lists each open pull request with its link key facts, author trust, and stack, no filter", () =>
-  Effect.gen(function* () {
-    const provider = yield* SourceControlProvider;
+it.effect(
+  "lists each open pull request with its link key facts, author trust, connected account, and stack, no filter",
+  () =>
+    Effect.gen(function* () {
+      const provider = yield* SourceControlProvider;
 
-    assert.deepStrictEqual(yield* provider.openPullRequests(workspace), [
-      {
-        number: 1440,
-        headBranch: "1440-work-item",
-        baseBranch: "main",
-        draft: false,
-        author: actor,
-        trustedAuthor: true,
-        closingIssueNumbers: [1430],
-        sameRepositoryHead: true,
-        stack: { number: 3, position: 1, size: 2 },
-      },
-      {
-        number: 1441,
-        headBranch: "1441-work-item",
-        baseBranch: "1440-work-item",
-        draft: true,
-        author: actor,
-        trustedAuthor: true,
-        closingIssueNumbers: [],
-        sameRepositoryHead: true,
-        stack: { number: 3, position: 2, size: 2 },
-      },
-      {
-        number: 1442,
-        headBranch: "1442-work-item",
-        baseBranch: "main",
-        draft: false,
-        author: "a-person",
-        trustedAuthor: false,
-        closingIssueNumbers: [],
-        sameRepositoryHead: true,
-        stack: null,
-      },
-      {
-        number: 1443,
-        headBranch: "1443-work-item",
-        baseBranch: "main",
-        draft: false,
-        author: "a-member",
-        trustedAuthor: true,
-        closingIssueNumbers: [],
-        sameRepositoryHead: false,
-        stack: null,
-      },
-      {
-        number: 1445,
-        headBranch: "1445-work-item",
-        baseBranch: "main",
-        draft: false,
-        author: "an-org-reader",
-        trustedAuthor: false,
-        closingIssueNumbers: [],
-        sameRepositoryHead: true,
-        stack: null,
-      },
-    ]);
-  }).pipe(Effect.provide(providerLayer)),
+      assert.deepStrictEqual(yield* provider.openPullRequests(workspace), [
+        {
+          number: 1440,
+          headBranch: "1440-work-item",
+          baseBranch: "main",
+          draft: false,
+          author: actor,
+          byConnectedAccount: true,
+          trustedAuthor: true,
+          closingIssueNumbers: [1430],
+          sameRepositoryHead: true,
+          stack: { number: 3, position: 1, size: 2 },
+        },
+        {
+          number: 1441,
+          headBranch: "1441-work-item",
+          baseBranch: "1440-work-item",
+          draft: true,
+          author: actor,
+          byConnectedAccount: true,
+          trustedAuthor: true,
+          closingIssueNumbers: [],
+          sameRepositoryHead: true,
+          stack: { number: 3, position: 2, size: 2 },
+        },
+        {
+          number: 1442,
+          headBranch: "1442-work-item",
+          baseBranch: "main",
+          draft: false,
+          author: "a-person",
+          byConnectedAccount: false,
+          trustedAuthor: false,
+          closingIssueNumbers: [],
+          sameRepositoryHead: true,
+          stack: null,
+        },
+        {
+          number: 1443,
+          headBranch: "1443-work-item",
+          baseBranch: "main",
+          draft: false,
+          author: "a-member",
+          byConnectedAccount: false,
+          trustedAuthor: true,
+          closingIssueNumbers: [],
+          sameRepositoryHead: false,
+          stack: null,
+        },
+        {
+          number: 1445,
+          headBranch: "1445-work-item",
+          baseBranch: "main",
+          draft: false,
+          author: "an-org-reader",
+          byConnectedAccount: false,
+          trustedAuthor: false,
+          closingIssueNumbers: [],
+          sameRepositoryHead: true,
+          stack: null,
+        },
+      ]);
+    }).pipe(Effect.provide(providerLayer)),
 );
 
 it.effect.each([

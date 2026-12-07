@@ -103,6 +103,7 @@ export const worktreeLayer = Layer.succeed(WorktreeManager, {
   setup: () => Effect.die("unused"),
   operationInProgress: () => Effect.die("unused"),
   pullRequestReadiness: () => Effect.die("unused"),
+  branchPosition: () => Effect.die("unused"),
   pushBranch: () => Effect.die("unused"),
   pushBranchIfAhead: () => Effect.die("unused"),
   list: () => Effect.succeed([]),
@@ -122,6 +123,7 @@ export const gitLayer = Layer.succeed(Git, {
   deleteBranch: () => Effect.die("unused"),
   fastForward: () => Effect.die("unused"),
   divergence: () => Effect.die("unused"),
+  mergeBase: () => Effect.die("unused"),
   operationInProgress: () => Effect.die("unused"),
   recordedOperation: () => Effect.die("unused"),
   recordOperation: () => Effect.die("unused"),
@@ -210,7 +212,7 @@ const recordLabels = (labels: Array<string>) => (payload: { readonly labels: Rea
   return jsonResponse(payload.labels.map((name) => ({ name })));
 };
 
-const githubResponse =
+export const githubResponse =
   (labels: Array<string>, comments: Array<Schema.JsonObject>): typeof globalThis.fetch =>
   (input, init) => {
     const request = new Request(input, init);

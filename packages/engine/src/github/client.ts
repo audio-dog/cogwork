@@ -16,9 +16,15 @@ import { actionsJobLogExcerpt } from "./actions-job-log";
 import * as BranchClient from "./client-branches";
 import * as IssueClient from "./client-issues";
 import * as PullClient from "./client-pulls";
-import { decodeAuthenticatedUser, decodeCollaboratorPermission } from "./client-responses";
+import { decodeAuthenticatedUser, decodeCollaboratorPermission, decodeRateLimit } from "./client-responses";
 import * as StackClient from "./client-stacks";
-import { make as makeTransport, repoPath, toUnavailable, withTransientRetry } from "./client-transport";
+import {
+  isoMillis,
+  make as makeTransport,
+  repoPath,
+  toUnavailable,
+  withTransientRetry,
+} from "./client-transport";
 
 export interface GitHubRepoRef {
   readonly owner: string;
@@ -209,6 +215,11 @@ const collaboratorPermissionCapacity = 500;
 const collaboratorPermissionTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
   Exit.isSuccess(exit) ? Duration.minutes(5) : Duration.zero;
 
+const authenticatedLoginCapacity = 100;
+
+const authenticatedLoginTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
+  Exit.isSuccess(exit) ? Duration.infinity : Duration.zero;
+
 class ActionsJobKey extends Data.Class<{
   readonly owner: string;
   readonly name: string;
@@ -261,6 +272,15 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     const { permission } = yield* Effect.mapError(decodeCollaboratorPermission(json), toUnavailable);
     return permission;
   });
+  const readAuthenticatedLogin = Effect.fn("github.readAuthenticatedLogin")(function* (
+    token: Redacted.Redacted<string>,
+  ) {
+    const json = yield* withTransientRetry(
+      execute(HttpClientRequest.get("https://api.github.com/user"), token, (response) => response.json),
+    );
+    const user = yield* Effect.mapError(decodeAuthenticatedUser(json), toUnavailable);
+    return user.login;
+  });
   const issues = IssueClient.make(transport);
   const pulls = PullClient.make(transport);
   const stacks = StackClient.make(transport);
@@ -268,6 +288,14 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
   const actionsJobLogExcerpts = yield* Cache.makeWith(readActionsJobLogExcerpt, {
     capacity: actionsJobLogCapacity,
     timeToLive: actionsJobLogTimeToLive,
+  });
+  const authenticatedLogins = yield* Cache.makeWith(readAuthenticatedLogin, {
+    capacity: authenticatedLoginCapacity,
+    timeToLive: authenticatedLoginTimeToLive,
+  });
+  const authenticatedLogin = Effect.fn("github.authenticatedLogin")(function* (repo: GitHubRepoRef) {
+    const { token, forgetRefusedCliToken } = yield* withTransientRetry(transport.credentialFor(repo));
+    return yield* Cache.get(authenticatedLogins, token).pipe(Effect.tapError(forgetRefusedCliToken));
   });
   const collaboratorPermissions = yield* Cache.makeWith(readCollaboratorPermission, {
     capacity: collaboratorPermissionCapacity,
@@ -279,12 +307,13 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
       Cache.get(actionsJobLogExcerpts, actionsJobKeyOf(repo, jobId)),
     collaboratorPermission: (repo: GitHubRepoRef, login: string) =>
       Cache.get(collaboratorPermissions, collaboratorKeyOf(repo, login)),
-    authenticatedLogin: Effect.fn("github.authenticatedLogin")(function* (repo: GitHubRepoRef) {
+    authenticatedLogin,
+    requestBudget: Effect.fn("github.requestBudget")(function* (repo: GitHubRepoRef) {
       const json = yield* withTransientRetry(
-        send(repo, HttpClientRequest.get("https://api.github.com/user"), (response) => response.json),
+        send(repo, HttpClientRequest.get("https://api.github.com/rate_limit"), (response) => response.json),
       );
-      const user = yield* Effect.mapError(decodeAuthenticatedUser(json), toUnavailable);
-      return user.login;
+      const { core } = (yield* Effect.mapError(decodeRateLimit(json), toUnavailable)).resources;
+      return { remaining: core.remaining, resetAt: isoMillis(core.reset * 1000) };
     }),
     ...issues,
     ...pulls,

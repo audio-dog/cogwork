@@ -142,7 +142,7 @@ export interface TriggerReadPort {
     subscription: TriggerSubscription,
     tickInstant: number,
   ) => Effect.Effect<ReadonlyArray<SweepCandidate>, SourceFailure>;
-  readonly passesAssigneeGate: (
+  readonly canPassAssigneeGate: (
     item: Pick<TriggerEvent, "key" | "workspace" | "pullRequest">,
   ) => Effect.Effect<boolean>;
 }
