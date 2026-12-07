@@ -164,7 +164,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
     closingIssueNumbers: pull.closingIssueNumbers,
   };
   const admitted = yield* (
-    readPort?.admitsAssignees({ key: ref, workspace: workspace.config.id, pullRequest }) ??
+    readPort?.passesAssigneeGate({ key: ref, workspace: workspace.config.id, pullRequest }) ??
     Effect.succeed(true)
   );
   if (!admitted) return [];

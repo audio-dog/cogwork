@@ -95,7 +95,7 @@ export const make = Effect.gen(function* () {
   const store = yield* TriggerObservationStore;
   const tracker = yield* IssueTracker;
   const registry = yield* WorkspaceRegistry;
-  const passesAssigneeGate = yield* AssigneeGate;
+  const assigneeGate = yield* AssigneeGate;
   const assigneeGateUnansweredUntil = yield* Ref.make<ReadonlyMap<WorkspaceId | null, number>>(new Map());
 
   const lastSweepTimes = Effect.fn("TriggerObservation.lastSweepTimes")(function* (
@@ -218,25 +218,29 @@ export const make = Effect.gen(function* () {
     if (reader === undefined) return yield* sweepFailure("Sweep source is invalid");
     return yield* reader.read();
   });
-  const admitsAssignees = Effect.fn("TriggerObservation.admitsAssignees")(function* (
-    report: Parameters<TriggerReadPort["admitsAssignees"]>[0],
+  const leaveAssigneeGateUnanswered = Effect.fn("TriggerObservation.leaveAssigneeGateUnanswered")(function* (
+    workspace: WorkspaceId | null,
+  ) {
+    const failedAt = yield* Clock.currentTimeMillis;
+    yield* Ref.update(assigneeGateUnansweredUntil, (until) =>
+      new Map(until).set(workspace, failedAt + Duration.toMillis(providerPollInterval)),
+    );
+  });
+  const passesAssigneeGate = Effect.fn("TriggerObservation.passesAssigneeGate")(function* (
+    item: Parameters<TriggerReadPort["passesAssigneeGate"]>[0],
   ) {
     const now = yield* Clock.currentTimeMillis;
-    const unansweredUntil = (yield* Ref.get(assigneeGateUnansweredUntil)).get(report.workspace) ?? 0;
+    const unansweredUntil = (yield* Ref.get(assigneeGateUnansweredUntil)).get(item.workspace) ?? 0;
     if (now < unansweredUntil) return true;
-    return yield* passesAssigneeGate(report).pipe(
-      Effect.tapError(() =>
-        Ref.update(assigneeGateUnansweredUntil, (until) =>
-          new Map(until).set(report.workspace, now + Duration.toMillis(providerPollInterval)),
-        ),
-      ),
+    return yield* assigneeGate(item).pipe(
+      Effect.tapError(() => leaveAssigneeGateUnanswered(item.workspace)),
       Effect.orElseSucceed(() => true),
     );
   });
   const sweepReadPort: TriggerReadPort = {
     sweep: (subscription, tickInstant) =>
       sweep(subscription, tickInstant).pipe(Effect.mapError(sweepFailure)),
-    admitsAssignees,
+    passesAssigneeGate,
   };
   return sweepReadPort;
 });

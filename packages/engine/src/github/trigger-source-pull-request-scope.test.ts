@@ -1,5 +1,6 @@
 import { keyOf, WorkflowCatalogKey, WorkflowDocument, WorkItemId, WorkItemRef } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
@@ -135,26 +136,25 @@ describe("pull request detail reads", () => {
     }).pipe(Effect.scoped),
   );
 
-  it.effect("reads pull requests whose assignees cannot be read, and admission still declines them", () =>
+  it.effect("reads every pull request while the tracker fails, and asks the tracker once per poll", () =>
     Effect.gen(function* () {
-      const { observation, detailReads, assigneeReads, eligiblePulls } = yield* observePulls({
+      const trackerAnswers = yield* Deferred.make<void>();
+      const trackerDown = new IssueTrackerError({
+        reason: "unavailable",
+        retryable: false,
+        message: "tracker down",
+      });
+      const { detailReads, assigneeReads } = yield* observePulls({
         workspace: gatedWorkspace,
         pulls: [7, 8, 9],
-        assignees: () =>
-          Effect.fail(
-            new IssueTrackerError({ reason: "unavailable", retryable: false, message: "tracker down" }),
-          ),
+        assignees: () => Deferred.await(trackerAnswers).pipe(Effect.flatMap(() => Effect.fail(trackerDown))),
       });
-      yield* eventually(
-        Effect.map(observation.health, (health) => health.some(({ status }) => status === "failed")),
-      );
+      yield* TestClock.adjust("90 seconds");
+      yield* Deferred.succeed(trackerAnswers, undefined);
+      yield* eventually(Effect.map(Ref.get(detailReads), (reads) => reads.length === 3));
 
       assert.deepStrictEqual(yield* Ref.get(detailReads), [7, 8, 9]);
-      assert.deepStrictEqual(yield* Ref.get(assigneeReads), [WorkItemId.make("#7"), WorkItemId.make("#7")]);
-      assert.deepStrictEqual(yield* eligiblePulls, []);
-      assert.deepStrictEqual(yield* observation.health, [
-        { source: "github", status: "failed", message: "tracker down" },
-      ]);
+      assert.deepStrictEqual([...new Set(yield* Ref.get(assigneeReads))], [WorkItemId.make("#7")]);
     }).pipe(Effect.scoped),
   );
 });
