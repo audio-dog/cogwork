@@ -1,0 +1,19 @@
+packages/engine/src/github/client-issues.test.ts
+  s_3ad1415faac1b2::t_7b63b67f68d6f6 405-415,417,420
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b4161835154e78670ee1de5f069ed7d20a2bdaf8",
+  "prompts": {},
+  "sessions": {
+    "s_3ad1415faac1b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fcf93f30-1cbc-4a43-8b15-614b6ac3ed79",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
