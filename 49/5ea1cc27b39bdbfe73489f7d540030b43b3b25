@@ -1,0 +1,27 @@
+packages/engine/src/daemon-composition-attention.test.ts
+  s_577d3b01f039ba::t_482699b0d274b6 11-16,19-36,38-43,45-54
+packages/engine/src/trigger-observation-admit.ts
+  s_577d3b01f039ba::t_e767c67b6d49b0 197
+packages/engine/src/trigger-observation-condition-state.test.ts
+  s_577d3b01f039ba::t_6d07414e156c90 59-64,391-395,403,408-448,450-457,461-462,464
+packages/engine/src/trigger-observation-condition-state.ts
+  s_577d3b01f039ba::t_1e67a63a15d94b 41-50,133,201-207,209-210,220
+packages/engine/src/workflow-attention.test.ts
+  s_577d3b01f039ba::t_6c0e52d6a54ffb 31,164-171,289,295-298,414-418
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "495ea1cc27b39bdbfe73489f7d540030b43b3b25",
+  "prompts": {},
+  "sessions": {
+    "s_577d3b01f039ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2fb01ee-dc00-481f-94a3-b71dfc819372",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
