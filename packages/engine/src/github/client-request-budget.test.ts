@@ -90,6 +90,17 @@ describe("GitHub request budget", () => {
     }).pipe(Effect.provideService(RequestCaller, "run-critical"), withFetchClient(searchUsedUpFetch)),
   );
 
+  const loginAfterUsedUpFetch = respondingWithRemaining(0);
+
+  it.effect("sends no authenticated login read once nothing remains", () =>
+    Effect.gen(function* () {
+      yield* readIssueAs("run-critical");
+      const refused = yield* Effect.flip((yield* GitHubClient).authenticatedLogin(repo));
+
+      assert.deepStrictEqual([refused.reason, loginAfterUsedUpFetch.mock.calls.length], ["rate-limited", 1]);
+    }).pipe(Effect.provideService(RequestCaller, "run-critical"), withFetchClient(loginAfterUsedUpFetch)),
+  );
+
   const sharedTokenFetch = respondingWithRemaining(0);
   const connected = (connection: string, owner: string) => ({
     ...repo,
