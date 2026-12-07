@@ -315,6 +315,23 @@ describe("GitHub response cache", () => {
     ),
   );
 
+  const forgetRefusedLogin = vi.fn<(account: string) => Effect.Effect<void>>(() => Effect.void);
+
+  it.effect("forgets the GitHub CLI token that GitHub refuses on the account login read", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const error = yield* Effect.flip(client.authenticatedLogin({ ...repo, connectionId: cliConnection }));
+
+      assert.strictEqual(error.reason, "auth");
+      assert.deepStrictEqual(forgetRefusedLogin.mock.calls, [["octocat"]]);
+    }).pipe(
+      withGitHubCliClient(
+        gitHubCliStore(Effect.succeed(Redacted.make("refused-token")), forgetRefusedLogin),
+        unauthorizedFetch,
+      ),
+    ),
+  );
+
   const forgetUnused = vi.fn<(account: string) => Effect.Effect<void>>(() => Effect.void);
 
   it.effect("keeps the GitHub CLI token when GitHub refuses a token from another source", () =>
