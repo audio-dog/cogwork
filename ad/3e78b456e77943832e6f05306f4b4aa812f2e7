@@ -1,0 +1,23 @@
+packages/engine/src/github/client-request-budget.test.ts
+  s_1fa1af866ae2d1::t_2e61379c804d3c 49-65
+packages/engine/src/github/client-transport.ts
+  s_1fa1af866ae2d1::t_a5602f6e50a459 98-100,327-329,336-344,346,497
+packages/engine/src/github/client.ts
+  s_1fa1af866ae2d1::t_852171982e6400 212-217,276,279-284,300,304-309
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ad3e78b456e77943832e6f05306f4b4aa812f2e7",
+  "prompts": {},
+  "sessions": {
+    "s_1fa1af866ae2d1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bd732bca-b749-4c95-a0f9-9738599d0bcf",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
