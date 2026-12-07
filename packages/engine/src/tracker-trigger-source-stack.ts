@@ -15,7 +15,7 @@ const openBlockersOf = ({ openBlockers, openBlockerIds }: BlockerReads) =>
     ? Option.some([])
     : Option.filter(Option.fromUndefinedOr(openBlockerIds), (ids) => ids.length > 0);
 
-const stackPullRequestOf = (pull: OpenPullRequest): StackPullRequest => ({
+export const stackPullRequestOf = (pull: OpenPullRequest): StackPullRequest => ({
   number: pull.number,
   headRef: pull.headBranch,
   closingIssueNumbers: pull.closingIssueNumbers,

@@ -255,26 +255,28 @@ const openOnMain = openPullRequestOn("main");
 const openPullRequest1490 = { ...openOnMain, number: 1490 };
 
 describe("WorkflowRun", () => {
-  it.effect("gives the publish-pull-request tool only to an Operation whose Transition names its entry", () =>
-    Effect.gen(function* () {
-      const publishing = yield* runPublishing(publishingDocument);
-      const notifying = yield* runPublishing(document);
+  it.effect(
+    "gives the publish-pull-request and stack-state tools only to an Operation whose Transition names its entry",
+    () =>
+      Effect.gen(function* () {
+        const publishing = yield* runPublishing(publishingDocument);
+        const notifying = yield* runPublishing(document);
 
-      assert.deepStrictEqual(
-        { planTools: publishing.planTools, toolNames: publishing.toolNames, writes: publishing.writes },
-        {
-          planTools: ["publish-pull-request"],
-          toolNames: ["publish-pull-request"],
-          writes: [
-            `open ${publishing.run?.branch} ${keyOf(issue)}:${publishing.run?.operation}:${publishing.run?.id}:publish-pull-request`,
-          ],
-        },
-      );
-      assert.deepStrictEqual(
-        { planTools: notifying.planTools, toolNames: notifying.toolNames, writes: notifying.writes },
-        { planTools: [], toolNames: [], writes: [] },
-      );
-    }),
+        assert.deepStrictEqual(
+          { planTools: publishing.planTools, toolNames: publishing.toolNames, writes: publishing.writes },
+          {
+            planTools: ["publish-pull-request", "stack-state"],
+            toolNames: ["publish-pull-request", "stack-state"],
+            writes: [
+              `open ${publishing.run?.branch} ${keyOf(issue)}:${publishing.run?.operation}:${publishing.run?.id}:publish-pull-request`,
+            ],
+          },
+        );
+        assert.deepStrictEqual(
+          { planTools: notifying.planTools, toolNames: notifying.toolNames, writes: notifying.writes },
+          { planTools: [], toolNames: [], writes: [] },
+        );
+      }),
   );
 
   it.effect("completes the step with no write after the Run when the pull request is open", () =>

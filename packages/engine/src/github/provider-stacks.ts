@@ -31,6 +31,7 @@ export const openPullRequestsOf = (client: GitHubClientService) =>
           baseBranch: baseBranchOf(workspace, pull),
           draft: pull.draft,
           author: pull.authorLogin,
+          byConnectedAccount: pull.authorLogin === actorLogin,
           trustedAuthor: trusted,
           closingIssueNumbers: pull.closingIssueNumbers,
           sameRepositoryHead: sameRepositoryHead(target, pull),

@@ -14,6 +14,7 @@ import * as PullRequestPublication from "./pull-request-publication";
 import * as PullRequestTool from "./pull-request-tool";
 import { RequestCaller } from "./request-budget";
 import { type PullRequestContext, SourceControlProvider } from "./source-control";
+import * as StackStateTool from "./stack-state-tool";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import type { EngineToolName } from "./workflow-action-entry";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
@@ -59,38 +60,53 @@ export const make = Effect.gen(function* () {
     return [WorktreeSetupTool.make(setup, runPromise)];
   });
 
-  const publicationTools = Effect.fn("WorkflowRun.publicationTools")(function* (
-    runWorktree: RunWorktree | null,
-    runAndAdmission: RunAndAdmission,
-  ) {
-    const branch = runAndAdmission.run.branch;
-    const item = runAndAdmission.admission.event.key;
-    const canPublish =
+  const stackToolsContext = (runWorktree: RunWorktree | null, { run, admission }: RunAndAdmission) => {
+    const branch = run.branch;
+    const item = admission.event.key;
+    const ready =
       sourceControl !== null &&
       worktrees !== null &&
       runWorktree !== null &&
       branch !== null &&
       isTrackerItem(item);
-    if (!canPublish) return [];
+    if (!ready) return Option.none();
+    const request = { workspace: runWorktree.workspace, item, branch };
+    const provide = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+      effect.pipe(
+        Effect.provideService(SourceControlProvider, sourceControl),
+        Effect.provideService(WorktreeManager, worktrees),
+        Effect.provideService(WorkflowArtifactStore, artifacts),
+        Effect.provideService(Coordination, coordination),
+        Effect.provideService(IssueTracker, issueTracker),
+        Effect.provideService(RequestCaller, "run-critical"),
+      );
+    return Option.some({ request, provide });
+  };
+
+  const publicationTools = Effect.fn("WorkflowRun.publicationTools")(function* (
+    runWorktree: RunWorktree | null,
+    runAndAdmission: RunAndAdmission,
+  ) {
+    const ready = stackToolsContext(runWorktree, runAndAdmission);
+    if (Option.isNone(ready)) return [];
+    const context = ready.value;
     const runPromise = yield* FiberSet.makeRuntimePromise();
     const oneCallAtATime = yield* Semaphore.make(1);
-    const request = {
-      workspace: runWorktree.workspace,
-      item,
-      branch,
-      origin: publicationOrigin(runAndAdmission),
-    };
+    const request = { ...context.request, origin: publicationOrigin(runAndAdmission) };
     const publish = (input: typeof PullRequestPublication.PublicationInput.Encoded) =>
-      oneCallAtATime
-        .withPermit(PullRequestPublication.publish(request, input))
-        .pipe(
-          Effect.provideService(SourceControlProvider, sourceControl),
-          Effect.provideService(WorktreeManager, worktrees),
-          Effect.provideService(WorkflowArtifactStore, artifacts),
-          Effect.provideService(Coordination, coordination),
-          Effect.provideService(RequestCaller, "run-critical"),
-        );
+      context.provide(oneCallAtATime.withPermit(PullRequestPublication.publish(request, input)));
     return [PublishPullRequestTool.make(publish, runPromise)];
+  });
+
+  const stackStateTools = Effect.fn("WorkflowRun.stackStateTools")(function* (
+    runWorktree: RunWorktree | null,
+    runAndAdmission: RunAndAdmission,
+  ) {
+    const ready = stackToolsContext(runWorktree, runAndAdmission);
+    if (Option.isNone(ready)) return [];
+    const { request, provide } = ready.value;
+    const runPromise = yield* FiberSet.makeRuntimePromise();
+    return [StackStateTool.make(provide(StackStateTool.read(request)), runPromise)];
   });
 
   return Effect.fn("WorkflowRun.engineTools")(function* (
@@ -116,6 +132,7 @@ export const make = Effect.gen(function* () {
         : []),
       ...(toolNeeds.has("worktree-setup") ? yield* worktreeSetupTools(runWorktree) : []),
       ...(toolNeeds.has("publish-pull-request") ? yield* publicationTools(runWorktree, runAndAdmission) : []),
+      ...(toolNeeds.has("stack-state") ? yield* stackStateTools(runWorktree, runAndAdmission) : []),
     ];
     return { tools, reviewedPullRequests: Ref.get(pullRequestSnapshots) };
   });

@@ -21,6 +21,7 @@ import * as Predicate from "effect/Predicate";
 
 import { Coordination, type CoordinationView } from "./coordination";
 import { RunLedger } from "./run-ledger";
+import { TriggerObservation } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import { type TriggerEvent, TriggerEventPayload } from "./trigger-source";
@@ -201,6 +202,12 @@ export const make = Effect.gen(function* () {
   const actionPlans = yield* WorkflowActionPlanStore;
   const workflows = yield* Workflows;
   const ledger = yield* RunLedger;
+  const observation = yield* TriggerObservation;
+
+  const stillHeld = (admissions: ReadonlyArray<TriggerAdmission>) =>
+    Effect.filter(admissions, (admission) =>
+      Effect.map(observation.ended(admission.event), (ended) => !ended),
+    );
 
   const parentRunOf = ({ parent }: Lineage) => {
     if (parent === null) return Effect.succeed(null);
@@ -233,7 +240,8 @@ export const make = Effect.gen(function* () {
     sources: ParkSources,
   ) {
     const stackedItems = yield* stackedItemsOf(processed);
-    const parked = yield* parksOf(latestProcessedOf(processed, sources.admissions, stackedItems), sources);
+    const latest = yield* stillHeld(latestProcessedOf(processed, sources.admissions, stackedItems));
+    const parked = yield* parksOf(latest, sources);
     return parked.filter(Option.exists(isStackedOnClosed));
   });
 
@@ -248,7 +256,7 @@ export const make = Effect.gen(function* () {
       plans,
       records: new Map(listed.workflows.map((record) => [record.id, record])),
     };
-    const pending = yield* parksOf(parkedAdmissions(admissions), sources);
+    const pending = yield* parksOf(parkedAdmissions(yield* stillHeld(admissions)), sources);
     const stackedOnClosed = yield* stackedOnClosedParksOf(processed, sources);
     const parks = yield* Effect.forEach(
       oneStackedOnClosedPerItem(Arr.getSomes([...pending, ...stackedOnClosed])),

@@ -14,7 +14,7 @@ const failedSetup = (error: WorktreeFsError) => ({
   outputTail: (error.output ?? error.message).slice(-maxOutputTailLength),
 });
 
-type RunPromise = <A>(effect: Effect.Effect<A>, options?: Effect.RunOptions) => Promise<A>;
+export type RunPromise = <A>(effect: Effect.Effect<A>, options?: Effect.RunOptions) => Promise<A>;
 
 export const make = (setup: Effect.Effect<void, WorktreeFsError>, runPromise: RunPromise) =>
   toolDefinition({
