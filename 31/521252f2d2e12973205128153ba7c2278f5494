@@ -1,0 +1,85 @@
+docs/spec/customizable-workflows-the-attention-surface.md
+  s_dac9466b6e3c61::t_274406ed81e2a8 8
+packages/engine/src/daemon-composition-attention.test.ts
+  s_dac9466b6e3c61::t_b52e4a19ac722e 1-49
+packages/engine/src/workflow-attention.test.ts
+  s_dac9466b6e3c61::t_1ca4119d7fa51b 28,277-294,400-415
+packages/engine/src/daemon-composition-fixtures.ts
+  s_c0921448ba4bb6::t_b6d0d2854e77b5 213
+packages/engine/src/daemon-engine.ts
+  s_577d3b01f039ba::t_50b202f1b72652 289-296
+packages/engine/src/trigger-observation-admit.ts
+  s_605656114a6831::t_10399eb71b53ed 192-194,196-198
+packages/engine/src/trigger-observation-condition-state.test.ts
+  s_641adc91e3514b::t_59f7f1c359d128 2,10,26,57-62,376-438
+packages/engine/src/trigger-observation-condition-state.ts
+  s_b3b404aeae31a2::t_6d34e224b9e568 123,191-197,207-210
+packages/engine/src/trigger-observation.ts
+  s_70ad2e69bf45d6::t_2af6e8fc2a8a4e 26-32,52,123-124,140
+packages/engine/src/workflow-attention.ts
+  s_b3b404aeae31a2::t_5e46127c23e668 24,205-210,243-244,259
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "31521252f2d2e12973205128153ba7c2278f5494",
+  "prompts": {},
+  "sessions": {
+    "s_577d3b01f039ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2fb01ee-dc00-481f-94a3-b71dfc819372",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_605656114a6831": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a0437ef2-caaa-4af0-8666-5e15fa2c9498",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_641adc91e3514b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6258c095-9a01-4d55-b303-a4b58ab8f922",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_70ad2e69bf45d6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2ef5eaca-6db3-464b-9c78-84999b570f30",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b3b404aeae31a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3adb70a9-e4c0-433c-aa80-35ec228d1017",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c0921448ba4bb6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "facb6508-ec50-4b8b-8cc9-57eb33442bda",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_dac9466b6e3c61": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "8aa6cf2d-7ad6-4e60-aadf-183f335fa2a7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
