@@ -2,11 +2,28 @@ import { issueTrackerErrorIsPermanent } from "@cogwork/contracts";
 import { assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as Layer from "effect/Layer";
+import * as Redacted from "effect/Redacted";
 import { TestClock } from "effect/testing";
 
+import {
+  CredentialError,
+  CredentialStore,
+  type CredentialStoreService,
+  make as makeCredentialStore,
+  StoredConnectionCredential,
+} from "../credential-store";
+import { connectionId } from "../credential-store-fixtures";
 import type { IssueTrackerError } from "../issue-tracker";
 import { GitHubClient, type GitHubClientService } from "./client";
-import { hangingResponse, jsonResponse, repo, requestUrl, withFetchClient } from "./client-fixtures";
+import {
+  fetchLayer,
+  hangingResponse,
+  jsonResponse,
+  repo,
+  requestUrl,
+  withFetchClient,
+} from "./client-fixtures";
 
 const controlledJsonResponse = (status: number) => {
   const body = Promise.withResolvers<ReadableStreamDefaultController<Uint8Array>>();
@@ -239,5 +256,97 @@ describe("GitHub response cache", () => {
         ["small", true],
       ]);
     }).pipe(withFetchClient(overBudgetAloneFetch)),
+  );
+
+  const cliConnection = connectionId("github/octocat");
+
+  const gitHubCliStore = (
+    acquired: Effect.Effect<Redacted.Redacted<string>, CredentialError>,
+    forget: (account: string) => Effect.Effect<void>,
+    configured: StoredConnectionCredential = StoredConnectionCredential.cases.GitHubCli.make({
+      connectionId: cliConnection,
+    }),
+  ) =>
+    makeCredentialStore({
+      stored: {
+        load: Effect.succeed([]),
+        save: () => Effect.void,
+        loadConnectionCredentials: Effect.succeed([configured]),
+      },
+      githubCli: { discover: Effect.die("unexpected discovery"), acquire: () => acquired, forget },
+    });
+
+  const withGitHubCliClient =
+    (store: CredentialStoreService, fetch: typeof globalThis.fetch) =>
+    <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+      Effect.provide(effect, Layer.provide(fetchLayer(fetch), Layer.succeed(CredentialStore, store)));
+
+  const unauthorizedFetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse({}, 401)));
+
+  const forgetRefused = vi.fn<(account: string) => Effect.Effect<void>>(() => Effect.void);
+
+  it.effect("forgets the GitHub CLI token that GitHub refuses", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const error = yield* Effect.flip(
+        client.createComment({ ...repo, connectionId: cliConnection }, 287, "claim"),
+      );
+
+      assert.strictEqual(error.reason, "auth");
+      assert.deepStrictEqual(forgetRefused.mock.calls, [["octocat"]]);
+    }).pipe(
+      withGitHubCliClient(
+        gitHubCliStore(Effect.succeed(Redacted.make("refused-token")), forgetRefused),
+        unauthorizedFetch,
+      ),
+    ),
+  );
+
+  const forgetUnused = vi.fn<(account: string) => Effect.Effect<void>>(() => Effect.void);
+
+  it.effect("keeps the GitHub CLI token when GitHub refuses a token from another source", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const error = yield* Effect.flip(
+        client.createComment({ ...repo, connectionId: cliConnection }, 287, "claim"),
+      );
+
+      assert.strictEqual(error.reason, "auth");
+      assert.deepStrictEqual(forgetUnused.mock.calls, []);
+    }).pipe(
+      withGitHubCliClient(
+        gitHubCliStore(
+          Effect.die("unexpected GitHub CLI read"),
+          forgetUnused,
+          StoredConnectionCredential.cases.ApiKey.make({
+            connectionId: cliConnection,
+            key: Redacted.make("api-key"),
+          }),
+        ),
+        unauthorizedFetch,
+      ),
+    ),
+  );
+
+  const rateLimitedCredential = new CredentialError({
+    account: "octocat",
+    message: "GitHub CLI (`gh`) is rate-limited by GitHub: HTTP 403: API rate limit exceeded",
+    retryable: true,
+  });
+
+  it.effect("keeps a retryable credential failure out of the auth pause", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const error = yield* Effect.flip(
+        client.createComment({ ...repo, connectionId: cliConnection }, 287, "claim"),
+      );
+
+      assert.strictEqual(error.reason, "unavailable");
+    }).pipe(
+      withGitHubCliClient(
+        gitHubCliStore(Effect.fail(rateLimitedCredential), () => Effect.void),
+        unauthorizedFetch,
+      ),
+    ),
   );
 });

@@ -257,20 +257,25 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     missingStatuses: ReadonlyArray<number> = [],
   ) {
     if (repo.connectionId && credentialStore) {
-      const credential = yield* credentialStore
-        .bearerToken(githubConnectionAccount(repo.connectionId, repo.tokenEnv))
-        .pipe(
-          Effect.mapError((error) =>
-            permanentAttemptError(
-              new IssueTrackerError({
-                reason: "auth",
-                message: error.message,
-                writeMayHaveCommitted: false,
-              }),
-            ),
+      const account = githubConnectionAccount(repo.connectionId, repo.tokenEnv);
+      const credential = yield* credentialStore.bearerToken(account).pipe(
+        Effect.mapError((error) =>
+          permanentAttemptError(
+            new IssueTrackerError({
+              reason: error.retryable ? "unavailable" : "auth",
+              message: error.message,
+              writeMayHaveCommitted: false,
+            }),
           ),
-        );
-      return yield* execute(request, credential.token, consume, missingStatuses);
+        ),
+      );
+      const forgetRefusedCliToken = (error: GitHubAttemptError) => {
+        const refusedCliToken = error.error.reason === "auth" && credential.source === "github-cli";
+        return refusedCliToken ? credentialStore.invalidate(account) : Effect.void;
+      };
+      return yield* execute(request, credential.token, consume, missingStatuses).pipe(
+        Effect.tapError(forgetRefusedCliToken),
+      );
     }
     const token = yield* Effect.mapError(Config.Redacted(repo.tokenEnv), () =>
       permanentAttemptError(
