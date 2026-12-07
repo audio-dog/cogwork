@@ -1,0 +1,61 @@
+packages/engine/GLOSSARY-coordination.md
+  s_577d3b01f039ba::t_42be72aecc8dcd 42
+packages/engine/src/coordination-control-store-rows.ts
+  s_577d3b01f039ba::t_0ff30c32abf888 62-66,74,78
+packages/engine/src/coordination-control-store.test.ts
+  s_577d3b01f039ba::t_91785ded1199e9 266
+packages/engine/src/coordination-control-store.ts
+  s_577d3b01f039ba::t_3b866a72dae713 260-261,267-271,432-445,469-470
+packages/engine/src/coordination-stacked-on.ts
+  s_577d3b01f039ba::t_0e716487d6782d 12,16-19,31,37,44,47
+packages/engine/src/coordination-writes.ts
+  s_577d3b01f039ba::t_cd399863818cad 8,42-45,54-56
+packages/engine/src/coordination.ts
+  s_577d3b01f039ba::t_996a0e75fa69dd 326-329,332,372-375,465,480
+packages/engine/src/github/client-pulls.test.ts
+  s_577d3b01f039ba::t_33be8ed2f40c83 49-52
+packages/engine/src/github/client-pulls.ts
+  s_577d3b01f039ba::t_d5e52695cb7075 75-77,374
+packages/engine/src/github/client-transport.test.ts
+  s_577d3b01f039ba::t_78c58fd32baa72 247-259
+packages/engine/src/github/client-transport.ts
+  s_577d3b01f039ba::t_0950e1486e87fb 142,172,175-177,186-189,202,352
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_577d3b01f039ba::t_6430a50755e0d8 227
+packages/engine/src/granola-source-fixtures.ts
+  s_577d3b01f039ba::t_66a5bad58bb035 120
+packages/engine/src/park-notice.ts
+  s_577d3b01f039ba::t_6190ba86365f0c 95
+packages/engine/src/pull-request-publication-verify.test.ts
+  s_577d3b01f039ba::t_5bc36f527939c0 132,141
+packages/engine/src/source-control.ts
+  s_577d3b01f039ba::t_1e26ca86e60eee 112
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  s_577d3b01f039ba::t_2f98f7cff5fb8e 59
+packages/engine/src/trigger-observation-fixtures.ts
+  s_577d3b01f039ba::t_eb2730b002a3d7 382
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_577d3b01f039ba::t_d2a58b1a6a2997 207
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_577d3b01f039ba::t_cfaa6554ed8c87 332
+packages/engine/src/workflow-attention.test.ts
+  s_577d3b01f039ba::t_4cf4caf7723f03 123,280,354-380
+packages/engine/src/workflow-run-fixtures.ts
+  s_577d3b01f039ba::t_22afd4453448dc 147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b09e072912520154dcc694f1665267c0353795ba",
+  "prompts": {},
+  "sessions": {
+    "s_577d3b01f039ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2fb01ee-dc00-481f-94a3-b71dfc819372",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
