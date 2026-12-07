@@ -25,6 +25,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
+import { BranchLeaseBusy } from "./branch-lease";
 import { Coordination, maxLineageHops } from "./coordination";
 import { Harness, type HarnessRequest } from "./harness";
 import { acceptOperationResult, harnessStreamFailed, retryableLaunchFailure } from "./operation-result";
@@ -52,6 +53,7 @@ import {
   replannedAdmission,
   resumedLineageParentOf,
   startableOperation,
+  withWorkContext,
 } from "./workflow-run-admission";
 import * as RunAttempts from "./workflow-run-attempts";
 import * as RunCancel from "./workflow-run-cancel";
@@ -63,12 +65,6 @@ import * as RunTouchpoints from "./workflow-run-touchpoints";
 const failedTerminal: AgUiEvent = { type: "RUN_FINISHED", finishReason: "failed" };
 
 export type WorkflowRunOutcome = "completed" | "restacked" | "retry" | "skipped" | "waiting";
-
-const withWorkContext = (
-  admission: TriggerAdmission,
-  workContext: TriggerAdmission["event"]["workContext"],
-): TriggerAdmission =>
-  workContext === undefined ? admission : { ...admission, event: { ...admission.event, workContext } };
 
 interface AdmissionExecutionState {
   readonly current: TriggerAdmission | null;
@@ -98,6 +94,7 @@ export const make = Effect.gen(function* () {
     skipNoLongerMatching,
     rejectPlan,
     declineRun,
+    waitForBranch,
     refuseResult,
     declineLaunch,
     refusePreparation,
@@ -216,9 +213,20 @@ export const make = Effect.gen(function* () {
       );
     }
 
+    const branch = yield* preparation.leaseWorktreeBranch(
+      admission,
+      workspace,
+      operation.permissionProfile,
+      id,
+    );
+    if (Schema.is(BranchLeaseBusy)(branch)) return yield* waitForBranch(admission, branch);
+
     const preparing = RunAttempts.ClaimState.Claimed({ key, run: null, lineageParent: null });
     const claim = pendingClaim ?? (yield* claimItem(admission, claimed, preparing, current.stackedOn));
     if (yield* parkCappedLineage(admission, key)) return "completed" as const;
+    if (branch instanceof CheckoutRefused) {
+      return yield* refusePreparation(admission, claimed, preparing, branch.message, branch.park);
+    }
     const startedAtMillis = yield* Clock.currentTimeMillis;
     const runWorkspace = runWorkspaceOf(admission);
     const priorRefusal = yield* takePriorRefusal(keyOf(admission.event.key));
@@ -226,6 +234,7 @@ export const make = Effect.gen(function* () {
       .prepare({
         admission,
         workspace,
+        branch,
         operation,
         harness: selectedHarness,
         run: { id, workspace: runWorkspace, startedAtMillis },

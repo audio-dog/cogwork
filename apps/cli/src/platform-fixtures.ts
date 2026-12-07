@@ -204,6 +204,7 @@ export const setupCommandFailures: ReadonlyArray<{
   readonly command: string;
   readonly exitCode: number;
   readonly expectedMessage: string;
+  readonly expectedOutput: string | undefined;
   readonly stderr?: string;
   readonly stdout?: string;
 }> = [
@@ -211,6 +212,7 @@ export const setupCommandFailures: ReadonlyArray<{
     command: "fail-with-stderr",
     exitCode: 1,
     expectedMessage: "stderr diagnostic",
+    expectedOutput: "stdout diagnostic\n  stderr diagnostic  \n",
     stderr: "  stderr diagnostic  \n",
     stdout: "stdout diagnostic\n",
   },
@@ -218,9 +220,33 @@ export const setupCommandFailures: ReadonlyArray<{
     command: "fail-with-stdout",
     exitCode: 1,
     expectedMessage: "stdout diagnostic",
+    expectedOutput: "  stdout diagnostic  \n",
     stdout: "  stdout diagnostic  \n",
   },
-  { command: "fail-silently", exitCode: 17, expectedMessage: "exited with code 17" },
+  { command: "fail-silently", exitCode: 17, expectedMessage: "exited with code 17", expectedOutput: "" },
+  {
+    command: "fail-to-apply-nested-sandbox",
+    exitCode: 71,
+    expectedMessage:
+      "The cogwork daemon runs inside another sandbox (for example one that a Claude Code or Codex session started), so it cannot sandbox Worktree setup. Restart the daemon outside that sandbox.",
+    expectedOutput: undefined,
+    stderr: "sandbox-exec: sandbox_apply: Operation not permitted\n",
+  },
+  {
+    command: "fail-with-exit-71",
+    exitCode: 71,
+    expectedMessage: "service unavailable",
+    expectedOutput: "service unavailable\n",
+    stderr: "service unavailable\n",
+  },
+  {
+    command: "fail-with-output-and-sandbox-apply-text",
+    exitCode: 71,
+    expectedMessage: "sandbox-exec: sandbox_apply: Operation not permitted",
+    expectedOutput: "installing\nsandbox-exec: sandbox_apply: Operation not permitted\n",
+    stderr: "sandbox-exec: sandbox_apply: Operation not permitted\n",
+    stdout: "installing\n",
+  },
 ];
 
 const spawnSetupFailure = (command: ChildProcess.Command) => {

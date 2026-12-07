@@ -59,7 +59,11 @@ export const StoredProcessedRevisions = Schema.Array(
   Schema.Struct({ workflow: Schema.String, revision: TrimmedNonEmptyString }),
 );
 export const ParkReasonJson = Schema.fromJsonString(ParkReason);
-export const StoredStackedOn = Schema.Struct({ workItem: Schema.String, stackedOn: StackedOn });
+export const StoredStackedOn = Schema.Struct({
+  workItem: Schema.String,
+  stackedOn: StackedOn,
+  closedAtMillis: Schema.NullOr(Schema.Finite),
+});
 export const StoredStackedOnRow = Schema.Struct({
   ...StackedOn.fields,
   closedAtMillis: Schema.NullOr(Schema.Finite),
@@ -67,11 +71,11 @@ export const StoredStackedOnRow = Schema.Struct({
 
 export const stackedOnRecordIn =
   (workspace: WorkspaceId) =>
-  ({ workItem, stackedOn }: typeof StoredStackedOn.Type) =>
+  ({ workItem, stackedOn, closedAtMillis }: typeof StoredStackedOn.Type) =>
     Option.fromNullOr(refOfKey(workItem)).pipe(
       Option.filter(isTrackerItem),
       Option.filter((item) => item.workspace === workspace),
-      Option.map((item): StackedOnRecord => ({ item, stackedOn })),
+      Option.map((item): StackedOnRecord => ({ item, stackedOn, closedAtMillis })),
     );
 
 export const storedParkInput = (row: typeof StoredPark.Type, reason: ParkReason) =>

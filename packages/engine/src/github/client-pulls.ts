@@ -71,6 +71,9 @@ const MatchingRefsSchema = Schema.Array(Schema.Struct({ ref: Schema.String }));
 const comparePath = (repo: GitHubRepoRef, baseSha: string, headSha: string) =>
   repoPath(repo, `/compare/${encodeURIComponent(baseSha)}...${encodeURIComponent(headSha)}`);
 
+const compareStatusPath = (repo: GitHubRepoRef, baseSha: string, headSha: string) =>
+  `${comparePath(repo, baseSha, headSha)}?per_page=1`;
+
 export const make = (transport: GitHubTransport) => {
   const {
     fetchJson,
@@ -363,7 +366,7 @@ export const make = (transport: GitHubTransport) => {
     headSha: string,
     commit: string,
   ) {
-    const json = yield* fetchJson(repo, comparePath(repo, commit, headSha));
+    const json = yield* fetchJson(repo, compareStatusPath(repo, commit, headSha));
     const { status } = yield* Effect.mapError(decodeCompareStatus(json), toUnavailable);
     return status === "ahead" || status === "identical";
   });

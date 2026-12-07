@@ -46,7 +46,10 @@ const readsContainment = ({ status, contains }: { readonly status: string; reado
         yield* client.containsCommit(repo, "head-sha", "merge-sha"),
         fetch.mock.calls.map(([input, init]) => requestLine(new Request(input, init))),
       ],
-      [contains, ["GET https://api.github.com/repos/colonylabs/cogwork/compare/merge-sha...head-sha"]],
+      [
+        contains,
+        ["GET https://api.github.com/repos/colonylabs/cogwork/compare/merge-sha...head-sha?per_page=1"],
+      ],
     );
   }).pipe(Effect.provide(fetchLayer(fetch)));
 };

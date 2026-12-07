@@ -101,6 +101,7 @@ const permanentAttemptError = (error: IssueTrackerError) =>
 const transientBackoff = Schedule.exponential("500 millis", 2).pipe(Schedule.jittered);
 const paginationDeadline = "5 minutes";
 const etagCacheBudgetBytes = 32 * 1024 * 1024;
+const etagEntryOverheadBytes = 512;
 
 const withTransientAttemptDeadline = <A, R>(attempt: Effect.Effect<A, HttpClientError.HttpClientError, R>) =>
   attempt.pipe(
@@ -130,8 +131,11 @@ interface EtagEntry {
   readonly etag: string;
   readonly body: Schema.Json;
   readonly nextLink: string | null;
-  readonly bytes: number;
+  readonly bodyBytes: number;
 }
+
+const etagEntryBytes = (path: string, entry: EtagEntry) =>
+  etagEntryOverheadBytes + path.length + entry.etag.length + (entry.nextLink?.length ?? 0) + entry.bodyBytes;
 
 interface BudgetScan {
   readonly bytes: number;
@@ -141,10 +145,10 @@ interface BudgetScan {
 const keepIfWithinBudget = (
   { bytes, kept }: BudgetScan,
   [path, entry]: readonly [string, EtagEntry],
-): BudgetScan => ({
-  bytes: bytes + entry.bytes,
-  kept: bytes + entry.bytes > etagCacheBudgetBytes ? kept : kept.set(path, entry),
-});
+): BudgetScan => {
+  const total = bytes + etagEntryBytes(path, entry);
+  return { bytes: total, kept: total > etagCacheBudgetBytes ? kept : kept.set(path, entry) };
+};
 
 const newestWithinBudget = (entries: ReadonlyMap<string, EtagEntry>) => {
   const { kept } = [...entries].reduceRight(keepIfWithinBudget, {
@@ -157,7 +161,7 @@ const newestWithinBudget = (entries: ReadonlyMap<string, EtagEntry>) => {
 const storeEtagEntry = (entries: ReadonlyMap<string, EtagEntry>, path: string, entry: EtagEntry) => {
   const next = new Map(entries);
   next.delete(path);
-  if (entry.bytes > etagCacheBudgetBytes) return next;
+  if (etagEntryBytes(path, entry) > etagCacheBudgetBytes) return next;
   return newestWithinBudget(next.set(path, entry));
 };
 
@@ -257,20 +261,25 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     missingStatuses: ReadonlyArray<number> = [],
   ) {
     if (repo.connectionId && credentialStore) {
-      const credential = yield* credentialStore
-        .bearerToken(githubConnectionAccount(repo.connectionId, repo.tokenEnv))
-        .pipe(
-          Effect.mapError((error) =>
-            permanentAttemptError(
-              new IssueTrackerError({
-                reason: "auth",
-                message: error.message,
-                writeMayHaveCommitted: false,
-              }),
-            ),
+      const account = githubConnectionAccount(repo.connectionId, repo.tokenEnv);
+      const credential = yield* credentialStore.bearerToken(account).pipe(
+        Effect.mapError((error) =>
+          permanentAttemptError(
+            new IssueTrackerError({
+              reason: error.retryable ? "unavailable" : "auth",
+              message: error.message,
+              writeMayHaveCommitted: false,
+            }),
           ),
-        );
-      return yield* execute(request, credential.token, consume, missingStatuses);
+        ),
+      );
+      const forgetRefusedCliToken = (error: GitHubAttemptError) => {
+        const refusedCliToken = error.error.reason === "auth" && credential.source === "github-cli";
+        return refusedCliToken ? credentialStore.invalidate(account) : Effect.void;
+      };
+      return yield* execute(request, credential.token, consume, missingStatuses).pipe(
+        Effect.tapError(forgetRefusedCliToken),
+      );
     }
     const token = yield* Effect.mapError(Config.Redacted(repo.tokenEnv), () =>
       permanentAttemptError(
@@ -300,7 +309,7 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
             etag: response.headers.etag,
             body,
             nextLink: response.headers.link ?? null,
-            bytes: buffer.byteLength,
+            bodyBytes: buffer.byteLength,
           };
         }),
       ),
