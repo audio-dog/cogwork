@@ -1,0 +1,27 @@
+packages/claude-code/src/harness.ts
+  s_50628e448e1480::t_de8cb202b079bd 87
+  s_50628e448e1480::t_3c323f6e0d78cf 133
+packages/claude-code/GLOSSARY.md
+  s_50628e448e1480::t_cce2573d44fac4 20
+packages/claude-code/src/fixtures/fake-claude.mjs
+  s_50628e448e1480::t_0434ebc468b7a7 141
+packages/claude-code/src/harness-ramp-router.test.ts
+  s_50628e448e1480::t_7a14d50eccc64f 36-45
+  s_50628e448e1480::t_461422c749f9ac 46-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d8672030c0f3f8a8dba1679d4b2ac4c5409a9949",
+  "prompts": {},
+  "sessions": {
+    "s_50628e448e1480": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4f86bc00-c178-4b1b-9d26-b726c9258a79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
