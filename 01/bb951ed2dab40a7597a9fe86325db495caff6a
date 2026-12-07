@@ -1,0 +1,39 @@
+packages/engine/src/branch-lease.test.ts
+  s_9c5c3fdce4cc44::t_cd95de8c248c0c 20-21,44,47-48,66,72
+packages/engine/src/branch-lease.ts
+  s_6bfd6fb1bb7052::t_0594c36458509a 32-36,40,42-43,52-53,56-57
+packages/engine/src/run-preparation.ts
+  s_c2dee5d2543a35::t_04dbdda015e83e 27,315,324-327,339
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "01bb951ed2dab40a7597a9fe86325db495caff6a",
+  "prompts": {},
+  "sessions": {
+    "s_6bfd6fb1bb7052": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4c355f64-278d-4540-96a6-c71cded9e24c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_9c5c3fdce4cc44": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d46550b-df37-4851-9f1e-107d8e4c72c7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c2dee5d2543a35": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9849b655-73c8-48ca-9a45-40f0f842bba2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
