@@ -15,6 +15,10 @@ The one thing a Run acts on. An issue tracker supplies it, identified by a brand
 A tracker item carries a title and, once observed, its roles, claim, and attempts; its pull request is resolved separately by the source control provider, not carried as a tracker property.
 _Avoid_: Task, job, ticket (except when naming the tracker's own UI), Trigger event (it names an item; it is not one)
 
+**Remaining-work ticket**:
+A Work item that an agent files from a Run on another Work item, for work that is outside that item's brief: an adjacent defect, a fix of a wider class, or a hardening that a reviewer found. It names the item that it came from, each piece of remaining work, and why the Run did not do it. It goes to triage like any other new item.
+_Avoid_: Follow-up ticket (**Follow-up** names the work on an open pull request), spin-off, child ticket
+
 **Workspace**:
 A repo registered with the daemon under a minted `WorkspaceId`: a checkout path bound to an issue tracker and, optionally, a source control provider, plus workflow and operation settings. Checkout path is a re-binding hint, never identity. The unit of isolation and per-repo configuration.
 When either Engine port uses GitHub, its `owner/repository` is runtime data derived from the checkout's selected worktree remote (`origin` by default). It is not a second configurable repository.
