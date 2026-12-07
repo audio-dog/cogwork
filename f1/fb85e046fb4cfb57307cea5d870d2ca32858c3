@@ -1,0 +1,141 @@
+apps/cli/src/platform-git-repository.test.ts
+  s_6a94d0bf5336b6::t_ee46606d47b653 333-350
+apps/cli/src/platform.ts
+  s_6a94d0bf5336b6::t_00b45a72f99b64 249-252
+docs/spec/customizable-workflows-the-attention-surface.md
+  s_6a94d0bf5336b6::t_dee81129d5fea5 8
+packages/engine/GLOSSARY-daemon.md
+  s_6a94d0bf5336b6::t_76349a43eb9557 36
+packages/engine/GLOSSARY-runs.md
+  s_6a94d0bf5336b6::t_b9f610104e08b9 58
+packages/engine/operating-instructions/shared/stack-rules/STACK-RULES.md
+  s_6a94d0bf5336b6::t_81e317953b7bc6 22-41
+packages/engine/src/clock-source.test.ts
+  s_6a94d0bf5336b6::t_5631f33445c484 112
+packages/engine/src/daemon-composition-attention.test.ts
+  s_6a94d0bf5336b6::t_702a0a52443460 1-56
+packages/engine/src/daemon-composition-fixtures.ts
+  s_6a94d0bf5336b6::t_2e78197ef57af9 106,126,215
+packages/engine/src/daemon-engine.ts
+  s_6a94d0bf5336b6::t_da29918e9452c7 289-296
+packages/engine/src/git.test.ts
+  s_6a94d0bf5336b6::t_b1c97f17b8481a 17
+packages/engine/src/git.ts
+  s_6a94d0bf5336b6::t_72a7ff1d3edd48 78-83
+packages/engine/src/github/client-issues.test.ts
+  s_6a94d0bf5336b6::t_c3bf8663e80bf3 394-464
+packages/engine/src/github/client-issues.ts
+  s_6a94d0bf5336b6::t_0e8336111e010f 73-75,87,105,108-118,144,146-148
+packages/engine/src/github/client-responses.ts
+  s_6a94d0bf5336b6::t_4eca93cf948c5a 66-69,232
+packages/engine/src/github/client-transport.test.ts
+  s_6a94d0bf5336b6::t_2c5fb11d3db68f 318-334
+packages/engine/src/github/client-transport.ts
+  s_6a94d0bf5336b6::t_01e30c0670fec7 257,271-272,275,286-298,445
+packages/engine/src/github/client.test.ts
+  s_6a94d0bf5336b6::t_465711b4e7d0c8 2,4,8,10-26,39-65,68-76
+packages/engine/src/github/client.ts
+  s_6a94d0bf5336b6::t_b7158e4668ef57 19,21-27,218-222,275-283,292-299,310-311,313,315-316
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_6a94d0bf5336b6::t_9dcfc380cf850b 354
+packages/engine/src/github/provider-stacks.ts
+  s_6a94d0bf5336b6::t_fe1924a43ffb80 34
+packages/engine/src/github/provider.test.ts
+  s_6a94d0bf5336b6::t_ddfcc32279cde6 214-218,220-282
+packages/engine/src/github/provider.ts
+  s_6a94d0bf5336b6::t_f6d2c77a8cd739 419-421
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_2bd0a9dd23cccf::t_f64ed94f5e25a8 184-185,188-189
+packages/engine/src/github/trigger-source-blocker-pull-requests.test.ts
+  s_6a94d0bf5336b6::t_233e1e1e5ff2ab 44
+packages/engine/src/github/trigger-source-pull-request-scope.test.ts
+  s_6a94d0bf5336b6::t_d85a2c7f046368 9,20,27-28,33,37-49,57-59,62,67-68,70-73,87,97-98,103,118,120,123,125,129,131-132,137,142-157,160,164,169,178-200,202-204
+packages/engine/src/linear/trigger-source.test.ts
+  s_6a94d0bf5336b6::t_1cea35d4345615 383
+packages/engine/src/publish-pull-request-tool.ts
+  s_6a94d0bf5336b6::t_63f14bed1be1b8 6
+packages/engine/src/pull-request-publication-fixtures.ts
+  s_6a94d0bf5336b6::t_0852b75b757113 48
+packages/engine/src/pull-request-publication.ts
+  s_6a94d0bf5336b6::t_6cb03ddf8e9d43 26,347
+packages/engine/src/source-control.ts
+  s_6a94d0bf5336b6::t_8f332d1ab62481 46-50,57,137,225
+packages/engine/src/stack-selection.ts
+  s_6a94d0bf5336b6::t_5b204cf6c95d20 67-71,74-78,82
+packages/engine/src/stack-state-tool.test.ts
+  s_6a94d0bf5336b6::t_8eedce55feae29 1-323
+packages/engine/src/stack-state-tool.ts
+  s_6a94d0bf5336b6::t_47facd937150ed 1-109
+packages/engine/src/testing/git-invocation-counting.test.ts
+  s_6a94d0bf5336b6::t_2753083348add8 18,50,70,93
+packages/engine/src/testing/git-invocation-counting.ts
+  s_6a94d0bf5336b6::t_9cbc989b2be65c 30,83-84
+packages/engine/src/tracker-trigger-source-stack.ts
+  s_6a94d0bf5336b6::t_5a594d3546db43 17
+packages/engine/src/trigger-observation-admit.ts
+  s_6a94d0bf5336b6::t_c1212412ae057f 93,192-194,196-198
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_6a94d0bf5336b6::t_e55e952199e93e 231
+packages/engine/src/trigger-observation-assignees.ts
+  s_6a94d0bf5336b6::t_11e22bde52f1d8 10,21-28,42-46,51,83,94-102,124,129,133-135,145,154-158
+packages/engine/src/trigger-observation-condition-state.test.ts
+  s_6a94d0bf5336b6::t_89b5c5f9da5e55 2,10,26,57-68,382-465
+packages/engine/src/trigger-observation-condition-state.ts
+  s_6a94d0bf5336b6::t_2e0e1404a3e380 41-50,133,201-210
+packages/engine/src/trigger-observation-fixtures.ts
+  s_6a94d0bf5336b6::t_1d957fa474a547 213-215,247-251,269
+packages/engine/src/trigger-observation-sweep.ts
+  s_6a94d0bf5336b6::t_eb12af0355c296 229-230,235,243
+packages/engine/src/trigger-observation.ts
+  s_6a94d0bf5336b6::t_fb1a2ce9d360e2 26-32,52,123-124,140
+packages/engine/src/trigger-source.ts
+  s_6a94d0bf5336b6::t_46e509326d4087 145
+packages/engine/src/workflow-action-entry.ts
+  s_6a94d0bf5336b6::t_d45ba699180838 98
+packages/engine/src/workflow-actions-publication.ts
+  s_6a94d0bf5336b6::t_81c2c797cf94a9 75
+packages/engine/src/workflow-attention.test.ts
+  s_6a94d0bf5336b6::t_cea6d33708e19a 28,31,164-171,285-300,406-419
+packages/engine/src/workflow-attention.ts
+  s_6a94d0bf5336b6::t_0006612e461a60 24,205-210,243-244,259
+packages/engine/src/workflow-run-checkout.test.ts
+  s_6a94d0bf5336b6::t_e8ef12e37062e5 129
+packages/engine/src/workflow-run-engine-tools.ts
+  s_6a94d0bf5336b6::t_dab6c69d4b8959 16,62-65,71-90,93,95,99-109,133
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  s_6a94d0bf5336b6::t_3148cebf88ceaa 257-262,264-278
+packages/engine/src/workspace-registry-fixtures.ts
+  s_6a94d0bf5336b6::t_1e79ef578dbb68 37
+packages/engine/src/worktree-fixtures.ts
+  s_6a94d0bf5336b6::t_c1beb81b1cf119 98,156-157
+packages/engine/src/worktree-link-key.ts
+  s_6a94d0bf5336b6::t_5e2fe2476baa01 3,23-32
+packages/engine/src/worktree-setup-tool.ts
+  s_6a94d0bf5336b6::t_e8e93d01a6e27b 17
+packages/engine/src/worktree.ts
+  s_6a94d0bf5336b6::t_f1606166a182bc 2,389-420,528
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f1fb85e046fb4cfb57307cea5d870d2ca32858c3",
+  "prompts": {},
+  "sessions": {
+    "s_2bd0a9dd23cccf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "709cca44-7a3f-4afe-bce2-44c9520ce122",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6a94d0bf5336b6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "16729a9e-61d3-47b0-91a5-fe25088df070",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
