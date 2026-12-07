@@ -21,6 +21,7 @@ import {
   trustedPull,
   noStackedOn,
   pullClientLayer,
+  steadyBranchTip,
   workspaceId,
 } from "./trigger-source-fixtures";
 
@@ -88,6 +89,7 @@ describe("GitHub pull request Condition state", () => {
           Layer.mock(GitHubClient, {
             authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
             collaboratorPermission,
+            branchTip: steadyBranchTip,
             listPulls,
             listCheckRuns: () =>
               Effect.succeed([
@@ -146,6 +148,7 @@ describe("GitHub pull request Condition state", () => {
         Layer.mock(GitHubClient, {
           authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
           collaboratorPermission,
+          branchTip: steadyBranchTip,
           listPulls: () => Effect.succeed([trustedPull]),
           listCheckRuns: () =>
             Effect.succeed([
@@ -204,6 +207,7 @@ describe("GitHub pull request Condition state", () => {
         Layer.mock(GitHubClient, {
           authenticatedLogin: () => Effect.succeed("cogwork[bot]"),
           collaboratorPermission,
+          branchTip: steadyBranchTip,
           listPulls: () => Effect.succeed([trustedPull]),
           listCheckRuns: checksPassingAfterFirstRead,
           getPull: (_target, number) => Effect.succeed(pullDetail(number, "clean")),

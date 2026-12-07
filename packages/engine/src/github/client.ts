@@ -13,6 +13,7 @@ import type * as Redacted from "effect/Redacted";
 import type { IssueTrackerError } from "../issue-tracker";
 import type { PullRequestStack } from "../source-control";
 import { actionsJobLogExcerpt } from "./actions-job-log";
+import * as BranchClient from "./client-branches";
 import * as IssueClient from "./client-issues";
 import * as PullClient from "./client-pulls";
 import { decodeAuthenticatedUser, decodeCollaboratorPermission } from "./client-responses";
@@ -263,6 +264,7 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
   const issues = IssueClient.make(transport);
   const pulls = PullClient.make(transport);
   const stacks = StackClient.make(transport);
+  const branches = BranchClient.make(transport);
   const actionsJobLogExcerpts = yield* Cache.makeWith(readActionsJobLogExcerpt, {
     capacity: actionsJobLogCapacity,
     timeToLive: actionsJobLogTimeToLive,
@@ -287,6 +289,7 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     ...issues,
     ...pulls,
     ...stacks,
+    ...branches,
     verifyCredential: (token: Redacted.Redacted<string>) =>
       execute(HttpClientRequest.get("https://api.github.com/user"), token, (response) => response.json).pipe(
         Effect.mapError((error) => error.error),

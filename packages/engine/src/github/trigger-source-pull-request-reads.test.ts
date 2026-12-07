@@ -67,7 +67,7 @@ type RequestCounts = ReadonlyMap<number, ReadonlyMap<string, number>>;
 const countedAt = (counts: RequestCounts, poll: number, read: string) =>
   new Map(counts).set(poll, new Map(counts.get(poll)).set(read, (counts.get(poll)?.get(read) ?? 0) + 1));
 
-const scenarioOf = (openPulls: number, target: PullScript) => {
+const scenarioOf = (openPulls: number, target: PullScript, baseTip: (poll: number) => string) => {
   const poll = Ref.makeUnsafe(0);
   const requests = Ref.makeUnsafe<RequestCounts>(new Map());
   const reports = Ref.makeUnsafe<ReadonlyArray<Report>>([]);
@@ -113,6 +113,7 @@ const scenarioOf = (openPulls: number, target: PullScript) => {
   });
   const client = pullClientLayer({
     listPulls: () => Ref.updateAndGet(poll, (current) => current + 1).pipe(Effect.map(pullsAt)),
+    branchTip: (_target, branch) => request(`${branch} tip`, baseTip),
     listCheckRuns: (_target, headSha) =>
       request("checks", (current) => scriptOf(Number(headSha.split("-")[1])).checks(current)),
     getPull: (_target, number) =>
@@ -125,8 +126,10 @@ const scenarioOf = (openPulls: number, target: PullScript) => {
   return { client, observePolls };
 };
 
-const observePolls = (openPulls: number, target: PullScript, polls: number) => {
-  const scenario = scenarioOf(openPulls, target);
+const steadyBase = (_poll: number) => "main-1";
+
+const observePolls = (openPulls: number, target: PullScript, polls: number, baseTip = steadyBase) => {
+  const scenario = scenarioOf(openPulls, target, baseTip);
   return scenario.observePolls(polls).pipe(Effect.provide(scenario.client));
 };
 
@@ -138,6 +141,7 @@ describe("GitHub pull request reads", () => {
         const { requests } = yield* observePolls(10_000, unchanged, 2);
 
         assert.deepStrictEqual(Object.fromEntries(requests.get(2) ?? []), {
+          "main tip": 1,
           checks: 14,
           detail: 14,
           comments: 14,
@@ -191,11 +195,29 @@ describe("GitHub pull request reads", () => {
       },
       reported: "conflict:head-42:base-2",
     },
-  ])("reports $case in the next poll, outside the rolling full read", ({ target, reported }) =>
+    {
+      case: "a conflict after its base branch moved, on an unchanged pull request",
+      target: { ...unchanged, mergeability: (poll: number) => (poll === 1 ? "clean" : "dirty") },
+      baseTip: (poll: number) => `main-${poll}`,
+      reported: "conflict:head-42:base-sha",
+    },
+  ])("reports $case in the next poll, outside the rolling full read", ({ target, baseTip, reported }) =>
     Effect.gen(function* () {
-      const { reports } = yield* observePolls(42, target, 2);
+      const { reports } = yield* observePolls(42, target, 2, baseTip);
 
       assert.deepStrictEqual(reports, [{ poll: 2, revisions: reported }]);
+    }),
+  );
+
+  it.effect("reports a conflict on a moved base branch in the poll after GitHub computes it", () =>
+    Effect.gen(function* () {
+      const target = {
+        ...unchanged,
+        mergeability: (poll: number) => ["clean", "unknown"][poll - 1] ?? "dirty",
+      };
+      const { reports } = yield* observePolls(50, target, 3, (poll) => (poll === 1 ? "main-1" : "main-2"));
+
+      assert.deepStrictEqual(reports, [{ poll: 3, revisions: "conflict:head-50:base-sha" }]);
     }),
   );
 
