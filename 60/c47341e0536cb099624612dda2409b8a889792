@@ -1,0 +1,227 @@
+packages/engine/src/park-notice.ts
+  s_671c1e68846590::t_d37abdb8291a82 11,81
+packages/engine/src/provider-trigger-source.ts
+  s_671c1e68846590::t_529b2d2a35f40b 12,158-160,172-175
+packages/engine/src/source-control.ts
+  s_671c1e68846590::t_e007de8b688e77 18,124,127,130,135,139,143,147,151,156,162,168,174,181,187,192,196,204
+packages/engine/src/time.ts
+  s_0793d73a3ff2f5::t_4fc7a4b3642808 1,3,6-8
+packages/engine/src/workflow-action-entry.ts
+  s_671c1e68846590::t_bc2de441b9b513 20,68,89
+packages/engine/src/workflow-action-plan.ts
+  s_671c1e68846590::t_bd5ccdf0dc5f14 34,138-140,431-434
+apps/cli/src/commands.test.ts
+  s_c2dee5d2543a35::t_911cab1565b85e 112
+apps/cli/src/status.test.ts
+  s_c2dee5d2543a35::t_e5d7bb956c344f 4,28-52
+apps/cli/src/status.ts
+  s_c2dee5d2543a35::t_7114e76fb4c928 4,11-12,53-67,91
+packages/contracts/src/daemon.ts
+  s_9c5c3fdce4cc44::t_cad025cb661eb6 203-221,232-235
+packages/engine/GLOSSARY-daemon.md
+  s_c2dee5d2543a35::t_4bfab72972d810 14,18,22
+packages/engine/src/commands.test.ts
+  s_8c845558195e95::t_36b313b0214ed0 25,49
+packages/engine/src/connection-verify.test.ts
+  s_101c373e12af62::t_01441c4f1997fc 14,38
+packages/engine/src/coordination-stacked-on.test.ts
+  s_8c845558195e95::t_48b24a37974b4a 29,93
+packages/engine/src/daemon-engine.ts
+  s_e89ab5114658f3::t_2786eb7b4ec12d 47,148-149,297
+packages/engine/src/daemon-handlers.ts
+  s_e89ab5114658f3::t_18c593bf0dbbb6 48,86
+packages/engine/src/daemon.ts
+  s_101c373e12af62::t_e03abfbfa2700d 21,35,70
+packages/engine/src/event-publisher.test.ts
+  s_c2dee5d2543a35::t_c39234130f8176 28,110-114
+packages/engine/src/github/client-fixtures.ts
+  s_c2dee5d2543a35::t_d78670db9e5798 7-8,57-61
+packages/engine/src/github/client-issues.ts
+  s_c2dee5d2543a35::t_49ff7a9691715d 8,40,118,197,221,273,309,395
+packages/engine/src/github/client-pull-requests.test.ts
+  s_c2dee5d2543a35::t_930f62898c641a 21-22,56-63
+packages/engine/src/github/client-pulls.ts
+  s_8c845558195e95::t_a8c8737ba41d31 8,107,134,167,224,248,442
+packages/engine/src/github/client-request-budget.test.ts
+  s_101c373e12af62::t_84bb3fb998cb9c 1-103
+packages/engine/src/github/client-transport.test.ts
+  s_c2dee5d2543a35::t_40cd5f293b5236 8,33
+packages/engine/src/github/client.ts
+  s_c2dee5d2543a35::t_0ff20cfc50c63a 1,14,196,199,206,220,223,230,254,267,281-289
+packages/engine/src/github/host.test.ts
+  s_3ad1415faac1b2::t_8fe6e17e0af76a 18,92
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_c2dee5d2543a35::t_741a292370376f 19,154,176,201,219,247,268,290
+packages/engine/src/github/provider.test.ts
+  s_8c845558195e95::t_56ffc732a1be8d 24,151
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_c2dee5d2543a35::t_274baaeb1fb165 15,19,438-440
+packages/engine/src/issue-search-tool.ts
+  s_9e10aa9b5f6dfc::t_963672a3ba4943 8,59-61
+packages/engine/src/issue-tracker-router.test.ts
+  s_8c845558195e95::t_11eca87118679f 14,134-137,360
+packages/engine/src/issue-tracker.ts
+  s_c2dee5d2543a35::t_afc01192b4560b 17,116,122,127,132,136,140,151-152,163,192-194
+packages/engine/src/linear/client-issue-reads.ts
+  s_8c845558195e95::t_13d4525a3d79b4 7,110,239,267
+packages/engine/src/linear/client-transport.ts
+  s_3ad1415faac1b2::t_74f6d6adab25c2 5,11,57-70,72-76,79-81,84-89,110,117-120,141,176
+packages/engine/src/linear/client.test.ts
+  s_3ad1415faac1b2::t_bc50f7ca7f9cca 11-13,30-34,184-215
+packages/engine/src/linear/client.ts
+  s_8c845558195e95::t_cf101a18e4cb10 10,140,153,284
+packages/engine/src/linear/host.test.ts
+  s_c2dee5d2543a35::t_27b2c294e0637a 30-31,60,118-123,153,182,197,210,236,426,440,457,482,492
+packages/engine/src/linear/host.ts
+  s_c2dee5d2543a35::t_b05784a04a4023 23,146
+packages/engine/src/performance-issue-filer.ts
+  s_c2dee5d2543a35::t_79a4623894a092 11,35,39-44,246-248
+packages/engine/src/provider-polling-stream.test.ts
+  s_66ff5bc65adb28::t_558115b5e239ca 165-195
+packages/engine/src/provider-polling-stream.ts
+  s_31d79d2567bc1f::t_c0a23b2277e1cc 213-222,390-394
+packages/engine/src/publish-pull-request-tool-fixtures.ts
+  s_66ff5bc65adb28::t_f6b12dbe68b595 36,47-48,67,121-122
+packages/engine/src/publish-pull-request-tool.test.ts
+  s_66ff5bc65adb28::t_e04df93d31f8ab 13,30,200-220
+packages/engine/src/pull-request-publication-verify.test.ts
+  s_c2dee5d2543a35::t_f78268f6ad189e 27,98,154
+packages/engine/src/pull-request-tool.ts
+  s_9e10aa9b5f6dfc::t_794dad2921c5fe 8,41-46
+packages/engine/src/run-preparation.test.ts
+  s_c2dee5d2543a35::t_89b4b9bf69f06a 53,298,314
+packages/engine/src/start-over-fixtures.ts
+  s_8c845558195e95::t_41870329744464 36,183
+packages/engine/src/testing/engine-test-layer.ts
+  s_8806fce4683579::t_17f55986a18f70 11,52
+packages/engine/src/testing/request-caller.ts
+  s_c2dee5d2543a35::t_898045e97ad87b 1-5
+packages/engine/src/tracker-trigger-source-stack.ts
+  s_c2dee5d2543a35::t_e3b32024606f5f 6,33
+packages/engine/src/tracker-trigger-source.ts
+  s_c2dee5d2543a35::t_09e70e94dfc529 16,27,223,451-453
+packages/engine/src/trigger-observation-admit.ts
+  s_c2dee5d2543a35::t_a0ab5a7d6549e0 18,207,209-210,245
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_c2dee5d2543a35::t_df9769cb886364 46,253
+packages/engine/src/trigger-observation-sweep.ts
+  s_8c845558195e95::t_536dcd15864a82 16,141-144,242,247-250
+packages/engine/src/workflow-actions-issue.test.ts
+  s_c2dee5d2543a35::t_dcca10c93fabb8 41,247
+packages/engine/src/workflow-actions-slack.test.ts
+  s_c2dee5d2543a35::t_87cc7fea1ebfe7 21,95,105
+packages/engine/src/workflow-actions-source-control.test.ts
+  s_c2dee5d2543a35::t_ade072fa26d3d6 26,146,175,188
+packages/engine/src/workflow-run-approval.test.ts
+  s_c2dee5d2543a35::t_9b6839d8e4382d 44,394
+packages/engine/src/workflow-run-engine-tools.ts
+  s_9e10aa9b5f6dfc::t_becdc903b4fa91 20,91
+packages/engine/src/workflow-run-execution-context.ts
+  s_c2dee5d2543a35::t_1f711547111a24 9,42
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  s_c2dee5d2543a35::t_dcc9c0073d1a2a 43,462
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "60c47341e0536cb099624612dda2409b8a889792",
+  "prompts": {},
+  "sessions": {
+    "s_0793d73a3ff2f5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "485c1213-251a-4fe0-be6f-47839455c554",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_101c373e12af62": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a0d46b30c9c51c781",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_31d79d2567bc1f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a216e9c8df3d64dcc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_3ad1415faac1b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fcf93f30-1cbc-4a43-8b15-614b6ac3ed79",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_66ff5bc65adb28": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e9f1206c-2f03-4173-acf1-335bc5b9994c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_671c1e68846590": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "3da36cf9-def4-4529-b618-a1444ff1bfc4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8806fce4683579": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a3ecbfe80c46b514c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8c845558195e95": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc37f120-3eb0-41a4-89ba-e4425c41ec47",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_9c5c3fdce4cc44": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d46550b-df37-4851-9f1e-107d8e4c72c7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_9e10aa9b5f6dfc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ada11a1-ab77-4b5f-9b1b-819dee8fdc53",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c2dee5d2543a35": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9849b655-73c8-48ca-9a45-40f0f842bba2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e89ab5114658f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a2de256beb3ab9055",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
