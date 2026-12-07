@@ -62,7 +62,7 @@ describe("worktree setup sandbox", () => {
     ]);
   });
 
-  it.effect("runs a setup command under sandbox-exec, confined to the worktree's real path", () =>
+  it.effect("runs a setup command under sandbox-exec with pnpm's directories in the worktree", () =>
     Effect.gen(function* () {
       const worktreeFs = yield* WorktreeFs.WorktreeFs;
 
@@ -74,6 +74,13 @@ describe("worktree setup sandbox", () => {
       assert.strictEqual(command.options.cwd, "/wt");
       assert.include(command.args, "-DWORKTREE=/private/wt");
       assert.deepStrictEqual(command.args.slice(-4), ["--", "/bin/sh", "-c", "pnpm install"]);
+      assert.deepStrictEqual(command.options.env, {
+        PNPM_HOME: "/private/wt/node_modules/.pnpm-home",
+        pnpm_config_store_dir: "/private/wt/node_modules/.pnpm-store",
+        pnpm_config_cache_dir: "/private/wt/node_modules/.pnpm-cache",
+        pnpm_config_state_dir: "/private/wt/node_modules/.pnpm-state",
+      });
+      assert.isTrue(command.options.extendEnv);
     }).pipe(
       Effect.provide(
         seatbeltWorktreeFsLayer({

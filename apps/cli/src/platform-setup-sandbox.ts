@@ -49,6 +49,17 @@ const refusedEscapes = [
   `(deny file-ioctl (ioctl-command ${terminalInputInjection}))`,
 ];
 
+// pnpm 12 reads `pnpm_config_*` and ignores `npm_config_*`. When the shared store refuses a write it
+// does not move the store: it retries for about 90 seconds and then fails. A `packageManager` pin
+// downloads that pnpm version into PNPM_HOME. `node_modules` is pnpm's own fallback store location,
+// and repositories ignore it.
+const pnpmDirectoriesIn = (worktree: string) => ({
+  PNPM_HOME: `${worktree}/node_modules/.pnpm-home`,
+  pnpm_config_store_dir: `${worktree}/node_modules/.pnpm-store`,
+  pnpm_config_cache_dir: `${worktree}/node_modules/.pnpm-cache`,
+  pnpm_config_state_dir: `${worktree}/node_modules/.pnpm-state`,
+});
+
 export const seatbeltArguments = (worktree: string, temporaryDirectory: string) => {
   const writable = {
     WORKTREE: worktree,
@@ -96,7 +107,7 @@ export const seatbeltSetupSandboxLayer = Layer.effect(
       return ChildProcess.make(
         sandboxExecutable,
         [...seatbeltArguments(realWorktree, realTemporaryDirectory), "--", ...argv],
-        { cwd: worktree },
+        { cwd: worktree, env: pnpmDirectoriesIn(realWorktree), extendEnv: true },
       );
     });
 
