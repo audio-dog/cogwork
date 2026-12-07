@@ -11,10 +11,16 @@ import type * as ChildProcess from "effect/process/ChildProcess";
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
 
 import { describe, recoverNotFound } from "./platform-failure";
-import { SetupSandbox } from "./platform-setup-sandbox";
+import { isNestedSandboxRefusal, nestedSandboxMessage, SetupSandbox } from "./platform-setup-sandbox";
 import { captureWith, timeoutMessage } from "./platform-subprocess";
 
 const setupCommandDeadline = "30 minutes";
+
+interface CaptureResult {
+  readonly exitCode: number;
+  readonly stdout: string;
+  readonly stderr: string;
+}
 
 const linkScript = 'mkdir -p -- "$1" && rm -f -- "$2" && ln -s -- "$3" "$2"';
 
@@ -83,12 +89,29 @@ export const worktreeFsLayer = Layer.effect(
       );
     };
 
+    const exitFailure = (operation: string, result: CaptureResult) =>
+      isNestedSandboxRefusal(result)
+        ? new WorktreeFs.WorktreeFsError({
+            operation,
+            message: nestedSandboxMessage,
+            exitCode: result.exitCode,
+            retryable: false,
+          })
+        : new WorktreeFs.WorktreeFsError({
+            operation,
+            message: result.stderr.trim() || result.stdout.trim() || `exited with code ${result.exitCode}`,
+            exitCode: result.exitCode,
+            output: `${result.stdout}${result.stderr}`,
+            retryable: false,
+          });
+
     const captureAs = (operation: string) => (command: ChildProcess.Command) =>
       capture(command).pipe(Effect.mapError(fail(operation)));
 
     const runConfined = (operation: string, worktree: string, argv: readonly [string, ...Array<string>]) =>
       sandbox.confine(operation, worktree, argv).pipe(
         Effect.flatMap(captureAs(operation)),
+        Effect.scoped,
         Effect.timeoutOrElse({
           duration: setupCommandDeadline,
           orElse: () =>
@@ -98,18 +121,7 @@ export const worktreeFsLayer = Layer.effect(
               retryable: true,
             }),
         }),
-        Effect.flatMap((result) =>
-          result.exitCode === 0
-            ? Effect.void
-            : new WorktreeFs.WorktreeFsError({
-                operation,
-                message:
-                  result.stderr.trim() || result.stdout.trim() || `exited with code ${result.exitCode}`,
-                exitCode: result.exitCode,
-                output: `${result.stdout}${result.stderr}`,
-                retryable: false,
-              }),
-        ),
+        Effect.flatMap((result) => (result.exitCode === 0 ? Effect.void : exitFailure(operation, result))),
       );
 
     return {

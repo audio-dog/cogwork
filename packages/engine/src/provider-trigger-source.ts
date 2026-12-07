@@ -185,6 +185,8 @@ export const providerSubject = (title: string | undefined, url: string | null) =
 
 export const providerModifiedSinceGraceMillis = 30_000;
 export const providerPollInterval = Duration.seconds(60);
+export const fullPassPolls =
+  Duration.toMillis(Duration.minutes(15)) / Duration.toMillis(providerPollInterval);
 const pollIntervalMillis = Duration.toMillis(providerPollInterval);
 const zeroCatchUpGraceMillis = pollIntervalMillis + providerModifiedSinceGraceMillis;
 
@@ -209,7 +211,7 @@ export const workspaceSubscriptions = <A extends { readonly workspaces: Readonly
 
 export const isolateProviderItemRead = <A, R>(
   details: { readonly source: TriggerSourceId; readonly workspace: WorkspaceId; readonly item: string },
-  read: Effect.Effect<ReadonlyArray<A>, IssueTrackerError, R>,
+  read: Effect.Effect<A, IssueTrackerError, R>,
 ) =>
   read.pipe(
     Effect.tapError((error) =>

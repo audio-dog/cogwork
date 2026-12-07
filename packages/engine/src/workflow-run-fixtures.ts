@@ -21,6 +21,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
+import * as BranchLease from "./branch-lease";
 import { ContextAssembler } from "./context-assembler";
 import { Coordination, type CoordinationService, fold } from "./coordination";
 import * as CredentialStore from "./credential-store";
@@ -165,6 +166,7 @@ export const resultEvent = (object: StructuredOutputCompleteValue["object"]) =>
 
 export const requirements = Layer.mergeAll(
   engineTestLayer(),
+  BranchLease.layer,
   Layer.succeed(Principal, { id: localOwnerId }),
   emptyIssueTrackerLayer,
   Layer.succeed(WorkspaceRegistry, readOnlyRegistry(emptyRegistry)),

@@ -1,10 +1,20 @@
-import { BranchName, WorkflowDocument, WorkspaceConfig, type WorktreeConfig } from "@cogwork/contracts";
+import {
+  BranchName,
+  RunId,
+  WorkflowDocument,
+  WorkItemId,
+  WorkspaceConfig,
+  type WorktreeConfig,
+} from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
+import * as Scope from "effect/Scope";
 
+import { BranchLease } from "./branch-lease";
 import { emptyRegistry, type RegisteredWorkspace } from "./projector";
 import { RunLedger } from "./run-ledger";
 import { TriggerObservation } from "./trigger-observation";
@@ -147,6 +157,42 @@ describe("WorkflowRun Worktree setup readiness", () => {
       const { attempt } = yield* worktreeSetupProgram("full", workspaceWith(worktrees));
 
       assert.deepStrictEqual(yield* attempt(), { ...admitted, tools, worktrees: 1 });
+    }).pipe(Effect.provide(testLayer), Effect.scoped),
+  );
+});
+
+describe("WorkflowRun Branch lease", () => {
+  const holder = { run: RunId.make("run-holder"), workItem: WorkItemId.make("issue:review:%2342") };
+
+  it.effect("holds a writable Run while another Run leases its branch, then admits it", () =>
+    Effect.gen(function* () {
+      const { attempt } = yield* worktreeSetupProgram("full", workspaceWith({ setup: "not-needed" }));
+      const holderScope = yield* Scope.make();
+      yield* Effect.flatMap(BranchLease, ({ take }) =>
+        take({ workspace: reviewWorkspace.config.id, branch: BranchName.make("workflow") }, holder),
+      ).pipe(Scope.provide(holderScope));
+
+      const waiting = yield* attempt();
+      yield* Scope.close(holderScope, Exit.void);
+      const ready = yield* attempt();
+      const afterReady = yield* attempt();
+
+      assert.deepStrictEqual(
+        { waiting, ready, afterReady },
+        {
+          waiting: {
+            outcome: "waiting",
+            tools: null,
+            rejection: "Run run-holder of issue:review:%2342 holds the lease of branch workflow",
+            claims: 0,
+            attempts: 0,
+            parks: 0,
+            worktrees: 0,
+          },
+          ready: { ...admitted, tools: [], worktrees: 1 },
+          afterReady: { ...admitted, tools: [], claims: 2, attempts: 2, worktrees: 2 },
+        },
+      );
     }).pipe(Effect.provide(testLayer), Effect.scoped),
   );
 });
