@@ -1,0 +1,85 @@
+apps/cli/src/credentials-connection.test.ts
+  s_dac9466b6e3c61::t_8108233f3ee47a 2,24
+apps/cli/src/credentials.ts
+  s_dac9466b6e3c61::t_82d265c85690d0 2,22-23,25,43,54,100-102
+apps/cli/src/platform-fixtures.ts
+  s_dac9466b6e3c61::t_3e9510c1a7cdd0 207,215,223,226-249
+apps/cli/src/platform-setup-sandbox.test.ts
+  s_dac9466b6e3c61::t_fb67c242a8b793 2-3,10,16-17,22,24-27,33-35,41-49,51,57-110,112-160,162-163,165,167-172,174-176,178-179,197-292
+apps/cli/src/platform-setup-sandbox.ts
+  s_dac9466b6e3c61::t_884e5883455d7f 6-7,9-10,13,20,42,53,56-63,72-76,80-138,140-180
+apps/cli/src/platform-worktree-fs.test.ts
+  s_dac9466b6e3c61::t_0b70a18e237ea9 47,52-55
+apps/cli/src/platform-worktree-fs.ts
+  s_dac9466b6e3c61::t_cd0a00e3d0505d 14,19-24,92-107,114,124
+apps/cli/src/platform.ts
+  s_dac9466b6e3c61::t_081a8a81012684 344-345,347-350
+apps/cli/src/rpc.ts
+  s_dac9466b6e3c61::t_6e613d56b62ce8 376
+apps/cli/src/worktree-commands.ts
+  s_dac9466b6e3c61::t_5cc2ef183096f3 16,50-60,63,74,83,88,98,105,111,119
+configs/sensor/count-worktree-git-invocations.ts
+  s_dac9466b6e3c61::t_57255f8986600e 15,53,57-58
+docs/spec/customizable-workflows-trigger-observation.md
+  s_dac9466b6e3c61::t_d3d7cd102fc546 7-13
+packages/engine/src/branch-lease.test.ts
+  s_dac9466b6e3c61::t_919122a8ec35bb 1-75
+packages/engine/src/branch-lease.ts
+  s_dac9466b6e3c61::t_aadb6f023deb35 1-66
+packages/engine/src/credential-store-file.ts
+  s_dac9466b6e3c61::t_2b75f5a75024b6 1-37
+packages/engine/src/credential-store.ts
+  s_dac9466b6e3c61::t_33ac34e26e1521 345-349,352,445-449
+packages/engine/src/daemon-engine.ts
+  s_dac9466b6e3c61::t_388da79b3cce1b 19,284
+packages/engine/src/github/cli-credential.test.ts
+  s_dac9466b6e3c61::t_16eec66021dce7 11,40-46,88,94,109,115,134,158-164,184,198-199,203-204,244-359
+packages/engine/src/github/cli-credential.ts
+  s_dac9466b6e3c61::t_f3f88dc91d50e3 10,20-22,29,33-40,44-80,87,102,114,124,128-130,132-145,147-151,159,169,171-172,177,181-209,213-215
+packages/engine/src/github/client-transport.test.ts
+  s_dac9466b6e3c61::t_ecd8e24c0a127e 5-6,9-16,20-27,261-352
+packages/engine/src/github/client-transport.ts
+  s_dac9466b6e3c61::t_c890053972b3c2 300-308,310-318
+packages/engine/src/github/pull-request-read-plan.ts
+  s_dac9466b6e3c61::t_2d9c59d36ebcf5 1-73
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_dac9466b6e3c61::t_b870680fbbbd0d 12,62-71,143,147-148,154-156,161,175,177-178,189-213,219,222,227,229,278,288-291,302,322-324,331-343,348-355,412,462,477-479,483-492,497-498
+packages/engine/src/github/trigger-source-pull-request-reads.test.ts
+  s_dac9466b6e3c61::t_1bf7fc07c406c4 1-212
+packages/engine/src/index.ts
+  s_dac9466b6e3c61::t_2ec819ea0c5d73 10
+packages/engine/src/linear/labelled-reads.ts
+  s_dac9466b6e3c61::t_d1ff32833514ca 8
+packages/engine/src/provider-trigger-source.ts
+  s_dac9466b6e3c61::t_e4301582a72237 188-189,214
+packages/engine/src/run-preparation.test.ts
+  s_dac9466b6e3c61::t_d3e255caaadb8d 28,160,258
+packages/engine/src/run-preparation.ts
+  s_dac9466b6e3c61::t_c3e6213628a879 27,43,148,169,268,276,309-346,374,377,405
+packages/engine/src/workflow-run-admission.ts
+  s_dac9466b6e3c61::t_6064dccab91bd8 37-42
+packages/engine/src/workflow-run-attempts.ts
+  s_dac9466b6e3c61::t_fd4f27356a940d 21,266-268,499
+packages/engine/src/workflow-run-fixtures.ts
+  s_dac9466b6e3c61::t_a6d71da57eab32 24,169
+packages/engine/src/workflow-run-worktree-setup.test.ts
+  s_dac9466b6e3c61::t_eeeb1b9c6dae32 1-8,12,15,17,163-198
+packages/engine/src/workflow-run.ts
+  s_dac9466b6e3c61::t_e25c0436640174 28,56,97,216-223,227-229,237
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1e101fd1236668a65ae661936ae9c52e99563518",
+  "prompts": {},
+  "sessions": {
+    "s_dac9466b6e3c61": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "8aa6cf2d-7ad6-4e60-aadf-183f335fa2a7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
