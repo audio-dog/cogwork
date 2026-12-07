@@ -28,6 +28,7 @@ import { HarnessReadinessCache } from "./harness-readiness";
 import { PluginManager } from "./plugin";
 import { WorkspaceRegistry } from "./registry-service";
 import { mcpServerSwitchedOn } from "./run-plan-mcp";
+import { worktreeSetupDeclared } from "./worktree-settings";
 
 export interface MachineReadinessSourceService {
   readonly current: Effect.Effect<MachineReadiness>;
@@ -145,6 +146,7 @@ export const make = Effect.gen(function* () {
       workspaces: registryState.workspaces.map(({ config }) => ({
         id: config.id,
         binds: [config.issueTracker.type, ...(config.sourceControl ? [config.sourceControl.type] : [])],
+        worktreeSetupDeclared: worktreeSetupDeclared(config.worktrees),
       })),
       connections: connectionOverview.connections.flatMap(({ system, connection, readiness }) =>
         connection === null ? [] : [connectionReadinessOf(system, readiness)],

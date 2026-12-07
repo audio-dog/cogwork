@@ -224,6 +224,7 @@ const declinesEmptyPullRequest = () => {
           {
             id: workspace.config.id,
             binds: ["github"],
+            worktreeSetupDeclared: true,
           },
         ],
         connections: [],

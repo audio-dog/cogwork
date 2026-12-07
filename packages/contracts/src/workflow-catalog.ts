@@ -58,7 +58,13 @@ export const WorkflowCatalog = Schema.Struct({
 export type WorkflowCatalog = typeof WorkflowCatalog.Type;
 
 export const MachineReadiness = Schema.Struct({
-  workspaces: Schema.Array(Schema.Struct({ id: WorkspaceId, binds: Schema.Array(TrimmedNonEmptyString) })),
+  workspaces: Schema.Array(
+    Schema.Struct({
+      id: WorkspaceId,
+      binds: Schema.Array(TrimmedNonEmptyString),
+      worktreeSetupDeclared: Schema.Boolean,
+    }),
+  ),
   connections: Schema.Array(
     Schema.Struct({
       system: TrimmedNonEmptyString,
