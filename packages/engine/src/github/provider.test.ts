@@ -18,10 +18,10 @@ import * as Result from "effect/Result";
 import type { RegisteredWorkspace } from "../projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "../registry-service";
 import { SourceControlProvider } from "../source-control";
+import { runCriticalCaller } from "../testing/request-caller";
 import { GitHubClient, type RawIssueComment, type RawPull } from "./client";
 import { wireCodec } from "./markers";
 import { layer } from "./provider";
-import { runCriticalCaller } from "../testing/request-caller";
 
 const actor = "cogwork-bot";
 const reviewer = "maintainer";

@@ -138,10 +138,9 @@ export const make = Effect.gen(function* () {
           workspace: workspace.config.id,
           subject: providerSubject(item.title, item.url),
           lastTouchedAtMillis,
-          loadWorkContext: tracker.readProse(workspace, item.id).pipe(
-            Effect.mapError(sweepFailure),
-            Effect.provideService(RequestCaller, "live-recheck"),
-          ),
+          loadWorkContext: tracker
+            .readProse(workspace, item.id)
+            .pipe(Effect.mapError(sweepFailure), Effect.provideService(RequestCaller, "maintenance")),
           assignees: item.assignees,
         },
       ];

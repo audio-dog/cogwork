@@ -31,6 +31,7 @@ import {
   openPullRequestIn,
   stackedOnBelow,
 } from "./pull-request-publication-fixtures";
+import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { emptyService as emptySourceControl, type ResolvedPullRequest } from "./source-control";
 import { actionEntryFor } from "./workflow-action-registry";
@@ -40,7 +41,6 @@ import { admission } from "./workflow-run-admissions-fixtures";
 import { decodeWorkItem, document, workflowServiceFor } from "./workflow-run-documents-fixtures";
 import { previousResultIssues, requirements, resultEvent, testProgram } from "./workflow-run-fixtures";
 import { PullRequestReadiness, WorktreeManager } from "./worktree";
-import { RequestCaller } from "./request-budget";
 
 const publishEntry = WorkflowCatalogKey.make("github.agent-publishes-pull-request");
 

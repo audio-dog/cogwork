@@ -58,16 +58,19 @@ const dispatchOnChange = Effect.fn("Daemon.dispatchOnChange")(function* () {
   );
 });
 
-const maintenanceTick = Effect.fn("Daemon.maintenanceHeartbeat")(function* () {
-  const publisher = yield* DaemonEventPublisher;
-  yield* publisher.publishWorkspaces();
-  yield* continueAfterHeartbeatFailure(
-    (yield* WorkflowRun).refreshReviewPlans(),
-    "review plan refresh failed",
-  );
-  yield* continueAfterHeartbeatFailure(parkItemsStackedOnClosed(), "stacked-on pull request check failed");
-  yield* maintainWorktrees();
-}, Effect.provideService(RequestCaller, "maintenance"));
+const maintenanceTick = Effect.fn("Daemon.maintenanceHeartbeat")(
+  function* () {
+    const publisher = yield* DaemonEventPublisher;
+    yield* publisher.publishWorkspaces();
+    yield* continueAfterHeartbeatFailure(
+      (yield* WorkflowRun).refreshReviewPlans(),
+      "review plan refresh failed",
+    );
+    yield* continueAfterHeartbeatFailure(parkItemsStackedOnClosed(), "stacked-on pull request check failed");
+    yield* maintainWorktrees();
+  },
+  Effect.provideService(RequestCaller, "maintenance"),
+);
 
 const maintenanceHeartbeat = (pollIntervalMillis: number) =>
   continueAfterHeartbeatFailure(maintenanceTick(), "maintenance heartbeat failed").pipe(

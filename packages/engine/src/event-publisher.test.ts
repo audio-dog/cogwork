@@ -21,11 +21,11 @@ import { DaemonEventPublisher, layer as eventPublisherLayer } from "./event-publ
 import { IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
+import { RequestCaller } from "./request-budget";
 import { Scheduler } from "./scheduler";
 import { emptyService, SourceControlProvider } from "./source-control";
 import { TriggerObservation } from "./trigger-observation";
 import { memoryLayer as workflowArtifactsLayer } from "./workflow-artifact-store";
-import { RequestCaller } from "./request-budget";
 
 const workspaceId = WorkspaceId.make("web");
 const workspace: RegisteredWorkspace = {

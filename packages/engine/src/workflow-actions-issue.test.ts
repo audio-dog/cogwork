@@ -25,6 +25,7 @@ import { Coordination, fold } from "./coordination";
 import { IssueTracker, makeEmpty } from "./issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import type { RegisteredWorkspace } from "./projector";
+import { RequestCaller } from "./request-budget";
 import { SlackWrite } from "./slack-write";
 import { engineTestLayer } from "./testing/engine-test-layer";
 import { trackerTriggerEntries } from "./tracker-trigger-source";
@@ -38,7 +39,6 @@ import {
 import { actionEntryFor } from "./workflow-action-registry";
 import { type IssueTrackerApp, issueTrackerApps } from "./workflow-actions-issue";
 import { memoryLayer as workflowArtifactStoreLayer } from "./workflow-artifact-store";
-import { RequestCaller } from "./request-budget";
 
 const attempt = RunId.make("issue-plan");
 const operation = WorkflowNodeId.make("write");

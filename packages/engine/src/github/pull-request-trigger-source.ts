@@ -16,7 +16,6 @@ import * as Stream from "effect/Stream";
 
 import { isFailing, latestFailingCheckAtMillis } from "../ci";
 import type { IssueTrackerError } from "../issue-tracker";
-import { RequestCaller } from "../request-budget";
 import type { RegisteredWorkspace, RegistryState } from "../projector";
 import { itemReportOf, providerPollingStream, type WorkspaceConditions } from "../provider-polling-stream";
 import {
@@ -34,6 +33,7 @@ import {
   workspaceOptionReader,
   workspaceSubscriptions,
 } from "../provider-trigger-source";
+import { RequestCaller } from "../request-budget";
 import type { StackedOnRead, StackedOnRecord } from "../source-control";
 import {
   ConditionState,
@@ -428,16 +428,20 @@ export const githubPullRequestTriggerSourceOf = (
       },
     ],
     observe: (subscriptions, readPort, reportHealth) =>
-      pollingStream.observe({
-        workspaces: Effect.map(registry, ({ workspaces }) => workspaces),
-        read: (workspace, cursor) =>
-          readWorkspace(client, stackedOnIn, cursor, subscriptions, workspace, seenConflicts, readPort),
-        readReport: (item) =>
-          readPullReport(client, stackedOnIn, registry, subscriptions, item, seenConflicts, readPort),
-        reportHealth,
-      }).pipe(Stream.provideService(RequestCaller, "trigger-poll")),
+      pollingStream
+        .observe({
+          workspaces: Effect.map(registry, ({ workspaces }) => workspaces),
+          read: (workspace, cursor) =>
+            readWorkspace(client, stackedOnIn, cursor, subscriptions, workspace, seenConflicts, readPort),
+          readReport: (item) =>
+            readPullReport(client, stackedOnIn, registry, subscriptions, item, seenConflicts, readPort),
+          reportHealth,
+        })
+        .pipe(Stream.provideService(RequestCaller, "trigger-poll")),
     readItem: (event) =>
-      readItem(client, stackedOnIn, registry, event).pipe(Effect.provideService(RequestCaller, "live-recheck")),
+      readItem(client, stackedOnIn, registry, event).pipe(
+        Effect.provideService(RequestCaller, "live-recheck"),
+      ),
     startOver: pollingStream.startOver,
     readNow: pollingStream.readNow,
   };

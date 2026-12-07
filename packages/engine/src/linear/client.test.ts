@@ -6,11 +6,11 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
 import { type CredentialAccount, CredentialStore } from "../credential-store";
-import { LinearClient, layer } from "./client";
-import type { GraphQlVariables } from "./client-transport";
 import * as RequestBudget from "../request-budget";
 import { RequestCaller } from "../request-budget";
 import { runCriticalCaller } from "../testing/request-caller";
+import { LinearClient, layer } from "./client";
+import type { GraphQlVariables } from "./client-transport";
 
 const account: CredentialAccount = {
   key: "ENG",

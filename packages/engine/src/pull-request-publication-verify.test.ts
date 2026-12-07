@@ -17,6 +17,7 @@ import {
   stackedOnBelow,
   workspace,
 } from "./pull-request-publication-fixtures";
+import { RequestCaller } from "./request-budget";
 import type { StackedOnRecord } from "./source-control";
 import {
   emptyService as emptySourceControl,
@@ -24,7 +25,6 @@ import {
   SourceControlProvider,
 } from "./source-control";
 import { WorktreeManager } from "./worktree";
-import { RequestCaller } from "./request-budget";
 
 interface VerificationScenario {
   readonly stackedOn: StackedOn | null;

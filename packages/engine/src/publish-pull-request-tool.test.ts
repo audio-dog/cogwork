@@ -8,9 +8,9 @@ import * as Ref from "effect/Ref";
 import * as Scope from "effect/Scope";
 
 import { GitError } from "./git";
+import { IssueTrackerError } from "./issue-tracker";
 import {
   ahead,
-  budgetCredential,
   callPublish,
   content,
   publicationTools,
@@ -27,12 +27,19 @@ import {
   runBranch,
   stackedOnBelow,
 } from "./pull-request-publication-fixtures";
-import * as RequestBudget from "./request-budget";
 import type { PullRequestState } from "./source-control";
 import { memoryLayer as workflowArtifactStoreLayer, WorkflowArtifactStore } from "./workflow-artifact-store";
 
 const rejectedPush = new GitError({ command: "git push", message: "push rejected", retryable: false });
 const closedBelow: PullRequestState = { state: "closed", headBranch: belowBranch, baseBranch: "main" };
+
+const budgetStopped = new IssueTrackerError({
+  reason: "rate-limited",
+  message:
+    "rate-limited: the request budget of github/owner stops run-critical requests until 1970-01-01T00:10:00.000Z",
+  retryAfterMillis: 600_000,
+  writeMayHaveCommitted: false,
+});
 
 describe("publish-pull-request engine tool", () => {
   it.effect("pushes the Run's branch and opens one pull request against the Workspace base branch", () =>
@@ -159,6 +166,12 @@ describe("publish-pull-request engine tool", () => {
           pushed: [],
         },
         {
+          scenario: { findFailure: budgetStopped },
+          input: content,
+          expected: { step: "find", reason: budgetStopped.message },
+          pushed: [],
+        },
+        {
           scenario: {},
           input: { title: "  ", body: "Closes #1445" },
           expected: {
@@ -194,27 +207,6 @@ describe("publish-pull-request engine tool", () => {
         outcomes.map(({ pushed }) => pushed),
         cases.map(({ pushed }) => [...pushed]),
       );
-    }).pipe(Effect.provide(workflowArtifactStoreLayer)),
-  );
-
-  it.effect("returns rate-limited with the reset time when the request budget stops the tool", () =>
-    Effect.gen(function* () {
-      const budget = yield* RequestBudget.make;
-      yield* budget.observe(budgetCredential, {
-        resource: "core",
-        limit: 5000,
-        remaining: 0,
-        resetAtMillis: 600_000,
-      });
-
-      const published = yield* publishWith({ findBudget: budget }, content);
-
-      assert.deepStrictEqual(published.result, {
-        status: "failed",
-        step: "find",
-        reason: `rate-limited: the request budget of ${budgetCredential} stops run-critical requests until 1970-01-01T00:10:00.000Z`,
-      });
-      assert.deepStrictEqual(published.pushed, []);
     }).pipe(Effect.provide(workflowArtifactStoreLayer)),
   );
 

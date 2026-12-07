@@ -58,7 +58,7 @@ const requestsResource = "requests";
 
 const headerNumber = (headers: Headers | undefined, name: string) => {
   const value = Number(headers?.get(name) ?? Number.NaN);
-  return Number.isFinite(value) ? value : null;
+  return Number.isSafeInteger(value) && value >= 0 ? value : null;
 };
 
 const requestLimitOf = (headers: Headers | undefined) =>

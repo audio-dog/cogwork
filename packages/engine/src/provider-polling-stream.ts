@@ -217,7 +217,10 @@ const pollAfterRetry = <Cursor, R, RI>(
   retryAfterMillis === undefined
     ? Effect.void
     : Effect.flatMap(Clock.currentTimeMillis, (now) =>
-        Ref.set(nextPollAt, Option.some(now + Math.max(retryAfterMillis, Duration.toMillis(providerPollInterval)))),
+        Ref.set(
+          nextPollAt,
+          Option.some(now + Math.max(retryAfterMillis, Duration.toMillis(providerPollInterval))),
+        ),
       );
 
 const pollWhenDue = <Cursor, R, RI>(cadence: PollCadence<Cursor, R, RI>) =>

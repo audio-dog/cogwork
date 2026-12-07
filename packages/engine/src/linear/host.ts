@@ -20,8 +20,8 @@ import {
   type TrackerTargetRead,
   type TrackerTriggerRead,
 } from "../issue-tracker";
-import type { RequestCaller } from "../request-budget";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
+import type { RequestCaller } from "../request-budget";
 import { credentialAccountFor } from "./account";
 import type { LinearClientService } from "./client";
 import type { RawIssue } from "./client-issue-mapping";

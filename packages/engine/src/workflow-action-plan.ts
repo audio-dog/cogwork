@@ -31,8 +31,8 @@ import * as Struct from "effect/Struct";
 import { Coordination } from "./coordination";
 import { IssueTracker } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
-import { RequestCaller } from "./request-budget";
 import { WorkspaceRegistry } from "./registry-service";
+import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { SlackWrite } from "./slack-write";
 import { SourceControlProvider, type SourceControlProviderService } from "./source-control";
@@ -428,10 +428,12 @@ export const executeWorkflowActionPlan = Effect.fn("WorkflowActionPlan.execute")
           coordination,
           observationStore,
         };
-        const result = yield* Effect.result(executor(context).pipe(
+        const result = yield* Effect.result(
+          executor(context).pipe(
             Effect.provideService(RequestCaller, "run-critical"),
             Effect.tap(recordArtifact),
-          ));
+          ),
+        );
         if (Result.isSuccess(result)) {
           const plan = replaceStep(executingPlan, executingStep, {
             status: "completed",

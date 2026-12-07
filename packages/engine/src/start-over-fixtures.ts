@@ -26,6 +26,7 @@ import * as RunControl from "./run-control";
 import { RunLedger } from "./run-ledger";
 import { layerMemory as runLedgerLayer, record } from "./run-ledger-fixtures";
 import { emptyService, SourceControlProvider } from "./source-control";
+import { runCriticalCaller } from "./testing/request-caller";
 import { temporaryControlStoreLayer } from "./testing/temporary-control-store";
 import { TriggerObservation } from "./trigger-observation";
 import { controlStoreTriggerObservationStoreLayer } from "./trigger-observation-store";
@@ -33,7 +34,6 @@ import { controlStoreLayer as actionPlanStoreLayer } from "./workflow-action-pla
 import { memoryLayer as artifactStoreLayer } from "./workflow-artifact-store";
 import { WorkflowRun } from "./workflow-run";
 import { decodeBranchName, recordedManagerLayer, workspaceWith, worktreePath } from "./worktree-fixtures";
-import { runCriticalCaller } from "./testing/request-caller";
 
 export const workspace = WorkspaceId.make("workspace");
 export const issue = WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make("#1") });

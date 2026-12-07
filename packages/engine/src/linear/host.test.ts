@@ -22,13 +22,13 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { CredentialStore } from "../credential-store";
 import type { WorkspaceIssueTrackerBinding } from "../projector";
+import * as RequestBudget from "../request-budget";
+import { RequestCaller } from "../request-budget";
 import { LinearClient, layer } from "./client";
 import type { LabelledIssue } from "./client-issue-mapping";
 import type { LinearTeamRef } from "./client-transport";
 import { issueActionsOf, issueReadsOf } from "./host";
 import { wireCodec } from "./markers";
-import * as RequestBudget from "../request-budget";
-import { RequestCaller } from "../request-budget";
 
 const workspace: WorkspaceIssueTrackerBinding = {
   config: WorkspaceConfig.make({
@@ -150,7 +150,10 @@ describe("Linear issue listing", () => {
         },
         { state: { type: { nin: ["completed"] } } },
       ]);
-    }).pipe(Effect.provideService(RequestCaller, "run-critical"), Effect.provide(Layer.provide(layer, envCredentials))),
+    }).pipe(
+      Effect.provideService(RequestCaller, "run-critical"),
+      Effect.provide(Layer.provide(layer, envCredentials)),
+    ),
   );
 });
 
@@ -423,7 +426,10 @@ describe("Linear labelled reads", () => {
     () =>
       Effect.all([quietPollRequests(100), quietPollRequests(1_000), quietPollRequests(10_000)], {
         concurrency: 1,
-      }).pipe(Effect.provideService(RequestCaller, "run-critical"), Effect.map((counts) => assert.deepStrictEqual(counts, [1, 9, 9]))),
+      }).pipe(
+        Effect.provideService(RequestCaller, "run-critical"),
+        Effect.map((counts) => assert.deepStrictEqual(counts, [1, 9, 9])),
+      ),
   );
 
   it.effect("shows an issue in the next poll after its label is added", () =>
@@ -437,7 +443,10 @@ describe("Linear labelled reads", () => {
       const items = yield* pollOnce(reads);
 
       assert.isTrue(items.some(({ id }) => id === "AUD-1"));
-    }).pipe(Effect.provideService(RequestCaller, "run-critical"), Effect.provide(fakeLinear([...fillerIssues(1_000), storedIssue("AUD-1", [])]))),
+    }).pipe(
+      Effect.provideService(RequestCaller, "run-critical"),
+      Effect.provide(fakeLinear([...fillerIssues(1_000), storedIssue("AUD-1", [])])),
+    ),
   );
 
   it.effect(
@@ -479,7 +488,10 @@ describe("Linear labelled reads", () => {
       );
 
       assert.isFalse(polls.at(-1)?.some(({ id }) => id === "AUD-1"));
-    }).pipe(Effect.provideService(RequestCaller, "run-critical"), Effect.provide(fakeLinear([...fillerIssues(9_999), storedIssue("AUD-1")]))),
+    }).pipe(
+      Effect.provideService(RequestCaller, "run-critical"),
+      Effect.provide(fakeLinear([...fillerIssues(9_999), storedIssue("AUD-1")])),
+    ),
   );
 });
 

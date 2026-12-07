@@ -13,9 +13,9 @@ import * as PubSub from "effect/PubSub";
 import { Coordination } from "./coordination";
 import { sourceFailure } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";
+import { RequestCaller } from "./request-budget";
 import { StackSelection } from "./stack-selection";
 import { admittedLineage, type TriggerAdmission } from "./trigger-observation-admission";
-import { RequestCaller } from "./request-budget";
 import { AssigneeGate } from "./trigger-observation-assignees";
 import {
   type ConditionState as HeldConditionState,
@@ -229,20 +229,23 @@ export const make = (
         Effect.catch((error) => Effect.succeed(`its assignees cannot be read: ${error.message}`)),
       );
 
-    const recheck = Effect.fn("TriggerObservation.recheck")(function* (admission: TriggerAdmission) {
-      const source = sources.find((candidate) => ownsEntry(candidate, admission.event.entry));
-      const published = (yield* publishedSubscriptions()).find((candidate) =>
-        startsSamePublishedTrigger(candidate, admission),
-      );
-      if (source === undefined || published === undefined) return notRead;
-      const lapse = yield* ownershipLapse(admission);
-      if (lapse !== null) return Recheck.Waiting({ reason: lapse });
-      if (!source.readItem) return notRead;
-      return yield* source.readItem(admission.event, published).pipe(
-        Effect.flatMap((read) => recheckRead(published, admission, read)),
-        Effect.catchTag("SourceFailure", waitingAfterFailedRead),
-      );
-    }, Effect.provideService(RequestCaller, "live-recheck"));
+    const recheck = Effect.fn("TriggerObservation.recheck")(
+      function* (admission: TriggerAdmission) {
+        const source = sources.find((candidate) => ownsEntry(candidate, admission.event.entry));
+        const published = (yield* publishedSubscriptions()).find((candidate) =>
+          startsSamePublishedTrigger(candidate, admission),
+        );
+        if (source === undefined || published === undefined) return notRead;
+        const lapse = yield* ownershipLapse(admission);
+        if (lapse !== null) return Recheck.Waiting({ reason: lapse });
+        if (!source.readItem) return notRead;
+        return yield* source.readItem(admission.event, published).pipe(
+          Effect.flatMap((read) => recheckRead(published, admission, read)),
+          Effect.catchTag("SourceFailure", waitingAfterFailedRead),
+        );
+      },
+      Effect.provideService(RequestCaller, "live-recheck"),
+    );
 
     return { admit, recheck, publishedSubscriptions };
   });

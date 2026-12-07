@@ -8,8 +8,8 @@ import * as Predicate from "effect/Predicate";
 import type { CoordinationService } from "./coordination";
 import { IssueTracker, parkNoticeKeyPrefix } from "./issue-tracker";
 import { findWorkspace } from "./registry-lookup";
-import { RequestCaller } from "./request-budget";
 import { WorkspaceRegistry } from "./registry-service";
+import { RequestCaller } from "./request-budget";
 import { parkCommandsByReason, parkSummary } from "./workflow-attention";
 
 const commandPhrases = {

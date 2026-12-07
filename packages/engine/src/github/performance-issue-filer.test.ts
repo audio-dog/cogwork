@@ -13,10 +13,10 @@ import {
 } from "../performance-issue-filer";
 import type { RegisteredWorkspace } from "../projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "../registry-service";
+import { RequestCaller } from "../request-budget";
 import { GitHubClient, type GitHubClientService, type GitHubRepoRef } from "./client";
 import { wireCodec } from "./markers";
 import { confirmPerformanceIssue, layer, performanceIssueHistory } from "./performance-issue-filer";
-import { RequestCaller } from "../request-budget";
 
 const marker = wireCodec.encode({
   name: "selfperf",

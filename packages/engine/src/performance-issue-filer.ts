@@ -37,11 +37,19 @@ export interface PerformanceIssueFilerHost {
 
 export interface PerformanceIssueFilerTarget {
   readonly list: Effect.Effect<ReadonlyArray<PerformanceIssue>, IssueTrackerError, RequestCaller>;
-  readonly pendingFingerprints: Effect.Effect<ReadonlySet<PerformanceIssueFingerprint>, IssueTrackerError, RequestCaller>;
-  readonly create: (input: PerformanceIssueCreateInput) => Effect.Effect<void, IssueTrackerError, RequestCaller>;
+  readonly pendingFingerprints: Effect.Effect<
+    ReadonlySet<PerformanceIssueFingerprint>,
+    IssueTrackerError,
+    RequestCaller
+  >;
+  readonly create: (
+    input: PerformanceIssueCreateInput,
+  ) => Effect.Effect<void, IssueTrackerError, RequestCaller>;
   readonly comment: (id: WorkItemId, body: string) => Effect.Effect<void, IssueTrackerError, RequestCaller>;
   readonly ensureLabels: (issue: PerformanceIssue) => Effect.Effect<void, IssueTrackerError, RequestCaller>;
-  readonly confirmPending: (issue: PerformanceIssue) => Effect.Effect<boolean, IssueTrackerError, RequestCaller>;
+  readonly confirmPending: (
+    issue: PerformanceIssue,
+  ) => Effect.Effect<boolean, IssueTrackerError, RequestCaller>;
 }
 
 export const PerformanceVerdict = Schema.Struct({
@@ -243,9 +251,9 @@ export const make = Effect.fn("PerformanceIssueFiler.make")(function* (
 
   return {
     submit: Effect.fn("PerformanceIssueFiler.submit")((input, atMillis) =>
-      gate.withPermit(submitUnlocked(input, atMillis)).pipe(
-        Effect.provideService(RequestCaller, "maintenance"),
-      ),
+      gate
+        .withPermit(submitUnlocked(input, atMillis))
+        .pipe(Effect.provideService(RequestCaller, "maintenance")),
     ),
   } satisfies PerformanceIssueFilerService;
 });

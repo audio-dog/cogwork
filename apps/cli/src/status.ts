@@ -7,8 +7,8 @@ import {
   type WorkspaceInfo,
   workspaceLabel,
 } from "@cogwork/contracts";
-
 import * as DateTime from "effect/DateTime";
+import * as Option from "effect/Option";
 
 import { readyToMergeText } from "./read-model-item";
 import { terminalLine } from "./terminal-text";
@@ -50,13 +50,14 @@ export const formatScheduler = (scheduler: SchedulerStats) => {
   return `scheduler: ${scheduler.globalInFlight}/${scheduler.globalLimit} in-flight · budget ${scheduler.dailyBudgetUsed}/${scheduler.dailyBudgetLimit}${paused}${suffix}`;
 };
 
-const isoOf = (millis: number) => DateTime.formatIso(DateTime.makeUnsafe(millis));
+const isoOf = (millis: number) =>
+  Option.match(DateTime.make(millis), { onNone: () => String(millis), onSome: DateTime.formatIso });
 
 const requestBudgetLines = (budget: RequestBudgetStatus) => [
   `  - ${terminalLine(budget.credential)}`,
   ...budget.limits.map(
     ({ resource, limit, remaining, resetAtMillis }) =>
-      `      ${resource}: ${remaining}/${limit} left · resets ${isoOf(resetAtMillis)}`,
+      `      ${terminalLine(resource)}: ${remaining}/${limit} left · resets ${isoOf(resetAtMillis)}`,
   ),
   ...(budget.heldUntilMillis === null ? [] : [`      held until ${isoOf(budget.heldUntilMillis)}`]),
   `      last hour: ${budget.lastHour.map(({ caller, requests }) => `${caller} ${requests}`).join(" · ")}`,

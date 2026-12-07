@@ -16,9 +16,9 @@ import {
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 
+import { RequestCaller } from "./request-budget";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { actionEntryFor } from "./workflow-action-registry";
-import { RequestCaller } from "./request-budget";
 
 const admissionFor = (ref: WorkItemRef): TriggerAdmission => {
   const entry = WorkflowCatalogKey.make("slack.i-am-mentioned");

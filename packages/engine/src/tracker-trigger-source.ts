@@ -24,7 +24,6 @@ import {
   type TrackerProse,
   type TrackerTargetRead,
 } from "./issue-tracker";
-import { RequestCaller } from "./request-budget";
 import type { RegisteredWorkspace, RegistryState } from "./projector";
 import { itemReportOf, providerPollingStream, type WorkspaceConditions } from "./provider-polling-stream";
 import {
@@ -46,6 +45,7 @@ import {
   workspaceOptionReader,
   workspaceSubscriptions,
 } from "./provider-trigger-source";
+import { RequestCaller } from "./request-budget";
 import type { OpenPullRequest, SourceControlProviderService } from "./source-control";
 import type { StackSelection } from "./stack-selection";
 import {
@@ -441,14 +441,16 @@ export const trackerTriggerSourceOf = (
       { system, readers: { label: workspaceOptionReader(system, registry, issueTracker.listLabels) } },
     ],
     observe: (subscriptions, _readPort, reportHealth) =>
-      pollingStream.observe({
-        workspaces: Effect.map(registry, ({ workspaces }) =>
-          workspaces.filter(({ config }) => config.issueTracker.type === system),
-        ),
-        read: (workspace, cursor) => readWorkspace(cursor ?? emptyPollState, subscriptions, workspace),
-        readReport: (item) => readItemReport(subscriptions, item),
-        reportHealth,
-      }).pipe(Stream.provideService(RequestCaller, "trigger-poll")),
+      pollingStream
+        .observe({
+          workspaces: Effect.map(registry, ({ workspaces }) =>
+            workspaces.filter(({ config }) => config.issueTracker.type === system),
+          ),
+          read: (workspace, cursor) => readWorkspace(cursor ?? emptyPollState, subscriptions, workspace),
+          readReport: (item) => readItemReport(subscriptions, item),
+          reportHealth,
+        })
+        .pipe(Stream.provideService(RequestCaller, "trigger-poll")),
     readItem: (event: TriggerEvent, subscription: TriggerSubscription) =>
       readItem(event, subscription).pipe(Effect.provideService(RequestCaller, "live-recheck")),
     startOver: pollingStream.startOver,

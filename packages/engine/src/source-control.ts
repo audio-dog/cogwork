@@ -201,7 +201,7 @@ export class SourceControlProvider extends Context.Service<
   SourceControlProviderService
 >()("@cogwork/engine/source-control/SourceControlProvider") {}
 
-const unavailable = (): Effect.Effect<never, IssueTrackerError, RequestCaller> =>
+const unavailable = () =>
   Effect.fail(
     new IssueTrackerError({
       reason: "unavailable",

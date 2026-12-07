@@ -12,12 +12,12 @@ import type { RegisteredWorkspace } from "./projector";
 import * as PublishPullRequestTool from "./publish-pull-request-tool";
 import * as PullRequestPublication from "./pull-request-publication";
 import * as PullRequestTool from "./pull-request-tool";
+import { RequestCaller } from "./request-budget";
 import { type PullRequestContext, SourceControlProvider } from "./source-control";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import type { EngineToolName } from "./workflow-action-entry";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorktreeManager } from "./worktree";
-import { RequestCaller } from "./request-budget";
 import * as WorktreeSetupTool from "./worktree-setup-tool";
 
 export interface RunWorktree {

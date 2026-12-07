@@ -49,7 +49,7 @@ const rateLimited = (resumeAtMillis: number, nowMillis: number) =>
 
 const headerSeconds = (value: string | undefined) => {
   const parsed = value === undefined ? Number.NaN : Number(value);
-  return Number.isFinite(parsed) ? parsed : null;
+  return Number.isSafeInteger(parsed) && parsed >= 0 ? parsed : null;
 };
 
 const rateLimitResumeAt = (headers: Headers.Headers, nowMillis: number) => {
@@ -76,7 +76,7 @@ const providerLimitOf = (headers: Headers.Headers, resource: string) =>
     reset: Option.fromNullishOr(headerSeconds(headers["x-ratelimit-reset"])),
   }).pipe(
     Option.map(({ remaining, used, reset }) => ({
-      resource: headers["x-ratelimit-resource"] ?? resource,
+      resource,
       limit: remaining + used,
       remaining,
       resetAtMillis: reset * 1000,
@@ -95,7 +95,7 @@ const budgetLimits = (budget: RequestBudgetService, credential: string): Respons
   hold: (untilMillis) => budget.hold(credential, untilMillis),
 });
 
-export const githubCredentialOf = (repo: Pick<GitHubRepoRef, "connectionId" | "tokenEnv">) =>
+const githubCredentialOf = (repo: Pick<GitHubRepoRef, "connectionId" | "tokenEnv">) =>
   repo.connectionId ?? `github:${repo.tokenEnv}`;
 
 const isTransientStatus = (status: number) => status === 408 || status === 425 || status >= 500;
@@ -244,10 +244,8 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     );
     const remaining = response.headers["x-ratelimit-remaining"];
     const resumeAt = rateLimitResumeAt(response.headers, now);
-    yield* Option.match(providerLimitOf(response.headers, resourceOf(request.url)), {
-      onNone: () => Effect.void,
-      onSome: limits.observe,
-    });
+    const reading = providerLimitOf(response.headers, resourceOf(request.url));
+    yield* Option.match(reading, { onNone: () => Effect.void, onSome: limits.observe });
     if (response.status === 401) {
       return yield* permanentAttemptError(
         new IssueTrackerError({
@@ -262,7 +260,10 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
     const throttled = response.status === 429 || forbidden === "rate-limited";
     if (throttled) {
       const until = resumeAt ?? now + Duration.toMillis(defaultTrackerCooldown);
-      yield* limits.hold(until);
+      const onlyThisResourceExhausted =
+        Option.exists(reading, (limit) => limit.remaining === 0) &&
+        response.headers["retry-after"] === undefined;
+      if (!onlyThisResourceExhausted) yield* limits.hold(until);
       return yield* permanentAttemptError(rateLimited(until, now));
     }
     if (isTransientStatus(response.status)) {

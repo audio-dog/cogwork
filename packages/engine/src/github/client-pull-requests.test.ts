@@ -8,6 +8,8 @@ import * as Layer from "effect/Layer";
 import type * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
 
+import * as RequestBudget from "../request-budget";
+import { runCriticalCaller } from "../testing/request-caller";
 import { layer as clientLayer, GitHubClient } from "./client";
 import {
   configLayer,
@@ -18,8 +20,6 @@ import {
   requestUrl,
   withFetchClient,
 } from "./client-fixtures";
-import * as RequestBudget from "../request-budget";
-import { runCriticalCaller } from "../testing/request-caller";
 
 const pullResponse = (number: number) => ({
   number,

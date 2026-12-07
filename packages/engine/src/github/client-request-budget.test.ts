@@ -5,7 +5,7 @@ import { TestClock } from "effect/testing";
 
 import { RequestBudget, RequestCaller } from "../request-budget";
 import { GitHubClient } from "./client";
-import { issueResponse, jsonResponse, repo, withFetchClient } from "./client-fixtures";
+import { issueResponse, jsonResponse, repo, requestUrl, withFetchClient } from "./client-fixtures";
 
 const resetSeconds = 600;
 
@@ -48,7 +48,7 @@ describe("GitHub request budget", () => {
 
   const usedUpFetch = respondingWithRemaining(0);
 
-  it.effect("sends no request of any class before the reset once nothing remains", () =>
+  it.effect("sends no Run-critical request, the highest class, before the reset once nothing remains", () =>
     Effect.gen(function* () {
       yield* readIssueAs("run-critical");
       const refused = yield* Effect.flip(readIssueAs("run-critical"));
@@ -62,6 +62,32 @@ describe("GitHub request budget", () => {
       );
       assert.strictEqual(usedUpFetch.mock.calls.length, 2);
     }).pipe(withFetchClient(usedUpFetch)),
+  );
+
+  const searchUsedUpFetch = vi.fn<typeof globalThis.fetch>((input) =>
+    Promise.resolve(
+      requestUrl(input).pathname.startsWith("/search/")
+        ? jsonResponse({ message: "API rate limit exceeded" }, 403, {
+            "x-ratelimit-remaining": "0",
+            "x-ratelimit-used": "30",
+            "x-ratelimit-reset": String(resetSeconds),
+          })
+        : jsonResponse(issueResponse(1)),
+    ),
+  );
+
+  it.effect("keeps sending core requests when only the search limit is used up", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const searched = yield* Effect.flip(client.findIssueWithMarker(repo, "marker"));
+      const refusedSearch = yield* Effect.flip(client.findIssueWithMarker(repo, "marker"));
+      yield* client.readIssue(repo, 1);
+
+      assert.deepStrictEqual(
+        [searched.reason, refusedSearch.reason, searchUsedUpFetch.mock.calls.length],
+        ["rate-limited", "rate-limited", 2],
+      );
+    }).pipe(Effect.provideService(RequestCaller, "run-critical"), withFetchClient(searchUsedUpFetch)),
   );
 
   const sharedTokenFetch = respondingWithRemaining(0);
