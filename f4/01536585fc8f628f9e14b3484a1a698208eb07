@@ -1,0 +1,22 @@
+packages/contracts/GLOSSARY-operations.md
+  s_74059aa79b39cf::t_147e0e9755af2a 106
+  s_74059aa79b39cf::t_4a83585b6febc4 108-111
+packages/contracts/GLOSSARY.md
+  s_74059aa79b39cf::t_297a81c74d1066 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f401536585fc8f628f9e14b3484a1a698208eb07",
+  "prompts": {},
+  "sessions": {
+    "s_74059aa79b39cf": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c83ccf1a-4682-4014-bf96-6bcbf2225f37",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
