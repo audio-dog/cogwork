@@ -1,0 +1,19 @@
+packages/engine/src/stack-state-tool.test.ts
+  s_577d3b01f039ba::t_8e16b2d97f0c5d 274
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "520e9136a073feedadfd85fdea1e8209bef0a185",
+  "prompts": {},
+  "sessions": {
+    "s_577d3b01f039ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a2fb01ee-dc00-481f-94a3-b71dfc819372",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
