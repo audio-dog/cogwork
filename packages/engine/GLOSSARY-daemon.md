@@ -11,8 +11,16 @@ The background service that keeps the latest **Condition state** of every subscr
 _Avoid_: Reconcile worker, snapshot, classifier
 
 **Rate-limit scope**:
-The key the Linear client backs off on to say _whose_ request budget a call spends. Linear's budget is per user and shared across every key that user owns, so its scope is the token env var — all workspaces reading through one token back off together. The GitHub client fails fast inside its own cooldown instead.
+The key the Linear client backs off on to say _whose_ request budget a call spends. Linear's budget is per user and shared across every key that user owns, so its scope is the token env var — all workspaces reading through one token back off together. The GitHub client fails fast inside its own cooldown instead. Under ADR 0046 the scope is the key of the Linear **request budget**.
 _Avoid_: Credential id (the credential store's business), workspace key (the point is that it is _not_ per workspace)
+
+**Request budget**:
+The one hourly allowance of provider requests for each credential, which every caller of that credential draws on: Trigger sources, live rechecks, Engine tools, output actions, and maintenance. The provider is its authority: the budget reads what remains from the provider's rate-limit headers, so it also counts the requests that the agents send with the same token. Below a reserve, the lower **caller classes** wait and Run-critical requests continue (ADR 0046).
+_Avoid_: Quota (a fixed split for each source, which ADR 0046 rejects), rate limit (that is the provider's rule, not Cogwork's share of it), daily budget (that counts Runs)
+
+**Caller class**:
+The kind of work that a provider request is for, which each request names: Run-critical, live recheck, Trigger poll, or maintenance, in that order. When the **request budget** is low, a lower class waits first. A request with no class does not compile, so a new reader cannot send without one (ADR 0046).
+_Avoid_: Priority (a number with no meaning), source (one source can send in more than one class)
 
 **Cooldown window**:
 The span a rate-limit scope is held out of polling for, opened when a source reports `rate-limited`. Length comes from the source's own retry timing when it has any (Linear's `retryAfter` / `requestsResetAt`), and from exponential backoff when it doesn't. Entering a window warns once; the skipped ticks in between are quiet, and a successful poll closes it.
