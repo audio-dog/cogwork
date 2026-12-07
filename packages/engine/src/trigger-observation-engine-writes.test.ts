@@ -100,6 +100,7 @@ describe("Trigger observation after an engine write", () => {
       ]);
       yield* observation.readNow([issue("#1"), issue("#2"), issue("#3"), issue("#4")]);
       yield* TestClock.adjust("1 second");
+      yield* Effect.yieldNow;
 
       assert.deepStrictEqual((yield* offeredItems(observation)).toSorted(), [
         keyOf(issue("#1")),
@@ -123,6 +124,7 @@ describe("Trigger observation after an engine write", () => {
         coordination.startOver(issue("#1")).pipe(Effect.andThen(store.removeItem(keyOf(issue("#1"))))),
       );
       yield* TestClock.adjust("1 second");
+      yield* Effect.yieldNow;
 
       assert.deepStrictEqual(yield* offeredItems(observation), [keyOf(issue("#1"))]);
     }).pipe(Effect.provide(coordinationWritesLayer), Effect.scoped),
