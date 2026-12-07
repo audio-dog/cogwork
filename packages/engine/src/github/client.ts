@@ -208,6 +208,19 @@ const collaboratorPermissionCapacity = 500;
 const collaboratorPermissionTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
   Exit.isSuccess(exit) ? Duration.minutes(5) : Duration.zero;
 
+class CredentialKey extends Data.Class<{
+  readonly tokenEnv: string;
+  readonly connectionId?: ConnectionId;
+}> {}
+
+const credentialKeyOf = ({ tokenEnv, connectionId }: GitHubRepoRef) =>
+  new CredentialKey({ tokenEnv, connectionId });
+
+const authenticatedLoginCapacity = 100;
+
+const authenticatedLoginTimeToLive = (exit: Exit.Exit<string, IssueTrackerError>) =>
+  Exit.isSuccess(exit) ? Duration.infinity : Duration.zero;
+
 class ActionsJobKey extends Data.Class<{
   readonly owner: string;
   readonly name: string;
@@ -260,12 +273,23 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
     const { permission } = yield* Effect.mapError(decodeCollaboratorPermission(json), toUnavailable);
     return permission;
   });
+  const readAuthenticatedLogin = Effect.fn("github.readAuthenticatedLogin")(function* (key: CredentialKey) {
+    const json = yield* withTransientRetry(
+      send(key, HttpClientRequest.get("https://api.github.com/user"), (response) => response.json),
+    );
+    const user = yield* Effect.mapError(decodeAuthenticatedUser(json), toUnavailable);
+    return user.login;
+  });
   const issues = IssueClient.make(transport);
   const pulls = PullClient.make(transport);
   const stacks = StackClient.make(transport);
   const actionsJobLogExcerpts = yield* Cache.makeWith(readActionsJobLogExcerpt, {
     capacity: actionsJobLogCapacity,
     timeToLive: actionsJobLogTimeToLive,
+  });
+  const authenticatedLogins = yield* Cache.makeWith(readAuthenticatedLogin, {
+    capacity: authenticatedLoginCapacity,
+    timeToLive: authenticatedLoginTimeToLive,
   });
   const collaboratorPermissions = yield* Cache.makeWith(readCollaboratorPermission, {
     capacity: collaboratorPermissionCapacity,
@@ -277,13 +301,7 @@ const make = Effect.fn("github.client.make")(function* (client: HttpClient.HttpC
       Cache.get(actionsJobLogExcerpts, actionsJobKeyOf(repo, jobId)),
     collaboratorPermission: (repo: GitHubRepoRef, login: string) =>
       Cache.get(collaboratorPermissions, collaboratorKeyOf(repo, login)),
-    authenticatedLogin: Effect.fn("github.authenticatedLogin")(function* (repo: GitHubRepoRef) {
-      const json = yield* withTransientRetry(
-        send(repo, HttpClientRequest.get("https://api.github.com/user"), (response) => response.json),
-      );
-      const user = yield* Effect.mapError(decodeAuthenticatedUser(json), toUnavailable);
-      return user.login;
-    }),
+    authenticatedLogin: (repo: GitHubRepoRef) => Cache.get(authenticatedLogins, credentialKeyOf(repo)),
     ...issues,
     ...pulls,
     ...stacks,

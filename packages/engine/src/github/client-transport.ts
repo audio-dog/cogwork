@@ -251,7 +251,7 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
   });
 
   const send = Effect.fn("github.send")(function* <A>(
-    repo: GitHubRepoRef,
+    repo: Pick<GitHubRepoRef, "tokenEnv" | "connectionId">,
     request: HttpClientRequest.HttpClientRequest,
     consume: ConsumeResponse<A>,
     missingStatuses: ReadonlyArray<number> = [],

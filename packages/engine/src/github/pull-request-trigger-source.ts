@@ -161,18 +161,18 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   stackedOn: ReadonlyArray<StackedOnRecord>,
   readPort: TriggerReadPort | undefined,
 ) {
-  if (!(yield* trust(pull))) return [];
   const ref = itemRef(workspace, pull);
   const pullRequest = {
     author: pull.authorLogin,
     headRef: pull.headRef,
     closingIssueNumbers: pull.closingIssueNumbers,
   };
-  const admitted = yield* (
-    readPort?.passesAssigneeGate({ key: ref, workspace: workspace.config.id, pullRequest }) ??
+  const canPass = yield* (
+    readPort?.canPassAssigneeGate({ key: ref, workspace: workspace.config.id, pullRequest }) ??
     Effect.succeed(true)
   );
-  if (!admitted) return [];
+  if (!canPass) return [];
+  if (!(yield* trust(pull))) return [];
   const [checks, detail, issueComments, reviewComments, reviews] = yield* Effect.all(
     [
       client.listCheckRuns(target, pull.headSha),

@@ -81,6 +81,7 @@ export const make = (transport: GitHubTransport) => {
   const {
     fetchJson,
     fetchJsonIfPresent,
+    fetchJsonResponse,
     fetchUncachedJsonResponse,
     graphql,
     linkedPageNumber,
@@ -126,7 +127,7 @@ export const make = (transport: GitHubTransport) => {
     if (state.visited.has(path)) {
       return yield* unavailable("GitHub issue comment pagination returned a repeated next link");
     }
-    const response = yield* fetchUncachedJsonResponse(repo, path);
+    const response = yield* fetchJsonResponse(repo, path);
     const nextPath = yield* issueCommentPagePath(repo, issueNumber, response.nextLink ?? undefined);
     const comments = yield* parseIssueComments(response.body);
     const commentCount = state.commentCount + comments.length;

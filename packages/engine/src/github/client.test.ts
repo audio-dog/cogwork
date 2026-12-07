@@ -19,14 +19,18 @@ const permissionFetch = vi
   .mockResolvedValueOnce(jsonResponse({ permission: "write" }));
 
 describe("GitHub client", () => {
-  it.effect("reads the authenticated account login", () =>
+  it.effect("reads the authenticated account login once for each credential", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      assert.strictEqual(yield* client.authenticatedLogin(repo), "connected-account");
-      const [input, init] = connectedAccountFetch.mock.calls[0] ?? [];
-      assert.isDefined(input);
-      const request = new Request(input, init);
-      assert.strictEqual(request.url, "https://api.github.com/user");
+      const first = yield* client.authenticatedLogin(repo);
+      yield* TestClock.adjust("1 day");
+      const later = yield* client.authenticatedLogin({ ...repo, name: "other-repository" });
+
+      assert.deepStrictEqual([first, later], ["connected-account", "connected-account"]);
+      assert.deepStrictEqual(
+        connectedAccountFetch.mock.calls.map(([input, init]) => new Request(input, init).url),
+        ["https://api.github.com/user"],
+      );
     }).pipe(withFetchClient(connectedAccountFetch)),
   );
 

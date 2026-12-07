@@ -391,4 +391,45 @@ describe("GitHub client", () => {
       assert.strictEqual(labelPagesFetch.mock.calls.length, 2);
     }).pipe(withFetchClient(labelPagesFetch)),
   );
+
+  const commentPageEtag = '"comments-850"';
+  const commentPageFetch = vi.fn<typeof globalThis.fetch>((input, init) =>
+    Promise.resolve(
+      new Request(input, init).headers.get("if-none-match") === commentPageEtag
+        ? new Response(null, { status: 304 })
+        : jsonResponse(
+            [
+              {
+                id: 1,
+                body: "Please rebase",
+                created_at: "2026-09-09T12:00:00Z",
+                author_association: "MEMBER",
+                user: { login: "maintainer", type: "User" },
+              },
+            ],
+            200,
+            { etag: commentPageEtag },
+          ),
+    ),
+  );
+
+  it.effect("reads an unchanged trigger comment page again as a 304 with its known comments", () =>
+    Effect.gen(function* () {
+      const client = yield* GitHubClient;
+      const first = yield* client.listTriggerComments(repo, 850);
+      const second = yield* client.listTriggerComments(repo, 850);
+
+      assert.deepStrictEqual(second, first);
+      assert.deepStrictEqual(
+        second.map(({ body }) => body),
+        ["Please rebase"],
+      );
+      assert.deepStrictEqual(
+        commentPageFetch.mock.calls.map(([input, init]) =>
+          new Request(input, init).headers.get("if-none-match"),
+        ),
+        [null, commentPageEtag],
+      );
+    }).pipe(withFetchClient(commentPageFetch)),
+  );
 });
