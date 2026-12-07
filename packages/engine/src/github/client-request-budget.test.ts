@@ -166,8 +166,13 @@ describe("GitHub request budget", () => {
       yield* Effect.flip(readIssueAs("run-critical"));
 
       assert.deepStrictEqual(
-        [refused.message.includes("request budget"), sentBeforeHour, farRetryAfterFetch.mock.calls.length],
-        [true, 1, 2],
+        [
+          refused.message.includes("request budget"),
+          refused.retryAfterMillis,
+          sentBeforeHour,
+          farRetryAfterFetch.mock.calls.length,
+        ],
+        [true, 1, 1, 2],
       );
     }).pipe(withFetchClient(farRetryAfterFetch)),
   );

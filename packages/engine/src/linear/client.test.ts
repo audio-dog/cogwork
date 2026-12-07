@@ -331,9 +331,11 @@ describe("Linear request budget", () => {
 
       yield* client.issueAssignees(ref, "ENG-1");
       yield* client.issueAssignees(ref, "ENG-1");
-      yield* Effect.ignore(triggerPollRefusal(client));
 
-      assert.strictEqual(fetch.mock.calls.length, 2);
+      assert.deepStrictEqual(yield* triggerPollRefusal(client).pipe(Effect.orElseSucceed(() => "sent")), [
+        "rate-limited",
+        600_000,
+      ]);
     }).pipe(Effect.provide(clientLayer)),
   );
 });
