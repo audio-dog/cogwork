@@ -146,7 +146,7 @@ const magicPatternsCommand = Command.make("magic-patterns", { socket: socketFlag
 );
 
 const providerFlag = Flag.String("provider").pipe(
-  Flag.withDescription("Provider id to store a key for (anthropic, openai, google, openrouter)"),
+  Flag.withDescription("Provider id to store a key for (anthropic, openai, google, openrouter, ramp-router)"),
 );
 
 const runKeyLogin = (options: { readonly provider: string; readonly credentials: string }) =>

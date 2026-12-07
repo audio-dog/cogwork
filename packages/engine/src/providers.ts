@@ -8,11 +8,18 @@ export interface SupportedProvider {
   readonly envVars: ReadonlyArray<string>;
 }
 
+export const rampRouter: SupportedProvider = {
+  id: "ramp-router",
+  displayName: "Ramp Router",
+  envVars: ["RAMP_ROUTER_API_KEY"],
+};
+
 export const supportedProviders: ReadonlyArray<SupportedProvider> = [
   { id: "anthropic", displayName: "Anthropic", envVars: ["ANTHROPIC_API_KEY"] },
   { id: "openai", displayName: "OpenAI", envVars: ["OPENAI_API_KEY"] },
   { id: "openrouter", displayName: "OpenRouter", envVars: ["OPENROUTER_API_KEY"] },
   { id: "google", displayName: "Google", envVars: ["GEMINI_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY"] },
+  rampRouter,
 ];
 
 export const findProvider = (id: string) => supportedProviders.find((provider) => provider.id === id);
