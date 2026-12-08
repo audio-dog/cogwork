@@ -20,7 +20,6 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
-import { Coordination, fold } from "./coordination";
 import type { HarnessRequest } from "./harness";
 import { IssueTracker, IssueTrackerError } from "./issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
@@ -112,6 +111,7 @@ interface PublishingScenario {
   readonly item?: TrackerItem;
   readonly stackedOn?: StackedOn;
   readonly existing?: ResolvedPullRequest;
+  readonly stackedAtStart?: ReadonlyArray<number>;
   readonly agentPublishes?: boolean;
   readonly readFailsAfterRun?: boolean;
   readonly projectedMembers?: ReadonlyArray<"Tools">;
@@ -124,7 +124,7 @@ const runPublishing = Effect.fn("test.runPublishing")(
       scenario.existing ? [scenario.existing] : [],
     );
     const writes = yield* Ref.make<ReadonlyArray<string>>([]);
-    const stacked = yield* Ref.make<ReadonlyArray<number>>([]);
+    const stacked = yield* Ref.make<ReadonlyArray<number>>(scenario.stackedAtStart ?? []);
     const runEnded = yield* Ref.make(false);
     const recordWrite = (write: string) => Ref.update(writes, (current) => [...current, write]);
     const sourceControl = {
@@ -247,9 +247,6 @@ const runPublishing = Effect.fn("test.runPublishing")(
   Effect.scoped,
 );
 
-const missingReason = (found: string) =>
-  `the Work item has no open pull request for branch 1445 on base main${found}`;
-
 const openPullRequestOn = (baseBranch: string): ResolvedPullRequest => ({
   number: 1400,
   url: "https://github.com/owner/repo/pull/1400",
@@ -300,22 +297,23 @@ describe("WorkflowRun", () => {
   );
 
   it.effect.each([
-    { name: "no open pull request", existing: undefined, found: "" },
+    { name: "no open pull request", existing: undefined, reason: "the Work item has no open pull request" },
     {
-      name: "an open pull request on a different base",
-      existing: openPullRequestOn("release"),
-      found: ": its open pull request #1400 has base release",
+      name: "an open pull request outside the stack of its blockers",
+      existing: openPullRequest1490,
+      reason: "pull request #1490 is not above the pull requests #1400 of the blockers in one stack",
     },
   ])(
     "fails the attempt and tells the next agent to call the tool when the Run ends with $name",
-    ({ existing, found }) =>
+    ({ existing, reason }) =>
       Effect.gen(function* () {
         const unpublished = yield* runPublishing(publishingDocument, {
           existing,
+          stackedOn: stackedOnBelow,
           agentPublishes: false,
           executions: 2,
         });
-        const personText = `The agent did not publish the pull request: ${missingReason(found)}.`;
+        const personText = `The agent did not publish the pull request: ${reason}.`;
 
         assert.deepStrictEqual(
           {
@@ -332,9 +330,27 @@ describe("WorkflowRun", () => {
             ],
             writes: [],
             nextRunIssues: [
-              `Your previous Run did not publish its pull request: ${missingReason(found)}. Call the publish-pull-request tool before you return the result.`,
+              `Your previous Run did not publish its pull request: ${reason}. Call the publish-pull-request tool before you return the result.`,
             ],
           },
+        );
+      }),
+  );
+
+  it.effect(
+    "passes a pull request above its blockers in their stack on a base that differs from the stackedOn record",
+    () =>
+      Effect.gen(function* () {
+        const moved = yield* runPublishing(publishingDocument, {
+          existing: { ...openPullRequest1490, baseBranch: "1450-sibling" },
+          stackedOn: stackedOnBelow,
+          stackedAtStart: [1490],
+          agentPublishes: false,
+        });
+
+        assert.deepStrictEqual(
+          { outcomes: moved.outcomes, attempts: moved.attempts, writes: moved.writes },
+          { outcomes: ["completed"], attempts: [{ outcome: "succeeded", reason: undefined }], writes: [] },
         );
       }),
   );
@@ -452,9 +468,7 @@ describe("WorkflowRun", () => {
             resolvePullRequest: () => Exit.succeed(openPullRequest1490),
           },
           worktrees: yield* WorktreeManager,
-          coordination: yield* Coordination,
           runBranch: "1445",
-          stackedOn: null,
         }),
       );
 
@@ -469,12 +483,9 @@ describe("WorkflowRun", () => {
     }).pipe(
       Effect.provideService(RequestCaller, "run-critical"),
       Effect.provide(
-        Layer.merge(
-          Layer.mock(WorktreeManager, {
-            itemBranch: (_workspace, branch) => Effect.succeed({ branch, unpushedCommits: 1 }),
-          }),
-          Layer.mock(Coordination, { fold }),
-        ),
+        Layer.mock(WorktreeManager, {
+          itemBranch: (_workspace, branch) => Effect.succeed({ branch, unpushedCommits: 1 }),
+        }),
       ),
     ),
   );

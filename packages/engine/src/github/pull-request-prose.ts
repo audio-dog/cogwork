@@ -1,10 +1,9 @@
-import type { BranchName } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
 import { type CheckRun, isFailing } from "../ci";
 import { providerWorkContext } from "../issue-tracker";
-import type { PullRequestState } from "../source-control";
+import type { PullRequestBelow, PullRequestState } from "../source-control";
 import {
   type AuthorTrust,
   type GitHubClientService,
@@ -115,27 +114,21 @@ const mergeabilityOf = (mergeableState: string | null) =>
 const changedFilesSection = (files: ReadonlyArray<RawPullFile> | null) =>
   files === null ? "unavailable" : listOrNone(files.map(fileLine));
 
-export interface StackedOnPull {
-  readonly pullRequest: number;
-  readonly headBranch: BranchName;
-  readonly below: PullRequestState;
-}
-
 const stateOf = (below: PullRequestState) =>
   below.state === "merged" ? `merged, merge commit ${below.mergeCommit}` : below.state;
 
 const stackedOnSection = Option.match({
   onNone: () => [],
-  onSome: ({ pullRequest, headBranch, below }: StackedOnPull) => [
+  onSome: ({ pullRequest, below }: PullRequestBelow) => [
     "## Stacked on",
-    `- Pull request #${pullRequest}, head branch ${headBranch}: ${stateOf(below)}`,
+    `- Pull request #${pullRequest}, head branch ${below.headBranch}: ${stateOf(below)}`,
     "",
   ],
 });
 
 interface PullRequestFacts {
   readonly detail: RawPullDetail;
-  readonly stackedOn: Option.Option<StackedOnPull>;
+  readonly stackedOn: Option.Option<PullRequestBelow>;
   readonly checks: ReadonlyArray<CheckRun>;
   readonly logs: JobLogExcerpts;
   readonly reviewDecision: ReviewDecision;
@@ -203,7 +196,7 @@ export const readPullRequestProse = Effect.fn("GitHubPullRequestProse.read")(fun
   client: GitHubClientService,
   target: GitHubTargetConfig,
   detail: RawPullDetail,
-  stackedOn: Option.Option<StackedOnPull>,
+  stackedOn: Option.Option<PullRequestBelow>,
   trust: AuthorTrust,
 ) {
   const [checks, issueComments, reviewComments, reviews] = yield* Effect.all(

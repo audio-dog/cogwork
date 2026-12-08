@@ -4,9 +4,12 @@ import * as Schema from "effect/Schema";
 
 import { IssueTrackerError } from "../issue-tracker";
 import type { GitHubRepoRef } from "./client";
-import { type GitHubTransport, repoPath, unavailable } from "./client-transport";
+import { type GitHubTransport, repoPath, toUnavailable, unavailable } from "./client-transport";
 
 const decodeStack = Schema.decodeUnknownEffect(Schema.Struct({ number: Schema.Finite }));
+const decodeStackPullRequests = Schema.decodeUnknownEffect(
+  Schema.Struct({ pull_requests: Schema.Array(Schema.Struct({ number: Schema.Finite })) }),
+);
 
 const stackRefusals = new Map([
   [409, { retryable: true, reason: "a different request is changing the stack" }],
@@ -22,7 +25,7 @@ const stackRefusals = new Map([
 
 const refusedStatuses = [...stackRefusals.keys()];
 
-export const make = ({ send }: GitHubTransport) => {
+export const make = ({ send, fetchJson }: GitHubTransport) => {
   const writeStack = Effect.fn("github.writeStack")(function* (
     repo: GitHubRepoRef,
     path: string,
@@ -55,7 +58,17 @@ export const make = ({ send }: GitHubTransport) => {
     return stack.number;
   });
 
+  const stackPullRequests = Effect.fn("github.stackPullRequests")(function* (
+    repo: GitHubRepoRef,
+    stack: number,
+  ) {
+    const json = yield* fetchJson(repo, repoPath(repo, `/stacks/${stack}`));
+    const { pull_requests } = yield* Effect.mapError(decodeStackPullRequests(json), toUnavailable);
+    return pull_requests.map(({ number }) => number);
+  });
+
   return {
+    stackPullRequests,
     createStack: (repo: GitHubRepoRef, pullRequests: ReadonlyArray<number>) =>
       writeStack(repo, "/stacks", pullRequests),
     addToStack: (repo: GitHubRepoRef, stack: number, pullRequests: ReadonlyArray<number>) =>

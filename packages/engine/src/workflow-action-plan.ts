@@ -4,7 +4,6 @@ import {
   matchWorkflowTransitions,
   ParkReason,
   type RunId,
-  type StackedOn,
   WorkflowActionArtifact,
   WorkflowActionPlan,
   type WorkflowActionPlanArtifact,
@@ -29,7 +28,7 @@ import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
 import { Coordination } from "./coordination";
-import { IssueTracker } from "./issue-tracker";
+import { IssueTracker, type IssueTrackerService } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
 import { RequestCaller } from "./request-budget";
@@ -46,7 +45,6 @@ import {
 } from "./workflow-action-entry";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { actionEntryFor, compareActionPhase } from "./workflow-action-registry";
-import { planReadFailure } from "./workflow-actions-source-control";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorkflowNotifications } from "./workflow-notification";
 import { WorktreeManager, type WorktreeManagerService } from "./worktree";
@@ -85,6 +83,7 @@ interface BuildInput {
   readonly workflowRevision: number;
   readonly sourceControl?: SourceControlProviderService;
   readonly worktrees?: WorktreeManagerService;
+  readonly issueTracker?: IssueTrackerService;
   readonly runBranch?: string;
   readonly pullRequestSnapshots?: ReadonlyArray<PullRequestSnapshot>;
 }
@@ -115,8 +114,6 @@ const cogworkTarget = Effect.succeed<WorkflowActionTarget>(WorkflowActionTarget.
 const targetFor = (
   entry: WorkflowCatalogEntry,
   input: BuildInput,
-  coordination: Effect.Success<typeof Coordination>,
-  stackedOn: StackedOn | null,
   workspaces: ReadonlyArray<RegisteredWorkspace>,
   inputs: Readonly<Record<string, WorkflowAgentInputValue>>,
   parameters: ReadonlyArray<WorkflowParameterValue>,
@@ -130,9 +127,8 @@ const targetFor = (
     workspace: input.output.workspace,
     sourceControl: input.sourceControl,
     worktrees: input.worktrees,
-    coordination,
+    issueTracker: input.issueTracker,
     runBranch: input.runBranch,
-    stackedOn,
     pullRequestSnapshots: input.pullRequestSnapshots,
   };
   return (actionEntryFor(entry.key)?.target(context) ?? cogworkTarget).pipe(
@@ -159,10 +155,6 @@ const inputsFor = Effect.fn("WorkflowActionPlan.inputsFor")(function* (
 });
 
 export const buildWorkflowActionPlan = Effect.fn("WorkflowActionPlan.build")(function* (input: BuildInput) {
-  const coordination = yield* Coordination;
-  const { stackedOn } = yield* coordination
-    .read(input.admission.event.key)
-    .pipe(Effect.mapError(planReadFailure));
   const entries = new Map(input.catalog.entries.map((entry) => [entry.key, entry]));
   const matched = matchWorkflowTransitions(input.operation, input.output.answers);
   const actions = matched
@@ -183,15 +175,7 @@ export const buildWorkflowActionPlan = Effect.fn("WorkflowActionPlan.build")(fun
         }
         const inputs = yield* inputsFor(entry, input.output);
         const workspaces = selectedWorkspaces(input.document, input.workspaces);
-        const target = yield* targetFor(
-          entry,
-          input,
-          coordination,
-          stackedOn,
-          workspaces,
-          inputs,
-          action.parameters,
-        );
+        const target = yield* targetFor(entry, input, workspaces, inputs, action.parameters);
         return WorkflowActionPlanStep.make({
           position,
           entry: entry.key,

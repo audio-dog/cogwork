@@ -22,7 +22,7 @@ import * as Semaphore from "effect/Semaphore";
 import { Coordination, type CoordinationGate, type CoordinationView, defaultClaimant } from "./coordination";
 import { CoordinationWrites } from "./coordination-writes";
 import { providerPollInterval } from "./provider-trigger-source";
-import { StackSelection } from "./stack-selection";
+import type { StackSelection } from "./stack-selection";
 import {
   admissionIsOlder,
   admissionKey,
@@ -144,13 +144,8 @@ const verdictRules: ReadonlyArray<(input: VerdictInput) => Verdict | null> = [
       : Verdict.Waiting({ admission, reason: reasons.join(", "), readAtMillis: facts.readAtMillis }),
 ];
 
-const offeredStackOf = (admission: TriggerAdmission, { view, stackSelection }: ItemFacts) => {
-  const offered =
-    view.stackedOn === null ? stackSelection : StackSelection.cases.StackedOn.make(view.stackedOn);
-  return offered === undefined
-    ? admission
-    : { ...admission, event: { ...admission.event, stackSelection: offered } };
-};
+const offeredStackOf = (admission: TriggerAdmission, { stackSelection }: ItemFacts) =>
+  stackSelection === undefined ? admission : { ...admission, event: { ...admission.event, stackSelection } };
 
 const verdictOf =
   (facts: ItemFacts, filterNames: DecisionContext["filterNames"]) => (admission: TriggerAdmission) => {

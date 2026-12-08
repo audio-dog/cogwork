@@ -1,4 +1,3 @@
-import { BranchName, WorkItemId, WorkItemRef } from "@cogwork/contracts";
 import { assert, describe, it, type Mock, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -8,7 +7,7 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import type { PullRequestState, StackedOnRead } from "../source-control";
+import type { PullRequestStack, PullRequestState } from "../source-control";
 import type { ConditionState, TriggerEvent } from "../trigger-source";
 import { GitHubClient, type GitHubClientService, type RawPull } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
@@ -19,10 +18,8 @@ import {
   registryState,
   subscription,
   trustedPull,
-  noStackedOn,
   pullClientLayer,
   steadyBranchTip,
-  workspaceId,
 } from "./trigger-source-fixtures";
 
 type ListPulls = GitHubClientService["listPulls"];
@@ -60,7 +57,6 @@ describe("GitHub pull request Condition state", () => {
         const observing = yield* githubPullRequestTriggerSourceOf(
           client,
           Effect.succeed({ ...registryState }),
-          noStackedOn,
         )
           .observe(conditionSubscriptions)
           .pipe(
@@ -118,11 +114,7 @@ describe("GitHub pull request Condition state", () => {
   it.effect("remembers a clean pull across a restarted observation", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const source = githubPullRequestTriggerSourceOf(
-        client,
-        Effect.succeed({ ...registryState }),
-        noStackedOn,
-      );
+      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
       yield* source.observe(conditionSubscriptions).pipe(Stream.take(1), Stream.runDrain);
       yield* TestClock.adjust("10 seconds");
       const restarted = yield* source
@@ -179,11 +171,7 @@ describe("GitHub pull request Condition state", () => {
   it.effect("ends, in a restarted observation, a condition that stopped holding before it", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const source = githubPullRequestTriggerSourceOf(
-        client,
-        Effect.succeed({ ...registryState }),
-        noStackedOn,
-      );
+      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
       const checks = [subscription("github.pull-request-checks-failed", "checks")];
       const first = yield* source.observe(checks).pipe(Stream.take(1), Stream.runCollect);
       const restarted = yield* source
@@ -221,16 +209,12 @@ describe("GitHub pull request Condition state", () => {
   );
 
   const behindMerged = [subscription("github.pull-request-behind-merged-pull-request", "behind-merged")];
-  const stackedOnIssue =
-    (id: string): StackedOnRead =>
-    () =>
-      Effect.succeed([
-        {
-          item: WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: WorkItemId.make(id) }),
-          stackedOn: { pullRequest: 6, headBranch: BranchName.make("6-work"), stack: null },
-          closedAtMillis: null,
-        },
-      ]);
+  const stackOf = (position: number): PullRequestStack => ({ number: 3, position, size: position });
+  const stackedPull = (position: number): RawPull => ({
+    ...trustedPull,
+    authorLogin: "cogwork[bot]",
+    stack: stackOf(position),
+  });
   const below = (state: "open" | "closed" | "merged") =>
     Effect.succeed<PullRequestState>(
       state === "merged"
@@ -244,6 +228,8 @@ describe("GitHub pull request Condition state", () => {
   ) =>
     pullClientLayer({
       listPulls: () => Effect.succeed(pulls()),
+      stackPullRequests: (_target, stack) =>
+        stack === 3 ? Effect.succeed([5, 6, 10]) : Effect.die(`read of stack ${stack}`),
       getPullState: (_target, number) =>
         number === 6 ? belowRead : Effect.die(`read of pull request #${number}`),
       containsCommit: (_target, headSha, commit) =>
@@ -252,48 +238,65 @@ describe("GitHub pull request Condition state", () => {
 
   it.effect.each([
     {
-      case: "reports a pull request whose stacked-on pull request merged and whose head lacks the merge commit",
-      stackedOn: stackedOnIssue("#7"),
+      case: "reports a pull request whose pull request below in GitHub's stack merged and whose head lacks the merge commit",
+      pull: stackedPull(3),
+      below: below("merged"),
+      contained: [],
+      conditions: [[["behind-merged:head-sha:base-sha", 2_000] as const]],
+    },
+    {
+      case: "reads the pull request below from the stack's own list when the position of the pull request is stale",
+      pull: stackedPull(2),
       below: below("merged"),
       contained: [],
       conditions: [[["behind-merged:head-sha:base-sha", 2_000] as const]],
     },
     {
       case: "reports nothing when GitHub rewrote the branch onto the merge commit",
-      stackedOn: stackedOnIssue("#7"),
+      pull: stackedPull(3),
       below: below("merged"),
       contained: ["merge-sha...head-sha"],
       conditions: [],
     },
     {
-      case: "reports nothing while the stacked-on pull request is open",
-      stackedOn: stackedOnIssue("#7"),
+      case: "reports nothing while the pull request below is open",
+      pull: stackedPull(3),
       below: below("open"),
       contained: [],
       conditions: [],
     },
     {
-      case: "reports nothing when the stacked-on pull request closed unmerged",
-      stackedOn: stackedOnIssue("#7"),
+      case: "reports nothing when the pull request below closed unmerged",
+      pull: stackedPull(3),
       below: below("closed"),
       contained: [],
       conditions: [],
     },
     {
-      case: "reports nothing when the pull request's Work item has no stacked-on record",
-      stackedOn: stackedOnIssue("#8"),
+      case: "reports nothing for the bottom pull request of a stack",
+      pull: stackedPull(1),
       below: below("merged"),
       contained: [],
       conditions: [],
     },
-  ])("$case", ({ stackedOn, below: belowRead, contained, conditions }) =>
+    {
+      case: "reports nothing for a pull request that another person opened",
+      pull: { ...trustedPull, stack: stackOf(3) },
+      below: below("merged"),
+      contained: [],
+      conditions: [],
+    },
+    {
+      case: "reports nothing for a pull request in no stack",
+      pull: { ...trustedPull, authorLogin: "cogwork[bot]" },
+      below: below("merged"),
+      contained: [],
+      conditions: [],
+    },
+  ])("$case", ({ pull, below: belowRead, contained, conditions }) =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const firstPoll = yield* githubPullRequestTriggerSourceOf(
-        client,
-        Effect.succeed({ ...registryState }),
-        stackedOn,
-      )
+      const firstPoll = yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }))
         .observe(behindMerged)
         .pipe(
           Stream.take(1),
@@ -308,7 +311,7 @@ describe("GitHub pull request Condition state", () => {
         conditionsOf(Option.getOrElse(yield* Fiber.join(firstPoll), () => [])),
         conditions,
       );
-    }).pipe(Effect.provide(behindMergedClient(() => [trustedPull], belowRead, contained))),
+    }).pipe(Effect.provide(behindMergedClient(() => [pull], belowRead, contained))),
   );
 
   const movingPolls = [
@@ -318,7 +321,12 @@ describe("GitHub pull request Condition state", () => {
     { headSha: "head-2", baseSha: "base-2" },
   ];
   const listMovingPulls: Mock<() => Array<RawPull>> = vi.fn<() => Array<RawPull>>(() => [
-    { ...trustedPull, ...(movingPolls[listMovingPulls.mock.calls.length - 1] ?? movingPolls[0]) },
+    {
+      ...trustedPull,
+      authorLogin: "cogwork[bot]",
+      stack: stackOf(3),
+      ...(movingPolls[listMovingPulls.mock.calls.length - 1] ?? movingPolls[0]),
+    },
   ]);
 
   it.effect(
@@ -330,7 +338,6 @@ describe("GitHub pull request Condition state", () => {
         const observing = yield* githubPullRequestTriggerSourceOf(
           client,
           Effect.succeed({ ...registryState }),
-          stackedOnIssue("#7"),
         )
           .observe(behindMerged)
           .pipe(

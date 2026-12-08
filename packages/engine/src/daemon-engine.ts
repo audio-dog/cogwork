@@ -35,7 +35,7 @@ import { granolaSourceOf } from "./granola-source";
 import { granolaSourceAdaptersOf } from "./granola-source-adapters";
 import * as Harness from "./harness";
 import { layer as harnessReadinessLayer } from "./harness-readiness";
-import { IssueTracker, IssueTrackerError } from "./issue-tracker";
+import { IssueTracker } from "./issue-tracker";
 import { routedLayer as issueTrackerRoutedLayer } from "./issue-tracker-router";
 import * as Linear from "./linear";
 import * as McpSkill from "./mcp-skill";
@@ -59,7 +59,7 @@ import * as SessionStore from "./session-store";
 import { httpClientLayer as slackClientLayer } from "./slack-client";
 import { make as makeSlackSource } from "./slack-source";
 import { layer as slackWriteLayer } from "./slack-write";
-import { SourceControlProvider, type StackedOnRead } from "./source-control";
+import { SourceControlProvider } from "./source-control";
 import { layer as toolGateLayer } from "./tool-gate";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";
 import { layer as triggerObservationLayer } from "./trigger-observation";
@@ -106,7 +106,7 @@ export interface HostAdapters<E = never, R = never> {
 
 const providerTriggerSourcesLayer = <E, R>(
   dependencies: Layer.Layer<
-    Coordination | IssueTracker | SourceControlProvider | WorkspaceRegistry | WorkflowArtifactStore,
+    IssueTracker | SourceControlProvider | WorkspaceRegistry | WorkflowArtifactStore,
     E,
     R
   >,
@@ -118,20 +118,10 @@ const providerTriggerSourcesLayer = <E, R>(
       const provider = yield* SourceControlProvider;
       const registry = yield* WorkspaceRegistry;
       const artifacts = yield* WorkflowArtifactStore;
-      const coordination = yield* Coordination;
-      const stackedOnIn: StackedOnRead = (workspace) =>
-        coordination
-          .stackedOnIn(workspace)
-          .pipe(
-            Effect.mapError(
-              ({ message, retryable }) =>
-                new IssueTrackerError({ reason: "unavailable", retryable, message }),
-            ),
-          );
       const sources = [
         trackerTriggerSourceOf("github", tracker, provider.openPullRequests, registry.state, artifacts),
         trackerTriggerSourceOf("linear", tracker, provider.openPullRequests, registry.state, artifacts),
-        ...(provider.triggerSourcesOf?.(stackedOnIn) ?? []),
+        ...(provider.triggerSourcesOf?.() ?? []),
       ];
       return combineTriggerSources([...sources, clockSourceOf(sources)]);
     }),

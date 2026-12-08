@@ -25,7 +25,6 @@ import {
   trustedPull,
   workflow,
   workspaceId,
-  noStackedOn,
 } from "./trigger-source-fixtures";
 
 type ListCheckRuns = GitHubClientService["listCheckRuns"];
@@ -34,11 +33,7 @@ describe("GitHub Trigger sources", () => {
   it.effect("keys pull conditions by head and base revisions", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const source = githubPullRequestTriggerSourceOf(
-        client,
-        Effect.succeed({ ...registryState }),
-        noStackedOn,
-      );
+      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
       const reports = yield* source
         .observe([
           subscription("github.pull-request-checks-failed", "checks"),
@@ -71,7 +66,7 @@ describe("GitHub Trigger sources", () => {
   it.effect("reads no changed files on a poll and reads each pull once per poll", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }), noStackedOn)
+      yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }))
         .observe([
           subscription("github.pull-request-checks-failed", "checks"),
           subscription("github.pull-request-conflicts-with-base", "conflicts"),
@@ -141,11 +136,7 @@ describe("GitHub Trigger sources", () => {
       const client = yield* GitHubClient;
       const emitted = yield* Ref.make<ReadonlyArray<readonly [TriggerEvent["key"], string]>>([]);
       const health = yield* Ref.make<ReadonlyArray<string | null>>([]);
-      const observing = yield* githubPullRequestTriggerSourceOf(
-        client,
-        Effect.succeed({ ...registryState }),
-        noStackedOn,
-      )
+      const observing = yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }))
         .observe([subscription("github.new-review-comment-from-person", "review")], undefined, (message) =>
           Ref.update(health, (messages) => [...messages, message]),
         )
@@ -284,11 +275,7 @@ describe("GitHub Trigger sources", () => {
   it.effect("polls pull conditions when the pull watermark does not move", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const source = githubPullRequestTriggerSourceOf(
-        client,
-        Effect.succeed({ ...registryState }),
-        noStackedOn,
-      );
+      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
       const observed = yield* source
         .observe([subscription("github.pull-request-checks-failed", "checks")])
         .pipe(
@@ -338,11 +325,7 @@ describe("GitHub Trigger sources", () => {
   it.effect("carries the pull request's ownership on its Condition state and occurrence events", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const source = githubPullRequestTriggerSourceOf(
-        client,
-        Effect.succeed({ ...registryState }),
-        noStackedOn,
-      );
+      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
       const reports = yield* source
         .observe([
           subscription("github.pull-request-checks-failed", "checks"),
@@ -361,11 +344,7 @@ describe("GitHub Trigger sources", () => {
   it.effect("carries review bodies in occurrence prose", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const source = githubPullRequestTriggerSourceOf(
-        client,
-        Effect.succeed({ ...registryState }),
-        noStackedOn,
-      );
+      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
       const events = triggerEventsOf(
         yield* source
           .observe([subscription("github.new-review-comment-from-person", "review")])
@@ -401,11 +380,7 @@ describe("GitHub Trigger sources", () => {
   it.effect("emits every occurrence of one poll before the next poll interval", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const observed = yield* githubPullRequestTriggerSourceOf(
-        client,
-        Effect.succeed({ ...registryState }),
-        noStackedOn,
-      )
+      const observed = yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }))
         .observe([subscription("github.new-review-comment-from-person", "review")])
         .pipe(
           Stream.take(120),
@@ -426,11 +401,7 @@ describe("GitHub Trigger sources", () => {
   it.effect("emits again after an interrupt only the occurrences that observation had not admitted", () =>
     Effect.gen(function* () {
       const client = yield* GitHubClient;
-      const source = githubPullRequestTriggerSourceOf(
-        client,
-        Effect.succeed({ ...registryState }),
-        noStackedOn,
-      );
+      const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
       const subscriptions = [subscription("github.new-review-comment-from-person", "review")];
       const admitted = yield* Ref.make<ReadonlyArray<string>>([]);
       const admitting = yield* Deferred.make<void>();

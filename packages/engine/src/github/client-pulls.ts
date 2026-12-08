@@ -329,6 +329,7 @@ export const make = (transport: GitHubTransport) => {
       headRef: pull.head.ref,
       headRepository: pull.head.repo?.full_name ?? null,
       closingIssueNumbers: [],
+      stack: pull.stack ?? undefined,
       updatedAtMillis: millisFromIso(pull.updated_at ?? null),
       title: pull.title,
       body: pull.body ?? "",

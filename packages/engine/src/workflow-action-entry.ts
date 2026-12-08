@@ -1,5 +1,4 @@
 import {
-  type StackedOn,
   type WorkflowActionPlan,
   type WorkflowActionPlanArtifact,
   type WorkflowActionPlanStep,
@@ -15,7 +14,7 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import type { Coordination } from "./coordination";
-import { type IssueTrackerActionService, IssueTrackerError } from "./issue-tracker";
+import { type IssueTrackerActionService, IssueTrackerError, type IssueTrackerService } from "./issue-tracker";
 import type { RegisteredWorkspace, WorkspaceIssueTrackerBinding } from "./projector";
 import type { RequestCaller } from "./request-budget";
 import type { RunLedger } from "./run-ledger";
@@ -57,9 +56,8 @@ export interface TargetContext {
   readonly workspace: string | undefined;
   readonly sourceControl: SourceControlProviderService | undefined;
   readonly worktrees?: WorktreeManagerService;
-  readonly coordination?: Effect.Success<typeof Coordination>;
+  readonly issueTracker?: IssueTrackerService;
   readonly runBranch?: string;
-  readonly stackedOn: StackedOn | null;
   readonly pullRequestSnapshots?: ReadonlyArray<PullRequestSnapshot>;
 }
 

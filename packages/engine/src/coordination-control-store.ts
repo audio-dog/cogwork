@@ -267,7 +267,14 @@ const makeControlStoreAuthority = () =>
       yield* sql`
       INSERT INTO coordination_stacked_on (work_item, pull_request, head_branch, stack)
       VALUES (${workItem}, ${stackedOn.pullRequest}, ${stackedOn.headBranch}, ${stackedOn.stack})
-      ON CONFLICT (work_item) DO NOTHING
+      ON CONFLICT (work_item) DO UPDATE SET
+        pull_request = excluded.pull_request,
+        head_branch = excluded.head_branch,
+        stack = excluded.stack,
+        closed_at_millis = CASE
+          WHEN coordination_stacked_on.pull_request = excluded.pull_request
+          THEN coordination_stacked_on.closed_at_millis
+        END
     `;
     });
 

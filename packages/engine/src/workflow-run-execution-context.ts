@@ -52,6 +52,7 @@ export const make = Effect.fn("WorkflowRun.makeExecutionContext")(function* () {
   const pullRequestBuildInput = (runBranch: string | null) => ({
     sourceControl: sourceControl ?? undefined,
     worktrees: worktrees ?? undefined,
+    issueTracker,
     runBranch: runBranch || undefined,
   });
   return { executionContext, pullRequestBuildInput };

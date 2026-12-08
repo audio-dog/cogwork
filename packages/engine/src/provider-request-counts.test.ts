@@ -13,7 +13,6 @@ import { githubPullRequestTriggerSourceOf } from "./github/pull-request-trigger-
 import { type FakeGitHub, type FakeGitHubItem, fakeGitHub } from "./github/request-count-fixtures";
 import {
   githubTrackerInstance,
-  noStackedOn,
   registryState,
   subscription,
   workspaceId,
@@ -179,7 +178,7 @@ const stackFilter = (system: "github" | "linear") => [blockersHaveOpenPullReques
 const githubPullRequests = (open: number) =>
   githubScenario(
     open,
-    (client) => githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }), noStackedOn),
+    (client) => githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState })),
     [
       subscription("github.pull-request-checks-failed", "checks"),
       subscription("github.pull-request-conflicts-with-base", "conflicts"),

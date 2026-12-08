@@ -383,14 +383,4 @@ describe("Scheduler, items stacked on a pull request", () => {
       ),
     ),
   );
-
-  it.effect("offers a restacked item again at once", () =>
-    Effect.gen(function* () {
-      yield* releaseJobs();
-      yield* dispatchOnChange();
-
-      assert.deepStrictEqual(yield* startAfter(Duration.zero), itemOf(first));
-      assert.deepStrictEqual(yield* startAfter(Duration.zero), itemOf(first));
-    }).pipe(Effect.provide(dispatchLayer(config, [stackedOn(first, 10)], Effect.succeed("restacked")))),
-  );
 });

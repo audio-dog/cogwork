@@ -11,7 +11,6 @@ import { GitHubClient, type GitHubClientService, type RawPull } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {
   pullClientLayer,
-  noStackedOn,
   pullDetail,
   registryState,
   subscription,
@@ -95,7 +94,6 @@ const scenarioOf = (openPulls: number, target: PullScript, baseTip: (poll: numbe
     const source = githubPullRequestTriggerSourceOf(
       yield* GitHubClient,
       Effect.succeed({ ...registryState }),
-      noStackedOn,
     );
     const observing = yield* source
       .observe(subscriptions)

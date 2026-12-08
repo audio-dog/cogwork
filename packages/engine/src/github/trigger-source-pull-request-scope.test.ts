@@ -19,7 +19,7 @@ import {
 } from "../trigger-observation-fixtures";
 import { GitHubClient, type GitHubClientService, type RawPull } from "./client";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
-import { noStackedOn, pullClientLayer, pullDetail, trustedPull } from "./trigger-source-fixtures";
+import { pullClientLayer, pullDetail, trustedPull } from "./trigger-source-fixtures";
 
 const gatedWorkspace: RegisteredWorkspace = { ...selectedWorkspace, repository: "acme/example" };
 const allowlistFreeWorkspace: RegisteredWorkspace = { ...ungatedWorkspace, repository: "acme/example" };
@@ -90,7 +90,6 @@ const observePulls = Effect.fn("PullRequestScopeTest.observePulls")(function* (o
       githubPullRequestTriggerSourceOf(
         client,
         Effect.succeed({ workspaces: [options.workspace], failures: [] }),
-        noStackedOn,
       ),
     ],
     workspace: options.workspace,
