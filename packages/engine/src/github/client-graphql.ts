@@ -139,6 +139,12 @@ export const issueFieldValuePagesQuery = (count: number) => {
   return `query IssueFieldValuePages(${variables}) {${issues}\n}`;
 };
 
+const closingReferencesFields = `
+        number
+        closingIssuesReferences(first: 100) {
+          nodes { number repository { nameWithOwner } }
+        }`;
+
 export const closingReferencesQuery = `
 query ClosingReferences($owner: String!, $name: String!, $cursor: String) {
   repository(owner: $owner, name: $name) {
@@ -147,21 +153,11 @@ query ClosingReferences($owner: String!, $name: String!, $cursor: String) {
         hasNextPage
         endCursor
       }
-      nodes {
-        number
-        closingIssuesReferences(first: 100) {
-          nodes { number repository { nameWithOwner } }
-        }
+      nodes {${closingReferencesFields}
       }
     }
   }
 }`;
-
-const closingReferencesFields = `
-        number
-        closingIssuesReferences(first: 100) {
-          nodes { number repository { nameWithOwner } }
-        }`;
 
 export const pullClosingReferencesQuery = (count: number) => {
   const indexes = Array.from({ length: count }, (_, index) => index);
@@ -231,26 +227,23 @@ const closingIssueNumbers = (pull: typeof ClosingReferencesPull.Type, nameWithOw
     issue?.repository && sameRepository(issue.repository.nameWithOwner, nameWithOwner) ? [issue.number] : [],
   );
 
-export const closingReferencesFor = (repo: GitHubRepoRef, payload: typeof ClosingReferencesPayload.Type) => {
+const closingReferencesOf = (
+  repo: GitHubRepoRef,
+  pulls: ReadonlyArray<typeof ClosingReferencesPull.Type | null>,
+) => {
   const nameWithOwner = `${repo.owner}/${repo.name}`;
   return new Map(
-    (payload.repository?.pullRequests.nodes ?? []).flatMap((pull) =>
-      pull ? [[pull.number, closingIssueNumbers(pull, nameWithOwner)] as const] : [],
-    ),
+    pulls.flatMap((pull) => (pull ? [[pull.number, closingIssueNumbers(pull, nameWithOwner)] as const] : [])),
   );
 };
+
+export const closingReferencesFor = (repo: GitHubRepoRef, payload: typeof ClosingReferencesPayload.Type) =>
+  closingReferencesOf(repo, payload.repository?.pullRequests.nodes ?? []);
 
 export const pullClosingReferencesFor = (
   repo: GitHubRepoRef,
   payload: typeof PullClosingReferencesPayload.Type,
-) => {
-  const nameWithOwner = `${repo.owner}/${repo.name}`;
-  return new Map(
-    Object.values(payload.repository ?? {}).flatMap((pull) =>
-      pull ? [[pull.number, closingIssueNumbers(pull, nameWithOwner)] as const] : [],
-    ),
-  );
-};
+) => closingReferencesOf(repo, Object.values(payload.repository ?? {}));
 
 export const closingReferencesCursor = (payload: typeof ClosingReferencesPayload.Type) => {
   const page = payload.repository?.pullRequests.pageInfo;

@@ -31,15 +31,11 @@ interface Reply {
 
 const authorOf = (number: number) => `member-${number % 4}`;
 
-const sortFields = new Map<string | null, (item: FakeGitHubItem) => number>([
-  ["created", (item) => item.createdAtMillis],
-  ["updated", (item) => item.updatedAtMillis],
-]);
-
 const createdAt = (item: FakeGitHubItem) => item.createdAtMillis;
+const updatedAt = (item: FakeGitHubItem) => item.updatedAtMillis;
 
 const sortedAsListed = (items: Iterable<FakeGitHubItem>, url: URL) => {
-  const field = sortFields.get(url.searchParams.get("sort")) ?? createdAt;
+  const field = url.searchParams.get("sort") === "updated" ? updatedAt : createdAt;
   const order = url.searchParams.get("direction") === "asc" ? 1 : -1;
   return [...items].toSorted((left, right) => order * (field(left) - field(right)));
 };
@@ -176,12 +172,17 @@ const closingReferencePage = (github: FakeGitHub, { variables }: GraphqlRequest)
 
 const pullAliasPattern = /(\w+): pullRequest\(number: \$(\w+)\)/g;
 
+export const pullRequestAliases = <V>(query: string, variables: Readonly<Record<string, V>>) =>
+  [...query.matchAll(pullAliasPattern)].map(
+    ([, alias = "", variable = ""]) => [alias, variables[variable]] as const,
+  );
+
 const namedPullReferences = (github: FakeGitHub, { query, variables }: GraphqlRequest) =>
   Object.fromEntries(
-    [...query.matchAll(pullAliasPattern)].map(([, alias = "", variable = ""]) => [
+    pullRequestAliases(query, variables).map(([alias, number]) => [
       alias,
       Option.getOrNull(
-        Option.map(Option.fromUndefinedOr(github.pulls.get(Number(variables[variable]))), closingReferences),
+        Option.map(Option.fromUndefinedOr(github.pulls.get(Number(number))), closingReferences),
       ),
     ]),
   );

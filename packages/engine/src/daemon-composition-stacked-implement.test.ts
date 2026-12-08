@@ -8,6 +8,7 @@ import * as Stream from "effect/Stream";
 
 import { Coordination } from "./coordination";
 import { enableGithubWorkflow, resultEvent, runner, testLayer } from "./daemon-composition-fixtures";
+import { pullRequestAliases } from "./github/request-count-fixtures";
 import type { HarnessRunner } from "./harness";
 import { RunLedger } from "./run-ledger";
 import { Scheduler } from "./scheduler";
@@ -95,20 +96,23 @@ const githubRepository = () => {
     },
   });
 
-  const numberedPull = ([name, number]: readonly [string, Schema.Json]) =>
-    pullRequests.flatMap((pull) =>
-      name.startsWith("number") && pull.number === number
-        ? [[`pull${name.slice("number".length)}`, closingReferencesOf(pull)] as const]
-        : [],
+  const closingReferencesOfNumber = (number: Schema.Json) => {
+    const pull = pullRequests.find((row) => row.number === number);
+    return pull === undefined ? null : closingReferencesOf(pull);
+  };
+
+  const namedClosingReferences = ({ query, variables }: typeof GraphqlRequest.Type) =>
+    Object.fromEntries(
+      pullRequestAliases(query, variables).map(([alias, number]) => [
+        alias,
+        closingReferencesOfNumber(number),
+      ]),
     );
 
-  const namedClosingReferences = (variables: Readonly<Record<string, Schema.Json>>) =>
-    Object.fromEntries(Object.entries(variables).flatMap(numberedPull));
-
-  const closingReferences = ({ query, variables }: typeof GraphqlRequest.Type) => ({
+  const closingReferences = (graphql: typeof GraphqlRequest.Type) => ({
     data: {
-      repository: query.includes("query PullClosingReferences(")
-        ? namedClosingReferences(variables)
+      repository: graphql.query.includes("query PullClosingReferences(")
+        ? namedClosingReferences(graphql)
         : {
             pullRequests: {
               pageInfo: { hasNextPage: false, endCursor: null },

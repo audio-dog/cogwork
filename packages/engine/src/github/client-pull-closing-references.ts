@@ -26,9 +26,12 @@ interface KnownClosingReferences {
   readonly rollingCursor: string | null;
 }
 
-const namedPullsPerRead = 100;
+const pullsPerRead = 100;
 
 const repositoryKey = (repo: GitHubRepoRef) => `${repo.owner}/${repo.name}`.toLowerCase();
+
+const withoutRepository = (key: string) => (known: ReadonlyMap<string, KnownClosingReferences>) =>
+  new Map([...known].filter(([repository]) => repository !== key));
 
 const updatedAtOf = (pull: typeof PullSchema.Type) => pull.updated_at ?? null;
 
@@ -58,7 +61,7 @@ export const make = ({ graphql }: GitHubTransport) => {
     return new Map([...page.references, ...remaining]);
   });
 
-  const readNamedClosingReferences = Effect.fn("github.readNamedClosingReferences")(function* (
+  const readClosingReferencesOf = Effect.fn("github.readClosingReferencesOf")(function* (
     repo: GitHubRepoRef,
     numbers: ReadonlyArray<number>,
   ) {
@@ -83,12 +86,12 @@ export const make = ({ graphql }: GitHubTransport) => {
       return { references, rollingCursor: null };
     }
     const changed = pulls.filter((pull) => known.updatedAt.get(pull.number) !== updatedAtOf(pull));
-    const named = yield* Effect.forEach(
+    const byNumber = yield* Effect.forEach(
       Arr.chunksOf(
         changed.map(({ number }) => number),
-        namedPullsPerRead,
+        pullsPerRead,
       ),
-      (numbers) => readNamedClosingReferences(repo, numbers),
+      (numbers) => readClosingReferencesOf(repo, numbers),
       { concurrency: 1 },
     );
     const rolling = yield* readClosingReferencePage(repo, known.rollingCursor);
@@ -96,7 +99,7 @@ export const make = ({ graphql }: GitHubTransport) => {
       references: new Map([
         ...known.references,
         ...rolling.references,
-        ...named.flatMap((read) => [...read]),
+        ...byNumber.flatMap((read) => [...read]),
       ]),
       rollingCursor: rolling.nextCursor,
     };
@@ -106,7 +109,9 @@ export const make = ({ graphql }: GitHubTransport) => {
     repo: GitHubRepoRef,
     pulls: ReadonlyArray<typeof PullSchema.Type>,
   ) {
-    const { references, rollingCursor } = yield* readClosingReferences(repo, pulls);
+    const { references, rollingCursor } = yield* readClosingReferences(repo, pulls).pipe(
+      Effect.tapError(() => Ref.update(knownClosingReferences, withoutRepository(repositoryKey(repo)))),
+    );
     const open = new Set(pulls.map(({ number }) => number));
     const known: KnownClosingReferences = {
       updatedAt: new Map(pulls.map((pull) => [pull.number, updatedAtOf(pull)])),
