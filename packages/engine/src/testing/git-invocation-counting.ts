@@ -36,6 +36,7 @@ const makeEmptyCounts = () =>
     blockPush: 0,
     allowPush: 0,
     pushBranch: 0,
+    forcePushBranch: 0,
   }) satisfies GitInvocationCounts;
 
 export class GitInvocationCounter extends Context.Service<
@@ -93,8 +94,8 @@ export const countingLayer = Layer.effect(
       remoteUrl: (repoPath, remote) => counter.track("remoteUrl", git.remoteUrl(repoPath, remote)),
       blockPush: (worktreePath, remote) => counter.track("blockPush", git.blockPush(worktreePath, remote)),
       allowPush: (worktreePath, remote) => counter.track("allowPush", git.allowPush(worktreePath, remote)),
-      pushBranch: (repoPath, remoteUrl, branch) =>
-        counter.track("pushBranch", git.pushBranch(repoPath, remoteUrl, branch)),
+      pushBranch: (push) => counter.track("pushBranch", git.pushBranch(push)),
+      forcePushBranch: (push) => counter.track("forcePushBranch", git.forcePushBranch(push)),
     } satisfies GitService;
 
     return countedGit;

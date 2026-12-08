@@ -302,6 +302,32 @@ describe("startOver", () => {
     }).pipe(Effect.provide(testLayer)),
   );
 
+  it.effect("removes the publication records of the item and keeps its other artifacts and other items", () =>
+    Effect.gen(function* () {
+      yield* seed(issue);
+      yield* seed(otherIssue);
+      const publication = { base: "1400-below", stack: 7, cutFrom: "abc123" };
+      const published = (item: WorkItemRef) =>
+        pullRequestArtifact("PullRequestUpdated", { item, number: 8, publication });
+      const store = yield* WorkflowArtifactStore;
+      yield* Effect.forEach(
+        [pullRequestArtifact("PullRequestUpdated"), published(issue), published(otherIssue)],
+        store.record,
+        { concurrency: 1 },
+      );
+
+      yield* startOver({ item: issue });
+
+      assert.deepStrictEqual(
+        (yield* store.all).map(({ origin, publication }) => ({ item: origin.item, publication })),
+        [
+          { item: keyOf(issue), publication: undefined },
+          { item: keyOf(otherIssue), publication },
+        ],
+      );
+    }).pipe(Effect.provide(testLayer)),
+  );
+
   it.effect("deletes no record when source control cannot close the pull request", () =>
     Effect.gen(function* () {
       yield* seed(issue);

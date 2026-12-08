@@ -2,25 +2,43 @@ import {
   BranchName,
   type StackedOn,
   type TrackerItem,
-  type WorkflowActionArtifact,
-  type WorkflowActionOrigin,
+  WorkflowActionArtifact,
+  WorkflowActionOrigin,
   type WorkItemRef,
 } from "@cogwork/contracts";
-import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { Coordination } from "./coordination";
+import { IssueTracker } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import {
-  type PullRequestStack,
+  failedAt,
+  PublicationFailed,
+  type Reached,
+  reach,
+  withFailureAsData,
+} from "./pull-request-publication-failure";
+import {
+  belowOf,
+  isDirectlyAbove,
+  ownedOpenPullRequest,
+  placeAbove,
+  recordPublication,
+  refuseStackedRetarget,
+  retarget,
+} from "./pull-request-publication-stack";
+import {
+  type OpenPullRequest,
   type PullRequestState,
   type ResolvedPullRequest,
   SourceControlProvider,
   type WorkflowPullRequestInput,
 } from "./source-control";
+import { blockerPullRequests } from "./stack-selection";
+import { stackPullRequestOf } from "./tracker-trigger-source-stack";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { PullRequestReadiness, WorktreeManager } from "./worktree";
 import { recordForPullRequest } from "./worktree-link-key";
@@ -30,6 +48,8 @@ import { baseBranchOf } from "./worktree-settings";
 export const PublicationInput = Schema.Struct({
   title: Schema.optional(Schema.String),
   body: Schema.optional(Schema.String),
+  base: Schema.optional(Schema.String),
+  force: Schema.optional(Schema.Boolean),
 });
 
 type IssueItem = Extract<WorkItemRef, { readonly _tag: "Issue" }>;
@@ -41,18 +61,6 @@ export interface PublicationRequest {
   readonly branch: string;
   readonly origin: WorkflowActionOrigin;
 }
-
-type PublicationRequestFor<Item extends TrackerItem> = PublicationRequest & { readonly item: Item };
-
-type PublicationStep = "input" | "base" | "find" | "push" | "open" | "record" | "stack";
-
-class PublicationFailed extends Data.TaggedError("PublicationFailed")<{
-  readonly step: PublicationStep;
-  readonly reason: string;
-}> {}
-
-const failedAt = (step: PublicationStep) => (error: { readonly message: string }) =>
-  new PublicationFailed({ step, reason: error.message });
 
 interface PublicationTarget {
   readonly base: string;
@@ -102,12 +110,29 @@ const newPullRequestContent = ({ title = "", body }: typeof PublicationInput.Typ
 export const pullRequestNumberOf = (artifact: WorkflowActionArtifact) =>
   Number(artifact.issue.replace(/^#/, ""));
 
-const push = Effect.fn("PullRequestPublication.push")(function* (
-  workspace: RegisteredWorkspace,
-  branch: string,
-) {
+interface PublicationCall<Item extends TrackerItem> extends PublicationRequest {
+  readonly item: Item;
+  readonly input: typeof PublicationInput.Type;
+  readonly reached: Reached;
+}
+
+const push = Effect.fn("PullRequestPublication.push")(function* (call: PublicationCall<TrackerItem>) {
   const worktrees = yield* WorktreeManager;
-  yield* worktrees.pushBranch(workspace, branch).pipe(Effect.mapError(failedAt("push")));
+  const pushing = call.input.force
+    ? worktrees.forcePushBranch(call.workspace, call.branch)
+    : worktrees.pushBranch(call.workspace, call.branch);
+  yield* pushing.pipe(Effect.mapError(failedAt("push")));
+  yield* reach(call.reached, "push");
+});
+
+const cutFromOf = Effect.fn("PullRequestPublication.cutFromOf")(function* (
+  call: PublicationCall<TrackerItem>,
+  base: string,
+) {
+  const position = yield* (yield* WorktreeManager)
+    .branchPosition(call.workspace, call.branch, base, [])
+    .pipe(Effect.mapError(failedAt("record")));
+  return position.cutFrom;
 });
 
 const openAndRecord = Effect.fn("PullRequestPublication.openAndRecord")(function* (
@@ -122,12 +147,11 @@ const openAndRecord = Effect.fn("PullRequestPublication.openAndRecord")(function
 }, Effect.uninterruptible);
 
 const openPullRequest = Effect.fn("PullRequestPublication.open")(function* (
-  request: PublicationRequestFor<IssueItem>,
-  input: typeof PublicationInput.Type,
+  call: PublicationCall<IssueItem>,
   base: string,
 ) {
-  const { workspace, item, branch, origin } = request;
-  const content = yield* newPullRequestContent(input);
+  const { workspace, item, branch, origin } = call;
+  const content = yield* newPullRequestContent(call.input);
   if (!branchBelongsToTicketSlug(branch, ticketSlug(item.id))) {
     return yield* new PublicationFailed({
       step: "push",
@@ -140,80 +164,114 @@ const openPullRequest = Effect.fn("PullRequestPublication.open")(function* (
   if (PullRequestReadiness.$is("Declined")(readiness)) {
     return yield* new PublicationFailed({ step: "push", reason: readiness.reason });
   }
-  yield* push(workspace, branch);
+  yield* push(call);
   const artifact = yield* openAndRecord(workspace, {
     headBranch: branch,
     baseBranch: base,
     ...content,
     origin,
   });
-  return { number: pullRequestNumberOf(artifact), url: artifact.url, base, created: true };
+  yield* reach(call.reached, "open");
+  return { number: pullRequestNumberOf(artifact), url: artifact.url, created: true };
 });
 
-const pushToOpenPullRequest = Effect.fn("PullRequestPublication.pushToOpen")(function* (
-  request: PublicationRequestFor<IssueItem>,
+const ownPullRequestOnRunBranch = Effect.fn("PullRequestPublication.ownPullRequestOnRunBranch")(function* (
   existing: ResolvedPullRequest,
-  base: string,
+  open: ReadonlyArray<OpenPullRequest>,
+  branch: string,
 ) {
-  if (existing.headBranch !== request.branch) {
+  if (existing.headBranch !== branch) {
     return yield* new PublicationFailed({
       step: "find",
-      reason: `the open pull request #${existing.number} has head ${existing.headBranch}, not this Run's branch ${request.branch}`,
+      reason: `the open pull request #${existing.number} has head ${existing.headBranch}, not this Run's branch ${branch}`,
     });
   }
-  if (existing.baseBranch !== base) {
+  return yield* ownedOpenPullRequest(open, existing.number);
+});
+
+const blockerTopsOf = Effect.fn("PullRequestPublication.blockerTopsOf")(function* (
+  call: PublicationCall<IssueItem>,
+  open: ReadonlyArray<OpenPullRequest>,
+) {
+  const blockers = yield* (yield* IssueTracker)
+    .openBlockerIds(call.workspace, call.item.id)
+    .pipe(Effect.mapError(failedAt("base")));
+  return blockerPullRequests(blockers, open.map(stackPullRequestOf)).tops;
+});
+
+const defaultBaseOf = Effect.fn("PullRequestPublication.defaultBaseOf")(function* (
+  call: PublicationCall<IssueItem>,
+  open: ReadonlyArray<OpenPullRequest>,
+  own: OpenPullRequest | null,
+) {
+  const tops = yield* blockerTopsOf(call, open);
+  const ownStack = own?.stack?.number;
+  const isInBlockerStack = ownStack !== undefined && tops.some(({ stack }) => stack?.number === ownStack);
+  if (own !== null && isInBlockerStack) return own.baseBranch;
+  if (tops.length > 1) {
     return yield* new PublicationFailed({
       step: "base",
-      reason: `the open pull request #${existing.number} has base ${existing.baseBranch}, but the expected base is ${base}`,
+      reason: `the pull requests of the blockers are in ${tops.length} stacks, with tops ${tops.map(({ number }) => `#${number}`).join(", ")}: name the base`,
     });
   }
-  yield* push(request.workspace, request.branch);
-  return { number: existing.number, url: existing.url, base, created: false };
+  return tops[0]?.headRef ?? baseBranchOf(call.workspace.config.worktrees);
 });
 
-const stackAbove = Effect.fn("PullRequestPublication.stackAbove")(function* (
+const placeAndRecord = Effect.fn("PullRequestPublication.placeAndRecord")(function* (
+  call: PublicationCall<TrackerItem>,
+  pullRequest: { readonly number: number; readonly url: string; readonly created: boolean },
+  own: OpenPullRequest | null,
+  below: OpenPullRequest | undefined,
+  base: string,
+) {
+  if (own !== null) yield* retarget(call.workspace, own, base, call.reached);
+  const stack = yield* placeAbove(call.workspace, below, pullRequest.number, call.reached);
+  const cutFrom = yield* cutFromOf(call, base);
+  yield* recordPublication(call, pullRequest, { base, stack, cutFrom }, call.reached);
+  return { status: "published" as const, ...pullRequest, base, stack };
+});
+
+const openPullRequestsFor = Effect.fn("PullRequestPublication.openPullRequestsFor")(function* (
   workspace: RegisteredWorkspace,
-  below: number,
-  pullRequest: number,
 ) {
   return yield* (yield* SourceControlProvider)
-    .stackPullRequest(workspace, below, pullRequest)
-    .pipe(Effect.mapError(failedAt("stack")));
-});
-
-const stackedOnOf = Effect.fn("PullRequestPublication.stackedOnOf")(function* (item: IssueItem) {
-  const view = yield* (yield* Coordination).read(item).pipe(Effect.mapError(failedAt("base")));
-  return view.stackedOn;
+    .openPullRequests(workspace)
+    .pipe(Effect.mapError(failedAt("find")));
 });
 
 const publishIssue = Effect.fn("PullRequestPublication.publishIssue")(function* (
-  request: PublicationRequestFor<IssueItem>,
-  input: typeof PublicationInput.Type,
+  call: PublicationCall<IssueItem>,
 ) {
-  const target = yield* correctTarget(request.workspace, yield* stackedOnOf(request.item)).pipe(
-    Effect.catchTag("IssueTrackerError", (error) => Effect.fail(failedAt("base")(error))),
-  );
+  const open = yield* openPullRequestsFor(call.workspace);
   const existing = yield* (yield* SourceControlProvider)
-    .resolvePullRequest(request.workspace, request.item)
+    .resolvePullRequest(call.workspace, call.item)
     .pipe(Effect.mapError(failedAt("find")));
-  const pullRequest =
+  const owned =
     existing === null
-      ? yield* openPullRequest(request, input, target.base)
-      : yield* pushToOpenPullRequest(request, existing, target.base);
-  const stack =
-    target.below === null ? null : yield* stackAbove(request.workspace, target.below, pullRequest.number);
-  return { ...pullRequest, stack };
+      ? null
+      : { resolved: existing, pull: yield* ownPullRequestOnRunBranch(existing, open, call.branch) };
+  const base = call.input.base ?? (yield* defaultBaseOf(call, open, owned?.pull ?? null));
+  const below = yield* belowOf(call.workspace, base, open);
+  if (owned === null) {
+    return yield* placeAndRecord(call, yield* openPullRequest(call, base), null, below, base);
+  }
+  yield* refuseStackedRetarget(owned.pull, base);
+  yield* push(call);
+  return yield* placeAndRecord(call, { ...owned.resolved, created: false }, owned.pull, below, base);
 });
 
-const pushAndRecord = Effect.fn("PullRequestPublication.pushAndRecord")(function* (
-  request: PublicationRequestFor<PullRequestItem>,
+const pushIfAheadAndRecord = Effect.fn("PullRequestPublication.pushIfAheadAndRecord")(function* (
+  call: PublicationCall<PullRequestItem>,
   pullRequest: ResolvedPullRequest,
 ) {
-  const { workspace, branch, origin } = request;
-  const pushed = yield* (yield* WorktreeManager)
-    .pushBranchIfAhead(workspace, branch)
-    .pipe(Effect.mapError(failedAt("push")));
+  const { workspace, branch, origin } = call;
+  const worktrees = yield* WorktreeManager;
+  const pushing = call.input.force
+    ? worktrees.forcePushBranch(workspace, branch).pipe(Effect.as(true))
+    : worktrees.pushBranchIfAhead(workspace, branch);
+  const pushed = yield* pushing.pipe(Effect.mapError(failedAt("push")));
   if (!pushed) return;
+  yield* reach(call.reached, "push");
   const artifact = yield* (yield* SourceControlProvider)
     .recordPullRequestPush(workspace, pullRequest, origin)
     .pipe(Effect.mapError(failedAt("record")));
@@ -242,36 +300,33 @@ const pullRequestOnRunBranch = Effect.fn("PullRequestPublication.pullRequestOnRu
 });
 
 const publishPullRequestItem = Effect.fn("PullRequestPublication.publishPullRequestItem")(function* (
-  request: PublicationRequestFor<PullRequestItem>,
+  call: PublicationCall<PullRequestItem>,
 ) {
-  const existing = yield* pullRequestOnRunBranch(request.workspace, request.item, request.branch).pipe(
+  const existing = yield* pullRequestOnRunBranch(call.workspace, call.item, call.branch).pipe(
     Effect.catchTag("IssueTrackerError", (error) => Effect.fail(failedAt("find")(error))),
   );
-  yield* pushAndRecord(request, existing);
-  return {
-    number: existing.number,
-    url: existing.url,
-    base: existing.baseBranch,
-    created: false,
-    stack: null,
-  };
+  const open = yield* openPullRequestsFor(call.workspace);
+  const own = yield* ownedOpenPullRequest(open, existing.number);
+  const base = call.input.base ?? own.baseBranch;
+  const below = yield* belowOf(call.workspace, base, open);
+  yield* refuseStackedRetarget(own, base);
+  yield* pushIfAheadAndRecord(call, existing);
+  return yield* placeAndRecord(call, { ...existing, created: false }, own, below, base);
 });
 
-export const publish = Effect.fn("PullRequestPublication.publish")(
-  function* (request: PublicationRequest, encodedInput: typeof PublicationInput.Encoded) {
-    const input = yield* Schema.decodeEffect(PublicationInput)(encodedInput).pipe(
-      Effect.mapError(failedAt("input")),
-    );
-    const { item } = request;
-    const published = Predicate.isTagged(item, "PullRequest")
-      ? yield* publishPullRequestItem({ ...request, item })
-      : yield* publishIssue({ ...request, item }, input);
-    return { status: "published" as const, ...published };
-  },
-  Effect.catchTag("PublicationFailed", ({ step, reason }) =>
-    Effect.succeed({ status: "failed" as const, step, reason }),
-  ),
-);
+export const publish = (request: PublicationRequest, encodedInput: typeof PublicationInput.Encoded) =>
+  withFailureAsData((reached) =>
+    Effect.gen(function* () {
+      const input = yield* Schema.decodeEffect(PublicationInput)(encodedInput).pipe(
+        Effect.mapError(failedAt("input")),
+      );
+      const { item } = request;
+      if (Predicate.isTagged(item, "PullRequest")) {
+        return yield* publishPullRequestItem({ ...request, item, input, reached });
+      }
+      return yield* publishIssue({ ...request, item, input, reached });
+    }),
+  ).pipe(Effect.withSpan("PullRequestPublication.publish"));
 
 export type PublicationResult = Effect.Success<ReturnType<typeof publish>>;
 
@@ -287,11 +342,6 @@ const mismatchOf = (request: VerificationRequest, base: string, pullRequest: Res
     { field: "head", found: pullRequest.headBranch, expected: request.branch },
     { field: "base", found: pullRequest.baseBranch, expected: base },
   ].find(({ found, expected }) => found !== expected);
-
-const isDirectlyAbove = (
-  upper: PullRequestStack | null | undefined,
-  lower: PullRequestStack | null | undefined,
-) => upper != null && lower != null && upper.number === lower.number && upper.position === lower.position + 1;
 
 const missingStackEntry = Effect.fn("PullRequestPublication.missingStackEntry")(function* (
   workspace: RegisteredWorkspace,

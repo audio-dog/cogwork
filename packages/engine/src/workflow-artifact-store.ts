@@ -4,6 +4,7 @@ import {
   WorkflowActionArtifact,
   type WorkflowActionOrigin,
   type WorkItemId,
+  type WorkItemKey,
   type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Context from "effect/Context";
@@ -25,6 +26,7 @@ export interface WorkflowArtifactStoreService {
     workspace: WorkspaceId,
     issue: WorkItemId,
   ) => Effect.Effect<WorkflowActionOrigin | null, ControlStoreFailure>;
+  readonly removePublications: (item: WorkItemKey) => Effect.Effect<void, ControlStoreFailure>;
 }
 
 export class WorkflowArtifactStore extends Context.Service<
@@ -74,6 +76,16 @@ export const makeMemory = Effect.gen(function* () {
             ),
           ),
         ),
+      ),
+    removePublications: (item) =>
+      Ref.update(
+        artifacts,
+        (current) =>
+          new Map(
+            [...current].filter(
+              ([, artifact]) => artifact.origin.item !== item || artifact.publication === undefined,
+            ),
+          ),
       ),
   } satisfies WorkflowArtifactStoreService;
 });
@@ -133,6 +145,12 @@ export const makeControlStore = Effect.gen(function* () {
         WHERE workspace = ${workspace} AND issue = ${issue}
         ORDER BY write_key
       `).pipe(Effect.map(creatingOrigin), Effect.mapError(failure("read Workflow artifact origin"))),
+    removePublications: (item) =>
+      sql`
+        DELETE FROM workflow_action_artifacts
+        WHERE json_extract(artifact, '$.origin.item') = ${item}
+          AND json_extract(artifact, '$.publication') IS NOT NULL
+      `.pipe(Effect.asVoid, Effect.mapError(failure("remove Workflow artifact publications"))),
   } satisfies WorkflowArtifactStoreService;
 });
 

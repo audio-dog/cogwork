@@ -31,7 +31,7 @@ import { temporaryControlStoreLayer } from "./testing/temporary-control-store";
 import { TriggerObservation } from "./trigger-observation";
 import { controlStoreTriggerObservationStoreLayer } from "./trigger-observation-store";
 import { controlStoreLayer as actionPlanStoreLayer } from "./workflow-action-plan-store";
-import { memoryLayer as artifactStoreLayer } from "./workflow-artifact-store";
+import { controlStoreLayer as artifactStoreLayer } from "./workflow-artifact-store";
 import { WorkflowRun } from "./workflow-run";
 import { decodeBranchName, recordedManagerLayer, workspaceWith, worktreePath } from "./worktree-fixtures";
 
@@ -77,7 +77,12 @@ export const pullRequestArtifact = (
   {
     number = itemPullRequest.number,
     item = issue,
-  }: { readonly number?: number; readonly item?: WorkItemRef } = {},
+    publication,
+  }: {
+    readonly number?: number;
+    readonly item?: WorkItemRef;
+    readonly publication?: WorkflowActionArtifact["publication"];
+  } = {},
 ) =>
   WorkflowActionArtifact.make({
     kind,
@@ -91,6 +96,7 @@ export const pullRequestArtifact = (
       writeKey: `write-${kind}-${number}-${keyOf(item)}`,
       lineage: { root: LineageId.make(keyOf(item)), parent: null, hop: 0 },
     }),
+    publication,
   });
 
 export class SourceControlCalls extends Context.Service<SourceControlCalls, Ref.Ref<ReadonlyArray<string>>>()(
@@ -166,9 +172,12 @@ export const layerWith = (
   parkNoticeFailure: IssueTrackerError | null = null,
 ) =>
   Layer.mergeAll(
-    Layer.mergeAll(actionPlanStoreLayer, coordinationLayer, controlStoreTriggerObservationStoreLayer).pipe(
-      Layer.provideMerge(temporaryControlStoreLayer),
-    ),
+    Layer.mergeAll(
+      actionPlanStoreLayer,
+      artifactStoreLayer,
+      coordinationLayer,
+      controlStoreTriggerObservationStoreLayer,
+    ).pipe(Layer.provideMerge(temporaryControlStoreLayer)),
     runLedgerLayer,
     RunControl.layer,
     Layer.succeed(
@@ -179,7 +188,6 @@ export const layerWith = (
       }),
     ),
     recordedManagerLayer(git),
-    artifactStoreLayer,
     runCriticalCaller,
     sourceControlLayer(closeFailure),
     issueTrackerLayer(parkNoticeFailure),

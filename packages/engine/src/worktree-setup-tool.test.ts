@@ -7,6 +7,7 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 import * as Scope from "effect/Scope";
 
+import * as BranchLeases from "./branch-lease";
 import { Coordination, fold } from "./coordination";
 import { IssueTracker } from "./issue-tracker";
 import { record } from "./run-ledger-fixtures";
@@ -50,6 +51,7 @@ const engineToolsLayer = (recorder: Recorder, commandOutcome: CommandOutcome) =>
     Layer.mock(IssueTracker, {}),
     Layer.mock(WorkflowArtifactStore, {}),
     Layer.mock(Coordination, { fold }),
+    BranchLeases.layer,
   );
 
 const makeEngineTools = (recorder: Recorder, commandOutcome: CommandOutcome) =>

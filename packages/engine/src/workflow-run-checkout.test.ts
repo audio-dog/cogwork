@@ -135,6 +135,7 @@ const statefulGit = (state: Ref.Ref<WorktreeGitState>) =>
     blockPush: () => Effect.void,
     allowPush: () => Effect.void,
     pushBranch: () => Effect.die("unused"),
+    forcePushBranch: () => Effect.die("unused"),
   }) satisfies GitService;
 
 const emptyWorktreeFs = {

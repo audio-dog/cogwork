@@ -50,7 +50,12 @@ describe.concurrent("gitLayer against a real repository", { timeout: 30_000 }, (
           "fixture failed (128)",
         );
 
-        yield* git.pushBranch(worktree, yield* git.remoteUrl(checkout, "origin"), branch);
+        yield* git.pushBranch({
+          repoPath: worktree,
+          remote: "origin",
+          remoteUrl: yield* git.remoteUrl(checkout, "origin"),
+          branch,
+        });
         yield* git.fetch(checkout, "origin", { branches: [branch] });
 
         assert.deepStrictEqual(yield* git.divergence(worktree, "origin", branch), {
@@ -78,6 +83,43 @@ describe.concurrent("gitLayer against a real repository", { timeout: 30_000 }, (
         ])).trim();
         assert.strictEqual(pushHead, localHead);
       }).pipe(Effect.scoped),
+    );
+
+    it.effect(
+      "force pushes with a lease, and refuses when the remote gained a commit after the last fetch",
+      () =>
+        Effect.gen(function* () {
+          const git = yield* Git.Git;
+          const { root, checkout, worktree, peer, branch } = yield* fixture("1624-force-lease");
+          const push = {
+            repoPath: worktree,
+            remote: "origin",
+            remoteUrl: yield* git.remoteUrl(checkout, "origin"),
+            branch,
+          };
+          const remoteHead = () => revision(`${root}/remote.git`, `refs/heads/${branch}`);
+          const localHead = () => revision(worktree, "HEAD");
+
+          yield* shell(root, worktree, "git commit -q --amend -m rewritten");
+          yield* git.forcePushBranch(push);
+          const rewritten = { remote: yield* remoteHead(), local: yield* localHead() };
+
+          yield* shell(
+            root,
+            peer,
+            `git fetch -q origin && git checkout -q -B ${branch} origin/${branch} && echo peer > peer.txt && git add -A && git commit -qm peer && git push -q origin HEAD`,
+          );
+          const peerHead = yield* remoteHead();
+          yield* shell(root, worktree, "git commit -q --amend -m again");
+          const stale = yield* Effect.flip(git.forcePushBranch(push));
+
+          assert.strictEqual(rewritten.remote, rewritten.local);
+          assert.include(
+            stale.message,
+            `the remote branch ${branch} has a commit that the last fetch did not see`,
+          );
+          assert.strictEqual(yield* remoteHead(), peerHead);
+        }).pipe(Effect.scoped),
     );
 
     it.effect("returns the configured remote before insteadOf rewriting", () =>

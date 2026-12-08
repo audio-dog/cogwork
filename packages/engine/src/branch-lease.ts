@@ -35,12 +35,17 @@ const without = (leases: Leases, key: string) => {
   return next;
 };
 
+interface TakeAttempt {
+  readonly held: BranchLeaseHolder;
+  readonly taken: boolean;
+}
+
 const takeIfFree =
   (lease: LeasedBranch, holder: BranchLeaseHolder) =>
-  (current: Leases): readonly [BranchLeaseHolder | undefined, Leases] => {
+  (current: Leases): readonly [TakeAttempt, Leases] => {
     const held = current.get(leaseKey(lease));
-    if (held !== undefined) return [held, current];
-    return [undefined, new Map(current).set(leaseKey(lease), holder)];
+    if (held !== undefined) return [{ held, taken: false }, current];
+    return [{ held: holder, taken: true }, new Map(current).set(leaseKey(lease), holder)];
   };
 
 export const make = Effect.gen(function* () {
@@ -49,12 +54,14 @@ export const make = Effect.gen(function* () {
   const take = (lease: LeasedBranch, holder: BranchLeaseHolder) =>
     Effect.acquireRelease(
       Ref.modify(leases, takeIfFree(lease, holder)).pipe(
-        Effect.flatMap((held) =>
-          held === undefined ? Effect.void : Effect.fail(new BranchLeaseBusy({ ...lease, holder: held })),
+        Effect.filterOrFail(
+          ({ held }) => held.run === holder.run,
+          ({ held }) => new BranchLeaseBusy({ ...lease, holder: held }),
         ),
       ),
-      () => Ref.update(leases, (current) => without(current, leaseKey(lease))),
-    );
+      ({ taken }) =>
+        taken ? Ref.update(leases, (current) => without(current, leaseKey(lease))) : Effect.void,
+    ).pipe(Effect.asVoid);
 
   return { take } as const;
 });

@@ -61,6 +61,26 @@ export const gitLayer = Layer.effect(
       );
     };
 
+    const trackingRef = ({ remote, branch }: Git.BranchPush) => `refs/remotes/${remote}/${branch}`;
+
+    const pushThenTrack = (push: Git.BranchPush, options: ReadonlyArray<string>) =>
+      runGit(push.repoPath, [
+        "push",
+        ...options,
+        push.remoteUrl,
+        `refs/heads/${push.branch}:refs/heads/${push.branch}`,
+      ]).pipe(
+        Effect.andThen(runGit(push.repoPath, ["update-ref", trackingRef(push), `refs/heads/${push.branch}`])),
+        Effect.asVoid,
+      );
+
+    const staleLease = (branch: string, error: Git.GitError) =>
+      new Git.GitError({
+        command: error.command,
+        message: `the remote branch ${branch} has a commit that the last fetch did not see, so the force push would delete it. Fetch the branch and read that commit before you push again.`,
+        retryable: false,
+      });
+
     const gitPath = (worktreePath: string, statePath: string) =>
       runGit(worktreePath, ["rev-parse", "--git-path", statePath]).pipe(
         Effect.map((value) => path.resolve(worktreePath, value.trim())),
@@ -281,9 +301,15 @@ export const gitLayer = Layer.effect(
           ),
           Effect.asVoid,
         ),
-      pushBranch: (repoPath, remoteUrl, branch) =>
-        runGit(repoPath, ["push", remoteUrl, `refs/heads/${branch}:refs/heads/${branch}`]).pipe(
-          Effect.asVoid,
+      pushBranch: (push) => pushThenTrack(push, []),
+      forcePushBranch: (push) =>
+        runGit(push.repoPath, ["rev-parse", "--verify", "--quiet", trackingRef(push)], [0, 1]).pipe(
+          Effect.flatMap((fetched) =>
+            pushThenTrack(push, [`--force-with-lease=refs/heads/${push.branch}:${fetched.trim()}`]),
+          ),
+          Effect.mapError((error) =>
+            error.message.includes("stale info") ? staleLease(push.branch, error) : error,
+          ),
         ),
     } satisfies Git.GitService);
   }),

@@ -138,6 +138,7 @@ describe("Tracker Trigger source", () => {
               lineage,
             }),
           ),
+        removePublications: () => Effect.die("unused"),
       } satisfies WorkflowArtifactStoreService;
       const source = sourceOf("github", tracker({ labelled: [item(1)] }), artifacts);
       const states = yield* source

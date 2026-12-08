@@ -4,6 +4,7 @@ import type { AnyTool } from "@tanstack/ai";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
+import * as BranchLeases from "./branch-lease";
 import { Coordination, fold } from "./coordination";
 import { type BranchDivergence, GitError } from "./git";
 import { IssueTracker, IssueTrackerError } from "./issue-tracker";
@@ -108,6 +109,7 @@ const readStackState = Effect.fn("test.readStackState")(function* (scenario: Sce
       stackedOnIn: () => Effect.succeed(scenario.records ?? []),
     }),
     workflowArtifactStoreLayer,
+    BranchLeases.layer,
   );
   const build = yield* Effect.provide(EngineTools.make, readOnlyServices);
   const { tools } = yield* build(

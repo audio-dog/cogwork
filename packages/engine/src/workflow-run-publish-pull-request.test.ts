@@ -22,7 +22,7 @@ import * as Stream from "effect/Stream";
 
 import { Coordination, fold } from "./coordination";
 import type { HarnessRequest } from "./harness";
-import { IssueTrackerError } from "./issue-tracker";
+import { IssueTracker, IssueTrackerError } from "./issue-tracker";
 import { issueTrackerWorkflowCatalogContribution } from "./issue-workflow-catalog";
 import { emptyRegistry, type RegisteredWorkspace } from "./projector";
 import {
@@ -98,6 +98,7 @@ const worktreeLayer = Layer.mock(WorktreeManager, {
     Effect.succeed(PullRequestReadiness.Ready({ headBranch: branch, baseBranch: "main" })),
   pushBranch: () => Effect.void,
   pushBranchIfAhead: () => Effect.succeed(true),
+  branchPosition: () => Effect.succeed({ cutFrom: "cut-from", behind: [] }),
   itemBranch: () => Effect.succeed(null),
 });
 
@@ -193,10 +194,15 @@ const runPublishing = Effect.fn("test.runPublishing")(
       if (!execute || scenario.agentPublishes === false) return Effect.void;
       return Effect.promise(() => Promise.resolve(execute({ title: "Publish", body: "Closes #1445" })));
     };
+    const issueTracker = yield* IssueTracker;
     const { runner, coordination } = yield* testProgram(
       [],
       {
         registry: { ...emptyRegistry, workspaces: [githubWorkspace] },
+        issueTracker: {
+          ...issueTracker,
+          openBlockerIds: () => Effect.succeed(scenario.stackedOn ? ["#1400"] : []),
+        },
         sourceControl,
         projectedMembers: scenario.projectedMembers ?? ["Tools"],
         coordination: (service) => ({
@@ -265,8 +271,8 @@ describe("WorkflowRun", () => {
         assert.deepStrictEqual(
           { planTools: publishing.planTools, toolNames: publishing.toolNames, writes: publishing.writes },
           {
-            planTools: ["publish-pull-request", "stack-state"],
-            toolNames: ["publish-pull-request", "stack-state"],
+            planTools: ["publish-pull-request", "restack-pull-request", "verify-publication", "stack-state"],
+            toolNames: ["publish-pull-request", "restack-pull-request", "verify-publication", "stack-state"],
             writes: [
               `open ${publishing.run?.branch} ${keyOf(issue)}:${publishing.run?.operation}:${publishing.run?.id}:publish-pull-request`,
             ],
@@ -422,7 +428,7 @@ describe("WorkflowRun", () => {
           outcomes: ["completed"],
           attempts: [{ outcome: "succeeded", reason: undefined }],
           writes: [],
-          artifacts: ["PullRequestUpdated"],
+          artifacts: ["PullRequestUpdated", "PullRequestUpdated"],
         },
       );
     }),
