@@ -1,0 +1,29 @@
+packages/engine/src/granola-source-fixtures.ts
+  s_61133cf02af53e::t_dbd2b11da35828 81
+packages/engine/src/trigger-observation-fixtures.ts
+  s_61133cf02af53e::t_5ade8d46ef414b 351
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_61133cf02af53e::t_6a77d04649e946 177
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_61133cf02af53e::t_e3c8779f51659b 309
+packages/engine/src/workflow-attention.test.ts
+  s_61133cf02af53e::t_f6b2bc534f7c64 102
+packages/engine/src/workflow-run-fixtures.ts
+  s_61133cf02af53e::t_20996de8efc68c 118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "335339e1772e54a0ea69fe6353708e705dee2ad6",
+  "prompts": {},
+  "sessions": {
+    "s_61133cf02af53e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f91344e-5e80-4152-a694-8f2622b931c7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
