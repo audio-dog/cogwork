@@ -11,6 +11,7 @@ import { GitHubClient } from "./client";
 import {
   firstIssueId,
   githubTrackerInstance,
+  issue,
   issueReads,
   registryState,
   subscription,
@@ -21,9 +22,28 @@ const firstIssue = WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: fi
 
 describe("GitHub Trigger source, read of one item after an engine write", () => {
   it.effect.each([
-    { case: "reports nothing while the issue changed within the grace", now: 0, reported: [] },
-    { case: "reports the issue once it has settled", now: 100_000, reported: [keyOf(firstIssue)] },
-  ])("$case and no event dates its label", ({ now, reported: expected }) =>
+    {
+      case: "reports nothing while the issue changed within the grace",
+      now: 0,
+      listed: [],
+      writtenChangedAt: 0,
+      reported: [],
+    },
+    {
+      case: "reports the issue once it has settled",
+      now: 100_000,
+      listed: [],
+      writtenChangedAt: 0,
+      reported: [keyOf(firstIssue)],
+    },
+    {
+      case: "keeps the condition a poll reported while the written issue changed within the grace",
+      now: 100_000,
+      listed: [1],
+      writtenChangedAt: 100_000,
+      reported: [keyOf(firstIssue)],
+    },
+  ])("$case and no event dates its label", ({ now, listed, writtenChangedAt, reported: expected }) =>
     Effect.gen(function* () {
       yield* TestClock.setTime(now);
       const source = githubTrackerInstance(yield* GitHubClient, Effect.succeed({ ...registryState }));
@@ -46,7 +66,9 @@ describe("GitHub Trigger source, read of one item after an engine write", () => 
       Effect.provide(
         Layer.mock(GitHubClient, {
           ...issueReads,
-          listIssues: () => Effect.succeed([]),
+          listIssues: () => Effect.succeed(listed.map((number) => issue(number))),
+          readIssue: (_target, number) =>
+            Effect.succeed(Object.assign(issue(number), { updatedAtMillis: writtenChangedAt })),
           listIssueEvents: () => Effect.succeed([]),
         }),
       ),
