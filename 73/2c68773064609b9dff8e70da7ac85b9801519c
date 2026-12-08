@@ -1,0 +1,55 @@
+packages/engine/src/coordination-control-store.test.ts
+  s_8f7e454fd520f9::t_6fea4a2aae3471 25,49-50,61,64-66,70,74,92,99,104,106-120,263,267,275-276,284,296-297,307-308
+packages/engine/src/coordination-control-store.ts
+  s_8f7e454fd520f9::t_2a99c82be5f358 43,306-323,327,344-345,473-474
+packages/engine/src/coordination-stacked-on.test.ts
+  s_8f7e454fd520f9::t_ac843884fc6a96 34,52,126
+packages/engine/src/coordination.ts
+  s_8f7e454fd520f9::t_9bc39165064212 29,295,306,402,406
+packages/engine/src/github/pull-request-behind-merged.ts
+  s_8f7e454fd520f9::t_fca7cf3d2a52b4 8,13-33,37-48,50-64,74,79-81
+packages/engine/src/github/pull-request-read-plan.ts
+  s_8f7e454fd520f9::t_7302c82f09c131 46-51
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_8f7e454fd520f9::t_194922e5e91132 54-60,176,240,334,352,416,420-432
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_8f7e454fd520f9::t_c943a305133de3 213,215,362-407
+packages/engine/src/start-over.test.ts
+  s_8f7e454fd520f9::t_15c2c285eb693e 28,59,71-75
+packages/engine/src/trigger-observation-admit.ts
+  s_8f7e454fd520f9::t_3fb691b6b6a87d 1,10,59,209
+packages/engine/src/trigger-observation-assignees.test.ts
+  s_8f7e454fd520f9::t_0ea74f92b5c638 439
+packages/engine/src/trigger-observation-recheck.test.ts
+  s_8f7e454fd520f9::t_31d072b9de12a7 57,132,136,143,154-157
+packages/engine/src/trigger-observation.ts
+  s_8f7e454fd520f9::t_352d486f29d0ef 131
+packages/engine/src/trigger-source.ts
+  s_8f7e454fd520f9::t_6752bbfa220048 204
+packages/engine/src/workflow-run-admission.test.ts
+  s_8f7e454fd520f9::t_96d715da8ed26a 154
+packages/engine/src/workflow-run-attempts.ts
+  s_8f7e454fd520f9::t_98624f95aff70a 41,205,213
+packages/engine/src/workflow-run-fixtures.ts
+  s_8f7e454fd520f9::t_dc8064d596fd47 44,75,118,120,311
+packages/engine/src/workflow-run-stacked-on.test.ts
+  s_8f7e454fd520f9::t_d0a3f3f7eda9d8 16,18,20-24,34-45,48,51,55-56
+packages/engine/src/workflow-run.ts
+  s_8f7e454fd520f9::t_77654e5104c004 208
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "732c68773064609b9dff8e70da7ac85b9801519c",
+  "prompts": {},
+  "sessions": {
+    "s_8f7e454fd520f9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c703b9f1-de31-41e8-a7ad-dd2bec129717",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
