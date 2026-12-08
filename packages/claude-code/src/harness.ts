@@ -342,6 +342,10 @@ const disallowedToolsFor = (policy: Harness.OperationPolicyProfile) => [
   "Edit",
   "MultiEdit",
   "NotebookEdit",
+  "ScheduleWakeup",
+  "CronCreate",
+  "CronDelete",
+  "CronList",
 ];
 
 // Claude Code cuts an HTTP MCP tool call at `MCP_TOOL_TIMEOUT` (60 seconds when unset) and after
