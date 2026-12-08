@@ -1,0 +1,41 @@
+docs/spec/customizable-workflows-workflow-templates.md
+  s_8170e022a72432::t_099ff77caf9439 10
+packages/engine/GLOSSARY-coordination.md
+  s_8170e022a72432::t_f0ad690231c511 18
+packages/engine/operating-instructions/shared/stack-rules/STACK-RULES.md
+  s_8170e022a72432::t_c09b1f7414e333 89-90,132-134
+packages/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md
+  s_8170e022a72432::t_f515326ff37d72 20
+packages/engine/src/stacked-command-rules.ts
+  s_8170e022a72432::t_a498af2f7f1870 15-17,21-22,26-40,42-43,61-63
+packages/engine/src/tools/policy.test.ts
+  s_8170e022a72432::t_6deff23b701f74 2,4,8-12
+packages/engine/src/tools/policy.ts
+  s_61133cf02af53e::t_7170a9641467f0 53-54,57
+packages/engine/src/workflow-templates-access.test.ts
+  s_8170e022a72432::t_825b74b88dfbf5 89-90,93-101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "34440bac55c44d9748b1e6eaacdb719580aeab7a",
+  "prompts": {},
+  "sessions": {
+    "s_61133cf02af53e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f91344e-5e80-4152-a694-8f2622b931c7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8170e022a72432": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e0a6d354-eb15-4199-bfea-eec54096efa2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
