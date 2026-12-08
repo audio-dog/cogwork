@@ -7,6 +7,7 @@ describe("gateDecision", () => {
     const profile = policyForProfile("full");
     const decisions = [
       ["git push origin b", "deny"],
+      ["true & git push origin b", "deny"],
       ["git -c http.extraheader=x push https://github.com/o/r.git HEAD:b", "deny"],
       ["git -C . push origin b", "deny"],
       ["git --git-dir=.git push origin b", "deny"],

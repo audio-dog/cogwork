@@ -426,6 +426,22 @@ const handOffTriggerDiagnostics = (document: WorkflowDocument, catalog: Workflow
   );
 };
 
+const matchesAnywhere = (rule: string) => rule.startsWith("*") && rule.endsWith("*");
+
+const anchoredDenyRuleDiagnostics = (document: WorkflowDocument) =>
+  document.operations.flatMap((operation) =>
+    operation.commands.deny
+      .filter((rule) => !matchesAnywhere(rule))
+      .map((rule) =>
+        diagnostic(
+          "anchored-deny-rule",
+          "malformed",
+          `Operation ${operation.id} has deny rule ${rule}, which must start and end with * to match anywhere in a command`,
+          location("commands", { operation: operation.id }),
+        ),
+      ),
+  );
+
 const validationRules = [
   (document: WorkflowDocument, _catalog: WorkflowCatalog) => duplicateIdDiagnostics(document),
   (document: WorkflowDocument, _catalog: WorkflowCatalog) => duplicateTransitionDiagnostics(document),
@@ -442,6 +458,7 @@ const validationRules = [
   filterDiagnostics,
   (document: WorkflowDocument, _catalog: WorkflowCatalog) => unreachableDiagnostics(document),
   handOffTriggerDiagnostics,
+  (document: WorkflowDocument, _catalog: WorkflowCatalog) => anchoredDenyRuleDiagnostics(document),
 ] satisfies ReadonlyArray<
   (document: WorkflowDocument, catalog: WorkflowCatalog) => ReadonlyArray<WorkflowDiagnostic>
 >;
