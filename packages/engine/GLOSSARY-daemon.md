@@ -6,6 +6,10 @@ Part of the [engine glossary](./GLOSSARY.md).
 The long-lived host process that runs the engine on one machine: it serves the RPC group and drives Trigger observation, scheduling, and performance-regression heartbeats. Not a class — a set of modules composed at startup. `Daemon.serverLayer(hostAdapters)` assembles the RPC server, framing, stores, registry, Harnesses, scheduler, Trigger sources, and Workflow runner.
 _Avoid_: Engine, orchestrator app, server (that's the RPC transport)
 
+**Daemon lock**:
+The exclusive lock that one daemon holds on its Control store from boot until it stops (`<store>.daemon.lock`). The daemon takes it before it binds the socket and before it boots the store. A second daemon on the same store fails with `ControlStoreInUse` and changes nothing. A lock that a killed daemon leaves behind becomes stale after its stale window, and a new daemon waits that window out before it refuses. If the lock is compromised, the daemon stops. Crash recovery and the Claim reconcile are correct only because of this lock: each assumes that no other daemon writes the same store. Direct CLI reads of the store do not take it.
+_Avoid_: schema lock (the short lock that serializes the schema preflight), write gate (the in-process write serializer)
+
 **Trigger observation**:
 The background service that keeps the latest **Condition state** of every subscribed Work item in memory, admits each occurrence's Trigger event durably, and decides each Work item for each subscription: ready, waiting (with the reason and when it was last read), done, or not matching. It decides an item again only when something about it changed, and it writes only decisions, never a pending row for a condition match (ADR 0043). It is the Scheduler's source of ready work.
 _Avoid_: Reconcile worker, snapshot, classifier

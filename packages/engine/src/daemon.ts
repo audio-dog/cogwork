@@ -10,6 +10,7 @@ import * as RpcServer from "effect/rpc/RpcServer";
 import * as Schedule from "effect/Schedule";
 
 import { ControlStore } from "./control-store";
+import { DaemonLock, daemonLockLayer } from "./control-store-boot";
 import { checkStackedOnPullRequests } from "./coordination-stacked-on";
 import { recoverCrashedRuns } from "./crash-recovery";
 import { engineLayer, type HostAdapters } from "./daemon-engine";
@@ -38,6 +39,7 @@ export const serverLayer = <E, R>(adapters: HostAdapters<E, R>) =>
     Layer.provide(serializationLayer),
     Layer.provideMerge(engineLayer(adapters)),
     Layer.provide(FetchHttpClient.layer),
+    Layer.provideMerge(daemonLockLayer(adapters.controlStorePath)),
   );
 
 const continueAfterHeartbeatFailure = <A, E, R>(effect: Effect.Effect<A, E, R>, message: string) =>
@@ -114,7 +116,9 @@ const operationalHeartbeats = (options: HeartbeatOptions) =>
     controlStore.health === "unavailable" ? awaitHeartbeatInterruption() : activeHeartbeats(options),
   );
 
+const awaitDaemonLockLoss = () => Effect.flatMap(DaemonLock, (lock) => lock.lost);
+
 export const heartbeats = (options: HeartbeatOptions) =>
   Effect.all([operationalHeartbeats(options), reportDaemonProcessHealth, performanceRegressionHeartbeat()], {
     concurrency: "unbounded",
-  });
+  }).pipe(Effect.raceFirst(awaitDaemonLockLoss()));
