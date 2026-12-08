@@ -1,0 +1,25 @@
+docs/spec/customizable-workflows-validation-and-diagnostics.md
+  s_16dbd03e7f03c4::t_7b425845fdaa8f 17
+packages/cursor-acp/GLOSSARY.md
+  s_16dbd03e7f03c4::t_68d1237fcd33b1 47
+packages/engine/src/run-access.test.ts
+  s_16dbd03e7f03c4::t_42ed39a8ba2194 90
+packages/engine/src/workflow-templates-access.test.ts
+  s_16dbd03e7f03c4::t_b7a858edf277b6 86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8542e42c43798ce592955cb19431208dc1ba6a76",
+  "prompts": {},
+  "sessions": {
+    "s_16dbd03e7f03c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-af6df2aa078ef1371",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
