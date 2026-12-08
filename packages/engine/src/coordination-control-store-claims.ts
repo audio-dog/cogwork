@@ -1,22 +1,20 @@
 import { Claim, refOfKey } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import type * as SqlClient from "effect/sql/SqlClient";
 import type * as SqlConnection from "effect/sql/SqlConnection";
 
-import type { HeldClaim } from "./coordination";
+import type { ActiveClaim } from "./coordination";
 import {
   type DecodedClaimEvent,
   type RowDecoder,
   StoredClaimEvent,
-  StoredHeldClaimEvent,
+  StoredActiveClaimEvent,
 } from "./coordination-control-store-rows";
 
-export const claimReads = (
-  sql: SqlClient.SqlClient,
-  { decoded, decodedRows }: Pick<RowDecoder, "decoded" | "decodedRows">,
-) => {
+export const claimReads = (sql: SqlClient.SqlClient, { decoded, decodedRows }: RowDecoder) => {
   const decodeClaim = (row: StoredClaimEvent) =>
     decoded(
       "Claim",
@@ -56,12 +54,22 @@ export const claimReads = (
     return latest?.claim ? { event: latest.event, claim: latest.claim } : null;
   });
 
-  const heldClaimOf = Effect.fn("ControlStoreCoordination.heldClaimOf")(function* (row: SqlConnection.Row) {
-    const event = yield* decoded("Held Claim event", Schema.decodeUnknownResult(StoredHeldClaimEvent)(row));
-    const item = Option.flatMap(event, ({ workItem }) => Option.fromNullOr(refOfKey(workItem)));
-    if (Option.isNone(event) || Option.isNone(item)) return Option.none<HeldClaim>();
+  const activeClaimOf = Effect.fn("ControlStoreCoordination.activeClaimOf")(function* (
+    row: SqlConnection.Row,
+  ) {
+    const event = yield* decoded(
+      "Active Claim event",
+      Schema.decodeUnknownResult(StoredActiveClaimEvent)(row),
+    );
+    if (Option.isNone(event)) return Option.none<ActiveClaim>();
+    const { workItem } = event.value;
+    const item = yield* decoded(
+      "Active Claim work item",
+      Result.fromNullishOr(refOfKey(workItem), () => workItem),
+    );
+    if (Option.isNone(item)) return Option.none<ActiveClaim>();
     const claim = yield* decodeClaim(event.value);
-    return Option.map(claim, (claim): HeldClaim => ({ item: item.value, claim }));
+    return Option.map(claim, (claim): ActiveClaim => ({ item: item.value, claim }));
   });
 
   const activeClaimsBy = Effect.fn("ControlStoreCoordination.activeClaimsBy")(function* (claimant: string) {
@@ -77,7 +85,7 @@ export const claimReads = (
           WHERE latest.work_item = event.work_item
         )
     `;
-    return yield* decodedRows(rows, heldClaimOf);
+    return yield* decodedRows(rows, activeClaimOf);
   });
 
   return { claimEvents, activeClaim, activeClaimsBy };

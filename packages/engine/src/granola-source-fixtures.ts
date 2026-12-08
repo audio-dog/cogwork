@@ -78,7 +78,7 @@ export const coordinationService = (
 ): CoordinationService => ({
   fold,
   stackedOnIn: () => Effect.die("unused"),
-  claimsHeldByUs: Effect.die("unused"),
+  activeClaimsByUs: Effect.die("unused"),
   read: (ref) => {
     const noteId = Predicate.isTagged(ref, "GranolaNote") ? ref.noteId : null;
     const revision = noteId === null ? null : revisionOf(noteId);

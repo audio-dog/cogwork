@@ -306,7 +306,7 @@ const coordinationLayer = Layer.effect(
         fold,
         read: () => Ref.get(probe.barrier).pipe(Effect.map(viewAt)),
         stackedOnIn: () => Effect.die("unused"),
-        claimsHeldByUs: Effect.die("unused"),
+        activeClaimsByUs: Effect.die("unused"),
         claim: () => Effect.die("unused"),
         release: () => Effect.die("unused"),
         recordAttempt: () => Effect.die("unused"),

@@ -51,8 +51,8 @@ const claimCrashedIssueAs = Effect.fn("DaemonCompositionTest.claimCrashedIssueAs
 
 const freedClaimLines = Effect.fn("DaemonCompositionTest.freedClaimLines")(function* () {
   const entries = yield* (yield* LogProbe).entries;
-  return entries.flatMap(({ message }) =>
-    Array.isArray(message) && message[0] === freedClaimLog ? [message[1]] : [],
+  return entries.flatMap(({ annotations, message }) =>
+    Array.isArray(message) && message[0] === freedClaimLog ? [{ ...annotations, ...message[1] }] : [],
   );
 });
 
@@ -72,7 +72,7 @@ const issueRun = (id: string, status: RunRecord["status"], startedAtMillis: numb
   }) satisfies RunRecord;
 
 describe("daemon composition", () => {
-  it.effect("marks a Run the stopped daemon left running as crashed and releases its Claim", () =>
+  it.effect("marks a Run the stopped daemon left running as crashed", () =>
     Effect.gen(function* () {
       const ledger = yield* RunLedger.RunLedger;
       const coordination = yield* Coordination;
@@ -82,9 +82,7 @@ describe("daemon composition", () => {
       yield* startHeartbeats();
 
       assert.strictEqual((yield* ledger.getRun(RunId.make("left-running")))?.status, "crashed");
-      const view = yield* coordination.read(crashedIssue);
-      assert.isNull(view.claim);
-      assert.isNull(view.park);
+      assert.isNull((yield* coordination.read(crashedIssue)).park);
     }).pipe(Effect.provide(testLayer()), Effect.scoped),
   );
 
@@ -113,6 +111,8 @@ describe("daemon composition", () => {
         yield* startHeartbeats();
 
         const view = yield* (yield* Coordination).read(crashedIssue);
+        assert.isNull(view.claim);
+        assert.isNull(view.park);
         assert.strictEqual(view.gate(triage)._tag, "Open");
         assert.deepStrictEqual(yield* freedClaimLines(), [{ item: keyOf(crashedIssue), claimedAtMillis: 0 }]);
       }).pipe(Effect.provide(Layer.merge(testLayer(), LogProbe.captureLayer)), Effect.scoped),

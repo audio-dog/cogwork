@@ -2,7 +2,7 @@ import { keyOf, ParkReason, type RunRecord, refOfKey } from "@cogwork/contracts"
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 
-import { Coordination, type HeldClaim } from "./coordination";
+import { type ActiveClaim, Coordination, type CoordinationError } from "./coordination";
 import { RunLedger } from "./run-ledger";
 
 const maxConsecutiveCrashes = 3;
@@ -28,37 +28,35 @@ const crashRun = Effect.fn("CrashRecovery.crashRun")(function* (run: RunRecord) 
   );
 });
 
-const freeClaim = Effect.fn("CrashRecovery.freeClaim")(function* ({ item, claim }: HeldClaim) {
+const freeClaim = Effect.fn("CrashRecovery.freeClaim")(function* ({ item, claim }: ActiveClaim) {
   yield* (yield* Coordination).release(item, claim);
   yield* Effect.logInfo("freed a Claim an earlier daemon process held", {
-    item: keyOf(item),
     claimedAtMillis: claim.claimedAtMillis,
   });
 });
 
+const logCoordinationError = <A, R>(effect: Effect.Effect<A, CoordinationError, R>, message: string) =>
+  Effect.catchTag(effect, "CoordinationError", (error) =>
+    Effect.logWarning(message, { message: error.message }),
+  );
+
 export const recoverCrashedRuns = Effect.fn("CrashRecovery.recoverCrashedRuns")(function* () {
-  const running = yield* (yield* RunLedger).runningRuns;
+  const ledger = yield* RunLedger;
+  const running = yield* ledger.runningRuns;
   const byItem = new Map(running.map((run) => [`${run.workspace}\u0000${run.workItem}`, run] as const));
   yield* Effect.forEach(
     byItem.values(),
     (run) =>
-      crashRun(run).pipe(
-        Effect.catchTag("CoordinationError", (error) =>
-          Effect.logWarning("crashed Run recovery failed", { run: run.id, message: error.message }),
-        ),
+      logCoordinationError(crashRun(run), "crashed Run recovery failed").pipe(
+        Effect.annotateLogs({ run: run.id }),
       ),
     { concurrency: 1, discard: true },
   );
   yield* Effect.forEach(
-    yield* (yield* Coordination).claimsHeldByUs,
-    (held) =>
-      freeClaim(held).pipe(
-        Effect.catchTag("CoordinationError", (error) =>
-          Effect.logWarning("Claim release at boot failed", {
-            item: keyOf(held.item),
-            message: error.message,
-          }),
-        ),
+    yield* (yield* Coordination).activeClaimsByUs,
+    (active) =>
+      logCoordinationError(freeClaim(active), "Claim release at boot failed").pipe(
+        Effect.annotateLogs({ item: keyOf(active.item) }),
       ),
     { concurrency: 1, discard: true },
   );

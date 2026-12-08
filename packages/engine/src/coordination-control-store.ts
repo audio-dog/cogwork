@@ -75,8 +75,9 @@ const makeControlStoreAuthority = () =>
       return yield* coordinationError("unavailable", store.message);
     }
     const sql = yield* SqlClient.SqlClient;
-    const { decoded, thenDecoded, decodedRows } = rowDecoder();
-    const { claimEvents, activeClaim, activeClaimsBy } = claimReads(sql, { decoded, decodedRows });
+    const decoder = rowDecoder();
+    const { decoded, thenDecoded, decodedRows } = decoder;
+    const { claimEvents, activeClaim, activeClaimsBy } = claimReads(sql, decoder);
 
     const ensureItem = Effect.fn("ControlStoreCoordination.ensureItem")(function* (workItem: string) {
       const rows = yield* sql`SELECT work_item FROM coordination_items WHERE work_item = ${workItem} LIMIT 1`;

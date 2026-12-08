@@ -29,7 +29,7 @@ export const StoredClaimEvent = Schema.Struct({
   lineageHop: Schema.NullOr(Schema.Finite),
 });
 export type StoredClaimEvent = typeof StoredClaimEvent.Type;
-export const StoredHeldClaimEvent = Schema.Struct({ ...StoredClaimEvent.fields, workItem: Schema.String });
+export const StoredActiveClaimEvent = Schema.Struct({ ...StoredClaimEvent.fields, workItem: Schema.String });
 
 export interface DecodedClaimEvent {
   readonly event: StoredClaimEvent;
